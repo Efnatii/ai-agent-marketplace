@@ -11,6 +11,7 @@ internal sealed class TestProcessJob : IDisposable
 {
     private const int FileNotFound = 2;
     private const int AlreadyExists = 183;
+    private const int MoreData = 234;
     private const uint QueryAccess = 0x0004;
     private const uint TerminateAccess = 0x0008;
     private const uint CreateSuspended = 0x00000004;
@@ -18,6 +19,7 @@ internal sealed class TestProcessJob : IDisposable
     private const uint CreateNoWindow = 0x08000000;
     private const uint UseShowWindow = 0x00000001;
     private const int BasicAccountingInformation = 1;
+    private const int BasicProcessIdList = 3;
     private const int ExtendedLimitInformation = 9;
     private const uint KillOnJobClose = 0x00002000;
     private static readonly Dictionary<Guid, TestProcessJob> OwnedJobs = new Dictionary<Guid, TestProcessJob>();
@@ -86,6 +88,10 @@ internal sealed class TestProcessJob : IDisposable
     [DllImport("kernel32.dll", SetLastError = true)]
     private static extern bool QueryInformationJobObject(SafeFileHandle job, int informationClass,
         out Accounting accounting, int size, IntPtr returnedLength);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool QueryInformationJobObject(SafeFileHandle job, int informationClass,
+        IntPtr information, int size, IntPtr returnedLength);
 
     [DllImport("kernel32.dll", SetLastError = true)]
     private static extern bool SetInformationJobObject(SafeFileHandle job, int informationClass,
@@ -201,6 +207,33 @@ internal sealed class TestProcessJob : IDisposable
             Marshal.SizeOf(typeof(Accounting)), IntPtr.Zero))
             throw new Win32Exception(Marshal.GetLastWin32Error(), "Could not count the test processes.");
         return accounting.ActiveProcesses;
+    }
+
+    public HashSet<int> ProcessIds()
+    {
+        const int headerSize = 2 * sizeof(uint);
+        for (int capacity = 32; ; capacity = checked(capacity * 2))
+        {
+            int size = checked(headerSize + capacity * IntPtr.Size);
+            IntPtr buffer = Marshal.AllocHGlobal(size);
+            try
+            {
+                if (!QueryInformationJobObject(handle, BasicProcessIdList, buffer, size, IntPtr.Zero))
+                {
+                    int error = Marshal.GetLastWin32Error();
+                    if (error == MoreData) continue;
+                    throw new Win32Exception(error, "Could not list the test processes.");
+                }
+
+                int count = Marshal.ReadInt32(buffer, sizeof(uint));
+                if (count < Marshal.ReadInt32(buffer)) continue;
+                var ids = new HashSet<int>();
+                for (int i = 0; i < count; i++)
+                    ids.Add(Marshal.ReadIntPtr(buffer, headerSize + i * IntPtr.Size).ToInt32());
+                return ids;
+            }
+            finally { Marshal.FreeHGlobal(buffer); }
+        }
     }
 
     public void CheckMember(Process process)
