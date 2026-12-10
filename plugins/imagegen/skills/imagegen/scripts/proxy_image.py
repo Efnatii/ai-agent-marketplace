@@ -17,7 +17,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 from xml.etree.ElementTree import ParseError, fromstring
 from image_profiles import METHODS, PROFILE_NAMES, approved_request_url, configure, route_address
 
@@ -247,14 +247,6 @@ def request_spec(args, *, validate_only=False, deferred=frozenset()):
         raise ValueError("The prompt is empty.")
     if not isinstance(args.model, str) or not args.model.strip():
         raise ValueError("Set the model in the profile or with --model.")
-    model_name = args.model.strip().lower().rsplit("/", 1)[-1]
-    if args.resolved_profile == "opencodex" and re.fullmatch(
-            r"(?:gemini[-_ ]*)?nano[-_ ]*banan[ao][-_ ]*3", model_name):
-        raise ValueError(
-            "OpenCodex does not support verified Nano Banana 3 routing. "
-            "Use Browser in the existing Google Search AI Mode tab and import-image, "
-            "or select a verified Gemini connection for API access."
-        )
     reserved = {"model", "prompt", "image", "image[]", "images", "mask"}
     if reserved.intersection(args.parameters):
         raise ValueError("Set model, prompt, images and mask through their dedicated profile or CLI options.")
@@ -275,6 +267,7 @@ def request_spec(args, *, validate_only=False, deferred=frozenset()):
         options.setdefault("output_format", args.out.suffix.lower()[1:])
     output_format = options.get("output_format")
     args.expected_format = output_format if output_format in ("gif", "svg") else None
+    model_name = args.model.strip().lower().rsplit("/", 1)[-1]
     if re.fullmatch(r"gpt-image-2\.[56](?:-(?:flare|sunburst)(?:-\d{4}-\d{2}-\d{2})?)?", model_name) and endpoint not in args.request_mapping:
         validate_gpt_image_options(options, args, endpoint)
 
@@ -521,13 +514,20 @@ def response_path(value, path):
     return value
 
 
-def mapped_items(data, mapping):
+def record_response_model(payload, models):
+    name = payload.get("model") if isinstance(payload, dict) else None
+    if isinstance(name, str) and re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._:/@+-]{0,127}", name):
+        models.add(name)
+
+
+def mapped_items(data, mapping, models):
     if mapping["encoding"] == "binary":
         return [{"bytes": data}]
     try:
         value = json.loads(data)
     except (json.JSONDecodeError, UnicodeError) as exc:
         raise ValueError("Expected a JSON response for the configured image result.") from exc
+    record_response_model(value, models)
     return mapped_json(value, mapping)
 
 
@@ -547,7 +547,7 @@ def mapped_json(value, mapping):
     return items
 
 
-def read_response(lines, raw, curl, args, secrets, announce):
+def read_response(lines, raw, curl, args, secrets, announce, models):
     regular = bytearray()
     event_data = []
     event_name = ""
@@ -570,8 +570,10 @@ def read_response(lines, raw, curl, args, secrets, announce):
         if "error" in item or kind in {"error", "response.failed"} or kind.endswith(".failed"):
             failure = error_text(item)
         elif completion and kind == completion["type"]:
+            record_response_model(item, models)
             finals.extend(mapped_json(response_path(item, completion.get("path", [])), mapping))
         elif kind.endswith(".completed") and any(key in item for key in ("b64_json", "url")):
+            record_response_model(item, models)
             finals.append(item)
         elif args.previews and (kind.endswith((".partial_image", ".partial")) or "partial_image_index" in item):
             data = image_bytes(item, curl, args)
@@ -601,6 +603,7 @@ def read_response(lines, raw, curl, args, secrets, announce):
             response = json.loads(regular)
         except ValueError:
             return finals, failure, "Proxy returned neither an Images JSON response nor image SSE events."
+        record_response_model(response, models)
         if mapping and not (isinstance(response, dict) and response.get("error")):
             return finals + mapped_json(response, mapping), failure, None
         if not isinstance(response, dict):
@@ -766,6 +769,7 @@ def run(args, *, announce=True):
         polling = None
     mapping = args.result_mapping
     buffered = mapping is not None and "event" not in mapping
+    models = set()
     opts = [curl, "-q", "--globoff", "--silent", "--show-error", "--no-buffer", "--fail-with-body",
             "--proto", "=http,https", "--connect-timeout", "10", "--max-time", str(args.timeout), "--header", "@-"]
     if loopback:
@@ -822,21 +826,32 @@ def run(args, *, announce=True):
                             raw.write(safe)
                         failure = invalid = None
                     else:
-                        finals, failure, invalid = read_response(process.stdout, raw, curl, args, secrets, announce)
+                        finals, failure, invalid = read_response(process.stdout, raw, curl, args, secrets, announce, models)
                 except BaseException:
                     process.kill()
                     raise
                 status = process.wait()
+    if buffered and status == 22 and len(mapped) <= 65_536:
+        try:
+            response_body = json.loads(mapped)
+        except (ValueError, UnicodeError):
+            response_body = None
+        if isinstance(response_body, dict):
+            detail = response_body.get("detail") or response_body.get("message")
+            failure = (" ".join(detail.split())[:600] if isinstance(detail, str)
+                       else error_text(response_body) if response_body.get("error") else None)
     if failure:
         for secret in secrets:
             failure = failure.replace(secret, "[redacted]")
         raise ValueError(failure)
     if status:
+        if status == 7:
+            raise ValueError(f"Could not connect to the configured endpoint ({urlsplit(base).netloc}).")
         raise ValueError(f"curl exited with status {status}.")
     if invalid:
         raise ValueError(invalid)
     if buffered:
-        finals = mapped_items(mapped, mapping)
+        finals = mapped_items(mapped, mapping, models)
     if not finals:
         raise ValueError("The request ended without a completed image.")
     results = []
@@ -862,6 +877,11 @@ def run(args, *, announce=True):
         results.append((path, data))
     for path, data in results:
         save_bytes(path, data, announce)
+    report_provider_model = getattr(args, "report_provider_model", None)
+    if report_provider_model and args.command in {"generate", "edit"} and len(models) == 1:
+        model = next(iter(models))
+        if not any(secret in model for secret in secrets):
+            report_provider_model(model)
     return [path.resolve() for path, _ in results]
 
 

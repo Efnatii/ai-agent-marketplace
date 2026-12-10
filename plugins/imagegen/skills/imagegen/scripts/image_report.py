@@ -118,7 +118,7 @@ def observe(step, args, planning):
                 if isinstance(model := options.get("model"), str):
                     entry["model"] = short(model)
                 for field in ("prompt", "text", "input"):
-                    if isinstance(value := options.get(field), str) and value.strip():
+                    if isinstance(value := options.get(field, configured.query.get(field)), str) and value.strip():
                         entry["prompt"] = short(value, 3200)
                         break
                 entry["settings"] = settings(options, REQUEST_SETTINGS)

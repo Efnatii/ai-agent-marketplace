@@ -34454,7 +34454,7 @@ function toError(value) {
 import { open as open2, stat } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-var previewLimit = 1024 * 1024;
+var previewLimit = 40 * 1024;
 var inlineTypes = /* @__PURE__ */ new Set([
   "image/png",
   "image/jpeg",
@@ -34611,7 +34611,8 @@ function stepDetails(step, dryRun, title2) {
   if (step.description && step.description !== title2) rows.push([null, step.description]);
   if (step.after.length) rows.push(["\u0417\u0430\u0432\u0438\u0441\u0438\u0442 \u043E\u0442 \u0448\u0430\u0433\u043E\u0432", step.after.join(", ")]);
   if (step.prompt) rows.push(["\u0417\u0430\u043F\u0440\u043E\u0441 \u043A \u043C\u043E\u0434\u0435\u043B\u0438", step.prompt]);
-  if (step.model) rows.push(["\u041C\u043E\u0434\u0435\u043B\u044C", step.model]);
+  if (step.model && step.model !== step.provider_model) rows.push(["\u0417\u0430\u043F\u0440\u043E\u0448\u0435\u043D\u043D\u0430\u044F \u043C\u043E\u0434\u0435\u043B\u044C", step.model]);
+  if (step.provider_model) rows.push(["\u041C\u043E\u0434\u0435\u043B\u044C \u0432 \u043E\u0442\u0432\u0435\u0442\u0435", step.provider_model]);
   if (step.profile) rows.push(["\u041F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435", step.profile]);
   if (step.preset) rows.push(["\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 \u0438\u0437 \u043F\u0440\u043E\u0444\u0438\u043B\u044F", step.preset]);
   if (step.method) {
@@ -34686,7 +34687,7 @@ function composeReport(data, call, steps, files) {
   }
   return { text: plain.join("\n"), markdown: formatted.join("\n") };
 }
-async function makeReport(data, call, steps = [], thumbnail = null) {
+async function makeReport(data, call, steps = [], thumbnails = {}) {
   const outputs = await outputFiles(data);
   const showPreviews = !data.error && call.preview !== false;
   const sizes = new Intl.NumberFormat("ru", { maximumFractionDigits: 1 });
@@ -34717,11 +34718,14 @@ ${localLink(`\u041E\u0442\u043A\u0440\u044B\u0442\u044C ${file2.name}`, file2.pa
   let remaining = previewLimit;
   if (showPreviews) {
     for (const output2 of outputs) {
-      const preview = await previewFile(output2, remaining) ?? (output2.kind === "image" && output2.path === data.result && thumbnail && remaining >= Buffer.byteLength(thumbnail, "base64") ? { data: thumbnail, mimeType: "image/png" } : null);
+      const original = await previewFile(output2, remaining);
+      const thumbnail = thumbnails[output2.path];
+      const preview = original ?? (thumbnail && remaining >= Buffer.byteLength(thumbnail.data, "base64") ? thumbnail : null);
       if (preview) {
         report.content.push({ type: output2.kind, ...preview });
         remaining -= Buffer.byteLength(preview.data, "base64");
-      } else {
+      }
+      if (!original) {
         report.content.push({
           type: "resource_link",
           uri: pathToFileURL(output2.path).href,
@@ -34820,7 +34824,7 @@ var runInput = external_exports.strictObject({
   save_as_template: templateName.optional().describe("Save the supplied pipeline or file to this existing Template Creator template."),
   expected_sha256: external_exports.string().regex(/^[0-9a-f]{64}$/).optional().describe("Current SHA-256 for an explicitly requested replacement when saving."),
   template_args: bindingList.optional().describe("Invocation template bindings as ALIAS=artifact-template-NAME strings."),
-  workdir: directory.optional().describe("Existing absolute directory for relative paths. Required except when using file."),
+  workdir: directory.optional().describe("Existing absolute directory for relative paths. Omit for a configured output directory or when using the JSON file directory. Use absolute input filenames with the configured directory."),
   tools_dir: directory.optional(),
   templates_dir: directory.optional(),
   profile: text.optional().describe("Existing provider profile. Omit to use the saved connection or the pipeline profile."),
@@ -34918,15 +34922,17 @@ function makeServer() {
     name: "imagegen",
     title: "\u0413\u0435\u043D\u0435\u0440\u0430\u0446\u0438\u044F \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0439",
     version: manifest.version,
-    icons
+    // Codex includes server info with each result. Keep the PNG fallback on the tool descriptor.
+    icons: [icons[0]]
   }, {
     instructions: "For standard calls use ImageGen js directly. Read imagegen://library for recipe parameters and imagegen://guide/pipelines when composing a custom pipeline. Use the default report for visible calls and output_format=raw for automation."
   });
   registerTool(server, "js", {
     title: "\u0412\u044B\u043F\u043E\u043B\u043D\u0438\u0442\u044C \u043C\u0435\u0434\u0438\u0430\u0440\u0435\u0446\u0435\u043F\u0442",
     description: [
-      'Generate, edit, import or process media. For a standard image call use tool="generate-image" and args=["brief=\u2026","out=new.png"]. Pass an existing absolute workdir and a short title.',
-      'When the user asks for Nano Banana 3 (Nano Banano 3, \u041D\u0430\u043D\u043E \u0411\u0430\u043D\u0430\u043D\u0430 3, gemini-nano-banana-3) or Google Search AI Mode, use Browser in the existing Google AI Mode tab and pass the exported local image to tool="import-image" with args=["source=ABSOLUTE_PATH","out=new.jpg"]. Match the extension to the exported format. Use a confirmed Gemini connection only when the user explicitly selects API access. OpenCodex cannot verify this model.',
+      'Generate, edit, import or process media. For a standard image call use tool="generate-image", args=["brief=\u2026","out=new.png"], and a short title.',
+      process.env.IMAGEGEN_MCP_WORKDIR ? "A default output directory is configured. For standard calls omit workdir and pass absolute paths to existing input files. Call the recipe directly." : "Pass an existing absolute workdir unless the JSON file supplies its directory.",
+      'For a quick edit use tool="edit-image" with source, brief and out. To resize a local image use tool="resize-image" with source, width, height and out. The ImageGen skill lists built-in recipes, including provider-specific recipes. Call them directly or nest them as an op="tool" step.',
       "For custom workflows pass a named tool, a template, a local JSON file or an inline pipeline with NAME=VALUE arguments. Scripts take positional arguments. Use save_as_template to retain a recipe. The default result contains one report and separate media blocks."
     ].join(" "),
     inputSchema: runInput,
@@ -34942,7 +34948,12 @@ function makeServer() {
     if (call.file) call.file = localFile(call.file);
     if (call.save_as_template) return saveRecipe(call, signal);
     if (call.expected_sha256) throw new Error("expected_sha256 is only used with save_as_template.");
-    if (!call.file && !call.workdir) throw new Error("workdir is required except when using a JSON file.");
+    if (!call.file && !call.workdir) {
+      const defaultWorkdir = process.env.IMAGEGEN_MCP_WORKDIR;
+      if (!defaultWorkdir) throw new Error("Pass workdir, use a JSON file, or set IMAGEGEN_MCP_WORKDIR.");
+      if (!path2.isAbsolute(defaultWorkdir)) throw new Error("IMAGEGEN_MCP_WORKDIR must be an absolute directory.");
+      call.workdir = defaultWorkdir;
+    }
     if (call.script?.file?.startsWith("file://")) call.script.file = localFile(call.script.file);
     const { data, preview, report_steps: steps } = await worker("pipeline", call, signal);
     return makeReport(data, call, steps, preview);

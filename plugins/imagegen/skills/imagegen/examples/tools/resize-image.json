@@ -1,0 +1,18 @@
+{
+  "description": "Меняет размер локального изображения. Режим contain сохраняет пропорции.",
+  "vars": {
+    "source": null,
+    "width": null,
+    "height": null,
+    "fit": "contain",
+    "out": null
+  },
+  "steps": [
+    {
+      "id": "resize",
+      "op": "raster",
+      "description": "Подгоняет исходное изображение под указанные размеры.",
+      "args": ["resize", "--image={{source}}", "--width={{width}}", "--height={{height}}", "--fit={{fit}}", "--out={{out}}"]
+    }
+  ]
+}

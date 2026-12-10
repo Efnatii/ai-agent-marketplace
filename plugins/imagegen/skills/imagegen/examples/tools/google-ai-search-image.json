@@ -1,0 +1,24 @@
+{
+  "description": "Генерирует изображение через Google Search AI Mode (Nano Banana 3, где модель доступна) с подключённым браузерным мостом.",
+  "vars": {
+    "brief": null,
+    "out": null,
+    "relay": "http://127.0.0.1:15551"
+  },
+  "steps": [
+    {
+      "id": "image",
+      "op": "request",
+      "description": "Передаёт описание в Google Search через браузерный мост и сохраняет изображение в полученном формате.",
+      "args": [
+        "--config={{tool_dir}}/../google-ai-search-relay.json",
+        "--base-url={{relay}}",
+        "--method=GET",
+        "--route=/generate_image",
+        "--query=prompt={{brief}}",
+        "--binary",
+        "--out={{out}}"
+      ]
+    }
+  ]
+}
