@@ -34926,7 +34926,7 @@ function makeServer() {
     title: "\u0412\u044B\u043F\u043E\u043B\u043D\u0438\u0442\u044C \u043C\u0435\u0434\u0438\u0430\u0440\u0435\u0446\u0435\u043F\u0442",
     description: [
       'Generate, edit, import or process media. For a standard image call use tool="generate-image" and args=["brief=\u2026","out=new.png"]. Pass an existing absolute workdir and a short title.',
-      'When the user selects Google Search AI Mode, use Browser in its existing tab and pass the exported local image to tool="import-image" with args=["source=ABSOLUTE_PATH","out=new.jpg"]. Match the output extension to the exported image format.',
+      'When the user asks for Nano Banana 3 (Nano Banano 3, \u041D\u0430\u043D\u043E \u0411\u0430\u043D\u0430\u043D\u0430 3, gemini-nano-banana-3) or Google Search AI Mode, use Browser in the existing Google AI Mode tab and pass the exported local image to tool="import-image" with args=["source=ABSOLUTE_PATH","out=new.jpg"]. Match the extension to the exported format. Use a confirmed Gemini connection only when the user explicitly selects API access. OpenCodex cannot verify this model.',
       "For custom workflows pass a named tool, a template, a local JSON file or an inline pipeline with NAME=VALUE arguments. Scripts take positional arguments. Use save_as_template to retain a recipe. The default result contains one report and separate media blocks."
     ].join(" "),
     inputSchema: runInput,
