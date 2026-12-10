@@ -1,0 +1,27 @@
+{
+  "description": "Reuse template-variant twice to compare two briefs with the same template.",
+  "vars": {
+    "first": null,
+    "second": null,
+    "first_out": "variant-a.png",
+    "second_out": "variant-b.png"
+  },
+  "templates": { "style": null },
+  "steps": [
+    {
+      "id": "a",
+      "op": "tool",
+      "tool": "template-variant",
+      "templates": { "style": "{{template_ids.style}}" },
+      "vars": { "brief": "{{first}}", "out": "{{first_out}}" }
+    },
+    {
+      "id": "b",
+      "op": "tool",
+      "tool": "template-variant",
+      "templates": { "style": "{{template_ids.style}}" },
+      "vars": { "brief": "{{second}}", "out": "{{second_out}}" }
+    }
+  ],
+  "result": "a"
+}

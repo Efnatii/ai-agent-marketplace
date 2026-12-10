@@ -1,0 +1,9 @@
+{
+  "description": "Сгенерировать исходник и получить квадратную JPEG-миниатюру.",
+  "vars": {"brief":null,"stem":"render","size":"512"},
+  "steps": [
+    {"id":"render","op":"generate","args":["--prompt","{{brief}}","--out","{{stem}}.png"]},
+    {"id":"preview","op":"raster","args":["resize","--image","{{steps.render}}","--width","{{size}}","--height","{{size}}","--fit","cover","--out","{{stem}}-preview.jpg"]}
+  ],
+  "result": "preview"
+}

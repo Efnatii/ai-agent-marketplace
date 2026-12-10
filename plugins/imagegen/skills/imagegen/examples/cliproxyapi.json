@@ -1,0 +1,9 @@
+{
+  "profile": "cliproxyapi",
+  "model": "gpt-image-2.6",
+  "timeout": 300,
+  "parameters": {
+    "output_format": "png",
+    "quality": "low"
+  }
+}

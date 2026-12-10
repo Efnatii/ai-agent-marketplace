@@ -1,0 +1,10 @@
+{
+  "profile": "opencodex",
+  "auth": "codex",
+  "model": "gpt-image-2",
+  "timeout": 180,
+  "mask_output": "preserve",
+  "parameters": {
+    "output_format": "png"
+  }
+}

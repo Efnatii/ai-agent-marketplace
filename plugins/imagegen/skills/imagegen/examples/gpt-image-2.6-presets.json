@@ -1,0 +1,22 @@
+{
+  "profile": "codex",
+  "model": "gpt-image-2.6-flare",
+  "presets": {
+    "gif": {
+      "parameters": {"output_format": "gif", "frame_count": 6, "frame_duration_ms": 200}
+    },
+    "svg": {
+      "parameters": {"output_format": "svg"}
+    },
+    "draft": {
+      "parameters": {"quality": "low", "complexity": "low", "output_format": "jpeg"}
+    },
+    "transparent": {
+      "parameters": {"background": "transparent", "output_format": "png"}
+    },
+    "final": {
+      "model": "gpt-image-2.6-sunburst",
+      "parameters": {"quality": "max", "complexity": "high"}
+    }
+  }
+}

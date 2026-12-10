@@ -1,0 +1,21 @@
+{
+  "description": "Generate a draft and edit it using a separate instruction.",
+  "vars": {
+    "brief": null,
+    "revision": null,
+    "draft": "draft.png",
+    "out": "result.png"
+  },
+  "steps": [
+    {
+      "id": "draft",
+      "op": "generate",
+      "args": ["--prompt={{brief}}", "--out", "{{draft}}"]
+    },
+    {
+      "id": "finish",
+      "op": "edit",
+      "args": ["--image", "{{steps.draft}}", "--prompt={{revision}}", "--out", "{{out}}"]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "command": [
+    "powershell.exe", "-NoProfile", "-NonInteractive", "-File", "{{adapter_dir}}/../scripts/Resize-ImageGen.ps1",
+    "-Source", "{{source}}", "-Width", "{{width}}", "-Out", "{{out}}"
+  ],
+  "dependencies": ["../scripts/Resize-ImageGen.ps1"],
+  "timeout": 30
+}

@@ -1,0 +1,17 @@
+{
+  "description": "Generate an image from a personal Template Creator ImageGen template.",
+  "vars": {
+    "brief": null,
+    "out": "result.png"
+  },
+  "templates": {
+    "style": null
+  },
+  "steps": [
+    {
+      "id": "variant",
+      "op": "generate",
+      "args": ["--reference", "{{templates.style}}", "--prompt={{brief}}", "--out", "{{out}}"]
+    }
+  ]
+}

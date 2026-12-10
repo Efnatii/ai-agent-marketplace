@@ -1,0 +1,10 @@
+{
+  "description": "Сделать WebP, JPEG-миниатюру и JSON с параметрами исходника без сетевого вызова.",
+  "vars": {"source":null,"stem":"image","width":"640"},
+  "steps": [
+    {"id":"inspect","op":"raster","args":["inspect","--image","{{source}}","--response","{{stem}}-info.json"]},
+    {"id":"web","op":"raster","args":["resize","--image","{{source}}","--width","{{width}}","--out","{{stem}}-web.webp"]},
+    {"id":"thumbnail","op":"raster","args":["resize","--image","{{source}}","--width","{{width}}","--out","{{stem}}-thumb.jpg"]}
+  ],
+  "result": "web"
+}

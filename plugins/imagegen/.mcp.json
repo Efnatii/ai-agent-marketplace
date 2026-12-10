@@ -1,0 +1,33 @@
+{
+  "mcpServers": {
+    "imagegen": {
+      "command": "node",
+      "args": ["./server.mjs"],
+      "cwd": ".",
+      "startup_timeout_sec": 20,
+      "tool_timeout_sec": 1800,
+      "env_vars": [
+        "CODEX_HOME",
+        "IMAGEGEN_CONFIG",
+        "IMAGEGEN_MCP_TMP",
+        "IMAGEGEN_MCP_PYTHON",
+        "IMAGEGEN_PYTHON",
+        "IMAGEGEN_FFMPEG_DIR",
+        "IMAGEGEN_TOOLS_DIR",
+        "IMAGEGEN_BASE_URL",
+        "IMAGEGEN_MODEL",
+        "IMAGEGEN_API_KEY",
+        "OPENCODEX_BASE_URL",
+        "OPENCODEX_API_AUTH_TOKEN",
+        "OPENCODEX_IMAGE_MODEL",
+        "OPENAI_API_KEY",
+        "OPENAI_BASE_URL",
+        "OPENAI_IMAGE_MODEL",
+        "CLIPROXYAPI_API_KEY",
+        "CLIPROXYAPI_CONFIG",
+        "CLIPROXYAPI_BASE_URL",
+        "CLIPROXYAPI_IMAGE_MODEL"
+      ]
+    }
+  }
+}
