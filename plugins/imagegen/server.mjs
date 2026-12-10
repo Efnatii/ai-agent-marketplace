@@ -34658,6 +34658,12 @@ function composeReport(data, call, steps, files) {
   };
   if (data.error) {
     add("\u041E\u0448\u0438\u0431\u043A\u0430 ImageGen", [[null, data.error]]);
+  } else if (data.catalog) {
+    const { profile, models, listed_count: listedCount } = data.catalog;
+    const rows = [["\u041C\u043E\u0434\u0435\u043B\u0435\u0439 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0439", String(models.length)], ["\u0412\u0441\u0435\u0433\u043E \u0437\u0430\u043F\u0438\u0441\u0435\u0439 \u043F\u0440\u043E\u0432\u0430\u0439\u0434\u0435\u0440\u0430", String(listedCount)]];
+    for (const model of models) rows.push([null, `\u2022 ${model.id}`]);
+    if (!models.length) rows.push([null, "\u0412 \u043A\u0430\u0442\u0430\u043B\u043E\u0433\u0435 \u044D\u0442\u043E\u0433\u043E \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u044F \u043D\u0435\u0442 \u0437\u0430\u043F\u0438\u0441\u0435\u0439 \u0434\u043B\u044F \u043C\u043E\u0434\u0435\u043B\u0435\u0439 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0439."]);
+    add(`\u041C\u043E\u0434\u0435\u043B\u0438 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0439 \xB7 ${profile}`, rows);
   } else if (data.template && data.pipeline_file) {
     const action = { saved: "\u0420\u0435\u0446\u0435\u043F\u0442 \u0434\u043E\u0431\u0430\u0432\u043B\u0435\u043D", updated: "\u0420\u0435\u0446\u0435\u043F\u0442 \u043E\u0431\u043D\u043E\u0432\u043B\u0451\u043D", already_saved: "\u0420\u0435\u0446\u0435\u043F\u0442 \u0443\u0436\u0435 \u0432 \u0448\u0430\u0431\u043B\u043E\u043D\u0435" };
     add(action[data.status], [["\u0428\u0430\u0431\u043B\u043E\u043D", data.template], ["\u0424\u0430\u0439\u043B \u0440\u0435\u0446\u0435\u043F\u0442\u0430", data.pipeline_file]]);
@@ -34813,6 +34819,7 @@ var outputFormat = external_exports.enum(["report", "raw"]).optional().describe(
 var runInput = external_exports.strictObject({
   title,
   output_format: outputFormat,
+  list_models: external_exports.literal(true).optional().describe("Read image model IDs from the selected provider catalog. Use with title and optionally profile or config."),
   pipeline: pipelineSchema.optional().describe("Inline JSON recipe. Choose one source: pipeline, file, tool, template or script."),
   file: pathname.optional().describe("Absolute local path or file:// URI of a UTF-8 pipeline JSON file."),
   tool: toolName.optional().describe("Name of a saved recipe from the catalog."),
@@ -34933,6 +34940,7 @@ function makeServer() {
       'Generate, edit, import or process media. For a standard image call use tool="generate-image", args=["brief=\u2026","out=new.png"], and a short title.',
       process.env.IMAGEGEN_MCP_WORKDIR ? "A default output directory is configured. For standard calls omit workdir and pass absolute paths to existing input files. Call the recipe directly." : "Pass an existing absolute workdir unless the JSON file supplies its directory.",
       'For a quick edit use tool="edit-image" with source, brief and out. To resize a local image use tool="resize-image" with source, width, height and out. The ImageGen skill lists built-in recipes, including provider-specific recipes. Call them directly or nest them as an op="tool" step.',
+      'Use list_models=true to read the selected provider catalog. To select a specific OpenAI API model, pass profile="openai" and the model ID with a generation or edit recipe.',
       "For custom workflows pass a named tool, a template, a local JSON file or an inline pipeline with NAME=VALUE arguments. Scripts take positional arguments. Use save_as_template to retain a recipe. The default result contains one report and separate media blocks."
     ].join(" "),
     inputSchema: runInput,
@@ -34942,6 +34950,12 @@ function makeServer() {
       "openai/toolInvocation/invoked": "\u041A\u043E\u043D\u0432\u0435\u0439\u0435\u0440 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0439 \u0432\u044B\u043F\u043E\u043B\u043D\u0435\u043D"
     }
   }, async (call, signal) => {
+    if (call.list_models) {
+      const { title: title2, list_models, profile, config: config2, ...extra } = call;
+      if (Object.keys(extra).length) throw new Error("Use list_models with title, profile or config, and optional output_format.");
+      const { data: data2 } = await worker("models", { profile, config: config2 }, signal);
+      return makeReport(data2, { title: title2, preview: false });
+    }
     if ([call.pipeline, call.file, call.tool, call.template, call.script].filter(Boolean).length !== 1) {
       throw new Error("Pass exactly one of pipeline, file, tool, template or script.");
     }
