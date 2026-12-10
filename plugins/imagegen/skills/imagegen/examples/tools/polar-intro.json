@@ -1,0 +1,108 @@
+{
+  "description": "Готовит короткую заставку MP4, обложку PNG и отдельную дорожку MP3 по текстовому описанию.",
+  "vars": {
+    "brief": null,
+    "width": "640",
+    "height": "360",
+    "seconds": "3",
+    "fps": "24",
+    "sample_rate": "44100",
+    "output_dir": "polar-intro"
+  },
+  "steps": [
+    {
+      "id": "picture",
+      "op": "generate",
+      "args": [
+        "--prompt={{brief}}",
+        "--size=1536x1024",
+        "--quality=medium",
+        "--format=png",
+        "--out={{output_dir}}/Исходное-изображение.png"
+      ],
+      "description": "Генерирует исходное изображение по переданному описанию."
+    },
+    {
+      "id": "score",
+      "op": "script",
+      "script": {
+        "language": "javascript",
+        "code": "import { mkdirSync, writeFileSync } from 'node:fs';\nimport { dirname } from 'node:path';\n\nconst [seconds, sampleRate] = process.argv.slice(2).map(Number);\nconst samples = Math.round(seconds * sampleRate);\nconst payload = Buffer.alloc(44 + samples * 2);\npayload.write('RIFF', 0);\npayload.writeUInt32LE(payload.length - 8, 4);\npayload.write('WAVEfmt ', 8);\npayload.writeUInt32LE(16, 16);\npayload.writeUInt16LE(1, 20);\npayload.writeUInt16LE(1, 22);\npayload.writeUInt32LE(sampleRate, 24);\npayload.writeUInt32LE(sampleRate * 2, 28);\npayload.writeUInt16LE(2, 32);\npayload.writeUInt16LE(16, 34);\npayload.write('data', 36);\npayload.writeUInt32LE(samples * 2, 40);\nconst voices = [110, 164.81, 220, 261.63, 329.63];\nfor (let index = 0; index < samples; index++) {\n  const time = index / sampleRate;\n  const envelope = Math.min(1, time / 0.55, (seconds - time) / 0.7);\n  const chord = voices.reduce((value, frequency, voice) =>\n    value + Math.sin(2 * Math.PI * frequency * time + voice * 0.45) * (0.062 - voice * 0.008), 0);\n  const pulse = 0.84 + 0.16 * Math.sin(2 * Math.PI * time * 0.75);\n  payload.writeInt16LE(Math.round(32767 * envelope * pulse * chord), 44 + 2 * index);\n}\nconst output = process.env.IMAGEGEN_OUT;\nmkdirSync(dirname(output), { recursive: true });\nwriteFileSync(output, payload);\n",
+        "out": "{{output_dir}}/Синтез-звука.wav"
+      },
+      "args": [
+        "{{seconds}}",
+        "{{sample_rate}}"
+      ],
+      "description": "Синтезирует оригинальный аккорд WAV из длительности и частоты дискретизации."
+    },
+    {
+      "id": "poster",
+      "op": "script",
+      "script": {
+        "language": "python",
+        "code": "from PIL import Image, ImageOps\nimport os, sys\nfrom pathlib import Path\n\nsource, width, height = sys.argv[1:]\nwith Image.open(Path(source)) as image:\n    poster = ImageOps.fit(image.convert(\"RGB\"), (int(width), int(height)), Image.Resampling.LANCZOS)\n    poster.save(os.environ[\"IMAGEGEN_OUT\"], optimize=True)\n",
+        "inputs": [
+          "{{steps.picture}}"
+        ],
+        "out": "{{output_dir}}/Обложка.png"
+      },
+      "args": [
+        "{{steps.picture}}",
+        "{{width}}",
+        "{{height}}"
+      ],
+      "description": "Кадрирует изображение до размеров заставки."
+    },
+    {
+      "id": "motion",
+      "op": "script",
+      "script": {
+        "language": "python",
+        "code": "import os\nfrom pathlib import Path\nimport shutil\nimport subprocess\nimport sys\nfrom PIL import Image\n\nsource, seconds, rate = sys.argv[1:]\nfps = int(rate)\nframes = round(float(seconds) * fps)\nwith Image.open(source) as image:\n    base = image.convert(\"RGB\")\nwidth, height = base.size\nffmpeg_dir = os.environ.get(\"IMAGEGEN_FFMPEG_DIR\")\nexecutable = str(Path(ffmpeg_dir) / (\"ffmpeg.exe\" if os.name == \"nt\" else \"ffmpeg\")) if ffmpeg_dir else shutil.which(\"ffmpeg\")\nif not executable:\n    raise RuntimeError(\"FFmpeg is required to encode the animation.\")\nPath(os.environ[\"IMAGEGEN_OUT\"]).parent.mkdir(parents=True, exist_ok=True)\ncommand = [executable, \"-v\", \"error\", \"-f\", \"rawvideo\", \"-pix_fmt\", \"rgb24\", \"-s\", f\"{width}x{height}\", \"-r\", str(fps), \"-i\", \"pipe:0\",\n           \"-an\", \"-c:v\", \"libx264\", \"-pix_fmt\", \"yuv420p\", \"-movflags\", \"+faststart\", os.environ[\"IMAGEGEN_OUT\"]]\nwith subprocess.Popen(command, stdin=subprocess.PIPE, creationflags=getattr(subprocess, \"CREATE_NO_WINDOW\", 0)) as writer:\n    for frame in range(frames):\n        progress = frame / max(1, frames - 1)\n        eased = progress * progress * (3 - 2 * progress)\n        zoom = 1 + .15 * eased\n        crop_width, crop_height = round(width / zoom), round(height / zoom)\n        x = round((width - crop_width) * .55)\n        y = round((height - crop_height) * .42)\n        still = base.crop((x, y, x + crop_width, y + crop_height)).resize((width, height), Image.Resampling.LANCZOS)\n        writer.stdin.write(still.tobytes())\n    writer.stdin.close()\n    if writer.wait() != 0:\n        raise RuntimeError(\"Video encoding failed.\")\n",
+        "inputs": [
+          "{{steps.poster}}"
+        ],
+        "out": "{{output_dir}}/Анимация-без-звука.mp4"
+      },
+      "args": [
+        "{{steps.poster}}",
+        "{{seconds}}",
+        "{{fps}}"
+      ],
+      "description": "Строит плавное движение камеры и кодирует видеоряд."
+    },
+    {
+      "id": "video",
+      "op": "media",
+      "args": [
+        "mux",
+        "--input={{steps.motion}}",
+        "--audio={{steps.score}}",
+        "--out={{output_dir}}/Полярный-свет.mp4"
+      ],
+      "description": "Объединяет видеоряд и синтезированную звуковую дорожку."
+    },
+    {
+      "id": "audio",
+      "op": "media",
+      "args": [
+        "transcode",
+        "--input={{steps.video}}",
+        "--out={{output_dir}}/Полярный-свет.mp3"
+      ],
+      "description": "Извлекает звук из готового ролика в MP3."
+    },
+    {
+      "id": "verify",
+      "op": "media",
+      "args": [
+        "inspect",
+        "--input={{steps.video}}",
+        "--response={{output_dir}}/Потоки-видео.json"
+      ],
+      "description": "Фиксирует параметры видео и аудиопотоков."
+    }
+  ],
+  "result": "video"
+}
