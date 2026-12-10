@@ -1,0 +1,20 @@
+{
+  "description": "Проверяет и сохраняет локальный растр в исходном формате, например из Браузера.",
+  "vars": {
+    "source": null,
+    "out": null
+  },
+  "steps": [
+    {
+      "id": "import",
+      "op": "script",
+      "description": "Проверяет формат входного изображения и переносит файл побайтно.",
+      "script": {
+        "file": "{{tool_dir}}/../../scripts/import_image.py",
+        "inputs": ["{{source}}"],
+        "out": "{{out}}"
+      },
+      "args": ["{{source}}"]
+    }
+  ]
+}
