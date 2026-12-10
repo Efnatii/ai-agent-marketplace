@@ -31,21 +31,37 @@ def bindings(values, flag):
     return result
 
 
-def preview(result):
-    path = Path(result["result"])
-    if path.suffix.lower() not in {".png", ".jpg", ".jpeg", ".gif", ".webp"}:
-        return None
-    from PIL import Image
+def image_preview(path):
+    from PIL import Image, ImageOps
     try:
         with Image.open(path) as image:
-            image.thumbnail((480, 480), Image.Resampling.LANCZOS)
-            thumbnail = BytesIO()
-            image.convert("RGBA").save(thumbnail, format="PNG", optimize=True)
-            if thumbnail.tell() <= 256 * 1024:
-                return base64.b64encode(thumbnail.getvalue()).decode("ascii")
+            source = ImageOps.exif_transpose(image)
+            for edge in (320, 224, 160, 112):
+                source.thumbnail((edge, edge), Image.Resampling.LANCZOS)
+                thumbnail = BytesIO()
+                source.save(thumbnail, format="WEBP", quality=72)
+                if thumbnail.tell() <= 8 * 1024:
+                    return {"data": base64.b64encode(thumbnail.getvalue()).decode("ascii"),
+                            "mimeType": "image/webp"}
     except (OSError, ValueError, Image.DecompressionBombError):
         return None
     return None
+
+
+def image_previews(result):
+    candidates = [result["result"]]
+    for step in result["steps"].values():
+        candidates.extend(step.get("paths", [step["path"]]))
+    previews = {}
+    for file in dict.fromkeys(candidates):
+        path = Path(file)
+        if path.suffix.lower() not in {".png", ".jpg", ".jpeg", ".gif", ".webp", ".avif", ".bmp"}:
+            continue
+        if (thumbnail := image_preview(path)) is not None:
+            previews[file] = thumbnail
+            if len(previews) == 4:
+                break
+    return previews
 
 
 def pipeline(call):
@@ -78,7 +94,10 @@ def pipeline(call):
     steps = {}
 
     def observe_step(step, parsed, planning):
-        steps[step.name] = observe(step, parsed, planning)
+        entry = observe(step, parsed, planning)
+        steps[step.name] = entry
+        if not planning and parsed.command in {"generate", "edit"}:
+            parsed.report_provider_model = lambda model: entry.update(provider_model=model)
 
     result = run_pipeline(
         arguments(argv), arguments, run, is_image_url, output_paths, validate_request,
@@ -86,8 +105,8 @@ def pipeline(call):
         template_reference=str(reference) if reference else None,
         observe_step=observe_step,
     )
-    thumbnail = preview(result) if call.get("preview", True) and "result" in result else None
-    return {"data": result, "preview": thumbnail, "report_steps": list(steps.values())}
+    thumbnails = image_previews(result) if call.get("preview", True) and "result" in result else {}
+    return {"data": result, "preview": thumbnails, "report_steps": list(steps.values())}
 
 
 def library():

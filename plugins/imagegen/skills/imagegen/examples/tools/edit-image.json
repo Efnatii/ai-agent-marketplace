@@ -1,0 +1,16 @@
+{
+  "description": "Редактирует локальный исходник через выбранное или сохранённое подключение.",
+  "vars": {
+    "source": null,
+    "brief": null,
+    "out": null
+  },
+  "steps": [
+    {
+      "id": "image",
+      "op": "edit",
+      "description": "Использует исходное изображение как основу правки по описанию.",
+      "args": ["--reference={{source}}", "--prompt={{brief}}", "--out={{out}}"]
+    }
+  ]
+}
