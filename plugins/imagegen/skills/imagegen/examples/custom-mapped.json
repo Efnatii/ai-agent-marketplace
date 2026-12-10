@@ -1,0 +1,40 @@
+{
+  "profile": "custom",
+  "base_url": "https://images.example.com",
+  "model": "example-model",
+  "auth": "bearer",
+  "api_key_env": "MY_IMAGES_KEY",
+  "routes": {
+    "generations": "/render/create",
+    "edits": "/render/edit"
+  },
+  "query": {
+    "api-version": "1"
+  },
+  "parameters": {
+    "quality": "medium"
+  },
+  "request": {
+    "generations": {
+      "engine": {"$imagegen": "model"},
+      "input": {
+        "caption": {"$imagegen": "prompt"},
+        "quality": {"$imagegen": "options.quality"}
+      }
+    },
+    "edits": {
+      "engine": {"$imagegen": "model"},
+      "input": {
+        "caption": {"$imagegen": "prompt"},
+        "references": {"$imagegen": "image_urls"},
+        "mask": {"$imagegen": "mask"},
+        "quality": {"$imagegen": "options.quality"}
+      }
+    }
+  },
+  "result": {
+    "encoding": "base64",
+    "path": ["output", "images"],
+    "each": ["content"]
+  }
+}

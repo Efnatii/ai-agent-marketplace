@@ -1,0 +1,19 @@
+{
+  "profile": "custom",
+  "base_url": "https://images.example.invalid/v1",
+  "model": "your-image-model",
+  "auth": "bearer",
+  "api_key_env": "IMAGE_GATEWAY_API_KEY",
+  "routes": {
+    "models": "models",
+    "generations": "images/generations",
+    "edits": "images/edits"
+  },
+  "parameters": {
+    "output_format": "png"
+  },
+  "presets": {
+    "draft": {"parameters": {"quality": "low"}},
+    "thumbnail": {"parameters": {"size": "1024x1024", "output_format": "webp", "output_compression": 80}}
+  }
+}

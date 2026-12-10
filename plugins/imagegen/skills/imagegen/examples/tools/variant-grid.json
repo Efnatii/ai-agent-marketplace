@@ -1,0 +1,10 @@
+{
+  "description": "Сделать две независимые правки по одному референсу и собрать лист сравнения.",
+  "vars": {"source":null,"first":null,"second":null,"stem":"variants"},
+  "steps": [
+    {"id":"a","op":"edit","args":["--image","{{source}}","--prompt","{{first}}","--out","{{stem}}-a.png"]},
+    {"id":"b","op":"edit","args":["--image","{{source}}","--prompt","{{second}}","--out","{{stem}}-b.png"]},
+    {"id":"grid","op":"raster","args":["sheet","--image","{{steps.a}}","--image","{{steps.b}}","--columns","2","--out","{{stem}}-sheet.png"]}
+  ],
+  "result": "grid"
+}

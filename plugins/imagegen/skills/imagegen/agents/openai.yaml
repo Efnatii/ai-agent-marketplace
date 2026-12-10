@@ -1,0 +1,7 @@
+interface:
+  display_name: "Генерация изображений"
+  short_description: "Генерация, редактирование и обработка изображений по JSON"
+  icon_small: "./assets/imagegen-proxy-small.svg"
+  icon_large: "./assets/imagegen-proxy.png"
+  brand_color: "#172044"
+  default_prompt: "Используй $imagegen:imagegen, чтобы создать изображение через выбранный или сохранённый провайдер."

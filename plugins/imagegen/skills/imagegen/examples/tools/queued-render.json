@@ -1,0 +1,10 @@
+{
+  "description": "Отправить задание, дождаться готовности, скачать изображение. Контракт примера использует id и status.",
+  "vars": {"brief":null,"engine":null,"stem":"job","submit":"jobs","status":"jobs","asset":"assets","ready":"\"ready\"","failure":"\"failed\"","interval":"1","timeout":"120"},
+  "steps": [
+    {"id":"submit","op":"request","args":["--method","POST","--route","{{submit}}","--json-text","/caption={{brief}}","--json-text","/engine={{engine}}","--response","{{stem}}-submit.json"]},
+    {"id":"wait","op":"request","args":["--method","GET","--route","{{status}}/{{steps.submit.json./id}}","--until","/status={{ready}}","--fail-if","/status={{failure}}","--poll-interval","{{interval}}","--poll-timeout","{{timeout}}","--response","{{stem}}-status.json"]},
+    {"id":"download","op":"request","after":["wait"],"args":["--method","GET","--route","{{asset}}/{{steps.submit.json./id}}","--binary","--out","{{stem}}.png"]}
+  ],
+  "result": "download"
+}

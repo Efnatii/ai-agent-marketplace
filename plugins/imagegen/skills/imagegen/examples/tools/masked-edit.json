@@ -1,0 +1,10 @@
+{
+  "description": "Построить PNG-маску по прямоугольнику и изменить выделенную область у провайдера.",
+  "vars": {"source":null,"box":null,"brief":null,"stem":"edited"},
+  "steps": [
+    {"id":"source","op":"raster","args":["convert","--image","{{source}}","--out","{{stem}}-source.png"]},
+    {"id":"mask","op":"raster","args":["mask","--image","{{steps.source}}","--box","{{box}}","--out","{{stem}}-mask.png"]},
+    {"id":"edit","op":"edit","args":["--image","{{steps.source}}","--mask","{{steps.mask}}","--mask-output","preserve","--prompt","{{brief}}","--out","{{stem}}.png"]}
+  ],
+  "result": "edit"
+}

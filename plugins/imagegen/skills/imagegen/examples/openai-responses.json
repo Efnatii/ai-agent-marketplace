@@ -1,0 +1,17 @@
+{
+  "profile": "openai",
+  "operations": {
+    "respond": {
+      "method": "POST",
+      "route": "responses",
+      "result": {
+        "encoding": "base64",
+        "path": ["output"],
+        "match": {"type": "image_generation_call"},
+        "each": ["result"],
+        "event": {"type": "response.completed", "path": ["response"]}
+      }
+    },
+    "upload-reference": {"method": "POST", "route": "files"}
+  }
+}

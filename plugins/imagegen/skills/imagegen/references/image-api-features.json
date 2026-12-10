@@ -1,0 +1,58 @@
+{
+  "scope": "OpenAI Images API request features. Provider and account access are determined at runtime. Use the model ID exposed by the selected provider.",
+  "models": ["gpt-image-2.6-sunburst", "gpt-image-2.6-flare"],
+  "modes": {
+    "still": "generate --prompt TEXT --out image.png",
+    "gif": "generate --gif --frame-count 6 --frame-duration-ms 200 --prompt TEXT --out loop.gif",
+    "gif_from_reference": "edit --reference still.png --gif --prompt TEXT --out loop.gif",
+    "svg": "generate --svg --prompt TEXT --out icon.svg",
+    "transparent": "generate --format png --background transparent --prompt TEXT --out sticker.png",
+    "draft": "generate --quality low --complexity low --format jpeg --prompt TEXT --out draft.jpg",
+    "print": "generate --size 3840x2160 --quality max --complexity high --prompt TEXT --out print.png",
+    "edit": "edit --reference source.png --prompt TEXT --out edit.png",
+    "guided_edit": "edit --reference source.png --markup marks.png --prompt TEXT --out edit.png",
+    "masked_edit": "edit --reference source.png --mask mask.png --mask-output preserve --prompt TEXT --out edit.png",
+    "multiple_references": "edit --reference source.png --reference style.webp --prompt TEXT --out edit.png",
+    "batch": "generate --n 3 --prompt TEXT --out set.png",
+    "stream": "generate --stream --partial-images 2 --previews previews --prompt TEXT --out final.png",
+    "preset": "generate --preset NAME --prompt TEXT --out image.png"
+  },
+  "options": {
+    "model": "--model",
+    "prompt": "--prompt / --prompt-file",
+    "size": "--size",
+    "quality": "--quality",
+    "complexity": "--complexity",
+    "background": "--background",
+    "output_format": "--format / --gif / --svg",
+    "output_compression": "--output-compression",
+    "frame_count": "--frame-count",
+    "frame_duration_ms": "--frame-duration-ms",
+    "n": "--n",
+    "stream": "--stream",
+    "partial_images": "--partial-images",
+    "moderation": "--moderation",
+    "safety_identifier": "--safety-identifier",
+    "images": "--reference (repeatable, local file, HTTPS/data URL or file-id:ID)",
+    "mask": "--mask",
+    "markup": "--markup",
+    "input_fidelity": "--input-fidelity (on models with adjustable fidelity)",
+    "response": "--response (raw JSON or SSE, including usage when returned)",
+    "previews": "--previews",
+    "mask_output": "--mask-output",
+    "request_parameters": "--set FIELD=JSON",
+    "multipart_or_json": "--json",
+    "provider": "--config / --profile",
+    "preset": "--preset"
+  },
+  "limits": {
+    "gif": {"frames": [2, 16], "frame_duration_ms": [20, 2000], "edits": true, "mask": false, "streaming": false, "compression": false},
+    "svg": {"generation_only": true, "n": 1, "streaming": false, "compression": false},
+    "markup": {"edits_only": true, "local_format": "png", "mask": false}
+  },
+  "sources": [
+    "https://developers.openai.com/api/docs/guides/image-generation",
+    "https://developers.openai.com/api/reference/resources/images/methods/generate",
+    "https://developers.openai.com/api/reference/resources/images/methods/edit"
+  ]
+}

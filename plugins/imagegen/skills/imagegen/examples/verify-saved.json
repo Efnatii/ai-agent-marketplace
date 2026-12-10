@@ -1,0 +1,17 @@
+{
+  "target": {"provider": "saved-profile", "model": "gpt-image-2"},
+  "cases": [
+    {
+      "id": "png",
+      "argv": [
+        "generate", "--model", "gpt-image-2",
+        "--prompt", "One small blue paper elephant centered on ivory",
+        "--format", "png", "--out", "elephant.png", "--response", "api.json"
+      ],
+      "checks": [
+        {"type": "image", "path": "elephant.png", "equals": {"format": "PNG", "frames": 1}},
+        {"type": "files", "pattern": "elephant*.png", "count": 1}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "imagegen",
+  "version": "2.3.0-public.1",
+  "description": "Медиарецепты JSON с аргументами и скриптами обработки через один вызов MCP",
+  "keywords": [
+    "imagegen",
+    "OpenCodex",
+    "CLIProxyAPI",
+    "GPT Image",
+    "картинка",
+    "изображение",
+    "генерация"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Генерация изображений",
+    "shortDescription": "Генерация и обработка изображений по JSON",
+    "longDescription": "Один вызов запускает JSON-рецепт с аргументами или скрипт для обработки медиа. Рецепты можно сохранить в Template Creator.",
+    "category": "Productivity",
+    "brandColor": "#172044",
+    "composerIcon": "./skills/imagegen/assets/imagegen-proxy-small.svg",
+    "logo": "./skills/imagegen/assets/imagegen-proxy-small.svg",
+    "defaultPrompt": [
+      "Создай изображение через настроенный провайдер с помощью MCP «Генерация изображений»."
+    ]
+  }
+}
