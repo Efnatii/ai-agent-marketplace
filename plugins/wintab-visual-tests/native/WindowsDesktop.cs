@@ -316,7 +316,8 @@ public static class TestDesktop
     }
 
     public static object Launch(Guid active, Guid desktop, string executable, string[] arguments,
-        string directory, string windowClass, int timeoutMs, string actionDirectory)
+        string directory, string windowClass, int timeoutMs, string actionDirectory,
+        IDictionary<string, string> environment, string[] clearEnvironmentPrefixes, Guid testJob)
     {
         RegistryState();
         var shell = Shell();
@@ -328,56 +329,105 @@ public static class TestDesktop
             UseShellExecute = false, CreateNoWindow = true, WindowStyle = ProcessWindowStyle.Hidden,
             WorkingDirectory = directory, Arguments = String.Join(" ", (arguments ?? new string[0]).Select(Quote))
         };
+        if (clearEnvironmentPrefixes != null && clearEnvironmentPrefixes.Length > 0)
+        {
+            foreach (string key in info.EnvironmentVariables.Keys.Cast<string>().ToArray())
+            {
+                if (clearEnvironmentPrefixes.Any(prefix => key.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)))
+                    info.EnvironmentVariables.Remove(key);
+            }
+        }
+        foreach (var entry in environment)
+            info.EnvironmentVariables[entry.Key] = entry.Value;
         info.EnvironmentVariables.Remove("WINTAB_VISUAL_ACTION_DIR");
         if (!String.IsNullOrEmpty(actionDirectory))
             info.EnvironmentVariables["WINTAB_VISUAL_ACTION_DIR"] = actionDirectory;
-        using (var process = Process.Start(info))
+        var job = testJob == Guid.Empty ? null : TestProcessJob.Create(testJob);
+        Process process = null;
+        try
         {
+            process = job == null ? Process.Start(info) : job.Start(info, Quote(executable));
             int pid = process.Id;
-            try
+            long started = process.StartTime.ToUniversalTime().Ticks;
+            var timer = Stopwatch.StartNew();
+            while (timer.ElapsedMilliseconds < timeoutMs)
             {
-                long started = process.StartTime.ToUniversalTime().Ticks;
-                var timer = Stopwatch.StartNew();
-                while (timer.ElapsedMilliseconds < timeoutMs)
+                if (process.HasExited) throw new InvalidOperationException("Test process exited before presenting its own window.");
+                if (Fence(taskView, active, desktop).Foreground != state.Foreground)
+                    throw new InvalidOperationException("Foreground changed during launch. Test instance was stopped.");
+                var windows = WindowsOf(pid).Select(hwnd => Describe(manager, hwnd, pid))
+                    .Where(window => String.IsNullOrEmpty(windowClass) || window.ClassName == windowClass).ToArray();
+                if (windows.Length > 1)
+                    throw new InvalidOperationException("Several matching windows appeared. Choose a specific class.");
+                if (windows.Length == 1)
                 {
-                    if (process.HasExited) throw new InvalidOperationException("Test process exited before presenting its own window.");
-                    if (Fence(taskView, active, desktop).Foreground != state.Foreground)
-                        throw new InvalidOperationException("Foreground changed during launch. Test instance was stopped.");
-                    var windows = WindowsOf(pid).Select(hwnd => Describe(manager, hwnd, pid))
-                        .Where(window => String.IsNullOrEmpty(windowClass) || window.ClassName == windowClass).ToArray();
-                    if (windows.Length > 1)
-                        throw new InvalidOperationException("Several matching windows appeared. Choose a specific class.");
-                    if (windows.Length == 1)
+                    var hwnd = new IntPtr(windows[0].Hwnd);
+                    CheckProcess(pid, started);
+                    if (Owner(hwnd) != pid || Fence(taskView, active, desktop).Foreground != state.Foreground)
+                        throw new InvalidOperationException("Window ownership or foreground changed before placement.");
+                    if (windows[0].Desktop != desktop)
                     {
-                        var hwnd = new IntPtr(windows[0].Hwnd);
-                        CheckProcess(pid, started);
-                        if (Owner(hwnd) != pid || Fence(taskView, active, desktop).Foreground != state.Foreground)
-                            throw new InvalidOperationException("Window ownership or foreground changed before placement.");
-                        if (windows[0].Desktop != desktop)
+                        try { MoveOwnWindow(shell, taskView, desktop, hwnd); }
+                        catch (COMException e)
                         {
-                            try { MoveOwnWindow(shell, taskView, desktop, hwnd); }
-                            catch (COMException e)
-                            {
-                                if (e.ErrorCode != unchecked((int)0x8002802B)) throw;
-                                Thread.Sleep(45);
-                                continue;
-                            }
+                            if (e.ErrorCode != unchecked((int)0x8002802B)) throw;
+                            Thread.Sleep(45);
+                            continue;
                         }
-                        var observed = Describe(manager, hwnd, pid);
-                        if (Fence(taskView, active, desktop).Foreground != state.Foreground)
-                            throw new InvalidOperationException("Foreground changed during placement.");
-                        if (observed.Desktop == desktop && !manager.IsWindowOnCurrentVirtualDesktop(hwnd))
-                            return new { Window = observed, Started = started, ForegroundPreserved = true };
                     }
-                    Thread.Sleep(40);
+                    var observed = Describe(manager, hwnd, pid);
+                    if (Fence(taskView, active, desktop).Foreground != state.Foreground)
+                        throw new InvalidOperationException("Foreground changed during placement.");
+                    if (observed.Desktop == desktop && !manager.IsWindowOnCurrentVirtualDesktop(hwnd))
+                        return new { Window = observed, Started = started, ForegroundPreserved = true };
                 }
-                throw new InvalidOperationException("Timed out waiting for a visible window from the launched process.");
+                Thread.Sleep(40);
             }
-            catch
+            throw new InvalidOperationException("Timed out waiting for a visible window from the launched process.");
+        }
+        catch
+        {
+            if (job != null) TestProcessJob.Release(testJob);
+            else if (process != null && !process.HasExited) process.Kill();
+            throw;
+        }
+        finally
+        {
+            if (process != null) process.Dispose();
+        }
+    }
+
+    public static uint TestTreeProcesses(Guid testJob)
+    {
+        using (var job = TestProcessJob.Open(testJob, false))
+        {
+            uint count = job == null ? 0u : job.ActiveProcesses();
+            if (count == 0) TestProcessJob.Release(testJob);
+            return count;
+        }
+    }
+
+    public static object StopTestTree(Guid active, Guid desktop, Guid testJob, int pid, long started)
+    {
+        var taskView = TaskView(Shell());
+        var before = Fence(taskView, active, desktop);
+        using (var job = TestProcessJob.Open(testJob, true))
+        {
+            if (pid != 0 && ProcessMatches(pid, started))
             {
-                if (!process.HasExited) process.Kill();
-                throw;
+                if (job == null) throw new InvalidOperationException("The test process is alive but its job no longer matches.");
+                using (var process = Process.GetProcessById(pid))
+                {
+                    if (process.HasExited || process.StartTime.ToUniversalTime().Ticks != started)
+                        throw new InvalidOperationException("The test process changed before stopping its job.");
+                    job.CheckMember(process);
+                }
             }
+            uint count = job == null ? 0u : job.ActiveProcesses();
+            if (Fence(taskView, active, desktop).Foreground != before.Foreground)
+                throw new InvalidOperationException("Foreground changed before stopping the test job.");
+            if (count > 0) job.Terminate();
+            return new { StopRequested = count > 0, PreviousProcessCount = count };
         }
     }
 
