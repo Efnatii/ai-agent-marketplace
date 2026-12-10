@@ -27,6 +27,8 @@ sealed class Counter : Window
 
     private Counter()
     {
+        string store = Environment.GetEnvironmentVariable("WINTAB_VISUAL_COUNTER_STORE");
+        if (File.Exists(store)) count = Int32.Parse(File.ReadAllText(store));
         Title = "Win+Tab visual test counter";
         Width = 536;
         Height = 324;
@@ -38,7 +40,7 @@ sealed class Counter : Window
         };
         var content = new TextBlock
         {
-            Text = "Recorded actions: 0", TextAlignment = TextAlignment.Center,
+            Text = "Recorded actions: " + count, TextAlignment = TextAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center, FontSize = 32, FontWeight = FontWeights.Bold,
             Foreground = new SolidColorBrush(Color.FromRgb(20, 33, 54))
         };
@@ -55,7 +57,9 @@ sealed class Counter : Window
         AutomationProperties.SetAutomationId(increment, "Increment");
         Action recordAction = delegate
         {
-            content.Text = "Recorded actions: " + ++count;
+            int next = count + 1;
+            if (!String.IsNullOrEmpty(store)) File.WriteAllText(store, next.ToString());
+            content.Text = "Recorded actions: " + (count = next);
             result.Background = new SolidColorBrush(Color.FromRgb(176, 235, 204));
         };
         increment.Click += delegate { recordAction(); };

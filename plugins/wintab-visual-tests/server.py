@@ -12,7 +12,7 @@ from PIL import Image as Pillow, ImageChops
 from pydantic import Field
 
 from action_adapter import dispatch, ready
-from desktop_backend import DesktopError, identity, load_run, native, new_run, note, run_native, save, snapshot
+from desktop_backend import ZERO, DesktopError, identity, load_run, native, new_run, note, run_native, save, snapshot
 
 
 mcp = FastMCP(
@@ -50,8 +50,11 @@ def launch_application(
     window_class: str | None = None,
     wait_seconds: Annotated[int, Field(ge=2, le=35)] = 15,
     enable_action_adapter: bool = False,
+    environment: Annotated[dict[str, str], Field(max_length=32)] | None = None,
+    clear_environment_prefixes: Annotated[list[str], Field(max_length=16)] | None = None,
+    isolate_process_tree: bool = False,
 ) -> dict:
-    """Start an explicitly requested test EXE that supports a non-activating startup and move only its verified window."""
+    """Start a non-activating test EXE with optional child-only environment overrides and move its verified window."""
     if not background_start_confirmed:
         raise DesktopError("Use an application or test build with a verified background startup and isolated inputs.")
     path = Path(executable)
@@ -60,16 +63,36 @@ def launch_application(
     directory = Path(working_directory) if working_directory else path.parent
     if not directory.is_absolute() or not directory.is_dir():
         raise DesktopError("working_directory must be an existing absolute folder.")
+    overrides = environment or {}
+    seen = {"wintab_visual_action_dir"}
+    for name, value in overrides.items():
+        key = name.casefold()
+        if not name or "=" in name or "\0" in name or "\0" in value or key in seen:
+            raise DesktopError("Environment overrides must have valid, distinct Windows names. "
+                               "WINTAB_VISUAL_ACTION_DIR is managed by the server.")
+        seen.add(key)
+    prefixes = clear_environment_prefixes or []
+    if any(not prefix or "=" in prefix or "\0" in prefix for prefix in prefixes):
+        raise DesktopError("Environment prefixes must be nonempty and contain no equals or null characters.")
     with load_run(run_id) as (folder, record):
+        if record["state"] != "ready":
+            raise DesktopError("The test run is paused. Return to your working desktop and resume it.")
         if record["process"] is not None:
             raise DesktopError("This run already owns a process. Start a separate run for another application.")
+        if record.get("test_job"):
+            raise DesktopError("The previous test tree has not been cleared. Check its status and resume the run.")
         adapter = folder / "io" / uuid4().hex[:16] if enable_action_adapter else None
         if adapter:
             adapter.mkdir(parents=True)
+        if isolate_process_tree:
+            record["test_job"] = str(uuid4())
+            save(folder, record)
         result = run_native(folder, record, "launch", snapshot(record), timeout=wait_seconds + 10,
                             executable=str(path.resolve()), arguments=arguments or [],
                             directory=str(directory.resolve()), windowClass=window_class,
-                            timeoutMs=wait_seconds * 1000, actionDirectory=str(adapter) if adapter else None)
+                            timeoutMs=wait_seconds * 1000, actionDirectory=str(adapter) if adapter else None,
+                            environment=overrides, clearEnvironmentPrefixes=prefixes,
+                            testJob=record.get("test_job", ZERO))
         window = result["Window"]
         record["process"] = {"pid": window["ProcessId"], "hwnd": window["Hwnd"],
                              "started": result["Started"], "launched": True,
@@ -94,12 +117,20 @@ def attach_test_window(run_id: str, process_id: int, hwnd: int) -> dict:
 
 @mcp.tool()
 def run_status(run_id: str) -> dict:
-    """Check the test desktop, review state and managed process. Can be called while paused."""
+    """Check the desktop, review state and whether the exact managed process is alive. Works while paused."""
     with load_run(run_id) as (folder, record):
         observed = native.call("desktops")
+        process = record["process"]
+        process_alive = None if process is None else native.call(
+            "processMatches", processId=process["pid"], started=process["started"],
+        )
+        test_job = record.get("test_job")
+        tree_processes = None if test_job is None else native.call("testTreeProcesses", testJob=test_job)
         status = {"run_id": run_id, "state": record["state"], "position": None,
                   "active": observed["Active"], "desktop": record["desktop"],
-                  "process": record["process"], "frames": list(record["frames"]), "artifacts": str(folder)}
+                  "process": process, "process_alive": process_alive,
+                  "test_tree_processes": tree_processes,
+                  "frames": list(record["frames"]), "artifacts": str(folder)}
         if record["desktop"] not in observed["Desktops"]:
             status["state"] = "desktop_removed"
         else:
@@ -134,6 +165,9 @@ def resume_run(run_id: str) -> dict:
             else:
                 record["process"] = None
                 note(folder, "process_exited", {"pid": window["processId"]})
+        test_job = record.get("test_job")
+        if record["process"] is None and test_job and native.call("testTreeProcesses", testJob=test_job) == 0:
+            record.pop("test_job")
         record.update(active=active, state="ready")
         save(folder, record)
         note(folder, "resume", {"active": active})
@@ -261,6 +295,22 @@ def close_window(run_id: str, hwnd: int | None = None) -> dict:
             raise DesktopError("Only a window launched by this run can be closed through MCP.")
         result = run_native(folder, record, "close", identity(record, hwnd))
         note(folder, "close", result)
+        return result
+
+
+@mcp.tool()
+def stop_test_tree(run_id: str, saved_or_disposable: bool) -> dict:
+    """Force-stop the isolated process tree for a saved or disposable test. Does not close attached windows."""
+    if not saved_or_disposable:
+        raise DesktopError("Save the test data or confirm the test instance is disposable before stopping its tree.")
+    with load_run(run_id) as (folder, record):
+        test_job = record.get("test_job")
+        if not test_job:
+            raise DesktopError("This run does not own an isolated test process tree.")
+        process = record["process"] or {}
+        result = run_native(folder, record, "stopTestTree", snapshot(record), testJob=test_job,
+                            processId=process.get("pid", 0), started=process.get("started", 0))
+        note(folder, "stop_test_tree", result)
         return result
 
 

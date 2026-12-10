@@ -4,7 +4,7 @@ $ProgressPreference = 'SilentlyContinue'
 [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 
 Add-Type -AssemblyName System.Drawing, WindowsBase, UIAutomationTypes, UIAutomationClient
-Add-Type -Path (Join-Path $PSScriptRoot 'WindowsDesktop.cs') -ReferencedAssemblies @(
+Add-Type -Path @((Join-Path $PSScriptRoot 'WindowsDesktop.cs'), (Join-Path $PSScriptRoot 'TestProcessJob.cs')) -ReferencedAssemblies @(
     [System.Drawing.Bitmap].Assembly.Location
     [System.Windows.Rect].Assembly.Location
     [System.Windows.Automation.AutomationIdentifier].Assembly.Location
@@ -24,9 +24,18 @@ while ($null -ne ($line = [Console]::ReadLine())) {
             'create' { [TestDesktop]::ReadDesktops($true) }
             'processMatches' { [TestDesktop]::ProcessMatches($pidValue, $started) }
             'launch' {
+                $overrides = [System.Collections.Generic.Dictionary[string,string]]::new([StringComparer]::OrdinalIgnoreCase)
+                if ($null -ne $request.environment) {
+                    foreach ($entry in $request.environment.PSObject.Properties) {
+                        $overrides.Add($entry.Name, [string]$entry.Value)
+                    }
+                }
                 [TestDesktop]::Launch($active, $desktop, $request.executable, [string[]]$request.arguments,
-                    $request.directory, $request.windowClass, [int]$request.timeoutMs, $request.actionDirectory)
+                    $request.directory, $request.windowClass, [int]$request.timeoutMs, $request.actionDirectory,
+                    $overrides, [string[]]$request.clearEnvironmentPrefixes, [Guid]$request.testJob)
             }
+            'testTreeProcesses' { [TestDesktop]::TestTreeProcesses([Guid]$request.testJob) }
+            'stopTestTree' { [TestDesktop]::StopTestTree($active, $desktop, [Guid]$request.testJob, $pidValue, $started) }
             'ownedWindows' {
                 [TestDesktop]::OwnedWindows($active, $desktop, $pidValue, $started)
             }
