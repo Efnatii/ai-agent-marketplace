@@ -3,7 +3,7 @@
 from argparse import Namespace
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from contextlib import nullcontext
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import json
 import os
 from pathlib import Path
@@ -98,6 +98,7 @@ class Step:
     connection: list
     model: str | None
     script: dict | None = None
+    description: str | None = None
 
 
 @dataclass(frozen=True)
@@ -199,7 +200,7 @@ def read_steps(document):
             raise ValueError(f"Invalid or duplicate step ID: {name!r}.")
         if not isinstance(operation, str) or operation not in OPERATIONS | {"tool"}:
             raise ValueError(f"Step {name} needs one of: {', '.join(sorted(OPERATIONS | {'tool'}))}.")
-        fields = {"id", "op", "after"}
+        fields = {"id", "op", "after", "description"}
         fields.update({"tool", "vars", "templates"} if operation == "tool" else {"args"})
         if operation == "script":
             from image_script import check_definition
@@ -207,6 +208,8 @@ def read_steps(document):
             check_definition(item.get("script"))
         if item.keys() - fields:
             raise ValueError(f"Step {name} has fields unused by {operation}.")
+        if "description" in item and not isinstance(item["description"], str):
+            raise ValueError(f"Step {name}: description must be a string.")
         after = item.get("after", [])
         if not isinstance(after, list) or not all(isinstance(v, str) for v in after):
             raise ValueError(f"Step {name}: after must be an array of step IDs.")
@@ -338,6 +341,10 @@ def expand_tool(file, scope, library, templates_dir, inherited, override, stack,
                     child, identifier, library, templates_dir,
                     {"workdir": values["workdir"], "connection": connection, "model": model}, override,
                     (*stack, file), child_values, child_templates, dependencies)
+                if purpose := item.get("description"):
+                    first = child_steps[0]
+                    purpose = "\n".join(filter(None, (purpose, first.description)))
+                    child_steps[0] = replace(first, description=purpose)
                 steps.extend(child_steps)
                 exports[name] = Output(selected.step, frozenset(step.name for step in child_steps))
             else:
@@ -360,7 +367,8 @@ def expand_tool(file, scope, library, templates_dir, inherited, override, stack,
                         if source.dependencies():
                             raise ValueError("Choose the script file before execution.")
                         script["file"] = (file.parent / source.render({})).resolve()
-                steps.append(Step(identifier, operation, argv, dependencies, connection, model, script))
+                steps.append(Step(identifier, operation, argv, dependencies, connection, model, script,
+                                  item.get("description")))
                 exports[name] = Output(identifier, frozenset((identifier,)))
         except (OSError, ValueError) as exc:
             raise ValueError(f"Step {identifier}: {exc}") from exc
@@ -517,7 +525,7 @@ def preflight(steps, build, is_image_url, output_paths, validate, report, state)
                 if str(path) not in input_hashes:
                     input_hashes[str(path)] = file_hash(path)
             arguments = {key: value for key, value in vars(args).items()
-                         if key != "response_binary" or value}
+                         if key != "report_image_request" and (key != "response_binary" or value)}
             if step.operation == "request":
                 optional = {"json_text", "json_field", "until", "fail_if", "poll_interval", "poll_timeout"}
                 arguments = {key: value for key, value in arguments.items()
@@ -610,7 +618,8 @@ def print_catalog(directory):
 
 
 def run_pipeline(args, parse, execute, is_image_url, output_paths, validate, *,
-                 document=None, emit_plan=True, adapters_supported=True, template_reference=None):
+                 document=None, emit_plan=True, adapters_supported=True, template_reference=None,
+                 observe_step=None):
     home = codex_home()
     templates_dir = args.templates_dir or home / "skills"
     if args.list_templates:
@@ -661,7 +670,10 @@ def run_pipeline(args, parse, execute, is_image_url, output_paths, validate, *,
             raise ValueError("This pipeline runs local programs. Use --allow-adapters for a trusted pipeline.")
 
     def build(step, results, *, planning=False):
-        return compile_step(step, results, workdir, parse, is_image_url, planning=planning)
+        parsed = compile_step(step, results, workdir, parse, is_image_url, planning=planning)
+        if observe_step:
+            observe_step(step, parsed, planning)
+        return parsed
 
     path = (workdir / args.state).resolve() if args.state else None
     lock = exclusive_run(path.with_name(path.name + ".lock")) if path and not args.dry_run else nullcontext()

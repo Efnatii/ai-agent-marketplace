@@ -228,7 +228,11 @@ def request_spec(args, *, validate_only=False, deferred=frozenset()):
     if args.command == "models":
         return "models", None, None
     if args.command == "request":
-        return raw_request_spec(args, deferred, validate_only)
+        endpoint, mode, body = raw_request_spec(args, deferred, validate_only)
+        if report := getattr(args, "report_image_request", None):
+            payload = (json.loads(body) if mode == "raw" else dict(args.form) if mode == "form" else body)
+            report(args, None, payload if isinstance(payload, dict) else {})
+        return endpoint, mode, body
     endpoint = "edits" if args.image else "generations"
     if args.mask and not args.image:
         raise ValueError("A mask requires at least one input image.")
@@ -283,6 +287,8 @@ def request_spec(args, *, validate_only=False, deferred=frozenset()):
             raise ValueError("Use a transparent PNG as the markup overlay.")
     if args.markup and "markup" in options:
         raise ValueError("Specify markup as either an API field or --markup.")
+    if report := getattr(args, "report_image_request", None):
+        report(args, None if args.prompt_file in deferred else prompt, options)
     if endpoint in args.request_mapping:
         body = mapped_request(args.request_mapping[endpoint], args, prompt, options, reference)
         return endpoint, "json", body
