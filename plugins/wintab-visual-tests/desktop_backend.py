@@ -1,0 +1,166 @@
+import atexit
+from contextlib import contextmanager
+import json
+import os
+from pathlib import Path
+import queue
+import subprocess
+import threading
+from datetime import datetime, timezone
+from uuid import UUID, uuid4
+
+
+ROOT = Path(os.environ.get("WINTAB_VISUAL_ROOT") or Path(os.environ.get("LOCALAPPDATA", "~")).expanduser() / "WinTabVisualTests")
+ZERO = str(UUID(int=0))
+HERE = Path(__file__).resolve().parent
+
+
+class DesktopError(RuntimeError):
+    pass
+
+
+class WindowsDesktop:
+    def __init__(self):
+        self.lock = threading.RLock()
+        self.process = None
+        self.lines = None
+
+    def _open(self):
+        if os.name != "nt":
+            raise DesktopError("Win+Tab visual tests require the local interactive Windows desktop.")
+        if self.process is not None and self.process.poll() is None:
+            return
+        self.stop()
+        powershell = Path(os.environ["SystemRoot"]) / "System32/WindowsPowerShell/v1.0/powershell.exe"
+        self.process = subprocess.Popen(
+            [str(powershell), "-NoLogo", "-NoProfile", "-NonInteractive", "-STA",
+             "-File", str(HERE / "native/worker.ps1")],
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            encoding="utf-8", errors="replace", creationflags=subprocess.CREATE_NO_WINDOW,
+        )
+        self.lines = queue.Queue()
+        threading.Thread(target=self._read, args=(self.process.stdout, self.lines), daemon=True).start()
+
+    @staticmethod
+    def _read(stdout, lines):
+        for line in stdout:
+            lines.put(line)
+        lines.put(None)
+
+    def stop(self):
+        with self.lock:
+            process = self.process
+            self.process = None
+            if process is not None:
+                try:
+                    if process.poll() is None:
+                        process.kill()
+                        process.wait(timeout=3)
+                finally:
+                    process.stdin.close()
+                    process.stdout.close()
+
+    def call(self, operation, *, timeout=24, **fields):
+        with self.lock:
+            try:
+                self._open()
+                self.process.stdin.write(json.dumps(
+                    dict(dict(operation=operation, active=ZERO, desktop=ZERO), **fields),
+                    ensure_ascii=False,
+                ) + "\n")
+                self.process.stdin.flush()
+                line = self.lines.get(timeout=timeout)
+                if line is None:
+                    raise EOFError("native worker stopped")
+                response = json.loads(line)
+            except (OSError, EOFError, queue.Empty, ValueError) as error:
+                self.stop()
+                raise DesktopError(
+                    f"Native {operation} did not return a result. Verify the operation before retrying."
+                ) from error
+            if not response["ok"]:
+                raise DesktopError(response["error"])
+            return response["value"]
+
+
+native = WindowsDesktop()
+atexit.register(native.stop)
+
+
+def save(folder, record):
+    transient = folder / f"{uuid4().hex}.tmp"
+    transient.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    os.replace(transient, folder / "run.json")
+
+
+def note(folder, operation, result=None):
+    with (folder / "events.jsonl").open("a", encoding="utf-8") as file:
+        file.write(json.dumps({
+            "utc": datetime.now(timezone.utc).isoformat(), "operation": operation, "result": result,
+        }, ensure_ascii=False) + "\n")
+
+
+def new_run(label, desktop, active):
+    run_id = str(uuid4())
+    base = ROOT.resolve()
+    folder = base / run_id
+    folder.mkdir(parents=True, exist_ok=False)
+    record = {"run_id": run_id, "label": label, "desktop": desktop, "active": active,
+              "state": "ready", "process": None, "frames": {}}
+    save(folder, record)
+    note(folder, "begin", {"desktop": desktop, "active": active})
+    return folder, record
+
+
+@contextmanager
+def load_run(run_id):
+    if os.name != "nt":
+        raise DesktopError("Win+Tab visual tests require Windows.")
+    import msvcrt
+    try:
+        name = str(UUID(run_id))
+    except ValueError as error:
+        raise DesktopError("Invalid run ID.") from error
+    base = ROOT.resolve()
+    folder = (base / name).resolve()
+    if folder.parent != base or folder.name != name or not (folder / "run.json").is_file():
+        raise DesktopError("Unknown run ID.")
+    with (folder / "run.lock").open("a+b") as lock:
+        if lock.tell() == 0:
+            lock.write(b"\0")
+            lock.flush()
+        lock.seek(0)
+        try:
+            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+        except OSError as error:
+            raise DesktopError("Another request is using this test run.") from error
+        try:
+            record = json.loads((folder / "run.json").read_text(encoding="utf-8"))
+            yield folder, record
+        finally:
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_UNLCK, 1)
+
+
+def snapshot(record):
+    return {"active": record["active"], "desktop": record["desktop"]}
+
+
+def identity(record, hwnd=None):
+    proc = record["process"]
+    if proc is None:
+        raise DesktopError("Start a test instance first.")
+    return dict(snapshot(record), processId=proc["pid"], started=proc["started"],
+                hwnd=proc["hwnd"] if hwnd is None else hwnd)
+
+
+def run_native(folder, record, operation, fields, **arguments):
+    if record["state"] != "ready":
+        raise DesktopError("The test run is paused. Return to your working desktop and resume it.")
+    try:
+        return native.call(operation, **fields, **arguments)
+    except DesktopError as error:
+        record["state"] = "paused"
+        save(folder, record)
+        note(folder, operation, {"ok": False, "error": str(error)})
+        raise

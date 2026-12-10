@@ -33,6 +33,16 @@ codex plugin add imagegen@efnatii-ai-agent-marketplace
 
 Рецепт `polar-intro` в ImageGen `2.3.0-public.3` собирает заставку MP4, обложку PNG и звуковую дорожку MP3. [Рецепт, готовые медиа и проверка](docs/imagegen/README.md) · [27 примеров отчётов](docs/imagegen/reports.md)
 
+## Визуальные тесты Win+Tab
+
+Плагин создаёт отдельный рабочий стол Windows для тестового окна. Он читает интерфейс через UI Automation, выполняет фоновые действия через адаптер приложения и сравнивает PNG. Рабочий стол доступен в Win+Tab для ручной проверки.
+
+```sh
+codex plugin add wintab-visual-tests@efnatii-ai-agent-marketplace
+```
+
+Для запуска нужны Windows 11 и `uv` в PATH. [Подключение и сценарий проверки](plugins/wintab-visual-tests/README.md)
+
 ## Добавление плагина
 
 Поместите пакет плагина в `plugins/<имя>/` и добавьте запись в `.agents/plugins/marketplace.json`. Укажите путь от корня репозитория, например `./plugins/<имя>`. [Формат каталога Codex](https://developers.openai.com/plugins/build/plugins#marketplace-metadata)

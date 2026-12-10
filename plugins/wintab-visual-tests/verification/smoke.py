@@ -1,0 +1,121 @@
+"""Verify the installed plugin over stdio on an interactive Win+Tab desktop."""
+
+import argparse
+import asyncio
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+async def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--evidence", required=True, type=Path)
+    parser.add_argument("--plugin", type=Path, default=ROOT)
+    parser.add_argument("--keep-window", action="store_true")
+    parser.add_argument("--resume-run", help="Reuse a previous ready or paused run after investigating a failed step.")
+    args = parser.parse_args()
+    evidence = args.evidence.resolve()
+    evidence.mkdir(parents=True, exist_ok=True)
+    fixture = evidence / "WinTabCounter.exe"
+    compiler = Path(os.environ["SystemRoot"]) / "Microsoft.NET/Framework64/v4.0.30319/csc.exe"
+    wpf = compiler.parent / "WPF"
+    references = [f"/r:{wpf / (name + '.dll')}" for name in
+                  ("WindowsBase", "PresentationCore", "PresentationFramework", "UIAutomationTypes")]
+    env = dict(os.environ, WINTAB_VISUAL_ROOT=str(evidence / "runs"))
+    params = StdioServerParameters(command=sys.executable, args=["-B", str(args.plugin.resolve() / "server.py")],
+                                   cwd=str(args.plugin.resolve()), env=env)
+    from sys import stderr
+    async with stdio_client(params, errlog=stderr) as (read, write):
+        async with ClientSession(read, write) as session:
+            await session.initialize()
+            tools = {item.name for item in (await session.list_tools()).tools}
+            assert {"begin_run", "launch_application", "inspect_controls", "capture", "compare_frames", "act",
+                    "pause_for_review", "resume_run", "close_window", "adapter_actions"}.issubset(tools)
+
+            async def tool(name, *, image=False, error=None, **fields):
+                result = await session.call_tool(name, fields)
+                if error is not None:
+                    assert result.isError and error.casefold() in " ".join(
+                        item.text for item in result.content if item.type == "text").casefold(), result
+                    return None
+                assert not result.isError, result
+                if image:
+                    assert any(item.type == "image" and item.mimeType == "image/png" for item in result.content)
+                return result.structuredContent or json.loads(next(item.text for item in result.content if item.type == "text"))
+
+            initial = await tool("list_desktops")
+            if args.resume_run:
+                status = await tool("run_status", run_id=args.resume_run)
+                run = dict(run_id=args.resume_run, desktop=status["desktop"], position=status["position"],
+                           artifacts=status["artifacts"])
+                await tool("resume_run", run_id=args.resume_run)
+                status = await tool("run_status", run_id=args.resume_run)
+            else:
+                run = await tool("begin_run", label="Win+Tab counter acceptance")
+                status = {"process": None}
+            (evidence / "current-run.json").write_text(json.dumps(run, indent=2), encoding="utf-8")
+            run_id = run["run_id"]
+            assert run["desktop"] != initial["active"]
+            if status["process"] is None:
+                subprocess.run(
+                    [str(compiler), "/nologo", "/utf8output", "/target:winexe", "/r:System.Xaml.dll",
+                     "/r:System.Web.Extensions.dll", *references, f"/out:{fixture}",
+                     str(ROOT / "verification/Counter.cs")],
+                    check=True, timeout=30, creationflags=subprocess.CREATE_NO_WINDOW,
+                )
+                shutil.copyfile(ROOT / "verification/Counter.config", fixture.with_suffix(".exe.config"))
+                launch = await tool("launch_application", run_id=run_id, executable=str(fixture),
+                                    background_start_confirmed=True, working_directory=str(evidence),
+                                    enable_action_adapter=True)
+                assert launch["Window"]["Desktop"] == run["desktop"] and launch["ForegroundPreserved"]
+            else:
+                launch = {"Window": (await tool("windows", run_id=run_id))["Windows"][0]}
+            controls = (await tool("inspect_controls", run_id=run_id))["Elements"]
+            (evidence / "controls.json").write_text(json.dumps(controls, indent=2), encoding="utf-8")
+            button, = [item for item in controls if item["Name"] == "Record action" and "InvokePatternIdentifiers.Pattern" in item["Patterns"]]
+            assert button["Id"], controls
+            start_label, = [item["Name"] for item in controls if item["Name"].startswith("Recorded actions:")]
+            initial_value = int(start_label.rsplit(" ", 1)[-1])
+            before = await tool("capture", image=True, run_id=run_id, label="Before button")
+            await tool("pause_for_review", run_id=run_id)
+            await tool("act", error="paused", run_id=run_id, action="record_action")
+            await tool("resume_run", run_id=run_id)
+            actions = await tool("adapter_actions", run_id=run_id)
+            assert "record_action" in actions["actions"]
+            await tool("act", error="advertise", run_id=run_id, action="unknown")
+            action = await tool("act", run_id=run_id, action="record_action")
+            assert action["ok"] and action["foreground_preserved"]
+            assert action["result"]["recorded_actions"] == initial_value + 1
+            after_controls = (await tool("inspect_controls", run_id=run_id))["Elements"]
+            assert any(row["Name"] == f"Recorded actions: {initial_value + 1}" for row in after_controls), after_controls
+            after = await tool("capture", image=True, run_id=run_id, label="After button")
+            difference = await tool("compare_frames", image=True, run_id=run_id, before=before["frame_id"],
+                                    after=after["frame_id"], tolerance=3, min_changed_percent=0.1)
+            assert difference["passed"], difference
+            unchanged = await tool("compare_frames", image=True, run_id=run_id, before=before["frame_id"],
+                                   after=before["frame_id"], max_changed_percent=0)
+            assert unchanged["passed"] and unchanged["changed_percent"] == 0
+            final = await tool("list_desktops")
+            assert final["active"] == initial["active"]
+            if args.keep_window:
+                await tool("pause_for_review", run_id=run_id)
+            else:
+                await tool("close_window", run_id=run_id)
+            receipt = {"run": run, "window": launch["Window"], "active_desktop_preserved": True,
+                       "pause_guard": "passed", "control_change": initial_value + 1, "before": before,
+                       "after": after, "difference": difference, "unchanged_control": unchanged["changed_percent"],
+                       "kept_for_review": args.keep_window}
+            (evidence / "receipt.json").write_text(json.dumps(receipt, indent=2), encoding="utf-8")
+            print(json.dumps(receipt, indent=2))
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

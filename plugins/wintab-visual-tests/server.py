@@ -1,0 +1,268 @@
+from datetime import datetime, timezone
+import hashlib
+import io
+import json
+from pathlib import Path
+from typing import Annotated
+from uuid import uuid4
+
+from mcp.server.fastmcp import FastMCP, Image
+from mcp.types import ImageContent, TextContent
+from PIL import Image as Pillow, ImageChops
+from pydantic import Field
+
+from action_adapter import dispatch, ready
+from desktop_backend import DesktopError, identity, load_run, native, new_run, note, run_native, save, snapshot
+
+
+mcp = FastMCP(
+    "WinTab Visual Tests",
+    instructions="Test explicitly launched Windows GUI instances on a visible Task View desktop. "
+                 "Use pause_for_review before asking the user to switch to it. Only the user switches desktops.",
+)
+
+
+@mcp.tool()
+def list_desktops() -> dict:
+    """List Task View desktops, their IDs and the active desktop. Does not switch desktops."""
+    state = native.call("desktops")
+    return {"active": state["Active"], "build": f'{state["Build"]}.{state["UpdateBuild"]}',
+            "desktops": [{"position": i, "id": item} for i, item in enumerate(state["Desktops"], 1)]}
+
+
+@mcp.tool()
+def begin_run(label: Annotated[str, Field(min_length=1, max_length=120)]) -> dict:
+    """Create a new interactive Win+Tab desktop without activating it and open a test run."""
+    state = native.call("create")
+    folder, record = new_run(label, state["Created"], state["Active"])
+    return {"run_id": record["run_id"], "desktop": record["desktop"],
+            "position": state["Desktops"].index(record["desktop"]) + 1,
+            "active_desktop_preserved": True, "artifacts": str(folder)}
+
+
+@mcp.tool()
+def launch_application(
+    run_id: str,
+    executable: str,
+    background_start_confirmed: bool,
+    arguments: Annotated[list[str], Field(max_length=60)] | None = None,
+    working_directory: str | None = None,
+    window_class: str | None = None,
+    wait_seconds: Annotated[int, Field(ge=2, le=35)] = 15,
+    enable_action_adapter: bool = False,
+) -> dict:
+    """Start an explicitly requested test EXE that supports a non-activating startup and move only its verified window."""
+    if not background_start_confirmed:
+        raise DesktopError("Use an application or test build with a verified background startup and isolated inputs.")
+    path = Path(executable)
+    if not path.is_absolute() or path.suffix.casefold() != ".exe" or not path.is_file():
+        raise DesktopError("An existing absolute path to the test EXE is required.")
+    directory = Path(working_directory) if working_directory else path.parent
+    if not directory.is_absolute() or not directory.is_dir():
+        raise DesktopError("working_directory must be an existing absolute folder.")
+    with load_run(run_id) as (folder, record):
+        if record["process"] is not None:
+            raise DesktopError("This run already owns a process. Start a separate run for another application.")
+        adapter = folder / "io" / uuid4().hex[:16] if enable_action_adapter else None
+        if adapter:
+            adapter.mkdir(parents=True)
+        result = run_native(folder, record, "launch", snapshot(record), timeout=wait_seconds + 10,
+                            executable=str(path.resolve()), arguments=arguments or [],
+                            directory=str(directory.resolve()), windowClass=window_class,
+                            timeoutMs=wait_seconds * 1000, actionDirectory=str(adapter) if adapter else None)
+        window = result["Window"]
+        record["process"] = {"pid": window["ProcessId"], "hwnd": window["Hwnd"],
+                             "started": result["Started"], "launched": True,
+                             "adapter": adapter.name if adapter else None}
+        save(folder, record)
+        note(folder, "launch", result)
+        return result
+
+
+@mcp.tool()
+def attach_test_window(run_id: str, process_id: int, hwnd: int) -> dict:
+    """Bind the exact test PID and top-level HWND supplied by the user after they place it on the test desktop."""
+    with load_run(run_id) as (folder, record):
+        if record["process"] is not None:
+            raise DesktopError("This run already has a managed instance.")
+        result = run_native(folder, record, "bind", snapshot(record), processId=process_id, hwnd=hwnd)
+        record["process"] = {"pid": process_id, "hwnd": hwnd, "started": result["Started"], "launched": False}
+        save(folder, record)
+        note(folder, "attach_test_window", result)
+        return result
+
+
+@mcp.tool()
+def run_status(run_id: str) -> dict:
+    """Check the test desktop, review state and managed process. Can be called while paused."""
+    with load_run(run_id) as (folder, record):
+        observed = native.call("desktops")
+        status = {"run_id": run_id, "state": record["state"], "position": None,
+                  "active": observed["Active"], "desktop": record["desktop"],
+                  "process": record["process"], "frames": list(record["frames"]), "artifacts": str(folder)}
+        if record["desktop"] not in observed["Desktops"]:
+            status["state"] = "desktop_removed"
+        else:
+            status["position"] = observed["Desktops"].index(record["desktop"]) + 1
+            if observed["Active"] != record["active"]:
+                status["state"] = "paused"
+        return status
+
+
+@mcp.tool()
+def pause_for_review(run_id: str) -> dict:
+    """Pause automation. The user can switch to the desktop in Win+Tab and interact with the app."""
+    with load_run(run_id) as (folder, record):
+        record["state"] = "paused"
+        save(folder, record)
+        note(folder, "pause_for_review")
+        return {"paused": True, "desktop": record["desktop"], "use": "Win+Tab"}
+
+
+@mcp.tool()
+def resume_run(run_id: str) -> dict:
+    """Resume after the user leaves the test desktop and test-window identity has been confirmed again."""
+    with load_run(run_id) as (folder, record):
+        state = native.call("desktops")
+        if state["Active"] == record["desktop"] or record["desktop"] not in state["Desktops"]:
+            raise DesktopError("Leave the test desktop manually before resuming. It must still exist.")
+        active = state["Active"]
+        if record["process"] is not None:
+            window = identity(record)
+            if native.call("processMatches", processId=window["processId"], started=window["started"]):
+                native.call("verify", **dict(window, active=active))
+            else:
+                record["process"] = None
+                note(folder, "process_exited", {"pid": window["processId"]})
+        record.update(active=active, state="ready")
+        save(folder, record)
+        note(folder, "resume", {"active": active})
+        return {"ready": True, "desktop": record["desktop"], "active": active}
+
+
+@mcp.tool()
+def windows(run_id: str) -> dict:
+    """List windows belonging to the launched process and still on its test desktop."""
+    with load_run(run_id) as (folder, record):
+        return run_native(folder, record, "ownedWindows", identity(record))
+
+
+@mcp.tool()
+def inspect_controls(
+    run_id: str, hwnd: int | None = None,
+    limit: Annotated[int, Field(ge=1, le=700)] = 150,
+) -> dict:
+    """Read UI Automation IDs and patterns from the chosen managed window. Password controls are skipped."""
+    with load_run(run_id) as (folder, record):
+        return run_native(folder, record, "inspect", identity(record, hwnd), limit=limit)
+
+
+@mcp.tool()
+def adapter_actions(run_id: str) -> dict:
+    """Read the action IDs advertised by the running test instance."""
+    with load_run(run_id) as (folder, record):
+        _, actions = ready(folder, record)
+        return {"actions": actions}
+
+
+@mcp.tool()
+def act(
+    run_id: str,
+    action: Annotated[str, Field(min_length=1, max_length=80)],
+    parameters: Annotated[dict[str, str | int | float | bool | None], Field(max_length=20)] | None = None,
+    wait_seconds: Annotated[int, Field(ge=1, le=35)] = 10,
+) -> dict:
+    """Ask the test application's opt-in adapter to perform a declared non-activating action."""
+    with load_run(run_id) as (folder, record):
+        return dispatch(folder, record, action, parameters or {}, wait_seconds)
+
+
+def image_response(data, image):
+    preview = image.copy()
+    preview.thumbnail((1600, 1600))
+    with io.BytesIO() as stream:
+        preview.save(stream, format="PNG")
+        rendered = Image(data=stream.getvalue(), format="png").to_image_content()
+    return [TextContent(type="text", text=json.dumps(data, ensure_ascii=False)), rendered]
+
+
+@mcp.tool(structured_output=False)
+def capture(
+    run_id: str, label: Annotated[str, Field(min_length=1, max_length=120)], hwnd: int | None = None,
+) -> list[TextContent | ImageContent]:
+    """Capture a verified test window as PNG and return it as an MCP image. Full-size PNG stays in the run folder."""
+    with load_run(run_id) as (folder, record):
+        frame_id = uuid4().hex
+        path = folder / f"{frame_id}.png"
+        window = identity(record, hwnd)
+        result = run_native(folder, record, "capture", window, path=str(path))
+        with Pillow.open(path) as stored:
+            image = stored.convert("RGB")
+        if all(lo == hi for lo, hi in image.getextrema()):
+            path.unlink()
+            note(folder, "capture", {"ok": False, "error": "uniform frame"})
+            raise DesktopError("The application returned a uniform frame. Use its own visual API for this window.")
+        result = dict(result, frame_id=frame_id, label=label, path=str(path),
+                      pid=window["processId"], hwnd=window["hwnd"], desktop=record["desktop"],
+                      sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                      utc=datetime.now(timezone.utc).isoformat())
+        record["frames"][frame_id] = result
+        save(folder, record)
+        note(folder, "capture", result)
+        return image_response(result, image)
+
+
+def read_frame(folder, record, frame_id):
+    if frame_id not in record["frames"]:
+        raise DesktopError("The frame ID is not in this run.")
+    frame = record["frames"][frame_id]
+    path = (folder / f"{frame_id}.png").resolve()
+    if path.parent != folder or hashlib.sha256(path.read_bytes()).hexdigest() != frame["sha256"]:
+        raise DesktopError("The saved frame no longer matches its receipt.")
+    with Pillow.open(path) as image:
+        return image.convert("RGB")
+
+
+@mcp.tool(structured_output=False)
+def compare_frames(
+    run_id: str, before: str, after: str,
+    tolerance: Annotated[int, Field(ge=0, le=255)] = 0,
+    min_changed_percent: Annotated[float, Field(ge=0, le=100)] = 0,
+    max_changed_percent: Annotated[float, Field(ge=0, le=100)] = 100,
+) -> list[TextContent | ImageContent]:
+    """Compare two saved frames from the same run and return the changed-pixel ratio, assertion and marked PNG."""
+    if min_changed_percent > max_changed_percent:
+        raise DesktopError("Minimum changed percent must not exceed the maximum.")
+    with load_run(run_id) as (folder, record):
+        first = read_frame(folder, record, before)
+        second = read_frame(folder, record, after)
+        if first.size != second.size:
+            raise DesktopError(f"Window sizes differ: {first.size} and {second.size}.")
+        red, green, blue = ImageChops.difference(first, second).split()
+        magnitude = ImageChops.lighter(ImageChops.lighter(red, green), blue)
+        mask = magnitude.point([255 if i > tolerance else 0 for i in range(256)])
+        percent = 100 * mask.histogram()[255] / (first.width * first.height)
+        marked = ImageChops.multiply(second, Pillow.new("RGB", second.size, (112, 112, 112)))
+        marked.paste((255, 0, 190), (0, 0, *second.size), mask)
+        path = folder / f"diff-{uuid4().hex}.png"
+        marked.save(path)
+        result = {"before": before, "after": after, "changed_percent": percent, "tolerance": tolerance,
+                  "changed_box": mask.getbbox(), "passed": min_changed_percent <= percent <= max_changed_percent,
+                  "path": str(path)}
+        note(folder, "compare_frames", result)
+        return image_response(result, marked)
+
+
+@mcp.tool()
+def close_window(run_id: str, hwnd: int | None = None) -> dict:
+    """Request a graceful close only for the managed test window. It may show an application save dialog."""
+    with load_run(run_id) as (folder, record):
+        if not record["process"] or not record["process"]["launched"]:
+            raise DesktopError("Only a window launched by this run can be closed through MCP.")
+        result = run_native(folder, record, "close", identity(record, hwnd))
+        note(folder, "close", result)
+        return result
+
+
+if __name__ == "__main__":
+    mcp.run(transport="stdio")

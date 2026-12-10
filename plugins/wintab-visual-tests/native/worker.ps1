@@ -1,0 +1,61 @@
+$ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
+[Console]::InputEncoding = [System.Text.UTF8Encoding]::new($false)
+[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+
+Add-Type -AssemblyName System.Drawing, WindowsBase, UIAutomationTypes, UIAutomationClient
+Add-Type -Path (Join-Path $PSScriptRoot 'WindowsDesktop.cs') -ReferencedAssemblies @(
+    [System.Drawing.Bitmap].Assembly.Location
+    [System.Windows.Rect].Assembly.Location
+    [System.Windows.Automation.AutomationIdentifier].Assembly.Location
+    [System.Windows.Automation.AutomationElement].Assembly.Location
+)
+
+while ($null -ne ($line = [Console]::ReadLine())) {
+    try {
+        $request = ConvertFrom-Json -InputObject $line
+        $active = [Guid]$request.active
+        $desktop = [Guid]$request.desktop
+        $hwnd = [long]$request.hwnd
+        $pidValue = [int]$request.processId
+        $started = [long]$request.started
+        $value = switch ($request.operation) {
+            'desktops' { [TestDesktop]::ReadDesktops($false) }
+            'create' { [TestDesktop]::ReadDesktops($true) }
+            'processMatches' { [TestDesktop]::ProcessMatches($pidValue, $started) }
+            'launch' {
+                [TestDesktop]::Launch($active, $desktop, $request.executable, [string[]]$request.arguments,
+                    $request.directory, $request.windowClass, [int]$request.timeoutMs, $request.actionDirectory)
+            }
+            'ownedWindows' {
+                [TestDesktop]::OwnedWindows($active, $desktop, $pidValue, $started)
+            }
+            'verify' {
+                [TestDesktop]::Verify($active, $desktop, $pidValue, $started, $hwnd)
+            }
+            'bind' {
+                [TestDesktop]::Bind($active, $desktop, $pidValue, $hwnd)
+            }
+            'inspect' {
+                [TestDesktop]::Inspect($active, $desktop, $pidValue, $started, $hwnd, [int]$request.limit)
+            }
+            'observe' {
+                [TestDesktop]::Observe($active, $desktop, $pidValue, $started, $hwnd)
+            }
+            'signalAdapter' {
+                [TestDesktop]::SignalAdapter($active, $desktop, $pidValue, $started, $hwnd)
+            }
+            'capture' {
+                [TestDesktop]::Capture($active, $desktop, $pidValue, $started, $hwnd, $request.path)
+            }
+            'close' {
+                [TestDesktop]::Close($active, $desktop, $pidValue, $started, $hwnd)
+            }
+            default { throw 'Unknown native operation.' }
+        }
+        $response = @{ok = $true; value = $value}
+    } catch {
+        $response = @{ok = $false; error = $_.Exception.GetBaseException().Message}
+    }
+    [Console]::WriteLine((ConvertTo-Json -InputObject $response -Depth 10 -Compress))
+}
