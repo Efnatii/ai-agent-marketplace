@@ -34920,11 +34920,15 @@ function makeServer() {
     version: manifest.version,
     icons
   }, {
-    instructions: "Use ImageGen js to call a media recipe with arguments or to run a processing script. The guide and recipe library are MCP resources. Use the default report for visible calls and output_format=raw for automation."
+    instructions: "For standard calls use ImageGen js directly. Read imagegen://library for recipe parameters and imagegen://guide/pipelines when composing a custom pipeline. Use the default report for visible calls and output_format=raw for automation."
   });
   registerTool(server, "js", {
     title: "\u0412\u044B\u043F\u043E\u043B\u043D\u0438\u0442\u044C \u043C\u0435\u0434\u0438\u0430\u0440\u0435\u0446\u0435\u043F\u0442",
-    description: "Generate or edit media using a named JSON recipe, template, local JSON file, or inline pipeline. Pass its NAME=VALUE arguments alongside the recipe. A script can process files in one step or as a standalone call with positional arguments. Use save_as_template to retain a recipe. The result contains the report and media.",
+    description: [
+      'Generate, edit, import or process media. For a standard image call use tool="generate-image" and args=["brief=\u2026","out=new.png"]. Pass an existing absolute workdir and a short title.',
+      'When the user selects Google Search AI Mode, use Browser in its existing tab and pass the exported local image to tool="import-image" with args=["source=ABSOLUTE_PATH","out=new.jpg"]. Match the output extension to the exported image format.',
+      "For custom workflows pass a named tool, a template, a local JSON file or an inline pipeline with NAME=VALUE arguments. Scripts take positional arguments. Use save_as_template to retain a recipe. The default result contains one report and separate media blocks."
+    ].join(" "),
     inputSchema: runInput,
     annotations: { openWorldHint: true },
     _meta: {

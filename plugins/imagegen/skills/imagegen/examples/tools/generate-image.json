@@ -1,0 +1,14 @@
+{
+  "description": "Получает одно изображение по текстовому описанию через выбранное подключение.",
+  "vars": {
+    "brief": null,
+    "out": null
+  },
+  "steps": [
+    {
+      "id": "image",
+      "op": "generate",
+      "args": ["--prompt={{brief}}", "--out={{out}}"]
+    }
+  ]
+}

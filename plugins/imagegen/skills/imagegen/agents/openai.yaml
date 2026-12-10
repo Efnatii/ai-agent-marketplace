@@ -4,4 +4,4 @@ interface:
   icon_small: "./assets/imagegen-proxy-small.svg"
   icon_large: "./assets/imagegen-proxy.png"
   brand_color: "#172044"
-  default_prompt: "Используй $imagegen:imagegen, чтобы создать изображение через выбранный или сохранённый провайдер."
+  default_prompt: "Используй $imagegen:imagegen. Для обычной генерации сразу вызови imagegen.js с рецептом generate-image."
