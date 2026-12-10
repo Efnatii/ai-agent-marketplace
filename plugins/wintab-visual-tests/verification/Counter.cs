@@ -117,8 +117,25 @@ sealed class Counter : Window
     }
 
     [STAThread]
-    private static void Main()
+    private static void Main(string[] args)
     {
+        if (args.Length == 1 && args[0] == "--launch-child")
+        {
+            using (var current = Process.GetCurrentProcess())
+            using (Process.Start(new ProcessStartInfo(current.MainModule.FileName, "--after-launch " + current.Id) {
+                UseShellExecute = false, CreateNoWindow = true, WindowStyle = ProcessWindowStyle.Hidden
+            })) {}
+            return;
+        }
+        if (args.Length == 2 && args[0] == "--after-launch")
+        {
+            try
+            {
+                using (var launcher = Process.GetProcessById(Int32.Parse(args[1])))
+                    if (!launcher.WaitForExit(5000)) throw new TimeoutException("The test launcher did not exit.");
+            }
+            catch (ArgumentException) {}
+        }
         RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.SoftwareOnly;
         new Application().Run(new Counter());
     }

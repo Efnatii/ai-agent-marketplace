@@ -266,11 +266,11 @@ public static class TestDesktop
         }
     }
 
-    private static List<IntPtr> WindowsOf(int pid)
+    private static List<IntPtr> WindowsOf(Func<int, bool> ownsProcess)
     {
         var result = new List<IntPtr>();
         EnumWindows(delegate (IntPtr hwnd, IntPtr context) {
-            if (Owner(hwnd) == pid && IsWindowVisible(hwnd) && GetAncestor(hwnd, 2) == hwnd)
+            if (ownsProcess(Owner(hwnd)) && IsWindowVisible(hwnd) && GetAncestor(hwnd, 2) == hwnd)
                 result.Add(hwnd);
             return true;
         }, IntPtr.Zero);
@@ -284,7 +284,7 @@ public static class TestDesktop
         Fence(taskView, active, desktop);
         CheckProcess(pid, started);
         var manager = WindowManager();
-        var result = WindowsOf(pid).Select(hwnd => Describe(manager, hwnd, pid))
+        var result = WindowsOf(owner => owner == pid).Select(hwnd => Describe(manager, hwnd, pid))
             .Where(window => window.Desktop == desktop).ToArray();
         Fence(taskView, active, desktop);
         return new { Windows = result };
@@ -347,43 +347,54 @@ public static class TestDesktop
         try
         {
             process = job == null ? Process.Start(info) : job.Start(info, Quote(executable));
-            int pid = process.Id;
-            long started = process.StartTime.ToUniversalTime().Ticks;
+            int launchPid = process.Id;
+            long launchStarted = job == null ? process.StartTime.ToUniversalTime().Ticks : 0L;
+            var launchIds = new HashSet<int> { launchPid };
             var timer = Stopwatch.StartNew();
             while (timer.ElapsedMilliseconds < timeoutMs)
             {
-                if (process.HasExited) throw new InvalidOperationException("Test process exited before presenting its own window.");
+                var processIds = job == null ? launchIds : job.ProcessIds();
+                if (processIds.Count == 0 || (job == null && process.HasExited))
+                    throw new InvalidOperationException("All tracked test processes exited before presenting a window.");
                 if (Fence(taskView, active, desktop).Foreground != state.Foreground)
                     throw new InvalidOperationException("Foreground changed during launch. Test instance was stopped.");
-                var windows = WindowsOf(pid).Select(hwnd => Describe(manager, hwnd, pid))
+                var windows = WindowsOf(processIds.Contains).Select(hwnd => Describe(manager, hwnd, Owner(hwnd)))
                     .Where(window => String.IsNullOrEmpty(windowClass) || window.ClassName == windowClass).ToArray();
                 if (windows.Length > 1)
                     throw new InvalidOperationException("Several matching windows appeared. Choose a specific class.");
                 if (windows.Length == 1)
                 {
-                    var hwnd = new IntPtr(windows[0].Hwnd);
-                    CheckProcess(pid, started);
-                    if (Owner(hwnd) != pid || Fence(taskView, active, desktop).Foreground != state.Foreground)
-                        throw new InvalidOperationException("Window ownership or foreground changed before placement.");
-                    if (windows[0].Desktop != desktop)
+                    var window = windows[0];
+                    var hwnd = new IntPtr(window.Hwnd);
+                    int pid = window.ProcessId;
+                    using (var windowProcess = Process.GetProcessById(pid))
                     {
-                        try { MoveOwnWindow(shell, taskView, desktop, hwnd); }
-                        catch (COMException e)
+                        if (job != null) job.CheckMember(windowProcess);
+                        long started = job == null ? launchStarted : windowProcess.StartTime.ToUniversalTime().Ticks;
+                        CheckProcess(pid, started);
+                        if (!processIds.Contains(pid) || Owner(hwnd) != pid || !IsWindowVisible(hwnd) ||
+                            GetAncestor(hwnd, 2) != hwnd || Fence(taskView, active, desktop).Foreground != state.Foreground)
+                            throw new InvalidOperationException("Window ownership or foreground changed before placement.");
+                        if (window.Desktop != desktop)
                         {
-                            if (e.ErrorCode != unchecked((int)0x8002802B)) throw;
-                            Thread.Sleep(45);
-                            continue;
+                            try { MoveOwnWindow(shell, taskView, desktop, hwnd); }
+                            catch (COMException e)
+                            {
+                                if (e.ErrorCode != unchecked((int)0x8002802B)) throw;
+                                Thread.Sleep(45);
+                                continue;
+                            }
                         }
+                        var observed = Describe(manager, hwnd, pid);
+                        if (Fence(taskView, active, desktop).Foreground != state.Foreground || Owner(hwnd) != pid)
+                            throw new InvalidOperationException("Window ownership or foreground changed during placement.");
+                        if (observed.Desktop == desktop && !manager.IsWindowOnCurrentVirtualDesktop(hwnd))
+                            return new { Window = observed, Started = started, LaunchProcessId = launchPid, ForegroundPreserved = true };
                     }
-                    var observed = Describe(manager, hwnd, pid);
-                    if (Fence(taskView, active, desktop).Foreground != state.Foreground)
-                        throw new InvalidOperationException("Foreground changed during placement.");
-                    if (observed.Desktop == desktop && !manager.IsWindowOnCurrentVirtualDesktop(hwnd))
-                        return new { Window = observed, Started = started, ForegroundPreserved = true };
                 }
                 Thread.Sleep(40);
             }
-            throw new InvalidOperationException("Timed out waiting for a visible window from the launched process.");
+            throw new InvalidOperationException("Timed out waiting for a visible window from the tracked test processes.");
         }
         catch
         {

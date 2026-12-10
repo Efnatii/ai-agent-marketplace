@@ -19,7 +19,9 @@ async def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evidence", required=True, type=Path)
     parser.add_argument("--plugin", type=Path, default=ROOT)
-    parser.add_argument("--keep-window", action="store_true")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--keep-window", action="store_true")
+    modes.add_argument("--child-process", action="store_true", help="Test a window created after its launcher exits.")
     parser.add_argument("--resume-run", help="Reuse a previous ready or paused run after investigating a failed step.")
     args = parser.parse_args()
     evidence = args.evidence.resolve()
@@ -64,6 +66,8 @@ async def main():
             (evidence / "current-run.json").write_text(json.dumps(run, indent=2), encoding="utf-8")
             run_id = run["run_id"]
             assert run["desktop"] != initial["active"]
+            if args.child_process and status["process"] is not None:
+                raise ValueError("--child-process requires a run without a live test process.")
             if status["process"] is None:
                 subprocess.run(
                     [str(compiler), "/nologo", "/utf8output", "/target:winexe", "/r:System.Xaml.dll",
@@ -74,8 +78,11 @@ async def main():
                 shutil.copyfile(ROOT / "verification/Counter.config", fixture.with_suffix(".exe.config"))
                 launch = await tool("launch_application", run_id=run_id, executable=str(fixture),
                                     background_start_confirmed=True, working_directory=str(evidence),
-                                    enable_action_adapter=True)
+                                    enable_action_adapter=True, isolate_process_tree=args.child_process,
+                                    arguments=["--launch-child"] if args.child_process else [])
                 assert launch["Window"]["Desktop"] == run["desktop"] and launch["ForegroundPreserved"]
+                if args.child_process:
+                    assert launch["LaunchProcessId"] != launch["Window"]["ProcessId"], launch
             else:
                 launch = {"Window": (await tool("windows", run_id=run_id))["Windows"][0]}
             controls = (await tool("inspect_controls", run_id=run_id))["Elements"]
@@ -107,12 +114,22 @@ async def main():
             assert final["active"] == initial["active"]
             if args.keep_window:
                 await tool("pause_for_review", run_id=run_id)
+            elif args.child_process:
+                await tool("stop_test_tree", run_id=run_id, saved_or_disposable=True)
+                for _ in range(30):
+                    status = await tool("run_status", run_id=run_id)
+                    if status["test_tree_processes"] == 0 and not status["process_alive"]:
+                        break
+                    await asyncio.sleep(.2)
+                else:
+                    raise TimeoutError("The test process tree did not stop.")
             else:
                 await tool("close_window", run_id=run_id)
             receipt = {"run": run, "window": launch["Window"], "active_desktop_preserved": True,
                        "pause_guard": "passed", "control_change": initial_value + 1, "before": before,
                        "after": after, "difference": difference, "unchanged_control": unchanged["changed_percent"],
-                       "kept_for_review": args.keep_window}
+                       "kept_for_review": args.keep_window, "launcher_pid": launch.get("LaunchProcessId"),
+                       "child_process": args.child_process}
             (evidence / "receipt.json").write_text(json.dumps(receipt, indent=2), encoding="utf-8")
             print(json.dumps(receipt, indent=2))
 

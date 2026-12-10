@@ -54,7 +54,7 @@ def launch_application(
     clear_environment_prefixes: Annotated[list[str], Field(max_length=16)] | None = None,
     isolate_process_tree: bool = False,
 ) -> dict:
-    """Start a non-activating test EXE with optional child-only environment overrides and move its verified window."""
+    """Start a non-activating test EXE and move its verified window, including a child window in an isolated tree."""
     if not background_start_confirmed:
         raise DesktopError("Use an application or test build with a verified background startup and isolated inputs.")
     path = Path(executable)
