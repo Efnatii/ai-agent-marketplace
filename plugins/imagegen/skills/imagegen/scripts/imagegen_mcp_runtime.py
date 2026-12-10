@@ -12,6 +12,7 @@ import sys
 from image_pipeline import (
     NAME, installed_templates, print_catalog, run_pipeline,
 )
+from image_report import observe
 from image_template_pipeline import directory_for, save as save_template, template_files
 from proxy_image import arguments, is_image_url, output_paths, run, validate_request
 
@@ -50,7 +51,10 @@ def preview(result):
 def pipeline(call):
     document = call.get("pipeline")
     if "script" in call:
-        document = {"steps": [{"id": "process", "op": "script", "script": call["script"],
+        script = call["script"].copy()
+        description = script.pop("description", None)
+        document = {"steps": [{"id": "process", "op": "script", "script": script,
+                                **({"description": description} if description else {}),
                                "args": call.get("args", [])}]}
     source = call.get("file")
     reference = None
@@ -71,13 +75,19 @@ def pipeline(call):
         argv.extend(bindings(call.get("args", []), "var"))
     argv.extend(bindings(call.get("template_args", []), "template"))
     argv.extend(f"--{key.replace('_', '-')}" for key in ("dry_run", "resume") if call.get(key))
+    steps = {}
+
+    def observe_step(step, parsed, planning):
+        steps[step.name] = observe(step, parsed, planning)
+
     result = run_pipeline(
         arguments(argv), arguments, run, is_image_url, output_paths, validate_request,
         document=document, emit_plan=False, adapters_supported=False,
         template_reference=str(reference) if reference else None,
+        observe_step=observe_step,
     )
     thumbnail = preview(result) if call.get("preview", True) and "result" in result else None
-    return {"data": result, "preview": thumbnail}
+    return {"data": result, "preview": thumbnail, "report_steps": list(steps.values())}
 
 
 def library():

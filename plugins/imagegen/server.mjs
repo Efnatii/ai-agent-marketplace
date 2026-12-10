@@ -747,8 +747,8 @@ function assert(_) {
 }
 function getEnumValues(entries) {
   const numericValues = Object.values(entries).filter((v) => typeof v === "number");
-  const values = Object.entries(entries).filter(([k, _]) => numericValues.indexOf(+k) === -1).map(([_, v]) => v);
-  return values;
+  const values2 = Object.entries(entries).filter(([k, _]) => numericValues.indexOf(+k) === -1).map(([_, v]) => v);
+  return values2;
 }
 function joinValues(array2, separator = "|") {
   return array2.map((val) => stringifyPrimitive(val)).join(separator);
@@ -3904,10 +3904,10 @@ function getDiscriminatedOption(union2, value) {
 function discriminatorMap(def) {
   const map2 = /* @__PURE__ */ new Map();
   for (const option of def.options) {
-    const values = option._zod.propValues?.[def.discriminator];
-    if (!values || values.size === 0)
+    const values2 = option._zod.propValues?.[def.discriminator];
+    if (!values2 || values2.size === 0)
       throw new Error(`Invalid discriminated union option at index "${def.options.indexOf(option)}"`);
-    for (const value of values) {
+    for (const value of values2) {
       if (map2.has(value)) {
         if (value !== void 0)
           throw new Error(`Duplicate discriminator value "${String(value)}"`);
@@ -4237,11 +4237,11 @@ var $ZodRecord = /* @__PURE__ */ $constructor("$ZodRecord", (inst, def) => {
       return payload;
     }
     const proms = [];
-    const values = def.keyType._zod.values;
-    if (values && !def.partial) {
+    const values2 = def.keyType._zod.values;
+    if (values2 && !def.partial) {
       payload.value = memo3 ? memo3.alloc(inst, payload, {}, ctx) : {};
       const recordKeys = /* @__PURE__ */ new Set();
-      for (const key of values) {
+      for (const key of values2) {
         if (typeof key === "string" || typeof key === "number" || typeof key === "symbol") {
           recordKeys.add(typeof key === "number" ? key.toString() : key);
           if (key === "__proto__")
@@ -4327,7 +4327,7 @@ var $ZodRecord = /* @__PURE__ */ $constructor("$ZodRecord", (inst, def) => {
         if (keyResult.issues.length) {
           if (def.mode === "loose") {
             payload.value[key] = input2[key];
-          } else if (values) {
+          } else if (values2) {
             unrecognized = unrecognized ?? [];
             unrecognized.push(key);
           } else {
@@ -4490,8 +4490,8 @@ function handleSetResult(result, final) {
 }
 var $ZodEnum = /* @__PURE__ */ $constructor("$ZodEnum", (inst, def) => {
   $ZodType.init(inst, def);
-  const values = getEnumValues(def.entries);
-  const valuesSet = new Set(values);
+  const values2 = getEnumValues(def.entries);
+  const valuesSet = new Set(values2);
   inst._zod.values = valuesSet;
   defineLazyInternal(inst, "pattern", (zod) => {
     const patternValues = getEnumValues(zod.def.entries).filter((k) => propertyKeyTypes.has(typeof k));
@@ -4504,7 +4504,7 @@ var $ZodEnum = /* @__PURE__ */ $constructor("$ZodEnum", (inst, def) => {
     }
     payload.issues.push({
       code: "invalid_value",
-      values,
+      values: values2,
       input: input2,
       inst
     });
@@ -4513,15 +4513,15 @@ var $ZodEnum = /* @__PURE__ */ $constructor("$ZodEnum", (inst, def) => {
 });
 var $ZodLiteral = /* @__PURE__ */ $constructor("$ZodLiteral", (inst, def) => {
   $ZodType.init(inst, def);
-  const values = new Set(def.values);
-  inst._zod.values = values;
+  const values2 = new Set(def.values);
+  inst._zod.values = values2;
   defineLazyInternal(inst, "pattern", (zod) => {
     const vals = zod.def.values;
     return new RegExp(vals.length ? `^(${vals.map((o) => typeof o === "string" ? escapeRegex(o) : o ? escapeRegex(o.toString()) : String(o)).join("|")})$` : "^[^\\s\\S]$");
   });
   inst._zod.parse = (payload, _ctx) => {
     const input2 = payload.value;
-    if (values.has(input2)) {
+    if (values2.has(input2)) {
       return payload;
     }
     payload.issues.push({
@@ -4580,8 +4580,8 @@ var $ZodOptional = /* @__PURE__ */ $constructor("$ZodOptional", (inst, def) => {
   defineLazyInternal(inst, "optin", (zod) => zod.def.innerType._zod.optin === "defaulted" ? "defaulted" : "optional");
   inst._zod.optout = "optional";
   defineLazyInternal(inst, "values", (zod) => {
-    const values = zod.def.innerType._zod.values;
-    return values ? /* @__PURE__ */ new Set([...values, void 0]) : void 0;
+    const values2 = zod.def.innerType._zod.values;
+    return values2 ? /* @__PURE__ */ new Set([...values2, void 0]) : void 0;
   });
   defineLazyInternal(inst, "pattern", (zod) => {
     const pattern = zod.def.innerType._zod.pattern;
@@ -14031,15 +14031,15 @@ function generateArrayCheck(doc, ctx, schema, accessor, buildsValue = true) {
 }
 function generateLiteralCheck(doc, ctx, schema, accessor) {
   const def = schema._zod.def;
-  const values = def.values;
-  if (values.length !== 1) {
-    const literalSet = addConstant(ctx, new Set(values));
+  const values2 = def.values;
+  if (values2.length !== 1) {
+    const literalSet = addConstant(ctx, new Set(values2));
     doc.write(`if (!${literalSet}.has(${accessor})) return INVALID;`);
     return accessor;
   }
-  const value = values[0];
+  const value = values2[0];
   if (typeof value === "number" && Number.isNaN(value)) {
-    const literalSet = addConstant(ctx, new Set(values));
+    const literalSet = addConstant(ctx, new Set(values2));
     doc.write(`if (!${literalSet}.has(${accessor})) return INVALID;`);
     return accessor;
   }
@@ -14059,11 +14059,11 @@ function generateLiteralCheck(doc, ctx, schema, accessor) {
   return accessor;
 }
 function generateEnumCheck(doc, ctx, schema, accessor) {
-  const values = schema._zod.values;
-  if (!values) {
+  const values2 = schema._zod.values;
+  if (!values2) {
     throw new ZodCompileUnsupportedError("enum schema without enumerated values");
   }
-  const enumSet = addConstant(ctx, values);
+  const enumSet = addConstant(ctx, values2);
   doc.write(`if (!${enumSet}.has(${accessor})) return INVALID;`);
   return accessor;
 }
@@ -14212,8 +14212,8 @@ function generateUnionCheck(doc, ctx, schema, accessor) {
   }
   const allLiterals = options.every((opt) => opt._zod.def.type === "literal" && !opt._zod.def.checks?.length);
   if (allLiterals) {
-    const values = new Set(options.flatMap((opt) => opt._zod.def.values));
-    const valuesConst = addConstant(ctx, values);
+    const values2 = new Set(options.flatMap((opt) => opt._zod.def.values));
+    const valuesConst = addConstant(ctx, values2);
     doc.write(`if (!${valuesConst}.has(${accessor})) return INVALID;`);
     return accessor;
   }
@@ -14250,17 +14250,17 @@ function generateDiscriminatedUnionCheck(doc, ctx, def, accessor) {
   let firstBranch = true;
   const claimed = /* @__PURE__ */ new Set();
   for (const option of def.options) {
-    const values = option._zod.propValues?.[def.discriminator];
-    if (!values || values.size === 0) {
+    const values2 = option._zod.propValues?.[def.discriminator];
+    if (!values2 || values2.size === 0) {
       throw new ZodCompileUnsupportedError("discriminated union option without static discriminator values");
     }
-    for (const value of values) {
+    for (const value of values2) {
       if (claimed.has(value)) {
         throw new ZodCompileUnsupportedError(`duplicate discriminator value ${String(value)}`);
       }
       claimed.add(value);
     }
-    const conditions = Array.from(values, (value) => literalEquality(ctx, discVar, value));
+    const conditions = Array.from(values2, (value) => literalEquality(ctx, discVar, value));
     const prefix = firstBranch ? "if" : "else if";
     doc.write(`${prefix} (${conditions.join(" || ")}) {`);
     doc.indented((d) => {
@@ -15360,8 +15360,8 @@ function _set(Class2, valueType, params) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function _enum(Class2, values, params) {
-  const entries = Array.isArray(values) ? Object.fromEntries(values.map((v) => [v, v])) : values;
+function _enum(Class2, values2, params) {
+  const entries = Array.isArray(values2) ? Object.fromEntries(values2.map((v) => [v, v])) : values2;
   return new Class2({
     type: "enum",
     entries,
@@ -15536,12 +15536,12 @@ function _check(fn, params) {
   return ch;
 }
 // @__NO_SIDE_EFFECTS__
-function describe(description) {
+function describe(description2) {
   const ch = new $ZodCheck({ check: "describe" });
   ch._zod.onattach = [
     (inst) => {
       const existing = globalRegistry.get(inst) ?? {};
-      globalRegistry.add(inst, { ...existing, description });
+      globalRegistry.add(inst, { ...existing, description: description2 });
     }
   ];
   ch._zod.check = () => {
@@ -16374,16 +16374,16 @@ var dateProcessor = (schema, ctx, json2, params) => {
 };
 var enumProcessor = (schema, _ctx, json2, _params) => {
   const def = schema._zod.def;
-  const values = getEnumValues(def.entries);
-  if (values.length === 0) {
+  const values2 = getEnumValues(def.entries);
+  if (values2.length === 0) {
     json2.not = {};
     return;
   }
-  if (values.every((v) => typeof v === "number"))
+  if (values2.every((v) => typeof v === "number"))
     json2.type = "number";
-  if (values.every((v) => typeof v === "string"))
+  if (values2.every((v) => typeof v === "string"))
     json2.type = "string";
-  json2.enum = values;
+  json2.enum = values2;
 };
 var literalProcessor = (schema, ctx, json2, params) => {
   const def = schema._zod.def;
@@ -16651,8 +16651,8 @@ function stringifyKeyNames(bySchema, json2, visited) {
   }
   const types2 = Array.isArray(json2.type) ? json2.type : [json2.type];
   const numericType = !types2.includes("string") && types2.some((t) => t === "number" || t === "integer");
-  const values = json2.enum ?? (json2.const !== void 0 ? [json2.const] : void 0);
-  if (!numericType && !values?.some((v) => typeof v === "number"))
+  const values2 = json2.enum ?? (json2.const !== void 0 ? [json2.const] : void 0);
+  if (!numericType && !values2?.some((v) => typeof v === "number"))
     return json2;
   const { minimum, maximum, exclusiveMinimum, exclusiveMaximum, multipleOf, format, id: id2, ...rest } = json2;
   if (rest.enum)
@@ -16662,7 +16662,7 @@ function stringifyKeyNames(bySchema, json2, visited) {
   if (!numericType)
     return rest;
   rest.type = "string";
-  if (!values)
+  if (!values2)
     rest.pattern = (types2.includes("number") ? number : integer).source;
   return rest;
 }
@@ -17356,9 +17356,9 @@ var ZodType = /* @__PURE__ */ $constructor("ZodType", (inst, def) => {
   readonly() {
     return readonly(this);
   },
-  describe(description) {
+  describe(description2) {
     const cl = this.clone();
-    globalRegistry.add(cl, { description });
+    globalRegistry.add(cl, { description: description2 });
     return cl;
   },
   meta(...args) {
@@ -18323,9 +18323,9 @@ var ZodEnum = /* @__PURE__ */ $constructor("ZodEnum", (inst, def) => {
   inst.enum = def.entries;
   inst.options = [...inst._zod.values];
   const keys = new Set(Object.keys(def.entries));
-  inst.extract = (values, params) => {
+  inst.extract = (values2, params) => {
     const newEntries = {};
-    for (const value of values) {
+    for (const value of values2) {
       if (keys.has(value)) {
         newEntries[value] = def.entries[value];
       } else
@@ -18338,9 +18338,9 @@ var ZodEnum = /* @__PURE__ */ $constructor("ZodEnum", (inst, def) => {
       entries: newEntries
     });
   };
-  inst.exclude = (values, params) => {
+  inst.exclude = (values2, params) => {
     const newEntries = { ...def.entries };
-    for (const value of values) {
+    for (const value of values2) {
       if (keys.has(value)) {
         delete newEntries[value];
       } else
@@ -18354,8 +18354,8 @@ var ZodEnum = /* @__PURE__ */ $constructor("ZodEnum", (inst, def) => {
     });
   };
 });
-function _enum2(values, params) {
-  const entries = Array.isArray(values) ? Object.fromEntries(values.map((v) => [v, v])) : values;
+function _enum2(values2, params) {
+  const entries = Array.isArray(values2) ? Object.fromEntries(values2.map((v) => [v, v])) : values2;
   return new ZodEnum({
     type: "enum",
     entries,
@@ -25573,22 +25573,22 @@ var require_scope = /* @__PURE__ */ __commonJSMin(((exports) => {
       if (!vs) return;
       return vs.get(keyOrRef);
     }
-    scopeRefs(scopeName, values = this._values) {
-      return this._reduceValues(values, (name) => {
+    scopeRefs(scopeName, values2 = this._values) {
+      return this._reduceValues(values2, (name) => {
         if (name.scopePath === void 0) throw new Error(`CodeGen: name "${name}" has no value`);
         return (0, code_1._)`${scopeName}${name.scopePath}`;
       });
     }
-    scopeCode(values = this._values, usedValues, getCode) {
-      return this._reduceValues(values, (name) => {
+    scopeCode(values2 = this._values, usedValues, getCode) {
+      return this._reduceValues(values2, (name) => {
         if (name.value === void 0) throw new Error(`CodeGen: name "${name}" has no value`);
         return name.value.code;
       }, usedValues, getCode);
     }
-    _reduceValues(values, valueCode, usedValues = {}, getCode) {
+    _reduceValues(values2, valueCode, usedValues = {}, getCode) {
       let code = code_1.nil;
-      for (const prefix in values) {
-        const vs = values[prefix];
+      for (const prefix in values2) {
+        const vs = values2[prefix];
         if (!vs) continue;
         const nameSet = usedValues[prefix] = usedValues[prefix] || /* @__PURE__ */ new Map();
         vs.forEach((name) => {
@@ -33705,12 +33705,12 @@ var McpServer = class {
     if (Array.isArray(variableNames) && variableNames.some((v) => !!template.completeCallback(v))) this.setCompletionRequestHandler();
     return registeredResourceTemplate;
   }
-  _createRegisteredPrompt(name, title2, description, argsSchema, callback, icons2, scopeChallenge, _meta) {
+  _createRegisteredPrompt(name, title2, description2, argsSchema, callback, icons2, scopeChallenge, _meta) {
     let currentArgsSchema = argsSchema;
     let currentCallback = callback;
     const registeredPrompt = {
       title: title2,
-      description,
+      description: description2,
       argsSchema,
       icons: icons2,
       scopeChallenge,
@@ -33756,13 +33756,13 @@ var McpServer = class {
     }
     return registeredPrompt;
   }
-  _createRegisteredTool(name, title2, description, inputSchema, outputSchema, annotations, icons2, execution, scopeChallenge, _meta, handler) {
+  _createRegisteredTool(name, title2, description2, inputSchema, outputSchema, annotations, icons2, execution, scopeChallenge, _meta, handler) {
     validateAndWarnToolName(name);
     let currentHandler = handler;
     let outputSchemaJson;
     const registeredTool = {
       title: title2,
-      description,
+      description: description2,
       inputSchema,
       outputSchema,
       get outputSchemaJson() {
@@ -33826,13 +33826,13 @@ var McpServer = class {
   }
   registerTool(name, config2, cb) {
     if (this._registeredTools[name]) throw new Error(`Tool ${name} is already registered`);
-    const { title: title2, description, inputSchema, outputSchema, annotations, icons: icons2, scopeChallenge, _meta } = config2;
-    return this._createRegisteredTool(name, title2, description, normalizeRawShapeSchema(inputSchema), normalizeRawShapeSchema(outputSchema), annotations, icons2, void 0, scopeChallenge, _meta, cb);
+    const { title: title2, description: description2, inputSchema, outputSchema, annotations, icons: icons2, scopeChallenge, _meta } = config2;
+    return this._createRegisteredTool(name, title2, description2, normalizeRawShapeSchema(inputSchema), normalizeRawShapeSchema(outputSchema), annotations, icons2, void 0, scopeChallenge, _meta, cb);
   }
   registerPrompt(name, config2, cb) {
     if (this._registeredPrompts[name]) throw new Error(`Prompt ${name} is already registered`);
-    const { title: title2, description, argsSchema, icons: icons2, scopeChallenge, _meta } = config2;
-    const registeredPrompt = this._createRegisteredPrompt(name, title2, description, normalizeRawShapeSchema(argsSchema), cb, icons2, scopeChallenge, _meta);
+    const { title: title2, description: description2, argsSchema, icons: icons2, scopeChallenge, _meta } = config2;
+    const registeredPrompt = this._createRegisteredPrompt(name, title2, description2, normalizeRawShapeSchema(argsSchema), cb, icons2, scopeChallenge, _meta);
     this.setPromptRequestHandlers();
     this.sendPromptListChanged();
     return registeredPrompt;
@@ -34547,39 +34547,167 @@ function localLink(label, file2, embed = false) {
   const destination = file2.split(path.sep).join("/").replace(/[<>|\r\n]/g, encodeURIComponent);
   return `${embed ? "!" : ""}[${markdown(label)}](<${destination}>)`;
 }
-function makeInfoReport(data, title2, summary, rows = [], table = []) {
-  const plain = ["\u041E\u0442\u0447\u0451\u0442", title2, "", summary];
-  const formatted = ["## \u041E\u0442\u0447\u0451\u0442", "", `**${markdown(title2)}**`, "", markdown(summary)];
-  if (rows.length) {
-    plain.push("", ...rows.map((row) => `\u2022 ${row}`));
-    formatted.push("", ...table.length ? table : rows.map((row) => `- ${markdown(row)}`));
+var operations = {
+  generate: "\u0413\u0435\u043D\u0435\u0440\u0430\u0446\u0438\u044F \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F",
+  edit: "\u0420\u0435\u0434\u0430\u043A\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F",
+  script: "\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u0441\u043A\u0440\u0438\u043F\u0442\u043E\u043C",
+  request: "\u0417\u0430\u043F\u0440\u043E\u0441 \u043A \u043F\u0440\u043E\u0432\u0430\u0439\u0434\u0435\u0440\u0443",
+  "raster.inspect": "\u041F\u0440\u043E\u0432\u0435\u0440\u043A\u0430 \u0441\u0432\u043E\u0439\u0441\u0442\u0432 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F",
+  "raster.convert": "\u041F\u0440\u0435\u043E\u0431\u0440\u0430\u0437\u043E\u0432\u0430\u043D\u0438\u0435 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F",
+  "raster.resize": "\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435 \u0440\u0430\u0437\u043C\u0435\u0440\u0430 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F",
+  "raster.crop": "\u041E\u0431\u0440\u0435\u0437\u043A\u0430 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F",
+  "raster.pad": "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435 \u0445\u043E\u043B\u0441\u0442\u0430",
+  "raster.mask": "\u041F\u043E\u0441\u0442\u0440\u043E\u0435\u043D\u0438\u0435 \u043C\u0430\u0441\u043A\u0438",
+  "raster.overlay": "\u041D\u0430\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0439",
+  "raster.sheet": "\u0421\u0431\u043E\u0440\u043A\u0430 \u043B\u0438\u0441\u0442\u0430 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0439",
+  "raster.compare": "\u0421\u0440\u0430\u0432\u043D\u0435\u043D\u0438\u0435 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0439",
+  "media.inspect": "\u041F\u0440\u043E\u0432\u0435\u0440\u043A\u0430 \u0441\u0432\u043E\u0439\u0441\u0442\u0432 \u043C\u0435\u0434\u0438\u0430",
+  "media.transcode": "\u041F\u0435\u0440\u0435\u043A\u043E\u0434\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u043C\u0435\u0434\u0438\u0430",
+  "media.frame": "\u0418\u0437\u0432\u043B\u0435\u0447\u0435\u043D\u0438\u0435 \u043A\u0430\u0434\u0440\u0430",
+  "media.mux": "\u041E\u0431\u044A\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435 \u0432\u0438\u0434\u0435\u043E \u0438 \u0437\u0432\u0443\u043A\u0430"
+};
+var labels = {
+  size: "\u0420\u0430\u0437\u043C\u0435\u0440",
+  quality: "\u041A\u0430\u0447\u0435\u0441\u0442\u0432\u043E",
+  complexity: "\u0414\u0435\u0442\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u044F",
+  background: "\u0424\u043E\u043D",
+  input_fidelity: "\u0422\u043E\u0447\u043D\u043E\u0441\u0442\u044C \u0441\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u0438\u044F \u0438\u0441\u0445\u043E\u0434\u043D\u0438\u043A\u0430",
+  output_format: "\u0417\u0430\u043F\u0440\u043E\u0448\u0435\u043D\u043D\u044B\u0439 \u0444\u043E\u0440\u043C\u0430\u0442",
+  output_compression: "\u0421\u0436\u0430\u0442\u0438\u0435",
+  frame_count: "\u0427\u0438\u0441\u043B\u043E \u043A\u0430\u0434\u0440\u043E\u0432",
+  frame_duration_ms: "\u0414\u043B\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u0441\u0442\u044C \u043A\u0430\u0434\u0440\u0430, \u043C\u0441",
+  n: "\u0427\u0438\u0441\u043B\u043E \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u043E\u0432",
+  stream: "\u041F\u043E\u0442\u043E\u043A\u043E\u0432\u044B\u0439 \u0432\u044B\u0432\u043E\u0434",
+  partial_images: "\u041F\u0440\u043E\u043C\u0435\u0436\u0443\u0442\u043E\u0447\u043D\u044B\u0435 \u043F\u0440\u0435\u0432\u044C\u044E",
+  moderation: "\u0420\u0435\u0436\u0438\u043C \u043C\u043E\u0434\u0435\u0440\u0430\u0446\u0438\u0438",
+  mask_output: "\u0421\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u0438\u0435 \u0438\u0441\u0445\u043E\u0434\u043D\u0438\u043A\u0430 \u043F\u043E \u043C\u0430\u0441\u043A\u0435",
+  width: "\u0428\u0438\u0440\u0438\u043D\u0430, \u043F\u0438\u043A\u0441.",
+  height: "\u0412\u044B\u0441\u043E\u0442\u0430, \u043F\u0438\u043A\u0441.",
+  fit: "\u0412\u043F\u0438\u0441\u044B\u0432\u0430\u043D\u0438\u0435 \u0432 \u0440\u0430\u0437\u043C\u0435\u0440",
+  box: "\u041E\u0431\u043B\u0430\u0441\u0442\u044C, x, y, \u0448\u0438\u0440\u0438\u043D\u0430, \u0432\u044B\u0441\u043E\u0442\u0430",
+  at: "\u041F\u043E\u0437\u0438\u0446\u0438\u044F \u043D\u0430\u043B\u043E\u0436\u0435\u043D\u0438\u044F, x, y",
+  frame: "\u041D\u043E\u043C\u0435\u0440 \u043A\u0430\u0434\u0440\u0430",
+  columns: "\u0427\u0438\u0441\u043B\u043E \u0441\u0442\u043E\u043B\u0431\u0446\u043E\u0432",
+  invert: "\u0418\u043D\u0432\u0435\u0440\u0441\u0438\u044F \u043C\u0430\u0441\u043A\u0438",
+  start: "\u041D\u0430\u0447\u0430\u043B\u043E, \u0441",
+  duration: "\u0414\u043B\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u0441\u0442\u044C, \u0441",
+  voice: "\u0413\u043E\u043B\u043E\u0441",
+  speed: "\u0421\u043A\u043E\u0440\u043E\u0441\u0442\u044C \u0440\u0435\u0447\u0438",
+  seconds: "\u0414\u043B\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u0441\u0442\u044C, \u0441",
+  language: "\u042F\u0437\u044B\u043A",
+  aspect_ratio: "\u0421\u043E\u043E\u0442\u043D\u043E\u0448\u0435\u043D\u0438\u0435 \u0441\u0442\u043E\u0440\u043E\u043D",
+  format: "\u0417\u0430\u043F\u0440\u043E\u0448\u0435\u043D\u043D\u044B\u0439 \u0444\u043E\u0440\u043C\u0430\u0442",
+  response_format: "\u0417\u0430\u043F\u0440\u043E\u0448\u0435\u043D\u043D\u044B\u0439 \u0444\u043E\u0440\u043C\u0430\u0442",
+  fps: "\u0427\u0430\u0441\u0442\u043E\u0442\u0430 \u043A\u0430\u0434\u0440\u043E\u0432"
+};
+var values = {
+  fit: { contain: "\u0441 \u0441\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u0438\u0435\u043C \u043F\u0440\u043E\u043F\u043E\u0440\u0446\u0438\u0439", cover: "\u0441 \u043E\u0431\u0440\u0435\u0437\u043A\u043E\u0439 \u0434\u043E \u0437\u0430\u0434\u0430\u043D\u043D\u043E\u0433\u043E \u0440\u0430\u0437\u043C\u0435\u0440\u0430", stretch: "\u0440\u0430\u0441\u0442\u044F\u043D\u0443\u0442\u044C" },
+  mask_output: { preserve: "\u0441\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C \u043F\u0438\u043A\u0441\u0435\u043B\u0438 \u0432\u043D\u0435 \u043E\u0431\u043B\u0430\u0441\u0442\u0438 \u043F\u0440\u0430\u0432\u043A\u0438" },
+  background: { transparent: "\u043F\u0440\u043E\u0437\u0440\u0430\u0447\u043D\u044B\u0439", opaque: "\u043D\u0435\u043F\u0440\u043E\u0437\u0440\u0430\u0447\u043D\u044B\u0439", auto: "\u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438" },
+  quality: { auto: "\u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438", low: "\u043D\u0438\u0437\u043A\u043E\u0435", medium: "\u0441\u0440\u0435\u0434\u043D\u0435\u0435", high: "\u0432\u044B\u0441\u043E\u043A\u043E\u0435", xhigh: "\u043E\u0447\u0435\u043D\u044C \u0432\u044B\u0441\u043E\u043A\u043E\u0435", max: "\u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u043E\u0435" }
+};
+function stepDetails(step, dryRun, title2) {
+  const rows = [];
+  if (step.description && step.description !== title2) rows.push([null, step.description]);
+  if (step.after.length) rows.push(["\u0417\u0430\u0432\u0438\u0441\u0438\u0442 \u043E\u0442 \u0448\u0430\u0433\u043E\u0432", step.after.join(", ")]);
+  if (step.prompt) rows.push(["\u0417\u0430\u043F\u0440\u043E\u0441 \u043A \u043C\u043E\u0434\u0435\u043B\u0438", step.prompt]);
+  if (step.model) rows.push(["\u041C\u043E\u0434\u0435\u043B\u044C", step.model]);
+  if (step.profile) rows.push(["\u041F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435", step.profile]);
+  if (step.preset) rows.push(["\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 \u0438\u0437 \u043F\u0440\u043E\u0444\u0438\u043B\u044F", step.preset]);
+  if (step.method) {
+    rows.push(["\u041E\u043F\u0435\u0440\u0430\u0446\u0438\u044F API", [step.method, step.route, step.operation].filter(Boolean).join(" \xB7 ")]);
+    if (step.fields.length) rows.push(["\u041F\u043E\u043B\u044F \u0437\u0430\u043F\u0440\u043E\u0441\u0430", step.fields.join(", ")]);
+    if (step.query.length) rows.push(["\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B \u0430\u0434\u0440\u0435\u0441\u0430", step.query.join(", ")]);
   }
-  const reportMarkdown = formatted.join("\n");
-  return {
-    content: [{ type: "text", text: plain.join("\n") }],
-    structuredContent: { ...data, reportMarkdown, presentationMarkdown: reportMarkdown }
-  };
+  rows.push(...step.inputs ?? []);
+  if (step.language) {
+    const language = step.language === "python" ? "Python" : "JavaScript";
+    rows.push(["\u0421\u043A\u0440\u0438\u043F\u0442", step.script ? `${language} \xB7 ${step.script}` : `${language} \xB7 \u043F\u0435\u0440\u0435\u0434\u0430\u043D \u0432 \u0432\u044B\u0437\u043E\u0432\u0435`]);
+    rows.push(...step.arguments.map((value, index) => [`\u0410\u0440\u0433\u0443\u043C\u0435\u043D\u0442 ${index + 1}`, value]));
+  }
+  for (const [key, value] of Object.entries(step.settings ?? {})) {
+    const translations = values[key];
+    const display = translations && Object.hasOwn(translations, value) ? translations[value] : typeof value === "boolean" ? value ? "\u0434\u0430" : "\u043D\u0435\u0442" : Array.isArray(value) ? value.join(", ") : String(value);
+    rows.push([labels[key], display]);
+  }
+  if (!dryRun && step.planned) rows.push([null, "\u0418\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D \u0444\u0430\u0439\u043B \u0438\u0437 \u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D\u043D\u043E\u0433\u043E \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u044F."]);
+  if (dryRun) rows.push(["\u041A\u0443\u0434\u0430 \u0431\u0443\u0434\u0435\u0442 \u0437\u0430\u043F\u0438\u0441\u0430\u043D \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442", step.out]);
+  return rows;
 }
-async function makeReport(data, title2, thumbnail, showPreviews) {
+function composeReport(data, call, steps, files) {
+  const plain = [];
+  const formatted = [];
+  const add = (heading, rows) => {
+    if (plain.length) plain.push("");
+    if (heading) plain.push(heading);
+    if (formatted.length) formatted.push("");
+    if (heading) formatted.push(`### ${markdown(heading)}`, "");
+    for (const [label, value] of rows) {
+      if (!label) {
+        plain.push(value);
+        formatted.push(markdown(value));
+        continue;
+      }
+      const multiline = value.includes("\n");
+      plain.push(multiline ? `\u2022 ${label}
+  ${value.replaceAll("\n", "\n  ")}` : `\u2022 ${label} \u2014 ${value}`);
+      formatted.push(multiline ? `- **${markdown(label)}**
+  ${markdown(value).replaceAll("\n", "\n  ")}` : `- **${markdown(label)}** \u2014 ${markdown(value)}`);
+    }
+  };
+  if (data.error) {
+    add("\u041E\u0448\u0438\u0431\u043A\u0430 ImageGen", [[null, data.error]]);
+  } else if (data.template && data.pipeline_file) {
+    const action = { saved: "\u0420\u0435\u0446\u0435\u043F\u0442 \u0434\u043E\u0431\u0430\u0432\u043B\u0435\u043D", updated: "\u0420\u0435\u0446\u0435\u043F\u0442 \u043E\u0431\u043D\u043E\u0432\u043B\u0451\u043D", already_saved: "\u0420\u0435\u0446\u0435\u043F\u0442 \u0443\u0436\u0435 \u0432 \u0448\u0430\u0431\u043B\u043E\u043D\u0435" };
+    add(action[data.status], [["\u0428\u0430\u0431\u043B\u043E\u043D", data.template], ["\u0424\u0430\u0439\u043B \u0440\u0435\u0446\u0435\u043F\u0442\u0430", data.pipeline_file]]);
+  } else {
+    if (data.plan) add("\u041F\u043B\u0430\u043D \u0431\u0435\u0437 \u0437\u0430\u043F\u0443\u0441\u043A\u0430", []);
+    const source = call.file ? ["\u0424\u0430\u0439\u043B \u0440\u0435\u0446\u0435\u043F\u0442\u0430", call.file] : call.tool ? ["\u0420\u0435\u0446\u0435\u043F\u0442 \u0438\u0437 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438", call.tool] : call.template ? ["\u0428\u0430\u0431\u043B\u043E\u043D Template Creator", call.template] : null;
+    const purpose = call.pipeline?.description?.trim();
+    const context = purpose && purpose !== call.title ? [[null, purpose]] : [];
+    if (source) context.push(source);
+    if (context.length) add(null, context);
+    for (const [index, step] of steps.entries()) {
+      const operation = operations[`${step.op}.${step.operation}`] ?? operations[step.op] ?? step.op;
+      const heading = steps.length > 1 ? `${index + 1}. ${operation} \xB7 ${step.id}` : operation;
+      add(heading, stepDetails(step, Boolean(data.plan), call.title));
+    }
+    if (files.length) {
+      const heading = files.length === 1 ? "\u0420\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442" : "\u0420\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u044B";
+      if (plain.length) plain.push("");
+      plain.push(heading);
+      formatted.push("", `### ${heading}`, "", "| \u0420\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442 | \u0424\u043E\u0440\u043C\u0430\u0442 | \u0420\u0430\u0437\u043C\u0435\u0440 |", "| --- | --- | ---: |");
+      for (const [index, file2] of files.entries()) {
+        const primary = index === 0 && files.length > 1 ? "\u041E\u0441\u043D\u043E\u0432\u043D\u043E\u0439 \xB7 " : "";
+        plain.push(`\u2022 ${primary}${file2.path} \xB7 ${file2.format} \xB7 ${file2.size}`);
+        formatted.push(`| ${primary}${localLink(file2.name, file2.path)} | ${file2.format} | ${file2.size} |`);
+      }
+    }
+  }
+  return { text: plain.join("\n"), markdown: formatted.join("\n") };
+}
+async function makeReport(data, call, steps = [], thumbnail = null) {
   const outputs = await outputFiles(data);
-  const summary = data.error || (data.plan ? "\u041F\u043B\u0430\u043D \u043F\u0440\u043E\u0432\u0435\u0440\u0435\u043D." : "\u041A\u043E\u043D\u0432\u0435\u0439\u0435\u0440 \u0432\u044B\u043F\u043E\u043B\u043D\u0435\u043D.");
+  const showPreviews = !data.error && call.preview !== false;
   const sizes = new Intl.NumberFormat("ru", { maximumFractionDigits: 1 });
   const files = outputs.map((output2) => ({
     ...output2,
     format: path.extname(output2.name).slice(1).toUpperCase() || "\u0424\u0430\u0439\u043B",
     size: `${sizes.format(output2.bytes / 1024)} \u041A\u0438\u0411`
   }));
-  const rows = data.plan?.map((step) => {
-    const dependency = step.after?.length ? ` \xB7 \u043F\u043E\u0441\u043B\u0435 ${step.after.join(", ")}` : "";
-    return `${step.id}${step.op ? ` \xB7 ${step.op}` : ""}${dependency}`;
-  }) ?? files.map((file2) => `${file2.name} \xB7 ${file2.format} \xB7 ${file2.size}
-  ${file2.path}`);
-  const table = [
-    "| \u0420\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442 | \u0424\u043E\u0440\u043C\u0430\u0442 | \u0420\u0430\u0437\u043C\u0435\u0440 |",
-    "| --- | --- | ---: |",
-    ...files.map((file2) => `| ${localLink(file2.name, file2.path)} | ${file2.format} | ${file2.size} |`)
-  ];
-  const report = makeInfoReport({ ...data, title: title2, summary, outputs, preview: showPreviews }, title2, summary, rows, files.length ? table : []);
+  const rendered = composeReport(data, call, steps, files);
+  const report = {
+    content: [{ type: "text", text: rendered.text }],
+    structuredContent: {
+      ...data,
+      title: call.title,
+      summary: rendered.text.split("\n", 1)[0],
+      outputs,
+      preview: showPreviews,
+      reportMarkdown: rendered.markdown,
+      presentationMarkdown: rendered.markdown
+    }
+  };
   if (files.length) {
     const media = showPreviews ? files.filter((file2) => chatMediaTypes.has(file2.mimeType)).map((file2) => `${localLink(file2.name, file2.path, true)}
 
@@ -34634,7 +34762,10 @@ var title = text.trim().max(80).regex(/^[^\r\n\t]+$/).describe(
 );
 var valueMap = external_exports.record(id, external_exports.string());
 var defaults = external_exports.record(id, external_exports.string().nullable());
-var baseStep = { id, after: external_exports.array(id).optional() };
+var description = external_exports.string().trim().min(1).max(320).describe(
+  "Explain the purpose of this step and the role of any important inputs in the user\u2019s language."
+).optional();
+var baseStep = { id, after: external_exports.array(id).optional(), description };
 var scriptSchema = external_exports.strictObject({
   code: text.optional().describe("Inline source code. Defaults to Python."),
   file: pathname.optional().describe("Local script file. Paths are relative to the recipe file, or to workdir for inline calls."),
@@ -34682,7 +34813,9 @@ var runInput = external_exports.strictObject({
   file: pathname.optional().describe("Absolute local path or file:// URI of a UTF-8 pipeline JSON file."),
   tool: toolName.optional().describe("Name of a saved recipe from the catalog."),
   template: templateName.optional().describe("Run the pipeline saved with this Template Creator image template."),
-  script: scriptSchema.optional().describe("Run a local processing script on its own. For combined workflows use script steps inside a recipe."),
+  script: scriptSchema.safeExtend({ description }).optional().describe(
+    "Run a local processing script on its own. For combined workflows use script steps inside a recipe."
+  ),
   args: external_exports.array(external_exports.string()).max(256).optional().describe("NAME=VALUE bindings for a JSON recipe, or positional arguments for a standalone script."),
   save_as_template: templateName.optional().describe("Save the supplied pipeline or file to this existing Template Creator template."),
   expected_sha256: external_exports.string().regex(/^[0-9a-f]{64}$/).optional().describe("Current SHA-256 for an explicitly requested replacement when saving."),
@@ -34750,7 +34883,7 @@ function registerTool(server, name, config2, handler) {
     try {
       response = await handler(call, context.signal);
     } catch (error62) {
-      const report = await makeReport({ error: error62.message }, call.title ?? config2.title, null, false);
+      const report = await makeReport({ error: error62.message }, call);
       response = { ...report, isError: true };
     }
     if (output_format === "raw") return response;
@@ -34778,16 +34911,7 @@ async function saveRecipe(call, signal) {
     expected_sha256: call.expected_sha256,
     pipeline
   }, signal);
-  const status = {
-    saved: "\u0420\u0435\u0446\u0435\u043F\u0442 \u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D \u0432 \u0448\u0430\u0431\u043B\u043E\u043D\u0435.",
-    updated: "\u0420\u0435\u0446\u0435\u043F\u0442 \u043E\u0431\u043D\u043E\u0432\u043B\u0451\u043D.",
-    already_saved: "\u0422\u0430\u043A\u043E\u0439 \u0440\u0435\u0446\u0435\u043F\u0442 \u0443\u0436\u0435 \u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D."
-  };
-  return makeInfoReport(data, call.title, status[data.status], [
-    `\u0428\u0430\u0431\u043B\u043E\u043D \xB7 ${data.template}`,
-    `\u0424\u0430\u0439\u043B \xB7 ${data.pipeline_file}`,
-    `SHA-256 \xB7 ${data.sha256}`
-  ]);
+  return makeReport(data, call);
 }
 function makeServer() {
   const server = new McpServer({
@@ -34816,8 +34940,8 @@ function makeServer() {
     if (call.expected_sha256) throw new Error("expected_sha256 is only used with save_as_template.");
     if (!call.file && !call.workdir) throw new Error("workdir is required except when using a JSON file.");
     if (call.script?.file?.startsWith("file://")) call.script.file = localFile(call.script.file);
-    const { data, preview } = await worker("pipeline", call, signal);
-    return makeReport(data, call.title, preview, call.preview !== false);
+    const { data, preview, report_steps: steps } = await worker("pipeline", call, signal);
+    return makeReport(data, call, steps, preview);
   });
   server.registerResource("ImageGen pipeline guide", guideUri, { mimeType: "text/markdown" }, async (uri) => ({
     contents: [{ uri: uri.href, mimeType: "text/markdown", text: await readFile(path2.join(skill, "references", "mcp-pipelines.md"), "utf8") }]
