@@ -247,6 +247,14 @@ def request_spec(args, *, validate_only=False, deferred=frozenset()):
         raise ValueError("The prompt is empty.")
     if not isinstance(args.model, str) or not args.model.strip():
         raise ValueError("Set the model in the profile or with --model.")
+    model_name = args.model.strip().lower().rsplit("/", 1)[-1]
+    if args.resolved_profile == "opencodex" and re.fullmatch(
+            r"(?:gemini[-_ ]*)?nano[-_ ]*banan[ao][-_ ]*3", model_name):
+        raise ValueError(
+            "OpenCodex does not support verified Nano Banana 3 routing. "
+            "Use Browser in the existing Google Search AI Mode tab and import-image, "
+            "or select a verified Gemini connection for API access."
+        )
     reserved = {"model", "prompt", "image", "image[]", "images", "mask"}
     if reserved.intersection(args.parameters):
         raise ValueError("Set model, prompt, images and mask through their dedicated profile or CLI options.")
@@ -267,7 +275,6 @@ def request_spec(args, *, validate_only=False, deferred=frozenset()):
         options.setdefault("output_format", args.out.suffix.lower()[1:])
     output_format = options.get("output_format")
     args.expected_format = output_format if output_format in ("gif", "svg") else None
-    model_name = args.model.lower().rsplit("/", 1)[-1]
     if re.fullmatch(r"gpt-image-2\.[56](?:-(?:flare|sunburst)(?:-\d{4}-\d{2}-\d{2})?)?", model_name) and endpoint not in args.request_mapping:
         validate_gpt_image_options(options, args, endpoint)
 
