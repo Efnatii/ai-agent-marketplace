@@ -1,0 +1,1003 @@
+{
+  "count": 87,
+  "note": "Bindings identify relevant evidence, not direct empirical proof of every sentence in an operational rule. Scope and counterexamples are in the module.",
+  "rules": [
+    {
+      "id": "ED-01",
+      "title": "Назови причину правки",
+      "module": "editing.md",
+      "evidence_ids": [
+        "ST-E01"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "ED-02",
+      "title": "Ограничь область изменения",
+      "module": "editing.md",
+      "evidence_ids": [
+        "G02"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "ED-03",
+      "title": "Сохраняй смысловые ограничения",
+      "module": "editing.md",
+      "evidence_ids": [
+        "G01",
+        "P14"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "ED-04",
+      "title": "Различай ошибку и допустимый вариант",
+      "module": "editing.md",
+      "evidence_ids": [
+        "ST-E20",
+        "ST-E21"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "ED-05",
+      "title": "Сокращай по функции",
+      "module": "editing.md",
+      "evidence_ids": [
+        "P10",
+        "P14"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "ED-06",
+      "title": "Не редактируй ради метрики",
+      "module": "editing.md",
+      "evidence_ids": [
+        "ST-E03",
+        "ST-E17",
+        "P03"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "GR-01",
+      "title": "Выбери режим истины",
+      "module": "grounding.md",
+      "evidence_ids": [
+        "G01",
+        "P24"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "GR-02",
+      "title": "Свяжи утверждение с опорой",
+      "module": "grounding.md",
+      "evidence_ids": [
+        "G12",
+        "P20",
+        "P21",
+        "P22"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "GR-03",
+      "title": "Проверяй пригодность найденного",
+      "module": "grounding.md",
+      "evidence_ids": [
+        "G05",
+        "G06"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "GR-04",
+      "title": "Используй внешнюю проверку для конкретного сомнения",
+      "module": "grounding.md",
+      "evidence_ids": [
+        "G03",
+        "G07",
+        "G13"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "GR-05",
+      "title": "Сохраняй точные числа и смысл вычислений",
+      "module": "grounding.md",
+      "evidence_ids": [
+        "G04"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "GR-06",
+      "title": "Не улучшай точность исчезновением содержания",
+      "module": "grounding.md",
+      "evidence_ids": [
+        "G07",
+        "G10",
+        "P20"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "GR-07",
+      "title": "Выражай неопределённость предметно",
+      "module": "grounding.md",
+      "evidence_ids": [
+        "G08",
+        "G09"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "ST-01",
+      "title": "Планируй по функции частей",
+      "module": "structure.md",
+      "evidence_ids": [
+        "ST-E05",
+        "ST-E06"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "ST-02",
+      "title": "Веди только нужное текущее состояние",
+      "module": "structure.md",
+      "evidence_ids": [
+        "ST-E06",
+        "G11",
+        "CS01",
+        "CS02"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "ST-03",
+      "title": "Пиши связными единицами",
+      "module": "structure.md",
+      "evidence_ids": [
+        "ST-E05",
+        "ST-E06",
+        "P13"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "ST-04",
+      "title": "Различай виды повторения",
+      "module": "structure.md",
+      "evidence_ids": [
+        "ST-E07",
+        "ST-E08",
+        "ST-E09",
+        "ST-E10"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "ST-05",
+      "title": "Проверь документ в масштабе использования",
+      "module": "structure.md",
+      "evidence_ids": [
+        "P09",
+        "P13"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "VO-01",
+      "title": "Описывай голос наблюдаемыми признаками",
+      "module": "voice.md",
+      "evidence_ids": [
+        "ST-E11",
+        "ST-E12"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "VO-02",
+      "title": "Сохраняй индивидуальное решение автора",
+      "module": "voice.md",
+      "evidence_ids": [
+        "ST-E01",
+        "ST-E11",
+        "ST-E14"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "VO-03",
+      "title": "Выбирай слово по смыслу",
+      "module": "voice.md",
+      "evidence_ids": [
+        "P03",
+        "P14"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "VO-04",
+      "title": "Управляй ритмом через смысл",
+      "module": "voice.md",
+      "evidence_ids": [
+        "P04",
+        "P05",
+        "P06"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "VO-05",
+      "title": "Сохраняй культурную и языковую уместность",
+      "module": "voice.md",
+      "evidence_ids": [
+        "ST-E19",
+        "ST-E20",
+        "ST-E21",
+        "ST-E22"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "VO-06",
+      "title": "Не имитируй человеческий опыт",
+      "module": "voice.md",
+      "evidence_ids": [
+        "ST-E11",
+        "ST-E17"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "FI-01",
+      "title": "Установи свободу вымысла и форму",
+      "module": "fiction.md",
+      "evidence_ids": [
+        "ST-E15",
+        "ST-E16"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "FI-02",
+      "title": "Проверяй перспективу и состояние мира",
+      "module": "fiction.md",
+      "evidence_ids": [
+        "ST-E05",
+        "ST-E06",
+        "CS01",
+        "CS02"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "FI-03",
+      "title": "Выбирай деталь по работе в тексте",
+      "module": "fiction.md",
+      "evidence_ids": [
+        "ST-E01",
+        "ST-E17"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "FI-04",
+      "title": "Дай реплике отношение и действие",
+      "module": "fiction.md",
+      "evidence_ids": [
+        "ST-E07",
+        "ST-E15",
+        "ST-E16"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "FI-05",
+      "title": "Разделяй разнообразие и качество",
+      "module": "fiction.md",
+      "evidence_ids": [
+        "ST-E02",
+        "ST-E13",
+        "ST-E14"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "FI-06",
+      "title": "Сохраняй выразительные ограничения",
+      "module": "fiction.md",
+      "evidence_ids": [
+        "ST-E04",
+        "ST-E16"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "FI-07",
+      "title": "Оценивай целое и конкретные места",
+      "module": "fiction.md",
+      "evidence_ids": [
+        "ST-E01",
+        "ST-E10",
+        "ST-E17",
+        "P16",
+        "P19"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "PR-01",
+      "title": "Соотнеси структуру с решением читателя",
+      "module": "professional.md",
+      "evidence_ids": [
+        "P01",
+        "P02"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "PR-02",
+      "title": "Сохрани статус утверждения",
+      "module": "professional.md",
+      "evidence_ids": [
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P17",
+        "P20"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "PR-03",
+      "title": "Защити данные от стилистической правки",
+      "module": "professional.md",
+      "evidence_ids": [
+        "G01",
+        "G04",
+        "P14"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "PR-04",
+      "title": "Упрощай язык без потери терминов",
+      "module": "professional.md",
+      "evidence_ids": [
+        "P03",
+        "P04",
+        "P05",
+        "P06"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "PR-05",
+      "title": "Делай рекомендацию проверяемой",
+      "module": "professional.md",
+      "evidence_ids": [
+        "P02"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "PR-06",
+      "title": "Обеспечь достаточную воспроизводимость",
+      "module": "professional.md",
+      "evidence_ids": [
+        "P10",
+        "P11",
+        "P22"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "PR-07",
+      "title": "Не усиливай научность декорациями",
+      "module": "professional.md",
+      "evidence_ids": [
+        "P03",
+        "P20",
+        "P21",
+        "P22"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "TR-01",
+      "title": "Сохрани значение и речевое действие",
+      "module": "translation.md",
+      "evidence_ids": [
+        "P07",
+        "P08"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "TR-02",
+      "title": "Разрешай неоднозначность по контексту",
+      "module": "translation.md",
+      "evidence_ids": [
+        "P08",
+        "P09"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "TR-03",
+      "title": "Веди терминологию без синонимической суеты",
+      "module": "translation.md",
+      "evidence_ids": [
+        "P09",
+        "ST-E20",
+        "ST-E21"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "TR-04",
+      "title": "Защити числа и чужие утверждения",
+      "module": "translation.md",
+      "evidence_ids": [
+        "G01"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "TR-05",
+      "title": "Проверь документ и естественность раздельно",
+      "module": "translation.md",
+      "evidence_ids": [
+        "P09",
+        "ST-E19",
+        "ST-E20",
+        "ST-E21"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "SU-01",
+      "title": "Выдели обязательные сведения до сокращения",
+      "module": "summarization.md",
+      "evidence_ids": [
+        "P11"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "SU-02",
+      "title": "Сохрани отношения, а не только ключевые слова",
+      "module": "summarization.md",
+      "evidence_ids": [
+        "P22",
+        "P24",
+        "G01"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "SU-03",
+      "title": "Не дополняй источник памятью модели",
+      "module": "summarization.md",
+      "evidence_ids": [
+        "G01",
+        "P24"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "SU-04",
+      "title": "Для длинного материала контролируй накопление потерь",
+      "module": "summarization.md",
+      "evidence_ids": [
+        "P13"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "SU-05",
+      "title": "Проверь полноту и факты отдельно",
+      "module": "summarization.md",
+      "evidence_ids": [
+        "P10",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P20"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "CO-01",
+      "title": "Отталкивайся от необходимого знания",
+      "module": "comprehension.md",
+      "evidence_ids": [
+        "P04",
+        "P05",
+        "P06"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "CO-02",
+      "title": "Делай логический переход явным",
+      "module": "comprehension.md",
+      "evidence_ids": [
+        "P14"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "CO-03",
+      "title": "Упрощай без удаления опоры",
+      "module": "comprehension.md",
+      "evidence_ids": [
+        "P04",
+        "P05",
+        "P06",
+        "P14",
+        "ST-E19"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "CO-04",
+      "title": "Преврати инструкцию в исполнимые действия",
+      "module": "comprehension.md",
+      "evidence_ids": [
+        "G03",
+        "G04"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "CO-05",
+      "title": "Проверяй понимание по задаче",
+      "module": "comprehension.md",
+      "evidence_ids": [
+        "P04",
+        "P05",
+        "P06",
+        "P14"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "CM-01",
+      "title": "Сделай коммуникативную цель ясной",
+      "module": "communication.md",
+      "evidence_ids": [
+        "P01",
+        "P02"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "CM-02",
+      "title": "Сохрани позицию при изменении тона",
+      "module": "communication.md",
+      "evidence_ids": [
+        "ST-E22",
+        "G02"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "CM-03",
+      "title": "Дай конкретику только из материала",
+      "module": "communication.md",
+      "evidence_ids": [
+        "ST-E11",
+        "ST-E12"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "CM-04",
+      "title": "В интерфейсе объясняй действие и последствие",
+      "module": "communication.md",
+      "evidence_ids": [
+        "P04",
+        "P05",
+        "P06"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "CM-05",
+      "title": "В публичном тексте проверь обещания и статус сведений",
+      "module": "communication.md",
+      "evidence_ids": [
+        "P02",
+        "P20",
+        "P21",
+        "P22",
+        "G02"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "EV-01",
+      "title": "Задай критерии до сравнения",
+      "module": "evaluation.md",
+      "evidence_ids": [
+        "P10",
+        "P11",
+        "P22"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "EV-02",
+      "title": "Сравнивай с исходником и допустимым простым решением",
+      "module": "evaluation.md",
+      "evidence_ids": [
+        "P01",
+        "P02"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "EV-03",
+      "title": "Разделяй виды проверки",
+      "module": "evaluation.md",
+      "evidence_ids": [
+        "P04",
+        "P10",
+        "P14",
+        "P20",
+        "ST-E11"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "EV-04",
+      "title": "Уменьшай смещения сравнения",
+      "module": "evaluation.md",
+      "evidence_ids": [
+        "P15",
+        "P16",
+        "P17",
+        "P18",
+        "P19"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "EV-05",
+      "title": "Сохраняй отрицательные результаты",
+      "module": "evaluation.md",
+      "evidence_ids": [
+        "P02",
+        "P18",
+        "ST-E03",
+        "ST-E10"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "EV-06",
+      "title": "Не продолжай правки без улучшения",
+      "module": "evaluation.md",
+      "evidence_ids": [
+        "G02",
+        "G07",
+        "G13",
+        "ST-E18"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "EM-01",
+      "title": "Определи вид основания",
+      "module": "evidence-method.md",
+      "evidence_ids": [],
+      "basis": "research_protocol_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "EM-02",
+      "title": "Проверяй перенос",
+      "module": "evidence-method.md",
+      "evidence_ids": [],
+      "basis": "research_protocol_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "EM-03",
+      "title": "Сопоставь эффект и цену",
+      "module": "evidence-method.md",
+      "evidence_ids": [],
+      "basis": "research_protocol_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "EM-04",
+      "title": "Отделяй правило от его возможного объяснения",
+      "module": "evidence-method.md",
+      "evidence_ids": [],
+      "basis": "research_protocol_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "EM-05",
+      "title": "Читай реестр по задаче",
+      "module": "evidence-method.md",
+      "evidence_ids": [],
+      "basis": "research_protocol_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "EN-01",
+      "title": "Зафиксируй исходники и область изменения",
+      "module": "engineering.md",
+      "evidence_ids": [],
+      "documentation_ids": [],
+      "basis": "task_contract_and_primary_documentation_not_empirical_skill_validation",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "EN-02",
+      "title": "Раздели объект, представление и связь",
+      "module": "engineering.md",
+      "evidence_ids": [],
+      "documentation_ids": [
+        "ENG-S02"
+      ],
+      "basis": "task_contract_and_primary_documentation_not_empirical_skill_validation",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "EN-03",
+      "title": "Сопоставь соединения с изображением",
+      "module": "engineering.md",
+      "evidence_ids": [],
+      "documentation_ids": [
+        "ENG-S01"
+      ],
+      "basis": "task_contract_and_primary_documentation_not_empirical_skill_validation",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "EN-04",
+      "title": "Сохрани требуемую редактируемость",
+      "module": "engineering.md",
+      "evidence_ids": [],
+      "documentation_ids": [
+        "ENG-S03",
+        "ENG-S04"
+      ],
+      "basis": "task_contract_and_primary_documentation_not_empirical_skill_validation",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "EN-05",
+      "title": "Сверь обозначения, состав и продолжения",
+      "module": "engineering.md",
+      "evidence_ids": [],
+      "documentation_ids": [
+        "ENG-S02",
+        "ENG-S07"
+      ],
+      "basis": "task_contract_and_primary_documentation_not_empirical_skill_validation",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "EN-06",
+      "title": "Проверь расчёт и применимость параметров",
+      "module": "engineering.md",
+      "evidence_ids": [],
+      "documentation_ids": [],
+      "basis": "task_contract_and_primary_documentation_not_empirical_skill_validation",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "EN-07",
+      "title": "Проверь поведение по состояниям и переходам",
+      "module": "engineering.md",
+      "evidence_ids": [],
+      "documentation_ids": [
+        "ENG-S01"
+      ],
+      "basis": "task_contract_and_primary_documentation_not_empirical_skill_validation",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "EN-08",
+      "title": "Компонуй по функции и принадлежности",
+      "module": "engineering.md",
+      "evidence_ids": [],
+      "documentation_ids": [
+        "ENG-S04"
+      ],
+      "basis": "task_contract_and_primary_documentation_not_empirical_skill_validation",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "EN-09",
+      "title": "Проверяй физический размер и конечный экспорт",
+      "module": "engineering.md",
+      "evidence_ids": [],
+      "documentation_ids": [
+        "ENG-S04",
+        "ENG-S05"
+      ],
+      "basis": "task_contract_and_primary_documentation_not_empirical_skill_validation",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "EN-10",
+      "title": "Проверяй сохранённый результат подходящим средством",
+      "module": "engineering.md",
+      "evidence_ids": [],
+      "documentation_ids": [
+        "ENG-S01",
+        "ENG-S02",
+        "ENG-S06"
+      ],
+      "basis": "task_contract_and_primary_documentation_not_empirical_skill_validation",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "EN-11",
+      "title": "Свяжи проверку с версией и областью",
+      "module": "engineering.md",
+      "evidence_ids": [],
+      "documentation_ids": [],
+      "basis": "task_contract_and_primary_documentation_not_empirical_skill_validation",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "EN-12",
+      "title": "Передай пригодный комплект с точным статусом",
+      "module": "engineering.md",
+      "evidence_ids": [],
+      "documentation_ids": [],
+      "basis": "task_contract_and_primary_documentation_not_empirical_skill_validation",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "FI-08",
+      "title": "Доводи создание до заказанного результата",
+      "module": "fiction.md",
+      "evidence_ids": [
+        "ST-E15",
+        "ST-E16"
+      ],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "VD-01",
+      "title": "Сохрани смысл преобразования данных",
+      "module": "visual-data.md",
+      "evidence_ids": [],
+      "documentation_ids": [],
+      "basis": "task_contract_and_data_preservation_not_empirical_skill_validation",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "VD-02",
+      "title": "Сопоставь данные и зрительное кодирование",
+      "module": "visual-data.md",
+      "evidence_ids": [
+        "V01",
+        "V02"
+      ],
+      "documentation_ids": [],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "VD-03",
+      "title": "Сохрани тип неопределённости",
+      "module": "visual-data.md",
+      "evidence_ids": [
+        "V03"
+      ],
+      "documentation_ids": [],
+      "basis": "conditional_synthesis_or_task_contract",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "VD-04",
+      "title": "Обеспечь доступ к существенному содержанию",
+      "module": "visual-data.md",
+      "evidence_ids": [],
+      "documentation_ids": [
+        "VIS-S01",
+        "VIS-S02"
+      ],
+      "basis": "task_contract_and_primary_documentation_not_empirical_skill_validation",
+      "rule_itself_universally_validated": false
+    },
+    {
+      "id": "VD-05",
+      "title": "Проверь конечное представление",
+      "module": "visual-data.md",
+      "evidence_ids": [],
+      "documentation_ids": [
+        "VIS-S02"
+      ],
+      "basis": "task_contract_and_primary_documentation_not_empirical_skill_validation",
+      "rule_itself_universally_validated": false
+    }
+  ],
+  "counts_by_basis": {
+    "text_and_evidence_rules": 70,
+    "engineering_process_rules": 12,
+    "visual_data_process_rules": 5
+  }
+}

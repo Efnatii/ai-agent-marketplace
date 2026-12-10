@@ -3,5 +3,18 @@
   "interface": {
     "displayName": "Efnatii AI Agent Marketplace"
   },
-  "plugins": []
+  "plugins": [
+    {
+      "name": "anti-slop",
+      "source": {
+        "source": "local",
+        "path": "./plugins/anti-slop"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
 }

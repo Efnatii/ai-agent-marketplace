@@ -1,0 +1,69 @@
+{
+  "count": 7,
+  "note": "Documentation only; separate from focused research/context cards and the 3332 abstract-screened empirical publications. Counts refer to their respective registries.",
+  "records": [
+    {
+      "id": "ENG-S01",
+      "title": "KiCad Schematic Editor 9.0",
+      "url": "https://docs.kicad.org/9.0/en/eeschema/eeschema.html",
+      "file": "evidence-engineering.md",
+      "kind": "primary_documentation",
+      "depth": "selected_documentation_sections",
+      "counts_as_empirical_study": false
+    },
+    {
+      "id": "ENG-S02",
+      "title": "KiCad Command-Line Interface 9.0",
+      "url": "https://docs.kicad.org/9.0/en/cli/cli.html",
+      "file": "evidence-engineering.md",
+      "kind": "primary_documentation",
+      "depth": "selected_documentation_sections",
+      "counts_as_empirical_study": false
+    },
+    {
+      "id": "ENG-S03",
+      "title": "Autodesk DXF: INSERT",
+      "url": "https://help.autodesk.com/cloudhelp/2024/ENU/AutoCAD-DXF/files/GUID-28FA4CFB-9D5E-4880-9F11-36C97578252F.htm",
+      "file": "evidence-engineering.md",
+      "kind": "primary_documentation",
+      "depth": "single_documentation_page",
+      "counts_as_empirical_study": false
+    },
+    {
+      "id": "ENG-S04",
+      "title": "Autodesk DXF: TEXT",
+      "url": "https://help.autodesk.com/cloudhelp/2023/ENU/AutoCAD-DXF/files/GUID-62E5383D-8A14-47B4-BFC4-35824CAE8363.htm",
+      "file": "evidence-engineering.md",
+      "kind": "primary_documentation",
+      "depth": "single_documentation_page",
+      "counts_as_empirical_study": false
+    },
+    {
+      "id": "ENG-S05",
+      "title": "Autodesk: пространства модели и листа",
+      "url": "https://help.autodesk.com/view/ACD/2026/ENU/?caas=caas/documentation/CIV3D/2014/ENU/filesACD/GUID-990538B6-DDA1-4190-BCC0-BB5BA94C9879-htm.html",
+      "file": "evidence-engineering.md",
+      "kind": "primary_documentation",
+      "depth": "single_documentation_page",
+      "counts_as_empirical_study": false
+    },
+    {
+      "id": "ENG-S06",
+      "title": "ezdxf: восстановление DXF",
+      "url": "https://ezdxf.readthedocs.io/en/stable/drawing/recover.html",
+      "file": "evidence-engineering.md",
+      "kind": "primary_documentation",
+      "depth": "selected_documentation_sections",
+      "counts_as_empirical_study": false
+    },
+    {
+      "id": "ENG-S07",
+      "title": "IEC TC 3: стандарт как база данных",
+      "url": "https://tc3.iec.ch/standard-as-database/",
+      "file": "evidence-engineering.md",
+      "kind": "primary_documentation",
+      "depth": "single_documentation_page",
+      "counts_as_empirical_study": false
+    }
+  ]
+}

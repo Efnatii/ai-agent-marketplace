@@ -1,0 +1,83 @@
+{
+  "as_of": "2026-12-07",
+  "status": "completed_selected_cohorts",
+  "source": "ACL Anthology official consolidated bibliography with abstracts",
+  "source_url": "https://aclanthology.org/anthology+abstracts.bib.gz",
+  "source_snapshot_sha256": "2e450d11aa899246f086bdb327490eb84eb819689544c7d35b64c84260366b2b",
+  "bibliographic_entries_parsed": 139725,
+  "exact_duplicate_entries_grouped": 513,
+  "automatically_selected_candidates": 6351,
+  "frozen_non_MT_review_candidates": 3837,
+  "selected_review_cohorts_total": 3992,
+  "selected_translation_candidates": 900,
+  "selected_root_dialogue_records": 119,
+  "deferred_non_MT_candidates": 745,
+  "deferred_translation_candidates": 1614,
+  "reviewed_records": 3992,
+  "decisions": {
+    "keep": 3332,
+    "uncertain": 273,
+    "exclude": 387
+  },
+  "selected_cohort_missing_reviews": 0,
+  "family_assignment": "Automatic primary topic label; actual relevance and empirical design judged from the full abstract.",
+  "design_label_note": "Abstract-level broad labels. human_exp includes experiments or evaluations involving people; it does not by itself establish randomization, a causal effect, or reader comprehension. comparison can also include human ratings. See each note and the primary methods before interpreting designs.",
+  "retained_by_family": {
+    "translation": 764,
+    "summarization": 902,
+    "other_text_generation": 254,
+    "creative_narrative": 92,
+    "discourse_coherence": 54,
+    "dialogue_response": 410,
+    "style_control": 118,
+    "editing_writing_feedback": 167,
+    "factuality_attribution": 411,
+    "simplification_readability": 117,
+    "generation_evaluation": 43
+  },
+  "retained_by_design": {
+    "comparison": 2429,
+    "human_exp": 298,
+    "resource_eval": 158,
+    "observational": 96,
+    "benchmark": 351
+  },
+  "retained_by_transfer": {
+    "infrastructure": 1603,
+    "diagnostic": 1047,
+    "genre": 540,
+    "prompt": 142
+  },
+  "retained_by_venue_bucket": {
+    "specialist_proceedings": 734,
+    "core_reviewed_series": 2598
+  },
+  "source_depth": "primary_abstract_review",
+  "not_claimed": [
+    "All full texts read",
+    "Independent replications",
+    "Each retained paper directly validates the skill",
+    "Clinical efficacy from counselling dialogue benchmarks",
+    "Universal 99 percent improvement"
+  ],
+  "selection_note": "Purposeful map of empirical text-generation, editing and evaluation research; not an exhaustive systematic review or meta-analysis. The initial non-MT candidate map was redirected: three full thematic shards,119 root dialogue records, and900 fixed-ranked MT candidates. No selection by effect direction; remaining candidates are unread.",
+  "deduplication_note": "One record per canonical publication after exact identifier/title/DOI grouping; shared datasets, authors and experiment families are not independent replications. Related differently titled versions may remain.",
+  "focused_evidence_card_count": 65,
+  "focused_evidence_depth_counts": {
+    "abstract": 1,
+    "fulltext_methods_results_limitations": 24,
+    "fulltext_sections": 20,
+    "fulltext_sections_version_v9": 1,
+    "fulltext_sections_via_web": 1,
+    "published_abstract_and_working_paper_fulltext_sections": 1,
+    "selected_fulltext_methods_results_limitations": 17
+  },
+  "rules": 87,
+  "index_sha256": "77b79a2a6ca7479aa9b7dc126451b85f910cb104c42ce22e8f5db00503526792",
+  "text_rules": 70,
+  "engineering_process_rules": 12,
+  "engineering_documentation_sources": 7,
+  "extension_note": "Release 1.2 adds three visual-perception research cards, deepens two existing corpus records for long-story state, and adds two separate W3C documentation records. The 3992-record abstract map and its 3332 retained records are unchanged. Cards overlap with the corpus; counts must not be added as independent studies.",
+  "visual_data_process_rules": 5,
+  "visual_documentation_sources": 2
+}

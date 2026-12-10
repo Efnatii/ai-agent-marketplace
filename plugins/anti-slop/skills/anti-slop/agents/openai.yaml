@@ -1,0 +1,8 @@
+interface:
+  display_name: "Антислоп"
+  short_description: "Редактура текстов и проверка данных, чертежей и схем"
+  default_prompt: "Примени $anti-slop:anti-slop. Проверь смысл и ограничения, исправь конкретные дефекты и сверяй готовый результат."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+policy:
+  allow_implicit_invocation: true

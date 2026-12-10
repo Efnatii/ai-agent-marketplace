@@ -1,0 +1,541 @@
+{
+  "records": [
+    {
+      "id": "G01",
+      "title": "Harmful Factuality: LLMs Correcting What They Shouldn’t",
+      "url": "https://aclanthology.org/2026.findings-eacl.46/",
+      "depth": "selected_fulltext_methods_results_limitations",
+      "year": 2026,
+      "file": "evidence-grounding.md"
+    },
+    {
+      "id": "G02",
+      "title": "RARR: Researching and Revising What Language Models Say, Using Language Models",
+      "url": "https://aclanthology.org/2023.acl-long.910/",
+      "depth": "selected_fulltext_methods_results_limitations",
+      "year": 2023,
+      "file": "evidence-grounding.md"
+    },
+    {
+      "id": "G03",
+      "title": "CRITIC: Large Language Models Can Self-Correct with Tool-Interactive Critiquing",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/fef126561bbf9d4467dbb8d27334b8fe-Paper-Conference.pdf",
+      "depth": "selected_fulltext_methods_results_limitations",
+      "year": 2024,
+      "file": "evidence-grounding.md"
+    },
+    {
+      "id": "G04",
+      "title": "PAL: Program-aided Language Models",
+      "url": "https://proceedings.mlr.press/v202/gao23f.html",
+      "depth": "selected_fulltext_methods_results_limitations",
+      "year": 2023,
+      "file": "evidence-grounding.md"
+    },
+    {
+      "id": "G05",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "url": "https://arxiv.org/html/2310.11511v1",
+      "depth": "selected_fulltext_methods_results_limitations",
+      "year": 2023,
+      "file": "evidence-grounding.md"
+    },
+    {
+      "id": "G06",
+      "title": "Corrective Retrieval Augmented Generation",
+      "url": "https://arxiv.org/html/2401.15884v3",
+      "depth": "selected_fulltext_methods_results_limitations",
+      "year": 2024,
+      "file": "evidence-grounding.md"
+    },
+    {
+      "id": "G07",
+      "title": "Chain-of-Verification Reduces Hallucination in Large Language Models",
+      "url": "https://aclanthology.org/2024.findings-acl.212/",
+      "depth": "selected_fulltext_methods_results_limitations",
+      "year": 2024,
+      "file": "evidence-grounding.md"
+    },
+    {
+      "id": "G08",
+      "title": "R-Tuning: Instructing Large Language Models to Say “I Don’t Know”",
+      "url": "https://aclanthology.org/2024.naacl-long.394/",
+      "depth": "selected_fulltext_methods_results_limitations",
+      "year": 2024,
+      "file": "evidence-grounding.md"
+    },
+    {
+      "id": "G09",
+      "title": "I-CALM: Incentivizing Confidence-Aware Abstention for LLM Selective Answering",
+      "url": "https://arxiv.org/html/2604.03904v2",
+      "depth": "selected_fulltext_methods_results_limitations",
+      "year": 2026,
+      "file": "evidence-grounding.md"
+    },
+    {
+      "id": "G10",
+      "title": "Improving Factuality with Explicit Working Memory (Ewe)",
+      "url": "https://aclanthology.org/2025.acl-long.548/",
+      "depth": "selected_fulltext_methods_results_limitations",
+      "year": 2025,
+      "file": "evidence-grounding.md"
+    },
+    {
+      "id": "G11",
+      "title": "Language Modeling with Editable External Knowledge (ERASE)",
+      "url": "https://aclanthology.org/2025.findings-naacl.168/",
+      "depth": "selected_fulltext_methods_results_limitations",
+      "year": 2025,
+      "file": "evidence-grounding.md"
+    },
+    {
+      "id": "G12",
+      "title": "Ground Every Sentence: Improving Retrieval-Augmented LLMs with Interleaved Reference-Claim Generation",
+      "url": "https://aclanthology.org/2025.findings-naacl.55/",
+      "depth": "selected_fulltext_methods_results_limitations",
+      "year": 2025,
+      "file": "evidence-grounding.md"
+    },
+    {
+      "id": "G13",
+      "title": "Large Language Models Cannot Self-Correct Reasoning Yet",
+      "url": "https://arxiv.org/html/2310.01798",
+      "depth": "selected_fulltext_methods_results_limitations",
+      "year": 2024,
+      "file": "evidence-grounding.md"
+    },
+    {
+      "id": "G14",
+      "title": "Training Language Models to Self-Correct via Reinforcement Learning",
+      "url": "https://arxiv.org/abs/2409.12917",
+      "depth": "abstract",
+      "year": 2024,
+      "file": "evidence-grounding.md"
+    },
+    {
+      "id": "G15",
+      "title": "Epistemic Erosion: An Error Class Beyond Hallucination in LLM Text Generation",
+      "url": "https://aclanthology.org/2026.aacl-long.223/",
+      "depth": "selected_fulltext_methods_results_limitations",
+      "year": 2026,
+      "file": "evidence-grounding.md"
+    },
+    {
+      "id": "ST-E01",
+      "title": "Can AI writing be salvaged? Mitigating Idiosyncrasies and Improving Human-AI Alignment in the Writing Process through Edits",
+      "url": "https://doi.org/10.1145/3706598.3713559",
+      "depth": "fulltext_methods_results_limitations",
+      "year": 2025,
+      "file": "evidence-style.md"
+    },
+    {
+      "id": "ST-E02",
+      "title": "Verbalized Sampling: How to Mitigate Mode Collapse and Unlock LLM Diversity",
+      "url": "https://proceedings.mlr.press/v306/zhang26hy.html",
+      "depth": "fulltext_methods_results_limitations",
+      "year": 2026,
+      "file": "evidence-style.md"
+    },
+    {
+      "id": "ST-E03",
+      "title": "Antislop: A Comprehensive Framework for Identifying and Eliminating Repetitive Patterns in Language Models",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/467746c8e15fbfca34dcf23be9ef9229-Abstract-Conference.html",
+      "depth": "fulltext_methods_results_limitations",
+      "year": 2026,
+      "file": "evidence-style.md"
+    },
+    {
+      "id": "ST-E04",
+      "title": "Can Good Writing Be Generative? Expert-Level AI Writing Emerges through Fine-Tuning on High-Quality Books",
+      "url": "https://doi.org/10.1145/3772318.3791276",
+      "depth": "fulltext_methods_results_limitations",
+      "year": 2026,
+      "file": "evidence-style.md"
+    },
+    {
+      "id": "ST-E05",
+      "title": "DOC: Improving Long Story Coherence With Detailed Outline Control",
+      "url": "https://aclanthology.org/2023.acl-long.190/",
+      "depth": "fulltext_methods_results_limitations",
+      "year": 2023,
+      "file": "evidence-style.md"
+    },
+    {
+      "id": "ST-E06",
+      "title": "Re3: Generating Longer Stories With Recursive Reprompting and Revision",
+      "url": "https://aclanthology.org/2022.emnlp-main.296/",
+      "depth": "fulltext_methods_results_limitations",
+      "year": 2022,
+      "file": "evidence-style.md"
+    },
+    {
+      "id": "ST-E07",
+      "title": "Don’t Say That! Making Inconsistent Dialogue Unlikely with Unlikelihood Training",
+      "url": "https://aclanthology.org/2020.acl-main.428/",
+      "depth": "fulltext_methods_results_limitations",
+      "year": 2020,
+      "file": "evidence-style.md"
+    },
+    {
+      "id": "ST-E08",
+      "title": "Contrastive Decoding: Open-ended Text Generation as Optimization",
+      "url": "https://aclanthology.org/2023.acl-long.687/",
+      "depth": "fulltext_methods_results_limitations",
+      "year": 2023,
+      "file": "evidence-style.md"
+    },
+    {
+      "id": "ST-E09",
+      "title": "A Contrastive Framework for Neural Text Generation",
+      "url": "https://papers.neurips.cc/paper_files/paper/2022/hash/871cae8f599cb8bbfcb0f58fe1af95ad-Abstract-Conference.html",
+      "depth": "fulltext_methods_results_limitations",
+      "year": 2022,
+      "file": "evidence-style.md"
+    },
+    {
+      "id": "ST-E10",
+      "title": "An Empirical Study On Contrastive Search And Contrastive Decoding For Open-ended Text Generation",
+      "url": "https://arxiv.org/abs/2211.10797",
+      "depth": "fulltext_methods_results_limitations",
+      "year": 2022,
+      "file": "evidence-style.md"
+    },
+    {
+      "id": "ST-E11",
+      "title": "Can You Make It Sound Like You? Post-Editing LLM-Generated Text for Personal Style",
+      "url": "https://aclanthology.org/2026.acl-long.2030/",
+      "depth": "fulltext_methods_results_limitations",
+      "year": 2026,
+      "file": "evidence-style.md"
+    },
+    {
+      "id": "ST-E12",
+      "title": "Catch Me If You Can? Not Yet: LLMs Still Struggle to Imitate the Implicit Writing Styles of Everyday Authors",
+      "url": "https://aclanthology.org/2025.findings-emnlp.532/",
+      "depth": "fulltext_methods_results_limitations",
+      "year": 2025,
+      "file": "evidence-style.md"
+    },
+    {
+      "id": "ST-E13",
+      "title": "Generative AI enhances individual creativity but reduces the collective diversity of novel content",
+      "url": "https://doi.org/10.1126/sciadv.adn5290",
+      "depth": "fulltext_methods_results_limitations",
+      "year": 2024,
+      "file": "evidence-style.md"
+    },
+    {
+      "id": "ST-E14",
+      "title": "Does Writing with Language Models Reduce Content Diversity?",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/02dec8877fb7c6aa9a79f81661baca7c-Abstract-Conference.html",
+      "depth": "fulltext_methods_results_limitations",
+      "year": 2024,
+      "file": "evidence-style.md"
+    },
+    {
+      "id": "ST-E15",
+      "title": "Creative Writing with an AI-Powered Writing Assistant: Perspectives from Professional Writers",
+      "url": "https://arxiv.org/abs/2211.05030",
+      "depth": "fulltext_methods_results_limitations",
+      "year": 2022,
+      "file": "evidence-style.md"
+    },
+    {
+      "id": "ST-E16",
+      "title": "Co-Writing Screenplays and Theatre Scripts with Language Models: Evaluation by Industry Professionals",
+      "url": "https://doi.org/10.1145/3544548.3581225",
+      "depth": "fulltext_methods_results_limitations",
+      "year": 2023,
+      "file": "evidence-style.md"
+    },
+    {
+      "id": "ST-E17",
+      "title": "Art or Artifice? Large Language Models and the False Promise of Creativity",
+      "url": "https://doi.org/10.1145/3613904.3642731",
+      "depth": "fulltext_methods_results_limitations",
+      "year": 2024,
+      "file": "evidence-style.md"
+    },
+    {
+      "id": "ST-E18",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "url": "https://papers.nips.cc/paper/2023/hash/91edff07232fb1b55a505a9e9f6c0ff3-Abstract-Conference.html",
+      "depth": "fulltext_methods_results_limitations",
+      "year": 2023,
+      "file": "evidence-style.md"
+    },
+    {
+      "id": "ST-E19",
+      "title": "Revisiting non-English Text Simplification: A Unified Multilingual Benchmark",
+      "url": "https://aclanthology.org/2023.acl-long.269/",
+      "depth": "fulltext_methods_results_limitations",
+      "year": 2023,
+      "file": "evidence-style.md"
+    },
+    {
+      "id": "ST-E20",
+      "title": "GPT-3.5 for Grammatical Error Correction",
+      "url": "https://aclanthology.org/2024.lrec-main.692/",
+      "depth": "fulltext_methods_results_limitations",
+      "year": 2024,
+      "file": "evidence-style.md"
+    },
+    {
+      "id": "ST-E21",
+      "title": "Multi-Reference Benchmarks for Russian Grammatical Error Correction",
+      "url": "https://aclanthology.org/2024.eacl-long.76/",
+      "depth": "fulltext_methods_results_limitations",
+      "year": 2024,
+      "file": "evidence-style.md"
+    },
+    {
+      "id": "ST-E22",
+      "title": "MultiParaDetox: Extending Text Detoxification with Parallel Data to New Languages",
+      "url": "https://aclanthology.org/2024.naacl-short.12/",
+      "depth": "fulltext_methods_results_limitations",
+      "year": 2024,
+      "file": "evidence-style.md"
+    },
+    {
+      "id": "P01",
+      "title": "Experimental Evidence on the Productivity Effects of Generative Artificial Intelligence",
+      "url": "https://www.science.org/doi/10.1126/science.adh2586",
+      "depth": "published_abstract_and_working_paper_fulltext_sections",
+      "year": 2023,
+      "file": "evidence-professional.md"
+    },
+    {
+      "id": "P02",
+      "title": "Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of AI on Knowledge Worker Productivity and Quality",
+      "url": "https://pubsonline.informs.org/doi/10.1287/orsc.2025.21838",
+      "depth": "fulltext_sections",
+      "year": 2026,
+      "file": "evidence-professional.md"
+    },
+    {
+      "id": "P03",
+      "title": "What AI editing changes in scientific abstracts, and what remains when the AI is asked to sound human",
+      "url": "https://link.springer.com/article/10.1186/s41073-026-00269-0",
+      "depth": "fulltext_sections_via_web",
+      "year": 2026,
+      "file": "evidence-professional.md"
+    },
+    {
+      "id": "P04",
+      "title": "LLM-based Text Simplification and its Effect on User Comprehension and Cognitive Load",
+      "url": "https://arxiv.org/abs/2505.01980",
+      "depth": "fulltext_sections",
+      "year": 2025,
+      "file": "evidence-professional.md"
+    },
+    {
+      "id": "P05",
+      "title": "An open randomised controlled trial of the effects of linguistic simplification and mediation on the comprehension of easy read text by people with intellectual disabilities",
+      "url": "https://doi.org/10.1111/jar.12666",
+      "depth": "fulltext_sections",
+      "year": 2020,
+      "file": "evidence-professional.md"
+    },
+    {
+      "id": "P06",
+      "title": "The Effect of Text Simplification on Reading Fluency and Reading Comprehension in L1 English Speakers",
+      "url": "https://escholarship.org/uc/item/3tb1553f",
+      "depth": "fulltext_sections",
+      "year": 2025,
+      "file": "evidence-professional.md"
+    },
+    {
+      "id": "P07",
+      "title": "Do GPTs Produce Less Literal Translations?",
+      "url": "https://aclanthology.org/2023.acl-short.90/",
+      "depth": "fulltext_sections",
+      "year": 2023,
+      "file": "evidence-professional.md"
+    },
+    {
+      "id": "P08",
+      "title": "That was the last straw, we need more: Are Translation Systems Sensitive to Disambiguating Context?",
+      "url": "https://aclanthology.org/2023.findings-emnlp.302/",
+      "depth": "fulltext_sections",
+      "year": 2023,
+      "file": "evidence-professional.md"
+    },
+    {
+      "id": "P09",
+      "title": "Has Machine Translation Achieved Human Parity? A Case for Document-level Evaluation",
+      "url": "https://aclanthology.org/D18-1512/",
+      "depth": "fulltext_sections",
+      "year": 2018,
+      "file": "evidence-professional.md"
+    },
+    {
+      "id": "P10",
+      "title": "SummEval: Re-evaluating Summarization Evaluation",
+      "url": "https://aclanthology.org/2021.tacl-1.24/",
+      "depth": "fulltext_sections",
+      "year": 2021,
+      "file": "evidence-professional.md"
+    },
+    {
+      "id": "P11",
+      "title": "Revisiting the Gold Standard: Grounding Summarization Evaluation with Robust Human Evaluation",
+      "url": "https://aclanthology.org/2023.acl-long.228/",
+      "depth": "fulltext_sections",
+      "year": 2023,
+      "file": "evidence-professional.md"
+    },
+    {
+      "id": "P12",
+      "title": "News Summarization and Evaluation in the Era of GPT-3",
+      "url": "https://arxiv.org/abs/2209.12356",
+      "depth": "fulltext_sections",
+      "year": 2023,
+      "file": "evidence-professional.md"
+    },
+    {
+      "id": "P13",
+      "title": "BooookScore: A Systematic Exploration of Book-Length Summarization in the Era of LLMs",
+      "url": "https://arxiv.org/abs/2310.00785",
+      "depth": "fulltext_sections",
+      "year": 2024,
+      "file": "evidence-professional.md"
+    },
+    {
+      "id": "P14",
+      "title": "Do Text Simplification Systems Preserve Meaning? A Human Evaluation via Reading Comprehension",
+      "url": "https://aclanthology.org/2024.tacl-1.24/",
+      "depth": "fulltext_sections",
+      "year": 2024,
+      "file": "evidence-professional.md"
+    },
+    {
+      "id": "P15",
+      "title": "G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment",
+      "url": "https://aclanthology.org/2023.emnlp-main.153/",
+      "depth": "fulltext_sections",
+      "year": 2023,
+      "file": "evidence-professional.md"
+    },
+    {
+      "id": "P16",
+      "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+      "url": "https://arxiv.org/abs/2306.05685",
+      "depth": "fulltext_sections",
+      "year": 2023,
+      "file": "evidence-professional.md"
+    },
+    {
+      "id": "P17",
+      "title": "Length-Controlled AlpacaEval: A Simple Way to Debias Automatic Evaluators",
+      "url": "https://arxiv.org/abs/2404.04475",
+      "depth": "fulltext_sections",
+      "year": 2024,
+      "file": "evidence-professional.md"
+    },
+    {
+      "id": "P18",
+      "title": "Judging the Judges: A Systematic Study of Position Bias in LLM-as-a-Judge",
+      "url": "https://arxiv.org/abs/2406.07791v9",
+      "depth": "fulltext_sections_version_v9",
+      "year": 2025,
+      "file": "evidence-professional.md",
+      "published_version_url": "https://aclanthology.org/2025.ijcnlp-long.18/",
+      "published_version_checked_depth": "metadata_and_abstract"
+    },
+    {
+      "id": "P19",
+      "title": "LLM Evaluators Recognize and Favor Their Own Generations",
+      "url": "https://arxiv.org/abs/2404.13076",
+      "depth": "fulltext_sections",
+      "year": 2024,
+      "file": "evidence-professional.md"
+    },
+    {
+      "id": "P20",
+      "title": "FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation",
+      "url": "https://aclanthology.org/2023.emnlp-main.741/",
+      "depth": "fulltext_sections",
+      "year": 2023,
+      "file": "evidence-professional.md"
+    },
+    {
+      "id": "P21",
+      "title": "Enabling Large Language Models to Generate Text with Citations",
+      "url": "https://aclanthology.org/2023.emnlp-main.398/",
+      "depth": "fulltext_sections",
+      "year": 2023,
+      "file": "evidence-professional.md"
+    },
+    {
+      "id": "P22",
+      "title": "Measuring Attribution in Natural Language Generation Models",
+      "url": "https://aclanthology.org/2023.cl-4.2/",
+      "depth": "fulltext_sections",
+      "year": 2023,
+      "file": "evidence-professional.md"
+    },
+    {
+      "id": "P24",
+      "title": "On Faithfulness and Factuality in Abstractive Summarization",
+      "url": "https://aclanthology.org/2020.acl-main.173/",
+      "depth": "fulltext_sections",
+      "year": 2020,
+      "file": "evidence-professional.md"
+    },
+    {
+      "id": "CS01",
+      "title": "Generating Long-form Story Using Dynamic Hierarchical Outlining with Memory-Enhancement",
+      "url": "https://aclanthology.org/2025.naacl-long.63/",
+      "depth": "fulltext_methods_results_limitations",
+      "year": 2025,
+      "file": "evidence-creative-state.md",
+      "corpus_record_id": "ACL:2025.naacl-long.63"
+    },
+    {
+      "id": "CS02",
+      "title": "ConWriter: Transition-Constrained Stateful Long-Form Story Generation with Lightweight Neuro-Symbolic Consistency Control",
+      "url": "https://aclanthology.org/2026.findings-emnlp.359/",
+      "depth": "fulltext_methods_results_limitations",
+      "year": 2026,
+      "file": "evidence-creative-state.md",
+      "corpus_record_id": "ACL:2026.findings-emnlp.359"
+    },
+    {
+      "id": "V01",
+      "title": "Crowdsourcing Graphical Perception: Using Mechanical Turk to Assess Visualization Design",
+      "url": "https://hci.stanford.edu/publications/2010/crowd-perception/heer-chi2010.pdf",
+      "depth": "selected_fulltext_methods_results_limitations",
+      "year": 2010,
+      "file": "evidence-visual.md"
+    },
+    {
+      "id": "V02",
+      "title": "How Deceptive are Deceptive Visualizations? An Empirical Analysis of Common Distortion Techniques",
+      "url": "https://enrico.bertini.io/s/deceptive-chi2015.pdf",
+      "depth": "selected_fulltext_methods_results_limitations",
+      "year": 2015,
+      "file": "evidence-visual.md"
+    },
+    {
+      "id": "V03",
+      "title": "Error Bars Considered Harmful: Exploring Alternate Encodings for Mean and Error",
+      "url": "https://vis.csail.mit.edu/classes/6.859/readings/pdfs/Corell-ErrorBarsConsideredHarmful.pdf",
+      "depth": "selected_fulltext_methods_results_limitations",
+      "year": 2014,
+      "file": "evidence-visual.md"
+    }
+  ],
+  "aliases": {
+    "P23": "ST-E11"
+  },
+  "count": 65,
+  "depth_counts": {
+    "abstract": 1,
+    "fulltext_methods_results_limitations": 24,
+    "fulltext_sections": 20,
+    "fulltext_sections_version_v9": 1,
+    "fulltext_sections_via_web": 1,
+    "published_abstract_and_working_paper_fulltext_sections": 1,
+    "selected_fulltext_methods_results_limitations": 17
+  }
+}
