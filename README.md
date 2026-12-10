@@ -31,6 +31,8 @@ codex plugin add imagegen@efnatii-ai-agent-marketplace
 
 Для запуска нужны Node.js 24 и Python 3.11+ с Pillow. Для запросов к провайдерам нужен curl, для локальной обработки видео и аудио — FFmpeg. В чате подключите «Генерация изображений» и укажите рецепт либо задачу. Профиль генератора и ключи настраиваются локально. [Подключение провайдера](plugins/imagegen/skills/imagegen/CONNECTION.md) · [Примеры JSON-рецептов](plugins/imagegen/skills/imagegen/references/mcp-pipelines.md)
 
+Рецепт `polar-intro` в ImageGen `2.3.0-public.3` собирает заставку MP4, обложку PNG и звуковую дорожку MP3. [Рецепт, готовые медиа и проверка](docs/imagegen/README.md) · [27 примеров отчётов](docs/imagegen/reports.md)
+
 ## Добавление плагина
 
 Поместите пакет плагина в `plugins/<имя>/` и добавьте запись в `.agents/plugins/marketplace.json`. Укажите путь от корня репозитория, например `./plugins/<имя>`. [Формат каталога Codex](https://developers.openai.com/plugins/build/plugins#marketplace-metadata)
