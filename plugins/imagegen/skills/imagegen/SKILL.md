@@ -1,6 +1,6 @@
 ---
 name: imagegen
-description: Generate, edit, import and process images, audio and video with ImageGen MCP. Use built-in recipes for standard tasks, including Google Search AI Mode (Nano Banana 3), or run custom media pipelines.
+description: Generate, edit, import and process images, audio and video with ImageGen MCP. List provider image models, select OpenAI Flare or Sunburst, use Google Search AI Mode (Nano Banana 3), or run custom media pipelines.
 ---
 
 # Генерация изображений
@@ -12,13 +12,15 @@ description: Generate, edit, import and process images, audio and video with Ima
 | Запрос | `tool` | `args` |
 |---|---|---|
 | Генерация через сохранённое подключение | `generate-image` | `["brief=…", "out=новый.png"]` |
+| Генерация или правка в явно указанной модели OpenAI API | `generate-image` или `edit-image` | Обычные аргументы рецепта. Добавь верхние поля `profile: "openai"` и `model: "точный-ID"`. |
 | Генерация через Google AI Search, Nano Banana 3, Nano Banano 3 или Нано Банана 3 | `google-ai-search-image` | `["brief=…", "out=новый.png"]` |
 | Правка изображения через сохранённое подключение | `edit-image` | `["source=путь", "brief=…", "out=новый.png"]` |
 | Изменение размера локального изображения | `resize-image` | `["source=путь", "width=640", "height=480", "out=новый.png"]` |
 | Импорт готового растра | `import-image` | `["source=путь", "out=новый.jpg"]` с расширением исходного формата |
 
-- Если пользователь выбрал встроенный браузер Codex для Google AI Search, открой AI Mode через Browser, включи «Холст», если обычный запрос отвечает текстом, и сохрани сгенерированное изображение средствами Browser. Передай путь к файлу в `import-image` или в первый шаг обработки. При наличии внешнего браузерного моста вызови `google-ai-search-image` прямо из MCP или из конвейера. Если маршрут не выбран, спроси, какой использовать. При лимите покажи сообщение Google и спроси о другом уже настроенном подключении. [Настройка Google Search AI Mode](references/mcp-pipelines.md#google-search-ai-mode)
+- Для Google AI Search сразу вызывай `google-ai-search-image`, если к мосту подключён выбранный браузер, включая встроенный браузер Codex. Подготовленное расширение само включает «Холст». Если для встроенного Browser мост недоступен, открой AI Mode через Browser, выбери «Холст» перед отправкой, сохрани изображение и передай путь в `import-image` или в первый шаг обработки. При первоначальном подключении спроси, какой браузер использовать. При лимите покажи сообщение Google и спроси о другом уже настроенном подключении. [Настройка Google Search AI Mode](references/mcp-pipelines.md#google-search-ai-mode)
 - Если пользователь явно выбрал Gemini API или конкретное подключение, используй подтверждённый профиль этого API. ID, переданный в запросе, сам по себе не подтверждает модель, создавшую файл. Если указан встроенный Image Gen, используй встроенный инструмент.
+- Для каталога OpenAI вызови `imagegen.js` с `list_models: true`, `profile: "openai"` и `title`. Каталог проверяет доступ текущего ключа без генерации. Для запроса «2.6 Flare» используй `gpt-image-2.6-flare`, для «2.6 Sunburst» — `gpt-image-2.6-sunburst`. Если модель названа точно, можно сразу выполнять рецепт. Если пользователь явно выбрал OpenCodex, передай `profile: "opencodex"` и сверяй модель в ответе. Для обычной генерации оставляй сохранённое подключение. Ошибку OpenAI API показывай как есть. Переход на другое подключение требует выбора пользователя.
 - Для готового рецепта передавай `tool`, для сохранённого шаблона `template`. Для своей цепочки передай один объект `pipeline` или путь к JSON через `file`. В верхнем `args` передавай массив строк `имя=значение`. Для отдельной обработки используй `script` с `code` или `file` и `out`.
 - Для включения готового рецепта в конвейер добавь шаг с `op: "tool"`, `tool` и объектом `vars`. Следующий шаг получает фактический путь из `{{steps.ID}}`, включая расширение, которое вернул провайдер.
 - В обычном вызове оставляй формат отчёта по умолчанию. В `title` кратко называй действие. В `steps[].description` или `script.description` поясняй назначение операции и роль её входов.

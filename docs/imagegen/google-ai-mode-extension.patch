@@ -1,0 +1,179 @@
+diff --git a/extension/background.js b/extension/background.js
+index 754588d..4b643c8 100644
+--- a/extension/background.js
++++ b/extension/background.js
+@@ -1259,7 +1259,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+ async function saveImageTabs() {
+   const obj = {};
+   for (const [tabId, entry] of imageActiveTabs.entries()) {
+-    obj[tabId] = { queryId: entry.queryId, deadlineAt: entry.deadlineAt };
++    obj[tabId] = { queryId: entry.queryId, deadlineAt: entry.deadlineAt, prompt: entry.prompt };
+   }
+   await chrome.storage.session.set({ imageActiveTabs: obj });
+ }
+@@ -1288,6 +1288,7 @@ async function loadImageTabs() {
+     const entry = {
+       queryId: persisted.queryId,
+       deadlineAt: Number(persisted.deadlineAt) || Date.now(),
++      prompt: persisted.prompt ?? null,
+       timeoutId: null,
+     };
+     imageActiveTabs.set(tabId, entry);
+@@ -1297,14 +1298,23 @@ async function loadImageTabs() {
+
+ async function handleImageQuery(data) {
+   try {
+-    const url = buildSearchUrl(data.query, { extra: "#_img" });
+-    const tab = await chrome.tabs.create({ url, active: false });
++    const landing = new URL("https://www.google.com/search?udm=50&aep=11");
++    landing.searchParams.set("authuser", resolveSearchAuthUser(null));
++    landing.hash = "_img";
++    const url = landing.href;
++    const tab = await chrome.tabs.create({ url, active: false }).catch((error) => {
++      if (!String(error?.message ?? error).includes("extension-created tabs must be active")) {
++        throw error;
++      }
++      return chrome.tabs.create({ url, active: true });
++    });
+
+     // Register in memory first so an early result from the content script
+     // can never beat the bookkeeping, then persist.
+     const entry = {
+       queryId: data.query_id,
+       deadlineAt: Date.now() + IMAGE_TAB_TIMEOUT,
++      prompt: data.query,
+       timeoutId: null,
+     };
+     imageActiveTabs.set(tab.id, entry);
+@@ -1327,7 +1337,8 @@ async function postImageResult(queryId, data) {
+ }
+
+ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+-  if (message.type !== "AI_IMAGE_RESULT" || !sender.tab) return;
++  if (!sender.tab || (sender.frameId != null && sender.frameId !== 0) ||
++      !["AI_IMAGE_PROMPT", "AI_IMAGE_RESULT"].includes(message.type)) return;
+
+   (async () => {
+     await ensureInitialized();
+@@ -1337,6 +1348,13 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+       sendResponse({ received: false, error: "image_tab_not_found" });
+       return;
+     }
++    if (message.type === "AI_IMAGE_PROMPT") {
++      const { prompt } = entry;
++      entry.prompt = null;
++      await saveImageTabs().catch(() => {});
++      sendResponse({ received: true, prompt });
++      return;
++    }
+
+     clearTimeout(entry.timeoutId);
+     imageActiveTabs.delete(tabId);
+diff --git a/extension/content.js b/extension/content.js
+index abe5f24..812cde0 100644
+--- a/extension/content.js
++++ b/extension/content.js
+@@ -5,12 +5,59 @@
+
+   // --- Image generation pipeline (separate from text) ---
+   if (window.location.hash === "#_img") {
++    if (window.top !== window) return;
+     const IMAGE_MAX_WAIT = 160000; // 160s — image generation takes 1-2 min
+     const IMAGE_POLL_INTERVAL = 2000;
+     const IMAGE_STABILITY_DELAY = 5000;
+
++    async function waitForControl(find, timeout, error) {
++      const deadline = Date.now() + timeout;
++      do {
++        const control = await find();
++        if (control) return control;
++        await new Promise((resolve) => setTimeout(resolve, 125));
++      } while (Date.now() < deadline);
++      throw new Error(error);
++    }
++
++    function findButton(selector, label) {
++      return Array.from(document.querySelectorAll(selector)).find((el) =>
++        isUsableButton(el) && label.test(el.getAttribute("aria-label") || el.textContent.trim()));
++    }
++
++    async function submitInCanvas(prompt) {
++      const menu = await waitForControl(() => findButton(
++        'button[aria-haspopup="menu"]', /^(Добавьте файлы|Add files)/i
++      ), 12000, "canvas_menu_not_found");
++      if (menu.getAttribute("aria-expanded") !== "true") menu.click();
++
++      const item = await waitForControl(() => findButton(
++        'button[role="menuitemcheckbox"]', /^(Холст|Canvas)$/i
++      ), 5000, "canvas_option_not_found");
++      if (item.getAttribute("aria-checked") !== "true") item.click();
++
++      await waitForControl(() => findButton(
++        "button", /^(Холст|Canvas)\s*\(/i
++      ), 5000, "canvas_not_active");
++      const textbox = await waitForControl(findFollowUpInput, 5000, "canvas_composer_not_found");
++      textbox.focus();
++      if (textbox.tagName === "TEXTAREA") {
++        Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set.call(textbox, prompt);
++        textbox.dispatchEvent(new Event("input", { bubbles: true }));
++      } else {
++        document.execCommand("insertText", false, prompt);
++      }
++
++      const send = await waitForControl(() => findButton(
++        "button", /^(Отправить|Send|Submit)$/i
++      ), 5000, "canvas_send_not_found");
++      send.click();
++    }
++
+     function findGeneratedImages() {
+-      const imgs = document.querySelectorAll('img[alt="AI generated image"]');
++      const imgs = document.querySelectorAll(
++        'img[alt="AI generated image"], img[alt="Изображение, сгенерированное ИИ"], [id^="opener-aim-img-"] img'
++      );
+       return Array.from(imgs).filter((img) => img.naturalWidth > 0);
+     }
+
+@@ -49,8 +96,12 @@
+
+         const base64Images = [];
+         for (const img of imgs) {
+-          const data = await fetchImageAsBase64(img);
+-          if (data) base64Images.push(data);
++          try {
++            const data = await fetchImageAsBase64(img);
++            if (data) base64Images.push(data);
++          } catch {
++            // Other generated images can still be returned when one fetch fails.
++          }
+         }
+
+         chrome.runtime.sendMessage({
+@@ -91,6 +142,26 @@
+       attempt();
+     }
+
+-    extractAndSendImages();
++    (async () => {
++      let job;
++      try {
++        job = await waitForControl(async () => {
++          const response = await chrome.runtime.sendMessage({ type: "AI_IMAGE_PROMPT" }).catch(() => null);
++          return response?.received ? response : null;
++        }, 3000, "image_tab_not_found");
++      } catch {
++        // Opening an AI Mode URL by hand must never submit a prompt.
++        return;
++      }
++      try {
++        if (typeof job.prompt === "string" && job.prompt.trim()) await submitInCanvas(job.prompt);
++        extractAndSendImages();
++      } catch (error) {
++        chrome.runtime.sendMessage({
++          type: "AI_IMAGE_RESULT",
++          data: { images: [], error: error.message },
++        });
++      }
++    })();
+     return; // Don't run text extraction
+   }

@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 
 
 PROFILE_NAMES = ("opencodex", "cliproxyapi", "openai", "codex", "custom")
+OPENAI_API_URL = "https://api.openai.com/v1"
 LOOPBACK = {"127.0.0.1", "localhost", "::1"}
 DEFAULT_ROUTES = {
     "models": "models",
@@ -164,12 +165,22 @@ def legacy_client_key(base, loopback):
     return ""
 
 
-def environment_value(name, resolve_secrets=True):
+def environment_value(name, resolve_secrets=True, *, windows_user=False):
     if not isinstance(name, str) or not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", name):
         raise ValueError("Expected the name of an environment variable.")
     if not resolve_secrets:
         return "placeholder"
     value = os.environ.get(name, "").strip()
+    if not value and windows_user and os.name == "nt":
+        import winreg
+        try:
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment") as key:
+                stored, _ = winreg.QueryValueEx(key, name)
+        except OSError:
+            pass
+        else:
+            if isinstance(stored, str):
+                value = stored.strip()
     if not value:
         raise ValueError(f"Set {name} in the local environment.")
     return value
@@ -211,7 +222,12 @@ def request_headers(config, profile, home, base, loopback, resolve_secrets):
             raise ValueError("Set CLIPROXYAPI_API_KEY to a CLIProxyAPI client access key.")
         add("Authorization", f"Bearer {key}", True)
     elif auth == "bearer":
-        key = environment_value(config.get("api_key_env", "OPENAI_API_KEY"), resolve_secrets)
+        name = config.get("api_key_env", "OPENAI_API_KEY")
+        # A running Windows host may predate the user variable. Keep its fallback
+        # credential bound to the official endpoint and never use it for an extra origin.
+        use_user_key = (profile == "openai" and base == OPENAI_API_URL and name == "OPENAI_API_KEY"
+                        and not config.get("request_url_origins"))
+        key = environment_value(name, resolve_secrets, windows_user=use_user_key)
         add("Authorization", f"Bearer {key}", True)
     elif auth == "opencodex-key":
         key = environment_value(config.get("api_key_env", "OPENCODEX_API_AUTH_TOKEN"), resolve_secrets)
@@ -356,7 +372,7 @@ def configure(args, resolve_secrets=True):
     defaults = {
         "opencodex": ("OPENCODEX_BASE_URL", None, "OPENCODEX_IMAGE_MODEL", "gpt-image-2"),
         "cliproxyapi": ("CLIPROXYAPI_BASE_URL", "http://127.0.0.1:8317/v1", "CLIPROXYAPI_IMAGE_MODEL", "gpt-image-2.6"),
-        "openai": ("OPENAI_BASE_URL", "https://api.openai.com/v1", "OPENAI_IMAGE_MODEL", "gpt-image-2"),
+        "openai": ("OPENAI_BASE_URL", OPENAI_API_URL, "OPENAI_IMAGE_MODEL", "gpt-image-2"),
         "codex": ("", None, "IMAGEGEN_MODEL", None),
         "custom": ("IMAGEGEN_BASE_URL", None, "IMAGEGEN_MODEL", None),
     }

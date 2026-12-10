@@ -125,6 +125,16 @@ def library():
     return result
 
 
+def model_catalog(call):
+    argv = ["models", "--images"]
+    for key in ("profile", "config"):
+        if key in call:
+            argv.append(f"--{key}={call[key]}")
+    with redirect_stdout(StringIO()) as output:
+        run(arguments(argv))
+    return {"catalog": json.loads(output.getvalue())}
+
+
 def main():
     with redirect_stderr(StringIO()) as diagnostics:
         try:
@@ -143,6 +153,8 @@ def main():
                         response = {"data": save_template(call)}
                     case "library":
                         response = {"data": library()}
+                    case "models":
+                        response = {"data": model_catalog(call)}
                     case _:
                         raise ValueError("Unknown ImageGen worker operation.")
         except (OSError, ValueError, SystemExit, subprocess.CalledProcessError) as exc:
