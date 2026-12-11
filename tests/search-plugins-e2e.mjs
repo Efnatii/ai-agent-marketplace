@@ -206,12 +206,20 @@ try {
       assert.equal(p.get("inventor"), "Angelo Mascarenhas");
       assert.equal(p.get("language"), "ENGLISH");
       assert.equal(p.get("country"), "US");
+      const paper=await linkFor({mode:"scholar",author:"A Vaswani",title:"sparse attention",year_from:2020,year_to:2021});
+      assert.equal(paper.get("q"), 'Python "sparse attention" author:"A Vaswani"');
+      assert.equal(paper.get("as_ylo"),"2020");
+      assert.equal(paper.get("as_yhi"),"2021");
     } else {
       assert.deepEqual(["icolor", "isize", "iorient", "itype"].map(k=>media.get(k)), ["blue", "large", "horizontal", "png"]);
       assert.equal((await linkFor({ host:"docs.python.org" })).get("text"), "Python host:docs.python.org");
       assert.equal((await linkFor({ domain:"ru" })).get("text"), "Python domain:ru");
+      const forms=await linkFor({required_words:["лес","река"],word_forms:["горы"]});
+      assert.equal(forms.get("text"),"Python +лес +река !горы");
     }
     for (const args of [{any_of:["one"]}, {any_of:["a", 3]}, {any_of:["a", 'x"']},
+      ...(google ? [{author:"Smith"},{mode:"scholar",year_from:2022,year_to:2021},{mode:"scholar",author:'x"'}] :
+        [{mode:"videos",required_words:["лес"]},{required_words:["слово site:example.org"]},{word_forms:["!слово"]}]),
       { image_color:"blue" }, {mode:"videos", any_of:["a", "b"]},
       google ? { mode:"web", inventor:"x" } : { site:"python.org", host:"docs.python.org" }]) {
       assert.equal((await invoke(id, "search_link", { query:"test", ...args })).status, "invalid_arguments");

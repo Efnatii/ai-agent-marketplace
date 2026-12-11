@@ -5,7 +5,7 @@ import { directSearch, parsePage, suggestions } from "./direct.mjs";
 import { bridgeHealth, bridgeSearch } from "./bridge-client.mjs";
 import { maxGoogleAccount, searchVisibilities } from "./bridge-contract.mjs";
 import { operations, searchReport } from "./report.mjs";
-const version = "1.7.0";
+const version = "1.8.1";
 
 const guidance = {
   imagegen_unavailable: "Не удалось подключиться к расширению Google AI Mode для ImageGen.",
@@ -14,6 +14,7 @@ const guidance = {
   shopping_unavailable: "Google показал справку о покупках. Карточек товаров в ответе нет.",
   account_update_required: "Для выбора Яндекс ID обновите расширение «Поисковый мост Codex» до версии 1.6.0 или новее.",
   filter_unconfirmed: "В выдаче не найдено изображений с подтверждаемым форматом или ориентацией.",
+  document_filter_unconfirmed: "Поисковик вернул карточки, но ни одна не подтверждает заданные ограничения. Упростите фильтры или откройте следующую страницу.",
   javascript_required: "В публичном ответе нет карточек. Страница требует JavaScript. Для отрисовки нужен мост.",
   blocked: "Поисковик требует проверки. Откройте search_url в своём браузере.",
   consent_required: "Поисковик ожидает согласия в браузере. Откройте search_url.",
@@ -72,6 +73,75 @@ export function selectImages(output, args) {
     ...(wanted ? { format_check: "original_url_extension" } : {}),
     ...(args.image_orientation ? { orientation_verified: results.length > 0 &&
       results.every(row => row.width > 0 && row.height > 0) } : {}) };
+}
+
+const normalize = value => String(value ?? "").normalize("NFKC").replace(/\s+/gu," ").trim().toLowerCase();
+function readablePath(value) {
+  try { return decodeURI(value); } catch { return value; }
+}
+
+function documentChecks(args) {
+  const checks = [];
+  if (args.mode !== "web" && args.mode !== "scholar") return checks;
+  if (args.title) checks.push("title");
+  if (args.mode === "web") {
+    if (args.word_forms || args.required_words) checks.push("words");
+    if (args.host || args.site || args.domain || args.url_prefix || args.in_url) checks.push("url");
+  } else {
+    if (args.author) checks.push("author");
+    if (args.year_from || args.year_to) checks.push("year");
+  }
+  return checks;
+}
+
+function includesWord(text, word) {
+  const escaped = normalize(word).replace(/[.*+?^\x24{}()|[\]\\]/gu,"\\$&");
+  return new RegExp("(^|[^\\p{L}\\p{M}\\p{N}])" + escaped + "(?=$|[^\\p{L}\\p{M}\\p{N}])","u").test(text);
+}
+
+// Check only attributes exposed in the card. Body text can be absent from a search snippet.
+export function selectDocuments(output, args) {
+  const checks = documentChecks(args);
+  if (!checks.length || output.status !== "ok") return output;
+  const results = output.results.filter(row => {
+    if (args.title && !normalize(row.title).includes(normalize(args.title))) return false;
+    if (checks.includes("url")) {
+      try {
+        const url = new URL(row.url || row.source_url);
+        if (!["http:","https:"].includes(url.protocol) || url.username || url.password) return false;
+        const host = url.hostname.replace(/\.$/u,"");
+        if (args.host && host !== normalize(args.host)) return false;
+        const scope = normalize(args.site ?? args.domain);
+        if (scope && host !== scope && !host.endsWith("." + scope)) return false;
+        if (args.in_url || args.url_prefix) {
+          if (!row.url) return false;
+          const path = readablePath(url.pathname + url.search);
+          if (args.in_url && !normalize(host + path).includes(normalize(readablePath(args.in_url)))) return false;
+          if (args.url_prefix) {
+            const prefix = new URL("https://" + args.url_prefix);
+            if (host !== prefix.hostname || !path.startsWith(readablePath(prefix.pathname + prefix.search))) return false;
+          }
+        }
+      } catch { return false; }
+    }
+    if (checks.includes("words")) {
+      const summary = normalize([row.title,row.snippet].filter(Boolean).join(" "));
+      const terms = [...(args.word_forms ?? []), ...(args.required_words ?? [])];
+      if (!terms.every(term => includesWord(summary,term))) return false;
+    }
+    if (checks.includes("author")) {
+      const byline = normalize(row.authors).split(/\s+[-–—]\s+/u)[0];
+      if (!includesWord(byline,args.author)) return false;
+    }
+    if (checks.includes("year")) {
+      const years = [...String(row.authors ?? "").matchAll(/\b(1[5-9]\d{2}|20\d{2}|21\d{2})\b/gu)];
+      const year = Number(years.at(-1)?.[0]);
+      if (!year || year < (args.year_from ?? 1500) || year > (args.year_to ?? 2199)) return false;
+    }
+    return true;
+  }).slice(0,args.limit);
+  return { ...output, results, status:results.length ? "ok" : "document_filter_unconfirmed",
+    document_checks:checks };
 }
 
 export function excludeShoppingHelp(output) {
@@ -181,9 +251,9 @@ export function plugin(provider) {
           return { ...info, ...output, ai_mode_bridge:"imagegen", visibility,source:"browser_extension" };
         }
         const filtered = id === "yandex-search" && args.mode === "images" && (args.file_type || args.image_orientation);
-        const requested = filtered ? Math.min(20, args.limit + 8) : args.limit;
+        const requested = filtered || documentChecks(args).length ? Math.min(20, args.limit + 8) : args.limit;
         const selected = result => filtered ? selectImages(result, args) :
-          args.mode === "shopping" ? excludeShoppingHelp(result) : result;
+          args.mode === "shopping" ? excludeShoppingHelp(result) : selectDocuments(result,args);
         if (args.conversation_id && args.mode !== "chat") throw new TypeError("Для диалога используйте chat.");
         if (visibility === "direct") {
           if (args[accountKey] !== undefined || args.conversation_id) throw new TypeError("Для аккаунтов и диалогов нужен мост.");
@@ -192,13 +262,13 @@ export function plugin(provider) {
           return { ...info, ...selected(output), source: "direct", visibility };
         }
         const organic = id === "yandex-search" && args.mode === "web";
-        const limit = organic ? Math.min(20, args.limit + 4) : requested;
+        const limit = organic ? Math.min(20, requested + 4) : requested;
         const output = await bridgeSearch({ provider: id, mode: args.mode, url: search_url, limit,
           visibility, [accountKey]: args[accountKey],
           ...(args.mode === "chat" ? { prompt: args.query, conversation_id: args.conversation_id } : {}) });
         if (organic && output.status === "ok") {
           output.results = output.results.filter(row => !/^https?:\/\/yabs\.yandex\.[^/]+\/count\//iu.test(row.url))
-            .slice(0, args.limit);
+            .slice(0, requested);
           if (!output.results.length) output.status = "layout_unrecognized";
         }
         return { ...info, ...selected(output), source: "browser_extension" };
@@ -232,9 +302,9 @@ export function plugin(provider) {
         } catch { return unavailable("saved_page_error"); }
         try {
           const filtered = id === "yandex-search" && args.mode === "images" && (args.file_type || args.image_orientation);
-          const output = parsePage(args.mode, filtered ? 20 : args.limit, html, search_url);
+          const output = parsePage(args.mode, filtered || documentChecks(args).length ? 20 : args.limit, html, search_url);
           return { ...info, ...(filtered ? selectImages(output, args) :
-            args.mode === "shopping" ? excludeShoppingHelp(output) : output) };
+            args.mode === "shopping" ? excludeShoppingHelp(output) : selectDocuments(output,args)) };
         } catch { return unavailable("saved_page_error"); }
       },
     },

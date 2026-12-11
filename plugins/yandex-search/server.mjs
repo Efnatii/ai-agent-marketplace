@@ -10,9 +10,15 @@ const modes = {
   chat: "https://alice.yandex.ru/",
 };
 
+const wordList = description => ({ type:"array", minItems:1, maxItems:8, description,
+  items:text(80,"Одно слово без поисковых операторов.","^[\\p{L}\\p{N}][\\p{L}\\p{N}_-]*$") });
+
 function urlFor(args) {
   const { mode, query, site, file_type, language, region, page } = args;
   const refined = refineQuery(args, "yandex");
+  if ((args.required_words || args.word_forms) && mode !== "web") {
+    throw new TypeError("Обязательные слова и словоформы доступны для поиска по сайтам.");
+  }
   if ((site || file_type) && !["web", "images"].includes(mode)) throw new TypeError("Для site и file_type выберите web или images.");
   if ((language || args.host || args.domain || args.url_prefix) && mode !== "web") {
     throw new TypeError("Для поиска по языку, хосту, домену или адресу выберите web.");
@@ -38,7 +44,8 @@ function urlFor(args) {
     if (args.image_color) target.searchParams.set("icolor", args.image_color);
     if (args.image_orientation) target.searchParams.set("iorient", args.image_orientation);
   } else {
-    const words = [refined, site && `site:${site}`, file_type && `mime:${file_type}`,
+    const words = [refined, ...(args.required_words ?? []).map(w => "+" + w), ...(args.word_forms ?? []).map(w => "!" + w),
+      site && `site:${site}`, file_type && `mime:${file_type}`,
       language && `lang:${language}`].filter(Boolean).join(" ");
     const scope = args.host ? "host:" + args.host : args.domain ? "domain:" + args.domain :
       args.url_prefix ? "url:" + args.url_prefix + "*" : "";
@@ -54,6 +61,8 @@ await plugin({
   extract: Object.keys(modes), paged: ["web", "videos"],
   directModes: ["web", "images", "videos", "maps", "reverse_image", "ai_overview"],
   filters: { ...commonFilters,
+    required_words: wordList("Обязательные слова. Каждое должно быть видно в заголовке или фрагменте, только web."),
+    word_forms: wordList("Точные словоформы в заголовке или фрагменте, только web."),
     host: text(253, "Сайт без поддоменов, например docs.python.org, только web.", commonFilters.site.pattern),
     domain: text(63, "Доменная зона, например ru, только web.", "^[A-Za-z][A-Za-z0-9-]*$"),
     url_prefix: text(260, "Начало адреса без протокола и звёздочки, например docs.python.org/3/, только web.",

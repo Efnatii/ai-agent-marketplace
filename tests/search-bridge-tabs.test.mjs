@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { bridgeJob } from "../plugins/google-search/bridge-contract.mjs";
 import { parsePage } from "../plugins/google-search/direct.mjs";
 import { parsePatents, patentRequest } from "../plugins/google-search/extension/patents.mjs";
-import { refineQuery, selectImages, excludeShoppingHelp } from "../plugins/google-search/search-mcp.mjs";
+import { refineQuery, selectImages, selectDocuments, excludeShoppingHelp } from "../plugins/google-search/search-mcp.mjs";
 import { googleAIOutput } from "../plugins/google-search/ai-mode.mjs";
 import { searchReport } from "../plugins/google-search/report.mjs";
 import { chatTarget, saveConversation } from "../plugins/google-search/extension/assistant.mjs";
@@ -270,6 +270,56 @@ test("A Google Shopping help page cannot count as a product", () => {
   const offer = {url:"https://example.org/catalog/product"};
   assert.equal(excludeShoppingHelp({status:"ok",results:[support]}).status,"shopping_unavailable");
   assert.deepEqual(excludeShoppingHelp({status:"ok",results:[support,offer]}).results,[offer]);
+});
+
+test("Check the document address and heading before limiting hits", () => {
+  const rows = [
+    {title:"The Python Language Reference",url:"https://docs.python.org/3/reference/index.html"},
+    {title:"Python Tutorial",url:"https://docs.python.org.example.com/3/tutorial/"},
+    {title:"Python introduction",url:"https://docs.python.org/3/tutorial/intro.html"},
+    {title:"THE PYTHON TUTORIAL",url:"https://docs.python.org/3/tutorial/index.html"},
+  ];
+  const output={status:"ok",results:rows};
+  const args={mode:"web",limit:1,site:"python.org",in_url:"tutorial",title:"Python tutorial"};
+  assert.deepEqual(selectDocuments(output,args).results,[rows[3]]);
+  assert.deepEqual(selectDocuments(output,{mode:"web",limit:2,url_prefix:"docs.python.org/3/tutorial/"}).results,rows.slice(2));
+  assert.equal(selectDocuments(output,{mode:"web",limit:3,host:"python.org"}).status,"document_filter_unconfirmed");
+  assert.equal(selectDocuments(output,{mode:"web",limit:3,domain:"com"}).results.length,1);
+  assert.deepEqual(selectDocuments({status:"ok",results:[{source_url:"https://docs.python.org/"}]},
+    {mode:"web",in_url:"docs",limit:1}).results,[]);
+  assert.equal(selectDocuments(output,{mode:"web",exact:"not shown in snippet"}),output);
+  assert.equal(selectDocuments({status:"blocked",results:[]},args).status,"blocked");
+});
+
+test("Scholar filters the byline, not a publisher or another person's surname", () => {
+  const rows = ["P Nelson - Vaswani Journal, 2021","A Vaswanian - TACL, 2021","A Vaswani - TACL",
+    "A Vaswani - TACL, 2019","A Roy, M Saffar, A Vaswani, D Grangier - Transactions …, 2021 - direct.mit.edu"]
+    .map(authors=>({authors,title:"Sparse attention"}));
+  const args = {mode:"scholar",author:"Vaswani",year_from:2021,year_to:2021,limit:2,title:"attention"};
+  const out=selectDocuments({status:"ok",results:rows},args);
+  assert.deepEqual(out.results,[rows.at(-1)]);
+  assert.deepEqual(out.document_checks,["title","author","year"]);
+  assert.equal(selectDocuments({status:"ok",results:rows},{...args,author:"A.*"}).results.length,0);
+  assert.equal(selectDocuments({status:"ok",results:rows},{...args,year_from:2022,year_to:2024}).status,"document_filter_unconfirmed");
+});
+
+test("Required words remain conjunctive and reports do not claim to have read whole pages", () => {
+  const rows=[
+    {title:"Python",snippet:"Утверждение в программировании — оператор."},
+    {title:"Python",snippet:"Языки метапрограммирования."},
+    {title:"CPython",snippet:"Язык программирования."},
+    {title:"Python — Википедия",snippet:"Язык программирования общего назначения."},
+  ];
+  const criteria={mode:"web",limit:1,word_forms:["программирования"],required_words:["python"]};
+  const match=selectDocuments({status:"ok",results:rows},criteria);
+  assert.deepEqual(match.results,[rows.at(-1)]);
+  assert.deepEqual(match.document_checks,["words"]);
+  assert.equal(selectDocuments({status:"ok",results:rows.slice(0,3)},criteria).status,"document_filter_unconfirmed");
+  const report=searchReport("search","yandex-search",{word_forms:["реки","моря"],required_words:["парк","сад"]},
+    {status:"ok",mode:"web",results:[{title:"Природа",url:"https://example.org/"}]});
+  assert.match(report,/реки, моря/);
+  assert.match(report,/парк, сад/);
+  assert.match(report,/Полный текст страниц не проверялся/);
 });
 
 test("AI Mode through ImageGen strips highlights, internal links and duplicate citations", () => {

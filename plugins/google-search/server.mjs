@@ -18,7 +18,12 @@ const modes = {
 
 function urlFor(args) {
   const { mode, query, site, file_type, language, country, page } = args;
-  const refined = refineQuery(args, "google");
+  const scholar = mode === "scholar";
+  const refined = refineQuery(scholar ? { ...args,title:undefined } : args, "google");
+  if ((args.author || args.year_from || args.year_to) && !scholar) {
+    throw new TypeError("Для поиска по автору или году публикации выберите Академию.");
+  }
+  if (args.year_from > args.year_to) throw new TypeError("Начальный год позже конечного.");
   if ((args.inventor || args.assignee) && mode !== "patents") throw new TypeError("Для поиска по автору или владельцу выберите patents.");
   if (args.in_url && mode !== "web") throw new TypeError("Поиск по адресу доступен только в web.");
   if (args.video_duration && mode !== "videos") throw new TypeError("Длительность задают только для videos.");
@@ -34,6 +39,14 @@ function urlFor(args) {
   const target = new URL(base);
   const words = [refined, site && `site:${site}`, file_type && `filetype:${file_type}`].filter(Boolean).join(" ");
   target.searchParams.set(key, mode === "lens" ? imageAddress(query) : words);
+  if (scholar) {
+    const terms = [words];
+    if (args.title && args.title !== query) terms.push('"' + args.title + '"');
+    if (args.author) terms.push('author:"' + args.author + '"');
+    if (args.year_from) target.searchParams.set("as_ylo", String(args.year_from));
+    if (args.year_to) target.searchParams.set("as_yhi", String(args.year_to));
+    target.searchParams.set(key,terms.join(" "));
+  }
   if (args.in_url) target.searchParams.set(key, words + ' inurl:"' + args.in_url + '"');
   if (mode === "images") {
     const filters = [];
@@ -69,6 +82,9 @@ await plugin({
   extract: Object.keys(modes), paged: ["web", "scholar", "patents"],
   directModes: ["web", "images", "videos", "news", "shopping", "scholar", "patents", "lens", "maps", "ai_overview"],
   filters: { ...commonFilters,
+    author: text(120, "Фамилия или имя с инициалами в строке авторов Академии.", '^[^"]+$'),
+    year_from: {type:"integer", minimum:1500, maximum:2199, description:"Первый год публикации включительно, только Академия."},
+    year_to: {type:"integer", minimum:1500, maximum:2199, description:"Последний год публикации включительно, только Академия."},
     inventor: text(160, "Изобретатель в Google Патентах."),
     assignee: text(180, "Заявитель или правообладатель в Google Патентах."),
     in_url: text(180, "Слово или часть адреса страницы в web.", '^[^"\\s]+$'),

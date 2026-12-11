@@ -27,6 +27,8 @@ const bridgeNotes = {
   bridge_unavailable: "Не отвечает", multiple_extensions: "Подключено несколько профилей",
 };
 const filterLabels = {
+  author:"автор", year_from:"год от", year_to:"год до включительно",
+  required_words:"обязательные слова", word_forms:"точные словоформы",
   exact: "точная фраза", exclude: "исключить", any_of: "любой вариант", title: "заголовок",
   in_url: "слово в адресе", site: "сайт", file_type: "формат", language: "язык", region: "регион",
   country: "страна", host: "хост", domain: "домен", url_prefix: "начало адреса", before: "до", after: "после",
@@ -70,7 +72,12 @@ function filters(args) {
   for (const [field, title] of Object.entries(filterLabels)) {
     const value = args[field];
     if (value === undefined) continue;
-    const rendered = Array.isArray(value) ? value.join(" или ") : field === "file_type" ? value.toUpperCase() :
+    if (field === "year_from" && args.year_to) {
+      applied.push("год публикации — " + (value === args.year_to ? value : value + "–" + args.year_to));
+      continue;
+    }
+    if (field === "year_to" && args.year_from) continue;
+    const rendered = Array.isArray(value) ? value.join(field === "any_of" ? " или " : ", ") : field === "file_type" ? value.toUpperCase() :
       /^(?:image_|video_)/u.test(field) ? labels[value] ?? value : value;
     applied.push(title + " — " + safe(rendered));
   }
@@ -175,6 +182,15 @@ export function searchReport(tool, provider, args, data) {
     } else if (data.answer && data.mode !== "chat" && !data.conversation_id) lines.push("", "В ответе нет ссылок на источники.");
   }
   const notes = [];
+  if (data.status === "ok" && data.document_checks?.length) {
+    const fields = {title:"заголовок",url:"адрес",author:"строку авторов",year:"год публикации",words:"слова в заголовке или фрагменте"};
+    const checked = new Intl.ListFormat("ru").format(data.document_checks.map(k=>fields[k]));
+    notes.push("В каждой карточке проверил " + checked + ".");
+  }
+  if (data.status === "ok" && data.mode === "web" && results.length &&
+      (args.exact || args.exclude || args.required_words || args.word_forms)) {
+    notes.push("Полный текст страниц не проверялся.");
+  }
   if (data.mode === "web" && results.some(r => !r.url && r.source_url)) {
     notes.push("Для части результатов страница указала только адрес сайта.");
   }
