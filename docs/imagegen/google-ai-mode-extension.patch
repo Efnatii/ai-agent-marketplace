@@ -1,5 +1,69 @@
+diff --git a/extension/_locales/en/messages.json b/extension/_locales/en/messages.json
+index c73ee44..bbd933a 100644
+--- a/extension/_locales/en/messages.json
++++ b/extension/_locales/en/messages.json
+@@ -4,6 +4,9 @@
+   "popupSubtitle": { "message": "Bridge to Google AI Mode" },
+   "refreshAccounts": { "message": "Refresh accounts" },
+   "settings": { "message": "Settings" },
++  "backToAccounts": { "message": "Back to accounts" },
++  "settingsLoadError": { "message": "Could not load settings" },
++  "settingsSaveError": { "message": "Could not save settings" },
+   "checkingServer": { "message": "Checking server..." },
+   "activeAccount": { "message": "Active account" },
+   "accounts": { "message": "Accounts" },
+@@ -11,7 +14,7 @@
+   "noCacheYet": { "message": "No cache yet" },
+   "updatedJustNow": { "message": "Updated just now" },
+   "updatedAgo": { "message": "Updated $1" },
+-  "serverUnreachable": { "message": "Server unreachable" },
++  "serverUnreachable": { "message": "Cannot connect to the local bridge" },
+   "connectedPolled": { "message": "Connected · polled $1s ago" },
+   "connected": { "message": "Server & extension connected" },
+   "waitingExtension": { "message": "Waiting for browser extension" },
+@@ -28,7 +31,7 @@
+   "noAccountsFound": { "message": "No accounts found" },
+   "loadingAccounts": { "message": "Loading accounts…" },
+   "serverUrlLabel": { "message": "Server URL" },
+-  "serverUrlHint": { "message": "(default: localhost:15551)" },
++  "serverUrlHint": { "message": "(default: 127.0.0.1:15551)" },
+   "searchWindowLabel": { "message": "Run searches in" },
+   "modeCurrent": { "message": "Background tabs of the current window" },
+   "modeOffscreen": { "message": "Hidden offscreen frames (no tabs at all)" },
+diff --git a/extension/_locales/ru/messages.json b/extension/_locales/ru/messages.json
+index 30f1d2a..4992941 100644
+--- a/extension/_locales/ru/messages.json
++++ b/extension/_locales/ru/messages.json
+@@ -4,6 +4,9 @@
+   "popupSubtitle": { "message": "Мост к режиму ИИ Google" },
+   "refreshAccounts": { "message": "Обновить аккаунты" },
+   "settings": { "message": "Настройки" },
++  "backToAccounts": { "message": "К аккаунтам" },
++  "settingsLoadError": { "message": "Не удалось загрузить настройки" },
++  "settingsSaveError": { "message": "Не удалось сохранить настройки" },
+   "checkingServer": { "message": "Проверяю сервер…" },
+   "activeAccount": { "message": "Активный аккаунт" },
+   "accounts": { "message": "Аккаунты" },
+@@ -11,7 +14,7 @@
+   "noCacheYet": { "message": "Ещё не обновлялось" },
+   "updatedJustNow": { "message": "Обновлено только что" },
+   "updatedAgo": { "message": "Обновлено $1" },
+-  "serverUnreachable": { "message": "Сервер недоступен" },
++  "serverUnreachable": { "message": "Нет связи с локальным мостом" },
+   "connectedPolled": { "message": "Подключено · опрос $1 с назад" },
+   "connected": { "message": "Сервер и расширение подключены" },
+   "waitingExtension": { "message": "Жду расширение браузера" },
+@@ -30,7 +33,7 @@
+   "noAccountsFound": { "message": "Аккаунты не найдены" },
+   "loadingAccounts": { "message": "Загружаю аккаунты…" },
+   "serverUrlLabel": { "message": "Адрес сервера" },
+-  "serverUrlHint": { "message": "(по умолчанию localhost:15551)" },
++  "serverUrlHint": { "message": "(по умолчанию 127.0.0.1:15551)" },
+   "searchWindowLabel": { "message": "Где выполнять поиск" },
+   "modeCurrent": { "message": "В фоновых вкладках текущего окна" },
+   "modeOffscreen": { "message": "В скрытых фреймах, без вкладок и окон" },
 diff --git a/extension/background.js b/extension/background.js
-index 754588d..e2758bf 100644
+index 754588d..f54450a 100644
 --- a/extension/background.js
 +++ b/extension/background.js
 @@ -1,4 +1,4 @@
@@ -17,16 +81,75 @@ index 754588d..e2758bf 100644
  const ALARM_NAME = "poll-server";
  const GOOGLE_ACCOUNT_SCAN_LIMIT = 10;
  const GOOGLE_ACCOUNT_CACHE_TTL = 12 * 60 * 60 * 1000;
-@@ -792,7 +792,7 @@ async function pollServer() {
+@@ -634,11 +634,11 @@ async function saveThreadTabs() {
+       parkedAt: info.parkedAt ?? 0,
+     };
+   }
+-  await chrome.storage.session.set({ threadTabs: obj });
++  await storeSessionState({ threadTabs: obj });
+ }
+
+ async function loadThreadTabs() {
+-  const data = await chrome.storage.session.get("threadTabs");
++  const data = await loadSessionState("threadTabs");
+   if (data.threadTabs) {
+     threadTabs = new Map(
+       Object.entries(data.threadTabs)
+@@ -665,7 +665,7 @@ function serializeActiveTabs() {
+ }
+
+ async function saveActiveTabs() {
+-  await chrome.storage.session.set({ activeTabs: serializeActiveTabs() });
++  await storeSessionState({ activeTabs: serializeActiveTabs() });
+ }
+
+ function clearEntryTimeout(entry) {
+@@ -684,7 +684,7 @@ function scheduleTimeout(tabId, entry) {
+ }
+
+ async function loadActiveTabs() {
+-  const data = await chrome.storage.session.get("activeTabs");
++  const data = await loadSessionState("activeTabs");
+   activeTabs.clear();
+
+   for (const [tabIdRaw, persisted] of Object.entries(data.activeTabs || {})) {
+@@ -748,6 +748,23 @@ async function ensureInitialized() {
+   await startupPromise;
+ }
+
++async function loadSessionState(key) {
++  try {
++    return await chrome.storage.session?.get(key) ?? {};
++  } catch {
++    // Not all Chromium hosts expose session storage.
++    return {};
++  }
++}
++
++async function storeSessionState(state) {
++  try {
++    await chrome.storage.session?.set(state);
++  } catch {
++    // Keep active jobs in memory when session storage is unavailable.
++  }
++}
++
+ async function initialize() {
+   await Promise.all([
+     loadThreadTabs(),
+@@ -792,7 +809,10 @@ async function pollServer() {
    let nextPollDelay = POLL_INTERVAL;
 
    try {
 -    const resp = await fetch(`${serverUrl}/pending?wait=${LONG_POLL_WAIT_SECONDS}`, {
-+    const resp = await fetch(`${serverUrl}/pending?wait=${LONG_POLL_WAIT_SECONDS}&imagegen_visibility=true`, {
++    const revision = chrome.runtime.getManifest?.()?.version;
++    const pending = new URLSearchParams({ wait: String(LONG_POLL_WAIT_SECONDS), imagegen_visibility: "true" });
++    if (revision) pending.set("imagegen_revision", revision);
++    const resp = await fetch(`${serverUrl}/pending?${pending}`, {
        signal: AbortSignal.timeout((LONG_POLL_WAIT_SECONDS + 5) * 1000),
      });
      if (resp.ok) {
-@@ -1259,7 +1259,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+@@ -1259,9 +1279,12 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
  async function saveImageTabs() {
    const obj = {};
    for (const [tabId, entry] of imageActiveTabs.entries()) {
@@ -36,9 +159,12 @@ index 754588d..e2758bf 100644
 +      baseline: entry.baseline, stage: entry.stage,
 +    };
    }
-   await chrome.storage.session.set({ imageActiveTabs: obj });
+-  await chrome.storage.session.set({ imageActiveTabs: obj });
++  await storeSessionState({ imageActiveTabs: obj });
  }
-@@ -1273,7 +1276,7 @@ function scheduleImageTimeout(tabId, entry) {
+
+ function scheduleImageTimeout(tabId, entry) {
+@@ -1273,14 +1296,14 @@ function scheduleImageTimeout(tabId, entry) {
      await saveImageTabs().catch(() => {});
      await postImageResult(entry.queryId, {
        images: [],
@@ -47,7 +173,15 @@ index 754588d..e2758bf 100644
      }).catch(() => {});
      try { await chrome.tabs.remove(tabId); } catch {}
    }, delay);
-@@ -1288,6 +1291,9 @@ async function loadImageTabs() {
+ }
+
+ async function loadImageTabs() {
+-  const data = await chrome.storage.session.get("imageActiveTabs");
++  const data = await loadSessionState("imageActiveTabs");
+   for (const [tabIdRaw, persisted] of Object.entries(data.imageActiveTabs || {})) {
+     const tabId = Number(tabIdRaw);
+     if (!Number.isInteger(tabId) || !persisted?.queryId) continue;
+@@ -1288,6 +1311,9 @@ async function loadImageTabs() {
      const entry = {
        queryId: persisted.queryId,
        deadlineAt: Number(persisted.deadlineAt) || Date.now(),
@@ -57,7 +191,7 @@ index 754588d..e2758bf 100644
        timeoutId: null,
      };
      imageActiveTabs.set(tabId, entry);
-@@ -1295,16 +1301,34 @@ async function loadImageTabs() {
+@@ -1295,21 +1321,61 @@ async function loadImageTabs() {
    }
  }
 
@@ -71,6 +205,27 @@ index 754588d..e2758bf 100644
 +    if (visibility === "hidden") throw new Error("image_background_tab_unavailable");
 +    if (visibility === "visible") throw error;
 +    return chrome.tabs.create({ url, active: true });
++  }
++}
++
++async function attachImageCapture(tabId, url) {
++  const entry = imageActiveTabs.get(tabId);
++  if (!entry || entry.attaching || !url?.startsWith("https://www.google.com/search")) return;
++  entry.attaching = true;
++  try {
++    const target = { tabId };
++    await chrome.scripting.executeScript({
++      target,
++      func: () => { globalThis.imagegenAssignedTab = true; },
++    });
++    await chrome.scripting.executeScript({ target, files: ["imagegen-canvas.js", "content.js"] });
++  } catch {
++    if (entry.stage === "tab_created") {
++      entry.stage = "canvas_injection_failed";
++      await saveImageTabs();
++    }
++  } finally {
++    entry.attaching = false;
 +  }
 +}
 +
@@ -94,7 +249,13 @@ index 754588d..e2758bf 100644
        timeoutId: null,
      };
      imageActiveTabs.set(tab.id, entry);
-@@ -1319,15 +1343,18 @@ async function handleImageQuery(data) {
+     scheduleImageTimeout(tab.id, entry);
+     await saveImageTabs();
++    if (tab.status === "complete") await attachImageCapture(tab.id, tab.url ?? landing.href);
+   } catch (err) {
+     await postImageResult(data.query_id, {
+       images: [],
+@@ -1319,15 +1385,18 @@ async function handleImageQuery(data) {
  }
 
  async function postImageResult(queryId, data) {
@@ -115,12 +276,12 @@ index 754588d..e2758bf 100644
 
    (async () => {
      await ensureInitialized();
-@@ -1337,11 +1364,33 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+@@ -1337,11 +1406,33 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
        sendResponse({ received: false, error: "image_tab_not_found" });
        return;
      }
 +    if (message.type === "AI_IMAGE_PROMPT") {
-+      if (entry.stage === "tab_created") {
++      if (entry.stage === "tab_created" || entry.stage === "canvas_injection_failed") {
 +        entry.stage = "canvas_document_ready";
 +        await saveImageTabs().catch(() => {});
 +      }
@@ -150,17 +311,45 @@ index 754588d..e2758bf 100644
      sendResponse({ received: true });
 
      // Close tab — image queries are one-shot
+@@ -1356,10 +1447,25 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+ // Clean up maps when a tab is closed externally
+ // Google sends suspected bots to /sorry/, where no content script runs, so the
+ // query fails at once instead of waiting for the tab timeout.
+-chrome.tabs.onUpdated.addListener((tabId, changeInfo) => {
+-  if (!changeInfo.url?.startsWith("https://www.google.com/sorry/")) return;
++chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
++  const url = changeInfo.url ?? tab?.url;
++  const challenge = url?.startsWith("https://www.google.com/sorry/");
++  if (!challenge && changeInfo.status !== "complete") return;
+   (async () => {
+     await ensureInitialized();
++    if (!challenge) {
++      await attachImageCapture(tabId, url);
++      return;
++    }
++    const image = imageActiveTabs.get(tabId);
++    if (image) {
++      clearTimeout(image.timeoutId);
++      imageActiveTabs.delete(tabId);
++      await saveImageTabs();
++      await postImageResult(image.queryId, { images: [], error: "google_captcha" }).catch(() => {});
++      await chrome.tabs.remove(tabId).catch(() => {});
++      return;
++    }
+     const entry = await clearActiveTab(tabId);
+     if (!entry) return;
+     clearQueryRetryState(entry.queryId);
 diff --git a/extension/content.js b/extension/content.js
-index abe5f24..939eaaf 100644
+index abe5f24..6f2b491 100644
 --- a/extension/content.js
 +++ b/extension/content.js
-@@ -1,100 +1,91 @@
+@@ -1,100 +1,103 @@
 -(() => {
 -  // Gate: only activate for AI Overview searches (udm=50)
 +(async () => {
    const params = new URLSearchParams(window.location.search);
 -  if (params.get("udm") !== "50") return;
--
+
 -  // --- Image generation pipeline (separate from text) ---
 -  if (window.location.hash === "#_img") {
 -    const IMAGE_MAX_WAIT = 160000; // 160s — image generation takes 1-2 min
@@ -171,7 +360,7 @@ index abe5f24..939eaaf 100644
 -      const imgs = document.querySelectorAll('img[alt="AI generated image"]');
 -      return Array.from(imgs).filter((img) => img.naturalWidth > 0);
 -    }
-
+-
 -    async function fetchImageAsBase64(img) {
 -      const resp = await fetch(img.src, { credentials: "include" });
 -      if (!resp.ok) return null;
@@ -192,18 +381,29 @@ index abe5f24..939eaaf 100644
 +    throw new Error(error);
 +  }
 +
-+  // The token is only needed on the landing page. A new AI Mode document in
-+  // the same tab can resume capture even if Google discarded the URL fragment.
 +  const imageLanding = window.location.hash === "#_img";
-+  if (imageLanding && window.top !== window) return;
++  const imageTab = imageLanding || globalThis.imagegenAssignedTab === true;
++  if (imageTab && (window.top !== window || globalThis.imagegenCaptureRunning)) return;
++  if (imageTab) globalThis.imagegenCaptureRunning = true;
++  async function sendImageMessage(message) {
++    try {
++      return await chrome.runtime.sendMessage(message);
++    } catch {
++      // Reload removes the runtime from older documents.
++      return null;
++    }
++  }
 +  const claimImageTab = async () => {
-+    const response = await chrome.runtime.sendMessage({ type: "AI_IMAGE_PROMPT" }).catch(() => null);
++    const response = await sendImageMessage({ type: "AI_IMAGE_PROMPT" });
 +    return response?.received ? response : null;
 +  };
-+  const job = window.top !== window ? null : imageLanding
++  const job = imageTab
 +    ? await waitForControl(claimImageTab, 3000, "image_tab_not_found").catch(() => null)
-+    : await claimImageTab();
-+  if (imageLanding && !job) return;
++    : null;
++  if (imageTab && !job) {
++    globalThis.imagegenCaptureRunning = false;
++    return;
++  }
 +  if (job) {
 +
 +    function findButton(selector, label) {
@@ -300,7 +500,7 @@ index abe5f24..939eaaf 100644
 +        "button", /^(Отправить|Send|Submit)$/i
 +      ), 5000, "canvas_send_not_found");
 +      const baseline = [...imagegenCanvas.candidates(document).keys()];
-+      const claim = await chrome.runtime.sendMessage({ type: "AI_IMAGE_SUBMIT", baseline });
++      const claim = await sendImageMessage({ type: "AI_IMAGE_SUBMIT", baseline });
 +      if (claim?.error === "image_already_submitted") {
 +        const resumed = await claimImageTab();
 +        if (resumed) return resumed.baseline;
@@ -320,8 +520,9 @@ index abe5f24..939eaaf 100644
 +    }
 +    // Keep the result until the bridge acknowledges it.
 +    while (Date.now() < job.deadlineAt) {
-+      const result = await chrome.runtime.sendMessage({ type: "AI_IMAGE_RESULT", data }).catch(() => null);
++      const result = await sendImageMessage({ type: "AI_IMAGE_RESULT", data });
 +      if (result?.received || result?.error === "image_tab_not_found") break;
++      if (!chrome.runtime?.id) break;
 +      await new Promise((resolve) => setTimeout(resolve, 350));
 +    }
      return; // Don't run text extraction
@@ -333,6 +534,28 @@ index abe5f24..939eaaf 100644
    // Hash flags set by background.js, read before Google rewrites the URL:
    // _resume reopens an earlier conversation only to ask a follow-up; _oq is
    // the query id of a search run in an offscreen-document iframe and _fq the
+@@ -929,4 +932,8 @@
+     );
+     return true;
+   }
+-})();
++})().catch((error) => {
++  if (!String(error?.message ?? error).includes("Extension context invalidated")) {
++    console.error("Google AI Mode content script failed", error);
++  }
++});
+diff --git a/extension/i18n.js b/extension/i18n.js
+index 2a175c7..2a6e94a 100644
+--- a/extension/i18n.js
++++ b/extension/i18n.js
+@@ -15,6 +15,7 @@ function applyI18n(root = document) {
+   }
+   for (const el of root.querySelectorAll("[data-i18n-title]")) {
+     el.title = t(el.dataset.i18nTitle);
++    el.setAttribute("aria-label", el.title);
+   }
+ }
+
 diff --git a/extension/imagegen-canvas.js b/extension/imagegen-canvas.js
 new file mode 100644
 index 0000000..7da7670
@@ -444,9 +667,18 @@ index 0000000..7da7670
 +  return { candidates, waitForImage };
 +})();
 diff --git a/extension/manifest.json b/extension/manifest.json
-index 05c450d..b9537cf 100644
+index 05c450d..04ba9f9 100644
 --- a/extension/manifest.json
 +++ b/extension/manifest.json
+@@ -1,7 +1,7 @@
+ {
+   "manifest_version": 3,
+   "name": "__MSG_extName__",
+-  "version": "2.12",
++  "version": "2.12.2",
+   "description": "__MSG_extDescription__",
+   "default_locale": "en",
+   "permissions": ["tabs", "scripting", "alarms", "storage", "offscreen", "declarativeNetRequestWithHostAccess"],
 @@ -34,7 +34,7 @@
    "content_scripts": [
      {
@@ -456,8 +688,405 @@ index 05c450d..b9537cf 100644
        "run_at": "document_idle",
        "all_frames": true
      }
+diff --git a/extension/options.html b/extension/options.html
+index 83aaa22..bd08ea3 100644
+--- a/extension/options.html
++++ b/extension/options.html
+@@ -1,6 +1,9 @@
+ <!DOCTYPE html>
+ <html>
+ <head>
++  <meta charset="utf-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1">
++  <title>Google AI Mode MCP</title>
+   <style>
+     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+@@ -21,7 +24,7 @@
+       background: var(--background);
+       color: var(--foreground);
+       padding: 20px;
+-      min-width: 340px;
++      max-width: 560px;
+       font-size: 14px;
+       line-height: 1.5;
+       -webkit-font-smoothing: antialiased;
+@@ -46,6 +49,19 @@
+       letter-spacing: -0.01em;
+     }
+
++    .popup-options {
++      inline-size: min(360px, 100vw);
++    }
++
++    .back-link {
++      display: inline-block;
++      margin-bottom: 12px;
++      color: var(--foreground);
++      font-size: 13px;
++    }
++
++    .back-link[hidden] { display: none; }
++
+     .field {
+       margin-bottom: 16px;
+     }
+@@ -91,6 +107,7 @@
+       display: flex;
+       align-items: center;
+       gap: 12px;
++      flex-wrap: wrap;
+     }
+
+     button {
+@@ -132,25 +149,26 @@
+     .status {
+       font-size: 13px;
+       font-weight: 500;
+-      color: #22c55e;
+-      opacity: 0;
+-      transition: opacity 0.2s;
++      color: #166534;
++      overflow-wrap: anywhere;
+     }
+
+-    .status.visible {
+-      opacity: 1;
++    .status.error {
++      color: #b91c1c;
+     }
+   </style>
+ </head>
+ <body>
++  <a id="backLink" class="back-link" href="popup.html" data-i18n="backToAccounts" hidden></a>
+   <div class="header">
+     <img src="icons/icon48.png" alt="">
+     <h1 data-i18n="settings"></h1>
+   </div>
+
++  <form id="settingsForm">
+   <div class="field">
+     <label for="serverUrl"><span data-i18n="serverUrlLabel"></span> <span class="label-hint" data-i18n="serverUrlHint"></span></label>
+-    <input type="url" id="serverUrl" placeholder="http://localhost:15551">
++    <input type="url" id="serverUrl" placeholder="http://127.0.0.1:15551">
+   </div>
+
+   <div class="field">
+@@ -162,9 +180,10 @@
+   </div>
+
+   <div class="actions">
+-    <button id="save" data-i18n="save"></button>
+-    <span id="status" class="status" data-i18n="saved"></span>
++    <button id="save" type="submit" data-i18n="save" disabled></button>
++    <span id="status" class="status" role="status"></span>
+   </div>
++  </form>
+
+   <script src="i18n.js"></script>
+   <script src="options.js"></script>
+diff --git a/extension/options.js b/extension/options.js
+index c6cccf2..cb2af55 100644
+--- a/extension/options.js
++++ b/extension/options.js
+@@ -1,24 +1,49 @@
+-const DEFAULT_URL = "http://localhost:15551";
++const DEFAULT_URL = "http://127.0.0.1:15551";
+
+ document.addEventListener("DOMContentLoaded", async () => {
+   const input = document.getElementById("serverUrl");
+   const searchWindowMode = document.getElementById("searchWindowMode");
+-  const stored = await chrome.storage.sync.get({
+-    serverUrl: DEFAULT_URL,
+-    searchWindowMode: "offscreen",
+-  });
+-  input.value = stored.serverUrl;
+-  searchWindowMode.value = stored.searchWindowMode;
++  const save = document.getElementById("save");
++  const status = document.getElementById("status");
++  const showStatus = (message, error) => {
++    status.textContent = t(message);
++    status.classList.toggle("error", Boolean(error));
++    status.title = error?.message || "";
++  };
+
+-  document.getElementById("save").addEventListener("click", async () => {
+-    const url = input.value.trim().replace(/\/+$/, "") || DEFAULT_URL;
+-    input.value = url;
+-    await chrome.storage.sync.set({
+-      serverUrl: url,
+-      searchWindowMode: searchWindowMode.value,
++  if (new URLSearchParams(location.search).get("popup") === "1") {
++    document.body.classList.add("popup-options");
++    document.getElementById("backLink").hidden = false;
++  }
++
++  try {
++    const stored = await chrome.storage.sync.get({
++      serverUrl: DEFAULT_URL,
++      searchWindowMode: "offscreen",
+     });
+-    const status = document.getElementById("status");
+-    status.classList.add("visible");
+-    setTimeout(() => status.classList.remove("visible"), 1500);
++    input.value = stored.serverUrl;
++    searchWindowMode.value = stored.searchWindowMode;
++    save.disabled = false;
++  } catch (error) {
++    showStatus("settingsLoadError", error);
++    return;
++  }
++
++  document.getElementById("settingsForm").addEventListener("submit", async (event) => {
++    event.preventDefault();
++    const url = input.value.trim().replace(/\/+$/, "") || DEFAULT_URL;
++    save.disabled = true;
++    try {
++      await chrome.storage.sync.set({
++        serverUrl: url,
++        searchWindowMode: searchWindowMode.value,
++      });
++      input.value = url;
++      showStatus("saved");
++    } catch (error) {
++      showStatus("settingsSaveError", error);
++    } finally {
++      save.disabled = false;
++    }
+   });
+ });
+diff --git a/extension/popup.css b/extension/popup.css
+index 431b401..75d1f46 100644
+--- a/extension/popup.css
++++ b/extension/popup.css
+@@ -26,7 +26,7 @@ body {
+   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+   background: var(--background);
+   color: var(--foreground);
+-  width: 360px;
++  inline-size: min(360px, 100vw);
+   font-size: 14px;
+   line-height: 1.5;
+   -webkit-font-smoothing: antialiased;
+@@ -38,6 +38,7 @@ body {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
++  gap: 8px;
+   padding: 14px 16px 12px;
+   border-bottom: 1px solid var(--border);
+ }
+@@ -46,12 +47,14 @@ body {
+   display: flex;
+   align-items: center;
+   gap: 10px;
++  min-width: 0;
+ }
+
+ .header-icon {
+   width: 28px;
+   height: 28px;
+   border-radius: 6px;
++  flex-shrink: 0;
+ }
+
+ .header-title {
+@@ -82,6 +85,7 @@ body {
+   background: var(--background);
+   cursor: pointer;
+   color: var(--muted-foreground);
++  text-decoration: none;
+   transition: background 0.15s, color 0.15s, border-color 0.15s;
+ }
+
+@@ -117,6 +121,7 @@ body {
+   border-bottom: 1px solid var(--border);
+   font-size: 12px;
+   color: var(--muted-foreground);
++  overflow-wrap: anywhere;
+ }
+
+ .status-dot {
+@@ -173,12 +178,6 @@ body {
+   display: none;
+ }
+
+-.summary-avatar {
+-  width: 36px;
+-  height: 36px;
+-  font-size: 14px;
+-}
+-
+ .summary-info {
+   flex: 1;
+   min-width: 0;
+@@ -283,6 +282,7 @@ body {
+ }
+
+ .avatar {
++  position: relative;
+   width: 32px;
+   height: 32px;
+   border-radius: 50%;
+@@ -299,11 +299,19 @@ body {
+ }
+
+ .avatar img {
++  position: absolute;
++  inset: 0;
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+ }
+
++.avatar.summary-avatar {
++  width: 36px;
++  height: 36px;
++  font-size: 14px;
++}
++
+ .account-copy {
+   min-width: 0;
+   flex: 1;
+diff --git a/extension/popup.html b/extension/popup.html
+index c78ccc9..cf11f6a 100644
+--- a/extension/popup.html
++++ b/extension/popup.html
+@@ -2,6 +2,7 @@
+ <html>
+ <head>
+   <meta charset="utf-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link rel="stylesheet" href="popup.css">
+ </head>
+ <body>
+@@ -17,14 +18,14 @@
+       <button class="icon-btn" id="refreshButton" type="button" data-i18n-title="refreshAccounts">
+         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/><polyline points="21 3 21 9 15 9"/></svg>
+       </button>
+-      <button class="icon-btn" id="settingsButton" type="button" data-i18n-title="settings">
++      <a class="icon-btn" id="settingsButton" href="options.html?popup=1" data-i18n-title="settings">
+         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+-      </button>
++      </a>
+     </div>
+   </div>
+
+   <!-- Connection status -->
+-  <div class="status-bar" id="statusBar">
++  <div class="status-bar" id="statusBar" role="status">
+     <span class="status-dot checking" id="statusDot"></span>
+     <span id="connectionLabel" data-i18n="checkingServer"></span>
+   </div>
+@@ -52,9 +53,6 @@
+   <!-- Status message -->
+   <div id="status" class="status-message" aria-live="polite"></div>
+
+-  <!-- Toast -->
+-  <div class="toast" id="toast"></div>
+-
+   <script src="i18n.js"></script>
+   <script src="popup.js"></script>
+ </body>
+diff --git a/extension/popup.js b/extension/popup.js
+index 851dafb..6157e3e 100644
+--- a/extension/popup.js
++++ b/extension/popup.js
+@@ -50,7 +50,7 @@ function getHealthPresentation(health) {
+   if (!health.ok) {
+     return {
+       tone: "disconnected",
+-      label: health.error || t("serverUnreachable"),
++      label: t("serverUnreachable"),
+     };
+   }
+
+@@ -106,18 +106,26 @@ function setStatusMessage(text, tone = "neutral", autoClear = false) {
+ function buildAvatar(account) {
+   const avatar = document.createElement("div");
+   avatar.className = "avatar";
++  populateAvatar(avatar, account);
++  return avatar;
++}
+
++function populateAvatar(avatar, account) {
++  const initial = (account.name || account.email || "?").slice(0, 1).toUpperCase();
++  avatar.textContent = initial;
+   if (account.photo) {
+     const img = document.createElement("img");
+-    img.src = account.photo;
+     img.alt = "";
+     img.referrerPolicy = "no-referrer";
+-    avatar.appendChild(img);
+-  } else {
+-    avatar.textContent = (account.name || account.email || "?").slice(0, 1).toUpperCase();
++    img.addEventListener("load", () => {
++      if (avatar.firstChild === img) avatar.replaceChildren(img);
++    }, { once: true });
++    img.addEventListener("error", () => {
++      if (avatar.firstChild === img) avatar.textContent = initial;
++    }, { once: true });
++    avatar.prepend(img);
++    img.src = account.photo;
+   }
+-
+-  return avatar;
+ }
+
+ function renderSummary(state) {
+@@ -134,10 +142,12 @@ function renderSummary(state) {
+   }
+
+   summaryCard.hidden = false;
+-  const avatarNode = buildAvatar(selected);
+-  selectedAvatar.replaceChildren(...avatarNode.childNodes);
++  populateAvatar(selectedAvatar, selected);
+   selectedName.textContent = selected.name || selected.email;
+   selectedEmail.textContent = selected.email;
++  selectedEmail.hidden = selectedName.textContent === selectedEmail.textContent;
++  selectedName.title = selectedName.textContent;
++  selectedEmail.title = selectedEmail.textContent;
+   summaryMeta.textContent = tPlural("accountsCount", state.accounts.length);
+ }
+
+@@ -159,6 +169,7 @@ function renderHealth(health) {
+   const presentation = getHealthPresentation(health);
+   dot.className = `status-dot ${presentation.tone}`;
+   label.textContent = presentation.label;
++  label.title = health?.error || "";
+ }
+
+ function renderRefreshButton(state) {
+@@ -223,13 +234,15 @@ function renderAccounts(state, onSelect) {
+     const title = document.createElement("div");
+     title.className = "account-name";
+     title.textContent = account.name || account.email;
++    title.title = title.textContent;
+
+     const subtitle = document.createElement("div");
+     subtitle.className = "account-email";
+     subtitle.textContent = account.email;
++    subtitle.title = subtitle.textContent;
+
+     info.appendChild(title);
+-    info.appendChild(subtitle);
++    if (title.textContent !== subtitle.textContent) info.appendChild(subtitle);
+
+     const badge = document.createElement("span");
+     badge.className = "account-badge";
+@@ -334,10 +347,6 @@ document.addEventListener("DOMContentLoaded", async () => {
+     await refreshAccounts({ showSuccessMessage: true });
+   });
+
+-  document.getElementById("settingsButton").addEventListener("click", async () => {
+-    await chrome.runtime.openOptionsPage();
+-  });
+-
+   try {
+     await loadInitialState();
+   } catch (error) {
 diff --git a/server/google_ai_scraper/app.py b/server/google_ai_scraper/app.py
-index 86f4fbe..908e31a 100644
+index 86f4fbe..3a0869c 100644
 --- a/server/google_ai_scraper/app.py
 +++ b/server/google_ai_scraper/app.py
 @@ -5,6 +5,7 @@ import time
@@ -491,11 +1120,12 @@ index 86f4fbe..908e31a 100644
          self.event: asyncio.Event = asyncio.Event()
          self.result: dict | None = None
 
-@@ -82,6 +85,11 @@ work_available = asyncio.Event()  # wakes long-polling /pending
+@@ -82,6 +85,12 @@ work_available = asyncio.Event()  # wakes long-polling /pending
  # Shared state — image pipeline
  pending_image_queries: dict[str, PendingImageQuery] = {}
  image_queue: deque[PendingImageQuery] = deque()
 +last_visibility_poll: float | None = None
++last_imagegen_revision: tuple[float, str] | None = None
 +
 +
 +def _next_image_query(supports_visibility: bool) -> PendingImageQuery | None:
@@ -503,21 +1133,42 @@ index 86f4fbe..908e31a 100644
 
 
  async def _cleanup_expired_threads():
-@@ -258,9 +266,11 @@ async def ask(
+@@ -171,6 +180,9 @@ async def version():
+ @app.get("/health")
+ async def health():
+     extension_status, poll_age = _extension_poll_snapshot()
++    revision = None
++    if last_imagegen_revision and time.monotonic() - last_imagegen_revision[0] <= EXTENSION_RECENT_POLL_THRESHOLD:
++        revision = last_imagegen_revision[1]
+     return {
+         "status": "ok",
+         "pending": len(pending_queries),
+@@ -181,6 +193,7 @@ async def health():
+         "image_queue": len(image_queue),
+         "extension_connected": extension_status == "connected",
+         "extension_status": extension_status,
++        "imagegen_extension_revision": revision,
+         "last_poll_age_seconds": round(poll_age, 1) if poll_age is not None else None,
+         "extension_recent_poll_threshold_seconds": EXTENSION_RECENT_POLL_THRESHOLD,
+     }
+@@ -258,9 +271,14 @@ async def ask(
 
 
  @app.get("/pending")
 -async def get_pending(request: Request, wait: float = 0):
 -    global last_poll_time
-+async def get_pending(request: Request, wait: float = 0, imagegen_visibility: bool = False):
-+    global last_poll_time, last_visibility_poll
++async def get_pending(request: Request, wait: float = 0, imagegen_visibility: bool = False,
++                      imagegen_revision: str | None = None):
++    global last_poll_time, last_visibility_poll, last_imagegen_revision
      last_poll_time = time.monotonic()
 +    if imagegen_visibility:
 +        last_visibility_poll = last_poll_time
++        if imagegen_revision and re.fullmatch(r"[0-9]+(?:\.[0-9]+){1,3}", imagegen_revision):
++            last_imagegen_revision = (last_poll_time, imagegen_revision)
 
      # Long-poll: hold the request until there is work or `wait` runs out.
      # A worker the browser suspended mid-poll has dropped the connection, so
-@@ -268,7 +278,7 @@ async def get_pending(request: Request, wait: float = 0):
+@@ -268,7 +286,7 @@ async def get_pending(request: Request, wait: float = 0):
      deadline = last_poll_time + min(max(wait, 0.0), PENDING_MAX_WAIT)
      while True:
          work_available.clear()
@@ -526,7 +1177,7 @@ index 86f4fbe..908e31a 100644
              break
          remaining = deadline - time.monotonic()
          if remaining <= 0 or await request.is_disconnected():
-@@ -301,12 +311,14 @@ async def get_pending(request: Request, wait: float = 0):
+@@ -301,12 +319,14 @@ async def get_pending(request: Request, wait: float = 0):
          }
 
      # Then image generation queries
@@ -543,7 +1194,7 @@ index 86f4fbe..908e31a 100644
              "close_threads": threads_to_close,
          }
 
-@@ -332,11 +344,20 @@ async def post_result(query_id: str, payload: ResultPayload):
+@@ -332,11 +352,20 @@ async def post_result(query_id: str, payload: ResultPayload):
 
 
  @app.get("/generate_image")
