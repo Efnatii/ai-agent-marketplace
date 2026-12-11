@@ -13,7 +13,7 @@ using System.Windows.Automation;
 using Microsoft.Win32;
 using Microsoft.Win32.SafeHandles;
 
-public static class TestDesktop
+public static partial class TestDesktop
 {
     [ComImport, InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
     [Guid("6D5140C1-7436-11CE-8034-00AA006009FA")]

@@ -77,6 +77,10 @@ def launch_application(
     window_class: str | None = None,
     wait_seconds: Annotated[int, Field(ge=2, le=35)] = 15,
     enable_action_adapter: bool = False,
+    enable_native_edit_actions: Annotated[bool, Field(
+        description="Allow targeted text replacement in standard Win32 Edit controls of this test instance. "
+                    "Verify that editing its input does not affect the working instance."
+    )] = False,
     environment: Annotated[dict[str, str], Field(max_length=32)] | None = None,
     clear_environment_prefixes: Annotated[list[str], Field(max_length=16)] | None = None,
     isolate_process_tree: bool = False,
@@ -125,7 +129,7 @@ def launch_application(
         adapter = folder / "io" / uuid4().hex[:16] if enable_action_adapter else None
         if adapter:
             adapter.mkdir(parents=True)
-        if isolate_process_tree or appcontainer:
+        if isolate_process_tree or appcontainer or enable_native_edit_actions:
             record["test_job"] = str(uuid4())
             if appcontainer:
                 record["appcontainer"] = True
@@ -141,6 +145,8 @@ def launch_application(
         record["process"] = {"pid": window["ProcessId"], "hwnd": window["Hwnd"],
                              "started": result["Started"], "launched": True,
                              "adapter": adapter.name if adapter else None}
+        if enable_native_edit_actions:
+            record["process"]["native_edit_actions"] = True
         if appcontainer:
             record["process"]["appcontainer_sid"] = result["AppContainerSid"]
         save(folder, record)
@@ -253,6 +259,37 @@ def inspect_controls(
     """Read UI Automation IDs and patterns from the chosen managed window. Password controls are skipped."""
     with load_run(run_id) as (folder, record):
         return run_native(folder, record, "inspect", identity(record, hwnd), limit=limit)
+
+
+@mcp.tool()
+def list_native_edits(
+    run_id: str, hwnd: int | None = None,
+    limit: Annotated[int, Field(ge=1, le=150)] = 50,
+) -> dict:
+    """List writable standard Unicode Win32 Edit HWNDs and their screen rectangles."""
+    with load_run(run_id) as (folder, record):
+        return run_native(folder, record, "listNativeEdits", identity(record, hwnd), limit=limit)
+
+
+@mcp.tool()
+def replace_native_edit_text(
+    run_id: str, control_hwnd: int,
+    text: Annotated[str, Field(max_length=4096)], hwnd: int | None = None,
+) -> dict:
+    """Replace and verify a standard Win32 Edit through addressed window messages, without sending keyboard input."""
+    try:
+        units = len(text.encode("utf-16-le")) // 2
+    except UnicodeEncodeError as error:
+        raise DesktopError("Native edit text must contain valid Unicode.") from error
+    if "\0" in text or units > 4096:
+        raise DesktopError("Native edit text must contain at most 4096 UTF-16 code units and no NUL.")
+    with load_run(run_id) as (folder, record):
+        window = identity(record, hwnd)
+        if not record["process"].get("native_edit_actions") or not record.get("test_job"):
+            raise DesktopError("Launch a separate test instance with enable_native_edit_actions=true.")
+        outcome = run_native(folder, record, "replaceNativeEditText", window, control=control_hwnd, text=text)
+        note(folder, "replace_native_edit_text", outcome)
+        return outcome
 
 
 @mcp.tool()

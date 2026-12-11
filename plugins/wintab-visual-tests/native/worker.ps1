@@ -6,6 +6,7 @@ $ProgressPreference = 'SilentlyContinue'
 Add-Type -AssemblyName System.Drawing, WindowsBase, UIAutomationTypes, UIAutomationClient
 Add-Type -Path @(
     (Join-Path $PSScriptRoot 'WindowsDesktop.cs')
+    (Join-Path $PSScriptRoot 'NativeEditControls.cs')
     (Join-Path $PSScriptRoot 'TestProcessJob.cs')
     (Join-Path $PSScriptRoot 'TestAppContainer.cs')
 ) -ReferencedAssemblies @(
@@ -56,6 +57,13 @@ while ($null -ne ($line = [Console]::ReadLine())) {
             }
             'inspect' {
                 [TestDesktop]::Inspect($active, $desktop, $pidValue, $started, $hwnd, [int]$request.limit)
+            }
+            'listNativeEdits' {
+                [TestDesktop]::ListNativeEdits($active, $desktop, $pidValue, $started, $hwnd, [int]$request.limit)
+            }
+            'replaceNativeEditText' {
+                [TestDesktop]::ReplaceNativeEditText($active, $desktop, $pidValue, $started, $hwnd,
+                    [long]$request.control, [string]$request.text)
             }
             'observe' {
                 [TestDesktop]::Observe($active, $desktop, $pidValue, $started, $hwnd)
