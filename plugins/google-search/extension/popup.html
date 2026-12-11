@@ -7,13 +7,14 @@
     body { font: 14px system-ui, sans-serif; min-width: 260px; margin: 16px; }
     h1 { font-size: 15px; margin-top: 0; }
     #state { min-height: 36px; line-height: 1.4; }
-    label { display: flex; align-items: center; gap: 7px; }
+    label { display: flex; align-items: center; gap: 7px; margin-top: 8px; }
   </style>
 </head>
 <body>
   <h1>Поисковый мост Codex</h1>
   <p id="state" role="status">Проверяю подключение…</p>
   <label><input id="enabled" type="checkbox"> Принимать запросы Codex</label>
+  <label><input id="allow-active-tab" type="checkbox"> Разрешить временную активную вкладку</label>
   <script type="module" src="popup.mjs"></script>
 </body>
 </html>

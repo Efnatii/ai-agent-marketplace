@@ -21,11 +21,22 @@ async function post(path, value) {
   return result;
 }
 
+export async function openSearchTab(url) {
+  try {
+    return await chrome.tabs.create({ url, active: false });
+  } catch (error) {
+    if (!String(error?.message ?? error).includes("extension-created tabs must be active")) throw error;
+    const { allowActiveTab } = await chrome.storage.local.get("allowActiveTab");
+    if (allowActiveTab !== true) throw error;
+    return chrome.tabs.create({ url, active: true });
+  }
+}
+
 async function searchTab(job) {
   if (!bridgeJob(job)) return { status: "unavailable", results: [] };
   let tab;
   try {
-    tab = await chrome.tabs.create({ url: job.url, active: false });
+    tab = await openSearchTab(job.url);
   } catch {
     return { status: "browser_tab_denied", results: [] };
   }
