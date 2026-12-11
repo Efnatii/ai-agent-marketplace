@@ -101,12 +101,14 @@ async function connect(address) {
   };
 }
 
-export async function withBrowser(executable, run) {
+export async function withBrowser(executable, run, extension = null) {
   const profile = await mkdtemp(join(tmpdir(), "codex-public-search-"));
   const child = spawn(executable, [
     "--headless=new", "--remote-debugging-address=127.0.0.1", "--remote-debugging-port=0",
     `--user-data-dir=${profile}`, "--no-first-run", "--no-default-browser-check",
-    "--disable-extensions", "--disable-background-networking", "about:blank",
+    ...(extension ? [`--disable-extensions-except=${extension}`, `--load-extension=${extension}`]
+      : ["--disable-extensions"]),
+    "--disable-background-networking", "about:blank",
   ], { stdio: "ignore", windowsHide: true });
   child.on("error", () => {});
   const exited = new Promise(resolve => child.once("close", resolve));
@@ -125,28 +127,6 @@ export async function withBrowser(executable, run) {
     await Promise.race([exited, delay(1200)]);
     await rm(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }).catch(() => {});
   }
-}
-
-export async function scanPage(cdp, address, extractor, mode, limit, accepts) {
-  const navigation = await cdp.send("Page.navigate", { url: address });
-  if (navigation.errorText) return { status: "unavailable", results: [] };
-  const expression = `(${extractor.toString()})(${JSON.stringify(mode)}, ${limit})`;
-  const deadline = Date.now() + 13000;
-  let last;
-  while (Date.now() < deadline) {
-    await delay(500);
-    let response;
-    try {
-      response = await cdp.send("Runtime.evaluate", { expression, returnByValue: true });
-    } catch {
-      continue; // An intermediate redirect can destroy the current execution context.
-    }
-    last = response.result?.value;
-    if (!last || !accepts(last.location)) continue;
-    const { location, ...data } = last;
-    if (data.status !== "loading") return data;
-  }
-  return { status: last && accepts(last.location) ? "layout_unrecognized" : "unavailable", results: [] };
 }
 
 export async function scanSavedPage(cdp, html, address, extractor, mode, limit) {

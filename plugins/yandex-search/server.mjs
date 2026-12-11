@@ -34,11 +34,4 @@ await plugin({
     type: "string", minLength: 1, maxLength: 10, pattern: "^[0-9]+$", description: "Код региона Яндекса.",
   } },
   urlFor,
-  accepts: value => {
-    try {
-      const { protocol, hostname } = new URL(value);
-      return protocol === "https:" && ["yandex.ru", "www.yandex.ru", "yandex.com", "www.yandex.com",
-        "ya.ru", "www.ya.ru", "passport.yandex.ru", "passport.yandex.com"].includes(hostname);
-    } catch { return false; }
-  },
 }).serve();

@@ -78,6 +78,12 @@ export function extractResults(mode, limit, document = globalThis.document, addr
         url: safeUrl(source?.getAttribute("href")) || safeUrl(tile.getAttribute("href")),
         thumbnail_url: media(card?.querySelector("img")), preview_url: safeUrl(tile.getAttribute("href")) });
     }
+  } else if (provider === "google" && mode === "news") {
+    for (const article of document.querySelectorAll("article")) {
+      const link = [...article.querySelectorAll("a[href]")].find(anchor => text(anchor).length >= 15);
+      if (link) add({ title: text(link, 250), url: safeUrl(link.getAttribute("href")),
+        date: article.querySelector("time")?.dateTime });
+    }
   } else if (provider === "google" && mode === "ai_mode") {
     const answer = document.querySelector("[data-subtree='mfc'], [data-aim-response], main [role='article']");
     if (answer && text(answer).length >= 100) {

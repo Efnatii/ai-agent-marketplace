@@ -1,12 +1,13 @@
 {
   "name": "google-search",
-  "version": "1.0.0",
-  "description": "Поиск Google без API-ключа через отдельный Chromium",
+  "version": "1.1.1",
+  "description": "Поиск Google без API-ключа через расширение и локальный поисковый мост",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Google Поиск",
-    "shortDescription": "Выдача Google и ссылки на режимы поиска без API-ключа",
+    "shortDescription": "Google, Картинки, Видео и AI Mode через браузерный мост",
+    "longDescription": "Агент получает выдачу Google из выбранного профиля Chrome или Edge с расширением «Поисковый мост Codex». Google Новости доступны через публичную RSS-ленту.",
     "category": "Productivity",
     "brandColor": "#1A64C7",
     "composerIcon": "./assets/search.svg",

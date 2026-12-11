@@ -1,8 +1,9 @@
 import { createInterface } from "node:readline";
 import { open } from "node:fs/promises";
 import { isAbsolute } from "node:path";
-import { findBrowser, scanPage, scanSavedPage, withBrowser } from "./browser.mjs";
+import { findBrowser, scanSavedPage, withBrowser } from "./browser.mjs";
 import { extractResults } from "./serp-dom.mjs";
+import { bridgeHealth, bridgeSearch } from "./bridge-client.mjs";
 
 const guidance = {
   blocked: "Поисковик требует проверки. Откройте search_url в своём браузере.",
@@ -12,6 +13,12 @@ const guidance = {
   browser_missing: "Установите Chromium, Chrome или Edge либо укажите CODEX_SEARCH_BROWSER.",
   client_missing: "Для поиска по Google Новостям нужен curl.",
   browser_failed: "Отдельный браузер не запустился или потерял соединение.",
+  bridge_unavailable: "Локальный поисковый мост не запущен. Инструкция находится в README плагина.",
+  extension_disconnected: "Загрузите расширение «Поисковый мост Codex» в выбранном браузере и откройте его профиль.",
+  multiple_extensions: "Оставьте приём запросов включённым в одном профиле браузера.",
+  bridge_timeout: "Браузерный мост не вернул результат в отведённое время.",
+  bridge_busy: "В очереди браузерного моста слишком много запросов.",
+  browser_tab_denied: "Выбранный браузер запретил открыть фоновую вкладку. Откройте search_url вручную.",
   unavailable: "Публичная страница поиска не открылась. Доступна ссылка search_url.",
   layout_unrecognized: "Страница открылась, но выдачу этого вида не удалось распознать.",
   saved_page_error: "Укажите доступный локальный HTML-файл выдачи размером до 6 МБ.",
@@ -21,7 +28,7 @@ const text = (maxLength, description, pattern) => ({
 });
 
 export function plugin(provider) {
-  const { id, title, modes, extract, paged, urlFor, accepts } = provider;
+  const { id, title, modes, extract, paged, urlFor } = provider;
   const searchFields = {
     query: text(1500, "Поисковый запрос. Для lens и reverse_image передайте общедоступный HTTPS URL изображения."),
     mode: { type: "string", enum: Object.keys(modes), default: "web" },
@@ -39,7 +46,8 @@ export function plugin(provider) {
       description: `Проверить, доступен ли браузер для работы с «${title}» без ключа, и выяснить поддерживаемые режимы.`,
       inputSchema: schema({}),
       async handle() {
-        return { status: "ok", provider: id, browser_available: Boolean(await findBrowser()),
+        const [bridge, browser] = await Promise.all([bridgeHealth(), findBrowser()]);
+        return { status: "ok", provider: id, browser_available: Boolean(browser), bridge,
           search_modes: extract, link_modes: Object.keys(modes), paged_modes: paged,
           browser_optional_modes: Object.keys(provider.direct ?? {}),
           saved_page_modes: extract.filter(mode => !provider.direct?.[mode]) };
@@ -59,17 +67,13 @@ export function plugin(provider) {
         const search_url = urlFor(args);
         const info = { provider: id, mode: args.mode, query: args.query, page: args.page, search_url };
         if (provider.direct && Object.hasOwn(provider.direct, args.mode)) {
-          return { ...info, ...await provider.direct[args.mode](args) };
+          const direct = await provider.direct[args.mode](args);
+          if (direct.status !== "unavailable" || !(await bridgeHealth()).extension_connected) {
+            return { ...info, ...direct };
+          }
         }
-        const file = await findBrowser();
-        if (!file) return { ...info, status: "browser_missing", results: [] };
-        try {
-          const output = await withBrowser(file, cdp => scanPage(cdp, search_url, extractResults,
-            args.mode, args.limit, accepts));
-          return { ...info, ...output };
-        } catch {
-          return { ...info, status: "browser_failed", results: [] };
-        }
+        const output = await bridgeSearch({ provider: id, mode: args.mode, url: search_url, limit: args.limit });
+        return { ...info, ...output, source: "browser_extension" };
       },
     },
     read_saved_page: {
@@ -116,7 +120,7 @@ export function plugin(provider) {
         protocolVersion: ["2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25"].includes(protocol) ?
           protocol : "2025-11-25",
         capabilities: { tools: {} },
-        serverInfo: { name: id, title, version: "1.0.0" },
+        serverInfo: { name: id, title, version: "1.1.1" },
       };
     }
     if (method === "ping") return {};

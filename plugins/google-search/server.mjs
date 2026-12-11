@@ -38,11 +38,4 @@ await plugin({
     type: "string", minLength: 2, maxLength: 2, pattern: "^[a-z]{2}$", description: "Двухбуквенный код страны.",
   } },
   urlFor,
-  accepts: value => {
-    try {
-      const { protocol, hostname } = new URL(value);
-      return protocol === "https:" && ["www.google.com", "google.com", "news.google.com",
-        "consent.google.com", "accounts.google.com"].includes(hostname);
-    } catch { return false; }
-  },
 }).serve();
