@@ -6,6 +6,7 @@ import io
 import json
 import os
 from pathlib import Path
+from threading import Lock
 from typing import Annotated, Literal
 from uuid import UUID, uuid4
 
@@ -30,6 +31,8 @@ mcp = FastMCP(
                  "Use pause_for_review before asking the user to switch. A visit to the test desktop holds the run "
                  "until resume_run. Only the user switches desktops.",
 )
+owned_runs: list[str] = []
+owned_runs_lock = Lock()
 
 
 def executable_path(executable: str) -> Path:
@@ -94,6 +97,8 @@ def begin_run(
     folder, record = new_run(label, target, state["Active"])
     arm_review_watch(folder, record)
     save(folder, record)
+    with owned_runs_lock:
+        owned_runs.append(record["run_id"])
     return {"run_id": record["run_id"], "desktop": record["desktop"],
             "position": state["Desktops"].index(record["desktop"]) + 1,
             "desktop_name": desktop_name(record["desktop"]),
@@ -275,7 +280,7 @@ def status_for_run(run_id, folder, record, *, busy):
     tree_processes = None if test_job is None else native.call(
         "testTreeProcesses", testJob=test_job, appContainer=record.get("appcontainer", False),
     )
-    status = {"run_id": run_id, "state": record["state"], "position": None,
+    status = {"run_id": run_id, "label": record.get("label"), "state": record["state"], "position": None,
               "desktop_name": None,
               "active": observed["Active"], "desktop": record["desktop"],
               "process": process, "process_alive": location["ProcessAlive"], "operation_in_progress": busy,
@@ -293,6 +298,29 @@ def status_for_run(run_id, folder, record, *, busy):
         if observed["Active"] != record["active"] or review_held(folder, record) or watching is False:
             status["state"] = "paused"
     return status
+
+
+@mcp.tool()
+def list_active_runs() -> dict:
+    """Find live test runs started by this server, including paused windows after a client disconnects.
+    Use the label, desktop and review window to find the intended run before using its ID.
+    A run may appear with no review window while a process in its test tree is still alive.
+    """
+    with owned_runs_lock:
+        run_ids = tuple(owned_runs)
+    runs = []
+    unavailable = []
+    keys = ("run_id", "label", "state", "position", "desktop_name", "desktop", "review_window",
+            "process_alive", "test_tree_processes", "operation_in_progress")
+    for run_id in run_ids:
+        try:
+            status = run_status(run_id)
+        except (DesktopError, OSError, ValueError):
+            unavailable.append(run_id)
+            continue
+        if status["process_alive"] or status["test_tree_processes"]:
+            runs.append({key: status[key] for key in keys})
+    return {"runs": runs, "unavailable": unavailable}
 
 
 @mcp.tool()
