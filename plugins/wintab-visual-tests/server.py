@@ -178,7 +178,7 @@ def launch_application(
 
 @mcp.tool()
 def attach_test_window(run_id: str, process_id: int, hwnd: int) -> dict:
-    """Bind the exact test PID and top-level HWND supplied by the user after they place it on the test desktop."""
+    """Bind a user-designated test window by PID and HWND from windows."""
     with load_run(run_id) as (folder, record):
         if record["process"] is not None:
             raise DesktopError("This run already has a managed instance.")
@@ -278,8 +278,10 @@ def resume_run(run_id: str) -> dict:
 
 @mcp.tool()
 def windows(run_id: str) -> dict:
-    """List windows belonging to the launched process and still on its test desktop."""
+    """Find windows on this run's test desktop, or list windows of its bound process."""
     with load_run(run_id) as (folder, record):
+        if record["process"] is None:
+            return run_native(folder, record, "testWindows", snapshot(record))
         return run_native(folder, record, "ownedWindows", identity(record))
 
 

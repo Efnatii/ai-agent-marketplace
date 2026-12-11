@@ -65,6 +65,9 @@ while ($null -ne ($line = [Console]::ReadLine())) {
             'ownedWindows' {
                 [TestDesktop]::OwnedWindows($active, $desktop, $pidValue, $started)
             }
+            'testWindows' {
+                [TestDesktop]::TestWindows($active, $desktop)
+            }
             'verify' {
                 [TestDesktop]::Verify($active, $desktop, $pidValue, $started, $hwnd)
             }

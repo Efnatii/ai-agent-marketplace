@@ -428,6 +428,34 @@ public static partial class TestDesktop
         return new { Windows = result };
     }
 
+    public static object TestWindows(Guid active, Guid desktop)
+    {
+        RegistryState();
+        var taskView = TaskView(Shell());
+        Fence(taskView, active, desktop);
+        var manager = WindowManager();
+        var result = new List<WindowInfo>();
+        foreach (var hwnd in WindowsOf(pid => pid > 0))
+        {
+            try
+            {
+                if (manager.GetWindowDesktopId(hwnd) != desktop || manager.IsWindowOnCurrentVirtualDesktop(hwnd))
+                    continue;
+                int pid = Owner(hwnd);
+                if (pid == 0) continue;
+                var window = Describe(manager, hwnd, pid);
+                if (window.Desktop == desktop && Owner(hwnd) == pid)
+                    result.Add(window);
+            }
+            catch (COMException)
+            {
+                // A window can disappear while Explorer answers the desktop query.
+            }
+        }
+        Fence(taskView, active, desktop);
+        return new { Windows = result.ToArray() };
+    }
+
     private static string Quote(string arg)
     {
         var value = new StringBuilder("\"");
