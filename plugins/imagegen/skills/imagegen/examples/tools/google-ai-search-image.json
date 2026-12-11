@@ -3,7 +3,8 @@
   "vars": {
     "brief": null,
     "out": null,
-    "relay": "http://127.0.0.1:15551"
+    "relay": "http://127.0.0.1:15551",
+    "visibility": "auto"
   },
   "steps": [
     {
@@ -14,7 +15,7 @@
         "--config={{tool_dir}}/../google-ai-search-relay.json",
         "--base-url={{relay}}",
         "--method=GET",
-        "--route=/generate_image",
+        "--route=/generate_image/{{visibility}}",
         "--query=prompt={{brief}}",
         "--binary",
         "--out={{out}}"
