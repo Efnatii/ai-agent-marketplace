@@ -221,17 +221,59 @@ public static partial class TestDesktop
 
     public static bool ProcessMatches(int pid, long started)
     {
-        Process process;
-        try { process = Process.GetProcessById(pid); }
-        catch (ArgumentException) { return false; }
-        using (process)
-        using (var worker = Process.GetCurrentProcess())
-            return !process.HasExited && process.StartTime.ToUniversalTime().Ticks == started &&
-                process.SessionId == worker.SessionId;
+        const uint queryAndSynchronize = 0x00101000;
+        const int invalidParameter = 87;
+        if (pid <= 0) return false;
+        using (var process = OpenProcess(queryAndSynchronize, false, pid))
+        {
+            if (process.IsInvalid)
+            {
+                int error = Marshal.GetLastWin32Error();
+                if (error == invalidParameter) return false;
+                throw new Win32Exception(error, "Could not open the recorded window process.");
+            }
+            if (!ProcessIsRunning(process)) return false;
+            long created, exited, kernel, user;
+            if (!GetProcessTimes(process, out created, out exited, out kernel, out user))
+            {
+                int error = Marshal.GetLastWin32Error();
+                if (!ProcessIsRunning(process)) return false;
+                throw new Win32Exception(error, "Could not verify the process start time.");
+            }
+            if (DateTime.FromFileTimeUtc(created).Ticks != started) return false;
+            uint session;
+            if (!ProcessIdToSessionId(pid, out session))
+            {
+                int error = Marshal.GetLastWin32Error();
+                if (!ProcessIsRunning(process)) return false;
+                throw new Win32Exception(error, "Could not verify the window process session.");
+            }
+            using (var worker = Process.GetCurrentProcess())
+                return session == worker.SessionId && ProcessIsRunning(process);
+        }
+    }
+
+    private static bool ProcessIsRunning(SafeFileHandle process)
+    {
+        const uint waitTimeout = 258;
+        uint result = WaitForSingleObject(process, 0);
+        if (result == 0) return false;
+        if (result == waitTimeout) return true;
+        throw new Win32Exception(Marshal.GetLastWin32Error(), "Could not check whether the process exited.");
     }
 
     [DllImport("kernel32.dll", SetLastError = true)]
     private static extern SafeFileHandle OpenProcess(uint access, bool inherit, int processId);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool GetProcessTimes(SafeFileHandle process, out long created, out long exited,
+        out long kernel, out long user);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool ProcessIdToSessionId(int pid, out uint session);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern uint WaitForSingleObject(SafeFileHandle handle, uint timeout);
 
     [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode, ExactSpelling = true)]
     private static extern bool QueryFullProcessImageNameW(SafeFileHandle process, uint flags,
