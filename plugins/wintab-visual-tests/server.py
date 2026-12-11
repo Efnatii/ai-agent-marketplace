@@ -17,7 +17,7 @@ from pydantic import Field
 
 from action_adapter import dispatch, ready, supports_review_hold
 from desktop_backend import (
-    ZERO, DesktopError, arm_review_watch, identity, load_run, native, new_run, note, read_run, run_folder,
+    ZERO, DesktopError, RunBusy, arm_review_watch, identity, load_run, native, new_run, note, read_run, run_folder,
     run_native, save, snapshot,
 )
 from review_hold import review_held, review_hold_path, visit_hold_path
@@ -203,34 +203,46 @@ def attach_test_window(run_id: str, process_id: int, hwnd: int) -> dict:
 
 @mcp.tool()
 def run_status(run_id: str) -> dict:
-    """Check the desktop, review state and whether the exact managed process is alive. Works while paused."""
-    with load_run(run_id) as (folder, record):
-        observed = native.call("desktops")
-        process = record["process"]
-        process_alive = None if process is None else native.call(
-            "processMatches", processId=process["pid"], started=process["started"],
-        )
-        test_job = record.get("test_job")
-        watch = record.get("review_watch")
-        watching = native.call("reviewWatchAlive", **watch) if watch else None
-        tree_processes = None if test_job is None else native.call(
-            "testTreeProcesses", testJob=test_job, appContainer=record.get("appcontainer", False),
-        )
-        status = {"run_id": run_id, "state": record["state"], "position": None,
-                  "active": observed["Active"], "desktop": record["desktop"],
-                  "process": process, "process_alive": process_alive,
-                  "test_tree_processes": tree_processes,
-                  "frames": list(record["frames"]), "artifacts": str(folder),
-                  "launch_interruption": record.get("launch_interruption"),
-                  "desktop_visit_detected": visit_hold_path(folder, record).is_file(),
-                  "desktop_review_watch_alive": watching}
-        if record["desktop"] not in observed["Desktops"]:
-            status["state"] = "desktop_removed"
-        else:
-            status["position"] = observed["Desktops"].index(record["desktop"]) + 1
-            if observed["Active"] != record["active"] or review_held(folder, record) or watching is False:
-                status["state"] = "paused"
+    """Check the desktop, review state and managed process, including while another operation holds the run."""
+    try:
+        with load_run(run_id) as (folder, record):
+            return status_for_run(run_id, folder, record, busy=False)
+    except RunBusy:
+        folder = run_folder(run_id)
+        record = read_run(folder)
+        status = status_for_run(run_id, folder, record, busy=True)
+        if read_run(folder) != record:
+            raise DesktopError("The test run changed while checking status. Read the current status again.")
         return status
+
+
+def status_for_run(run_id, folder, record, *, busy):
+    observed = native.call("desktops")
+    process = record["process"]
+    process_alive = None if process is None else native.call(
+        "processMatches", processId=process["pid"], started=process["started"],
+    )
+    test_job = record.get("test_job")
+    watch = record.get("review_watch")
+    watching = native.call("reviewWatchAlive", **watch) if watch else None
+    tree_processes = None if test_job is None else native.call(
+        "testTreeProcesses", testJob=test_job, appContainer=record.get("appcontainer", False),
+    )
+    status = {"run_id": run_id, "state": record["state"], "position": None,
+              "active": observed["Active"], "desktop": record["desktop"],
+              "process": process, "process_alive": process_alive, "operation_in_progress": busy,
+              "test_tree_processes": tree_processes,
+              "frames": list(record["frames"]), "artifacts": str(folder),
+              "launch_interruption": record.get("launch_interruption"),
+              "desktop_visit_detected": visit_hold_path(folder, record).is_file(),
+              "desktop_review_watch_alive": watching}
+    if record["desktop"] not in observed["Desktops"]:
+        status["state"] = "desktop_removed"
+    else:
+        status["position"] = observed["Desktops"].index(record["desktop"]) + 1
+        if observed["Active"] != record["active"] or review_held(folder, record) or watching is False:
+            status["state"] = "paused"
+    return status
 
 
 @mcp.tool()

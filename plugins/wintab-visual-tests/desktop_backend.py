@@ -23,6 +23,10 @@ class DesktopError(RuntimeError):
         self.details = details
 
 
+class RunBusy(DesktopError):
+    pass
+
+
 class WindowsDesktop:
     def __init__(self):
         self.lock = threading.RLock()
@@ -162,7 +166,7 @@ def load_run(run_id):
         try:
             msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
         except OSError as error:
-            raise DesktopError("Another request is using this test run.") from error
+            raise RunBusy("Another request is using this test run.") from error
         try:
             yield folder, read_run(folder)
         finally:
