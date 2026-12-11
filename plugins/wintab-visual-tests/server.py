@@ -7,7 +7,7 @@ import json
 import os
 from pathlib import Path
 from typing import Annotated, Literal
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from anyio import CancelScope
 from mcp.server.fastmcp import FastMCP, Image
@@ -52,21 +52,51 @@ def inspect_executable_launch(executable: str) -> dict:
 
 @mcp.tool()
 def list_desktops() -> dict:
-    """List Task View desktops, their IDs and the active desktop. Does not switch desktops."""
+    """List Task View desktops, their IDs, any user-assigned names and the active desktop."""
     state = native.call("desktops")
     return {"active": state["Active"], "build": f'{state["Build"]}.{state["UpdateBuild"]}',
-            "desktops": [{"position": i, "id": item} for i, item in enumerate(state["Desktops"], 1)]}
+            "desktops": [{"position": i, "id": item, "name": desktop_name(item)}
+                         for i, item in enumerate(state["Desktops"], 1)]}
+
+
+def desktop_name(desktop: str) -> str | None:
+    # Explorer stores user-assigned names by GUID. Untitled desktops use
+    # localized labels supplied by Task View.
+    import winreg
+
+    parent = r"Software\Microsoft\Windows\CurrentVersion\Explorer\VirtualDesktops\Desktops"
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, parent + "\\{" + desktop + "}") as key:
+            name, kind = winreg.QueryValueEx(key, "Name")
+    except OSError:
+        return None
+    return name if kind == winreg.REG_SZ and name.strip() else None
 
 
 @mcp.tool()
-def begin_run(label: Annotated[str, Field(min_length=1, max_length=120)]) -> dict:
-    """Create a new interactive Win+Tab desktop without activating it and open a test run."""
-    state = native.call("create")
-    folder, record = new_run(label, state["Created"], state["Active"])
+def begin_run(
+    label: Annotated[str, Field(min_length=1, max_length=120)],
+    desktop_id: Annotated[UUID, Field(
+        description="Use this existing inactive test desktop from list_desktops. Omit to create a desktop."
+    )] | None = None,
+) -> dict:
+    """Open a test run on a new or explicitly selected inactive Task View desktop."""
+    if desktop_id is None:
+        state = native.call("create")
+        target = state["Created"]
+    else:
+        state = native.call("desktops")
+        target = str(desktop_id)
+        if target == state["Active"]:
+            raise DesktopError("Select an inactive test desktop.")
+        if target not in state["Desktops"]:
+            raise DesktopError("The selected desktop no longer exists. Read list_desktops again.")
+    folder, record = new_run(label, target, state["Active"])
     arm_review_watch(folder, record)
     save(folder, record)
     return {"run_id": record["run_id"], "desktop": record["desktop"],
             "position": state["Desktops"].index(record["desktop"]) + 1,
+            "desktop_name": desktop_name(record["desktop"]),
             "active_desktop_preserved": True, "artifacts": str(folder)}
 
 
@@ -246,6 +276,7 @@ def status_for_run(run_id, folder, record, *, busy):
         "testTreeProcesses", testJob=test_job, appContainer=record.get("appcontainer", False),
     )
     status = {"run_id": run_id, "state": record["state"], "position": None,
+              "desktop_name": None,
               "active": observed["Active"], "desktop": record["desktop"],
               "process": process, "process_alive": location["ProcessAlive"], "operation_in_progress": busy,
               "review_window": location["ReviewWindow"],
@@ -258,6 +289,7 @@ def status_for_run(run_id, folder, record, *, busy):
         status["state"] = "desktop_removed"
     else:
         status["position"] = observed["Desktops"].index(record["desktop"]) + 1
+        status["desktop_name"] = desktop_name(record["desktop"])
         if observed["Active"] != record["active"] or review_held(folder, record) or watching is False:
             status["state"] = "paused"
     return status
