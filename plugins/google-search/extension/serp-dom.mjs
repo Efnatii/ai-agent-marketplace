@@ -38,7 +38,53 @@ export function extractResults(mode, limit, document = globalThis.document, addr
       rows.push(Object.fromEntries(Object.entries(row).filter(([, value]) => value)));
     }
   }
-  const inspect = (status, extra) => ({ status, location: location.href, results: rows, ...extra });
+  // Only the extension compares this local marker. Never pass it through the relay or the direct parser.
+  function profileMarker() {
+    if (mode !== "web") return;
+    if (provider === "google") {
+      for (const element of document.querySelectorAll("a[aria-label], button[aria-label]")) {
+        const label = element.getAttribute("aria-label");
+        if (/^(?:Google Account|Аккаунт Google)\s*:/iu.test(label)) {
+          return label.match(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/iu)?.[0].toLowerCase();
+        }
+      }
+    } else {
+      const current = document.querySelector("header [data-login], .legouser__current-account, .headline__personal-menu");
+      const label = current?.getAttribute("aria-label") ?? "";
+      return (current?.getAttribute("data-login") || current?.getAttribute("data-user-login") ||
+        label.match(/([\w.+-]+)@[\w.-]+\.[a-z]{2,}/iu)?.[1])?.toLowerCase();
+    }
+  }
+  const inspect = (status, extra) => ({ status, location: location.href, results: rows,
+    ...(status === "ok" && mode === "web" ? { localProfile: profileMarker() } : {}), ...extra });
+  function answerText(element) {
+    const clean = element.cloneNode(true);
+    clean.querySelectorAll("button, script, style, form, [hidden], [aria-hidden=true], [role=toolbar], " +
+      "[data-subtree='user-query'], .visually-hidden, .a11y-hidden").forEach(node => node.remove());
+    if (mode === "ai_mode") clean.querySelectorAll("[data-snt]").forEach(node => node.remove());
+    for (const block of clean.querySelectorAll("br, p, li, div, section, h1, h2, h3, h4, [role=heading]")) {
+      block.before(" ");
+      block.after(" ");
+    }
+    return flatten(clean.textContent?.replace(/\s*\[Начало выделения\]\s*/giu, "")
+      .replace(/\[Конец выделения\]/giu, "")
+      .replace(/^\s*(?:Чат в режиме ИИ\s*)?(?:Вы сказали:[\s\S]*?)?Обзор от ИИ\s*(?:Ответ режима ИИ:\s*)?/iu, "")
+      .replace(/^\s*Быстрый ответ ИИ\s*(?:Содержимое ответа\s*)?/iu, "")
+      .replace(/\s+([,.:;!?])/gu, "$1"), 10000);
+  }
+  function sources(element) {
+    for (const link of element.querySelectorAll("a[href]")) {
+      if (link.closest("footer, nav, [role=navigation], [role=toolbar]")) continue;
+      const href = safeUrl(link.getAttribute("href"));
+      if (!href) continue;
+      const site = new URL(href);
+      if (site.hostname === location.hostname ||
+          /^(?:(?:www|accounts|support|policies|consent|myaccount|myactivity|feedback|adssettings)\.)?google\.[a-z.]+$/iu.test(site.hostname) ||
+          /^(?:passport|id|yabs|legal|feedback)\.yandex\.(?:ru|com)$/iu.test(site.hostname)) continue;
+      site.hash = site.hash.slice(1).split(":~:")[0];
+      add({ title: text(link, 250) || flatten(link.getAttribute("aria-label"), 250) || site.hostname, url: site.href });
+    }
+  }
   if (mode === "news" && isNewsFeed) {
     if (!document.querySelector("rss > channel") || document.querySelector("parsererror")) {
       return inspect("layout_unrecognized");
@@ -71,16 +117,20 @@ export function extractResults(mode, limit, document = globalThis.document, addr
       : ".GenerativeSearch, [data-fast-name='generative_search'], [data-fast-name='neuro'], .NeuroAnswer, .FuturisSearch, .GenerativeSnippet";
     const response = document.querySelector(selector);
     if (!response) return inspect("loading");
-    const clean = response.cloneNode(true);
-    clean.querySelectorAll("button, script, style, form, [hidden], [aria-hidden=true]").forEach(node => node.remove());
-    const answer = text(clean, 10000);
+    const answer = answerText(response);
     if (answer.length < 60) return inspect("loading");
-    for (const link of response.querySelectorAll("a[href]")) {
-      const url = safeUrl(link.getAttribute("href"));
-      if (url && new URL(url).hostname !== location.hostname) add({ title: text(link, 250) || new URL(url).hostname, url });
-    }
+    sources(response);
     return inspect("ok", { answer });
   } else if (mode === "maps") {
+    if (provider === "google") {
+      const title = text(document.querySelector("h1.DUwDvf, [role=main] h1"), 250);
+      const addressNode = document.querySelector("[data-item-id=address]");
+      const address = text(addressNode) || flatten(addressNode?.getAttribute("aria-label"), 300);
+      const canonical = document.querySelector("link[rel=canonical]")?.getAttribute("href");
+      const url = [location.href, safeUrl(canonical)].find(candidate =>
+        candidate && /^https:\/\/(?:www\.)?google\.com\/maps\/place\/[^/?#]/u.test(candidate));
+      if (title && address && url) add({ title, url, snippet: address });
+    }
     const selector = provider === "google" ? "a[href*='/maps/place/']" :
       "a[href*='/maps/org/'], .search-business-snippet-view__title a[href]";
     for (const link of document.querySelectorAll(selector)) {
@@ -96,16 +146,34 @@ export function extractResults(mode, limit, document = globalThis.document, addr
   } else if (mode === "patents") {
     for (const item of document.querySelectorAll("search-result-item, article[itemprop='result']")) {
       const anchor = item.querySelector("a[href*='/patent/']");
-      if (anchor) add({ title: text(item.querySelector("h3, h4, [itemprop=title]") ?? anchor, 250),
-        url: safeUrl(anchor.getAttribute("href")), snippet: text(item.querySelector("[itemprop=abstract]")) });
+      const path = item.querySelector("[data-result^='patent/']")?.getAttribute("data-result");
+      const title = text(item.querySelector("h3, h4, [itemprop=title]") ?? anchor, 250);
+      const url = safeUrl(anchor?.getAttribute("href")) ||
+        (/^patent\/[a-z0-9._-]+(?:\/[a-z-]+)?$/iu.test(path ?? "") ? safeUrl("/" + path) : null);
+      if (title && url && /^https:\/\/patents\.google\.com\/patent\//u.test(url)) {
+        add({ title, url, snippet: text(item.querySelector("[itemprop=abstract], .snippet, .abstract")) });
+      }
     }
   } else if (mode === "shopping") {
-    for (const item of document.querySelectorAll("[data-sh-pr], [data-product-id], .sh-dgr__grid-result, [data-docid][data-offer-id]")) {
+    for (const item of document.querySelectorAll("[data-sh-pr], [data-product-id], .sh-dgr__grid-result, [data-docid][data-offer-id], [data-gpcid], [data-pid][data-cid]")) {
       const anchor = item.querySelector("a[href]");
-      const title = text(item.querySelector("h3, h4, [role=heading]") ?? anchor, 250);
-      if (title && anchor) add({ title, url: safeUrl(anchor.getAttribute("href")), snippet: text(item, 450) });
+      const title = text(item.querySelector("h3, h4, [role=heading], .tAxDx, .gkQHve") ?? anchor, 250);
+      const url = safeUrl(anchor?.getAttribute("href"));
+      if (title && url && url !== location.href && !/\/(?:aclk|search)\?/u.test(url)) {
+        add({ title, url, snippet: text(item, 450) });
+      }
     }
   } else if (provider === "google" && ["images", "lens"].includes(mode)) {
+    if (mode === "lens") {
+      for (const tile of document.querySelectorAll("[data-lpage], .Vd9M6, a[href][data-ved]:has(img)")) {
+        const anchor = tile.closest("a[href]") ?? tile.querySelector("a[href]");
+        const url = safeUrl(tile.getAttribute("data-lpage") || anchor?.getAttribute("href"));
+        if (!url || /(^|\.)google\.[a-z.]+$/iu.test(new URL(url).hostname)) continue;
+        const img = tile.querySelector("img");
+        const title = text(tile, 250) || flatten(img?.alt ?? anchor?.getAttribute("aria-label"), 250);
+        if (title && (img || tile.hasAttribute("data-lpage"))) add({ title, url, thumbnail_url: media(img) });
+      }
+    }
     for (const node of document.querySelectorAll("a[href*='/imgres?'], [data-iurl], [data-docid][data-lpage], img.YQ4gaf, img.rg_i")) {
       const tile = node.closest("[data-docid], [data-iurl], a[href*='/imgres?']") ?? node;
       const img = tile.matches("img") ? tile : tile.querySelector("img");
@@ -198,18 +266,10 @@ export function extractResults(mode, limit, document = globalThis.document, addr
     const answer = main ?? document.querySelector("[data-aim-response], [data-subtree='mfc'], main [role='article']");
     if (main && !main.querySelector("[data-snt]")) return inspect("loading");
     if (answer) {
-      const content = answer.cloneNode(true);
-      content.querySelectorAll("button, [data-snt], [aria-hidden=true], [hidden], script, style, form").forEach(el => el.remove());
-      const answerText = text(content, 10000).replace(/\[(?:Начало|Конец) выделения\]/gu, "").replace(/\s+/gu, " ").trim();
-      if (answerText.length >= 100) {
-        const citations = answer.closest("[data-subtree='aimc']") ?? answer;
-        for (const anchor of citations.querySelectorAll("a[href]")) {
-          const href = safeUrl(anchor.getAttribute("href"));
-          if (href && text(anchor) && new URL(href).hostname !== location.hostname) {
-            add({ title: text(anchor, 250), url: href });
-          }
-        }
-        return inspect("ok", { answer: answerText });
+      const value = answerText(answer);
+      if (value.length >= 100) {
+        sources(answer.closest("[data-subtree='aimc']") ?? answer);
+        return inspect("ok", { answer: value });
       }
     }
   } else {

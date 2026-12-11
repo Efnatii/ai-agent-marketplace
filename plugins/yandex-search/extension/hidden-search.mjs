@@ -92,13 +92,14 @@ async function renderedSearch(job, url) {
       const answer = await execute(askAssistant, [job.prompt, job.limit, Boolean(job.conversation_id), key]);
       return { ...answer, hidden_transport: "same_origin_frame" };
     }
-    const deadline = Date.now() + 35000;
+    const ai = job.mode === "ai_mode" || job.mode === "ai_overview";
+    const deadline = Date.now() + (ai ? 31500 : 10500);
     while (Date.now() < deadline) {
       const view = await execute(extractResults, [job.mode, job.limit, null, url, key]);
       if (view?.status && view.status !== "loading") return { ...view, hidden_transport: "same_origin_frame" };
       await new Promise(resolve => setTimeout(resolve, 600));
     }
-    return { status: "ai_answer_unavailable", results: [], hidden_transport: "same_origin_frame" };
+    return { status: ai ? "ai_answer_unavailable" : "layout_unrecognized", results: [], hidden_transport: "same_origin_frame" };
   } catch {
     return unavailable;
   } finally {
@@ -117,6 +118,10 @@ export async function searchWithoutTab(job, url) {
       const result = await chrome.runtime.sendMessage({ target: "search-offscreen", provider: job.provider,
         mode: job.mode, limit: job.limit, address: page.address, html: page.html });
       if (job.mode === "ai_overview" && result?.status === "loading") return renderedSearch(job, url);
+      if (job.provider === "google-search" && ["maps", "shopping", "lens", "patents"].includes(job.mode) &&
+          result?.status === "loading") {
+        return renderedSearch(job, page.address);
+      }
       if (result) return { ...result, hidden_transport: "offscreen" };
     } catch {}
   }

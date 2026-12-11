@@ -3,7 +3,7 @@ import { execFileSync, spawn } from "node:child_process";
 import { once } from "node:events";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { createInterface } from "node:readline";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
@@ -15,6 +15,11 @@ const repo = fileURLToPath(new URL("../", import.meta.url));
 const args = process.argv.slice(2);
 const codex = args.find(arg => !arg.startsWith("--")) || "codex";
 const strict = args.includes("--all-modes");
+const isolated = args.includes("--isolated-browser");
+const catalogOnly = args.includes("--catalog-only");
+const visibility = args.find(arg => arg.startsWith("--visibility="))?.slice(13) ?? "hidden";
+assert.ok(["visible", "hidden", "direct"].includes(visibility));
+assert.ok(!isolated || (!catalogOnly && !args.some(arg => arg.startsWith("--visibility="))));
 const savedPages = args.find(arg => arg.startsWith("--saved-pages="))?.slice("--saved-pages=".length);
 const home = await mkdtemp(join(tmpdir(), "codex-search-e2e-"));
 const env = { ...process.env, CODEX_HOME: home };
@@ -124,34 +129,42 @@ try {
   for (const id of ids) {
     assert.ok(resultServers.has(id), `Missing ${id}: ${JSON.stringify(inventory.data.map(server => server.name))}`);
   }
-  assert.equal((await bridgeHealth()).status, "bridge_unavailable", `Test requires free port ${defaultPort}`);
-  assert.equal((await invoke("google-search", "search", { query: "Python" })).status, "bridge_unavailable");
   const installedGoogle = packages.get("google-search");
-  relay = spawn(process.execPath, [join(installedGoogle, "relay.mjs")], { windowsHide: true, stdio: "ignore" });
-  relayClosed = once(relay, "close");
-  await waitForBridge("extension_disconnected");
-  assert.equal((await invoke("yandex-search", "search", { query: "Python" })).status, "extension_disconnected");
-  const rejected = await fetch(`http://127.0.0.1:${defaultPort}/health`, {
-    headers: { Origin: "https://example.com" },
-  });
-  assert.equal(rejected.status, 403);
-  console.log("Verified bridge unavailable, extension disconnected, and foreign origin rejected.");
+  if (isolated) {
+    assert.equal((await bridgeHealth()).status, "bridge_unavailable", "Isolated run requires free port " + defaultPort);
+    assert.equal((await invoke("google-search", "search", { query: "Python" })).status, "bridge_unavailable");
+    relay = spawn(process.execPath, [join(installedGoogle, "relay.mjs")], { windowsHide: true, stdio: "ignore" });
+    relayClosed = once(relay, "close");
+    await waitForBridge("extension_disconnected");
+    assert.equal((await invoke("yandex-search", "search", { query: "Python" })).status, "extension_disconnected");
+    const rejected = await fetch("http://127.0.0.1:" + defaultPort + "/health", {
+      headers: { Origin: "https://example.com" },
+    });
+    assert.equal(rejected.status, 403);
+  }
+  const advertised = new Map();
   for (const id of ids) {
     const server = resultServers.get(id);
     assert.deepEqual(Object.keys(server.tools).sort(),
       ["capabilities", "read_saved_page", "refresh_accounts", "search", "search_link", "suggest"]);
-    assert.equal((await invoke(id, "refresh_accounts", {})).status, "extension_disconnected");
+    if (isolated) assert.equal((await invoke(id, "refresh_accounts", {})).status, "extension_disconnected");
     assert.equal(server.serverInfo.version, versions.get(id));
     const config = await invoke(id, "capabilities", {});
-    assert.equal(config.browser_available, false);
+    advertised.set(id, config);
+    if (isolated) assert.equal(config.browser_available, false);
+    if (!isolated && !catalogOnly && visibility !== "direct") {
+      assert.equal(config.bridge.status, "ready", "Connect one browser profile first");
+      assert.equal(config.bridge.connected_profiles, 1);
+      const extension = JSON.parse(await readFile(join(installedGoogle, "extension/manifest.json"), "utf8"));
+      assert.equal(config.bridge.extension_version, extension.version, "Reload the search extension first");
+    }
     const link = await invoke(id, "search_link", { query: "КЭАЗ A&B", page: 2, site: "keaz.ru", file_type: "pdf" });
     const url = new URL(link.search_url);
     const query = url.searchParams.get(id === "google-search" ? "q" : "text");
     assert.equal(query, `КЭАЗ A&B site:keaz.ru ${id === "google-search" ? "filetype" : "mime"}:pdf`);
     assert.equal(url.searchParams.get(id === "google-search" ? "start" : "p"), id === "google-search" ? "10" : "1");
-    const linkModes = id === "google-search"
-      ? ["maps", "shopping", "scholar", "patents", "lens"]
-      : ["maps", "reverse_image"];
+    const linkModes = config.link_modes;
+    assert.deepEqual([...linkModes, "chat"].sort(), [...config.search_modes].sort());
     for (const mode of linkModes) {
       const query = ["lens", "reverse_image"].includes(mode) ? "https://example.com/image.png" : "Python";
       const input = { mode, query };
@@ -159,12 +172,12 @@ try {
       assert.equal(manualLink.status, "ok");
       assert.match(manualLink.search_url, /^https:\/\//u);
       assert.ok(config.search_modes.includes(mode));
-      assert.equal((await invoke(id, "search", input)).status, "extension_disconnected");
+      if (isolated) assert.equal((await invoke(id, "search", input)).status, "extension_disconnected");
     }
     assert.equal((await invoke(id, "search", { query: " ", limit: 0 })).status, "invalid_arguments");
     const invalidFile = await invoke(id, "read_saved_page", { query: "Python", html_path: "relative.html" });
     assert.equal(invalidFile.status, "saved_page_error");
-    console.log(`Codex thread discovered ${id} and called all its tools.`);
+    console.log(id, "validated icon, tool list, version, link modes and input errors", linkModes.length);
   }
   if (savedPages) {
     const checks = [
@@ -202,7 +215,47 @@ try {
       ["google-search", { mode: "ai_mode", query: "What is the Python language used for?", limit: 2 }, "url", true],
     ] : []),
   ];
-  await withBrowser(await findBrowser(), async cdp => {
+  if (!catalogOnly && !isolated) {
+    const failures = [];
+    for (const [id, config] of advertised) {
+      const modes = strict ? config.search_modes : id === "google-search"
+        ? ["web", "images", "videos", "news", "ai_mode"] : ["web", "images", "videos"];
+      const queries = {
+        web: "Python documentation", videos: "Python tutorial", images: "Python logo",
+        news: "NASA Artemis", shopping: "sneakers", maps: "Музей космонавтики Москва",
+        scholar: "attention is all you need", patents: "solar cells",
+        ai_mode: "Почему небо голубое?", ai_overview: "Почему небо голубое?",
+        chat: "Запомни слово «камыш» для следующего вопроса. Сколько будет 12 плюс 7?",
+        lens: "https://www.python.org/static/community_logos/python-logo.png",
+        reverse_image: "https://www.python.org/static/community_logos/python-logo.png",
+      };
+      const route = result => result.source === (visibility === "direct" ? "direct" : "browser_extension") &&
+        result.visibility === visibility && (visibility !== "hidden" ||
+          (result.tab_check?.created === 0 && result.tab_check?.new_tabs === 0));
+      for (const mode of modes) {
+        assert.ok(queries[mode], "Missing test query for " + mode);
+        const request = { mode, query: queries[mode], limit: 2, visibility,
+          ...(mode === "news" ? { language: "en", country: "us" } : {}) };
+        const result = await invoke(id, "search", request);
+        const content = mode === "chat" ? Boolean(result.conversation_id && /\b19\b|девятнадцать/iu.test(result.answer)) :
+          ["ai_overview", "ai_mode"].includes(mode) ? /рассе|рэлей|scattering/iu.test(result.answer) :
+          result.results?.some(row => /^https?:\/\//u.test(row.url || row.source_url || row.image_url || row.thumbnail_url));
+        let success = result.status === "ok" && content && route(result);
+        if (success && mode === "chat") {
+          const next = await invoke(id, "search", { ...request, query: "Какое слово я попросил запомнить?",
+            conversation_id: result.conversation_id });
+          success = next.status === "ok" && route(next) && next.conversation_id === result.conversation_id &&
+            /камыш/iu.test(next.answer);
+          console.log(JSON.stringify({ id, mode: "follow_up", visibility, success, status: next.status, tabs: next.tab_check }));
+        }
+        console.log(JSON.stringify({ id, mode, visibility, status: result.status, success: Boolean(success),
+          count: result.results?.length, answerLength: result.answer?.length, tabs: result.tab_check }));
+        if (!success) failures.push([id, mode, result.status]);
+      }
+    }
+    assert.deepEqual(failures, [], "Live acceptance failed");
+  }
+  if (isolated) await withBrowser(await findBrowser(), async cdp => {
     await waitForBridge("ready");
     for (const id of ids) {
       assert.equal((await invoke(id, "capabilities", {})).bridge.extension_connected, true);
@@ -255,6 +308,8 @@ try {
     await exited;
   }
   try {
+    assert.equal(dirname(resolve(home)), resolve(tmpdir()));
+    assert.match(basename(home), /^codex-search-e2e-[a-z0-9]+$/iu);
     await rm(home, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
   } catch (error) {
     if (error.code !== "EBUSY") throw error;

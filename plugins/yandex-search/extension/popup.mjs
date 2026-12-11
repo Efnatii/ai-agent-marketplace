@@ -66,10 +66,13 @@ async function renderAccounts() {
     pending: "Проверяю аккаунты…",
     empty: "Войдите в аккаунт и обновите список.",
     failed: "Не удалось обновить список. Проверьте вход и повторите попытку.",
+    blocked: "Яндекс просит пройти проверку. Откройте ya.ru и обновите список после проверки.",
+    profile_page: "Страница профиля Яндекса не загрузилась. Проверьте доступ к ya.ru.",
+    profile_ui: "Не удалось прочитать профиль на ya.ru. Откройте Яндекс ID и проверьте вход.",
     switch_required: "Смените профиль в Яндекс ID и обновите список.",
   };
   showMessage(messages[status] ?? (accounts.length ? "" : "Чтобы найти аккаунты, нажмите кнопку обновления."),
-    status === "failed");
+    ["failed", "profile_page", "profile_ui", "blocked"].includes(status));
   accountList.replaceChildren(...accounts.map(account => {
     const row = create("button", "account-button");
     const { initial, name, email } = details(account);

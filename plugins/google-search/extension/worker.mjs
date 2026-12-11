@@ -149,14 +149,17 @@ export async function search(job) {
     const key = prefix + "RefreshStatus";
     const state = await chrome.storage.local.get([key, prefix + "Accounts", prefix + "Account"]);
     const accounts = (state[prefix + "Accounts"] ?? []).map(row => row.index);
-    return { status: state[key] === "ok" ? "ok" : state[key] === "empty" ? "no_results" : "unavailable",
+    return { status: state[key] === "ok" ? "ok" : state[key] === "empty" ? "no_results" :
+      state[key] === "blocked" ? "blocked" : "unavailable",
       results: [], accounts, current_account: state[prefix + "Account"], refresh_status: state[key] };
   }
   let url = new URL(job.url);
   let account;
+  let expectedProfile;
   if (job.provider === "google-search") {
     const { googleAccounts = [], googleAccount } = await chrome.storage.local.get(["googleAccounts", "googleAccount"]);
     account = job.google_account ?? googleAccount ?? undefined;
+    expectedProfile = googleAccounts.find(profile => profile.index === account)?.email?.toLowerCase();
     if (account !== undefined && !googleAccounts.some(profile => profile.index === account)) {
       return { status: "google_account_unavailable", results: [] };
     }
@@ -164,6 +167,7 @@ export async function search(job) {
     const { yandexAccounts = [], yandexAccount, yandexRefreshStatus } =
       await chrome.storage.local.get(["yandexAccounts", "yandexAccount", "yandexRefreshStatus"]);
     account = job.yandex_account ?? yandexAccount ?? undefined;
+    expectedProfile = yandexAccounts.find(profile => profile.index === account)?.login?.toLowerCase();
     if (account !== undefined) {
       if (!yandexAccounts.some(profile => profile.index === account)) {
         return { status: "yandex_account_unavailable", results: [] };
@@ -186,7 +190,14 @@ export async function search(job) {
       ? { ...await searchWithoutTab(job, url.href), visibility }
       : await searchTab(job, url, visibility);
     if (job.mode === "news") response = await searchNewsFeed(job, url, response);
-    const { location, ...result } = response;
+    const { location, localProfile, ...result } = response;
+    if (localProfile && expectedProfile) {
+      if (localProfile !== expectedProfile) {
+        return { status: job.provider === "google-search" ? "google_account_mismatch" : "yandex_switch_required",
+          visibility: result.visibility, results: [] };
+      }
+      result.account_verified = true;
+    }
     if (job.mode === "chat" && result.status === "ok" && location) {
       result.conversation_id = await saveConversation(job, account, location);
     }

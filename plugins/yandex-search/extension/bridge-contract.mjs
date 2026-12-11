@@ -93,4 +93,6 @@ export const bridgeStatuses = [
   "google_account_unavailable", "bridge_timeout", "hidden_parser_unavailable",
   "yandex_account_unavailable", "yandex_switch_required", "conversation_unavailable",
   "chat_input_unavailable", "chat_response_timeout", "ai_answer_unavailable", "hidden_render_unavailable",
+  "chat_send_unavailable", "chat_send_unconfirmed", "chat_write_failed", "chat_draft_present",
+  "google_account_mismatch", "region_unavailable",
 ];

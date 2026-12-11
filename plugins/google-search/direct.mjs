@@ -27,7 +27,7 @@ export async function suggestions(provider, query, limit) {
 export function parsePage(mode, limit, html, address) {
   const format = new URL(address).pathname === "/rss/search" ? "text/xml" : "text/html";
   const page = new DOMParser().parseFromString(html, format);
-  const { location, ...result } = extractResults(mode, limit, page, address);
+  const { location, localProfile, ...result } = extractResults(mode, limit, page, address);
   if (result.status === "loading") result.status = mode === "ai_overview" ? "ai_answer_unavailable" : "layout_unrecognized";
   return result;
 }

@@ -109,7 +109,7 @@ const server = createServer(async (request, response) => {
         peers.set(peer, { seen: Date.now(), googleAccounts, yandexAccounts,
           yandexAccount: yandexAccounts.includes(input.yandexAccount) ? input.yandexAccount : undefined,
           visibility: ["auto", "visible", "hidden", "direct"].includes(input.visibility) ? input.visibility : "auto",
-          yandexRefreshStatus: ["pending", "ok", "empty", "failed", "switch_required"].includes(input.yandexRefreshStatus)
+          yandexRefreshStatus: ["pending", "ok", "empty", "failed", "switch_required", "blocked", "profile_page", "profile_ui"].includes(input.yandexRefreshStatus)
             ? input.yandexRefreshStatus : undefined,
           googleAccount: googleAccounts.includes(input.googleAccount) ? input.googleAccount : undefined,
           extensionVersion: typeof input.extensionVersion === "string" && /^\d+\.\d+\.\d+$/u.test(input.extensionVersion)
@@ -131,7 +131,7 @@ const server = createServer(async (request, response) => {
         const selected = input.result.current_account;
         const refresh = input.result.refresh_status;
         finish(input.id, { status, results: [], accounts, current_account: accounts.includes(selected) ? selected : null,
-          refresh_status: ["ok", "empty", "failed", "switch_required"].includes(refresh) ? refresh : "failed" });
+          refresh_status: ["ok", "empty", "failed", "switch_required", "blocked", "profile_page", "profile_ui"].includes(refresh) ? refresh : "failed" });
         return send(response, 200, { status: "accepted" }, true);
       }
       const tabCounts = {};
@@ -141,6 +141,8 @@ const server = createServer(async (request, response) => {
         }
       }
       finish(input.id, { status, results: Array.isArray(results) ? results.slice(0, job.input.limit) : [],
+        ...(status === "ok" && job.input.mode === "web" && input.result.account_verified === true
+          ? { account_verified: true } : {}),
         ...(["visible", "hidden"].includes(visibility) ? { visibility } : {}),
         ...(["offscreen", "existing_tab", "same_origin_frame"].includes(hidden_transport) ? { hidden_transport } : {}),
         ...(job.input.provider === "yandex-search" && Number.isInteger(input.result.yandex_account) &&

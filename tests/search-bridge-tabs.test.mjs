@@ -119,3 +119,38 @@ test("chat cannot send a prompt to a substituted origin or URL", () => {
   assert.equal(bridgeJob({ ...job, url: "https://alice.yandex.ru/" }), false);
   assert.equal(bridgeJob({ ...job, prompt: "" }), false);
 });
+
+test("Google AI citations exclude service links and deduplicate text fragments", () => {
+  const page = '<main data-subtree="aimc"><div data-container-id="main-col"><span data-snt></span>' +
+    '<p>Sunlight is scattered by molecules in the atmosphere.</p><p>Short wavelengths scatter much more strongly, making the sky appear blue.</p>' +
+    '</div><a href="https://policies.google.com/privacy">Privacy</a>' +
+    '<a href="https://example.org/sky#:~:text=sky" aria-label="Source"></a>' +
+    '<a href="https://example.org/sky">Duplicate</a></main>';
+  const result = parsePage("ai_mode", 3, page, "https://www.google.com/search?q=sky&udm=50");
+  assert.equal(result.status, "ok");
+  assert.match(result.answer, /atmosphere\. Short/u);
+  assert.deepEqual(result.results, [{ title: "Source", url: "https://example.org/sky" }]);
+});
+
+test("Patents accepts a real record path and rejects placeholder links", () => {
+  const item = path => '<search-result-item><state-modifier data-result="' + path +
+    '"><a href="#"><h3>Solar cells</h3></a></state-modifier></search-result-item>';
+  const result = parsePage("patents", 2, item("patent/../redirect") + item("patent/US9287431B2/en"),
+    "https://patents.google.com/?q=solar+cells");
+  assert.deepEqual(result.results, [{ title: "Solar cells", url: "https://patents.google.com/patent/US9287431B2/en" }]);
+});
+
+test("Maps needs a resolved place, title and address for a single card", () => {
+  const place = '<main><h1 class="DUwDvf">Музей</h1><button data-item-id="address">Москва</button></main>';
+  assert.equal(parsePage("maps", 2, place, "https://www.google.com/maps/search/?query=Moscow").results.length, 0);
+  const url = "https://www.google.com/maps/place/Museum/";
+  assert.deepEqual(parsePage("maps", 2, place, url).results, [{ title: "Музей", snippet: "Москва", url }]);
+});
+
+test("saved HTML does not disclose the Google account marker", () => {
+  const html = '<button aria-label="Google Account: A (test@example.org)"></button>' +
+    '<main><a href="https://docs.python.org/"><h3>Python</h3></a></main>';
+  const value = parsePage("web", 1, html, "https://www.google.com/search?q=Python");
+  assert.equal(value.status, "ok");
+  assert.equal(JSON.stringify(value).includes("test@example.org"), false);
+});

@@ -11,6 +11,12 @@ const guidance = {
   sign_in_required: "Режим требует входа в аккаунт. Откройте search_url.",
   no_results: "Поисковик сообщил, что результатов нет.",
   yandex_account_unavailable: "Обновите список аккаунтов Яндекса в меню моста.",
+  google_account_mismatch: "Аккаунт на странице Google отличается от выбранного. Обновите список в расширении.",
+  region_unavailable: "Сервис недоступен в регионе подключённого браузера.",
+  chat_send_unavailable: "Поле заполнено, но кнопка отправки недоступна.",
+  chat_send_unconfirmed: "Чат не подтвердил отправку. Перед повтором проверьте историю диалога.",
+  chat_write_failed: "Редактор чата не принял текст. Сообщение не отправлено.",
+  chat_draft_present: "В чате есть черновик. Его содержимое сохранено, сообщение не отправлено.",
   yandex_switch_required: "В меню моста выберите профиль Яндекса и подтвердите вход в Яндекс ID.",
   conversation_unavailable: "Диалог недоступен для этого профиля. Начните новый чат.",
   chat_input_unavailable: "Поле или кнопка отправки чата недоступны.",
@@ -165,7 +171,7 @@ export function plugin(provider) {
         protocolVersion: ["2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25"].includes(protocol) ?
           protocol : "2025-11-25",
         capabilities: { tools: {} },
-        serverInfo: { name: id, title, version: "1.4.2" },
+        serverInfo: { name: id, title, version: "1.4.4" },
       };
     }
     if (method === "ping") return {};

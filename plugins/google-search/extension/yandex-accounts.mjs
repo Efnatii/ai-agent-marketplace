@@ -13,19 +13,35 @@ async function inspectProfiles(login) {
     const name = element.querySelector("[class*='Name'], [class*='name']")?.innerText?.trim() || handle;
     return { login: handle.toLowerCase(), name: name.slice(0, 100), email: email || "" };
   }
-  const avatar = Array.from(document.querySelectorAll(
-    "header [data-login], .legouser__current-account, [class*='UserPic'] a, [class*='UserPic'] button, " +
-    "a[aria-label*='Яндекс ID'], button[aria-label*='Яндекс ID'], [data-testid='user-pic'], .user-pic"
-  )).find(shown);
+  let avatar;
+  for (let attempt = 0; attempt < 12; attempt++) {
+    if (document.querySelector("#captcha-form, form[action*='/captcha'], [class*='CaptchaCheckbox']")) {
+      return { reason: "blocked" };
+    }
+    avatar = Array.from(document.querySelectorAll(
+      "header [data-login], .legouser__current-account, .headline__personal-menu, .headline__personal-avatar, " +
+      "[class*='UserPic'] a, [class*='UserPic'] button, a[aria-label*='Яндекс ID'], " +
+      "button[aria-label*='Яндекс ID'], [data-testid='user-pic'], .user-pic"
+    )).find(shown);
+    if (avatar) break;
+    await wait(200);
+  }
+  if (/вход не выполнен|not signed in/iu.test(avatar?.getAttribute("aria-label") ?? "") ||
+      [...document.querySelectorAll(".headline__personal-enter, a[href*='passport.yandex'][href*='auth']")].some(shown) && !profile(avatar)) {
+    return { accounts: [] };
+  }
+  if (!avatar) return { reason: "profile_ui" };
   const primary = profile(avatar);
   if (primary) byLogin.set(primary.login, primary);
-  if (avatar && !avatar.closest("a[href*='passport.']")) {
+  const link = avatar.closest("a[href]");
+  if (!link || link.getAttribute("href")?.startsWith("#") || link.matches("[aria-haspopup=true], [aria-haspopup=menu]")) {
     avatar.click();
     await wait(850);
   }
   const entries = Array.from(document.querySelectorAll(
     "[role=menu] [data-login], [role=dialog] [data-login], [class*='AccountSwitcher'] [data-login], " +
-    ".legouser__account, .legouser__current-account, [class*='UserAccount'], [data-testid*='account-item']"
+    ".legouser__account, .legouser__current-account, [class*='UserAccount'], [data-testid*='account-item'], " +
+    "[class*='AccountSwitcher'] [data-user-login], [class*='UserMenu'] [data-login], [role=menuitem][data-login]"
   )).filter(shown);
   let current = primary?.login;
   for (const entry of entries) {
@@ -44,7 +60,7 @@ async function inspectProfiles(login) {
       return { switching: true };
     }
   }
-  return { accounts: [...byLogin.values()], current };
+  return byLogin.size ? { accounts: [...byLogin.values()], current } : { reason: "profile_ui" };
 }
 
 export async function refreshYandexAccounts(index) {
@@ -58,17 +74,27 @@ export async function refreshYandexAccounts(index) {
     tab = await chrome.tabs.create({ url: "https://ya.ru/", active: true });
     const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
     const inspect = async target => {
-      for (let attempt = 0; attempt < 20; attempt++) {
+      let reason = "profile_page";
+      for (let attempt = 0; attempt < 33; attempt++) {
         const view = await chrome.tabs.get(tab.id);
-        if (view.status === "complete" && /^https:\/\/(?:www\.)?(?:ya\.ru|yandex\.ru)\//u.test(view.url)) {
-          const [packet] = await chrome.scripting.executeScript({
-            target: { tabId: tab.id }, func: inspectProfiles, args: [target ?? null],
-          });
-          return packet.result;
+        if (/^https:\/\/passport\.yandex\.(ru|com)\//u.test(view.url)) return { accounts: [] };
+        if (/^https:\/\/(?:www\.)?(?:ya\.ru|yandex\.ru|yandex\.com)\//u.test(view.url) &&
+            (view.status === "complete" || attempt >= 10)) {
+          reason = "profile_ui";
+          try {
+            const [packet] = await chrome.scripting.executeScript({
+              target: { tabId: tab.id }, func: inspectProfiles, args: [target ?? null],
+            });
+            if (packet?.result) return packet.result;
+          } catch {
+            // A navigation can destroy the script context during a switch. Never click twice.
+            if (target) return { switching: true };
+          }
+          if (attempt > 14) break;
         }
         await pause(350);
       }
-      throw new Error("account_page_unavailable");
+      return { reason };
     };
     let result = await inspect(login);
     if (result.switching) {
@@ -77,7 +103,11 @@ export async function refreshYandexAccounts(index) {
       await pause(500);
       result = await inspect();
     }
-    const used = new Set(previous.map(row => row.index));
+    if (result.reason) {
+      await chrome.storage.local.set({ yandexRefreshStatus: result.reason, yandexAccount: null });
+      return;
+    }
+    const used = new Set(previous.filter(row => result.accounts.some(item => item.login === row.login)).map(row => row.index));
     const yandexAccounts = [];
     for (const item of result.accounts) {
       const known = previous.find(row => row.login === item.login);
@@ -92,7 +122,7 @@ export async function refreshYandexAccounts(index) {
     await chrome.storage.local.set({ yandexAccounts, yandexAccount: selected?.index ?? null,
       yandexRefreshStatus: status });
   } catch {
-    await chrome.storage.local.set({ yandexRefreshStatus: "failed" });
+    await chrome.storage.local.set({ yandexRefreshStatus: "failed", yandexAccount: null });
   } finally {
     if (tab) await chrome.tabs.remove(tab.id).catch(() => {});
   }
