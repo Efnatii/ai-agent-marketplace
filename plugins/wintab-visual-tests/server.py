@@ -1,7 +1,9 @@
+import argparse
 from datetime import datetime, timezone
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 from typing import Annotated
 from uuid import uuid4
@@ -359,5 +361,27 @@ def stop_test_tree(run_id: str, saved_or_disposable: bool) -> dict:
         return result
 
 
+def main():
+    parser = argparse.ArgumentParser(description="WinTab Visual Tests MCP server")
+    parser.add_argument("--listen-port", type=int, help="Run independently on IPv4 loopback.")
+    args = parser.parse_args()
+    if args.listen_port is None:
+        mcp.run(transport="stdio")
+        return
+    if os.name != "nt" or not 0 <= args.listen_port <= 65535:
+        parser.error("--listen-port requires Windows and a port from 0 to 65535.")
+
+    from local_owner import TOKEN_ENV, serve
+
+    # Keep the token out of the environment inherited by the worker and test apps.
+    token = os.environ.pop(TOKEN_ENV, "")
+    try:
+        serve(mcp, args.listen_port, token)
+    except (ValueError, OSError) as error:
+        parser.error(str(error))
+    finally:
+        native.stop()
+
+
 if __name__ == "__main__":
-    mcp.run(transport="stdio")
+    main()

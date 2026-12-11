@@ -13,6 +13,24 @@ codex plugin add wintab-visual-tests@efnatii-ai-agent-marketplace
 
 Если каталог уже подключён, обновите его командой `codex plugin marketplace upgrade efnatii-ai-agent-marketplace`. В новом чате выберите **Визуальные тесты Win+Tab** и опишите тестовый экземпляр, действие и наблюдаемый критерий.
 
+## Сохранение окна при перезапуске Codex
+
+Для прогонов, которые должны пережить выход клиента MCP, запустите сервер из каталога плагина в отдельном окне PowerShell. Задайте в окружении сервера и клиента один случайный токен `WINTAB_VISUAL_OWNER_TOKEN`. Его можно сгенерировать командой `uv run --no-project --python 3.12 python -c "import secrets; print(secrets.token_urlsafe(32))"`. Храните токен отдельно от журнала прогона и репозитория.
+
+```powershell
+uv run --no-project --python 3.12 --with mcp==1.30.0 --with pillow==13.0.0 python -B ./server.py --listen-port 48761
+```
+
+Сервер выведет адрес в консоль и будет ждать запросы. Зарегистрируйте его в Codex.
+
+```powershell
+codex mcp add wintab_review --url http://127.0.0.1:48761/mcp --bearer-token-env-var WINTAB_VISUAL_OWNER_TOKEN
+```
+
+Codex должен получить `WINTAB_VISUAL_OWNER_TOKEN` при запуске. Другому MCP-клиенту передайте тот же адрес Streamable HTTP и токен Bearer. Начинайте такие прогоны через `wintab_review` и записывайте их `run_id`. В новом чате используйте тот же сервер и вызовите `run_status` с сохранённым ID. Для просмотра используйте `pause_for_review`, затем перейдите на стол через Win+Tab. Подключение нового клиента сохраняет паузу.
+
+Сервер слушает только `127.0.0.1` и держит запущенные им тестовые деревья. Перед остановкой сервера сохраните нужные результаты и завершите тестовые деревья. При остановке владельца Windows закрывает эти деревья вместе с окнами.
+
 ## Прогон
 
 1. Создайте стол через `begin_run`. Ответ содержит его позицию в Win+Tab и ID прогона.
