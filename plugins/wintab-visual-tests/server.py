@@ -15,16 +15,18 @@ from pydantic import Field
 
 from action_adapter import dispatch, ready, supports_review_hold
 from desktop_backend import (
-    ZERO, DesktopError, identity, load_run, native, new_run, note, read_run, run_folder, run_native, save, snapshot,
+    ZERO, DesktopError, arm_review_watch, identity, load_run, native, new_run, note, read_run, run_folder,
+    run_native, save, snapshot,
 )
-from review_hold import review_held, review_hold_path
+from review_hold import review_held, review_hold_path, visit_hold_path
 from wgc_capture import capture_graphics
 
 
 mcp = FastMCP(
     "WinTab Visual Tests",
     instructions="Test explicitly launched Windows GUI instances on a visible Task View desktop. "
-                 "Use pause_for_review before asking the user to switch to it. Only the user switches desktops.",
+                 "Use pause_for_review before asking the user to switch. A visit to the test desktop holds the run "
+                 "until resume_run. Only the user switches desktops.",
 )
 
 
@@ -59,6 +61,8 @@ def begin_run(label: Annotated[str, Field(min_length=1, max_length=120)]) -> dic
     """Create a new interactive Win+Tab desktop without activating it and open a test run."""
     state = native.call("create")
     folder, record = new_run(label, state["Created"], state["Active"])
+    arm_review_watch(folder, record)
+    save(folder, record)
     return {"run_id": record["run_id"], "desktop": record["desktop"],
             "position": state["Desktops"].index(record["desktop"]) + 1,
             "active_desktop_preserved": True, "artifacts": str(folder)}
@@ -118,7 +122,7 @@ def launch_application(
     if any(not prefix or "=" in prefix or "\0" in prefix for prefix in prefixes):
         raise DesktopError("Environment prefixes must be nonempty and contain no equals or null characters.")
     with load_run(run_id) as (folder, record):
-        if record["state"] != "ready":
+        if record["state"] != "ready" or review_held(folder, record):
             raise DesktopError("The test run is paused. Return to your working desktop and resume it.")
         if record["process"] is not None:
             raise DesktopError("This run already owns a process. Start a separate run for another application.")
@@ -129,11 +133,14 @@ def launch_application(
         adapter = folder / "io" / uuid4().hex[:16] if enable_action_adapter else None
         if adapter:
             adapter.mkdir(parents=True)
+        if "review_epoch" not in record:
+            record["review_epoch"] = uuid4().hex
+        arm_review_watch(folder, record, adapter)
         if isolate_process_tree or appcontainer or enable_native_edit_actions:
             record["test_job"] = str(uuid4())
             if appcontainer:
                 record["appcontainer"] = True
-            save(folder, record)
+        save(folder, record)
         result = run_native(folder, record, "launch", snapshot(record), timeout=wait_seconds + 10,
                             executable=str(path), arguments=arguments or [],
                             directory=str(directory.resolve()), windowClass=window_class,
@@ -162,6 +169,9 @@ def attach_test_window(run_id: str, process_id: int, hwnd: int) -> dict:
             raise DesktopError("This run already has a managed instance.")
         result = run_native(folder, record, "bind", snapshot(record), processId=process_id, hwnd=hwnd)
         record["process"] = {"pid": process_id, "hwnd": hwnd, "started": result["Started"], "launched": False}
+        if "review_epoch" not in record:
+            record["review_epoch"] = uuid4().hex
+        arm_review_watch(folder, record)
         save(folder, record)
         note(folder, "attach_test_window", result)
         return result
@@ -177,6 +187,8 @@ def run_status(run_id: str) -> dict:
             "processMatches", processId=process["pid"], started=process["started"],
         )
         test_job = record.get("test_job")
+        watch = record.get("review_watch")
+        watching = native.call("reviewWatchAlive", **watch) if watch else None
         tree_processes = None if test_job is None else native.call(
             "testTreeProcesses", testJob=test_job, appContainer=record.get("appcontainer", False),
         )
@@ -184,12 +196,14 @@ def run_status(run_id: str) -> dict:
                   "active": observed["Active"], "desktop": record["desktop"],
                   "process": process, "process_alive": process_alive,
                   "test_tree_processes": tree_processes,
-                  "frames": list(record["frames"]), "artifacts": str(folder)}
+                  "frames": list(record["frames"]), "artifacts": str(folder),
+                  "desktop_visit_detected": visit_hold_path(folder, record).is_file(),
+                  "desktop_review_watch_alive": watching}
         if record["desktop"] not in observed["Desktops"]:
             status["state"] = "desktop_removed"
         else:
             status["position"] = observed["Desktops"].index(record["desktop"]) + 1
-            if observed["Active"] != record["active"] or review_held(folder, record):
+            if observed["Active"] != record["active"] or review_held(folder, record) or watching is False:
                 status["state"] = "paused"
         return status
 
@@ -239,6 +253,7 @@ def resume_run(run_id: str) -> dict:
             record.pop("test_job")
             record.pop("appcontainer", None)
         record.update(active=active, state="ready", review_epoch=uuid4().hex)
+        arm_review_watch(folder, record)
         save(folder, record)
         note(folder, "resume", {"active": active})
         return {"ready": True, "desktop": record["desktop"], "active": active}

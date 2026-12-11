@@ -10,7 +10,7 @@ import time
 from datetime import datetime, timezone
 from uuid import UUID, uuid4
 
-from review_hold import review_held
+from review_hold import review_held, review_hold_path, visit_hold_path
 
 ROOT = Path(os.environ.get("WINTAB_VISUAL_ROOT") or Path(os.environ.get("LOCALAPPDATA", "~")).expanduser() / "WinTabVisualTests")
 ZERO = str(UUID(int=0))
@@ -180,10 +180,21 @@ def identity(record, hwnd=None):
                 hwnd=proc["hwnd"] if hwnd is None else hwnd)
 
 
+def arm_review_watch(folder, record, adapter=None):
+    hold = adapter / f'review-{record["review_epoch"]}.hold' if adapter else review_hold_path(folder, record)
+    record["review_watch"] = native.call(
+        "armReviewWatch", **snapshot(record), runId=record["run_id"],
+        visitHold=str(visit_hold_path(folder, record)), actionHold=str(hold) if hold else None,
+    )
+
+
 def run_native(folder, record, operation, fields, **arguments):
     if record["state"] != "ready" or review_held(folder, record):
         raise DesktopError("The test run is paused. Return to your working desktop and resume it.")
     try:
+        watch = record.get("review_watch")
+        if watch:
+            arguments.update(reviewWatch=watch, visitHold=str(visit_hold_path(folder, record)))
         return native.call(operation, **fields, **arguments)
     except DesktopError as error:
         record["state"] = "paused"

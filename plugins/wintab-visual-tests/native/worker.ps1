@@ -6,6 +6,7 @@ $ProgressPreference = 'SilentlyContinue'
 Add-Type -AssemblyName System.Drawing, WindowsBase, UIAutomationTypes, UIAutomationClient
 Add-Type -Path @(
     (Join-Path $PSScriptRoot 'WindowsDesktop.cs')
+    (Join-Path $PSScriptRoot 'DesktopReviewWatch.cs')
     (Join-Path $PSScriptRoot 'NativeEditControls.cs')
     (Join-Path $PSScriptRoot 'TestProcessJob.cs')
     (Join-Path $PSScriptRoot 'TestAppContainer.cs')
@@ -25,9 +26,22 @@ while ($null -ne ($line = [Console]::ReadLine())) {
         $hwnd = [long]$request.hwnd
         $pidValue = [int]$request.processId
         $started = [long]$request.started
+        if ($null -ne $request.reviewWatch) {
+            $watch = $request.reviewWatch
+            [TestDesktop]::VerifyReviewWatch([int]$watch.WorkerPid, [long]$watch.WorkerStarted,
+                [int]$watch.ExplorerPid, [long]$watch.ExplorerStarted, $watch.HealthId, $request.visitHold)
+        }
         $value = switch ($request.operation) {
             'desktops' { [TestDesktop]::ReadDesktops($false) }
             'create' { [TestDesktop]::ReadDesktops($true) }
+            'armReviewWatch' {
+                [TestDesktop]::ArmReviewWatch($active, $desktop, [Guid]$request.runId,
+                    $request.visitHold, $request.actionHold)
+            }
+            'reviewWatchAlive' {
+                [TestDesktop]::ReviewWatchAlive([int]$request.WorkerPid, [long]$request.WorkerStarted,
+                    [int]$request.ExplorerPid, [long]$request.ExplorerStarted, $request.HealthId)
+            }
             'processMatches' { [TestDesktop]::ProcessMatches($pidValue, $started) }
             'inspectExecutableLaunch' {
                 [TestDesktop]::InspectExecutableLaunch($request.executable, [bool]$request.rejectMatches)
@@ -87,5 +101,6 @@ while ($null -ne ($line = [Console]::ReadLine())) {
     [Console]::WriteLine((ConvertTo-Json -InputObject $response -Depth 10 -Compress))
 }
 } finally {
-    [TestDesktop]::CloseWorkerJobs()
+    try { [TestDesktop]::CloseReviewWatch() }
+    finally { [TestDesktop]::CloseWorkerJobs() }
 }

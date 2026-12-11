@@ -14,4 +14,11 @@ def review_hold_path(folder, record):
 
 def review_held(folder, record):
     path = review_hold_path(folder, record)
-    return path is not None and path.is_file()
+    return visit_hold_path(folder, record).is_file() or (path is not None and path.is_file())
+
+
+def visit_hold_path(folder, record):
+    epoch = record.get("review_epoch")
+    if not epoch or not re.fullmatch(r"[a-f0-9]{32}", epoch):
+        return folder / "desktop-legacy.hold"
+    return folder / f"desktop-{epoch}.hold"

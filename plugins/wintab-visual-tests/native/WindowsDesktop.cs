@@ -25,7 +25,7 @@ public static partial class TestDesktop
 
     [ComImport, InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
     [Guid("3F07F4BE-B107-441A-AF0F-39D82529072C")]
-    private interface IVirtualDesktop
+    public interface IVirtualDesktop
     {
         bool IsViewVisible(IntPtr view);
         Guid GetId();
