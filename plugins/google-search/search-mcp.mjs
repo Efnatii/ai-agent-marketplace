@@ -21,6 +21,7 @@ const guidance = {
   bridge_busy: "В очереди браузерного моста слишком много запросов.",
   browser_tab_denied: "Выбранный браузер отказался открыть вкладку. Доступна ссылка search_url.",
   background_tab_unsupported: "Этот браузер требует активную вкладку. В режиме hidden запрос не открыт.",
+  hidden_parser_unavailable: "В этом профиле браузера недоступен разбор выдачи в режиме hidden.",
   google_account_unavailable: "Указанный аккаунт отсутствует в пуле расширения. Обновите список аккаунтов в браузере.",
   unavailable: "Публичная страница поиска не открылась. Доступна ссылка search_url.",
   layout_unrecognized: "Страница открылась, но выдачу этого вида не удалось распознать.",
@@ -52,8 +53,7 @@ export function plugin(provider) {
         const [bridge, browser] = await Promise.all([bridgeHealth(), findBrowser()]);
         return { status: "ok", provider: id, browser_available: Boolean(browser), bridge,
           search_modes: extract, link_modes: Object.keys(modes), paged_modes: paged,
-          browser_optional_modes: Object.keys(provider.direct ?? {}),
-          saved_page_modes: extract.filter(mode => !provider.direct?.[mode]) };
+          browser_optional_modes: [], saved_page_modes: extract };
       },
     },
     search_link: {
@@ -68,7 +68,7 @@ export function plugin(provider) {
       inputSchema: schema({
         ...findSchema.properties,
         visibility: { type: "string", enum: searchVisibilities, default: "auto",
-          description: "auto выбирает видимость по режиму запроса, visible открывает активную вкладку, hidden требует фоновую вкладку." },
+          description: "auto выбирает видимость по режиму запроса, visible открывает активную вкладку, hidden ищет без открытия вкладки." },
         ...(id === "google-search" ? { google_account: {
           type: "integer", minimum: 0, maximum: maxGoogleAccount,
           description: "Номер аккаунта из Google-пула расширения. По умолчанию используется выбранный в меню аккаунт.",
@@ -78,14 +78,6 @@ export function plugin(provider) {
         const search_url = urlFor(args);
         const info = { provider: id, mode: args.mode, query: args.query, page: args.page, search_url };
         const visibility = args.visibility ?? "auto";
-        if (visibility === "auto" && args.google_account === undefined &&
-            provider.direct && Object.hasOwn(provider.direct, args.mode)) {
-          const browser = await bridgeHealth();
-          if (browser.google_account === undefined) {
-            const direct = await provider.direct[args.mode](args);
-            if (direct.status !== "unavailable" || !browser.extension_connected) return { ...info, ...direct };
-          }
-        }
         const output = await bridgeSearch({ provider: id, mode: args.mode, url: search_url, limit: args.limit,
           visibility, ...(args.google_account === undefined ? {} : { google_account: args.google_account }) });
         return { ...info, ...output, source: "browser_extension" };
@@ -95,7 +87,6 @@ export function plugin(provider) {
       description: `Извлечь карточки «${title}» из HTML, который пользователь сохранил в браузере.`,
       inputSchema: schema({
         ...findSchema.properties,
-        mode: { ...findSchema.properties.mode, enum: extract.filter(mode => !provider.direct?.[mode]) },
         html_path: text(2048, "Абсолютный локальный путь к HTML-файлу, предоставленному пользователем."),
       }, ["query", "html_path"]),
       async handle(args) {
@@ -135,7 +126,7 @@ export function plugin(provider) {
         protocolVersion: ["2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25"].includes(protocol) ?
           protocol : "2025-11-25",
         capabilities: { tools: {} },
-        serverInfo: { name: id, title, version: "1.2.1" },
+        serverInfo: { name: id, title, version: "1.3.0" },
       };
     }
     if (method === "ping") return {};

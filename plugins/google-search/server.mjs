@@ -1,5 +1,4 @@
 import { commonFilters, imageAddress, plugin } from "./search-mcp.mjs";
-import { searchNews } from "./news.mjs";
 
 const modes = {
   web: ["https://www.google.com/search", "q"],
@@ -33,7 +32,6 @@ function urlFor({ mode, query, site, file_type, language, country, page }) {
 await plugin({
   id: "google-search", title: "Google Поиск", modes,
   extract: ["web", "images", "videos", "news", "ai_mode"], paged: ["web"],
-  direct: { news: searchNews },
   filters: { ...commonFilters, country: {
     type: "string", minLength: 2, maxLength: 2, pattern: "^[a-z]{2}$", description: "Двухбуквенный код страны.",
   } },

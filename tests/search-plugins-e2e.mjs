@@ -23,7 +23,8 @@ const ids = ["google-search", "yandex-search"];
 const shared = ["browser.mjs", "serp-dom.mjs", "search-mcp.mjs", "bridge-client.mjs", "bridge-contract.mjs",
   "relay.mjs", "extension/manifest.json", "extension/worker.mjs", "extension/popup.html",
   "extension/popup.mjs", "extension/popup.css", "extension/icon.png", "extension/bridge-contract.mjs",
-  "extension/serp-dom.mjs", "extension/google-accounts.mjs"];
+  "extension/serp-dom.mjs", "extension/google-accounts.mjs", "extension/hidden-search.mjs",
+  "extension/offscreen.html", "extension/offscreen.mjs"];
 const versions = new Map();
 const packages = new Map();
 let app;
@@ -60,8 +61,7 @@ try {
     versions.set(id, manifest.version);
     packages.set(id, installed.installedPath);
     for (const path of [...shared, "server.mjs", ".mcp.json",
-      ".codex-plugin/plugin.json", `skills/${id}/SKILL.md`, "assets/search.svg",
-      ...(id === "google-search" ? ["news.mjs"] : [])]) {
+      ".codex-plugin/plugin.json", `skills/${id}/SKILL.md`, "assets/search.svg"]) {
       assert.deepEqual(await readFile(join(installed.installedPath, path)), await readFile(join(packagePath, path)));
     }
   }
@@ -212,10 +212,8 @@ try {
       const value = await invoke(id, "search", input);
       console.log(JSON.stringify({ id, mode: input.mode, status: value.status, source: value.source,
         count: value.results?.length, first: value.results?.[0]?.[field] ?? value.results?.[0]?.source_url }));
-      if (input.mode !== "news") {
-        assert.equal(value.source, "browser_extension");
-        assert.ok(!["bridge_unavailable", "extension_disconnected", "bridge_timeout"].includes(value.status));
-      }
+      assert.equal(value.source, "browser_extension");
+      assert.ok(!["bridge_unavailable", "extension_disconnected", "bridge_timeout"].includes(value.status));
       if (value.status === "ok") {
         assert.ok(value.results.length <= input.limit);
         if (input.mode === "ai_mode") assert.ok(value.answer);

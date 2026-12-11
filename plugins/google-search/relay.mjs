@@ -74,8 +74,8 @@ const server = createServer(async (request, response) => {
       });
       if (jobs.size >= maxJobs) return send(response, 429, { status: "bridge_busy", results: [] });
       const id = randomUUID();
-      const timer = setTimeout(() => finish(id, { status: "bridge_timeout", results: [] }),
-        input.mode === "ai_mode" ? 53000 : 34000);
+      const timeout = input.mode === "ai_mode" ? 53000 : input.mode === "news" ? 45000 : 34000;
+      const timer = setTimeout(() => finish(id, { status: "bridge_timeout", results: [] }), timeout);
       jobs.set(id, { input, peer: connected[0], claimed: false, response, timer });
       response.on("close", () => {
         if (jobs.has(id)) { clearTimeout(timer); jobs.delete(id); }
@@ -112,9 +112,18 @@ const server = createServer(async (request, response) => {
       if (!job?.claimed || job.peer !== peer || !bridgeStatuses.includes(input.result?.status)) {
         return send(response, 409, { status: "unknown_job" }, true);
       }
-      const { status, results, answer, visibility, google_account } = input.result;
+      const { status, results, answer, visibility, google_account, hidden_transport, news_format, tab_check } = input.result;
+      const tabCounts = {};
+      if (job.input.visibility === "hidden") {
+        for (const key of ["created", "new_tabs"]) {
+          if (Number.isSafeInteger(tab_check?.[key]) && tab_check[key] >= 0) tabCounts[key] = tab_check[key];
+        }
+      }
       finish(input.id, { status, results: Array.isArray(results) ? results.slice(0, job.input.limit) : [],
         ...(["visible", "hidden"].includes(visibility) ? { visibility } : {}),
+        ...(["offscreen", "existing_tab"].includes(hidden_transport) ? { hidden_transport } : {}),
+        ...(job.input.mode === "news" && news_format === "rss" ? { news_format } : {}),
+        ...(Object.keys(tabCounts).length ? { tab_check: tabCounts } : {}),
         ...(job.input.provider === "google-search" && Number.isInteger(google_account) && google_account >= 0 && google_account <= maxGoogleAccount
           ? { google_account } : {}),
         ...(typeof answer === "string" ? { answer: answer.slice(0, 10000) } : {}) });

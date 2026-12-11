@@ -1,8 +1,12 @@
-// Runs in the fresh search tab. Captures visible search cards and known image metadata.
+// Runs against a rendered search page or a response parsed without a tab.
 export function extractResults(mode, limit, document = globalThis.document, address = globalThis.location.href) {
   const location = new URL(address);
   const provider = location.hostname.includes("google.") ? "google" : "yandex";
-  const root = document.querySelector("main, [role=main]") ?? document.body;
+  const isNewsFeed = location.hostname === "news.google.com" && location.pathname === "/rss/search";
+  if (typeof document === "string") {
+    document = new DOMParser().parseFromString(document, isNewsFeed ? "text/xml" : "text/html");
+  }
+  const root = document.querySelector("main, [role=main]") ?? document.body ?? document.documentElement;
   const flatten = (value, size) => String(value ?? "").replace(/\s+/gu, " ").trim().slice(0, size);
   const text = (element, size = 800) => flatten(element?.innerText ?? element?.textContent, size);
   const safeUrl = (value, direct = true) => {
@@ -11,8 +15,9 @@ export function extractResults(mode, limit, document = globalThis.document, addr
       const link = new URL(value, location.href);
       if (!["http:", "https:"].includes(link.protocol) || link.username || link.password) return null;
       if (direct && /(^|\.)google\.[a-z.]+$/i.test(link.hostname) && ["/url", "/goto"].includes(link.pathname)) {
-        const target = link.searchParams.get("q") || link.searchParams.get("url");
-        return /^https?:\/\//u.test(target ?? "") ? safeUrl(target, false) : null;
+        const target = link.searchParams.get("q") || link.searchParams.get("url") || link.searchParams.get("u");
+        if (/^https?:\/\//u.test(target ?? "")) return safeUrl(target, false);
+        if (mode !== "news" || link.pathname !== "/goto" || link.hostname !== location.hostname) return null;
       }
       return link.href;
     } catch { return null; }
@@ -29,6 +34,18 @@ export function extractResults(mode, limit, document = globalThis.document, addr
     }
   }
   const inspect = (status, extra) => ({ status, location: location.href, results: rows, ...extra });
+  if (mode === "news" && isNewsFeed) {
+    if (!document.querySelector("rss > channel") || document.querySelector("parsererror")) {
+      return inspect("layout_unrecognized");
+    }
+    for (const item of document.querySelectorAll("channel > item")) {
+      const title = text(item.querySelector("title"), 250);
+      const url = safeUrl(text(item.querySelector("link"), 2400), false);
+      if (title && url) add({ title, url, date: text(item.querySelector("pubDate"), 80),
+        publisher: text(item.querySelector("source"), 150) });
+    }
+    return inspect(rows.length ? "ok" : "no_results", { news_format: "rss" });
+  }
   const heading = document.title;
   if (/^\/(sorry|showcaptcha)(\/|$)/i.test(location.pathname) ||
       /^(вы не робот|are you not a robot|unusual traffic)/i.test(heading) ||
@@ -88,6 +105,12 @@ export function extractResults(mode, limit, document = globalThis.document, addr
       const link = tile.closest("a[href]") ?? headline?.closest("a[href]") ?? tile.querySelector("a[href]");
       if (headline && link) add({ title: text(headline, 250), url: safeUrl(link.getAttribute("href")),
         date: tile.querySelector("time")?.dateTime || text(tile.querySelector(".OSrXXb"), 60) });
+    }
+    if (location.searchParams.get("tbm") === "nws") {
+      for (const headline of document.querySelectorAll("#search [role=heading], #search h3")) {
+        const link = headline.closest("a[href]") ?? headline.querySelector("a[href]");
+        if (link) add({ title: text(headline, 250), url: safeUrl(link.getAttribute("href")) });
+      }
     }
     for (const article of document.querySelectorAll("article")) {
       const link = [...article.querySelectorAll("a[href]")].find(anchor => text(anchor).length >= 15);

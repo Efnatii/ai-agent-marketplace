@@ -1,5 +1,6 @@
 import { allowedPage, bridgeJob, defaultPort, protocolVersion } from "./bridge-contract.mjs";
 import { scanGoogleAccounts } from "./google-accounts.mjs";
+import { searchWithoutTab, watchTabs } from "./hidden-search.mjs";
 import { extractResults } from "./serp-dom.mjs";
 
 const endpoint = `http://127.0.0.1:${defaultPort}`;
@@ -68,7 +69,59 @@ async function refreshGoogleAccounts(existingTabId) {
   }
 }
 
-async function searchTab(job) {
+async function searchTab(job, url, visibility) {
+  let tab;
+  try {
+    tab = await openSearchTab(url.href, visibility, job.mode === "ai_mode");
+  } catch {
+    return { status: "browser_tab_denied", results: [] };
+  }
+  const actualVisibility = tab.active ? "visible" : "hidden";
+  try {
+    const wait = job.mode === "ai_mode" ? 43500 : job.mode === "news" ? 9500 : 23500;
+    const deadline = Date.now() + wait;
+    let view;
+    while (Date.now() < deadline) {
+      await sleep(450);
+      let current;
+      try { current = await chrome.tabs.get(tab.id); }
+      catch { return { status: "unavailable", results: [], visibility: actualVisibility }; }
+      if (!current.url || !allowedPage(job.provider, current.url)) continue;
+      try {
+        const [packet] = await chrome.scripting.executeScript({
+          target: { tabId: tab.id }, func: extractResults, args: [job.mode, job.limit],
+        });
+        view = packet?.result;
+      } catch {
+        continue;
+      }
+      if (view?.status && allowedPage(job.provider, view.location) && view.status !== "loading") {
+        return { ...view, visibility: actualVisibility };
+      }
+    }
+    return { status: view ? "layout_unrecognized" : "unavailable", results: [], visibility: actualVisibility };
+  } finally {
+    await chrome.tabs.remove(tab.id).catch(() => {});
+  }
+}
+
+async function searchNewsFeed(job, url, result) {
+  if (!["loading", "layout_unrecognized", "unavailable", "hidden_parser_unavailable"].includes(result.status)) {
+    return result;
+  }
+  const locale = new Intl.Locale(url.searchParams.get("hl") || navigator.language || "en-US");
+  const language = locale.language;
+  const country = (url.searchParams.get("gl") || locale.maximize().region || "US").toUpperCase();
+  const feed = new URL("https://news.google.com/rss/search");
+  feed.search = new URLSearchParams({
+    q: url.searchParams.get("q"), hl: `${language}-${country}`, gl: country, ceid: `${country}:${language}`,
+  });
+  const news = await searchWithoutTab(job, feed.href);
+  if (news.status === "ok") return { ...news, visibility: result.visibility };
+  return result;
+}
+
+export async function search(job) {
   if (!bridgeJob(job)) return { status: "unavailable", results: [] };
   const url = new URL(job.url);
   let account;
@@ -81,46 +134,22 @@ async function searchTab(job) {
     if (account !== undefined) url.searchParams.set("authuser", String(account));
   }
   const visibility = job.visibility ?? "auto";
-  let tab;
-  try {
-    tab = await openSearchTab(url.href, visibility, job.mode === "ai_mode");
-  } catch (error) {
-    const status = visibility === "hidden" && activeOnly(error) ? "background_tab_unsupported" : "browser_tab_denied";
-    return { status, results: [] };
-  }
-  try {
-    const deadline = Date.now() + (job.mode === "ai_mode" ? 43500 : 23500);
-    let view;
-    while (Date.now() < deadline) {
-      await sleep(450);
-      let current;
-      try { current = await chrome.tabs.get(tab.id); }
-      catch { return { status: "unavailable", results: [] }; }
-      if (!current.url || !allowedPage(job.provider, current.url)) continue;
-      try {
-        const [packet] = await chrome.scripting.executeScript({
-          target: { tabId: tab.id }, func: extractResults, args: [job.mode, job.limit],
-        });
-        view = packet?.result;
-      } catch {
-        continue;
-      }
-      if (view?.status && allowedPage(job.provider, view.location) && view.status !== "loading") {
-        const { location, ...result } = view;
-        return { ...result, visibility: tab.active ? "visible" : "hidden",
-          ...(account === undefined ? {} : { google_account: account }) };
-      }
-    }
-    return { status: view ? "layout_unrecognized" : "unavailable", results: [] };
-  } finally {
-    await chrome.tabs.remove(tab.id).catch(() => {});
-  }
+  const run = async () => {
+    let response = visibility === "hidden"
+      ? { ...await searchWithoutTab(job, url.href), visibility }
+      : await searchTab(job, url, visibility);
+    if (job.mode === "news") response = await searchNewsFeed(job, url, response);
+    const { location, ...result } = response;
+    if (result.status === "loading") result.status = "layout_unrecognized";
+    return { ...result, ...(account === undefined ? {} : { google_account: account }) };
+  };
+  return visibility === "hidden" ? watchTabs(run) : run();
 }
 
 async function dispatch(peer, job) {
   busy = true;
   try {
-    const result = await searchTab(job);
+    const result = await search(job);
     await post("/extension/result", { peer, id: job.id, result });
   } finally {
     busy = false;

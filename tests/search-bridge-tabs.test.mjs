@@ -26,7 +26,8 @@ globalThis.chrome = {
 };
 
 const url = "https://www.google.com/search?q=Python";
-const { openSearchTab } = await import("../plugins/google-search/extension/worker.mjs");
+const { openSearchTab, search } = await import("../plugins/google-search/extension/worker.mjs");
+const { watchTabs } = await import("../plugins/google-search/extension/hidden-search.mjs");
 
 test("regular Chromium still uses an inactive tab", async () => {
   Object.assign(scenario, { failure: null, calls: [] });
@@ -34,10 +35,32 @@ test("regular Chromium still uses an inactive tab", async () => {
   assert.deepEqual(scenario.calls, [false]);
 });
 
-test("strict hidden requests never create an active tab", async () => {
+test("strict hidden search reads results through an existing tab without creating one", async () => {
   Object.assign(scenario, { failure: activeOnly, calls: [] });
-  await assert.rejects(() => openSearchTab(url, "hidden"), activeOnly);
-  assert.deepEqual(scenario.calls, [false]);
+  const yandex = "https://yandex.ru/search/?text=Python";
+  const original = { id: 8, url: "https://yandex.ru/" };
+  const listeners = new Set();
+  chrome.tabs.query = async () => [original];
+  chrome.tabs.onCreated = { addListener: listener => listeners.add(listener),
+    removeListener: listener => listeners.delete(listener) };
+  const calls = [];
+  chrome.scripting = { async executeScript({ target, func, args }) {
+    calls.push(func.name);
+    assert.equal(target.tabId, original.id);
+    if (func.name === "loadDocument") return [{ result: { html: "<html></html>", address: args[0] } }];
+    return [{ result: { status: "ok", location: yandex, results: [{ url: "https://www.python.org/" }] } }];
+  } };
+  const actual = await search({ provider: "yandex-search", mode: "web", url: yandex, visibility: "hidden", limit: 1 });
+  assert.deepEqual(actual, { status: "ok", visibility: "hidden", hidden_transport: "existing_tab",
+    results: [{ url: "https://www.python.org/" }], tab_check: { created: 0, new_tabs: 0 } });
+  assert.deepEqual(calls, ["loadDocument", "extractResults"]);
+  assert.deepEqual(scenario.calls, []);
+  assert.equal(listeners.size, 0);
+  const transient = await watchTabs(async () => {
+    for (const listener of listeners) listener({ id: 9 });
+    return {};
+  });
+  assert.deepEqual(transient.tab_check, { created: 1, new_tabs: 0 });
 });
 
 test("automatic requests match ImageGen when active tabs are required", async () => {

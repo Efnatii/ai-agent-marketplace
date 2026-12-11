@@ -55,5 +55,5 @@ export function allowedPage(provider, value) {
 export const bridgeStatuses = [
   "ok", "blocked", "consent_required", "sign_in_required", "no_results",
   "unavailable", "layout_unrecognized", "browser_tab_denied", "background_tab_unsupported",
-  "google_account_unavailable", "bridge_timeout",
+  "google_account_unavailable", "bridge_timeout", "hidden_parser_unavailable",
 ];
