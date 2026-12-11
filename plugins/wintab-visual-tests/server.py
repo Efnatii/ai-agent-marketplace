@@ -6,7 +6,11 @@ import io
 import json
 import os
 from pathlib import Path
+import shutil
+import subprocess
+import sys
 from threading import Lock
+import time
 from typing import Annotated, Literal
 from uuid import UUID, uuid4
 
@@ -16,7 +20,7 @@ from mcp.types import ImageContent, TextContent
 from PIL import Image as Pillow, ImageChops
 from pydantic import Field
 
-from action_adapter import dispatch, ready, supports_review_hold
+from action_adapter import adapter_directory, dispatch, read_message, ready, supports_review_hold
 from desktop_backend import (
     ZERO, DesktopError, RunBusy, arm_review_watch, identity, load_run, native, new_run, note, read_run, run_folder,
     run_native, save, snapshot,
@@ -234,6 +238,70 @@ def launch_application(
             record["process"]["less_privileged_appcontainer"] = True
         save(folder, record)
         note(folder, "launch", result)
+        return result
+
+
+@mcp.tool()
+def launch_edge_page(run_id: str, page: Annotated[str, Field(min_length=1, max_length=4000)]) -> dict:
+    """Open a local HTML file or loopback test URL in a fresh Edge profile.
+
+    The live viewport appears in an Edge review window on the run's Win+Tab desktop.
+    Use capture_edge_page for page coordinates and act(click, {x, y}) with coordinates
+    normalized to the page, from 0 inclusive to 1 exclusive. Use pause_for_review
+    before the user switches and clicks inside the same window.
+    """
+    from edge_host import node_executable, test_url
+
+    test_url(page)
+    node = node_executable()
+    plugin = Path(__file__).resolve().parent
+    viewer_id = uuid4().hex[:8]
+    with load_run(run_id) as (folder, record):
+        if record["process"] is not None or record.get("test_job") or review_held(folder, record) or record["state"] != "ready":
+            raise DesktopError("Use a ready test run without a launched process.")
+    executable = folder / f"edge-review-{viewer_id}.exe"
+    output = folder / f"edge-{viewer_id}"
+    csc = Path(os.environ["SystemRoot"]) / "Microsoft.NET/Framework64/v4.0.30319/csc.exe"
+    assemblies = csc.parent / "WPF"
+    references = [f"/r:{assemblies / name}" for name in
+                  ("WindowsBase.dll", "PresentationCore.dll", "PresentationFramework.dll", "UIAutomationTypes.dll")]
+    compiled = subprocess.run(
+        [str(csc), "/nologo", "/utf8output", "/target:winexe", "/r:System.Xaml.dll", "/r:System.Web.Extensions.dll",
+         *references, f"/out:{executable}", str(plugin / "native/EdgeReviewWindow.cs")],
+        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=15,
+        creationflags=subprocess.CREATE_NO_WINDOW,
+    )
+    if compiled.returncode:
+        raise DesktopError(f"The Edge review window could not be built: {compiled.stdout or compiled.stderr}")
+    shutil.copyfile(plugin / "verification/Counter.config", executable.with_suffix(".exe.config"))
+    launched = launch_application(
+        run_id, str(executable), background_start_confirmed=True, working_directory=str(folder),
+        require_offscreen_start=True, enable_action_adapter=True,
+        environment={
+            "WINTAB_VISUAL_EDGE_PAGE": page, "WINTAB_VISUAL_EDGE_OUTPUT": str(output),
+            "WINTAB_VISUAL_EDGE_PYTHON": sys.executable, "WINTAB_VISUAL_EDGE_HOST": str(plugin / "edge_host.py"),
+            "WINTAB_VISUAL_EDGE_NODE": str(node),
+        },
+    )
+    with load_run(run_id) as (folder, record):
+        directory = adapter_directory(folder, record)
+        record["process"]["edge_view"] = output.name
+        save(folder, record)
+        deadline = time.monotonic() + 34
+        while time.monotonic() < deadline:
+            failure = directory / "edge-error.txt"
+            if failure.is_file():
+                raise DesktopError(f"The Edge test could not start: {failure.read_text(encoding='utf-8')[:300]}")
+            if (directory / "ready.json").is_file():
+                break
+            time.sleep(.10)
+        else:
+            raise DesktopError("The Edge viewport did not become ready. Check run_status before retrying.")
+        ready(folder, record)
+        manifest = read_message(directory / "ready.json")
+        result = dict(launched, edge_pid=manifest["browser_pid"],
+                      viewport={"width": manifest["width"], "height": manifest["height"]})
+        note(folder, "launch_edge_page", result)
         return result
 
 
@@ -557,6 +625,29 @@ def image_response(data, image):
         preview.save(stream, format="PNG")
         rendered = Image(data=stream.getvalue(), format="png").to_image_content()
     return [TextContent(type="text", text=json.dumps(data, ensure_ascii=False)), rendered]
+
+
+@mcp.tool(structured_output=False)
+def capture_edge_page(run_id: str) -> list[TextContent | ImageContent]:
+    """Read the latest Edge page frame for this run, without the window border."""
+    with load_run(run_id) as (folder, record):
+        viewport = (record["process"] or {}).get("edge_view")
+        if viewport is None:
+            raise DesktopError("Use launch_edge_page on this run first.")
+        window = identity(record)
+        location = native.call("observeRunLocation", **window)
+        if not location["ProcessAlive"] or (location["ReviewWindow"] or {}).get("hwnd") != window["hwnd"]:
+            raise DesktopError("The live Edge review window could not be verified.")
+        if (adapter_directory(folder, record) / "edge-error.txt").is_file():
+            raise DesktopError("The live Edge viewport stopped. Check the test window.")
+        try:
+            frame = (folder / viewport / "viewport.png").read_bytes()
+        except FileNotFoundError as error:
+            raise DesktopError("The live Edge viewport has yet to publish its first frame.") from error
+        with Pillow.open(io.BytesIO(frame)) as source:
+            image = source.convert("RGB")
+        return image_response({"width": image.width, "height": image.height,
+                               "coordinates": "normalized", "run_id": run_id}, image)
 
 
 @mcp.tool(structured_output=False)
