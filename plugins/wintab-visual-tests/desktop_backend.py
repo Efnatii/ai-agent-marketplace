@@ -18,7 +18,9 @@ HERE = Path(__file__).resolve().parent
 
 
 class DesktopError(RuntimeError):
-    pass
+    def __init__(self, message, *, details=None):
+        super().__init__(message)
+        self.details = details
 
 
 class WindowsDesktop:
@@ -86,7 +88,7 @@ class WindowsDesktop:
                     f"Native {operation} did not return a result. Verify the operation before retrying."
                 ) from error
             if not response["ok"]:
-                raise DesktopError(response["error"])
+                raise DesktopError(response["error"], details=response.get("details"))
             return response["value"]
 
 
@@ -198,6 +200,11 @@ def run_native(folder, record, operation, fields, **arguments):
         return native.call(operation, **fields, **arguments)
     except DesktopError as error:
         record["state"] = "paused"
+        result = {"ok": False, "error": str(error)}
+        if error.details is not None:
+            result["details"] = error.details
+            if operation == "launch":
+                record["launch_interruption"] = error.details
         save(folder, record)
-        note(folder, operation, {"ok": False, "error": str(error)})
+        note(folder, operation, result)
         raise

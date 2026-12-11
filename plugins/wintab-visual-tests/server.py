@@ -136,6 +136,7 @@ def launch_application(
         if "review_epoch" not in record:
             record["review_epoch"] = uuid4().hex
         arm_review_watch(folder, record, adapter)
+        record.pop("launch_interruption", None)
         if isolate_process_tree or appcontainer or enable_native_edit_actions:
             record["test_job"] = str(uuid4())
             if appcontainer:
@@ -197,6 +198,7 @@ def run_status(run_id: str) -> dict:
                   "process": process, "process_alive": process_alive,
                   "test_tree_processes": tree_processes,
                   "frames": list(record["frames"]), "artifacts": str(folder),
+                  "launch_interruption": record.get("launch_interruption"),
                   "desktop_visit_detected": visit_hold_path(folder, record).is_file(),
                   "desktop_review_watch_alive": watching}
         if record["desktop"] not in observed["Desktops"]:

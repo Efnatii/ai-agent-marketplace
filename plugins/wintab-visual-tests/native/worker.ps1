@@ -6,6 +6,7 @@ $ProgressPreference = 'SilentlyContinue'
 Add-Type -AssemblyName System.Drawing, WindowsBase, UIAutomationTypes, UIAutomationClient
 Add-Type -Path @(
     (Join-Path $PSScriptRoot 'WindowsDesktop.cs')
+    (Join-Path $PSScriptRoot 'LaunchForegroundMonitor.cs')
     (Join-Path $PSScriptRoot 'DesktopReviewWatch.cs')
     (Join-Path $PSScriptRoot 'NativeEditControls.cs')
     (Join-Path $PSScriptRoot 'TestProcessJob.cs')
@@ -96,7 +97,11 @@ while ($null -ne ($line = [Console]::ReadLine())) {
         }
         $response = @{ok = $true; value = $value}
     } catch {
-        $response = @{ok = $false; error = $_.Exception.GetBaseException().Message}
+        $failure = $_.Exception.GetBaseException()
+        $response = @{ok = $false; error = $failure.Message}
+        if ($failure -is [TestDesktop+LaunchFocusFailure]) {
+            $response.details = $failure.Details
+        }
     }
     [Console]::WriteLine((ConvertTo-Json -InputObject $response -Depth 10 -Compress))
 }

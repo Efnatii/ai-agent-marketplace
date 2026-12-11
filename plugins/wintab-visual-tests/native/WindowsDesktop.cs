@@ -493,6 +493,8 @@ public static partial class TestDesktop
         bool ownsLaunchMutex = false;
         TestProcessJob job = null;
         Process process = null;
+        LaunchForegroundMonitor foreground = null;
+        var launchIds = new HashSet<int>();
         try
         {
             try { ownsLaunchMutex = launchMutex.WaitOne(0); }
@@ -501,21 +503,21 @@ public static partial class TestDesktop
                 throw new InvalidOperationException("Another WinTab client is starting this executable. " +
                     "Check the running instances before retrying.");
             if (!parallelLaunchVerified) InspectExecutableLaunch(executable, true);
-            if (Fence(taskView, active, desktop).Foreground != state.Foreground)
-                throw new InvalidOperationException("Foreground changed before starting the test instance.");
+            foreground = new LaunchForegroundMonitor(state.Foreground);
+            foreground.Check(Fence(taskView, active, desktop).Foreground, "before_start", launchIds);
             job = testJob == Guid.Empty ? null : TestProcessJob.Create(testJob);
             process = job == null ? Process.Start(info) : job.Start(info, Quote(executable), testJob, appContainer, actionDirectory);
             int launchPid = process.Id;
             long launchStarted = job == null ? process.StartTime.ToUniversalTime().Ticks : 0L;
-            var launchIds = new HashSet<int> { launchPid };
+            launchIds.Add(launchPid);
             var timer = Stopwatch.StartNew();
             while (timer.ElapsedMilliseconds < timeoutMs)
             {
                 var processIds = job == null ? launchIds : job.ProcessIds();
+                launchIds.UnionWith(processIds);
+                foreground.Check(Fence(taskView, active, desktop).Foreground, "startup", launchIds);
                 if (processIds.Count == 0 || (job == null && process.HasExited))
                     throw new InvalidOperationException("All tracked test processes exited before presenting a window.");
-                if (Fence(taskView, active, desktop).Foreground != state.Foreground)
-                    throw new InvalidOperationException("Foreground changed during launch. Test instance was stopped.");
                 var windows = WindowsOf(processIds.Contains).Select(hwnd => Describe(manager, hwnd, Owner(hwnd)))
                     .Where(window => String.IsNullOrEmpty(windowClass) || window.ClassName == windowClass).ToArray();
                 if (windows.Length > 1)
@@ -530,9 +532,10 @@ public static partial class TestDesktop
                         if (job != null) job.CheckMember(windowProcess);
                         long started = job == null ? launchStarted : windowProcess.StartTime.ToUniversalTime().Ticks;
                         CheckProcess(pid, started);
+                        foreground.Check(Fence(taskView, active, desktop).Foreground, "before_placement", launchIds);
                         if (!processIds.Contains(pid) || Owner(hwnd) != pid || !IsWindowVisible(hwnd) ||
-                            GetAncestor(hwnd, 2) != hwnd || Fence(taskView, active, desktop).Foreground != state.Foreground)
-                            throw new InvalidOperationException("Window ownership or foreground changed before placement.");
+                            GetAncestor(hwnd, 2) != hwnd)
+                            throw new InvalidOperationException("Window ownership changed before placement.");
                         if (window.Desktop != desktop)
                         {
                             try { MoveOwnWindow(shell, taskView, desktop, hwnd); }
@@ -544,8 +547,9 @@ public static partial class TestDesktop
                             }
                         }
                         var observed = Describe(manager, hwnd, pid);
-                        if (Fence(taskView, active, desktop).Foreground != state.Foreground || Owner(hwnd) != pid)
-                            throw new InvalidOperationException("Window ownership or foreground changed during placement.");
+                        foreground.Check(Fence(taskView, active, desktop).Foreground, "after_placement", launchIds);
+                        if (Owner(hwnd) != pid)
+                            throw new InvalidOperationException("Window ownership changed during placement.");
                         if (observed.Desktop == desktop && !manager.IsWindowOnCurrentVirtualDesktop(hwnd))
                             return new { Window = observed, Started = started, LaunchProcessId = launchPid,
                                 ForegroundPreserved = true, AppContainerSid = appContainer ? job.ContainerSid.Value : null };
@@ -563,6 +567,7 @@ public static partial class TestDesktop
         }
         finally
         {
+            if (foreground != null) foreground.Dispose();
             if (ownsLaunchMutex) launchMutex.ReleaseMutex();
             launchMutex.Dispose();
             if (process != null) process.Dispose();
