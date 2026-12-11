@@ -39,9 +39,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--upstream", type=Path, required=True, help="Absolute path to the reviewed upstream server")
     parser.add_argument("--port", type=int, default=15551)
+    parser.add_argument("--log-file", type=Path, help="Absolute path for a background launch log")
     args = parser.parse_args()
     if not args.upstream.is_absolute() or not (args.upstream / "google_ai_scraper" / "app.py").is_file():
         parser.error("--upstream must be the absolute path to the upstream server directory")
+    if not 1 <= args.port <= 65535:
+        parser.error("--port must be between 1 and 65535")
+    if args.log_file:
+        if not args.log_file.is_absolute():
+            parser.error("--log-file must be an absolute path")
+        log = args.log_file.open("a", encoding="utf-8", buffering=1)
+        sys.stdout = sys.stderr = log
     sys.path.insert(0, str(args.upstream.resolve(strict=True)))
     from google_ai_scraper.app import app, health
 
