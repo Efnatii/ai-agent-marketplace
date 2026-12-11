@@ -988,17 +988,29 @@ public static partial class TestDesktop
                                     restoring = true;
                                     continue;
                                 }
-                                shellCloakAtPlacement = cloak;
                             }
                             WindowRect displayedBounds;
-                            if (!requireOffscreenStart || WindowIntersectsMonitor(hwnd, out displayedBounds))
-                                return new { Window = observed, Started = started, LaunchProcessId = launchPid,
-                                    ForegroundPreserved = true, AppContainerSid = appContainer ? job.ContainerSid.Value : null,
-                                    LessPrivilegedAppContainer = lessPrivilegedAppContainer,
-                                    PositionedBeforeShow = confirmedBeforeShow,
-                                    ShellCloakBeforeRestore = shellCloakBeforeRestore, ShellCloakAtPlacement = shellCloakAtPlacement,
-                                    OffscreenStartVerified = requireOffscreenStart,
-                                    OffscreenBounds = requireOffscreenStart ? (WindowRect?)stagedBounds : null };
+                            if (requireOffscreenStart && !WindowIntersectsMonitor(hwnd, out displayedBounds))
+                            {
+                                Thread.Sleep(externalStaging ? 10 : 40);
+                                continue;
+                            }
+                            if (requireOffscreenStart)
+                            {
+                                uint cloak;
+                                Marshal.ThrowExceptionForHR(DwmGetWindowAttribute(hwnd, DwmwaCloaked, out cloak, sizeof(uint)));
+                                if ((cloak & DwmCloakedShell) == 0)
+                                    throw new InvalidOperationException("The startup window reached a monitor before the Shell cloaked it.");
+                                shellCloakAtPlacement = cloak;
+                            }
+                            foreground.Check(Fence(taskView, active, desktop).Foreground, "placement_complete", launchIds);
+                            return new { Window = observed, Started = started, LaunchProcessId = launchPid,
+                                ForegroundPreserved = true, AppContainerSid = appContainer ? job.ContainerSid.Value : null,
+                                LessPrivilegedAppContainer = lessPrivilegedAppContainer,
+                                PositionedBeforeShow = confirmedBeforeShow,
+                                ShellCloakBeforeRestore = shellCloakBeforeRestore, ShellCloakAtPlacement = shellCloakAtPlacement,
+                                OffscreenStartVerified = requireOffscreenStart,
+                                OffscreenBounds = requireOffscreenStart ? (WindowRect?)stagedBounds : null };
                         }
                     }
                 }

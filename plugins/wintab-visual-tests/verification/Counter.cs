@@ -37,6 +37,16 @@ sealed class Counter : Window
     [DllImport("user32.dll", SetLastError = true)] private static extern bool SetWindowPos(IntPtr hwnd, IntPtr after, int x, int y, int width, int height, uint flags);
     [DllImport("user32.dll")] private static extern bool GetWindowRect(IntPtr hwnd, out Rectangle rectangle);
     [DllImport("user32.dll")] private static extern bool IsWindowVisible(IntPtr hwnd);
+    [DllImport("dwmapi.dll")] private static extern int DwmGetWindowAttribute(IntPtr hwnd, int attribute, out uint value, int size);
+
+    private static bool IsCloakedByShell(IntPtr hwnd)
+    {
+        const int dwmwaCloaked = 14;
+        const uint dwmCloakedShell = 2;
+        uint flags;
+        Marshal.ThrowExceptionForHR(DwmGetWindowAttribute(hwnd, dwmwaCloaked, out flags, sizeof(uint)));
+        return (flags & dwmCloakedShell) != 0;
+    }
 
     private void PrepareFirstFrame(Guid desktop)
     {
@@ -76,7 +86,7 @@ sealed class Counter : Window
             try
             {
                 if (!IsWindowVisible(handle) || manager.GetWindowDesktopId(handle) != desktop ||
-                    manager.IsWindowOnCurrentVirtualDesktop(handle)) return;
+                    manager.IsWindowOnCurrentVirtualDesktop(handle) || !IsCloakedByShell(handle)) return;
             }
             catch (COMException) { return; }
             Rectangle staged;
@@ -87,8 +97,9 @@ sealed class Counter : Window
             timer.Stop();
             if (!SetWindowPos(handle, IntPtr.Zero, 96, 96, 0, 0, NoActivate | NoSize | NoZOrder))
                 throw new InvalidOperationException("Could not position the test window for viewing.");
-            if (manager.GetWindowDesktopId(handle) != desktop || manager.IsWindowOnCurrentVirtualDesktop(handle))
-                throw new InvalidOperationException("The window changed desktops before its first display.");
+            if (manager.GetWindowDesktopId(handle) != desktop || manager.IsWindowOnCurrentVirtualDesktop(handle) ||
+                !IsCloakedByShell(handle))
+                throw new InvalidOperationException("The window left the cloaked test desktop before its first display.");
         };
         timer.Start();
     }
