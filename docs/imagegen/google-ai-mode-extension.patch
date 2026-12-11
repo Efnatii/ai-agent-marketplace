@@ -63,7 +63,7 @@ index 30f1d2a..4992941 100644
    "modeCurrent": { "message": "В фоновых вкладках текущего окна" },
    "modeOffscreen": { "message": "В скрытых фреймах, без вкладок и окон" },
 diff --git a/extension/background.js b/extension/background.js
-index 754588d..f54450a 100644
+index 754588d..1baf818 100644
 --- a/extension/background.js
 +++ b/extension/background.js
 @@ -1,4 +1,4 @@
@@ -149,7 +149,15 @@ index 754588d..f54450a 100644
        signal: AbortSignal.timeout((LONG_POLL_WAIT_SECONDS + 5) * 1000),
      });
      if (resp.ok) {
-@@ -1259,9 +1279,12 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+@@ -800,6 +820,7 @@ async function pollServer() {
+       // instant empty answer (older server, no long-poll) keeps the interval.
+       nextPollDelay = Date.now() - pollStartedAt >= POLL_INTERVAL ? 0 : POLL_INTERVAL;
+       const data = await resp.json();
++      inspectSubmittedImages().catch(() => {});
+
+       // Process thread closures first
+       if (data.close_threads) {
+@@ -1259,9 +1280,13 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
  async function saveImageTabs() {
    const obj = {};
    for (const [tabId, entry] of imageActiveTabs.entries()) {
@@ -157,6 +165,7 @@ index 754588d..f54450a 100644
 +    obj[tabId] = {
 +      queryId: entry.queryId, deadlineAt: entry.deadlineAt, prompt: entry.prompt,
 +      baseline: entry.baseline, stage: entry.stage,
++      submittedAt: entry.submittedAt, reopened: entry.reopened,
 +    };
    }
 -  await chrome.storage.session.set({ imageActiveTabs: obj });
@@ -164,7 +173,7 @@ index 754588d..f54450a 100644
  }
 
  function scheduleImageTimeout(tabId, entry) {
-@@ -1273,14 +1296,14 @@ function scheduleImageTimeout(tabId, entry) {
+@@ -1273,14 +1298,14 @@ function scheduleImageTimeout(tabId, entry) {
      await saveImageTabs().catch(() => {});
      await postImageResult(entry.queryId, {
        images: [],
@@ -181,17 +190,19 @@ index 754588d..f54450a 100644
    for (const [tabIdRaw, persisted] of Object.entries(data.imageActiveTabs || {})) {
      const tabId = Number(tabIdRaw);
      if (!Number.isInteger(tabId) || !persisted?.queryId) continue;
-@@ -1288,6 +1311,9 @@ async function loadImageTabs() {
+@@ -1288,6 +1313,11 @@ async function loadImageTabs() {
      const entry = {
        queryId: persisted.queryId,
        deadlineAt: Number(persisted.deadlineAt) || Date.now(),
 +      prompt: persisted.prompt ?? null,
 +      baseline: persisted.baseline ?? [],
 +      stage: persisted.stage ?? "tab_created",
++      submittedAt: persisted.submittedAt ?? null,
++      reopened: persisted.reopened === true,
        timeoutId: null,
      };
      imageActiveTabs.set(tabId, entry);
-@@ -1295,21 +1321,61 @@ async function loadImageTabs() {
+@@ -1295,21 +1325,61 @@ async function loadImageTabs() {
    }
  }
 
@@ -255,7 +266,7 @@ index 754588d..f54450a 100644
    } catch (err) {
      await postImageResult(data.query_id, {
        images: [],
-@@ -1319,15 +1385,18 @@ async function handleImageQuery(data) {
+@@ -1319,15 +1389,124 @@ async function handleImageQuery(data) {
  }
 
  async function postImageResult(queryId, data) {
@@ -265,18 +276,124 @@ index 754588d..f54450a 100644
      headers: { "Content-Type": "application/json" },
      body: JSON.stringify(data),
 +    signal: AbortSignal.timeout(3000),
-   });
++  });
 +  if (!response.ok) throw new Error(`image_result_http_${response.status}`);
++}
++
++async function deliverImageResult(tabId, entry, data) {
++  if (imageActiveTabs.get(tabId) !== entry || entry.delivering) return false;
++  entry.delivering = true;
++  try {
++    await postImageResult(entry.queryId, data);
++    if (imageActiveTabs.get(tabId) !== entry) return false;
++    clearTimeout(entry.timeoutId);
++    imageActiveTabs.delete(tabId);
++    await saveImageTabs().catch(() => {});
++    return true;
++  } finally {
++    entry.delivering = false;
++  }
++}
++
++async function inspectSubmittedImages() {
++  await Promise.allSettled([...imageActiveTabs].map(async ([tabId, entry]) => {
++    if (!entry.submittedAt || entry.inspecting || entry.delivering || entry.deadlineAt - Date.now() < 5000) return;
++    entry.inspecting = true;
++    try {
++      const target = { tabId };
++      await chrome.scripting.executeScript({ target, files: ["imagegen-canvas.js"] });
++      const [injection] = await chrome.scripting.executeScript({
++        target,
++        func: () => {
++          if (location.origin !== "https://www.google.com" || location.pathname !== "/search") return null;
++          const urls = [...imagegenCanvas.candidates(document).values()];
++          const canReopen = Boolean(new URL(location.href).searchParams.get("mstk"));
++          return { urls, canReopen };
++        },
++      });
++      if (imageActiveTabs.get(tabId) !== entry) return;
++      const result = injection?.result;
++      if (!result) {
++        entry.stage = "canvas_probe_no_result";
++        await saveImageTabs();
++        return;
++      }
++      const newImages = result.urls.filter(({ key }) => !entry.baseline.includes(key));
++      for (const { url } of newImages) {
++        const image = await fetchLensImage(url, entry.deadlineAt).catch(() => null);
++        if (!image) continue;
++        if (await deliverImageResult(tabId, entry, { images: [image], error: null })) {
++          await chrome.tabs.remove(tabId).catch(() => {});
++        }
++        return;
++      }
++      if (newImages.length) {
++        entry.stage = "canvas_image_detected";
++      } else if (result.canReopen && !entry.reopened && Date.now() - entry.submittedAt >= 80000) {
++        // Google assigned a durable thread URL. Reopen it once to mount its Canvas.
++        entry.reopened = true;
++        entry.stage = "canvas_thread_reopened";
++        await saveImageTabs();
++        try {
++          await chrome.tabs.reload(tabId);
++        } catch {
++          entry.stage = "canvas_thread_reload_failed";
++          await saveImageTabs();
++        }
++        return;
++      } else if (!entry.reopened) {
++        entry.stage = result.canReopen ? "canvas_waiting_for_render" : "canvas_waiting_for_thread_url";
++      }
++      await saveImageTabs();
++    } catch {
++      if (imageActiveTabs.get(tabId) === entry && !entry.reopened) {
++        entry.stage = "canvas_probe_unavailable";
++        await saveImageTabs();
++      }
++    } finally {
++      entry.inspecting = false;
++    }
++  }));
++}
++
++async function fetchLensImage(value, deadline) {
++  const url = new URL(value);
++  if (url.origin !== "https://lens.usercontent.google.com" || !/^\/banana(?:\/|$)/.test(url.pathname) ||
++      url.username || url.password) return null;
++
++  const timeout = Math.min(8000, deadline - Date.now() - 1500);
++  if (timeout <= 0) return null;
++  const response = await fetch(url.href, {
++    credentials: "omit", redirect: "error", signal: AbortSignal.timeout(timeout),
+   });
++  if (!response.ok) return null;
++  const blob = await response.blob();
++  if (!/^image\/(?:png|jpe?g|webp|gif|avif)$/i.test(blob.type) || !blob.size || blob.size > 20 * 1024 * 1024) return null;
++  const bitmap = await createImageBitmap(blob);
++  const valid = bitmap.width >= 64 && bitmap.height >= 64;
++  bitmap.close();
++  if (!valid) return null;
++
++  const bytes = new Uint8Array(await blob.arrayBuffer());
++  let base64 = bytes.toBase64?.();
++  if (base64 === undefined) {
++    const chunks = [];
++    for (let offset = 0; offset < bytes.length; offset += 16384) {
++      chunks.push(String.fromCharCode(...bytes.subarray(offset, offset + 16384)));
++    }
++    base64 = btoa(chunks.join(""));
++  }
++  return `data:${blob.type};base64,${base64}`;
  }
 
  chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 -  if (message.type !== "AI_IMAGE_RESULT" || !sender.tab) return;
 +  if (!sender.tab || (sender.frameId != null && sender.frameId !== 0) ||
-+      !["AI_IMAGE_PROMPT", "AI_IMAGE_SUBMIT", "AI_IMAGE_RESULT"].includes(message.type)) return;
++      !["AI_IMAGE_PROMPT", "AI_IMAGE_SUBMIT", "AI_IMAGE_ASSET", "AI_IMAGE_RESULT"].includes(message.type)) return;
 
    (async () => {
      await ensureInitialized();
-@@ -1337,11 +1406,33 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+@@ -1337,11 +1516,44 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
        sendResponse({ received: false, error: "image_tab_not_found" });
        return;
      }
@@ -296,22 +413,36 @@ index 754588d..f54450a 100644
 +      }
 +      entry.baseline = message.baseline;
 +      entry.prompt = null;
++      entry.submittedAt = Date.now();
 +      entry.stage = "canvas_submit_accepted";
 +      await saveImageTabs().catch(() => {});
 +      sendResponse({ received: true });
 +      return;
 +    }
++    if (message.type === "AI_IMAGE_ASSET") {
++      if (entry.prompt !== null) {
++        sendResponse({ received: false });
++        return;
++      }
++      entry.stage = "canvas_image_detected";
++      await saveImageTabs();
++      const image = await fetchLensImage(message.url, entry.deadlineAt).catch(() => null);
++      sendResponse({ received: true, image });
++      return;
++    }
 
-+    await postImageResult(entry.queryId, message.data);
-+    if (imageActiveTabs.get(tabId) !== entry) return;
-     clearTimeout(entry.timeoutId);
-     imageActiveTabs.delete(tabId);
-     await saveImageTabs().catch(() => {});
+-    clearTimeout(entry.timeoutId);
+-    imageActiveTabs.delete(tabId);
+-    await saveImageTabs().catch(() => {});
 -    await postImageResult(entry.queryId, message.data);
++    if (!await deliverImageResult(tabId, entry, message.data)) {
++      sendResponse({ received: false });
++      return;
++    }
      sendResponse({ received: true });
 
      // Close tab — image queries are one-shot
-@@ -1356,10 +1447,25 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+@@ -1356,10 +1568,25 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
  // Clean up maps when a tab is closed externally
  // Google sends suspected bots to /sorry/, where no content script runs, so the
  // query fails at once instead of waiting for the tab timeout.
@@ -340,13 +471,13 @@ index 754588d..f54450a 100644
      if (!entry) return;
      clearQueryRetryState(entry.queryId);
 diff --git a/extension/content.js b/extension/content.js
-index abe5f24..36870f1 100644
+index abe5f24..8b40e09 100644
 --- a/extension/content.js
 +++ b/extension/content.js
-@@ -1,100 +1,110 @@
+@@ -1,100 +1,180 @@
 -(() => {
 -  // Gate: only activate for AI Overview searches (udm=50)
-+(async () => {
++void (async () => {
    const params = new URLSearchParams(window.location.search);
 -  if (params.get("udm") !== "50") return;
 
@@ -397,14 +528,25 @@ index abe5f24..36870f1 100644
 +    const response = await sendImageMessage({ type: "AI_IMAGE_PROMPT" });
 +    return response?.received ? response : null;
 +  };
-+  const job = imageTab
-+    ? await waitForControl(claimImageTab, 3000, "image_tab_not_found").catch(() => null)
-+    : null;
++  const resumedCanvasPage = window.top === window && params.get("udm") === "50" && params.has("mstk");
++  let job = null;
++  if (imageTab) {
++    job = await waitForControl(claimImageTab, 3000, "image_tab_not_found").catch(() => null);
++  } else if (resumedCanvasPage && !globalThis.imagegenCaptureRunning) {
++    job = await claimImageTab();
++    if (job && globalThis.imagegenCaptureRunning) return;
++    if (job) globalThis.imagegenCaptureRunning = true;
++  }
 +  if (imageTab && !job) {
 +    globalThis.imagegenCaptureRunning = false;
 +    return;
 +  }
 +  if (job) {
++    const menuTrigger = 'button[aria-haspopup="menu"]';
++    const menuOption = '[role="menuitemcheckbox"], [role="menuitem"], [role="option"]';
++    const menuLabel = /^(Добавьте файлы|Add files)/i;
++    const canvasLabel = /^(Холст|Canvas)$/i;
++    const activeCanvasLabel = /^(Холст|Canvas)\s*\(/i;
 +
 +    function isCanvasControlVisible(el) {
 +      return el.getClientRects().length > 0 && getComputedStyle(el).visibility === "visible";
@@ -430,13 +572,19 @@ index abe5f24..36870f1 100644
 -          });
 -          return;
 -        }
--
++    function controlLabel(el) {
++      return (el.getAttribute("aria-label") || el.textContent).trim();
++    }
+
 -        const base64Images = [];
 -        for (const img of imgs) {
 -          const data = await fetchImageAsBase64(img);
 -          if (data) base64Images.push(data);
 -        }
--
++    function isEnabledControl(el) {
++      return !el.disabled && el.getAttribute("aria-disabled") !== "true";
++    }
+
 -        chrome.runtime.sendMessage({
 -          type: "AI_IMAGE_RESULT",
 -          data: {
@@ -445,7 +593,11 @@ index abe5f24..36870f1 100644
 -          },
 -        });
 -      };
--
++    function findButton(selector, label) {
++      return Array.from(document.querySelectorAll(selector)).find((el) =>
++        isCanvasControlVisible(el) && isEnabledControl(el) && label.test(controlLabel(el)));
++    }
+
 -      const attempt = () => {
 -        if (finished) return;
 -        const imgs = findGeneratedImages();
@@ -457,18 +609,70 @@ index abe5f24..36870f1 100644
 -          // Same count — stability timer already running
 -        }
 -      };
--
++    function canvasMenuState(menu) {
++      const options = [...document.querySelectorAll(menuOption)].filter((el) => canvasLabel.test(controlLabel(el)));
++      const visibleOptions = options.filter(isCanvasControlVisible);
++      return [
++        `expanded=${menu?.getAttribute("aria-expanded") === "true"}`,
++        `menus=${document.querySelectorAll('[role="menu"]').length}`,
++        `canvas=${options.length}`,
++        `visible=${visibleOptions.length}`,
++        `document=${document.visibilityState}`,
++      ].join(", ");
++    }
++
++    function findCanvasOption(menu) {
++      const visible = findButton(menuOption, canvasLabel);
++      if (visible) return visible;
++      if (document.visibilityState !== "hidden" || menu.getAttribute("aria-expanded") !== "true") return null;
++
++      // The host can leave the open popup unpainted in a background tab.
++      // Select only the uniquely named, enabled option in that open menu.
++      const controlledId = menu.getAttribute("aria-controls");
++      const scope = controlledId ? document.getElementById(controlledId) : document;
++      if (!scope) return null;
++      const options = [...scope.querySelectorAll(menuOption)].filter((el) =>
++        canvasLabel.test(controlLabel(el)) && el.closest('[role="menu"]') &&
++        !el.closest('[hidden], [inert], [aria-hidden="true"]'));
++      return options.length === 1 && isEnabledControl(options[0]) ? options[0] : null;
++    }
+
 -      const obs = new MutationObserver(attempt);
 -      obs.observe(document.body, {
 -        childList: true,
 -        subtree: true,
 -        attributes: true,
 -        attributeFilter: ["src"],
--      });
-+    function findButton(selector, label) {
-+      return Array.from(document.querySelectorAll(selector)).find((el) =>
-+        isCanvasControlVisible(el) && !el.disabled && el.getAttribute("aria-disabled") !== "true" &&
-+        label.test(el.getAttribute("aria-label") || el.textContent.trim()));
++    async function openCanvasMenu(menu) {
++      const isOpen = () => menu.getAttribute("aria-expanded") === "true" || findButton(menuOption, canvasLabel);
++      if (isOpen()) return;
++
++      // Google attaches a pointerdown handler to its tools button. A plain click
++      // can miss that path; only click if the pointer sequence did not open it.
++      menu.focus({ preventScroll: true });
++      if (typeof PointerEvent === "function" && menu.getAttribute("jsaction")?.includes("pointerdown:")) {
++        const pointer = { pointerId: 1, pointerType: "mouse", isPrimary: true, button: 0,
++          bubbles: true, cancelable: true, composed: true };
++        menu.dispatchEvent(new PointerEvent("pointerdown", { ...pointer, buttons: 1 }));
++        menu.dispatchEvent(new PointerEvent("pointerup", { ...pointer, buttons: 0 }));
++        await waitForControl(isOpen, 250, "canvas_menu_pending").catch(() => null);
++      }
++      if (!isOpen()) menu.click();
++    }
++
++    async function enableCanvas() {
++      const active = () => findButton("button", activeCanvasLabel);
++      if (active()) return;
++
++      const menu = await waitForControl(() => findButton(menuTrigger, menuLabel), 12000, "canvas_menu_not_found");
++      await openCanvasMenu(menu);
++      const item = await waitForControl(
++        () => findCanvasOption(menu), 6000, "canvas_option_not_found"
++      ).catch((error) => { throw new Error(`${error.message} (${canvasMenuState(menu)})`); });
++      if (item.getAttribute("aria-checked") !== "true") item.click();
++      await waitForControl(active, 5000, "canvas_not_active").catch((error) => {
++        throw new Error(`${error.message} (${canvasMenuState(menu)})`);
+       });
 +    }
 
 -      const pollTimer = setInterval(attempt, IMAGE_POLL_INTERVAL);
@@ -477,19 +681,7 @@ index abe5f24..36870f1 100644
 -        finish(imgs);
 -      }, IMAGE_MAX_WAIT);
 +    async function submitInCanvas(prompt) {
-+      const menu = await waitForControl(() => findButton(
-+        'button[aria-haspopup="menu"]', /^(Добавьте файлы|Add files)/i
-+      ), 12000, "canvas_menu_not_found");
-+      if (menu.getAttribute("aria-expanded") !== "true") menu.click();
-+
-+      const item = await waitForControl(() => findButton(
-+        'button[role="menuitemcheckbox"]', /^(Холст|Canvas)$/i
-+      ), 5000, "canvas_option_not_found");
-+      if (item.getAttribute("aria-checked") !== "true") item.click();
-+
-+      await waitForControl(() => findButton(
-+        "button", /^(Холст|Canvas)\s*\(/i
-+      ), 5000, "canvas_not_active");
++      await enableCanvas();
 +      const textbox = await waitForControl(
 +        () => findFollowUpInput(isCanvasControlVisible), 5000, "canvas_composer_not_found"
 +      );
@@ -520,7 +712,11 @@ index abe5f24..36870f1 100644
 +    let data;
 +    try {
 +      const baseline = job.prompt ? await submitInCanvas(job.prompt) : job.baseline;
-+      data = await imagegenCanvas.waitForImage(document, baseline, job.deadlineAt - 4000);
++      data = await imagegenCanvas.waitForImage(document, baseline, job.deadlineAt - 4000, undefined,
++        async (url) => {
++          const response = await sendImageMessage({ type: "AI_IMAGE_ASSET", url });
++          return response?.image ?? null;
++        });
 +    } catch (error) {
 +      data = { images: [], error: error.message };
 +    }
@@ -540,7 +736,7 @@ index abe5f24..36870f1 100644
    // Hash flags set by background.js, read before Google rewrites the URL:
    // _resume reopens an earlier conversation only to ask a follow-up; _oq is
    // the query id of a search run in an offscreen-document iframe and _fq the
-@@ -829,31 +839,31 @@
+@@ -829,31 +909,31 @@
      }
    }
 
@@ -577,7 +773,7 @@ index abe5f24..36870f1 100644
      );
      return visible[visible.length - 1] || null;
    }
-@@ -929,4 +939,8 @@
+@@ -929,4 +1009,8 @@
      );
      return true;
    }
@@ -601,10 +797,10 @@ index 2a175c7..2a6e94a 100644
 
 diff --git a/extension/imagegen-canvas.js b/extension/imagegen-canvas.js
 new file mode 100644
-index 0000000..7da7670
+index 0000000..65e810b
 --- /dev/null
 +++ b/extension/imagegen-canvas.js
-@@ -0,0 +1,104 @@
+@@ -0,0 +1,130 @@
 +// Collect the result of the current Canvas request from its dedicated tab.
 +globalThis.imagegenCanvas = (() => {
 +  const generatedLabel = /(?:\bai[-\s]+generated(?:\s+image)?\b|\bimage\s+generated\s+by\s+ai\b|(?:сгенерирован\p{L}*|создан\p{L}*)[\s\p{P}]+(?:с помощью\s+)?(?:ии|искусственн\p{L}* интеллект\p{L}*))/iu;
@@ -619,14 +815,20 @@ index 0000000..7da7670
 +  }
 +
 +  function isGeneratedAsset(url) {
-+    return url.protocol === "https:" &&
-+      /^lh\d+\.googleusercontent\.com$/.test(url.hostname) &&
++    if (url.protocol !== "https:") return false;
++    if (isLensImage(url)) return true;
++    return /^lh\d+\.googleusercontent\.com$/.test(url.hostname) &&
 +      /^\/(?:gg(?:-dl|ms)?|rd-gg)\/[^/]/.test(url.pathname);
++  }
++
++  function isLensImage(url) {
++    return url.origin === "https://lens.usercontent.google.com" && /^\/banana(?:\/|$)/.test(url.pathname);
 +  }
 +
 +  function sourceKey(url) {
 +    if (!isGeneratedAsset(url)) return url.href;
 +    // A thumbnail and an expanded image can point to the same asset.
++    if (isLensImage(url)) return url.href;
 +    return url.origin + url.pathname.replace(/=[a-z0-9_-]+$/i, "");
 +  }
 +
@@ -681,7 +883,26 @@ index 0000000..7da7670
 +    });
 +  }
 +
-+  async function waitForImage(doc, baseline, deadline, readImage = fetchImage) {
++  function waitForImageChange(doc, delay) {
++    if (typeof MutationObserver !== "function" || !doc.documentElement) {
++      return new Promise((resolve) => setTimeout(resolve, delay));
++    }
++    return new Promise((resolve) => {
++      const finish = () => {
++        observer.disconnect();
++        clearTimeout(timer);
++        resolve();
++      };
++      const observer = new MutationObserver(finish);
++      observer.observe(doc.documentElement, {
++        subtree: true, childList: true, attributes: true,
++        attributeFilter: ["src", "srcset", "data-src", "alt", "aria-label"],
++      });
++      const timer = setTimeout(finish, delay);
++    });
++  }
++
++  async function waitForImage(doc, baseline, deadline, readImage = fetchImage, readLensImage) {
 +    const known = new Set(baseline);
 +    const attempted = new Map();
 +    let sawCandidate = false;
@@ -694,15 +915,16 @@ index 0000000..7da7670
 +        if (now >= deadline) break;
 +        if (now - (attempted.get(candidate.url) ?? -Infinity) < 1500) continue;
 +        attempted.set(candidate.url, now);
-+        try {
-+          const image = await readImage(candidate, deadline);
-+          if (image) return { images: [image], error: null };
-+        } catch {
-+          // Lazy URLs and transient fetch failures may become usable on the next scan.
++        let image = null;
++        try { image = await readImage(candidate, deadline); } catch {}
++        if (!image && readLensImage && isLensImage(new URL(candidate.url)) && Date.now() < deadline) {
++          // The extension can read the original Google asset if page fetch fails.
++          try { image = await readLensImage(candidate.url); } catch {}
 +        }
++        if (image) return { images: [image], error: null };
 +      }
 +      const delay = Math.min(350, deadline - Date.now());
-+      if (delay > 0) await new Promise((resolve) => setTimeout(resolve, delay));
++      if (delay > 0) await waitForImageChange(doc, delay);
 +    }
 +    return { images: [], error: sawCandidate ? "canvas_image_fetch_failed" : "canvas_image_not_found" };
 +  }
@@ -710,19 +932,25 @@ index 0000000..7da7670
 +  return { candidates, waitForImage };
 +})();
 diff --git a/extension/manifest.json b/extension/manifest.json
-index 05c450d..373368a 100644
+index 05c450d..4867e96 100644
 --- a/extension/manifest.json
 +++ b/extension/manifest.json
-@@ -1,7 +1,7 @@
+@@ -1,12 +1,13 @@
  {
    "manifest_version": 3,
    "name": "__MSG_extName__",
 -  "version": "2.12",
-+  "version": "2.12.4",
++  "version": "2.12.9",
    "description": "__MSG_extDescription__",
    "default_locale": "en",
    "permissions": ["tabs", "scripting", "alarms", "storage", "offscreen", "declarativeNetRequestWithHostAccess"],
-@@ -34,7 +34,7 @@
+   "host_permissions": [
+     "https://www.google.com/*",
++    "https://lens.usercontent.google.com/banana*",
+     "http://localhost/*",
+     "http://127.0.0.1/*",
+     "http://[::1]/*",
+@@ -34,7 +35,7 @@
    "content_scripts": [
      {
        "matches": ["https://www.google.com/search*"],
