@@ -1,0 +1,17 @@
+import re
+
+
+def review_hold_path(folder, record):
+    adapter = (record.get("process") or {}).get("adapter")
+    epoch = record.get("review_epoch")
+    if not adapter or not epoch or not re.fullmatch(r"[a-f0-9]{16}", adapter) or not re.fullmatch(r"[a-f0-9]{32}", epoch):
+        return None
+    directory = folder / "io" / adapter
+    if directory.resolve() != directory:
+        return None
+    return directory / f"review-{epoch}.hold"
+
+
+def review_held(folder, record):
+    path = review_hold_path(folder, record)
+    return path is not None and path.is_file()

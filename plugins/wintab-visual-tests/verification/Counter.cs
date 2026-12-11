@@ -77,8 +77,22 @@ sealed class Counter : Window
             Type.GetTypeFromCLSID(new Guid("AA509086-5CA9-4C25-8F95-589D3C07B48A")));
         var handle = new WindowInteropHelper(this).Handle;
         var serializer = new JavaScriptSerializer();
+        string runPath = Path.Combine(Directory.GetParent(Directory.GetParent(directory).FullName).FullName, "run.json");
+        string release = Environment.GetEnvironmentVariable("WINTAB_VISUAL_COUNTER_RELEASE_FLAG");
+        bool legacy = Environment.GetEnvironmentVariable("WINTAB_VISUAL_COUNTER_LEGACY_ADAPTER") == "1";
         int pid;
         using (var process = Process.GetCurrentProcess()) pid = process.Id;
+        Action<string, string> finish = (id, claimed) =>
+        {
+            var data = serializer.Deserialize<Dictionary<string, object>>(File.ReadAllText(claimed));
+            bool ok = (string)data["id"] == id && (string)data["action"] == "record_action" &&
+                !desktop.IsWindowOnCurrentVirtualDesktop(handle) &&
+                (legacy ? data.Count == 3 : AllowsAction(serializer, runPath, directory, data));
+            if (ok) recordAction();
+            UpdateLayout();
+            WriteJson(serializer, Path.Combine(directory, id + ".response.json"),
+                new { id = id, pid = pid, ok = ok, result = new { recorded_actions = count } });
+        };
         Action<string> consume = request =>
         {
             string id = Path.GetFileName(request).Split('.')[0];
@@ -87,13 +101,20 @@ sealed class Counter : Window
             string claimed = Path.Combine(directory, id + ".working.json");
             try { File.Move(request, claimed); }
             catch (FileNotFoundException) { return; }
-            var data = serializer.Deserialize<Dictionary<string, object>>(File.ReadAllText(claimed));
-            bool ok = (string)data["id"] == id && (string)data["action"] == "record_action" &&
-                !desktop.IsWindowOnCurrentVirtualDesktop(handle);
-            if (ok) recordAction();
-            UpdateLayout();
-            WriteJson(serializer, Path.Combine(directory, id + ".response.json"),
-                new { id = id, pid = pid, ok = ok, result = new { recorded_actions = count } });
+            if (String.IsNullOrEmpty(release) || File.Exists(release))
+            {
+                finish(id, claimed);
+                return;
+            }
+            var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(30) };
+            timer.Tick += delegate
+            {
+                if (!File.Exists(release)) return;
+                timer.Stop();
+                finish(id, claimed);
+            };
+            timer.Start();
+            Closed += delegate { timer.Stop(); };
         };
         int signal = RegisterWindowMessage("WinTabVisualTests.ActionAdapter.v1");
         if (signal == 0) throw new InvalidOperationException("Could not register the test adapter notification.");
@@ -106,8 +127,32 @@ sealed class Counter : Window
             }
             return IntPtr.Zero;
         });
-        WriteJson(serializer, Path.Combine(directory, "ready.json"),
-            new { protocol = 1, pid = pid, actions = new[] { "record_action" } });
+        var manifest = new Dictionary<string, object> { { "protocol", 1 }, { "pid", pid },
+                                                        { "actions", new[] { "record_action" } } };
+        if (!legacy) manifest.Add("review_hold", true);
+        WriteJson(serializer, Path.Combine(directory, "ready.json"), manifest);
+    }
+
+    private static bool AllowsAction(JavaScriptSerializer serializer, string runPath, string directory,
+                                     Dictionary<string, object> request)
+    {
+        try
+        {
+            Dictionary<string, object> run;
+            using (var stream = new FileStream(runPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+            using (var reader = new StreamReader(stream))
+                run = serializer.Deserialize<Dictionary<string, object>>(reader.ReadToEnd());
+            object state, currentEpoch, requestedEpoch;
+            Guid epoch;
+            return run.TryGetValue("state", out state) && (string)state == "ready" &&
+                run.TryGetValue("review_epoch", out currentEpoch) &&
+                request.TryGetValue("review_epoch", out requestedEpoch) && Equals(currentEpoch, requestedEpoch) &&
+                Guid.TryParseExact(currentEpoch as string, "N", out epoch) &&
+                !File.Exists(Path.Combine(directory, "review-" + epoch.ToString("N") + ".hold"));
+        }
+        catch (IOException) { return false; }
+        catch (UnauthorizedAccessException) { return false; }
+        catch (ArgumentException) { return false; }
     }
 
     private static void WriteJson(JavaScriptSerializer serializer, string path, object data)

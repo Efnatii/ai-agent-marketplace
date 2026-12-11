@@ -55,8 +55,9 @@ while ($null -ne ($line = [Console]::ReadLine())) {
             'observe' {
                 [TestDesktop]::Observe($active, $desktop, $pidValue, $started, $hwnd)
             }
-            'signalAdapter' {
-                [TestDesktop]::SignalAdapter($active, $desktop, $pidValue, $started, $hwnd)
+            'dispatchAdapter' {
+                [TestDesktop]::DispatchAdapter($active, $desktop, $pidValue, $started, $hwnd,
+                    [long]$request.expectedForeground, $request.pending, $request.requestPath, $request.reviewPath)
             }
             'capture' {
                 [TestDesktop]::Capture($active, $desktop, $pidValue, $started, $hwnd, $request.path)

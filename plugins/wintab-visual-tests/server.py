@@ -11,8 +11,11 @@ from mcp.types import ImageContent, TextContent
 from PIL import Image as Pillow, ImageChops
 from pydantic import Field
 
-from action_adapter import dispatch, ready
-from desktop_backend import ZERO, DesktopError, identity, load_run, native, new_run, note, run_native, save, snapshot
+from action_adapter import dispatch, ready, supports_review_hold
+from desktop_backend import (
+    ZERO, DesktopError, identity, load_run, native, new_run, note, read_run, run_folder, run_native, save, snapshot,
+)
+from review_hold import review_held, review_hold_path
 
 
 mcp = FastMCP(
@@ -164,19 +167,32 @@ def run_status(run_id: str) -> dict:
             status["state"] = "desktop_removed"
         else:
             status["position"] = observed["Desktops"].index(record["desktop"]) + 1
-            if observed["Active"] != record["active"]:
+            if observed["Active"] != record["active"] or review_held(folder, record):
                 status["state"] = "paused"
         return status
 
 
 @mcp.tool()
 def pause_for_review(run_id: str) -> dict:
-    """Pause automation. The user can switch to the desktop in Win+Tab and interact with the app."""
-    with load_run(run_id) as (folder, record):
-        record["state"] = "paused"
-        save(folder, record)
-        note(folder, "pause_for_review")
-        return {"paused": True, "desktop": record["desktop"], "use": "Win+Tab"}
+    """Block new actions for review. Check the effect of any action already in progress."""
+    folder = run_folder(run_id)
+    record = read_run(folder)
+    hold = review_hold_path(folder, record)
+    revocation_supported = False
+    if hold is not None:
+        # A waiting act() owns the run lock. Its adapter sees this marker independently.
+        hold.touch(exist_ok=True)
+        if review_hold_path(folder, read_run(folder)) != hold:
+            raise DesktopError("The test run changed while pausing. Request review again for the current run state.")
+        revocation_supported = supports_review_hold(hold.parent, record["process"]["pid"])
+    else:
+        with load_run(run_id) as (folder, record):
+            record["state"] = "paused"
+            save(folder, record)
+    result = {"paused": True, "desktop": record["desktop"], "use": "Win+Tab",
+              "pending_action_revocation": revocation_supported}
+    note(folder, "pause_for_review", result)
+    return result
 
 
 @mcp.tool()
@@ -197,7 +213,7 @@ def resume_run(run_id: str) -> dict:
         test_job = record.get("test_job")
         if record["process"] is None and test_job and native.call("testTreeProcesses", testJob=test_job) == 0:
             record.pop("test_job")
-        record.update(active=active, state="ready")
+        record.update(active=active, state="ready", review_epoch=uuid4().hex)
         save(folder, record)
         note(folder, "resume", {"active": active})
         return {"ready": True, "desktop": record["desktop"], "active": active}
@@ -224,12 +240,12 @@ def inspect_controls(
 def adapter_actions(run_id: str) -> dict:
     """Read the action IDs advertised by the running test instance."""
     with load_run(run_id) as (folder, record):
-        _, actions = ready(folder, record)
-        return {"actions": actions}
+        _, actions, supports_review = ready(folder, record)
+        return {"actions": actions, "pending_action_revocation": supports_review}
 
 
 @mcp.tool()
-def act(
+async def act(
     run_id: str,
     action: Annotated[str, Field(min_length=1, max_length=80)],
     parameters: Annotated[dict[str, str | int | float | bool | None], Field(max_length=20)] | None = None,
@@ -237,7 +253,7 @@ def act(
 ) -> dict:
     """Ask the test application's opt-in adapter to perform a declared non-activating action."""
     with load_run(run_id) as (folder, record):
-        return dispatch(folder, record, action, parameters or {}, wait_seconds)
+        return await dispatch(folder, record, action, parameters or {}, wait_seconds)
 
 
 def image_response(data, image):

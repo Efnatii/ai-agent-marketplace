@@ -625,11 +625,19 @@ public static class TestDesktop
         return new { Foreground = GetForegroundWindow().ToInt64() };
     }
 
-    public static object SignalAdapter(Guid active, Guid desktop, int pid, long started, long handle)
+    public static object DispatchAdapter(Guid active, Guid desktop, int pid, long started, long handle,
+        long expectedForeground, string pending, string requestPath, string reviewPath)
     {
-        var hwnd = CheckWindow(active, desktop, pid, started, handle);
         uint message = RegisterWindowMessage("WinTabVisualTests.ActionAdapter.v1");
-        if (message == 0 || !PostMessage(hwnd, message, IntPtr.Zero, IntPtr.Zero))
+        if (message == 0)
+            throw new InvalidOperationException("Windows could not register the adapter notification.");
+        var hwnd = CheckWindow(active, desktop, pid, started, handle);
+        if (GetForegroundWindow().ToInt64() != expectedForeground)
+            throw new InvalidOperationException("Foreground changed before publishing the adapter action.");
+        if (File.Exists(reviewPath))
+            throw new InvalidOperationException("The test run is paused for review.");
+        File.Move(pending, requestPath);
+        if (!PostMessage(hwnd, message, IntPtr.Zero, IntPtr.Zero))
             throw new InvalidOperationException("Windows could not deliver the adapter notification.");
         return new { SignalPosted = true };
     }

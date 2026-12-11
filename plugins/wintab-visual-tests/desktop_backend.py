@@ -6,9 +6,11 @@ from pathlib import Path
 import queue
 import subprocess
 import threading
+import time
 from datetime import datetime, timezone
 from uuid import UUID, uuid4
 
+from review_hold import review_held
 
 ROOT = Path(os.environ.get("WINTAB_VISUAL_ROOT") or Path(os.environ.get("LOCALAPPDATA", "~")).expanduser() / "WinTabVisualTests")
 ZERO = str(UUID(int=0))
@@ -90,7 +92,18 @@ atexit.register(native.stop)
 def save(folder, record):
     transient = folder / f"{uuid4().hex}.tmp"
     transient.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    os.replace(transient, folder / "run.json")
+    try:
+        for attempt in range(5):
+            try:
+                os.replace(transient, folder / "run.json")
+                return
+            except PermissionError as error:
+                # The review request or adapter may be reading the last complete record.
+                if attempt == 4 or error.winerror not in (5, 32, 33):
+                    raise
+                time.sleep(0.025)
+    finally:
+        transient.unlink(missing_ok=True)
 
 
 def note(folder, operation, result=None):
@@ -106,17 +119,15 @@ def new_run(label, desktop, active):
     folder = base / run_id
     folder.mkdir(parents=True, exist_ok=False)
     record = {"run_id": run_id, "label": label, "desktop": desktop, "active": active,
-              "state": "ready", "process": None, "frames": {}}
+              "state": "ready", "review_epoch": uuid4().hex, "process": None, "frames": {}}
     save(folder, record)
     note(folder, "begin", {"desktop": desktop, "active": active})
     return folder, record
 
 
-@contextmanager
-def load_run(run_id):
+def run_folder(run_id):
     if os.name != "nt":
         raise DesktopError("Win+Tab visual tests require Windows.")
-    import msvcrt
     try:
         name = str(UUID(run_id))
     except ValueError as error:
@@ -125,6 +136,17 @@ def load_run(run_id):
     folder = (base / name).resolve()
     if folder.parent != base or folder.name != name or not (folder / "run.json").is_file():
         raise DesktopError("Unknown run ID.")
+    return folder
+
+
+def read_run(folder):
+    return json.loads((folder / "run.json").read_text(encoding="utf-8"))
+
+
+@contextmanager
+def load_run(run_id):
+    folder = run_folder(run_id)
+    import msvcrt
     with (folder / "run.lock").open("a+b") as lock:
         if lock.tell() == 0:
             lock.write(b"\0")
@@ -135,8 +157,7 @@ def load_run(run_id):
         except OSError as error:
             raise DesktopError("Another request is using this test run.") from error
         try:
-            record = json.loads((folder / "run.json").read_text(encoding="utf-8"))
-            yield folder, record
+            yield folder, read_run(folder)
         finally:
             lock.seek(0)
             msvcrt.locking(lock.fileno(), msvcrt.LK_UNLCK, 1)
@@ -155,7 +176,7 @@ def identity(record, hwnd=None):
 
 
 def run_native(folder, record, operation, fields, **arguments):
-    if record["state"] != "ready":
+    if record["state"] != "ready" or review_held(folder, record):
         raise DesktopError("The test run is paused. Return to your working desktop and resume it.")
     try:
         return native.call(operation, **fields, **arguments)
