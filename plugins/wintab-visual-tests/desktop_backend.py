@@ -193,11 +193,14 @@ def arm_review_watch(folder, record, adapter=None):
 def run_native(folder, record, operation, fields, **arguments):
     if record["state"] != "ready" or review_held(folder, record):
         raise DesktopError("The test run is paused. Return to your working desktop and resume it.")
+    # A UI Automation provider can hang. Its deadline must not kill the process
+    # that owns the test Job Objects and Explorer review subscriptions.
+    worker = WindowsDesktop() if operation == "inspect" else native
     try:
         watch = record.get("review_watch")
         if watch:
             arguments.update(reviewWatch=watch, visitHold=str(visit_hold_path(folder, record)))
-        return native.call(operation, **fields, **arguments)
+        return worker.call(operation, **fields, **arguments)
     except DesktopError as error:
         record["state"] = "paused"
         result = {"ok": False, "error": str(error)}
@@ -208,3 +211,6 @@ def run_native(folder, record, operation, fields, **arguments):
         save(folder, record)
         note(folder, operation, result)
         raise
+    finally:
+        if worker is not native:
+            worker.stop()
