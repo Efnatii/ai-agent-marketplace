@@ -50,8 +50,8 @@ def executable_path(executable: str) -> Path:
 def inspect_executable_launch(executable: str) -> dict:
     """Find running instances of the requested EXE without starting it.
 
-    Compare paths and file identities using the executable name and known hard-link
-    names. Report unreadable candidates and alias coverage. Other startup routes
+    Compare paths, file identities and identical copies using the executable name
+    and known hard-link names. Report unreadable candidates and alias coverage. Other startup routes
     require separate application-specific verification.
     """
     return native.call("inspectExecutableLaunch", executable=str(executable_path(executable)))

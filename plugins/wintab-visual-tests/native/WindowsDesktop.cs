@@ -7,6 +7,7 @@ using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 using System.Windows.Automation;
@@ -367,6 +368,38 @@ public static partial class TestDesktop
         return prefix + identity.Volume.ToString("X16") + identity.Low.ToString("X16") + identity.High.ToString("X16");
     }
 
+    private static string LaunchNameMutex(string executable)
+    {
+        var name = Encoding.Unicode.GetBytes(Path.GetFileName(executable).ToUpperInvariant());
+        using (var sha = SHA256.Create())
+            return @"Local\WinTabVisualTests.LaunchName." + BitConverter.ToString(sha.ComputeHash(name));
+    }
+
+    private static bool TakeLaunchMutex(Mutex mutex)
+    {
+        try { return mutex.WaitOne(0); }
+        catch (AbandonedMutexException) { return true; }
+    }
+
+    private static byte[] ImageDigest(string path)
+    {
+        using (var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete))
+        using (var sha = SHA256.Create())
+            return sha.ComputeHash(stream);
+    }
+
+    private static bool? IdenticalImageCopy(string executable, string candidate, ref byte[] expectedDigest)
+    {
+        try
+        {
+            if (new FileInfo(executable).Length != new FileInfo(candidate).Length) return false;
+            if (expectedDigest == null) expectedDigest = ImageDigest(executable);
+            return expectedDigest.SequenceEqual(ImageDigest(candidate));
+        }
+        catch (IOException) { return null; }
+        catch (UnauthorizedAccessException) { return null; }
+    }
+
     private static HashSet<string> ImageNames(string executable, out bool linksEnumerated)
     {
         const int endOfEnumeration = 38;
@@ -396,7 +429,9 @@ public static partial class TestDesktop
         const uint queryLimitedInformation = 0x1000;
         const int invalidParameter = 87;
         var matches = new List<int>();
+        var copies = new List<int>();
         var unresolved = new List<int>();
+        byte[] expectedDigest = null;
         bool linksEnumerated;
         var names = ImageNames(executable, out linksEnumerated);
         ImageFileId expected;
@@ -435,6 +470,16 @@ public static partial class TestDesktop
                         unresolved.Add(process.Id);
                     else if (current.Volume == expected.Volume && current.Low == expected.Low && current.High == expected.High)
                         matches.Add(process.Id);
+                    else
+                    {
+                        var copy = IdenticalImageCopy(executable, imagePath, ref expectedDigest);
+                        if (copy == true)
+                        {
+                            matches.Add(process.Id);
+                            copies.Add(process.Id);
+                        }
+                        else if (copy == null) unresolved.Add(process.Id);
+                    }
                 }
             }
         }
@@ -450,6 +495,7 @@ public static partial class TestDesktop
             HardLinksEnumerated = linksEnumerated,
             FileIdentityRead = identityRead,
             MatchingProcessIds = matches.OrderBy(pid => pid).ToArray(),
+            IdenticalImageCopyProcessIds = copies.OrderBy(pid => pid).ToArray(),
             UnresolvedSameNameProcessIds = unresolved.OrderBy(pid => pid).ToArray()
         };
     }
@@ -800,7 +846,9 @@ public static partial class TestDesktop
         if (requireOffscreenStart)
             info.EnvironmentVariables["WINTAB_VISUAL_TARGET_DESKTOP"] = desktop.ToString("D");
         var launchMutex = new Mutex(false, LaunchMutexName(executable));
+        Mutex nameMutex = null;
         bool ownsLaunchMutex = false;
+        bool ownsNameMutex = false;
         TestProcessJob job = null;
         Process process = null;
         LaunchForegroundMonitor foreground = null;
@@ -822,8 +870,9 @@ public static partial class TestDesktop
                 if (previousDpi == IntPtr.Zero)
                     throw new InvalidOperationException("Could not read the monitor layout for hidden staging.");
             }
-            try { ownsLaunchMutex = launchMutex.WaitOne(0); }
-            catch (AbandonedMutexException) { ownsLaunchMutex = true; }
+            nameMutex = new Mutex(false, LaunchNameMutex(executable));
+            ownsNameMutex = TakeLaunchMutex(nameMutex);
+            if (ownsNameMutex) ownsLaunchMutex = TakeLaunchMutex(launchMutex);
             if (!ownsLaunchMutex)
                 throw new InvalidOperationException("Another WinTab client is starting this executable. " +
                     "Check the running instances before retrying.");
@@ -973,6 +1022,8 @@ public static partial class TestDesktop
             if (foreground != null) foreground.Dispose();
             if (ownsLaunchMutex) launchMutex.ReleaseMutex();
             launchMutex.Dispose();
+            if (ownsNameMutex) nameMutex.ReleaseMutex();
+            if (nameMutex != null) nameMutex.Dispose();
             if (process != null) process.Dispose();
         }
     }
