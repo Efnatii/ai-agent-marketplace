@@ -44,19 +44,23 @@ export function extractResults(mode, limit, document = globalThis.document, addr
   }
 
   if (provider === "google" && mode === "images") {
-    for (const node of document.querySelectorAll("a[href*='imgurl='], [data-iurl], img.YQ4gaf")) {
-      const tile = node.closest("a, [data-iurl], [data-docid]") ?? node;
+    for (const node of document.querySelectorAll("a[href*='/imgres?'], [data-iurl], [data-docid][data-lpage], img.YQ4gaf, img.rg_i")) {
+      const tile = node.closest("[data-docid], [data-iurl], a[href*='/imgres?']") ?? node;
       const img = tile.matches("img") ? tile : tile.querySelector("img");
-      const href = safeUrl(tile.closest("a")?.getAttribute("href"), false);
+      const anchor = node.closest("a[href*='/imgres?']") ?? tile.querySelector("a[href*='/imgres?']");
+      const href = safeUrl(anchor?.getAttribute("href"), false);
       const link = href ? new URL(href) : null;
-      const thumbnail = media(img);
-      const original = safeUrl(link?.searchParams.get("imgurl") || tile.getAttribute("data-iurl"));
-      if (!(original || thumbnail)) continue;
+      const thumbnail = safeUrl(img?.getAttribute("data-src")) ?? media(img);
+      const original = safeUrl(link?.searchParams.get("imgurl") || tile.getAttribute("data-iurl") ||
+        img?.getAttribute("data-iurl"));
+      const source = safeUrl(link?.searchParams.get("imgrefurl") || tile.getAttribute("data-lpage"));
+      if (!(original || thumbnail || source)) continue;
       add({
         title: flatten(img?.alt || tile.getAttribute("aria-label") || text(tile), 250),
-        url: safeUrl(link?.searchParams.get("imgrefurl")),
+        url: source,
         image_url: original,
         thumbnail_url: thumbnail,
+        preview_url: href,
       });
     }
   } else if (provider === "yandex" && mode === "images") {
@@ -79,18 +83,35 @@ export function extractResults(mode, limit, document = globalThis.document, addr
         thumbnail_url: media(card?.querySelector("img")), preview_url: safeUrl(tile.getAttribute("href")) });
     }
   } else if (provider === "google" && mode === "news") {
+    for (const tile of document.querySelectorAll(".SoaBEf, .dbsr, a.WlydOe")) {
+      const headline = tile.querySelector(".mCBkyc, [role=heading], h3, .JheGif");
+      const link = tile.closest("a[href]") ?? headline?.closest("a[href]") ?? tile.querySelector("a[href]");
+      if (headline && link) add({ title: text(headline, 250), url: safeUrl(link.getAttribute("href")),
+        date: tile.querySelector("time")?.dateTime || text(tile.querySelector(".OSrXXb"), 60) });
+    }
     for (const article of document.querySelectorAll("article")) {
       const link = [...article.querySelectorAll("a[href]")].find(anchor => text(anchor).length >= 15);
       if (link) add({ title: text(link, 250), url: safeUrl(link.getAttribute("href")),
         date: article.querySelector("time")?.dateTime });
     }
   } else if (provider === "google" && mode === "ai_mode") {
-    const answer = document.querySelector("[data-subtree='mfc'], [data-aim-response], main [role='article']");
-    if (answer && text(answer).length >= 100) {
-      for (const anchor of answer.querySelectorAll("a[href]")) {
-        if (text(anchor)) add({ title: text(anchor, 250), url: safeUrl(anchor.getAttribute("href")) });
+    const main = [...document.querySelectorAll("[data-subtree='aimc'] [data-container-id='main-col']")].at(-1);
+    const answer = main ?? document.querySelector("[data-aim-response], [data-subtree='mfc'], main [role='article']");
+    if (main && !main.querySelector("[data-snt]")) return inspect("loading");
+    if (answer) {
+      const content = answer.cloneNode(true);
+      content.querySelectorAll("button, [data-snt], [aria-hidden=true], [hidden], script, style, form").forEach(el => el.remove());
+      const answerText = text(content, 10000);
+      if (answerText.length >= 100) {
+        const citations = answer.closest("[data-subtree='aimc']") ?? answer;
+        for (const anchor of citations.querySelectorAll("a[href]")) {
+          const href = safeUrl(anchor.getAttribute("href"));
+          if (href && text(anchor) && new URL(href).hostname !== location.hostname) {
+            add({ title: text(anchor, 250), url: href });
+          }
+        }
+        return inspect("ok", { answer: answerText });
       }
-      return inspect("ok", { answer: text(answer, 10000) });
     }
   } else {
     const locator = provider === "google"

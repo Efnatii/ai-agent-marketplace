@@ -135,7 +135,7 @@ export function plugin(provider) {
         protocolVersion: ["2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25"].includes(protocol) ?
           protocol : "2025-11-25",
         capabilities: { tools: {} },
-        serverInfo: { name: id, title, version: "1.2.0" },
+        serverInfo: { name: id, title, version: "1.2.1" },
       };
     }
     if (method === "ping") return {};

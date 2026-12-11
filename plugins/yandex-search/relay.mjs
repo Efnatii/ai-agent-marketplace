@@ -74,7 +74,8 @@ const server = createServer(async (request, response) => {
       });
       if (jobs.size >= maxJobs) return send(response, 429, { status: "bridge_busy", results: [] });
       const id = randomUUID();
-      const timer = setTimeout(() => finish(id, { status: "bridge_timeout", results: [] }), 34000);
+      const timer = setTimeout(() => finish(id, { status: "bridge_timeout", results: [] }),
+        input.mode === "ai_mode" ? 53000 : 34000);
       jobs.set(id, { input, peer: connected[0], claimed: false, response, timer });
       response.on("close", () => {
         if (jobs.has(id)) { clearTimeout(timer); jobs.delete(id); }

@@ -37,7 +37,7 @@ export async function bridgeHealth() {
 
 export async function bridgeSearch(job) {
   try {
-    const { protocol, ...result } = await call("/search", job, 37000);
+    const { protocol, ...result } = await call("/search", job, job.mode === "ai_mode" ? 56000 : 37000);
     return result;
   } catch (error) {
     return { status: error.code === "ABORT_ERR" ? "bridge_timeout" : "bridge_unavailable", results: [] };

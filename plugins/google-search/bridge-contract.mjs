@@ -10,7 +10,7 @@ const routes = {
     images: ["www.google.com", "/search", "q", "2"],
     videos: ["www.google.com", "/search", "q", "7"],
     ai_mode: ["www.google.com", "/search", "q", "50"],
-    news: ["news.google.com", "/search", "q"],
+    news: ["www.google.com", "/search", "q", undefined, "nws"],
   },
   "yandex-search": {
     web: ["yandex.ru", "/search/", "text"],
@@ -30,9 +30,13 @@ export function bridgeJob(value) {
   if (!route) return false;
   try {
     const url = new URL(value.url);
-    const [hostname, path, query, udm] = route;
+    const [hostname, path, query, udm, tbm] = route;
+    const previousNewsRoute = value.provider === "google-search" && value.mode === "news" &&
+      url.hostname === "news.google.com" && url.pathname === "/search" && !url.searchParams.has("tbm");
+    const selectedRoute = url.hostname === hostname && url.pathname === path &&
+      (url.searchParams.get("tbm") ?? undefined) === tbm;
     return url.protocol === "https:" && !url.username && !url.password && !url.port &&
-      url.hostname === hostname && url.pathname === path && Boolean(url.searchParams.get(query)?.trim()) &&
+      (selectedRoute || previousNewsRoute) && Boolean(url.searchParams.get(query)?.trim()) &&
       (url.searchParams.get("udm") ?? undefined) === udm;
   } catch { return false; }
 }

@@ -89,7 +89,7 @@ async function searchTab(job) {
     return { status, results: [] };
   }
   try {
-    const deadline = Date.now() + 23500;
+    const deadline = Date.now() + (job.mode === "ai_mode" ? 43500 : 23500);
     let view;
     while (Date.now() < deadline) {
       await sleep(450);
