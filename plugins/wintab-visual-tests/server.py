@@ -5,7 +5,7 @@ import io
 import json
 import os
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 from uuid import uuid4
 
 from mcp.server.fastmcp import FastMCP, Image
@@ -18,6 +18,7 @@ from desktop_backend import (
     ZERO, DesktopError, identity, load_run, native, new_run, note, read_run, run_folder, run_native, save, snapshot,
 )
 from review_hold import review_held, review_hold_path
+from wgc_capture import capture_graphics
 
 
 mcp = FastMCP(
@@ -270,19 +271,31 @@ def image_response(data, image):
 @mcp.tool(structured_output=False)
 def capture(
     run_id: str, label: Annotated[str, Field(min_length=1, max_length=120)], hwnd: int | None = None,
+    backend: Literal["auto", "print_window", "windows_graphics_capture"] = "auto",
 ) -> list[TextContent | ImageContent]:
-    """Capture a verified test window as PNG and return it as an MCP image. Full-size PNG stays in the run folder."""
+    """Capture a verified test window. Auto tries Windows Graphics Capture after a uniform PrintWindow result."""
     with load_run(run_id) as (folder, record):
         frame_id = uuid4().hex
         path = folder / f"{frame_id}.png"
         window = identity(record, hwnd)
-        result = run_native(folder, record, "capture", window, path=str(path))
-        with Pillow.open(path) as stored:
-            image = stored.convert("RGB")
-        if all(lo == hi for lo, hi in image.getextrema()):
-            path.unlink()
-            note(folder, "capture", {"ok": False, "error": "uniform frame"})
-            raise DesktopError("The application returned a uniform frame. Use its own visual API for this window.")
+        try:
+            if backend == "windows_graphics_capture":
+                result = capture_graphics(folder, record, window, path)
+            else:
+                result = run_native(folder, record, "capture", window, path=str(path))
+            image = read_rgb(path)
+            if backend == "auto" and uniform(image):
+                path.unlink()
+                note(folder, "capture_fallback", {"from": "PrintWindow", "reason": "uniform frame"})
+                result = capture_graphics(folder, record, window, path)
+                image = read_rgb(path)
+            if uniform(image):
+                raise DesktopError("The application returned a uniform frame. Use its own visual API for this window.")
+        except (DesktopError, OSError) as error:
+            path.unlink(missing_ok=True)
+            if record["state"] == "ready":
+                note(folder, "capture", {"ok": False, "error": str(error)})
+            raise
         result = dict(result, frame_id=frame_id, label=label, path=str(path),
                       pid=window["processId"], hwnd=window["hwnd"], desktop=record["desktop"],
                       sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
@@ -293,6 +306,15 @@ def capture(
         return image_response(result, image)
 
 
+def uniform(image):
+    return all(low == high for low, high in image.getextrema())
+
+
+def read_rgb(path):
+    with Pillow.open(path) as image:
+        return image.convert("RGB")
+
+
 def read_frame(folder, record, frame_id):
     if frame_id not in record["frames"]:
         raise DesktopError("The frame ID is not in this run.")
@@ -300,8 +322,7 @@ def read_frame(folder, record, frame_id):
     path = (folder / f"{frame_id}.png").resolve()
     if path.parent != folder or hashlib.sha256(path.read_bytes()).hexdigest() != frame["sha256"]:
         raise DesktopError("The saved frame no longer matches its receipt.")
-    with Pillow.open(path) as image:
-        return image.convert("RGB")
+    return read_rgb(path)
 
 
 @mcp.tool(structured_output=False)

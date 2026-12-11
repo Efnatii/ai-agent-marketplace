@@ -19,6 +19,8 @@ async def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evidence", required=True, type=Path)
     parser.add_argument("--plugin", type=Path, default=ROOT)
+    parser.add_argument("--capture-backend", choices=("auto", "print_window", "windows_graphics_capture"),
+                        help="Exercise a specific MCP capture backend.")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--keep-window", action="store_true")
     modes.add_argument("--child-process", action="store_true", help="Test a window created after its launcher exits.")
@@ -91,7 +93,8 @@ async def main():
             assert button["Id"], controls
             start_label, = [item["Name"] for item in controls if item["Name"].startswith("Recorded actions:")]
             initial_value = int(start_label.rsplit(" ", 1)[-1])
-            before = await tool("capture", image=True, run_id=run_id, label="Before button")
+            capture_options = {"backend": args.capture_backend} if args.capture_backend else {}
+            before = await tool("capture", image=True, run_id=run_id, label="Before button", **capture_options)
             await tool("pause_for_review", run_id=run_id)
             await tool("act", error="paused", run_id=run_id, action="record_action")
             await tool("resume_run", run_id=run_id)
@@ -103,7 +106,9 @@ async def main():
             assert action["result"]["recorded_actions"] == initial_value + 1
             after_controls = (await tool("inspect_controls", run_id=run_id))["Elements"]
             assert any(row["Name"] == f"Recorded actions: {initial_value + 1}" for row in after_controls), after_controls
-            after = await tool("capture", image=True, run_id=run_id, label="After button")
+            after = await tool("capture", image=True, run_id=run_id, label="After button", **capture_options)
+            if args.capture_backend == "windows_graphics_capture":
+                assert before["Method"] == after["Method"] == "WindowsGraphicsCapture"
             difference = await tool("compare_frames", image=True, run_id=run_id, before=before["frame_id"],
                                     after=after["frame_id"], tolerance=3, min_changed_percent=0.1)
             assert difference["passed"], difference
