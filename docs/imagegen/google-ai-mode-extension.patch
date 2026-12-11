@@ -1,25 +1,38 @@
 diff --git a/extension/background.js b/extension/background.js
-index 754588d..4b643c8 100644
+index 754588d..4245be3 100644
 --- a/extension/background.js
 +++ b/extension/background.js
-@@ -1259,7 +1259,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+@@ -10,7 +10,7 @@ const ALARM_WAKE_INTERVAL_MINUTES =
+ // 60s extraction budget + 8s buffer so background.js can return tab_timeout
+ // before the FastAPI request-level timeout expires.
+ const TAB_TIMEOUT = 68000;
+-const IMAGE_TAB_TIMEOUT = 170000; // 170s — image generation takes 1-2 min
++const IMAGE_TAB_TIMEOUT = 190000; // Leave time for delivery within the server's 220s budget.
+ const ALARM_NAME = "poll-server";
+ const GOOGLE_ACCOUNT_SCAN_LIMIT = 10;
+ const GOOGLE_ACCOUNT_CACHE_TTL = 12 * 60 * 60 * 1000;
+@@ -1259,7 +1259,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
  async function saveImageTabs() {
    const obj = {};
    for (const [tabId, entry] of imageActiveTabs.entries()) {
 -    obj[tabId] = { queryId: entry.queryId, deadlineAt: entry.deadlineAt };
-+    obj[tabId] = { queryId: entry.queryId, deadlineAt: entry.deadlineAt, prompt: entry.prompt };
++    obj[tabId] = {
++      queryId: entry.queryId, deadlineAt: entry.deadlineAt, prompt: entry.prompt,
++      baseline: entry.baseline,
++    };
    }
    await chrome.storage.session.set({ imageActiveTabs: obj });
  }
-@@ -1288,6 +1288,7 @@ async function loadImageTabs() {
+@@ -1288,6 +1291,8 @@ async function loadImageTabs() {
      const entry = {
        queryId: persisted.queryId,
        deadlineAt: Number(persisted.deadlineAt) || Date.now(),
 +      prompt: persisted.prompt ?? null,
++      baseline: persisted.baseline ?? [],
        timeoutId: null,
      };
      imageActiveTabs.set(tabId, entry);
-@@ -1297,14 +1298,23 @@ async function loadImageTabs() {
+@@ -1297,14 +1302,24 @@ async function loadImageTabs() {
 
  async function handleImageQuery(data) {
    try {
@@ -42,61 +55,183 @@ index 754588d..4b643c8 100644
        queryId: data.query_id,
        deadlineAt: Date.now() + IMAGE_TAB_TIMEOUT,
 +      prompt: data.query,
++      baseline: [],
        timeoutId: null,
      };
      imageActiveTabs.set(tab.id, entry);
-@@ -1327,7 +1337,8 @@ async function postImageResult(queryId, data) {
+@@ -1319,15 +1334,18 @@ async function handleImageQuery(data) {
+ }
+
+ async function postImageResult(queryId, data) {
+-  await fetch(`${serverUrl}/image_result/${queryId}`, {
++  const response = await fetch(`${serverUrl}/image_result/${queryId}`, {
+     method: "POST",
+     headers: { "Content-Type": "application/json" },
+     body: JSON.stringify(data),
++    signal: AbortSignal.timeout(3000),
+   });
++  if (!response.ok) throw new Error(`image_result_http_${response.status}`);
  }
 
  chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 -  if (message.type !== "AI_IMAGE_RESULT" || !sender.tab) return;
 +  if (!sender.tab || (sender.frameId != null && sender.frameId !== 0) ||
-+      !["AI_IMAGE_PROMPT", "AI_IMAGE_RESULT"].includes(message.type)) return;
++      !["AI_IMAGE_PROMPT", "AI_IMAGE_SUBMIT", "AI_IMAGE_RESULT"].includes(message.type)) return;
 
    (async () => {
      await ensureInitialized();
-@@ -1337,6 +1348,13 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+@@ -1337,11 +1355,28 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
        sendResponse({ received: false, error: "image_tab_not_found" });
        return;
      }
 +    if (message.type === "AI_IMAGE_PROMPT") {
-+      const { prompt } = entry;
++      const { prompt, baseline, deadlineAt } = entry;
++      sendResponse({ received: true, prompt, baseline, deadlineAt });
++      return;
++    }
++    if (message.type === "AI_IMAGE_SUBMIT") {
++      if (!entry.prompt) {
++        sendResponse({ received: false, error: "image_already_submitted" });
++        return;
++      }
++      entry.baseline = message.baseline;
 +      entry.prompt = null;
 +      await saveImageTabs().catch(() => {});
-+      sendResponse({ received: true, prompt });
++      sendResponse({ received: true });
 +      return;
 +    }
 
++    await postImageResult(entry.queryId, message.data);
++    if (imageActiveTabs.get(tabId) !== entry) return;
      clearTimeout(entry.timeoutId);
      imageActiveTabs.delete(tabId);
+     await saveImageTabs().catch(() => {});
+-    await postImageResult(entry.queryId, message.data);
+     sendResponse({ received: true });
+
+     // Close tab — image queries are one-shot
 diff --git a/extension/content.js b/extension/content.js
-index abe5f24..812cde0 100644
+index abe5f24..6c32279 100644
 --- a/extension/content.js
 +++ b/extension/content.js
-@@ -5,12 +5,59 @@
+@@ -1,97 +1,87 @@
+-(() => {
++(async () => {
+   // Gate: only activate for AI Overview searches (udm=50)
+   const params = new URLSearchParams(window.location.search);
+   if (params.get("udm") !== "50") return;
 
-   // --- Image generation pipeline (separate from text) ---
-   if (window.location.hash === "#_img") {
-+    if (window.top !== window) return;
-     const IMAGE_MAX_WAIT = 160000; // 160s — image generation takes 1-2 min
-     const IMAGE_POLL_INTERVAL = 2000;
-     const IMAGE_STABILITY_DELAY = 5000;
-
-+    async function waitForControl(find, timeout, error) {
-+      const deadline = Date.now() + timeout;
-+      do {
-+        const control = await find();
-+        if (control) return control;
-+        await new Promise((resolve) => setTimeout(resolve, 125));
-+      } while (Date.now() < deadline);
-+      throw new Error(error);
-+    }
+-  // --- Image generation pipeline (separate from text) ---
+-  if (window.location.hash === "#_img") {
+-    const IMAGE_MAX_WAIT = 160000; // 160s — image generation takes 1-2 min
+-    const IMAGE_POLL_INTERVAL = 2000;
+-    const IMAGE_STABILITY_DELAY = 5000;
+-
+-    function findGeneratedImages() {
+-      const imgs = document.querySelectorAll('img[alt="AI generated image"]');
+-      return Array.from(imgs).filter((img) => img.naturalWidth > 0);
+-    }
+-
+-    async function fetchImageAsBase64(img) {
+-      const resp = await fetch(img.src, { credentials: "include" });
+-      if (!resp.ok) return null;
+-      const blob = await resp.blob();
+-      return new Promise((resolve) => {
+-        const reader = new FileReader();
+-        reader.onloadend = () => resolve(reader.result);
+-        reader.onerror = () => resolve(null);
+-        reader.readAsDataURL(blob);
+-      });
++  async function waitForControl(find, timeout, error) {
++    const deadline = Date.now() + timeout;
++    do {
++      const control = await find();
++      if (control) return control;
++      await new Promise((resolve) => setTimeout(resolve, 125));
++    } while (Date.now() < deadline);
++    throw new Error(error);
++  }
++
++  // The token is only needed on the landing page. A new AI Mode document in
++  // the same tab can resume capture even if Google discarded the URL fragment.
++  const imageLanding = window.location.hash === "#_img";
++  if (imageLanding && window.top !== window) return;
++  const claimImageTab = async () => {
++    const response = await chrome.runtime.sendMessage({ type: "AI_IMAGE_PROMPT" }).catch(() => null);
++    return response?.received ? response : null;
++  };
++  const job = window.top !== window ? null : imageLanding
++    ? await waitForControl(claimImageTab, 3000, "image_tab_not_found").catch(() => null)
++    : await claimImageTab();
++  if (imageLanding && !job) return;
++  if (job) {
 +
 +    function findButton(selector, label) {
 +      return Array.from(document.querySelectorAll(selector)).find((el) =>
 +        isUsableButton(el) && label.test(el.getAttribute("aria-label") || el.textContent.trim()));
-+    }
-+
+     }
+
+-    async function extractAndSendImages() {
+-      let lastCount = 0;
+-      let stableTimer = null;
+-      let finished = false;
+-
+-      const finish = async (imgs) => {
+-        if (finished) return;
+-        finished = true;
+-        clearInterval(pollTimer);
+-        clearTimeout(maxTimer);
+-        clearTimeout(stableTimer);
+-        if (obs) obs.disconnect();
+-
+-        if (imgs.length === 0) {
+-          chrome.runtime.sendMessage({
+-            type: "AI_IMAGE_RESULT",
+-            data: { images: [], error: "no_generated_image" },
+-          });
+-          return;
+-        }
+-
+-        const base64Images = [];
+-        for (const img of imgs) {
+-          const data = await fetchImageAsBase64(img);
+-          if (data) base64Images.push(data);
+-        }
+-
+-        chrome.runtime.sendMessage({
+-          type: "AI_IMAGE_RESULT",
+-          data: {
+-            images: base64Images,
+-            error: base64Images.length === 0 ? "image_fetch_failed" : null,
+-          },
+-        });
+-      };
+-
+-      const attempt = () => {
+-        if (finished) return;
+-        const imgs = findGeneratedImages();
+-        if (imgs.length > 0 && imgs.length !== lastCount) {
+-          lastCount = imgs.length;
+-          clearTimeout(stableTimer);
+-          stableTimer = setTimeout(() => finish(imgs), IMAGE_STABILITY_DELAY);
+-        } else if (imgs.length > 0 && imgs.length === lastCount) {
+-          // Same count — stability timer already running
+-        }
+-      };
+-
+-      const obs = new MutationObserver(attempt);
+-      obs.observe(document.body, {
+-        childList: true,
+-        subtree: true,
+-        attributes: true,
+-        attributeFilter: ["src"],
+-      });
+-
+-      const pollTimer = setInterval(attempt, IMAGE_POLL_INTERVAL);
+-      const maxTimer = setTimeout(() => {
+-        const imgs = findGeneratedImages();
+-        finish(imgs);
+-      }, IMAGE_MAX_WAIT);
 +    async function submitInCanvas(prompt) {
 +      const menu = await waitForControl(() => findButton(
 +        'button[aria-haspopup="menu"]', /^(Добавьте файлы|Add files)/i
@@ -119,61 +254,159 @@ index abe5f24..812cde0 100644
 +      } else {
 +        document.execCommand("insertText", false, prompt);
 +      }
-+
+
+-      attempt();
 +      const send = await waitForControl(() => findButton(
 +        "button", /^(Отправить|Send|Submit)$/i
 +      ), 5000, "canvas_send_not_found");
++      const baseline = [...imagegenCanvas.candidates(document).keys()];
++      const claim = await chrome.runtime.sendMessage({ type: "AI_IMAGE_SUBMIT", baseline });
++      if (claim?.error === "image_already_submitted") {
++        const resumed = await claimImageTab();
++        if (resumed) return resumed.baseline;
++      }
++      if (!claim?.received) throw new Error("canvas_submit_unconfirmed");
 +      send.click();
-+    }
-+
-     function findGeneratedImages() {
--      const imgs = document.querySelectorAll('img[alt="AI generated image"]');
-+      const imgs = document.querySelectorAll(
-+        'img[alt="AI generated image"], img[alt="Изображение, сгенерированное ИИ"], [id^="opener-aim-img-"] img'
-+      );
-       return Array.from(imgs).filter((img) => img.naturalWidth > 0);
-     }
-
-@@ -49,8 +96,12 @@
-
-         const base64Images = [];
-         for (const img of imgs) {
--          const data = await fetchImageAsBase64(img);
--          if (data) base64Images.push(data);
-+          try {
-+            const data = await fetchImageAsBase64(img);
-+            if (data) base64Images.push(data);
-+          } catch {
-+            // Other generated images can still be returned when one fetch fails.
-+          }
-         }
-
-         chrome.runtime.sendMessage({
-@@ -91,6 +142,26 @@
-       attempt();
++      return baseline;
      }
 
 -    extractAndSendImages();
-+    (async () => {
-+      let job;
-+      try {
-+        job = await waitForControl(async () => {
-+          const response = await chrome.runtime.sendMessage({ type: "AI_IMAGE_PROMPT" }).catch(() => null);
-+          return response?.received ? response : null;
-+        }, 3000, "image_tab_not_found");
-+      } catch {
-+        // Opening an AI Mode URL by hand must never submit a prompt.
-+        return;
-+      }
-+      try {
-+        if (typeof job.prompt === "string" && job.prompt.trim()) await submitInCanvas(job.prompt);
-+        extractAndSendImages();
-+      } catch (error) {
-+        chrome.runtime.sendMessage({
-+          type: "AI_IMAGE_RESULT",
-+          data: { images: [], error: error.message },
-+        });
-+      }
-+    })();
++    let data;
++    try {
++      const baseline = job.prompt ? await submitInCanvas(job.prompt) : job.baseline;
++      data = await imagegenCanvas.waitForImage(document, baseline, job.deadlineAt - 4000);
++    } catch (error) {
++      data = { images: [], error: error.message };
++    }
++    // Keep the result until the bridge acknowledges it.
++    while (Date.now() < job.deadlineAt) {
++      const result = await chrome.runtime.sendMessage({ type: "AI_IMAGE_RESULT", data }).catch(() => null);
++      if (result?.received || result?.error === "image_tab_not_found") break;
++      await new Promise((resolve) => setTimeout(resolve, 350));
++    }
      return; // Don't run text extraction
    }
+
+diff --git a/extension/imagegen-canvas.js b/extension/imagegen-canvas.js
+new file mode 100644
+index 0000000..7da7670
+--- /dev/null
++++ b/extension/imagegen-canvas.js
+@@ -0,0 +1,104 @@
++// Collect the result of the current Canvas request from its dedicated tab.
++globalThis.imagegenCanvas = (() => {
++  const generatedLabel = /(?:\bai[-\s]+generated(?:\s+image)?\b|\bimage\s+generated\s+by\s+ai\b|(?:сгенерирован\p{L}*|создан\p{L}*)[\s\p{P}]+(?:с помощью\s+)?(?:ии|искусственн\p{L}* интеллект\p{L}*))/iu;
++  const imageTypes = /^image\/(?:png|jpe?g|webp|gif|avif)$/i;
++
++  function parseSource(value, base) {
++    try {
++      const url = new URL(value, base);
++      if (url.protocol === "https:" || url.protocol === "blob:") return url;
++    } catch {}
++    return null;
++  }
++
++  function isGeneratedAsset(url) {
++    return url.protocol === "https:" &&
++      /^lh\d+\.googleusercontent\.com$/.test(url.hostname) &&
++      /^\/(?:gg(?:-dl|ms)?|rd-gg)\/[^/]/.test(url.pathname);
++  }
++
++  function sourceKey(url) {
++    if (!isGeneratedAsset(url)) return url.href;
++    // A thumbnail and an expanded image can point to the same asset.
++    return url.origin + url.pathname.replace(/=[a-z0-9_-]+$/i, "");
++  }
++
++  function candidates(doc) {
++    const found = new Map();
++    const scan = (root) => {
++      for (const img of root.querySelectorAll("img")) {
++        const labeled = generatedLabel.test(img.getAttribute("alt") || "") ||
++          generatedLabel.test(img.getAttribute("aria-label") || "") ||
++          generatedLabel.test(img.closest("[aria-label]:not(img)")?.getAttribute("aria-label") || "") ||
++          Boolean(img.closest('[id^="opener-aim-img-"]'));
++        const sources = [img.currentSrc, img.getAttribute("src"), img.getAttribute("data-src")];
++        for (const value of sources) {
++          if (!value) continue;
++          const url = parseSource(value, img.baseURI);
++          if (!url || (!labeled && !isGeneratedAsset(url))) continue;
++          if (url.protocol === "blob:" && url.origin !== img.ownerDocument.location.origin) continue;
++          const key = sourceKey(url);
++          const candidate = { key, url: url.href, loaded: img.naturalWidth >= 64 && img.naturalHeight >= 64 };
++          if (!found.has(key) || (candidate.loaded && !found.get(key).loaded)) found.set(key, candidate);
++        }
++      }
++      for (const frame of root.querySelectorAll("iframe")) {
++        try {
++          if (frame.contentDocument) scan(frame.contentDocument);
++        } catch {
++          // Cross-origin frames cannot be inspected by the page.
++        }
++      }
++    };
++    scan(doc);
++    return found;
++  }
++
++  async function fetchImage(candidate, deadline) {
++    const signal = AbortSignal.timeout(Math.max(1, Math.min(8000, deadline - Date.now())));
++    const response = await fetch(candidate.url, { credentials: "same-origin", signal });
++    if (!response.ok) return null;
++    const blob = await response.blob();
++    if (!blob.size || !imageTypes.test(blob.type)) return null;
++    const bitmap = await createImageBitmap(blob);
++    try {
++      if (bitmap.width < 64 || bitmap.height < 64) return null;
++    } finally {
++      bitmap.close();
++    }
++    return new Promise((resolve) => {
++      const reader = new FileReader();
++      reader.onload = () => resolve(reader.result);
++      reader.onerror = reader.onabort = () => resolve(null);
++      reader.readAsDataURL(blob);
++    });
++  }
++
++  async function waitForImage(doc, baseline, deadline, readImage = fetchImage) {
++    const known = new Set(baseline);
++    const attempted = new Map();
++    let sawCandidate = false;
++    while (Date.now() < deadline) {
++      const images = [...candidates(doc).values()].filter((item) => !known.has(item.key));
++      sawCandidate ||= images.length > 0;
++      images.sort((a, b) => Number(b.loaded) - Number(a.loaded));
++      for (const candidate of images) {
++        const now = Date.now();
++        if (now >= deadline) break;
++        if (now - (attempted.get(candidate.url) ?? -Infinity) < 1500) continue;
++        attempted.set(candidate.url, now);
++        try {
++          const image = await readImage(candidate, deadline);
++          if (image) return { images: [image], error: null };
++        } catch {
++          // Lazy URLs and transient fetch failures may become usable on the next scan.
++        }
++      }
++      const delay = Math.min(350, deadline - Date.now());
++      if (delay > 0) await new Promise((resolve) => setTimeout(resolve, delay));
++    }
++    return { images: [], error: sawCandidate ? "canvas_image_fetch_failed" : "canvas_image_not_found" };
++  }
++
++  return { candidates, waitForImage };
++})();
+diff --git a/extension/manifest.json b/extension/manifest.json
+index 05c450d..b9537cf 100644
+--- a/extension/manifest.json
++++ b/extension/manifest.json
+@@ -34,7 +34,7 @@
+   "content_scripts": [
+     {
+       "matches": ["https://www.google.com/search*"],
+-      "js": ["lib/turndown.js", "content.js"],
++      "js": ["lib/turndown.js", "imagegen-canvas.js", "content.js"],
+       "run_at": "document_idle",
+       "all_frames": true
+     }
