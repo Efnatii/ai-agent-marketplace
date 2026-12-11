@@ -33,6 +33,7 @@ sealed class EdgeReviewWindow : Window
     [DllImport("user32.dll")] private static extern bool GetWindowRect(IntPtr hwnd, out Rectangle rectangle);
     [DllImport("user32.dll")] private static extern bool IsWindowVisible(IntPtr hwnd);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int RegisterWindowMessage(string name);
+    [DllImport("dwmapi.dll")] private static extern int DwmGetWindowAttribute(IntPtr hwnd, int attribute, out uint value, int size);
 
     private readonly JavaScriptSerializer json = new JavaScriptSerializer();
     private readonly Image image = new Image();
@@ -91,6 +92,15 @@ sealed class EdgeReviewWindow : Window
         return desktop.GetWindowDesktopId(hwnd) == target && desktop.IsWindowOnCurrentVirtualDesktop(hwnd);
     }
 
+    private bool IsCloakedByShell()
+    {
+        const int dwmwaCloaked = 14;
+        const uint dwmCloakedShell = 2;
+        uint flags;
+        Marshal.ThrowExceptionForHR(DwmGetWindowAttribute(hwnd, dwmwaCloaked, out flags, sizeof(uint)));
+        return (flags & dwmCloakedShell) != 0;
+    }
+
     private void PrepareFirstFrame()
     {
         const uint noActivate = 0x0010, noZOrder = 0x0004, noSize = 0x0001, noMove = 0x0002;
@@ -124,7 +134,8 @@ sealed class EdgeReviewWindow : Window
         {
             try
             {
-                if (!IsWindowVisible(hwnd) || desktop.GetWindowDesktopId(hwnd) != target || IsCurrentDesktop()) return;
+                if (!IsWindowVisible(hwnd) || desktop.GetWindowDesktopId(hwnd) != target || IsCurrentDesktop() ||
+                    !IsCloakedByShell()) return;
             }
             catch (COMException) { return; }
             Rectangle staged;
@@ -133,7 +144,7 @@ sealed class EdgeReviewWindow : Window
             source.RemoveHook(protectPlacement);
             place.Stop();
             if (!SetWindowPos(hwnd, IntPtr.Zero, 96, 96, 0, 0, noActivate | noSize | noZOrder) ||
-                desktop.GetWindowDesktopId(hwnd) != target || IsCurrentDesktop())
+                desktop.GetWindowDesktopId(hwnd) != target || IsCurrentDesktop() || !IsCloakedByShell())
                 throw new InvalidOperationException("The viewer could not be positioned on the inactive test desktop.");
             await StartBrowser();
         };
