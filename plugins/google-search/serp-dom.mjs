@@ -1,5 +1,10 @@
 // Runs against a rendered search page or a response parsed without a tab.
-export function extractResults(mode, limit, document = globalThis.document, address = globalThis.location.href) {
+export function extractResults(mode, limit, document = globalThis.document, address = globalThis.location.href, frameId) {
+  if (frameId) {
+    document = globalThis.document.getElementById(frameId)?.contentDocument;
+    if (!document) return { status: "hidden_render_unavailable", results: [] };
+    address = document.location.href;
+  }
   const location = new URL(address);
   const provider = location.hostname.includes("google.") ? "google" : "yandex";
   const isNewsFeed = location.hostname === "news.google.com" && location.pathname === "/rss/search";
@@ -47,7 +52,7 @@ export function extractResults(mode, limit, document = globalThis.document, addr
     return inspect(rows.length ? "ok" : "no_results", { news_format: "rss" });
   }
   const heading = document.title;
-  if (/^\/(sorry|showcaptcha)(\/|$)/i.test(location.pathname) ||
+  if (/^\/(sorry|showcaptcha|sgsync)(\/|$)/i.test(location.pathname) ||
       /^(вы не робот|are you not a robot|unusual traffic)/i.test(heading) ||
       document.querySelector("form[action*='/captcha'], #captcha-form, input[name='rep']")) {
     return inspect("blocked");
@@ -60,7 +65,47 @@ export function extractResults(mode, limit, document = globalThis.document, addr
     return inspect("sign_in_required");
   }
 
-  if (provider === "google" && mode === "images") {
+  if (mode === "ai_overview") {
+    const selector = provider === "google"
+      ? "[data-attrid='AIOverview'], [data-attrid='wa:/description'][data-sgrd], [data-subtree='mfc'], .Y3BBE, .wDYxhc[data-md='61'] [data-snt]"
+      : ".GenerativeSearch, [data-fast-name='generative_search'], [data-fast-name='neuro'], .NeuroAnswer, .FuturisSearch, .GenerativeSnippet";
+    const response = document.querySelector(selector);
+    if (!response) return inspect("loading");
+    const clean = response.cloneNode(true);
+    clean.querySelectorAll("button, script, style, form, [hidden], [aria-hidden=true]").forEach(node => node.remove());
+    const answer = text(clean, 10000);
+    if (answer.length < 60) return inspect("loading");
+    for (const link of response.querySelectorAll("a[href]")) {
+      const url = safeUrl(link.getAttribute("href"));
+      if (url && new URL(url).hostname !== location.hostname) add({ title: text(link, 250) || new URL(url).hostname, url });
+    }
+    return inspect("ok", { answer });
+  } else if (mode === "maps") {
+    const selector = provider === "google" ? "a[href*='/maps/place/']" :
+      "a[href*='/maps/org/'], .search-business-snippet-view__title a[href]";
+    for (const link of document.querySelectorAll(selector)) {
+      const title = flatten(link.getAttribute("aria-label") || text(link), 250);
+      if (title) add({ title, url: safeUrl(link.getAttribute("href")) });
+    }
+  } else if (mode === "scholar") {
+    for (const card of document.querySelectorAll(".gs_r")) {
+      const link = card.querySelector(".gs_rt a[href]");
+      if (link) add({ title: text(link, 250), url: safeUrl(link.getAttribute("href")),
+        snippet: text(card.querySelector(".gs_rs")), authors: text(card.querySelector(".gs_a"), 350) });
+    }
+  } else if (mode === "patents") {
+    for (const item of document.querySelectorAll("search-result-item, article[itemprop='result']")) {
+      const anchor = item.querySelector("a[href*='/patent/']");
+      if (anchor) add({ title: text(item.querySelector("h3, h4, [itemprop=title]") ?? anchor, 250),
+        url: safeUrl(anchor.getAttribute("href")), snippet: text(item.querySelector("[itemprop=abstract]")) });
+    }
+  } else if (mode === "shopping") {
+    for (const item of document.querySelectorAll("[data-sh-pr], [data-product-id], .sh-dgr__grid-result, [data-docid][data-offer-id]")) {
+      const anchor = item.querySelector("a[href]");
+      const title = text(item.querySelector("h3, h4, [role=heading]") ?? anchor, 250);
+      if (title && anchor) add({ title, url: safeUrl(anchor.getAttribute("href")), snippet: text(item, 450) });
+    }
+  } else if (provider === "google" && ["images", "lens"].includes(mode)) {
     for (const node of document.querySelectorAll("a[href*='/imgres?'], [data-iurl], [data-docid][data-lpage], img.YQ4gaf, img.rg_i")) {
       const tile = node.closest("[data-docid], [data-iurl], a[href*='/imgres?']") ?? node;
       const img = tile.matches("img") ? tile : tile.querySelector("img");
@@ -80,7 +125,21 @@ export function extractResults(mode, limit, document = globalThis.document, addr
         preview_url: href,
       });
     }
-  } else if (provider === "yandex" && mode === "images") {
+  } else if (provider === "yandex" && ["images", "reverse_image"].includes(mode)) {
+    if (mode === "reverse_image") {
+      for (const link of document.querySelectorAll("a.CbirObjectResponse-Thumb, a.CbirSimilarList-ThumbImage, a.CbirSites-ItemThumb")) {
+        const href = safeUrl(link.getAttribute("href"));
+        if (!href) continue;
+        const target = new URL(href);
+        const img = link.querySelector("img");
+        const title = img?.alt || link.closest("[class*='CbirObjectResponse']")?.querySelector("h2")?.textContent;
+        const thumbnail = media(img) || safeUrl(img?.getAttribute("data-src"));
+        const image = safeUrl(target.searchParams.get("img_url"));
+        if (target.hostname === location.hostname && !image && !thumbnail) continue;
+        add({ title: flatten(title, 250), url: target.hostname === location.hostname ? undefined : href,
+          image_url: image, preview_url: href, thumbnail_url: thumbnail });
+      }
+    }
     for (const tile of document.querySelectorAll("a.ImagesContentImage-Cover, a[href*='img_url='][href*='rpt=simage']")) {
       const container = tile.closest("[class*='ImagesContentImage-Root'], [class*='ImagesContentImage-Item']") ??
         tile.parentElement;
@@ -90,6 +149,23 @@ export function extractResults(mode, limit, document = globalThis.document, addr
       add({ title: flatten(img?.alt || tile.getAttribute("aria-label") || source?.title, 250),
         url: safeUrl(source?.getAttribute("href")), preview_url: safeUrl(preview.href),
         image_url: safeUrl(preview.searchParams.get("img_url")), thumbnail_url: media(img) });
+    }
+    if (rows.length < limit && mode === "images") {
+      for (const root of document.querySelectorAll("[id^='ImagesApp-'][data-state]")) {
+        let items;
+        try { items = JSON.parse(root.getAttribute("data-state"))?.initialState?.serpList?.items?.entities; }
+        catch { continue; }
+        for (const item of Object.values(items ?? {})) {
+          if (!item || item.censored || !item.origUrl) continue;
+          const image = safeUrl(item.origUrl);
+          if (!image) continue;
+          const preview = safeUrl(item.url);
+          const matches = preview && new URL(preview).searchParams.get("img_url") === image;
+          add({ title: flatten(item.alt || item.snippet?.title, 250), url: safeUrl(item.snippet?.url),
+            image_url: image, preview_url: matches ? preview : undefined });
+          if (rows.length === limit) break;
+        }
+      }
     }
   } else if (provider === "yandex" && mode === "videos") {
     for (const tile of document.querySelectorAll("a.VideoSnippet-Title")) {
@@ -124,7 +200,7 @@ export function extractResults(mode, limit, document = globalThis.document, addr
     if (answer) {
       const content = answer.cloneNode(true);
       content.querySelectorAll("button, [data-snt], [aria-hidden=true], [hidden], script, style, form").forEach(el => el.remove());
-      const answerText = text(content, 10000);
+      const answerText = text(content, 10000).replace(/\[(?:Начало|Конец) выделения\]/gu, "").replace(/\s+/gu, " ").trim();
       if (answerText.length >= 100) {
         const citations = answer.closest("[data-subtree='aimc']") ?? answer;
         for (const anchor of citations.querySelectorAll("a[href]")) {
@@ -153,6 +229,7 @@ export function extractResults(mode, limit, document = globalThis.document, addr
         if (source) add({ title: text(title, 250), source_url: source, snippet: text(snippet) });
       } else if (resultUrl) {
         const link = new URL(resultUrl);
+        if (/^yabs\.yandex\./iu.test(link.hostname) && link.pathname.startsWith("/count/")) continue;
         if (link.hostname === location.hostname && link.pathname.replace(/\/$/u, "") === "/search") continue;
         add({ title: text(title, 250), url: resultUrl, snippet: text(snippet) });
       }

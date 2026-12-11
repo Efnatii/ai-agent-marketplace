@@ -1,6 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { createServer } from "node:http";
-import { bridgeJob, bridgeStatuses, defaultPort as port, extensionId, maxGoogleAccount, protocolVersion } from "./bridge-contract.mjs";
+import { bridgeJob, bridgeStatuses, defaultPort, extensionId, isAssistant, maxGoogleAccount, protocolVersion } from "./bridge-contract.mjs";
+
+const port = Number(process.env.CODEX_SEARCH_PORT ?? defaultPort);
+if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error("Invalid CODEX_SEARCH_PORT");
 
 const extensionOrigin = "chrome-extension://" + extensionId;
 const peers = new Map();
@@ -51,14 +54,17 @@ const server = createServer(async (request, response) => {
       "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type" });
     return response.end();
   }
-  if (request.method === "GET" && request.url === "/health" && (native || isExtension ||
-      (!request.headers.origin && !request.headers["sec-fetch-mode"] && !request.headers["sec-fetch-site"]))) {
+  const popupHealth = isExtension && request.method === "POST" && request.url === "/extension/health";
+  if (popupHealth || (request.method === "GET" && request.url === "/health" && (native || isExtension ||
+      (!request.headers.origin && !request.headers["sec-fetch-mode"] && !request.headers["sec-fetch-site"])))) {
     const connected = activePeers();
     const info = connected.length === 1 ? peers.get(connected[0]) : {};
     return send(response, 200, {
       status: connected.length === 1 ? "ready" : connected.length ? "multiple_extensions" : "extension_disconnected",
       extension_connected: connected.length === 1, connected_profiles: connected.length, port,
       extension_version: info.extensionVersion, google_accounts: info.googleAccounts, google_account: info.googleAccount,
+      yandex_accounts: info.yandexAccounts, yandex_account: info.yandexAccount,
+      default_visibility: info.visibility, yandex_refresh: info.yandexRefreshStatus,
     }, isExtension);
   }
   if (request.method !== "POST" || (!isExtension && !native)) {
@@ -74,7 +80,7 @@ const server = createServer(async (request, response) => {
       });
       if (jobs.size >= maxJobs) return send(response, 429, { status: "bridge_busy", results: [] });
       const id = randomUUID();
-      const timeout = input.mode === "ai_mode" ? 53000 : input.mode === "news" ? 45000 : 34000;
+      const timeout = isAssistant(input.mode) ? 59000 : input.mode === "news" ? 45000 : 34000;
       const timer = setTimeout(() => finish(id, { status: "bridge_timeout", results: [] }), timeout);
       jobs.set(id, { input, peer: connected[0], claimed: false, response, timer });
       response.on("close", () => {
@@ -98,7 +104,13 @@ const server = createServer(async (request, response) => {
       if (request.url === "/extension/poll") {
         const googleAccounts = Array.isArray(input.googleAccounts)
           ? [...new Set(input.googleAccounts.filter(n => Number.isInteger(n) && n >= 0 && n <= maxGoogleAccount))] : [];
-        peers.set(peer, { seen: Date.now(), googleAccounts,
+        const yandexAccounts = Array.isArray(input.yandexAccounts)
+          ? [...new Set(input.yandexAccounts.filter(n => Number.isInteger(n) && n >= 0 && n <= 9))] : [];
+        peers.set(peer, { seen: Date.now(), googleAccounts, yandexAccounts,
+          yandexAccount: yandexAccounts.includes(input.yandexAccount) ? input.yandexAccount : undefined,
+          visibility: ["auto", "visible", "hidden", "direct"].includes(input.visibility) ? input.visibility : "auto",
+          yandexRefreshStatus: ["pending", "ok", "empty", "failed", "switch_required"].includes(input.yandexRefreshStatus)
+            ? input.yandexRefreshStatus : undefined,
           googleAccount: googleAccounts.includes(input.googleAccount) ? input.googleAccount : undefined,
           extensionVersion: typeof input.extensionVersion === "string" && /^\d+\.\d+\.\d+$/u.test(input.extensionVersion)
             ? input.extensionVersion : undefined });
@@ -113,15 +125,29 @@ const server = createServer(async (request, response) => {
         return send(response, 409, { status: "unknown_job" }, true);
       }
       const { status, results, answer, visibility, google_account, hidden_transport, news_format, tab_check } = input.result;
+      if (job.input.mode === "refresh_accounts") {
+        const accounts = Array.isArray(input.result.accounts)
+          ? input.result.accounts.filter(n => Number.isInteger(n) && n >= 0 && n <= 9) : [];
+        const selected = input.result.current_account;
+        const refresh = input.result.refresh_status;
+        finish(input.id, { status, results: [], accounts, current_account: accounts.includes(selected) ? selected : null,
+          refresh_status: ["ok", "empty", "failed", "switch_required"].includes(refresh) ? refresh : "failed" });
+        return send(response, 200, { status: "accepted" }, true);
+      }
       const tabCounts = {};
-      if (job.input.visibility === "hidden") {
+      if (visibility === "hidden") {
         for (const key of ["created", "new_tabs"]) {
           if (Number.isSafeInteger(tab_check?.[key]) && tab_check[key] >= 0) tabCounts[key] = tab_check[key];
         }
       }
       finish(input.id, { status, results: Array.isArray(results) ? results.slice(0, job.input.limit) : [],
         ...(["visible", "hidden"].includes(visibility) ? { visibility } : {}),
-        ...(["offscreen", "existing_tab"].includes(hidden_transport) ? { hidden_transport } : {}),
+        ...(["offscreen", "existing_tab", "same_origin_frame"].includes(hidden_transport) ? { hidden_transport } : {}),
+        ...(job.input.provider === "yandex-search" && Number.isInteger(input.result.yandex_account) &&
+          input.result.yandex_account >= 0 && input.result.yandex_account <= 9
+          ? { yandex_account: input.result.yandex_account } : {}),
+        ...(job.input.mode === "chat" && /^[a-f0-9-]{36}$/u.test(input.result.conversation_id ?? "")
+          ? { conversation_id: input.result.conversation_id } : {}),
         ...(job.input.mode === "news" && news_format === "rss" ? { news_format } : {}),
         ...(Object.keys(tabCounts).length ? { tab_check: tabCounts } : {}),
         ...(job.input.provider === "google-search" && Number.isInteger(google_account) && google_account >= 0 && google_account <= maxGoogleAccount

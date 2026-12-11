@@ -1,16 +1,22 @@
-import { defaultPort } from "./bridge-contract.mjs";
+import { defaultPort, localEndpoint } from "./bridge-contract.mjs";
 
-const element = id => document.getElementById(id);
-const enabled = element("enabled");
-const refresh = element("refresh");
-const notice = element("notice");
-const accountList = element("accounts");
-const initials = name => Array.from(name.trim())[0]?.toUpperCase() ?? "G";
-const messages = {
-  pending: "Проверяю аккаунты текущего профиля…",
-  empty: "Аккаунты не обнаружены. Проверьте вход в Google и обновите список.",
-  failed: "Список не обновился. Попробуйте ещё раз.",
+const el = id => document.getElementById(id);
+const enabled = el("enabled");
+const refresh = el("refresh");
+const notice = el("notice");
+const accountList = el("accounts");
+const form = el("preferences");
+const settings = el("settings");
+const providers = { google: "Google", yandex: "Яндекс" };
+const hints = {
+  auto: "Обычный поиск работает в фоне, если браузер это позволяет. Диалоги открываются на экране.",
+  visible: "Страница откроется в активной вкладке. После получения ответа мост закроет её.",
+  hidden: "Мост не откроет вкладку. Для диалогов может потребоваться активная страница.",
+  direct: "Codex запросит публичную выдачу без аккаунта. Для чата выберите режим через мост.",
 };
+let provider = "google";
+let connectionId = 0;
+let renderId = 0;
 
 function create(tag, className, value) {
   const node = document.createElement(tag);
@@ -19,66 +25,179 @@ function create(tag, className, value) {
   return node;
 }
 
+function details(account) {
+  const name = account.name || account.email || account.login;
+  return { name, email: account.email || account.login || "", initial: Array.from(name)[0].toUpperCase() };
+}
+
+function showMessage(message, error = false) {
+  notice.dataset.error = String(error);
+  notice.textContent = message;
+}
+
 async function renderAccounts() {
-  const { googleAccounts = [], googleAccount, googleRefreshStatus } =
-    await chrome.storage.local.get(["googleAccounts", "googleAccount", "googleRefreshStatus"]);
-  const selected = googleAccounts.find(account => account.index === googleAccount);
-  element("selected-avatar").textContent = selected ? initials(selected.name) : "G";
-  element("selected-name").textContent = selected?.name ?? "Аккаунт по умолчанию";
-  element("selected-email").textContent = selected?.email ?? "";
-  element("account-count").textContent = String(googleAccounts.length);
-  refresh.disabled = googleRefreshStatus === "pending";
-  notice.textContent = messages[googleRefreshStatus] ?? (googleAccounts.length ? "" : "Нажмите ↻ для поиска аккаунтов.");
-  accountList.replaceChildren(...googleAccounts.map(account => {
+  const id = ++renderId;
+  const keys = ["Accounts", "Account", "RefreshStatus"].map(key => provider + key);
+  const state = await chrome.storage.local.get(keys);
+  if (id !== renderId) return;
+  const accounts = state[keys[0]] ?? [];
+  const selected = accounts.find(account => account.index === state[keys[1]]);
+  const status = state[keys[2]];
+  const focused = accountList.contains(document.activeElement) ? document.activeElement.dataset.index : null;
+  for (const button of document.querySelectorAll("[data-provider]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.provider === provider));
+  }
+  el("accounts-title").textContent = "Аккаунты " + (provider === "google" ? "Google" : "Яндекса");
+  el("account-count").textContent = String(accounts.length);
+  el("summary").hidden = !selected;
+  if (selected) {
+    const { initial, name, email } = details(selected);
+    el("selected-avatar").textContent = initial;
+    el("selected-name").textContent = name;
+    el("selected-email").textContent = email === name ? "" : email;
+    el("selected-slot").textContent = "#" + selected.index;
+    el("summary").title = name + " · " + email;
+  }
+  el("login").textContent = provider === "google" ? "Войти в другой аккаунт Google" : "Открыть Яндекс ID";
+  refresh.disabled = status === "pending";
+  refresh.setAttribute("aria-busy", String(refresh.disabled));
+  refresh.title = "Обновить аккаунты " + providers[provider];
+  const messages = {
+    pending: "Проверяю аккаунты…",
+    empty: "Войдите в аккаунт и обновите список.",
+    failed: "Не удалось обновить список. Проверьте вход и повторите попытку.",
+    switch_required: "Смените профиль в Яндекс ID и обновите список.",
+  };
+  showMessage(messages[status] ?? (accounts.length ? "" : "Чтобы найти аккаунты, нажмите кнопку обновления."),
+    status === "failed");
+  accountList.replaceChildren(...accounts.map(account => {
     const row = create("button", "account-button");
-    const active = account.index === googleAccount;
+    const { initial, name, email } = details(account);
+    const active = selected === account;
     row.type = "button";
+    row.title = name + " · " + email;
+    row.dataset.index = String(account.index);
     row.setAttribute("aria-pressed", String(active));
-    const copy = create("span", "account-copy");
-    copy.append(create("strong", "", account.name), create("span", "secondary", account.email));
-    copy.lastElementChild.style.display = "block";
-    row.append(create("span", "avatar", initials(account.name)), copy,
-      create("span", "slot", active ? "Выбран" : `#${account.index}`));
-    row.addEventListener("click", () => chrome.storage.local.set({ googleAccount: account.index }));
+    const copy = create("span", "grow");
+    copy.append(create("strong", "", name), create("span", "secondary", email === name ? "" : email));
+    row.append(create("span", "avatar", initial), copy, create("span", "slot", active ? "✓" : "#" + account.index));
+    row.addEventListener("click", async () => {
+      if (active) return;
+      if (provider === "google") await chrome.storage.local.set({ googleAccount: account.index });
+      else await request("select-yandex-account", account.index);
+    });
     return row;
   }));
+  if (focused !== null) accountList.querySelector('[data-index="' + focused + '"]')?.focus();
+}
+
+async function health(endpoint) {
+  const response = await fetch(endpoint + "/extension/health", {
+    method: "POST", signal: AbortSignal.timeout(1600), redirect: "error",
+  });
+  const result = await response.json();
+  if (!response.ok || result.protocol !== 1 || typeof result.extension_connected !== "boolean" ||
+      String(result.port) !== new URL(endpoint).port) throw new Error("bridge");
+  return result;
 }
 
 async function renderConnection() {
-  const { enabled: saved } = await chrome.storage.local.get("enabled");
-  enabled.checked = saved !== false;
+  const id = ++connectionId;
+  const saved = await chrome.storage.local.get(["enabled", "endpoint", "visibility"]);
+  if (id !== connectionId) return;
+  enabled.checked = saved.enabled !== false;
+  el("mode-label").textContent = Array.from(el("visibility").options)
+    .find(option => option.value === (saved.visibility ?? "auto"))?.textContent ?? "";
   let state = "off";
   let label = "Приём запросов выключен";
   if (enabled.checked) {
-    state = "disconnected";
-    label = "Локальный мост недоступен";
     try {
-      const response = await fetch(`http://127.0.0.1:${defaultPort}/health`, { signal: AbortSignal.timeout(1500) });
-      const { status } = await response.json();
-      state = status;
+      const result = await health(localEndpoint(saved.endpoint));
+      state = result.status;
       label = ({ ready: "Подключено к Codex", multiple_extensions: "Активно несколько профилей",
-        extension_disconnected: "Ожидаю подключения" })[status] ?? label;
-    } catch {}
+        extension_disconnected: "Ожидаю подключения" })[state] ?? "Проверьте адрес моста";
+    } catch {
+      state = "disconnected";
+      label = "Мост недоступен. Проверьте настройки";
+    }
   }
-  element("dot").dataset.state = state;
-  element("connection-text").textContent = label;
+  if (id !== connectionId) return;
+  el("dot").dataset.state = state;
+  if (el("connection-text").textContent !== label) el("connection-text").textContent = label;
 }
 
-refresh.addEventListener("click", async () => {
+async function request(type, index) {
+  const current = provider;
   try {
-    const reply = await chrome.runtime.sendMessage({ type: "refresh-google-accounts" });
-    if (!reply?.accepted) notice.textContent = "Дождитесь окончания поискового запроса.";
+    const reply = await chrome.runtime.sendMessage({ type, index });
+    if (!reply?.accepted && provider === current) showMessage("Дождитесь окончания текущего запроса.");
   } catch {
-    notice.textContent = messages.failed;
+    if (provider === current) showMessage("Расширение недоступно. Откройте меню заново.", true);
   }
-});
+}
+
+function describeVisibility() {
+  el("visibility-description").textContent = hints[el("visibility").value];
+}
+
+async function preferences(open) {
+  if (open) {
+    const state = await chrome.storage.local.get(["endpoint", "visibility"]);
+    el("endpoint").value = state.endpoint ?? "http://127.0.0.1:" + defaultPort;
+    el("visibility").value = state.visibility ?? "auto";
+    describeVisibility();
+    el("settings-status").textContent = "";
+  }
+  form.hidden = !open;
+  el("profiles").hidden = open;
+  refresh.hidden = open;
+  settings.setAttribute("aria-expanded", String(open));
+  (open ? el("endpoint") : settings).focus();
+}
+
+for (const button of document.querySelectorAll("[data-provider]")) {
+  button.addEventListener("click", async () => {
+    provider = button.dataset.provider;
+    await chrome.storage.local.set({ popupProvider: provider });
+    await renderAccounts();
+  });
+}
+el("login").addEventListener("click", () => chrome.tabs.create({ active: true,
+  url: provider === "google" ? "https://accounts.google.com/AddSession" : "https://id.yandex.ru/" }));
+refresh.addEventListener("click", () => request("refresh-" + provider + "-accounts"));
 enabled.addEventListener("change", async () => {
   await chrome.storage.local.set({ enabled: enabled.checked });
   await renderConnection();
 });
-chrome.storage.onChanged.addListener(changes => {
-  if (changes.googleAccounts || changes.googleAccount || changes.googleRefreshStatus) void renderAccounts();
+settings.addEventListener("click", () => preferences(form.hidden));
+el("cancel").addEventListener("click", () => preferences(false));
+el("visibility").addEventListener("change", describeVisibility);
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+  const endpoint = localEndpoint(el("endpoint").value.trim());
+  const status = el("settings-status");
+  if (!endpoint) {
+    status.textContent = "Укажите адрес вида http://127.0.0.1:15552 с портом от 1024 до 65535.";
+    el("endpoint").focus();
+    return;
+  }
+  const saved = await chrome.storage.local.get("endpoint");
+  if (endpoint !== localEndpoint(saved.endpoint)) {
+    try { await health(endpoint); }
+    catch {
+      status.textContent = "Мост по этому адресу не ответил. Сохранён прежний адрес.";
+      return;
+    }
+  }
+  if (form.hidden) return;
+  await chrome.storage.local.set({ endpoint, visibility: el("visibility").value });
+  await preferences(false);
+  await renderConnection();
 });
-element("version").textContent = chrome.runtime.getManifest().version;
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === "local" && Object.keys(changes).some(key => key.startsWith(provider))) void renderAccounts();
+});
+if ((await chrome.storage.local.get("popupProvider")).popupProvider === "yandex") provider = "yandex";
+el("version").textContent = chrome.runtime.getManifest().version;
 await Promise.all([renderAccounts(), renderConnection()]);
-setInterval(renderConnection, 1800);
+setInterval(renderConnection, 2200);

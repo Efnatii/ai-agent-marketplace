@@ -1,0 +1,74 @@
+import { DOMParser } from "./vendor/linkedom.mjs";
+import { allowedPage } from "./bridge-contract.mjs";
+import { extractResults } from "./serp-dom.mjs";
+
+export async function suggestions(provider, query, limit) {
+  const google = provider === "google-search";
+  const url = new URL(google ? "https://www.google.com/complete/search?client=firefox" :
+    "https://suggest.yandex.ru/suggest-ya.cgi?v=4");
+  url.searchParams.set(google ? "q" : "part", query);
+  try {
+    const response = await fetch(url, { signal: AbortSignal.timeout(8000), redirect: "error", credentials: "omit" });
+    if (!response.ok) return { status: [403, 429].includes(response.status) ? "blocked" : "direct_unavailable", results: [] };
+    const data = await response.json();
+    if (!Array.isArray(data?.[1])) return { status: "layout_unrecognized", results: [] };
+    const items = data[1].filter(item => typeof item === "string" && item.trim() && item.length <= 1500);
+    const results = [...new Set(items)].slice(0, limit).map(title => {
+      const search = new URL(google ? "https://www.google.com/search" : "https://yandex.ru/search/");
+      search.searchParams.set(google ? "q" : "text", title);
+      return { title, url: search.href };
+    });
+    return { status: results.length ? "ok" : "no_results", results };
+  } catch {
+    return { status: "direct_unavailable", results: [] };
+  }
+}
+
+export function parsePage(mode, limit, html, address) {
+  const format = new URL(address).pathname === "/rss/search" ? "text/xml" : "text/html";
+  const page = new DOMParser().parseFromString(html, format);
+  const { location, ...result } = extractResults(mode, limit, page, address);
+  if (result.status === "loading") result.status = mode === "ai_overview" ? "ai_answer_unavailable" : "layout_unrecognized";
+  return result;
+}
+
+export async function directSearch(provider, address, args) {
+  const failure = status => ({ status, results: [] });
+  const signal = AbortSignal.timeout(14000);
+  let target = new URL(address);
+  if (args.mode === "news") {
+    const locale = new Intl.Locale(args.language || Intl.DateTimeFormat().resolvedOptions().locale);
+    const lang = locale.language;
+    const region = (args.country || locale.maximize().region || "US").toUpperCase();
+    target = new URL("https://news.google.com/rss/search");
+    target.search = new URLSearchParams({ q: args.query, hl: lang + "-" + region, gl: region, ceid: region + ":" + lang });
+  }
+  try {
+    for (let redirects = 0; redirects < 5; redirects++) {
+      if (!allowedPage(provider, target.href)) return failure("direct_unavailable");
+      if (target.hostname === "consent.google.com") return failure("consent_required");
+      if (/^(accounts|passport)\./u.test(target.hostname)) return failure("sign_in_required");
+      const response = await fetch(target, { signal, redirect: "manual", credentials: "omit" });
+      if (response.status >= 300 && response.status < 400 && response.headers.has("location")) {
+        await response.body?.cancel();
+        target = new URL(response.headers.get("location"), target);
+        continue;
+      }
+      if (!response.ok || !response.body) {
+        await response.body?.cancel();
+        return failure([403, 429].includes(response.status) ? "blocked" : "direct_unavailable");
+      }
+      const chunks = [];
+      let size = 0;
+      for await (const chunk of response.body) {
+        size += chunk.length;
+        if (size > 8_000_000) return failure("layout_unrecognized");
+        chunks.push(chunk);
+      }
+      return parsePage(args.mode, args.limit, Buffer.concat(chunks).toString("utf8"), target.href);
+    }
+  } catch {
+    return failure(signal.aborted ? "direct_timeout" : "direct_unavailable");
+  }
+  return failure("direct_unavailable");
+}

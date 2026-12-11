@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { bridgeJob } from "../plugins/google-search/bridge-contract.mjs";
+import { parsePage } from "../plugins/google-search/direct.mjs";
+import { localEndpoint } from "../plugins/google-search/bridge-contract.mjs";
 
 const activeOnly = new Error("extension-created tabs must be active");
 const scenario = {
@@ -38,6 +40,7 @@ test("regular Chromium still uses an inactive tab", async () => {
 test("strict hidden search reads results through an existing tab without creating one", async () => {
   Object.assign(scenario, { failure: activeOnly, calls: [] });
   const yandex = "https://yandex.ru/search/?text=Python";
+  chrome.storage.local.get = async () => ({});
   const original = { id: 8, url: "https://yandex.ru/" };
   const listeners = new Set();
   chrome.tabs.query = async () => [original];
@@ -90,4 +93,29 @@ test("the relay scopes visibility and account selection to valid search jobs", (
   assert.equal(bridgeJob({ ...google, visibility: "invisible" }), false);
   assert.equal(bridgeJob({ ...google, google_account: 12 }), false);
   assert.equal(bridgeJob({ ...yandex, visibility: "visible", google_account: 0 }), false);
+  assert.equal(bridgeJob({ ...google, yandex_account: 1 }), false);
+  assert.equal(bridgeJob({ ...yandex, yandex_account: 1 }), true);
+  assert.equal(bridgeJob({ ...yandex, visibility: "direct" }), false);
+});
+
+test("Yandex ad redirects cannot occupy the organic result limit", () => {
+  const page = '<div class="serp-item"><a href="https://yabs.yandex.ru/count/ad"><h2>Промо</h2></a></div>' +
+    '<div class="serp-item"><a href="https://docs.python.org/"><h2>Документация</h2></a></div>';
+  const result = parsePage("web", 1, page, "https://yandex.ru/search/?text=Python");
+  assert.equal(result.results[0].url, "https://docs.python.org/");
+});
+
+test("settings only permit a loopback bridge and valid port", () => {
+  assert.equal(localEndpoint("http://127.0.0.1:15552/"), "http://127.0.0.1:15552");
+  for (const address of ["https://example.test", "http://127.0.0.1:65536", "http://127.0.0.1:3000/path"]) {
+    assert.equal(localEndpoint(address), null);
+  }
+});
+
+test("chat cannot send a prompt to a substituted origin or URL", () => {
+  const job = { provider: "google-search", mode: "chat", url: "https://gemini.google.com/app", prompt: "test", limit: 1 };
+  assert.equal(bridgeJob(job), true);
+  assert.equal(bridgeJob({ ...job, url: "https://gemini.google.com/app?redirect=example.test" }), false);
+  assert.equal(bridgeJob({ ...job, url: "https://alice.yandex.ru/" }), false);
+  assert.equal(bridgeJob({ ...job, prompt: "" }), false);
 });

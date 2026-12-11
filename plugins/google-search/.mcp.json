@@ -5,8 +5,8 @@
       "args": ["./server.mjs"],
       "cwd": ".",
       "startup_timeout_sec": 12,
-      "tool_timeout_sec": 60,
-      "env_vars": ["CODEX_SEARCH_BROWSER", "LOCALAPPDATA", "ProgramFiles", "ProgramFiles(x86)"]
+      "tool_timeout_sec": 70,
+      "env_vars": ["CODEX_SEARCH_PORT"]
     }
   }
 }

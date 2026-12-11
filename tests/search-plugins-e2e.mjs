@@ -24,7 +24,8 @@ const shared = ["browser.mjs", "serp-dom.mjs", "search-mcp.mjs", "bridge-client.
   "relay.mjs", "extension/manifest.json", "extension/worker.mjs", "extension/popup.html",
   "extension/popup.mjs", "extension/popup.css", "extension/icon.png", "extension/bridge-contract.mjs",
   "extension/serp-dom.mjs", "extension/google-accounts.mjs", "extension/hidden-search.mjs",
-  "extension/offscreen.html", "extension/offscreen.mjs"];
+  "extension/offscreen.html", "extension/offscreen.mjs", "extension/yandex-accounts.mjs",
+  "extension/assistant.mjs", "direct.mjs", "vendor/linkedom.mjs", "vendor/linkedom.LICENSE"];
 const versions = new Map();
 const packages = new Map();
 let app;
@@ -137,10 +138,12 @@ try {
   console.log("Verified bridge unavailable, extension disconnected, and foreign origin rejected.");
   for (const id of ids) {
     const server = resultServers.get(id);
-    assert.deepEqual(Object.keys(server.tools).sort(), ["capabilities", "read_saved_page", "search", "search_link"]);
+    assert.deepEqual(Object.keys(server.tools).sort(),
+      ["capabilities", "read_saved_page", "refresh_accounts", "search", "search_link", "suggest"]);
+    assert.equal((await invoke(id, "refresh_accounts", {})).status, "extension_disconnected");
     assert.equal(server.serverInfo.version, versions.get(id));
     const config = await invoke(id, "capabilities", {});
-    assert.equal(config.browser_available, true);
+    assert.equal(config.browser_available, false);
     const link = await invoke(id, "search_link", { query: "КЭАЗ A&B", page: 2, site: "keaz.ru", file_type: "pdf" });
     const url = new URL(link.search_url);
     const query = url.searchParams.get(id === "google-search" ? "q" : "text");
@@ -155,7 +158,8 @@ try {
       const manualLink = await invoke(id, "search_link", input);
       assert.equal(manualLink.status, "ok");
       assert.match(manualLink.search_url, /^https:\/\//u);
-      assert.equal((await invoke(id, "search", input)).status, "invalid_arguments");
+      assert.ok(config.search_modes.includes(mode));
+      assert.equal((await invoke(id, "search", input)).status, "extension_disconnected");
     }
     assert.equal((await invoke(id, "search", { query: " ", limit: 0 })).status, "invalid_arguments");
     const invalidFile = await invoke(id, "read_saved_page", { query: "Python", html_path: "relative.html" });

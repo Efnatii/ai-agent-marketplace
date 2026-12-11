@@ -1,8 +1,7 @@
 import { createInterface } from "node:readline";
 import { open } from "node:fs/promises";
 import { isAbsolute } from "node:path";
-import { findBrowser, scanSavedPage, withBrowser } from "./browser.mjs";
-import { extractResults } from "./serp-dom.mjs";
+import { directSearch, parsePage, suggestions } from "./direct.mjs";
 import { bridgeHealth, bridgeSearch } from "./bridge-client.mjs";
 import { maxGoogleAccount, searchVisibilities } from "./bridge-contract.mjs";
 
@@ -11,9 +10,15 @@ const guidance = {
   consent_required: "Поисковик ожидает согласия в браузере. Откройте search_url.",
   sign_in_required: "Режим требует входа в аккаунт. Откройте search_url.",
   no_results: "Поисковик сообщил, что результатов нет.",
-  browser_missing: "Установите Chromium, Chrome или Edge либо укажите CODEX_SEARCH_BROWSER.",
-  client_missing: "Для поиска по Google Новостям нужен curl.",
-  browser_failed: "Отдельный браузер не запустился или потерял соединение.",
+  yandex_account_unavailable: "Обновите список аккаунтов Яндекса в меню моста.",
+  yandex_switch_required: "В меню моста выберите профиль Яндекса и подтвердите вход в Яндекс ID.",
+  conversation_unavailable: "Диалог недоступен для этого профиля. Начните новый чат.",
+  chat_input_unavailable: "Поле или кнопка отправки чата недоступны.",
+  chat_response_timeout: "Запрос отправлен. Подтвердить готовность ответа за отведённое время не удалось.",
+  ai_answer_unavailable: "Поисковик не показал готовый ответ ИИ на этот запрос.",
+  hidden_render_unavailable: "Для этого запроса нужен доступ к отрисованной странице.",
+  direct_unavailable: "Публичная страница не вернула данные для этого режима.",
+  direct_timeout: "Публичная страница не ответила за отведённое время.",
   bridge_unavailable: "Локальный поисковый мост не запущен. Инструкция находится в README плагина.",
   extension_disconnected: "Загрузите расширение «Поисковый мост Codex» в выбранном браузере и откройте его профиль.",
   multiple_extensions: "Оставьте приём запросов включённым в одном профиле браузера.",
@@ -39,7 +44,8 @@ export function plugin(provider) {
     ...provider.filters,
     page: { type: "integer", minimum: 1, maximum: 10, default: 1 },
   };
-  const linkSchema = schema(searchFields, ["query"]);
+  const linkSchema = schema({ ...searchFields, mode: { ...searchFields.mode,
+    enum: Object.keys(modes).filter(mode => mode !== "chat") } }, ["query"]);
   const findSchema = schema({
     ...searchFields,
     mode: { ...searchFields.mode, enum: extract },
@@ -50,10 +56,25 @@ export function plugin(provider) {
       description: `Проверить, доступен ли браузер для работы с «${title}» без ключа, и выяснить поддерживаемые режимы.`,
       inputSchema: schema({}),
       async handle() {
-        const [bridge, browser] = await Promise.all([bridgeHealth(), findBrowser()]);
-        return { status: "ok", provider: id, browser_available: Boolean(browser), bridge,
-          search_modes: extract, link_modes: Object.keys(modes), paged_modes: paged,
-          browser_optional_modes: [], saved_page_modes: extract };
+        const bridge = await bridgeHealth();
+        return { status: "ok", provider: id, browser_available: bridge.extension_connected, bridge,
+          search_modes: extract, link_modes: linkSchema.properties.mode.enum, paged_modes: paged,
+          transports: ["visible", "hidden", "direct"], browser_optional_modes: provider.directModes,
+          saved_page_modes: linkSchema.properties.mode.enum };
+      },
+    },
+    suggest: {
+      description: "Получить поисковые подсказки для начала фразы напрямую, без моста и аккаунта.",
+      inputSchema: schema({ query: text(300, "Начало поисковой фразы."), limit: findSchema.properties.limit }, ["query"]),
+      async handle({ query, limit }) {
+        return { provider: id, query, source: "direct", ...await suggestions(id, query, limit) };
+      },
+    },
+    refresh_accounts: {
+      description: "Обновить пул вошедших аккаунтов в браузере. Может открыть временную вкладку. Возвращает номера профилей.",
+      inputSchema: schema({}),
+      async handle() {
+        return { provider: id, ...await bridgeSearch({ provider: id, mode: "refresh_accounts", limit: 1, visibility: "visible" }) };
       },
     },
     search_link: {
@@ -67,19 +88,39 @@ export function plugin(provider) {
       description: `Выполнить «${title}» и вернуть ссылки, фрагменты и доступные медиа.`,
       inputSchema: schema({
         ...findSchema.properties,
-        visibility: { type: "string", enum: searchVisibilities, default: "auto",
-          description: "auto выбирает видимость по режиму запроса, visible открывает активную вкладку, hidden ищет без открытия вкладки." },
+        visibility: { type: "string", enum: [...searchVisibilities, "direct"], default: "auto",
+          description: "visible и hidden используют мост с вкладкой или без неё. direct обращается к сайту без моста и аккаунта. auto берёт настройку расширения." },
+        conversation_id: text(36, "Идентификатор для продолжения диалога в режиме chat.", "^[a-f0-9-]{36}$"),
         ...(id === "google-search" ? { google_account: {
           type: "integer", minimum: 0, maximum: maxGoogleAccount,
           description: "Номер аккаунта из Google-пула расширения. По умолчанию используется выбранный в меню аккаунт.",
-        } } : {}),
+        } } : { yandex_account: {
+          type: "integer", minimum: 0, maximum: 9, description: "Номер активного Яндекс ID из пула моста.",
+        } }),
       }, ["query"]),
       async handle(args) {
         const search_url = urlFor(args);
         const info = { provider: id, mode: args.mode, query: args.query, page: args.page, search_url };
-        const visibility = args.visibility ?? "auto";
-        const output = await bridgeSearch({ provider: id, mode: args.mode, url: search_url, limit: args.limit,
-          visibility, ...(args.google_account === undefined ? {} : { google_account: args.google_account }) });
+        let visibility = args.visibility ?? "auto";
+        if (visibility === "auto" && (await bridgeHealth()).default_visibility === "direct") visibility = "direct";
+        const accountKey = id === "google-search" ? "google_account" : "yandex_account";
+        if (args.conversation_id && args.mode !== "chat") throw new TypeError("Для диалога используйте chat.");
+        if (visibility === "direct") {
+          if (args[accountKey] !== undefined || args.conversation_id) throw new TypeError("Для аккаунтов и диалогов нужен мост.");
+          const output = provider.directModes.includes(args.mode)
+            ? await directSearch(id, search_url, args) : { status: "direct_unavailable", results: [] };
+          return { ...info, ...output, source: "direct", visibility };
+        }
+        const organic = id === "yandex-search" && args.mode === "web";
+        const limit = organic ? Math.min(20, args.limit + 4) : args.limit;
+        const output = await bridgeSearch({ provider: id, mode: args.mode, url: search_url, limit,
+          visibility, [accountKey]: args[accountKey],
+          ...(args.mode === "chat" ? { prompt: args.query, conversation_id: args.conversation_id } : {}) });
+        if (organic && output.status === "ok") {
+          output.results = output.results.filter(row => !/^https?:\/\/yabs\.yandex\.[^/]+\/count\//iu.test(row.url))
+            .slice(0, args.limit);
+          if (!output.results.length) output.status = "layout_unrecognized";
+        }
         return { ...info, ...output, source: "browser_extension" };
       },
     },
@@ -87,6 +128,7 @@ export function plugin(provider) {
       description: `Извлечь карточки «${title}» из HTML, который пользователь сохранил в браузере.`,
       inputSchema: schema({
         ...findSchema.properties,
+        mode: linkSchema.properties.mode,
         html_path: text(2048, "Абсолютный локальный путь к HTML-файлу, предоставленному пользователем."),
       }, ["query", "html_path"]),
       async handle(args) {
@@ -108,12 +150,9 @@ export function plugin(provider) {
             await input.close();
           }
         } catch { return unavailable("saved_page_error"); }
-        const browser = await findBrowser();
-        if (!browser) return unavailable("browser_missing");
         try {
-          return { ...info, ...await withBrowser(browser,
-            cdp => scanSavedPage(cdp, html, search_url, extractResults, args.mode, args.limit)) };
-        } catch { return unavailable("browser_failed"); }
+          return { ...info, ...parsePage(args.mode, args.limit, html, search_url) };
+        } catch { return unavailable("saved_page_error"); }
       },
     },
   };
@@ -126,13 +165,14 @@ export function plugin(provider) {
         protocolVersion: ["2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25"].includes(protocol) ?
           protocol : "2025-11-25",
         capabilities: { tools: {} },
-        serverInfo: { name: id, title, version: "1.3.0" },
+        serverInfo: { name: id, title, version: "1.4.2" },
       };
     }
     if (method === "ping") return {};
     if (method === "tools/list") {
       return { tools: Object.entries(tools).map(([name, { description, inputSchema }]) =>
-        ({ name, description, inputSchema, annotations: { readOnlyHint: true, openWorldHint: true } })) };
+        ({ name, description, inputSchema, annotations: { readOnlyHint: !["search", "refresh_accounts"].includes(name),
+          destructiveHint: false, openWorldHint: true } })) };
     }
     if (method !== "tools/call") throw { code: -32601, message: "Method not found" };
     const tool = Object.hasOwn(tools, params.name) ? tools[params.name] : null;
@@ -216,10 +256,34 @@ function write(data) {
 }
 
 export const commonFilters = {
+  exact: text(220, "Точная фраза без кавычек.", '^[^"]+$'),
+  exclude: text(120, "Исключить одно слово или фразу.", '^[^"]+$'),
+  title: text(150, "Слова в заголовке страницы.", '^[^"]+$'),
+  after: text(10, "После даты ГГГГ-ММ-ДД.", "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"),
+  before: text(10, "До даты ГГГГ-ММ-ДД.", "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"),
   site: text(253, "Домен, например python.org.", "^[A-Za-z0-9][A-Za-z0-9.-]*\\.[A-Za-z0-9]+$"),
   file_type: text(10, "Расширение файла без точки, например pdf.", "^[A-Za-z0-9]+$"),
   language: text(2, "Двухбуквенный код языка.", "^[a-z]{2}$"),
 };
+
+export function refineQuery({ query, mode, exact, exclude, title, after, before }, engine) {
+  if (!(exact || exclude || title || after || before)) return query;
+  if (mode !== "web") throw new TypeError("Расширенные операторы доступны в режиме web.");
+  const google = engine === "google";
+  const words = [query];
+  if (exact) words.push(`"${exact}"`);
+  if (exclude) words.push(`-"${exclude}"`);
+  if (title) words.push((google ? "intitle:" : "title:") + `"${title}"`);
+  for (const date of [after, before].filter(Boolean)) {
+    if (Number.isNaN(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date) {
+      throw new TypeError("Проверьте календарную дату.");
+    }
+  }
+  if (after && before && after >= before) throw new TypeError("Начало периода должно быть раньше конца.");
+  if (after) words.push(google ? "after:" + after : "date:>" + after.replaceAll("-", ""));
+  if (before) words.push(google ? "before:" + before : "date:<" + before.replaceAll("-", ""));
+  return words.join(" ");
+}
 
 export function imageAddress(value) {
   let url;

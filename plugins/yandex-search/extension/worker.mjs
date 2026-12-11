@@ -1,17 +1,19 @@
-import { allowedPage, bridgeJob, defaultPort, protocolVersion } from "./bridge-contract.mjs";
+import { allowedPage, bridgeJob, isAssistant, localEndpoint, protocolVersion } from "./bridge-contract.mjs";
+import { refreshYandexAccounts } from "./yandex-accounts.mjs";
+import { askAssistant, chatTarget, saveConversation } from "./assistant.mjs";
 import { scanGoogleAccounts } from "./google-accounts.mjs";
 import { searchWithoutTab, watchTabs } from "./hidden-search.mjs";
 import { extractResults } from "./serp-dom.mjs";
 
-const endpoint = `http://127.0.0.1:${defaultPort}`;
+let endpoint = localEndpoint();
 const watch = "search-bridge-poll";
 let running = false;
 let busy = false;
 let accountRefresh;
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-async function post(path, value) {
-  const response = await fetch(endpoint + path, {
+async function post(path, value, target = endpoint) {
+  const response = await fetch(target + path, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(value),
@@ -55,7 +57,7 @@ async function refreshGoogleAccounts(existingTabId) {
     }
     const googleAccounts = await scanGoogleAccounts((existing ?? temporary).id);
     if (!googleAccounts.length) {
-      await chrome.storage.local.set({ googleRefreshStatus: "empty" });
+      await chrome.storage.local.set({ googleAccounts: [], googleAccount: null, googleRefreshStatus: "empty" });
       return;
     }
     const saved = await chrome.storage.local.get(["googleAccounts", "googleAccount"]);
@@ -72,13 +74,13 @@ async function refreshGoogleAccounts(existingTabId) {
 async function searchTab(job, url, visibility) {
   let tab;
   try {
-    tab = await openSearchTab(url.href, visibility, job.mode === "ai_mode");
+    tab = await openSearchTab(url.href, visibility, isAssistant(job.mode));
   } catch {
     return { status: "browser_tab_denied", results: [] };
   }
   const actualVisibility = tab.active ? "visible" : "hidden";
   try {
-    const wait = job.mode === "ai_mode" ? 43500 : job.mode === "news" ? 9500 : 23500;
+    const wait = job.mode === "ai_mode" ? 43500 : job.mode === "news" || job.mode === "chat" ? 9500 : 23500;
     const deadline = Date.now() + wait;
     let view;
     while (Date.now() < deadline) {
@@ -87,6 +89,20 @@ async function searchTab(job, url, visibility) {
       try { current = await chrome.tabs.get(tab.id); }
       catch { return { status: "unavailable", results: [], visibility: actualVisibility }; }
       if (!current.url || !allowedPage(job.provider, current.url)) continue;
+      if (job.mode === "chat") {
+        if (new URL(current.url).origin !== url.origin) {
+          return { status: "sign_in_required", results: [], visibility: actualVisibility };
+        }
+        if (current.status !== "complete") continue;
+        try {
+          const [packet] = await chrome.scripting.executeScript({ target: { tabId: tab.id },
+            func: askAssistant, args: [job.prompt, job.limit, Boolean(job.conversation_id)] });
+          return { ...packet.result, visibility: actualVisibility };
+        } catch {
+          // A send may already have occurred. Retrying here could duplicate a prompt.
+          return { status: "unavailable", results: [], visibility: actualVisibility };
+        }
+      }
       try {
         const [packet] = await chrome.scripting.executeScript({
           target: { tabId: tab.id }, func: extractResults, args: [job.mode, job.limit],
@@ -99,7 +115,9 @@ async function searchTab(job, url, visibility) {
         return { ...view, visibility: actualVisibility };
       }
     }
-    return { status: view ? "layout_unrecognized" : "unavailable", results: [], visibility: actualVisibility };
+    const status = view && job.mode === "ai_overview" ? "ai_answer_unavailable" :
+      view ? "layout_unrecognized" : "unavailable";
+    return { status, results: [], visibility: actualVisibility };
   } finally {
     await chrome.tabs.remove(tab.id).catch(() => {});
   }
@@ -123,34 +141,67 @@ async function searchNewsFeed(job, url, result) {
 
 export async function search(job) {
   if (!bridgeJob(job)) return { status: "unavailable", results: [] };
-  const url = new URL(job.url);
+  if (job.mode === "refresh_accounts") {
+    const google = job.provider === "google-search";
+    if (google) await refreshGoogleAccounts();
+    else await refreshYandexAccounts();
+    const prefix = google ? "google" : "yandex";
+    const key = prefix + "RefreshStatus";
+    const state = await chrome.storage.local.get([key, prefix + "Accounts", prefix + "Account"]);
+    const accounts = (state[prefix + "Accounts"] ?? []).map(row => row.index);
+    return { status: state[key] === "ok" ? "ok" : state[key] === "empty" ? "no_results" : "unavailable",
+      results: [], accounts, current_account: state[prefix + "Account"], refresh_status: state[key] };
+  }
+  let url = new URL(job.url);
   let account;
   if (job.provider === "google-search") {
     const { googleAccounts = [], googleAccount } = await chrome.storage.local.get(["googleAccounts", "googleAccount"]);
-    account = job.google_account ?? googleAccount;
+    account = job.google_account ?? googleAccount ?? undefined;
     if (account !== undefined && !googleAccounts.some(profile => profile.index === account)) {
       return { status: "google_account_unavailable", results: [] };
     }
-    if (account !== undefined) url.searchParams.set("authuser", String(account));
+  } else {
+    const { yandexAccounts = [], yandexAccount, yandexRefreshStatus } =
+      await chrome.storage.local.get(["yandexAccounts", "yandexAccount", "yandexRefreshStatus"]);
+    account = job.yandex_account ?? yandexAccount ?? undefined;
+    if (account !== undefined) {
+      if (!yandexAccounts.some(profile => profile.index === account)) {
+        return { status: "yandex_account_unavailable", results: [] };
+      }
+      if (account !== yandexAccount || yandexRefreshStatus !== "ok") {
+        return { status: "yandex_switch_required", results: [] };
+      }
+    }
   }
-  const visibility = job.visibility ?? "auto";
+  if (job.mode === "chat") {
+    url = await chatTarget(job, account);
+    if (!url) return { status: "conversation_unavailable", results: [] };
+  }
+  if (job.provider === "google-search" && account !== undefined) url.searchParams.set("authuser", String(account));
+  const visibility = !job.visibility || job.visibility === "auto"
+    ? (await chrome.storage.local.get("visibility")).visibility ?? "auto" : job.visibility;
+  if (visibility === "direct") return { status: "unavailable", results: [] };
   const run = async () => {
     let response = visibility === "hidden"
       ? { ...await searchWithoutTab(job, url.href), visibility }
       : await searchTab(job, url, visibility);
     if (job.mode === "news") response = await searchNewsFeed(job, url, response);
     const { location, ...result } = response;
+    if (job.mode === "chat" && result.status === "ok" && location) {
+      result.conversation_id = await saveConversation(job, account, location);
+    }
     if (result.status === "loading") result.status = "layout_unrecognized";
-    return { ...result, ...(account === undefined ? {} : { google_account: account }) };
+    const key = job.provider === "google-search" ? "google_account" : "yandex_account";
+    return { ...result, ...(account === undefined ? {} : { [key]: account }) };
   };
   return visibility === "hidden" ? watchTabs(run) : run();
 }
 
-async function dispatch(peer, job) {
+async function dispatch(peer, job, target) {
   busy = true;
   try {
-    const result = await search(job);
-    await post("/extension/result", { peer, id: job.id, result });
+    const result = await search(job).catch(() => ({ status: "unavailable", results: [] }));
+    await post("/extension/result", { peer, id: job.id, result }, target);
   } finally {
     busy = false;
   }
@@ -164,8 +215,15 @@ async function poll() {
     const peer = known ?? crypto.randomUUID();
     if (!known) await chrome.storage.local.set({ peer });
     for (;;) {
-      const { enabled, googleAccounts = [], googleAccount } =
-        await chrome.storage.local.get(["enabled", "googleAccounts", "googleAccount"]);
+      const { enabled, googleAccounts = [], googleAccount, yandexAccounts = [], yandexAccount, yandexRefreshStatus,
+        endpoint: savedEndpoint, visibility = "auto" } = await chrome.storage.local.get([
+          "enabled", "googleAccounts", "googleAccount", "yandexAccounts", "yandexAccount", "yandexRefreshStatus",
+          "endpoint", "visibility"]);
+      const next = localEndpoint(savedEndpoint) ?? localEndpoint();
+      if (next !== endpoint) {
+        await post("/extension/disconnect", { peer }).catch(() => {});
+        endpoint = next;
+      }
       if (enabled === false) {
         await post("/extension/disconnect", { peer }).catch(() => {});
         break;
@@ -173,8 +231,9 @@ async function poll() {
       try {
         const { job } = await post("/extension/poll", { peer, busy: busy || Boolean(accountRefresh),
           extensionVersion: chrome.runtime.getManifest().version,
-          googleAccounts: googleAccounts.map(account => account.index), googleAccount });
-        if (job && !busy) void dispatch(peer, job).catch(() => {});
+          googleAccounts: googleAccounts.map(account => account.index), googleAccount, visibility,
+          yandexAccounts: yandexAccounts.map(account => account.index), yandexAccount, yandexRefreshStatus });
+        if (job && !busy) void dispatch(peer, job, endpoint).catch(() => {});
         await chrome.action.setBadgeText({ text: "ON" });
       } catch {
         await chrome.action.setBadgeText({ text: "" });
@@ -209,12 +268,14 @@ async function discoverFromOpenTab() {
 }
 
 chrome.runtime.onMessage.addListener((message, sender, reply) => {
-  if (message?.type !== "refresh-google-accounts" || sender.id !== chrome.runtime.id) return;
-  if (busy) {
+  if (sender.id !== chrome.runtime.id || sender.url !== chrome.runtime.getURL("popup.html") ||
+      !["refresh-google-accounts", "refresh-yandex-accounts", "select-yandex-account"].includes(message?.type)) return;
+  if (busy || accountRefresh) {
     reply({ accepted: false });
     return;
   }
-  void beginAccountRefresh().catch(() => {});
+  if (message.type === "refresh-google-accounts") void beginAccountRefresh().catch(() => {});
+  else accountRefresh = refreshYandexAccounts(message.index).finally(() => { accountRefresh = undefined; });
   reply({ accepted: true });
 });
 start();

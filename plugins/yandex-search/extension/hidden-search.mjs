@@ -1,5 +1,6 @@
 import { allowedPage } from "./bridge-contract.mjs";
 import { extractResults } from "./serp-dom.mjs";
+import { askAssistant } from "./assistant.mjs";
 
 const searchHosts = ["https://www.google.com/*", "https://news.google.com/*", "https://yandex.ru/*",
   "https://www.yandex.ru/*", "https://yandex.com/*", "https://www.yandex.com/*", "https://ya.ru/*"];
@@ -63,7 +64,50 @@ async function ensureOffscreen() {
   return creating;
 }
 
+async function renderedSearch(job, url) {
+  const unavailable = { status: "hidden_render_unavailable", results: [] };
+  const [tab] = await getTabs(new URL(url).origin + "/*") ?? [];
+  if (!tab) return unavailable;
+  const key = "search-" + crypto.randomUUID();
+  const execute = async (func, args) => {
+    const [packet] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func, args });
+    return packet?.result;
+  };
+  try {
+    const loaded = await execute((address, id) => new Promise(resolve => {
+      if (new URL(address).origin !== location.origin) return resolve(false);
+      const frame = document.createElement("iframe");
+      frame.id = id;
+      frame.tabIndex = -1;
+      frame.setAttribute("aria-hidden", "true");
+      frame.style.cssText = "position:fixed;left:-5000px;top:0;width:1024px;height:768px;opacity:0;pointer-events:none";
+      frame.onload = () => resolve(Boolean(frame.contentDocument));
+      frame.onerror = () => resolve(false);
+      frame.src = address;
+      document.body.append(frame);
+      setTimeout(() => resolve(false), 8500);
+    }), [url, key]);
+    if (!loaded) return unavailable;
+    if (job.mode === "chat") {
+      const answer = await execute(askAssistant, [job.prompt, job.limit, Boolean(job.conversation_id), key]);
+      return { ...answer, hidden_transport: "same_origin_frame" };
+    }
+    const deadline = Date.now() + 35000;
+    while (Date.now() < deadline) {
+      const view = await execute(extractResults, [job.mode, job.limit, null, url, key]);
+      if (view?.status && view.status !== "loading") return { ...view, hidden_transport: "same_origin_frame" };
+      await new Promise(resolve => setTimeout(resolve, 600));
+    }
+    return { status: "ai_answer_unavailable", results: [], hidden_transport: "same_origin_frame" };
+  } catch {
+    return unavailable;
+  } finally {
+    await execute(id => document.getElementById(id)?.remove(), [key]).catch(() => {});
+  }
+}
+
 export async function searchWithoutTab(job, url) {
+  if (job.mode === "chat" || job.mode === "ai_mode") return renderedSearch(job, url);
   const page = await getDocument(url);
   if (page.status) return { status: page.status, results: [] };
   if (!allowedPage(job.provider, page.address)) return { status: "unavailable", results: [] };
@@ -72,6 +116,7 @@ export async function searchWithoutTab(job, url) {
     try {
       const result = await chrome.runtime.sendMessage({ target: "search-offscreen", provider: job.provider,
         mode: job.mode, limit: job.limit, address: page.address, html: page.html });
+      if (job.mode === "ai_overview" && result?.status === "loading") return renderedSearch(job, url);
       if (result) return { ...result, hidden_transport: "offscreen" };
     } catch {}
   }
