@@ -99,10 +99,19 @@ async def dispatch(folder, record, action, parameters, wait_seconds):
             if time.monotonic() >= deadline:
                 raise DesktopError("The adapter did not acknowledge the action before its deadline.")
             await asyncio.sleep(0.20)
-    except (DesktopError, OSError, ValueError) as error:
+    except (asyncio.CancelledError, DesktopError, OSError, ValueError) as error:
         record["state"] = "paused"
-        save(folder, record)
-        note(folder, "act", {"action": action, "id": token, "ok": False, "error": str(error)})
+        # A claimed request may outlive this MCP call. Revoke its permission
+        # before releasing the run lock or handing control back to the client.
+        try:
+            hold.touch(exist_ok=True)
+        finally:
+            save(folder, record)
+        cancelled = isinstance(error, asyncio.CancelledError)
+        detail = "MCP client cancelled the action." if cancelled else str(error)
+        note(folder, "act", {"action": action, "id": token, "ok": False, "error": detail})
+        if cancelled:
+            raise
         raise DesktopError(f"{error} Check the actual effect before retrying.") from error
     finally:
         pending.unlink(missing_ok=True)
