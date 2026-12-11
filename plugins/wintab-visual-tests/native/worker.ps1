@@ -58,7 +58,7 @@ while ($null -ne ($line = [Console]::ReadLine())) {
                 [TestDesktop]::Launch($active, $desktop, $request.executable, [string[]]$request.arguments,
                     $request.directory, $request.windowClass, [int]$request.timeoutMs, $request.actionDirectory,
                     $overrides, [string[]]$request.clearEnvironmentPrefixes, [Guid]$request.testJob,
-                    [bool]$request.appContainer, [bool]$request.parallelLaunchVerified)
+                    [bool]$request.appContainer, [bool]$request.parallelLaunchVerified, [bool]$request.requireOffscreenStart)
             }
             'testTreeProcesses' { [TestDesktop]::TestTreeProcesses([Guid]$request.testJob, [bool]$request.appContainer) }
             'stopTestTree' { [TestDesktop]::StopTestTree($active, $desktop, [Guid]$request.testJob, $pidValue, $started) }

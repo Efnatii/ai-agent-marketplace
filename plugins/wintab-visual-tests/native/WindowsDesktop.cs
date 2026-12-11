@@ -80,6 +80,7 @@ public static partial class TestDesktop
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetClassName(IntPtr hwnd, StringBuilder text, int limit);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetWindowText(IntPtr hwnd, StringBuilder text, int limit);
     [DllImport("user32.dll")] private static extern bool GetWindowRect(IntPtr hwnd, out WindowRect rect);
+    [DllImport("user32.dll")] private static extern IntPtr MonitorFromRect(ref WindowRect rect, uint flags);
     [DllImport("user32.dll")] private static extern bool PrintWindow(IntPtr hwnd, IntPtr dc, uint flags);
     [DllImport("user32.dll", SetLastError = true)] private static extern bool PostMessage(IntPtr hwnd, uint message, IntPtr wparam, IntPtr lparam);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern uint RegisterWindowMessage(string name);
@@ -452,10 +453,25 @@ public static partial class TestDesktop
         finally { Marshal.Release(view); }
     }
 
+    private static bool WindowIntersectsMonitor(IntPtr hwnd, out WindowRect bounds)
+    {
+        var previous = SetThreadDpiAwarenessContext(new IntPtr(-4));
+        if (previous == IntPtr.Zero)
+            throw new InvalidOperationException("Could not read the startup window in physical screen coordinates.");
+        try
+        {
+            if (IsIconic(hwnd) || !GetWindowRect(hwnd, out bounds) ||
+                bounds.Right <= bounds.Left || bounds.Bottom <= bounds.Top)
+                throw new InvalidOperationException("Could not verify the startup window bounds.");
+            return MonitorFromRect(ref bounds, 0) != IntPtr.Zero;
+        }
+        finally { SetThreadDpiAwarenessContext(previous); }
+    }
+
     public static object Launch(Guid active, Guid desktop, string executable, string[] arguments,
         string directory, string windowClass, int timeoutMs, string actionDirectory,
         IDictionary<string, string> environment, string[] clearEnvironmentPrefixes, Guid testJob, bool appContainer,
-        bool parallelLaunchVerified)
+        bool parallelLaunchVerified, bool requireOffscreenStart)
     {
         RegistryState();
         var shell = Shell();
@@ -489,12 +505,17 @@ public static partial class TestDesktop
         info.EnvironmentVariables.Remove("WINTAB_VISUAL_ACTION_DIR");
         if (!String.IsNullOrEmpty(actionDirectory))
             info.EnvironmentVariables["WINTAB_VISUAL_ACTION_DIR"] = actionDirectory;
+        info.EnvironmentVariables.Remove("WINTAB_VISUAL_TARGET_DESKTOP");
+        if (requireOffscreenStart)
+            info.EnvironmentVariables["WINTAB_VISUAL_TARGET_DESKTOP"] = desktop.ToString("D");
         var launchMutex = new Mutex(false, LaunchMutexName(executable));
         bool ownsLaunchMutex = false;
         TestProcessJob job = null;
         Process process = null;
         LaunchForegroundMonitor foreground = null;
         var launchIds = new HashSet<int>();
+        IntPtr stagedWindow = IntPtr.Zero;
+        WindowRect stagedBounds = new WindowRect();
         try
         {
             try { ownsLaunchMutex = launchMutex.WaitOne(0); }
@@ -518,7 +539,17 @@ public static partial class TestDesktop
                 foreground.Check(Fence(taskView, active, desktop).Foreground, "startup", launchIds);
                 if (processIds.Count == 0 || (job == null && process.HasExited))
                     throw new InvalidOperationException("All tracked test processes exited before presenting a window.");
-                var windows = WindowsOf(processIds.Contains).Select(hwnd => Describe(manager, hwnd, Owner(hwnd)))
+                var testWindows = WindowsOf(processIds.Contains).Select(hwnd => Describe(manager, hwnd, Owner(hwnd))).ToArray();
+                if (requireOffscreenStart)
+                {
+                    foreach (var unplaced in testWindows.Where(candidate => candidate.Desktop != desktop))
+                    {
+                        WindowRect bounds;
+                        if (WindowIntersectsMonitor(new IntPtr(unplaced.Hwnd), out bounds))
+                            throw new InvalidOperationException("A test window reached a monitor before assignment to its test desktop.");
+                    }
+                }
+                var windows = testWindows
                     .Where(window => String.IsNullOrEmpty(windowClass) || window.ClassName == windowClass).ToArray();
                 if (windows.Length > 1)
                     throw new InvalidOperationException("Several matching windows appeared. Choose a specific class.");
@@ -536,6 +567,12 @@ public static partial class TestDesktop
                         if (!processIds.Contains(pid) || Owner(hwnd) != pid || !IsWindowVisible(hwnd) ||
                             GetAncestor(hwnd, 2) != hwnd)
                             throw new InvalidOperationException("Window ownership changed before placement.");
+                        if (requireOffscreenStart && stagedWindow != hwnd)
+                        {
+                            if (WindowIntersectsMonitor(hwnd, out stagedBounds))
+                                throw new InvalidOperationException("The startup window was not observed outside all monitors.");
+                            stagedWindow = hwnd;
+                        }
                         if (window.Desktop != desktop)
                         {
                             try { MoveOwnWindow(shell, taskView, desktop, hwnd); }
@@ -551,13 +588,21 @@ public static partial class TestDesktop
                         if (Owner(hwnd) != pid)
                             throw new InvalidOperationException("Window ownership changed during placement.");
                         if (observed.Desktop == desktop && !manager.IsWindowOnCurrentVirtualDesktop(hwnd))
-                            return new { Window = observed, Started = started, LaunchProcessId = launchPid,
-                                ForegroundPreserved = true, AppContainerSid = appContainer ? job.ContainerSid.Value : null };
+                        {
+                            WindowRect displayedBounds;
+                            if (!requireOffscreenStart || WindowIntersectsMonitor(hwnd, out displayedBounds))
+                                return new { Window = observed, Started = started, LaunchProcessId = launchPid,
+                                    ForegroundPreserved = true, AppContainerSid = appContainer ? job.ContainerSid.Value : null,
+                                    OffscreenStartVerified = requireOffscreenStart,
+                                    OffscreenBounds = requireOffscreenStart ? (WindowRect?)stagedBounds : null };
+                        }
                     }
                 }
                 Thread.Sleep(40);
             }
-            throw new InvalidOperationException("Timed out waiting for a visible window from the tracked test processes.");
+            throw new InvalidOperationException(requireOffscreenStart && stagedWindow != IntPtr.Zero
+                ? "The test window did not move onto a monitor after assignment to its desktop."
+                : "Timed out waiting for a visible window from the tracked test processes.");
         }
         catch
         {

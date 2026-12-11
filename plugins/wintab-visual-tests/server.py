@@ -100,6 +100,9 @@ def launch_application(
         max_length=32,
         description="AutomationIds of standard WPF buttons whose actions were verified to stay in this isolated test instance without activating it."
     )] | None = None,
+    require_offscreen_start: Annotated[bool, Field(
+        description="Use a tested startup that keeps all test windows outside the monitors until assignment to WINTAB_VISUAL_TARGET_DESKTOP."
+    )] = False,
 ) -> dict:
     """Start a verified separate test EXE and move its window to Win+Tab.
 
@@ -118,12 +121,12 @@ def launch_application(
     if not directory.is_absolute() or not directory.is_dir():
         raise DesktopError("working_directory must be an existing absolute folder.")
     overrides = environment or {}
-    seen = {"wintab_visual_action_dir"}
+    seen = {"wintab_visual_action_dir", "wintab_visual_target_desktop"}
     for name, value in overrides.items():
         key = name.casefold()
         if not name or "=" in name or "\0" in name or "\0" in value or key in seen:
             raise DesktopError("Environment overrides must have valid, distinct Windows names. "
-                               "WINTAB_VISUAL_ACTION_DIR is managed by the server.")
+                               "WINTAB_VISUAL_ACTION_DIR and WINTAB_VISUAL_TARGET_DESKTOP are managed by the server.")
         seen.add(key)
         if appcontainer and key in {"appdata", "localappdata", "temp", "tmp"}:
             raise DesktopError("AppContainer uses its own profile directories for APPDATA, LOCALAPPDATA, TEMP and TMP.")
@@ -146,7 +149,7 @@ def launch_application(
             record["review_epoch"] = uuid4().hex
         arm_review_watch(folder, record, adapter)
         record.pop("launch_interruption", None)
-        if isolate_process_tree or appcontainer or enable_native_edit_actions or uia_buttons:
+        if isolate_process_tree or appcontainer or enable_native_edit_actions or uia_buttons or require_offscreen_start:
             record["test_job"] = str(uuid4())
             if appcontainer:
                 record["appcontainer"] = True
@@ -157,7 +160,7 @@ def launch_application(
                             timeoutMs=wait_seconds * 1000, actionDirectory=str(adapter) if adapter else None,
                             environment=overrides, clearEnvironmentPrefixes=prefixes,
                             testJob=record.get("test_job", ZERO), appContainer=appcontainer,
-                            parallelLaunchVerified=parallel_launch_verified)
+                            parallelLaunchVerified=parallel_launch_verified, requireOffscreenStart=require_offscreen_start)
         window = result["Window"]
         record["process"] = {"pid": window["ProcessId"], "hwnd": window["Hwnd"],
                              "started": result["Started"], "launched": True,
