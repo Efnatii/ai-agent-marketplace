@@ -7,8 +7,15 @@ const searchHosts = ["https://www.google.com/*", "https://news.google.com/*", "h
   "https://www.yandex.ru/*", "https://yandex.com/*", "https://www.yandex.com/*", "https://ya.ru/*"];
 let creating;
 
-async function loadDocument(url) {
-  const response = await fetch(url, { credentials: "include", signal: AbortSignal.timeout(8500) });
+async function loadDocument(url, fromResults = false) {
+  if (fromResults && (location.origin !== "https://patents.google.com" || location.pathname !== "/" ||
+      document.querySelector("form[action*='/captcha'], #captcha-form") ||
+      /^sorry\.{3}/iu.test(document.title) || new URL(url).origin !== location.origin ||
+      new URLSearchParams(new URL(url).searchParams.get("url")).get("q") !== new URL(location.href).searchParams.get("q"))) {
+    return { status:"unavailable" };
+  }
+  const response = await fetch(url, { credentials: "include", signal: AbortSignal.timeout(8500),
+    ...(fromResults ? {redirect:"error",mode:"same-origin"} : {}) });
   if ([403, 429].includes(response.status)) return { status: "blocked", address: response.url };
   if (response.status === 503 && /(^|\.)google\.com$/u.test(new URL(response.url).hostname) &&
       /text\/html/iu.test(response.headers.get("content-type") ?? "")) {
@@ -39,6 +46,18 @@ async function loadDocument(url) {
   } finally {
     await reader.cancel().catch(() => {});
   }
+}
+
+// Read the page's public result data inside the already open, visible Patents tab.
+export async function readPatentTab(tabId, url, limit) {
+  const request = patentRequest(url);
+  try {
+    const [packet] = await chrome.scripting.executeScript({target:{tabId},func:loadDocument,args:[request,true]});
+    const data = packet?.result;
+    if (!data || data.status) return {status:data?.status ?? "unavailable",results:[]};
+    if (data.address !== request) return {status:"unavailable",results:[]};
+    return parsePatents(data.html,limit,Number(url.searchParams.get("page") ?? 0));
+  } catch { return {status:"unavailable",results:[]}; }
 }
 
 async function getTabs(patterns) {

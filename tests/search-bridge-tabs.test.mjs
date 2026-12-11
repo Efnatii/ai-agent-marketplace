@@ -8,6 +8,8 @@ import { googleAIOutput } from "../plugins/google-search/ai-mode.mjs";
 import { searchReport } from "../plugins/google-search/report.mjs";
 import { chatTarget, saveConversation } from "../plugins/google-search/extension/assistant.mjs";
 import { localEndpoint } from "../plugins/google-search/bridge-contract.mjs";
+import { resolveProfiles, refreshYandexAccounts } from "../plugins/google-search/extension/yandex-accounts.mjs";
+import { readPatentTab } from "../plugins/google-search/extension/hidden-search.mjs";
 
 const activeOnly = new Error("extension-created tabs must be active");
 const scenario = {
@@ -301,4 +303,94 @@ test("A conversational card avoids repeating the title, query and provider", () 
   assert.equal(report.split("\n")[0],"Проверка AI Mode · Google · через ImageGen");
   assert.doesNotMatch(report,/Нет ссылок|Не дублировать вопрос/iu);
   assert.match(report,/Код беседы для продолжения/u);
+});
+
+test("A Patents traffic restriction ends parsing even with an empty result list", () => {
+  const page = "<html><head><title>Sorry...</title></head><body>Your network may be sending automated queries.</body></html>";
+  assert.equal(parsePage("patents",2,page,"https://patents.google.com/?q=test").status, "blocked");
+  assert.equal(parsePage("patents",2,page.replace("automated queries","questions"),"https://patents.google.com/?q=test").status, "layout_unrecognized");
+});
+
+test("Shopping skips the help link before applying the limit and preserves the price", () => {
+  const page = '<div data-product-id="123"><h3>Headphones</h3>' +
+    '<a href="https://support.google.com/googleshopping/answer/9128904">Help</a>' +
+    '<a href="/aclk?ad=1">Ad</a><a href="https://example.org/item/123">Merchant</a>' +
+    '<span itemprop="price">39 USD</span></div>';
+  const out = parsePage("shopping",1,page,"https://www.google.com/search?q=headphones&udm=28");
+  assert.equal(out.results[0].url,"https://example.org/item/123");
+  assert.equal(out.results[0].price,"39 USD");
+  assert.equal(out.results[0].title,"Headphones");
+  assert.equal(parsePage("shopping",1,page.replace("https://example.org/item/123","/search?q=other"),
+    "https://www.google.com/search?q=headphones&udm=28").results.length,0);
+});
+
+test("Yandex refresh accepts an explicit, bounded slot only for Yandex", () => {
+  const request = {mode:"refresh_accounts",provider:"yandex-search",limit:1,visibility:"visible"};
+  assert.equal(bridgeJob({...request,yandex_account:0}),true);
+  for (const n of [-1,10,1.5,"1",null]) assert.equal(bridgeJob({...request,yandex_account:n}),false);
+  assert.equal(bridgeJob({...request,yandex_account:0,provider:"google-search"}),false);
+  assert.equal(bridgeJob({...request,google_account:1}),false);
+  assert.equal(bridgeJob({...request,yandex_account:1,visibility:"hidden"}),false);
+});
+
+test("Yandex keeps known slots when reordered and rejects an unconfirmed switch", () => {
+  const old = [{login:"first",index:3},{login:"second",index:0}];
+  const accounts = [{login:"third"},{login:"second"},{login:"first"},{login:"first"}];
+  const result = resolveProfiles(old,{accounts,current:"first"},"second");
+  assert.deepEqual(result.yandexAccounts.map(x=>x.index),[1,0,3]);
+  assert.equal(result.yandexRefreshStatus,"switch_required");
+  assert.equal(result.yandexAccount,3);
+  assert.equal(resolveProfiles(old,{accounts,current:"second"},"second").yandexRefreshStatus,"ok");
+  assert.equal(resolveProfiles(old,{accounts:[]}).yandexRefreshStatus,"empty");
+  assert.equal(resolveProfiles(old,{reason:"blocked"}).yandexAccount,null);
+  assert.equal(resolveProfiles(old,{accounts}).yandexAccount,null);
+});
+
+test("Yandex waits for a new tab to register and never closes a user's existing tab", async t => {
+  const prior = {tabs:chrome.tabs,scripting:chrome.scripting,local:chrome.storage.local};
+  t.after(()=>{chrome.tabs=prior.tabs; chrome.scripting=prior.scripting; chrome.storage.local=prior.local;});
+  const storage = {};
+  const removed = [], reads = [];
+  chrome.storage.local = {get:async()=>storage,set:async values=>Object.assign(storage,values)};
+  let count=0;
+  chrome.tabs = {create:async()=>({id:82}),get:async()=>{
+    if (++count===1) throw Error("not registered yet");
+    return {url:"https://ya.ru/",status:"complete"};
+  },remove:async id=>removed.push(id),query:async()=>[{id:71,status:"complete"}]};
+  chrome.scripting = {executeScript:async ({target,args})=>{
+    reads.push([target.tabId,args[1]]);
+    return [{result:{accounts:[{login:"first"}],current:"first"}}];
+  }};
+  await refreshYandexAccounts();
+  assert.equal(storage.yandexRefreshStatus,"ok");
+  assert.equal(count,2);
+  assert.equal(storage.yandexAccount,0);
+  chrome.tabs.create=async()=>{throw Error("tab not allowed")};
+  await refreshYandexAccounts();
+  assert.deepEqual(reads,[[82,undefined],[71,true]]);
+  assert.deepEqual(removed,[82]);
+  assert.equal(storage.yandexRefreshStatus,"ok");
+  assert.equal(await refreshYandexAccounts(9),false);
+  assert.equal(storage.yandexAccount,0);
+  chrome.tabs.query=async()=>[];
+  await refreshYandexAccounts();
+  assert.equal(storage.yandexRefreshStatus,"profile_page");
+  assert.equal(storage.yandexAccount,null);
+});
+
+test("Visible Patents reads only the original tab and rejects redirected content", async t => {
+  const before=chrome.scripting;
+  t.after(()=>{chrome.scripting=before;});
+  const url = new URL("https://patents.google.com/?q=charging&country=US");
+  let redirect=false;
+  chrome.scripting = {executeScript:async ({target,args})=>{
+    assert.equal(target.tabId,81);
+    assert.equal(args[1],true);
+    const body = JSON.stringify({results:{total_num_results:1,num_page:0,cluster:[{result:[
+      {id:"patent/US123B1/en",patent:{title:"Charging",publication_number:"US123B1"}}]}]}});
+    return [{result:{address:redirect?"https://example.org":args[0],html:body}}];
+  }};
+  assert.equal((await readPatentTab(81,url,1)).results[0].publication_number,"US123B1");
+  redirect=true;
+  assert.equal((await readPatentTab(81,url,1)).results.length,0);
 });

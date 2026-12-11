@@ -35,7 +35,7 @@ export async function askAssistant(prompt, limit = 5, continuing = false, frameI
     !node.closest("[hidden],[aria-hidden=true]") && document.defaultView.getComputedStyle(node).visibility !== "hidden";
   const find = selector => [...document.querySelectorAll(selector)].find(visible);
   const gate = () => {
-    if (/gemini (?:пока )?недоступен в вашем регионе|gemini (?:is )?(?:not|isn't) (?:currently )?available in your (?:country|region)/iu.test(
+    if (/gemini.{0,55}(?:недоступ|не поддержива|не работает).{0,45}(?:регион|стран)|gemini.{0,50}(?:not|isn't|isn’t) (?:currently )?(?:available|supported).{0,35}(?:country|region)/iu.test(
       document.body?.innerText ?? "")) return "region_unavailable";
     if (find("#captcha-form, [class*='CaptchaCheckbox'], form[action*='/captcha']")) return "blocked";
     if (/войдите в аккаунт, чтобы|sign in to (?:continue|use)|войти с яндекс id|войдите, чтобы продолжить|вам необходимо авторизоваться/iu.test(
@@ -44,7 +44,8 @@ export async function askAssistant(prompt, limit = 5, continuing = false, frameI
   };
   const editor = () => google
     ? find("rich-textarea .ql-editor[contenteditable=true], .ql-editor[role=textbox][contenteditable=true]") ??
-      find("rich-textarea [contenteditable=true], [role=textbox][contenteditable=true], textarea[aria-label*='Gemini']")
+      find("rich-textarea [contenteditable=true], [role=textbox][contenteditable=true], textarea[aria-label*='Gemini'], " +
+        ".ql-editor[contenteditable=plaintext-only], [contenteditable][aria-label*='Gemini']:not([contenteditable=false])")
     : find("textarea.AliceInput-Textarea") ??
       find("main textarea, [class*='Composer'] textarea, textarea[placeholder], [contenteditable=true][role=textbox]");
   const responseSelector = google
@@ -57,15 +58,21 @@ export async function askAssistant(prompt, limit = 5, continuing = false, frameI
     visible(node) && !node.closest("[data-message-author-role=user], [class*='_author_user'], [class*='_type_user'], user-query") &&
     normalize(node.innerText) && normalize(node.innerText) !== normalize(prompt));
   let input;
-  for (let attempt = 0; attempt < 30; attempt++) {
+  for (let attempt = 0; attempt < 40; attempt++) {
     input = editor();
     if (input && !input.disabled && !input.readOnly && (!continuing || answers().length)) break;
     await wait(300);
   }
-  if (gate()) return fail(gate());
+  const gateStatus = gate();
+  if (gateStatus) return fail(gateStatus);
   const previous = answers();
   if (continuing !== Boolean(previous.length)) return fail("conversation_unavailable");
-  if (!input || input.disabled || input.readOnly) return fail("chat_input_unavailable");
+  if (!input || input.disabled || input.readOnly) {
+    if (google && find("a[href*='accounts.google.com/ServiceLogin'], a[href*='accounts.google.com/AccountChooser']")) {
+      return fail("sign_in_required");
+    }
+    return fail("chat_input_unavailable");
+  }
   const read = () => normalize(input.value ?? input.innerText);
   if (read()) return fail("chat_draft_present");
   input.focus({ preventScroll: true });
@@ -86,7 +93,7 @@ export async function askAssistant(prompt, limit = 5, continuing = false, frameI
     await wait(170);
     if (read() !== normalize(prompt)) continue;
     const selectors = google
-      ? ["button[aria-label='Отправить сообщение'], button[aria-label='Send message' i]", "button.send-button"]
+      ? ["button[aria-label='Отправить сообщение'], button[aria-label='Send message' i], button[aria-label='Отправить']", "button.send-button"]
       : ["button[data-testid=oknyx][aria-label='Отправить'], button.StandaloneOknyx_arrow", "button[aria-label='Отправить']"];
     for (const selector of [...selectors, "button[data-testid='send'], button[class*='SendButton']"]) {
       send = [...document.querySelectorAll(selector)].find(enabled);

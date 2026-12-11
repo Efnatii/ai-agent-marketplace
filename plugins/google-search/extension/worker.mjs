@@ -2,7 +2,7 @@ import { allowedPage, bridgeJob, isAssistant, localEndpoint, protocolVersion } f
 import { refreshYandexAccounts } from "./yandex-accounts.mjs";
 import { askAssistant, chatTarget, saveConversation } from "./assistant.mjs";
 import { scanGoogleAccounts } from "./google-accounts.mjs";
-import { searchWithoutTab, watchTabs } from "./hidden-search.mjs";
+import { searchWithoutTab, watchTabs, readPatentTab } from "./hidden-search.mjs";
 import { extractResults } from "./serp-dom.mjs";
 
 let endpoint = localEndpoint();
@@ -80,7 +80,7 @@ async function searchTab(job, url, visibility) {
   }
   const actualVisibility = tab.active ? "visible" : "hidden";
   try {
-    const wait = job.mode === "ai_mode" ? 43500 : job.mode === "news" || job.mode === "chat" ? 9500 : 23500;
+    const wait = job.mode === "ai_mode" ? 43500 : ["news","chat","patents"].includes(job.mode) ? 9500 : 23500;
     const deadline = Date.now() + wait;
     let view;
     while (Date.now() < deadline) {
@@ -115,6 +115,10 @@ async function searchTab(job, url, visibility) {
         return { ...view, visibility: actualVisibility };
       }
     }
+    if (job.mode === "patents" && view?.status === "loading" && actualVisibility === "visible" &&
+        new URL(view.location).origin === url.origin) {
+      return { ...await readPatentTab(tab.id, url, job.limit), visibility: actualVisibility };
+    }
     const status = view && job.mode === "ai_overview" ? "ai_answer_unavailable" :
       view ? "layout_unrecognized" : "unavailable";
     return { status, results: [], visibility: actualVisibility };
@@ -144,7 +148,9 @@ export async function search(job) {
   if (job.mode === "refresh_accounts") {
     const google = job.provider === "google-search";
     if (google) await refreshGoogleAccounts();
-    else await refreshYandexAccounts();
+    else if (!await refreshYandexAccounts(job.yandex_account)) {
+      return {status:"yandex_account_unavailable", results:[], refresh_status:"switch_required"};
+    }
     const prefix = google ? "google" : "yandex";
     const key = prefix + "RefreshStatus";
     const state = await chrome.storage.local.get([key, prefix + "Accounts", prefix + "Account"]);
@@ -274,7 +280,8 @@ function beginAccountRefresh(existingTabId) {
 }
 
 async function discoverFromOpenTab() {
-  const { enabled, googleRefreshStatus } = await chrome.storage.local.get(["enabled", "googleRefreshStatus"]);
+  const { enabled, googleRefreshStatus, yandexRefreshStatus } = await chrome.storage.local.get(["enabled", "googleRefreshStatus", "yandexRefreshStatus"]);
+  if (yandexRefreshStatus === "pending") await chrome.storage.local.set({ yandexRefreshStatus:"failed", yandexAccount:null });
   if (googleRefreshStatus === "pending") await chrome.storage.local.set({ googleRefreshStatus: "failed" });
   if (enabled === false || (googleRefreshStatus && googleRefreshStatus !== "pending")) return;
   const [existing] = await chrome.tabs.query({ url: "https://www.google.com/*" });

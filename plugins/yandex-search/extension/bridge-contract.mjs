@@ -39,6 +39,9 @@ const routes = {
 
 export function bridgeJob(value) {
   if (value?.mode === "refresh_accounts") {
+    if (value.google_account !== undefined || value.conversation_id !== undefined) return false;
+    if (value.yandex_account !== undefined && (value.provider !== "yandex-search" ||
+        !Number.isInteger(value.yandex_account) || value.yandex_account < 0 || value.yandex_account > 9)) return false;
     return ["google-search", "yandex-search"].includes(value.provider) && value.limit === 1 &&
       value.visibility === "visible" && value.url === undefined && value.prompt === undefined;
   }

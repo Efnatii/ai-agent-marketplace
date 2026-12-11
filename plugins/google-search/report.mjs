@@ -18,7 +18,7 @@ const refreshNotes = {
   empty: "В этом профиле нет распознанных аккаунтов. Проверьте вход в браузере.",
   failed: "Не удалось обновить список. Проверьте вход в профиле браузера и повторите обновление.",
   pending: "Обновление ещё идёт.", switch_required: "Подтвердите выбор аккаунта в меню Яндекс ID.",
-  profile_page: "Страница профиля Яндекса не загрузилась. Проверьте доступ к ya.ru.",
+  profile_page: "Не удалось открыть профиль. Откройте ya.ru в подключённом браузере и обновите список.",
   profile_ui: "На странице Яндекса не удалось определить активный аккаунт.",
   blocked: "Яндекс просит пройти проверку в браузере.",
 };
@@ -81,7 +81,7 @@ function card(row, index, seen) {
   const site = address(row.url), image = address(row.image_url), source = address(row.source_url);
   const target = site ?? image ?? source ?? address(row.thumbnail_url);
   const name = compact(row.title) || target?.hostname || "Материал";
-  const details = [row.publication_number, row.publisher, row.publication_date ?? row.date, row.duration,
+  const details = [row.publication_number, row.publisher, row.publication_date ?? row.date, row.duration, row.price,
     row.width && row.height ? row.width + " × " + row.height : null, row.authors, row.inventor, row.assignee]
     .filter(Boolean).map(safe);
   if (target && target.hostname !== name && !row.publisher) details.unshift(target.hostname.replace(/^www\./u, ""));
@@ -131,7 +131,7 @@ export function searchReport(tool, provider, args, data) {
     const available = data.browser_optional_modes.map(modeName).filter(Boolean);
     lines.push("", "Подключение", "• Мост — " + (bridgeNotes[bridge.status] ?? "Состояние неизвестно").toLowerCase() +
       (bridge.extension_version ? ", расширение " + bridge.extension_version : ""),
-      "• Аккаунты — " + slots(bridge[key + "s"], bridge[key]),
+      "• " + (bridge[key + "s"]?.length ? "Аккаунты — " : "") + slots(bridge[key + "s"], bridge[key]),
       "• По умолчанию — " + (access[bridge.default_visibility] ?? "Автоматически").toLowerCase());
     if (!google && refreshNotes[bridge.yandex_refresh]) lines.push(refreshNotes[bridge.yandex_refresh]);
     if (google && data.ai_mode_imagegen_available) lines.push("• Доступен дополнительный мост ImageGen для AI Mode.");
@@ -141,7 +141,9 @@ export function searchReport(tool, provider, args, data) {
     return lines.join("\n");
   }
   if (tool === "refresh_accounts" && data.refresh_status) {
-    lines.push("", data.refresh_status === "ok" ? "Список обновлён" : refreshNotes[data.refresh_status] ?? "Обновление не завершено.");
+    const switched = args.yandex_account !== undefined && data.current_account === args.yandex_account;
+    lines.push("", data.refresh_status === "ok" ? (switched ? "Выбран Яндекс ID №" + data.current_account : "Список обновлён") :
+      refreshNotes[data.refresh_status] ?? "Обновление не завершено.");
     if (data.accounts?.length) lines.push((data.refresh_status !== "ok" ? "Последний сохранённый список — " : "") +
       slots(data.accounts, data.current_account));
     return lines.join("\n");

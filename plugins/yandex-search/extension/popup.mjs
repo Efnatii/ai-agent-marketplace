@@ -11,7 +11,7 @@ const providers = { google: "Google", yandex: "Яндекс" };
 const hints = {
   auto: "Обычный поиск идёт без вкладки. Ответы ИИ, чаты, Карты Google, Покупки и Lens открываются на экране.",
   visible: "Страница откроется в активной вкладке. После получения ответа мост закроет её.",
-  hidden: "Мост не создаёт вкладок. Для чата заранее откройте страницу Алисы или Gemini в этом профиле.",
+  hidden: "Поиск не создаёт вкладок. Для AI Mode или чата заранее откройте Google, Алису или Gemini в этом профиле.",
   direct: "Codex запросит публичную выдачу без аккаунта. Для чата выберите режим через мост.",
 };
 let provider = "google";
@@ -62,12 +62,13 @@ async function renderAccounts() {
   refresh.disabled = status === "pending";
   refresh.setAttribute("aria-busy", String(refresh.disabled));
   refresh.title = "Обновить аккаунты " + providers[provider];
+  refresh.setAttribute("aria-label", refresh.title);
   const messages = {
     pending: "Проверяю аккаунты…",
     empty: "Войдите в аккаунт и обновите список.",
     failed: "Не удалось обновить список. Проверьте вход и повторите попытку.",
     blocked: "Яндекс просит пройти проверку. Откройте ya.ru и обновите список после проверки.",
-    profile_page: "Страница профиля Яндекса не загрузилась. Проверьте доступ к ya.ru.",
+    profile_page: "Не удалось открыть профиль. Откройте ya.ru в этом браузере и обновите список.",
     profile_ui: "Не удалось прочитать профиль на ya.ru. Откройте Яндекс ID и проверьте вход.",
     switch_required: "Смените профиль в Яндекс ID и обновите список.",
   };
@@ -78,9 +79,12 @@ async function renderAccounts() {
     const { initial, name, email } = details(account);
     const active = selected === account;
     row.type = "button";
+    row.disabled = status === "pending";
     row.title = name + " · " + email;
     row.dataset.index = String(account.index);
     row.setAttribute("aria-pressed", String(active));
+    row.setAttribute("aria-label", name + ", аккаунт №" + account.index +
+      (active ? ", выбран" : provider === "yandex" ? ", выбрать в Яндекс ID" : ", выбрать"));
     const copy = create("span", "grow");
     copy.append(create("strong", "", name), create("span", "secondary", email === name ? "" : email));
     row.append(create("span", "avatar", initial), copy, create("span", "slot", active ? "✓" : "#" + account.index));

@@ -5,13 +5,14 @@ import { directSearch, parsePage, suggestions } from "./direct.mjs";
 import { bridgeHealth, bridgeSearch } from "./bridge-client.mjs";
 import { maxGoogleAccount, searchVisibilities } from "./bridge-contract.mjs";
 import { operations, searchReport } from "./report.mjs";
-const version = "1.6.1";
+const version = "1.7.0";
 
 const guidance = {
   imagegen_unavailable: "Не удалось подключиться к расширению Google AI Mode для ImageGen.",
   imagegen_unconfirmed: "Служба не подтвердила получение ответа. Проверьте историю перед повторной отправкой.",
   imagegen_visibility_required: "В настройках выбран конкретный способ открытия. Для этого моста нужна автоматика.",
   shopping_unavailable: "Google показал справку о покупках. Карточек товаров в ответе нет.",
+  account_update_required: "Для выбора Яндекс ID обновите расширение «Поисковый мост Codex» до версии 1.6.0 или новее.",
   filter_unconfirmed: "В выдаче не найдено изображений с подтверждаемым форматом или ориентацией.",
   javascript_required: "В публичном ответе нет карточек. Страница требует JavaScript. Для отрисовки нужен мост.",
   blocked: "Поисковик требует проверки. Откройте search_url в своём браузере.",
@@ -123,10 +124,25 @@ export function plugin(provider) {
       },
     },
     refresh_accounts: {
-      description: "Обновить пул вошедших аккаунтов в браузере. Может открыть временную вкладку. Возвращает номера профилей.",
-      inputSchema: schema({}),
-      async handle() {
-        return { provider: id, ...await bridgeSearch({ provider: id, mode: "refresh_accounts", limit: 1, visibility: "visible" }) };
+      description: "Обновить список аккаунтов через временную вкладку и получить номера профилей." +
+        (id === "yandex-search" ? " С явно переданным номером меняет активный Яндекс ID в браузере." : ""),
+      inputSchema: schema(id === "yandex-search" ? { yandex_account: {
+        type:"integer", minimum:0, maximum:9, description:"Только по просьбе сменить профиль. Номер из последнего списка Яндекс ID.",
+      } } : {}),
+      async handle({ yandex_account }) {
+        if (yandex_account !== undefined) {
+          const bridge = await bridgeHealth();
+          const fail = status => ({provider:id,status,results:[]});
+          if (bridge.status !== "ready") return fail(bridge.status);
+          const [major,minor] = (bridge.extension_version ?? "").split(".").map(Number);
+          if (!(major > 1 || major === 1 && minor >= 6)) return fail("account_update_required");
+          if (!bridge.yandex_accounts?.includes(yandex_account)) return fail("yandex_account_unavailable");
+        }
+        const out = await bridgeSearch({ provider:id, mode:"refresh_accounts", limit:1, visibility:"visible", yandex_account });
+        if (yandex_account !== undefined && out.status === "ok" && out.current_account !== yandex_account) {
+          return {...out, provider:id, status:"yandex_switch_required",refresh_status:"switch_required"};
+        }
+        return { provider:id, ...out };
       },
     },
     search_link: {

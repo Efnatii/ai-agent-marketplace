@@ -50,10 +50,12 @@ export function extractResults(mode, limit, document = globalThis.document, addr
         }
       }
     } else {
-      const current = document.querySelector("header [data-login], .legouser__current-account, .headline__personal-menu");
+      const current = document.querySelector("header [data-login], header [data-user-login], .legouser__current-account, " +
+        ".headline__personal-menu, header [aria-label*='Яндекс ID'], header [aria-label*='Yandex ID']");
       const label = current?.getAttribute("aria-label") ?? "";
       return (current?.getAttribute("data-login") || current?.getAttribute("data-user-login") ||
-        label.match(/([\w.+-]+)@[\w.-]+\.[a-z]{2,}/iu)?.[1])?.toLowerCase();
+        label.match(/([\w.+-]+)@[\w.-]+\.[a-z]{2,}/iu)?.[1] ||
+        label.match(/(?:Яндекс ID|Yandex ID)[:\s]+([a-z0-9._-]+)/iu)?.[1])?.toLowerCase();
     }
   }
   const inspect = (status, extra) => ({ status, location: location.href, results: rows,
@@ -100,6 +102,8 @@ export function extractResults(mode, limit, document = globalThis.document, addr
   }
   const heading = document.title;
   if (/^\/(sorry|showcaptcha|sgsync)(\/|$)/i.test(location.pathname) ||
+      (provider === "google" && /^sorry\.{3}/iu.test(heading) &&
+        /automated queries|unusual traffic|автоматическ.{1,5} запрос/iu.test(text(document.body,1000))) ||
       /^(вы не робот|are you not a robot|unusual traffic)/i.test(heading) ||
       document.querySelector("form[action*='/captcha'], #captcha-form, input[name='rep']")) {
     return inspect("blocked");
@@ -156,12 +160,25 @@ export function extractResults(mode, limit, document = globalThis.document, addr
       }
     }
   } else if (mode === "shopping") {
-    for (const item of document.querySelectorAll("[data-sh-pr], [data-product-id], .sh-dgr__grid-result, [data-docid][data-offer-id], [data-gpcid], [data-pid][data-cid]")) {
-      const anchor = item.querySelector("a[href]");
-      const title = text(item.querySelector("h3, h4, [role=heading], .tAxDx, .gkQHve") ?? anchor, 250);
-      const url = safeUrl(anchor?.getAttribute("href"));
-      if (title && url && url !== location.href && !/\/(?:aclk|search)\?/u.test(url)) {
-        add({ title, url, snippet: text(item, 450) });
+    const cards = "[data-sh-pr], [data-product-id], .sh-dgr__grid-result, [data-docid][data-offer-id], " +
+      "[data-gpcid], [data-pid][data-cid], [data-product-url], [data-product-catalogid]";
+    const links = "a[href], [data-product-url], [data-href]";
+    for (const item of document.querySelectorAll(cards + ", a[href*='/shopping/product/']")) {
+      if (item.matches("a") && item.parentElement?.closest(cards)) continue;
+      const heading = item.querySelector("h3, h4, [role=heading], .tAxDx, .gkQHve, [itemprop=name]");
+      const anchors = [...(item.matches(links) ? [item] : []), ...item.querySelectorAll(links)];
+      for (const anchor of anchors) {
+        const url = safeUrl(anchor.getAttribute("data-product-url") || anchor.getAttribute("href") || anchor.getAttribute("data-href"));
+        if (!url || url === location.href) continue;
+        const target = new URL(url);
+        if (/(^|\.)google\.[a-z.]+$/iu.test(target.hostname) &&
+            (!/^(?:www\.)?google\.[a-z.]+$/iu.test(target.hostname) || !/^\/shopping\/product\/\d+/u.test(target.pathname))) continue;
+        if (/^\/(?:aclk|pagead|search)(?:\/|$)/iu.test(target.pathname)) continue;
+        const title = text(heading ?? anchor,250) || flatten(anchor.getAttribute("aria-label") ?? item.querySelector("img")?.alt,250);
+        if (!title) continue;
+        const price = text(item.querySelector("[itemprop=price], .a8Pemb, .T14wmb"), 70);
+        add({ title, url, price, snippet: text(item, 450) });
+        break;
       }
     }
   } else if (provider === "google" && ["images", "lens"].includes(mode)) {
