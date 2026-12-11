@@ -45,6 +45,9 @@ while ($null -ne ($line = [Console]::ReadLine())) {
                     [int]$request.ExplorerPid, [long]$request.ExplorerStarted, $request.HealthId)
             }
             'processMatches' { [TestDesktop]::ProcessMatches($pidValue, $started) }
+            'observeRunLocation' {
+                [TestDesktop]::ObserveRunLocation($desktop, $pidValue, $started, $hwnd)
+            }
             'inspectExecutableLaunch' {
                 [TestDesktop]::InspectExecutableLaunch($request.executable, [bool]$request.rejectMatches)
             }

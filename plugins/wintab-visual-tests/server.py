@@ -224,11 +224,9 @@ def run_status(run_id: str) -> dict:
 
 
 def status_for_run(run_id, folder, record, *, busy):
-    observed = native.call("desktops")
     process = record["process"]
-    process_alive = None if process is None else native.call(
-        "processMatches", processId=process["pid"], started=process["started"],
-    )
+    location = native.call("observeRunLocation", **(identity(record) if process else snapshot(record)))
+    observed = location["DesktopState"]
     test_job = record.get("test_job")
     watch = record.get("review_watch")
     watching = native.call("reviewWatchAlive", **watch) if watch else None
@@ -237,7 +235,8 @@ def status_for_run(run_id, folder, record, *, busy):
     )
     status = {"run_id": run_id, "state": record["state"], "position": None,
               "active": observed["Active"], "desktop": record["desktop"],
-              "process": process, "process_alive": process_alive, "operation_in_progress": busy,
+              "process": process, "process_alive": location["ProcessAlive"], "operation_in_progress": busy,
+              "review_window": location["ReviewWindow"],
               "test_tree_processes": tree_processes,
               "frames": list(record["frames"]), "artifacts": str(folder),
               "launch_interruption": record.get("launch_interruption"),

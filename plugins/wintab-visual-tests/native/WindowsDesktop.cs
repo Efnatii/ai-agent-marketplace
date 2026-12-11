@@ -442,6 +442,45 @@ public static partial class TestDesktop
         return new { Windows = result };
     }
 
+    public static object ObserveRunLocation(Guid desktop, int pid, long started, long handle)
+    {
+        RegistryState();
+        var taskView = TaskView(Shell());
+        var before = ReadState(taskView);
+        bool? alive = pid == 0 ? (bool?)null : ProcessMatches(pid, started);
+        object reviewWindow = null;
+        var hwnd = new IntPtr(handle);
+        if (alive == true && before.Desktops.Contains(desktop) && Owner(hwnd) == pid &&
+            IsWindowVisible(hwnd) && GetAncestor(hwnd, 2) == hwnd)
+        {
+            try
+            {
+                var location = Describe(WindowManager(), hwnd, pid);
+                bool minimized = IsIconic(hwnd);
+                bool? onMonitor = minimized ? (bool?)false : null;
+                if (!minimized)
+                {
+                    WindowRect bounds;
+                    try { onMonitor = WindowIntersectsMonitor(hwnd, out bounds); }
+                    catch (InvalidOperationException) { }
+                }
+                alive = ProcessMatches(pid, started);
+                if (alive == true && location.Desktop == desktop && Owner(hwnd) == pid && IsWindowVisible(hwnd))
+                    reviewWindow = new { hwnd = location.Hwnd, title = location.Title,
+                        minimized = minimized, intersects_monitor = onMonitor };
+            }
+            catch (COMException)
+            {
+                // A window can disappear while Explorer answers the desktop query.
+                alive = ProcessMatches(pid, started);
+            }
+        }
+        var after = ReadState(taskView);
+        if (before.Active != after.Active || !before.Desktops.SequenceEqual(after.Desktops))
+            throw new InvalidOperationException("Task View changed while checking the test window. Read run status again.");
+        return new { DesktopState = after, ProcessAlive = alive, ReviewWindow = reviewWindow };
+    }
+
     public static object TestWindows(Guid active, Guid desktop)
     {
         RegistryState();
