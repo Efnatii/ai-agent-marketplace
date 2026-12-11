@@ -69,7 +69,10 @@ while ($null -ne ($line = [Console]::ReadLine())) {
             'testTreeProcesses' { [TestDesktop]::TestTreeProcesses([Guid]$request.testJob, [bool]$request.appContainer) }
             'stopTestTree' { [TestDesktop]::StopTestTree($active, $desktop, [Guid]$request.testJob, $pidValue, $started) }
             'ownedWindows' {
-                [TestDesktop]::OwnedWindows($active, $desktop, $pidValue, $started)
+                [TestDesktop]::OwnedWindows($active, $desktop, $pidValue, $started, [Guid]$request.testJob)
+            }
+            'resolveJobWindow' {
+                [TestDesktop]::ResolveJobWindow($active, $desktop, $hwnd, [Guid]$request.testJob)
             }
             'testWindows' {
                 [TestDesktop]::TestWindows($active, $desktop)

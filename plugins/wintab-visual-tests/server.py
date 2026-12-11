@@ -363,14 +363,25 @@ def resume_run(
 
 @mcp.tool()
 def windows(run_id: str) -> dict:
-    """Find windows on the test desktop. For a bound process also report its windows on other desktops."""
+    """Find test windows and report windows of this run's process tree on other desktops."""
     with load_run(run_id) as (folder, record):
-        if record["process"] is None:
+        test_job = record.get("test_job")
+        if record["process"] is None and not test_job:
             return run_native(folder, record, "testWindows", snapshot(record))
-        window = identity(record)
+        process = record["process"] or {}
+        scope = dict(snapshot(record), processId=process.get("pid", 0), started=process.get("started", 0),
+                     testJob=test_job or ZERO)
         if record["state"] != "ready" or review_held(folder, record):
-            return native.call("ownedWindows", **dict(window, active=native.call("desktops")["Active"]))
-        return run_native(folder, record, "ownedWindows", window)
+            return native.call("ownedWindows", **dict(scope, active=native.call("desktops")["Active"]))
+        return run_native(folder, record, "ownedWindows", scope)
+
+
+def readable_window(folder, record, hwnd):
+    test_job = record.get("test_job")
+    if hwnd is None or not test_job:
+        return identity(record, hwnd)
+    window = run_native(folder, record, "resolveJobWindow", snapshot(record), hwnd=hwnd, testJob=test_job)
+    return dict(snapshot(record), processId=window["Window"]["ProcessId"], started=window["Started"], hwnd=hwnd)
 
 
 @mcp.tool()
@@ -380,7 +391,7 @@ def inspect_controls(
 ) -> dict:
     """Read UI Automation IDs and patterns from the chosen managed window. Password controls are skipped."""
     with load_run(run_id) as (folder, record):
-        return run_native(folder, record, "inspect", identity(record, hwnd), limit=limit)
+        return run_native(folder, record, "inspect", readable_window(folder, record, hwnd), limit=limit)
 
 
 @mcp.tool()
@@ -514,7 +525,7 @@ def capture(
     with load_run(run_id) as (folder, record):
         frame_id = uuid4().hex
         path = folder / f"{frame_id}.png"
-        window = identity(record, hwnd)
+        window = readable_window(folder, record, hwnd)
         try:
             if backend == "windows_graphics_capture":
                 result = capture_graphics(folder, record, window, path)

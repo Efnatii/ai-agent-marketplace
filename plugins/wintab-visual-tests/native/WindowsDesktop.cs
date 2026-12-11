@@ -466,33 +466,62 @@ public static partial class TestDesktop
         return result;
     }
 
-    public static object OwnedWindows(Guid active, Guid desktop, int pid, long started)
+    public static object OwnedWindows(Guid active, Guid desktop, int pid, long started, Guid testJob)
     {
         RegistryState();
         var taskView = TaskView(Shell());
         Fence(taskView, active, desktop);
-        CheckProcess(pid, started);
+        if (testJob == Guid.Empty) CheckProcess(pid, started);
         var manager = WindowManager();
         var result = new List<WindowInfo>();
         var unplaced = new List<WindowInfo>();
-        foreach (var hwnd in WindowsOf(owner => owner == pid))
+        using (var job = testJob == Guid.Empty ? null : TestProcessJob.Open(testJob, false))
         {
-            try
+            var processIds = job == null ? new HashSet<int>() : job.ProcessIds();
+            if (testJob == Guid.Empty) processIds.Add(pid);
+            foreach (var hwnd in WindowsOf(processIds.Contains))
             {
-                var location = Describe(manager, hwnd, pid);
-                if (ConfirmInactiveLocation(manager, location, desktop))
-                    result.Add(location);
-                else if (location.Desktop != Guid.Empty && location.Desktop != desktop && Owner(hwnd) == pid)
-                    unplaced.Add(location);
-            }
-            catch (COMException)
-            {
-                // A window can disappear while Explorer answers the desktop query.
+                int owner = Owner(hwnd);
+                if (!processIds.Contains(owner)) continue;
+                try
+                {
+                    using (var process = job == null ? null : Process.GetProcessById(owner))
+                    {
+                        if (job != null)
+                        {
+                            if (process.HasExited) continue;
+                            job.CheckMember(process);
+                        }
+                        var location = Describe(manager, hwnd, owner);
+                        if (ConfirmInactiveLocation(manager, location, desktop))
+                            result.Add(location);
+                        else if (location.Desktop != Guid.Empty && location.Desktop != desktop && Owner(hwnd) == owner)
+                            unplaced.Add(location);
+                    }
+                }
+                catch (ArgumentException) { } // The owner disappeared after enumeration.
+                catch (InvalidOperationException) { } // The candidate exited or no longer belongs to the job.
+                catch (COMException) { } // Explorer no longer knows the window.
             }
         }
-        CheckProcess(pid, started);
+        if (testJob == Guid.Empty) CheckProcess(pid, started);
         Fence(taskView, active, desktop);
         return new { Windows = result.ToArray(), UnplacedWindows = unplaced.ToArray() };
+    }
+
+    public static object ResolveJobWindow(Guid active, Guid desktop, long handle, Guid testJob)
+    {
+        int pid = Owner(new IntPtr(handle));
+        if (pid <= 0) throw new InvalidOperationException("The selected window has no live owner.");
+        using (var job = TestProcessJob.Open(testJob, false))
+        using (var process = Process.GetProcessById(pid))
+        {
+            if (job == null || process.HasExited)
+                throw new InvalidOperationException("The test process tree or window owner is no longer available.");
+            var started = process.StartTime.ToUniversalTime().Ticks;
+            job.CheckMember(process);
+            return new { Window = CheckWindowLocation(active, desktop, pid, started, handle), Started = started };
+        }
     }
 
     public static object ObserveRunLocation(Guid desktop, int pid, long started, long handle)
