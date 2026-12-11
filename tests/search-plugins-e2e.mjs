@@ -22,8 +22,8 @@ const marketplace = "efnatii-ai-agent-marketplace";
 const ids = ["google-search", "yandex-search"];
 const shared = ["browser.mjs", "serp-dom.mjs", "search-mcp.mjs", "bridge-client.mjs", "bridge-contract.mjs",
   "relay.mjs", "extension/manifest.json", "extension/worker.mjs", "extension/popup.html",
-  "extension/popup.mjs", "extension/icon.png", "extension/bridge-contract.mjs", "extension/serp-dom.mjs",
-  "extension/isolated-profile.mjs"];
+  "extension/popup.mjs", "extension/popup.css", "extension/icon.png", "extension/bridge-contract.mjs",
+  "extension/serp-dom.mjs", "extension/google-accounts.mjs"];
 const versions = new Map();
 const packages = new Map();
 let app;

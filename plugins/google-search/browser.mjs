@@ -76,7 +76,6 @@ async function connect(address) {
   }
   return {
     close: () => socket.close(),
-    closed: once(socket, "close"),
     send(method, params = {}) {
       return new Promise((resolve, reject) => {
         const id = ++serial;
@@ -116,7 +115,7 @@ export async function withBrowser(executable, run, extension = null) {
   let cdp;
   try {
     cdp = await connect(await browserPage(profile, child));
-    return await run(cdp, exited);
+    return await run(cdp);
   } finally {
     if (cdp) {
       // A regular browser shutdown closes its subprocesses and releases the temporary profile.
