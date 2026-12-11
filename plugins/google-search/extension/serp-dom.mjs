@@ -1,0 +1,166 @@
+// Runs against a rendered search page or a response parsed without a tab.
+export function extractResults(mode, limit, document = globalThis.document, address = globalThis.location.href) {
+  const location = new URL(address);
+  const provider = location.hostname.includes("google.") ? "google" : "yandex";
+  const isNewsFeed = location.hostname === "news.google.com" && location.pathname === "/rss/search";
+  if (typeof document === "string") {
+    document = new DOMParser().parseFromString(document, isNewsFeed ? "text/xml" : "text/html");
+  }
+  const root = document.querySelector("main, [role=main]") ?? document.body ?? document.documentElement;
+  const flatten = (value, size) => String(value ?? "").replace(/\s+/gu, " ").trim().slice(0, size);
+  const text = (element, size = 800) => flatten(element?.innerText ?? element?.textContent, size);
+  const safeUrl = (value, direct = true) => {
+    if (!value || value.length > 2400) return null;
+    try {
+      const link = new URL(value, location.href);
+      if (!["http:", "https:"].includes(link.protocol) || link.username || link.password) return null;
+      if (direct && /(^|\.)google\.[a-z.]+$/i.test(link.hostname) && ["/url", "/goto"].includes(link.pathname)) {
+        const target = link.searchParams.get("q") || link.searchParams.get("url") || link.searchParams.get("u");
+        if (/^https?:\/\//u.test(target ?? "")) return safeUrl(target, false);
+        if (mode !== "news" || link.pathname !== "/goto" || link.hostname !== location.hostname) return null;
+      }
+      return link.href;
+    } catch { return null; }
+  };
+  const media = element => safeUrl(element?.currentSrc || element?.getAttribute("src"));
+  const rows = [];
+  const seen = new Set();
+  function add(row) {
+    const key = row.image_url ?? row.url ?? row.thumbnail_url ??
+      (row.source_url ? `${row.source_url}\n${row.title}` : null);
+    if (key && !seen.has(key) && rows.length < limit) {
+      seen.add(key);
+      rows.push(Object.fromEntries(Object.entries(row).filter(([, value]) => value)));
+    }
+  }
+  const inspect = (status, extra) => ({ status, location: location.href, results: rows, ...extra });
+  if (mode === "news" && isNewsFeed) {
+    if (!document.querySelector("rss > channel") || document.querySelector("parsererror")) {
+      return inspect("layout_unrecognized");
+    }
+    for (const item of document.querySelectorAll("channel > item")) {
+      const title = text(item.querySelector("title"), 250);
+      const url = safeUrl(text(item.querySelector("link"), 2400), false);
+      if (title && url) add({ title, url, date: text(item.querySelector("pubDate"), 80),
+        publisher: text(item.querySelector("source"), 150) });
+    }
+    return inspect(rows.length ? "ok" : "no_results", { news_format: "rss" });
+  }
+  const heading = document.title;
+  if (/^\/(sorry|showcaptcha)(\/|$)/i.test(location.pathname) ||
+      /^(вы не робот|are you not a robot|unusual traffic)/i.test(heading) ||
+      document.querySelector("form[action*='/captcha'], #captcha-form, input[name='rep']")) {
+    return inspect("blocked");
+  }
+  if (location.hostname === "consent.google.com" ||
+      /before you continue to google|прежде чем продолжить работу с google/i.test(heading)) {
+    return inspect("consent_required");
+  }
+  if (/^(accounts\.google\.com|passport\.yandex\.(ru|com))$/.test(location.hostname)) {
+    return inspect("sign_in_required");
+  }
+
+  if (provider === "google" && mode === "images") {
+    for (const node of document.querySelectorAll("a[href*='/imgres?'], [data-iurl], [data-docid][data-lpage], img.YQ4gaf, img.rg_i")) {
+      const tile = node.closest("[data-docid], [data-iurl], a[href*='/imgres?']") ?? node;
+      const img = tile.matches("img") ? tile : tile.querySelector("img");
+      const anchor = node.closest("a[href*='/imgres?']") ?? tile.querySelector("a[href*='/imgres?']");
+      const href = safeUrl(anchor?.getAttribute("href"), false);
+      const link = href ? new URL(href) : null;
+      const thumbnail = safeUrl(img?.getAttribute("data-src")) ?? media(img);
+      const original = safeUrl(link?.searchParams.get("imgurl") || tile.getAttribute("data-iurl") ||
+        img?.getAttribute("data-iurl"));
+      const source = safeUrl(link?.searchParams.get("imgrefurl") || tile.getAttribute("data-lpage"));
+      if (!(original || thumbnail || source)) continue;
+      add({
+        title: flatten(img?.alt || tile.getAttribute("aria-label") || text(tile), 250),
+        url: source,
+        image_url: original,
+        thumbnail_url: thumbnail,
+        preview_url: href,
+      });
+    }
+  } else if (provider === "yandex" && mode === "images") {
+    for (const tile of document.querySelectorAll("a.ImagesContentImage-Cover, a[href*='img_url='][href*='rpt=simage']")) {
+      const container = tile.closest("[class*='ImagesContentImage-Root'], [class*='ImagesContentImage-Item']") ??
+        tile.parentElement;
+      const img = tile.querySelector("img") ?? container?.querySelector("img");
+      const preview = new URL(tile.getAttribute("href"), location.href);
+      const source = container?.querySelector("a[class*='Source'], a[class*='Domain']");
+      add({ title: flatten(img?.alt || tile.getAttribute("aria-label") || source?.title, 250),
+        url: safeUrl(source?.getAttribute("href")), preview_url: safeUrl(preview.href),
+        image_url: safeUrl(preview.searchParams.get("img_url")), thumbnail_url: media(img) });
+    }
+  } else if (provider === "yandex" && mode === "videos") {
+    for (const tile of document.querySelectorAll("a.VideoSnippet-Title")) {
+      const card = tile.closest(".VideoSnippet") ?? tile.parentElement?.parentElement;
+      const source = card?.querySelector("a.VideoHostExtended-Host");
+      add({ title: flatten(tile.title || text(tile), 250),
+        url: safeUrl(source?.getAttribute("href")) || safeUrl(tile.getAttribute("href")),
+        thumbnail_url: media(card?.querySelector("img")), preview_url: safeUrl(tile.getAttribute("href")) });
+    }
+  } else if (provider === "google" && mode === "news") {
+    for (const tile of document.querySelectorAll(".SoaBEf, .dbsr, a.WlydOe")) {
+      const headline = tile.querySelector(".mCBkyc, [role=heading], h3, .JheGif");
+      const link = tile.closest("a[href]") ?? headline?.closest("a[href]") ?? tile.querySelector("a[href]");
+      if (headline && link) add({ title: text(headline, 250), url: safeUrl(link.getAttribute("href")),
+        date: tile.querySelector("time")?.dateTime || text(tile.querySelector(".OSrXXb"), 60) });
+    }
+    if (location.searchParams.get("tbm") === "nws") {
+      for (const headline of document.querySelectorAll("#search [role=heading], #search h3")) {
+        const link = headline.closest("a[href]") ?? headline.querySelector("a[href]");
+        if (link) add({ title: text(headline, 250), url: safeUrl(link.getAttribute("href")) });
+      }
+    }
+    for (const article of document.querySelectorAll("article")) {
+      const link = [...article.querySelectorAll("a[href]")].find(anchor => text(anchor).length >= 15);
+      if (link) add({ title: text(link, 250), url: safeUrl(link.getAttribute("href")),
+        date: article.querySelector("time")?.dateTime });
+    }
+  } else if (provider === "google" && mode === "ai_mode") {
+    const main = [...document.querySelectorAll("[data-subtree='aimc'] [data-container-id='main-col']")].at(-1);
+    const answer = main ?? document.querySelector("[data-aim-response], [data-subtree='mfc'], main [role='article']");
+    if (main && !main.querySelector("[data-snt]")) return inspect("loading");
+    if (answer) {
+      const content = answer.cloneNode(true);
+      content.querySelectorAll("button, [data-snt], [aria-hidden=true], [hidden], script, style, form").forEach(el => el.remove());
+      const answerText = text(content, 10000);
+      if (answerText.length >= 100) {
+        const citations = answer.closest("[data-subtree='aimc']") ?? answer;
+        for (const anchor of citations.querySelectorAll("a[href]")) {
+          const href = safeUrl(anchor.getAttribute("href"));
+          if (href && text(anchor) && new URL(href).hostname !== location.hostname) {
+            add({ title: text(anchor, 250), url: href });
+          }
+        }
+        return inspect("ok", { answer: answerText });
+      }
+    }
+  } else {
+    const locator = provider === "google"
+      ? "#search h3, #rso h3, main h3"
+      : ".serp-item h2, [data-fast-name] h2, .OrganicTitle";
+    for (const title of document.querySelectorAll(locator)) {
+      const anchor = title.closest("a[href]") ?? title.querySelector("a[href]");
+      if (!anchor) continue;
+      const card = title.closest("[data-snhf], .MjjYud, .serp-item, [data-fast-name]") ??
+        anchor.parentElement?.parentElement;
+      const snippet = card?.querySelector(".VwiC3b, [data-sncf], .OrganicTextContentSpan, .TextContainer");
+      const resultUrl = safeUrl(anchor.getAttribute("href"));
+      if (!resultUrl && provider === "google") {
+        const displayed = (anchor.querySelector("cite") ?? card?.querySelector("cite"))?.firstChild?.textContent?.trim();
+        const source = /^https?:\/\//u.test(displayed ?? "") ? safeUrl(displayed) : null;
+        if (source) add({ title: text(title, 250), source_url: source, snippet: text(snippet) });
+      } else if (resultUrl) {
+        const link = new URL(resultUrl);
+        if (link.hostname === location.hostname && link.pathname.replace(/\/$/u, "") === "/search") continue;
+        add({ title: text(title, 250), url: resultUrl, snippet: text(snippet) });
+      }
+    }
+  }
+  const bodyText = text(root, 5500);
+  if (!rows.length && /did not match any (documents|results)|no results found for|ничего не нашло[сьс]|по вашему запросу ничего не найдено/iu.test(bodyText)) {
+    return inspect("no_results");
+  }
+  return inspect(rows.length ? "ok" : "loading");
+}

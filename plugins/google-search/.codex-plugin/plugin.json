@@ -1,0 +1,17 @@
+{
+  "name": "google-search",
+  "version": "1.3.0",
+  "description": "Поиск Google без API-ключа через расширение и локальный поисковый мост",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Google Поиск",
+    "shortDescription": "Google, Картинки, Видео и AI Mode через браузерный мост",
+    "longDescription": "Агент получает выдачу Google из выбранного профиля Chrome или Edge с расширением «Поисковый мост Codex». Google Новости доступны через публичную RSS-ленту.",
+    "category": "Productivity",
+    "brandColor": "#1A64C7",
+    "composerIcon": "./assets/search.svg",
+    "logo": "./assets/search.svg",
+    "defaultPrompt": ["Найди официальную документацию по Python через Google Поиск и приведи ссылки."]
+  }
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Поисковый мост Codex</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <img src="icon.png" alt="" width="34" height="34">
+    <div>
+      <h1>Поисковый мост</h1>
+      <p>Google и Яндекс в Codex</p>
+    </div>
+    <button id="refresh" class="icon-button" type="button" aria-label="Обновить аккаунты Google" title="Обновить аккаунты Google">↻</button>
+  </header>
+  <div class="connection" role="status">
+    <span id="dot" class="dot" data-state="pending"></span>
+    <span id="connection-text">Проверяю подключение…</span>
+    <label class="switch" title="Принимать запросы Codex">
+      <input id="enabled" type="checkbox" aria-label="Принимать запросы Codex">
+      <span></span>
+    </label>
+  </div>
+  <main>
+    <section class="summary" aria-label="Выбранный аккаунт Google">
+      <span id="selected-avatar" class="avatar featured" aria-hidden="true">G</span>
+      <div class="account-copy">
+        <p class="eyebrow">Google · активный аккаунт</p>
+        <strong id="selected-name">Аккаунт по умолчанию</strong>
+        <p id="selected-email" class="secondary"></p>
+      </div>
+    </section>
+    <section aria-labelledby="accounts-title">
+      <div class="section-header"><h2 id="accounts-title">Аккаунты Google</h2><span id="account-count"></span></div>
+      <div id="accounts" class="accounts"></div>
+      <p id="notice" class="notice" role="status"></p>
+    </section>
+  </main>
+  <footer>
+    <span>Яндекс использует текущий аккаунт браузера</span>
+    <span id="version"></span>
+  </footer>
+  <script type="module" src="popup.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "yandex-search",
+  "version": "1.3.0",
+  "description": "Поиск Яндекса без API-ключа через расширение и локальный поисковый мост",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Яндекс Поиск",
+    "shortDescription": "Поиск Яндекса, Картинки и Видео через браузерный мост",
+    "longDescription": "Агент получает выдачу Яндекса из выбранного профиля Chrome или Edge с расширением «Поисковый мост Codex».",
+    "category": "Productivity",
+    "brandColor": "#B92F20",
+    "composerIcon": "./assets/search.svg",
+    "logo": "./assets/search.svg",
+    "defaultPrompt": ["Найди логотип Python в Яндекс Картинках и верни ссылки на изображения."]
+  }
+}
