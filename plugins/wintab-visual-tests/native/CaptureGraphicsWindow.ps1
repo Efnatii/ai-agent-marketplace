@@ -124,6 +124,41 @@ try {
     $stage = 'is-supported'
     $report.supported = [Windows.Graphics.Capture.GraphicsCaptureSession,Windows.Graphics.Capture,ContentType=WindowsRuntime]::IsSupported()
     if (-not $report.supported) { throw 'Windows Graphics Capture unavailable' }
+    $stage = 'build-encoder'
+    $EncoderPath = Join-Path $EncoderDirectory 'SaveCaptureFrame.dll'
+    $framework = [Runtime.InteropServices.RuntimeEnvironment]::GetRuntimeDirectory()
+    $metadata = Join-Path $env:SystemRoot 'System32/WinMetadata'
+    $refs = @('Windows.Graphics.winmd', 'Windows.Storage.winmd', 'Windows.Foundation.winmd') |
+        ForEach-Object { '/reference:' + (Join-Path $metadata $_) }
+    $refs += '/reference:' + [Reflection.Assembly]::Load(
+        'System.Runtime, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a').Location
+    $flags = @('/nologo', '/utf8output', '/target:library', "/out:$EncoderPath") +
+        $refs + @((Join-Path $PSScriptRoot 'SaveCaptureFrame.cs'))
+    $compiler = New-Object Diagnostics.ProcessStartInfo
+    $compiler.FileName = Join-Path $framework 'csc.exe'
+    $compiler.Arguments = ($flags | ForEach-Object { '"' + $_ + '"' }) -join ' '
+    $compiler.UseShellExecute = $false
+    $compiler.CreateNoWindow = $true
+    $compiler.RedirectStandardOutput = $true
+    $compiler.RedirectStandardError = $true
+    $compiler.StandardOutputEncoding = [Text.Encoding]::UTF8
+    $compiler.StandardErrorEncoding = [Text.Encoding]::UTF8
+    $build = [Diagnostics.Process]::Start($compiler)
+    try {
+        $output = $build.StandardOutput.ReadToEndAsync()
+        $errors = $build.StandardError.ReadToEndAsync()
+        if (-not $build.WaitForExit(8000)) {
+            $build.Kill()
+            throw 'Timed out building the capture encoder.'
+        }
+        if ($build.ExitCode -ne 0 -or -not [IO.File]::Exists($EncoderPath)) {
+            $diagnostic = ($output.GetAwaiter().GetResult() + $errors.GetAwaiter().GetResult()).Trim()
+            throw ('Could not build the capture encoder (exit {0}): {1}' -f $build.ExitCode, $diagnostic)
+        }
+    } finally {
+        $build.Dispose()
+    }
+    Add-Type -LiteralPath $EncoderPath
     $stage = 'open-item'
     $itemType = [Windows.Graphics.Capture.GraphicsCaptureItem,Windows.Graphics.Capture,ContentType=WindowsRuntime]
     $item = [OwnedWindowCapture]::OpenItem($itemType, $hwnd)
@@ -158,18 +193,6 @@ try {
         throw 'The window resized during capture. Capture the settled window again.'
     }
     $stage = 'encode-png'
-    $EncoderPath = Join-Path $EncoderDirectory 'SaveCaptureFrame.dll'
-    $framework = [Runtime.InteropServices.RuntimeEnvironment]::GetRuntimeDirectory()
-    $metadata = Join-Path $env:SystemRoot 'System32/WinMetadata'
-    $refs = @('Windows.Graphics.winmd', 'Windows.Storage.winmd', 'Windows.Foundation.winmd') |
-        ForEach-Object { '/reference:' + (Join-Path $metadata $_) }
-    $refs += '/reference:' + [Reflection.Assembly]::Load(
-        'System.Runtime, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a').Location
-    $flags = @('/nologo', '/utf8output', '/target:library', "/out:$EncoderPath") +
-        $refs + @((Join-Path $PSScriptRoot 'SaveCaptureFrame.cs'))
-    $build = & (Join-Path $framework 'csc.exe') @flags 2>&1
-    if ($LASTEXITCODE -ne 0) { throw ('Could not build the capture encoder: ' + ($build -join ' ')) }
-    Add-Type -LiteralPath $EncoderPath
     [SaveCaptureFrame]::WritePng($frame.Surface, $PngPath)
     $report.cloakAfter = [OwnedWindowCapture]::VerifyTarget($hwnd, $ExpectedPid, $ExpectedStarted, $ExpectedDesktop)
     $report.image = [IO.Path]::GetFileName($PngPath)
