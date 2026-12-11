@@ -4,7 +4,9 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Security.Principal;
 using System.Text;
+using System.Threading;
 using Microsoft.Win32.SafeHandles;
 
 internal sealed class TestProcessJob : IDisposable
@@ -16,6 +18,7 @@ internal sealed class TestProcessJob : IDisposable
     private const uint TerminateAccess = 0x0008;
     private const uint CreateSuspended = 0x00000004;
     private const uint CreateUnicodeEnvironment = 0x00000400;
+    private const uint ExtendedStartupInfoPresent = 0x00080000;
     private const uint CreateNoWindow = 0x08000000;
     private const uint UseShowWindow = 0x00000001;
     private const int BasicAccountingInformation = 1;
@@ -24,6 +27,7 @@ internal sealed class TestProcessJob : IDisposable
     private const uint KillOnJobClose = 0x00002000;
     private static readonly Dictionary<Guid, TestProcessJob> OwnedJobs = new Dictionary<Guid, TestProcessJob>();
     private readonly SafeFileHandle handle;
+    internal SecurityIdentifier ContainerSid { get; private set; }
 
     [StructLayout(LayoutKind.Sequential)]
     private struct StartupInfo
@@ -33,6 +37,13 @@ internal sealed class TestProcessJob : IDisposable
         public uint X, Y, XSize, YSize, CharsX, CharsY, FillAttribute, Flags;
         public ushort ShowWindow, ReservedBytes;
         public IntPtr ReservedData, StdInput, StdOutput, StdError;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct StartupInfoEx
+    {
+        public StartupInfo Startup;
+        public IntPtr Attributes;
     }
 
     [StructLayout(LayoutKind.Sequential)]
@@ -77,7 +88,7 @@ internal sealed class TestProcessJob : IDisposable
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
     private static extern bool CreateProcess(string application, StringBuilder command, IntPtr processAttributes,
         IntPtr threadAttributes, bool inheritHandles, uint flags, IntPtr environment, string directory,
-        ref StartupInfo startup, out ProcessInformation child);
+        ref StartupInfoEx startup, out ProcessInformation child);
 
     [DllImport("kernel32.dll", SetLastError = true)]
     private static extern bool AssignProcessToJobObject(SafeFileHandle job, IntPtr process);
@@ -122,7 +133,7 @@ internal sealed class TestProcessJob : IDisposable
     public static TestProcessJob Create(Guid id)
     {
         foreach (var existing in OwnedJobs.ToArray())
-            if (existing.Value.ActiveProcesses() == 0) Release(existing.Key);
+            if (existing.Value.ActiveProcesses() == 0) Release(existing.Key, existing.Value.ContainerSid != null);
         var job = CreateJobObject(IntPtr.Zero, Name(id));
         int error = Marshal.GetLastWin32Error();
         if (job.IsInvalid || error == AlreadyExists)
@@ -142,12 +153,35 @@ internal sealed class TestProcessJob : IDisposable
         return result;
     }
 
-    public static void Release(Guid id)
+    public static void Release(Guid id, bool deleteProfile)
     {
         TestProcessJob job;
-        if (!OwnedJobs.TryGetValue(id, out job)) return;
-        OwnedJobs.Remove(id);
-        job.Dispose();
+        if (OwnedJobs.TryGetValue(id, out job))
+        {
+            if (deleteProfile && job.ActiveProcesses() != 0)
+            {
+                job.Terminate();
+                var elapsed = Stopwatch.StartNew();
+                while (job.ActiveProcesses() != 0)
+                {
+                    if (elapsed.ElapsedMilliseconds > 3000)
+                        throw new TimeoutException("Test processes still own the AppContainer profile.");
+                    Thread.Sleep(25);
+                }
+            }
+            OwnedJobs.Remove(id);
+            job.Dispose();
+        }
+        if (deleteProfile) TestAppContainer.Delete(id);
+    }
+
+    public static void CloseWorkerJobs()
+    {
+        foreach (var existing in OwnedJobs.ToArray())
+        {
+            try { Release(existing.Key, existing.Value.ContainerSid != null); }
+            catch { existing.Value.Dispose(); }
+        }
     }
 
     public static TestProcessJob Open(Guid id, bool canTerminate)
@@ -160,20 +194,49 @@ internal sealed class TestProcessJob : IDisposable
         throw new Win32Exception(error, "Could not open this test job.");
     }
 
-    public Process Start(ProcessStartInfo info, string quotedExecutable)
+    public Process Start(ProcessStartInfo info, string quotedExecutable, Guid testJob,
+        bool appContainer, string actionDirectory)
+    {
+        using (var container = appContainer ? new TestAppContainer(testJob) : null)
+        {
+            if (container != null)
+            {
+                ContainerSid = container.Sid;
+                container.UseProfileDirectories(info);
+                container.AllowActionDirectory(actionDirectory);
+            }
+            return StartProcess(info, quotedExecutable, container);
+        }
+    }
+
+    private Process StartProcess(ProcessStartInfo info, string quotedExecutable, TestAppContainer container)
     {
         var entries = info.EnvironmentVariables.Keys.Cast<string>().OrderBy(key => key, StringComparer.OrdinalIgnoreCase);
         string block = String.Join("\0", entries.Select(key => key + "=" + info.EnvironmentVariables[key])) + "\0";
-        var environment = Marshal.StringToHGlobalUni(block);
-        var startup = new StartupInfo { Size = Marshal.SizeOf(typeof(StartupInfo)), Flags = UseShowWindow };
+        var attributes = container == null ? IntPtr.Zero : container.PrepareAttributes();
+        var startup = new StartupInfoEx
+        {
+            Startup = new StartupInfo
+            {
+                Size = Marshal.SizeOf(container == null ? typeof(StartupInfo) : typeof(StartupInfoEx)),
+                Flags = UseShowWindow
+            },
+            Attributes = attributes
+        };
+        uint flags = CreateSuspended | CreateUnicodeEnvironment | CreateNoWindow;
+        if (container != null) flags |= ExtendedStartupInfoPresent;
         var command = new StringBuilder(quotedExecutable + " " + info.Arguments);
         ProcessInformation child;
+        var environment = Marshal.StringToHGlobalUni(block);
         try
         {
             if (!CreateProcess(info.FileName, command, IntPtr.Zero, IntPtr.Zero, false,
-                CreateSuspended | CreateUnicodeEnvironment | CreateNoWindow, environment,
+                flags, environment,
                 info.WorkingDirectory, ref startup, out child))
-                throw new Win32Exception(Marshal.GetLastWin32Error(), "Could not start the test executable.");
+            {
+                int error = Marshal.GetLastWin32Error();
+                throw new Win32Exception(error, "Could not start the test executable. Windows error " + error + ".");
+            }
         }
         finally { Marshal.FreeHGlobal(environment); }
 
@@ -182,7 +245,10 @@ internal sealed class TestProcessJob : IDisposable
         {
             if (!AssignProcessToJobObject(handle, child.Process))
                 throw new Win32Exception(Marshal.GetLastWin32Error(), "Could not put the suspended test process in its own job.");
+            if (ContainerSid != null) TestAppContainer.VerifyToken(child.Process, ContainerSid);
             process = Process.GetProcessById(child.ProcessId);
+            if (process.Handle == IntPtr.Zero)
+                throw new InvalidOperationException("Could not keep the test process handle for exit diagnostics.");
             if (ResumeThread(child.Thread) == UInt32.MaxValue)
                 throw new Win32Exception(Marshal.GetLastWin32Error(), "Could not start the test process thread.");
             return process;
@@ -241,6 +307,7 @@ internal sealed class TestProcessJob : IDisposable
         bool member;
         if (!IsProcessInJob(process.Handle, handle, out member) || !member)
             throw new InvalidOperationException("The recorded application process does not belong to this test job.");
+        if (ContainerSid != null) TestAppContainer.VerifyToken(process.Handle, ContainerSid);
     }
 
     public void Terminate()

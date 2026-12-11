@@ -4,13 +4,18 @@ $ProgressPreference = 'SilentlyContinue'
 [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 
 Add-Type -AssemblyName System.Drawing, WindowsBase, UIAutomationTypes, UIAutomationClient
-Add-Type -Path @((Join-Path $PSScriptRoot 'WindowsDesktop.cs'), (Join-Path $PSScriptRoot 'TestProcessJob.cs')) -ReferencedAssemblies @(
+Add-Type -Path @(
+    (Join-Path $PSScriptRoot 'WindowsDesktop.cs')
+    (Join-Path $PSScriptRoot 'TestProcessJob.cs')
+    (Join-Path $PSScriptRoot 'TestAppContainer.cs')
+) -ReferencedAssemblies @(
     [System.Drawing.Bitmap].Assembly.Location
     [System.Windows.Rect].Assembly.Location
     [System.Windows.Automation.AutomationIdentifier].Assembly.Location
     [System.Windows.Automation.AutomationElement].Assembly.Location
 )
 
+try {
 while ($null -ne ($line = [Console]::ReadLine())) {
     try {
         $request = ConvertFrom-Json -InputObject $line
@@ -36,9 +41,9 @@ while ($null -ne ($line = [Console]::ReadLine())) {
                 [TestDesktop]::Launch($active, $desktop, $request.executable, [string[]]$request.arguments,
                     $request.directory, $request.windowClass, [int]$request.timeoutMs, $request.actionDirectory,
                     $overrides, [string[]]$request.clearEnvironmentPrefixes, [Guid]$request.testJob,
-                    [bool]$request.parallelLaunchVerified)
+                    [bool]$request.appContainer, [bool]$request.parallelLaunchVerified)
             }
-            'testTreeProcesses' { [TestDesktop]::TestTreeProcesses([Guid]$request.testJob) }
+            'testTreeProcesses' { [TestDesktop]::TestTreeProcesses([Guid]$request.testJob, [bool]$request.appContainer) }
             'stopTestTree' { [TestDesktop]::StopTestTree($active, $desktop, [Guid]$request.testJob, $pidValue, $started) }
             'ownedWindows' {
                 [TestDesktop]::OwnedWindows($active, $desktop, $pidValue, $started)
@@ -72,4 +77,7 @@ while ($null -ne ($line = [Console]::ReadLine())) {
         $response = @{ok = $false; error = $_.Exception.GetBaseException().Message}
     }
     [Console]::WriteLine((ConvertTo-Json -InputObject $response -Depth 10 -Compress))
+}
+} finally {
+    [TestDesktop]::CloseWorkerJobs()
 }

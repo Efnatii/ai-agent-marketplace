@@ -454,7 +454,7 @@ public static class TestDesktop
 
     public static object Launch(Guid active, Guid desktop, string executable, string[] arguments,
         string directory, string windowClass, int timeoutMs, string actionDirectory,
-        IDictionary<string, string> environment, string[] clearEnvironmentPrefixes, Guid testJob,
+        IDictionary<string, string> environment, string[] clearEnvironmentPrefixes, Guid testJob, bool appContainer,
         bool parallelLaunchVerified)
     {
         RegistryState();
@@ -467,6 +467,13 @@ public static class TestDesktop
             UseShellExecute = false, CreateNoWindow = true, WindowStyle = ProcessWindowStyle.Hidden,
             WorkingDirectory = directory, Arguments = String.Join(" ", (arguments ?? new string[0]).Select(Quote))
         };
+        if (appContainer)
+        {
+            if (testJob == Guid.Empty) throw new InvalidOperationException("AppContainer requires a test job.");
+            info.EnvironmentVariables.Clear();
+            info.EnvironmentVariables["SystemRoot"] = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
+            info.EnvironmentVariables["PATH"] = Environment.SystemDirectory;
+        }
         if (!info.EnvironmentVariables.ContainsKey("WINDIR"))
             info.EnvironmentVariables["WINDIR"] = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
         if (clearEnvironmentPrefixes != null && clearEnvironmentPrefixes.Length > 0)
@@ -497,7 +504,7 @@ public static class TestDesktop
             if (Fence(taskView, active, desktop).Foreground != state.Foreground)
                 throw new InvalidOperationException("Foreground changed before starting the test instance.");
             job = testJob == Guid.Empty ? null : TestProcessJob.Create(testJob);
-            process = job == null ? Process.Start(info) : job.Start(info, Quote(executable));
+            process = job == null ? Process.Start(info) : job.Start(info, Quote(executable), testJob, appContainer, actionDirectory);
             int launchPid = process.Id;
             long launchStarted = job == null ? process.StartTime.ToUniversalTime().Ticks : 0L;
             var launchIds = new HashSet<int> { launchPid };
@@ -540,7 +547,8 @@ public static class TestDesktop
                         if (Fence(taskView, active, desktop).Foreground != state.Foreground || Owner(hwnd) != pid)
                             throw new InvalidOperationException("Window ownership or foreground changed during placement.");
                         if (observed.Desktop == desktop && !manager.IsWindowOnCurrentVirtualDesktop(hwnd))
-                            return new { Window = observed, Started = started, LaunchProcessId = launchPid, ForegroundPreserved = true };
+                            return new { Window = observed, Started = started, LaunchProcessId = launchPid,
+                                ForegroundPreserved = true, AppContainerSid = appContainer ? job.ContainerSid.Value : null };
                     }
                 }
                 Thread.Sleep(40);
@@ -549,7 +557,7 @@ public static class TestDesktop
         }
         catch
         {
-            if (job != null) TestProcessJob.Release(testJob);
+            if (job != null) TestProcessJob.Release(testJob, job.ContainerSid != null);
             else if (process != null && !process.HasExited) process.Kill();
             throw;
         }
@@ -561,14 +569,19 @@ public static class TestDesktop
         }
     }
 
-    public static uint TestTreeProcesses(Guid testJob)
+    public static uint TestTreeProcesses(Guid testJob, bool appContainer)
     {
         using (var job = TestProcessJob.Open(testJob, false))
         {
             uint count = job == null ? 0u : job.ActiveProcesses();
-            if (count == 0) TestProcessJob.Release(testJob);
+            if (count == 0) TestProcessJob.Release(testJob, appContainer);
             return count;
         }
+    }
+
+    public static void CloseWorkerJobs()
+    {
+        TestProcessJob.CloseWorkerJobs();
     }
 
     public static object StopTestTree(Guid active, Guid desktop, Guid testJob, int pid, long started)

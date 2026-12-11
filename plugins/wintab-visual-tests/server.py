@@ -80,6 +80,9 @@ def launch_application(
     environment: Annotated[dict[str, str], Field(max_length=32)] | None = None,
     clear_environment_prefixes: Annotated[list[str], Field(max_length=16)] | None = None,
     isolate_process_tree: bool = False,
+    appcontainer: Annotated[bool, Field(
+        description="Use a disposable Windows AppContainer without added capabilities for a compatible EXE."
+    )] = False,
     parallel_launch_verified: Annotated[bool, Field(
         description="Use only when the exact startup route was verified to stay separate while this EXE is already running."
     )] = False,
@@ -88,7 +91,8 @@ def launch_application(
 
     Startup is blocked if the same EXE is running or a candidate process could
     not be identified. Parallel launches require an independently tested route.
-    A Job Object tracks test processes and descendants.
+    A Job Object tracks test processes and descendants. AppContainer adds a
+    disposable Windows profile for compatible executables.
     """
     if not background_start_confirmed:
         raise DesktopError("Use an application or test build with a verified background startup and isolated inputs.")
@@ -104,6 +108,8 @@ def launch_application(
             raise DesktopError("Environment overrides must have valid, distinct Windows names. "
                                "WINTAB_VISUAL_ACTION_DIR is managed by the server.")
         seen.add(key)
+        if appcontainer and key in {"appdata", "localappdata", "temp", "tmp"}:
+            raise DesktopError("AppContainer uses its own profile directories for APPDATA, LOCALAPPDATA, TEMP and TMP.")
     prefixes = clear_environment_prefixes or []
     if any(not prefix or "=" in prefix or "\0" in prefix for prefix in prefixes):
         raise DesktopError("Environment prefixes must be nonempty and contain no equals or null characters.")
@@ -119,19 +125,24 @@ def launch_application(
         adapter = folder / "io" / uuid4().hex[:16] if enable_action_adapter else None
         if adapter:
             adapter.mkdir(parents=True)
-        if isolate_process_tree:
+        if isolate_process_tree or appcontainer:
             record["test_job"] = str(uuid4())
+            if appcontainer:
+                record["appcontainer"] = True
             save(folder, record)
         result = run_native(folder, record, "launch", snapshot(record), timeout=wait_seconds + 10,
                             executable=str(path), arguments=arguments or [],
                             directory=str(directory.resolve()), windowClass=window_class,
                             timeoutMs=wait_seconds * 1000, actionDirectory=str(adapter) if adapter else None,
                             environment=overrides, clearEnvironmentPrefixes=prefixes,
-                            testJob=record.get("test_job", ZERO), parallelLaunchVerified=parallel_launch_verified)
+                            testJob=record.get("test_job", ZERO), appContainer=appcontainer,
+                            parallelLaunchVerified=parallel_launch_verified)
         window = result["Window"]
         record["process"] = {"pid": window["ProcessId"], "hwnd": window["Hwnd"],
                              "started": result["Started"], "launched": True,
                              "adapter": adapter.name if adapter else None}
+        if appcontainer:
+            record["process"]["appcontainer_sid"] = result["AppContainerSid"]
         save(folder, record)
         note(folder, "launch", result)
         return result
@@ -160,7 +171,9 @@ def run_status(run_id: str) -> dict:
             "processMatches", processId=process["pid"], started=process["started"],
         )
         test_job = record.get("test_job")
-        tree_processes = None if test_job is None else native.call("testTreeProcesses", testJob=test_job)
+        tree_processes = None if test_job is None else native.call(
+            "testTreeProcesses", testJob=test_job, appContainer=record.get("appcontainer", False),
+        )
         status = {"run_id": run_id, "state": record["state"], "position": None,
                   "active": observed["Active"], "desktop": record["desktop"],
                   "process": process, "process_alive": process_alive,
@@ -214,8 +227,11 @@ def resume_run(run_id: str) -> dict:
                 record["process"] = None
                 note(folder, "process_exited", {"pid": window["processId"]})
         test_job = record.get("test_job")
-        if record["process"] is None and test_job and native.call("testTreeProcesses", testJob=test_job) == 0:
+        if record["process"] is None and test_job and native.call(
+            "testTreeProcesses", testJob=test_job, appContainer=record.get("appcontainer", False),
+        ) == 0:
             record.pop("test_job")
+            record.pop("appcontainer", None)
         record.update(active=active, state="ready", review_epoch=uuid4().hex)
         save(folder, record)
         note(folder, "resume", {"active": active})

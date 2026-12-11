@@ -1,5 +1,5 @@
 import atexit
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 import json
 import os
 from pathlib import Path
@@ -56,8 +56,13 @@ class WindowsDesktop:
             if process is not None:
                 try:
                     if process.poll() is None:
-                        process.kill()
-                        process.wait(timeout=3)
+                        with suppress(OSError):
+                            process.stdin.close()
+                        try:
+                            process.wait(timeout=5)
+                        except subprocess.TimeoutExpired:
+                            process.kill()
+                            process.wait(timeout=3)
                 finally:
                     process.stdin.close()
                     process.stdout.close()
