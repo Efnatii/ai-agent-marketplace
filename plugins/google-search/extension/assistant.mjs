@@ -1,22 +1,23 @@
 // Chat URLs stay in the extension. The caller only receives a short-lived, profile-bound handle.
-export async function chatTarget(job, account) {
+export async function chatTarget(job, account, profile) {
   const url = new URL(job.url);
   if (!job.conversation_id) return url;
   const key = "chat:" + job.conversation_id;
   const saved = (await chrome.storage.session.get(key))[key];
-  if (!saved || saved.provider !== job.provider || saved.account !== account || saved.expires < Date.now()) return null;
+  if (!saved || saved.provider !== job.provider || saved.account !== account ||
+      saved.profile !== profile || saved.expires < Date.now()) return null;
   const previous = new URL(saved.url);
   return previous.origin === url.origin ? previous : null;
 }
 
-export async function saveConversation(job, account, address) {
+export async function saveConversation(job, account, address, profile) {
   const url = new URL(address);
   if (url.origin !== new URL(job.url).origin || url.pathname === "/" || /^\/(?:u\/\d+\/)?app\/?$/u.test(url.pathname)) {
     return;
   }
   const id = job.conversation_id ?? crypto.randomUUID();
   await chrome.storage.session.set({
-    ["chat:" + id]: { url: url.origin + url.pathname, provider: job.provider, account, expires: Date.now() + 3600000 },
+    ["chat:" + id]: { url: url.origin + url.pathname, provider: job.provider, account, profile, expires: Date.now() + 3600000 },
   });
   return id;
 }

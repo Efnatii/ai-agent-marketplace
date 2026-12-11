@@ -1,6 +1,7 @@
 import { allowedPage } from "./bridge-contract.mjs";
 import { extractResults } from "./serp-dom.mjs";
 import { askAssistant } from "./assistant.mjs";
+import { parsePatents, patentRequest } from "./patents.mjs";
 
 const searchHosts = ["https://www.google.com/*", "https://news.google.com/*", "https://yandex.ru/*",
   "https://www.yandex.ru/*", "https://yandex.com/*", "https://www.yandex.com/*", "https://ya.ru/*"];
@@ -9,6 +10,16 @@ let creating;
 async function loadDocument(url) {
   const response = await fetch(url, { credentials: "include", signal: AbortSignal.timeout(8500) });
   if ([403, 429].includes(response.status)) return { status: "blocked", address: response.url };
+  if (response.status === 503 && /(^|\.)google\.com$/u.test(new URL(response.url).hostname) &&
+      /text\/html/iu.test(response.headers.get("content-type") ?? "")) {
+    const stream = response.body?.getReader();
+    const chunk = await stream?.read();
+    await stream?.cancel();
+    const intro = new TextDecoder().decode(chunk?.value?.subarray(0, 4096));
+    if (/<title>\s*Sorry\.{3}|unusual traffic|id=["']captcha-form/iu.test(intro)) {
+      return { status: "blocked", address: response.url };
+    }
+  }
   if (!response.ok) return { status: "unavailable", address: response.url };
   const reader = response.body?.getReader();
   if (!reader) return { status: "unavailable", address: response.url };
@@ -109,6 +120,14 @@ async function renderedSearch(job, url) {
 
 export async function searchWithoutTab(job, url) {
   if (job.mode === "chat" || job.mode === "ai_mode") return renderedSearch(job, url);
+  if (job.provider === "google-search" && job.mode === "patents") {
+    const data = await getDocument(patentRequest(url));
+    if (data.status) return { status: data.status, results: [] };
+    if (!allowedPage(job.provider, data.address)) return { status: "unavailable", results: [] };
+    if (new URL(data.address).hostname === "accounts.google.com") return { status: "sign_in_required", results: [] };
+    const pageIndex = Number(new URL(url).searchParams.get("page") ?? 0);
+    return { ...parsePatents(data.html, job.limit, pageIndex), hidden_transport: "extension_fetch" };
+  }
   const page = await getDocument(url);
   if (page.status) return { status: page.status, results: [] };
   if (!allowedPage(job.provider, page.address)) return { status: "unavailable", results: [] };
@@ -117,9 +136,9 @@ export async function searchWithoutTab(job, url) {
     try {
       const result = await chrome.runtime.sendMessage({ target: "search-offscreen", provider: job.provider,
         mode: job.mode, limit: job.limit, address: page.address, html: page.html });
-      if (job.mode === "ai_overview" && result?.status === "loading") return renderedSearch(job, url);
-      if (job.provider === "google-search" && ["maps", "shopping", "lens", "patents"].includes(job.mode) &&
-          result?.status === "loading") {
+      if (job.mode === "ai_overview" && ["loading", "javascript_required"].includes(result?.status)) return renderedSearch(job, url);
+      if (job.provider === "google-search" && (result?.status === "javascript_required" ||
+          (["maps", "shopping", "lens"].includes(job.mode) && result?.status === "loading"))) {
         return renderedSearch(job, page.address);
       }
       if (result) return { ...result, hidden_transport: "offscreen" };

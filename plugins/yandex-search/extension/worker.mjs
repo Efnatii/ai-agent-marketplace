@@ -124,7 +124,7 @@ async function searchTab(job, url, visibility) {
 }
 
 async function searchNewsFeed(job, url, result) {
-  if (!["loading", "layout_unrecognized", "unavailable", "hidden_parser_unavailable"].includes(result.status)) {
+  if (!["loading", "layout_unrecognized", "unavailable", "hidden_parser_unavailable", "javascript_required", "hidden_render_unavailable"].includes(result.status)) {
     return result;
   }
   const locale = new Intl.Locale(url.searchParams.get("hl") || navigator.language || "en-US");
@@ -178,12 +178,15 @@ export async function search(job) {
     }
   }
   if (job.mode === "chat") {
-    url = await chatTarget(job, account);
+    url = await chatTarget(job, account, expectedProfile);
     if (!url) return { status: "conversation_unavailable", results: [] };
   }
   if (job.provider === "google-search" && account !== undefined) url.searchParams.set("authuser", String(account));
-  const visibility = !job.visibility || job.visibility === "auto"
+  const preference = !job.visibility || job.visibility === "auto"
     ? (await chrome.storage.local.get("visibility")).visibility ?? "auto" : job.visibility;
+  const interactive = isAssistant(job.mode) ||
+    (job.provider === "google-search" && ["maps", "shopping", "lens"].includes(job.mode));
+  const visibility = preference === "auto" ? (interactive ? "visible" : "hidden") : preference;
   if (visibility === "direct") return { status: "unavailable", results: [] };
   const run = async () => {
     let response = visibility === "hidden"
@@ -199,7 +202,7 @@ export async function search(job) {
       result.account_verified = true;
     }
     if (job.mode === "chat" && result.status === "ok" && location) {
-      result.conversation_id = await saveConversation(job, account, location);
+      result.conversation_id = await saveConversation(job, account, location, expectedProfile);
     }
     if (result.status === "loading") result.status = "layout_unrecognized";
     const key = job.provider === "google-search" ? "google_account" : "yandex_account";

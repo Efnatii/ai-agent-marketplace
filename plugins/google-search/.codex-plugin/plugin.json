@@ -1,12 +1,12 @@
 {
   "name": "google-search",
-  "version": "1.4.4",
+  "version": "1.6.1",
   "description": "Поиск Google без API-ключа через расширение и локальный поисковый мост",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Google Поиск",
-    "shortDescription": "Google, Картинки, Видео и AI Mode через браузерный мост",
+    "shortDescription": "Веб, Картинки, Видео, Новости, Патенты, AI Mode и Gemini",
     "longDescription": "Поиск Google через расширение и напрямую. Поддерживает выбор профиля, режим ИИ, чат Gemini и поиск по сохранённой выдаче.",
     "category": "Productivity",
     "brandColor": "#1A64C7",

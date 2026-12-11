@@ -6,6 +6,7 @@ export function extractResults(mode, limit, document = globalThis.document, addr
     address = document.location.href;
   }
   const location = new URL(address);
+  const parsedPage = !frameId && document !== globalThis.document;
   const provider = location.hostname.includes("google.") ? "google" : "yandex";
   const isNewsFeed = location.hostname === "news.google.com" && location.pathname === "/rss/search";
   if (typeof document === "string") {
@@ -229,8 +230,11 @@ export function extractResults(mode, limit, document = globalThis.document, addr
           if (!image) continue;
           const preview = safeUrl(item.url);
           const matches = preview && new URL(preview).searchParams.get("img_url") === image;
+          const dimensions = Number.isSafeInteger(item.origWidth) && item.origWidth > 0 &&
+            Number.isSafeInteger(item.origHeight) && item.origHeight > 0
+            ? { width: item.origWidth, height: item.origHeight } : {};
           add({ title: flatten(item.alt || item.snippet?.title, 250), url: safeUrl(item.snippet?.url),
-            image_url: image, preview_url: matches ? preview : undefined });
+            image_url: image, preview_url: matches ? preview : undefined, ...dimensions });
           if (rows.length === limit) break;
         }
       }
@@ -239,8 +243,10 @@ export function extractResults(mode, limit, document = globalThis.document, addr
     for (const tile of document.querySelectorAll("a.VideoSnippet-Title")) {
       const card = tile.closest(".VideoSnippet") ?? tile.parentElement?.parentElement;
       const source = card?.querySelector("a.VideoHostExtended-Host");
+      const duration = text(card?.querySelector(".VideoThumb3Meta-Duration, [data-testid='duration']"), 12);
       add({ title: flatten(tile.title || text(tile), 250),
         url: safeUrl(source?.getAttribute("href")) || safeUrl(tile.getAttribute("href")),
+        duration: /^(?:\d{1,3}:)?\d{1,2}:\d{2}$/u.test(duration) ? duration : undefined,
         thumbnail_url: media(card?.querySelector("img")), preview_url: safeUrl(tile.getAttribute("href")) });
     }
   } else if (provider === "google" && mode === "news") {
@@ -296,6 +302,11 @@ export function extractResults(mode, limit, document = globalThis.document, addr
     }
   }
   const bodyText = text(root, 5500);
+  if (!rows.length && provider === "google" && parsedPage && document.querySelector("noscript") &&
+      (/отключили javascript|enable javascript|javascript is disabled/iu.test(text(document.querySelector("noscript"))) ||
+      document.querySelector("noscript meta[http-equiv='refresh'], a[href*='/httpservice/retry/enablejs']"))) {
+    return inspect("javascript_required");
+  }
   if (!rows.length && /did not match any (documents|results)|no results found for|ничего не нашло[сьс]|по вашему запросу ничего не найдено/iu.test(bodyText)) {
     return inspect("no_results");
   }

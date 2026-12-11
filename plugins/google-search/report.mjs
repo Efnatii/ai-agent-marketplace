@@ -1,0 +1,200 @@
+// Visible MCP calls return a single report. Only explicit automation gets structuredContent.
+export const operations = {
+  search: "Поиск", search_link: "Ссылка на поиск", suggest: "Поисковые подсказки",
+  capabilities: "Возможности поиска", refresh_accounts: "Обновление аккаунтов",
+  read_saved_page: "Разбор сохранённой страницы",
+};
+
+const modes = {
+  web: "Сайты", images: "Картинки", videos: "Видео", news: "Новости", maps: "Карты",
+  shopping: "Покупки", scholar: "Академия", patents: "Патенты", lens: "Google Lens",
+  reverse_image: "Поиск по изображению", ai_mode: "AI Mode", ai_overview: "Обзор ИИ",
+};
+const access = {
+  hidden: "Без открытия вкладки", visible: "В активной вкладке", direct: "Напрямую",
+  auto: "Автоматически",
+};
+const refreshNotes = {
+  empty: "В этом профиле нет распознанных аккаунтов. Проверьте вход в браузере.",
+  failed: "Не удалось обновить список. Проверьте вход в профиле браузера и повторите обновление.",
+  pending: "Обновление ещё идёт.", switch_required: "Подтвердите выбор аккаунта в меню Яндекс ID.",
+  profile_page: "Страница профиля Яндекса не загрузилась. Проверьте доступ к ya.ru.",
+  profile_ui: "На странице Яндекса не удалось определить активный аккаунт.",
+  blocked: "Яндекс просит пройти проверку в браузере.",
+};
+const bridgeNotes = {
+  ready: "Подключён", extension_disconnected: "Расширение отключено",
+  bridge_unavailable: "Не отвечает", multiple_extensions: "Подключено несколько профилей",
+};
+const filterLabels = {
+  exact: "точная фраза", exclude: "исключить", any_of: "любой вариант", title: "заголовок",
+  in_url: "слово в адресе", site: "сайт", file_type: "формат", language: "язык", region: "регион",
+  country: "страна", host: "хост", domain: "домен", url_prefix: "начало адреса", before: "до", after: "после",
+  image_color: "цвет", image_size: "размер", image_orientation: "ориентация", video_duration: "длительность",
+  inventor: "изобретатель", assignee: "правообладатель",
+};
+const labels = {
+  large:"крупные", medium:"средние", horizontal:"горизонтальная", vertical:"вертикальная", square:"квадратная",
+  short:"короткие", long:"длинные", blue:"синий", red:"красный", yellow:"жёлтый", green:"зелёный",
+  white:"белый", black:"чёрный", gray:"серый", orange:"оранжевый", purple:"фиолетовый", pink:"розовый", brown:"коричневый",
+};
+const compact = value => String(value ?? "").replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069\s]+/gu, " ").trim();
+const safe = value => compact(value).replace(/[\\[\]\x60<>]/gu, "\\$&");
+function cleanURL(url) {
+  // Keep the address copyable in clients which present the report as plain text.
+  return url.href.replace(/(?:%[89a-f][a-f0-9])+/giu, part => {
+    try { return decodeURIComponent(part); } catch { return part; }
+  }).replace(/\(/gu, "%28").replace(/\)/gu, "%29");
+}
+function address(value) {
+  try {
+    const url = new URL(value);
+    if (!["http:", "https:"].includes(url.protocol) || url.username || url.password) return null;
+    return url;
+  } catch { return null; }
+}
+function link(label, url) {
+  if (!url) return safe(label);
+  return "[" + safe(label) + "](" + cleanURL(url) + ")";
+}
+function plural(count, one, few, many) {
+  const d = count % 10;
+  return count + " " + (count % 100 >= 11 && count % 100 <= 14 ? many : d === 1 ? one : d >= 2 && d <= 4 ? few : many);
+}
+function slots(ids, selected) {
+  if (!ids?.length) return "Аккаунты не найдены";
+  return ids.map(i => "№" + i + (i === selected ? " (выбран)" : "")).join(", ");
+}
+function filters(args) {
+  const applied = [];
+  for (const [field, title] of Object.entries(filterLabels)) {
+    const value = args[field];
+    if (value === undefined) continue;
+    const rendered = Array.isArray(value) ? value.join(" или ") : field === "file_type" ? value.toUpperCase() :
+      /^(?:image_|video_)/u.test(field) ? labels[value] ?? value : value;
+    applied.push(title + " — " + safe(rendered));
+  }
+  if (args.page > 1) applied.push("страница " + args.page);
+  return applied.length ? "Условия поиска  ·  " + applied.join(" · ") : "";
+}
+function card(row, index, seen) {
+  const site = address(row.url), image = address(row.image_url), source = address(row.source_url);
+  const target = site ?? image ?? source ?? address(row.thumbnail_url);
+  const name = compact(row.title) || target?.hostname || "Материал";
+  const details = [row.publication_number, row.publisher, row.publication_date ?? row.date, row.duration,
+    row.width && row.height ? row.width + " × " + row.height : null, row.authors, row.inventor, row.assignee]
+    .filter(Boolean).map(safe);
+  if (target && target.hostname !== name && !row.publisher) details.unshift(target.hostname.replace(/^www\./u, ""));
+  if (image && site) details.push(link("Оригинал", image));
+  const lines = [(index + 1) + ". " + link(name, target)];
+  if (details.length) lines.push("   " + details.join(" · "));
+  const snippet = compact(row.snippet);
+  if (snippet && snippet !== name && !seen.has(snippet)) {
+    seen.add(snippet);
+    lines.push("   " + safe(snippet.length > 300 ? snippet.slice(0, 297) + "…" : snippet));
+  }
+  return lines.join("\n");
+}
+
+export function searchReport(tool, provider, args, data) {
+  const google = provider === "google-search";
+  const brand = google ? "Google" : "Яндекс";
+  const modeName = key => key === "chat" ? (google ? "Gemini" : "Алиса") :
+    key === "ai_overview" && !google ? "Быстрый ответ ИИ" : modes[key];
+  const mode = modeName(data.mode ?? args.mode ?? "web");
+  const originalTitle = tool === "search" ? mode : operations[tool];
+  const heading = compact(args.report_title) || originalTitle;
+  const route = data.source === "saved_html" ? "Сохранённая страница" : data.ai_mode_bridge === "imagegen" ?
+    "AI Mode через ImageGen" : access[data.visibility] ?? (data.source === "direct" ? access.direct : null);
+  const parts = [safe(heading)];
+  const append = value => {
+    if (value && !parts.some(p => p.toLowerCase().includes(value.toLowerCase()))) parts.push(value);
+  };
+  append(brand);
+  if (tool === "search") append(mode);
+  if (data.ai_mode_bridge === "imagegen") append("через ImageGen");
+  else if (data.source !== "saved_html" || !/сохран[её]н/iu.test(heading)) append(route);
+  const lines = [parts.join(" · ")];
+  if (typeof args.comment === "string" && compact(args.comment) && compact(args.comment) !== heading) {
+    lines.push(safe(args.comment));
+  }
+  const query = compact(data.query);
+  if (query && query !== heading && !["chat", "ai_mode", "lens", "reverse_image"].includes(data.mode)) {
+    lines.push("Запрос — " + safe(query));
+  }
+  const applied = data.status === "invalid_arguments" ? "" : filters(args);
+  if (applied) lines.push(applied);
+  if (data.search_modes) {
+    const bridge = data.bridge ?? {};
+    const key = data.account_parameter;
+    const inventory = data.search_modes.map(modeName).filter(Boolean);
+    const available = data.browser_optional_modes.map(modeName).filter(Boolean);
+    lines.push("", "Подключение", "• Мост — " + (bridgeNotes[bridge.status] ?? "Состояние неизвестно").toLowerCase() +
+      (bridge.extension_version ? ", расширение " + bridge.extension_version : ""),
+      "• Аккаунты — " + slots(bridge[key + "s"], bridge[key]),
+      "• По умолчанию — " + (access[bridge.default_visibility] ?? "Автоматически").toLowerCase());
+    if (!google && refreshNotes[bridge.yandex_refresh]) lines.push(refreshNotes[bridge.yandex_refresh]);
+    if (google && data.ai_mode_imagegen_available) lines.push("• Доступен дополнительный мост ImageGen для AI Mode.");
+    lines.push("", "Поиск через браузер", inventory.join(" · "), "", "Без аккаунта и расширения",
+      "Подсказки, поисковые ссылки и разбор сохранённых страниц.",
+      "Прямые запросы зависят от того, отдаёт ли сайт карточки без входа.", available.join(" · "));
+    return lines.join("\n");
+  }
+  if (tool === "refresh_accounts" && data.refresh_status) {
+    lines.push("", data.refresh_status === "ok" ? "Список обновлён" : refreshNotes[data.refresh_status] ?? "Обновление не завершено.");
+    if (data.accounts?.length) lines.push((data.refresh_status !== "ok" ? "Последний сохранённый список — " : "") +
+      slots(data.accounts, data.current_account));
+    return lines.join("\n");
+  }
+  if (tool === "search_link" && data.status === "ok") {
+    lines.push("", link("Открыть поиск · " + mode, address(data.search_url)));
+    return lines.join("\n");
+  }
+  const results = data.results ?? [];
+  if (data.status !== "ok") {
+    const message = data.status === "direct_unavailable" && ["chat","ai_mode"].includes(data.mode) ?
+      "Для ответа нужен браузерный мост. Выберите активную вкладку или скрытый режим." :
+      (data.message || "Не удалось получить выдачу.").replaceAll("search_url", "ссылку на поиск");
+    lines.push("", safe(message));
+    if (data.search_url) lines.push(link(data.mode === "chat" ? "Открыть " + mode : "Открыть поиск",address(data.search_url)));
+  } else {
+    if (data.answer) lines.push("", "Ответ", data.answer.trim());
+    if (results.length) {
+      const count = data.answer ? plural(results.length, "источник", "источника", "источников") :
+        tool === "suggest" ? plural(results.length, "подсказка", "подсказки", "подсказок") :
+        plural(results.length, "результат", "результата", "результатов");
+      lines.push("", count);
+      if (tool === "suggest") {
+        for (const row of results) lines.push("• " + safe(row.title));
+      } else {
+        const seen = new Set();
+        lines.push(results.map((row,i)=>card(row,i,seen)).join("\n\n"));
+      }
+    } else if (data.answer && data.mode !== "chat" && !data.conversation_id) lines.push("", "В ответе нет ссылок на источники.");
+  }
+  const notes = [];
+  if (data.mode === "web" && results.some(r => !r.url && r.source_url)) {
+    notes.push("Для части результатов страница указала только адрес сайта.");
+  }
+  if (tool === "search" && data.mode === "web" && results.length > 1 && !data.answer &&
+      results.every(r=>r.url) && new Set(results.map(r=>address(r.url)?.hostname)).size === 1) {
+    const host = address(results[0].url)?.hostname;
+    if (host) notes.push("Все ссылки ведут на " + host + ".");
+  }
+  if (data.status === "ok" && data.mode === "chat" && !data.conversation_id) {
+    notes.push("Сервис не вернул код для следующего вопроса.");
+  }
+  if (data.tab_check?.created === 0 && data.tab_check?.new_tabs === 0) notes.push("Новых вкладок не было.");
+  else if (data.tab_check?.created || data.tab_check?.new_tabs) notes.push("Во время запроса браузер зарегистрировал новые вкладки.");
+  const account = data.google_account ?? data.yandex_account;
+  if (account !== undefined && data.account_verified) notes.push("Подтверждён аккаунт №" + account + ".");
+  else if (args.google_account !== undefined || args.yandex_account !== undefined) {
+    if (data.status === "ok") notes.push("Запрошен аккаунт №" + (args.google_account ?? args.yandex_account) +
+      ". На странице не удалось подтвердить профиль.");
+  }
+  if (data.format_check) notes.push("Формат проверен по адресам оригиналов.");
+  if (data.orientation_verified === false) notes.push("На странице нет размеров для проверки ориентации всех картинок.");
+  if (notes.length) lines.push("", notes.join(" "));
+  if (data.conversation_id) lines.push("Код беседы для продолжения — " + data.conversation_id);
+  return lines.join("\n");
+}

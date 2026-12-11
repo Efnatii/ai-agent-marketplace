@@ -1,4 +1,4 @@
-import { commonFilters, imageAddress, plugin, refineQuery } from "./search-mcp.mjs";
+import { choice, commonFilters, imageAddress, plugin, refineQuery, text } from "./search-mcp.mjs";
 
 const modes = {
   web: "https://yandex.ru/search/",
@@ -13,8 +13,13 @@ const modes = {
 function urlFor(args) {
   const { mode, query, site, file_type, language, region, page } = args;
   const refined = refineQuery(args, "yandex");
-  if ((site || file_type || language) && mode !== "web") {
-    throw new TypeError("site, file_type и language доступны в режиме web.");
+  if ((site || file_type) && !["web", "images"].includes(mode)) throw new TypeError("Для site и file_type выберите web или images.");
+  if ((language || args.host || args.domain || args.url_prefix) && mode !== "web") {
+    throw new TypeError("Для поиска по языку, хосту, домену или адресу выберите web.");
+  }
+  if (args.image_orientation && mode !== "images") throw new TypeError("Ориентацию задают только для images.");
+  if ([site, args.host, args.domain, args.url_prefix].filter(Boolean).length > 1) {
+    throw new TypeError("Выберите одно ограничение адреса.");
   }
   if (region && ["maps", "chat"].includes(mode)) throw new TypeError("Добавьте город в текст запроса.");
   if (mode === "chat") return modes.chat;
@@ -22,10 +27,22 @@ function urlFor(args) {
   if (mode === "reverse_image") {
     target.searchParams.set("rpt", "imageview");
     target.searchParams.set("url", imageAddress(query));
+  } else if (mode === "images") {
+    target.searchParams.set("text", refined);
+    if (site) target.searchParams.set("site", site);
+    if (file_type) {
+      if (!/^(png|jpe?g|gif)$/iu.test(file_type)) throw new TypeError("Выберите PNG, JPG или GIF.");
+      target.searchParams.set("itype", file_type.toLowerCase().replace("jpeg", "jpg"));
+    }
+    if (args.image_size) target.searchParams.set("isize", args.image_size);
+    if (args.image_color) target.searchParams.set("icolor", args.image_color);
+    if (args.image_orientation) target.searchParams.set("iorient", args.image_orientation);
   } else {
     const words = [refined, site && `site:${site}`, file_type && `mime:${file_type}`,
       language && `lang:${language}`].filter(Boolean).join(" ");
-    target.searchParams.set("text", words);
+    const scope = args.host ? "host:" + args.host : args.domain ? "domain:" + args.domain :
+      args.url_prefix ? "url:" + args.url_prefix + "*" : "";
+    target.searchParams.set("text", scope ? words + " " + scope : words);
   }
   if (region) target.searchParams.set("lr", region);
   if (page > 1) target.searchParams.set("p", String(page - 1));
@@ -36,7 +53,13 @@ await plugin({
   id: "yandex-search", title: "Яндекс Поиск", modes,
   extract: Object.keys(modes), paged: ["web", "videos"],
   directModes: ["web", "images", "videos", "maps", "reverse_image", "ai_overview"],
-  filters: { ...commonFilters, region: {
+  filters: { ...commonFilters,
+    host: text(253, "Сайт без поддоменов, например docs.python.org, только web.", commonFilters.site.pattern),
+    domain: text(63, "Доменная зона, например ru, только web.", "^[A-Za-z][A-Za-z0-9-]*$"),
+    url_prefix: text(260, "Начало адреса без протокола и звёздочки, например docs.python.org/3/, только web.",
+      "^[A-Za-z0-9][A-Za-z0-9.-]*\\.[A-Za-z0-9]+/[^\\s*\"]*$"),
+    image_orientation: choice(["horizontal", "vertical", "square"], "Ориентация картинки для images."),
+    region: {
     type: "string", minLength: 1, maxLength: 10, pattern: "^[0-9]+$", description: "Код региона Яндекса.",
   } },
   urlFor,

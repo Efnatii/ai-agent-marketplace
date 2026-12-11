@@ -25,12 +25,12 @@ const home = await mkdtemp(join(tmpdir(), "codex-search-e2e-"));
 const env = { ...process.env, CODEX_HOME: home };
 const marketplace = "efnatii-ai-agent-marketplace";
 const ids = ["google-search", "yandex-search"];
-const shared = ["browser.mjs", "serp-dom.mjs", "search-mcp.mjs", "bridge-client.mjs", "bridge-contract.mjs",
+const shared = ["browser.mjs", "report.mjs", "serp-dom.mjs", "search-mcp.mjs", "bridge-client.mjs", "bridge-contract.mjs",
   "relay.mjs", "extension/manifest.json", "extension/worker.mjs", "extension/popup.html",
   "extension/popup.mjs", "extension/popup.css", "extension/icon.png", "extension/bridge-contract.mjs",
   "extension/serp-dom.mjs", "extension/google-accounts.mjs", "extension/hidden-search.mjs",
   "extension/offscreen.html", "extension/offscreen.mjs", "extension/yandex-accounts.mjs",
-  "extension/assistant.mjs", "direct.mjs", "vendor/linkedom.mjs", "vendor/linkedom.LICENSE"];
+  "extension/assistant.mjs", "extension/patents.mjs", "direct.mjs", "vendor/linkedom.mjs", "vendor/linkedom.LICENSE"];
 const versions = new Map();
 const packages = new Map();
 let app;
@@ -66,7 +66,7 @@ try {
     assert.equal(installed.version, manifest.version);
     versions.set(id, manifest.version);
     packages.set(id, installed.installedPath);
-    for (const path of [...shared, "server.mjs", ".mcp.json",
+    for (const path of [...shared, ...(id === "google-search" ? ["ai-mode.mjs"] : []), "server.mjs", ".mcp.json",
       ".codex-plugin/plugin.json", `skills/${id}/SKILL.md`, "assets/search.svg"]) {
       assert.deepEqual(await readFile(join(installed.installedPath, path)), await readFile(join(packagePath, path)));
     }
@@ -124,7 +124,7 @@ try {
   const resultServers = new Map(inventory.data.filter(server => server.pluginId?.endsWith(`@${marketplace}`))
     .map(server => [server.pluginId.split("@")[0], server]));
   const invoke = async (id, tool, args) => output(await call("mcpServer/tool/call", {
-    threadId: thread.id, server: resultServers.get(id).name, tool, arguments: args,
+    threadId: thread.id, server: resultServers.get(id).name, tool, arguments: {...args, output_format:"raw"},
   }));
   for (const id of ids) {
     assert.ok(resultServers.has(id), `Missing ${id}: ${JSON.stringify(inventory.data.map(server => server.name))}`);
@@ -149,7 +149,73 @@ try {
       ["capabilities", "read_saved_page", "refresh_accounts", "search", "search_link", "suggest"]);
     if (isolated) assert.equal((await invoke(id, "refresh_accounts", {})).status, "extension_disconnected");
     assert.equal(server.serverInfo.version, versions.get(id));
+    const visibleReport = async (tool, args, isError=false) => {
+      const reply = await call("mcpServer/tool/call", {
+        threadId:thread.id,server:server.name,tool,arguments:args,
+      });
+      assert.equal(reply.structuredContent ?? undefined,undefined);
+      assert.equal(reply.content.length,1);
+      assert.equal(reply.content[0].type,"text");
+      assert.equal(Boolean(reply.isError),isError);
+      const report = reply.content[0].text;
+      assert.doesNotMatch(report, /"status"\s*:|structuredContent|browser_extension|(?:\bhidden_render_unavailable\b)|"results"\s*:/u);
+      return report;
+    };
+    const explanation = "Ограничиваю область поиска документацией проекта.";
+    const display = await visibleReport("search_link", {query:"Python",site:"python.org",
+      report_title:"Документация Python",comment:explanation});
+    assert.ok(display.startsWith("Документация Python"));
+    assert.equal(display.split(explanation).length,2);
+    assert.ok(display.includes("Открыть поиск"));
+    assert.ok(!decodeURIComponent(display).split("https://").at(-1).includes("Ограничиваю"));
+    assert.match(await visibleReport("capabilities", {}),/Подключение/u);
+    assert.match(await visibleReport("search",{query:"test",limit:0},true),/диапазон/u);
+    assert.match(await visibleReport("read_saved_page",{query:"Python",html_path:"invalid"},true),/HTML/u);
+    assert.match(await visibleReport("refresh_accounts",{mode:"web"},true),/параметр/u);
+    assert.match(await visibleReport("suggest",{query:"",limit:0},true),/Недопустимое/u);
+    if (id === "google-search") {
+      for (const visibility of ["hidden","visible","direct"]) {
+        assert.match(await visibleReport("search",{query:"Python",mode:"ai_mode",visibility,ai_mode_bridge:"imagegen"},true),
+          /автоматическую/u);
+      }
+    }
     const config = await invoke(id, "capabilities", {});
+    assert.equal(config.plugin_version, versions.get(id));
+    assert.deepEqual(config.transports, ["visible", "hidden", "direct"]);
+    assert.ok(config.filters.includes("image_color"));
+    const google = id === "google-search";
+    const linkFor = async args => {
+      const value = await invoke(id, "search_link", { query: "Python", ...args });
+      assert.equal(value.status, "ok", JSON.stringify(value));
+      return new URL(value.search_url).searchParams;
+    };
+    const advanced = await linkFor({ any_of: ["manual", "tutorial"], after:"2024-01-01", before:"2024-05-01",
+      ...(google ? { in_url: "guide" } : { url_prefix: "docs.python.org/3/" }) });
+    const words = advanced.get(google ? "q" : "text");
+    assert.ok(words.includes(google ? '("manual" OR "tutorial")' : '("manual" | "tutorial")'));
+    assert.ok(words.includes(google ? 'inurl:"guide"' : "url:docs.python.org/3/*"));
+    assert.ok(words.includes(google ? "after:2024-01-01 before:2024-05-01" : "date:20240102..20240430"));
+    const media = await linkFor({ mode: "images", image_color: "blue", image_size: "large",
+      ...(google ? {} : { image_orientation: "horizontal", file_type: "png" }) });
+    if (google) {
+      assert.equal(media.get("tbs"), "isz:l,ic:specific,isc:blue");
+      assert.equal((await linkFor({ mode:"videos", video_duration:"long" })).get("tbs"), "dur:l");
+      const p = await linkFor({ mode:"patents", page:2, inventor:"Angelo Mascarenhas", language:"en", country:"us" });
+      assert.equal(p.get("page"), "1");
+      assert.equal(p.get("num"), "20");
+      assert.equal(p.get("inventor"), "Angelo Mascarenhas");
+      assert.equal(p.get("language"), "ENGLISH");
+      assert.equal(p.get("country"), "US");
+    } else {
+      assert.deepEqual(["icolor", "isize", "iorient", "itype"].map(k=>media.get(k)), ["blue", "large", "horizontal", "png"]);
+      assert.equal((await linkFor({ host:"docs.python.org" })).get("text"), "Python host:docs.python.org");
+      assert.equal((await linkFor({ domain:"ru" })).get("text"), "Python domain:ru");
+    }
+    for (const args of [{any_of:["one"]}, {any_of:["a", 3]}, {any_of:["a", 'x"']},
+      { image_color:"blue" }, {mode:"videos", any_of:["a", "b"]},
+      google ? { mode:"web", inventor:"x" } : { site:"python.org", host:"docs.python.org" }]) {
+      assert.equal((await invoke(id, "search_link", { query:"test", ...args })).status, "invalid_arguments");
+    }
     advertised.set(id, config);
     if (isolated) assert.equal(config.browser_available, false);
     if (!isolated && !catalogOnly && visibility !== "direct") {

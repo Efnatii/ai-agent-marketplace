@@ -1,6 +1,7 @@
 import { DOMParser } from "./vendor/linkedom.mjs";
 import { allowedPage } from "./bridge-contract.mjs";
 import { extractResults } from "./serp-dom.mjs";
+import { parsePatents, patentRequest } from "./extension/patents.mjs";
 
 export async function suggestions(provider, query, limit) {
   const google = provider === "google-search";
@@ -36,6 +37,7 @@ export async function directSearch(provider, address, args) {
   const failure = status => ({ status, results: [] });
   const signal = AbortSignal.timeout(14000);
   let target = new URL(address);
+  if (args.mode === "patents") target = new URL(patentRequest(address));
   if (args.mode === "news") {
     const locale = new Intl.Locale(args.language || Intl.DateTimeFormat().resolvedOptions().locale);
     const lang = locale.language;
@@ -54,6 +56,14 @@ export async function directSearch(provider, address, args) {
         target = new URL(response.headers.get("location"), target);
         continue;
       }
+      if (response.status === 503 && /(^|\.)google\.com$/u.test(target.hostname) &&
+          /text\/html/iu.test(response.headers.get("content-type") ?? "")) {
+        const reader = response.body?.getReader();
+        const chunk = await reader?.read();
+        await reader?.cancel();
+        const intro = new TextDecoder().decode(chunk?.value?.subarray(0, 4096));
+        return failure(/<title>\s*Sorry\.{3}|unusual traffic|id=["']captcha-form/iu.test(intro) ? "blocked" : "direct_unavailable");
+      }
       if (!response.ok || !response.body) {
         await response.body?.cancel();
         return failure([403, 429].includes(response.status) ? "blocked" : "direct_unavailable");
@@ -65,7 +75,9 @@ export async function directSearch(provider, address, args) {
         if (size > 8_000_000) return failure("layout_unrecognized");
         chunks.push(chunk);
       }
-      return parsePage(args.mode, args.limit, Buffer.concat(chunks).toString("utf8"), target.href);
+      const body = Buffer.concat(chunks).toString("utf8");
+      if (args.mode === "patents") return parsePatents(body, args.limit, (args.page ?? 1) - 1);
+      return parsePage(args.mode, args.limit, body, target.href);
     }
   } catch {
     return failure(signal.aborted ? "direct_timeout" : "direct_unavailable");

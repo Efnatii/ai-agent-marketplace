@@ -2,6 +2,11 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { bridgeJob } from "../plugins/google-search/bridge-contract.mjs";
 import { parsePage } from "../plugins/google-search/direct.mjs";
+import { parsePatents, patentRequest } from "../plugins/google-search/extension/patents.mjs";
+import { refineQuery, selectImages, excludeShoppingHelp } from "../plugins/google-search/search-mcp.mjs";
+import { googleAIOutput } from "../plugins/google-search/ai-mode.mjs";
+import { searchReport } from "../plugins/google-search/report.mjs";
+import { chatTarget, saveConversation } from "../plugins/google-search/extension/assistant.mjs";
 import { localEndpoint } from "../plugins/google-search/bridge-contract.mjs";
 
 const activeOnly = new Error("extension-created tabs must be active");
@@ -59,6 +64,9 @@ test("strict hidden search reads results through an existing tab without creatin
   assert.deepEqual(calls, ["loadDocument", "extractResults"]);
   assert.deepEqual(scenario.calls, []);
   assert.equal(listeners.size, 0);
+  const automatic = await search({ provider: "yandex-search", mode: "web", url: yandex, visibility: "auto", limit: 1 });
+  assert.deepEqual(automatic, actual);
+  assert.deepEqual(scenario.calls, []);
   const transient = await watchTabs(async () => {
     for (const listener of listeners) listener({ id: 9 });
     return {};
@@ -66,7 +74,7 @@ test("strict hidden search reads results through an existing tab without creatin
   assert.deepEqual(transient.tab_check, { created: 1, new_tabs: 0 });
 });
 
-test("automatic requests match ImageGen when active tabs are required", async () => {
+test("the account refresh tab can be active when inactive tabs are denied", async () => {
   Object.assign(scenario, { failure: activeOnly, calls: [] });
   assert.equal((await openSearchTab(url)).active, true);
   assert.deepEqual(scenario.calls, [false, true]);
@@ -153,4 +161,144 @@ test("saved HTML does not disclose the Google account marker", () => {
   const value = parsePage("web", 1, html, "https://www.google.com/search?q=Python");
   assert.equal(value.status, "ok");
   assert.equal(JSON.stringify(value).includes("test@example.org"), false);
+});
+
+test("Google Patents pins the public results endpoint, page, actor and query", () => {
+  const uri = patentRequest("https://patents.google.com/?q=C%2B%2B+%26+logic&num=100&page=1&inventor=Jane&authuser=2");
+  const target = new URL(uri);
+  assert.equal(target.origin + target.pathname, "https://patents.google.com/xhr/query");
+  const filter = new URLSearchParams(target.searchParams.get("url"));
+  assert.equal(filter.get("page"), "1");
+  assert.equal(filter.get("q"), "C++ & logic");
+  assert.equal(filter.get("num"), "20");
+  assert.equal(filter.get("inventor"), "Jane");
+  assert.equal(target.searchParams.get("authuser"), "2");
+  assert.throws(() => patentRequest("https://example.com/?q=solar"), TypeError);
+});
+
+test("Patent results reject an unrelated page, mismatched publication ID and absolute URLs", () => {
+  const row = { id: "patent/US9287431B2/en", patent: { title: "<b>Solar</b> &amp; light",
+    publication_number: "US9287431B2", publication_date: "2016-03-15" } };
+  const body = JSON.stringify({ results: { total_num_results: 40, total_num_pages: 2, num_page: 1,
+    cluster: [{ result: [{ ...row, id: "https://example.com/patent/US9287431B2/en" },
+      { ...row, id: "patent/US123B1/en" }, row, row] }] } });
+  assert.deepEqual(parsePatents(body, 3, 1).results, [{ url: "https://patents.google.com/patent/US9287431B2/en",
+    title: "Solar & light", publication_number: "US9287431B2", publication_date: "2016-03-15" }]);
+  assert.equal(parsePatents(body, 3, 0).status, "layout_unrecognized");
+  assert.equal(parsePatents("<html>check</html>", 1, 0).status, "layout_unrecognized");
+  assert.equal(parsePatents(body, 3, 2).status, "no_results");
+});
+
+test("Yandex date interval is exclusive at both ends, including leap day", () => {
+  const query = { query: "test", mode: "web", after: "2024-02-28", before: "2024-03-01", any_of: ["doc", "notes"] };
+  assert.equal(refineQuery(query, "yandex"), 'test ("doc" | "notes") date:20240229');
+  assert.equal(refineQuery(query, "google"), 'test ("doc" OR "notes") after:2024-02-28 before:2024-03-01');
+  assert.throws(() => refineQuery({ ...query, before: "2024-02-29" }, "yandex"), TypeError);
+  assert.throws(() => refineQuery({ ...query, mode: "chat" }, "google"), TypeError);
+});
+
+test("The direct parser identifies a Google JavaScript gate, never reports a search result", () => {
+  const response = parsePage("web", 2, '<main><noscript><a href="/httpservice/retry/enablejs">Enable JavaScript</a></noscript></main>',
+    "https://www.google.com/search?q=Python");
+  assert.equal(response.status, "javascript_required");
+  assert.deepEqual(response.results, []);
+});
+
+test("chat continuation cannot follow a slot after its profile has changed", async () => {
+  const memory = {};
+  chrome.storage.session = { async get(key) { return { [key]: memory[key] }; },
+    async set(entries) { Object.assign(memory, entries); } };
+  const request = { provider: "yandex-search", url: "https://alice.yandex.ru/" };
+  const id = await saveConversation(request, 1, "https://alice.yandex.ru/chat/example/?from=test", "first");
+  const next = { ...request, conversation_id:id };
+  assert.equal((await chatTarget(next, 1, "first")).href, "https://alice.yandex.ru/chat/example/");
+  assert.equal(await chatTarget(next, 1, "second"), null);
+  assert.equal(await chatTarget(next, 2, "first"), null);
+  assert.equal(await chatTarget({ ...next, provider:"google-search" }, 1, "first"), null);
+  memory["chat:" + id].expires = Date.now() - 1;
+  assert.equal(await chatTarget(next, 1, "first"), null);
+});
+
+test("scope mismatches cannot deliver results from another signed-in Google account", async () => {
+  chrome.storage.local.get = async () => ({ googleAccounts:[{index:2,email:"first@example.test"}],googleAccount:2 });
+  chrome.tabs.query = async () => [{ id: 8, url:"https://www.google.com/" }];
+  const job = { provider:"google-search", mode:"web", url, visibility:"hidden", limit:1 };
+  for (const localProfile of ["second@example.test", "first@example.test", undefined]) {
+    chrome.scripting.executeScript = async ({func,args}) => {
+      if (func.name === "loadDocument") {
+        assert.equal(new URL(args[0]).searchParams.get("authuser"), "2");
+        return [{result:{ html:"<main></main>",address:args[0] }}];
+      }
+      return [{result:{ status:"ok",location:url,localProfile,results:[{url:"https://docs.python.org/"}] }}];
+    };
+    const output = await search(job);
+    assert.equal(JSON.stringify(output).includes("@example.test"),false);
+    assert.equal(output.account_verified,localProfile === "first@example.test" ? true : undefined);
+    if (localProfile === "second@example.test") {
+      assert.equal(output.status,"google_account_mismatch");
+      assert.deepEqual(output.results,[]);
+    } else assert.equal(output.status,"ok");
+  }
+});
+
+test("Yandex image selection checks the original pathname before applying the limit", () => {
+  const rows = [
+    { image_url:"https://cdn.thenewstack.io/media/2025/07/d50ab062-rubaitul-azad-zipfteu-r8k-unsplash.jpg?format=.png" },
+    { thumbnail_url:"https://example.org/thumbnail.png" },
+    { image_url:"https://example.org/wrong.png", width:620, height:800 },
+    { image_url:"https://pythonru.com/wp-content/uploads/2018/12/vvedenie-v-python.png", width:1200, height:900 },
+    { image_url:"https://example.org/other.PNG?v=1" },
+  ];
+  const args = { mode:"images", file_type:"png", image_orientation:"horizontal", limit:1 };
+  const matched = selectImages({status:"ok",results:rows}, args);
+  assert.deepEqual(matched.results,[rows[3]]);
+  assert.equal(matched.orientation_verified,true);
+  assert.equal(matched.format_check,"original_url_extension");
+  const unknown = selectImages({status:"ok",results:rows.slice(4)},args);
+  assert.equal(unknown.orientation_verified,false);
+  const rejected = selectImages({status:"ok",results:rows.slice(0,3)},args);
+  assert.equal(rejected.status,"filter_unconfirmed");
+  assert.deepEqual(rejected.results,[]);
+  assert.equal(selectImages({status:"blocked",results:[]},args).status,"blocked");
+  assert.equal(selectImages({status:"ok",results:rows},{...args,file_type:"jpeg"}).results[0],rows[0]);
+});
+
+test("A Google Shopping help page cannot count as a product", () => {
+  const support = {url:"https://support.google.com/googleshopping/answer/9128904"};
+  const offer = {url:"https://example.org/catalog/product"};
+  assert.equal(excludeShoppingHelp({status:"ok",results:[support]}).status,"shopping_unavailable");
+  assert.deepEqual(excludeShoppingHelp({status:"ok",results:[support,offer]}).results,[offer]);
+});
+
+test("AI Mode through ImageGen strips highlights, internal links and duplicate citations", () => {
+  const response = googleAIOutput({markdown:"Небо голу \\[Начало выделения\\] бое \\[Конец выделения\\] .[](https://example.org/sky)",
+    citations:["https://policies.google.com/privacy","https://example.org/sky#:~:text=test","javascript:void(0)"]},3);
+  assert.equal(response.answer,"Небо голубое.");
+  assert.deepEqual(response.results,[{title:"example.org",url:"https://example.org/sky"}]);
+  assert.equal(googleAIOutput({error:"thread_expired"},2).status,"conversation_unavailable");
+});
+
+test("Default report keeps the user explanation separate from service metadata", () => {
+  const value = {mode:"web", status:"ok", query:"Python", source:"browser_extension", visibility:"hidden",
+    results:[{title:"Первый",url:"https://example.org/a",snippet:"Описание"},{title:"Второй",url:"https://example.org/b",snippet:"Описание"}],
+    google_account:0,account_verified:true,tab_check:{created:0,new_tabs:0}};
+  const report = searchReport("search","google-search",{comment:"Проверяю справку.",report_title:"Уроки"},value);
+  assert.match(report,/^Уроки.*Google/u);
+  assert.equal(report.split("Описание").length,2);
+  assert.match(report,/Проверяю справку\./u);
+  assert.match(report,/Новых вкладок не было/u);
+  assert.match(report,/аккаунт №0/u);
+  assert.doesNotMatch(report,/browser_extension|structuredContent|account_verified|status|tab_check/u);
+  const blocked = searchReport("search","yandex-search",{}, {status:"blocked",message:"Откройте search_url.",search_url:"https://ya.ru/"});
+  assert.doesNotMatch(blocked,/search_url|blocked/u);
+  assert.match(blocked,/Открыть поиск/u);
+});
+
+test("A conversational card avoids repeating the title, query and provider", () => {
+  const value = {mode:"ai_mode",visibility:"auto",status:"ok",answer:"19",results:[],
+    ai_mode_bridge:"imagegen",query:"Не дублировать вопрос",conversation_id:"session"};
+  const report = searchReport("search","google-search",{report_title:"Проверка AI Mode"},value);
+  assert.equal(report.split("\n")[0],"Проверка AI Mode · Google · через ImageGen");
+  assert.doesNotMatch(report,/Нет ссылок|Не дублировать вопрос/iu);
+  assert.match(report,/Код беседы для продолжения/u);
 });

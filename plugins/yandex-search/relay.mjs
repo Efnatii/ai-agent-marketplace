@@ -144,7 +144,7 @@ const server = createServer(async (request, response) => {
         ...(status === "ok" && job.input.mode === "web" && input.result.account_verified === true
           ? { account_verified: true } : {}),
         ...(["visible", "hidden"].includes(visibility) ? { visibility } : {}),
-        ...(["offscreen", "existing_tab", "same_origin_frame"].includes(hidden_transport) ? { hidden_transport } : {}),
+        ...(["offscreen", "existing_tab", "same_origin_frame", "extension_fetch"].includes(hidden_transport) ? { hidden_transport } : {}),
         ...(job.input.provider === "yandex-search" && Number.isInteger(input.result.yandex_account) &&
           input.result.yandex_account >= 0 && input.result.yandex_account <= 9
           ? { yandex_account: input.result.yandex_account } : {}),
