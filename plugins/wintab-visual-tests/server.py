@@ -1,4 +1,5 @@
 import argparse
+import asyncio
 from datetime import datetime, timezone
 import hashlib
 import io
@@ -8,6 +9,7 @@ from pathlib import Path
 from typing import Annotated, Literal
 from uuid import uuid4
 
+from anyio import CancelScope
 from mcp.server.fastmcp import FastMCP, Image
 from mcp.types import ImageContent, TextContent
 from PIL import Image as Pillow, ImageChops
@@ -94,6 +96,10 @@ def launch_application(
     parallel_launch_verified: Annotated[bool, Field(
         description="Use only when the exact startup route was verified to stay separate while this EXE is already running."
     )] = False,
+    verified_uia_buttons: Annotated[list[Annotated[str, Field(min_length=1, max_length=160)]], Field(
+        max_length=32,
+        description="AutomationIds of standard WPF buttons whose actions were verified to stay in this isolated test instance without activating it."
+    )] | None = None,
 ) -> dict:
     """Start a verified separate test EXE and move its window to Win+Tab.
 
@@ -104,6 +110,9 @@ def launch_application(
     """
     if not background_start_confirmed:
         raise DesktopError("Use an application or test build with a verified background startup and isolated inputs.")
+    uia_buttons = verified_uia_buttons or []
+    if len(set(uia_buttons)) != len(uia_buttons) or any(not item.strip() or "\0" in item for item in uia_buttons):
+        raise DesktopError("Verified button AutomationIds must be distinct, nonblank and contain no NUL.")
     path = executable_path(executable)
     directory = Path(working_directory) if working_directory else Path(executable).parent
     if not directory.is_absolute() or not directory.is_dir():
@@ -137,7 +146,7 @@ def launch_application(
             record["review_epoch"] = uuid4().hex
         arm_review_watch(folder, record, adapter)
         record.pop("launch_interruption", None)
-        if isolate_process_tree or appcontainer or enable_native_edit_actions:
+        if isolate_process_tree or appcontainer or enable_native_edit_actions or uia_buttons:
             record["test_job"] = str(uuid4())
             if appcontainer:
                 record["appcontainer"] = True
@@ -155,6 +164,8 @@ def launch_application(
                              "adapter": adapter.name if adapter else None}
         if enable_native_edit_actions:
             record["process"]["native_edit_actions"] = True
+        if uia_buttons:
+            record["process"]["uia_buttons"] = uia_buttons
         if appcontainer:
             record["process"]["appcontainer_sid"] = result["AppContainerSid"]
         save(folder, record)
@@ -218,11 +229,12 @@ def pause_for_review(run_id: str) -> dict:
     hold = review_hold_path(folder, record)
     revocation_supported = False
     if hold is not None:
-        # A waiting act() owns the run lock. Its adapter sees this marker independently.
+        # A waiting action owns the run lock and checks this marker independently.
         hold.touch(exist_ok=True)
         if review_hold_path(folder, read_run(folder)) != hold:
             raise DesktopError("The test run changed while pausing. Request review again for the current run state.")
-        revocation_supported = supports_review_hold(hold.parent, record["process"]["pid"])
+        process = record["process"]
+        revocation_supported = not process.get("adapter") or supports_review_hold(hold.parent, process["pid"])
     else:
         with load_run(run_id) as (folder, record):
             record["state"] = "paused"
@@ -276,6 +288,43 @@ def inspect_controls(
     """Read UI Automation IDs and patterns from the chosen managed window. Password controls are skipped."""
     with load_run(run_id) as (folder, record):
         return run_native(folder, record, "inspect", identity(record, hwnd), limit=limit)
+
+
+@mcp.tool()
+async def invoke_uia_button(
+    run_id: str, automation_id: Annotated[str, Field(min_length=1, max_length=160)],
+) -> dict:
+    """Request Invoke on a verified standard WPF button with UI Automation automatic focus disabled.
+
+    The action must have been declared during launch. Verify its effect in the application before retrying.
+    """
+    with load_run(run_id) as (folder, record):
+        window = identity(record)
+        if automation_id not in record["process"].get("uia_buttons", []):
+            raise DesktopError("Only a button declared in verified_uia_buttons at test launch can be invoked.")
+        hold = review_hold_path(folder, record)
+        if hold is None or not record.get("test_job") or not record.get("review_watch"):
+            raise DesktopError("This button requires its original test process tree and desktop review watch.")
+        request = asyncio.create_task(asyncio.to_thread(
+            run_native, folder, record, "invokeUiaButton", window,
+            testJob=record["test_job"], automationId=automation_id, actionHold=str(hold),
+        ))
+        try:
+            result = await asyncio.shield(request)
+        except asyncio.CancelledError:
+            try:
+                hold.touch(exist_ok=True)
+            finally:
+                # The worker may still be resolving the control. Keep the lock until it has stopped.
+                with CancelScope(shield=True):
+                    try:
+                        await asyncio.shield(request)
+                    except DesktopError:
+                        pass
+                note(folder, "invoke_uia_button", {"automation_id": automation_id, "cancelled": True})
+            raise
+        note(folder, "invoke_uia_button", result)
+        return result
 
 
 @mcp.tool()

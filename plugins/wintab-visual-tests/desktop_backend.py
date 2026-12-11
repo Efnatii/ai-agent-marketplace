@@ -195,7 +195,7 @@ def run_native(folder, record, operation, fields, **arguments):
         raise DesktopError("The test run is paused. Return to your working desktop and resume it.")
     # A UI Automation provider can hang. Its deadline must not kill the process
     # that owns the test Job Objects and Explorer review subscriptions.
-    worker = WindowsDesktop() if operation == "inspect" else native
+    worker = WindowsDesktop() if operation in ("inspect", "invokeUiaButton") else native
     try:
         watch = record.get("review_watch")
         if watch:

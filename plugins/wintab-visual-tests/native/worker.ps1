@@ -7,6 +7,7 @@ Add-Type -AssemblyName System.Drawing, WindowsBase, UIAutomationTypes, UIAutomat
 Add-Type -Path @(
     (Join-Path $PSScriptRoot 'WindowsDesktop.cs')
     (Join-Path $PSScriptRoot 'LaunchForegroundMonitor.cs')
+    (Join-Path $PSScriptRoot 'UiaButton.cs')
     (Join-Path $PSScriptRoot 'DesktopReviewWatch.cs')
     (Join-Path $PSScriptRoot 'NativeEditControls.cs')
     (Join-Path $PSScriptRoot 'TestProcessJob.cs')
@@ -72,6 +73,17 @@ while ($null -ne ($line = [Console]::ReadLine())) {
             }
             'inspect' {
                 [TestDesktop]::Inspect($active, $desktop, $pidValue, $started, $hwnd, [int]$request.limit)
+            }
+            'invokeUiaButton' {
+                if ($null -eq $watch -or [string]::IsNullOrEmpty($request.actionHold)) {
+                    throw 'A UI Automation action requires the desktop review watch and a pause marker.'
+                }
+                $verifyReview = [Action]{
+                    [TestDesktop]::VerifyReviewWatch([int]$watch.WorkerPid, [long]$watch.WorkerStarted,
+                        [int]$watch.ExplorerPid, [long]$watch.ExplorerStarted, $watch.HealthId, $request.visitHold)
+                }
+                [TestDesktop]::InvokeUiaButton($active, $desktop, $pidValue, $started, $hwnd,
+                    [Guid]$request.testJob, $request.automationId, $request.actionHold, $verifyReview)
             }
             'listNativeEdits' {
                 [TestDesktop]::ListNativeEdits($active, $desktop, $pidValue, $started, $hwnd, [int]$request.limit)
