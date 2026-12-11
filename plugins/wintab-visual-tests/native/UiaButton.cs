@@ -1,5 +1,4 @@
 using System;
-using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 using System.Runtime.InteropServices;
@@ -50,26 +49,11 @@ public static partial class TestDesktop
         return type.GetMethod(name).Invoke(target, arguments);
     }
 
-    private static void VerifyButtonWindow(Guid active, Guid desktop, int pid, long started, long handle,
-        Guid jobId, IntPtr expectedForeground)
-    {
-        CheckWindow(active, desktop, pid, started, handle);
-        using (var job = TestProcessJob.Open(jobId, false))
-        using (var process = Process.GetProcessById(pid))
-        {
-            if (job == null || process.HasExited || process.StartTime.ToUniversalTime().Ticks != started)
-                throw new InvalidOperationException("The verified button requires its original test process tree.");
-            job.CheckMember(process);
-        }
-        if (GetForegroundWindow() != expectedForeground)
-            throw new InvalidOperationException("Foreground changed during the UI Automation request. Check the effect before retrying.");
-    }
-
     public static object InvokeUiaButton(Guid active, Guid desktop, int pid, long started, long handle,
         Guid jobId, string automationId, string actionHold, Action verifyReview)
     {
         var foreground = GetForegroundWindow();
-        VerifyButtonWindow(active, desktop, pid, started, handle, jobId, foreground);
+        CheckOwnedActionWindow(active, desktop, pid, started, handle, jobId, foreground);
         var interop = UiaTypeLibrary.Load();
         var api = UiaType(interop, "IUIAutomation2");
         var element = UiaType(interop, "IUIAutomationElement");
@@ -99,12 +83,12 @@ public static partial class TestDesktop
         if (pattern == null)
             throw new InvalidOperationException("The verified test button does not expose an Invoke pattern.");
 
-        VerifyButtonWindow(active, desktop, pid, started, handle, jobId, foreground);
+        CheckOwnedActionWindow(active, desktop, pid, started, handle, jobId, foreground);
         verifyReview();
         if (File.Exists(actionHold))
             throw new InvalidOperationException("The UI Automation request was paused before dispatch.");
         UiaCall(UiaType(interop, "IUIAutomationInvokePattern"), pattern, "Invoke");
-        VerifyButtonWindow(active, desktop, pid, started, handle, jobId, foreground);
+        CheckOwnedActionWindow(active, desktop, pid, started, handle, jobId, foreground);
         return new { AutomationId = automationId, Invoked = true, AutoSetFocus = false };
     }
 }

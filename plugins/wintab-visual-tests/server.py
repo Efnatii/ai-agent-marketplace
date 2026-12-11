@@ -111,6 +111,10 @@ def launch_application(
         description="Use a disposable LPAC for a compatible executable. Requires no added capabilities "
                     "and opts out of access granted to All Application Packages."
     )] = False,
+    verified_native_combos: Annotated[list[Annotated[int, Field(ge=1, le=65535)]], Field(
+        max_length=32,
+        description="Win32 control IDs whose selection notifications were verified in the isolated test instance."
+    )] | None = None,
 ) -> dict:
     """Start a verified separate test EXE and move its window to Win+Tab.
 
@@ -129,6 +133,9 @@ def launch_application(
     uia_buttons = verified_uia_buttons or []
     if len(set(uia_buttons)) != len(uia_buttons) or any(not item.strip() or "\0" in item for item in uia_buttons):
         raise DesktopError("Verified button AutomationIds must be distinct, nonblank and contain no NUL.")
+    native_combos = verified_native_combos or []
+    if len(set(native_combos)) != len(native_combos):
+        raise DesktopError("Verified native combo box IDs must be distinct.")
     path = executable_path(executable)
     directory = Path(working_directory) if working_directory else Path(executable).parent
     if not directory.is_absolute() or not directory.is_dir():
@@ -162,7 +169,8 @@ def launch_application(
             record["review_epoch"] = uuid4().hex
         arm_review_watch(folder, record, adapter)
         record.pop("launch_interruption", None)
-        if isolate_process_tree or appcontainer or enable_native_edit_actions or uia_buttons or require_offscreen_start:
+        if (isolate_process_tree or appcontainer or enable_native_edit_actions or uia_buttons
+                or native_combos or require_offscreen_start):
             record["test_job"] = str(uuid4())
             if appcontainer:
                 record["appcontainer"] = True
@@ -183,6 +191,8 @@ def launch_application(
             record["process"]["native_edit_actions"] = True
         if uia_buttons:
             record["process"]["uia_buttons"] = uia_buttons
+        if native_combos:
+            record["process"]["native_combos"] = native_combos
         if appcontainer:
             record["process"]["appcontainer_sid"] = result["AppContainerSid"]
         if less_privileged_appcontainer:
@@ -353,29 +363,54 @@ async def invoke_uia_button(
         window = identity(record)
         if automation_id not in record["process"].get("uia_buttons", []):
             raise DesktopError("Only a button declared in verified_uia_buttons at test launch can be invoked.")
-        hold = review_hold_path(folder, record)
-        if hold is None or not record.get("test_job") or not record.get("review_watch"):
-            raise DesktopError("This button requires its original test process tree and desktop review watch.")
-        request = asyncio.create_task(asyncio.to_thread(
-            run_native, folder, record, "invokeUiaButton", window,
-            testJob=record["test_job"], automationId=automation_id, actionHold=str(hold),
-        ))
+        return await reviewable_action(folder, record, "invokeUiaButton", "invoke_uia_button",
+                                       window, {"automation_id": automation_id}, automationId=automation_id)
+
+
+async def reviewable_action(folder, record, operation, event, window, cancellation_context, **arguments):
+    hold = review_hold_path(folder, record)
+    if hold is None or not record.get("test_job") or not record.get("review_watch"):
+        raise DesktopError("This action requires its original test process tree and desktop review watch.")
+    request = asyncio.create_task(asyncio.to_thread(
+        run_native, folder, record, operation, window,
+        testJob=record["test_job"], actionHold=str(hold), **arguments,
+    ))
+    try:
+        result = await asyncio.shield(request)
+    except asyncio.CancelledError:
         try:
-            result = await asyncio.shield(request)
-        except asyncio.CancelledError:
-            try:
-                hold.touch(exist_ok=True)
-            finally:
-                # The worker may still be resolving the control. Keep the lock until it has stopped.
-                with CancelScope(shield=True):
-                    try:
-                        await asyncio.shield(request)
-                    except DesktopError:
-                        pass
-                note(folder, "invoke_uia_button", {"automation_id": automation_id, "cancelled": True})
-            raise
-        note(folder, "invoke_uia_button", result)
-        return result
+            hold.touch(exist_ok=True)
+        finally:
+            # The worker may still be resolving the control. Keep the lock until it has stopped.
+            with CancelScope(shield=True):
+                try:
+                    await asyncio.shield(request)
+                except DesktopError:
+                    pass
+            note(folder, event, {**cancellation_context, "cancelled": True})
+        raise
+    note(folder, event, result)
+    return result
+
+
+@mcp.tool()
+async def select_native_combo_item(
+    run_id: str, control_id: Annotated[int, Field(ge=1, le=65535)],
+    item: Annotated[str, Field(min_length=1, max_length=512)],
+) -> dict:
+    """Select a unique label in a verified Win32 combo box and notify its parent without global input."""
+    try:
+        units = len(item.encode("utf-16-le")) // 2
+    except UnicodeEncodeError as error:
+        raise DesktopError("The combo box label must contain valid Unicode.") from error
+    if "\0" in item or units > 512:
+        raise DesktopError("The combo box label must contain at most 512 UTF-16 code units and no NUL.")
+    with load_run(run_id) as (folder, record):
+        window = identity(record)
+        if control_id not in record["process"].get("native_combos", []):
+            raise DesktopError("Declare the control ID in verified_native_combos at test launch.")
+        return await reviewable_action(folder, record, "selectNativeComboItem", "select_native_combo_item",
+                                       window, {"control_id": control_id}, controlId=control_id, item=item)
 
 
 @mcp.tool()

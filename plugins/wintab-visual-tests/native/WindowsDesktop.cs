@@ -409,6 +409,22 @@ public static partial class TestDesktop
         return Describe(WindowManager(), CheckWindow(active, desktop, pid, started, handle), pid);
     }
 
+    private static IntPtr CheckOwnedActionWindow(Guid active, Guid desktop, int pid, long started, long handle,
+        Guid jobId, IntPtr expectedForeground)
+    {
+        var window = CheckWindow(active, desktop, pid, started, handle);
+        using (var job = TestProcessJob.Open(jobId, false))
+        using (var process = Process.GetProcessById(pid))
+        {
+            if (job == null || process.HasExited || process.StartTime.ToUniversalTime().Ticks != started)
+                throw new InvalidOperationException("The action requires its original test process tree.");
+            job.CheckMember(process);
+        }
+        if (GetForegroundWindow() != expectedForeground)
+            throw new InvalidOperationException("Foreground changed during the request. Check the effect before retrying.");
+        return window;
+    }
+
     public static object Bind(Guid active, Guid desktop, int pid, long handle)
     {
         using (var process = Process.GetProcessById(pid))
