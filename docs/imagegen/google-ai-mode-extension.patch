@@ -340,10 +340,10 @@ index 754588d..f54450a 100644
      if (!entry) return;
      clearQueryRetryState(entry.queryId);
 diff --git a/extension/content.js b/extension/content.js
-index abe5f24..6f2b491 100644
+index abe5f24..36870f1 100644
 --- a/extension/content.js
 +++ b/extension/content.js
-@@ -1,100 +1,103 @@
+@@ -1,100 +1,110 @@
 -(() => {
 -  // Gate: only activate for AI Overview searches (udm=50)
 +(async () => {
@@ -406,9 +406,8 @@ index abe5f24..6f2b491 100644
 +  }
 +  if (job) {
 +
-+    function findButton(selector, label) {
-+      return Array.from(document.querySelectorAll(selector)).find((el) =>
-+        isUsableButton(el) && label.test(el.getAttribute("aria-label") || el.textContent.trim()));
++    function isCanvasControlVisible(el) {
++      return el.getClientRects().length > 0 && getComputedStyle(el).visibility === "visible";
      }
 
 -    async function extractAndSendImages() {
@@ -466,7 +465,12 @@ index abe5f24..6f2b491 100644
 -        attributes: true,
 -        attributeFilter: ["src"],
 -      });
--
++    function findButton(selector, label) {
++      return Array.from(document.querySelectorAll(selector)).find((el) =>
++        isCanvasControlVisible(el) && !el.disabled && el.getAttribute("aria-disabled") !== "true" &&
++        label.test(el.getAttribute("aria-label") || el.textContent.trim()));
++    }
+
 -      const pollTimer = setInterval(attempt, IMAGE_POLL_INTERVAL);
 -      const maxTimer = setTimeout(() => {
 -        const imgs = findGeneratedImages();
@@ -486,7 +490,9 @@ index abe5f24..6f2b491 100644
 +      await waitForControl(() => findButton(
 +        "button", /^(Холст|Canvas)\s*\(/i
 +      ), 5000, "canvas_not_active");
-+      const textbox = await waitForControl(findFollowUpInput, 5000, "canvas_composer_not_found");
++      const textbox = await waitForControl(
++        () => findFollowUpInput(isCanvasControlVisible), 5000, "canvas_composer_not_found"
++      );
 +      textbox.focus();
 +      if (textbox.tagName === "TEXTAREA") {
 +        Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set.call(textbox, prompt);
@@ -497,7 +503,7 @@ index abe5f24..6f2b491 100644
 
 -      attempt();
 +      const send = await waitForControl(() => findButton(
-+        "button", /^(Отправить|Send|Submit)$/i
++        "button", /^(Отправить|Send|Submit)(?:\s|[.!]|$)/i
 +      ), 5000, "canvas_send_not_found");
 +      const baseline = [...imagegenCanvas.candidates(document).keys()];
 +      const claim = await sendImageMessage({ type: "AI_IMAGE_SUBMIT", baseline });
@@ -534,7 +540,44 @@ index abe5f24..6f2b491 100644
    // Hash flags set by background.js, read before Google rewrites the URL:
    // _resume reopens an earlier conversation only to ask a follow-up; _oq is
    // the query id of a search run in an offscreen-document iframe and _fq the
-@@ -929,4 +932,8 @@
+@@ -829,31 +839,31 @@
+     }
+   }
+
+-  function findFollowUpInput() {
++  function findFollowUpInput(isVisible = isShown) {
+     // Strategy 1: textarea with relevant placeholder/label
+     const textarea = document.querySelector(
+       'textarea[placeholder*="Ask" i], textarea[aria-label*="Ask" i], textarea[placeholder*="follow" i]'
+     );
+-    if (textarea && isShown(textarea)) return textarea;
++    if (textarea && isVisible(textarea)) return textarea;
+
+     // Strategy 2: contenteditable div with textbox role
+     const contentEditable = document.querySelector(
+       'div[role="textbox"][contenteditable="true"]'
+     );
+-    if (contentEditable && isShown(contentEditable))
++    if (contentEditable && isVisible(contentEditable))
+       return contentEditable;
+
+     // Strategy 3: any visible textarea inside the AI overview area
+     const container = findAIOverviewContainer();
+     if (container) {
+       const ta = container.querySelector("textarea");
+-      if (ta && isShown(ta)) return ta;
++      if (ta && isVisible(ta)) return ta;
+     }
+
+     // Strategy 4: labels are localized, so fall back to the last visible
+     // textarea that is not the regular search box.
+     const visible = [...document.querySelectorAll("textarea")].filter(
+-      (ta) => isShown(ta) && ta.name !== "q"
++      (ta) => isVisible(ta) && ta.name !== "q"
+     );
+     return visible[visible.length - 1] || null;
+   }
+@@ -929,4 +939,8 @@
      );
      return true;
    }
@@ -667,7 +710,7 @@ index 0000000..7da7670
 +  return { candidates, waitForImage };
 +})();
 diff --git a/extension/manifest.json b/extension/manifest.json
-index 05c450d..04ba9f9 100644
+index 05c450d..4f36a51 100644
 --- a/extension/manifest.json
 +++ b/extension/manifest.json
 @@ -1,7 +1,7 @@
@@ -675,7 +718,7 @@ index 05c450d..04ba9f9 100644
    "manifest_version": 3,
    "name": "__MSG_extName__",
 -  "version": "2.12",
-+  "version": "2.12.2",
++  "version": "2.12.3",
    "description": "__MSG_extDescription__",
    "default_locale": "en",
    "permissions": ["tabs", "scripting", "alarms", "storage", "offscreen", "declarativeNetRequestWithHostAccess"],
