@@ -84,6 +84,10 @@ public static partial class TestDesktop
     [DllImport("user32.dll")] private static extern int GetSystemMetrics(int index);
     [DllImport("user32.dll", SetLastError = true)]
     private static extern bool SetWindowPos(IntPtr hwnd, IntPtr after, int x, int y, int width, int height, uint flags);
+    [DllImport("dwmapi.dll")]
+    private static extern int DwmGetWindowAttribute(IntPtr hwnd, uint attribute, out uint value, uint size);
+    private const uint DwmwaCloaked = 14;
+    private const uint DwmCloakedShell = 2;
     [DllImport("user32.dll")] private static extern bool PrintWindow(IntPtr hwnd, IntPtr dc, uint flags);
     [DllImport("user32.dll", SetLastError = true)] private static extern bool PostMessage(IntPtr hwnd, uint message, IntPtr wparam, IntPtr lparam);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern uint RegisterWindowMessage(string name);
@@ -591,6 +595,8 @@ public static partial class TestDesktop
         WindowRect initialBounds = new WindowRect();
         bool confirmedBeforeShow = false;
         bool restoring = false;
+        bool awaitingShellCloak = false;
+        uint? shellCloakBeforeRestore = null;
         IntPtr previousDpi = IntPtr.Zero;
         try
         {
@@ -696,16 +702,34 @@ public static partial class TestDesktop
                             throw new InvalidOperationException("Window ownership changed during placement.");
                         if (observed.Desktop == desktop && !manager.IsWindowOnCurrentVirtualDesktop(hwnd))
                         {
-                            WindowRect displayedBounds;
-                            if (externalStaging && !restoring)
+                            uint? shellCloakAtPlacement = null;
+                            if (externalStaging)
                             {
-                                SetStartupPosition(hwnd, initialBounds.Left, initialBounds.Top);
-                                restoring = true;
+                                uint cloak;
+                                Marshal.ThrowExceptionForHR(DwmGetWindowAttribute(hwnd, DwmwaCloaked, out cloak, sizeof(uint)));
+                                awaitingShellCloak = (cloak & DwmCloakedShell) == 0;
+                                if (awaitingShellCloak)
+                                {
+                                    if (restoring)
+                                        throw new InvalidOperationException("The Shell stopped cloaking the test window during placement.");
+                                    Thread.Sleep(10);
+                                    continue;
+                                }
+                                if (!restoring)
+                                {
+                                    shellCloakBeforeRestore = cloak;
+                                    SetStartupPosition(hwnd, initialBounds.Left, initialBounds.Top);
+                                    restoring = true;
+                                    continue;
+                                }
+                                shellCloakAtPlacement = cloak;
                             }
+                            WindowRect displayedBounds;
                             if (!requireOffscreenStart || WindowIntersectsMonitor(hwnd, out displayedBounds))
                                 return new { Window = observed, Started = started, LaunchProcessId = launchPid,
                                     ForegroundPreserved = true, AppContainerSid = appContainer ? job.ContainerSid.Value : null,
                                     PositionedBeforeShow = confirmedBeforeShow,
+                                    ShellCloakBeforeRestore = shellCloakBeforeRestore, ShellCloakAtPlacement = shellCloakAtPlacement,
                                     OffscreenStartVerified = requireOffscreenStart,
                                     OffscreenBounds = requireOffscreenStart ? (WindowRect?)stagedBounds : null };
                         }
@@ -713,6 +737,8 @@ public static partial class TestDesktop
                 }
                 Thread.Sleep(externalStaging ? 10 : 40);
             }
+            if (awaitingShellCloak)
+                throw new InvalidOperationException("The Shell did not cloak the test window before the placement deadline.");
             throw new InvalidOperationException(requireOffscreenStart && stagedWindow != IntPtr.Zero
                 ? "The test window did not move onto a monitor after assignment to its desktop."
                 : "Timed out waiting for a visible window from the tracked test processes.");
