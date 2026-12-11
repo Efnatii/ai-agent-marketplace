@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Imaging;
@@ -10,6 +11,7 @@ using System.Text;
 using System.Threading;
 using System.Windows.Automation;
 using Microsoft.Win32;
+using Microsoft.Win32.SafeHandles;
 
 public static class TestDesktop
 {
@@ -219,6 +221,141 @@ public static class TestDesktop
                 process.SessionId == worker.SessionId;
     }
 
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern SafeFileHandle OpenProcess(uint access, bool inherit, int processId);
+
+    [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode, ExactSpelling = true)]
+    private static extern bool QueryFullProcessImageNameW(SafeFileHandle process, uint flags,
+        StringBuilder image, ref int length);
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct ImageFileId
+    {
+        public ulong Volume, Low, High;
+    }
+
+    [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode, ExactSpelling = true)]
+    private static extern SafeFileHandle CreateFileW(string path, uint access, uint share,
+        IntPtr security, uint creation, uint flags, IntPtr template);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool GetFileInformationByHandleEx(SafeFileHandle file, int informationClass,
+        out ImageFileId identity, uint size);
+
+    [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode, ExactSpelling = true)]
+    private static extern IntPtr FindFirstFileNameW(string path, uint flags, ref uint length, StringBuilder name);
+
+    [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode, ExactSpelling = true)]
+    private static extern bool FindNextFileNameW(IntPtr search, ref uint length, StringBuilder name);
+
+    [DllImport("kernel32.dll")]
+    private static extern bool FindClose(IntPtr search);
+
+    private static bool TryImageFileId(string path, out ImageFileId identity)
+    {
+        const uint readAttributes = 0x80, shareAll = 7, openExisting = 3;
+        const int fileIdInfo = 18;
+        identity = default(ImageFileId);
+        using (var file = CreateFileW(path, readAttributes, shareAll, IntPtr.Zero, openExisting, 0, IntPtr.Zero))
+            return !file.IsInvalid && GetFileInformationByHandleEx(
+                file, fileIdInfo, out identity, (uint)Marshal.SizeOf(typeof(ImageFileId)));
+    }
+
+    private static string LaunchMutexName(string executable)
+    {
+        const string prefix = @"Local\WinTabVisualTests.Launch.";
+        ImageFileId identity;
+        if (!TryImageFileId(executable, out identity)) return prefix + "UnknownFile";
+        return prefix + identity.Volume.ToString("X16") + identity.Low.ToString("X16") + identity.High.ToString("X16");
+    }
+
+    private static HashSet<string> ImageNames(string executable, out bool linksEnumerated)
+    {
+        const int endOfEnumeration = 38;
+        var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase) {
+            Path.GetFileNameWithoutExtension(executable)
+        };
+        var name = new StringBuilder(32768);
+        uint length = (uint)name.Capacity;
+        var search = FindFirstFileNameW(executable, 0, ref length, name);
+        linksEnumerated = false;
+        if (search == new IntPtr(-1)) return names;
+        try
+        {
+            do
+            {
+                names.Add(Path.GetFileNameWithoutExtension(name.ToString()));
+                length = (uint)name.Capacity;
+            } while (FindNextFileNameW(search, ref length, name));
+            linksEnumerated = Marshal.GetLastWin32Error() == endOfEnumeration;
+        }
+        finally { FindClose(search); }
+        return names;
+    }
+
+    public static object InspectExecutableLaunch(string executable, bool rejectMatches)
+    {
+        const uint queryLimitedInformation = 0x1000;
+        const int invalidParameter = 87;
+        var matches = new List<int>();
+        var unresolved = new List<int>();
+        bool linksEnumerated;
+        var names = ImageNames(executable, out linksEnumerated);
+        ImageFileId expected;
+        bool identityRead = TryImageFileId(executable, out expected);
+        foreach (var process in Process.GetProcesses())
+        {
+            using (process)
+            {
+                string processName;
+                try { processName = process.ProcessName; }
+                catch (InvalidOperationException) { continue; }
+                catch (Win32Exception) { continue; }
+                if (!names.Contains(processName)) continue;
+                using (var handle = OpenProcess(queryLimitedInformation, false, process.Id))
+                {
+                    if (handle.IsInvalid)
+                    {
+                        if (Marshal.GetLastWin32Error() != invalidParameter) unresolved.Add(process.Id);
+                        continue;
+                    }
+                    var image = new StringBuilder(32768);
+                    int length = image.Capacity;
+                    if (!QueryFullProcessImageNameW(handle, 0, image, ref length))
+                    {
+                        unresolved.Add(process.Id);
+                        continue;
+                    }
+                    string imagePath = image.ToString();
+                    if (String.Equals(imagePath, executable, StringComparison.OrdinalIgnoreCase))
+                    {
+                        matches.Add(process.Id);
+                        continue;
+                    }
+                    ImageFileId current;
+                    if (!identityRead || !TryImageFileId(imagePath, out current))
+                        unresolved.Add(process.Id);
+                    else if (current.Volume == expected.Volume && current.Low == expected.Low && current.High == expected.High)
+                        matches.Add(process.Id);
+                }
+            }
+        }
+        if (rejectMatches && (matches.Count > 0 || unresolved.Count > 0))
+            throw new InvalidOperationException("Startup blocked before creating a process. " +
+                "Inspect the running instances with inspect_executable_launch and verify a separate startup route. " +
+                "Matching PID(s): " + String.Join(", ", matches) +
+                ". Unresolved candidate PID(s): " + String.Join(", ", unresolved) + ".");
+        return new
+        {
+            Executable = executable,
+            KnownImageNames = names.OrderBy(name => name, StringComparer.OrdinalIgnoreCase).ToArray(),
+            HardLinksEnumerated = linksEnumerated,
+            FileIdentityRead = identityRead,
+            MatchingProcessIds = matches.OrderBy(pid => pid).ToArray(),
+            UnresolvedSameNameProcessIds = unresolved.OrderBy(pid => pid).ToArray()
+        };
+    }
+
     private static void CheckProcess(int pid, long started)
     {
         if (!ProcessMatches(pid, started))
@@ -317,7 +454,8 @@ public static class TestDesktop
 
     public static object Launch(Guid active, Guid desktop, string executable, string[] arguments,
         string directory, string windowClass, int timeoutMs, string actionDirectory,
-        IDictionary<string, string> environment, string[] clearEnvironmentPrefixes, Guid testJob)
+        IDictionary<string, string> environment, string[] clearEnvironmentPrefixes, Guid testJob,
+        bool parallelLaunchVerified)
     {
         RegistryState();
         var shell = Shell();
@@ -329,6 +467,8 @@ public static class TestDesktop
             UseShellExecute = false, CreateNoWindow = true, WindowStyle = ProcessWindowStyle.Hidden,
             WorkingDirectory = directory, Arguments = String.Join(" ", (arguments ?? new string[0]).Select(Quote))
         };
+        if (!info.EnvironmentVariables.ContainsKey("WINDIR"))
+            info.EnvironmentVariables["WINDIR"] = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
         if (clearEnvironmentPrefixes != null && clearEnvironmentPrefixes.Length > 0)
         {
             foreach (string key in info.EnvironmentVariables.Keys.Cast<string>().ToArray())
@@ -342,10 +482,21 @@ public static class TestDesktop
         info.EnvironmentVariables.Remove("WINTAB_VISUAL_ACTION_DIR");
         if (!String.IsNullOrEmpty(actionDirectory))
             info.EnvironmentVariables["WINTAB_VISUAL_ACTION_DIR"] = actionDirectory;
-        var job = testJob == Guid.Empty ? null : TestProcessJob.Create(testJob);
+        var launchMutex = new Mutex(false, LaunchMutexName(executable));
+        bool ownsLaunchMutex = false;
+        TestProcessJob job = null;
         Process process = null;
         try
         {
+            try { ownsLaunchMutex = launchMutex.WaitOne(0); }
+            catch (AbandonedMutexException) { ownsLaunchMutex = true; }
+            if (!ownsLaunchMutex)
+                throw new InvalidOperationException("Another WinTab client is starting this executable. " +
+                    "Check the running instances before retrying.");
+            if (!parallelLaunchVerified) InspectExecutableLaunch(executable, true);
+            if (Fence(taskView, active, desktop).Foreground != state.Foreground)
+                throw new InvalidOperationException("Foreground changed before starting the test instance.");
+            job = testJob == Guid.Empty ? null : TestProcessJob.Create(testJob);
             process = job == null ? Process.Start(info) : job.Start(info, Quote(executable));
             int launchPid = process.Id;
             long launchStarted = job == null ? process.StartTime.ToUniversalTime().Ticks : 0L;
@@ -404,6 +555,8 @@ public static class TestDesktop
         }
         finally
         {
+            if (ownsLaunchMutex) launchMutex.ReleaseMutex();
+            launchMutex.Dispose();
             if (process != null) process.Dispose();
         }
     }

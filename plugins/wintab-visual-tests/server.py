@@ -22,6 +22,24 @@ mcp = FastMCP(
 )
 
 
+def executable_path(executable: str) -> Path:
+    path = Path(executable)
+    if not path.is_absolute() or path.suffix.casefold() != ".exe" or not path.is_file():
+        raise DesktopError("An existing absolute path to the test EXE is required.")
+    return path.resolve()
+
+
+@mcp.tool()
+def inspect_executable_launch(executable: str) -> dict:
+    """Find running instances of the requested EXE without starting it.
+
+    Compare paths and file identities using the executable name and known hard-link
+    names. Report unreadable candidates and alias coverage. Other startup routes
+    require separate application-specific verification.
+    """
+    return native.call("inspectExecutableLaunch", executable=str(executable_path(executable)))
+
+
 @mcp.tool()
 def list_desktops() -> dict:
     """List Task View desktops, their IDs and the active desktop. Does not switch desktops."""
@@ -44,7 +62,10 @@ def begin_run(label: Annotated[str, Field(min_length=1, max_length=120)]) -> dic
 def launch_application(
     run_id: str,
     executable: str,
-    background_start_confirmed: bool,
+    background_start_confirmed: Annotated[bool, Field(
+        description="Confirm that this launch configuration has been verified to preserve foreground and "
+                    "keep startup commands, data, and IPC separate from the working instance."
+    )],
     arguments: Annotated[list[str], Field(max_length=60)] | None = None,
     working_directory: str | None = None,
     window_class: str | None = None,
@@ -53,14 +74,20 @@ def launch_application(
     environment: Annotated[dict[str, str], Field(max_length=32)] | None = None,
     clear_environment_prefixes: Annotated[list[str], Field(max_length=16)] | None = None,
     isolate_process_tree: bool = False,
+    parallel_launch_verified: Annotated[bool, Field(
+        description="Use only when the exact startup route was verified to stay separate while this EXE is already running."
+    )] = False,
 ) -> dict:
-    """Start a non-activating test EXE and move its verified window, including a child window in an isolated tree."""
+    """Start a verified separate test EXE and move its window to Win+Tab.
+
+    Startup is blocked if the same EXE is running or a candidate process could
+    not be identified. Parallel launches require an independently tested route.
+    A Job Object tracks test processes and descendants.
+    """
     if not background_start_confirmed:
         raise DesktopError("Use an application or test build with a verified background startup and isolated inputs.")
-    path = Path(executable)
-    if not path.is_absolute() or path.suffix.casefold() != ".exe" or not path.is_file():
-        raise DesktopError("An existing absolute path to the test EXE is required.")
-    directory = Path(working_directory) if working_directory else path.parent
+    path = executable_path(executable)
+    directory = Path(working_directory) if working_directory else Path(executable).parent
     if not directory.is_absolute() or not directory.is_dir():
         raise DesktopError("working_directory must be an existing absolute folder.")
     overrides = environment or {}
@@ -81,6 +108,8 @@ def launch_application(
             raise DesktopError("This run already owns a process. Start a separate run for another application.")
         if record.get("test_job"):
             raise DesktopError("The previous test tree has not been cleared. Check its status and resume the run.")
+        if not parallel_launch_verified:
+            native.call("inspectExecutableLaunch", executable=str(path), rejectMatches=True)
         adapter = folder / "io" / uuid4().hex[:16] if enable_action_adapter else None
         if adapter:
             adapter.mkdir(parents=True)
@@ -88,11 +117,11 @@ def launch_application(
             record["test_job"] = str(uuid4())
             save(folder, record)
         result = run_native(folder, record, "launch", snapshot(record), timeout=wait_seconds + 10,
-                            executable=str(path.resolve()), arguments=arguments or [],
+                            executable=str(path), arguments=arguments or [],
                             directory=str(directory.resolve()), windowClass=window_class,
                             timeoutMs=wait_seconds * 1000, actionDirectory=str(adapter) if adapter else None,
                             environment=overrides, clearEnvironmentPrefixes=prefixes,
-                            testJob=record.get("test_job", ZERO))
+                            testJob=record.get("test_job", ZERO), parallelLaunchVerified=parallel_launch_verified)
         window = result["Window"]
         record["process"] = {"pid": window["ProcessId"], "hwnd": window["Hwnd"],
                              "started": result["Started"], "launched": True,

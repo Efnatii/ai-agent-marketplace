@@ -23,6 +23,9 @@ while ($null -ne ($line = [Console]::ReadLine())) {
             'desktops' { [TestDesktop]::ReadDesktops($false) }
             'create' { [TestDesktop]::ReadDesktops($true) }
             'processMatches' { [TestDesktop]::ProcessMatches($pidValue, $started) }
+            'inspectExecutableLaunch' {
+                [TestDesktop]::InspectExecutableLaunch($request.executable, [bool]$request.rejectMatches)
+            }
             'launch' {
                 $overrides = [System.Collections.Generic.Dictionary[string,string]]::new([StringComparer]::OrdinalIgnoreCase)
                 if ($null -ne $request.environment) {
@@ -32,7 +35,8 @@ while ($null -ne ($line = [Console]::ReadLine())) {
                 }
                 [TestDesktop]::Launch($active, $desktop, $request.executable, [string[]]$request.arguments,
                     $request.directory, $request.windowClass, [int]$request.timeoutMs, $request.actionDirectory,
-                    $overrides, [string[]]$request.clearEnvironmentPrefixes, [Guid]$request.testJob)
+                    $overrides, [string[]]$request.clearEnvironmentPrefixes, [Guid]$request.testJob,
+                    [bool]$request.parallelLaunchVerified)
             }
             'testTreeProcesses' { [TestDesktop]::TestTreeProcesses([Guid]$request.testJob) }
             'stopTestTree' { [TestDesktop]::StopTestTree($active, $desktop, [Guid]$request.testJob, $pidValue, $started) }
