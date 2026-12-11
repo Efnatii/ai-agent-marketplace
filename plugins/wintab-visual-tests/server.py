@@ -103,6 +103,10 @@ def launch_application(
     require_offscreen_start: Annotated[bool, Field(
         description="Use a tested startup that keeps all test windows outside the monitors until assignment to WINTAB_VISUAL_TARGET_DESKTOP."
     )] = False,
+    hidden_window_min_size: Annotated[tuple[int, int], Field(
+        description="Physical width and height identifying a verified hidden startup window. Requires an exact window_class "
+                    "and require_offscreen_start. Use only with a tested executable version, arguments and test profile."
+    )] | None = None,
 ) -> dict:
     """Start a verified separate test EXE and move its window to Win+Tab.
 
@@ -113,6 +117,10 @@ def launch_application(
     """
     if not background_start_confirmed:
         raise DesktopError("Use an application or test build with a verified background startup and isolated inputs.")
+    if hidden_window_min_size is not None and (
+        not require_offscreen_start or not window_class or min(hidden_window_min_size) <= 0
+    ):
+        raise DesktopError("Hidden staging requires require_offscreen_start, window_class, and two positive dimensions.")
     uia_buttons = verified_uia_buttons or []
     if len(set(uia_buttons)) != len(uia_buttons) or any(not item.strip() or "\0" in item for item in uia_buttons):
         raise DesktopError("Verified button AutomationIds must be distinct, nonblank and contain no NUL.")
@@ -160,7 +168,8 @@ def launch_application(
                             timeoutMs=wait_seconds * 1000, actionDirectory=str(adapter) if adapter else None,
                             environment=overrides, clearEnvironmentPrefixes=prefixes,
                             testJob=record.get("test_job", ZERO), appContainer=appcontainer,
-                            parallelLaunchVerified=parallel_launch_verified, requireOffscreenStart=require_offscreen_start)
+                            parallelLaunchVerified=parallel_launch_verified, requireOffscreenStart=require_offscreen_start,
+                            hiddenMinSize=hidden_window_min_size)
         window = result["Window"]
         record["process"] = {"pid": window["ProcessId"], "hwnd": window["Hwnd"],
                              "started": result["Started"], "launched": True,

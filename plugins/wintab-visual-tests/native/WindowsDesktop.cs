@@ -81,6 +81,9 @@ public static partial class TestDesktop
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetWindowText(IntPtr hwnd, StringBuilder text, int limit);
     [DllImport("user32.dll")] private static extern bool GetWindowRect(IntPtr hwnd, out WindowRect rect);
     [DllImport("user32.dll")] private static extern IntPtr MonitorFromRect(ref WindowRect rect, uint flags);
+    [DllImport("user32.dll")] private static extern int GetSystemMetrics(int index);
+    [DllImport("user32.dll", SetLastError = true)]
+    private static extern bool SetWindowPos(IntPtr hwnd, IntPtr after, int x, int y, int width, int height, uint flags);
     [DllImport("user32.dll")] private static extern bool PrintWindow(IntPtr hwnd, IntPtr dc, uint flags);
     [DllImport("user32.dll", SetLastError = true)] private static extern bool PostMessage(IntPtr hwnd, uint message, IntPtr wparam, IntPtr lparam);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern uint RegisterWindowMessage(string name);
@@ -363,16 +366,23 @@ public static partial class TestDesktop
             throw new InvalidOperationException("The window process identity no longer matches.");
     }
 
-    private static WindowInfo Describe(IVirtualDesktopManager manager, IntPtr hwnd, int pid)
+    private static WindowInfo Describe(IVirtualDesktopManager manager, IntPtr hwnd, int pid, bool starting = false)
     {
         var title = new StringBuilder(512);
         var type = new StringBuilder(256);
         GetWindowText(hwnd, title, title.Capacity);
         GetClassName(hwnd, type, type.Capacity);
+        Guid desktop;
+        try { desktop = manager.GetWindowDesktopId(hwnd); }
+        catch (COMException e)
+        {
+            if (!starting || e.ErrorCode != unchecked((int)0x8002802B)) throw;
+            desktop = Guid.Empty;
+        }
         return new WindowInfo
         {
             Hwnd = hwnd.ToInt64(), ProcessId = pid, Title = title.ToString(), ClassName = type.ToString(),
-            Desktop = manager.GetWindowDesktopId(hwnd)
+            Desktop = desktop
         };
     }
 
@@ -404,11 +414,11 @@ public static partial class TestDesktop
         }
     }
 
-    private static List<IntPtr> WindowsOf(Func<int, bool> ownsProcess)
+    private static List<IntPtr> WindowsOf(Func<int, bool> ownsProcess, bool visible = true)
     {
         var result = new List<IntPtr>();
         EnumWindows(delegate (IntPtr hwnd, IntPtr context) {
-            if (ownsProcess(Owner(hwnd)) && IsWindowVisible(hwnd) && GetAncestor(hwnd, 2) == hwnd)
+            if (ownsProcess(Owner(hwnd)) && IsWindowVisible(hwnd) == visible && GetAncestor(hwnd, 2) == hwnd)
                 result.Add(hwnd);
             return true;
         }, IntPtr.Zero);
@@ -496,11 +506,44 @@ public static partial class TestDesktop
         finally { SetThreadDpiAwarenessContext(previous); }
     }
 
+    private static IntPtr FindHiddenStartupWindow(int launchPid, string windowClass, int[] minimum)
+    {
+        var type = new StringBuilder(256);
+        var matches = WindowsOf(pid => pid == launchPid, false).Where(hwnd =>
+        {
+            WindowRect bounds;
+            return GetClassName(hwnd, type, type.Capacity) != 0 && type.ToString() == windowClass &&
+                GetWindowRect(hwnd, out bounds) &&
+                bounds.Right - bounds.Left >= minimum[0] && bounds.Bottom - bounds.Top >= minimum[1];
+        }).ToArray();
+        if (matches.Length > 1)
+            throw new InvalidOperationException("Several hidden windows match the startup window class and dimensions.");
+        return matches.SingleOrDefault();
+    }
+
+    private static void SetStartupPosition(IntPtr hwnd, int x, int y)
+    {
+        var previous = SetThreadDpiAwarenessContext(new IntPtr(-4));
+        if (previous == IntPtr.Zero)
+            throw new InvalidOperationException("Could not set the startup window position in physical screen coordinates.");
+        try
+        {
+            // Preserve size, z-order and activation. Let the app handle the request on its own thread.
+            if (!SetWindowPos(hwnd, IntPtr.Zero, x, y, 0, 0, 0x4015))
+                throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error());
+        }
+        finally { SetThreadDpiAwarenessContext(previous); }
+    }
+
     public static object Launch(Guid active, Guid desktop, string executable, string[] arguments,
         string directory, string windowClass, int timeoutMs, string actionDirectory,
         IDictionary<string, string> environment, string[] clearEnvironmentPrefixes, Guid testJob, bool appContainer,
-        bool parallelLaunchVerified, bool requireOffscreenStart)
+        bool parallelLaunchVerified, bool requireOffscreenStart, int[] hiddenMinSize = null)
     {
+        bool externalStaging = hiddenMinSize != null && hiddenMinSize.Length != 0;
+        if (externalStaging && (!requireOffscreenStart || testJob == Guid.Empty || String.IsNullOrEmpty(windowClass)
+                || hiddenMinSize.Length != 2 || hiddenMinSize.Any(dimension => dimension <= 0)))
+            throw new InvalidOperationException("Hidden staging needs a verified class, dimensions, and a test job.");
         RegistryState();
         var shell = Shell();
         var taskView = TaskView(shell);
@@ -544,8 +587,19 @@ public static partial class TestDesktop
         var launchIds = new HashSet<int>();
         IntPtr stagedWindow = IntPtr.Zero;
         WindowRect stagedBounds = new WindowRect();
+        IntPtr hiddenWindow = IntPtr.Zero;
+        WindowRect initialBounds = new WindowRect();
+        bool confirmedBeforeShow = false;
+        bool restoring = false;
+        IntPtr previousDpi = IntPtr.Zero;
         try
         {
+            if (externalStaging)
+            {
+                previousDpi = SetThreadDpiAwarenessContext(new IntPtr(-4));
+                if (previousDpi == IntPtr.Zero)
+                    throw new InvalidOperationException("Could not read the monitor layout for hidden staging.");
+            }
             try { ownsLaunchMutex = launchMutex.WaitOne(0); }
             catch (AbandonedMutexException) { ownsLaunchMutex = true; }
             if (!ownsLaunchMutex)
@@ -567,7 +621,30 @@ public static partial class TestDesktop
                 foreground.Check(Fence(taskView, active, desktop).Foreground, "startup", launchIds);
                 if (processIds.Count == 0 || (job == null && process.HasExited))
                     throw new InvalidOperationException("All tracked test processes exited before presenting a window.");
-                var testWindows = WindowsOf(processIds.Contains).Select(hwnd => Describe(manager, hwnd, Owner(hwnd))).ToArray();
+                if (externalStaging && !confirmedBeforeShow)
+                {
+                    if (hiddenWindow == IntPtr.Zero)
+                    {
+                        hiddenWindow = FindHiddenStartupWindow(launchPid, windowClass, hiddenMinSize);
+                        if (hiddenWindow != IntPtr.Zero)
+                        {
+                            job.CheckMember(process);
+                            if (Owner(hiddenWindow) != launchPid || IsWindowVisible(hiddenWindow) ||
+                                !WindowIntersectsMonitor(hiddenWindow, out initialBounds))
+                                throw new InvalidOperationException("The startup window was not hidden on a monitor.");
+                            SetStartupPosition(hiddenWindow, checked(GetSystemMetrics(76) + GetSystemMetrics(78) + 64), 32);
+                        }
+                    }
+                    if (hiddenWindow != IntPtr.Zero)
+                    {
+                        if (Owner(hiddenWindow) != launchPid)
+                            throw new InvalidOperationException("The hidden startup window changed ownership.");
+                        WindowRect bounds;
+                        if (!IsWindowVisible(hiddenWindow) && !WindowIntersectsMonitor(hiddenWindow, out bounds))
+                            confirmedBeforeShow = !IsWindowVisible(hiddenWindow);
+                    }
+                }
+                var testWindows = WindowsOf(processIds.Contains).Select(hwnd => Describe(manager, hwnd, Owner(hwnd), true)).ToArray();
                 if (requireOffscreenStart)
                 {
                     foreach (var unplaced in testWindows.Where(candidate => candidate.Desktop != desktop))
@@ -586,6 +663,8 @@ public static partial class TestDesktop
                     var window = windows[0];
                     var hwnd = new IntPtr(window.Hwnd);
                     int pid = window.ProcessId;
+                    if (externalStaging && (!confirmedBeforeShow || hiddenWindow != hwnd))
+                        throw new InvalidOperationException("The startup window appeared before hidden placement was verified.");
                     using (var windowProcess = Process.GetProcessById(pid))
                     {
                         if (job != null) job.CheckMember(windowProcess);
@@ -611,22 +690,28 @@ public static partial class TestDesktop
                                 continue;
                             }
                         }
-                        var observed = Describe(manager, hwnd, pid);
+                        var observed = Describe(manager, hwnd, pid, true);
                         foreground.Check(Fence(taskView, active, desktop).Foreground, "after_placement", launchIds);
                         if (Owner(hwnd) != pid)
                             throw new InvalidOperationException("Window ownership changed during placement.");
                         if (observed.Desktop == desktop && !manager.IsWindowOnCurrentVirtualDesktop(hwnd))
                         {
                             WindowRect displayedBounds;
+                            if (externalStaging && !restoring)
+                            {
+                                SetStartupPosition(hwnd, initialBounds.Left, initialBounds.Top);
+                                restoring = true;
+                            }
                             if (!requireOffscreenStart || WindowIntersectsMonitor(hwnd, out displayedBounds))
                                 return new { Window = observed, Started = started, LaunchProcessId = launchPid,
                                     ForegroundPreserved = true, AppContainerSid = appContainer ? job.ContainerSid.Value : null,
+                                    PositionedBeforeShow = confirmedBeforeShow,
                                     OffscreenStartVerified = requireOffscreenStart,
                                     OffscreenBounds = requireOffscreenStart ? (WindowRect?)stagedBounds : null };
                         }
                     }
                 }
-                Thread.Sleep(40);
+                Thread.Sleep(externalStaging ? 10 : 40);
             }
             throw new InvalidOperationException(requireOffscreenStart && stagedWindow != IntPtr.Zero
                 ? "The test window did not move onto a monitor after assignment to its desktop."
@@ -640,6 +725,7 @@ public static partial class TestDesktop
         }
         finally
         {
+            if (previousDpi != IntPtr.Zero) SetThreadDpiAwarenessContext(previousDpi);
             if (foreground != null) foreground.Dispose();
             if (ownsLaunchMutex) launchMutex.ReleaseMutex();
             launchMutex.Dispose();
