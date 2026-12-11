@@ -395,6 +395,21 @@ def inspect_controls(
 
 
 @mcp.tool()
+def start_window_show_watch(run_id: str, hwnd: int | None = None) -> dict:
+    """Start a fresh show-event observer for one verified test-window process in the native owner."""
+    with load_run(run_id) as (folder, record):
+        source = readable_window(folder, record, hwnd)
+        return run_native(folder, record, "startWindowShowWatch", source, runId=run_id)
+
+
+@mcp.tool()
+def window_show_events(run_id: str, stop: bool = False) -> dict:
+    """Read recent show events for the watched PID, with an optional stop after this snapshot."""
+    run_folder(run_id)
+    return native.call("readWindowShowWatch", runId=run_id, stop=stop)
+
+
+@mcp.tool()
 async def invoke_uia_button(
     run_id: str, automation_id: Annotated[str, Field(min_length=1, max_length=160)],
 ) -> dict:

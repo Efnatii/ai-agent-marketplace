@@ -6,6 +6,7 @@ $ProgressPreference = 'SilentlyContinue'
 Add-Type -AssemblyName System.Drawing, WindowsBase, UIAutomationTypes, UIAutomationClient
 Add-Type -Path @(
     (Join-Path $PSScriptRoot 'WindowsDesktop.cs')
+    (Join-Path $PSScriptRoot 'WindowShowWatch.cs')
     (Join-Path $PSScriptRoot 'WindowDesktopBinding.cs')
     (Join-Path $PSScriptRoot 'LaunchForegroundMonitor.cs')
     (Join-Path $PSScriptRoot 'UiaButton.cs')
@@ -38,6 +39,12 @@ while ($null -ne ($line = [Console]::ReadLine())) {
         $value = switch ($request.operation) {
             'desktops' { [TestDesktop]::ReadDesktops($false) }
             'create' { [TestDesktop]::ReadDesktops($true) }
+            'startWindowShowWatch' {
+                [TestDesktop]::StartWindowShowWatch($active, $desktop, $pidValue, $started, $hwnd, [Guid]$request.runId)
+            }
+            'readWindowShowWatch' {
+                [TestDesktop]::ReadWindowShowWatch([Guid]$request.runId, [bool]$request.stop)
+            }
             'armReviewWatch' {
                 [TestDesktop]::ArmReviewWatch($active, $desktop, [Guid]$request.runId,
                     $request.visitHold, $request.actionHold)
@@ -136,6 +143,9 @@ while ($null -ne ($line = [Console]::ReadLine())) {
     [Console]::WriteLine((ConvertTo-Json -InputObject $response -Depth 10 -Compress))
 }
 } finally {
-    try { [TestDesktop]::CloseReviewWatch() }
-    finally { [TestDesktop]::CloseWorkerJobs() }
+    try { [TestDesktop]::CloseWindowShowWatches() }
+    finally {
+        try { [TestDesktop]::CloseReviewWatch() }
+        finally { [TestDesktop]::CloseWorkerJobs() }
+    }
 }
