@@ -710,7 +710,7 @@ index 0000000..7da7670
 +  return { candidates, waitForImage };
 +})();
 diff --git a/extension/manifest.json b/extension/manifest.json
-index 05c450d..4f36a51 100644
+index 05c450d..373368a 100644
 --- a/extension/manifest.json
 +++ b/extension/manifest.json
 @@ -1,7 +1,7 @@
@@ -718,7 +718,7 @@ index 05c450d..4f36a51 100644
    "manifest_version": 3,
    "name": "__MSG_extName__",
 -  "version": "2.12",
-+  "version": "2.12.3",
++  "version": "2.12.4",
    "description": "__MSG_extDescription__",
    "default_locale": "en",
    "permissions": ["tabs", "scripting", "alarms", "storage", "offscreen", "declarativeNetRequestWithHostAccess"],
@@ -732,7 +732,7 @@ index 05c450d..4f36a51 100644
        "all_frames": true
      }
 diff --git a/extension/options.html b/extension/options.html
-index 83aaa22..bd08ea3 100644
+index 83aaa22..04f891c 100644
 --- a/extension/options.html
 +++ b/extension/options.html
 @@ -1,6 +1,9 @@
@@ -758,8 +758,8 @@ index 83aaa22..bd08ea3 100644
        letter-spacing: -0.01em;
      }
 
-+    .popup-options {
-+      inline-size: min(360px, 100vw);
++    html:has(.popup-options) {
++      inline-size: 360px;
 +    }
 +
 +    .back-link {
@@ -899,19 +899,27 @@ index c6cccf2..cb2af55 100644
    });
  });
 diff --git a/extension/popup.css b/extension/popup.css
-index 431b401..75d1f46 100644
+index 431b401..1e21571 100644
 --- a/extension/popup.css
 +++ b/extension/popup.css
-@@ -26,7 +26,7 @@ body {
+@@ -22,11 +22,15 @@
+   padding: 0;
+ }
+
++html {
++  /* The toolbar popup measures this document before giving it a viewport. */
++  inline-size: 360px;
++}
++
+ body {
    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
    background: var(--background);
    color: var(--foreground);
 -  width: 360px;
-+  inline-size: min(360px, 100vw);
    font-size: 14px;
    line-height: 1.5;
    -webkit-font-smoothing: antialiased;
-@@ -38,6 +38,7 @@ body {
+@@ -38,6 +42,7 @@ body {
    display: flex;
    align-items: center;
    justify-content: space-between;
@@ -919,7 +927,7 @@ index 431b401..75d1f46 100644
    padding: 14px 16px 12px;
    border-bottom: 1px solid var(--border);
  }
-@@ -46,12 +47,14 @@ body {
+@@ -46,12 +51,14 @@ body {
    display: flex;
    align-items: center;
    gap: 10px;
@@ -934,7 +942,7 @@ index 431b401..75d1f46 100644
  }
 
  .header-title {
-@@ -82,6 +85,7 @@ body {
+@@ -82,6 +89,7 @@ body {
    background: var(--background);
    cursor: pointer;
    color: var(--muted-foreground);
@@ -942,7 +950,7 @@ index 431b401..75d1f46 100644
    transition: background 0.15s, color 0.15s, border-color 0.15s;
  }
 
-@@ -117,6 +121,7 @@ body {
+@@ -117,6 +125,7 @@ body {
    border-bottom: 1px solid var(--border);
    font-size: 12px;
    color: var(--muted-foreground);
@@ -950,7 +958,7 @@ index 431b401..75d1f46 100644
  }
 
  .status-dot {
-@@ -173,12 +178,6 @@ body {
+@@ -173,12 +182,6 @@ body {
    display: none;
  }
 
@@ -963,7 +971,7 @@ index 431b401..75d1f46 100644
  .summary-info {
    flex: 1;
    min-width: 0;
-@@ -283,6 +282,7 @@ body {
+@@ -283,6 +286,7 @@ body {
  }
 
  .avatar {
@@ -971,7 +979,7 @@ index 431b401..75d1f46 100644
    width: 32px;
    height: 32px;
    border-radius: 50%;
-@@ -299,11 +299,19 @@ body {
+@@ -299,11 +303,19 @@ body {
  }
 
  .avatar img {
