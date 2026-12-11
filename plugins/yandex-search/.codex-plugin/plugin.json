@@ -1,0 +1,16 @@
+{
+  "name": "yandex-search",
+  "version": "1.0.0",
+  "description": "Поиск Яндекса без API-ключа через отдельный Chromium",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Яндекс Поиск",
+    "shortDescription": "Выдача Яндекса и ссылки на режимы поиска без API-ключа",
+    "category": "Productivity",
+    "brandColor": "#B92F20",
+    "composerIcon": "./assets/search.svg",
+    "logo": "./assets/search.svg",
+    "defaultPrompt": ["Найди логотип Python в Яндекс Картинках и верни ссылки на изображения."]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "google-search",
+  "version": "1.0.0",
+  "description": "Поиск Google без API-ключа через отдельный Chromium",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Google Поиск",
+    "shortDescription": "Выдача Google и ссылки на режимы поиска без API-ключа",
+    "category": "Productivity",
+    "brandColor": "#1A64C7",
+    "composerIcon": "./assets/search.svg",
+    "logo": "./assets/search.svg",
+    "defaultPrompt": ["Найди официальную документацию по Python через Google Поиск и приведи ссылки."]
+  }
+}

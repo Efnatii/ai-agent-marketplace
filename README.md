@@ -45,6 +45,26 @@ codex plugin add wintab-visual-tests@efnatii-ai-agent-marketplace
 
 Для запуска нужны Windows 11 и `uv` в PATH. [Подключение и сценарий проверки](plugins/wintab-visual-tests/README.md)
 
+## Google Поиск и Яндекс Поиск
+
+Оба плагина получают общедоступную выдачу без API-ключей и подписок. Для запуска нужны Node.js 24 и Chrome, Edge или Chromium. Плагины используют отдельный профиль браузера. Если браузер установлен в нестандартной папке, укажите путь к исполняемому файлу в `CODEX_SEARCH_BROWSER`. Для Google Новостей используется публичная лента RSS и нужен `curl`.
+
+```sh
+codex plugin add google-search@efnatii-ai-agent-marketplace
+codex plugin add yandex-search@efnatii-ai-agent-marketplace
+```
+
+В чате выберите «Google Поиск» или «Яндекс Поиск» и задайте запрос. Инструмент `search` возвращает структурированные карточки со ссылками, фрагментами и адресами медиа, если они присутствуют в выдаче. `search_link` строит ссылку для открытия вручную. `capabilities` показывает режимы и доступность браузера.
+
+- Google — веб, картинки, видео, новости и AI Mode. Для Карт, Покупок, Scholar, Патентов и Lens доступны ссылки.
+- Яндекс — веб, картинки и видео. Для Карт и поиска по адресу изображения доступны ссылки.
+
+Поисковики могут ограничивать публичную выдачу. Когда сайт требует CAPTCHA, согласия или входа, инструмент возвращает статус и ссылку на запрос. Изменение разметки отражается статусом `layout_unrecognized`. [Навык Google](plugins/google-search/skills/google-search/SKILL.md) · [Навык Яндекса](plugins/yandex-search/skills/yandex-search/SKILL.md)
+
+Сохраните открытую вручную страницу выдачи как HTML и передайте файл агенту. `read_saved_page` прочитает её без сетевых запросов и отметит источник `saved_html`.
+
+Проверка с чистой установкой в Codex — `node tests/search-plugins-e2e.mjs`. Ключ `--all-modes` требует живой выдачи и в режимах, которые могут зависеть от доступности публичного интерфейса.
+
 ## Добавление плагина
 
 Поместите пакет плагина в `plugins/<имя>/` и добавьте запись в `.agents/plugins/marketplace.json`. Укажите путь от корня репозитория, например `./plugins/<имя>`. [Формат каталога Codex](https://developers.openai.com/plugins/build/plugins#marketplace-metadata)
