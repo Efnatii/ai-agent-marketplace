@@ -59,7 +59,7 @@ while ($null -ne ($line = [Console]::ReadLine())) {
                     $request.directory, $request.windowClass, [int]$request.timeoutMs, $request.actionDirectory,
                     $overrides, [string[]]$request.clearEnvironmentPrefixes, [Guid]$request.testJob,
                     [bool]$request.appContainer, [bool]$request.parallelLaunchVerified, [bool]$request.requireOffscreenStart,
-                    [int[]]$request.hiddenMinSize)
+                    [int[]]$request.hiddenMinSize, [bool]$request.lessPrivilegedAppContainer)
             }
             'testTreeProcesses' { [TestDesktop]::TestTreeProcesses([Guid]$request.testJob, [bool]$request.appContainer) }
             'stopTestTree' { [TestDesktop]::StopTestTree($active, $desktop, [Guid]$request.testJob, $pidValue, $started) }

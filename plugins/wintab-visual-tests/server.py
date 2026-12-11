@@ -107,6 +107,10 @@ def launch_application(
         description="Physical width and height identifying a verified hidden startup window. Requires an exact window_class "
                     "and require_offscreen_start. Use only with a tested executable version, arguments and test profile."
     )] | None = None,
+    less_privileged_appcontainer: Annotated[bool, Field(
+        description="Use a disposable LPAC for a compatible executable. Requires no added capabilities "
+                    "and opts out of access granted to All Application Packages."
+    )] = False,
 ) -> dict:
     """Start a verified separate test EXE and move its window to Win+Tab.
 
@@ -117,6 +121,7 @@ def launch_application(
     """
     if not background_start_confirmed:
         raise DesktopError("Use an application or test build with a verified background startup and isolated inputs.")
+    appcontainer = appcontainer or less_privileged_appcontainer
     if hidden_window_min_size is not None and (
         not require_offscreen_start or not window_class or min(hidden_window_min_size) <= 0
     ):
@@ -169,7 +174,7 @@ def launch_application(
                             environment=overrides, clearEnvironmentPrefixes=prefixes,
                             testJob=record.get("test_job", ZERO), appContainer=appcontainer,
                             parallelLaunchVerified=parallel_launch_verified, requireOffscreenStart=require_offscreen_start,
-                            hiddenMinSize=hidden_window_min_size)
+                            hiddenMinSize=hidden_window_min_size, lessPrivilegedAppContainer=less_privileged_appcontainer)
         window = result["Window"]
         record["process"] = {"pid": window["ProcessId"], "hwnd": window["Hwnd"],
                              "started": result["Started"], "launched": True,
@@ -180,6 +185,8 @@ def launch_application(
             record["process"]["uia_buttons"] = uia_buttons
         if appcontainer:
             record["process"]["appcontainer_sid"] = result["AppContainerSid"]
+        if less_privileged_appcontainer:
+            record["process"]["less_privileged_appcontainer"] = True
         save(folder, record)
         note(folder, "launch", result)
         return result

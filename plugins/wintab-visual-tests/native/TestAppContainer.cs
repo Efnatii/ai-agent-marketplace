@@ -10,12 +10,32 @@ using Microsoft.Win32.SafeHandles;
 internal sealed class TestAppContainer : IDisposable
 {
     private const int SecurityCapabilitiesAttribute = 0x00020009;
+    private const int AllApplicationPackagesPolicyAttribute = 0x0002000F;
+    private const int AllApplicationPackagesOptOut = 1;
     private const uint TokenQuery = 0x0008;
+    private const uint TokenDuplicate = 0x0002;
     private const int TokenCapabilities = 30;
     private const int TokenAppContainerSid = 31;
     private IntPtr sid;
     private IntPtr attributeList;
     private IntPtr capabilities;
+    private IntPtr packagesPolicy;
+
+    internal bool LessPrivileged { get; private set; }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct GenericMapping
+    {
+        public uint Read, Write, Execute, All;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct PrivilegeSet
+    {
+        public uint Count, Control, LuidLow;
+        public int LuidHigh;
+        public uint Attributes;
+    }
 
     [StructLayout(LayoutKind.Sequential)]
     private struct SecurityCapabilities
@@ -54,6 +74,21 @@ internal sealed class TestAppContainer : IDisposable
     private static extern bool GetTokenInformation(SafeFileHandle token, int information, IntPtr buffer,
         int size, out int needed);
 
+    [DllImport("advapi32.dll", SetLastError = true)]
+    private static extern bool DuplicateToken(SafeFileHandle token, int impersonationLevel, out SafeFileHandle copy);
+
+    [DllImport("advapi32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern bool ConvertStringSecurityDescriptorToSecurityDescriptor(
+        string sddl, uint revision, out IntPtr descriptor, IntPtr size);
+
+    [DllImport("advapi32.dll", SetLastError = true)]
+    private static extern bool AccessCheck(IntPtr descriptor, SafeFileHandle token, uint desired,
+        ref GenericMapping mapping, out PrivilegeSet privileges, ref uint privilegeBytes,
+        out uint granted, out bool allowed);
+
+    [DllImport("kernel32.dll")]
+    private static extern IntPtr LocalFree(IntPtr memory);
+
     internal static string Name(Guid testJob)
     {
         if (testJob == Guid.Empty) throw new ArgumentException("AppContainer requires a test job.");
@@ -65,10 +100,11 @@ internal sealed class TestAppContainer : IDisposable
         Marshal.ThrowExceptionForHR(DeleteAppContainerProfile(Name(testJob)));
     }
 
-    internal TestAppContainer(Guid testJob)
+    internal TestAppContainer(Guid testJob, bool lessPrivileged)
     {
         Marshal.ThrowExceptionForHR(CreateAppContainerProfile(Name(testJob), "Win+Tab test profile",
             "Disposable AppContainer for a Win+Tab test job", IntPtr.Zero, 0, out sid));
+        LessPrivileged = lessPrivileged;
     }
 
     internal SecurityIdentifier Sid { get { return new SecurityIdentifier(sid); } }
@@ -99,10 +135,11 @@ internal sealed class TestAppContainer : IDisposable
     internal IntPtr PrepareAttributes()
     {
         IntPtr size = IntPtr.Zero;
-        InitializeProcThreadAttributeList(IntPtr.Zero, 1, 0, ref size);
+        int count = LessPrivileged ? 2 : 1;
+        InitializeProcThreadAttributeList(IntPtr.Zero, count, 0, ref size);
         if (size == IntPtr.Zero) throw new Win32Exception(Marshal.GetLastWin32Error());
         var storage = Marshal.AllocHGlobal(size);
-        if (!InitializeProcThreadAttributeList(storage, 1, 0, ref size))
+        if (!InitializeProcThreadAttributeList(storage, count, 0, ref size))
         {
             int error = Marshal.GetLastWin32Error();
             Marshal.FreeHGlobal(storage);
@@ -115,6 +152,14 @@ internal sealed class TestAppContainer : IDisposable
         if (!UpdateProcThreadAttribute(attributeList, 0, new IntPtr(SecurityCapabilitiesAttribute),
             capabilities, new IntPtr(length), IntPtr.Zero, IntPtr.Zero))
             throw new Win32Exception(Marshal.GetLastWin32Error(), "Could not set AppContainer startup attributes.");
+        if (LessPrivileged)
+        {
+            packagesPolicy = Marshal.AllocHGlobal(sizeof(uint));
+            Marshal.WriteInt32(packagesPolicy, AllApplicationPackagesOptOut);
+            if (!UpdateProcThreadAttribute(attributeList, 0, new IntPtr(AllApplicationPackagesPolicyAttribute),
+                packagesPolicy, new IntPtr(sizeof(uint)), IntPtr.Zero, IntPtr.Zero))
+                throw new Win32Exception(Marshal.GetLastWin32Error(), "Could not opt out of All Application Packages.");
+        }
         return attributeList;
     }
 
@@ -157,10 +202,10 @@ internal sealed class TestAppContainer : IDisposable
         directory.SetAccessControl(rules);
     }
 
-    internal static void VerifyToken(IntPtr process, SecurityIdentifier expected)
+    internal static void VerifyToken(IntPtr process, SecurityIdentifier expected, bool lessPrivileged)
     {
         SafeFileHandle token;
-        if (!OpenProcessToken(process, TokenQuery, out token))
+        if (!OpenProcessToken(process, TokenQuery | (lessPrivileged ? TokenDuplicate : 0u), out token))
             throw new Win32Exception(Marshal.GetLastWin32Error(), "Could not inspect the test process token.");
         using (token)
         {
@@ -188,7 +233,39 @@ internal sealed class TestAppContainer : IDisposable
                     throw new InvalidOperationException("The test process has unexpected AppContainer capabilities.");
             }
             finally { Marshal.FreeHGlobal(groups); }
+            if (lessPrivileged) VerifyLessPrivilegedAccess(token);
         }
+    }
+
+    private static void VerifyLessPrivilegedAccess(SafeFileHandle token)
+    {
+        // Check a private descriptor in memory. Bit 1 is for all app packages;
+        // bit 2 is for restricted app packages. The low label matches the token.
+        const string descriptorText =
+            "O:SYG:SYD:(A;;0x3;;;AU)(A;;0x1;;;AC)(A;;0x2;;;S-1-15-2-2)S:(ML;;NW;;;LW)";
+        IntPtr descriptor;
+        if (!ConvertStringSecurityDescriptorToSecurityDescriptor(descriptorText, 1, out descriptor, IntPtr.Zero))
+            throw new Win32Exception(Marshal.GetLastWin32Error(), "Could not create the LPAC test descriptor.");
+        try
+        {
+            SafeFileHandle identification;
+            if (!DuplicateToken(token, 1, out identification))
+                throw new Win32Exception(Marshal.GetLastWin32Error(), "Could not duplicate the LPAC test token.");
+            using (identification)
+            {
+                var mapping = new GenericMapping { Read = 1, Write = 2, All = 3 };
+                uint bytes = (uint)Marshal.SizeOf(typeof(PrivilegeSet));
+                PrivilegeSet privileges;
+                uint granted;
+                bool allowed;
+                if (!AccessCheck(descriptor, identification, 0x02000000, ref mapping,
+                    out privileges, ref bytes, out granted, out allowed))
+                    throw new Win32Exception(Marshal.GetLastWin32Error(), "Could not verify LPAC access.");
+                if (!allowed || (granted & 3) != 2)
+                    throw new InvalidOperationException("The process token did not opt out of All Application Packages.");
+            }
+        }
+        finally { LocalFree(descriptor); }
     }
 
     public void Dispose()
@@ -199,6 +276,7 @@ internal sealed class TestAppContainer : IDisposable
             Marshal.FreeHGlobal(attributeList);
         }
         if (capabilities != IntPtr.Zero) Marshal.FreeHGlobal(capabilities);
+        if (packagesPolicy != IntPtr.Zero) Marshal.FreeHGlobal(packagesPolicy);
         if (sid != IntPtr.Zero) FreeSid(sid);
     }
 }

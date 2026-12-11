@@ -28,6 +28,7 @@ internal sealed class TestProcessJob : IDisposable
     private static readonly Dictionary<Guid, TestProcessJob> OwnedJobs = new Dictionary<Guid, TestProcessJob>();
     private readonly SafeFileHandle handle;
     internal SecurityIdentifier ContainerSid { get; private set; }
+    private bool lessPrivilegedContainer;
 
     [StructLayout(LayoutKind.Sequential)]
     private struct StartupInfo
@@ -195,13 +196,14 @@ internal sealed class TestProcessJob : IDisposable
     }
 
     public Process Start(ProcessStartInfo info, string quotedExecutable, Guid testJob,
-        bool appContainer, string actionDirectory)
+        bool appContainer, bool lessPrivilegedAppContainer, string actionDirectory)
     {
-        using (var container = appContainer ? new TestAppContainer(testJob) : null)
+        using (var container = appContainer ? new TestAppContainer(testJob, lessPrivilegedAppContainer) : null)
         {
             if (container != null)
             {
                 ContainerSid = container.Sid;
+                lessPrivilegedContainer = container.LessPrivileged;
                 container.UseProfileDirectories(info);
                 container.AllowActionDirectory(actionDirectory);
             }
@@ -245,7 +247,7 @@ internal sealed class TestProcessJob : IDisposable
         {
             if (!AssignProcessToJobObject(handle, child.Process))
                 throw new Win32Exception(Marshal.GetLastWin32Error(), "Could not put the suspended test process in its own job.");
-            if (ContainerSid != null) TestAppContainer.VerifyToken(child.Process, ContainerSid);
+            if (ContainerSid != null) TestAppContainer.VerifyToken(child.Process, ContainerSid, lessPrivilegedContainer);
             process = Process.GetProcessById(child.ProcessId);
             if (process.Handle == IntPtr.Zero)
                 throw new InvalidOperationException("Could not keep the test process handle for exit diagnostics.");
@@ -307,7 +309,7 @@ internal sealed class TestProcessJob : IDisposable
         bool member;
         if (!IsProcessInJob(process.Handle, handle, out member) || !member)
             throw new InvalidOperationException("The recorded application process does not belong to this test job.");
-        if (ContainerSid != null) TestAppContainer.VerifyToken(process.Handle, ContainerSid);
+        if (ContainerSid != null) TestAppContainer.VerifyToken(process.Handle, ContainerSid, lessPrivilegedContainer);
     }
 
     public void Terminate()

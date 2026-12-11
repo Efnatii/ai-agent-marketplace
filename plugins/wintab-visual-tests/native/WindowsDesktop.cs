@@ -542,8 +542,11 @@ public static partial class TestDesktop
     public static object Launch(Guid active, Guid desktop, string executable, string[] arguments,
         string directory, string windowClass, int timeoutMs, string actionDirectory,
         IDictionary<string, string> environment, string[] clearEnvironmentPrefixes, Guid testJob, bool appContainer,
-        bool parallelLaunchVerified, bool requireOffscreenStart, int[] hiddenMinSize = null)
+        bool parallelLaunchVerified, bool requireOffscreenStart, int[] hiddenMinSize = null,
+        bool lessPrivilegedAppContainer = false)
     {
+        if (lessPrivilegedAppContainer && !appContainer)
+            throw new ArgumentException("LPAC requires AppContainer startup.");
         bool externalStaging = hiddenMinSize != null && hiddenMinSize.Length != 0;
         if (externalStaging && (!requireOffscreenStart || testJob == Guid.Empty || String.IsNullOrEmpty(windowClass)
                 || hiddenMinSize.Length != 2 || hiddenMinSize.Any(dimension => dimension <= 0)))
@@ -615,7 +618,8 @@ public static partial class TestDesktop
             foreground = new LaunchForegroundMonitor(state.Foreground);
             foreground.Check(Fence(taskView, active, desktop).Foreground, "before_start", launchIds);
             job = testJob == Guid.Empty ? null : TestProcessJob.Create(testJob);
-            process = job == null ? Process.Start(info) : job.Start(info, Quote(executable), testJob, appContainer, actionDirectory);
+            process = job == null ? Process.Start(info) : job.Start(info, Quote(executable), testJob,
+                appContainer, lessPrivilegedAppContainer, actionDirectory);
             int launchPid = process.Id;
             long launchStarted = job == null ? process.StartTime.ToUniversalTime().Ticks : 0L;
             launchIds.Add(launchPid);
@@ -728,6 +732,7 @@ public static partial class TestDesktop
                             if (!requireOffscreenStart || WindowIntersectsMonitor(hwnd, out displayedBounds))
                                 return new { Window = observed, Started = started, LaunchProcessId = launchPid,
                                     ForegroundPreserved = true, AppContainerSid = appContainer ? job.ContainerSid.Value : null,
+                                    LessPrivilegedAppContainer = lessPrivilegedAppContainer,
                                     PositionedBeforeShow = confirmedBeforeShow,
                                     ShellCloakBeforeRestore = shellCloakBeforeRestore, ShellCloakAtPlacement = shellCloakAtPlacement,
                                     OffscreenStartVerified = requireOffscreenStart,
