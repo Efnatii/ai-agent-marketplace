@@ -1,4 +1,5 @@
 import { allowedPage, bridgeJob, defaultPort, protocolVersion } from "./bridge-contract.mjs";
+import { isolatedPeer } from "./isolated-profile.mjs";
 import { extractResults } from "./serp-dom.mjs";
 
 const endpoint = `http://127.0.0.1:${defaultPort}`;
@@ -83,8 +84,8 @@ async function poll() {
   running = true;
   try {
     const { peer: known } = await chrome.storage.local.get("peer");
-    const peer = known ?? crypto.randomUUID();
-    if (!known) await chrome.storage.local.set({ peer });
+    const peer = isolatedPeer ?? known ?? crypto.randomUUID();
+    if (!isolatedPeer && !known) await chrome.storage.local.set({ peer });
     for (;;) {
       const { enabled } = await chrome.storage.local.get("enabled");
       if (enabled === false) {

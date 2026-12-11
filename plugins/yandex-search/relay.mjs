@@ -1,11 +1,16 @@
 import { randomUUID } from "node:crypto";
+import { cp, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { findBrowser, withBrowser } from "./browser.mjs";
 import { bridgeJob, bridgeStatuses, defaultPort as port, extensionId, protocolVersion } from "./bridge-contract.mjs";
 
 const extensionOrigin = "chrome-extension://" + extensionId;
 const peers = new Map();
 const jobs = new Map();
 const maxJobs = 8;
+const fallbackPeer = process.argv.includes("--isolated-browser") ? randomUUID() : null;
 
 function activePeers() {
   const now = Date.now();
@@ -53,9 +58,10 @@ const server = createServer(async (request, response) => {
   }
   if (request.method === "GET" && request.url === "/health" && (native || isExtension ||
       (!request.headers.origin && !request.headers["sec-fetch-mode"] && !request.headers["sec-fetch-site"]))) {
-    const peers = activePeers().length;
+    const peers = activePeers().filter(peer => peer !== fallbackPeer).length;
     return send(response, 200, { status: peers === 1 ? "ready" : peers ? "multiple_extensions" : "extension_disconnected",
-      extension_connected: peers === 1, connected_profiles: peers, port }, isExtension);
+      extension_connected: peers === 1, connected_profiles: peers, port,
+      ...(fallbackPeer ? { isolated_browser_ready: activePeers().includes(fallbackPeer) } : {}) }, isExtension);
   }
   if (request.method !== "POST" || (!isExtension && !native)) {
     return send(response, 403, { status: "forbidden" });
@@ -64,7 +70,7 @@ const server = createServer(async (request, response) => {
     if (native && request.url === "/search") {
       const input = await body(request);
       if (!bridgeJob(input)) return send(response, 400, { status: "invalid_arguments", results: [] });
-      const connected = activePeers();
+      const connected = activePeers().filter(peer => peer !== fallbackPeer);
       if (connected.length !== 1) return send(response, 503, {
         status: connected.length ? "multiple_extensions" : "extension_disconnected", results: [],
       });
@@ -103,8 +109,14 @@ const server = createServer(async (request, response) => {
         return send(response, 409, { status: "unknown_job" }, true);
       }
       const { status, results, answer } = input.result;
-      finish(input.id, { status, results: Array.isArray(results) ? results.slice(0, job.input.limit) : [],
-        ...(typeof answer === "string" ? { answer: answer.slice(0, 10000) } : {}) });
+      if (status === "browser_tab_denied" && peer !== fallbackPeer && activePeers().includes(fallbackPeer)) {
+        job.peer = fallbackPeer;
+        job.claimed = false;
+      } else {
+        finish(input.id, { status, results: Array.isArray(results) ? results.slice(0, job.input.limit) : [],
+          ...(typeof answer === "string" ? { answer: answer.slice(0, 10000) } : {}),
+          ...(peer === fallbackPeer ? { browser_profile: "isolated" } : {}) });
+      }
       return send(response, 200, { status: "accepted" }, true);
     }
     return send(response, 403, { status: "forbidden" }, isExtension);
@@ -113,4 +125,26 @@ const server = createServer(async (request, response) => {
   }
 });
 
-server.listen(port, "127.0.0.1", () => console.log(`Search bridge ${protocolVersion} on 127.0.0.1:${port}`));
+async function runIsolatedBrowser(peer) {
+  const browser = await findBrowser();
+  if (!browser) throw new Error("No Chromium browser found for isolated search");
+  const temp = resolve(tmpdir());
+  const directory = await mkdtemp(join(temp, "codex-search-extension-"));
+  try {
+    await cp(new URL("./extension/", import.meta.url), directory, { recursive: true });
+    await writeFile(join(directory, "isolated-profile.mjs"), `export const isolatedPeer = ${JSON.stringify(peer)};\n`);
+    await withBrowser(browser, (cdp, exited) => Promise.race([cdp.closed, exited]), directory);
+  } finally {
+    peers.delete(peer);
+    if (dirname(directory) === temp) {
+      await rm(directory, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }).catch(() => {});
+    }
+  }
+}
+
+server.listen(port, "127.0.0.1", () => {
+  console.log(`Search bridge ${protocolVersion} on 127.0.0.1:${port}`);
+  if (fallbackPeer) {
+    void runIsolatedBrowser(fallbackPeer).catch(error => console.error("Isolated search browser:", error.message));
+  }
+});
