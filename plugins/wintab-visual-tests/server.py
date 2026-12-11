@@ -198,6 +198,8 @@ def attach_test_window(run_id: str, process_id: int, hwnd: int) -> dict:
     with load_run(run_id) as (folder, record):
         if record["process"] is not None:
             raise DesktopError("This run already has a managed instance.")
+        if record.get("test_job"):
+            raise DesktopError("The previous test tree has not been cleared. Check its status and resume the run.")
         result = run_native(folder, record, "bind", snapshot(record), processId=process_id, hwnd=hwnd)
         record["process"] = {"pid": process_id, "hwnd": hwnd, "started": result["Started"], "launched": False}
         if "review_epoch" not in record:
