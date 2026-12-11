@@ -277,17 +277,28 @@ def pause_for_review(run_id: str) -> dict:
 
 
 @mcp.tool()
-def resume_run(run_id: str) -> dict:
+def resume_run(
+    run_id: str,
+    hwnd: Annotated[int, Field(gt=0, description="An explicitly selected replacement window from windows. "
+                                                "It must belong to the same test process and desktop.")] | None = None,
+) -> dict:
     """Resume after the user leaves the test desktop and test-window identity has been confirmed again."""
     with load_run(run_id) as (folder, record):
         state = native.call("desktops")
         if state["Active"] == record["desktop"] or record["desktop"] not in state["Desktops"]:
             raise DesktopError("Leave the test desktop manually before resuming. It must still exist.")
         active = state["Active"]
-        if record["process"] is not None:
-            window = identity(record)
+        process = record["process"]
+        if hwnd is not None and process is None:
+            raise DesktopError("There is no bound test process. Attach a test window or launch an instance first.")
+        if process is not None:
+            window = identity(record, hwnd)
             if native.call("processMatches", processId=window["processId"], started=window["started"]):
                 native.call("verify", **dict(window, active=active))
+                if hwnd is not None:
+                    process["hwnd"] = hwnd
+            elif hwnd is not None:
+                raise DesktopError("The original test process exited. A replacement must belong to the same process.")
             else:
                 record["process"] = None
                 note(folder, "process_exited", {"pid": window["processId"]})
@@ -300,17 +311,23 @@ def resume_run(run_id: str) -> dict:
         record.update(active=active, state="ready", review_epoch=uuid4().hex)
         arm_review_watch(folder, record)
         save(folder, record)
-        note(folder, "resume", {"active": active})
-        return {"ready": True, "desktop": record["desktop"], "active": active}
+        result = {"ready": True, "desktop": record["desktop"], "active": active}
+        if hwnd is not None:
+            result["hwnd"] = hwnd
+        note(folder, "resume", result)
+        return result
 
 
 @mcp.tool()
 def windows(run_id: str) -> dict:
-    """Find windows on this run's test desktop, or list windows of its bound process."""
+    """Find test windows. A paused run can list its bound process's windows after leaving the test desktop."""
     with load_run(run_id) as (folder, record):
         if record["process"] is None:
             return run_native(folder, record, "testWindows", snapshot(record))
-        return run_native(folder, record, "ownedWindows", identity(record))
+        window = identity(record)
+        if record["state"] != "ready" or review_held(folder, record):
+            return native.call("ownedWindows", **dict(window, active=native.call("desktops")["Active"]))
+        return run_native(folder, record, "ownedWindows", window)
 
 
 @mcp.tool()
