@@ -4,11 +4,21 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
-from desktop_backend import DesktopError, HERE, run_native
+from desktop_backend import DesktopError, HERE, native, run_native
 
 
-def capture_graphics(folder, record, window, path):
-    run_native(folder, record, "verify", window)
+def verify_graphics_target(folder, record, window, during_review):
+    if not during_review:
+        run_native(folder, record, "verify", window)
+        return
+    location = native.call("observeRunLocation", **window)
+    review = location["ReviewWindow"] or {}
+    if not location["ProcessAlive"] or review.get("hwnd") != window["hwnd"] or review.get("minimized"):
+        raise DesktopError("The live review window could not be verified for capture.")
+
+
+def capture_graphics(folder, record, window, path, *, during_review=False):
+    verify_graphics_target(folder, record, window, during_review)
     powershell = Path(os.environ["SystemRoot"]) / "System32/WindowsPowerShell/v1.0/powershell.exe"
     script = HERE / "native/CaptureGraphicsWindow.ps1"
     with TemporaryDirectory(prefix=".wgc-", dir=folder) as scratch:
@@ -24,7 +34,7 @@ def capture_graphics(folder, record, window, path):
         except (OSError, subprocess.TimeoutExpired) as error:
             raise DesktopError("Windows Graphics Capture did not complete.") from error
         finally:
-            run_native(folder, record, "verify", window)
+            verify_graphics_target(folder, record, window, during_review)
 
         if completed.returncode:
             raise DesktopError("Windows Graphics Capture could not start its native helper.")

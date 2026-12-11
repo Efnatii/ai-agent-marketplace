@@ -29,6 +29,7 @@ public static partial class TestDesktop
     {
         bool IsViewVisible(IntPtr view);
         Guid GetId();
+        IntPtr GetName();
     }
 
     // Explorer's Windows 11 Task View ABI. The reserved methods preserve slot positions.
@@ -49,6 +50,8 @@ public static partial class TestDesktop
         void Reorder(IVirtualDesktop desktop, int index);
         void Remove(IVirtualDesktop desktop, IVirtualDesktop fallback);
         IVirtualDesktop Find(ref Guid id);
+        void ReservedSwitchViews(IVirtualDesktop desktop, out IntPtr included, out IntPtr excluded);
+        void SetName(IVirtualDesktop desktop, IntPtr name);
     }
 
     [ComImport, InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
@@ -92,6 +95,12 @@ public static partial class TestDesktop
     [DllImport("user32.dll", SetLastError = true)] private static extern bool PostMessage(IntPtr hwnd, uint message, IntPtr wparam, IntPtr lparam);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern uint RegisterWindowMessage(string name);
     [DllImport("user32.dll")] private static extern IntPtr SetThreadDpiAwarenessContext(IntPtr context);
+    [DllImport("combase.dll", ExactSpelling = true, CharSet = CharSet.Unicode)]
+    private static extern int WindowsCreateString(string text, uint length, out IntPtr value);
+    [DllImport("combase.dll", ExactSpelling = true)]
+    private static extern IntPtr WindowsGetStringRawBuffer(IntPtr value, out uint length);
+    [DllImport("combase.dll", ExactSpelling = true)]
+    private static extern int WindowsDeleteString(IntPtr value);
 
     [StructLayout(LayoutKind.Sequential)]
     private struct WindowRect { public int Left, Top, Right, Bottom; }
@@ -101,6 +110,8 @@ public static partial class TestDesktop
         public Guid Active { get; set; }
         public Guid[] Desktops { get; set; }
         public Guid? Created { get; set; }
+        public string CreatedName { get; set; }
+        public string CreatedNameWarning { get; set; }
         public long Foreground { get; set; }
         public int Build { get; set; }
         public int UpdateBuild { get; set; }
@@ -185,7 +196,8 @@ public static partial class TestDesktop
         var taskView = TaskView(Shell());
         var before = ReadState(taskView);
         if (!create) return before;
-        Guid created = taskView.Create().GetId();
+        var newDesktop = taskView.Create();
+        Guid created = newDesktop.GetId();
         for (int i = 0; i < 30; i++)
         {
             var after = RegistryState();
@@ -194,12 +206,47 @@ public static partial class TestDesktop
             if (after.Desktops.Contains(created) && taskView.Current().GetId() == before.Active &&
                 taskView.Count() == after.Desktops.Length)
             {
-                after.Created = created;
-                return after;
+                string confirmedName = null;
+                string nameWarning = null;
+                try
+                {
+                    confirmedName = NameCreatedDesktop(taskView, newDesktop, created);
+                    if (confirmedName == null)
+                        nameWarning = "Explorer did not confirm the name of the test desktop.";
+                }
+                catch (COMException error)
+                {
+                    nameWarning = "Explorer could not name the test desktop (" + error.ErrorCode.ToString("X8") + ").";
+                }
+                var named = Fence(taskView, before.Active, created);
+                if (before.Foreground != 0 && named.Foreground != before.Foreground)
+                    throw new InvalidOperationException("Foreground changed while naming the test desktop " + created);
+                named.Created = created;
+                named.CreatedName = confirmedName;
+                named.CreatedNameWarning = nameWarning;
+                return named;
             }
             Thread.Sleep(35);
         }
         throw new InvalidOperationException("Explorer did not confirm the created desktop " + created);
+    }
+
+    private static string NameCreatedDesktop(ITaskView taskView, IVirtualDesktop desktop, Guid id)
+    {
+        string label = "Win+Tab E2E " + id.ToString("N").Substring(0, 8);
+        IntPtr name;
+        Marshal.ThrowExceptionForHR(WindowsCreateString(label, (uint)label.Length, out name));
+        try { taskView.SetName(desktop, name); }
+        finally { WindowsDeleteString(name); }
+
+        IntPtr confirmed = desktop.GetName();
+        try
+        {
+            uint length;
+            IntPtr buffer = WindowsGetStringRawBuffer(confirmed, out length);
+            return length == label.Length && Marshal.PtrToStringUni(buffer, (int)length) == label ? label : null;
+        }
+        finally { WindowsDeleteString(confirmed); }
     }
 
     private static DesktopState Fence(ITaskView taskView, Guid active, Guid desktop)

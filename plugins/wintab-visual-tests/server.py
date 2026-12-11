@@ -87,10 +87,14 @@ def begin_run(
         description="Use this existing inactive test desktop from list_desktops. Omit to create a desktop."
     )] | None = None,
 ) -> dict:
-    """Open a test run on a new or explicitly selected inactive Task View desktop."""
+    """Open a test run on a new named or explicitly selected inactive Task View desktop."""
+    name = None
+    name_warning = None
     if desktop_id is None:
         state = native.call("create")
         target = state["Created"]
+        name = state.get("CreatedName")
+        name_warning = state.get("CreatedNameWarning")
     else:
         state = native.call("desktops")
         target = str(desktop_id)
@@ -103,10 +107,13 @@ def begin_run(
     save(folder, record)
     with owned_runs_lock:
         owned_runs.append(record["run_id"])
-    return {"run_id": record["run_id"], "desktop": record["desktop"],
-            "position": state["Desktops"].index(record["desktop"]) + 1,
-            "desktop_name": desktop_name(record["desktop"]),
-            "active_desktop_preserved": True, "artifacts": str(folder)}
+    response = {"run_id": record["run_id"], "desktop": record["desktop"],
+                "position": state["Desktops"].index(record["desktop"]) + 1,
+                "desktop_name": name or desktop_name(record["desktop"]),
+                "active_desktop_preserved": True, "artifacts": str(folder)}
+    if name_warning:
+        response["desktop_name_warning"] = name_warning
+    return response
 
 
 @mcp.tool()
@@ -655,14 +662,23 @@ def capture(
     run_id: str, label: Annotated[str, Field(min_length=1, max_length=120)], hwnd: int | None = None,
     backend: Literal["auto", "print_window", "windows_graphics_capture"] = "auto",
 ) -> list[TextContent | ImageContent]:
-    """Capture a verified test window. Auto tries Windows Graphics Capture after a uniform PrintWindow result."""
+    """Capture a verified test window. While paused, use Windows Graphics Capture on the bound review window."""
     with load_run(run_id) as (folder, record):
         frame_id = uuid4().hex
         path = folder / f"{frame_id}.png"
-        window = readable_window(folder, record, hwnd)
+        during_review = record["state"] == "paused" or review_held(folder, record)
+        if during_review:
+            window = identity(record)
+            if hwnd is not None and hwnd != window["hwnd"]:
+                raise DesktopError("Review capture requires the bound review window.")
+            if backend == "print_window":
+                raise DesktopError("Review capture requires Windows Graphics Capture.")
+            backend = "windows_graphics_capture"
+        else:
+            window = readable_window(folder, record, hwnd)
         try:
             if backend == "windows_graphics_capture":
-                result = capture_graphics(folder, record, window, path)
+                result = capture_graphics(folder, record, window, path, during_review=during_review)
             else:
                 result = run_native(folder, record, "capture", window, path=str(path))
             image = read_rgb(path)
