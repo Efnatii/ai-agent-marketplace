@@ -10,7 +10,7 @@ param(
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
 Add-Type -AssemblyName System.Runtime.WindowsRuntime
-Add-Type -TypeDefinition @'
+$captureSource = @'
 using System;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
@@ -64,16 +64,27 @@ public static class OwnedWindowCapture {
         var type = Type.GetTypeFromCLSID(new Guid("AA509086-5CA9-4C25-8F95-589D3C07B48A"), true);
         var manager = (IVirtualDesktopManager)Activator.CreateInstance(type);
         try {
-            Guid desktop;
-            bool current;
-            Marshal.ThrowExceptionForHR(manager.GetWindowDesktopId(hwnd, out desktop));
-            Marshal.ThrowExceptionForHR(manager.IsWindowOnCurrentVirtualDesktop(hwnd, out current));
-            if (desktop != expectedDesktop || current)
+            Guid desktop = DesktopId(manager, hwnd);
+            IntPtr rootOwner;
+            if (!WinTab.WindowDesktopBinding.Matches(hwnd, expectedPid, desktop, expectedDesktop,
+                window => DesktopId(manager, window), window => IsCurrent(manager, window), out rootOwner))
                 throw new InvalidOperationException("The test desktop is active or the window moved.");
             uint cloak;
             Marshal.ThrowExceptionForHR(DwmGetWindowAttribute(hwnd, 14, out cloak, 4));
             return cloak;
         } finally { Marshal.ReleaseComObject(manager); }
+    }
+
+    private static Guid DesktopId(IVirtualDesktopManager manager, IntPtr hwnd) {
+        Guid desktop;
+        Marshal.ThrowExceptionForHR(manager.GetWindowDesktopId(hwnd, out desktop));
+        return desktop;
+    }
+
+    private static bool IsCurrent(IVirtualDesktopManager manager, IntPtr hwnd) {
+        bool result;
+        Marshal.ThrowExceptionForHR(manager.IsWindowOnCurrentVirtualDesktop(hwnd, out result));
+        return result;
     }
 
     public static object OpenItem(Type itemType, IntPtr hwnd) {
@@ -114,6 +125,8 @@ public static class OwnedWindowCapture {
     }
 }
 '@
+Add-Type -TypeDefinition ($captureSource + "`n" +
+    [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'WindowDesktopBinding.cs')))
 
 $hwnd = [IntPtr]$WindowHandle
 $report = [ordered]@{ hwnd = $WindowHandle; pid = $ExpectedPid; desktop = $ExpectedDesktop; frames = 0 }

@@ -6,6 +6,7 @@ $ProgressPreference = 'SilentlyContinue'
 Add-Type -AssemblyName System.Drawing, WindowsBase, UIAutomationTypes, UIAutomationClient
 Add-Type -Path @(
     (Join-Path $PSScriptRoot 'WindowsDesktop.cs')
+    (Join-Path $PSScriptRoot 'WindowDesktopBinding.cs')
     (Join-Path $PSScriptRoot 'LaunchForegroundMonitor.cs')
     (Join-Path $PSScriptRoot 'UiaButton.cs')
     (Join-Path $PSScriptRoot 'DesktopReviewWatch.cs')

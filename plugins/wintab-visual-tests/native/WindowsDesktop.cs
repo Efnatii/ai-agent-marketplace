@@ -113,6 +113,7 @@ public static partial class TestDesktop
         public string Title { get; set; }
         public string ClassName { get; set; }
         public Guid Desktop { get; set; }
+        public long? DesktopOwnerHwnd { get; set; }
     }
 
     private static IShellServices Shell()
@@ -390,7 +391,21 @@ public static partial class TestDesktop
         };
     }
 
-    private static IntPtr CheckWindow(Guid active, Guid desktop, int pid, long started, long handle)
+    private static bool ConfirmInactiveLocation(IVirtualDesktopManager manager, WindowInfo location, Guid desktop)
+    {
+        IntPtr rootOwner;
+        if (!WinTab.WindowDesktopBinding.Matches(new IntPtr(location.Hwnd), location.ProcessId, location.Desktop,
+            desktop, manager.GetWindowDesktopId, manager.IsWindowOnCurrentVirtualDesktop, out rootOwner))
+            return false;
+        if (rootOwner != IntPtr.Zero)
+        {
+            location.Desktop = desktop;
+            location.DesktopOwnerHwnd = rootOwner.ToInt64();
+        }
+        return true;
+    }
+
+    private static WindowInfo CheckWindowLocation(Guid active, Guid desktop, int pid, long started, long handle)
     {
         RegistryState();
         Fence(TaskView(Shell()), active, desktop);
@@ -399,14 +414,20 @@ public static partial class TestDesktop
         if (Owner(hwnd) != pid || !IsWindowVisible(hwnd) || GetAncestor(hwnd, 2) != hwnd)
             throw new InvalidOperationException("The handle no longer identifies a visible test window.");
         var manager = WindowManager();
-        if (manager.GetWindowDesktopId(hwnd) != desktop || manager.IsWindowOnCurrentVirtualDesktop(hwnd))
+        var location = Describe(manager, hwnd, pid);
+        if (!ConfirmInactiveLocation(manager, location, desktop))
             throw new InvalidOperationException("The window is no longer on the isolated desktop.");
-        return hwnd;
+        return location;
+    }
+
+    private static IntPtr CheckWindow(Guid active, Guid desktop, int pid, long started, long handle)
+    {
+        return new IntPtr(CheckWindowLocation(active, desktop, pid, started, handle).Hwnd);
     }
 
     public static object Verify(Guid active, Guid desktop, int pid, long started, long handle)
     {
-        return Describe(WindowManager(), CheckWindow(active, desktop, pid, started, handle), pid);
+        return CheckWindowLocation(active, desktop, pid, started, handle);
     }
 
     private static IntPtr CheckOwnedActionWindow(Guid active, Guid desktop, int pid, long started, long handle,
@@ -452,10 +473,26 @@ public static partial class TestDesktop
         Fence(taskView, active, desktop);
         CheckProcess(pid, started);
         var manager = WindowManager();
-        var result = WindowsOf(owner => owner == pid).Select(hwnd => Describe(manager, hwnd, pid))
-            .Where(window => window.Desktop == desktop).ToArray();
+        var result = new List<WindowInfo>();
+        var unplaced = new List<WindowInfo>();
+        foreach (var hwnd in WindowsOf(owner => owner == pid))
+        {
+            try
+            {
+                var location = Describe(manager, hwnd, pid);
+                if (ConfirmInactiveLocation(manager, location, desktop))
+                    result.Add(location);
+                else if (location.Desktop != Guid.Empty && location.Desktop != desktop && Owner(hwnd) == pid)
+                    unplaced.Add(location);
+            }
+            catch (COMException)
+            {
+                // A window can disappear while Explorer answers the desktop query.
+            }
+        }
+        CheckProcess(pid, started);
         Fence(taskView, active, desktop);
-        return new { Windows = result };
+        return new { Windows = result.ToArray(), UnplacedWindows = unplaced.ToArray() };
     }
 
     public static object ObserveRunLocation(Guid desktop, int pid, long started, long handle)
@@ -471,7 +508,10 @@ public static partial class TestDesktop
         {
             try
             {
-                var location = Describe(WindowManager(), hwnd, pid);
+                var manager = WindowManager();
+                var location = Describe(manager, hwnd, pid);
+                bool onDesktop = location.Desktop == desktop ||
+                                 (before.Active != desktop && ConfirmInactiveLocation(manager, location, desktop));
                 bool minimized = IsIconic(hwnd);
                 bool? onMonitor = minimized ? (bool?)false : null;
                 if (!minimized)
@@ -481,7 +521,7 @@ public static partial class TestDesktop
                     catch (InvalidOperationException) { }
                 }
                 alive = ProcessMatches(pid, started);
-                if (alive == true && location.Desktop == desktop && Owner(hwnd) == pid && IsWindowVisible(hwnd))
+                if (alive == true && onDesktop && Owner(hwnd) == pid && IsWindowVisible(hwnd))
                     reviewWindow = new { hwnd = location.Hwnd, title = location.Title,
                         minimized = minimized, intersects_monitor = onMonitor };
             }

@@ -363,7 +363,7 @@ def resume_run(
 
 @mcp.tool()
 def windows(run_id: str) -> dict:
-    """Find test windows. A paused run can list its bound process's windows after leaving the test desktop."""
+    """Find windows on the test desktop. For a bound process also report its windows on other desktops."""
     with load_run(run_id) as (folder, record):
         if record["process"] is None:
             return run_native(folder, record, "testWindows", snapshot(record))
