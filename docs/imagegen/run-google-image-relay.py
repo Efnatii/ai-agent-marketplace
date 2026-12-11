@@ -20,7 +20,7 @@ class LocalRelay:
             origin = headers.get(b"origin", b"")
             browser = origin or b"sec-fetch-mode" in headers
             extension = origin.startswith((b"chrome-extension://", b"moz-extension://"))
-            native_only = scope["path"] == "/generate_image"
+            native_only = scope["path"] == "/generate_image" or scope["path"].startswith("/generate_image/")
             if browser and (native_only or (origin and not extension)
                             or (not extension and headers.get(b"sec-fetch-site") not in (None, b"none"))):
                 await PlainTextResponse("Use the local ImageGen client or browser extension.", status_code=403)(
