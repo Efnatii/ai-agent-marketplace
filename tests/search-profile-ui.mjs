@@ -100,9 +100,10 @@ try {
   let widget=false, marker="", duplicate=false;
   let useFrame=false, topReads=0, frameReads=0, slowChange=false;
   const users=["first","second","third"];
-  let submits=0, draft=false;
+  let submits=0, buttonClicks=0, draft=false;
   context.on("console",msg=>{
     if(msg.text()==="test-alice-submit"&&msg.page()?.url().startsWith("https://alice.yandex.ru/"))submits++;
+    if(msg.text()==="test-alice-click"&&msg.page()?.url().startsWith("https://alice.yandex.ru/"))buttonClicks++;
   });
   const avatar=login=>"https://avatars.mds.yandex.net/get-yapic/12345/"+(duplicate?"shared":login)+"-1/";
   context.on("page",()=>{created++});
@@ -114,9 +115,10 @@ try {
       const answer='<div class="MessageBubble-Container_type_text"><div data-testid="markdown-text"><p class="FuturisMarkdown">';
       return render((history?answer+'17</p></div></div>':'')+
         '<main><textarea class="AliceInput-Textarea">'+(draft?'user draft':'')+'</textarea>'+
-        '<button aria-label="Отправить" data-testid="oknyx">Send</button></main>'+
+        '<button class="StandaloneOknyx StandaloneOknyx_arrow" aria-label="Отправить" data-testid="oknyx">Send</button></main>'+
         '<script>const input=document.querySelector("textarea"),button=document.querySelector("button");'+
-        'setTimeout(()=>{button.onclick=()=>{console.log("test-alice-submit");'+
+        'button.onclick=()=>console.log("test-alice-click");'+
+        'setTimeout(()=>{input.onkeydown=event=>{if(event.key!=="Enter"||!input.value)return;event.preventDefault();console.log("test-alice-submit");'+
         'const u=document.createElement("div");u.className="Message_from_user";u.innerHTML="<p class=FuturisMarkdown>user echo</p>";document.body.appendChild(u);'+
         'input.value="";window.history.replaceState(null,"","/test-thread");'+
         'setTimeout(()=>document.body.insertAdjacentHTML("beforeend",'+JSON.stringify(answer+(history?'янтарь':'17')+'</p></div></div>')+'),250);'+
@@ -284,6 +286,8 @@ try {
     const packet=await call("search",{query:"Python",mode:"web",visibility:"hidden",yandex_account:index,limit:1});
     assert.equal(created,pages);
     assert.doesNotMatch(JSON.stringify(packet),/first-1|second-1|third-1|yapic|Same Name|uid=/u);
+    const data=packet.structuredContent;
+    console.log("Profile search",index,data.status,data.hidden_transport,data.results?.length,data.account_verified);
     return packet.structuredContent;
   };
   assert.equal((await verify(1)).account_verified,true);
@@ -329,6 +333,7 @@ try {
     assert.equal(second.conversation_id,first.conversation_id);
     assert.equal(second.answer,"янтарь");
     assert.equal(submits,2);
+    assert.equal(buttonClicks,0);
     console.log("Alice: guarded draft, late initial and follow-up handlers, same conversation, exactly two submissions");
   }
   if (cold) {

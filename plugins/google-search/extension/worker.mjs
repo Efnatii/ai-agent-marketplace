@@ -1,8 +1,8 @@
 import { allowedPage, bridgeJob, isAssistant, localEndpoint, protocolVersion } from "./bridge-contract.mjs";
-import { readerVersion, refreshYandexAccounts } from "./yandex-accounts.mjs?v=1.6.7";
-import { askAssistant, chatTarget, saveConversation } from "./assistant.mjs?v=1.6.5";
+import { readerVersion, refreshYandexAccounts } from "./yandex-accounts.mjs?v=1.6.8";
+import { askAssistant, chatTarget, saveConversation } from "./assistant.mjs?v=1.6.8";
 import { scanGoogleAccounts } from "./google-accounts.mjs";
-import { searchWithoutTab, watchTabs, readPatentTab, needsThumbnails } from "./hidden-search.mjs?v=1.6.6";
+import { searchWithoutTab, watchTabs, readPatentTab, needsThumbnails } from "./hidden-search.mjs?v=1.6.8";
 import { extractResults } from "./serp-dom.mjs?v=1.6.6";
 
 let endpoint = localEndpoint();
@@ -353,12 +353,17 @@ chrome.runtime.onMessage.addListener((message, sender, reply) => {
   if (sender.id !== chrome.runtime.id || sender.url !== chrome.runtime.getURL("popup.html")) return;
   handlePopup(message, reply);
 });
-// An unpacked extension upgrade can leave runtime messaging stalled while the
-// new service worker is already available to its own extension pages.
-globalThis.addEventListener?.("message", event => {
-  if (event.source?.type !== "window" || event.source.url !== chrome.runtime.getURL("popup.html")) return;
-  const [port] = event.ports;
-  if (port) handlePopup(event.data, value => port.postMessage(value));
-});
+// Chromium can keep an obsolete serviceWorker.controller after an in-place
+// upgrade. Only the matching worker listens on this extension-origin channel.
+if (typeof ServiceWorkerGlobalScope !== "undefined" && typeof BroadcastChannel !== "undefined") {
+  const channel = new BroadcastChannel("search-popup-" + readerVersion);
+  channel.onmessage = async event => {
+    if (event.origin !== location.origin || !event.data?.requestId || !event.data?.message) return;
+    const { requestId, message } = event.data;
+    const menus = await chrome.runtime.getContexts({ documentUrls: [chrome.runtime.getURL("popup.html")] });
+    if (!menus.some(menu => ["POPUP", "TAB"].includes(menu.contextType))) return;
+    handlePopup(message, reply => channel.postMessage({ requestId, reply }));
+  };
+}
 start();
 void discoverFromOpenTab().catch(() => {});

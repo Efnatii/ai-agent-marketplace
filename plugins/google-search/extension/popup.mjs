@@ -118,17 +118,18 @@ function bounded(send, ms) {
 }
 
 async function workerMessage(message) {
-  const service = navigator.serviceWorker;
-  const worker = service?.controller ?? (await service?.getRegistration())?.active;
-  const entry = chrome.runtime.getManifest().background.service_worker;
-  if (!worker || worker.scriptURL !== chrome.runtime.getURL(entry)) return;
-  const { port1, port2 } = new MessageChannel();
+  const channel = new BroadcastChannel("search-popup-" + chrome.runtime.getManifest().version);
+  const requestId = crypto.randomUUID();
   try {
-    const response = new Promise(resolve => { port1.onmessage = event => resolve(event.data); });
-    worker.postMessage(message, [port2]);
+    const response = new Promise(resolve => {
+      channel.onmessage = event => {
+        if (event.origin === location.origin && event.data?.requestId === requestId && event.data.reply) resolve(event.data.reply);
+      };
+    });
+    channel.postMessage({ requestId, message });
     return await bounded(() => response, 900);
   } finally {
-    port1.close();
+    channel.close();
   }
 }
 

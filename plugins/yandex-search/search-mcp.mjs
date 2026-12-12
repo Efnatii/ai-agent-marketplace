@@ -5,7 +5,7 @@ import { directSearch, parsePage, suggestions } from "./direct.mjs";
 import { bridgeHealth, bridgeSearch } from "./bridge-client.mjs";
 import { maxGoogleAccount, searchVisibilities } from "./bridge-contract.mjs";
 import { operations, searchReport } from "./report.mjs";
-const version = "1.9.6";
+const version = "1.9.7";
 
 const guidance = {
   imagegen_unavailable: "Не удалось подключиться к расширению Google AI Mode для ImageGen.",
@@ -144,6 +144,25 @@ export function selectDocuments(output, args) {
     document_checks:checks };
 }
 
+// A single Maps listing can link to its reviews, gallery and prices. These
+// actions must never occupy additional places in the result list.
+export function selectYandexPlaces(output, limit) {
+  if (output.status !== "ok") return output;
+  const places = new Map();
+  for (const row of output.results) {
+    let url;
+    try { url = new URL(row.url); } catch { continue; }
+    if (!row.title?.trim() || url.protocol !== "https:" || url.port || url.username || url.password ||
+        !/^(?:www\.)?yandex\.(?:ru|com)$/iu.test(url.hostname)) continue;
+    const id = url.pathname.match(/^\/maps\/org\/(?:[^/]+\/)?(\d+)\/?$/u)?.[1];
+    if (!id || places.has(id)) continue;
+    places.set(id, row);
+    if (places.size >= limit) break;
+  }
+  const results = [...places.values()];
+  return { ...output, results, status: results.length ? "ok" : "layout_unrecognized" };
+}
+
 export function excludeShoppingHelp(output) {
   if (output.status !== "ok") return output;
   const results = output.results.filter(row => {
@@ -256,8 +275,9 @@ export function plugin(provider) {
           return { ...info, ...output, ai_mode_bridge:"imagegen", visibility,source:"browser_extension" };
         }
         const filtered = id === "yandex-search" && args.mode === "images" && (args.file_type || args.image_orientation);
-        const requested = filtered || documentChecks(args).length ? Math.min(20, args.limit + 8) : args.limit;
-        const selected = result => filtered ? selectImages(result, args) :
+        const places = id === "yandex-search" && args.mode === "maps";
+        const requested = places ? 20 : filtered || documentChecks(args).length ? Math.min(20, args.limit + 8) : args.limit;
+        const selected = result => places ? selectYandexPlaces(result, args.limit) : filtered ? selectImages(result, args) :
           args.mode === "shopping" ? excludeShoppingHelp(result) : selectDocuments(result,args);
         if (args.conversation_id && args.mode !== "chat") throw new TypeError("Для диалога используйте chat.");
         if (visibility === "direct") {
@@ -307,8 +327,9 @@ export function plugin(provider) {
         } catch { return unavailable("saved_page_error"); }
         try {
           const filtered = id === "yandex-search" && args.mode === "images" && (args.file_type || args.image_orientation);
-          const output = parsePage(args.mode, filtered || documentChecks(args).length ? 20 : args.limit, html, search_url);
-          return { ...info, ...(filtered ? selectImages(output, args) :
+          const places = id === "yandex-search" && args.mode === "maps";
+          const output = parsePage(args.mode, places || filtered || documentChecks(args).length ? 20 : args.limit, html, search_url);
+          return { ...info, ...(places ? selectYandexPlaces(output, args.limit) : filtered ? selectImages(output, args) :
             args.mode === "shopping" ? excludeShoppingHelp(output) : selectDocuments(output,args)) };
         } catch { return unavailable("saved_page_error"); }
       },

@@ -59,7 +59,7 @@ export async function askAssistant(prompt, limit = 5, continuing = false, frameI
     !node.closest(".Message_from_user, .MessageBubble-Container_from-user, .AliceTextBubble_from_user") &&
     normalize(node.innerText) && normalize(node.innerText) !== normalize(prompt));
   const busy = () => find("button[aria-label*='Stop response' i], button[aria-label*='Остановить ответ'], " +
-    "button[aria-label='Остановить'], button[aria-label*='Stop generating' i]");
+    "button[aria-label='Остановить'], button[aria-label='Алиса, стоп'], button[aria-label*='Stop generating' i]");
   let input;
   let ready = false;
   let stableSince, signature;
@@ -131,7 +131,19 @@ export async function askAssistant(prompt, limit = 5, continuing = false, frameI
     return fail("conversation_unavailable");
   }
   const oldText = normalize(previous.at(-1)?.innerText);
-  send.click();
+  // The standalone Alice composer can keep the entire draft after a scripted
+  // button click. Use its Enter handler once. Never try a second submit method
+  // if the first one has an ambiguous outcome.
+  const aliceEditor = !google && !frameId && input.matches("textarea.AliceInput-Textarea") &&
+    send.matches("button.StandaloneOknyx_arrow[data-testid=oknyx][aria-label='Отправить']");
+  if (aliceEditor) {
+    if (document.activeElement !== input || normalize(input.value) !== normalize(prompt)) return fail("chat_write_failed");
+    const key = { key: "Enter", code: "Enter", keyCode: 13, which: 13, bubbles: true, cancelable: true, composed: true };
+    input.dispatchEvent(new view.KeyboardEvent("keydown", key));
+    input.dispatchEvent(new view.KeyboardEvent("keyup", key));
+  } else {
+    send.click();
+  }
   let last = "";
   let stable = 0;
   let received = false;

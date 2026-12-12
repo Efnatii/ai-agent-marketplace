@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { bridgeJob } from "../plugins/google-search/bridge-contract.mjs";
 import { parsePage } from "../plugins/google-search/direct.mjs";
 import { parsePatents, patentRequest } from "../plugins/google-search/extension/patents.mjs";
-import { refineQuery, selectImages, selectDocuments, excludeShoppingHelp } from "../plugins/google-search/search-mcp.mjs";
+import { refineQuery, selectImages, selectDocuments, excludeShoppingHelp, selectYandexPlaces } from "../plugins/google-search/search-mcp.mjs";
 import { googleAIOutput } from "../plugins/google-search/ai-mode.mjs";
 import { searchReport } from "../plugins/google-search/report.mjs";
 import { chatTarget, saveConversation } from "../plugins/google-search/extension/assistant.mjs";
@@ -155,6 +155,19 @@ test("Maps needs a resolved place, title and address for a single card", () => {
   assert.equal(parsePage("maps", 2, place, "https://www.google.com/maps/search/?query=Moscow").results.length, 0);
   const url = "https://www.google.com/maps/place/Museum/";
   assert.deepEqual(parsePage("maps", 2, place, url).results, [{ title: "Музей", snippet: "Москва", url }]);
+});
+
+test("Yandex Maps counts organizations before limiting, never reviews, photos, prices or a second link to the same ID", () => {
+  const info={status:"ok",visibility:"hidden",tab_check:{created:0,new_tabs:0}};
+  const first={url:"https://yandex.ru/maps/org/muzey_moskvy/1012072929/",title:"Музей Москвы"};
+  const next={url:"https://yandex.ru/maps/org/zilart/27965543787/?ll=37,55",title:"Зиларт"};
+  const actions=["reviews","gallery","prices"].map(path=>({url:first.url+path+"/",title:path}));
+  const data={...info,results:[...actions,first,{url:"https://yandex.ru/maps/org/1012072929/",title:first.title},
+    {...next,url:"https://example.org/maps/org/1/"},next]};
+  assert.deepEqual(selectYandexPlaces(data,2),{...info,results:[first,next]});
+  assert.deepEqual(selectYandexPlaces(data,1).results,[first]);
+  assert.equal(selectYandexPlaces({...info,results:actions},3).status,"layout_unrecognized");
+  assert.equal(selectYandexPlaces({status:"blocked",results:[]},1).status,"blocked");
 });
 
 test("saved HTML does not disclose the Google account marker", () => {
