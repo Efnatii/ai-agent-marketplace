@@ -49,19 +49,24 @@ async def main():
 
             reports = []
 
-            async def tool(name, *, image=False, error=None, **fields):
+            async def tool(name, *, image=False, error=None, visible=False, **fields):
+                if not visible and error is None:
+                    fields["output_format"] = "raw"
                 result = await session.call_tool(name, fields)
                 message, = [item.text for item in result.content if item.type == "text"]
-                assert message and not message.startswith(("{", "[")), message
-                assert "Не удалось оформить" not in message and "structuredContent" not in message, message
-                reports.append({"tool": name, "text": message, "error": result.isError})
+                if visible or error is not None:
+                    assert message and not message.startswith(("{", "[")), message
+                    assert "Не удалось оформить" not in message and result.structuredContent is None, message
+                    reports.append({"tool": name, "text": message, "error": result.isError})
                 if error is not None:
                     assert result.isError and error.casefold() in message.casefold(), result
                     return None
                 assert not result.isError, result
                 if image:
                     assert any(item.type == "image" and item.mimeType == "image/png" for item in result.content)
-                assert isinstance(result.structuredContent, dict)
+                if visible:
+                    return message
+                assert json.loads(message) == result.structuredContent
                 return result.structuredContent
 
             initial = await tool("list_desktops")
@@ -112,6 +117,7 @@ async def main():
             assert review["state"] == "paused" and review["desktop_review_watch_alive"], review
             assert review["review_window"]["hwnd"] == launch["Window"]["Hwnd"], review
             assert review["review_window"]["intersects_monitor"] and not review["review_window"]["minimized"]
+            assert "на паузе" in await tool("run_status", visible=True, run_id=run_id)
             await tool("launch_test_counter", run_id=run_id, error="готовый тест")
             await tool("act", error="на паузе", run_id=run_id, action="record_action")
             await tool("resume_run", run_id=run_id)
@@ -135,6 +141,12 @@ async def main():
             unchanged = await tool("compare_frames", image=True, run_id=run_id, before=before["frame_id"],
                                    after=before["frame_id"], max_changed_percent=0)
             assert unchanged["passed"] and unchanged["changed_percent"] == 0
+            preview = await tool("capture", image=True, visible=True, run_id=run_id,
+                                 label="Контрольный кадр", **capture_options)
+            assert "Контрольный кадр" in preview and "Прочитать подробнее" in preview
+            failed = await tool("compare_frames", image=True, visible=True, run_id=run_id,
+                                before=before["frame_id"], after=after["frame_id"], max_changed_percent=0)
+            assert "Проверка не пройдена" in failed
             final = await tool("list_desktops")
             assert final["active"] == initial["active"]
             if args.keep_window:

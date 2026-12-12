@@ -70,7 +70,6 @@ def run(d):
 
 
 def executable(d):
-    yield f'Файл — {PureWindowsPath(d["Executable"]).name}'
     matches = d["MatchingProcessIds"]
     copies = d["IdenticalImageCopyProcessIds"]
     unknown = d["UnresolvedSameNameProcessIds"]
@@ -263,7 +262,7 @@ def report(name, d, args):
     if name == "read_report":
         tail = more(d["report_id"], d["page"] + 1) if d["page"] < d["pages"] else ""
         return f'{d["heading"]} · {d["page"]} из {d["pages"]}\n{d["text"]}{tail}'
-    header = TITLES[name]
+    header = PureWindowsPath(d["Executable"]).name if name == "inspect_executable_launch" else TITLES[name]
     result = [header]
     details = []
     size = 0
@@ -275,10 +274,17 @@ def report(name, d, args):
         elif size <= 128_000:
             details.append(line)
         else:
-            details.append("• Достигнут предел текста. Полные данные есть в structuredContent исходного вызова.")
+            details.append("• Достигнут предел текста отчёта. Не повторяйте действие для получения подробностей.")
             break
     if name == "list_desktops":
         details.extend(f'• Стол № {item["position"]} — {item["id"]}' for item in d["desktops"])
+    if name in {"launch_application", "launch_test_counter", "launch_edge_page", "attach_test_window"}:
+        details.append(f'• Стол — {d["Window"]["Desktop"]}')
+        if "ShellCloakAtPlacement" in d:
+            details.append(f'• Маска скрытия при размещении — {d["ShellCloakAtPlacement"]}')
+            details.append(f'• Запуск вне экрана подтверждён — {yes(d["OffscreenStartVerified"])}')
+    if name == "run_status" and d.get("launch_interruption"):
+        details.extend("• " + line for line in fields(d["launch_interruption"]))
     if name in {"capture", "compare_frames"}:
         details.append(f'• Файл — {d["path"]}')
     if details:
@@ -330,6 +336,9 @@ class ReportingMCP(FastMCP):
         tools = await super().list_tools()
         for tool in tools:
             tool.title = TITLES[tool.name]
+            # Only raw mode has structuredContent. A published outputSchema
+            # would require it on every successful response, even screenshots.
+            tool.outputSchema = None
             tool.inputSchema["properties"] = {
                 **tool.inputSchema["properties"],
                 "title": {"type": "string", "maxLength": 120, "description": "Короткая подпись действия в чате."},
@@ -366,11 +375,11 @@ class ReportingMCP(FastMCP):
             _, data = response
             media = []
         if mode == "raw":
-            text = json.dumps(data, ensure_ascii=False)
-        else:
-            try:
-                text = report(name, data, args)
-            except (KeyError, TypeError, ValueError, AttributeError, RecursionError):
-                # The command already ran. A presentation error must not invite a second action.
-                text = f"{TITLES[name]}\n• Не удалось оформить результат. Проверьте structuredContent исходного вызова."
-        return [TextContent(type="text", text=text), *media], data
+            return [TextContent(type="text", text=json.dumps(data, ensure_ascii=False)), *media], data
+        try:
+            text = report(name, data, args)
+        except (KeyError, TypeError, ValueError, AttributeError, RecursionError):
+            # The command already ran. A presentation error must not invite a second action.
+            text = f"{TITLES[name]}\n• Не удалось оформить результат. Проверьте состояние перед повтором."
+        # Codex renders structuredContent as a second, visible JSON card.
+        return [TextContent(type="text", text=text), *media]

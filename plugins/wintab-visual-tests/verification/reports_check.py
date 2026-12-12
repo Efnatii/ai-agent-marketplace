@@ -18,18 +18,19 @@ async def check(client, exe):
     tools = (await client.list_tools()).tools
     for tool in tools:
         props = tool.inputSchema["properties"]
-        assert tool.title and "title" in props
+        assert tool.title and "title" in props and tool.outputSchema is None
         assert props["output_format"]["default"] == "report"
     inspect = "inspect_executable_launch"
     report = await client.call_tool(inspect, dict(executable=str(exe), title="Проверяю экземпляры приложения"))
     assert not report.isError and len(report.content) == 1, report
     text = report.content[0].text
-    assert text.startswith("Проверка запущенных экземпляров\n• Файл — " + exe.name), text
+    assert text.startswith(exe.name + "\n• "), text
     assert "MatchingProcessIds" not in text and "structuredContent" not in text
-    assert Path(report.structuredContent["Executable"]).samefile(exe)
+    assert report.structuredContent is None
     raw = await client.call_tool(inspect, dict(executable=str(exe), output_format="raw"))
     assert not raw.isError and json.loads(raw.content[0].text) == raw.structuredContent
-    assert raw.structuredContent.keys() == report.structuredContent.keys()
+    assert Path(raw.structuredContent["Executable"]).samefile(exe)
+    assert "MatchingProcessIds" in raw.structuredContent
     for invalid in (dict(executable="missing"), {}, dict(executable=str(exe), output_format="invalid"),
                     dict(executable=str(exe), title="line\nbreak")):
         error = await client.call_tool(inspect, invalid)
@@ -38,12 +39,14 @@ async def check(client, exe):
     desktops = await client.call_tool("list_desktops", {})
     key = re.search(r"read_report · ([0-9a-f]+) · стр. 1", desktops.content[0].text).group(1)
     first = await client.call_tool("read_report", dict(report_id=key))
-    assert first.structuredContent["page"] == 1 and not first.isError
-    last = first.structuredContent["pages"]
+    assert first.structuredContent is None and not first.isError
+    details = await client.call_tool("read_report", dict(report_id=key, output_format="raw"))
+    assert details.structuredContent["page"] == 1
+    last = details.structuredContent["pages"]
     pages = [first.content[0].text]
     for page in range(2, last + 1):
         pages.append((await client.call_tool("read_report", dict(report_id=key, page=page))).content[0].text)
-    assert desktops.structuredContent["active"] in "\n".join(pages)
+    assert desktops.structuredContent is None and "Стол № 1 — " in "\n".join(pages)
     for args in (dict(report_id=key, page=last + 1), dict(report_id="unknown")):
         assert (await client.call_tool("read_report", args)).isError
     assert (await client.call_tool("read_report", dict(report_id=key))).content == first.content
