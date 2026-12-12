@@ -56,6 +56,9 @@ export function bridgeJob(value) {
   if (value.mode === "chat") {
     if (typeof value.prompt !== "string" || !value.prompt.trim() || value.prompt.length > 1500) return false;
     if (value.conversation_id !== undefined && !/^[a-f0-9-]{36}$/u.test(value.conversation_id)) return false;
+  } else if (value.mode === "ai_mode" && value.conversation_id !== undefined) {
+    if (value.prompt !== undefined || typeof value.conversation_id !== "string" ||
+        !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/u.test(value.conversation_id)) return false;
   } else if (value.prompt !== undefined || value.conversation_id !== undefined) return false;
   const provider = Object.hasOwn(routes, value.provider) ? routes[value.provider] : null;
   const route = provider && Object.hasOwn(provider, value.mode) ? provider[value.mode] : null;

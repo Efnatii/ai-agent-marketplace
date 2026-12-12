@@ -308,6 +308,7 @@ try {
   assert.equal((await call("refresh_accounts")).structuredContent.current_account,1);
   assert.notEqual((await verify(1)).account_verified,true);
   assert.equal(switches,7);
+  console.log("Yandex ID reads",topReads,"standalone,",frameReads,"embedded");
   assert.ok(topReads>=8);
   assert.equal(frameReads,0);
   console.log("Main document: three distinct profiles, slow redirect, restore, marker mismatch, ambiguity and redaction");

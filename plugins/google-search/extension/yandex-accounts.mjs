@@ -1,5 +1,5 @@
 // Report the running reader independently of the manifest supplied by the host.
-export const readerVersion = "1.6.9";
+export const readerVersion = "1.7.0";
 const accountPage = "https://yandex.ru/user-id";
 
 // Serialized by Chrome. A top-level widget is only actionable on its own
@@ -68,7 +68,8 @@ async function standaloneProfiles(tabId, login) {
   };
   let prior;
   for (let attempt=0; attempt<16; attempt++) {
-    const result = await run(null, null).catch(() => undefined);
+    const result = await run(null, null).catch(error =>
+      /showing error page/iu.test(error?.message ?? "") ? {reason:"profile_page"} : undefined);
     if (result?.reason) return result;
     if (result?.current) {
       const signature = JSON.stringify([result.current, result.accounts.map(a=>[a.login,a.avatar])]);
@@ -286,10 +287,22 @@ export async function refreshYandexAccounts(index) {
     let profilePage = accountPage;
     tab = await chrome.tabs.create({ url: profilePage, active: true }).catch(() => undefined);
     let result = Number.isInteger(tab?.id) ? await inspect(login) : { reason:"profile_page" };
+    // Only the read-only phase can be retried. Never repeat an activation,
+    // a challenge or a signed-out response. Do not refresh a user's page.
+    if (["profile_page","profile_ui"].includes(result.reason)) {
+      const current = Number.isInteger(tab?.id) ? await chrome.tabs.get(tab.id).catch(()=>null) : null;
+      if (current?.url === accountPage) {
+        const ready = await chrome.tabs.update(tab.id, { url:accountPage }).catch(()=>null);
+        if (ready) result = await inspect(login);
+      } else if (!current) {
+        tab = await chrome.tabs.create({url:accountPage,active:true}).catch(()=>undefined);
+        if (Number.isInteger(tab?.id)) result = await inspect(login);
+      }
+    }
     if (tab?.id && ["profile_page","profile_ui"].includes(result.reason)) {
       profilePage = "https://id.yandex.ru/";
-      await chrome.tabs.update(tab.id, { url:profilePage });
-      result = await inspect(login);
+      const updated = await chrome.tabs.update(tab.id, { url:profilePage }).catch(()=>null);
+      if (updated) result = await inspect(login);
     }
     if (result?.switching) {
       // Do not cancel a slow Passport redirect by reloading the chooser too soon.
@@ -305,11 +318,13 @@ export async function refreshYandexAccounts(index) {
     }
     if (!login && ["profile_page","profile_ui"].includes(result.reason)) {
       const profile = await readOpenProfile().catch(() => undefined);
-      if (profile) result = profile;
+      if (profile?.reason === "blocked" || (profile?.current && profile.accounts?.length >= previous.length)) result = profile;
     }
     await chrome.storage.local.set(resolveProfiles(previous, result, login));
   } catch {
-    await chrome.storage.local.set({ yandexRefreshStatus: "failed", yandexAccount: null });
+    const profile = !login && await readOpenProfile().catch(()=>undefined);
+    await chrome.storage.local.set(profile?.current && profile.accounts?.length >= previous.length ?
+      resolveProfiles(previous,profile) : { yandexRefreshStatus: "failed", yandexAccount: null });
   } finally {
     if (Number.isInteger(tab?.id)) await chrome.tabs.remove(tab.id).catch(() => {});
   }

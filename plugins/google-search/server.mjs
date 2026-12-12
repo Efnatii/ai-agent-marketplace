@@ -1,5 +1,5 @@
 import { choice, commonFilters, imageAddress, plugin, refineQuery, text } from "./search-mcp.mjs";
-import { askImageGen, imageGenReady } from "./ai-mode.mjs";
+import { askImageGen } from "./ai-mode.mjs";
 
 const modes = {
   web: ["https://www.google.com/search", "q"],
@@ -78,7 +78,7 @@ function urlFor(args) {
 }
 
 await plugin({
-  id: "google-search", title: "Google Поиск", modes, askImageGen, imageGenReady,
+  id: "google-search", title: "Google Поиск", modes, askImageGen,
   extract: Object.keys(modes), paged: ["web", "scholar", "patents"],
   directModes: ["web", "images", "videos", "news", "shopping", "scholar", "patents", "lens", "maps", "ai_overview"],
   filters: { ...commonFilters,

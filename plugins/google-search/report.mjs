@@ -151,7 +151,7 @@ export function searchReport(tool, provider, args, data) {
         (bridge.profile_reader_version === bridge.extension_version ? "" : ". Перезагрузите расширение."));
     }
     if (!google && refreshNotes[bridge.yandex_refresh]) lines.push(refreshNotes[bridge.yandex_refresh]);
-    if (google && data.ai_mode_imagegen_available) lines.push("• Доступен дополнительный мост ImageGen для AI Mode.");
+    if (google && data.ai_mode_dialogue) lines.push("• В режиме ИИ можно продолжить диалог через поисковый мост.");
     lines.push("", "Поиск через браузер", inventory.join(" · "), "", "Без аккаунта и расширения",
       "Подсказки, поисковые ссылки и разбор сохранённых страниц.",
       "Прямые запросы зависят от того, отдаёт ли сайт карточки без входа.", available.join(" · "));
@@ -176,6 +176,9 @@ export function searchReport(tool, provider, args, data) {
       "Для ответа нужен браузерный мост. Выберите активную вкладку или скрытый режим." :
       (data.message || "Не удалось получить выдачу.").replaceAll("search_url", "ссылку на поиск");
     lines.push("", safe(message));
+    if (tool === "search" && !results.length && !data.answer && data.search_url && data.mode !== "chat") {
+      lines.push("Подтверждённых результатов нет. Ниже ссылка на сам запрос.");
+    }
     if (data.search_url) lines.push(link(data.mode === "chat" ? "Открыть " + mode : "Открыть поиск",address(data.search_url)));
   } else {
     if (data.answer) lines.push("", "Ответ", data.answer.trim());
@@ -208,6 +211,12 @@ export function searchReport(tool, provider, args, data) {
       (args.exact || args.exclude || args.required_words || args.word_forms)) {
     notes.push("Полный текст страниц не проверялся.");
   }
+  if (tool === "search" && data.mode === "web" && data.status === "ok" && results.length) {
+    const docs = new Set(results.map(r=>address(r.url)?.href).filter(Boolean));
+    if (docs.size < results.length || (args.limit > 1 && docs.size < args.limit)) {
+      notes.push("Разных ссылок на документы — " + docs.size + ".");
+    }
+  }
   if (data.mode === "shopping") {
     const listing = results.find(row => !row.url && row.merchant && row.source_url);
     if (listing) notes.push(link("Выдача Google Покупок", address(listing.source_url)) +
@@ -218,7 +227,7 @@ export function searchReport(tool, provider, args, data) {
     const host = address(results[0].url)?.hostname;
     if (host) notes.push("Все ссылки ведут на " + host + ".");
   }
-  if (data.status === "ok" && data.mode === "chat" && !data.conversation_id) {
+  if (data.status === "ok" && ["chat", "ai_mode"].includes(data.mode) && !data.conversation_id) {
     notes.push("Сервис не вернул код для следующего вопроса.");
   }
   if (data.tab_check?.created === 0 && data.tab_check?.new_tabs === 0) notes.push("Новых вкладок не было.");

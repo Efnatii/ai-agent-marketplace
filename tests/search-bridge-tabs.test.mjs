@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { bridgeJob } from "../plugins/google-search/bridge-contract.mjs";
 import { parsePage } from "../plugins/google-search/direct.mjs";
 import { parsePatents, patentRequest } from "../plugins/google-search/extension/patents.mjs";
-import { refineQuery, selectImages, selectDocuments, excludeShoppingHelp, selectYandexPlaces, selectYandexOverview } from "../plugins/google-search/search-mcp.mjs";
+import { cleanModeAnswer, refineQuery, selectImages, selectDocuments, excludeShoppingHelp, selectYandexPlaces, selectYandexOverview } from "../plugins/google-search/search-mcp.mjs";
 import { googleAIOutput } from "../plugins/google-search/ai-mode.mjs";
 import { searchReport } from "../plugins/google-search/report.mjs";
 import { chatTarget, saveConversation } from "../plugins/google-search/extension/assistant.mjs";
@@ -130,6 +130,14 @@ test("chat cannot send a prompt to a substituted origin or URL", () => {
   assert.equal(bridgeJob({ ...job, prompt: "" }), false);
 });
 
+test("AI Mode keeps the actual answer but removes Google's paired clipboard and feedback notices", () => {
+  const part="Скопировано в буфер обменаНе удалось скопировать данные в буфер обмена.";
+  for (const answer of ["19", "Скопировано в буфер обмена", "Что значит «"+part+"»?"]) {
+    assert.equal(cleanModeAnswer(answer),answer);
+    assert.equal(cleanModeAnswer(answer+" "+part+" Повторите попытку позже. Копия этого чата будет добавлена в ваш отзыв."),answer);
+  }
+});
+
 test("Google AI citations exclude service links and deduplicate text fragments", () => {
   const page = '<main data-subtree="aimc"><div data-container-id="main-col"><span data-snt></span>' +
     '<p>Sunlight is scattered by molecules in the atmosphere.</p><p>Short wavelengths scatter much more strongly, making the sky appear blue.</p>' +
@@ -232,6 +240,62 @@ test("chat continuation cannot follow a slot after its profile has changed", asy
   assert.equal(await chatTarget({ ...next, provider:"google-search" }, 1, "first"), null);
   memory["chat:" + id].expires = Date.now() - 1;
   assert.equal(await chatTarget(next, 1, "first"), null);
+});
+
+test("AI Mode keeps private thread parameters in session storage and binds mode, provider, profile and expiry", async t => {
+  const prior = chrome.storage.session, data = {};
+  t.after(()=>{chrome.storage.session = prior;});
+  chrome.storage.session = { get:async k=>({[k]:data[k]}), set:async v=>Object.assign(data,v) };
+  const ai = {provider:"google-search",mode:"ai_mode",url:url+"&udm=50",limit:1};
+  assert.equal(await saveConversation(ai,0,ai.url,"a"),undefined);
+  const old = ai.url+"&mtid=first&mstk=private";
+  const id = await saveConversation(ai,0,old,"a");
+  const next = {...ai,conversation_id:id};
+  assert.ok(bridgeJob(next));
+  assert.equal(bridgeJob({...next,prompt:"injected"}),false);
+  assert.equal(bridgeJob({...next,conversation_id:"-".repeat(36)}),false);
+  assert.equal(bridgeJob({...next,mode:"web",url}),false);
+  assert.equal((await chatTarget(next,0,"a")).href,old);
+  assert.equal(await chatTarget(next,0,"b"),null);
+  assert.equal(await chatTarget({...next,mode:"chat"},0,"a"),null);
+  assert.equal(await saveConversation(next,0,old+"2","a"),id);
+  assert.equal((await chatTarget(next,0,"a")).href,old+"2");
+  data["chat:"+id].expires = Date.now()-1;
+  assert.equal(await chatTarget(next,0,"a"),null);
+});
+
+test("a one-character answer is accepted only from a completed response", () => {
+  const html = '<div data-subtree="aimc"><div data-container-id="main-col">7<span data-snt>Toolbar</span></div></div>';
+  assert.equal(parsePage("ai_mode",2,html,url+"&udm=50").answer,"7");
+  assert.notEqual(parsePage("ai_mode",2,html.replace("data-snt","data-incomplete"),url+"&udm=50").status,"ok");
+});
+
+test("Yandex retries a failed chooser document once without a duplicate activation or challenge retry", async t => {
+  const prior = {tabs:chrome.tabs,scripting:chrome.scripting,local:chrome.storage.local};
+  t.after(()=>{chrome.tabs=prior.tabs; chrome.scripting=prior.scripting; chrome.storage.local=prior.local;});
+  const storage = {yandexAccounts:[{login:"first",index:0},{login:"second",index:1}]};
+  const page = "https://yandex.ru/user-id";
+  let updates=0, activations=0, blocked=false;
+  chrome.storage.local = {get:async()=>storage,set:async values=>Object.assign(storage,values)};
+  chrome.tabs = {create:async()=>({id:9}),get:async()=>({url:page,status:"complete"}),
+    update:async (id,{url})=>{assert.equal(id,9);assert.equal(url,page);updates++;return {id};},
+    remove:async id=>assert.equal(id,9)};
+  chrome.scripting = {executeScript:async ({args})=>{
+    if (args[0]) activations++;
+    if (blocked) return [{result:{reason:"blocked"}}];
+    if (!updates) throw Error("Frame is showing error page");
+    return [{result:{accounts:storage.yandexAccounts,current:"first"}}];
+  }};
+  await refreshYandexAccounts(0);
+  assert.equal(storage.yandexRefreshStatus,"ok");
+  assert.equal(storage.yandexAccount,0);
+  assert.equal(updates,1);
+  blocked=true;
+  await refreshYandexAccounts(1);
+  assert.equal(storage.yandexRefreshStatus,"blocked");
+  assert.equal(storage.yandexAccount,null);
+  assert.equal(updates,1);
+  assert.equal(activations,0);
 });
 
 test("scope mismatches cannot deliver results from another signed-in Google account", async () => {

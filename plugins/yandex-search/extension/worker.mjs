@@ -1,9 +1,10 @@
+import { runRendered, resolveOffers } from "./rendered.mjs?v=1.7.0";
 import { allowedPage, bridgeJob, isAssistant, localEndpoint, protocolVersion } from "./bridge-contract.mjs";
-import { readerVersion, refreshYandexAccounts } from "./yandex-accounts.mjs?v=1.6.9";
-import { askAssistant, chatTarget, saveConversation } from "./assistant.mjs?v=1.6.9";
-import { scanGoogleAccounts } from "./google-accounts.mjs?v=1.6.9";
-import { searchWithoutTab, watchTabs, readPatentTab, needsThumbnails } from "./hidden-search.mjs?v=1.6.9";
-import { extractResults } from "./serp-dom.mjs?v=1.6.6";
+import { readerVersion, refreshYandexAccounts } from "./yandex-accounts.mjs?v=1.7.0";
+import { chatTarget, saveConversation } from "./assistant.mjs?v=1.7.0";
+import { scanGoogleAccounts } from "./google-accounts.mjs?v=1.7.0";
+import { searchWithoutTab, watchTabs, readPatentTab, needsThumbnails } from "./hidden-search.mjs?v=1.7.0";
+import { extractResults } from "./serp-dom.mjs?v=1.7.0";
 
 let endpoint = localEndpoint();
 const watch = "search-bridge-poll";
@@ -114,7 +115,7 @@ async function searchTab(job, url, visibility) {
         return { status: "unavailable", results: [], visibility: actualVisibility };
       }
       if (!current.url || !allowedPage(job.provider, current.url)) continue;
-      if (job.mode === "chat") {
+      if (job.mode === "chat" || job.mode === "ai_mode") {
         if (new URL(current.url).origin !== url.origin) {
           return { status: "sign_in_required", results: [], visibility: actualVisibility };
         }
@@ -134,9 +135,11 @@ async function searchTab(job, url, visibility) {
         }
         if (!ready?.result) continue;
         try {
-          const [packet] = await chrome.scripting.executeScript({ target: { tabId: tab.id },
-            func: askAssistant, args: [job.prompt, job.limit, Boolean(job.conversation_id)] });
-          return { ...packet.result, visibility: actualVisibility };
+          const execute = async (func,args) => (await chrome.scripting.executeScript({
+            target:{tabId:tab.id}, func, args,
+          }))[0]?.result;
+          const answer = await runRendered(execute,job,url.href);
+          return { ...answer, visibility: actualVisibility };
         } catch {
           // A send may already have occurred. Retrying here could duplicate a prompt.
           return { status: "unavailable", results: [], visibility: actualVisibility };
@@ -154,6 +157,11 @@ async function searchTab(job, url, visibility) {
         if (needsThumbnails(job, view)) {
           firstTiles ??= Date.now();
           if (Date.now() - firstTiles < 3200 && deadline - Date.now() > 600) continue;
+        }
+        if (job.mode === "shopping" && view.status === "ok" && view.results.some(row=>!row.url && row.merchant)) {
+          const packet = await chrome.scripting.executeScript({target:{tabId:tab.id},func:resolveOffers,
+            args:[view.results]}).catch(()=>[]);
+          view.results = packet[0]?.result ?? view.results;
         }
         return { ...view, visibility: actualVisibility };
       }
@@ -232,7 +240,8 @@ export async function search(job) {
       }
     }
   }
-  if (job.mode === "chat") {
+  if (job.mode === "chat" || job.mode === "ai_mode") {
+    job = { ...job, expectedProfile };
     url = await chatTarget(job, account, expectedProfile);
     if (!url) return { status: "conversation_unavailable", results: [] };
   }
@@ -262,7 +271,7 @@ export async function search(job) {
       }
       result.account_verified = true;
     }
-    if (job.mode === "chat" && result.status === "ok" && location) {
+    if (["chat","ai_mode"].includes(job.mode) && result.status === "ok" && location) {
       result.conversation_id = await saveConversation(job, account, location, expectedProfile);
     }
     if (result.status === "loading") result.status = "layout_unrecognized";

@@ -61,7 +61,7 @@ const server = createServer(async (request, response) => {
     const info = connected.length === 1 ? peers.get(connected[0]) : {};
     return send(response, 200, {
       status: connected.length === 1 ? "ready" : connected.length ? "multiple_extensions" : "extension_disconnected",
-      extension_connected: connected.length === 1, connected_profiles: connected.length, port,
+      ai_mode_dialogue: true, extension_connected: connected.length === 1, connected_profiles: connected.length, port,
       extension_version: info.extensionVersion, google_accounts: info.googleAccounts, google_account: info.googleAccount,
       profile_reader_version: info.readerVersion,
       yandex_accounts: info.yandexAccounts, yandex_account: info.yandexAccount,
@@ -144,14 +144,14 @@ const server = createServer(async (request, response) => {
         }
       }
       finish(input.id, { status, results: Array.isArray(results) ? results.slice(0, job.input.limit) : [],
-        ...(status === "ok" && job.input.mode === "web" && input.result.account_verified === true
+        ...(status === "ok" && ["web","ai_mode"].includes(job.input.mode) && input.result.account_verified === true
           ? { account_verified: true } : {}),
         ...(["visible", "hidden"].includes(visibility) ? { visibility } : {}),
-        ...(["offscreen", "existing_tab", "same_origin_frame", "extension_fetch"].includes(hidden_transport) ? { hidden_transport } : {}),
+        ...(["offscreen", "existing_tab", "same_origin_frame", "extension_fetch", "offscreen_frame"].includes(hidden_transport) ? { hidden_transport } : {}),
         ...(job.input.provider === "yandex-search" && Number.isInteger(input.result.yandex_account) &&
           input.result.yandex_account >= 0 && input.result.yandex_account <= 9
           ? { yandex_account: input.result.yandex_account } : {}),
-        ...(job.input.mode === "chat" && /^[a-f0-9-]{36}$/u.test(input.result.conversation_id ?? "")
+        ...(["chat", "ai_mode"].includes(job.input.mode) && /^[a-f0-9-]{36}$/u.test(input.result.conversation_id ?? "")
           ? { conversation_id: input.result.conversation_id } : {}),
         ...(job.input.mode === "news" && news_format === "rss" ? { news_format } : {}),
         ...(Object.keys(tabCounts).length ? { tab_check: tabCounts } : {}),

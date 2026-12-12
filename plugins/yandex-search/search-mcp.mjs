@@ -5,7 +5,7 @@ import { directSearch, parsePage, suggestions } from "./direct.mjs";
 import { bridgeHealth, bridgeSearch } from "./bridge-client.mjs";
 import { maxGoogleAccount, searchVisibilities } from "./bridge-contract.mjs";
 import { operations, searchReport } from "./report.mjs";
-const version = "1.10.2";
+const version = "1.11.1";
 // Only a separately launched test process may expose machine-readable results.
 // In the desktop app a structured result creates a second, visible JSON panel.
 const testProtocol = process.env.CODEX_SEARCH_TEST_PROTOCOL === "1";
@@ -223,11 +223,22 @@ export function excludeShoppingHelp(output) {
   return { ...output, results, status:results.length ? "ok" : "shopping_unavailable" };
 }
 
+// Some rendered answers include both mutually exclusive clipboard notices
+// and the feedback form. Remove only that paired UI suffix, never a lone phrase.
+export function cleanModeAnswer(value) {
+  const match = /(?:\s+)(?:Скопировано в буфер обмена\s*Не удалось скопировать данные в буфер обмена\.|Copied to clipboard\s*(?:Couldn't|Could not|Failed to) copy(?: to clipboard)?\.?)/iu.exec(value);
+  if (!match || !/(?:в ваш отзыв|в отзыв будет добавлена|отзыв и улучшить|include[d]? in your feedback|feedback will include)/iu.test(value.slice(match.index))) return value;
+  return value.slice(0,match.index).trimEnd();
+}
+
 export function plugin(provider) {
   const { id, title, modes, extract, paged, urlFor } = provider;
   const searchFields = {
     query: text(1500, "Поисковый запрос. Для lens и reverse_image передайте общедоступный HTTPS URL изображения."),
-    mode: { type: "string", enum: Object.keys(modes), default: "web" },
+    mode: { type: "string", enum: Object.keys(modes), default: "web",
+      description: id === "google-search" ?
+        "web — страницы, ai_mode — поиск с диалогом, ai_overview — обзор ИИ, chat — Gemini, shopping — товары, lens — по картинке." :
+        "web — страницы, maps — места, ai_overview — быстрый ответ ИИ, chat — Алиса, reverse_image — по картинке." },
     ...provider.filters,
     page: { type: "integer", minimum: 1, maximum: 10, default: 1 },
   };
@@ -246,7 +257,8 @@ export function plugin(provider) {
         const bridge = await bridgeHealth();
         return { status: "ok", provider: id, browser_available: bridge.extension_connected, bridge,
           plugin_version: version, filters: Object.keys(provider.filters),
-          ...(provider.imageGenReady ? { ai_mode_imagegen_available:await provider.imageGenReady() } : {}),
+          ...(id === "google-search" ? { ai_mode_dialogue: Boolean(bridge.ai_mode_dialogue &&
+            /^1\.(?:[7-9]|[1-9]\d+)\./u.test(bridge.extension_version ?? "")) } : {}),
           account_parameter: id === "google-search" ? "google_account" : "yandex_account",
           search_modes: extract, link_modes: linkSchema.properties.mode.enum, paged_modes: paged,
           transports: ["visible", "hidden", "direct"], browser_optional_modes: provider.directModes,
@@ -290,14 +302,15 @@ export function plugin(provider) {
       },
     },
     search: {
-      description: `Выполнить «${title}» и вернуть ссылки, фрагменты и доступные медиа.`,
+      description: `Начните с search «${title}». Достаточно query. Для двух страниц одного сайта задайте тему, site и limit от 3. ` +
+        "Без вкладки — visibility=hidden. Цитируйте только адреса из полученных карточек. Ссылка «Открыть поиск» ведёт к запросу.",
       inputSchema: schema({
         ...findSchema.properties,
         visibility: { type: "string", enum: [...searchVisibilities, "direct"], default: "auto",
           description: "visible и hidden используют мост с вкладкой или без неё. direct обращается к сайту без моста и аккаунта. auto берёт настройку расширения." },
-        conversation_id: text(36, "Код продолжения беседы в чате или AI Mode через ImageGen.", "^[a-f0-9-]{36}$"),
+        conversation_id: text(36, "Для уточнения передайте код беседы из предыдущего ответа, тот же профиль и режим.", "^[a-f0-9-]{36}$"),
         ...(provider.askImageGen ? { ai_mode_bridge: choice(["search", "imagegen"],
-          "Для AI Mode можно явно выбрать мост ImageGen с автоматической видимостью и продолжением диалога.") } : {}),
+          "Для AI Mode используется поисковый мост search. Только по явной просьбе можно выбрать прежний вариант imagegen.") } : {}),
         ...(id === "google-search" ? { google_account: {
           type: "integer", minimum: 0, maximum: maxGoogleAccount,
           description: "Номер аккаунта из Google-пула расширения. По умолчанию используется выбранный в меню аккаунт.",
@@ -324,7 +337,7 @@ export function plugin(provider) {
         const selected = result => overview ? selectYandexOverview(result, args.limit) :
           places ? selectYandexPlaces(result, args.limit) : filtered ? selectImages(result, args) :
           args.mode === "shopping" ? excludeShoppingHelp(result) : selectDocuments(result,args);
-        if (args.conversation_id && args.mode !== "chat") throw new TypeError("Для диалога используйте chat.");
+        if (args.conversation_id && !["chat", "ai_mode"].includes(args.mode)) throw new TypeError("Для диалога используйте chat или ai_mode.");
         if (visibility === "direct") {
           if (args[accountKey] !== undefined || args.conversation_id) throw new TypeError("Для аккаунтов и диалогов нужен мост.");
           const output = provider.directModes.includes(args.mode)
@@ -335,7 +348,8 @@ export function plugin(provider) {
         const limit = organic ? Math.min(20, requested + 4) : requested;
         const output = await bridgeSearch({ provider: id, mode: args.mode, url: search_url, limit,
           visibility, [accountKey]: args[accountKey],
-          ...(args.mode === "chat" ? { prompt: args.query, conversation_id: args.conversation_id } : {}) });
+          ...(args.mode === "chat" ? { prompt: args.query } : {}),
+          ...(args.conversation_id ? { conversation_id: args.conversation_id } : {}) });
         if (organic && output.status === "ok") {
           output.results = output.results.filter(row => !/^https?:\/\/yabs\.yandex\.[^/]+\/count\//iu.test(row.url))
             .slice(0, requested);
@@ -400,7 +414,9 @@ export function plugin(provider) {
           protocol : "2025-11-25",
         capabilities: { tools: {} },
         serverInfo: { name: id, title, version },
-        instructions: "Для отчёта задайте короткий заголовок report_title и пояснение comment. Покажите текст карточки один раз.",
+        instructions: "Для поиска сразу вызывайте search с query. Не требуется проверка подключения или обновление аккаунтов. " +
+          "Для отчёта задайте короткий заголовок report_title и пояснение comment. Покажите текст карточки один раз. " +
+          "При отказе или нехватке ссылок укажите, сколько получено. Адрес из собственного запроса не является находкой.",
       };
     }
     if (method === "ping") return {};
@@ -434,6 +450,7 @@ export function plugin(provider) {
           { status:"invalid_arguments",message:error.message } : { status:"unavailable", results:[] };
       }
     }
+    if (result.mode === "ai_mode" && result.answer) result.answer = cleanModeAnswer(result.answer);
     result.message ??= guidance[result.status];
     const report = searchReport(params.name, id, input, result);
     return { content: [{ type: "text", text: report }],

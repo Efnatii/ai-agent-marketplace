@@ -4,10 +4,18 @@ export async function chatTarget(job, account, profile) {
   if (!job.conversation_id) return url;
   const key = "chat:" + job.conversation_id;
   const saved = (await chrome.storage.session.get(key))[key];
-  if (!saved || saved.provider !== job.provider || saved.account !== account ||
+  if (!saved || saved.provider !== job.provider || (saved.mode ?? "chat") !== (job.mode ?? "chat") || saved.account !== account ||
       saved.profile !== profile || saved.expires < Date.now()) return null;
   const previous = new URL(saved.url);
-  return previous.origin === url.origin ? previous : null;
+  if (previous.origin !== url.origin) return null;
+  if (job.mode === "ai_mode" && !validThread(previous)) return null;
+  return previous;
+}
+
+function validThread(url) {
+  return url.origin === "https://www.google.com" && url.pathname === "/search" &&
+    !url.username && !url.password && url.searchParams.get("udm") === "50" &&
+    Boolean(url.searchParams.get("mstk") && url.searchParams.get("mtid"));
 }
 
 export async function saveConversation(job, account, address, profile) {
@@ -15,15 +23,17 @@ export async function saveConversation(job, account, address, profile) {
   if (url.origin !== new URL(job.url).origin || url.pathname === "/" || /^\/(?:u\/\d+\/)?app\/?$/u.test(url.pathname)) {
     return;
   }
+  if (job.mode === "ai_mode" && !validThread(url)) return;
   const id = job.conversation_id ?? crypto.randomUUID();
   await chrome.storage.session.set({
-    ["chat:" + id]: { url: url.origin + url.pathname, provider: job.provider, account, profile, expires: Date.now() + 3600000 },
+    ["chat:" + id]: { url: job.mode === "ai_mode" ? url.href : url.origin + url.pathname,
+      mode: job.mode ?? "chat", provider: job.provider, account, profile, expires: Date.now() + 3600000 },
   });
   return id;
 }
 
 // Serialized by scripting.executeScript. Only operate on the provider's chat composer.
-export async function askAssistant(prompt, limit = 5, continuing = false, frameId) {
+export async function askAssistant(prompt, limit = 5, continuing = false, frameId, offscreen = false) {
   const document = frameId ? globalThis.document.getElementById(frameId)?.contentDocument : globalThis.document;
   if (!document) return { status: "hidden_render_unavailable", results: [] };
   const location = document.location;
@@ -31,8 +41,20 @@ export async function askAssistant(prompt, limit = 5, continuing = false, frameI
   if (!google && location.hostname !== "alice.yandex.ru") return { status: "unavailable", results: [] };
   const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
   const fail = status => ({ status, results: [] });
-  const visible = node => node.getClientRects().length > 0 &&
-    !node.closest("[hidden],[aria-hidden=true]") && document.defaultView.getComputedStyle(node).visibility !== "hidden";
+  // Chromium may not lay out an extension offscreen document (0 × 0).
+  // Only there, check the control and each ancestor instead of box dimensions.
+  const visible = el => {
+    if (el.closest("[hidden],[aria-hidden=true],[inert]")) return false;
+    const w = el.ownerDocument.defaultView;
+    if (w.getComputedStyle(el).visibility !== "visible") return false;
+    if (el.getClientRects().length) return true;
+    if (!offscreen || w.innerWidth || w.innerHeight) return false;
+    for (let node=el; node; node=node.parentElement) {
+      const css = w.getComputedStyle(node);
+      if (css.display === "none" || css.opacity === "0") return false;
+    }
+    return true;
+  };
   const find = selector => [...document.querySelectorAll(selector)].find(visible);
   const gate = () => {
     if (/gemini.{0,55}(?:недоступ|не поддержива|не работает).{0,45}(?:регион|стран)|gemini.{0,50}(?:not|isn't|isn’t) (?:currently )?(?:available|supported).{0,35}(?:country|region)/iu.test(
@@ -134,7 +156,7 @@ export async function askAssistant(prompt, limit = 5, continuing = false, frameI
   // The standalone Alice composer can keep the entire draft after a scripted
   // button click. Use its Enter handler once. Never try a second submit method
   // if the first one has an ambiguous outcome.
-  const aliceEditor = !google && !frameId && input.matches("textarea.AliceInput-Textarea") &&
+  const aliceEditor = !google && !frameId && !offscreen && input.matches("textarea.AliceInput-Textarea") &&
     send.matches("button.StandaloneOknyx_arrow[data-testid=oknyx][aria-label='Отправить']");
   if (aliceEditor) {
     if (document.activeElement !== input || normalize(input.value) !== normalize(prompt)) return fail("chat_write_failed");

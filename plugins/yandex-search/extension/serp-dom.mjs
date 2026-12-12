@@ -1,5 +1,9 @@
 // Runs against a rendered search page or a response parsed without a tab.
-export function extractResults(mode, limit, document = globalThis.document, address = globalThis.location.href, frameId) {
+export function extractResults(mode, limit, document = globalThis.document, address = globalThis.location.href, frameId, priorTurns = 0) {
+  if (document === null && !frameId) {
+    document = globalThis.document;
+    address = globalThis.location.href;
+  }
   if (frameId) {
     document = globalThis.document.getElementById(frameId)?.contentDocument;
     if (!document) return { status: "hidden_render_unavailable", results: [] };
@@ -59,7 +63,7 @@ export function extractResults(mode, limit, document = globalThis.document, addr
   }
   // Only the extension compares this local marker. Never pass it through the relay or the direct parser.
   function profileMarker() {
-    if (mode !== "web") return;
+    if (mode !== "web" && mode !== "ai_mode") return;
     if (provider === "google") {
       for (const element of document.querySelectorAll("a[aria-label], button[aria-label]")) {
         const label = element.getAttribute("aria-label");
@@ -87,7 +91,7 @@ export function extractResults(mode, limit, document = globalThis.document, addr
     }
   }
   const inspect = (status, extra) => ({ status, location: location.href, results: rows,
-    ...(status === "ok" && mode === "web" ? { localProfile: profileMarker() } : {}), ...extra });
+    ...(status === "ok" && ["web","ai_mode"].includes(mode) ? { localProfile: profileMarker() } : {}), ...extra });
   function answerText(element) {
     const clean = element.cloneNode(true);
     clean.querySelectorAll("button, script, style, form, [hidden], [aria-hidden=true], [role=toolbar], " +
@@ -330,12 +334,14 @@ export function extractResults(mode, limit, document = globalThis.document, addr
         date: article.querySelector("time")?.dateTime });
     }
   } else if (provider === "google" && mode === "ai_mode") {
-    const main = [...document.querySelectorAll("[data-subtree='aimc'] [data-container-id='main-col']")].at(-1);
+    const turns = [...document.querySelectorAll("[data-subtree='aimc'] [data-container-id='main-col']")];
+    if (priorTurns && turns.length <= priorTurns) return inspect("loading");
+    const main = turns.at(-1);
     const answer = main ?? document.querySelector("[data-aim-response], [data-subtree='mfc'], main [role='article']");
     if (main && !main.querySelector("[data-snt]")) return inspect("loading");
     if (answer) {
-      const value = answerText(answer);
-      if (value.length >= 100) {
+      const value = answerText(answer).replace(/\s*(?:Попробовать без персонализации|Try without personalization)\s*$/iu,"").trim();
+      if (value && (value.length >= 100 || main || answer.hasAttribute("data-aim-response"))) {
         sources(answer.closest("[data-subtree='aimc']") ?? answer);
         return inspect("ok", { answer: value });
       }
