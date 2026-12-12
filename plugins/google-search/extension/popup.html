@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Поисковый мост Codex</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icon.png" alt="" width="28" height="28">
+    <div class="grow">
+      <h1>Поисковый мост</h1>
+      <p class="caption">Google и Яндекс в Codex</p>
+    </div>
+    <button id="refresh" class="icon" type="button" aria-label="Обновить аккаунты" title="Обновить аккаунты">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v6h-6M20 11a8 8 0 1 0-1.6 6"/></svg>
+    </button>
+    <button id="settings" class="icon" type="button" aria-label="Настройки" title="Настройки" aria-expanded="false" aria-controls="preferences">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>
+    </button>
+  </header>
+  <div class="connection">
+    <span id="dot" data-state="pending"></span>
+    <span id="connection-text" role="status" class="grow">Проверяю подключение…</span>
+    <label class="switch" title="Принимать запросы Codex">
+      <input id="enabled" type="checkbox" role="switch" aria-label="Принимать запросы Codex">
+      <span></span>
+    </label>
+  </div>
+  <main>
+    <section id="profiles">
+      <div class="providers" role="group" aria-label="Поисковая система">
+        <button type="button" data-provider="google" aria-pressed="true"><b aria-hidden="true">G</b> Google</button>
+        <button type="button" data-provider="yandex" aria-pressed="false"><b aria-hidden="true">Я</b> Яндекс</button>
+      </div>
+      <section id="summary" class="summary" hidden aria-label="Активный аккаунт">
+        <span id="selected-avatar" class="avatar" aria-hidden="true"></span>
+        <div class="grow">
+          <h2>Активный аккаунт</h2>
+          <strong id="selected-name"></strong>
+          <span id="selected-email" class="secondary"></span>
+        </div>
+        <span id="selected-slot" class="slot"></span>
+      </section>
+      <div class="section-title"><h2 id="accounts-title">Аккаунты Google</h2><span id="account-count"></span></div>
+      <div id="accounts" aria-labelledby="accounts-title"></div>
+      <p id="notice" role="status"></p>
+      <button id="login" type="button" class="wide"></button>
+    </section>
+    <form id="preferences" hidden>
+      <h2>Настройки моста</h2>
+      <label for="endpoint">Адрес локального моста</label>
+      <input id="endpoint" type="url" required autocomplete="off" spellcheck="false">
+      <p class="hint">Порт должен совпадать с портом запущенного моста.</p>
+      <label for="visibility">Как выполнять поиск по умолчанию</label>
+      <select id="visibility">
+        <option value="auto">Автоматически</option>
+        <option value="hidden">Без открытия вкладки · через мост</option>
+        <option value="visible">В активной вкладке · через мост</option>
+        <option value="direct">Напрямую · без аккаунта</option>
+      </select>
+      <p id="visibility-description" class="hint"></p>
+      <div class="actions">
+        <button type="button" id="cancel">Отмена</button>
+        <button type="submit" class="primary">Сохранить</button>
+      </div>
+      <p id="settings-status" role="status"></p>
+    </form>
+  </main>
+  <footer><span id="mode-label"></span><span id="version"></span></footer>
+  <script type="module" src="popup.mjs?v=1.8.0"></script>
+</body>
+</html>
