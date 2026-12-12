@@ -677,7 +677,10 @@ def replace_native_edit_text(
     run_id: str, control_hwnd: int,
     text: Annotated[str, Field(max_length=4096)], hwnd: int | None = None,
 ) -> dict[str, Any]:
-    """Replace and verify a standard Win32 Edit through addressed window messages, without sending keyboard input."""
+    """Replace and read back a Win32 Edit without keyboard input. This verifies the field only.
+
+    Check the application's response separately. Do not retry on an unknown outcome.
+    """
     try:
         units = len(text.encode("utf-16-le")) // 2
     except UnicodeEncodeError as error:
@@ -709,7 +712,11 @@ async def act(
     parameters: Annotated[dict[str, str | int | float | bool | None], Field(max_length=20)] | None = None,
     wait_seconds: Annotated[int, Field(ge=1, le=35)] = 10,
 ) -> dict[str, Any]:
-    """Ask the test application's opt-in adapter to perform a declared non-activating action."""
+    """Ask the application's adapter to perform a declared non-activating action.
+
+    A queue owner PID identifies the adapter. Verify downstream service isolation
+    before acting and the actual effect afterwards. Do not retry an uncertain action.
+    """
     with load_run(run_id) as (folder, record):
         return await dispatch(folder, record, action, parameters or {}, wait_seconds)
 

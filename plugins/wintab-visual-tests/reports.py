@@ -216,15 +216,17 @@ def rows(name, d, args):
     elif name == "replace_native_edit_text":
         yield f'Поле HWND {d["Hwnd"]} · замена подтверждена — {yes(d["Verified"])}'
         yield f'Длина текста в единицах UTF-16 — {d["Length"]}'
+        yield "Проверьте результат в приложении. Здесь проверен только текст поля."
     elif name == "adapter_actions":
         yield f'Отдельная очередь — {yes(d["private_action_queue"])}'
         yield f'Отмена ожидающих действий — {yes(d["pending_action_revocation"])}'
         yield from d["actions"]
     elif name == "act":
-        yield f'{d["action"]} · ' + ("выполнено" if d["ok"] else "приложение сообщило об ошибке")
+        yield f'{d["action"]} · ' + ("адаптер сообщил об успехе" if d["ok"] else "приложение сообщило об ошибке")
         yield f'Фокус сохранён — {yes(d["foreground_preserved"])}'
         if "queue_owner_pid" in d:
-            yield f'Владелец очереди — PID {d["queue_owner_pid"]}'
+            yield f'Очередь адаптера — PID {d["queue_owner_pid"]}'
+            yield "Если команда уходит дальше, отдельно проверьте получателя и результат."
         yield from fields(d["result"])
     elif name == "capture":
         yield f'{d["label"]} · {d["Width"]} × {d["Height"]} пикс. · {d["Method"]}'
