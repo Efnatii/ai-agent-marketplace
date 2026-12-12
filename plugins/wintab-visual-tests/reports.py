@@ -109,6 +109,19 @@ def fields(value, prefix=""):
         yield f'{prefix or "Результат"} — {yes(value) if isinstance(value, bool) else clean(value)}'
 
 
+def resource_rows(data, *, usage=False):
+    resources = data.get("test_resources")
+    if not resources:
+        return
+    limit = resources.get("cpu_limit_percent")
+    if limit is not None:
+        yield f"Лимит ЦП для дерева теста — {limit:g} %"
+    if usage:
+        peak = resources["peak_job_memory_bytes"] / 2**20
+        seconds = resources["cpu_time_ms"] / 1000
+        yield f"Пик памяти теста — {peak:.1f} МиБ · время ЦП — {seconds:.2f} с".replace(".", ",")
+
+
 def rows(name, d, args):
     if name == "inspect_executable_launch":
         yield from executable(d)
@@ -132,6 +145,7 @@ def rows(name, d, args):
                 yield "При размещении Windows скрывала окно с рабочего стола"
         if d.get("edge_pid"):
             yield f'Edge · PID {d["edge_pid"]}'
+        yield from resource_rows(d)
     elif name == "run_status":
         yield run(d)
         w = d["review_window"]
@@ -154,6 +168,7 @@ def rows(name, d, args):
             yield f'PID {d["process"]["pid"]} · процесс работает — {alive}'
         if d.get("test_tree_processes") is not None:
             yield f'Процессов теста — {d["test_tree_processes"]}'
+        yield from resource_rows(d, usage=True)
         yield f'Сохранено кадров — {len(d["frames"])}'
     elif name == "list_active_runs":
         yield f'Доступно тестов — {len(d["runs"])}'
@@ -316,6 +331,12 @@ MESSAGES = {
     "Foreground changed during test startup. See launch_interruption in run_status.": (
         "При запуске сменилось активное окно. Тест приостановлен. Проверьте состояние через run_status."),
     "Start a test instance first.": "Сначала запустите тестовый экземпляр приложения.",
+    "CPU limits require a managed test job.": (
+        "Лимит ЦП требует отдельного дерева процессов. Для сохранённого или расходуемого теста задайте "
+        "isolate_process_tree=true. Выход сервера завершит дерево."),
+    "Could not set the test job CPU limit.": "Windows отказала в установке лимита ЦП. Приложение не запускалось.",
+    "Could not read the test job CPU limit.": "Windows не вернула лимит ЦП. Проверьте состояние теста.",
+    "Windows did not confirm the requested test job CPU limit.": "Windows не подтвердила лимит ЦП. Запуск остановлен.",
     "An existing absolute path to the test EXE is required.": "Укажите полный путь к существующему файлу .exe.",
     "Invalid run ID.": "Проверьте идентификатор теста.",
     "Unknown run ID.": "Тест не найден. Проверьте список открытых тестов.",

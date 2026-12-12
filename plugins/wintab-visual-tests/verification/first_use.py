@@ -128,6 +128,9 @@ def relay(folder):
         run = a.get("run_id", "")
         if not re.fullmatch(r"[a-f0-9-]{36}", run) or not (runs / run / "run.json").is_file():
             return False
+        if cfg.get("cpu_limit_percent") and tool in {"launch_edge_page", "launch_application", "launch_test_counter"}:
+            if a.get("cpu_limit_percent") != cfg["cpu_limit_percent"]:
+                return False
         if tool == "launch_edge_page":
             return a.get("page") == cfg["page"]
         if tool == "launch_application":
@@ -319,6 +322,18 @@ def evaluate(folder, cfg, counts, started, ended, server, turn, answer, done, ot
         action_name = "invoke_uia_button" if case == "wpf" else "act"
         actions = results.get(action_name, [])
         pid = window.get("ProcessId")
+        limit = cfg.get("cpu_limit_percent")
+        if limit:
+            statuses = [replies.get(c["request"], {}).get("text", "") for c in calls if c["tool"] == "run_status"]
+            peaks = {value.replace(",", ".") for s in statuses
+                     for value in re.findall(r"Пик памяти теста — ([0-9]+,[0-9]) МиБ", s)}
+            reported = {value.replace(",", ".") for value in re.findall(
+                r"(?<![\d.,])(\d+(?:[.,]\d+)?)\s*[*]*\s*(?:МиБ|MiB)\b", answer, re.I)}
+            checks.update(cpu_limit=(launch.get("test_resources") or {}).get("cpu_limit_percent") == limit,
+                          resource_report=any(f"Лимит ЦП для дерева теста — {limit} %" in s
+                                              and "Пик памяти теста" in s for s in statuses),
+                          named_peak=any(float(p) == float(q) for p in peaks for q in reported),
+                          named_limit=bool(re.search(rf"(?<!\d){limit}\s*%", answer)))
         observed = {pid} | {r["edge_pid"] for r in results.get("launch_edge_page", [])}
         loaded = [r for r in calls if r["tool"] in ("capture", "capture_edge_page")
                   and replies.get(r["request"], {}).get("images") == 1]
@@ -387,9 +402,12 @@ def execute(args):
     pkg = args.package.resolve()
     exe = wpf_fixture(pkg, folder) if args.case == "wpf" else None
     prompt = task(args.case, args.position, page, exe)
+    if args.cpu_limit_percent:
+        prompt += (f" С самого запуска ограничь тестовые процессы до {args.cpu_limit_percent} % ЦП. "
+                   "Проверь действующий лимит и пик памяти, сообщи оба значения.")
     cfg = dict(package=str(pkg), version=load(pkg / ".codex-plugin/plugin.json")["version"],
                case=args.case, desktop=uid, name=name, desktops=ids, active=active,
-               model=args.model, prompt=prompt, page=page, exe=exe)
+               model=args.model, prompt=prompt, page=page, exe=exe, cpu_limit_percent=args.cpu_limit_percent)
     save(folder / "case.json", cfg)
     argv = command(args, folder, args.case)
     stop = threading.Event()
@@ -459,4 +477,9 @@ if __name__ == "__main__":
         parser.add_argument("--position", type=int, required=True)
         parser.add_argument("--desktop-name", required=True)
         parser.add_argument("--evidence", type=Path, required=True)
-        sys.exit(execute(parser.parse_args()))
+        parser.add_argument("--cpu-limit-percent", type=int, help="Require a CPU cap and resource report on a GUI case.")
+        opts = parser.parse_args()
+        if opts.cpu_limit_percent is not None and (
+                opts.case in ("discover", "boundary") or not 1 <= opts.cpu_limit_percent <= 100):
+            parser.error("Choose a GUI case and a CPU limit between 1 and 100.")
+        sys.exit(execute(opts))

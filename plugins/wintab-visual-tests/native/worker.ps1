@@ -71,8 +71,9 @@ while ($null -ne ($line = [Console]::ReadLine())) {
                     $request.directory, $request.windowClass, [int]$request.timeoutMs, $request.actionDirectory,
                     $overrides, [string[]]$request.clearEnvironmentPrefixes, [Guid]$request.testJob,
                     [bool]$request.appContainer, [bool]$request.parallelLaunchVerified, [bool]$request.requireOffscreenStart,
-                    [int[]]$request.hiddenMinSize, [bool]$request.lessPrivilegedAppContainer)
+                    [int[]]$request.hiddenMinSize, [bool]$request.lessPrivilegedAppContainer, [int]$request.cpuLimitPercent)
             }
+            'testTreeStatus' { [TestDesktop]::TestTreeStatus([Guid]$request.testJob, [bool]$request.appContainer, [bool]$request.release) }
             'testTreeProcesses' { [TestDesktop]::TestTreeProcesses([Guid]$request.testJob, [bool]$request.appContainer) }
             'stopTestTree' { [TestDesktop]::StopTestTree($active, $desktop, [Guid]$request.testJob, $pidValue, $started) }
             'ownedWindows' {
