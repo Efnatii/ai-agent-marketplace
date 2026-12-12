@@ -61,6 +61,11 @@ while ($null -ne ($line = [Console]::ReadLine())) {
                 [TestDesktop]::InspectExecutableLaunch($request.executable, [bool]$request.rejectMatches)
             }
             'launch' {
+                $externalReviewHold = $null
+                if ($request.pauseOnExternalFocus) {
+                    if ($null -eq $watch -or !$request.visitHold) { throw 'A desktop review watch is required.' }
+                    $externalReviewHold = $request.visitHold
+                }
                 $overrides = [System.Collections.Generic.Dictionary[string,string]]::new([StringComparer]::OrdinalIgnoreCase)
                 if ($null -ne $request.environment) {
                     foreach ($entry in $request.environment.PSObject.Properties) {
@@ -71,7 +76,8 @@ while ($null -ne ($line = [Console]::ReadLine())) {
                     $request.directory, $request.windowClass, [int]$request.timeoutMs, $request.actionDirectory,
                     $overrides, [string[]]$request.clearEnvironmentPrefixes, [Guid]$request.testJob,
                     [bool]$request.appContainer, [bool]$request.parallelLaunchVerified, [bool]$request.requireOffscreenStart,
-                    [int[]]$request.hiddenMinSize, [bool]$request.lessPrivilegedAppContainer, [int]$request.cpuLimitPercent)
+                    [int[]]$request.hiddenMinSize, [bool]$request.lessPrivilegedAppContainer, [int]$request.cpuLimitPercent,
+                    $externalReviewHold)
             }
             'testTreeStatus' { [TestDesktop]::TestTreeStatus([Guid]$request.testJob, [bool]$request.appContainer, [bool]$request.release) }
             'testTreeProcesses' { [TestDesktop]::TestTreeProcesses([Guid]$request.testJob, [bool]$request.appContainer) }

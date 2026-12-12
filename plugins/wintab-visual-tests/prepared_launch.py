@@ -47,6 +47,7 @@ class Assignment(BaseModel):
     verified_native_combos: list[int] | None = Field(default=None, max_length=32)
     verified_uia_buttons: list[str] | None = Field(default=None, max_length=32)
     private_action_queue: bool = False
+    pause_on_external_focus: bool = False
 
     def launch_options(self):
         return self.model_dump(exclude={"name", "ticket", "desktop_id", "expires_at", "sha256",

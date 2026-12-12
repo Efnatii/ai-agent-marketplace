@@ -206,6 +206,11 @@ def launch_application(
                     "before publishing each request. Requires review_hold and does not fall back to window messages."
     )] = False,
     cpu_limit_percent: CpuLimit | None = None,
+    pause_on_external_focus: Annotated[bool, Field(
+        description="Only for verified managed offscreen launches without parallel startup. If focus moves to an "
+                    "existing working window on the same desktop, finish placement and pause for review. "
+                    "Do not act, retry, close or resume automatically when ExternalReview is present."
+    )] = False,
 ) -> dict[str, Any]:
     """Start a verified separate test EXE and move its window to Win+Tab.
 
@@ -216,6 +221,8 @@ def launch_application(
     """
     if not background_start_confirmed:
         raise DesktopError("Use an application or test build with a verified background startup and isolated inputs.")
+    if pause_on_external_focus and (not require_offscreen_start or parallel_launch_verified):
+        raise DesktopError("Для паузы при смене рабочего окна нужен запуск вне экрана без параллельного запуска.")
     appcontainer = appcontainer or less_privileged_appcontainer
     if hidden_window_min_size is not None and (
         not require_offscreen_start or not window_class or min(hidden_window_min_size) <= 0
@@ -280,7 +287,8 @@ def launch_application(
                             testJob=record.get("test_job", ZERO), appContainer=appcontainer,
                             cpuLimitPercent=cpu_limit_percent,
                             parallelLaunchVerified=parallel_launch_verified, requireOffscreenStart=require_offscreen_start,
-                            hiddenMinSize=hidden_window_min_size, lessPrivilegedAppContainer=less_privileged_appcontainer)
+                            hiddenMinSize=hidden_window_min_size, lessPrivilegedAppContainer=less_privileged_appcontainer,
+                            pauseOnExternalFocus=pause_on_external_focus)
         window = result["Window"]
         record["process"] = {"pid": window["ProcessId"], "hwnd": window["Hwnd"],
                              "started": result["Started"], "launched": True,
@@ -297,6 +305,10 @@ def launch_application(
             record["process"]["appcontainer_sid"] = result["AppContainerSid"]
         if less_privileged_appcontainer:
             record["process"]["less_privileged_appcontainer"] = True
+        if result.get("ExternalReview"):
+            record["state"] = "paused"
+            record["launch_interruption"] = result["ExternalReview"]
+            result.update(paused=True, run_id=run_id)
         save(folder, record)
         note(folder, "launch", result)
         return result
@@ -566,6 +578,8 @@ def resume_run(
             record.pop("test_job")
             record.pop("final_test_resources", None)
             record.pop("appcontainer", None)
+        if (record.get("launch_interruption") or {}).get("kind") == "external_review":
+            record.pop("launch_interruption")
         record.update(active=active, state="ready", review_epoch=uuid4().hex)
         arm_review_watch(folder, record)
         save(folder, record)

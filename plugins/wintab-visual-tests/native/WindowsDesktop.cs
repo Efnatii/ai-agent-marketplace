@@ -814,8 +814,12 @@ public static partial class TestDesktop
         string directory, string windowClass, int timeoutMs, string actionDirectory,
         IDictionary<string, string> environment, string[] clearEnvironmentPrefixes, Guid testJob, bool appContainer,
         bool parallelLaunchVerified, bool requireOffscreenStart, int[] hiddenMinSize = null,
-        bool lessPrivilegedAppContainer = false, int cpuLimitPercent = 0)
+        bool lessPrivilegedAppContainer = false, int cpuLimitPercent = 0, string externalReviewHold = null)
     {
+        if (String.IsNullOrEmpty(externalReviewHold)) externalReviewHold = null;
+        if (externalReviewHold != null && (!requireOffscreenStart ||
+            testJob == Guid.Empty || parallelLaunchVerified))
+            throw new ArgumentException("External focus review requires a managed offscreen launch without parallel startup.");
         if (cpuLimitPercent != 0 && testJob == Guid.Empty)
             throw new ArgumentException("CPU limits require a managed test job.");
         if (lessPrivilegedAppContainer && !appContainer)
@@ -896,7 +900,7 @@ public static partial class TestDesktop
                 throw new InvalidOperationException("Another WinTab client is starting this executable. " +
                     "Check the running instances before retrying.");
             if (!parallelLaunchVerified) InspectExecutableLaunch(executable, true);
-            foreground = new LaunchForegroundMonitor(state.Foreground);
+            foreground = new LaunchForegroundMonitor(state.Foreground, active, manager, externalReviewHold);
             foreground.Check(Fence(taskView, active, desktop).Foreground, "before_start", launchIds);
             job = testJob == Guid.Empty ? null : TestProcessJob.Create(testJob, cpuLimitPercent);
             process = job == null ? Process.Start(info) : job.Start(info, Quote(executable), testJob,
@@ -1040,14 +1044,15 @@ public static partial class TestDesktop
                             }
                             phase = "final_checks";
                             if (job != null) job.VerifyCpuLimit(cpuLimitPercent);
-                            foreground.Check(Fence(taskView, active, desktop).Foreground, "placement_complete", launchIds);
                             CheckProcess(pid, started);
                             if (Owner(hwnd) != pid || !IsWindowVisible(hwnd))
                                 throw new InvalidOperationException("Window ownership changed during placement.");
+                            foreground.Check(Fence(taskView, active, desktop).Foreground, "placement_complete", launchIds);
                             return new { Window = observed, Started = started, LaunchProcessId = launchPid,
                                 FirstWindowMs = firstWindowMs, PlacementMs = timer.ElapsedMilliseconds,
                                 test_resources = job == null ? null : job.Resources(),
-                                ForegroundPreserved = true, AppContainerSid = appContainer ? job.ContainerSid.Value : null,
+                                ForegroundPreserved = foreground.Review == null, ExternalReview = foreground.Review,
+                                AppContainerSid = appContainer ? job.ContainerSid.Value : null,
                                 LessPrivilegedAppContainer = lessPrivilegedAppContainer,
                                 PositionedBeforeShow = confirmedBeforeShow,
                                 ShellCloakBeforeRestore = shellCloakBeforeRestore, ShellCloakAtPlacement = shellCloakAtPlacement,

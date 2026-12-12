@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading;
 
@@ -138,6 +139,8 @@ public static partial class TestDesktop
     private sealed class LaunchForegroundMonitor : IDisposable
     {
         private const uint ForegroundEvent = 0x0003;
+        [DllImport("user32.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
+        private static extern IntPtr FindWindowW(string className, string title);
 
         private sealed class ForegroundChange
         {
@@ -149,39 +152,111 @@ public static partial class TestDesktop
         private readonly object gate = new object();
         private readonly long baseline;
         private readonly WinEventListener listener;
-        private ForegroundChange first;
+        private readonly Queue<ForegroundChange> changes = new Queue<ForegroundChange>();
+        private readonly Dictionary<long, Tuple<int, long>> existing;
+        private readonly Guid active;
+        private readonly IVirtualDesktopManager manager;
+        private readonly string visitHold;
+        private readonly int originalPid;
+        private readonly IntPtr taskbar;
+        private bool overflow;
+        internal object Review { get; private set; }
 
-        internal LaunchForegroundMonitor(long baseline)
+        internal LaunchForegroundMonitor(long baseline, Guid active, IVirtualDesktopManager manager, string visitHold)
         {
             this.baseline = baseline;
+            this.active = active;
+            this.manager = manager;
+            this.visitHold = visitHold;
+            originalPid = Owner(new IntPtr(baseline));
             listener = new WinEventListener(ForegroundEvent, 0, RecordForeground);
+            if (visitHold == null) return;
+            try
+            {
+                existing = new Dictionary<long, Tuple<int, long>>();
+                taskbar = FindWindowW("Shell_TrayWnd", null);
+                // Only numeric identity. No titles, content or paths of working windows.
+                foreach (var hwnd in WindowsOf(pid => pid > 0))
+                {
+                    int pid = Owner(hwnd);
+                    if (pid <= 0) continue;
+                    using (var process = OpenProcess(0x00101000, false, pid))
+                    {
+                        long created, exited, kernel, user;
+                        if (!process.IsInvalid && GetProcessTimes(process, out created, out exited, out kernel, out user)
+                            && Owner(hwnd) == pid && ProcessIsRunning(process))
+                            existing[hwnd.ToInt64()] = Tuple.Create(pid, DateTime.FromFileTimeUtc(created).Ticks);
+                    }
+                }
+            }
+            catch { listener.Dispose(); throw; }
         }
 
         private void RecordForeground(IntPtr hwnd, uint timestamp)
         {
             long handle = hwnd.ToInt64();
-            if (handle == baseline) return;
+            int pid = Owner(hwnd);
+            if (handle == baseline && pid == originalPid) return;
             lock (gate)
             {
-                if (first == null) first = new ForegroundChange { Hwnd = handle, Pid = Owner(hwnd), Time = timestamp };
+                if (changes.Count >= 64) { overflow = true; return; }
+                changes.Enqueue(new ForegroundChange { Hwnd = handle, Pid = pid, Time = timestamp });
             }
+        }
+
+        private bool KnownWorkingWindow(ForegroundChange change)
+        {
+            Tuple<int, long> identity;
+            if (existing == null || !existing.TryGetValue(change.Hwnd, out identity) ||
+                change.Pid <= 0 || change.Pid != identity.Item1) return false;
+            var hwnd = new IntPtr(change.Hwnd);
+            try
+            {
+                if (Owner(hwnd) != change.Pid || !IsWindowVisible(hwnd) || GetAncestor(hwnd, 2) != hwnd ||
+                    !ProcessMatches(change.Pid, identity.Item2)) return false;
+                // The primary taskbar belongs to Explorer across Task View desktops. During
+                // a taskbar click it can briefly take focus before the application does.
+                if (hwnd == taskbar)
+                    return desktopReview != null && change.Pid == desktopReview.ExplorerPid &&
+                        identity.Item2 == desktopReview.ExplorerStarted && Owner(GetShellWindow()) == change.Pid &&
+                        hwnd == FindWindowW("Shell_TrayWnd", null) && Owner(hwnd) == change.Pid;
+                return manager.GetWindowDesktopId(hwnd) == active && manager.IsWindowOnCurrentVirtualDesktop(hwnd) &&
+                    Owner(hwnd) == change.Pid;
+            }
+            catch (COMException) { return false; }
+            catch (Win32Exception) { return false; }
         }
 
         internal void Check(long foreground, string stage, ISet<int> testPids)
         {
             listener.CheckListener();
-            ForegroundChange change;
-            lock (gate) change = first;
-            if (change == null && foreground != baseline)
-                change = new ForegroundChange { Hwnd = foreground, Pid = Owner(new IntPtr(foreground)) };
-            if (change == null) return;
-            throw new LaunchFocusFailure(new {
-                stage = stage,
-                source = change.Time.HasValue ? "win_event" : "foreground_snapshot",
-                expected_hwnd = baseline, observed_hwnd = change.Hwnd, observed_pid = change.Pid,
-                tracked_test_pid = change.Pid > 0 && testPids.Contains(change.Pid),
-                event_time_ms = change.Time
-            });
+            if (existing != null && (desktopReview == null || !desktopReview.IsHealthy() ||
+                Owner(GetShellWindow()) != desktopReview.ExplorerPid || File.Exists(visitHold)))
+                throw new InvalidOperationException("The desktop review watch was interrupted or recorded a visit.");
+            List<ForegroundChange> pending;
+            lock (gate)
+            {
+                if (overflow) throw new InvalidOperationException("Too many foreground changes during startup.");
+                pending = new List<ForegroundChange>(changes);
+                changes.Clear();
+            }
+            int current = Owner(new IntPtr(foreground));
+            if (foreground != baseline || current != originalPid)
+                pending.Add(new ForegroundChange { Hwnd = foreground, Pid = current });
+            foreach (var change in pending)
+            {
+                bool tracked = change.Pid > 0 && testPids.Contains(change.Pid);
+                bool external = !tracked && testPids.Count != 0 && KnownWorkingWindow(change);
+                var details = new {
+                    kind = external ? "external_review" : "focus_change", stage = stage,
+                    source = change.Time.HasValue ? "win_event" : "foreground_snapshot",
+                    expected_hwnd = baseline, observed_hwnd = change.Hwnd, observed_pid = change.Pid,
+                    tracked_test_pid = tracked, event_time_ms = change.Time
+                };
+                if (!external) throw new LaunchFocusFailure(details);
+                // Finish offscreen placement only. Every later event still has to qualify.
+                if (Review == null) Review = details;
+            }
         }
 
         public void Dispose()
