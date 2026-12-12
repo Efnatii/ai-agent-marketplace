@@ -1,6 +1,7 @@
+import { DOMParser as LocalParser } from "./vendor/linkedom.mjs";
 import { allowedPage } from "./bridge-contract.mjs";
-import { extractResults } from "./serp-dom.mjs?v=1.7.1";
-import { runRendered } from "./rendered.mjs?v=1.7.1";
+import { extractResults } from "./serp-dom.mjs?v=1.7.2";
+import { runRendered } from "./rendered.mjs?v=1.7.2";
 import { parsePatents, patentRequest } from "./patents.mjs";
 
 const searchHosts = ["https://www.google.com/*", "https://news.google.com/*", "https://yandex.ru/*",
@@ -61,7 +62,7 @@ export async function readPatentTab(tabId, url, limit) {
 }
 
 async function getTabs(patterns) {
-  try { return await chrome.tabs.query(patterns ? { url: patterns } : {}); }
+  try { return await boundedRead(chrome.tabs.query(patterns ? { url: patterns } : {}), 1250); }
   catch { return undefined; }
 }
 
@@ -115,9 +116,10 @@ async function renderedSearch(job, url) {
   const unavailable = { status: "hidden_render_unavailable", results: [] };
   const [tab] = await getTabs(new URL(url).origin + "/*") ?? [];
   if (!tab) {
-    if (!["chat", "ai_mode", "shopping"].includes(job.mode) || !await ensureOffscreen()) return unavailable;
+    if (!["chat", "ai_mode", "shopping"].includes(job.mode) || !await boundedRead(ensureOffscreen(), 2200).catch(() => false)) return unavailable;
     try {
-      const result = await chrome.runtime.sendMessage({ target:"search-frame", job, address:url });
+      const result = await boundedRead(chrome.runtime.sendMessage({ target:"search-frame", job, address:url }),
+        job.mode === "shopping" ? 20500 : 50500);
       return result?.status ? { ...result, hidden_transport:"offscreen_frame" } : unavailable;
     } catch { return unavailable; }
   }
@@ -138,6 +140,7 @@ async function renderedSearch(job, url) {
       frame.id = id;
       frame.tabIndex = -1;
       frame.setAttribute("aria-hidden", "true");
+      frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms");
       frame.style.cssText = "position:fixed;left:-5000px;top:0;width:1024px;height:768px;opacity:0;pointer-events:none";
       let poll;
       const finish = ready => {
@@ -203,7 +206,7 @@ export async function searchWithoutTab(job, url) {
     try {
       if (!await boundedRead(ensureOffscreen(),3000)) throw new Error("parser_start");
       const result = await boundedRead(chrome.runtime.sendMessage({ target: "search-offscreen", provider: job.provider,
-        mode: job.mode, limit: job.limit, address: page.address, html: page.html }),4000);
+        mode: job.mode, limit: job.limit, address: page.address, html: page.html }),3500);
       if (job.mode === "ai_overview" && ["loading", "javascript_required"].includes(result?.status)) return renderedSearch(job, url);
       if (job.provider === "google-search" && (result?.status === "javascript_required" ||
           (["maps", "shopping", "lens"].includes(job.mode) && result?.status === "loading"))) {
@@ -219,13 +222,28 @@ export async function searchWithoutTab(job, url) {
   const [existing] = await getTabs(searchHosts) ?? [];
   if (existing) {
     try {
-      const [packet] = await chrome.scripting.executeScript({
+      const [packet] = await boundedRead(chrome.scripting.executeScript({
         target: { tabId: existing.id }, func: extractResults, args,
-      });
+      }), 4000);
       if (packet?.result) return enrich(packet.result, "existing_tab");
     } catch {}
   }
-  return { status: "hidden_parser_unavailable", results: [] };
+  // No tab or offscreen reply after upgrade. Use the same non-executing
+  // parser as direct mode, but keep the profile marker inside the worker.
+  // Never fetch again or submit a chat prompt on this path.
+  try {
+    const mime = new URL(page.address).pathname === "/rss/search" ? "text/xml" : "text/html";
+    const document = new LocalParser().parseFromString(page.html, mime);
+    const result = extractResults(job.mode, job.limit, document, page.address);
+    if (["loading","javascript_required"].includes(result.status) &&
+        (job.mode === "ai_overview" || (job.provider === "google-search" &&
+          (result.status === "javascript_required" || ["maps","shopping","lens"].includes(job.mode))))) {
+      return renderedSearch(job, page.address);
+    }
+    return enrich(result, "extension_fetch");
+  } catch {
+    return { status: "hidden_parser_unavailable", results: [] };
+  }
 }
 
 export async function watchTabs(run) {

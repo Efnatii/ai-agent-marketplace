@@ -119,8 +119,15 @@ export async function askAssistant(prompt, limit = 5, continuing = false, frameI
   input.focus({ preventScroll: true });
   const view = document.defaultView;
   if (input.tagName === "TEXTAREA") {
-    Object.getOwnPropertyDescriptor(view.HTMLTextAreaElement.prototype, "value").set.call(input, prompt);
-    input.dispatchEvent(new view.InputEvent("input", { bubbles: true, inputType: "insertText", data: prompt }));
+    // Let the active editor deliver its normal editing events. A page may
+    // update its draft before the handler that sends messages has mounted.
+    if (!google && !offscreen && document.activeElement === input && input.matches(".AliceInput-Textarea")) {
+      document.execCommand("insertText", false, prompt);
+    }
+    if (!read()) {
+      Object.getOwnPropertyDescriptor(view.HTMLTextAreaElement.prototype, "value").set.call(input, prompt);
+      input.dispatchEvent(new view.InputEvent("input", { bubbles: true, composed: true, inputType: "insertText", data: prompt }));
+    }
   } else {
     document.execCommand("insertText", false, prompt);
     if (!read()) {
@@ -129,8 +136,9 @@ export async function askAssistant(prompt, limit = 5, continuing = false, frameI
     }
   }
   const enabled = button => visible(button) && !button.disabled && button.getAttribute("aria-disabled") !== "true";
-  let send, candidate;
-  for (let attempt = 0; attempt < 20; attempt++) {
+  const settle = !google && input.matches("textarea.AliceInput-Textarea") ? 1350 : 0;
+  let send, candidate, enabledSince;
+  for (let attempt = 0; attempt < 28; attempt++) {
     await wait(170);
     if (input !== editor() || read() !== normalize(prompt) || busy()) return fail("chat_write_failed");
     send = undefined;
@@ -142,7 +150,8 @@ export async function askAssistant(prompt, limit = 5, continuing = false, frameI
       if (send) break;
     }
     send ??= [...input.closest("form")?.querySelectorAll("button[type=submit]") ?? []].find(enabled);
-    if (send && send === candidate) break;
+    if (send && send === candidate && Date.now() - enabledSince >= settle) break;
+    if (send !== candidate) enabledSince = Date.now();
     candidate = send;
     send = undefined;
   }

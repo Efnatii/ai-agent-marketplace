@@ -26,11 +26,12 @@ const env = { ...process.env, CODEX_SEARCH_TEST_PROTOCOL:"1", CODEX_HOME: home }
 const marketplace = "efnatii-ai-agent-marketplace";
 const ids = ["google-search", "yandex-search"];
 const shared = ["browser.mjs", "report.mjs", "serp-dom.mjs", "search-mcp.mjs", "bridge-client.mjs", "bridge-contract.mjs",
-  "relay.mjs", "extension/manifest.json", "extension/background-1.7.1.mjs", "extension/worker.mjs", "extension/popup.html",
+  "relay.mjs", "extension/manifest.json", "extension/background-1.7.2.mjs", "extension/worker.mjs", "extension/tab-operations.mjs", "extension/popup.html",
   "extension/popup.mjs", "extension/popup.css", "extension/icon.png", "extension/bridge-contract.mjs",
   "extension/serp-dom.mjs", "extension/google-accounts.mjs", "extension/hidden-search.mjs",
   "extension/offscreen.html", "extension/offscreen.mjs", "extension/yandex-accounts.mjs",
-  "extension/assistant.mjs", "extension/patents.mjs", "extension/rendered.mjs", "extension/frame-client.js", "direct.mjs", "vendor/linkedom.mjs", "vendor/linkedom.LICENSE"];
+  "extension/assistant.mjs", "extension/patents.mjs", "extension/rendered.mjs", "extension/frame-client.js", "direct.mjs",
+  "extension/vendor/linkedom.mjs", "extension/vendor/linkedom.LICENSE"];
 const versions = new Map();
 const packages = new Map();
 let app;

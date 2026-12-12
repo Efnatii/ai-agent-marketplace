@@ -236,7 +236,20 @@ export function extractResults(mode, limit, document = globalThis.document, addr
         const url = safeUrl(tile.getAttribute("data-lpage") || anchor?.getAttribute("href"));
         if (!url || /(^|\.)google\.[a-z.]+$/iu.test(new URL(url).hostname)) continue;
         const img = tile.querySelector("img");
-        const title = text(tile, 250) || flatten(img?.alt ?? anchor?.getAttribute("aria-label"), 250);
+        // DOMParser has no layout. Preserve boundaries between the site and
+        // heading without inserting spaces inside highlighted inline words.
+        const titleNode = tile.querySelector("h3, [role=heading]") ?? tile;
+        let label;
+        if (parsedPage) {
+          const copy = titleNode.cloneNode(true);
+          for (const tag of copy.querySelectorAll("script, style, [hidden], [aria-hidden=true]")) tag.remove();
+          for (const block of copy.querySelectorAll("div, p, br, h3, [role=heading]")) {
+            block.before(" ");
+            block.after(" ");
+          }
+          label = flatten(copy.textContent, 250);
+        } else label = text(titleNode, 250);
+        const title = label || flatten(img?.alt ?? anchor?.getAttribute("aria-label"), 250);
         if (title && (img || tile.hasAttribute("data-lpage"))) add({ title, url, thumbnail_url: media(img) });
       }
     }

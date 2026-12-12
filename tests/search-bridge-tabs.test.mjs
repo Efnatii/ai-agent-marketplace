@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { tabOperations } from "../plugins/google-search/extension/tab-operations.mjs";
 import { bridgeJob } from "../plugins/google-search/bridge-contract.mjs";
 import { parsePage } from "../plugins/google-search/direct.mjs";
 import { parsePatents, patentRequest } from "../plugins/google-search/extension/patents.mjs";
@@ -38,6 +39,66 @@ const url = "https://www.google.com/search?q=Python";
 const { openSearchTab, search } = await import("../plugins/google-search/extension/worker.mjs");
 const { watchTabs } = await import("../plugins/google-search/extension/hidden-search.mjs");
 
+test("An unanswered Yandex tab request releases the queue and cleans up only its own late tab", async t => {
+  const prior = {tabs:chrome.tabs,scripting:chrome.scripting,local:chrome.storage.local};
+  t.after(()=>{chrome.tabs=prior.tabs; chrome.scripting=prior.scripting; chrome.storage.local=prior.local;});
+  const accounts = [{login:"first",index:0},{login:"second",index:1}];
+  const storage = {yandexAccounts:accounts,yandexAccount:0};
+  chrome.storage.local = {get:async()=>storage,set:async values=>Object.assign(storage,values)};
+  const page = "https://yandex.ru/user-id";
+  let creates=0, scripts=0, late, current;
+  const removed=[];
+  chrome.scripting = {executeScript:async()=>{scripts++;}};
+  chrome.tabs = {create:()=>{ creates++; return new Promise(resolve=>{late=resolve;}); },
+    get:async()=>({url:current}),remove:async id=>removed.push(id)};
+  for (const [id,address] of [[15,page],[16,"https://ya.ru/"]]) {
+    current=address;
+    await refreshYandexAccounts(1,tabOperations(45));
+    assert.notEqual(storage.yandexRefreshStatus,"pending");
+    assert.equal(storage.yandexAccount,null);
+    assert.deepEqual(storage.yandexAccounts,accounts);
+    late({id});
+    await new Promise(resolve=>setImmediate(resolve));
+  }
+  assert.equal(creates,2);
+  assert.equal(scripts,0);
+  assert.deepEqual(removed,[15]);
+  chrome.tabs.create=async()=>({id:21});
+  chrome.tabs.get=async()=>({url:page,status:"complete"});
+  chrome.scripting.executeScript=async()=>[{result:{current:"first",accounts}}];
+  await refreshYandexAccounts();
+  assert.equal(storage.yandexAccount,0);
+  assert.equal(storage.yandexRefreshStatus,"ok");
+  assert.deepEqual(removed,[15,21]);
+});
+
+test("An uncertain Yandex activation never triggers another click or a stale success", async t => {
+  const prior = {tabs:chrome.tabs,scripting:chrome.scripting,local:chrome.storage.local};
+  t.after(()=>{chrome.tabs=prior.tabs; chrome.scripting=prior.scripting; chrome.storage.local=prior.local;});
+  const accounts=[{login:"first",index:0},{login:"second",index:1}];
+  const storage={yandexAccounts:accounts,yandexAccount:0};
+  const removed=[];
+  let activations=0,late,updates=0;
+  chrome.storage.local={get:async()=>storage,set:async values=>Object.assign(storage,values)};
+  chrome.tabs={create:async()=>({id:77}),get:async()=>({url:"https://yandex.ru/user-id",status:"complete"}),
+    update:async()=>{updates++;},remove:async id=>removed.push(id)};
+  chrome.scripting={executeScript:async ({args})=>{
+    if(!args[0])return [{result:{accounts,current:"first"}}];
+    activations++;
+    return new Promise(resolve=>{late=resolve;});
+  }};
+  await refreshYandexAccounts(1,tabOperations(1350));
+  assert.equal(activations,1);
+  assert.equal(storage.yandexRefreshStatus,"failed");
+  assert.equal(storage.yandexAccount,null);
+  late([{result:{accounts,current:"second"}}]);
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(activations,1);
+  assert.equal(updates,0);
+  assert.equal(storage.yandexAccount,null);
+  assert.deepEqual(removed,[77]);
+});
+
 test("a suspended document cannot indefinitely block later requests", async () => {
   await assert.rejects(boundedRead(new Promise(()=>{}),25),/render_timeout/);
   assert.equal(await boundedRead(Promise.resolve("ready"),100),"ready");
@@ -52,7 +113,7 @@ test("a lost parser response after upgrade reuses HTML exactly once, with no sec
   chrome.tabs={query:async()=>[{id:6}]};
   const page="https://yandex.ru/search/?text=Python";
   chrome.scripting={executeScript:async()=>{fetches++;return [{result:{address:page,html:"<p>Python</p>"}}]}};
-  chrome.runtime={getURL:x=>"chrome-extension://test/"+x,getManifest:()=>({version:"1.7.1"}),getContexts:async()=>[],
+  chrome.runtime={getURL:x=>"chrome-extension://test/"+x,getManifest:()=>({version:"1.7.2"}),getContexts:async()=>[],
     sendMessage:async msg=>{
       assert.equal(msg.html,"<p>Python</p>");
       if(++parses===1)throw Error("receiving end does not exist");
@@ -443,6 +504,15 @@ test("Google video duration is scoped to one player and does not pick timestamps
   assert.deepEqual(result.results.map(r=>r.duration),["2:02:21","6:14:07","30:42",undefined,undefined]);
   const display=searchReport("search","google-search",{video_duration:"long"},{...result,mode:"videos"});
   assert.ok(display.includes("2:02:21")&&display.includes("время не указано"));
+});
+
+test("Lens keeps the site separate from a title even in a document without layout", () => {
+  const page='<html><body><main><div data-lpage="https://timeweb.com/article"><img alt="">'+
+    '<div>Timeweb</div><div>Как установить <b>Py</b>thon</div></div>'+
+    '<div data-lpage="https://example.org/article"><img alt=""><div>Источник</div>'+
+    '<h3>Заголовок</h3></div></main></body></html>';
+  const result=parsePage("lens",2,page,"https://www.google.com/search?udm=26&q=Python");
+  assert.deepEqual(result.results.map(r=>r.title),["Timeweb Как установить Python","Заголовок"]);
 });
 
 test("Google image cards distinguish sources, lazy previews and real originals", () => {

@@ -1,4 +1,4 @@
-import { DOMParser } from "./vendor/linkedom.mjs";
+import { DOMParser } from "./extension/vendor/linkedom.mjs";
 import { allowedPage } from "./bridge-contract.mjs";
 import { extractResults } from "./serp-dom.mjs";
 import { parsePatents, patentRequest } from "./extension/patents.mjs";

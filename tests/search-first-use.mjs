@@ -25,9 +25,14 @@ export function assess({kind,start,calls,answer,finish}) {
     const loaded = report.match(/расширение ([\d.]+)/u)?.[1];
     const bundled = report.match(/(?:В комплекте версия |Расширение )(\d+\.\d+\.\d+)(?:\.| ещё не загружено)/u)?.[1];
     const expected = kind==="pool" ? "mcp__google_search__capabilities" : "mcp__yandex_search__capabilities";
+    const pending = /ещё не загружено|Перезагрузите/iu.test(report);
+    const reader = report.match(/Модуль Яндекс ID — (\d+\.\d+\.\d+)/u)?.[1];
+    const action = /перезагруз/iu.test(answer);
     const valid = tool===expected && active && slots(report)==="№0,№1,№2" && !links(answer).length &&
       slots(report)===slots(answer) && answer.replaceAll("*","").match(/выбран\s*[:—-]?\s*(№\d+)/iu)?.[1]===active &&
-      [plugin,loaded,bundled].every(v=>v && answer.includes(v)) && /перезагруз/iu.test(answer);
+      [plugin,loaded,bundled ?? loaded,reader ?? loaded].every(v=>v && answer.includes(v)) &&
+      (!/ещё не загружено/iu.test(report) || Boolean(bundled)) &&
+      (pending ? action : !/перезагрузите|нужна перезагрузка|надо перезагрузить/iu.test(answer));
     return {status:valid?(count===1?"first":"multiple"):"insufficient",count,matched:valid?3:0,
       callSeconds:seconds(start,at),resultSeconds:valid?seconds(start,received):null,totalSeconds:seconds(start,finish)};
   }
@@ -98,8 +103,11 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {
       if(r.kind==="pool" || r.kind==="yandex-pool") {
         assert.notEqual(assess({...r,kind:r.kind==="pool"?"yandex-pool":"pool"}).status,"first");
         assert.notEqual(assess({...r,answer:r.answer.replaceAll("№2","№3")}).status,"first");
-        assert.notEqual(assess({...r,answer:r.answer.replace(/выбран\s*[:—-]?\s*№0/iu,"выбран №1")}).status,"first");
-        assert.notEqual(assess({...r,answer:r.answer.replaceAll(/перезагруз/giu,"")}).status,"first");
+        const other = r.calls[0].report.includes("№0 (выбран)") ? "№1" : "№0";
+        assert.notEqual(assess({...r,answer:r.answer.replaceAll("*","").replace(/выбран\s*[:—-]?\s*№\d+/iu,"выбран "+other)}).status,"first");
+        const pending = /ещё не загружено|Перезагрузите/iu.test(r.calls[0].report);
+        const wrongAction = pending ? r.answer.replaceAll(/перезагруз/giu,"") : r.answer+" Перезагрузите расширение.";
+        assert.notEqual(assess({...r,answer:wrongAction}).status,"first");
         continue;
       }
       // Reusing the same report link twice or a guessed address must fail.

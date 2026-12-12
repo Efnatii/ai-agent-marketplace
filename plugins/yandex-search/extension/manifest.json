@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Поисковый мост Codex",
-  "version": "1.7.1",
+  "version": "1.7.2",
   "description": "Возвращает выдачу Google и Яндекса из выбранного профиля браузера в Codex.",
   "minimum_chrome_version": "120",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAu3DPemw4FLmR/5GuEezDQ6zgEFJ3kNpPiFkcsn9EyPWP9mkrLvyBW8rZebhmCUf5jREdeEcPGK+lZtE4v8XjN2ioG3Oxacmoy5S8zTx9sVlnuFLvsT2VHVZJScQYPehhQwJ3cG5k73085XzD2JQTSTFpRrrsBXCeYb+sIFnOH6oTEQJ5WlXVZyJJY9fjkqbllKH9pT/XA8AWe2Bx3ey1BasClQKaz188EiqhboVO5pWUF4bZtJbZICIXfeFxaBJDhG+zTSOKoZ0GhUAwJ5MnAz3TjawP0ekFaTmZ3hdJMnXJ8Oh0KXebnOqAsMLAs3Yk4gmJzCn9jZ3l+pkDKm+e9QIDAQAB",
@@ -22,7 +22,7 @@
     "resources": ["rendered.mjs", "serp-dom.mjs", "assistant.mjs"],
     "matches": ["https://www.google.com/*", "https://alice.yandex.ru/*", "https://gemini.google.com/*"]
   }],
-  "background": { "service_worker": "background-1.7.1.mjs", "type": "module" },
+  "background": { "service_worker": "background-1.7.2.mjs", "type": "module" },
   "action": { "default_title": "Поисковый мост Codex", "default_popup": "popup.html", "default_icon": "icon.png" },
   "icons": { "128": "icon.png" }
 }

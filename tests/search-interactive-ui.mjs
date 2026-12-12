@@ -75,7 +75,8 @@ try{
         '<textarea class="AliceInput-Textarea"></textarea>';
       const path=google?"/app/test-flow":"/test-flow";
       return render((history?answer("54"):"")+'<main>'+input+'<button aria-label="Отправить">Send</button></main>'+
-        '<script>document.querySelector("button").onclick=()=>{const t=document.querySelector("textarea,[role=textbox]");'+
+        '<script>if(window!==top && window.open("about:blank","_blank"))throw Error("unexpected popup");'+
+        'document.querySelector("button").onclick=()=>{const t=document.querySelector("textarea,[role=textbox]");'+
         'if ((t.value??t.textContent).trim()!=='+JSON.stringify(history?"Какое слово?":"Запомни кедр. Сколько будет 45 плюс 9?")+
         ')return;fetch("/count");t.value="";t.innerText="";window.history.replaceState(null,"","'+path+'");'+
         'document.body.insertAdjacentHTML("beforeend",'+JSON.stringify(answer(history?"кедр":"54"))+');};</script>');
@@ -98,6 +99,7 @@ try{
     return render('<a aria-label="Google Account: Test ('+user+'@example.org)">Profile</a>'+turn("36")+
       '<textarea class="ITIRGe" placeholder="Задайте вопрос">'+(scenario==="draft"?"написано":"")+'</textarea>'+
       '<button aria-label="Отправить">Send</button><script>'+
+      'if(window!==top && window.open("about:blank","_blank"))throw Error("unexpected popup");'+
       'const u=new URL(location.href);const prior=u.searchParams.has("mstk");u.searchParams.set("mstk","thread-private");'+
       'u.searchParams.set("mtid","stable-id");history.replaceState(null,"",u);'+
       'document.querySelector("button").onclick=()=>{if(prior&&document.querySelector("textarea").value==="Какое слово?"){'+

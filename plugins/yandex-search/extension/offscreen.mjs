@@ -1,5 +1,5 @@
 import { allowedPage, bridgeJob } from "./bridge-contract.mjs";
-import { extractResults } from "./serp-dom.mjs?v=1.7.1";
+import { extractResults } from "./serp-dom.mjs?v=1.7.2";
 
 // Use an extension-owned document when the user has no page from this
 // origin. Respect the site's embedding policy. Never open a tab on failure.
@@ -14,6 +14,7 @@ function loadFrame(job, address, reply) {
     return;
   }
   const frame = document.createElement("iframe");
+  frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms");
   frame.width = "1280";
   frame.height = "900";
   let connected, done = false;

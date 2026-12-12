@@ -1,5 +1,5 @@
-import { extractResults } from "./serp-dom.mjs?v=1.7.1";
-import { askAssistant } from "./assistant.mjs?v=1.7.1";
+import { extractResults } from "./serp-dom.mjs?v=1.7.2";
+import { askAssistant } from "./assistant.mjs?v=1.7.2";
 
 // All DOM operations below run in the actual page, or its dedicated child frame.
 // Never re-submit when a navigation or a transport failure makes delivery uncertain.

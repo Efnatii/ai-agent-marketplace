@@ -117,8 +117,9 @@ try {
         '<main><textarea class="AliceInput-Textarea">'+(draft?'user draft':'')+'</textarea>'+
         '<button class="StandaloneOknyx StandaloneOknyx_arrow" aria-label="Отправить" data-testid="oknyx">Send</button></main>'+
         '<script>const input=document.querySelector("textarea"),button=document.querySelector("button");'+
+        'input.addEventListener("input",()=>setTimeout(()=>{input.dataset.ready="yes"},1000));'+
         'button.onclick=()=>console.log("test-alice-click");'+
-        'setTimeout(()=>{input.onkeydown=event=>{if(event.key!=="Enter"||!input.value)return;event.preventDefault();console.log("test-alice-submit");'+
+        'setTimeout(()=>{input.onkeydown=event=>{if(event.key!=="Enter"||!input.value||!input.dataset.ready)return;event.preventDefault();console.log("test-alice-submit");'+
         'const u=document.createElement("div");u.className="Message_from_user";u.innerHTML="<p class=FuturisMarkdown>user echo</p>";document.body.appendChild(u);'+
         'input.value="";window.history.replaceState(null,"","/test-thread");'+
         'setTimeout(()=>document.body.insertAdjacentHTML("beforeend",'+JSON.stringify(answer+(history?'янтарь':'17')+'</p></div></div>')+'),250);'+
@@ -281,6 +282,16 @@ try {
   if(process.env.SEARCH_TEST_PREVIEW)await menu.screenshot({path:process.env.SEARCH_TEST_PREVIEW,fullPage:true});
   assert.doesNotMatch(JSON.stringify(idPool),/first|second|third|Same Name|yapic|uid=/u);
   assert.equal(switches,4);
+  const loseParser = process.argv.includes("--lost-parser");
+  if (loseParser) await worker.evaluate(() => {
+    const send = chrome.runtime.sendMessage.bind(chrome.runtime);
+    self.lostParserReplies = 0;
+    chrome.runtime.sendMessage = (...args) => {
+      if (args[0]?.target !== "search-offscreen") return send(...args);
+      self.lostParserReplies++;
+      return Promise.reject(new Error("Parser reply lost during upgrade"));
+    };
+  });
   const verify=async index=>{
     const pages=created;
     const packet=await call("search",{query:"Python",mode:"web",visibility:"hidden",yandex_account:index,limit:1});
@@ -290,7 +301,13 @@ try {
     console.log("Profile search",index,data.status,data.hidden_transport,data.results?.length,data.account_verified);
     return packet.structuredContent;
   };
-  assert.equal((await verify(1)).account_verified,true);
+  const firstProfile = await verify(1);
+  assert.equal(firstProfile.account_verified,true);
+  if (loseParser) {
+    assert.equal(firstProfile.hidden_transport,"extension_fetch");
+    assert.equal(await worker.evaluate(() => self.lostParserReplies),2);
+    console.log("Lost both runtime replies: parsed the existing document in the worker");
+  }
   assert.equal((await verify(2)).status,"yandex_switch_required");
   for (const index of [2,0,1]) {
     slowChange=index===2;
