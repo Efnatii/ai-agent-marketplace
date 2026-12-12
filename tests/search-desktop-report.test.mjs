@@ -56,6 +56,10 @@ for (const id of ["google-search", "yandex-search"]) {
       assert.equal(replies.length,requests.length);
       assert.doesNotMatch(replies[0].instructions,/output_format|raw/u);
       assert.equal(replies[1].tools.length,6);
+      const view=replies[1].tools.find(t=>t.name==="capabilities");
+      assert.match(view.description,/номера аккаунтов, выбранный профиль, версии плагина/u);
+      assert.match(view.description,/без поиска, открытия вкладки, переключения и обновления списка/u);
+      assert.match(replies[1].tools.find(t=>t.name==="refresh_accounts").description,/без обновления используйте capabilities/u);
       assert.match(replies[1].tools.find(t=>t.name==="search").description,/mode=ai_overview и visibility=hidden/u);
       assert.match(replies[1].tools.find(t=>t.name==="search_link").description,/без запроса к сайту/u);
       assert.ok(replies[2].content[0].text.includes("Версия плагина — "+packageVersion));

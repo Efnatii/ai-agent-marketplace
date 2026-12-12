@@ -6,7 +6,7 @@ import { bridgeHealth, bridgeSearch } from "./bridge-client.mjs";
 import { maxGoogleAccount, searchVisibilities } from "./bridge-contract.mjs";
 import { operations, searchReport } from "./report.mjs";
 import extension from "./extension/manifest.json" with { type: "json" };
-const version = "1.11.4";
+const version = "1.11.5";
 // Only a separately launched test process may expose machine-readable results.
 // In the desktop app a structured result creates a second, visible JSON panel.
 const testProtocol = process.env.CODEX_SEARCH_TEST_PROTOCOL === "1";
@@ -253,7 +253,8 @@ export function plugin(provider) {
   }, ["query"]);
   const tools = {
     capabilities: {
-      description: `Проверить, доступен ли браузер для работы с «${title}» без ключа, и выяснить поддерживаемые режимы.`,
+      description: `Показать номера аккаунтов, выбранный профиль, версии плагина «${title}» и расширения, доступные режимы и состояние подключения. ` +
+        "Вызов без параметров читает текущие данные без поиска, открытия вкладки, переключения и обновления списка.",
       inputSchema: schema({}),
       async handle() {
         const bridge = await bridgeHealth();
@@ -275,7 +276,7 @@ export function plugin(provider) {
       },
     },
     refresh_accounts: {
-      description: "Обновить список аккаунтов через временную вкладку и получить номера профилей." +
+      description: "Обновить список аккаунтов через временную вкладку. Для просмотра без обновления используйте capabilities." +
         (id === "yandex-search" ? " С явно переданным номером меняет активный Яндекс ID в браузере." : ""),
       inputSchema: schema(id === "yandex-search" ? { yandex_account: {
         type:"integer", minimum:0, maximum:9, description:"Только по просьбе сменить профиль. Номер из последнего списка Яндекс ID.",
@@ -417,7 +418,8 @@ export function plugin(provider) {
           protocol : "2025-11-25",
         capabilities: { tools: {} },
         serverInfo: { name: id, title, version },
-        instructions: "Для получения выдачи вызовите search с query. Если нужна лишь ссылка на поиск, достаточно search_link. Предварительные вызовы не нужны. " +
+        instructions: "Для выдачи вызовите search с query, для ссылки без поиска — search_link. " +
+          "Для просмотра аккаунтов и версий без вкладки вызовите capabilities без параметров. " +
           "Для отчёта задайте короткий заголовок report_title и пояснение comment. " + displayHint + " " +
           "При отказе или нехватке ссылок укажите, сколько получено. Адрес из собственного запроса не является находкой.",
       };

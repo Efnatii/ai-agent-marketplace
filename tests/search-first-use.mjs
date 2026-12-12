@@ -10,21 +10,23 @@ const metadata = kind => kind === "patents" ? /\b[A-Z]{2}\d[A-Z0-9._-]*\b/gu : /
 
 export function assess({kind,start,calls,answer,finish}) {
   const count = calls.length;
-  if (!count || !answer) return {status:"interrupted",count};
+  if (!answer) return {status:"interrupted",count};
+  if (!count) return {status:"no_call",count,totalSeconds:seconds(start,finish)};
   // The host may print the entire MCP envelope or append {} after a good card.
   // Grade what the user saw, even when the final answer itself is correct.
   if (calls.some(({report})=>/^\s*[\[{]|\{\s*\}\s*$|"(?:structuredContent|isError|content)"\s*:/u.test(report))) {
     return {status:"protocol_visible",count,totalSeconds:seconds(start,finish)};
   }
-  if (kind === "pool") {
+  if (kind === "pool" || kind === "yandex-pool") {
     const {report,tool,at,received}=calls[0];
     const slots = text => [...new Set(text.match(/№\d+/gu) ?? [])].sort().join(",");
     const active = report.match(/(№\d+) \(выбран\)/u)?.[1];
     const plugin = report.match(/(?:плагин |Версия плагина — )(\d+\.\d+\.\d+)/u)?.[1];
     const loaded = report.match(/расширение ([\d.]+)/u)?.[1];
     const bundled = report.match(/(?:В комплекте версия |Расширение )(\d+\.\d+\.\d+)(?:\.| ещё не загружено)/u)?.[1];
-    const valid = tool==="mcp__google_search__capabilities" && active && slots(report)==="№0,№1,№2" && !links(answer).length &&
-      slots(report)===slots(answer) && answer.replaceAll("*","").match(/выбран\s+(№\d+)/iu)?.[1]===active &&
+    const expected = kind==="pool" ? "mcp__google_search__capabilities" : "mcp__yandex_search__capabilities";
+    const valid = tool===expected && active && slots(report)==="№0,№1,№2" && !links(answer).length &&
+      slots(report)===slots(answer) && answer.replaceAll("*","").match(/выбран\s*[:—-]?\s*(№\d+)/iu)?.[1]===active &&
       [plugin,loaded,bundled].every(v=>v && answer.includes(v)) && /перезагруз/iu.test(answer);
     return {status:valid?(count===1?"first":"multiple"):"insufficient",count,matched:valid?3:0,
       callSeconds:seconds(start,at),resultSeconds:valid?seconds(start,received):null,totalSeconds:seconds(start,finish)};
@@ -84,7 +86,7 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {
   assert.ok(source.length,"Empty agent log");
   assert.equal(new Set(source.map(r=>r.id)).size,source.length,"Duplicate agent session");
   for (const r of source) {
-    assert.ok(["docs","maps","videos","news","patents","link","overview","pool"].includes(r.kind));
+    assert.ok(["docs","maps","videos","news","patents","link","overview","pool","yandex-pool"].includes(r.kind));
     const a=assess(r);
     console.log(r.kind,r.version,a.status,a.count,a.matched??0,a.resultSeconds??"—",a.totalSeconds??"—");
     if (a.status!=="first") process.exitCode=2;
@@ -93,9 +95,10 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {
         const calls=r.calls.map(c=>({...c,report:wrap(c.report)}));
         assert.equal(assess({...r,calls}).status,"protocol_visible");
       }
-      if(r.kind==="pool") {
+      if(r.kind==="pool" || r.kind==="yandex-pool") {
+        assert.notEqual(assess({...r,kind:r.kind==="pool"?"yandex-pool":"pool"}).status,"first");
         assert.notEqual(assess({...r,answer:r.answer.replaceAll("№2","№3")}).status,"first");
-        assert.notEqual(assess({...r,answer:r.answer.replace(/выбран\s+№0/iu,"выбран №1")}).status,"first");
+        assert.notEqual(assess({...r,answer:r.answer.replace(/выбран\s*[:—-]?\s*№0/iu,"выбран №1")}).status,"first");
         assert.notEqual(assess({...r,answer:r.answer.replaceAll(/перезагруз/giu,"")}).status,"first");
         continue;
       }
