@@ -310,6 +310,8 @@ sealed class Counter : Window
     private static void Main(string[] args)
     {
         if (args.Length == 1 && args[0] == "--exit-before-window") ExitForStartupCheck(37);
+        bool slowReview = args.Length == 1 && args[0] == "--slow-review";
+        if (slowReview) System.Threading.Thread.Sleep(26000);
         if (args.Length == 1 && args[0] == "--launch-child")
         {
             using (var current = Process.GetCurrentProcess())
@@ -347,6 +349,12 @@ sealed class Counter : Window
                 error.Handled = true;
                 app.Shutdown(1);
             };
+        }
+        if (slowReview)
+        {
+            var lifetime = new DispatcherTimer { Interval = TimeSpan.FromSeconds(15) };
+            lifetime.Tick += delegate { lifetime.Stop(); app.Shutdown(0); };
+            lifetime.Start();
         }
         Environment.ExitCode = app.Run(window);
     }

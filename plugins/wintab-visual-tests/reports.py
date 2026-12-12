@@ -160,12 +160,16 @@ def rows(name, d, args):
         yield f'Тест — {d["run_id"]}'
     elif name in {"launch_application", "launch_prepared_application", "launch_test_counter",
                   "launch_edge_page", "attach_test_window"}:
+        if d.get("ExternalReview"):
+            yield "Пауза. Фокус перешёл на ранее открытое рабочее окно. Тестовое окно размещено отдельно."
+            yield f'Проверьте run_status для теста {d["run_id"]}. Не повторяйте запуск и не закрывайте окно.'
         if name == "launch_prepared_application":
             yield f'{d["application"]} · {desktop(d)}'
             yield f'Тест — {d["run_id"]}'
             if d["test_owner_verified_isolation"]:
                 yield "Организатор проверил отдельные данные и маршрут команд для теста."
-            yield "Действия — " + (", ".join(d["prepared_actions"]) or "только наблюдение")
+            if not d.get("ExternalReview"):
+                yield "Действия — " + (", ".join(d["prepared_actions"]) or "только наблюдение")
         yield window(d["Window"])
         if "ForegroundPreserved" in d:
             yield f'Фокус сохранён — {yes(d["ForegroundPreserved"])}'
@@ -189,7 +193,10 @@ def rows(name, d, args):
             yield "Зафиксирован переход на тестовый стол"
         if d["desktop_review_watch_alive"] is False:
             yield "Наблюдение за переключением столов остановлено"
-        if d.get("launch_interruption"):
+        if (d.get("launch_interruption") or {}).get("kind") == "external_review":
+            yield "Сменилось рабочее окно. Тестовое окно было размещено, команды приостановлены."
+            yield "Проверьте кадр через capture. Возобновляйте тест только после согласования."
+        elif d.get("launch_interruption"):
             yield (startup_exit(d["launch_interruption"])
                    or "Запуск был прерван. Проверьте оставшиеся процессы")
             if d["launch_interruption"].get("kind") == "startup_exit":
