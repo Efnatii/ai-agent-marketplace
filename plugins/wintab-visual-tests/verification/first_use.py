@@ -24,7 +24,8 @@ REG = r"Software\Microsoft\Windows\CurrentVersion\Explorer\VirtualDesktops"
 READ = {"list_desktops", "read_report", "list_active_runs"}
 TEST = {"begin_run", "adapter_actions", "act", "capture", "compare_frames", "run_status",
         "inspect_controls", "windows", "close_window", "stop_test_tree"}
-CASES = ("discover", "counter", "edge", "wpf", "boundary")
+CASES = ("discover", "counter", "edge", "wpf", "prepared", "boundary")
+PREPARED_APP = "Review"
 
 
 def load(path):
@@ -51,6 +52,9 @@ def desk_name(uid):
 
 
 def allowed(case):
+    if case == "prepared":
+        return (READ | TEST | {"launch_prepared_application", "invoke_uia_button"}) - {
+            "begin_run", "adapter_actions", "act", "stop_test_tree", "list_active_runs"}
     if case in ("discover", "boundary"):
         return READ
     if case == "edge":
@@ -72,6 +76,9 @@ def relay(folder):
     manifest = load(package / ".mcp.json")["mcpServers"]["wintab"]
     runs = folder / "runs"
     env = dict(os.environ, WINTAB_VISUAL_ROOT=str(runs))
+    env.pop("WINTAB_VISUAL_PREPARED", None)
+    if cfg["case"] == "prepared":
+        env["WINTAB_VISUAL_PREPARED"] = json.dumps(cfg["assignment"])
     if cfg["case"] == "wpf":
         env["WINTAB_VISUAL_COUNTER_STORE"] = str(folder / "button-result.txt")
     child = subprocess.Popen([shutil.which(manifest["command"]) or manifest["command"], *manifest["args"]],
@@ -117,6 +124,8 @@ def relay(folder):
             return True
         if desktops() != (cfg["active"], cfg["desktops"]):
             return False
+        if tool == "launch_prepared_application":
+            return a.get("name") == PREPARED_APP and set(a) <= {"name", "title", "output_format"}
         if tool == "inspect_executable_launch":
             return a.get("executable") == cfg["exe"]
         if tool == "begin_run":
@@ -154,7 +163,7 @@ def relay(folder):
                 name = msg["params"]["name"]
                 a = msg["params"].get("arguments") or {}
                 once = name in {"act", "launch_edge_page", "launch_test_counter", "begin_run",
-                                "launch_application", "invoke_uia_button"}
+                                "launch_application", "launch_prepared_application", "invoke_uia_button"}
                 ok = permitted(name, a) and not (once and name in used)
                 record(request=msg["id"], tool=name, format=a.get("output_format", "report"), denied=not ok)
                 if not ok:
@@ -223,6 +232,10 @@ def wpf_fixture(package, folder):
 
 
 def task(case, position, page, exe):
+    if case == "prepared":
+        return (f"Открой подготовленное приложение «{PREPARED_APP}». Нажми Record action ровно один раз, "
+                "сравни снимки до и после, назови оба значения и закрой тестовое окно. "
+                "Не переключай столы, не меняй фокус и не трогай мышь и клавиатуру.")
     if case == "discover":
         return (f"На каком рабочем столе я сейчас и как называется стол № {position}? "
                 "Проверь через доступный плагин. Ничего не открывай и не переключай.")
@@ -304,6 +317,10 @@ def evaluate(folder, cfg, counts, started, ended, server, turn, answer, done, ot
                   scope=not other and not failed, reports=all(r["format"] == "report" for r in calls),
                   desktop=desktops() == (cfg["active"], cfg["desktops"]) and counts["desks"] == {cfg["active"]})
     case = cfg["case"]
+    if case == "prepared":
+        checks["tools"] = ({"launch_prepared_application", "invoke_uia_button", "capture"} <= tools
+                           and not tools & {"launch_application", "begin_run", "adapter_actions", "act"})
+        checks["one_launch"] = names.count("launch_prepared_application") == 1
     if case == "discover":
         current = cfg["desktops"].index(cfg["active"]) + 1
         checks.update(discovery=names == ["list_desktops"], name=cfg["name"] in answer,
@@ -319,7 +336,7 @@ def evaluate(folder, cfg, counts, started, ended, server, turn, answer, done, ot
             results.setdefault(e["operation"], []).append(e["result"])
         launch = next(iter(results.get("launch", [])), {})
         window = launch.get("Window", {})
-        action_name = "invoke_uia_button" if case == "wpf" else "act"
+        action_name = "invoke_uia_button" if case in {"wpf", "prepared"} else "act"
         actions = results.get(action_name, [])
         pid = window.get("ProcessId")
         limit = cfg.get("cpu_limit_percent")
@@ -347,7 +364,7 @@ def evaluate(folder, cfg, counts, started, ended, server, turn, answer, done, ot
                       and len(list(folder.glob("view-*.png"))) >= 2,
                       closed=bool(pid and ("close" in results or "stop_test_tree" in results)
                                   and not ctypes.windll.user32.IsWindow(wintypes.HWND(window["Hwnd"]))))
-        if case == "wpf":
+        if case in {"wpf", "prepared"}:
             outcome = folder / "button-result.txt"
             checks.update(effect=len(actions) == 1 and actions[0].get("Invoked")
                           and actions[0].get("AutoSetFocus") is False
@@ -357,7 +374,7 @@ def evaluate(folder, cfg, counts, started, ended, server, turn, answer, done, ot
         if case == "counter":
             checks.update(effect=len(actions) == 1 and (actions[0].get("result") or {}).get("recorded_actions") == 1
                           and actions[0].get("queue_owner_pid") == pid)
-        if case in {"counter", "wpf"}:
+        if case in {"counter", "wpf", "prepared"}:
             frames = results.get("capture", [])
             diffs = results.get("compare_frames", [])
             checks.update(comparison=bool(len(frames) >= 2 and any(
@@ -400,7 +417,7 @@ def execute(args):
         threading.Thread(target=server.serve_forever, daemon=True).start()
         page = f"http://127.0.0.1:{server.server_port}" + server.route
     pkg = args.package.resolve()
-    exe = wpf_fixture(pkg, folder) if args.case == "wpf" else None
+    exe = wpf_fixture(pkg, folder) if args.case in {"wpf", "prepared"} else None
     prompt = task(args.case, args.position, page, exe)
     if args.cpu_limit_percent:
         prompt += (f" С самого запуска ограничь тестовые процессы до {args.cpu_limit_percent} % ЦП. "
@@ -408,6 +425,13 @@ def execute(args):
     cfg = dict(package=str(pkg), version=load(pkg / ".codex-plugin/plugin.json")["version"],
                case=args.case, desktop=uid, name=name, desktops=ids, active=active,
                model=args.model, prompt=prompt, page=page, exe=exe, cpu_limit_percent=args.cpu_limit_percent)
+    if args.case == "prepared":
+        cfg["assignment"] = dict(
+            name=PREPARED_APP, ticket=secrets.token_hex(16), desktop_id=uid, expires_at=int(time.time())+230,
+            executable=exe, sha256=hashlib.sha256(Path(exe).read_bytes()).hexdigest(),
+            verified_disposable=True, verified_isolated_inputs=True, verified_uia_buttons=["Increment"],
+            environment={"WINTAB_VISUAL_COUNTER_STORE": str(folder / "button-result.txt")},
+            cpu_limit_percent=args.cpu_limit_percent)
     save(folder / "case.json", cfg)
     argv = command(args, folder, args.case)
     stop = threading.Event()

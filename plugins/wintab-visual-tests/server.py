@@ -26,18 +26,27 @@ from desktop_backend import (
 )
 from review_hold import review_held, review_hold_path, visit_hold_path
 from reports import ReportingMCP, read_report
+from prepared_launch import ENV as PREPARED_ENV, PreparedLaunch
 from wgc_capture import capture_graphics
 
 
+prepared = PreparedLaunch.from_environment()
+start_hint = (
+    f'Use launch_prepared_application with name "{prepared.spec.name}" to open the assigned test once. '
+    'It selects an existing desktop and returns run_id. Do not start a separate run. '
+    if prepared else
+    "Start with list_desktops. Copy the inactive desk's short code into begin_run(desktop_id). "
+)
 mcp = ReportingMCP(
     "WinTab Visual Tests",
     instructions="Test explicitly launched Windows GUI instances on a visible Task View desktop. "
                  "Use pause_for_review before asking the user to switch. A visit to the test desktop holds the run "
                  "until resume_run. Only the user switches desktops. "
-                 "Start with list_desktops. Copy the inactive desk's short code into begin_run(desktop_id). "
+                 + start_hint +
                  "Use the returned test ID as run_id. Verify the effect in the same window before closing it. "
                  "In chat omit output_format, including for read_report. Raw mode exposes JSON to the user.",
 )
+mcp.prepared = prepared
 mcp.tool()(read_report)
 owned_runs: list[str] = []
 owned_runs_lock = Lock()
@@ -82,7 +91,13 @@ def list_desktops() -> dict[str, Any]:
             code = uid[:8].lower()
             # Never redirect a previous code after removal, reordering or a prefix collision.
             item["code"] = code if desktop_codes.setdefault(code, uid) == uid else uid
-    return {"active": state["Active"], "build": f'{state["Build"]}.{state["UpdateBuild"]}', "desktops": desks}
+    result = {"active": state["Active"], "build": f'{state["Build"]}.{state["UpdateBuild"]}', "desktops": desks}
+    if prepared:
+        result["assigned_application"] = prepared.spec.name
+        result["assigned_desktop"] = str(prepared.spec.desktop_id)
+        if prepared.run_id:
+            result["run_id"] = prepared.run_id
+    return result
 
 
 def desktop_name(desktop: str) -> str | None:
@@ -221,7 +236,8 @@ def launch_application(
     if not directory.is_absolute() or not directory.is_dir():
         raise DesktopError("working_directory must be an existing absolute folder.")
     overrides = dict(environment or {})
-    seen = {"wintab_visual_action_dir", "wintab_visual_action_pipe", "wintab_visual_target_desktop"}
+    seen = {"wintab_visual_action_dir", "wintab_visual_action_pipe", "wintab_visual_target_desktop",
+            PREPARED_ENV.casefold()}
     for name, value in overrides.items():
         key = name.casefold()
         if not name or "=" in name or "\0" in name or "\0" in value or key in seen:
@@ -284,6 +300,12 @@ def launch_application(
         save(folder, record)
         note(folder, "launch", result)
         return result
+
+
+if prepared:
+    @mcp.tool(description=start_hint)
+    def launch_prepared_application(name: str) -> dict[str, Any]:
+        return prepared.open(name, begin_run, launch_application)
 
 
 def build_test_window(run_id: str, name: str, source: str) -> Path:

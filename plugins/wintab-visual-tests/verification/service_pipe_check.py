@@ -10,11 +10,14 @@ from uuid import uuid4
 
 import pywintypes
 import win32api
+import win32con
 import win32file
 import win32pipe
+import win32security
 import winerror
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from service_channel import TestServiceChannel
 from service_pipe import ServiceOutcomeUnknown, ServicePipe, ServiceRefused
 
 
@@ -76,11 +79,55 @@ def check_other_process(handle):
             assert child.stdout.read().strip() == b"no payload"
 
 
+def owner_only():
+    token = win32security.OpenProcessToken(win32api.GetCurrentProcess(), win32con.TOKEN_QUERY)
+    try:
+        user, _ = win32security.GetTokenInformation(token, win32security.TokenUser)
+    finally:
+        token.Close()
+    acl = win32security.ACL()
+    acl.AddAccessAllowedAce(win32security.ACL_REVISION, win32con.GENERIC_ALL, user)
+    attributes = pywintypes.SECURITY_ATTRIBUTES()
+    attributes.SECURITY_DESCRIPTOR.SetSecurityDescriptorDacl(True, acl, False)
+    return attributes
+
+
+def check_channel(handle):
+    with ThreadPoolExecutor(2) as pool:
+        for case in ("cancel", "different", "valid"):
+            with TestServiceChannel("WinTab.Test.", owner_only()) as channel:
+                address = endpoint()
+                if case == "valid":
+                    received = pool.submit(receive, listen(address))
+                job = pool.submit(channel.exchange, handle, handle, address, lambda: True,
+                                  [lambda frame: frame == b"approved"])
+                if case == "cancel":
+                    channel.cancel()
+                    with refused(TimeoutError):
+                        job.result(timeout=3)
+                    assert job.done() and not channel.records
+                    continue
+                if case == "different":
+                    with refused(pywintypes.error):
+                        win32pipe.CallNamedPipe(channel.address, b"other", 4096, 2000)
+                    with refused():
+                        job.result(timeout=3)
+                    assert channel.records[0]["reason"] == "Request does not match the authorized step"
+                    continue
+                assert win32pipe.CallNamedPipe(channel.address, b"approved", 4096, 2000) == b"saved"
+                job.result(timeout=3)
+                assert received.result(timeout=3) == b"approved"
+                assert len(channel.records) == 1 and channel.records[0]["confirmed"]
+                with refused():
+                    channel.exchange(handle, handle, address, lambda: True, [lambda _: True])
+
+
 def check():
     handle = win32api.GetCurrentProcess()
     with refused(ValueError):
         ServicePipe(handle, r"\\remote\pipe\x", lambda: True)
     check_other_process(handle)
+    check_channel(handle)
     with ThreadPoolExecutor(max_workers=1) as pool:
         for case in ("ok", "pause", "timeout"):
             address = endpoint()
@@ -101,7 +148,7 @@ def check():
                 else:
                     assert client.call(b"hello") == b"saved"
                     assert result.result(5) == b"hello"
-    print("Service pipe OK: local endpoint, wrong PID, pause, response, timeout, no replay")
+    print("Service pipe OK: local endpoint, wrong PID, pause, response, timeout, no replay, client channel")
 
 
 if __name__ == "__main__":
