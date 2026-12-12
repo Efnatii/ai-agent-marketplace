@@ -1646,7 +1646,7 @@ index 851dafb..6157e3e 100644
      await loadInitialState();
    } catch (error) {
 diff --git a/server/google_ai_scraper/app.py b/server/google_ai_scraper/app.py
-index 86f4fbe..b20ac0f 100644
+index 86f4fbe..0caab9c 100644
 --- a/server/google_ai_scraper/app.py
 +++ b/server/google_ai_scraper/app.py
 @@ -5,6 +5,7 @@ import time
@@ -1657,25 +1657,26 @@ index 86f4fbe..b20ac0f 100644
 
  from fastapi import FastAPI, HTTPException, Request
  from fastapi.middleware.cors import CORSMiddleware
-@@ -18,8 +19,11 @@ PARKED_THREAD_TTL = 1800  # closed-tab threads stay resumable by URL this long
+@@ -18,8 +19,12 @@ PARKED_THREAD_TTL = 1800  # closed-tab threads stay resumable by URL this long
  EXTENSION_RECENT_POLL_THRESHOLD = 75.0  # MV3 workers can sleep between alarm wakeups
  QUERY_TIMEOUT = 110.0  # seconds — covers MV3 wake latency plus background tab timeout
  IMAGE_QUERY_TIMEOUT = 220.0  # seconds — covers MV3 wake latency plus image generation
 +IMAGE_PICKUP_TIMEOUT = 25.0
 +IMAGE_OFFER_TTL = 6.0
++IMAGE_PREPARE_TIMEOUT = 35.0
  PENDING_MAX_WAIT = 20.0  # long-poll cap, below the MV3 30 s idle limit
  LOCALE_CODE = re.compile(r"[A-Za-z]{2,3}(-[A-Za-z0-9]{2,4})?")
 +ImageVisibility = Literal["auto", "visible", "hidden"]
 
 
  class Thread:
-@@ -62,11 +66,17 @@ class PendingQuery:
+@@ -62,11 +67,20 @@ class PendingQuery:
 
 
  class PendingImageQuery:
 -    __slots__ = ("query_id", "prompt", "event", "result")
 +    __slots__ = ("query_id", "prompt", "visibility", "event", "result", "offered_until",
-+                 "ticket", "accepted", "stage")
++                 "ticket", "accepted", "stage", "progress", "submit_gate", "recovered")
 
 -    def __init__(self, prompt: str):
 +    def __init__(self, prompt: str, visibility: ImageVisibility):
@@ -1685,11 +1686,14 @@ index 86f4fbe..b20ac0f 100644
 +        self.offered_until = 0.0
 +        self.ticket: str | None = None
 +        self.accepted = asyncio.Event()
++        self.progress = asyncio.Event()
++        self.submit_gate = False
++        self.recovered = False
 +        self.stage = "queued"
          self.event: asyncio.Event = asyncio.Event()
          self.result: dict | None = None
 
-@@ -82,6 +92,15 @@ work_available = asyncio.Event()  # wakes long-polling /pending
+@@ -82,6 +96,15 @@ work_available = asyncio.Event()  # wakes long-polling /pending
  # Shared state — image pipeline
  pending_image_queries: dict[str, PendingImageQuery] = {}
  image_queue: deque[PendingImageQuery] = deque()
@@ -1705,7 +1709,7 @@ index 86f4fbe..b20ac0f 100644
 
 
  async def _cleanup_expired_threads():
-@@ -171,6 +190,9 @@ async def version():
+@@ -171,6 +194,9 @@ async def version():
  @app.get("/health")
  async def health():
      extension_status, poll_age = _extension_poll_snapshot()
@@ -1715,18 +1719,19 @@ index 86f4fbe..b20ac0f 100644
      return {
          "status": "ok",
          "pending": len(pending_queries),
-@@ -179,8 +201,10 @@ async def health():
+@@ -179,8 +205,11 @@ async def health():
          "parked_threads": sum(1 for t in active_threads.values() if t.parked),
          "pending_images": len(pending_image_queries),
          "image_queue": len(image_queue),
 +        "image_stages": [job.stage for job in pending_image_queries.values()],
++        "image_preparation_retries": sum(job.recovered for job in pending_image_queries.values()),
          "extension_connected": extension_status == "connected",
          "extension_status": extension_status,
 +        "imagegen_extension_revision": revision,
          "last_poll_age_seconds": round(poll_age, 1) if poll_age is not None else None,
          "extension_recent_poll_threshold_seconds": EXTENSION_RECENT_POLL_THRESHOLD,
      }
-@@ -258,9 +282,14 @@ async def ask(
+@@ -258,9 +287,14 @@ async def ask(
 
 
  @app.get("/pending")
@@ -1743,7 +1748,7 @@ index 86f4fbe..b20ac0f 100644
 
      # Long-poll: hold the request until there is work or `wait` runs out.
      # A worker the browser suspended mid-poll has dropped the connection, so
-@@ -268,7 +297,7 @@ async def get_pending(request: Request, wait: float = 0):
+@@ -268,7 +302,7 @@ async def get_pending(request: Request, wait: float = 0):
      deadline = last_poll_time + min(max(wait, 0.0), PENDING_MAX_WAIT)
      while True:
          work_available.clear()
@@ -1752,7 +1757,7 @@ index 86f4fbe..b20ac0f 100644
              break
          remaining = deadline - time.monotonic()
          if remaining <= 0 or await request.is_disconnected():
-@@ -277,6 +306,8 @@ async def get_pending(request: Request, wait: float = 0):
+@@ -277,6 +311,8 @@ async def get_pending(request: Request, wait: float = 0):
              await asyncio.wait_for(work_available.wait(), timeout=min(remaining, 1.0))
          except asyncio.TimeoutError:
              pass
@@ -1761,7 +1766,7 @@ index 86f4fbe..b20ac0f 100644
      last_poll_time = time.monotonic()
 
      # Drain close_queue
-@@ -301,12 +332,23 @@ async def get_pending(request: Request, wait: float = 0):
+@@ -301,12 +337,26 @@ async def get_pending(request: Request, wait: float = 0):
          }
 
      # Then image generation queries
@@ -1772,6 +1777,9 @@ index 86f4fbe..b20ac0f 100644
 +        if imagegen_ack:
 +            # Keep the offer until receipt. Only the current ticket may start Google.
 +            iq.ticket = uuid.uuid4().hex
++            # Only verified clients block the Google click until /image_receipt
++            # has accepted "submitting". Never retry an unknown client's work.
++            iq.submit_gate = imagegen_revision == "2.12.12"
 +            iq.offered_until = time.monotonic() + IMAGE_OFFER_TTL
 +            iq.stage = "offered"
 +        else:
@@ -1787,7 +1795,7 @@ index 86f4fbe..b20ac0f 100644
              "close_threads": threads_to_close,
          }
 
-@@ -331,20 +373,56 @@ async def post_result(query_id: str, payload: ResultPayload):
+@@ -331,20 +381,78 @@ async def post_result(query_id: str, payload: ResultPayload):
  # --- Image generation pipeline ---
 
 
@@ -1811,6 +1819,7 @@ index 86f4fbe..b20ac0f 100644
 +        iq.stage = "accepted"
 +    elif receipt.stage != "accepted":
 +        iq.stage = receipt.stage
++        iq.progress.set()
 +    return {"status": "ok"}
 +
 +
@@ -1838,7 +1847,28 @@ index 86f4fbe..b20ac0f 100644
 +    deadline = time.monotonic() + IMAGE_QUERY_TIMEOUT
      try:
 -        await asyncio.wait_for(iq.event.wait(), timeout=IMAGE_QUERY_TIMEOUT)
-+        await asyncio.wait_for(iq.accepted.wait(), timeout=min(IMAGE_PICKUP_TIMEOUT, IMAGE_QUERY_TIMEOUT))
++        while True:
++            await asyncio.wait_for(iq.accepted.wait(), timeout=min(IMAGE_PICKUP_TIMEOUT, max(0.0, deadline - time.monotonic())))
++            if not iq.submit_gate:
++                break
++            try:
++                await asyncio.wait_for(iq.progress.wait(), timeout=min(IMAGE_PREPARE_TIMEOUT, max(0.0, deadline - time.monotonic())))
++                break
++            except asyncio.TimeoutError:
++                # The receipt handler and this transition run on the same loop.
++                # Check once more at the deadline, then fence the old ticket
++                # before making a single replacement available, with no await.
++                if iq.progress.is_set() or iq.event.is_set() or iq.stage != "accepted":
++                    break
++                if iq.recovered or time.monotonic() >= deadline:
++                    raise HTTPException(503, "image_preparation_timeout: браузер не подготовил Холст, запрос не отправлен")
++                iq.recovered = True
++                iq.accepted.clear()
++                iq.ticket = uuid.uuid4().hex
++                iq.offered_until = 0.0
++                iq.stage = "queued"
++                image_queue.append(iq)
++                work_available.set()
 +        await asyncio.wait_for(iq.event.wait(), timeout=max(0.0, deadline - time.monotonic()))
      except asyncio.TimeoutError:
 -        raise HTTPException(504, _extension_timeout_message())
@@ -1848,7 +1878,7 @@ index 86f4fbe..b20ac0f 100644
      finally:
          pending_image_queries.pop(iq.query_id, None)
          try:
-@@ -374,11 +452,15 @@ async def generate_image(prompt: str):
+@@ -374,11 +482,16 @@ async def generate_image(prompt: str):
 
 
  @app.post("/image_result/{query_id}")
@@ -1862,6 +1892,7 @@ index 86f4fbe..b20ac0f 100644
 +        raise HTTPException(409, "image query not owned by this receiver")
 +    if iq.event.is_set():
 +        return {"status": "ok"}
++    iq.progress.set()
      iq.result = payload.model_dump()
      iq.event.set()
      return {"status": "ok"}
