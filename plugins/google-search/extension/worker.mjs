@@ -162,6 +162,7 @@ export async function search(job) {
   let url = new URL(job.url);
   let account;
   let expectedProfile;
+  let profileRows;
   if (job.provider === "google-search") {
     const { googleAccounts = [], googleAccount } = await chrome.storage.local.get(["googleAccounts", "googleAccount"]);
     account = job.google_account ?? googleAccount ?? undefined;
@@ -173,6 +174,7 @@ export async function search(job) {
     const { yandexAccounts = [], yandexAccount, yandexRefreshStatus } =
       await chrome.storage.local.get(["yandexAccounts", "yandexAccount", "yandexRefreshStatus"]);
     account = job.yandex_account ?? yandexAccount ?? undefined;
+    profileRows = yandexAccounts;
     expectedProfile = yandexAccounts.find(profile => profile.index === account)?.login?.toLowerCase();
     if (account !== undefined) {
       if (!yandexAccounts.some(profile => profile.index === account)) {
@@ -199,7 +201,13 @@ export async function search(job) {
       ? { ...await searchWithoutTab(job, url.href), visibility }
       : await searchTab(job, url, visibility);
     if (job.mode === "news") response = await searchNewsFeed(job, url, response);
-    const { location, localProfile, ...result } = response;
+    const { location, ...result } = response;
+    let { localProfile } = result;
+    delete result.localProfile;
+    if (profileRows && localProfile?.startsWith("@yapic:")) {
+      const matching = profileRows.filter(row => row.avatar === localProfile.slice(7));
+      localProfile = matching.length === 1 ? matching[0].login : undefined;
+    }
     if (localProfile && expectedProfile) {
       if (localProfile !== expectedProfile) {
         return { status: job.provider === "google-search" ? "google_account_mismatch" : "yandex_switch_required",

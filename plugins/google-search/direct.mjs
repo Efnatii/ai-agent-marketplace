@@ -50,7 +50,17 @@ export async function directSearch(provider, address, args) {
       if (!allowedPage(provider, target.href)) return failure("direct_unavailable");
       if (target.hostname === "consent.google.com") return failure("consent_required");
       if (/^(accounts|passport)\./u.test(target.hostname)) return failure("sign_in_required");
-      const response = await fetch(target, { signal, redirect: "manual", credentials: "omit" });
+      const options = { signal, redirect: "manual", credentials: "omit" };
+      let response;
+      try {
+        response = await fetch(target, options);
+      } catch (error) {
+        // A public RSS GET can fail before connecting. Keep the original overall
+        // deadline and never retry an HTTP response or a provider challenge.
+        if (redirects || args.mode !== "news" || signal.aborted ||
+            !["UND_ERR_CONNECT_TIMEOUT", "ETIMEDOUT"].includes(error.cause?.code)) throw error;
+        response = await fetch(target, options);
+      }
       if (response.status >= 300 && response.status < 400 && response.headers.has("location")) {
         await response.body?.cancel();
         target = new URL(response.headers.get("location"), target);

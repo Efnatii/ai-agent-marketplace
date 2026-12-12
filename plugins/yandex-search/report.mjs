@@ -210,7 +210,8 @@ export function searchReport(tool, provider, args, data) {
   if (data.tab_check?.created === 0 && data.tab_check?.new_tabs === 0) notes.push("Новых вкладок не было.");
   else if (data.tab_check?.created || data.tab_check?.new_tabs) notes.push("Во время запроса браузер зарегистрировал новые вкладки.");
   const account = data.google_account ?? data.yandex_account;
-  if (account !== undefined && data.account_verified) notes.push("Подтверждён аккаунт №" + account + ".");
+  if (account !== undefined && data.account_verified) notes.push(google ? "Подтверждён аккаунт №" + account + "." :
+    "Метка в выдаче совпала с профилем Яндекса №" + account + ".");
   else if (args.google_account !== undefined || args.yandex_account !== undefined) {
     if (data.status === "ok") notes.push("Запрошен аккаунт №" + (args.google_account ?? args.yandex_account) +
       ". На странице не удалось подтвердить профиль.");

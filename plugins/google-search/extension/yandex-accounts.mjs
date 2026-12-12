@@ -1,6 +1,83 @@
+// Serialized by Chrome. Read only the account widget, never another frame on the page.
+export function inspectIDWidget(login, expected) {
+  if (self === top || location.origin !== "https://yandex.ru" || location.pathname !== "/user-id") return;
+  function readWidget(body) {
+    const clean = value => String(value ?? "").replace(/[\u200b\u200e\u200f\ufeff]/gu, "").trim();
+    const handle = value => {
+      const raw = clean(value).split(/[•·]/u).at(-1).trim().toLowerCase();
+      const id = raw.replace(/@(?:ya\.ru|yandex\.(?:ru|com))$/u, "");
+      return /^(?=.*[a-z])[a-z0-9._-]{1,80}$/u.test(id) ? id : undefined;
+    };
+    const picture = img => {
+      try {
+        const url = new URL(img.src);
+        const match = url.pathname.match(/^\/get-yapic\/([1-9]\d*\/[a-z0-9_-]+)\//iu);
+        return url.hostname === "avatars.mds.yandex.net" && url.protocol === "https:" ? match?.[1] : undefined;
+      } catch { return undefined; }
+    };
+    const shown = el => el?.getClientRects().length > 0;
+    const root = body?.querySelector("[data-testid=auth]");
+    const label = root?.querySelector("[data-testid=user-login]");
+    const current = shown(label) && handle(label.innerText);
+    if (!current) return;
+    const primary = [...root.querySelectorAll("img[data-testid=avatar]")].find(el => !el.closest("a.UserItem"));
+    const accounts = [{ login:current, name:clean(root.querySelector(".UserId-FirstLine")?.innerText).slice(0,100) || current,
+      avatar:picture(primary) }];
+    const controls = new Map();
+    for (const link of root.querySelectorAll("a.UserItem[data-testid=user-item]")) {
+      if (!shown(link) || link.getAttribute("aria-disabled") === "true") continue;
+      const url = new URL(link.href);
+      if (url.origin !== "https://passport.yandex.ru" || url.pathname !== "/passport" || url.username || url.password ||
+          url.searchParams.get("mode") !== "embeddedauth" || url.searchParams.get("action") !== "change_default" ||
+          !/^\d+$/u.test(url.searchParams.get("uid") ?? "") || link.target !== "_parent") continue;
+      const parts = link.innerText.split(/\n/u).map(clean).filter(Boolean);
+      const login = handle(parts.at(-1));
+      if (!login || login === current || controls.has(login)) return;
+      controls.set(login, link);
+      accounts.push({login, name:parts.length > 1 ? parts[0].slice(0,100) : login,
+        avatar:picture(link.querySelector("img[data-testid=avatar]"))});
+    }
+    return {current, accounts, controls};
+  }
+  const data = readWidget(document.body);
+  if (!data) return;
+  const { current, accounts, controls } = data;
+  if (login && current !== login) {
+    if (expected !== current || !controls.has(login)) return { reason: "switch_required" };
+    controls.get(login).click();
+    return { switching: true };
+  }
+  return { current, accounts };
+}
+
+async function widgetProfiles(tabId, login) {
+  for (let attempt = 0; attempt < 18; attempt++) {
+    const packets = await chrome.scripting.executeScript({
+      target: { tabId, allFrames:true }, func: inspectIDWidget, args:[null,null],
+    }).catch(() => []);
+    const candidates = packets.filter(row => row.frameId > 0 && row.result?.current);
+    if (candidates.length > 1) return { reason: "profile_ui" };
+    const widget = candidates[0];
+    if (widget && (widget.result.accounts.length > 1 || attempt >= 6)) {
+      if (!login || widget.result.current === login) return widget.result;
+      if (!widget.documentId || !widget.result.accounts.some(row => row.login === login)) return {reason:"switch_required"};
+      // Act exactly once in the document we just inspected. A change can destroy
+      // its execution context. Verify on a fresh page even if no reply survived.
+      const [packet] = await chrome.scripting.executeScript({
+        target: { tabId, documentIds:[widget.documentId] }, func: inspectIDWidget,
+        args:[login, widget.result.current],
+      }).catch(() => []);
+      return packet?.result ?? { switching:true };
+    }
+    await new Promise(resolve=>setTimeout(resolve,250));
+  }
+  return {reason:"profile_ui"};
+}
+
 // A read-only probe of an existing page never interacts with its menu.
 export async function inspectProfiles(login, passive = false) {
-  if (!/^https:\/\/(?:www\.)?(?:ya\.ru|yandex\.ru|yandex\.com)$/u.test(location.origin)) return { reason: "profile_page" };
+  const identity = location.origin === "https://id.yandex.ru";
+  if (!identity && !/^https:\/\/(?:www\.)?(?:ya\.ru|yandex\.ru|yandex\.com)$/u.test(location.origin)) return { reason: "profile_page" };
   const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
   const shown = node => node?.getClientRects().length > 0;
   const byLogin = new Map();
@@ -23,7 +100,7 @@ export async function inspectProfiles(login, passive = false) {
     if (document.querySelector("#captcha-form, form[action*='/captcha'], [class*='CaptchaCheckbox']")) {
       return { reason: "blocked" };
     }
-    avatar = Array.from(document.querySelectorAll(
+    avatar = Array.from(document.querySelectorAll(identity ? "button.UserID-Account[aria-haspopup]" :
       "header [data-login], header [data-user-login], .legouser__current-account, .headline__personal-menu, .headline__personal-avatar, " +
       "[class*='UserPic'] a, [class*='UserPic'] button, a[aria-label*='Яндекс ID'], " +
       "button[aria-label*='Яндекс ID'], [data-testid='user-pic'], .user-pic, " +
@@ -38,6 +115,10 @@ export async function inspectProfiles(login, passive = false) {
     return { accounts: [] };
   }
   if (!avatar) return { reason: "profile_ui" };
+  if (identity) {
+    if (!passive && avatar.getAttribute("aria-expanded") !== "true") avatar.click();
+    return { widget:true };
+  }
   const primary = profile(avatar);
   if (primary) byLogin.set(primary.login, primary);
   const link = avatar.closest("a[href]");
@@ -55,6 +136,7 @@ export async function inspectProfiles(login, passive = false) {
     // The portal mounts asynchronously, sometimes after the avatar has finished loading.
     for (let attempt = 0; attempt < 20; attempt++) {
       await wait(200);
+      if (document.querySelector("iframe.UserWidget-Iframe, iframe[src^='https://yandex.ru/user-id']")) return {widget:true};
       const entries = menuEntries();
       if (entries.length && entries.some(e => profile(e) && (!login || profile(e).login === login))) {
         await wait(250);
@@ -136,7 +218,7 @@ export async function refreshYandexAccounts(index) {
           return { reason:"profile_page" };
         }
         if (/^https:\/\/passport\.yandex\.(ru|com)\//u.test(view.url)) return { accounts: [] };
-        if (/^https:\/\/(?:www\.)?(?:ya\.ru|yandex\.ru|yandex\.com)\//u.test(view.url) &&
+        if (/^https:\/\/(?:(?:www\.)?(?:ya\.ru|yandex\.ru|yandex\.com)|id\.yandex\.ru)\//u.test(view.url) &&
             (view.status === "complete" || attempt >= 10)) {
           // A new tab may briefly show a browser error document. Wait until it can
           // run a read-only probe before issuing the one allowed switch.
@@ -150,6 +232,7 @@ export async function refreshYandexAccounts(index) {
             const [packet] = await chrome.scripting.executeScript({
               target: { tabId: tab.id }, func: inspectProfiles, args: [target ?? null],
             });
+            if (packet?.result?.widget) return await widgetProfiles(tab.id, target);
             if (packet?.result) return packet.result;
             if (target) return { switching:true };
             reason = "profile_ui";
@@ -162,11 +245,17 @@ export async function refreshYandexAccounts(index) {
       }
       return { reason };
     };
-    tab = await chrome.tabs.create({ url: "https://ya.ru/", active: true }).catch(() => undefined);
+    let profilePage = "https://id.yandex.ru/";
+    tab = await chrome.tabs.create({ url: profilePage, active: true }).catch(() => undefined);
     let result = Number.isInteger(tab?.id) ? await inspect(login) : { reason:"profile_page" };
+    if (tab?.id && ["profile_page","profile_ui"].includes(result.reason)) {
+      profilePage = "https://ya.ru/";
+      await chrome.tabs.update(tab.id, { url:profilePage });
+      result = await inspect(login);
+    }
     if (result?.switching) {
       await pause(1300);
-      await chrome.tabs.update(tab.id, { url: "https://ya.ru/" });
+      await chrome.tabs.update(tab.id, { url:profilePage });
       result = await inspect();
     }
     if (!login && ["profile_page","profile_ui"].includes(result.reason)) {

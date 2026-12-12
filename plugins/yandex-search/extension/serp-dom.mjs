@@ -53,9 +53,19 @@ export function extractResults(mode, limit, document = globalThis.document, addr
       const current = document.querySelector("header [data-login], header [data-user-login], .legouser__current-account, " +
         ".headline__personal-menu, header [aria-label*='Яндекс ID'], header [aria-label*='Yandex ID']");
       const label = current?.getAttribute("aria-label") ?? "";
-      return (current?.getAttribute("data-login") || current?.getAttribute("data-user-login") ||
+      const login = (current?.getAttribute("data-login") || current?.getAttribute("data-user-login") ||
         label.match(/([\w.+-]+)@[\w.-]+\.[a-z]{2,}/iu)?.[1] ||
         label.match(/(?:Яндекс ID|Yandex ID)[:\s]+([a-z0-9._-]+)/iu)?.[1])?.toLowerCase();
+      if (login) return login;
+      // The signed-in desktop header also uses the picture displayed by
+      // Yandex ID. The last part of the URL only selects its render size.
+      const pic = document.querySelector(".HeaderUser_loggedIn .HeaderUser-Avatar img.UserPic-Image");
+      const address = safeUrl(pic?.getAttribute("src") || pic?.getAttribute("data-src"));
+      if (address) {
+        const url = new URL(address);
+        const ref = url.pathname.match(/^\/get-yapic\/([1-9]\d*\/[a-z0-9_-]+)\//iu)?.[1];
+        if (ref && url.origin === "https://avatars.mds.yandex.net") return "@yapic:" + ref;
+      }
     }
   }
   const inspect = (status, extra) => ({ status, location: location.href, results: rows,
