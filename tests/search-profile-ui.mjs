@@ -60,11 +60,39 @@ try {
   await request("initialize",{protocolVersion:"2025-06-18",capabilities:{},clientInfo:{name:"profile-ui",version:"1"}});
   server.stdin.write('{"jsonrpc":"2.0","method":"notifications/initialized"}\n');
   const call = (name,args={})=>request("tools/call",{name,arguments:{...args,output_format:"raw"}});
-  context=await chromium.launchPersistentContext(join(session,"profile"),{
+  const launchProfile=()=>chromium.launchPersistentContext(join(session,"profile"),{
     channel:"chromium",headless:true,viewport:{width:360,height:600},
     args:["--disable-extensions-except="+ext,"--load-extension="+ext,"--disable-background-networking",
       "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"],
   });
+  const upgrade=process.argv.find(arg=>arg.startsWith("--upgrade-from="))?.slice("--upgrade-from=".length);
+  const manifest=JSON.parse(await readFile(join(ext,"manifest.json"),"utf8"));
+  const entry="background-"+manifest.version+".mjs";
+  assert.equal(manifest.background.service_worker,entry);
+  assert.ok((await readFile(join(ext,entry),"utf8")).includes("worker.mjs?v="+manifest.version));
+  assert.ok((await readFile(join(ext,"worker.mjs"),"utf8")).includes("yandex-accounts.mjs?v="+manifest.version));
+  if(upgrade){
+    assert.ok(!cold);
+    const old=JSON.parse(await readFile(join(upgrade,"manifest.json"),"utf8"));
+    assert.notEqual(old.background.service_worker,entry);
+    assert.equal(old.key,manifest.key);
+    await cp(upgrade,ext,{recursive:true});
+    await writeFile(contract,original.replace("defaultPort = 15552","defaultPort = "+port));
+    context=await launchProfile();
+    const previous=context.serviceWorkers()[0]||await context.waitForEvent("serviceworker",{timeout:9000});
+    const panel=await context.newPage();
+    await panel.goto(new URL("popup.html",previous.url()).href);
+    await panel.waitForSelector("#dot[data-state=ready]");
+    await panel.evaluate(()=>chrome.storage.local.set({visibility:"hidden",yandexRefreshStatus:"profile_page",popupProvider:"yandex"}));
+    await panel.reload();
+    await panel.waitForSelector("#notice[data-error=true]");
+    await context.close();
+    context=null;
+    await cp(join(root,"extension"),ext,{recursive:true});
+    await writeFile(contract,original.replace("defaultPort = 15552","defaultPort = "+port));
+    console.log("Upgrade on the same path and profile from",old.version,"to",manifest.version);
+  }
+  context=await launchProfile();
   let current="first", switches=0, created=0, allowChange=true, delayed=false;
   let widget=false, marker="", duplicate=false;
   let useFrame=false, topReads=0, frameReads=0, slowChange=false;
@@ -120,6 +148,7 @@ try {
     return route.fulfill({contentType:"text/html",body:"<!doctype html><html><body>"+markup+"</body></html>"});
   });
   const worker=context.serviceWorkers()[0]||await context.waitForEvent("serviceworker",{timeout:9000});
+  assert.equal(new URL(worker.url()).pathname,"/"+entry);
   if (cold) {
     assert.equal((await call("capabilities")).structuredContent.bridge.status,"bridge_unavailable");
     const response=await call("refresh_accounts");
@@ -131,6 +160,16 @@ try {
   await menu.goto(new URL("popup.html",worker.url()).href);
   menu.setDefaultTimeout(11000);
   await menu.waitForSelector("#dot[data-state=ready]");
+  assert.equal(await menu.locator("#version").getAttribute("title"),"Меню "+manifest.version+" · Модуль Яндекс ID "+manifest.version);
+  const live=(await call("capabilities")).structuredContent.bridge;
+  assert.equal(live.extension_version,manifest.version);
+  assert.equal(live.profile_reader_version,manifest.version);
+  if(upgrade){
+    assert.equal(live.default_visibility,"hidden");
+    assert.equal(await menu.locator("#notice").getAttribute("data-error"),"true");
+    assert.equal(await menu.locator("#account-count").innerText(),"0");
+    assert.equal(await menu.locator('[data-provider="yandex"]').getAttribute("aria-pressed"),"true");
+  }
   await menu.locator('[data-provider="yandex"]').press("Enter");
   await menu.getByRole("button",{name:"Обновить аккаунты Яндекс"}).press("Enter");
   const selected = async n => {
@@ -142,6 +181,7 @@ try {
     }
   };
   await selected(0);
+  assert.equal(await menu.locator("#notice").getAttribute("data-error"),"false");
   assert.equal(switches,0);
   await menu.locator('.account-button[data-index="1"]').press("Enter");
   await selected(1);
@@ -194,6 +234,10 @@ try {
   assert.equal(idPool.refresh_status,"ok");
   assert.deepEqual([...idPool.accounts].sort(),[0,1,2]);
   assert.equal(idPool.current_account,1);
+  await menu.waitForFunction(()=>document.querySelectorAll(".account-button").length===3);
+  assert.equal(await menu.locator("#account-count").innerText(),"3");
+  assert.equal(await menu.locator("#notice").innerText(),"");
+  if(process.env.SEARCH_TEST_PREVIEW)await menu.screenshot({path:process.env.SEARCH_TEST_PREVIEW,fullPage:true});
   assert.doesNotMatch(JSON.stringify(idPool),/first|second|third|Same Name|yapic|uid=/u);
   assert.equal(switches,4);
   const verify=async index=>{

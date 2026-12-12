@@ -18,7 +18,7 @@ const refreshNotes = {
   empty: "В этом профиле нет распознанных аккаунтов. Проверьте вход в браузере.",
   failed: "Не удалось обновить список. Проверьте вход в профиле браузера и повторите обновление.",
   pending: "Обновление ещё идёт.", switch_required: "Подтвердите выбор аккаунта в меню Яндекс ID.",
-  profile_page: "Не удалось открыть профиль. Откройте ya.ru в подключённом браузере и обновите список.",
+  profile_page: "Браузер не открыл вкладку профиля. Откройте панель браузера и обновите список.",
   profile_ui: "На странице Яндекса не удалось определить активный аккаунт.",
   blocked: "Яндекс просит пройти проверку в браузере.",
 };
@@ -140,6 +140,10 @@ export function searchReport(tool, provider, args, data) {
       (bridge.extension_version ? ", расширение " + bridge.extension_version : ""),
       "• " + (bridge[key + "s"]?.length ? "Аккаунты — " : "") + slots(bridge[key + "s"], bridge[key]),
       "• По умолчанию — " + (access[bridge.default_visibility] ?? "Автоматически").toLowerCase());
+    if (!google && bridge.profile_reader_version) {
+      lines.push("• Модуль Яндекс ID — " + bridge.profile_reader_version +
+        (bridge.profile_reader_version === bridge.extension_version ? "" : ". Перезагрузите расширение."));
+    }
     if (!google && refreshNotes[bridge.yandex_refresh]) lines.push(refreshNotes[bridge.yandex_refresh]);
     if (google && data.ai_mode_imagegen_available) lines.push("• Доступен дополнительный мост ImageGen для AI Mode.");
     lines.push("", "Поиск через браузер", inventory.join(" · "), "", "Без аккаунта и расширения",

@@ -1,5 +1,5 @@
 import { allowedPage, bridgeJob, isAssistant, localEndpoint, protocolVersion } from "./bridge-contract.mjs";
-import { refreshYandexAccounts } from "./yandex-accounts.mjs";
+import { readerVersion, refreshYandexAccounts } from "./yandex-accounts.mjs?v=1.6.4";
 import { askAssistant, chatTarget, saveConversation } from "./assistant.mjs";
 import { scanGoogleAccounts } from "./google-accounts.mjs";
 import { searchWithoutTab, watchTabs, readPatentTab } from "./hidden-search.mjs";
@@ -258,7 +258,7 @@ async function poll() {
       }
       try {
         const { job } = await post("/extension/poll", { peer, busy: busy || Boolean(accountRefresh),
-          extensionVersion: chrome.runtime.getManifest().version,
+          extensionVersion: chrome.runtime.getManifest().version, readerVersion,
           googleAccounts: googleAccounts.map(account => account.index), googleAccount, visibility,
           yandexAccounts: yandexAccounts.map(account => account.index), yandexAccount, yandexRefreshStatus });
         if (job && !busy) void dispatch(peer, job, endpoint).catch(() => {});
@@ -297,8 +297,12 @@ async function discoverFromOpenTab() {
 }
 
 chrome.runtime.onMessage.addListener((message, sender, reply) => {
-  if (sender.id !== chrome.runtime.id || sender.url !== chrome.runtime.getURL("popup.html") ||
-      !["refresh-google-accounts", "refresh-yandex-accounts", "select-yandex-account"].includes(message?.type)) return;
+  if (sender.id !== chrome.runtime.id || sender.url !== chrome.runtime.getURL("popup.html")) return;
+  if (message?.type === "profile-reader-version") {
+    reply({ readerVersion });
+    return;
+  }
+  if (!["refresh-google-accounts", "refresh-yandex-accounts", "select-yandex-account"].includes(message?.type)) return;
   if (busy || accountRefresh) {
     reply({ accepted: false });
     return;

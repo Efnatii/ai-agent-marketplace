@@ -63,6 +63,7 @@ const server = createServer(async (request, response) => {
       status: connected.length === 1 ? "ready" : connected.length ? "multiple_extensions" : "extension_disconnected",
       extension_connected: connected.length === 1, connected_profiles: connected.length, port,
       extension_version: info.extensionVersion, google_accounts: info.googleAccounts, google_account: info.googleAccount,
+      profile_reader_version: info.readerVersion,
       yandex_accounts: info.yandexAccounts, yandex_account: info.yandexAccount,
       default_visibility: info.visibility, yandex_refresh: info.yandexRefreshStatus,
     }, isExtension);
@@ -112,6 +113,8 @@ const server = createServer(async (request, response) => {
           yandexRefreshStatus: ["pending", "ok", "empty", "failed", "switch_required", "blocked", "profile_page", "profile_ui"].includes(input.yandexRefreshStatus)
             ? input.yandexRefreshStatus : undefined,
           googleAccount: googleAccounts.includes(input.googleAccount) ? input.googleAccount : undefined,
+          readerVersion: typeof input.readerVersion === "string" && /^\d+\.\d+\.\d+$/u.test(input.readerVersion)
+            ? input.readerVersion : undefined,
           extensionVersion: typeof input.extensionVersion === "string" && /^\d+\.\d+\.\d+$/u.test(input.extensionVersion)
             ? input.extensionVersion : undefined });
         if (input.busy === true) return send(response, 200, { job: null }, true);

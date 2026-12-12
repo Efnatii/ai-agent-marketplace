@@ -68,8 +68,8 @@ async function renderAccounts() {
     empty: "Войдите в аккаунт и обновите список.",
     failed: "Не удалось обновить список. Проверьте вход и повторите попытку.",
     blocked: "Яндекс просит пройти проверку. Откройте ya.ru и обновите список после проверки.",
-    profile_page: "Не удалось открыть профиль. Откройте ya.ru в этом браузере и обновите список.",
-    profile_ui: "Не удалось прочитать профиль на ya.ru. Откройте Яндекс ID и проверьте вход.",
+    profile_page: "Браузер не открыл вкладку профиля. Откройте панель браузера и обновите список.",
+    profile_ui: "Не удалось прочитать список Яндекс ID. Проверьте вход и обновите список.",
     switch_required: "Смените профиль в Яндекс ID и обновите список.",
   };
   showMessage(messages[status] ?? (accounts.length ? "" : "Чтобы найти аккаунты, нажмите кнопку обновления."),
@@ -128,7 +128,14 @@ async function renderConnection() {
       label = "Мост недоступен. Проверьте настройки";
     }
   }
+  const version = chrome.runtime.getManifest().version;
+  const reader = await chrome.runtime.sendMessage({ type: "profile-reader-version" }).catch(() => undefined);
   if (id !== connectionId) return;
+  if (reader?.readerVersion !== version) {
+    state = "disconnected";
+    label = "Перезагрузите расширение";
+  }
+  el("version").title = "Меню " + version + " · Модуль Яндекс ID " + (reader?.readerVersion ?? "не ответил");
   el("dot").dataset.state = state;
   if (el("connection-text").textContent !== label) el("connection-text").textContent = label;
 }
