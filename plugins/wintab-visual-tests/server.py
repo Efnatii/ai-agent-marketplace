@@ -248,6 +248,45 @@ def launch_application(
         return result
 
 
+def build_test_window(run_id: str, name: str, source: str) -> Path:
+    """Compile a bundled WPF window inside a fresh run, without showing a console."""
+    with load_run(run_id) as (folder, record):
+        if record["process"] is not None or record.get("test_job") or review_held(folder, record) or record["state"] != "ready":
+            raise DesktopError("Use a ready test run without a launched process.")
+    plugin = Path(__file__).resolve().parent
+    executable = folder / f"{name}.exe"
+    csc = Path(os.environ["SystemRoot"]) / "Microsoft.NET/Framework64/v4.0.30319/csc.exe"
+    assemblies = csc.parent / "WPF"
+    references = [f"/r:{assemblies / name}" for name in
+                  ("WindowsBase.dll", "PresentationCore.dll", "PresentationFramework.dll", "UIAutomationTypes.dll")]
+    compiled = subprocess.run(
+        [str(csc), "/nologo", "/utf8output", "/target:winexe", "/r:System.Xaml.dll", "/r:System.Web.Extensions.dll",
+         *references, f"/out:{executable}", str(plugin / source)],
+        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=15,
+        creationflags=subprocess.CREATE_NO_WINDOW,
+    )
+    if compiled.returncode:
+        raise DesktopError(f"Could not build {name}: {compiled.stdout or compiled.stderr}")
+    shutil.copyfile(plugin / "verification/Counter.config", executable.with_suffix(".exe.config"))
+    return executable
+
+
+@mcp.tool()
+def launch_test_counter(run_id: str) -> dict:
+    """Open the bundled disposable WPF counter on a ready inactive Win+Tab desktop.
+
+    Call act(action="record_action") once and compare captures. For a manual
+    handoff call pause_for_review, then run_status and show the desktop name,
+    position, window title and a fresh capture. Keep the MCP server running.
+    """
+    executable = build_test_window(run_id, f"wintab-counter-{uuid4().hex[:8]}", "verification/Counter.cs")
+    return launch_application(
+        run_id, str(executable), background_start_confirmed=True, working_directory=str(executable.parent),
+        require_offscreen_start=True, enable_action_adapter=True,
+        clear_environment_prefixes=["WINTAB_VISUAL_COUNTER_"],
+    )
+
+
 @mcp.tool()
 def launch_edge_page(run_id: str, page: Annotated[str, Field(min_length=1, max_length=4000)]) -> dict:
     """Open a local HTML file or loopback test URL in a fresh Edge profile.
@@ -263,24 +302,9 @@ def launch_edge_page(run_id: str, page: Annotated[str, Field(min_length=1, max_l
     node = node_executable()
     plugin = Path(__file__).resolve().parent
     viewer_id = uuid4().hex[:8]
-    with load_run(run_id) as (folder, record):
-        if record["process"] is not None or record.get("test_job") or review_held(folder, record) or record["state"] != "ready":
-            raise DesktopError("Use a ready test run without a launched process.")
-    executable = folder / f"edge-review-{viewer_id}.exe"
+    executable = build_test_window(run_id, f"edge-review-{viewer_id}", "native/EdgeReviewWindow.cs")
+    folder = executable.parent
     output = folder / f"edge-{viewer_id}"
-    csc = Path(os.environ["SystemRoot"]) / "Microsoft.NET/Framework64/v4.0.30319/csc.exe"
-    assemblies = csc.parent / "WPF"
-    references = [f"/r:{assemblies / name}" for name in
-                  ("WindowsBase.dll", "PresentationCore.dll", "PresentationFramework.dll", "UIAutomationTypes.dll")]
-    compiled = subprocess.run(
-        [str(csc), "/nologo", "/utf8output", "/target:winexe", "/r:System.Xaml.dll", "/r:System.Web.Extensions.dll",
-         *references, f"/out:{executable}", str(plugin / "native/EdgeReviewWindow.cs")],
-        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=15,
-        creationflags=subprocess.CREATE_NO_WINDOW,
-    )
-    if compiled.returncode:
-        raise DesktopError(f"The Edge review window could not be built: {compiled.stdout or compiled.stderr}")
-    shutil.copyfile(plugin / "verification/Counter.config", executable.with_suffix(".exe.config"))
     launched = launch_application(
         run_id, str(executable), background_start_confirmed=True, working_directory=str(folder),
         require_offscreen_start=True, enable_action_adapter=True,
