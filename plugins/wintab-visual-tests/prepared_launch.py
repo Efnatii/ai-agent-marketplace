@@ -1,0 +1,149 @@
+"""A single application assigned by the trusted parent of a dedicated MCP process.
+
+No discovery in project files, no persistent registry, no tool for creating or editing
+launch permissions. The parent supplies an independently verified disposable configuration.
+"""
+from contextlib import contextmanager
+import hashlib
+import os
+from pathlib import Path
+import time
+from uuid import UUID
+
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
+
+from desktop_backend import DesktopError, ROOT
+
+ENV = "WINTAB_VISUAL_PREPARED"
+OPEN = "launch_prepared_application"
+PUBLIC = {"list_desktops", "read_report", OPEN}
+RUN_TOOLS = {
+    "run_status", "pause_for_review", "resume_run", "windows", "inspect_controls",
+    "start_window_show_watch", "window_show_events", "capture", "compare_frames", "close_window",
+}
+
+
+class Assignment(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True, hide_input_in_errors=True)
+    name: str = Field(pattern=r"^[\p{L}\p{N}][\p{L}\p{N} _.-]{0,62}$")
+    ticket: UUID
+    desktop_id: UUID
+    expires_at: int = Field(gt=0)
+    executable: str
+    sha256: str = Field(pattern="^[0-9a-f]{64}$")
+    verified_disposable: bool
+    verified_isolated_inputs: bool
+    arguments: list[str] | None = Field(default=None, max_length=60)
+    working_directory: str | None = None
+    window_class: str | None = None
+    hidden_window_min_size: tuple[int, int] | None = None
+    environment: dict[str, str] | None = Field(default=None, max_length=32)
+    clear_environment_prefixes: list[str] | None = Field(default=None, max_length=16)
+    cpu_limit_percent: int | None = Field(default=None, ge=1, le=100)
+    wait_seconds: int = Field(default=15, ge=2, le=35)
+    appcontainer: bool = False
+    less_privileged_appcontainer: bool = False
+    enable_native_edit_actions: bool = False
+    verified_native_combos: list[int] | None = Field(default=None, max_length=32)
+    verified_uia_buttons: list[str] | None = Field(default=None, max_length=32)
+    private_action_queue: bool = False
+
+    def launch_options(self):
+        return self.model_dump(exclude={"name", "ticket", "desktop_id", "expires_at", "sha256",
+                                        "verified_disposable", "verified_isolated_inputs"})
+
+
+@contextmanager
+def _checked_image(executable, digest):
+    """Hold a shared-read-only file handle from the hash check through launch."""
+    import ctypes as c
+    from ctypes import wintypes as w
+    import msvcrt
+
+    path = Path(executable)
+    if not path.is_absolute() or path.suffix.casefold() != ".exe" or path.resolve(strict=True) != path:
+        raise DesktopError("Проверьте полный путь к тестовому EXE.")
+    kernel = c.WinDLL("kernel32", use_last_error=True)
+    create = kernel.CreateFileW
+    create.argtypes = [w.LPCWSTR, w.DWORD, w.DWORD, w.LPVOID, w.DWORD, w.DWORD, w.HANDLE]
+    create.restype = w.HANDLE
+    handle = create(str(path), 0x80000000, 1, None, 3, 0, None)
+    if handle == w.HANDLE(-1).value:
+        raise DesktopError("Не удалось открыть тестовый EXE для проверки.")
+    try:
+        fd = msvcrt.open_osfhandle(handle, os.O_RDONLY | os.O_BINARY)
+    except BaseException:
+        kernel.CloseHandle(w.HANDLE(handle))
+        raise
+    with os.fdopen(fd, "rb") as image:
+        if hashlib.file_digest(image, "sha256").hexdigest() != digest:
+            raise DesktopError("Файл приложения изменился. Запуск отменён.")
+        yield
+
+
+class PreparedLaunch:
+    def __init__(self, spec):
+        self.spec = spec
+        self.run_id = None
+        self.claim = ROOT / ".prepared" / (spec.ticket.hex + ".used")
+        self.actions = []
+        if spec.enable_native_edit_actions:
+            self.actions.extend(["list_native_edits", "replace_native_edit_text"])
+        if spec.verified_native_combos:
+            self.actions.append("select_native_combo_item")
+        if spec.verified_uia_buttons:
+            self.actions.append("invoke_uia_button")
+        if spec.private_action_queue:
+            self.actions.extend(["adapter_actions", "act"])
+
+    @classmethod
+    def from_environment(cls):
+        source = os.environ.pop(ENV, None)
+        if source is None:
+            return None
+        try:
+            spec = Assignment.model_validate_json(source)
+        except ValidationError:
+            raise ValueError("Invalid WinTab assignment. Check the trusted launcher.") from None
+        if not spec.verified_disposable or not spec.verified_isolated_inputs or spec.name.strip() != spec.name:
+            raise ValueError("A disposable test with verified background startup and isolated inputs is required.")
+        return cls(spec)
+
+    def visible(self, tool):
+        return tool in PUBLIC or tool in RUN_TOOLS or tool in self.actions
+
+    def allowed(self, tool, args):
+        if tool == OPEN:
+            return set(args) == {"name"}
+        return tool in PUBLIC or (self.visible(tool) and self.run_id is not None
+                                  and args.get("run_id") == self.run_id)
+
+    def open(self, name, begin, launch):
+        spec = self.spec
+        if name != spec.name:
+            raise DesktopError("Приложение не назначено этому тестовому сеансу.")
+        if time.time() >= spec.expires_at:
+            raise DesktopError("Разрешение на запуск истекло.")
+        self.claim.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            # One attempt across all MCP sessions using the same test root.
+            with self.claim.open("x", encoding="ascii") as marker:
+                marker.write(str(int(time.time())))
+        except FileExistsError:
+            raise DesktopError("Запуск уже запрошен. Проверьте состояние исходного теста.") from None
+        with _checked_image(spec.executable, spec.sha256):
+            if time.time() >= spec.expires_at:
+                raise DesktopError("Разрешение на запуск истекло.")
+            run = begin(label=spec.name, desktop_id=spec.desktop_id)
+            self.run_id = run["run_id"]
+            try:
+                result = launch(run_id=self.run_id, background_start_confirmed=True,
+                                require_offscreen_start=True, isolate_process_tree=True,
+                                **spec.launch_options())
+            except Exception:
+                # Do not expose launch arguments, environment or nested tool errors.
+                raise DesktopError(f"Запуск не подтверждён. Проверьте run_status для теста {self.run_id}.") from None
+        return {**result, "run_id": self.run_id, "position": run["position"],
+                "desktop_name": run["desktop_name"], "application": spec.name,
+                "test_owner_verified_isolation": spec.verified_isolated_inputs,
+                "prepared_actions": self.actions}

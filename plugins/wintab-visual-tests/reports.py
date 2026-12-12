@@ -18,6 +18,7 @@ TITLES = {
     "list_desktops": "Рабочие столы Win+Tab",
     "begin_run": "Новый тест",
     "launch_application": "Запуск приложения",
+    "launch_prepared_application": "Запуск подготовленного приложения",
     "launch_test_counter": "Запуск тестового счётчика",
     "launch_edge_page": "Открытие страницы в Edge",
     "attach_test_window": "Подключение тестового окна",
@@ -126,6 +127,11 @@ def rows(name, d, args):
     if name == "inspect_executable_launch":
         yield from executable(d)
     elif name == "list_desktops":
+        if d.get("assigned_application"):
+            target = next((desktop(i) for i in d["desktops"] if i["id"] == d["assigned_desktop"]), "стол недоступен")
+            yield f'Подготовлено «{d["assigned_application"]}» · {target}'
+            if d.get("run_id"):
+                yield f'Тест — {d["run_id"]}'
         for item in d["desktops"]:
             yield (desktop(item) + (" · активен" if item["id"] == d["active"] else "")
                    + f' · код {item["code"]}')
@@ -135,7 +141,14 @@ def rows(name, d, args):
         if d.get("desktop_name_warning"):
             yield d["desktop_name_warning"]
         yield f'Тест — {d["run_id"]}'
-    elif name in {"launch_application", "launch_test_counter", "launch_edge_page", "attach_test_window"}:
+    elif name in {"launch_application", "launch_prepared_application", "launch_test_counter",
+                  "launch_edge_page", "attach_test_window"}:
+        if name == "launch_prepared_application":
+            yield f'{d["application"]} · {desktop(d)}'
+            yield f'Тест — {d["run_id"]}'
+            if d["test_owner_verified_isolation"]:
+                yield "Организатор проверил отдельные данные и маршрут команд для теста."
+            yield "Действия — " + (", ".join(d["prepared_actions"]) or "только наблюдение")
         yield window(d["Window"])
         if "ForegroundPreserved" in d:
             yield f'Фокус сохранён — {yes(d["ForegroundPreserved"])}'
@@ -296,7 +309,8 @@ def report(name, d, args):
             break
     if name == "list_desktops":
         details.extend(f'• Стол № {item["position"]} — {item["id"]}' for item in d["desktops"])
-    if name in {"launch_application", "launch_test_counter", "launch_edge_page", "attach_test_window"}:
+    if name in {"launch_application", "launch_prepared_application", "launch_test_counter",
+                "launch_edge_page", "attach_test_window"}:
         details.append(f'• Стол — {d["Window"]["Desktop"]}')
         if "ShellCloakAtPlacement" in d:
             details.append(f'• Маска скрытия при размещении — {d["ShellCloakAtPlacement"]}')
@@ -362,8 +376,12 @@ def failure(name, reason):
 class ReportingMCP(FastMCP):
     """Adapt only the external MCP boundary. Internal Python calls keep their data."""
 
+    prepared = None
+
     async def list_tools(self):
         tools = await super().list_tools()
+        if self.prepared:
+            tools = [t for t in tools if self.prepared.visible(t.name)]
         for tool in tools:
             tool.title = TITLES[tool.name]
             # Only raw mode has structuredContent. A published outputSchema
@@ -381,6 +399,8 @@ class ReportingMCP(FastMCP):
         args = dict(arguments)
         mode = args.pop("output_format", "report")
         title = args.pop("title", "")
+        if self.prepared and not self.prepared.allowed(name, args):
+            return failure(name, "Этот сеанс разрешает только назначенное приложение и его тест.")
         if mode not in ("report", "raw"):
             return failure(name, "Выберите формат report или raw.")
         if not isinstance(title, str) or len(title) > 120 or len(title.splitlines()) > 1:
