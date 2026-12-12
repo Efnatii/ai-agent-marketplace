@@ -31,7 +31,7 @@ codex plugin add imagegen@efnatii-ai-agent-marketplace
 
 Для запуска нужны Node.js 24 и Python 3.11+ с Pillow. Для запросов к провайдерам нужен curl, для локальной обработки видео и аудио — FFmpeg. В чате подключите «Генерация изображений» и укажите рецепт либо задачу. Профиль генератора и ключи настраиваются локально. [Подключение провайдера](plugins/imagegen/skills/imagegen/CONNECTION.md) · [Примеры JSON-рецептов](plugins/imagegen/skills/imagegen/references/mcp-pipelines.md)
 
-Сборка `2.3.10-public.1` выводит каталог доступных моделей OpenAI и принимает точный ID модели в обычном рецепте генерации. Для Google AI Search через встроенный браузер можно подключить расширение с автоматическим выбором «Холста». [Настройка Google AI Mode](docs/imagegen/google-ai-mode.md)
+Сборка `2.3.12-public.1` вызывает Google AI Search первым шагом и указывает рабочую папку сразу, если она ещё не настроена в Codex. Для Google AI Search можно выбрать видимое или фоновое открытие вкладки. На Windows локальный мост можно запускать при входе пользователя. Плагин также выводит каталог доступных моделей OpenAI и принимает точный ID модели для генерации или правки. [Установка и обновление Google AI Mode](docs/imagegen/google-ai-mode.md)
 
 Рецепт `polar-intro` в ImageGen `2.3.0-public.3` собирает заставку MP4, обложку PNG и звуковую дорожку MP3. [Рецепт, готовые медиа и проверка](docs/imagegen/README.md) · [27 примеров отчётов](docs/imagegen/reports.md)
 
