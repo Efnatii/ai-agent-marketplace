@@ -109,6 +109,38 @@ async function health(endpoint) {
   return result;
 }
 
+function bounded(send, ms) {
+  let timer;
+  return Promise.race([
+    Promise.resolve().then(send).catch(() => undefined),
+    new Promise(resolve => { timer = setTimeout(resolve, ms); }),
+  ]).finally(() => clearTimeout(timer));
+}
+
+async function workerMessage(message) {
+  const service = navigator.serviceWorker;
+  const worker = service?.controller ?? (await service?.getRegistration())?.active;
+  const entry = chrome.runtime.getManifest().background.service_worker;
+  if (!worker || worker.scriptURL !== chrome.runtime.getURL(entry)) return;
+  const { port1, port2 } = new MessageChannel();
+  try {
+    const response = new Promise(resolve => { port1.onmessage = event => resolve(event.data); });
+    worker.postMessage(message, [port2]);
+    return await bounded(() => response, 900);
+  } finally {
+    port1.close();
+  }
+}
+
+// Probe with a read-only request. Never resend a command on a second channel.
+async function readerConnection() {
+  const ping = { type: "profile-reader-version" };
+  const send = message => chrome.runtime.sendMessage(message);
+  const reader = await bounded(() => send(ping), 700);
+  if (reader?.readerVersion) return { reader, send };
+  return { reader: await bounded(() => workerMessage(ping), 1050), send: workerMessage };
+}
+
 async function renderConnection() {
   const id = ++connectionId;
   const saved = await chrome.storage.local.get(["enabled", "endpoint", "visibility"]);
@@ -130,12 +162,7 @@ async function renderConnection() {
     }
   }
   const version = chrome.runtime.getManifest().version;
-  // During an in-place upgrade the browser may abandon an in-flight message
-  // while replacing the worker. Let the next status tick check the new reader.
-  const reader = await Promise.race([
-    chrome.runtime.sendMessage({ type: "profile-reader-version" }).catch(() => undefined),
-    new Promise(resolve => setTimeout(resolve, 1800)),
-  ]);
+  const { reader } = await readerConnection();
   if (id !== connectionId) return;
   if (reader?.readerVersion !== version) {
     state = "disconnected";
@@ -149,8 +176,16 @@ async function renderConnection() {
 async function request(type, index) {
   const current = provider;
   try {
-    const reply = await chrome.runtime.sendMessage({ type, index });
-    if (!reply?.accepted && provider === current) showMessage("Дождитесь окончания текущего запроса.");
+    const { reader, send } = await readerConnection();
+    if (provider !== current) return;
+    if (reader?.readerVersion !== chrome.runtime.getManifest().version) {
+      showMessage("Перезагрузите расширение в списке расширений браузера.", true);
+      return;
+    }
+    const reply = await bounded(() => send({ type, index }), 1800);
+    if (provider !== current) return;
+    if (!reply) showMessage("Нет подтверждения. Сверьте выбранный аккаунт перед повтором.", true);
+    else if (!reply.accepted) showMessage("Дождитесь окончания текущего запроса.");
   } catch {
     if (provider === current) showMessage("Расширение недоступно. Откройте меню заново.", true);
   }

@@ -1,5 +1,5 @@
 import { allowedPage } from "./bridge-contract.mjs";
-import { extractResults } from "./serp-dom.mjs";
+import { extractResults } from "./serp-dom.mjs?v=1.6.6";
 import { askAssistant } from "./assistant.mjs?v=1.6.5";
 import { parsePatents, patentRequest } from "./patents.mjs";
 
@@ -94,6 +94,11 @@ async function ensureOffscreen() {
   return creating;
 }
 
+export function needsThumbnails(job, result) {
+  return job.provider === "google-search" && job.mode === "images" && result?.status === "ok" &&
+    result.results?.some(row => !row.image_url && !row.thumbnail_url);
+}
+
 async function renderedSearch(job, url) {
   const unavailable = { status: "hidden_render_unavailable", results: [] };
   const [tab] = await getTabs(new URL(url).origin + "/*") ?? [];
@@ -136,8 +141,16 @@ async function renderedSearch(job, url) {
     }
     const ai = job.mode === "ai_mode" || job.mode === "ai_overview";
     const deadline = Date.now() + (ai ? 31500 : 10500);
+    let firstTiles;
     while (Date.now() < deadline) {
       const view = await execute(extractResults, [job.mode, job.limit, null, url, key]);
+      if (needsThumbnails(job, view)) {
+        firstTiles ??= Date.now();
+        if (Date.now() - firstTiles < 3200 && deadline - Date.now() > 700) {
+          await new Promise(resolve => setTimeout(resolve, 450));
+          continue;
+        }
+      }
       if (view?.status && view.status !== "loading") return { ...view, hidden_transport: "same_origin_frame" };
       await new Promise(resolve => setTimeout(resolve, 600));
     }
@@ -163,6 +176,17 @@ export async function searchWithoutTab(job, url) {
   if (page.status) return { status: page.status, results: [] };
   if (!allowedPage(job.provider, page.address)) return { status: "unavailable", results: [] };
   const args = [job.mode, job.limit, page.html, page.address];
+  const enrich = async (result, transport) => {
+    if (needsThumbnails(job, result)) {
+      // Only a same-origin frame can resolve lazy previews without a new tab.
+      // Keep each response intact so that a changing order never mixes cards.
+      const live = await renderedSearch(job, page.address);
+      if (["blocked","sign_in_required","consent_required"].includes(live.status)) return live;
+      const count = view => view.results?.filter(row => row.thumbnail_url || row.image_url).length ?? 0;
+      if (live.status === "ok" && count(live) > count(result)) return live;
+    }
+    return { ...result, hidden_transport:transport };
+  };
   if (await ensureOffscreen()) {
     try {
       const result = await chrome.runtime.sendMessage({ target: "search-offscreen", provider: job.provider,
@@ -172,7 +196,7 @@ export async function searchWithoutTab(job, url) {
           (["maps", "shopping", "lens"].includes(job.mode) && result?.status === "loading"))) {
         return renderedSearch(job, page.address);
       }
-      if (result) return { ...result, hidden_transport: "offscreen" };
+      if (result) return enrich(result, "offscreen");
     } catch {}
   }
   const [existing] = await getTabs(searchHosts) ?? [];
@@ -181,7 +205,7 @@ export async function searchWithoutTab(job, url) {
       const [packet] = await chrome.scripting.executeScript({
         target: { tabId: existing.id }, func: extractResults, args,
       });
-      if (packet?.result) return { ...packet.result, hidden_transport: "existing_tab" };
+      if (packet?.result) return enrich(packet.result, "existing_tab");
     } catch {}
   }
   return { status: "hidden_parser_unavailable", results: [] };

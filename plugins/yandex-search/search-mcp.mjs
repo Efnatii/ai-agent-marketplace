@@ -5,7 +5,7 @@ import { directSearch, parsePage, suggestions } from "./direct.mjs";
 import { bridgeHealth, bridgeSearch } from "./bridge-client.mjs";
 import { maxGoogleAccount, searchVisibilities } from "./bridge-contract.mjs";
 import { operations, searchReport } from "./report.mjs";
-const version = "1.9.4";
+const version = "1.9.5";
 
 const guidance = {
   imagegen_unavailable: "Не удалось подключиться к расширению Google AI Mode для ImageGen.",

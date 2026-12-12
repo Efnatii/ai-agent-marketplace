@@ -330,6 +330,35 @@ test("AI Mode through ImageGen strips highlights, internal links and duplicate c
   assert.equal(googleAIOutput({error:"thread_expired"},2).status,"conversation_unavailable");
 });
 
+test("Google video duration is scoped to one player and does not pick timestamps from chapters", () => {
+  const tile=(key,len,title="Same title")=>'<div class="WVV5ke"><a href="https://video.example/'+key+'"><h3>Same title</h3></a>'+
+    '<div role="button" aria-label="Video '+title+' by Instructor. Play on Google. '+len+'"><span>'+len+'</span></div>'+
+    '<span>00:00:11</span><span>6:31:42</span></div>';
+  const page='<html><body><main>'+tile("a","2:02:21")+tile("b","6:14:07")+tile("c","30:42")+
+    tile("d","4:62")+tile("e","03:15","Other title")+'</main></body></html>';
+  const result=parsePage("videos",5,page,"https://www.google.com/search?q=Python&udm=7");
+  assert.deepEqual(result.results.map(r=>r.duration),["2:02:21","6:14:07","30:42",undefined,undefined]);
+  const display=searchReport("search","google-search",{video_duration:"long"},{...result,mode:"videos"});
+  assert.ok(display.includes("2:02:21")&&display.includes("время не указано"));
+});
+
+test("Google image cards distinguish sources, lazy previews and real originals", () => {
+  const page='<html><body><main><div data-docid="p" data-lpage="https://example.org/p">'+
+    '<img src="data:image/gif;base64,abc"><img alt="Preview" src="data:image/jpeg;base64,abc" data-src="https://encrypted-tbn0.gstatic.com/images?q=sample"></div>'+
+    '<div data-docid="x" data-lpage="https://example.org/y"><img alt="Source only" src="data:image/jpeg;base64,x"></div>'+
+    '<div data-docid="f" data-lpage="https://example.org/f" data-iurl="https://example.org/logo.png"><img alt="Full"></div></main></body></html>';
+  const result=parsePage("images",3,page,"https://www.google.com/search?q=Python&udm=2");
+  assert.equal(result.results[0].thumbnail_url,"https://encrypted-tbn0.gstatic.com/images?q=sample");
+  assert.equal(result.results[0].image_url,undefined);
+  assert.equal(result.results[1].thumbnail_url,undefined);
+  assert.equal(result.results[2].image_url,"https://example.org/logo.png");
+  const display=searchReport("search","google-search",{},{...result,mode:"images"});
+  assert.match(display,/Превью/);
+  assert.match(display,/только ссылка на страницу/);
+  assert.equal(display.split("Оригинал").length,2);
+  assert.doesNotMatch(display,/data:image/);
+});
+
 test("Default report keeps the user explanation separate from service metadata", () => {
   const value = {mode:"web", status:"ok", query:"Python", source:"browser_extension", visibility:"hidden",
     results:[{title:"Первый",url:"https://example.org/a",snippet:"Описание"},{title:"Второй",url:"https://example.org/b",snippet:"Описание"}],

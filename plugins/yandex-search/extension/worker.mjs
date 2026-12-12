@@ -1,9 +1,9 @@
 import { allowedPage, bridgeJob, isAssistant, localEndpoint, protocolVersion } from "./bridge-contract.mjs";
-import { readerVersion, refreshYandexAccounts } from "./yandex-accounts.mjs?v=1.6.5";
+import { readerVersion, refreshYandexAccounts } from "./yandex-accounts.mjs?v=1.6.6";
 import { askAssistant, chatTarget, saveConversation } from "./assistant.mjs?v=1.6.5";
 import { scanGoogleAccounts } from "./google-accounts.mjs";
-import { searchWithoutTab, watchTabs, readPatentTab } from "./hidden-search.mjs?v=1.6.5";
-import { extractResults } from "./serp-dom.mjs";
+import { searchWithoutTab, watchTabs, readPatentTab, needsThumbnails } from "./hidden-search.mjs?v=1.6.6";
+import { extractResults } from "./serp-dom.mjs?v=1.6.6";
 
 let endpoint = localEndpoint();
 const watch = "search-bridge-poll";
@@ -89,7 +89,7 @@ async function searchTab(job, url, visibility) {
   try {
     const wait = job.mode === "ai_mode" ? 43500 : ["news","chat","patents"].includes(job.mode) ? 9500 : 23500;
     const deadline = Date.now() + wait;
-    let view, retriedLoad = false;
+    let view, retriedLoad = false, firstTiles;
     while (Date.now() < deadline) {
       await sleep(450);
       let current;
@@ -137,6 +137,10 @@ async function searchTab(job, url, visibility) {
         continue;
       }
       if (view?.status && allowedPage(job.provider, view.location) && view.status !== "loading") {
+        if (needsThumbnails(job, view)) {
+          firstTiles ??= Date.now();
+          if (Date.now() - firstTiles < 3200 && deadline - Date.now() > 600) continue;
+        }
         return { ...view, visibility: actualVisibility };
       }
     }
@@ -321,8 +325,7 @@ async function discoverFromOpenTab() {
   if (existing && !busy) await beginAccountRefresh(existing.id);
 }
 
-chrome.runtime.onMessage.addListener((message, sender, reply) => {
-  if (sender.id !== chrome.runtime.id || sender.url !== chrome.runtime.getURL("popup.html")) return;
+function handlePopup(message, reply) {
   if (message?.type === "profile-reader-version") {
     reply({ readerVersion });
     return;
@@ -335,6 +338,17 @@ chrome.runtime.onMessage.addListener((message, sender, reply) => {
   if (message.type === "refresh-google-accounts") void beginAccountRefresh().catch(() => {});
   else accountRefresh = refreshYandexAccounts(message.index).finally(() => { accountRefresh = undefined; });
   reply({ accepted: true });
+}
+chrome.runtime.onMessage.addListener((message, sender, reply) => {
+  if (sender.id !== chrome.runtime.id || sender.url !== chrome.runtime.getURL("popup.html")) return;
+  handlePopup(message, reply);
+});
+// An unpacked extension upgrade can leave runtime messaging stalled while the
+// new service worker is already available to its own extension pages.
+globalThis.addEventListener?.("message", event => {
+  if (event.source?.type !== "window" || event.source.url !== chrome.runtime.getURL("popup.html")) return;
+  const [port] = event.ports;
+  if (port) handlePopup(event.data, value => port.postMessage(value));
 });
 start();
 void discoverFromOpenTab().catch(() => {});

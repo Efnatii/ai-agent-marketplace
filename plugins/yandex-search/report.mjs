@@ -93,6 +93,8 @@ function card(row, index, seen) {
     .filter(Boolean).map(safe);
   if (target && target.hostname !== name && !row.publisher && !row.merchant) details.unshift(target.hostname.replace(/^www\./u, ""));
   if (image && site) details.push(link("Оригинал", image));
+  const thumb = address(row.thumbnail_url);
+  if (!image && thumb && site && site.href !== thumb.href) details.push(link("Превью", thumb));
   const lines = [(index + 1) + ". " + (row.merchant && !site ? safe(name) : link(name, target))];
   if (details.length) lines.push("   " + details.join(" · "));
   const snippet = compact(row.snippet);
@@ -186,6 +188,12 @@ export function searchReport(tool, provider, args, data) {
     } else if (data.answer && data.mode !== "chat" && !data.conversation_id) lines.push("", "В ответе нет ссылок на источники.");
   }
   const notes = [];
+  if (data.mode === "images" && results.some(r => !r.image_url && !r.thumbnail_url)) {
+    notes.push("У части карточек есть только ссылка на страницу. Прямой адрес картинки и превью получить не удалось.");
+  }
+  if (args.video_duration && results.some(r => !r.duration)) {
+    notes.push("Фильтр длительности передан Google. На части карточек время не указано.");
+  }
   if (data.status === "ok" && data.document_checks?.length) {
     const fields = {title:"заголовок",url:"адрес",author:"строку авторов",year:"год публикации",words:"слова в заголовке или фрагменте"};
     const checked = new Intl.ListFormat("ru").format(data.document_checks.map(k=>fields[k]));

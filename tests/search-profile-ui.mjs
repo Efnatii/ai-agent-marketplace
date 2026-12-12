@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
-import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdtemp, readFile, rm, writeFile, unlink } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
@@ -88,6 +88,9 @@ try {
     await panel.waitForSelector("#notice[data-error=true]");
     await context.close();
     context=null;
+    const previousWorker=old.background.service_worker;
+    assert.match(previousWorker,/^(?:worker|background-\d+\.\d+\.\d+)\.mjs$/u);
+    if(previousWorker.startsWith("background-"))await unlink(join(ext,previousWorker));
     await cp(join(root,"extension"),ext,{recursive:true});
     await writeFile(contract,original.replace("defaultPort = 15552","defaultPort = "+port));
     console.log("Upgrade on the same path and profile from",old.version,"to",manifest.version);
@@ -174,6 +177,14 @@ try {
     console.log("The first refresh started the relay and connected to the extension");
   }
   const menu=await context.newPage();
+  const lostMessages=process.argv.includes("--lost-messages");
+  if(lostMessages){
+    await menu.addInitScript(()=>{
+      if(location.protocol!=="chrome-extension:")return;
+      window.unanswered=0;
+      chrome.runtime.sendMessage=()=>{window.unanswered++;return new Promise(()=>{});};
+    });
+  }
   menu.on("console",msg=>{if(msg.type()==="error")console.error("Page",msg.text().slice(0,200))});
   menu.on("requestfailed",req=>console.error("Resource",req.url().slice(0,90),req.failure()?.errorText));
   menu.on("pageerror",error=>console.error("Popup",error.message));
@@ -181,11 +192,14 @@ try {
   menu.setDefaultTimeout(11000);
   await menu.waitForSelector("#dot[data-state=ready]",{timeout:17000}).catch(async error=>{
     const b=(await call("capabilities")).structuredContent.bridge;
+    console.error("Worker",await menu.evaluate(async()=>[navigator.serviceWorker?.controller?.scriptURL,
+      (await navigator.serviceWorker?.getRegistration())?.active?.scriptURL].map(url=>url&&new URL(url).pathname).join("/")));
     console.error("Popup",await menu.locator("#connection-text").innerText(),await menu.locator("#version").getAttribute("title"),
       "relay",b.status,b.connected_profiles,b.extension_version,b.profile_reader_version);
     throw error;
   });
   assert.equal(await menu.locator("#version").getAttribute("title"),"Меню "+manifest.version+" · Модуль Яндекс ID "+manifest.version);
+  if(lostMessages)assert.ok(await menu.evaluate(()=>window.unanswered>0));
   const live=(await call("capabilities")).structuredContent.bridge;
   assert.equal(live.extension_version,manifest.version);
   assert.equal(live.profile_reader_version,manifest.version);

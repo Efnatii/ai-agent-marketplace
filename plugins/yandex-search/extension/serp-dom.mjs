@@ -28,7 +28,25 @@ export function extractResults(mode, limit, document = globalThis.document, addr
       return link.href;
     } catch { return null; }
   };
-  const media = element => safeUrl(element?.currentSrc || element?.getAttribute("src"));
+  const media = element => safeUrl(element?.currentSrc) ?? safeUrl(element?.getAttribute("src")) ??
+    safeUrl(element?.getAttribute("data-src"));
+  function videoDuration(title) {
+    // A card can also contain chapter timestamps, dates or a preview of the next
+    // result. Only use the label of the player belonging to this heading.
+    const heading = text(title, 250);
+    if (!heading) return;
+    for (let box = title.parentElement, i = 0; box && i < 10; box = box.parentElement, i++) {
+      if (box.querySelectorAll("h3").length !== 1) return;
+      const times = new Set();
+      for (const control of box.querySelectorAll("[role=button][aria-label],button[aria-label]")) {
+        const label = flatten(control.getAttribute("aria-label"));
+        if (!label.includes(heading)) continue;
+        const match = label.match(/(?:^|\s)((?:\d{1,3}:[0-5]\d|\d{1,2}):[0-5]\d)\s*$/u);
+        if (match) times.add(match[1]);
+      }
+      if (times.size) return times.size === 1 ? [...times][0] : undefined;
+    }
+  }
   const rows = [];
   const seen = new Set();
   function add(row) {
@@ -219,11 +237,13 @@ export function extractResults(mode, limit, document = globalThis.document, addr
     }
     for (const node of document.querySelectorAll("a[href*='/imgres?'], [data-iurl], [data-docid][data-lpage], img.YQ4gaf, img.rg_i")) {
       const tile = node.closest("[data-docid], [data-iurl], a[href*='/imgres?']") ?? node;
-      const img = tile.matches("img") ? tile : tile.querySelector("img");
+      const img = tile.matches("img") ? tile :
+        tile.querySelector("img[alt][src*='gstatic.com/images'],img[alt][data-src*='gstatic.com/images']") ??
+        tile.querySelector("img[alt]") ?? tile.querySelector("img");
       const anchor = node.closest("a[href*='/imgres?']") ?? tile.querySelector("a[href*='/imgres?']");
       const href = safeUrl(anchor?.getAttribute("href"), false);
       const link = href ? new URL(href) : null;
-      const thumbnail = safeUrl(img?.getAttribute("data-src")) ?? media(img);
+      const thumbnail = media(img);
       const original = safeUrl(link?.searchParams.get("imgurl") || tile.getAttribute("data-iurl") ||
         img?.getAttribute("data-iurl"));
       const source = safeUrl(link?.searchParams.get("imgrefurl") || tile.getAttribute("data-lpage"));
@@ -331,15 +351,16 @@ export function extractResults(mode, limit, document = globalThis.document, addr
         anchor.parentElement?.parentElement;
       const snippet = card?.querySelector(".VwiC3b, [data-sncf], .OrganicTextContentSpan, .TextContainer");
       const resultUrl = safeUrl(anchor.getAttribute("href"));
+      const duration = provider === "google" && mode === "videos" ? videoDuration(title) : undefined;
       if (!resultUrl && provider === "google") {
         const displayed = (anchor.querySelector("cite") ?? card?.querySelector("cite"))?.firstChild?.textContent?.trim();
         const source = /^https?:\/\//u.test(displayed ?? "") ? safeUrl(displayed) : null;
-        if (source) add({ title: text(title, 250), source_url: source, snippet: text(snippet) });
+        if (source) add({ title: text(title, 250), source_url: source, snippet: text(snippet), duration });
       } else if (resultUrl) {
         const link = new URL(resultUrl);
         if (/^yabs\.yandex\./iu.test(link.hostname) && link.pathname.startsWith("/count/")) continue;
         if (link.hostname === location.hostname && link.pathname.replace(/\/$/u, "") === "/search") continue;
-        add({ title: text(title, 250), url: resultUrl, snippet: text(snippet) });
+        add({ title: text(title, 250), url: resultUrl, snippet: text(snippet), duration });
       }
     }
   }
