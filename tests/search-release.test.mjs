@@ -1,10 +1,24 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { publicResult, checkBodyArgs, mainText, matchesBody, verifyResults } from "../plugins/google-search/documents.mjs";
+import { publicResult, checkBodyArgs, mainText, matchesBody, verifyResults, withDocumentDefaults } from "../plugins/google-search/documents.mjs";
 import { directSearch } from "../plugins/google-search/direct.mjs";
 import { excludeShoppingHelp } from "../plugins/google-search/search-mcp.mjs";
 import { searchReport } from "../plugins/google-search/report.mjs";
 import { askAssistant } from "../plugins/google-search/extension/assistant.mjs";
+
+test("exact site search reads the specified site by default, respecting explicit opt-out",async()=>{
+  const query={mode:"web",limit:1,site:"Docs.Python.org",exact:"control flow",exclude:"javascript"};
+  const args=withDocumentDefaults(query);
+  assert.equal(args.verify_content,true);
+  assert.equal(args.verify_scope,"docs.python.org");
+  assert.equal(withDocumentDefaults({...query,verify_content:false}).verify_content,false);
+  assert.equal(withDocumentDefaults({...query,site:undefined}).verify_content,undefined);
+  assert.equal(withDocumentDefaults({...query,mode:"images"}).verify_content,undefined);
+  assert.equal(withDocumentDefaults({...query,site:undefined,host:"example.org"}).verify_content,true);
+  const wrong=await verifyResults({status:"ok",results:[{url:"https://other.invalid/doc"}]},args);
+  assert.equal(wrong.checked_documents,0);
+  assert.equal(wrong.results.length,0);
+});
 
 test("public results only, no local URL or credentials",()=>{
   for (const address of ["https://127.0.0.1/","https://[::1]/","http://example.org","https://user@example.org/","https://example.org:8080","https://printer.local/","https://foo/"]) {

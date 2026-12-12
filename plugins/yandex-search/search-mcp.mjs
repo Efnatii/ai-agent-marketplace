@@ -2,12 +2,12 @@ import { createInterface } from "node:readline";
 import { open } from "node:fs/promises";
 import { isAbsolute } from "node:path";
 import { directSearch, parsePage, suggestions } from "./direct.mjs";
-import { checkBodyArgs, verifyResults } from "./documents.mjs";
+import { checkBodyArgs, verifyResults, withDocumentDefaults } from "./documents.mjs";
 import { bridgeHealth, bridgeSearch } from "./bridge-client.mjs";
 import { maxGoogleAccount, searchVisibilities } from "./bridge-contract.mjs";
 import { operations, searchReport } from "./report.mjs";
 import extension from "./extension/manifest.json" with { type: "json" };
-const version = "1.12.0";
+const version = "1.12.1";
 // Only a separately launched test process may expose machine-readable results.
 // In the desktop app a structured result creates a second, visible JSON panel.
 const testProtocol = process.env.CODEX_SEARCH_TEST_PROTOCOL === "1";
@@ -333,11 +333,11 @@ export function plugin(provider) {
           ? "Для «Режима ИИ» Google (AI Mode), в том числе для одного вопроса с источниками, выберите mode=ai_mode. Для «Обзора ИИ» — mode=ai_overview. Для чата Gemini — mode=chat. "
           : "Для быстрого ответа ИИ Яндекса с источниками выберите mode=ai_overview. Для чата Алисы — mode=chat. ") +
         "Без открытия вкладки укажите visibility=hidden, с вкладкой — visible, напрямую — direct. " +
-        "Для проверки фразы в тексте сайта или сигнатуры PDF добавьте verify_content=true. " +
+        "С exact и указанным сайтом проверяются тексты страниц. Для других фраз или проверки сигнатуры PDF добавьте verify_content=true. " +
         "Цитируйте только адреса из полученных карточек. Ссылка «Открыть поиск» ведёт к запросу.",
       inputSchema: schema({
         ...findSchema.properties,
-        verify_content:{type:"boolean",description:"Только web. Прочитать найденные публичные HTTPS-страницы без входа, проверить exact, exclude, any_of и слова. Для file_type=pdf без слов проверить сигнатуру."},
+        verify_content:{type:"boolean",description:"Только web. Проверить публичные HTTPS-страницы без входа по exact, exclude, any_of и словам. По умолчанию включено с exact и заданным сайтом без file_type. false оставляет только карточки. Для file_type=pdf без слов проверяется сигнатура."},
         visibility: { type: "string", enum: [...searchVisibilities, "direct"], default: "auto",
           description: "visible и hidden используют мост с вкладкой или без неё. direct обращается к сайту без моста и аккаунта. auto берёт настройку расширения." },
         conversation_id: text(36, "Для уточнения передайте код беседы из предыдущего ответа, тот же профиль и режим.", "^[a-f0-9-]{36}$"),
@@ -355,6 +355,7 @@ export function plugin(provider) {
       async handle(args) {
         const search_url = urlFor(args);
         const info = { provider: id, mode: args.mode, query: args.query, page: args.page, search_url };
+        args=withDocumentDefaults(args);
         checkBodyArgs(args);
         if (args.merchant_links_only && args.mode!=="shopping") throw new TypeError("Для прямых ссылок на продавцов выберите shopping.");
         let visibility = args.visibility ?? "auto";

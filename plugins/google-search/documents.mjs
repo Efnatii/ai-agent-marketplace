@@ -33,9 +33,10 @@ function publicLookup(host,options,done) {
   });
 }
 
-async function download(address, signal, pdf) {
+async function download(address, signal, pdf,scope) {
   for(let i=0;i<4;i++) {
     const target=publicResult(address);
+    if(scope && target.hostname!==scope && !target.hostname.endsWith("."+scope))return;
     const res=await new Promise((resolve,reject)=>{
       get(target,{agent:false,signal,family:4,lookup:publicLookup,headers:pdf?{Range:"bytes=0-31"}:
         {Accept:"text/html, text/plain;q=0.8"}}, resolve).on("error",reject);
@@ -88,6 +89,12 @@ export function matchesBody(body,args) {
     (!args.any_of||args.any_of.some(match)) && [...args.word_forms??[],...args.required_words??[]].every(match);
 }
 
+export function withDocumentDefaults(args) {
+  const scope=args.host || args.site || args.domain;
+  if(args.verify_content!==undefined || args.mode!=="web" || !scope || !args.exact || args.file_type)return args;
+  return {...args,verify_content:true,verify_scope:scope.toLowerCase()};
+}
+
 export function checkBodyArgs(args) {
   if(!args.verify_content)return;
   const terms=args.exact||args.exclude||args.any_of||args.word_forms||args.required_words;
@@ -109,7 +116,7 @@ export async function verifyResults(output,args,read=download) {
   while(pending.length && results.length<args.limit && !deadline.aborted) {
     const group=pending.splice(0,3);
     const pages=await Promise.allSettled(group.map(([url])=>read(url,
-      AbortSignal.any([deadline,AbortSignal.timeout(4800)]),args.file_type==="pdf")));
+      AbortSignal.any([deadline,AbortSignal.timeout(4800)]),args.file_type==="pdf",args.verify_scope)));
     for(const [i,page] of pages.entries()) {
       if(page.status!=="fulfilled" || !page.value)continue;
       checked++;
