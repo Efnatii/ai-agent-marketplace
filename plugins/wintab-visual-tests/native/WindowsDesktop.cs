@@ -5,6 +5,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
+using System.IO.Pipes;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
@@ -837,6 +838,7 @@ public static partial class TestDesktop
                     info.EnvironmentVariables.Remove(key);
             }
         }
+        info.EnvironmentVariables.Remove("WINTAB_VISUAL_ACTION_PIPE");
         foreach (var entry in environment)
             info.EnvironmentVariables[entry.Key] = entry.Value;
         info.EnvironmentVariables.Remove("WINTAB_VISUAL_ACTION_DIR");
@@ -1109,9 +1111,35 @@ public static partial class TestDesktop
         return new { Foreground = GetForegroundWindow().ToInt64() };
     }
 
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool GetNamedPipeServerProcessId(SafePipeHandle pipe, out uint serverPid);
+
     public static object DispatchAdapter(Guid active, Guid desktop, int pid, long started, long handle,
-        long expectedForeground, string pending, string requestPath, string reviewPath)
+        long expectedForeground, string pending, string requestPath, string reviewPath, string actionPipe)
     {
+        if (!String.IsNullOrEmpty(actionPipe))
+        {
+            using (var pipe = new NamedPipeClientStream(".", actionPipe, PipeDirection.Out,
+                PipeOptions.Asynchronous, System.Security.Principal.TokenImpersonationLevel.Identification))
+            {
+                pipe.Connect(500);
+                uint serverPid;
+                if (!GetNamedPipeServerProcessId(pipe.SafePipeHandle, out serverPid))
+                    throw new Win32Exception(Marshal.GetLastWin32Error());
+                if (serverPid != (uint)pid)
+                    throw new InvalidOperationException("The private queue belongs to another process.");
+                // Verify the live window again after connecting, before making the request visible.
+                CheckWindow(active, desktop, pid, started, handle);
+                if (GetForegroundWindow().ToInt64() != expectedForeground || File.Exists(reviewPath))
+                    throw new InvalidOperationException("Foreground changed or review started before queue dispatch.");
+                byte[] id = Encoding.ASCII.GetBytes(Path.GetFileNameWithoutExtension(pending));
+                File.Move(pending, requestPath);
+                var write = pipe.WriteAsync(id, 0, id.Length);
+                if (!write.Wait(500))
+                    throw new TimeoutException("The private action queue did not accept the notification in time.");
+                return new { SignalPosted = true, QueueOwnerPid = serverPid };
+            }
+        }
         uint message = RegisterWindowMessage("WinTabVisualTests.ActionAdapter.v1");
         if (message == 0)
             throw new InvalidOperationException("Windows could not register the adapter notification.");

@@ -47,6 +47,12 @@ def ready(folder, record):
             or not all(isinstance(item, str) and ACTION_ID.fullmatch(item) for item in actions)
             or len(actions) != len(set(actions))):
         raise DesktopError("The action adapter manifest does not match this test process or protocol.")
+    pipe = record["process"].get("action_pipe")
+    if pipe is not None and (not re.fullmatch(r"WinTabVisualTests\.Actions\.[0-9a-f]{32}", pipe)
+                             or manifest.get("review_hold") is not True):
+        raise DesktopError("The private adapter requires a valid queue and pending action revocation.")
+    if manifest.get("action_pipe") != pipe:
+        raise DesktopError("The adapter did not confirm the private queue assigned to this test instance.")
     return directory, actions, manifest.get("review_hold") is True
 
 
@@ -84,8 +90,9 @@ async def dispatch(folder, record, action, parameters, wait_seconds):
     deadline = time.monotonic() + wait_seconds
     try:
         pending.write_text(message, encoding="utf-8")
-        run_native(folder, record, "dispatchAdapter", window, timeout=4,
-                   expectedForeground=baseline, pending=str(pending), requestPath=str(request), reviewPath=str(hold))
+        sent = run_native(folder, record, "dispatchAdapter", window, timeout=4,
+                          expectedForeground=baseline, pending=str(pending), requestPath=str(request),
+                          reviewPath=str(hold), actionPipe=record["process"].get("action_pipe"))
         while True:
             observed = run_native(folder, record, "observe", window, timeout=4)
             if observed["Foreground"] != baseline:
@@ -118,5 +125,7 @@ async def dispatch(folder, record, action, parameters, wait_seconds):
         request.unlink(missing_ok=True)
     result = {"action": action, "id": token, "ok": data["ok"],
               "result": data.get("result"), "foreground_preserved": True}
+    if "QueueOwnerPid" in sent:
+        result["queue_owner_pid"] = sent["QueueOwnerPid"]
     note(folder, "act", result)
     return result

@@ -114,6 +114,9 @@ async def main():
             await tool("act", error="advertise", run_id=run_id, action="unknown")
             action = await tool("act", run_id=run_id, action="record_action")
             assert action["ok"] and action["foreground_preserved"]
+            if not args.child_process and not args.resume_run:
+                assert actions["private_action_queue"] and actions["pending_action_revocation"]
+                assert action["queue_owner_pid"] == launch["Window"]["ProcessId"]
             assert action["result"]["recorded_actions"] == initial_value + 1
             after_controls = (await tool("inspect_controls", run_id=run_id))["Elements"]
             assert any(row["Name"] == f"Recorded actions: {initial_value + 1}" for row in after_controls), after_controls
@@ -151,6 +154,7 @@ async def main():
                        "kept_for_review": args.keep_window, "launcher_pid": launch.get("LaunchProcessId"),
                        "child_process": args.child_process, "shell_cloak": launch.get("ShellCloakAtPlacement"),
                        "offscreen_start_verified": launch.get("OffscreenStartVerified"),
+                       "queue_owner_pid": action.get("queue_owner_pid"),
                        "review_window": review["review_window"], "desktop_review_watch_alive": review["desktop_review_watch_alive"]}
             (evidence / "receipt.json").write_text(json.dumps(receipt, indent=2), encoding="utf-8")
             print(json.dumps(receipt, indent=2), flush=True)

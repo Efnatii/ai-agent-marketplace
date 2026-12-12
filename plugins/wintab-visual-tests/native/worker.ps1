@@ -122,7 +122,8 @@ while ($null -ne ($line = [Console]::ReadLine())) {
             }
             'dispatchAdapter' {
                 [TestDesktop]::DispatchAdapter($active, $desktop, $pidValue, $started, $hwnd,
-                    [long]$request.expectedForeground, $request.pending, $request.requestPath, $request.reviewPath)
+                    [long]$request.expectedForeground, $request.pending, $request.requestPath, $request.reviewPath,
+                    $request.actionPipe)
             }
             'capture' {
                 [TestDesktop]::Capture($active, $desktop, $pidValue, $started, $hwnd, $request.path)
