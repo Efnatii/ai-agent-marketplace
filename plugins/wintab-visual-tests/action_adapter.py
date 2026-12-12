@@ -1,9 +1,11 @@
+import asyncio
 import json
 import re
 import time
 from uuid import uuid4
 
 from desktop_backend import DesktopError, identity, note, run_native, save
+from review_hold import review_hold_path
 
 
 ACTION_ID = re.compile(r"[a-z][a-z0-9_.-]{0,79}")
@@ -45,29 +47,45 @@ def ready(folder, record):
             or not all(isinstance(item, str) and ACTION_ID.fullmatch(item) for item in actions)
             or len(actions) != len(set(actions))):
         raise DesktopError("The action adapter manifest does not match this test process or protocol.")
-    return directory, actions
+    return directory, actions, manifest.get("review_hold") is True
 
 
-def dispatch(folder, record, action, parameters, wait_seconds):
-    if record["state"] != "ready":
-        raise DesktopError("The test run is paused. Return to your working desktop and resume it.")
-    directory, actions = ready(folder, record)
+def supports_review_hold(directory, process_id):
+    try:
+        manifest = read_message(directory / "ready.json")
+    except (OSError, ValueError, DesktopError):
+        return False
+    return (manifest.get("pid") == process_id and manifest.get("protocol") == 1
+            and manifest.get("review_hold") is True)
+
+
+async def dispatch(folder, record, action, parameters, wait_seconds):
+    directory, actions, supports_review = ready(folder, record)
     if action not in actions:
         raise DesktopError("The test application did not advertise that action.")
+    if "review_epoch" not in record:
+        record["review_epoch"] = uuid4().hex
+        save(folder, record)
+    hold = review_hold_path(folder, record)
+    if hold is None:
+        raise DesktopError("The test run's review permission does not match the adapter.")
     window = identity(record)
     baseline = run_native(folder, record, "observe", window)["Foreground"]
     token = uuid4().hex
     request = directory / f"{token}.request.json"
     pending = directory / f"{token}.tmp"
     response = directory / f"{token}.response.json"
-    message = json.dumps({"id": token, "action": action, "parameters": parameters}, ensure_ascii=False)
+    payload = {"id": token, "action": action, "parameters": parameters}
+    if supports_review:
+        payload["review_epoch"] = record["review_epoch"]
+    message = json.dumps(payload, ensure_ascii=False)
     if len(message) > 16000:
         raise DesktopError("The requested action parameters are too large.")
     deadline = time.monotonic() + wait_seconds
-    pending.write_text(message, encoding="utf-8")
-    pending.replace(request)
     try:
-        run_native(folder, record, "signalAdapter", window, timeout=4)
+        pending.write_text(message, encoding="utf-8")
+        run_native(folder, record, "dispatchAdapter", window, timeout=4,
+                   expectedForeground=baseline, pending=str(pending), requestPath=str(request), reviewPath=str(hold))
         while True:
             observed = run_native(folder, record, "observe", window, timeout=4)
             if observed["Foreground"] != baseline:
@@ -80,13 +98,23 @@ def dispatch(folder, record, action, parameters, wait_seconds):
                 break
             if time.monotonic() >= deadline:
                 raise DesktopError("The adapter did not acknowledge the action before its deadline.")
-            time.sleep(0.20)
-    except (DesktopError, OSError, ValueError) as error:
+            await asyncio.sleep(0.20)
+    except (asyncio.CancelledError, DesktopError, OSError, ValueError) as error:
         record["state"] = "paused"
-        save(folder, record)
-        note(folder, "act", {"action": action, "id": token, "ok": False, "error": str(error)})
+        # A claimed request may outlive this MCP call. Revoke its permission
+        # before releasing the run lock or handing control back to the client.
+        try:
+            hold.touch(exist_ok=True)
+        finally:
+            save(folder, record)
+        cancelled = isinstance(error, asyncio.CancelledError)
+        detail = "MCP client cancelled the action." if cancelled else str(error)
+        note(folder, "act", {"action": action, "id": token, "ok": False, "error": detail})
+        if cancelled:
+            raise
         raise DesktopError(f"{error} Check the actual effect before retrying.") from error
     finally:
+        pending.unlink(missing_ok=True)
         request.unlink(missing_ok=True)
     result = {"action": action, "id": token, "ok": data["ok"],
               "result": data.get("result"), "foreground_preserved": True}

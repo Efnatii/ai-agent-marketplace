@@ -1,17 +1,20 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 using System.Windows.Automation;
 using Microsoft.Win32;
+using Microsoft.Win32.SafeHandles;
 
-public static class TestDesktop
+public static partial class TestDesktop
 {
     [ComImport, InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
     [Guid("6D5140C1-7436-11CE-8034-00AA006009FA")]
@@ -23,10 +26,11 @@ public static class TestDesktop
 
     [ComImport, InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
     [Guid("3F07F4BE-B107-441A-AF0F-39D82529072C")]
-    private interface IVirtualDesktop
+    public interface IVirtualDesktop
     {
         bool IsViewVisible(IntPtr view);
         Guid GetId();
+        IntPtr GetName();
     }
 
     // Explorer's Windows 11 Task View ABI. The reserved methods preserve slot positions.
@@ -47,6 +51,8 @@ public static class TestDesktop
         void Reorder(IVirtualDesktop desktop, int index);
         void Remove(IVirtualDesktop desktop, IVirtualDesktop fallback);
         IVirtualDesktop Find(ref Guid id);
+        void ReservedSwitchViews(IVirtualDesktop desktop, out IntPtr included, out IntPtr excluded);
+        void SetName(IVirtualDesktop desktop, IntPtr name);
     }
 
     [ComImport, InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
@@ -78,10 +84,24 @@ public static class TestDesktop
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetClassName(IntPtr hwnd, StringBuilder text, int limit);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetWindowText(IntPtr hwnd, StringBuilder text, int limit);
     [DllImport("user32.dll")] private static extern bool GetWindowRect(IntPtr hwnd, out WindowRect rect);
+    [DllImport("user32.dll")] private static extern IntPtr MonitorFromRect(ref WindowRect rect, uint flags);
+    [DllImport("user32.dll")] private static extern int GetSystemMetrics(int index);
+    [DllImport("user32.dll", SetLastError = true)]
+    private static extern bool SetWindowPos(IntPtr hwnd, IntPtr after, int x, int y, int width, int height, uint flags);
+    [DllImport("dwmapi.dll")]
+    private static extern int DwmGetWindowAttribute(IntPtr hwnd, uint attribute, out uint value, uint size);
+    private const uint DwmwaCloaked = 14;
+    private const uint DwmCloakedShell = 2;
     [DllImport("user32.dll")] private static extern bool PrintWindow(IntPtr hwnd, IntPtr dc, uint flags);
     [DllImport("user32.dll", SetLastError = true)] private static extern bool PostMessage(IntPtr hwnd, uint message, IntPtr wparam, IntPtr lparam);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern uint RegisterWindowMessage(string name);
     [DllImport("user32.dll")] private static extern IntPtr SetThreadDpiAwarenessContext(IntPtr context);
+    [DllImport("combase.dll", ExactSpelling = true, CharSet = CharSet.Unicode)]
+    private static extern int WindowsCreateString(string text, uint length, out IntPtr value);
+    [DllImport("combase.dll", ExactSpelling = true)]
+    private static extern IntPtr WindowsGetStringRawBuffer(IntPtr value, out uint length);
+    [DllImport("combase.dll", ExactSpelling = true)]
+    private static extern int WindowsDeleteString(IntPtr value);
 
     [StructLayout(LayoutKind.Sequential)]
     private struct WindowRect { public int Left, Top, Right, Bottom; }
@@ -91,6 +111,8 @@ public static class TestDesktop
         public Guid Active { get; set; }
         public Guid[] Desktops { get; set; }
         public Guid? Created { get; set; }
+        public string CreatedName { get; set; }
+        public string CreatedNameWarning { get; set; }
         public long Foreground { get; set; }
         public int Build { get; set; }
         public int UpdateBuild { get; set; }
@@ -103,6 +125,7 @@ public static class TestDesktop
         public string Title { get; set; }
         public string ClassName { get; set; }
         public Guid Desktop { get; set; }
+        public long? DesktopOwnerHwnd { get; set; }
     }
 
     private static IShellServices Shell()
@@ -174,7 +197,8 @@ public static class TestDesktop
         var taskView = TaskView(Shell());
         var before = ReadState(taskView);
         if (!create) return before;
-        Guid created = taskView.Create().GetId();
+        var newDesktop = taskView.Create();
+        Guid created = newDesktop.GetId();
         for (int i = 0; i < 30; i++)
         {
             var after = RegistryState();
@@ -183,12 +207,47 @@ public static class TestDesktop
             if (after.Desktops.Contains(created) && taskView.Current().GetId() == before.Active &&
                 taskView.Count() == after.Desktops.Length)
             {
-                after.Created = created;
-                return after;
+                string confirmedName = null;
+                string nameWarning = null;
+                try
+                {
+                    confirmedName = NameCreatedDesktop(taskView, newDesktop, created);
+                    if (confirmedName == null)
+                        nameWarning = "Explorer did not confirm the name of the test desktop.";
+                }
+                catch (COMException error)
+                {
+                    nameWarning = "Explorer could not name the test desktop (" + error.ErrorCode.ToString("X8") + ").";
+                }
+                var named = Fence(taskView, before.Active, created);
+                if (before.Foreground != 0 && named.Foreground != before.Foreground)
+                    throw new InvalidOperationException("Foreground changed while naming the test desktop " + created);
+                named.Created = created;
+                named.CreatedName = confirmedName;
+                named.CreatedNameWarning = nameWarning;
+                return named;
             }
             Thread.Sleep(35);
         }
         throw new InvalidOperationException("Explorer did not confirm the created desktop " + created);
+    }
+
+    private static string NameCreatedDesktop(ITaskView taskView, IVirtualDesktop desktop, Guid id)
+    {
+        string label = "Win+Tab E2E " + id.ToString("N").Substring(0, 8);
+        IntPtr name;
+        Marshal.ThrowExceptionForHR(WindowsCreateString(label, (uint)label.Length, out name));
+        try { taskView.SetName(desktop, name); }
+        finally { WindowsDeleteString(name); }
+
+        IntPtr confirmed = desktop.GetName();
+        try
+        {
+            uint length;
+            IntPtr buffer = WindowsGetStringRawBuffer(confirmed, out length);
+            return length == label.Length && Marshal.PtrToStringUni(buffer, (int)length) == label ? label : null;
+        }
+        finally { WindowsDeleteString(confirmed); }
     }
 
     private static DesktopState Fence(ITaskView taskView, Guid active, Guid desktop)
@@ -210,13 +269,235 @@ public static class TestDesktop
 
     public static bool ProcessMatches(int pid, long started)
     {
-        Process process;
-        try { process = Process.GetProcessById(pid); }
-        catch (ArgumentException) { return false; }
-        using (process)
-        using (var worker = Process.GetCurrentProcess())
-            return !process.HasExited && process.StartTime.ToUniversalTime().Ticks == started &&
-                process.SessionId == worker.SessionId;
+        const uint queryAndSynchronize = 0x00101000;
+        const int invalidParameter = 87;
+        if (pid <= 0) return false;
+        using (var process = OpenProcess(queryAndSynchronize, false, pid))
+        {
+            if (process.IsInvalid)
+            {
+                int error = Marshal.GetLastWin32Error();
+                if (error == invalidParameter) return false;
+                throw new Win32Exception(error, "Could not open the recorded window process.");
+            }
+            if (!ProcessIsRunning(process)) return false;
+            long created, exited, kernel, user;
+            if (!GetProcessTimes(process, out created, out exited, out kernel, out user))
+            {
+                int error = Marshal.GetLastWin32Error();
+                if (!ProcessIsRunning(process)) return false;
+                throw new Win32Exception(error, "Could not verify the process start time.");
+            }
+            if (DateTime.FromFileTimeUtc(created).Ticks != started) return false;
+            uint session;
+            if (!ProcessIdToSessionId(pid, out session))
+            {
+                int error = Marshal.GetLastWin32Error();
+                if (!ProcessIsRunning(process)) return false;
+                throw new Win32Exception(error, "Could not verify the window process session.");
+            }
+            using (var worker = Process.GetCurrentProcess())
+                return session == worker.SessionId && ProcessIsRunning(process);
+        }
+    }
+
+    private static bool ProcessIsRunning(SafeFileHandle process)
+    {
+        const uint waitTimeout = 258;
+        uint result = WaitForSingleObject(process, 0);
+        if (result == 0) return false;
+        if (result == waitTimeout) return true;
+        throw new Win32Exception(Marshal.GetLastWin32Error(), "Could not check whether the process exited.");
+    }
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern SafeFileHandle OpenProcess(uint access, bool inherit, int processId);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool GetProcessTimes(SafeFileHandle process, out long created, out long exited,
+        out long kernel, out long user);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool ProcessIdToSessionId(int pid, out uint session);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern uint WaitForSingleObject(SafeFileHandle handle, uint timeout);
+
+    [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode, ExactSpelling = true)]
+    private static extern bool QueryFullProcessImageNameW(SafeFileHandle process, uint flags,
+        StringBuilder image, ref int length);
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct ImageFileId
+    {
+        public ulong Volume, Low, High;
+    }
+
+    [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode, ExactSpelling = true)]
+    private static extern SafeFileHandle CreateFileW(string path, uint access, uint share,
+        IntPtr security, uint creation, uint flags, IntPtr template);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool GetFileInformationByHandleEx(SafeFileHandle file, int informationClass,
+        out ImageFileId identity, uint size);
+
+    [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode, ExactSpelling = true)]
+    private static extern IntPtr FindFirstFileNameW(string path, uint flags, ref uint length, StringBuilder name);
+
+    [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode, ExactSpelling = true)]
+    private static extern bool FindNextFileNameW(IntPtr search, ref uint length, StringBuilder name);
+
+    [DllImport("kernel32.dll")]
+    private static extern bool FindClose(IntPtr search);
+
+    private static bool TryImageFileId(string path, out ImageFileId identity)
+    {
+        const uint readAttributes = 0x80, shareAll = 7, openExisting = 3;
+        const int fileIdInfo = 18;
+        identity = default(ImageFileId);
+        using (var file = CreateFileW(path, readAttributes, shareAll, IntPtr.Zero, openExisting, 0, IntPtr.Zero))
+            return !file.IsInvalid && GetFileInformationByHandleEx(
+                file, fileIdInfo, out identity, (uint)Marshal.SizeOf(typeof(ImageFileId)));
+    }
+
+    private static string LaunchMutexName(string executable)
+    {
+        const string prefix = @"Local\WinTabVisualTests.Launch.";
+        ImageFileId identity;
+        if (!TryImageFileId(executable, out identity)) return prefix + "UnknownFile";
+        return prefix + identity.Volume.ToString("X16") + identity.Low.ToString("X16") + identity.High.ToString("X16");
+    }
+
+    private static string LaunchNameMutex(string executable)
+    {
+        var name = Encoding.Unicode.GetBytes(Path.GetFileName(executable).ToUpperInvariant());
+        using (var sha = SHA256.Create())
+            return @"Local\WinTabVisualTests.LaunchName." + BitConverter.ToString(sha.ComputeHash(name));
+    }
+
+    private static bool TakeLaunchMutex(Mutex mutex)
+    {
+        try { return mutex.WaitOne(0); }
+        catch (AbandonedMutexException) { return true; }
+    }
+
+    private static byte[] ImageDigest(string path)
+    {
+        using (var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete))
+        using (var sha = SHA256.Create())
+            return sha.ComputeHash(stream);
+    }
+
+    private static bool? IdenticalImageCopy(string executable, string candidate, ref byte[] expectedDigest)
+    {
+        try
+        {
+            if (new FileInfo(executable).Length != new FileInfo(candidate).Length) return false;
+            if (expectedDigest == null) expectedDigest = ImageDigest(executable);
+            return expectedDigest.SequenceEqual(ImageDigest(candidate));
+        }
+        catch (IOException) { return null; }
+        catch (UnauthorizedAccessException) { return null; }
+    }
+
+    private static HashSet<string> ImageNames(string executable, out bool linksEnumerated)
+    {
+        const int endOfEnumeration = 38;
+        var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase) {
+            Path.GetFileNameWithoutExtension(executable)
+        };
+        var name = new StringBuilder(32768);
+        uint length = (uint)name.Capacity;
+        var search = FindFirstFileNameW(executable, 0, ref length, name);
+        linksEnumerated = false;
+        if (search == new IntPtr(-1)) return names;
+        try
+        {
+            do
+            {
+                names.Add(Path.GetFileNameWithoutExtension(name.ToString()));
+                length = (uint)name.Capacity;
+            } while (FindNextFileNameW(search, ref length, name));
+            linksEnumerated = Marshal.GetLastWin32Error() == endOfEnumeration;
+        }
+        finally { FindClose(search); }
+        return names;
+    }
+
+    public static object InspectExecutableLaunch(string executable, bool rejectMatches)
+    {
+        const uint queryLimitedInformation = 0x1000;
+        const int invalidParameter = 87;
+        var matches = new List<int>();
+        var copies = new List<int>();
+        var unresolved = new List<int>();
+        byte[] expectedDigest = null;
+        bool linksEnumerated;
+        var names = ImageNames(executable, out linksEnumerated);
+        ImageFileId expected;
+        bool identityRead = TryImageFileId(executable, out expected);
+        foreach (var process in Process.GetProcesses())
+        {
+            using (process)
+            {
+                string processName;
+                try { processName = process.ProcessName; }
+                catch (InvalidOperationException) { continue; }
+                catch (Win32Exception) { continue; }
+                if (!names.Contains(processName)) continue;
+                using (var handle = OpenProcess(queryLimitedInformation, false, process.Id))
+                {
+                    if (handle.IsInvalid)
+                    {
+                        if (Marshal.GetLastWin32Error() != invalidParameter) unresolved.Add(process.Id);
+                        continue;
+                    }
+                    var image = new StringBuilder(32768);
+                    int length = image.Capacity;
+                    if (!QueryFullProcessImageNameW(handle, 0, image, ref length))
+                    {
+                        unresolved.Add(process.Id);
+                        continue;
+                    }
+                    string imagePath = image.ToString();
+                    if (String.Equals(imagePath, executable, StringComparison.OrdinalIgnoreCase))
+                    {
+                        matches.Add(process.Id);
+                        continue;
+                    }
+                    ImageFileId current;
+                    if (!identityRead || !TryImageFileId(imagePath, out current))
+                        unresolved.Add(process.Id);
+                    else if (current.Volume == expected.Volume && current.Low == expected.Low && current.High == expected.High)
+                        matches.Add(process.Id);
+                    else
+                    {
+                        var copy = IdenticalImageCopy(executable, imagePath, ref expectedDigest);
+                        if (copy == true)
+                        {
+                            matches.Add(process.Id);
+                            copies.Add(process.Id);
+                        }
+                        else if (copy == null) unresolved.Add(process.Id);
+                    }
+                }
+            }
+        }
+        if (rejectMatches && (matches.Count > 0 || unresolved.Count > 0))
+            throw new InvalidOperationException("Startup blocked before creating a process. " +
+                "Inspect the running instances with inspect_executable_launch and verify a separate startup route. " +
+                "Matching PID(s): " + String.Join(", ", matches) +
+                ". Unresolved candidate PID(s): " + String.Join(", ", unresolved) + ".");
+        return new
+        {
+            Executable = executable,
+            KnownImageNames = names.OrderBy(name => name, StringComparer.OrdinalIgnoreCase).ToArray(),
+            HardLinksEnumerated = linksEnumerated,
+            FileIdentityRead = identityRead,
+            MatchingProcessIds = matches.OrderBy(pid => pid).ToArray(),
+            IdenticalImageCopyProcessIds = copies.OrderBy(pid => pid).ToArray(),
+            UnresolvedSameNameProcessIds = unresolved.OrderBy(pid => pid).ToArray()
+        };
     }
 
     private static void CheckProcess(int pid, long started)
@@ -225,20 +506,41 @@ public static class TestDesktop
             throw new InvalidOperationException("The window process identity no longer matches.");
     }
 
-    private static WindowInfo Describe(IVirtualDesktopManager manager, IntPtr hwnd, int pid)
+    private static WindowInfo Describe(IVirtualDesktopManager manager, IntPtr hwnd, int pid, bool starting = false)
     {
         var title = new StringBuilder(512);
         var type = new StringBuilder(256);
         GetWindowText(hwnd, title, title.Capacity);
         GetClassName(hwnd, type, type.Capacity);
+        Guid desktop;
+        try { desktop = manager.GetWindowDesktopId(hwnd); }
+        catch (COMException e)
+        {
+            if (!starting || e.ErrorCode != unchecked((int)0x8002802B)) throw;
+            desktop = Guid.Empty;
+        }
         return new WindowInfo
         {
             Hwnd = hwnd.ToInt64(), ProcessId = pid, Title = title.ToString(), ClassName = type.ToString(),
-            Desktop = manager.GetWindowDesktopId(hwnd)
+            Desktop = desktop
         };
     }
 
-    private static IntPtr CheckWindow(Guid active, Guid desktop, int pid, long started, long handle)
+    private static bool ConfirmInactiveLocation(IVirtualDesktopManager manager, WindowInfo location, Guid desktop)
+    {
+        IntPtr rootOwner;
+        if (!WinTab.WindowDesktopBinding.Matches(new IntPtr(location.Hwnd), location.ProcessId, location.Desktop,
+            desktop, manager.GetWindowDesktopId, manager.IsWindowOnCurrentVirtualDesktop, out rootOwner))
+            return false;
+        if (rootOwner != IntPtr.Zero)
+        {
+            location.Desktop = desktop;
+            location.DesktopOwnerHwnd = rootOwner.ToInt64();
+        }
+        return true;
+    }
+
+    private static WindowInfo CheckWindowLocation(Guid active, Guid desktop, int pid, long started, long handle)
     {
         RegistryState();
         Fence(TaskView(Shell()), active, desktop);
@@ -247,14 +549,36 @@ public static class TestDesktop
         if (Owner(hwnd) != pid || !IsWindowVisible(hwnd) || GetAncestor(hwnd, 2) != hwnd)
             throw new InvalidOperationException("The handle no longer identifies a visible test window.");
         var manager = WindowManager();
-        if (manager.GetWindowDesktopId(hwnd) != desktop || manager.IsWindowOnCurrentVirtualDesktop(hwnd))
+        var location = Describe(manager, hwnd, pid);
+        if (!ConfirmInactiveLocation(manager, location, desktop))
             throw new InvalidOperationException("The window is no longer on the isolated desktop.");
-        return hwnd;
+        return location;
+    }
+
+    private static IntPtr CheckWindow(Guid active, Guid desktop, int pid, long started, long handle)
+    {
+        return new IntPtr(CheckWindowLocation(active, desktop, pid, started, handle).Hwnd);
     }
 
     public static object Verify(Guid active, Guid desktop, int pid, long started, long handle)
     {
-        return Describe(WindowManager(), CheckWindow(active, desktop, pid, started, handle), pid);
+        return CheckWindowLocation(active, desktop, pid, started, handle);
+    }
+
+    private static IntPtr CheckOwnedActionWindow(Guid active, Guid desktop, int pid, long started, long handle,
+        Guid jobId, IntPtr expectedForeground)
+    {
+        var window = CheckWindow(active, desktop, pid, started, handle);
+        using (var job = TestProcessJob.Open(jobId, false))
+        using (var process = Process.GetProcessById(pid))
+        {
+            if (job == null || process.HasExited || process.StartTime.ToUniversalTime().Ticks != started)
+                throw new InvalidOperationException("The action requires its original test process tree.");
+            job.CheckMember(process);
+        }
+        if (GetForegroundWindow() != expectedForeground)
+            throw new InvalidOperationException("Foreground changed during the request. Check the effect before retrying.");
+        return window;
     }
 
     public static object Bind(Guid active, Guid desktop, int pid, long handle)
@@ -266,28 +590,143 @@ public static class TestDesktop
         }
     }
 
-    private static List<IntPtr> WindowsOf(Func<int, bool> ownsProcess)
+    private static List<IntPtr> WindowsOf(Func<int, bool> ownsProcess, bool visible = true)
     {
         var result = new List<IntPtr>();
         EnumWindows(delegate (IntPtr hwnd, IntPtr context) {
-            if (ownsProcess(Owner(hwnd)) && IsWindowVisible(hwnd) && GetAncestor(hwnd, 2) == hwnd)
+            if (ownsProcess(Owner(hwnd)) && IsWindowVisible(hwnd) == visible && GetAncestor(hwnd, 2) == hwnd)
                 result.Add(hwnd);
             return true;
         }, IntPtr.Zero);
         return result;
     }
 
-    public static object OwnedWindows(Guid active, Guid desktop, int pid, long started)
+    public static object OwnedWindows(Guid active, Guid desktop, int pid, long started, Guid testJob)
     {
         RegistryState();
         var taskView = TaskView(Shell());
         Fence(taskView, active, desktop);
-        CheckProcess(pid, started);
+        if (testJob == Guid.Empty) CheckProcess(pid, started);
         var manager = WindowManager();
-        var result = WindowsOf(owner => owner == pid).Select(hwnd => Describe(manager, hwnd, pid))
-            .Where(window => window.Desktop == desktop).ToArray();
+        var result = new List<WindowInfo>();
+        var unplaced = new List<WindowInfo>();
+        using (var job = testJob == Guid.Empty ? null : TestProcessJob.Open(testJob, false))
+        {
+            var processIds = job == null ? new HashSet<int>() : job.ProcessIds();
+            if (testJob == Guid.Empty) processIds.Add(pid);
+            foreach (var hwnd in WindowsOf(processIds.Contains))
+            {
+                int owner = Owner(hwnd);
+                if (!processIds.Contains(owner)) continue;
+                try
+                {
+                    using (var process = job == null ? null : Process.GetProcessById(owner))
+                    {
+                        if (job != null)
+                        {
+                            if (process.HasExited) continue;
+                            job.CheckMember(process);
+                        }
+                        var location = Describe(manager, hwnd, owner);
+                        if (ConfirmInactiveLocation(manager, location, desktop))
+                            result.Add(location);
+                        else if (location.Desktop != Guid.Empty && location.Desktop != desktop && Owner(hwnd) == owner)
+                            unplaced.Add(location);
+                    }
+                }
+                catch (ArgumentException) { } // The owner disappeared after enumeration.
+                catch (InvalidOperationException) { } // The candidate exited or no longer belongs to the job.
+                catch (COMException) { } // Explorer no longer knows the window.
+            }
+        }
+        if (testJob == Guid.Empty) CheckProcess(pid, started);
         Fence(taskView, active, desktop);
-        return new { Windows = result };
+        return new { Windows = result.ToArray(), UnplacedWindows = unplaced.ToArray() };
+    }
+
+    public static object ResolveJobWindow(Guid active, Guid desktop, long handle, Guid testJob)
+    {
+        int pid = Owner(new IntPtr(handle));
+        if (pid <= 0) throw new InvalidOperationException("The selected window has no live owner.");
+        using (var job = TestProcessJob.Open(testJob, false))
+        using (var process = Process.GetProcessById(pid))
+        {
+            if (job == null || process.HasExited)
+                throw new InvalidOperationException("The test process tree or window owner is no longer available.");
+            var started = process.StartTime.ToUniversalTime().Ticks;
+            job.CheckMember(process);
+            return new { Window = CheckWindowLocation(active, desktop, pid, started, handle), Started = started };
+        }
+    }
+
+    public static object ObserveRunLocation(Guid desktop, int pid, long started, long handle)
+    {
+        RegistryState();
+        var taskView = TaskView(Shell());
+        var before = ReadState(taskView);
+        bool? alive = pid == 0 ? (bool?)null : ProcessMatches(pid, started);
+        object reviewWindow = null;
+        var hwnd = new IntPtr(handle);
+        if (alive == true && before.Desktops.Contains(desktop) && Owner(hwnd) == pid &&
+            IsWindowVisible(hwnd) && GetAncestor(hwnd, 2) == hwnd)
+        {
+            try
+            {
+                var manager = WindowManager();
+                var location = Describe(manager, hwnd, pid);
+                bool onDesktop = location.Desktop == desktop ||
+                                 (before.Active != desktop && ConfirmInactiveLocation(manager, location, desktop));
+                bool minimized = IsIconic(hwnd);
+                bool? onMonitor = minimized ? (bool?)false : null;
+                if (!minimized)
+                {
+                    WindowRect bounds;
+                    try { onMonitor = WindowIntersectsMonitor(hwnd, out bounds); }
+                    catch (InvalidOperationException) { }
+                }
+                alive = ProcessMatches(pid, started);
+                if (alive == true && onDesktop && Owner(hwnd) == pid && IsWindowVisible(hwnd))
+                    reviewWindow = new { hwnd = location.Hwnd, title = location.Title,
+                        minimized = minimized, intersects_monitor = onMonitor };
+            }
+            catch (COMException)
+            {
+                // A window can disappear while Explorer answers the desktop query.
+                alive = ProcessMatches(pid, started);
+            }
+        }
+        var after = ReadState(taskView);
+        if (before.Active != after.Active || !before.Desktops.SequenceEqual(after.Desktops))
+            throw new InvalidOperationException("Task View changed while checking the test window. Read run status again.");
+        return new { DesktopState = after, ProcessAlive = alive, ReviewWindow = reviewWindow };
+    }
+
+    public static object TestWindows(Guid active, Guid desktop)
+    {
+        RegistryState();
+        var taskView = TaskView(Shell());
+        Fence(taskView, active, desktop);
+        var manager = WindowManager();
+        var result = new List<WindowInfo>();
+        foreach (var hwnd in WindowsOf(pid => pid > 0))
+        {
+            try
+            {
+                if (manager.GetWindowDesktopId(hwnd) != desktop || manager.IsWindowOnCurrentVirtualDesktop(hwnd))
+                    continue;
+                int pid = Owner(hwnd);
+                if (pid == 0) continue;
+                var window = Describe(manager, hwnd, pid);
+                if (window.Desktop == desktop && Owner(hwnd) == pid)
+                    result.Add(window);
+            }
+            catch (COMException)
+            {
+                // A window can disappear while Explorer answers the desktop query.
+            }
+        }
+        Fence(taskView, active, desktop);
+        return new { Windows = result.ToArray() };
     }
 
     private static string Quote(string arg)
@@ -315,10 +754,62 @@ public static class TestDesktop
         finally { Marshal.Release(view); }
     }
 
+    private static bool WindowIntersectsMonitor(IntPtr hwnd, out WindowRect bounds)
+    {
+        var previous = SetThreadDpiAwarenessContext(new IntPtr(-4));
+        if (previous == IntPtr.Zero)
+            throw new InvalidOperationException("Could not read the startup window in physical screen coordinates.");
+        try
+        {
+            if (IsIconic(hwnd) || !GetWindowRect(hwnd, out bounds) ||
+                bounds.Right <= bounds.Left || bounds.Bottom <= bounds.Top)
+                throw new InvalidOperationException("Could not verify the startup window bounds.");
+            return MonitorFromRect(ref bounds, 0) != IntPtr.Zero;
+        }
+        finally { SetThreadDpiAwarenessContext(previous); }
+    }
+
+    private static IntPtr FindHiddenStartupWindow(int launchPid, string windowClass, int[] minimum)
+    {
+        var type = new StringBuilder(256);
+        var matches = WindowsOf(pid => pid == launchPid, false).Where(hwnd =>
+        {
+            WindowRect bounds;
+            return GetClassName(hwnd, type, type.Capacity) != 0 && type.ToString() == windowClass &&
+                GetWindowRect(hwnd, out bounds) &&
+                bounds.Right - bounds.Left >= minimum[0] && bounds.Bottom - bounds.Top >= minimum[1];
+        }).ToArray();
+        if (matches.Length > 1)
+            throw new InvalidOperationException("Several hidden windows match the startup window class and dimensions.");
+        return matches.SingleOrDefault();
+    }
+
+    private static void SetStartupPosition(IntPtr hwnd, int x, int y)
+    {
+        var previous = SetThreadDpiAwarenessContext(new IntPtr(-4));
+        if (previous == IntPtr.Zero)
+            throw new InvalidOperationException("Could not set the startup window position in physical screen coordinates.");
+        try
+        {
+            // Preserve size, z-order and activation. Let the app handle the request on its own thread.
+            if (!SetWindowPos(hwnd, IntPtr.Zero, x, y, 0, 0, 0x4015))
+                throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error());
+        }
+        finally { SetThreadDpiAwarenessContext(previous); }
+    }
+
     public static object Launch(Guid active, Guid desktop, string executable, string[] arguments,
         string directory, string windowClass, int timeoutMs, string actionDirectory,
-        IDictionary<string, string> environment, string[] clearEnvironmentPrefixes, Guid testJob)
+        IDictionary<string, string> environment, string[] clearEnvironmentPrefixes, Guid testJob, bool appContainer,
+        bool parallelLaunchVerified, bool requireOffscreenStart, int[] hiddenMinSize = null,
+        bool lessPrivilegedAppContainer = false)
     {
+        if (lessPrivilegedAppContainer && !appContainer)
+            throw new ArgumentException("LPAC requires AppContainer startup.");
+        bool externalStaging = hiddenMinSize != null && hiddenMinSize.Length != 0;
+        if (externalStaging && (!requireOffscreenStart || testJob == Guid.Empty || String.IsNullOrEmpty(windowClass)
+                || hiddenMinSize.Length != 2 || hiddenMinSize.Any(dimension => dimension <= 0)))
+            throw new InvalidOperationException("Hidden staging needs a verified class, dimensions, and a test job.");
         RegistryState();
         var shell = Shell();
         var taskView = TaskView(shell);
@@ -329,6 +820,15 @@ public static class TestDesktop
             UseShellExecute = false, CreateNoWindow = true, WindowStyle = ProcessWindowStyle.Hidden,
             WorkingDirectory = directory, Arguments = String.Join(" ", (arguments ?? new string[0]).Select(Quote))
         };
+        if (appContainer)
+        {
+            if (testJob == Guid.Empty) throw new InvalidOperationException("AppContainer requires a test job.");
+            info.EnvironmentVariables.Clear();
+            info.EnvironmentVariables["SystemRoot"] = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
+            info.EnvironmentVariables["PATH"] = Environment.SystemDirectory;
+        }
+        if (!info.EnvironmentVariables.ContainsKey("WINDIR"))
+            info.EnvironmentVariables["WINDIR"] = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
         if (clearEnvironmentPrefixes != null && clearEnvironmentPrefixes.Length > 0)
         {
             foreach (string key in info.EnvironmentVariables.Keys.Cast<string>().ToArray())
@@ -342,23 +842,91 @@ public static class TestDesktop
         info.EnvironmentVariables.Remove("WINTAB_VISUAL_ACTION_DIR");
         if (!String.IsNullOrEmpty(actionDirectory))
             info.EnvironmentVariables["WINTAB_VISUAL_ACTION_DIR"] = actionDirectory;
-        var job = testJob == Guid.Empty ? null : TestProcessJob.Create(testJob);
+        info.EnvironmentVariables.Remove("WINTAB_VISUAL_TARGET_DESKTOP");
+        if (requireOffscreenStart)
+            info.EnvironmentVariables["WINTAB_VISUAL_TARGET_DESKTOP"] = desktop.ToString("D");
+        var launchMutex = new Mutex(false, LaunchMutexName(executable));
+        Mutex nameMutex = null;
+        bool ownsLaunchMutex = false;
+        bool ownsNameMutex = false;
+        TestProcessJob job = null;
         Process process = null;
+        LaunchForegroundMonitor foreground = null;
+        var launchIds = new HashSet<int>();
+        IntPtr stagedWindow = IntPtr.Zero;
+        WindowRect stagedBounds = new WindowRect();
+        IntPtr hiddenWindow = IntPtr.Zero;
+        WindowRect initialBounds = new WindowRect();
+        bool confirmedBeforeShow = false;
+        bool restoring = false;
+        bool awaitingShellCloak = false;
+        uint? shellCloakBeforeRestore = null;
+        IntPtr previousDpi = IntPtr.Zero;
         try
         {
-            process = job == null ? Process.Start(info) : job.Start(info, Quote(executable));
+            if (externalStaging)
+            {
+                previousDpi = SetThreadDpiAwarenessContext(new IntPtr(-4));
+                if (previousDpi == IntPtr.Zero)
+                    throw new InvalidOperationException("Could not read the monitor layout for hidden staging.");
+            }
+            nameMutex = new Mutex(false, LaunchNameMutex(executable));
+            ownsNameMutex = TakeLaunchMutex(nameMutex);
+            if (ownsNameMutex) ownsLaunchMutex = TakeLaunchMutex(launchMutex);
+            if (!ownsLaunchMutex)
+                throw new InvalidOperationException("Another WinTab client is starting this executable. " +
+                    "Check the running instances before retrying.");
+            if (!parallelLaunchVerified) InspectExecutableLaunch(executable, true);
+            foreground = new LaunchForegroundMonitor(state.Foreground);
+            foreground.Check(Fence(taskView, active, desktop).Foreground, "before_start", launchIds);
+            job = testJob == Guid.Empty ? null : TestProcessJob.Create(testJob);
+            process = job == null ? Process.Start(info) : job.Start(info, Quote(executable), testJob,
+                appContainer, lessPrivilegedAppContainer, actionDirectory);
             int launchPid = process.Id;
             long launchStarted = job == null ? process.StartTime.ToUniversalTime().Ticks : 0L;
-            var launchIds = new HashSet<int> { launchPid };
+            launchIds.Add(launchPid);
             var timer = Stopwatch.StartNew();
             while (timer.ElapsedMilliseconds < timeoutMs)
             {
                 var processIds = job == null ? launchIds : job.ProcessIds();
+                launchIds.UnionWith(processIds);
+                foreground.Check(Fence(taskView, active, desktop).Foreground, "startup", launchIds);
                 if (processIds.Count == 0 || (job == null && process.HasExited))
                     throw new InvalidOperationException("All tracked test processes exited before presenting a window.");
-                if (Fence(taskView, active, desktop).Foreground != state.Foreground)
-                    throw new InvalidOperationException("Foreground changed during launch. Test instance was stopped.");
-                var windows = WindowsOf(processIds.Contains).Select(hwnd => Describe(manager, hwnd, Owner(hwnd)))
+                if (externalStaging && !confirmedBeforeShow)
+                {
+                    if (hiddenWindow == IntPtr.Zero)
+                    {
+                        hiddenWindow = FindHiddenStartupWindow(launchPid, windowClass, hiddenMinSize);
+                        if (hiddenWindow != IntPtr.Zero)
+                        {
+                            job.CheckMember(process);
+                            if (Owner(hiddenWindow) != launchPid || IsWindowVisible(hiddenWindow) ||
+                                !WindowIntersectsMonitor(hiddenWindow, out initialBounds))
+                                throw new InvalidOperationException("The startup window was not hidden on a monitor.");
+                            SetStartupPosition(hiddenWindow, checked(GetSystemMetrics(76) + GetSystemMetrics(78) + 64), 32);
+                        }
+                    }
+                    if (hiddenWindow != IntPtr.Zero)
+                    {
+                        if (Owner(hiddenWindow) != launchPid)
+                            throw new InvalidOperationException("The hidden startup window changed ownership.");
+                        WindowRect bounds;
+                        if (!IsWindowVisible(hiddenWindow) && !WindowIntersectsMonitor(hiddenWindow, out bounds))
+                            confirmedBeforeShow = !IsWindowVisible(hiddenWindow);
+                    }
+                }
+                var testWindows = WindowsOf(processIds.Contains).Select(hwnd => Describe(manager, hwnd, Owner(hwnd), true)).ToArray();
+                if (requireOffscreenStart)
+                {
+                    foreach (var unplaced in testWindows.Where(candidate => candidate.Desktop != desktop))
+                    {
+                        WindowRect bounds;
+                        if (WindowIntersectsMonitor(new IntPtr(unplaced.Hwnd), out bounds))
+                            throw new InvalidOperationException("A test window reached a monitor before assignment to its test desktop.");
+                    }
+                }
+                var windows = testWindows
                     .Where(window => String.IsNullOrEmpty(windowClass) || window.ClassName == windowClass).ToArray();
                 if (windows.Length > 1)
                     throw new InvalidOperationException("Several matching windows appeared. Choose a specific class.");
@@ -367,14 +935,23 @@ public static class TestDesktop
                     var window = windows[0];
                     var hwnd = new IntPtr(window.Hwnd);
                     int pid = window.ProcessId;
+                    if (externalStaging && (!confirmedBeforeShow || hiddenWindow != hwnd))
+                        throw new InvalidOperationException("The startup window appeared before hidden placement was verified.");
                     using (var windowProcess = Process.GetProcessById(pid))
                     {
                         if (job != null) job.CheckMember(windowProcess);
                         long started = job == null ? launchStarted : windowProcess.StartTime.ToUniversalTime().Ticks;
                         CheckProcess(pid, started);
+                        foreground.Check(Fence(taskView, active, desktop).Foreground, "before_placement", launchIds);
                         if (!processIds.Contains(pid) || Owner(hwnd) != pid || !IsWindowVisible(hwnd) ||
-                            GetAncestor(hwnd, 2) != hwnd || Fence(taskView, active, desktop).Foreground != state.Foreground)
-                            throw new InvalidOperationException("Window ownership or foreground changed before placement.");
+                            GetAncestor(hwnd, 2) != hwnd)
+                            throw new InvalidOperationException("Window ownership changed before placement.");
+                        if (requireOffscreenStart && stagedWindow != hwnd)
+                        {
+                            if (WindowIntersectsMonitor(hwnd, out stagedBounds))
+                                throw new InvalidOperationException("The startup window was not observed outside all monitors.");
+                            stagedWindow = hwnd;
+                        }
                         if (window.Desktop != desktop)
                         {
                             try { MoveOwnWindow(shell, taskView, desktop, hwnd); }
@@ -385,37 +962,97 @@ public static class TestDesktop
                                 continue;
                             }
                         }
-                        var observed = Describe(manager, hwnd, pid);
-                        if (Fence(taskView, active, desktop).Foreground != state.Foreground || Owner(hwnd) != pid)
-                            throw new InvalidOperationException("Window ownership or foreground changed during placement.");
+                        var observed = Describe(manager, hwnd, pid, true);
+                        foreground.Check(Fence(taskView, active, desktop).Foreground, "after_placement", launchIds);
+                        if (Owner(hwnd) != pid)
+                            throw new InvalidOperationException("Window ownership changed during placement.");
                         if (observed.Desktop == desktop && !manager.IsWindowOnCurrentVirtualDesktop(hwnd))
-                            return new { Window = observed, Started = started, LaunchProcessId = launchPid, ForegroundPreserved = true };
+                        {
+                            uint? shellCloakAtPlacement = null;
+                            if (externalStaging)
+                            {
+                                uint cloak;
+                                Marshal.ThrowExceptionForHR(DwmGetWindowAttribute(hwnd, DwmwaCloaked, out cloak, sizeof(uint)));
+                                awaitingShellCloak = (cloak & DwmCloakedShell) == 0;
+                                if (awaitingShellCloak)
+                                {
+                                    if (restoring)
+                                        throw new InvalidOperationException("The Shell stopped cloaking the test window during placement.");
+                                    Thread.Sleep(10);
+                                    continue;
+                                }
+                                if (!restoring)
+                                {
+                                    shellCloakBeforeRestore = cloak;
+                                    SetStartupPosition(hwnd, initialBounds.Left, initialBounds.Top);
+                                    restoring = true;
+                                    continue;
+                                }
+                            }
+                            WindowRect displayedBounds;
+                            if (requireOffscreenStart && !WindowIntersectsMonitor(hwnd, out displayedBounds))
+                            {
+                                Thread.Sleep(externalStaging ? 10 : 40);
+                                continue;
+                            }
+                            if (requireOffscreenStart)
+                            {
+                                uint cloak;
+                                Marshal.ThrowExceptionForHR(DwmGetWindowAttribute(hwnd, DwmwaCloaked, out cloak, sizeof(uint)));
+                                if ((cloak & DwmCloakedShell) == 0)
+                                    throw new InvalidOperationException("The startup window reached a monitor before the Shell cloaked it.");
+                                shellCloakAtPlacement = cloak;
+                            }
+                            foreground.Check(Fence(taskView, active, desktop).Foreground, "placement_complete", launchIds);
+                            return new { Window = observed, Started = started, LaunchProcessId = launchPid,
+                                ForegroundPreserved = true, AppContainerSid = appContainer ? job.ContainerSid.Value : null,
+                                LessPrivilegedAppContainer = lessPrivilegedAppContainer,
+                                PositionedBeforeShow = confirmedBeforeShow,
+                                ShellCloakBeforeRestore = shellCloakBeforeRestore, ShellCloakAtPlacement = shellCloakAtPlacement,
+                                OffscreenStartVerified = requireOffscreenStart,
+                                OffscreenBounds = requireOffscreenStart ? (WindowRect?)stagedBounds : null };
+                        }
                     }
                 }
-                Thread.Sleep(40);
+                Thread.Sleep(externalStaging ? 10 : 40);
             }
-            throw new InvalidOperationException("Timed out waiting for a visible window from the tracked test processes.");
+            if (awaitingShellCloak)
+                throw new InvalidOperationException("The Shell did not cloak the test window before the placement deadline.");
+            throw new InvalidOperationException(requireOffscreenStart && stagedWindow != IntPtr.Zero
+                ? "The test window did not move onto a monitor after assignment to its desktop."
+                : "Timed out waiting for a visible window from the tracked test processes.");
         }
         catch
         {
-            if (job != null) TestProcessJob.Release(testJob);
+            if (job != null) TestProcessJob.Release(testJob, job.ContainerSid != null);
             else if (process != null && !process.HasExited) process.Kill();
             throw;
         }
         finally
         {
+            if (previousDpi != IntPtr.Zero) SetThreadDpiAwarenessContext(previousDpi);
+            if (foreground != null) foreground.Dispose();
+            if (ownsLaunchMutex) launchMutex.ReleaseMutex();
+            launchMutex.Dispose();
+            if (ownsNameMutex) nameMutex.ReleaseMutex();
+            if (nameMutex != null) nameMutex.Dispose();
             if (process != null) process.Dispose();
         }
     }
 
-    public static uint TestTreeProcesses(Guid testJob)
+    public static uint TestTreeProcesses(Guid testJob, bool appContainer)
     {
         using (var job = TestProcessJob.Open(testJob, false))
         {
             uint count = job == null ? 0u : job.ActiveProcesses();
-            if (count == 0) TestProcessJob.Release(testJob);
+            if (count == 0) TestProcessJob.Release(testJob, appContainer);
             return count;
         }
+    }
+
+    public static void CloseWorkerJobs()
+    {
+        TestProcessJob.CloseWorkerJobs();
     }
 
     public static object StopTestTree(Guid active, Guid desktop, Guid testJob, int pid, long started)
@@ -472,11 +1109,19 @@ public static class TestDesktop
         return new { Foreground = GetForegroundWindow().ToInt64() };
     }
 
-    public static object SignalAdapter(Guid active, Guid desktop, int pid, long started, long handle)
+    public static object DispatchAdapter(Guid active, Guid desktop, int pid, long started, long handle,
+        long expectedForeground, string pending, string requestPath, string reviewPath)
     {
-        var hwnd = CheckWindow(active, desktop, pid, started, handle);
         uint message = RegisterWindowMessage("WinTabVisualTests.ActionAdapter.v1");
-        if (message == 0 || !PostMessage(hwnd, message, IntPtr.Zero, IntPtr.Zero))
+        if (message == 0)
+            throw new InvalidOperationException("Windows could not register the adapter notification.");
+        var hwnd = CheckWindow(active, desktop, pid, started, handle);
+        if (GetForegroundWindow().ToInt64() != expectedForeground)
+            throw new InvalidOperationException("Foreground changed before publishing the adapter action.");
+        if (File.Exists(reviewPath))
+            throw new InvalidOperationException("The test run is paused for review.");
+        File.Move(pending, requestPath);
+        if (!PostMessage(hwnd, message, IntPtr.Zero, IntPtr.Zero))
             throw new InvalidOperationException("Windows could not deliver the adapter notification.");
         return new { SignalPosted = true };
     }

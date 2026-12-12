@@ -1,14 +1,16 @@
 import atexit
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 import json
 import os
 from pathlib import Path
 import queue
 import subprocess
 import threading
+import time
 from datetime import datetime, timezone
 from uuid import UUID, uuid4
 
+from review_hold import review_held, review_hold_path, visit_hold_path
 
 ROOT = Path(os.environ.get("WINTAB_VISUAL_ROOT") or Path(os.environ.get("LOCALAPPDATA", "~")).expanduser() / "WinTabVisualTests")
 ZERO = str(UUID(int=0))
@@ -16,6 +18,12 @@ HERE = Path(__file__).resolve().parent
 
 
 class DesktopError(RuntimeError):
+    def __init__(self, message, *, details=None):
+        super().__init__(message)
+        self.details = details
+
+
+class RunBusy(DesktopError):
     pass
 
 
@@ -54,8 +62,13 @@ class WindowsDesktop:
             if process is not None:
                 try:
                     if process.poll() is None:
-                        process.kill()
-                        process.wait(timeout=3)
+                        with suppress(OSError):
+                            process.stdin.close()
+                        try:
+                            process.wait(timeout=5)
+                        except subprocess.TimeoutExpired:
+                            process.kill()
+                            process.wait(timeout=3)
                 finally:
                     process.stdin.close()
                     process.stdout.close()
@@ -79,7 +92,7 @@ class WindowsDesktop:
                     f"Native {operation} did not return a result. Verify the operation before retrying."
                 ) from error
             if not response["ok"]:
-                raise DesktopError(response["error"])
+                raise DesktopError(response["error"], details=response.get("details"))
             return response["value"]
 
 
@@ -90,7 +103,18 @@ atexit.register(native.stop)
 def save(folder, record):
     transient = folder / f"{uuid4().hex}.tmp"
     transient.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    os.replace(transient, folder / "run.json")
+    try:
+        for attempt in range(5):
+            try:
+                os.replace(transient, folder / "run.json")
+                return
+            except PermissionError as error:
+                # The review request or adapter may be reading the last complete record.
+                if attempt == 4 or error.winerror not in (5, 32, 33):
+                    raise
+                time.sleep(0.025)
+    finally:
+        transient.unlink(missing_ok=True)
 
 
 def note(folder, operation, result=None):
@@ -106,17 +130,15 @@ def new_run(label, desktop, active):
     folder = base / run_id
     folder.mkdir(parents=True, exist_ok=False)
     record = {"run_id": run_id, "label": label, "desktop": desktop, "active": active,
-              "state": "ready", "process": None, "frames": {}}
+              "state": "ready", "review_epoch": uuid4().hex, "process": None, "frames": {}}
     save(folder, record)
     note(folder, "begin", {"desktop": desktop, "active": active})
     return folder, record
 
 
-@contextmanager
-def load_run(run_id):
+def run_folder(run_id):
     if os.name != "nt":
         raise DesktopError("Win+Tab visual tests require Windows.")
-    import msvcrt
     try:
         name = str(UUID(run_id))
     except ValueError as error:
@@ -125,6 +147,17 @@ def load_run(run_id):
     folder = (base / name).resolve()
     if folder.parent != base or folder.name != name or not (folder / "run.json").is_file():
         raise DesktopError("Unknown run ID.")
+    return folder
+
+
+def read_run(folder):
+    return json.loads((folder / "run.json").read_text(encoding="utf-8"))
+
+
+@contextmanager
+def load_run(run_id):
+    folder = run_folder(run_id)
+    import msvcrt
     with (folder / "run.lock").open("a+b") as lock:
         if lock.tell() == 0:
             lock.write(b"\0")
@@ -133,10 +166,9 @@ def load_run(run_id):
         try:
             msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
         except OSError as error:
-            raise DesktopError("Another request is using this test run.") from error
+            raise RunBusy("Another request is using this test run.") from error
         try:
-            record = json.loads((folder / "run.json").read_text(encoding="utf-8"))
-            yield folder, record
+            yield folder, read_run(folder)
         finally:
             lock.seek(0)
             msvcrt.locking(lock.fileno(), msvcrt.LK_UNLCK, 1)
@@ -154,13 +186,35 @@ def identity(record, hwnd=None):
                 hwnd=proc["hwnd"] if hwnd is None else hwnd)
 
 
+def arm_review_watch(folder, record, adapter=None):
+    hold = adapter / f'review-{record["review_epoch"]}.hold' if adapter else review_hold_path(folder, record)
+    record["review_watch"] = native.call(
+        "armReviewWatch", **snapshot(record), runId=record["run_id"],
+        visitHold=str(visit_hold_path(folder, record)), actionHold=str(hold) if hold else None,
+    )
+
+
 def run_native(folder, record, operation, fields, **arguments):
-    if record["state"] != "ready":
+    if record["state"] != "ready" or review_held(folder, record):
         raise DesktopError("The test run is paused. Return to your working desktop and resume it.")
+    # An external window handler or UI Automation provider can hang. Its deadline must not kill the process
+    # that owns the test Job Objects and Explorer review subscriptions.
+    worker = WindowsDesktop() if operation in ("inspect", "invokeUiaButton", "selectNativeComboItem") else native
     try:
-        return native.call(operation, **fields, **arguments)
+        watch = record.get("review_watch")
+        if watch:
+            arguments.update(reviewWatch=watch, visitHold=str(visit_hold_path(folder, record)))
+        return worker.call(operation, **fields, **arguments)
     except DesktopError as error:
         record["state"] = "paused"
+        result = {"ok": False, "error": str(error)}
+        if error.details is not None:
+            result["details"] = error.details
+            if operation == "launch":
+                record["launch_interruption"] = error.details
         save(folder, record)
-        note(folder, operation, {"ok": False, "error": str(error)})
+        note(folder, operation, result)
         raise
+    finally:
+        if worker is not native:
+            worker.stop()

@@ -1,13 +1,13 @@
 {
   "name": "wintab-visual-tests",
-  "version": "0.3.0",
-  "description": "Windows GUI testing on an interactive Win+Tab desktop with application adapters, UI inspection and visual comparisons.",
+  "version": "0.30.0",
+  "description": "Windows GUI testing on an interactive Win+Tab desktop with standard edit controls, application adapters and visual comparisons.",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Визуальные тесты Win+Tab",
     "shortDescription": "Тесты Windows на отдельном рабочем столе",
-    "longDescription": "Создаёт интерактивный рабочий стол Win+Tab, читает интерфейс тестового окна, выполняет действия через адаптер приложения и сравнивает PNG. Пользователь может переключаться на тестовый стол для ручной проверки.",
+    "longDescription": "Открывает проверенные тестовые приложения и локальные страницы Edge на отдельном столе Win+Tab. Сравнивает кадры и выполняет адресные действия. Можно открыть стол вручную и взять управление. Для первого запуска попросите Codex показать встроенный счётчик.",
     "category": "Developer Tools"
   }
 }
