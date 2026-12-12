@@ -413,6 +413,20 @@ test("Only a complete Yandex rating footer is removed and notices survive", () =
   }
 });
 
+test("A site-only result never turns a page title into a link to the root", () => {
+  const result={mode:"web", status:"ok", source:"saved_html", results:[
+    {title:"The Python Tutorial",source_url:"https://docs.python.org/"},
+    {title:"Python reference",url:"https://docs.python.org/3/reference/",source_url:"https://docs.python.org/"},
+  ]};
+  for(const id of ["google-search","yandex-search"]){
+    const report=searchReport("read_saved_page",id,{},result);
+    assert.ok(report.includes("1. The Python Tutorial\n   Только сайт — [docs.python.org](https://docs.python.org/)"));
+    assert.ok(!report.includes("[The Python Tutorial]"));
+    assert.ok(report.includes("[Python reference](https://docs.python.org/3/reference/)"));
+    assert.equal(report.split("Только сайт").length,2);
+  }
+});
+
 test("Default report keeps the user explanation separate from service metadata", () => {
   const value = {mode:"web", status:"ok", query:"Python", source:"browser_extension", visibility:"hidden",
     results:[{title:"Первый",url:"https://example.org/a",snippet:"Описание"},{title:"Второй",url:"https://example.org/b",snippet:"Описание"}],

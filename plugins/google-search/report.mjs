@@ -84,14 +84,16 @@ function filters(args) {
   if (args.page > 1) applied.push("страница " + args.page);
   return applied.length ? "Условия поиска  ·  " + applied.join(" · ") : "";
 }
-function card(row, index, seen) {
+function card(row, index, seen, mode) {
   const site = address(row.url), image = address(row.image_url), source = address(row.source_url);
-  const target = site ?? image ?? source ?? address(row.thumbnail_url);
+  const sourceOnly = mode === "web" && !site && source;
+  const target = sourceOnly ? null : site ?? image ?? source ?? address(row.thumbnail_url);
   const name = compact(row.title) || target?.hostname || "Материал";
   const details = [row.publication_number, row.publisher, row.publication_date ?? row.date, row.duration, row.merchant, row.price,
     row.width && row.height ? row.width + " × " + row.height : null, row.authors, row.inventor, row.assignee]
     .filter(Boolean).map(safe);
   const host = target?.hostname.replace(/^www\./u, "");
+  if (sourceOnly) details.unshift("Только сайт — " + link(source.hostname, source));
   if (host && host !== name && target.hostname !== name && !row.publisher && !row.merchant) details.unshift(host);
   if (image && site) details.push(link("Оригинал", image));
   const thumb = address(row.thumbnail_url);
@@ -186,7 +188,7 @@ export function searchReport(tool, provider, args, data) {
         for (const row of results) lines.push("• " + safe(row.title));
       } else {
         const seen = new Set();
-        lines.push(results.map((row,i)=>card(row,i,seen)).join("\n\n"));
+        lines.push(results.map((row,i)=>card(row,i,seen,data.mode ?? args.mode)).join("\n\n"));
       }
     } else if (data.answer && data.mode !== "chat" && !data.conversation_id) lines.push("", "В ответе нет ссылок на источники.");
   }
@@ -205,9 +207,6 @@ export function searchReport(tool, provider, args, data) {
   if (data.status === "ok" && data.mode === "web" && results.length &&
       (args.exact || args.exclude || args.required_words || args.word_forms)) {
     notes.push("Полный текст страниц не проверялся.");
-  }
-  if (data.mode === "web" && results.some(r => !r.url && r.source_url)) {
-    notes.push("Для части результатов страница указала только адрес сайта.");
   }
   if (data.mode === "shopping") {
     const listing = results.find(row => !row.url && row.merchant && row.source_url);
