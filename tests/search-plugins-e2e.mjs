@@ -22,7 +22,7 @@ assert.ok(["visible", "hidden", "direct"].includes(visibility));
 assert.ok(!isolated || (!catalogOnly && !args.some(arg => arg.startsWith("--visibility="))));
 const savedPages = args.find(arg => arg.startsWith("--saved-pages="))?.slice("--saved-pages=".length);
 const home = await mkdtemp(join(tmpdir(), "codex-search-e2e-"));
-const env = { ...process.env, CODEX_HOME: home };
+const env = { ...process.env, CODEX_SEARCH_TEST_PROTOCOL:"1", CODEX_HOME: home };
 const marketplace = "efnatii-ai-agent-marketplace";
 const ids = ["google-search", "yandex-search"];
 const shared = ["browser.mjs", "report.mjs", "serp-dom.mjs", "search-mcp.mjs", "bridge-client.mjs", "bridge-contract.mjs",

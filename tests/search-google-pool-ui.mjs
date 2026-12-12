@@ -24,7 +24,7 @@ const contract=join(ext,"bridge-contract.mjs");
 const original=await readFile(contract,"utf8");
 assert.match(original,/defaultPort = 15552/);
 await writeFile(contract,original.replace("defaultPort = 15552","defaultPort = "+port));
-const launch=name=>spawn(process.execPath,[join(root,name)],{env:{...process.env,CODEX_SEARCH_PORT:port},
+const launch=name=>spawn(process.execPath,[join(root,name)],{env:{...process.env, CODEX_SEARCH_TEST_PROTOCOL:"1",CODEX_SEARCH_PORT:port},
   windowsHide:true,stdio:["pipe","pipe","inherit"]});
 const relay=launch("relay.mjs");
 let context,api;

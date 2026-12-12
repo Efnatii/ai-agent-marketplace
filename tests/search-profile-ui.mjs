@@ -27,7 +27,7 @@ assert.match(original,/defaultPort = 15552/);
 await writeFile(contract,original.replace("defaultPort = 15552","defaultPort = "+port));
 const cold = process.argv.includes("--on-demand");
 const runtime = cold ? join(session,"runtime") : root;
-const env = { ...process.env, CODEX_SEARCH_PORT: port };
+const env = { ...process.env, CODEX_SEARCH_TEST_PROTOCOL:"1", CODEX_SEARCH_PORT: port };
 if (cold) {
   await cp(root,runtime,{recursive:true});
   await cp(contract,join(runtime,"bridge-contract.mjs"));

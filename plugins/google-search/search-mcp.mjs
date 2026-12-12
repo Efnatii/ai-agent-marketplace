@@ -5,7 +5,10 @@ import { directSearch, parsePage, suggestions } from "./direct.mjs";
 import { bridgeHealth, bridgeSearch } from "./bridge-client.mjs";
 import { maxGoogleAccount, searchVisibilities } from "./bridge-contract.mjs";
 import { operations, searchReport } from "./report.mjs";
-const version = "1.9.9";
+const version = "1.10.0";
+// Only a separately launched test process may expose machine-readable results.
+// In the desktop app a structured result creates a second, visible JSON panel.
+const testProtocol = process.env.CODEX_SEARCH_TEST_PROTOCOL === "1";
 
 const guidance = {
   imagegen_unavailable: "Не удалось подключиться к расширению Google AI Mode для ImageGen.",
@@ -384,7 +387,7 @@ export function plugin(provider) {
     Object.assign(tool.inputSchema.properties,{
       report_title: text(100, "Краткий заголовок карточки для пользователя. Не меняет запрос."),
       comment: text(350, "Коротко поясните, что проверяется и зачем. Видно в отчёте. В поисковик не передаётся."),
-      output_format: { ...choice(["report", "raw"], "Оставьте отчёт для чата. Режим raw добавляет данные для программной обработки."), default:"report" },
+      ...(testProtocol ? { output_format: choice(["report", "raw"], "Формат для отдельного запуска автотестов.") } : {}),
     });
   }
 
@@ -397,7 +400,7 @@ export function plugin(provider) {
           protocol : "2025-11-25",
         capabilities: { tools: {} },
         serverInfo: { name: id, title, version },
-        instructions: "Для видимых вызовов используйте обычный отчёт, краткий report_title и пояснение comment. Не выводите JSON. Для автоматизации передайте output_format=raw.",
+        instructions: "Для отчёта задайте короткий заголовок report_title и пояснение comment. Покажите текст карточки один раз.",
       };
     }
     if (method === "ping") return {};
@@ -412,12 +415,16 @@ export function plugin(provider) {
     if (method !== "tools/call") throw { code: -32601, message: "Method not found" };
     const tool = Object.hasOwn(tools, params.name) ? tools[params.name] : null;
     if (!tool) throw { code: -32602, message: "Unknown tool" };
-    const error = validate(params.arguments ?? {}, tool.inputSchema);
+    // Older clients may still have the old schema cached. Keep their calls
+    // usable without allowing any tool argument to opt into a second panel.
+    const input = { ...params.arguments };
+    if (!testProtocol) delete input.output_format;
+    const error = validate(input, tool.inputSchema);
     let result;
     if (error) {
       result = { status: "invalid_arguments", message: error };
     } else {
-      const args = { mode: "web", page: 1, limit: 8, ...params.arguments };
+      const args = { mode: "web", page: 1, limit: 8, ...input };
       try {
         if (args.query) args.query = args.query.trim();
         if (args.page > 1 && !paged.includes(args.mode)) throw new TypeError("В этом режиме доступна первая страница.");
@@ -428,9 +435,9 @@ export function plugin(provider) {
       }
     }
     result.message ??= guidance[result.status];
-    const report = searchReport(params.name, id, params.arguments ?? {}, result);
+    const report = searchReport(params.name, id, input, result);
     return { content: [{ type: "text", text: report }],
-      ...(params.arguments?.output_format === "raw" ? { structuredContent:result } : {}),
+      ...(testProtocol && input.output_format === "raw" ? { structuredContent:result } : {}),
       isError: !["ok", "no_results"].includes(result.status) };
 
   }
