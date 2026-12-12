@@ -1,6 +1,6 @@
 import { allowedPage } from "./bridge-contract.mjs";
 import { extractResults } from "./serp-dom.mjs";
-import { askAssistant } from "./assistant.mjs";
+import { askAssistant } from "./assistant.mjs?v=1.6.5";
 import { parsePatents, patentRequest } from "./patents.mjs";
 
 const searchHosts = ["https://www.google.com/*", "https://news.google.com/*", "https://yandex.ru/*",

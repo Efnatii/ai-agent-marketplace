@@ -5,7 +5,7 @@ import { directSearch, parsePage, suggestions } from "./direct.mjs";
 import { bridgeHealth, bridgeSearch } from "./bridge-client.mjs";
 import { maxGoogleAccount, searchVisibilities } from "./bridge-contract.mjs";
 import { operations, searchReport } from "./report.mjs";
-const version = "1.9.3";
+const version = "1.9.4";
 
 const guidance = {
   imagegen_unavailable: "Не удалось подключиться к расширению Google AI Mode для ImageGen.",
@@ -30,9 +30,9 @@ const guidance = {
   yandex_switch_required: "В меню моста выберите профиль Яндекса и подтвердите вход в Яндекс ID.",
   conversation_unavailable: "Диалог недоступен для этого профиля. Начните новый чат.",
   chat_input_unavailable: "Поле или кнопка отправки чата недоступны.",
-  chat_response_timeout: "Запрос отправлен. Подтвердить готовность ответа за отведённое время не удалось.",
+  chat_response_timeout: "Ответ вовремя не появился. Проверьте историю беседы перед повторной отправкой.",
   ai_answer_unavailable: "Поисковик не показал готовый ответ ИИ на этот запрос.",
-  hidden_render_unavailable: "Для скрытого запроса нужна уже открытая страница этого сервиса в подключённом браузере.",
+  hidden_render_unavailable: "Не удалось загрузить страницу без вкладки. Откройте сайт в подключённом браузере. Если он уже открыт, проверьте доступ к сервису.",
   direct_unavailable: "Публичная страница не вернула данные для этого режима.",
   direct_timeout: "Публичная страница не ответила за отведённое время.",
   bridge_unavailable: "Локальный поисковый мост не запущен. Инструкция находится в README плагина.",

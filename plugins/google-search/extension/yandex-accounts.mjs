@@ -1,5 +1,5 @@
 // Report the running reader independently of the manifest supplied by the host.
-export const readerVersion = "1.6.4";
+export const readerVersion = "1.6.5";
 const accountPage = "https://yandex.ru/user-id";
 
 // Serialized by Chrome. A top-level widget is only actionable on its own

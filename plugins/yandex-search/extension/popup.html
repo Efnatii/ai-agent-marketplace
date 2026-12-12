@@ -53,12 +53,12 @@
       <label for="endpoint">Адрес локального моста</label>
       <input id="endpoint" type="url" required autocomplete="off" spellcheck="false">
       <p class="hint">Порт должен совпадать с портом запущенного моста.</p>
-      <label for="visibility">Открытие страниц по умолчанию</label>
+      <label for="visibility">Как выполнять поиск по умолчанию</label>
       <select id="visibility">
         <option value="auto">Автоматически</option>
-        <option value="hidden">Без открытия вкладки</option>
-        <option value="visible">В активной вкладке</option>
-        <option value="direct">Напрямую</option>
+        <option value="hidden">Без открытия вкладки · через мост</option>
+        <option value="visible">В активной вкладке · через мост</option>
+        <option value="direct">Напрямую · без аккаунта</option>
       </select>
       <p id="visibility-description" class="hint"></p>
       <div class="actions">
@@ -69,6 +69,6 @@
     </form>
   </main>
   <footer><span id="mode-label"></span><span id="version"></span></footer>
-  <script type="module" src="popup.mjs?v=1.6.4"></script>
+  <script type="module" src="popup.mjs?v=1.6.5"></script>
 </body>
 </html>

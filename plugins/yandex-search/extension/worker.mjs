@@ -1,8 +1,8 @@
 import { allowedPage, bridgeJob, isAssistant, localEndpoint, protocolVersion } from "./bridge-contract.mjs";
-import { readerVersion, refreshYandexAccounts } from "./yandex-accounts.mjs?v=1.6.4";
-import { askAssistant, chatTarget, saveConversation } from "./assistant.mjs";
+import { readerVersion, refreshYandexAccounts } from "./yandex-accounts.mjs?v=1.6.5";
+import { askAssistant, chatTarget, saveConversation } from "./assistant.mjs?v=1.6.5";
 import { scanGoogleAccounts } from "./google-accounts.mjs";
-import { searchWithoutTab, watchTabs, readPatentTab } from "./hidden-search.mjs";
+import { searchWithoutTab, watchTabs, readPatentTab } from "./hidden-search.mjs?v=1.6.5";
 import { extractResults } from "./serp-dom.mjs";
 
 let endpoint = localEndpoint();
@@ -47,15 +47,22 @@ async function refreshGoogleAccounts(existingTabId) {
     const [existing] = existingTabId === undefined
       ? await chrome.tabs.query({ url: "https://www.google.com/*" })
       : [{ id: existingTabId }];
-    if (!existing) {
-      temporary = await openSearchTab("https://www.google.com/", "auto");
-      for (let attempt = 0; attempt < 20; attempt++) {
-        const view = await chrome.tabs.get(temporary.id);
-        if (view.status === "complete") break;
-        await sleep(350);
-      }
+    if (!existing) temporary = await openSearchTab("https://www.google.com/", "auto");
+    const tabId = (existing ?? temporary).id;
+    // A created tab can be returned before it is registered, or temporarily
+    // host the previous document. Retry only the readiness check, never the scan.
+    let ready = false;
+    for (let attempt = 0; attempt < 20; attempt++) {
+      if (attempt) await sleep(350);
+      const view = await chrome.tabs.get(tabId).catch(() => undefined);
+      if (!view?.url || view.status !== "complete" || !view.url.startsWith("https://www.google.com/")) continue;
+      const check = await chrome.scripting.executeScript({target:{tabId},
+        func: () => location.origin === "https://www.google.com" && document.readyState === "complete" && Boolean(document.body),
+      }).catch(() => undefined);
+      if (check?.[0]?.result === true) { ready = true; break; }
     }
-    const googleAccounts = await scanGoogleAccounts((existing ?? temporary).id);
+    if (!ready) throw new Error("google_page_unavailable");
+    const googleAccounts = await scanGoogleAccounts(tabId);
     if (!googleAccounts.length) {
       await chrome.storage.local.set({ googleAccounts: [], googleAccount: null, googleRefreshStatus: "empty" });
       return;
@@ -82,18 +89,36 @@ async function searchTab(job, url, visibility) {
   try {
     const wait = job.mode === "ai_mode" ? 43500 : ["news","chat","patents"].includes(job.mode) ? 9500 : 23500;
     const deadline = Date.now() + wait;
-    let view;
+    let view, retriedLoad = false;
     while (Date.now() < deadline) {
       await sleep(450);
       let current;
       try { current = await chrome.tabs.get(tab.id); }
-      catch { return { status: "unavailable", results: [], visibility: actualVisibility }; }
+      catch {
+        // No page interaction has happened yet. A host may register the tab late.
+        if (Date.now() < deadline - wait + 2000) continue;
+        return { status: "unavailable", results: [], visibility: actualVisibility };
+      }
       if (!current.url || !allowedPage(job.provider, current.url)) continue;
       if (job.mode === "chat") {
         if (new URL(current.url).origin !== url.origin) {
           return { status: "sign_in_required", results: [], visibility: actualVisibility };
         }
         if (current.status !== "complete") continue;
+        // A temporary tab can complete on a browser network error. Only reload
+        // before any action, on that specific error, and only at the intended URL.
+        let ready;
+        try {
+          [ready] = await chrome.scripting.executeScript({target:{tabId:tab.id},
+            func: () => document.readyState === "complete" && Boolean(document.body)});
+        } catch (error) {
+          if (!retriedLoad && current.url === url.href && /showing error page/iu.test(error?.message ?? "")) {
+            retriedLoad = true;
+            await chrome.tabs.update(tab.id, {url:url.href});
+          }
+          continue;
+        }
+        if (!ready?.result) continue;
         try {
           const [packet] = await chrome.scripting.executeScript({ target: { tabId: tab.id },
             func: askAssistant, args: [job.prompt, job.limit, Boolean(job.conversation_id)] });

@@ -97,11 +97,28 @@ try {
   let widget=false, marker="", duplicate=false;
   let useFrame=false, topReads=0, frameReads=0, slowChange=false;
   const users=["first","second","third"];
+  let submits=0, draft=false;
+  context.on("console",msg=>{
+    if(msg.text()==="test-alice-submit"&&msg.page()?.url().startsWith("https://alice.yandex.ru/"))submits++;
+  });
   const avatar=login=>"https://avatars.mds.yandex.net/get-yapic/12345/"+(duplicate?"shared":login)+"-1/";
   context.on("page",()=>{created++});
   await context.route(/^https:\/\//,async route=>{
     const address=new URL(route.request().url());
     const render=body=>route.fulfill({contentType:"text/html; charset=utf-8",body:"<!doctype html><body>"+body+"</body>"});
+    if (address.origin==="https://alice.yandex.ru") {
+      const history=address.pathname==="/test-thread";
+      const answer='<div class="MessageBubble-Container_type_text"><div data-testid="markdown-text"><p class="FuturisMarkdown">';
+      return render((history?answer+'17</p></div></div>':'')+
+        '<main><textarea class="AliceInput-Textarea">'+(draft?'user draft':'')+'</textarea>'+
+        '<button aria-label="Отправить" data-testid="oknyx">Send</button></main>'+
+        '<script>const input=document.querySelector("textarea"),button=document.querySelector("button");'+
+        'setTimeout(()=>{button.onclick=()=>{console.log("test-alice-submit");'+
+        'const u=document.createElement("div");u.className="Message_from_user";u.innerHTML="<p class=FuturisMarkdown>user echo</p>";document.body.appendChild(u);'+
+        'input.value="";window.history.replaceState(null,"","/test-thread");'+
+        'setTimeout(()=>document.body.insertAdjacentHTML("beforeend",'+JSON.stringify(answer+(history?'янтарь':'17')+'</p></div></div>')+'),250);'+
+        '}},'+(history?1500:700)+');</script>');
+    }
     if (address.origin==="https://id.yandex.ru") {
       if (!widget) return route.fulfill({status:302,headers:{location:"https://ya.ru/"}});
       return render('<button class="UserID-Account" aria-haspopup="true" aria-expanded="false" '+
@@ -157,9 +174,17 @@ try {
     console.log("The first refresh started the relay and connected to the extension");
   }
   const menu=await context.newPage();
+  menu.on("console",msg=>{if(msg.type()==="error")console.error("Page",msg.text().slice(0,200))});
+  menu.on("requestfailed",req=>console.error("Resource",req.url().slice(0,90),req.failure()?.errorText));
+  menu.on("pageerror",error=>console.error("Popup",error.message));
   await menu.goto(new URL("popup.html",worker.url()).href);
   menu.setDefaultTimeout(11000);
-  await menu.waitForSelector("#dot[data-state=ready]");
+  await menu.waitForSelector("#dot[data-state=ready]",{timeout:17000}).catch(async error=>{
+    const b=(await call("capabilities")).structuredContent.bridge;
+    console.error("Popup",await menu.locator("#connection-text").innerText(),await menu.locator("#version").getAttribute("title"),
+      "relay",b.status,b.connected_profiles,b.extension_version,b.profile_reader_version);
+    throw error;
+  });
   assert.equal(await menu.locator("#version").getAttribute("title"),"Меню "+manifest.version+" · Модуль Яндекс ID "+manifest.version);
   const live=(await call("capabilities")).structuredContent.bridge;
   assert.equal(live.extension_version,manifest.version);
@@ -277,6 +302,21 @@ try {
   assert.ok(frameReads>0);
   assert.equal(switches,7);
   console.log("Embedded fallback preserved all three slots without extra activations");
+  if (!cold) {
+    const ask=(query,conversation_id)=>call("search",{query,conversation_id,mode:"chat",visibility:"visible"});
+    draft=true;
+    assert.equal((await ask("test draft")).structuredContent.status,"chat_draft_present");
+    assert.equal(submits,0);
+    draft=false;
+    const first=(await ask("Запомни янтарь, 8+9?")).structuredContent;
+    assert.equal(first.answer,"17");
+    assert.ok(first.conversation_id);
+    const second=(await ask("Какое слово?",first.conversation_id)).structuredContent;
+    assert.equal(second.conversation_id,first.conversation_id);
+    assert.equal(second.answer,"янтарь");
+    assert.equal(submits,2);
+    console.log("Alice: guarded draft, late initial and follow-up handlers, same conversation, exactly two submissions");
+  }
   if (cold) {
     await context.close();
     context=null;

@@ -420,6 +420,27 @@ test("Yandex keeps known slots when reordered and rejects an unconfirmed switch"
   assert.equal(resolveProfiles(old,{accounts}).yandexAccount,null);
 });
 
+test("Google waits for registration and checks readiness before the single scan", async t => {
+  const prior={tabs:chrome.tabs,scripting:chrome.scripting,local:chrome.storage.local};
+  t.after(()=>{chrome.tabs=prior.tabs;chrome.scripting=prior.scripting;chrome.storage.local=prior.local;});
+  const storage={googleAccounts:[{index:2,email:"old@example.test"}],googleAccount:2};
+  chrome.storage.local={get:async()=>storage,set:async values=>Object.assign(storage,values)};
+  const removed=[];
+  let probes=0, reads=0, scans=0;
+  chrome.tabs={query:async()=>[],create:async()=>({id:53}),remove:async id=>removed.push(id),
+    get:async()=>{if(++reads===1)throw Error("not registered");return {url:"https://www.google.com/",status:"complete"}}};
+  chrome.scripting={executeScript:async ({args})=>{
+    if(!args)return [{result:++probes===2}];
+    scans++;
+    return [{result:[{index:0,email:"new@example.test"},{index:1,email:"old@example.test"}]}];
+  }};
+  const value=await search({provider:"google-search",mode:"refresh_accounts",visibility:"visible",limit:1});
+  assert.equal(value.refresh_status,"ok");
+  assert.equal(value.current_account,1);
+  assert.deepEqual(removed,[53]);
+  assert.deepEqual([reads,probes,scans],[3,2,1]);
+});
+
 test("Yandex waits for a new tab to register and never closes a user's existing tab", async t => {
   const prior = {tabs:chrome.tabs,scripting:chrome.scripting,local:chrome.storage.local};
   t.after(()=>{chrome.tabs=prior.tabs; chrome.scripting=prior.scripting; chrome.storage.local=prior.local;});

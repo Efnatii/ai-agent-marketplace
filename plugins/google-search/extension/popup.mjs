@@ -12,7 +12,7 @@ const hints = {
   auto: "Обычный поиск идёт без вкладки. Ответы ИИ, чаты, Карты Google, Покупки и Lens открываются на экране.",
   visible: "Страница откроется в активной вкладке. После получения ответа мост закроет её.",
   hidden: "Поиск не создаёт вкладок. Для AI Mode или чата заранее откройте Google, Алису или Gemini в этом профиле.",
-  direct: "Codex запросит публичную выдачу без аккаунта. Для чата выберите режим через мост.",
+  direct: "Плагин запросит публичную страницу без моста и входа. Для AI Mode, Gemini и Алисы нужен мост.",
 };
 let provider = "google";
 let connectionId = 0;
@@ -66,7 +66,8 @@ async function renderAccounts() {
   const messages = {
     pending: "Проверяю аккаунты…",
     empty: "Войдите в аккаунт и обновите список.",
-    failed: "Не удалось обновить список. Проверьте вход и повторите попытку.",
+    failed: provider === "google" ? "Не удалось обновить список. Откройте Google в этом браузере и нажмите «Обновить»." :
+      "Не удалось обновить список. Проверьте вход в Яндекс ID и повторите попытку.",
     blocked: "Яндекс просит пройти проверку. Откройте ya.ru и обновите список после проверки.",
     profile_page: "Браузер не открыл вкладку профиля. Откройте панель браузера и обновите список.",
     profile_ui: "Не удалось прочитать список Яндекс ID. Проверьте вход и обновите список.",
@@ -113,8 +114,8 @@ async function renderConnection() {
   const saved = await chrome.storage.local.get(["enabled", "endpoint", "visibility"]);
   if (id !== connectionId) return;
   enabled.checked = saved.enabled !== false;
-  el("mode-label").textContent = Array.from(el("visibility").options)
-    .find(option => option.value === (saved.visibility ?? "auto"))?.textContent ?? "";
+  const choice = Array.from(el("visibility").options).find(option => option.value === (saved.visibility ?? "auto"));
+  el("mode-label").textContent = choice?.textContent.split(" · ")[0] ?? "";
   let state = "off";
   let label = "Приём запросов выключен";
   if (enabled.checked) {
@@ -129,7 +130,12 @@ async function renderConnection() {
     }
   }
   const version = chrome.runtime.getManifest().version;
-  const reader = await chrome.runtime.sendMessage({ type: "profile-reader-version" }).catch(() => undefined);
+  // During an in-place upgrade the browser may abandon an in-flight message
+  // while replacing the worker. Let the next status tick check the new reader.
+  const reader = await Promise.race([
+    chrome.runtime.sendMessage({ type: "profile-reader-version" }).catch(() => undefined),
+    new Promise(resolve => setTimeout(resolve, 1800)),
+  ]);
   if (id !== connectionId) return;
   if (reader?.readerVersion !== version) {
     state = "disconnected";

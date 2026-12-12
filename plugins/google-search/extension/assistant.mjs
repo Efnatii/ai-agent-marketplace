@@ -56,18 +56,37 @@ export async function askAssistant(prompt, limit = 5, continuing = false, frameI
   const normalize = value => String(value ?? "").replace(/[\u200b\ufeff]/gu, "").replace(/\s+/gu, " ").trim();
   const answers = () => [...document.querySelectorAll(responseSelector)].filter(node =>
     visible(node) && !node.closest("[data-message-author-role=user], [class*='_author_user'], [class*='_type_user'], user-query") &&
+    !node.closest(".Message_from_user, .MessageBubble-Container_from-user, .AliceTextBubble_from_user") &&
     normalize(node.innerText) && normalize(node.innerText) !== normalize(prompt));
+  const busy = () => find("button[aria-label*='Stop response' i], button[aria-label*='Остановить ответ'], " +
+    "button[aria-label='Остановить'], button[aria-label*='Stop generating' i]");
   let input;
+  let ready = false;
+  let stableSince, signature;
   for (let attempt = 0; attempt < 40; attempt++) {
-    input = editor();
-    if (input && !input.disabled && !input.readOnly && (!continuing || answers().length)) break;
+    const next = editor();
+    const prior = answers();
+    const state = [location.pathname, prior.length, normalize(prior.at(-1)?.innerText)].join("\n");
+    if (next !== input || state !== signature || busy()) stableSince = undefined;
+    signature = state;
+    input = next;
+    if (input && !input.disabled && !input.readOnly && !busy() && (!continuing || prior.length)) {
+      if (normalize(input.value ?? input.innerText)) return fail("chat_draft_present");
+      stableSince ??= Date.now();
+      // Alice first paints a usable-looking composer before the restored thread
+      // and its send handler are ready. Wait for the same editor and last answer.
+      if (Date.now() - stableSince >= (google ? 300 : continuing ? 1800 : 900)) {
+        ready = true;
+        break;
+      }
+    } else stableSince = undefined;
     await wait(300);
   }
   const gateStatus = gate();
   if (gateStatus) return fail(gateStatus);
   const previous = answers();
   if (continuing !== Boolean(previous.length)) return fail("conversation_unavailable");
-  if (!input || input.disabled || input.readOnly) {
+  if (!ready || !input || input.disabled || input.readOnly) {
     if (google && find("a[href*='accounts.google.com/ServiceLogin'], a[href*='accounts.google.com/AccountChooser']")) {
       return fail("sign_in_required");
     }
@@ -88,10 +107,11 @@ export async function askAssistant(prompt, limit = 5, continuing = false, frameI
     }
   }
   const enabled = button => visible(button) && !button.disabled && button.getAttribute("aria-disabled") !== "true";
-  let send;
+  let send, candidate;
   for (let attempt = 0; attempt < 20; attempt++) {
     await wait(170);
-    if (read() !== normalize(prompt)) continue;
+    if (input !== editor() || read() !== normalize(prompt) || busy()) return fail("chat_write_failed");
+    send = undefined;
     const selectors = google
       ? ["button[aria-label='Отправить сообщение'], button[aria-label='Send message' i], button[aria-label='Отправить']", "button.send-button"]
       : ["button[data-testid=oknyx][aria-label='Отправить'], button.StandaloneOknyx_arrow", "button[aria-label='Отправить']"];
@@ -100,10 +120,16 @@ export async function askAssistant(prompt, limit = 5, continuing = false, frameI
       if (send) break;
     }
     send ??= [...input.closest("form")?.querySelectorAll("button[type=submit]") ?? []].find(enabled);
-    if (send) break;
+    if (send && send === candidate) break;
+    candidate = send;
+    send = undefined;
   }
-  if (read() !== normalize(prompt)) return fail("chat_write_failed");
+  if (read() !== normalize(prompt) || input !== editor() || !input.isConnected) return fail("chat_write_failed");
   if (!send) return fail(gate() ?? "chat_send_unavailable");
+  if (gate()) return fail(gate());
+  if ([location.pathname, answers().length, normalize(answers().at(-1)?.innerText)].join("\n") !== signature) {
+    return fail("conversation_unavailable");
+  }
   const oldText = normalize(previous.at(-1)?.innerText);
   send.click();
   let last = "";
@@ -118,8 +144,7 @@ export async function askAssistant(prompt, limit = 5, continuing = false, frameI
     const text = node?.innerText?.trim();
     if (!text || (nodes.length <= previous.length && normalize(text) === oldText)) continue;
     received = true;
-    if (find("button[aria-label*='Stop response' i], button[aria-label*='Остановить ответ'], " +
-        "button[aria-label='Остановить'], button[aria-label*='Stop generating' i]")) {
+    if (busy()) {
       stable = 0;
       continue;
     }
