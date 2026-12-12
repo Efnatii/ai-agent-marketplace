@@ -1,6 +1,11 @@
-// Serialized by Chrome. Read only the account widget, never another frame on the page.
-export function inspectIDWidget(login, expected) {
-  if (self === top || location.origin !== "https://yandex.ru" || location.pathname !== "/user-id") return;
+const accountPage = "https://yandex.ru/user-id";
+
+// Serialized by Chrome. A top-level widget is only actionable on its own
+// dedicated page. The embedded fallback must run in a child frame.
+export function inspectIDWidget(login, expected, standalone = false) {
+  if ((self === top) !== standalone || location.origin !== "https://yandex.ru" || location.pathname !== "/user-id") return;
+  if (standalone && (location.search || location.hash)) return;
+  if (document.querySelector("#captcha-form, form[action*='/captcha'], [class*='CaptchaCheckbox']")) return {reason:"blocked"};
   function readWidget(body) {
     const clean = value => String(value ?? "").replace(/[\u200b\u200e\u200f\ufeff]/gu, "").trim();
     const handle = value => {
@@ -15,7 +20,7 @@ export function inspectIDWidget(login, expected) {
         return url.hostname === "avatars.mds.yandex.net" && url.protocol === "https:" ? match?.[1] : undefined;
       } catch { return undefined; }
     };
-    const shown = el => el?.getClientRects().length > 0;
+    const shown = el => el?.getClientRects().length > 0 && !el.closest("[hidden],[aria-hidden=true]");
     const root = body?.querySelector("[data-testid=auth]");
     const label = root?.querySelector("[data-testid=user-login]");
     const current = shown(label) && handle(label.innerText);
@@ -25,7 +30,7 @@ export function inspectIDWidget(login, expected) {
       avatar:picture(primary) }];
     const controls = new Map();
     for (const link of root.querySelectorAll("a.UserItem[data-testid=user-item]")) {
-      if (!shown(link) || link.getAttribute("aria-disabled") === "true") continue;
+      if (!shown(link) || link.getAttribute("aria-disabled") === "true" || !link.href) continue;
       const url = new URL(link.href);
       if (url.origin !== "https://passport.yandex.ru" || url.pathname !== "/passport" || url.username || url.password ||
           url.searchParams.get("mode") !== "embeddedauth" || url.searchParams.get("action") !== "change_default" ||
@@ -48,6 +53,34 @@ export function inspectIDWidget(login, expected) {
     return { switching: true };
   }
   return { current, accounts };
+}
+
+// Some hosts only expose the main document to scripting. Use the same
+// account chooser there without requesting access to all frames or cookies.
+async function standaloneProfiles(tabId, login) {
+  const run = async (target, expected) => {
+    const [packet] = await chrome.scripting.executeScript({
+      target: { tabId }, func: inspectIDWidget, args:[target, expected, true],
+    });
+    return packet?.result;
+  };
+  let prior;
+  for (let attempt=0; attempt<16; attempt++) {
+    const result = await run(null, null).catch(() => undefined);
+    if (result?.reason) return result;
+    if (result?.current) {
+      const signature = JSON.stringify([result.current, result.accounts.map(a=>[a.login,a.avatar])]);
+      if (signature === prior && (result.accounts.length > 1 || attempt >= 5)) {
+        if (!login || result.current === login) return result;
+        if (!result.accounts.some(row => row.login === login)) return {reason:"switch_required"};
+        // Never repeat the activation, even if navigation destroys the reply.
+        return (await run(login, result.current).catch(() => undefined)) ?? {switching:true};
+      }
+      prior = signature;
+    } else prior = undefined;
+    await new Promise(resolve=>setTimeout(resolve,250));
+  }
+  return {reason:"profile_ui"};
 }
 
 async function widgetProfiles(tabId, login) {
@@ -218,6 +251,9 @@ export async function refreshYandexAccounts(index) {
           return { reason:"profile_page" };
         }
         if (/^https:\/\/passport\.yandex\.(ru|com)\//u.test(view.url)) return { accounts: [] };
+        if (view.url === accountPage && (view.status === "complete" || attempt >= 4)) {
+          return standaloneProfiles(tab.id, target);
+        }
         if (/^https:\/\/(?:(?:www\.)?(?:ya\.ru|yandex\.ru|yandex\.com)|id\.yandex\.ru)\//u.test(view.url) &&
             (view.status === "complete" || attempt >= 10)) {
           // A new tab may briefly show a browser error document. Wait until it can
@@ -245,16 +281,23 @@ export async function refreshYandexAccounts(index) {
       }
       return { reason };
     };
-    let profilePage = "https://id.yandex.ru/";
+    let profilePage = accountPage;
     tab = await chrome.tabs.create({ url: profilePage, active: true }).catch(() => undefined);
     let result = Number.isInteger(tab?.id) ? await inspect(login) : { reason:"profile_page" };
     if (tab?.id && ["profile_page","profile_ui"].includes(result.reason)) {
-      profilePage = "https://ya.ru/";
+      profilePage = "https://id.yandex.ru/";
       await chrome.tabs.update(tab.id, { url:profilePage });
       result = await inspect(login);
     }
     if (result?.switching) {
-      await pause(1300);
+      // Do not cancel a slow Passport redirect by reloading the chooser too soon.
+      // Re-read on a new document even when the action was declined.
+      for (let i=0; i<20; i++) {
+        await pause(350);
+        const view = await chrome.tabs.get(tab.id);
+        if (view.url !== profilePage && view.status === "complete" &&
+            /^https:\/\/(?:ya\.ru|(?:www\.|id\.)?yandex\.ru)\//u.test(view.url)) break;
+      }
       await chrome.tabs.update(tab.id, { url:profilePage });
       result = await inspect();
     }

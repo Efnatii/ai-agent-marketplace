@@ -67,10 +67,11 @@ try {
   });
   let current="first", switches=0, created=0, allowChange=true, delayed=false;
   let widget=false, marker="", duplicate=false;
+  let useFrame=false, topReads=0, frameReads=0, slowChange=false;
   const users=["first","second","third"];
   const avatar=login=>"https://avatars.mds.yandex.net/get-yapic/12345/"+(duplicate?"shared":login)+"-1/";
   context.on("page",()=>{created++});
-  await context.route(/^https:\/\//,route=>{
+  await context.route(/^https:\/\//,async route=>{
     const address=new URL(route.request().url());
     const render=body=>route.fulfill({contentType:"text/html; charset=utf-8",body:"<!doctype html><body>"+body+"</body>"});
     if (address.origin==="https://id.yandex.ru") {
@@ -79,19 +80,24 @@ try {
         'onclick="this.setAttribute(\'aria-expanded\',\'true\');document.querySelector(\'iframe\').src=\'https://yandex.ru/user-id\'">ID</button>'+
         '<iframe class="UserWidget-Iframe"></iframe>');
     }
-    if(widget && address.origin==="https://yandex.ru" && address.pathname==="/user-id") {
+    if(address.origin==="https://yandex.ru" && address.pathname==="/user-id") {
+      if (!widget) return route.fulfill({status:302,headers:{location:"https://ya.ru/"}});
+      if (route.request().frame().parentFrame()) frameReads++;
+      else if (useFrame) return route.fulfill({status:302,headers:{location:"https://id.yandex.ru/"}});
+      else topReads++;
       const pic=login=>'<img data-testid="avatar" width="32" height="32" src="'+avatar(login)+'islands-large">';
       const item=login=>'<a class="UserItem" data-testid="user-item" target="_parent" href="https://passport.yandex.ru/passport?mode=embeddedauth&amp;action=change_default&amp;uid='+
         (users.indexOf(login)+1)+'">'+pic(login)+'<div>Same Name</div><div>'+login+'</div></a>';
       return render('<div data-testid="auth">'+pic(current)+'<span class="UserId-FirstLine">Same Name</span>'+
         '<span data-testid="user-login">+7 *** • '+current+'</span>'+users.filter(t=>t!==current).map(item).join("")+
-        item("extra").replace("change_default","logout")+'</div>');
+        item("extra").replace("change_default","logout")+item("external").replace("passport.yandex.ru","example.org")+'</div>');
     }
     if (widget && address.origin==="https://passport.yandex.ru" && address.pathname==="/passport") {
       switches++;
       const login=users[Number(address.searchParams.get("uid"))-1];
+      if(slowChange) await sleep(1750);
       if (allowChange && login) current=login;
-      return route.fulfill({status:302,headers:{location:"https://id.yandex.ru/"}});
+      return route.fulfill({status:302,headers:{location:"https://ya.ru/"}});
     }
     if(widget && address.origin==="https://yandex.ru" && address.pathname==="/search/") {
       return render('<header><div class="HeaderUser_loggedIn"><span class="HeaderUser-Avatar">'+
@@ -200,6 +206,7 @@ try {
   assert.equal((await verify(1)).account_verified,true);
   assert.equal((await verify(2)).status,"yandex_switch_required");
   for (const index of [2,0,1]) {
+    slowChange=index===2;
     const result=(await call("refresh_accounts",{yandex_account:index})).structuredContent;
     assert.equal(result.refresh_status,"ok");
     assert.equal(result.current_account,index);
@@ -214,7 +221,18 @@ try {
   assert.equal((await call("refresh_accounts")).structuredContent.current_account,1);
   assert.notEqual((await verify(1)).account_verified,true);
   assert.equal(switches,7);
-  console.log("Yandex ID iframe: three profiles with identical names, switch, restore, unique markers, ambiguity and redaction");
+  assert.ok(topReads>=8);
+  assert.equal(frameReads,0);
+  console.log("Main document: three distinct profiles, slow redirect, restore, marker mismatch, ambiguity and redaction");
+  useFrame=true;
+  duplicate=false;
+  const framePool=(await call("refresh_accounts")).structuredContent;
+  assert.equal(framePool.refresh_status,"ok");
+  assert.equal(framePool.current_account,1);
+  assert.deepEqual([...framePool.accounts].sort(),[0,1,2]);
+  assert.ok(frameReads>0);
+  assert.equal(switches,7);
+  console.log("Embedded fallback preserved all three slots without extra activations");
   if (cold) {
     await context.close();
     context=null;
