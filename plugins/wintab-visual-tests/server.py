@@ -44,6 +44,13 @@ owned_runs_lock = Lock()
 desktop_codes: dict[str, str] = {}
 desktop_codes_lock = Lock()
 
+CpuLimit = Annotated[int, Field(
+    strict=True, ge=1, le=100,
+    description="Optional CPU hard cap for this test process tree, as a whole percent of the available CPU budget. "
+                "For a standalone EXE use isolate_process_tree=true for a saved or disposable test. "
+                "No automatic retry without the requested limit. Read run_status for peak job memory."
+)]
+
 
 def executable_path(executable: str) -> Path:
     path = Path(executable)
@@ -183,6 +190,7 @@ def launch_application(
         description="Use a compatible in-process adapter with a private named pipe. Verify its Windows server PID "
                     "before publishing each request. Requires review_hold and does not fall back to window messages."
     )] = False,
+    cpu_limit_percent: CpuLimit | None = None,
 ) -> dict[str, Any]:
     """Start a verified separate test EXE and move its window to Win+Tab.
 
@@ -204,6 +212,10 @@ def launch_application(
     native_combos = verified_native_combos or []
     if len(set(native_combos)) != len(native_combos):
         raise DesktopError("Verified native combo box IDs must be distinct.")
+    managed = (isolate_process_tree or appcontainer or private_action_queue or enable_native_edit_actions
+               or uia_buttons or native_combos or require_offscreen_start)
+    if cpu_limit_percent is not None and not managed:
+        raise DesktopError("CPU limits require a managed test job.")
     path = executable_path(executable)
     directory = Path(working_directory) if working_directory else Path(executable).parent
     if not directory.is_absolute() or not directory.is_dir():
@@ -239,8 +251,7 @@ def launch_application(
             record["review_epoch"] = uuid4().hex
         arm_review_watch(folder, record, adapter)
         record.pop("launch_interruption", None)
-        if (isolate_process_tree or appcontainer or private_action_queue or enable_native_edit_actions or uia_buttons
-                or native_combos or require_offscreen_start):
+        if managed:
             record["test_job"] = str(uuid4())
             if appcontainer:
                 record["appcontainer"] = True
@@ -251,6 +262,7 @@ def launch_application(
                             timeoutMs=wait_seconds * 1000, actionDirectory=str(adapter) if adapter else None,
                             environment=overrides, clearEnvironmentPrefixes=prefixes,
                             testJob=record.get("test_job", ZERO), appContainer=appcontainer,
+                            cpuLimitPercent=cpu_limit_percent,
                             parallelLaunchVerified=parallel_launch_verified, requireOffscreenStart=require_offscreen_start,
                             hiddenMinSize=hidden_window_min_size, lessPrivilegedAppContainer=less_privileged_appcontainer)
         window = result["Window"]
@@ -298,7 +310,7 @@ def build_test_window(run_id: str, name: str, source: str) -> Path:
 
 
 @mcp.tool()
-def launch_test_counter(run_id: str) -> dict[str, Any]:
+def launch_test_counter(run_id: str, cpu_limit_percent: CpuLimit | None = None) -> dict[str, Any]:
     """Open the bundled disposable WPF counter on a ready inactive Win+Tab desktop.
 
     Call act(action="record_action") once and compare captures. For a manual
@@ -308,13 +320,16 @@ def launch_test_counter(run_id: str) -> dict[str, Any]:
     executable = build_test_window(run_id, f"wintab-counter-{uuid4().hex[:8]}", "verification/Counter.cs")
     return launch_application(
         run_id, str(executable), background_start_confirmed=True, working_directory=str(executable.parent),
-        require_offscreen_start=True, private_action_queue=True,
+        require_offscreen_start=True, private_action_queue=True, cpu_limit_percent=cpu_limit_percent,
         clear_environment_prefixes=["WINTAB_VISUAL_COUNTER_"],
     )
 
 
 @mcp.tool()
-def launch_edge_page(run_id: str, page: Annotated[str, Field(min_length=1, max_length=4000)]) -> dict[str, Any]:
+def launch_edge_page(
+    run_id: str, page: Annotated[str, Field(min_length=1, max_length=4000)],
+    cpu_limit_percent: CpuLimit | None = None,
+) -> dict[str, Any]:
     """Open a local HTML file or loopback test URL in a fresh Edge profile.
 
     The live viewport appears in an Edge review window on the run's Win+Tab desktop.
@@ -333,7 +348,7 @@ def launch_edge_page(run_id: str, page: Annotated[str, Field(min_length=1, max_l
     output = folder / f"edge-{viewer_id}"
     launched = launch_application(
         run_id, str(executable), background_start_confirmed=True, working_directory=str(folder),
-        require_offscreen_start=True, enable_action_adapter=True,
+        require_offscreen_start=True, enable_action_adapter=True, cpu_limit_percent=cpu_limit_percent,
         environment={
             "WINTAB_VISUAL_EDGE_PAGE": page, "WINTAB_VISUAL_EDGE_OUTPUT": str(output),
             "WINTAB_VISUAL_EDGE_PYTHON": sys.executable, "WINTAB_VISUAL_EDGE_HOST": str(plugin / "edge_host.py"),
@@ -382,7 +397,7 @@ def attach_test_window(run_id: str, process_id: int, hwnd: int) -> dict[str, Any
 
 @mcp.tool()
 def run_status(run_id: str) -> dict[str, Any]:
-    """Check the desktop, review state and managed process, including while another operation holds the run."""
+    """Check desktop, review state, process count, CPU cap, CPU time and peak test job memory, also while paused."""
     try:
         with load_run(run_id) as (folder, record):
             return status_for_run(run_id, folder, record, busy=False)
@@ -410,15 +425,29 @@ def status_for_run(run_id, folder, record, *, busy):
     test_job = record.get("test_job")
     watch = record.get("review_watch")
     watching = native.call("reviewWatchAlive", **watch) if watch else None
-    tree_processes = None if test_job is None else native.call(
-        "testTreeProcesses", testJob=test_job, appContainer=record.get("appcontainer", False),
-    )
+    tree_processes = resources = None
+    if test_job:
+        tree = native.call("testTreeStatus", testJob=test_job, appContainer=record.get("appcontainer", False),
+                           release=not busy)
+        tree_processes, resources = tree["count"], tree["resources"]
+        # An orderly exit may fall between the window snapshot and the job query.
+        if not tree_processes and process and location["ProcessAlive"] and not native.call(
+            "processMatches", processId=process["pid"], started=process["started"],
+        ):
+            location.update(ProcessAlive=False, ReviewWindow=None)
+        if not busy and tree_processes == 0:
+            if resources is not None:
+                record["final_test_resources"] = resources
+                save(folder, record)
+            else:
+                resources = record.get("final_test_resources")
     status = {"run_id": run_id, "label": record.get("label"), "state": record["state"], "position": None,
               "desktop_name": None,
               "active": observed["Active"], "desktop": record["desktop"],
               "process": process, "process_alive": location["ProcessAlive"], "operation_in_progress": busy,
               "review_window": location["ReviewWindow"],
               "test_tree_processes": tree_processes,
+              "test_resources": resources,
               "frames": list(record["frames"]), "artifacts": str(folder),
               "launch_interruption": record.get("launch_interruption"),
               "desktop_visit_detected": visit.is_file(),
@@ -511,6 +540,7 @@ def resume_run(
             "testTreeProcesses", testJob=test_job, appContainer=record.get("appcontainer", False),
         ) == 0:
             record.pop("test_job")
+            record.pop("final_test_resources", None)
             record.pop("appcontainer", None)
         record.update(active=active, state="ready", review_epoch=uuid4().hex)
         arm_review_watch(folder, record)

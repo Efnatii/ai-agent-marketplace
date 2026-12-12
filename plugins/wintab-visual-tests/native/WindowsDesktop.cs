@@ -803,8 +803,10 @@ public static partial class TestDesktop
         string directory, string windowClass, int timeoutMs, string actionDirectory,
         IDictionary<string, string> environment, string[] clearEnvironmentPrefixes, Guid testJob, bool appContainer,
         bool parallelLaunchVerified, bool requireOffscreenStart, int[] hiddenMinSize = null,
-        bool lessPrivilegedAppContainer = false)
+        bool lessPrivilegedAppContainer = false, int cpuLimitPercent = 0)
     {
+        if (cpuLimitPercent != 0 && testJob == Guid.Empty)
+            throw new ArgumentException("CPU limits require a managed test job.");
         if (lessPrivilegedAppContainer && !appContainer)
             throw new ArgumentException("LPAC requires AppContainer startup.");
         bool externalStaging = hiddenMinSize != null && hiddenMinSize.Length != 0;
@@ -881,7 +883,7 @@ public static partial class TestDesktop
             if (!parallelLaunchVerified) InspectExecutableLaunch(executable, true);
             foreground = new LaunchForegroundMonitor(state.Foreground);
             foreground.Check(Fence(taskView, active, desktop).Foreground, "before_start", launchIds);
-            job = testJob == Guid.Empty ? null : TestProcessJob.Create(testJob);
+            job = testJob == Guid.Empty ? null : TestProcessJob.Create(testJob, cpuLimitPercent);
             process = job == null ? Process.Start(info) : job.Start(info, Quote(executable), testJob,
                 appContainer, lessPrivilegedAppContainer, actionDirectory);
             int launchPid = process.Id;
@@ -1005,8 +1007,10 @@ public static partial class TestDesktop
                                     throw new InvalidOperationException("The startup window reached a monitor before the Shell cloaked it.");
                                 shellCloakAtPlacement = cloak;
                             }
+                            if (job != null) job.VerifyCpuLimit(cpuLimitPercent);
                             foreground.Check(Fence(taskView, active, desktop).Foreground, "placement_complete", launchIds);
                             return new { Window = observed, Started = started, LaunchProcessId = launchPid,
+                                test_resources = job == null ? null : job.Resources(),
                                 ForegroundPreserved = true, AppContainerSid = appContainer ? job.ContainerSid.Value : null,
                                 LessPrivilegedAppContainer = lessPrivilegedAppContainer,
                                 PositionedBeforeShow = confirmedBeforeShow,
@@ -1039,6 +1043,17 @@ public static partial class TestDesktop
             if (ownsNameMutex) nameMutex.ReleaseMutex();
             if (nameMutex != null) nameMutex.Dispose();
             if (process != null) process.Dispose();
+        }
+    }
+
+    public static object TestTreeStatus(Guid testJob, bool appContainer, bool release)
+    {
+        using (var job = TestProcessJob.Open(testJob, false))
+        {
+            uint count = job == null ? 0u : job.ActiveProcesses();
+            var resources = job == null ? null : job.Resources();
+            if (release && count == 0) TestProcessJob.Release(testJob, appContainer);
+            return new { count = count, resources = resources };
         }
     }
 

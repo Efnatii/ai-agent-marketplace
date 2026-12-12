@@ -20,6 +20,15 @@ async def check(client, exe):
         props = tool.inputSchema["properties"]
         assert tool.title and "title" in props and tool.outputSchema is None
         assert props["output_format"]["default"] == "report"
+        if tool.name in {"launch_application", "launch_edge_page", "launch_test_counter"}:
+            ranges = props["cpu_limit_percent"]["anyOf"]
+            assert any(r.get("type") == "integer" and r["minimum"] == 1 and r["maximum"] == 100 for r in ranges)
+    for bad in (0, -1, 101, 2.5, True, "10"):
+        error = await client.call_tool("launch_test_counter", dict(run_id="invalid", cpu_limit_percent=bad))
+        assert error.isError and "cpu_limit_percent" in error.content[0].text, error
+    no_job = await client.call_tool("launch_application", dict(run_id="invalid", executable=str(exe),
+                                    background_start_confirmed=True, cpu_limit_percent=10))
+    assert no_job.isError and "isolate_process_tree" in no_job.content[0].text
     inspect = "inspect_executable_launch"
     report = await client.call_tool(inspect, dict(executable=str(exe), title="Проверяю экземпляры приложения"))
     assert not report.isError and len(report.content) == 1, report

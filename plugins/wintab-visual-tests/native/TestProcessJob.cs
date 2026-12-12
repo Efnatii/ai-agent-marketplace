@@ -24,6 +24,8 @@ internal sealed class TestProcessJob : IDisposable
     private const int BasicAccountingInformation = 1;
     private const int BasicProcessIdList = 3;
     private const int ExtendedLimitInformation = 9;
+    private const int CpuRateControlInformation = 15;
+    private const uint CpuHardCap = 0x1 | 0x4; // ENABLE | HARD_CAP
     private const uint KillOnJobClose = 0x00002000;
     private static readonly Dictionary<Guid, TestProcessJob> OwnedJobs = new Dictionary<Guid, TestProcessJob>();
     private readonly SafeFileHandle handle;
@@ -59,6 +61,12 @@ internal sealed class TestProcessJob : IDisposable
     {
         public long UserTime, KernelTime, PeriodUserTime, PeriodKernelTime;
         public uint PageFaults, TotalProcesses, ActiveProcesses, TerminatedProcesses;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct CpuRate
+    {
+        public uint Flags, Rate;
     }
 
     [StructLayout(LayoutKind.Sequential)]
@@ -110,6 +118,18 @@ internal sealed class TestProcessJob : IDisposable
         ref ExtendedLimits limits, int size);
 
     [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool SetInformationJobObject(SafeFileHandle job, int informationClass,
+        ref CpuRate rate, int size);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool QueryInformationJobObject(SafeFileHandle job, int informationClass,
+        out CpuRate rate, int size, IntPtr returnedLength);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool QueryInformationJobObject(SafeFileHandle job, int informationClass,
+        out ExtendedLimits limits, int size, IntPtr returnedLength);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
     private static extern bool TerminateJobObject(SafeFileHandle job, uint exitCode);
 
     [DllImport("kernel32.dll", SetLastError = true)]
@@ -131,8 +151,10 @@ internal sealed class TestProcessJob : IDisposable
         return "Local\\WinTabVisualTests-" + id.ToString("N");
     }
 
-    public static TestProcessJob Create(Guid id)
+    public static TestProcessJob Create(Guid id, int cpuLimitPercent)
     {
+        if (cpuLimitPercent < 0 || cpuLimitPercent > 100)
+            throw new ArgumentOutOfRangeException("cpuLimitPercent");
         foreach (var existing in OwnedJobs.ToArray())
             if (existing.Value.ActiveProcesses() == 0) Release(existing.Key, existing.Value.ContainerSid != null);
         var job = CreateJobObject(IntPtr.Zero, Name(id));
@@ -150,8 +172,39 @@ internal sealed class TestProcessJob : IDisposable
             throw new Win32Exception(error, "Could not set the test job's cleanup policy.");
         }
         var result = new TestProcessJob(job);
-        OwnedJobs.Add(id, result);
-        return result;
+        try
+        {
+            if (cpuLimitPercent != 0)
+            {
+                var rate = new CpuRate { Flags = CpuHardCap, Rate = (uint)cpuLimitPercent * 100 };
+                if (!SetInformationJobObject(job, CpuRateControlInformation, ref rate, Marshal.SizeOf(typeof(CpuRate))))
+                    throw new Win32Exception(Marshal.GetLastWin32Error(), "Could not set the test job CPU limit.");
+                result.VerifyCpuLimit(cpuLimitPercent);
+            }
+            OwnedJobs.Add(id, result);
+            return result;
+        }
+        catch
+        {
+            result.Dispose();
+            throw;
+        }
+    }
+
+    private decimal? CpuLimit()
+    {
+        CpuRate rate;
+        if (!QueryInformationJobObject(handle, CpuRateControlInformation, out rate,
+            Marshal.SizeOf(typeof(CpuRate)), IntPtr.Zero))
+            throw new Win32Exception(Marshal.GetLastWin32Error(), "Could not read the test job CPU limit.");
+        if (rate.Flags != CpuHardCap) return null;
+        return rate.Rate / 100m;
+    }
+
+    public void VerifyCpuLimit(int percent)
+    {
+        if (percent != 0 && CpuLimit() != percent)
+            throw new InvalidOperationException("Windows did not confirm the requested test job CPU limit.");
     }
 
     public static void Release(Guid id, bool deleteProfile)
@@ -268,13 +321,32 @@ internal sealed class TestProcessJob : IDisposable
         }
     }
 
-    public uint ActiveProcesses()
+    private Accounting ReadAccounting()
     {
         Accounting accounting;
         if (!QueryInformationJobObject(handle, BasicAccountingInformation, out accounting,
             Marshal.SizeOf(typeof(Accounting)), IntPtr.Zero))
             throw new Win32Exception(Marshal.GetLastWin32Error(), "Could not count the test processes.");
-        return accounting.ActiveProcesses;
+        return accounting;
+    }
+
+    public uint ActiveProcesses()
+    {
+        return ReadAccounting().ActiveProcesses;
+    }
+
+    public object Resources()
+    {
+        ExtendedLimits limits;
+        if (!QueryInformationJobObject(handle, ExtendedLimitInformation, out limits,
+            Marshal.SizeOf(typeof(ExtendedLimits)), IntPtr.Zero))
+            throw new Win32Exception(Marshal.GetLastWin32Error(), "Could not read test job memory usage.");
+        var accounting = ReadAccounting();
+        return new {
+            cpu_limit_percent = CpuLimit(),
+            cpu_time_ms = (accounting.UserTime + accounting.KernelTime) / TimeSpan.TicksPerMillisecond,
+            peak_job_memory_bytes = limits.PeakJobMemory.ToUInt64()
+        };
     }
 
     public HashSet<int> ProcessIds()
