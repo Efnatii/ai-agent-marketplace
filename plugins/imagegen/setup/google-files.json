@@ -1,0 +1,29 @@
+{
+  "upstream": "https://github.com/timoncool/google-ai-mode-mcp",
+  "commit": "cc033fd4f5bb9f3862800ca06f0ee11eac529418",
+  "extension": "2.12.12",
+  "files": {
+    "LICENSE": "701906ebc859451a6c37eef6e0ccbc90baab978dd6fa95e13a22defc1038359f",
+    "extension/_locales/en/messages.json": "3573ef847296dccf7981188633b60e95125140ce6fdce62705d69e0964f98e8c",
+    "extension/_locales/ru/messages.json": "710d4ca29838f9e6c6b5aa695a4105e8213d58377933d74ddf07e63a57210941",
+    "extension/background.js": "9c137a4ee569be38e123f9ebeb6b1500cede95314ef3ac3bea5176d790c87be7",
+    "extension/content.js": "b65a879a252e8301e4071dac6340fee98f8975aaef601af6b31a96b45237d699",
+    "extension/i18n.js": "cc4c92694d8b0f5948a62d4437c31b0d71bb269b846d20113a1dfdab0fdd4272",
+    "extension/icons/icon128.png": "d3d69ea3d965aac41377534b68e6987ba7774ab98cc4ddb803eac5b3d61b7521",
+    "extension/icons/icon16.png": "83f72a9ebcdb9fc96cea4f18e41d243ba900cf32053f0c817598ac80d79a1e0b",
+    "extension/icons/icon32.png": "96917a95bc4253393965a0a85c7a74f53fb2d40181cc96e21cc72c7ef4fe2d2a",
+    "extension/icons/icon48.png": "de2ad21607362b10340550094b79467da729382849365afd9827a2e6b7b8617a",
+    "extension/imagegen-canvas.js": "c834597fcc5e3401008c502c702211b7b0dbf2ad56d458b7d3c4b887fb18c7f6",
+    "extension/lib/turndown.js": "ae3605eb07ab920a2d181008ace692ec560fa6cd67d2e291f77cbc5c4322cd38",
+    "extension/manifest.json": "d17e27078a97c357be2d4090e74b4adfddc8824b558d10a6b02a33141698a6a0",
+    "extension/offscreen.html": "808dba64130026e58aa134554ac19bb7019a63b9200f27214e1ef267c82db08a",
+    "extension/offscreen.js": "cda373ddaaf957a14621b291960889bfbab4483e6ca79d3efda0025b3f1ea113",
+    "extension/options.html": "98ed2d65c0c95e23a507f5783d5ce18a59d8bfe95ca6056ecfd8bde7b5bde294",
+    "extension/options.js": "e384a671c3368688ef1d3c90fb7769248b54baac1da700eb195636cfbd48c2eb",
+    "extension/popup.css": "eb48f08f2e25f94c06bb81676d5f11fdf9fd517150822122919494b9b3dea814",
+    "extension/popup.html": "cacce16a9e1fc3c021cd3991a5d7ee8ba8eba88a8abb5cc5989722a83aae08cc",
+    "extension/popup.js": "d5054c88fe68d14cb2b3b3fd9bd2ab282a398fd80d44532e93841ed2870c3730",
+    "server/google_ai_scraper/__init__.py": "e6a96e7fe5d7f928399d08d23ee22b9c6b7a952e7311af835620c49f86f1f019",
+    "server/google_ai_scraper/app.py": "0a001901d6c84d3ccec24541f3db703d47fbbb2321d1dd2936815cb5bfa1c730"
+  }
+}

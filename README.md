@@ -29,9 +29,9 @@ codex plugin add anti-slop@efnatii-ai-agent-marketplace
 codex plugin add imagegen@efnatii-ai-agent-marketplace
 ```
 
-Для запуска нужны Node.js 24 и Python 3.11+ с Pillow. Для запросов к провайдерам нужен curl, для локальной обработки видео и аудио — FFmpeg. В чате подключите «Генерация изображений» и укажите рецепт либо задачу. Профиль генератора и ключи настраиваются локально. [Подключение провайдера](plugins/imagegen/skills/imagegen/CONNECTION.md) · [Примеры JSON-рецептов](plugins/imagegen/skills/imagegen/references/mcp-pipelines.md)
+После установки подключите «Генерация изображений» и попросите в чате «Настрой установленный ImageGen для локальной работы и проверь его на тестовом PNG». Для первого запуска нужны Node.js 24, доступ к пакетам Python и uv либо Python 3.11+ с venv и pip. В корне установленного пакета выполните `node setup.mjs --install`, затем `node setup.mjs --check`. [Как найти папку и подключить провайдера](plugins/imagegen/skills/imagegen/CONNECTION.md#первый-запуск) · [Примеры рецептов](plugins/imagegen/skills/imagegen/references/mcp-pipelines.md)
 
-Сборка `2.3.12-public.1` вызывает Google AI Search первым шагом и указывает рабочую папку сразу, если она ещё не настроена в Codex. Для Google AI Search можно выбрать видимое или фоновое открытие вкладки. На Windows локальный мост можно запускать при входе пользователя. Плагин также выводит каталог доступных моделей OpenAI и принимает точный ID модели для генерации или правки. [Установка и обновление Google AI Mode](docs/imagegen/google-ai-mode.md)
+Начиная с `2.3.15-public.2`, готовые расширение Google AI Mode и сервер входят в поставку. Для Google AI Search используйте `node setup.mjs --install --google`, затем подключите расширение в выбранном браузере. Для сетевых запросов нужен curl, для обработки аудио и видео — FFmpeg с ffprobe. Профили, ключи и доступ к генераторам настраиваются отдельно. [Установка и обновление Google AI Mode](docs/imagegen/google-ai-mode.md)
 
 Рецепт `polar-intro` в ImageGen `2.3.0-public.3` собирает заставку MP4, обложку PNG и звуковую дорожку MP3. [Рецепт, готовые медиа и проверка](docs/imagegen/README.md) · [27 примеров отчётов](docs/imagegen/reports.md)
 

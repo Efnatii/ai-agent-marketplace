@@ -28,7 +28,56 @@ codex plugin add imagegen@efnatii-ai-agent-marketplace
 
 Для обновления каталога выполните `codex plugin marketplace upgrade efnatii-ai-agent-marketplace`. Версию пакета покажет `codex plugin list --marketplace efnatii-ai-agent-marketplace --json`.
 
-Публичный пакет запускается через Node.js 24, доступный Codex по `PATH`. Установите Python 3.11+ с Pillow. На Windows подходит `python.exe`, на macOS и Linux — `python3`. Для Python из виртуального окружения передайте его абсолютный путь в `IMAGEGEN_PYTHON`. Сетевым вызовам нужен curl. Для локальных операций с аудио и видео добавьте `ffmpeg` и `ffprobe` в `PATH` или укажите их общий каталог через `IMAGEGEN_FFMPEG_DIR`.
+## Первый запуск
+
+Для публичного пакета нужен Node.js 24 в PATH приложения Codex. Для установки зависимостей нужен интернет и один из двух вариантов — uv либо Python 3.11+ с venv и pip. При наличии uv установщик выбирает Python 3.12. Пакеты Python устанавливаются по списку версий и SHA-256 в отдельное окружение пользователя. Для собственного готового Python с Pillow можно вместо установки задать абсолютный путь в `IMAGEGEN_PYTHON` и передавать `workdir`.
+
+Откройте терминал в корне установленного плагина, на два уровня выше этого файла. Рядом должны быть `setup.mjs`, `server.mjs` и каталог `skills`. В Codex можно поручить это агенту сообщением «Настрой установленный ImageGen для локальной работы и проверь его на тестовом PNG». Для выбора каталога из PowerShell подходят команды ниже.
+
+```powershell
+$homeDir = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
+$catalog = 'efnatii-ai-agent-marketplace'
+$plugins = codex plugin list -m $catalog --json | ConvertFrom-Json
+$pkg = $plugins.installed | Where-Object { $_.pluginId -eq "imagegen@$catalog" -and $_.enabled } | Select-Object -First 1
+if (!$pkg) { throw 'Установите и включите ImageGen в общем маркетплейсе' }
+Set-Location -LiteralPath (Join-Path $homeDir "plugins/cache/$catalog/imagegen/$($pkg.version)")
+```
+
+Для обычной установки выполните две команды. Вторая проверяет фактическое окружение без запроса к генератору.
+
+```sh
+node setup.mjs --install
+node setup.mjs --check
+```
+
+Состояние хранится в `CODEX_HOME/imagegen`, по умолчанию в `~/.codex/imagegen`. Каталоги `venv` и `outputs` сохраняются после обновления пакета. Для другой папки результатов добавьте к установке `--workdir` с абсолютным путём. Для выбора Python при создании окружения добавьте `--python` с абсолютным путём к интерпретатору. Переменные `IMAGEGEN_MCP_PYTHON`, `IMAGEGEN_PYTHON`, `IMAGEGEN_MCP_WORKDIR`, `IMAGEGEN_FFMPEG_DIR` имеют приоритет. Если меняли переменные вне уже открытого Codex, проверьте, что процесс унаследовал их.
+
+Для проверки прямо в чате попросите ImageGen уменьшить файл `assets/imagegen-proxy.png` из установленного пакета до 64 × 64 и сохранить PNG. Эта операция выполняется локально. Для генерации требуется выбранный провайдер и доступ к нему. Для HTTP нужен curl. Для аудио и видео добавьте ffmpeg и ffprobe в PATH либо при установке укажите `--ffmpeg-dir` с абсолютным путём к их общей папке. Для создания шаблона нужен Template Creator. Дополнительный скрипт `image_gen.py` с SDK OpenAI требует отдельной установки пакета openai, основной MCP использует curl.
+
+Для первого подключения добавьте к `--install` параметр `--profile openai`, `--profile opencodex`, `--profile codex` или `--profile cliproxyapi`. Установщик создаёт только имя профиля в новом `imagegen-connection.json`. Повторная установка без `--profile` сохраняет действующий профиль. Ключ, адрес API и права доступа настраиваются отдельно. Для CLIProxyAPI предпочтительно имя `CLIPROXYAPI_CONFIG_PATH`, также принимается `CLIPROXYAPI_CONFIG`.
+
+### Google AI Search
+
+Публичный пакет включает подготовленное расширение, сервер и программу запуска. В корне плагина выполните команды ниже. Повторите установку с `--google` после обновления компонентов Google. Перед заменой остановите запущенную вами копию моста. При наличии действующей задачи автозапуска проверьте, какой каталог она использует.
+
+```sh
+node setup.mjs --install --google
+node setup.mjs --serve-google
+```
+
+Оставьте второй процесс работающим. В нужном профиле Chromium включите режим разработчика расширений и загрузите распакованную папку `CODEX_HOME/imagegen/google/extension`, напечатанную установщиком. Если она уже загружена, перезагрузите расширение. Войдите в Google с доступом к AI Mode и «Холсту». В другом терминале из того же каталога выполните `node setup.mjs --check`. Статус «расширение подключено» подтверждает связь с браузером. Для проверки генерации попросите в чате «Создай в Google AI Search жёлтый бумажный самолётик на синем фоне».
+
+В Windows вместо ручного запуска можно установить задачу текущего пользователя. Сначала остановите ручной процесс и убедитесь, что порт 15551 свободен. Выполните в PowerShell после установки с `--google`.
+
+```powershell
+$homeDir = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
+$data = Join-Path $homeDir 'imagegen'
+& (Join-Path $data 'google/Install-GoogleImageRelayTask.ps1') -Upstream (Join-Path $data 'google/server') -StateDir $data -Python (Join-Path $data 'venv/Scripts/pythonw.exe')
+```
+
+Привязка браузерного профиля и CAPTCHA требуют действий владельца. Закрытие терминала с ручным процессом останавливает мост. Новая версия плагина не меняет выбранный браузер и не переносит авторизацию.
+
+## Выбор подключения
 
 Профили, рецепты и ключи остаются в вашем локальном окружении. Для собственного HTTP-профиля можно использовать имя переменной `IMAGEGEN_API_KEY` в поле `api_key_env`. Для общего MCP-пакета Codex передаёт переменные, объявленные в `.mcp.json`. Для официального адреса OpenAI профиль `openai` на Windows также читает `OPENAI_API_KEY` из пользовательских переменных, если запущенный Codex ещё не унаследовал её. Этот резервный способ действует только для официального адреса API и запроса в его пределах.
 
