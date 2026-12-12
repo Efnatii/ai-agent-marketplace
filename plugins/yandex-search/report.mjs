@@ -179,7 +179,10 @@ export function searchReport(tool, provider, args, data) {
     const switched = args.yandex_account !== undefined && data.current_account === args.yandex_account;
     lines.push("", data.refresh_status === "ok" ? (switched ? "Выбран Яндекс ID №" + data.current_account : "Список обновлён") :
       google && data.refresh_status === "blocked" ? "Google просит пройти проверку в браузере." :
+      !google && data.visibility==="hidden" && ["profile_page","profile_ui"].includes(data.refresh_status) ?
+      "Не удалось прочитать Яндекс ID без вкладки. Откройте Яндекс ID в этом профиле или явно выберите видимый режим." :
       refreshNotes[data.refresh_status] ?? "Обновление не завершено.");
+    if (data.tab_check?.created===0 && data.tab_check?.new_tabs===0) lines.push("Новых вкладок не было.");
     if (data.accounts?.length) lines.push((data.refresh_status !== "ok" ? "Последний сохранённый список — " : "") +
       slots(data.accounts, google && data.refresh_status !== "ok" ? undefined : data.current_account));
     return lines.join("\n");
@@ -194,10 +197,14 @@ export function searchReport(tool, provider, args, data) {
       "Для ответа нужен браузерный мост. Выберите активную вкладку или скрытый режим." :
       (data.message || "Не удалось получить выдачу.").replaceAll("search_url", "ссылку на поиск");
     lines.push("", safe(message));
+    if (!google && data.mode==="chat" && data.visibility==="visible" &&
+        ["chat_input_unavailable","chat_send_unconfirmed","chat_response_timeout"].includes(data.status)) {
+      lines.push("Оставьте панель браузера Codex открытой до ответа Алисы. Проверьте беседу перед повтором.");
+    }
     if (tool === "search" && !results.length && !data.answer && data.search_url && data.mode !== "chat") {
       lines.push("Подтверждённых результатов нет. Ниже ссылка на сам запрос.");
     }
-    if (data.search_url) lines.push(link(data.mode === "chat" ? "Открыть " + mode : "Открыть поиск",address(data.search_url)));
+    if (data.search_url) lines.push(link(data.mode === "chat" ? "Открыть чат · " + mode : "Открыть поиск",address(data.search_url)));
   } else {
     if (data.answer) lines.push("", "Ответ", data.answer.trim());
     if (results.length) {
@@ -214,6 +221,10 @@ export function searchReport(tool, provider, args, data) {
     } else if (data.answer && data.mode !== "chat" && !data.conversation_id) lines.push("", "В ответе нет ссылок на источники.");
   }
   const notes = [];
+  if (data.news_fallback) {
+    notes.push(data.status==="ok" ? "Лента новостей недоступна. Ссылки получены из раздела новостей Google." :
+      "Лента и публичная страница новостей не дали выдачу. Для отрисовки страницы выберите поиск через мост.");
+  }
   if (data.mode === "images" && results.some(r => !r.image_url && !r.thumbnail_url)) {
     notes.push("У части карточек есть только ссылка на страницу. Прямой адрес картинки и превью получить не удалось.");
   }
@@ -225,7 +236,11 @@ export function searchReport(tool, provider, args, data) {
     const checked = new Intl.ListFormat("ru").format(data.document_checks.map(k=>fields[k]));
     notes.push("В каждой карточке проверил " + checked + ".");
   }
-  if (data.status === "ok" && data.mode === "web" && results.length &&
+  if (data.content_check) {
+    const label=data.content_check==="pdf"?"сигнатуру PDF":"условия в тексте найденных страниц";
+    notes.push("Проверил " + label + ". Прочитано документов — " + data.checked_documents +
+      ". Показано подтверждённых — " + results.length + ".");
+  } else if (data.status === "ok" && data.mode === "web" && results.length &&
       (args.exact || args.exclude || args.required_words || args.word_forms)) {
     notes.push("Полный текст страниц не проверялся.");
   }

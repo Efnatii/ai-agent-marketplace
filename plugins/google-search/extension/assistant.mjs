@@ -41,6 +41,12 @@ export async function askAssistant(prompt, limit = 5, continuing = false, frameI
   if (!google && location.hostname !== "alice.yandex.ru") return { status: "unavailable", results: [] };
   const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
   const fail = status => ({ status, results: [] });
+  // An active browser tab can belong to a collapsed Codex panel.
+  const collapsed = () => !google && !frameId && !offscreen && document.visibilityState === "hidden";
+  if (collapsed()) {
+    for (let n=0; n<12 && collapsed(); n++) await wait(200);
+    if (collapsed()) return fail("chat_input_unavailable");
+  }
   // Chromium may not lay out an extension offscreen document (0 × 0).
   // Only there, check the control and each ancestor instead of box dimensions.
   const visible = el => {
@@ -116,6 +122,7 @@ export async function askAssistant(prompt, limit = 5, continuing = false, frameI
   }
   const read = () => normalize(input.value ?? input.innerText);
   if (read()) return fail("chat_draft_present");
+  if (collapsed()) return fail("chat_input_unavailable");
   input.focus({ preventScroll: true });
   const view = document.defaultView;
   if (input.tagName === "TEXTAREA") {
@@ -204,6 +211,17 @@ export async function askAssistant(prompt, limit = 5, continuing = false, frameI
     }
     return { status: "ok", answer: text.slice(0, 10000), results, location: location.href };
   }
-  if (!received && read() === normalize(prompt)) return fail("chat_send_unconfirmed");
+  if (!received && read() === normalize(prompt)) {
+    // Undo only the text we inserted into this previously empty editor.
+    // Never submit again when the delivery outcome is uncertain.
+    if (!google && input === editor() && input.isConnected && input.tagName === "TEXTAREA" &&
+        input.value === prompt && location.pathname === signature.split("\n")[0] && !busy() && !gate() &&
+        answers().length===previous.length) {
+      Object.getOwnPropertyDescriptor(view.HTMLTextAreaElement.prototype,"value").set.call(input,"");
+      input.dispatchEvent(new view.InputEvent("input",{bubbles:true,composed:true,inputType:"deleteContentBackward"}));
+      await wait(350);
+    }
+    return fail("chat_send_unconfirmed");
+  }
   return fail("chat_response_timeout");
 }

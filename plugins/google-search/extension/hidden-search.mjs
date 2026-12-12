@@ -1,7 +1,7 @@
 import { DOMParser as LocalParser } from "./vendor/linkedom.mjs";
 import { allowedPage } from "./bridge-contract.mjs";
-import { extractResults } from "./serp-dom.mjs?v=1.7.2";
-import { runRendered } from "./rendered.mjs?v=1.7.2";
+import { extractResults } from "./serp-dom.mjs?v=1.8.0";
+import { runRendered } from "./rendered.mjs?v=1.8.0";
 import { parsePatents, patentRequest } from "./patents.mjs";
 
 const searchHosts = ["https://www.google.com/*", "https://news.google.com/*", "https://yandex.ru/*",

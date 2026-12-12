@@ -211,6 +211,9 @@ try {
     assert.equal(await menu.locator("#notice").getAttribute("data-error"),"true");
     assert.equal(await menu.locator("#account-count").innerText(),"0");
     assert.equal(await menu.locator('[data-provider="yandex"]').getAttribute("aria-pressed"),"true");
+    // The following tests exercise the explicit temporary-tab reader.
+    await menu.evaluate(()=>chrome.storage.local.set({visibility:"visible"}));
+    for(let n=0;n<20&&(await call("capabilities")).structuredContent.bridge.default_visibility!=="visible";n++)await sleep(250);
   }
   await menu.locator('[data-provider="yandex"]').press("Enter");
   await menu.getByRole("button",{name:"Обновить аккаунты Яндекс"}).press("Enter");
@@ -338,6 +341,33 @@ try {
   assert.ok(frameReads>0);
   assert.equal(switches,7);
   console.log("Embedded fallback preserved all three slots without extra activations");
+  const hostID=await context.newPage();
+  await hostID.goto("https://id.yandex.ru/");
+  const initialPages=context.pages().map(p=>p.url()),base=created;
+  for(const ix of [1,2,0,1]){
+    slowChange=ix===2;
+    const packet=await call("refresh_accounts",{yandex_account:ix,visibility:"hidden"});
+    const data=packet.structuredContent;
+    console.log("Embedded no-tab switch",ix,data.status,data.refresh_status,data.current_account,created-base);
+    assert.equal(data.status,"ok");
+    assert.equal(data.current_account,ix);
+    assert.equal(data.visibility,"hidden");
+    assert.deepEqual(data.tab_check,{created:0,new_tabs:0});
+    assert.equal(current,users[ix]);
+    assert.doesNotMatch(JSON.stringify(packet),/first|second|third|uid=|yapic/u);
+    assert.deepEqual(context.pages().map(p=>p.url()),initialPages);
+    assert.equal(await hostID.locator("iframe[id^=codex-id-]").count(),0);
+    assert.equal((await verify(ix)).account_verified,true);
+  }
+  assert.equal(created,base);
+  assert.equal(switches,10);
+  await hostID.close();
+  const noHost=(await call("refresh_accounts",{visibility:"hidden",yandex_account:0})).structuredContent;
+  assert.notEqual(noHost.status,"ok");
+  assert.equal(created,base);
+  assert.equal(switches,10);
+  console.log("Hidden profile cycle verified with no navigations or new tabs. Missing host refused.");
+  assert.equal((await call("refresh_accounts",{visibility:"visible"})).structuredContent.current_account,1);
   if (!cold) {
     const ask=(query,conversation_id)=>call("search",{query,conversation_id,mode:"chat",visibility:"visible"});
     draft=true;

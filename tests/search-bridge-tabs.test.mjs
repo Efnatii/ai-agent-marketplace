@@ -113,7 +113,7 @@ test("a lost parser response after upgrade reuses HTML exactly once, with no sec
   chrome.tabs={query:async()=>[{id:6}]};
   const page="https://yandex.ru/search/?text=Python";
   chrome.scripting={executeScript:async()=>{fetches++;return [{result:{address:page,html:"<p>Python</p>"}}]}};
-  chrome.runtime={getURL:x=>"chrome-extension://test/"+x,getManifest:()=>({version:"1.7.2"}),getContexts:async()=>[],
+  chrome.runtime={getURL:x=>"chrome-extension://test/"+x,getManifest:()=>({version:"1.8.0"}),getContexts:async()=>[],
     sendMessage:async msg=>{
       assert.equal(msg.html,"<p>Python</p>");
       if(++parses===1)throw Error("receiving end does not exist");

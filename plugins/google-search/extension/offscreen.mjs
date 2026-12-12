@@ -1,5 +1,5 @@
 import { allowedPage, bridgeJob } from "./bridge-contract.mjs";
-import { extractResults } from "./serp-dom.mjs?v=1.7.2";
+import { extractResults } from "./serp-dom.mjs?v=1.8.0";
 
 // Use an extension-owned document when the user has no page from this
 // origin. Respect the site's embedding policy. Never open a tab on failure.

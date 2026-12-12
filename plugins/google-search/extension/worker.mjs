@@ -1,11 +1,11 @@
 import { tabOperations, closeTemporary } from "./tab-operations.mjs";
-import { runRendered, resolveOffers } from "./rendered.mjs?v=1.7.2";
+import { runRendered, resolveOffers } from "./rendered.mjs?v=1.8.0";
 import { allowedPage, bridgeJob, isAssistant, localEndpoint, protocolVersion } from "./bridge-contract.mjs";
-import { readerVersion, refreshYandexAccounts } from "./yandex-accounts.mjs?v=1.7.2";
-import { chatTarget, saveConversation } from "./assistant.mjs?v=1.7.2";
-import { scanGoogleAccounts } from "./google-accounts.mjs?v=1.7.2";
-import { searchWithoutTab, watchTabs, readPatentTab, needsThumbnails } from "./hidden-search.mjs?v=1.7.2";
-import { extractResults } from "./serp-dom.mjs?v=1.7.2";
+import { readerVersion, refreshYandexAccounts } from "./yandex-accounts.mjs?v=1.8.0";
+import { chatTarget, saveConversation } from "./assistant.mjs?v=1.8.0";
+import { scanGoogleAccounts } from "./google-accounts.mjs?v=1.8.0";
+import { searchWithoutTab, watchTabs, readPatentTab, needsThumbnails } from "./hidden-search.mjs?v=1.8.0";
+import { extractResults } from "./serp-dom.mjs?v=1.8.0";
 
 let endpoint = localEndpoint();
 const watch = "search-bridge-poll";
@@ -216,18 +216,20 @@ async function searchNewsFeed(job, url, result) {
 export async function search(job) {
   if (!bridgeJob(job)) return { status: "unavailable", results: [] };
   if (job.mode === "refresh_accounts") {
+    if (job.provider === "yandex-search" && job.account_visibility === "hidden") {
+      return watchTabs(async () => {
+        if (!await refreshYandexAccounts(job.yandex_account, undefined, true)) {
+          return {status:"yandex_account_unavailable", visibility:"hidden", results:[], refresh_status:"switch_required"};
+        }
+        return { ...await accountResult(false), visibility:"hidden" };
+      });
+    }
     const google = job.provider === "google-search";
     if (google) await refreshGoogleAccounts();
     else if (!await refreshYandexAccounts(job.yandex_account)) {
       return {status:"yandex_account_unavailable", results:[], refresh_status:"switch_required"};
     }
-    const prefix = google ? "google" : "yandex";
-    const key = prefix + "RefreshStatus";
-    const state = await chrome.storage.local.get([key, prefix + "Accounts", prefix + "Account"]);
-    const accounts = (state[prefix + "Accounts"] ?? []).map(row => row.index);
-    return { status: state[key] === "ok" ? "ok" : state[key] === "empty" ? "no_results" :
-      state[key] === "blocked" ? "blocked" : "unavailable",
-      results: [], accounts, current_account: state[prefix + "Account"], refresh_status: state[key] };
+    return accountResult(google);
   }
   let url = new URL(job.url);
   let account;
@@ -298,6 +300,16 @@ export async function search(job) {
     return { ...result, ...(account === undefined ? {} : { [key]: account }) };
   };
   return visibility === "hidden" ? watchTabs(run) : run();
+}
+
+async function accountResult(google) {
+  const prefix = google ? "google" : "yandex";
+  const key = prefix + "RefreshStatus";
+  const state = await chrome.storage.local.get([key, prefix + "Accounts", prefix + "Account"]);
+  const accounts = (state[prefix + "Accounts"] ?? []).map(row => row.index);
+  return { status: state[key] === "ok" ? "ok" : state[key] === "empty" ? "no_results" :
+    state[key] === "blocked" ? "blocked" : "unavailable",
+    results: [], accounts, current_account: state[prefix + "Account"], refresh_status: state[key] };
 }
 
 async function dispatch(peer, job, target) {
@@ -383,7 +395,8 @@ function handlePopup(message, reply) {
     return;
   }
   if (message.type === "refresh-google-accounts") void beginAccountRefresh().catch(() => {});
-  else accountRefresh = refreshYandexAccounts(message.index).finally(() => { accountRefresh = undefined; });
+  else accountRefresh = chrome.storage.local.get("visibility").then(({visibility}) =>
+    refreshYandexAccounts(message.index, undefined, visibility==="hidden")).finally(() => { accountRefresh = undefined; });
   reply({ accepted: true });
 }
 chrome.runtime.onMessage.addListener((message, sender, reply) => {

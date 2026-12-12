@@ -134,6 +134,8 @@ const server = createServer(async (request, response) => {
         const selected = input.result.current_account;
         const refresh = input.result.refresh_status;
         finish(input.id, { status, results: [], accounts, current_account: accounts.includes(selected) ? selected : null,
+          ...(visibility==="hidden" && job.input.account_visibility==="hidden" && Number.isSafeInteger(tab_check?.created) &&
+             Number.isSafeInteger(tab_check?.new_tabs) ? {visibility,tab_check:{created:tab_check.created,new_tabs:tab_check.new_tabs}} : {}),
           refresh_status: ["ok", "empty", "failed", "switch_required", "blocked", "profile_page", "profile_ui"].includes(refresh) ? refresh : "failed" });
         return send(response, 200, { status: "accepted" }, true);
       }

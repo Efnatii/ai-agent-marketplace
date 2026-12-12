@@ -1,5 +1,5 @@
-import { extractResults } from "./serp-dom.mjs?v=1.7.2";
-import { askAssistant } from "./assistant.mjs?v=1.7.2";
+import { extractResults } from "./serp-dom.mjs?v=1.8.0";
+import { askAssistant } from "./assistant.mjs?v=1.8.0";
 
 // All DOM operations below run in the actual page, or its dedicated child frame.
 // Never re-submit when a navigation or a transport failure makes delivery uncertain.
@@ -90,7 +90,7 @@ export async function resolveOffers(rows, frameId, offscreen) {
       new URL(doc.location.href).searchParams.get("udm") !== "28") return rows;
   const delay = ms => new Promise(resolve => setTimeout(resolve,ms));
   const end = Date.now()+8500;
-  const norm = s => String(s ?? "").toLowerCase().replace(/\s+/gu," ").trim();
+  const norm = s => String(s ?? "").normalize("NFKC").toLowerCase().replace(/\s+/gu," ").trim();
   // Chromium may not lay out an extension offscreen document (0 × 0).
   // Only there, check the control and each ancestor instead of box dimensions.
   const shown = el => {
@@ -124,16 +124,27 @@ export async function resolveOffers(rows, frameId, offscreen) {
       panel = dialogs().find(el=>norm(el.getAttribute("aria-label")) === norm(row.title));
       if (!panel) continue;
       const urls = new Set();
-      for (const a of panel.querySelectorAll("a[href]")) {
+      for (const a of panel.querySelectorAll("a[href], [data-product-url]")) {
         if (!shown(a)) continue;
-        const label = norm(a.innerText || a.getAttribute("aria-label"));
-        if (label !== norm(row.merchant) && !(label.startsWith(norm(row.merchant)+" ") &&
-            label.includes(norm(row.price)))) continue;
         let url;
-        try { url = new URL(a.href); } catch { continue; }
+        try {
+          url = new URL(a.getAttribute("data-product-url") || a.href,doc.location.href);
+          if (url.origin===doc.location.origin && ["/url","/goto"].includes(url.pathname)) {
+            url = new URL(url.searchParams.get("url") || url.searchParams.get("q") || url.searchParams.get("u"));
+          }
+        } catch { continue; }
+        const shop = norm(row.merchant);
+        const shopHost=shop.replace(/^www\./u,"");
+        const domainMatch=/^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}$/u.test(shopHost) &&
+          (url.hostname===shopHost || url.hostname.endsWith("."+shopHost));
+        const labels=[a.innerText,a.getAttribute("aria-label"),a.querySelector("img[alt]")?.alt].map(norm);
+        const sellerMatch=labels.some(label=>label===shop ||
+          (label.startsWith(shop+" ") && label.includes(norm(row.price))));
+        if (!sellerMatch && !(domainMatch && labels.some(label=>
+            /(?:перейти|в магазин|на сайт|visit|shop|купить)/iu.test(label) || label.includes(shop)))) continue;
         if (url.protocol !== "https:" || url.port || url.username || url.password || url.pathname === "/" ||
             /(^|\.)(google\.[a-z.]+|googleadservices\.com|doubleclick\.net)$/iu.test(url.hostname) ||
-            /^\/(?:aclk|pagead|search|cart|checkout)(?:\/|$)/iu.test(url.pathname)) continue;
+            /^\/(?:aclk|pagead|search|cart|checkout|basket|login|account|auth)(?:\/|$)/iu.test(url.pathname)) continue;
         url.searchParams.delete("srsltid");
         urls.add(url.href);
       }

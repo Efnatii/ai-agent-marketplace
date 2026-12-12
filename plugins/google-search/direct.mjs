@@ -34,16 +34,27 @@ export function parsePage(mode, limit, html, address) {
 }
 
 export async function directSearch(provider, address, args) {
+  if (args.mode!=="news") return requestPage(provider,address,args,14000);
+  const feed=await requestPage(provider,address,args,7200);
+  // Keep the search anonymous and within the original time budget. Never
+  // try another endpoint after a challenge, login or consent page.
+  if (!["direct_timeout","direct_unavailable","layout_unrecognized"].includes(feed.status)) return feed;
+  const page=await requestPage(provider,address,args,6300,true);
+  return {...page, news_fallback:feed.status};
+}
+
+async function requestPage(provider,address,args,timeout,htmlNews=false) {
   const failure = status => ({ status, results: [] });
-  const signal = AbortSignal.timeout(14000);
+  const signal = AbortSignal.timeout(timeout);
   let target = new URL(address);
   if (args.mode === "patents") target = new URL(patentRequest(address));
-  if (args.mode === "news") {
+  if (args.mode === "news" && !htmlNews) {
     const locale = new Intl.Locale(args.language || Intl.DateTimeFormat().resolvedOptions().locale);
     const lang = locale.language;
     const region = (args.country || locale.maximize().region || "US").toUpperCase();
+    const query=target.searchParams.get("q") || args.query;
     target = new URL("https://news.google.com/rss/search");
-    target.search = new URLSearchParams({ q: args.query, hl: lang + "-" + region, gl: region, ceid: region + ":" + lang });
+    target.search = new URLSearchParams({ q:query, hl: lang + "-" + region, gl: region, ceid: region + ":" + lang });
   }
   try {
     for (let redirects = 0; redirects < 5; redirects++) {
@@ -57,7 +68,7 @@ export async function directSearch(provider, address, args) {
       } catch (error) {
         // A public RSS GET can fail before connecting. Keep the original overall
         // deadline and never retry an HTTP response or a provider challenge.
-        if (redirects || args.mode !== "news" || signal.aborted ||
+        if (redirects || args.mode !== "news" || htmlNews || signal.aborted ||
             !["UND_ERR_CONNECT_TIMEOUT", "ETIMEDOUT"].includes(error.cause?.code)) throw error;
         response = await fetch(target, options);
       }

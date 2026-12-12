@@ -2,11 +2,12 @@ import { createInterface } from "node:readline";
 import { open } from "node:fs/promises";
 import { isAbsolute } from "node:path";
 import { directSearch, parsePage, suggestions } from "./direct.mjs";
+import { checkBodyArgs, verifyResults } from "./documents.mjs";
 import { bridgeHealth, bridgeSearch } from "./bridge-client.mjs";
 import { maxGoogleAccount, searchVisibilities } from "./bridge-contract.mjs";
 import { operations, searchReport } from "./report.mjs";
 import extension from "./extension/manifest.json" with { type: "json" };
-const version = "1.11.7";
+const version = "1.12.0";
 // Only a separately launched test process may expose machine-readable results.
 // In the desktop app a structured result creates a second, visible JSON panel.
 const testProtocol = process.env.CODEX_SEARCH_TEST_PROTOCOL === "1";
@@ -90,7 +91,7 @@ function documentChecks(args) {
   if (args.mode !== "web" && args.mode !== "scholar") return checks;
   if (args.title) checks.push("title");
   if (args.mode === "web") {
-    if (args.word_forms || args.required_words) checks.push("words");
+    if (!args.verify_content && (args.word_forms || args.required_words)) checks.push("words");
     if (args.host || args.site || args.domain || args.url_prefix || args.in_url) checks.push("url");
   } else {
     if (args.author) checks.push("author");
@@ -208,7 +209,7 @@ export function selectYandexPlaces(output, limit) {
   return { ...output, results, status: results.length ? "ok" : "layout_unrecognized" };
 }
 
-export function excludeShoppingHelp(output) {
+export function excludeShoppingHelp(output, args={}) {
   if (output.status !== "ok") return output;
   const results = output.results.filter(row => {
     try {
@@ -222,6 +223,16 @@ export function excludeShoppingHelp(output) {
         !/^\/(?:aclk|search)(?:\/|$)/u.test(url.pathname);
     } catch { return false; }
   });
+  if(args.merchant_links_only) {
+    const sellers=results.filter(row=>{
+      if(!row.url || !row.title || !row.merchant || !/\d/u.test(row.price??""))return false;
+      const u=new URL(row.url);
+      return u.protocol==="https:" && !u.username && !u.password && !u.port && u.pathname!=="/" &&
+        !/(^|\.)(google\.[a-z.]+|googleadservices\.com|doubleclick\.net)$/iu.test(u.hostname) &&
+        !/^\/(?:aclk|pagead|search|cart|checkout|basket|login|account|auth)(?:\/|$)/iu.test(u.pathname);
+    }).slice(0,args.limit);
+    return {...output,results:sellers,status:sellers.length?"ok":"merchant_link_unavailable"};
+  }
   return { ...output, results, status:results.length ? "ok" : "shopping_unavailable" };
 }
 
@@ -276,25 +287,37 @@ export function plugin(provider) {
       },
     },
     refresh_accounts: {
-      description: "Обновить список аккаунтов через временную вкладку. Для просмотра без обновления используйте capabilities." +
-        (id === "yandex-search" ? " С явно переданным номером меняет активный Яндекс ID в браузере." : ""),
-      inputSchema: schema(id === "yandex-search" ? { yandex_account: {
+      description: "Обновить список аккаунтов. Для просмотра без обновления используйте capabilities." +
+        (id === "yandex-search" ? " С явно переданным номером меняет активный Яндекс ID. Без вкладки выберите visibility=hidden при открытом Яндекс ID." : " Может открыть временную вкладку."),
+      inputSchema: schema(id === "yandex-search" ? {
+        visibility: choice(["auto","hidden","visible"], "Без вкладки на открытой странице Яндекс ID, с временной вкладкой или по настройкам."),
+        yandex_account: {
         type:"integer", minimum:0, maximum:9, description:"Только по просьбе сменить профиль. Номер из последнего списка Яндекс ID.",
       } } : {}),
-      async handle({ yandex_account }) {
-        if (yandex_account !== undefined) {
+      async handle({ yandex_account, visibility }) {
+        let hidden=false;
+        if (id==="yandex-search") {
           const bridge = await bridgeHealth(true);
           const fail = status => ({provider:id,status,results:[]});
           if (bridge.status !== "ready") return fail(bridge.status);
           const [major,minor] = (bridge.extension_version ?? "").split(".").map(Number);
-          if (!(major > 1 || major === 1 && minor >= 6)) return fail("account_update_required");
-          if (!bridge.yandex_accounts?.includes(yandex_account)) return fail("yandex_account_unavailable");
+          hidden=visibility==="hidden" || ((!visibility || visibility==="auto") && bridge.default_visibility==="hidden");
+          if (hidden && !(major>1 || major===1 && minor>=8)) {
+            return {...fail("account_update_required"),message:"Для работы с Яндекс ID без вкладки перезагрузите поисковый мост версии 1.8.0 или новее."};
+          }
+          if (yandex_account !== undefined) {
+            if (!(major > 1 || major === 1 && minor >= 6)) return fail("account_update_required");
+            if (!bridge.yandex_accounts?.includes(yandex_account)) return fail("yandex_account_unavailable");
+          }
         }
-        const out = await bridgeSearch({ provider:id, mode:"refresh_accounts", limit:1, visibility:"visible", yandex_account });
+        // The v1 relay requires the original refresh envelope. Only a
+        // compatible reader may receive the explicit no-tab instruction.
+        const out = await bridgeSearch({ provider:id, mode:"refresh_accounts", limit:1, visibility:"visible",
+          ...(hidden?{account_visibility:"hidden"}:{}), yandex_account });
         if (yandex_account !== undefined && out.status === "ok" && out.current_account !== yandex_account) {
           return {...out, provider:id, status:"yandex_switch_required",refresh_status:"switch_required"};
         }
-        return { provider:id, ...out };
+        return { provider:id, ...out, ...(hidden?{visibility:"hidden"}:{}) };
       },
     },
     search_link: {
@@ -310,15 +333,19 @@ export function plugin(provider) {
           ? "Для «Режима ИИ» Google (AI Mode), в том числе для одного вопроса с источниками, выберите mode=ai_mode. Для «Обзора ИИ» — mode=ai_overview. Для чата Gemini — mode=chat. "
           : "Для быстрого ответа ИИ Яндекса с источниками выберите mode=ai_overview. Для чата Алисы — mode=chat. ") +
         "Без открытия вкладки укажите visibility=hidden, с вкладкой — visible, напрямую — direct. " +
+        "Для проверки фразы в тексте сайта или сигнатуры PDF добавьте verify_content=true. " +
         "Цитируйте только адреса из полученных карточек. Ссылка «Открыть поиск» ведёт к запросу.",
       inputSchema: schema({
         ...findSchema.properties,
+        verify_content:{type:"boolean",description:"Только web. Прочитать найденные публичные HTTPS-страницы без входа, проверить exact, exclude, any_of и слова. Для file_type=pdf без слов проверить сигнатуру."},
         visibility: { type: "string", enum: [...searchVisibilities, "direct"], default: "auto",
           description: "visible и hidden используют мост с вкладкой или без неё. direct обращается к сайту без моста и аккаунта. auto берёт настройку расширения." },
         conversation_id: text(36, "Для уточнения передайте код беседы из предыдущего ответа, тот же профиль и режим.", "^[a-f0-9-]{36}$"),
         ...(provider.askImageGen ? { ai_mode_bridge: choice(["search", "imagegen"],
           "Для AI Mode используется поисковый мост search. Только по явной просьбе можно выбрать прежний вариант imagegen.") } : {}),
-        ...(id === "google-search" ? { google_account: {
+        ...(id === "google-search" ? {
+          merchant_links_only:{type:"boolean",description:"Только shopping. Оставить товары с ценой, продавцом и прямой ссылкой магазина. Убрать ссылки на поиск Google."},
+          google_account: {
           type: "integer", minimum: 0, maximum: maxGoogleAccount,
           description: "Номер аккаунта из Google-пула расширения. По умолчанию используется выбранный в меню аккаунт.",
         } } : { yandex_account: {
@@ -328,6 +355,8 @@ export function plugin(provider) {
       async handle(args) {
         const search_url = urlFor(args);
         const info = { provider: id, mode: args.mode, query: args.query, page: args.page, search_url };
+        checkBodyArgs(args);
+        if (args.merchant_links_only && args.mode!=="shopping") throw new TypeError("Для прямых ссылок на продавцов выберите shopping.");
         let visibility = args.visibility ?? "auto";
         if (visibility === "auto" && (await bridgeHealth(args.ai_mode_bridge !== "imagegen")).default_visibility === "direct") visibility = "direct";
         const accountKey = id === "google-search" ? "google_account" : "yandex_account";
@@ -340,16 +369,16 @@ export function plugin(provider) {
         const filtered = id === "yandex-search" && args.mode === "images" && (args.file_type || args.image_orientation);
         const places = id === "yandex-search" && args.mode === "maps";
         const overview = id === "yandex-search" && args.mode === "ai_overview";
-        const requested = places || overview ? 20 : filtered || documentChecks(args).length ? Math.min(20, args.limit + 8) : args.limit;
+        const requested = places || overview ? 20 : filtered || documentChecks(args).length || args.verify_content || args.merchant_links_only ? Math.min(20, args.limit + 8) : args.limit;
         const selected = result => overview ? selectYandexOverview(result, args.limit) :
           places ? selectYandexPlaces(result, args.limit) : filtered ? selectImages(result, args) :
-          args.mode === "shopping" ? excludeShoppingHelp(result) : selectDocuments(result,args);
+          args.mode === "shopping" ? excludeShoppingHelp(result,args) : selectDocuments(result,args.verify_content?{...args,limit:requested}:args);
         if (args.conversation_id && !["chat", "ai_mode"].includes(args.mode)) throw new TypeError("Для диалога используйте chat или ai_mode.");
         if (visibility === "direct") {
           if (args[accountKey] !== undefined || args.conversation_id) throw new TypeError("Для аккаунтов и диалогов нужен мост.");
           const output = provider.directModes.includes(args.mode)
             ? await directSearch(id, search_url, { ...args, limit:requested }) : { status: "direct_unavailable", results: [] };
-          return { ...info, ...selected(output), source: "direct", visibility };
+          return { ...info, ...await verifyResults(selected(output),args), source: "direct", visibility };
         }
         const organic = id === "yandex-search" && args.mode === "web";
         const limit = organic ? Math.min(20, requested + 4) : requested;
@@ -362,7 +391,7 @@ export function plugin(provider) {
             .slice(0, requested);
           if (!output.results.length) output.status = "layout_unrecognized";
         }
-        return { ...info, ...selected(output), source: "browser_extension" };
+        return { ...info, ...await verifyResults(selected(output),args), source: "browser_extension" };
       },
     },
     read_saved_page: {
@@ -462,6 +491,7 @@ export function plugin(provider) {
       }
     }
     if (result.mode === "ai_mode" && result.answer) result.answer = cleanModeAnswer(result.answer);
+    if(result.status==="merchant_link_unavailable")result.message="Google показал предложения, но не дал прямую ссылку на товар у продавца.";
     result.message ??= guidance[result.status];
     const report = searchReport(params.name, id, input, result);
     return { content: [{ type: "text", text: report }],
@@ -508,6 +538,8 @@ function validate(values, { properties, required }) {
     if (entry.type === "array") {
       if (!Array.isArray(value) || value.length < entry.minItems || value.length > entry.maxItems ||
           value.some(item => validate({ item }, schema({ item: entry.items })))) return "Проверьте список " + field + ".";
+    } else if (entry.type === "boolean") {
+      if (typeof value !== "boolean") return "Укажите true или false для " + field + ".";
     } else if (entry.type === "integer") {
       if (!Number.isInteger(value) || value < entry.minimum || value > entry.maximum) return `Проверьте диапазон ${field}.`;
     } else if (typeof value !== "string" || !value.trim() || value.length > (entry.maxLength ?? 1500) ||
