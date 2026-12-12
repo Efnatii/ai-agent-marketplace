@@ -60,7 +60,14 @@ for (const id of ["google-search", "yandex-search"]) {
       assert.match(view.description,/номера аккаунтов, выбранный профиль, версии плагина/u);
       assert.match(view.description,/без поиска, открытия вкладки, переключения и обновления списка/u);
       assert.match(replies[1].tools.find(t=>t.name==="refresh_accounts").description,/без обновления используйте capabilities/u);
-      assert.match(replies[1].tools.find(t=>t.name==="search").description,/mode=ai_overview и visibility=hidden/u);
+      const search = replies[1].tools.find(t=>t.name==="search");
+      assert.match(search.description,/visibility=hidden/u);
+      if(id==="google-search"){
+        assert.match(search.description,/Режима ИИ.*AI Mode.*mode=ai_mode\..*Обзора ИИ.*mode=ai_overview.*Gemini.*mode=chat/u);
+        assert.match(search.inputSchema.properties.mode.description,/ai_mode — Режим ИИ Google/u);
+      } else {
+        assert.match(search.description,/быстрого ответа ИИ.*mode=ai_overview.*Алисы.*mode=chat/u);
+      }
       assert.match(replies[1].tools.find(t=>t.name==="search_link").description,/без запроса к сайту/u);
       assert.ok(replies[2].content[0].text.includes("Версия плагина — "+packageVersion));
       if (automation) assert.equal(replies[3].structuredContent.bundled_extension_version,bundled);

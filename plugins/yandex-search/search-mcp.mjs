@@ -6,7 +6,7 @@ import { bridgeHealth, bridgeSearch } from "./bridge-client.mjs";
 import { maxGoogleAccount, searchVisibilities } from "./bridge-contract.mjs";
 import { operations, searchReport } from "./report.mjs";
 import extension from "./extension/manifest.json" with { type: "json" };
-const version = "1.11.6";
+const version = "1.11.7";
 // Only a separately launched test process may expose machine-readable results.
 // In the desktop app a structured result creates a second, visible JSON panel.
 const testProtocol = process.env.CODEX_SEARCH_TEST_PROTOCOL === "1";
@@ -239,7 +239,7 @@ export function plugin(provider) {
     query: text(1500, "Поисковый запрос. Для lens и reverse_image передайте общедоступный HTTPS URL изображения."),
     mode: { type: "string", enum: Object.keys(modes), default: "web",
       description: id === "google-search" ?
-        "web — страницы, ai_mode — поиск с диалогом, ai_overview — обзор ИИ, chat — Gemini, shopping — товары, lens — по картинке." :
+        "ai_mode — Режим ИИ Google (AI Mode), ai_overview — Обзор ИИ, chat — чат Gemini, web — страницы, shopping — товары, lens — по картинке." :
         "web — страницы, maps — места, ai_overview — быстрый ответ ИИ, chat — Алиса, reverse_image — по картинке." },
     ...provider.filters,
     page: { type: "integer", minimum: 1, maximum: 10, default: 1 },
@@ -306,7 +306,10 @@ export function plugin(provider) {
     },
     search: {
       description: `Начните с search «${title}». Достаточно query. Для двух страниц одного сайта задайте тему, site и limit от 3. ` +
-        "Для быстрого ответа ИИ с источниками без вкладки передайте mode=ai_overview и visibility=hidden. " +
+        (id === "google-search"
+          ? "Для «Режима ИИ» Google (AI Mode), в том числе для одного вопроса с источниками, выберите mode=ai_mode. Для «Обзора ИИ» — mode=ai_overview. Для чата Gemini — mode=chat. "
+          : "Для быстрого ответа ИИ Яндекса с источниками выберите mode=ai_overview. Для чата Алисы — mode=chat. ") +
+        "Без открытия вкладки укажите visibility=hidden, с вкладкой — visible, напрямую — direct. " +
         "Цитируйте только адреса из полученных карточек. Ссылка «Открыть поиск» ведёт к запросу.",
       inputSchema: schema({
         ...findSchema.properties,
@@ -419,6 +422,9 @@ export function plugin(provider) {
         capabilities: { tools: {} },
         serverInfo: { name: id, title, version },
         instructions: "Для выдачи вызовите search с query, для ссылки без поиска — search_link. " +
+          (id === "google-search"
+            ? "«Режим ИИ» (AI Mode) — mode=ai_mode, «Обзор ИИ» — mode=ai_overview, Gemini — mode=chat. "
+            : "Быстрый ответ ИИ — mode=ai_overview, Алиса — mode=chat. ") +
           "Для просмотра аккаунтов и версий без вкладки вызовите capabilities без параметров. " +
           "Для отчёта задайте короткий заголовок report_title и пояснение comment. " + displayHint + " " +
           "При отказе или нехватке ссылок укажите, сколько получено. Адрес из собственного запроса не является находкой.",

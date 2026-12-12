@@ -52,12 +52,18 @@ export function assess({kind,start,calls,answer,finish}) {
   const found = new Map();
   let first;
   for (const {report,received,tool} of calls) {
+    if (kind==="google-mode") {
+      const header = report.split("\n")[0];
+      const body = report.split("\nОтвет\n")[1]?.split(/\n\d+ источ/u)[0] ?? "";
+      if (tool!=="mcp__google_search__search" || !/AI Mode/iu.test(header) || /Обзор ИИ/iu.test(header) ||
+          !/рассе/iu.test(body) || !/рассе/iu.test(answer) || /через ImageGen/iu.test(report)) continue;
+    }
     if (kind==="overview") {
       const body=report.split("\nОтвет\n")[1]?.split(/\n\d+ источ/u)[0] ?? "";
       if (tool!=="mcp__yandex_search__search" || !report.split("\n")[0].includes("Быстрый ответ ИИ") ||
           !/рассе/iu.test(body) || !/рассе/iu.test(answer) || /science\.mail\.rurbc\.ru|Оценить ответ/iu.test(body)) continue;
     }
-    const access = ["maps","docs","overview"].includes(kind) ? "Без открытия вкладки" : "Напрямую";
+    const access = ["maps","docs","overview","google-mode"].includes(kind) ? "Без открытия вкладки" : "Напрямую";
     if (!report.split("\n")[0]?.includes(access)) continue;
     if (access === "Без открытия вкладки" && !report.includes("Новых вкладок не было.")) continue;
     for (const row of report.split(/^\d+\. /gmu).slice(1)) {
@@ -82,7 +88,7 @@ export function assess({kind,start,calls,answer,finish}) {
       line.replace(/https?:\/\/[^\s)]+/gu,"").match(metadata(kind))?.includes(found.get(url)))));
   const requested = supplied.filter(url=>!found.has(url) && !/^https:\/\/www\.google\.com\/search\?/.test(url));
   const ok = matched.length>=2 && !requested.length &&
-    (kind!=="overview" || new Set(matched.map(url=>new URL(url).hostname.replace(/^www\./u,""))).size>=2);
+    (!["google-mode","overview"].includes(kind) || new Set(matched.map(url=>new URL(url).hostname.replace(/^www\./u,""))).size>=2);
   return {status:ok?(count===1?"first":"multiple"):requested.length?"unsupported":"insufficient",
     count,matched:matched.length,unconfirmed:requested.length,
     callSeconds:seconds(start,calls[0].at),resultSeconds:first?seconds(start,first):null,totalSeconds:seconds(start,finish)};
@@ -93,7 +99,7 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {
   assert.ok(source.length,"Empty agent log");
   assert.equal(new Set(source.map(r=>r.id)).size,source.length,"Duplicate agent session");
   for (const r of source) {
-    assert.ok(["docs","maps","videos","news","patents","link","overview","pool","yandex-pool"].includes(r.kind));
+    assert.ok(["docs","maps","videos","news","patents","link","overview","google-mode","pool","yandex-pool"].includes(r.kind));
     const a=assess(r);
     console.log(r.kind,r.version,a.status,a.count,a.matched??0,a.resultSeconds??"—",a.totalSeconds??"—");
     if (a.status!=="first") process.exitCode=2;
@@ -125,8 +131,8 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {
         const altered=r.calls.map(c=>({...c,report:c.report.replace("as_yhi=2021","as_yhi=2022")}));
         assert.notEqual(assess({...r,calls:altered,answer:r.answer.replace("as_yhi=2021","as_yhi=2022")}).status,"first");
       }
-      if(r.kind==="overview") {
-        for(const label of ["Новых вкладок не было.","Быстрый ответ ИИ"]) {
+      if(r.kind==="overview" || r.kind==="google-mode") {
+        for(const label of ["Новых вкладок не было.",r.kind==="google-mode"?"AI Mode":"Быстрый ответ ИИ"]) {
           const calls=r.calls.map(c=>({...c,report:c.report.replace(label,"")}));
           assert.notEqual(assess({...r,calls}).status,"first");
         }
