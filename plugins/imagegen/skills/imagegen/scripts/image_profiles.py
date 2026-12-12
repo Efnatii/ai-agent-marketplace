@@ -143,7 +143,7 @@ def codex_provider_key(home, base, profile, resolve_secrets):
 
 def legacy_client_key(base, loopback):
     key = os.environ.get("CLIPROXYAPI_API_KEY", "").strip()
-    path = Path(os.environ.get("CLIPROXYAPI_CONFIG_PATH") or Path.home() / "config.yaml")
+    path = Path(os.environ.get("CLIPROXYAPI_CONFIG_PATH") or os.environ.get("CLIPROXYAPI_CONFIG") or Path.home() / "config.yaml")
     if key or not loopback or not path.is_file():
         return key
     try:

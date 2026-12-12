@@ -7,9 +7,10 @@ var __export = (target, all) => {
 
 // mcp-server.mjs
 import { execFile } from "node:child_process";
-import { access, mkdir, readFile } from "node:fs/promises";
-import { homedir } from "node:os";
-import path2 from "node:path";
+import { randomUUID } from "node:crypto";
+import { access, mkdir, readFile as readFile2 } from "node:fs/promises";
+import { homedir as homedir2 } from "node:os";
+import path3 from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 
@@ -886,10 +887,10 @@ function mergeDefs(...defs) {
 function cloneDef(schema) {
   return mergeDefs(schema._zod.def);
 }
-function getElementAtPath(obj, path3) {
-  if (!path3)
+function getElementAtPath(obj, path4) {
+  if (!path4)
     return obj;
-  return path3.reduce((acc, key) => acc?.[key], obj);
+  return path4.reduce((acc, key) => acc?.[key], obj);
 }
 function promiseAllObject(promisesObj) {
   const keys = Object.keys(promisesObj);
@@ -1229,11 +1230,11 @@ function explicitlyAborted(x, startIndex = 0) {
   }
   return false;
 }
-function prefixIssues(path3, issues) {
+function prefixIssues(path4, issues) {
   return issues.map((iss) => {
     var _a3;
     (_a3 = iss).path ?? (_a3.path = []);
-    iss.path.unshift(path3);
+    iss.path.unshift(path4);
     return iss;
   });
 }
@@ -1683,16 +1684,16 @@ function flattenError(error62, mapper = (issue2) => issue2.message) {
 }
 function formatError(error62, mapper = (issue2) => issue2.message) {
   const fieldErrors = { _errors: [] };
-  const processError = (error63, path3 = []) => {
+  const processError = (error63, path4 = []) => {
     for (const issue2 of error63.issues) {
       if (issue2.code === "invalid_union" && issue2.errors.length) {
-        issue2.errors.map((issues) => processError({ issues }, [...path3, ...issue2.path]));
+        issue2.errors.map((issues) => processError({ issues }, [...path4, ...issue2.path]));
       } else if (issue2.code === "invalid_key") {
-        processError({ issues: issue2.issues }, [...path3, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path4, ...issue2.path]);
       } else if (issue2.code === "invalid_element") {
-        processError({ issues: issue2.issues }, [...path3, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path4, ...issue2.path]);
       } else {
-        const fullpath = [...path3, ...issue2.path];
+        const fullpath = [...path4, ...issue2.path];
         if (fullpath.length === 0) {
           fieldErrors._errors.push(mapper(issue2));
         } else {
@@ -1731,17 +1732,17 @@ function formatError(error62, mapper = (issue2) => issue2.message) {
 }
 function treeifyError(error62, mapper = (issue2) => issue2.message) {
   const result = { errors: [] };
-  const processError = (error63, path3 = []) => {
+  const processError = (error63, path4 = []) => {
     var _a3;
     for (const issue2 of error63.issues) {
       if (issue2.code === "invalid_union" && issue2.errors.length) {
-        issue2.errors.map((issues) => processError({ issues }, [...path3, ...issue2.path]));
+        issue2.errors.map((issues) => processError({ issues }, [...path4, ...issue2.path]));
       } else if (issue2.code === "invalid_key") {
-        processError({ issues: issue2.issues }, [...path3, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path4, ...issue2.path]);
       } else if (issue2.code === "invalid_element") {
-        processError({ issues: issue2.issues }, [...path3, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path4, ...issue2.path]);
       } else {
-        const fullpath = [...path3, ...issue2.path];
+        const fullpath = [...path4, ...issue2.path];
         if (fullpath.length === 0) {
           result.errors.push(mapper(issue2));
           continue;
@@ -1780,8 +1781,8 @@ function treeifyError(error62, mapper = (issue2) => issue2.message) {
 }
 function toDotPath(_path) {
   const segs = [];
-  const path3 = _path.map((seg) => typeof seg === "object" ? seg.key : seg);
-  for (const seg of path3) {
+  const path4 = _path.map((seg) => typeof seg === "object" ? seg.key : seg);
+  for (const seg of path4) {
     if (typeof seg === "number")
       segs.push(`[${seg}]`);
     else if (typeof seg === "symbol")
@@ -5236,11 +5237,11 @@ function settle(inst, answer) {
 function isRecursiveSchema(inst) {
   return isRecursive(inst, /* @__PURE__ */ new Set(), true) !== NONE;
 }
-function bucketFor(state, inst) {
-  let bucket = state.buckets.get(inst);
+function bucketFor(state2, inst) {
+  let bucket = state2.buckets.get(inst);
   if (!bucket) {
     bucket = /* @__PURE__ */ new WeakMap();
-    state.buckets.set(inst, bucket);
+    state2.buckets.set(inst, bucket);
   }
   return bucket;
 }
@@ -5298,16 +5299,16 @@ var memo = {
         const input2 = payload.value;
         if (!isRef(input2))
           return base(payload, ctx);
-        let state = ctx[STATE];
-        if (!state) {
-          state = { buckets: /* @__PURE__ */ new WeakMap(), backEdges: void 0 };
-          ctx[STATE] = state;
+        let state2 = ctx[STATE];
+        if (!state2) {
+          state2 = { buckets: /* @__PURE__ */ new WeakMap(), backEdges: void 0 };
+          ctx[STATE] = state2;
         }
         let bucket;
         if (lastCtx === ctx) {
           bucket = lastBucket;
         } else {
-          bucket = bucketFor(state, inst);
+          bucket = bucketFor(state2, inst);
           lastCtx = ctx;
           lastBucket = bucket;
         }
@@ -5319,8 +5320,8 @@ var memo = {
               payload.issues.push(...cloneIssues(hit.issues));
           } else {
             payload.memo = true;
-            state.backEdges ?? (state.backEdges = /* @__PURE__ */ new WeakSet());
-            state.backEdges.add(hit.value);
+            state2.backEdges ?? (state2.backEdges = /* @__PURE__ */ new WeakSet());
+            state2.backEdges.add(hit.value);
           }
           return payload;
         }
@@ -18883,13 +18884,13 @@ function resolveRef(ref, ctx) {
   if (!ref.startsWith("#")) {
     throw new Error("External $ref is not supported, only local refs (#/...) are allowed");
   }
-  const path3 = ref.slice(1).split("/").filter(Boolean);
-  if (path3.length === 0) {
+  const path4 = ref.slice(1).split("/").filter(Boolean);
+  if (path4.length === 0) {
     return ctx.rootSchema;
   }
   const defsKey = ctx.version === "draft-2020-12" ? "$defs" : "definitions";
-  if (path3[0] === defsKey) {
-    const key = path3[1] === void 0 ? void 0 : decodeJSONPointerSegment(path3[1]);
+  if (path4[0] === defsKey) {
+    const key = path4[1] === void 0 ? void 0 : decodeJSONPointerSegment(path4[1]);
     if (!key || !ctx.defs[key]) {
       throw new Error(`Reference not found: ${ref}`);
     }
@@ -23315,9 +23316,9 @@ var rev2026Codec = {
     });
     const parsed = buildSchemas2026().RequestMetaEnvelopeSchema.safeParse(meta3);
     if (!parsed.success) for (const issue2 of parsed.error.issues) {
-      const path3 = issue2.path.map(String);
-      const key = path3.length > 0 ? path3.join(".") : "_meta";
-      if (path3.length === 1 && issues.some((existing) => existing.key === key && existing.problem === "missing")) continue;
+      const path4 = issue2.path.map(String);
+      const key = path4.length > 0 ? path4.join(".") : "_meta";
+      if (path4.length === 1 && issues.some((existing) => existing.key === key && existing.problem === "missing")) continue;
       issues.push({
         key,
         problem: issue2.message
@@ -23644,29 +23645,29 @@ var PERMITTED_X_MCP_HEADER_TYPES = /* @__PURE__ */ new Set([
 function scanXMcpHeaderDeclarations(inputSchema) {
   const declarations = [];
   const seenLower = /* @__PURE__ */ new Map();
-  const visit2 = (node2, path3, reachable) => {
+  const visit2 = (node2, path4, reachable) => {
     if (node2 === null || typeof node2 !== "object") return void 0;
     const schema = node2;
     if (X_MCP_HEADER_KEY in schema) {
-      if (!reachable || path3.length === 0) return `${pathName(path3)}: x-mcp-header is only permitted on properties statically reachable via a chain of 'properties' keys (not under items, additionalProperties, oneOf/anyOf/allOf/not, if/then/else, or $ref)`;
+      if (!reachable || path4.length === 0) return `${pathName(path4)}: x-mcp-header is only permitted on properties statically reachable via a chain of 'properties' keys (not under items, additionalProperties, oneOf/anyOf/allOf/not, if/then/else, or $ref)`;
       const raw = schema[X_MCP_HEADER_KEY];
-      if (typeof raw !== "string" || raw.length === 0) return `${pathName(path3)}: x-mcp-header MUST be a non-empty string`;
-      if (!RFC9110_TOKEN.test(raw)) return `${pathName(path3)}: x-mcp-header '${raw}' is not a valid RFC 9110 token (no spaces, control characters or HTTP delimiters)`;
+      if (typeof raw !== "string" || raw.length === 0) return `${pathName(path4)}: x-mcp-header MUST be a non-empty string`;
+      if (!RFC9110_TOKEN.test(raw)) return `${pathName(path4)}: x-mcp-header '${raw}' is not a valid RFC 9110 token (no spaces, control characters or HTTP delimiters)`;
       const type = typeof schema.type === "string" ? schema.type : void 0;
-      if (type === void 0 || !PERMITTED_X_MCP_HEADER_TYPES.has(type)) return `${pathName(path3)}: x-mcp-header is only permitted on primitive-typed properties (string, integer, boolean); got ${type ?? "<none>"}`;
+      if (type === void 0 || !PERMITTED_X_MCP_HEADER_TYPES.has(type)) return `${pathName(path4)}: x-mcp-header is only permitted on primitive-typed properties (string, integer, boolean); got ${type ?? "<none>"}`;
       const lower = raw.toLowerCase();
       const prior = seenLower.get(lower);
       if (prior !== void 0) return `x-mcp-header '${raw}' is not case-insensitively unique (also declared as '${prior}')`;
       seenLower.set(lower, raw);
       declarations.push({
-        path: path3,
+        path: path4,
         headerName: raw,
         type
       });
     }
     const properties = schema.properties;
     if (properties !== null && typeof properties === "object") for (const [key, child] of Object.entries(properties)) {
-      const fault$1 = visit2(child, [...path3, key], reachable);
+      const fault$1 = visit2(child, [...path4, key], reachable);
       if (fault$1 !== void 0) return fault$1;
     }
     for (const k of NON_REACHABLE_SUBSCHEMA_KEYWORDS) {
@@ -23674,7 +23675,7 @@ function scanXMcpHeaderDeclarations(inputSchema) {
       if (sub === void 0) continue;
       const branches = Array.isArray(sub) ? sub : sub !== null && typeof sub === "object" && OBJECT_VALUED_SUBSCHEMA_KEYWORDS.has(k) ? Object.values(sub) : [sub];
       for (const branch of branches) {
-        const fault$1 = visit2(branch, [...path3, `<${k}>`], false);
+        const fault$1 = visit2(branch, [...path4, `<${k}>`], false);
         if (fault$1 !== void 0) return fault$1;
       }
     }
@@ -23714,8 +23715,8 @@ var OBJECT_VALUED_SUBSCHEMA_KEYWORDS = /* @__PURE__ */ new Set([
   "$defs",
   "definitions"
 ]);
-function pathName(path3) {
-  return path3.length === 0 ? "<root>" : path3.join(".");
+function pathName(path4) {
+  return path4.length === 0 ? "<root>" : path4.join(".");
 }
 var HEADER_MISMATCH_ERROR_CODE = -32020;
 var INBOUND_VALIDATION_LADDER = [
@@ -24004,7 +24005,7 @@ var PROPERTY_KEYS_BY_TYPE = {
   array: shapeKeys([UntitledMultiSelectEnumSchemaSchema, TitledMultiSelectEnumSchemaSchema])
 };
 var SUPPORTED_STRING_FORMATS = new Set(StringSchemaSchema.shape.format.unwrap().options);
-function walkProperty(node2, path3, vendor, unsupported) {
+function walkProperty(node2, path4, vendor, unsupported) {
   if (!isJsonObject(node2)) return node2;
   const allowedKeys = typeof node2.type === "string" && Object.hasOwn(PROPERTY_KEYS_BY_TYPE, node2.type) ? PROPERTY_KEYS_BY_TYPE[node2.type] : void 0;
   if (allowedKeys === void 0) return node2;
@@ -24012,8 +24013,8 @@ function walkProperty(node2, path3, vendor, unsupported) {
   for (const [key, value] of Object.entries(node2)) if (allowedKeys.has(key) || isAnnotationOnlyJsonSchemaKeyword(key)) pruned[key] = value;
   else if (key === "pattern" && node2.type === "string" && typeof node2.format === "string") {
     if (!SUPPORTED_STRING_FORMATS.has(node2.format)) pruned[key] = value;
-    else if (typeof value !== "string" || !isLibraryFormatPattern(node2.format, value, vendor)) unsupported.push(`${path3}.${key}`);
-  } else unsupported.push(`${path3}.${key}`);
+    else if (typeof value !== "string" || !isLibraryFormatPattern(node2.format, value, vendor)) unsupported.push(`${path4}.${key}`);
+  } else unsupported.push(`${path4}.${key}`);
   return pruned;
 }
 function walkRequestedSchema(converted, vendor) {
@@ -24030,11 +24031,11 @@ function describeUnsupportedProperties(pruned, fallback) {
   const offenders = Object.entries(pruned.properties).filter(([, node2]) => !parseSchema(PrimitiveSchemaDefinitionSchema, node2).success).map(([name]) => `properties.${name}`);
   return offenders.length > 0 ? offenders.join(", ") : fallback;
 }
-function findDroppedConstraintPaths(original, parsed, path3 = "") {
-  if (Array.isArray(original) && Array.isArray(parsed)) return original.flatMap((item, index) => findDroppedConstraintPaths(item, parsed[index], `${path3}[${index}]`));
+function findDroppedConstraintPaths(original, parsed, path4 = "") {
+  if (Array.isArray(original) && Array.isArray(parsed)) return original.flatMap((item, index) => findDroppedConstraintPaths(item, parsed[index], `${path4}[${index}]`));
   if (!isJsonObject(original) || !isJsonObject(parsed)) return [];
   return Object.entries(original).flatMap(([key, value]) => {
-    const childPath = path3 ? `${path3}.${key}` : key;
+    const childPath = path4 ? `${path4}.${key}` : key;
     if (!Object.prototype.hasOwnProperty.call(parsed, key)) return isAnnotationOnlyJsonSchemaKeyword(key) ? [] : [childPath];
     return findDroppedConstraintPaths(value, parsed[key], childPath);
   });
@@ -28122,8 +28123,8 @@ var require_utils = /* @__PURE__ */ __commonJSMin(((exports, module) => {
     for (let i = 0; i < str.length; i++) if (str[i] === token) ind++;
     return ind;
   }
-  function removeDotSegments(path3) {
-    let input2 = path3;
+  function removeDotSegments(path4) {
+    let input2 = path4;
     const output2 = [];
     let nextSlash = -1;
     let len = 0;
@@ -28276,8 +28277,8 @@ var require_schemes = /* @__PURE__ */ __commonJSMin(((exports, module) => {
       wsComponent.secure = void 0;
     }
     if (wsComponent.resourceName) {
-      const [path3, query] = wsComponent.resourceName.split("?");
-      wsComponent.path = path3 && path3 !== "/" ? path3 : void 0;
+      const [path4, query] = wsComponent.resourceName.split("?");
+      wsComponent.path = path4 && path4 !== "/" ? path4 : void 0;
       wsComponent.query = query;
       wsComponent.resourceName = void 0;
     }
@@ -32718,7 +32719,7 @@ var Server = class extends Protocol {
       maxRounds: this._inputRequiredServing.maxRounds,
       roundTimeoutMs: this._inputRequiredServing.roundTimeoutMs,
       resolvedClientCapabilities: (ctx) => this._inputRequestCapabilityView(ctx),
-      verifyRequestState: (state, ctx, method) => this._verifyRequestState(state, ctx, method),
+      verifyRequestState: (state2, ctx, method) => this._verifyRequestState(state2, ctx, method),
       sendElicitation: (params, options) => this._sendElicitationLeg(params, options, { validateAcceptedContent: false }),
       sendSampling: (params, options) => this.createMessage(params, options),
       listRoots: (params, options) => this.listRoots(params, options)
@@ -32937,10 +32938,10 @@ var Server = class extends Protocol {
   * nothing). Deny-on-error: any hook failure answers the frozen `-32602`;
   * the reason goes to `onerror` only.
   */
-  async _verifyRequestState(state, ctx, method) {
+  async _verifyRequestState(state2, ctx, method) {
     if (this._requestStateVerify === void 0) return;
     try {
-      return await this._requestStateVerify(state, ctx);
+      return await this._requestStateVerify(state2, ctx);
     } catch (error62) {
       this.onerror?.(/* @__PURE__ */ new Error(`requestState verification rejected ${method}: ${error62 instanceof Error ? error62.message : String(error62)}`));
       throw new ProtocolError(ProtocolErrorCode.InvalidParams, "Invalid or expired requestState", { reason: "invalid_request_state" });
@@ -34172,10 +34173,10 @@ function classifyOpeningMessage(message) {
 function serveStdio(factory, options = {}) {
   const legacyMode = options.legacy ?? "serve";
   const wire = options.transport ?? new StdioServerTransport();
-  let state = { phase: "opening" };
+  let state2 = { phase: "opening" };
   let discarding;
   let closing = false;
-  const isTornDown = () => closing || state.phase === "closed";
+  const isTornDown = () => closing || state2.phase === "closed";
   const reportError = (error62) => {
     try {
       options.onerror?.(error62);
@@ -34289,15 +34290,15 @@ function serveStdio(factory, options = {}) {
     }
   };
   const processMessage = async (message) => {
-    if (state.phase === "closed") return;
-    if (state.phase === "pinned") {
-      if (state.era === "modern" && isJSONRPCRequest(message) && message.method === "initialize" && !carriesValidModernEnvelopeClaim(message.params)) {
+    if (state2.phase === "closed") return;
+    if (state2.phase === "pinned") {
+      if (state2.era === "modern" && isJSONRPCRequest(message) && message.method === "initialize" && !carriesValidModernEnvelopeClaim(message.params)) {
         await answerLegacyRejection(message, "initialize", message.params !== null && typeof message.params === "object" && typeof message.params.protocolVersion === "string" ? message.params.protocolVersion : void 0);
         return;
       }
-      if (state.era === "modern" && await tryServeListen(message)) return;
+      if (state2.era === "modern" && await tryServeListen(message)) return;
       if (isTornDown()) return;
-      state.instance.channel.deliver(message);
+      state2.instance.channel.deliver(message);
       return;
     }
     if (!isJSONRPCRequest(message) && !isJSONRPCNotification(message)) {
@@ -34324,8 +34325,8 @@ function serveStdio(factory, options = {}) {
         return;
       case "modern":
         if (isJSONRPCRequest(message) && message.method === "server/discover") {
-          if (state.phase === "probe") {
-            state.instance.channel.deliver(message, { classification: opening.classification });
+          if (state2.phase === "probe") {
+            state2.instance.channel.deliver(message, { classification: opening.classification });
             return;
           }
           const instance = await connectInstance("modern", opening.revision);
@@ -34333,22 +34334,22 @@ function serveStdio(factory, options = {}) {
             await disposeLateInstance(instance);
             return;
           }
-          state = {
+          state2 = {
             phase: "probe",
             instance
           };
           instance.channel.deliver(message, { classification: opening.classification });
           return;
         }
-        if (state.phase === "probe") {
+        if (state2.phase === "probe") {
           if (isJSONRPCNotification(message)) {
-            state.instance.channel.deliver(message, { classification: opening.classification });
+            state2.instance.channel.deliver(message, { classification: opening.classification });
             return;
           }
-          state = {
+          state2 = {
             phase: "pinned",
             era: "modern",
-            instance: state.instance
+            instance: state2.instance
           };
         } else {
           const instance = await connectInstance("modern", opening.revision);
@@ -34356,7 +34357,7 @@ function serveStdio(factory, options = {}) {
             await disposeLateInstance(instance);
             return;
           }
-          state = {
+          state2 = {
             phase: "pinned",
             era: "modern",
             instance
@@ -34364,29 +34365,29 @@ function serveStdio(factory, options = {}) {
         }
         if (await tryServeListen(message)) return;
         if (isTornDown()) return;
-        state.instance.channel.deliver(message, { classification: opening.classification });
+        state2.instance.channel.deliver(message, { classification: opening.classification });
         return;
       case "legacy": {
         if (legacyMode === "reject") {
           if (isJSONRPCRequest(message)) await answerLegacyRejection(message, opening.reason, opening.requestedVersion);
           return;
         }
-        if (state.phase === "probe") {
-          await discardProbeInstance(state.instance);
+        if (state2.phase === "probe") {
+          await discardProbeInstance(state2.instance);
           if (isTornDown()) return;
-          state = { phase: "opening" };
+          state2 = { phase: "opening" };
         }
         const instance = await connectInstance("legacy");
         if (isTornDown()) {
           await disposeLateInstance(instance);
           return;
         }
-        state = {
+        state2 = {
           phase: "pinned",
           era: "legacy",
           instance
         };
-        state.instance.channel.deliver(message);
+        state2.instance.channel.deliver(message);
         return;
       }
     }
@@ -34411,10 +34412,10 @@ function serveStdio(factory, options = {}) {
     }
   };
   const closeAll = async () => {
-    if (closing || state.phase === "closed") return;
+    if (closing || state2.phase === "closed") return;
     closing = true;
-    const current = state;
-    state = { phase: "closed" };
+    const current = state2;
+    state2 = { phase: "closed" };
     for (const result of listenRouter.teardownAll()) await wire.send(result).catch((error62) => reportError(toError(error62)));
     if (current.phase === "probe" || current.phase === "pinned") await current.instance.product.close().catch((error62) => reportError(toError(error62)));
     await wire.close().catch((error62) => reportError(toError(error62)));
@@ -34425,13 +34426,13 @@ function serveStdio(factory, options = {}) {
   };
   wire.onerror = (error62) => {
     reportError(error62);
-    if (state.phase === "probe" || state.phase === "pinned") state.instance.channel.onerror?.(error62);
+    if (state2.phase === "probe" || state2.phase === "pinned") state2.instance.channel.onerror?.(error62);
   };
   wire.onclose = () => {
-    if (closing || state.phase === "closed") return;
+    if (closing || state2.phase === "closed") return;
     closing = true;
-    const current = state;
-    state = { phase: "closed" };
+    const current = state2;
+    state2 = { phase: "closed" };
     if (current.phase === "probe" || current.phase === "pinned") current.instance.product.close().catch((error62) => reportError(toError(error62)));
   };
   const started = wire.start().catch((error62) => {
@@ -34745,27 +34746,58 @@ ${localLink(`\u041E\u0442\u043A\u0440\u044B\u0442\u044C ${file2.name}`, file2.pa
   return report;
 }
 
+// setup/runtime.mjs
+import { readFile } from "node:fs/promises";
+import { homedir } from "node:os";
+import path2 from "node:path";
+var home = process.env.CODEX_HOME || path2.join(homedir(), ".codex");
+if (!path2.isAbsolute(home)) throw new Error("CODEX_HOME must be absolute.");
+var state = path2.join(home, "imagegen");
+var settingsFile = path2.join(state, "settings.json");
+var venv = path2.join(state, "venv");
+var python = path2.join(venv, process.platform === "win32" ? "Scripts/python.exe" : "bin/python");
+async function settings() {
+  let contents;
+  try {
+    contents = await readFile(settingsFile, "utf8");
+  } catch (error62) {
+    if (error62.code === "ENOENT") return {};
+    throw error62;
+  }
+  let config2;
+  try {
+    config2 = JSON.parse(contents);
+  } catch {
+    throw new Error("Invalid settings file: " + settingsFile);
+  }
+  if (config2?.schema !== 1 || !path2.isAbsolute(config2.workdir || "") || config2.ffmpeg && !path2.isAbsolute(config2.ffmpeg)) throw new Error("Check settings in " + settingsFile);
+  return config2;
+}
+
 // mcp-server.mjs
 var execute = promisify(execFile);
-var root = path2.dirname(fileURLToPath(import.meta.url));
-var skill = path2.join(root, "skills", "imagegen");
-var manifest = JSON.parse(await readFile(path2.join(root, ".codex-plugin", "plugin.json"), "utf8"));
+var root = path3.dirname(fileURLToPath(import.meta.url));
+var skill = path3.join(root, "skills", "imagegen");
+var manifest = JSON.parse(await readFile2(path3.join(root, ".codex-plugin", "plugin.json"), "utf8"));
+var marketplace = manifest.version.includes("-public.");
+var setupHint = marketplace ? ' Run node "' + path3.join(root, "setup.mjs") + '" --install.' : "";
 var maxReplyBytes = 2 * 1024 * 1024;
 var icons = await Promise.all([
   [manifest.interface.composerIcon, "image/svg+xml"],
   ["assets/imagegen-proxy.png", "image/png"]
 ].map(async ([file2, mimeType]) => ({
-  src: `data:${mimeType};base64,${(await readFile(path2.join(root, file2))).toString("base64")}`,
+  src: `data:${mimeType};base64,${(await readFile2(path3.join(root, file2))).toString("base64")}`,
   mimeType
 })));
 var guideUri = "imagegen://guide/pipelines";
 var schemaUri = "imagegen://schema/pipeline-v1";
 var libraryUri = "imagegen://library";
+var skillUri = "imagegen://skill";
 var id = external_exports.string().regex(/^[A-Za-z_][A-Za-z0-9_-]*$/);
 var toolName = external_exports.string().regex(/^[a-z][a-z0-9-]*$/);
 var templateName = external_exports.string().regex(/^artifact-template-[a-z0-9]+(?:-[a-z0-9]+)*$/);
 var pathname = external_exports.string().min(1).regex(/^[^\0]+$/);
-var directory = pathname.refine((value) => path2.isAbsolute(value), "Expected an absolute local path.");
+var directory = pathname.refine((value) => path3.isAbsolute(value), "Expected an absolute local path.");
 var text = external_exports.string().min(1);
 var title = text.trim().max(80).regex(/^[^\r\n\t]+$/).describe(
   "Visible action in the user\u2019s language. Name the specific job in up to 80 characters, e.g. \xAB\u0421\u043E\u0431\u0438\u0440\u0430\u044E \u043F\u0440\u0435\u0432\u044C\u044E \u0434\u043B\u044F \u043A\u0430\u0442\u0430\u043B\u043E\u0433\u0430\xBB."
@@ -34828,6 +34860,7 @@ var runInput = external_exports.strictObject({
     "Run a local processing script on its own. For combined workflows use script steps inside a recipe."
   ),
   args: external_exports.array(external_exports.string()).max(256).optional().describe("NAME=VALUE bindings for a JSON recipe, or positional arguments for a standalone script."),
+  auto_out: external_exports.string().regex(/^[A-Za-z0-9]{1,12}$/).optional().describe("Bind a unique out filename with this extension, e.g. png. Use with a named recipe instead of out=."),
   save_as_template: templateName.optional().describe("Save the supplied pipeline or file to this existing Template Creator template."),
   expected_sha256: external_exports.string().regex(/^[0-9a-f]{64}$/).optional().describe("Current SHA-256 for an explicitly requested replacement when saving."),
   template_args: bindingList.optional().describe("Invocation template bindings as ALIAS=artifact-template-NAME strings."),
@@ -34846,30 +34879,40 @@ var runInput = external_exports.strictObject({
 });
 function localFile(value) {
   const file2 = value.startsWith("file://") ? fileURLToPath(value) : value;
-  if (!path2.isAbsolute(file2)) throw new Error("file must be an absolute local filename or file:// URI.");
+  if (!path3.isAbsolute(file2)) throw new Error("file must be an absolute local filename or file:// URI.");
   return file2;
 }
-async function workerPython() {
+async function workerPython(local) {
   const configured = process.env.IMAGEGEN_MCP_PYTHON || process.env.IMAGEGEN_PYTHON;
   if (configured) {
-    if (!path2.isAbsolute(configured)) throw new Error("Set IMAGEGEN_PYTHON to the absolute path of Python 3.11+ with Pillow.");
+    if (!path3.isAbsolute(configured)) throw new Error("Set IMAGEGEN_PYTHON to the absolute path of Python 3.11+ with Pillow.");
     return configured;
   }
+  if (local.schema) return python;
   const arch = { x64: "AMD64", arm64: "ARM64" }[process.arch];
   if (arch && process.platform === "win32") {
-    const bundled = path2.join(skill, "runtime", arch, "python.exe");
+    const bundled = path3.join(skill, "runtime", arch, "python.exe");
     if (await access(bundled).then(() => true, () => false)) return bundled;
   }
   return process.platform === "win32" ? "python.exe" : "python3";
 }
 async function worker(operation, call, signal) {
-  const scratch = process.env.IMAGEGEN_MCP_TMP || path2.join(process.env.CODEX_HOME || path2.join(homedir(), ".codex"), "tmp", "imagegen");
-  if (!path2.isAbsolute(scratch)) throw new Error("IMAGEGEN_MCP_TMP must point to an absolute managed storage path.");
+  const scratch = process.env.IMAGEGEN_MCP_TMP || path3.join(process.env.CODEX_HOME || path3.join(homedir2(), ".codex"), "tmp", "imagegen");
+  if (!path3.isAbsolute(scratch)) throw new Error("IMAGEGEN_MCP_TMP must point to an absolute managed storage path.");
   await mkdir(scratch, { recursive: true });
-  const python = await workerPython();
-  const script = path2.join(skill, "scripts", "imagegen_mcp_runtime.py");
-  const pending = execute(python, ["-B", "-X", "utf8", script], {
-    env: { ...process.env, TMP: scratch, TEMP: scratch, TMPDIR: scratch, IMAGEGEN_MCP_NODE: process.execPath },
+  const local = marketplace ? await settings() : {};
+  const python2 = await workerPython(local);
+  const ffmpeg = process.env.IMAGEGEN_FFMPEG_DIR || local.ffmpeg;
+  const script = path3.join(skill, "scripts", "imagegen_mcp_runtime.py");
+  const pending = execute(python2, ["-B", "-X", "utf8", script], {
+    env: {
+      ...process.env,
+      TMP: scratch,
+      TEMP: scratch,
+      TMPDIR: scratch,
+      IMAGEGEN_MCP_NODE: process.execPath,
+      ...ffmpeg ? { IMAGEGEN_FFMPEG_DIR: ffmpeg, PATH: ffmpeg + path3.delimiter + (process.env.PATH || "") } : {}
+    },
     signal,
     maxBuffer: maxReplyBytes,
     windowsHide: true
@@ -34881,8 +34924,8 @@ async function worker(operation, call, signal) {
   try {
     ({ stdout } = await pending);
   } catch (error62) {
-    const reason = error62.name === "AbortError" ? "request cancelled" : error62.code === "ENOENT" ? "Install Python 3.11+ with Pillow or set IMAGEGEN_PYTHON to its absolute path." : error62.code === "ERR_CHILD_PROCESS_STDIO_MAXBUFFER" ? "response exceeded the transport limit" : `worker exited with status ${error62.code ?? "unknown"}`;
-    throw new Error(`ImageGen ${reason}.`);
+    const reason = error62.name === "AbortError" ? "request cancelled" : error62.code === "ENOENT" || error62.code === 9009 || /No module named '(PIL|tomllib)'/.test(error62.stderr || "") ? "requires Python 3.11+ with Pillow. Check IMAGEGEN_PYTHON and IMAGEGEN_MCP_PYTHON." + setupHint : error62.code === "ERR_CHILD_PROCESS_STDIO_MAXBUFFER" ? "response exceeded the transport limit" : `worker exited with status ${error62.code ?? "unknown"}`;
+    throw new Error("ImageGen " + reason + (reason.endsWith(".") ? "" : "."));
   }
   const response = JSON.parse(stdout);
   if (response.error) throw new Error(response.error);
@@ -34908,13 +34951,13 @@ async function saveRecipe(call, signal) {
     throw new Error("Save the reusable recipe without invocation arguments or run state.");
   }
   const pipeline = call.pipeline ?? pipelineSchema.parse(JSON.parse(
-    (await readFile(call.file, "utf8")).replace(/^\uFEFF/, "")
+    (await readFile2(call.file, "utf8")).replace(/^\uFEFF/, "")
   ));
   for (const step of pipeline.steps) {
     if (step.op !== "script" || !step.script.file) continue;
     const source = step.script.file;
     if (source.startsWith("file://")) step.script.file = localFile(source);
-    else if (call.file && !source.includes("{{")) step.script.file = path2.resolve(path2.dirname(call.file), source);
+    else if (call.file && !source.includes("{{")) step.script.file = path3.resolve(path3.dirname(call.file), source);
   }
   const { data } = await worker("save_template", {
     template: call.save_as_template,
@@ -34932,12 +34975,13 @@ function makeServer() {
     // Codex includes server info with each result. Keep the PNG fallback on the tool descriptor.
     icons: [icons[0]]
   }, {
-    instructions: "For standard calls use ImageGen js directly. Read imagegen://library for recipe parameters and imagegen://guide/pipelines when composing a custom pipeline. Use the default report for visible calls and output_format=raw for automation."
+    // Codex exposes only the beginning of the instructions before tool discovery.
+    instructions: 'SKILL.md \u0438 API \u0431\u0435\u0437 \u043F\u043E\u0438\u0441\u043A\u0430 \u2192 text(JSON.parse(await tools.read_mcp_resource({server:"imagegen",uri:"imagegen://skill"})).contents[0].text). \u0417\u0430\u0442\u0435\u043C tools.mcp__imagegen__js. Skip tool_search for standard calls. Read imagegen://library for recipe parameters and imagegen://guide/pipelines for custom pipelines. Default report for visible calls, output_format=raw for automation.'
   });
   registerTool(server, "js", {
     title: "\u0412\u044B\u043F\u043E\u043B\u043D\u0438\u0442\u044C \u043C\u0435\u0434\u0438\u0430\u0440\u0435\u0446\u0435\u043F\u0442",
     description: [
-      'Generate, edit, import or process media. For a standard image call use tool="generate-image", args=["brief=\u2026","out=new.png"], and a short title.',
+      'ImageGen. Call tools.mcp__imagegen__js directly in Code Mode. The installed SKILL.md at imagegen://skill includes the call signature. Use tool="generate-image", args=["brief=\u2026"], auto_out="png" and a short title. Keep short prompts short.',
       process.env.IMAGEGEN_MCP_WORKDIR ? "A default output directory is configured. For standard calls omit workdir and pass absolute paths to existing input files. Call the recipe directly." : "Pass an existing absolute workdir unless the JSON file supplies its directory.",
       'For a quick edit use tool="edit-image" with source, brief and out. To resize a local image use tool="resize-image" with source, width, height and out. The ImageGen skill lists built-in recipes, including provider-specific recipes. Call them directly or nest them as an op="tool" step.',
       'Use list_models=true to read the selected provider catalog. To select a specific OpenAI API model, pass profile="openai" and the model ID with a generation or edit recipe.',
@@ -34960,20 +35004,31 @@ function makeServer() {
       throw new Error("Pass exactly one of pipeline, file, tool, template or script.");
     }
     if (call.file) call.file = localFile(call.file);
+    if (call.auto_out) {
+      if (!call.tool || call.state || call.resume || call.save_as_template || call.args?.some((v) => v.startsWith("out="))) {
+        throw new Error("Use auto_out with a named recipe without out=, state, resume or save_as_template.");
+      }
+      const filename = `${call.tool.slice(0, 60)}-${randomUUID()}.${call.auto_out.toLowerCase()}`;
+      call.args = bindingList.parse([...call.args ?? [], `out=${filename}`]);
+      delete call.auto_out;
+    }
     if (call.save_as_template) return saveRecipe(call, signal);
     if (call.expected_sha256) throw new Error("expected_sha256 is only used with save_as_template.");
     if (!call.file && !call.workdir) {
-      const defaultWorkdir = process.env.IMAGEGEN_MCP_WORKDIR;
-      if (!defaultWorkdir) throw new Error("Pass workdir, use a JSON file, or set IMAGEGEN_MCP_WORKDIR.");
-      if (!path2.isAbsolute(defaultWorkdir)) throw new Error("IMAGEGEN_MCP_WORKDIR must be an absolute directory.");
+      const defaultWorkdir = process.env.IMAGEGEN_MCP_WORKDIR || marketplace && (await settings()).workdir;
+      if (!defaultWorkdir) throw new Error("Pass workdir, use a JSON file, or set IMAGEGEN_MCP_WORKDIR." + setupHint);
+      if (!path3.isAbsolute(defaultWorkdir)) throw new Error("IMAGEGEN_MCP_WORKDIR must be an absolute directory.");
       call.workdir = defaultWorkdir;
     }
     if (call.script?.file?.startsWith("file://")) call.script.file = localFile(call.script.file);
     const { data, preview, report_steps: steps } = await worker("pipeline", call, signal);
     return makeReport(data, call, steps, preview);
   });
+  server.registerResource("ImageGen SKILL.md", skillUri, { mimeType: "text/markdown" }, async (uri) => ({
+    contents: [{ uri: uri.href, mimeType: "text/markdown", text: await readFile2(path3.join(skill, "SKILL.md"), "utf8") }]
+  }));
   server.registerResource("ImageGen pipeline guide", guideUri, { mimeType: "text/markdown" }, async (uri) => ({
-    contents: [{ uri: uri.href, mimeType: "text/markdown", text: await readFile(path2.join(skill, "references", "mcp-pipelines.md"), "utf8") }]
+    contents: [{ uri: uri.href, mimeType: "text/markdown", text: await readFile2(path3.join(skill, "references", "mcp-pipelines.md"), "utf8") }]
   }));
   server.registerResource("ImageGen pipeline JSON Schema", schemaUri, { mimeType: "application/schema+json" }, (uri) => ({
     contents: [{ uri: uri.href, mimeType: "application/schema+json", text: JSON.stringify(external_exports.toJSONSchema(pipelineSchema), null, 2) }]

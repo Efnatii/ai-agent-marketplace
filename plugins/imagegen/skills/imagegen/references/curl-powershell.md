@@ -1,10 +1,9 @@
 # CLI для PowerShell
 
-Требуется `curl.exe`. На Windows x64 и ARM64 обёртка использует комплектный Python. Укажите путь к установленной папке навыка или к её исходнику в локальном маркетплейсе.
+Требуется `curl.exe`. Подготовьте [публичный пакет](../CONNECTION.md#первый-запуск) и откройте PowerShell в корне плагина с файлом `server.mjs`.
 
 ```powershell
-$root = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
-$skill = Join-Path $root 'local-marketplaces/personal-imagegen/plugins/imagegen/skills/imagegen'
+$skill = (Resolve-Path -LiteralPath './skills/imagegen').Path
 $cli = Join-Path $skill 'scripts/imagegen.ps1'
 
 # Одной командой через сохранённый профиль и модель.

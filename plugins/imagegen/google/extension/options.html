@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google AI Mode MCP</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --background: #ffffff;
+      --foreground: #09090b;
+      --muted: #f4f4f5;
+      --muted-foreground: #71717a;
+      --border: #e4e4e7;
+      --primary: #18181b;
+      --primary-foreground: #fafafa;
+      --ring: #a1a1aa;
+      --radius: 8px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+      background: var(--background);
+      color: var(--foreground);
+      padding: 20px;
+      max-width: 560px;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .header img {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+    }
+
+    .header h1 {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    html:has(.popup-options) {
+      inline-size: 360px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--foreground);
+      font-size: 13px;
+    }
+
+    .back-link[hidden] { display: none; }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: var(--foreground);
+    }
+
+    .label-hint {
+      font-weight: 400;
+      color: var(--muted-foreground);
+      font-size: 12px;
+    }
+
+    input[type="url"] {
+      display: block;
+      width: 100%;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--foreground);
+      background: var(--background);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input[type="url"]::placeholder {
+      color: var(--muted-foreground);
+    }
+
+    input[type="url"]:focus {
+      border-color: var(--ring);
+      box-shadow: 0 0 0 3px rgba(161, 161, 170, 0.15);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 18px;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: inherit;
+      color: var(--primary-foreground);
+      background: var(--primary);
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    button:hover {
+      opacity: 0.85;
+    }
+
+    button:active {
+      opacity: 0.75;
+    }
+
+    select {
+      display: block;
+      width: 100%;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--foreground);
+      background: var(--background);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .status {
+      font-size: 13px;
+      font-weight: 500;
+      color: #166534;
+      overflow-wrap: anywhere;
+    }
+
+    .status.error {
+      color: #b91c1c;
+    }
+  </style>
+</head>
+<body>
+  <a id="backLink" class="back-link" href="popup.html" data-i18n="backToAccounts" hidden></a>
+  <div class="header">
+    <img src="icons/icon48.png" alt="">
+    <h1 data-i18n="settings"></h1>
+  </div>
+
+  <form id="settingsForm">
+  <div class="field">
+    <label for="serverUrl"><span data-i18n="serverUrlLabel"></span> <span class="label-hint" data-i18n="serverUrlHint"></span></label>
+    <input type="url" id="serverUrl" placeholder="http://127.0.0.1:15551">
+  </div>
+
+  <div class="field">
+    <label for="searchWindowMode" data-i18n="searchWindowLabel"></label>
+    <select id="searchWindowMode">
+      <option value="current" data-i18n="modeCurrent"></option>
+      <option value="offscreen" data-i18n="modeOffscreen"></option>
+    </select>
+  </div>
+
+  <div class="actions">
+    <button id="save" type="submit" data-i18n="save" disabled></button>
+    <span id="status" class="status" role="status"></span>
+  </div>
+  </form>
+
+  <script src="i18n.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
