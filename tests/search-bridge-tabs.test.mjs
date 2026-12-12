@@ -470,6 +470,38 @@ test("Google waits for registration and checks readiness before the single scan"
   assert.deepEqual([reads,probes,scans],[3,2,1]);
 });
 
+test("Google recovers a network error once, only on its own untouched home tab before scanning", async t => {
+  const prior={tabs:chrome.tabs,scripting:chrome.scripting,local:chrome.storage.local};
+  t.after(()=>{chrome.tabs=prior.tabs;chrome.scripting=prior.scripting;chrome.storage.local=prior.local;});
+  const home="https://www.google.com/";
+  for (const [existing,url,errors,successful,retries] of [
+    [false,home,1,true,1], [false,home,2,false,1],
+    [true,home,1,false,0], [false,home+"search?q=other",1,false,0]
+  ]) {
+    const storage={googleAccounts:[{index:2,email:"old@example.test"}],googleAccount:2};
+    chrome.storage.local={get:async()=>storage,set:async values=>Object.assign(storage,values)};
+    const removed=[],updates=[];
+    let checks=0,scans=0;
+    chrome.tabs={query:async()=>existing?[{id:91}]:[],create:async()=>({id:53}),
+      get:async()=>({url,status:"complete"}),update:async(id,options)=>updates.push([id,options.url]),
+      remove:async id=>removed.push(id)};
+    chrome.scripting={executeScript:async ({args})=>{
+      if(!args){
+        if(++checks<=errors)throw Error("Frame with ID 0 is showing error page");
+        return [{result:true}];
+      }
+      scans++;
+      return [{result:[{index:0,email:"old@example.test"}]}];
+    }};
+    const result=await search({provider:"google-search",mode:"refresh_accounts",visibility:"visible",limit:1});
+    assert.equal(result.refresh_status,successful?"ok":"failed");
+    assert.equal(result.current_account,successful?0:2);
+    assert.equal(scans,successful?1:0);
+    assert.deepEqual(updates,retries?[[53,home]]:[]);
+    assert.deepEqual(removed,existing?[]:[53]);
+  }
+});
+
 test("Yandex waits for a new tab to register and never closes a user's existing tab", async t => {
   const prior = {tabs:chrome.tabs,scripting:chrome.scripting,local:chrome.storage.local};
   t.after(()=>{chrome.tabs=prior.tabs; chrome.scripting=prior.scripting; chrome.storage.local=prior.local;});

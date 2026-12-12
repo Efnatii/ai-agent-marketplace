@@ -1,5 +1,5 @@
 import { allowedPage, bridgeJob, isAssistant, localEndpoint, protocolVersion } from "./bridge-contract.mjs";
-import { readerVersion, refreshYandexAccounts } from "./yandex-accounts.mjs?v=1.6.6";
+import { readerVersion, refreshYandexAccounts } from "./yandex-accounts.mjs?v=1.6.7";
 import { askAssistant, chatTarget, saveConversation } from "./assistant.mjs?v=1.6.5";
 import { scanGoogleAccounts } from "./google-accounts.mjs";
 import { searchWithoutTab, watchTabs, readPatentTab, needsThumbnails } from "./hidden-search.mjs?v=1.6.6";
@@ -51,15 +51,25 @@ async function refreshGoogleAccounts(existingTabId) {
     const tabId = (existing ?? temporary).id;
     // A created tab can be returned before it is registered, or temporarily
     // host the previous document. Retry only the readiness check, never the scan.
-    let ready = false;
+    let ready = false, retriedLoad = false;
     for (let attempt = 0; attempt < 20; attempt++) {
       if (attempt) await sleep(350);
       const view = await chrome.tabs.get(tabId).catch(() => undefined);
       if (!view?.url || view.status !== "complete" || !view.url.startsWith("https://www.google.com/")) continue;
-      const check = await chrome.scripting.executeScript({target:{tabId},
-        func: () => location.origin === "https://www.google.com" && document.readyState === "complete" && Boolean(document.body),
-      }).catch(() => undefined);
-      if (check?.[0]?.result === true) { ready = true; break; }
+      try {
+        const check = await chrome.scripting.executeScript({target:{tabId},
+          func: () => location.origin === "https://www.google.com" && document.readyState === "complete" && Boolean(document.body),
+        });
+        if (check?.[0]?.result === true) { ready = true; break; }
+      } catch (error) {
+        // A temporary tab can finish on a browser network error. Recover only
+        // this initial navigation, before any probe and never on a user's tab.
+        if (/showing error page/iu.test(error?.message ?? "")) {
+          if (!temporary || retriedLoad || view.url !== "https://www.google.com/") throw error;
+          retriedLoad = true;
+          await chrome.tabs.update(tabId, { url: view.url });
+        }
+      }
     }
     if (!ready) throw new Error("google_page_unavailable");
     const googleAccounts = await scanGoogleAccounts(tabId);
