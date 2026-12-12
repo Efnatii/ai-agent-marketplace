@@ -47,16 +47,22 @@ async def main():
                     "compare_frames", "act", "pause_for_review", "resume_run", "close_window", "adapter_actions"
                     }.issubset(tools)
 
+            reports = []
+
             async def tool(name, *, image=False, error=None, **fields):
                 result = await session.call_tool(name, fields)
+                message, = [item.text for item in result.content if item.type == "text"]
+                assert message and not message.startswith(("{", "[")), message
+                assert "Не удалось оформить" not in message and "structuredContent" not in message, message
+                reports.append({"tool": name, "text": message, "error": result.isError})
                 if error is not None:
-                    assert result.isError and error.casefold() in " ".join(
-                        item.text for item in result.content if item.type == "text").casefold(), result
+                    assert result.isError and error.casefold() in message.casefold(), result
                     return None
                 assert not result.isError, result
                 if image:
                     assert any(item.type == "image" and item.mimeType == "image/png" for item in result.content)
-                return result.structuredContent or json.loads(next(item.text for item in result.content if item.type == "text"))
+                assert isinstance(result.structuredContent, dict)
+                return result.structuredContent
 
             initial = await tool("list_desktops")
             if args.resume_run:
@@ -106,12 +112,12 @@ async def main():
             assert review["state"] == "paused" and review["desktop_review_watch_alive"], review
             assert review["review_window"]["hwnd"] == launch["Window"]["Hwnd"], review
             assert review["review_window"]["intersects_monitor"] and not review["review_window"]["minimized"]
-            await tool("launch_test_counter", run_id=run_id, error="ready test run")
-            await tool("act", error="paused", run_id=run_id, action="record_action")
+            await tool("launch_test_counter", run_id=run_id, error="готовый тест")
+            await tool("act", error="на паузе", run_id=run_id, action="record_action")
             await tool("resume_run", run_id=run_id)
             actions = await tool("adapter_actions", run_id=run_id)
             assert "record_action" in actions["actions"]
-            await tool("act", error="advertise", run_id=run_id, action="unknown")
+            await tool("act", error="не поддерживает", run_id=run_id, action="unknown")
             action = await tool("act", run_id=run_id, action="record_action")
             assert action["ok"] and action["foreground_preserved"]
             if not args.child_process and not args.resume_run:
@@ -156,6 +162,7 @@ async def main():
                        "offscreen_start_verified": launch.get("OffscreenStartVerified"),
                        "queue_owner_pid": action.get("queue_owner_pid"),
                        "review_window": review["review_window"], "desktop_review_watch_alive": review["desktop_review_watch_alive"]}
+            (evidence / "reports.json").write_text(json.dumps(reports, ensure_ascii=False, indent=2), encoding="utf-8")
             (evidence / "receipt.json").write_text(json.dumps(receipt, indent=2), encoding="utf-8")
             print(json.dumps(receipt, indent=2), flush=True)
             if args.keep_window:

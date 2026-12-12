@@ -1,0 +1,376 @@
+"""Human-readable Win+Tab results. Keep machine data and native media independent."""
+from collections import OrderedDict
+import json
+from pathlib import PureWindowsPath
+from threading import Lock
+from time import monotonic
+from typing import Annotated, Any
+from uuid import uuid4
+
+from mcp.server.fastmcp import FastMCP
+from mcp.server.fastmcp.exceptions import ToolError
+from mcp.types import CallToolResult, TextContent
+from pydantic import Field, ValidationError
+
+
+TITLES = {
+    "inspect_executable_launch": "Проверка запущенных экземпляров",
+    "list_desktops": "Рабочие столы Win+Tab",
+    "begin_run": "Новый тест",
+    "launch_application": "Запуск приложения",
+    "launch_test_counter": "Запуск тестового счётчика",
+    "launch_edge_page": "Открытие страницы в Edge",
+    "attach_test_window": "Подключение тестового окна",
+    "run_status": "Состояние теста",
+    "list_active_runs": "Открытые тесты",
+    "pause_for_review": "Пауза для ручной проверки",
+    "resume_run": "Продолжение теста",
+    "windows": "Окна теста",
+    "inspect_controls": "Элементы окна",
+    "start_window_show_watch": "Начало наблюдения за окнами",
+    "window_show_events": "Появление окон",
+    "invoke_uia_button": "Нажатие кнопки",
+    "select_native_combo_item": "Выбор в списке",
+    "list_native_edits": "Поля ввода",
+    "replace_native_edit_text": "Проверка замены текста",
+    "adapter_actions": "Действия приложения",
+    "act": "Действие в приложении",
+    "capture_edge_page": "Снимок страницы Edge",
+    "capture": "Снимок окна",
+    "compare_frames": "Сравнение кадров",
+    "close_window": "Закрытие окна",
+    "stop_test_tree": "Остановка тестовых процессов",
+    "read_report": "Подробности проверки",
+}
+
+
+def clean(value):
+    return " ".join(str(value).split())
+
+
+def yes(value):
+    return "да" if value else "нет"
+
+
+def desktop(d):
+    if not d.get("position"):
+        return "стол недоступен"
+    name = d.get("desktop_name") or d.get("name")
+    return f'Стол № {d["position"]}' + (f" «{clean(name)}»" if name else "")
+
+
+def window(w):
+    title = w.get("Title") or w.get("ClassName") or "Без заголовка"
+    return f'{clean(title)} · PID {w["ProcessId"]} · HWND {w["Hwnd"]}'
+
+
+def run(d):
+    state = {"ready": "готов", "paused": "на паузе", "desktop_removed": "стол удалён"}
+    return f'{desktop(d)} · {clean(d.get("label") or "тест")} · {state.get(d["state"], d["state"])}'
+
+
+def executable(d):
+    yield f'Файл — {PureWindowsPath(d["Executable"]).name}'
+    matches = d["MatchingProcessIds"]
+    copies = d["IdenticalImageCopyProcessIds"]
+    unknown = d["UnresolvedSameNameProcessIds"]
+    if unknown:
+        yield "Не удалось проверить процессы с PID " + ", ".join(map(str, unknown))
+    if not d["FileIdentityRead"]:
+        yield "Не удалось прочитать идентификатор файла"
+    if not d["HardLinksEnumerated"]:
+        yield "Список жёстких ссылок может быть неполным"
+    if matches:
+        originals = [pid for pid in matches if pid not in copies]
+        if originals:
+            yield "Запущен этот файл · PID " + ", ".join(map(str, originals))
+        if copies:
+            label = "Запущена точная копия" if len(copies) == 1 else "Запущены точные копии"
+            yield label + " · PID " + ", ".join(map(str, copies))
+    elif not unknown and d["FileIdentityRead"] and d["HardLinksEnumerated"]:
+        yield "Запущенных экземпляров и точных копий не найдено"
+    else:
+        yield "Совпадений среди проверенных процессов нет"
+    if d["FileIdentityRead"] and d["HardLinksEnumerated"]:
+        yield "Проверены идентификатор файла и жёсткие ссылки"
+    if len(d["KnownImageNames"]) > 1:
+        yield "Имена файлов — " + ", ".join(d["KnownImageNames"])
+
+
+def fields(value, prefix=""):
+    """Show adapter-specific values as individual lines, never a dict repr."""
+    if isinstance(value, dict):
+        for key, child in value.items():
+            label = "Действий записано" if key == "recorded_actions" else clean(key)
+            yield from fields(child, f"{prefix} · {label}" if prefix else label)
+    elif isinstance(value, list):
+        for number, child in enumerate(value, 1):
+            yield from fields(child, f"{prefix} [{number}]")
+    elif value is not None:
+        yield f'{prefix or "Результат"} — {yes(value) if isinstance(value, bool) else clean(value)}'
+
+
+def rows(name, d, args):
+    if name == "inspect_executable_launch":
+        yield from executable(d)
+    elif name == "list_desktops":
+        for item in d["desktops"]:
+            yield desktop(item) + (" · активен" if item["id"] == d["active"] else "")
+    elif name == "begin_run":
+        yield desktop(d)
+        yield f'Активный стол сохранён — {yes(d["active_desktop_preserved"])}'
+        if d.get("desktop_name_warning"):
+            yield d["desktop_name_warning"]
+        yield f'Тест — {d["run_id"]}'
+    elif name in {"launch_application", "launch_test_counter", "launch_edge_page", "attach_test_window"}:
+        yield window(d["Window"])
+        if "ForegroundPreserved" in d:
+            yield f'Фокус сохранён — {yes(d["ForegroundPreserved"])}'
+            if d.get("OffscreenStartVerified"):
+                yield "Запуск за пределами экрана подтверждён"
+            if d.get("ShellCloakAtPlacement", 0) & 2:
+                yield "При размещении Windows скрывала окно с рабочего стола"
+        if d.get("edge_pid"):
+            yield f'Edge · PID {d["edge_pid"]}'
+    elif name == "run_status":
+        yield run(d)
+        w = d["review_window"]
+        if w:
+            location = "свёрнуто" if w["minimized"] else (
+                "в пределах экрана" if w["intersects_monitor"] else "вне экрана")
+            yield f'{w["title"] or "Окно"} · {location} · HWND {w["hwnd"]}'
+        else:
+            yield "Видимое окно для проверки не подтверждено"
+        if d["desktop_visit_detected"]:
+            yield "Зафиксирован переход на тестовый стол"
+        if d["desktop_review_watch_alive"] is False:
+            yield "Наблюдение за переключением столов остановлено"
+        if d.get("launch_interruption"):
+            yield "Запуск был прерван. Проверьте оставшиеся процессы"
+        if d.get("operation_in_progress"):
+            yield "Операция ещё выполняется"
+        if d.get("process"):
+            alive = "неизвестно" if d["process_alive"] is None else yes(d["process_alive"])
+            yield f'PID {d["process"]["pid"]} · процесс работает — {alive}'
+        if d.get("test_tree_processes") is not None:
+            yield f'Процессов теста — {d["test_tree_processes"]}'
+        yield f'Сохранено кадров — {len(d["frames"])}'
+    elif name == "list_active_runs":
+        yield f'Доступно тестов — {len(d["runs"])}'
+        if d["unavailable"]:
+            yield f'Не удалось проверить — {len(d["unavailable"])}'
+        for item in d["runs"]:
+            yield f'{run(item)} · {item["run_id"]}'
+    elif name == "pause_for_review":
+        yield "Новые действия приостановлены"
+        yield "Перед переходом через Win+Tab проверьте состояние окна"
+        if not d["pending_action_revocation"]:
+            yield "Отмена уже отправленных действий не подтверждена"
+    elif name == "resume_run":
+        yield "Тест готов к работе"
+        if d.get("hwnd"):
+            yield f'Окно — HWND {d["hwnd"]}'
+    elif name == "windows":
+        yield f'На тестовом столе — {len(d["Windows"])}'
+        for w in d.get("UnplacedWindows", ()):
+            yield "Вне тестового стола · " + window(w)
+        for w in d["Windows"]:
+            yield window(w)
+    elif name in {"inspect_controls", "list_native_edits"}:
+        controls = d["Elements" if name == "inspect_controls" else "Controls"]
+        yield f'Получено элементов — {len(controls)}' + (" · достигнут лимит запроса" if d["Truncated"] else "")
+        for c in controls:
+            if "Hwnd" in c:
+                yield f'HWND {c["Hwnd"]} · ({c["Left"]}, {c["Top"]}) — ({c["Right"]}, {c["Bottom"]})'
+            else:
+                yield " · ".join(filter(None, (c["Type"].removeprefix("ControlType."), c["Name"],
+                                               c["Id"], c["Value"], "" if c["Enabled"] else "недоступен")))
+    elif name in {"start_window_show_watch", "window_show_events"}:
+        yield f'PID {d["pid"]} · наблюдение ' + ("идёт" if d["watching"] else "остановлено")
+        yield f'Событий показа — {d["observed"]}'
+        if d["dropped"]:
+            yield f'За пределами журнала — {d["dropped"]}'
+        for e in d["events"]:
+            yield (f'№ {e["sequence"]} · HWND {e["hwnd"]} · пересекает экран — '
+                   f'{yes(e["intersects_monitor_at_delivery"])} · DWM {e["dwm_cloaked_at_delivery"]}')
+    elif name == "invoke_uia_button":
+        yield f'Кнопка «{d["AutomationId"]}» · вызов выполнен — {yes(d["Invoked"])}'
+    elif name == "select_native_combo_item":
+        yield f'Список № {d["ControlId"]} · индекс выбранного пункта — {d["SelectedIndex"]}'
+        yield f'Приложение уведомлено — {yes(d["Notified"])}'
+    elif name == "replace_native_edit_text":
+        yield f'Поле HWND {d["Hwnd"]} · замена подтверждена — {yes(d["Verified"])}'
+        yield f'Длина текста в единицах UTF-16 — {d["Length"]}'
+    elif name == "adapter_actions":
+        yield f'Отдельная очередь — {yes(d["private_action_queue"])}'
+        yield f'Отмена ожидающих действий — {yes(d["pending_action_revocation"])}'
+        yield from d["actions"]
+    elif name == "act":
+        yield f'{d["action"]} · ' + ("выполнено" if d["ok"] else "приложение сообщило об ошибке")
+        yield f'Фокус сохранён — {yes(d["foreground_preserved"])}'
+        if "queue_owner_pid" in d:
+            yield f'Владелец очереди — PID {d["queue_owner_pid"]}'
+        yield from fields(d["result"])
+    elif name == "capture":
+        yield f'{d["label"]} · {d["Width"]} × {d["Height"]} пикс. · {d["Method"]}'
+        yield f'Кадр — {d["frame_id"]}'
+    elif name == "capture_edge_page":
+        yield f'{d["width"]} × {d["height"]} пикс. · координаты от 0 до 1'
+    elif name == "compare_frames":
+        yield "Проверка пройдена" if d["passed"] else "Проверка не пройдена"
+        percent = format(d["changed_percent"], ".8g").replace(".", ",")
+        yield f'Изменилось пикселей — {percent} %'
+        yield f'Ожидалось от {args.get("min_changed_percent", 0)} до {args.get("max_changed_percent", 100)} %'
+        yield f'Допуск на канал — {d["tolerance"]}'
+    elif name == "close_window":
+        yield f'Запрошено закрытие окна HWND {d["Hwnd"]} · PID {d["ProcessId"]}'
+        yield "Завершение процесса проверяется отдельно"
+    elif name == "stop_test_tree":
+        yield "Запрошена остановка" if d["StopRequested"] else "Работающих процессов не было"
+        yield f'Процессов до запроса — {d["PreviousProcessCount"]}'
+    else:
+        raise ValueError(name)
+
+
+# Only text continuations are retained. Never persist window text, image bytes or
+# action parameters to a new file, and never re-run a command to show its result.
+_pages = OrderedDict()
+_lock = Lock()
+
+
+def expire():
+    while _pages and next(iter(_pages.values()))[0] <= monotonic():
+        _pages.popitem(last=False)
+
+
+def more(key, page):
+    return f"\n\nПрочитать подробнее — read_report · {key} · стр. {page}"
+
+
+def read_report(report_id: str, page: Annotated[int, Field(ge=1)] = 1) -> dict[str, Any]:
+    """Прочитать продолжение отчёта по коду report_id и номеру страницы page без повторения действия."""
+    with _lock:
+        expire()
+        if report_id not in _pages:
+            raise ValueError("Отчёт недоступен. Проверьте код и подключение к исходному серверу.")
+        _, header, pages = _pages[report_id]
+        if page > len(pages):
+            raise ValueError(f"В продолжении отчёта страниц — {len(pages)}.")
+        return dict(report_id=report_id, page=page, pages=len(pages), heading=header, text=pages[page - 1])
+
+
+def report(name, d, args):
+    if name == "read_report":
+        tail = more(d["report_id"], d["page"] + 1) if d["page"] < d["pages"] else ""
+        return f'{d["heading"]} · {d["page"]} из {d["pages"]}\n{d["text"]}{tail}'
+    header = TITLES[name]
+    result = [header]
+    details = []
+    size = 0
+    for row in rows(name, d, args):
+        line = "• " + clean(row)
+        size += len(line) + 1
+        if not details and size <= 850 and len(result) <= 8:
+            result.append(line)
+        elif size <= 128_000:
+            details.append(line)
+        else:
+            details.append("• Достигнут предел текста. Полные данные есть в structuredContent исходного вызова.")
+            break
+    if name == "list_desktops":
+        details.extend(f'• Стол № {item["position"]} — {item["id"]}' for item in d["desktops"])
+    if name in {"capture", "compare_frames"}:
+        details.append(f'• Файл — {d["path"]}')
+    if details:
+        pages = [""]
+        for line in details:
+            while line:
+                if len(pages[-1]) + len(line) > 3200 and pages[-1]:
+                    pages.append("")
+                pages[-1] += ("\n" if pages[-1] else "") + line[:3200]
+                line = line[3200:]
+        key = uuid4().hex[:16]
+        with _lock:
+            expire()
+            if len(_pages) >= 24:
+                _pages.popitem(last=False)
+            _pages[key] = (monotonic() + 900, header, pages)
+        result[-1] += more(key, 1)
+    return "\n".join(result)
+
+
+MESSAGES = {
+    "Foreground changed during test startup. See launch_interruption in run_status.": (
+        "При запуске сменилось активное окно. Тест приостановлен. Проверьте состояние через run_status."),
+    "Start a test instance first.": "Сначала запустите тестовый экземпляр приложения.",
+    "An existing absolute path to the test EXE is required.": "Укажите полный путь к существующему файлу .exe.",
+    "Invalid run ID.": "Проверьте идентификатор теста.",
+    "Unknown run ID.": "Тест не найден. Проверьте список открытых тестов.",
+    "Select an inactive test desktop.": "Выберите неактивный тестовый стол.",
+    "The selected desktop no longer exists. Read list_desktops again.": "Стол удалён. Обновите список столов.",
+    "The test run is paused. Return to your working desktop and resume it.": (
+        "Тест на паузе. Продолжайте только после возврата пользователя и согласования с ним."),
+    "Use a ready test run without a launched process.": "Нужен готовый тест без запущенного процесса.",
+    "The test application did not advertise that action.": "Приложение не поддерживает это действие.",
+    "The frame ID is not in this run.": "Кадр не найден в этом тесте.",
+    "Minimum changed percent must not exceed the maximum.": "Минимум изменений не может превышать максимум.",
+}
+
+
+def failure(name, reason):
+    return CallToolResult(isError=True, content=[
+        TextContent(type="text", text=f'{TITLES.get(name, "Win+Tab")} · ошибка\n• {clean(reason)}')
+    ])
+
+
+class ReportingMCP(FastMCP):
+    """Adapt only the external MCP boundary. Internal Python calls keep their data."""
+
+    async def list_tools(self):
+        tools = await super().list_tools()
+        for tool in tools:
+            tool.title = TITLES[tool.name]
+            tool.inputSchema["properties"] = {
+                **tool.inputSchema["properties"],
+                "title": {"type": "string", "maxLength": 120, "description": "Короткая подпись действия в чате."},
+                "output_format": {"type": "string", "enum": ["report", "raw"], "default": "report",
+                                  "description": "Обычный отчёт для чата. raw нужен только для автоматизации."},
+            }
+        return tools
+
+    async def call_tool(self, name, arguments):
+        args = dict(arguments)
+        mode = args.pop("output_format", "report")
+        title = args.pop("title", "")
+        if mode not in ("report", "raw"):
+            return failure(name, "Выберите формат report или raw.")
+        if not isinstance(title, str) or len(title) > 120 or len(title.splitlines()) > 1:
+            return failure(name, "Подпись должна занимать одну строку до 120 символов.")
+        try:
+            response = await super().call_tool(name, args)
+        except ToolError as error:
+            if mode == "raw":
+                raise
+            cause = error.__cause__
+            if isinstance(cause, ValidationError):
+                reason = "Проверьте параметры — " + ", ".join(
+                    ".".join(map(str, item["loc"])) for item in cause.errors(include_input=False))
+            else:
+                message = str(cause or error)
+                reason = MESSAGES.get(message, message)
+            return failure(name, reason)
+
+        if isinstance(response, CallToolResult):
+            data, media = response.structuredContent, response.content
+        else:
+            _, data = response
+            media = []
+        if mode == "raw":
+            text = json.dumps(data, ensure_ascii=False)
+        else:
+            try:
+                text = report(name, data, args)
+            except (KeyError, TypeError, ValueError, AttributeError, RecursionError):
+                # The command already ran. A presentation error must not invite a second action.
+                text = f"{TITLES[name]}\n• Не удалось оформить результат. Проверьте structuredContent исходного вызова."
+        return [TextContent(type="text", text=text), *media], data

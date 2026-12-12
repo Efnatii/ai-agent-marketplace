@@ -3,7 +3,6 @@ import asyncio
 from datetime import datetime, timezone
 import hashlib
 import io
-import json
 import os
 from pathlib import Path
 import shutil
@@ -11,12 +10,12 @@ import subprocess
 import sys
 from threading import Lock
 import time
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal
 from uuid import UUID, uuid4
 
 from anyio import CancelScope
-from mcp.server.fastmcp import FastMCP, Image
-from mcp.types import ImageContent, TextContent
+from mcp.server.fastmcp import Image
+from mcp.types import CallToolResult
 from PIL import Image as Pillow, ImageChops
 from pydantic import Field
 
@@ -26,15 +25,20 @@ from desktop_backend import (
     run_native, save, snapshot,
 )
 from review_hold import review_held, review_hold_path, visit_hold_path
+from reports import ReportingMCP, read_report
 from wgc_capture import capture_graphics
 
 
-mcp = FastMCP(
+mcp = ReportingMCP(
     "WinTab Visual Tests",
     instructions="Test explicitly launched Windows GUI instances on a visible Task View desktop. "
                  "Use pause_for_review before asking the user to switch. A visit to the test desktop holds the run "
-                 "until resume_run. Only the user switches desktops.",
+                 "until resume_run. Only the user switches desktops. "
+                 "Для видимых вызовов укажи короткий title и оставь обычный отчёт. "
+                 "Подробности читай через read_report. Для автоматизации используй structuredContent "
+                 "или output_format=raw. Не печатай JSON в чате.",
 )
+mcp.tool()(read_report)
 owned_runs: list[str] = []
 owned_runs_lock = Lock()
 
@@ -47,7 +51,7 @@ def executable_path(executable: str) -> Path:
 
 
 @mcp.tool()
-def inspect_executable_launch(executable: str) -> dict:
+def inspect_executable_launch(executable: str) -> dict[str, Any]:
     """Find running instances of the requested EXE without starting it.
 
     Compare paths, file identities and identical copies using the executable name
@@ -58,7 +62,7 @@ def inspect_executable_launch(executable: str) -> dict:
 
 
 @mcp.tool()
-def list_desktops() -> dict:
+def list_desktops() -> dict[str, Any]:
     """List Task View desktops, their IDs, any user-assigned names and the active desktop."""
     state = native.call("desktops")
     return {"active": state["Active"], "build": f'{state["Build"]}.{state["UpdateBuild"]}',
@@ -86,7 +90,7 @@ def begin_run(
     desktop_id: Annotated[UUID, Field(
         description="Use this existing inactive test desktop from list_desktops. Omit to create a desktop."
     )] | None = None,
-) -> dict:
+) -> dict[str, Any]:
     """Open a test run on a new named or explicitly selected inactive Task View desktop."""
     name = None
     name_warning = None
@@ -165,7 +169,7 @@ def launch_application(
         description="Use a compatible in-process adapter with a private named pipe. Verify its Windows server PID "
                     "before publishing each request. Requires review_hold and does not fall back to window messages."
     )] = False,
-) -> dict:
+) -> dict[str, Any]:
     """Start a verified separate test EXE and move its window to Win+Tab.
 
     Startup is blocked if the same EXE is running or a candidate process could
@@ -280,7 +284,7 @@ def build_test_window(run_id: str, name: str, source: str) -> Path:
 
 
 @mcp.tool()
-def launch_test_counter(run_id: str) -> dict:
+def launch_test_counter(run_id: str) -> dict[str, Any]:
     """Open the bundled disposable WPF counter on a ready inactive Win+Tab desktop.
 
     Call act(action="record_action") once and compare captures. For a manual
@@ -296,7 +300,7 @@ def launch_test_counter(run_id: str) -> dict:
 
 
 @mcp.tool()
-def launch_edge_page(run_id: str, page: Annotated[str, Field(min_length=1, max_length=4000)]) -> dict:
+def launch_edge_page(run_id: str, page: Annotated[str, Field(min_length=1, max_length=4000)]) -> dict[str, Any]:
     """Open a local HTML file or loopback test URL in a fresh Edge profile.
 
     The live viewport appears in an Edge review window on the run's Win+Tab desktop.
@@ -345,7 +349,7 @@ def launch_edge_page(run_id: str, page: Annotated[str, Field(min_length=1, max_l
 
 
 @mcp.tool()
-def attach_test_window(run_id: str, process_id: int, hwnd: int) -> dict:
+def attach_test_window(run_id: str, process_id: int, hwnd: int) -> dict[str, Any]:
     """Bind a user-designated test window by PID and HWND from windows."""
     with load_run(run_id) as (folder, record):
         if record["process"] is not None:
@@ -363,7 +367,7 @@ def attach_test_window(run_id: str, process_id: int, hwnd: int) -> dict:
 
 
 @mcp.tool()
-def run_status(run_id: str) -> dict:
+def run_status(run_id: str) -> dict[str, Any]:
     """Check the desktop, review state and managed process, including while another operation holds the run."""
     try:
         with load_run(run_id) as (folder, record):
@@ -416,7 +420,7 @@ def status_for_run(run_id, folder, record, *, busy):
 
 
 @mcp.tool()
-def list_active_runs() -> dict:
+def list_active_runs() -> dict[str, Any]:
     """Find live test runs started by this server, including paused windows after a client disconnects.
     Use the label, desktop and review window to find the intended run before using its ID.
     A run may appear with no review window while a process in its test tree is still alive.
@@ -439,7 +443,7 @@ def list_active_runs() -> dict:
 
 
 @mcp.tool()
-def pause_for_review(run_id: str) -> dict:
+def pause_for_review(run_id: str) -> dict[str, Any]:
     """Block new actions for review. Check the effect of any action already in progress."""
     folder = run_folder(run_id)
     record = read_run(folder)
@@ -467,7 +471,7 @@ def resume_run(
     run_id: str,
     hwnd: Annotated[int, Field(gt=0, description="An explicitly selected replacement window from windows. "
                                                 "It must belong to the same test process and desktop.")] | None = None,
-) -> dict:
+) -> dict[str, Any]:
     """Resume after the user leaves the test desktop and test-window identity has been confirmed again."""
     with load_run(run_id) as (folder, record):
         state = native.call("desktops")
@@ -505,7 +509,7 @@ def resume_run(
 
 
 @mcp.tool()
-def windows(run_id: str) -> dict:
+def windows(run_id: str) -> dict[str, Any]:
     """Find test windows and report windows of this run's process tree on other desktops."""
     with load_run(run_id) as (folder, record):
         test_job = record.get("test_job")
@@ -531,14 +535,14 @@ def readable_window(folder, record, hwnd):
 def inspect_controls(
     run_id: str, hwnd: int | None = None,
     limit: Annotated[int, Field(ge=1, le=700)] = 150,
-) -> dict:
+) -> dict[str, Any]:
     """Read UI Automation IDs and patterns from the chosen managed window. Password controls are skipped."""
     with load_run(run_id) as (folder, record):
         return run_native(folder, record, "inspect", readable_window(folder, record, hwnd), limit=limit)
 
 
 @mcp.tool()
-def start_window_show_watch(run_id: str, hwnd: int | None = None) -> dict:
+def start_window_show_watch(run_id: str, hwnd: int | None = None) -> dict[str, Any]:
     """Start a fresh show-event observer for one verified test-window process in the native owner."""
     with load_run(run_id) as (folder, record):
         source = readable_window(folder, record, hwnd)
@@ -546,7 +550,7 @@ def start_window_show_watch(run_id: str, hwnd: int | None = None) -> dict:
 
 
 @mcp.tool()
-def window_show_events(run_id: str, stop: bool = False) -> dict:
+def window_show_events(run_id: str, stop: bool = False) -> dict[str, Any]:
     """Read recent show events for the watched PID, with an optional stop after this snapshot."""
     run_folder(run_id)
     return native.call("readWindowShowWatch", runId=run_id, stop=stop)
@@ -555,7 +559,7 @@ def window_show_events(run_id: str, stop: bool = False) -> dict:
 @mcp.tool()
 async def invoke_uia_button(
     run_id: str, automation_id: Annotated[str, Field(min_length=1, max_length=160)],
-) -> dict:
+) -> dict[str, Any]:
     """Request Invoke on a verified standard WPF button with UI Automation automatic focus disabled.
 
     The action must have been declared during launch. Verify its effect in the application before retrying.
@@ -598,7 +602,7 @@ async def reviewable_action(folder, record, operation, event, window, cancellati
 async def select_native_combo_item(
     run_id: str, control_id: Annotated[int, Field(ge=1, le=65535)],
     item: Annotated[str, Field(min_length=1, max_length=512)],
-) -> dict:
+) -> dict[str, Any]:
     """Select a unique label in a verified Win32 combo box and notify its parent without global input."""
     try:
         units = len(item.encode("utf-16-le")) // 2
@@ -618,7 +622,7 @@ async def select_native_combo_item(
 def list_native_edits(
     run_id: str, hwnd: int | None = None,
     limit: Annotated[int, Field(ge=1, le=150)] = 50,
-) -> dict:
+) -> dict[str, Any]:
     """List writable standard Unicode Win32 Edit HWNDs and their screen rectangles."""
     with load_run(run_id) as (folder, record):
         return run_native(folder, record, "listNativeEdits", identity(record, hwnd), limit=limit)
@@ -628,7 +632,7 @@ def list_native_edits(
 def replace_native_edit_text(
     run_id: str, control_hwnd: int,
     text: Annotated[str, Field(max_length=4096)], hwnd: int | None = None,
-) -> dict:
+) -> dict[str, Any]:
     """Replace and verify a standard Win32 Edit through addressed window messages, without sending keyboard input."""
     try:
         units = len(text.encode("utf-16-le")) // 2
@@ -646,7 +650,7 @@ def replace_native_edit_text(
 
 
 @mcp.tool()
-def adapter_actions(run_id: str) -> dict:
+def adapter_actions(run_id: str) -> dict[str, Any]:
     """Read the action IDs advertised by the running test instance."""
     with load_run(run_id) as (folder, record):
         _, actions, supports_review = ready(folder, record)
@@ -660,7 +664,7 @@ async def act(
     action: Annotated[str, Field(min_length=1, max_length=80)],
     parameters: Annotated[dict[str, str | int | float | bool | None], Field(max_length=20)] | None = None,
     wait_seconds: Annotated[int, Field(ge=1, le=35)] = 10,
-) -> dict:
+) -> dict[str, Any]:
     """Ask the test application's opt-in adapter to perform a declared non-activating action."""
     with load_run(run_id) as (folder, record):
         return await dispatch(folder, record, action, parameters or {}, wait_seconds)
@@ -672,11 +676,11 @@ def image_response(data, image):
     with io.BytesIO() as stream:
         preview.save(stream, format="PNG")
         rendered = Image(data=stream.getvalue(), format="png").to_image_content()
-    return [TextContent(type="text", text=json.dumps(data, ensure_ascii=False)), rendered]
+    return CallToolResult(content=[rendered], structuredContent=data)
 
 
 @mcp.tool(structured_output=False)
-def capture_edge_page(run_id: str) -> list[TextContent | ImageContent]:
+def capture_edge_page(run_id: str) -> CallToolResult:
     """Read the latest Edge page frame for this run, without the window border."""
     with load_run(run_id) as (folder, record):
         viewport = (record["process"] or {}).get("edge_view")
@@ -702,7 +706,7 @@ def capture_edge_page(run_id: str) -> list[TextContent | ImageContent]:
 def capture(
     run_id: str, label: Annotated[str, Field(min_length=1, max_length=120)], hwnd: int | None = None,
     backend: Literal["auto", "print_window", "windows_graphics_capture"] = "auto",
-) -> list[TextContent | ImageContent]:
+) -> CallToolResult:
     """Capture a verified test window. While paused, use Windows Graphics Capture on the bound review window."""
     with load_run(run_id) as (folder, record):
         frame_id = uuid4().hex
@@ -770,7 +774,7 @@ def compare_frames(
     tolerance: Annotated[int, Field(ge=0, le=255)] = 0,
     min_changed_percent: Annotated[float, Field(ge=0, le=100)] = 0,
     max_changed_percent: Annotated[float, Field(ge=0, le=100)] = 100,
-) -> list[TextContent | ImageContent]:
+) -> CallToolResult:
     """Compare two saved frames from the same run and return the changed-pixel ratio, assertion and marked PNG."""
     if min_changed_percent > max_changed_percent:
         raise DesktopError("Minimum changed percent must not exceed the maximum.")
@@ -795,7 +799,7 @@ def compare_frames(
 
 
 @mcp.tool()
-def close_window(run_id: str, hwnd: int | None = None) -> dict:
+def close_window(run_id: str, hwnd: int | None = None) -> dict[str, Any]:
     """Request a graceful close only for the managed test window. It may show an application save dialog."""
     with load_run(run_id) as (folder, record):
         if not record["process"] or not record["process"]["launched"]:
@@ -806,7 +810,7 @@ def close_window(run_id: str, hwnd: int | None = None) -> dict:
 
 
 @mcp.tool()
-def stop_test_tree(run_id: str, saved_or_disposable: bool) -> dict:
+def stop_test_tree(run_id: str, saved_or_disposable: bool) -> dict[str, Any]:
     """Force-stop the isolated process tree for a saved or disposable test. Does not close attached windows."""
     if not saved_or_disposable:
         raise DesktopError("Save the test data or confirm the test instance is disposable before stopping its tree.")
