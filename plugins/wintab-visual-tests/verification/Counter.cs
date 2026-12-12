@@ -2,7 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.IO.Pipes;
 using System.Runtime.InteropServices;
+using System.Security.AccessControl;
+using System.Security.Principal;
+using System.Text;
 using System.Web.Script.Serialization;
 using System.Windows;
 using System.Windows.Automation;
@@ -195,6 +199,24 @@ sealed class Counter : Window
             timer.Start();
             Closed += delegate { timer.Stop(); };
         };
+        var manifest = new Dictionary<string, object> { { "protocol", 1 }, { "pid", pid },
+                                                        { "actions", new[] { "record_action" } } };
+        if (!legacy) manifest.Add("review_hold", true);
+        string pipe = Environment.GetEnvironmentVariable("WINTAB_VISUAL_ACTION_PIPE");
+        if (!String.IsNullOrEmpty(pipe))
+        {
+            StartPrivateQueue(pipe, directory, consume);
+            manifest.Add("action_pipe", pipe);
+        }
+        else
+        {
+            StartMessageAdapter(directory, handle, consume);
+        }
+        WriteJson(serializer, Path.Combine(directory, "ready.json"), manifest);
+    }
+
+    private static void StartMessageAdapter(string directory, IntPtr handle, Action<string> consume)
+    {
         int signal = RegisterWindowMessage("WinTabVisualTests.ActionAdapter.v1");
         if (signal == 0) throw new InvalidOperationException("Could not register the test adapter notification.");
         HwndSource.FromHwnd(handle).AddHook(delegate(IntPtr hwnd, int message, IntPtr wp, IntPtr lp, ref bool handled)
@@ -206,10 +228,41 @@ sealed class Counter : Window
             }
             return IntPtr.Zero;
         });
-        var manifest = new Dictionary<string, object> { { "protocol", 1 }, { "pid", pid },
-                                                        { "actions", new[] { "record_action" } } };
-        if (!legacy) manifest.Add("review_hold", true);
-        WriteJson(serializer, Path.Combine(directory, "ready.json"), manifest);
+    }
+
+    private void StartPrivateQueue(string name, string directory, Action<string> consume)
+    {
+        var permissions = new PipeSecurity();
+        using (var user = WindowsIdentity.GetCurrent())
+            permissions.AddAccessRule(new PipeAccessRule(user.User, PipeAccessRights.FullControl, AccessControlType.Allow));
+        var pipe = new NamedPipeServerStream(name, PipeDirection.In, 1, PipeTransmissionMode.Byte,
+            PipeOptions.Asynchronous, 4096, 4096, permissions);
+        Closed += delegate { pipe.Dispose(); };
+        var listener = new System.Threading.Thread(delegate()
+        {
+            try
+            {
+                using (var reader = new BinaryReader(pipe, Encoding.ASCII, true))
+                {
+                    while (true)
+                    {
+                        pipe.WaitForConnection();
+                        byte[] bytes = reader.ReadBytes(32);
+                        pipe.Disconnect();
+                        Guid token;
+                        if (bytes.Length != 32 || !Guid.TryParseExact(Encoding.ASCII.GetString(bytes), "N", out token))
+                            continue;
+                        string request = Path.Combine(directory, token.ToString("N") + ".request.json");
+                        Dispatcher.BeginInvoke(consume, request);
+                    }
+                }
+            }
+            catch (ObjectDisposedException) { }
+            catch (IOException) { pipe.Dispose(); }
+            catch (OperationCanceledException) { pipe.Dispose(); }
+        });
+        listener.IsBackground = true;
+        listener.Start();
     }
 
     private static bool AllowsAction(JavaScriptSerializer serializer, string runPath, string directory,
@@ -227,6 +280,7 @@ sealed class Counter : Window
                 run.TryGetValue("review_epoch", out currentEpoch) &&
                 request.TryGetValue("review_epoch", out requestedEpoch) && Equals(currentEpoch, requestedEpoch) &&
                 Guid.TryParseExact(currentEpoch as string, "N", out epoch) &&
+                !File.Exists(Path.Combine(Path.GetDirectoryName(runPath), "desktop-" + epoch.ToString("N") + ".hold")) &&
                 !File.Exists(Path.Combine(directory, "review-" + epoch.ToString("N") + ".hold"));
         }
         catch (IOException) { return false; }

@@ -161,6 +161,10 @@ def launch_application(
         max_length=32,
         description="Win32 control IDs whose selection notifications were verified in the isolated test instance."
     )] | None = None,
+    private_action_queue: Annotated[bool, Field(
+        description="Use a compatible in-process adapter with a private named pipe. Verify its Windows server PID "
+                    "before publishing each request. Requires review_hold and does not fall back to window messages."
+    )] = False,
 ) -> dict:
     """Start a verified separate test EXE and move its window to Win+Tab.
 
@@ -186,13 +190,13 @@ def launch_application(
     directory = Path(working_directory) if working_directory else Path(executable).parent
     if not directory.is_absolute() or not directory.is_dir():
         raise DesktopError("working_directory must be an existing absolute folder.")
-    overrides = environment or {}
-    seen = {"wintab_visual_action_dir", "wintab_visual_target_desktop"}
+    overrides = dict(environment or {})
+    seen = {"wintab_visual_action_dir", "wintab_visual_action_pipe", "wintab_visual_target_desktop"}
     for name, value in overrides.items():
         key = name.casefold()
         if not name or "=" in name or "\0" in name or "\0" in value or key in seen:
             raise DesktopError("Environment overrides must have valid, distinct Windows names. "
-                               "WINTAB_VISUAL_ACTION_DIR and WINTAB_VISUAL_TARGET_DESKTOP are managed by the server.")
+                               "The action directory, private pipe and target desktop are managed by the server.")
         seen.add(key)
         if appcontainer and key in {"appdata", "localappdata", "temp", "tmp"}:
             raise DesktopError("AppContainer uses its own profile directories for APPDATA, LOCALAPPDATA, TEMP and TMP.")
@@ -208,14 +212,16 @@ def launch_application(
             raise DesktopError("The previous test tree has not been cleared. Check its status and resume the run.")
         if not parallel_launch_verified:
             native.call("inspectExecutableLaunch", executable=str(path), rejectMatches=True)
-        adapter = folder / "io" / uuid4().hex[:16] if enable_action_adapter else None
+        adapter = folder / "io" / uuid4().hex[:16] if enable_action_adapter or private_action_queue else None
         if adapter:
             adapter.mkdir(parents=True)
+        if private_action_queue:
+            overrides["WINTAB_VISUAL_ACTION_PIPE"] = "WinTabVisualTests.Actions." + uuid4().hex
         if "review_epoch" not in record:
             record["review_epoch"] = uuid4().hex
         arm_review_watch(folder, record, adapter)
         record.pop("launch_interruption", None)
-        if (isolate_process_tree or appcontainer or enable_native_edit_actions or uia_buttons
+        if (isolate_process_tree or appcontainer or private_action_queue or enable_native_edit_actions or uia_buttons
                 or native_combos or require_offscreen_start):
             record["test_job"] = str(uuid4())
             if appcontainer:
@@ -233,6 +239,8 @@ def launch_application(
         record["process"] = {"pid": window["ProcessId"], "hwnd": window["Hwnd"],
                              "started": result["Started"], "launched": True,
                              "adapter": adapter.name if adapter else None}
+        if private_action_queue:
+            record["process"]["action_pipe"] = overrides["WINTAB_VISUAL_ACTION_PIPE"]
         if enable_native_edit_actions:
             record["process"]["native_edit_actions"] = True
         if uia_buttons:
@@ -282,7 +290,7 @@ def launch_test_counter(run_id: str) -> dict:
     executable = build_test_window(run_id, f"wintab-counter-{uuid4().hex[:8]}", "verification/Counter.cs")
     return launch_application(
         run_id, str(executable), background_start_confirmed=True, working_directory=str(executable.parent),
-        require_offscreen_start=True, enable_action_adapter=True,
+        require_offscreen_start=True, private_action_queue=True,
         clear_environment_prefixes=["WINTAB_VISUAL_COUNTER_"],
     )
 
@@ -373,6 +381,14 @@ def status_for_run(run_id, folder, record, *, busy):
     process = record["process"]
     location = native.call("observeRunLocation", **(identity(record) if process else snapshot(record)))
     observed = location["DesktopState"]
+    # Persist a directly observed visit even if Explorer delivers its callback late.
+    # Use this read's epoch only, so a concurrent resume keeps its own permission.
+    visit = visit_hold_path(folder, record)
+    if observed["Active"] == record["desktop"] and not visit.is_file():
+        visit.touch(exist_ok=True)
+        hold = review_hold_path(folder, record)
+        if hold is not None:
+            hold.touch(exist_ok=True)
     test_job = record.get("test_job")
     watch = record.get("review_watch")
     watching = native.call("reviewWatchAlive", **watch) if watch else None
@@ -387,7 +403,7 @@ def status_for_run(run_id, folder, record, *, busy):
               "test_tree_processes": tree_processes,
               "frames": list(record["frames"]), "artifacts": str(folder),
               "launch_interruption": record.get("launch_interruption"),
-              "desktop_visit_detected": visit_hold_path(folder, record).is_file(),
+              "desktop_visit_detected": visit.is_file(),
               "desktop_review_watch_alive": watching}
     if record["desktop"] not in observed["Desktops"]:
         status["state"] = "desktop_removed"
@@ -634,7 +650,8 @@ def adapter_actions(run_id: str) -> dict:
     """Read the action IDs advertised by the running test instance."""
     with load_run(run_id) as (folder, record):
         _, actions, supports_review = ready(folder, record)
-        return {"actions": actions, "pending_action_revocation": supports_review}
+        return {"actions": actions, "pending_action_revocation": supports_review,
+                "private_action_queue": bool(record["process"].get("action_pipe"))}
 
 
 @mcp.tool()
