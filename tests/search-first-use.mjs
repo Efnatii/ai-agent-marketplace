@@ -8,6 +8,8 @@ const seconds = (a,b) => Math.round((Date.parse(b)-Date.parse(a))/100)/10;
 
 const metadata = kind => kind === "patents" ? /\b[A-Z]{2}\d[A-Z0-9._-]*\b/gu : /\b(?:\d+:)?\d{1,2}:[0-5]\d\b/gu;
 
+const selectedSlot = /выбран(?:\s+(?:аккаунт|профиль|номер))?\s*[:—-]?\s*(№\d+)/iu;
+
 export function assess({kind,start,calls,answer,finish}) {
   const count = calls.length;
   if (!answer) return {status:"interrupted",count};
@@ -29,7 +31,7 @@ export function assess({kind,start,calls,answer,finish}) {
     const reader = report.match(/Модуль Яндекс ID — (\d+\.\d+\.\d+)/u)?.[1];
     const action = /перезагруз/iu.test(answer);
     const valid = tool===expected && active && slots(report)==="№0,№1,№2" && !links(answer).length &&
-      slots(report)===slots(answer) && answer.replaceAll("*","").match(/выбран\s*[:—-]?\s*(№\d+)/iu)?.[1]===active &&
+      slots(report)===slots(answer) && answer.replaceAll("*","").match(selectedSlot)?.[1]===active &&
       [plugin,loaded,bundled ?? loaded,reader ?? loaded].every(v=>v && answer.includes(v)) &&
       (!/ещё не загружено/iu.test(report) || Boolean(bundled)) &&
       (pending ? action : !/перезагрузите|нужна перезагрузка|надо перезагрузить/iu.test(answer));
@@ -104,7 +106,10 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {
         assert.notEqual(assess({...r,kind:r.kind==="pool"?"yandex-pool":"pool"}).status,"first");
         assert.notEqual(assess({...r,answer:r.answer.replaceAll("№2","№3")}).status,"first");
         const other = r.calls[0].report.includes("№0 (выбран)") ? "№1" : "№0";
-        assert.notEqual(assess({...r,answer:r.answer.replaceAll("*","").replace(/выбран\s*[:—-]?\s*№\d+/iu,"выбран "+other)}).status,"first");
+        for (const label of ["выбран ", "выбран аккаунт ", "выбран профиль "]) {
+          const wrong = r.answer.replaceAll("*","").replace(selectedSlot,label+other);
+          assert.notEqual(assess({...r,answer:wrong}).status,"first");
+        }
         const pending = /ещё не загружено|Перезагрузите/iu.test(r.calls[0].report);
         const wrongAction = pending ? r.answer.replaceAll(/перезагруз/giu,"") : r.answer+" Перезагрузите расширение.";
         assert.notEqual(assess({...r,answer:wrongAction}).status,"first");
