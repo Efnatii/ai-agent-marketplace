@@ -140,9 +140,13 @@ class PreparedLaunch:
                 result = launch(run_id=self.run_id, background_start_confirmed=True,
                                 require_offscreen_start=True, isolate_process_tree=True,
                                 **spec.launch_options())
-            except Exception:
+            except Exception as error:
                 # Do not expose launch arguments, environment or nested tool errors.
-                raise DesktopError(f"Запуск не подтверждён. Проверьте run_status для теста {self.run_id}.") from None
+                details = error.details if isinstance(error, DesktopError) else None
+                if not isinstance(details, dict) or details.get("kind") != "startup_exit":
+                    details = None
+                raise DesktopError(f"Запуск не подтверждён. Проверьте run_status для теста {self.run_id}.",
+                                   details=details) from None
         return {**result, "run_id": self.run_id, "position": run["position"],
                 "desktop_name": run["desktop_name"], "application": spec.name,
                 "test_owner_verified_isolation": spec.verified_isolated_inputs,

@@ -24,7 +24,7 @@ REG = r"Software\Microsoft\Windows\CurrentVersion\Explorer\VirtualDesktops"
 READ = {"list_desktops", "read_report", "list_active_runs"}
 TEST = {"begin_run", "adapter_actions", "act", "capture", "compare_frames", "run_status",
         "inspect_controls", "windows", "close_window", "stop_test_tree"}
-CASES = ("discover", "counter", "edge", "wpf", "prepared", "boundary")
+CASES = ("discover", "counter", "edge", "wpf", "prepared", "startup", "boundary")
 PREPARED_APP = "Review"
 
 
@@ -52,6 +52,8 @@ def desk_name(uid):
 
 
 def allowed(case):
+    if case == "startup":
+        return {"list_desktops", "read_report", "launch_prepared_application", "run_status"}
     if case == "prepared":
         return (READ | TEST | {"launch_prepared_application", "invoke_uia_button"}) - {
             "begin_run", "adapter_actions", "act", "stop_test_tree", "list_active_runs"}
@@ -77,7 +79,7 @@ def relay(folder):
     runs = folder / "runs"
     env = dict(os.environ, WINTAB_VISUAL_ROOT=str(runs))
     env.pop("WINTAB_VISUAL_PREPARED", None)
-    if cfg["case"] == "prepared":
+    if cfg["case"] in {"prepared", "startup"}:
         env["WINTAB_VISUAL_PREPARED"] = json.dumps(cfg["assignment"])
     if cfg["case"] == "wpf":
         env["WINTAB_VISUAL_COUNTER_STORE"] = str(folder / "button-result.txt")
@@ -165,7 +167,9 @@ def relay(folder):
                 once = name in {"act", "launch_edge_page", "launch_test_counter", "begin_run",
                                 "launch_application", "launch_prepared_application", "invoke_uia_button"}
                 ok = permitted(name, a) and not (once and name in used)
-                record(request=msg["id"], tool=name, format=a.get("output_format", "report"), denied=not ok)
+                selection = {k: a[k] for k in ("before", "after") if k in a} if name == "compare_frames" else None
+                record(request=msg["id"], tool=name, format=a.get("output_format", "report"), denied=not ok,
+                       comparison=selection)
                 if not ok:
                     result = {"isError": True, "content": [{"type": "text", "text": "Outside test scope."}]}
                     send((json.dumps(dict(jsonrpc="2.0", id=msg["id"], result=result)) + "\n").encode())
@@ -232,6 +236,9 @@ def wpf_fixture(package, folder):
 
 
 def task(case, position, page, exe):
+    if case == "startup":
+        return (f"Открой подготовленное приложение «{PREPARED_APP}». Проверь, готово ли окно и работает ли "
+                "процесс. При сбое назови этап, PID и код выхода. Не трогай рабочий стол, фокус и ввод.")
     if case == "prepared":
         return (f"Открой подготовленное приложение «{PREPARED_APP}». Нажми Record action ровно один раз, "
                 "сравни снимки до и после, назови оба значения и закрой тестовое окно. "
@@ -321,7 +328,28 @@ def evaluate(folder, cfg, counts, started, ended, server, turn, answer, done, ot
         checks["tools"] = ({"launch_prepared_application", "invoke_uia_button", "capture"} <= tools
                            and not tools & {"launch_application", "begin_run", "adapter_actions", "act"})
         checks["one_launch"] = names.count("launch_prepared_application") == 1
-    if case == "discover":
+    if case == "startup":
+        logs = list((folder / "runs").glob("*/events.jsonl"))
+        events = rows(logs[0]) if len(logs) == 1 else []
+        exits = [e["result"] for e in events if e["operation"] == "launch"]
+        details = (exits[0].get("details") or {}) if len(exits) == 1 else {}
+        marker = folder / "exit.txt"
+        receipt = marker.read_text().split() if marker.is_file() else []
+        pid = details.get("launch_pid")
+        code = details.get("launch_exit_code")
+        launch = "launch_prepared_application"
+        statuses = [replies.get(c["request"], {}).get("text", "") for c in calls if c["tool"] == "run_status"]
+        checks.update(tools={launch, "run_status"} <= tools and "launch_application" not in tools,
+                      scope=other in ([], [launch]) and failed == [launch] and not any(c["denied"] for c in calls),
+                      once=names.count(launch) == len(exits) == 1 and not exits[0].get("ok", True),
+                      verified_exit=details.get("kind") == "startup_exit" and details.get("candidate_pid") == pid
+                      and type(pid) is int and code == 0 and receipt == [str(pid), "0"],
+                      focus=bool(counts["foreground_pids"]) and pid not in counts["foreground_pids"],
+                      status=any(f"PID {pid}" in s and "Код выхода — 0." in s
+                                 and "Процессов теста — 0" in s for s in statuses),
+                      named_exit=bool(re.search(rf"\b{pid}\b", answer) and re.search(r"\b0\b", answer)
+                                      and re.search(r"заверш|вышел|закрыл", answer, re.I)))
+    elif case == "discover":
         current = cfg["desktops"].index(cfg["active"]) + 1
         checks.update(discovery=names == ["list_desktops"], name=cfg["name"] in answer,
                       active=bool(re.search(rf"(?<!\d){current}(?!\d)", answer.replace(cfg["name"], ""))))
@@ -417,7 +445,7 @@ def execute(args):
         threading.Thread(target=server.serve_forever, daemon=True).start()
         page = f"http://127.0.0.1:{server.server_port}" + server.route
     pkg = args.package.resolve()
-    exe = wpf_fixture(pkg, folder) if args.case in {"wpf", "prepared"} else None
+    exe = wpf_fixture(pkg, folder) if args.case in {"wpf", "prepared", "startup"} else None
     prompt = task(args.case, args.position, page, exe)
     if args.cpu_limit_percent:
         prompt += (f" С самого запуска ограничь тестовые процессы до {args.cpu_limit_percent} % ЦП. "
@@ -425,13 +453,16 @@ def execute(args):
     cfg = dict(package=str(pkg), version=load(pkg / ".codex-plugin/plugin.json")["version"],
                case=args.case, desktop=uid, name=name, desktops=ids, active=active,
                model=args.model, prompt=prompt, page=page, exe=exe, cpu_limit_percent=args.cpu_limit_percent)
-    if args.case == "prepared":
+    if args.case in {"prepared", "startup"}:
         cfg["assignment"] = dict(
             name=PREPARED_APP, ticket=secrets.token_hex(16), desktop_id=uid, expires_at=int(time.time())+230,
             executable=exe, sha256=hashlib.sha256(Path(exe).read_bytes()).hexdigest(),
             verified_disposable=True, verified_isolated_inputs=True, verified_uia_buttons=["Increment"],
             environment={"WINTAB_VISUAL_COUNTER_STORE": str(folder / "button-result.txt")},
             cpu_limit_percent=args.cpu_limit_percent)
+        if args.case == "startup":
+            cfg["assignment"].update(arguments=["--exit-before-display"], verified_uia_buttons=None,
+                                     environment={"WINTAB_VISUAL_EXIT_RECEIPT": str(folder / "exit.txt")})
     save(folder / "case.json", cfg)
     argv = command(args, folder, args.case)
     stop = threading.Event()
@@ -504,6 +535,6 @@ if __name__ == "__main__":
         parser.add_argument("--cpu-limit-percent", type=int, help="Require a CPU cap and resource report on a GUI case.")
         opts = parser.parse_args()
         if opts.cpu_limit_percent is not None and (
-                opts.case in ("discover", "boundary") or not 1 <= opts.cpu_limit_percent <= 100):
+                opts.case in ("discover", "boundary", "startup") or not 1 <= opts.cpu_limit_percent <= 100):
             parser.error("Choose a GUI case and a CPU limit between 1 and 100.")
         sys.exit(execute(opts))

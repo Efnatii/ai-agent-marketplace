@@ -419,7 +419,9 @@ def attach_test_window(run_id: str, process_id: int, hwnd: int) -> dict[str, Any
 
 @mcp.tool()
 def run_status(run_id: str) -> dict[str, Any]:
-    """Check desktop, review state, process count, CPU cap, CPU time and peak test job memory, also while paused."""
+    """Check window, desktop, review state, process count, CPU cap, CPU time and peak memory, also while paused.
+    After a startup failure use this alone to check the window, remaining processes and any recorded exit code.
+    """
     try:
         with load_run(run_id) as (folder, record):
             return status_for_run(run_id, folder, record, busy=False)
@@ -777,10 +779,11 @@ def capture_edge_page(run_id: str) -> CallToolResult:
 
 @mcp.tool(structured_output=False)
 def capture(
-    run_id: str, label: Annotated[str, Field(min_length=1, max_length=120)], hwnd: int | None = None,
+    run_id: str, label: Annotated[str, Field(min_length=1, max_length=120)] | None = None, hwnd: int | None = None,
     backend: Literal["auto", "print_window", "windows_graphics_capture"] = "auto",
 ) -> CallToolResult:
-    """Capture a verified test window. For comparisons across a pause use windows_graphics_capture
+    """Capture a verified test window. Labels default to a frame number within the run.
+    For comparisons across a pause use windows_graphics_capture
     from the first frame. While paused only the bound window can be captured with this backend.
     """
     with load_run(run_id) as (folder, record):
@@ -814,7 +817,11 @@ def capture(
             if record["state"] == "ready":
                 note(folder, "capture", {"ok": False, "error": str(error)})
             raise
-        result = dict(result, frame_id=frame_id, label=label, path=str(path),
+        number = len(record["frames"]) + 1
+        if label is None:
+            label = f"Кадр {number}"
+        result = dict(result, frame_id=frame_id, frame_number=number, label=label, path=str(path),
+                      process_started=window["started"],
                       pid=window["processId"], hwnd=window["hwnd"], desktop=record["desktop"],
                       sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
                       utc=datetime.now(timezone.utc).isoformat())
@@ -843,17 +850,49 @@ def read_frame(folder, record, frame_id):
     return read_rgb(path)
 
 
+FrameRef = Annotated[int, Field(strict=True, ge=1)] | str
+
+
+def frame_pair(frames, before, after):
+    if before is None and after is None:
+        if len(frames) != 2:
+            raise DesktopError("Для автоматического сравнения нужны ровно два кадра. Укажите номера before и after.")
+        ordered = sorted(frames, key=lambda uid: frames[uid].get("frame_number", 0))
+        first, second = (frames[uid] for uid in ordered)
+        keys = ("desktop", "pid", "process_started", "hwnd", "Method")
+        if (first.get("frame_number") != 1 or second.get("frame_number") != 2
+                or not all(first.get(key) is not None and first[key] == second.get(key) for key in keys)):
+            raise DesktopError("Не подтверждены общее окно и способ съёмки. Явно укажите before и after.")
+        return ordered
+    if before is None or after is None:
+        raise DesktopError("Укажите оба кадра before и after либо опустите оба параметра.")
+
+    def resolve(value):
+        if value in frames:
+            return value
+        number = str(value)
+        matches = [uid for uid, frame in frames.items() if str(frame.get("frame_number", "")) == number]
+        if not number.isdecimal() or len(matches) != 1:
+            raise DesktopError("The frame ID is not in this run.")
+        return matches[0]
+
+    return resolve(before), resolve(after)
+
+
 @mcp.tool(structured_output=False)
 def compare_frames(
-    run_id: str, before: str, after: str,
+    run_id: str, before: FrameRef | None = None, after: FrameRef | None = None,
     tolerance: Annotated[int, Field(ge=0, le=255)] = 0,
     min_changed_percent: Annotated[float, Field(ge=0, le=100)] = 0,
     max_changed_percent: Annotated[float, Field(ge=0, le=100)] = 100,
 ) -> CallToolResult:
-    """Compare two saved frames from the same run and return the changed-pixel ratio, assertion and marked PNG."""
+    """Compare two saved frames. For exactly two captures of one window with the same method, pass run_id only.
+    Otherwise specify both frame numbers (1, 2, ...) or full frame IDs. Returns a ratio, assertion and marked PNG.
+    """
     if min_changed_percent > max_changed_percent:
         raise DesktopError("Minimum changed percent must not exceed the maximum.")
     with load_run(run_id) as (folder, record):
+        before, after = frame_pair(record["frames"], before, after)
         first = read_frame(folder, record, before)
         second = read_frame(folder, record, after)
         if first.size != second.size:
