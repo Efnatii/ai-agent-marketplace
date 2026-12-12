@@ -5,7 +5,8 @@ import { directSearch, parsePage, suggestions } from "./direct.mjs";
 import { bridgeHealth, bridgeSearch } from "./bridge-client.mjs";
 import { maxGoogleAccount, searchVisibilities } from "./bridge-contract.mjs";
 import { operations, searchReport } from "./report.mjs";
-const version = "1.11.2";
+import extension from "./extension/manifest.json" with { type: "json" };
+const version = "1.11.3";
 // Only a separately launched test process may expose machine-readable results.
 // In the desktop app a structured result creates a second, visible JSON panel.
 const testProtocol = process.env.CODEX_SEARCH_TEST_PROTOCOL === "1";
@@ -256,7 +257,7 @@ export function plugin(provider) {
       async handle() {
         const bridge = await bridgeHealth();
         return { status: "ok", provider: id, browser_available: bridge.extension_connected, bridge,
-          plugin_version: version, filters: Object.keys(provider.filters),
+          plugin_version: version, bundled_extension_version: extension.version, filters: Object.keys(provider.filters),
           ...(id === "google-search" ? { ai_mode_dialogue: Boolean(bridge.ai_mode_dialogue &&
             /^1\.(?:[7-9]|[1-9]\d+)\./u.test(bridge.extension_version ?? "")) } : {}),
           account_parameter: id === "google-search" ? "google_account" : "yandex_account",
@@ -295,7 +296,7 @@ export function plugin(provider) {
       },
     },
     search_link: {
-      description: `Сформировать ссылку «${title}» для открытия пользователем или передачи в браузер.`,
+      description: `Сформировать ссылку «${title}» без запроса к сайту и открытия вкладки. Подходит, когда нужна только ссылка на поиск.`,
       inputSchema: linkSchema,
       async handle(args) {
         return { status: "ok", provider: id, mode: args.mode, page: args.page, query:args.query, search_url: urlFor(args) };
@@ -303,7 +304,8 @@ export function plugin(provider) {
     },
     search: {
       description: `Начните с search «${title}». Достаточно query. Для двух страниц одного сайта задайте тему, site и limit от 3. ` +
-        "Без вкладки — visibility=hidden. Цитируйте только адреса из полученных карточек. Ссылка «Открыть поиск» ведёт к запросу.",
+        "Для быстрого ответа ИИ с источниками без вкладки передайте mode=ai_overview и visibility=hidden. " +
+        "Цитируйте только адреса из полученных карточек. Ссылка «Открыть поиск» ведёт к запросу.",
       inputSchema: schema({
         ...findSchema.properties,
         visibility: { type: "string", enum: [...searchVisibilities, "direct"], default: "auto",
@@ -414,7 +416,7 @@ export function plugin(provider) {
           protocol : "2025-11-25",
         capabilities: { tools: {} },
         serverInfo: { name: id, title, version },
-        instructions: "Для поиска сразу вызывайте search с query. Не требуется проверка подключения или обновление аккаунтов. " +
+        instructions: "Для получения выдачи вызовите search с query. Если нужна лишь ссылка на поиск, достаточно search_link. Предварительные вызовы не нужны. " +
           "Для отчёта задайте короткий заголовок report_title и пояснение comment. Покажите текст карточки один раз. " +
           "При отказе или нехватке ссылок укажите, сколько получено. Адрес из собственного запроса не является находкой.",
       };

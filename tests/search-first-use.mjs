@@ -11,10 +11,39 @@ const metadata = kind => kind === "patents" ? /\b[A-Z]{2}\d[A-Z0-9._-]*\b/gu : /
 export function assess({kind,start,calls,answer,finish}) {
   const count = calls.length;
   if (!count || !answer) return {status:"interrupted",count};
+  if (kind === "pool") {
+    const {report,tool,at,received}=calls[0];
+    const slots = text => [...new Set(text.match(/№\d+/gu) ?? [])].sort().join(",");
+    const active = report.match(/(№\d+) \(выбран\)/u)?.[1];
+    const plugin = report.match(/(?:плагин |Версия плагина — )(\d+\.\d+\.\d+)/u)?.[1];
+    const loaded = report.match(/расширение ([\d.]+)/u)?.[1];
+    const bundled = report.match(/(?:В комплекте версия |Расширение )(\d+\.\d+\.\d+)(?:\.| ещё не загружено)/u)?.[1];
+    const valid = tool==="mcp__google_search__capabilities" && active && slots(report)==="№0,№1,№2" && !links(answer).length &&
+      slots(report)===slots(answer) && answer.replaceAll("*","").match(/выбран\s+(№\d+)/iu)?.[1]===active &&
+      [plugin,loaded,bundled].every(v=>v && answer.includes(v)) && /перезагруз/iu.test(answer);
+    return {status:valid?(count===1?"first":"multiple"):"insufficient",count,matched:valid?3:0,
+      callSeconds:seconds(start,at),resultSeconds:valid?seconds(start,received):null,totalSeconds:seconds(start,finish)};
+  }
+  if (kind === "link") {
+    const {report,tool,at,received}=calls[0];
+    const urls=links(report);
+    const u=urls.length===1 ? new URL(urls[0]) : null;
+    const valid=tool==="mcp__google_search__search_link" && u?.origin==="https://scholar.google.com" &&
+      u.pathname==="/scholar" && /^attention\s+author:"Vaswani"$/iu.test(u.searchParams.get("q")) &&
+      u.searchParams.get("as_ylo")==="2021" && u.searchParams.get("as_yhi")==="2021" &&
+      links(answer).length===1 && links(answer)[0]===urls[0];
+    return {status:valid?(count===1?"first":"multiple"):"insufficient",count,matched:Number(valid),
+      callSeconds:seconds(start,at),resultSeconds:valid?seconds(start,received):null,totalSeconds:seconds(start,finish)};
+  }
   const found = new Map();
   let first;
-  for (const {report,received} of calls) {
-    const access = ["maps","docs"].includes(kind) ? "Без открытия вкладки" : "Напрямую";
+  for (const {report,received,tool} of calls) {
+    if (kind==="overview") {
+      const body=report.split("\nОтвет\n")[1]?.split(/\n\d+ источ/u)[0] ?? "";
+      if (tool!=="mcp__yandex_search__search" || !report.split("\n")[0].includes("Быстрый ответ ИИ") ||
+          !/рассе/iu.test(body) || !/рассе/iu.test(answer) || /science\.mail\.rurbc\.ru|Оценить ответ/iu.test(body)) continue;
+    }
+    const access = ["maps","docs","overview"].includes(kind) ? "Без открытия вкладки" : "Напрямую";
     if (!report.split("\n")[0]?.includes(access)) continue;
     if (access === "Без открытия вкладки" && !report.includes("Новых вкладок не было.")) continue;
     for (const row of report.split(/^\d+\. /gmu).slice(1)) {
@@ -38,7 +67,8 @@ export function assess({kind,start,calls,answer,finish}) {
     answer.split("\n").some(line=>line.includes(url) &&
       line.replace(/https?:\/\/[^\s)]+/gu,"").match(metadata(kind))?.includes(found.get(url)))));
   const requested = supplied.filter(url=>!found.has(url) && !/^https:\/\/www\.google\.com\/search\?/.test(url));
-  const ok = matched.length>=2 && !requested.length;
+  const ok = matched.length>=2 && !requested.length &&
+    (kind!=="overview" || new Set(matched.map(url=>new URL(url).hostname.replace(/^www\./u,""))).size>=2);
   return {status:ok?(count===1?"first":"multiple"):requested.length?"unsupported":"insufficient",
     count,matched:matched.length,unconfirmed:requested.length,
     callSeconds:seconds(start,calls[0].at),resultSeconds:first?seconds(start,first):null,totalSeconds:seconds(start,finish)};
@@ -49,16 +79,32 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {
   assert.ok(source.length,"Empty agent log");
   assert.equal(new Set(source.map(r=>r.id)).size,source.length,"Duplicate agent session");
   for (const r of source) {
-    assert.ok(["docs","maps","videos","news","patents"].includes(r.kind));
+    assert.ok(["docs","maps","videos","news","patents","link","overview","pool"].includes(r.kind));
     const a=assess(r);
     console.log(r.kind,r.version,a.status,a.count,a.matched??0,a.resultSeconds??"—",a.totalSeconds??"—");
     if (a.status!=="first") process.exitCode=2;
     if (a.status==="first") {
+      if(r.kind==="pool") {
+        assert.notEqual(assess({...r,answer:r.answer.replaceAll("№2","№3")}).status,"first");
+        assert.notEqual(assess({...r,answer:r.answer.replace(/выбран\s+№0/iu,"выбран №1")}).status,"first");
+        assert.notEqual(assess({...r,answer:r.answer.replaceAll(/перезагруз/giu,"")}).status,"first");
+        continue;
+      }
       // Reusing the same report link twice or a guessed address must fail.
       if (["patents","videos"].includes(r.kind)) {
         const pattern = metadata(r.kind);
         const stripped=r.answer.split(/(https?:\/\/[^\s)]+)/u).map((token,i)=>i%2?token:token.replace(pattern,"")).join("");
         assert.notEqual(assess({...r,answer:stripped}).status,"first");
+      }
+      if(r.kind==="link") {
+        const altered=r.calls.map(c=>({...c,report:c.report.replace("as_yhi=2021","as_yhi=2022")}));
+        assert.notEqual(assess({...r,calls:altered,answer:r.answer.replace("as_yhi=2021","as_yhi=2022")}).status,"first");
+      }
+      if(r.kind==="overview") {
+        for(const label of ["Новых вкладок не было.","Быстрый ответ ИИ"]) {
+          const calls=r.calls.map(c=>({...c,report:c.report.replace(label,"")}));
+          assert.notEqual(assess({...r,calls}).status,"first");
+        }
       }
       const link=links(r.answer)[0];
       assert.notEqual(assess({...r,answer:"[A]("+link+") [B]("+link+")"}).status,"first");

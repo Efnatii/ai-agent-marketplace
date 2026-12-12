@@ -63,6 +63,17 @@ function plural(count, one, few, many) {
   const d = count % 10;
   return count + " " + (count % 100 >= 11 && count % 100 <= 14 ? many : d === 1 ? one : d >= 2 && d <= 4 ? few : many);
 }
+function needsReload(loaded, bundled) {
+  const valid = v => typeof v === "string" && /^\d+(?:\.\d+){0,3}$/u.test(v);
+  if (!valid(loaded) || !valid(bundled)) return false;
+  const a = loaded.split(".").map(Number), b = bundled.split(".").map(Number);
+  for (let i=0; i<4; i++) {
+    const delta = (b[i] ?? 0) - (a[i] ?? 0);
+    if (delta) return delta > 0;
+  }
+  return false;
+}
+
 function slots(ids, selected) {
   if (!ids?.length) return "Аккаунты не найдены";
   return ids.map(i => "№" + i + (i === selected ? " (выбран)" : "")).join(", ");
@@ -141,17 +152,24 @@ export function searchReport(tool, provider, args, data) {
     const key = data.account_parameter;
     const inventory = data.search_modes.map(modeName).filter(Boolean);
     const available = data.browser_optional_modes.map(modeName).filter(Boolean);
-    lines.push("", "Подключение", "• Мост — " + (bridgeNotes[bridge.status] ?? "Состояние неизвестно").toLowerCase() +
-      (bridge.extension_version ? ", расширение " + bridge.extension_version : ""),
+    lines.push("", "Подключение");
+    if (data.plugin_version) lines.push("• Версия плагина — " + data.plugin_version);
+    lines.push("• Мост — " + (bridgeNotes[bridge.status] ?? "Состояние неизвестно").toLowerCase());
+    if (bridge.extension_version) lines.push("• Сейчас в браузере — расширение " + bridge.extension_version);
+    lines.push(
       "• " + (bridge[key + "s"]?.length ? (google && !Number.isInteger(bridge[key]) ?
         "Сохранённые аккаунты, выбор не подтверждён — " : "Аккаунты — ") : "") + slots(bridge[key + "s"], bridge[key]),
       "• По умолчанию — " + (access[bridge.default_visibility] ?? "Автоматически").toLowerCase());
-    if (!google && bridge.profile_reader_version) {
-      lines.push("• Модуль Яндекс ID — " + bridge.profile_reader_version +
-        (bridge.profile_reader_version === bridge.extension_version ? "" : ". Перезагрузите расширение."));
-    }
+    const reader = !google && bridge.profile_reader_version;
+    if (reader) lines.push("• Модуль Яндекс ID — " + reader);
     if (!google && refreshNotes[bridge.yandex_refresh]) lines.push(refreshNotes[bridge.yandex_refresh]);
     if (google && data.ai_mode_dialogue) lines.push("• В режиме ИИ можно продолжить диалог через поисковый мост.");
+    if (bridge.status === "ready" && needsReload(bridge.extension_version, data.bundled_extension_version)) {
+      lines.push("", "Обновление", "Расширение " + data.bundled_extension_version +
+        " ещё не загружено. Перезагрузите «Поисковый мост Codex» в списке расширений браузера.");
+    } else if (reader && bridge.extension_version && reader !== bridge.extension_version) {
+      lines.push("Версии расширения и модуля Яндекс ID различаются. Перезагрузите расширение.");
+    }
     lines.push("", "Поиск через браузер", inventory.join(" · "), "", "Без аккаунта и расширения",
       "Подсказки, поисковые ссылки и разбор сохранённых страниц.",
       "Прямые запросы зависят от того, отдаёт ли сайт карточки без входа.", available.join(" · "));

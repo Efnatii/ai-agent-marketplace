@@ -2,8 +2,33 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { readFileSync } from "node:fs";
 
 for (const id of ["google-search", "yandex-search"]) {
+  const packageDir = new URL("../plugins/"+id+"/",import.meta.url);
+  const manifest = file => JSON.parse(readFileSync(new URL(file,packageDir),"utf8"));
+  const packageVersion = manifest(".codex-plugin/plugin.json").version;
+  const bundled = manifest("extension/manifest.json").version;
+  test(id + " only recommends a reload for a stale connected extension or reader", async () => {
+    const {searchReport} = await import(new URL("report.mjs",packageDir));
+    const show = (loaded, reader=loaded, status="ready", expected=bundled) => searchReport("capabilities",id,{},{
+      plugin_version:packageVersion, bundled_extension_version:expected,
+      search_modes:["web"], browser_optional_modes:["web"],
+      bridge:{extension_version:loaded,profile_reader_version:reader,status},
+    });
+    const text=show("1.7.0");
+    assert.ok(text.includes("Версия плагина — "+packageVersion));
+    assert.ok(text.includes("расширение 1.7.0"));
+    assert.ok(text.includes("Расширение "+bundled+" ещё не загружено."));
+    assert.equal(text.match(/Перезагрузите/gu)?.length,1);
+    assert.doesNotMatch(show(bundled),/Перезагрузите/u);
+    assert.doesNotMatch(show("1.12.0"),/Перезагрузите/u);
+    assert.doesNotMatch(show("1.7.1.0", "1.7.1.0","ready","1.7.1"),/Перезагрузите/u);
+    assert.doesNotMatch(show("1.7.0","1.7.0","extension_disconnected"),/Перезагрузите/u);
+    assert.doesNotMatch(show(undefined),/Перезагрузите/u);
+    if(id==="yandex-search")assert.match(show(bundled,"1.7.0"),/Модуль Яндекс ID — 1.7.0[\s\S]+Перезагрузите/u);
+  });
+
   for (const automation of [false, true]) {
     test(id + (automation ? " keeps data in an isolated test process" : " returns one text block even for a cached raw argument"), () => {
       const env = { ...process.env, CODEX_SEARCH_PORT: "1" };
@@ -31,6 +56,10 @@ for (const id of ["google-search", "yandex-search"]) {
       assert.equal(replies.length,requests.length);
       assert.doesNotMatch(replies[0].instructions,/output_format|raw/u);
       assert.equal(replies[1].tools.length,6);
+      assert.match(replies[1].tools.find(t=>t.name==="search").description,/mode=ai_overview и visibility=hidden/u);
+      assert.match(replies[1].tools.find(t=>t.name==="search_link").description,/без запроса к сайту/u);
+      assert.ok(replies[2].content[0].text.includes("Версия плагина — "+packageVersion));
+      if (automation) assert.equal(replies[3].structuredContent.bundled_extension_version,bundled);
       for(const tool of replies[1].tools)assert.equal("output_format" in tool.inputSchema.properties,automation);
       for(const [index,reply] of replies.slice(2).entries()){
         assert.equal("structuredContent" in reply,automation && index%2===1);
