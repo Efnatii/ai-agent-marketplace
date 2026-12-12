@@ -34,13 +34,15 @@ mcp = ReportingMCP(
     instructions="Test explicitly launched Windows GUI instances on a visible Task View desktop. "
                  "Use pause_for_review before asking the user to switch. A visit to the test desktop holds the run "
                  "until resume_run. Only the user switches desktops. "
-                 "Для видимых вызовов укажи короткий title и оставь обычный отчёт. "
-                 "Подробности читай через read_report. Для автоматизации используй structuredContent "
-                 "или output_format=raw. Не печатай JSON в чате.",
+                 "Start with list_desktops. Copy the inactive desk's short code into begin_run(desktop_id). "
+                 "Use the returned test ID as run_id. Verify the effect in the same window before closing it. "
+                 "In chat omit output_format, including for read_report. Raw mode exposes JSON to the user.",
 )
 mcp.tool()(read_report)
 owned_runs: list[str] = []
 owned_runs_lock = Lock()
+desktop_codes: dict[str, str] = {}
+desktop_codes_lock = Lock()
 
 
 def executable_path(executable: str) -> Path:
@@ -63,11 +65,17 @@ def inspect_executable_launch(executable: str) -> dict[str, Any]:
 
 @mcp.tool()
 def list_desktops() -> dict[str, Any]:
-    """List Task View desktops, their IDs, any user-assigned names and the active desktop."""
+    """Find the active desktop and a code for each Win+Tab desktop. Pass the code to begin_run as desktop_id."""
     state = native.call("desktops")
-    return {"active": state["Active"], "build": f'{state["Build"]}.{state["UpdateBuild"]}',
-            "desktops": [{"position": i, "id": item, "name": desktop_name(item)}
-                         for i, item in enumerate(state["Desktops"], 1)]}
+    desks = [{"position": i, "id": item, "name": desktop_name(item)}
+             for i, item in enumerate(state["Desktops"], 1)]
+    with desktop_codes_lock:
+        for item in desks:
+            uid = item["id"]
+            code = uid[:8].lower()
+            # Never redirect a previous code after removal, reordering or a prefix collision.
+            item["code"] = code if desktop_codes.setdefault(code, uid) == uid else uid
+    return {"active": state["Active"], "build": f'{state["Build"]}.{state["UpdateBuild"]}', "desktops": desks}
 
 
 def desktop_name(desktop: str) -> str | None:
@@ -87,8 +95,8 @@ def desktop_name(desktop: str) -> str | None:
 @mcp.tool()
 def begin_run(
     label: Annotated[str, Field(min_length=1, max_length=120)],
-    desktop_id: Annotated[UUID, Field(
-        description="Use this existing inactive test desktop from list_desktops. Omit to create a desktop."
+    desktop_id: Annotated[UUID | Annotated[str, Field(pattern="^[a-fA-F0-9]{8}$")], Field(
+        description="Short code or UUID from list_desktops, never the position. Omit only to create a new desktop."
     )] | None = None,
 ) -> dict[str, Any]:
     """Open a test run on a new named or explicitly selected inactive Task View desktop."""
@@ -101,7 +109,13 @@ def begin_run(
         name_warning = state.get("CreatedNameWarning")
     else:
         state = native.call("desktops")
-        target = str(desktop_id)
+        if isinstance(desktop_id, UUID):
+            target = str(desktop_id)
+        else:
+            with desktop_codes_lock:
+                target = desktop_codes.get(desktop_id.lower())
+            if not target:
+                raise DesktopError("Неизвестный код стола. Получите актуальный код через list_desktops.")
         if target == state["Active"]:
             raise DesktopError("Select an inactive test desktop.")
         if target not in state["Desktops"]:
@@ -707,7 +721,9 @@ def capture(
     run_id: str, label: Annotated[str, Field(min_length=1, max_length=120)], hwnd: int | None = None,
     backend: Literal["auto", "print_window", "windows_graphics_capture"] = "auto",
 ) -> CallToolResult:
-    """Capture a verified test window. While paused, use Windows Graphics Capture on the bound review window."""
+    """Capture a verified test window. For comparisons across a pause use windows_graphics_capture
+    from the first frame. While paused only the bound window can be captured with this backend.
+    """
     with load_run(run_id) as (folder, record):
         frame_id = uuid4().hex
         path = folder / f"{frame_id}.png"

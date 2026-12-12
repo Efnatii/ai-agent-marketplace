@@ -37,6 +37,15 @@ async def check(client, exe):
         assert error.isError and "· ошибка" in error.content[0].text, error
         assert "input_value" not in error.content[0].text and "{" not in error.content[0].text
     desktops = await client.call_tool("list_desktops", {})
+    raw_desks = (await client.call_tool("list_desktops", {"output_format": "raw"})).structuredContent
+    active, = [d for d in raw_desks["desktops"] if d["id"] == raw_desks["active"]]
+    codes = {d["code"] for d in raw_desks["desktops"]}
+    assert len(codes) == len(raw_desks["desktops"])
+    unused = next(f"{i:08x}" for i in range(len(codes) + 1) if f"{i:08x}" not in codes)
+    for selected in (active["code"], active["id"], unused, "bad-code"):
+        denied = await client.call_tool("begin_run", dict(label="Invalid target", desktop_id=selected))
+        assert denied.isError, denied
+    assert (await client.call_tool("list_desktops", {"output_format": "raw"})).structuredContent == raw_desks
     key = re.search(r"read_report · ([0-9a-f]+) · стр. 1", desktops.content[0].text).group(1)
     first = await client.call_tool("read_report", dict(report_id=key))
     assert first.structuredContent is None and not first.isError

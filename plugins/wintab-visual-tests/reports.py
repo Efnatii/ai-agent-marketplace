@@ -114,7 +114,8 @@ def rows(name, d, args):
         yield from executable(d)
     elif name == "list_desktops":
         for item in d["desktops"]:
-            yield desktop(item) + (" · активен" if item["id"] == d["active"] else "")
+            yield (desktop(item) + (" · активен" if item["id"] == d["active"] else "")
+                   + f' · код {item["code"]}')
     elif name == "begin_run":
         yield desktop(d)
         yield f'Активный стол сохранён — {yes(d["active_desktop_preserved"])}'
@@ -306,6 +307,12 @@ def report(name, d, args):
 
 
 MESSAGES = {
+    "Foreground changed during the adapter action. Check the actual effect before retrying.": (
+        "Фокус изменился во время команды. Она могла выполниться. Тест на паузе. "
+        "Не повторяйте команду, не закрывайте окно и не снимайте паузу. Проверьте run_status и кадр "
+        "через capture с backend=windows_graphics_capture."),
+    "Review capture requires Windows Graphics Capture.": (
+        "На паузе доступен снимок с backend=windows_graphics_capture. Снимать паузу для этого не нужно."),
     "Foreground changed during test startup. See launch_interruption in run_status.": (
         "При запуске сменилось активное окно. Тест приостановлен. Проверьте состояние через run_status."),
     "Start a test instance first.": "Сначала запустите тестовый экземпляр приложения.",
@@ -343,7 +350,7 @@ class ReportingMCP(FastMCP):
                 **tool.inputSchema["properties"],
                 "title": {"type": "string", "maxLength": 120, "description": "Короткая подпись действия в чате."},
                 "output_format": {"type": "string", "enum": ["report", "raw"], "default": "report",
-                                  "description": "Обычный отчёт для чата. raw нужен только для автоматизации."},
+                                  "description": "Omit in chat, including when reading details. Only external JSON clients use raw."},
             }
         return tools
 
