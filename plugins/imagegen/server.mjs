@@ -7,6 +7,7 @@ var __export = (target, all) => {
 
 // mcp-server.mjs
 import { execFile } from "node:child_process";
+import { randomUUID } from "node:crypto";
 import { access, mkdir, readFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import path2 from "node:path";
@@ -34761,6 +34762,7 @@ var icons = await Promise.all([
 var guideUri = "imagegen://guide/pipelines";
 var schemaUri = "imagegen://schema/pipeline-v1";
 var libraryUri = "imagegen://library";
+var skillUri = "imagegen://skill";
 var id = external_exports.string().regex(/^[A-Za-z_][A-Za-z0-9_-]*$/);
 var toolName = external_exports.string().regex(/^[a-z][a-z0-9-]*$/);
 var templateName = external_exports.string().regex(/^artifact-template-[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -34828,6 +34830,7 @@ var runInput = external_exports.strictObject({
     "Run a local processing script on its own. For combined workflows use script steps inside a recipe."
   ),
   args: external_exports.array(external_exports.string()).max(256).optional().describe("NAME=VALUE bindings for a JSON recipe, or positional arguments for a standalone script."),
+  auto_out: external_exports.string().regex(/^[A-Za-z0-9]{1,12}$/).optional().describe("Bind a unique out filename with this extension, e.g. png. Use with a named recipe instead of out=."),
   save_as_template: templateName.optional().describe("Save the supplied pipeline or file to this existing Template Creator template."),
   expected_sha256: external_exports.string().regex(/^[0-9a-f]{64}$/).optional().describe("Current SHA-256 for an explicitly requested replacement when saving."),
   template_args: bindingList.optional().describe("Invocation template bindings as ALIAS=artifact-template-NAME strings."),
@@ -34932,12 +34935,13 @@ function makeServer() {
     // Codex includes server info with each result. Keep the PNG fallback on the tool descriptor.
     icons: [icons[0]]
   }, {
-    instructions: "For standard calls use ImageGen js directly. Read imagegen://library for recipe parameters and imagegen://guide/pipelines when composing a custom pipeline. Use the default report for visible calls and output_format=raw for automation."
+    // Codex exposes only the beginning of the instructions before tool discovery.
+    instructions: 'SKILL.md \u0438 API \u0431\u0435\u0437 \u043F\u043E\u0438\u0441\u043A\u0430 \u2192 text(JSON.parse(await tools.read_mcp_resource({server:"imagegen",uri:"imagegen://skill"})).contents[0].text). \u0417\u0430\u0442\u0435\u043C tools.mcp__imagegen__js. Skip tool_search for standard calls. Read imagegen://library for recipe parameters and imagegen://guide/pipelines for custom pipelines. Default report for visible calls, output_format=raw for automation.'
   });
   registerTool(server, "js", {
     title: "\u0412\u044B\u043F\u043E\u043B\u043D\u0438\u0442\u044C \u043C\u0435\u0434\u0438\u0430\u0440\u0435\u0446\u0435\u043F\u0442",
     description: [
-      'Generate, edit, import or process media. For a standard image call use tool="generate-image", args=["brief=\u2026","out=new.png"], and a short title.',
+      'ImageGen. Call tools.mcp__imagegen__js directly in Code Mode. The installed SKILL.md at imagegen://skill includes the call signature. Use tool="generate-image", args=["brief=\u2026"], auto_out="png" and a short title. Keep short prompts short.',
       process.env.IMAGEGEN_MCP_WORKDIR ? "A default output directory is configured. For standard calls omit workdir and pass absolute paths to existing input files. Call the recipe directly." : "Pass an existing absolute workdir unless the JSON file supplies its directory.",
       'For a quick edit use tool="edit-image" with source, brief and out. To resize a local image use tool="resize-image" with source, width, height and out. The ImageGen skill lists built-in recipes, including provider-specific recipes. Call them directly or nest them as an op="tool" step.',
       'Use list_models=true to read the selected provider catalog. To select a specific OpenAI API model, pass profile="openai" and the model ID with a generation or edit recipe.',
@@ -34960,6 +34964,14 @@ function makeServer() {
       throw new Error("Pass exactly one of pipeline, file, tool, template or script.");
     }
     if (call.file) call.file = localFile(call.file);
+    if (call.auto_out) {
+      if (!call.tool || call.state || call.resume || call.save_as_template || call.args?.some((v) => v.startsWith("out="))) {
+        throw new Error("Use auto_out with a named recipe without out=, state, resume or save_as_template.");
+      }
+      const filename = `${call.tool.slice(0, 60)}-${randomUUID()}.${call.auto_out.toLowerCase()}`;
+      call.args = bindingList.parse([...call.args ?? [], `out=${filename}`]);
+      delete call.auto_out;
+    }
     if (call.save_as_template) return saveRecipe(call, signal);
     if (call.expected_sha256) throw new Error("expected_sha256 is only used with save_as_template.");
     if (!call.file && !call.workdir) {
@@ -34972,6 +34984,9 @@ function makeServer() {
     const { data, preview, report_steps: steps } = await worker("pipeline", call, signal);
     return makeReport(data, call, steps, preview);
   });
+  server.registerResource("ImageGen SKILL.md", skillUri, { mimeType: "text/markdown" }, async (uri) => ({
+    contents: [{ uri: uri.href, mimeType: "text/markdown", text: await readFile(path2.join(skill, "SKILL.md"), "utf8") }]
+  }));
   server.registerResource("ImageGen pipeline guide", guideUri, { mimeType: "text/markdown" }, async (uri) => ({
     contents: [{ uri: uri.href, mimeType: "text/markdown", text: await readFile(path2.join(skill, "references", "mcp-pipelines.md"), "utf8") }]
   }));

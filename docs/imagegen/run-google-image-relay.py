@@ -1,6 +1,7 @@
 """Run the optional Google AI Mode backend on loopback for ImageGen."""
 
 import argparse
+import asyncio
 from pathlib import Path
 import sys
 
@@ -28,10 +29,16 @@ class LocalRelay:
                 )
                 return
             if native_only and not (await self.health())["extension_connected"]:
-                await JSONResponse({
-                    "detail": "Откройте выбранный браузер с подключённым расширением Google AI Mode."
-                }, status_code=503)(scope, receive, send)
-                return
+                # Give a waking extension a short grace period without queuing a generation.
+                for _ in range(24):
+                    await asyncio.sleep(0.25)
+                    if (await self.health())["extension_connected"]:
+                        break
+                else:
+                    await JSONResponse({
+                        "detail": "Откройте выбранный браузер с подключённым расширением Google AI Mode. Запрос не отправлен."
+                    }, status_code=503)(scope, receive, send)
+                    return
         await self.app(scope, receive, send)
 
 

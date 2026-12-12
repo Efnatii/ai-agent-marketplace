@@ -63,7 +63,7 @@ index 30f1d2a..4992941 100644
    "modeCurrent": { "message": "В фоновых вкладках текущего окна" },
    "modeOffscreen": { "message": "В скрытых фреймах, без вкладок и окон" },
 diff --git a/extension/background.js b/extension/background.js
-index 754588d..503f085 100644
+index 754588d..7468900 100644
 --- a/extension/background.js
 +++ b/extension/background.js
 @@ -1,4 +1,4 @@
@@ -81,7 +81,45 @@ index 754588d..503f085 100644
  const ALARM_NAME = "poll-server";
  const GOOGLE_ACCOUNT_SCAN_LIMIT = 10;
  const GOOGLE_ACCOUNT_CACHE_TTL = 12 * 60 * 60 * 1000;
-@@ -634,11 +634,11 @@ async function saveThreadTabs() {
+@@ -37,10 +37,10 @@ const imageActiveTabs = new Map();
+ // A parked thread has tabId === null: its tab was closed and url reopens the conversation.
+ let threadTabs = new Map();
+ let pollInFlight = false;
++let pollTimer;
+ let isInitialized = false;
+-const startupPromise = initialize().catch((error) => {
+-  console.error("Google AI Mode MCP failed to initialize", error);
+-});
++let startupPromise;
++void ensureInitialized().catch(() => {});
+
+ function normalizeAccountIndex(value, fallback = 0) {
+   const num = Number(value);
+@@ -525,18 +525,19 @@ chrome.runtime.onMessage.addListener((message, sender) => {
+ // --- Server URL from options ---
+
+ async function loadStoredState() {
+-  const [syncData, localData] = await Promise.all([
+-    chrome.storage.sync.get({
++  const defaults = {
+       serverUrl: DEFAULT_SERVER,
+       searchWindowMode: DEFAULT_SEARCH_WINDOW_MODE,
+       googleAuthUser: 0,
+       googleAccounts: [0],
+-    }),
++  };
++  const [syncData, localData] = await Promise.all([
++    chrome.storage.sync?.get(defaults) ?? defaults,
+     chrome.storage.local.get({
+       googleAccountProfiles: [],
+       googleAccountsUpdatedAt: 0,
+       googleAccountsLastError: "",
+-    }),
++    }).catch(() => ({})),
+   ]);
+
+   serverUrl = syncData.serverUrl;
+@@ -634,11 +635,11 @@ async function saveThreadTabs() {
        parkedAt: info.parkedAt ?? 0,
      };
    }
@@ -95,7 +133,7 @@ index 754588d..503f085 100644
    if (data.threadTabs) {
      threadTabs = new Map(
        Object.entries(data.threadTabs)
-@@ -665,7 +665,7 @@ function serializeActiveTabs() {
+@@ -665,7 +666,7 @@ function serializeActiveTabs() {
  }
 
  async function saveActiveTabs() {
@@ -104,7 +142,7 @@ index 754588d..503f085 100644
  }
 
  function clearEntryTimeout(entry) {
-@@ -684,7 +684,7 @@ function scheduleTimeout(tabId, entry) {
+@@ -684,7 +685,7 @@ function scheduleTimeout(tabId, entry) {
  }
 
  async function loadActiveTabs() {
@@ -113,10 +151,19 @@ index 754588d..503f085 100644
    activeTabs.clear();
 
    for (const [tabIdRaw, persisted] of Object.entries(data.activeTabs || {})) {
-@@ -748,6 +748,23 @@ async function ensureInitialized() {
-   await startupPromise;
- }
+@@ -745,7 +746,29 @@ async function clearActiveTab(tabId) {
 
+ async function ensureInitialized() {
+   if (isInitialized) return;
+-  await startupPromise;
++  startupPromise ??= initialize().catch(error => {
++    startupPromise = null;
++    setTimeout(() => void ensureInitialized().catch(() => {}), 2500);
++    throw error;
++  });
++  return startupPromise;
++}
++
 +async function loadSessionState(key) {
 +  try {
 +    return await chrome.storage.session?.get(key) ?? {};
@@ -132,24 +179,42 @@ index 754588d..503f085 100644
 +  } catch {
 +    // Keep active jobs in memory when session storage is unavailable.
 +  }
-+}
-+
+ }
+
  async function initialize() {
-   await Promise.all([
-     loadThreadTabs(),
-@@ -792,7 +809,10 @@ async function pollServer() {
+@@ -766,6 +789,8 @@ chrome.alarms.onAlarm.addListener((alarm) => {
+     pollServer();
+   }
+ });
++chrome.runtime.onStartup?.addListener(() => void pollServer());
++chrome.runtime.onInstalled?.addListener(() => void pollServer());
+
+ async function startPolling() {
+   try {
+@@ -785,21 +810,27 @@ async function startPolling() {
+ }
+
+ async function pollServer() {
+-  await ensureInitialized();
++  try { await ensureInitialized(); } catch { return; }
+   if (pollInFlight) return;
++  clearTimeout(pollTimer);
+   pollInFlight = true;
+   const pollStartedAt = Date.now();
    let nextPollDelay = POLL_INTERVAL;
 
    try {
 -    const resp = await fetch(`${serverUrl}/pending?wait=${LONG_POLL_WAIT_SECONDS}`, {
+-      signal: AbortSignal.timeout((LONG_POLL_WAIT_SECONDS + 5) * 1000),
 +    const revision = chrome.runtime.getManifest?.()?.version;
-+    const pending = new URLSearchParams({ wait: String(LONG_POLL_WAIT_SECONDS), imagegen_visibility: "true" });
++    const wait = imageActiveTabs.size ? 3 : LONG_POLL_WAIT_SECONDS;
++    const pending = new URLSearchParams({ wait: String(wait), imagegen_visibility: "true", imagegen_ack: "true" });
 +    if (revision) pending.set("imagegen_revision", revision);
 +    const resp = await fetch(`${serverUrl}/pending?${pending}`, {
-       signal: AbortSignal.timeout((LONG_POLL_WAIT_SECONDS + 5) * 1000),
++      signal: AbortSignal.timeout((wait + 5) * 1000),
      });
      if (resp.ok) {
-@@ -800,6 +820,7 @@ async function pollServer() {
+       // A long-poll that was held by the server can be renewed at once; an
        // instant empty answer (older server, no long-poll) keeps the interval.
        nextPollDelay = Date.now() - pollStartedAt >= POLL_INTERVAL ? 0 : POLL_INTERVAL;
        const data = await resp.json();
@@ -157,13 +222,42 @@ index 754588d..503f085 100644
 
        // Process thread closures first
        if (data.close_threads) {
-@@ -1259,9 +1280,14 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+@@ -815,7 +846,10 @@ async function pollServer() {
+       if (data.query_id && data.query) {
+         nextPollDelay = 0;
+         if (data.pipeline === "image") {
+-          await handleImageQuery(data);
++          // Script injection can last the lifetime of a Canvas document. Keep polling independently.
++          if (await acknowledgeImage(data.query_id, data.ticket, "accepted")) {
++            void handleImageQuery(data);
++          }
+         } else if (data.type === "follow_up") {
+           // Not awaited: a resumed tab can take seconds to accept the message.
+           handleFollowUp(data).catch((error) => console.error("Follow-up failed", error));
+@@ -836,7 +870,7 @@ async function pollServer() {
+   // Supplement alarm with setTimeout for sub-minute responsiveness.
+   // If the service worker stays alive, polls follow each other back to back.
+   // If it goes idle, the alarm wakes it back up on the normal MV3 cadence.
+-  setTimeout(pollServer, nextPollDelay);
++  pollTimer = setTimeout(pollServer, nextPollDelay);
+ }
+
+ // Per-query retry state for quota rotation:
+@@ -1217,6 +1251,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+     }
+
+     if (message.type === "POPUP_GET_HEALTH") {
++      void pollServer();
+       const health = await fetchServerHealth();
+       sendResponse({ ok: true, health });
+       return;
+@@ -1259,9 +1294,14 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
  async function saveImageTabs() {
    const obj = {};
    for (const [tabId, entry] of imageActiveTabs.entries()) {
 -    obj[tabId] = { queryId: entry.queryId, deadlineAt: entry.deadlineAt };
 +    obj[tabId] = {
-+      queryId: entry.queryId, deadlineAt: entry.deadlineAt, prompt: entry.prompt,
++      queryId: entry.queryId, ticket: entry.ticket, deadlineAt: entry.deadlineAt, prompt: entry.prompt,
 +      baseline: entry.baseline, stage: entry.stage,
 +      submittedAt: entry.submittedAt, reopened: entry.reopened,
 +      frameKey: entry.frameKey, visible: entry.visible,
@@ -174,15 +268,21 @@ index 754588d..503f085 100644
  }
 
  function scheduleImageTimeout(tabId, entry) {
-@@ -1273,14 +1299,14 @@ function scheduleImageTimeout(tabId, entry) {
-     await saveImageTabs().catch(() => {});
-     await postImageResult(entry.queryId, {
+@@ -1269,25 +1309,31 @@ function scheduleImageTimeout(tabId, entry) {
+   const delay = Math.max(0, entry.deadlineAt - Date.now());
+   entry.timeoutId = setTimeout(async () => {
+     if (imageActiveTabs.get(tabId) !== entry) return;
+-    imageActiveTabs.delete(tabId);
+-    await saveImageTabs().catch(() => {});
+-    await postImageResult(entry.queryId, {
++    if (entry.delivering) return;
++    if (await deliverImageResult(tabId, entry, {
        images: [],
 -      error: "image_generation_timeout",
-+      error: entry.stage === "google_captcha" ? "google_captcha" : `image_generation_timeout: ${entry.stage}`,
-     }).catch(() => {});
+-    }).catch(() => {});
 -    try { await chrome.tabs.remove(tabId); } catch {}
-+    await closeImageSurface(tabId, entry);
++      error: entry.stage === "google_captcha" ? "google_captcha" : `image_generation_timeout: ${entry.stage}`,
++    })) await closeImageSurface(tabId, entry);
    }, delay);
  }
 
@@ -192,9 +292,10 @@ index 754588d..503f085 100644
    for (const [tabIdRaw, persisted] of Object.entries(data.imageActiveTabs || {})) {
      const tabId = Number(tabIdRaw);
      if (!Number.isInteger(tabId) || !persisted?.queryId) continue;
-@@ -1288,6 +1314,13 @@ async function loadImageTabs() {
+     if (imageActiveTabs.has(tabId)) continue;
      const entry = {
        queryId: persisted.queryId,
++      ticket: persisted.ticket,
        deadlineAt: Number(persisted.deadlineAt) || Date.now(),
 +      prompt: persisted.prompt ?? null,
 +      baseline: persisted.baseline ?? [],
@@ -206,7 +307,7 @@ index 754588d..503f085 100644
        timeoutId: null,
      };
      imageActiveTabs.set(tabId, entry);
-@@ -1295,21 +1328,114 @@ async function loadImageTabs() {
+@@ -1295,57 +1341,344 @@ async function loadImageTabs() {
    }
  }
 
@@ -299,6 +400,7 @@ index 754588d..503f085 100644
      // can never beat the bookkeeping, then persist.
      const entry = {
        queryId: data.query_id,
++      ticket: data.ticket,
        deadlineAt: Date.now() + IMAGE_TAB_TIMEOUT,
 +      prompt: data.query,
 +      frameKey: tab.frameKey,
@@ -314,8 +416,9 @@ index 754588d..503f085 100644
 +      try {
 +        await startCanvasFrame(tab.id, entry, landing.href);
 +      } catch {
-+        await deliverImageResult(tab.id, entry, { images: [], error: "canvas_frame_unavailable" });
-+        await closeImageSurface(tab.id, entry);
++        if (await deliverImageResult(tab.id, entry, { images: [], error: "canvas_frame_unavailable" })) {
++          await closeImageSurface(tab.id, entry);
++        }
 +      }
 +    } else if (tab.status === "complete") {
 +      await attachImageCapture(tab.id, tab.url ?? landing.href);
@@ -323,38 +426,66 @@ index 754588d..503f085 100644
    } catch (err) {
      await postImageResult(data.query_id, {
        images: [],
-@@ -1319,33 +1445,194 @@ async function handleImageQuery(data) {
+       error: `tab_create_failed: ${err.message}`,
+-    }).catch(() => {});
++    }, data.ticket).catch(() => {});
+   }
  }
 
- async function postImageResult(queryId, data) {
+-async function postImageResult(queryId, data) {
 -  await fetch(`${serverUrl}/image_result/${queryId}`, {
-+  const response = await fetch(`${serverUrl}/image_result/${queryId}`, {
-     method: "POST",
-     headers: { "Content-Type": "application/json" },
-     body: JSON.stringify(data),
-+    signal: AbortSignal.timeout(3000),
-+  });
-+  if (!response.ok) throw new Error(`image_result_http_${response.status}`);
+-    method: "POST",
+-    headers: { "Content-Type": "application/json" },
+-    body: JSON.stringify(data),
++async function postToRelay(route, data, ticket, timeout) {
++  const body = JSON.stringify(data);
++  const url = `${serverUrl}/${route}`;
++  const headers = { "Content-Type": "application/json" };
++  if (ticket) headers["X-ImageGen-Ticket"] = ticket;
++  for (let attempt = 0; attempt < 3; attempt++) {
++    try {
++      const response = await fetch(url, {
++        method: "POST", headers, body, signal: AbortSignal.timeout(timeout),
++      });
++      if (response.ok || response.status === 404 || response.status === 409) return response.ok;
++    } catch { /* Retry only the local delivery, never the Google request. */ }
++    if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 250 * (attempt + 1)));
++  }
++  throw new Error("local_image_delivery_failed");
++}
++
++async function acknowledgeImage(queryId, ticket, stage) {
++  if (!ticket) return true; // Older bridges have no receipt endpoint.
++  return postToRelay(`image_receipt/${queryId}`, { ticket, stage }, ticket, 1500);
++}
++
++function postImageResult(queryId, data, ticket) {
++  return postToRelay(`image_result/${queryId}`, data, ticket, 6000);
 +}
 +
 +async function deliverImageResult(tabId, entry, data) {
 +  if (imageActiveTabs.get(tabId) !== entry || entry.delivering) return false;
 +  entry.delivering = true;
 +  try {
-+    await postImageResult(entry.queryId, data);
-+    if (imageActiveTabs.get(tabId) !== entry) return false;
-+    clearTimeout(entry.timeoutId);
-+    imageActiveTabs.delete(tabId);
-+    await saveImageTabs().catch(() => {});
-+    return true;
++    if (data.images?.length) {
++      void acknowledgeImage(entry.queryId, entry.ticket, "delivering").catch(() => {});
++    }
++    await postImageResult(entry.queryId, data, entry.ticket);
++  } catch {
++    if (Date.now() < entry.deadlineAt) return false;
 +  } finally {
 +    entry.delivering = false;
 +  }
++  if (imageActiveTabs.get(tabId) !== entry) return false;
++  clearTimeout(entry.timeoutId);
++  imageActiveTabs.delete(tabId);
++  await saveImageTabs().catch(() => {});
++  return true;
 +}
 +
 +async function inspectSubmittedImages() {
 +  await Promise.allSettled([...imageActiveTabs].map(async ([tabId, entry]) => {
-+    if ((!entry.submittedAt && !entry.frameKey) || entry.stage === "google_captcha" ||
++    if (!entry.submittedAt || entry.stage === "google_captcha" ||
 +        entry.inspecting || entry.delivering || entry.deadlineAt - Date.now() < 5000) return;
 +    entry.inspecting = true;
 +    try {
@@ -379,7 +510,6 @@ index 754588d..503f085 100644
 +        }
 +        return;
 +      }
-+      if (!entry.submittedAt) return;
 +      if (!result) {
 +        entry.stage = "canvas_probe_no_result";
 +        await saveImageTabs();
@@ -396,7 +526,7 @@ index 754588d..503f085 100644
 +      }
 +      if (newImages.length) {
 +        entry.stage = "canvas_image_detected";
-+      } else if (result.canReopen && !entry.reopened && Date.now() - entry.submittedAt >= 80000) {
++      } else if (result.canReopen && !entry.reopened && Date.now() - entry.submittedAt >= 30000) {
 +        // Google assigned a durable thread URL. Reopen it once to mount its Canvas.
 +        entry.reopened = true;
 +        entry.stage = "canvas_thread_reopened";
@@ -466,7 +596,7 @@ index 754588d..503f085 100644
  chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 -  if (message.type !== "AI_IMAGE_RESULT" || !sender.tab) return;
 +  if (!sender.tab || (sender.frameId != null && sender.frameId !== 0) ||
-+      !["AI_IMAGE_PROMPT", "AI_IMAGE_SUBMIT", "AI_IMAGE_ASSET", "AI_IMAGE_RESULT"].includes(message.type)) return;
++      !["AI_IMAGE_PROMPT", "AI_IMAGE_SUBMIT", "AI_IMAGE_SENT", "AI_IMAGE_ASSET", "AI_IMAGE_RESULT"].includes(message.type)) return;
 
    (async () => {
      await ensureInitialized();
@@ -496,6 +626,17 @@ index 754588d..503f085 100644
 +      entry.submittedAt = Date.now();
 +      entry.stage = "canvas_submit_accepted";
 +      await saveImageTabs().catch(() => {});
++      if (!await acknowledgeImage(entry.queryId, entry.ticket, "submitting")) {
++        sendResponse({ received: false, error: "image_query_expired" });
++        return;
++      }
++      sendResponse({ received: true });
++      return;
++    }
++    if (message.type === "AI_IMAGE_SENT") {
++      if (entry.submittedAt) {
++        void acknowledgeImage(entry.queryId, entry.ticket, "capturing").catch(() => {});
++      }
 +      sendResponse({ received: true });
 +      return;
 +    }
@@ -527,7 +668,7 @@ index 754588d..503f085 100644
    })().catch((error) => {
      sendResponse({ received: false, error: String(error) });
    });
-@@ -1354,12 +1641,29 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+@@ -1354,12 +1687,30 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
  });
 
  // Clean up maps when a tab is closed externally
@@ -551,6 +692,7 @@ index 754588d..503f085 100644
 +      if (image.visible) {
 +        image.stage = "google_captcha";
 +        await saveImageTabs();
++        void acknowledgeImage(image.queryId, image.ticket, "captcha").catch(() => {});
 +        return;
 +      }
 +      if (await deliverImageResult(tabId, image, { images: [], error: "google_captcha" })) {
@@ -561,11 +703,20 @@ index 754588d..503f085 100644
      const entry = await clearActiveTab(tabId);
      if (!entry) return;
      clearQueryRetryState(entry.queryId);
+@@ -1404,7 +1755,7 @@ chrome.tabs.onRemoved.addListener((tabId) => {
+       await postImageResult(imgEntry.queryId, {
+         images: [],
+         error: "tab_closed_externally",
+-      }).catch(() => {});
++      }, imgEntry.ticket).catch(() => {});
+     }
+   })().catch(() => {});
+ });
 diff --git a/extension/content.js b/extension/content.js
-index abe5f24..594273c 100644
+index abe5f24..9e45b3f 100644
 --- a/extension/content.js
 +++ b/extension/content.js
-@@ -1,100 +1,217 @@
+@@ -1,100 +1,218 @@
 -(() => {
 -  // Gate: only activate for AI Overview searches (udm=50)
 +void (async function runContent(window, document, frameKey) {
@@ -831,6 +982,7 @@ index abe5f24..594273c 100644
 +      }
 +      if (!claim?.received) throw new Error("canvas_submit_unconfirmed");
 +      send.click();
++      void sendImageMessage({ type: "AI_IMAGE_SENT" });
 +      return baseline;
      }
 
@@ -864,7 +1016,7 @@ index abe5f24..594273c 100644
    // Hash flags set by background.js, read before Google rewrites the URL:
    // _resume reopens an earlier conversation only to ask a follow-up; _oq is
    // the query id of a search run in an offscreen-document iframe and _fq the
-@@ -829,31 +946,31 @@
+@@ -829,31 +947,31 @@
      }
    }
 
@@ -901,7 +1053,7 @@ index abe5f24..594273c 100644
      );
      return visible[visible.length - 1] || null;
    }
-@@ -929,4 +1046,8 @@
+@@ -929,4 +1047,8 @@
      );
      return true;
    }
@@ -1061,7 +1213,7 @@ index 0000000..0a33524
 +  return { candidates, waitForImage };
 +})();
 diff --git a/extension/manifest.json b/extension/manifest.json
-index 05c450d..46fcbf3 100644
+index 05c450d..9ec23e6 100644
 --- a/extension/manifest.json
 +++ b/extension/manifest.json
 @@ -1,12 +1,13 @@
@@ -1069,7 +1221,7 @@ index 05c450d..46fcbf3 100644
    "manifest_version": 3,
    "name": "__MSG_extName__",
 -  "version": "2.12",
-+  "version": "2.12.11",
++  "version": "2.12.12",
    "description": "__MSG_extDescription__",
    "default_locale": "en",
    "permissions": ["tabs", "scripting", "alarms", "storage", "offscreen", "declarativeNetRequestWithHostAccess"],
@@ -1494,7 +1646,7 @@ index 851dafb..6157e3e 100644
      await loadInitialState();
    } catch (error) {
 diff --git a/server/google_ai_scraper/app.py b/server/google_ai_scraper/app.py
-index 86f4fbe..3a0869c 100644
+index 86f4fbe..b20ac0f 100644
 --- a/server/google_ai_scraper/app.py
 +++ b/server/google_ai_scraper/app.py
 @@ -5,6 +5,7 @@ import time
@@ -1505,30 +1657,39 @@ index 86f4fbe..3a0869c 100644
 
  from fastapi import FastAPI, HTTPException, Request
  from fastapi.middleware.cors import CORSMiddleware
-@@ -20,6 +21,7 @@ QUERY_TIMEOUT = 110.0  # seconds — covers MV3 wake latency plus background tab
+@@ -18,8 +19,11 @@ PARKED_THREAD_TTL = 1800  # closed-tab threads stay resumable by URL this long
+ EXTENSION_RECENT_POLL_THRESHOLD = 75.0  # MV3 workers can sleep between alarm wakeups
+ QUERY_TIMEOUT = 110.0  # seconds — covers MV3 wake latency plus background tab timeout
  IMAGE_QUERY_TIMEOUT = 220.0  # seconds — covers MV3 wake latency plus image generation
++IMAGE_PICKUP_TIMEOUT = 25.0
++IMAGE_OFFER_TTL = 6.0
  PENDING_MAX_WAIT = 20.0  # long-poll cap, below the MV3 30 s idle limit
  LOCALE_CODE = re.compile(r"[A-Za-z]{2,3}(-[A-Za-z0-9]{2,4})?")
 +ImageVisibility = Literal["auto", "visible", "hidden"]
 
 
  class Thread:
-@@ -62,11 +64,12 @@ class PendingQuery:
+@@ -62,11 +66,17 @@ class PendingQuery:
 
 
  class PendingImageQuery:
 -    __slots__ = ("query_id", "prompt", "event", "result")
-+    __slots__ = ("query_id", "prompt", "visibility", "event", "result")
++    __slots__ = ("query_id", "prompt", "visibility", "event", "result", "offered_until",
++                 "ticket", "accepted", "stage")
 
 -    def __init__(self, prompt: str):
 +    def __init__(self, prompt: str, visibility: ImageVisibility):
          self.query_id: str = uuid.uuid4().hex[:12]
          self.prompt: str = prompt
 +        self.visibility = visibility
++        self.offered_until = 0.0
++        self.ticket: str | None = None
++        self.accepted = asyncio.Event()
++        self.stage = "queued"
          self.event: asyncio.Event = asyncio.Event()
          self.result: dict | None = None
 
-@@ -82,6 +85,12 @@ work_available = asyncio.Event()  # wakes long-polling /pending
+@@ -82,6 +92,15 @@ work_available = asyncio.Event()  # wakes long-polling /pending
  # Shared state — image pipeline
  pending_image_queries: dict[str, PendingImageQuery] = {}
  image_queue: deque[PendingImageQuery] = deque()
@@ -1536,12 +1697,15 @@ index 86f4fbe..3a0869c 100644
 +last_imagegen_revision: tuple[float, str] | None = None
 +
 +
-+def _next_image_query(supports_visibility: bool) -> PendingImageQuery | None:
-+    return next((job for job in image_queue if supports_visibility or job.visibility == "auto"), None)
++def _next_image_query(supports_visibility: bool, supports_ack: bool = False) -> PendingImageQuery | None:
++    now = time.monotonic()
++    return next((job for job in image_queue
++                 if job.offered_until <= now and (not job.ticket or supports_ack)
++                 and (supports_visibility or job.visibility == "auto")), None)
 
 
  async def _cleanup_expired_threads():
-@@ -171,6 +180,9 @@ async def version():
+@@ -171,6 +190,9 @@ async def version():
  @app.get("/health")
  async def health():
      extension_status, poll_age = _extension_poll_snapshot()
@@ -1551,22 +1715,25 @@ index 86f4fbe..3a0869c 100644
      return {
          "status": "ok",
          "pending": len(pending_queries),
-@@ -181,6 +193,7 @@ async def health():
+@@ -179,8 +201,10 @@ async def health():
+         "parked_threads": sum(1 for t in active_threads.values() if t.parked),
+         "pending_images": len(pending_image_queries),
          "image_queue": len(image_queue),
++        "image_stages": [job.stage for job in pending_image_queries.values()],
          "extension_connected": extension_status == "connected",
          "extension_status": extension_status,
 +        "imagegen_extension_revision": revision,
          "last_poll_age_seconds": round(poll_age, 1) if poll_age is not None else None,
          "extension_recent_poll_threshold_seconds": EXTENSION_RECENT_POLL_THRESHOLD,
      }
-@@ -258,9 +271,14 @@ async def ask(
+@@ -258,9 +282,14 @@ async def ask(
 
 
  @app.get("/pending")
 -async def get_pending(request: Request, wait: float = 0):
 -    global last_poll_time
 +async def get_pending(request: Request, wait: float = 0, imagegen_visibility: bool = False,
-+                      imagegen_revision: str | None = None):
++                      imagegen_revision: str | None = None, imagegen_ack: bool = False):
 +    global last_poll_time, last_visibility_poll, last_imagegen_revision
      last_poll_time = time.monotonic()
 +    if imagegen_visibility:
@@ -1576,35 +1743,77 @@ index 86f4fbe..3a0869c 100644
 
      # Long-poll: hold the request until there is work or `wait` runs out.
      # A worker the browser suspended mid-poll has dropped the connection, so
-@@ -268,7 +286,7 @@ async def get_pending(request: Request, wait: float = 0):
+@@ -268,7 +297,7 @@ async def get_pending(request: Request, wait: float = 0):
      deadline = last_poll_time + min(max(wait, 0.0), PENDING_MAX_WAIT)
      while True:
          work_available.clear()
 -        if query_queue or image_queue or close_queue:
-+        if query_queue or _next_image_query(imagegen_visibility) or close_queue:
++        if query_queue or _next_image_query(imagegen_visibility, imagegen_ack) or close_queue:
              break
          remaining = deadline - time.monotonic()
          if remaining <= 0 or await request.is_disconnected():
-@@ -301,12 +319,14 @@ async def get_pending(request: Request, wait: float = 0):
+@@ -277,6 +306,8 @@ async def get_pending(request: Request, wait: float = 0):
+             await asyncio.wait_for(work_available.wait(), timeout=min(remaining, 1.0))
+         except asyncio.TimeoutError:
+             pass
++    if await request.is_disconnected():
++        return {"query_id": None, "query": None, "close_threads": []}
+     last_poll_time = time.monotonic()
+
+     # Drain close_queue
+@@ -301,12 +332,23 @@ async def get_pending(request: Request, wait: float = 0):
          }
 
      # Then image generation queries
 -    if image_queue:
 -        iq = image_queue.popleft()
-+    iq = _next_image_query(imagegen_visibility)
++    iq = _next_image_query(imagegen_visibility, imagegen_ack)
 +    if iq is not None:
-+        image_queue.remove(iq)
++        if imagegen_ack:
++            # Keep the offer until receipt. Only the current ticket may start Google.
++            iq.ticket = uuid.uuid4().hex
++            iq.offered_until = time.monotonic() + IMAGE_OFFER_TTL
++            iq.stage = "offered"
++        else:
++            image_queue.remove(iq)
++            iq.stage = "legacy"
++            iq.accepted.set()
          return {
              "query_id": iq.query_id,
++            **({"ticket": iq.ticket} if iq.ticket else {}),
              "query": iq.prompt,
              "pipeline": "image",
 +            "visibility": iq.visibility,
              "close_threads": threads_to_close,
          }
 
-@@ -332,11 +352,20 @@ async def post_result(query_id: str, payload: ResultPayload):
+@@ -331,20 +373,56 @@ async def post_result(query_id: str, payload: ResultPayload):
+ # --- Image generation pipeline ---
 
 
++class ImageReceipt(BaseModel):
++    ticket: str
++    stage: Literal["accepted", "submitting", "capturing", "delivering", "captcha"]
++
++
++@app.post("/image_receipt/{query_id}")
++async def image_receipt(query_id: str, receipt: ImageReceipt):
++    iq = pending_image_queries.get(query_id)
++    if not iq or iq.event.is_set():
++        raise HTTPException(404, "image query no longer active")
++    if not iq.ticket or receipt.ticket != iq.ticket:
++        raise HTTPException(409, "image offer superseded")
++    if not iq.accepted.is_set():
++        if receipt.stage != "accepted" or time.monotonic() >= iq.offered_until:
++            raise HTTPException(409, "image offer expired")
++        image_queue.remove(iq)
++        iq.accepted.set()
++        iq.stage = "accepted"
++    elif receipt.stage != "accepted":
++        iq.stage = receipt.stage
++    return {"status": "ok"}
++
++
  @app.get("/generate_image")
 -async def generate_image(prompt: str):
 +async def generate_image_legacy(prompt: str):
@@ -1625,3 +1834,34 @@ index 86f4fbe..3a0869c 100644
      pending_image_queries[iq.query_id] = iq
      image_queue.append(iq)
      work_available.set()
+
++    deadline = time.monotonic() + IMAGE_QUERY_TIMEOUT
+     try:
+-        await asyncio.wait_for(iq.event.wait(), timeout=IMAGE_QUERY_TIMEOUT)
++        await asyncio.wait_for(iq.accepted.wait(), timeout=min(IMAGE_PICKUP_TIMEOUT, IMAGE_QUERY_TIMEOUT))
++        await asyncio.wait_for(iq.event.wait(), timeout=max(0.0, deadline - time.monotonic()))
+     except asyncio.TimeoutError:
+-        raise HTTPException(504, _extension_timeout_message())
++        if not iq.accepted.is_set():
++            raise HTTPException(503, f"image_not_picked_up ({iq.stage}): запрос не передан в Google")
++        raise HTTPException(504, f"image_result_timeout ({iq.stage}): проверьте историю Холста до повтора")
+     finally:
+         pending_image_queries.pop(iq.query_id, None)
+         try:
+@@ -374,11 +452,15 @@ async def generate_image(prompt: str):
+
+
+ @app.post("/image_result/{query_id}")
+-async def post_image_result(query_id: str, payload: ImageResultPayload):
++async def post_image_result(query_id: str, payload: ImageResultPayload, request: Request):
+     iq = pending_image_queries.get(query_id)
+     if not iq:
+         raise HTTPException(404, "image query not found or expired")
+
++    if not iq.accepted.is_set() or (iq.ticket and request.headers.get("x-imagegen-ticket") != iq.ticket):
++        raise HTTPException(409, "image query not owned by this receiver")
++    if iq.event.is_set():
++        return {"status": "ok"}
+     iq.result = payload.model_dump()
+     iq.event.set()
+     return {"status": "ok"}
