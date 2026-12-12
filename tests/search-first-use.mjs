@@ -11,6 +11,11 @@ const metadata = kind => kind === "patents" ? /\b[A-Z]{2}\d[A-Z0-9._-]*\b/gu : /
 export function assess({kind,start,calls,answer,finish}) {
   const count = calls.length;
   if (!count || !answer) return {status:"interrupted",count};
+  // The host may print the entire MCP envelope or append {} after a good card.
+  // Grade what the user saw, even when the final answer itself is correct.
+  if (calls.some(({report})=>/^\s*[\[{]|\{\s*\}\s*$|"(?:structuredContent|isError|content)"\s*:/u.test(report))) {
+    return {status:"protocol_visible",count,totalSeconds:seconds(start,finish)};
+  }
   if (kind === "pool") {
     const {report,tool,at,received}=calls[0];
     const slots = text => [...new Set(text.match(/№\d+/gu) ?? [])].sort().join(",");
@@ -84,6 +89,10 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {
     console.log(r.kind,r.version,a.status,a.count,a.matched??0,a.resultSeconds??"—",a.totalSeconds??"—");
     if (a.status!=="first") process.exitCode=2;
     if (a.status==="first") {
+      for (const wrap of [report=>report+"{}",report=>report+"\n{}",report=>JSON.stringify({content:[{type:"text",text:report}]})]){
+        const calls=r.calls.map(c=>({...c,report:wrap(c.report)}));
+        assert.equal(assess({...r,calls}).status,"protocol_visible");
+      }
       if(r.kind==="pool") {
         assert.notEqual(assess({...r,answer:r.answer.replaceAll("№2","№3")}).status,"first");
         assert.notEqual(assess({...r,answer:r.answer.replace(/выбран\s+№0/iu,"выбран №1")}).status,"first");

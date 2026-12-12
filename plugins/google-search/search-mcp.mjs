@@ -6,10 +6,11 @@ import { bridgeHealth, bridgeSearch } from "./bridge-client.mjs";
 import { maxGoogleAccount, searchVisibilities } from "./bridge-contract.mjs";
 import { operations, searchReport } from "./report.mjs";
 import extension from "./extension/manifest.json" with { type: "json" };
-const version = "1.11.3";
+const version = "1.11.4";
 // Only a separately launched test process may expose machine-readable results.
 // In the desktop app a structured result creates a second, visible JSON panel.
 const testProtocol = process.env.CODEX_SEARCH_TEST_PROTOCOL === "1";
+const displayHint = "В Code Mode сохраните результат в r и выведите только text(r.content[0].text) один раз. Не печатайте объект r, JSON или дополнительные поля.";
 
 const guidance = {
   imagegen_unavailable: "Не удалось подключиться к расширению Google AI Mode для ImageGen.",
@@ -417,14 +418,14 @@ export function plugin(provider) {
         capabilities: { tools: {} },
         serverInfo: { name: id, title, version },
         instructions: "Для получения выдачи вызовите search с query. Если нужна лишь ссылка на поиск, достаточно search_link. Предварительные вызовы не нужны. " +
-          "Для отчёта задайте короткий заголовок report_title и пояснение comment. Покажите текст карточки один раз. " +
+          "Для отчёта задайте короткий заголовок report_title и пояснение comment. " + displayHint + " " +
           "При отказе или нехватке ссылок укажите, сколько получено. Адрес из собственного запроса не является находкой.",
       };
     }
     if (method === "ping") return {};
     if (method === "tools/list") {
       return { tools: Object.entries(tools).map(([name, { description, inputSchema }]) =>
-        ({ name, title: operations[name] + " · " + title, description, inputSchema,
+        ({ name, title: operations[name] + " · " + title, description: description + " " + displayHint, inputSchema,
           _meta: { "openai/toolInvocation/invoking": operations[name] + " · " + title,
             "openai/toolInvocation/invoked": title + " · отчёт готов" },
           annotations: { title: operations[name] + " · " + title, readOnlyHint: !["search", "refresh_accounts"].includes(name),

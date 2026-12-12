@@ -60,7 +60,10 @@ for (const id of ["google-search", "yandex-search"]) {
       assert.match(replies[1].tools.find(t=>t.name==="search_link").description,/без запроса к сайту/u);
       assert.ok(replies[2].content[0].text.includes("Версия плагина — "+packageVersion));
       if (automation) assert.equal(replies[3].structuredContent.bundled_extension_version,bundled);
-      for(const tool of replies[1].tools)assert.equal("output_format" in tool.inputSchema.properties,automation);
+      for(const tool of replies[1].tools){
+        assert.equal("output_format" in tool.inputSchema.properties,automation);
+        assert.ok(tool.description.includes("только text(r.content[0].text) один раз"));
+      }
       for(const [index,reply] of replies.slice(2).entries()){
         assert.equal("structuredContent" in reply,automation && index%2===1);
         assert.equal(reply.content.length,1);
