@@ -79,8 +79,9 @@ export async function directSearch(provider, address, args) {
       if (args.mode === "patents") return parsePatents(body, args.limit, (args.page ?? 1) - 1);
       return parsePage(args.mode, args.limit, body, target.href);
     }
-  } catch {
-    return failure(signal.aborted ? "direct_timeout" : "direct_unavailable");
+  } catch (error) {
+    const timedOut = signal.aborted || ["UND_ERR_CONNECT_TIMEOUT", "ETIMEDOUT"].includes(error.cause?.code);
+    return failure(timedOut ? "direct_timeout" : "direct_unavailable");
   }
   return failure("direct_unavailable");
 }

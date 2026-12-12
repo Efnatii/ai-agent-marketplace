@@ -163,4 +163,15 @@ const server = createServer(async (request, response) => {
   }
 });
 
+if (process.argv.includes("--on-demand")) {
+  let lastActive = Date.now();
+  const idle = setInterval(() => {
+    if (activePeers().length || jobs.size) lastActive = Date.now();
+    else if (Date.now() - lastActive >= 60_000) {
+      clearInterval(idle);
+      server.close();
+    }
+  }, 10_000);
+  idle.unref();
+}
 server.listen(port, "127.0.0.1", () => console.log(`Search bridge ${protocolVersion} on 127.0.0.1:${port}`));

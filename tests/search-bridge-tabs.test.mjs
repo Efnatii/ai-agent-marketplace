@@ -374,6 +374,30 @@ test("Shopping skips the help link before applying the limit and preserves the p
     "https://www.google.com/search?q=headphones&udm=28").results.length,0);
 });
 
+test("Google Shopping viewer cards keep the current price and label their source, even without a seller link", () => {
+  const url = "https://www.google.com/search?q=sneakers&udm=28";
+  const tile = '<div data-pid="6867759586498070865" data-cid="3077215883371331374"><product-viewer-entrypoint>' +
+    '<div class="gkQHve">Кеды Nike Air Force 1</div><div role="group">' +
+    '<span class="DzWaXc">5&nbsp;999,00&nbsp;₽</span><span class="DoCHT">9 999 ₽</span></div>' +
+    '<span class="WJMUdc">Sneaker Street</span><div role="button"></div>' +
+    '<a href="https://support.google.com/googleshopping/answer/9128904">Справка</a></product-viewer-entrypoint></div>';
+  const parse = html => excludeShoppingHelp(parsePage("shopping", 2, html, url + "&authuser=1&ved=abc"));
+  const result = parse(tile + tile + tile.replace("Nike Air Force 1", "New Balance 574"));
+  assert.equal(result.status, "ok");
+  assert.equal(result.results.length, 2);
+  assert.deepEqual(result.results[0], { title:"Кеды Nike Air Force 1", price:"5 999,00 ₽", merchant:"Sneaker Street", source_url:url });
+  const report = searchReport("search", "google-search", {}, { ...result, mode:"shopping" });
+  assert.match(report, /Sneaker Street · 5 999,00 ₽/u);
+  assert.match(report, /Выдача Google Покупок/u);
+  assert.doesNotMatch(report, /9 999|support\.google|authuser|ved=/u);
+  for (const invalid of [tile.replace("DzWaXc", "DoCHT"), tile.replace("5&nbsp;999,00&nbsp;₽", "Нет цены"),
+    tile.replace("WJMUdc", "unknown"), tile.replace("gkQHve", "unknown")]) {
+    assert.equal(parse(invalid).results.length, 0);
+  }
+  const fake = { ...result.results[0], source_url: "https://support.google.com/search?q=test&udm=28" };
+  assert.equal(excludeShoppingHelp({status:"ok",results:[fake]}).results.length,0);
+});
+
 test("Yandex refresh accepts an explicit, bounded slot only for Yandex", () => {
   const request = {mode:"refresh_accounts",provider:"yandex-search",limit:1,visibility:"visible"};
   assert.equal(bridgeJob({...request,yandex_account:0}),true);

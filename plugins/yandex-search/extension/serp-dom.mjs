@@ -166,6 +166,9 @@ export function extractResults(mode, limit, document = globalThis.document, addr
     for (const item of document.querySelectorAll(cards + ", a[href*='/shopping/product/']")) {
       if (item.matches("a") && item.parentElement?.closest(cards)) continue;
       const heading = item.querySelector("h3, h4, [role=heading], .tAxDx, .gkQHve, [itemprop=name]");
+      const price = text(item.querySelector(".DzWaXc") ?? item.querySelector("[itemprop=price], .a8Pemb, .T14wmb"), 70);
+      const merchant = text(item.querySelector(".WJMUdc, [itemprop=seller]"), 120);
+      let linked = false;
       const anchors = [...(item.matches(links) ? [item] : []), ...item.querySelectorAll(links)];
       for (const anchor of anchors) {
         const url = safeUrl(anchor.getAttribute("data-product-url") || anchor.getAttribute("href") || anchor.getAttribute("data-href"));
@@ -176,9 +179,21 @@ export function extractResults(mode, limit, document = globalThis.document, addr
         if (/^\/(?:aclk|pagead|search)(?:\/|$)/iu.test(target.pathname)) continue;
         const title = text(heading ?? anchor,250) || flatten(anchor.getAttribute("aria-label") ?? item.querySelector("img")?.alt,250);
         if (!title) continue;
-        const price = text(item.querySelector("[itemprop=price], .a8Pemb, .T14wmb"), 70);
-        add({ title, url, price, snippet: text(item, 450) });
+        add({ title, url, price, merchant, snippet: text(item, 450) });
+        linked = true;
         break;
+      }
+      // The product viewer can show an offer with only help links. Its catalog
+      // number is not a reliable public product URL. Keep the actual source.
+      if (!linked && item.matches("[data-pid][data-cid]") && item.querySelector("product-viewer-entrypoint") &&
+          text(heading, 250) && merchant && /\d/u.test(price) && location.searchParams.get("udm") === "28" &&
+          location.searchParams.get("q") && location.pathname === "/search" && location.hostname === "www.google.com") {
+        const source = new URL("https://www.google.com/search");
+        for (const key of ["q","udm","hl","gl","start"]) {
+          const value = location.searchParams.get(key);
+          if (value) source.searchParams.set(key, value);
+        }
+        add({ title: text(heading, 250), price, merchant, source_url: source.href });
       }
     }
   } else if (provider === "google" && ["images", "lens"].includes(mode)) {

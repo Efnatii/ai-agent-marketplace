@@ -25,13 +25,21 @@ const contract = join(ext,"bridge-contract.mjs");
 const original = await readFile(contract,"utf8");
 assert.match(original,/defaultPort = 15552/);
 await writeFile(contract,original.replace("defaultPort = 15552","defaultPort = "+port));
-const launch = name => spawn(process.execPath,[join(root,name)],{
-  env:{...process.env,CODEX_SEARCH_PORT:port}, windowsHide:true,stdio:["pipe","pipe","inherit"],
+const cold = process.argv.includes("--on-demand");
+const runtime = cold ? join(session,"runtime") : root;
+const env = { ...process.env, CODEX_SEARCH_PORT: port };
+if (cold) {
+  await cp(root,runtime,{recursive:true});
+  await cp(contract,join(runtime,"bridge-contract.mjs"));
+  delete env.CODEX_SEARCH_PORT;
+}
+const launch = name => spawn(process.execPath,[join(runtime,name)],{
+  env, windowsHide:true,stdio:["pipe","pipe","inherit"],
 });
-const relay=launch("relay.mjs");
+const relay=cold ? null : launch("relay.mjs");
 let context, server;
 try {
-  await Promise.race([once(relay.stdout,"data"),once(relay,"exit").then(()=>{throw Error("Relay closed")})]);
+  if(relay)await Promise.race([once(relay.stdout,"data"),once(relay,"exit").then(()=>{throw Error("Relay closed")})]);
   server=launch("server.mjs");
   const lines=createInterface({input:server.stdout});
   let next=0;
@@ -57,7 +65,7 @@ try {
     args:["--disable-extensions-except="+ext,"--load-extension="+ext,"--disable-background-networking",
       "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"],
   });
-  let current="first", switches=0, created=0, allowChange=true;
+  let current="first", switches=0, created=0, allowChange=true, delayed=false;
   context.on("page",()=>{created++});
   await context.route(/^https:\/\//,route=>{
     const address=new URL(route.request().url());
@@ -67,11 +75,23 @@ try {
       switches++;
       if(allowChange)current=target;
     }
-    const markup='<header><button aria-haspopup="menu" data-login="'+current+'" onclick="document.querySelector(\'nav\').hidden=false">Яндекс ID</button></header>'+
+    const markup=delayed ? '<div class="usermenu-portal"><a class="headline__personal-avatar" role="button" '+
+      'aria-label="Профиль, вход выполнен" aria-haspopup="true" aria-expanded="false" href="https://passport.yandex.ru/" '+
+      'onclick="event.preventDefault();this.setAttribute(\'aria-expanded\',\'true\');setTimeout(()=>document.querySelector(\'nav\').hidden=false,1300)">ID</a>'+
+      '<nav role="menu" hidden>'+["second","first"].map(login=>'<a role="menuitem" aria-label="Яндекс ID" '+
+        'href="https://ya.ru/?test='+login+'" aria-checked="'+(login===current)+'">'+login+'@example.org</a>').join("")+'</nav></div>' :
+      '<header><button aria-haspopup="menu" data-login="'+current+'" onclick="document.querySelector(\'nav\').hidden=false">Яндекс ID</button></header>'+
       '<nav role="menu" hidden>'+["first","second"].map(login=>'<a href="https://ya.ru/?test='+login+'" data-login="'+login+'" aria-current="'+(login===current)+'">'+login+'</a>').join("")+'</nav>';
     return route.fulfill({contentType:"text/html",body:"<!doctype html><html><body>"+markup+"</body></html>"});
   });
   const worker=context.serviceWorkers()[0]||await context.waitForEvent("serviceworker",{timeout:9000});
+  if (cold) {
+    assert.equal((await call("capabilities")).structuredContent.bridge.status,"bridge_unavailable");
+    const response=await call("refresh_accounts");
+    assert.equal(response.structuredContent.refresh_status,"ok");
+    assert.equal((await call("capabilities")).structuredContent.bridge.status,"ready");
+    console.log("The first refresh started the relay and connected to the extension");
+  }
   const menu=await context.newPage();
   await menu.goto(new URL("popup.html",worker.url()).href);
   menu.setDefaultTimeout(11000);
@@ -122,6 +142,28 @@ try {
   assert.equal(switches,3);
   assert.equal(current,"first");
   console.log("An unconfirmed change is reported once, never shown as successful");
+  delayed=true;
+  allowChange=true;
+  const retry=await call("refresh_accounts");
+  assert.equal(retry.structuredContent.refresh_status,"ok");
+  assert.equal(retry.structuredContent.current_account,0);
+  assert.equal(switches,3);
+  const selectedPortal=await call("refresh_accounts",{yandex_account:1});
+  assert.equal(selectedPortal.structuredContent.current_account,1);
+  assert.equal(selectedPortal.structuredContent.refresh_status,"ok");
+  assert.equal(switches,4);
+  assert.doesNotMatch(JSON.stringify(selectedPortal),/first|second|example\.org/u);
+  console.log("Delayed profile menu: active marker, stable numbers, one confirmed change");
+  if (cold) {
+    await context.close();
+    context=null;
+    for(let i=0;i<19;i++) {
+      if ((await call("capabilities")).structuredContent.bridge.status==="bridge_unavailable") break;
+      await sleep(5000);
+    }
+    assert.equal((await call("capabilities")).structuredContent.bridge.status,"bridge_unavailable");
+    console.log("The on-demand relay stopped after the browser disconnected");
+  }
 } finally {
   await context?.close();
   for(const proc of [server,relay])if(proc&&proc.exitCode===null)proc.kill();

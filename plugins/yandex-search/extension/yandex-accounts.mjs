@@ -6,10 +6,14 @@ export async function inspectProfiles(login, passive = false) {
   const byLogin = new Map();
   function profile(element) {
     if (!element) return;
-    const label = element.getAttribute("aria-label") || element.title || element.innerText || "";
-    const email = label.match(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/iu)?.[0];
+    const label = [element.getAttribute("aria-label"), element.title, element.innerText].filter(Boolean).join("\n");
+    const emails = new Set(label.match(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/giu));
+    if (emails.size > 1) return;
+    const email = [...emails][0];
+    const caption = element.querySelector(".UserID-Login, [class*='Account-Login'], [data-testid='user-login']");
     const handle = element.getAttribute("data-login") || element.getAttribute("data-user-login") ||
-      email?.split("@")[0] || label.match(/(?:Яндекс ID|Yandex ID|Аккаунт|Профиль|пользователь)[:\s]+([a-z0-9._-]+)/iu)?.[1];
+      email?.split("@")[0] || caption?.innerText?.trim() ||
+      label.match(/(?:Яндекс ID|Yandex ID|Аккаунт|Профиль|пользователь)[: \t]+([a-z0-9._-]+)/iu)?.[1];
     if (!handle || !/^[a-z0-9._-]{1,80}$/iu.test(handle)) return;
     const name = element.querySelector("[class*='Name'], [class*='name']")?.innerText?.trim() || handle;
     return { login: handle.toLowerCase(), name: name.slice(0, 100), email: email || "" };
@@ -22,7 +26,8 @@ export async function inspectProfiles(login, passive = false) {
     avatar = Array.from(document.querySelectorAll(
       "header [data-login], header [data-user-login], .legouser__current-account, .headline__personal-menu, .headline__personal-avatar, " +
       "[class*='UserPic'] a, [class*='UserPic'] button, a[aria-label*='Яндекс ID'], " +
-      "button[aria-label*='Яндекс ID'], [data-testid='user-pic'], .user-pic"
+      "button[aria-label*='Яндекс ID'], [data-testid='user-pic'], .user-pic, " +
+      ".usermenu-portal [aria-label^='Профиль, вход выполнен'][aria-haspopup], button.UserID-Account"
     )).find(shown);
     if (avatar) break;
     await wait(200);
@@ -36,15 +41,28 @@ export async function inspectProfiles(login, passive = false) {
   const primary = profile(avatar);
   if (primary) byLogin.set(primary.login, primary);
   const link = avatar.closest("a[href]");
-  if (!passive && (!link || link.getAttribute("href")?.startsWith("#") || link.matches("[aria-haspopup=true], [aria-haspopup=menu]"))) {
-    avatar.click();
-    await wait(850);
-  }
-  const entries = Array.from(document.querySelectorAll(
+  const menuEntries = () => Array.from(document.querySelectorAll(
     "[role=menu] [data-login], [role=dialog] [data-login], [class*='AccountSwitcher'] [data-login], " +
     ".legouser__account, .legouser__current-account, [class*='UserAccount'], [data-testid*='account-item'], " +
-    "[class*='AccountSwitcher'] [data-user-login], [class*='UserMenu'] [data-login], [role=menuitem][data-login]"
+    "[class*='AccountSwitcher'] [data-user-login], [class*='UserMenu'] [data-login], [role=menuitem][data-login], " +
+    ".usermenu-portal [data-login], .usermenu-portal [data-user-login], .UserID-Account[aria-current], " +
+    ".UserID-Menu [role=menuitem], .UserID-Menu [aria-current], .usermenu-portal [role=menuitem], " +
+    ".usermenu-portal [aria-current=true], [role=menu] [role=menuitem][aria-checked]"
   )).filter(shown);
+  if (!passive && avatar.getAttribute("aria-expanded") !== "true" &&
+      (!link || link.getAttribute("href")?.startsWith("#") || link.matches("[aria-haspopup=true], [aria-haspopup=menu]"))) {
+    avatar.click();
+    // The portal mounts asynchronously, sometimes after the avatar has finished loading.
+    for (let attempt = 0; attempt < 20; attempt++) {
+      await wait(200);
+      const entries = menuEntries();
+      if (entries.length && entries.some(e => profile(e) && (!login || profile(e).login === login))) {
+        await wait(250);
+        break;
+      }
+    }
+  }
+  const entries = menuEntries();
   let current = primary?.login;
   for (const entry of entries) {
     const item = profile(entry);
@@ -55,7 +73,10 @@ export async function inspectProfiles(login, passive = false) {
     }
   }
   if (!passive && login && current !== login) {
-    const target = entries.find(entry => profile(entry)?.login === login);
+    // A profile label alone is never permission to navigate an unrelated menu link.
+    const target = entries.find(entry => profile(entry)?.login === login &&
+      entry.matches("[data-login], [data-user-login], .legouser__account, [class*='UserAccount'], " +
+        "[data-testid*='account-item'], [role=menuitem][aria-checked=false]"));
     const control = target?.closest("button, a, [role=menuitem]") ?? target?.querySelector("button, a");
     const href = control?.closest("a[href]")?.href;
     if (control && (!href || /^https:\/\/(?:passport\.yandex\.(?:ru|com)|(?:id\.)?yandex\.ru|ya\.ru)\//u.test(href))) {

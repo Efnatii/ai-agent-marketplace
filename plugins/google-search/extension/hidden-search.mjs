@@ -104,19 +104,31 @@ async function renderedSearch(job, url) {
     return packet?.result;
   };
   try {
-    const loaded = await execute((address, id) => new Promise(resolve => {
+    const loaded = await execute((address, id, shopping) => new Promise(resolve => {
       if (new URL(address).origin !== location.origin) return resolve(false);
       const frame = document.createElement("iframe");
       frame.id = id;
       frame.tabIndex = -1;
       frame.setAttribute("aria-hidden", "true");
       frame.style.cssText = "position:fixed;left:-5000px;top:0;width:1024px;height:768px;opacity:0;pointer-events:none";
-      frame.onload = () => resolve(Boolean(frame.contentDocument));
-      frame.onerror = () => resolve(false);
+      let poll;
+      const finish = ready => {
+        clearTimeout(timeout);
+        clearInterval(poll);
+        resolve(ready);
+      };
+      const timeout = setTimeout(() => finish(false), 8500);
+      frame.onload = () => finish(Boolean(frame.contentDocument));
+      frame.onerror = () => finish(false);
+      // Product images may keep load pending after the offers have rendered.
+      if (shopping) poll = setInterval(() => {
+        const doc = frame.contentDocument;
+        if (doc?.location.origin === location.origin && doc.location.pathname === "/search" &&
+            doc.readyState !== "loading" && doc.querySelector("[data-pid][data-cid] .DzWaXc")) finish(true);
+      }, 200);
       frame.src = address;
       document.body.append(frame);
-      setTimeout(() => resolve(false), 8500);
-    }), [url, key]);
+    }), [url, key, job.mode === "shopping"]);
     if (!loaded) return unavailable;
     if (job.mode === "chat") {
       const answer = await execute(askAssistant, [job.prompt, job.limit, Boolean(job.conversation_id), key]);

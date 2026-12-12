@@ -5,7 +5,7 @@ import { directSearch, parsePage, suggestions } from "./direct.mjs";
 import { bridgeHealth, bridgeSearch } from "./bridge-client.mjs";
 import { maxGoogleAccount, searchVisibilities } from "./bridge-contract.mjs";
 import { operations, searchReport } from "./report.mjs";
-const version = "1.8.1";
+const version = "1.9.0";
 
 const guidance = {
   imagegen_unavailable: "Не удалось подключиться к расширению Google AI Mode для ImageGen.",
@@ -148,6 +148,11 @@ export function excludeShoppingHelp(output) {
   if (output.status !== "ok") return output;
   const results = output.results.filter(row => {
     try {
+      if (!row.url && row.source_url && row.merchant && row.title && /\d/u.test(row.price ?? "")) {
+        const source = new URL(row.source_url);
+        return source.origin === "https://www.google.com" && !source.username && !source.password &&
+          source.pathname === "/search" && source.searchParams.get("udm") === "28" && Boolean(source.searchParams.get("q"));
+      }
       const url = new URL(row.url);
       return /^https?:$/u.test(url.protocol) && !/^(?:accounts|policies|support|consent)\.google\./iu.test(url.hostname) &&
         !/^\/(?:aclk|search)(?:\/|$)/u.test(url.pathname);
@@ -201,7 +206,7 @@ export function plugin(provider) {
       } } : {}),
       async handle({ yandex_account }) {
         if (yandex_account !== undefined) {
-          const bridge = await bridgeHealth();
+          const bridge = await bridgeHealth(true);
           const fail = status => ({provider:id,status,results:[]});
           if (bridge.status !== "ready") return fail(bridge.status);
           const [major,minor] = (bridge.extension_version ?? "").split(".").map(Number);
@@ -242,7 +247,7 @@ export function plugin(provider) {
         const search_url = urlFor(args);
         const info = { provider: id, mode: args.mode, query: args.query, page: args.page, search_url };
         let visibility = args.visibility ?? "auto";
-        if (visibility === "auto" && (await bridgeHealth()).default_visibility === "direct") visibility = "direct";
+        if (visibility === "auto" && (await bridgeHealth(args.ai_mode_bridge !== "imagegen")).default_visibility === "direct") visibility = "direct";
         const accountKey = id === "google-search" ? "google_account" : "yandex_account";
         if (args.ai_mode_bridge && args.mode !== "ai_mode") throw new TypeError("Для выбора моста нужен режим ИИ Google.");
         if (args.ai_mode_bridge === "imagegen") {

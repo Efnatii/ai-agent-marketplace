@@ -88,12 +88,12 @@ function card(row, index, seen) {
   const site = address(row.url), image = address(row.image_url), source = address(row.source_url);
   const target = site ?? image ?? source ?? address(row.thumbnail_url);
   const name = compact(row.title) || target?.hostname || "Материал";
-  const details = [row.publication_number, row.publisher, row.publication_date ?? row.date, row.duration, row.price,
+  const details = [row.publication_number, row.publisher, row.publication_date ?? row.date, row.duration, row.merchant, row.price,
     row.width && row.height ? row.width + " × " + row.height : null, row.authors, row.inventor, row.assignee]
     .filter(Boolean).map(safe);
-  if (target && target.hostname !== name && !row.publisher) details.unshift(target.hostname.replace(/^www\./u, ""));
+  if (target && target.hostname !== name && !row.publisher && !row.merchant) details.unshift(target.hostname.replace(/^www\./u, ""));
   if (image && site) details.push(link("Оригинал", image));
-  const lines = [(index + 1) + ". " + link(name, target)];
+  const lines = [(index + 1) + ". " + (row.merchant && !site ? safe(name) : link(name, target))];
   if (details.length) lines.push("   " + details.join(" · "));
   const snippet = compact(row.snippet);
   if (snippet && snippet !== name && !seen.has(snippet)) {
@@ -193,6 +193,11 @@ export function searchReport(tool, provider, args, data) {
   }
   if (data.mode === "web" && results.some(r => !r.url && r.source_url)) {
     notes.push("Для части результатов страница указала только адрес сайта.");
+  }
+  if (data.mode === "shopping") {
+    const listing = results.find(row => !row.url && row.merchant && row.source_url);
+    if (listing) notes.push(link("Выдача Google Покупок", address(listing.source_url)) +
+      ". Для товаров без ссылки Google показал цену и магазин, но не дал прямой адрес предложения.");
   }
   if (tool === "search" && data.mode === "web" && results.length > 1 && !data.answer &&
       results.every(r=>r.url) && new Set(results.map(r=>address(r.url)?.hostname)).size === 1) {
