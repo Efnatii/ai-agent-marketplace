@@ -141,7 +141,8 @@ export function searchReport(tool, provider, args, data) {
     const available = data.browser_optional_modes.map(modeName).filter(Boolean);
     lines.push("", "Подключение", "• Мост — " + (bridgeNotes[bridge.status] ?? "Состояние неизвестно").toLowerCase() +
       (bridge.extension_version ? ", расширение " + bridge.extension_version : ""),
-      "• " + (bridge[key + "s"]?.length ? "Аккаунты — " : "") + slots(bridge[key + "s"], bridge[key]),
+      "• " + (bridge[key + "s"]?.length ? (google && !Number.isInteger(bridge[key]) ?
+        "Сохранённые аккаунты, выбор не подтверждён — " : "Аккаунты — ") : "") + slots(bridge[key + "s"], bridge[key]),
       "• По умолчанию — " + (access[bridge.default_visibility] ?? "Автоматически").toLowerCase());
     if (!google && bridge.profile_reader_version) {
       lines.push("• Модуль Яндекс ID — " + bridge.profile_reader_version +
@@ -157,9 +158,10 @@ export function searchReport(tool, provider, args, data) {
   if (tool === "refresh_accounts" && data.refresh_status) {
     const switched = args.yandex_account !== undefined && data.current_account === args.yandex_account;
     lines.push("", data.refresh_status === "ok" ? (switched ? "Выбран Яндекс ID №" + data.current_account : "Список обновлён") :
+      google && data.refresh_status === "blocked" ? "Google просит пройти проверку в браузере." :
       refreshNotes[data.refresh_status] ?? "Обновление не завершено.");
     if (data.accounts?.length) lines.push((data.refresh_status !== "ok" ? "Последний сохранённый список — " : "") +
-      slots(data.accounts, data.current_account));
+      slots(data.accounts, google && data.refresh_status !== "ok" ? undefined : data.current_account));
     return lines.join("\n");
   }
   if (tool === "search_link" && data.status === "ok") {

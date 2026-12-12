@@ -48,22 +48,25 @@ try{
     args:["--disable-extensions-except="+ext,"--load-extension="+ext,"--disable-background-networking",
       "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"]});
   context.on("page",()=>created++);
-  // No preexisting Google tab on first scan. Ten probes, three Google accounts,
-  // repeated display names, one duplicate login and six empty positions.
+  // No existing tab. Three accounts and a fourth position repeating the first.
+  let fault="";
   let people=["alpha","beta","gamma"],wrong=false,probes=0,searches=0;
   await context.route(/^https:\/\//,async route=>{
     const url=new URL(route.request().url());
     const render=markup=>route.fulfill({contentType:"text/html; charset=utf-8",body:"<!doctype html><body>"+markup+"</body>"});
     if(url.hostname!=="www.google.com")return route.abort();
-    if(url.pathname==="/"){await wait(850);return render("<h1>Google</h1>");}
-    if(url.pathname!=="/search")return route.abort();
+    if(url.pathname==="/"&&!url.searchParams.has("authuser")){await wait(850);return render("<h1>Google</h1>");}
     const idx=Number(url.searchParams.get("authuser"));
     const who=people[idx]??(idx===3?people[0]:undefined);
     const label=name=>name?'<a aria-label="Аккаунт Google: Alex ('+name+'@example.org)">A</a>':"";
-    if(url.searchParams.get("q")==="Google"){
+    if(url.pathname==="/"&&url.searchParams.has("authuser")&&!url.searchParams.has("q")){
       probes++;
+      if(fault==="blocked"&&idx===1)return route.fulfill({status:429,body:"Too Many Requests"});
+      if(fault==="unreadable")return render("<main>Loading</main>");
+      if(fault==="logout")return render('<a href="https://accounts.google.com/ServiceLogin">Войти</a>');
       return render('<header>'+label(who)+'</header>');
     }
+    if(url.pathname!=="/search")return route.abort();
     searches++;
     const rows=[1,2].map(n=>'<a href="https://example.org/'+who+'/'+n+'"><h3>Document '+n+'</h3></a>').join("");
     return render('<header>'+label(wrong?"other":who)+'</header><main id="search">'+rows+'</main>');
@@ -100,7 +103,7 @@ try{
     assert.equal(result.current_account,n);
     assert.ok(!JSON.stringify(packet).includes("@example.org"));
     await expectUI(n,login);
-    assert.equal(probes-queries,10);
+    assert.equal(probes-queries,4);
     assert.equal(created-start,expectedTabs);
     assert.deepEqual(original,context.pages().map(p=>p.url()));
     await log(expectedTabs?"cold scan":"refresh with existing tab",{selected:n,slots:result.accounts.length,probes:probes-queries,tabs:created-start});
@@ -124,8 +127,38 @@ try{
     await log(wrong?"wrong marker":force?"explicit override":"menu selection",{slot:n,visibility,status:result.status,tabs:created-start,count:result.results.length});
   };
   await refresh(0,"alpha",1);
+  assert.equal(searches,0,"Reading an account list must never submit a search");
   const external=await context.newPage();
   await external.goto("https://www.google.com/");
+  for(const [failure,status,steps] of [["blocked","blocked",2],["unreadable","failed",1]]){
+    fault=failure;
+    const start=probes;
+    const r=(await call("refresh_accounts",{})).structuredContent;
+    assert.equal(r.refresh_status,status);
+    assert.deepEqual(r.accounts,[0,1,2]);
+    assert.equal(probes-start,steps);
+    await popup.waitForFunction(()=>document.querySelector("#summary").hidden&&
+      document.querySelectorAll(".account-button:disabled").length===3);
+    assert.equal(await popup.locator(".account-button[aria-pressed=true]").count(),0);
+    const notice=await popup.locator("#notice").innerText();
+    assert.match(notice,/сохранённый список/iu);
+    assert.doesNotMatch(notice,/Яндекс/iu);
+    if(failure==="blocked"&&process.env.SEARCH_STALE_SCREEN)await popup.locator("body").screenshot({path:process.env.SEARCH_STALE_SCREEN});
+    const check=(await call("search",{query:"documentation",mode:"web",visibility:"hidden",google_account:1})).structuredContent;
+    assert.ok(["blocked","google_account_unavailable"].includes(check.status));
+    assert.equal(searches,0);
+    await log("preserved on "+failure,{status,probes:probes-start,accounts:r.accounts.length,searches});
+    fault="";
+    await refresh(0,"alpha",0);
+  }
+  fault="logout";
+  const signedOut=(await call("refresh_accounts",{})).structuredContent;
+  assert.equal(signedOut.refresh_status,"empty");
+  assert.deepEqual(signedOut.accounts,[]);
+  await popup.waitForFunction(()=>document.querySelector("#account-count").innerText==="0");
+  await log("confirmed sign-out",{accounts:0,searches});
+  fault="";
+  await refresh(0,"alpha",0);
   for(const n of [0,1,2,0]){
     await button(n).press("Enter");
     await expectUI(n,people[n]);

@@ -1,8 +1,8 @@
 import { allowedPage, bridgeJob, isAssistant, localEndpoint, protocolVersion } from "./bridge-contract.mjs";
-import { readerVersion, refreshYandexAccounts } from "./yandex-accounts.mjs?v=1.6.8";
-import { askAssistant, chatTarget, saveConversation } from "./assistant.mjs?v=1.6.8";
-import { scanGoogleAccounts } from "./google-accounts.mjs";
-import { searchWithoutTab, watchTabs, readPatentTab, needsThumbnails } from "./hidden-search.mjs?v=1.6.8";
+import { readerVersion, refreshYandexAccounts } from "./yandex-accounts.mjs?v=1.6.9";
+import { askAssistant, chatTarget, saveConversation } from "./assistant.mjs?v=1.6.9";
+import { scanGoogleAccounts } from "./google-accounts.mjs?v=1.6.9";
+import { searchWithoutTab, watchTabs, readPatentTab, needsThumbnails } from "./hidden-search.mjs?v=1.6.9";
 import { extractResults } from "./serp-dom.mjs?v=1.6.6";
 
 let endpoint = localEndpoint();
@@ -73,6 +73,10 @@ async function refreshGoogleAccounts(existingTabId) {
     }
     if (!ready) throw new Error("google_page_unavailable");
     const googleAccounts = await scanGoogleAccounts(tabId);
+    if (!Array.isArray(googleAccounts)) {
+      await chrome.storage.local.set({ googleRefreshStatus: googleAccounts.status === "blocked" ? "blocked" : "failed" });
+      return;
+    }
     if (!googleAccounts.length) {
       await chrome.storage.local.set({ googleAccounts: [], googleAccount: null, googleRefreshStatus: "empty" });
       return;
@@ -203,8 +207,12 @@ export async function search(job) {
   let expectedProfile;
   let profileRows;
   if (job.provider === "google-search") {
-    const { googleAccounts = [], googleAccount } = await chrome.storage.local.get(["googleAccounts", "googleAccount"]);
+    const { googleAccounts = [], googleAccount, googleRefreshStatus } =
+      await chrome.storage.local.get(["googleAccounts", "googleAccount", "googleRefreshStatus"]);
     account = job.google_account ?? googleAccount ?? undefined;
+    if (account !== undefined && ["blocked","failed","pending"].includes(googleRefreshStatus)) {
+      return { status: googleRefreshStatus === "blocked" ? "blocked" : "google_account_unavailable", results: [] };
+    }
     expectedProfile = googleAccounts.find(profile => profile.index === account)?.email?.toLowerCase();
     if (account !== undefined && !googleAccounts.some(profile => profile.index === account)) {
       return { status: "google_account_unavailable", results: [] };
@@ -282,9 +290,9 @@ async function poll() {
     const peer = known ?? crypto.randomUUID();
     if (!known) await chrome.storage.local.set({ peer });
     for (;;) {
-      const { enabled, googleAccounts = [], googleAccount, yandexAccounts = [], yandexAccount, yandexRefreshStatus,
+      const { enabled, googleAccounts = [], googleAccount, googleRefreshStatus, yandexAccounts = [], yandexAccount, yandexRefreshStatus,
         endpoint: savedEndpoint, visibility = "auto" } = await chrome.storage.local.get([
-          "enabled", "googleAccounts", "googleAccount", "yandexAccounts", "yandexAccount", "yandexRefreshStatus",
+          "enabled", "googleAccounts", "googleAccount", "googleRefreshStatus", "yandexAccounts", "yandexAccount", "yandexRefreshStatus",
           "endpoint", "visibility"]);
       const next = localEndpoint(savedEndpoint) ?? localEndpoint();
       if (next !== endpoint) {
@@ -298,7 +306,8 @@ async function poll() {
       try {
         const { job } = await post("/extension/poll", { peer, busy: busy || Boolean(accountRefresh),
           extensionVersion: chrome.runtime.getManifest().version, readerVersion,
-          googleAccounts: googleAccounts.map(account => account.index), googleAccount, visibility,
+          googleAccounts: googleAccounts.map(account => account.index),
+          googleAccount: googleRefreshStatus === "ok" ? googleAccount : undefined, visibility,
           yandexAccounts: yandexAccounts.map(account => account.index), yandexAccount, yandexRefreshStatus });
         if (job && !busy) void dispatch(peer, job, endpoint).catch(() => {});
         await chrome.action.setBadgeText({ text: "ON" });

@@ -41,8 +41,9 @@ async function renderAccounts() {
   const state = await chrome.storage.local.get(keys);
   if (id !== renderId) return;
   const accounts = state[keys[0]] ?? [];
-  const selected = accounts.find(account => account.index === state[keys[1]]);
   const status = state[keys[2]];
+  const stale = provider === "google" && ["blocked","failed"].includes(status);
+  const selected = !stale && accounts.find(account => account.index === state[keys[1]]);
   const focused = accountList.contains(document.activeElement) ? document.activeElement.dataset.index : null;
   for (const button of document.querySelectorAll("[data-provider]")) {
     button.setAttribute("aria-pressed", String(button.dataset.provider === provider));
@@ -68,19 +69,21 @@ async function renderAccounts() {
     empty: "Войдите в аккаунт и обновите список.",
     failed: provider === "google" ? "Не удалось обновить список. Откройте Google в этом браузере и нажмите «Обновить»." :
       "Не удалось обновить список. Проверьте вход в Яндекс ID и повторите попытку.",
-    blocked: "Яндекс просит пройти проверку. Откройте ya.ru и обновите список после проверки.",
+    blocked: provider === "google" ? "Пройдите проверку на странице Google и нажмите «Обновить»." :
+      "Яндекс просит пройти проверку. Откройте ya.ru и обновите список после проверки.",
     profile_page: "Браузер не открыл вкладку профиля. Откройте панель браузера и обновите список.",
     profile_ui: "Не удалось прочитать список Яндекс ID. Проверьте вход и обновите список.",
     switch_required: "Смените профиль в Яндекс ID и обновите список.",
   };
-  showMessage(messages[status] ?? (accounts.length ? "" : "Чтобы найти аккаунты, нажмите кнопку обновления."),
+  showMessage((stale && accounts.length ? "Показан сохранённый список. " : "") +
+    (messages[status] ?? (accounts.length ? "" : "Чтобы найти аккаунты, нажмите кнопку обновления.")),
     ["failed", "profile_page", "profile_ui", "blocked"].includes(status));
   accountList.replaceChildren(...accounts.map(account => {
     const row = create("button", "account-button");
     const { initial, name, email } = details(account);
     const active = selected === account;
     row.type = "button";
-    row.disabled = status === "pending";
+    row.disabled = status === "pending" || stale;
     row.title = name + " · " + email;
     row.dataset.index = String(account.index);
     row.setAttribute("aria-pressed", String(active));
