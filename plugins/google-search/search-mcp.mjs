@@ -5,7 +5,7 @@ import { directSearch, parsePage, suggestions } from "./direct.mjs";
 import { bridgeHealth, bridgeSearch } from "./bridge-client.mjs";
 import { maxGoogleAccount, searchVisibilities } from "./bridge-contract.mjs";
 import { operations, searchReport } from "./report.mjs";
-const version = "1.9.7";
+const version = "1.9.9";
 
 const guidance = {
   imagegen_unavailable: "Не удалось подключиться к расширению Google AI Mode для ImageGen.",
@@ -144,6 +144,46 @@ export function selectDocuments(output, args) {
     document_checks:checks };
 }
 
+// Adjacent citation chips have no whitespace in textContent. Split only whole
+// tokens made up of labels that match actual source hosts on this response.
+export function selectYandexOverview(output, limit) {
+  if (output.status !== "ok" || !Array.isArray(output.results)) return output;
+  const results = output.results.slice(0, limit);
+  if (!output.answer) return { ...output, results };
+  const labels = new Set();
+  for (const {title, url} of output.results) {
+    if (typeof title !== "string" || !title.includes(".")) continue;
+    try {
+      const host = new URL(url).hostname;
+      const name = title.replace(/\*$/u, "").toLowerCase();
+      if (name === host || name === host.replace(/^www\./u, "")) labels.add(title);
+    } catch { /* No matching hostname. */ }
+  }
+  const names = [...labels].sort((a,b) => b.length - a.length);
+  // The rendered widget repeats its sources after the rating control. Remove
+  // only a complete list, keeping the provider's notices and any body text.
+  const body = output.answer.replace(
+    / Оценить ответ (\d{1,2}) источник(?:а|ов)? (.+?) ((?:\*РКН: .+? )?ИИ может ошибаться — проверяйте важное\.)(?: Подробнее)?$/u,
+    (footer, count, list, notices) => {
+      const entries = list.split(" ");
+      if (entries.length !== Number(count) || !entries.every(item => labels.has(item))) return footer;
+      return "\n\n" + notices;
+    });
+  const answer = body.replace(/(\S+)( ?)/gu, (match, token, space, offset) => {
+    const parts = [];
+    for (let at = 0; at < token.length;) {
+      const label = names.find(name => token.startsWith(name, at));
+      if (!label) return match;
+      parts.push(label);
+      at += label.length;
+    }
+    if (parts.length < 2) return match;
+    const paragraph = space && /[А-ЯЁA-Z]/u.test(body[offset + match.length] ?? "");
+    return "(" + parts.join(", ") + ")" + (paragraph ? "\n\n" : space);
+  });
+  return { ...output, results, answer };
+}
+
 // A single Maps listing can link to its reviews, gallery and prices. These
 // actions must never occupy additional places in the result list.
 export function selectYandexPlaces(output, limit) {
@@ -276,8 +316,10 @@ export function plugin(provider) {
         }
         const filtered = id === "yandex-search" && args.mode === "images" && (args.file_type || args.image_orientation);
         const places = id === "yandex-search" && args.mode === "maps";
-        const requested = places ? 20 : filtered || documentChecks(args).length ? Math.min(20, args.limit + 8) : args.limit;
-        const selected = result => places ? selectYandexPlaces(result, args.limit) : filtered ? selectImages(result, args) :
+        const overview = id === "yandex-search" && args.mode === "ai_overview";
+        const requested = places || overview ? 20 : filtered || documentChecks(args).length ? Math.min(20, args.limit + 8) : args.limit;
+        const selected = result => overview ? selectYandexOverview(result, args.limit) :
+          places ? selectYandexPlaces(result, args.limit) : filtered ? selectImages(result, args) :
           args.mode === "shopping" ? excludeShoppingHelp(result) : selectDocuments(result,args);
         if (args.conversation_id && args.mode !== "chat") throw new TypeError("Для диалога используйте chat.");
         if (visibility === "direct") {
@@ -328,8 +370,10 @@ export function plugin(provider) {
         try {
           const filtered = id === "yandex-search" && args.mode === "images" && (args.file_type || args.image_orientation);
           const places = id === "yandex-search" && args.mode === "maps";
-          const output = parsePage(args.mode, places || filtered || documentChecks(args).length ? 20 : args.limit, html, search_url);
-          return { ...info, ...(places ? selectYandexPlaces(output, args.limit) : filtered ? selectImages(output, args) :
+          const overview = id === "yandex-search" && args.mode === "ai_overview";
+          const output = parsePage(args.mode, places || overview || filtered || documentChecks(args).length ? 20 : args.limit, html, search_url);
+          return { ...info, ...(overview ? selectYandexOverview(output, args.limit) :
+            places ? selectYandexPlaces(output, args.limit) : filtered ? selectImages(output, args) :
             args.mode === "shopping" ? excludeShoppingHelp(output) : selectDocuments(output,args)) };
         } catch { return unavailable("saved_page_error"); }
       },

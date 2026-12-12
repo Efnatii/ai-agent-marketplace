@@ -91,7 +91,8 @@ function card(row, index, seen) {
   const details = [row.publication_number, row.publisher, row.publication_date ?? row.date, row.duration, row.merchant, row.price,
     row.width && row.height ? row.width + " × " + row.height : null, row.authors, row.inventor, row.assignee]
     .filter(Boolean).map(safe);
-  if (target && target.hostname !== name && !row.publisher && !row.merchant) details.unshift(target.hostname.replace(/^www\./u, ""));
+  const host = target?.hostname.replace(/^www\./u, "");
+  if (host && host !== name && target.hostname !== name && !row.publisher && !row.merchant) details.unshift(host);
   if (image && site) details.push(link("Оригинал", image));
   const thumb = address(row.thumbnail_url);
   if (!image && thumb && site && site.href !== thumb.href) details.push(link("Превью", thumb));

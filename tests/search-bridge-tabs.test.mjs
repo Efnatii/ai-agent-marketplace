@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { bridgeJob } from "../plugins/google-search/bridge-contract.mjs";
 import { parsePage } from "../plugins/google-search/direct.mjs";
 import { parsePatents, patentRequest } from "../plugins/google-search/extension/patents.mjs";
-import { refineQuery, selectImages, selectDocuments, excludeShoppingHelp, selectYandexPlaces } from "../plugins/google-search/search-mcp.mjs";
+import { refineQuery, selectImages, selectDocuments, excludeShoppingHelp, selectYandexPlaces, selectYandexOverview } from "../plugins/google-search/search-mcp.mjs";
 import { googleAIOutput } from "../plugins/google-search/ai-mode.mjs";
 import { searchReport } from "../plugins/google-search/report.mjs";
 import { chatTarget, saveConversation } from "../plugins/google-search/extension/assistant.mjs";
@@ -370,6 +370,47 @@ test("Google image cards distinguish sources, lazy previews and real originals",
   assert.match(display,/только ссылка на страницу/);
   assert.equal(display.split("Оригинал").length,2);
   assert.doesNotMatch(display,/data:image/);
+});
+
+test("Yandex overview keeps adjacent source labels separate even with a single requested link", () => {
+  const results = [
+    {title:"science.mail.ru",url:"https://science.mail.ru/article"},
+    {title:"rbc.ru",url:"https://www.rbc.ru/story"},
+    {title:"ru.wikipedia.org*",url:"https://ru.wikipedia.org/wiki/Test"},
+  ];
+  const input = {status:"ok",results,mode:"ai_overview",
+    answer:"Про свет. science.mail.rurbc.ru Про волны. science.mail.ruru.wikipedia.org*"};
+  const out = selectYandexOverview(input, 1);
+  assert.equal(out.answer, "Про свет. (science.mail.ru, rbc.ru)\n\nПро волны. (science.mail.ru, ru.wikipedia.org*)");
+  assert.deepEqual(out.results, results.slice(0, 1));
+  assert.match(searchReport("search","yandex-search",{},out), /science\.mail\.ru, rbc\.ru/u);
+  assert.equal(input.results.length,3);
+});
+
+test("Yandex source labels never rewrite URLs, unknown tokens, single domains or failure messages", () => {
+  const results = [
+    {title:"a.ru",url:"https://a.ru"}, {title:"b.ru",url:"https://b.ru"},
+    {title:"c.ru",url:"https://other.ru"}, {title:"label",url:"bad"},
+    {title:"news",url:"https://news.ru"}
+  ];
+  const answer = "a.ru b.ru https://a.rub.ru a.rub.ru/foo a.rub.ruX a.ruc.ru a.runews (x, y) Пример";
+  assert.equal(selectYandexOverview({status:"ok",results,answer},5).answer,answer);
+  const error = {status:"blocked",answer:"a.rub.ru",results:[]};
+  assert.equal(selectYandexOverview(error,1),error);
+});
+
+test("Only a complete Yandex rating footer is removed and notices survive", () => {
+  const results = [{title:"a.ru",url:"https://a.ru"}, {title:"b.ru",url:"https://www.b.ru"}];
+  const notices = "*РКН: уведомление ИИ может ошибаться — проверяйте важное.";
+  const body = "Ответ. a.rub.ru Оценить ответ 2 источника a.ru b.ru " + notices + " Подробнее";
+  const clean = selectYandexOverview({status:"ok",results,answer:body,mode:"ai_overview"},2);
+  assert.equal(clean.answer, "Ответ. (a.ru, b.ru)\n\n" + notices);
+  const report = searchReport("search","yandex-search",{},clean);
+  assert.doesNotMatch(report,/\n   b\.ru/u);
+  assert.match(report,/https:\/\/www\.b\.ru/u);
+  for (const answer of [body.replace("2 источника","3 источника"),body.replace("a.ru b.ru","a.ru x.ru")]) {
+    assert.ok(selectYandexOverview({status:"ok",results,answer},1).answer.includes("Оценить ответ"));
+  }
 });
 
 test("Default report keeps the user explanation separate from service metadata", () => {
