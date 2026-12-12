@@ -52,6 +52,8 @@ sealed class Counter : Window
         return (flags & dwmCloakedShell) != 0;
     }
 
+    private bool exitBeforeDisplay;
+
     private void PrepareFirstFrame(Guid desktop)
     {
         WindowStartupLocation = WindowStartupLocation.Manual;
@@ -97,6 +99,7 @@ sealed class Counter : Window
             if (!GetWindowRect(handle, out staged) || staged.Left < monitorRight)
                 throw new InvalidOperationException("Could not verify the offscreen first frame.");
 
+            if (exitBeforeDisplay) ExitForStartupCheck(0);
             source.RemoveHook(protectPlacement);
             timer.Stop();
             if (!SetWindowPos(handle, IntPtr.Zero, 96, 96, 0, 0, NoActivate | NoSize | NoZOrder))
@@ -294,9 +297,19 @@ sealed class Counter : Window
         File.Move(path + ".tmp", path);
     }
 
+    private static void ExitForStartupCheck(int code)
+    {
+        string path = Environment.GetEnvironmentVariable("WINTAB_VISUAL_EXIT_RECEIPT");
+        if (String.IsNullOrEmpty(path)) throw new InvalidOperationException("Missing exit receipt.");
+        using (var current = Process.GetCurrentProcess())
+            File.WriteAllText(path, current.Id + " " + code);
+        Environment.Exit(code);
+    }
+
     [STAThread]
     private static void Main(string[] args)
     {
+        if (args.Length == 1 && args[0] == "--exit-before-window") ExitForStartupCheck(37);
         if (args.Length == 1 && args[0] == "--launch-child")
         {
             using (var current = Process.GetCurrentProcess())
@@ -317,6 +330,7 @@ sealed class Counter : Window
         RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.SoftwareOnly;
         var app = new Application();
         var window = new Counter();
+        window.exitBeforeDisplay = args.Length == 1 && args[0] == "--exit-before-display";
         var target = Environment.GetEnvironmentVariable("WINTAB_VISUAL_TARGET_DESKTOP");
         if (!String.IsNullOrEmpty(target))
         {

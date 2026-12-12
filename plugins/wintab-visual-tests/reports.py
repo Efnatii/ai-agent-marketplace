@@ -123,6 +123,23 @@ def resource_rows(data, *, usage=False):
         yield f"Пик памяти теста — {peak:.1f} МиБ · время ЦП — {seconds:.2f} с".replace(".", ",")
 
 
+def startup_exit(details):
+    if not isinstance(details, dict) or details.get("kind") != "startup_exit":
+        return None
+    phase = {
+        "starting": "при создании процесса",
+        "waiting_for_window": "в ожидании видимого окна",
+        "checking_window": "при поиске подходящего окна",
+        "checking_owner": "при проверке владельца окна",
+        "assigning_desktop": "при назначении стола",
+        "checking_desktop": "при проверке назначения стола",
+        "checking_display": "при проверке показа на тестовом столе",
+        "final_checks": "при итоговой проверке окна",
+    }.get(details.get("phase"), "до подтверждения готовности окна")
+    return (f'Запуск остановлен {phase}. Исходный процесс PID {details["launch_pid"]} завершился. '
+            f'Код выхода — {details["launch_exit_code"]}. Прошло {details["elapsed_ms"]} мс.')
+
+
 def rows(name, d, args):
     if name == "inspect_executable_launch":
         yield from executable(d)
@@ -173,7 +190,16 @@ def rows(name, d, args):
         if d["desktop_review_watch_alive"] is False:
             yield "Наблюдение за переключением столов остановлено"
         if d.get("launch_interruption"):
-            yield "Запуск был прерван. Проверьте оставшиеся процессы"
+            yield (startup_exit(d["launch_interruption"])
+                   or "Запуск был прерван. Проверьте оставшиеся процессы")
+            if d["launch_interruption"].get("kind") == "startup_exit":
+                first = d["launch_interruption"].get("first_window_ms")
+                if first is None:
+                    yield "До завершения процесса плагин не обнаружил видимого окна теста"
+                else:
+                    yield f"Первое видимое окно процесса теста обнаружено через {first} мс"
+                if d.get("test_tree_processes") == 0:
+                    yield "Окон этого дерева процессов больше нет"
         if d.get("operation_in_progress"):
             yield "Операция ещё выполняется"
         if d.get("process"):
@@ -243,7 +269,9 @@ def rows(name, d, args):
         yield from fields(d["result"])
     elif name == "capture":
         yield f'{d["label"]} · {d["Width"]} × {d["Height"]} пикс. · {d["Method"]}'
-        yield f'Кадр — {d["frame_id"]}'
+        yield f'Номер для сравнения — {d["frame_number"]}'
+        if d["frame_number"] == 2:
+            yield "Если окно и способ съёмки совпадают, вызовите compare_frames только с run_id"
     elif name == "capture_edge_page":
         yield f'{d["width"]} × {d["height"]} пикс. · координаты от 0 до 1'
     elif name == "compare_frames":
@@ -315,8 +343,14 @@ def report(name, d, args):
         if "ShellCloakAtPlacement" in d:
             details.append(f'• Маска скрытия при размещении — {d["ShellCloakAtPlacement"]}')
             details.append(f'• Запуск вне экрана подтверждён — {yes(d["OffscreenStartVerified"])}')
-    if name == "run_status" and d.get("launch_interruption"):
+        if d.get("FirstWindowMs") is not None:
+            details.append(f'• Первое видимое окно теста обнаружено через {d["FirstWindowMs"]} мс')
+            details.append(f'• Размещение подтверждено через {d["PlacementMs"]} мс')
+    if (name == "run_status" and d.get("launch_interruption")
+            and d["launch_interruption"].get("kind") != "startup_exit"):
         details.extend("• " + line for line in fields(d["launch_interruption"]))
+    if name == "capture":
+        details.append(f'• Полный идентификатор кадра — {d["frame_id"]}')
     if name in {"capture", "compare_frames"}:
         details.append(f'• Файл — {d["path"]}')
     if details:
@@ -338,6 +372,8 @@ def report(name, d, args):
 
 
 MESSAGES = {
+    "Timed out waiting for a visible window from the tracked test processes.": (
+        "Время ожидания подходящего окна истекло. Проверьте run_status и результат в приложении перед повтором."),
     "Foreground changed during the adapter action. Check the actual effect before retrying.": (
         "Фокус изменился во время команды. Она могла выполниться. Тест на паузе. "
         "Не повторяйте команду, не закрывайте окно и не снимайте паузу. Проверьте run_status и кадр "
@@ -362,7 +398,9 @@ MESSAGES = {
         "Тест на паузе. Продолжайте только после возврата пользователя и согласования с ним."),
     "Use a ready test run without a launched process.": "Нужен готовый тест без запущенного процесса.",
     "The test application did not advertise that action.": "Приложение не поддерживает это действие.",
-    "The frame ID is not in this run.": "Кадр не найден в этом тесте.",
+    "The frame ID is not in this run.": (
+        "Кадр не найден в этом тесте. Укажите номера кадров. Если снято ровно два кадра одного окна "
+        "одним способом, передайте только run_id."),
     "Minimum changed percent must not exceed the maximum.": "Минимум изменений не может превышать максимум.",
 }
 
@@ -416,7 +454,13 @@ class ReportingMCP(FastMCP):
                     ".".join(map(str, item["loc"])) for item in cause.errors(include_input=False))
             else:
                 message = str(cause or error)
-                reason = MESSAGES.get(message, message)
+                stopped = startup_exit(getattr(cause, "details", None))
+                if stopped:
+                    run_id = self.prepared.run_id if self.prepared else args.get("run_id")
+                    reason = (f"{stopped} Готовность окна не подтверждена. Не повторяйте запуск. "
+                              f"Для проверки окна и оставшихся процессов достаточно run_status для теста {run_id}.")
+                else:
+                    reason = MESSAGES.get(message, message)
             return failure(name, reason)
 
         if isinstance(response, CallToolResult):

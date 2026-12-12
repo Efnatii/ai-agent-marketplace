@@ -138,7 +138,7 @@ while ($null -ne ($line = [Console]::ReadLine())) {
     } catch {
         $failure = $_.Exception.GetBaseException()
         $response = @{ok = $false; error = $failure.Message}
-        if ($failure -is [TestDesktop+LaunchFocusFailure]) {
+        if ($failure -is [TestDesktop+LaunchFocusFailure] -or $failure -is [TestDesktop+LaunchExitFailure]) {
             $response.details = $failure.Details
         }
     }

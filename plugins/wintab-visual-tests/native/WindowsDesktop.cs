@@ -297,8 +297,10 @@ public static partial class TestDesktop
                 if (!ProcessIsRunning(process)) return false;
                 throw new Win32Exception(error, "Could not verify the window process session.");
             }
-            using (var worker = Process.GetCurrentProcess())
-                return session == worker.SessionId && ProcessIsRunning(process);
+            uint workerSession;
+            if (!ProcessIdToSessionId(GetCurrentProcessId(), out workerSession))
+                throw new Win32Exception(Marshal.GetLastWin32Error(), "Could not verify the worker session.");
+            return session == workerSession && ProcessIsRunning(process);
         }
     }
 
@@ -320,6 +322,9 @@ public static partial class TestDesktop
 
     [DllImport("kernel32.dll", SetLastError = true)]
     private static extern bool ProcessIdToSessionId(int pid, out uint session);
+
+    [DllImport("kernel32.dll")]
+    private static extern int GetCurrentProcessId();
 
     [DllImport("kernel32.dll", SetLastError = true)]
     private static extern uint WaitForSingleObject(SafeFileHandle handle, uint timeout);
@@ -799,6 +804,12 @@ public static partial class TestDesktop
         finally { SetThreadDpiAwarenessContext(previous); }
     }
 
+    public sealed class LaunchExitFailure : InvalidOperationException
+    {
+        internal LaunchExitFailure(string message, object details) : base(message) { Details = details; }
+        public object Details { get; private set; }
+    }
+
     public static object Launch(Guid active, Guid desktop, string executable, string[] arguments,
         string directory, string windowClass, int timeoutMs, string actionDirectory,
         IDictionary<string, string> environment, string[] clearEnvironmentPrefixes, Guid testJob, bool appContainer,
@@ -866,6 +877,10 @@ public static partial class TestDesktop
         bool awaitingShellCloak = false;
         uint? shellCloakBeforeRestore = null;
         IntPtr previousDpi = IntPtr.Zero;
+        var timer = new Stopwatch();
+        long? firstWindowMs = null;
+        int? candidatePid = null;
+        string phase = "starting";
         try
         {
             if (externalStaging)
@@ -886,10 +901,10 @@ public static partial class TestDesktop
             job = testJob == Guid.Empty ? null : TestProcessJob.Create(testJob, cpuLimitPercent);
             process = job == null ? Process.Start(info) : job.Start(info, Quote(executable), testJob,
                 appContainer, lessPrivilegedAppContainer, actionDirectory);
+            timer.Start();
             int launchPid = process.Id;
-            long launchStarted = job == null ? process.StartTime.ToUniversalTime().Ticks : 0L;
             launchIds.Add(launchPid);
-            var timer = Stopwatch.StartNew();
+            phase = "waiting_for_window";
             while (timer.ElapsedMilliseconds < timeoutMs)
             {
                 var processIds = job == null ? launchIds : job.ProcessIds();
@@ -920,7 +935,13 @@ public static partial class TestDesktop
                             confirmedBeforeShow = !IsWindowVisible(hiddenWindow);
                     }
                 }
-                var testWindows = WindowsOf(processIds.Contains).Select(hwnd => Describe(manager, hwnd, Owner(hwnd), true)).ToArray();
+                var handles = WindowsOf(processIds.Contains);
+                if (handles.Count > 0 && !firstWindowMs.HasValue)
+                {
+                    firstWindowMs = timer.ElapsedMilliseconds;
+                    phase = "checking_window";
+                }
+                var testWindows = handles.Select(hwnd => Describe(manager, hwnd, Owner(hwnd), true)).ToArray();
                 if (requireOffscreenStart)
                 {
                     foreach (var unplaced in testWindows.Where(candidate => candidate.Desktop != desktop))
@@ -939,12 +960,19 @@ public static partial class TestDesktop
                     var window = windows[0];
                     var hwnd = new IntPtr(window.Hwnd);
                     int pid = window.ProcessId;
+                    candidatePid = pid;
+                    phase = "checking_owner";
                     if (externalStaging && (!confirmedBeforeShow || hiddenWindow != hwnd))
                         throw new InvalidOperationException("The startup window appeared before hidden placement was verified.");
-                    using (var windowProcess = Process.GetProcessById(pid))
+                    // The launcher handle was acquired before resume. Avoid looking up that PID
+                    // again on the first frame. A child still needs its own handle and job check.
+                    if (pid != launchPid && job == null)
+                        throw new InvalidOperationException("Window ownership changed before placement.");
+                    using (var child = pid == launchPid ? null : Process.GetProcessById(pid))
                     {
+                        var windowProcess = child ?? process;
                         if (job != null) job.CheckMember(windowProcess);
-                        long started = job == null ? launchStarted : windowProcess.StartTime.ToUniversalTime().Ticks;
+                        long started = windowProcess.StartTime.ToUniversalTime().Ticks;
                         CheckProcess(pid, started);
                         foreground.Check(Fence(taskView, active, desktop).Foreground, "before_placement", launchIds);
                         if (!processIds.Contains(pid) || Owner(hwnd) != pid || !IsWindowVisible(hwnd) ||
@@ -958,6 +986,7 @@ public static partial class TestDesktop
                         }
                         if (window.Desktop != desktop)
                         {
+                            phase = "assigning_desktop";
                             try { MoveOwnWindow(shell, taskView, desktop, hwnd); }
                             catch (COMException e)
                             {
@@ -966,12 +995,14 @@ public static partial class TestDesktop
                                 continue;
                             }
                         }
+                        phase = "checking_desktop";
                         var observed = Describe(manager, hwnd, pid, true);
                         foreground.Check(Fence(taskView, active, desktop).Foreground, "after_placement", launchIds);
                         if (Owner(hwnd) != pid)
                             throw new InvalidOperationException("Window ownership changed during placement.");
                         if (observed.Desktop == desktop && !manager.IsWindowOnCurrentVirtualDesktop(hwnd))
                         {
+                            phase = "checking_display";
                             uint? shellCloakAtPlacement = null;
                             if (externalStaging)
                             {
@@ -1007,9 +1038,14 @@ public static partial class TestDesktop
                                     throw new InvalidOperationException("The startup window reached a monitor before the Shell cloaked it.");
                                 shellCloakAtPlacement = cloak;
                             }
+                            phase = "final_checks";
                             if (job != null) job.VerifyCpuLimit(cpuLimitPercent);
                             foreground.Check(Fence(taskView, active, desktop).Foreground, "placement_complete", launchIds);
+                            CheckProcess(pid, started);
+                            if (Owner(hwnd) != pid || !IsWindowVisible(hwnd))
+                                throw new InvalidOperationException("Window ownership changed during placement.");
                             return new { Window = observed, Started = started, LaunchProcessId = launchPid,
+                                FirstWindowMs = firstWindowMs, PlacementMs = timer.ElapsedMilliseconds,
                                 test_resources = job == null ? null : job.Resources(),
                                 ForegroundPreserved = true, AppContainerSid = appContainer ? job.ContainerSid.Value : null,
                                 LessPrivilegedAppContainer = lessPrivilegedAppContainer,
@@ -1028,10 +1064,26 @@ public static partial class TestDesktop
                 ? "The test window did not move onto a monitor after assignment to its desktop."
                 : "Timed out waiting for a visible window from the tracked test processes.");
         }
-        catch
+        catch (Exception failure)
         {
+            // Read only a confirmed exit from the retained handle, before our cleanup could
+            // cause one. An exited launcher with living children is not a failed test tree.
+            object exit = null;
+            if (process != null && !(failure is LaunchFocusFailure))
+            {
+                try
+                {
+                    if (process.HasExited && (job == null || job.ActiveProcesses() == 0))
+                        exit = new { kind = "startup_exit", phase = phase, launch_pid = process.Id,
+                            launch_exit_code = process.ExitCode, elapsed_ms = timer.ElapsedMilliseconds,
+                            first_window_ms = firstWindowMs, candidate_pid = candidatePid };
+                }
+                catch (InvalidOperationException) { }
+                catch (Win32Exception) { }
+            }
             if (job != null) TestProcessJob.Release(testJob, job.ContainerSid != null);
             else if (process != null && !process.HasExited) process.Kill();
+            if (exit != null) throw new LaunchExitFailure(failure.Message, exit);
             throw;
         }
         finally
