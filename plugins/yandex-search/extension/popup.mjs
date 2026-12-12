@@ -11,7 +11,7 @@ const providers = { google: "Google", yandex: "Яндекс" };
 const hints = {
   auto: "Обычный поиск идёт без вкладки. Ответы ИИ, чаты, Карты Google, Покупки и Lens открываются на экране.",
   visible: "Страница откроется в активной вкладке. После получения ответа мост закроет её.",
-  hidden: "Поиск не создаёт вкладок. Для AI Mode или чата заранее откройте Google, Алису или Gemini в этом профиле.",
+  hidden: "Новых вкладок не будет. Если ответ ИИ не загрузился, откройте страницу сервиса в этом профиле.",
   direct: "Плагин запросит публичную страницу без моста и входа. Для AI Mode, Gemini и Алисы нужен мост.",
 };
 let provider = "google";
@@ -42,7 +42,7 @@ async function renderAccounts() {
   if (id !== renderId) return;
   const accounts = state[keys[0]] ?? [];
   const status = state[keys[2]];
-  const stale = provider === "google" && ["blocked","failed"].includes(status);
+  const stale = ["blocked","failed","profile_ui","profile_page"].includes(status);
   const selected = !stale && accounts.find(account => account.index === state[keys[1]]);
   const focused = accountList.contains(document.activeElement) ? document.activeElement.dataset.index : null;
   for (const button of document.querySelectorAll("[data-provider]")) {

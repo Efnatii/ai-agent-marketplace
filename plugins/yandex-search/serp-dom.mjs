@@ -188,7 +188,8 @@ export function extractResults(mode, limit, document = globalThis.document, addr
       const url = safeUrl(anchor?.getAttribute("href")) ||
         (/^patent\/[a-z0-9._-]+(?:\/[a-z-]+)?$/iu.test(path ?? "") ? safeUrl("/" + path) : null);
       if (title && url && /^https:\/\/patents\.google\.com\/patent\//u.test(url)) {
-        add({ title, url, snippet: text(item.querySelector("[itemprop=abstract], .snippet, .abstract")) });
+        const number = new URL(url).pathname.match(/^\/patent\/([A-Z]{2}[A-Z0-9._-]*\d[A-Z0-9._-]*)(?:\/|$)/iu)?.[1];
+        add({ title, url, publication_number:number, snippet: text(item.querySelector("[itemprop=abstract], .snippet, .abstract")) });
       }
     }
   } else if (mode === "shopping") {

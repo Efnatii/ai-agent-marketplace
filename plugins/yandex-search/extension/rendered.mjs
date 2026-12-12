@@ -1,5 +1,5 @@
-import { extractResults } from "./serp-dom.mjs?v=1.7.0";
-import { askAssistant } from "./assistant.mjs?v=1.7.0";
+import { extractResults } from "./serp-dom.mjs?v=1.7.1";
+import { askAssistant } from "./assistant.mjs?v=1.7.1";
 
 // All DOM operations below run in the actual page, or its dedicated child frame.
 // Never re-submit when a navigation or a transport failure makes delivery uncertain.
@@ -64,9 +64,18 @@ async function continueMode(prompt, thread, profile, frameId, offscreen) {
     if (check()) return fail(check());
     if (input !== editor() || !input.isConnected || input.value !== prompt || last !== responses().at(-1))
       return fail("chat_write_failed");
+    // The compact embedded composer can omit the send button. Enter is
+    // scoped to its exact empty-before-write textarea. Never click afterwards.
+    if (frameId && input.matches("textarea.ITIRGe") && !input.disabled && !input.readOnly &&
+        !input.closest("[aria-disabled=true]") && doc.activeElement === input && i >= 2) {
+      const key = {key:"Enter",code:"Enter",keyCode:13,which:13,bubbles:true,cancelable:true,composed:true};
+      input.dispatchEvent(new win.KeyboardEvent("keydown",key));
+      input.dispatchEvent(new win.KeyboardEvent("keyup",key));
+      return {before};
+    }
     const buttons = [...doc.querySelectorAll("button[aria-label='Отправить'], button[aria-label='Send' i], " +
       "button[aria-label='Submit' i]")].filter(el=>shown(el) && !el.disabled && el.getAttribute("aria-disabled") !== "true");
-    if (buttons.length !== 1) continue;
+    if (buttons.length !== 1 || (frameId && i < 2)) continue;
     buttons[0].click();
     return {before};
   }

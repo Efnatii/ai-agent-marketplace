@@ -9,7 +9,7 @@ import { searchReport } from "../plugins/google-search/report.mjs";
 import { chatTarget, saveConversation } from "../plugins/google-search/extension/assistant.mjs";
 import { localEndpoint } from "../plugins/google-search/bridge-contract.mjs";
 import { resolveProfiles, refreshYandexAccounts } from "../plugins/google-search/extension/yandex-accounts.mjs";
-import { readPatentTab } from "../plugins/google-search/extension/hidden-search.mjs";
+import { boundedRead, readPatentTab } from "../plugins/google-search/extension/hidden-search.mjs";
 
 const activeOnly = new Error("extension-created tabs must be active");
 const scenario = {
@@ -37,6 +37,32 @@ globalThis.chrome = {
 const url = "https://www.google.com/search?q=Python";
 const { openSearchTab, search } = await import("../plugins/google-search/extension/worker.mjs");
 const { watchTabs } = await import("../plugins/google-search/extension/hidden-search.mjs");
+
+test("a suspended document cannot indefinitely block later requests", async () => {
+  await assert.rejects(boundedRead(new Promise(()=>{}),25),/render_timeout/);
+  assert.equal(await boundedRead(Promise.resolve("ready"),100),"ready");
+});
+
+test("a lost parser response after upgrade reuses HTML exactly once, with no second navigation", async t => {
+  const prior={tabs:chrome.tabs,scripting:chrome.scripting,runtime:chrome.runtime,offscreen:chrome.offscreen};
+  const get=chrome.storage.local.get;
+  t.after(()=>{Object.assign(chrome,prior);chrome.storage.local.get=get;});
+  let fetches=0,parses=0,closes=0;
+  chrome.storage.local.get=async()=>({});
+  chrome.tabs={query:async()=>[{id:6}]};
+  const page="https://yandex.ru/search/?text=Python";
+  chrome.scripting={executeScript:async()=>{fetches++;return [{result:{address:page,html:"<p>Python</p>"}}]}};
+  chrome.runtime={getURL:x=>"chrome-extension://test/"+x,getManifest:()=>({version:"1.7.1"}),getContexts:async()=>[],
+    sendMessage:async msg=>{
+      assert.equal(msg.html,"<p>Python</p>");
+      if(++parses===1)throw Error("receiving end does not exist");
+      return {status:"ok",results:[{url:"https://docs.python.org/"}]};
+    }};
+  chrome.offscreen={createDocument:async()=>{},closeDocument:async()=>{closes++}};
+  const r=await search({provider:"yandex-search",mode:"web",visibility:"hidden",url:page,limit:1});
+  assert.equal(r.status,"ok");
+  assert.deepEqual([fetches,parses,closes],[1,2,1]);
+});
 
 test("regular Chromium still uses an inactive tab", async () => {
   Object.assign(scenario, { failure: null, calls: [] });
@@ -155,7 +181,7 @@ test("Patents accepts a real record path and rejects placeholder links", () => {
     '"><a href="#"><h3>Solar cells</h3></a></state-modifier></search-result-item>';
   const result = parsePage("patents", 2, item("patent/../redirect") + item("patent/US9287431B2/en"),
     "https://patents.google.com/?q=solar+cells");
-  assert.deepEqual(result.results, [{ title: "Solar cells", url: "https://patents.google.com/patent/US9287431B2/en" }]);
+  assert.deepEqual(result.results, [{ title: "Solar cells", url: "https://patents.google.com/patent/US9287431B2/en", publication_number:"US9287431B2" }]);
 });
 
 test("Maps needs a resolved place, title and address for a single card", () => {

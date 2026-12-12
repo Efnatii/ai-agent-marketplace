@@ -1,10 +1,10 @@
-import { runRendered, resolveOffers } from "./rendered.mjs?v=1.7.0";
+import { runRendered, resolveOffers } from "./rendered.mjs?v=1.7.1";
 import { allowedPage, bridgeJob, isAssistant, localEndpoint, protocolVersion } from "./bridge-contract.mjs";
-import { readerVersion, refreshYandexAccounts } from "./yandex-accounts.mjs?v=1.7.0";
-import { chatTarget, saveConversation } from "./assistant.mjs?v=1.7.0";
-import { scanGoogleAccounts } from "./google-accounts.mjs?v=1.7.0";
-import { searchWithoutTab, watchTabs, readPatentTab, needsThumbnails } from "./hidden-search.mjs?v=1.7.0";
-import { extractResults } from "./serp-dom.mjs?v=1.7.0";
+import { readerVersion, refreshYandexAccounts } from "./yandex-accounts.mjs?v=1.7.1";
+import { chatTarget, saveConversation } from "./assistant.mjs?v=1.7.1";
+import { scanGoogleAccounts } from "./google-accounts.mjs?v=1.7.1";
+import { searchWithoutTab, watchTabs, readPatentTab, needsThumbnails } from "./hidden-search.mjs?v=1.7.1";
+import { extractResults } from "./serp-dom.mjs?v=1.7.1";
 
 let endpoint = localEndpoint();
 const watch = "search-bridge-poll";
@@ -102,7 +102,8 @@ async function searchTab(job, url, visibility) {
   }
   const actualVisibility = tab.active ? "visible" : "hidden";
   try {
-    const wait = job.mode === "ai_mode" ? 43500 : ["news","chat","patents"].includes(job.mode) ? 9500 : 23500;
+    const wait = job.mode === "ai_mode" ? 11500 : ["news","chat","patents"].includes(job.mode) ? 9500 :
+      job.mode === "shopping" ? 19500 : 23500;
     const deadline = Date.now() + wait;
     let view, retriedLoad = false, firstTiles;
     while (Date.now() < deadline) {
@@ -111,10 +112,24 @@ async function searchTab(job, url, visibility) {
       try { current = await chrome.tabs.get(tab.id); }
       catch {
         // No page interaction has happened yet. A host may register the tab late.
-        if (Date.now() < deadline - wait + 2000) continue;
+        if (Date.now() < deadline - wait + 6500) continue;
         return { status: "unavailable", results: [], visibility: actualVisibility };
       }
       if (!current.url || !allowedPage(job.provider, current.url)) continue;
+      if (current.status === "complete" && current.url === url.href && job.mode !== "chat" &&
+          job.mode !== "ai_mode" && !retriedLoad && !view) {
+        try {
+          const [probe] = await chrome.scripting.executeScript({target:{tabId:tab.id},
+            func:()=>Boolean(document.body)});
+          if (!probe?.result) continue;
+        } catch (error) {
+          if (/showing error page/iu.test(error?.message ?? "")) {
+            retriedLoad = true;
+            await chrome.tabs.update(tab.id, {url:url.href});
+          }
+          continue;
+        }
+      }
       if (job.mode === "chat" || job.mode === "ai_mode") {
         if (new URL(current.url).origin !== url.origin) {
           return { status: "sign_in_required", results: [], visibility: actualVisibility };

@@ -7,7 +7,7 @@ if (window !== top && location.ancestorOrigins.length === 1 &&
     port.onMessage.removeListener(run);
     try {
       if (new URL(address).origin !== location.origin) throw Error("wrong origin");
-      const {runRendered} = await import(chrome.runtime.getURL("rendered.mjs?v=1.7.0"));
+      const {runRendered} = await import(chrome.runtime.getURL("rendered.mjs?v=1.7.1"));
       const result = await runRendered(async (fn,args)=>fn(...args), job, address, null, true);
       port.postMessage(result);
     } catch {

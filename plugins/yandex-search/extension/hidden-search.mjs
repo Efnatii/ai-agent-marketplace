@@ -1,6 +1,6 @@
 import { allowedPage } from "./bridge-contract.mjs";
-import { extractResults } from "./serp-dom.mjs?v=1.7.0";
-import { runRendered } from "./rendered.mjs?v=1.7.0";
+import { extractResults } from "./serp-dom.mjs?v=1.7.1";
+import { runRendered } from "./rendered.mjs?v=1.7.1";
 import { parsePatents, patentRequest } from "./patents.mjs";
 
 const searchHosts = ["https://www.google.com/*", "https://news.google.com/*", "https://yandex.ru/*",
@@ -70,8 +70,8 @@ async function getDocument(url) {
   const [sameOrigin] = await getTabs(`${origin}/*`) ?? [];
   if (sameOrigin) {
     try {
-      const [packet] = await chrome.scripting.executeScript({ target: { tabId: sameOrigin.id },
-        func: loadDocument, args: [url] });
+      const [packet] = await boundedRead(chrome.scripting.executeScript({ target: { tabId: sameOrigin.id },
+        func: loadDocument, args: [url] }),9000);
       if (packet?.result) return packet.result;
     } catch {}
   }
@@ -82,10 +82,12 @@ async function getDocument(url) {
 async function ensureOffscreen() {
   if (typeof chrome.offscreen?.createDocument !== "function") return false;
   creating ??= (async () => {
-    const url = chrome.runtime.getURL("offscreen.html");
-    const contexts = await chrome.runtime.getContexts({ contextTypes: ["OFFSCREEN_DOCUMENT"], documentUrls: [url] });
-    if (!contexts.length) await chrome.offscreen.createDocument({
-      url: "offscreen.html",
+    const path = "offscreen.html?v=" + chrome.runtime.getManifest().version;
+    const url = chrome.runtime.getURL(path);
+    const contexts = await chrome.runtime.getContexts({ contextTypes: ["OFFSCREEN_DOCUMENT"] });
+    if (contexts.length && !contexts.some(c=>c.documentUrl === url)) await chrome.offscreen.closeDocument();
+    if (!contexts.some(c=>c.documentUrl === url)) await chrome.offscreen.createDocument({
+      url: path,
       reasons: ["DOM_PARSER", "IFRAME_SCRIPTING"],
       justification: "Read a search response without opening a browser tab",
     });
@@ -99,6 +101,16 @@ export function needsThumbnails(job, result) {
     result.results?.some(row => !row.image_url && !row.thumbnail_url);
 }
 
+// Browser pages can suspend their timers. Keep the deadline in the worker.
+export async function boundedRead(task, timeout) {
+  let timer;
+  try {
+    return await Promise.race([task, new Promise((_,reject)=>{
+      timer = setTimeout(()=>reject(new Error("render_timeout")),timeout);
+    })]);
+  } finally { clearTimeout(timer); }
+}
+
 async function renderedSearch(job, url) {
   const unavailable = { status: "hidden_render_unavailable", results: [] };
   const [tab] = await getTabs(new URL(url).origin + "/*") ?? [];
@@ -110,8 +122,13 @@ async function renderedSearch(job, url) {
     } catch { return unavailable; }
   }
   const key = "search-" + crypto.randomUUID();
-  const execute = async (func, args) => {
-    const [packet] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func, args });
+  const deadline = Date.now() + (["chat","ai_mode","ai_overview"].includes(job.mode) ? 51500 : 18500);
+  const execute = async (func, args, cleanup=false) => {
+    const remaining = cleanup ? 1200 : deadline - Date.now();
+    if (remaining <= 0) throw new Error("render_timeout");
+    const [packet] = await boundedRead(chrome.scripting.executeScript({
+      target:{tabId:tab.id}, func, args
+    }),remaining);
     return packet?.result;
   };
   try {
@@ -146,7 +163,7 @@ async function renderedSearch(job, url) {
   } catch {
     return unavailable;
   } finally {
-    await execute(id => document.getElementById(id)?.remove(), [key]).catch(() => {});
+    await execute(id => document.getElementById(id)?.remove(), [key], true).catch(() => {});
   }
 }
 
@@ -180,17 +197,24 @@ export async function searchWithoutTab(job, url) {
     }
     return { ...result, hidden_transport:transport };
   };
-  if (await ensureOffscreen()) {
+  // Only retry parsing an already fetched document. Interactive jobs never
+  // enter this loop. In particular a lost send acknowledgement is final.
+  for (let attempt=0; attempt<2 && chrome.offscreen?.createDocument; attempt++) {
     try {
-      const result = await chrome.runtime.sendMessage({ target: "search-offscreen", provider: job.provider,
-        mode: job.mode, limit: job.limit, address: page.address, html: page.html });
+      if (!await boundedRead(ensureOffscreen(),3000)) throw new Error("parser_start");
+      const result = await boundedRead(chrome.runtime.sendMessage({ target: "search-offscreen", provider: job.provider,
+        mode: job.mode, limit: job.limit, address: page.address, html: page.html }),4000);
       if (job.mode === "ai_overview" && ["loading", "javascript_required"].includes(result?.status)) return renderedSearch(job, url);
       if (job.provider === "google-search" && (result?.status === "javascript_required" ||
           (["maps", "shopping", "lens"].includes(job.mode) && result?.status === "loading"))) {
         return renderedSearch(job, page.address);
       }
       if (result) return enrich(result, "offscreen");
-    } catch {}
+    } catch { /* The parser may still be starting just after an upgrade. */ }
+    if (!attempt) {
+      await boundedRead(chrome.offscreen.closeDocument(),1300).catch(()=>{});
+      await new Promise(resolve=>setTimeout(resolve,200));
+    }
   }
   const [existing] = await getTabs(searchHosts) ?? [];
   if (existing) {

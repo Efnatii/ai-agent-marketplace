@@ -103,7 +103,10 @@ try{
       'document.querySelector("button").onclick=()=>{if(prior&&document.querySelector("textarea").value==="Какое слово?"){'+
       'fetch("/count");document.querySelector("textarea").value="";setTimeout(()=>{'+
       'u.searchParams.set("mstk","new-private");history.replaceState(null,"",u);'+
-      'document.body.insertAdjacentHTML("beforeend",'+JSON.stringify(turn("Белка"))+');},480);}};</script>');
+      'document.body.insertAdjacentHTML("beforeend",'+JSON.stringify(turn("Белка"))+');},480);}};'+
+      'if(window!==top && window.innerWidth>0){const send=document.querySelector("button");'+
+      'const submit=send.onclick;send.remove();document.querySelector("textarea").onkeydown=e=>{if(e.key==="Enter")submit()}}'+
+      '</script>');
   });
   site.listen(0,"127.0.0.1");
   await once(site,"listening");
