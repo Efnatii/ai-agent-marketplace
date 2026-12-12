@@ -2,6 +2,13 @@ function Find-ImageGenPython {
     if ($env:IMAGEGEN_PYTHON) {
         return $env:IMAGEGEN_PYTHON
     }
+    $codexDirectory = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
+    $managed = Join-Path $codexDirectory 'imagegen/venv'
+    if (Test-Path -LiteralPath (Join-Path $codexDirectory 'imagegen/settings.json') -PathType Leaf) {
+        $relative = if ([Environment]::OSVersion.Platform -eq [PlatformID]::Win32NT) { 'Scripts/python.exe' } else { 'bin/python' }
+        $interpreter = Join-Path $managed $relative
+        if (Test-Path -LiteralPath $interpreter -PathType Leaf) { return $interpreter }
+    }
     if ([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT) {
         return 'python3'
     }
