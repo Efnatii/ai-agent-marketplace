@@ -279,8 +279,11 @@ def launch_application(
         if prepared and prepared.binding:
             if run_id != prepared.run_id or not prepared.binding.alive():
                 raise DesktopError("Тестовая служба недоступна. Запуск отменён.")
-            overrides[PIPE_ENV] = prepared.binding.address
-            overrides[PID_ENV] = str(prepared.binding.owner.pid)
+            if prepared.exchange:
+                overrides[prepared.spec.test_exchange.client_variable] = prepared.exchange.channel.address
+            else:
+                overrides[PIPE_ENV] = prepared.binding.address
+                overrides[PID_ENV] = str(prepared.binding.owner.pid)
         adapter = folder / "io" / uuid4().hex[:16] if enable_action_adapter or private_action_queue else None
         if adapter:
             adapter.mkdir(parents=True)
@@ -516,6 +519,8 @@ def status_for_run(run_id, folder, record, *, busy):
         status.update(test_service_pid=prepared.binding.owner.pid,
                       test_service_alive=prepared.binding.alive(),
                       test_service_refused=prepared.binding.refused)
+        if prepared.exchange:
+            status["test_exchange"] = prepared.exchange.status()
     if record["desktop"] not in observed["Desktops"]:
         status["state"] = "desktop_removed"
     else:
@@ -750,9 +755,10 @@ def replace_native_edit_text(
     run_id: str, control_hwnd: int,
     text: Annotated[str, Field(max_length=4096)], hwnd: int | None = None,
 ) -> dict[str, Any]:
-    """Replace and read back a Win32 Edit without keyboard input. This verifies the field only.
+    """Replace and read back a Win32 Edit without keyboard input. This verifies the field.
 
-    Check the application's response separately. Do not retry on an unknown outcome.
+    An assigned exchange also counts service replies. Check the actual effect separately.
+    Never repeat a one-shot operation, including after a partial or uncertain result.
     """
     try:
         units = len(text.encode("utf-16-le")) // 2
@@ -764,8 +770,22 @@ def replace_native_edit_text(
         window = identity(record, hwnd)
         if not record["process"].get("native_edit_actions") or not record.get("test_job"):
             raise DesktopError("Launch a separate test instance with enable_native_edit_actions=true.")
-        check_test_service(folder, record)
-        outcome = run_native(folder, record, "replaceNativeEditText", window, control=control_hwnd, text=text)
+
+        def apply_edit():
+            return run_native(folder, record, "replaceNativeEditText", window, control=control_hwnd, text=text)
+
+        if prepared and prepared.exchange:
+            if window["hwnd"] != record["process"]["hwnd"]:
+                raise DesktopError("Доступно только основное тестовое окно.")
+            prepared.exchange.require_unused()
+            fields = run_native(folder, record, "listNativeEdits", window, limit=2)
+            if (fields["Truncated"] or len(fields["Controls"]) != 1
+                    or fields["Controls"][0]["Hwnd"] != control_hwnd):
+                raise DesktopError("Для этой операции нужно однозначно определить единственное поле ввода.")
+            outcome = prepared.exchange.edit(folder, record, text, apply_edit)
+        else:
+            check_test_service(folder, record)
+            outcome = apply_edit()
         note(folder, "replace_native_edit_text", outcome)
         return outcome
 

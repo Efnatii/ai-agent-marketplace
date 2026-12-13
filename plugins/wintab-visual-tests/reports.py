@@ -140,6 +140,26 @@ def startup_exit(details):
             f'Код выхода — {details["launch_exit_code"]}. Прошло {details["elapsed_ms"]} мс.')
 
 
+def exchange_rows(data):
+    exchange = data.get("test_exchange")
+    if not exchange:
+        return
+    state = exchange["state"]
+    if state == "waiting":
+        yield "Подготовлен один ввод. Повторная отправка запрещена."
+        return
+    if state == "running":
+        yield "Идёт обмен со службой. Дождитесь результата."
+        return
+    yield f'Подтверждённые ответы службы PID {exchange["service_pid"]} — {exchange["replies"]} из {exchange["expected"]}.'
+    if state == "exchanged":
+        yield "Проверьте результат в приложении. Ответ службы сам по себе не подтверждает сохранение."
+    elif state == "refused":
+        yield "Запрос отклонён до передачи данных службе. Не повторяйте ввод."
+    else:
+        yield "Часть данных могла сохраниться. Проверьте результат у получателя. Не повторяйте ввод."
+
+
 def rows(name, d, args):
     if name == "inspect_executable_launch":
         yield from executable(d)
@@ -171,6 +191,7 @@ def rows(name, d, args):
                 yield "Проверьте снимок и run_status. Не повторяйте запуск."
             elif d.get("test_service_pid"):
                 yield f'До запуска подтверждён PID тестовой службы — {d["test_service_pid"]}. Доставку проверьте отдельно.'
+                yield from exchange_rows(d)
             elif d["test_owner_verified_isolation"]:
                 yield "Организатор проверил отдельные данные и маршрут команд для теста."
             if not d.get("ExternalReview"):
@@ -194,6 +215,8 @@ def rows(name, d, args):
             yield f'Назначенная служба · PID {d["test_service_pid"]} · процесс работает — {yes(d["test_service_alive"])}'
             if d["test_service_refused"]:
                 yield "Проверка очереди не пройдена. Изменения заблокированы до конца сеанса."
+            else:
+                yield from exchange_rows(d)
         if (d.get("process") or {}).get("child_processes_blocked"):
             yield "При запуске Windows подтвердила запрет создания дочерних процессов в AppContainer."
         w = d["review_window"]
@@ -276,7 +299,10 @@ def rows(name, d, args):
     elif name == "replace_native_edit_text":
         yield f'Поле HWND {d["Hwnd"]} · замена подтверждена — {yes(d["Verified"])}'
         yield f'Длина текста в единицах UTF-16 — {d["Length"]}'
-        yield "Проверьте результат в приложении. Здесь проверен только текст поля."
+        if d.get("test_exchange"):
+            yield from exchange_rows(d)
+        else:
+            yield "Проверьте результат в приложении. Здесь проверен только текст поля."
     elif name == "adapter_actions":
         yield f'Отдельная очередь — {yes(d["private_action_queue"])}'
         yield f'Отмена ожидающих действий — {yes(d["pending_action_revocation"])}'

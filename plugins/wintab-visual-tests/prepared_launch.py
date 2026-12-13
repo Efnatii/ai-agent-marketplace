@@ -13,7 +13,7 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from desktop_backend import DesktopError, ROOT
-from service_binding import PID_ENV, PIPE_ENV, ServiceBinding, ServiceOwner
+from service_binding import PID_ENV, PIPE_ENV, ExchangePlan, ServiceBinding, ServiceOwner
 
 ENV = "WINTAB_VISUAL_PREPARED"
 OPEN = "launch_prepared_application"
@@ -35,6 +35,7 @@ class Assignment(BaseModel):
     verified_disposable: bool
     verified_isolated_inputs: bool
     test_service: ServiceOwner | None = None
+    test_exchange: ExchangePlan | None = None
     arguments: list[str] | None = Field(default=None, max_length=60)
     working_directory: str | None = None
     window_class: str | None = None
@@ -54,7 +55,7 @@ class Assignment(BaseModel):
 
     def launch_options(self):
         return self.model_dump(exclude={"name", "ticket", "desktop_id", "expires_at", "sha256",
-                                        "verified_disposable", "verified_isolated_inputs", "test_service"})
+                                        "verified_disposable", "verified_isolated_inputs", "test_service", "test_exchange"})
 
 
 @contextmanager
@@ -90,6 +91,7 @@ class PreparedLaunch:
         self.spec = spec
         self.run_id = None
         self.binding = None
+        self.exchange = None
         self.claim = ROOT / ".prepared" / (spec.ticket.hex + ".used")
         self.actions = []
         if spec.enable_native_edit_actions:
@@ -114,19 +116,33 @@ class PreparedLaunch:
             raise ValueError("A disposable test with verified background startup and isolated inputs is required.")
         if spec.test_service and any(k.upper() in (PIPE_ENV, PID_ENV) for k in spec.environment or {}):
             raise ValueError("The test service address and owner are managed by the server.")
+        if spec.test_exchange:
+            plan = spec.test_exchange
+            if (not spec.test_service or spec.ticket.version != 4 or not spec.enable_native_edit_actions
+                    or spec.private_action_queue or spec.verified_native_combos or spec.verified_uia_buttons
+                    or spec.appcontainer or spec.block_child_processes or spec.less_privileged_appcontainer
+                    or plan.client_variable.upper().startswith("WINTAB_")
+                    or any(k.upper() == plan.client_variable.upper() for k in spec.environment or {})
+                    or len(set(plan.requests)) != len(plan.requests)):
+                raise ValueError("Expected a single disposable edit test with an independent service and private channel.")
         return cls(spec)
 
     def bind_service(self):
         if self.spec.test_service is None:
             return
         try:
-            service = ServiceBinding(self.spec.test_service, self.spec.ticket)
+            plan = self.spec.test_exchange
+            service = ServiceBinding(self.spec.test_service, self.spec.ticket,
+                                     destination=plan.destination if plan else None)
             try:
                 service.check()
+                if plan:
+                    from prepared_exchange import PreparedExchange
+                    self.exchange = PreparedExchange(plan, self.spec.ticket, service)
             except BaseException:
                 service.close()
                 raise
-        except OSError:
+        except Exception:
             raise DesktopError("Не удалось подтвердить владельца тестовой очереди. EXE не запущен. "
                                "Не повторяйте запуск и не меняйте адрес.") from None
         self.binding = service
@@ -183,6 +199,8 @@ class PreparedLaunch:
                                    details=details) from None
         if self.binding:
             result["test_service_pid"] = self.binding.owner.pid
+            if self.exchange:
+                result["test_exchange"] = self.exchange.status()
             # The first request may happen before the window exists. Detect a
             # replacement during startup without losing access to the live run.
             if not result.get("ExternalReview"):

@@ -4,7 +4,7 @@ Opt in on a new endpoint only. Both endpoints need independently held process ha
 from hashlib import sha256
 import re
 from threading import Lock
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import pywintypes
 import win32api
@@ -49,10 +49,12 @@ def _finish(handle, status, operation, milliseconds, cancelled):
 class TestServiceChannel:
     """Reserve one fresh local name. Serve only the explicit, finite sequence of approved frames."""
 
-    def __init__(self, prefix, security):
+    def __init__(self, prefix, security, *, ticket=None):
         if not re.fullmatch(r"[a-zA-Z0-9._-]{1,100}", prefix) or security is None:
             raise ValueError("A local prefix and a test-user ACL are required")
-        self.token = uuid4().hex
+        if ticket is not None and (not isinstance(ticket, UUID) or ticket.version != 4):
+            raise ValueError("A fresh random ticket is required")
+        self.token = (ticket or uuid4()).hex
         self.address = r"\\.\pipe" + "\\" + prefix + self.token[:20]
         self._stop = win32event.CreateEvent(None, True, False, None)
         self._lock = Lock()
@@ -68,6 +70,15 @@ class TestServiceChannel:
 
     def cancel(self):
         win32event.SetEvent(self._stop)
+
+    def require_idle(self):
+        """A pre-existing client cannot supply the authorized action's first frame."""
+        try:
+            win32pipe.GetNamedPipeClientProcessId(self._listener)
+        except pywintypes.error as exc:
+            if exc.winerror == winerror.ERROR_NOT_FOUND:
+                return
+        raise ServiceRefused("The test pipe is already connected or its idle state is unknown")
 
     def __exit__(self, *_):
         self.cancel()
