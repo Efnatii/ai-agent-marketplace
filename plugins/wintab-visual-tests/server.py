@@ -38,7 +38,9 @@ start_hint = (
     f'Use launch_prepared_application with name "{prepared.spec.name}" to open the assigned test once. '
     'It selects an existing desktop and returns run_id. Do not start a separate run. '
     if prepared else
-    "Start with list_desktops. Copy the inactive desk's short code into begin_run(desktop_id). "
+    "Start with list_desktops. For Microsoft Edit or More use launch_console_test(program, desktop_id) "
+    "with the inactive desk code. Its MCP server owns the disposable file and the save_file action. "
+    "No project file is required. For other tests copy the short code into begin_run(desktop_id). "
     "Do not launch an unverified EXE. Check automatic updates and shared services even with a fresh profile. "
     "For verified single-process apps compatible with AppContainer, use block_child_processes=true. "
 )
@@ -56,6 +58,26 @@ mcp.prepared = prepared
 mcp.tool()(read_report)
 desktop_codes: dict[str, str] = {}
 desktop_codes_lock = Lock()
+terminal_runs: dict[str, PreparedLaunch] = {}
+
+
+def terminal_for(run_id):
+    if not isinstance(run_id, str):
+        return None
+    try:
+        return terminal_runs.get(str(UUID(run_id)))
+    except ValueError:
+        return None
+
+
+def host_for(record):
+    assignment = prepared or terminal_for(record["run_id"])
+    if assignment and assignment.run_id == record["run_id"]:
+        return assignment.hosted
+    return None
+
+
+mcp.terminal_for = terminal_for
 
 CpuLimit = Annotated[int, Field(
     strict=True, ge=1, le=100,
@@ -276,8 +298,9 @@ def launch_application(
             raise DesktopError("The previous test tree has not been cleared. Check its status and resume the run.")
         peer = prepared.peer if prepared else None
         pinned = {}
-        if prepared and prepared.hosted:
-            if run_id != prepared.run_id or parallel_launch_verified or not require_offscreen_start or not managed:
+        host = host_for(record)
+        if host:
+            if parallel_launch_verified or not require_offscreen_start or not managed:
                 raise DesktopError("Нужен назначенный запуск.")
         if peer:
             if parallel_launch_verified or not peer.intact():
@@ -286,8 +309,8 @@ def launch_application(
             pinned = dict(peerPid=identity_peer.pid, peerCreated=identity_peer.created)
         if not parallel_launch_verified:
             try:
-                if prepared and prepared.hosted:
-                    pinned = prepared.hosted.before_launch()
+                if host:
+                    pinned = host.before_launch()
                 native.call("inspectExecutableLaunch", executable=str(path), rejectMatches=True, **pinned)
             except DesktopError as error:
                 if isinstance(error.details, dict) and error.details.get("kind") == "startup_conflict":
@@ -332,7 +355,7 @@ def launch_application(
         record["process"] = {"pid": window["ProcessId"], "hwnd": window["Hwnd"],
                              "started": result["Started"], "launched": True,
                              "adapter": adapter.name if adapter else None}
-        if prepared and prepared.hosted:
+        if host:
             record["process"]["hosted_actions"] = True
         if private_action_queue:
             record["process"]["action_pipe"] = overrides["WINTAB_VISUAL_ACTION_PIPE"]
@@ -370,6 +393,50 @@ if prepared:
             with load_run(launch["run_id"]) as (folder, record):
                 launch["hosted"] = prepared.hosted.bind(folder, record, launch)
                 launch["prepared_actions"] = ["adapter_actions", "act"]
+        return launch
+
+
+else:
+    @mcp.tool()
+    def launch_console_test(
+        program: Literal["Microsoft Edit", "More"],
+        desktop_id: Annotated[UUID | Annotated[str, Field(pattern="^[a-fA-F0-9]{8}$")], Field(
+            description="Inactive desk code or UUID from list_desktops, never its position.")],
+    ) -> dict[str, Any]:
+        """Open a disposable Windows terminal exercise on an existing inactive desktop. No begin_run needed.
+
+        The server creates its own disposable document. No workspace file is needed.
+        In Microsoft Edit use act(type_code) then act(save_file). In More use act(next_page).
+        Use capture before and after the allowed act steps, compare_frames and close_window.
+        Never pass paths, commands or keys. Pause for a user visit and stop if the user takes over.
+        """
+        from console_test import Terminal
+        if not isinstance(desktop_id, UUID):
+            with desktop_codes_lock:
+                full_id = desktop_codes.get(desktop_id.lower())
+            if not full_id:
+                raise DesktopError("Неизвестный код стола. Получите актуальный код через list_desktops.")
+            desktop_id = UUID(full_id)
+        state = native.call("desktops")
+        if str(desktop_id) == state["Active"] or str(desktop_id) not in state["Desktops"]:
+            raise DesktopError("Выберите существующий неактивный стол из list_desktops.")
+        session = Terminal(program)
+        assignment = session.prepare(program, desktop_id)
+
+        def register(**options):
+            run = begin_run(**options)
+            terminal_runs[run["run_id"]] = assignment
+            return run
+
+        launch = assignment.open(program, register, launch_application)
+        with load_run(launch["run_id"]) as (folder, record):
+            try:
+                launch["hosted"] = assignment.hosted.bind(folder, record, launch)
+            except DesktopError:
+                raise DesktopError(f'Терминал не готов. Проверьте run_status для теста {launch["run_id"]}. '
+                                   'Не повторяйте запуск.') from None
+            launch["prepared_actions"] = ["adapter_actions", "act"]
+            launch["console_pid"] = session.child
         return launch
 
 
@@ -556,12 +623,15 @@ def status_for_run(run_id, folder, record, *, busy):
         status["desktop_name"] = desktop_name(record["desktop"])
         if observed["Active"] != record["active"] or review_held(folder, record) or watching is False:
             status["state"] = "paused"
-    if prepared and prepared.hosted and run_id == prepared.run_id:
+    host = host_for(record)
+    if host:
         if (record.get("launch_interruption") or {}).get("kind") == "startup_conflict":
             status["state"] = "launch_blocked"
-        elif prepared.hosted.phase == "closed" and not tree_processes and not status["process_alive"]:
+        elif host.phase in ("stopped", "uncertain") and status["state"] == "ready":
+            status["state"] = "host_stopped"
+        elif host.phase == "closed" and not tree_processes and not status["process_alive"]:
             status["state"] = "closed"
-        status["hosted"] = prepared.hosted.status(held=status["state"] != "ready" or not status["process_alive"])
+        status["hosted"] = host.status(held=status["state"] != "ready" or not status["process_alive"])
     return status
 
 
@@ -828,7 +898,7 @@ def replace_native_edit_text(
 def adapter_actions(run_id: str) -> dict[str, Any]:
     """Read the action IDs advertised by the running test instance."""
     with load_run(run_id) as (folder, record):
-        if prepared and prepared.hosted:
+        if host_for(record):
             hosted = status_for_run(run_id, folder, record, busy=False)["hosted"]
             return {"actions": hosted["actions"], "hosted": hosted}
         _, actions, supports_review = ready(folder, record)
@@ -849,10 +919,11 @@ async def act(
     before acting and the actual effect afterwards. Do not retry an uncertain action.
     """
     with load_run(run_id) as (folder, record):
-        if prepared and prepared.hosted:
+        host = host_for(record)
+        if host:
             if parameters:
                 raise DesktopError("Назначенное действие не принимает параметров.")
-            return await prepared.hosted.perform(folder, record, action)
+            return await host.perform(folder, record, action)
         check_test_service(folder, record)
         return await dispatch(folder, record, action, parameters or {}, wait_seconds)
 
@@ -901,7 +972,7 @@ def capture(
     with load_run(run_id) as (folder, record):
         frame_id = uuid4().hex
         path = folder / f"{frame_id}.png"
-        if prepared and prepared.hosted:
+        if host_for(record):
             backend = "windows_graphics_capture"
         during_review = record["state"] == "paused" or review_held(folder, record)
         if during_review:
@@ -1032,12 +1103,13 @@ def close_window(run_id: str, hwnd: int | None = None) -> dict[str, Any]:
     with load_run(run_id) as (folder, record):
         if not record["process"] or not record["process"]["launched"]:
             raise DesktopError("Only a window launched by this run can be closed through MCP.")
-        if prepared and prepared.hosted:
-            prepared.hosted.before_close(folder, record)
+        host = host_for(record)
+        if host:
+            host.before_close(folder, record)
         result = run_native(folder, record, "close", identity(record, hwnd))
         note(folder, "close", result)
-        if prepared and prepared.hosted:
-            prepared.hosted.after_close(folder, record, result)
+        if host:
+            host.after_close(folder, record, result)
         return result
 
 

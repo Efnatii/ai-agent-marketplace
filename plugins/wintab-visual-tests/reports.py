@@ -19,6 +19,7 @@ TITLES = {
     "begin_run": "Новый тест",
     "launch_application": "Запуск приложения",
     "launch_prepared_application": "Запуск подготовленного приложения",
+    "launch_console_test": "Тест программы в отдельном терминале",
     "launch_test_counter": "Запуск тестового счётчика",
     "launch_edge_page": "Открытие страницы в Edge",
     "attach_test_window": "Подключение тестового окна",
@@ -67,7 +68,8 @@ def window(w):
 
 def run(d):
     state = {"ready": "готов", "paused": "на паузе", "desktop_removed": "стол удалён",
-             "launch_blocked": "запуск заблокирован", "closed": "завершён"}
+             "launch_blocked": "запуск заблокирован", "closed": "завершён",
+             "host_stopped": "управление остановлено"}
     if startup_conflict(d.get("launch_interruption")):
         state["ready"] = "запуск заблокирован"
     elif d.get("parallel_peer_intact") is False:
@@ -216,20 +218,25 @@ def rows(name, d, args):
         for item in d["desktops"]:
             yield (desktop(item) + (" · активен" if item["id"] == d["active"] else "")
                    + f' · код {item["code"]}')
+        if not d.get("assigned_application"):
+            yield "Microsoft Edit и More — launch_console_test(program, desktop_id). Тестовый файл создаёт и сохраняет сам плагин."
     elif name == "begin_run":
         yield desktop(d)
         yield f'Активный стол сохранён — {yes(d["active_desktop_preserved"])}'
         if d.get("desktop_name_warning"):
             yield d["desktop_name_warning"]
         yield f'Тест — {d["run_id"]}'
-    elif name in {"launch_application", "launch_prepared_application", "launch_test_counter",
+    elif name in {"launch_application", "launch_prepared_application", "launch_test_counter", "launch_console_test",
                   "launch_edge_page", "attach_test_window"}:
         if d.get("ExternalReview"):
             yield "Пауза. Фокус перешёл на ранее открытое рабочее окно. Тестовое окно размещено отдельно."
             yield f'Проверьте run_status для теста {d["run_id"]}. Не повторяйте запуск и не закрывайте окно.'
-        if name == "launch_prepared_application":
+        if name in {"launch_prepared_application", "launch_console_test"}:
             yield f'{d["application"]} · {desktop(d)}'
             yield f'Тест — {d["run_id"]}'
+            if name == "launch_console_test":
+                yield f'Программа работает в отдельной консоли Windows · PID {d["console_pid"]}'
+                yield "Снимите окно до действия. Тест использует отдельный файл WinTab.txt."
             if d.get("hosted"):
                 yield from hosted_rows(d["hosted"])
             if d.get("test_service_refused"):
@@ -262,6 +269,8 @@ def rows(name, d, args):
         conflict = startup_conflict(d.get("launch_interruption"))
         if conflict:
             yield conflict
+        elif d.get("state") == "host_stopped":
+            yield "Проверьте окно. Не повторяйте запуск и ввод."
         elif d.get("hosted") and d.get("state") == "ready" and d.get("process_alive"):
             yield from hosted_rows(d["hosted"])
         if d.get("test_service_pid"):
@@ -452,7 +461,7 @@ def report(name, d, args):
             break
     if name == "list_desktops":
         details.extend(f'• Стол № {item["position"]} — {item["id"]}' for item in d["desktops"])
-    if name in {"launch_application", "launch_prepared_application", "launch_test_counter",
+    if name in {"launch_application", "launch_prepared_application", "launch_test_counter", "launch_console_test",
                 "launch_edge_page", "attach_test_window"}:
         details.append(f'• Стол — {d["Window"]["Desktop"]}')
         if "ShellCloakAtPlacement" in d:
@@ -575,6 +584,11 @@ class ReportingMCP(FastMCP):
         args = dict(arguments)
         mode = args.pop("output_format", "report")
         title = args.pop("title", "")
+        terminal = getattr(self, "terminal_for", lambda _: None)(args.get("run_id"))
+        if terminal and not terminal.allowed(name, args):
+            return failure(name, "Для этого запуска доступны только назначенные действия терминала и проверка результата.")
+        if name == "launch_console_test" and set(args) != {"program", "desktop_id"}:
+            return failure(name, "Укажите только program и desktop_id из list_desktops.")
         if self.prepared and not self.prepared.allowed(name, args):
             return failure(name, "Этот сеанс разрешает только назначенное приложение и его тест.")
         if mode not in ("report", "raw"):
