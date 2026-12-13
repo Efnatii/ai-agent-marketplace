@@ -77,7 +77,7 @@ while ($null -ne ($line = [Console]::ReadLine())) {
                     $overrides, [string[]]$request.clearEnvironmentPrefixes, [Guid]$request.testJob,
                     [bool]$request.appContainer, [bool]$request.parallelLaunchVerified, [bool]$request.requireOffscreenStart,
                     [int[]]$request.hiddenMinSize, [bool]$request.lessPrivilegedAppContainer, [int]$request.cpuLimitPercent,
-                    $externalReviewHold)
+                    $externalReviewHold, [bool]$request.blockChildProcesses)
             }
             'testTreeStatus' { [TestDesktop]::TestTreeStatus([Guid]$request.testJob, [bool]$request.appContainer, [bool]$request.release) }
             'testTreeProcesses' { [TestDesktop]::TestTreeProcesses([Guid]$request.testJob, [bool]$request.appContainer) }

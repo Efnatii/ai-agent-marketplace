@@ -36,6 +36,8 @@ start_hint = (
     'It selects an existing desktop and returns run_id. Do not start a separate run. '
     if prepared else
     "Start with list_desktops. Copy the inactive desk's short code into begin_run(desktop_id). "
+    "Do not launch an unverified EXE. Check automatic updates and shared services even with a fresh profile. "
+    "For verified single-process apps compatible with AppContainer, use block_child_processes=true. "
 )
 mcp = ReportingMCP(
     "WinTab Visual Tests",
@@ -160,7 +162,8 @@ def launch_application(
     executable: str,
     background_start_confirmed: Annotated[bool, Field(
         description="Confirm that this launch configuration has been verified to preserve foreground and "
-                    "keep startup commands, data, and IPC separate from the working instance."
+                    "keep startup commands, updates, installation files, data, and IPC separate from the working "
+                    "instance. A fresh profile alone is insufficient. Leave false when uncertain."
     )],
     arguments: Annotated[list[str], Field(max_length=60)] | None = None,
     working_directory: str | None = None,
@@ -209,19 +212,26 @@ def launch_application(
                     "existing working window on the same desktop, finish placement and pause for review. "
                     "Do not act, retry, close or resume automatically when ExternalReview is present."
     )] = False,
+    block_child_processes: Annotated[bool, Field(
+        description="For a verified single-process EXE, require Windows to block direct child creation before "
+                    "execution. Implies disposable AppContainer and offscreen startup. Does not stop writes "
+                    "by the app itself or requests to existing services. Never retry with weaker settings."
+    )] = False,
 ) -> dict[str, Any]:
     """Start a verified separate test EXE and move its window to Win+Tab.
 
     Startup is blocked if the same EXE is running or a candidate process could
     not be identified. Parallel launches require an independently tested route.
-    A Job Object tracks test processes and descendants. AppContainer adds a
-    disposable Windows profile for compatible executables.
+    For a compatible single-process app, block_child_processes=true starts it
+    in a disposable AppContainer with direct child creation blocked by Windows.
+    Check writes to the installation and calls to existing services separately.
     """
     if not background_start_confirmed:
         raise DesktopError("Use an application or test build with a verified background startup and isolated inputs.")
+    appcontainer = appcontainer or less_privileged_appcontainer or block_child_processes
+    require_offscreen_start = require_offscreen_start or block_child_processes
     if pause_on_external_focus and (not require_offscreen_start or parallel_launch_verified):
         raise DesktopError("Для паузы при смене рабочего окна нужен запуск вне экрана без параллельного запуска.")
-    appcontainer = appcontainer or less_privileged_appcontainer
     if hidden_window_min_size is not None and (
         not require_offscreen_start or not window_class or min(hidden_window_min_size) <= 0
     ):
@@ -283,6 +293,7 @@ def launch_application(
                             timeoutMs=wait_seconds * 1000, actionDirectory=str(adapter) if adapter else None,
                             environment=overrides, clearEnvironmentPrefixes=prefixes,
                             testJob=record.get("test_job", ZERO), appContainer=appcontainer,
+                            blockChildProcesses=block_child_processes,
                             cpuLimitPercent=cpu_limit_percent,
                             parallelLaunchVerified=parallel_launch_verified, requireOffscreenStart=require_offscreen_start,
                             hiddenMinSize=hidden_window_min_size, lessPrivilegedAppContainer=less_privileged_appcontainer,
@@ -301,6 +312,8 @@ def launch_application(
             record["process"]["native_combos"] = native_combos
         if appcontainer:
             record["process"]["appcontainer_sid"] = result["AppContainerSid"]
+        if block_child_processes:
+            record["process"]["child_processes_blocked"] = result["ChildProcessesBlocked"]
         if less_privileged_appcontainer:
             record["process"]["less_privileged_appcontainer"] = True
         if result.get("ExternalReview"):

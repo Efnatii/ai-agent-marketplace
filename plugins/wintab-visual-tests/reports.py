@@ -170,6 +170,9 @@ def rows(name, d, args):
                 yield "Организатор проверил отдельные данные и маршрут команд для теста."
             if not d.get("ExternalReview"):
                 yield "Действия — " + (", ".join(d["prepared_actions"]) or "только наблюдение")
+        if d.get("ChildProcessesBlocked"):
+            yield "AppContainer · Windows подтвердила запрет создания дочерних процессов."
+            yield "Общие службы и запись самим приложением проверяются отдельно."
         yield window(d["Window"])
         if "ForegroundPreserved" in d:
             yield f'Фокус сохранён — {yes(d["ForegroundPreserved"])}'
@@ -182,6 +185,8 @@ def rows(name, d, args):
         yield from resource_rows(d)
     elif name == "run_status":
         yield run(d)
+        if (d.get("process") or {}).get("child_processes_blocked"):
+            yield "При запуске Windows подтвердила запрет создания дочерних процессов в AppContainer."
         w = d["review_window"]
         if w:
             location = "свёрнуто" if w["minimized"] else (
@@ -396,6 +401,14 @@ MESSAGES = {
     "Could not set the test job CPU limit.": "Windows отказала в установке лимита ЦП. Приложение не запускалось.",
     "Could not read the test job CPU limit.": "Windows не вернула лимит ЦП. Проверьте состояние теста.",
     "Windows did not confirm the requested test job CPU limit.": "Windows не подтвердила лимит ЦП. Запуск остановлен.",
+    "Could not restrict direct child process creation.": (
+        "Windows отклонила запрет создания дочерних процессов. Не ослабляйте настройки при повторе."),
+    "Could not read the child process policy.": (
+        "Windows не вернула политику дочерних процессов. Проверьте run_status. Не повторяйте запуск без защиты."),
+    "Windows did not confirm the requested child process restriction.": (
+        "Windows не подтвердила запрет создания дочерних процессов. Проверьте run_status. Не ослабляйте настройки."),
+    "Expected the original single-process test window.": (
+        "Окно принадлежит другому процессу. Проверьте run_status до новых действий."),
     "An existing absolute path to the test EXE is required.": "Укажите полный путь к существующему файлу .exe.",
     "Invalid run ID.": "Проверьте идентификатор теста.",
     "This server does not own the run.": (
