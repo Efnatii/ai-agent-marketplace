@@ -25,7 +25,8 @@ def capture_graphics(folder, record, window, path, *, during_review=False):
         image = Path(scratch) / "capture.png"
         try:
             completed = subprocess.run(
-                [str(powershell), "-NoLogo", "-NoProfile", "-NonInteractive", "-Mta", "-File", str(script),
+                [str(powershell), "-NoLogo", "-NoProfile", "-NonInteractive", "-Mta",
+                 "-ExecutionPolicy", "RemoteSigned", "-File", str(script),
                  "-WindowHandle", str(window["hwnd"]), "-ExpectedPid", str(window["processId"]),
                  "-ExpectedStarted", str(window["started"]), "-ExpectedDesktop", window["desktop"],
                  "-PngPath", str(image), "-EncoderDirectory", scratch],

@@ -25,9 +25,9 @@ async def run(args):
     folder.mkdir(parents=True, exist_ok=False)
     exe = wpf_fixture(ROOT, folder)
     config = load(package / ".mcp.json")["mcpServers"]["wintab"]
-    uv = shutil.which(config["command"])
-    if not uv:
-        raise RuntimeError("The server manifest requires uv on PATH.")
+    launcher = shutil.which(config["command"])
+    if not launcher:
+        raise RuntimeError(f"Cannot find {config['command']} on PATH.")
     env = dict(os.environ, WINTAB_VISUAL_ROOT=str(folder / "runs"))
     env.pop("WINTAB_VISUAL_PREPARED", None)
     prepared = args.case == "prepared"
@@ -38,7 +38,7 @@ async def run(args):
                           desktop_id=target, sha256=hashlib.sha256(Path(exe).read_bytes()).hexdigest(),
                           verified_disposable=True, verified_isolated_inputs=True, arguments=["--exit-before-window"])
         env["WINTAB_VISUAL_PREPARED"] = json.dumps(assignment)
-    params = StdioServerParameters(command=uv, args=config["args"], cwd=str(package), env=env)
+    params = StdioServerParameters(command=launcher, args=config["args"], cwd=str(package), env=env)
     result = dict(version=load(package / ".codex-plugin/plugin.json")["version"],
                   desktop=target, active=active, name=args.name, case=args.case, checks=[], passed=False)
     counts = dict(samples=0, cursor_changes=0, foreground_pids=set(), desks=set())
