@@ -398,6 +398,9 @@ MESSAGES = {
     "Windows did not confirm the requested test job CPU limit.": "Windows не подтвердила лимит ЦП. Запуск остановлен.",
     "An existing absolute path to the test EXE is required.": "Укажите полный путь к существующему файлу .exe.",
     "Invalid run ID.": "Проверьте идентификатор теста.",
+    "This server does not own the run.": (
+        "Тест недоступен на этом сервере. Подключитесь к исходному серверу и проверьте list_active_runs. "
+        "Не повторяйте запуск."),
     "Unknown run ID.": "Тест не найден. Проверьте список открытых тестов.",
     "Select an inactive test desktop.": "Выберите неактивный тестовый стол.",
     "The selected desktop no longer exists. Read list_desktops again.": "Стол удалён. Обновите список столов.",

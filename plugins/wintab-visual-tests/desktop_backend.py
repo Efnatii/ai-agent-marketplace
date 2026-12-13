@@ -12,7 +12,11 @@ from uuid import UUID, uuid4
 
 from review_hold import review_held, review_hold_path, visit_hold_path
 
-ROOT = Path(os.environ.get("WINTAB_VISUAL_ROOT") or Path(os.environ.get("LOCALAPPDATA", "~")).expanduser() / "WinTabVisualTests")
+_configured_root = os.environ.get("WINTAB_VISUAL_ROOT")
+ROOT = Path(_configured_root or Path(os.environ.get("LOCALAPPDATA", "~")).expanduser() / "WinTabVisualTests")
+# Older default servers resolve IDs directly below ROOT. Keep their live
+# records in place, and the prepared-launch ticket directory unchanged.
+RUN_ROOT = ROOT if _configured_root else ROOT / "runs"
 ZERO = str(UUID(int=0))
 HERE = Path(__file__).resolve().parent
 
@@ -99,6 +103,21 @@ class WindowsDesktop:
 native = WindowsDesktop()
 atexit.register(native.stop)
 
+# One MCP server owns its runs. Clients of a persistent server intentionally
+# share this registry. A second process reading the same root does not.
+_owned_runs: dict[str, None] = {}
+_owner_lock = threading.Lock()
+
+
+def register_run(run_id):
+    with _owner_lock:
+        _owned_runs[run_id] = None
+
+
+def owned_run_ids():
+    with _owner_lock:
+        return tuple(_owned_runs)
+
 
 def save(folder, record):
     transient = folder / f"{uuid4().hex}.tmp"
@@ -126,7 +145,7 @@ def note(folder, operation, result=None):
 
 def new_run(label, desktop, active):
     run_id = str(uuid4())
-    base = ROOT.resolve()
+    base = RUN_ROOT.resolve()
     folder = base / run_id
     folder.mkdir(parents=True, exist_ok=False)
     record = {"run_id": run_id, "label": label, "desktop": desktop, "active": active,
@@ -143,7 +162,11 @@ def run_folder(run_id):
         name = str(UUID(run_id))
     except ValueError as error:
         raise DesktopError("Invalid run ID.") from error
-    base = ROOT.resolve()
+    # Check before looking up files, taking the run lock or writing a hold.
+    with _owner_lock:
+        if name not in _owned_runs:
+            raise DesktopError("This server does not own the run.")
+    base = RUN_ROOT.resolve()
     folder = (base / name).resolve()
     if folder.parent != base or folder.name != name or not (folder / "run.json").is_file():
         raise DesktopError("Unknown run ID.")

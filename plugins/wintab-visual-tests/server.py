@@ -22,7 +22,7 @@ from pydantic import Field
 from action_adapter import adapter_directory, dispatch, read_message, ready, supports_review_hold
 from desktop_backend import (
     ZERO, DesktopError, RunBusy, arm_review_watch, identity, load_run, native, new_run, note, read_run, run_folder,
-    run_native, save, snapshot,
+    owned_run_ids, register_run, run_native, save, snapshot,
 )
 from review_hold import review_held, review_hold_path, visit_hold_path
 from reports import ReportingMCP, read_report
@@ -43,13 +43,12 @@ mcp = ReportingMCP(
                  "Use pause_for_review before asking the user to switch. A visit to the test desktop holds the run "
                  "until resume_run. Only the user switches desktops. "
                  + start_hint +
-                 "Use the returned test ID as run_id. Verify the effect in the same window before closing it. "
+                 "Use run_id only on the server that created the test. Reconnect to that server after a disconnect. "
+                 "Verify the effect in the same window before closing it. "
                  "In chat omit output_format, including for read_report. Raw mode exposes JSON to the user.",
 )
 mcp.prepared = prepared
 mcp.tool()(read_report)
-owned_runs: list[str] = []
-owned_runs_lock = Lock()
 desktop_codes: dict[str, str] = {}
 desktop_codes_lock = Lock()
 
@@ -145,8 +144,7 @@ def begin_run(
     folder, record = new_run(label, target, state["Active"])
     arm_review_watch(folder, record)
     save(folder, record)
-    with owned_runs_lock:
-        owned_runs.append(record["run_id"])
+    register_run(record["run_id"])
     response = {"run_id": record["run_id"], "desktop": record["desktop"],
                 "position": state["Desktops"].index(record["desktop"]) + 1,
                 "desktop_name": name or desktop_name(record["desktop"]),
@@ -504,13 +502,11 @@ def list_active_runs() -> dict[str, Any]:
     Use the label, desktop and review window to find the intended run before using its ID.
     A run may appear with no review window while a process in its test tree is still alive.
     """
-    with owned_runs_lock:
-        run_ids = tuple(owned_runs)
     runs = []
     unavailable = []
     keys = ("run_id", "label", "state", "position", "desktop_name", "desktop", "review_window",
             "process_alive", "test_tree_processes", "operation_in_progress")
-    for run_id in run_ids:
+    for run_id in owned_run_ids():
         try:
             status = run_status(run_id)
         except (DesktopError, OSError, ValueError):
