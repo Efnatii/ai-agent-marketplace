@@ -166,9 +166,22 @@ export function searchReport(tool, provider, args, data) {
     if (google && data.ai_mode_dialogue) lines.push("• В режиме ИИ можно продолжить диалог через поисковый мост.");
     if (bridge.status === "ready" && needsReload(bridge.extension_version, data.bundled_extension_version)) {
       lines.push("", "Обновление", "Расширение " + data.bundled_extension_version +
-        " ещё не загружено. Перезагрузите «Поисковый мост Codex» в списке расширений браузера.");
+        " ещё не загружено. Обновите копию через node setup.mjs --install. Перезагрузите «Поисковый мост Codex» в списке расширений браузера.");
     } else if (reader && bridge.extension_version && reader !== bridge.extension_version) {
       lines.push("Версии расширения и модуля Яндекс ID различаются. Перезагрузите расширение.");
+    }
+    if (bridge.status === "multiple_extensions") {
+      lines.push("Оставьте «Принимать запросы Codex» включённым только в одном профиле.");
+    }
+    if (data.package_root) {
+      lines.push("", "Настройка · Node.js " + data.node_version,
+        "Выполните команды в папке плагина", data.package_root,
+        "1. node setup.mjs --check проверит файлы и команды без обращения к поисковику.",
+        "2. node setup.mjs --install подготовит постоянную папку расширения. Загрузите её как распакованное расширение в одном профиле.",
+        "3. node setup.mjs --connect проверит подключение браузера.",
+        "У Google и Яндекса общий мост. Для поиска напрямую расширение не требуется.");
+    } else if (bridge.status !== "ready") {
+      lines.push("Для настройки вызовите capabilities с setup=true. Для поиска без расширения выберите direct.");
     }
     lines.push("", "Поиск через браузер", inventory.join(" · "), "", "Без аккаунта и расширения",
       "Подсказки, поисковые ссылки и разбор сохранённых страниц.",

@@ -25,7 +25,7 @@ const home = await mkdtemp(join(tmpdir(), "codex-search-e2e-"));
 const env = { ...process.env, CODEX_SEARCH_TEST_PROTOCOL:"1", CODEX_HOME: home };
 const marketplace = "efnatii-ai-agent-marketplace";
 const ids = ["google-search", "yandex-search"];
-const shared = ["browser.mjs", "report.mjs", "serp-dom.mjs", "search-mcp.mjs", "bridge-client.mjs", "bridge-contract.mjs",
+const shared = ["setup.mjs", "browser.mjs", "report.mjs", "serp-dom.mjs", "search-mcp.mjs", "bridge-client.mjs", "bridge-contract.mjs",
   "relay.mjs", "extension/manifest.json", "extension/background-1.8.0.mjs", "extension/worker.mjs", "extension/tab-operations.mjs", "extension/popup.html",
   "extension/popup.mjs", "extension/popup.css", "extension/icon.png", "extension/bridge-contract.mjs",
   "extension/serp-dom.mjs", "extension/google-accounts.mjs", "extension/hidden-search.mjs",
@@ -69,7 +69,7 @@ try {
     versions.set(id, manifest.version);
     packages.set(id, installed.installedPath);
     for (const path of [...shared, ...(id === "google-search" ? ["ai-mode.mjs"] : []), "server.mjs", ".mcp.json",
-      ".codex-plugin/plugin.json", `skills/${id}/SKILL.md`, "assets/search.svg"]) {
+      ".codex-plugin/plugin.json", "README.md", "files.sha256.json", `skills/${id}/SKILL.md`, "assets/search.svg"]) {
       assert.deepEqual(await readFile(join(installed.installedPath, path)), await readFile(join(packagePath, path)));
     }
   }
@@ -121,7 +121,9 @@ try {
     }
     console.log(JSON.stringify({ id, card: plugin.summary.interface.displayName, icon: plugin.summary.interface.logo }));
   }
-  const { thread } = await call("thread/start", { cwd: home, ephemeral: true, approvalPolicy: "never" });
+  // Only list and invoke MCP tools. No model turn is submitted.
+  const { thread } = await call("thread/start", { cwd: home, ephemeral: true, approvalPolicy: "never",
+    model: process.env.CODEX_SEARCH_TEST_MODEL ?? "gpt-6.1-terra" });
   const inventory = await call("mcpServerStatus/list", { threadId: thread.id, limit: 50 });
   const resultServers = new Map(inventory.data.filter(server => server.pluginId?.endsWith(`@${marketplace}`))
     .map(server => [server.pluginId.split("@")[0], server]));
@@ -171,6 +173,9 @@ try {
     assert.ok(display.includes("Открыть поиск"));
     assert.ok(!decodeURIComponent(display).split("https://").at(-1).includes("Ограничиваю"));
     assert.match(await visibleReport("capabilities", {}),/Подключение/u);
+    const setup = await visibleReport("capabilities", {setup:true});
+    assert.ok(setup.includes("node setup.mjs --install") && setup.includes("node setup.mjs --connect"));
+    assert.ok(setup.includes(id) && setup.includes(versions.get(id)));
     assert.match(await visibleReport("search",{query:"test",limit:0},true),/диапазон/u);
     assert.match(await visibleReport("read_saved_page",{query:"Python",html_path:"invalid"},true),/HTML/u);
     assert.match(await visibleReport("refresh_accounts",{mode:"web"},true),/параметр/u);

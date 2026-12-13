@@ -1,13 +1,13 @@
 {
   "name": "google-search",
-  "version": "1.12.2",
+  "version": "1.13.0",
   "description": "Поиск Google без API-ключа через расширение и локальный поисковый мост",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Google Поиск",
     "shortDescription": "Веб, Картинки, Видео, Новости, Патенты, AI Mode и Gemini",
-    "longDescription": "Поиск Google через расширение и напрямую. Поддерживает выбор профиля, режим ИИ, чат Gemini и поиск по сохранённой выдаче.",
+    "longDescription": "Поиск Google через расширение и напрямую. Нужен Node.js 24+. Для подключения своего браузера попросите показать настройку плагина. Мост входит в комплект. Поддерживает выбор профиля, режим ИИ, чат Gemini и поиск по сохранённой выдаче.",
     "category": "Productivity",
     "brandColor": "#1A64C7",
     "composerIcon": "./assets/search.svg",
