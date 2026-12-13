@@ -1,13 +1,14 @@
 import { createInterface } from "node:readline";
 import { open } from "node:fs/promises";
 import { isAbsolute } from "node:path";
+import { fileURLToPath } from "node:url";
 import { directSearch, parsePage, suggestions } from "./direct.mjs";
 import { checkBodyArgs, verifyResults, withDocumentDefaults } from "./documents.mjs";
 import { bridgeHealth, bridgeSearch } from "./bridge-client.mjs";
 import { maxGoogleAccount, searchVisibilities } from "./bridge-contract.mjs";
 import { operations, searchReport } from "./report.mjs";
 import extension from "./extension/manifest.json" with { type: "json" };
-const version = "1.12.2";
+const version = "1.13.0";
 // Only a separately launched test process may expose machine-readable results.
 // In the desktop app a structured result creates a second, visible JSON panel.
 const testProtocol = process.env.CODEX_SEARCH_TEST_PROTOCOL === "1";
@@ -41,8 +42,8 @@ const guidance = {
   hidden_render_unavailable: "Не удалось загрузить страницу без вкладки. Откройте сайт в подключённом браузере. Если он уже открыт, проверьте доступ к сервису.",
   direct_unavailable: "Публичная страница не вернула данные для этого режима.",
   direct_timeout: "Публичная страница не ответила за отведённое время.",
-  bridge_unavailable: "Локальный поисковый мост не запущен. Инструкция находится в README плагина.",
-  extension_disconnected: "Загрузите расширение «Поисковый мост Codex» в выбранном браузере и откройте его профиль.",
+  bridge_unavailable: "Мост не отвечает. Попросите показать настройку плагина или вызовите capabilities с setup=true. Для прямого поиска выберите direct.",
+  extension_disconnected: "Служба работает. Подключите «Поисковый мост Codex» в выбранном браузере. Вызов capabilities с setup=true покажет папку и команды установки.",
   multiple_extensions: "Оставьте приём запросов включённым в одном профиле браузера.",
   bridge_timeout: "Браузерный мост не вернул результат в отведённое время.",
   bridge_busy: "В очереди браузерного моста слишком много запросов.",
@@ -266,11 +267,14 @@ export function plugin(provider) {
   const tools = {
     capabilities: {
       description: `Показать номера аккаунтов, выбранный профиль, версии плагина «${title}» и расширения, доступные режимы и состояние подключения. ` +
-        "Вызов без параметров читает текущие данные без поиска, открытия вкладки, переключения и обновления списка.",
-      inputSchema: schema({}),
-      async handle() {
+        "Вызов без параметров читает текущие данные без поиска, открытия вкладки, переключения и обновления списка. Для установки передайте setup=true.",
+      inputSchema: schema({
+        setup: { type:"boolean", description:"Показать локальную папку плагина и команды для настройки. Не изменяет файлы." },
+      }),
+      async handle({setup}) {
         const bridge = await bridgeHealth();
         return { status: "ok", provider: id, browser_available: bridge.extension_connected, bridge,
+          ...(setup ? {package_root:fileURLToPath(new URL(".",import.meta.url)),node_version:process.versions.node} : {}),
           plugin_version: version, bundled_extension_version: extension.version, filters: Object.keys(provider.filters),
           ...(id === "google-search" ? { ai_mode_dialogue: Boolean(bridge.ai_mode_dialogue &&
             /^1\.(?:[7-9]|[1-9]\d+)\./u.test(bridge.extension_version ?? "")) } : {}),
@@ -457,6 +461,7 @@ export function plugin(provider) {
             ? "«Режим ИИ» (AI Mode) — mode=ai_mode, «Обзор ИИ» — mode=ai_overview, Gemini — mode=chat. "
             : "Быстрый ответ ИИ — mode=ai_overview, Алиса — mode=chat. ") +
           "Для просмотра аккаунтов и версий без вкладки вызовите capabilities без параметров. " +
+          "Для установки и диагностики используйте capabilities с setup=true. " +
           "Для отчёта задайте короткий заголовок report_title и пояснение comment. " + displayHint + " " +
           "При отказе или нехватке ссылок укажите, сколько получено. Адрес из собственного запроса не является находкой.",
       };
