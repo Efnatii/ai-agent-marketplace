@@ -210,6 +210,8 @@ def rows(name, d, args):
     if name == "inspect_executable_launch":
         yield from executable(d)
     elif name == "list_desktops":
+        if d.get("server_version"):
+            yield f'Подключён WinTab {d["server_version"]}'
         if d.get("assigned_application"):
             target = next((desktop(i) for i in d["desktops"] if i["id"] == d["assigned_desktop"]), "стол недоступен")
             yield f'Подготовлено «{d["assigned_application"]}» · {target}'
