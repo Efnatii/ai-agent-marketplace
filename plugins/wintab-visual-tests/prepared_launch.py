@@ -96,6 +96,7 @@ class PreparedLaunch:
         self.run_id = None
         self.binding = None
         self.peer = None
+        self.hosted = None
         self.exchange = None
         self.claim = ROOT / ".prepared" / (spec.ticket.hex + ".used")
         self.actions = []
@@ -179,11 +180,17 @@ class PreparedLaunch:
                                "Дальнейшие команды изменения заблокированы. Проверьте run_status.") from None
 
     def visible(self, tool):
+        if self.hosted:
+            return tool in PUBLIC or tool in {"act", "adapter_actions", "capture", "compare_frames",
+                "pause_for_review", "resume_run", "run_status", "close_window"}
         return tool in PUBLIC or tool in RUN_TOOLS or tool in self.actions
 
     def allowed(self, tool, args):
         if tool == OPEN:
             return set(args) == {"name"}
+        if self.hosted and ({"hwnd", "parameters", "wait_seconds"} & args.keys()
+                            or args.get("backend") == "print_window"):
+            return False
         return tool in PUBLIC or (self.visible(tool) and self.run_id is not None
                                   and args.get("run_id") == self.run_id)
 

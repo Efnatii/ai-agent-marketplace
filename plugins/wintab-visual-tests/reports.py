@@ -66,7 +66,8 @@ def window(w):
 
 
 def run(d):
-    state = {"ready": "готов", "paused": "на паузе", "desktop_removed": "стол удалён"}
+    state = {"ready": "готов", "paused": "на паузе", "desktop_removed": "стол удалён",
+             "launch_blocked": "запуск заблокирован", "closed": "завершён"}
     if startup_conflict(d.get("launch_interruption")):
         state["ready"] = "запуск заблокирован"
     elif d.get("parallel_peer_intact") is False:
@@ -127,6 +128,21 @@ def resource_rows(data, *, usage=False):
         yield f"Пик памяти теста — {peak:.1f} МиБ · время ЦП — {seconds:.2f} с".replace(".", ",")
 
 
+def hosted_rows(state):
+    if state["phase"] == "paused":
+        yield "Тест на паузе. Действия недоступны."
+    elif state["actions"]:
+        yield f'Следующий шаг — act с action="{state["actions"][0]}" и текущим run_id. Параметры не нужны.'
+    elif state["phase"] == "finished":
+        yield "Все действия выполнены. Проверьте результат в окне. Для завершения вызовите close_window."
+    elif state["phase"] == "closing":
+        yield "Закрытие запрошено. Проверьте состояние процесса."
+    elif state["phase"] == "running":
+        yield "Действие выполняется. Дождитесь результата."
+    else:
+        yield "Готовность или результат не подтверждены. Не повторяйте действие или запуск."
+
+
 def startup_conflict(details):
     if not isinstance(details, dict) or details.get("kind") != "startup_conflict":
         return None
@@ -136,6 +152,16 @@ def startup_conflict(details):
         cause = "Не удалось проверить одноимённый процесс."
     elif details.get("reason") == "peer_changed":
         cause = "Состав работающих экземпляров не совпал с проверенным."
+    elif details.get("reason") == "foreground":
+        cause = "Не удалось дождаться устойчивого активного окна."
+    elif details.get("reason") == "memory":
+        cause = "Недостаточно свободной памяти для теста."
+    elif details.get("reason") == "profile":
+        cause = "Не удалось подтвердить отдельный тестовый профиль."
+    elif details.get("reason") == "runtime":
+        cause = "Не подтверждены файлы приложения или адаптера."
+    elif details.get("reason") == "host_preflight":
+        cause = "Организатор не подтвердил условия запуска."
     else:
         return None
     return f"{cause} Тестовый процесс не создан. Не закрывайте работающие окна и не повторяйте запуск."
@@ -204,6 +230,8 @@ def rows(name, d, args):
         if name == "launch_prepared_application":
             yield f'{d["application"]} · {desktop(d)}'
             yield f'Тест — {d["run_id"]}'
+            if d.get("hosted"):
+                yield from hosted_rows(d["hosted"])
             if d.get("test_service_refused"):
                 yield "Окно открыто, но после запуска проверка очереди не прошла. Ввод заблокирован."
                 yield "Проверьте снимок и run_status. Не повторяйте запуск."
@@ -234,6 +262,8 @@ def rows(name, d, args):
         conflict = startup_conflict(d.get("launch_interruption"))
         if conflict:
             yield conflict
+        elif d.get("hosted") and d.get("state") == "ready" and d.get("process_alive"):
+            yield from hosted_rows(d["hosted"])
         if d.get("test_service_pid"):
             yield f'Назначенная служба · PID {d["test_service_pid"]} · процесс работает — {yes(d["test_service_alive"])}'
             if d.get("parallel_peer_intact") is False:
@@ -329,10 +359,17 @@ def rows(name, d, args):
         else:
             yield "Проверьте результат в приложении. Здесь проверен только текст поля."
     elif name == "adapter_actions":
+        if d.get("hosted"):
+            yield from hosted_rows(d["hosted"])
+            return
         yield f'Отдельная очередь — {yes(d["private_action_queue"])}'
         yield f'Отмена ожидающих действий — {yes(d["pending_action_revocation"])}'
         yield from d["actions"]
     elif name == "act":
+        if d.get("hosted"):
+            yield f'Адаптер подтвердил действие {d["action"]}. Проверьте результат на снимке.'
+            yield from hosted_rows(d["hosted"])
+            return
         yield f'{d["action"]} · ' + ("адаптер сообщил об успехе" if d["ok"] else "приложение сообщило об ошибке")
         yield f'Фокус сохранён — {yes(d["foreground_preserved"])}'
         if "queue_owner_pid" in d:
@@ -354,7 +391,13 @@ def rows(name, d, args):
         yield f'Допуск на канал — {d["tolerance"]}'
     elif name == "close_window":
         yield f'Запрошено закрытие окна HWND {d["Hwnd"]} · PID {d["ProcessId"]}'
-        yield "Завершение процесса проверяется отдельно"
+        if d.get("test_tree_processes") == 0:
+            if d.get("stopped_disposable"):
+                yield "Оставшиеся процессы одноразового теста остановлены."
+            yield "В тестовой группе Windows не осталось процессов."
+            yield from resource_rows(d, usage=True)
+        else:
+            yield "Завершение процесса проверяется отдельно"
     elif name == "stop_test_tree":
         yield "Запрошена остановка" if d["StopRequested"] else "Работающих процессов не было"
         yield f'Процессов до запроса — {d["PreviousProcessCount"]}'
@@ -506,6 +549,17 @@ class ReportingMCP(FastMCP):
             tools = [t for t in tools if self.prepared.visible(t.name)]
         for tool in tools:
             tool.title = TITLES[tool.name]
+            if self.prepared and self.prepared.hosted:
+                tool.inputSchema = {**tool.inputSchema, "properties": {
+                    k: v for k, v in tool.inputSchema["properties"].items()
+                    if k not in {"hwnd", "parameters", "wait_seconds", "backend"}}}
+                if tool.name == "act":
+                    tool.description = "Run the next named action once with run_id and action. Check its effect with capture."
+                elif tool.name == "capture":
+                    tool.description = "Capture only the assigned window with Windows Graphics Capture."
+                elif tool.name == "launch_prepared_application":
+                    tool.description = (f'Open "{self.prepared.spec.name}" once on its assigned inactive desktop. '
+                                        'Use the returned run_id and adapter_actions to see the next action.')
             # Only raw mode has structuredContent. A published outputSchema
             # would require it on every successful response, even screenshots.
             tool.outputSchema = None

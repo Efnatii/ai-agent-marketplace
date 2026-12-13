@@ -276,6 +276,9 @@ def launch_application(
             raise DesktopError("The previous test tree has not been cleared. Check its status and resume the run.")
         peer = prepared.peer if prepared else None
         pinned = {}
+        if prepared and prepared.hosted:
+            if run_id != prepared.run_id or parallel_launch_verified or not require_offscreen_start or not managed:
+                raise DesktopError("Нужен назначенный запуск.")
         if peer:
             if parallel_launch_verified or not peer.intact():
                 raise DesktopError("Не подтверждён исходный экземпляр. Запуск отменён.")
@@ -283,6 +286,8 @@ def launch_application(
             pinned = dict(peerPid=identity_peer.pid, peerCreated=identity_peer.created)
         if not parallel_launch_verified:
             try:
+                if prepared and prepared.hosted:
+                    pinned = prepared.hosted.before_launch()
                 native.call("inspectExecutableLaunch", executable=str(path), rejectMatches=True, **pinned)
             except DesktopError as error:
                 if isinstance(error.details, dict) and error.details.get("kind") == "startup_conflict":
@@ -327,6 +332,8 @@ def launch_application(
         record["process"] = {"pid": window["ProcessId"], "hwnd": window["Hwnd"],
                              "started": result["Started"], "launched": True,
                              "adapter": adapter.name if adapter else None}
+        if prepared and prepared.hosted:
+            record["process"]["hosted_actions"] = True
         if private_action_queue:
             record["process"]["action_pipe"] = overrides["WINTAB_VISUAL_ACTION_PIPE"]
         if enable_native_edit_actions:
@@ -358,7 +365,12 @@ if prepared:
         For an open window use capture and run_status to report the outcome.
         A matching service process alone does not establish delivery.
         """
-        return prepared.open(name, begin_run, launch_application)
+        launch = prepared.open(name, begin_run, launch_application)
+        if prepared.hosted:
+            with load_run(launch["run_id"]) as (folder, record):
+                launch["hosted"] = prepared.hosted.bind(folder, record, launch)
+                launch["prepared_actions"] = ["adapter_actions", "act"]
+        return launch
 
 
 def build_test_window(run_id: str, name: str, source: str) -> Path:
@@ -544,6 +556,12 @@ def status_for_run(run_id, folder, record, *, busy):
         status["desktop_name"] = desktop_name(record["desktop"])
         if observed["Active"] != record["active"] or review_held(folder, record) or watching is False:
             status["state"] = "paused"
+    if prepared and prepared.hosted and run_id == prepared.run_id:
+        if (record.get("launch_interruption") or {}).get("kind") == "startup_conflict":
+            status["state"] = "launch_blocked"
+        elif prepared.hosted.phase == "closed" and not tree_processes and not status["process_alive"]:
+            status["state"] = "closed"
+        status["hosted"] = prepared.hosted.status(held=status["state"] != "ready" or not status["process_alive"])
     return status
 
 
@@ -810,6 +828,9 @@ def replace_native_edit_text(
 def adapter_actions(run_id: str) -> dict[str, Any]:
     """Read the action IDs advertised by the running test instance."""
     with load_run(run_id) as (folder, record):
+        if prepared and prepared.hosted:
+            hosted = status_for_run(run_id, folder, record, busy=False)["hosted"]
+            return {"actions": hosted["actions"], "hosted": hosted}
         _, actions, supports_review = ready(folder, record)
         return {"actions": actions, "pending_action_revocation": supports_review,
                 "private_action_queue": bool(record["process"].get("action_pipe"))}
@@ -828,6 +849,10 @@ async def act(
     before acting and the actual effect afterwards. Do not retry an uncertain action.
     """
     with load_run(run_id) as (folder, record):
+        if prepared and prepared.hosted:
+            if parameters:
+                raise DesktopError("Назначенное действие не принимает параметров.")
+            return await prepared.hosted.perform(folder, record, action)
         check_test_service(folder, record)
         return await dispatch(folder, record, action, parameters or {}, wait_seconds)
 
@@ -876,6 +901,8 @@ def capture(
     with load_run(run_id) as (folder, record):
         frame_id = uuid4().hex
         path = folder / f"{frame_id}.png"
+        if prepared and prepared.hosted:
+            backend = "windows_graphics_capture"
         during_review = record["state"] == "paused" or review_held(folder, record)
         if during_review:
             window = identity(record)
@@ -1005,8 +1032,12 @@ def close_window(run_id: str, hwnd: int | None = None) -> dict[str, Any]:
     with load_run(run_id) as (folder, record):
         if not record["process"] or not record["process"]["launched"]:
             raise DesktopError("Only a window launched by this run can be closed through MCP.")
+        if prepared and prepared.hosted:
+            prepared.hosted.before_close(folder, record)
         result = run_native(folder, record, "close", identity(record, hwnd))
         note(folder, "close", result)
+        if prepared and prepared.hosted:
+            prepared.hosted.after_close(folder, record, result)
         return result
 
 
@@ -1024,6 +1055,21 @@ def stop_test_tree(run_id: str, saved_or_disposable: bool) -> dict[str, Any]:
                             processId=process.get("pid", 0), started=process.get("started", 0))
         note(folder, "stop_test_tree", result)
         return result
+
+
+def serve_hosted(*, steps, ready, can_close, existing=(), preflight=None, release_after_close=False):
+    """Run a dedicated stdio MCP. Only a trusted local host can register Python callbacks."""
+    from hosted_actions import HostedActions
+
+    if not prepared or prepared.hosted or prepared.run_id:
+        raise ValueError("Set one trusted assignment before importing server")
+    prepared.hosted = HostedActions(prepared, steps=steps, ready=ready, can_close=can_close,
+                                    existing=existing, preflight=preflight, release_after_close=release_after_close)
+    try:
+        mcp.run(transport="stdio")
+    finally:
+        prepared.hosted.stack.close()
+        native.stop()
 
 
 def main():
