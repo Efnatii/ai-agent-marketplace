@@ -13,6 +13,11 @@ import time
 from typing import Annotated, Any, Literal
 from uuid import UUID, uuid4
 
+from session_files import pin_runtime, version
+
+if __name__ == "__main__":
+    pin_runtime()
+
 from anyio import CancelScope
 from mcp.server.fastmcp import Image
 from mcp.types import CallToolResult
@@ -21,7 +26,7 @@ from pydantic import Field
 
 from action_adapter import adapter_directory, dispatch, read_message, ready, supports_review_hold
 from desktop_backend import (
-    ZERO, DesktopError, RunBusy, arm_review_watch, identity, load_run, native, new_run, note, read_run, run_folder,
+    HERE, ZERO, DesktopError, RunBusy, arm_review_watch, identity, load_run, native, new_run, note, read_run, run_folder,
     owned_run_ids, register_run, run_native, save, snapshot,
 )
 from review_hold import review_held, review_hold_path, visit_hold_path
@@ -33,6 +38,7 @@ from wgc_capture import capture_graphics
 
 for service_key in (PIPE_ENV, PID_ENV):
     os.environ.pop(service_key, None)
+SERVER_VERSION = version(HERE)
 prepared = PreparedLaunch.from_environment()
 start_hint = (
     f'Use launch_prepared_application with name "{prepared.spec.name}" to open the assigned test once. '
@@ -117,7 +123,8 @@ def list_desktops() -> dict[str, Any]:
             code = uid[:8].lower()
             # Never redirect a previous code after removal, reordering or a prefix collision.
             item["code"] = code if desktop_codes.setdefault(code, uid) == uid else uid
-    result = {"active": state["Active"], "build": f'{state["Build"]}.{state["UpdateBuild"]}', "desktops": desks}
+    result = {"active": state["Active"], "build": f'{state["Build"]}.{state["UpdateBuild"]}', "desktops": desks,
+              "server_version": SERVER_VERSION}
     if prepared:
         result["assigned_application"] = prepared.spec.name
         result["assigned_desktop"] = str(prepared.spec.desktop_id)
@@ -445,7 +452,7 @@ def build_test_window(run_id: str, name: str, source: str) -> Path:
     with load_run(run_id) as (folder, record):
         if record["process"] is not None or record.get("test_job") or review_held(folder, record) or record["state"] != "ready":
             raise DesktopError("Use a ready test run without a launched process.")
-    plugin = Path(__file__).resolve().parent
+    plugin = HERE
     executable = folder / f"{name}.exe"
     csc = Path(os.environ["SystemRoot"]) / "Microsoft.NET/Framework64/v4.0.30319/csc.exe"
     assemblies = csc.parent / "WPF"
@@ -495,7 +502,7 @@ def launch_edge_page(
 
     test_url(page)
     node = node_executable()
-    plugin = Path(__file__).resolve().parent
+    plugin = HERE
     viewer_id = uuid4().hex[:8]
     executable = build_test_window(run_id, f"edge-review-{viewer_id}", "native/EdgeReviewWindow.cs")
     folder = executable.parent

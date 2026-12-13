@@ -12,9 +12,13 @@ import threading
 import time
 from uuid import UUID, uuid4
 
+if __name__ == "__main__":
+    from session_files import pin_runtime
+    pin_runtime()
+
 import psutil
 
-from desktop_backend import ROOT, native
+from desktop_backend import HERE, ROOT, native
 from hosted_actions import PreflightRefused
 from service_binding import _kernel, service_identity
 
@@ -23,7 +27,7 @@ APP = PROGRAMS / "WindowsApps/OpenAI.Codex_26.1209.2770.0_x64__2p2nqsd0c76g0/app
 GUI = APP / "ChatGPT.exe"
 CLI = APP / "resources/codex.exe"
 NODE = PROGRAMS / "nodejs/node.exe"
-DRIVER = Path(__file__).resolve().parent / "native/CodexDraft.mjs"
+DRIVER = HERE / "native/CodexDraft.mjs"
 DIGESTS = {
     GUI: "8a058c401098c4c0300f2b9b35d43052038c39ede51071517f78b16984f14624",
     CLI: "c30054e1e11e6362f1f4f30ae50b0100cfc37fc5c5ff47a81ba541532fbbd8ef",
