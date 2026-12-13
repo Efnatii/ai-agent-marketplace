@@ -32,7 +32,9 @@ try {
     [void][IO.Directory]::CreateDirectory($stage)
     $zip = Join-Path $stage 'python.zip'
     $unpack = Join-Path $stage 'python'
-    [Console]::Error.WriteLine('WinTab: downloading Python 3.14.11 from www.python.org for this user.')
+    if ($env:MODE -eq 'check') {
+        [Console]::Out.WriteLine('WinTab: downloading Python 3.14.11 from www.python.org for this user.')
+    }
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
     Invoke-WebRequest -UseBasicParsing -Uri $entry.url -OutFile $zip -TimeoutSec 100
     if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $entry.sha256) { throw 'Python SHA-256 mismatch.' }
