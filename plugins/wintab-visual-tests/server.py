@@ -27,9 +27,12 @@ from desktop_backend import (
 from review_hold import review_held, review_hold_path, visit_hold_path
 from reports import ReportingMCP, read_report
 from prepared_launch import ENV as PREPARED_ENV, PreparedLaunch
+from service_binding import PID_ENV, PIPE_ENV
 from wgc_capture import capture_graphics
 
 
+for service_key in (PIPE_ENV, PID_ENV):
+    os.environ.pop(service_key, None)
 prepared = PreparedLaunch.from_environment()
 start_hint = (
     f'Use launch_prepared_application with name "{prepared.spec.name}" to open the assigned test once. '
@@ -252,7 +255,7 @@ def launch_application(
         raise DesktopError("working_directory must be an existing absolute folder.")
     overrides = dict(environment or {})
     seen = {"wintab_visual_action_dir", "wintab_visual_action_pipe", "wintab_visual_target_desktop",
-            PREPARED_ENV.casefold()}
+            PREPARED_ENV.casefold(), PIPE_ENV.casefold(), PID_ENV.casefold()}
     for name, value in overrides.items():
         key = name.casefold()
         if not name or "=" in name or "\0" in name or "\0" in value or key in seen:
@@ -273,6 +276,11 @@ def launch_application(
             raise DesktopError("The previous test tree has not been cleared. Check its status and resume the run.")
         if not parallel_launch_verified:
             native.call("inspectExecutableLaunch", executable=str(path), rejectMatches=True)
+        if prepared and prepared.binding:
+            if run_id != prepared.run_id or not prepared.binding.alive():
+                raise DesktopError("Тестовая служба недоступна. Запуск отменён.")
+            overrides[PIPE_ENV] = prepared.binding.address
+            overrides[PID_ENV] = str(prepared.binding.owner.pid)
         adapter = folder / "io" / uuid4().hex[:16] if enable_action_adapter or private_action_queue else None
         if adapter:
             adapter.mkdir(parents=True)
@@ -328,6 +336,11 @@ def launch_application(
 if prepared:
     @mcp.tool(description=start_hint)
     def launch_prepared_application(name: str) -> dict[str, Any]:
+        """Open the assigned app once. If the test service check fails, do not edit or retry.
+
+        For an open window use capture and run_status to report the outcome.
+        A matching service process alone does not establish delivery.
+        """
         return prepared.open(name, begin_run, launch_application)
 
 
@@ -499,6 +512,10 @@ def status_for_run(run_id, folder, record, *, busy):
               "launch_interruption": record.get("launch_interruption"),
               "desktop_visit_detected": visit.is_file(),
               "desktop_review_watch_alive": watching}
+    if prepared and prepared.binding and run_id == prepared.run_id:
+        status.update(test_service_pid=prepared.binding.owner.pid,
+                      test_service_alive=prepared.binding.alive(),
+                      test_service_refused=prepared.binding.refused)
     if record["desktop"] not in observed["Desktops"]:
         status["state"] = "desktop_removed"
     else:
@@ -663,10 +680,19 @@ async def invoke_uia_button(
                                        window, {"automation_id": automation_id}, automationId=automation_id)
 
 
+def check_test_service(folder, record):
+    if prepared and prepared.spec.test_service:
+        if (record["state"] != "ready" or review_held(folder, record)
+                or record["run_id"] != prepared.run_id):
+            raise DesktopError("Тест приостановлен. Действие не выполнялось.")
+        prepared.check_action()
+
+
 async def reviewable_action(folder, record, operation, event, window, cancellation_context, **arguments):
     hold = review_hold_path(folder, record)
     if hold is None or not record.get("test_job") or not record.get("review_watch"):
         raise DesktopError("This action requires its original test process tree and desktop review watch.")
+    check_test_service(folder, record)
     request = asyncio.create_task(asyncio.to_thread(
         run_native, folder, record, operation, window,
         testJob=record["test_job"], actionHold=str(hold), **arguments,
@@ -738,6 +764,7 @@ def replace_native_edit_text(
         window = identity(record, hwnd)
         if not record["process"].get("native_edit_actions") or not record.get("test_job"):
             raise DesktopError("Launch a separate test instance with enable_native_edit_actions=true.")
+        check_test_service(folder, record)
         outcome = run_native(folder, record, "replaceNativeEditText", window, control=control_hwnd, text=text)
         note(folder, "replace_native_edit_text", outcome)
         return outcome
@@ -765,6 +792,7 @@ async def act(
     before acting and the actual effect afterwards. Do not retry an uncertain action.
     """
     with load_run(run_id) as (folder, record):
+        check_test_service(folder, record)
         return await dispatch(folder, record, action, parameters or {}, wait_seconds)
 
 

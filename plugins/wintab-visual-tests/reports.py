@@ -166,7 +166,12 @@ def rows(name, d, args):
         if name == "launch_prepared_application":
             yield f'{d["application"]} · {desktop(d)}'
             yield f'Тест — {d["run_id"]}'
-            if d["test_owner_verified_isolation"]:
+            if d.get("test_service_refused"):
+                yield "Окно открыто, но после запуска проверка очереди не прошла. Ввод заблокирован."
+                yield "Проверьте снимок и run_status. Не повторяйте запуск."
+            elif d.get("test_service_pid"):
+                yield f'До запуска подтверждён PID тестовой службы — {d["test_service_pid"]}. Доставку проверьте отдельно.'
+            elif d["test_owner_verified_isolation"]:
                 yield "Организатор проверил отдельные данные и маршрут команд для теста."
             if not d.get("ExternalReview"):
                 yield "Действия — " + (", ".join(d["prepared_actions"]) or "только наблюдение")
@@ -185,6 +190,10 @@ def rows(name, d, args):
         yield from resource_rows(d)
     elif name == "run_status":
         yield run(d)
+        if d.get("test_service_pid"):
+            yield f'Назначенная служба · PID {d["test_service_pid"]} · процесс работает — {yes(d["test_service_alive"])}'
+            if d["test_service_refused"]:
+                yield "Проверка очереди не пройдена. Изменения заблокированы до конца сеанса."
         if (d.get("process") or {}).get("child_processes_blocked"):
             yield "При запуске Windows подтвердила запрет создания дочерних процессов в AppContainer."
         w = d["review_window"]

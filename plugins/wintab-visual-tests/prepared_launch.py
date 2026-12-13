@@ -13,6 +13,7 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from desktop_backend import DesktopError, ROOT
+from service_binding import PID_ENV, PIPE_ENV, ServiceBinding, ServiceOwner
 
 ENV = "WINTAB_VISUAL_PREPARED"
 OPEN = "launch_prepared_application"
@@ -33,6 +34,7 @@ class Assignment(BaseModel):
     sha256: str = Field(pattern="^[0-9a-f]{64}$")
     verified_disposable: bool
     verified_isolated_inputs: bool
+    test_service: ServiceOwner | None = None
     arguments: list[str] | None = Field(default=None, max_length=60)
     working_directory: str | None = None
     window_class: str | None = None
@@ -52,7 +54,7 @@ class Assignment(BaseModel):
 
     def launch_options(self):
         return self.model_dump(exclude={"name", "ticket", "desktop_id", "expires_at", "sha256",
-                                        "verified_disposable", "verified_isolated_inputs"})
+                                        "verified_disposable", "verified_isolated_inputs", "test_service"})
 
 
 @contextmanager
@@ -87,6 +89,7 @@ class PreparedLaunch:
     def __init__(self, spec):
         self.spec = spec
         self.run_id = None
+        self.binding = None
         self.claim = ROOT / ".prepared" / (spec.ticket.hex + ".used")
         self.actions = []
         if spec.enable_native_edit_actions:
@@ -109,7 +112,35 @@ class PreparedLaunch:
             raise ValueError("Invalid WinTab assignment. Check the trusted launcher.") from None
         if not spec.verified_disposable or not spec.verified_isolated_inputs or spec.name.strip() != spec.name:
             raise ValueError("A disposable test with verified background startup and isolated inputs is required.")
+        if spec.test_service and any(k.upper() in (PIPE_ENV, PID_ENV) for k in spec.environment or {}):
+            raise ValueError("The test service address and owner are managed by the server.")
         return cls(spec)
+
+    def bind_service(self):
+        if self.spec.test_service is None:
+            return
+        try:
+            service = ServiceBinding(self.spec.test_service, self.spec.ticket)
+            try:
+                service.check()
+            except BaseException:
+                service.close()
+                raise
+        except OSError:
+            raise DesktopError("Не удалось подтвердить владельца тестовой очереди. EXE не запущен. "
+                               "Не повторяйте запуск и не меняйте адрес.") from None
+        self.binding = service
+
+    def check_action(self):
+        if self.spec.test_service is None:
+            return
+        try:
+            if self.binding is None:
+                raise OSError("Unbound")
+            self.binding.check()
+        except OSError:
+            raise DesktopError("Владелец тестовой очереди не подтверждён. Действие отменено до ввода. "
+                               "Дальнейшие команды изменения заблокированы. Проверьте run_status.") from None
 
     def visible(self, tool):
         return tool in PUBLIC or tool in RUN_TOOLS or tool in self.actions
@@ -134,6 +165,7 @@ class PreparedLaunch:
         except FileExistsError:
             raise DesktopError("Запуск уже запрошен. Проверьте состояние исходного теста.") from None
         with _checked_image(spec.executable, spec.sha256):
+            self.bind_service()
             if time.time() >= spec.expires_at:
                 raise DesktopError("Разрешение на запуск истекло.")
             run = begin(label=spec.name, desktop_id=spec.desktop_id)
@@ -149,7 +181,16 @@ class PreparedLaunch:
                     details = None
                 raise DesktopError(f"Запуск не подтверждён. Проверьте run_status для теста {self.run_id}.",
                                    details=details) from None
+        if self.binding:
+            result["test_service_pid"] = self.binding.owner.pid
+            # The first request may happen before the window exists. Detect a
+            # replacement during startup without losing access to the live run.
+            if not result.get("ExternalReview"):
+                try:
+                    self.binding.check()
+                except OSError:
+                    result["test_service_refused"] = True
         return {**result, "run_id": self.run_id, "position": run["position"],
                 "desktop_name": run["desktop_name"], "application": spec.name,
                 "test_owner_verified_isolation": spec.verified_isolated_inputs,
-                "prepared_actions": self.actions}
+                "prepared_actions": [] if result.get("test_service_refused") else self.actions}

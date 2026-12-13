@@ -17,13 +17,14 @@ from first_use import ROOT, desk_name, desktops, sample, save
 from run_owner_check import connect, raw
 
 
-def build(msvc, sdk, folder):
+def build(msvc, sdk, folder, *, test_service=False):
     fixture = Path(__file__).with_name("ChildPolicyProbe.c")
     exe = folder / "ChildPolicyProbe.exe"
     compiler = msvc / "bin/Hostx64/x64/cl.exe"
     include = sdk.parent.parent / "Include" / sdk.name
     result = subprocess.run(
         [str(compiler), "/nologo", "/W3", "/O1", "/MT", "/Brepro",
+         *(["/DWINTAB_TEST_SERVICE"] if test_service else []),
          *["/I" + str(location) for location in (msvc / "include", include / "ucrt", include / "shared", include / "um")],
          f"/Fe{exe}", str(fixture), "/link", "/SUBSYSTEM:WINDOWS",
          *["/LIBPATH:" + str(location) for location in (msvc / "lib/x64", sdk / "um/x64", sdk / "ucrt/x64")],
