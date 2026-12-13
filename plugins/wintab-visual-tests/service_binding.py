@@ -6,6 +6,8 @@ Connections for verification are closed without sending any application data.
 """
 import ctypes as c
 from ctypes import wintypes as w
+import re
+from typing import Annotated
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -18,6 +20,19 @@ class ServiceOwner(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True, hide_input_in_errors=True)
     pid: int = Field(gt=0, le=0xFFFFFFFF)
     created: int = Field(gt=0, le=0x7FFFFFFFFFFFFFFF)
+
+
+Digest = Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
+
+
+class ExchangePlan(BaseModel):
+    """Private organizer input. No payload, reply or destination in the MCP tool schema."""
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True, hide_input_in_errors=True)
+    destination: str = Field(pattern=r"^\\\\\.\\pipe\\[a-zA-Z0-9._-]{1,240}$")
+    client_prefix: str = Field(pattern=r"^[a-zA-Z0-9._-]{1,100}$")
+    client_variable: str = Field(pattern=r"^[a-zA-Z][a-zA-Z0-9_]{0,80}_PIPE$")
+    text_sha256: Digest
+    requests: tuple[Digest, ...] = Field(min_length=1, max_length=64)
 
 
 def service_address(ticket: UUID) -> str:
@@ -56,9 +71,11 @@ def service_identity(handle: int) -> ServiceOwner:
 class ServiceBinding:
     """One ticket and one live owner. A failed check is permanent for this session."""
 
-    def __init__(self, owner: ServiceOwner, ticket: UUID):
+    def __init__(self, owner: ServiceOwner, ticket: UUID, *, destination=None):
         self.owner = owner
-        self.address = service_address(ticket)
+        if destination is not None and not re.fullmatch(r"\\\\\.\\pipe\\[a-zA-Z0-9._-]{1,240}", destination):
+            raise ValueError("Expected a local test endpoint")
+        self.address = destination or service_address(ticket)
         self._api = _kernel()
         self._process = self._api.OpenProcess(0x101000, False, owner.pid)
         self.refused = False
@@ -78,6 +95,11 @@ class ServiceBinding:
 
     def alive(self):
         return bool(self._process and self._api.WaitForSingleObject(self._process, 0) == 258)
+
+    def process_handle(self):
+        if self.refused or not self.alive():
+            raise OSError("No verified service process")
+        return self._process
 
     def check(self):
         if self.refused or not self.alive():

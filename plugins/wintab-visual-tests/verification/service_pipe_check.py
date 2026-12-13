@@ -19,6 +19,7 @@ import winerror
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from service_channel import TestServiceChannel
 from service_pipe import ServiceOutcomeUnknown, ServicePipe, ServiceRefused
+from service_binding import ServiceBinding, service_identity
 
 
 def endpoint():
@@ -122,8 +123,60 @@ def check_channel(handle):
                     channel.exchange(handle, handle, address, lambda: True, [lambda _: True])
 
 
+def check_assignment(handle):
+    """Use only the current test process and the local channel it owns."""
+    from prepared_launch import ENV, PreparedLaunch
+    import json
+
+    ticket = uuid4()
+    owner = service_identity(int(handle))
+    plan = dict(destination=endpoint(), client_prefix="Review.", client_variable="REVIEW_PIPE",
+                text_sha256="b"*64, requests=["a"*64, "c"*64])
+    spec = dict(name="Review", ticket=str(ticket), desktop_id=str(uuid4()), expires_at=int(time.time())+60,
+                executable=sys.executable, sha256="d"*64, verified_disposable=True,
+                verified_isolated_inputs=True, enable_native_edit_actions=True,
+                test_service=owner.model_dump(), test_exchange=plan)
+    baseline = os.environ.pop(ENV, None)
+    try:
+        os.environ[ENV] = json.dumps(spec)
+        launch = PreparedLaunch.from_environment()
+        assert launch.actions == ["list_native_edits", "replace_native_edit_text"]
+        assert "test_exchange" not in launch.spec.launch_options()
+        assert not launch.allowed("launch_prepared_application", {"name":"Review","test_exchange":None})
+        for update in (dict(appcontainer=True), dict(less_privileged_appcontainer=True),
+                       dict(block_child_processes=True), dict(test_service=None),
+                       dict(environment={"review_pipe":"not allowed"}), dict(private_action_queue=True),
+                       dict(verified_uia_buttons=["run"]), dict(enable_native_edit_actions=False),
+                       dict(test_exchange={**plan,"client_variable":"WINTAB_VISUAL_ACTION_PIPE"}),
+                       dict(test_exchange={**plan,"destination":r"\\remote\pipe\Review"}),
+                       dict(test_exchange={**plan,"requests":["a"*64]*2}),
+                       dict(test_exchange={**plan,"requests":[]})):
+            os.environ[ENV] = json.dumps({**spec, **update})
+            with refused(ValueError):
+                PreparedLaunch.from_environment()
+    finally:
+        os.environ.pop(ENV, None)
+        if baseline is not None:
+            os.environ[ENV] = baseline
+
+    with TestServiceChannel(plan["client_prefix"], owner_only(), ticket=ticket) as channel:
+        assert channel.address == r"\\.\pipe\Review." + ticket.hex[:20]
+        channel.require_idle()
+        connection = win32file.CreateFile(channel.address, win32con.GENERIC_READ | win32con.GENERIC_WRITE,
+                                          0, None, win32con.OPEN_EXISTING, 0, None)
+        try:
+            with refused():
+                channel.require_idle()
+        finally:
+            connection.Close()
+
+    with refused(ValueError):
+        ServiceBinding(owner, ticket, destination=r"\\remote\pipe\Review")
+
+
 def check():
     handle = win32api.GetCurrentProcess()
+    check_assignment(handle)
     with refused(ValueError):
         ServicePipe(handle, r"\\remote\pipe\x", lambda: True)
     check_other_process(handle)
@@ -148,7 +201,7 @@ def check():
                 else:
                     assert client.call(b"hello") == b"saved"
                     assert result.result(5) == b"hello"
-    print("Service pipe OK: local endpoint, wrong PID, pause, response, timeout, no replay, client channel")
+    print("Service pipe OK: assignment, pending client, wrong PID, pause, response, timeout, no replay, client channel")
 
 
 if __name__ == "__main__":
