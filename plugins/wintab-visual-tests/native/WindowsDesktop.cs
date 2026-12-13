@@ -430,6 +430,15 @@ public static partial class TestDesktop
         return names;
     }
 
+    public sealed class LaunchConflictFailure : InvalidOperationException
+    {
+        internal LaunchConflictFailure(string message, bool matched) : base(message)
+        {
+            Details = new { kind = "startup_conflict", reason = matched ? "image_match" : "unresolved" };
+        }
+        public object Details { get; private set; }
+    }
+
     public static object InspectExecutableLaunch(string executable, bool rejectMatches)
     {
         const uint queryLimitedInformation = 0x1000;
@@ -490,10 +499,10 @@ public static partial class TestDesktop
             }
         }
         if (rejectMatches && (matches.Count > 0 || unresolved.Count > 0))
-            throw new InvalidOperationException("Startup blocked before creating a process. " +
+            throw new LaunchConflictFailure("Startup blocked before creating a process. " +
                 "Inspect the running instances with inspect_executable_launch and verify a separate startup route. " +
                 "Matching PID(s): " + String.Join(", ", matches) +
-                ". Unresolved candidate PID(s): " + String.Join(", ", unresolved) + ".");
+                ". Unresolved candidate PID(s): " + String.Join(", ", unresolved) + ".", matches.Count > 0);
         return new
         {
             Executable = executable,

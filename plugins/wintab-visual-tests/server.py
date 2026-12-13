@@ -275,7 +275,14 @@ def launch_application(
         if record.get("test_job"):
             raise DesktopError("The previous test tree has not been cleared. Check its status and resume the run.")
         if not parallel_launch_verified:
-            native.call("inspectExecutableLaunch", executable=str(path), rejectMatches=True)
+            try:
+                native.call("inspectExecutableLaunch", executable=str(path), rejectMatches=True)
+            except DesktopError as error:
+                if isinstance(error.details, dict) and error.details.get("kind") == "startup_conflict":
+                    record["launch_interruption"] = error.details
+                    save(folder, record)
+                    note(folder, "launch_blocked", error.details)
+                raise
         if prepared and prepared.binding:
             if run_id != prepared.run_id or not prepared.binding.alive():
                 raise DesktopError("Тестовая служба недоступна. Запуск отменён.")

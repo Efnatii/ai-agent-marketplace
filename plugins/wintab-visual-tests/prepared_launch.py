@@ -13,6 +13,7 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from desktop_backend import DesktopError, ROOT
+from reports import startup_conflict
 from service_binding import PID_ENV, PIPE_ENV, ExchangePlan, ServiceBinding, ServiceOwner
 
 ENV = "WINTAB_VISUAL_PREPARED"
@@ -193,6 +194,9 @@ class PreparedLaunch:
             except Exception as error:
                 # Do not expose launch arguments, environment or nested tool errors.
                 details = error.details if isinstance(error, DesktopError) else None
+                conflict = startup_conflict(details)
+                if conflict:
+                    raise DesktopError(f"{conflict} Тест {self.run_id}.") from None
                 if not isinstance(details, dict) or details.get("kind") != "startup_exit":
                     details = None
                 raise DesktopError(f"Запуск не подтверждён. Проверьте run_status для теста {self.run_id}.",

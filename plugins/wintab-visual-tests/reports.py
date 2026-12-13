@@ -67,6 +67,8 @@ def window(w):
 
 def run(d):
     state = {"ready": "готов", "paused": "на паузе", "desktop_removed": "стол удалён"}
+    if startup_conflict(d.get("launch_interruption")):
+        state["ready"] = "запуск заблокирован"
     return f'{desktop(d)} · {clean(d.get("label") or "тест")} · {state.get(d["state"], d["state"])}'
 
 
@@ -121,6 +123,18 @@ def resource_rows(data, *, usage=False):
         peak = resources["peak_job_memory_bytes"] / 2**20
         seconds = resources["cpu_time_ms"] / 1000
         yield f"Пик памяти теста — {peak:.1f} МиБ · время ЦП — {seconds:.2f} с".replace(".", ",")
+
+
+def startup_conflict(details):
+    if not isinstance(details, dict) or details.get("kind") != "startup_conflict":
+        return None
+    if details.get("reason") == "image_match":
+        cause = "Программа уже запущена из этого EXE или его точной копии."
+    elif details.get("reason") == "unresolved":
+        cause = "Не удалось проверить одноимённый процесс."
+    else:
+        return None
+    return f"{cause} Тестовый процесс не создан. Не закрывайте работающие окна и не повторяйте запуск."
 
 
 def startup_exit(details):
@@ -211,11 +225,14 @@ def rows(name, d, args):
         yield from resource_rows(d)
     elif name == "run_status":
         yield run(d)
+        conflict = startup_conflict(d.get("launch_interruption"))
+        if conflict:
+            yield conflict
         if d.get("test_service_pid"):
             yield f'Назначенная служба · PID {d["test_service_pid"]} · процесс работает — {yes(d["test_service_alive"])}'
             if d["test_service_refused"]:
                 yield "Проверка очереди не пройдена. Изменения заблокированы до конца сеанса."
-            else:
+            elif not conflict:
                 yield from exchange_rows(d)
         if (d.get("process") or {}).get("child_processes_blocked"):
             yield "При запуске Windows подтвердила запрет создания дочерних процессов в AppContainer."
@@ -233,7 +250,7 @@ def rows(name, d, args):
         if (d.get("launch_interruption") or {}).get("kind") == "external_review":
             yield "Сменилось рабочее окно. Тестовое окно было размещено, команды приостановлены."
             yield "Проверьте кадр через capture. Возобновляйте тест только после согласования."
-        elif d.get("launch_interruption"):
+        elif d.get("launch_interruption") and not conflict:
             yield (startup_exit(d["launch_interruption"])
                    or "Запуск был прерван. Проверьте оставшиеся процессы")
             if d["launch_interruption"].get("kind") == "startup_exit":
@@ -394,7 +411,7 @@ def report(name, d, args):
             details.append(f'• Первое видимое окно теста обнаружено через {d["FirstWindowMs"]} мс')
             details.append(f'• Размещение подтверждено через {d["PlacementMs"]} мс')
     if (name == "run_status" and d.get("launch_interruption")
-            and d["launch_interruption"].get("kind") != "startup_exit"):
+            and d["launch_interruption"].get("kind") not in ("startup_exit", "startup_conflict")):
         details.extend("• " + line for line in fields(d["launch_interruption"]))
     if name == "capture":
         details.append(f'• Полный идентификатор кадра — {d["frame_id"]}')
@@ -455,6 +472,7 @@ MESSAGES = {
     "The test run is paused. Return to your working desktop and resume it.": (
         "Тест на паузе. Продолжайте только после возврата пользователя и согласования с ним."),
     "Use a ready test run without a launched process.": "Нужен готовый тест без запущенного процесса.",
+    "Only a window launched by this run can be closed through MCP.": "Закрыть можно только окно, запущенное этим тестом.",
     "The test application did not advertise that action.": "Приложение не поддерживает это действие.",
     "The frame ID is not in this run.": (
         "Кадр не найден в этом тесте. Укажите номера кадров. Если снято ровно два кадра одного окна "
