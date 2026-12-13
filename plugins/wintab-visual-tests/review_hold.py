@@ -8,7 +8,7 @@ def review_hold_path(folder, record):
     if not epoch or not re.fullmatch(r"[a-f0-9]{32}", epoch):
         return None
     if not adapter:
-        if process.get("uia_buttons") or process.get("native_combos"):
+        if process.get("uia_buttons") or process.get("native_combos") or process.get("hosted_actions"):
             return folder / f"review-{epoch}.hold"
         return None
     if not re.fullmatch(r"[a-f0-9]{16}", adapter):

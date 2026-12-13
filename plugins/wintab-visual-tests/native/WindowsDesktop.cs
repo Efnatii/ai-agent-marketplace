@@ -445,9 +445,14 @@ public static partial class TestDesktop
     }
 
     public static object InspectExecutableLaunch(string executable, bool rejectMatches,
-        int peerPid = 0, long peerCreated = 0)
+        int peerPid = 0, long peerCreated = 0, int[] existingPids = null, long[] existingTimes = null)
     {
         bool pinned = peerPid != 0 || peerCreated != 0;
+        bool family = existingPids != null || existingTimes != null;
+        if (family && (pinned || !rejectMatches || existingPids == null || existingTimes == null ||
+            existingPids.Length == 0 || existingPids.Length > 128 || existingPids.Length != existingTimes.Length ||
+            existingPids.Distinct().Count() != existingPids.Length))
+            throw new LaunchConflictFailure();
         if (pinned && (!rejectMatches || peerPid <= 0 || peerCreated <= 0))
             throw new LaunchConflictFailure();
         bool peerFile = false;
@@ -515,7 +520,17 @@ public static partial class TestDesktop
                 }
             }
         }
-        if (pinned)
+        if (family)
+        {
+            if (!linksEnumerated || !identityRead || unresolved.Count != 0 || copies.Count != 0 ||
+                matches.Count != existingPids.Length || !new HashSet<int>(matches).SetEquals(existingPids))
+                throw new LaunchConflictFailure();
+            for (int i = 0; i < existingPids.Length; ++i)
+                if (existingTimes[i] <= 0 ||
+                    !ProcessMatches(existingPids[i], DateTime.FromFileTimeUtc(existingTimes[i]).Ticks))
+                    throw new LaunchConflictFailure();
+        }
+        else if (pinned)
         {
             if (!linksEnumerated || !peerFile || matches.Count != 1 || matches[0] != peerPid ||
                 unresolved.Count != 0 || copies.Count != 0 ||
@@ -848,8 +863,12 @@ public static partial class TestDesktop
         IDictionary<string, string> environment, string[] clearEnvironmentPrefixes, Guid testJob, bool appContainer,
         bool parallelLaunchVerified, bool requireOffscreenStart, int[] hiddenMinSize = null,
         bool lessPrivilegedAppContainer = false, int cpuLimitPercent = 0, string externalReviewHold = null,
-        bool blockChildProcesses = false, int peerPid = 0, long peerCreated = 0)
+        bool blockChildProcesses = false, int peerPid = 0, long peerCreated = 0,
+        int[] existingPids = null, long[] existingTimes = null)
     {
+        if ((existingPids != null || existingTimes != null) &&
+            (parallelLaunchVerified || !requireOffscreenStart || testJob == Guid.Empty || !String.IsNullOrEmpty(externalReviewHold)))
+            throw new LaunchConflictFailure();
         if ((peerPid != 0 || peerCreated != 0) && (peerPid <= 0 || peerCreated <= 0 ||
             parallelLaunchVerified || !requireOffscreenStart || testJob == Guid.Empty ||
             !String.IsNullOrEmpty(externalReviewHold)))
@@ -939,7 +958,8 @@ public static partial class TestDesktop
             if (!ownsLaunchMutex)
                 throw new InvalidOperationException("Another WinTab client is starting this executable. " +
                     "Check the running instances before retrying.");
-            if (!parallelLaunchVerified) InspectExecutableLaunch(executable, true, peerPid, peerCreated);
+            if (!parallelLaunchVerified)
+                InspectExecutableLaunch(executable, true, peerPid, peerCreated, existingPids, existingTimes);
             foreground = new LaunchForegroundMonitor(state.Foreground, active, manager, externalReviewHold);
             foreground.Check(Fence(taskView, active, desktop).Foreground, "before_start", launchIds);
             job = testJob == Guid.Empty ? null : TestProcessJob.Create(testJob, cpuLimitPercent);
