@@ -69,6 +69,8 @@ def run(d):
     state = {"ready": "готов", "paused": "на паузе", "desktop_removed": "стол удалён"}
     if startup_conflict(d.get("launch_interruption")):
         state["ready"] = "запуск заблокирован"
+    elif d.get("parallel_peer_intact") is False:
+        state["ready"] = "ввод заблокирован"
     return f'{desktop(d)} · {clean(d.get("label") or "тест")} · {state.get(d["state"], d["state"])}'
 
 
@@ -132,6 +134,8 @@ def startup_conflict(details):
         cause = "Программа уже запущена из этого EXE или его точной копии."
     elif details.get("reason") == "unresolved":
         cause = "Не удалось проверить одноимённый процесс."
+    elif details.get("reason") == "peer_changed":
+        cause = "Состав работающих экземпляров не совпал с проверенным."
     else:
         return None
     return f"{cause} Тестовый процесс не создан. Не закрывайте работающие окна и не повторяйте запуск."
@@ -204,6 +208,8 @@ def rows(name, d, args):
                 yield "Окно открыто, но после запуска проверка очереди не прошла. Ввод заблокирован."
                 yield "Проверьте снимок и run_status. Не повторяйте запуск."
             elif d.get("test_service_pid"):
+                if d.get("parallel_peer_verified"):
+                    yield "Подтверждён один ранее открытый экземпляр. Работайте только с новым окном."
                 yield f'До запуска подтверждён PID тестовой службы — {d["test_service_pid"]}. Доставку проверьте отдельно.'
                 yield from exchange_rows(d)
             elif d["test_owner_verified_isolation"]:
@@ -230,7 +236,9 @@ def rows(name, d, args):
             yield conflict
         if d.get("test_service_pid"):
             yield f'Назначенная служба · PID {d["test_service_pid"]} · процесс работает — {yes(d["test_service_alive"])}'
-            if d["test_service_refused"]:
+            if d.get("parallel_peer_intact") is False:
+                yield "Изменился исходный процесс, служба или профиль. Не вводите текст и не повторяйте запуск."
+            elif d["test_service_refused"]:
                 yield "Проверка очереди не пройдена. Изменения заблокированы до конца сеанса."
             elif not conflict:
                 yield from exchange_rows(d)

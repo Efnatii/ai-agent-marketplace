@@ -68,17 +68,13 @@ def service_identity(handle: int) -> ServiceOwner:
     return ServiceOwner(pid=pid, created=(times[0].dwHighDateTime << 32) | times[0].dwLowDateTime)
 
 
-class ServiceBinding:
-    """One ticket and one live owner. A failed check is permanent for this session."""
+class ProcessPin:
+    """Keep the original process object referenced without reading its memory or sending it commands."""
 
-    def __init__(self, owner: ServiceOwner, ticket: UUID, *, destination=None):
+    def __init__(self, owner: ServiceOwner):
         self.owner = owner
-        if destination is not None and not re.fullmatch(r"\\\\\.\\pipe\\[a-zA-Z0-9._-]{1,240}", destination):
-            raise ValueError("Expected a local test endpoint")
-        self.address = destination or service_address(ticket)
         self._api = _kernel()
         self._process = self._api.OpenProcess(0x101000, False, owner.pid)
-        self.refused = False
         if not self._process:
             raise OSError("Cannot open the assigned test service")
         try:
@@ -95,6 +91,17 @@ class ServiceBinding:
 
     def alive(self):
         return bool(self._process and self._api.WaitForSingleObject(self._process, 0) == 258)
+
+
+class ServiceBinding(ProcessPin):
+    """One ticket and one live owner. A failed check is permanent for this session."""
+
+    def __init__(self, owner: ServiceOwner, ticket: UUID, *, destination=None):
+        if destination is not None and not re.fullmatch(r"\\\\\.\\pipe\\[a-zA-Z0-9._-]{1,240}", destination):
+            raise ValueError("Expected a local test endpoint")
+        self.address = destination or service_address(ticket)
+        self.refused = False
+        super().__init__(owner)
 
     def process_handle(self):
         if self.refused or not self.alive():

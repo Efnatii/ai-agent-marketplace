@@ -58,7 +58,8 @@ while ($null -ne ($line = [Console]::ReadLine())) {
                 [TestDesktop]::ObserveRunLocation($desktop, $pidValue, $started, $hwnd)
             }
             'inspectExecutableLaunch' {
-                [TestDesktop]::InspectExecutableLaunch($request.executable, [bool]$request.rejectMatches)
+                [TestDesktop]::InspectExecutableLaunch($request.executable, [bool]$request.rejectMatches,
+                    [int]$request.peerPid, [long]$request.peerCreated)
             }
             'launch' {
                 $externalReviewHold = $null
@@ -77,7 +78,7 @@ while ($null -ne ($line = [Console]::ReadLine())) {
                     $overrides, [string[]]$request.clearEnvironmentPrefixes, [Guid]$request.testJob,
                     [bool]$request.appContainer, [bool]$request.parallelLaunchVerified, [bool]$request.requireOffscreenStart,
                     [int[]]$request.hiddenMinSize, [bool]$request.lessPrivilegedAppContainer, [int]$request.cpuLimitPercent,
-                    $externalReviewHold, [bool]$request.blockChildProcesses)
+                    $externalReviewHold, [bool]$request.blockChildProcesses, [int]$request.peerPid, [long]$request.peerCreated)
             }
             'testTreeStatus' { [TestDesktop]::TestTreeStatus([Guid]$request.testJob, [bool]$request.appContainer, [bool]$request.release) }
             'testTreeProcesses' { [TestDesktop]::TestTreeProcesses([Guid]$request.testJob, [bool]$request.appContainer) }

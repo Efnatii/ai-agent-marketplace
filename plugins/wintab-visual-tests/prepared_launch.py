@@ -13,6 +13,7 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from desktop_backend import DesktopError, ROOT
+from parallel_peer import ParallelPeer, PeerWatch
 from reports import startup_conflict
 from service_binding import PID_ENV, PIPE_ENV, ExchangePlan, ServiceBinding, ServiceOwner
 
@@ -37,6 +38,7 @@ class Assignment(BaseModel):
     verified_isolated_inputs: bool
     test_service: ServiceOwner | None = None
     test_exchange: ExchangePlan | None = None
+    verified_parallel_peer: ParallelPeer | None = None
     arguments: list[str] | None = Field(default=None, max_length=60)
     working_directory: str | None = None
     window_class: str | None = None
@@ -56,7 +58,8 @@ class Assignment(BaseModel):
 
     def launch_options(self):
         return self.model_dump(exclude={"name", "ticket", "desktop_id", "expires_at", "sha256",
-                                        "verified_disposable", "verified_isolated_inputs", "test_service", "test_exchange"})
+                                        "verified_disposable", "verified_isolated_inputs", "test_service", "test_exchange",
+                                        "verified_parallel_peer"})
 
 
 @contextmanager
@@ -92,6 +95,7 @@ class PreparedLaunch:
         self.spec = spec
         self.run_id = None
         self.binding = None
+        self.peer = None
         self.exchange = None
         self.claim = ROOT / ".prepared" / (spec.ticket.hex + ".used")
         self.actions = []
@@ -126,11 +130,24 @@ class PreparedLaunch:
                     or any(k.upper() == plan.client_variable.upper() for k in spec.environment or {})
                     or len(set(plan.requests)) != len(plan.requests)):
                 raise ValueError("Expected a single disposable edit test with an independent service and private channel.")
+        if spec.verified_parallel_peer:
+            peer = spec.verified_parallel_peer
+            if (not spec.test_exchange or not spec.test_service or spec.pause_on_external_focus
+                    or len({peer.application.pid, peer.service.pid, spec.test_service.pid}) != 3
+                    or peer.profile_variable not in (spec.environment or {})
+                    or peer.profile_variable.upper().startswith("WINTAB_")):
+                raise ValueError("Expected one verified application, separate profiles and independent services.")
         return cls(spec)
 
     def bind_service(self):
         if self.spec.test_service is None:
             return
+        if self.spec.verified_parallel_peer:
+            try:
+                self.peer = PeerWatch(self.spec)
+            except Exception:
+                raise DesktopError("Не подтверждены исходный экземпляр, его служба или отдельный профиль. "
+                                   "Тестовый процесс не создан. Не повторяйте запуск.") from None
         try:
             plan = self.spec.test_exchange
             service = ServiceBinding(self.spec.test_service, self.spec.ticket,
@@ -139,11 +156,13 @@ class PreparedLaunch:
                 service.check()
                 if plan:
                     from prepared_exchange import PreparedExchange
-                    self.exchange = PreparedExchange(plan, self.spec.ticket, service)
+                    self.exchange = PreparedExchange(plan, self.spec.ticket, service, peer=self.peer)
             except BaseException:
                 service.close()
                 raise
         except Exception:
+            if self.peer:
+                self.peer.close()
             raise DesktopError("Не удалось подтвердить владельца тестовой очереди. EXE не запущен. "
                                "Не повторяйте запуск и не меняйте адрес.") from None
         self.binding = service
@@ -210,8 +229,13 @@ class PreparedLaunch:
             if not result.get("ExternalReview"):
                 try:
                     self.binding.check()
+                    if self.peer and not self.peer.intact():
+                        self.binding.refused = True
+                        raise OSError("Peer changed during launch")
                 except OSError:
                     result["test_service_refused"] = True
+        if self.peer and not result.get("test_service_refused"):
+            result["parallel_peer_verified"] = True
         return {**result, "run_id": self.run_id, "position": run["position"],
                 "desktop_name": run["desktop_name"], "application": spec.name,
                 "test_owner_verified_isolation": spec.verified_isolated_inputs,

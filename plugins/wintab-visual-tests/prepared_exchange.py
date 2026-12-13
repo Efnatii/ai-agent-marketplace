@@ -55,9 +55,10 @@ def _allowed(folder, record):
 
 
 class PreparedExchange:
-    def __init__(self, plan, ticket, owner):
+    def __init__(self, plan, ticket, owner, *, peer=None):
         self.plan = plan
         self.owner = owner
+        self.peer = peer
         self.state = "waiting"
         # Keep the first, exclusive server instance reserved even after a failure.
         # The client must never have a reason to look up a replacement endpoint.
@@ -81,6 +82,10 @@ class PreparedExchange:
         if sha256(text.encode("utf-8")).hexdigest() != self.plan.text_sha256:
             raise DesktopError("Текст не совпадает с заданием организатора. Ввод не выполнен.")
         self.state = "refused"
+
+        def allowed():
+            return (self.peer is None or self.peer.intact()) and _allowed(folder, record)
+
         proc = record["process"]
         client = None
         try:
@@ -88,7 +93,7 @@ class PreparedExchange:
                                           False, proc["pid"])
             identity = service_identity(int(client))
             if (identity.pid != proc["pid"] or identity.created + 504911232000000000 != proc["started"]
-                    or not _allowed(folder, record)):
+                    or not allowed()):
                 raise ServiceRefused("Client identity changed or permission withdrawn")
             self.channel.require_idle()
             self.owner.check()
@@ -102,8 +107,10 @@ class PreparedExchange:
             with ThreadPoolExecutor(max_workers=1) as pool:
                 self.state = "running"
                 work = pool.submit(self.channel.exchange, client, endpoint, self.owner.address,
-                                   lambda: _allowed(folder, record), checks, 5000)
+                                   allowed, checks, 5000)
                 try:
+                    if not allowed():
+                        raise DesktopError("Изменились условия теста. Ввод отменён. Не повторяйте попытку.")
                     result = action()
                     # The field can change even if the request is refused or a
                     # reply is lost. Classify the final worker outcome below.

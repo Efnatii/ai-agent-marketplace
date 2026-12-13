@@ -432,6 +432,11 @@ public static partial class TestDesktop
 
     public sealed class LaunchConflictFailure : InvalidOperationException
     {
+        internal LaunchConflictFailure() : base("Verified parallel instance no longer matches.")
+        {
+            Details = new { kind = "startup_conflict", reason = "peer_changed" };
+        }
+
         internal LaunchConflictFailure(string message, bool matched) : base(message)
         {
             Details = new { kind = "startup_conflict", reason = matched ? "image_match" : "unresolved" };
@@ -439,8 +444,13 @@ public static partial class TestDesktop
         public object Details { get; private set; }
     }
 
-    public static object InspectExecutableLaunch(string executable, bool rejectMatches)
+    public static object InspectExecutableLaunch(string executable, bool rejectMatches,
+        int peerPid = 0, long peerCreated = 0)
     {
+        bool pinned = peerPid != 0 || peerCreated != 0;
+        if (pinned && (!rejectMatches || peerPid <= 0 || peerCreated <= 0))
+            throw new LaunchConflictFailure();
+        bool peerFile = false;
         const uint queryLimitedInformation = 0x1000;
         const int invalidParameter = 87;
         var matches = new List<int>();
@@ -475,6 +485,13 @@ public static partial class TestDesktop
                         continue;
                     }
                     string imagePath = image.ToString();
+                    if (pinned && process.Id == peerPid)
+                    {
+                        ImageFileId peerIdentity;
+                        peerFile = identityRead && TryImageFileId(imagePath, out peerIdentity) &&
+                            peerIdentity.Volume == expected.Volume && peerIdentity.Low == expected.Low &&
+                            peerIdentity.High == expected.High;
+                    }
                     if (String.Equals(imagePath, executable, StringComparison.OrdinalIgnoreCase))
                     {
                         matches.Add(process.Id);
@@ -498,7 +515,14 @@ public static partial class TestDesktop
                 }
             }
         }
-        if (rejectMatches && (matches.Count > 0 || unresolved.Count > 0))
+        if (pinned)
+        {
+            if (!linksEnumerated || !peerFile || matches.Count != 1 || matches[0] != peerPid ||
+                unresolved.Count != 0 || copies.Count != 0 ||
+                !ProcessMatches(peerPid, DateTime.FromFileTimeUtc(peerCreated).Ticks))
+                throw new LaunchConflictFailure();
+        }
+        else if (rejectMatches && (matches.Count > 0 || unresolved.Count > 0))
             throw new LaunchConflictFailure("Startup blocked before creating a process. " +
                 "Inspect the running instances with inspect_executable_launch and verify a separate startup route. " +
                 "Matching PID(s): " + String.Join(", ", matches) +
@@ -824,8 +848,12 @@ public static partial class TestDesktop
         IDictionary<string, string> environment, string[] clearEnvironmentPrefixes, Guid testJob, bool appContainer,
         bool parallelLaunchVerified, bool requireOffscreenStart, int[] hiddenMinSize = null,
         bool lessPrivilegedAppContainer = false, int cpuLimitPercent = 0, string externalReviewHold = null,
-        bool blockChildProcesses = false)
+        bool blockChildProcesses = false, int peerPid = 0, long peerCreated = 0)
     {
+        if ((peerPid != 0 || peerCreated != 0) && (peerPid <= 0 || peerCreated <= 0 ||
+            parallelLaunchVerified || !requireOffscreenStart || testJob == Guid.Empty ||
+            !String.IsNullOrEmpty(externalReviewHold)))
+            throw new LaunchConflictFailure();
         if (blockChildProcesses && (!appContainer || testJob == Guid.Empty || !requireOffscreenStart))
             throw new ArgumentException("Blocking child processes requires managed offscreen AppContainer startup.");
         if (String.IsNullOrEmpty(externalReviewHold)) externalReviewHold = null;
@@ -911,7 +939,7 @@ public static partial class TestDesktop
             if (!ownsLaunchMutex)
                 throw new InvalidOperationException("Another WinTab client is starting this executable. " +
                     "Check the running instances before retrying.");
-            if (!parallelLaunchVerified) InspectExecutableLaunch(executable, true);
+            if (!parallelLaunchVerified) InspectExecutableLaunch(executable, true, peerPid, peerCreated);
             foreground = new LaunchForegroundMonitor(state.Foreground, active, manager, externalReviewHold);
             foreground.Check(Fence(taskView, active, desktop).Foreground, "before_start", launchIds);
             job = testJob == Guid.Empty ? null : TestProcessJob.Create(testJob, cpuLimitPercent);
