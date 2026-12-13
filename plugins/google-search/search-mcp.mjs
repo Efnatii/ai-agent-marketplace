@@ -7,7 +7,7 @@ import { bridgeHealth, bridgeSearch } from "./bridge-client.mjs";
 import { maxGoogleAccount, searchVisibilities } from "./bridge-contract.mjs";
 import { operations, searchReport } from "./report.mjs";
 import extension from "./extension/manifest.json" with { type: "json" };
-const version = "1.12.1";
+const version = "1.12.2";
 // Only a separately launched test process may expose machine-readable results.
 // In the desktop app a structured result creates a second, visible JSON panel.
 const testProtocol = process.env.CODEX_SEARCH_TEST_PROTOCOL === "1";
@@ -260,7 +260,8 @@ export function plugin(provider) {
   const findSchema = schema({
     ...searchFields,
     mode: { ...searchFields.mode, enum: extract },
-    limit: { type: "integer", minimum: 1, maximum: 20, default: 8 },
+    limit: { type: "integer", minimum: 1, maximum: 20, default: 8,
+      description: "Максимум результатов после фильтрации. Если нужны три документа, укажите 3. Запас кандидатов плагин запрашивает сам." },
   }, ["query"]);
   const tools = {
     capabilities: {
@@ -328,7 +329,7 @@ export function plugin(provider) {
       },
     },
     search: {
-      description: `Начните с search «${title}». Достаточно query. Для двух страниц одного сайта задайте тему, site и limit от 3. ` +
+      description: `Начните с search «${title}». Достаточно query. Для поиска по сайту добавьте site. В limit передайте запрошенное число результатов. ` +
         (id === "google-search"
           ? "Для «Режима ИИ» Google (AI Mode), в том числе для одного вопроса с источниками, выберите mode=ai_mode. Для «Обзора ИИ» — mode=ai_overview. Для чата Gemini — mode=chat. "
           : "Для быстрого ответа ИИ Яндекса с источниками выберите mode=ai_overview. Для чата Алисы — mode=chat. ") +

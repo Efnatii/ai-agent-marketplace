@@ -215,6 +215,10 @@ try {
     } else {
       assert.deepEqual(["icolor", "isize", "iorient", "itype"].map(k=>media.get(k)), ["blue", "large", "horizontal", "png"]);
       assert.equal((await linkFor({ host:"docs.python.org" })).get("text"), "Python host:docs.python.org");
+      for (const site of ["docs.python.org", "Docs.Python.ORG"]) {
+        const url = await linkFor({ site, host:"docs.python.org" });
+        assert.equal(url.get("text"), "Python host:docs.python.org");
+      }
       assert.equal((await linkFor({ domain:"ru" })).get("text"), "Python domain:ru");
       const forms=await linkFor({required_words:["лес","река"],word_forms:["горы"]});
       assert.equal(forms.get("text"),"Python +лес +река !горы");

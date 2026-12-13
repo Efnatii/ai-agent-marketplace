@@ -14,7 +14,9 @@ const wordList = description => ({ type:"array", minItems:1, maxItems:8, descrip
   items:text(80,"Одно слово без поисковых операторов.","^[\\p{L}\\p{N}][\\p{L}\\p{N}_-]*$") });
 
 function urlFor(args) {
-  const { mode, query, site, file_type, language, region, page } = args;
+  const { mode, query, file_type, language, region, page } = args;
+  // For the same address the host operator is stricter, as it excludes subdomains.
+  const site = args.host && args.site?.toLowerCase() === args.host.toLowerCase() ? undefined : args.site;
   const refined = refineQuery(args, "yandex");
   if ((args.required_words || args.word_forms) && mode !== "web") {
     throw new TypeError("Обязательные слова и словоформы доступны для поиска по сайтам.");
@@ -25,7 +27,7 @@ function urlFor(args) {
   }
   if (args.image_orientation && mode !== "images") throw new TypeError("Ориентацию задают только для images.");
   if ([site, args.host, args.domain, args.url_prefix].filter(Boolean).length > 1) {
-    throw new TypeError("Выберите одно ограничение адреса.");
+    throw new TypeError("Выберите одно ограничение адреса. Для сайта укажите site, для точного хоста — host, для зоны — domain, для начала адреса — url_prefix.");
   }
   if (region && ["maps", "chat"].includes(mode)) throw new TypeError("Добавьте город в текст запроса.");
   if (mode === "chat") return modes.chat;
@@ -63,7 +65,7 @@ await plugin({
   filters: { ...commonFilters,
     required_words: wordList("Обязательные слова. Каждое должно быть видно в заголовке или фрагменте, только web."),
     word_forms: wordList("Точные словоформы в заголовке или фрагменте, только web."),
-    host: text(253, "Сайт без поддоменов, например docs.python.org, только web.", commonFilters.site.pattern),
+    host: text(253, "Точный хост без поддоменов, например docs.python.org. Только web. Используйте вместо site.", commonFilters.site.pattern),
     domain: text(63, "Доменная зона, например ru, только web.", "^[A-Za-z][A-Za-z0-9-]*$"),
     url_prefix: text(260, "Начало адреса без протокола и звёздочки, например docs.python.org/3/, только web.",
       "^[A-Za-z0-9][A-Za-z0-9.-]*\\.[A-Za-z0-9]+/[^\\s*\"]*$"),
