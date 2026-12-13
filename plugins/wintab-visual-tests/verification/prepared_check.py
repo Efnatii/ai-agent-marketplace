@@ -65,6 +65,7 @@ async def check(folder):
         reply = await c.call_tool("list_desktops", {"output_format":"raw"})
         assert not reply.isError and CANARY not in str(reply)
         active = reply.structuredContent["active"]
+        inactive = next((desk["id"] for desk in reply.structuredContent["desktops"] if desk["id"] != active), None)
         assert reply.structuredContent["assigned_application"] == NAME
         assert "изменился" in await refused(c, open_tool, dict(name=NAME))
     async with connect(folder,bad) as c:
@@ -78,6 +79,25 @@ async def check(folder):
             assert reason in text.lower(), text
     assert not list(Path(folder).glob("*/run.json"))
     print("Prepared MCP: scope, launch overrides, name, hash, expiry, replay, active/missing desktop OK")
+    if inactive is None:
+        print("Skipped live EXE conflict check: no inactive desktop")
+        return
+    # This interpreter is already running. A separate ticket must be rejected before process creation.
+    async with connect(folder, {**new(), "desktop_id":inactive}) as c:
+        reason = await refused(c, open_tool, dict(name=NAME))
+        assert "уже запущена" in reason and "не повторяйте" in reason, reason
+        assert "PID" not in reason and str(exe) not in reason and exe.name not in reason, reason
+        rid = (await c.call_tool("list_desktops", {"output_format":"raw"})).structuredContent["run_id"]
+        assert rid in reason
+        status = await c.call_tool("run_status", dict(run_id=rid, output_format="raw"))
+        data = status.structuredContent
+        assert data["launch_interruption"] == {"kind":"startup_conflict", "reason":"image_match"}
+        assert not data["process"] and not data["test_tree_processes"] and not data["review_window"]
+        text = (await c.call_tool("run_status", dict(run_id=rid))).content[0].text
+        assert "уже запущена" in text and "не создан" in text and "· готов" not in text, text
+        assert CANARY not in text and "PID" not in text and str(exe) not in text
+        assert "уже запрошен" in await refused(c, open_tool, dict(name=NAME))
+    print("Existing EXE blocked before creation, status confirmed, no path or PID in the report")
 
 
 if __name__ == "__main__":
