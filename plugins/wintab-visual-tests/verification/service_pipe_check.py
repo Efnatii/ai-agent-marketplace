@@ -123,6 +123,66 @@ def check_channel(handle):
                     channel.exchange(handle, handle, address, lambda: True, [lambda _: True])
 
 
+def check_parallel(spec):
+    """Two live disposable processes and fresh directories, without any GUI or peer IPC."""
+    import json
+    import tempfile
+    from prepared_launch import ENV, PreparedLaunch
+    from parallel_peer import PeerWatch
+
+    def wait_for_eof():
+        return subprocess.Popen([sys.executable, "-I", "-B", "-c", "import sys; sys.stdin.buffer.read()"],
+                                stdin=subprocess.PIPE, creationflags=subprocess.CREATE_NO_WINDOW)
+
+    def identity(pid):
+        process = win32api.OpenProcess(win32con.SYNCHRONIZE | win32con.PROCESS_QUERY_LIMITED_INFORMATION,
+                                       False, pid)
+        try:
+            return service_identity(int(process)).model_dump()
+        finally:
+            process.Close()
+
+    with tempfile.TemporaryDirectory(prefix="wintab-peer-") as tmp, wait_for_eof() as one, wait_for_eof() as two:
+        original, test = Path(tmp)/"original", Path(tmp)/"test"
+        original.mkdir()
+        test.mkdir()
+        peer = dict(application=identity(one.pid), service=identity(two.pid),
+                    profile_directory=str(original), profile_variable="REVIEW_PROFILE")
+        request = dict(spec, verified_parallel_peer=peer, environment={"REVIEW_PROFILE":str(test)})
+        for update in (dict(test_exchange=None), dict(test_service=peer["service"]),
+                       dict(environment={}), dict(pause_on_external_focus=True),
+                       dict(verified_parallel_peer=True), dict(parallel_launch_verified=True)):
+            os.environ[ENV] = json.dumps({**request, **update})
+            with refused(ValueError):
+                PreparedLaunch.from_environment()
+        os.environ[ENV] = json.dumps(request)
+        launch = PreparedLaunch.from_environment()
+        assert "verified_parallel_peer" not in launch.spec.launch_options()
+        assert not launch.allowed("launch_prepared_application", {"name":"Review","verified_parallel_peer":peer})
+        for path in (original, Path(tmp)):
+            with refused(ValueError):
+                PeerWatch(launch.spec.model_copy(update={"environment":{"REVIEW_PROFILE":str(path)}}))
+        watch = PeerWatch(launch.spec)
+        try:
+            assert watch.intact()
+            test.rename(Path(tmp)/"old")
+            test.mkdir()
+            assert not watch.intact()
+            test.rmdir()
+            (Path(tmp)/"old").rename(test)
+            assert not watch.intact()
+        finally:
+            watch.close()
+        watch = PeerWatch(launch.spec)
+        try:
+            assert watch.intact()
+            two.stdin.close()
+            assert two.wait(timeout=10) == 0 and not watch.intact()
+        finally:
+            watch.close()
+    print("Parallel peer OK: assignment, distinct profiles, replaced directory, service exit")
+
+
 def check_assignment(handle):
     """Use only the current test process and the local channel it owns."""
     from prepared_launch import ENV, PreparedLaunch
@@ -143,6 +203,7 @@ def check_assignment(handle):
         assert launch.actions == ["list_native_edits", "replace_native_edit_text"]
         assert "test_exchange" not in launch.spec.launch_options()
         assert not launch.allowed("launch_prepared_application", {"name":"Review","test_exchange":None})
+        check_parallel(spec)
         for update in (dict(appcontainer=True), dict(less_privileged_appcontainer=True),
                        dict(block_child_processes=True), dict(test_service=None),
                        dict(environment={"review_pipe":"not allowed"}), dict(private_action_queue=True),

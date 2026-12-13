@@ -274,9 +274,16 @@ def launch_application(
             raise DesktopError("This run already owns a process. Start a separate run for another application.")
         if record.get("test_job"):
             raise DesktopError("The previous test tree has not been cleared. Check its status and resume the run.")
+        peer = prepared.peer if prepared else None
+        pinned = {}
+        if peer:
+            if parallel_launch_verified or not peer.intact():
+                raise DesktopError("Не подтверждён исходный экземпляр. Запуск отменён.")
+            identity_peer = peer.application.owner
+            pinned = dict(peerPid=identity_peer.pid, peerCreated=identity_peer.created)
         if not parallel_launch_verified:
             try:
-                native.call("inspectExecutableLaunch", executable=str(path), rejectMatches=True)
+                native.call("inspectExecutableLaunch", executable=str(path), rejectMatches=True, **pinned)
             except DesktopError as error:
                 if isinstance(error.details, dict) and error.details.get("kind") == "startup_conflict":
                     record["launch_interruption"] = error.details
@@ -315,7 +322,7 @@ def launch_application(
                             cpuLimitPercent=cpu_limit_percent,
                             parallelLaunchVerified=parallel_launch_verified, requireOffscreenStart=require_offscreen_start,
                             hiddenMinSize=hidden_window_min_size, lessPrivilegedAppContainer=less_privileged_appcontainer,
-                            pauseOnExternalFocus=pause_on_external_focus)
+                            pauseOnExternalFocus=pause_on_external_focus, **pinned)
         window = result["Window"]
         record["process"] = {"pid": window["ProcessId"], "hwnd": window["Hwnd"],
                              "started": result["Started"], "launched": True,
@@ -523,6 +530,8 @@ def status_for_run(run_id, folder, record, *, busy):
               "desktop_visit_detected": visit.is_file(),
               "desktop_review_watch_alive": watching}
     if prepared and prepared.binding and run_id == prepared.run_id:
+        if prepared.peer:
+            status["parallel_peer_intact"] = prepared.peer.intact()
         status.update(test_service_pid=prepared.binding.owner.pid,
                       test_service_alive=prepared.binding.alive(),
                       test_service_refused=prepared.binding.refused)
