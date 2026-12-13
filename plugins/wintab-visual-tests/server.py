@@ -52,6 +52,7 @@ start_hint = (
 )
 mcp = ReportingMCP(
     "WinTab Visual Tests",
+    log_level="WARNING",
     instructions="Test explicitly launched Windows GUI instances on a visible Task View desktop. "
                  "Use pause_for_review before asking the user to switch. A visit to the test desktop holds the run "
                  "until resume_run. Only the user switches desktops. "

@@ -59,11 +59,12 @@ def installation_lock():
         yield
 
 
-def prepare():
+def prepare(announce):
     with installation_lock():
         if PACKAGES.exists():
             return
-        print("WinTab: downloading verified Windows packages from files.pythonhosted.org.", file=sys.stderr)
+        if announce:
+            print("WinTab: downloading verified Windows packages from files.pythonhosted.org.", flush=True)
         with tempfile.TemporaryDirectory(dir=BASE, prefix="install-") as work:
             folder = Path(work)
             entries = [LOCK["installer"], *LOCK["packages"]]
@@ -89,13 +90,13 @@ def prepare():
                 sys.path.remove(str(bootstrap))
 
 
-def dependencies(offline):
+def dependencies(mode):
     if sys.version_info[:3] != (3, 14, 11) or not sys.flags.isolated:
         raise RuntimeError("Start WinTab through wintab.cmd")
     if not PACKAGES.exists():
-        if offline:
+        if mode == "offline":
             raise RuntimeError("Dependencies are missing. Run wintab.cmd check with internet access.")
-        prepare()
+        prepare(mode == "check")
     ready = PACKAGES / "ready"
     if not ready.is_file() or ready.read_text(encoding="ascii") != FINGERPRINT:
         raise RuntimeError(f"Incomplete installation at {PACKAGES}")
@@ -144,7 +145,7 @@ async def check():
 if __name__ == "__main__":
     mode = sys.argv[1]
     try:
-        dependencies(mode == "offline")
+        dependencies(mode)
         if mode in ("offline", "check"):
             import asyncio
             asyncio.run(check())

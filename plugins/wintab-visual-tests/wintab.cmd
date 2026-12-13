@@ -18,7 +18,7 @@ if "%MODE%"=="offline" (
   echo WinTab is not set up. Run wintab.cmd check once with internet access. 1>&2
   exit /b 2
 )
-"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File ".\prepare.ps1" <nul 1>&2
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File ".\prepare.ps1" <nul
 if errorlevel 1 exit /b 1
 :run
 "%WT%\python.exe" -B -X utf8 ".\start.py" "%MODE%"

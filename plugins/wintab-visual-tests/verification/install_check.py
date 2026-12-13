@@ -42,8 +42,9 @@ def verify(folder):
         results = list(pool.map(run, ["check", "check"]))
     for proc in results:
         assert not proc.returncode and f"WinTab {version}".encode() in proc.stdout, proc.stderr[-800:]
-    assert sum(b"downloading Python" in proc.stderr for proc in results) == 1
-    assert sum(b"downloading verified" in proc.stderr for proc in results) == 1
+        assert not proc.stderr, proc.stderr[-800:]
+    assert sum(b"downloading Python" in proc.stdout for proc in results) == 1
+    assert sum(b"downloading verified" in proc.stdout for proc in results) == 1
     ready, = runtime.glob("packages-*/ready")
     before = hashlib.sha256(ready.read_bytes()).digest()
     assert run("offline", True).returncode == 0
