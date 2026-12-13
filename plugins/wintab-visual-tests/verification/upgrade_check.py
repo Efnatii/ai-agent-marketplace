@@ -20,7 +20,7 @@ def stage(source, parent):
     package = parent / "package"
     package.mkdir()
     for entry in source.iterdir():
-        if entry.is_file() and entry.suffix in (".py", ".mjs", ".json"):
+        if entry.is_file() and entry.suffix in (".py", ".mjs", ".json", ".cmd", ".ps1"):
             shutil.copyfile(entry, package / entry.name)
     for subdir in ("native", "verification", ".codex-plugin"):
         shutil.copytree(source / subdir, package / subdir, ignore=shutil.ignore_patterns("__pycache__"))

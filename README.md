@@ -43,7 +43,7 @@ Codex запускает проверенные приложения и лока
 codex plugin add wintab-visual-tests@efnatii-ai-agent-marketplace
 ```
 
-Для запуска нужны совместимая сборка Windows 11 и `uv` в PATH. Для первой проверки попросите Codex открыть встроенный счётчик Win+Tab, увеличить значение на один и показать оба снимка. [Подключение, ручное управление и ограничения](plugins/wintab-visual-tests/README.md)
+Нужна совместимая Windows 11 x64. При первом запуске плагин сам загружает Python и библиотеки в папку пользователя. Попросите Codex показать версию WinTab и список столов. [Установка и проверка счётчика](plugins/wintab-visual-tests/INSTALL.md) · [Ручное управление и ограничения](plugins/wintab-visual-tests/README.md)
 
 ## Google Поиск и Яндекс Поиск
 

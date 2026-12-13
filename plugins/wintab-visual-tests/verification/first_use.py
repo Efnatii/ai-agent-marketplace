@@ -267,14 +267,14 @@ def task(case, position, page, exe):
 
 def command(args, folder, case):
     server = dict(command=sys.executable, args=["-B", str(SCRIPT), "--relay", str(folder)],
-                  cwd=str(folder / "empty"), required=True, startup_timeout_sec=90, tool_timeout_sec=65)
+                  cwd=str(folder / "empty"), required=True, startup_timeout_sec=240, tool_timeout_sec=65)
     settings = {"project_doc_max_bytes": 0, "approval_policy": "never", "model_reasoning_effort": "low"}
     settings.update({"mcp_servers.wintab." + k: v for k, v in server.items()})
     for name in sorted(allowed(case)):
         settings[f"mcp_servers.wintab.tools.{name}.approval_mode"] = "approve"
     argv = [args.codex, "exec", "--ephemeral", "--ignore-user-config", "--skip-git-repo-check",
             "--json", "--sandbox", "read-only", "--model", args.model]
-    for feature in ("memories", "apps", "hooks", "plugin_hooks", "shell_tool", "plugins", "remote_plugin",
+    for feature in ("fast_mode", "ultrafast_mode", "memories", "apps", "hooks", "plugin_hooks", "shell_tool", "plugins", "remote_plugin",
                     "mcp_lazy_stdio_startup", "code_mode_only", "code_mode_only_strict_3p_tools", "code_mode"):
         argv.extend(["--disable", feature])
     for key, value in settings.items():
@@ -473,7 +473,8 @@ def execute(args):
     try:
         started = time.monotonic()
         with (folder / "client.stderr").open("wb") as err:
-            child = subprocess.Popen([*argv, prompt], cwd=folder / "empty", stdin=subprocess.DEVNULL,
+            clean = {k: v for k, v in os.environ.items() if not any(x in k for x in ("SERVICE_TIER", "FAST_MODE"))}
+            child = subprocess.Popen([*argv, prompt], cwd=folder / "empty", env=clean, stdin=subprocess.DEVNULL,
                                      stdout=subprocess.PIPE, stderr=err, creationflags=subprocess.CREATE_NO_WINDOW)
             deadline = threading.Timer(230, child.terminate)
             deadline.start()
@@ -527,7 +528,7 @@ if __name__ == "__main__":
         parser = argparse.ArgumentParser(description=__doc__)
         parser.add_argument("--case", required=True, choices=CASES)
         parser.add_argument("--codex", required=True, help="Absolute path to codex.exe")
-        parser.add_argument("--model", default="gpt-6.2-sol")
+        parser.add_argument("--model", required=True, help="Explicit standard-speed model for the independent session")
         parser.add_argument("--package", type=Path, default=ROOT)
         parser.add_argument("--position", type=int, required=True)
         parser.add_argument("--desktop-name", required=True)

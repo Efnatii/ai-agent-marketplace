@@ -45,7 +45,7 @@ class WindowsDesktop:
         self.stop()
         powershell = Path(os.environ["SystemRoot"]) / "System32/WindowsPowerShell/v1.0/powershell.exe"
         self.process = subprocess.Popen(
-            [str(powershell), "-NoLogo", "-NoProfile", "-NonInteractive", "-STA",
+            [str(powershell), "-NoLogo", "-NoProfile", "-NonInteractive", "-STA", "-ExecutionPolicy", "RemoteSigned",
              "-File", str(HERE / "native/worker.ps1")],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE,
             encoding="utf-8", errors="replace", creationflags=subprocess.CREATE_NO_WINDOW,
