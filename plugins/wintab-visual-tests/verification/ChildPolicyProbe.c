@@ -9,6 +9,29 @@ static WCHAR summary[128];
 static WCHAR result[80] = L"Waiting for input";
 static int accepted;
 
+#ifdef WINTAB_TEST_SERVICE
+#include "../native/TestServicePipe.h"
+
+/* Exactly one attempt for each stage, including the one before window creation. */
+static void publish(unsigned stage, WCHAR *output, size_t count)
+{
+    static BOOL attempted[2];
+    if (attempted[stage]) return;
+    attempted[stage] = TRUE;
+    HANDLE pipe = WinTabOpenTestService();
+    DWORD error = ERROR_SUCCESS;
+    if (pipe == INVALID_HANDLE_VALUE) error = GetLastError();
+    else {
+        DWORD frame[2] = { GetCurrentProcessId(), stage }, sent;
+        if (!WriteFile(pipe, frame, sizeof(frame), &sent, NULL)) error = GetLastError();
+        else if (sent != sizeof(frame)) error = ERROR_WRITE_FAULT;
+        CloseHandle(pipe);
+    }
+    if (error) StringCchPrintfW(output, count, L"%ls: stopped (%lu)", stage ? L"Edit" : L"Startup", error);
+    else StringCchPrintfW(output, count, L"%ls: message sent", stage ? L"Edit" : L"Startup");
+}
+#endif
+
 static LRESULT CALLBACK WindowProcedure(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
 {
     switch (message)
@@ -36,6 +59,9 @@ static LRESULT CALLBACK WindowProcedure(HWND window, UINT message, WPARAM wparam
                 GetWindowTextW((HWND)lparam, text, ARRAYSIZE(text));
                 accepted = lstrcmpW(text, L"Ready") == 0;
                 StringCchCopyW(result, ARRAYSIZE(result), accepted ? L"Input accepted" : L"Waiting for input");
+#ifdef WINTAB_TEST_SERVICE
+                if (accepted) publish(1, result, ARRAYSIZE(result));
+#endif
                 InvalidateRect(window, NULL, TRUE);
             }
             break;
@@ -109,6 +135,10 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, PWSTR command, int s
                      policy.Flags, child.dwProcessId, markerPid, error, exitCode);
     StringCchPrintfW(summary, ARRAYSIZE(summary), L"Child process: %ls    |    File created: %ls",
                      child.dwProcessId ? L"started" : L"not started", markerPid ? L"yes" : L"no");
+#ifdef WINTAB_TEST_SERVICE
+    if (policy.Flags != 1 || child.dwProcessId != 0) return 23;
+    publish(0, summary, ARRAYSIZE(summary));
+#endif
     WNDCLASSW type = {0};
     type.hInstance = instance;
     type.lpfnWndProc = WindowProcedure;
