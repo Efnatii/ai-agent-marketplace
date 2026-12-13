@@ -42,6 +42,7 @@ class Assignment(BaseModel):
     cpu_limit_percent: int | None = Field(default=None, ge=1, le=100)
     wait_seconds: int = Field(default=15, ge=2, le=35)
     appcontainer: bool = False
+    block_child_processes: bool = False
     less_privileged_appcontainer: bool = False
     enable_native_edit_actions: bool = False
     verified_native_combos: list[int] | None = Field(default=None, max_length=32)

@@ -10,6 +10,9 @@ using Microsoft.Win32.SafeHandles;
 internal sealed class TestAppContainer : IDisposable
 {
     private const int SecurityCapabilitiesAttribute = 0x00020009;
+    private const int ChildProcessPolicyAttribute = 0x0002000E;
+    private const int ChildProcessRestricted = 1;
+    private const int ProcessChildProcessPolicy = 13;
     private const int AllApplicationPackagesPolicyAttribute = 0x0002000F;
     private const int AllApplicationPackagesOptOut = 1;
     private const uint TokenQuery = 0x0008;
@@ -20,6 +23,7 @@ internal sealed class TestAppContainer : IDisposable
     private IntPtr attributeList;
     private IntPtr capabilities;
     private IntPtr packagesPolicy;
+    private IntPtr childPolicy;
 
     internal bool LessPrivileged { get; private set; }
 
@@ -66,6 +70,9 @@ internal sealed class TestAppContainer : IDisposable
 
     [DllImport("kernel32.dll")]
     private static extern void DeleteProcThreadAttributeList(IntPtr list);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool GetProcessMitigationPolicy(IntPtr process, int policy, out uint value, IntPtr size);
 
     [DllImport("advapi32.dll", SetLastError = true)]
     private static extern bool OpenProcessToken(IntPtr process, uint access, out SafeFileHandle token);
@@ -132,10 +139,10 @@ internal sealed class TestAppContainer : IDisposable
         finally { Marshal.FreeCoTaskMem(path); }
     }
 
-    internal IntPtr PrepareAttributes()
+    internal IntPtr PrepareAttributes(bool blockChildProcesses)
     {
         IntPtr size = IntPtr.Zero;
-        int count = LessPrivileged ? 2 : 1;
+        int count = 1 + (LessPrivileged ? 1 : 0) + (blockChildProcesses ? 1 : 0);
         InitializeProcThreadAttributeList(IntPtr.Zero, count, 0, ref size);
         if (size == IntPtr.Zero) throw new Win32Exception(Marshal.GetLastWin32Error());
         var storage = Marshal.AllocHGlobal(size);
@@ -160,7 +167,25 @@ internal sealed class TestAppContainer : IDisposable
                 packagesPolicy, new IntPtr(sizeof(uint)), IntPtr.Zero, IntPtr.Zero))
                 throw new Win32Exception(Marshal.GetLastWin32Error(), "Could not opt out of All Application Packages.");
         }
+        if (blockChildProcesses)
+        {
+            childPolicy = Marshal.AllocHGlobal(sizeof(uint));
+            Marshal.WriteInt32(childPolicy, ChildProcessRestricted);
+            if (!UpdateProcThreadAttribute(attributeList, 0, new IntPtr(ChildProcessPolicyAttribute),
+                childPolicy, new IntPtr(sizeof(uint)), IntPtr.Zero, IntPtr.Zero))
+                throw new Win32Exception(Marshal.GetLastWin32Error(), "Could not restrict direct child process creation.");
+        }
         return attributeList;
+    }
+
+    internal static void VerifyChildPolicy(IntPtr process)
+    {
+        uint flags;
+        if (!GetProcessMitigationPolicy(process, ProcessChildProcessPolicy, out flags, new IntPtr(sizeof(uint))))
+            throw new Win32Exception(Marshal.GetLastWin32Error(), "Could not read the child process policy.");
+        // Require enforcement, not an audit or an exception for secure processes.
+        if (flags != ChildProcessRestricted)
+            throw new InvalidOperationException("Windows did not confirm the requested child process restriction.");
     }
 
     internal void AllowActionDirectory(string path)
@@ -277,6 +302,7 @@ internal sealed class TestAppContainer : IDisposable
         }
         if (capabilities != IntPtr.Zero) Marshal.FreeHGlobal(capabilities);
         if (packagesPolicy != IntPtr.Zero) Marshal.FreeHGlobal(packagesPolicy);
+        if (childPolicy != IntPtr.Zero) Marshal.FreeHGlobal(childPolicy);
         if (sid != IntPtr.Zero) FreeSid(sid);
     }
 }

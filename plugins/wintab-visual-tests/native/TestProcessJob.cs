@@ -249,8 +249,10 @@ internal sealed class TestProcessJob : IDisposable
     }
 
     public Process Start(ProcessStartInfo info, string quotedExecutable, Guid testJob,
-        bool appContainer, bool lessPrivilegedAppContainer, string actionDirectory)
+        bool appContainer, bool lessPrivilegedAppContainer, string actionDirectory, bool blockChildProcesses = false)
     {
+        if (blockChildProcesses && !appContainer)
+            throw new InvalidOperationException("The child process restriction requires AppContainer.");
         using (var container = appContainer ? new TestAppContainer(testJob, lessPrivilegedAppContainer) : null)
         {
             if (container != null)
@@ -260,15 +262,16 @@ internal sealed class TestProcessJob : IDisposable
                 container.UseProfileDirectories(info);
                 container.AllowActionDirectory(actionDirectory);
             }
-            return StartProcess(info, quotedExecutable, container);
+            return StartProcess(info, quotedExecutable, container, blockChildProcesses);
         }
     }
 
-    private Process StartProcess(ProcessStartInfo info, string quotedExecutable, TestAppContainer container)
+    private Process StartProcess(ProcessStartInfo info, string quotedExecutable, TestAppContainer container,
+        bool blockChildProcesses)
     {
         var entries = info.EnvironmentVariables.Keys.Cast<string>().OrderBy(key => key, StringComparer.OrdinalIgnoreCase);
         string block = String.Join("\0", entries.Select(key => key + "=" + info.EnvironmentVariables[key])) + "\0";
-        var attributes = container == null ? IntPtr.Zero : container.PrepareAttributes();
+        var attributes = container == null ? IntPtr.Zero : container.PrepareAttributes(blockChildProcesses);
         var startup = new StartupInfoEx
         {
             Startup = new StartupInfo
@@ -301,6 +304,7 @@ internal sealed class TestProcessJob : IDisposable
             if (!AssignProcessToJobObject(handle, child.Process))
                 throw new Win32Exception(Marshal.GetLastWin32Error(), "Could not put the suspended test process in its own job.");
             if (ContainerSid != null) TestAppContainer.VerifyToken(child.Process, ContainerSid, lessPrivilegedContainer);
+            if (blockChildProcesses) TestAppContainer.VerifyChildPolicy(child.Process);
             process = Process.GetProcessById(child.ProcessId);
             if (process.Handle == IntPtr.Zero)
                 throw new InvalidOperationException("Could not keep the test process handle for exit diagnostics.");
