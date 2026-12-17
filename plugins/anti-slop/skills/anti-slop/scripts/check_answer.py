@@ -84,7 +84,7 @@ def check(q):
     answer=q["answer"]
     require(type(answer) is str and len(answer)<=65000,"Supply the actual answer up to 65000 characters")
     require(len(q)>1,"Specify independent constraints from the request")
-    problems=[];passed=[]
+    problems=[];passed=[];evidence={}
     def record(key,ok,**detail):
         if ok:passed.append(key)
         else:problems.append(dict(check=key,**detail))
@@ -163,11 +163,18 @@ def check(q):
             wanted=expected_bytes(source.encode("utf-8"),q,"utf-8").decode("utf-8")
         else:wanted=source
         record("bounded_edit",wanted==answer,**({} if wanted==answer else difference(wanted,answer)))
+        if wanted!=answer and len(wanted)<=4096:
+            evidence["exact_edit"]=dict(text=wanted,scope="Только результат явно заданной замены или дословной копии. Остальные ограничения проверяются на новом ответе отдельно.")
     if "expected_items" in q or "actual_items" in q:
         require("actual_items" in q and "expected_items" in q,"Both item lists are necessary")
         wanted=Counter(q["expected_items"]);got=Counter(q["actual_items"])
         record("items",wanted==got,missing=dict(wanted-got),extra=dict(got-wanted))
-    return dict(ok=not problems,passed=passed,problems=problems,
+        if wanted!=got:
+            different=sorted((wanted-got).keys() | (got-wanted).keys())
+            evidence["item_counts"]=[dict(item=s,expected=wanted[s],actual=got[s],delta=got[s]-wanted[s])
+                                     for s in different[:32]]
+            evidence["different_items"]=len(different)
+    return dict(ok=not problems,passed=passed,problems=problems,**evidence,
                 scope="Проверены только заданные фрагменты, числа и переданные списки. Файлы не читались. Сверь отдельно смысл, язык, единицы, полноту требований и основание каждой величины.")
 
 

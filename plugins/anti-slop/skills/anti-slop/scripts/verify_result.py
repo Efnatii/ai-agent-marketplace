@@ -44,6 +44,13 @@ KINDS = {
 
 class UnavailableDecision(ValueError):
     """A valid decision history no longer supplies the previously selected input."""
+    def __init__(self,reason,*,inactive=None,log=None):
+        super().__init__(reason)
+        self.log=log
+        self.inactive=inactive or {}
+        self.boundary=("Отзыв, отказ и запись другого владельца не заменяют действующее принятие. "
+                       "Изменение журнала или фиксации не создаёт согласования.") if self.inactive else (
+                       "Сначала сверь действующий исходник по решению владельца. Не переноси приёмку со старой версии.")
 
 
 def require(condition, message):
@@ -290,7 +297,7 @@ def resolve_inputs(path):
     c=read(path)
     require(isinstance(c,dict) and isinstance(c.get("sources"),dict),"Supply contract sources")
     if "decision_log" not in c:return c,{}
-    from select_sources import resolve
+    from select_sources import resolve,field
     root=path.resolve().parent
     name=c.pop("decision_log")
     log=file_at(root,name)
@@ -303,11 +310,13 @@ def resolve_inputs(path):
             relevant[key]=s["decision"]
     require(relevant,"Decision log supplied without a bound source")
     outcome=resolve(read(log),log.parent)
+    missing={key:obj for key,obj in relevant.items() if obj not in outcome["bindings"]}
+    if missing:
+        reasons=["Журнал решений "+field(name)+" · "+outcome["unresolved"].get(obj,"Объект отсутствует в журнале.")+" Объект "+key+"." for key,obj in missing.items()]
+        inactive={key:outcome["inactive"][obj] for key,obj in missing.items() if obj in outcome["inactive"]}
+        raise UnavailableDecision(" / ".join(reasons),inactive=inactive,log=name)
     bindings={}
     for key,object_id in relevant.items():
-        reason=outcome["unresolved"].get(object_id,"Unknown decision object")
-        if object_id not in outcome["bindings"]:
-            raise UnavailableDecision("Нет действующего исходника для "+key+" (объект "+object_id+"). "+reason)
         record=dict(outcome["bindings"][object_id])
         selected=file_at(log.parent,record["path"])
         record["path"]=selected.relative_to(root).as_posix()
@@ -329,7 +338,9 @@ def check_decisions(previous,current):
         old=prev.get(k,{});new=following.get(k,{})
         changes.append(k+" · "+str(old.get("path","—"))+" → "+str(new.get("path","—"))+
                        " · "+str(new.get("authority","нет нового решения")))
-    raise UnavailableDecision("Изменилось решение о рабочем исходнике. "+" / ".join(changes))
+    from select_sources import field
+    label="Журнал решений "+field(current["log"])+" · " if current.get("log") else ""
+    raise UnavailableDecision(label+"Изменилось решение о рабочем исходнике. "+" / ".join(changes),log=current.get("log"))
 
 
 def make_pin(contract_path,reg,previous=None):
@@ -690,9 +701,11 @@ if __name__=="__main__":
         raise SystemExit(main())
     except UnavailableDecision as e:
         if "--summary" in sys.argv[1:]:
-            print("Выдача остановлена. Действующий исходник не подтверждён. "+str(e))
+            print("Передавать комплект нельзя. "+str(e))
+            print(e.boundary)
         else:
-            print(json.dumps({"state":"incomplete","reason":"source_decision","error":str(e)},ensure_ascii=False))
+            print(json.dumps({"state":"incomplete","reason":"source_decision","error":str(e),
+                              "may_deliver":False,"decision_log":e.log,"inactive":e.inactive,"boundary":e.boundary},ensure_ascii=False))
         raise SystemExit(1)
     except Exception as e:
         if "--summary" in sys.argv[1:]:

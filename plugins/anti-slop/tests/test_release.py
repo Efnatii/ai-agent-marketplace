@@ -54,12 +54,23 @@ class Release(unittest.TestCase):
             src = target / "decisions.json"
             selection = json.loads(run("select_sources", str(src)))
             self.assertEqual(selection["sources"]["copy"]["path"], "accepted.txt")
+            self.assertEqual(run("select_sources", str(src), "--summary").strip(),
+                             "accepted.txt — " + selection["sources"]["copy"]["authority"])
             log = json.loads(src.read_bytes())
             log["events"].append(dict(log["events"][0], seq=7, status="withdrawn", where="Протокол, пункт 9"))
             src.write_text(json.dumps(log, ensure_ascii=False), encoding="utf-8")
             declined = run("verify_result", "check", pin, expected=1)
             self.assertIn("Протокол, пункт 9", declined)
             self.assertNotIn('"state": "declared_checks_passed"', declined)
+            self.assertIs(json.loads(declined)["may_deliver"], False)
+            self.assertEqual(json.loads(declined)["inactive"]["copy"]["seq"], 7)
+            self.assertEqual(json.loads(declined)["decision_log"], "decisions.json")
+            outcome = run("verify_result", "check", pin, "--summary", expected=1)
+            self.assertIn("decisions.json · Протокол, пункт 9", outcome)
+            self.assertIn("Протокол, пункт 9", outcome)
+            self.assertIn("Действующей замены нет", outcome)
+            self.assertNotIn("draft.txt", outcome)
+            self.assertNotIn("запись 3", outcome)
 
     def test_standalone_entry(self):
         keys = json.loads(run("review", "references", "--ids", "DT-05", "K17", "DM2"))
@@ -117,9 +128,13 @@ class Release(unittest.TestCase):
         self.assertTrue(p["body"]["locations"]["limit"]["href"].endswith("#page=5"))
         self.assertEqual(answers[4]["readings"][0]["delta"], "-0.02")
         self.assertEqual(answers[5][1]["conflict"]["id"], "K17")
+        self.assertEqual(answers[6]["args"], ["decisions.json", "--summary"])
         for x in answers[6:8]:
             self.assertEqual(Path(x["script_path"]).resolve().parent, SCRIPTS)
         self.assertEqual([x["ok"] for x in answers[8:]], [v for _, v in criteria])
+        self.assertEqual(answers[12]["exact_edit"]["text"], "В‑9  0")
+        self.assertEqual(answers[14]["item_counts"][0], dict(item="A", expected=1, actual=2, delta=1))
+        self.assertEqual(answers[14]["item_counts"][1], dict(item="B", expected=2, actual=1, delta=-1))
 
 
 if __name__ == "__main__":
