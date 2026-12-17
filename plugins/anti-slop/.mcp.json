@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "anti_slop": {
+      "command": "python",
+      "args": [
+        "-I",
+        "-B",
+        "-u",
+        "./skills/anti-slop/scripts/tools_server.py"
+      ],
+      "cwd": ".",
+      "startup_timeout_sec": 15,
+      "tool_timeout_sec": 30
+    }
+  }
+}
