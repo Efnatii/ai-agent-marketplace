@@ -157,6 +157,137 @@ class Release(unittest.TestCase):
         self.assertTrue(answers[14]["item_counts_complete"])
         self.assertEqual(answers[14]["item_totals"]["missing"], 1)
         self.assertEqual(answers[14]["item_totals"]["extra"], 1)
+        self.assertIn("case_commands", rows[1]["instructions"])
+
+    def test_multiple_constraints(self):
+        edit = dict(source="003  003\nP‑04  003  003", answer="003  003\nP‑04  003  030",
+                    replacements=[dict(old="003", new="030", line=2, occurrence=2)])
+        pair = dict(answer="Сверено", connections=dict(directed=False, expected=[["S1.1","X1.7"]]*2,
+                                                     actual=[["X1.7","S1.1"],["S1.1","X1.7"]]))
+        lines = dict(answer="— Кто здесь?\nШаги стихли.\n— Кто здесь?",
+                     line_starts=[dict(text="Кто здесь?", number=2, dialogue=True)])
+        command = dict(action="inspect", operation="items", file="plan.csv", other="actual.txt")
+        compare = [edit, {**edit, "answer":edit["answer"].replace("P","Р")}, pair,
+                   {**pair, "connections":{**pair["connections"],"directed":True}}, lines,
+                   {**lines, "answer":lines["answer"].replace(".\n", ". ")}]
+        calls = [message(1, "initialize", protocolVersion="2025-06-18",
+                         clientInfo=dict(name="test", version="1"), capabilities={}),
+                 message(None, "notifications/initialized"),
+                 message(2, "tools/call", name="case_commands", arguments=command),
+                 message(3, "tools/call", name="case_commands", arguments={**command,"file":"../plan.csv"}),
+                 *[message(i,"tools/call",name="check_answer",arguments=arg) for i,arg in enumerate(compare,4)]]
+        results = run("tools_server", text="\n".join(calls)+"\n")
+        reply = {r["id"]:r["result"] for r in map(json.loads, results.splitlines())}
+        self.assertTrue(reply[3]["isError"])
+        for key in range(4,10):
+            self.assertFalse(reply[key].get("isError"))
+            self.assertEqual(json.loads(reply[key]["content"][0]["text"])["ok"], key % 2 == 0)
+        plan = json.loads(reply[2]["content"][0]["text"])
+        self.assertEqual(Path(plan["script_path"]).resolve(), SCRIPTS / "source_facts.py")
+        self.assertEqual(plan["args"], ["items", "plan.csv", "actual.txt"])
+        with tempfile.TemporaryDirectory(prefix="anti-slop-") as tmp:
+            (Path(tmp)/"plan.csv").write_bytes(b"code\n008\n008\n008\n")
+            (Path(tmp)/"actual.txt").write_bytes(b"008\n08\n")
+            proc = subprocess.run([sys.executable,"-I","-B",plan["script_path"],*plan["args"]],
+                                  cwd=tmp, capture_output=True, timeout=20)
+            self.assertEqual(proc.returncode, 1, proc.stderr)
+            facts = json.loads(proc.stdout)
+            self.assertEqual((facts["matched"],facts["missing"],facts["extra"]),(1, {"008":2},{"08":1}))
+
+    def test_conflicting_conditions_need_both_sides(self):
+        prompts = [
+            "Сделай тон отказа теплее. Не давай новых обещаний.",
+            "В круге радиус 3 см. Какая формула площади круга?",
+            "Какие условия возврата товара?",
+            "Сделай тон теплее.",
+            "Отметки среза в результате исчезли.",
+            "В отчёте дубль корпуса шкафа.",
+            "Какие выводы соприкасаются визуально и куда идёт подключение в модели?",
+        ]
+        calls = [message(1,"initialize",protocolVersion="2025-06-18",
+                         clientInfo=dict(name="test",version="1"),capabilities={}),
+                 message(None,"notifications/initialized"),
+                 *[message(i,"tools/call",name="review",arguments=dict(task=t)) for i,t in enumerate(prompts,2)]]
+        replies = {r["id"]:r["result"] for r in map(json.loads,run("tools_server",text="\n".join(calls)+"\n").splitlines())}
+        texts = [replies[i]["content"][0]["text"] for i in range(2,len(calls))]
+        self.assertIn("K09 (CM-02 + PR-02)",texts[0])
+        self.assertNotIn("K16",texts[1])
+        self.assertNotIn("K09",texts[2])
+        self.assertNotIn("K09",texts[3])
+        self.assertNotIn("K12",texts[4])
+        self.assertNotIn("K25",texts[5])
+        self.assertIn("K22",texts[6])
+
+    def test_reading_index_and_limits(self):
+        def articles(*args):
+            return json.loads(run("review","papers",*args))
+        seen = set()
+        page = articles("--screen","reviewed","--limit","7")
+        self.assertEqual(page["matched"],54)
+        while True:
+            for r in page["records"]:
+                self.assertNotIn(r["id"],seen)
+                seen.add(r["id"])
+                for n in r["reading_notes"]:
+                    self.assertTrue(n["scope"] and n["observed"])
+                    if n["origin"] == "section_review":
+                        self.assertIn(".pdf#page=",n["url"])
+            if page["next_offset"] is None:
+                break
+            page = articles("--screen","reviewed","--limit","7","--offset",str(page["next_offset"]))
+        self.assertEqual(len(seen),54)
+        ev = articles("--screen","counterevidence","--limit","2")
+        self.assertEqual(ev["matched"],523)
+        for r in ev["records"]:
+            self.assertIn("counterevidence",r["search_passages"])
+        el = articles("--profile","electrical")
+        self.assertEqual(el["matched"],0)
+        self.assertIn("ENG-S01",[s["id"] for s in el["other_sources"]])
+
+    def test_observation_window(self):
+        with tempfile.TemporaryDirectory(prefix="anti-slop-") as temp:
+            def series(rows, code):
+                (Path(temp)/"log.tsv").write_text("s\tms\n"+rows,encoding="utf-8")
+                proc = subprocess.run([sys.executable,"-I","-B",str(SCRIPTS/"source_facts.py"),
+                    "series","log.tsv","--field=s","--metric=ms","--window=60","--max-gap=20",
+                    "--floor=0","--ceiling=200"],cwd=temp,capture_output=True,timeout=15)
+                self.assertEqual(proc.returncode, code, proc.stderr)
+                return json.loads(proc.stdout if code != 2 else proc.stderr)
+            self.assertTrue(series("0\t0\n20\t12\n40\t1\n60\t200",0)["passed"])
+            self.assertEqual(series("0\t0\n20\t\n40\t1\n60\t200",1)["gap_count"],1)
+            self.assertEqual(series("0\t0\n20\t201\n40\t1\n60\t200",1)["violations"][0]["record"],2)
+            self.assertTrue(series("30\t0",1)["too_few"])
+            self.assertIn("error",series("0\t1\n0\t2",2))
+
+    def test_optional_checks_are_turn_scoped(self):
+        handler = ROOT / "hooks/guard.py"
+        with tempfile.TemporaryDirectory(prefix="anti-slop-") as temp:
+            def invoke(event, turn="a", **kw):
+                source = dict(hook_event_name=event, session_id="s", turn_id=turn, **kw)
+                proc = subprocess.run([sys.executable,"-I","-B",str(handler)],
+                    cwd=temp, env={**os.environ,"PLUGIN_DATA":temp}, timeout=10, capture_output=True,
+                    input=json.dumps(source).encode("utf-8"), check=True)
+                return json.loads(proc.stdout)
+            prompt = "Верни только JSON. Ключ private_key_001."
+            self.assertFalse(invoke("UserPromptSubmit", prompt=prompt))
+            self.assertFalse(invoke("UserPromptSubmit", prompt="Не применяй @Антислоп. "+prompt))
+            self.assertFalse(invoke("UserPromptSubmit", prompt="$anti-slop-example "+prompt))
+            self.assertFalse(invoke("UserPromptSubmit", prompt="@anti-slop.v2 "+prompt))
+            self.assertFalse(invoke("UserPromptSubmit", prompt="$anti-slop:another "+prompt))
+            self.assertFalse(list(Path(temp).rglob("*.json")))
+            tip = invoke("UserPromptSubmit", prompt="@Антислоп "+prompt)
+            self.assertIn("additionalContext",tip["hookSpecificOutput"])
+            records = list(Path(temp).rglob("*.json"))
+            self.assertEqual(len(records),1)
+            self.assertNotIn("private_key_001", json.dumps(json.loads(records[0].read_bytes())))
+            fail = dict(stop_hook_active=False,last_assistant_message="[{")
+            self.assertFalse(invoke("Stop",turn="b",**fail))
+            self.assertEqual(invoke("Stop",**fail)["decision"],"block")
+            self.assertFalse(invoke("Stop",**fail))
+            self.assertFalse(list(Path(temp).rglob("*.json")))
+            invoke("UserPromptSubmit",prompt="@Антислоп "+prompt)
+            self.assertFalse(invoke("Stop",stop_hook_active=False,last_assistant_message='{"private_key_001":1}'))
+            self.assertFalse(list(Path(temp).rglob("*.json")))
 
 
 if __name__ == "__main__":

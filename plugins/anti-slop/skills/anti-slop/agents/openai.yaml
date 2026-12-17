@@ -1,6 +1,6 @@
 interface:
   display_name: "Антислоп"
-  short_description: "Редактура, проверка источников и готовых файлов"
+  short_description: "Сохраняет замысел и проверяет готовую работу"
   default_prompt: "Примени $anti-slop:anti-slop. Найди принятый исходник, исправь замечания и проверь готовый результат в действии."
   icon_small: "./assets/icon.svg"
   icon_large: "./assets/icon.svg"

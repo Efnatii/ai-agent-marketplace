@@ -5,6 +5,7 @@ import argparse
 import codecs
 import hashlib
 import json
+import re
 from pathlib import Path
 
 
@@ -29,15 +30,35 @@ def expected_bytes(original, plan, encoding=None):
     text = original[len(bom):].decode(encoding)
     spans = []
     for index, edit in enumerate(edits, 1):
-        if not isinstance(edit, dict) or set(edit) != {"old", "new"}:
+        if not isinstance(edit, dict) or not {"old", "new"} <= set(edit) <= {"old", "new", "occurrence", "line"}:
             raise ValueError(f"Replacement {index} must have old and new fields")
         before, after = edit["old"], edit["new"]
         if not isinstance(before, str) or not before or not isinstance(after, str) or before == after:
             raise ValueError(f"Replacement {index} requires a nonempty anchor and a distinct replacement")
-        offset = text.find(before)
-        if offset < 0:
-            raise ValueError(f"Replacement {index} has no match in the original")
-        if text.find(before, offset + 1) >= 0:
+        lo, hi = 0, len(text)
+        for name in ("line", "occurrence"):
+            if name in edit and (type(edit[name]) is not int or edit[name] < 1):
+                raise ValueError(f"Replacement {index} requires a positive {name}")
+        if "line" in edit:
+            n = 1
+            for newline in re.finditer(r"\r\n|[\r\n]", text):
+                if n == edit["line"]:
+                    hi = newline.start()
+                    break
+                lo = newline.end()
+                n += 1
+            if n != edit["line"]:
+                raise ValueError(f"Replacement {index} names a nonexistent line")
+        # All positions refer to the original. Count non-overlapping occurrences
+        # inside the specified line, or the entire original if no line is given.
+        offset = lo
+        for _ in range(edit.get("occurrence", 1)):
+            start = text.find(before, offset, hi)
+            if start < 0:
+                raise ValueError(f"Replacement {index} has no match in the requested range")
+            offset = start + len(before)
+        offset = start
+        if "occurrence" not in edit and text.find(before, offset + 1, hi) >= 0:
             raise ValueError(f"Replacement {index} is ambiguous in the original")
         spans.append((offset, offset + len(before), after))
     result = []

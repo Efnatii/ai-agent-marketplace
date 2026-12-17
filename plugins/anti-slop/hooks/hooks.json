@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I -B -X utf8 \"${PLUGIN_ROOT}/hooks/guard.py\"",
+            "timeout": 4
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I -B -X utf8 \"${PLUGIN_ROOT}/hooks/guard.py\"",
+            "timeout": 4
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -17,7 +17,7 @@ from verify_result import read,require,schema,integer,words
 WORD=re.compile(r"[\w]+(?:[.,‑-][\w]+)*")
 ALLOWED={"answer","required","forbidden","labels","ordered","counts","line_count","max_words",
          "max_characters","source","replacements","script","expected_items","actual_items",
-         "quantities","choice_groups"}
+         "quantities","choice_groups","connections","line_starts"}
 RATIONAL=re.compile(r"[+\-−]?[0-9]+(?:[.,/][0-9]+)?")
 TRAILING=re.compile(r"(?<![\w.,/+\-−])([+\-−]?(?:[0-9]{1,3}(?:[ \u00a0\u202f][0-9]{3})+|[0-9]+)(?:[.,/][0-9]+)?)\Z")
 
@@ -79,6 +79,27 @@ def difference(expected,actual):
     return dict(position=index+1,expected=char(expected),observed=char(actual))
 
 
+def pairs(spec):
+    """Count complete port pairs. Never infer direction from the drawing."""
+    schema(spec,{"directed","expected","actual"})
+    directed=spec["directed"]
+    require(type(directed) is bool,"Specify whether connection order matters")
+    def collect(rows):
+        require(type(rows) is list and len(rows)<=512,"Supply at most 512 port pairs in each list")
+        result=Counter()
+        for ports in rows:
+            require(type(ports) is list and len(ports)==2 and
+                    all(type(p) is str and p.strip() and len(p)<=160 for p in ports),"Expected two exact port names")
+            result[tuple(ports if directed else sorted(ports))]+=1
+        return result
+    expected,actual=map(collect,(spec["expected"],spec["actual"]))
+    require(bool(expected or actual),"Two empty lists cannot attest a connection check")
+    diff=lambda rows:[dict(ports=list(k),count=n) for k,n in sorted(rows.items())]
+    return {"equal":expected==actual,"directed":directed,
+            "matched":sum((expected & actual).values()),"expected":sum(expected.values()),
+            "actual":sum(actual.values()),"missing":diff(expected-actual),"extra":diff(actual-expected)}
+
+
 def check(q):
     schema(q,{"answer"},ALLOWED-{"answer"})
     answer=q["answer"]
@@ -123,6 +144,24 @@ def check(q):
             record("group:"+str(i),any(t in (lines if exact else answer) for t in a),alternatives=a)
     if "quantities" in q:
         quantities(answer,q["quantities"],record)
+    if "line_starts" in q:
+        starts=q["line_starts"]
+        require(type(starts) is list and 1<=len(starts)<=64,"Expected line start constraints")
+        lines=answer.splitlines()
+        seen=set()
+        for i,a in enumerate(starts,1):
+            schema(a,{"text","number"},{"dialogue"})
+            fragment=a["text"]
+            dialogue=a.get("dialogue",False)
+            require(type(fragment) is str and fragment.strip() and len(fragment)<=2048 and fragment.splitlines()==[fragment]
+                    and integer(a["number"],0) and type(dialogue) is bool and (fragment,dialogue) not in seen,
+                    "Check start text, count and dialogue flag")
+            seen.add((fragment,dialogue))
+            def content(s):
+                if not dialogue:return s
+                return re.sub(r"^\s*(?:[—–-]\s*)?[«“„\"‘]?", "", s)
+            n=sum(content(line).startswith(fragment) for line in lines)
+            record("line_start:"+str(i),n==a["number"],expected=a["number"],actual=n)
     for k in ("required","forbidden","labels"):
         if k not in q:continue
         if k=="labels":
@@ -165,6 +204,11 @@ def check(q):
         record("bounded_edit",wanted==answer,**({} if wanted==answer else difference(wanted,answer)))
         if wanted!=answer and len(wanted)<=4096:
             evidence["exact_edit"]=dict(text=wanted,scope="Только результат явно заданной замены или дословной копии. Остальные ограничения проверяются на новом ответе отдельно.")
+    if "connections" in q:
+        report=pairs(q["connections"])
+        evidence["connections"]=report
+        record("connections",report["equal"],matched=report["matched"],
+               missing=report["expected"]-report["matched"],extra=report["actual"]-report["matched"])
     if "expected_items" in q or "actual_items" in q:
         require("actual_items" in q and "expected_items" in q,"Both item lists are necessary")
         wanted=Counter(q["expected_items"]);got=Counter(q["actual_items"])
@@ -178,7 +222,7 @@ def check(q):
             evidence["different_items"]=len(different)
             evidence["item_counts_complete"]=len(different)<=32
     return dict(ok=not problems,passed=passed,problems=problems,**evidence,
-                scope="Проверены только заданные фрагменты, числа и переданные списки. Файлы не читались. Сверь отдельно смысл, язык, единицы, полноту требований и основание каждой величины.")
+                scope="Проверены только заданные фрагменты, числа, списки и пары. Файлы не читались. Сверь смысл, язык, единицы, действующие решения, истинность оснований и полноту условий отдельно.")
 
 
 def main():
