@@ -72,6 +72,25 @@ class Release(unittest.TestCase):
             self.assertNotIn("draft.txt", outcome)
             self.assertNotIn("запись 3", outcome)
 
+    def test_one_failed_amount_is_not_an_editing_failure(self):
+        with tempfile.TemporaryDirectory(prefix="anti-slop-summary-") as folder:
+            target = Path(folder, "Проверка")
+            run("selftest", str(target))
+            pin = str(target / "scope.lock.json")
+            path = target / "calc.txt"
+            before = path.read_bytes()
+            path.write_bytes(before.replace(b"571,34", b"571,32"))
+            report = run("verify_result", "check", pin, "--summary", expected=1)
+            self.assertIn("Не пройдено · 1 · DT-05 (sum)", report)
+            self.assertIn("Пройдено · 5 · ED-02 (word)", report)
+            self.assertIn("calc.txt · 571.32 руб. · отклонение -0.02 руб.", report)
+            self.assertIn("offer.txt · 571.34 руб. · совпадает", report)
+            self.assertEqual(report.splitlines()[-1], "Основания для остановки · DT-05 (sum).")
+            path.write_bytes(before)
+            passed = run("verify_result", "check", pin, "--summary")
+            self.assertIn("Пройдено · 6", passed)
+            self.assertNotIn("Основания для остановки", passed)
+
     def test_standalone_entry(self):
         keys = json.loads(run("review", "references", "--ids", "DT-05", "K17", "DM2"))
         self.assertEqual(keys[0]["rule"]["id"], "DT-05")
@@ -135,6 +154,9 @@ class Release(unittest.TestCase):
         self.assertEqual(answers[12]["exact_edit"]["text"], "В‑9  0")
         self.assertEqual(answers[14]["item_counts"][0], dict(item="A", expected=1, actual=2, delta=1))
         self.assertEqual(answers[14]["item_counts"][1], dict(item="B", expected=2, actual=1, delta=-1))
+        self.assertTrue(answers[14]["item_counts_complete"])
+        self.assertEqual(answers[14]["item_totals"]["missing"], 1)
+        self.assertEqual(answers[14]["item_totals"]["extra"], 1)
 
 
 if __name__ == "__main__":

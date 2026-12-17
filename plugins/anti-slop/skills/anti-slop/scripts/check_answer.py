@@ -169,11 +169,14 @@ def check(q):
         require("actual_items" in q and "expected_items" in q,"Both item lists are necessary")
         wanted=Counter(q["expected_items"]);got=Counter(q["actual_items"])
         record("items",wanted==got,missing=dict(wanted-got),extra=dict(got-wanted))
+        evidence["item_totals"]=dict(expected=sum(wanted.values()),actual=sum(got.values()),
+                                     missing=sum((wanted-got).values()),extra=sum((got-wanted).values()))
         if wanted!=got:
             different=sorted((wanted-got).keys() | (got-wanted).keys())
             evidence["item_counts"]=[dict(item=s,expected=wanted[s],actual=got[s],delta=got[s]-wanted[s])
                                      for s in different[:32]]
             evidence["different_items"]=len(different)
+            evidence["item_counts_complete"]=len(different)<=32
     return dict(ok=not problems,passed=passed,problems=problems,**evidence,
                 scope="Проверены только заданные фрагменты, числа и переданные списки. Файлы не читались. Сверь отдельно смысл, язык, единицы, полноту требований и основание каждой величины.")
 

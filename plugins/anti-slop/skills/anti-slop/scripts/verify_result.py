@@ -638,6 +638,20 @@ def summary(r):
              "incomplete":"Не все условия проверены. Подтвердить готовность нельзя.",
              "declared_checks_passed":"Перечисленные проверки пройдены. Полноту условий сверь с заданием."}
     lines=[heading[r["state"]]]
+    # A decision, a failed comparison and a missing observation have different
+    # effects. Never infer any of them from the order of checks or a nonzero exit.
+    def label(x):
+        return x["rule"]+" ("+x["id"]+")"
+    failed=set(r["failed"])
+    pending=set(r["pending"])
+    passed={x["id"] for x in r["checks"] if x["ok"]}
+    all_ids={x["id"] for x in r["checks"]}
+    require(len(all_ids)==len(r["checks"]) and failed|pending|passed==all_ids
+            and not ((failed&pending)|(failed&passed)|(pending&passed)),
+            "Inconsistent check outcomes")
+    for title,keys in (("Не пройдено",failed),("Нет подтверждения",pending),("Пройдено",passed)):
+        names=[label(x) for x in r["checks"] if x["id"] in keys]
+        lines.append(title+" · "+str(len(names))+" · "+(", ".join(names) if names else "нет"))
     for name,source in r.get("decisions",{}).get("selected",{}).items():
         lines.append("Основание · "+name+" · "+source["path"]+" · "+source["authority"])
     for key,x in r["requirements"].items():
@@ -645,22 +659,27 @@ def summary(r):
             lines.append(key+" · "+x["where"]+" · "+x["expected"]+" · "+", ".join(x["failed"]+x["pending"]))
     for x in r["checks"]:
         if x["ok"]:continue
-        lines.append(x["id"]+" · "+x["criterion"]+" · "+", ".join(x["targets"].values()))
+        lines.append(("Нужны данные" if x["id"] in pending else "Не пройдено")+" · "+label(x)+" · "+x["criterion"]+" · "+", ".join(x["targets"].values()))
         if x.get("reason"):lines.append(x["reason"])
         if x.get("readings"):
             lines.append("Ожидалось "+x["expected"]+" "+x["unit"])
             for m in x["readings"]:
                 target=x["targets"][m["location"]["target"]]
                 if "error" in m:lines.append(target+" · "+m["error"])
-                else:lines.append(target+" · "+m["value"]+" "+x["unit"]+" · отклонение "+m["delta"]+" "+x["unit"])
+                else:
+                    delta=m["delta"]
+                    comparison="совпадает" if not Decimal(delta) else "отклонение "+delta+" "+x["unit"]
+                    lines.append(target+" · "+m["value"]+" "+x["unit"]+" · "+comparison)
         else:
             for k in ["expected","actual","missing","extra","forbidden","counts","order_equal","pending"]:
                 if k in x and x[k] not in ([],{},None):
                     v=json.dumps(x[k],ensure_ascii=False,default=str)
                     lines.append(k+" = "+(v if len(v)<250 else v[:250]+"…"))
     lines.append(f'Пройдены измерения {r["measurements"]}, записи наблюдений {r["recorded_observations"]}. Расхождения {len(r["failed"])}, без подтверждения {len(r["pending"])}.')
-    if r["unassessed_profile_suggestions"]:
-        lines.append("Кандидаты для проверки уместности · "+", ".join(r["unassessed_profile_suggestions"]))
+    # Suggestions remain available in the JSON. Do not mix unassessed topics
+    # with the actual findings in a recipient's summary.
+    if failed or pending:
+        lines.append("Основания для остановки · "+", ".join(label(x) for x in r["checks"] if x["id"] in failed|pending)+".")
     return "\n".join(lines)
 
 
