@@ -127,11 +127,11 @@ class Release(unittest.TestCase):
             message(1, "initialize", protocolVersion="2025-06-18", clientInfo=dict(name="test", version="1"), capabilities={}),
             message(None, "notifications/initialized"),
             message(2, "tools/list"),
-            *[message(i, "tools/call", name=op, arguments=args) for i, (op, args) in enumerate(req, 3)],
+            *[message(i, "tools/call", name=op, arguments=dict(**args,output_format="raw")) for i, (op, args) in enumerate(req, 3)],
         ]
         result = run("tools_server", text="\n".join(batch) + "\n")
         rows = {r["id"]: r["result"] for r in map(json.loads, result.splitlines())}
-        self.assertEqual({x["name"] for x in rows[2]["tools"]}, {k for k, v in req})
+        self.assertEqual({x["name"] for x in rows[2]["tools"]}, {k for k, v in req}|{"read_report","library","case_read","case_write","experts"})
         answers = []
         for i, (op, _) in enumerate(req, 3):
             item = rows[i]
@@ -173,9 +173,9 @@ class Release(unittest.TestCase):
         calls = [message(1, "initialize", protocolVersion="2025-06-18",
                          clientInfo=dict(name="test", version="1"), capabilities={}),
                  message(None, "notifications/initialized"),
-                 message(2, "tools/call", name="case_commands", arguments=command),
+                 message(2, "tools/call", name="case_commands", arguments=dict(**command,output_format="raw")),
                  message(3, "tools/call", name="case_commands", arguments={**command,"file":"../plan.csv"}),
-                 *[message(i,"tools/call",name="check_answer",arguments=arg) for i,arg in enumerate(compare,4)]]
+                 *[message(i,"tools/call",name="check_answer",arguments=dict(**arg,output_format="raw")) for i,arg in enumerate(compare,4)]]
         results = run("tools_server", text="\n".join(calls)+"\n")
         reply = {r["id"]:r["result"] for r in map(json.loads, results.splitlines())}
         self.assertTrue(reply[3]["isError"])
@@ -217,6 +217,32 @@ class Release(unittest.TestCase):
         self.assertNotIn("K12",texts[4])
         self.assertNotIn("K25",texts[5])
         self.assertIn("K22",texts[6])
+
+    def test_human_reports(self):
+        def ask(n,op,**args):
+            return message(n,"tools/call",name=op,arguments=args)
+        calls=[
+            ask(1,"review",task="Проверь замечания по чертежу",remarks=["Нет подписи с датой","Нет подписи с датой"]),
+            ask(2,"references",ids=["DT-05","K17","DM2"]),
+            ask(3,"papers",screen="reviewed",limit=1),
+            ask(4,"compare_amounts",expected="11,58",unit="руб.",readings=[dict(where="Счёт",value="11,56")]),
+            ask(5,"check_answer",answer="A1",source="А1"),
+            ask(6,"case_commands",action="inspect",operation="items",file="a.txt",other="b.txt"),
+            ask(7,"check_answer",answer="проверка без условий"),
+            ask(8,"read_report",report_id="0"*24,page=1),
+            ask(9,"check_answer",answer="",line_count=1),
+            ask(10,"check_answer",answer="Проверено",connections=dict(directed=True,expected=[["A","B"]],actual=[["B","A"]])),
+        ]
+        result=run("tools_server",text="\n".join(calls)+"\n")
+        rows={r["id"]:r["result"] for r in map(json.loads,result.splitlines())}
+        for k,needle in enumerate(["№ 2","DT-05","Ограничение","-0,02","U+0410","--report","с чем сверить","недоступен","Не получен","A → B"],1):
+            r=rows[k]
+            self.assertNotIn("structuredContent",r)
+            self.assertEqual(bool(r.get("isError")),k in (7,8))
+            self.assertEqual(len(r["content"]),1)
+            body=r["content"][0]["text"]
+            self.assertTrue(body.startswith("**"),body[:120])
+            self.assertIn(needle,body)
 
     def test_reading_index_and_limits(self):
         def articles(*args):

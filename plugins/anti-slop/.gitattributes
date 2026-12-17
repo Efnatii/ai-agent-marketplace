@@ -13,3 +13,10 @@ skills/anti-slop/references/playbook.md text eol=lf
 skills/anti-slop/references/research-notes.md text eol=lf
 skills/anti-slop/references/verification.md text eol=lf
 skills/anti-slop/references/v2/bounded-edit.md text eol=lf
+skills/anti-slop/references/cases.md text eol=lf
+skills/anti-slop/references/specialists/* text eol=lf
+resources/library/**/*.md text eol=lf
+resources/library/*.md text eol=lf
+resources/library/*.json text eol=lf
+resources/library/*.gz binary
+tests/test_v4.py text eol=lf

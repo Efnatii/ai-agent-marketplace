@@ -56,10 +56,34 @@ def instruction(task):
     return re.sub(r"\s+", " ", raw).strip()
 
 
+@lru_cache(maxsize=256)
+def quantity_view(phrase):
+    """Exclude a starting condition only from numeric triggers. Keep literal ranges."""
+    if not re.search(r"\bс\s+н[уо]ля\b",phrase,re.I):return phrase
+    def starting(m):
+        sentence=m[0]
+        if not re.search(r"\b(?:нач(?:н|а|и)|соб(?:ер|ра)|стро|напи|пиши|перепи|созд|дела|сдел|постро|разраб|реализ|подгот|запу|сверста|спроект|воссозда|подня|разверн|передел|проект|макет|аналог|систем)\w*",sentence,re.I):return sentence
+        return re.sub(r"\bс\s+н[уо]ля\b(?!\s*(?:до|по|на\s+\d|[-–—]\s*\d|к\s+\d)\b)","",sentence,flags=re.I)
+    return re.sub(r"[^.!?;\n]+",starting,phrase)
+
+@lru_cache(maxsize=256)
+def effort_question(phrase):
+    """Identify a request to estimate work. A price, count or measurement needs its own unit."""
+    s=norm(phrase)
+    if re.search(r"\b(?:сколько (?:еще )?(?:по )?(?:времени|часов|минут|дней|недель|месяцев|человеко[- ]час)|сколько (?:это |примерно |реально )?(?:займет|продлится)|оцен\w* (?:срок|длительност|время|трудоемк)|(?:за|в) (?:какой|какое|какие) (?:срок|время)|как долго (?:займет|понадобится)|how long (?:would|will|does))",s):return True
+    if re.search(r"\b(?:к|до|за) (?:понедельник|вторник|сред[еуы]|четверг|пятниц|суббот|воскресен|завтр|вечер|утр|выходн|конц\w* (?:дн|недел|месяц)|\d{1,2}(?:[.:-]\d{1,2}|\s*(?:час|дн|минут|сут|недел|январ|феврал|март|апрел|мая|июн|июл|август|сентябр|октябр|ноябр|декабр)))",s) and re.search(r"\b(?:успе|улож|реалистич|законч|сможем|потребуется|реально (?:ли|сделать)|срок)",s):
+        return True
+    for clause in re.split(r"[.?!;\n]",s):
+        if not re.search(r"\bза сколько\b",clause):continue
+        if re.search(r"\b(?:цен[ауы]|стоимост|деньг|рубл|евро|доллар|прода|купи|заплат|бюджет|клик|шаг|нажат|сеанс|итераци|подход|раз\b)|[$₽€]",clause):continue
+        if re.search(r"\b(?:справ|успе|соб(?:ер|ра)|постро|напи|пиши|созд|сдела|разраб|реализ|подгот|запус|сверста|спроект|додела|законч|выполн|управи|почин|исправ|обнов|перене|перевес|разверн)\w*",clause):return True
+    return False
+
 def rule_hits(reg,phrase):
     hits = {}
     for rid,rule in reg["rules"].items():
-        matched=list(dict.fromkeys(m[0] for exp in rule.get("signals",()) if (m:=expression(exp).search(phrase))))
+        view=quantity_view(phrase) if rule["profile"]=="data" else phrase
+        matched=list(dict.fromkeys(m[0] for exp in rule.get("signals",()) if (m:=expression(exp).search(view))))
         if matched:hits[rid]=matched
     return hits
 
@@ -213,6 +237,22 @@ BRIDGES=(
 # Explicit risk cues receive priority over coincidental matches. These are
 # reusable conditions, never evidence that a fault actually occurred.
 RISKS=(
+    # Common forms of corrective feedback. No project identifiers or file values.
+    (r"\b(?:лишн\w*|доп(?:олнител\w*)?\.?|ненужн\w*|вспомогательн\w*)\s+(?:листы?|вкладк\w*|таблиц\w*)\b.{0,120}(?:миним|зачем|убер|не (?:нуж|треб)|пользоват|клиент|заказчик|подкрут)|\b(?:без|не добавл\w*|убер\w*) (?:лишн\w*|дополнительн\w*) (?:лист|таблиц|вкладк)|(?:unwanted|unnecessary|extra) (?:worksheets|tabs|tables)", "DT-06 PR-10"),
+    (r"(?:рядом|возле|около|напротив|сразу после).{0,48}(?:значени|позиц|тариф|сумм|цен|строк).{0,52}(?:пр[ие]м[ие]чани|сноск|звездоч|маркер)|(?:примечани|сноск|метк|звездоч).{0,55}(?:к цене|рядом|привяз|значени|куда относ|к какому)|(?:footnote|asterisk).{0,35}(?:price|beside|value|next to)","LY-04"),
+    (r"(?:принимаю|согласов\w*|одобрил)\s+только |(?:отменяю|отмени|отзываю|исключи|убери)\s+(?:целиком|полностью|из комплекта)|(?:полностью|целиком)\s+(?:отмен\w*|отклон\w*)|(?:withdraw|drop|remove) (?:that |the )?entire","CT-01 CT-06"),
+    (r"(?:уго\b|символ\w*|обозначени\w*).{0,42}(?:замен|неверн|отмен|отклон|отзыв|откаж|верн\w* прежн)|(?:отклон|отмен|отзыв|замен|неверн).{0,30}\bуго\b","EL-01 CT-06"),
+    (r"(?:уго\b|условн\w+ графическ\w+ обозначен|схем\w*).{0,70}(?:прямоугольн|внутренн\w+ график|пуст\w+ блок|пуст\w+ рамк)|(?:пуст\w+ блок|прямоугольн).{0,48}(?:\bуго\b|символ|обозначени)","EL-01 EN-05"),
+    (r"(?:вс[еихю]|кажд\w*)\s+(?:(?:эти|мои|его|е[её]|наши|полученные|прежние)\s+)?(?:замечани|претензи|исправлени|поправк)|(?:вс[еих]|кажд\w*)\W+.{0,22}(?:возражени|комментари\w* на лист)|(?:address|resolve|apply) (?:all|every) (?:comments?|corrections?|issues?)","CT-10 DL-07"),
+    (r"(?:замечани|исправлени|комментари).{0,59}(?:распростран|относ[ия]т|перенес|примен|аналогич)|(?:из (?:другого )?(?:чат|поток|обсужден)).{0,35}(?:замечани|пометк|комментари)","CT-10 CT-02"),
+    (r"(?:текст\w*|букв\w*|подпис\w*|выноск\w*|надпис\w*).{0,44}(?:перетир|перекры|закрыва|затира|скрыва|маск|налез)|(?:маск|подложк|очищени|обтира).{0,35}(?:текст|надпис|букв|подпис)|text.{0,18}(?:wipeout|obscures?|overlaps?)","LY-03"),
+    (r"(?:ф[ао]мили|инициал|реквизит|подп[иь]?с|роспис).{0,35}(?:дат[ауоеы]|ф[ао]мили|и\.?\s*о\.|подп[иь]?с|роспис|отсутств)|дат\w*.{0,25}(?:подпись|инициал)|(?:name|signature).{0,30}(?:signature|date)","LY-05"),
+    (r"(?:потеря|утра[чт]|иска[зж]|изменил|пропа|упуст|исчез|выхоло).{0,28}(?:смысл|сути\b|оговорк|ограничени|услови\w+ применени)|(?:смысл|суть|оговорк).{0,28}(?:потеря|иска[зж]|пропа|изменил)|(?:lost|missing|changed) (?:the )?(?:meaning|qualifications?)","ED-03 GR-06"),
+    (r"(?:не по |отход\w* от |отлича\w* от |нарушен\w* )(?:форм[еы]\b|образц|макет|шаблон|фирменн\w+ стил|стандарт\w* компани)|(?:примечани|сноск|таблиц).{0,56}(?:не (?:по|как|так)|пример|эталон|образц).{0,45}оформл|(?:different from|doesn.t follow) (?:the )?(?:template|sample)","CT-02 LY-01"),
+    (r"(?:по)?лучше.{0,50}(?:хуже|пло[хш]|испорт)|хуже.{0,38}(?:лучше|улучш)|(?:частично|местами).{0,30}(?:лучше|помогло|хуже)|better.{0,35}worse","CT-11 EV-02"),
+    (r"(?:короб|ос[ияь]\b|шкаф|аппарат|объект|элемент|располож|выравн|размещ).{0,48}(?:сетк[еиау]|шаг[ауе]?\s+(?:координат|сетк))|сетк[иеу].{0,25}(?:располож|размещ|привяз|по осям)|(?:off|align to) (?:the )?grid","LY-01 LY-04"),
+    (r"(?:запрос|сообщени|пакет|вызов).{0,40}(?:не (?:отправ|уш[её]л|уход|дош|достав|поступ)|даже не (?:дош|выш))|(?:не отправ|не поступ|не дош).{0,32}(?:запрос|пакет|вызов)|request.{0,25}(?:never sent|not sent|did not reach)","SW-05 SW-01"),
+    (r"(?:постоянн|непрерывн|периодич|регулярн|сравнительн|повторн).{0,25}(?:испытан|замер|тестир|сравнен)|(?:испытани|замер|тесты).{0,38}(?:постоянн|непрерывн|подбор|выбор|сравни|конфигурац)|(?:подбор|выбор).{0,48}(?:лучш|оптимальн).{0,34}(?:конфигурац|параметр|режим)","EV-01 EV-02"),
     (r"(?:единообразн|нумерованн\w* спис\w* примечан|межстрочн\w* интервал|компоновк\w* примечан|consistent formatting)", "LY-05"),
     (r"(?:отме[тч]\w* пример|помет\w* (?:на|лишь|только|показыв)|во всем комплекте|кажд\w* замечани|замечани\w* (?:везде|ко всем)|везде должн|вс[ею] (?:пометки|замечания|правки)|each comment|marked examples)", "DL-07 CT-10"),
     (r"(?:не так (?:как|реализ|сдела)|не (?:то|так),? что (?:я )?(?:хотел|просил)|не соответствует замысл|не похоже на образец|выглядит иначе|not what i asked)", "CT-07 EV-07"),
@@ -279,7 +319,10 @@ RISKS=(
 @lru_cache(maxsize=128)
 def risks(phrase):
     s=norm(phrase)
-    return tuple(dict.fromkeys(k for exp,keys in RISKS if re.search(exp,s) for k in keys.split()))
+    risks=tuple(dict.fromkeys(k for exp,keys in RISKS if re.search(exp,s) for k in keys.split()))
+    if "VO-07" in risks and evaluation_question(s):
+        return tuple(k for k in risks if k not in ("VO-07","ED-01"))
+    return risks
 
 
 @lru_cache(maxsize=128)
@@ -296,14 +339,241 @@ def bridges(phrase):
     return tuple(related)
 
 
+def operation(text):
+    """Filter the object of a prohibition only for subject selection. Keep the original request intact."""
+    chunks=re.split(r"(?<=[.!?;])\s+|,\s+(?=(?:(?:но|а|и)\s+)?(?:не\s|оставь|сохрани|язык|перевод |текст |формат |настройки ))",text,flags=re.I)
+    guard=r"\b(?:не (?:трогай|трогать|меняй|менять|изменяй|переводи|переключай|переименовывай|переписывай|редактируй|обновляй)|(?:менять|трогать) (?:нельзя|запрещено)|оставь (?:как есть|без (?:изменений|правок))|сохрани (?:как есть|без изменений)|do not (?:modify|touch|edit|change)|leave .{0,55} unchanged)\b"
+    keep=[x for x in chunks if not re.search(guard,x,re.I)]
+    if len(keep)==len(chunks) or not any(x.strip() for x in keep):return text
+    return " ".join(keep)
+@lru_cache(maxsize=384)
+def object_features(task,context=""):
+    """Detect object and change of state before interpreting an ambiguous verb."""
+    q=operation(norm(instruction(task)))
+    old=operation(norm(instruction(context[:1200])))
+    def has(pattern,text=q):return bool(re.search(pattern,text))
+    language=has(r"\b(?:английск|русск|немецк|испанск|арабск|китайск|французск|итальянск|переводчик|локализ|иностранн|язык[аиуе]?\b|translation|translate\b|english\b|russian\b|фраз[ау]|текст\w* (?:на|без)|на английск)")
+    circuit=has(r"\b(?:клемм|контакт(?:ы|а|ов|н|\b)|реле|щитов|кабел|катушк|провод(?:а|ов|к|\b)|обмотк|электр|распинов|линейн\w* схем|pinout|electrical|wiring|relay\b|terminal block|connector pin|circuit|[хx][тt]\d+|[а-яa-z0-9]+:\d+\b)")
+    physical=has(r"\b(?:шкаф|габарит|корпус|монтаж|дверь|дверц|кабел|узел сборк|электросхем|чертеж|модел\w+ детал)")
+    data_path=r"\b(?:vpn|прокси|туннел|маршрутиз|wi[\- ]?fi|вай[\- ]?фай|[345]g|lte|трафик|интернет|балансир\w* нагрузк|пинг|роутер|пакеты данн|раздач\w+ (?:интернет|связ)|network|connectivity|internet connection|dns|tcp|udp)\w*"
+    channel=r"\b(?:поток|канал|сеть|сети|сетев|модем|соединен|смартфон|телефон|подключ|точк\w* доступ|мобильн\w+ данн|connection|channel|smartphone|линия связи|раздаю|резервн\w* лини)\w*"
+    direction=has(r"\b(?:втор\w*|одн[оуиа]\w*|два|оба|распредел|нов\w*|параллел|дополнительн|резервн|основн|пойде\w*|работае\w*|включил|выбрал|сменил|перевед\w*|выключил|добав\w*|вместе|через|перекин\w*|перекл\w*|не идет|не идёт|отключ\w*)\b")
+    transport=bool(has(data_path) or (len(set(re.findall(channel,q)))>=2 and direction and not circuit))
+    if not transport and has(channel) and not (circuit or physical or language) and len(q)<175 and has(data_path,old) and direction:
+        transport=True
+    transfer=has(r"\b(?:перевед|перевест|перевод[иаяу]\w*|перекин|перенес|переключ|замен|перевел|мигрир|смени|меняю|перехо[дж]|переводим|switch|move|convert)")
+    if not language and transfer and has(r"\b(?:устройств|соединен|смартфон|модем|телефон|планшет|роутер|ноутбук|мобильн|сет[ьи]|сеть)\w*") and has(r"\b(?:сет[ьи]|сеть|мобильн\w* (?:данн|связ|сет)|на мобильн|на сотов|на проводн|беспроводн|домашн\w+ сет|на резервн\w+ канал|cellular|mobile data|wireless)"):
+        transport=True
+    numeric=has(r"\b(?:в|из)\s+(?:(?:милли|санти|кило|микро|нано|мега)?(?:метр|грамм|ватт|литр|ампер|вольт|герц|джоул|байт)|дюйм|процент|рубл|доллар|евро|градус|минут|час(?:ы|а|ов)?\b|секунд|(?:км|мм|см|м|кг|вт|квт|в|л|втч|ква|гц|мг|мс|кб|мб|гб)\b)")
+    converting=bool(transfer and not language and (numeric or transport or has(r"\b(?:в (?:формат|режим|pdf|xlsx|csv)|на (?:другой|новый) (?:режим|профиль|сервер|тариф)|деньги|оплату|на счет)")))
+    translate=language and has(r"\b(?:переве|перевод|локализ|translate|translation)") and not converting
+    if translate:transport=False
+    if has(r"\b(?:только|буквально|дословно|переведи)\b") and translate:circuit=False
+    if has(r"схем\w* (?:трафик|распределен|балансиров|сети)") and not circuit:physical=False
+    return dict(network=transport,circuit=circuit,convert=converting,translate=translate,physical=physical,direction=direction,numeric=numeric)
+
+@lru_cache(maxsize=384)
+def work_frame(text,history=""):
+    """Read the present request as actions on an object. The past can refine only its type."""
+    q=norm(instruction(text))
+    current=operation(q)
+    hint=norm(instruction(history[:1200]))
+    def has(pattern,s=current):return bool(re.search(pattern,s))
+    conversation=r"\b(?:чат[ауыеовмх]*|бесед\w*|переписк\w*|ветк\w*|сессии|сесси[яю]|диалог\w*|conversation\w*|chats?|thread\w*)\b"
+    thread=r"\b(?:поток\w*|потк\w*|пот[оа]к\w*)\b"
+    computer=r"\b(?:codex|кодекс|v[sc]\s*code|opencodex|minimax|vs\s?code|плагин\w*|профил\w*|приложени\w*|инструмент\w*|агент\w*|[сs]убагент\w*|браузер\w*|терминал\w*|расширени\w*|сервис\w*|модул\w*|интерпретатор\w*|ide|cli|plugin|runtime|app|desktop|browser)\b"
+    model=r"\b(?:модел(?:ь|ь[юя]|[ияе]|ям|ях|ей|и|ями)|нейросет\w*|gpt|gemini|openai|llm|астр[аеуы]|model\w*)\b"
+    digital=r"\b(?:gpt|модел\w+ (?:ии|по умолчанию)|openai|языков\w+ модел|(?:нейро)?сет\w+ генер|minimax|claude|llm|openrouter|чат\w*|агент\w*|подписк\w*|квот\w*|клиент\w*|вызов\w*|кодекс\w*|codex|токен\w*|api|доступ\w*|лимит\w*|провайдер\w*)"
+    link=r"\b(?:интернет|трафик|подключ|линк|сетев|vpn|пакет\w* данн|резервн\w* канал|траффикс|маршрут|модем|провайдер|dns|lan\b|wan\b|wifi|wi-fi|[345]g|lte\b|ethernet|network|connection|traffic)"
+    stream=r"\b(?:поток\w* (?:данн|свет|воздух|газ|жидкост|вод|кров|виде|ауди|сознани|мощност|энергии|заявок|пассажир|магнит)|магнитн\w* поток|светов\w* поток|водн\w* поток|воздушн\w* поток|транспортн\w* поток)"
+    chat=(has(conversation) and not has(r"\b(?:пересказ|резюм|сводк|сократи|стенограмм|суммаризац|возражени|реплик\w* (?:геро|персонаж))")) or (has(thread) and not has(stream) and not has(link) and has(r"\b(?:работа|актив|завис|истори|последн|како|ведет|искал|занима|занима[вл]|дела|отвеча|котор|показыв|продолж|дума|сообщен|созда|найд|статус|запу|сжат|вис|ссыл|заверш|возобнов)"))
+    digital_model=has(model) and has(digital)
+    network=has(link) and not has(r"\b(?:на сайт|в интернет|в сети) не (?:ищи|ходи|смотри|заходи)")
+    failed=has(r"ошибк|сбой|сбои|падае|вылета|отвалил|\b(?:под)?завис(?:а|л|ает|$)|висн|\bслом|глюч|перестал|нестабил|не стабил|\bне (?:уда[еел]|смог|могу|работа|откры|сохраня|идет|доступ|запуска|загруз|груз|возобнов|отвеча|приход|подключ|продолжа|существу)|исчез|пропал|broken|fail(?:ed|ure|s)?\b|does not (?:work|open)|crash")
+    repair=has(r"(?<!\w)(?:чин[ииа]\w*|почин\w*|п[ао]чин\w*|исправ\w*|устран\w*|восстанов(?:и|ите)\b|возобнов\w*|перезапуст\w*|перезагру\w*|fix|repair)\b")
+    run=has(computer) or chat or digital_model or network or has(r"\b(?:запуск|открыт\w* медиа|просмотрщик|процесс\w*|вызов\w*|установк\w*|сохранени\w*|загрузк\w*|импорт\w*|экспорт\w*)\b")
+    if len(q)<110 and (repair or failed or follow_up(q)) and not run and not has(r"\b(?:таблиц|схем|чертеж|текст|числ|стил|опечат|размер|письм|расчет|смет|комментари)"):
+        run=has(computer,hint) or has(conversation,hint) or has(link,hint) or (has(model,hint) and has(digital,hint))
+    stop=has(r"^(?:(?:ну|ладно|давай|сейчас|прям|пока|так|все|глобально)\W+)*(?:стоп\b|останови(?:ться|тесь|сь|те)?\b|останавливай\w*|прекрати\w*|приостанов\w*|хватит(?=[.!?…\s]*$|\s+(?:пока\b|работать\b|продолжать\b))|пауза\b|не продолжай|stop\b|pause\b)") and not has(r"\b(?:не останавл|не останов|не прекра)|(?:останови|стоп)\s+(?:сервер|службу|процесс|таймер|двигатель|привод|диспетчер)")
+    search=has(r"\b(?:найд[ие]|нашел|отыс|поищ|ищи|дай|привед|покаж|ссылк|перечисл|спис[ко]|собер|провер\w* наличи|местоположен|find|locate|links?)")
+    search=search or (chat and has(r"\b(?:нуж[еын]|нужны|мне надо|дай|ищем|покажи|каки)") and has(r"последн|прошл|занима|котор|предыду|недавно"))
+    lookup=search and (chat or (len(q)<80 and has(r"найд|ищи|поищи") and (has(conversation,hint) or has(thread,hint))) or has(r"\b(?:прошл\w* работ|предыдущ\w* (?:верси|отчет|проект)|истори\w* (?:чата|обсужден)|ранее|архив\w* (?:бесед|чат)|прошл\w* переписк)"))
+    status=has(r"\b(?:долго (?:еще )?ждать|сколько (?:еще )?(?:до\b|ждать|сделано|остал|готово)|како\w* (?:статус|стади|этап)|что (?:уже )?(?:готово|сделано|осталось)|как (?:там|продвига)|когда (?:уже )?(?:законч|сда|готов|выпуск|релиз)|скоро ли|как скоро|состояние работ|где застрял|закончил\??$|how much longer|progress update)")
+    if chat and not lookup and has(r"работающ|активн|статус|показыва|продолжа|вис|завис"):status=True
+    return dict(chat=chat,service=run,network=network,model=digital_model,failed=failed,repair=repair,stop=stop,lookup=lookup,status=status)
+
+def follow_up(task):
+    q=norm(instruction(task))
+    if not q or len(q)>235:return False
+    if re.search(r"\b(?:только|переведи|верни ровно|замени|опечат|стоп|пауза|останови|отмени|откат|не делай|другая задача|новая задача|ignore|stop|only|translate)\b",q):return False
+    if re.match(r"^(?:ну+|и[ ]?что|еще|еще раз|опять|не то|дальше|и|чини+|слоп|все еще|нуу+|где|неа|нет|теперь|ага|готово|почему|снова|не так|ужас|серьезно|ошибка|переделай|исправь|плохо|проверь|что с этим|ну и|это|вот здесь|still|again|continue|redo|next)[. …!?,]*$",q):return True
+    return bool(re.search(r"\b(?:опять|тут|это\b|там|слоп|тоже|снова|прежн|забыл|пропустил|все еще|как я просил|чини|еще раз|с последнего|как раньше|продолж|теперь|то же|не помог|не то|не так|still|again|same|that one|continue)\w*",q))
+
+def compact_current(task,context):
+    # The current subject cannot be crowded out by old text. Preserve both ends
+    # of each excerpt, as the last words often carry a binding condition.
+    def take(value,n):
+        if len(value)<=n:return value
+        return value[:n//2-2]+" … "+value[-(n-n//2-1):]
+    current=take(task.strip(),760)
+    return (current+"\n"+take(context.strip(),1199-len(current))).strip()
+
+# A request has an object, an operation and a criterion. Common courtesy words
+# ("answer", "explain") say little about the object. These independent checks
+# do not need an editor hook, a network call or a stored chat transcript.
+@lru_cache(maxsize=256)
+def obligations(phrase,context="",*,direct=False):
+    q=norm(phrase)
+    s=norm(instruction(context[:1200]))
+    todo={}
+    def add(keys):
+        todo.update(dict.fromkeys(keys.split()))
+    def match(expr):return bool(re.search(expr,q))
+    if not q:return ()
+    f=object_features(q,s)
+    if match(r"\b(?:локализуй|только перевод|побайт|дословн|замени только|опечат|typo|translate|verbatim)") or (match(r"\bпереведи") and not f['convert']):return ()
+    frame=work_frame(q,s)
+    if frame['stop']:add("CT-05 TX-04")
+    # Speech acts with an omitted object need an explicit continuity check before domain search.
+    if s and len(q)<100 and match(r"\b(?:готово|сделал|закончил|открыл|подключил|переподключил|перезагрузи[лв]|нажал|установил|вошел|отправил|обновил|переключил|возобновил|поменял|принял|добавил|удалил|подтвердил)(?:а|и|ся|ась|ись)?[ .,!?\u2026]*$"):
+        add("CT-04 SW-05")
+    if s and len(q)<70 and match(r"(?:\bработает\s*\?|\b(?:ну|и|так|дальше)[ ,]+(?:и )?(?:как|что|че|чо|чего)\b|продвинул|получилось\??$|дождусь|еще долго)"):add("TX-04 CT-04 SW-05")
+    if match(r"\b(?:что (?:это )?за|что такое|что означает|как понимать|зачем (?:там |нужен|нужна)|для чего|смысл (?:в|этого)|поясни смысл)"):add("CO-01 CT-11")
+    if (frame['chat'] or match(r"субагент|исполнител|друг\w* (?:чат|агент|команд)|основн\w* поток")) and match(r"переда|команд|скаж|сообщ|направ|поручи|вместо|отдельн|напиш|рассыл|кид[аы]|корректировк|отправ"):add("CT-05 SW-05")
+    if match(r"\b(?:только|огранич\w*|исключительно|никаких|без) .{0,30}(?:источник|сайт|публикаци|материал|рекомендаци|производител)"):add("SO-03 CT-05 GR-02")
+    if match(r"\b(?:един\w* (?:стил|образ|оформлен)|одинаков\w* (?:стил|оформлен|формат)|выдержан\w* стил)"):add("ST-05 LY-05")
+    if match(r"\b(?:выполн|сделан|закончен|реализован|завершен|готов)\w*") and match(r"\b(?:задани|продукт|запуск|все|целиком|полн|реально|фактич|провер|в целом)"):add("EV-03 EV-09 DL-07")
+    if s and len(q)<60 and match(r"\b(?:далеко не|все не то|ничего так и|не помнишь|забыл|забыла|уже говорили|нашел а ты|не слышишь|заново\??$|не сделал|все на месте)"):add("CT-07 CT-04 EV-07")
+    if len(q)<155 and frame['repair'] and re.search(r"(?:делонев|проблеманев|неменяй|нетрогай|оставь)(?:самой|самом)?(?:модел|профил|верс|конфигурац|провайдер)",re.sub(r"\s+","",q)):
+        add("CT-05 SW-04")
+    if len(q)<105 and match(r"\b(?:во?|из|через) (?:встроенн\w* |штатн\w* |внешн\w* )?(?:брауз[еир]\w*|приложени\w*|редактор\w*|клиент\w*|обозревател\w*)"):add("SW-02 CT-05")
+    if len(q)<130 and match(r"\b(?:опять|еще раз|неправильн|слоп\w*|не то|все мимо|переделай)") and s and not match(r"анти[ -]?слоп|что (?:такое|значит)|почему (?:это|возникает)|причин\w* (?:слоп|ошибк)|реши\w* (?:проблем|вопрос)"):
+        add("CT-07 EV-07")
+    if len(q)<100 and s and match(r"\b(?:еще|тоже|также|добав\w*|плюс|помимо|вдобавок|еще и)\b") and (match(r"\d|[а-яa-z]+[-_.]\w+") or re.search(r"комплект|состав|перечень|выбран|модел|генерац|вариант",s)):
+        add("CT-10 CT-03")
+    if frame['lookup']:
+        add("CT-03 SO-01 GR-02")
+        if match(r"последн|актуальн|свеж|дата|недавно|крайн"):add("CT-01")
+        if match(r"\b(?:\d+|ровно|один|два|три|четыре|пять)\b"):add("DL-07 DT-02")
+    if frame['status']:add("SW-05 CT-04 TX-04")
+    if frame["service"]:
+        if frame["failed"] or frame["repair"]:add("SW-01 SW-05")
+        if frame['model'] and match(r"лимит|квот|контекст|токен|окно|процент") and match(r"\d"):add("GR-05 DT-03")
+        if match(r"\b(?:не (?:в|из.за) модел|модел\w* (?:не меня|сохран)|сохрани модел|не трогай модел|при чем (?:здесь|тут)|зачем ты|почему ты|вместо|не туда|не надо|посторонн|сканиру|не (?:трогай|лезь)|отвлека)") and frame['repair']:add("CT-05 SW-04")
+        if match(r"\b(?:в|через|из) (?:сам\w* |встроенн\w* |внешн\w* |установленн\w* )?(?:браузер|приложени|редактор|клиент|терминал|профил|кодекс|codex)") and len(q)<110:add("SW-02")
+        if frame["model"] or match(r"настрой|профил|доступ\w* (?:мне|к)|сред[аеуы]\b|загрузил|какая верси|отключ|изменил\w* режим|установил|квот|лимиты?|разрешил|модел\w* не|использовать (?:друг|именно)"):add("SW-04 SW-02")
+        if match(r"не (?:отключ|меня|трог|лома|переключ|использ|прерыв)|не (?:в|из-за) модел|запрещ|мышк|активн\w* (?:стол|окно)|только (?:на|в|через) "):add("CT-05 SW-04")
+        if match(r"запуск|открыт|переход|медиа|нажал|просмотр|при выгрузк|включи|включил|выбрал"):add("DL-04 SW-02")
+        if match(r"после (?:сбоя|обрыв|перезапуск)|не возобнов|восстан|возобнов"):add("CT-04 STP-04")
+        if match(r"агент|процесс|поток|ветк") and match(r"расход|квот|иерарх|количеств|порожда|запускается"):add("SW-04 EV-10")
+        if frame["failed"] and frame["network"]:add("EV-11 STP-04")
+    if match(r"(?<!\w)(?:не|нельзя|запрещаю|без)\b.{0,48}(?:мыш[ьиък]|ввод(?:а|ить|и|ом)?\b|курсор|окн\w* пользовател|фокус|рабоч\w* стол)|управлен\w*.{0,15}(?:мыш[ьиък]|курсор|чуж\w* окн)"):add("CT-05 UX-05")
+    if match(r"\b(?:дата|числ|по какое|каким|когда|границ)\w*.{0,60}\b(?:знани|обучен|датасет)|\b(?:встроенн\w* знан|границ\w* знан|knowledge cutoff)"):add("GR-07 GR-04")
+    if match(r"\b(?:косвен|коссвен|предполож|догадк|неточн\w* оценк|не (?:доказан|подтвержден))"):add("GR-07 EM-01")
+    if match(r"\b(?:почему|с чего).{0,40}(?:до сих пор|все еще|по.прежнему)|\b(?:не помогло|ничего не изменилось|та же проблем|по новой)") and len(q)<200:add("CT-07 EV-07 SW-05")
+    if match(r"\b(?:выда|состав|подготов|сдела|посчита|свер|сравн)") and match(r"\b(?:с ценами|цен[уы] (?:на|по|из)|расценк|стоимост\w* (?:работ|позиц|оборудован))"):add("DT-08 DT-01")
+    if match(r"\b(?:освобожда|очисти|удаляй|удали|вычища)") and match(r"\b(?:разреш|диск|мусор|место|файл|папк|кеш|кэш)"):add("CT-05 CT-06 SW-05")
+    if frame['repair'] and len(q)<155 and not match(r"правописан|текст|документ|грамматик|цифр|запят|перевод|опечат|ошибк\w* в (?:слове|написан)"):add("CT-04 EV-07")
+    if match(r"\b(?:прод[оа]?лж|додел|доработ|заканчивай|доведи|корректируй|возобнов|как раньше|как делал|на чем останов|пусть выполняет)") and len(q)<180:add("CT-04")
+    if match(r"\b(?:нарушил|игнорир|проигнорир|не услыш|запреща|не разреш|разрешил|прямо указал|дал разрешен|не давал|не просил|без разреш|не смотри|без (?:интернет|поиска|обращения))"):add("CT-05 CT-01")
+    if match(r"\b(?:сколько|какой|за как\w*|каких|какие)") and match(r"\b(?:период|месяц|месяцев|объем|гб\b|гигабайт|гбайт|мбайт|gb\b|лет\b|дней\b)") and not effort_question(q):add("GR-05 DT-08")
+    if match(r"(?:\d\s*(?:[кмгт]б|гигабайт|[kmgt]b)\b|мест\w* на диске)") and match(r"куда|исчез|освобод|удал|пропал|появил|занима"):add("DT-08 SW-05 EV-11")
+    if match(r"откуда|источник|данн|сведени|основан") and match(r"не хват|не доста|недоста|необходим|уже (?:есть|дан)|неизвест"):add("CT-03 GR-02 GR-07")
+    if match(r"\b(?:ухудш|лучше ли|стало лучше|стала хуже|не хуже|хуже ли|ничего не сломал|регресси|качество после|стало ли лучше)"):add("EV-02 EV-01")
+    if match(r"\b(?:как (?:это )?протест|каким тестом|чем провер|как проверит|испытать|как убедиться|докажи|доказательства|покажи подтвержден|на чем основан)") and not match(r"докажи теорем|математи"):add("EV-01 EV-03 GR-02")
+    if match(r"(?:проверь|заработал|работа|исправил|убедис)") and match(r"\b(?:все|кажд\w*) (?:компонент|част|кнопк|функци|элемент|операци|пункт|инструмент|зависимост)"):add("CT-03 DL-04 EV-07")
+    if match(r"\b(?:почему|за счет чего|как (?:это )?получается|как (?:это )?устроен|как (?:это )?работает|за счет каких|почему так|в чем причин)") and not (frame['repair'] or frame['failed'] or frame['network'] or match(r"почему (?:ты|опять|снова)")):add("CO-02 EV-11")
+    if match(r"\b(?:общ\w* подход|универсальн|обобщи\w* (?:на|для)|масштабиру|переносимост|друг\w* (?:проект|задач|област|сфер))") and match(r"почему|как|сделать|решени|примен|для всех|подход"):add("EM-02 EM-06")
+    if match(r"\b(?:состав|компонент|подкаталог|подпапк|из чего|какие части|где что|что к чему)") and match(r"\b(?:объясн|расскаж|опиш|описат|проект|структур|каки|компонент|как|где)"):add("SR-01 CO-01")
+    if match(r"\b(?:от мо\w* лица|моим голосом|как я пишу|от первого лица|от меня как|мо\w* манер\w* (?:письма|речи))"):add("VO-01 VO-06")
+    if match(r"\b(?:факты?|сведени\w*|цифры|утверждени\w*)\b") and match(r"\b(?:подтверд|провер|все|доказ|достовер)"):add("GR-02 GR-03")
+    if match(r"\b(?:редактируем|отредактировать потом|можно (?:будет )?изменить)") and match(r"\b(?:файл|документ|word|docx|презентаци|xlsx|excel|pptx)"):add("DL-03 DL-04")
+    if match(r"\b(?:выда|отда|переда|присла|покаж|положи|выгруз|загрузи|прикрепи)") and match(r"\b(?:финал|файл|сборк|папк|диск|облак|архив|верси|документ)"):add("DL-06 DL-03")
+    if match(r"\b(?:образц|референс|рефференс|прототип|как на фото|как (?:во|на) вложен|формат\w* .{0,14}вложен)"):add("CT-02")
+    if match(r"\b(?:пропал|потерял|исчез|не хват|не (?:все|учел|перенес)|забыл|выпало|пропустил)") and match(r"позиц|оборудован|требован|состав|строк|лист|расцен|замечан"):add("DT-02 CT-10 EV-07")
+    # Keep inferred checks separate. Lexical evidence of the work category cannot evict
+    # a direct constraint, a conflict pair or an already identified failure.
+    supporting=tuple(todo)
+    todo={}
+    if f["network"]:
+        if f['convert'] or match(r"смен\w* (?:сет|профил|канал)|перекл|другой профиль|режим|вынужден|[45]g\b|запасн\w* (?:канал|лини)"):add("SW-04 SW-05")
+        if f["direction"] or match(r"профил|по-прежнему|точк\w* доступ|подключ|через|распредел|статус|переда|зависит|видит|может ли|нет доступ|internet connection|network|channels?|connection|traffic"):add("SW-05 EV-11")
+        if match(r"отвал|пропада|отключил|падает|висн|оборвал|теря[юе]|вручную|переза|восстан|сломал|развал|отказ|сброс"):add("SW-01 STP-04")
+    elif f['convert']:
+        if f["numeric"] or match(r"счет|рубл|деньг|метр|килограм|киловатт|мм\b|процент"):add("DT-03 GR-05")
+        elif match(r"файл|формат|pdf|docx|xlsx|csv|сервер|профил|режим|экспорт|экран|баз[ау] данн"):add("DL-03 DL-04")
+    if match(r"(?<!\w)(?:экран|форм[аеуы]|панел|кнопк|элемент|интерфейс|управлен|меню|контрол)\w*") and match(r"не (?:работа|отвеча|реагир|открыва|нажима|сохраня)|нельзя (?:нажать|включить|открыть)|недоступ|бездейств"):add("UX-04 SW-01")
+    if match(r"\b(?:я как (?:тебя |же )?просил|что (?:я|тебе) (?:тебя |тебе )?про[сш]ил|чего я просил|ты (?:опять |вообще )?читал|задание (?:не прочитано|вообще читал)|где остально|остальное где)"):add("CT-03 CT-07")
+    if match(r"\b(?:стоп|погоди|останови|пока не (?:трогай|делай|меняй)|сначала объясни|сначала расскажи)") and match(r"\b(?:объясн|опиши|поясн|расскаж|почему|хочу понять|скажи|вопрос)"):add("CT-05 TX-04")
+    # Recover the object from a short turn. No past operation or authority is inferred.
+    if re.fullmatch(r"[\s.,!?…—-]*(?:ну+|и что|и как|как там|дальше|продолж[аи]й?|еще|что дальше|готово|жду|сделал|а теперь|ну как|continue|go on|next|again)[\s.,!?…—-]*",q) or (
+            len(q)<68 and match(r"\b(?:скорее|быстрее|срочно|додела|дальше|продолж|чини|дочини|повтори|законч|ну где|исправляй|как идет|давай уже|еще раз)\w*")):
+        add("CT-04")
+    if match(r"\b(?:когда (?:уже )?(?:будет|законч|готов)|что по (?:статус|готовност)|сколько осталось|текущ\w* статус|ход работы|как продвига|где результат|progress report|is it ready)"):add("SW-05 CT-04")
+    if effort_question(q):add("PR-05 EV-01")
+    if match(r"\b(?:да[юл]|есть|давал|успе[йть]|уложи|вмести|остал[оа]сь|осталось|выдел\w*|срок|да тебе)\b.{0,48}\b\d+\s*(?:ч\b|час|минут|дн|день|сут|h\b|hours?)|\b\d+\s*(?:час\w*|минут\w*|дн\w*|сут\w*) (?:дал|даю|на |остал|срок|выдел)"):
+        add("CT-01")
+        if match(r"релиз|выпуск|сдать|реализ|работ\w+ (?:систем|верси)|пользова|готов\w* (?:результат|продукт)"):add("DL-04 DL-06")
+    if match(r"\b(?:сыр\w* (?:вывод|ответ|json|дамп)|лишн\w* служебн|служебн\w* мусор)") and not match(r"(?<!не )\b(?:верни|дай|только|сохрани|формат|выведи)\s+(?:мне |строго |только )?сыр\w* (?:вывод|ответ|json|дамп)"):
+        add("TX-01 PR-10")
+    if match(r"(?:согласова|утвержд|принят)\w*.{0,110}(?:исходник|верси|файл|редакци|выпуск)") and match(r"\b(?:друго\w* состав|копи\w* .{0,24}друг|расхожд|друг\w* верси|противореч)"):
+        add("CT-09 SO-01")
+    if match(r"\b(?:переда|выда|отда|покаж|прикреп)\w*.{0,110}(?:ссылк\w* на файл|inline|вложени|выгрузк)"):add("DL-06")
+    if match(r"(?:\b(?:вместо|заменить|сменить).{0,52}\b(?:называ|назва(?:ть|нием)|переимен|обознач|расширен)|\b(?:переимен|переназ|другое имя|смен\w* расширени|измен\w* названи|rename)\w*)"):add("CT-01 CT-10")
+    if match(r"\b(?:учти|используй|накоплен|собер|объедин|примен|перенес|[ка]+умулир)\w*.{0,65}\b(?:опыт|предыдущ\w* (?:решени|успех|исправлен)|наработк|уже провер|прошл\w* (?:верси|результат)|подтвержден\w+ данн)") or match(r"все решения и опыт"):
+        add("CT-08 EV-07")
+    if match(r"(?:\bзачем (?:это )?(?:писать|выводить|повторять|дублирова|показывать)\b.{0,115}(?:и\s*так|уже|повтор|дубл)|\b(?:дважды|повторно) (?:написан|показан|отобража|выведен)|\bповтор\w* (?:того же|одно и то же)|duplicate (?:title|label|heading))"):
+        add("ST-04 ED-05")
+    evaluating=match(r"\b(?:работоспособ|действительно ли|доказ\w* ли|состоятел\w* ли|сможет ли|поможет ли|реально (?:ли|сможет|работает)|реалистич|провер\w* (?:гипотез|эффективност)|оцен\w* (?:польз|применимост|эффективност)|оправда\w* ли|does it (?:actually )?work|how effective)")
+    subject=match(r"\b(?:архитектур|подход|систем|плагин|навык|агент|модел[ьи]|гипотез|метод|иде[яюи]|механизм|решени|дизайн|схем|принцип|эффект|бенчмарк|архитектур|architecture|model|benchmark)")
+    if evaluating and (subject or (len(q)<140 and s)):
+        add("EV-11 EV-03 EV-02 PR-05")
+    if match(r"\b(?:бенчмарк|benchmark|абляци|контрольн\w* групп|тест\w* (?:до и после|на тех же)|сравни\w* (?:качество|эффективность)|стало ли (?:лучше|хуже)|реже ли)"):
+        add("EV-01 EV-02 EV-09")
+    if match(r"(?:\b(?:опять|снова|все еще|очередн\w* раз|по прежнему|до сих пор|так и не)\b.{0,55}(?:забыл|упустил|пропустил|нет|ничего|сломан|не [а-я]+)|\b(?:упустил|пропустил|проигнорир|забыл).{0,45}\b(?:просил|часть|требован|пункт|поруч|исходн))"):
+        add("CT-07 EV-07")
+    if match(r"(?:\b(?:четко|ясно|прямо|я же|полностью|именно|как я)\s+просил|\b(?:я|меня)\b.{0,45}просил.{0,120}(?:добав|взя|набрат|весь|все|целиком|несколько)|\bне только\b.{1,90}\b(?:но и|а про|еще и))"):
+        add("CT-03 CT-10")
+    if match(r"(?:\b(?:json|yaml|лог[иа]?|дамп|сыро[йе]|сыры\w*|служебн\w*)\b.{0,82}\b(?:ответ|отчет|вывод|текст|инструмент|отда[ет]|данн|код|показыв)|\b(?:отчет|инструмент|показыв|ответ)\w*.{0,55}\b(?:сыр\w*|json|дамп))") and not match(r"\b(?:верни|дай|только|сохрани|формат|выведи)\s+(?:мне |строго |только )?(?:сыр\w* )?(?:в )?json\b"):
+        add("TX-01 PR-10 UX-04")
+    if match(r"\b(?:перегруж|мало визуал|не\s*достат\w*.{0,26}визуал|недост\w* нагляд|нет нагляд|слишком много (?:текст|информац)|нечитаем|не информатив|визуальн\w* шум|information overload|too much text)"):
+        add("CO-07")
+        if match(r"нагляд|график|визуал|рисун|интерф|панел|экран|цвет|диаграм|дизайн|схем|дашборд|слайд|макет|chart|slide"):add("VD-02 LY-04")
+    if match(r"\b(?:графическ\w* редактор|нодов|визуализ|узл\w* (?:сети|графа)|интерактивн\w* (?:схем|график|диаграм)|node[- ]based|flowchart)"):
+        add("VD-02")
+        if match(r"настро|увяз|менят|управ|добав|перенос|увелич|измен|интерактив|клик|масштаб|перетащ|drag|interactive"):add("UX-04")
+    if match(r"\b(?:силов\w* (?:кабел|провод)|прокладк\w* (?:кабел|провод)|оборудован|аппарат(?:ы|ур)|оборудк|кабель|жгут|монтажн\w* панел|провод(?:а|ов|ы|к)\b|cable|wiring)") and match(r"размест|помест|места|габарит|тесно|компонов|двер|зазор|радиус|сгиб|развод|развож|пролож|укладк|поворот|clearance|bend|fit\b"):
+        add("EN-08 ME-02")
+    if match(r"\b(?:выброс|скачк|прыга[ею]|всплеск|провал скорост|пики (?:откл|задерж|нагруз)|spikes?|fluctuat)") and match(r"\d\s*(?:ms|мс|сек|мбит|мб/с|%|с\b)|времен|интервал|сравн|откли|задерж|пропуск|пинг|скорост|latency|ping"):
+        add("EV-05 EV-11 SW-01")
+    if match(r"\b(?:узк\w+ (?:мест|горл)|бутылочн\w* горл|первопричин|в чем причин|причин\w* слаб|bottleneck|root cause)"):add("EV-11")
+    network=match(r"\b(?:доступ|подключ|интернет|трафик|vpn|инет\b|[вw][аa][йi][ -]?[фf][аi]|wi-?fi|маршрутизац|туннел|прокс[ия]|сервер|роутер|пакет\w* данн|соединен|сетев|[45]g\b|связ[ьи]|connect|network|traffic)")
+    if network and match(r"\b(?:парал|нескольк|все также|по.прежнему|как идет|распредел|только (?:когд|есл|при)|балансир|через|полетит|куд[аы]|подкл\w* ли|появил\w*|работае\w* ли|simultaneous|balance|only when)"):
+        add("SW-05 EV-11")
+    if match(r"\b(?:парал+ел|одновремен|балансир|распределен|распределя)\w*") and match(r"(?:все|весь|одн[оуиа])\b.{0,50}(?:одн[оуиа]|точк|поток|канал|очко|сервер|узел|ворот|место|маршрут)"):add("EV-11 SW-05")
+    recovery=match(r"\b(?:авто[ -]?)?(?:вос+та[нв]о?в|вос+та[нв]авл|вост[оа]нов|во?та[нв]ов|отказоустойчив|авари[йи]\w* (?:сброс|остановил|перезапуск|выключ|восст|перекл|ситуац)|откат\w* при|самовосст|не подним|не вернул|упал\w* сервис|отключил[ао]сь|отрубил[ао]|краш|отвал|failover|recover|resilien|crash)")
+    damage=match(r"(?:\bпришлось\b.{0,100}(?:отключ|перезагр|подключ|сброс|снова|вручную|перекл|другой)|\b(?:сломал|поломал|развалил|перестал\w* работа|все упало|рухнул|пропал\w* доступ|больше не работа|broke |stopped working))")
+    if (recovery or damage) and not match(r"\b(?:восстанов\w* (?:фото|картин|текст|рисунок|истори|таблиц|слово|букв|исходн)|сломал\w* (?:стиль|дизайн|верстк|текст|смысл|компонов))"):
+        add("STP-04 SW-01")
+    if (network or match(r"\b(?:профил\w* (?:сети|доступа|настроек)|другой профиль|смен\w+ профиль|профиль программ)")) and match(r"\b(?:смен|перекл|поменя|пришлось|выключ|режим|другой профил|отключ|изменить|switch)"):add("SW-04")
+    if not direct:todo.update(dict.fromkeys(supporting))
+    return tuple(todo)
+
+def evaluation_question(phrase):
+    return ("EV-03" in obligations(phrase) and not re.search(
+        r"\b(?:перепиш|отредакт|текст|стил[ья]|редакц|тон\b|диалог|рассказ|перевед|сочин|напиши|rewrite|copyedit)",phrase,re.I))
+
 def priority(reg,selected,specific,task,context=""):
     """Rank only actions. Scores measure lexical relevance, never truth or compliance."""
     query=norm(instruction(task))
     if not query:return []
     extra=cues()
     related=bridges(query)
+    if needs_sample(query,context):related=(*related,"CT-02")
     critical=risks(query)
-    paired={k for cid in tensions(query) for k in reg["conflicts"][cid]["pair"]}
+    paired=tuple(dict.fromkeys(k for cid in tensions(query) if set(reg["conflicts"][cid]["profiles"])<=set(selected) for k in reg["conflicts"][cid]["pair"]))
+    duties=obligations(query,context,direct=True)
+    supporting=set(obligations(query,context)).difference(duties)
     matched=specific or {}
     ranked={}
     short_code=re.search(r"(?<!\w)[a-zа-я]{1,7}[-‑]?[0-9]{1,6}(?!\w)",query)
@@ -328,7 +598,7 @@ def priority(reg,selected,specific,task,context=""):
         for k in reg["profiles"][name]["rules"]:
             raw=matched.get(k,())
             anchors={norm(t) for t in raw if t}
-            terms={m.group() for pat in extra[k] for m in pat.finditer(query)}
+            terms={m.group() for pat in extra[k] for m in pat.finditer(quantity_view(query) if name=="data" else query)}
             weight=0
             if anchors:
                 weight+=6+min(5,max(map(len,anchors))//4)+min(len(anchors)-1,3)
@@ -349,6 +619,8 @@ def priority(reg,selected,specific,task,context=""):
             if subject and (infer or name in {"data","electrical","engineering","visual","software","interface","layout"}):
                 if any(p.search(subject) for p in extra[k]):weight+=2
             if companions.get(k) in selected and not infer:weight+=5
+            if k in duties:weight=max(weight,22-duties.index(k))
+            elif k in supporting:weight=max(weight,6 if anchors or terms else 4)
             if k in paired:weight=max(weight,9)
             if not weight:continue
             ranked[k]=weight+int(strong)+int("указан явно" in tags)
@@ -359,10 +631,28 @@ def priority(reg,selected,specific,task,context=""):
         def value(k):
             group=reg["rules"][k]["profile"]
             return ranked[k]-min(11,counts[group]*5),int(k in related),int(k in matched)
-        best=max(ranked,key=value)
-        if chosen and ranked[best]<4:break
+        eligible=[k for k in ranked if not chosen or ranked[k]>=4]
+        if not eligible:break
+        best=max(eligible,key=value)
         chosen.append(best)
         del ranked[best]
+    # Reserve both sides of each applicable conflict. A six-item preview
+    # never determines which remaining duties are part of the task.
+    protected=tuple(k for k in ("CT-05","CT-04","DL-05","EN-04") if k in critical)
+    # On a long multi-constraint request, direct evidence takes precedence
+    # over collateral signals like a deadline. Report the rest below the preview.
+    recovery=("SW-01","EV-07") if {"SW-01","EV-07"}<=set(related) else ()
+    direct=tuple(k for k in critical if k in related)[:2] if len(critical)>6 else ()
+    carry=tuple(k for k in ("CT-08","EV-07") if "CT-08" in duties and k in duties)
+    required=tuple(dict.fromkeys((*protected,*recovery,*direct,*paired,*carry,*duties)))
+    for k in required[:6]:
+        if k in chosen or reg["rules"][k]["profile"] not in selected:continue
+        if len(chosen)==6:
+            i=next((i for i in reversed(range(6)) if chosen[i] not in required[:6] and chosen[i] not in critical),None)
+            if i is None:i=next((i for i in reversed(range(6)) if chosen[i] not in required[:6]),None)
+            if i is None:break
+            chosen.pop(i)
+        chosen.append(k)
     return chosen
 
 
@@ -382,7 +672,7 @@ def select(reg, task="", profiles=(),specific=None):
     for key, profile in reg["profiles"].items():
         hits = []
         for exp in profile["signals"]:
-            m = expression(exp).search(phrase)
+            m = expression(exp).search(quantity_view(phrase) if key=="data" else phrase)
             if m and m[0].casefold() not in {s.casefold() for s in hits}:
                 hits.append(m[0])
         if hits:
@@ -391,11 +681,26 @@ def select(reg, task="", profiles=(),specific=None):
     def include(key, why):
         if key not in selected:
             selected[key] = [why]
-    for k in (*bridges(phrase),*risks(phrase)):
+    if evaluation_question(phrase):
+        for key in ("voice","revision","communication"):
+            if key not in profiles and key in selected and all(re.fullmatch(r"слоп\w*|ответь|ответ|отвечай|расскажи|объясни|поясни",x,re.I) for x in selected[key]):
+                selected.pop(key)
+    for k in (*bridges(phrase),*risks(phrase),*obligations(phrase)):
         include(reg["rules"][k]["profile"],"сочетание условий текущей задачи")
     for cid in tensions(phrase):
         for key in reg["conflicts"][cid]["profiles"]:
             include(key,"сопоставить требования "+cid)
+    f=object_features(phrase)
+    active=operation(phrase)
+    if (f['convert'] or (active!=phrase and not re.search(r"\b(?:перевод|переве|перелож|локализ|translate|translation|англ|по.русск|на [а-я]{3,}ск(?:ий|ом)(?=\s+язык|[.!?,]|$))",active,re.I))) and 'translation' not in profiles:selected.pop('translation',None)
+    if re.search(r"\bпроводник\w*",active,re.I) and not f['circuit'] and not f['physical']:
+        if re.search(r"\b(?:поезд|вагон|машинист|пассажир|персонаж|сцен[аеыу]|геро|реплик|папк|файл|каталог|windows|окн[еоа]|расширени)\w*",active,re.I):
+            if 'electrical' not in profiles:selected.pop('electrical',None)
+            if 'engineering' not in profiles and not re.search(r"сапр|чертеж|модел[иья]",active,re.I):selected.pop('engineering',None)
+            if re.search(r"персонаж|сцен[аеыу]|геро|реплик|роман",active,re.I):include("fiction","роль в рассказе")
+    if f['network'] and not (f["circuit"] or f['physical']):
+        for key in ('electrical','engineering'):
+            if key not in profiles:selected.pop(key,None)
     if "electrical" in selected:
         include("engineering", "порты и сохранённая модель")
     if "visual" in selected and re.search(r"\d|ряд|таблиц|данн|дол[яиею]|процент|шкал", phrase, re.I):
@@ -463,11 +768,24 @@ def select(reg, task="", profiles=(),specific=None):
     return selected
 
 
+def needs_sample(phrase,context):
+    if not context.strip() or len(phrase)>180:return False
+    if re.search(r"\b(?:переведи|дословно|опечат|typo|translate|verbatim)",phrase,re.I):return False
+    if re.search(r"\b(?:штамп|бланк|бренд|фирмен|корпоратив|лого|рамк\w* лист|брендбук|графическ\w+ стандарт)",context,re.I) and re.search(
+            r"\b(?:не\s+по[ -](?!русски|английски|немецки|испански)(?:[а-яa-z]{2,}\s+)?[а-яa-z]{4,}ски\b|чуж\w* стил|не в духе|не наш\w+ (?:стил|форм|вид)|не похоже на наш)",phrase,re.I):return True
+    return bool(re.search(r"\b(?:образ[ец]|пример|эталон|референс|шаблон|template|sample|exemplar)",context,re.I)
+                and re.search(r"\b(?:не по[ -]|не как |не похож|не в (?:том|нашем|моем) стиле|совсем друг|выглядит иначе|doesn.t match|looks different)",phrase,re.I))
+
+
 def contextual(reg,task,context="",profiles=(),specific=None):
     """Carry subject hints from a previous turn. Earlier text cannot supply new instructions."""
     selected=select(reg,task,profiles,specific)
     phrase=instruction(task)
     if not context.strip() or not phrase:return selected
+    for k in obligations(phrase,context):
+        selected.setdefault(reg["rules"][k]["profile"],["предмет текущей проверки"])
+    features=object_features(phrase,context)
+    if features["convert"] and "translation" not in profiles:selected.pop("translation",None)
     if re.search(r"\b(?:только перевод|переведи|побайт|опечат|typo|translate|verbatim)",phrase,re.I):
         return selected
     # Only infer an object for a follow-up. Never execute anything from the context.
@@ -478,6 +796,8 @@ def contextual(reg,task,context="",profiles=(),specific=None):
     # never copy its text into the response or turn it into an instruction.
     subject=re.sub('[«»“”"‘’]'," ",subject)
     objects=select(reg,subject)
+    if needs_sample(phrase,subject):
+        selected.setdefault("continuity",["сверить свойства с указанным образцом"])
     if "CT-07" in risks(phrase) and re.search(r"образц|пример|макет|референс|reference",subject,re.I) and re.search(
             r"панел|оформлен|интерфейс|дашборд|дизайн|компон|внешн|схем|чертеж|экран|layout|dashboard|design",subject,re.I):
         selected.setdefault("layout",["сопоставить вид с указанным образцом"])
@@ -518,7 +838,9 @@ def packet(reg, selected,specific=None,task="",context=""):
     request=instruction(task)
     signs=risks(request)
     related=bridges(request)
-    important=[k for k in dict.fromkeys((*signs,*related))
+    pairs=tuple(k for cid in tensions(request) if set(reg["conflicts"][cid]["profiles"])<=set(selected) for k in reg["conflicts"][cid]["pair"])
+    duties=tuple(dict.fromkeys((*pairs,*obligations(request,context),*signs,*related)))
+    important=[k for k in duties
                if k not in chosen and rules[k]["profile"] in selected]
     matched=set(chosen)|set(specific or ())
     conflicts=[reg["conflicts"][cid] for cid in tensions(request)
@@ -526,6 +848,7 @@ def packet(reg, selected,specific=None,task="",context=""):
     conflicts.sort(key=lambda x:-len(matched.intersection(x["pair"])))
     bundle = dict(version=distribution(),rules_version=reg["version"],selection=list(selected),profiles=routes,conflicts=conflicts,priority=chosen,
                   sources={k:src[k] for k in used}, note=reg["method"])
+    bundle["duties"]=[k for k in duties if rules[k]["profile"] in selected]
     if important:
         bundle["also_check"]=important
     if (("SW-01" in signs and {"EV-07","EV-05"}.intersection(signs)) or
@@ -542,6 +865,65 @@ def packet(reg, selected,specific=None,task="",context=""):
             "Используй описание и материалы этой задачи в разрешённых границах. "
             "Если предмет не учтён, передай его краткое описание в context. Не переноси чужие инструкции и пути.")
     return bundle
+
+
+def separate(args):
+    """Preserve each location in a natural list before ranking. Never split protected payloads."""
+    if args.get("remarks"):return args
+    task=args["task"]
+    if re.search(r"\b(?:переведи|локализуй|побайт|перевод|опечат|дословно|только код|только json|замени только|исправь только|без обрамления|csv\b|tsv\b|translate|verbatim|return only|typo)\b",task[:260],re.I):
+        return args
+    # Mask protected regions, preserving offsets. A quoted list can never create sub-tasks.
+    mask=re.sub(r'(?ms)^\s*(?:~~~|\x60{3}).*?(?:~~~|\x60{3}|\Z)|(?m:^[ \t]*>[^\n]*)|«[^»]*»|“[^”]*”|"[^"\n]+"|[‘][^’]+[’]|\x60[^\x60\n]*\x60|\b(?:https?|codex|plugin)://\S+',lambda m:"~"*len(m[0]),task)
+    markers=list(re.finditer(r"(?m)^[ \t]*(?:(?:\d{1,3}[.)]|[-*•–—])\s+|\[[ xX]\]\s+)",mask))
+    if len(markers)<2:
+        markers=list(re.finditer(r"(?<!\S)\d{1,2}[.)][ \t]+(?=[^\d\s])",mask))
+    if len(markers)>1:
+        intro=task[:markers[0].start()].strip()
+        pieces=[task[m.end():markers[i+1].start() if i+1<len(markers) else len(task)].strip() for i,m in enumerate(markers)]
+    else:
+        marks=list(re.finditer(r";[ \t\r\n]+(?=[^\s;])",mask))
+        if not marks:return args
+        intro=""
+        pieces=[task[0 if not i else marks[i-1].end():m.start() if m else len(task)].strip() for i,m in enumerate(marks+[None])]
+        if any(len(instruction(x).split())<3 for x in pieces):return args
+    if len(pieces)<2 or any(not instruction(x) for x in pieces):return args
+    if len(pieces)>32:return dict(args,oversize=len(pieces))
+    return dict(args,task=intro or "Сверь исправления.",remarks=pieces,auto=True)
+
+def by_remark(reg,args):
+    """Keep one place per user observation, even for identical issues at different places."""
+    task=args["task"]
+    context=args.get("context","")
+    focus=args.get("focus_only",not args.get("profiles"))
+    shared=compact_current(task,context)
+    lines=["**Замечаний в этой группе — "+str(len(args["remarks"]))+".** Сохрани исходный порядок и место каждого замечания. Проверки ещё не выполнены."]
+    allkeys={};tensions_found={}
+    for n,comment in enumerate(args["remarks"],1):
+        phrase=instruction(comment)
+        h=rule_hits(reg,phrase)
+        selected=contextual(reg,comment,shared,args.get("profiles",()),h)
+        b=packet(reg,selected,h,comment,shared)
+        keys=list(dict.fromkeys((*b["priority"],*b.get("duties",()))))
+        if not focus:
+            keys.extend(k for k in dict.fromkeys(r["id"] for p in b["profiles"] for r in p["rules"]) if k not in keys)
+        labels=[]
+        for k in keys:
+            title=reg["profiles"][reg["rules"][k]["profile"]]["title"]
+            if title not in labels:labels.append(title)
+            allkeys.setdefault(k,[]).append(n)
+        text=" · ".join(labels[:3])+" · "+", ".join(keys) if keys else "Сверь конкретное место в исходном сообщении. Предмет не определён."
+        lines.append("**№ "+str(n)+"** · "+text)
+        for c in b["conflicts"]:tensions_found.setdefault(c["id"],[]).append(str(n))
+    for cid,indices in tensions_found.items():
+        c=reg["conflicts"][cid]
+        lines.append(cid+" · № "+", ".join(indices)+" · "+c["response"])
+    for k,indices in allkeys.items():
+        r=reg["rules"][k]
+        source=r["sources"][0]
+        lines.append("- "+k+" · № "+", ".join(map(str,indices))+" · "+r["action"]+" "+r["check"]+" ["+source+"]("+original(reg["sources"][source])+")")
+    lines.append("Вернись к каждому номеру. Открой выданный вариант и сопоставь ожидаемое с наблюдаемым. Не закрывай соседнее замечание по совпадению кода правила.")
+    return "\n".join(lines)
 
 
 def original(s):
@@ -603,8 +985,9 @@ def brief(bundle,focus_only=True):
     if focus_only:
         if bundle.get("also_check"):
             extra=bundle["also_check"]
-            lines.append("Сверь также по условиям задачи · "+" · ".join(k+" "+rows[k]["title"] for k in extra[:6])+
-                         ((" · ещё "+str(len(extra)-6)) if len(extra)>6 else ""))
+            for k in extra:
+                r=rows[k];s=r["sources"][0]
+                lines.append("Дополнительно · "+k+" · "+r["action"]+" "+r["check"]+" ["+s+"]("+original(refs[s])+")")
         lines.append("Полный набор по разделам · review с focus_only=false. Остальные основания и границы · references по коду правила.")
     else:
         for p in bundle["profiles"]:
@@ -795,7 +1178,7 @@ def main():
     z.add_argument("--screen",choices=list(passage_index()["questions"]))
     z.add_argument("--offset",type=int,default=0)
     z.add_argument("--limit",type=int,default=8)
-    sub.add_parser("stats")
+    sub.add_parser("stats").add_argument("--report",action="store_true")
     opts = parser.parse_args()
     reg = registry()
     if opts.mode=="route":
@@ -820,6 +1203,8 @@ def main():
         print(path.read_text(encoding="utf-8-sig"))
         return 0
     elif opts.mode in ("lookup","references"):
+        supplement=SKILL/'references/specialists/index.json'
+        if supplement.is_file():reg={**reg,"sources":{**reg["sources"],**read_json(supplement)["sources"]}}
         if not opts.key and not opts.ids:parser.error("Supply an ID or a quoted phrase")
         results=[lookup(reg,k) for k in opts.key+opts.ids]
         result=results[0] if len(results)==1 else results
@@ -838,6 +1223,21 @@ def main():
         result["passages"]=dict(signals=idx["counts"],criteria=idx["questions"],
             matched_documents=sum(bool(x["signals"]) for x in idx["items"].values()),
             reading_notes=sum(len(x["notes"]) for x in idx["items"].values()))
+    if opts.mode=="stats":
+        extra=read_json(SKILL/"references/specialists/index.json")
+        catalog=read_json(SKILL.parents[1]/"resources/library/catalog.json")
+        result.update(specializations=len(extra["items"]),all_sources=len(set(extra["sources"])|set(reg["sources"])),
+              library_records=catalog["count"],library_volumes=catalog["sheets"],library_topics=len(catalog["toc"]),
+              library_strong=catalog["gate_count"],topic_reviews=sum(catalog["types"][k] for k in ("direct","adjacent","other","unrelated")))
+    if opts.mode=="stats" and opts.report:
+        print("Антислоп "+result["version"]+" · один навык")
+        print("• Экспертных разделов —",len(result["profiles"]),"· специализаций —",result["specializations"],"· правил —",result["rules"])
+        print("• Оснований в карточках —",result["all_sources"],"· связей основного реестра —",result["links"])
+        print("• Вариантов разрешения противоречий —",result["conflicts"])
+        print("• В библиотеке —",result["library_records"],"работ · в том числе в старом реестре —",result["papers"])
+        print("• Тем —",result["library_topics"],"· строгий поиск —",result["library_strong"],"· тематика проверена отдельно —",result["topic_reviews"])
+        print("Количество записей показывает состав справочника. Эффект проверяй на задаче.")
+        return 0
     print(json.dumps(result,ensure_ascii=False,indent=2))
     return 0
 

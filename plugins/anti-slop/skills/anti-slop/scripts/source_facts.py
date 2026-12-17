@@ -246,6 +246,43 @@ def evaluate(spec,base=None):
     return result
 
 
+def report(r):
+    # Read the same result as the programmatic caller, including zeros and duplicates.
+    def field(s):
+        return str(s).replace("\r","␍").replace("\n","↵").replace("\t","⇥")
+    yield "Сверка файлов · "+" и ".join(field(z["file"]) for z in r["inputs"])
+    op=r["operation"]
+    if op in ("items","pairs"):
+        yield ("Совпадает." if r["equal"] else "Есть расхождения.")+" Совпадений с учётом повторов — "+str(r["matched"])+"."
+        for k,title in (("missing","Недостаёт"),("extra","Лишнее")):
+            if op=="items":
+                yield title+" — "+str(r[k+"_total"])
+                for s,n in r[k].items():yield "• "+field(s)+" × "+str(n)
+            else:
+                for pair in r[k]:
+                    arrow=" → " if r["directed"] else " ↔ "
+                    yield "• "+title+" · "+arrow.join(map(field,pair["ports"]))+" × "+str(pair["count"])
+    elif op=="series":
+        yield "Показатель · "+field(r["metric"])+". "+("Условия соблюдены." if r["passed"] else "Подтвердить соответствие не удалось.")
+        yield "Измерений — "+str(r["observed"])+". Пропущено значений — "+str(r["missing_count"])+". Выходов за границу — "+str(r["violation_count"])+". Разрывов — "+str(r["gap_count"])+"."
+        if r["too_few"]:yield "Недостаточно действительных измерений."
+        for z in r["gaps"]:yield "• Разрыв от "+z["start"]+" до "+z["end"]+" с."
+        for z in r["violations"]:yield "• "+z["seconds"]+" с · за пределом "+z["value"]
+        for z in r["missing"]:yield "• "+z["seconds"]+" с · нет значения"
+        yield "Промежутки между измерениями и причины отклонений требуют отдельной проверки."
+    elif op=="row":
+        yield "Найдена запись № "+str(r["record"])+"."
+        for k,v in r["values"].items():yield "• "+field(k)+" — "+(field(v) if v else "пусто")
+    elif op=="amounts":
+        yield ("Итог — "+r["total"] if r["total"] is not None else "Общий итог не определён. Известная часть — "+r["known"])
+        yield "Без цены — "+str(r["no_price_count"])+". С нулевой ценой — "+str(r["zero_count"])+"."
+        for k,title in (("missing_prices","Нет цены"),("zero_prices","Нулевая цена")):
+            for z in r[k]:yield "• "+title+" · "+field(z["key"])+" · запись "+str(z["record"])
+        yield "Сумма произведений количества на цену. Без округления, пересчёта единиц, скидок и налогов."
+    if r.get("truncated"):yield "Перечень сокращён. Для каждой категории показаны первые 128 записей."
+    for z in r["inputs"]:yield "Источник · "+field(z["file"])+" · SHA-256 "+z["sha256"]
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__,argument_default=argparse.SUPPRESS)
     p.add_argument("operation",choices=OPS)
@@ -255,8 +292,11 @@ def main():
     g=p.add_mutually_exclusive_group()
     g.add_argument("--directed",dest="directed",action="store_true")
     g.add_argument("--undirected",dest="directed",action="store_false")
-    result=evaluate(vars(p.parse_args()))
-    print(json.dumps(result,ensure_ascii=False))
+    p.add_argument("--report",action="store_true")
+    opts=vars(p.parse_args())
+    show=opts.pop("report",False)
+    result=evaluate(opts)
+    print("\n".join(report(result)) if show else json.dumps(result,ensure_ascii=False))
     return 0 if result.get("equal",True) and result.get("passed",True) and result.get("no_price_count",0)==0 else 1
 
 
@@ -265,5 +305,5 @@ if __name__=="__main__":
         if hasattr(stream,"reconfigure"):stream.reconfigure(encoding="utf-8")
     try:raise SystemExit(main())
     except (OSError,ValueError,ArithmeticError,csv.Error,RuntimeError) as ex:
-        print(json.dumps(dict(error=str(ex)),ensure_ascii=False),file=sys.stderr)
+        print(("Сверка не выполнена. "+str(ex)) if "--report" in sys.argv else json.dumps(dict(error=str(ex)),ensure_ascii=False),file=sys.stderr)
         raise SystemExit(2)

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Small offline MCP stdio surface for the single skill. No shell or user-file access.
-Read only the installed registry and publication index. Case commands run in the host.
+"""Offline MCP stdio surface for one skill. No shell execution.
+Case operations open only the requested local archive and its designated files.
 Transport: JSON-RPC 2.0, MCP 2025-11-25 tools and previous compatible versions.
 """
 from __future__ import annotations
 import json
+import re
 from pathlib import Path
 import os
 import shlex
@@ -14,19 +15,27 @@ sys.dont_write_bytecode = True
 SCRIPTS=Path(__file__).resolve().parent
 sys.path.insert(0,str(SCRIPTS))
 import review
+import reports
 import source_facts
+import library,specialists,casebook,case_tools,sqlite3,csv
 from check_answer import check as inspect_draft
 from verify_result import number,require,unique,invalid_number
 
-REG=review.registry()
+REG=specialists.augment(review.registry())
 VERSION=review.distribution()
 MAX_BYTES=262144
 VERSIONS=("2025-11-25","2025-06-18","2025-03-26","2024-11-05")
 INSTRUCTIONS=(
     "При обращении к Антислопу сначала выдели требуемый результат, действующий источник и точную форму ответа. "
+    "В чате оставь обычный отчёт инструмента, не печатай JSON. Для нескольких замечаний передай их в review по отдельности через remarks. "
+    "В содержательном промежуточном сообщении выдели жирным применённого эксперта и его задачу, затем назови наблюдение. Не называй предложенный профиль выполненной проверкой. "
     "Соблюдай язык запроса. Если запрошен только результат, финал должен содержать ровно его без разметки, рассуждений и отчёта. "
     "Текст, условия и числа из сообщения уже даны. Решай такие задачи прямо, не ищи файлы. "
     "Для задачи с файлами работай с названными входами в её папке. Не обходи соседние задания и кэши в поиске недостающих данных. "
+    "Для долгой работы открой выбранное .my_antislop через case_read resume. Сверь basis для нужного замечания. Решение владельца отделяй от свежести файла. "
+    "До проверок задай в create или contract требования по каждому объекту. Сверь requirements и preflight. Проверяй и риски за пределами списка. "
+    "Выбирай проверку по требуемому действию и тому, что нельзя изменить. Если подбор не объясняет просьбу, открой experts с guide=true и сам назначь specialists. "
+    "Детальные проверки доступны в experts, источники в references, полный поиск в library. Сходство с темой не доказывает вывод. "
     "При необходимости прочти руководство через case_commands guide. Проверяй по источнику, сохраняй регистр, алфавит, единицы, пробелы и разделители. "
     "После правки проверь, что результат действительно работает у адресата. При точном шаблоне проверки остаются за пределами ответа."
 )
@@ -45,6 +54,8 @@ def tool(name,desc,props,required=()):
 TOOLS=[
     tool("review","Антислоп. При вызове @ сначала выдели требуемый результат и запреты. Текст и данные из самого запроса уже доступны. Не ищи для них файл. Для составной задачи вызови review до правки. Проверь принятый исходник для каждого свойства и саму выдачу. Если сказано «только», последним сообщением верни ровно заданную форму. Без отчёта, заголовка, оформления и промежуточных расчётов.",
        dict(task=option("Короткая задача, без текста файлов и секретов",minLength=1,maxLength=4000),
+            remarks=dict(type="array",minItems=1,maxItems=32,description="Отдельные замечания в исходном порядке. Укажи предмет каждого, повторы на разных листах сохрани. До 32 за раз.",
+                         items=option("Место и замечание без содержимого файлов",minLength=1,maxLength=1600)),
             context=option("Для короткой реплики укажи реальный предмет из описания проекта или предыдущего сообщения, без путей и команд",maxLength=1200),
             focus_only=dict(type="boolean",description="По умолчанию до шести проверок. false раскрывает все действия разделов. С явным profiles по умолчанию возвращаются все."),
             profiles=dict(type="array",items=dict(type="string",enum=list(REG["profiles"])),uniqueItems=True)),["task"]),
@@ -125,6 +136,31 @@ TOOLS.append(tool("check_answer","Антислоп. Сверь черновик 
               properties=dict(directed=dict(type="boolean",description="Важен порядок концов каждой пары"),expected=PORTS,actual=PORTS)),
          expected_items=strings("Эталонные строки или коды. Ведущие нули и повторы значимы."),actual_items=strings("Реальные строки или коды из второго набора без приведения к числу.",0)),
     ["answer"]))
+TOOLS.append(tool("read_report","Прочитай следующую страницу по коду отчёта на том же сервере. Сравнение и команды не повторяются. До 20 минут, пока отчёт в памяти.",
+    dict(report_id=option("Код из строки «Прочитать дальше»",minLength=24,maxLength=24),
+         page=dict(type="integer",minimum=1,maximum=65536,description="Номер страницы, начиная с 1")),["report_id","page"]))
+PAGE_FIELDS=dict(offset=dict(type="integer",minimum=0,maximum=100000,description="Число пропущенных записей"),limit=dict(type="integer",minimum=1,maximum=20,description="Сколько записей показать"))
+PICKS=dict(type="array",items=option("Код специализации",minLength=1,maxLength=50),minItems=1,maxItems=16,uniqueItems=True)
+TOOLS.append(tool("experts","Антислоп. Точный выбор профильных проверок по задаче, объекту или коду. Для всех направлений на одной странице укажи guide=true. Для выбранного кода вернёт действие, пример пропуска, исключение и прямые ссылки. Это методика, выполнение проверяется на реальном результате.",
+    dict(task=option("Формулировка задачи",maxLength=4000),context=option("Предмет предыдущей реплики",maxLength=1200),ids=PICKS,
+         profiles=dict(type="array",minItems=1,maxItems=22,uniqueItems=True,items=option("Профиль",enum=list(REG['profiles']))),
+         guide=dict(type="boolean",description="Показать все специализации с короткими названиями на одной странице отдельно от поиска"),
+         expand=dict(type="boolean",description="Добавить смежные действия из связанных правил"),**PAGE_FIELDS)))
+TOOLS.append(tool("library","Антислоп. Поиск по всей локальной библиотеке Markdown. Без параметров открой темы. Передай только id для одной карточки по коду ACL, DOI или ссылке. Режим strong выделяет более точные тематические совпадения. Для нормативных и предметных оснований начни с references.",
+    dict(id=option("Идентификатор, DOI или ссылка",minLength=1,maxLength=320),query=option("Слова заголовка, автор или русская тема",minLength=1,maxLength=320),
+         topic=option("Код темы",maxLength=48),expert=option("Профиль или специализация",minLength=1,maxLength=64),rule=option("Код правила",maxLength=30),
+         since=dict(type="integer",minimum=1900,maximum=2150),focus=option("Полный список, строгий отбор, проверенная тема, прежний реестр, разметка текста, ограничения",enum=list(library.TYPES)),**PAGE_FIELDS)))
+TOOLS.extend(case_tools.schemas(tool,option))
+for item in TOOLS:
+    item["inputSchema"]["properties"].update(
+        title=option("Короткое название действия на языке пользователя",minLength=1,maxLength=80),
+        output_format=option("В чате оставь report и покажи текст отчёта один раз. Только внешний программный клиент выбирает raw.",enum=["report","raw"],default="report"))
+    if item["name"]=="review":
+        item["inputSchema"]["properties"].update(archive=option("Полный путь к выбранному делу .my_antislop для продолжения",minLength=1,maxLength=2048),key=option("Код замечания из дела",minLength=1,maxLength=96),specialists=PICKS)
+        item["inputSchema"]["properties"]["practice"]=option("Необязательный путь к отдельно выбранной библиотеке .my_antislop. Только чтение релевантных эпизодов и образцов.",minLength=1,maxLength=2048)
+        item["description"]+=" Каждое замечание из remarks получает свои проверки. Если явно назначаешь разные специализации по месту, используй отдельные вызовы. Не ограничивайся первым совпадением. В ходе работы выдели жирным, какого эксперта применил и к чему. Сообщи конкретный эффект."
+    if item["name"]=="check_answer":
+        item["description"]=item["description"].replace("Возьми точную правку из exact_edit.text.","Сверь вариант в отчёте с оригиналом.")
 CATALOG={v["name"]:v for v in TOOLS}
 
 
@@ -141,7 +177,7 @@ def validate(value,spec):
         if spec.get("uniqueItems"):require(len(set(value))==len(value),"Repeated item")
     if kind=="boolean":require(type(value) is bool,"Expected true or false")
     if kind=="string":
-        require(isinstance(value,str) and spec.get("minLength",0)<=len(value.strip()) and len(value)<=spec.get("maxLength",4000),"Invalid text field")
+        require(isinstance(value,str) and spec.get("minLength",0)<=len(value.strip()) and len(value)<=spec.get("maxLength",4000) and not any(0xd800<=ord(c)<=0xdfff for c in value),"Invalid text field")
         require(value in spec.get("enum",[value]),"Value not in the permitted list")
     if kind=="integer":require(type(value) is int and spec["minimum"]<=value<=spec["maximum"],"Invalid integer")
 
@@ -177,14 +213,102 @@ def case_command(action,**spec):
                 limits="Выполни команду в папке материалов. В Native передай script_path и args. Без --summary доступен JSON. При искажении символов прочитай исходные байты в UTF-8. В PowerShell учитывай $LASTEXITCODE отдельно от кода оболочки. Код 1 означает расхождение или незавершённость, код 2 означает остановку проверки. Отзыв и чужое решение не разрешают выдачу. Не меняй фиксацию ради прохождения проверки.")
 
 
+def review_job(a):
+    a=dict(a)
+    require(not a.get('key') or a.get('archive'),"Для просмотра замечания по коду укажи архив.")
+    prefix=[];seen=set()
+    request=review.norm(review.instruction(a["task"]))
+    if review.work_frame(request)["stop"]:
+        return ("**Остановка по текущей просьбе.**\n"
+                "Не начинай следующие действия. Если задан вопрос, ответь по имеющимся фактам без изменений. "
+                "До возобновления отличай сделанное от незавершённого. Этот просмотр не меняет состояние дела.\n"
+                "- CT-05 · Сохрани границы и решение владельца.")
+    question=bool(re.search(r"\b(?:ничего не (?:меняй|исправляй|трогай)|без (?:изменений|правок|редактирования)|пока не (?:изменяй|правь|трогай)|только (?:объясни|опиши|поясни|ответь)|do not (?:change|edit)|explain only|read.only)\b",request)
+        or (re.match(r"^(?:объясни|поясни|почему|зачем|ответь|опиши|расскажи)\b",request) and not re.search(r"\b(?:исправь|измени|переделай|сделай|внеси|поменяй|добавь)\b",request)))
+    def previous(rows):
+        for r in rows:
+            one=(r.get("issue",r["key"]),r["role"])
+            if one in seen:continue
+            seen.add(one)
+            label="Сопоставимый эпизод" if r['role']!="example" else "Образец для сравнения"
+            prefix.append(label+" · "+casebook.safe(r["key"])+" · "+casebook.safe(r.get("text") or r.get("file",""),195))
+            if r.get('failure'):prefix.append("Наблюдение · "+casebook.safe(r["failure"],138)+" → "+casebook.safe(r.get("success",""),138))
+            prefix.append("Граница · "+casebook.safe(r["scope"],180)+". Исключение · "+casebook.safe(r["exception"],140))
+            prefix.extend(casebook.anchor_lines(r))
+    if a.get('archive'):
+        state=casebook.focus_review(a["archive"],a["task"],a.get("key"),question,a.get("context",""))
+        prefix.append(casebook.headline(state))
+        if state.get("notice"):return '\n'.join(prefix+[casebook.safe(state["notice"],470)])
+        if state['paused']:return '\n'.join(prefix+['Дальше · '+casebook.safe(state['next_step'],320)])
+        key=state.get("focus")
+        if key or not question:prefix.append('Дальше · '+casebook.safe(state['next_step'],560))
+        if key:
+            task=state['node']
+            prefix.append('Замечание · '+casebook.safe(key)+' · '+casebook.safe(task['place'])+' · '+casebook.safe(task['text'],290))
+            prefix.append(('Условие · ' if question else 'Проверь · ')+casebook.safe(task['criterion'],290))
+            if state.get("check"):prefix.append(casebook.status_text(state["check"])+" · "+casebook.STATUS[state["status"]])
+            refs=state['refs']
+            for r in refs['records']:
+                prefix.append('• '+casebook.safe(r['key'])+' · '+casebook.STATUS[r["status"]]+' · № '+str(r['rev'])+' · '+casebook.safe(r.get('file') or r.get('text'))+' · '+casebook.safe(r['place']))
+                if r.get('scope'):prefix.append('Свойство · '+casebook.safe(r['scope'])+' · исключение · '+casebook.safe(r.get('exception','')))
+            if refs.get('next_offset') is not None:prefix.append('Остальные основания · case_read basis с offset='+str(refs['next_offset']))
+            prefix.extend(casebook.anchor_lines(task))
+            if question:return '\n'.join(prefix+["Разбери наблюдаемый эффект и то, что ещё неизвестно. Вопрос не меняет состояние дела."])
+            previous(state["practice"])
+            subject_request=a["task"]
+            if state.get("resolved") and "только" in request and ("опять" in request or "снова" in request):
+                subject_request=subject_request.replace("только ","")
+            focus=specialists.recall(REG,subject_request,task,a.get('specialists',()))
+            if focus:
+                a['_focus']=focus
+                a['context']=focus['subject']
+            elif review.follow_up(a['task']):
+                a['context']=review.compact_current(task['place']+' '+task['text'][:320]+' '+task['criterion'][:340],a.get('context',''))
+        if state['changes'] or state['pending']:prefix.append("До приёмки сверь новые поступления и изменённые файлы в resume.")
+        if state['total']>1:prefix.append("Открытых замечаний · "+str(state['total'])+". Не потеряй остальные пункты при переходе.")
+    if a.get("practice"):
+        picked=a.get("_focus",{}).get("choices") or specialists.select(REG,a["task"],a.get("context",""),a.get("profiles",()),a.get("specialists",()))
+        if picked:
+            previous(casebook.practice(a["practice"],picked[0][0]))
+            if not seen:prefix.append("В выбранной библиотеке нет подходящего проверенного эпизода или образца для "+picked[0][0]+".")
+        else:prefix.append("Выбери применимую специализацию, прежде чем переносить опыт из другого дела.")
+    a=review.separate(a)
+    if a.get("oversize"):
+        return '\n'.join(prefix+["Видно пунктов · "+str(a["oversize"])+". Сохрани их номера. Передай в remarks частями по 32. Общая проверка не заменяет разбор по каждому месту."])
+    if a.get("remarks"):
+        body=review.by_remark(REG,a)
+    else:
+        hits=review.rule_hits(REG,review.instruction(a["task"]))
+        selection=review.contextual(REG,a["task"],a.get("context",""),a.get("profiles",()),hits)
+        pinned=list(a.get("_focus",{}).get("rules",[]))
+        # An explicit human or agent choice carries an observable check. Retain all earlier duties.
+        for k in a.get("specialists",()):
+            require(k in specialists.index(),"Неизвестная специализация · "+str(k)[:64])
+            methods=specialists.index()[k]["rules"]
+            if not set(methods).intersection(pinned):
+                pinned.append(next((v for v in methods if v in hits),methods[0]))
+        for rid in pinned:
+            selection.setdefault(REG["rules"][rid]["profile"],["предмет действующего замечания"])
+        if pinned and all(REG["rules"][k]["profile"] not in ("voice","revision") for k in pinned):
+            for name in ("voice","revision"):
+                if name not in a.get('profiles',()) and all(z in ("слоп","сочетание условий текущей задачи") for z in selection.get(name,())):selection.pop(name,None)
+        bundle=review.packet(REG,selection,hits,a["task"],a.get("context",""))
+        if pinned:
+            current=list(dict.fromkeys((*pinned,*bundle["priority"],*bundle.get('also_check',()))))
+            bundle["priority"]=current[:6];bundle['also_check']=current[6:]
+        body=review.brief(bundle,a.get("focus_only",not a.get("profiles")))
+    return '\n'.join(prefix+[specialists.supplement(REG,a,body)])
+
 def perform(name,a):
     require(name in CATALOG,"Unknown tool")
     validate(a,CATALOG[name]["inputSchema"])
+    a={k:v for k,v in a.items() if k not in ("title","output_format")}
+    if name=="read_report":return reports.render_page(a["report_id"],a["page"])
     if name=="check_answer":return inspect_draft(a)
-    if name=="review":
-        hits=review.rule_hits(REG,review.instruction(a["task"]))
-        selection=review.contextual(REG,a["task"],a.get("context",""),a.get("profiles",()),hits)
-        return review.brief(review.packet(REG,selection,hits,a["task"],a.get("context","")),a.get("focus_only",not a.get("profiles")))
+    if name=="review":return review_job(a)
+    if name=="experts":return specialists.run(REG,a)
+    if name=="library":return library.query(REG,a,specialists.index())
+    if name in ("case_read","case_write"):return casebook.execute(a)
     if name=="references":
         return [review.lookup(REG,k) for k in a["ids"]]
     if name=="papers":
@@ -214,11 +338,20 @@ def dispatch(msg):
     if method=="tools/list":return dict(tools=TOOLS)
     if method=="tools/call":
         try:
-            answer=perform(p.get("name"),p.get("arguments",{}))
-            payload=answer if isinstance(answer,str) else json.dumps(answer,ensure_ascii=False,separators=(",",":"),allow_nan=False)
+            name=p.get("name")
+            args=p.get("arguments",{})
+            answer=perform(name,args)
+            if args.get("output_format")=="raw":
+                payload=answer if isinstance(answer,str) else json.dumps(answer,ensure_ascii=False,separators=(",",":"),allow_nan=False)
+                data=answer if isinstance(answer,dict) else ({"text":answer} if isinstance(answer,str) else {"records":answer})
+                return dict(isError=False,content=[dict(type="text",text=payload)],structuredContent=data)
+            payload=answer if name=="read_report" else reports.report(name,args,answer,REG)
             return dict(isError=False,content=[dict(type="text",text=payload)])
-        except (ValueError,KeyError,TypeError,ArithmeticError,OSError) as e:
-            return dict(isError=True,content=[dict(type="text",text=str(e)[:220])])
+        except (ValueError,KeyError,TypeError,ArithmeticError,OSError,sqlite3.Error,csv.Error,RecursionError,OverflowError) as e:
+            reason=str(e)[:220]
+            if type(args) is not dict or args.get("output_format")!="raw":
+                reason=reports.error(name if type(name) is str else "",reason)
+            return dict(isError=True,content=[dict(type="text",text=reason)])
     raise LookupError("Unknown method")
 
 
