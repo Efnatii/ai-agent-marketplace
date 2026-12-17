@@ -9,6 +9,10 @@ import sys
 import unicodedata
 from collections import Counter
 from pathlib import Path
+sys.dont_write_bytecode = True
+if __name__ == "__main__" and str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+import review
 
 
 RESOURCES = Path(__file__).resolve().parents[3] / "resources"
@@ -70,13 +74,35 @@ def load_records():
         else:
             row["catalogues"] = ["screen"]
             publications.append(row)
+    # Keep the archival ID as an alias. Published ACL URLs must use the canonical ID.
+    prof = review.read_json(review.RESEARCH / "provenance.json")
+    redirects = {identifier(k): v for k, v in prof["archive_aliases"].items()}
+    aliases = dict(cards.get("aliases", {}))
+    updated = set()
+    for row in publications + supplement:
+        before = identifier(row["id"])
+        if before not in redirects:
+            continue
+        after = redirects[before]
+        row["archive_id"] = row["id"]
+        row["id"] = "ACL:" + after
+        row["url"] = "https://aclanthology.org/" + after + "/"
+        aliases[before.upper()] = after
+        updated.add(before)
+    reg = review.registry()
+    for row in focus + documents:
+        record = reg["sources"][row["id"]]
+        row.update({key:record[key] for key in ("url","published_url","edition","rules","limit","locator","evidence_url","finding","application") if key in record})
+        row["current_depth"]=record.get("depth",row.get("depth"))
     stats = {
         "archive_rows": len(archive), "supplement_rows": len(supplement), "cross_catalogue_overlap": overlap,
         "unique_publications_in_union": len(publications), "focused_cards": len(focus), "documentation": len(documents),
         "archive_decisions": dict(Counter(row["decision"] for row in archive)),
         "focused_card_depth": dict(Counter(row["depth"] for row in focus)),
     }
-    return focus, documents, publications, supplement, cards.get("aliases", {}), stats
+    stats.update(canonical_redirects=len(updated), expert_profiles=len(reg["profiles"]),
+                 rules=len(reg["rules"]), source_cards=len(reg["sources"]))
+    return focus, documents, publications, supplement, aliases, stats
 
 
 def read_card(record):
@@ -89,6 +115,8 @@ def read_card(record):
 
 
 def from_scope(name, group, focus, docs, all_publications, supplement):
+    if name=="sources":
+        return [dict(row,scope="context") for row in review.registry()["sources"].values()]
     collections = {
         "all": group, "card": focus, "documentation": docs, "publications": all_publications,
         "archive": [row for row in all_publications if row["scope"] == "archive"],
@@ -101,9 +129,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--stats", action="store_true")
+    action.add_argument("--rule",help="Rule ID with action, test, limits and original sources")
     action.add_argument("--id", help="Exact card, ACL ID or DOI")
     action.add_argument("--query", help="Space-separated terms matched in titles and catalogue notes")
-    parser.add_argument("--scope", choices=("all", "card", "documentation", "publications", "archive", "screen"), default="all")
+    parser.add_argument("--scope", choices=("all", "card", "documentation", "publications", "archive", "screen", "sources"), default="all")
     parser.add_argument("--decision", choices=("keep", "uncertain", "exclude"))
     parser.add_argument("--limit", type=int, default=8)
     opts = parser.parse_args()
@@ -112,31 +141,48 @@ def main():
     try:
         focus, docs, papers, supplement, aliases, stats = load_records()
         scope = from_scope(opts.scope, focus + docs + papers, focus, docs, papers, supplement)
-        if opts.stats:
+        if opts.rule:
+            output = review.lookup(review.registry(),opts.rule)
+        elif opts.stats:
             output = stats
         elif opts.id:
             raw = opts.id.strip()
-            wanted = identifier(aliases.get(raw.upper(), raw))
+            wanted = identifier(aliases.get(identifier(raw).upper(),raw))
             found = next((row for row in scope if identifier(row["id"]) == wanted or
                           (row.get("doi") and doi(row["doi"]) == doi(raw))), None)
+            if found is None and opts.scope=="all" and raw.upper() in review.registry()["sources"]:
+                print(json.dumps(review.lookup(review.registry(),raw),ensure_ascii=False,indent=2))
+                return 0
             if found is None:
                 print(json.dumps({"error": "No matching evidence record", "query": raw}, ensure_ascii=False))
                 return 1
             output = {"record": found}
+            if found["scope"] in {"card","documentation","context"}:
+                output["current"]=review.lookup(review.registry(),found["id"])
             if found["scope"] in {"card", "documentation"}:
                 output["text"] = read_card(found)
+                output["note"]="Архивный текст сохраняет исходную оценку. Поле current содержит актуальный локатор, уточнения и применимость."
+            elif found["scope"] in {"archive","screen"}:
+                with (review.RESEARCH / "literature.jsonl").open(encoding="utf-8") as src:
+                    record = next((d for d in map(json.loads,src) if identifier(d["id"])==identifier(found["id"])),None)
+                if record:
+                    output["abstract_index"] = record
+                    output["reading_note"] = "Flags and candidate_rules are search cues, not validation of an effect."
         else:
             query = fold(opts.query)
             if not query:
                 parser.error("--query requires at least one term")
             tokens = query.split()
             matches = []
+            if opts.scope=="all":
+                known={r["id"] for r in focus+docs}
+                scope=scope+[dict(row,scope="context") for k,row in review.registry()["sources"].items() if k not in known]
             for row in scope:
                 if opts.decision and row.get("decision") != opts.decision:
                     continue
                 title = fold(row["title"])
                 searchable = fold(" ".join(row.get(key) or "" for key in
-                                           ("title", "family", "all_topics", "outcome_ru", "limit_ru", "empirical_design")))
+                                           ("title", "family", "all_topics", "outcome_ru", "limit_ru", "empirical_design", "finding", "limit")))
                 if all(token in searchable for token in tokens):
                     rank = (query not in title, -sum(token in title for token in tokens),
                             row["scope"] != "card", -int(row.get("year", 0)), row["id"])
@@ -152,4 +198,8 @@ def main():
 
 
 if __name__ == "__main__":
+    if hasattr(sys.stdout,"reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    if hasattr(sys.stderr,"reconfigure"):
+        sys.stderr.reconfigure(encoding="utf-8")
     raise SystemExit(main())
