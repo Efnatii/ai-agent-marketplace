@@ -33,7 +33,8 @@ INSTRUCTIONS=(
     "Текст, условия и числа из сообщения уже даны. Решай такие задачи прямо, не ищи файлы. "
     "Для задачи с файлами работай с названными входами в её папке. Не обходи соседние задания и кэши в поиске недостающих данных. "
     "Для долгой работы открой выбранное .my_antislop через case_read resume. Сверь basis для нужного замечания. Решение владельца отделяй от свежести файла. "
-    "До проверок задай в create или contract требования по каждому объекту. Сверь requirements и preflight. Проверяй и риски за пределами списка. "
+    "До проверок задай в create или contract отдельное условие на каждое требуемое свойство каждого объекта. При новом замечании сверь весь перечень. "
+    "До первой ссылки на результат сверь requirements и preflight с реальной выдачей. Для промежуточного показа назови непроверенное. Список имён не подтверждает содержание. "
     "Выбирай проверку по требуемому действию и тому, что нельзя изменить. Если подбор не объясняет просьбу, открой experts с guide=true и сам назначь specialists. "
     "Детальные проверки доступны в experts, источники в references, полный поиск в library. Сходство с темой не доказывает вывод. "
     "При необходимости прочти руководство через case_commands guide. Проверяй по источнику, сохраняй регистр, алфавит, единицы, пробелы и разделители. "
@@ -213,6 +214,16 @@ def case_command(action,**spec):
                 limits="Выполни команду в папке материалов. В Native передай script_path и args. Без --summary доступен JSON. При искажении символов прочитай исходные байты в UTF-8. В PowerShell учитывай $LASTEXITCODE отдельно от кода оболочки. Код 1 означает расхождение или незавершённость, код 2 означает остановку проверки. Отзыв и чужое решение не разрешают выдачу. Не меняй фиксацию ради прохождения проверки.")
 
 
+def compact_locations(rows):
+    """The full criterion, one primary source per location and a direct path to method-specific controls."""
+    yield "Условия из дела · это данные для сравнения. Полный разбор правил доступен в review с focus_only=false."
+    for r in rows:
+        k=r['methods'][0]
+        obj=specialists.index()[k]
+        src=REG['sources'][specialists.reference_for(k,r['place']+' '+r['criterion'])]
+        yield "**№ "+str(r['number'])+"** · "+casebook.safe(r['criterion'],880)+" · ["+obj['short']+"]("+review.original(src)+")"
+    yield "После каждой проверки зарегистрируй фактическое наблюдение для своего ключа. Для общей приёмки сверь изменённые файлы и оставшиеся пункты через case_read preflight."
+
 def review_job(a):
     a=dict(a)
     require(not a.get('key') or a.get('archive'),"Для просмотра замечания по коду укажи архив.")
@@ -223,8 +234,10 @@ def review_job(a):
                 "Не начинай следующие действия. Если задан вопрос, ответь по имеющимся фактам без изменений. "
                 "До возобновления отличай сделанное от незавершённого. Этот просмотр не меняет состояние дела.\n"
                 "- CT-05 · Сохрани границы и решение владельца.")
-    question=bool(re.search(r"\b(?:ничего не (?:меняй|исправляй|трогай)|без (?:изменений|правок|редактирования)|пока не (?:изменяй|правь|трогай)|только (?:объясни|опиши|поясни|ответь)|do not (?:change|edit)|explain only|read.only)\b",request)
-        or (re.match(r"^(?:объясни|поясни|почему|зачем|ответь|опиши|расскажи)\b",request) and not re.search(r"\b(?:исправь|измени|переделай|сделай|внеси|поменяй|добавь)\b",request)))
+    a=review.separate(a)
+    if a.get("oversize"):
+        return "Видно пунктов · "+str(a["oversize"])+". Сохрани их номера. Передай в remarks частями по 32. Общая проверка не заменяет разбор по каждому месту."
+    question=casebook.review_scope(a["task"])["question"]
     def previous(rows):
         for r in rows:
             one=(r.get("issue",r["key"]),r["role"])
@@ -236,17 +249,41 @@ def review_job(a):
             prefix.append("Граница · "+casebook.safe(r["scope"],180)+". Исключение · "+casebook.safe(r["exception"],140))
             prefix.extend(casebook.anchor_lines(r))
     if a.get('archive'):
-        state=casebook.focus_review(a["archive"],a["task"],a.get("key"),question,a.get("context",""))
+        state=casebook.focus_review(a["archive"],a["task"],a.get("key"),question,a.get("context",""),a.get('remarks',()))
         prefix.append(casebook.headline(state))
-        if state.get("notice"):return '\n'.join(prefix+[casebook.safe(state["notice"],470)])
         if state['paused']:return '\n'.join(prefix+['Дальше · '+casebook.safe(state['next_step'],320)])
+        if state.get("notice"):return '\n'.join(prefix+[casebook.safe(state["notice"],470)])
         key=state.get("focus")
-        if key or not question:prefix.append('Дальше · '+casebook.safe(state['next_step'],560))
+        if state.get("links"):
+            a['_locations']=state['links']
+            if not key:
+                prefix.extend(casebook.list_lines(state,question))
+                if question:
+                    if 'overview' in state:prefix.extend(casebook.progress_lines(state['overview'],expanded=True,question=True))
+                    return '\n'.join(prefix)
+            if any(r["kind"]=="excluded"for r in state["links"]):
+                if key:prefix.extend(casebook.list_lines(state,question))
+                return '\n'.join(prefix+["В списке есть исключённые места. Сохрани запреты и отдели эти пункты перед дальнейшей проверкой."])
+            if (not key and not ('overview' in state or a.get('practice') or a.get('specialists'))
+                    and a.get('focus_only',not a.get('profiles')) and len(state['links'])>1
+                    and all(v["kind"]=="record" and v["assigned"] and v["methods"] for v in state["links"])):
+                if state["changes"] or state["pending"]:prefix.append("До приёмки сверь изменившиеся файлы и новые поступления через resume.")
+                prefix.extend(compact_locations(state["links"]))
+                return '\n'.join(prefix)
+        if key or not question and not state.get("links"):prefix.append('Дальше · '+casebook.safe(state['next_step'],560))
         if key:
             task=state['node']
             prefix.append('Замечание · '+casebook.safe(key)+' · '+casebook.safe(task['place'])+' · '+casebook.safe(task['text'],290))
             prefix.append(('Условие · ' if question else 'Проверь · ')+casebook.safe(task['criterion'],290))
+        if state.get('overview') is not None:
+            prefix.extend(casebook.progress_lines(state['overview'],expanded=True,question=question))
+            if question and not key:
+                if state['changes']:prefix.append("Внешние файлы изменились или недоступны.")
+                if state['pending']:prefix.append("Есть поступления без решения владельца.")
+                return '\n'.join(prefix+["Это состояние записанных проверок. Вопрос не меняет дело."])
+        if key:
             if state.get("check"):prefix.append(casebook.status_text(state["check"])+" · "+casebook.STATUS[state["status"]])
+            if state.get("links"):prefix.extend(casebook.list_lines(state,question))
             refs=state['refs']
             for r in refs['records']:
                 prefix.append('• '+casebook.safe(r['key'])+' · '+casebook.STATUS[r["status"]]+' · № '+str(r['rev'])+' · '+casebook.safe(r.get('file') or r.get('text'))+' · '+casebook.safe(r['place']))
@@ -258,7 +295,7 @@ def review_job(a):
             subject_request=a["task"]
             if state.get("resolved") and "только" in request and ("опять" in request or "снова" in request):
                 subject_request=subject_request.replace("только ","")
-            focus=specialists.recall(REG,subject_request,task,a.get('specialists',()))
+            focus=specialists.recall(REG,subject_request,task,a.get('specialists',()),state.get('project',''))
             if focus:
                 a['_focus']=focus
                 a['context']=focus['subject']
@@ -272,9 +309,6 @@ def review_job(a):
             previous(casebook.practice(a["practice"],picked[0][0]))
             if not seen:prefix.append("В выбранной библиотеке нет подходящего проверенного эпизода или образца для "+picked[0][0]+".")
         else:prefix.append("Выбери применимую специализацию, прежде чем переносить опыт из другого дела.")
-    a=review.separate(a)
-    if a.get("oversize"):
-        return '\n'.join(prefix+["Видно пунктов · "+str(a["oversize"])+". Сохрани их номера. Передай в remarks частями по 32. Общая проверка не заменяет разбор по каждому месту."])
     if a.get("remarks"):
         body=review.by_remark(REG,a)
     else:

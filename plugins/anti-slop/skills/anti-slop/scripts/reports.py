@@ -133,8 +133,13 @@ def quoted(vs):
 
 def answer_lines(a,r):
     problems=r["problems"];done=r["passed"]
-    yield ("**Все заданные условия соблюдены.**" if r["ok"] else "**Нужно исправить. Нарушенных условий — "+str(len(problems))+".**")
+    if not r["ok"]:yield "**Нужно исправить. Нарушенных условий — "+str(len(problems))+".**"
+    elif "item_totals" in r:yield "**Строки двух переданных списков совпадают с учётом повторов.**"
+    elif "connections" in r:yield "**Переданные пары выводов совпадают.**"
+    else:yield "**Переданный ответ прошёл заданные проверки.**"
     yield "Пройдено "+str(len(done))+" из "+str(len(done)+len(problems))+" проверок. Проверены только переданные данные."
+    if "item_totals" in r:yield "Сверены только включённые в строки поля. Содержимое файлов, полнота исходного перечня и пригодность результата здесь не проверялись."
+    if "connections" in r:yield "Совпадение концов не подтверждает непрерывность маршрута между ними."
     for p in problems:
         key,_,tail=p["check"].partition(":")
         title=CHECKS.get(key,"Условие")

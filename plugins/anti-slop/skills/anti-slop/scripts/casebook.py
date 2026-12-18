@@ -10,10 +10,10 @@ import argparse,csv,io,re,os,sqlite3,json
 from graphlib import TopologicalSorter,CycleError
 import case_store as store
 from case_store import need,sha,key,checktext,encode,history,identity,payload,hash_file,relative,local_path
-import check_edit,check_answer,verify_result
+import check_edit,check_answer,verify_result,measurements
 
 FILES=("source","example","result","proof")
-READ=("resume","show","impact","history","lessons","examples","audit","preflight","recheck","compare","basis","requirements")
+READ=("resume","show","impact","history","lessons","examples","audit","preflight","recheck","compare","basis","requirements","plan")
 WRITE=("create","capture","accept","decline","withdraw","decision","issue","cancel","reopen","check","repair","learn","retire","pause","continue","seal","promote","contract")
 ALL=READ+WRITE+("backup","restore")
 # A field that has no meaning for this particular operation must not be silently ignored.
@@ -21,6 +21,7 @@ FIELDS={
  "create":("goal","requirements"),
  "contract":("requirements place reason","goal"),
  "requirements":("","key offset limit"),
+ "plan":("","key offset limit"),
  "capture":("key role file","owner note needs place covers"),
  "accept":("key receipt reason place","scope exception"),
  "decline":("key receipt reason",""),
@@ -38,11 +39,11 @@ FIELDS={
  "resume":("","offset limit"),"show":("key",""),"impact":("key",""),
  "basis":("","key offset limit query"),
  "history":("","key offset limit"),"lessons":("","query offset limit expert"),
- "examples":("","query offset limit expert"),"preflight":("",""),"audit":("",""),
+ "examples":("","query offset limit expert"),"preflight":("","offset limit"),"audit":("",""),
  "recheck":("key",""),"compare":("left right",""),
  "backup":("destination",""),"restore":("receipt destination","")
 }
-TYPES={"equals","copy","contains","absent","count","items","pairs","amount","observed","bytes","bounded","row","set_total","related_rows"}
+TYPES={"equals","copy","contains","absent","count","items","pairs","amount","observed","bytes","bounded","row","set_total","related_rows",*measurements.MODES}
 ROLES=dict(source="исходник",example="образец",result="результат",proof="свидетельство",decision="решение",issue="замечание",lesson="опыт")
 def require_fields(a,required,extra):
     missing=set(required.split())-a.keys()
@@ -257,9 +258,12 @@ class Book:
         if not v:return "open"
         if not self.current(k,v) or self.dependency_problems(self.linked(k)):return "stale"
         return "pass" if v["passed"] else "failed"
-    def live_state(self,k):
+    def live_state(self,k,changed=None):
         status=self.state(k)
-        if status in ("pass","current","failed") and self.changes([k]):return "external"
+        if status in ("pass","current","failed"):
+            if changed is None:
+                if self.changes([k]):return "external"
+            elif changed and not set(changed).isdisjoint(self.closure([k])):return "external"
         return status
     def file_changed(self,k):
         r=self.nodes[k]
@@ -269,8 +273,10 @@ class Book:
             if hash_file(p)!=r["sha"]:return "Содержимое изменилось · "+k
         except (OSError,ValueError):return "Файл недоступен · "+k
         return ""
+    def changed_files(self,keys):
+        return {k:msg for k in self.closure(keys) if (msg:=self.file_changed(k))}
     def changes(self,keys):
-        return [msg for k in self.closure(keys) if (msg:=self.file_changed(k))]
+        return list(self.changed_files(keys).values())
 
     def owner(self,a,role):
         name=a["key"]
@@ -428,10 +434,14 @@ class Book:
         test=r["test"]
         deps=self.linked(name)
         observed=test["mode"]=="observed"
+        measured=test["mode"] in measurements.MODES
         need(not self.node(test["target"],("result",)).get("planned"),"Результат ещё не поступил. Запиши его через capture.")
-        if observed:
-            need(a["actor"]==r["owner"],"Результат действия в приложении регистрирует владелец замечания.")
-            need("note" in a and "proof" in a and "passed" in a,"Нужны итог действия, привязанное свидетельство и наблюдение.")
+        if observed or measured:
+            if observed:
+                need(a["actor"]==r["owner"],"Результат действия в приложении регистрирует владелец замечания.")
+                need("note" in a and "proof" in a and "passed" in a,"Нужны итог действия, привязанное свидетельство и наблюдение.")
+            if measured:
+                need("proof" in a and "passed" not in a,"Укажи proof с измерениями CSV. Исход определяет программа.")
             p=self.node(a["proof"],("proof",))
             need(not p.get("covers") or name in p["covers"],"Свидетельство явно относится к другому действию.")
             need(test["target"] in p["needs"],"Свидетельство относится к другому результату.")
@@ -448,11 +458,14 @@ class Book:
                 if prior.get("proof_sha")==p["sha"] and prior.get("result_sha")==target["sha"]:
                     need(prior["passed"]==a["passed"],"Противоположный вывод требует нового свидетельства.")
             detail=a["note"];ok=a["passed"]
+        elif measured:
+            src=self.node(test['source'],('source',))
+            ok,detail=measurements.verify(test["mode"],literal(self.db,src),literal(self.db,p),target["sha"],table)
         else:ok,detail=check_contents(self,test)
         need(not self.changes(deps),"Файлы изменились во время проверки. Повтори сверку текущей версии.")
         return dict(key=name,issue_rev=r["rev"],requirement_rev=self.contract.get(name,{}).get("rev",0),versions=v,mode=test["mode"],passed=ok,observation=detail,
                     note=a.get("note","") if not observed else "",result_sha=target["sha"],result=test["target"],
-                    proof=a.get("proof"),proof_sha=p["sha"] if observed else None,attempt=len(self.trials[name])+1,
+                    proof=a.get("proof"),proof_sha=p["sha"] if observed or measured else None,attempt=len(self.trials[name])+1,
                     repeated=bool(old and old["versions"]==v and old["issue_rev"]==r["rev"] and not old["passed"] and not ok))
     def bind(self,body,n):
         # A separate, versioned list of duties survives cancellation or replacement of a test.
@@ -531,7 +544,7 @@ class Book:
             gaps.append(reason+" · "+target+" ← "+sample["key"]+". Сверь весь результат либо укажи в contract место разрешения на отдельный результат и границы остальных изменений.")
         return rows,list(dict.fromkeys(gaps))
     def preflight(self):
-        open_items=[];files={};witnesses=[];covered=set()
+        open_items=[];files={};witnesses=[];measured=[];covered=set()
         if self.pause:open_items.append("Задана пауза.")
         for n,r in self.held.items():open_items.append("Не рассмотрено поступление № "+str(n)+" · "+r['key'])
         active=[k for k,r in self.nodes.items() if r["active"] and r["role"] not in ("lesson",)]
@@ -546,6 +559,7 @@ class Book:
                 else:
                     covered.add(n["test"]["target"])
                     if n["test"]["mode"]=="observed":witnesses.append(k)
+                    if n["test"]["mode"] in measurements.MODES:measured.append(k)
             elif role=="result":
                 if not n.get("file"):open_items.append("Вариант хранится только в деле · "+k)
                 else:files[k]=dict(file=n["file"],sha=n["sha"],rev=n["rev"])
@@ -558,7 +572,9 @@ class Book:
         # used by any current test must not veto an unrelated release.
         visible=[k for k in active if self.nodes[k]["role"]!="proof"]
         visible.extend(v["proof"] for k,v in self.verdict.items() if k in issues and v.get("proof"))
-        open_items+=self.changes(visible)
+        changed=self.changed_files(visible)
+        open_items+=list(changed.values())
+        progress=self.progress(duties,changed)
         proofs=defaultdict(list)
         for k in witnesses:proofs[self.verdict[k]["proof_sha"]].append(k)
         shared=[v for v in proofs.values() if len(v)>1]
@@ -569,16 +585,49 @@ class Book:
             notes=[self.verdict[k]['observation'].strip() for k in group]
             if len(set(notes))<len(notes):
                 open_items.append("Один и тот же вывод для нескольких действий · "+", ".join(group)+". Запиши отдельное наблюдение по каждому действию.")
-        return dict(ready=not open_items,open=list(dict.fromkeys(open_items)),files=files,witnesses=witnesses,shared_proofs=shared,proof_files=len(proofs),
-                    requirements=len(duties),matched=sum(not t["gap"] for t in duties),contract=self.contract_rev,
+        return dict(ready=not open_items,open=list(dict.fromkeys(open_items)),files=files,witnesses=witnesses,measurements=measured,shared_proofs=shared,proof_files=len(proofs),
+                    requirements=len(duties),matched=progress["confirmed"],contract=self.contract_rev,progress=progress,
                     total=len(issues),scope="Сверены заявленные требования и внешние файлы. Сверь перечень с полным поручением. Наблюдение заявляет проверяющий.")
+    def recorded(self):
+        """Ledger counts only, without rescanning large files during a write transaction."""
+        assigned=[k for k in self.contract if k in self.nodes and self.nodes[k]["role"]=="issue" and self.nodes[k]["active"]]
+        seen=[k for k in assigned if k in self.verdict and self.current(k,self.verdict[k])]
+        return dict(total=len(self.contract),assigned=len(assigned),checked=len(seen),
+                    failed=sum(not self.verdict[k]["passed"] for k in seen),
+                    observed=sum(r["spec"]["property"]=="observed" for r in self.contract.values()),
+                    files=sum(r["active"] and r["role"]=="result" and bool(r.get("file")) for r in self.nodes.values()))
+    def progress(self,rows,changes=(),full=False):
+        """One count per required property. Reading this never accepts a delivery."""
+        missing=[];actions=[];confirmed=manual=expected_manual=0
+        for e in rows:
+            spec=e["spec"];k=spec["key"];item=self.nodes.get(k)
+            expected_manual+=int(spec["property"]=="observed")
+            if not item or item["role"]!="issue" or not item["active"]:
+                status="unassigned"
+            else:
+                status=self.live_state(k,changes) if changes else self.state(k)
+                if status=="pass" and e["gap"]:status="incomplete"
+            if status=="pass":
+                confirmed+=1
+                manual+=int(item["test"]["mode"]=="observed")
+                continue
+            action=(spec.get("action") or (item.get("criterion") if item and item["role"]=="issue" else None)
+                    or spec.get("clause") or spec["property"])
+            row=dict(key=k,place=spec["place"],property=spec["property"],target=spec["target"],status=status,action=action)
+            if status=="unassigned":missing.append(row)
+            else:actions.append(row)
+        rank={"failed":0,"external":1,"stale":2,"incomplete":3,"unassigned":4,"open":5,"planned":6}
+        left=sorted(missing+actions,key=lambda m:(rank.get(m["status"],7),self.nodes.get(m["key"],{}).get("priority",2)))
+        return dict(total=len(rows),confirmed=confirmed,manual=manual,expected_manual=expected_manual,
+                    unassigned=len(missing),unresolved=len(left),first_missing=missing[:3],outstanding=left if full else left[:3])
     def resume(self,a):
-        issues=[];totals=Counter();changes=self.changes([k for k,r in self.nodes.items() if r["active"] and r["role"] not in ("lesson","proof")])
+        issues=[];totals=Counter();visible=[k for k,r in self.nodes.items() if r["active"] and r["role"] not in ("lesson","proof")]
         stale_proof=[x["proof"] for x in self.verdict.values() if x.get("proof")]
-        changes=list(dict.fromkeys(changes+self.changes(stale_proof)))
+        changed=self.changed_files(visible+stale_proof)
+        changes=list(changed.values())
         for name,n in self.nodes.items():
             if not n["active"] or n["role"]!="issue":continue
-            status=self.live_state(name) if changes else self.state(name)
+            status=self.live_state(name,changed)
             totals[status]+=1
             if status=="pass":continue
             v=self.verdict.get(name)
@@ -586,7 +635,7 @@ class Book:
                                status=status,expert=n["expert"],target=n["test"]["target"],attempts=len(self.trials[name]),
                                observation=(v or {}).get("observation",""),repeat=bool(v and v.get("repeated")),rev=n["rev"]))
         issues.sort(key=lambda i:(i["priority"],i["rev"]))
-        selected=[dict(key=k,rev=r["rev"],role=r["role"],place=r.get("place",""),value=r.get("file") or r.get("text",""),status=self.live_state(k) if changes else self.state(k),scope=r.get("scope",""))
+        selected=[dict(key=k,rev=r["rev"],role=r["role"],place=r.get("place",""),value=r.get("file") or r.get("text",""),status=self.live_state(k,changed),scope=r.get("scope",""))
                   for k,r in self.nodes.items() if r["active"] and r["role"] in ("decision","example","source")]
         next_step="Проверь рабочую выдачу по всем условиям через preflight."
         if self.release and self.release["seq"]==self.rev and not changes:next_step="Выпуск проверен по заявленным условиям. Сверь состав и адресатов перед передачей."
@@ -596,7 +645,8 @@ class Book:
             next_step+=("Измени основание проверки или способ исправления. Повтор уже воспроизведён." if i["repeat"] else
                        "Проверь исправление в текущей версии." if i["status"]=="stale" else
                        "Воспроизведи замечание и исправь результат." if i["status"]=="failed" else "Выполни проверку по критерию.")
-        _,gaps=self.coverage()
+        duties,gaps=self.coverage()
+        progress=self.progress(duties,changed,full=bool(a.get("_all_properties")))
         if gaps and not issues:next_step=gaps[0]+". Открой requirements."
         if changes:next_step="Сверь изменившийся файл с принятым поступлением до повторной записи."
         if self.held:next_step="Уточни статус поступления № "+str(min(self.held))+" по решению владельца. Продолжай независимые проверки."
@@ -605,16 +655,27 @@ class Book:
         selected.sort(key=lambda r:(r["key"] not in focus,-r['rev']))
         return dict(goal=self.goal,paused=self.pause,changes=changes,next_step=next_step,pending=[dict(receipt=k,key=r["key"],file=r["file"]) for k,r in self.held.items()],
                     latest_release=self.release and self.release["seq"],counts=dict(totals),decisions=selected[:6],decision_count=len(selected),
-                    contract=self.contract_rev,requirements=len(self.contract),gaps=len(gaps),
+                    contract=self.contract_rev,requirements=len(self.contract),gaps=len(gaps),progress=progress,
                     **page(issues,a,6))
     def query(self,a):
         op=a['op']
         if op=="audit":return store.inspection(self.db)
+        if op=="plan":return method_plan(self,a)
         if op=="requirements":
             rows,gaps=self.coverage(True)
+            changed=self.changed_files(k for k,r in self.nodes.items() if r["active"] and r["role"]=="issue")
+            for entry in rows:
+                name=entry["spec"]["key"]
+                if not entry["gap"] and self.live_state(name,changed)=="external":
+                    entry["gap"]="Изменился внешний файл"
+                    gaps.append(entry["gap"]+" · "+name)
             if a.get("key"):rows=[x for x in rows if x["spec"]["key"]==a["key"]]
             return dict(contract=self.contract_rev,gaps=gaps,**page(rows,a,8))
-        if op=="preflight":return self.preflight()
+        if op=="preflight":
+            # Always check the full set. Pagination changes only the rendered explanation.
+            z=self.preflight()
+            if "limit" in a or "offset" in a:z["detail"]=page(z["open"],a,8)
+            return z
         if op=="resume":return self.resume(a)
         if op=="impact":return dict(affected=self.impact(a['key']))
         if op=="basis":
@@ -635,6 +696,10 @@ class Book:
         if op=="recheck":
             n=self.node(a['key'],("issue",))
             need(n['test']['mode']!="observed","Это проверка в приложении. Повтори действие и предъяви актуальное свидетельство.")
+            if n["test"]["mode"] in measurements.MODES:
+                proof=self.verdict.get(a['key'],{}).get("proof")
+                need(proof,"Сначала выполни check с измерениями для этой проверки.")
+                a={**a,"proof":proof}
             return self.evaluate(a)
         if op=="show":
             k=a["key"];n=self.node(k,live=False);v=self.verdict.get(k)
@@ -688,8 +753,9 @@ class Book:
             if self.log[rev-1]["kind"]=="reopen":
                 n=next(e["body"] for e in reversed(self.log[:rev-1]) if e["kind"]=="issue" and e["body"]["key"]==name)
             latest=self.verdict.get(name,{})
-            if fixed and fixed["result_sha"]==last["result_sha"] and fixed.get("proof_sha")==last.get("proof_sha"):fixed=None
-            end=fixed or last
+            reobserved=fixed if fixed and fixed["result_sha"]==last["result_sha"] else None
+            if reobserved:fixed=None
+            end=fixed or reobserved or last
             scope_key=end["versions"].get(end["result"],[0])[0]
             change=self.receipts.get(scope_key,{})
             return dict(key=name,role="trial",owner=first["actor"],issue=name,rev=end["seq"],check=first["seq"],text=n["text"],
@@ -697,6 +763,7 @@ class Book:
                         expert=n.get("expert",""),anchors=n.get("anchors",[]),observed=False,attempt=first["attempt"],failure=first["observation"],
                         attempts=len(failures),last_failure=last["seq"],last_observation=last["observation"],
                         basis=basis(first),changed_basis=changed,check_ids=[x["seq"] for x in failures],
+                        reobserved_at=reobserved["seq"] if reobserved else None,
                         before=first["result_sha"],after=fixed["result_sha"] if fixed else None,passed_at=fixed["seq"] if fixed else None,
                         change=change.get("note","") if fixed else "",success=fixed["observation"] if fixed else "",
                         current=bool(latest.get("seq")==end["seq"] and self.live_state(name) in ("pass","failed")))
@@ -734,7 +801,8 @@ SPEC={
  "row":("field id column value","delimiter"),
  "set_total":("field quantity price value","delimiter"),
  "bytes":("source",""),"copy":("source",""),"bounded":("source replacements",""),
- "observed":("action","")
+ "observed":("action",""),
+ "route":("source",""),"viewport":("source","")
 }
 PARTIAL={"contains","absent","count","row","amount"}
 ANNOTATIONS={"key","property","place","clause","outside","decision"}
@@ -1074,7 +1142,100 @@ def batch(a):
                     raise ValueError("Шаг "+str(i+1)+". Изменения группы отменены. "+str(exc)) from None
                 results.append(e)
         return dict(op="batch",case_id=b.case,filename=p.name,revision=b.rev,previous_revision=before,
-                    events=results,duplicate=bool(existing),failed=[x['body']['key'] for x in results if x['kind']=='check' and not x['body']['passed']])
+                    events=results,duplicate=bool(existing),recorded=b.recorded(),failed=[x['body']['key'] for x in results if x['kind']=='check' and not x['body']['passed']])
+
+# Suggestions are advisory and never change the selected test, source or verdict.
+METHODS={
+ "equals":("only","Сопоставь весь ответ. Добавь один посторонний знак и проверь отказ."),
+ "copy":("patch","Сверь полный текст с выбранным основанием. Проверь замену одной похожей буквы."),
+ "bytes":("basis","Сопоставь с принятыми байтами, включая кодировку и переносы. Испытай изменение одного байта."),
+ "bounded":("patch","Проверь целевое вхождение и всё за его границами. Измени соседнее вхождение в контрольной копии."),
+ "contains":("obligation","Ищи обязательный фрагмент. Отдельно установи, разрешены ли отличия за его пределами."),
+ "absent":("scope","Проверь запрещённый фрагмент и сохранность остальной обязательной части."),
+ "count":("obligation","Подставь пропуск и дубликат с тем же общим числом. Отдельно проверь состав."),
+ "items":("join","Поменяй одну запись на повтор. Если важны связи между полями, проверь и их через related_rows."),
+ "pairs":("graph","Сверь направления и повторы. Поменяй два конца при неизменном количестве пар."),
+ "row":("assignment","Сверь позицию по ключу и колонке. Проверь, какую часть таблицы это оставляет без проверки."),
+ "amount":("quantities","Сверь значение с единицей и исходной строкой. Испытай правильное число с неверной единицей."),
+ "set_total":("recalc","Пересчитай сумму. Для связанных полей переставь цены между кодами с сохранением итога и проверь связи отдельно."),
+ "related_rows":("assignment","Переставь связанные значения при том же составе колонок. Проверь также разрешённое представление чисел."),
+ "route":("graph","Разорви промежуточный стык, сохрани концы и число участков. Повтори проверку на целом пути."),
+ "viewport":("overlap","Проверь элементы на целевых экранах. Убедись, что выход за границу и скрытое переполнение обнаруживаются."),
+}
+def method_plan(book,a):
+    """One bounded page of suggested actions. Does not read the delivery, write events or count approvals."""
+    import specialists,review
+    one=a.get("key")
+    if one:need(one in book.contract,"Для этого ключа нет действующего требования. Сверь перечень через requirements.")
+    specs=[r["spec"] for key,r in book.contract.items() if not one or key==one]
+    view=page(specs,a,6)
+    result=[]
+
+    for spec in view["records"]:
+        key=spec["key"];mode=spec["property"]
+        node=book.nodes.get(key,{})
+        assigned=node.get("role")=="issue" and node.get("active",False)
+        if not assigned:node={}
+        prompt=spec.get("action") or spec.get("clause") or node.get("criterion") or ""
+        summary=dict(key=key,place=spec["place"],property=mode,assigned=assigned,target=spec["target"],aim=prompt,
+                     method_ids=[],declared=node.get("expert",""),sources=[],experience=[])
+        if spec.get("source"):summary["source"]=spec["source"]
+        if not book.pause:
+            if mode in METHODS:
+                k,text=METHODS[mode]
+                summary.update(method_ids=[k],check=text)
+            else:
+                fields=dict(place=spec["place"],text=node.get("text") or spec.get("clause",""),criterion=node.get("criterion",""),
+                            test=dict(action=prompt),expert=node.get("expert",""))
+                found=specialists.recall(review.registry(),"Проверь",fields,(),book.goal) or {}
+                methods=[v[0] for v in found.get("choices",[]) if v[2]!="tentative"]
+                summary.update(method_ids=methods,check="Сними исходное состояние, выполни действие и сверь наблюдение по этому месту. Отдельно проверь версию результата.")
+            if one:
+                summary["sources"]=list(node.get("anchors",[]))
+                summary["subject"]=" ".join(str(w)[:600] for w in (spec["place"],prompt,node.get("criterion",""),node.get("text","")))
+                for k in summary["method_ids"]:
+                    for hit in related_examples(book,k,key):
+                        if hit['key'] not in {x['key'] for x in summary["experience"]}:
+                            summary["experience"].append({f:hit.get(f,"") for f in ("key","role","scope","exception")})
+        result.append(summary)
+    return {**view,"records":result,"paused":bool(book.pause),"detail":bool(one),"contract":book.contract_rev}
+
+def plan_lines(z):
+    if z["paused"]:
+        yield "Явная пауза. Исполнение и подбор следующих действий приостановлены до решения владельца."
+        return
+    if not z["total"]:
+        yield "Нет действующего перечня требований. Сначала сопоставь поручение с requirements."
+        return
+    import specialists,review
+    methods=specialists.index()
+    reg=specialists.augment(review.registry())
+    yield "Требований · "+str(z["total"])+" · редакция № "+str(z["contract"])+". Это план. Статус подтверждений доступен в preflight. Проверки с внесением ошибок проводи только в отдельной тестовой копии."
+    for row in z["records"]:
+        name=row["key"]
+        yield "• **"+safe(name,90)+"** · "+safe(row["place"],96)+" · "+row["property"]+" · "+safe(row["target"])+(" ← "+safe(row["source"]) if "source" in row else "")
+        if row["aim"]:yield "Условие · "+safe(row["aim"],600 if z['detail'] else 150)
+        if not row["assigned"]:yield "Проверка ещё не назначена. Перед выполнением свяжи требование с issue."
+        ids=row["method_ids"]
+        if not ids:yield "Недостаточно оснований для узкого выбора. Сверь объект и требуемый эффект через experts с guide=true."
+        if row["declared"] and row["declared"] not in ids:yield "В деле указан "+safe(row["declared"])+". Сверь его применимость к этому месту."
+        if not z['detail'] and ids:
+            yield "Предлагаемые способы · "+", ".join(methods[k]['short']+" ("+k+")" for k in ids)
+        if row["property"]!="observed" or z["detail"] or not ids:yield row["check"]
+        if not z["detail"]:continue
+        for k in ids:
+            m=methods[k];source=reg["sources"][specialists.reference_for(k,row["subject"],row["property"])]
+            yield "**"+m["title"]+"** ("+k+") · "+m["act"]
+            yield "Как заметить пропуск · "+m["failure"]
+            yield "Граница · "+m["exception"]
+            yield "Источник метода · ["+source["id"]+"]("+review.original(source)+") · "+safe(source["locator"],145)
+            yield safe(source["finding"],340)+" "+safe(source["limit"],285)
+        if row["sources"]:yield from anchor_lines({"anchors":row["sources"]})
+        for x in row["experience"]:
+            yield "Связанный эпизод · "+safe(x["key"])+" · "+safe(x["scope"],155)+" · исключение · "+safe(x["exception"],140)
+    if not z['detail']:
+        yield "По одному месту открой case_read plan с key. Там указаны действия, ограничения и первоисточники."
+    yield "Сверь перечень с поручением. Этот вызов ничего не проверяет в поставке. Записи дела не дают разрешения на действие."
 
 def related_examples(book,expert,exclude=None):
     """Use a recorded episode once. Selection is a hint, never a new command."""
@@ -1149,25 +1310,157 @@ def addresses(book,text):
     both=pos&places
     return (both if both and (pos<=places or places<=pos) else pos|places),excluded
 
-def focus_review(archive,request,requested=None,question=False,prior=""):
+def review_scope(request):
+    """Scope and permission are independent. A report about all objects can be read-only."""
+    import review
+    s=review.norm(review.instruction(request))
+    def has(pattern):return bool(re.search(pattern,s))
+    forbid=has(r"\b(?:ничего не (?:меняй|исправляй|трогай|редактируй)|без (?:изменений|правок|редактирования)|пока не (?:изменяй|правь|трогай)|только (?:объясни|опиши|поясни|ответь)|do not (?:change|edit)|explain only|read.only)\b")
+    work=has(r"(?<!не )\b(?:исправь|измени|переделай|сделай|внеси|поменяй|добавь|доделай|проверь|перепроверь|сверь|устрани|опубликуй|отправь|передай|обнови|почини|замени|fix|apply|change|update|deliver|send|run)\b")
+    progress=has(r"\b(?:что (?:еще |уже )?(?:осталось|готово|не (?:проверено|закрыто|доделано)|открыто)|сколько (?:еще )?(?:осталось|проверено|сделано)|(?:да[йи]|покажи|како[йв]|сообщи|уточни|скажи)(?: мне)?(?: только)?(?: сейчас)? (?:текущий )?(?:статус|состояние|прогресс|остаток|ход работы)|(?:все|всё) ли (?:замечания|условия|пункты|требования|проверено|готово|закрыто)|готов\w* ли|(?:уже )?можно (?:ли )?(?:уже )?(?:отда|выда|переда|показ|публикова|выпуска|выпусти|сда|отправ)\w*|what.s (?:left|pending|the status)|are (?:all |we |the )|is (?:it|the package) ready)\b") or bool(re.fullmatch(r"(?:ну |уже )?(?:готово|статус|прогресс|как (?:там )?дела|на каком (?:мы )?этапе)[?.! ]*",s))
+    ask=forbid or (not work and (progress or bool(re.match(r"^(?:объясни|поясни|почему|зачем|ответь|опиши|расскажи)\b",s))))
+    whole=has(r"\b(?:весь|все|по всем|всем|всю|всего|всей|всему|кажд\w*) (?:комплект|выпуск|результат|услови|замечани|проверк|требовани|пункт|заказ|задач|претензи|работ|поставк|дел[оуеа]|файл)\w*|\b(?:whole (?:release|package)|all (?:issues|requirements|deliverables))\b")
+    handoff=has(r"\b(?:финальн\w* (?:проверк|сверк|приемк|контрол|обзор)\w*|итогов\w* (?:проверк|сверк|контрол)\w*|перед (?:выдач|показ|сдач|выпуск|передач|публикац|отправк)\w*|готов\w* (?:ли |к )?(?:отда\w*|переда\w*|выда\w*|комплект|заказ|результат)|final (?:check|review|delivery)|before (?:shipping|delivery|handoff))\b")
+    restricted=has(r"\b(?:(?:только|лишь|only|just) (?!статус\b|состояни|перечисли\b|расскажи\b|объясни\b|ответь\b|поясни\b|покажи\b|сообщи\b|список\b|status\b|explain\b)|ничего (?:кроме|за пределами)|сейчас один|не (?:проверяй|трогай) (?:весь|все)|не (?:весь|все) (?:выпуск|комплект|файлы)|not the whole\b)")
+    narrow=has(r"\b(?:на (?:этом |одном )?(?:листе|экране|рисунке)|в (?:этой |одной )?(?:строке|ячейке|вкладке|таблице)|по (?:этому |одному )?(?:листу|пункту|замечанию|файлу)|по этой (?:задаче|строке|вкладке))\b")
+    return dict(question=ask,restricted=restricted or narrow,all=(whole or handoff or progress) and not restricted and (whole or not narrow),
+                explicit=(whole or handoff) and not restricted)
+
+def full_review(request):
+    return review_scope(request)["all"]
+
+def progress_lines(progress,expanded=False,question=False):
+    """Convey coverage, not a seal. The real output must still survive preflight."""
+    p=progress
+    if not p["total"]:
+        yield "Список свойств поручения не задан. Общую готовность установить нельзя."
+        return
+    line="По всему делу подтверждено свойств · "+str(p["confirmed"])+" из "+str(p["total"])
+    if p["manual"]:line+=" · по сообщениям проверяющего "+str(p["manual"])
+    if p["unassigned"]:line+=" · без назначенной проверки "+str(p["unassigned"])
+    yield line+"."
+    if p["expected_manual"]==p["total"]:
+        yield "Все проверки основаны на наблюдениях. Проверяющий отвечает за их достоверность."
+    if expanded:
+        if p["unresolved"]:yield "Открыто · "+str(p["unresolved"])+". До передачи нужна сверка внешнего результата через case_read preflight."
+        else:yield "Охват свойств не подтверждает выдачу. Состояние внешних файлов и оснований доступно в case_read preflight."
+        if p["unresolved"] and p["expected_manual"] and not question:
+            yield "Для каждого действия нужны место, наблюдаемый эффект и подтверждение. Промежуточный показ обозначь прямо."
+        status={"unassigned":"без проверки","incomplete":"не покрыто",**STATUS}
+        for q in p["outstanding"]:
+            yield "• "+safe(q['key'],84)+" · "+safe(q['place'],66)+" · "+safe(q['action'],104)+" · "+status.get(q['status'],"открыто")
+    elif p["unassigned"]:
+        for r in p["first_missing"]:
+            yield "Без проверки · "+safe(r["key"])+" · "+safe(r["place"],65)+" · "+safe(r["action"],84)
+        if p["unassigned"]>len(p['first_missing']):yield "Весь перечень и пропуски доступны через case_read requirements."
+def match_list(book,remarks,excluded=()):
+    """Bind each numbered place independently. Titles are references, never approvals."""
+    import review
+    def norm(s):return " ".join(review.norm(s).split()).strip()
+    objects={}
+    for k,node in book.nodes.items():
+        if node["role"]=="issue" and node["active"]:
+            objects[k]=(node["place"],node["criterion"],node)
+    for k,d in book.contract.items():
+        if k not in objects:
+            spec=d['spec']
+            objects[k]=(spec['place'],spec.get("action") or spec.get("clause") or "",None)
+    indexes=[defaultdict(set) for _ in range(3)]
+    for k,(place,criterion,_) in objects.items():
+        name=norm(place)
+        if name and norm(criterion):
+            for d in (". ",": "," — "," · "," - "," "):indexes[0][name+d+norm(criterion)].add(k)
+        if name:indexes[1][name].add(k)
+        indexes[2][norm(k)].add(k)
+    output=[]
+    for n,raw in enumerate(remarks,1):
+        mass=norm(review.instruction(raw))
+        exact=norm(raw)
+        found=set(indexes[0].get(exact,()))
+        authority='record' if found else ''
+        if not found and mass:
+            # A leading label is more specific than a comparison anywhere later in the phrase.
+            heads=[mass]+[mass[:m.start()]for m in re.finditer(r'(?:[.:]\s+|\s+[—·-]\s+|\s*\n)',mass)]
+            for index in (indexes[2],indexes[1]):
+                for label in sorted(heads,key=len,reverse=True):
+                    if label in index:
+                        found=set(index[label]);authority='address'
+                        break
+                if found:break
+        if not found and mass:
+            found,_=addresses(book,raw)
+            authority='address'
+        item=dict(number=n,key=None,place="",kind="unknown",methods=[])
+        if len(found)>1:item["kind"]="ambiguous"
+        if len(found)==1:
+            k=next(iter(found))
+            place,criterion,node=objects[k]
+            if k in excluded:item['kind']='excluded'
+            else:
+                item.update(key=k,place=place,kind=authority,assigned=node is not None,criterion=criterion)
+                if k in book.contract and authority=='record':
+                    spec=book.contract[k]['spec']
+                    if spec['property'] in METHODS:item['methods']=[METHODS[spec['property']][0]]
+                    else:
+                        import specialists
+                        focus=specialists.recall(review.registry(),"Проверь",node or dict(place=place,criterion=criterion),(),book.goal)or{}
+                        item['methods']=[row[0]for row in focus.get('choices',[]) if row[2]!='tentative']
+        output.append(item)
+    return output
+
+def list_lines(state,question):
+    rows=state["links"]
+    count=sum(bool(r['key'])for r in rows)
+    yield "Связано с делом · "+str(count)+" из "+str(len(rows))+". Список относится к местам, подтверждения учитываются отдельно."
+    p=state['list_progress']
+    yield "Подтверждено по всему делу · "+str(p["confirmed"])+" из "+str(p["total"])+". Состояние поставки · case_read preflight."
+    for r in rows:
+        msg=str(r["number"])+". "
+        if r['key']:
+            suffix=" · без назначения" if not r["assigned"] else ""
+            if r["methods"] and not question:suffix+=" · "+", ".join(r["methods"])
+            yield msg+safe(r["key"],64)+" · "+safe(r["place"],48)+suffix
+        else:
+            issue={"excluded":"исключено поручением","ambiguous":"несколько совпадений"}.get(r["kind"],"место не установлено")
+            yield msg+issue+". Сверь исходное сообщение и перечень требований." if not question else msg+issue+"."
+    if question:yield "Просмотр не меняет дело или рабочие файлы."
+    else:yield "Для подробностей по конкретному адресу используй case_read plan с key. Не применяй назначение одного пункта к соседним."
+
+def focus_review(archive,request,requested=None,question=False,prior="",remarks=()):
     """Read the whole index, resolve the requested subject first, return one consistent snapshot."""
     path=local_path(archive)
     with store.connect(path) as db:
         b=Book(db,path)
-        state=b.resume(dict(limit=max(1,len(b.nodes))))
+        scope=review_scope(request)
+        question=question or scope["question"]
+        options,excluded=addresses(b,request)
+        entire=scope["all"] and (scope["explicit"] or not (requested or options or excluded))
+        state=b.resume(dict(limit=max(1,len(b.nodes)),_all_properties=entire))
         result=dict(case_id=b.case,revision=b.rev,op="resume",paused=b.pause,total=state["total"],pending=bool(state["pending"]),changes=bool(state["changes"]),next_step=state['next_step'])
         if b.pause:return result
+        if entire:result['overview']=state['progress']
         if requested:key(requested)
         import review
-        options,excluded=addresses(b,request)
         if requested and (requested in excluded or options and requested not in options):
             result["notice"]="Ключ "+requested+" расходится с прямо названным местом или ограничением. Сверь исходное сообщение и коды в case_read resume."
             return result
+        if remarks and not scope['restricted']:
+            links=match_list(b,remarks,excluded)
+            if len(links)>1 or any(r["key"] for r in links):
+                result.update(links=links,list_progress=state["progress"])
+                if not requested:
+                    if not entire or {r['key'] for r in links if r['key']}==set(b.contract):
+                        result.pop("overview",None)
+                    result["next_step"]="Разбери пункты по отдельности. Сверь состав с поручением."
+                    return result
         if not options and not excluded and not requested and prior and review.follow_up(request):
             prior_options,_=addresses(b,prior)
             if len(prior_options)==1:options=prior_options
         first=state['records'][0]['key'] if state['records'] else None
         unknown_sheet=not options and bool(re.search(r"\b(?:лист|страниц|пункт)\w*\s*(?:№|no|#)?\s*\d",request,re.I))
+        if not requested and entire and not excluded and not unknown_sheet and len(options)!=1:
+            result["next_step"]="Сверь открытые свойства с исходным поручением и фактически выданной версией." if not question else "Перечисли подтверждённое и открытое без изменений."
+            return result
         if not requested and (len(options)>1 or (not options and (len(state["records"])>1 or excluded or unknown_sheet))):
             choices=[r for r in state["records"] if r["key"] not in excluded and (not options or r["key"] in options)]
             labels=[r["key"]+" ("+r["place"][:52]+")" for r in choices[:5]]
@@ -1175,13 +1468,17 @@ def focus_review(archive,request,requested=None,question=False,prior=""):
             return result
         name=requested or (next(iter(options)) if options else first)
         if not name:return result
+        if name in b.contract and (name not in b.nodes or b.nodes[name]["role"]!="issue" or not b.nodes[name]["active"]):
+            spec=b.contract[name]["spec"]
+            result["notice"]=name+" · "+safe(spec["place"],80)+". Для этого требования нет действующей проверки. "+("Подтверждённого результата пока нет." if question else "Сверь свойство в case_read requirements и назначь проверку через issue.")
+            return result
         row=b.query({"op":"show","key":name})
         task=row["node"]
         need(task["role"]=="issue" and task["active"],"Нужен код действующего замечания из resume.")
         if not options and not requested and len(state["records"])>1 and not review.follow_up(request):
             result["notice"]="Нельзя однозначно определить место. Сверь через case_read resume активные записи и укажи key."
             return result
-        result.update(node=task,focus=name,resolved=bool(options),status=row['status'],check=row.get('last_check'),
+        result.update(node=task,project=b.goal,focus=name,resolved=bool(options),status=row['status'],check=row.get('last_check'),
                       refs=b.query(dict(op="basis",key=name,limit=3)),practice=related_examples(b,task.get('expert',''),name))
         status=row['status']
         lead=name+" · "+task["place"]+". "
@@ -1220,7 +1517,7 @@ def execute(a):
                 body=b.action(a)
                 e=store.insert(db,b.rev,b.last,a["token"],sha_input,a["actor"],op,body)
                 b.apply(e);b.verify_graph()
-            obj=dict(event=e,duplicate=replay)
+            obj=dict(event=e,duplicate=replay,recorded=b.recorded())
             k=e['body'].get("key")
             if k and k in b.nodes:
                 obj["affected"]=[r["key"] for r in b.impact(k)[1:] if b.state(r["key"]) in ("stale","open","failed")]
@@ -1228,6 +1525,7 @@ def execute(a):
         return dict(op=op,case_id=b.case,filename=p.name,revision=b.rev,previous_revision=before,**obj)
 
 ACTIONS={
+ "plan":"Проверки по каждому месту",
  "batch":"Связанные действия учтены","requirements":"Покрытие поручения","contract":"Перечень требований закреплён",
  "basis":"Действующие основания","promote":"Свойства проверенного результата приняты как образец",
  "create":"Дело создано","capture":"Поступление сохранено","repair":"Вариант исправления сохранён в деле",
@@ -1288,11 +1586,23 @@ def anchor_lines(r):
 def headline(z):
     return "**"+ACTIONS[z['op']]+"**"+(" · редакция "+str(z["revision"]) if "revision" in z else "")
 def status_text(v):
-    return ("Свидетельство проверяющего" if v['mode']=='observed' else "Проверка данных")+" · "+("условие выполнено" if v['passed'] else "условие не выполнено")+" · "+safe(v['observation'],600)
+    title="Свидетельство проверяющего" if v['mode']=='observed' else "Сверка измерений" if v['mode'] in measurements.MODES else "Проверка данных"
+    return title+" · "+("условие выполнено" if v['passed'] else "условие не выполнено")+" · "+safe(v['observation'],600)
+def activity_lines(r):
+    if not r or not r["total"]:return
+    s="В деле · свойств "+str(r["total"])+" · проверок назначено "+str(r["assigned"])+" · с результатом "+str(r["checked"])
+    if r['failed']:s+=" · с отказом "+str(r['failed'])
+    yield s+"."
+    if not r["checked"] and r["total"]==r["observed"]:
+        yield "Пока есть только план наблюдений. Где можно, проверь данные напрямую. Для остальных действий сохрани отдельные свидетельства."
+        yield "Подбери способы по местам через case_read plan. Для одного места передай key."
+    if not r["files"]:yield "Внешний результат ещё не зарегистрирован. До выдачи нужны capture для результата, check и case_read preflight."
+    else:yield "Перед показом сверь актуальные файлы и все свойства через case_read preflight."
 def to_lines(z):
     op=z["op"]
     if op=="batch":
         if z['duplicate']:yield "Эта группа уже сохранена. Повторных изменений нет."
+        if not any(e["kind"] in ("pause","seal") for e in z["events"]):yield from activity_lines(z.get("recorded"))
         for e in z['events']:
             b=e['body']
             yield "• № "+str(e['seq'])+" · "+ACTIONS[e['kind']]+(" · "+safe(b['key']) if b.get('key') else "")
@@ -1308,6 +1618,7 @@ def to_lines(z):
         if op in ("create","contract"):
             if r.get("requirements"):yield "Свойств из задания · "+str(len(r["requirements"]))+". Для проверки соответствия открой requirements."
             else:yield "До выпуска закрепи через contract свойства из задания отдельно от проверок."
+            yield from activity_lines(z.get("recorded"))
         if op in ("capture","repair"):
             yield ROLES[r["role"]].capitalize()+" · "+safe(r.get("file") or "версия только в архиве")+" · "+str(r["size"])+" байт"
             yield "SHA-256 · "+r["sha"]
@@ -1336,7 +1647,10 @@ def to_lines(z):
         yield "Задача · "+safe(z["goal"],370)
         yield "**Дальше** · "+safe(z["next_step"],400)
         yield "Свойств из задания · "+str(z["requirements"])+" · замечаний к покрытию · "+str(z["gaps"])
-        yield "Всего требований · "+str(sum(z["counts"].values()))+" · подтверждено "+str(z["counts"].get("pass",0))+" · требуют внимания "+str(z["total"])+"."
+        yield from progress_lines(z["progress"])
+        if not z["paused"] and z["progress"]["unresolved"] and z["progress"]["expected_manual"]:
+            yield "Способы по каждому требованию · case_read plan. Ни один совет ещё не подтверждает результат."
+        yield "Назначено проверок · "+str(sum(z["counts"].values()))+" · пройдено "+str(z["counts"].get("pass",0))+" · требуют внимания "+str(z["total"])+"."
         if z['changes']:
             for item in z["changes"][:4]:yield "• "+safe(item)
             if len(z["changes"])>4:yield "Других изменений · "+str(len(z["changes"])-4)+". Открой preflight."
@@ -1352,6 +1666,8 @@ def to_lines(z):
             for r in z['decisions'][:4]:
                 yield "• "+safe(r["key"])+" · № "+str(r["rev"])+" · "+STATUS[r['status']]+" · "+safe(r["value"],92)+" · "+safe(r["place"],80)
             if z["decision_count"]>4:yield "Всего оснований · "+str(z["decision_count"])+". Для точной выборки открой basis по коду замечания."
+    elif op=="plan":
+        yield from plan_lines(z)
     elif op=="requirements":
         yield "Свойств · "+str(z["total"])+" · редакция требований № "+str(z["contract"])
         for item in z["records"]:
@@ -1380,9 +1696,19 @@ def to_lines(z):
     elif op=="preflight":
         yield "Свойства задания · "+str(z['matched'])+" из "+str(z['requirements'])+" · редакция № "+str(z['contract'])
         yield "**"+("Заявленные условия выполнены." if z["ready"] else "Выпуск пока не подтверждён.")+"**"
+        if "detail" in z:
+            p=z["detail"]
+            yield "Проверка всего дела. Причин отказа · "+str(p["total"])+". В этой части · "+str(len(p["records"]))+"."
+            if p["next_offset"] is not None:yield "Ещё причины · case_read preflight · offset "+str(p["next_offset"])
+            elif p["total"] and not p["records"]:yield "За концом списка. Начни с offset 0."
+        elif not z["ready"] and z.get("progress"):
+            for m in z["progress"]["outstanding"]:
+                yield "Открыто · "+safe(m["key"])+" · "+safe(m["place"],80)+" · "+safe(m["action"],150)
         yield "Результатов · "+str(len(z['files']))+" · условий · "+str(z["total"])
         for name,r in z["files"].items():yield "• "+safe(name)+" · "+safe(r["file"])+" · "+r["sha"][:16]
-        for line in z['open']:yield "• "+safe(line)
+        for line in (z["detail"]["records"] if "detail" in z else z['open']):yield "• "+safe(line)
+        if z.get("measurements"):
+            yield "По переданным измерениям · "+", ".join(map(safe,z["measurements"]))+". Сверены идентификаторы, хеш результата и значения. Происхождение и полноту самих измерений установи отдельно."
         if z["witnesses"]:
             yield "По сообщениям проверяющего · "+", ".join(map(safe,z["witnesses"]))+". Различных свидетельств · "+str(z["proof_files"])+". Программа сохраняет свидетельства. Их смысл проверяет человек или независимый инструмент."
             for ids in z["shared_proofs"]:yield "Общее свидетельство · "+", ".join(map(safe,ids))
@@ -1422,6 +1748,7 @@ def to_lines(z):
             if r.get('failure'):yield "При отказе · "+safe(r['failure'])
             if r.get('attempts',0)>1:yield "Повторных проверок с отказом в этом эпизоде · "+str(r["attempts"]-1)+". Все попытки есть в истории."
             if r.get('changed_basis'):yield "Основание или критерий изменился. Успех другой версии не доказывает исправление этого отказа."
+            if r.get('reobserved_at'):yield "Наблюдение № "+str(r["reobserved_at"])+" успешно при тех же байтах результата. Изменение файла не подтверждено."
             if r.get('passed_at'):
                 if r.get("change"):yield "Правка · "+safe(r["change"])
                 yield "Проверка № "+str(r["passed_at"])+" прошла · "+safe(r['success'])
