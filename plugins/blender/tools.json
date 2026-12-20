@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "plugin": "blender",
+  "commands": [
+    {"id": "status", "category": "connection", "mcp": "mcp__blender__get_addon_status"},
+    {"id": "scene", "category": "scene", "mcp": "mcp__blender__get_scene_info"},
+    {"id": "run", "category": "scene", "mcp": "mcp__blender__execute_blender_code"},
+    {"id": "preview", "category": "visual", "mcp": "mcp__blender__look"},
+    {"id": "assets", "category": "assets", "mcp": "mcp__blender__search_assets|mcp__blender__import_asset"},
+    {"id": "render", "category": "visual", "mcp": "mcp__blender__look", "paid": false}
+  ],
+  "extension_rule": "Add one command object with a stable id, category and MCP tool. Preserve one live Blender process."
+}

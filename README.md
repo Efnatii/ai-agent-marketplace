@@ -65,6 +65,25 @@ codex plugin add yandex-search@efnatii-ai-agent-marketplace
 
 У Google и Яндекса отдельные списки аккаунтов. В запросе укажите «в активной вкладке» или «без открытия вкладки». Для диалога с Алисой оставьте панель браузера Codex открытой. Скрытый режим сохраняет историю на стороне сайта. Явный прямой запрос не использует мост и профиль браузера.
 
+## Blender Live
+
+Управляет одной уже открытой сценой Blender через MCP for Blender, проверяет
+аддон и показывает предпросмотр после изменения.
+
+```sh
+codex plugin add blender@efnatii-ai-agent-marketplace
+```
+
+## FL Studio Live
+
+Подключает один открытый FL Studio через адресный SysEx-контроллер. Запись
+мелодии в step-sequencer проверяется обратным чтением. Ограничение Piano Roll
+описано в [README плагина](plugins/flstudio/README.md).
+
+```sh
+codex plugin add flstudio@efnatii-ai-agent-marketplace
+```
+
 ## Добавление плагина
 
 Поместите пакет плагина в `plugins/<имя>/` и добавьте запись в `.agents/plugins/marketplace.json`. Укажите путь от корня репозитория, например `./plugins/<имя>`. [Формат каталога Codex](https://developers.openai.com/plugins/build/plugins#marketplace-metadata)

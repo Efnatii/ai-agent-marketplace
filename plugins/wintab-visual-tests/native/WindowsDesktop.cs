@@ -1177,7 +1177,8 @@ public static partial class TestDesktop
             uint count = job == null ? 0u : job.ActiveProcesses();
             var resources = job == null ? null : job.Resources();
             if (release && count == 0) TestProcessJob.Release(testJob, appContainer);
-            return new { count = count, resources = resources };
+            return new { count = count, resources = resources,
+                pids = job == null || count == 0 ? new int[0] : job.ProcessIds().ToArray() };
         }
     }
 
@@ -1216,7 +1217,21 @@ public static partial class TestDesktop
             if (Fence(taskView, active, desktop).Foreground != before.Foreground)
                 throw new InvalidOperationException("Foreground changed before stopping the test job.");
             if (count > 0) job.Terminate();
-            return new { StopRequested = count > 0, PreviousProcessCount = count };
+            // A job can report zero before the original process handle is signalled.
+            // Never turn a termination request alone into a successful shutdown.
+            var elapsed = Stopwatch.StartNew();
+            uint remaining;
+            bool originalAlive;
+            do
+            {
+                remaining = job == null ? 0u : job.ActiveProcesses();
+                originalAlive = pid != 0 && ProcessMatches(pid, started);
+                if (remaining == 0 && !originalAlive) break;
+                Thread.Sleep(25);
+            } while (elapsed.ElapsedMilliseconds < 3000);
+            return new { StopRequested = count > 0, PreviousProcessCount = count,
+                StopConfirmed = remaining == 0 && !originalAlive, RemainingProcesses = remaining,
+                OriginalProcessAlive = originalAlive };
         }
     }
 

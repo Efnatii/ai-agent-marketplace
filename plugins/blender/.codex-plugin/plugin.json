@@ -1,0 +1,20 @@
+{
+  "name": "blender",
+  "version": "1.1.0",
+  "description": "Live Blender scene control through MCP with safe inspection and checked previews.",
+  "keywords": ["blender", "3d", "bpy", "scene", "render", "mcp", "@blender"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Blender Live",
+    "shortDescription": "Управление живой сценой Blender",
+    "longDescription": "Проверяет уже открытый Blender и его MCP-аддон, читает сцену, выполняет проверяемые bpy-шаги и показывает предпросмотр в том же процессе. Дубликаты Blender не запускает.",
+    "category": "Developer Tools",
+    "brandColor": "#2E7DFF",
+    "composerIcon": "./skills/blender/assets/blender.svg",
+    "logo": "./skills/blender/assets/blender.svg",
+    "defaultPrompt": [
+      "Примени @blender. Проверь подключение к уже открытому Blender, покажи сцену и выполни задачу через live MCP.",
+      "Примени @blender. Выполни этот bpy-скрипт в текущем Blender и покажи безопасный предпросмотр результата."
+    ]
+  }
+}

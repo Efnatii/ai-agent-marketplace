@@ -15,6 +15,7 @@ review_hold.py server.py service_binding.py service_channel.py service_pipe.py s
 native/CaptureGraphicsWindow.ps1 native/CodexDraft.mjs native/ConsoleView.cs native/DesktopReviewWatch.cs
 native/EdgeReviewWindow.cs native/LaunchForegroundMonitor.cs native/NativeComboBox.cs native/NativeEditControls.cs
 native/SaveCaptureFrame.cs native/TestAppContainer.cs native/TestProcessJob.cs native/UiaButton.cs
+native/StudioPreview.cs studio_preview.py
 native/WindowDesktopBinding.cs native/WindowShowWatch.cs native/WindowsDesktop.cs native/worker.ps1
 verification/Counter.config verification/Counter.cs
 """.split()

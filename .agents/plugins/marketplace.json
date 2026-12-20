@@ -41,6 +41,30 @@
       "category": "Developer Tools"
     },
     {
+      "name": "blender",
+      "source": {
+        "source": "local",
+        "path": "./plugins/blender"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "flstudio",
+      "source": {
+        "source": "local",
+        "path": "./plugins/flstudio"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Music"
+    },
+    {
       "name": "google-search",
       "source": {
         "source": "local",

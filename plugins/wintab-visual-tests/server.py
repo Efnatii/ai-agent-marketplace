@@ -47,6 +47,8 @@ start_hint = (
     "Start with list_desktops. For Microsoft Edit or More use launch_console_test(program, desktop_id) "
     "with the inactive desk code. Its MCP server owns the disposable file and the save_file action. "
     "No project file is required. For other tests copy the short code into begin_run(desktop_id). "
+    "For trusted disposable FL Studio or Blender projects use launch_studio_preview. "
+    "Read studio.child_verified and studio.fresh_frame separately from viewer placement. "
     "Do not launch an unverified EXE. Check automatic updates and shared services even with a fresh profile. "
     "For verified single-process apps compatible with AppContainer, use block_child_processes=true. "
 )
@@ -280,6 +282,8 @@ def launch_application(
     if cpu_limit_percent is not None and not managed:
         raise DesktopError("CPU limits require a managed test job.")
     path = executable_path(executable)
+    if path.name.casefold() in {"fl.exe", "fl64.exe", "fl64 (scaled).exe", "blender.exe", "blender-launcher.exe"}:
+        raise DesktopError("Для FL Studio и Blender используйте launch_studio_preview или уже открытое тестовое окно.")
     directory = Path(working_directory) if working_directory else Path(executable).parent
     if not directory.is_absolute() or not directory.is_dir():
         raise DesktopError("working_directory must be an existing absolute folder.")
@@ -461,7 +465,7 @@ def build_test_window(run_id: str, name: str, source: str) -> Path:
                   ("WindowsBase.dll", "PresentationCore.dll", "PresentationFramework.dll", "UIAutomationTypes.dll")]
     compiled = subprocess.run(
         [str(csc), "/nologo", "/utf8output", "/target:winexe", "/r:System.Xaml.dll", "/r:System.Web.Extensions.dll",
-         *references, f"/out:{executable}", str(plugin / source)],
+         "/r:System.Drawing.dll", *references, f"/out:{executable}", str(plugin / source)],
         capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=15,
         creationflags=subprocess.CREATE_NO_WINDOW,
     )
@@ -469,6 +473,32 @@ def build_test_window(run_id: str, name: str, source: str) -> Path:
         raise DesktopError(f"Could not build {name}: {compiled.stdout or compiled.stderr}")
     shutil.copyfile(plugin / "verification/Counter.config", executable.with_suffix(".exe.config"))
     return executable
+
+
+@mcp.tool()
+def launch_studio_preview(
+    run_id: str,
+    application: Literal["fl_studio", "blender"],
+    executable: str,
+    project: str,
+    disposable_copy_confirmed: Annotated[bool, Field(strict=True, description=(
+        "Only for a trusted, self-contained, disposable test. Confirm the user authorized this test, no app is open, "
+        "and shared profile, update, media, device and IPC behavior have been checked. No profile sandbox."
+    ))],
+    mode: Literal["preview", "render"] = "preview",
+) -> dict[str, Any]:
+    """Show a read-only studio viewer on Win+Tab, with FL64 or Blender on a private Win32 desktop.
+
+    Use absolute paths to signed binaries and a trusted FLP or BLEND. No mouse, keyboard, switching or
+    duplicate instances. A copy is opened. The job ends on stop_test_tree or server exit. The returned
+    Window and focus checks belong to the viewer only. Verify studio.pid, child_verified and fresh_frame
+    in run_status. FL render exports Preview.wav to the run folder. Check exit and audio independently.
+    """
+    if not disposable_copy_confirmed or prepared or terminal_for(run_id):
+        raise DesktopError("Требуется отдельный прогон и подтверждённая расходуемая копия проекта.")
+    from studio_preview import launch
+    return launch(run_id, application, executable, project, mode, build=build_test_window,
+                  start=launch_application, status=run_status)
 
 
 @mcp.tool()
@@ -616,6 +646,10 @@ def status_for_run(run_id, folder, record, *, busy):
               "launch_interruption": record.get("launch_interruption"),
               "desktop_visit_detected": visit.is_file(),
               "desktop_review_watch_alive": watching}
+    if process and process.get("studio"):
+        from studio_preview import read_state
+        status["studio"] = read_state(folder, record, tree.get("pids") or [] if test_job else [],
+                                      location["ProcessAlive"])
     if prepared and prepared.binding and run_id == prepared.run_id:
         if prepared.peer:
             status["parallel_peer_intact"] = prepared.peer.intact()

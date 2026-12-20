@@ -22,6 +22,7 @@ TITLES = {
     "launch_console_test": "Тест программы в отдельном терминале",
     "launch_test_counter": "Запуск тестового счётчика",
     "launch_edge_page": "Открытие страницы в Edge",
+    "launch_studio_preview": "Просмотр студии на отдельном столе",
     "attach_test_window": "Подключение тестового окна",
     "run_status": "Состояние теста",
     "list_active_runs": "Открытые тесты",
@@ -206,6 +207,17 @@ def exchange_rows(data):
         yield "Часть данных могла сохраниться. Проверьте результат у получателя. Не повторяйте ввод."
 
 
+def studio_rows(item):
+    yield f'{item["application"]} · копия на отдельном рабочем столе Windows · только просмотр'
+    if item.get("child_verified"):
+        yield f'Проверен PID студии {item["pid"]} · свежий кадр — {yes(item["fresh_frame"])}'
+    else:
+        yield "Активный процесс студии не подтверждён. Проверьте run_status перед следующим действием."
+    yield f'{item["state"]} · {item.get("message", "Нет актуальной квитанции")}'
+    if item.get("output"):
+        yield f'Файл вывода — {item["output"]} · {item["output_size"]} Б'
+
+
 def rows(name, d, args):
     if name == "inspect_executable_launch":
         yield from executable(d)
@@ -229,7 +241,11 @@ def rows(name, d, args):
             yield d["desktop_name_warning"]
         yield f'Тест — {d["run_id"]}'
     elif name in {"launch_application", "launch_prepared_application", "launch_test_counter", "launch_console_test",
-                  "launch_edge_page", "attach_test_window"}:
+                  "launch_edge_page", "launch_studio_preview", "attach_test_window"}:
+        if d.get("studio"):
+            yield f'Тест — {d["run_id"]}'
+            yield from studio_rows(d["studio"])
+            yield "Далее указаны проверки окна просмотра Win+Tab."
         if d.get("ExternalReview"):
             yield "Пауза. Фокус перешёл на ранее открытое рабочее окно. Тестовое окно размещено отдельно."
             yield f'Проверьте run_status для теста {d["run_id"]}. Не повторяйте запуск и не закрывайте окно.'
@@ -261,13 +277,15 @@ def rows(name, d, args):
             yield f'Фокус сохранён — {yes(d["ForegroundPreserved"])}'
             if d.get("OffscreenStartVerified"):
                 yield "Запуск за пределами экрана подтверждён"
-            if d.get("ShellCloakAtPlacement", 0) & 2:
+            if (d.get("ShellCloakAtPlacement") or 0) & 2:
                 yield "При размещении Windows скрывала окно с рабочего стола"
         if d.get("edge_pid"):
             yield f'Edge · PID {d["edge_pid"]}'
         yield from resource_rows(d)
     elif name == "run_status":
         yield run(d)
+        if d.get("studio"):
+            yield from studio_rows(d["studio"])
         conflict = startup_conflict(d.get("launch_interruption"))
         if conflict:
             yield conflict
@@ -412,6 +430,9 @@ def rows(name, d, args):
     elif name == "stop_test_tree":
         yield "Запрошена остановка" if d["StopRequested"] else "Работающих процессов не было"
         yield f'Процессов до запроса — {d["PreviousProcessCount"]}'
+        if "StopConfirmed" in d:
+            yield "Остановка подтверждена" if d["StopConfirmed"] else "Процессы ещё завершаются. Проверьте run_status."
+            yield f'Процессов в дереве после запроса — {d["RemainingProcesses"]}'
     else:
         raise ValueError(name)
 
@@ -464,7 +485,7 @@ def report(name, d, args):
     if name == "list_desktops":
         details.extend(f'• Стол № {item["position"]} — {item["id"]}' for item in d["desktops"])
     if name in {"launch_application", "launch_prepared_application", "launch_test_counter", "launch_console_test",
-                "launch_edge_page", "attach_test_window"}:
+                "launch_edge_page", "launch_studio_preview", "attach_test_window"}:
         details.append(f'• Стол — {d["Window"]["Desktop"]}')
         if "ShellCloakAtPlacement" in d:
             details.append(f'• Маска скрытия при размещении — {d["ShellCloakAtPlacement"]}')

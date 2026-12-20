@@ -1,0 +1,18 @@
+{
+  "name": "flstudio",
+  "version": "1.1.0",
+  "description": "Native FL Studio Live through one addressed SysEx controller.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "FL Studio Live",
+    "shortDescription": "Нативное управление открытым FL Studio",
+    "longDescription": "Сначала подтверждает живой FL Studio и версию контроллера, затем читает состояние. Записи проверяют контекст и readback. Не запускает копии, не использует ввод и не пишет файлы в контроллере.",
+    "category": "Music",
+    "brandColor": "#9BE01B",
+    "composerIcon": "./skills/flstudio/assets/flstudio.svg",
+    "logo": "./skills/flstudio/assets/flstudio.svg",
+    "defaultPrompt": [
+      "Примени @flstudio. Проверь статус нативного контроллера, затем измени только доступные ноты и подтверди readback."
+    ]
+  }
+}

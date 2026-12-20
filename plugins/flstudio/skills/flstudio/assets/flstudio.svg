@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">FL Studio Live</title>
+  <desc id="desc">Green waveform and orange beat grid live-control icon for FL Studio</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#10171a"/><stop offset="1" stop-color="#1b2b22"/></linearGradient>
+    <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dcff69"/><stop offset=".5" stop-color="#72dc20"/><stop offset="1" stop-color="#2d8f27"/></linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc04c"/><stop offset="1" stop-color="#ef6220"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity=".5"/></filter>
+  </defs>
+  <rect x="12" y="12" width="488" height="488" rx="112" fill="url(#bg)"/>
+  <g opacity=".28" stroke="#b5ff4a" stroke-width="3"><path d="M72 156h368M72 208h368M72 260h368M72 312h368"/><path d="M132 118v228M192 118v228M252 118v228M312 118v228M372 118v228"/></g>
+  <g filter="url(#shadow)">
+    <path d="M69 208c23 0 23-53 46-53s23 80 46 80 23-124 46-124 23 105 46 105 23-67 46-67 23 74 46 74 23-40 46-40 23 25 46 25" fill="none" stroke="url(#lime)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M67 361h378" stroke="#d6ff87" stroke-width="6" stroke-linecap="round"/>
+    <g fill="url(#orange)" stroke="#ffd98f" stroke-width="3">
+      <rect x="83" y="333" width="18" height="61" rx="9"/><rect x="128" y="305" width="18" height="89" rx="9"/><rect x="173" y="346" width="18" height="48" rx="9"/><rect x="218" y="291" width="18" height="103" rx="9"/><rect x="263" y="324" width="18" height="70" rx="9"/><rect x="308" y="300" width="18" height="94" rx="9"/><rect x="353" y="342" width="18" height="52" rx="9"/><rect x="398" y="316" width="18" height="78" rx="9"/>
+    </g>
+  </g>
+  <circle cx="412" cy="107" r="36" fill="url(#orange)" stroke="#ffe0a0" stroke-width="5"/>
+  <path d="m404 88 20 19-20 19z" fill="#321d15"/>
+  <g fill="#b9ff4d"><circle cx="75" cy="416" r="7"/><circle cx="101" cy="416" r="7"/><circle cx="127" cy="416" r="7"/></g>
+</svg>

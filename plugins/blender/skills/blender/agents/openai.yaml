@@ -1,0 +1,6 @@
+interface:
+  display_name: "Blender Live"
+  short_description: "Управление живой сценой Blender"
+  icon_large: "./assets/blender.svg"
+  brand_color: "#2E7DFF"
+  default_prompt: "Примени $blender. Проверь подключение к уже открытому Blender и выполни задачу через live MCP."
