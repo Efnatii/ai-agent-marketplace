@@ -43,6 +43,16 @@ Piano Roll `.pyscript` context, while this controller runs as a MIDI device
 script. `fl_open_piano_roll` can open the editor, but `fl_send_notes` returns an
 explicit capability error instead of claiming that a note was written.
 
+`fl_record_notes` is the supported direct-recording route. It starts a managed
+FL Studio transport take, sends timed MIDI note-on and note-off events to the
+selected channel, stops the take, and returns the exact event sequence. Notes
+use `midi` (0..127), `duration` in seconds, optional `at` in seconds from the
+take start, and normalized `velocity` (0..1). The route is bounded to 128 notes
+and 8 seconds per request, refuses to take over an already-running transport,
+and reports `verified: false` because a MIDI controller script cannot enumerate
+the resulting `flpianoroll` score. Open the active Piano Roll to inspect the
+host readback.
+
 ## Extension
 
 Add a tool module under `fl_studio_mcp/tools`, register it in `server.py`, add
@@ -53,5 +63,6 @@ instance.
 ## Verification
 
 `tests/test_transport.py` covers framing, stale packets, replays, duplicate
-ports, context changes, collision preflight and readback. The package was tested
-with Python 3.14.3 and the live port loop.
+ports, context changes, collision preflight, readback, and the managed
+Piano-Roll recording sequence. The package was tested with Python 3.14.3 and
+the live port loop.

@@ -43,8 +43,12 @@ def _normalise_note(note: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _send(action: str, params: dict[str, Any] | None = None) -> dict[str, Any]:
-    result = get_connection().send_command(action, params or {}, timeout=5.0)
+def _send(
+    action: str,
+    params: dict[str, Any] | None = None,
+    timeout: float = 5.0,
+) -> dict[str, Any]:
+    result = get_connection().send_command(action, params or {}, timeout=timeout)
     if result.get("success") is False or result.get("error"):
         raise RuntimeError(result.get("error") or "FL Studio command failed")
     return result
@@ -110,6 +114,27 @@ def register_piano_roll_tools(mcp: FastMCP) -> None:
             for midi in midi_notes
         ]
         return fl_send_notes(notes, mode="add", auto_trigger=auto_trigger)
+
+    @mcp.tool()
+    def fl_record_notes(notes: list[dict], channel: int = 0, start_delay: float = 0.15) -> dict:
+        """Record timed notes into the active Piano Roll through FL transport.
+
+        Each note uses ``midi`` (0..127), ``duration`` in seconds, optional
+        ``at`` in seconds from the take start, and normalized ``velocity``
+        (0..1). This is the native MIDI-controller route that persists notes
+        while recording. It returns the sent event sequence and never claims a
+        direct flpianoroll readback from a MIDI context.
+        """
+        if not notes:
+            return {"error": "No notes provided"}
+        try:
+            return _send("pianoRoll.recordNotes", {
+                "notes": notes,
+                "channel": channel,
+                "start_delay": start_delay,
+            }, timeout=12.0)
+        except (ValueError, RuntimeError) as exc:
+            return {"error": str(exc)}
 
     @mcp.tool()
     def fl_delete_notes(notes: list[dict], auto_trigger: bool = True) -> str:
@@ -179,7 +204,7 @@ def register_piano_roll_tools(mcp: FastMCP) -> None:
             "native_api": True,
             "keyboard_trigger": False,
             "midi_trigger": False,
-            "controller_version": "1.1.0",
+            "controller_version": "1.2.0",
             "transport": "addressed SysEx",
             "file_io": False,
             "hardware_dir": str(hardware),

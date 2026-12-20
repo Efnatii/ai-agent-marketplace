@@ -20,7 +20,7 @@ import transport
 
 # Development/non-commercial SysEx, only for the dedicated local loop.
 HEADER = b"\xf0\x7dEFN\x02"
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 CHUNK = 448
 LIMIT = 96
 PARTIAL = {}
@@ -240,6 +240,8 @@ def dispatch_command(action: str, params: dict) -> dict:
         return handle_pianoroll_get_state()
     if action == "pianoRoll.replaceNotes":
         return handle_pianoroll_replace_notes(params)
+    if action == "pianoRoll.recordNotes":
+        return handle_pianoroll_record_notes(params)
     if action == "pianoRoll.open":
         return handle_pianoroll_open()
 
@@ -439,6 +441,106 @@ def handle_pianoroll_replace_notes(params: dict) -> dict:
         "api": "flpianoroll",
         "controller_version": VERSION,
         "verified": True,
+    }
+
+
+def handle_pianoroll_record_notes(params: dict) -> dict:
+    """Record timed MIDI notes into the active pattern through FL Studio.
+
+    MIDI-controller scripts cannot import ``flpianoroll``. FL Studio does,
+    however, persist MIDI input while transport recording is active. This
+    route uses only the documented controller APIs and returns the exact event
+    sequence it sent. It refuses to take over an already-running transport so
+    an unrelated performance cannot be interrupted.
+    """
+    notes = params.get("notes", [])
+    if not isinstance(notes, list) or not 1 <= len(notes) <= 128:
+        raise ValueError("notes must be a list with 1 to 128 items")
+    channel = params.get("channel", 0)
+    if type(channel) is not int or not 0 <= channel < channels.channelCount(True):
+        raise ValueError("channel is outside the active FL Studio channel range")
+    start_delay = float(params.get("start_delay", 0.15))
+    if not 0.0 <= start_delay <= 2.0:
+        raise ValueError("start_delay must be in range 0..2 seconds")
+
+    prepared = []
+    cursor = 0.0
+    for item in notes:
+        if not isinstance(item, dict):
+            raise ValueError("each note must be an object")
+        number = item.get("midi", item.get("note", -1))
+        if type(number) is not int or not 0 <= number <= 127:
+            raise ValueError("MIDI note must be an integer in range 0..127")
+        duration = float(item.get("duration", 0.25))
+        if not 0.03 <= duration <= 4.0:
+            raise ValueError("note duration must be in range 0.03..4 seconds")
+        at = float(item.get("at", cursor))
+        if at < cursor or at > 7.0:
+            raise ValueError("note 'at' must be ordered and within 0..7 seconds")
+        velocity = float(item.get("velocity", 0.8))
+        if not 0.0 < velocity <= 1.0:
+            raise ValueError("velocity must be in range (0, 1]")
+        prepared.append({
+            "midi": number,
+            "at": at,
+            "duration": duration,
+            "velocity": max(1, min(127, int(round(velocity * 127)))),
+        })
+        cursor = max(cursor, at + duration)
+    total = start_delay + cursor
+    if total > 8.0:
+        raise ValueError("recording is limited to 8 seconds per request")
+    if not general.safeToEdit():
+        raise ValueError("FL Studio is busy. Stop playback before recording Piano Roll notes.")
+    if transport.isPlaying() or transport.isRecording():
+        raise ValueError("stop playback and recording before starting a managed Piano Roll take")
+
+    events = []
+    active = set()
+    recording_started = False
+    playback_started = False
+    started = time.monotonic()
+    try:
+        transport.record()
+        recording_started = bool(transport.isRecording())
+        if not recording_started:
+            raise RuntimeError("FL Studio did not enter recording mode")
+        transport.start()
+        playback_started = bool(transport.isPlaying())
+        if not playback_started:
+            raise RuntimeError("FL Studio did not start transport playback")
+        time.sleep(start_delay)
+        for item in prepared:
+            wait = item["at"] - (time.monotonic() - started - start_delay)
+            if wait > 0:
+                time.sleep(wait)
+            channels.midiNoteOn(channel, item["midi"], item["velocity"], -1)
+            active.add(item["midi"])
+            events.append({"type": "note_on", **item, "elapsed": round(time.monotonic() - started, 4)})
+            time.sleep(item["duration"])
+            channels.midiNoteOn(channel, item["midi"], 0, -1)
+            active.discard(item["midi"])
+            events.append({"type": "note_off", "midi": item["midi"],
+                           "elapsed": round(time.monotonic() - started, 4)})
+    finally:
+        for number in sorted(active):
+            try:
+                channels.midiNoteOn(channel, number, 0, -1)
+            except Exception:
+                pass
+        if playback_started and transport.isPlaying():
+            transport.stop()
+        if recording_started and transport.isRecording():
+            transport.record()
+    return {
+        "recorded": len(prepared),
+        "channel": channel,
+        "events": events,
+        "transport_recording": True,
+        "persistence": "active_pattern_piano_roll",
+        "readback": "event_sequence",
+        "verified": False,
+        "verification_note": "MIDI-controller context cannot enumerate flpianoroll notes; inspect the active Piano Roll for host readback.",
     }
 
 

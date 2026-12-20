@@ -15,7 +15,7 @@ import rtmidi
 HEADER = b"\xf0\x7dEFN\x02"
 CHUNK = 448
 LIMIT = 96
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 PORT = "FL Studio MCP"
 
 

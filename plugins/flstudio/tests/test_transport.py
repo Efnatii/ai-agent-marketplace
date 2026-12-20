@@ -16,6 +16,9 @@ class TestProtocol(unittest.TestCase):
         self.outgoing = []
         self.steps = {}
         self.edits = []
+        self.note_events = []
+        self.playing = False
+        self.recording = False
         self.nonce = b"012345abcdef"
         mods = {key: types.SimpleNamespace() for key in
                 "device channels patterns midi general mixer playlist plugins transport".split()}
@@ -32,8 +35,14 @@ class TestProtocol(unittest.TestCase):
         mods["general"].safeToEdit = lambda: True
         mods["general"].getVersion = lambda: 45
         mods["general"].getRecPPQ = lambda: 96
-        mods["transport"].isPlaying = lambda: False
-        mods["transport"].isRecording = lambda: False
+        mods["channels"].midiNoteOn = lambda channel, note, velocity, midi_channel=-1: self.note_events.append(
+            ("on", channel, note, velocity, midi_channel)
+        )
+        mods["transport"].isPlaying = lambda: self.playing
+        mods["transport"].isRecording = lambda: self.recording
+        mods["transport"].start = lambda: setattr(self, "playing", True)
+        mods["transport"].stop = lambda: setattr(self, "playing", False)
+        mods["transport"].record = lambda: setattr(self, "recording", not self.recording)
         mods["device"].midiOutSysex = self.outgoing.append
         mods["device"].getName = lambda: "FL Studio MCP"
         mods["device"].getPortNumber = lambda: 1
@@ -128,6 +137,29 @@ class TestProtocol(unittest.TestCase):
         payload = json.dumps({"success": False, "error": "host failure"}).encode()
         with self.assertRaisesRegex(link.BridgeError, "host failure"):
             link.Response(self.nonce).push(link.HEADER+b"R"+self.nonce+b"\0\1"+payload+b"\xf7")
+
+    def test_record_notes_uses_transport_and_cleans_up(self):
+        result = self.host["handle_pianoroll_record_notes"]({
+            "channel": 0,
+            "start_delay": 0,
+            "notes": [
+                {"midi": 60, "at": 0, "duration": 0.03, "velocity": 0.8},
+                {"midi": 64, "at": 0.03, "duration": 0.03, "velocity": 0.5},
+            ],
+        })
+        self.assertEqual(result["recorded"], 2)
+        self.assertFalse(self.playing)
+        self.assertFalse(self.recording)
+        self.assertEqual(
+            [(event[0], event[2], event[3]) for event in self.note_events],
+            [("on", 60, 102), ("on", 60, 0), ("on", 64, 64), ("on", 64, 0)],
+        )
+        self.assertEqual(len(result["events"]), 4)
+
+    def test_record_notes_rejects_running_transport(self):
+        self.playing = True
+        with self.assertRaisesRegex(ValueError, "stop playback and recording"):
+            self.host["handle_pianoroll_record_notes"]({"notes": [{"midi": 60}]})
 
 
 if __name__ == "__main__":
