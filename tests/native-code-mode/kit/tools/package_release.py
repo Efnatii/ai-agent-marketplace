@@ -35,6 +35,12 @@ def payload(root=ROOT):
         'summary-bench-transport107','preview-v107','history-107','pages-107','stability-106',
         'stability-107','machine-107','marketplace-local107','working-107','ui-107'))
     paths.update(('evidence/architecture-v107a.tap','evidence/contract-v107a.tap'))
+    paths.add('evidence/release-108.json')
+    current={'inventory-107.json','architecture-v108.tap','contract-v108.tap','stability-108.json','marketplace-local108.json','live-views-108.json',
+        'history-images-107.json','history-images-108.json','cancellation-107.json','external-module-107.json',
+        'desktop-images-108.json','history-108.json','pages-108.json','ui-108.json'}
+    require(set(install.load(root/'evidence/release-108.json')['receipts'])==current,'Неполная проверка поставки')
+    paths.update('evidence/'+k for k in current)
     if 'marketplace-remote107.json' in install.load(root/'evidence/release-107.json')['receipts']:
         paths.add('evidence/marketplace-remote107.json')
     paths.update('evidence/'+s+'.json'for s in ('inventory-101','migration-verified','summary-desktop-R4',

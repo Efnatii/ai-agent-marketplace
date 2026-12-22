@@ -7,7 +7,7 @@ import re
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 KIT = HERE / "kit"
-MANIFEST = "3f88ce448b2eedc48e936cc187320d67b25ecf08bec5f5a1a6b4dc554cf34f78"
+MANIFEST = "3dcf627526eb02a772e7408ed9cc24661b9157791f308a674ce963429275429e"
 
 
 def checked(base, name, digest, restore_links=False):
@@ -19,7 +19,7 @@ def checked(base, name, digest, restore_links=False):
         prefix = b"../" if name.startswith("docs/") else b""
         data = data.replace(b"](" + prefix + b"../../../plugins/", b"](" + prefix + b"plugins/")
     if sha256(data).hexdigest() != digest:
-        raise ValueError("Файл не совпадает с описью 1.0.7 — " + name)
+        raise ValueError("Файл не совпадает с описью 1.0.8 — " + name)
     return data
 
 
@@ -46,7 +46,7 @@ def collect():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Проверить и собрать Native 1.0.7 для Windows x64.")
+    parser = argparse.ArgumentParser(description="Проверить и собрать Native 1.0.8 для Windows x64.")
     parser.add_argument("destination", type=Path, help="Новая папка вне репозитория")
     target = parser.parse_args().destination.resolve()
     if target.is_relative_to(REPO):
@@ -60,7 +60,7 @@ def main():
             fp.write(data)
         if out.read_bytes() != data:
             raise OSError("Ошибка записи — " + name)
-    print("Native 1.0.7. Проверено файлов", len(files))
+    print("Native 1.0.8. Проверено файлов", len(files))
     print(target)
 
 

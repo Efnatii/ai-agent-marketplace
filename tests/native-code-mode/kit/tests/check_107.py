@@ -1,4 +1,4 @@
-"""Offline integrity and cross-checks for Native 1.0.7. Does not launch the client."""
+"""Cross-check the archived 1.0.7 evidence against its own pinned inventory."""
 from pathlib import Path
 import hashlib,json,re,sys
 
@@ -11,10 +11,10 @@ def current(root):
     e=root/'evidence'
     def get(name):return json.loads((e/(name+'.json')).read_bytes())
     rel=get('release-107')
-    catalog=json.loads((root/'inventory.json').read_bytes())
-    inv=sha(root/'inventory.json')
+    catalog=get('inventory-107')
+    inv=sha(e/'inventory-107.json')
+    assert inv=='918377d9299439cfc58fb42fa96910258e478557624fa3c545e97302b43ae599' and len(catalog)==78
     assert rel['version']=='1.0.7' and inv==rel['inventory'] and rel['installer']==sha(root/'install.py')
-    assert len(catalog)==78 and all(sha(root/k)==v for k,v in catalog.items())
     assert len(rel['receipts'])>=25
     for name,digest in rel['receipts'].items():
         assert re.fullmatch(r'[\w-]+\.(json|tap)',name) and sha(e/name)==digest,name
@@ -75,7 +75,7 @@ def current(root):
     p=get('pressure-v107')['checking']
     assert len(p)==8 and all(r['ok']and len(r['values'])==4 for r in p)
     sdk=get('sdk-js-v107');py=get('client-python-v107')
-    assert py['entry']==sha(root/'plugins/native-code-mode/agent.mjs')
+    assert py['entry']==catalog['plugins/native-code-mode/agent.mjs']
     assert sdk['sdkLock']==sha(root/'examples/javascript/package-lock.json')
     assert len(sdk['cases'])==23 and len(py['groups'])==27 and all(x['ok']for x in py['groups'])
     machine=get('machine-107')

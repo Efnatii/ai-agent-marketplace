@@ -1,0 +1,72 @@
+TAP version 13
+# (node:37092) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: session rules in the advertised tool include cwd, interpreter and script limits
+ok 1 - session rules in the advertised tool include cwd, interpreter and script limits
+  ---
+  duration_ms: 16.3021
+  type: 'test'
+  ...
+# Subtest: Жизненный цикл · исход отмены отделён от результата отменённого процесса
+ok 2 - Жизненный цикл · исход отмены отделён от результата отменённого процесса
+  ---
+  duration_ms: 0.4745
+  type: 'test'
+  ...
+# Subtest: 12 · separate external homes, mixed case, same prefix, dot prefix and roots
+ok 3 - 12 · separate external homes, mixed case, same prefix, dot prefix and roots
+  ---
+  duration_ms: 0.7211
+  type: 'test'
+  ...
+# Subtest: 13 · installed label comes from both the enabled receipt and the matching entry
+ok 4 - 13 · installed label comes from both the enabled receipt and the matching entry
+  ---
+  duration_ms: 26.2423
+  type: 'test'
+  ...
+# Subtest: 14 · exactly one matching compiled script, same bytes as the served resource
+ok 5 - 14 · exactly one matching compiled script, same bytes as the served resource
+  ---
+  duration_ms: 16.7168
+  type: 'test'
+  ...
+# Subtest: 15 · full 32 KiB page follows a short display excerpt, without a second logical page
+ok 6 - 15 · full 32 KiB page follows a short display excerpt, without a second logical page
+  ---
+  duration_ms: 0.9737
+  type: 'test'
+  ...
+# Subtest: 16 · no coalescing for genuine subsequent data, cancellation, another source, user text or a broken cursor
+ok 7 - 16 · no coalescing for genuine subsequent data, cancellation, another source, user text or a broken cursor
+  ---
+  duration_ms: 0.7986
+  type: 'test'
+  ...
+# Subtest: 17 · a settled group gets a collective caption, only for complete and consecutive reads
+ok 8 - 17 · a settled group gets a collective caption, only for complete and consecutive reads
+  ---
+  duration_ms: 1.6502
+  type: 'test'
+  ...
+# Subtest: 18 · shared-connection caps never evict a live kernel or charge other chats to a single owner
+ok 9 - 18 · shared-connection caps never evict a live kernel or charge other chats to a single owner
+  ---
+  duration_ms: 16.6848
+  type: 'test'
+  ...
+# Subtest: 19 · reserve embedded image geometry with a bounded read and reject unusable headers
+ok 10 - 19 · reserve embedded image geometry with a bounded read and reject unusable headers
+  ---
+  duration_ms: 2.3588
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 182.5979

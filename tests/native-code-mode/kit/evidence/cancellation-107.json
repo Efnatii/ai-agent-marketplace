@@ -1,0 +1,47 @@
+{
+  "inventory": "918377d9299439cfc58fb42fa96910258e478557624fa3c545e97302b43ae599",
+  "version": "1.0.7",
+  "probe": "v107",
+  "job": "8cadb167f00e3573d18743412abeed3e08fca830a741b2dbbc928dfc665b773e",
+  "events": [
+    {
+      "time": "2026-12-22T20:12:13.836Z",
+      "receipt": "953dc685d902ec197e20a735d8612437c21b1e5fecd1661c15d1a7f3acef1709",
+      "tool": "js",
+      "status": "completed",
+      "state": "running",
+      "result": null,
+      "widget": true,
+      "related": true,
+      "bytes": null,
+      "stream": null
+    },
+    {
+      "time": "2026-12-22T20:12:13.921Z",
+      "receipt": "64e7d0fa4b7383f9d9bb16bea23a2ac1338de7c2b700a8f4dd9847e27c78c8fe",
+      "tool": "exec_job",
+      "status": "completed",
+      "state": "cancelled",
+      "result": 130,
+      "widget": false,
+      "related": true,
+      "bytes": 20,
+      "stream": "db8deca1a072818001f9bfa0823b3f34f859d93703834d8689809f95f395512b"
+    },
+    {
+      "time": "2026-12-22T20:12:13.943Z",
+      "receipt": "e457fb4a6def41e3bcebcfe2784deb66860d39fb937a35b9e63a7c3fd717df52",
+      "tool": "js",
+      "status": "failed",
+      "state": "cancelled",
+      "result": 130,
+      "widget": false,
+      "related": true,
+      "bytes": 20,
+      "stream": "db8deca1a072818001f9bfa0823b3f34f859d93703834d8689809f95f395512b"
+    }
+  ],
+  "accepted": true,
+  "profile": "working",
+  "live": true
+}

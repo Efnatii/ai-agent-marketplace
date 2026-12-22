@@ -147,9 +147,9 @@ def recalculate(data):
 
 def main():
     payload=json.loads((HERE/"measurements-1.0.7.json").read_bytes())
-    catalog=HERE/"kit/inventory.json"
+    catalog=HERE/"kit/evidence/inventory-107.json"
     if catalog.is_file():
-        require(hashlib.sha256(catalog.read_bytes()).hexdigest()==PACKAGE,"локального выпуска")
+        require(hashlib.sha256(catalog.read_bytes()).hexdigest()==PACKAGE,"измеренной версии 1.0.7")
     result=recalculate(payload)
     require(result==payload["statistics"],"парного интервала и сводки")
     print("Проверено 580 наблюдений, 22 сравнения. Новых вызовов модели нет.")

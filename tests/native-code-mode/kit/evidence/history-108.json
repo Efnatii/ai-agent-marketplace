@@ -1,0 +1,1401 @@
+{
+  "inventory": "97cfe6d1e31c7cd1dfd1310761d829887f5d8ce3eb7d124de134f6bff4c674c9",
+  "guard": "a22eee515fcd0f20956fe589db2331a9bde15ab999f20783de516773aaeb825d",
+  "renderer": "d6bb7850be136728fa28838a83d8d8f9247511f7beb075a7717b4ec28d577a44",
+  "script": "3c1994e481639748ade418879fc1dd06d468ea7e56338ea5fae2a8a4cc0e3226",
+  "attempt": 732,
+  "app": "0d0cb3591ac6660f577044df828e2238520f6ef6c2c7dc1632d94835a72360cc",
+  "pid": 18952,
+  "mounted": 3,
+  "scenes": [
+    {
+      "name": "groups",
+      "proof": "192018b653d1d3766344e050578cef5a4fbc20dd7583f352df94d83d83ea47ce",
+      "calls": 12,
+      "tabs": 15,
+      "live": "Передать код в обработку",
+      "rows": [
+        {
+          "label": "Сосчитать строки ведомости",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "23ccbeab91e4ab81e6ad3a786ca687247cd0c820660a2eb0043f117d9b4db251",
+          "closed": "b246c984077ba19a6c741fd60e0e6c2ed77c01aec883d7b10a0bbfd05f7d8040"
+        },
+        {
+          "label": "Сверить число датчиков",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "9d44a79783a40cf0cf923dbaa2e6d1cdb7c9ff153b717ac9174b04d7aa504cc8",
+          "closed": "b246c984077ba19a6c741fd60e0e6c2ed77c01aec883d7b10a0bbfd05f7d8040"
+        },
+        {
+          "label": "Сверить общую стоимость",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "cecd837e9e61f6f9aae83356ebc422fd91da9a7a78892b323643d6020b9e6246",
+          "closed": "b246c984077ba19a6c741fd60e0e6c2ed77c01aec883d7b10a0bbfd05f7d8040"
+        },
+        {
+          "label": "Прочитать итог из файла",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "975eb3c44d5f0071db9761333764d9447fbc38ca2eeb61708568e293fc790d00",
+          "closed": "b246c984077ba19a6c741fd60e0e6c2ed77c01aec883d7b10a0bbfd05f7d8040"
+        },
+        {
+          "label": "Сверить состав перечня",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "299639e158dc5d3a8deb848c5222aa041f450d34830b3cf619047c3eb2146d6a",
+          "closed": "36fac988160c9935fa6e5578be0f3236020defc2be3bd4050d22baf678d5bfe0"
+        },
+        {
+          "label": "Проверить код и подпись",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "9fbcc874729a8513b14a61e85a79faaf353db2dc421f6d23449e6da8391e472e",
+          "closed": "f32c9149059c1f7070c411beb9d512062bcd9a3d0dc6d4db9c1c9923c6dcaec2"
+        },
+        {
+          "label": "Проверить аргументы команды",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "e299f41d6c18d29dce72d018313fde838a36889957b985ac177efca059db013d",
+          "closed": "8103359ec8037528212c9bd707adaf41bea8032da4799aacee17a9073d7a68d9"
+        },
+        {
+          "label": "Прочитать протокол с цветом",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "c18aab1d774e30a8cbb9425cd84328c878d128268a4e15bff825ce5d929fd528",
+          "closed": "0b017b227d05208ac1fe28ce15b2d00cdf63c3545650bed57e177db42ba05c16"
+        },
+        {
+          "label": "Сверить отчёт по строкам",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "1aca8d79fe4f785cf3e3a2d789d912c54af8eda6af0d0d51409a04e385db4b75",
+          "closed": "721c5d491d71b4e8eafddffdd553866286fff52a59b35af58d8eb3e5b3ca43bd"
+        },
+        {
+          "label": "Получить XML в RAW View",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "a529ee3f7b9c84d412b1450347a301309971601c0c0ef20b2b3a6e3aa20e260b",
+          "closed": "721c5d491d71b4e8eafddffdd553866286fff52a59b35af58d8eb3e5b3ca43bd"
+        },
+        {
+          "label": "Прочитать JSON в RAW View",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "45b195c4b6701bb38505e79af8eb4a48b660403ecfd5661e8fe0e247062916b1",
+          "closed": "721c5d491d71b4e8eafddffdd553866286fff52a59b35af58d8eb3e5b3ca43bd"
+        }
+      ]
+    },
+    {
+      "name": "follow",
+      "proof": "92afa0fcd41db23186efe672edf5bd75295b90f5f070d04f5f86441aea6e0ff7",
+      "calls": 4,
+      "tabs": 5,
+      "live": "Начать сбор данных",
+      "rows": [
+        {
+          "label": "Проверить заголовок во время сбора",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "3ecb69dd252a573c27e1a21be01c1cae19686ceb307a12786a9d3d047eacc1ca",
+          "closed": "9a04ef5dc706eae519dd3f490cccf1727706bfe63e018cb62ac8f9c6fe3849aa"
+        },
+        {
+          "label": "Дождаться протокола Э7",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "9ab9b72b1a688433ba56e8b04a7ac64205ba39068112008315f8b660e3fed18f",
+          "closed": "9a04ef5dc706eae519dd3f490cccf1727706bfe63e018cb62ac8f9c6fe3849aa"
+        },
+        {
+          "label": "Дочитать протокол Э7",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "468c041307c21f87a84d28cbd875f5b60cf17f2cd82e85b3ed48b891e5e699c3",
+          "closed": "9a04ef5dc706eae519dd3f490cccf1727706bfe63e018cb62ac8f9c6fe3849aa"
+        }
+      ]
+    },
+    {
+      "name": "dense",
+      "proof": "fe9cc9d913d78ea39ebde8b9e115702f74249c1baf2b09dbea4f9eed78ca00ab",
+      "calls": 84,
+      "tabs": 40,
+      "live": "Сверить позицию 7 в группе 12",
+      "rows": [
+        {
+          "label": "Сверить позицию 4 в группе 1",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "976108182b759cb625628eb9ff41c742f54e5461b9318aa7f6f2ceff15791137",
+          "closed": "b94bbc9e9342b65c3126f2afbf42b98f5d62a9c042a69a882cea7731234b30e6"
+        },
+        {
+          "label": "Сверить позицию 1 в группе 1",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "ec4e4dd6a71364bfb392844078d225cbe40c9560dd17c668c49c0e1012a91e95",
+          "closed": "b94bbc9e9342b65c3126f2afbf42b98f5d62a9c042a69a882cea7731234b30e6"
+        },
+        {
+          "label": "Сверить позицию 3 в группе 1",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "6590ff10d256c9f140e51fe1c201f5ed2edb71e3d46f3d28c6442ddf12943766",
+          "closed": "b94bbc9e9342b65c3126f2afbf42b98f5d62a9c042a69a882cea7731234b30e6"
+        },
+        {
+          "label": "Сверить позицию 5 в группе 1",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "e64a9aac9492547a5a4a1fc48e9dfd998a574455a1e37b8dfbd9b1bfd68550c9",
+          "closed": "b94bbc9e9342b65c3126f2afbf42b98f5d62a9c042a69a882cea7731234b30e6"
+        },
+        {
+          "label": "Сверить позицию 2 в группе 1",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "344f633cee34185b1a64f5e4ddb2401526e7840dfd8d417d6de974ab7e10cc8b",
+          "closed": "3738d6c580d16ba0ceb862cd61dcc90ccaa0d25b2d1c7f6847773e004063b5d8"
+        },
+        {
+          "label": "Сверить позицию 6 в группе 1",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "53c5482cac0ecb6ba48076223b090b2558978d49cd3583b9d70e1aca159a7803",
+          "closed": "26436b72ba4c8266312ecfff7501766f344484c26979486cff9b71ed67529cea"
+        },
+        {
+          "label": "Сверить позицию 7 в группе 1",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "2719e11ad72982b0b65eb01954f7c2df81277e6e5ba0c00c243680d89d078649",
+          "closed": "62151e91273eed08f186e3b20d863b197955e5719e05cf6942bd9218f7ff4abc"
+        },
+        {
+          "label": "Сверить позицию 3 в группе 2",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "33bbff0585032f44c0d3592be6b19f49c98f92a806f4418743fe9fef5d16780b",
+          "closed": "3cb8827df85c6c9044aafb29cc7205a7fc528e6d3fe06e1fae910a5237e3dbec"
+        },
+        {
+          "label": "Сверить позицию 2 в группе 2",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "f7651627e627b3d4ed53309322f3bcc2878ceb84875f0e01014b4e2b6daab50e",
+          "closed": "68366c1e0d9f06f53a168a2df3dcc57ec20cd037a2bc03919f02b0a108e22453"
+        },
+        {
+          "label": "Сверить позицию 7 в группе 2",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "d2c041e981fbdf1b3c2ad44b1ec8eb2957458b27362d32588ac2eeee8f00eb6c",
+          "closed": "d7e4324ed2ecea87917bfb0d1c92f52fddfbd139680a86493731711dc7a089df"
+        },
+        {
+          "label": "Сверить позицию 1 в группе 2",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "7be1351271d925ba23f152b065f76c118ca8040a25e54aec7d93a2ddf99e80c1",
+          "closed": "799a8f62bb4b65e5ccaeff22462f54e7bc0fcd5452f3eea3f45b890183f790b8"
+        },
+        {
+          "label": "Сверить позицию 5 в группе 2",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "5d393cbc47875939ab757a286b253ac105574375c018efc7ffc539b8c9790209",
+          "closed": "c67b2b6ead40e97061f2ad7a673cfdd8914a1a107991b35761314e21a9addcdd"
+        },
+        {
+          "label": "Сверить позицию 6 в группе 2",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "d806d5cd33e2a1a56051d142a44d14f95bd287432ac699c780ecf8584babe097",
+          "closed": "f0a8d0446ffa0a6403cc878bb577f4dff965301b475903fa76cff56fabdd851b"
+        },
+        {
+          "label": "Сверить позицию 4 в группе 2",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "cff5ccbe2f98190d4a632c3945d6663deee14b8d822e9c1175e542ff9c9d0818",
+          "closed": "6bdfc2dae70a468d56a8b4dfa42378977ecc778cb727b88229c33928bd7fa58d"
+        },
+        {
+          "label": "Сверить позицию 3 в группе 3",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "d98daad7c89afd2d96d7da624d6de22bf9b6d0307126f6c172c825bd0831082f",
+          "closed": "eb182b0b65bb42dbfba3c99fc33b2e423135f7f24508dc3c1002412728024e29"
+        },
+        {
+          "label": "Сверить позицию 4 в группе 3",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "f18ef0654271e110b465f4fe34212aade56fc5149fbbd3158104c0478e472cb4",
+          "closed": "d0e5e6f47ef9f17e4ab694324106a413fb14390f82be2546367667d12f910a0a"
+        },
+        {
+          "label": "Сверить позицию 2 в группе 3",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "92f9151876b52154c0370a11e4e8499d6f6029962de324fad191275876849a3d",
+          "closed": "b437a5814f3cb1dd6c1649401c6d48c5c6355dc791a1e8ff9328962c3ed11a73"
+        },
+        {
+          "label": "Сверить позицию 1 в группе 3",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "89bc618b6b633b3b65b1cb1f6fa25a0df9584b9862553ed406ff99f0fe2d95a1",
+          "closed": "859082d28bc2b6bffb6413efb2b629e0aa7cc425b872a570f909deb761b79e9e"
+        },
+        {
+          "label": "Сверить позицию 6 в группе 3",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "2eaa5398a1638be83f8f3bc06a0058326fb31568e6c6faa8590ded03890b63ae",
+          "closed": "ea0e190b61266fa79cbfa936349c0287b2a350635a7801b7c1223646ea498220"
+        },
+        {
+          "label": "Сверить позицию 7 в группе 3",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "1fe4bfdeb30595cb76cf538a7807bfa2cedf2e1297e95a5bc6257403a665ebfb",
+          "closed": "b654c27d9371708ba06d0b89997a630349f02ea86e0ec07b37670dd7c37be657"
+        },
+        {
+          "label": "Сверить позицию 5 в группе 3",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "c8702d013661168716581507921cada9d645a29e41e15f42d1b57e84b1db64be",
+          "closed": "7eb923f3005ed5f3a39b3f2382f29a9fd1f390e3d8e341481586ab6d76bc24dd"
+        },
+        {
+          "label": "Сверить позицию 1 в группе 4",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "e44fd5188ffcbda8b7526657d2e001071e8ad51cc033e702c3947e5c48f3e53e",
+          "closed": "600cd77653b34bb87c0c101f9200aa93c8e4cc2a16ac258a9f412a62b4cde222"
+        },
+        {
+          "label": "Сверить позицию 3 в группе 4",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "a6d6803848188a5f5b85b8ff5d5fe39a5800476c7c668f4e0a712364993e8978",
+          "closed": "3626e9d48d8d07b4fb5675bf4411af0653ad6387970563cef15f7f3520d5d88b"
+        },
+        {
+          "label": "Сверить позицию 6 в группе 4",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "f7215f5f796192170eb574e830393d4f188749f02c3deddb2a8e6d82993ae10e",
+          "closed": "90a5a2138b3b03d0f951471e766bc293ea86fe1637b48457d7c2b470fb77bada"
+        },
+        {
+          "label": "Сверить позицию 5 в группе 4",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "9b4ec939cbf9409fc5d16d4e3246ac9919883e63ca82e9faef4a996be11473fa",
+          "closed": "2fdc40f23e7b8f10c73a6c9385db1b1a10c41b115383d9b3b484d0d615466667"
+        },
+        {
+          "label": "Сверить позицию 2 в группе 4",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "339c81162a71edb0df85ac19f5ba2699d249fa1dc233ed4f1e22468409986945",
+          "closed": "743ea54439c5e517855e6090009ba8f5fca78dee2beaca7230434ad66448bc3a"
+        },
+        {
+          "label": "Сверить позицию 7 в группе 4",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "d5dc5c234b7a77d3e3ad1ba13e696b839985c2fb79c6698b86dd1275ad91db57",
+          "closed": "eacc662c827b781cfbc8540b7711205cec669315f6d0a7743d78c3de52cfd65e"
+        },
+        {
+          "label": "Сверить позицию 4 в группе 4",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "005c66a5071741065021986e390555b8eb3781ddc6ae445901dd38ce1cf3016b",
+          "closed": "7ef294daff61c4b72c9a4ded7ac9b18fbc9be1407172ce6a77bb06383c6de13d"
+        },
+        {
+          "label": "Сверить позицию 4 в группе 5",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "bc27213143e1b5fec3c7a758ee73ea70d44c79e1445dc1de77db0efe4b106670",
+          "closed": "ff8cf658c7b7ae7cc6be4196cbb867d801ef78eba813dc21ade1d810ead52f7b"
+        },
+        {
+          "label": "Сверить позицию 7 в группе 5",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "b66f8464e67fea671abc155c1b1beffbe37fd9769402547aa2fa5f38c1e43088",
+          "closed": "198ad7921a94a689ec95f6a491a402be9080d96b9d2d0dfa0c39b39e831af12a"
+        },
+        {
+          "label": "Сверить позицию 1 в группе 5",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "551413c7f2df358f53057b1873cc6906234ecd96d036a74ea24e04dee9db0d32",
+          "closed": "097ef3c959ffbac3b25ac26e51ca3b6adaaa8c2dd95eac906e21d441ac6a7682"
+        },
+        {
+          "label": "Сверить позицию 2 в группе 5",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "0b7b9e0116abc959bbf43b7cd41b258b58784f226f82fac7c20b62c42005a1f9",
+          "closed": "d987a0dd4141b5647374f89d4e8da4e9722abda22f3483d467a238b8e036760e"
+        },
+        {
+          "label": "Сверить позицию 5 в группе 5",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "ecfb89a151556e1b35b689c1bac5e4ac901ee35171fc5ec47b2dcbf792181685",
+          "closed": "735328a56ccfe73211e1654c3c5d94f72b22c9a18a5f6f73c9560b1b71309832"
+        },
+        {
+          "label": "Сверить позицию 6 в группе 5",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "3630724c80ef44483b5514bb1b1e3e5cdcbc25f47371877abb18d673416ccb86",
+          "closed": "3ab3052260d0fd515885dd5711bf76b5189a2010304013bf790ae5f3710451b3"
+        },
+        {
+          "label": "Сверить позицию 3 в группе 5",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "4a63df2706fa8d72016e68dcd60a6146b640e391325f05291fcef1ef76812535",
+          "closed": "dc82dfad8035f86cc22128855f315b7ac0e3dc228addea65718f81753d9da793"
+        },
+        {
+          "label": "Сверить позицию 4 в группе 6",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "c17139018d360022744685b829a83e9c1e36ea458487d52db721cc0c2c165669",
+          "closed": "723bd38ed20a532859b555c0e554f08f4e2944ff1a7f07c3c96cb3423ad6ea61"
+        },
+        {
+          "label": "Сверить позицию 2 в группе 6",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "6f0752418b4f2d5798d1385a21d660e4c148d2e6acec2108f56df88cd5159139",
+          "closed": "d167232353301bcd3d0f407da8787eff7703360551a900fb19559f7ae3b9775e"
+        },
+        {
+          "label": "Сверить позицию 1 в группе 6",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "0ac44155b711da7a267a0bb1dcd927afe8fbb74dc8f32dbd488b9a8965eae18d",
+          "closed": "a783741a7d41f58ab963fbc1237c31b328bce653632ce395fe433ef0d19323e6"
+        },
+        {
+          "label": "Сверить позицию 7 в группе 6",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "5c0b9eb14e6e7df7651cc3dab9d5edb3396aa82e38d13648a779bf8e32e451b7",
+          "closed": "4419334cebeab51d03700a80930dfcb8b4202a46e91c93ee340a44a05bddbdd2"
+        },
+        {
+          "label": "Сверить позицию 5 в группе 6",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "cc3875d6b67b7332b12a47536f65770a25c8fe28d0725874ab6fe39e964762d1",
+          "closed": "cd29ae8a85c98095028e3ca4abd8c62f4484d419da33feb8711ee34dd6a40f57"
+        },
+        {
+          "label": "Сверить позицию 6 в группе 6",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "56aa3a8d738d28383086804098b74030b739ab8e93d7ce774c1c60f6f98ca9a0",
+          "closed": "7b0469cc857ba08433ae4f0fdbb3cbcb90867517f283fda760991897051ef6e8"
+        },
+        {
+          "label": "Сверить позицию 3 в группе 6",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "f478e07f6d6803ea1f449215dc7db52ff148c18539b585e4dc53fd73eb9c9069",
+          "closed": "cb972b8d2ad95d7d263e71cc9aa1e72533e826b1104c94548976459f540abbfe"
+        },
+        {
+          "label": "Сверить позицию 2 в группе 7",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "dfafb0c70ce8546d32eb0c0108d66df787a235d1d7f15d150b08d90bab5a13a2",
+          "closed": "56168266d7b82e6e959f854859e906e3980c609aa35502014f307d179e4908bb"
+        },
+        {
+          "label": "Сверить позицию 5 в группе 7",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "4db8494ac0603fdafbb0d6db3cba53d44b8e2454a75cf1f876741113c664ce5a",
+          "closed": "3c0755378ffe88971fbedbba2cae4066c45743e0765d11ea157ae23f5d587e69"
+        },
+        {
+          "label": "Сверить позицию 1 в группе 7",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "31c9615e89c9031a0c588ae3f2791c68d79c5c33a21d4235f9c15db4d99b78bf",
+          "closed": "92b245ea4fde17247531253a128dde0933cacca5ed903f870021db1c430a251b"
+        },
+        {
+          "label": "Сверить позицию 3 в группе 7",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "652f7fd5477b19efee3109900dcd07955d5c1ed0a29496d41ea040a09431ccd2",
+          "closed": "4293dafd76c3fe4e99843b6a9cd6ba024c506b9d50b3369c271193ea8200a7b8"
+        },
+        {
+          "label": "Сверить позицию 7 в группе 7",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "e518d1384b862996f2e08429d3a1e1c5f52498e0550e09c53af761cbcdd8b701",
+          "closed": "912c6aa8f740bb14672cd5dcc9f6058e23ee7bb2de40e41f5aac5a50a31b1b9f"
+        },
+        {
+          "label": "Сверить позицию 4 в группе 7",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "efc3363c67072cdff994ec7188843faf8fbd4fe38a45ed502074addc31aaf2ef",
+          "closed": "c5a7f0d9845595439b52ba176426fadcf94636b07916bcf501387c2405d3b377"
+        },
+        {
+          "label": "Сверить позицию 6 в группе 7",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "6ef1bec61958ebf954a89a20230e717c9fcf29ad25f4cb048a9d445c4258a36e",
+          "closed": "28ee849fe2104c383de6d7be0c746cfb0d681d9726a0ebc317175c042e22178f"
+        },
+        {
+          "label": "Сверить позицию 1 в группе 8",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "c28f694e5ec866ca7916aa16fd0774d13af5202e8220da2cedcce5ee6b64f604",
+          "closed": "1c22ce872e019e18efb8aca208b7448d356a935069e6d815d78e7d4d6cbb06ed"
+        },
+        {
+          "label": "Сверить позицию 4 в группе 8",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "7e802cfc26a2fd717a8fb8e91146a936fee43e326e30ecd13c7de930567ce898",
+          "closed": "136c3717264bf265bbea0d61d5bef8a341e6b81bf2c1d3163b1ce3e1c02a8ec3"
+        },
+        {
+          "label": "Сверить позицию 3 в группе 8",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "459ef08126f9dcd1bc313827981becd383e33b7ac548ead4526997a48b7cfcd0",
+          "closed": "fae615693b6665432b3dcb15a71204ac0b474bff2ad92a2646362a1728de8218"
+        },
+        {
+          "label": "Сверить позицию 7 в группе 8",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "09947f1549235b7b8094dc5c1fc0250ecc81d2a6ee37a78bd1bf1afecffef1b0",
+          "closed": "7f2901e80fa9328a86f6381dd7be6df6fe9f4f600b0ca10ad344f6708df71d98"
+        },
+        {
+          "label": "Сверить позицию 5 в группе 8",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "e8da10f2f33072bb3e2d4dfbbb5bdd8e0dc8e9d7f73648e3a6c12de0cabf6ff0",
+          "closed": "a9e66e0e5ab623c2952634bb8cefbe3f2ccd29a1f12706b2e45a322224e6eaf4"
+        },
+        {
+          "label": "Сверить позицию 2 в группе 8",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "6cf4d5810e27f32d4d5cf5a92a2573194764991ed96a9f8febae0b8bbc2e3148",
+          "closed": "33c3044a5ff23bebda00b7dd77df313074a061a67dd520054559c0a120d2ff90"
+        },
+        {
+          "label": "Сверить позицию 6 в группе 8",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "7a7e878e35103493b3592d89b241ecd99b2b78b6b9eb86fa9c293ac5fba15828",
+          "closed": "db19896597aeddafe277ad69c7d9c2fa25fbbbfb4f97a89cddc775e6c2a334a0"
+        },
+        {
+          "label": "Сверить позицию 6 в группе 9",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "0ab2ec2652abb43c29936a70aad12eead02754fe389960d8fcd517e297302ad9",
+          "closed": "1febd83e2af334c58ee6aa6af05dadfa38d3a528473382a9b3ad4c933c6626a8"
+        },
+        {
+          "label": "Сверить позицию 7 в группе 9",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "a59e56cb47280e557004f8e46f78caca5858419c78997dd68f95cc9b7f880b46",
+          "closed": "ab24dbdcdad66d7bb6bfcffe54a8dace80c61ddea1fc986db5faa32146fbc35b"
+        },
+        {
+          "label": "Сверить позицию 4 в группе 9",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "cb9ce2d13ee2ab6edb37170987f41f3fdd390c333b8cfffb4844981db143ca31",
+          "closed": "9253613e327a51b2f771ca428f7254e5fc4567cbe6f4da182489fe04e7c8e640"
+        },
+        {
+          "label": "Сверить позицию 5 в группе 9",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "190f25c31f0f83662ed24c3fd2a987c7d9ff4ce3ddb64ad9d0e9d153cb99f573",
+          "closed": "efaab40f9b5d9d189ce2f45bd3d8637e61edcbf6252dd184dc800878e01a51f9"
+        },
+        {
+          "label": "Сверить позицию 1 в группе 9",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "f5c1731e4bbf506aa57f01fcdd165111d06ce16058ea1fd7f38a4e0a3b182a2a",
+          "closed": "2b6830c07550a7fb40314b2f60de3d7a332afa5107b56d6a3a9f039eec712265"
+        },
+        {
+          "label": "Сверить позицию 3 в группе 9",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "0f50325a719067d5e1f99ad6d13da7aa73f1d38fac3732c5199f84b66aa5568d",
+          "closed": "86ebe1673ffc2102e9aa5cbd94e973a20428b6a3627f5eed98219ee9a887341c"
+        },
+        {
+          "label": "Сверить позицию 2 в группе 9",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "d1ba76792f2e1e8a4021575fe3545b98ae3110befc73bf79e4d0aaad0ccd044d",
+          "closed": "b64e403e76cc12480db4e1123460c44345db2d7fd5c81121d48bf69f073de990"
+        },
+        {
+          "label": "Сверить позицию 5 в группе 10",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "6b7169bb6b4b0c3e4020c9916f56c53fa97ec8a5872e23ed514663528ad01abc",
+          "closed": "218c75a19bb28d8c1cc0a429ad89398a32bb42162d42e0f9a988ab69937d291c"
+        },
+        {
+          "label": "Сверить позицию 1 в группе 10",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "af1fd03e5bbf5d2d0b88cdd5aa7048200e13cfab709de0bc08876873d8401a3f",
+          "closed": "e0ca0082e534f16ed043d5b69f8adc7f73ab318bd23b0de2ee19b0c4713ff87a"
+        },
+        {
+          "label": "Сверить позицию 3 в группе 10",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "3b1ae9bd8ca3e109f4dd618d600c01323246314031e6bd15815a9a46a31c193f",
+          "closed": "68f57d5be35d8b9cbb2059a18a7992eb28bdd7263157da03b0ed0cbb128217b1"
+        },
+        {
+          "label": "Сверить позицию 2 в группе 10",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "bdb963e474f2588ab1cc8075d696220afcf55bf4a25ed854cce5e2ef4ead1be8",
+          "closed": "dddd1f76738809a6775c817eba8acaf951571ff3cf53fdba9c80b768320578a8"
+        },
+        {
+          "label": "Сверить позицию 7 в группе 10",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "df88072ba135a69b00346d098fa507b9bf6290a69580bc11798543d25cedee46",
+          "closed": "03b747d8bc44319f0b70ec91d2d5974f3d24dd8e8fdf0aad7aa147ffe85b5089"
+        },
+        {
+          "label": "Сверить позицию 4 в группе 10",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "033545f3473b42817049e2aaceeeeb56293041582a5f2373577318ab3df9ba78",
+          "closed": "98823879413eed0f8c50c9eee43611f6d133a41faa6739cfa3e8591716071411"
+        },
+        {
+          "label": "Сверить позицию 6 в группе 10",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "bd705cda2a63b9f03ad3dac95031aefd9450b332216c5029c95fdd7dc783a833",
+          "closed": "ff387ce896cbbe9bf2bbf284a77e6e5a93f9b67996e7d21a9147aeab642be970"
+        },
+        {
+          "label": "Сверить позицию 3 в группе 11",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "217cb17dc3f94848565e0d25fb87d0dc6f3b4dcbb4ecc858eb41171cfaffd1a6",
+          "closed": "1110b6c7dd01be6a80d4eebb9ec713c1b18c530c391d021bc379a9351906148c"
+        },
+        {
+          "label": "Сверить позицию 5 в группе 11",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "283c0d0b30dae59e5c2e96031b5d3cfeb1cec9e7999767c99c904ceadf0127a0",
+          "closed": "5fd3460630ad4a12fd579e4115d0b5d90c3eae0a27ec4132fa26525a3ee881bc"
+        },
+        {
+          "label": "Сверить позицию 2 в группе 11",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "9a24d569623523bfe62b3414d0c3e0a8fc8650d65b7066510841da23b17ae9e3",
+          "closed": "3c63b12d0e913d1f98c8fc39577f055c52d91f58def5c9b07d02e0eb50595554"
+        },
+        {
+          "label": "Сверить позицию 7 в группе 11",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "c1671646218f1b371cd0bc2ea9c585b962b38102647ea4f53ae1b0217fb4e49b",
+          "closed": "07ff159a654e04ff95db07cd11999f9eb5c55bae9b7b2ba7e349aeed0afea8ba"
+        },
+        {
+          "label": "Сверить позицию 1 в группе 11",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "5f16605308a8dd8bee70594b891e4d4a8dc9ef86d968c87619e4538a207d49c3",
+          "closed": "56a6cf874550d673580afa568a69eb0f3094b1fef6e73d55eeb4d3159c1be888"
+        },
+        {
+          "label": "Сверить позицию 6 в группе 11",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "8aace1d25913f6106c7dc21e7d479a0419c491e80802f3342b825d6a6b3d003a",
+          "closed": "35bcdd902eb81025f499234c1331ec80fdb149326ca36b5976632b0c9cafb9a0"
+        },
+        {
+          "label": "Сверить позицию 4 в группе 11",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "bd4aa516db0ad8708c48012a455591b823048e12649aaa05877d536502494fa8",
+          "closed": "91f2af7d5f16ecac387d56b78f8ac014ac6878655653ed58e2d71c0afa0a625e"
+        },
+        {
+          "label": "Сверить позицию 1 в группе 12",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "d00897de8b731102be1bb697536cac6ff790981f09e429e48ece8ca6c446b8fc",
+          "closed": "0bbe8628c4c47dd653955686f24c255a77cbcfb9216c02d93c8c144aaaa5bf55"
+        },
+        {
+          "label": "Сверить позицию 5 в группе 12",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "ae3482fbe2fb08c661961d2226e29d2b78619a7a08d3f1d45dcd71733d5ddeab",
+          "closed": "5319e7282e900a9694a68b2b63f178193738d0f536571d7897a7fc7c128db383"
+        },
+        {
+          "label": "Сверить позицию 4 в группе 12",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "95d70fe138be9990c34b11d3331581623060f60497dc848c4213ab6a22a106ad",
+          "closed": "619c0156d2f1540102cd4c659ffd3364fc3e225638b8514bd9cb20ffd4b6b1ed"
+        },
+        {
+          "label": "Сверить позицию 2 в группе 12",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "c5f6dd8066f39afdc92381f62c1d5781917cea953bf04146f5e77e780c754f6b",
+          "closed": "619c0156d2f1540102cd4c659ffd3364fc3e225638b8514bd9cb20ffd4b6b1ed"
+        },
+        {
+          "label": "Сверить позицию 6 в группе 12",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "313aefb46695b83ba12604b93fa8a50f9276667ba0c4e2486979e1e0b5d91a43",
+          "closed": "619c0156d2f1540102cd4c659ffd3364fc3e225638b8514bd9cb20ffd4b6b1ed"
+        },
+        {
+          "label": "Сверить позицию 3 в группе 12",
+          "checks": {
+            "label": true,
+            "oneRow": true,
+            "controlled": true,
+            "single": true,
+            "stable": true,
+            "collapsed": true,
+            "source": true
+          },
+          "opened": "8437be7ad809cf9f2b01ef82ff9464481526467fb8796b1125794c77479570e4",
+          "closed": "619c0156d2f1540102cd4c659ffd3364fc3e225638b8514bd9cb20ffd4b6b1ed"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "sourceInventory": "918377d9299439cfc58fb42fa96910258e478557624fa3c545e97302b43ae599",
+  "verified": 97,
+  "ok": true
+}

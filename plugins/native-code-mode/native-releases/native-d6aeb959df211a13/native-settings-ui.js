@@ -543,7 +543,22 @@ const renderedCellOutputs = new WeakMap();
 
 function createCellOutputBlock(block, mediaReader) {
   if (block.type === 'text') {
-    return archiveText(block.text, block.label, undefined, {partial:block.partial});
+    const figure = archiveText(block.text, block.label, undefined, {partial:block.partial});
+    const group = document.createElement('div');
+    const field = foldOutput(figure);
+    const path = localImagePath(block.fileUri);
+    const link = hostOpensFiles && path && imageFileLink(block.fileUri);
+    if (path && (block.label === 'Ссылка на ресурс' || block.label === 'Ресурс')) {
+      // The URI and description are preserved, without covering up the thumbnail.
+      if (link) group.append(link);
+      const info = document.createElement('details');
+      info.append(textOf('summary', '', link ? 'Адрес и описание' : path.split('\\').at(-1)), field);
+      group.append(info);
+    } else {
+      group.append(field);
+      if (link) group.append(link);
+    }
+    return group;
   }
   if (block.type === 'image' || block.type === 'audio') return recordedMedia(block);
   if (block.type === 'archive_media' && mediaReader) {
@@ -568,7 +583,8 @@ function cellOutput(pane, parts, continuesText, mediaReader) {
   const blocks = [];
   for (const part of parts) {
     const last = blocks.at(-1);
-    if (part.type === 'text' && part.append && last?.type === 'text') last.text += part.text;
+    if (part.type === 'text' && part.append && last?.type === 'text' &&
+        (!part.fileUri || part.fileUri === last.fileUri)) last.text += part.text;
     else blocks.push({...part});
   }
   const display = [];
@@ -582,9 +598,22 @@ function cellOutput(pane, parts, continuesText, mediaReader) {
     if (part.type === 'text') {
       const value = part.text;
       const partial = continuesText && index === blocks.length - 1;
-      if (part.label || (partial && /^[ \t\r\n]*[\[{]/.test(value)) || outputLanguage(value) !== 'text') {
+      // A resource and its matching link can both carry the very same address.
+      // Only coalesce that exact URI within this response, never adjacent filenames.
+      const media = blocks[index + 1];
+      if (part.label === 'Ресурс' && localImagePath(value) && media?.fileUri === value &&
+          (media.type === 'image' || (media.type === 'archive_media' && media.mediaType === 'image'))) {
         flushText();
-        display.push({type:'text', text:value, label:part.label ?? 'Вывод', partial});
+        const reference = blocks[index + 2];
+        if (reference?.type !== 'text' || reference.fileUri !== value ||
+            reference.label !== 'Ссылка на ресурс' || !reference.text.split(/\r?\n/).includes(value)) {
+          display.push({type:'text',text:value,label:part.label,fileUri:value,partial});
+        }
+        continue;
+      }
+      if (part.label || part.fileUri || (partial && /^[ \t\r\n]*[\[{]/.test(value)) || outputLanguage(value) !== 'text') {
+        flushText();
+        display.push({type:'text', text:value, label:part.label ?? 'Вывод', partial, fileUri:part.fileUri});
       } else {
         if (text && value && !text.endsWith('\n') && !value.startsWith('\n')) text += '\n';
         text += value;
@@ -592,7 +621,7 @@ function cellOutput(pane, parts, continuesText, mediaReader) {
     } else {
       flushText();
       display.push(part.type === 'archive_media' ? {...part, mediaReader}
-        : {type:part.type, src:part.src, label:part.label, incomplete:part.incomplete});
+        : {type:part.type, src:part.src, label:part.label, incomplete:part.incomplete, fileUri:part.fileUri});
     }
   }
   flushText(continuesText);
@@ -605,10 +634,13 @@ function cellOutput(pane, parts, continuesText, mediaReader) {
     const attached = old?.element.parentNode === pane;
     if (attached && old.type === block.type && old.text === block.text
         && old.label === block.label && old.partial === block.partial && old.src === block.src
+        && old.fileUri === block.fileUri && old.mediaType === block.mediaType && old.mimeType === block.mimeType
         && old.incomplete === block.incomplete && old.mediaReader === block.mediaReader
         && old.block === block.block && old.length === block.length) return old;
     const element = createCellOutputBlock(block, mediaReader);
     if (attached) {
+      recordedMediaViews.get(old.element)?.detach();
+      codeModeCellReaders.get(old.element)?.();
       disconnectViewOutput(old.element);
       old.element.replaceWith(element);
     }
@@ -616,6 +648,8 @@ function cellOutput(pane, parts, continuesText, mediaReader) {
     return {...block, element};
   });
   for (const {element} of previous.slice(current.length)) {
+    recordedMediaViews.get(element)?.detach();
+    codeModeCellReaders.get(element)?.();
     disconnectViewOutput(element);
     element.remove();
   }
@@ -679,7 +713,8 @@ function mountRecordedInvocation(body, {invocation, segment, serviceResult, rout
   output.setAttribute('aria-label', isCommand ? 'Сохранённый вывод команды'
     : serviceResult ? 'Сохранённый ответ MCP' : isNative ? 'Сохранённый вывод Native' : 'Результат вызова Node REPL');
   const recordedBlocks = document.createElement('div');
-  output.append(foldOutput(recordedBlocks));
+  // Text fields fold independently. Images, audio and archive controls stay reachable.
+  output.append(recordedBlocks);
   const outputLimit = textOf('div', '', '');
   outputLimit.setAttribute('role', 'status');
   outputLimit.hidden = true;
@@ -1164,7 +1199,7 @@ function mountCodeCell(body, cell, signal) {
   }
   more.addEventListener('click',loadSource);
   body.append(pane, hint, more, outputLimit, volume, journalVolume, executionNotice,
-    foldOutput(output), outputStatus, outputMore, responses,
+    output, outputStatus, outputMore, responses,
     cellCallsPanel(cell, () => loadResultPage(undefined, true), signal),
     cellTimingPanel(cell, executionTime, signal), cellContextPanel(cell, signal));
   void loadSource();

@@ -1,8 +1,8 @@
 # Native и Code Mode для Windows
 
-**Версия 1.0.7 запускает четыре среды из одного инструмента Native.** В Codex выберите навык «Inline запуск кода». Для проверки попросите сравнить два файла, параллельно прочитать независимые источники и передать найденную запись в следующий инструмент. За объединение вызовов отвечает штатный Code Mode клиента.
+**Версия 1.0.8 запускает четыре среды из одного инструмента Native.** В Codex выберите навык «Inline запуск кода». Для проверки попросите сравнить два файла, параллельно прочитать независимые источники и передать найденную запись в следующий инструмент. За объединение вызовов отвечает штатный Code Mode клиента.
 
-[Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture.md) · [Испытания 1.0.7](../../tests/native-code-mode/kit/docs/release-1.0.7.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md)
+[Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture.md) · [Испытания 1.0.8](../../tests/native-code-mode/kit/docs/release-1.0.8.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md)
 
 ## Как установить
 
@@ -12,7 +12,7 @@
 codex plugin marketplace add Efnatii/ai-agent-marketplace
 codex plugin add native-code-mode@efnatii-ai-agent-marketplace
 $profilePath = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
-$pluginRoot = Join-Path $profilePath 'plugins/cache/efnatii-ai-agent-marketplace/native-code-mode/1.0.7'
+$pluginRoot = Join-Path $profilePath 'plugins/cache/efnatii-ai-agent-marketplace/native-code-mode/1.0.8'
 python -I -B (Join-Path $pluginRoot 'prepare.py') --profile $profilePath
 ```
 
@@ -20,6 +20,7 @@ python -I -B (Join-Path $pluginRoot 'prepare.py') --profile $profilePath
 
 ## Что видно в чате
 
+- В 1.0.8 из панели Code Mode можно открыть два разных исходных изображения в просмотрщике Codex. Адрес и описание находятся под миниатюрой. В существующем сеансе до переподключения остаются его прежние панели и переменные.
 - Во вкладке действия видны исходный код и один вывод. Если есть диагностические потоки или сведения о запусках, они доступны в дополнительных разделах.
 - Цветная кнопка группы открывает связанную ячейку Code Mode, когда клиент сохранил связь. У старых строк доступен Report. Просмотр сохранённого ответа не повторяет работу программы.
 - `raw` передаёт данные коду, `raw_view` показывает исходный текст пользователю. При длинном ответе можно читать нужные части и проверить исходные байты. [Форматы и полнота](../../tests/native-code-mode/kit/docs/data.md).
@@ -40,6 +41,8 @@ python -I -B .\tests\check_release.py
 Дальше выберите [обновление или откат в Codex](../../tests/native-code-mode/kit/docs/install.md) либо [собственный клиент MCP stdio](../../tests/native-code-mode/kit/docs/clients.md). Внешний клиент работает в выделенном профиле и требует установленного Windows-компонента Codex. Код примеров доступен на [Python](../../tests/native-code-mode/kit/examples/native_client.py) и [JavaScript](../../tests/native-code-mode/kit/examples/javascript/client.mjs). Отрисовка виджетов зависит от поддержки клиента.
 
 ## Что проверили
+
+В 1.0.8 проверены [24 сценария и 96 вкладок](../../tests/native-code-mode/kit/evidence/ui-108.json), [97 прежних строк](../../tests/native-code-mode/kit/evidence/history-108.json), [два файла в просмотрщике](../../tests/native-code-mode/kit/evidence/desktop-images-108.json) и [смена версии с живыми сеансами](../../tests/native-code-mode/kit/evidence/live-views-108.json). На четырёх записях открытия содержимое держало высоту 383 пикселя в 800 кадрах. Проверки установщика и интерфейса отделены от измерений скорости 1.0.7.
 
 В [отчёте по 83 условиям](verification-1.0.7.md) есть 22 сравнения и [580 наблюдений](../../tests/native-code-mode/measurements-1.0.7.json). В Codex App при чтении Э7/AUX за два обращения Python вместо 11 обращений PowerShell медианный выигрыш по парам составил 55,41%. В холодном CLI с сохранением всех 11 обращений Native в Code Mode занял на 30,05% больше времени, чем штатные команды. Для КНС в Desktop ускорение не подтверждено. Генерация ответа внешней моделью в замеры не входит.
 

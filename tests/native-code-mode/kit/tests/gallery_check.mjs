@@ -45,6 +45,12 @@ try{
         assert(fit(),'horizontal overflow');
         const rect=$('frame').getBoundingClientRect();
         assert(rect.width>40&&rect.height>10&&rect.right<=innerWidth+.01,'viewport');
+        const clip=mode==='card'&&current.clip?current.clip:{width:current.screen[0],height:current.screen[1],x:0,y:0};
+        const photo=img.getBoundingClientRect();
+        const ratio=rect.width/clip.width;
+        assert(Math.abs(rect.height-clip.height*ratio)<1,'aspect ratio');
+        assert(Math.abs(rect.left-photo.left-clip.x*ratio)<1&&Math.abs(rect.top-photo.top-clip.y*ratio)<1,'crop offset');
+        assert(Math.abs(photo.width-current.screen[0]*ratio)<1&&Math.abs(photo.height-current.screen[1]*ratio)<1,'scaled frame');
         widths.push(rect.width);
         $('layers').children[2].click();
         assert(!$('detail').hidden&&$('detail').querySelectorAll('details').length===groups[group].scenes[scene].ops.length+1&&fit(),'details');
@@ -80,7 +86,7 @@ try{
     const png=await page.screenshot({path:path.join(storage,'app-'+width+'.png')});
     result.checks.push({width,count:details.ids.length,selectionHash:sha(JSON.stringify(details.ids)),docs:details.docs,widthRange:[details.minimum,details.maximum],picture:sha(png)});
  };
- await validate(1280,true);await validate(393,false);
+ for(const width of [1280,768,393]) await validate(width,true);
  await page.setViewportSize({width:1280,height:840});
  await page.evaluate(()=>{$('tabs').children[0].click();$('scenario').selectedIndex=1;$('scenario').dispatchEvent(new Event('change'));$('layers').children[2].click()});
  await page.screenshot({path:path.join(storage,'hidden.png')});

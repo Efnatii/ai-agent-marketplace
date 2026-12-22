@@ -1,0 +1,99 @@
+{
+  "previous": "918377d9299439cfc58fb42fa96910258e478557624fa3c545e97302b43ae599",
+  "target": "97cfe6d1e31c7cd1dfd1310761d829887f5d8ce3eb7d124de134f6bff4c674c9",
+  "inference": false,
+  "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+  "test": "8441cee934596a21943cb313cd9a68be48d2951f57fd9e968ce1e787de7dc7df",
+  "configBefore": "df353a14e382019b71fcfc9f2e3707929b6495d367dd88d182210fe7d3c6e97a",
+  "calls": [
+    {
+      "phase": "before",
+      "thread": "a3be0a0393fc677283a5f2ad6efe256f5278fc5c1792f974edaeca6beafc9a46",
+      "values": [
+        "A1",
+        "A1",
+        "A1",
+        "A1"
+      ],
+      "views": {
+        "native": "570ac5fccc1d531e06f79e3117e12cee84954d06375e4029b83032b74e1a3d96",
+        "code_mode": "efca6061f87a5df516f0ff549b6876cbad34465f580e3420ef796d552d44a67e",
+        "settings": "5e103ded737ad27ea7a29b1da787c7f5cb7b700a76e1f78f0fa0f3934fa9797e"
+      },
+      "assigned": "107",
+      "installed": "1.0.7"
+    },
+    {
+      "phase": "continuation",
+      "thread": "a3be0a0393fc677283a5f2ad6efe256f5278fc5c1792f974edaeca6beafc9a46",
+      "values": [
+        "A2",
+        "A2",
+        "A2",
+        "A2"
+      ],
+      "views": {
+        "native": "570ac5fccc1d531e06f79e3117e12cee84954d06375e4029b83032b74e1a3d96",
+        "code_mode": "efca6061f87a5df516f0ff549b6876cbad34465f580e3420ef796d552d44a67e",
+        "settings": "5e103ded737ad27ea7a29b1da787c7f5cb7b700a76e1f78f0fa0f3934fa9797e"
+      },
+      "assigned": "107",
+      "installed": "1.0.8"
+    },
+    {
+      "phase": "new",
+      "thread": "ccfd621005777b0725ff995c05ce72012a8f9e27d1815c944d15d4138cb54147",
+      "values": [
+        "B1",
+        "B1",
+        "B1",
+        "B1"
+      ],
+      "views": {
+        "native": "570ac5fccc1d531e06f79e3117e12cee84954d06375e4029b83032b74e1a3d96",
+        "code_mode": "6740b97f475a9bafbf361224751917f81c686a069f002c3da4c92949e417cb78",
+        "settings": "dff316f84c20870e35a33699d7d2c50cced1369dd8a3f3688c66c05c98b89b5d"
+      },
+      "assigned": "108",
+      "installed": "1.0.8"
+    },
+    {
+      "phase": "return",
+      "thread": "a3be0a0393fc677283a5f2ad6efe256f5278fc5c1792f974edaeca6beafc9a46",
+      "values": [
+        "A2",
+        "A2",
+        "A2",
+        "A2"
+      ],
+      "views": {
+        "native": "570ac5fccc1d531e06f79e3117e12cee84954d06375e4029b83032b74e1a3d96",
+        "code_mode": "efca6061f87a5df516f0ff549b6876cbad34465f580e3420ef796d552d44a67e",
+        "settings": "5e103ded737ad27ea7a29b1da787c7f5cb7b700a76e1f78f0fa0f3934fa9797e"
+      },
+      "assigned": "107",
+      "installed": "1.0.8"
+    },
+    {
+      "phase": "rollback",
+      "thread": "d202edde04602a24556ac4de3644bb9551e2685349604bd9133e45b4af08a86a",
+      "values": [
+        "C1",
+        "C1",
+        "C1",
+        "C1"
+      ],
+      "views": {
+        "native": "570ac5fccc1d531e06f79e3117e12cee84954d06375e4029b83032b74e1a3d96",
+        "code_mode": "efca6061f87a5df516f0ff549b6876cbad34465f580e3420ef796d552d44a67e",
+        "settings": "5e103ded737ad27ea7a29b1da787c7f5cb7b700a76e1f78f0fa0f3934fa9797e"
+      },
+      "assigned": "107",
+      "installed": "1.0.7"
+    }
+  ],
+  "accepted": true,
+  "upgrade": true,
+  "restored": true,
+  "configAfter": "df353a14e382019b71fcfc9f2e3707929b6495d367dd88d182210fe7d3c6e97a"
+}

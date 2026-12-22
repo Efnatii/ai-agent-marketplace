@@ -19,8 +19,8 @@ nav button[aria-pressed=true]{border-bottom-color:var(--accent);background:none}
 .pick{flex-wrap:wrap;margin-bottom:12px}.pick select{max-width:100%}#scenario{width:274px}#item{flex:1;min-width:min(100%,240px)}#variant{max-width:237px}
 .bar{margin:10px 0;justify-content:space-between;flex-wrap:wrap}.mode{padding:3px;background:#1f1f1f;border-radius:8px;gap:1px;flex-wrap:wrap}
 .mode button{padding:5px 10px;font-size:13px}.directions{gap:10px}.direction{width:32px;height:32px;padding:0;border:1px solid var(--line);font-size:17px}
-#position{font-variant-numeric:tabular-nums}#stage{padding:24px 0;min-height:180px;display:grid;place-items:start center;position:relative}
-#frame{position:relative;overflow:hidden;flex:none;max-width:100%;background:#1e1e1e;border-radius:3px}
+#position{font-variant-numeric:tabular-nums}#stage{padding:24px 0;min-height:180px;display:grid;grid-template-columns:minmax(0,1fr);place-items:start center;position:relative}
+#frame{position:relative;overflow:hidden;min-width:0;max-width:100%;background:#1e1e1e;border-radius:3px}
 #frame img{display:block;position:absolute;max-width:none;transform-origin:top left}#stage.loading img{opacity:.3}
 footer{padding-top:12px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 #detail,#docs{max-width:920px;margin:18px auto 36px}#docs{padding:8px 0}#detail h2{font-size:17px;font-weight:600}
@@ -65,9 +65,9 @@ function displayText(){$('doc').textContent=Object.values(db.text)[$('docType').
 function calc(){
  if(!current||mode==='more'||$('gallery').hidden)return;
  const [w,h]=current.screen,r=mode==='card'&&current.clip?current.clip:{width:w,height:h,x:0,y:0};
- const size=Math.min(1,Math.max(1,$('stage').clientWidth)/r.width);
- $('frame').style.cssText='width:'+r.width*size+'px;height:'+r.height*size+'px';
- $('photo').style.cssText='width:'+w+'px;height:'+h+'px;left:'+(-r.x*size)+'px;top:'+(-r.y*size)+'px;transform:scale('+size+')';
+ // Use the same coordinate system for the crop and the original at any width.
+ $('frame').style.cssText='width:'+r.width+'px;aspect-ratio:'+r.width+'/'+r.height;
+ $('photo').style.cssText='width:'+(100*w/r.width)+'%;height:'+(100*h/r.height)+'%;left:'+(-100*r.x/r.width)+'%;top:'+(-100*r.y/r.height)+'%';
 }
 function details(s,item){
  const dest=$('detail');dest.replaceChildren(node('h2',item.label));
@@ -122,5 +122,5 @@ for(const b of $('layers').children)b.onclick=()=>{mode=b.dataset.mode;draw()};
 $('next').onclick=()=>move(1);$('prev').onclick=()=>move(-1);
 window.addEventListener('keydown',e=>{if($('gallery').hidden||e.target.tagName==='SELECT'||e.metaKey||e.altKey||e.ctrlKey)return;
  if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
-new ResizeObserver(calc).observe($('stage'));draw();
+draw();
 </script></body></html>

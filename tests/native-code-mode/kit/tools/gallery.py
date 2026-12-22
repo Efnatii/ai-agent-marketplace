@@ -43,10 +43,14 @@ def title_of(tab,default):
     active=next((k for k in tab.get('tabs',[]) if k['selected']),None)
     if active:return active['label'].replace('Код Code Mode · ','Ячейка · ')
     return default
-def build(nums,tag):
+def build(nums,tag,*,previous_release=False):
     assert __debug__ and tag.isalnum()
     out.mkdir(exist_ok=True)
     identity=digest(p/'inventory.json')
+    origin=identity
+    if previous_release:
+        origin=digest(p/'evidence/inventory-107.json')
+        assert origin=='918377d9299439cfc58fb42fa96910258e478557624fa3c545e97302b43ae599' and origin!=identity
     version=load(p/'plugins/native-code-mode/plugin.json')['version']
     pack=dict(version=version,inventory=identity,groups=[],proof=[],text={},photos={})
     catalogue=collections.OrderedDict()
@@ -76,7 +80,7 @@ def build(nums,tag):
             source=(desk/sc['source']).resolve(strict=True)
             assert source.is_relative_to(desk/'audit')
             data=load(source)
-            assert data['archive']==identity and data['thread']==sc['thread']
+            assert data['archive']==origin and data['thread']==sc['thread']
             operations=[desc(o) for o in data['ops']if o['type']=='mcpToolCall']
             scenario=dict(name=name,title=title,run=n,stamp=digest(source),ops=operations,items=[])
             def shot(id,label,crop=None,tab=None,variant=None):
@@ -93,7 +97,18 @@ def build(nums,tag):
                 if variant:tab['actions'].append(item)
                 else:scenario['items'].append(item)
                 return item
-            if sc.get('history'):
+            if name=='media-view107':
+                review=sc['review']
+                proof=load(p/'evidence/desktop-images-108.json')
+                assert proof['after']['trace']==actor['dom'] and proof['after']['guard']==actor['guard']
+                for e,ref,ch in zip(review['switches'],proof['opened'],'ба',strict=True):
+                    assert e['clicked'] and e['location']['unobstructed']
+                    assert e['selected']['name']==ref['name'] and ref['original'] in e['after']['hashes']
+                    item=shot(sc['prefix']+'-thumbnail-'+ch,ref['name'])
+                    item['variant']='В журнале'
+                    opened=shot(sc['prefix']+'-source-'+ch,ref['name'],tab=item,variant='Открыто в Codex')
+                    assert item['picture']==ref['png']['thumbnail'] and opened['picture']==ref['png']['source']
+            elif sc.get('history'):
                 history=sc['history']
                 assert len(history['rows']['titles'])==len(operations)-1
                 states=history['states']
@@ -148,7 +163,7 @@ def build(nums,tag):
     allrows=[sc for g in pack['groups']for sc in g['scenes']]
     tabs=[k for sc in allrows for k in sc['items']]
     shots=[v for t in tabs for v in [t,*t['actions']]]
-    proof=dict(version=version,engine=pack['proof'][0]['engine'],inventory=identity,runs=pack['proof'],
+    proof=dict(version=version,engine=pack['proof'][0]['engine'],inventory=identity,sourceInventory=origin,runs=pack['proof'],
         families=sorted(seen),screens=len(shots),tabs=len(tabs),distinct=len(pack['photos']),sections=len(pack['text']),
         file=digest(htmlpath),bytes=htmlpath.stat().st_size,
         links=[dict(case=z['id'],sha=z['picture'],title=z['label'],state=z['variant'])for z in shots])

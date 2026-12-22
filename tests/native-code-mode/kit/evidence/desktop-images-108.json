@@ -1,0 +1,96 @@
+{
+  "input": "2931317ca99fcae80d3130c802b0f588b41a2dd61a0811ff7305dc6c00d7e665",
+  "before": {
+    "attempt": 724,
+    "width": 1280,
+    "signed": true,
+    "desktopsMatch": true,
+    "currentDesktopPreserved": true,
+    "testFocused": false,
+    "accepted": true,
+    "code": 0,
+    "duration_ms": 24094,
+    "launch": "360a496eac7a15b9307eedfb7458fb7bb20bdbf9842fd86894111b9cac059df0",
+    "inventory": "918377d9299439cfc58fb42fa96910258e478557624fa3c545e97302b43ae599",
+    "renderer": "933756405958d276bf8e49ec329435f29591d81a06662c20d0c973a272e53c27",
+    "loader": true,
+    "returned": true,
+    "guard": "eb2c5b702bf6edde383dbcd2eaf520d01125a843012bdff7241a8ae6b607ca61",
+    "trace": "1893c9f6d0ce9a158641c9e99435a8d6b7ea3f63302c4d0052bf815758d5dd44",
+    "app": "0d0cb3591ac6660f577044df828e2238520f6ef6c2c7dc1632d94835a72360cc"
+  },
+  "after": {
+    "attempt": 727,
+    "width": 1280,
+    "signed": true,
+    "desktopsMatch": true,
+    "currentDesktopPreserved": true,
+    "testFocused": false,
+    "accepted": true,
+    "code": 0,
+    "duration_ms": 28516,
+    "launch": "360a496eac7a15b9307eedfb7458fb7bb20bdbf9842fd86894111b9cac059df0",
+    "inventory": "97cfe6d1e31c7cd1dfd1310761d829887f5d8ce3eb7d124de134f6bff4c674c9",
+    "renderer": "933756405958d276bf8e49ec329435f29591d81a06662c20d0c973a272e53c27",
+    "loader": true,
+    "returned": true,
+    "guard": "2a076220c678d83b219ac3e219d6b6361c6b54d7f446db2f1509c8c260c9421e",
+    "trace": "e80aa5de12b10c3e33117b5310df2ba8973dbad9230b744bc4ac0bb433373300",
+    "app": "0d0cb3591ac6660f577044df828e2238520f6ef6c2c7dc1632d94835a72360cc"
+  },
+  "controlActions": [
+    "Увеличить изображение",
+    "Увеличить изображение"
+  ],
+  "beforeActions": 2,
+  "afterActions": 4,
+  "opened": [
+    {
+      "name": "контроль-б.png",
+      "original": "f0d89225fed980b6e048b47a53f84e0f2d4ff5af63e937d1075028274177a8f5",
+      "viewer": [
+        "f0d89225fed980b6e048b47a53f84e0f2d4ff5af63e937d1075028274177a8f5"
+      ],
+      "visible": {
+        "x": 399,
+        "y": 360.890625,
+        "max": 674,
+        "top": "WEBVIEW",
+        "unobstructed": true
+      },
+      "button": "Открыть файл-источник в Codex",
+      "image": [
+        144,
+        88
+      ],
+      "png": {
+        "thumbnail": "855709caec71c500325388226d8606339fa0a4bf2d102af622b5ee3e882ce4ab",
+        "source": "189dbd03dcd4d668019b6a9fa5fa1c3f232c076763aa2ea07e307ecdbd30eb8a"
+      }
+    },
+    {
+      "name": "контроль-а.png",
+      "original": "2b5d2672412790c9b95181301b732df3af437b2f4fe4f1108ced8f2f238051b7",
+      "viewer": [
+        "2b5d2672412790c9b95181301b732df3af437b2f4fe4f1108ced8f2f238051b7"
+      ],
+      "visible": {
+        "x": 399,
+        "y": 360.9375,
+        "max": 674,
+        "top": "WEBVIEW",
+        "unobstructed": true
+      },
+      "button": "Открыть файл-источник в Codex",
+      "image": [
+        144,
+        88
+      ],
+      "png": {
+        "thumbnail": "b5098fdf17f9ae63abab6b4f9986279dc174a1796428d0668cd152506bdf4160",
+        "source": "7572565e6b0a0dbe335aa028066c9001214ef06feb077d9823cdba1ca834c56e"
+      }
+    }
+  ],
+  "clickTest": "3da5201f95eb3a07e94c43b863cc069bd49274437bcb5a41dc2c666c52a36cab"
+}

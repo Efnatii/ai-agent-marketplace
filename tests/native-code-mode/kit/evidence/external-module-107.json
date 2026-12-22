@@ -1,0 +1,55 @@
+{
+  "module": {
+    "name": "Microsoft.PowerShell.ThreadJob",
+    "version": "2.2.0",
+    "url": "https://www.powershellgallery.com/api/v2/package/Microsoft.PowerShell.ThreadJob/2.2.0",
+    "sha512": "48g/699s9pp9IWpbFz0oa7r5GGSnHpKXxirKRFTRkrDA3+/AHs7pr69QSSWM9MaNFE288T2CuUZk1DV4qOa1xQ==",
+    "bytes": 49678,
+    "files": {
+      "Microsoft.PowerShell.ThreadJob.psd1": "4e9cb7a6d8a94560f0025b807162baaa9c4a6af4254d3fa7e71b23e0dcc1fb25",
+      "Microsoft.PowerShell.ThreadJob.dll": "f89ab468ec1329474288fb0faad81600005be3da88dc2b8a2631cfbdd64f394a",
+      "LICENSE": "296604f12546653ed97726dc5fc2f3945d4cca1f07abd2589f531647177b06fc",
+      "ThirdPartyNotices.txt": "296ff3e4a93bc8c20ca5c20d0e1a70b8c4622fadf0351a37845a63ed52585279",
+      "en-us/Microsoft.PowerShell.ThreadJob.dll-Help.xml": "6e5aa422bfde0133d9fc12cab32c404557ca7cddda1ff888bf69395595928003"
+    },
+    "manager": "3168f35411e070b041bc566928627d035e64eb86f0309b09c723c99dc23cdb1d"
+  },
+  "provider": "PSGallery",
+  "version": "1.0.7",
+  "inventory": "918377d9299439cfc58fb42fa96910258e478557624fa3c545e97302b43ae599",
+  "source": "PowerShell Gallery .nupkg + packages.mjs add powershell",
+  "isolatedInstall": true,
+  "signed": [
+    {
+      "name": "Microsoft.PowerShell.ThreadJob.dll",
+      "state": "Valid",
+      "owner": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+      "hash": "8F985BE8FD256085C90A95D3C74580511A1DB975"
+    },
+    {
+      "name": "Microsoft.PowerShell.ThreadJob.psd1",
+      "state": "Valid",
+      "owner": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+      "hash": "8F985BE8FD256085C90A95D3C74580511A1DB975"
+    }
+  ],
+  "sameProcess": true,
+  "values": [
+    42,
+    49
+  ],
+  "loaded": "f89ab468ec1329474288fb0faad81600005be3da88dc2b8a2631cfbdd64f394a",
+  "remaining": 0,
+  "environmentBeforeAfterEqual": true,
+  "compared": [
+    "PSModulePath user",
+    "PSModulePath system",
+    "production plugins and config",
+    "module directories for the tested name",
+    "runtime inventory",
+    "installed profile config",
+    "repository files if present"
+  ],
+  "ok": true,
+  "observation": "6ab0c4f7c5b39c9fb4f729ab29657076629f869e5be34ea37eebfe52a9a59b95"
+}
