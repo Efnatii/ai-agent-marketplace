@@ -1,0 +1,104 @@
+{
+  "inventory": "d39eea4eff15d6551fe667b39ebd82b8fc5c43cab77eef27b7787e16090a4646",
+  "test": "64977a31f61fd9a5ac3498a90fe4ebe8ac4ceeef9fcff77e9918c439ee153632",
+  "cli": "99abe8e68b162c0fea1b4ebd536bd71d15bfb573f5fd884bc1782c8b2cbc1a44",
+  "example": "11648239fce510b1965779de9d6948ffe14b2a37617f7fde47ecd03da6dda204",
+  "inference": false,
+  "checks": [
+    {
+      "case": "полное",
+      "branches": 2,
+      "errors": 0,
+      "answer": {
+        "key": "DOOR_SERVICE",
+        "position": "SQ-S",
+        "quantity": 0,
+        "page": 2,
+        "aux_state": "K1",
+        "aux_blocking": "K2"
+      },
+      "confirmed": 11,
+      "trace": "ef543c2a78cf79b8cf96a3ac57c707cef89be781921eaafa3b964cdb70508d4f"
+    },
+    {
+      "case": "пустое",
+      "branches": 2,
+      "errors": 0,
+      "answer": {
+        "key": "DOOR_SERVICE",
+        "position": "SQ-S",
+        "quantity": null,
+        "page": 2,
+        "aux_state": "K1",
+        "aux_blocking": "K2"
+      },
+      "confirmed": 11,
+      "trace": "d35ab18f264e22afe23a667f2b8b1714fcb9c71dbcc6af78e6122ff6fde1d61c"
+    },
+    {
+      "case": "количество",
+      "branches": 2,
+      "errors": 0,
+      "answer": {
+        "key": "DOOR_SERVICE",
+        "position": "SQ-S",
+        "quantity": 7,
+        "page": 2,
+        "aux_state": "K1",
+        "aux_blocking": "K2"
+      },
+      "confirmed": 11,
+      "trace": "5bc85ae43ef30e4f286a7fd0d047bc48b478f6100ac4e92eb5a442bf5007dd73"
+    },
+    {
+      "case": "подмена",
+      "branches": 2,
+      "errors": 0,
+      "reason": "Изменился исходный файл",
+      "rejected": true
+    },
+    {
+      "case": "отсутствие",
+      "branches": 2,
+      "errors": 0,
+      "reason": "Неполный набор",
+      "rejected": true
+    },
+    {
+      "case": "повтор",
+      "branches": 2,
+      "errors": 0,
+      "reason": "Неполный набор",
+      "rejected": true
+    },
+    {
+      "case": "обрыв",
+      "branches": 2,
+      "errors": 1,
+      "reason": "Число записей изменилось",
+      "rejected": true
+    },
+    {
+      "case": "неверный тип",
+      "branches": 2,
+      "errors": 0,
+      "reason": "Количество должно быть",
+      "rejected": true
+    },
+    {
+      "case": "нет AUX",
+      "branches": 2,
+      "errors": 0,
+      "reason": "В правиле AUX нет",
+      "rejected": true
+    },
+    {
+      "case": "нет файла",
+      "branches": 2,
+      "errors": 1,
+      "reason": "Найти правило AUX",
+      "rejected": true
+    }
+  ],
+  "ok": true
+}

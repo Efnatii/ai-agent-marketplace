@@ -1,0 +1,131 @@
+<style>
+  [data-native-settings] { display: grid; gap: 14px; padding: 2px 0 12px; }
+  :root[data-native-view="code_mode"] body > main,
+  :root[data-native-view="code_mode"] [data-native-settings] > :not(#native-code-history, #native-tool-activity, #native-status),
+  #native-status:empty { display: none; }
+  [data-native-settings] form, .preview-controls { display: flex; gap: 8px 14px; flex-wrap: wrap; align-items: end; }
+  [data-native-settings] label { display: grid; gap: 4px; }
+  [data-native-settings] .actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  [data-native-settings] button:not(:is(.image-preview, .output-disclosure, .code-mode-refresh)), [data-native-settings] select, [data-native-settings] input {
+    font: inherit; min-height: 30px; color: CanvasText; box-sizing: border-box;
+    border: 1px solid color-mix(in srgb, CanvasText 24%, Canvas); border-radius: 6px;
+    background: color-mix(in srgb, CanvasText 5%, Canvas); padding: 4px 8px;
+  }
+  [data-native-settings] button:not(:is(.image-preview, .output-disclosure, .code-mode-refresh)) { cursor: pointer; }
+  [data-native-settings] button:disabled { opacity: .45; cursor: default; }
+  [data-native-settings] button[aria-pressed="true"] {
+    background: color-mix(in srgb, CanvasText 14%, Canvas);
+    border-color: color-mix(in srgb, CanvasText 42%, Canvas);
+  }
+  [data-native-settings] input { width: 9em; }
+  [data-native-settings] [role=status] { min-height: 1.3em; }
+  .preview-controls { border-top: 1px solid color-mix(in srgb, CanvasText 17%, Canvas); padding-top: 12px; }
+  .native-preview-note { color: var(--comment); }
+  #native-format-note { margin: 0; }
+  .native-preview-title { font-weight: 600; }
+  #native-code-history-list { display: grid; gap: 4px; margin: 6px 0; }
+  #native-code-history-list figure { margin: 4px 0; }
+  .code-mode-cell-error { color: var(--error, #e06c75); }
+  .native-records { margin: 6px 0; overflow-wrap: anywhere; }
+  #native-connection { white-space: pre-line; }
+  .native-records p, .native-records ul { margin: 4px 0; }
+  .native-records pre { margin: 4px 0; white-space: pre-wrap; }
+  [data-native-settings] button:not(.output-disclosure):focus-visible, [data-native-settings] input:focus-visible,
+  [data-native-settings] select:focus-visible { outline: 2px solid LinkText; outline-offset: 2px; }
+</style>
+<section data-native-settings aria-label="Настройки Native">
+  <form id="native-prefs">
+    <label>Формат по умолчанию
+      <select id="native-format" aria-describedby="native-format-note">
+        <option value="report">Report</option>
+        <option value="raw_view">RAW View</option>
+      </select>
+    </label>
+    <label>Строк в длинном превью
+      <select id="native-lines"><option>20</option><option>40</option><option selected>80</option><option>120</option></select>
+    </label>
+    <label>Уход в фон, мс
+      <input id="native-delay" type="number" min="0" max="15000" step="1" value="1200"
+        title="Для Python, PowerShell и Bun, если в вызове не задано своё время">
+    </label>
+    <div class="actions">
+      <button id="native-save" type="button" disabled>Сохранить</button>
+      <button id="native-defaults" type="button">Заводские значения</button>
+      <button id="native-refresh" type="button" hidden>Загрузить сохранённые</button>
+    </div>
+  </form>
+  <p id="native-format-note" class="native-preview-note">Действует, когда формат в вызове не задан. RAW можно запросить для отдельного вызова, чтобы получить исходные данные. RAW View открывает код и вывод в виджете.</p>
+  <div id="native-status" role="status"></div>
+  <details id="native-archives" hidden>
+    <summary>Недавний полный вывод этого чата</summary>
+    <div id="native-archive-list"></div>
+  </details>
+  <details id="native-chat-context" hidden>
+    <summary>Инструменты и инструкции чата</summary>
+    <p id="native-connection" class="native-records" hidden></p>
+    <div id="native-chat-context-list" class="native-records" role="status"></div>
+  </details>
+  <details id="native-file-changes" hidden>
+    <summary>Правки файлов, записанные Codex</summary>
+    <div id="native-file-changes-list" class="native-records"></div>
+    <div id="native-file-changes-status" role="status"></div>
+    <button id="native-file-changes-more" type="button" hidden>Ранее</button>
+  </details>
+  <details id="native-tool-activity" hidden>
+    <summary>Вызовы инструментов в этом чате</summary>
+    <div id="native-tool-activity-overview" class="native-records"></div>
+    <ul id="native-tool-activity-list" class="native-records"></ul>
+    <div id="native-tool-activity-status" role="status"></div>
+    <button id="native-tool-activity-more" type="button" hidden>Ранее</button>
+  </details>
+  <details id="native-code-history" hidden>
+    <summary>Последняя ячейка Code Mode</summary>
+    <details id="native-code-events">
+      <summary>Сбои модели и подключения</summary>
+      <div id="native-code-events-list" role="status"></div>
+    </details>
+    <div id="native-code-history-list"></div>
+    <div id="native-code-history-status" role="status" hidden></div>
+    <div class="actions">
+      <button id="native-code-history-more" type="button" hidden>Ранее</button>
+      <button id="native-code-history-refresh" class="code-mode-control code-mode-refresh" type="button"
+        aria-label="Обновить историю Code Mode" title="Обновить историю Code Mode">↻</button>
+    </div>
+  </details>
+  <!-- NATIVE_RELEASE_GALLERY -->
+  <div class="preview-controls" aria-label="Предпросмотр">
+    <label>Среда
+      <select id="native-language">
+        <option value="node">Node.js</option><option value="python">Python</option>
+        <option value="powershell">PowerShell</option>
+        <option value="bun-js">Bun · JavaScript</option><option value="bun">Bun · TypeScript</option>
+      </select>
+    </label>
+    <label>Сценарий
+      <select id="native-case">
+        <optgroup label="Результат">
+          <option value="json">Структурированные данные</option><option value="text">Текст и переносы строк</option>
+          <option value="diff">Diff</option><option value="xml">XML</option>
+          <option value="long">Длинный вывод и страницы</option><option value="image">Длинный вывод и PNG</option>
+        </optgroup>
+        <optgroup label="Выполнение">
+          <option value="error">Ошибка</option><option value="empty">Без вывода</option>
+          <option value="state">Переменная из предыдущего вызова</option>
+          <option value="program">Запуск программы</option><option value="script">Скрипт из файла</option>
+          <option value="background">Уход в фон</option><option value="completed">Завершение в фоне</option>
+          <option value="cancelled">Отмена</option><option value="batch">Пакет Code Mode</option>
+        </optgroup>
+      </select>
+    </label>
+    <label>Формат предпросмотра
+      <select id="native-view">
+        <option value="default">Текущая настройка</option><option value="report">Report</option>
+        <option value="raw_view">RAW View</option><option value="raw">RAW</option>
+      </select>
+    </label>
+    <div class="actions" aria-label="Слой данных">
+      <button id="native-card" type="button" aria-pressed="true">Карточка</button>
+      <button id="native-data" type="button" aria-pressed="false">Данные вызова</button>
+    </div>
+  </div>
+</section>

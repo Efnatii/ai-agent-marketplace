@@ -1,0 +1,112 @@
+{
+  "test": "82fd8f49b1863dc3861bc17ae5aa06139322fd23763075cce28cebedd2e3cb9c",
+  "guard": "0f916db3357e20db49ec1480cbbd112170584d43ecb2ddbaf08f3760592edfc4",
+  "renderer": "7b8a44552c606f9e39054ca93e51feb3a0327699fe117c5f22b1568986b3b135",
+  "inventory": "d39eea4eff15d6551fe667b39ebd82b8fc5c43cab77eef27b7787e16090a4646",
+  "history": "34f5a32e2c3c2a1e0e03ab27a5ef33627a42bc2a9131795f5f4f4ad5a6cc4cd0",
+  "signed": true,
+  "activeDesktopPreserved": true,
+  "testFocused": false,
+  "width": 1280,
+  "peak": 2,
+  "mountCount": 2,
+  "method": "paste-character via renderer DOM, no system input",
+  "observations": [
+    {
+      "scene": "light-v1",
+      "calls": 1,
+      "readback": 33,
+      "openedMs": 4406,
+      "tabs": 2,
+      "screen": "794292c2866b5629a84030b89ea1dca8241e1127ecb63c9682a8c34e23893f97",
+      "peakVisible": 1,
+      "dispatch": {
+        "n": 33,
+        "median": 5.1,
+        "p90": 5.9,
+        "max": 20.9
+      },
+      "frame": {
+        "n": 33,
+        "median": 12.6,
+        "p90": 13.1,
+        "max": 39.8
+      },
+      "maxGap": 866.9,
+      "verifiedEmpty": true,
+      "sourceHash": "04767b93e0eb13943d3a58a338290516aa7ba4b1717aab236b257d2cf94f3c61"
+    },
+    {
+      "scene": "volume-v1",
+      "calls": 280,
+      "readback": 33,
+      "openedMs": 876,
+      "tabs": 40,
+      "screen": "d65776edb40f662ba771c08be116525890b53c69e89ad7666145bd73f363ce45",
+      "peakVisible": 1,
+      "dispatch": {
+        "n": 33,
+        "median": 4.1,
+        "p90": 4.6,
+        "max": 5.5
+      },
+      "frame": {
+        "n": 33,
+        "median": 12.6,
+        "p90": 12.8,
+        "max": 21
+      },
+      "maxGap": 240.2,
+      "verifiedEmpty": true,
+      "sourceHash": "07b83658531ecddd5a6aff6df5c0d999acc50d8f15bbac51185d0bed75b93eb3"
+    },
+    {
+      "scene": "light-v1",
+      "calls": 1,
+      "readback": 33,
+      "openedMs": 156,
+      "tabs": 2,
+      "screen": "88d425a00afbfcc7a7539c49824c9c0f6d9b72121d91fa6b65f2a333c3d297ca",
+      "peakVisible": 1,
+      "dispatch": {
+        "n": 33,
+        "median": 3.8,
+        "p90": 4.4,
+        "max": 4.9
+      },
+      "frame": {
+        "n": 33,
+        "median": 12.2,
+        "p90": 13.1,
+        "max": 13.7
+      },
+      "maxGap": 120,
+      "verifiedEmpty": true,
+      "sourceHash": "04767b93e0eb13943d3a58a338290516aa7ba4b1717aab236b257d2cf94f3c61"
+    },
+    {
+      "scene": "volume-v1",
+      "calls": 280,
+      "readback": 33,
+      "openedMs": 164,
+      "tabs": 40,
+      "screen": "f54757638049112914b064bd855fc8916f5b470adb7ed0bda22eb2befaef97e9",
+      "peakVisible": 1,
+      "dispatch": {
+        "n": 33,
+        "median": 3.7,
+        "p90": 4.5,
+        "max": 6.8
+      },
+      "frame": {
+        "n": 33,
+        "median": 12.5,
+        "p90": 13,
+        "max": 26.2
+      },
+      "maxGap": 93.4,
+      "verifiedEmpty": true,
+      "sourceHash": "07b83658531ecddd5a6aff6df5c0d999acc50d8f15bbac51185d0bed75b93eb3"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "package": "1.0.1",
+  "script": "ba4c2838a87c990dfd2cd38fd8612d7503cf5d0ef6ccf416cf3468fde6de2404",
+  "server": "ea746fe25f2d83c4a1281e89a6d3f9f30cf5dae58ed97d4f6c59e8aa1eecef11",
+  "states": [
+    {
+      "mode": "raw",
+      "denied": true,
+      "private": true,
+      "still": "running",
+      "ownerIsError": false,
+      "readIsError": true,
+      "repeatIsError": false,
+      "state": "cancelled",
+      "same": true,
+      "repeat": "cancelled",
+      "partial": true,
+      "notice": true,
+      "responseKind": [
+        "text"
+      ]
+    },
+    {
+      "mode": "report",
+      "denied": true,
+      "private": true,
+      "still": "running",
+      "ownerIsError": false,
+      "readIsError": true,
+      "repeatIsError": false,
+      "state": "cancelled",
+      "same": true,
+      "repeat": "cancelled",
+      "partial": true,
+      "notice": true,
+      "responseKind": [
+        "text",
+        "resource_link"
+      ]
+    },
+    {
+      "mode": "raw_view",
+      "denied": true,
+      "private": true,
+      "still": "running",
+      "ownerIsError": false,
+      "readIsError": true,
+      "repeatIsError": false,
+      "state": "cancelled",
+      "same": true,
+      "repeat": "cancelled",
+      "partial": true,
+      "notice": true,
+      "responseKind": [
+        "text",
+        "text",
+        "resource_link"
+      ]
+    }
+  ],
+  "started": 1797391994.406546,
+  "studio": false,
+  "late": {
+    "isError": true,
+    "state": "failed",
+    "exit": 7
+  },
+  "end": 1797391998.682994
+}

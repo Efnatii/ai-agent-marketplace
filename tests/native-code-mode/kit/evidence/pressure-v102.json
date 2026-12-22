@@ -1,0 +1,50 @@
+{
+  "client": "99abe8e68b162c0fea1b4ebd536bd71d15bfb573f5fd884bc1782c8b2cbc1a44",
+  "engine": "native-1942e25515dbdbfc",
+  "version": "1.0.2",
+  "requested": 8,
+  "live": [
+    {
+      "thread": "cc39303b22436bb845e6af26a1ecd3a9d24f4fa5a2031e64b0fa498fc6bba685",
+      "expected": "A1",
+      "ok": true,
+      "ms": 5632,
+      "launches": 4,
+      "values": [
+        {
+          "language": "node",
+          "output": "A1",
+          "err": false
+        },
+        {
+          "language": "python",
+          "output": "A1",
+          "err": false
+        },
+        {
+          "language": "powershell",
+          "output": "A1",
+          "err": false
+        },
+        {
+          "language": "bun",
+          "output": "A1",
+          "err": false
+        }
+      ]
+    }
+  ],
+  "checking": [],
+  "route": "loopback",
+  "memory": [
+    {
+      "freeMiB": 3086,
+      "commitFreeMiB": 51289
+    },
+    {
+      "freeMiB": 1105,
+      "commitFreeMiB": 48914
+    }
+  ],
+  "accepted": false
+}

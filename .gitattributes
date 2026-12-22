@@ -1,0 +1,5 @@
+# Native verifies exact bytes of its launcher, browser assembly and skill on Windows.
+# Scope the checkout rule to this release so other plugins keep their current policy.
+/plugins/native-code-mode/** -text whitespace=cr-at-eol
+/docs/native-code-mode/** -text whitespace=cr-at-eol
+/tests/native-code-mode/** -text whitespace=cr-at-eol

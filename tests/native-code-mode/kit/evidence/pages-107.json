@@ -1,0 +1,112 @@
+{
+  "attempt": 8,
+  "renderer": "34dd26ab904bb4b6fd6a0d42142afb6ff160a9b6f6d464b92184863a7fd35ed3",
+  "app": "0d0cb3591ac6660f577044df828e2238520f6ef6c2c7dc1632d94835a72360cc",
+  "archive": "918377d9299439cfc58fb42fa96910258e478557624fa3c545e97302b43ae599",
+  "inventory": "918377d9299439cfc58fb42fa96910258e478557624fa3c545e97302b43ae599",
+  "input": "81f8483ee81051c7e07ae77f020ab852e42bd1426d607403ed27461b1a2fd641",
+  "source": "c848ecbbb9f41fda5cdb739e700f165b6909f2b1909cd5438c0007b58096fc6d",
+  "seen": [
+    {
+      "page": 1,
+      "offset": 0,
+      "bytes": 32768,
+      "end": 32768,
+      "transferred": "74b8e83def4947f7727f8c21f61e0847bbb1a2ea530c6514fd01012676e05e55",
+      "displayed": "74b8e83def4947f7727f8c21f61e0847bbb1a2ea530c6514fd01012676e05e55",
+      "title": "Дочитать Э7 · часть 1",
+      "firstChars": "0000 · Э7 · Точка контро",
+      "tail": "я\r\n0744 · Э7 · Точка кон",
+      "skip": 0,
+      "carry": 0,
+      "rails": 1
+    },
+    {
+      "page": 2,
+      "offset": 32768,
+      "bytes": 32768,
+      "end": 65536,
+      "transferred": "23b19dc94895fe853d23c78df1d6f7cf958547c3c0198fd1bb021d021dffcdb2",
+      "displayed": "04552d3382d2aa7337b8252feda3038caccd9263f08075f3c99423977409ef48",
+      "title": "Дочитать Э7 · часть 2",
+      "firstChars": "троля\r\n0745 · Э7 · Точка",
+      "tail": "онтроля\r\n1489 · Э7 · Точ",
+      "skip": 0,
+      "carry": 1,
+      "rails": 1
+    },
+    {
+      "page": 3,
+      "offset": 65536,
+      "bytes": 32768,
+      "end": 98304,
+      "transferred": "0ae0727631372ca78de69efb6c8eace5ff37b8ce074acaf2137ad6ba34590ae1",
+      "displayed": "7b81a419622ebce0ceef3b39c6b26137ef098348b952204e4c71a64d20438826",
+      "title": "Дочитать Э7 · часть 3",
+      "firstChars": "ка контроля\r\n1490 · Э7 ·",
+      "tail": " Точка контроля\r\n2234 · ",
+      "skip": 1,
+      "carry": 0,
+      "rails": 1
+    },
+    {
+      "page": 4,
+      "offset": 98304,
+      "bytes": 32768,
+      "end": 131072,
+      "transferred": "52c0f6d5810a3509447a807ce0e338128c94047923fa29abc369a60b0ce79f5d",
+      "displayed": "52c0f6d5810a3509447a807ce0e338128c94047923fa29abc369a60b0ce79f5d",
+      "title": "Дочитать Э7 · часть 4",
+      "firstChars": "Э7 · Точка контроля\r\n223",
+      "tail": "978 · Э7 · Точка контрол",
+      "skip": 0,
+      "carry": 0,
+      "rails": 1
+    },
+    {
+      "page": 5,
+      "offset": 131072,
+      "bytes": 32768,
+      "end": 163840,
+      "transferred": "f208cf2bdbfa07fb57129d73b5cd1cda5224e1986d10e21164a646b51a51ddb9",
+      "displayed": "f208cf2bdbfa07fb57129d73b5cd1cda5224e1986d10e21164a646b51a51ddb9",
+      "title": "Дочитать Э7 · часть 5",
+      "firstChars": "я\r\n2979 · Э7 · Точка кон",
+      "tail": "оля\r\n3723 · Э7 · Точка к",
+      "skip": 0,
+      "carry": 0,
+      "rails": 1
+    },
+    {
+      "page": 6,
+      "offset": 163840,
+      "bytes": 20976,
+      "end": 184816,
+      "transferred": "b2eb80c41ad615b8d227186603715c28b7914b8f5300db52865d064e48e4e72a",
+      "displayed": "b2eb80c41ad615b8d227186603715c28b7914b8f5300db52865d064e48e4e72a",
+      "title": "Дочитать Э7 · часть 6",
+      "firstChars": "онтроля\r\n3724 · Э7 · Точ",
+      "tail": "ка контроля\r\nКОНЕЦ-P42\r\n",
+      "skip": 0,
+      "carry": 0,
+      "rails": 1
+    }
+  ],
+  "count": 184816,
+  "callCount": 7,
+  "viewCount": 1,
+  "delivered": {
+    "pages": 6,
+    "bytes": 184816,
+    "digest": "c848ecbbb9f41fda5cdb739e700f165b6909f2b1909cd5438c0007b58096fc6d",
+    "rows": 4201,
+    "last": "КОНЕЦ-P42"
+  },
+  "retained": {
+    "value": "КОНЕЦ-P42",
+    "confirmed": true
+  },
+  "widget": "c848ecbbb9f41fda5cdb739e700f165b6909f2b1909cd5438c0007b58096fc6d",
+  "agent": "c848ecbbb9f41fda5cdb739e700f165b6909f2b1909cd5438c0007b58096fc6d",
+  "ok": true
+}

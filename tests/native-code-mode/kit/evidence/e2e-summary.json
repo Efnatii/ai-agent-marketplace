@@ -1,0 +1,324 @@
+{
+  "inventory": "34f5a32e2c3c2a1e0e03ab27a5ef33627a42bc2a9131795f5f4f4ad5a6cc4cd0",
+  "roundtrip": {
+    "sha": "a907ec868eaa71ab47f6a0781883628afa0b9d4cdad1a2a48483dde77eadce2b",
+    "steps": [
+      {
+        "kind": "new",
+        "expected": "A1",
+        "ok": true,
+        "roles": [
+          {
+            "lang": "node",
+            "value": "A1",
+            "err": false,
+            "exit": null,
+            "state": null
+          },
+          {
+            "lang": "python",
+            "value": "A1",
+            "err": false,
+            "exit": 0,
+            "state": "completed"
+          },
+          {
+            "lang": "powershell",
+            "value": "A1",
+            "err": false,
+            "exit": 0,
+            "state": "completed"
+          },
+          {
+            "lang": "bun",
+            "value": "A1",
+            "err": false,
+            "exit": 0,
+            "state": "completed"
+          }
+        ]
+      },
+      {
+        "kind": "in-place",
+        "expected": "A2",
+        "ok": true,
+        "roles": [
+          {
+            "lang": "node",
+            "value": "A2",
+            "err": false,
+            "exit": null,
+            "state": null
+          },
+          {
+            "lang": "python",
+            "value": "A2",
+            "err": false,
+            "exit": 0,
+            "state": "completed"
+          },
+          {
+            "lang": "powershell",
+            "value": "A2",
+            "err": false,
+            "exit": 0,
+            "state": "completed"
+          },
+          {
+            "lang": "bun",
+            "value": "A2",
+            "err": false,
+            "exit": 0,
+            "state": "completed"
+          }
+        ]
+      },
+      {
+        "kind": "new",
+        "expected": "B1",
+        "ok": true,
+        "roles": [
+          {
+            "lang": "node",
+            "value": "B1",
+            "err": false,
+            "exit": null,
+            "state": null
+          },
+          {
+            "lang": "python",
+            "value": "B1",
+            "err": false,
+            "exit": 0,
+            "state": "completed"
+          },
+          {
+            "lang": "powershell",
+            "value": "B1",
+            "err": false,
+            "exit": 0,
+            "state": "completed"
+          },
+          {
+            "lang": "bun",
+            "value": "B1",
+            "err": false,
+            "exit": 0,
+            "state": "completed"
+          }
+        ]
+      },
+      {
+        "kind": "resumed",
+        "expected": "A2",
+        "ok": true,
+        "roles": [
+          {
+            "lang": "node",
+            "value": "A2",
+            "err": false,
+            "exit": null,
+            "state": null
+          },
+          {
+            "lang": "python",
+            "value": "A2",
+            "err": false,
+            "exit": 0,
+            "state": "completed"
+          },
+          {
+            "lang": "powershell",
+            "value": "A2",
+            "err": false,
+            "exit": 0,
+            "state": "completed"
+          },
+          {
+            "lang": "bun",
+            "value": "A2",
+            "err": false,
+            "exit": 0,
+            "state": "completed"
+          }
+        ]
+      },
+      {
+        "kind": "resumed",
+        "expected": "B2",
+        "ok": true,
+        "roles": [
+          {
+            "lang": "node",
+            "value": "B2",
+            "err": false,
+            "exit": null,
+            "state": null
+          },
+          {
+            "lang": "python",
+            "value": "B2",
+            "err": false,
+            "exit": 0,
+            "state": "completed"
+          },
+          {
+            "lang": "powershell",
+            "value": "B2",
+            "err": false,
+            "exit": 0,
+            "state": "completed"
+          },
+          {
+            "lang": "bun",
+            "value": "B2",
+            "err": false,
+            "exit": 0,
+            "state": "completed"
+          }
+        ]
+      }
+    ]
+  },
+  "client": {
+    "sha": "67500d162065690ded18462bf1e92dff59fc71bd13a7842265c2782e69157242",
+    "steps": [
+      {
+        "step": "simple",
+        "language": "node",
+        "ok": true
+      },
+      {
+        "step": "simple",
+        "language": "python",
+        "ok": true
+      },
+      {
+        "step": "simple",
+        "language": "powershell",
+        "ok": true
+      },
+      {
+        "step": "simple",
+        "language": "bun",
+        "ok": true
+      },
+      {
+        "step": "boundaries",
+        "language": "node",
+        "ok": true
+      },
+      {
+        "step": "boundaries",
+        "language": "python",
+        "ok": true
+      },
+      {
+        "step": "boundaries",
+        "language": "powershell",
+        "ok": true
+      },
+      {
+        "step": "boundaries",
+        "language": "bun",
+        "ok": true
+      }
+    ],
+    "sdk": "1.30.0",
+    "version": "2025-11-25",
+    "testSHA": "43ae45793e321ff441612bded88305b10b893feeb70f4a4579db1530835bbf39",
+    "ok": true,
+    "rejectedMeta": true
+  },
+  "retention": {
+    "sha": "e9b146c5c47c534fd4f38fdb53548dc9c6f1570c02554673f6866d625519d292",
+    "streamVerified": true,
+    "scriptAccess": [
+      {
+        "file": "read.py",
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "file": "read.ps1",
+        "ok": false,
+        "exit": 1
+      },
+      {
+        "file": "read.mjs",
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "file": "read.ts",
+        "ok": false,
+        "exit": 1
+      }
+    ],
+    "ok": false,
+    "control": {
+      "state": "completed",
+      "bytes": 66295,
+      "sha": "ca03b2a2316fb45e0b507c5ec94e3164c2be52bebe254f4b2da1c006ba0d553f",
+      "id": "4c0bff3cfeffa53a2f90a662acb97c54958474f440a8ab41fbe8ae539756fd43"
+    },
+    "retained": {
+      "id": "4c0bff3cfeffa53a2f90a662acb97c54958474f440a8ab41fbe8ae539756fd43",
+      "state": "completed",
+      "lengths": [
+        32768,
+        32768,
+        759
+      ],
+      "bytes": 66295,
+      "total": 66295,
+      "digest": "ca03b2a2316fb45e0b507c5ec94e3164c2be52bebe254f4b2da1c006ba0d553f",
+      "contents": true,
+      "marker": true
+    },
+    "capacity": {
+      "requested": 36,
+      "finished": 36,
+      "different": true,
+      "errors": []
+    },
+    "execution": [
+      {
+        "name": "Передать четыре готовых файла и аргументы с пробелами",
+        "source": "f5df1107abd9a31e8dba443d103aabba526f81d0ad52c0bd2c499fb36d07f3b1",
+        "calls": 4,
+        "failures": 2,
+        "servers": [
+          "native_js"
+        ]
+      },
+      {
+        "name": "Сохранить начало многостраничной выдачи",
+        "source": "9b8467342544a1f58b71067eadfcb384610e49ea3ff784bca9f260e85d203364",
+        "calls": 1,
+        "failures": 0,
+        "servers": [
+          "native_js"
+        ]
+      },
+      {
+        "name": "Проверить вытеснение завершённых запусков",
+        "source": "025df942e51c85b083de9122e834e564c985c925acb85385ffe4cc23530b8341",
+        "calls": 36,
+        "failures": 0,
+        "servers": [
+          "native_js"
+        ]
+      },
+      {
+        "name": "Прочитать начало после вытеснения",
+        "source": "6cdebbebec132a71506fbf36742e19d97168839ab445926d800ad332e71f16f6",
+        "calls": 4,
+        "failures": 0,
+        "servers": [
+          "native_js"
+        ]
+      }
+    ]
+  }
+}

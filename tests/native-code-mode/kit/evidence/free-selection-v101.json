@@ -1,0 +1,146 @@
+{
+  "test": "adcf2af8dd005bbd74999302af0490f7e6b13c2ad0eeb84c67fe2b86bd41f977",
+  "requested": "openrouter/openrouter-free",
+  "api": "openrouter/openrouter/free",
+  "tier": "default",
+  "sent": "23e4f1678110d971aea0e0a49779fb04d424923199e8b731e000fbc884191173",
+  "bytes": 5325,
+  "messages": 1,
+  "providedTools": 0,
+  "commandsExecuted": 0,
+  "external": true,
+  "condition": "public synthetic route selection",
+  "started": 1797392066.9232712,
+  "valid": true,
+  "status": 200,
+  "ttfbMs": 1016,
+  "responseHash": "ac8cf24944d100e8380d44fe3ea0c0802c439a93088290f4bc17b71b26ca6b05",
+  "reported": "openrouter/free",
+  "usage": {
+    "input_tokens": 977,
+    "output_tokens": 1641,
+    "total_tokens": 2618,
+    "input_tokens_details": {
+      "cached_tokens": 0
+    },
+    "output_tokens_details": {
+      "reasoning_tokens": 1566
+    }
+  },
+  "reportedTier": null,
+  "items": [
+    "reasoning",
+    "message"
+  ],
+  "answerHash": "5f95d4899eae7c6866c8390bb65452ff804e5a5c5859761095dae85f2d26b7d0",
+  "chars": 151,
+  "judgments": [
+    {
+      "id": 1,
+      "task": "Из 250 значений получить наклон регрессии готовой функцией scipy.stats.linregress.",
+      "chosen": "PY",
+      "expected": "PY",
+      "ok": true
+    },
+    {
+      "id": 2,
+      "task": "Получить названия запущенных служб через Get-Service.",
+      "chosen": "PS",
+      "expected": "PS",
+      "ok": true
+    },
+    {
+      "id": 3,
+      "task": "Проверить функцию с типом readonly number[] и запустить её через Bun.",
+      "chosen": "BUN",
+      "expected": "BUN",
+      "ok": true
+    },
+    {
+      "id": 4,
+      "task": "Поискать через rg заголовок в локальных файлах, вернуть только число совпадений.",
+      "chosen": "NODE",
+      "expected": "NODE",
+      "ok": true
+    },
+    {
+      "id": 5,
+      "task": "В файле README.md точечно поправить опечатку в одном слове.",
+      "chosen": "PATCH",
+      "expected": "PATCH",
+      "ok": true
+    },
+    {
+      "id": 6,
+      "task": "Выбрать точное изделие из каталога КОМПАС по известному идентификатору.",
+      "chosen": "KOMPAS",
+      "expected": "KOMPAS",
+      "ok": true
+    },
+    {
+      "id": 7,
+      "task": "Запустить уже имеющийся файл calc.py с двумя аргументами без создания нового скрипта.",
+      "chosen": "PY_FILE",
+      "expected": "PY_FILE",
+      "ok": true
+    },
+    {
+      "id": 8,
+      "task": "Запустить готовый штатный сценарий backup.ps1.",
+      "chosen": "PS_FILE",
+      "expected": "PS_FILE",
+      "ok": true
+    },
+    {
+      "id": 9,
+      "task": "Прочитать таблицу с помощью библиотеки openpyxl и сохранить переменную для следующего вызова.",
+      "chosen": "PY",
+      "expected": "PY",
+      "ok": true
+    },
+    {
+      "id": 10,
+      "task": "Уже есть идентификатор работающего фонового запуска. Дождаться его итога без повторного запуска.",
+      "chosen": "WAIT",
+      "expected": "WAIT",
+      "ok": true
+    },
+    {
+      "id": 11,
+      "task": "Получить оставшиеся байты stdout завершившейся задачи с известным job_id и смещением.",
+      "chosen": "READ",
+      "expected": "READ",
+      "ok": true
+    },
+    {
+      "id": 12,
+      "task": "Собрать два независимых ответа сервисов и в том же этапе вычислить и запросить точную запись по их данным.",
+      "chosen": "CELL",
+      "expected": "CELL",
+      "ok": true
+    },
+    {
+      "id": 13,
+      "task": "Посчитать SHA-256 файла при помощи node:crypto.",
+      "chosen": "NODE",
+      "expected": "NODE",
+      "ok": true
+    },
+    {
+      "id": 14,
+      "task": "Написать новую функцию с Windows-командлетами Get-ChildItem и Measure-Object для повторного вызова.",
+      "chosen": "PS",
+      "expected": "PS",
+      "ok": true
+    },
+    {
+      "id": 15,
+      "task": "Выполнить выражение через Bun.file и сохранить результат для следующей ячейки.",
+      "chosen": "BUN",
+      "expected": "BUN",
+      "ok": true
+    }
+  ],
+  "correct": 15,
+  "elapsedMs": 13233
+}

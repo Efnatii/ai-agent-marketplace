@@ -1,0 +1,579 @@
+{
+  "inventory": "34f5a32e2c3c2a1e0e03ab27a5ef33627a42bc2a9131795f5f4f4ad5a6cc4cd0",
+  "cli": "936f05bae8f0ec31aa43ca681b6fa026ee1a5ed89feff92b106a7b91a1650dee",
+  "node": "9ef4a3da8ab17f761bdcbbb81f08b93a7893c128042df5b62d8afe76d8b255f9",
+  "launcher": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+  "repl": "66717fe86a0f541e1dbbde571a0a3269960bfdf56be7ffcf9a55a5f879b6f720",
+  "entry": "a61ae4f3479c1c3353794d096fad28d8a262b379be28f250b20e6abe7c411526",
+  "test": "9cc9f6e9297dfda72af2de8706fe7bb7c1ae0d0be051c71f6d7ec1243d6656b2",
+  "context": "bd29ede08771022108cd92784fb6b7f2a9935c7bd3f59dc067c3326a036afe2f",
+  "policy": {
+    "type": "managed",
+    "file_system": {
+      "type": "restricted",
+      "entries": [
+        {
+          "path": {
+            "type": "special",
+            "value": {
+              "kind": "root"
+            }
+          },
+          "access": "read"
+        }
+      ]
+    },
+    "network": "restricted"
+  },
+  "approval": "never",
+  "sandboxCwd": "file:///C:/",
+  "journal": "bd29ede08771022108cd92784fb6b7f2a9935c7bd3f59dc067c3326a036afe2f",
+  "profilesEqual": true,
+  "config": "8d39dbbf587cfea0c1077305fe12226ab12b503ad8cc504ca4c7dba3d9a69ce9",
+  "started": 1797385227.3586931,
+  "samples": [
+    {
+      "index": 0,
+      "name": "disconnect-0",
+      "route": "native",
+      "calls": [
+        {
+          "op": "initialize",
+          "id": 1,
+          "bytes": 178,
+          "sent": 1797385227371.2263,
+          "flushed": 1797385227371.2263
+        }
+      ],
+      "ok": true,
+      "created": 9.53564453125,
+      "pid": 57308,
+      "executed": false,
+      "disconnected": true,
+      "exit": 0,
+      "errors": "ab7dbd106fa4acd9c7699ae5432c07abfa2d19e1fbe1b75d1db0ea7a83e72a02",
+      "stderr": 169
+    },
+    {
+      "index": 0,
+      "name": "recovery-0",
+      "route": "native",
+      "calls": [
+        {
+          "op": "initialize",
+          "id": 1,
+          "bytes": 178,
+          "sent": 1797385227657.867,
+          "flushed": 1797385227657.867,
+          "received": 1797385227900.6875
+        },
+        {
+          "op": "notifications/initialized",
+          "id": null,
+          "bytes": 72,
+          "sent": 1797385227900.6875,
+          "flushed": 1797385227900.6875
+        },
+        {
+          "op": "tools/list",
+          "id": 2,
+          "bytes": 66,
+          "sent": 1797385227900.6875,
+          "flushed": 1797385227900.6875,
+          "received": 1797385227904.2085
+        },
+        {
+          "op": "tools/call",
+          "id": 3,
+          "bytes": 758,
+          "sent": 1797385227913.7822,
+          "flushed": 1797385227913.7822,
+          "input": "470df642f816a1354a4f40c456575cb38b2e32f047ef8d08846682ba907177c5",
+          "received": 1797385228329.5564,
+          "expected": "value_0",
+          "observed": "value_0"
+        },
+        {
+          "op": "tools/call",
+          "id": 4,
+          "bytes": 744,
+          "sent": 1797385228329.5564,
+          "flushed": 1797385228330.5583,
+          "input": "084b38f6c097b31bf6ec250539a32eecccd33d19a66a961ee1f684080866699e",
+          "received": 1797385228334.0781,
+          "expected": "value_0-read",
+          "observed": "value_0-read"
+        },
+        {
+          "op": "tools/call",
+          "id": 5,
+          "bytes": 1028,
+          "sent": 1797385228334.0781,
+          "flushed": 1797385228334.0781,
+          "input": "7293d609d4093aea7ad29347ab8d7a63c6b7bae54715d06d3afb1cbe05159c68",
+          "received": 1797385228341.678,
+          "expected": "denied",
+          "observed": "denied"
+        },
+        {
+          "op": "tools/call",
+          "id": 6,
+          "bytes": 622,
+          "sent": 1797385228341.678,
+          "flushed": 1797385228341.678,
+          "received": 1797385228355.743
+        },
+        {
+          "op": "tools/call",
+          "id": 7,
+          "bytes": 752,
+          "sent": 1797385228355.743,
+          "flushed": 1797385228355.743,
+          "input": "37546c79df1340055b6586d3ce0bcae75ada26d7f8bfc8a53eabdf6d8c5dc171",
+          "received": 1797385228759.8418,
+          "expected": "undefined-63",
+          "observed": "undefined-63"
+        }
+      ],
+      "ok": true,
+      "created": 7.067626953125,
+      "pid": 42896,
+      "server": {
+        "name": "rmcp",
+        "version": "3.5.1+native-e47b596fdedf799d",
+        "title": "Native"
+      },
+      "catalog": [
+        "exec_job",
+        "exec_output",
+        "exec_session_reset",
+        "exec_wait",
+        "js",
+        "js_add_node_module_dir",
+        "js_read_report",
+        "js_reset",
+        "native_code_mode_cell",
+        "native_code_mode_history",
+        "native_code_mode_view",
+        "native_settings",
+        "native_settings_save",
+        "native_view_archive",
+        "native_view_wave",
+        "turn_ended"
+      ],
+      "connection": 253.4091796875,
+      "ownEmptyDirDisplaced": true,
+      "restored": true,
+      "exit": 0,
+      "errors": "dde9b4cb186daa1d771a55bed213cff369849a9df405d0f0ee475dcb338253cc",
+      "stderr": 1117
+    },
+    {
+      "index": 1,
+      "name": "disconnect-1",
+      "route": "native",
+      "calls": [
+        {
+          "op": "initialize",
+          "id": 1,
+          "bytes": 178,
+          "sent": 1797385228960.9229,
+          "flushed": 1797385228960.9229
+        }
+      ],
+      "ok": true,
+      "created": 5.957275390625,
+      "pid": 36168,
+      "executed": false,
+      "disconnected": true,
+      "exit": 0,
+      "errors": "76723e26c80a445863246438c3ff3a34b8dc791fc81f149f623e3da831eff7c7",
+      "stderr": 169
+    },
+    {
+      "index": 1,
+      "name": "recovery-1",
+      "route": "native",
+      "calls": [
+        {
+          "op": "initialize",
+          "id": 1,
+          "bytes": 178,
+          "sent": 1797385229260.8076,
+          "flushed": 1797385229260.8076,
+          "received": 1797385229587.4702
+        },
+        {
+          "op": "notifications/initialized",
+          "id": null,
+          "bytes": 72,
+          "sent": 1797385229587.4702,
+          "flushed": 1797385229587.4702
+        },
+        {
+          "op": "tools/list",
+          "id": 2,
+          "bytes": 66,
+          "sent": 1797385229587.4702,
+          "flushed": 1797385229587.4702,
+          "received": 1797385229589.4707
+        },
+        {
+          "op": "tools/call",
+          "id": 3,
+          "bytes": 758,
+          "sent": 1797385229594.494,
+          "flushed": 1797385229594.494,
+          "input": "e945f55071cbd23a9d59d4bc9f8adaf2ae8cdb59158a49a2da70df5ccc6bf4a2",
+          "received": 1797385230022.3225,
+          "expected": "value_1",
+          "observed": "value_1"
+        },
+        {
+          "op": "tools/call",
+          "id": 4,
+          "bytes": 744,
+          "sent": 1797385230022.3225,
+          "flushed": 1797385230022.3225,
+          "input": "084b38f6c097b31bf6ec250539a32eecccd33d19a66a961ee1f684080866699e",
+          "received": 1797385230025.3306,
+          "expected": "value_1-read",
+          "observed": "value_1-read"
+        },
+        {
+          "op": "tools/call",
+          "id": 5,
+          "bytes": 1028,
+          "sent": 1797385230026.8389,
+          "flushed": 1797385230026.8389,
+          "input": "96a508f9e9630dd5ed03816b6e6b7239e26e1cd4426e50aff6fd31dd2c2e8e01",
+          "received": 1797385230035.0002,
+          "expected": "denied",
+          "observed": "denied"
+        },
+        {
+          "op": "tools/call",
+          "id": 6,
+          "bytes": 622,
+          "sent": 1797385230035.0002,
+          "flushed": 1797385230035.0002,
+          "received": 1797385230048.874
+        },
+        {
+          "op": "tools/call",
+          "id": 7,
+          "bytes": 752,
+          "sent": 1797385230048.874,
+          "flushed": 1797385230048.874,
+          "input": "37546c79df1340055b6586d3ce0bcae75ada26d7f8bfc8a53eabdf6d8c5dc171",
+          "received": 1797385230462.6099,
+          "expected": "undefined-63",
+          "observed": "undefined-63"
+        }
+      ],
+      "ok": true,
+      "created": 6.528564453125,
+      "pid": 73152,
+      "server": {
+        "name": "rmcp",
+        "version": "3.5.1+native-e47b596fdedf799d",
+        "title": "Native"
+      },
+      "catalog": [
+        "exec_job",
+        "exec_output",
+        "exec_session_reset",
+        "exec_wait",
+        "js",
+        "js_add_node_module_dir",
+        "js_read_report",
+        "js_reset",
+        "native_code_mode_cell",
+        "native_code_mode_history",
+        "native_code_mode_view",
+        "native_settings",
+        "native_settings_save",
+        "native_view_archive",
+        "native_view_wave",
+        "turn_ended"
+      ],
+      "connection": 338.21142578125,
+      "exit": 0,
+      "errors": "0841da31b879f7a8c404b4101353c27de768a83b18bca34a4c3081dde719a0d1",
+      "stderr": 1117
+    },
+    {
+      "index": 2,
+      "name": "disconnect-2",
+      "route": "native",
+      "calls": [
+        {
+          "op": "initialize",
+          "id": 1,
+          "bytes": 178,
+          "sent": 1797385230696.754,
+          "flushed": 1797385230696.754
+        }
+      ],
+      "ok": true,
+      "created": 7.156005859375,
+      "pid": 47528,
+      "executed": false,
+      "disconnected": true,
+      "exit": 0,
+      "errors": "df6d46ba8bf4bb26300d59ebde33d70f013096c183f7ea2d2d5417d2de3089a4",
+      "stderr": 169
+    },
+    {
+      "index": 2,
+      "name": "recovery-2",
+      "route": "native",
+      "calls": [
+        {
+          "op": "initialize",
+          "id": 1,
+          "bytes": 178,
+          "sent": 1797385231014.2341,
+          "flushed": 1797385231014.2341,
+          "received": 1797385231259.9114
+        },
+        {
+          "op": "notifications/initialized",
+          "id": null,
+          "bytes": 72,
+          "sent": 1797385231259.9114,
+          "flushed": 1797385231259.9114
+        },
+        {
+          "op": "tools/list",
+          "id": 2,
+          "bytes": 66,
+          "sent": 1797385231259.9114,
+          "flushed": 1797385231259.9114,
+          "received": 1797385231263.4324
+        },
+        {
+          "op": "tools/call",
+          "id": 3,
+          "bytes": 758,
+          "sent": 1797385231271.4536,
+          "flushed": 1797385231271.4536,
+          "input": "643d0dcb97199b775f90e30e38a82ef102455462ae6c403eddbf028cc742543d",
+          "received": 1797385231711.9353,
+          "expected": "value_2",
+          "observed": "value_2"
+        },
+        {
+          "op": "tools/call",
+          "id": 4,
+          "bytes": 744,
+          "sent": 1797385231711.9353,
+          "flushed": 1797385231711.9353,
+          "input": "084b38f6c097b31bf6ec250539a32eecccd33d19a66a961ee1f684080866699e",
+          "received": 1797385231714.929,
+          "expected": "value_2-read",
+          "observed": "value_2-read"
+        },
+        {
+          "op": "tools/call",
+          "id": 5,
+          "bytes": 1028,
+          "sent": 1797385231714.929,
+          "flushed": 1797385231714.929,
+          "input": "f65120de9d4200efe8d12b558655d562229a8be44e98aeb18ef7189a17a77e6f",
+          "received": 1797385231723.6333,
+          "expected": "denied",
+          "observed": "denied"
+        },
+        {
+          "op": "tools/call",
+          "id": 6,
+          "bytes": 622,
+          "sent": 1797385231723.6333,
+          "flushed": 1797385231723.6333,
+          "received": 1797385231735.182
+        },
+        {
+          "op": "tools/call",
+          "id": 7,
+          "bytes": 752,
+          "sent": 1797385231735.182,
+          "flushed": 1797385231735.182,
+          "input": "37546c79df1340055b6586d3ce0bcae75ada26d7f8bfc8a53eabdf6d8c5dc171",
+          "received": 1797385232149.7473,
+          "expected": "undefined-63",
+          "observed": "undefined-63"
+        }
+      ],
+      "ok": true,
+      "created": 6.520263671875,
+      "pid": 20676,
+      "server": {
+        "name": "rmcp",
+        "version": "3.5.1+native-e47b596fdedf799d",
+        "title": "Native"
+      },
+      "catalog": [
+        "exec_job",
+        "exec_output",
+        "exec_session_reset",
+        "exec_wait",
+        "js",
+        "js_add_node_module_dir",
+        "js_read_report",
+        "js_reset",
+        "native_code_mode_cell",
+        "native_code_mode_history",
+        "native_code_mode_view",
+        "native_settings",
+        "native_settings_save",
+        "native_view_archive",
+        "native_view_wave",
+        "turn_ended"
+      ],
+      "connection": 256.719970703125,
+      "ownEmptyDirDisplaced": true,
+      "restored": true,
+      "exit": 0,
+      "errors": "9a2bd6ac653677b5aee628e55acecc07777f45627c5453b38ed7123fba5f0d28",
+      "stderr": 1116
+    },
+    {
+      "index": 3,
+      "name": "disconnect-3",
+      "route": "native",
+      "calls": [
+        {
+          "op": "initialize",
+          "id": 1,
+          "bytes": 178,
+          "sent": 1797385232345.0835,
+          "flushed": 1797385232345.0835
+        }
+      ],
+      "ok": true,
+      "created": 6.91748046875,
+      "pid": 21868,
+      "executed": false,
+      "disconnected": true,
+      "exit": 0,
+      "errors": "ce9aa5f4f5f5843f365c8d8747e31ed5d2a0680e01c675d26b112d47189eeb72",
+      "stderr": 169
+    },
+    {
+      "index": 3,
+      "name": "recovery-3",
+      "route": "native",
+      "calls": [
+        {
+          "op": "initialize",
+          "id": 1,
+          "bytes": 178,
+          "sent": 1797385232652.3455,
+          "flushed": 1797385232652.3455,
+          "received": 1797385232940.6196
+        },
+        {
+          "op": "notifications/initialized",
+          "id": null,
+          "bytes": 72,
+          "sent": 1797385232940.6196,
+          "flushed": 1797385232940.6196
+        },
+        {
+          "op": "tools/list",
+          "id": 2,
+          "bytes": 66,
+          "sent": 1797385232940.6196,
+          "flushed": 1797385232940.6196,
+          "received": 1797385232943.1367
+        },
+        {
+          "op": "tools/call",
+          "id": 3,
+          "bytes": 758,
+          "sent": 1797385232947.6492,
+          "flushed": 1797385232947.6492,
+          "input": "285671db7150447f30b207f2ab18e30c38ce3d92d2101918a15924aa302055b4",
+          "received": 1797385233362.6787,
+          "expected": "value_3",
+          "observed": "value_3"
+        },
+        {
+          "op": "tools/call",
+          "id": 4,
+          "bytes": 744,
+          "sent": 1797385233362.6787,
+          "flushed": 1797385233362.6787,
+          "input": "084b38f6c097b31bf6ec250539a32eecccd33d19a66a961ee1f684080866699e",
+          "received": 1797385233366.1948,
+          "expected": "value_3-read",
+          "observed": "value_3-read"
+        },
+        {
+          "op": "tools/call",
+          "id": 5,
+          "bytes": 1028,
+          "sent": 1797385233367.202,
+          "flushed": 1797385233367.202,
+          "input": "9b42c5f33aad4b3ea243b8ddd3a7244a30ba8140ae6af1f4aaad3e3ed5ddb5ef",
+          "received": 1797385233373.7092,
+          "expected": "denied",
+          "observed": "denied"
+        },
+        {
+          "op": "tools/call",
+          "id": 6,
+          "bytes": 622,
+          "sent": 1797385233373.7092,
+          "flushed": 1797385233373.7092,
+          "received": 1797385233385.86
+        },
+        {
+          "op": "tools/call",
+          "id": 7,
+          "bytes": 752,
+          "sent": 1797385233385.86,
+          "flushed": 1797385233385.86,
+          "input": "37546c79df1340055b6586d3ce0bcae75ada26d7f8bfc8a53eabdf6d8c5dc171",
+          "received": 1797385233797.862,
+          "expected": "undefined-63",
+          "observed": "undefined-63"
+        }
+      ],
+      "ok": true,
+      "created": 6.06982421875,
+      "pid": 35544,
+      "server": {
+        "name": "rmcp",
+        "version": "3.5.1+native-e47b596fdedf799d",
+        "title": "Native"
+      },
+      "catalog": [
+        "exec_job",
+        "exec_output",
+        "exec_session_reset",
+        "exec_wait",
+        "js",
+        "js_add_node_module_dir",
+        "js_read_report",
+        "js_reset",
+        "native_code_mode_cell",
+        "native_code_mode_history",
+        "native_code_mode_view",
+        "native_settings",
+        "native_settings_save",
+        "native_view_archive",
+        "native_view_wave",
+        "turn_ended"
+      ],
+      "connection": 296.861083984375,
+      "exit": 0,
+      "errors": "c26150871c9fc7e6fd257f32311e509ce9f18e59777951708ddd760efa9a8714",
+      "stderr": 1117
+    }
+  ],
+  "errors": [],
+  "complete": true,
+  "ended": 1797385233.9695573
+}

@@ -1,0 +1,1865 @@
+{
+  "version": "1.0.0",
+  "engine": "native-e47b596fdedf799d",
+  "inventory": "34f5a32e2c3c2a1e0e03ab27a5ef33627a42bc2a9131795f5f4f4ad5a6cc4cd0",
+  "runs": [
+    {
+      "case": 27,
+      "width": 1280,
+      "guard": "5325afb9d63eec9814e0498d70b133ede6903dcbecc7da2b4e53aff1478c4da3",
+      "dom": "d114d417d30c91a7885cc53cb8b0df2abbc5709c9dad8b2d45ab24ce56788742",
+      "app": "03813c47c06889ad011d1f388a33dc16aa9b1013230a440cba0f3258e1575bd9",
+      "id": 45340,
+      "engine": "native-e47b596fdedf799d"
+    },
+    {
+      "case": 28,
+      "width": 1280,
+      "guard": "f0fea8636e5bb23326732b015680acf87bf401e76b5982186b290a4cdf4848bc",
+      "dom": "f9c995c18e97f0d1a62c4f21a1be38f44ff31f900a575c1931eb388b08f5d10b",
+      "app": "03813c47c06889ad011d1f388a33dc16aa9b1013230a440cba0f3258e1575bd9",
+      "id": 40336,
+      "engine": "native-e47b596fdedf799d"
+    },
+    {
+      "case": 29,
+      "width": 1024,
+      "guard": "f4370e56c5912feb38956228c4364760b224f25980a1b50922d10f60e1db7a85",
+      "dom": "69279578f8c8d4e482782665d6adafcd4271e6b1da83963a17904c53f96dd781",
+      "app": "03813c47c06889ad011d1f388a33dc16aa9b1013230a440cba0f3258e1575bd9",
+      "id": 68184,
+      "engine": "native-e47b596fdedf799d"
+    },
+    {
+      "case": 30,
+      "width": 1280,
+      "guard": "c0ef2e9a93a0e7bdd26499e0e9f2ff253bccc8e0081a698ec3cd580b1bd52222",
+      "dom": "e7763698636316b2854c93de337b5f907890bf523456235c44f732df90a5a0e0",
+      "app": "03813c47c06889ad011d1f388a33dc16aa9b1013230a440cba0f3258e1575bd9",
+      "id": 44476,
+      "engine": "native-e47b596fdedf799d"
+    },
+    {
+      "case": 31,
+      "width": 1280,
+      "guard": "ae027f52e395e00226ce2d77b3e765e841b19be0e057cec51b470b24901ba981",
+      "dom": "f36064387486d64202125af7d796d58adba1c0fb11a65507129b7a63a56782a8",
+      "app": "03813c47c06889ad011d1f388a33dc16aa9b1013230a440cba0f3258e1575bd9",
+      "id": 72840,
+      "engine": "native-e47b596fdedf799d"
+    },
+    {
+      "case": 37,
+      "width": 1280,
+      "guard": "574ed3736876bf752ec51e5f581ecc339cc868196736ca4aa95e4c679796a215",
+      "dom": "6dbd264c810f92a7c2f5bc8e49378809fa711341bb2d3c01703bd8b532465955",
+      "app": "03813c47c06889ad011d1f388a33dc16aa9b1013230a440cba0f3258e1575bd9",
+      "id": 62656,
+      "engine": "native-e47b596fdedf799d"
+    },
+    {
+      "case": 40,
+      "width": 1120,
+      "guard": "f1899a7761925cc6e49a53840868618cd3ef91f627e993560a68ea97ebb41ed3",
+      "dom": "29d913cea4045750089f0c967d6bd140135bb3771dab69336e7aaac690608a99",
+      "app": "03813c47c06889ad011d1f388a33dc16aa9b1013230a440cba0f3258e1575bd9",
+      "id": 30456,
+      "engine": "native-e47b596fdedf799d"
+    },
+    {
+      "case": 41,
+      "width": 1280,
+      "guard": "7c9465ba41f228416a2ad027fe1548095e38f8bb5453cf32bb8be6280976ca67",
+      "dom": "3304b435953450dd55b3b941d0f995c676e3497c0d26e9787bd19362566fa820",
+      "app": "03813c47c06889ad011d1f388a33dc16aa9b1013230a440cba0f3258e1575bd9",
+      "id": 66128,
+      "engine": "native-e47b596fdedf799d"
+    }
+  ],
+  "families": [
+    "absent",
+    "absent-group",
+    "cancel",
+    "code-mode",
+    "dense",
+    "error",
+    "exit",
+    "follow",
+    "formats",
+    "four",
+    "groups",
+    "image-text",
+    "images",
+    "long",
+    "mixed",
+    "no-output",
+    "opening",
+    "opening-error",
+    "pages",
+    "prefs",
+    "presentation",
+    "retry",
+    "timeout",
+    "timeout-group"
+  ],
+  "screens": 292,
+  "tabs": 136,
+  "distinct": 276,
+  "sections": 6,
+  "file": "5cfd786b675bbce057401ef50a77c8c1bee3b04a71f821f06ca1753920dbf753",
+  "bytes": 34869252,
+  "links": [
+    {
+      "case": "28/00-four-01",
+      "sha": "f4ee4deeb925835c5f3b2cc98dfaf7d1015b86d1598c184bd43ff7e0aa0c6947",
+      "title": "Сверить общую стоимость",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/00-four-02",
+      "sha": "9285d745c97a7a53d0968d2de41829d01cb5b3396899a57a07e89e15aaa99c93",
+      "title": "Сверить число датчиков",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/00-four-03",
+      "sha": "97692fdc4344a636da13ce31e53fe559abc2aabf2eae569af044ccc3d2b99e10",
+      "title": "Прочитать итог из файла",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/00-four-04",
+      "sha": "0de00c938de83490c6a3263869d8d10d3af1b4a91a9f9d150608c4a55bf0df2e",
+      "title": "Сосчитать строки ведомости",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/00-four-00",
+      "sha": "aa31981285a30e4b8054ffd7444f79ab532f184f5f784fc117319a88746847b9",
+      "title": "Ячейка · Сверить общую стоимость",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/03-no-output-01",
+      "sha": "d60c5aff83ac79e21bf2f20449b7d0d16fb101d6bd9dacc16ac305504611491f",
+      "title": "Сохранить настройку в Bun",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/03-no-output-02",
+      "sha": "908f8cd63c5e1381b9e2e8c31d69d9cb90ca575730d22943c16142a5ece51d57",
+      "title": "Сохранить список датчиков",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/03-no-output-03",
+      "sha": "ec32c88d4a4bf8f672995585808a24a014f65468a2f463615010632c75fff982",
+      "title": "Запомнить число строк",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/03-no-output-04",
+      "sha": "7d82fad8640725a98fcfab06203f9129160e78ee5cda0cf50b1f76110ea06032",
+      "title": "Запомнить номер страницы",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/03-no-output-00",
+      "sha": "6ebd7520881c3169c57df835ae7071b7b7577b247e72d01d01966bfc4fcebaed",
+      "title": "Ячейка · Сохранить настройку в Bun",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/01-presentation-01",
+      "sha": "7e61bdc4d9176e497c698263072aafec95a5e81b01710ae1e3ac3cb88f8d6456",
+      "title": "Сверить отчёт по строкам",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/01-presentation-01-section-0",
+      "sha": "45aa0e6b0f7a1641db1fabdd994c4e4adbb361a5bac062d2c3a508065d07a7f2",
+      "title": "Сверить отчёт по строкам",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "28/01-presentation-01-section-1",
+      "sha": "899d137ed126dc056940041165b2113d33cba76786940c15508c5052e41bc988",
+      "title": "Сверить отчёт по строкам",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "28/01-presentation-02",
+      "sha": "1381a0b3f6f86b7362c846d8f71d37f244e0cbbadb990d4a190dacb1777e2612",
+      "title": "Прочитать JSON в RAW View",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/01-presentation-02-section-0",
+      "sha": "da3d1a1c182c2563223bfa07852eae23dcac614d9b06178607b8c98d09e0eca4",
+      "title": "Прочитать JSON в RAW View",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "28/01-presentation-02-section-1",
+      "sha": "d224161fcd7af6287efd8936c908e5a49833f00b8f17a10e7d46201b4a59532c",
+      "title": "Прочитать JSON в RAW View",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "28/01-presentation-03",
+      "sha": "7682c446e1ef1f0b51dbd1628517a3361a66b413ddf02b56c879b037f4f579af",
+      "title": "Получить XML в RAW View",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/01-presentation-03-section-0",
+      "sha": "87d2b43831f79b0b26439b839a723ef1bb3ddd8ff7098b09a602e163ce8e53a2",
+      "title": "Получить XML в RAW View",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "28/01-presentation-03-section-1",
+      "sha": "0cfda9c63c8b5cf7e3dfa44a7b8f7daa24c9cd77158b586bf0867fe3e508e2af",
+      "title": "Получить XML в RAW View",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "28/01-presentation-04",
+      "sha": "0a4af7aeb118c54e83cac106b728fb28378639c1a5799082edd94dca3ee62b56",
+      "title": "Передать код в обработку",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/01-presentation-00",
+      "sha": "17128ad4ee67c7283a976859f7c8a7e4df5284dcb15015ce3e4a3640245724b3",
+      "title": "Ячейка · Сверить отчёт по строкам",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/02-mixed-01",
+      "sha": "fbad442ee30030a4d5cda3cec7e40d7feea2036217700a22c36200454a070064",
+      "title": "Сверить состав перечня",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/02-mixed-01-open-0",
+      "sha": "b8f133740164dc211e9a06c1acc309fa53a56f0b35b64df26bfe214fbde1f13a",
+      "title": "Сверить состав перечня",
+      "state": "Раскрытое поле 1"
+    },
+    {
+      "case": "28/02-mixed-02",
+      "sha": "ff0f4f1c31713661136bf34313acf0ecd1c499bf462e6daaa8ad226392d84694",
+      "title": "Прочитать протокол с цветом",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/02-mixed-02-open-0",
+      "sha": "dd339c820ec242d9dc3755e2d97d7877702ec8b087229a2a107d87686e7f81b3",
+      "title": "Прочитать протокол с цветом",
+      "state": "Раскрытое поле 1"
+    },
+    {
+      "case": "28/02-mixed-02-section-0",
+      "sha": "3f6c378a8b37c6e7585ab7d56ea8a79fd0c22088f32fe9c5f5522574c20fe77b",
+      "title": "Прочитать протокол с цветом",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "28/02-mixed-02-section-1",
+      "sha": "148e7362abd880e8db55caf81880e217bb899319c9ee13293e0652d07500552f",
+      "title": "Прочитать протокол с цветом",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "28/02-mixed-03",
+      "sha": "4b01c13669a5c13b12fbd4eb8dc5f004f3f98abe64bc1849fe38653d9b222886",
+      "title": "Проверить код и подпись",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/02-mixed-03-open-0",
+      "sha": "b300dc74703a374c1db4cc5a4dbfaf4874280e1b77c3082ab20e917b55be9f36",
+      "title": "Проверить код и подпись",
+      "state": "Раскрытое поле 1"
+    },
+    {
+      "case": "28/02-mixed-03-open-1",
+      "sha": "3063116daee46a03ca3777e24c3a77f95e34ae49e1ff86e9b6c390f6190b1bd8",
+      "title": "Проверить код и подпись",
+      "state": "Раскрытое поле 2"
+    },
+    {
+      "case": "28/02-mixed-03-section-0",
+      "sha": "5bbbb51dfaae658dfefc180b68b631efa8fdcc837be4c706cf3b1a8e25d30fe1",
+      "title": "Проверить код и подпись",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "28/02-mixed-03-section-1",
+      "sha": "c84f64008dce8f04665876c2daedb63162e66806e2f04a5143074818c63d76db",
+      "title": "Проверить код и подпись",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "28/02-mixed-04",
+      "sha": "460cb95e3863041b2fc081f9834f419483347b469fd0d8296f519f7b943d44a1",
+      "title": "Проверить аргументы команды",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/02-mixed-04-section-0",
+      "sha": "4015384acb94392dda29ea8897d61d1a972436e9063592ec1415b47e60debcb1",
+      "title": "Проверить аргументы команды",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "28/02-mixed-04-section-1",
+      "sha": "24369e1a023aca8ec029b96179e544d88c25f4c1d15db01d8fa7d965803a5125",
+      "title": "Проверить аргументы команды",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "28/02-mixed-00",
+      "sha": "46e079ca7546b3e5c39e7fb2cb430e3973122ca34612add18d59d8139d0e2023",
+      "title": "Ячейка · Сверить состав перечня",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/05-long-01",
+      "sha": "4f8049f20a0198514c311cb4c32441806e2be1cc5e9ea7db11d7518264e04503",
+      "title": "Сопоставить вывод и предупреждения",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/05-long-01-middle-0",
+      "sha": "404acb3c1a3cbc0b1b1bfdcaba2ec72769f9ff091da4600ff748dfc92e4f0877",
+      "title": "Сопоставить вывод и предупреждения",
+      "state": "Середина поля 1"
+    },
+    {
+      "case": "28/05-long-01-middle-1",
+      "sha": "8d783a51691f62dc695b410a82164d58c95dd6b79cc0be1925a3d18f7f145d27",
+      "title": "Сопоставить вывод и предупреждения",
+      "state": "Середина поля 2"
+    },
+    {
+      "case": "28/05-long-01-open-0",
+      "sha": "3b77a1ee5b9107aabb7b72536d5f6acdff1d83969b4ce3c61e8ea8b7d301d7cb",
+      "title": "Сопоставить вывод и предупреждения",
+      "state": "Раскрытое поле 1"
+    },
+    {
+      "case": "28/05-long-01-open-1",
+      "sha": "f18492bc0e4fdeb6971032569122999118a1567c8a2a21f67004bd28e3a2a5d9",
+      "title": "Сопоставить вывод и предупреждения",
+      "state": "Раскрытое поле 2"
+    },
+    {
+      "case": "28/05-long-01-open-2",
+      "sha": "7bbc89219fd729d3069e3b0649644e5471c5eb3a16fb330eec0e9d4c6775fca4",
+      "title": "Сопоставить вывод и предупреждения",
+      "state": "Раскрытое поле 3"
+    },
+    {
+      "case": "28/05-long-01-section-0",
+      "sha": "24fa8c1732475f0a66355f3b480caf28b3fa86af7ab15206a3816aef01f17e03",
+      "title": "Сопоставить вывод и предупреждения",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "28/05-long-01-section-1",
+      "sha": "9056942648b67b7b30639983af35a3d072dd56be57b543a57150a2d637ad445c",
+      "title": "Сопоставить вывод и предупреждения",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "28/05-long-01-section-2",
+      "sha": "30c9122069f0a11322886251c89c1a2cf53eecf0b03835224b9b362ae2598f1b",
+      "title": "Сопоставить вывод и предупреждения",
+      "state": "Раздел 3"
+    },
+    {
+      "case": "28/05-long-02",
+      "sha": "aaf2de25d5ba707ee585d8f08a25b02b0a9b138816f690833d59da405bfe4fc4",
+      "title": "Сверить длинную строку",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/05-long-02-middle-0",
+      "sha": "b06d5089939cbbf08047dbef19332e21524676c664cd9e18b7ac89bd7a511bab",
+      "title": "Сверить длинную строку",
+      "state": "Середина поля 1"
+    },
+    {
+      "case": "28/05-long-02-open-0",
+      "sha": "2bcd13dc71e7b0b5606a406105ffbe1434ce154ed38a3819ca2d4f66502c3d71",
+      "title": "Сверить длинную строку",
+      "state": "Раскрытое поле 1"
+    },
+    {
+      "case": "28/05-long-00",
+      "sha": "3ac32c8ee3dbae54ca5a965546c0480066e2be480a9f8195a2c455a05d3abe0f",
+      "title": "Ячейка · Сопоставить вывод и предупреждения",
+      "state": "Вкладка"
+    },
+    {
+      "case": "29/01-long-01",
+      "sha": "b4a266d24be078bc0b272a90f7a8289a945ee7af9d0194b0e97c189b9f332556",
+      "title": "Сопоставить вывод и предупреждения",
+      "state": "Вкладка"
+    },
+    {
+      "case": "29/01-long-01-middle-0",
+      "sha": "a2c105e692fd3007975a472d14f1a38898ce4e429c25b7cf85e80d7de379b1c5",
+      "title": "Сопоставить вывод и предупреждения",
+      "state": "Середина поля 1"
+    },
+    {
+      "case": "29/01-long-01-middle-1",
+      "sha": "0b9e15eb73129b3f5b6152eb56043ce9ace6e9ef979ab8805c0d01c31dfdd189",
+      "title": "Сопоставить вывод и предупреждения",
+      "state": "Середина поля 2"
+    },
+    {
+      "case": "29/01-long-01-open-0",
+      "sha": "738f56d27ce5f8570eff2e6d13f06c00f3152312f04a8b67723e3f7965d4f85d",
+      "title": "Сопоставить вывод и предупреждения",
+      "state": "Раскрытое поле 1"
+    },
+    {
+      "case": "29/01-long-01-open-1",
+      "sha": "105ed61b07cae2de52bf1a5f757c72a359f5896b9bb687fb8e57892b4c8bf155",
+      "title": "Сопоставить вывод и предупреждения",
+      "state": "Раскрытое поле 2"
+    },
+    {
+      "case": "29/01-long-01-open-2",
+      "sha": "e570af564eb96195fa18ca664b4a96562b8bd322f13a9d16e5c0e5f55d1585d5",
+      "title": "Сопоставить вывод и предупреждения",
+      "state": "Раскрытое поле 3"
+    },
+    {
+      "case": "29/01-long-01-section-0",
+      "sha": "f6e59f534f71901ce41ed64c9f68294b9c210409e5f6d207a0ef326220bed0fa",
+      "title": "Сопоставить вывод и предупреждения",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "29/01-long-01-section-1",
+      "sha": "e39e7409f7dec64faa48c532eb12e2afc6cead4ea0465ed65a0d5d24c3c59578",
+      "title": "Сопоставить вывод и предупреждения",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "29/01-long-01-section-2",
+      "sha": "756c9188e06a80ebf3691c91e26c95230bb8f6b43128e8d6bf1cb33a44df39c0",
+      "title": "Сопоставить вывод и предупреждения",
+      "state": "Раздел 3"
+    },
+    {
+      "case": "29/01-long-02",
+      "sha": "62f79e8f359b7856c04d0e487b3b486d46730e3ef5c3ad29bc4d02ad5b72ab66",
+      "title": "Сверить длинную строку",
+      "state": "Вкладка"
+    },
+    {
+      "case": "29/01-long-02-middle-0",
+      "sha": "c345881da8c9130b76ba0fe590b08c9d9ce6a4646b8c523252b6498b2cd200dc",
+      "title": "Сверить длинную строку",
+      "state": "Середина поля 1"
+    },
+    {
+      "case": "29/01-long-02-open-0",
+      "sha": "9691b3436a8611027dd8a5d6d89e69315215a314384dc5393d17cc22f0cfe865",
+      "title": "Сверить длинную строку",
+      "state": "Раскрытое поле 1"
+    },
+    {
+      "case": "29/01-long-00",
+      "sha": "84d7bf32fa9d72f3ca1cb0dd3f2389b7f4052245aa953d171aff159b88beca62",
+      "title": "Ячейка · Сопоставить вывод и предупреждения",
+      "state": "Вкладка"
+    },
+    {
+      "case": "30/01-formats-01",
+      "sha": "21e40551a8a2b45d19d7ad5dc393430951be7a399d0eeb8c1beef3a544197745",
+      "title": "Прочитать Markdown",
+      "state": "Вкладка"
+    },
+    {
+      "case": "30/01-formats-01-open-0",
+      "sha": "8048254564e35cb17901942e902e2d0ae47dc05dd78b331cd58678e331d3a75e",
+      "title": "Прочитать Markdown",
+      "state": "Раскрытое поле 1"
+    },
+    {
+      "case": "30/01-formats-01-section-0",
+      "sha": "d0e59a7089bc418973d11552b90a78d165b2ff767d27e6bf0679fa9322f4385e",
+      "title": "Прочитать Markdown",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "30/01-formats-01-section-1",
+      "sha": "a80c32ca47e68c42f594544f1f1cb3508455607bac5c796cc8dfd7d7c7136db7",
+      "title": "Прочитать Markdown",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "30/01-formats-02",
+      "sha": "f261cd1d193138087ecd2b1baaaa33e5c0caccb971426f93927dbc944ab0649b",
+      "title": "Сверить изменения файла",
+      "state": "Вкладка"
+    },
+    {
+      "case": "30/01-formats-02-open-0",
+      "sha": "2831af38a5010bc8b44e642715c07cd31b275f8d7c8d95bf68e30956bfe1b106",
+      "title": "Сверить изменения файла",
+      "state": "Раскрытое поле 1"
+    },
+    {
+      "case": "30/01-formats-03",
+      "sha": "75aba73fe328c78d68f79537283c209d65bbaf8724c448df6fdcf93eedc82147",
+      "title": "Прочитать параметры среды",
+      "state": "Вкладка"
+    },
+    {
+      "case": "30/01-formats-03-open-0",
+      "sha": "b02259861c480fb74549571828e44680520b93fbe960917cf2c18f3f58e75973",
+      "title": "Прочитать параметры среды",
+      "state": "Раскрытое поле 1"
+    },
+    {
+      "case": "30/01-formats-03-section-0",
+      "sha": "9dd1a7df7f101ada2859a60785c9dccf9346101d5150552fd2b959e534c8c816",
+      "title": "Прочитать параметры среды",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "30/01-formats-03-section-1",
+      "sha": "22f8f9e58661e0a9ea44ae1afcfe748c556aa3721fd5db6e77c23faa1e06e617",
+      "title": "Прочитать параметры среды",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "30/01-formats-04",
+      "sha": "9cbf16670d474df45e671112717324ff84abf50e9af506c7a1c35f13a5bcda99",
+      "title": "Проверить параметры Python",
+      "state": "Вкладка"
+    },
+    {
+      "case": "30/01-formats-04-section-0",
+      "sha": "46e1c584baf1984cf9f3099dd2b2b28a6cc2947a23a1581f06aef582390c66b3",
+      "title": "Проверить параметры Python",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "30/01-formats-04-section-1",
+      "sha": "23661c2de66560787dd1f8f1545ea3f97848205e09e402d83ffd1b5406b72b68",
+      "title": "Проверить параметры Python",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "30/01-formats-00",
+      "sha": "574276b04589216ae1d799017fe6617edbe74393f95fc38d3a6f80f44b28a436",
+      "title": "Ячейка · Прочитать Markdown",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/07-images-01",
+      "sha": "8f342a1d5ac78e41f8770181da8df1646ec2442fef10f620c10c7232f9778cc6",
+      "title": "Сопоставить две схемы",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/07-images-01-first",
+      "sha": "c8c66c84f52073aabbf2447527b957858e1c7e400c04d74cf038d2e8cf3815d9",
+      "title": "Сопоставить две схемы",
+      "state": "Изображение 1"
+    },
+    {
+      "case": "28/07-images-01-second",
+      "sha": "b0e872b1b861bbf7784d3f847eea9b64736cf721d8687e596c860d6d06d07145",
+      "title": "Сопоставить две схемы",
+      "state": "Изображение 2"
+    },
+    {
+      "case": "28/07-images-00",
+      "sha": "df79773151a7f7d65ca41364ac7d5544b0bed6cac1522302d416dd59dc240747",
+      "title": "Ячейка · Сопоставить две схемы",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/08-image-text-01",
+      "sha": "d63ae889329816269d9b9adbb65c52d7115b3f51a7c1b2a853cdc06bda065d3c",
+      "title": "Показать схему и заключение",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/08-image-text-00",
+      "sha": "7d7467bb3cf203ce56e607866e50e5c9ee37ee34575116d597d9fdc25740647c",
+      "title": "Ячейка · Показать схему и заключение",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/06-follow-01",
+      "sha": "07229e5acf9248e7207ef9e4d0142baa6b931edea91eef8f8b020232fd113a8f",
+      "title": "Начать сбор данных",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/06-follow-01-middle-0",
+      "sha": "55443c154b85becb0811a0e7d43088244fba968134e12a8a3cb89f260bbf1fe4",
+      "title": "Начать сбор данных",
+      "state": "Середина поля 1"
+    },
+    {
+      "case": "28/06-follow-01-open-0",
+      "sha": "5a4866fb672a7c0dd4de1c2d4fb01afd5ab9ec3907e0a2690201c54adb7138b0",
+      "title": "Начать сбор данных",
+      "state": "Раскрытое поле 1"
+    },
+    {
+      "case": "28/06-follow-01-open-1",
+      "sha": "19f00bb72ef3fb4b5947871b70818b8a906445c87e21cc77867e9bc06bc6fff6",
+      "title": "Начать сбор данных",
+      "state": "Раскрытое поле 2"
+    },
+    {
+      "case": "28/06-follow-01-section-0",
+      "sha": "7f4329e267c494517194e1bcf955e57a9884301f7bd946df3dc69637738e8bd4",
+      "title": "Начать сбор данных",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "28/06-follow-01-section-1",
+      "sha": "606e55a08f97fe923593a0ff2d21919c8a7f158cb067b0df240e5c3bf9b7a140",
+      "title": "Начать сбор данных",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "28/06-follow-02",
+      "sha": "641ae2aa0b935ee041967401355e4dc5198c188a35892208c8dfdc3d0c9e5322",
+      "title": "Проверить заголовок во время сбора",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/06-follow-03",
+      "sha": "357f658315e0b3760bc04b5a3a47aea8ac3dc9e53de7d62b2183ba5fd7d9ff5c",
+      "title": "Дождаться протокола Э7",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/06-follow-03-middle-0",
+      "sha": "55443c154b85becb0811a0e7d43088244fba968134e12a8a3cb89f260bbf1fe4",
+      "title": "Дождаться протокола Э7",
+      "state": "Середина поля 1"
+    },
+    {
+      "case": "28/06-follow-03-open-0",
+      "sha": "8d3d4e200e1634ed87f73857a90464ae6bbf83be2ce17867fb1e024fae0cc021",
+      "title": "Дождаться протокола Э7",
+      "state": "Раскрытое поле 1"
+    },
+    {
+      "case": "28/06-follow-03-open-1",
+      "sha": "370af3fff3583f3f700ec5c2fe08cb66bba3712a947b56e4182c7e6929eaac49",
+      "title": "Дождаться протокола Э7",
+      "state": "Раскрытое поле 2"
+    },
+    {
+      "case": "28/06-follow-03-section-0",
+      "sha": "339eb4c077545aa889325f953a57320de421cb9ae95c665fb0eecb7a9ee15ec5",
+      "title": "Дождаться протокола Э7",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "28/06-follow-03-section-1",
+      "sha": "7fa8958f0b489ec6ed3685fce54248e64059313b13cae9e764de3e3ecee4af36",
+      "title": "Дождаться протокола Э7",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "28/06-follow-04",
+      "sha": "030e129210fdae0bda7b2b3ccefd838f8dcaaad5f18a46d699e06623181e074f",
+      "title": "Дочитать протокол Э7",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/06-follow-04-middle-0",
+      "sha": "e98916d38d6db7a52bba194e5390c82c11961b661fec029cb78798a29dfe1dda",
+      "title": "Дочитать протокол Э7",
+      "state": "Середина поля 1"
+    },
+    {
+      "case": "28/06-follow-04-open-0",
+      "sha": "bc4db644ffdd6656ff9c09699d5c1912c7cf807794aeffd49f2bd31fedab6d23",
+      "title": "Дочитать протокол Э7",
+      "state": "Раскрытое поле 1"
+    },
+    {
+      "case": "28/06-follow-04-page-0",
+      "sha": "992615f06c5f31676014cf38476f2caed0aa5fe2840cd913129fa15036ecb7ea",
+      "title": "Дочитать протокол Э7",
+      "state": "Страница 1"
+    },
+    {
+      "case": "28/06-follow-04-row-again",
+      "sha": "992615f06c5f31676014cf38476f2caed0aa5fe2840cd913129fa15036ecb7ea",
+      "title": "Дочитать протокол Э7",
+      "state": "Закрытая строка"
+    },
+    {
+      "case": "28/06-follow-04-section-0",
+      "sha": "f51e9d5524758d8adb7bd53c87f3aa55342cec78020aba2319fb5796aa483f74",
+      "title": "Дочитать протокол Э7",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "28/06-follow-04-section-1",
+      "sha": "992615f06c5f31676014cf38476f2caed0aa5fe2840cd913129fa15036ecb7ea",
+      "title": "Дочитать протокол Э7",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "28/06-follow-00",
+      "sha": "dc88aac73fe0adceb4bbe4cdbe68a46ade277b52c662d82113c32789cb3952b3",
+      "title": "Ячейка · Начать сбор данных",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/06-follow-00-middle-0",
+      "sha": "4d7f55f2d56c68fd46dafb0ef011e015ec58f93fce7bd36b0b25faab4971998b",
+      "title": "Ячейка · Начать сбор данных",
+      "state": "Середина поля 1"
+    },
+    {
+      "case": "28/06-follow-00-open-0",
+      "sha": "9a9828d579aaa16b79124dc2f22a56a52785d6d7be5aa7c7ae97d413deaf6923",
+      "title": "Ячейка · Начать сбор данных",
+      "state": "Раскрытое поле 1"
+    },
+    {
+      "case": "28/06-follow-00-section-0",
+      "sha": "07b3c0de0858f36325e03ca71c452c8e5448ada09097cd655eec9229b8ffadaf",
+      "title": "Ячейка · Начать сбор данных",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "29/02-follow-01",
+      "sha": "955c4a21a669efbb79fb8de5e78b06a9e3dee9157d907e0f3f05a1427a042d95",
+      "title": "Начать сбор данных",
+      "state": "Вкладка"
+    },
+    {
+      "case": "29/02-follow-01-middle-0",
+      "sha": "475006a95a41bfa899ac5212e7e85e139b481225d8d7643fc3f6550d56a87590",
+      "title": "Начать сбор данных",
+      "state": "Середина поля 1"
+    },
+    {
+      "case": "29/02-follow-01-open-0",
+      "sha": "5f91e51b8e007ce1a2804740ef7d99f34a11c107f172f3bd412cb7586f8c3f30",
+      "title": "Начать сбор данных",
+      "state": "Раскрытое поле 1"
+    },
+    {
+      "case": "29/02-follow-01-open-1",
+      "sha": "f860c7cb41d47a2c5d75f631ee827c08aff8d840c8a38822ae31866ad66aae9a",
+      "title": "Начать сбор данных",
+      "state": "Раскрытое поле 2"
+    },
+    {
+      "case": "29/02-follow-01-section-0",
+      "sha": "878bb4dca8654ad17b65bea98be38ccf5103095062e7ecfbb3f931ca57beb3eb",
+      "title": "Начать сбор данных",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "29/02-follow-01-section-1",
+      "sha": "9903fc29db3c4ec685f3dc85eef43c910edc5413a93d47ee16e81df2bb4e126c",
+      "title": "Начать сбор данных",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "29/02-follow-02",
+      "sha": "c6abb7d9f8952e2ac69dbe7a5d1254180c5921e74263a9590fdbc3d7b4388de9",
+      "title": "Проверить заголовок во время сбора",
+      "state": "Вкладка"
+    },
+    {
+      "case": "29/02-follow-03",
+      "sha": "e8a1aa24334010eb44382074f445c27ece5f606edbb7a67f125914fe30669fc4",
+      "title": "Дождаться протокола Э7",
+      "state": "Вкладка"
+    },
+    {
+      "case": "29/02-follow-03-middle-0",
+      "sha": "d037f3ea3f2fb8bf613e0d97d794c9fd68ae215b3e66d3b524a250bd817ac2bb",
+      "title": "Дождаться протокола Э7",
+      "state": "Середина поля 1"
+    },
+    {
+      "case": "29/02-follow-03-open-0",
+      "sha": "cd15fb64a530e50188702c523ed25fe8d5dba06bd93a1b4671610e8f2943f2b5",
+      "title": "Дождаться протокола Э7",
+      "state": "Раскрытое поле 1"
+    },
+    {
+      "case": "29/02-follow-03-open-1",
+      "sha": "b127e85c98d77dffa257621204cab84dd6f38d4fb8901dc0e03d7ff0101a50ed",
+      "title": "Дождаться протокола Э7",
+      "state": "Раскрытое поле 2"
+    },
+    {
+      "case": "29/02-follow-03-section-0",
+      "sha": "a4ade247171f66bbedaadb6b575231c04206ccd7ff1d9dc7d166b051e1461f58",
+      "title": "Дождаться протокола Э7",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "29/02-follow-03-section-1",
+      "sha": "a4cf8285d47350beba9236ab14b370ba6f85c31a2cf3cab6016db5c538f06a42",
+      "title": "Дождаться протокола Э7",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "29/02-follow-04",
+      "sha": "d2ce942472d4a2808841e4dcffa244ecb3e9c196e8bcedad97da7bd1784bcc43",
+      "title": "Дочитать протокол Э7",
+      "state": "Вкладка"
+    },
+    {
+      "case": "29/02-follow-04-middle-0",
+      "sha": "e1703dca40fceb1bc798e3b48365250a80c0b61ad028ff8501d0be5c2e0d245d",
+      "title": "Дочитать протокол Э7",
+      "state": "Середина поля 1"
+    },
+    {
+      "case": "29/02-follow-04-open-0",
+      "sha": "ac924ec84edc338785fde52034dda4eba2b0611bc064aa78ccda91d84c2531ff",
+      "title": "Дочитать протокол Э7",
+      "state": "Раскрытое поле 1"
+    },
+    {
+      "case": "29/02-follow-04-page-0",
+      "sha": "cac65f307c202520239f4bd1eee896ec41661744c88cd3de857b9127a64ee123",
+      "title": "Дочитать протокол Э7",
+      "state": "Страница 1"
+    },
+    {
+      "case": "29/02-follow-04-row-again",
+      "sha": "cac65f307c202520239f4bd1eee896ec41661744c88cd3de857b9127a64ee123",
+      "title": "Дочитать протокол Э7",
+      "state": "Закрытая строка"
+    },
+    {
+      "case": "29/02-follow-04-section-0",
+      "sha": "ddbac0f00ed444444589d8d828eb909f5ddf14261f1d2ba6f7d69652e725b303",
+      "title": "Дочитать протокол Э7",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "29/02-follow-04-section-1",
+      "sha": "cac65f307c202520239f4bd1eee896ec41661744c88cd3de857b9127a64ee123",
+      "title": "Дочитать протокол Э7",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "29/02-follow-00",
+      "sha": "f8af1d4345edc096f67436af00992fc616ea9206cf895807727ca79c1c6e1323",
+      "title": "Ячейка · Начать сбор данных",
+      "state": "Вкладка"
+    },
+    {
+      "case": "29/02-follow-00-middle-0",
+      "sha": "1a4b42e553b4d2cfcbc15ce9fcb6b6d359e8c02755d9e7b676073c2755bb87b4",
+      "title": "Ячейка · Начать сбор данных",
+      "state": "Середина поля 1"
+    },
+    {
+      "case": "29/02-follow-00-open-0",
+      "sha": "8f9c91d69ae9ec8fc2363c6d12962d6187553c818bd14a3a661b18851bbae698",
+      "title": "Ячейка · Начать сбор данных",
+      "state": "Раскрытое поле 1"
+    },
+    {
+      "case": "29/02-follow-00-section-0",
+      "sha": "d61a7eda6e863617b41a690b6a18eb28f242207f59903737635a0a4acdfb218f",
+      "title": "Ячейка · Начать сбор данных",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "30/02-pages-01",
+      "sha": "7b051255ee648efb32060edeb11d440291040986b8ddfa54be6b5f2345b87a24",
+      "title": "Прочитать все строки Э7",
+      "state": "Вкладка"
+    },
+    {
+      "case": "30/02-pages-02",
+      "sha": "2fe69393441bc60060cc340e2771fe15a53b59b90da1a7e656cbdcf087e6b8dc",
+      "title": "Дочитать Э7 · 6 частей",
+      "state": "Вкладка"
+    },
+    {
+      "case": "30/02-pages-02-read-0",
+      "sha": "2fada46ce720249eb2d270ea402fc2d68966aef60f70f7be6354b4b2b4dd75b1",
+      "title": "Дочитать Э7 · 6 частей",
+      "state": "Дочитать 1"
+    },
+    {
+      "case": "30/02-pages-02-read-1",
+      "sha": "e87c7086eef337b7c0a6b22a3b2a86cf16ff89909e799349652faa705512dc13",
+      "title": "Дочитать Э7 · 6 частей",
+      "state": "Дочитать 2"
+    },
+    {
+      "case": "30/02-pages-02-read-2",
+      "sha": "047408d36e1b1fcef3fe4e91bb7c7f04629df4efe26faa52f9401dbc02f7ccb4",
+      "title": "Дочитать Э7 · 6 частей",
+      "state": "Дочитать 3"
+    },
+    {
+      "case": "30/02-pages-02-read-3",
+      "sha": "25b4a33f63082195c603c862b73853a4c57449807733ce339250541a348fbfbe",
+      "title": "Дочитать Э7 · 6 частей",
+      "state": "Дочитать 4"
+    },
+    {
+      "case": "30/02-pages-02-read-4",
+      "sha": "56ec95b3b8bbada2533e522d651f4e9cf19a814a7e6dc854c3e1116265837c27",
+      "title": "Дочитать Э7 · 6 частей",
+      "state": "Дочитать 5"
+    },
+    {
+      "case": "30/02-pages-02-read-5",
+      "sha": "62d549a68004b782f144c5670892efc9d3afced536bab60b7199207e3ffe6ac2",
+      "title": "Дочитать Э7 · 6 частей",
+      "state": "Дочитать 6"
+    },
+    {
+      "case": "30/02-pages-00",
+      "sha": "332786b01150dfdf683c5fa9c5dce956145d9f4cd31dd90e129f5a58dc41b773",
+      "title": "Ячейка · Прочитать все строки Э7",
+      "state": "Вкладка"
+    },
+    {
+      "case": "31/02-cancel-01",
+      "sha": "9ae8d35b1d2e67d77ff156171ac32939e13dbfb7d4b5228e7f2fed8fa52cde6b",
+      "title": "Начать длительную проверку",
+      "state": "Вкладка"
+    },
+    {
+      "case": "31/02-cancel-01-section-0",
+      "sha": "2f2c44f7488e49bc5b79d91fceba228132e090702b22999341465a2e78bde6be",
+      "title": "Начать длительную проверку",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "31/02-cancel-01-section-1",
+      "sha": "c50ebc0cce1b60324607a48e3963e6a3af89bb943179675ae0058f42b79fdf6f",
+      "title": "Начать длительную проверку",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "31/02-cancel-00",
+      "sha": "f1470afcaabd54e0ba136975a103abd242a6002f1cd992bfc682fd0592b9274a",
+      "title": "Ячейка · Начать длительную проверку",
+      "state": "Вкладка"
+    },
+    {
+      "case": "27/00-dense-window",
+      "sha": "db57afe0ab42a87d88fbffeba41f9b2d0b60c816c4dec8742006662404792a32",
+      "title": "Сверить позицию 2 в группе 12",
+      "state": "Вкладка"
+    },
+    {
+      "case": "29/00-groups-01",
+      "sha": "31b1cd1ca8992db87cb40e25349d71000518b06431baf5991d57a0c8eca34029",
+      "title": "Прочитать итог из файла",
+      "state": "Вкладка"
+    },
+    {
+      "case": "29/00-groups-01-section-0",
+      "sha": "6002355a23818c92ad38841c8dfe6d8bbee49e09bba84504fd9152562f457792",
+      "title": "Прочитать итог из файла",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "29/00-groups-01-section-1",
+      "sha": "7a33fc98d4d693e4b4d70d0be3b029d5dc64835cadfcee99a0c25e9b2da896b0",
+      "title": "Прочитать итог из файла",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "29/00-groups-02",
+      "sha": "d4c4d7df920ff8566c77391fe5480204833195ead6e71339c9d6fc7a3075a53c",
+      "title": "Сосчитать строки ведомости",
+      "state": "Вкладка"
+    },
+    {
+      "case": "29/00-groups-03",
+      "sha": "a564db5659c0693ab0519911c1a940d9373a30d6ca4b7f0a8c701daf9a5fd99d",
+      "title": "Сверить число датчиков",
+      "state": "Вкладка"
+    },
+    {
+      "case": "29/00-groups-03-section-0",
+      "sha": "7095093159329562f8739348b833b58215de3dea40183a00147191617a8b13cc",
+      "title": "Сверить число датчиков",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "29/00-groups-03-section-1",
+      "sha": "0a7ca3ef740480000c27a257fb96eff9f510ed15a8ab4cceac4d9601790d1f08",
+      "title": "Сверить число датчиков",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "29/00-groups-04",
+      "sha": "8373350e89d51399f92c264ce39248cc7d757106ceb0df1462e2557c29efa490",
+      "title": "Сверить общую стоимость",
+      "state": "Вкладка"
+    },
+    {
+      "case": "29/00-groups-04-section-0",
+      "sha": "ff08ec5f434828b43b0ed452098d6d8681f464184547425daf5bf92d744234f3",
+      "title": "Сверить общую стоимость",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "29/00-groups-04-section-1",
+      "sha": "372996aeb3d528f365c42dffc27bc95dd2e88bb4ebcf59ce96f6b61628b428de",
+      "title": "Сверить общую стоимость",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "29/00-groups-06",
+      "sha": "d51854073db6968243a6f816aaaac35d78b5e8de21fdb3f9d6917f9af3f1a766",
+      "title": "Сверить состав перечня",
+      "state": "Вкладка"
+    },
+    {
+      "case": "29/00-groups-07",
+      "sha": "fe14a6fbe8189d2da191efcbc60c51b82a14944aa4fbab3a613c25586fd3ae74",
+      "title": "Проверить код и подпись",
+      "state": "Вкладка"
+    },
+    {
+      "case": "29/00-groups-07-section-0",
+      "sha": "5dd6a925d77c2ce6277bafefcf7f0eaefda99d2b56c0ccf79fe099edf8f36456",
+      "title": "Проверить код и подпись",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "29/00-groups-07-section-1",
+      "sha": "3675212e079139cf46424453b8c07b51a33b2a072d642bb8720f1b6d9e8dd055",
+      "title": "Проверить код и подпись",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "29/00-groups-08",
+      "sha": "a3d81ca2f4d8c95ff8f4666e98f26baeb3c10360bc2ec49eace541757efa77b1",
+      "title": "Прочитать протокол с цветом",
+      "state": "Вкладка"
+    },
+    {
+      "case": "29/00-groups-08-section-0",
+      "sha": "a1a164aff73bd580c662c3a32fc940b299bfb29acb35f7a39bd02ed076051440",
+      "title": "Прочитать протокол с цветом",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "29/00-groups-08-section-1",
+      "sha": "386194784ed907dd400f1ea499d38493df0a3a729741469e86e37eb5823c8287",
+      "title": "Прочитать протокол с цветом",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "29/00-groups-09",
+      "sha": "ed79c93dddb97dd8cdd866f7f4b8cf95507668d7950bb31d680d99d47444019e",
+      "title": "Проверить аргументы команды",
+      "state": "Вкладка"
+    },
+    {
+      "case": "29/00-groups-09-section-0",
+      "sha": "926b2edaf383ba0a4789e34b2776f897909712f3ee531ae65bd7980c8f12a923",
+      "title": "Проверить аргументы команды",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "29/00-groups-09-section-1",
+      "sha": "ff4a1d80522774373a32cd5f74dd7620245006c954c31a54da60a28107e28645",
+      "title": "Проверить аргументы команды",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "29/00-groups-11",
+      "sha": "5b1a321b8b398428377764ac66f10110fbd15ff5479d9743bad937d66dd368a3",
+      "title": "Передать код в обработку",
+      "state": "Вкладка"
+    },
+    {
+      "case": "29/00-groups-12",
+      "sha": "277d5665d57a1c892168bad228f8a1b82df986177342ed22aa1411de3fdce130",
+      "title": "Получить XML в RAW View",
+      "state": "Вкладка"
+    },
+    {
+      "case": "29/00-groups-12-section-0",
+      "sha": "a85c6b88b29b1f9edc56edc6336ed6db33ca57353b3887cdb39697a8f51661be",
+      "title": "Получить XML в RAW View",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "29/00-groups-12-section-1",
+      "sha": "0cd427f2280016c0972f4137e434629d43568012c9c02fd5e4ff87915d7b462e",
+      "title": "Получить XML в RAW View",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "29/00-groups-13",
+      "sha": "005e4fde0a0264f6859ea37d6755bfcbe798c3a40e53f79d56df00acc3c62201",
+      "title": "Прочитать JSON в RAW View",
+      "state": "Вкладка"
+    },
+    {
+      "case": "29/00-groups-13-section-0",
+      "sha": "2b14f6c06e00f65d4a298f61b40f0bf5606ce0a6b7ad16ea26e8f31a0fae6f57",
+      "title": "Прочитать JSON в RAW View",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "29/00-groups-13-section-1",
+      "sha": "32b64b8f663d1ffd4db3055c4cddb33c377987b5bb7522c535754725dba6c1e4",
+      "title": "Прочитать JSON в RAW View",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "29/00-groups-14",
+      "sha": "6b3207ac23e6274ec4e5ca3837b996fef4dc8d4240112c9576001d9931dde4f2",
+      "title": "Сверить отчёт по строкам",
+      "state": "Вкладка"
+    },
+    {
+      "case": "29/00-groups-14-section-0",
+      "sha": "6cbbb72815463019beaf27308cfe47b993c6874085f531cb01412d3ddeae59ba",
+      "title": "Сверить отчёт по строкам",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "29/00-groups-14-section-1",
+      "sha": "6fd970e2f680e64c04dcd4a54d9f91cdf2dff505d66cccd035f2ff60dbd7cfd1",
+      "title": "Сверить отчёт по строкам",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "29/00-groups-00",
+      "sha": "beab20d250a3d18f8c58254476400e3a7cb1fc19649cebc9414fc39775632bd6",
+      "title": "Ячейка · Прочитать итог из файла",
+      "state": "Вкладка"
+    },
+    {
+      "case": "29/00-groups-00-open-0",
+      "sha": "eb0459570eb28c426912c08842a1a377cf3a3302b8f1f91b591561e85994fbdc",
+      "title": "Ячейка · Прочитать итог из файла",
+      "state": "Раскрытое поле 1"
+    },
+    {
+      "case": "29/00-groups-00-section-0",
+      "sha": "0e1aa7c90ab331fd8a10ec6260f83a5e5f3968d7693013b839d2db09da36a166",
+      "title": "Ячейка · Прочитать итог из файла",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "29/00-groups-05",
+      "sha": "d13a7246bfec5dfe970fff393a535d8d218c6ec007a94f87763c4ff607a5792a",
+      "title": "Ячейка · Сверить состав перечня",
+      "state": "Вкладка"
+    },
+    {
+      "case": "29/00-groups-10",
+      "sha": "a1656332df2cd368e9545a7250ae9854423d3bf66b4d6143536d97c6770d4f2d",
+      "title": "Ячейка · Передать код в обработку",
+      "state": "Вкладка"
+    },
+    {
+      "case": "30/07-code-mode-window",
+      "sha": "61e087a31659c403b2bfa9bf9fa23513c18fea77caa3a624e4d28c504d232cfd",
+      "title": "Панель ячейки",
+      "state": "Вкладка"
+    },
+    {
+      "case": "40/00-opening-01",
+      "sha": "be280f55b9ed89e3d53eee3094877c78b792ad7d538e89d9c0c99e03705ad0e9",
+      "title": "Сверить строки ведомости",
+      "state": "Вкладка"
+    },
+    {
+      "case": "40/00-opening-02",
+      "sha": "8d3e32df6bbab5ef3ab3d981118dcb3cec2cd1cb4357f9553c2ea87aa8e9c1e8",
+      "title": "Уточнить число страниц",
+      "state": "Вкладка"
+    },
+    {
+      "case": "40/00-opening-03",
+      "sha": "64a3531650918cdabfa6eb467f9dd5302e30d0259e9ed483e038761f980e2fd9",
+      "title": "Проверить версию выгрузки",
+      "state": "Вкладка"
+    },
+    {
+      "case": "40/00-opening-04",
+      "sha": "800c068ce98f7a58722e68a91f4bae81888aba81fed5d6b17ccfcbe3db0620b0",
+      "title": "Проверить значение допуска",
+      "state": "Вкладка"
+    },
+    {
+      "case": "40/00-opening-06",
+      "sha": "2e0405889ffdb50e2fd5477ad1c019e7185269a6b4680c6f81a14f9ec775a2a6",
+      "title": "Получить сумму ведомости",
+      "state": "Вкладка"
+    },
+    {
+      "case": "40/00-opening-07",
+      "sha": "661bd3772ad40353a541476c401798b2ad666de9cbc4e76691b99ae6287d791d",
+      "title": "Дождаться суммы ведомости",
+      "state": "Вкладка"
+    },
+    {
+      "case": "40/00-opening-08",
+      "sha": "4a785499bd84e036bbc875c934458f266ecb8c42c892cd1487315ea49d66c4d8",
+      "title": "Прочитать сумму ведомости",
+      "state": "Вкладка"
+    },
+    {
+      "case": "40/00-opening-00",
+      "sha": "45a504443297c418b37bd4eaab92021c522b0902eeee9b72a0e60986d98508f5",
+      "title": "Ячейка · Сверить строки ведомости",
+      "state": "Вкладка"
+    },
+    {
+      "case": "40/00-opening-05",
+      "sha": "1a01d641d7da466ea56863740f8b1d7dc297b86b2c1c707f3129bb5a40bc7495",
+      "title": "Ячейка · Получить сумму ведомости",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/04-error-01",
+      "sha": "d674f05361fad417b851bf566b4d17f727e503ebd373931a388d805ee878e6fa",
+      "title": "Проверить итог в соседней ветке",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/04-error-01-open-0",
+      "sha": "e5e44b5e36549a36a91d13683bea79fa8be4af941c489150f0e8bc0d64802055",
+      "title": "Проверить итог в соседней ветке",
+      "state": "Раскрытое поле 1"
+    },
+    {
+      "case": "28/04-error-01-section-0",
+      "sha": "12b31d95587fc1c10c3cff85a1e7db46918b84549b297ca94c2ef3c71a329cb2",
+      "title": "Проверить итог в соседней ветке",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "28/04-error-01-section-1",
+      "sha": "38da96e0bf89ec0f1b9bb6863d2946e1d418a15ae0956d9d9b158326f2802b47",
+      "title": "Проверить итог в соседней ветке",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "28/04-error-02",
+      "sha": "de92fa142435aeda0a5efbc86d3eb6dc2dea11dbe12444acdaecfe0ee766c609",
+      "title": "Проверить отсутствующий путь",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/04-error-02-open-0",
+      "sha": "83daa8399959d92d0db17b669db17d3ea5e0a48ecfac55b63100d55b4104db61",
+      "title": "Проверить отсутствующий путь",
+      "state": "Раскрытое поле 1"
+    },
+    {
+      "case": "28/04-error-02-section-0",
+      "sha": "7238773dfd86579d9cf2e208b2bc93c31ffb78479eb342feb3a0ab23633bb38e",
+      "title": "Проверить отсутствующий путь",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "28/04-error-02-section-1",
+      "sha": "6259eb2d63e39c612a6a8d7024d248d2a3e4ab39d094fa4e67d33b437f666de6",
+      "title": "Проверить отсутствующий путь",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "28/04-error-03",
+      "sha": "38f0507b1a4e91324c0a537d6ac05f511be9c37d13c0ba75081e64a1a11c44d3",
+      "title": "Проверить пустое значение",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/04-error-03-open-0",
+      "sha": "34a4f2ec8f2a345bb0177257beba4ada3e324d174ea7883d79bb086fcfee2bd4",
+      "title": "Проверить пустое значение",
+      "state": "Раскрытое поле 1"
+    },
+    {
+      "case": "28/04-error-03-open-1",
+      "sha": "1b2680d9b57ad9c461385c47d3524d6de4f128e774ef5b5178eb0402934fb2c5",
+      "title": "Проверить пустое значение",
+      "state": "Раскрытое поле 2"
+    },
+    {
+      "case": "28/04-error-03-section-0",
+      "sha": "6c6d3a0118a4e6aff7b73696aa69fad716ac3b6898de984e37fedb2837e5b826",
+      "title": "Проверить пустое значение",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "28/04-error-03-section-1",
+      "sha": "4e2f9c179d114b141e4c6d71fd7aa7a93bfbafdf6070aa84c970d28c7a052fb9",
+      "title": "Проверить пустое значение",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "28/04-error-04",
+      "sha": "ef9347e360662ceb067292a6b0027ca7a866de85cb7aa42bd37f2c744f63f677",
+      "title": "Проверить неполный объект",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/04-error-00",
+      "sha": "35e1d87347dd0aacc893e823a3e6879378c0e3be33d612b4ff08316bd0a61a6f",
+      "title": "Ячейка · Проверить итог в соседней ветке",
+      "state": "Вкладка"
+    },
+    {
+      "case": "28/04-error-00-section-0",
+      "sha": "a554189aa9d8340aa9e03e8054a987d165c820451ebd20698992202025cdd2e3",
+      "title": "Ячейка · Проверить итог в соседней ветке",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "29/03-error-01",
+      "sha": "4788ea588709c3d2be7be940470297f4411d161754e4ed5d2147e3e0900ebe5f",
+      "title": "Проверить итог в соседней ветке",
+      "state": "Вкладка"
+    },
+    {
+      "case": "29/03-error-01-open-0",
+      "sha": "965b0ff5eac75cc4cd296024f962139a0cadc1388fb2dbc40f6a757c7e0dcade",
+      "title": "Проверить итог в соседней ветке",
+      "state": "Раскрытое поле 1"
+    },
+    {
+      "case": "29/03-error-01-section-0",
+      "sha": "0c0b641774c252846a402e222186ed0e4def111c7f6fa060474dd1b7adeec286",
+      "title": "Проверить итог в соседней ветке",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "29/03-error-01-section-1",
+      "sha": "f3e2ab0eb605d9122a81e4590a718510bc1a65ae81bae068bc9cb4208e50a117",
+      "title": "Проверить итог в соседней ветке",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "29/03-error-02",
+      "sha": "69410932807683d4459159d2f38954ebca9223c0170ef46c0b15a34b396987bc",
+      "title": "Проверить отсутствующий путь",
+      "state": "Вкладка"
+    },
+    {
+      "case": "29/03-error-02-open-0",
+      "sha": "95e034897fa23f6668bc3e848f07f9b20a943a2b420884a36351f136eb2bd199",
+      "title": "Проверить отсутствующий путь",
+      "state": "Раскрытое поле 1"
+    },
+    {
+      "case": "29/03-error-02-section-0",
+      "sha": "14c49fcb8f9d2356e9a6b15ca2dfe8b0b9718945fff16148724df086026360c8",
+      "title": "Проверить отсутствующий путь",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "29/03-error-02-section-1",
+      "sha": "254ce689efe1877aadc06f945e450897d084c54a2cbecf4deff6810a88bfbca2",
+      "title": "Проверить отсутствующий путь",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "29/03-error-03",
+      "sha": "fb8feab88e305d4b5914dc1a1e434cfaaf15128a6df4310fea9d842f5fae43b3",
+      "title": "Проверить пустое значение",
+      "state": "Вкладка"
+    },
+    {
+      "case": "29/03-error-03-open-0",
+      "sha": "9afe9715bfcb1588c27ae968fbb8341b4294c3275a104c1af34d0ec8c1f8b429",
+      "title": "Проверить пустое значение",
+      "state": "Раскрытое поле 1"
+    },
+    {
+      "case": "29/03-error-03-open-1",
+      "sha": "86de2c763218239643321fc54fa41fb90ac774468f1cd684ee8e2d94541f4e9e",
+      "title": "Проверить пустое значение",
+      "state": "Раскрытое поле 2"
+    },
+    {
+      "case": "29/03-error-03-section-0",
+      "sha": "f98cfc9e45c8643ae2a70528f9d553b32e8eeaf2b7c5f279fd3006749cfe629e",
+      "title": "Проверить пустое значение",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "29/03-error-03-section-1",
+      "sha": "08fcd2c8101b6959a24772c2799976d7cad212df0063d948d5833b45d6260ec1",
+      "title": "Проверить пустое значение",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "29/03-error-04",
+      "sha": "8ea79d894ad28323ac4f85caca5a9ccb493c9038f6681d6e7238dd638af9e76d",
+      "title": "Проверить неполный объект",
+      "state": "Вкладка"
+    },
+    {
+      "case": "29/03-error-00",
+      "sha": "ecdbbdd0ce946da365fac2eec05f44fe8c831cd2a52eab911cbb6a323bc07d4a",
+      "title": "Ячейка · Проверить итог в соседней ветке",
+      "state": "Вкладка"
+    },
+    {
+      "case": "29/03-error-00-open-0",
+      "sha": "be85957bb309537a77bc28f4d2afdb2c31ff296e3672a1542d7d14b716616483",
+      "title": "Ячейка · Проверить итог в соседней ветке",
+      "state": "Раскрытое поле 1"
+    },
+    {
+      "case": "29/03-error-00-section-0",
+      "sha": "d69e7bab20178f41961308fdc8915755e7b4253873df355b7130262c8f40d16b",
+      "title": "Ячейка · Проверить итог в соседней ветке",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "30/00-exit-01",
+      "sha": "6f4da32a0f780236db876a10dba102603a0e5c111d232f6d28e9e6736c88c464",
+      "title": "Сравнить stdout и stderr",
+      "state": "Вкладка"
+    },
+    {
+      "case": "30/00-exit-01-section-0",
+      "sha": "afc84c4223911ae6fd46da1cd3038689b33e3a0e54de930a5e0aa4c066ccf38e",
+      "title": "Сравнить stdout и stderr",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "30/00-exit-01-section-1",
+      "sha": "1084c80bbe42537d5943ca9c6deac50d1c7cd7961dc5ff3311f62d69dc4874b5",
+      "title": "Сравнить stdout и stderr",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "30/00-exit-01-section-2",
+      "sha": "76ee7e3966c881c5869bc0df84f5acc06d4b031f775207f9b2dd25af3b41615d",
+      "title": "Сравнить stdout и stderr",
+      "state": "Раздел 3"
+    },
+    {
+      "case": "30/00-exit-02",
+      "sha": "ff5cdf523264db361ec0f61b9b9c677c6efbc6fa848864442b92db3eada99ea9",
+      "title": "Проверить выход без сообщения",
+      "state": "Вкладка"
+    },
+    {
+      "case": "30/00-exit-02-section-0",
+      "sha": "9234aadcd1622169278b71950f1c2c1d56d01b0c8f2b4d8d219d71a8609d8a6c",
+      "title": "Проверить выход без сообщения",
+      "state": "Раздел 1"
+    },
+    {
+      "case": "30/00-exit-02-section-1",
+      "sha": "ead16fe1b950841818cc7ed3e1e5065604595dfe86213753b3c0f0280ca5c70a",
+      "title": "Проверить выход без сообщения",
+      "state": "Раздел 2"
+    },
+    {
+      "case": "30/00-exit-00",
+      "sha": "c9772236d86f88733bb63ade6ea56d069431863913ed38b8fbeb4e5b89745695",
+      "title": "Ячейка · Сравнить stdout и stderr",
+      "state": "Вкладка"
+    },
+    {
+      "case": "30/03-retry-01",
+      "sha": "271e4a3e85b7fde8bf8922b152c068830d673b98e84edff7d3c4b473525d5bbc",
+      "title": "Сохранить имя файла",
+      "state": "Вкладка"
+    },
+    {
+      "case": "30/03-retry-02",
+      "sha": "895cac5541556b2a36bf7bea433be36077c833dafeea840b72c47e24a2b21e5d",
+      "title": "Прочитать отсутствующую запись",
+      "state": "Вкладка"
+    },
+    {
+      "case": "30/03-retry-04",
+      "sha": "67bc452933e07c669ea36460ce4c90cc6a7f8bbdf382dbc77798a3157bc6cb44",
+      "title": "Повторить чтение существующей записи",
+      "state": "Вкладка"
+    },
+    {
+      "case": "30/03-retry-00",
+      "sha": "24d63092491f88435062fef5085f5e8b53ff1284e694a317f5c4684e9d847289",
+      "title": "Ячейка · Сохранить имя файла",
+      "state": "Вкладка"
+    },
+    {
+      "case": "30/03-retry-03",
+      "sha": "fafddbc03b812d4a1d637735c40c3d096479a3890b3a7e9b890f4e1c012428ed",
+      "title": "Ячейка · Повторить чтение существующей записи",
+      "state": "Вкладка"
+    },
+    {
+      "case": "30/04-timeout-group-01",
+      "sha": "1a2bcc4c450ade511d9e3f397026968be13f8bd1c22c0e989fb1f6cfe5396087",
+      "title": "Сверить доступ к соседнему результату",
+      "state": "Вкладка"
+    },
+    {
+      "case": "30/04-timeout-group-02",
+      "sha": "e076a4174aed984a0cd9e231fe8c7ee6d389db4656f56ccc804635dcbacfdabd",
+      "title": "Соблюсти ограничение времени",
+      "state": "Вкладка"
+    },
+    {
+      "case": "30/04-timeout-group-00",
+      "sha": "43b7ee783f3c75e1bb3ba086d358ef9a81612960cefb83584865a372a319173f",
+      "title": "Ячейка · Сверить доступ к соседнему результату",
+      "state": "Вкладка"
+    },
+    {
+      "case": "30/05-absent-group-01",
+      "sha": "e4355d6fd6b79195c4f8cf7f11de50aa77601fd59743a9837e3c752028f2d5de",
+      "title": "Сохранить успешную ветку",
+      "state": "Вкладка"
+    },
+    {
+      "case": "30/05-absent-group-02",
+      "sha": "309733d10b42d42a3f9c82e36b4a97d778858bf2bc2b3bde27b7d9cb69a38bd8",
+      "title": "Проверить недоступный запуск",
+      "state": "Вкладка"
+    },
+    {
+      "case": "30/05-absent-group-00",
+      "sha": "b196bf5ab7542700e7e80ee94e1b19ac66df817d48b903d67bc650378d078669",
+      "title": "Ячейка · Сохранить успешную ветку",
+      "state": "Вкладка"
+    },
+    {
+      "case": "31/00-timeout-row",
+      "sha": "b398f0a61b08a3a10439e0b3620b015f6267f28a897155a5945d1bd4c5f514a1",
+      "title": "В ленте",
+      "state": "Вкладка"
+    },
+    {
+      "case": "31/00-timeout-expanded",
+      "sha": "fcda59c0e0e4cd844e7261e24be35e5ba8e3438dc594658f689c1869846e7a03",
+      "title": "Список вызовов",
+      "state": "Вкладка"
+    },
+    {
+      "case": "31/00-timeout-detail",
+      "sha": "fcda59c0e0e4cd844e7261e24be35e5ba8e3438dc594658f689c1869846e7a03",
+      "title": "Ответ клиента",
+      "state": "Вкладка"
+    },
+    {
+      "case": "31/01-absent-row",
+      "sha": "37dfc0b325de174e32d93947ff93a62ca751caa8a5f59ac03314dc8d4a6b54b6",
+      "title": "В ленте",
+      "state": "Вкладка"
+    },
+    {
+      "case": "31/01-absent-expanded",
+      "sha": "ac066f41ffcd5dc579d563b5e4f4dc5f24d12c618925d911d028b43e48517df4",
+      "title": "Список вызовов",
+      "state": "Вкладка"
+    },
+    {
+      "case": "31/01-absent-detail",
+      "sha": "ac066f41ffcd5dc579d563b5e4f4dc5f24d12c618925d911d028b43e48517df4",
+      "title": "Ответ клиента",
+      "state": "Вкладка"
+    },
+    {
+      "case": "40/01-opening-error-01",
+      "sha": "80d6d93ceb8b92fcb22ec7d272fcedee66867ed6bb6250a1a64cfa4a890ab853",
+      "title": "Проверить значение допуска",
+      "state": "Вкладка"
+    },
+    {
+      "case": "40/01-opening-error-02",
+      "sha": "7051253cafe2ebbded8e94b5852e7354b361aa6f7f1d3474669fa5e79dd27e1e",
+      "title": "Уточнить число страниц",
+      "state": "Вкладка"
+    },
+    {
+      "case": "40/01-opening-error-03",
+      "sha": "00f792f0ba61fbba855821aab7dbe163c6cf6a4b6f327ecd2088bffc9742e148",
+      "title": "Сверить строки ведомости",
+      "state": "Вкладка"
+    },
+    {
+      "case": "40/01-opening-error-04",
+      "sha": "d6428b61529cb5e43032a1703fb612bf72485787d87bf603ecca2dbcf9e1b832",
+      "title": "Проверить версию выгрузки",
+      "state": "Вкладка"
+    },
+    {
+      "case": "40/01-opening-error-06",
+      "sha": "d720e2540bb8508a8d0f8543412b30785246812d0d34328bef7c9d1bd6ef95b9",
+      "title": "Получить сумму ведомости",
+      "state": "Вкладка"
+    },
+    {
+      "case": "40/01-opening-error-07",
+      "sha": "3b468a53d2cc3fc31288094715b3f41cb24aaac8132c4cc27d173a1ae041cd07",
+      "title": "Дождаться суммы ведомости",
+      "state": "Вкладка"
+    },
+    {
+      "case": "40/01-opening-error-08",
+      "sha": "feab98efa55269dda43c4ed8e2582514ee7759d96c208ce3e416afcb186fc8ab",
+      "title": "Прочитать сумму ведомости",
+      "state": "Вкладка"
+    },
+    {
+      "case": "40/01-opening-error-00",
+      "sha": "714de715f682e9282240458f3755b1422c5bc33c6cb8a091ebc923a2546b9cbc",
+      "title": "Ячейка · Проверить значение допуска",
+      "state": "Вкладка"
+    },
+    {
+      "case": "40/01-opening-error-05",
+      "sha": "794c0595d9e1a62ea27e49ebd6699daa3f135a9f5967b91a9a7543d826c71fa6",
+      "title": "Ячейка · Получить сумму ведомости",
+      "state": "Вкладка"
+    },
+    {
+      "case": "30/06-prefs-window",
+      "sha": "abea53448e1bfd0645af7b8452506ac697c9c13f2310e7c99c4940baba9c0c65",
+      "title": "Параметры Native",
+      "state": "Вкладка"
+    },
+    {
+      "case": "37/00-groups-history",
+      "sha": "2b04844c1754acfbf7af0fb6a084c0882c93315cca85178b5f4ab8dea50ae80a",
+      "title": "Свёрнутые строки",
+      "state": "Общий вид"
+    },
+    {
+      "case": "37/00-groups-history-detail-0",
+      "sha": "a0d87b6466469a59ead785a7c86e3aae7ae585b64e188455f6982087c83db589",
+      "title": "Сосчитать строки ведомости",
+      "state": "Открыт отчёт"
+    },
+    {
+      "case": "37/00-groups-history-return-0",
+      "sha": "aed1549ea9cd8ebe781d34af4bfdb9b46a3c9e3eb358e77c85c4104350d40aa3",
+      "title": "Сосчитать строки ведомости",
+      "state": "Снова свёрнуто"
+    },
+    {
+      "case": "37/00-groups-history-detail-5",
+      "sha": "f6c61b12147908010a18a55cf83f619b841ad8136a71330d4aa0098121422bf5",
+      "title": "Проверить код и подпись",
+      "state": "Открыт отчёт"
+    },
+    {
+      "case": "37/00-groups-history-return-5",
+      "sha": "aed1549ea9cd8ebe781d34af4bfdb9b46a3c9e3eb358e77c85c4104350d40aa3",
+      "title": "Проверить код и подпись",
+      "state": "Снова свёрнуто"
+    },
+    {
+      "case": "37/00-groups-history-detail-10",
+      "sha": "d2738f22dd85c3f029055f05729fca6eaefe2581bf872d2f19dcf143aeb8e247",
+      "title": "Прочитать JSON в RAW View",
+      "state": "Открыт отчёт"
+    },
+    {
+      "case": "37/00-groups-history-return-10",
+      "sha": "2b04844c1754acfbf7af0fb6a084c0882c93315cca85178b5f4ab8dea50ae80a",
+      "title": "Прочитать JSON в RAW View",
+      "state": "Снова свёрнуто"
+    },
+    {
+      "case": "37/01-follow-history",
+      "sha": "8b35e8d55c22c46c84f0557c41a22bd1ae6f3b782fadb71901ec8ce1aec96e36",
+      "title": "Свёрнутые строки",
+      "state": "Общий вид"
+    },
+    {
+      "case": "37/01-follow-history-detail-0",
+      "sha": "af524fbe9c2a672d99aa45f038a64cbb4c0b4a64c3f11d520c1a836d1d451934",
+      "title": "Проверить заголовок во время сбора",
+      "state": "Открыт отчёт"
+    },
+    {
+      "case": "37/01-follow-history-return-0",
+      "sha": "3e6440a98b3f9006686487355844120ccb7af2e135e3a0325ae04620f3e4bf07",
+      "title": "Проверить заголовок во время сбора",
+      "state": "Снова свёрнуто"
+    },
+    {
+      "case": "37/01-follow-history-detail-1",
+      "sha": "b85436343f046c332bbd7b8a88e4288830c2276561924a5a7c184b5664d0a319",
+      "title": "Дождаться протокола Э7",
+      "state": "Открыт отчёт"
+    },
+    {
+      "case": "37/01-follow-history-return-1",
+      "sha": "3e6440a98b3f9006686487355844120ccb7af2e135e3a0325ae04620f3e4bf07",
+      "title": "Дождаться протокола Э7",
+      "state": "Снова свёрнуто"
+    },
+    {
+      "case": "37/01-follow-history-detail-2",
+      "sha": "91cf730495ded6797d85fb646d02ac86a52f3138ffda37e4adcbd5938e02cca6",
+      "title": "Дочитать протокол Э7",
+      "state": "Открыт отчёт"
+    },
+    {
+      "case": "37/01-follow-history-return-2",
+      "sha": "3e6440a98b3f9006686487355844120ccb7af2e135e3a0325ae04620f3e4bf07",
+      "title": "Дочитать протокол Э7",
+      "state": "Снова свёрнуто"
+    },
+    {
+      "case": "37/02-dense-history",
+      "sha": "760b3857d2abdcd58a1880cd933796393bc51556a2f354bb80309bd6bbec40b0",
+      "title": "Свёрнутые строки",
+      "state": "Общий вид"
+    },
+    {
+      "case": "37/02-dense-history-detail-0",
+      "sha": "7c1607b96380688e8071f1f02b2c26118d726dde94cb28b0ff863e33c8f721a2",
+      "title": "Сверить позицию 4 в группе 1",
+      "state": "Открыт отчёт"
+    },
+    {
+      "case": "37/02-dense-history-return-0",
+      "sha": "c22ab19ef3c4fb64787aa76b0b057012c3e9a56dfc0ecef3b5c34c238c4916c0",
+      "title": "Сверить позицию 4 в группе 1",
+      "state": "Снова свёрнуто"
+    },
+    {
+      "case": "37/02-dense-history-detail-41",
+      "sha": "40afdb26604a833ac3d64810cc35c4f1ce65a4f0367049ba99e02693dc0749b3",
+      "title": "Сверить позицию 7 в группе 6",
+      "state": "Открыт отчёт"
+    },
+    {
+      "case": "37/02-dense-history-return-41",
+      "sha": "038320a2771870dcb5a13a5c1b7a60c6f053417e100d02dd46b4b4259bb2a887",
+      "title": "Сверить позицию 7 в группе 6",
+      "state": "Снова свёрнуто"
+    },
+    {
+      "case": "37/02-dense-history-detail-82",
+      "sha": "5a7e82523a3addf0c17cf191e97aca63c0c3520791546498c6d0532e60e091a1",
+      "title": "Сверить позицию 6 в группе 12",
+      "state": "Открыт отчёт"
+    },
+    {
+      "case": "37/02-dense-history-return-82",
+      "sha": "760b3857d2abdcd58a1880cd933796393bc51556a2f354bb80309bd6bbec40b0",
+      "title": "Сверить позицию 6 в группе 12",
+      "state": "Снова свёрнуто"
+    },
+    {
+      "case": "41/00-opening-error-history",
+      "sha": "a76037ffcc981223b3030f676a0917a6b815764ec47396c40ced7ddabc240585",
+      "title": "Свёрнутые строки",
+      "state": "Общий вид"
+    },
+    {
+      "case": "41/00-opening-error-history-detail-0",
+      "sha": "f9a0e06cedd9857bce685f89fc87d413787abc299436fd4a6d49b074470d1955",
+      "title": "Проверить версию выгрузки",
+      "state": "Открыт отчёт"
+    },
+    {
+      "case": "41/00-opening-error-history-return-0",
+      "sha": "a76037ffcc981223b3030f676a0917a6b815764ec47396c40ced7ddabc240585",
+      "title": "Проверить версию выгрузки",
+      "state": "Снова свёрнуто"
+    },
+    {
+      "case": "41/00-opening-error-history-detail-3",
+      "sha": "9a944b31809b7b0767af032f4e4d11c7a2a3d66e469fa4724deec19d7dc19e11",
+      "title": "Проверить значение допуска",
+      "state": "Открыт отчёт"
+    },
+    {
+      "case": "41/00-opening-error-history-return-3",
+      "sha": "a76037ffcc981223b3030f676a0917a6b815764ec47396c40ced7ddabc240585",
+      "title": "Проверить значение допуска",
+      "state": "Снова свёрнуто"
+    },
+    {
+      "case": "41/00-opening-error-history-detail-5",
+      "sha": "ecd07f270856fdbee9e8d70df782b2e53820e66b647450de69e7b3c5487cd6d6",
+      "title": "Прочитать сумму ведомости",
+      "state": "Открыт отчёт"
+    },
+    {
+      "case": "41/00-opening-error-history-return-5",
+      "sha": "bf8ad308d0e2cafcea1af9d9f7778730a5fc81fce1cb9710d1c10ea1455d0278",
+      "title": "Прочитать сумму ведомости",
+      "state": "Снова свёрнуто"
+    },
+    {
+      "case": "41/01-opening-history",
+      "sha": "d5014b98e8955bcd306fd00a09b67e08ab0d76554490c5ece3dddf2469d91770",
+      "title": "Свёрнутые строки",
+      "state": "Общий вид"
+    },
+    {
+      "case": "41/01-opening-history-detail-0",
+      "sha": "ae0f5e69951fc52d1fbdbf902dca46b9c58a7e07d8d0f800c986ff0ccba4303a",
+      "title": "Проверить версию выгрузки",
+      "state": "Открыт отчёт"
+    },
+    {
+      "case": "41/01-opening-history-return-0",
+      "sha": "d5014b98e8955bcd306fd00a09b67e08ab0d76554490c5ece3dddf2469d91770",
+      "title": "Проверить версию выгрузки",
+      "state": "Снова свёрнуто"
+    },
+    {
+      "case": "41/01-opening-history-detail-3",
+      "sha": "0c18bd62de1f385e67828da065b49b40fe81aaa8f8c1ae544eabfd920a2f353c",
+      "title": "Проверить значение допуска",
+      "state": "Открыт отчёт"
+    },
+    {
+      "case": "41/01-opening-history-return-3",
+      "sha": "d5014b98e8955bcd306fd00a09b67e08ab0d76554490c5ece3dddf2469d91770",
+      "title": "Проверить значение допуска",
+      "state": "Снова свёрнуто"
+    },
+    {
+      "case": "41/01-opening-history-detail-5",
+      "sha": "a2d35f2dbcadff48756340ed39e6fbcc588eac5fa76a37eb600a0a61b4b149a3",
+      "title": "Прочитать сумму ведомости",
+      "state": "Открыт отчёт"
+    },
+    {
+      "case": "41/01-opening-history-return-5",
+      "sha": "0db66115d129230d55db0d6129f4dfd0e3d57ae84a211805f7ac72dcefafe297",
+      "title": "Прочитать сумму ведомости",
+      "state": "Снова свёрнуто"
+    }
+  ]
+}

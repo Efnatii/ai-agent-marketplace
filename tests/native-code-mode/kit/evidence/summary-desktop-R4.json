@@ -1,0 +1,2010 @@
+{
+  "plan": "ccaec96252c323fb0237e497916b81e2af178cd98a7eec34ac487cd5178876c0",
+  "suite": {
+    "inventory": "caa127e5e8fb1047e2d4701c4a7393b86365a745c3452e2c51c41002f1eca1b8",
+    "entry": "d5eba9d8a0eda08c952960b1bb368af2e8820e46555aecf648306f08f1d6bd58",
+    "cli": "99abe8e68b162c0fea1b4ebd536bd71d15bfb573f5fd884bc1782c8b2cbc1a44",
+    "app": "c570339ed2962e0dcfbe51483433ec67b007b919c9490debb8ce2066e5d1571f",
+    "fixed": "1dbc7a5d774ce40106904e96c47e4d68696d005fd7e8d69b0611d6c622f4b726",
+    "sources": {
+      "field_desktop.py": "623daaef88ea4399ba41f2e37048af99e8a6cd7b16b5f7860a30b6d0ea718b01",
+      "renderer.mjs": "391be259d20f555af7fbefc6843e3134450bceafe04bdcad34c820afda3582d2",
+      "tab-count.mjs": "802620ed22c0292473b80636cf70c3fffcfde89ec38a6c4cc72ba3f2c0e0cf5e",
+      "field_inputs.py": "0fb49f8894e6e66acb913ebc9b137f3005b732a2d820fb195f0adb372988ddd9",
+      "desktop-entry.ps1": "65112e86a28d125cf71baea795c2ee3da813cc326e01d6681fae60e987910bd0",
+      "desktop-probe.cs": "763f9fff822a64739e787825ac88e6232c9822d25437a0bd7a222247718f5e53",
+      "field_values.py": "e2544345eebf49f1827f1f3781d8fd6a120f7fbdb9343fce97f2c340cd0371ee",
+      "field_validate.py": "588cf3f18f02234db24de0f59a96fbacd0d4406cbb05cbf093689a3a8dc49528",
+      "reduce102.py": "7bf49fd8abb3ea17e7be436374fcd6693c1b962d83735de38fe7f25b9bff83b0",
+      "r4.py": "bbf37cf363ecc7ca668b190ad6ebf01b0811fb70006cda1c2cd45ad3500e7a3d",
+      "field_report.py": "20c54ae534b362697f7af3df710cfb8a9164af070de2f0df1ceb6202cf3df66a"
+    },
+    "example": "11648239fce510b1965779de9d6948ffe14b2a37617f7fde47ecd03da6dda204"
+  },
+  "inputs": {
+    "300": "06a6310bb6fea4295f9a62691d94bb01e47cbeb61c3e364793e744a751aaf4b3",
+    "301": "9649ba604c0b7409204ee7064a57d284ab0ccd2d0bbea0eae261b739820143c0",
+    "302": "d27062516bcaa9a9a5e74341e1df79d7343f5575fe0c2e63bb3b4a81fd51f6bc",
+    "303": "a0c94b39fafe44de363ceef71fd224349c6bd2871ec0efff05f7f165d2bf4d09",
+    "304": "e06b817e1a252bdf2b677f18c9c878e6e259004ba3d3c0534f73fa9e9d006d8b",
+    "305": "e352d65be48c25987027f512c877dd9abb1813644d0442b6f0cf40fd24779671",
+    "306": "7c79bce287eb8e09646c1094ed19de32c97386fea8f466367b1006046ba28bf0",
+    "307": "b876bd498673f9bc5f522a5c99120ee71e834678ea980eba555d7eae6bf8dc98",
+    "308": "08695ee99c633610cfa34324ad1a36ea421a24a52873d20df30c2c2e9b1b6308",
+    "309": "29a17689d02358c5088e67f5a76d54a90f5bd0def3b0642c1323eb59bf5dd767",
+    "310": "baf3a9a3f101976b725973c53d38d4688e4a29a4927640974450e0a6388b6ede",
+    "311": "37cdf5678ebdc870c927d5e9500f67c3b2c8f78846a4ee06bfcb4dac4e8917c4",
+    "312": "ba4509c9b8dd316469be3bdaed9fe1a0030d23f712aab868e6c9368804874d7d"
+  },
+  "rows": [
+    {
+      "n": 300,
+      "block": 1,
+      "kind": "e7",
+      "route": "cell",
+      "warm": false,
+      "thread": "4d6d7dd176df333433c7acfca7ce98aab7d2dfe5f17f62b8f1be9d6fdc51cc58",
+      "turn": "45251e4df46af6f4563b34969acf96ffcfa32cb78bd5f8b9f35c764195997c25",
+      "permissions": "1d03b88071e6cbeafbb1d6b1ef477ca6b630a39341e73f0c74f800c0b4b8057d",
+      "wall": 8184,
+      "host": 4424,
+      "tools": 2,
+      "peak": 2,
+      "gap": null,
+      "sourceBytes": 56761,
+      "toResponder": 1339,
+      "code": 6041,
+      "requests": 2,
+      "timeToFirst": 5007,
+      "fromLast": 522,
+      "callsSpan": 2655,
+      "seen": true,
+      "display": [
+        {
+          "at": 775,
+          "live": 0,
+          "counts": [],
+          "cells": 0,
+          "overflow": 0
+        },
+        {
+          "at": 1483,
+          "live": 1,
+          "counts": [
+            2
+          ],
+          "cells": 1,
+          "overflow": 0
+        },
+        {
+          "at": 2096,
+          "live": 1,
+          "counts": [
+            2
+          ],
+          "cells": 1,
+          "overflow": 0
+        },
+        {
+          "at": 2706,
+          "live": 1,
+          "counts": [
+            2
+          ],
+          "cells": 1,
+          "overflow": 0
+        },
+        {
+          "at": 3309,
+          "live": 1,
+          "counts": [
+            2
+          ],
+          "cells": 1,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "n": 300,
+      "block": 1,
+      "kind": "e7",
+      "route": "cell",
+      "warm": true,
+      "thread": "4d6d7dd176df333433c7acfca7ce98aab7d2dfe5f17f62b8f1be9d6fdc51cc58",
+      "turn": "94340b5b1fd3151def9daebc3619629937d5441a788784f5369e17063d0dc744",
+      "permissions": "1d03b88071e6cbeafbb1d6b1ef477ca6b630a39341e73f0c74f800c0b4b8057d",
+      "wall": 5376,
+      "host": 4362,
+      "tools": 2,
+      "peak": 2,
+      "gap": null,
+      "sourceBytes": 56761,
+      "toResponder": 1339,
+      "code": 6041,
+      "requests": 2,
+      "timeToFirst": 1921,
+      "fromLast": 256,
+      "callsSpan": 3199,
+      "seen": true,
+      "display": [
+        {
+          "at": 763,
+          "live": 1,
+          "counts": [
+            2,
+            2
+          ],
+          "cells": 2,
+          "overflow": 0
+        },
+        {
+          "at": 1378,
+          "live": 1,
+          "counts": [
+            2,
+            2
+          ],
+          "cells": 2,
+          "overflow": 0
+        },
+        {
+          "at": 1998,
+          "live": 1,
+          "counts": [
+            2,
+            2
+          ],
+          "cells": 2,
+          "overflow": 0
+        },
+        {
+          "at": 2626,
+          "live": 1,
+          "counts": [
+            2,
+            2
+          ],
+          "cells": 2,
+          "overflow": 0
+        },
+        {
+          "at": 3241,
+          "live": 1,
+          "counts": [
+            2,
+            2
+          ],
+          "cells": 2,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "n": 301,
+      "block": 1,
+      "kind": "e7",
+      "route": "direct",
+      "warm": false,
+      "thread": "1eba5972250880854153d269dc1b0ca761574e12848bd1df14aa39ad527a545b",
+      "turn": "a022db74dd57123c4d34a0d9c35acb994e7c9f7ee83d814567b894a28bda6d79",
+      "permissions": "1d03b88071e6cbeafbb1d6b1ef477ca6b630a39341e73f0c74f800c0b4b8057d",
+      "wall": 15767,
+      "host": 11420,
+      "tools": 11,
+      "peak": 11,
+      "gap": null,
+      "sourceBytes": 56761,
+      "toResponder": 74621,
+      "code": 5378,
+      "requests": 2,
+      "timeToFirst": 5792,
+      "fromLast": 979,
+      "callsSpan": 8996,
+      "seen": true,
+      "display": [
+        {
+          "at": 1009,
+          "live": 1,
+          "counts": [
+            11
+          ],
+          "cells": 0,
+          "overflow": 0
+        },
+        {
+          "at": 1629,
+          "live": 1,
+          "counts": [
+            11
+          ],
+          "cells": 0,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "n": 301,
+      "block": 1,
+      "kind": "e7",
+      "route": "direct",
+      "warm": true,
+      "thread": "1eba5972250880854153d269dc1b0ca761574e12848bd1df14aa39ad527a545b",
+      "turn": "53740d1f691e5182b67634201b4c67426b8cb02290429d0b88f902d7c329bebc",
+      "permissions": "1d03b88071e6cbeafbb1d6b1ef477ca6b630a39341e73f0c74f800c0b4b8057d",
+      "wall": 9242,
+      "host": 8868,
+      "tools": 11,
+      "peak": 11,
+      "gap": null,
+      "sourceBytes": 56761,
+      "toResponder": 74621,
+      "code": 5378,
+      "requests": 2,
+      "timeToFirst": 968,
+      "fromLast": 944,
+      "callsSpan": 7330,
+      "seen": true,
+      "display": [
+        {
+          "at": 746,
+          "live": 1,
+          "counts": [
+            22
+          ],
+          "cells": 0,
+          "overflow": 0
+        },
+        {
+          "at": 1484,
+          "live": 1,
+          "counts": [
+            22
+          ],
+          "cells": 0,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "n": 302,
+      "block": 1,
+      "kind": "kns",
+      "route": "direct",
+      "warm": false,
+      "thread": "5fb8710551d8bdc344ecdadc963c3d14d95474fba8516bc8d24de852435a22ab",
+      "turn": "12507f78b56a9754bc7a2381f2c05227167f1a92a73149feb7b13191d47c51b6",
+      "permissions": "1d03b88071e6cbeafbb1d6b1ef477ca6b630a39341e73f0c74f800c0b4b8057d",
+      "wall": 35905,
+      "host": 12956,
+      "tools": 4,
+      "peak": 3,
+      "gap": 119,
+      "sourceBytes": 38786,
+      "toResponder": 40529,
+      "code": 1623,
+      "requests": 3,
+      "timeToFirst": 23469,
+      "fromLast": 196,
+      "callsSpan": 12240,
+      "seen": true,
+      "display": [
+        {
+          "at": 739,
+          "live": 1,
+          "counts": [
+            1
+          ],
+          "cells": 0,
+          "overflow": 0
+        },
+        {
+          "at": 1350,
+          "live": 1,
+          "counts": [
+            1
+          ],
+          "cells": 0,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "n": 302,
+      "block": 1,
+      "kind": "kns",
+      "route": "direct",
+      "warm": true,
+      "thread": "5fb8710551d8bdc344ecdadc963c3d14d95474fba8516bc8d24de852435a22ab",
+      "turn": "5ac6dbd067d3c17ffcf05c4e2ab858017b2e7c592d95e47c38bc1b4bbc6879bd",
+      "permissions": "1d03b88071e6cbeafbb1d6b1ef477ca6b630a39341e73f0c74f800c0b4b8057d",
+      "wall": 3928,
+      "host": 3587,
+      "tools": 4,
+      "peak": 3,
+      "gap": 173,
+      "sourceBytes": 38786,
+      "toResponder": 40528,
+      "code": 1623,
+      "requests": 3,
+      "timeToFirst": 576,
+      "fromLast": 215,
+      "callsSpan": 3137,
+      "seen": true,
+      "display": [
+        {
+          "at": 787,
+          "live": 1,
+          "counts": [
+            1
+          ],
+          "cells": 0,
+          "overflow": 0
+        },
+        {
+          "at": 1406,
+          "live": 1,
+          "counts": [
+            1
+          ],
+          "cells": 0,
+          "overflow": 0
+        },
+        {
+          "at": 2042,
+          "live": 1,
+          "counts": [
+            1
+          ],
+          "cells": 0,
+          "overflow": 0
+        },
+        {
+          "at": 3123,
+          "live": 1,
+          "counts": [
+            1
+          ],
+          "cells": 0,
+          "overflow": 0
+        },
+        {
+          "at": 3839,
+          "live": 1,
+          "counts": [
+            1
+          ],
+          "cells": 0,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "n": 303,
+      "block": 1,
+      "kind": "kns",
+      "route": "cell",
+      "warm": false,
+      "thread": "7586da46003c7e61d87d0fd3c86b4e95043df42f51d7a78f0badefd56e6e1368",
+      "turn": "9584dccb8f3a242bc5b8330f73bd43301f9bc6fcbc3dee8853a319cbf9621529",
+      "permissions": "1d03b88071e6cbeafbb1d6b1ef477ca6b630a39341e73f0c74f800c0b4b8057d",
+      "wall": 51360,
+      "host": 25206,
+      "tools": 4,
+      "peak": 3,
+      "gap": 30,
+      "sourceBytes": 38786,
+      "toResponder": 729,
+      "code": 5210,
+      "requests": 2,
+      "timeToFirst": 28068,
+      "fromLast": 222,
+      "callsSpan": 23070,
+      "seen": true,
+      "display": [
+        {
+          "at": 835,
+          "live": 1,
+          "counts": [
+            1
+          ],
+          "cells": 1,
+          "overflow": 0
+        },
+        {
+          "at": 1435,
+          "live": 1,
+          "counts": [
+            1
+          ],
+          "cells": 1,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "n": 303,
+      "block": 1,
+      "kind": "kns",
+      "route": "cell",
+      "warm": true,
+      "thread": "7586da46003c7e61d87d0fd3c86b4e95043df42f51d7a78f0badefd56e6e1368",
+      "turn": "51a8261f6f954beed983fd621ca5805951fd083509150c2071086c3ee19d65ae",
+      "permissions": "1d03b88071e6cbeafbb1d6b1ef477ca6b630a39341e73f0c74f800c0b4b8057d",
+      "wall": 4158,
+      "host": 3924,
+      "tools": 4,
+      "peak": 3,
+      "gap": 70,
+      "sourceBytes": 38784,
+      "toResponder": 728,
+      "code": 5210,
+      "requests": 2,
+      "timeToFirst": 542,
+      "fromLast": 463,
+      "callsSpan": 3153,
+      "seen": true,
+      "display": [
+        {
+          "at": 1019,
+          "live": 1,
+          "counts": [
+            1,
+            1
+          ],
+          "cells": 2,
+          "overflow": 0
+        },
+        {
+          "at": 1696,
+          "live": 1,
+          "counts": [
+            1,
+            1
+          ],
+          "cells": 2,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "n": 304,
+      "block": 2,
+      "kind": "kns",
+      "route": "cell",
+      "warm": false,
+      "thread": "ea9cd1526087f3b8e9d42ef4a75cddac5003bee064f4c89681ac0ae458a23647",
+      "turn": "e836e64db1c091adbd1e4c07caf34892f68eeb639b84f0de195ff2590d2c70fe",
+      "permissions": "1d03b88071e6cbeafbb1d6b1ef477ca6b630a39341e73f0c74f800c0b4b8057d",
+      "wall": 23572,
+      "host": 7772,
+      "tools": 4,
+      "peak": 3,
+      "gap": 69,
+      "sourceBytes": 38786,
+      "toResponder": 726,
+      "code": 5210,
+      "requests": 2,
+      "timeToFirst": 16915,
+      "fromLast": 206,
+      "callsSpan": 6451,
+      "seen": true,
+      "display": [
+        {
+          "at": 759,
+          "live": 1,
+          "counts": [
+            1
+          ],
+          "cells": 1,
+          "overflow": 0
+        },
+        {
+          "at": 1371,
+          "live": 1,
+          "counts": [
+            1
+          ],
+          "cells": 1,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "n": 304,
+      "block": 2,
+      "kind": "kns",
+      "route": "cell",
+      "warm": true,
+      "thread": "ea9cd1526087f3b8e9d42ef4a75cddac5003bee064f4c89681ac0ae458a23647",
+      "turn": "285a4569a2dd61dceeebd1f9816378e969fd724f080a235cd87f8405c8b7b2bd",
+      "permissions": "1d03b88071e6cbeafbb1d6b1ef477ca6b630a39341e73f0c74f800c0b4b8057d",
+      "wall": 2904,
+      "host": 2585,
+      "tools": 4,
+      "peak": 3,
+      "gap": 62,
+      "sourceBytes": 38786,
+      "toResponder": 728,
+      "code": 5210,
+      "requests": 2,
+      "timeToFirst": 524,
+      "fromLast": 173,
+      "callsSpan": 2207,
+      "seen": true,
+      "display": [
+        {
+          "at": 734,
+          "live": 1,
+          "counts": [
+            1,
+            1
+          ],
+          "cells": 2,
+          "overflow": 0
+        },
+        {
+          "at": 1382,
+          "live": 1,
+          "counts": [
+            1,
+            1
+          ],
+          "cells": 2,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "n": 305,
+      "block": 2,
+      "kind": "kns",
+      "route": "direct",
+      "warm": false,
+      "thread": "85d6ae7998fde5595417f73f5ad47375348d8c32d1cc4d7e81e664d848b5ad23",
+      "turn": "58663f011a1ed553256066afc3e2edf4011ca5a2d809b08da6ba529aa66cdf84",
+      "permissions": "1d03b88071e6cbeafbb1d6b1ef477ca6b630a39341e73f0c74f800c0b4b8057d",
+      "wall": 36777,
+      "host": 15900,
+      "tools": 4,
+      "peak": 3,
+      "gap": 126,
+      "sourceBytes": 38786,
+      "toResponder": 40530,
+      "code": 1623,
+      "requests": 3,
+      "timeToFirst": 21946,
+      "fromLast": 210,
+      "callsSpan": 14621,
+      "seen": true,
+      "display": [
+        {
+          "at": 749,
+          "live": 1,
+          "counts": [
+            1
+          ],
+          "cells": 0,
+          "overflow": 0
+        },
+        {
+          "at": 1349,
+          "live": 1,
+          "counts": [
+            1
+          ],
+          "cells": 0,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "n": 305,
+      "block": 2,
+      "kind": "kns",
+      "route": "direct",
+      "warm": true,
+      "thread": "85d6ae7998fde5595417f73f5ad47375348d8c32d1cc4d7e81e664d848b5ad23",
+      "turn": "64c51937bae1411aac764dcd6e60f26e178acab34376cdd0beba424ab075a0d2",
+      "permissions": "1d03b88071e6cbeafbb1d6b1ef477ca6b630a39341e73f0c74f800c0b4b8057d",
+      "wall": 4871,
+      "host": 4495,
+      "tools": 4,
+      "peak": 3,
+      "gap": 281,
+      "sourceBytes": 38786,
+      "toResponder": 40528,
+      "code": 1623,
+      "requests": 3,
+      "timeToFirst": 709,
+      "fromLast": 198,
+      "callsSpan": 3964,
+      "seen": true,
+      "display": [
+        {
+          "at": 755,
+          "live": 1,
+          "counts": [
+            1
+          ],
+          "cells": 0,
+          "overflow": 0
+        },
+        {
+          "at": 1355,
+          "live": 1,
+          "counts": [
+            1
+          ],
+          "cells": 0,
+          "overflow": 0
+        },
+        {
+          "at": 1999,
+          "live": 1,
+          "counts": [
+            1
+          ],
+          "cells": 0,
+          "overflow": 0
+        },
+        {
+          "at": 2669,
+          "live": 1,
+          "counts": [
+            1
+          ],
+          "cells": 0,
+          "overflow": 0
+        },
+        {
+          "at": 3306,
+          "live": 1,
+          "counts": [
+            1
+          ],
+          "cells": 0,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "n": 306,
+      "block": 2,
+      "kind": "e7",
+      "route": "direct",
+      "warm": false,
+      "thread": "d323fbf48c146100c3ef4d8ae08d3759b814566ebc07a0176bd57d32475e6d69",
+      "turn": "b44bc6c84b5ee9baa07ac92d60a13c06a3f42692ffc8f73eb8ff613a75dbd55d",
+      "permissions": "1d03b88071e6cbeafbb1d6b1ef477ca6b630a39341e73f0c74f800c0b4b8057d",
+      "wall": 8948,
+      "host": 7019,
+      "tools": 11,
+      "peak": 11,
+      "gap": null,
+      "sourceBytes": 56761,
+      "toResponder": 74722,
+      "code": 5378,
+      "requests": 2,
+      "timeToFirst": 2835,
+      "fromLast": 692,
+      "callsSpan": 5421,
+      "seen": true,
+      "display": [
+        {
+          "at": 731,
+          "live": 1,
+          "counts": [
+            11
+          ],
+          "cells": 0,
+          "overflow": 0
+        },
+        {
+          "at": 1338,
+          "live": 1,
+          "counts": [
+            11
+          ],
+          "cells": 0,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "n": 306,
+      "block": 2,
+      "kind": "e7",
+      "route": "direct",
+      "warm": true,
+      "thread": "d323fbf48c146100c3ef4d8ae08d3759b814566ebc07a0176bd57d32475e6d69",
+      "turn": "2ced73b87fc60f047403ce979bc502a7640d43dc7a29ad6c80546ada360f86ac",
+      "permissions": "1d03b88071e6cbeafbb1d6b1ef477ca6b630a39341e73f0c74f800c0b4b8057d",
+      "wall": 8367,
+      "host": 8126,
+      "tools": 11,
+      "peak": 11,
+      "gap": null,
+      "sourceBytes": 56761,
+      "toResponder": 74621,
+      "code": 5378,
+      "requests": 2,
+      "timeToFirst": 798,
+      "fromLast": 686,
+      "callsSpan": 6883,
+      "seen": true,
+      "display": [
+        {
+          "at": 783,
+          "live": 1,
+          "counts": [
+            22
+          ],
+          "cells": 0,
+          "overflow": 0
+        },
+        {
+          "at": 1376,
+          "live": 1,
+          "counts": [
+            22
+          ],
+          "cells": 0,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "n": 307,
+      "block": 2,
+      "kind": "e7",
+      "route": "cell",
+      "warm": false,
+      "thread": "65542bb5662388d6f51d880e70d9dde28f78b0ad9b452e0f83256a971f569a30",
+      "turn": "9405091e39d698e8cace6a801ed08036783241e8b85de4ca59fa3ed161dddc79",
+      "permissions": "1d03b88071e6cbeafbb1d6b1ef477ca6b630a39341e73f0c74f800c0b4b8057d",
+      "wall": 7906,
+      "host": 6032,
+      "tools": 2,
+      "peak": 2,
+      "gap": null,
+      "sourceBytes": 56761,
+      "toResponder": 1339,
+      "code": 6041,
+      "requests": 2,
+      "timeToFirst": 3114,
+      "fromLast": 657,
+      "callsSpan": 4135,
+      "seen": true,
+      "display": [
+        {
+          "at": 860,
+          "live": 1,
+          "counts": [
+            2
+          ],
+          "cells": 1,
+          "overflow": 0
+        },
+        {
+          "at": 1501,
+          "live": 1,
+          "counts": [
+            2
+          ],
+          "cells": 1,
+          "overflow": 0
+        },
+        {
+          "at": 2166,
+          "live": 1,
+          "counts": [
+            2
+          ],
+          "cells": 1,
+          "overflow": 0
+        },
+        {
+          "at": 2791,
+          "live": 1,
+          "counts": [
+            2
+          ],
+          "cells": 1,
+          "overflow": 0
+        },
+        {
+          "at": 3426,
+          "live": 1,
+          "counts": [
+            2
+          ],
+          "cells": 1,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "n": 307,
+      "block": 2,
+      "kind": "e7",
+      "route": "cell",
+      "warm": true,
+      "thread": "65542bb5662388d6f51d880e70d9dde28f78b0ad9b452e0f83256a971f569a30",
+      "turn": "1e70f5cbb151297b641c36985316fe3bcc30ad439d8ecbf5a01d68a092ce4ad6",
+      "permissions": "1d03b88071e6cbeafbb1d6b1ef477ca6b630a39341e73f0c74f800c0b4b8057d",
+      "wall": 4817,
+      "host": 4303,
+      "tools": 2,
+      "peak": 2,
+      "gap": null,
+      "sourceBytes": 56761,
+      "toResponder": 1339,
+      "code": 6041,
+      "requests": 2,
+      "timeToFirst": 1684,
+      "fromLast": 221,
+      "callsSpan": 2912,
+      "seen": true,
+      "display": [
+        {
+          "at": 748,
+          "live": 1,
+          "counts": [
+            2,
+            2
+          ],
+          "cells": 2,
+          "overflow": 0
+        },
+        {
+          "at": 1370,
+          "live": 1,
+          "counts": [
+            2,
+            2
+          ],
+          "cells": 2,
+          "overflow": 0
+        },
+        {
+          "at": 1998,
+          "live": 1,
+          "counts": [
+            2,
+            2
+          ],
+          "cells": 2,
+          "overflow": 0
+        },
+        {
+          "at": 2647,
+          "live": 1,
+          "counts": [
+            2,
+            2
+          ],
+          "cells": 2,
+          "overflow": 0
+        },
+        {
+          "at": 3263,
+          "live": 1,
+          "counts": [
+            2,
+            2
+          ],
+          "cells": 2,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "n": 308,
+      "block": 3,
+      "kind": "e7",
+      "route": "cell",
+      "warm": false,
+      "thread": "45bf59f3999027b5901e00e7dc82b97a3d429aa677426d336ac770dca45cd5f1",
+      "turn": "b29fec3e34efdd9cd68dce388e7fbdea8c253924bdc516081dd0b3d2b63efc61",
+      "permissions": "1d03b88071e6cbeafbb1d6b1ef477ca6b630a39341e73f0c74f800c0b4b8057d",
+      "wall": 9583,
+      "host": 6803,
+      "tools": 2,
+      "peak": 2,
+      "gap": null,
+      "sourceBytes": 56761,
+      "toResponder": 1339,
+      "code": 6041,
+      "requests": 2,
+      "timeToFirst": 5353,
+      "fromLast": 401,
+      "callsSpan": 3829,
+      "seen": true,
+      "display": [
+        {
+          "at": 910,
+          "live": 1,
+          "counts": [
+            2
+          ],
+          "cells": 1,
+          "overflow": 0
+        },
+        {
+          "at": 1732,
+          "live": 1,
+          "counts": [
+            2
+          ],
+          "cells": 1,
+          "overflow": 0
+        },
+        {
+          "at": 2388,
+          "live": 1,
+          "counts": [
+            2
+          ],
+          "cells": 1,
+          "overflow": 0
+        },
+        {
+          "at": 3042,
+          "live": 1,
+          "counts": [
+            2
+          ],
+          "cells": 1,
+          "overflow": 0
+        },
+        {
+          "at": 3768,
+          "live": 1,
+          "counts": [
+            2
+          ],
+          "cells": 1,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "n": 308,
+      "block": 3,
+      "kind": "e7",
+      "route": "cell",
+      "warm": true,
+      "thread": "45bf59f3999027b5901e00e7dc82b97a3d429aa677426d336ac770dca45cd5f1",
+      "turn": "cfe582907988c81435a7cdc03ffb9cd07232c441054770257c655a5140439aa4",
+      "permissions": "1d03b88071e6cbeafbb1d6b1ef477ca6b630a39341e73f0c74f800c0b4b8057d",
+      "wall": 4833,
+      "host": 4095,
+      "tools": 2,
+      "peak": 2,
+      "gap": null,
+      "sourceBytes": 56761,
+      "toResponder": 1339,
+      "code": 6041,
+      "requests": 2,
+      "timeToFirst": 1093,
+      "fromLast": 202,
+      "callsSpan": 3538,
+      "seen": true,
+      "display": [
+        {
+          "at": 757,
+          "live": 1,
+          "counts": [
+            2,
+            2
+          ],
+          "cells": 2,
+          "overflow": 0
+        },
+        {
+          "at": 1395,
+          "live": 1,
+          "counts": [
+            2,
+            2
+          ],
+          "cells": 2,
+          "overflow": 0
+        },
+        {
+          "at": 2041,
+          "live": 1,
+          "counts": [
+            2,
+            2
+          ],
+          "cells": 2,
+          "overflow": 0
+        },
+        {
+          "at": 2649,
+          "live": 1,
+          "counts": [
+            2,
+            2
+          ],
+          "cells": 2,
+          "overflow": 0
+        },
+        {
+          "at": 3290,
+          "live": 1,
+          "counts": [
+            2,
+            2
+          ],
+          "cells": 2,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "n": 309,
+      "block": 3,
+      "kind": "e7",
+      "route": "direct",
+      "warm": false,
+      "thread": "5f90b7c1d06e8ffc3f07ec25c1ce7012f92bc4c00a9ed3b4581982fea9d19770",
+      "turn": "3586f4147390968cc0dbacb960866c03afd139cb7a701380e409a373ad3ddf5b",
+      "permissions": "1d03b88071e6cbeafbb1d6b1ef477ca6b630a39341e73f0c74f800c0b4b8057d",
+      "wall": 21469,
+      "host": 14326,
+      "tools": 11,
+      "peak": 11,
+      "gap": null,
+      "sourceBytes": 56761,
+      "toResponder": 74630,
+      "code": 5378,
+      "requests": 2,
+      "timeToFirst": 8497,
+      "fromLast": 1405,
+      "callsSpan": 11567,
+      "seen": true,
+      "display": [
+        {
+          "at": 886,
+          "live": 1,
+          "counts": [
+            11
+          ],
+          "cells": 0,
+          "overflow": 0
+        },
+        {
+          "at": 1561,
+          "live": 1,
+          "counts": [
+            11
+          ],
+          "cells": 0,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "n": 309,
+      "block": 3,
+      "kind": "e7",
+      "route": "direct",
+      "warm": true,
+      "thread": "5f90b7c1d06e8ffc3f07ec25c1ce7012f92bc4c00a9ed3b4581982fea9d19770",
+      "turn": "c599ed1a88dc74e403c68fa8f463109c84560ed4bc097dcf0a5749ca092b1d8d",
+      "permissions": "1d03b88071e6cbeafbb1d6b1ef477ca6b630a39341e73f0c74f800c0b4b8057d",
+      "wall": 10718,
+      "host": 10254,
+      "tools": 11,
+      "peak": 11,
+      "gap": null,
+      "sourceBytes": 56761,
+      "toResponder": 74621,
+      "code": 5378,
+      "requests": 2,
+      "timeToFirst": 1305,
+      "fromLast": 750,
+      "callsSpan": 8663,
+      "seen": true,
+      "display": [
+        {
+          "at": 745,
+          "live": 1,
+          "counts": [
+            22
+          ],
+          "cells": 0,
+          "overflow": 0
+        },
+        {
+          "at": 1569,
+          "live": 1,
+          "counts": [
+            22
+          ],
+          "cells": 0,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "n": 310,
+      "block": 3,
+      "kind": "kns",
+      "route": "direct",
+      "warm": false,
+      "thread": "cd3a9e5a6c6e83440f44e687f3e61894e9d285bbb82b8f01f130f43927af73e2",
+      "turn": "278ba002c25293776528601b624fd38aa031867c55f076d99c84236ca87f1a06",
+      "permissions": "1d03b88071e6cbeafbb1d6b1ef477ca6b630a39341e73f0c74f800c0b4b8057d",
+      "wall": 27574,
+      "host": 14969,
+      "tools": 4,
+      "peak": 3,
+      "gap": 104,
+      "sourceBytes": 38785,
+      "toResponder": 40529,
+      "code": 1623,
+      "requests": 3,
+      "timeToFirst": 13499,
+      "fromLast": 150,
+      "callsSpan": 13925,
+      "seen": true,
+      "display": [
+        {
+          "at": 774,
+          "live": 1,
+          "counts": [
+            1
+          ],
+          "cells": 0,
+          "overflow": 0
+        },
+        {
+          "at": 1379,
+          "live": 1,
+          "counts": [
+            1
+          ],
+          "cells": 0,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "n": 310,
+      "block": 3,
+      "kind": "kns",
+      "route": "direct",
+      "warm": true,
+      "thread": "cd3a9e5a6c6e83440f44e687f3e61894e9d285bbb82b8f01f130f43927af73e2",
+      "turn": "7e8618db4393bdda2ebdbd3a1ff7641994b10159b100eb5d6cf9168718c364a7",
+      "permissions": "1d03b88071e6cbeafbb1d6b1ef477ca6b630a39341e73f0c74f800c0b4b8057d",
+      "wall": 3668,
+      "host": 3237,
+      "tools": 4,
+      "peak": 3,
+      "gap": 163,
+      "sourceBytes": 38785,
+      "toResponder": 40527,
+      "code": 1623,
+      "requests": 3,
+      "timeToFirst": 646,
+      "fromLast": 152,
+      "callsSpan": 2870,
+      "seen": true,
+      "display": [
+        {
+          "at": 741,
+          "live": 1,
+          "counts": [
+            1
+          ],
+          "cells": 0,
+          "overflow": 0
+        },
+        {
+          "at": 1440,
+          "live": 1,
+          "counts": [
+            1
+          ],
+          "cells": 0,
+          "overflow": 0
+        },
+        {
+          "at": 2041,
+          "live": 1,
+          "counts": [
+            1
+          ],
+          "cells": 0,
+          "overflow": 0
+        },
+        {
+          "at": 2652,
+          "live": 1,
+          "counts": [
+            1
+          ],
+          "cells": 0,
+          "overflow": 0
+        },
+        {
+          "at": 3276,
+          "live": 1,
+          "counts": [
+            1
+          ],
+          "cells": 0,
+          "overflow": 0
+        }
+      ]
+    }
+  ],
+  "failures": [
+    {
+      "n": 311,
+      "block": 3,
+      "kind": "kns",
+      "arm": "cell",
+      "receipt": "37cdf5678ebdc870c927d5e9500f67c3b2c8f78846a4ee06bfcb4dac4e8917c4",
+      "error": "AssertionError: ",
+      "submitted": [],
+      "responderRequests": 0,
+      "observer": "ae2cbd84ee75d117eb8c0ba30d3e658a7c68c8a1fabcee6d453e0db7759428a4",
+      "reason": "AssertionError [ERR_ASSERTION]: Не получена контрольная фраза",
+      "pidExited": true
+    },
+    {
+      "n": 312,
+      "block": 4,
+      "kind": "kns",
+      "arm": "cell",
+      "receipt": "ba4509c9b8dd316469be3bdaed9fe1a0030d23f712aab868e6c9368804874d7d",
+      "error": "AssertionError: ",
+      "submitted": [],
+      "responderRequests": 0,
+      "observer": "2015e28b9250427b9851f45fe65328526d57cf6dccd78afff3004073e6e88311",
+      "reason": "AssertionError [ERR_ASSERTION]: Не получена контрольная фраза",
+      "pidExited": true
+    }
+  ],
+  "delays": [
+    {
+      "n": 304,
+      "evidence": "419d5e0eb4a5aff5e75a3ee2e39514e522ef756bc3262357b7f8914e68e93bab"
+    },
+    {
+      "n": 309,
+      "evidence": "571b9b9f057f39ae770aec258c69a7beb86f5b61b9bb62be290ff3bb17df0aaa"
+    }
+  ],
+  "missing": [
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320,
+    321,
+    322,
+    323,
+    324,
+    325,
+    326,
+    327,
+    328,
+    329,
+    330,
+    331,
+    332,
+    333,
+    334,
+    335,
+    336,
+    337,
+    338,
+    339
+  ],
+  "complete": false,
+  "results": {
+    "kns": {
+      "wall": {
+        "pairs": 4,
+        "clusters": 2,
+        "clock": "wall",
+        "base": {
+          "n": 4,
+          "median": 20388.0,
+          "p90": 36777,
+          "min": 3928,
+          "max": 36777
+        },
+        "proposed": {
+          "n": 4,
+          "median": 13865.0,
+          "p90": 51360,
+          "min": 2904,
+          "max": 51360
+        },
+        "gain": 0.15025098010483945,
+        "interval": [
+          -0.24449770709138252,
+          0.38143722472730063
+        ],
+        "p90Ratio": 1.396525002039318,
+        "speed": false,
+        "wins": 2,
+        "winsCold": 1,
+        "winsWarm": 1,
+        "cold": -0.03569275549978129,
+        "warm": 0.1726322731356994,
+        "absDiff": [
+          -15455,
+          -230,
+          13205,
+          1967
+        ]
+      },
+      "host": {
+        "pairs": 4,
+        "clusters": 2,
+        "clock": "host",
+        "base": {
+          "n": 4,
+          "median": 8725.5,
+          "p90": 15900,
+          "min": 3587,
+          "max": 15900
+        },
+        "proposed": {
+          "n": 4,
+          "median": 5848.0,
+          "p90": 25206,
+          "min": 2585,
+          "max": 25206
+        },
+        "gain": 0.16548309880600232,
+        "interval": [
+          -0.5197291245796607,
+          0.46805577126226905
+        ],
+        "p90Ratio": 1.5852830188679246,
+        "speed": false,
+        "wins": 2,
+        "winsCold": 1,
+        "winsWarm": 1,
+        "cold": -0.21715645212339396,
+        "warm": 0.16548309880600232,
+        "absDiff": [
+          -12250,
+          -337,
+          8128,
+          1910
+        ]
+      },
+      "routes": {
+        "direct": {
+          "toResponder": {
+            "n": 4,
+            "median": 40528.5,
+            "p90": 40530,
+            "min": 40528,
+            "max": 40530
+          },
+          "code": {
+            "n": 4,
+            "median": 1623.0,
+            "p90": 1623,
+            "min": 1623,
+            "max": 1623
+          },
+          "requests": {
+            "n": 4,
+            "median": 3.0,
+            "p90": 3,
+            "min": 3,
+            "max": 3
+          },
+          "tools": {
+            "n": 4,
+            "median": 4.0,
+            "p90": 4,
+            "min": 4,
+            "max": 4
+          },
+          "peak": {
+            "n": 4,
+            "median": 3.0,
+            "p90": 3,
+            "min": 3,
+            "max": 3
+          },
+          "wall": {
+            "n": 4,
+            "median": 20388.0,
+            "p90": 36777,
+            "min": 3928,
+            "max": 36777
+          },
+          "callsSpan": {
+            "n": 4,
+            "median": 8102.0,
+            "p90": 14621,
+            "min": 3137,
+            "max": 14621
+          },
+          "sourceBytes": {
+            "n": 4,
+            "median": 38786.0,
+            "p90": 38786,
+            "min": 38786,
+            "max": 38786
+          },
+          "timeToFirst": {
+            "n": 4,
+            "median": 11327.5,
+            "p90": 23469,
+            "min": 576,
+            "max": 23469
+          },
+          "fromLast": {
+            "n": 4,
+            "median": 204.0,
+            "p90": 215,
+            "min": 196,
+            "max": 215
+          }
+        },
+        "cell": {
+          "toResponder": {
+            "n": 4,
+            "median": 728.0,
+            "p90": 729,
+            "min": 726,
+            "max": 729
+          },
+          "code": {
+            "n": 4,
+            "median": 5210.0,
+            "p90": 5210,
+            "min": 5210,
+            "max": 5210
+          },
+          "requests": {
+            "n": 4,
+            "median": 2.0,
+            "p90": 2,
+            "min": 2,
+            "max": 2
+          },
+          "tools": {
+            "n": 4,
+            "median": 4.0,
+            "p90": 4,
+            "min": 4,
+            "max": 4
+          },
+          "peak": {
+            "n": 4,
+            "median": 3.0,
+            "p90": 3,
+            "min": 3,
+            "max": 3
+          },
+          "wall": {
+            "n": 4,
+            "median": 13865.0,
+            "p90": 51360,
+            "min": 2904,
+            "max": 51360
+          },
+          "callsSpan": {
+            "n": 4,
+            "median": 4802.0,
+            "p90": 23070,
+            "min": 2207,
+            "max": 23070
+          },
+          "sourceBytes": {
+            "n": 4,
+            "median": 38786.0,
+            "p90": 38786,
+            "min": 38784,
+            "max": 38786
+          },
+          "timeToFirst": {
+            "n": 4,
+            "median": 8728.5,
+            "p90": 28068,
+            "min": 524,
+            "max": 28068
+          },
+          "fromLast": {
+            "n": 4,
+            "median": 214.0,
+            "p90": 463,
+            "min": 173,
+            "max": 463
+          }
+        }
+      }
+    },
+    "e7": {
+      "wall": {
+        "pairs": 6,
+        "clusters": 3,
+        "clock": "wall",
+        "base": {
+          "n": 6,
+          "median": 9980.0,
+          "p90": 21469,
+          "min": 8367,
+          "max": 21469
+        },
+        "proposed": {
+          "n": 6,
+          "median": 6641.0,
+          "p90": 9583,
+          "min": 4817,
+          "max": 9583
+        },
+        "gain": 0.45261354567074613,
+        "interval": [
+          0.27036824425565686,
+          0.5513558973069751
+        ],
+        "p90Ratio": 0.446364525595044,
+        "speed": false,
+        "wins": 6,
+        "winsCold": 3,
+        "winsWarm": 3,
+        "cold": 0.4809412063169912,
+        "warm": 0.42428588502450104,
+        "absDiff": [
+          7583,
+          3866,
+          1042,
+          3550,
+          11886,
+          5885
+        ]
+      },
+      "host": {
+        "pairs": 6,
+        "clusters": 3,
+        "clock": "host",
+        "base": {
+          "n": 6,
+          "median": 9561.0,
+          "p90": 14326,
+          "min": 7019,
+          "max": 14326
+        },
+        "proposed": {
+          "n": 6,
+          "median": 4393.0,
+          "p90": 6803,
+          "min": 4095,
+          "max": 6803
+        },
+        "gain": 0.5166241078372791,
+        "interval": [
+          0.3055417476076766,
+          0.5628863935474928
+        ],
+        "p90Ratio": 0.4748708641630602,
+        "speed": false,
+        "wins": 6,
+        "winsCold": 3,
+        "winsWarm": 3,
+        "cold": 0.5251291358369399,
+        "warm": 0.5081190798376184,
+        "absDiff": [
+          6996,
+          4506,
+          987,
+          3823,
+          7523,
+          6159
+        ]
+      },
+      "routes": {
+        "direct": {
+          "toResponder": {
+            "n": 6,
+            "median": 74621.0,
+            "p90": 74722,
+            "min": 74621,
+            "max": 74722
+          },
+          "code": {
+            "n": 6,
+            "median": 5378.0,
+            "p90": 5378,
+            "min": 5378,
+            "max": 5378
+          },
+          "requests": {
+            "n": 6,
+            "median": 2.0,
+            "p90": 2,
+            "min": 2,
+            "max": 2
+          },
+          "tools": {
+            "n": 6,
+            "median": 11.0,
+            "p90": 11,
+            "min": 11,
+            "max": 11
+          },
+          "peak": {
+            "n": 6,
+            "median": 11.0,
+            "p90": 11,
+            "min": 11,
+            "max": 11
+          },
+          "wall": {
+            "n": 6,
+            "median": 9980.0,
+            "p90": 21469,
+            "min": 8367,
+            "max": 21469
+          },
+          "callsSpan": {
+            "n": 6,
+            "median": 7996.5,
+            "p90": 11567,
+            "min": 5421,
+            "max": 11567
+          },
+          "sourceBytes": {
+            "n": 6,
+            "median": 56761.0,
+            "p90": 56761,
+            "min": 56761,
+            "max": 56761
+          },
+          "timeToFirst": {
+            "n": 6,
+            "median": 2070.0,
+            "p90": 8497,
+            "min": 798,
+            "max": 8497
+          },
+          "fromLast": {
+            "n": 6,
+            "median": 847.0,
+            "p90": 1405,
+            "min": 686,
+            "max": 1405
+          }
+        },
+        "cell": {
+          "toResponder": {
+            "n": 6,
+            "median": 1339.0,
+            "p90": 1339,
+            "min": 1339,
+            "max": 1339
+          },
+          "code": {
+            "n": 6,
+            "median": 6041.0,
+            "p90": 6041,
+            "min": 6041,
+            "max": 6041
+          },
+          "requests": {
+            "n": 6,
+            "median": 2.0,
+            "p90": 2,
+            "min": 2,
+            "max": 2
+          },
+          "tools": {
+            "n": 6,
+            "median": 2.0,
+            "p90": 2,
+            "min": 2,
+            "max": 2
+          },
+          "peak": {
+            "n": 6,
+            "median": 2.0,
+            "p90": 2,
+            "min": 2,
+            "max": 2
+          },
+          "wall": {
+            "n": 6,
+            "median": 6641.0,
+            "p90": 9583,
+            "min": 4817,
+            "max": 9583
+          },
+          "callsSpan": {
+            "n": 6,
+            "median": 3368.5,
+            "p90": 4135,
+            "min": 2655,
+            "max": 4135
+          },
+          "sourceBytes": {
+            "n": 6,
+            "median": 56761.0,
+            "p90": 56761,
+            "min": 56761,
+            "max": 56761
+          },
+          "timeToFirst": {
+            "n": 6,
+            "median": 2517.5,
+            "p90": 5353,
+            "min": 1093,
+            "max": 5353
+          },
+          "fromLast": {
+            "n": 6,
+            "median": 328.5,
+            "p90": 657,
+            "min": 202,
+            "max": 657
+          }
+        }
+      }
+    }
+  },
+  "frozenWindows": 13,
+  "plannedWindows": 40,
+  "cohort": [
+    {
+      "block": 1,
+      "n": 300,
+      "route": "cell",
+      "kind": "e7"
+    },
+    {
+      "block": 1,
+      "n": 301,
+      "route": "direct",
+      "kind": "e7"
+    },
+    {
+      "block": 1,
+      "n": 302,
+      "route": "direct",
+      "kind": "kns"
+    },
+    {
+      "block": 1,
+      "n": 303,
+      "route": "cell",
+      "kind": "kns"
+    },
+    {
+      "block": 2,
+      "n": 304,
+      "route": "cell",
+      "kind": "kns"
+    },
+    {
+      "block": 2,
+      "n": 305,
+      "route": "direct",
+      "kind": "kns"
+    },
+    {
+      "block": 2,
+      "n": 306,
+      "route": "direct",
+      "kind": "e7"
+    },
+    {
+      "block": 2,
+      "n": 307,
+      "route": "cell",
+      "kind": "e7"
+    },
+    {
+      "block": 3,
+      "n": 308,
+      "route": "cell",
+      "kind": "e7"
+    },
+    {
+      "block": 3,
+      "n": 309,
+      "route": "direct",
+      "kind": "e7"
+    },
+    {
+      "block": 3,
+      "n": 310,
+      "route": "direct",
+      "kind": "kns"
+    },
+    {
+      "block": 3,
+      "n": 311,
+      "route": "cell",
+      "kind": "kns"
+    },
+    {
+      "block": 4,
+      "n": 312,
+      "route": "cell",
+      "kind": "kns"
+    },
+    {
+      "block": 4,
+      "n": 313,
+      "route": "direct",
+      "kind": "kns"
+    },
+    {
+      "block": 4,
+      "n": 314,
+      "route": "direct",
+      "kind": "e7"
+    },
+    {
+      "block": 4,
+      "n": 315,
+      "route": "cell",
+      "kind": "e7"
+    },
+    {
+      "block": 5,
+      "n": 316,
+      "route": "cell",
+      "kind": "e7"
+    },
+    {
+      "block": 5,
+      "n": 317,
+      "route": "direct",
+      "kind": "e7"
+    },
+    {
+      "block": 5,
+      "n": 318,
+      "route": "direct",
+      "kind": "kns"
+    },
+    {
+      "block": 5,
+      "n": 319,
+      "route": "cell",
+      "kind": "kns"
+    },
+    {
+      "block": 6,
+      "n": 320,
+      "route": "cell",
+      "kind": "kns"
+    },
+    {
+      "block": 6,
+      "n": 321,
+      "route": "direct",
+      "kind": "kns"
+    },
+    {
+      "block": 6,
+      "n": 322,
+      "route": "direct",
+      "kind": "e7"
+    },
+    {
+      "block": 6,
+      "n": 323,
+      "route": "cell",
+      "kind": "e7"
+    },
+    {
+      "block": 7,
+      "n": 324,
+      "route": "cell",
+      "kind": "e7"
+    },
+    {
+      "block": 7,
+      "n": 325,
+      "route": "direct",
+      "kind": "e7"
+    },
+    {
+      "block": 7,
+      "n": 326,
+      "route": "direct",
+      "kind": "kns"
+    },
+    {
+      "block": 7,
+      "n": 327,
+      "route": "cell",
+      "kind": "kns"
+    },
+    {
+      "block": 8,
+      "n": 328,
+      "route": "cell",
+      "kind": "kns"
+    },
+    {
+      "block": 8,
+      "n": 329,
+      "route": "direct",
+      "kind": "kns"
+    },
+    {
+      "block": 8,
+      "n": 330,
+      "route": "direct",
+      "kind": "e7"
+    },
+    {
+      "block": 8,
+      "n": 331,
+      "route": "cell",
+      "kind": "e7"
+    },
+    {
+      "block": 9,
+      "n": 332,
+      "route": "cell",
+      "kind": "e7"
+    },
+    {
+      "block": 9,
+      "n": 333,
+      "route": "direct",
+      "kind": "e7"
+    },
+    {
+      "block": 9,
+      "n": 334,
+      "route": "direct",
+      "kind": "kns"
+    },
+    {
+      "block": 9,
+      "n": 335,
+      "route": "cell",
+      "kind": "kns"
+    },
+    {
+      "block": 10,
+      "n": 336,
+      "route": "cell",
+      "kind": "kns"
+    },
+    {
+      "block": 10,
+      "n": 337,
+      "route": "direct",
+      "kind": "kns"
+    },
+    {
+      "block": 10,
+      "n": 338,
+      "route": "direct",
+      "kind": "e7"
+    },
+    {
+      "block": 10,
+      "n": 339,
+      "route": "cell",
+      "kind": "e7"
+    }
+  ],
+  "boundary": "After two consecutive UI timeouts before the first responder request. Later measurements kept as follow-up. No full performance claim for this slice."
+}

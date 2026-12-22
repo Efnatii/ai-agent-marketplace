@@ -1,0 +1,83 @@
+{
+  "test": "d79f5b9bb038f6e9d163afa897528114deecfbb185232389ff4672e723929c1a",
+  "index": "34f5a32e2c3c2a1e0e03ab27a5ef33627a42bc2a9131795f5f4f4ad5a6cc4cd0",
+  "node": "v24.24.0",
+  "vendor": "1.32.2",
+  "sdkLock": "2c745e2f36b87e7bc367e00b2cd32d618c0054d6d5fe5dffd431d29a59bb4ca8",
+  "flow": "eac73747ac388db5acd74e3bc42e4709b54eeaa69ac03defbe98f2c0839c5b2f",
+  "reader": "b29338e75aeb957b687aa8d1d0fa8eb738693e6beecb1a0317004abb1af29a02",
+  "client": "e938e7f412b7d2005668b66f56670d00ef1069cdc841713efd3856fe3c6361a0",
+  "cases": [
+    "one launch tool via official SDK",
+    "three overlapping client requests, then dependent Node",
+    "failed job retains the program stderr",
+    "partial failure retains the successful branch and prevents dependent work",
+    "independent verified stdout and stderr including split UTF-8",
+    "reader limit is enforced",
+    "two valid pages",
+    "reject skip",
+    "reject replay",
+    "reject job",
+    "reject origin",
+    "reject size",
+    "reject checksum",
+    "reject invalid",
+    "reject content",
+    "reject short",
+    "reject empty",
+    "reject stale",
+    "reject late",
+    "reject duplicate resources",
+    "unknown status is not success",
+    "reject switched job",
+    "empty tool error is still an error"
+  ],
+  "ok": true,
+  "called": [
+    [
+      "Сосчитать строки",
+      0,
+      33
+    ],
+    [
+      "Сосчитать столбцы",
+      0,
+      159
+    ],
+    [
+      "Проверить поправку",
+      0,
+      75
+    ],
+    [
+      "Дождаться расчёта",
+      34,
+      856
+    ],
+    [
+      "Дождаться расчёта",
+      75,
+      647
+    ],
+    [
+      "Дождаться расчёта",
+      159,
+      1289
+    ],
+    [
+      "Сложить три подтверждённых результата",
+      1448,
+      356
+    ]
+  ],
+  "streams": [
+    {
+      "bytes": 209021,
+      "sha": "2554e54776497602bc6db013b1e19b5ae986dd69c5555aa61beb56e9887053cf"
+    },
+    {
+      "bytes": 87000,
+      "sha": "20e4fee19fcb1003cfc1103a8196847911459e6bb5e74726fb2b4777fb891f95"
+    }
+  ]
+}

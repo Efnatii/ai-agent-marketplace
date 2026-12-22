@@ -1,0 +1,754 @@
+{
+  "earlierMatrix": "313327593ed2d6904f39656926b719b331b302a4e342c96811fcb5c39fb1c51e",
+  "entries": [
+    {
+      "n": 1,
+      "id": "E001",
+      "title": "Версия Native в подписанном App",
+      "prior": "accepted",
+      "source": [
+        "b5ef69a522111a5be77b27029366298891de41abe1e6d7f53cde37defd7a14f4"
+      ]
+    },
+    {
+      "n": 2,
+      "id": "E003",
+      "title": "Холодный запуск четырёх сред",
+      "prior": "accepted",
+      "source": [
+        "9d9efecd93ff845a24d80366425d4446aa3b4781f539c76a89e226101cecd238"
+      ]
+    },
+    {
+      "n": 3,
+      "id": "E005",
+      "title": "Диагностика неполной установки",
+      "prior": "accepted",
+      "source": [
+        "3080631204678a86c8d99c5ea46fc004638c2983b7c1fbe60dc7069e21a3a95e"
+      ]
+    },
+    {
+      "n": 4,
+      "id": "E006",
+      "title": "Вызов без stdout и stderr попадает в виджет",
+      "prior": "accepted",
+      "source": [
+        "0f33857bb71286edf5c5215f1adc103f5714f3ac4eaef2c93b769d53b1413ed7"
+      ]
+    },
+    {
+      "n": 5,
+      "id": "E007",
+      "title": "Пустой, неподтверждённый и недоступный результаты различимы",
+      "prior": "accepted",
+      "source": [
+        "05e11fc364ead73d1bc2533ebffbc45a82285c9cbf4956f2430f44d371bf6a8c"
+      ]
+    },
+    {
+      "n": 6,
+      "id": "E008",
+      "title": "Пустой результат сохраняет код и описание действия",
+      "prior": "accepted",
+      "source": [
+        "6df3965935497cfabad2712a1a5654bb5f3de8b07034ec48b338f084e13aaa05"
+      ]
+    },
+    {
+      "n": 7,
+      "id": "E009",
+      "title": "Подготовка kernel assets и запуск штатного `node_repl`",
+      "prior": "accepted",
+      "source": [
+        "f01c8f1889cd59940796100880f740c5ce68b1de6b26a45a19259910b19583b1"
+      ]
+    },
+    {
+      "n": 8,
+      "id": "E010",
+      "title": "Раздельный замер подготовки, очереди, работы ячейки и возврата результата",
+      "prior": "accepted",
+      "source": [
+        "dcc1e7f95a9eb9d5bb3ef0cbac38bf794fcaf6f4eebefc36c96b61eb12023197"
+      ]
+    },
+    {
+      "n": 9,
+      "id": "E011",
+      "title": "Восстановление рукопожатия после временного сбоя",
+      "prior": "accepted",
+      "source": [
+        "f01c8f1889cd59940796100880f740c5ce68b1de6b26a45a19259910b19583b1"
+      ]
+    },
+    {
+      "n": 10,
+      "id": "E012",
+      "title": "Накладные расходы одного короткого вызова",
+      "prior": "accepted",
+      "source": [
+        "45f11f2f519c2d5a0c2cb3ba9df9b788b8edc438bb2aa9cd8a6fd0777b7bd5e7"
+      ]
+    },
+    {
+      "n": 11,
+      "id": "E014",
+      "title": "Python-код и `.py` идут прямо в Python",
+      "prior": "accepted",
+      "source": [
+        "8df756077b19536dc9b574fc1e876d7c855f4e22127959d519d8b859fb1a7b74"
+      ]
+    },
+    {
+      "n": 12,
+      "id": "E015",
+      "title": "Командлеты и `.ps1` идут прямо в PowerShell",
+      "prior": "accepted",
+      "source": [
+        "8df756077b19536dc9b574fc1e876d7c855f4e22127959d519d8b859fb1a7b74"
+      ]
+    },
+    {
+      "n": 13,
+      "id": "E016",
+      "title": "Агент различает Bun и Node.js",
+      "prior": "accepted",
+      "source": [
+        "9fddf8bc42d52689650d057cd3c4380426ce670e2a8e5bfaf72c5c0f83cf90a3"
+      ]
+    },
+    {
+      "n": 14,
+      "id": "E017",
+      "title": "Обычная правка файла идёт через штатное редактирование",
+      "prior": "accepted",
+      "source": [
+        "5f80e15f7dae396c4acba1a21d83649ec9aa6a17c022a7fdfabc31b576b9067a"
+      ]
+    },
+    {
+      "n": 15,
+      "id": "E020",
+      "title": "Внешние программы запускаются напрямую из подходящего кода",
+      "prior": "accepted",
+      "source": [
+        "30cc0eb95af5cbd28329ddd07b195a23ee71c07499b82bdb74e6051cefdab8c0"
+      ]
+    },
+    {
+      "n": 16,
+      "id": "E021",
+      "title": "Поиск инструментов находит нужную среду",
+      "prior": "accepted",
+      "source": [
+        "8df756077b19536dc9b574fc1e876d7c855f4e22127959d519d8b859fb1a7b74"
+      ]
+    },
+    {
+      "n": 17,
+      "id": "E022",
+      "title": "Native виден агенту как общий вход для всех языков",
+      "prior": "accepted",
+      "source": [
+        "625648e61d2763ecbfa5503badf4f9e9982cfbcf3325fd73e5b0811c5ce05663"
+      ]
+    },
+    {
+      "n": 18,
+      "id": "E027",
+      "title": "Одиночная операция может идти доступным штатным маршрутом",
+      "prior": "accepted",
+      "source": [
+        "8df756077b19536dc9b574fc1e876d7c855f4e22127959d519d8b859fb1a7b74"
+      ]
+    },
+    {
+      "n": 19,
+      "id": "E028",
+      "title": "KOMPAS MCP выбирается на исходной задаче КНС",
+      "prior": "accepted",
+      "source": [
+        "94b7ce52adb81c35cabfb2d0bd5167ea2be7cbadadb666c8ff115c88aa5c8fd5"
+      ]
+    },
+    {
+      "n": 20,
+      "id": "E029",
+      "title": "Все включённые MCP доступны в новом чате",
+      "prior": "accepted",
+      "source": [
+        "9cc9012cd151ee09d90fbf27c41fb8529ec32a1f8140571bcb9ac04c51657ec4"
+      ]
+    },
+    {
+      "n": 21,
+      "id": "E030",
+      "title": "Все MCP доступны в продолженном чате и у субагента",
+      "prior": "accepted",
+      "source": [
+        "995bf3914569e1c3d2cb7ba6247a39b1fb9e579927bd7ac0219f92bf2e55978e"
+      ]
+    },
+    {
+      "n": 22,
+      "id": "E031",
+      "title": "Долгая ячейка Code Mode продолжается без повторного запуска",
+      "prior": "accepted",
+      "source": [
+        "a631c52425db51dd7325c18774b9aef84adad033ca29df38fd75aa1a7a57113f"
+      ]
+    },
+    {
+      "n": 23,
+      "id": "E035",
+      "title": "Bun JavaScript и TypeScript делят один живой сеанс",
+      "prior": "accepted",
+      "source": [
+        "9fddf8bc42d52689650d057cd3c4380426ce670e2a8e5bfaf72c5c0f83cf90a3"
+      ]
+    },
+    {
+      "n": 24,
+      "id": "E036",
+      "title": "Два одновременно открытых чата изолированы",
+      "prior": "accepted",
+      "source": [
+        "e39f6899dbb4f69a5decce92b15feab566eb5cba62bfb9aeb114df75b5d401e3"
+      ]
+    },
+    {
+      "n": 25,
+      "id": "E038",
+      "title": "Проекты и окружения не перетирают друг друга",
+      "prior": "accepted",
+      "source": [
+        "8814eb3144a926dd4a6e87ec2120fc758db92b13a50da18ab8836f21a717697e"
+      ]
+    },
+    {
+      "n": 26,
+      "id": "E039",
+      "title": "После переподключения понятно, что сохранилось",
+      "prior": "accepted",
+      "source": [
+        "5e922204177e8dc9e7991be1fd0c2de29940cb62643565af97c7a565e304e1cb"
+      ]
+    },
+    {
+      "n": 27,
+      "id": "E040",
+      "title": "Данные доступны после реального сжатия контекста",
+      "prior": "accepted",
+      "source": [
+        "b27f91dc12b10bce3b9864db972b61c435e4db52f5c63ef866cc777c74e6a745"
+      ]
+    },
+    {
+      "n": 28,
+      "id": "E041",
+      "title": "Сброс одной среды сохраняет три соседние",
+      "prior": "accepted",
+      "source": [
+        "31337f86cb9c004b32d3e0d8da10153e10f0d5d5921d3219bd957333a358be4a"
+      ]
+    },
+    {
+      "n": 29,
+      "id": "E046",
+      "title": "Внешний PowerShell-модуль устанавливается без изменения общих настроек пользователя",
+      "prior": "accepted",
+      "source": [
+        "987acee0fa3a0c1d565fe5e2a58d800d1721f322359733adde84f52f8ffd189c"
+      ]
+    },
+    {
+      "n": 30,
+      "id": "E052",
+      "title": "Агент выполняет полезную работу, пока задача идёт в фоне",
+      "prior": "accepted",
+      "source": [
+        "a631c52425db51dd7325c18774b9aef84adad033ca29df38fd75aa1a7a57113f"
+      ]
+    },
+    {
+      "n": 31,
+      "id": "E053",
+      "title": "Именованное и безымянное ожидание связано с исходным запуском",
+      "prior": "accepted",
+      "source": [
+        "24493a518e32de63b3418a431ec5f4491815e3568ad312533ae01b23b84425d2"
+      ]
+    },
+    {
+      "n": 32,
+      "id": "E055",
+      "title": "Отмена фоновой работы через Desktop",
+      "prior": "accepted",
+      "source": [
+        "baacdbaf0422f351d747b7ffd030f70336c397f25facc063e00ba9e6324ad792"
+      ]
+    },
+    {
+      "n": 33,
+      "id": "E056",
+      "title": "Успешная отмена и отказ в отмене выглядят по-разному",
+      "prior": "accepted",
+      "source": [
+        "02a22a2be6e3dc7b99909f2e7848123cf5350b4bade6471aa78d6a78eecef474"
+      ]
+    },
+    {
+      "n": 34,
+      "id": "E058",
+      "title": "Report используется по умолчанию",
+      "prior": "accepted",
+      "source": [
+        "9fddf8bc42d52689650d057cd3c4380426ce670e2a8e5bfaf72c5c0f83cf90a3"
+      ]
+    },
+    {
+      "n": 35,
+      "id": "E060",
+      "title": "Raw View показывает код и результат с независимой подсветкой",
+      "prior": "limited",
+      "source": [
+        "d9db3c32f1c0878bff76c2d16018b1d43d9fe77418dffe015c980aca02f1863d"
+      ]
+    },
+    {
+      "n": 36,
+      "id": "E061",
+      "title": "В виджете один раздел «Вывод»",
+      "prior": "accepted",
+      "source": [
+        "2b7c4aaf22937559b8cdd8b78d53851355c8573c8a1a7cb1b575d5dcf4f51ea1"
+      ]
+    },
+    {
+      "n": 37,
+      "id": "E062",
+      "title": "Report сохраняет переносы и кавычки",
+      "prior": "accepted",
+      "source": [
+        "2b7c4aaf22937559b8cdd8b78d53851355c8573c8a1a7cb1b575d5dcf4f51ea1"
+      ]
+    },
+    {
+      "n": 38,
+      "id": "E063",
+      "title": "Формат определяется по фактическому содержимому",
+      "prior": "accepted",
+      "source": [
+        "96cfb20277bb3f75f8c0b6de978a6a87cd81b93dc908e9bdf55956eccad5b904"
+      ]
+    },
+    {
+      "n": 39,
+      "id": "E064",
+      "title": "При чтении файла видны команда и содержательный фрагмент",
+      "prior": "accepted",
+      "source": [
+        "24493a518e32de63b3418a431ec5f4491815e3568ad312533ae01b23b84425d2"
+      ]
+    },
+    {
+      "n": 40,
+      "id": "E067",
+      "title": "Дочитывание сохраняет переносы и границы частей",
+      "prior": "accepted",
+      "source": [
+        "b27f91dc12b10bce3b9864db972b61c435e4db52f5c63ef866cc777c74e6a745"
+      ]
+    },
+    {
+      "n": 41,
+      "id": "E068",
+      "title": "Обрыв или пропуск страницы распознаётся",
+      "prior": "accepted",
+      "source": [
+        "b27f91dc12b10bce3b9864db972b61c435e4db52f5c63ef866cc777c74e6a745"
+      ]
+    },
+    {
+      "n": 42,
+      "id": "E071",
+      "title": "Полный исходник доступен в новом ходе",
+      "prior": "accepted",
+      "source": [
+        "b27f91dc12b10bce3b9864db972b61c435e4db52f5c63ef866cc777c74e6a745"
+      ]
+    },
+    {
+      "n": 43,
+      "id": "E073",
+      "title": "Архив выдерживает серию вызовов",
+      "prior": "accepted",
+      "source": [
+        "ec6921eea4e6788602d312caef22deaa6b112bd29146fd1de2d2cf59031aad1c"
+      ]
+    },
+    {
+      "n": 44,
+      "id": "E074",
+      "title": "Все положенные вызовы попадают в виджет",
+      "prior": "accepted",
+      "source": [
+        "c8b59091b1886601c0725428d2d3831bc1b1ef5772d99d49ab8475dee130b4a1"
+      ]
+    },
+    {
+      "n": 45,
+      "id": "E075",
+      "title": "В виджете нет операций из другого контекста",
+      "prior": "accepted",
+      "source": [
+        "f79fc932fc76428e3edaf9af42cdb2d946c776a3f68f18e92e9e5fa08d0661e5"
+      ]
+    },
+    {
+      "n": 46,
+      "id": "E076",
+      "title": "Последний вызов или весь текущий параллельный пакет раскрывается автоматически",
+      "prior": "open",
+      "source": [
+        "e39f6899dbb4f69a5decce92b15feab566eb5cba62bfb9aeb114df75b5d401e3"
+      ]
+    },
+    {
+      "n": 47,
+      "id": "E077",
+      "title": "Заголовок везде описывает действие",
+      "prior": "open",
+      "source": [
+        "aa5006d108b387bb7de25d62a590ecdf34a5a752ced635075aeaef738ad06905"
+      ]
+    },
+    {
+      "n": 48,
+      "id": "E078",
+      "title": "Виджет обновляется сам",
+      "prior": "accepted",
+      "source": [
+        "6df3965935497cfabad2712a1a5654bb5f3de8b07034ec48b338f084e13aaa05"
+      ]
+    },
+    {
+      "n": 49,
+      "id": "E079",
+      "title": "Старое ожидание открывает сохранённый результат",
+      "prior": "accepted",
+      "source": [
+        "6b89c625d751ab46ee215631405208f925fa618459714631c1dd8439c7298d9c"
+      ]
+    },
+    {
+      "n": 50,
+      "id": "E082",
+      "title": "Дополнительные поля сворачиваются независимо, весь раздел тоже",
+      "prior": "accepted",
+      "source": [
+        "b808e36c04eeb79d5382f87c7f85ecacb6f413650838bdb1f6d834820da0a030"
+      ]
+    },
+    {
+      "n": 51,
+      "id": "E084",
+      "title": "Подсветка соответствует синтаксису кода, команды и результата",
+      "prior": "accepted",
+      "source": [
+        "1798ecb5e0c51d006ab6a537d7a91e728e13efce7979c52db0c8428cae9ec7c6"
+      ]
+    },
+    {
+      "n": 52,
+      "id": "E085",
+      "title": "Служебные строки не попадают в пользовательский вывод",
+      "prior": "accepted",
+      "source": [
+        "f7c4d20c85f8f8e0330b2410dcdf9949e3f34f8f4505fb0f4043489a098c7061",
+        "888ede0805bf0a69c18f9da30a96a3078e130c225080dc17d0d4bac15f95469b"
+      ]
+    },
+    {
+      "n": 53,
+      "id": "E086",
+      "title": "Превью можно раскрыть до последней строки",
+      "prior": "accepted",
+      "source": [
+        "2b7c4aaf22937559b8cdd8b78d53851355c8573c8a1a7cb1b575d5dcf4f51ea1"
+      ]
+    },
+    {
+      "n": 54,
+      "id": "E087",
+      "title": "Вывод переносится без внутренней горизонтальной прокрутки",
+      "prior": "accepted",
+      "source": [
+        "671069542d37638cbc8c95098add74a3853524846f9766e60576186a6c581848"
+      ]
+    },
+    {
+      "n": 55,
+      "id": "E088",
+      "title": "Полоса сворачивания остаётся у видимой части поля",
+      "prior": "accepted",
+      "source": [
+        "2b7c4aaf22937559b8cdd8b78d53851355c8573c8a1a7cb1b575d5dcf4f51ea1"
+      ]
+    },
+    {
+      "n": 56,
+      "id": "E089",
+      "title": "Раскрытие сохраняет позицию чтения",
+      "prior": "accepted",
+      "source": [
+        "f7c4d20c85f8f8e0330b2410dcdf9949e3f34f8f4505fb0f4043489a098c7061",
+        "797f5c7f849cec2554ac7b5d37c5820afe77292f38edcf18ea55a6d91e8a8d0c"
+      ]
+    },
+    {
+      "n": 57,
+      "id": "E092",
+      "title": "Локальное изображение открывается в штатном просмотрщике",
+      "prior": "accepted",
+      "source": [
+        "64425aeba676acbfc64057d625ccb010357275fc96a6d4892856fd3ef792e04d"
+      ]
+    },
+    {
+      "n": 58,
+      "id": "E096",
+      "title": "Лимит вкладок освобождает ресурсы старых групп",
+      "prior": "accepted",
+      "source": [
+        "8ebb3c43b46ff6d4b14e23e6db25ea97bda4145690b95edee9e3e0c4adbbeb0d"
+      ]
+    },
+    {
+      "n": 59,
+      "id": "E097",
+      "title": "Все параллельные вызовы остаются в одной группе",
+      "prior": "accepted",
+      "source": [
+        "c8b59091b1886601c0725428d2d3831bc1b1ef5772d99d49ab8475dee130b4a1"
+      ]
+    },
+    {
+      "n": 60,
+      "id": "E099",
+      "title": "Старый вызов занимает одну штатную строку с описанием",
+      "prior": "accepted",
+      "source": [
+        "64425aeba676acbfc64057d625ccb010357275fc96a6d4892856fd3ef792e04d"
+      ]
+    },
+    {
+      "n": 61,
+      "id": "E101",
+      "title": "Повторное сворачивание освобождает WebView старого вызова",
+      "prior": "accepted",
+      "source": [
+        "64425aeba676acbfc64057d625ccb010357275fc96a6d4892856fd3ef792e04d"
+      ]
+    },
+    {
+      "n": 62,
+      "id": "E102",
+      "title": "Длинный реальный чат открывается и принимает ввод без заметной деградации",
+      "prior": "accepted",
+      "source": [
+        "64425aeba676acbfc64057d625ccb010357275fc96a6d4892856fd3ef792e04d"
+      ]
+    },
+    {
+      "n": 63,
+      "id": "E103",
+      "title": "Группа Code Mode различима отдельно от Native",
+      "prior": "accepted",
+      "source": [
+        "8ebb3c43b46ff6d4b14e23e6db25ea97bda4145690b95edee9e3e0c4adbbeb0d"
+      ]
+    },
+    {
+      "n": 64,
+      "id": "E105",
+      "title": "Сервисные MCP привязываются к подлинной ячейке",
+      "prior": "limited",
+      "source": [
+        "fe0e8ba5cc592c58bcd8f68554c9be5a371f771e62eca092593ea6f5d29d95e4"
+      ]
+    },
+    {
+      "n": 65,
+      "id": "E106",
+      "title": "В группе видны параллельность, зависимость, отказ и повтор",
+      "prior": "accepted",
+      "source": [
+        "02afc38b3892a98dd239447bde2a642488fe025e6fcc8275bf354946d9eae3cb"
+      ]
+    },
+    {
+      "n": 66,
+      "id": "E107",
+      "title": "В трассе есть исполняемый файл, аргументы, папка и код выхода",
+      "prior": "accepted",
+      "source": [
+        "8db8f4035a5069bcae936ae827046810df87f2e202fb763e3c0de65a08ba83c4"
+      ]
+    },
+    {
+      "n": 67,
+      "id": "E108",
+      "title": "Трасса различает основной чат, субагента, сеанс и рабочую папку",
+      "prior": "accepted",
+      "source": [
+        "995bf3914569e1c3d2cb7ba6247a39b1fb9e579927bd7ac0219f92bf2e55978e"
+      ]
+    },
+    {
+      "n": 68,
+      "id": "E109",
+      "title": "Видно происхождение решающего поля",
+      "prior": "accepted",
+      "source": [
+        "b27f91dc12b10bce3b9864db972b61c435e4db52f5c63ef866cc777c74e6a745"
+      ]
+    },
+    {
+      "n": 69,
+      "id": "E110",
+      "title": "Трасса связывает отказ, таймаут, отмену и повтор с итогом",
+      "prior": "accepted",
+      "source": [
+        "5287e8ff8a6709dd30d705b01d2a7442b05daa26a6e9fbc89a55da5bd91641ca"
+      ]
+    },
+    {
+      "n": 70,
+      "id": "E111",
+      "title": "Метрики хода разделяют модель, провайдера, очередь, запуск и токены",
+      "prior": "accepted",
+      "source": [
+        "5ff6e15ea860a8dd757ae9922ec435fcb2e1d19e5db04b837d10f573239a433c"
+      ]
+    },
+    {
+      "n": 71,
+      "id": "E113",
+      "title": "Правила маршрута в AGENTS.md короткие и без дублирования",
+      "prior": "accepted",
+      "source": [
+        "8df756077b19536dc9b574fc1e876d7c855f4e22127959d519d8b859fb1a7b74"
+      ]
+    },
+    {
+      "n": 72,
+      "id": "E114",
+      "title": "Продолженный чат и субагент подхватывают актуальный навык",
+      "prior": "accepted",
+      "source": [
+        "625648e61d2763ecbfa5503badf4f9e9982cfbcf3325fd73e5b0811c5ce05663"
+      ]
+    },
+    {
+      "n": 73,
+      "id": "E116",
+      "title": "Самодостаточная галерея охватывает все варианты",
+      "prior": "accepted",
+      "source": [
+        "eb6ba8073c096fbb5691a6bad51749030179e635a3cd6dc252ba50126e24fea0"
+      ]
+    },
+    {
+      "n": 74,
+      "id": "E117",
+      "title": "Для каждой сцены раздельно видны карточка и данные агента",
+      "prior": "accepted",
+      "source": [
+        "1c898f7788998439552fb8b6a6d9cacf303b35b66ec13cbb7a1a655ca57518f3"
+      ]
+    },
+    {
+      "n": 75,
+      "id": "E118",
+      "title": "Галерея сохраняет реальные границы блоков Codex App",
+      "prior": "accepted",
+      "source": [
+        "1c898f7788998439552fb8b6a6d9cacf303b35b66ec13cbb7a1a655ca57518f3"
+      ]
+    },
+    {
+      "n": 76,
+      "id": "E119",
+      "title": "Поведение CLI «как поставляется» замерено отдельно",
+      "prior": "accepted",
+      "source": [
+        "4a7571d7fbd0286989730cd98d9fb26f0d8668c0692ca3ce1073377f60daf4a4"
+      ]
+    },
+    {
+      "n": 77,
+      "id": "E120",
+      "title": "Прямой маршрут и Code Mode сравнены на равных входах в CLI и Desktop",
+      "prior": "open",
+      "source": [
+        "8242471c72104c797a9e7f29d17ef68c2d18d6012d51750244e543c54f0d63f9"
+      ]
+    },
+    {
+      "n": 78,
+      "id": "E121",
+      "title": "Прежний и новый Native сопоставлены по 20 пар",
+      "prior": "accepted",
+      "source": [
+        "f2cd927c9113dfc6080165ecd1b3458b6f1a718e9be885d9509fed395bd0d2d5"
+      ]
+    },
+    {
+      "n": 79,
+      "id": "E122",
+      "title": "Медиана, p90 и парный 95% интервал подтверждают заданный порог",
+      "prior": "open",
+      "source": [
+        "f2cd927c9113dfc6080165ecd1b3458b6f1a718e9be885d9509fed395bd0d2d5"
+      ]
+    },
+    {
+      "n": 80,
+      "id": "E123",
+      "title": "В каждом плече проверены корректность, доступ и полнота",
+      "prior": "open",
+      "source": [
+        "60ec65806b62d9fcfedd6140284b1916c50181561e271c2d3bdef71ba4e80c25"
+      ]
+    },
+    {
+      "n": 81,
+      "id": "E124",
+      "title": "Установка сохраняет модель, права, sandbox, MCP и Code Mode в действующем App",
+      "prior": "accepted",
+      "source": [
+        "976e60cebe1a24ae396b662bbc2aaa78617ce1430d97099b49b1fdf92144ecad"
+      ]
+    },
+    {
+      "n": 82,
+      "id": "E126",
+      "title": "Проверенный архив установлен в рабочий профиль",
+      "prior": "accepted",
+      "source": [
+        "5fe7a1d80a370ed3eb4c2e3e9ee5c3623da1e7f0b6a132c7b5c18cda455c052c"
+      ]
+    },
+    {
+      "n": 83,
+      "id": "E127",
+      "title": "Новый, продолженный чат и субагент получают рабочий выпуск после установки",
+      "prior": "accepted",
+      "source": [
+        "08b5748c58d7fec3e281ecd3aa79a6c714c1450ff7e5736b44c8ade989a3baca"
+      ]
+    }
+  ]
+}

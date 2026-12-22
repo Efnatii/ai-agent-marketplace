@@ -1,0 +1,205 @@
+{
+  "version": "1.0.7",
+  "engine": "native-102bde9d123413b0",
+  "inventory": "918377d9299439cfc58fb42fa96910258e478557624fa3c545e97302b43ae599",
+  "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+  "inference": false,
+  "policy": "inherited",
+  "runtimeCalls": [
+    {
+      "phase": 0,
+      "language": "node",
+      "ok": true,
+      "digest": "73475cb40a568e8da8a045ced110137e159f890ac4da883b6b17dc651b3a8049",
+      "encoding": "text",
+      "exit": null,
+      "bytes": 2,
+      "sample": "42"
+    },
+    {
+      "phase": 0,
+      "language": "python",
+      "ok": true,
+      "digest": "9e4c59bb9e5ca6ca840eb57555c3f45692474ff6c1379d3579eec60e18667cbe",
+      "encoding": "utf8",
+      "exit": 0,
+      "bytes": 4,
+      "sample": "42"
+    },
+    {
+      "phase": 0,
+      "language": "powershell",
+      "ok": true,
+      "digest": "9e4c59bb9e5ca6ca840eb57555c3f45692474ff6c1379d3579eec60e18667cbe",
+      "encoding": "utf8",
+      "exit": 0,
+      "bytes": 4,
+      "sample": "42"
+    },
+    {
+      "phase": 0,
+      "language": "bun",
+      "ok": true,
+      "digest": "d1a8f39a2ada708de26c52d760e9a0d1e6a397f6fb6e1c694376fe09f9c8b0ae",
+      "encoding": "utf8",
+      "exit": 0,
+      "bytes": 16,
+      "sample": "42"
+    },
+    {
+      "phase": 1,
+      "language": "node",
+      "ok": true,
+      "digest": "0e17daca5f3e175f448bacace3bc0da47d0655a74c8dd0dc497a3afbdad95f1f",
+      "encoding": "text",
+      "exit": null,
+      "bytes": 2,
+      "sample": "49"
+    },
+    {
+      "phase": 1,
+      "language": "python",
+      "ok": true,
+      "digest": "4c50d27c5031d7f039fe61dbd05b1e84b02d76786f79c569be88aa04c95aa417",
+      "encoding": "utf8",
+      "exit": 0,
+      "bytes": 4,
+      "sample": "49"
+    },
+    {
+      "phase": 1,
+      "language": "powershell",
+      "ok": true,
+      "digest": "4c50d27c5031d7f039fe61dbd05b1e84b02d76786f79c569be88aa04c95aa417",
+      "encoding": "utf8",
+      "exit": 0,
+      "bytes": 4,
+      "sample": "49"
+    },
+    {
+      "phase": 1,
+      "language": "bun",
+      "ok": true,
+      "digest": "0a79c11b56687b3ffbd6493e067dbb53831e4220ce70f1f12559f2daf75607bf",
+      "encoding": "utf8",
+      "exit": 0,
+      "bytes": 16,
+      "sample": "49"
+    },
+    {
+      "phase": 2,
+      "language": "node",
+      "ok": true,
+      "digest": "f90635673d866dd02b790f42416b078330c9a9ce0c95bd574bcd6aaf06eeb4ed",
+      "encoding": "utf8",
+      "exit": 0,
+      "bytes": 25,
+      "sample": "mjs 17 тест 42 a+b&c"
+    },
+    {
+      "phase": 2,
+      "language": "python",
+      "ok": true,
+      "digest": "535217d138967791bee30d222f41da223765292780503f791d25db62def55572",
+      "encoding": "utf8",
+      "exit": 0,
+      "bytes": 25,
+      "sample": "py 17 тест 42 a+b&c"
+    },
+    {
+      "phase": 2,
+      "language": "powershell",
+      "ok": true,
+      "digest": "510da43e4d74539a30942f2a64c53e5839305b0f745e8bcf4f36502c8de69e7d",
+      "encoding": "cp866",
+      "exit": 0,
+      "bytes": 22,
+      "sample": "ps1 17 тест 42 a+b&c"
+    },
+    {
+      "phase": 2,
+      "language": "bun",
+      "ok": true,
+      "digest": "50222c07f716a8656a3ae6a3ac25c824d6c9689acf5a2875daacb40b05e67020",
+      "encoding": "utf8",
+      "exit": 0,
+      "bytes": 24,
+      "sample": "ts 17 тест 42 a+b&c"
+    }
+  ],
+  "passed": true,
+  "resource": "570ac5fccc1d531e06f79e3117e12cee84954d06375e4029b83032b74e1a3d96",
+  "layout": true,
+  "configIntact": true,
+  "granted": 0,
+  "samePolicy": true,
+  "unchangedServerCatalog": 19,
+  "requestedFlags": {
+    "code_mode": true,
+    "code_mode_only": true,
+    "code_mode_only_strict_3p_tools": true,
+    "code_mode_tool_search": true
+  },
+  "before": [
+    {
+      "active": "native-b404eabb20ed4a24",
+      "installed": "native-b404eabb20ed4a24"
+    }
+  ],
+  "after": [
+    {
+      "active": "native-102bde9d123413b0",
+      "installed": "native-102bde9d123413b0"
+    }
+  ],
+  "test": "local scripted turns, real installed plugin, inherited profile",
+  "restricted": {
+    "mode": "read-only MXC",
+    "imports": {
+      "node": true,
+      "python": true,
+      "powershell": false,
+      "bun": false
+    },
+    "scripts": [
+      {
+        "file": "read.py",
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "file": "read.ps1",
+        "ok": false,
+        "exit": 1
+      },
+      {
+        "file": "read.mjs",
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "file": "read.ts",
+        "ok": false,
+        "exit": 1
+      }
+    ],
+    "capacity": {
+      "requested": 36,
+      "finished": 36,
+      "different": true,
+      "errors": []
+    },
+    "source": "ca03b2a2316fb45e0b507c5ec94e3164c2be52bebe254f4b2da1c006ba0d553f",
+    "recovered": {
+      "lengths": [
+        32768,
+        32768,
+        759
+      ],
+      "bytes": 66295,
+      "digest": "ca03b2a2316fb45e0b507c5ec94e3164c2be52bebe254f4b2da1c006ba0d553f",
+      "contents": true,
+      "marker": true
+    }
+  }
+}

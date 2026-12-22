@@ -1,0 +1,93 @@
+{
+  "version": "1.0.2",
+  "previous": "1.0.1",
+  "inventory": "caa127e5e8fb1047e2d4701c4a7393b86365a745c3452e2c51c41002f1eca1b8",
+  "cli": "99abe8e68b162c0fea1b4ebd536bd71d15bfb573f5fd884bc1782c8b2cbc1a44",
+  "stages": [
+    {
+      "name": "initial",
+      "ms": 5360,
+      "configuration": "71b2ef365e2339d6b52b75216ec675e66814472769b1a7bbab21cd52db15901f",
+      "protected": true,
+      "engine": "native-f725c00884349231",
+      "version": "1.0.1",
+      "registered": 1,
+      "exact": true,
+      "restored": false,
+      "already": false
+    },
+    {
+      "name": "upgrade",
+      "ms": 11516,
+      "configuration": "6bfa1a3152ec8698ee1931e2e9cd4bf94e7a4b52b856b247eff8851ddab5ca3e",
+      "protected": true,
+      "engine": "native-1942e25515dbdbfc",
+      "version": "1.0.2",
+      "registered": 1,
+      "exact": false,
+      "restored": false,
+      "already": false
+    },
+    {
+      "name": "repeat",
+      "ms": 5360,
+      "configuration": "6bfa1a3152ec8698ee1931e2e9cd4bf94e7a4b52b856b247eff8851ddab5ca3e",
+      "protected": true,
+      "engine": "native-1942e25515dbdbfc",
+      "version": "1.0.2",
+      "registered": 1,
+      "exact": false,
+      "restored": false,
+      "already": true
+    },
+    {
+      "name": "rollback",
+      "ms": 3172,
+      "configuration": "71b2ef365e2339d6b52b75216ec675e66814472769b1a7bbab21cd52db15901f",
+      "protected": true,
+      "engine": "native-f725c00884349231",
+      "version": "1.0.1",
+      "registered": null,
+      "exact": true,
+      "restored": true,
+      "already": false
+    },
+    {
+      "name": "restored",
+      "ms": 1016,
+      "configuration": "71b2ef365e2339d6b52b75216ec675e66814472769b1a7bbab21cd52db15901f",
+      "protected": true,
+      "engine": "native-f725c00884349231",
+      "version": "1.0.1",
+      "registered": 1,
+      "exact": true,
+      "restored": false,
+      "already": false
+    },
+    {
+      "name": "reinstall",
+      "ms": 8484,
+      "configuration": "6bfa1a3152ec8698ee1931e2e9cd4bf94e7a4b52b856b247eff8851ddab5ca3e",
+      "protected": true,
+      "engine": "native-1942e25515dbdbfc",
+      "version": "1.0.2",
+      "registered": 1,
+      "exact": false,
+      "restored": false,
+      "already": false
+    },
+    {
+      "name": "verify",
+      "ms": 1687,
+      "configuration": "6bfa1a3152ec8698ee1931e2e9cd4bf94e7a4b52b856b247eff8851ddab5ca3e",
+      "protected": true,
+      "engine": "native-1942e25515dbdbfc",
+      "version": "1.0.2",
+      "registered": 1,
+      "exact": false,
+      "restored": false,
+      "already": false
+    }
+  ],
+  "ok": true
+}

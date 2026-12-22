@@ -1,0 +1,5617 @@
+{
+  "pinned": {
+    "cli": "936f05bae8f0ec31aa43ca681b6fa026ee1a5ed89feff92b106a7b91a1650dee",
+    "plugin": "ff6bf03a0d2a19c2ffee476ba3889b65399c983c5e1e3cf4feb2723922d226a6",
+    "config": "71b2ef365e2339d6b52b75216ec675e66814472769b1a7bbab21cd52db15901f",
+    "script": "86d5e53a5b58108c822d67ad5efef1fdc36b2586a70cee11ab7273140b9259b0",
+    "transport": "08a61c59cf04390c1c576073208f755f9cbf7c622716ebacd766cc8b2a460f01",
+    "data": {
+      "seed": 566,
+      "files": {
+        "input0.json": "35929db84d02c3176e4594c912b08555a14a4f9ae1fe215d4e1d875c3fa06cf6",
+        "input1.json": "fbb2fe55b78b5e240efbdc3be989478c8be034b8fdc282da831e326b515a9aaf",
+        "input2.json": "4a59a3e56502a2d41601499a52aa02e0d6b20908ae7f5a9dfcd987119ba772c2",
+        "input3.json": "637105259d934d5b9ca6547d2153545ce7be2075d9ab41afa1a414694c116490",
+        "lookup.json": "54666f81c108de7aa6f8b9be6d11ebca238e15760eb5b79c6d098a8a07be1483"
+      },
+      "sums": [
+        10401,
+        10137,
+        10320,
+        10566
+      ],
+      "key": "10401-10137-10320-10566",
+      "expected": "N1612064400"
+    },
+    "blocks": 10
+  },
+  "engine": "native-f725c00884349231",
+  "version": "1.0.1",
+  "auth": false,
+  "inference": false,
+  "provider": "loopback",
+  "complete": true,
+  "cases": [
+    {
+      "case": "short",
+      "block": 0,
+      "route": "direct",
+      "place": 0,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 906.831,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 549,
+              "child": false,
+              "started": 234.259,
+              "completed": 793.254
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 242.55,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 11,
+              "child": false,
+              "started": 113.962,
+              "completed": 139.663
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        }
+      ],
+      "setupMs": 492.059,
+      "tid": "fbddbd4c6ce4d35f1c9aa82d4fb9ce401399e6cf031189ad1bd81d298af041fb"
+    },
+    {
+      "case": "short",
+      "block": 0,
+      "route": "parallel",
+      "place": 1,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 811.294,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 493,
+              "child": false,
+              "started": 227.137,
+              "completed": 722.266
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 213.853,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 9,
+              "child": false,
+              "started": 93.883,
+              "completed": 112.23
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        }
+      ],
+      "setupMs": 507.703,
+      "tid": "a4ba36416cc2be4c0b25f40ebf617e68ee48b517fbfdcbeaa8ef11fec4a5612d"
+    },
+    {
+      "case": "short",
+      "block": 0,
+      "route": "cell",
+      "place": 2,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 809.453,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 1163,
+          "outputBytes": 134,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 461,
+              "child": false,
+              "started": 260.28,
+              "completed": 722.978
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 198.64,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 1163,
+          "outputBytes": 134,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 10,
+              "child": false,
+              "started": 93.18,
+              "completed": 113.283
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        }
+      ],
+      "setupMs": 518.838,
+      "tid": "377f90b08fb28153c82521a8fcefd5b499b65b2bbe3cb61bf48fe0d3cdb2734f"
+    },
+    {
+      "case": "bundle",
+      "block": 0,
+      "route": "direct",
+      "place": 0,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 3386.24,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 6,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 494,
+              "child": false,
+              "started": 238.313,
+              "completed": 733.684
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 556,
+              "child": false,
+              "started": 793.585,
+              "completed": 1361.066
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 1085,
+              "child": false,
+              "started": 1490.299,
+              "completed": 2631.579
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 362,
+              "child": false,
+              "started": 2867.97,
+              "completed": 3240.681
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 8,
+              "child": true,
+              "started": 3288.662,
+              "completed": 3305.919
+            }
+          ],
+          "overlapMinusGaps": -425.525,
+          "gap": 47.981
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 868.897,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 6,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 9,
+              "child": false,
+              "started": 88.784,
+              "completed": 107.847
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 6,
+              "child": false,
+              "started": 155.451,
+              "completed": 173.31
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 11,
+              "child": false,
+              "started": 336.126,
+              "completed": 410.597
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 10,
+              "child": false,
+              "started": 685.108,
+              "completed": 705.429
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 8,
+              "child": true,
+              "started": 756.756,
+              "completed": 775.431
+            }
+          ],
+          "overlapMinusGaps": -484.931,
+          "gap": 51.327
+        }
+      ],
+      "setupMs": 519.298,
+      "tid": "2bfb8fbece73d0722bf12db22839be06b9617b0e6db95fc55709c4e537b30d43"
+    },
+    {
+      "case": "bundle",
+      "block": 0,
+      "route": "parallel",
+      "place": 1,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 2199.809,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 3,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 581,
+              "child": false,
+              "started": 297.928,
+              "completed": 938.109
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 645,
+              "child": false,
+              "started": 389.579,
+              "completed": 1047.781
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 731,
+              "child": false,
+              "started": 341.334,
+              "completed": 1084.584
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 1269,
+              "child": false,
+              "started": 388.665,
+              "completed": 1735.95
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 9,
+              "child": true,
+              "started": 2096.7,
+              "completed": 2115.737
+            }
+          ],
+          "overlapMinusGaps": 1950.896,
+          "gap": 360.75
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 1080.978,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 3,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 8,
+              "child": false,
+              "started": 160.333,
+              "completed": 321.202
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 8,
+              "child": false,
+              "started": 321.285,
+              "completed": 408.985
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 16,
+              "child": false,
+              "started": 321.371,
+              "completed": 492.513
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 11,
+              "child": false,
+              "started": 396.776,
+              "completed": 574.89
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 8,
+              "child": true,
+              "started": 971.902,
+              "completed": 990.216
+            }
+          ],
+          "overlapMinusGaps": 183.268,
+          "gap": 397.012
+        }
+      ],
+      "setupMs": 675.869,
+      "tid": "512a9608f325ff0f1d3ac855d8d7cd0643f13909ebbf784302b38149ec52e0d1"
+    },
+    {
+      "case": "bundle",
+      "block": 0,
+      "route": "cell",
+      "place": 2,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 2146.37,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 2,
+          "toolArgsBytes": 2349,
+          "outputBytes": 179,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 581,
+              "child": false,
+              "started": 360.581,
+              "completed": 967.696
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 660,
+              "child": false,
+              "started": 360.583,
+              "completed": 1045.449
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 772,
+              "child": false,
+              "started": 360.576,
+              "completed": 1143.619
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 1397,
+              "child": false,
+              "started": 360.447,
+              "completed": 1835.834
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 10,
+              "child": true,
+              "started": 1841.39,
+              "completed": 1926.209
+            }
+          ],
+          "overlapMinusGaps": 2075.024,
+          "gap": 5.556
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 674.51,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 2,
+          "toolArgsBytes": 2349,
+          "outputBytes": 179,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 13,
+              "child": false,
+              "started": 226.984,
+              "completed": 250.789
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 13,
+              "child": false,
+              "started": 226.981,
+              "completed": 261.961
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 16,
+              "child": false,
+              "started": 226.86,
+              "completed": 271.767
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 20,
+              "child": false,
+              "started": 226.975,
+              "completed": 345.429
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 8,
+              "child": true,
+              "started": 353.178,
+              "completed": 435.531
+            }
+          ],
+          "overlapMinusGaps": 103.577,
+          "gap": 7.749
+        }
+      ],
+      "setupMs": 501.488,
+      "tid": "a53cc52f4aad7551a43317a1e351d62f620e9e66aae6d34eee55d903ae582f12"
+    },
+    {
+      "case": "bundle",
+      "block": 1,
+      "route": "cell",
+      "place": 0,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 2063.297,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 2,
+          "toolArgsBytes": 2349,
+          "outputBytes": 179,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 605,
+              "child": false,
+              "started": 305.661,
+              "completed": 925.477
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 759,
+              "child": false,
+              "started": 305.809,
+              "completed": 1077.526
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 826,
+              "child": false,
+              "started": 305.813,
+              "completed": 1149.207
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 1369,
+              "child": false,
+              "started": 305.8,
+              "completed": 1757.812
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 9,
+              "child": true,
+              "started": 1763.223,
+              "completed": 1852.55
+            }
+          ],
+          "overlapMinusGaps": 2234.788,
+          "gap": 5.411
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 668.53,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 2,
+          "toolArgsBytes": 2349,
+          "outputBytes": 179,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 13,
+              "child": false,
+              "started": 244.613,
+              "completed": 270.059
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 13,
+              "child": false,
+              "started": 244.735,
+              "completed": 280.426
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 17,
+              "child": false,
+              "started": 244.745,
+              "completed": 289.831
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 20,
+              "child": false,
+              "started": 244.741,
+              "completed": 375.661
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 8,
+              "child": true,
+              "started": 382.736,
+              "completed": 465.121
+            }
+          ],
+          "overlapMinusGaps": 106.095,
+          "gap": 7.075
+        }
+      ],
+      "setupMs": 565.106,
+      "tid": "3abc4b1f6f612293d228515367825e2e7042a4d80e6bacc6e74ca727bf8dd72a"
+    },
+    {
+      "case": "bundle",
+      "block": 1,
+      "route": "parallel",
+      "place": 1,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 2082.469,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 3,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 483,
+              "child": false,
+              "started": 330.425,
+              "completed": 863.079
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 555,
+              "child": false,
+              "started": 419.709,
+              "completed": 986.852
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 624,
+              "child": false,
+              "started": 375.069,
+              "completed": 1010.635
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 1159,
+              "child": false,
+              "started": 418.499,
+              "completed": 1645.681
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 7,
+              "child": true,
+              "started": 1985.313,
+              "completed": 2003.047
+            }
+          ],
+          "overlapMinusGaps": 1647.289,
+          "gap": 339.632
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 1008.625,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 3,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 7,
+              "child": false,
+              "started": 155.437,
+              "completed": 302.452
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 7,
+              "child": false,
+              "started": 302.554,
+              "completed": 386.99
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 12,
+              "child": false,
+              "started": 302.561,
+              "completed": 488.651
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 10,
+              "child": false,
+              "started": 375.737,
+              "completed": 563.436
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 7,
+              "child": true,
+              "started": 912.156,
+              "completed": 928.981
+            }
+          ],
+          "overlapMinusGaps": 197.241,
+          "gap": 348.72
+        }
+      ],
+      "setupMs": 480.532,
+      "tid": "d7d3359fdfd13f3c4b29b9c6d4b7e678be6ff1e245817a31b1c5b9315d53e640"
+    },
+    {
+      "case": "bundle",
+      "block": 1,
+      "route": "direct",
+      "place": 2,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 3333.411,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 6,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 418,
+              "child": false,
+              "started": 263.119,
+              "completed": 682.816
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 571,
+              "child": false,
+              "started": 739.621,
+              "completed": 1322.156
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 1003,
+              "child": false,
+              "started": 1453.911,
+              "completed": 2524.592
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 401,
+              "child": false,
+              "started": 2763.836,
+              "completed": 3176.542
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 9,
+              "child": true,
+              "started": 3228.587,
+              "completed": 3248.454
+            }
+          ],
+          "overlapMinusGaps": -427.804,
+          "gap": 52.045
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 950.51,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 6,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 9,
+              "child": false,
+              "started": 91.487,
+              "completed": 110.15
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 6,
+              "child": false,
+              "started": 163.596,
+              "completed": 180.816
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 13,
+              "child": false,
+              "started": 354.649,
+              "completed": 440.269
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 12,
+              "child": false,
+              "started": 768.646,
+              "completed": 791.206
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 8,
+              "child": true,
+              "started": 845.106,
+              "completed": 864.662
+            }
+          ],
+          "overlapMinusGaps": -555.656,
+          "gap": 53.9
+        }
+      ],
+      "setupMs": 494.151,
+      "tid": "a8416eb847401788ec4709e3ac39ab6ef0f6d1ec50b43245d23e5fbe3522c5ad"
+    },
+    {
+      "case": "short",
+      "block": 1,
+      "route": "cell",
+      "place": 0,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 833.407,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 1163,
+          "outputBytes": 134,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 450,
+              "child": false,
+              "started": 298.247,
+              "completed": 740.992
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 205.86,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 1163,
+          "outputBytes": 134,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 9,
+              "child": false,
+              "started": 103.549,
+              "completed": 123.704
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        }
+      ],
+      "setupMs": 473.94,
+      "tid": "c73bdd1c9352cc704ce6ce2608d89faac98c15e81ce8779aae1af30fa2ca77af"
+    },
+    {
+      "case": "short",
+      "block": 1,
+      "route": "parallel",
+      "place": 1,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 753.082,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 449,
+              "child": false,
+              "started": 225.298,
+              "completed": 671.992
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 212.408,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 8,
+              "child": false,
+              "started": 104.695,
+              "completed": 125.1
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        }
+      ],
+      "setupMs": 463.17,
+      "tid": "503e49f1c7d5f7d26902a890c40fe2f90077bf5b0dd186f33c1ac3271bb64cfa"
+    },
+    {
+      "case": "short",
+      "block": 1,
+      "route": "direct",
+      "place": 2,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 757.952,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 453,
+              "child": false,
+              "started": 219.412,
+              "completed": 673.439
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 193.002,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 8,
+              "child": false,
+              "started": 92.448,
+              "completed": 110.45
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        }
+      ],
+      "setupMs": 500.585,
+      "tid": "72fa77ca4c725eaf08403cab257052e8d3625239c4a7e316065139b4d611e3f9"
+    },
+    {
+      "case": "short",
+      "block": 2,
+      "route": "parallel",
+      "place": 0,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 767.088,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 419,
+              "child": false,
+              "started": 239.684,
+              "completed": 661.218
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 197.511,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 9,
+              "child": false,
+              "started": 95.413,
+              "completed": 113.918
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        }
+      ],
+      "setupMs": 524.575,
+      "tid": "d115cbd8b163bc4ca8f6b0d27e00f6980796696efa4258c360cf44e175dd3ac0"
+    },
+    {
+      "case": "short",
+      "block": 2,
+      "route": "cell",
+      "place": 1,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 888.229,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 1163,
+          "outputBytes": 134,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 449,
+              "child": false,
+              "started": 340.285,
+              "completed": 793.787
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 204.123,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 1163,
+          "outputBytes": 134,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 9,
+              "child": false,
+              "started": 102.585,
+              "completed": 122.663
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        }
+      ],
+      "setupMs": 458.636,
+      "tid": "7cccce3008402e61ba3867e8ea389fe3f595ff2b56053c1d876ed15a2c70e812"
+    },
+    {
+      "case": "short",
+      "block": 2,
+      "route": "direct",
+      "place": 2,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 795.537,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 462,
+              "child": false,
+              "started": 249.014,
+              "completed": 703.61
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 225.091,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 10,
+              "child": false,
+              "started": 99.03,
+              "completed": 120.294
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        }
+      ],
+      "setupMs": 487.084,
+      "tid": "e49c5919952d60d33fe2d7fe7887fe1c8b147450192c2de71b081dd2c3861de7"
+    },
+    {
+      "case": "bundle",
+      "block": 2,
+      "route": "parallel",
+      "place": 0,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 2445.77,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 3,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 568,
+              "child": false,
+              "started": 277.209,
+              "completed": 915.603
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 644,
+              "child": false,
+              "started": 396.168,
+              "completed": 1059.27
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 817,
+              "child": false,
+              "started": 332.015,
+              "completed": 1165.28
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 1431,
+              "child": false,
+              "started": 394.857,
+              "completed": 1909.548
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 8,
+              "child": true,
+              "started": 2337.536,
+              "completed": 2355.465
+            }
+          ],
+          "overlapMinusGaps": 2017.113,
+          "gap": 427.988
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 1049.447,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 3,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 8,
+              "child": false,
+              "started": 159.368,
+              "completed": 295.627
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 9,
+              "child": false,
+              "started": 295.752,
+              "completed": 373.191
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 13,
+              "child": false,
+              "started": 295.76,
+              "completed": 436.854
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 10,
+              "child": false,
+              "started": 436.873,
+              "completed": 596.96
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 7,
+              "child": true,
+              "started": 951.139,
+              "completed": 972.037
+            }
+          ],
+          "overlapMinusGaps": 77.287,
+          "gap": 354.179
+        }
+      ],
+      "setupMs": 553.501,
+      "tid": "1606673ccb4714046261a9a0f7568792910b6c2341b41f6158b8f133f4ae1e95"
+    },
+    {
+      "case": "bundle",
+      "block": 2,
+      "route": "cell",
+      "place": 1,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 1974.148,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 2,
+          "toolArgsBytes": 2349,
+          "outputBytes": 179,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 581,
+              "child": false,
+              "started": 328.791,
+              "completed": 930.577
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 615,
+              "child": false,
+              "started": 328.783,
+              "completed": 960.339
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 727,
+              "child": false,
+              "started": 328.847,
+              "completed": 1074.768
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 1296,
+              "child": false,
+              "started": 328.669,
+              "completed": 1697.065
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 8,
+              "child": true,
+              "started": 1701.571,
+              "completed": 1776.698
+            }
+          ],
+          "overlapMinusGaps": 1979.263,
+          "gap": 4.506
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 609.59,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 2,
+          "toolArgsBytes": 2349,
+          "outputBytes": 179,
+          "calls": [
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 12,
+              "child": false,
+              "started": 230.784,
+              "completed": 253.062
+            },
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 12,
+              "child": false,
+              "started": 230.793,
+              "completed": 262.458
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 15,
+              "child": false,
+              "started": 230.789,
+              "completed": 273.075
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 17,
+              "child": false,
+              "started": 230.766,
+              "completed": 338.139
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 7,
+              "child": true,
+              "started": 344.106,
+              "completed": 416.258
+            }
+          ],
+          "overlapMinusGaps": 96.229,
+          "gap": 5.967
+        }
+      ],
+      "setupMs": 462.784,
+      "tid": "e08160fc0c95fc37b8183261de0dc6669dd7bc9899d8056c31f2e1c96984a620"
+    },
+    {
+      "case": "bundle",
+      "block": 2,
+      "route": "direct",
+      "place": 2,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 3755.057,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 6,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 567,
+              "child": false,
+              "started": 304.037,
+              "completed": 874.889
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 719,
+              "child": false,
+              "started": 943.467,
+              "completed": 1678.321
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 995,
+              "child": false,
+              "started": 1883.747,
+              "completed": 2940.847
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 385,
+              "child": false,
+              "started": 3190.745,
+              "completed": 3586.036
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 7,
+              "child": true,
+              "started": 3635.397,
+              "completed": 3653.776
+            }
+          ],
+          "overlapMinusGaps": -523.902,
+          "gap": 49.361
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 1018.031,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 6,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 9,
+              "child": false,
+              "started": 88.777,
+              "completed": 106.751
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 6,
+              "child": false,
+              "started": 156.347,
+              "completed": 173.283
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 13,
+              "child": false,
+              "started": 339.846,
+              "completed": 430.021
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 12,
+              "child": false,
+              "started": 816.431,
+              "completed": 838.186
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 9,
+              "child": true,
+              "started": 900.472,
+              "completed": 924.281
+            }
+          ],
+          "overlapMinusGaps": -602.569,
+          "gap": 62.286
+        }
+      ],
+      "setupMs": 672.192,
+      "tid": "df166d7e90723221e07f1950435ab6c29892f8487fbca75fd8fbb56686f61c7d"
+    },
+    {
+      "case": "bundle",
+      "block": 3,
+      "route": "parallel",
+      "place": 0,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 2482.805,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 3,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 593,
+              "child": false,
+              "started": 307.528,
+              "completed": 958.849
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 693,
+              "child": false,
+              "started": 425.995,
+              "completed": 1134.77
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 783,
+              "child": false,
+              "started": 362.433,
+              "completed": 1160.374
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 1398,
+              "child": false,
+              "started": 424.441,
+              "completed": 1917.927
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 15,
+              "child": true,
+              "started": 2360.2,
+              "completed": 2387.76
+            }
+          ],
+          "overlapMinusGaps": 2041.124,
+          "gap": 442.273
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 1189.841,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 3,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 10,
+              "child": false,
+              "started": 199.36,
+              "completed": 375.984
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 9,
+              "child": false,
+              "started": 376.094,
+              "completed": 474.386
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 15,
+              "child": false,
+              "started": 376.1,
+              "completed": 561.416
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 12,
+              "child": false,
+              "started": 464.333,
+              "completed": 670.107
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 7,
+              "child": true,
+              "started": 1091.277,
+              "completed": 1108.087
+            }
+          ],
+          "overlapMinusGaps": 195.259,
+          "gap": 421.17
+        }
+      ],
+      "setupMs": 690.759,
+      "tid": "f6c04d66a1b95982046e6d9a8773e1c71bd523dc47a591fa3e2745668bd69437"
+    },
+    {
+      "case": "bundle",
+      "block": 3,
+      "route": "direct",
+      "place": 1,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 3463.308,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 6,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 431,
+              "child": false,
+              "started": 281.316,
+              "completed": 715.801
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 580,
+              "child": false,
+              "started": 771.727,
+              "completed": 1364.179
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 1073,
+              "child": false,
+              "started": 1503.793,
+              "completed": 2651.952
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 382,
+              "child": false,
+              "started": 2913.365,
+              "completed": 3305.574
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 8,
+              "child": true,
+              "started": 3356.132,
+              "completed": 3374.189
+            }
+          ],
+          "overlapMinusGaps": -456.953,
+          "gap": 50.558
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 903.686,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 6,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 9,
+              "child": false,
+              "started": 92.737,
+              "completed": 111.695
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 6,
+              "child": false,
+              "started": 163.881,
+              "completed": 181.373
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 12,
+              "child": false,
+              "started": 351.835,
+              "completed": 432.736
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 10,
+              "child": false,
+              "started": 720.365,
+              "completed": 743.571
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 8,
+              "child": true,
+              "started": 804.45,
+              "completed": 821.99
+            }
+          ],
+          "overlapMinusGaps": -510.277,
+          "gap": 60.879
+        }
+      ],
+      "setupMs": 500.325,
+      "tid": "362c48eedea17209963b43031ce01907baf83dee18152e9abb867966ae9a9930"
+    },
+    {
+      "case": "bundle",
+      "block": 3,
+      "route": "cell",
+      "place": 2,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 2065.82,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 2,
+          "toolArgsBytes": 2349,
+          "outputBytes": 179,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 556,
+              "child": false,
+              "started": 301.081,
+              "completed": 881.798
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 624,
+              "child": false,
+              "started": 301.067,
+              "completed": 937.242
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 728,
+              "child": false,
+              "started": 301.076,
+              "completed": 1043.935
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 1379,
+              "child": false,
+              "started": 300.904,
+              "completed": 1757.722
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 9,
+              "child": true,
+              "started": 1763.124,
+              "completed": 1856.872
+            }
+          ],
+          "overlapMinusGaps": 1959.751,
+          "gap": 5.402
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 666.893,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 2,
+          "toolArgsBytes": 2349,
+          "outputBytes": 179,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 13,
+              "child": false,
+              "started": 236.769,
+              "completed": 260.433
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 14,
+              "child": false,
+              "started": 236.782,
+              "completed": 270.875
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 17,
+              "child": false,
+              "started": 236.778,
+              "completed": 282.273
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 20,
+              "child": false,
+              "started": 236.633,
+              "completed": 352.926
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 7,
+              "child": true,
+              "started": 360.624,
+              "completed": 461.746
+            }
+          ],
+          "overlapMinusGaps": 103.252,
+          "gap": 7.698
+        }
+      ],
+      "setupMs": 565.873,
+      "tid": "3b3cc49b108851fc32d0a89bf28db43de7e5f316f73a63c3cff04aba899bae0f"
+    },
+    {
+      "case": "short",
+      "block": 3,
+      "route": "parallel",
+      "place": 0,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 796.903,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 497,
+              "child": false,
+              "started": 206.618,
+              "completed": 706.681
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 210.779,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 8,
+              "child": false,
+              "started": 92.272,
+              "completed": 113.882
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        }
+      ],
+      "setupMs": 430.0,
+      "tid": "8a1b02106961855b2c6dfe20b796f79eaa61e8c32f2863b61c9b155827e1eac0"
+    },
+    {
+      "case": "short",
+      "block": 3,
+      "route": "direct",
+      "place": 1,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 712.757,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 423,
+              "child": false,
+              "started": 203.297,
+              "completed": 629.251
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 190.714,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 8,
+              "child": false,
+              "started": 89.346,
+              "completed": 109.914
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        }
+      ],
+      "setupMs": 473.081,
+      "tid": "3efd630a57f62a5f4c6dd5919d3e5003636dd27074ba9fad6e2e9fe66cd35922"
+    },
+    {
+      "case": "short",
+      "block": 3,
+      "route": "cell",
+      "place": 2,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 823.856,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 1163,
+          "outputBytes": 134,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 445,
+              "child": false,
+              "started": 286.5,
+              "completed": 733.724
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 198.393,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 1163,
+          "outputBytes": 134,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 10,
+              "child": false,
+              "started": 92.539,
+              "completed": 113.765
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        }
+      ],
+      "setupMs": 488.661,
+      "tid": "11517d51216155aa0e5565213361828f266815ce4bb4b1ddcaec5a7385e7af40"
+    },
+    {
+      "case": "short",
+      "block": 4,
+      "route": "direct",
+      "place": 0,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 764.272,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 442,
+              "child": false,
+              "started": 215.656,
+              "completed": 660.752
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 201.205,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 8,
+              "child": false,
+              "started": 99.34,
+              "completed": 117.621
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        }
+      ],
+      "setupMs": 496.58,
+      "tid": "47b66cc13faed09afdc5efda04080da80b48041bb20c77abd608f8543409a676"
+    },
+    {
+      "case": "short",
+      "block": 4,
+      "route": "cell",
+      "place": 1,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 826.071,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 1163,
+          "outputBytes": 134,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 431,
+              "child": false,
+              "started": 290.175,
+              "completed": 728.356
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 215.078,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 1163,
+          "outputBytes": 134,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 9,
+              "child": false,
+              "started": 106.426,
+              "completed": 126.92
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        }
+      ],
+      "setupMs": 462.69,
+      "tid": "0622e8e1f26bb2f1a81ef298e17389f2918485a3840663d80e363d7d756b4484"
+    },
+    {
+      "case": "short",
+      "block": 4,
+      "route": "parallel",
+      "place": 2,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 806.065,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 473,
+              "child": false,
+              "started": 245.306,
+              "completed": 712.477
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 221.199,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 8,
+              "child": false,
+              "started": 97.591,
+              "completed": 117.685
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        }
+      ],
+      "setupMs": 451.977,
+      "tid": "6b817fa4667ef3e59ef024ab8521716995f8d7e58f0aa4c624637e5f92e4ed9f"
+    },
+    {
+      "case": "bundle",
+      "block": 4,
+      "route": "direct",
+      "place": 0,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 3278.15,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 6,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 463,
+              "child": false,
+              "started": 230.476,
+              "completed": 694.428
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 557,
+              "child": false,
+              "started": 747.467,
+              "completed": 1316.043
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 1013,
+              "child": false,
+              "started": 1448.396,
+              "completed": 2516.046
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 362,
+              "child": false,
+              "started": 2753.326,
+              "completed": 3125.728
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 8,
+              "child": true,
+              "started": 3175.657,
+              "completed": 3193.826
+            }
+          ],
+          "overlapMinusGaps": -422.672,
+          "gap": 49.929
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 868.744,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 6,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 8,
+              "child": false,
+              "started": 87.456,
+              "completed": 106.089
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 5,
+              "child": false,
+              "started": 158.727,
+              "completed": 172.884
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 13,
+              "child": false,
+              "started": 333.101,
+              "completed": 414.074
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 10,
+              "child": false,
+              "started": 690.746,
+              "completed": 710.512
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 8,
+              "child": true,
+              "started": 760.974,
+              "completed": 779.413
+            }
+          ],
+          "overlapMinusGaps": -489.527,
+          "gap": 50.462
+        }
+      ],
+      "setupMs": 513.651,
+      "tid": "adff948e0221956e808f2f8e470255b91587598bc0a52e4708462744a8db481d"
+    },
+    {
+      "case": "bundle",
+      "block": 4,
+      "route": "cell",
+      "place": 1,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 1952.89,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 2,
+          "toolArgsBytes": 2349,
+          "outputBytes": 179,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 587,
+              "child": false,
+              "started": 325.02,
+              "completed": 923.86
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 717,
+              "child": false,
+              "started": 325.029,
+              "completed": 1055.0
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 751,
+              "child": false,
+              "started": 325.026,
+              "completed": 1086.457
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 1278,
+              "child": false,
+              "started": 324.899,
+              "completed": 1669.158
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 8,
+              "child": true,
+              "started": 1673.267,
+              "completed": 1755.107
+            }
+          ],
+          "overlapMinusGaps": 2090.242,
+          "gap": 4.109
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 499.679,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 2,
+          "toolArgsBytes": 2349,
+          "outputBytes": 179,
+          "calls": [
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 11,
+              "child": false,
+              "started": 214.105,
+              "completed": 236.461
+            },
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 11,
+              "child": false,
+              "started": 214.23,
+              "completed": 246.505
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 16,
+              "child": false,
+              "started": 214.224,
+              "completed": 313.851
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 18,
+              "child": false,
+              "started": 214.234,
+              "completed": 392.113
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 8,
+              "child": true,
+              "started": 398.572,
+              "completed": 417.29
+            }
+          ],
+          "overlapMinusGaps": 154.129,
+          "gap": 6.459
+        }
+      ],
+      "setupMs": 488.783,
+      "tid": "7f23a7bdb6396945cf2a7a1df014bd30139fedb8700b57e0dd0bf395f509f438"
+    },
+    {
+      "case": "bundle",
+      "block": 4,
+      "route": "parallel",
+      "place": 2,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 2141.271,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 3,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 507,
+              "child": false,
+              "started": 256.923,
+              "completed": 825.851
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 597,
+              "child": false,
+              "started": 349.362,
+              "completed": 958.688
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 685,
+              "child": false,
+              "started": 299.8,
+              "completed": 996.687
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 1218,
+              "child": false,
+              "started": 348.182,
+              "completed": 1636.397
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 8,
+              "child": true,
+              "started": 2034.506,
+              "completed": 2053.191
+            }
+          ],
+          "overlapMinusGaps": 1783.882,
+          "gap": 398.109
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 1033.373,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 3,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 7,
+              "child": false,
+              "started": 162.783,
+              "completed": 300.063
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 8,
+              "child": false,
+              "started": 300.167,
+              "completed": 380.965
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 14,
+              "child": false,
+              "started": 300.173,
+              "completed": 449.802
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 11,
+              "child": false,
+              "started": 371.719,
+              "completed": 542.313
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 7,
+              "child": true,
+              "started": 921.579,
+              "completed": 939.093
+            }
+          ],
+          "overlapMinusGaps": 158.771,
+          "gap": 379.266
+        }
+      ],
+      "setupMs": 495.855,
+      "tid": "1042c03d55785a03ae31b3a5d60a2339f81f64dd2ff4f12894e6ca3348cd1db7"
+    },
+    {
+      "case": "bundle",
+      "block": 5,
+      "route": "cell",
+      "place": 0,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 1966.367,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 2,
+          "toolArgsBytes": 2349,
+          "outputBytes": 179,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 595,
+              "child": false,
+              "started": 349.56,
+              "completed": 958.907
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 695,
+              "child": false,
+              "started": 349.573,
+              "completed": 1075.163
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 826,
+              "child": false,
+              "started": 349.414,
+              "completed": 1186.979
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 1239,
+              "child": false,
+              "started": 349.568,
+              "completed": 1676.397
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 8,
+              "child": true,
+              "started": 1681.981,
+              "completed": 1758.961
+            }
+          ],
+          "overlapMinusGaps": 2172.348,
+          "gap": 5.584
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 610.561,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 2,
+          "toolArgsBytes": 2349,
+          "outputBytes": 179,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 12,
+              "child": false,
+              "started": 216.756,
+              "completed": 238.728
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 12,
+              "child": false,
+              "started": 216.761,
+              "completed": 248.139
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 15,
+              "child": false,
+              "started": 216.747,
+              "completed": 256.92
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 17,
+              "child": false,
+              "started": 216.589,
+              "completed": 328.383
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 8,
+              "child": true,
+              "started": 335.078,
+              "completed": 413.572
+            }
+          ],
+          "overlapMinusGaps": 93.523,
+          "gap": 6.695
+        }
+      ],
+      "setupMs": 429.204,
+      "tid": "7c1223ebb6ba80cd5c59ad6e0cf5594b6249ced31c9766e2bec8441339096685"
+    },
+    {
+      "case": "bundle",
+      "block": 5,
+      "route": "direct",
+      "place": 1,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 3245.512,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 6,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 400,
+              "child": false,
+              "started": 281.947,
+              "completed": 684.656
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 558,
+              "child": false,
+              "started": 750.43,
+              "completed": 1319.166
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 960,
+              "child": false,
+              "started": 1449.403,
+              "completed": 2468.16
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 377,
+              "child": false,
+              "started": 2707.521,
+              "completed": 3095.195
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 7,
+              "child": true,
+              "started": 3145.853,
+              "completed": 3162.667
+            }
+          ],
+          "overlapMinusGaps": -435.372,
+          "gap": 50.658
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 886.405,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 6,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 8,
+              "child": false,
+              "started": 86.227,
+              "completed": 104.263
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 5,
+              "child": false,
+              "started": 154.251,
+              "completed": 169.205
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 11,
+              "child": false,
+              "started": 335.667,
+              "completed": 413.827
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 15,
+              "child": false,
+              "started": 699.919,
+              "completed": 725.409
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 9,
+              "child": true,
+              "started": 781.742,
+              "completed": 801.054
+            }
+          ],
+          "overlapMinusGaps": -502.542,
+          "gap": 56.333
+        }
+      ],
+      "setupMs": 460.956,
+      "tid": "d4de2bf7c962be799ef06ad39edd6eeee987c7cae0ac1d62436457804a60de60"
+    },
+    {
+      "case": "bundle",
+      "block": 5,
+      "route": "parallel",
+      "place": 2,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 2136.69,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 3,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 513,
+              "child": false,
+              "started": 307.858,
+              "completed": 871.249
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 598,
+              "child": false,
+              "started": 413.266,
+              "completed": 1022.985
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 657,
+              "child": false,
+              "started": 360.883,
+              "completed": 1034.624
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 1204,
+              "child": false,
+              "started": 411.495,
+              "completed": 1686.137
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 8,
+              "child": true,
+              "started": 2036.028,
+              "completed": 2054.606
+            }
+          ],
+          "overlapMinusGaps": 1743.214,
+          "gap": 349.891
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 1013.388,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 3,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 9,
+              "child": false,
+              "started": 170.627,
+              "completed": 320.216
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 9,
+              "child": false,
+              "started": 320.313,
+              "completed": 406.132
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 14,
+              "child": false,
+              "started": 320.322,
+              "completed": 474.086
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 12,
+              "child": false,
+              "started": 396.629,
+              "completed": 555.213
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 7,
+              "child": true,
+              "started": 904.842,
+              "completed": 921.981
+            }
+          ],
+          "overlapMinusGaps": 163.17,
+          "gap": 349.629
+        }
+      ],
+      "setupMs": 568.312,
+      "tid": "c27e7519abe42d90331cae795b0a3c4b7037d2613a1afe72935df62c59e21ea9"
+    },
+    {
+      "case": "short",
+      "block": 5,
+      "route": "cell",
+      "place": 0,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 848.116,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 1163,
+          "outputBytes": 134,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 421,
+              "child": false,
+              "started": 339.212,
+              "completed": 762.502
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 184.293,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 1163,
+          "outputBytes": 134,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 8,
+              "child": false,
+              "started": 88.909,
+              "completed": 107.594
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        }
+      ],
+      "setupMs": 447.273,
+      "tid": "cfa1a73517ec6a2ad8e534d77ef46b9bafa37cc2c66e6e716f2da116f9585a6a"
+    },
+    {
+      "case": "short",
+      "block": 5,
+      "route": "direct",
+      "place": 1,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 716.235,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 414,
+              "child": false,
+              "started": 207.939,
+              "completed": 627.337
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 225.864,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 8,
+              "child": false,
+              "started": 116.809,
+              "completed": 140.459
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        }
+      ],
+      "setupMs": 481.263,
+      "tid": "fc03aef05f3cb5f8ae182ad6ed65006726f4a84ec8214a96f56d13e649291571"
+    },
+    {
+      "case": "short",
+      "block": 5,
+      "route": "parallel",
+      "place": 2,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 760.921,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 430,
+              "child": false,
+              "started": 238.001,
+              "completed": 669.695
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 208.12,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 9,
+              "child": false,
+              "started": 94.038,
+              "completed": 112.791
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        }
+      ],
+      "setupMs": 439.943,
+      "tid": "e8bc93a2003e0a36902cd1d2e672730c9ae6056d7ffd10fa38725065c65c5a66"
+    },
+    {
+      "case": "short",
+      "block": 6,
+      "route": "direct",
+      "place": 0,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 737.672,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 427,
+              "child": false,
+              "started": 227.233,
+              "completed": 654.116
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 222.953,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 9,
+              "child": false,
+              "started": 95.643,
+              "completed": 115.16
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        }
+      ],
+      "setupMs": 500.939,
+      "tid": "4a0900ac0eb7bab39859d544533d9c22532a50da8e75826c883b6279e6189efe"
+    },
+    {
+      "case": "short",
+      "block": 6,
+      "route": "parallel",
+      "place": 1,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 741.27,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 436,
+              "child": false,
+              "started": 199.505,
+              "completed": 637.675
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 195.453,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 9,
+              "child": false,
+              "started": 90.663,
+              "completed": 109.124
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        }
+      ],
+      "setupMs": 486.725,
+      "tid": "b09abd0537c7192e516bb45dfdd18cd042ef616e610a834cee4af245fa8829d3"
+    },
+    {
+      "case": "short",
+      "block": 6,
+      "route": "cell",
+      "place": 2,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 794.778,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 1163,
+          "outputBytes": 134,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 409,
+              "child": false,
+              "started": 289.84,
+              "completed": 703.153
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 217.609,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 1163,
+          "outputBytes": 134,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 9,
+              "child": false,
+              "started": 111.302,
+              "completed": 130.827
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        }
+      ],
+      "setupMs": 433.492,
+      "tid": "9fe1e8d852e26c8a85b335b2b03b94494c374dae0de7174fe217929a8b732157"
+    },
+    {
+      "case": "bundle",
+      "block": 6,
+      "route": "direct",
+      "place": 0,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 3209.837,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 6,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 445,
+              "child": false,
+              "started": 205.456,
+              "completed": 652.921
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 559,
+              "child": false,
+              "started": 705.64,
+              "completed": 1275.867
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 982,
+              "child": false,
+              "started": 1403.048,
+              "completed": 2445.253
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 372,
+              "child": false,
+              "started": 2677.781,
+              "completed": 3061.12
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 8,
+              "child": true,
+              "started": 3109.973,
+              "completed": 3129.008
+            }
+          ],
+          "overlapMinusGaps": -412.428,
+          "gap": 48.853
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 858.156,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 6,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 10,
+              "child": false,
+              "started": 92.539,
+              "completed": 113.165
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 6,
+              "child": false,
+              "started": 162.356,
+              "completed": 177.322
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 11,
+              "child": false,
+              "started": 340.602,
+              "completed": 413.899
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 9,
+              "child": false,
+              "started": 690.998,
+              "completed": 710.173
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 6,
+              "child": true,
+              "started": 760.831,
+              "completed": 777.409
+            }
+          ],
+          "overlapMinusGaps": -489.57,
+          "gap": 50.658
+        }
+      ],
+      "setupMs": 442.567,
+      "tid": "cf9a8866772c84bb4ceea29be4d5f87426cdcf05f438a36316801ea52b080add"
+    },
+    {
+      "case": "bundle",
+      "block": 6,
+      "route": "parallel",
+      "place": 1,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 2446.591,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 3,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 510,
+              "child": false,
+              "started": 255.245,
+              "completed": 828.22
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 580,
+              "child": false,
+              "started": 342.357,
+              "completed": 938.791
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 690,
+              "child": false,
+              "started": 297.815,
+              "completed": 1002.561
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 1355,
+              "child": false,
+              "started": 341.017,
+              "completed": 1777.96
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 11,
+              "child": true,
+              "started": 2301.092,
+              "completed": 2327.624
+            }
+          ],
+          "overlapMinusGaps": 1788.383,
+          "gap": 523.132
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 1520.123,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 3,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 12,
+              "child": false,
+              "started": 218.057,
+              "completed": 415.088
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 11,
+              "child": false,
+              "started": 415.219,
+              "completed": 537.733
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 20,
+              "child": false,
+              "started": 415.228,
+              "completed": 644.807
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 35,
+              "child": false,
+              "started": 527.124,
+              "completed": 781.773
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 14,
+              "child": true,
+              "started": 1348.274,
+              "completed": 1378.518
+            }
+          ],
+          "overlapMinusGaps": 240.057,
+          "gap": 566.501
+        }
+      ],
+      "setupMs": 516.059,
+      "tid": "47d4d78e68ea1e37d3b559a421d6191e0440546ec6eac4001b4db6facec2e9f6"
+    },
+    {
+      "case": "bundle",
+      "block": 6,
+      "route": "cell",
+      "place": 2,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 2096.777,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 2,
+          "toolArgsBytes": 2349,
+          "outputBytes": 179,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 568,
+              "child": false,
+              "started": 368.515,
+              "completed": 952.307
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 622,
+              "child": false,
+              "started": 368.507,
+              "completed": 1005.1
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 734,
+              "child": false,
+              "started": 368.519,
+              "completed": 1114.534
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 1356,
+              "child": false,
+              "started": 368.375,
+              "completed": 1800.908
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 10,
+              "child": true,
+              "started": 1806.546,
+              "completed": 1890.867
+            }
+          ],
+          "overlapMinusGaps": 1966.4,
+          "gap": 5.638
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 683.824,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 2,
+          "toolArgsBytes": 2349,
+          "outputBytes": 179,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 14,
+              "child": false,
+              "started": 221.637,
+              "completed": 247.424
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 14,
+              "child": false,
+              "started": 221.759,
+              "completed": 258.878
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 18,
+              "child": false,
+              "started": 221.752,
+              "completed": 272.167
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 19,
+              "child": false,
+              "started": 232.606,
+              "completed": 344.901
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 9,
+              "child": true,
+              "started": 352.736,
+              "completed": 444.118
+            }
+          ],
+          "overlapMinusGaps": 102.352,
+          "gap": 7.835
+        }
+      ],
+      "setupMs": 486.102,
+      "tid": "dd7676baff8e9a02a54cef8a832269a30485d73db85180599bb97ec5b2021c2f"
+    },
+    {
+      "case": "bundle",
+      "block": 7,
+      "route": "cell",
+      "place": 0,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 2049.782,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 2,
+          "toolArgsBytes": 2349,
+          "outputBytes": 179,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 604,
+              "child": false,
+              "started": 294.681,
+              "completed": 912.026
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 634,
+              "child": false,
+              "started": 294.561,
+              "completed": 941.064
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 753,
+              "child": false,
+              "started": 294.691,
+              "completed": 1069.249
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 1384,
+              "child": false,
+              "started": 294.687,
+              "completed": 1761.228
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 8,
+              "child": true,
+              "started": 1766.766,
+              "completed": 1845.357
+            }
+          ],
+          "overlapMinusGaps": 2038.28,
+          "gap": 5.538
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 637.538,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 2,
+          "toolArgsBytes": 2349,
+          "outputBytes": 179,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 13,
+              "child": false,
+              "started": 225.961,
+              "completed": 249.719
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 13,
+              "child": false,
+              "started": 226.124,
+              "completed": 260.2
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 16,
+              "child": false,
+              "started": 226.11,
+              "completed": 271.145
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 18,
+              "child": false,
+              "started": 226.119,
+              "completed": 348.363
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 7,
+              "child": true,
+              "started": 355.662,
+              "completed": 432.499
+            }
+          ],
+          "overlapMinusGaps": 102.711,
+          "gap": 7.299
+        }
+      ],
+      "setupMs": 550.765,
+      "tid": "cdc38aa1269c80cc73e2e3a2ff5d6becc7b80ac8f6b5e7f18314d652341c2ac9"
+    },
+    {
+      "case": "bundle",
+      "block": 7,
+      "route": "parallel",
+      "place": 1,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 2072.088,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 3,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 521,
+              "child": false,
+              "started": 324.627,
+              "completed": 893.236
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 595,
+              "child": false,
+              "started": 406.462,
+              "completed": 1013.736
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 655,
+              "child": false,
+              "started": 359.481,
+              "completed": 1026.471
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 1166,
+              "child": false,
+              "started": 404.438,
+              "completed": 1637.851
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 7,
+              "child": true,
+              "started": 1974.027,
+              "completed": 1991.63
+            }
+          ],
+          "overlapMinusGaps": 1763.062,
+          "gap": 336.176
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 1019.977,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 3,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 8,
+              "child": false,
+              "started": 152.159,
+              "completed": 276.122
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 8,
+              "child": false,
+              "started": 276.244,
+              "completed": 351.336
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 13,
+              "child": false,
+              "started": 276.347,
+              "completed": 413.045
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 11,
+              "child": false,
+              "started": 413.064,
+              "completed": 560.759
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 7,
+              "child": true,
+              "started": 913.415,
+              "completed": 930.411
+            }
+          ],
+          "overlapMinusGaps": 74.848,
+          "gap": 352.656
+        }
+      ],
+      "setupMs": 507.042,
+      "tid": "8134bb77d082dccfcf95d4b87590eac8753ed4ee5f0148fd0ecca167a2813b2f"
+    },
+    {
+      "case": "bundle",
+      "block": 7,
+      "route": "direct",
+      "place": 2,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 3324.151,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 6,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 439,
+              "child": false,
+              "started": 219.274,
+              "completed": 662.514
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 565,
+              "child": false,
+              "started": 714.346,
+              "completed": 1290.141
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 1008,
+              "child": false,
+              "started": 1417.678,
+              "completed": 2485.455
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 404,
+              "child": false,
+              "started": 2732.187,
+              "completed": 3149.735
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 9,
+              "child": true,
+              "started": 3213.753,
+              "completed": 3233.765
+            }
+          ],
+          "overlapMinusGaps": -426.101,
+          "gap": 64.018
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 1004.635,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 6,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 9,
+              "child": false,
+              "started": 105.831,
+              "completed": 126.389
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 7,
+              "child": false,
+              "started": 179.908,
+              "completed": 201.608
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 13,
+              "child": false,
+              "started": 383.832,
+              "completed": 478.421
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 12,
+              "child": false,
+              "started": 809.883,
+              "completed": 832.956
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 8,
+              "child": true,
+              "started": 888.208,
+              "completed": 910.257
+            }
+          ],
+          "overlapMinusGaps": -567.205,
+          "gap": 55.252
+        }
+      ],
+      "setupMs": 538.595,
+      "tid": "bef213a3f1c9769121205a1ca178b660b1d4d5b4cfef7377fcbb115848705e99"
+    },
+    {
+      "case": "short",
+      "block": 7,
+      "route": "cell",
+      "place": 0,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 838.402,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 1163,
+          "outputBytes": 134,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 461,
+              "child": false,
+              "started": 279.431,
+              "completed": 744.978
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 239.573,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 1163,
+          "outputBytes": 134,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 10,
+              "child": false,
+              "started": 111.453,
+              "completed": 135.912
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        }
+      ],
+      "setupMs": 584.171,
+      "tid": "2d7e575a17c27946cf8b863bd953c60e091a7c6c36a37390482edeb9c2632d0d"
+    },
+    {
+      "case": "short",
+      "block": 7,
+      "route": "parallel",
+      "place": 1,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 788.582,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 470,
+              "child": false,
+              "started": 225.89,
+              "completed": 699.617
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 198.491,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 9,
+              "child": false,
+              "started": 96.272,
+              "completed": 116.438
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        }
+      ],
+      "setupMs": 475.366,
+      "tid": "c2bcd77dbe86a6ac748b6660f717f277360ca6f644ac6e4422b9cfcac9305540"
+    },
+    {
+      "case": "short",
+      "block": 7,
+      "route": "direct",
+      "place": 2,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 787.611,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 446,
+              "child": false,
+              "started": 237.619,
+              "completed": 685.367
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 210.809,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 9,
+              "child": false,
+              "started": 100.608,
+              "completed": 120.286
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        }
+      ],
+      "setupMs": 491.503,
+      "tid": "02381245aaa8e0cf42e55fa5bb916fbe8e3e1dc49b66e6c51d0b64f2f99b8d77"
+    },
+    {
+      "case": "short",
+      "block": 8,
+      "route": "parallel",
+      "place": 0,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 869.305,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 478,
+              "child": false,
+              "started": 280.432,
+              "completed": 760.79
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 222.03,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 10,
+              "child": false,
+              "started": 108.239,
+              "completed": 129.528
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        }
+      ],
+      "setupMs": 464.679,
+      "tid": "8bdae95100b64181e62ef16fb95fcb67dca988a3d9c1d464a06ecd8fd2d5a9b6"
+    },
+    {
+      "case": "short",
+      "block": 8,
+      "route": "cell",
+      "place": 1,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 822.475,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 1163,
+          "outputBytes": 134,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 421,
+              "child": false,
+              "started": 299.782,
+              "completed": 726.912
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 183.421,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 1163,
+          "outputBytes": 134,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 8,
+              "child": false,
+              "started": 88.021,
+              "completed": 106.407
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        }
+      ],
+      "setupMs": 449.936,
+      "tid": "630690e7b86f4223bbff27d2310ba355c4ec5f9028f47f658a6fa6919c387470"
+    },
+    {
+      "case": "short",
+      "block": 8,
+      "route": "direct",
+      "place": 2,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 772.893,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 421,
+              "child": false,
+              "started": 264.82,
+              "completed": 685.628
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 221.525,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 8,
+              "child": false,
+              "started": 114.63,
+              "completed": 137.165
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        }
+      ],
+      "setupMs": 497.689,
+      "tid": "f968b69c7737dd1d51e14c94390d3ae3cd2ec205b0d349536ada460dec25332c"
+    },
+    {
+      "case": "bundle",
+      "block": 8,
+      "route": "parallel",
+      "place": 0,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 2158.945,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 3,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 532,
+              "child": false,
+              "started": 238.847,
+              "completed": 830.355
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 602,
+              "child": false,
+              "started": 354.543,
+              "completed": 972.112
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 681,
+              "child": false,
+              "started": 305.877,
+              "completed": 999.528
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 1280,
+              "child": false,
+              "started": 352.588,
+              "completed": 1701.832
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 7,
+              "child": true,
+              "started": 2059.023,
+              "completed": 2076.8
+            }
+          ],
+          "overlapMinusGaps": 1788.987,
+          "gap": 357.191
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 972.363,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 3,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 9,
+              "child": false,
+              "started": 161.634,
+              "completed": 289.213
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 8,
+              "child": false,
+              "started": 289.376,
+              "completed": 368.789
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 12,
+              "child": false,
+              "started": 289.383,
+              "completed": 434.632
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 10,
+              "child": false,
+              "started": 359.345,
+              "completed": 507.035
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 9,
+              "child": true,
+              "started": 854.594,
+              "completed": 873.628
+            }
+          ],
+          "overlapMinusGaps": 154.53,
+          "gap": 347.559
+        }
+      ],
+      "setupMs": 454.488,
+      "tid": "b049c1efffbbb920ffd42f38fa599b2fd9cc1a8afb7af889323964dec9eeb6a7"
+    },
+    {
+      "case": "bundle",
+      "block": 8,
+      "route": "cell",
+      "place": 1,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 2254.385,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 2,
+          "toolArgsBytes": 2349,
+          "outputBytes": 179,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 606,
+              "child": false,
+              "started": 388.903,
+              "completed": 1011.523
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 666,
+              "child": false,
+              "started": 388.912,
+              "completed": 1068.728
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 780,
+              "child": false,
+              "started": 388.788,
+              "completed": 1181.698
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 1454,
+              "child": false,
+              "started": 388.917,
+              "completed": 1926.277
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 9,
+              "child": true,
+              "started": 1932.35,
+              "completed": 2028.021
+            }
+          ],
+          "overlapMinusGaps": 2095.217,
+          "gap": 6.073
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 692.184,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 2,
+          "toolArgsBytes": 2349,
+          "outputBytes": 179,
+          "calls": [
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 12,
+              "child": false,
+              "started": 262.017,
+              "completed": 286.202
+            },
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 12,
+              "child": false,
+              "started": 262.157,
+              "completed": 297.38
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 17,
+              "child": false,
+              "started": 262.147,
+              "completed": 306.692
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 20,
+              "child": false,
+              "started": 262.162,
+              "completed": 399.964
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 7,
+              "child": true,
+              "started": 407.061,
+              "completed": 496.353
+            }
+          ],
+          "overlapMinusGaps": 103.808,
+          "gap": 7.097
+        }
+      ],
+      "setupMs": 447.893,
+      "tid": "bbe5cbc2139f58cab69e7128c563bc0eebf6959a85387654cc4908103893ed0e"
+    },
+    {
+      "case": "bundle",
+      "block": 8,
+      "route": "direct",
+      "place": 2,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 3322.511,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 6,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 423,
+              "child": false,
+              "started": 262.555,
+              "completed": 688.841
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 563,
+              "child": false,
+              "started": 742.656,
+              "completed": 1316.872
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 1026,
+              "child": false,
+              "started": 1448.683,
+              "completed": 2534.479
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 382,
+              "child": false,
+              "started": 2776.411,
+              "completed": 3169.661
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 8,
+              "child": true,
+              "started": 3224.007,
+              "completed": 3241.974
+            }
+          ],
+          "overlapMinusGaps": -427.558,
+          "gap": 54.346
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 895.493,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 6,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 8,
+              "child": false,
+              "started": 88.456,
+              "completed": 107.111
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 7,
+              "child": false,
+              "started": 159.172,
+              "completed": 176.277
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 11,
+              "child": false,
+              "started": 340.758,
+              "completed": 419.329
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 11,
+              "child": false,
+              "started": 721.039,
+              "completed": 742.354
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 7,
+              "child": true,
+              "started": 794.468,
+              "completed": 813.705
+            }
+          ],
+          "overlapMinusGaps": -518.252,
+          "gap": 52.114
+        }
+      ],
+      "setupMs": 459.08,
+      "tid": "d0aadfb49b94d8f98484686214981c1a602a64f00d7e0e30101dd59661d96aa2"
+    },
+    {
+      "case": "bundle",
+      "block": 9,
+      "route": "parallel",
+      "place": 0,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 2302.579,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 3,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 509,
+              "child": false,
+              "started": 290.17,
+              "completed": 849.478
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 581,
+              "child": false,
+              "started": 393.868,
+              "completed": 987.824
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 654,
+              "child": false,
+              "started": 338.992,
+              "completed": 1018.953
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 1267,
+              "child": false,
+              "started": 392.504,
+              "completed": 1757.642
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 9,
+              "child": true,
+              "started": 2189.36,
+              "completed": 2208.448
+            }
+          ],
+          "overlapMinusGaps": 1730.891,
+          "gap": 431.718
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 1031.03,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 3,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 10,
+              "child": false,
+              "started": 183.726,
+              "completed": 332.3
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 8,
+              "child": false,
+              "started": 332.422,
+              "completed": 409.256
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 12,
+              "child": false,
+              "started": 332.432,
+              "completed": 477.116
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 11,
+              "child": false,
+              "started": 399.373,
+              "completed": 554.417
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 9,
+              "child": true,
+              "started": 930.245,
+              "completed": 948.978
+            }
+          ],
+          "overlapMinusGaps": 154.445,
+          "gap": 375.828
+        }
+      ],
+      "setupMs": 570.974,
+      "tid": "6318773893fc76b772a4ddf5543c992dfd2cf4d4d5f32e310f8975e48beab2eb"
+    },
+    {
+      "case": "bundle",
+      "block": 9,
+      "route": "direct",
+      "place": 1,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 3501.213,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 6,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 456,
+              "child": false,
+              "started": 270.551,
+              "completed": 730.611
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 599,
+              "child": false,
+              "started": 788.517,
+              "completed": 1397.991
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 1056,
+              "child": false,
+              "started": 1537.521,
+              "completed": 2657.889
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 407,
+              "child": false,
+              "started": 2920.994,
+              "completed": 3340.049
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 8,
+              "child": true,
+              "started": 3398.216,
+              "completed": 3417.032
+            }
+          ],
+          "overlapMinusGaps": -460.541,
+          "gap": 58.167
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 930.786,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 6,
+          "toolArgsBytes": 1487,
+          "outputBytes": 2473,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 9,
+              "child": false,
+              "started": 93.941,
+              "completed": 115.008
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 7,
+              "child": false,
+              "started": 166.853,
+              "completed": 184.334
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 13,
+              "child": false,
+              "started": 359.502,
+              "completed": 446.56
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 10,
+              "child": false,
+              "started": 756.427,
+              "completed": 777.163
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 8,
+              "child": true,
+              "started": 827.317,
+              "completed": 846.208
+            }
+          ],
+          "overlapMinusGaps": -536.88,
+          "gap": 50.154
+        }
+      ],
+      "setupMs": 490.614,
+      "tid": "26fe6a682824d6799bdefa87c7cbf312a4dc8723f6fe0d9325c3ea87d485cd3c"
+    },
+    {
+      "case": "bundle",
+      "block": 9,
+      "route": "cell",
+      "place": 2,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 2124.067,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 2,
+          "toolArgsBytes": 2349,
+          "outputBytes": 179,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 663,
+              "child": false,
+              "started": 346.18,
+              "completed": 1025.399
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 746,
+              "child": false,
+              "started": 346.029,
+              "completed": 1103.982
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 832,
+              "child": false,
+              "started": 346.189,
+              "completed": 1190.311
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 1423,
+              "child": false,
+              "started": 346.004,
+              "completed": 1847.194
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 8,
+              "child": true,
+              "started": 1852.309,
+              "completed": 1926.612
+            }
+          ],
+          "overlapMinusGaps": 2281.294,
+          "gap": 5.115
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 608.533,
+          "answer": "N1612064400",
+          "sums": [
+            10401,
+            10137,
+            10320,
+            10566
+          ],
+          "requests": 2,
+          "toolArgsBytes": 2349,
+          "outputBytes": 179,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 12,
+              "child": false,
+              "started": 200.883,
+              "completed": 223.696
+            },
+            {
+              "language": "python",
+              "input": "119ecef2064f06dd411f66645c615bec4ce96af55685fd9f7b16181c9fcd1d32",
+              "duration": 13,
+              "child": false,
+              "started": 201.133,
+              "completed": 233.415
+            },
+            {
+              "language": "bun",
+              "input": "89adbd85366ee3fa21e2cd473b670c2f123a15de782fcbb194813b17fbd2d0bd",
+              "duration": 15,
+              "child": false,
+              "started": 201.016,
+              "completed": 242.744
+            },
+            {
+              "language": "powershell",
+              "input": "0b7422c61107fe7a096f315cce17a78383b0fff473e5c141c9d8bc3fbbad9160",
+              "duration": 17,
+              "child": false,
+              "started": 201.14,
+              "completed": 314.538
+            },
+            {
+              "language": "node",
+              "input": "6a4faf1e66865d957e476bc0e9d38cea6060dbc1f7273983659e5e8426a9d44f",
+              "duration": 11,
+              "child": true,
+              "started": 321.946,
+              "completed": 414.345
+            }
+          ],
+          "overlapMinusGaps": 96.566,
+          "gap": 7.408
+        }
+      ],
+      "setupMs": 531.646,
+      "tid": "ac8d28e4e21658e42315b73b95022d5e86ff5bc9ad30176fc7c7dc4d2c1f80f6"
+    },
+    {
+      "case": "short",
+      "block": 9,
+      "route": "parallel",
+      "place": 0,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 761.346,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 463,
+              "child": false,
+              "started": 211.156,
+              "completed": 677.013
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 202.347,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 9,
+              "child": false,
+              "started": 88.857,
+              "completed": 108.682
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        }
+      ],
+      "setupMs": 463.25,
+      "tid": "00dc81c2361dffdeef693a7aa4a10c07a87ab7ed42c203560e52b97194efa8bb"
+    },
+    {
+      "case": "short",
+      "block": 9,
+      "route": "direct",
+      "place": 1,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 935.213,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 601,
+              "child": false,
+              "started": 226.453,
+              "completed": 832.019
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 237.143,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 284,
+          "outputBytes": 327,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 10,
+              "child": false,
+              "started": 111.359,
+              "completed": 132.683
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        }
+      ],
+      "setupMs": 508.152,
+      "tid": "b8bd2de17a7104ebd49a46856f93938a9fa1e02ba49570eaea645888cf518984"
+    },
+    {
+      "case": "short",
+      "block": 9,
+      "route": "cell",
+      "place": 2,
+      "results": [
+        {
+          "state": "cold",
+          "ok": true,
+          "ms": 933.337,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 1163,
+          "outputBytes": 134,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 485,
+              "child": false,
+              "started": 333.004,
+              "completed": 822.332
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        },
+        {
+          "state": "warm",
+          "ok": true,
+          "ms": 201.096,
+          "answer": null,
+          "sums": [
+            10401
+          ],
+          "requests": 2,
+          "toolArgsBytes": 1163,
+          "outputBytes": 134,
+          "calls": [
+            {
+              "language": "node",
+              "input": "d365d0bcd3c12e85f796110d37bc49d0020ce71cbc9bb0e9bfad23025941b4ae",
+              "duration": 9,
+              "child": false,
+              "started": 95.787,
+              "completed": 114.932
+            }
+          ],
+          "overlapMinusGaps": 0.0,
+          "gap": null
+        }
+      ],
+      "setupMs": 635.952,
+      "tid": "06f7d8b65f8310f10acf21d3d9c57f16fb51cd7ee504bdd4448dacfc8ec2a806"
+    }
+  ],
+  "failures": 0
+}

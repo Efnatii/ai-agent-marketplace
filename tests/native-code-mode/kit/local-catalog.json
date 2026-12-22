@@ -1,0 +1,20 @@
+{
+  "name": "native-local",
+  "interface": {
+    "displayName": "Native · локальный каталог"
+  },
+  "plugins": [
+    {
+      "name": "native-code-mode",
+      "source": {
+        "source": "local",
+        "path": "./plugins/native-code-mode"
+      },
+      "category": "Developer Tools",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      }
+    }
+  ]
+}

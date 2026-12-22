@@ -1,0 +1,4 @@
+interface:
+  display_name: "Inline запуск кода"
+  short_description: "Запуск Node.js, Python, PowerShell и Bun из Codex"
+  default_prompt: "Используй $native-execution для запуска кода прямо в Codex."

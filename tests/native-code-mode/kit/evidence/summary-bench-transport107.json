@@ -1,0 +1,163 @@
+{
+  "inference": false,
+  "source": "e0438a77ef6dd9239dc45d9b35b6b2b4e68bbb2a25195b1c45e596bd25fadaa7",
+  "engine": "native-102bde9d123413b0",
+  "version": "1.0.7",
+  "failures": [],
+  "sizes": "bytes in local JSON arguments plus returned result, no protocol headers",
+  "measure": "whole turn, process setup separately",
+  "bootstrap": "50000 x 10 paired process blocks",
+  "matrix": {
+    "short": {
+      "routes": {
+        "direct": {
+          "n": 20,
+          "ms": 547.638,
+          "p90": 897.678,
+          "cold": 838.003,
+          "warm": 270.127,
+          "requests": 2.0,
+          "routedBytes": 284.0,
+          "resultBytes": 327.0,
+          "firstTool": 176.627,
+          "lastToEnd": 112.18,
+          "overlap": 0,
+          "dependMs": null,
+          "setupMs": 528.151
+        },
+        "parallel": {
+          "n": 20,
+          "ms": 556.842,
+          "p90": 831.143,
+          "cold": 769.196,
+          "warm": 248.405,
+          "requests": 2.0,
+          "routedBytes": 284.0,
+          "resultBytes": 327.0,
+          "firstTool": 185.553,
+          "lastToEnd": 101.861,
+          "overlap": 0,
+          "dependMs": null,
+          "setupMs": 457.837
+        },
+        "cell": {
+          "n": 20,
+          "ms": 545.957,
+          "p90": 959.295,
+          "cold": 860.611,
+          "warm": 266.673,
+          "requests": 2.0,
+          "routedBytes": 1163.0,
+          "resultBytes": 134.0,
+          "firstTool": 180.35,
+          "lastToEnd": 105.849,
+          "overlap": 0,
+          "dependMs": null,
+          "setupMs": 441.714
+        }
+      },
+      "vsDirect": {
+        "pairs": 20,
+        "win": 8,
+        "gain": -0.012585152324707033,
+        "interval": [
+          -0.10980403548636813,
+          0.06974652189261321
+        ],
+        "p90Ratio": 1.0686404256314626,
+        "speed": false,
+        "coldMedianGain": -0.019343411188403457,
+        "warmMedianGain": 0.021958052315570818
+      },
+      "vsParallel": {
+        "pairs": 20,
+        "win": 4,
+        "gain": -0.056762205572288185,
+        "interval": [
+          -0.14195487257338174,
+          -0.024379904822496447
+        ],
+        "p90Ratio": 1.1541876668635842,
+        "speed": false,
+        "coldMedianGain": -0.0640431409080961,
+        "warmMedianGain": -0.04345609043259421
+      }
+    },
+    "bundle": {
+      "routes": {
+        "direct": {
+          "n": 20,
+          "ms": 2583.162,
+          "p90": 3868.613,
+          "cold": 3762.645,
+          "warm": 1357.325,
+          "requests": 6.0,
+          "routedBytes": 1487.0,
+          "resultBytes": 2658.0,
+          "firstTool": 171.452,
+          "lastToEnd": 114.554,
+          "overlap": 0,
+          "dependMs": 68.988,
+          "setupMs": 463.425
+        },
+        "parallel": {
+          "n": 20,
+          "ms": 2009.89,
+          "p90": 2606.298,
+          "cold": 2521.441,
+          "warm": 1200.383,
+          "requests": 3.0,
+          "routedBytes": 1487.0,
+          "resultBytes": 2658.0,
+          "firstTool": 226.865,
+          "lastToEnd": 105.087,
+          "overlap": 20,
+          "dependMs": 411.975,
+          "setupMs": 439.501
+        },
+        "cell": {
+          "n": 20,
+          "ms": 1542.193,
+          "p90": 2504.249,
+          "cold": 2377.188,
+          "warm": 799.798,
+          "requests": 2.0,
+          "routedBytes": 2349.0,
+          "resultBytes": 179.0,
+          "firstTool": 291.187,
+          "lastToEnd": 258.463,
+          "overlap": 20,
+          "dependMs": 7.585,
+          "setupMs": 497.399
+        }
+      },
+      "vsDirect": {
+        "pairs": 20,
+        "win": 20,
+        "gain": 0.39979451388358656,
+        "interval": [
+          0.33609922179721335,
+          0.4529865647947491
+        ],
+        "p90Ratio": 0.6473247647154161,
+        "speed": true,
+        "coldMedianGain": 0.3644630592893911,
+        "warmMedianGain": 0.4271822245764195
+      },
+      "vsParallel": {
+        "pairs": 20,
+        "win": 18,
+        "gain": 0.23720674833596933,
+        "interval": [
+          0.18284668727521455,
+          0.3568192851984338
+        ],
+        "p90Ratio": 0.9608452295171158,
+        "speed": true,
+        "coldMedianGain": 0.05775214491309387,
+        "warmMedianGain": 0.38299503497385023
+      }
+    }
+  },
+  "complete": true
+}

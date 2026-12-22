@@ -1,0 +1,231 @@
+{
+  "inventory": "34f5a32e2c3c2a1e0e03ab27a5ef33627a42bc2a9131795f5f4f4ad5a6cc4cd0",
+  "cells": [
+    "31a71b3093bcd4a6d45f82854218bc715a6a04580db2bebab9fcdcd3868f99f7",
+    "174c9d9cb8e0c8cc919c5972d76d1e6ed24beeb49fdbd9809bf3de532f19ef44"
+  ],
+  "checker": "595249923f755696cabdab13de8c935c23cf701ebf8ade779caa64b666571ed6",
+  "windows": [
+    {
+      "n": 39,
+      "pid": 66064,
+      "client": "03813c47c06889ad011d1f388a33dc16aa9b1013230a440cba0f3258e1575bd9",
+      "width": 1280,
+      "guard": "318f048e22b01a3e147bd4c8aafdd1aebea770dc1516c1e21a62c16885afea4e",
+      "renderer": "f29a166925f808da8e543985769f9faee0cb1e22f2b05643ac5969d679bb6517",
+      "mounts": 5,
+      "unique": 5,
+      "exceptions": 0
+    },
+    {
+      "n": 40,
+      "pid": 30456,
+      "client": "03813c47c06889ad011d1f388a33dc16aa9b1013230a440cba0f3258e1575bd9",
+      "width": 1120,
+      "guard": "f1899a7761925cc6e49a53840868618cd3ef91f627e993560a68ea97ebb41ed3",
+      "renderer": "29d913cea4045750089f0c967d6bd140135bb3771dab69336e7aaac690608a99",
+      "mounts": 2,
+      "unique": 2,
+      "exceptions": 0
+    },
+    {
+      "n": 41,
+      "pid": 66128,
+      "client": "03813c47c06889ad011d1f388a33dc16aa9b1013230a440cba0f3258e1575bd9",
+      "width": 1280,
+      "guard": "7c9465ba41f228416a2ad027fe1548095e38f8bb5453cf32bb8be6280976ca67",
+      "renderer": "3304b435953450dd55b3b941d0f995c676e3497c0d26e9787bd19362566fa820",
+      "mounts": 2,
+      "unique": 2,
+      "exceptions": 0
+    }
+  ],
+  "visits": [
+    {
+      "n": 39,
+      "name": "opening-error",
+      "source": "f1fd9046adf7dc843a5159c59f8a8c0ff33e783c9385793baec0049b936b3a1a",
+      "loadedMs": 3287,
+      "tabs": 9,
+      "failure": [
+        "Проверить версию выгрузки"
+      ],
+      "selected": [
+        "Получить сумму ведомости"
+      ],
+      "visible": 1,
+      "peak": 1,
+      "buttons": 0,
+      "stableMs": 2725,
+      "historical": 0,
+      "png": "6ed3cbf23b98e2af6b54163b7ea4a7477967e74723bf0885a66130cec64e2fcf"
+    },
+    {
+      "n": 39,
+      "name": "opening",
+      "source": "f8d2b1c0095c713d92f909c6ec7411254f7065fcd2720756f078cf920f333ecb",
+      "loadedMs": 929,
+      "tabs": 9,
+      "failure": [],
+      "selected": [
+        "Получить сумму ведомости"
+      ],
+      "visible": 1,
+      "peak": 1,
+      "buttons": 0,
+      "stableMs": 2894,
+      "historical": 0,
+      "png": "7a9550b64aae3d801cca8c322ea13196c12c680fa7e2925fb86923fff9610556"
+    },
+    {
+      "n": 39,
+      "name": "opening-error",
+      "source": "f1fd9046adf7dc843a5159c59f8a8c0ff33e783c9385793baec0049b936b3a1a",
+      "loadedMs": 221,
+      "tabs": 9,
+      "failure": [
+        "Проверить версию выгрузки"
+      ],
+      "selected": [
+        "Получить сумму ведомости"
+      ],
+      "visible": 1,
+      "peak": 1,
+      "buttons": 0,
+      "stableMs": 3356,
+      "historical": 0,
+      "png": "88fb3d331d8d587b72a5d7b8493b5276f6284593d3136fc8090d18b3d07e3b6e"
+    },
+    {
+      "n": 39,
+      "name": "opening",
+      "source": "f8d2b1c0095c713d92f909c6ec7411254f7065fcd2720756f078cf920f333ecb",
+      "loadedMs": 198,
+      "tabs": 9,
+      "failure": [],
+      "selected": [
+        "Получить сумму ведомости"
+      ],
+      "visible": 1,
+      "peak": 1,
+      "buttons": 0,
+      "stableMs": 3377,
+      "historical": 0,
+      "png": "9da73ad184091d899ac0465b8a1d870bf9d3cd538c97617173e96351da9fc513"
+    },
+    {
+      "n": 39,
+      "name": "opening-error",
+      "source": "f1fd9046adf7dc843a5159c59f8a8c0ff33e783c9385793baec0049b936b3a1a",
+      "loadedMs": 192,
+      "tabs": 9,
+      "failure": [
+        "Проверить версию выгрузки"
+      ],
+      "selected": [
+        "Получить сумму ведомости"
+      ],
+      "visible": 1,
+      "peak": 1,
+      "buttons": 0,
+      "stableMs": 3298,
+      "historical": 0,
+      "png": "9ca2b2a321c80956ec021133df16cf279e0ad72c0f3ef99d97dd5f57b328bcdb"
+    },
+    {
+      "n": 39,
+      "name": "opening",
+      "source": "f8d2b1c0095c713d92f909c6ec7411254f7065fcd2720756f078cf920f333ecb",
+      "loadedMs": 170,
+      "tabs": 9,
+      "failure": [],
+      "selected": [
+        "Получить сумму ведомости"
+      ],
+      "visible": 1,
+      "peak": 1,
+      "buttons": 0,
+      "stableMs": 3220,
+      "historical": 0,
+      "png": "f7aa79d11a6ea7fcdde02ea3cff3a73eb78cd8cd5732ee23f8439ede4f6ddae4"
+    },
+    {
+      "n": 40,
+      "name": "opening",
+      "source": "f8d2b1c0095c713d92f909c6ec7411254f7065fcd2720756f078cf920f333ecb",
+      "loadedMs": 2448,
+      "tabs": 9,
+      "failure": [],
+      "selected": [
+        "Получить сумму ведомости"
+      ],
+      "visible": 1,
+      "peak": 1,
+      "buttons": 9,
+      "stableMs": 928,
+      "historical": 0,
+      "png": "2e0405889ffdb50e2fd5477ad1c019e7185269a6b4680c6f81a14f9ec775a2a6"
+    },
+    {
+      "n": 40,
+      "name": "opening-error",
+      "source": "f1fd9046adf7dc843a5159c59f8a8c0ff33e783c9385793baec0049b936b3a1a",
+      "loadedMs": 875,
+      "tabs": 9,
+      "failure": [
+        "Проверить версию выгрузки"
+      ],
+      "selected": [
+        "Получить сумму ведомости"
+      ],
+      "visible": 1,
+      "peak": 1,
+      "buttons": 9,
+      "stableMs": 909,
+      "historical": 0,
+      "png": "9192957901e6ef7e875a3bf04e4faba1a4c08645d93ae7c1fca283fbff7286ac"
+    },
+    {
+      "n": 41,
+      "name": "opening-error",
+      "source": "f1fd9046adf7dc843a5159c59f8a8c0ff33e783c9385793baec0049b936b3a1a",
+      "loadedMs": 4077,
+      "tabs": 9,
+      "failure": [
+        "Проверить версию выгрузки"
+      ],
+      "selected": [
+        "Получить сумму ведомости"
+      ],
+      "visible": 1,
+      "peak": 1,
+      "buttons": 0,
+      "stableMs": 954,
+      "historical": 6,
+      "png": "6ed3cbf23b98e2af6b54163b7ea4a7477967e74723bf0885a66130cec64e2fcf"
+    },
+    {
+      "n": 41,
+      "name": "opening",
+      "source": "f8d2b1c0095c713d92f909c6ec7411254f7065fcd2720756f078cf920f333ecb",
+      "loadedMs": 1109,
+      "tabs": 9,
+      "failure": [],
+      "selected": [
+        "Получить сумму ведомости"
+      ],
+      "visible": 1,
+      "peak": 1,
+      "buttons": 0,
+      "stableMs": 1026,
+      "historical": 6,
+      "png": "d7fd4b499271658d135b815de8be9807b347e69f4645a17eff75bb1ba93d5bae"
+    }
+  ],
+  "errors": [],
+  "counts": {
+    "opening-error": 5,
+    "opening": 5
+  },
+  "ok": true
+}

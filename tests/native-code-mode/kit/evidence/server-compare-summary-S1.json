@@ -1,0 +1,954 @@
+{
+  "plan": "fdae9ab0a457d66b82bebdc6c6b35f271f1c6adc192201032e4204017525520c",
+  "inputs": {
+    "kns": {
+      "case": "kns",
+      "language": "node",
+      "specs": "581bcdf8228bda572c1c435feaa8cc0c5e4e1f61d7a2eafb2c5a21bf673bf069",
+      "code": "2543dbb8b45d4def84e2bdba6a247e7e3879d952603c2ed32ad77070e0a6ae89",
+      "paths": {
+        "step": "19cffc5f2a42125d5a094d97add88d6cecdd15200d4b720513cdc8e0de038d31",
+        "catalog": "ee28fcc39aac3c6509387a1d06ee037a8cd241e6dd224789dff160afc717f345",
+        "rg": "cdc45d69e44ba80f17a04d8601b7873e4c81cc243e3d9ecd8ceaaf47ff5a649e"
+      },
+      "expected": "9836e4e7707ff81923bc87ed0fa13fa7cdd4ad253ecf40de006858445a5677a6"
+    },
+    "e7": {
+      "case": "e7",
+      "language": "powershell",
+      "specs": "6c187a863b8b65940b27209381f3e5c785f976aef3b80ba49bc8e93224b73694",
+      "code": "73156c0c4646db26fb03a8e764a6f1e9f850c5d0e5b1d7b3afc41586945f044a",
+      "paths": {
+        "csv": "10acf91dfb1ca82eaee1c42a709b8526c38ffc5c62dd42c081b40838e4aafee3",
+        "aux": "b5f19491fb4f22d187d0f8e724181b46f8dba3e7bdd6387396e4160d4ad95c14"
+      },
+      "expected": "88200e7d59fb9992e44fc2fe35268b2f91b2e83503be99e988b1c5233c3811d3"
+    }
+  },
+  "meta": {
+    "inventory": "34f5a32e2c3c2a1e0e03ab27a5ef33627a42bc2a9131795f5f4f4ad5a6cc4cd0",
+    "old": "native-2718898b5bf618f4",
+    "new": "native-e47b596fdedf799d",
+    "oldSha": "352f8be3141f64c5f53066fc6ea5c811998411349389e0ae28ec4fb64203e59a",
+    "newSha": "a61ae4f3479c1c3353794d096fad28d8a262b379be28f250b20e6abe7c411526",
+    "profile": "8d39dbbf587cfea0c1077305fe12226ab12b503ad8cc504ca4c7dba3d9a69ce9",
+    "cli": "936f05bae8f0ec31aa43ca681b6fa026ee1a5ed89feff92b106a7b91a1650dee",
+    "model": "openrouter/openrouter-free",
+    "provider": "fixture on 127.0.0.1",
+    "networkModel": false,
+    "service": "default",
+    "effort": "medium",
+    "approval": "never",
+    "sandbox": "read-only",
+    "analyzers": {
+      "compare_engines.py": "30c48387564536f1b8f788b6c55063e3e7d5ec03bc0e98507f82909470420219",
+      "field_inputs.py": "52e68952cf113e7412f816de855fdd1f8d32eec343d47662be3b79f8dd87d038",
+      "receiver_roles.py": "7d7f2bfa47a7d4489fa76f3cc7c43d1743fc1e715536c0f4238ba47ad137fb65",
+      "local_host.py": "08a61c59cf04390c1c576073208f755f9cbf7c622716ebacd766cc8b2a460f01"
+    }
+  },
+  "turns": 120,
+  "processes": 60,
+  "valid": 120,
+  "errors": [],
+  "missing": [],
+  "table": {
+    "kns": {
+      "arms": {
+        "direct": {
+          "turnMs": {
+            "n": 20,
+            "median": 2074.632,
+            "p90": 3245.9557,
+            "min": 868.3466,
+            "max": 3295.5895
+          },
+          "wallMs": {
+            "n": 20,
+            "median": 3949.522,
+            "p90": 7274.8636,
+            "min": 868.3466,
+            "max": 7557.892
+          },
+          "requests": {
+            "n": 20,
+            "median": 3.0,
+            "p90": 3,
+            "min": 3,
+            "max": 3
+          },
+          "sourceBytes": {
+            "n": 20,
+            "median": 1559.0,
+            "p90": 1559,
+            "min": 1559,
+            "max": 1559
+          },
+          "deliveryBytes": {
+            "n": 20,
+            "median": 39892.0,
+            "p90": 39893,
+            "min": 39891,
+            "max": 39893
+          },
+          "observedOverlap": {
+            "n": 20,
+            "median": 3.0,
+            "p90": 3,
+            "min": 3,
+            "max": 3
+          },
+          "peakCounts": {
+            "3": 20
+          },
+          "gap": {
+            "n": 20,
+            "median": 64.082,
+            "p90": 72.645,
+            "min": 58.7266,
+            "max": 85.0654
+          }
+        },
+        "previous": {
+          "turnMs": {
+            "n": 20,
+            "median": 2308.459,
+            "p90": 3416.6026,
+            "min": 798.2337,
+            "max": 3733.9394
+          },
+          "wallMs": {
+            "n": 20,
+            "median": 4134.804,
+            "p90": 7473.7035,
+            "min": 798.2337,
+            "max": 8208.6688
+          },
+          "requests": {
+            "n": 20,
+            "median": 2.0,
+            "p90": 2,
+            "min": 2,
+            "max": 2
+          },
+          "sourceBytes": {
+            "n": 20,
+            "median": 4931.0,
+            "p90": 4931,
+            "min": 4931,
+            "max": 4931
+          },
+          "deliveryBytes": {
+            "n": 20,
+            "median": 728.0,
+            "p90": 728,
+            "min": 726,
+            "max": 728
+          },
+          "observedOverlap": {
+            "n": 20,
+            "median": 3.0,
+            "p90": 3,
+            "min": 3,
+            "max": 3
+          },
+          "peakCounts": {
+            "3": 20
+          },
+          "gap": {
+            "n": 20,
+            "median": 5.343,
+            "p90": 5.8844,
+            "min": 3.9345,
+            "max": 6.573
+          }
+        },
+        "cell": {
+          "turnMs": {
+            "n": 20,
+            "median": 2277.88,
+            "p90": 3313.1916,
+            "min": 793.5115,
+            "max": 3578.3921
+          },
+          "wallMs": {
+            "n": 20,
+            "median": 4131.302,
+            "p90": 7572.7662,
+            "min": 793.5115,
+            "max": 8473.8608
+          },
+          "requests": {
+            "n": 20,
+            "median": 2.0,
+            "p90": 2,
+            "min": 2,
+            "max": 2
+          },
+          "sourceBytes": {
+            "n": 20,
+            "median": 4931.0,
+            "p90": 4931,
+            "min": 4931,
+            "max": 4931
+          },
+          "deliveryBytes": {
+            "n": 20,
+            "median": 728.0,
+            "p90": 728,
+            "min": 726,
+            "max": 728
+          },
+          "observedOverlap": {
+            "n": 20,
+            "median": 3.0,
+            "p90": 3,
+            "min": 3,
+            "max": 3
+          },
+          "peakCounts": {
+            "3": 20
+          },
+          "gap": {
+            "n": 20,
+            "median": 5.405,
+            "p90": 6.2366,
+            "min": 4.1594,
+            "max": 7.5029
+          }
+        }
+      },
+      "contrasts": {
+        "direct": {
+          "pairs": 20,
+          "wallMs": {
+            "pairs": 20,
+            "clusters": 10,
+            "clock": "wallMs",
+            "base": {
+              "n": 20,
+              "median": 3949.522,
+              "p90": 7274.8636,
+              "min": 868.3466,
+              "max": 7557.892
+            },
+            "proposed": {
+              "n": 20,
+              "median": 4131.302,
+              "p90": 7572.7662,
+              "min": 793.5115,
+              "max": 8473.8608
+            },
+            "gain": 0.008210044383515913,
+            "interval": [
+              -0.05576483655956477,
+              0.06830859340784079
+            ],
+            "p90Ratio": 1.0409495787659855,
+            "speed": false,
+            "wins": 10,
+            "winsCold": 4,
+            "winsWarm": 6,
+            "cold": -0.0283912009151015,
+            "warm": 0.044796030942369724,
+            "absDiff": [
+              -927.5192999999999,
+              36.0566,
+              -591.9677000000001,
+              42.76329999999996,
+              360.35270000000037,
+              -615.3245999999999,
+              -353.47410000000036,
+              -522.3594,
+              -170.57969999999932,
+              -624.2323,
+              -1248.2689,
+              161.7097000000001,
+              -228.41299999999956,
+              123.38779999999997,
+              501.5169999999998,
+              -624.117,
+              702.2912999999999,
+              131.40980000000002,
+              376.1216999999997,
+              153.24560000000008
+            ]
+          },
+          "turnMs": {
+            "pairs": 20,
+            "clusters": 10,
+            "clock": "turnMs",
+            "base": {
+              "n": 20,
+              "median": 2074.632,
+              "p90": 3245.9557,
+              "min": 868.3466,
+              "max": 3295.5895
+            },
+            "proposed": {
+              "n": 20,
+              "median": 2277.88,
+              "p90": 3313.1916,
+              "min": 793.5115,
+              "max": 3578.3921
+            },
+            "gain": 0.019115182105832795,
+            "interval": [
+              -0.0623597276487422,
+              0.047238162919118865
+            ],
+            "p90Ratio": 1.0207137454155644,
+            "speed": false,
+            "wins": 11,
+            "winsCold": 5,
+            "winsWarm": 6,
+            "cold": 0.0035444698243009,
+            "warm": 0.044796030942369724,
+            "absDiff": [
+              -487.28560000000016,
+              36.0566,
+              -157.4150999999997,
+              42.76329999999996,
+              38.98039999999992,
+              -615.3245999999999,
+              82.19560000000001,
+              -522.3594,
+              -192.4118999999996,
+              -624.2323,
+              -463.84709999999995,
+              161.7097000000001,
+              -17.602100000000064,
+              123.38779999999997,
+              116.21010000000024,
+              -624.117,
+              167.66820000000007,
+              131.40980000000002,
+              140.94650000000001,
+              153.24560000000008
+            ]
+          }
+        },
+        "previous": {
+          "pairs": 20,
+          "wallMs": {
+            "pairs": 20,
+            "clusters": 10,
+            "clock": "wallMs",
+            "base": {
+              "n": 20,
+              "median": 4134.804,
+              "p90": 7473.7035,
+              "min": 798.2337,
+              "max": 8208.6688
+            },
+            "proposed": {
+              "n": 20,
+              "median": 4131.302,
+              "p90": 7572.7662,
+              "min": 793.5115,
+              "max": 8473.8608
+            },
+            "gain": 0.031531885139019444,
+            "interval": [
+              -0.048202828029815015,
+              0.09872095217192822
+            ],
+            "p90Ratio": 1.013254834099319,
+            "speed": false,
+            "wins": 12,
+            "winsCold": 6,
+            "winsWarm": 6,
+            "cold": 0.007465706818287177,
+            "warm": 0.30088421144086064,
+            "absDiff": [
+              -1257.0091999999995,
+              589.8897000000001,
+              46.4387999999999,
+              623.5788999999999,
+              -113.61560000000009,
+              -6.110899999999901,
+              -618.4566000000004,
+              -570.2675,
+              61.6866,
+              -652.9830999999999,
+              -622.6664000000001,
+              718.1679000000001,
+              810.3675999999996,
+              806.3906999999999,
+              579.6992999999993,
+              -705.4649999999999,
+              513.5176000000001,
+              183.81280000000004,
+              396.46519999999964,
+              683.1286
+            ]
+          },
+          "turnMs": {
+            "pairs": 20,
+            "clusters": 10,
+            "clock": "turnMs",
+            "base": {
+              "n": 20,
+              "median": 2308.459,
+              "p90": 3416.6026,
+              "min": 798.2337,
+              "max": 3733.9394
+            },
+            "proposed": {
+              "n": 20,
+              "median": 2277.88,
+              "p90": 3313.1916,
+              "min": 793.5115,
+              "max": 3578.3921
+            },
+            "gain": 0.037560823111443986,
+            "interval": [
+              -0.019499375643396877,
+              0.07991986204530849
+            ],
+            "p90Ratio": 0.9697327983067155,
+            "speed": false,
+            "wins": 13,
+            "winsCold": 7,
+            "winsWarm": 6,
+            "cold": 0.021510814433266967,
+            "warm": 0.30088421144086064,
+            "absDiff": [
+              -426.68060000000014,
+              589.8897000000001,
+              99.45190000000002,
+              623.5788999999999,
+              -104.40239999999994,
+              -6.110899999999901,
+              42.139300000000276,
+              -570.2675,
+              -150.48149999999987,
+              -652.9830999999999,
+              169.87750000000005,
+              718.1679000000001,
+              262.5967999999998,
+              806.3906999999999,
+              364.5417000000002,
+              -705.4649999999999,
+              172.76960000000008,
+              183.81280000000004,
+              36.68600000000015,
+              683.1286
+            ]
+          }
+        }
+      },
+      "source": [
+        {
+          "bytes": 1447,
+          "sha256": "c32a8c3c88b36d065d2bf24fd00e8646ce7d7d54c4693c392a934caed3a5a7eb"
+        },
+        {
+          "bytes": 1720,
+          "sha256": "20c999820cf4864a1905f0d8add81e7a70e276ba1fcf19d6adc4941102937cb6"
+        },
+        {
+          "bytes": 1554,
+          "sha256": "d77fa8bf4541987d7d424b83a7acdf89bf05af60c2c0e00d4e440f066f17b167"
+        },
+        {
+          "bytes": 1627,
+          "sha256": "d624299616ca5553f17893c5f8931a5937bec79aa2db347d9b5876de55c87376"
+        },
+        {
+          "bytes": 1703,
+          "sha256": "9bad16da8c479ae1a9e524ff09a2fa66832ae1f07623bf07cf43bf653632586f"
+        },
+        {
+          "bytes": 348,
+          "sha256": "27623d6d46bbc8ae0383a9bd3278f1f26f49ecaa017d8273112f6bae1a059254"
+        }
+      ]
+    },
+    "e7": {
+      "arms": {
+        "direct": {
+          "turnMs": {
+            "n": 20,
+            "median": 3792.335,
+            "p90": 4271.3247,
+            "min": 3349.0665,
+            "max": 4719.1384
+          },
+          "wallMs": {
+            "n": 20,
+            "median": 4035.315,
+            "p90": 4416.9695,
+            "min": 3349.0665,
+            "max": 5154.9818
+          },
+          "requests": {
+            "n": 20,
+            "median": 2.0,
+            "p90": 2,
+            "min": 2,
+            "max": 2
+          },
+          "sourceBytes": {
+            "n": 20,
+            "median": 5378.0,
+            "p90": 5378,
+            "min": 5378,
+            "max": 5378
+          },
+          "deliveryBytes": {
+            "n": 20,
+            "median": 75105.0,
+            "p90": 75105,
+            "min": 75105,
+            "max": 75105
+          },
+          "observedOverlap": {
+            "n": 20,
+            "median": 11.0,
+            "p90": 11,
+            "min": 11,
+            "max": 11
+          },
+          "peakCounts": {
+            "11": 20
+          }
+        },
+        "previous": {
+          "turnMs": {
+            "n": 20,
+            "median": 4077.563,
+            "p90": 4610.1834,
+            "min": 3682.0268,
+            "max": 5487.7561
+          },
+          "wallMs": {
+            "n": 20,
+            "median": 4236.903,
+            "p90": 4952.431,
+            "min": 3682.0268,
+            "max": 5973.2974
+          },
+          "requests": {
+            "n": 20,
+            "median": 2.0,
+            "p90": 2,
+            "min": 2,
+            "max": 2
+          },
+          "sourceBytes": {
+            "n": 20,
+            "median": 8946.0,
+            "p90": 8946,
+            "min": 8946,
+            "max": 8946
+          },
+          "deliveryBytes": {
+            "n": 20,
+            "median": 1633.0,
+            "p90": 1633,
+            "min": 1633,
+            "max": 1633
+          },
+          "observedOverlap": {
+            "n": 20,
+            "median": 11.0,
+            "p90": 11,
+            "min": 11,
+            "max": 11
+          },
+          "peakCounts": {
+            "11": 20
+          }
+        },
+        "cell": {
+          "turnMs": {
+            "n": 20,
+            "median": 3879.855,
+            "p90": 4333.4827,
+            "min": 3627.0978,
+            "max": 4523.3871
+          },
+          "wallMs": {
+            "n": 20,
+            "median": 4345.703,
+            "p90": 4711.1982,
+            "min": 3627.0978,
+            "max": 4953.6533
+          },
+          "requests": {
+            "n": 20,
+            "median": 2.0,
+            "p90": 2,
+            "min": 2,
+            "max": 2
+          },
+          "sourceBytes": {
+            "n": 20,
+            "median": 8946.0,
+            "p90": 8946,
+            "min": 8946,
+            "max": 8946
+          },
+          "deliveryBytes": {
+            "n": 20,
+            "median": 1633.0,
+            "p90": 1633,
+            "min": 1633,
+            "max": 1633
+          },
+          "observedOverlap": {
+            "n": 20,
+            "median": 11.0,
+            "p90": 11,
+            "min": 11,
+            "max": 11
+          },
+          "peakCounts": {
+            "11": 20
+          }
+        }
+      },
+      "contrasts": {
+        "direct": {
+          "pairs": 20,
+          "wallMs": {
+            "pairs": 20,
+            "clusters": 10,
+            "clock": "wallMs",
+            "base": {
+              "n": 20,
+              "median": 4035.315,
+              "p90": 4416.9695,
+              "min": 3349.0665,
+              "max": 5154.9818
+            },
+            "proposed": {
+              "n": 20,
+              "median": 4345.703,
+              "p90": 4711.1982,
+              "min": 3627.0978,
+              "max": 4953.6533
+            },
+            "gain": -0.0669406703626626,
+            "interval": [
+              -0.12319216420207169,
+              0.011703440137064702
+            ],
+            "p90Ratio": 1.066613251461211,
+            "speed": false,
+            "wins": 7,
+            "winsCold": 2,
+            "winsWarm": 5,
+            "cold": -0.09066226689002954,
+            "warm": -0.022291011963507357,
+            "absDiff": [
+              -550.3834999999999,
+              23.613800000000083,
+              -356.4955,
+              -208.4418999999998,
+              -301.5070999999998,
+              -489.64570000000003,
+              -658.2124999999996,
+              -502.16730000000007,
+              716.3783999999996,
+              111.42209999999977,
+              -533.9933000000001,
+              44.34909999999991,
+              265.59760000000006,
+              51.069900000000416,
+              -391.4658000000004,
+              459.9743000000003,
+              -31.61239999999998,
+              -751.0451999999996,
+              -536.6837999999998,
+              -198.42059999999992
+            ]
+          },
+          "turnMs": {
+            "pairs": 20,
+            "clusters": 10,
+            "clock": "turnMs",
+            "base": {
+              "n": 20,
+              "median": 3792.335,
+              "p90": 4271.3247,
+              "min": 3349.0665,
+              "max": 4719.1384
+            },
+            "proposed": {
+              "n": 20,
+              "median": 3879.855,
+              "p90": 4333.4827,
+              "min": 3627.0978,
+              "max": 4523.3871
+            },
+            "gain": -0.05948686267545611,
+            "interval": [
+              -0.12487934631178343,
+              0.011703440137064702
+            ],
+            "p90Ratio": 1.014552394014906,
+            "speed": false,
+            "wins": 7,
+            "winsCold": 2,
+            "winsWarm": 5,
+            "cold": -0.09013262557028101,
+            "warm": -0.022291011963507357,
+            "absDiff": [
+              -533.7350999999999,
+              23.613800000000083,
+              -526.0595000000003,
+              -208.4418999999998,
+              -300.87699999999995,
+              -489.64570000000003,
+              -634.6778000000004,
+              -502.16730000000007,
+              838.6851999999999,
+              111.42209999999977,
+              -504.54649999999947,
+              44.34909999999991,
+              243.3121000000001,
+              51.069900000000416,
+              -224.11540000000014,
+              459.9743000000003,
+              -44.74279999999999,
+              -751.0451999999996,
+              -371.63889999999947,
+              -198.42059999999992
+            ]
+          }
+        },
+        "previous": {
+          "pairs": 20,
+          "wallMs": {
+            "pairs": 20,
+            "clusters": 10,
+            "clock": "wallMs",
+            "base": {
+              "n": 20,
+              "median": 4236.903,
+              "p90": 4952.431,
+              "min": 3682.0268,
+              "max": 5973.2974
+            },
+            "proposed": {
+              "n": 20,
+              "median": 4345.703,
+              "p90": 4711.1982,
+              "min": 3627.0978,
+              "max": 4953.6533
+            },
+            "gain": 0.021565935161328986,
+            "interval": [
+              -0.026384583040826914,
+              0.07500757564511923
+            ],
+            "p90Ratio": 0.9512900230210174,
+            "speed": false,
+            "wins": 11,
+            "winsCold": 5,
+            "winsWarm": 6,
+            "cold": -0.0006902029472309335,
+            "warm": 0.03711832754823141,
+            "absDiff": [
+              -167.90889999999945,
+              220.3991000000001,
+              -362.9259999999995,
+              146.07240000000002,
+              480.59640000000036,
+              379.6328999999996,
+              -144.52779999999984,
+              -417.83550000000014,
+              29.96270000000004,
+              -82.17059999999992,
+              -492.27679999999964,
+              -6.3991000000000895,
+              1586.3947000000007,
+              -241.08459999999968,
+              511.2647999999999,
+              1141.0805999999998,
+              -34.95389999999952,
+              276.7007000000003,
+              292.0587000000005,
+              160.53060000000005
+            ]
+          },
+          "turnMs": {
+            "pairs": 20,
+            "clusters": 10,
+            "clock": "turnMs",
+            "base": {
+              "n": 20,
+              "median": 4077.563,
+              "p90": 4610.1834,
+              "min": 3682.0268,
+              "max": 5487.7561
+            },
+            "proposed": {
+              "n": 20,
+              "median": 3879.855,
+              "p90": 4333.4827,
+              "min": 3627.0978,
+              "max": 4523.3871
+            },
+            "gain": 0.030137783603036927,
+            "interval": [
+              -0.033809224943088245,
+              0.07500757564511923
+            ],
+            "p90Ratio": 0.9399805439410501,
+            "speed": false,
+            "wins": 11,
+            "winsCold": 5,
+            "winsWarm": 6,
+            "cold": 0.008243661331287289,
+            "warm": 0.03711832754823141,
+            "absDiff": [
+              -179.46770000000015,
+              220.3991000000001,
+              -328.49180000000024,
+              146.07240000000002,
+              460.7018000000003,
+              379.6328999999996,
+              -191.15280000000075,
+              -417.83550000000014,
+              94.80560000000014,
+              -82.17059999999992,
+              -460.85989999999947,
+              -6.3991000000000895,
+              1619.1705999999995,
+              -241.08459999999968,
+              626.9690999999993,
+              1141.0805999999998,
+              -28.348799999999756,
+              276.7007000000003,
+              223.83370000000014,
+              160.53060000000005
+            ]
+          }
+        }
+      },
+      "source": [
+        {
+          "title": "Э7 01–10",
+          "bytes": 5215,
+          "sha256": "aa7ed51636f424847281a550650888023bf92ff98d6fc3a78d33edd532ded121"
+        },
+        {
+          "title": "Э7 11–20",
+          "bytes": 5237,
+          "sha256": "9a8bed1f69ff02c56148ae088c9275884a65c2e6e1b9767f56accb3f80313540"
+        },
+        {
+          "title": "Э7 21–30",
+          "bytes": 4205,
+          "sha256": "9eb0980e15eee2b30e4e3adcab430c148a94348ff4d10a2f2600330be2e5a508"
+        },
+        {
+          "title": "Э7 31–40",
+          "bytes": 5517,
+          "sha256": "e7054ab32460294f11520eec4d577f8689c2d736a61434f59a493ed8d6b93f78"
+        },
+        {
+          "title": "Э7 41–50",
+          "bytes": 5776,
+          "sha256": "28f2457efa456c19c41c561a492ca1e9523ed482020e398d158b6bd9d5a59db4"
+        },
+        {
+          "title": "Э7 51–60",
+          "bytes": 5214,
+          "sha256": "592c9ffd0620744e26e305e56f79f6c7c63261c43287070ff86f2a49904305a9"
+        },
+        {
+          "title": "Э7 61–70",
+          "bytes": 6046,
+          "sha256": "b736f02f0e106393c82d916ff294bb399745037ab668e5ea37ce1286551772cc"
+        },
+        {
+          "title": "Э7 71–80",
+          "bytes": 4992,
+          "sha256": "b34a5a38df513612e97e0ef9b7e140615307581399a22674902fa1c57da72484"
+        },
+        {
+          "title": "Э7 81–90",
+          "bytes": 5309,
+          "sha256": "2e43eafc18c7f8f838da668277d7257941408413cb098c46e95532f3a9dd6711"
+        },
+        {
+          "title": "Э7 91–100",
+          "bytes": 5592,
+          "sha256": "9317b86a9f8680c7ff5707e338c35ad3dfbbf52b4a03f5b12149c777917e3bf7"
+        },
+        {
+          "title": "Правило AUX",
+          "bytes": 3658,
+          "sha256": "3b60051c0664d5974d15b2adfbf09b90e6b79ae13d48268d677bf9e15a5011e4"
+        }
+      ]
+    }
+  },
+  "checksums": {
+    "server-compare-S1-00.json": "ccac0cfcfc8155cfe9e9aaff5dcd42fbf5c4ac0791ce8764123e2de565bbd429",
+    "server-compare-S1-01.json": "7f86efe5efaa012a2009e323449cf1edcc3deaf0987213cafb787f99301cf8a0",
+    "server-compare-S1-02.json": "cf75e066ce008366edb1cc1c59ed508dd0ff8b628a374c7989376751185cc988",
+    "server-compare-S1-03.json": "d0453e7bb9cd4e2239cdcfe734ca2df96b143a19f3935d061d1d9bdb898542a7",
+    "server-compare-S1-04.json": "49b9933e051ee9ed3903b1fe540a17dbcb6538b2da72245869c4d16d863837e5",
+    "server-compare-S1-05.json": "d9a1f9a0c144ab8f29006e3ad2f73e52b24ff94e7b8b5ac7871ff6b5d3ecfd15",
+    "server-compare-S1-06.json": "f2f21bc5877e1820da2e5dd4710b99c6a012ec0d6a309d59ac7fd2ad204439b2",
+    "server-compare-S1-07.json": "5b890c245754562db72dd67f8980d66a9723c07321ff51655c94982e3efbc3b8",
+    "server-compare-S1-08.json": "e8d824f47099929e8bd377ef913392cef789e2180919f589f1990539580b4705",
+    "server-compare-S1-09.json": "2f879b740628a93953e0f3a96ed193a446b041671ea311a49a940bdd4049a5b7",
+    "server-compare-S1-10.json": "5558bf3b6ff514cd043ad38e08254af244e4ae6e3665e2f56a45e66ade373b24",
+    "server-compare-S1-11.json": "c0125040d11078bd85313c433414c4cab2093b9eda8ca2f06a77f29e25e13114",
+    "server-compare-S1-12.json": "c3506ec4cde9d263da586012bfedeba1967359fc5f9ff2275d1186b5568caf73",
+    "server-compare-S1-13.json": "53636f4f950071f80a5d6ce49bbc7f7f101697e3cf034df921f54944fff1fd92",
+    "server-compare-S1-14.json": "5cdcc6fae42f11380c7ff518cf33d7c7be625fcdaa934944eb3a6cfec64fc8af",
+    "server-compare-S1-15.json": "3969c97c36a25aa6bd868e22226843fc8bfd1b998c3fe34f8a5187007853f7ae",
+    "server-compare-S1-16.json": "897389f3dea11601e6fd2b581c7e15e9f732961ae15d40fd07cd6d134d8be9c0",
+    "server-compare-S1-17.json": "cc0f3caa1964e5df10fdb7a6eb83139b81ca4d6a28497da1ab7add5436c6c279",
+    "server-compare-S1-18.json": "b057f8ac28e5b6496378932a81a18baf484e1408e346f6e9a6292dd725d0c819",
+    "server-compare-S1-19.json": "9db05a775722855e33a33cc5dedc7169c1c812f193f2d44cd33a2ffa0b7d92d9",
+    "server-compare-S1-20.json": "c208498c473ee8ebf636e2203c22a727a20882d5db1d983b84511a7294c249c7",
+    "server-compare-S1-21.json": "e7fbd8a4c27c73d3ae5fba8199a3744e41205967e30480adec5cea8f1f337e27",
+    "server-compare-S1-22.json": "8b8a60c19e36782fa13713499de7c60cbf112824da0c48eef6c7f3ad50dc223c",
+    "server-compare-S1-23.json": "6eeba0a57a3cf3b5ac5b42e85c0575fc81272cf94e6caf595ccf5b08ef618d81",
+    "server-compare-S1-24.json": "f35f8de65acfc1d64d2842ab1d7f727462e06b44728e43460cee77cdba38c66c",
+    "server-compare-S1-25.json": "531c28ff14cb707cb72c18293d901782de716e1dd806b1a2ac6a3c53519addd9",
+    "server-compare-S1-26.json": "f409b009c4b0b48939d765144f122ebf3f506481de1eb2fde3cf37eab7b03f82",
+    "server-compare-S1-27.json": "2bee828166e9096730ef386ea448ba73752b063fabbb6d4fdec2d4272eeea5a4",
+    "server-compare-S1-28.json": "2706a798675965a713ee043c04fca627239c2325ac7f7efa6bf8f9349c3f74d6",
+    "server-compare-S1-29.json": "68fb88737c53d8b61b17e2bafa5aa48d903b7d2a2b7e588e5bbca78884b2ebfe",
+    "server-compare-S1-30.json": "0f80b199e978ce1dcfce7afdb5ff05245117a454e043774b6cbe2736b270209d",
+    "server-compare-S1-31.json": "22ff29c3f244ac3d03897ebbb60cc879c22528eb5752333c22d2e5c3c909f91b",
+    "server-compare-S1-32.json": "f5444dd248a0d4ba5f716bbcffc146216710d828ec37390a072f421d6cc185ab",
+    "server-compare-S1-33.json": "e9a8366ccbeecbab14422f8ff5173696046abf44b4b569af58bc686e7d784108",
+    "server-compare-S1-34.json": "0aaee0cb5d2148a4602504bca63a4843f2e9163771ab8bbc874791d08e0a81eb",
+    "server-compare-S1-35.json": "1fe141486e611fceb97dc326a4313be66bcbb1a6e36bcf8a94388e99f5afedb4",
+    "server-compare-S1-36.json": "938f884f838cf306d8ef612e72c1e879b5ce0097a4090a86d8cc25537fb3e1f7",
+    "server-compare-S1-37.json": "efa8523eab6274aeb261e172179c892694d7c0d1a80ed8fb4f4e71afed7bc2f9",
+    "server-compare-S1-38.json": "22c0fdfff35c0d5d2598a196d301007d6572347b40ea975322c3105a69164305",
+    "server-compare-S1-39.json": "6b8d2a2ae3469e2550e3e6f6baf795c7f578a35ebcb1736cc8cd7f53e14ba1f0",
+    "server-compare-S1-40.json": "e17c28b54419faa7b2f636d661d1a5fdc04bd85e195c3b2dc6951c3a06bd0397",
+    "server-compare-S1-41.json": "78e75b20b9417beb3162ff190ea9cfb0c953f55eb97f5dfc2cbefce950d87af7",
+    "server-compare-S1-42.json": "dd86802ee0bdb0ae0a101b799b487ccc509944d533e12654a1dca95c76d70235",
+    "server-compare-S1-43.json": "7bde7bea65a9678e5505f36d27d84dc620cf3d76cc92083cbff09c88c150c209",
+    "server-compare-S1-44.json": "76e8d6b89e7635335fc3302052030541aea83db9eee55c847801c2191d705f9d",
+    "server-compare-S1-45.json": "38db0cd649361aa39cc26e8d117d492ad9402c1ba15880cbc6397160bef9fda1",
+    "server-compare-S1-46.json": "4f2184c3dd95957043f7d59315fc799cf00bb866026fa7ac1502386ed3472b4f",
+    "server-compare-S1-47.json": "e25ef4a64019996851f2070e7eb5c8dc421e40776f83169f14b02c55fedef82f",
+    "server-compare-S1-48.json": "e76a6c89932faf41109bcc62c4dace5f30e99ac6861ffceeb914463c1369d18c",
+    "server-compare-S1-49.json": "6f3133c622969896b7c964ca3f111211dc71f192937c35309c18165eb0ad173a",
+    "server-compare-S1-50.json": "21eb73d5c6e33457637854b472793a75c28f1ce4ddda9a45972e4cb6f55fa05f",
+    "server-compare-S1-51.json": "e5f967c089acd25e8ecd39b35f8a2ee1b3a47fdc29ef50f66903691b24eedceb",
+    "server-compare-S1-52.json": "d4107e48b54596d9ef85d6172fed4bd413346da503bad7c9f925538bec2cf69c",
+    "server-compare-S1-53.json": "e73515d559308f1e6034517ffeb9ce1dad620a5c11000dd5e43126f855ef99ff",
+    "server-compare-S1-54.json": "599695df775a7f764cc0a8b5f810ba575ad994443b276c9bda7154b7fbe79547",
+    "server-compare-S1-55.json": "c9898e46087a5ec55cee60f65e4513aab49c60d0a68856499f6ec5319b976429",
+    "server-compare-S1-56.json": "fb090d8e89275155e144fb9f3ceb3934eced7a40e897424cb17f4830984c8326",
+    "server-compare-S1-57.json": "32765412103be3f42575cfb2e161fbc8a2ddae40a73d8750f04fc4a11f8748b7",
+    "server-compare-S1-58.json": "292dcb60fab9ddab1b208e7d42ae26dfcecbf562551563a1c2fa5a101d76dab5",
+    "server-compare-S1-59.json": "c437d20bd0fdfb2e16c1afd74299e424feec604e306af6173ce06de8a91054ac"
+  },
+  "recheck": "ecad01bc7f9ee8f4a05ac12d7d1659d8e49ba170c57481e64db3ffa4c8b80462"
+}

@@ -1,0 +1,78 @@
+{
+  "package": "1.0.2",
+  "script": "fc53ee55ed11ecf54ce7338089393aef9c2d95569ce232ee7c1fa9d4f050cdea",
+  "server": "96e108eecb9f4aac73cb6f3fe2ab56697de7519756bc342d93750df493d0aa4b",
+  "states": [
+    {
+      "mode": "raw",
+      "denied": true,
+      "private": true,
+      "still": "running",
+      "ownerIsError": false,
+      "readIsError": true,
+      "repeatIsError": false,
+      "state": "cancelled",
+      "same": true,
+      "repeat": "cancelled",
+      "beforeCancelSHA256": "812950fc024782dd03974ccef2720b22de85c21a8bd19bad653b740f4b68f9e3",
+      "writtenMs": 1318,
+      "afterCancelSHA256": null,
+      "partial": true,
+      "notice": true,
+      "responseKind": [
+        "text"
+      ]
+    },
+    {
+      "mode": "report",
+      "denied": true,
+      "private": true,
+      "still": "running",
+      "ownerIsError": false,
+      "readIsError": true,
+      "repeatIsError": false,
+      "state": "cancelled",
+      "same": true,
+      "repeat": "cancelled",
+      "beforeCancelSHA256": "812950fc024782dd03974ccef2720b22de85c21a8bd19bad653b740f4b68f9e3",
+      "writtenMs": 1019,
+      "afterCancelSHA256": null,
+      "partial": true,
+      "notice": true,
+      "responseKind": [
+        "text",
+        "resource_link"
+      ]
+    },
+    {
+      "mode": "raw_view",
+      "denied": true,
+      "private": true,
+      "still": "running",
+      "ownerIsError": false,
+      "readIsError": true,
+      "repeatIsError": false,
+      "state": "cancelled",
+      "same": true,
+      "repeat": "cancelled",
+      "beforeCancelSHA256": "812950fc024782dd03974ccef2720b22de85c21a8bd19bad653b740f4b68f9e3",
+      "writtenMs": 1033,
+      "afterCancelSHA256": null,
+      "partial": true,
+      "notice": true,
+      "responseKind": [
+        "text",
+        "text",
+        "resource_link"
+      ]
+    }
+  ],
+  "started": 1797397922.9935136,
+  "studio": false,
+  "late": {
+    "isError": true,
+    "state": "failed",
+    "exit": 7
+  },
+  "end": 1797397929.9750123
+}

@@ -1,0 +1,16 @@
+{
+  "before": "637290e16dd1c421b44a6c5f4b6b22a929bc9c37c4576b2cf4cabd1141e38c23",
+  "original": "877b834f531730104922ad1970b9d30d4210e3a2eb54b0f29c9477a5998a3836",
+  "checks": [
+    "valid pair unchanged",
+    "custom paths, schema, publisher unchanged",
+    "registered runtime and Save-PSResource",
+    "read-only diagnosis",
+    "restore after failure",
+    "backup and atomic change",
+    "idempotent"
+  ],
+  "test": "76864ea288c44f75476e404042da55524307f6af9bc2f991ed54516de6acf6a2",
+  "restored": "637290e16dd1c421b44a6c5f4b6b22a929bc9c37c4576b2cf4cabd1141e38c23",
+  "ok": true
+}

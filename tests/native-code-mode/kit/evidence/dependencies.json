@@ -1,0 +1,112 @@
+{
+  "agent-permissions.mjs": [],
+  "native-bun-session.mjs": [],
+  "native-code-mode-chat-records.mjs": [
+    "native-repl-card-budget.mjs",
+    "native-code-mode-native-pages.mjs",
+    "native-code-mode-service-pages.mjs",
+    "native-code-mode-parent.mjs",
+    "native-inline-routing.mjs",
+    "native-raw-view.mjs"
+  ],
+  "native-code-mode-diagnostics.mjs": [],
+  "native-code-mode-dispatch.mjs": [],
+  "native-code-mode-history.mjs": [
+    "native-code-mode-chat-records.mjs",
+    "native-code-mode-diagnostics.mjs",
+    "native-code-mode-parent.mjs",
+    "native-code-mode-dispatch.mjs",
+    "native-repl-presentation.mjs",
+    "native-raw-view.mjs",
+    "native-retained-output.mjs"
+  ],
+  "native-code-mode-native-pages.mjs": [
+    "native-repl-card-budget.mjs"
+  ],
+  "native-code-mode-output-archive.mjs": [],
+  "native-code-mode-parent.mjs": [
+    "native-raw-view.mjs"
+  ],
+  "native-code-mode-service-pages.mjs": [
+    "native-kompas-catalog-pages.mjs"
+  ],
+  "native-execution.mjs": [
+    "native-repl-card-budget.mjs",
+    "native-repl-presentation.mjs",
+    "native-raw-view.mjs",
+    "native-language-sessions.mjs",
+    "native-powershell-session-receipt.mjs",
+    "native-retained-output.mjs"
+  ],
+  "native-inline-routing.mjs": [],
+  "native-kompas-catalog-pages.mjs": [],
+  "native-language-sessions.mjs": [],
+  "native-latest-view.mjs": [
+    "native-code-mode-parent.mjs",
+    "native-code-mode-chat-records.mjs",
+    "native-code-mode-native-pages.mjs",
+    "native-raw-view.mjs",
+    "native-repl-card-budget.mjs"
+  ],
+  "native-named-file-observer.mjs": [],
+  "native-node-process-observer.mjs": [
+    "native-process-launch-details.mjs"
+  ],
+  "native-node-receipt-host.mjs": [
+    "native-repl-card-budget.mjs",
+    "native-node-process-observer.mjs",
+    "native-node-receipt-wire.mjs",
+    "native-raw-view.mjs"
+  ],
+  "native-node-receipt-kernel.mjs": [
+    "native-node-process-observer.mjs",
+    "native-named-file-observer.mjs",
+    "native-node-receipt-wire.mjs"
+  ],
+  "native-node-receipt-wire.mjs": [
+    "native-process-launch-details.mjs"
+  ],
+  "native-package-layout.mjs": [],
+  "native-powershell-process-receipt.mjs": [
+    "native-process-launch-details.mjs"
+  ],
+  "native-powershell-session-receipt.mjs": [
+    "native-process-launch-details.mjs"
+  ],
+  "native-process-launch-details.mjs": [],
+  "native-raw-view.mjs": [],
+  "native-repl-bridge.mjs": [
+    "native-repl-presentation.mjs",
+    "native-code-mode-parent.mjs",
+    "native-node-receipt-host.mjs",
+    "native-repl-runtime.mjs",
+    "native-execution.mjs",
+    "native-package-layout.mjs",
+    "native-inline-routing.mjs",
+    "native-retained-output.mjs",
+    "native-raw-view.mjs",
+    "native-settings.mjs",
+    "native-latest-view.mjs",
+    "agent-permissions.mjs"
+  ],
+  "native-repl-card-budget.mjs": [
+    "native-raw-view.mjs",
+    "native-retained-output.mjs"
+  ],
+  "native-repl-presentation.mjs": [
+    "native-node-process-observer.mjs",
+    "native-node-receipt-wire.mjs",
+    "native-inline-routing.mjs",
+    "native-code-mode-parent.mjs",
+    "native-retained-output.mjs",
+    "native-repl-card-budget.mjs",
+    "native-raw-view.mjs"
+  ],
+  "native-repl-runtime.mjs": [],
+  "native-retained-output.mjs": [],
+  "native-settings.mjs": [
+    "native-raw-view.mjs",
+    "native-repl-card-budget.mjs",
+    "native-code-mode-parent.mjs"
+  ]
+}

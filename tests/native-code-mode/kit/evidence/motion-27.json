@@ -1,0 +1,737 @@
+{
+  "source": "d114d417d30c91a7885cc53cb8b0df2abbc5709c9dad8b2d45ab24ce56788742",
+  "version": "native-e47b596fdedf799d",
+  "inventory": "34f5a32e2c3c2a1e0e03ab27a5ef33627a42bc2a9131795f5f4f4ad5a6cc4cd0",
+  "app": "03813c47c06889ad011d1f388a33dc16aa9b1013230a440cba0f3258e1575bd9",
+  "pid": 45340,
+  "measurements": [
+    {
+      "scenario": "dense",
+      "returning": false,
+      "invocations": 84,
+      "ms": 3963,
+      "visiblePeak": 1,
+      "tabs": 40,
+      "stableMs": 3000,
+      "frameCount": 435,
+      "maxFrameGap": 934,
+      "longTasks": [
+        [
+          205,
+          78
+        ],
+        [
+          626,
+          116
+        ],
+        [
+          745,
+          482
+        ],
+        [
+          1494,
+          892
+        ],
+        [
+          2481,
+          237
+        ],
+        [
+          2777,
+          81
+        ],
+        [
+          2938,
+          78
+        ],
+        [
+          3101,
+          68
+        ],
+        [
+          3362,
+          106
+        ],
+        [
+          3587,
+          160
+        ],
+        [
+          3750,
+          71
+        ],
+        [
+          3916,
+          74
+        ],
+        [
+          4195,
+          370
+        ],
+        [
+          4913,
+          158
+        ],
+        [
+          6026,
+          128
+        ],
+        [
+          6672,
+          108
+        ],
+        [
+          9727,
+          87
+        ],
+        [
+          9855,
+          84
+        ]
+      ],
+      "layout": [
+        {
+          "t": 1,
+          "rects": []
+        },
+        {
+          "t": 6031,
+          "rects": [
+            [
+              402.5,
+              272.75,
+              736,
+              200
+            ]
+          ]
+        },
+        {
+          "t": 7645,
+          "rects": [
+            [
+              402.5,
+              272.75,
+              736,
+              190
+            ]
+          ]
+        }
+      ],
+      "source": "316fecae1c52a94ee9cfdfaf3dd904b6a6abfbea61926b5ca0a1a853456ae462"
+    },
+    {
+      "scenario": "four",
+      "returning": false,
+      "invocations": 4,
+      "ms": 1323,
+      "visiblePeak": 1,
+      "tabs": 5,
+      "stableMs": 2939,
+      "frameCount": 273,
+      "maxFrameGap": 307,
+      "longTasks": [
+        [
+          1,
+          304
+        ],
+        [
+          319,
+          52
+        ],
+        [
+          586,
+          75
+        ],
+        [
+          1186,
+          62
+        ]
+      ],
+      "layout": [
+        {
+          "t": -3,
+          "rects": [
+            [
+              402.5,
+              272.75,
+              736,
+              190
+            ]
+          ]
+        },
+        {
+          "t": 11,
+          "rects": []
+        },
+        {
+          "t": 1198,
+          "rects": [
+            [
+              402.5,
+              272.75,
+              736,
+              200
+            ]
+          ]
+        },
+        {
+          "t": 1558,
+          "rects": [
+            [
+              402.5,
+              272.75,
+              736,
+              208
+            ]
+          ]
+        }
+      ],
+      "source": "7546f40313da3e6fdcf1f9ebb8ef51caec1b6052bf0dc6d6c913bef9f2adb3e4"
+    },
+    {
+      "scenario": "long",
+      "returning": false,
+      "invocations": 2,
+      "ms": 1287,
+      "visiblePeak": 1,
+      "tabs": 3,
+      "stableMs": 2966,
+      "frameCount": 279,
+      "maxFrameGap": 267,
+      "longTasks": [
+        [
+          10,
+          269
+        ],
+        [
+          293,
+          51
+        ],
+        [
+          551,
+          67
+        ],
+        [
+          1068,
+          65
+        ]
+      ],
+      "layout": [
+        {
+          "t": -10,
+          "rects": [
+            [
+              402.5,
+              272.75,
+              736,
+              208
+            ]
+          ]
+        },
+        {
+          "t": 17,
+          "rects": []
+        },
+        {
+          "t": 1071,
+          "rects": [
+            [
+              402.5,
+              272.75,
+              736,
+              200
+            ]
+          ]
+        },
+        {
+          "t": 1498,
+          "rects": [
+            [
+              402.5,
+              272.75,
+              736,
+              264
+            ]
+          ]
+        }
+      ],
+      "source": "6a487496ca8360506c39d2e43a42ab9fea2b499860eb972d79faf82a231e780a"
+    },
+    {
+      "scenario": "follow",
+      "returning": false,
+      "invocations": 4,
+      "ms": 975,
+      "visiblePeak": 1,
+      "tabs": 5,
+      "stableMs": 2920,
+      "frameCount": 264,
+      "maxFrameGap": 267,
+      "longTasks": [
+        [
+          1,
+          267
+        ],
+        [
+          281,
+          53
+        ],
+        [
+          501,
+          66
+        ],
+        [
+          942,
+          57
+        ]
+      ],
+      "layout": [
+        {
+          "t": -7,
+          "rects": [
+            [
+              402.5,
+              272.75,
+              736,
+              264
+            ]
+          ]
+        },
+        {
+          "t": 7,
+          "rects": []
+        },
+        {
+          "t": 954,
+          "rects": [
+            [
+              402.5,
+              272.75,
+              736,
+              200
+            ]
+          ]
+        },
+        {
+          "t": 1234,
+          "rects": [
+            [
+              402.5,
+              272.75,
+              736,
+              347
+            ]
+          ]
+        },
+        {
+          "t": 1247,
+          "rects": [
+            [
+              402.5,
+              243.75,
+              736,
+              347
+            ]
+          ]
+        }
+      ],
+      "source": "34de86df36370240ecc49ca5b5ad1e23198cb3e39960d9be71ab66b55895c5af"
+    },
+    {
+      "scenario": "dense",
+      "returning": true,
+      "invocations": 84,
+      "ms": 209,
+      "visiblePeak": 1,
+      "tabs": 40,
+      "stableMs": 3341,
+      "frameCount": 233,
+      "maxFrameGap": 254,
+      "longTasks": [
+        [
+          3,
+          251
+        ]
+      ],
+      "layout": [
+        {
+          "t": -3,
+          "rects": [
+            [
+              402.5,
+              243.75,
+              736,
+              347
+            ]
+          ]
+        },
+        {
+          "t": 11,
+          "rects": [
+            [
+              402.5,
+              272.75,
+              736,
+              190
+            ]
+          ]
+        }
+      ],
+      "source": "316fecae1c52a94ee9cfdfaf3dd904b6a6abfbea61926b5ca0a1a853456ae462"
+    },
+    {
+      "scenario": "mixed",
+      "returning": false,
+      "invocations": 4,
+      "ms": 1132,
+      "visiblePeak": 1,
+      "tabs": 5,
+      "stableMs": 2904,
+      "frameCount": 261,
+      "maxFrameGap": 214,
+      "longTasks": [
+        [
+          1,
+          211
+        ],
+        [
+          225,
+          51
+        ],
+        [
+          397,
+          57
+        ],
+        [
+          513,
+          55
+        ],
+        [
+          955,
+          62
+        ]
+      ],
+      "layout": [
+        {
+          "t": -1,
+          "rects": [
+            [
+              402.5,
+              272.75,
+              736,
+              190
+            ]
+          ]
+        },
+        {
+          "t": 3,
+          "rects": []
+        },
+        {
+          "t": 963,
+          "rects": [
+            [
+              402.5,
+              272.75,
+              736,
+              200
+            ]
+          ]
+        },
+        {
+          "t": 1323,
+          "rects": [
+            [
+              402.5,
+              272.75,
+              736,
+              264
+            ]
+          ]
+        }
+      ],
+      "source": "5aa264146c4a4d849b2db06b2f1f239598e75d085e00de3840e851353598f203"
+    },
+    {
+      "scenario": "dense",
+      "returning": true,
+      "invocations": 84,
+      "ms": 170,
+      "visiblePeak": 1,
+      "tabs": 40,
+      "stableMs": 3203,
+      "frameCount": 231,
+      "maxFrameGap": 147,
+      "longTasks": [
+        [
+          1,
+          146
+        ]
+      ],
+      "layout": [
+        {
+          "t": -8,
+          "rects": [
+            [
+              402.5,
+              272.75,
+              736,
+              264
+            ]
+          ]
+        },
+        {
+          "t": 5,
+          "rects": [
+            [
+              402.5,
+              272.75,
+              736,
+              190
+            ]
+          ]
+        }
+      ],
+      "source": "316fecae1c52a94ee9cfdfaf3dd904b6a6abfbea61926b5ca0a1a853456ae462"
+    },
+    {
+      "scenario": "no-output",
+      "returning": false,
+      "invocations": 4,
+      "ms": 1486,
+      "visiblePeak": 1,
+      "tabs": 5,
+      "stableMs": 2964,
+      "frameCount": 292,
+      "maxFrameGap": 173,
+      "longTasks": [
+        [
+          1,
+          175
+        ],
+        [
+          437,
+          56
+        ],
+        [
+          1196,
+          61
+        ]
+      ],
+      "layout": [
+        {
+          "t": -9,
+          "rects": [
+            [
+              402.5,
+              272.75,
+              736,
+              190
+            ]
+          ]
+        },
+        {
+          "t": 5,
+          "rects": []
+        },
+        {
+          "t": 1205,
+          "rects": [
+            [
+              402.5,
+              272.75,
+              736,
+              200
+            ]
+          ]
+        },
+        {
+          "t": 1592,
+          "rects": [
+            [
+              402.5,
+              272.75,
+              736,
+              216
+            ]
+          ]
+        }
+      ],
+      "source": "fd1bbd56ca1affb6c8921821fc1b8a0b03a172bf16b3811900240c06d6634321"
+    },
+    {
+      "scenario": "error",
+      "returning": false,
+      "invocations": 4,
+      "ms": 816,
+      "visiblePeak": 1,
+      "tabs": 5,
+      "stableMs": 2903,
+      "frameCount": 254,
+      "maxFrameGap": 213,
+      "longTasks": [
+        [
+          1,
+          211
+        ]
+      ],
+      "layout": [
+        {
+          "t": -1,
+          "rects": [
+            [
+              402.5,
+              272.75,
+              736,
+              216
+            ]
+          ]
+        },
+        {
+          "t": 2,
+          "rects": []
+        },
+        {
+          "t": 736,
+          "rects": [
+            [
+              402.5,
+              272.75,
+              736,
+              200
+            ]
+          ]
+        },
+        {
+          "t": 1016,
+          "rects": [
+            [
+              402.5,
+              272.75,
+              736,
+              216
+            ]
+          ]
+        }
+      ],
+      "source": "d5c14db55e24f299107de6add67705dcf62cf465ab1c267fb6051bbfb437ba30"
+    },
+    {
+      "scenario": "images",
+      "returning": false,
+      "invocations": 1,
+      "ms": 819,
+      "visiblePeak": 1,
+      "tabs": 2,
+      "stableMs": 2937,
+      "frameCount": 258,
+      "maxFrameGap": 200,
+      "longTasks": [
+        [
+          2,
+          212
+        ]
+      ],
+      "layout": [
+        {
+          "t": -13,
+          "rects": [
+            [
+              402.5,
+              272.75,
+              736,
+              216
+            ]
+          ]
+        },
+        {
+          "t": 14,
+          "rects": []
+        },
+        {
+          "t": 734,
+          "rects": [
+            [
+              402.5,
+              235.75,
+              736,
+              200
+            ]
+          ]
+        },
+        {
+          "t": 975,
+          "rects": [
+            [
+              402.5,
+              235.75,
+              736,
+              354
+            ]
+          ]
+        }
+      ],
+      "source": "4e7c9c1184b7f6f7d21f19460dc1c6eb15f6388a0e3878d17f46cf6d14ebcd88"
+    },
+    {
+      "scenario": "dense",
+      "returning": true,
+      "invocations": 84,
+      "ms": 156,
+      "visiblePeak": 1,
+      "tabs": 40,
+      "stableMs": 3205,
+      "frameCount": 229,
+      "maxFrameGap": 160,
+      "longTasks": [
+        [
+          1,
+          160
+        ]
+      ],
+      "layout": [
+        {
+          "t": 0,
+          "rects": [
+            [
+              402.5,
+              235.75,
+              736,
+              354
+            ]
+          ]
+        },
+        {
+          "t": 3,
+          "rects": [
+            [
+              402.5,
+              272.75,
+              736,
+              190
+            ]
+          ]
+        }
+      ],
+      "source": "316fecae1c52a94ee9cfdfaf3dd904b6a6abfbea61926b5ca0a1a853456ae462"
+    }
+  ],
+  "mountEvents": 8,
+  "panelPeakIncludingHidden": 8,
+  "resizeWarningTimesMs": [
+    21960
+  ],
+  "logs": [
+    "422dc4b302a9de392dd4c43cb96cbd39a22f0e41499a0d6dac4ab649639a3d89",
+    "28ddd90a98c361adce13a9e963bbbe4823d85bb2c491e1299e6241e7314dc718",
+    "f178d4f18cc64858fde3bd6e4d27afa285d1835f2b57928fc23c2f43afdb84a6"
+  ],
+  "uniqueChats": 8,
+  "returnDenseMs": [
+    209,
+    170,
+    156
+  ],
+  "maxVisible": 1,
+  "accepted": true
+}

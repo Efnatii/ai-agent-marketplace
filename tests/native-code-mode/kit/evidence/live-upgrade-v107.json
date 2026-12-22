@@ -1,0 +1,79 @@
+{
+  "prior": "630aeac20dab63c207832b22a3ab19528775ad4ac7def48c55a7fdb3e891e496",
+  "target": "918377d9299439cfc58fb42fa96910258e478557624fa3c545e97302b43ae599",
+  "test": "6d792279f3182907afa19b6ba5d8100ca91b22e139a0e6337526fc1ce913ca42",
+  "installer": "2d162f1a7910d9f8c37914ebed4c16a5a22e64e521ab21923535313ca286659f",
+  "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+  "observations": [
+    {
+      "phase": "prior",
+      "connection": "1da77f891c5c41837f6c9172501200f16f81e17b5d1dcd869ae193ad7117db35",
+      "engine": "native-b404eabb20ed4a24",
+      "installed": "native-b404eabb20ed4a24",
+      "retainedFiles": 76,
+      "values": [
+        "A1",
+        "A1",
+        "A1",
+        "A1"
+      ],
+      "page": "9a848da0465ef73baaba4e4b25eca819002edb647fa12f8b849e6e5bb732fea7",
+      "length": 271170,
+      "newLayout": false,
+      "ok": true
+    },
+    {
+      "phase": "retained",
+      "connection": "1da77f891c5c41837f6c9172501200f16f81e17b5d1dcd869ae193ad7117db35",
+      "engine": "native-b404eabb20ed4a24",
+      "installed": "native-102bde9d123413b0",
+      "retainedFiles": 76,
+      "values": [
+        "A2",
+        "A2",
+        "A2",
+        "A2"
+      ],
+      "page": "9a848da0465ef73baaba4e4b25eca819002edb647fa12f8b849e6e5bb732fea7",
+      "length": 271170,
+      "newLayout": false,
+      "ok": true
+    },
+    {
+      "phase": "new",
+      "connection": "6491d0138198d1cc4effd6657eb28d87c95b31bd50172a5462441534251dac92",
+      "engine": "native-102bde9d123413b0",
+      "installed": "native-102bde9d123413b0",
+      "retainedFiles": 77,
+      "values": [
+        "B1",
+        "B1",
+        "B1",
+        "B1"
+      ],
+      "page": "570ac5fccc1d531e06f79e3117e12cee84954d06375e4029b83032b74e1a3d96",
+      "length": 271513,
+      "newLayout": true,
+      "ok": true
+    },
+    {
+      "phase": "return",
+      "connection": "1da77f891c5c41837f6c9172501200f16f81e17b5d1dcd869ae193ad7117db35",
+      "engine": "native-b404eabb20ed4a24",
+      "installed": "native-102bde9d123413b0",
+      "retainedFiles": 76,
+      "values": [
+        "A2",
+        "A2",
+        "A2",
+        "A2"
+      ],
+      "page": "9a848da0465ef73baaba4e4b25eca819002edb647fa12f8b849e6e5bb732fea7",
+      "length": 271170,
+      "newLayout": false,
+      "ok": true
+    }
+  ],
+  "accepted": true,
+  "inference": false
+}

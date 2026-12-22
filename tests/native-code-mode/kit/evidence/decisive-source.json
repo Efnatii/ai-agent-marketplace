@@ -1,0 +1,48 @@
+{
+  "inventory": "34f5a32e2c3c2a1e0e03ab27a5ef33627a42bc2a9131795f5f4f4ad5a6cc4cd0",
+  "test": "58839d4175fca2d11824691157769d0c62fe159c93da4df473cb44a2aee56554",
+  "cli": "936f05bae8f0ec31aa43ca681b6fa026ee1a5ed89feff92b106a7b91a1650dee",
+  "localOnly": true,
+  "variants": [
+    {
+      "source": "052705d005a18007369fc3a60f6a03413c9bc3919ee9e41ca6351553ccbcfce1",
+      "calls": 7,
+      "received": {
+        "pages": 6,
+        "bytes": 184816,
+        "digest": "c848ecbbb9f41fda5cdb739e700f165b6909f2b1909cd5438c0007b58096fc6d",
+        "rows": 4201,
+        "last": "КОНЕЦ-P42",
+        "decision": "принять"
+      },
+      "expected": "c848ecbbb9f41fda5cdb739e700f165b6909f2b1909cd5438c0007b58096fc6d",
+      "bytes": 184816,
+      "firstFive": "61c45ddb404103617500b3ee5327a624414e8fa95fbfad1d86473b75bc6378ce"
+    },
+    {
+      "source": "aa677d2a6667c8242348bd192eea725d47ace1cdf62e45944176117a4087906b",
+      "calls": 7,
+      "received": {
+        "pages": 6,
+        "bytes": 184816,
+        "digest": "10559957f90158c163bf38781b892c65eed422d4d00b210910d9c2d2a9ad64bc",
+        "rows": 4201,
+        "last": "КОНЕЦ-P43",
+        "decision": "повторить"
+      },
+      "expected": "10559957f90158c163bf38781b892c65eed422d4d00b210910d9c2d2a9ad64bc",
+      "bytes": 184816,
+      "firstFive": "61c45ddb404103617500b3ee5327a624414e8fa95fbfad1d86473b75bc6378ce"
+    }
+  ],
+  "ok": true,
+  "changedByte": 184813,
+  "cut": {
+    "calls": 6,
+    "source": "856f451021944e65bd51907284c6ef9c0c7e78c37b84336a750f9a7b0d19c4e5",
+    "answer": {
+      "decision": null,
+      "reason": "Потеря шестой страницы"
+    }
+  }
+}

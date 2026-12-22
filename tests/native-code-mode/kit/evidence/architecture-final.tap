@@ -1,0 +1,84 @@
+TAP version 13
+# Subtest: 00 · modern and compatibility manifests select the very same server and version
+ok 1 - 00 · modern and compatibility manifests select the very same server and version
+  ---
+  duration_ms: 8.7045
+  type: 'test'
+  ...
+# (node:40636) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 01 · all ESM imports resolve, no third-party runtime import or cycle
+ok 2 - 01 · all ESM imports resolve, no third-party runtime import or cycle
+  ---
+  duration_ms: 55.9508
+  type: 'test'
+  ...
+# Subtest: 02 · routing preserves arguments, identity, code and metadata without interpreter nesting
+ok 3 - 02 · routing preserves arguments, identity, code and metadata without interpreter nesting
+  ---
+  duration_ms: 1.6879
+  type: 'test'
+  ...
+# Subtest: 03 · ambiguous input, unrecognized script or disguised interpreter fails before spawn
+ok 4 - 03 · ambiguous input, unrecognized script or disguised interpreter fails before spawn
+  ---
+  duration_ms: 0.7486
+  type: 'test'
+  ...
+# Subtest: 04 · job controls cannot be mistaken for code or a new interpreter
+ok 5 - 04 · job controls cannot be mistaken for code or a new interpreter
+  ---
+  duration_ms: 0.7902
+  type: 'test'
+  ...
+# Subtest: 05 · Codex path does not manufacture, alter or elevate profiles
+ok 6 - 05 · Codex path does not manufacture, alter or elevate profiles
+  ---
+  duration_ms: 0.8096
+  type: 'test'
+  ...
+# Subtest: 06 · persistent identity differs by thread, session, working directory, rights and launcher
+ok 7 - 06 · persistent identity differs by thread, session, working directory, rights and launcher
+  ---
+  duration_ms: 1.5377
+  type: 'test'
+  ...
+# Subtest: 07 · only a verified child ID can link a native request to its Code Mode cell
+ok 8 - 07 · only a verified child ID can link a native request to its Code Mode cell
+  ---
+  duration_ms: 0.528
+  type: 'test'
+  ...
+# Subtest: 08 · old resources do not spawn historical WebViews on resume
+ok 9 - 08 · old resources do not spawn historical WebViews on resume
+  ---
+  duration_ms: 20.1958
+  type: 'test'
+  ...
+# Subtest: 09 · split Unicode code points are never converted to replacement characters
+ok 10 - 09 · split Unicode code points are never converted to replacement characters
+  ---
+  duration_ms: 1.7978
+  type: 'test'
+  ...
+# Subtest: 10 · host display names are never accepted as a task description
+ok 11 - 10 · host display names are never accepted as a task description
+  ---
+  duration_ms: 1.047
+  type: 'test'
+  ...
+# Subtest: 11 · sensitive arg values and search strings are excluded from process summaries
+ok 12 - 11 · sensitive arg values and search strings are excluded from process summaries
+  ---
+  duration_ms: 0.7479
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 263.2096

@@ -1,0 +1,96 @@
+{
+  "ok": true,
+  "checks": [
+    [
+      "pristine",
+      "ok"
+    ],
+    [
+      "invalid name ../bad",
+      "ValueError"
+    ],
+    [
+      "invalid name plugins/native-code-mode/../bad",
+      "ValueError"
+    ],
+    [
+      "invalid name plugins/native-code-mode/name:alt",
+      "ValueError"
+    ],
+    [
+      "invalid name plugins/native-code-mode/hidden./q",
+      "ValueError"
+    ],
+    [
+      "invalid name plugins/native-code-mode/a\\b",
+      "ValueError"
+    ],
+    [
+      "invalid name plugins/native-code-mode/SERVER.MJS",
+      "ValueError"
+    ],
+    [
+      "invalid name C:/not-in-index",
+      "ValueError"
+    ],
+    [
+      "invalid name /plugins/other/server.mjs",
+      "ValueError"
+    ],
+    [
+      "bad release preflight",
+      "ValueError"
+    ],
+    [
+      "interrupted copy preserved",
+      "ValueError"
+    ],
+    [
+      "resumable identical copy",
+      "ok"
+    ],
+    [
+      "untracked file",
+      "ValueError"
+    ],
+    [
+      "concurrent config preserved",
+      "RuntimeError"
+    ],
+    [
+      "unknown command",
+      "ValueError"
+    ],
+    [
+      "disabled",
+      "ValueError"
+    ],
+    [
+      "external profile not repurposed",
+      "ValueError"
+    ],
+    [
+      "workspace cannot contain profile",
+      "ValueError"
+    ],
+    [
+      "workspace cannot equal profile",
+      "ValueError"
+    ],
+    [
+      "unregistered environment",
+      "ValueError"
+    ],
+    [
+      "empty CODEX_HOME resolves to user profile",
+      "ok"
+    ],
+    [
+      "different installed version rejected",
+      "ValueError"
+    ]
+  ],
+  "index": "34f5a32e2c3c2a1e0e03ab27a5ef33627a42bc2a9131795f5f4f4ad5a6cc4cd0",
+  "installer": "68ed720c8279dd5ac2a81a785b3d56180025efdb16554ad87128e272edfe4c73",
+  "test": "567a4c90a63512f09c954e58f4ec0dc38490497272d3e5c81ff0a87e46d90c90"
+}

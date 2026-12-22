@@ -11,6 +11,16 @@ codex plugin marketplace list
 
 Для обновления запустите `codex plugin marketplace upgrade efnatii-ai-agent-marketplace`.
 
+## Native и Code Mode
+
+Native запускает JavaScript в Node.js, Python, PowerShell и JavaScript или TypeScript в Bun. Штатный Code Mode объединяет инструменты в один этап. Виджет показывает код, результат, состояния фоновых задач и связанные вызовы. Плагин рассчитан на Windows x64 с установленным Codex Desktop.
+
+```sh
+codex plugin add native-code-mode@efnatii-ai-agent-marketplace
+```
+
+При первой установке [подготовьте среды и проверьте подключение](plugins/native-code-mode/README.md). Если уже используется версия из ZIP через `native-local`, сохраните одну регистрацию Native. [Документация и проверки выпуска](docs/native-code-mode/README.md).
+
 ## Антислоп
 
 «Антислоп» помогает сохранить смысл и авторский голос, найти принятую версию и проверить, сможет ли адресат воспользоваться результатом. В версии `3.1.0-public.1` один навык объединяет 22 профиля для текстов, переводов, данных, документов, интерфейсов, программ, чертежей и электрических схем. Добавлены [сверка данных из файлов и необязательная проверка ответа](plugins/anti-slop/skills/anti-slop/references/verification.md).

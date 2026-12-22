@@ -1,0 +1,109 @@
+{
+  "test": "2594e3957cf2c77e0234ed58980f1f9f4ccb2f8e45706d7e9fe4205d7d0c5021",
+  "context": "a1658576c7eb7b4499690ecb86156c5470dbf6c59ccb8cb53fb23e3d98e0e49b",
+  "oldKernel": "66717fe86a0f541e1dbbde571a0a3269960bfdf56be7ffcf9a55a5f879b6f720",
+  "registeredKernel": "e93974cbfcb725cbc918953c6eec3238a5a8195e6402b97b9ab8eb886703eb61",
+  "cli": "99abe8e68b162c0fea1b4ebd536bd71d15bfb573f5fd884bc1782c8b2cbc1a44",
+  "launcher": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+  "policy": {
+    "type": "managed",
+    "file_system": {
+      "type": "restricted",
+      "entries": [
+        {
+          "path": {
+            "type": "special",
+            "value": {
+              "kind": "root"
+            }
+          },
+          "access": "read"
+        }
+      ]
+    },
+    "network": "restricted"
+  },
+  "results": [
+    {
+      "n": 0,
+      "choice": "old",
+      "sha": "a1658576c7eb7b4499690ecb86156c5470dbf6c59ccb8cb53fb23e3d98e0e49b",
+      "package": "d39eea4eff15d6551fe667b39ebd82b8fc5c43cab77eef27b7787e16090a4646",
+      "failure": "EOFError",
+      "exit": 1,
+      "stderr": "2f0e4b79cbd82dd2ca78dcd8c385b62856e0c828e55e81c34bd6590d43bcb5d6",
+      "reason": "Error: The staged Node REPL does not match the registered Codex build"
+    },
+    {
+      "n": 1,
+      "choice": "old",
+      "sha": "a1658576c7eb7b4499690ecb86156c5470dbf6c59ccb8cb53fb23e3d98e0e49b",
+      "package": "caa127e5e8fb1047e2d4701c4a7393b86365a745c3452e2c51c41002f1eca1b8",
+      "ms": 780.22119140625,
+      "commands": [
+        "42",
+        "43"
+      ],
+      "passed": true,
+      "exit": 0,
+      "stderr": "5964d8cd71861aae507cb69fb21e23e3ce44195275a7c4c355ab5caa47b657fa",
+      "reason": ""
+    },
+    {
+      "n": 2,
+      "choice": "current",
+      "sha": "ee37b83db6ea3bfad532284959fa2c73df3d258244e373ae2aeb03b5627ead80",
+      "package": "caa127e5e8fb1047e2d4701c4a7393b86365a745c3452e2c51c41002f1eca1b8",
+      "ms": 588.8798828125,
+      "commands": [
+        "42",
+        "43"
+      ],
+      "passed": true,
+      "exit": 0,
+      "stderr": "ad629be2c1e6887d5762774a131029831c24faafe10068330d0d6c1eee58f248",
+      "reason": ""
+    },
+    {
+      "n": 3,
+      "choice": "unknown",
+      "sha": "daa0f8db09d4fe2a900ea9a98ca97319ec24b0a625ebeea6b86553b8c99fb449",
+      "package": "caa127e5e8fb1047e2d4701c4a7393b86365a745c3452e2c51c41002f1eca1b8",
+      "failure": "EOFError",
+      "exit": 1,
+      "stderr": "94040524822b997f0da2666c7393306d816ea2dbc184e8e793dabdc3a9de7352",
+      "reason": "Error: The desktop-managed Node REPL is outside the expected Codex package layout"
+    },
+    {
+      "n": 4,
+      "choice": "old",
+      "sha": "a1658576c7eb7b4499690ecb86156c5470dbf6c59ccb8cb53fb23e3d98e0e49b",
+      "package": "caa127e5e8fb1047e2d4701c4a7393b86365a745c3452e2c51c41002f1eca1b8",
+      "ms": 478.44384765625,
+      "commands": [
+        "42",
+        "43"
+      ],
+      "passed": true,
+      "exit": 0,
+      "stderr": "10f6dc19af80471a1d0de8b57bdbfb0dc454c926b6258e68453934b4210412e0",
+      "reason": ""
+    },
+    {
+      "n": 5,
+      "choice": "old",
+      "sha": "a1658576c7eb7b4499690ecb86156c5470dbf6c59ccb8cb53fb23e3d98e0e49b",
+      "package": "caa127e5e8fb1047e2d4701c4a7393b86365a745c3452e2c51c41002f1eca1b8",
+      "ms": 479.37060546875,
+      "commands": [
+        "42",
+        "43"
+      ],
+      "passed": true,
+      "exit": 0,
+      "stderr": "c237ad755b14ed0c9d9cac1c5e80da1487715aade7ada0f90fbe3fe1937e8d27",
+      "reason": ""
+    }
+  ],
+  "ok": true
+}

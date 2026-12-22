@@ -1,0 +1,225 @@
+{
+  "accepted": true,
+  "engine": "native-1942e25515dbdbfc",
+  "version": "1.0.2",
+  "connector": "loopback",
+  "inference": false,
+  "cli": "99abe8e68b162c0fea1b4ebd536bd71d15bfb573f5fd884bc1782c8b2cbc1a44",
+  "test": "b65e28b11dc6fa02b9e075a2619098268f6b4b4a00c78afb0a27d504e146b134",
+  "roles": [
+    {
+      "role": "new",
+      "id": "994404da5cc19dbe5f53bc75e0830dc3433707b3f75eea176395da685d7f9a3c",
+      "nativeTools": [
+        "exec_job",
+        "exec_output",
+        "exec_session_reset",
+        "exec_wait",
+        "js",
+        "js_add_node_module_dir",
+        "js_read_report",
+        "js_reset",
+        "native_code_mode_cell",
+        "native_code_mode_history",
+        "native_code_mode_view",
+        "native_settings",
+        "native_settings_save",
+        "native_view_archive",
+        "native_view_wave",
+        "turn_ended"
+      ]
+    },
+    {
+      "role": "child",
+      "id": "a0ff60ed576a30484035d559f96ef078f11efdfaaa7c274c03cf9ce68355ca21",
+      "parent": "994404da5cc19dbe5f53bc75e0830dc3433707b3f75eea176395da685d7f9a3c",
+      "operations": 9,
+      "callIds": [
+        "aff2bcdb554dafe0797cc54df791f47be3868615339956be9f5076b75d9d8f29",
+        "f9e6428345abb8c5b47c003f0862ce6d24dff47089c7f33e0710afb5cf35de93",
+        "17bab4fc1d6b28f3c8ba011528f60928eaf2ff9889c30b6e67b5f0b745aefcd0",
+        "1f65d93aa2ac72cd7071f4552309d1bc4a5eb69378077ad92cdf94d36cd94c6a",
+        "f6d11eca326b4392634d5e252f89447b9351391fed1afbd4f14b22f4cca5d24d",
+        "887d3bf26c6ec554419bfdd1471e1c1522ee7cc976d0cfb064a1e81bc9570d9c",
+        "848c697d8abfe41707869b3d8b29d8448d4fa43a02ffe7d756c2c91290a1b48c",
+        "5ed18b7cb273e6f244f3ed5dce9f70be9a54f2d9e3c12611dcddfef0a61146df",
+        "08c0c8c9df2232b13ae89412b0085e472631d5020ebfcd95a5f201ce79c22b80"
+      ],
+      "nativeTools": [
+        "exec_job",
+        "exec_output",
+        "exec_session_reset",
+        "exec_wait",
+        "js",
+        "js_add_node_module_dir",
+        "js_read_report",
+        "js_reset",
+        "native_code_mode_cell",
+        "native_code_mode_history",
+        "native_code_mode_view",
+        "native_settings",
+        "native_settings_save",
+        "native_view_archive",
+        "native_view_wave",
+        "turn_ended"
+      ]
+    },
+    {
+      "role": "continued",
+      "id": "994404da5cc19dbe5f53bc75e0830dc3433707b3f75eea176395da685d7f9a3c",
+      "nativeTools": [
+        "exec_job",
+        "exec_output",
+        "exec_session_reset",
+        "exec_wait",
+        "js",
+        "js_add_node_module_dir",
+        "js_read_report",
+        "js_reset",
+        "native_code_mode_cell",
+        "native_code_mode_history",
+        "native_code_mode_view",
+        "native_settings",
+        "native_settings_save",
+        "native_view_archive",
+        "native_view_wave",
+        "turn_ended"
+      ]
+    }
+  ],
+  "wire": [
+    {
+      "role": "parent",
+      "model": "openrouter/openrouter-free",
+      "speed": "standard",
+      "serial": 1,
+      "skill": true
+    },
+    {
+      "role": "parent",
+      "model": "openrouter/openrouter-free",
+      "speed": "standard",
+      "serial": 2,
+      "skill": true
+    },
+    {
+      "role": "parent",
+      "model": "openrouter/openrouter-free",
+      "speed": "standard",
+      "serial": 3,
+      "skill": true
+    },
+    {
+      "role": "child",
+      "model": "openrouter/openrouter-free",
+      "speed": "standard",
+      "serial": 4,
+      "skill": true
+    },
+    {
+      "role": "child",
+      "model": "openrouter/openrouter-free",
+      "speed": "standard",
+      "serial": 5,
+      "skill": true
+    },
+    {
+      "role": "child",
+      "model": "openrouter/openrouter-free",
+      "speed": "standard",
+      "serial": 6,
+      "skill": true
+    },
+    {
+      "role": "parent",
+      "model": "openrouter/openrouter-free",
+      "speed": "standard",
+      "serial": 7,
+      "skill": true
+    },
+    {
+      "role": "parent",
+      "model": "openrouter/openrouter-free",
+      "speed": "standard",
+      "serial": 8,
+      "skill": true
+    },
+    {
+      "role": "parent",
+      "model": "openrouter/openrouter-free",
+      "speed": "standard",
+      "serial": 9,
+      "skill": true
+    }
+  ],
+  "checks": [
+    {
+      "role": "new",
+      "expected": "ROOT1",
+      "values": [
+        "ROOT1",
+        "ROOT1",
+        "ROOT1"
+      ],
+      "languages": [
+        "python",
+        "powershell",
+        "bun"
+      ],
+      "ok": true
+    },
+    {
+      "role": "child",
+      "expected": "CHILD1",
+      "values": [
+        "CHILD1",
+        "CHILD1",
+        "CHILD1"
+      ],
+      "languages": [
+        "python",
+        "powershell",
+        "bun"
+      ],
+      "ok": true
+    },
+    {
+      "role": "child",
+      "expected": "CHILD2",
+      "values": [
+        "CHILD2",
+        "CHILD2",
+        "CHILD2"
+      ],
+      "languages": [
+        "python",
+        "powershell",
+        "bun"
+      ],
+      "ok": true
+    },
+    {
+      "role": "continued",
+      "expected": "ROOT2",
+      "values": [
+        "ROOT2",
+        "ROOT2",
+        "ROOT2"
+      ],
+      "languages": [
+        "python",
+        "powershell",
+        "bun"
+      ],
+      "ok": true
+    }
+  ],
+  "catalogModel": "1dbc7a5d774ce40106904e96c47e4d68696d005fd7e8d69b0611d6c622f4b726",
+  "requested": [
+    "python",
+    "powershell",
+    "bun"
+  ],
+  "node": "Requires a separate real guardian decision. This fixture cannot sign approvals.",
+  "installedSkill": "34bd22eb24842f6fa32ff28b61514e9cc771dd56dad311fce9874c6d56c2b642"
+}
