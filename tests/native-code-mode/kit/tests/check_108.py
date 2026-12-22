@@ -9,10 +9,10 @@ def sha(p):return digest(p.read_bytes())
 def load(p):return json.loads(p.read_bytes())
 def evidence(root,name):return load(root/'evidence'/(name+'.json'))
 def components(root):
-    """Account for each change. Also restore the old entrypoint in memory to check it."""
+    """Check every historical component using the two pinned inventories."""
     if not __debug__:raise SystemExit('Запустите без -O')
-    assert sha(root/'inventory.json')==NEW and sha(root/'evidence/inventory-107.json')==OLD
-    prior=evidence(root,'inventory-107');now=load(root/'inventory.json')
+    assert sha(root/'evidence/inventory-108.json')==NEW and sha(root/'evidence/inventory-107.json')==OLD
+    prior=evidence(root,'inventory-107');now=evidence(root,'inventory-108')
     release=evidence(root,'release-107')
     assert release['inventory']==OLD and release['installer']==sha(root/'install.py')
     old=release['engine']
@@ -21,31 +21,22 @@ def components(root):
     assert old!=engine and re.fullmatch(r'native-[a-f0-9]{16}',engine)
     assert len(now)==len(prior)==78
     assert {k.replace(engine,old)for k in now}==prior.keys()
-    changed=[]
-    for name,value in now.items():
-        data=(root/name).read_bytes()
-        assert digest(data)==value,name
-        expected=prior[name.replace(engine,old)]
-        if expected==value:continue
-        rel=name.removeprefix(prefix)
-        changed.append(rel)
-        if rel in ('server.mjs','agent.mjs','prepare.py'):
-            assert data.count(engine.encode())==1 and digest(data.replace(engine.encode(),old.encode()))==expected,name
-        elif rel in ('plugin.json','.codex-plugin/plugin.json'):
-            assert json.loads(data)['version']=='1.0.8'
-            assert digest(data.replace(b'"1.0.8"',b'"1.0.7"'))==expected,name
-        else:
-            assert rel==f'native-releases/{engine}/native-settings-ui.js',name
-    assert len(changed)==6
+    # The historical inventory is pinned to the exact bytes in 1.0.8. The
+    # current executable files are verified separately by check_109.
+    changed={name.removeprefix(prefix) for name,value in now.items()
+             if value!=prior[name.replace(engine,old)]}
+    assert changed=={'server.mjs','agent.mjs','prepare.py','plugin.json',
+                     '.codex-plugin/plugin.json',f'native-releases/{engine}/native-settings-ui.js'}
     return engine
-def images(root,engine):
+def images(root,engine,suffix='108',inventory=NEW):
     def read(key):return evidence(root,key)
     widget=f'plugins/native-code-mode/native-releases/{engine}/native-settings-ui.js'
     prior=read('inventory-107')[widget.replace(engine,read('release-107')['engine'])]
-    a=read('history-images-107');b=read('history-images-108')
+    a=read('history-images-107');b=read('history-images-'+suffix)
     assert a['script']==b['script']==sha(root/'tests/history_images.mjs') and a['version']==b['version']
     assert not a['errors'] and not b['errors'] and not a['requests'] and not b['requests']
-    assert a['engine']==prior and b['engine']==sha(root/widget) and not a['ok'] and b['ok']
+    display=read('inventory-108') if suffix=='108' else load(root/'inventory.json')
+    assert a['engine']==prior and b['engine']==display[widget] and not a['ok'] and b['ok']
     assert len(a['cases'])==len(b['cases'])==4
     assert {(c['kind'],c['host']) for c in b['cases']}=={(k,p)for k in ('settings','code_mode')for p in (True,False)}
     for o,c in zip(a['cases'],b['cases'],strict=True):
@@ -55,8 +46,8 @@ def images(root,engine):
         assert c['reads']==1 and c['idle']==0 and c['invalid']==c['rejected']==11
         assert all(c[k] for k in ['intact','reused','changed','lazy','fallback','once','noClip','full','distinct','oneRail'])
         assert c['files']==([f'C:\\fixtures\\Схема {x}.png' for x in 'ББА']if c['host'] else [])
-    q=read('desktop-images-108')
-    assert q['before']['inventory']==OLD and q['after']['inventory']==NEW and q['after']['app']==q['before']['app']
+    q=read('desktop-images-'+suffix)
+    assert q['before']['inventory']==OLD and q['after']['inventory']==inventory and q['after']['app']==q['before']['app']
     assert q['beforeActions']==2 and q['afterActions']==4 and len(q['opened'])==2
     assert all(v['accepted'] and v['signed'] and v['desktopsMatch'] and v['currentDesktopPreserved'] and
                not v['testFocused'] and v['returned'] and v['loader']for v in [q['before'],q['after']])
@@ -81,12 +72,12 @@ def legacy_observations(root):
     assert [(s['tool'],s['state'],s['status'])for s in steps]==[
         ('js','running','completed'),('exec_job','cancelled','completed'),('js','cancelled','failed')]
     assert all(s['result']==130 and s['bytes']==20 and s['stream']==digest(b'native-single-v107\r\n')for s in steps[1:])
-def visual(root):
-    ui,history,pages,stability=[evidence(root,x+'-108')for x in ['ui','history','pages','stability']]
-    assert all(x['inventory']==NEW and x['ok']for x in [ui,history,pages])
+def visual(root,suffix='108',inventory=NEW,version='1.0.8'):
+    ui,history,pages,stability=[evidence(root,x+'-'+suffix)for x in ['ui','history','pages','stability']]
+    assert ui['version']==version and all(x['inventory']==inventory and x['ok']for x in [ui,history,pages])
     assert ui['sourceInventory']==history['sourceInventory']==pages['archive']==OLD
     assert ui['renderer']==sha(root/'tests/renderer.mjs') and history['script']==sha(root/'tests/history_check.py')
-    assert ui['archive']==sha(root/'evidence/history-108.json') and ui['pages']==sha(root/'evidence/pages-108.json')
+    assert ui['archive']==sha(root/f'evidence/history-{suffix}.json') and ui['pages']==sha(root/f'evidence/pages-{suffix}.json')
     assert pages['count']==184816 and len(pages['seen'])==6 and pages['source']==pages['agent']==pages['widget']
     assert pages['input']==evidence(root,'pages-107')['input']
     at=0
@@ -95,7 +86,7 @@ def visual(root):
         at+=page['bytes']
         assert page['end']==at
     assert at==pages['count']
-    assert len(ui['windows'])==8 and all(w['inventory']==NEW and w['signed'] and w['desktopsMatch'] and w['accepted']
+    assert len(ui['windows'])==8 and all(w['inventory']==inventory and w['signed'] and w['desktopsMatch'] and w['accepted']
            and w['currentDesktopPreserved'] and not w['testFocused'] and w['returned']for w in ui['windows'])
     assert {s['name'] for s in ui['cases']}=={s['name']for s in evidence(root,'ui-107')['cases']} and len(ui['cases'])==24
     assert {s['name'] for s in ui['cases'] if s['hostOnly']}=={'absent','timeout'}
@@ -116,7 +107,7 @@ def visual(root):
         assert h and o['observedFrames']>0
         jumps=[b[2]-a[2] for a,b in zip(h,h[1:]) if a[1]==b[1] and abs(a[2]-b[2])>2]
         assert sum(x*y<0 for x,y in zip(jumps,jumps[1:]))<2
-    assert stability['version']=='1.0.8' and stability['sha256']==evidence(root,'stability-107')['sha256']
+    assert stability['version']==version and stability['sha256']==evidence(root,'stability-107')['sha256']
     assert len(stability['observations'])==17 and all(x['stable']for x in stability['observations'])
     assert not stability['errors'] and stability['idle']['sizeChanges']==0 and stability['idle']['frames']>=60
     assert len({v['width']for v in stability['actions']})==4
@@ -124,7 +115,7 @@ def visual(root):
         for name in ['Код','Вывод']:
             x,y=a[name]['open'],a[name]['close']
             assert x['textSha']==y['textSha'] and x['to']>x['from']==y['to'] and x['hostChanges']==y['hostChanges']==1
-    print('1.0.8 · Окна Codex, 24 сценария, 96 вкладок, 97 старых строк, 6 страниц, кадров при открытии',sum(s['frames']for s in ui['openings']))
+    print(version,'· Окна Codex, 24 сценария, 96 вкладок, 97 старых строк, 6 страниц, кадров при открытии',sum(s['frames']for s in ui['openings']))
 def verify(root):
     engine=components(root)
     release=evidence(root,'release-108')

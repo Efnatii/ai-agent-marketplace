@@ -1,6 +1,6 @@
 # Native и Code Mode
 
-**Версия 1.0.8 для Windows x64.** [Итоги испытаний](docs/release-1.0.8.md) · [Установка из маркетплейса](../../../plugins/native-code-mode/README.md) · [Как выбрать маршрут](docs/decisions.md) · [Подключение другого агента](docs/clients.md)
+**Версия 1.0.9 для Windows x64.** [Итоги испытаний](docs/release-1.0.9.md) · [Установка из маркетплейса](../../../plugins/native-code-mode/README.md) · [Как выбрать маршрут](docs/decisions.md) · [Подключение другого агента](docs/clients.md)
 
 **Один плагин для запуска Node.js, Python, PowerShell и Bun из чата.** Native выполняет код, сохраняет состояние живого сеанса, обслуживает фоновые задачи и показывает результат. Штатный Code Mode клиента объединяет Native и другие инструменты, например чтение файла и два вызова инженерного MCP. В Codex App плагин добавляет русский навык **Inline запуск кода** и две панели, Native и Code Mode.
 
@@ -57,9 +57,11 @@ python -I -B .\install.py verify
 
 | Что проверить | Где смотреть |
 |---|---|
-| Логика и границы компонентов | [Архитектура](evidence/architecture-v107a.tap) и [контракты](evidence/contract-v107a.tap) |
-| Сеансы и действия внешнего клиента | [Восемь чатов](evidence/pressure-v107.json), [дочерние потоки](evidence/roles-v107.json), [Python SDK](evidence/client-python-v107.json) и [JavaScript SDK](evidence/sdk-js-v107.json) |
-| Визуальный результат 1.0.8 | [Окна Codex](evidence/ui-108.json), [высота](evidence/stability-108.json), [история](evidence/history-108.json), [открытие изображений](evidence/desktop-images-108.json) и [полное чтение](evidence/pages-108.json) |
+| Логика и границы компонентов | [Архитектура](evidence/architecture-v109.tap) и [контракты](evidence/contract-v109.tap) |
+| Сеансы и действия внешнего клиента | [Восемь чатов](evidence/pressure-v107.json), [дочерние потоки](evidence/roles-v107.json), [Python SDK](evidence/client-python-v109.json) и [JavaScript SDK](evidence/sdk-js-v109.json) |
+| Визуальный результат 1.0.9 | [Окна Codex](evidence/ui-109.json), [высота](evidence/stability-109.json), [история](evidence/history-109.json), [открытие изображений](evidence/desktop-images-109.json) и [полное чтение](evidence/pages-109.json) |
+| Обновление с 1.0.8 | [Три живых чата и откат](evidence/live-hosts-109.json), [две сессии из каталога](evidence/marketplace-local109.json), [проверка пути профиля](evidence/path-lengths-109.json) |
+| Одиночный вызов и пакет | [Сравнение трёх маршрутов в 1.0.9](evidence/summary-bench-transport109.json), [пределы измерений](docs/benchmarks.md) |
 | Переход с 1.0.7 | [Живые сеансы, новые панели и откат](evidence/live-views-108.json), [установка из локального каталога](evidence/marketplace-local108.json) |
 | Вычисления и данные | [240 результатов](evidence/machine-107.json), [последняя страница](evidence/decisive-v107.json) и [отрицательные проверки](evidence/example-pages-v107a.json) |
 | Сравнения | [120 ходов App Server](evidence/summary-bench-transport107.json), [время каждого хода](evidence/bench-transport107.json) и [отдельные исторические группы](docs/benchmarks.md) |

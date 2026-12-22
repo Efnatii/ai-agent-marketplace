@@ -14,7 +14,7 @@ import time
 import venv
 
 ROOT=Path(__file__).resolve().parent
-RELEASE='native-d6aeb959df211a13'
+RELEASE='native-f30c4e5640ba2eea'
 RESOLVER=ROOT/'native-releases'/RELEASE/'native-codex-package.exe'
 def digest(path):
     with path.open('rb') as fd: return hashlib.file_digest(fd,'sha256').hexdigest()
@@ -24,8 +24,23 @@ def run(cmd, timeout=30):
       creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0),timeout=timeout)
     if r.returncode: raise RuntimeError(f'{Path(cmd[0]).name} ({r.returncode}): {r.stderr[-360:]}')
     return r.stdout.strip()
+def path_units(path):
+    return len(str(path).encode('utf-16-le'))//2
+
 def resolve_tools():
-    resources=Path(run([RESOLVER]))/'app/resources'
+    if path_units(RESOLVER)<=252:
+        location=run([RESOLVER])
+    else:
+        # The unpacked installer can itself be under a very long path before
+        # there is an owned profile. This copy lives only during registration.
+        with tempfile.TemporaryDirectory(prefix='native-') as scratch:
+            target=Path(scratch).resolve(strict=True)/'host.exe'
+            if path_units(target)>252:
+                raise ValueError('Распакуйте Native в каталог с более коротким путём.')
+            with target.open('xb') as fd:fd.write(RESOLVER.read_bytes())
+            if digest(target)!=digest(RESOLVER):raise ValueError('Программа проверки Codex изменилась')
+            location=run([target])
+    resources=Path(location)/'app/resources'
     if not resources.is_absolute() or not (resources/'codex.exe').is_file(): raise RuntimeError('Требуется Codex Desktop x64')
     return resources
 def select(name,*candidates):
@@ -80,6 +95,49 @@ def assert_no_redirect(base,path):
         current=current/bit
         if current.is_symlink() or getattr(current,'is_junction',lambda:False)() or current.resolve()!=current:
             raise ValueError(f'Native не меняет перенаправленные каталоги: {current}')
+def host_files(folder):
+    # Match nativeHelper in native-package-layout.mjs. Both helpers are part
+    # of the release inventory. Neither the client nor PATH selects a binary.
+    for source in (RESOLVER,RESOLVER.with_name('native-process-job.exe')):
+        checksum=digest(source)
+        dest=folder/'toolchains'/('win-'+checksum[:20])/'host.exe'
+        if path_units(dest)>252:
+            raise ValueError('Слишком длинный путь к среде Native. Выберите более короткий путь к профилю.')
+        assert_no_redirect(folder.parent.parent,dest)
+        yield source,dest,checksum
+
+def check_host(source,dest,checksum):
+    if (not dest.is_file() or dest.stat().st_nlink!=1 or
+        dest.stat().st_size!=source.stat().st_size or
+        list(dest.parent.iterdir())!=[dest] or digest(dest)!=checksum):
+        raise ValueError(f'Нельзя подтвердить файл {source.name} в {dest.parent}. Исходные данные сохранены.')
+
+def prepare_hosts(folder):
+    plan=list(host_files(folder))
+    for source,dest,checksum in plan:
+        if dest.parent.exists():check_host(source,dest,checksum)
+    for source,dest,checksum in plan:
+        if not dest.parent.exists():
+            root=dest.parent.parent
+            root.mkdir(parents=True,exist_ok=True)
+            assert_no_redirect(folder.parent.parent,root)
+            tmp=Path(tempfile.mkdtemp(dir=root,prefix='.new-'))
+            assert_no_redirect(root,tmp)
+            file=tmp/'host.exe'
+            with file.open('xb') as fd:fd.write(source.read_bytes())
+            check_host(source,file,checksum)
+            # On Windows rename never overwrites an existing directory.
+            # A concurrent identical installer may have published first.
+            try:tmp.rename(dest.parent)
+            except FileExistsError:
+                check_host(source,dest,checksum)
+                assert_no_redirect(root,file)
+                check_host(source,file,checksum)
+                file.unlink()
+                tmp.rmdir()
+        assert_no_redirect(folder.parent.parent,dest)
+        check_host(source,dest,checksum)
+
 def registered_powershell(manifest):
     """Relocate only a vanished pair originally supplied by the registered Codex runtime."""
     if manifest.get('schemaVersion') != 1: return None
@@ -167,6 +225,7 @@ def prepare(profile,options):
     assert_no_redirect(profile,folder)
     if (folder/'runtimes.json').is_file():
         versions,backup=existing_environment(folder,repair=True)
+        prepare_hosts(folder)
         return dict(created=False,resources=str(resources),root=str(folder),versions=versions,
                     **({'powerShellPathsBackup':backup} if backup else {}))
     if folder.exists() and any(folder.iterdir()):
@@ -195,6 +254,7 @@ def prepare(profile,options):
         venv.EnvBuilder(with_pip=True,symlinks=False).create(environment)
         for name in ('packages.mjs','README.md'):
             with (folder/name).open('xb') as fd:fd.write((ROOT/'packages/native'/name).read_bytes())
+        prepare_hosts(folder)
         with (folder/'runtimes.json').open('x',encoding='utf-8',newline='\n') as fd:
             json.dump(cfg,fd,indent=2,ensure_ascii=False)
         return dict(created=True,resources=str(resources),root=str(folder),versions=verify(folder))

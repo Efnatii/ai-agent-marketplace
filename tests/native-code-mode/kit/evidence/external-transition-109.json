@@ -1,0 +1,26 @@
+{
+  "previous": [
+    "1.0.8",
+    "205a24b10c3b58f8b1a13f7972294f530d382a716561de31ef564cda42c94cd8",
+    253
+  ],
+  "source": "598e0cbacafdcb8ce1a058e8ea89faf61cd7d7afdb18c449070f1c115e44d32b",
+  "policy": "workspace-read-v1",
+  "before": "306697bdcded82d6ca0114c5749a8f4d841e89a27521243fe5ed532ab30fe8b0",
+  "originalErrors": {
+    "python": 4294967295,
+    "powershell": 4294967295,
+    "bun": 4294967295
+  },
+  "after": "de59ea925c4827027c9219c435e6576b2b6fc5929c65ed7c8fe45aba4c67096b",
+  "current": [
+    "1.0.9",
+    "205a24b10c3b58f8b1a13f7972294f530d382a716561de31ef564cda42c94cd8",
+    253
+  ],
+  "runs": 2,
+  "configStable": true,
+  "examplePython": "eb1805bb8045ee0ddf5f88e57e181f2995c6e1c60a79a9f6e9ab222c2c258052",
+  "exampleJavaScript": "0014402fc682d8b506b774450990b9b54d06f27e0671a71746a5ad46d3215b43",
+  "accepted": true
+}

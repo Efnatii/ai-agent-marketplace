@@ -1,5 +1,34 @@
 import path from 'node:path';
 import fs from 'node:fs/promises';
+import { lstatSync, readFileSync, realpathSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+
+// The process supervisor exits before Main at 253 UTF-16 units on Windows.
+// Select once per bridge. Never resolve executables through PATH or the project.
+export function nativeHelper(source, packagesRoot) {
+  if (process.platform !== 'win32' || source.length <= 252) return source;
+  if (!packagesRoot || !path.isAbsolute(packagesRoot)) {
+    throw Error('Укажите подготовленный профиль Native для запуска по длинному пути.');
+  }
+  const digest = data => createHash('sha256').update(data).digest('hex');
+  const expected = digest(readFileSync(source));
+  const directory = path.join(packagesRoot, 'toolchains', 'win-' + expected.slice(0,20));
+  const target = path.join(directory, 'host.exe');
+  if (target.length > 252) throw Error('Слишком длинный путь к среде Native. Выберите более короткий путь к профилю.');
+  try {
+    // Verify the complete digest, the physical location and the absence of
+    // neighbouring configuration files before invoking this private binary.
+    const st = lstatSync(target);
+    if (st.isFile() && st.nlink === 1 && !st.isSymbolicLink() &&
+        realpathSync.native(target).toLowerCase() === target.toLowerCase() &&
+        readdirSync(directory).length === 1 && st.size === lstatSync(source).size &&
+        digest(readFileSync(target)) === expected) return target;
+  } catch (error) {
+    if (!['ENOENT','ENOTDIR','EACCES','EPERM'].includes(error?.code)) throw error;
+  }
+  throw Error('Не удалось проверить программу Native ' + path.basename(source) +
+    ' для длинного пути. Повторите подготовку среды и проверьте её файлы.');
+}
 
 // One profile owns the package stores. The REPL's thread and sandbox identity
 // are managed separately by the existing session code.

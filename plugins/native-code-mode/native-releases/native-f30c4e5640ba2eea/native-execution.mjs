@@ -1,7 +1,8 @@
 import { execFile, spawn } from 'node:child_process';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-const jobSupervisor = fileURLToPath(new URL('./native-process-job.exe', import.meta.url));
+import { nativeHelper } from './native-package-layout.mjs';
+const bundledSupervisor = fileURLToPath(new URL('./native-process-job.exe', import.meta.url));
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -609,6 +610,7 @@ async function powerShellFileText(job, data, byteRange = false) {
 }
 
 export function nativeExecution({ configured = {}, packages = null, launch = spawn, temp = os.tmpdir(), retained, previewLineCount, preferredFormat } = {}) {
+  const jobSupervisor = nativeHelper(bundledSupervisor, packages?.root);
   const jobs = new Map();
   let recovered;
   let startingJobs = 0;

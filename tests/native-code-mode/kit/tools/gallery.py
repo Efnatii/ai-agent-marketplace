@@ -99,7 +99,7 @@ def build(nums,tag,*,previous_release=False):
                 return item
             if name=='media-view107':
                 review=sc['review']
-                proof=load(p/'evidence/desktop-images-108.json')
+                proof=load(p/'evidence/desktop-images-109.json')
                 assert proof['after']['trace']==actor['dom'] and proof['after']['guard']==actor['guard']
                 for e,ref,ch in zip(review['switches'],proof['opened'],'ба',strict=True):
                     assert e['clicked'] and e['location']['unobstructed']

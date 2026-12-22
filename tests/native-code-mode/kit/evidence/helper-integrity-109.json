@@ -1,0 +1,107 @@
+{
+  "accepted": true,
+  "resolver": true,
+  "limits": true,
+  "rows": [
+    {
+      "binary": "native-codex-package.exe",
+      "case": "clean",
+      "installer": true,
+      "bridge": true,
+      "unchanged": true,
+      "sha256": "e6628b5de408b748c0ea507878d67335107e684fcf19ef42d556ca38695b17fe",
+      "sourceUnits": 273,
+      "helperUnits": 171
+    },
+    {
+      "binary": "native-codex-package.exe",
+      "case": "missing",
+      "installer": false,
+      "bridge": false,
+      "unchanged": true,
+      "sha256": "e6628b5de408b748c0ea507878d67335107e684fcf19ef42d556ca38695b17fe",
+      "sourceUnits": 273,
+      "helperUnits": 173
+    },
+    {
+      "binary": "native-codex-package.exe",
+      "case": "changed",
+      "installer": false,
+      "bridge": false,
+      "unchanged": true,
+      "sha256": "e6628b5de408b748c0ea507878d67335107e684fcf19ef42d556ca38695b17fe",
+      "sourceUnits": 273,
+      "helperUnits": 173
+    },
+    {
+      "binary": "native-codex-package.exe",
+      "case": "sidecar",
+      "installer": false,
+      "bridge": false,
+      "unchanged": true,
+      "sha256": "e6628b5de408b748c0ea507878d67335107e684fcf19ef42d556ca38695b17fe",
+      "sourceUnits": 273,
+      "helperUnits": 173
+    },
+    {
+      "binary": "native-codex-package.exe",
+      "case": "hardlink",
+      "installer": false,
+      "bridge": false,
+      "unchanged": true,
+      "sha256": "e6628b5de408b748c0ea507878d67335107e684fcf19ef42d556ca38695b17fe",
+      "sourceUnits": 273,
+      "helperUnits": 174
+    },
+    {
+      "binary": "native-process-job.exe",
+      "case": "clean",
+      "installer": true,
+      "bridge": true,
+      "unchanged": true,
+      "sha256": "205a24b10c3b58f8b1a13f7972294f530d382a716561de31ef564cda42c94cd8",
+      "sourceUnits": 271,
+      "helperUnits": 171
+    },
+    {
+      "binary": "native-process-job.exe",
+      "case": "missing",
+      "installer": false,
+      "bridge": false,
+      "unchanged": true,
+      "sha256": "205a24b10c3b58f8b1a13f7972294f530d382a716561de31ef564cda42c94cd8",
+      "sourceUnits": 271,
+      "helperUnits": 173
+    },
+    {
+      "binary": "native-process-job.exe",
+      "case": "changed",
+      "installer": false,
+      "bridge": false,
+      "unchanged": true,
+      "sha256": "205a24b10c3b58f8b1a13f7972294f530d382a716561de31ef564cda42c94cd8",
+      "sourceUnits": 271,
+      "helperUnits": 173
+    },
+    {
+      "binary": "native-process-job.exe",
+      "case": "sidecar",
+      "installer": false,
+      "bridge": false,
+      "unchanged": true,
+      "sha256": "205a24b10c3b58f8b1a13f7972294f530d382a716561de31ef564cda42c94cd8",
+      "sourceUnits": 271,
+      "helperUnits": 173
+    },
+    {
+      "binary": "native-process-job.exe",
+      "case": "hardlink",
+      "installer": false,
+      "bridge": false,
+      "unchanged": true,
+      "sha256": "205a24b10c3b58f8b1a13f7972294f530d382a716561de31ef564cda42c94cd8",
+      "sourceUnits": 271,
+      "helperUnits": 174
+    }
+  ]
+}

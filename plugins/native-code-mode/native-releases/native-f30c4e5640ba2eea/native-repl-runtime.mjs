@@ -6,6 +6,7 @@ import { execFile } from 'node:child_process';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
+import { nativeHelper } from './native-package-layout.mjs';
 
 const windowsPackage = /^[a-z]:\\Program Files\\WindowsApps\\OpenAI\.Codex_[\d.]+_[a-z0-9]+__2p2nqsd0c76g0\\app\\resources(?=\\|$)/i;
 const browserVersion = /(\\plugins\\cache\\openai-bundled\\browser\\)[\d.]+(\\scripts\\browser-service\.mjs)$/i;
@@ -43,8 +44,9 @@ function stagedCodexPath(candidate, localAppData, layout) {
   if (normalized.toLowerCase().startsWith(root) && layout.test(normalized.slice(root.length))) return normalized;
 }
 
-async function registeredCodexResources() {
-  const { stdout } = await run(packageLookup, [], {
+async function registeredCodexResources(codexHome) {
+  const resolver = nativeHelper(packageLookup, path.join(codexHome, 'packages', 'native'));
+  const { stdout } = await run(resolver, [], {
     windowsHide: true, timeout: 2500, maxBuffer: 64 * 1024,
   });
   const location = stdout.trim();
@@ -110,7 +112,7 @@ export async function resolveNativeDesktop(codexHome, runtimeArg, inherited) {
   const explicitExecutable = registeredDesktop ? undefined : runtimeArg;
   const configuredCommand = explicitExecutable ?? desktopString(managed, 'command');
   const earlyResources = registeredDesktop && configuredCommand === undefined
-    ? await registeredCodexResources() : undefined;
+    ? await registeredCodexResources(codexHome) : undefined;
   const command = configuredCommand
     ?? (earlyResources && path.win32.join(earlyResources, 'cua_node', 'bin', 'node_repl.exe'));
   if (!command || !path.win32.isAbsolute(command) || !/^node_repl\.exe$/i.test(path.win32.basename(command))) {
@@ -130,7 +132,7 @@ export async function resolveNativeDesktop(codexHome, runtimeArg, inherited) {
     // In registered mode the Windows package registration is authoritative.
     // Never open, hash, load, or execute a staged image in this mode. The REPL
     // and its launcher must both come from the same registered package below.
-    const root = await registeredCodexResources();
+    const root = await registeredCodexResources(codexHome);
     nativeExecutable = packageRepl(root);
   } else if (stagedRepl) {
     // The portable installer starts this server with Node from the signed
@@ -139,7 +141,7 @@ export async function resolveNativeDesktop(codexHome, runtimeArg, inherited) {
     let resources = resourcesForRunningNode();
     const resolveRepl = packageRepl;
     if (!resources || !await sameReplBuild(stagedRepl, resolveRepl(resources))) {
-      resources = await registeredCodexResources();
+      resources = await registeredCodexResources(codexHome);
       if (!await sameReplBuild(stagedRepl, resolveRepl(resources))) {
         throw new Error('The staged Node REPL does not match the registered Codex build');
       }
