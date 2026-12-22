@@ -2,7 +2,7 @@
 
 **Версия 1.0.9 запускает четыре среды из одного инструмента Native.** В Codex выберите навык «Inline запуск кода». Для проверки попросите сравнить два файла, параллельно прочитать независимые источники и передать найденную запись в следующий инструмент. За объединение вызовов отвечает штатный Code Mode клиента.
 
-[Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture.md) · [Испытания 1.0.9](../../tests/native-code-mode/kit/docs/release-1.0.9.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md)
+[Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture.md) · [Испытания 1.0.9](../../tests/native-code-mode/kit/docs/release-1.0.9.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md) · [Проверка после публикации](verification-1.0.9.md)
 
 ## Как установить
 
@@ -53,6 +53,6 @@ python -I -B .\tests\check_release.py
 
 [Проверки высоты](../../tests/native-code-mode/kit/evidence/stability-107.json) и [измерения в Codex Desktop](../../tests/native-code-mode/kit/evidence/ui-107.json) охватывают случай с пустыми строками в конце списка PowerShell. Четыре открытия дали 801 кадр без колебаний высоты после загрузки. Проверены 96 вкладок, 97 старых строк и отдельно 2 400 вариантов предпросмотра.
 
-В [измерении 120 ходов App Server](../../tests/native-code-mode/kit/evidence/summary-bench-transport107.json) четыре независимых чтения и следующий запрос в одной ячейке дали парную медиану выигрыша 39,98% против последовательного контроля и 23,72% против прямого параллельного. Одиночная команда порог не прошла. Ответчик был локальным. Ускорение всей работы модели и интерфейса этим опытом не доказано.
+В [120 ходах 1.0.9](../../tests/native-code-mode/kit/evidence/summary-bench-transport109.json) четыре чтения и зависимый запрос в одной ячейке дали выигрыш 38,93% относительно последовательного контроля и 23,85% относительно параллельного. Для одиночного действия преимущество не доказано. Время измерено в App Server с локально заданными ответами. Это отдельная серия от [предыдущего измерения 1.0.7](../../tests/native-code-mode/kit/evidence/summary-bench-transport107.json).
 
 [Условия приёмки](../../tests/native-code-mode/kit/docs/acceptance.md) содержат ограничения. В частности, одиночный отказ может отображаться штатной строкой клиента. В эксперименте MXC только для чтения файловый импорт PowerShell и Bun оказался ограничен. [Инструкции по воспроизведению](../../tests/native-code-mode/kit/docs/testing.md) описывают отдельный профиль и границы сравнений.

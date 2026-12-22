@@ -1,0 +1,727 @@
+{
+  "version": "1.0.9",
+  "inventory": "598e0cbacafdcb8ce1a058e8ea89faf61cd7d7afdb18c449070f1c115e44d32b",
+  "active": "native-f30c4e5640ba2eea",
+  "github": "2bfe821a3f2b3c32782aed2d7c5a95e9310858cb",
+  "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+  "archive": "de7e7f69368af4c8211e2f3b8b7eb0da42c01b1b55f35b33f6e1b07ed8f25c8d",
+  "files": 77,
+  "backups": 80,
+  "backupVerified": true,
+  "retained": true,
+  "policyPreserved": true,
+  "flags": {
+    "code_mode": true,
+    "code_mode_only": true,
+    "code_mode_only_strict_3p_tools": true,
+    "code_mode_tool_search": true
+  },
+  "servers": 19,
+  "native": 16,
+  "declared": 590,
+  "schemasPreserved": true,
+  "earlier": "native-d6aeb959df211a13",
+  "views": {
+    "native": "570ac5fccc1d531e06f79e3117e12cee84954d06375e4029b83032b74e1a3d96",
+    "code_mode": "6740b97f475a9bafbf361224751917f81c686a069f002c3da4c92949e417cb78",
+    "settings": "dff316f84c20870e35a33699d7d2c50cced1369dd8a3f3688c66c05c98b89b5d"
+  },
+  "approvalsGranted": 0,
+  "accepted": true,
+  "marketplace": {
+    "test": "e5dfe79d2ee1224adf7393cf7a287b5577356658d68b1f4bb318e9406aefe609",
+    "source": "Efnatii/ai-agent-marketplace",
+    "catalog": "efnatii-ai-agent-marketplace",
+    "version": "1.0.9",
+    "inventory": "598e0cbacafdcb8ce1a058e8ea89faf61cd7d7afdb18c449070f1c115e44d32b",
+    "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+    "inference": false,
+    "accepted": true,
+    "files": 77,
+    "steps": [
+      {
+        "kind": "new",
+        "expected": "A1",
+        "values": [
+          "A1",
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "ok": true
+      },
+      {
+        "kind": "in-place",
+        "expected": "A2",
+        "values": [
+          "A2",
+          "A2",
+          "A2",
+          "A2"
+        ],
+        "ok": true
+      },
+      {
+        "kind": "new",
+        "expected": "B1",
+        "values": [
+          "B1",
+          "B1",
+          "B1",
+          "B1"
+        ],
+        "ok": true
+      },
+      {
+        "kind": "resumed",
+        "expected": "A2",
+        "values": [
+          "A2",
+          "A2",
+          "A2",
+          "A2"
+        ],
+        "ok": true
+      },
+      {
+        "kind": "resumed",
+        "expected": "B2",
+        "values": [
+          "B2",
+          "B2",
+          "B2",
+          "B2"
+        ],
+        "ok": true
+      }
+    ],
+    "skills": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "calls": 26,
+    "sessions": 2,
+    "checkedAgain": 77,
+    "unchanged": true
+  },
+  "installation": {
+    "inference": false,
+    "model": "openrouter/openrouter-free",
+    "speed": "standard",
+    "runtimeCalls": [
+      {
+        "phase": 0,
+        "language": "node",
+        "ok": true,
+        "digest": "73475cb40a568e8da8a045ced110137e159f890ac4da883b6b17dc651b3a8049",
+        "encoding": "text",
+        "exit": null,
+        "bytes": 2,
+        "sample": "42"
+      },
+      {
+        "phase": 0,
+        "language": "python",
+        "ok": true,
+        "digest": "9e4c59bb9e5ca6ca840eb57555c3f45692474ff6c1379d3579eec60e18667cbe",
+        "encoding": "utf8",
+        "exit": 0,
+        "bytes": 4,
+        "sample": "42"
+      },
+      {
+        "phase": 0,
+        "language": "powershell",
+        "ok": true,
+        "digest": "9e4c59bb9e5ca6ca840eb57555c3f45692474ff6c1379d3579eec60e18667cbe",
+        "encoding": "utf8",
+        "exit": 0,
+        "bytes": 4,
+        "sample": "42"
+      },
+      {
+        "phase": 0,
+        "language": "bun",
+        "ok": true,
+        "digest": "d1a8f39a2ada708de26c52d760e9a0d1e6a397f6fb6e1c694376fe09f9c8b0ae",
+        "encoding": "utf8",
+        "exit": 0,
+        "bytes": 16,
+        "sample": "42"
+      },
+      {
+        "phase": 1,
+        "language": "node",
+        "ok": true,
+        "digest": "0e17daca5f3e175f448bacace3bc0da47d0655a74c8dd0dc497a3afbdad95f1f",
+        "encoding": "text",
+        "exit": null,
+        "bytes": 2,
+        "sample": "49"
+      },
+      {
+        "phase": 1,
+        "language": "python",
+        "ok": true,
+        "digest": "4c50d27c5031d7f039fe61dbd05b1e84b02d76786f79c569be88aa04c95aa417",
+        "encoding": "utf8",
+        "exit": 0,
+        "bytes": 4,
+        "sample": "49"
+      },
+      {
+        "phase": 1,
+        "language": "powershell",
+        "ok": true,
+        "digest": "4c50d27c5031d7f039fe61dbd05b1e84b02d76786f79c569be88aa04c95aa417",
+        "encoding": "utf8",
+        "exit": 0,
+        "bytes": 4,
+        "sample": "49"
+      },
+      {
+        "phase": 1,
+        "language": "bun",
+        "ok": true,
+        "digest": "0a79c11b56687b3ffbd6493e067dbb53831e4220ce70f1f12559f2daf75607bf",
+        "encoding": "utf8",
+        "exit": 0,
+        "bytes": 16,
+        "sample": "49"
+      },
+      {
+        "phase": 2,
+        "language": "node",
+        "ok": true,
+        "digest": "f90635673d866dd02b790f42416b078330c9a9ce0c95bd574bcd6aaf06eeb4ed",
+        "encoding": "utf8",
+        "exit": 0,
+        "bytes": 25,
+        "sample": "mjs 17 тест 42 a+b&c"
+      },
+      {
+        "phase": 2,
+        "language": "python",
+        "ok": true,
+        "digest": "535217d138967791bee30d222f41da223765292780503f791d25db62def55572",
+        "encoding": "utf8",
+        "exit": 0,
+        "bytes": 25,
+        "sample": "py 17 тест 42 a+b&c"
+      },
+      {
+        "phase": 2,
+        "language": "powershell",
+        "ok": true,
+        "digest": "510da43e4d74539a30942f2a64c53e5839305b0f745e8bcf4f36502c8de69e7d",
+        "encoding": "cp866",
+        "exit": 0,
+        "bytes": 22,
+        "sample": "ps1 17 тест 42 a+b&c"
+      },
+      {
+        "phase": 2,
+        "language": "bun",
+        "ok": true,
+        "digest": "50222c07f716a8656a3ae6a3ac25c824d6c9689acf5a2875daacb40b05e67020",
+        "encoding": "utf8",
+        "exit": 0,
+        "bytes": 24,
+        "sample": "ts 17 тест 42 a+b&c"
+      }
+    ],
+    "granted": 0
+  },
+  "connected": {
+    "model": "openrouter/openrouter-free",
+    "inference": false,
+    "transport": "loopback",
+    "languages": [
+      "python",
+      "powershell",
+      "bun"
+    ],
+    "tests": [
+      {
+        "name": "new",
+        "expected": "ROOT1",
+        "values": [
+          "ROOT1",
+          "ROOT1",
+          "ROOT1"
+        ],
+        "languages": [
+          "python",
+          "powershell",
+          "bun"
+        ],
+        "ok": true
+      },
+      {
+        "name": "child",
+        "expected": "CHILD1",
+        "values": [
+          "CHILD1",
+          "CHILD1",
+          "CHILD1"
+        ],
+        "languages": [
+          "python",
+          "powershell",
+          "bun"
+        ],
+        "ok": true
+      },
+      {
+        "name": "child",
+        "expected": "CHILD2",
+        "values": [
+          "CHILD2",
+          "CHILD2",
+          "CHILD2"
+        ],
+        "languages": [
+          "python",
+          "powershell",
+          "bun"
+        ],
+        "ok": true
+      },
+      {
+        "name": "continued",
+        "expected": "ROOT2",
+        "values": [
+          "ROOT2",
+          "ROOT2",
+          "ROOT2"
+        ],
+        "languages": [
+          "python",
+          "powershell",
+          "bun"
+        ],
+        "ok": true
+      }
+    ],
+    "linked": true,
+    "unchanged": true,
+    "guardian": true,
+    "skill": "34bd22eb24842f6fa32ff28b61514e9cc771dd56dad311fce9874c6d56c2b642",
+    "grants": 0
+  },
+  "childCalls": 9,
+  "roles": [
+    "new",
+    "child",
+    "continued"
+  ],
+  "testThreadsArchived": 2,
+  "unadvertised": 2,
+  "typing": {
+    "summary": {
+      "1": {
+        "chars": 66,
+        "dispatch": {
+          "median": 3.85,
+          "p90": 5,
+          "max": 11.8
+        },
+        "frame": {
+          "median": 12.4,
+          "p90": 12.9,
+          "max": 30.7
+        }
+      },
+      "280": {
+        "chars": 66,
+        "dispatch": {
+          "median": 3.9,
+          "p90": 4.9,
+          "max": 9.3
+        },
+        "frame": {
+          "median": 12.4,
+          "p90": 12.7,
+          "max": 22.7
+        }
+      }
+    },
+    "timing": "dispatch event to next animation frame, ms, after chat becomes ready",
+    "width": 1280,
+    "userFocusUnchanged": true,
+    "activeDesktopUnchanged": true,
+    "storedFrames": 2,
+    "mountCount": 2,
+    "events": [
+      {
+        "count": 1,
+        "frames": [
+          30.69999998807907,
+          11.199999988079071,
+          5.5999999940395355,
+          12.099999994039536,
+          12.5,
+          12.699999988079071,
+          12.5,
+          12.300000011920929,
+          12.099999994039536,
+          12.599999994039536,
+          12.300000011920929,
+          12.099999994039536,
+          12.599999994039536,
+          12.800000011920929,
+          12.299999982118607,
+          12.799999982118607,
+          12.400000005960464,
+          12.599999994039536,
+          13.300000011920929,
+          11.099999994039536,
+          12.5,
+          12.599999994039536,
+          12.400000005960464,
+          12.299999982118607,
+          12.5,
+          12.400000005960464,
+          12.700000017881393,
+          12.400000005960464,
+          12.900000005960464,
+          11.800000011920929,
+          12.900000005960464,
+          12.300000011920929,
+          12.100000023841858
+        ],
+        "visible": 1,
+        "cleared": true
+      },
+      {
+        "count": 280,
+        "frames": [
+          21.30000001192093,
+          11.699999988079071,
+          9.5,
+          12.099999994039536,
+          12.200000017881393,
+          12.199999988079071,
+          12.199999988079071,
+          12.599999994039536,
+          12.300000011920929,
+          12.400000005960464,
+          12.5,
+          12.399999976158142,
+          12.599999994039536,
+          12.5,
+          12.199999988079071,
+          12.400000005960464,
+          12.300000011920929,
+          12.400000005960464,
+          12.099999994039536,
+          12.599999994039536,
+          12.399999976158142,
+          12.599999994039536,
+          12.400000005960464,
+          11.800000011920929,
+          12.5,
+          12.599999994039536,
+          12,
+          12.799999982118607,
+          11.699999988079071,
+          12.199999988079071,
+          12.699999988079071,
+          12.299999982118607,
+          12.300000011920929
+        ],
+        "visible": 1,
+        "cleared": true
+      },
+      {
+        "count": 1,
+        "frames": [
+          16.69999998807907,
+          7.800000011920929,
+          11.5,
+          12.300000011920929,
+          12.300000011920929,
+          12.5,
+          11.600000023841858,
+          12.600000023841858,
+          12.599999994039536,
+          12.5,
+          12.599999994039536,
+          11.5,
+          12.800000011920929,
+          13.099999994039536,
+          11.5,
+          12.699999988079071,
+          12.099999994039536,
+          12.799999982118607,
+          12.400000005960464,
+          12,
+          11.900000005960464,
+          12.300000011920929,
+          12.299999982118607,
+          12.5,
+          12.099999994039536,
+          12.900000005960464,
+          11.900000005960464,
+          11.900000005960464,
+          12.300000011920929,
+          12.099999994039536,
+          12,
+          12.5,
+          12.299999982118607
+        ],
+        "visible": 1,
+        "cleared": true
+      },
+      {
+        "count": 280,
+        "frames": [
+          22.69999998807907,
+          9.300000011920929,
+          12.199999988079071,
+          12.400000005960464,
+          13,
+          12.199999988079071,
+          12.799999982118607,
+          12.199999988079071,
+          12.099999994039536,
+          12.5,
+          12.200000017881393,
+          12.5,
+          12.699999988079071,
+          12.099999994039536,
+          12,
+          12.700000017881393,
+          12.200000017881393,
+          12.5,
+          12.400000005960464,
+          12.5,
+          12.599999994039536,
+          12.299999982118607,
+          12.699999988079071,
+          12.200000017881393,
+          12.599999994039536,
+          12.099999994039536,
+          12,
+          12.199999988079071,
+          12.5,
+          12.900000005960464,
+          12.400000005960464,
+          12.599999994039536,
+          11.900000005960464
+        ],
+        "visible": 1,
+        "cleared": true
+      }
+    ]
+  },
+  "gallery": {
+    "families": 26,
+    "tabs": 119,
+    "states": 232,
+    "views": 223,
+    "widths": [
+      {
+        "width": 1280,
+        "count": 232,
+        "docs": 6
+      },
+      {
+        "width": 768,
+        "count": 232,
+        "docs": 6
+      },
+      {
+        "width": 393,
+        "count": 232,
+        "docs": 6
+      }
+    ]
+  },
+  "measured": {
+    "ordered": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83
+    ],
+    "groups": {
+      "ok": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        34,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        45,
+        46,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        57,
+        58,
+        59,
+        60,
+        61,
+        63,
+        65,
+        68,
+        69,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        81,
+        82
+      ],
+      "edge": [
+        12,
+        19,
+        20,
+        21,
+        33,
+        35,
+        44,
+        47,
+        48,
+        56,
+        62,
+        64,
+        66,
+        67,
+        70,
+        71,
+        80,
+        83
+      ],
+      "mixed": [
+        79
+      ]
+    }
+  },
+  "receipts": {
+    "installation": "76bbf6d11f89bfc9a1772b7204f03adbc3294bd540e52415d277539917548e92",
+    "history": "bfe625c866bbdc80a2e51107dc23399c877c89a56f55c71bb4c5293a7b9689a4",
+    "criteria": "6344fb0510ac23e9511b2b868da24d5ad898bf8d2a193f5ff9b70111e774a6a0",
+    "cli": "2a85ad7786dee184c0ba63c1b7bfed3456142b828a580ccb0e5c06f3f2d0e853"
+  }
+}
