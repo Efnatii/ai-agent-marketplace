@@ -1,0 +1,1215 @@
+{
+  "schema": 1,
+  "version": "1.0.13",
+  "inventory": "c388a891f03bf9bd721db1bc58f27d97b406660bf49be4fc960f31577a787ca3",
+  "engine": "native-dcd223eca258f203",
+  "inference": false,
+  "entry": "fe29ca1886afb3b4190d7b596be79068e9ff37984e33c17b1cc26d3c16d07b34",
+  "sources": {
+    "idle": {
+      "file": "lifetime.py",
+      "driver": "3d22acef01b87c41cf73679de6967cb7dd594ddffb329d8964dc72287ff02c8a",
+      "record": "f4fac4781e7de94dcbc5696379620fe22988e62a94caa0bf065e4d96088b1526"
+    },
+    "resilience": {
+      "file": "resilience.py",
+      "driver": "19b713ec63e3acc1bc836318ef207fb567e5500a8b7e4cabecf72daf86549dd1",
+      "record": "46409a21d2cde1fc281ba2ef12ad45960900207635b8c85545b987c546ed2f13"
+    },
+    "exchange": {
+      "file": "exchange.py",
+      "driver": "e37fe17f657160bd835e30745f2e98a0c0ce6f6162e700ca2f5dc2fd5a8cdac7",
+      "record": "f82fc9f041844814c698525d0f1c33dfce0105a62ad880bf4cc0c4c24264e682"
+    },
+    "parallel": {
+      "file": "parallel_sessions.py",
+      "driver": "667a66fe95b8d4ccfe3a0315d705518df6b01742a5c11324df8db0c97b422ed5",
+      "record": "5c451ee7e2fdb76f9f3e925c5ea23ac93f98bd3e654d84615a3d887e97754f40"
+    },
+    "thread40": {
+      "file": "continuity_111.py",
+      "driver": "8dd0cb1a617c9726c770e06cc4c4c9fc0b1551acaf264e1f6a40ae665036c899",
+      "record": "e77c987ab1d6ddeb0cd7330aead14d7e0aa8eb4932e0dc735ddbe748ebeb3058"
+    },
+    "allpairs": {
+      "file": "verify_exchange.py",
+      "driver": "ae1c96e090a531292e336725fc48bc9ad66b490f4c10f1391fa56e8fce75d0b2",
+      "record": "0d05c12730b305e329fb30d0f38047165989953f5e4b6de80616a4a0a3376db6"
+    }
+  },
+  "results": {
+    "idle": {
+      "elapsed": 317.672,
+      "events": [
+        {
+          "t": 2.797,
+          "phase": "warm",
+          "pids": {
+            "python": 48016,
+            "powershell": 33028,
+            "bun": 42744,
+            "node": 35164,
+            "script": 48116
+          }
+        },
+        {
+          "t": 6.812,
+          "phase": "guard",
+          "independent": true
+        },
+        {
+          "t": 293.812,
+          "phase": "before",
+          "alive": [
+            "python",
+            "powershell",
+            "bun",
+            "node",
+            "script"
+          ]
+        },
+        {
+          "t": 306.828,
+          "phase": "after",
+          "alive": [],
+          "detached": "running",
+          "active": "running"
+        },
+        {
+          "t": 307.406,
+          "phase": "reopened",
+          "runtime": "python",
+          "pid": 19424,
+          "reason": "idle"
+        },
+        {
+          "t": 308.453,
+          "phase": "reopened",
+          "runtime": "powershell",
+          "pid": 32628,
+          "reason": "idle"
+        },
+        {
+          "t": 308.828,
+          "phase": "reopened",
+          "runtime": "bun",
+          "pid": 23424,
+          "reason": "idle"
+        },
+        {
+          "t": 309.281,
+          "phase": "reopened",
+          "runtime": "node",
+          "pid": 26280,
+          "reason": "idle"
+        },
+        {
+          "t": 309.609,
+          "phase": "reopened",
+          "runtime": "script",
+          "pid": 40124,
+          "reason": "idle"
+        },
+        {
+          "t": 317.39,
+          "phase": "final",
+          "runningSurvived": true,
+          "ownedTreeStopped": "cancelled",
+          "samePid": true,
+          "exchangeAfterIdle": true
+        }
+      ],
+      "server": {
+        "name": "rmcp",
+        "version": "3.5.1+native-dcd223eca258f203",
+        "title": "Native"
+      },
+      "entry": "fe29ca1886afb3b4190d7b596be79068e9ff37984e33c17b1cc26d3c16d07b34",
+      "controlledExit": 0
+    },
+    "resilience": {
+      "server": {
+        "name": "rmcp",
+        "version": "3.5.1+native-dcd223eca258f203",
+        "title": "Native"
+      },
+      "entry": "fe29ca1886afb3b4190d7b596be79068e9ff37984e33c17b1cc26d3c16d07b34",
+      "checks": [
+        {
+          "check": "node.exe restart",
+          "reason": "connection",
+          "old": 42428,
+          "new": 4880
+        },
+        {
+          "check": "node_repl.exe restart",
+          "reason": "connection",
+          "old": 33472,
+          "new": 44456
+        },
+        {
+          "check": "python restart",
+          "old": 50620,
+          "new": 56492,
+          "reason": "connection"
+        },
+        {
+          "check": "powershell restart",
+          "old": 40124,
+          "new": 64976,
+          "reason": "connection"
+        },
+        {
+          "check": "bun restart",
+          "old": 22804,
+          "new": 57364,
+          "reason": "connection"
+        },
+        {
+          "check": "Node timeout recovery",
+          "report": true
+        },
+        {
+          "check": "node isolated",
+          "status": "completed"
+        },
+        {
+          "check": "node detached",
+          "status": "completed"
+        },
+        {
+          "check": "python isolated",
+          "status": "completed"
+        },
+        {
+          "check": "python detached",
+          "status": "completed"
+        },
+        {
+          "check": "powershell isolated",
+          "status": "completed"
+        },
+        {
+          "check": "powershell detached",
+          "status": "completed"
+        },
+        {
+          "check": "bun isolated",
+          "status": "completed"
+        },
+        {
+          "check": "bun detached",
+          "status": "completed"
+        },
+        {
+          "check": "closed leader",
+          "gone": 46280
+        },
+        {
+          "check": "unknown cancellation",
+          "denied": true
+        },
+        {
+          "check": "owned cancellation",
+          "child": 56772,
+          "stopped": true
+        }
+      ]
+    },
+    "exchange": {
+      "server": "fe29ca1886afb3b4190d7b596be79068e9ff37984e33c17b1cc26d3c16d07b34",
+      "test": "e37fe17f657160bd835e30745f2e98a0c0ce6f6162e700ca2f5dc2fd5a8cdac7",
+      "cases": [
+        {
+          "name": "published outside the output",
+          "bytes": 653
+        },
+        {
+          "name": "roundtrip powershell",
+          "types": [
+            "bool",
+            "null",
+            "UTF-8",
+            "large integer",
+            "number",
+            "bytes",
+            "array",
+            "object"
+          ]
+        },
+        {
+          "name": "roundtrip bun",
+          "types": [
+            "bool",
+            "null",
+            "UTF-8",
+            "large integer",
+            "number",
+            "bytes",
+            "array",
+            "object"
+          ]
+        },
+        {
+          "name": "roundtrip node",
+          "types": [
+            "bool",
+            "null",
+            "UTF-8",
+            "large integer",
+            "number",
+            "bytes",
+            "array",
+            "object"
+          ]
+        },
+        {
+          "name": "roundtrip python",
+          "types": [
+            "bool",
+            "null",
+            "UTF-8",
+            "large integer",
+            "number",
+            "bytes",
+            "array",
+            "object"
+          ]
+        },
+        {
+          "name": "Python to PowerShell to Node to Bun to Python"
+        },
+        {
+          "name": "script transfer python"
+        },
+        {
+          "name": "script transfer node"
+        },
+        {
+          "name": "script transfer bun"
+        },
+        {
+          "name": "missing input and conflict before dispatch"
+        },
+        {
+          "name": "pending gives exact job id and completed receipt unlocks dependent read"
+        },
+        {
+          "name": "concurrent save, versioned replace and drop"
+        },
+        {
+          "name": "invalid and failed cells do not publish"
+        },
+        {
+          "name": "65536 binary bytes",
+          "replyBytes": 196,
+          "widgetAndProtocolBytes": 26518
+        },
+        {
+          "name": "survives interpreter failure"
+        },
+        {
+          "name": "independent connections"
+        },
+        {
+          "name": "report includes key and version"
+        }
+      ],
+      "ok": true
+    },
+    "parallel": {
+      "test": "667a66fe95b8d4ccfe3a0315d705518df6b01742a5c11324df8db0c97b422ed5",
+      "cases": [
+        {
+          "name": "python named",
+          "overlap": 630,
+          "rows": [
+            {
+              "pid": 47484,
+              "start": 1798054112690,
+              "end": 1798054113321,
+              "tag": "A",
+              "slot": "left"
+            },
+            {
+              "pid": 8732,
+              "start": 1798054112689,
+              "end": 1798054113320,
+              "tag": "B",
+              "slot": "right"
+            }
+          ]
+        },
+        {
+          "name": "python pool",
+          "overlap": 631,
+          "rows": [
+            {
+              "pid": 43532,
+              "start": 1798054113411,
+              "end": 1798054114042,
+              "tag": "A",
+              "slot": "worker-1"
+            },
+            {
+              "pid": 46604,
+              "start": 1798054113411,
+              "end": 1798054114042,
+              "tag": "B",
+              "slot": "worker-2"
+            }
+          ]
+        },
+        {
+          "name": "python serial",
+          "overlap": 0,
+          "rows": [
+            {
+              "pid": 55956,
+              "start": 1798054114758,
+              "end": 1798054115389,
+              "tag": "A",
+              "slot": "main"
+            },
+            {
+              "pid": 55956,
+              "start": 1798054114126,
+              "end": 1798054114758,
+              "tag": "B",
+              "slot": "main"
+            }
+          ]
+        },
+        {
+          "name": "python reset only left"
+        },
+        {
+          "name": "powershell named",
+          "overlap": 635,
+          "rows": [
+            {
+              "pid": 14896,
+              "start": 1798054121709,
+              "end": 1798054122354,
+              "tag": "A",
+              "slot": "left"
+            },
+            {
+              "pid": 20152,
+              "start": 1798054121719,
+              "end": 1798054122354,
+              "tag": "B",
+              "slot": "right"
+            }
+          ]
+        },
+        {
+          "name": "powershell pool",
+          "overlap": 631,
+          "rows": [
+            {
+              "pid": 24896,
+              "start": 1798054122475,
+              "end": 1798054123106,
+              "tag": "A",
+              "slot": "worker-2"
+            },
+            {
+              "pid": 29056,
+              "start": 1798054122475,
+              "end": 1798054123106,
+              "tag": "B",
+              "slot": "worker-1"
+            }
+          ]
+        },
+        {
+          "name": "powershell serial",
+          "overlap": -3,
+          "rows": [
+            {
+              "pid": 66932,
+              "start": 1798054123213,
+              "end": 1798054123851,
+              "tag": "A",
+              "slot": "main"
+            },
+            {
+              "pid": 66932,
+              "start": 1798054123854,
+              "end": 1798054124489,
+              "tag": "B",
+              "slot": "main"
+            }
+          ]
+        },
+        {
+          "name": "powershell reset only left"
+        },
+        {
+          "name": "bun named",
+          "overlap": 630,
+          "rows": [
+            {
+              "pid": 33440,
+              "start": 1798054128487,
+              "end": 1798054129118,
+              "tag": "A",
+              "slot": "left"
+            },
+            {
+              "pid": 53188,
+              "start": 1798054128487,
+              "end": 1798054129117,
+              "tag": "B",
+              "slot": "right"
+            }
+          ]
+        },
+        {
+          "name": "bun pool",
+          "overlap": 630,
+          "rows": [
+            {
+              "pid": 59700,
+              "start": 1798054129212,
+              "end": 1798054129842,
+              "tag": "A",
+              "slot": "worker-1"
+            },
+            {
+              "pid": 56956,
+              "start": 1798054129212,
+              "end": 1798054129843,
+              "tag": "B",
+              "slot": "worker-2"
+            }
+          ]
+        },
+        {
+          "name": "bun serial",
+          "overlap": -1,
+          "rows": [
+            {
+              "pid": 41428,
+              "start": 1798054129931,
+              "end": 1798054130562,
+              "tag": "A",
+              "slot": "main"
+            },
+            {
+              "pid": 41428,
+              "start": 1798054130563,
+              "end": 1798054131194,
+              "tag": "B",
+              "slot": "main"
+            }
+          ]
+        },
+        {
+          "name": "bun reset only left"
+        },
+        {
+          "name": "node named",
+          "overlap": 617,
+          "rows": [
+            {
+              "pid": 36472,
+              "start": 1798054135303,
+              "end": 1798054135934,
+              "tag": "A",
+              "slot": "left"
+            },
+            {
+              "pid": 44768,
+              "start": 1798054135317,
+              "end": 1798054135950,
+              "tag": "B",
+              "slot": "right"
+            }
+          ]
+        },
+        {
+          "name": "node pool",
+          "overlap": 627,
+          "rows": [
+            {
+              "pid": 48224,
+              "start": 1798054136029,
+              "end": 1798054136668,
+              "tag": "A",
+              "slot": "worker-1"
+            },
+            {
+              "pid": 34624,
+              "start": 1798054136041,
+              "end": 1798054136682,
+              "tag": "B",
+              "slot": "worker-2"
+            }
+          ]
+        },
+        {
+          "name": "node serial",
+          "overlap": -3,
+          "rows": [
+            {
+              "pid": 30588,
+              "start": 1798054136767,
+              "end": 1798054137406,
+              "tag": "A",
+              "slot": "main"
+            },
+            {
+              "pid": 30588,
+              "start": 1798054137409,
+              "end": 1798054138048,
+              "tag": "B",
+              "slot": "main"
+            }
+          ]
+        },
+        {
+          "name": "node reset only left"
+        },
+        {
+          "name": "python files first",
+          "overlap": 1589,
+          "rows": [
+            {
+              "pid": 20836,
+              "start": 1798054139568,
+              "end": 1798054141169,
+              "tag": "A",
+              "slot": "main"
+            },
+            {
+              "pid": 29376,
+              "start": 1798054139580,
+              "end": 1798054141181,
+              "tag": "B",
+              "slot": "worker-1"
+            }
+          ]
+        },
+        {
+          "name": "python files reuse",
+          "overlap": 1600,
+          "rows": [
+            {
+              "pid": 20836,
+              "start": 1798054141207,
+              "end": 1798054142808,
+              "tag": "A",
+              "slot": "main"
+            },
+            {
+              "pid": 29376,
+              "start": 1798054141208,
+              "end": 1798054142809,
+              "tag": "B",
+              "slot": "worker-1"
+            }
+          ]
+        },
+        {
+          "name": "node files first",
+          "overlap": 1596,
+          "rows": [
+            {
+              "pid": 12264,
+              "start": 1798054143515,
+              "end": 1798054145127,
+              "tag": "A",
+              "slot": "worker-1"
+            },
+            {
+              "pid": 55804,
+              "start": 1798054143496,
+              "end": 1798054145111,
+              "tag": "B",
+              "slot": "main"
+            }
+          ]
+        },
+        {
+          "name": "node files reuse",
+          "overlap": 1599,
+          "rows": [
+            {
+              "pid": 55804,
+              "start": 1798054145155,
+              "end": 1798054146755,
+              "tag": "A",
+              "slot": "main"
+            },
+            {
+              "pid": 12264,
+              "start": 1798054145156,
+              "end": 1798054146772,
+              "tag": "B",
+              "slot": "worker-1"
+            }
+          ]
+        },
+        {
+          "name": "bun files first",
+          "overlap": 1577,
+          "rows": [
+            {
+              "pid": 52700,
+              "start": 1798054147500,
+              "end": 1798054149100,
+              "tag": "A",
+              "slot": "main"
+            },
+            {
+              "pid": 42184,
+              "start": 1798054147523,
+              "end": 1798054149124,
+              "tag": "B",
+              "slot": "worker-1"
+            }
+          ]
+        },
+        {
+          "name": "bun files reuse",
+          "overlap": 1602,
+          "rows": [
+            {
+              "pid": 52700,
+              "start": 1798054149142,
+              "end": 1798054150744,
+              "tag": "A",
+              "slot": "main"
+            },
+            {
+              "pid": 42184,
+              "start": 1798054149142,
+              "end": 1798054150747,
+              "tag": "B",
+              "slot": "worker-1"
+            }
+          ]
+        }
+      ],
+      "ok": true
+    },
+    "thread40": {
+      "archive": "c388a891f03bf9bd721db1bc58f27d97b406660bf49be4fc960f31577a787ca3",
+      "script": "8dd0cb1a617c9726c770e06cc4c4c9fc0b1551acaf264e1f6a40ae665036c899",
+      "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+      "other": [
+        {
+          "i": 0,
+          "thread": "9e0a8784bc3a8a4a2e0d240cae8776fe4f5e02df4d6729e8045742c903e9f764"
+        },
+        {
+          "i": 1,
+          "thread": "0f1207857b71fbf676d5be957ccb2a7238b7251f32d77f973bf4792c1863b3be"
+        },
+        {
+          "i": 2,
+          "thread": "27f59af743b4e26e407b9272a71d79fea49db6b81fbc9b2f2fba31c4c8d173a4"
+        },
+        {
+          "i": 3,
+          "thread": "a610050f1248fe9a5575ca57c5d36cf67903f13e994b22a9da5e7eb7dde338ad"
+        },
+        {
+          "i": 4,
+          "thread": "a02271644202cbd90bf6ca410edd881aa770afb9a66000e73ef573f22cd86018"
+        },
+        {
+          "i": 5,
+          "thread": "94072f578b9cdc925d2dc39e8715c70de8cfb0ecf32158ef17b4665133684688"
+        },
+        {
+          "i": 6,
+          "thread": "2bf0c3425177a80fb893665861003c20dfb6c1b59e5ba31528748730ddb4d1ae"
+        },
+        {
+          "i": 7,
+          "thread": "ea341a38bc04582d3e8b079f4e45d9c8a3beba22a4e77f5b8721f366bdf9106b"
+        },
+        {
+          "i": 8,
+          "thread": "5214f2d438d75c4bc033da39e6a09c96163f7ea09d989d340bb8560ce2512ca9"
+        },
+        {
+          "i": 9,
+          "thread": "c9f4ec9a23bbd01b7a6fe82fb03bb9b5250437e4c6a8b44db13c538e56b4ac96"
+        },
+        {
+          "i": 10,
+          "thread": "8c95cedc11ef7cf87d0f3f27561a7fb5365b59dc774b046e24b1b8fd5fa15f14"
+        },
+        {
+          "i": 11,
+          "thread": "f7e4ee364f18a102ec45ea685d049343f795575ff448ce57d95887e09fabbdf1"
+        },
+        {
+          "i": 12,
+          "thread": "83e21ebb826230cf563cb49d75ead751ffde1e2720821ff858d14cb3a9bd38b8"
+        },
+        {
+          "i": 13,
+          "thread": "cd5c887479db1d78a874c303a8b4fa8243e7fc026730307333a1e50c3c94fe06"
+        },
+        {
+          "i": 14,
+          "thread": "3782bfa0fabbf4628843efbd93c6a5266315e15f0fd5591e19c1a94bfc88d7d1"
+        },
+        {
+          "i": 15,
+          "thread": "c9cf451ab8ca3b2d55f2ecaa98fa5142c88ba9f658b8f6e338d84e6d27e48656"
+        },
+        {
+          "i": 16,
+          "thread": "bb3903cadd7f58b58fd7a53cba30457e10e1cb687db44fb864d1dd0fe187e602"
+        },
+        {
+          "i": 17,
+          "thread": "2d69185f085a4069f541675ddc1359137436c934d13058407e6c0d2f91d84b12"
+        },
+        {
+          "i": 18,
+          "thread": "f232cde464a586477d309d0fef0343b043059f9e3cdcb934ed4be6729267e3b9"
+        },
+        {
+          "i": 19,
+          "thread": "00d6ebdfada90db40e76b3ee907188ae0712cd9d0e2de4f8a68c0d148830305f"
+        },
+        {
+          "i": 20,
+          "thread": "d2274623543d518fd03dadd07d344b75d4e0287f9ce3c63e37c767017dfaff26"
+        },
+        {
+          "i": 21,
+          "thread": "8b56d038609da46f8d44ecf1e4fc0a1ece97ad9e02d90153335171b741681e17"
+        },
+        {
+          "i": 22,
+          "thread": "53edbf9dbe0bbe683055e32750a15cde8c8e5639e833b3d0e007f67ca92d0501"
+        },
+        {
+          "i": 23,
+          "thread": "a497da32e72b371d264f8e4320f47ea0ae60a7830ec715f5da1c5f935f30fc9b"
+        },
+        {
+          "i": 24,
+          "thread": "c2aae367aec654139c53d980a8af53bfb7c6353aabefcb2173e206eb6e9385bb"
+        },
+        {
+          "i": 25,
+          "thread": "e9489ea7883af48433510f0b094b372409a11e55b881cda2b775a4b6adc33ba7"
+        },
+        {
+          "i": 26,
+          "thread": "5389e723dc7c0a8708a65354f9f0ce4c06baf1afd3b4c08ad71ffe125bc7e70e"
+        },
+        {
+          "i": 27,
+          "thread": "00ebac6d758e039481d3e13cd295757c07e7ffea2fab84aa05cc191a6488c0e6"
+        },
+        {
+          "i": 28,
+          "thread": "91710140ec2cb02108d5a6ae394de6b672c2ba55990d481ad0456590dacf561f"
+        },
+        {
+          "i": 29,
+          "thread": "73716e795d38b9b136a17bfcfe1018708044684644a43ddd38fc9279cda10133"
+        },
+        {
+          "i": 30,
+          "thread": "028f3770886f6e80dcaa89853605e752bd41b2eb55a65392b87ba3754dd3ecd8"
+        },
+        {
+          "i": 31,
+          "thread": "9c0367045ab80e6850f64eaf4e50e88dfb79e8bb8480f92a73d5e220f7cf8fab"
+        },
+        {
+          "i": 32,
+          "thread": "e4f4daa9e3dc2280031ecd8a3247ef10568ad02b98689f61e22e957cb81d9c5c"
+        },
+        {
+          "i": 33,
+          "thread": "7995023d4da586d94b7f42ba5166aa4fb2c5b4283c54bf7a7fb53e87614f12c2"
+        },
+        {
+          "i": 34,
+          "thread": "3e5f6804f0be9a38b577bb167392b9240ddb2de048474a5d94266def704aab41"
+        },
+        {
+          "i": 35,
+          "thread": "42eb953041365debb1ddbc6bb6a8ef21a1ac805c84d371116be3ca2a3b51b6e9"
+        },
+        {
+          "i": 36,
+          "thread": "7b10e59c586f6b3faa566609d5d3d25fb1320b5275034fb4b42a72ce04079cd3"
+        },
+        {
+          "i": 37,
+          "thread": "3ba5cf98488a08dcc815adc02cdafc957c5ef474463e99025c359c1655649a0a"
+        },
+        {
+          "i": 38,
+          "thread": "eba26ff15af0ce768489c41acc1e988396df69a4a605354f3df6260a0dbb6b6e"
+        }
+      ],
+      "inference": false,
+      "initial": 56168,
+      "thread": "731f98aa3aa1874aa4c9011858460e69d5807b854344026242c3f8a8dc15a942",
+      "threads": 39,
+      "current": 56168,
+      "marker": 531,
+      "edit": [
+        56168,
+        532
+      ]
+    },
+    "allpairs": {
+      "version": "1.0.13",
+      "inventory": "c388a891f03bf9bd721db1bc58f27d97b406660bf49be4fc960f31577a787ca3",
+      "driver": "ae1c96e090a531292e336725fc48bc9ad66b490f4c10f1391fa56e8fce75d0b2",
+      "entry": "fe29ca1886afb3b4190d7b596be79068e9ff37984e33c17b1cc26d3c16d07b34",
+      "model": null,
+      "cases": [
+        {
+          "name": "publish zero",
+          "passed": true,
+          "results": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "issues": []
+        },
+        {
+          "name": "read zero",
+          "passed": true,
+          "results": "[True, True, True, True]",
+          "issues": []
+        },
+        {
+          "name": "publish zero_bytes",
+          "passed": true,
+          "results": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "issues": []
+        },
+        {
+          "name": "read zero_bytes",
+          "passed": true,
+          "results": "[True, True, True, True]",
+          "issues": []
+        },
+        {
+          "name": "publish empty_list",
+          "passed": true,
+          "results": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "issues": []
+        },
+        {
+          "name": "read empty_list",
+          "passed": true,
+          "results": "[True, True, True, True]",
+          "issues": []
+        },
+        {
+          "name": "publish empty_map",
+          "passed": true,
+          "results": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "issues": []
+        },
+        {
+          "name": "read empty_map",
+          "passed": true,
+          "results": "[True, True, True, True]",
+          "issues": []
+        },
+        {
+          "name": "publish one_null",
+          "passed": true,
+          "results": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "issues": []
+        },
+        {
+          "name": "read one_null",
+          "passed": true,
+          "results": "[True, True, True, True]",
+          "issues": []
+        },
+        {
+          "name": "publish empty_string",
+          "passed": true,
+          "results": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "issues": []
+        },
+        {
+          "name": "read empty_string",
+          "passed": true,
+          "results": "[True, True, True, True]",
+          "issues": []
+        },
+        {
+          "name": "publish null",
+          "passed": true,
+          "results": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "issues": []
+        },
+        {
+          "name": "read null",
+          "passed": true,
+          "results": "[True, True, True, True]",
+          "issues": []
+        },
+        {
+          "name": "publish false",
+          "passed": true,
+          "results": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "issues": []
+        },
+        {
+          "name": "read false",
+          "passed": true,
+          "results": "[True, True, True, True]",
+          "issues": []
+        },
+        {
+          "name": "publish nested",
+          "passed": true,
+          "results": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "issues": []
+        },
+        {
+          "name": "read nested",
+          "passed": true,
+          "results": "[True, True, True, True]",
+          "issues": []
+        },
+        {
+          "name": "publish wide",
+          "passed": true,
+          "results": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "issues": []
+        },
+        {
+          "name": "read wide",
+          "passed": true,
+          "results": "[True, True, True, True]",
+          "issues": []
+        },
+        {
+          "name": "all directions",
+          "passed": true,
+          "issues": []
+        },
+        {
+          "name": "all directions equality",
+          "passed": true,
+          "results": "[[True, True, True, True], [True, True, True, True], [True, True, True, True], [True, True, True, True]]",
+          "issues": []
+        },
+        {
+          "name": "one writer 0",
+          "passed": true,
+          "winners": [
+            0
+          ],
+          "languages": [
+            "python"
+          ],
+          "order": [
+            "python",
+            "powershell",
+            "node",
+            "bun"
+          ],
+          "errors": 3,
+          "reasons": [
+            "Версия «race» изменилась. Текущая версия 46. Данные не перезаписаны.\nСеанс «precision»."
+          ]
+        },
+        {
+          "name": "winning version 0",
+          "passed": true
+        },
+        {
+          "name": "one writer 1",
+          "passed": true,
+          "winners": [
+            1
+          ],
+          "languages": [
+            "powershell"
+          ],
+          "order": [
+            "powershell",
+            "node",
+            "bun",
+            "python"
+          ],
+          "errors": 3,
+          "reasons": [
+            "Версия «race» изменилась. Текущая версия 47. Данные не перезаписаны.\nСеанс «precision»."
+          ]
+        },
+        {
+          "name": "winning version 1",
+          "passed": true
+        },
+        {
+          "name": "one writer 2",
+          "passed": true,
+          "winners": [
+            2
+          ],
+          "languages": [
+            "node"
+          ],
+          "order": [
+            "node",
+            "bun",
+            "python",
+            "powershell"
+          ],
+          "errors": 3,
+          "reasons": [
+            "Версия «race» изменилась. Текущая версия 48. Данные не перезаписаны.\nСеанс «precision»."
+          ]
+        },
+        {
+          "name": "winning version 2",
+          "passed": true
+        },
+        {
+          "name": "one writer 3",
+          "passed": true,
+          "winners": [
+            3
+          ],
+          "languages": [
+            "bun"
+          ],
+          "order": [
+            "bun",
+            "python",
+            "powershell",
+            "node"
+          ],
+          "errors": 3,
+          "reasons": [
+            "Версия «race» изменилась. Текущая версия 49. Данные не перезаписаны.\nСеанс «precision»."
+          ]
+        },
+        {
+          "name": "winning version 3",
+          "passed": true
+        },
+        {
+          "name": "one writer 4",
+          "passed": true,
+          "winners": [
+            2
+          ],
+          "languages": [
+            "node"
+          ],
+          "order": [
+            "python",
+            "powershell",
+            "node",
+            "bun"
+          ],
+          "errors": 3,
+          "reasons": [
+            "Версия «race» изменилась. Текущая версия 50. Данные не перезаписаны.\nСеанс «precision»."
+          ]
+        },
+        {
+          "name": "winning version 4",
+          "passed": true
+        },
+        {
+          "name": "one writer 5",
+          "passed": true,
+          "winners": [
+            2
+          ],
+          "languages": [
+            "node"
+          ],
+          "order": [
+            "powershell",
+            "node",
+            "bun",
+            "python"
+          ],
+          "errors": 3,
+          "reasons": [
+            "Версия «race» изменилась. Текущая версия 51. Данные не перезаписаны.\nСеанс «precision»."
+          ]
+        },
+        {
+          "name": "winning version 5",
+          "passed": true
+        }
+      ],
+      "failures": [],
+      "totalMessages": 89,
+      "winners": [
+        "bun",
+        "node",
+        "powershell",
+        "python"
+      ],
+      "ok": true
+    }
+  }
+}

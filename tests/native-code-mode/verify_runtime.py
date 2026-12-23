@@ -1,4 +1,4 @@
-"""Recompute session, overlap and transfer assertions from the 1.0.12 receipts."""
+"""Recompute session, overlap and transfer assertions for each installed version."""
 
 import ast
 from hashlib import sha256
@@ -10,6 +10,8 @@ TESTS = ROOT / "kit/tests"
 RECEIPT = ROOT / "evidence/runtime-112-installed.json"
 DIGEST = "5ffd0f2c637ecd92dddf0d3156fe472961589b8c00ee033530cb0b7103fbebd6"
 LANGUAGES = {"python", "powershell", "node", "bun"}
+CURRENT = ROOT / "evidence/runtime-113-installed.json"
+CURRENT_DIGEST = "ad49547aa97cb25030448f1541c1b6f947f414991ca951d1b71257938be08697"
 
 
 def digest(p):
@@ -105,19 +107,18 @@ def verify_values(exchange, pairs):
         assert cases[f"winning version {round_no}"]["passed"]
 
 
-def verify():
-    if not __debug__:
-        raise SystemExit("Здесь нужны включённые проверки assert.")
-    assert digest(RECEIPT) == DIGEST
-    r = json.loads(RECEIPT.read_bytes())
-    installation = json.loads((ROOT / "installation-1.0.12.json").read_bytes())
-    assert r["version"] == installation["version"] == "1.0.12"
-    previous = ROOT / "kit/evidence/inventory-112.json"
+def verify_capture(r, version, number):
+    installation = json.loads((ROOT / f"installation-{version}.json").read_bytes())
+    assert r["version"] == installation["version"] == version
+    previous = ROOT / ("kit/inventory.json" if number == 113 else f"kit/evidence/inventory-{number}.json")
     assert r["inventory"] == installation["inventory"] == digest(previous)
     assert r["engine"] == installation["engineLoaded"]
     assert r["inference"] is False
     assert r["entry"] == json.loads(previous.read_bytes())["plugins/native-code-mode/agent.mjs"]
     results = r["results"]
+    assert set(results) == set(r["sources"]) == {"allpairs", "thread40", "parallel", "exchange", "idle", "resilience"}
+    assert all(results[k]["ok"] for k in ("exchange", "parallel", "allpairs"))
+    assert results["thread40"]["cli"] == installation["cli"]
     for name, info in r["sources"].items():
         base = ROOT if name == "allpairs" else TESTS
         assert info["driver"] == digest(base / info["file"])
@@ -133,7 +134,15 @@ def verify():
     verify_parallel(results["parallel"])
     verify_recovery(results["resilience"])
     verify_values(results["exchange"], results["allpairs"])
-    print("1.0.12. Сверены 40 чатов, 300 секунд простоя, 22 проверки параллельности, 17 проверок отказа, 17 проверок обмена и 34 проверки данных.")
+
+
+def verify():
+    if not __debug__:
+        raise SystemExit("Здесь нужны включённые проверки assert.")
+    for path, expected, version, number in ((CURRENT, CURRENT_DIGEST, "1.0.13", 113), (RECEIPT, DIGEST, "1.0.12", 112)):
+        assert digest(path) == expected
+        verify_capture(json.loads(path.read_bytes()), version, number)
+        print(version, "Сверены 40 чатов, 300 секунд простоя, 22 проверки параллельности, 17 отказов, 17 проверок обмена и 34 проверки данных.")
 
 
 if __name__ == "__main__":

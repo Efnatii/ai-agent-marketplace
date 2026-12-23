@@ -1,0 +1,319 @@
+{
+  "version": "1.0.13",
+  "inventory": "c388a891f03bf9bd721db1bc58f27d97b406660bf49be4fc960f31577a787ca3",
+  "engine": "native-dcd223eca258f203",
+  "inference": false,
+  "transport": "loopback",
+  "unchanged": true,
+  "links": 36,
+  "checkedPayloads": 24,
+  "scope": "Only read-only status and selected commands. A tool response is not proof of a connected Blender or FL Studio project. No external inference.",
+  "verification": {
+    "record": "a954ef7cfc15f74886b370693d6e82462ccdf5480470ae45c5ee8b9f6666f335",
+    "test": "efcc6646c079151cf48f2189b7ddf6e9e08f81aa0d6891c3b3875a5c97227a45",
+    "recheck": "b25abd93fdc86c824c64d4ee94d61577205cc1c37b3d7464fa9fda52ddcab731"
+  },
+  "previousAttempt": {
+    "record": "8791851bba2344daab4aafb9cb78b2b83bef6827939ee8c688c5349eba1752d1",
+    "test": "24886a9bc5e0dd58ab33bd9e2643b7be469403a1f7ea238a15aa5e7d9b59e281",
+    "mismatch": "github.fetch_file",
+    "expected": "1.0.13",
+    "pinnedRef": "9a8948e9aae1c0c98206a8507ae6e86e61f46696",
+    "affected": 3,
+    "correctedRef": "0ed83e77d2acb0e1b618518d4bf9f377c729743d"
+  },
+  "catalogOnly": 7,
+  "unavailableCatalogues": 2,
+  "current": {
+    "new": {
+      "catalog": 599,
+      "callable": 558,
+      "servers": 19,
+      "sameSchemas": true,
+      "calls": [
+        {
+          "service": "native_js",
+          "transport": true,
+          "result": true,
+          "outcome": "verified"
+        },
+        {
+          "service": "kompas3d",
+          "transport": true,
+          "result": true,
+          "outcome": "verified"
+        },
+        {
+          "service": "node_repl",
+          "transport": true,
+          "result": true,
+          "outcome": "verified"
+        },
+        {
+          "service": "service-3",
+          "transport": true,
+          "result": true,
+          "outcome": "verified"
+        },
+        {
+          "service": "service-10",
+          "transport": true,
+          "result": true,
+          "outcome": "status_received"
+        },
+        {
+          "service": "service-5",
+          "transport": true,
+          "result": true,
+          "outcome": "verified"
+        },
+        {
+          "service": "service-12",
+          "transport": true,
+          "result": true,
+          "outcome": "verified"
+        },
+        {
+          "service": "service-11",
+          "transport": true,
+          "result": true,
+          "outcome": "status_received"
+        },
+        {
+          "service": "service-4",
+          "transport": true,
+          "result": true,
+          "outcome": "status_received"
+        },
+        {
+          "service": "service-1",
+          "transport": true,
+          "result": true,
+          "outcome": "status_received"
+        },
+        {
+          "service": "codex_apps",
+          "transport": true,
+          "result": true,
+          "outcome": "verified"
+        },
+        {
+          "service": "service-9",
+          "transport": true,
+          "result": true,
+          "outcome": "verified"
+        }
+      ]
+    },
+    "child": {
+      "catalog": 599,
+      "callable": 558,
+      "servers": 19,
+      "sameSchemas": true,
+      "calls": [
+        {
+          "service": "native_js",
+          "transport": true,
+          "result": true,
+          "outcome": "verified"
+        },
+        {
+          "service": "kompas3d",
+          "transport": true,
+          "result": true,
+          "outcome": "verified"
+        },
+        {
+          "service": "node_repl",
+          "transport": true,
+          "result": true,
+          "outcome": "verified"
+        },
+        {
+          "service": "service-3",
+          "transport": true,
+          "result": true,
+          "outcome": "verified"
+        },
+        {
+          "service": "service-10",
+          "transport": true,
+          "result": true,
+          "outcome": "status_received"
+        },
+        {
+          "service": "service-5",
+          "transport": true,
+          "result": true,
+          "outcome": "verified"
+        },
+        {
+          "service": "service-12",
+          "transport": true,
+          "result": true,
+          "outcome": "verified"
+        },
+        {
+          "service": "service-11",
+          "transport": true,
+          "result": true,
+          "outcome": "status_received"
+        },
+        {
+          "service": "service-4",
+          "transport": true,
+          "result": true,
+          "outcome": "status_received"
+        },
+        {
+          "service": "service-1",
+          "transport": true,
+          "result": true,
+          "outcome": "status_received"
+        },
+        {
+          "service": "codex_apps",
+          "transport": true,
+          "result": true,
+          "outcome": "verified"
+        },
+        {
+          "service": "service-9",
+          "transport": true,
+          "result": true,
+          "outcome": "verified"
+        }
+      ]
+    },
+    "continued": {
+      "catalog": 599,
+      "callable": 558,
+      "servers": 19,
+      "sameSchemas": true,
+      "calls": [
+        {
+          "service": "native_js",
+          "transport": true,
+          "result": true,
+          "outcome": "verified"
+        },
+        {
+          "service": "kompas3d",
+          "transport": true,
+          "result": true,
+          "outcome": "verified"
+        },
+        {
+          "service": "node_repl",
+          "transport": true,
+          "result": true,
+          "outcome": "verified"
+        },
+        {
+          "service": "service-3",
+          "transport": true,
+          "result": true,
+          "outcome": "verified"
+        },
+        {
+          "service": "service-10",
+          "transport": true,
+          "result": true,
+          "outcome": "status_received"
+        },
+        {
+          "service": "service-5",
+          "transport": true,
+          "result": true,
+          "outcome": "verified"
+        },
+        {
+          "service": "service-12",
+          "transport": true,
+          "result": true,
+          "outcome": "verified"
+        },
+        {
+          "service": "service-11",
+          "transport": true,
+          "result": true,
+          "outcome": "status_received"
+        },
+        {
+          "service": "service-4",
+          "transport": true,
+          "result": true,
+          "outcome": "status_received"
+        },
+        {
+          "service": "service-1",
+          "transport": true,
+          "result": true,
+          "outcome": "status_received"
+        },
+        {
+          "service": "codex_apps",
+          "transport": true,
+          "result": true,
+          "outcome": "verified"
+        },
+        {
+          "service": "service-9",
+          "transport": true,
+          "result": true,
+          "outcome": "verified"
+        }
+      ]
+    }
+  },
+  "actualChild": [
+    {
+      "service": "service-3",
+      "status": "completed"
+    },
+    {
+      "service": "kompas3d",
+      "status": "completed"
+    },
+    {
+      "service": "node_repl",
+      "status": "completed"
+    },
+    {
+      "service": "native_js",
+      "status": "completed"
+    },
+    {
+      "service": "service-10",
+      "status": "completed"
+    },
+    {
+      "service": "service-12",
+      "status": "completed"
+    },
+    {
+      "service": "service-5",
+      "status": "completed"
+    },
+    {
+      "service": "service-11",
+      "status": "completed"
+    },
+    {
+      "service": "codex_apps",
+      "status": "completed"
+    },
+    {
+      "service": "service-4",
+      "status": "completed"
+    },
+    {
+      "service": "service-9",
+      "status": "completed"
+    },
+    {
+      "service": "service-1",
+      "status": "completed"
+    }
+  ]
+}

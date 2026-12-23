@@ -122,3 +122,37 @@ for label, validate, key, mutate in probes:
         continue
     raise RuntimeError(label)
 print("Для сеансов и обмена отклонено", len(probes), "подмен.")
+
+def reject_corruption(original, validator, mutations):
+    validator(original)
+    for case,mutate in mutations.items():
+        damaged=deepcopy(original)
+        mutate(damaged)
+        if damaged==original:raise RuntimeError(case)
+        try:validator(damaged)
+        except AssertionError:continue
+        raise RuntimeError(case)
+    return len(mutations)
+
+active=installed.get(home/'installation-1.0.13.json')
+services=installed.get(home/'evidence/services-113-installed.json')
+extra=reject_corruption(active,installed.verify_113,{
+    **changes,
+    'Смешаны две галереи':lambda d:d['gallery'].update(screens=433),
+    'Обновление взято от другого архива':lambda d:d.update(archive='0'*64),
+})
+extra+=reject_corruption(services,lambda d:installed.verify_services(active,d),{
+    'Установленный движок подменён':lambda d:d.update(engine=active['engineBefore']),
+    'Остался предыдущий коммит':lambda d:d['previousAttempt'].update(correctedRef=d['previousAttempt']['pinnedRef']),
+    'Вызов не вернул результата':lambda d:d['current']['child']['calls'][0].update(result=False),
+    'Статус выдан за полный ответ':lambda d:d.update(checkedPayloads=36),
+    'Пропал дочерний вызов':lambda d:d['actualChild'].pop(),
+})
+fresh=json.loads(runtime.CURRENT.read_bytes())
+extra+=reject_corruption(fresh,lambda d:runtime.verify_capture(d,'1.0.13',113),{
+    **{name:(lambda d,field=key,patch=mutate:patch(d['results'][field])) for name,_,key,mutate in probes},
+    'Пропал тест независимости':lambda d:d['sources'].pop('parallel'),
+    'Подменён запущенный CLI':lambda d:d['results']['thread40'].update(cli='0'*64),
+    'Заявлен другой пакет':lambda d:d.update(inventory='0'*64),
+})
+print('Для установленной 1.0.13 независимо отклонено',extra,'искажений.')

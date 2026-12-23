@@ -321,13 +321,16 @@ def verify_112(r):
     assert r['proofs']['release-112']==sha(KIT/'evidence/release-112.json')
     assert r['commit']=='9a8948e9aae1c0c98206a8507ae6e86e61f46696' and r['source']=='Efnatii/ai-agent-marketplace'
     assert r['archive']=='47ace15081fe0f088a5188181b36ad22efffee11842df8629dec604fb79f9f14' and r['zipEntries']==461
+    verify_install_and_roles(r,backup_count=88,screens=433)
+
+def verify_install_and_roles(r,*,backup_count,screens):
     mp=r['marketplace']
     assert mp['accepted'] and not mp['inference'] and mp['unchanged']
     assert mp['files']==mp['checkedAgain']==86 and mp['calls']==26 and mp['sessions']==2
     assert [(t['kind'],t['expected'])for t in mp['steps']]==[('new','A1'),('in-place','A2'),('new','B1'),('resumed','A2'),('resumed','B2')]
     assert all(t['values']==[t['expected']]*4 and t['ok']for t in mp['steps'])
     installed=r['installed']
-    assert installed['backedUp']==88 and installed['verified']==87 and installed['registered']==1
+    assert installed['backedUp']==backup_count and installed['verified']==87 and installed['registered']==1
     assert set(installed['changed'])=={'marketplaces.native-local.source','mcp_servers.native_js.args'}
     assert all(installed[k]for k in ['complete','protected','oldPreserved','controlPreserved'])
     assert r['visibleSkill'] and r['policyUnchanged'] and r['configFlagsUnchanged']
@@ -348,10 +351,68 @@ def verify_112(r):
         assert b['origin']=='role = "'+owner+'"' and b['patched']==owner+'3'
         assert b['codeMode']==dict(owner=owner+'1',version=a['version'],offset=18)
     assert all(t['ok']for t in stages)
-    assert r['gallery']['families']==55 and r['gallery']['screens']==433 and set(r['gallery']['widths'])=={393,768,1280}
+    assert r['gallery']['families']==55 and r['gallery']['screens']==screens and set(r['gallery']['widths'])=={393,768,1280}
+
+def verify_113(r):
+    release=get(KIT/'evidence/release-113.json')
+    assert r['version']==release['version']=='1.0.13'
+    assert r['engine']==r['engineLoaded']==release['engine']=='native-dcd223eca258f203'
+    assert r['inventory']==release['inventory']==sha(KIT/'inventory.json')
+    assert r['previous']==release['previous']==sha(KIT/'evidence/inventory-112.json')
+    assert r['engineBefore']==get(KIT/'evidence/release-112.json')['engine']
+    assert r['manifest']==sha(KIT/'SHA256SUMS.txt')=='d678a2a548491fb12156d663f28609bda0900ac27e5394706c248f28dd76dd91'
+    assert r['proofs']['release-113']==sha(KIT/'evidence/release-113.json')
+    assert r['commit']=='0ed83e77d2acb0e1b618518d4bf9f377c729743d' and r['source']=='Efnatii/ai-agent-marketplace'
+    assert r['archive']=='cac681f55d4b8bc8e4c6523f571a29d6b5b9d684b7edcf9134d1897d8d17581b' and r['zipEntries']==490
+    verify_install_and_roles(r,backup_count=89,screens=435)
+    assert r['gallery']['photos']==414
+    for name in ('gallery-fresh113','gallery-check-fresh113'):
+        assert r['proofs'][name]==sha(HERE/'evidence'/(name+'.json'))
+    frames=get(HERE/'evidence/gallery-fresh113.json')
+    audit=get(HERE/'evidence/gallery-check-fresh113.json')
+    assert r['gallery']['file']==frames['file']==audit['file']
+    assert frames['inventory']==frames['sourceInventory']==r['inventory']
+    assert frames['screens']==len(frames['links'])==435
+    assert frames['distinct']==len({k['sha'] for k in frames['links']})==414
+    assert len(frames['families'])==55 and frames['tabs']==336
+    assert all(u['engine']==r['engine'] for u in frames['runs'])
+    assert audit['ok'] and not audit['failures'] and not audit['external']
+    assert [x['width']for x in audit['checks']]==r['gallery']['widths']
+    assert len({x['selectionHash']for x in audit['checks']})==1
+    assert all(x['count']==435 and x['docs']==8 for x in audit['checks'])
+
+def verify_services(r,s):
+    assert s['inventory']==r['inventory'] and s['version']==r['version'] and s['engine']==r['engineLoaded']
+    assert s['transport']=='loopback' and not s['inference'] and s['unchanged']
+    assert s['previousAttempt']['record']==r['proofs']['role-probe-S113A']
+    assert s['previousAttempt']['correctedRef']==r['commit']!=s['previousAttempt']['pinnedRef']
+    assert s['previousAttempt']['affected']==3 and s['verification']['record']!=s['previousAttempt']['record']
+    assert set(s['current'])=={v['role']for v in r['roles']}=={'new','continued','child'}
+    assert len(s['actualChild'])==len({x['service']for x in s['actualChild']})==12
+    assert all(x['status']=='completed'for x in s['actualChild'])
+    outcomes=[]
+    for row in r['roles']:
+        data=s['current'][row['role']]
+        assert data['servers']==row['servers'] and data['catalog']==row['catalog']
+        assert data['callable']==row['visible'] and data['sameSchemas']
+        assert len(data['calls'])+s['catalogOnly']==data['servers']
+        assert len(data['calls'])==len({x['service']for x in data['calls']})==12
+        assert {x['service']for x in data['calls']}=={x['service']for x in s['actualChild']}
+        assert all(x['transport'] and x['result'] for x in data['calls'])
+        assert data==s['current']['new']
+        outcomes.extend(x['outcome']for x in data['calls'])
+    assert s['links']==len(outcomes)==36 and s['checkedPayloads']==outcomes.count('verified')==24
+    assert outcomes.count('status_received')==12
 
 def verify():
     if not __debug__:raise SystemExit('Нужна проверка без -O.')
+    current=HERE/'installation-1.0.13.json'
+    probes=HERE/'evidence/services-113-installed.json'
+    assert sha(current)=='67ee8a0c98a3bb52bad8c64de04c1ada285d0a11b4aa18e7dba8ef81643dc89f'
+    assert sha(probes)=='e2fca645cc52dd7c5876e931034831e9ae8e47b798d3a772b7126365e3ccd8b1'
+    verify_113(get(current))
+    verify_services(get(current),get(probes))
+    print('1.0.13. Проверены установка, 14 операций и 36 ответов сервисов в трёх ролях, включая 12 ответов о состоянии.')
     received=HERE/'installation-1.0.12.json'
     assert sha(received)=='8e76e6a23b175ca4fd4302cbe90fd5f1efd0699467dcbf9a6949ae9035b055ae'
     verify_112(get(received))
