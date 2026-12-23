@@ -1,0 +1,104 @@
+{
+  "server": "be8f1661ad06b0934752f7e0ce7b397f6c2c2b36843308fdb5301f50c1d4b39e",
+  "test": "e37fe17f657160bd835e30745f2e98a0c0ce6f6162e700ca2f5dc2fd5a8cdac7",
+  "cases": [
+    {
+      "name": "published outside the output",
+      "bytes": 653
+    },
+    {
+      "name": "roundtrip powershell",
+      "types": [
+        "bool",
+        "null",
+        "UTF-8",
+        "large integer",
+        "number",
+        "bytes",
+        "array",
+        "object"
+      ]
+    },
+    {
+      "name": "roundtrip bun",
+      "types": [
+        "bool",
+        "null",
+        "UTF-8",
+        "large integer",
+        "number",
+        "bytes",
+        "array",
+        "object"
+      ]
+    },
+    {
+      "name": "roundtrip node",
+      "types": [
+        "bool",
+        "null",
+        "UTF-8",
+        "large integer",
+        "number",
+        "bytes",
+        "array",
+        "object"
+      ]
+    },
+    {
+      "name": "roundtrip python",
+      "types": [
+        "bool",
+        "null",
+        "UTF-8",
+        "large integer",
+        "number",
+        "bytes",
+        "array",
+        "object"
+      ]
+    },
+    {
+      "name": "Python to PowerShell to Node to Bun to Python"
+    },
+    {
+      "name": "script transfer python"
+    },
+    {
+      "name": "script transfer node"
+    },
+    {
+      "name": "script transfer bun"
+    },
+    {
+      "name": "missing input and conflict before dispatch"
+    },
+    {
+      "name": "pending gives exact job id and completed receipt unlocks dependent read"
+    },
+    {
+      "name": "concurrent save, versioned replace and drop"
+    },
+    {
+      "name": "invalid and failed cells do not publish"
+    },
+    {
+      "name": "65536 binary bytes",
+      "replyBytes": 196,
+      "widgetAndProtocolBytes": 25893
+    },
+    {
+      "name": "survives interpreter failure"
+    },
+    {
+      "name": "independent connections"
+    },
+    {
+      "name": "report includes key and version"
+    }
+  ],
+  "ok": true,
+  "inventory": "aa70807b9708bbeca1a19a9f9c3f4593c5fdda3e934eaf90fd05e9a3de4a87f5",
+  "script": "e37fe17f657160bd835e30745f2e98a0c0ce6f6162e700ca2f5dc2fd5a8cdac7",
+  "original": "d2ca576e01111b3d46df289b0eeac705b4f75e9970fb839b9df2501993f1c745"
+}

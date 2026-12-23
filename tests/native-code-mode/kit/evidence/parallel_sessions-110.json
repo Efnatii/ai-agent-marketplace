@@ -1,0 +1,381 @@
+{
+  "test": "667a66fe95b8d4ccfe3a0315d705518df6b01742a5c11324df8db0c97b422ed5",
+  "cases": [
+    {
+      "name": "python named",
+      "overlap": 630,
+      "rows": [
+        {
+          "pid": 34864,
+          "start": 1798012693208,
+          "end": 1798012693839,
+          "tag": "A",
+          "slot": "left"
+        },
+        {
+          "pid": 24892,
+          "start": 1798012693208,
+          "end": 1798012693838,
+          "tag": "B",
+          "slot": "right"
+        }
+      ]
+    },
+    {
+      "name": "python pool",
+      "overlap": 630,
+      "rows": [
+        {
+          "pid": 32444,
+          "start": 1798012693908,
+          "end": 1798012694539,
+          "tag": "A",
+          "slot": "worker-1"
+        },
+        {
+          "pid": 50120,
+          "start": 1798012693909,
+          "end": 1798012694540,
+          "tag": "B",
+          "slot": "worker-2"
+        }
+      ]
+    },
+    {
+      "name": "python serial",
+      "overlap": -1,
+      "rows": [
+        {
+          "pid": 60620,
+          "start": 1798012694601,
+          "end": 1798012695232,
+          "tag": "A",
+          "slot": "main"
+        },
+        {
+          "pid": 60620,
+          "start": 1798012695233,
+          "end": 1798012695864,
+          "tag": "B",
+          "slot": "main"
+        }
+      ]
+    },
+    {
+      "name": "python reset only left"
+    },
+    {
+      "name": "powershell named",
+      "overlap": 632,
+      "rows": [
+        {
+          "pid": 26572,
+          "start": 1798012702657,
+          "end": 1798012703289,
+          "tag": "A",
+          "slot": "left"
+        },
+        {
+          "pid": 31172,
+          "start": 1798012702657,
+          "end": 1798012703289,
+          "tag": "B",
+          "slot": "right"
+        }
+      ]
+    },
+    {
+      "name": "powershell pool",
+      "overlap": 636,
+      "rows": [
+        {
+          "pid": 17348,
+          "start": 1798012703368,
+          "end": 1798012704004,
+          "tag": "A",
+          "slot": "worker-1"
+        },
+        {
+          "pid": 66976,
+          "start": 1798012703368,
+          "end": 1798012704004,
+          "tag": "B",
+          "slot": "worker-2"
+        }
+      ]
+    },
+    {
+      "name": "powershell serial",
+      "overlap": -4,
+      "rows": [
+        {
+          "pid": 14328,
+          "start": 1798012704709,
+          "end": 1798012705349,
+          "tag": "A",
+          "slot": "main"
+        },
+        {
+          "pid": 14328,
+          "start": 1798012704073,
+          "end": 1798012704705,
+          "tag": "B",
+          "slot": "main"
+        }
+      ]
+    },
+    {
+      "name": "powershell reset only left"
+    },
+    {
+      "name": "bun named",
+      "overlap": 630,
+      "rows": [
+        {
+          "pid": 14832,
+          "start": 1798012709004,
+          "end": 1798012709634,
+          "tag": "A",
+          "slot": "left"
+        },
+        {
+          "pid": 48852,
+          "start": 1798012709003,
+          "end": 1798012709634,
+          "tag": "B",
+          "slot": "right"
+        }
+      ]
+    },
+    {
+      "name": "bun pool",
+      "overlap": 630,
+      "rows": [
+        {
+          "pid": 60508,
+          "start": 1798012709709,
+          "end": 1798012710339,
+          "tag": "A",
+          "slot": "worker-1"
+        },
+        {
+          "pid": 37980,
+          "start": 1798012709709,
+          "end": 1798012710340,
+          "tag": "B",
+          "slot": "worker-2"
+        }
+      ]
+    },
+    {
+      "name": "bun serial",
+      "overlap": -1,
+      "rows": [
+        {
+          "pid": 30628,
+          "start": 1798012710392,
+          "end": 1798012711023,
+          "tag": "A",
+          "slot": "main"
+        },
+        {
+          "pid": 30628,
+          "start": 1798012711024,
+          "end": 1798012711654,
+          "tag": "B",
+          "slot": "main"
+        }
+      ]
+    },
+    {
+      "name": "bun reset only left"
+    },
+    {
+      "name": "node named",
+      "overlap": 644,
+      "rows": [
+        {
+          "pid": 30496,
+          "start": 1798012714649,
+          "end": 1798012715293,
+          "tag": "A",
+          "slot": "left"
+        },
+        {
+          "pid": 44916,
+          "start": 1798012714649,
+          "end": 1798012715293,
+          "tag": "B",
+          "slot": "right"
+        }
+      ]
+    },
+    {
+      "name": "node pool",
+      "overlap": 635,
+      "rows": [
+        {
+          "pid": 35780,
+          "start": 1798012715358,
+          "end": 1798012715994,
+          "tag": "A",
+          "slot": "worker-1"
+        },
+        {
+          "pid": 26276,
+          "start": 1798012715359,
+          "end": 1798012715995,
+          "tag": "B",
+          "slot": "worker-2"
+        }
+      ]
+    },
+    {
+      "name": "node serial",
+      "overlap": -2,
+      "rows": [
+        {
+          "pid": 50916,
+          "start": 1798012716069,
+          "end": 1798012716709,
+          "tag": "A",
+          "slot": "main"
+        },
+        {
+          "pid": 50916,
+          "start": 1798012716711,
+          "end": 1798012717348,
+          "tag": "B",
+          "slot": "main"
+        }
+      ]
+    },
+    {
+      "name": "node reset only left"
+    },
+    {
+      "name": "python files first",
+      "overlap": 1578,
+      "rows": [
+        {
+          "pid": 45796,
+          "start": 1798012718660,
+          "end": 1798012720260,
+          "tag": "A",
+          "slot": "worker-1"
+        },
+        {
+          "pid": 45100,
+          "start": 1798012718637,
+          "end": 1798012720238,
+          "tag": "B",
+          "slot": "main"
+        }
+      ]
+    },
+    {
+      "name": "python files reuse",
+      "overlap": 1600,
+      "rows": [
+        {
+          "pid": 45100,
+          "start": 1798012720281,
+          "end": 1798012721882,
+          "tag": "A",
+          "slot": "main"
+        },
+        {
+          "pid": 45796,
+          "start": 1798012720282,
+          "end": 1798012721883,
+          "tag": "B",
+          "slot": "worker-1"
+        }
+      ]
+    },
+    {
+      "name": "node files first",
+      "overlap": 1588,
+      "rows": [
+        {
+          "pid": 53256,
+          "start": 1798012722576,
+          "end": 1798012724179,
+          "tag": "A",
+          "slot": "worker-1"
+        },
+        {
+          "pid": 48512,
+          "start": 1798012722559,
+          "end": 1798012724164,
+          "tag": "B",
+          "slot": "main"
+        }
+      ]
+    },
+    {
+      "name": "node files reuse",
+      "overlap": 1599,
+      "rows": [
+        {
+          "pid": 48512,
+          "start": 1798012724203,
+          "end": 1798012725803,
+          "tag": "A",
+          "slot": "main"
+        },
+        {
+          "pid": 53256,
+          "start": 1798012724202,
+          "end": 1798012725802,
+          "tag": "B",
+          "slot": "worker-1"
+        }
+      ]
+    },
+    {
+      "name": "bun files first",
+      "overlap": 1578,
+      "rows": [
+        {
+          "pid": 28876,
+          "start": 1798012726550,
+          "end": 1798012728151,
+          "tag": "A",
+          "slot": "worker-1"
+        },
+        {
+          "pid": 4424,
+          "start": 1798012726528,
+          "end": 1798012728128,
+          "tag": "B",
+          "slot": "main"
+        }
+      ]
+    },
+    {
+      "name": "bun files reuse",
+      "overlap": 1600,
+      "rows": [
+        {
+          "pid": 4424,
+          "start": 1798012728183,
+          "end": 1798012729783,
+          "tag": "A",
+          "slot": "main"
+        },
+        {
+          "pid": 28876,
+          "start": 1798012728183,
+          "end": 1798012729783,
+          "tag": "B",
+          "slot": "worker-1"
+        }
+      ]
+    }
+  ],
+  "ok": true,
+  "inventory": "aa70807b9708bbeca1a19a9f9c3f4593c5fdda3e934eaf90fd05e9a3de4a87f5",
+  "script": "667a66fe95b8d4ccfe3a0315d705518df6b01742a5c11324df8db0c97b422ed5",
+  "original": "79c24bd807c9edfc5c52c552682b83fb3dcc7cbde8421c7a9f430bdeec72dbd6"
+}

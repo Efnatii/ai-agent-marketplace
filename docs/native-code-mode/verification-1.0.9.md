@@ -1,5 +1,7 @@
 # Приёмка Native и Code Mode 1.0.9
 
+**Архивная проверка.** Для точного повтора команд этой страницы используйте ревизию `d71727955d089a4226716df76668e8d50089192c`. В актуальной ветке сборщик выдаёт [1.0.10](verification-1.0.10.md).
+
 **Опубликованный плагин установлен штатным клиентом из GitHub в отдельный профиль. Обновление существующего профиля подтверждено новым рабочим подключением.** В обоих случаях 77 файлов совпали с [описью](../../tests/native-code-mode/kit/inventory.json).
 
 [Код выпуска](https://github.com/Efnatii/ai-agent-marketplace/commit/2bfe821a3f2b3c32782aed2d7c5a95e9310858cb) · [Квитанция установки](../../tests/native-code-mode/installation-1.0.9.json) · [Методика](../../tests/native-code-mode/kit/docs/testing.md) · [Список 83 условий](../../tests/native-code-mode/kit/docs/acceptance.md)

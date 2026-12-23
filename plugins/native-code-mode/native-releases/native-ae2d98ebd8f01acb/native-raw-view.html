@@ -1,0 +1,2503 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Код и вывод</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    scrollbar-width: none;
+    color: CanvasText;
+    font: 13px/1.45 system-ui, sans-serif;
+    --keyword: light-dark(#6b35ae, #d2a7ff);
+    --string: light-dark(#176644, #93d8ac);
+    --literal: light-dark(#a54116, #ffc389);
+    --symbol: light-dark(#14589e, #9fc9ff);
+    --comment: light-dark(#5a646a, #aaaeb5);
+    --failure: light-dark(#a62f3d, #f58d97);
+  }
+  body { margin: 0; overflow-wrap: anywhere; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  figure { min-width: 0; margin: 0; }
+  figcaption { padding: 0 0 3px 2px; }
+  .call-title { margin: 0; font: 600 13px/1.45 system-ui, sans-serif; overflow-wrap: anywhere; }
+  .batch, .batch-panel { display: grid; min-width: 0; gap: 8px; }
+  .saved-call-note { font-size: 12px; color: color-mix(in srgb, CanvasText 76%, transparent); }
+  .session-context > div { white-space: pre-wrap; overflow-wrap: anywhere; margin-block-start: 4px; }
+  .batch-bar {
+    display: flex; align-items: stretch; gap: 8px; min-inline-size: 0;
+    overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
+  }
+  .batch-group { display: flex; flex: none; align-items: center; gap: 3px; padding: 2px 2px 4px; }
+  .batch-group[data-cell] { border-block-end: 2px solid var(--group-color); }
+  .batch-chip {
+    display: flex; align-items: center; min-width: 0; border-radius: 5px;
+    background: color-mix(in srgb, CanvasText 5%, transparent);
+  }
+  .batch-chip:has([aria-selected="true"]) { background: color-mix(in srgb, CanvasText 13%, transparent); }
+  .batch-chip[data-failed] { color: var(--failure); }
+  .batch-chip[data-failed]:has([aria-selected="true"]) {
+    background: color-mix(in srgb, var(--failure) 18%, transparent);
+  }
+  .output-fold[data-failed] figcaption,
+  figure[data-failed] > figcaption { color: var(--failure); }
+  .output-fold[data-failed] pre,
+  figure[data-failed] > pre {
+    border-color: color-mix(in srgb, var(--failure) 52%, transparent);
+    background: color-mix(in srgb, var(--failure) 10%, Canvas);
+  }
+  .batch-bar button {
+    border: 0; border-radius: 5px; padding: 4px 6px;
+    background: none; color: inherit; font: inherit; cursor: pointer;
+  }
+  .batch-bar button:hover { background: color-mix(in srgb, CanvasText 10%, transparent); }
+  .batch-bar button:focus-visible { outline: 2px solid LinkText; outline-offset: -2px; }
+  .batch-bar .batch-group-code {
+    color: var(--group-color); font: 600 12px/1.5 ui-monospace, Consolas, monospace;
+    background: color-mix(in srgb, var(--group-color) 14%, transparent);
+  }
+  .batch-bar .batch-group-code[aria-selected="true"] {
+    background: color-mix(in srgb, var(--group-color) 24%, transparent);
+  }
+  .batch-bar .batch-tab {
+    max-inline-size: clamp(92px, var(--tab-preferred-width, 28vw), 184px); text-overflow: ellipsis; white-space: nowrap; overflow: hidden;
+  }
+  .batch-bar .batch-close { inline-size: 24px; padding-inline: 0; font-size: 15px; line-height: 1.25; }
+  .batch-bar[hidden], .batch-panel[hidden] { display: none; }
+  .call-title:not([hidden]) + main:not(:empty) { margin-block-start: 8px; }
+  .call-disclosure {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    inline-size: 100%; min-block-size: 24px; padding: 0 11px 0 0; border: 0;
+    background: none; color: inherit; font: inherit; text-align: start; overflow-wrap: anywhere; cursor: pointer;
+  }
+  .call-disclosure::after {
+    content: ''; flex: none; inline-size: 6px; block-size: 6px;
+    border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg);
+  }
+  .call-disclosure[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+  .call-disclosure:focus-visible { outline: 2px solid LinkText; outline-offset: -2px; }
+  .output-fold { display: grid; gap: 4px; min-width: 0; }
+  .output-fold-body { min-width: 0; }
+  .output-fold-preview { position: relative; min-width: 0; --output-disclosure-size: 28px; }
+  .output-fold-preview[data-folded] { max-block-size: var(--output-preview-height); overflow: clip; }
+  /* Keep the caption, padding and both borders outside the clipped line box. */
+  @supports (max-block-size: round(down, 100px, 1lh)) {
+    .output-fold-preview[data-folded][data-lines] { max-block-size: none; }
+    .output-fold-preview > .output-fold-body > figure:only-child > pre:only-of-type > code:only-child,
+    .output-fold-preview > .output-fold-body > figure:only-child > pre:only-of-type > code:only-child > .output-lines {
+      display: block;
+    }
+    .output-fold-preview[data-folded][data-lines] > .output-fold-body > figure:only-child > pre:only-of-type > code:only-child {
+      overflow: clip;
+      max-block-size: max(1lh, round(down, var(--output-preview-height) - var(--output-block-top, 0px) - 16px, 1lh));
+    }
+  }
+  .output-fold-preview:has(> div > .recorded-read-result .output-fold-preview > .output-disclosure:not([hidden]))
+    > .output-disclosure { display: none; }
+  .output-fold-body pre { padding-inline-end: 40px; }
+  .archive-read .output-fold-preview pre { padding-inline-end: 40px; }
+  .output-fold-preview > div > .recorded-read-result pre { padding-inline-end: 40px; }
+  .archive-text-detail > .output-fold-preview pre { padding-inline-end: 40px; }
+  .output-disclosure {
+    --rail-top: calc(var(--output-block-top, 0px) + 1px);
+    --arrow-top: 16px;
+    position: absolute; z-index: 1; inset-inline-end: 1px; overflow-anchor: none;
+    inset-block: var(--rail-top) 1px;
+    box-sizing: border-box; inline-size: var(--output-disclosure-size);
+    padding: 0; border: 0; border-radius: 0 5px 5px 0;
+    background: color-mix(in srgb, currentColor 5%, var(--output-rail-underlay, transparent));
+    color: inherit; cursor: pointer;
+  }
+  .output-disclosure:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, currentColor 14%, var(--output-rail-underlay, transparent));
+  }
+  .output-disclosure[aria-expanded="true"] {
+    --viewport-arrow-top: min(
+      max(16px, calc(var(--visible-output-top, -80px) - var(--rail-top) +
+        max(64px, env(safe-area-inset-top, 0px) + 12px, var(--host-safe-area-top, 0px) + 12px))),
+      /* Keep the arrow within the last visible lines, even in a short sliver. */
+      max(calc(100% - 14px),
+        calc((100% + var(--visible-output-top, -80px) - var(--rail-top)) / 2))
+    );
+    --arrow-top: var(--rail-pointer-top, var(--viewport-arrow-top));
+  }
+  .archive-body .output-fold-preview {
+    /* A nested field owns the same rail where its content is visible. */
+    z-index: 2;
+    --output-rail-underlay: Canvas;
+  }
+  .output-scroll-probe {
+    position: absolute; inset-inline-start: 50%;
+    inline-size: 1px; block-size: 96px; pointer-events: none;
+  }
+  .output-scroll-marker {
+    inset-block-start: var(--output-marker-top);
+    max-block-size: max(0px, calc(100% - var(--output-marker-top)));
+  }
+  .output-disclosure:hover::before { color: LinkText; }
+  .output-disclosure[data-reading]::before {
+    content: '×'; inline-size: auto; block-size: auto; border: 0;
+    transform: translateY(-50%);
+  }
+  .output-disclosure:focus-visible { outline: none; }
+  .output-disclosure:focus-visible::after {
+    content: ''; position: absolute; inset-block-start: var(--arrow-top); inset-inline: 2px;
+    block-size: 24px; transform: translateY(-50%); border-radius: 4px; outline: 2px solid LinkText;
+  }
+  .output-disclosure::before {
+    content: ''; position: absolute; inset-block-start: var(--arrow-top); inset-inline: 0;
+    inline-size: 6px; block-size: 6px; margin-inline: auto;
+    border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-65%) rotate(45deg);
+  }
+  .output-disclosure[aria-expanded="true"]::before { transform: translateY(-35%) rotate(225deg); }
+  pre {
+    box-sizing: border-box; margin: 0; padding: 7px 10px;
+    white-space: pre-wrap; overflow-wrap: anywhere;
+    background: color-mix(in srgb, CanvasText 7%, Canvas);
+    border: 1px solid color-mix(in srgb, CanvasText 16%, Canvas);
+    border-radius: 6px; tab-size: 4;
+  }
+  code { font: 12px/1.55 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+  .ansi-black { color: light-dark(#303030, #a5a5a5); }
+  .ansi-red { color: var(--failure); }
+  .ansi-green { color: var(--string); }
+  .ansi-yellow { color: var(--literal); }
+  .ansi-blue { color: var(--symbol); }
+  .ansi-magenta { color: var(--keyword); }
+  .ansi-cyan { color: light-dark(#006a71, #89dde2); }
+  .ansi-white { color: CanvasText; }
+  .ansi-bold { font-weight: 700; }
+  .image-preview {
+    display: block; box-sizing: border-box; width: fit-content; min-width: 0; max-width: min(80%, 32rem);
+    padding: 0; border: 0; border-radius: 6px; background: none; cursor: zoom-in;
+  }
+  .image-preview img { display: block; max-width: 100%; max-height: 34em; object-fit: contain; }
+  .image-preview[aria-expanded="true"] { max-width: 100%; cursor: zoom-out; }
+  .image-preview[aria-expanded="true"] img { max-height: none; }
+  .image-preview:focus-visible { outline: 2px solid LinkText; outline-offset: -2px; }
+  .image-group-dialog {
+    box-sizing: border-box; max-width: min(96vw, 72rem); max-height: 96vh;
+    padding: 8px; border: 1px solid color-mix(in srgb, CanvasText 18%, transparent); border-radius: 8px;
+    color: CanvasText; background: Canvas;
+  }
+  .image-group-dialog::backdrop { background: rgb(0 0 0 / 55%); }
+  .image-group-dialog img { display: block; max-width: 100%; max-height: 76vh; margin-inline: auto; object-fit: contain; }
+  .image-group-controls { display: flex; align-items: center; justify-content: center; gap: 8px; margin-block-start: 8px; }
+  .image-group-controls button { border: 0; border-radius: 4px; background: transparent; color: inherit; min-width: 32px; min-height: 28px; }
+  .image-group-controls button:hover:not(:disabled) { background: color-mix(in srgb, CanvasText 12%, Canvas); }
+  .image-group-controls button:disabled { opacity: .35; }
+  .archive-media-preview { display: grid; gap: 8px; min-width: 0; }
+  .archive-media-preview[hidden], .archive-media-preview > [hidden] { display: none; }
+  details { min-width: 0; }
+  summary { cursor: pointer; }
+  .text-detail > .output-fold { margin-block-start: 4px; }
+  .text-detail[data-failed] > summary { color: var(--failure); }
+  .call-details { display: grid; gap: 6px; padding-block-start: 6px; }
+  .session-recovery { color: light-dark(#854500,#f5c37b); font-size: 12px; line-height: 1.45; padding-block-end: 5px; overflow-wrap: anywhere; }
+  .call-detail-group:has(.text-detail[data-failed]) > summary { color: var(--failure); }
+  .code-mode-cell { display: grid; gap: 8px; min-width: 0; padding-block-start: 6px; }
+  .code-mode-cell ul { margin: 0; padding-inline-start: 20px; }
+  .code-mode-cell li[data-failed], .code-mode-cell li > details > summary[data-failed] { color: var(--failure); }
+  .code-mode-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+  .code-mode-control {
+    color: inherit; background: transparent; border: 0; border-radius: 4px;
+    font: inherit; cursor: pointer; padding: 2px 5px;
+  }
+  .code-mode-control:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+  .code-mode-control:focus-visible { outline: 2px solid LinkText; outline-offset: 1px; }
+  .code-mode-control:disabled { opacity: .5; cursor: default; }
+  .code-mode-refresh { font-size: 16px; line-height: 1; min-width: 22px; min-height: 22px; }
+  .recorded-read-result { padding-block: 4px 8px; min-width: 0; }
+  .recorded-page-excerpt {
+    display: block; margin-inline-start: 1em; opacity: .8;
+    font: 12px/1.55 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+  details[open] > summary > .recorded-page-excerpt { display: none; }
+  .archive-body { display: grid; gap: 8px; min-width: 0; padding-top: 6px; }
+  .output-fold-body > .archive-body { padding-block-start: 0; }
+  .archive-page-caption { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .archive-page-caption > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .archive-pages { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .archive-pages > button { font: inherit; line-height: 1; padding: 1px 4px; border-width: 1px; }
+  .hljs-keyword, .hljs-selector-tag, .hljs-meta, .hljs-section, .hljs-doctag { color: var(--keyword); }
+  .hljs-string, .hljs-addition, .hljs-regexp { color: var(--string); }
+  .hljs-number, .hljs-literal, .hljs-deletion { color: var(--literal); }
+  .hljs-attr, .hljs-variable, .hljs-title, .hljs-name, .hljs-built_in, .hljs-type,
+  .hljs-attribute, .hljs-selector-class, .hljs-selector-id, .hljs-link { color: var(--symbol); }
+  .hljs-comment, .hljs-quote { color: var(--comment); }
+  .hljs-emphasis { font-style: italic; }
+  .hljs-strong { font-weight: 700; }
+  .image-file-action { color:inherit; font:inherit; text-decoration:underline; background:none; border:0; padding:0; cursor:pointer; }
+  html:not(.host-opens-files) .image-file-action, html.host-opens-files .image-file-fallback { display:none; }
+</style>
+<!-- NATIVE_CONTROLS -->
+<h1 class="call-title" hidden></h1>
+<main id="native-call-content" aria-label="Код и вывод"></main>
+<!-- HIGHLIGHT_JS -->
+<script type="module">
+const root = document.querySelector('main');
+const host = window.parent;
+const send = payload => host.postMessage({jsonrpc:'2.0', ...payload}, '*');
+const fencedBlock = new RegExp(__RAW_VIEW_FENCE__);
+const imageMime = /^image\/(?:png|jpeg|gif|webp)$/;
+const audioMime = /^audio\/(?:wav|x-wav|mpeg|mp4|ogg|flac|webm)$/;
+const imageData = /^[a-zA-Z0-9+/]+={0,2}$/;
+const localImagePath = __RAW_VIEW_LOCAL_IMAGE_PATH__;
+const embeddedImage = block => block?.type === 'resource' && imageMime.test(block.resource?.mimeType) &&
+  typeof block.resource.blob === 'string';
+const isMediaBlock = block => block?.type === 'image' || block?.type === 'audio' || embeddedImage(block);
+const isImageFileLink = block => block?.type === 'resource_link' &&
+  (!block.mimeType || imageMime.test(block.mimeType)) && Boolean(localImagePath(block.uri));
+const hasAttachment = block => isMediaBlock(block) || isImageFileLink(block);
+let hostOpensFiles = false;
+function updateFileCapability(result) {
+  hostOpensFiles = result?.hostCapabilities?.experimental?.['openai/files'] != null;
+  document.documentElement.classList.toggle('host-opens-files', hostOpensFiles);
+}
+const receiptUri = new RegExp(__RAW_VIEW_RECEIPT__);
+const previewNotice = new RegExp(__RAW_VIEW_PREVIEW_NOTICE__);
+const displayRuntime = __RAW_VIEW_RUNTIME__;
+const delimitedRows = __RAW_VIEW_DELIMITED_ROWS__;
+const delimitedType = __RAW_VIEW_DELIMITED_TYPE__;
+const delimitedSeparator = __RAW_VIEW_DELIMITED_SEPARATOR__;
+const markupOutputLanguage = __RAW_VIEW_MARKUP_LANGUAGE__;
+const gitGraphCommit = __RAW_VIEW_GIT_GRAPH_COMMIT__;
+const outputLanguage = __RAW_VIEW_OUTPUT_LANGUAGE__;
+const formatJsonLayout = __RAW_VIEW_JSON_LAYOUT__;
+const decoder = new TextDecoder('utf-8', {fatal:true, ignoreBOM:true});
+const base64Bytes = Uint8Array.fromBase64
+  ? data => Uint8Array.fromBase64(data)
+  : data => Uint8Array.from(atob(data), character => character.charCodeAt(0));
+const decode = data => decoder.decode(base64Bytes(data));
+// NATIVE_ARCHIVE_VIEW
+
+function imagePreview(alt, fileUri) {
+  const button = document.createElement('button');
+  const image = document.createElement('img');
+  button.type = 'button';
+  button.className = 'image-preview';
+  image.alt = alt;
+  image.decoding = 'async';
+  const path = localImagePath(fileUri);
+  const setExpanded = expanded => {
+    const label = expanded ? 'Свернуть изображение' :
+      path && hostOpensFiles ? 'Открыть файл-источник в Codex' : 'Увеличить изображение';
+    button.setAttribute('aria-expanded', String(expanded));
+    button.setAttribute('aria-label', label);
+    button.title = label;
+  };
+  setExpanded(false);
+  button.append(image);
+  button.addEventListener('click', () => {
+    const expanded = button.getAttribute('aria-expanded') === 'true';
+    if (!expanded && openImageFile(button, path, () => {
+      if (!presentImageGroup(button)) setExpanded(true);
+    })) return;
+    if (!expanded && presentImageGroup(button)) return;
+    setExpanded(!expanded);
+  });
+  button.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || button.getAttribute('aria-expanded') !== 'true') return;
+    event.preventDefault();
+    event.stopPropagation();
+    setExpanded(false);
+  });
+  return button;
+}
+
+function registerIniScalars(highlight) {
+  const ini = highlight?.getLanguage('ini')?.rawDefinition;
+  if (!ini) return;
+  const definition = ini(highlight);
+  const key = definition.contains.find(mode => mode.className === 'attr');
+  const keyPattern = key?.begin?.source ?? key?.begin;
+  if (!keyPattern || !key?.starts?.contains) return;
+  // Bare strings may contain numbers or words like "off". Only color
+  // complete scalar values following the assignment operator.
+  const start = '(?<=^[ \\t]*' + keyPattern + '[ \\t]*=[ \\t]*)';
+  const end = '(?=[ \\t]*(?:[;#]|$))';
+  const scalars = {
+    number: '[-+]?\\d(?:_?\\d)*(?:\\.\\d(?:_?\\d)*)?(?:[eE][-+]?\\d(?:_?\\d)*)?',
+    literal: '(?:on|off|true|false|yes|no)',
+  };
+  key.starts.contains = key.starts.contains.map(mode => Object.hasOwn(scalars, mode.className) ? {
+    className: mode.className, begin: start + scalars[mode.className] + end,
+  } : mode);
+  definition.aliases = [];
+  highlight.registerLanguage('native-ini', () => definition);
+}
+
+function registerYamlKeys(highlight) {
+  const yaml = highlight?.getLanguage('yaml')?.rawDefinition;
+  if (!yaml) return;
+  const definition = yaml(highlight);
+  const keys = definition.contains.find(mode => mode.className === 'attr')?.variants;
+  if (!keys?.length || keys.some(mode => !mode.begin?.source)) return;
+  definition.unicodeRegex = true;
+  for (const mode of keys) mode.begin = mode.begin.source.replaceAll('\\w', '\\w\\p{L}\\p{M}\\p{N}');
+  highlight.registerLanguage('yaml', () => definition);
+}
+
+function loadHighlighting() {
+  const template = document.getElementById('native-highlighting');
+  if (!template) return;
+  const script = document.createElement('script');
+  script.textContent = template.content.querySelector('script').textContent;
+  template.replaceWith(script);
+  script.remove();
+  const highlight = globalThis.hljs;
+  registerIniScalars(highlight);
+  registerYamlKeys(highlight);
+}
+
+function jsonMarkup(text) {
+  // JSON punctuation and spacing have the default text color. Avoid
+  // creating DOM nodes for them, including in runs containing JSON Lines.
+  const tokens = /("(?:[^"\\\u0000-\u001f]|\\(?:["\\/bfnrt]|u[\da-fA-F]{4}))*")([ \t\r\n]*:)?|(-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?)(?![\w.])|(true|false|null)\b|[ \t\r\n{}\[\],:]+/gy;
+  const entities = {'&':'&amp;', '<':'&lt;', '>':'&gt;', '\r':'&#13;'};
+  const parts = [];
+  let end = 0;
+  let match;
+  while ((match = tokens.exec(text))) {
+    end = tokens.lastIndex;
+    const [token, string, colon, number, keyword] = match;
+    if (string !== undefined) {
+      const color = colon ? 'attr' : 'string';
+      parts.push('<span class="hljs-' + color + '">' +
+        string.replace(/[&<>]/g, char => entities[char]) + '</span>');
+      if (colon) parts.push(colon.replaceAll('\r', '&#13;'));
+    } else if (number !== undefined) {
+      parts.push('<span class="hljs-number">' + number + '</span>');
+    } else if (keyword !== undefined) {
+      parts.push('<span class="hljs-literal"><span class="hljs-keyword">' + keyword + '</span></span>');
+    } else {
+      parts.push(token.replaceAll('\r', '&#13;'));
+    }
+  }
+  if (end === text.length) return parts.join('');
+}
+
+const htmlEntities = {'&':'&amp;', '<':'&lt;', '>':'&gt;', '\r':'&#13;'};
+const escapeMarkup = text => text.replace(/[&<>\r]/g, character => htmlEntities[character]);
+
+function combinedDiffMarkup(text, highlight) {
+  const hunk = /^(@{3,}) (?:-\d+(?:,\d+)? ){2,}\+\d+(?:,\d+)? \1(?:[ \t][^\r\n]*)?\r?$/m;
+  if (!hunk.test(text)) return;
+  const lines = text.split('\n');
+  const parts = [];
+  let start = 0;
+  const append = (line, scope) => {
+    const escaped = escapeMarkup(lines[line]);
+    parts.push(scope ? '<span class="hljs-' + scope + '">' + escaped + '</span>' : escaped);
+    if (line < lines.length - 1) parts.push('\n');
+  };
+  for (let index = 0; index < lines.length; index++) {
+    const heading = hunk.exec(lines[index]);
+    if (!heading) continue;
+    if (start < index) parts.push(highlight(lines.slice(start, index).join('\n') + '\n'));
+    append(index, 'meta');
+    const parents = heading[1].length - 1;
+    start = index + 1;
+    for (; start < lines.length; start++) {
+      if (lines[start].startsWith('\\ ')) {
+        append(start, 'comment');
+        continue;
+      }
+      const columns = lines[start].slice(0, parents);
+      if (columns.length !== parents || /[^ +\-]/.test(columns)) break;
+      append(start, columns.includes('-') ? 'deletion' : columns.includes('+') ? 'addition' : undefined);
+    }
+    index = start - 1;
+  }
+  if (start < lines.length) parts.push(highlight(lines.slice(start).join('\n')));
+  return parts.join('');
+}
+
+function delimitedMarkup(text, grammar) {
+  let separator = grammar === 'tsv' ? '\t' : delimitedSeparator(text);
+  if (!separator) {
+    const width = delimiter => delimitedRows(text, delimiter, 1)?.[0]?.length ?? 0;
+    separator = width(';') > width(',') ? ';' : ',';
+  }
+  const rows = delimitedRows(text, separator, 300) ?? delimitedRows(text, separator, 300, true);
+  if (!rows?.length || rows[0].length < 2) return;
+  const parts = [];
+  let offset = 0;
+  let colored = 0;
+  for (const [index, row] of rows.entries()) {
+    if (row.length !== rows[0].length) break;
+    for (const [start, end] of row) {
+      if (colored === 2400) return parts.join('') + escapeMarkup(text.slice(offset));
+      const field = text.slice(start, end);
+      const scope = index === 0 ? 'attr' : delimitedType(field);
+      if (!scope || !field) continue;
+      parts.push(escapeMarkup(text.slice(offset, start)), '<span class="hljs-' + scope + '">' +
+        escapeMarkup(field) + '</span>');
+      offset = end;
+      colored++;
+    }
+  }
+  return parts.join('') + escapeMarkup(text.slice(offset));
+}
+
+function highlightedMarkup(text, grammar) {
+  if (grammar === 'csv' || grammar === 'tsv') return delimitedMarkup(text, grammar);
+  if (grammar === 'git-log') {
+    return text.split('\n').map(line => {
+      const commit = gitGraphCommit.exec(line);
+      if (!commit) return escapeMarkup(line);
+      return '<span class="hljs-comment">' + escapeMarkup(commit[1]) + '</span>' +
+        '<span class="hljs-number">' + commit[2] + '</span>' + escapeMarkup(line.slice(commit[0].length));
+    }).join('\n');
+  }
+  const json = grammar === 'json' ? jsonMarkup(text) : undefined;
+  if (json !== undefined) return json;
+  loadHighlighting();
+  if (globalThis.hljs?.getLanguage(grammar)) {
+    const highlight = value => globalThis.hljs.highlight(value, {
+      language:grammar, ignoreIllegals:true,
+    }).value.replaceAll('\r', '&#13;');
+    if (grammar === 'diff') return combinedDiffMarkup(text, highlight) ?? highlight(text);
+    return highlight(text);
+  }
+}
+
+const terminalColors = ['black','red','green','yellow','blue','magenta','cyan','white'];
+
+function terminalColorByte(value) {
+  return /^\d{1,3}$/.test(value) && Number(value) <= 255 ? Number(value) : undefined;
+}
+
+function terminalExtendedColor(mode, components) {
+  const values = components.map(terminalColorByte);
+  if (values.some(value => value === undefined)) return;
+  if (mode === '5' && values.length === 1) {
+    const [index] = values;
+    if (index < 16) return terminalColors[index % 8];
+    if (index >= 232) {
+      const shade = 8 + (index - 232) * 10;
+      return `rgb(${shade}, ${shade}, ${shade})`;
+    }
+    const cube = index - 16;
+    const levels = [0, 95, 135, 175, 215, 255];
+    return `rgb(${levels[Math.floor(cube / 36)]}, ${levels[Math.floor(cube / 6) % 6]}, ${levels[cube % 6]})`;
+  }
+  if (mode === '2' && values.length === 3) return `rgb(${values.join(', ')})`;
+}
+
+function terminalOutput(source, {checkpointEvery = 0, styleStart = 0, styleEnd = Infinity,
+  initialColor, initialBold = false} = {}) {
+  if (!initialColor && !initialBold && !/[\x1b\x9b\x9d]/.test(source)) return {text:source};
+  // CSI and OSC affect terminal presentation only. Never run or link them.
+  const control = /(?:\x1b\[|\x9b)([0-?]*)([ -/]*)([@-~]|$)|(?:\x1b\]|\x9d)[^\x07\x1b\x9c]*(?:\x07|\x1b\\|\x9c|$)|\x1b(?:[ -/]*[0-~]|$)/g;
+  const maxRuns = 2048;
+  const parts = [];
+  const runs = [];
+  const checkpoints = checkpointEvery ? [] : undefined;
+  let offset = 0, length = 0, color = initialColor, bold = initialBold;
+  function append(end) {
+    if (end === offset) return;
+    const nextLength = length + (end - offset);
+    if (checkpoints) {
+      for (let position = checkpoints.length * checkpointEvery; position < nextLength; position += checkpointEvery) {
+        checkpoints.push({offset:offset + (position - length), color, bold});
+      }
+    } else {
+      parts.push(source.slice(offset,end));
+      const start = Math.max(length, styleStart);
+      const finish = Math.min(nextLength, styleEnd);
+      if ((color || bold) && start < finish) {
+        const last = runs.at(-1);
+        if (last && last.end === start && last.color === color && last.bold === bold) {
+          last.end = finish;
+        } else if (runs.length < maxRuns) {
+          runs.push({start, end:finish, color, bold});
+        }
+      }
+    }
+    length = nextLength;
+  }
+  for (const match of source.matchAll(control)) {
+    if (runs.length === maxRuns && match.index > offset) {
+      const last = runs.at(-1);
+      if (last.end !== length || last.color !== color || last.bold !== bold) {
+        // A visible gap closes the final styled span. The rest only needs stripping.
+        parts.push(source.slice(offset).replace(control, ''));
+        return {text:parts.join(''), runs};
+      }
+    }
+    append(match.index);
+    offset = match.index + match[0].length;
+    if (match[3] !== 'm' || match[2] || !/^[\d;:]*$/.test(match[1])) continue;
+    const parameters = match[1].split(';');
+    for (let i=0;i<parameters.length;i++) {
+      const parameter = parameters[i];
+      if (parameter.includes(':')) {
+        const [operation, mode, ...components] = parameter.split(':');
+        if (operation === '38') {
+          // In SGR's colon form an optional color-space slot precedes RGB.
+          const channels = mode === '2' && components.length === 4 &&
+            ['', '0'].includes(components[0]) ? components.slice(1) : components;
+          color = terminalExtendedColor(mode, channels) ?? color;
+        }
+        continue;
+      }
+      const code = Number(parameter);
+      if (code === 0) { color = undefined; bold = false; }
+      else if (code === 1) bold = true;
+      else if (code === 22) bold = false;
+      else if (code === 39) color = undefined;
+      else if (code >= 30 && code <= 37) color = terminalColors[code-30];
+      else if (code >= 90 && code <= 97) color = terminalColors[code-90];
+      else if (code === 38 || code === 48 || code === 58) {
+        const mode = parameters[i+1];
+        const count = mode === '5' ? 1 : mode === '2' ? 3 : 0;
+        if (count) {
+          if (code === 38) color = terminalExtendedColor(mode, parameters.slice(i+2, i+2+count)) ?? color;
+          i += count+1;
+        }
+      }
+    }
+  }
+  append(source.length);
+  if (checkpoints) {
+    // Keep source offsets and terminal state only. The open page owns its spans.
+    return {text:source.replace(control, ''), readRuns(start, end) {
+      const firstIndex = Math.floor(start / checkpointEvery);
+      const from = checkpoints[firstIndex];
+      if (!from) return [];
+      const to = checkpoints[Math.ceil(end / checkpointEvery)]?.offset ?? source.length;
+      const base = firstIndex * checkpointEvery;
+      const windowStart = start - base;
+      const windowEnd = end - base;
+      const {runs} = terminalOutput(source.slice(from.offset, to), {
+        styleStart:windowStart, styleEnd:windowEnd, initialColor:from.color, initialBold:from.bold,
+      });
+      return sliceTerminalRuns(runs, windowStart, windowEnd);
+    }};
+  }
+  return {text:parts.join(''), runs};
+}
+
+function sliceTerminalRuns(runs, start, end) {
+  return runs?.filter(run => run.end > start && run.start < end).map(run => ({
+    ...run, start:Math.max(run.start,start)-start, end:Math.min(run.end,end)-start,
+  }));
+}
+
+function literalPanel(text, label, explicitLanguage, continuedString = 0, jsonRanges = [], ansiRuns = []) {
+  const hint = typeof explicitLanguage === 'string' ? explicitLanguage.toLowerCase() : '';
+  const language = /^[a-z0-9][a-z0-9_+-]{0,23}$/.test(hint) ? hint : outputLanguage(text);
+  const panel = document.createElement('figure');
+  const caption = document.createElement('figcaption');
+  const mixed = language === 'text' && jsonRanges.length > 0;
+  caption.textContent = label === 'Команда' && language === 'text'
+    ? label : label + ' · ' + (mixed ? 'text + json' : language);
+  const block = document.createElement('pre');
+  block.tabIndex = 0;
+  block.setAttribute('aria-label', caption.textContent);
+  const code = document.createElement('code');
+  code.dataset.language = language;
+  // Keep the actual line boxes at their natural height inside the clipped code.
+  // Chromium can omit trailing blank lines from scrollHeight under overflow:clip.
+  const lines = document.createElement('span');
+  lines.className = 'output-lines';
+  lines.textContent = text;
+  const grammar = {jsonl:'json',ndjson:'json',ini:'native-ini',toml:'ini',html:'xml'}[language] ?? language;
+  const canHighlight = text.length <= 96 * 1024 && !['text','plaintext','base64'].includes(language);
+  if (ansiRuns.length) {
+    let offset = 0;
+    const formatted = document.createDocumentFragment();
+    for (const {start,end,color,bold} of ansiRuns) {
+      const span = document.createElement('span');
+      if (color?.startsWith('rgb(')) span.style.color = color;
+      else if (color) span.classList.add('ansi-' + color);
+      if (bold) span.classList.add('ansi-bold');
+      span.textContent = text.slice(start,end);
+      formatted.append(text.slice(offset,start),span);
+      offset = end;
+    }
+    formatted.append(text.slice(offset));
+    lines.replaceChildren(formatted);
+  } else if (jsonRanges.length) {
+    try {
+      const parts = [];
+      let offset = 0;
+      const runs = [];
+      for (const [start, end] of jsonRanges) {
+        const previous = runs.at(-1);
+        if (previous && !/\S/.test(text.slice(previous[1], start))) previous[1] = end;
+        else runs.push([start, end]);
+      }
+      for (const [start, end] of runs) {
+        const record = document.createElement('span');
+        record.className = 'language-json';
+        const value = highlightedMarkup(text.slice(start, end), 'json');
+        if (typeof value === 'string') record.innerHTML = value;
+        else record.textContent = text.slice(start, end);
+        parts.push(text.slice(offset, start), record);
+        offset = end;
+      }
+      lines.replaceChildren(...parts, text.slice(offset));
+      if (lines.textContent !== text) lines.textContent = text;
+    } catch { lines.textContent = text; }
+  } else if (canHighlight) {
+    try {
+      const value = highlightedMarkup(text.slice(continuedString), grammar);
+      if (typeof value === 'string') {
+        code.className = 'language-' + language;
+        lines.innerHTML = value;
+      } else {
+        lines.textContent = text.slice(continuedString);
+      }
+      if (continuedString) {
+        const part = document.createElement('span');
+        part.className = 'hljs-string';
+        part.textContent = text.slice(0,continuedString);
+        lines.prepend(part);
+      }
+      if (lines.textContent !== text) lines.textContent = text;
+    } catch { lines.textContent = text; }
+  }
+  code.append(lines);
+  block.append(code);
+  panel.append(caption, block);
+  return panel;
+}
+
+function codePanel(block, label, command = false, input) {
+  const match = fencedBlock.exec(block?.text);
+  if (!match) return;
+  const body = match[3];
+  const separator = !input?.source_clipped && body.endsWith('\n') && (
+    typeof input?.code === 'string'
+      ? input.code.length + 1 === body.length && body.startsWith(input.code)
+      : input?.code_units === body.length - 1
+  );
+  return foldCode(separator ? body.slice(0, -1) : body,
+    command && match[2] === 'text' ? 'Команда' : label, match[2]);
+}
+
+const textFoldLimits = {
+  code:{chars:6200,height:304},
+  output:{chars:2048,height:144},
+  detail:{chars:768,height:88},
+};
+
+function textPrefix(text, chars) {
+  return text.slice(0, chars).replace(/[\uD800-\uDBFF]$/, '');
+}
+
+function foldCode(text, label, language, container, initiallyExpanded = false) {
+  const limits = textFoldLimits.code;
+  const long = text.length > limits.chars;
+  const preview = literalPanel(long ? textPrefix(text, limits.chars) : text, label, language);
+  const renderFull = long ? () => literalPanel(text, label, language) : undefined;
+  const existing = container?.firstElementChild;
+  const fold = outputFolds.get(existing);
+  if (fold) {
+    fold.replaceContent(preview, renderFull);
+    codeFoldSources.set(existing, {text, language});
+    return existing;
+  }
+  const section = foldOutput(preview, renderFull, limits.height, initiallyExpanded);
+  codeFoldSources.set(section, {text, language});
+  if (container) container.replaceChildren(section);
+  return section;
+}
+
+function jsonRecordLayout(text, {limit, partial, previewChars, validated, declared}) {
+  if (!text.includes('\n') || !/(?:^|\n)[ \t]*[\[{]/.test(text)) return;
+  // Each line break consumes at least one preview character. Preserve one
+  // extra line so a folded preview can still tell that its source continues.
+  const lines = text.split(/(\r?\n)/, previewChars < limit ? 2 * (previewChars + 1) + 1 : undefined);
+  let size = text.length;
+  let prefixSize = 0;
+  const records = new Set();
+  let hasText = false;
+  let i = 0;
+  for (; i < lines.length && prefixSize <= previewChars; i += 2) {
+    const original = lines[i];
+    prefixSize += original.length + (lines[i + 1]?.length ?? 0);
+    const line = original.trim();
+    if (!line) continue;
+    if (line[0] !== '{' && line[0] !== '[') {
+      hasText = true;
+      continue;
+    }
+    const recordLimit = line.length + limit - size;
+    let formatted;
+    if (validated || outputLanguage(line) === 'json') {
+      // Spend only the remaining layout budget. A large record may fall back
+      // to its compact source without undoing the preceding records.
+      formatted = formatJsonLayout(line, recordLimit, recordLimit, true);
+    }
+    else if (partial && i === lines.length - 1) formatted = jsonPreviewLayout(line, recordLimit);
+    if (formatted === undefined) {
+      hasText = true;
+      continue;
+    }
+    size += formatted.length - line.length;
+    lines[i] = original.replace(line, () => formatted);
+    records.add(i);
+    prefixSize += formatted.length - line.length;
+  }
+  const deferred = i < lines.length && previewChars < limit;
+  if (!deferred && !records.size) return;
+  const visible = deferred ? lines.slice(0, i) : lines;
+  const formatted = visible.join('');
+  if (!hasText && (!deferred || validated || declared)) return {text:formatted, language:'jsonl', deferred};
+
+  const jsonRanges = [];
+  let offset = 0;
+  for (const [index, line] of visible.entries()) {
+    if (records.has(index)) jsonRanges.push([offset, offset + line.length]);
+    offset += line.length;
+  }
+  return {text:formatted, language:declared && partial ? 'jsonl' : 'text', jsonRanges, deferred};
+}
+
+function formatXmlLayout(source, limit) {
+  // Keep documents with declarations that can refer to other resources literal.
+  if (/<!DOCTYPE\b|<\?xml-stylesheet[\s?]/.test(source)) return;
+  const header = /^[ \t]*#< CLIXML\r?\n/.exec(source)?.[0] ?? '';
+  const xml = source.slice(header.length);
+  let parsed;
+  try { parsed = new DOMParser().parseFromString(xml, 'application/xml'); }
+  catch { return; }
+  if (!parsed.documentElement || parsed.documentElement.namespaceURI === 'http://www.mozilla.org/newlayout/xml/parsererror.xml') return;
+
+  // Use the parsed document for validation and xml:space, and the original
+  // tokens for rendering so entities, attributes and quoted values stay intact.
+  const elements = parsed.createTreeWalker(parsed, NodeFilter.SHOW_ELEMENT);
+  const documentFrame = {children:[]};
+  const stack = [documentFrame];
+  const tokens = /<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<\?[\s\S]*?\?>|<(?:[^<>"']|"[^"]*"|'[^']*')+>|[^<]+/g;
+  let position = 0;
+  for (const {0:token, index} of xml.matchAll(tokens)) {
+    if (index !== position) return;
+    position += token.length;
+    const parent = stack.at(-1);
+    if (token.startsWith('</')) {
+      if (stack.length === 1) return;
+      stack.pop();
+      parent.end = position;
+      parent.closing = token;
+    } else if (!token.startsWith('<') || token.startsWith('<![CDATA[')) {
+      if (/[^ \t\r\n]/.test(token)) parent.mixed = true;
+    } else {
+      const child = {start:index,end:position,token};
+      parent.children.push(child);
+      if (token.startsWith('<?') || token.startsWith('<!--')) continue;
+      const element = elements.nextNode();
+      if (!element) return;
+      parent.hasElements = true;
+      if (token.endsWith('/>')) continue;
+      if (stack.length > 64) return;
+      child.children = [];
+      child.preserve = element.getAttributeNS('http://www.w3.org/XML/1998/namespace','space') === 'preserve';
+      stack.push(child);
+    }
+  }
+  if (position !== xml.length || stack.length !== 1 || elements.nextNode() || !documentFrame.hasElements) return;
+
+  const newline = source.includes('\r\n') ? '\r\n' : '\n';
+  const parts = [];
+  let size = 0;
+  function append(value) {
+    size += value.length;
+    if (size > limit) return false;
+    parts.push(value);
+    return true;
+  }
+  function render(item, depth) {
+    if (!item.hasElements || item.mixed || item.preserve) return append(xml.slice(item.start,item.end));
+    if (!append(item.token)) return false;
+    const indent = newline + '  '.repeat(depth + 1);
+    for (const child of item.children) {
+      if (!append(indent) || !render(child, depth + 1)) return false;
+    }
+    return append(newline + '  '.repeat(depth)) && append(item.closing);
+  }
+  const items = documentFrame.children;
+  if (!append(header + xml.slice(0,items[0].start))) return;
+  for (const [index,item] of items.entries()) {
+    if ((index > 0 && !append(newline)) || !render(item, 0)) return;
+  }
+  if (append(xml.slice(items.at(-1).end))) return parts.join('');
+}
+
+function layoutOutput(source, language, options) {
+  const {text,runs,readRuns} = terminalOutput(source, {checkpointEvery:options?.terminalPageSize});
+  const layout = layoutPlainOutput(text, language, options);
+  if (layout.text === text && !layout.jsonRanges && ['text','plaintext'].includes(layout.language)) {
+    if (runs?.length) layout.ansiRuns = runs;
+    if (readRuns) layout.readAnsiRuns = readRuns;
+  }
+  return layout;
+}
+
+function layoutPlainOutput(text, language, {
+  limit = 96 * 1024,
+  xmlLayoutLimit = limit,
+  partial = false,
+  previewChars = limit,
+  validatedJsonl = false,
+} = {}) {
+  language = typeof language === 'string' ? language.toLowerCase() : '';
+  const automatic = !language || language === 'auto';
+  if (automatic && text.length > previewChars && text.length <= limit && previewChars < limit) {
+    const prefix = text.slice(0, previewChars);
+    const lastCompleteLine = prefix.lastIndexOf('\n');
+    if (lastCompleteLine !== -1 && outputLanguage(prefix.slice(0, lastCompleteLine)) === 'jsonl') {
+      const preview = jsonRecordLayout(text, {
+        limit, partial, previewChars, declared:true,
+      });
+      // The remaining lines are checked only if the result is expanded.
+      if (preview?.deferred) return preview;
+    }
+  }
+  if (automatic) language = validatedJsonl ? 'jsonl' : outputLanguage(text);
+  if (text.length > limit) return {text, language};
+  if (partial && (language === 'json' || (automatic && language === 'text'))) {
+    const formatted = jsonPreviewLayout(text, limit);
+    if (formatted !== undefined) return {text:formatted, language:'json'};
+  }
+  if (language === 'json') {
+    const formatted = formatJsonLayout(text, limit, previewChars);
+    return {text:formatted, language, deferred:previewChars < limit && formatted.length > previewChars};
+  }
+  if (language === 'xml' || (automatic && language === 'text' && text.trimStart().startsWith('<'))) {
+    const formatted = formatXmlLayout(text, xmlLayoutLimit);
+    if (formatted !== undefined) return {text:formatted, language:'xml'};
+  }
+  const jsonLines = ['jsonl','ndjson'].includes(language);
+  if ((automatic && language === 'text') || jsonLines) {
+    // An explicit format is only a hint. Automatic JSONL detection has
+    // already validated every record, including those beyond the preview.
+    validatedJsonl = automatic && jsonLines;
+    const formatted = jsonRecordLayout(text, {
+      limit, partial, previewChars, validated:validatedJsonl, declared:!automatic && jsonLines,
+    });
+    if (formatted) return {...formatted, validatedJsonl};
+  }
+  return {text, language};
+}
+
+function outputPanel(text, label, language, partial = false, kind = 'output', original) {
+  const {chars:previewChars,height} = textFoldLimits[kind];
+  const display = layoutOutput(text, language, {partial, previewChars});
+  const hasOriginal = typeof original === 'string';
+  let complete = hasOriginal || display.deferred ? undefined : display;
+  const fullPanel = () => {
+    // Keep the formatted text, so collapsing does not retain the syntax-highlighted DOM.
+    complete ??= hasOriginal
+      ? layoutOutput(original, language === 'text' ? undefined : language)
+      : layoutOutput(text, language, {partial, validatedJsonl:display.validatedJsonl});
+    return literalPanel(complete.text, label, complete.language, 0, complete.jsonRanges, complete.ansiRuns);
+  };
+  if (display.text.length <= previewChars && !display.deferred && original === undefined) {
+    return foldOutput(fullPanel(), undefined, height);
+  }
+
+  const prefix = textPrefix(display.text, previewChars);
+  const prefixRanges = display.jsonRanges?.filter(([start]) => start < prefix.length)
+    .map(([start, end]) => [start, Math.min(end, prefix.length)]);
+  const preview = literalPanel(prefix, label, display.language, 0, prefixRanges,
+    sliceTerminalRuns(display.ansiRuns, 0, prefix.length));
+  return foldOutput(preview, fullPanel, height);
+}
+
+function reportPanel(text, label, language) {
+  const match = fencedBlock.exec(text);
+  return match ? outputPanel(match[3], label, language ?? (match[2] === 'text' ? undefined : match[2]))
+    : outputPanel(text, label, language);
+}
+
+const outputFolds = new WeakMap();
+const codeFoldSources = new WeakMap();
+const codeModeCellReaders = new WeakMap();
+
+function expandedCallCode(panel) {
+  const section = [...panel.children].find(field => codeFoldSources.has(field));
+  if (outputFolds.get(section)?.isExpanded()) return codeFoldSources.get(section);
+}
+
+function restoreCallCode(panel, previous) {
+  const section = [...panel.children].find(field => codeFoldSources.has(field));
+  const source = codeFoldSources.get(section);
+  if (source?.text === previous.text && source.language === previous.language) {
+    outputFolds.get(section).setExpanded(true);
+  }
+}
+
+function disconnectViewOutput(container) {
+  for (const cell of container.querySelectorAll('.code-mode-cell, .recorded-read-result')) {
+    codeModeCellReaders.get(cell)?.();
+  }
+  for (const batch of container.querySelectorAll('.batch')) batchTabViews.get(batch)?.disconnect();
+  for (const fold of container.querySelectorAll('.output-fold')) outputFolds.get(fold)?.disconnect();
+  for (const archive of container.querySelectorAll('.archive-read')) archiveReaders.get(archive)?.();
+  for (const media of container.querySelectorAll('.archive-media-preview')) archiveImageLoaders.get(media)?.abort();
+  closeArchiveTextDetails(container);
+  disconnectRecordedMedia(container);
+}
+const outputMeasurements = new WeakMap();
+const pendingOutputMeasurements = new Map();
+let outputMeasurementFrame;
+let measureVisibleOutput = true;
+let outputViewId = 0;
+const outputVisibilityWaiters = new Set();
+
+function waitForOutputVisibility(signal) {
+  if (signal?.aborted) return Promise.reject(signal.reason);
+  return new Promise((resolve, reject) => {
+    const resume = () => {
+      signal?.removeEventListener('abort', abort);
+      resolve();
+    };
+    const abort = () => {
+      outputVisibilityWaiters.delete(resume);
+      reject(signal.reason);
+    };
+    signal?.addEventListener('abort', abort, {once:true});
+    outputVisibilityWaiters.add(resume);
+  });
+}
+
+function scheduleOutputMeasurements() {
+  if (!measureVisibleOutput || !pendingOutputMeasurements.size || outputMeasurementFrame !== undefined) return;
+  outputMeasurementFrame = requestAnimationFrame(() => {
+    outputMeasurementFrame = undefined;
+    const updates = [];
+    for (const [target, height] of pendingOutputMeasurements) {
+      if (target.isConnected) updates.push(outputMeasurements.get(target)?.(height));
+    }
+    pendingOutputMeasurements.clear();
+    for (const update of updates) update?.();
+  });
+}
+function queueOutputMeasurement(target, height) {
+  if (height !== undefined || !pendingOutputMeasurements.has(target)) {
+    pendingOutputMeasurements.set(target, height);
+  }
+  scheduleOutputMeasurements();
+}
+function followVisibleOutput(preview, button) {
+  const probes = Array.from({length:3}, () => {
+    const probe = document.createElement('span');
+    probe.className = 'output-scroll-probe';
+    probe.setAttribute('aria-hidden', 'true');
+    return probe;
+  });
+  const [above, marker, below] = probes;
+  marker.classList.add('output-scroll-marker');
+  const margin = 64;
+  let markerTop;
+  let sampling = false;
+  function observeProbes() {
+    sampling = true;
+    observer.takeRecords();
+    observer.disconnect();
+    for (const probe of probes) observer.observe(probe);
+  }
+  // The short marker handles ordinary scrolling. The overlapping ranges
+  // catch jumps that skip past it in either direction inside the host.
+  function observeAt(top) {
+    const next = Math.max(-margin, top - 40);
+    if (next === markerTop) return;
+    markerTop = next;
+    above.style.insetBlockStart = -margin + 'px';
+    above.style.blockSize = (markerTop + margin + 40) + 'px';
+    marker.style.setProperty('--output-marker-top', markerTop + 'px');
+    below.style.insetBlockStart = (markerTop + 56) + 'px';
+    below.style.blockSize = 'auto';
+    below.style.insetBlockEnd = '0';
+    observeProbes();
+  }
+  const observer = new IntersectionObserver(entries => {
+    const freshSample = sampling;
+    sampling = false;
+    const visible = entries.filter(entry => entry.intersectionRect.height > 0);
+    const first = visible.reduce((edge, entry) =>
+      !edge || entry.intersectionRect.top < edge.intersectionRect.top ? entry : edge, null);
+    if (!first || (first.target !== above
+      && first.intersectionRect.top <= first.boundingClientRect.top)) {
+      // When the short marker crosses the viewport, a long range can stay
+      // on its previous threshold. Sample all three once before moving it.
+      if (!freshSample) observeProbes();
+      return;
+    }
+    const top = Math.round(first.intersectionRect.top - preview.getBoundingClientRect().top);
+    button.style.setProperty('--visible-output-top', top + 'px');
+    const clipped = top - markerTop;
+    if (clipped >= 72 || clipped <= 24 && markerTop > -margin) observeAt(top);
+  }, {threshold:Array.from({length:13}, (_, index) => index / 12)});
+  preview.append(...probes);
+  observeAt(0);
+  window.addEventListener('resize', observeProbes);
+  // The desktop WebView cannot measure clipping by the outer chat scroller.
+  // A pointer over the rail supplies a point that is visible in both views.
+  function showArrowAtPointer(event) {
+    if (event.pointerType === 'touch') return;
+    button.style.setProperty('--rail-pointer-top', Math.round(event.offsetY) + 'px');
+  }
+  function resetPointerArrow() {
+    button.style.removeProperty('--rail-pointer-top');
+  }
+  button.addEventListener('pointerenter', showArrowAtPointer);
+  button.addEventListener('pointermove', showArrowAtPointer);
+  button.addEventListener('pointerleave', resetPointerArrow);
+  return () => {
+    window.removeEventListener('resize', observeProbes);
+    button.removeEventListener('pointerenter', showArrowAtPointer);
+    button.removeEventListener('pointermove', showArrowAtPointer);
+    button.removeEventListener('pointerleave', resetPointerArrow);
+    resetPointerArrow();
+    observer.disconnect();
+    for (const probe of probes) probe.remove();
+    button.style.removeProperty('--visible-output-top');
+  };
+}
+
+function setOutputVisibility(visible) {
+  measureVisibleOutput = visible;
+  if (visible) {
+    for (const resume of outputVisibilityWaiters) resume();
+    outputVisibilityWaiters.clear();
+    scheduleOutputMeasurements();
+  } else {
+    cancelAnimationFrame(outputMeasurementFrame);
+    outputMeasurementFrame = undefined;
+  }
+}
+const outputResize = new ResizeObserver(entries => {
+  for (const entry of entries) {
+    if (entry.target.isConnected) {
+      const height = entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height;
+      queueOutputMeasurement(entry.target, height);
+    } else outputResize.unobserve(entry.target);
+  }
+});
+function foldOutput(content, renderFull, previewHeight = textFoldLimits.output.height, initiallyExpanded = false) {
+  const section = document.createElement('section');
+  const preview = document.createElement('div');
+  const body = document.createElement('div');
+  const button = document.createElement('button');
+  const status = document.createElement('div');
+  section.className = 'output-fold';
+  preview.className = 'output-fold-preview';
+  preview.setAttribute('data-folded', '');
+  preview.style.setProperty('--output-preview-height', previewHeight + 'px');
+  body.className = 'output-fold-body';
+  body.id = 'native-output-' + ++outputViewId;
+  button.className = 'output-disclosure';
+  button.type = 'button';
+  button.hidden = true;
+  button.setAttribute('aria-controls', body.id);
+  status.setAttribute('role','status');
+  status.hidden = true;
+  body.append(initiallyExpanded && renderFull ? renderFull() : content);
+  // Snap a single text field to whole lines on its first layout. The regular
+  // measurement below also accounts for a wrapped caption.
+  if (body.querySelector(':scope > figure:only-child > figcaption + pre:only-of-type > code:only-child')) {
+    preview.setAttribute('data-lines', '');
+    preview.style.setProperty('--output-block-top', 'calc(1rlh + 3px)');
+  }
+  preview.append(button,body);
+  section.append(preview,status);
+  let expanded = initiallyExpanded;
+  let measuredLong;
+  let blockTop = 0;
+  let read;
+  let loadFull;
+  let revealWhileReading = false;
+  let loadedOutput;
+  function stopReading() {
+    read?.abort();
+    read = undefined;
+  }
+  function updateDisclosure() {
+    preview.toggleAttribute('data-folded', !expanded && measuredLong !== false);
+    button.toggleAttribute('hidden', !(measuredLong || renderFull || loadFull));
+    const expandedValue = String(expanded);
+    if (button.getAttribute('aria-expanded') !== expandedValue) {
+      button.setAttribute('aria-expanded', expandedValue);
+    }
+    button.toggleAttribute('data-reading', !!read);
+    const action = read ? 'Отменить чтение' : expanded ? 'Свернуть' : 'Развернуть';
+    const label = action + ' · ' + (content.querySelector('figcaption')?.textContent ?? 'Вывод');
+    if (button.title !== label) {
+      button.setAttribute('aria-label', label);
+      button.title = label;
+    }
+  }
+
+  function measure(height) {
+    const currentHeight = height ?? body.offsetHeight;
+    if (currentHeight === 0) return;
+    const code = body.querySelector(':scope > figure:only-child > pre:only-of-type > code:only-child');
+    // Make the decision from the same intrinsic height in both states. A folded
+    // measurement must never reverse the decision solely because of our own clip.
+    const lines = code?.querySelector(':scope > .output-lines:only-child');
+    const naturalHeight = lines
+      ? body.getBoundingClientRect().height + Math.max(0,
+          lines.getBoundingClientRect().height - code.getBoundingClientRect().height)
+      : currentHeight;
+    const long = naturalHeight > previewHeight + 1;
+    const firstBlock = code?.parentElement ?? ((long || renderFull || loadFull) && body.querySelector('pre'));
+    const top = firstBlock
+      ? Math.max(0, firstBlock.getBoundingClientRect().top - preview.getBoundingClientRect().top)
+      : 0;
+    return () => {
+      measuredLong = long;
+      preview.toggleAttribute('data-lines', !!code);
+      if (top !== blockTop) {
+        blockTop = top;
+        preview.style.setProperty('--output-block-top', top + 'px');
+      }
+      updateDisclosure();
+    };
+  }
+
+  // Focusing the moving button with the mouse can scroll its containing frame.
+  // It remains focusable and operable from the keyboard.
+  button.addEventListener('mousedown', event => {
+    if (event.button === 0) event.preventDefault();
+  });
+
+  let stopFollowing;
+  function updateFollowing() {
+    if (expanded) stopFollowing ??= followVisibleOutput(preview, button);
+    else {
+      stopFollowing?.();
+      stopFollowing = undefined;
+    }
+  }
+  function setExpanded(value) {
+    expanded = value;
+    if (renderFull) {
+      closeArchiveTextDetails(body);
+      setArchiveContentVisible(loadedOutput, expanded);
+      body.replaceChildren(expanded ? renderFull() : content);
+      queueOutputMeasurement(body);
+    }
+    updateDisclosure();
+    updateFollowing();
+  }
+  button.addEventListener('click', async () => {
+    if (read) {
+      stopReading();
+      if (revealWhileReading) setExpanded(false);
+      else updateDisclosure();
+      return;
+    }
+    if (revealWhileReading && expanded) {
+      status.hidden = true;
+      setExpanded(false);
+      return;
+    }
+    if (loadFull) {
+      const controller = new AbortController();
+      read = controller;
+      // The visible excerpt is already available. Open it now while the
+      // selected archived stream is being verified. A second click cancels.
+      if (revealWhileReading) setExpanded(true);
+      else updateDisclosure();
+      status.hidden = true;
+      try {
+        const full = await loadFull(controller.signal);
+        if (controller.signal.aborted) return;
+        loadedOutput = full;
+        renderFull = () => loadedOutput;
+        loadFull = undefined;
+      } catch (error) {
+        if (!controller.signal.aborted) {
+          status.textContent = error.message;
+          status.hidden = false;
+        }
+        return;
+      } finally {
+        if (read === controller) {
+          read = undefined;
+          if (loadFull) updateDisclosure();
+        }
+      }
+    }
+    setExpanded(revealWhileReading || !expanded);
+  });
+  body.addEventListener('focusin', event => {
+    if (preview.hasAttribute('data-folded') &&
+        event.target.getBoundingClientRect().top >= preview.getBoundingClientRect().bottom) {
+      expanded = true;
+      updateDisclosure();
+      updateFollowing();
+    }
+  });
+  outputFolds.set(section, {
+    isExpanded: () => expanded,
+    setExpanded,
+    replaceContent(nextContent, nextRenderFull) {
+      content = nextContent;
+      renderFull = nextRenderFull;
+      loadedOutput = undefined;
+      closeArchiveTextDetails(body);
+      body.replaceChildren(expanded && renderFull ? renderFull() : content);
+      updateDisclosure();
+      queueOutputMeasurement(body);
+    },
+    offer(load, revealAvailable = false) {
+      revealWhileReading = revealAvailable;
+      renderFull = undefined;
+      loadedOutput = undefined;
+      loadFull = load;
+      updateDisclosure();
+      queueOutputMeasurement(body);
+    },
+    disconnect() {
+      stopReading();
+      stopFollowing?.();
+      setArchiveContentVisible(loadedOutput, false, false);
+      outputResize.unobserve(body);
+      pendingOutputMeasurements.delete(body);
+      outputMeasurements.delete(body);
+    },
+  });
+  // The complete text or its reader can be available before the first layout measurement.
+  updateDisclosure();
+  if (expanded) updateFollowing();
+  outputMeasurements.set(body,measure);
+  outputResize.observe(body);
+  // A fold inserted by a details toggle can miss its initial resize notification.
+  queueOutputMeasurement(body);
+  return section;
+}
+
+function offerFullOutput(panel, loadOutput, revealAvailable = false) {
+  outputFolds.get(panel).offer(loadOutput, revealAvailable);
+}
+
+function jsonReceipt(uri) {
+  try { return JSON.parse(decode(uri.slice(uri.indexOf(',')+1))); }
+  catch { return undefined; }
+}
+
+function streamValue(data, language, boundary = data?.utf8) {
+  const {skip = 0, tail} = boundary ?? {};
+  if (typeof data?.text === 'string') return {text:data.text, language};
+  if (typeof data?.base64 === 'string') {
+    try {
+      let bytes = base64Bytes(data.base64);
+      if (Number.isInteger(skip) && skip > 0 && skip <= 3) bytes = bytes.subarray(skip);
+      if (typeof tail === 'string' && tail.length === 4) {
+        const suffix = base64Bytes(tail);
+        const joined = new Uint8Array(bytes.length + suffix.length);
+        joined.set(bytes);
+        joined.set(suffix, bytes.length);
+        bytes = joined;
+      }
+      const text = decoder.decode(bytes);
+      if (!text.includes('\0')) return {text, language};
+    } catch { /* Non-UTF-8 data is shown as Base64. */ }
+    return {text:data.base64, language:'base64'};
+  }
+}
+
+function renderReadPage(content, {range, excerpt, language, utf8, previewOnly, original, inlineText}, panel, grant) {
+  const link = content.find(block => block.type === 'resource_link'
+    && ['native-js-report-page.json', 'stdout', 'stderr'].includes(block.name));
+  const uri = link?.uri;
+  const canDecode = typeof uri === 'string' && uri.length <= 1024 * 1024 &&
+    uri.startsWith('data:application/json;base64,');
+  const text = !link && (!previewOnly || inlineText) ? content.find(block => block.type === 'text')?.text : undefined;
+  const savedPage = () => {
+    const received = canDecode && receiptUri.test(uri) ? jsonReceipt(uri) : undefined;
+    if (received?.format === 'native-result-json-v1' && typeof received.text === 'string') {
+      if (received.offset === 0 && received.next_offset === null) {
+        return archiveOutput(received.text, undefined, false);
+      }
+      return archiveLiteralPanel(received.text, range, 'json');
+    }
+    const data = streamValue(received, language, utf8) ?? (typeof text === 'string' ? {text, language} : undefined);
+    if (!data) return;
+    const partial = received?.offset === 0 && Number.isSafeInteger(received.next_offset);
+    const full = layoutOutput(data.text, data.language, {partial});
+    return archiveLiteralPanel(full.text, range, full.language, full.jsonRanges, full.ansiRuns);
+  };
+  if (original && grant?.report_id === original.report_id) {
+    const preview = reportPanel(excerpt || range, excerpt ? range : 'Вывод', language);
+    offerFullOutput(preview, async signal => {
+      try {
+        const {text, view} = await readArchive(grant, original, signal);
+        signal.throwIfAborted();
+        return archiveOutput(text, view && {language:view.language}, false);
+      } catch (error) {
+        signal.throwIfAborted();
+        const saved = link && savedPage();
+        if (!saved) throw error;
+        const notice = document.createElement('div');
+        notice.className = 'muted';
+        notice.textContent = 'Полный архив недоступен. Показана сохранённая страница.';
+        if (saved.classList.contains('archive-body')) {
+          saved.prepend(notice);
+          return saved;
+        }
+        const output = document.createElement('div');
+        output.className = 'archive-body';
+        output.append(notice, saved);
+        return output;
+      }
+    });
+    panel.replaceChildren(preview);
+    return;
+  }
+  const page = !previewOnly && canDecode && uri.length <= 64 * 1024 && receiptUri.test(uri) ? jsonReceipt(uri) : undefined;
+  const value = streamValue(page, language, utf8);
+  const partial = page?.offset === 0 && Number.isSafeInteger(page?.next_offset);
+  const fullText = value?.text ?? text;
+  const view = !previewOnly && typeof fullText === 'string'
+    ? outputPanel(fullText, range, value?.language ?? language, partial)
+    : reportPanel(excerpt || range, excerpt ? range : 'Вывод', language);
+  const deferred = previewOnly ? canDecode || typeof text === 'string' : canDecode && uri.length > 64 * 1024;
+  if (deferred) {
+    offerFullOutput(view, async signal => {
+      signal.throwIfAborted();
+      const saved = savedPage();
+      if (!saved) throw Error('Исходная страница недоступна.');
+      return saved;
+    });
+  }
+  panel.replaceChildren(view);
+}
+
+const isReceipt = block => block.type === 'resource_link' && block.mimeType === 'application/json'
+  && typeof block.uri === 'string' && block.uri.length <= 16 * 1024 && receiptUri.test(block.uri);
+
+function terminalJobStream(value, original, reportText) {
+  const encoded = original?.base64;
+  if (typeof encoded !== 'string' || value?.partial) return value;
+  const stream = streamValue(original);
+  if (!stream?.text || stream.language === 'base64' || !/[\x1b\x9b\x9d]/.test(stream.text)) return value;
+  const {text} = terminalOutput(stream.text);
+  if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(text)) return value;
+  const normalizeLines = text => text.replace(/\r\n?/g, '\n');
+  if (value && (normalizeLines(value.text) === normalizeLines(text) ||
+      value.language === 'base64' && value.text === encoded)) {
+    return {...value, text:stream.text, language:value.language === 'base64' ? undefined : value.language};
+  }
+  if (value || typeof reportText !== 'string') return value;
+  const fenced = fencedBlock.exec(reportText);
+  const before = normalizeLines(fenced?.[3] ?? reportText);
+  const plain = normalizeLines(text).trimEnd();
+  if (plain && (before.trimEnd() === plain || !fenced && before.startsWith(plain + '\n\n'))) {
+    const language = fenced && fenced[2] !== 'text' ? fenced[2] : undefined;
+    return {text:stream.text.trimEnd() + before.slice(plain.length).trimEnd(), language};
+  }
+}
+
+function availableOutput(blocks, result, reportText) {
+  const output = result._meta?.['native-execution/output'];
+  const job = blocks.find(entry => entry.name === 'native-job.json' && isReceipt(entry));
+  const streams = job && jsonReceipt(job.uri)?.original;
+  if (streams) {
+    const stdout = terminalJobStream(output?.text ? output : undefined, streams.stdout, output ? undefined : reportText);
+    if (output) return {...output, ...stdout, stderr:terminalJobStream(output.stderr, streams.stderr)};
+    if (stdout) return stdout;
+  }
+  if (output) return output;
+  const block = blocks.find(entry => entry.name === 'native-js-original.json' && isReceipt(entry));
+  const original = block && jsonReceipt(block.uri);
+  if (Array.isArray(original?.texts) && original.texts.every(text => typeof text === 'string')) {
+    return {text:original.texts.join('\n\n')};
+  }
+}
+
+// A stock emitImage(fileURL) reply contains the image bytes but drops the URL.
+// Only an entire, unambiguous literal call can identify a local source here.
+// Never evaluate code, search for filenames in arbitrary text or open on load.
+function singleImageUri(source, count) {
+  if (count !== 1 || !['javascript','js'].includes(source?.language) ||
+      typeof source.text !== 'string' || source.text.length > 4300) return;
+  const call = /^\s*await\s+nodeRepl\.emitImage\s*\(\s*(["'])(file:\/\/\/[A-Za-z]:\/[^'"\\\x00-\x1f]+)\1\s*\)\s*;?\s*$/u.exec(source.text);
+  if (call && localImagePath(call[2])) return call[2];
+}
+
+function panelImageUri(panel, count) {
+  if (count !== 1) return;
+  const code = [...panel.children].find(field => codeFoldSources.has(field));
+  return singleImageUri(codeFoldSources.get(code), count);
+}
+
+function appendAttachments(attachments, includePreviewNotice, grant, output, openedJob, panel, extras) {
+  const hasArchive = attachments.some(block => block.name === 'native-js-report-reference.json' && isReceipt(block));
+  const media = new Map(attachments.filter(isMediaBlock)
+    .map(block => [block, mediaSource(block)]).filter(([, src]) => src));
+  const shownImages = hasArchive ? attachments.filter(block => (block.type === 'image' || embeddedImage(block)) && media.has(block)).length : 0;
+  const mediaPreview = hasArchive ? document.createElement('div') : undefined;
+  if (mediaPreview) mediaPreview.className = 'archive-media-preview';
+  for (const block of attachments) {
+    const {type, name, uri} = block;
+    if (isReceipt(block)) {
+      const receipt = jsonReceipt(uri);
+      if (name === 'native-job.json' && receipt?.output_available !== false
+          && Object.values(receipt?.streams ?? {}).some(stream => stream?.bytes > 0) && !receipt.original) {
+        if (openedJob?.job_id === receipt.job_id &&
+            Object.values(receipt.streams).every(stream => stream.bytes <= archiveMaxBytes)) continue;
+        const identifier = document.createElement('code');
+        identifier.textContent = receipt.job_id;
+        appendDetails('Чтение вывода по страницам', identifier, extras);
+      } else if (name === 'native-js-report-reference.json' && receipt?.format === 'native-result-json-v1'
+          && /^report-[a-f0-9]{32}$/.test(receipt.report_id)
+          && Number.isSafeInteger(receipt.bytes) && receipt.bytes > 0) {
+        const moreImages = Number.isSafeInteger(receipt.image_count) && receipt.image_count > shownImages;
+        const emptyText = output?.querySelector('pre')?.textContent === 'Нет вывода.';
+        if (moreImages && (receipt.image_only || !output || emptyText) &&
+            loadArchiveImages(receipt, grant, mediaPreview, panel, emptyText ? output : undefined)) continue;
+        const mediaLabel = moreImages ? 'Изображения в полном выводе · ' + receipt.image_count : '';
+        if (archiveExpired(grant, receipt)) {
+          const notice = document.createElement('div');
+          notice.className = 'muted';
+          notice.textContent = archiveExpiredMessage;
+          panel.append(notice);
+        } else if (output && grant?.report_id === receipt.report_id) {
+          const caption = output.querySelector('figcaption');
+          if (caption && mediaLabel) caption.append(' · ' + mediaLabel);
+          offerFullOutput(output, async signal => {
+            const {text, view} = await readArchive(grant, receipt, signal);
+            signal.throwIfAborted();
+            return archiveOutput(text, view && {language:view.language}, false, mediaPreview);
+          });
+        } else {
+          archivePanel(receipt, grant, {container:panel, mediaPreview, ...(mediaLabel && {caption:mediaLabel})});
+        }
+      } else if (name === 'native-js-original-reference.json' && /^report-[a-f0-9]{32}$/.test(receipt?.report_id)) {
+        appendDetails('Чтение вывода по страницам', literalPanel(receipt.report_id, 'Номер отчёта'), extras);
+      } else if (name === 'native-structured-output.json') {
+        appendTextDetail('Структурированные данные', () => {
+          try { return outputPanel(decode(uri.slice(uri.indexOf(',')+1)), 'Данные', 'json', false, 'detail'); }
+          catch { /* An invalid attachment cannot replace the output. */ }
+        }, extras);
+      }
+      continue;
+    }
+    if (isImageFileLink(block)) {
+      const link = imageFileLink(uri, name, block.description);
+      if (link) panel.append(link);
+    }
+    const src = media.get(block);
+    if (!src) continue;
+    if (mediaPreview && !mediaPreview.parentNode) panel.append(mediaPreview);
+    (mediaPreview ?? panel).append(recordedMedia({type:embeddedImage(block) ? 'image' : type, src,
+      fileUri:embeddedImage(block) ? block.resource.uri :
+        type === 'image' ? panelImageUri(panel, media.size) : undefined}));
+  }
+  if (!includePreviewNotice) return;
+  for (const {type, text} of attachments) {
+    if (type !== 'text' || !text || !previewNotice.test(text)) continue;
+    const notice = document.createElement('div');
+    notice.textContent = text;
+    panel.append(notice);
+  }
+}
+
+const updateLaunchRow = new WeakMap();
+
+function appendDetails(label, node, container = root) {
+  const details = document.createElement('details');
+  const summary = document.createElement('summary');
+  summary.textContent = label;
+  details.append(summary);
+  if (typeof node === 'function') {
+    let content;
+    details.addEventListener('toggle', () => {
+      if (!details.isConnected) return;
+      if (details.open && !content) {
+        content = node();
+        if (content) details.append(content);
+        else details.remove();
+      } else if (!details.open && content) {
+        disconnectViewOutput(details);
+        content.remove();
+        content = undefined;
+      }
+    });
+  } else if (node != null) details.append(node);
+  container.append(details);
+  return details;
+}
+
+function appendTextDetail(label, render, container, failed = false) {
+  const details = appendDetails(label, render, container);
+  details.className = 'text-detail';
+  details.toggleAttribute('data-failed', failed);
+  return details;
+}
+
+function appendInvocationDetails({launch, fileChanges}, panel, extras) {
+  updateLaunchRow.delete(panel);
+  if (typeof launch === 'string' && launch) {
+    function launchPanel() {
+      const {text, ansiRuns} = layoutOutput(launch, 'text');
+      return literalPanel(text, 'Запуски', 'text', 0, [], ansiRuns);
+    }
+    const row = appendTextDetail('Запуски', () => foldOutput(launchPanel(), undefined, textFoldLimits.detail.height), extras);
+    updateLaunchRow.set(panel, replacement => {
+      if (!replacement || launch === replacement) return;
+      launch = replacement;
+      if (row.open) outputFolds.get(row.lastElementChild)?.replaceContent(launchPanel());
+    });
+  }
+  if (typeof fileChanges === 'string' && fileChanges) appendTextDetail('Изменения на диске',
+    () => outputPanel(fileChanges, 'Изменения на диске', 'text', false, 'detail'), extras);
+  if (!extras.childElementCount) return;
+  const details = appendDetails('Дополнительно', extras, panel);
+  details.className = 'call-detail-group';
+  details.addEventListener('toggle', () => {
+    if (!details.open) for (const opened of extras.querySelectorAll('details[open]')) opened.open = false;
+  });
+}
+
+function toolFailed(result) {
+  const {job_id, exit_code, state} = result.structuredContent ?? {};
+  return result.isError === true || result._meta?.['native-execution/is-error'] === true ||
+    (typeof job_id === 'string' && (Number.isInteger(exit_code) && exit_code !== 0 ||
+      ['failed', 'error', 'timeout', 'timed_out', 'cancelled'].includes(state)));
+}
+const noOutputLabel = result => toolFailed(result) ? 'Запуск завершился с ошибкой без вывода.' : 'Нет вывода.';
+
+function failedOutputNotice(message = 'Ошибка в строке вызова.') {
+  const panel = reportPanel(message, 'Ошибка');
+  panel.setAttribute('data-failed', '');
+  return panel;
+}
+
+function renderOutput({text, language, partial, status, stderr, original, isStdout}, result, fallback, panel, extras) {
+  const failed = toolFailed(result);
+  const grant = jobArchive(result);
+  const expired = jobArchiveExpired(grant);
+  let hasExpiredStream = false;
+  const prepareStreamPanel = (stream, value, label, fullLabel) => {
+    const hasVisibleText = Boolean(value?.text?.trim());
+    const info = grant?.streams?.[stream];
+    const hasOriginal = Number.isSafeInteger(info?.bytes) && info.bytes > 0 && info.bytes <= archiveMaxBytes
+      && /^[a-f0-9]{64}$/.test(info.sha256) && (!value?.text || value.partial);
+    const canOpen = hasOriginal && (!expired || !!grant.savedCell);
+    if (hasOriginal && !canOpen) hasExpiredStream = true;
+    if (!hasVisibleText && !canOpen) return;
+    return () => {
+      const kind = stream === 'stderr' ? 'detail' : 'output';
+      const panel = outputPanel(hasVisibleText ? value.text : 'Доступен полный поток.', label,
+        value?.language, value?.partial, kind, value?.original);
+      if (canOpen) {
+        // stderr may have a plain-text report projection, while the archive retains its original format.
+        const hint = stream === 'stdout' && value?.language !== 'base64' ? value?.language : undefined;
+        offerFullOutput(panel, signal => readJobStream(grant,stream,fullLabel,hint,signal),
+          expired && hasVisibleText);
+      }
+      return panel;
+    };
+  };
+  const diagnostic = prepareStreamPanel('stderr', stderr, failed ? 'Ошибка · stderr' : 'stderr', 'stderr');
+  const failureLabel = failed && !diagnostic ? 'Ошибка' : 'Вывод';
+  const hasStdout = Boolean(isStdout || grant?.streams?.stdout);
+  // Saved calls may have inherited the intended result format on an error.
+  // Keep the grammar of a real stdout stream, even on a nonzero exit.
+  if (failed && !hasStdout && !diagnostic) language = undefined;
+  let output = prepareStreamPanel('stdout', {text,language,partial,original}, hasStdout ? 'Вывод' : failureLabel, 'Вывод')?.();
+  const shownStdout = Boolean(output && hasStdout);
+  const shown = !!(output || diagnostic);
+  if (shown && failed && status) {
+    const state = outputPanel(status, 'Состояние', 'text', false, 'detail');
+    state.setAttribute('data-failed', '');
+    panel.append(state);
+  }
+  if (!shown) {
+    const expiredFailure = failed ? 'Запуск завершился с ошибкой.' : '';
+    const message = status || (hasExpiredStream ? expiredFailure : fallback);
+    if (message) output = reportPanel(message, failed && status ? 'Состояние' : failureLabel, language);
+  }
+  if (output) {
+    output.toggleAttribute('data-failed', failed && !diagnostic && !shownStdout);
+    panel.append(output);
+  }
+  if (failed && diagnostic) {
+    const error = diagnostic();
+    error.setAttribute('data-failed', '');
+    panel.append(error);
+  } else if (diagnostic) {
+    appendTextDetail('stderr', diagnostic, extras);
+  }
+  if (shown && !failed && status) {
+    appendTextDetail('Состояние', () => outputPanel(status, 'Состояние', 'text', false, 'detail'), extras);
+  }
+  if (hasExpiredStream) {
+    const notice = document.createElement('div');
+    notice.className = 'muted';
+    notice.textContent = archiveExpiredMessage;
+    panel.append(notice);
+  }
+  return output;
+}
+
+function renderRawResult(content, result, raw, archive, panel, extras, input) {
+  const code = codePanel({text:raw.source}, 'Код', raw.job === true, input);
+  if (!code) return false;
+  panel.replaceChildren(code);
+  const notice = content.filter(block => block.type === 'text').map(block => block.text).join('\n\n');
+  let output;
+  if (raw.job) {
+    const {stdout, stderr} = result.structuredContent ?? {};
+    const out = streamValue(stdout, raw.language) ?? {text:raw.preview?.stdout, language:raw.language, partial:true};
+    const err = raw.preview?.stderrReport ?? streamValue(stderr) ?? {text:raw.preview?.stderr, partial:true};
+    output = renderOutput({...out, isStdout:true, stderr:err, status:raw.status ?? (notice === 'Запуск завершён.' ? '' : notice)},
+      result, noOutputLabel(result), panel, extras);
+  } else {
+    const original = availableOutput(content, result);
+    const value = original ?? (archive
+      ? {text:raw.preview?.output, language:raw.language, partial:true} : {text:notice, language:raw.language});
+    const empty = !archive && !content.some(hasAttachment) ? noOutputLabel(result) : '';
+    output = renderOutput(value, result, empty, panel, extras);
+  }
+  appendAttachments(content, false, archive, output, undefined, panel, extras);
+  return true;
+}
+
+function reportSource(block) {
+  if (block?.type !== 'text') return;
+  const start = /^(\x60{3,})[a-z0-9][a-z0-9_+-]{0,23}\n/.exec(block.text);
+  if (!start) return;
+  const closingFence = '\n' + start[1];
+  const end = block.text.indexOf(closingFence + '\n\n', start[0].length - 1);
+  return end < 0 ? block.text.length : end + closingFence.length;
+}
+
+function offerArchivedCode(code, attachments, grant) {
+  if (!grant?.source) return;
+  const link = attachments.find(block => block?.type === 'resource_link' &&
+    block.name === 'native-js-report-reference.json' && receiptUri.test(block.uri));
+  const receipt = link && jsonReceipt(link.uri);
+  if (receipt?.format !== 'native-result-json-v1' || receipt.report_id !== grant.report_id ||
+      archiveExpired(grant, receipt)) return;
+  offerFullOutput(code, async signal => {
+    const {text} = await readArchive(grant, receipt, signal);
+    signal.throwIfAborted();
+    const source = JSON.parse(text).source;
+    if (source?.language !== 'javascript' || typeof source.text !== 'string') {
+      throw Error('Исходник отсутствует в архиве.');
+    }
+    const body = document.createElement('div');
+    body.className = 'archive-body';
+    body.append(archiveText(source.text, 'Код', source.language));
+    return body;
+  });
+}
+
+function renderReport(content, result, grant, panel, extras, command, input) {
+  const [first, ...other] = content;
+  const sourceEnd = reportSource(first);
+  if (sourceEnd === undefined) return false;
+  const code = codePanel({text:first.text.slice(0, sourceEnd)}, 'Код', command, input);
+  if (!code) return false;
+  offerArchivedCode(code, other, grant);
+  const preview = [first.text.slice(sourceEnd).replace(/^\n\n/, ''),
+    ...other.filter(block => block.type === 'text').map(block => block.text)].filter(Boolean).join('\n\n');
+  panel.replaceChildren(code);
+  const original = availableOutput(other, result, preview);
+  const excerpt = grant?.language && preview ? {text:preview, language:grant.language, partial:true} : {};
+  const output = renderOutput(original ?? excerpt, result, preview, panel, extras);
+  appendAttachments(other, false, grant, output, undefined, panel, extras);
+  if (!grant && original?.partial && !other.some(block => block.name === 'native-js-original-reference.json')) {
+    const report = /\x60(report-[a-f0-9]{32})\x60/.exec(preview)?.[1];
+    if (report) appendDetails('Чтение вывода по страницам', literalPanel(report, 'Номер отчёта', 'text'), extras);
+  }
+  return true;
+}
+
+function clippedHistoryPreview(content, language) {
+  const [block] = content;
+  if (content.length !== 1 || block?.type !== 'text' || typeof block.text !== 'string'
+      || !block.text.startsWith('{"content":[')) return;
+  const marker = /…[1-9]\d* chars truncated…/.exec(block.text);
+  if (!marker) return;
+  // App Server replaces an oversized result with the middle-truncated JSON envelope.
+  const prefixBytes = new TextEncoder().encode(block.text.slice(0, marker.index)).length;
+  if (prefixBytes < 32000 || prefixBytes > 33000) return;
+  const head = '{"content":[{"type":"text","text":"';
+  const encoded = block.text.startsWith(head) ? block.text.slice(head.length, head.length + 8192) : '';
+  const preview = /^(?:[^"\\\u0000-\u001f]|\\(?:["\\/bfnrt]|u[\da-fA-F]{4})){1,4096}/.exec(encoded)?.[0];
+  const text = preview ? JSON.parse('"' + preview + '"').replace(/[\uD800-\uDBFF]$/, '') : '';
+  return {text, language, partial:true};
+}
+
+function renderInlineResult(content, result, input, grant, panel, extras) {
+  panel.replaceChildren();
+  if (typeof input?.code === 'string') {
+    const runtime = input.language ?? displayRuntime;
+    const language = runtime === 'bun' ? input.source_type ?? 'javascript' : runtime;
+    if (input.source_clipped) {
+      const label = input.source_id ? 'Код' : 'Код · фрагмент';
+      const preview = literalPanel(input.code + '…', label, language);
+      const source = foldOutput(preview, undefined, textFoldLimits.code.height);
+      if (input.source_id) offerFullOutput(source, signal => readFullNativeSource(input.source_id, language, signal));
+      panel.append(source);
+    } else {
+      panel.append(foldCode(input.code, 'Код', language));
+    }
+  } else if (typeof input?.script_path === 'string') {
+    panel.append(outputPanel(input.script_path, 'Файл', 'text', false, 'detail'));
+  }
+  const clipped = clippedHistoryPreview(content, input?.result_language);
+  const text = content.filter(block => block.type === 'text').map(block => block.text).join('\n\n');
+  const structured = result.structuredContent;
+  const jobStatus = typeof structured?.job_id === 'string' && typeof structured.state === 'string'
+    && Object.hasOwn(structured,'exit_code');
+  const inlineOutput = !text.trim() && structured != null && !jobStatus
+    ? {text:JSON.stringify(structured), language:'json'}
+    : {text, language:input?.result_language};
+  const first = content[0];
+  const sourceEnd = reportSource(first);
+  const reportText = sourceEnd === undefined ? undefined : first.text.slice(sourceEnd).replace(/^\n\n/, '');
+  const output = renderOutput(clipped ?? availableOutput(content, result, reportText)
+    ?? inlineJobOutput(result, input?.result_language, text) ?? inlineOutput,
+    result, clipped || content.some(hasAttachment) ? '' : noOutputLabel(result), panel, extras);
+  if (clipped) {
+    const notice = document.createElement('div');
+    notice.className = 'muted';
+    notice.textContent = 'В истории сохранена только часть вывода.';
+    panel.append(notice);
+  } else {
+    appendAttachments(content, false, grant, output, undefined, panel, extras);
+  }
+}
+
+function inlineJobOutput(result, language, notice) {
+  const {job_id, stdout, stderr} = result.structuredContent ?? {};
+  if (typeof job_id !== 'string') return;
+  const out = streamValue(stdout, language);
+  const rawPreview = result._meta?.['native-execution/raw']?.preview;
+  const err = rawPreview?.stderrReport ?? streamValue(stderr);
+  if (out?.text || err?.text || rawPreview || jobArchive(result)) {
+    return {...(out ?? {text:rawPreview?.stdout, language, partial:true}),
+      isStdout:true, stderr:err ?? {text:rawPreview?.stderr, partial:true}, status:toolFailed(result) ? notice : undefined};
+  }
+}
+
+// NATIVE_CODE_MODE_LINK
+
+function mergeLiveMedia(content, preview) {
+  const original = [];
+  const positions = new Map();
+  for (const block of content ?? []) {
+    if (!isMediaBlock(block)) continue;
+    const source = mediaSource(block);
+    if (!source) continue;
+    if (!positions.has(source)) positions.set(source, []);
+    positions.get(source).push(original.length);
+    original.push(block);
+  }
+  const merged = [];
+  let pending = [];
+  let start = 0;
+  for (const block of preview) {
+    if (!isMediaBlock(block)) continue;
+    const source = mediaSource(block);
+    if (!source) continue;
+    const match = positions.get(source)?.find(index => index >= start);
+    if (match === undefined) {
+      pending.push(block);
+      continue;
+    }
+    merged.push(...original.slice(start, match), ...pending, original[match]);
+    start = match + 1;
+    pending = [];
+  }
+  // Keep the relative order of both deliveries. The archive has the exact order
+  // if there is no shared image or audio block to position a preview.
+  return start ? [...merged, ...pending, ...original.slice(start)] : [...original, ...pending];
+}
+
+function renderCall(result, input, panel, failed = false) {
+  const livePreview = result?._meta?.['native-execution/live-preview'];
+  if (Array.isArray(livePreview?.content)) {
+    const content = [...livePreview.content.filter(block => !isMediaBlock(block)),
+      ...mergeLiveMedia(result.content, livePreview.content)];
+    result = {...livePreview, content, _meta:{...result._meta, ...livePreview._meta}};
+  }
+  if (!result) return;
+  if (failed && !result.isError) result = {...result, isError:true};
+  const content = result?.content ?? [];
+  const extras = document.createElement('div');
+  extras.className = 'call-details';
+  let usesInput = false;
+  const raw = result?._meta?.['native-execution/raw'];
+  const grant = result?._meta?.[archiveKey];
+  const report = grant?.report || result?._meta?.['native-execution/report'] === true;
+  const page = result?._meta?.['native-execution/page'];
+  const job = result?._meta?.['native-execution/job-output'];
+  if (page) {
+    renderReadPage(content, page, panel, grant);
+  } else if (job) {
+    const [first] = content;
+    const sourceEnd = job.source && (job.combined ? reportSource(first) : first?.text?.length);
+    const source = job.sourceText ?? (sourceEnd ? first.text.slice(0, sourceEnd) : undefined);
+    const code = source ? codePanel({text:source}, 'Код', true, input) : undefined;
+    panel.replaceChildren(...(code ? [code] : []));
+    const fallback = content.find(block => block.type === 'text')?.text;
+    const output = renderOutput({...availableOutput(content,result), isStdout:true}, result, fallback, panel, extras);
+    appendAttachments(content, false, grant, output, jobArchive(result), panel, extras);
+  } else if (report || raw) {
+    const rendered = report
+      ? renderReport(content, result, grant, panel, extras, typeof input?.script_path === 'string', input)
+      : renderRawResult(content, result, raw, grant, panel, extras, input);
+    if (!rendered) {
+      const fallbackInput = {...input, result_language:input?.result_language ?? raw?.language};
+      renderInlineResult(content, result, fallbackInput, grant, panel, extras);
+      usesInput = true;
+    }
+  } else {
+    const [source, output, ...attachments] = content;
+    const directRaw = ['raw','data'].includes(input?.output_format);
+    const code = !directRaw && codePanel(source, 'Код', typeof input?.script_path === 'string', input);
+    if (code) {
+      const hasText = output?.type === 'text';
+      const rest = hasText ? attachments : [output, ...attachments].filter(Boolean);
+      offerArchivedCode(code, rest, grant);
+      panel.replaceChildren(code);
+      const preview = hasText ? output.text : '';
+      const value = renderOutput(availableOutput(rest, result, preview) ?? {}, result, preview, panel, extras);
+      appendAttachments(rest, true, grant, value, undefined, panel, extras);
+    } else {
+      renderInlineResult(content, result, input, grant, panel, extras);
+      usesInput = true;
+    }
+  }
+  appendInvocationDetails({launch:result._meta?.['native-execution/launch'],
+    fileChanges:result._meta?.['native-execution/file-changes']}, panel, extras);
+  const recovery = result._meta?.['native-execution/recovery'] ?? result.structuredContent?.native_recovery ?? result.structuredContent?.recovery;
+  if (typeof recovery?.message === 'string' && !panel.textContent.includes(recovery.message)) {
+    const warning = document.createElement('div');
+    warning.className = 'session-recovery';
+    warning.setAttribute('role', 'status');
+    warning.textContent = recovery.message;
+    panel.prepend(warning);
+  }
+  return usesInput;
+}
+
+// NATIVE_BATCH_TABS
+
+function renderCallLink(result, container) {
+  const parent = result._meta?.['native-execution/code-mode-parent'];
+  const rank = result._meta?.['native-execution/view-order']?.[1] ?? result._meta?.['native-execution/view-rank'];
+  const token = result._meta?.['native-execution/cell-archive-token'];
+  if (parent) appendCodeModeCell(parent, container, (args, signal) => readViewCell(args, signal, token), Math.floor(rank));
+}
+
+function usesCallTabs(result) {
+  return Number.isFinite(result?._meta?.['native-execution/view-rank']);
+}
+
+function mergeWaveCompanions(previous, snapshot) {
+  if (!snapshot.companionDelta) return;
+  const byPart = new Map(previous.companions.map(call => [previous.parts[call.index], call]));
+  for (const call of snapshot.companions) byPart.set(snapshot.parts[call.index], call);
+  snapshot.companions = snapshot.parts.flatMap((part, index) => {
+    const call = byPart.get(part);
+    return call && (index !== snapshot.current || call.settledJob)
+      ? [call.index === index ? call : {...call, index}] : [];
+  });
+}
+
+function render(result, input) {
+  const meta = result?._meta;
+  const batch = meta?.['native-execution/latest-batch'] ?? (usesCallTabs(result) ? {
+    current:0,
+    titles:[meta['native-execution/title'] ?? input?.title ?? 'Код и вывод'],
+    companions:[],
+  } : undefined);
+  let usesInput;
+  if (Array.isArray(batch?.titles) && Array.isArray(batch.companions)) {
+    let container = root.firstElementChild;
+    const view = batchTabViews.get(container);
+    const sameWave = batch.waveId !== undefined && view?.waveId === batch.waveId;
+    if (!view || (view.result !== result && !sameWave)) {
+      disconnectViewOutput(root);
+      container = document.createElement('div');
+      container.className = 'batch';
+      root.replaceChildren(container);
+    }
+    usesInput = renderBatch(result, input, batch, container);
+  } else {
+    disconnectViewOutput(root);
+    usesInput = renderCall(result, input, root);
+    renderCallLink(result, root);
+  }
+  return usesInput;
+}
+
+function failedBatch(result, input, base, failures) {
+  const title = result._meta?.['native-execution/title'] ?? input?.title ?? 'Код и вывод';
+  const original = base ?? {current:0, titles:[title], states:['report'], parts:[0], companions:[]};
+  const batch = {...original, titles:[...original.titles], states:[...original.states],
+    parts:[...original.parts]};
+  const indices = new Map(batch.parts.map((part, index) => [part, index]));
+  const launches = {...original.launches};
+  const recordedResults = {...original.recordedResults};
+  const recordedStarts = {...original.recordedStarts};
+  const deferredParts = {...original.deferredParts};
+  const companions = new Map(original.companions.map(call => [call.index, call]));
+  const pageGroups = new Set(original.pageGroups);
+  const cells = new Map();
+  for (const {cell, tabs} of batchGroups(result, original)) {
+    if (cell) cells.set(cell.id, {id:cell.id, startedAt:cell.startedAt, indices:tabs.map(entry => entry.index)});
+  }
+  for (const failure of failures.toSorted((first, second) => first.rank - second.rank)) {
+    // The watch may have collected the error before its group was pushed out of the tabs.
+    if (failure.waveId === batch.waveId && failure.groupStart < batch.firstGroupStart) continue;
+    const part = failure.groupedPage ? 'pages:' + failure.parent : 'error:' + failure.rank + ':' + failure.part;
+    let index = failure.waveId === batch.waveId ? indices.get(failure.part) : undefined;
+    if (typeof failure.launch === 'string') {
+      if (index !== undefined) launches[failure.part] = failure.launch;
+      continue;
+    }
+    if (failure.settledJob && index === undefined) continue;
+    index ??= indices.get(part);
+    if (index === undefined) {
+      index = batch.parts.length;
+      batch.parts.push(part);
+      indices.set(part, index);
+      if (failure.parent) {
+        if (!cells.has(failure.parent)) {
+          cells.set(failure.parent, {id:failure.parent, startedAt:Math.floor(failure.rank), indices:[]});
+        }
+        cells.get(failure.parent).indices.push(index);
+      }
+    }
+    batch.titles[index] = failure.title ?? 'Ошибка Native';
+    const failed = toolFailed(failure.result);
+    batch.states[index] = failed ? 'error' : 'report';
+    if (failure.groupedPage) pageGroups.add(index);
+    else pageGroups.delete(index);
+    if (failed || failure.latestSaved) batch.selected = index;
+    else if (batch.selected === index) delete batch.selected;
+    if (failure.recordedOnly) {
+      companions.delete(index);
+      delete deferredParts[index];
+      if (batch.current === index) delete batch.current;
+      recordedResults[index] = failure.result_id;
+      recordedStarts[index] = Math.floor(failure.rank);
+      continue;
+    }
+    companions.set(index, {
+      index, version:failure.version ?? 'update:' + failure.revision, input:failure.input, result:failure.result, partial:failure.partial,
+      ...(failure.result_id && {result_id:failure.result_id}),
+      ...(failure.settledJob && {settledJob:true}),
+    });
+  }
+  batch.cellGroups = [...cells.values()];
+  batch.pageGroups = [...pageGroups];
+  batch.companions = [...companions.values()];
+  batch.launches = launches;
+  batch.recordedResults = recordedResults;
+  batch.recordedStarts = recordedStarts;
+  batch.deferredParts = deferredParts;
+  return batch;
+}
+
+function savedJobEvents(target, batch, group, waits, pageTitle) {
+  const {id:parent, indices, startedAt} = group;
+  const groupStart = Math.min(...indices.map(index => batch.parts[index]).filter(Number.isSafeInteger));
+  if (!Number.isFinite(groupStart)) return [];
+  const started = (batch.companions ?? []).filter(call => !call.settledJob);
+  started.push({index:batch.current, result:target});
+  const events = [];
+  const displayedIds = new Set(Object.values(batch.recordedResults ?? {}));
+  for (const call of batch.companions) {
+    if (call.result_id) displayedIds.add(call.result_id);
+  }
+  for (const wait of waits) {
+    const matching = indices.filter(index => batch.titles[index] === wait.start.title &&
+      !batch.companions.some(call => call.index === index && call.settledJob));
+    const start = started.find(call => call.result?.structuredContent?.job_id === wait.jobId &&
+      ['running','stopping'].includes(call.result.structuredContent.state) &&
+      !batch.companions.some(saved => saved.index === call.index && saved.settledJob));
+    const index = start?.index ?? (matching.length === 1 ? matching[0] : undefined);
+    const state = {waveId:batch.waveId, groupStart, parent, rank:startedAt + events.length / 100, order:wait.order,
+      result:wait.result ?? {content:[], isError:wait.failed}, input:{output_format:wait.format},
+      result_id:wait.id, recordedOnly:!wait.result, revision:events.length + 1};
+    if (Number.isSafeInteger(index) && indices.includes(index)) {
+      events.push({...state, part:batch.parts[index], title:batch.titles[index], settledJob:true});
+    }
+    if ((wait.title || index === undefined) && !displayedIds.has(wait.id)) {
+      events.push({...state, part:'saved:' + wait.id, title:wait.title || 'Запуск завершён'});
+    }
+  }
+  if (pageTitle && !indices.some(index => batch.pageGroups?.includes(index))) {
+    events.push({waveId:batch.waveId, groupStart, parent, rank:startedAt + events.length / 100,
+      part:'pages:' + parent, title:pageTitle, groupedPage:true, result:{content:[]},
+      recordedOnly:true, revision:events.length + 1});
+  }
+  return events;
+}
+
+function watchNewestView(order, onNewer) {
+  const [scope, rank] = Array.isArray(order) ? order : [];
+  if (typeof scope !== 'string' || !/^[a-f0-9]{32}$/.test(scope) || !Number.isFinite(rank) || rank <= 0) return;
+  try {
+    const storage = window.localStorage;
+    const key = 'native-execution:latest:' + scope;
+    const synchronize = notice => {
+      const saved = Number(storage.getItem(key)) || 0;
+      const newest = Math.max(rank, saved, Number(notice) || 0);
+      if (newest > saved) storage.setItem(key, String(newest));
+      if (newest > rank) {
+        stop();
+        onNewer();
+      }
+    };
+    const receive = event => {
+      if (event.key === key) synchronize(event.newValue);
+    };
+    const stop = () => window.removeEventListener('storage', receive);
+    window.addEventListener('storage', receive);
+    synchronize();
+    return stop;
+  } catch {
+    // Hosts without shared storage still show each call normally.
+  }
+}
+
+const closedWatches = new WeakSet();
+function connectRawView() {
+  if (host === window) return;
+  setOutputVisibility(false);
+  const heading = document.querySelector('.call-title');
+  const disclosure = document.createElement('button');
+  disclosure.type = 'button';
+  disclosure.className = 'call-disclosure';
+  disclosure.setAttribute('aria-controls', root.id);
+  let input, pendingInput, result, needsInput, stopWatching, currentOrder, latestRank;
+  const retried = new WeakSet();
+  let waveRequest, waveRetryTimer, failureRequest, failureRevision, batchBeforeFailure;
+  let visibleFailures = [];
+  let failureRetryTimer, failureRetryCount = 0;
+  const normalFailureWait = 24000;
+  const idleFailureWait = 48000;
+  let failureWaitMs = normalFailureWait;
+  let idleFailureWaitSupported = true;
+  let rendered = false;
+  let older = false;
+  let opened = false;
+  let visible = false;
+  let presentTimer;
+  let firstPaintTimer;
+  const firstPaintStarted = new WeakSet();
+  let tearingDown = false;
+  function stopFollowingFailure() {
+    failureRequest?.abort();
+    failureRequest = undefined;
+    clearTimeout(failureRetryTimer);
+    failureRetryTimer = undefined;
+  }
+  function stopWave() {
+    clearTimeout(firstPaintTimer);
+    firstPaintTimer = undefined;
+    waveRequest?.abort();
+    waveRequest = undefined;
+    clearTimeout(waveRetryTimer);
+    waveRetryTimer = undefined;
+    stopFollowingFailure();
+  }
+  async function recoverSavedBranches(target, key, request) {
+    const batchKey = 'native-execution/latest-batch';
+    const batch = target._meta[batchKey];
+    const parent = target._meta['native-execution/code-mode-parent'];
+    const group = batch && batchGroups(target, batch).find(({cell}) => cell?.id === parent);
+    const candidates = group?.tabs.map(tab => tab.index) ?? [];
+    const {state} = target.structuredContent ?? {};
+    if (!group || !candidates.length) return;
+    const waits = ['running','stopping'].includes(state) &&
+      !(failureRevision && candidates.some(index => batch.pageGroups?.includes(index)));
+    const reportId = target._meta['native-execution/archive']?.report_id;
+    const reportPages = typeof reportId === 'string' && /^report-[a-f0-9]{32}$/.test(reportId) &&
+      !candidates.some(index => batch.pageGroups?.includes(index));
+    const savedRead = state === 'completed' && typeof input?.job_id === 'string' &&
+      input.job_id === target.structuredContent?.job_id &&
+      !candidates.some(index => batch.pageGroups?.includes(index));
+    const missing = candidates.filter(index => index !== batch.current &&
+      ['error', 'unconfirmed'].includes(batch.states?.[index]) && !batch.recordedResults?.[index] &&
+      !batch.companions?.some(peer => peer.index === index));
+    if (!waits && !reportPages && !savedRead && !missing.length) return;
+    const {startedAt} = group.cell;
+    const page = await readViewCell({item_id:parent, wait_watch_key:key,
+      ...(Number.isSafeInteger(startedAt) && {started_at:startedAt})}, request.signal);
+    if (failureRequest !== request || result !== target || !page) return;
+    const events = waits || reportPages || savedRead ? savedJobEvents(target, batch, {...group.cell, indices:candidates},
+      waits ? page.settledWaits ?? [] : [], page.savedPageTitle) : [];
+    const restoredIds = new Set([...Object.values(batch.recordedResults ?? {}),
+      ...batch.companions.map(call => call.result_id), ...events.map(event => event.result_id)]);
+    for (const {part, id, failed, afterRead, afterStart, order, title} of page.recoveredBranches ?? []) {
+      if (afterRead || afterStart) {
+        if (!waits || (afterRead && !page.savedPageTitle) || !Number.isSafeInteger(startedAt) ||
+            typeof id !== 'string' || !title || restoredIds.has(id)) continue;
+        restoredIds.add(id);
+        events.push({parent, waveId:batch.waveId, groupStart:batch.firstGroupStart, part:'saved:' + id,
+          rank:startedAt + events.length / 100, order, title, revision:events.length + 1,
+          recordedOnly:true, result_id:id, result:{content:[], isError:failed}});
+        continue;
+      }
+      const index = missing.find(i => batch.parts[i] === part);
+      if (index === undefined || !Number.isSafeInteger(startedAt)) continue;
+      events.push({parent, waveId:batch.waveId, groupStart:batch.firstGroupStart, part, rank:startedAt,
+        title:batch.titles[index], revision:events.length+1, recordedOnly:true, result_id:id,
+        result:{content:[], isError:failed}});
+    }
+    if (!events.length) return;
+    // Merge the settlement and saved tabs in journal order, including two
+    // differently titled operations on the same job. Payloads stay lazy.
+    if (page.recoveredBranches?.some(branch => branch.afterStart)) {
+      events.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+      events.forEach((event, index) => { event.rank = startedAt + index / 128; });
+      // The next successful attempt supersedes an earlier timeout. A manual
+      // selection is still owned by the tab strip, as during live updates.
+      events.at(-1).latestSaved = true;
+    }
+    target._meta[batchKey] = failedBatch(target, input, batch, events);
+    rendered = false;
+    schedulePresent();
+  }
+  function followFailure() {
+    const target = result;
+    const key = target._meta?.['native-execution/failure-watch'];
+    if (!key || closedWatches.has(target) || failureRequest || failureRetryTimer !== undefined || document.hidden || !visible || older) return;
+    const request = new AbortController();
+    failureRequest = request;
+    void callViewTool('native_view_wave', {key, failureAfter:failureRevision, failureWaitMs},
+      'Не удалось получить ошибку Native.', 'Native не ответил.', request.signal, failureWaitMs + 6000)
+      .then(async meta => {
+        if (failureRequest !== request) return;
+        const update = meta?.['native-execution/view-wave'];
+        if (update?.closed) {
+          await recoverSavedBranches(target, key, request);
+          if (failureRequest !== request) return;
+          closedWatches.add(target);
+          const tabs = batchTabViews.get(root.firstElementChild);
+          // A recovered wait can already have replaced this tab. The pending
+          // paint will set its own notice. Never size the discarded panel.
+          if (rendered && tabs?.result === target) tabs.showHistoryState();
+          if (firstPaintTimer !== undefined) {
+            clearTimeout(firstPaintTimer);
+            firstPaintTimer = undefined;
+            schedulePresent();
+          }
+        }
+        failureRequest = undefined;
+        if (!update || update.closed) return;
+        failureRetryCount = 0;
+        failureWaitMs = normalFailureWait;
+        if (update.failure) {
+          const batchKey = 'native-execution/latest-batch';
+          if (!failureRevision) batchBeforeFailure = target._meta[batchKey];
+          const retainedFrom = update.retainedFrom ?? update.failure.revision;
+          visibleFailures = visibleFailures.filter(failure => failure.revision >= retainedFrom);
+          visibleFailures.push(...(update.previousFailures ?? []), update.failure);
+          failureRevision = update.failure.revision;
+          target._meta[batchKey] = failedBatch(target, input, batchBeforeFailure, visibleFailures);
+          rendered = false;
+          if (visible) schedulePresent();
+        } else if (idleFailureWaitSupported) {
+          failureWaitMs = idleFailureWait;
+        }
+        followFailure();
+      }).catch(error => {
+        if (failureRequest !== request) return;
+        failureRequest = undefined;
+        if (!error.cause?.retryable || failureRetryCount >= 4 || older || result !== target) return;
+        if (failureWaitMs === idleFailureWait) {
+          idleFailureWaitSupported = false;
+          failureWaitMs = normalFailureWait;
+        }
+        const delay = 500 * 2 ** failureRetryCount++;
+        failureRetryTimer = setTimeout(() => {
+          failureRetryTimer = undefined;
+          if (target === result) followFailure();
+        }, delay);
+      });
+  }
+  function loadWave() {
+    const target = result;
+    const batch = target._meta?.['native-execution/latest-batch'];
+    if (!batch?.key || waveRequest || waveRetryTimer !== undefined ||
+        document.hidden || !visible || (older && !opened)) return;
+    const request = new AbortController();
+    waveRequest = request;
+    const after = Number.isSafeInteger(batch.revision) ? batch.revision : undefined;
+    const companionDeltas = batch.companionDeltas === true && after !== undefined;
+    void callViewTool('native_view_wave', {key:batch.key, after, ...(companionDeltas && {companionDeltas})},
+      'Не удалось прочитать пакет Native.', 'Пакет Native не ответил.', request.signal)
+      .then(meta => {
+        if (waveRequest !== request) return;
+        const snapshot = meta?.['native-execution/view-wave'];
+        if (Array.isArray(snapshot?.titles) && Array.isArray(snapshot.companions)) {
+          mergeWaveCompanions(batch, snapshot);
+          if (snapshot.running) {
+            snapshot.key = batch.key;
+            snapshot.companionDeltas = companionDeltas;
+          }
+          target._meta['native-execution/latest-batch'] = snapshot;
+          const container = visible && !document.hidden && rendered && root.querySelector(':scope > .batch');
+          if (container) {
+            renderBatch(target, input, snapshot, container);
+          } else {
+            rendered = false;
+          }
+        } else if (!snapshot?.running) {
+          throw Error();
+        }
+        waveRequest = undefined;
+        retried.delete(target);
+        if (snapshot.running) loadWave();
+        else followFailure();
+      }).catch(error => {
+        if (waveRequest !== request) return;
+        waveRequest = undefined;
+        if (error.cause?.retryable && !retried.has(target)) {
+          retried.add(target);
+          waveRetryTimer = setTimeout(() => {
+            waveRetryTimer = undefined;
+            loadWave();
+          }, 350);
+          return;
+        }
+        delete batch.key;
+        batch.states = batch.states?.map(state => state === 'pending' ? 'unconfirmed' : state);
+        const container = visible && !document.hidden && rendered && root.querySelector(':scope > .batch');
+        if (container) renderBatch(target, input, batch, container);
+        else rendered = false;
+        followFailure();
+      });
+  }
+  function present() {
+    if (!result) return;
+    const expanded = !older || opened;
+    if (!expanded) stopWave();
+    const hadFocus = !expanded && root.contains(document.activeElement);
+    if (!expanded && root.firstChild) {
+      disconnectViewOutput(root);
+      root.replaceChildren();
+      rendered = false;
+    }
+    if (document.hidden) return;
+    if (expanded) {
+      // When reopening old calls, the first available state can still be a
+      // running job. Let the existing watch select its stored result and add
+      // the history note before the first layout in the host WebView.
+      if (visible && !rendered && !root.firstChild && !firstPaintStarted.has(result)) {
+        firstPaintStarted.add(result);
+        const meta = result._meta;
+        const rank = meta?.['native-execution/view-rank'];
+        if (meta?.['native-execution/failure-watch'] && !closedWatches.has(result) &&
+            Number.isFinite(rank) && rank < performance.timeOrigin - normalFailureWait) {
+          // A live watch or a slow archive must not block opening the card.
+          firstPaintTimer = setTimeout(() => {
+            firstPaintTimer = undefined;
+            if (!tearingDown) present();
+          }, 320);
+        }
+      }
+      if (result._meta?.['native-execution/latest-batch']?.key) loadWave();
+      else followFailure();
+    }
+    if (firstPaintTimer !== undefined) return;
+    if (visible && expanded && (!rendered || (needsInput && input))) {
+      needsInput = render(result, input) && !input;
+      rendered = true;
+    }
+    const value = result._meta?.['native-execution/title'] ?? input?.title;
+    const title = typeof value === 'string' ? value.trim().slice(0, 300) : '';
+    const hideHeading = !older && (!title || usesCallTabs(result));
+    if (heading.hidden !== hideHeading) heading.hidden = hideHeading;
+    if (older) {
+      const label = title || 'Код и вывод';
+      const expandedValue = String(expanded);
+      if (disclosure.textContent !== label) disclosure.textContent = label;
+      if (disclosure.getAttribute('aria-expanded') !== expandedValue) {
+        disclosure.setAttribute('aria-expanded', expandedValue);
+      }
+      if (disclosure.parentElement !== heading) heading.replaceChildren(disclosure);
+      if (hadFocus) disclosure.focus({preventScroll:true});
+    } else if (disclosure.parentElement === heading || heading.textContent !== title) {
+      heading.textContent = title;
+    }
+  }
+
+  function schedulePresent() {
+    if (tearingDown || presentTimer !== undefined || document.hidden) return;
+    // Coalesce tool results delivered in a burst. A shared WebView can have
+    // its animation frames throttled while the host transfers it to a new row.
+    presentTimer = setTimeout(() => {
+      presentTimer = undefined;
+      present();
+    }, 24);
+  }
+
+  disclosure.addEventListener('mousedown', event => {
+    if (event.button === 0) event.preventDefault();
+  });
+  disclosure.addEventListener('click', () => {
+    opened = !opened;
+    present();
+  });
+  // A parked chat is resized before it becomes hidden. Animation frames can
+  // run back-to-back when a chat resumes. Debounce only actual width changes.
+  let widthTimer;
+  function applyViewportWidth() {
+    widthTimer = undefined;
+    const width = document.documentElement.clientWidth;
+    if (tearingDown || document.hidden || !width) return;
+    const value = width + 'px';
+    if (document.body.style.inlineSize === value) return;
+    document.body.style.inlineSize = value;
+    document.body.style.setProperty('--tab-preferred-width', width * 0.28 + 'px');
+    batchTabViews.get(root.firstElementChild)?.revealActiveTab();
+  }
+  function viewportChanged() {
+    clearTimeout(widthTimer);
+    if (tearingDown || document.hidden || document.body.style.inlineSize === document.documentElement.clientWidth + 'px') return;
+    widthTimer = setTimeout(applyViewportWidth, 64);
+  }
+  applyViewportWidth();
+  window.addEventListener('resize', viewportChanged);
+  document.addEventListener('visibilitychange', () => {
+    if (tearingDown) return;
+    viewportChanged();
+    setOutputVisibility(visible && !document.hidden);
+    if (document.hidden) return;
+    schedulePresent();
+    scheduleSizeReport();
+  });
+  const visibilityObserver = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    setOutputVisibility(visible && !document.hidden);
+    // An offscreen pause stops new polls. The host still owns any call we
+    // already sent, so keep its reply and resume from that revision.
+    if (visible) {
+      schedulePresent();
+      scheduleSizeReport();
+    }
+  });
+  visibilityObserver.observe(document.body);
+  window.addEventListener('message', ({source, data}) => {
+    if (source !== host || data?.jsonrpc !== '2.0') return;
+    if (data.method === 'ui/resource-teardown' && data.id != null) {
+      tearingDown = true;
+      visibilityObserver.disconnect();
+      window.removeEventListener('resize', viewportChanged);
+      clearTimeout(widthTimer);
+      sizeObserver.disconnect();
+      cancelAnimationFrame(sizeFrame);
+      clearTimeout(presentTimer);
+      stopWave();
+      stopWatching?.();
+      disconnectViewOutput(root);
+      outputResize.disconnect();
+      setOutputVisibility(false);
+      send({id:data.id,result:{}});
+      return;
+    }
+    if (tearingDown) return;
+    const hostContext = data.id === 'native-raw-view' ? data.result?.hostContext
+      : data.method === 'ui/notifications/host-context-changed' ? data.params : undefined;
+    const safeTop = hostContext?.safeAreaInsets?.top;
+    if (Number.isFinite(safeTop) && safeTop >= 0) {
+      document.documentElement.style.setProperty('--host-safe-area-top', safeTop + 'px');
+    }
+    if (data.id === 'native-raw-view' && !data.error) {
+      updateFileCapability(data.result);
+      send({method:'ui/notifications/initialized'});
+    }
+    if (data.method === 'ui/notifications/tool-input') {
+      pendingInput = data.params?.arguments;
+      // A shared view also receives arguments from historical calls. Keep them
+      // separate from the arguments for the result currently on screen.
+      if (result && latestRank === undefined && !input) {
+        input = pendingInput;
+        if (needsInput || result._meta?.['native-execution/title'] == null) schedulePresent();
+      }
+    }
+    if (data.method === 'ui/notifications/tool-result') {
+      // The host may revisit historical rows while sharing this iframe.
+      const meta = data.params?._meta;
+      const rank = meta?.['native-execution/view-rank'];
+      const ranked = Number.isFinite(rank);
+      const nextInput = pendingInput;
+      pendingInput = undefined;
+      if (latestRank !== undefined && (!ranked || rank < latestRank)) return;
+      if (ranked && rank === latestRank) {
+        // A page may be followed by an execution from the same Code Mode cell.
+        const previous = result?._meta;
+        const pageBatch = previous?.['native-execution/latest-batch'];
+        const nextBatch = meta['native-execution/latest-batch'];
+        const session = meta['openai/widgetSessionId'];
+        if (meta['native-execution/replaces-page'] !== true ||
+            !Array.isArray(pageBatch?.pageGroups) || !pageBatch.pageGroups.includes(pageBatch.current) ||
+            (Array.isArray(nextBatch?.pageGroups) && nextBatch.pageGroups.includes(nextBatch.current)) ||
+            !Number.isFinite(pageBatch.waveId) || pageBatch.waveId !== nextBatch?.waveId ||
+            typeof session !== 'string' || !session || session !== previous['openai/widgetSessionId']) return;
+      }
+      if (ranked) latestRank = rank;
+      stopWave();
+      input = nextInput;
+      result = data.params;
+      failureRevision = 0;
+      failureRetryCount = 0;
+      failureWaitMs = normalFailureWait;
+      batchBeforeFailure = undefined;
+      visibleFailures = [];
+      rendered = false;
+      const order = result?._meta?.['native-execution/view-order'];
+      if (String(order) !== String(currentOrder)) {
+        stopWatching?.();
+        currentOrder = order;
+        older = opened = false;
+        stopWatching = watchNewestView(order, () => {
+          if (older) return;
+          older = true;
+          schedulePresent();
+        });
+      }
+      schedulePresent();
+    }
+  });
+  send({id:'native-raw-view', method:'ui/initialize', params:{protocolVersion:'2026-01-26',
+    appInfo:{name:'Native RAW View', version:'1.0.0'}, appCapabilities:{}}});
+  let previousSize, observedSize, sizeFrame;
+  function canReportSize() {
+    if (document.hidden || !observedSize) return false;
+    const {width, height} = observedSize;
+    if (!width || (!height && !rendered)) return false;
+    // A collapse can move the entire document above the visible area before
+    // the host learns its new height. Release that space even when offscreen.
+    return visible || (previousSize !== undefined && height < previousSize.height);
+  }
+  function scheduleSizeReport() {
+    if (tearingDown || !result || sizeFrame !== undefined || !canReportSize()) return;
+    sizeFrame = requestAnimationFrame(() => {
+      sizeFrame = undefined;
+      if (!canReportSize()) return;
+      const {width, height} = observedSize;
+      if (width === previousSize?.width && height === previousSize.height) return;
+      previousSize = observedSize;
+      send({method:'ui/notifications/size-changed', params:{width,height}});
+    });
+  }
+  const sizeObserver = new ResizeObserver(([entry]) => {
+    const {width, height} = entry.contentRect;
+    observedSize = {width:Math.round(width), height:Math.ceil(height)};
+    scheduleSizeReport();
+  });
+  sizeObserver.observe(document.body);
+}
+connectRawView(); // NATIVE_APP
+</script>
+</html>

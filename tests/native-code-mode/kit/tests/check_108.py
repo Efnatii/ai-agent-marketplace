@@ -35,7 +35,7 @@ def images(root,engine,suffix='108',inventory=NEW):
     a=read('history-images-107');b=read('history-images-'+suffix)
     assert a['script']==b['script']==sha(root/'tests/history_images.mjs') and a['version']==b['version']
     assert not a['errors'] and not b['errors'] and not a['requests'] and not b['requests']
-    display=read('inventory-108') if suffix=='108' else load(root/'inventory.json')
+    display=read('inventory-'+suffix) if suffix in ('108','109') else load(root/'inventory.json')
     assert a['engine']==prior and b['engine']==display[widget] and not a['ok'] and b['ok']
     assert len(a['cases'])==len(b['cases'])==4
     assert {(c['kind'],c['host']) for c in b['cases']}=={(k,p)for k in ('settings','code_mode')for p in (True,False)}
@@ -76,7 +76,7 @@ def visual(root,suffix='108',inventory=NEW,version='1.0.8'):
     ui,history,pages,stability=[evidence(root,x+'-'+suffix)for x in ['ui','history','pages','stability']]
     assert ui['version']==version and all(x['inventory']==inventory and x['ok']for x in [ui,history,pages])
     assert ui['sourceInventory']==history['sourceInventory']==pages['archive']==OLD
-    assert ui['renderer']==sha(root/'tests/renderer.mjs') and history['script']==sha(root/'tests/history_check.py')
+    assert ui['renderer']==sha(root/'evidence/renderer-109.source') and history['script']==sha(root/'tests/history_check.py')
     assert ui['archive']==sha(root/f'evidence/history-{suffix}.json') and ui['pages']==sha(root/f'evidence/pages-{suffix}.json')
     assert pages['count']==184816 and len(pages['seen'])==6 and pages['source']==pages['agent']==pages['widget']
     assert pages['input']==evidence(root,'pages-107')['input']

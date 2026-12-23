@@ -46,6 +46,10 @@ def payload(root=ROOT):
     paths.add('evidence/release-109.json')
     require(set(install.load(root/'evidence/release-109.json')['receipts'])==RECEIPTS,'Неполная проверка 1.0.9')
     paths.update('evidence/'+k for k in RECEIPTS)
+    from check_110 import RECEIPTS as CURRENT
+    paths.add('evidence/release-110.json')
+    require(set(install.load(root/'evidence/release-110.json')['receipts'])==CURRENT,'Неполная проверка 1.0.10')
+    paths.update('evidence/'+k for k in CURRENT)
     if 'marketplace-remote107.json' in install.load(root/'evidence/release-107.json')['receipts']:
         paths.add('evidence/marketplace-remote107.json')
     paths.update('evidence/'+s+'.json'for s in ('inventory-101','migration-verified','summary-desktop-R4',

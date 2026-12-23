@@ -1,0 +1,189 @@
+{
+  "client": "1.30.0",
+  "entry": "be8f1661ad06b0934752f7e0ce7b397f6c2c2b36843308fdb5301f50c1d4b39e",
+  "sdk": "a41a80a9a7634efcc4b6f169487d71b91f94ee5656741bfb8d6cba7d86cb44c9",
+  "version": "1.0.10",
+  "groups": [
+    {
+      "name": "portable client uses three runtimes and passes results to Node",
+      "ok": true
+    },
+    {
+      "name": "one launch tool and explicit lifecycle controls",
+      "ok": true,
+      "tools": [
+        "js",
+        "js_add_node_module_dir",
+        "js_reset",
+        "turn_ended",
+        "js_read_report",
+        "native_view_archive",
+        "exec_wait",
+        "exec_job",
+        "exec_session_reset",
+        "exec_output",
+        "native_settings",
+        "native_code_mode_view",
+        "native_settings_save",
+        "native_code_mode_history",
+        "native_code_mode_cell",
+        "native_view_wave"
+      ]
+    },
+    {
+      "name": "B assign",
+      "ok": true,
+      "seen": [
+        "B",
+        "B",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "name": "A assign",
+      "ok": true,
+      "seen": [
+        "A",
+        "A",
+        "A",
+        "A"
+      ]
+    },
+    {
+      "name": "B retain",
+      "ok": true,
+      "seen": [
+        "B",
+        "B",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "name": "A retain",
+      "ok": true,
+      "seen": [
+        "A",
+        "A",
+        "A",
+        "A"
+      ]
+    },
+    {
+      "name": "reset Python A",
+      "ok": true
+    },
+    {
+      "name": "Python A cleared",
+      "ok": true
+    },
+    {
+      "name": "B retain",
+      "ok": true,
+      "seen": [
+        "B",
+        "B",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "name": "A retained node",
+      "ok": true
+    },
+    {
+      "name": "A retained powershell",
+      "ok": true
+    },
+    {
+      "name": "A retained bun",
+      "ok": true
+    },
+    {
+      "name": "running",
+      "ok": true
+    },
+    {
+      "name": "other connection cannot observe or cancel a job",
+      "ok": true,
+      "blocked": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "other work during background job",
+      "ok": true
+    },
+    {
+      "name": "finished",
+      "ok": true
+    },
+    {
+      "name": "stdout exact",
+      "ok": true,
+      "bytes": 209021,
+      "digest": "2554e54776497602bc6db013b1e19b5ae986dd69c5555aa61beb56e9887053cf"
+    },
+    {
+      "name": "stderr exact",
+      "ok": true,
+      "bytes": 87000,
+      "digest": "20e4fee19fcb1003cfc1103a8196847911459e6bb5e74726fb2b4777fb891f95"
+    },
+    {
+      "name": "mixed calls rejected",
+      "ok": true,
+      "sample": "Код не запускался. Для запуска уберите job_id, wait_ms. Для ожидания или чтения уже запущенного задания передайте job_id без code и "
+    },
+    {
+      "name": "wait bound",
+      "ok": true
+    },
+    {
+      "name": "nonzero and empty stderr",
+      "ok": true
+    },
+    {
+      "name": "cancel confirmed separately",
+      "ok": true,
+      "states": [
+        "cancelled",
+        "cancelled"
+      ]
+    },
+    {
+      "name": "cancel request succeeded while execution was interrupted",
+      "ok": true
+    },
+    {
+      "name": "cancel acknowledgement is idempotent",
+      "ok": true
+    },
+    {
+      "name": "B retain",
+      "ok": true,
+      "seen": [
+        "B",
+        "B",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "name": "receiver accepts the local control",
+      "ok": true
+    },
+    {
+      "name": "loopback test did not reach receiver",
+      "ok": true,
+      "connectCode": "10035",
+      "received": false,
+      "controlAfter": true,
+      "explicitAccessDenied": false
+    }
+  ],
+  "ok": true
+}

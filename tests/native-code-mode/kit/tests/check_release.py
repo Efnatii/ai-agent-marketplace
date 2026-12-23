@@ -22,9 +22,11 @@ def run():
     assert all(sha(root/name)==val and name.casefold()in listed for name,val in content.items())
     print('Целостность поставки подтверждена. В описи',len(listed),'позиций. В плагине',len(content),'файлов.')
     sys.path.insert(0,str(root/'tests'))
-    from check_109 import verify as verify_current
+    from check_110 import verify as verify_current
     verify_current(root)
-    print('Ниже идут отдельные исторические результаты 1.0.8 и прежних выпусков.')
+    print('Ниже идут отдельные исторические результаты 1.0.9 и прежних выпусков.')
+    from check_109 import verify as verify_109
+    verify_109(root)
     from check_108 import verify as verify_patch
     verify_patch(root)
     from check_107 import current
@@ -75,7 +77,7 @@ def run():
     assert get('sdk-js-v102')['index']==get('guide-v102')['build']==inventory
     assert get('installer-final')['installer']=='68ed720c8279dd5ac2a81a785b3d56180025efdb16554ad87128e272edfe4c73'
     assert get('sdk-js-v102')['sdkLock']==sha(root/'examples/javascript/package-lock.json')
-    assert get('guide-v102')['markdown']==sha(root/'docs/usage.md')
+    assert get('guide-v102')['markdown']==sha(root/'evidence/usage-109.source')
     assert len(get('pressure-v102b')['checking'])==8 and all(x['ok'] and len(x['values'])==4 for x in get('pressure-v102b')['checking'])
     assert len(get('sdk-js-v102')['cases'])==23 and len(get('agent-flow-v102')['groups'])==27
     assert all(v['ok']for v in get('agent-flow-v102')['groups'])

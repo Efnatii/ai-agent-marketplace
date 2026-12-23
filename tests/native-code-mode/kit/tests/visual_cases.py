@@ -24,6 +24,39 @@ text(replies.map((r,i) => r.status==="rejected" ? {i,error:String(r.reason)} :
 def emit(seq):
     return 'const files = await import("node:fs/promises");\n'+'\n'.join('await nodeRepl.emitImage({bytes: await files.readFile("'+name+'"), mimeType: "image/png"});' for name in seq)
 def scenes():
+    # Overlap is proven by the times reported by the two payloads, not by the
+    # apparent order of cards in Desktop. Keep raw data inside the Code Mode cell.
+    def pair(label,lang,src):
+        both=[dict(title='Сравнить '+label+' · '+tag,session_id=tag,code=src,output_format='raw',**({'language':lang,'yield_after_ms':12500} if lang else {})) for tag in ['left','right']]
+        if lang=='bun':
+            for item in both:item['source_type']='typescript'
+        code=cell(*both).split('text(replies.map(')[0]+'''const times = replies.map(r => {
+  if (r.status !== "fulfilled" || r.value.isError) throw Error("Сбой ветки");
+  const stdout = r.value.structuredContent?.stdout?.text || r.value.content.map(x=>x.text).join("\\n");
+  const pair = stdout.match(/\\b(\\d{13})[ ,]+(\\d{13})\\b/);
+  if (!pair) throw Error("Нет времён ветки");
+  return pair.slice(1).map(Number)
+});
+const overlap = Math.min(...times.map(t=>t[1]))-Math.max(...times.map(t=>t[0]));
+text({times,overlap});'''
+        return ('Измерить перекрытие двух вызовов '+label,[code])
+    exchange='''const steps = [
+  {title:"Сохранить набор",language:"python",code:"native_send([12, 17, 19])",save_as:"sizes"},
+  {title:"Сложить значения",language:"bun",code:"nativeSend(nativeValues.sizes.reduce((a,b)=>a+b,0))",load_values:["sizes"],save_as:"total"},
+  {title:"Прибавить резерв",language:"powershell",code:"Start-Sleep -Milliseconds 100; $NativeExport = $NativeValues['total'] + 2",load_values:["total"],save_as:"adjusted",yield_after_ms:0},
+  {title:"Вывести итог",code:"nodeRepl.write(String(nativeValues.adjusted))",load_values:["adjusted"]}
+];
+const stages=[];
+for (const step of steps) {
+  let r=await tools.mcp__native_js__js({...step,output_format:"raw"});
+  while(!r.isError && r.structuredContent?.state==="running"){
+    r=await tools.mcp__native_js__js({title:"Дождаться расчёта · "+step.title, job_id:r.structuredContent.job_id, wait_ms:12000,output_format:"raw"});
+  }
+  if (r.isError) throw Error(r.content[0].text);
+  if(step.save_as && r.structuredContent?.transfer?.saved?.name!==step.save_as)throw Error("Нет квитанции о сохранении");
+  stages.push(r.structuredContent?.transfer?.saved?.name || r.content.map(x=>x.text).join("").trim())
+}
+text(stages);'''
     four=cell(
         js('Сосчитать строки ведомости','const rows = [12, 14, 16];\nnodeRepl.write(rows.reduce((a,b) => a+b, 0));'),
         py('Сверить общую стоимость','from decimal import Decimal\nprice = Decimal("10.50")\nprint(f"Сумма {price * 4} руб.")'),
@@ -147,6 +180,23 @@ text([!cancel.isError,!again.isError,again.structuredContent?.state]);'''
      'formats':('Сопоставить типы исходного кода',[cell(js('Сверить изменения файла',r'nodeRepl.write("diff --git a/a b/a\n--- a/a\n+++ b/a\n@@ -1 +1 @@\n-до\n+после");'),py('Прочитать параметры среды',r'''print('[runtime]\ninput = "лист"\nready = true')''',result_language='toml'),ps('Проверить параметры Python',"Write-Output 'def total(rows):'\nWrite-Output '    return sum(rows)'",result_language='python'),bun('Прочитать Markdown',r'console.log("# Сборка\n\n- Протокол\n- Результат");',result_language='markdown'))]),
      'cancel':('Остановить фоновый расчёт',[cancelled]),
      'timeout':('Проверить ограничение времени',[slow]),
+     'warm-timeout':('Восстановить отказ по сроку после успешной ячейки',[cell(js('Проверить первую ячейку','nodeRepl.write("Успешно")')),slow]),
+     'warm-absent':('Восстановить ошибку ожидания из другой ячейки',[cell(py('Вычислить сумму','print(12 + 17)')),missing]),
+     'first-failed':('Сохранить первую ошибку при открытии следующей вкладки',[missing,cell(py('Сверить очередь','print(29)'))]),
+     'after-reset':('Восстановить процесс Python и вывести предупреждение',[cell(py('Запомнить номер','guard=17;print(guard)')),cell(py('Имитировать потерю только тестового Python','import os;os._exit(91)')),cell(py('Проверить новое ядро Python','print("Новый процесс", "guard" not in globals())'))]),
+     'node-reset':('Восстановить Node после превышения срока',[cell(js('Запомнить число в Node','const savedNumber = 12;nodeRepl.write(savedNumber)')),cell(js('Проверить превышение срока Node','await new Promise(resolve=>setTimeout(resolve,9000))',timeout_ms=900)),cell(js('Проверить новое ядро Node','nodeRepl.write(typeof savedNumber)'))]),
+     'bun-reset':('Восстановить Bun после завершения процесса',[cell(bun('Запомнить число в Bun','globalThis.remember = 27;console.log(remember)')),cell(bun('Завершить тестовый Bun','process.exit(92)')),cell(bun('Проверить новый Bun','console.log(typeof globalThis.remember)'))]),
+     'ps-reset':('Восстановить PowerShell после превышения срока',[cell(ps('Запомнить число в PowerShell','$savedCount = 17; $savedCount')),cell(ps('Проверить превышение срока PowerShell','Start-Sleep -Seconds 9',timeout_ms=1400)),cell(ps('Проверить новый PowerShell','Write-Output ($null -eq $savedCount)'))]),
+     'cold-view':('Показать первую ошибку по явному запросу панели',[missing,codeview]),
+     'detached':('Показать отделённое задание и его итог',['''const start=await tools.mcp__native_js__js({title:'Запустить отдельный расчёт',language:'python',code:'import time;time.sleep(.75);print(6*7)',mode:'detached',output_format:'raw'});
+const {job_id}=start.structuredContent;
+const done=await tools.mcp__native_js__js({title:'Получить результат отдельного расчёта',job_id,wait_ms:12000});
+text([start.structuredContent.state,Boolean(done.isError)]);''']),
+     'pair-node':pair('Node.js',None,'{const a=Date.now();await new Promise(done=>setTimeout(done,1900));nodeRepl.write(a+" "+Date.now())}'),
+     'pair-bun':pair('Bun','bun','{const a: number=Date.now();Bun.sleepSync(1900);console.log(a,Date.now())}'),
+     'pair-ps':pair('PowerShell','powershell','$a=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds(); Start-Sleep -Milliseconds 1900; $b=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds(); [Console]::WriteLine("$a $b")'),
+     'pair-py':pair('Python','python','import time\na=time.time_ns()//1000000\ntime.sleep(1.9)\nprint(a,time.time_ns()//1000000)'),
+     'exchange':('Передать один набор данных через все языки',[exchange]),
      'absent':('Уточнить статус неизвестного запуска',[missing]),
      'exit':('Различить пустой stderr и ошибку',[failure]),
      'groups':('Сверить группы и переходы',[four,mixed,display]),

@@ -37,7 +37,7 @@ def current(root):
         assert get(name)['test']==sha(root/'tests'/script),name
     assert len(get('runtime-v107')['checks'])==7
     assert len(get('installer-hold107')['checks'])==21
-    assert get('guide-v107')['markdown']==sha(root/'docs/usage.md')
+    assert get('guide-v107')['markdown']==sha(e/'usage-109.source')
     assert len(get('upgrade-hold107')['stages'])==7
     upgrade=get('live-upgrade-v107')
     assert upgrade['target']==inv and upgrade['installer']==get('installer-hold107')['installer']==rel['installer']
@@ -93,7 +93,7 @@ def current(root):
     print('1.0.7 · Подтверждены целостность, 22 теста, 50 сценариев клиентов MCP, 12 операций рабочего профиля.')
     print('В профиле MXC только для чтения сохранены отказы импорта и файлов .ps1 и .ts.')
     ui=get('ui-107');pages=get('pages-107');history=get('history-107')
-    assert ui['renderer']==sha(root/'tests/renderer.mjs')
+    assert ui['renderer']==sha(e/'renderer-109.source')
     assert ui['archive']==sha(e/'history-107.json') and ui['pages']==sha(e/'pages-107.json')
     assert pages['count']==184816 and len(pages['seen'])==6 and pages['source']==pages['agent']==pages['widget']
     assert len(ui['windows'])==8 and all(w['signed']and w['desktopsMatch'] and w['accepted'] and w['currentDesktopPreserved'] and not w['testFocused']for w in ui['windows'])

@@ -1,0 +1,178 @@
+{
+  "inventory": "aa70807b9708bbeca1a19a9f9c3f4593c5fdda3e934eaf90fd05e9a3de4a87f5",
+  "observed": [
+    {
+      "mode": "session",
+      "procedure": "aec8e8182f01aa8f808660fd45b83efb0b522ca563609261abac020a3d925e83",
+      "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+      "inventory": "aa70807b9708bbeca1a19a9f9c3f4593c5fdda3e934eaf90fd05e9a3de4a87f5",
+      "streams": [
+        {
+          "i": 0,
+          "bytes": 5215,
+          "digest": "aa7ed51636f424847281a550650888023bf92ff98d6fc3a78d33edd532ded121",
+          "ms": 1737
+        },
+        {
+          "i": 1,
+          "bytes": 5237,
+          "digest": "9a8bed1f69ff02c56148ae088c9275884a65c2e6e1b9767f56accb3f80313540",
+          "ms": 1642
+        },
+        {
+          "i": 2,
+          "bytes": 4205,
+          "digest": "9eb0980e15eee2b30e4e3adcab430c148a94348ff4d10a2f2600330be2e5a508",
+          "ms": 1678
+        },
+        {
+          "i": 3,
+          "bytes": 5517,
+          "digest": "e7054ab32460294f11520eec4d577f8689c2d736a61434f59a493ed8d6b93f78",
+          "ms": 27
+        },
+        {
+          "i": 4,
+          "bytes": 5776,
+          "digest": "28f2457efa456c19c41c561a492ca1e9523ed482020e398d158b6bd9d5a59db4",
+          "ms": 129
+        },
+        {
+          "i": 5,
+          "bytes": 5214,
+          "digest": "592c9ffd0620744e26e305e56f79f6c7c63261c43287070ff86f2a49904305a9",
+          "ms": 62
+        },
+        {
+          "i": 6,
+          "bytes": 6046,
+          "digest": "b736f02f0e106393c82d916ff294bb399745037ab668e5ea37ce1286551772cc",
+          "ms": 89
+        },
+        {
+          "i": 7,
+          "bytes": 4992,
+          "digest": "b34a5a38df513612e97e0ef9b7e140615307581399a22674902fa1c57da72484",
+          "ms": 33
+        },
+        {
+          "i": 8,
+          "bytes": 5309,
+          "digest": "2e43eafc18c7f8f838da668277d7257941408413cb098c46e95532f3a9dd6711",
+          "ms": 61
+        },
+        {
+          "i": 9,
+          "bytes": 5592,
+          "digest": "9317b86a9f8680c7ff5707e338c35ad3dfbbf52b4a03f5b12149c777917e3bf7",
+          "ms": 31
+        },
+        {
+          "i": 10,
+          "bytes": 3658,
+          "digest": "3b60051c0664d5974d15b2adfbf09b90e6b79ae13d48268d677bf9e15a5011e4",
+          "ms": 57
+        }
+      ],
+      "markerRow": 100,
+      "matched": true,
+      "ruleMatched": true,
+      "modelInference": false,
+      "ms": 4264.23,
+      "original": "2b37e747d3dc8711f4ca1ccb05910eb99b430d3c6e1fb4587fbe4790b515d55b"
+    },
+    {
+      "mode": "isolated",
+      "procedure": "aec8e8182f01aa8f808660fd45b83efb0b522ca563609261abac020a3d925e83",
+      "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+      "inventory": "aa70807b9708bbeca1a19a9f9c3f4593c5fdda3e934eaf90fd05e9a3de4a87f5",
+      "streams": [
+        {
+          "i": 0,
+          "bytes": 5215,
+          "digest": "aa7ed51636f424847281a550650888023bf92ff98d6fc3a78d33edd532ded121",
+          "ms": 1127
+        },
+        {
+          "i": 1,
+          "bytes": 5237,
+          "digest": "9a8bed1f69ff02c56148ae088c9275884a65c2e6e1b9767f56accb3f80313540",
+          "ms": 1247
+        },
+        {
+          "i": 2,
+          "bytes": 4205,
+          "digest": "9eb0980e15eee2b30e4e3adcab430c148a94348ff4d10a2f2600330be2e5a508",
+          "ms": 1331
+        },
+        {
+          "i": 3,
+          "bytes": 5517,
+          "digest": "e7054ab32460294f11520eec4d577f8689c2d736a61434f59a493ed8d6b93f78",
+          "ms": 1630
+        },
+        {
+          "i": 4,
+          "bytes": 5776,
+          "digest": "28f2457efa456c19c41c561a492ca1e9523ed482020e398d158b6bd9d5a59db4",
+          "ms": 1574
+        },
+        {
+          "i": 5,
+          "bytes": 5214,
+          "digest": "592c9ffd0620744e26e305e56f79f6c7c63261c43287070ff86f2a49904305a9",
+          "ms": 1466
+        },
+        {
+          "i": 6,
+          "bytes": 6046,
+          "digest": "b736f02f0e106393c82d916ff294bb399745037ab668e5ea37ce1286551772cc",
+          "ms": 1031
+        },
+        {
+          "i": 7,
+          "bytes": 4992,
+          "digest": "b34a5a38df513612e97e0ef9b7e140615307581399a22674902fa1c57da72484",
+          "ms": 1109
+        },
+        {
+          "i": 8,
+          "bytes": 5309,
+          "digest": "2e43eafc18c7f8f838da668277d7257941408413cb098c46e95532f3a9dd6711",
+          "ms": 1189
+        },
+        {
+          "i": 9,
+          "bytes": 5592,
+          "digest": "9317b86a9f8680c7ff5707e338c35ad3dfbbf52b4a03f5b12149c777917e3bf7",
+          "ms": 1062
+        },
+        {
+          "i": 10,
+          "bytes": 3658,
+          "digest": "3b60051c0664d5974d15b2adfbf09b90e6b79ae13d48268d677bf9e15a5011e4",
+          "ms": 947
+        }
+      ],
+      "markerRow": 100,
+      "matched": true,
+      "ruleMatched": true,
+      "modelInference": false,
+      "ms": 7300.8,
+      "original": "d51f22c5ba8b1c5e727eff3cb27d47f712be7fe5505bfd1b5536dc111bfc2c74"
+    }
+  ],
+  "sameLogicalInput": {
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "route": "openrouter/free",
+    "cost": 0,
+    "tokens": 786,
+    "source": "985e3a431a3e0d6761fa7e0e16d04c3a2b2df7d58ddcf6d3436cb288626bbaa3",
+    "sameInput": true,
+    "priorReply": true,
+    "matchedFields": 6,
+    "page": 50,
+    "rowsPerPage": 2,
+    "totalMs": 8625.0
+  }
+}

@@ -6,6 +6,8 @@ import {mkdir} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import {exerciseFields} from './viewer-controls.mjs';
 const cases=await readJson("targets.json");
+const scenarioName = id => id.replace(/^v\d+-/u, '');
+const specialPanel = id => ['prefs','code-mode','cold-view'].includes(scenarioName(id));
 const plan=await readJson("plan-"+attempt+".json");
 const dir=join(run,"frames-"+attempt);
 await mkdir(dir);
@@ -221,7 +223,7 @@ async function findCtx(frame,scene) {
           const fits=result.labels.some(t=>t===label||t.startsWith(label+' ·'));
           scene.inspect??={};
           scene.inspect[here.frame.id]={...result,matches:fits,expected:label};
-          const special=['prefs','code-mode'].includes(scene.name);
+          const special=specialPanel(scene.name);
           if(result.ready==='complete'&&result.visibility==='visible'&&result.width>0&&result.height>0&&
               (fits||(special&&result.labels.length===0&&
                 (result.title===label||/Native|Code Mode/iu.test(result.title+' '+result.blurb))))){
@@ -330,7 +332,7 @@ async function exerciseHistory(scene,all=false,prefixOnly=false){
   await capture(scene.prefix+'-history');
   const available=h.rows.titles;
   const subset=prefixOnly?available.filter(x=>available.some(q=>q!==x&&q.startsWith(x))):
-    all||scene.name==='follow'?available:[...new Set([available[0],available[Math.floor(available.length/2)],available.at(-1)])].filter(Boolean);
+    all||scenarioName(scene.name)==='follow'?available:[...new Set([available[0],available[Math.floor(available.length/2)],available.at(-1)])].filter(Boolean);
   for(const [j,label] of subset.entries()){
     const before=await views();
     const clicked=await control('pick',label);if(!clicked)break;
@@ -398,10 +400,10 @@ async function visit(id,name,options){
     if(!ctx)throw Error('Виджет не появился для '+task.title);
     await delay(460);
     scene.initial=await evaluate(inspect,null,ctx);
-    for(let i=0;i<80&&(!scene.initial.tabs.length||!scene.initial.fields.length)&&!['prefs','code-mode'].includes(name);i++){
+    for(let i=0;i<80&&(!scene.initial.tabs.length||!scene.initial.fields.length)&&!specialPanel(name);i++){
       await delay(125);scene.initial=await evaluate(inspect,null,ctx);
     }
-    if (name==='padded'){
+    if (scenarioName(name)==='padded'){
       scene.steady=await evaluate(async()=>{
         const first=performance.now();
         const lines=[];
@@ -432,7 +434,7 @@ async function visit(id,name,options){
     await capture(prefix+'-window');
     scene.crop=await capturePanel(prefix+'-window');
     if(options.history)await exerciseHistory(scene,options.allHistory,options.prefixHistory);
-    if(options.all&&['prefs','code-mode'].includes(name)&&!scene.initial.tabs.length){
+    if(options.all&&specialPanel(name)&&!scene.initial.tabs.length){
       scene.panel=await evaluate(()=>({title:document.title,sections:[...document.querySelectorAll('summary')].map(e=>e.innerText?.trim()).filter(Boolean),
         selectors:[...document.querySelectorAll('select')].filter(s=>s.getClientRects().length).map(s=>({id:s.id,items:[...s.options].map(o=>[o.value,o.text]),current:s.value}))}),null,ctx);
     }

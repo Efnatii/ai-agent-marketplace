@@ -1,8 +1,8 @@
 # Native и Code Mode для Windows
 
-**Версия 1.0.9 запускает четыре среды из одного инструмента Native.** В Codex выберите навык «Inline запуск кода». Для проверки попросите сравнить два файла, параллельно прочитать независимые источники и передать найденную запись в следующий инструмент. За объединение вызовов отвечает штатный Code Mode клиента.
+**Версия 1.0.10 запускает четыре среды из одного инструмента Native.** В Codex выберите навык «Inline запуск кода». Для проверки попросите сравнить два файла, параллельно прочитать независимые источники и передать найденную запись в следующий инструмент. За объединение вызовов отвечает штатный Code Mode клиента.
 
-[Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture.md) · [Испытания 1.0.9](../../tests/native-code-mode/kit/docs/release-1.0.9.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md) · [Проверка после публикации](verification-1.0.9.md)
+[Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture.md) · [Испытания 1.0.10](../../tests/native-code-mode/kit/docs/release-1.0.10.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md) · [Воспроизведение](verification-1.0.10.md)
 
 ## Как установить
 
@@ -12,7 +12,7 @@
 codex plugin marketplace add Efnatii/ai-agent-marketplace
 codex plugin add native-code-mode@efnatii-ai-agent-marketplace
 $profilePath = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
-$pluginRoot = Join-Path $profilePath 'plugins/cache/efnatii-ai-agent-marketplace/native-code-mode/1.0.9'
+$pluginRoot = Join-Path $profilePath 'plugins/cache/efnatii-ai-agent-marketplace/native-code-mode/1.0.10'
 python -I -B (Join-Path $pluginRoot 'prepare.py') --profile $profilePath
 ```
 
@@ -20,6 +20,7 @@ python -I -B (Join-Path $pluginRoot 'prepare.py') --profile $profilePath
 
 ## Что видно в чате
 
+- В 1.0.10 долго работающие сеансы хранят функции и переменные. Свободные процессы завершаются через 300 секунд простоя. У каждой параллельной ветви может быть собственное имя. [Обмен данными между языками](../../plugins/native-code-mode/skills/native-execution/references/runtimes.md#обмен-данными) работает и между такими ветвями.
 - В 1.0.9 исправлен запуск из глубоко вложенных профилей Windows. Если вы получали пустой ответ и код 4294967295, обновите плагин и выполните подготовку среды по [инструкции](../../plugins/native-code-mode/README.md). Сеанс, который уже выполняет задание, сохраняет свою версию до переподключения.
 - В 1.0.8 из панели Code Mode можно открыть два разных исходных изображения в просмотрщике Codex. Адрес и описание находятся под миниатюрой. В существующем сеансе до переподключения остаются его прежние панели и переменные.
 - Во вкладке действия видны исходный код и один вывод. Если есть диагностические потоки или сведения о запусках, они доступны в дополнительных разделах.
@@ -43,9 +44,9 @@ python -I -B .\tests\check_release.py
 
 ## Что проверили
 
-На версии 1.0.9 в отдельных окнах Codex App проверены [24 сценария и 96 вкладок](../../tests/native-code-mode/kit/evidence/ui-109.json), [97 строк истории](../../tests/native-code-mode/kit/evidence/history-109.json) и [оба файла в просмотрщике](../../tests/native-code-mode/kit/evidence/desktop-images-109.json). При четырёх открытиях итоговая высота в 383 пикселя сохранялась 801 кадр. У [трёх соединений](../../tests/native-code-mode/kit/evidence/live-hosts-109.json) сверено активное ядро при обновлении и откате.
+На 1.0.10 проверены [39 сцен, 152 вкладки и открытие 97 старых строк](../../tests/native-code-mode/kit/evidence/ui-110.json), [время ввода](../../tests/native-code-mode/kit/evidence/typing-110.json) и [переход с откатом](../../tests/native-code-mode/kit/evidence/live-hosts-110.json). В отдельном профиле клиент открыл оба изображения в своём просмотрщике.
 
-[Отдельное сравнение 1.0.9](../../tests/native-code-mode/kit/docs/release-1.0.9.md) выполнено на штатном App Server с локально заданными ответами. Оно измеряет длительность одного хода для одиночного вызова и пакета с зависимым чтением.
+[Итоги 1.0.10](../../tests/native-code-mode/kit/docs/release-1.0.10.md) включают восстановление процессов, отмену, одиночные отказы, обмен данными и проверку работы с другими клиентами. Измерения времени разделяют фактическое исполнение, интерфейс и влияние внешней модели.
 
 В [отчёте по 83 условиям](verification-1.0.7.md) есть 22 сравнения и [580 наблюдений](../../tests/native-code-mode/measurements-1.0.7.json). В Codex App при чтении Э7/AUX за два обращения Python вместо 11 обращений PowerShell медианный выигрыш по парам составил 55,41%. В холодном CLI с сохранением всех 11 обращений Native в Code Mode занял на 30,05% больше времени, чем штатные команды. Для КНС в Desktop ускорение не подтверждено. Генерация ответа внешней моделью в замеры не входит.
 
@@ -53,6 +54,6 @@ python -I -B .\tests\check_release.py
 
 [Проверки высоты](../../tests/native-code-mode/kit/evidence/stability-107.json) и [измерения в Codex Desktop](../../tests/native-code-mode/kit/evidence/ui-107.json) охватывают случай с пустыми строками в конце списка PowerShell. Четыре открытия дали 801 кадр без колебаний высоты после загрузки. Проверены 96 вкладок, 97 старых строк и отдельно 2 400 вариантов предпросмотра.
 
-В [120 ходах 1.0.9](../../tests/native-code-mode/kit/evidence/summary-bench-transport109.json) четыре чтения и зависимый запрос в одной ячейке дали выигрыш 38,93% относительно последовательного контроля и 23,85% относительно параллельного. Для одиночного действия преимущество не доказано. Время измерено в App Server с локально заданными ответами. Это отдельная серия от [предыдущего измерения 1.0.7](../../tests/native-code-mode/kit/evidence/summary-bench-transport107.json).
+В [120 ходах CLI 1.0.10](../../tests/native-code-mode/kit/evidence/summary-bench-transport110.json) пакет из четырёх независимых чтений и зависимого запроса сократил время по медиане пар на 39,12% при сравнении с последовательным выполнением и на 22,79% при сравнении с прямыми параллельными вызовами. Для одного короткого вызова выгоды не было. [Методика и ограничения](../../tests/native-code-mode/kit/docs/benchmarks.md).
 
-[Условия приёмки](../../tests/native-code-mode/kit/docs/acceptance.md) содержат ограничения. В частности, одиночный отказ может отображаться штатной строкой клиента. В эксперименте MXC только для чтения файловый импорт PowerShell и Bun оказался ограничен. [Инструкции по воспроизведению](../../tests/native-code-mode/kit/docs/testing.md) описывают отдельный профиль и границы сравнений.
+[Условия приёмки](../../tests/native-code-mode/kit/docs/acceptance.md) содержат ограничения. Если панель ещё не создана, первый отказ клиент может показать только обычной строкой. Политика Windows может отклонить выполнение файла PowerShell. [Как повторить проверки](verification-1.0.10.md).

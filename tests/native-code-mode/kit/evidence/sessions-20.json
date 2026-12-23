@@ -1,0 +1,2643 @@
+{
+  "router": "MCP stdio",
+  "policy": "workspace-read-v1",
+  "inference": false,
+  "series": {
+    "node-file": {
+      "input": "30637b2ffdc4804cfc7ae2672569c2a0df8be24f1b64b22d72f5d16ec4c08cad",
+      "pairs": [
+        {
+          "i": 0,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 578.276,
+            "session": 22.227
+          },
+          "calls": {
+            "isolated": {
+              "pid": 16628,
+              "counter": 1,
+              "ms": 578.276,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 50340,
+              "counter": 2,
+              "ms": 22.227,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 5
+              }
+            }
+          }
+        },
+        {
+          "i": 1,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 18.515,
+            "isolated": 508.892
+          },
+          "calls": {
+            "session": {
+              "pid": 50340,
+              "counter": 3,
+              "ms": 18.515,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 2
+              }
+            },
+            "isolated": {
+              "pid": 35632,
+              "counter": 1,
+              "ms": 508.892,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 2,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 448.459,
+            "session": 16.848
+          },
+          "calls": {
+            "isolated": {
+              "pid": 11532,
+              "counter": 1,
+              "ms": 448.459,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 50340,
+              "counter": 4,
+              "ms": 16.848,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 2
+              }
+            }
+          }
+        },
+        {
+          "i": 3,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 18.199,
+            "isolated": 509.539
+          },
+          "calls": {
+            "session": {
+              "pid": 50340,
+              "counter": 5,
+              "ms": 18.199,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 2
+              }
+            },
+            "isolated": {
+              "pid": 58972,
+              "counter": 1,
+              "ms": 509.539,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 4,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 574.799,
+            "session": 18.735
+          },
+          "calls": {
+            "isolated": {
+              "pid": 17316,
+              "counter": 1,
+              "ms": 574.799,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 50340,
+              "counter": 6,
+              "ms": 18.735,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 2
+              }
+            }
+          }
+        },
+        {
+          "i": 5,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 19.683,
+            "isolated": 516.888
+          },
+          "calls": {
+            "session": {
+              "pid": 50340,
+              "counter": 7,
+              "ms": 19.683,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 2
+              }
+            },
+            "isolated": {
+              "pid": 28192,
+              "counter": 1,
+              "ms": 516.888,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 6,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 412.729,
+            "session": 27.063
+          },
+          "calls": {
+            "isolated": {
+              "pid": 20844,
+              "counter": 1,
+              "ms": 412.729,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 50340,
+              "counter": 8,
+              "ms": 27.063,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 2
+              }
+            }
+          }
+        },
+        {
+          "i": 7,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 21.12,
+            "isolated": 445.219
+          },
+          "calls": {
+            "session": {
+              "pid": 50340,
+              "counter": 9,
+              "ms": 21.12,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 2
+              }
+            },
+            "isolated": {
+              "pid": 67028,
+              "counter": 1,
+              "ms": 445.219,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 8,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 477.476,
+            "session": 21.342
+          },
+          "calls": {
+            "isolated": {
+              "pid": 2640,
+              "counter": 1,
+              "ms": 477.476,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 50340,
+              "counter": 10,
+              "ms": 21.342,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 5
+              }
+            }
+          }
+        },
+        {
+          "i": 9,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 19.413,
+            "isolated": 430.164
+          },
+          "calls": {
+            "session": {
+              "pid": 50340,
+              "counter": 11,
+              "ms": 19.413,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 2
+              }
+            },
+            "isolated": {
+              "pid": 39892,
+              "counter": 1,
+              "ms": 430.164,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 10,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 415.209,
+            "session": 14.768
+          },
+          "calls": {
+            "isolated": {
+              "pid": 22892,
+              "counter": 1,
+              "ms": 415.209,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 50340,
+              "counter": 12,
+              "ms": 14.768,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 2
+              }
+            }
+          }
+        },
+        {
+          "i": 11,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 17.466,
+            "isolated": 413.471
+          },
+          "calls": {
+            "session": {
+              "pid": 50340,
+              "counter": 13,
+              "ms": 17.466,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 2
+              }
+            },
+            "isolated": {
+              "pid": 15708,
+              "counter": 1,
+              "ms": 413.471,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 12,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 429.483,
+            "session": 26.597
+          },
+          "calls": {
+            "isolated": {
+              "pid": 39704,
+              "counter": 1,
+              "ms": 429.483,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 50340,
+              "counter": 14,
+              "ms": 26.597,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 4
+              }
+            }
+          }
+        },
+        {
+          "i": 13,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 16.288,
+            "isolated": 427.637
+          },
+          "calls": {
+            "session": {
+              "pid": 50340,
+              "counter": 15,
+              "ms": 16.288,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 2
+              }
+            },
+            "isolated": {
+              "pid": 27520,
+              "counter": 1,
+              "ms": 427.637,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 14,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 922.732,
+            "session": 29.725
+          },
+          "calls": {
+            "isolated": {
+              "pid": 20508,
+              "counter": 1,
+              "ms": 922.732,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 50340,
+              "counter": 16,
+              "ms": 29.725,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 11
+              }
+            }
+          }
+        },
+        {
+          "i": 15,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 22.308,
+            "isolated": 672.68
+          },
+          "calls": {
+            "session": {
+              "pid": 50340,
+              "counter": 17,
+              "ms": 22.308,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 3
+              }
+            },
+            "isolated": {
+              "pid": 51880,
+              "counter": 1,
+              "ms": 672.68,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 16,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 645.277,
+            "session": 22.156
+          },
+          "calls": {
+            "isolated": {
+              "pid": 49792,
+              "counter": 1,
+              "ms": 645.277,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 50340,
+              "counter": 18,
+              "ms": 22.156,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 4
+              }
+            }
+          }
+        },
+        {
+          "i": 17,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 20.962,
+            "isolated": 638.222
+          },
+          "calls": {
+            "session": {
+              "pid": 50340,
+              "counter": 19,
+              "ms": 20.962,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 4
+              }
+            },
+            "isolated": {
+              "pid": 27336,
+              "counter": 1,
+              "ms": 638.222,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 18,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 725.655,
+            "session": 17.896
+          },
+          "calls": {
+            "isolated": {
+              "pid": 29280,
+              "counter": 1,
+              "ms": 725.655,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 50340,
+              "counter": 20,
+              "ms": 17.896,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 2
+              }
+            }
+          }
+        },
+        {
+          "i": 19,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 21.213,
+            "isolated": 690.849
+          },
+          "calls": {
+            "session": {
+              "pid": 50340,
+              "counter": 21,
+              "ms": 21.213,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 2
+              }
+            },
+            "isolated": {
+              "pid": 15092,
+              "counter": 1,
+              "ms": 690.849,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        }
+      ],
+      "first": {
+        "pid": 50340,
+        "counter": 1,
+        "ms": 847.105,
+        "exit": 0,
+        "timing": {
+          "dispatch": "dispatched",
+          "queued_ms": 0,
+          "after_dispatch_ms": 747
+        }
+      },
+      "stat": {
+        "ms": {
+          "isolated": 509.2155,
+          "session": 20.322499999999998
+        },
+        "p90": {
+          "isolated": 690.849,
+          "session": 26.597
+        },
+        "medianGain": 96.00905706915835,
+        "bootstrap95": [
+          95.27346538686193,
+          96.66589416197134
+        ],
+        "threshold": true
+      }
+    },
+    "python-file": {
+      "input": "4fda8d46b7ac175c76a011cd28cc8f8bc457ce824313610154a470bc51efb5b0",
+      "pairs": [
+        {
+          "i": 0,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 456.481,
+            "session": 15.421
+          },
+          "calls": {
+            "isolated": {
+              "pid": 54396,
+              "counter": 1,
+              "ms": 456.481,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 27608,
+              "counter": 2,
+              "ms": 15.421,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 1
+              }
+            }
+          }
+        },
+        {
+          "i": 1,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 14.831,
+            "isolated": 761.835
+          },
+          "calls": {
+            "session": {
+              "pid": 27608,
+              "counter": 3,
+              "ms": 14.831,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 1
+              }
+            },
+            "isolated": {
+              "pid": 37100,
+              "counter": 1,
+              "ms": 761.835,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 2,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 813.607,
+            "session": 17.608
+          },
+          "calls": {
+            "isolated": {
+              "pid": 29660,
+              "counter": 1,
+              "ms": 813.607,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 27608,
+              "counter": 4,
+              "ms": 17.608,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 1
+              }
+            }
+          }
+        },
+        {
+          "i": 3,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 27.577,
+            "isolated": 677.069
+          },
+          "calls": {
+            "session": {
+              "pid": 27608,
+              "counter": 5,
+              "ms": 27.577,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 1
+              }
+            },
+            "isolated": {
+              "pid": 48272,
+              "counter": 1,
+              "ms": 677.069,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 4,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 479.529,
+            "session": 23.247
+          },
+          "calls": {
+            "isolated": {
+              "pid": 48048,
+              "counter": 1,
+              "ms": 479.529,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 27608,
+              "counter": 6,
+              "ms": 23.247,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 1
+              }
+            }
+          }
+        },
+        {
+          "i": 5,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 21.666,
+            "isolated": 1038.644
+          },
+          "calls": {
+            "session": {
+              "pid": 27608,
+              "counter": 7,
+              "ms": 21.666,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 1
+              }
+            },
+            "isolated": {
+              "pid": 22932,
+              "counter": 1,
+              "ms": 1038.644,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 6,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 534.398,
+            "session": 25.554
+          },
+          "calls": {
+            "isolated": {
+              "pid": 54660,
+              "counter": 1,
+              "ms": 534.398,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 27608,
+              "counter": 8,
+              "ms": 25.554,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 1
+              }
+            }
+          }
+        },
+        {
+          "i": 7,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 23.755,
+            "isolated": 506.651
+          },
+          "calls": {
+            "session": {
+              "pid": 27608,
+              "counter": 9,
+              "ms": 23.755,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 2
+              }
+            },
+            "isolated": {
+              "pid": 46940,
+              "counter": 1,
+              "ms": 506.651,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 8,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 501.12,
+            "session": 19.391
+          },
+          "calls": {
+            "isolated": {
+              "pid": 23380,
+              "counter": 1,
+              "ms": 501.12,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 27608,
+              "counter": 10,
+              "ms": 19.391,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 1
+              }
+            }
+          }
+        },
+        {
+          "i": 9,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 26.978,
+            "isolated": 479.117
+          },
+          "calls": {
+            "session": {
+              "pid": 27608,
+              "counter": 11,
+              "ms": 26.978,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 1
+              }
+            },
+            "isolated": {
+              "pid": 48880,
+              "counter": 1,
+              "ms": 479.117,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 10,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 577.746,
+            "session": 21.837
+          },
+          "calls": {
+            "isolated": {
+              "pid": 44484,
+              "counter": 1,
+              "ms": 577.746,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 27608,
+              "counter": 12,
+              "ms": 21.837,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 1
+              }
+            }
+          }
+        },
+        {
+          "i": 11,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 18.444,
+            "isolated": 1241.973
+          },
+          "calls": {
+            "session": {
+              "pid": 27608,
+              "counter": 13,
+              "ms": 18.444,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 1
+              }
+            },
+            "isolated": {
+              "pid": 9460,
+              "counter": 1,
+              "ms": 1241.973,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 12,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 1096.338,
+            "session": 22.085
+          },
+          "calls": {
+            "isolated": {
+              "pid": 43360,
+              "counter": 1,
+              "ms": 1096.338,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 27608,
+              "counter": 14,
+              "ms": 22.085,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 2
+              }
+            }
+          }
+        },
+        {
+          "i": 13,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 24.629,
+            "isolated": 1270.979
+          },
+          "calls": {
+            "session": {
+              "pid": 27608,
+              "counter": 15,
+              "ms": 24.629,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 2
+              }
+            },
+            "isolated": {
+              "pid": 33924,
+              "counter": 1,
+              "ms": 1270.979,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 14,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 883.475,
+            "session": 18.972
+          },
+          "calls": {
+            "isolated": {
+              "pid": 29112,
+              "counter": 1,
+              "ms": 883.475,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 27608,
+              "counter": 16,
+              "ms": 18.972,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 1
+              }
+            }
+          }
+        },
+        {
+          "i": 15,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 20.269,
+            "isolated": 734.878
+          },
+          "calls": {
+            "session": {
+              "pid": 27608,
+              "counter": 17,
+              "ms": 20.269,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 1
+              }
+            },
+            "isolated": {
+              "pid": 44016,
+              "counter": 1,
+              "ms": 734.878,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 16,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 499.443,
+            "session": 17.001
+          },
+          "calls": {
+            "isolated": {
+              "pid": 37288,
+              "counter": 1,
+              "ms": 499.443,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 27608,
+              "counter": 18,
+              "ms": 17.001,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 1
+              }
+            }
+          }
+        },
+        {
+          "i": 17,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 16.342,
+            "isolated": 483.651
+          },
+          "calls": {
+            "session": {
+              "pid": 27608,
+              "counter": 19,
+              "ms": 16.342,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 1
+              }
+            },
+            "isolated": {
+              "pid": 13000,
+              "counter": 1,
+              "ms": 483.651,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 18,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 569.708,
+            "session": 18.436
+          },
+          "calls": {
+            "isolated": {
+              "pid": 26008,
+              "counter": 1,
+              "ms": 569.708,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 27608,
+              "counter": 20,
+              "ms": 18.436,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 1
+              }
+            }
+          }
+        },
+        {
+          "i": 19,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 18.29,
+            "isolated": 558.96
+          },
+          "calls": {
+            "session": {
+              "pid": 27608,
+              "counter": 21,
+              "ms": 18.29,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 1
+              }
+            },
+            "isolated": {
+              "pid": 40844,
+              "counter": 1,
+              "ms": 558.96,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        }
+      ],
+      "first": {
+        "pid": 27608,
+        "counter": 1,
+        "ms": 965.355,
+        "exit": 0,
+        "timing": {
+          "dispatch": "dispatched",
+          "queued_ms": 0,
+          "after_dispatch_ms": 871
+        }
+      },
+      "stat": {
+        "ms": {
+          "isolated": 573.727,
+          "session": 19.83
+        },
+        "p90": {
+          "isolated": 1096.338,
+          "session": 25.554
+        },
+        "medianGain": 96.54365229455821,
+        "bootstrap95": [
+          95.75859191089788,
+          97.57900332749217
+        ],
+        "threshold": true
+      }
+    },
+    "bun-file": {
+      "input": "00f2c04d275cc805b0ffc7929aee9fa0f265a251066125375242fe60a8b4e009",
+      "pairs": [
+        {
+          "i": 0,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 369.197,
+            "session": 25.832
+          },
+          "calls": {
+            "isolated": {
+              "pid": 10752,
+              "counter": 1,
+              "ms": 369.197,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 64864,
+              "counter": 2,
+              "ms": 25.832,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 1
+              }
+            }
+          }
+        },
+        {
+          "i": 1,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 24.974,
+            "isolated": 605.622
+          },
+          "calls": {
+            "session": {
+              "pid": 64864,
+              "counter": 3,
+              "ms": 24.974,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 2
+              }
+            },
+            "isolated": {
+              "pid": 61448,
+              "counter": 1,
+              "ms": 605.622,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 2,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 385.522,
+            "session": 21.253
+          },
+          "calls": {
+            "isolated": {
+              "pid": 17028,
+              "counter": 1,
+              "ms": 385.522,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 64864,
+              "counter": 4,
+              "ms": 21.253,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 2
+              }
+            }
+          }
+        },
+        {
+          "i": 3,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 24.924,
+            "isolated": 385.659
+          },
+          "calls": {
+            "session": {
+              "pid": 64864,
+              "counter": 5,
+              "ms": 24.924,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 1
+              }
+            },
+            "isolated": {
+              "pid": 57936,
+              "counter": 1,
+              "ms": 385.659,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 4,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 437.599,
+            "session": 26.221
+          },
+          "calls": {
+            "isolated": {
+              "pid": 34176,
+              "counter": 1,
+              "ms": 437.599,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 64864,
+              "counter": 6,
+              "ms": 26.221,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 1
+              }
+            }
+          }
+        },
+        {
+          "i": 5,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 16.504,
+            "isolated": 368.637
+          },
+          "calls": {
+            "session": {
+              "pid": 64864,
+              "counter": 7,
+              "ms": 16.504,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 1
+              }
+            },
+            "isolated": {
+              "pid": 60240,
+              "counter": 1,
+              "ms": 368.637,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 6,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 416.217,
+            "session": 20.676
+          },
+          "calls": {
+            "isolated": {
+              "pid": 48680,
+              "counter": 1,
+              "ms": 416.217,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 64864,
+              "counter": 8,
+              "ms": 20.676,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 3
+              }
+            }
+          }
+        },
+        {
+          "i": 7,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 17.598,
+            "isolated": 566.394
+          },
+          "calls": {
+            "session": {
+              "pid": 64864,
+              "counter": 9,
+              "ms": 17.598,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 2
+              }
+            },
+            "isolated": {
+              "pid": 59864,
+              "counter": 1,
+              "ms": 566.394,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 8,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 628.79,
+            "session": 37.672
+          },
+          "calls": {
+            "isolated": {
+              "pid": 38784,
+              "counter": 1,
+              "ms": 628.79,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 64864,
+              "counter": 10,
+              "ms": 37.672,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 17
+              }
+            }
+          }
+        },
+        {
+          "i": 9,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 27.373,
+            "isolated": 569.217
+          },
+          "calls": {
+            "session": {
+              "pid": 64864,
+              "counter": 11,
+              "ms": 27.373,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 4
+              }
+            },
+            "isolated": {
+              "pid": 17676,
+              "counter": 1,
+              "ms": 569.217,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 10,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 524.981,
+            "session": 23.598
+          },
+          "calls": {
+            "isolated": {
+              "pid": 60140,
+              "counter": 1,
+              "ms": 524.981,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 64864,
+              "counter": 12,
+              "ms": 23.598,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 5
+              }
+            }
+          }
+        },
+        {
+          "i": 11,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 23.028,
+            "isolated": 543.02
+          },
+          "calls": {
+            "session": {
+              "pid": 64864,
+              "counter": 13,
+              "ms": 23.028,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 2
+              }
+            },
+            "isolated": {
+              "pid": 17060,
+              "counter": 1,
+              "ms": 543.02,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 12,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 726.071,
+            "session": 28.159
+          },
+          "calls": {
+            "isolated": {
+              "pid": 48708,
+              "counter": 1,
+              "ms": 726.071,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 64864,
+              "counter": 14,
+              "ms": 28.159,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 2
+              }
+            }
+          }
+        },
+        {
+          "i": 13,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 19.142,
+            "isolated": 604.238
+          },
+          "calls": {
+            "session": {
+              "pid": 64864,
+              "counter": 15,
+              "ms": 19.142,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 2
+              }
+            },
+            "isolated": {
+              "pid": 57576,
+              "counter": 1,
+              "ms": 604.238,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 14,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 736.766,
+            "session": 17.768
+          },
+          "calls": {
+            "isolated": {
+              "pid": 18076,
+              "counter": 1,
+              "ms": 736.766,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 64864,
+              "counter": 16,
+              "ms": 17.768,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 2
+              }
+            }
+          }
+        },
+        {
+          "i": 15,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 20.34,
+            "isolated": 422.189
+          },
+          "calls": {
+            "session": {
+              "pid": 64864,
+              "counter": 17,
+              "ms": 20.34,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 2
+              }
+            },
+            "isolated": {
+              "pid": 66772,
+              "counter": 1,
+              "ms": 422.189,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 16,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 541.142,
+            "session": 31.193
+          },
+          "calls": {
+            "isolated": {
+              "pid": 38996,
+              "counter": 1,
+              "ms": 541.142,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 64864,
+              "counter": 18,
+              "ms": 31.193,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 9
+              }
+            }
+          }
+        },
+        {
+          "i": 17,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 24.087,
+            "isolated": 894.713
+          },
+          "calls": {
+            "session": {
+              "pid": 64864,
+              "counter": 19,
+              "ms": 24.087,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 3
+              }
+            },
+            "isolated": {
+              "pid": 47360,
+              "counter": 1,
+              "ms": 894.713,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 18,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 598.45,
+            "session": 22.051
+          },
+          "calls": {
+            "isolated": {
+              "pid": 29760,
+              "counter": 1,
+              "ms": 598.45,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 64864,
+              "counter": 20,
+              "ms": 22.051,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 2
+              }
+            }
+          }
+        },
+        {
+          "i": 19,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 23.631,
+            "isolated": 462.285
+          },
+          "calls": {
+            "session": {
+              "pid": 64864,
+              "counter": 21,
+              "ms": 23.631,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 1
+              }
+            },
+            "isolated": {
+              "pid": 18192,
+              "counter": 1,
+              "ms": 462.285,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        }
+      ],
+      "first": {
+        "pid": 64864,
+        "counter": 1,
+        "ms": 595.463,
+        "exit": 0,
+        "timing": {
+          "dispatch": "dispatched",
+          "queued_ms": 0,
+          "after_dispatch_ms": 554
+        }
+      },
+      "stat": {
+        "ms": {
+          "isolated": 542.081,
+          "session": 23.6145
+        },
+        "p90": {
+          "isolated": 726.071,
+          "session": 28.159
+        },
+        "medianGain": 95.643732209762,
+        "bootstrap95": [
+          94.49564555677686,
+          96.247665052949
+        ],
+        "threshold": true
+      }
+    },
+    "powershell-file": {
+      "input": "74052c9ee136705e87ac9208f6aef0d39809f4d958ce0f7a1ae1bf9d1de29473",
+      "pairs": [],
+      "first": {
+        "error": "Код завершения: 1.\nЗапрошенный доступ к реестру запрещен.",
+        "ms": 1357.711,
+        "exit": 1
+      },
+      "isolatedControl": {
+        "error": "Код завершения: 1.\nОшибка при проверке AuthorizationManager.\r\n    + CategoryInfo          : Ошибка безопасности: (:) [], ParentContainsErrorRecordException\r\n    + FullyQualifiedErrorId : UnauthorizedAccess",
+        "ms": 1022.285,
+        "exit": 1
+      },
+      "restricted": true
+    },
+    "powershell-inline": {
+      "input": "74052c9ee136705e87ac9208f6aef0d39809f4d958ce0f7a1ae1bf9d1de29473",
+      "pairs": [
+        {
+          "i": 0,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 794.295,
+            "session": 48.668
+          },
+          "calls": {
+            "isolated": {
+              "pid": 38640,
+              "counter": 1,
+              "ms": 794.295,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 31804,
+              "counter": 2,
+              "ms": 48.668,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 26
+              }
+            }
+          }
+        },
+        {
+          "i": 1,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 35.02,
+            "isolated": 811.253
+          },
+          "calls": {
+            "session": {
+              "pid": 31804,
+              "counter": 3,
+              "ms": 35.02,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 17
+              }
+            },
+            "isolated": {
+              "pid": 11276,
+              "counter": 1,
+              "ms": 811.253,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 2,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 855.93,
+            "session": 31.493
+          },
+          "calls": {
+            "isolated": {
+              "pid": 57408,
+              "counter": 1,
+              "ms": 855.93,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 31804,
+              "counter": 4,
+              "ms": 31.493,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 15
+              }
+            }
+          }
+        },
+        {
+          "i": 3,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 39.077,
+            "isolated": 871.392
+          },
+          "calls": {
+            "session": {
+              "pid": 31804,
+              "counter": 5,
+              "ms": 39.077,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 16
+              }
+            },
+            "isolated": {
+              "pid": 27236,
+              "counter": 1,
+              "ms": 871.392,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 4,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 940.378,
+            "session": 42.893
+          },
+          "calls": {
+            "isolated": {
+              "pid": 62020,
+              "counter": 1,
+              "ms": 940.378,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 31804,
+              "counter": 6,
+              "ms": 42.893,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 24
+              }
+            }
+          }
+        },
+        {
+          "i": 5,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 60.402,
+            "isolated": 855.078
+          },
+          "calls": {
+            "session": {
+              "pid": 31804,
+              "counter": 7,
+              "ms": 60.402,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 41
+              }
+            },
+            "isolated": {
+              "pid": 13536,
+              "counter": 1,
+              "ms": 855.078,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 6,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 650.197,
+            "session": 25.345
+          },
+          "calls": {
+            "isolated": {
+              "pid": 11856,
+              "counter": 1,
+              "ms": 650.197,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 31804,
+              "counter": 8,
+              "ms": 25.345,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 12
+              }
+            }
+          }
+        },
+        {
+          "i": 7,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 26.948,
+            "isolated": 686.55
+          },
+          "calls": {
+            "session": {
+              "pid": 31804,
+              "counter": 9,
+              "ms": 26.948,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 13
+              }
+            },
+            "isolated": {
+              "pid": 12548,
+              "counter": 1,
+              "ms": 686.55,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 8,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 835.24,
+            "session": 38.827
+          },
+          "calls": {
+            "isolated": {
+              "pid": 29468,
+              "counter": 1,
+              "ms": 835.24,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 31804,
+              "counter": 10,
+              "ms": 38.827,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 22
+              }
+            }
+          }
+        },
+        {
+          "i": 9,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 38.856,
+            "isolated": 602.542
+          },
+          "calls": {
+            "session": {
+              "pid": 31804,
+              "counter": 11,
+              "ms": 38.856,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 22
+              }
+            },
+            "isolated": {
+              "pid": 61508,
+              "counter": 1,
+              "ms": 602.542,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 10,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 617.643,
+            "session": 38.296
+          },
+          "calls": {
+            "isolated": {
+              "pid": 59652,
+              "counter": 1,
+              "ms": 617.643,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 31804,
+              "counter": 12,
+              "ms": 38.296,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 20
+              }
+            }
+          }
+        },
+        {
+          "i": 11,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 36.066,
+            "isolated": 652.439
+          },
+          "calls": {
+            "session": {
+              "pid": 31804,
+              "counter": 13,
+              "ms": 36.066,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 16
+              }
+            },
+            "isolated": {
+              "pid": 39980,
+              "counter": 1,
+              "ms": 652.439,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 12,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 594.62,
+            "session": 28.474
+          },
+          "calls": {
+            "isolated": {
+              "pid": 60560,
+              "counter": 1,
+              "ms": 594.62,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 31804,
+              "counter": 14,
+              "ms": 28.474,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 13
+              }
+            }
+          }
+        },
+        {
+          "i": 13,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 31.467,
+            "isolated": 576.716
+          },
+          "calls": {
+            "session": {
+              "pid": 31804,
+              "counter": 15,
+              "ms": 31.467,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 12
+              }
+            },
+            "isolated": {
+              "pid": 58964,
+              "counter": 1,
+              "ms": 576.716,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 14,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 617.646,
+            "session": 32.159
+          },
+          "calls": {
+            "isolated": {
+              "pid": 2888,
+              "counter": 1,
+              "ms": 617.646,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 31804,
+              "counter": 16,
+              "ms": 32.159,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 17
+              }
+            }
+          }
+        },
+        {
+          "i": 15,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 30.888,
+            "isolated": 725.37
+          },
+          "calls": {
+            "session": {
+              "pid": 31804,
+              "counter": 17,
+              "ms": 30.888,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 16
+              }
+            },
+            "isolated": {
+              "pid": 44240,
+              "counter": 1,
+              "ms": 725.37,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 16,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 767.227,
+            "session": 34.614
+          },
+          "calls": {
+            "isolated": {
+              "pid": 50548,
+              "counter": 1,
+              "ms": 767.227,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 31804,
+              "counter": 18,
+              "ms": 34.614,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 18
+              }
+            }
+          }
+        },
+        {
+          "i": 17,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 78.461,
+            "isolated": 712.921
+          },
+          "calls": {
+            "session": {
+              "pid": 31804,
+              "counter": 19,
+              "ms": 78.461,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 15
+              }
+            },
+            "isolated": {
+              "pid": 7104,
+              "counter": 1,
+              "ms": 712.921,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        },
+        {
+          "i": 18,
+          "order": [
+            "isolated",
+            "session"
+          ],
+          "ms": {
+            "isolated": 687.292,
+            "session": 33.624
+          },
+          "calls": {
+            "isolated": {
+              "pid": 55032,
+              "counter": 1,
+              "ms": 687.292,
+              "exit": 0,
+              "timing": null
+            },
+            "session": {
+              "pid": 31804,
+              "counter": 20,
+              "ms": 33.624,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 12
+              }
+            }
+          }
+        },
+        {
+          "i": 19,
+          "order": [
+            "session",
+            "isolated"
+          ],
+          "ms": {
+            "session": 27.768,
+            "isolated": 728.093
+          },
+          "calls": {
+            "session": {
+              "pid": 31804,
+              "counter": 21,
+              "ms": 27.768,
+              "exit": 0,
+              "timing": {
+                "dispatch": "dispatched",
+                "queued_ms": 0,
+                "after_dispatch_ms": 13
+              }
+            },
+            "isolated": {
+              "pid": 46108,
+              "counter": 1,
+              "ms": 728.093,
+              "exit": 0,
+              "timing": null
+            }
+          }
+        }
+      ],
+      "first": {
+        "pid": 31804,
+        "counter": 1,
+        "ms": 130.334,
+        "exit": 0,
+        "timing": {
+          "dispatch": "dispatched",
+          "queued_ms": 0,
+          "after_dispatch_ms": 104
+        }
+      },
+      "stat": {
+        "ms": {
+          "isolated": 719.1455000000001,
+          "session": 34.817
+        },
+        "p90": {
+          "isolated": 855.93,
+          "session": 48.668
+        },
+        "medianGain": 95.15855970731931,
+        "bootstrap95": [
+          94.45412947887213,
+          95.67459102065257
+        ],
+        "threshold": true
+      }
+    }
+  },
+  "seed": 300,
+  "pairs": 20,
+  "failures": [],
+  "server": {
+    "name": "rmcp",
+    "version": "3.5.1+native-ae2d98ebd8f01acb",
+    "title": "Native"
+  },
+  "entry": "be8f1661ad06b0934752f7e0ce7b397f6c2c2b36843308fdb5301f50c1d4b39e",
+  "complete": true,
+  "inventory": "aa70807b9708bbeca1a19a9f9c3f4593c5fdda3e934eaf90fd05e9a3de4a87f5",
+  "original": "bea96875a7e6238a3bedd3055142938dd7ef9f1396b84707affaa1c56ddfae07",
+  "procedure": "394ccdb15b279cfdf76823dc5cf1cf200311d004221d167f5b21db93e9dd3094"
+}

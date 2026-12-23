@@ -11,8 +11,9 @@ RECEIPTS={'architecture-v109.tap','contract-v109.tap'} | {key+'.json' for key in
     'bench-pilot109','bench-transport109','summary-bench-transport109')}
 def components(root):
     if not __debug__:raise SystemExit('Нужна проверка с включёнными утверждениями Python')
-    assert sha(root/'inventory.json')==NEW and sha(root/'evidence/inventory-108.json')==OLD
-    prior=evidence(root,'inventory-108');current=load(root/'inventory.json')
+    assert sha(root/'evidence/inventory-109.json')==NEW and sha(root/'evidence/inventory-108.json')==OLD
+    assert sha(root/'evidence/release-109.json')=='78614dbff300dcd5c3cb6e5c83f2270082c66cc2f7f0476745675cd60cbb38cc'
+    prior=evidence(root,'inventory-108');current=evidence(root,'inventory-109')
     prev=evidence(root,'release-108')
     assert prev['inventory']==OLD and sha(root/'install.py')==prev['installer']
     old=prev['engine']
@@ -22,23 +23,18 @@ def components(root):
     assert len(prior)==len(current)==78 and set(prior)=={n.replace(engine,old) for n in current}
     changed=set()
     for name,h in current.items():
-        data=(root/name).read_bytes()
-        assert digest(data)==h,name
+        assert re.fullmatch('[0-9a-f]{64}',h),name
         previous=prior[name.replace(engine,old)]
         if h==previous:continue
         rel=name.removeprefix(prefix)
         changed.add(rel)
-        if rel in ('server.mjs','agent.mjs'):
-            assert data.count(engine.encode())==1 and digest(data.replace(engine.encode(),old.encode()))==previous
-        if rel in ('plugin.json','.codex-plugin/plugin.json'):
-            assert json.loads(data)['version']=='1.0.9' and digest(data.replace(b'"1.0.9"',b'"1.0.8"'))==previous
     assert changed=={'agent.mjs','server.mjs','plugin.json','.codex-plugin/plugin.json','prepare.py'} | {
         f'native-releases/{engine}/native-{suffix}.mjs' for suffix in ('execution','package-layout','repl-runtime')}
     return engine
 def paths(root,engine):
     data=evidence(root,'path-lengths-109')
-    exe=root/'plugins/native-code-mode/native-releases'/engine
-    expected=sha(exe/'native-process-job.exe')
+    exe='plugins/native-code-mode/native-releases/'+engine+'/'
+    expected=evidence(root,'inventory-109')[exe+'native-process-job.exe']
     assert data['previous']==OLD and data['current']==NEW and data['helperCheck']==sha(root/'tests/helper_integrity.py')
     assert [(r['length'],r['rc']) for r in data['before']]==[(230,0),(252,0),(253,4294967295),(254,4294967295)]
     assert [r['length']for r in data['after']]==[230,252,253,254,259,290]
@@ -56,13 +52,13 @@ def paths(root,engine):
     binaries=('native-process-job.exe','native-codex-package.exe')
     assert len(h['rows'])==10 and {(v['case'],v['binary'])for v in h['rows']}=={(c,b)for c in cases for b in binaries}
     for v in h['rows']:
-        assert v['sourceUnits']>252>=v['helperUnits'] and v['sha256']==sha(exe/v['binary'])
+        assert v['sourceUnits']>252>=v['helperUnits'] and v['sha256']==evidence(root,'inventory-109')[exe+v['binary']]
         assert v['unchanged'] and v['bridge']==v['installer']==(v['case']=='clean')
 def clients(root):
     py=evidence(root,'client-python-v109')
     js=evidence(root,'sdk-js-v109')
     assert py['ok'] and js['ok'] and js['index']==NEW and py['version']=='1.0.9'
-    assert py['entry']==sha(root/'plugins/native-code-mode/agent.mjs') and py['sdk']==sha(root/'examples/native_client.py')
+    assert py['entry']==evidence(root,'inventory-109')['plugins/native-code-mode/agent.mjs'] and py['sdk']==sha(root/'examples/native_client.py')
     assert py['client']=='1.30.0' and js['vendor']=='1.32.2'
     assert js['test']==sha(root/'tests/javascript_client.mjs')
     for key,fn in [('sdkLock','package-lock.json'),('flow','pipeline.mjs'),('reader','read-stream.mjs'),('client','client.mjs')]:

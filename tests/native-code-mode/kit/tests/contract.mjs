@@ -22,12 +22,17 @@ test('session rules in the advertised tool include cwd, interpreter and script l
   const input={name:'js',description:'',inputSchema:{type:'object',properties:{title:{},code:{},output_format:{description:''}},required:['code']}};
   assert.deepEqual(addInlineLanguageOptions(input,executionTools),['python','powershell','bun']);
   const {properties}=input.inputSchema;
-  assert.deepEqual(properties.mode.enum,['session','isolated']);
-  for(const key of ['cwd','interpreter','mode: session']){
-    assert(input.description.includes(key));
+  assert.deepEqual(properties.mode.enum,['session','isolated','detached']);
+  for(const key of ['cwd','interpreter']){
+    assert(properties[key]);
     assert(properties.mode.description.includes(key));
   }
-  assert.match(properties.mode.description,/script files always run separately/i);
+  assert.match(input.description,/interpreter.*300 idle seconds.*restart.*warning.*mode: detached/i);
+  assert.match(properties.args.description,/separate Node modules/);
+  assert.match(properties.yield_after_ms.description,/script files, separate Node modules/);
+  assert.match(properties.mode.description,/default session.*chat.*permissions.*300 s idle/i);
+  assert.match(properties.mode.description,/detached.*job_id.*cancellation.*disconnect/i);
+  assert.match(properties.script_path.description,/chat session.*separate worker/i);
   assert.equal(properties.wait_ms.maximum,15000);
   assert.equal(properties.wait_ms.minimum,0);
   assert.match(properties.title.description,/including waits and reads/);
@@ -140,7 +145,7 @@ test('17 · a settled group gets a collective caption, only for complete and con
     assert.equal(caption({entries:[part(1),entry]}),undefined);
 });
 test('18 · shared-connection caps never evict a live kernel or charge other chats to a single owner', async()=>{
-  const {createLanguageSessions,CONNECTION_CAPACITY}=await load('native-language-sessions');
+  const {createLanguageSessions,CONNECTION_CAPACITY,residentCapacity}=await load('native-language-sessions');
   const {PassThrough}=await import('node:stream');
   const {EventEmitter}=await import('node:events');
   let created=0,live=0;
@@ -157,7 +162,10 @@ test('18 · shared-connection caps never evict a live kernel or charge other cha
     return {child};
   };
   assert.throws(()=>createLanguageSessions(start,0));
-  const sessions=createLanguageSessions(start);
+  // Exercise the same refusal, reset and preservation at both capacity levels.
+  for(const cap of [CONNECTION_CAPACITY,residentCapacity(38*2**30,11*2**30)]){
+  created=0;
+  const sessions=createLanguageSessions(start,cap);
   const launch=(owner,dir=0)=>sessions.run('python',{code:'pass',timeout_ms:2000},[],{thread:owner,scope:owner},'python','d'+dir);
   const output=async cell=>{
     const chunks=[];
@@ -169,20 +177,21 @@ test('18 · shared-connection caps never evict a live kernel or charge other cha
   try{
     for(let i=0;i<12;i++) assert.equal(await output(launch('a',i)),i+1);
     assert.throws(()=>launch('a',12),/чате.*12.*isolated/);
-    for(let i=0;i<CONNECTION_CAPACITY-12;i++) assert.equal(await output(launch('b'+i)),i+13);
-    assert.equal(live,32);assert.equal(created,32);
-    assert.throws(()=>launch('c'),/подключении.*32.*isolated/);
+    for(let i=0;i<cap-12;i++) assert.equal(await output(launch('b'+i)),i+13);
+    assert.equal(live,cap);assert.equal(created,cap);
+    assert.throws(()=>launch('c'),new RegExp('подключении.*'+cap+'.*Код не выполнялся.*Открытые сеансы сохранены'));
     assert.equal(await output(launch('a')),1);
     assert.equal(await output(launch('b0')),13);
     assert.equal(await sessions.reset('a','python','python','d3'),true);
-    assert.equal(live,31);
-    assert.equal(await output(launch('c')),33);
+    assert.equal(live,cap-1);
+    assert.equal(await output(launch('c')),cap+1);
     assert.equal(await output(launch('a')),1);
     await sessions.authorize({thread:'b0',scope:'updated'});
-    assert.equal(live,31);
+    assert.equal(live,cap-1);
     assert.equal(await output(launch('b1')),14);
   }finally{await sessions.close()}
   assert.equal(live,0);
+  }
 });
 test('19 · reserve embedded image geometry with a bounded read and reject unusable headers',()=>{
   const fragment=lib.slice(lib.indexOf('function thumbnailDimensions('),lib.indexOf('function recordedMedia('));

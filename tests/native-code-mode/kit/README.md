@@ -1,8 +1,10 @@
 # Native и Code Mode
 
-**Версия 1.0.9 для Windows x64.** [Итоги испытаний](docs/release-1.0.9.md) · [Установка из маркетплейса](../../../plugins/native-code-mode/README.md) · [Как выбрать маршрут](docs/decisions.md) · [Подключение другого агента](docs/clients.md)
+**Версия 1.0.10 для Windows x64.** [Итоги испытаний](docs/release-1.0.10.md) · [Установка из маркетплейса](../../../plugins/native-code-mode/README.md) · [Как выбрать маршрут](docs/decisions.md) · [Подключение другого агента](docs/clients.md)
 
 **Один плагин для запуска Node.js, Python, PowerShell и Bun из чата.** Native выполняет код, сохраняет состояние живого сеанса, обслуживает фоновые задачи и показывает результат. Штатный Code Mode клиента объединяет Native и другие инструменты, например чтение файла и два вызова инженерного MCP. В Codex App плагин добавляет русский навык **Inline запуск кода** и две панели, Native и Code Mode.
+
+Для расчёта в несколько шагов выберите постоянное имя сеанса. Две независимые ветви одного языка могут работать одновременно в разных процессах. Для обмена между языками сохраните значение под именем и передайте его следующему вызову. [Рабочий пример Python → Node.js](../../../plugins/native-code-mode/skills/native-execution/references/runtimes.md#обмен-данными).
 
 [Установка и откат](docs/install.md) · [Примеры](docs/usage.md) · [Схема системы](docs/architecture.md) · [Контроль данных](docs/data.md) · [Диагностика](docs/troubleshooting.md) · [Испытания](docs/testing.md) · [Сравнения скорости](docs/benchmarks.md) · [83 условия приёмки](docs/acceptance.md) · [Пределы вычислений](docs/computability.md)
 
@@ -57,11 +59,11 @@ python -I -B .\install.py verify
 
 | Что проверить | Где смотреть |
 |---|---|
-| Логика и границы компонентов | [Архитектура](evidence/architecture-v109.tap) и [контракты](evidence/contract-v109.tap) |
-| Сеансы и действия внешнего клиента | [Восемь чатов](evidence/pressure-v107.json), [дочерние потоки](evidence/roles-v107.json), [Python SDK](evidence/client-python-v109.json) и [JavaScript SDK](evidence/sdk-js-v109.json) |
-| Визуальный результат 1.0.9 | [Окна Codex](evidence/ui-109.json), [высота](evidence/stability-109.json), [история](evidence/history-109.json), [открытие изображений](evidence/desktop-images-109.json) и [полное чтение](evidence/pages-109.json) |
-| Обновление с 1.0.8 | [Три живых чата и откат](evidence/live-hosts-109.json), [две сессии из каталога](evidence/marketplace-local109.json), [проверка пути профиля](evidence/path-lengths-109.json) |
-| Одиночный вызов и пакет | [Сравнение трёх маршрутов в 1.0.9](evidence/summary-bench-transport109.json), [пределы измерений](docs/benchmarks.md) |
+| Архитектура и контракты | [12 проверок архитектуры](evidence/architecture-v110.tap), [10 контрактов](evidence/contract-v110.tap) и [10 проверок жизненного цикла](evidence/lifecycle-v110.tap) |
+| Переменные, файлы и параллельность | [Два чата](evidence/leases-110.json), [обмен значениями](evidence/exchange-110.json), [временные интервалы и процессы](evidence/parallel_sessions-110.json), [реальные 300 секунд](evidence/lifetime-110.json), [потеря ядер](evidence/resilience-110.json) |
+| Виджет и история 1.0.10 | [39 сцен и 152 вкладки](evidence/ui-110.json), [высота](evidence/stability-110.json), [открытие двух изображений](evidence/desktop-images-110.json), [132 события ввода](evidence/typing-110.json) |
+| Переход с 1.0.9 | [Обновление и откат во время работы](evidence/live-hosts-110.json), [два чата из каталога](evidence/marketplace-local110.json), [клиенты Python](evidence/client-python-v110.json) и [JavaScript](evidence/sdk-js-v110.json) |
+| Время работы | [Три маршрута в 1.0.10](evidence/summary-bench-transport110.json), [прогретые сеансы](evidence/sessions-20.json), [правила сравнения и границы результатов](docs/benchmarks.md) |
 | Переход с 1.0.7 | [Живые сеансы, новые панели и откат](evidence/live-views-108.json), [установка из локального каталога](evidence/marketplace-local108.json) |
 | Вычисления и данные | [240 результатов](evidence/machine-107.json), [последняя страница](evidence/decisive-v107.json) и [отрицательные проверки](evidence/example-pages-v107a.json) |
 | Сравнения | [120 ходов App Server](evidence/summary-bench-transport107.json), [время каждого хода](evidence/bench-transport107.json) и [отдельные исторические группы](docs/benchmarks.md) |

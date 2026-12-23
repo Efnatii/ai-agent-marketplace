@@ -74,7 +74,10 @@ test('02 · routing preserves arguments, identity, code and metadata without int
 });
 test('03 · ambiguous input, unrecognized script or disguised interpreter fails before spawn',()=>{
   for(const spec of [{language:'unsupported',code:'x'},{language:'powershell'},{script_path:'x.unknown'},{code:'x',script_path:'x.mjs'},
-     {code:'x',script_path:'x.py'},{code:'x',mode:'isolated'},{yield_after_ms:1,code:'1'}])assert(route.inlineLanguageInvocation(call(spec))?.error);
+     {code:'x',script_path:'x.py'},{code:'x',mode:'unknown'},{yield_after_ms:1,code:'1'},
+     {code:'1',script_path:'x.mjs',mode:'detached'}])assert(route.inlineLanguageInvocation(call(spec))?.error);
+  for(const mode of ['isolated','detached'])assert.equal(route.inlineLanguageInvocation(call({code:'console.log(42)',mode})).runScript,true);
+  assert.equal(route.inlineLanguageInvocation(call({code:'nodeRepl.write(42)',mode:'session'})),undefined);
 });
 test('04 · job controls cannot be mistaken for code or a new interpreter',()=>{
   const job_id=randomUUID();

@@ -1,4 +1,4 @@
-"""Check a recorded catalog installation against this checkout. No profile, app launch, or network."""
+"""Check the 1.0.9 record against its archived inventory and the current payload separately."""
 from pathlib import Path
 import hashlib, json, math, statistics
 HERE=Path(__file__).resolve().parent
@@ -14,15 +14,19 @@ def verify():
     receipt=HERE/'installation-1.0.9.json'
     assert sha(receipt)==RECEIPT
     r=get(receipt)
-    files=get(KIT/'inventory.json')
+    files=get(KIT/'evidence/inventory-109.json')
     pkg={k:h for k,h in files.items()if k.startswith('plugins/')}
-    assert len(pkg)==r['files']==77 and all(sha(REPO/k)==v for k,v in pkg.items())
+    assert len(pkg)==r['files']==77
+    current={k:h for k,h in get(KIT/'inventory.json').items() if k.startswith('plugins/')}
+    active=get(KIT/'evidence/release-110.json')
+    assert active['previous']==r['inventory'] and active['inventory']==sha(KIT/'inventory.json')
+    assert len(current)==83 and all(sha(REPO/k)==v for k,v in current.items())
     index=get(REPO/'.agents/plugins/marketplace.json')
     entry,=[x for x in index['plugins']if x['name']=='native-code-mode']
     assert entry['source']==dict(source='local',path='./plugins/native-code-mode')
     live=r['marketplace']
     assert r['accepted'] and r['version']==live['version']=='1.0.9'
-    assert sha(KIT/'inventory.json')==r['inventory']==live['inventory']
+    assert sha(KIT/'evidence/inventory-109.json')==r['inventory']==live['inventory']
     assert r['active']==get(KIT/'evidence/release-109.json')['engine']
     assert r['earlier']==get(KIT/'evidence/release-108.json')['engine']
     assert r['views']==get(KIT/'evidence/live-hosts-109.json')['calls'][2]['views']
@@ -64,5 +68,5 @@ def verify():
     states=r['measured']['groups']
     assert sorted(sum(states.values(),[]))==r['measured']['ordered']==list(range(1,84))
     assert [len(states[k])for k in ['ok','edge','mixed']]==[64,18,1]
-    print('Подтверждены опись 1.0.9, 26 вызовов из каталога, 12 рабочих вызовов, 9 дочерних и 132 измерения ввода.')
+    print('Сверены 83 файла плагина 1.0.10. Проверка старых 26 вызовов и 132 измерений ввода относится к 1.0.9.')
 if __name__=='__main__':verify()
