@@ -30,3 +30,37 @@ bad('count',lambda q,r,c:c[12].update(calls=1))
 bad('ms',lambda q,r,c:c[5].update(ms=0))
 bad('repeat',lambda q,r,c:c[2].update(receipt=c[0]['receipt']))
 print('Проверены корректная запись и 13 целенаправленных искажений.')
+
+# Проверяем семантику отдельно от отпечатка файла. Иначе любое изменение
+# могло бы остановить тест на контрольной сумме до анализа самих полей.
+if not __debug__:
+    raise SystemExit('Проверки условий требуют запуска без -O.')
+spec=spec_from_file_location('installation',home/'verify_installation.py')
+installed=module_from_spec(spec)
+spec.loader.exec_module(installed)
+record=installed.get(home/'installation-1.0.11.json')
+release=installed.get(home/'kit/evidence/release-111.json')
+installed.verify_receiver(record,release)
+alterations={
+    'Потерян сеанс после установки': lambda r:r['marketplace']['steps'].pop(),
+    'Изменена политика': lambda r:r['installed'].update(policyPreserved=False),
+    'Загружена прежняя версия': lambda r:r['installed'].update(freshConnection='1.0.10'),
+    'Изменена другая схема': lambda r:r['installed'].update(otherSchemasPreserved=False),
+    'Изменение содержит весь исходник': lambda r:r['edits']['checks'][6].update(full=True),
+    'Принята устаревшая версия': lambda r:r['edits']['checks'][13].update(error=False),
+    'Откат вернул неверное число': lambda r:r['edits']['checks'][-1].update(value='540.00'),
+    'Модель вытеснила бесплатный маршрут': lambda r:r['free']['usage'].update(cost=1),
+    'Детали прочитаны до завершения поиска': lambda r:next(e for e in r['kns']['events'] if e['name']=='detail').update(start=0),
+    'PowerShell пропустил параллельное исполнение': lambda r:r['exchange']['overlapMs'].__setitem__(1,0),
+    'Смешаны ветви': lambda r:r['exchange']['flow'][1].update(edited='CHILD3'),
+    'Потерян SDK у субагента': lambda r:r['roles']['nativeAndSdk'][1].__setitem__(1,False),
+    'Время чтения выдано за полный интерфейс': lambda r:r['history'].update(component='gui'),
+}
+for label,mutate in alterations.items():
+    damaged=deepcopy(record)
+    mutate(damaged)
+    if damaged==record:raise RuntimeError('Не сработала подмена. '+label)
+    try:installed.verify_receiver(damaged,release)
+    except AssertionError:continue
+    raise RuntimeError('Проверка пропустила искажение. '+label)
+print('Для рабочего подключения 1.0.11 отклонено',len(alterations),'подмен. Исходная запись прошла проверку.')

@@ -1,0 +1,567 @@
+{
+  "schema": 1,
+  "version": "1.0.11",
+  "commit": "b0d61cdbf65a5f2bff3bf2bb71f3925cbc89ab73",
+  "inventory": "ca09531572f1ae2efe3b77a968ffb832deed0a9d72a337b2f79d2ff814f3cabd",
+  "archive": "3e8ac28e71b8df328934875ae33a46b69d82c5fcdf993e8b4c59f39b68ca8cb0",
+  "previous": "aa70807b9708bbeca1a19a9f9c3f4593c5fdda3e934eaf90fd05e9a3de4a87f5",
+  "engine": "native-2a24616c33fa7e51",
+  "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+  "views": {
+    "native": "4bcfe9931a9b525f1285290945fa5bb687231dab47a54b99e41fa6534bfd460b",
+    "code_mode": "9927c6f510a16fa96d1012285247e70c171e4976775cbf383e1d89e57a4e65ad",
+    "settings": "dbe81bdfd59c5727646a66a54e82264b1c8571908de3fc7f1c6ebe923a8711aa"
+  },
+  "source": "Efnatii/ai-agent-marketplace",
+  "marketplace": {
+    "accepted": true,
+    "files": 85,
+    "checkedAgain": 85,
+    "calls": 26,
+    "sessions": 2,
+    "unchanged": true,
+    "inference": false,
+    "steps": [
+      {
+        "kind": "new",
+        "expected": "A1",
+        "values": [
+          "A1",
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "ok": true
+      },
+      {
+        "kind": "in-place",
+        "expected": "A2",
+        "values": [
+          "A2",
+          "A2",
+          "A2",
+          "A2"
+        ],
+        "ok": true
+      },
+      {
+        "kind": "new",
+        "expected": "B1",
+        "values": [
+          "B1",
+          "B1",
+          "B1",
+          "B1"
+        ],
+        "ok": true
+      },
+      {
+        "kind": "resumed",
+        "expected": "A2",
+        "values": [
+          "A2",
+          "A2",
+          "A2",
+          "A2"
+        ],
+        "ok": true
+      },
+      {
+        "kind": "resumed",
+        "expected": "B2",
+        "values": [
+          "B2",
+          "B2",
+          "B2",
+          "B2"
+        ],
+        "ok": true
+      }
+    ]
+  },
+  "installed": {
+    "complete": true,
+    "changed": [
+      "marketplaces.native-local.source",
+      "mcp_servers.native_js.args"
+    ],
+    "backedUp": 86,
+    "verified": 86,
+    "oldPreserved": true,
+    "controlPreserved": true,
+    "extraArguments": [
+      "code_ref",
+      "edit"
+    ],
+    "policyPreserved": true,
+    "codeModePreserved": true,
+    "otherSchemasPreserved": true,
+    "servers": 19,
+    "methods": 598,
+    "native": 16,
+    "callable": 557,
+    "empty": 2,
+    "grants": 0,
+    "earlierConnection": "1.0.10",
+    "freshConnection": "1.0.11"
+  },
+  "launch": {
+    "provider": "local scripted replies",
+    "inference": false,
+    "calls": [
+      {
+        "phase": 0,
+        "language": "node",
+        "ok": true,
+        "exit": null
+      },
+      {
+        "phase": 0,
+        "language": "python",
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "phase": 0,
+        "language": "powershell",
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "phase": 0,
+        "language": "bun",
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "phase": 1,
+        "language": "node",
+        "ok": true,
+        "exit": null
+      },
+      {
+        "phase": 1,
+        "language": "python",
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "phase": 1,
+        "language": "powershell",
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "phase": 1,
+        "language": "bun",
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "phase": 2,
+        "language": "node",
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "phase": 2,
+        "language": "python",
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "phase": 2,
+        "language": "powershell",
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "phase": 2,
+        "language": "bun",
+        "ok": true,
+        "exit": 0
+      }
+    ]
+  },
+  "edits": {
+    "checks": [
+      {
+        "op": "initial",
+        "target": "check_node",
+        "full": true,
+        "error": false,
+        "version": 1,
+        "value": "21"
+      },
+      {
+        "op": "initial",
+        "target": "order1",
+        "full": true,
+        "error": false,
+        "version": 1,
+        "value": "60.00"
+      },
+      {
+        "op": "initial",
+        "target": "check_powershell",
+        "full": true,
+        "error": false,
+        "version": 1,
+        "value": "63"
+      },
+      {
+        "op": "initial",
+        "target": "check_bun",
+        "full": true,
+        "error": false,
+        "version": 1,
+        "value": "21"
+      },
+      {
+        "op": "initial",
+        "target": "check_typescript",
+        "full": true,
+        "error": false,
+        "version": 1,
+        "value": "0"
+      },
+      {
+        "op": "apply",
+        "target": "check_node_2",
+        "full": false,
+        "error": false,
+        "version": 2,
+        "value": "42"
+      },
+      {
+        "op": "apply",
+        "target": "order1_2",
+        "full": false,
+        "error": false,
+        "version": 2,
+        "value": "540.00"
+      },
+      {
+        "op": "apply",
+        "target": "check_powershell_2",
+        "full": false,
+        "error": false,
+        "version": 2,
+        "value": "42"
+      },
+      {
+        "op": "apply",
+        "target": "check_bun_2",
+        "full": false,
+        "error": false,
+        "version": 2,
+        "value": "42"
+      },
+      {
+        "op": "apply",
+        "target": "check_typescript_2",
+        "full": false,
+        "error": false,
+        "version": 2,
+        "value": "42"
+      },
+      {
+        "op": "show",
+        "target": "order1_2",
+        "full": false,
+        "error": false,
+        "version": 2,
+        "value": null
+      },
+      {
+        "op": "fork",
+        "target": "branch1",
+        "full": false,
+        "error": false,
+        "version": 1,
+        "value": null
+      },
+      {
+        "op": "rerun",
+        "target": "order1_2",
+        "full": false,
+        "error": false,
+        "version": 2,
+        "value": "540.00"
+      },
+      {
+        "op": "apply",
+        "target": "order1",
+        "full": false,
+        "error": true,
+        "version": null,
+        "value": null
+      },
+      {
+        "op": "initial",
+        "target": "oops",
+        "full": true,
+        "error": true,
+        "version": 1,
+        "value": null
+      },
+      {
+        "op": "rollback",
+        "target": "order1_3",
+        "full": false,
+        "error": false,
+        "version": 3,
+        "value": null
+      },
+      {
+        "op": "show",
+        "target": "oops",
+        "full": false,
+        "error": false,
+        "version": 1,
+        "value": null
+      },
+      {
+        "op": "apply",
+        "target": "fixed",
+        "full": false,
+        "error": false,
+        "version": 2,
+        "value": "42"
+      },
+      {
+        "op": "history",
+        "target": "order1",
+        "full": false,
+        "error": false,
+        "version": null,
+        "value": null
+      },
+      {
+        "op": "show",
+        "target": "order1_3",
+        "full": false,
+        "error": false,
+        "version": 3,
+        "value": null
+      },
+      {
+        "op": "show",
+        "target": "branch1",
+        "full": false,
+        "error": false,
+        "version": 1,
+        "value": null
+      },
+      {
+        "op": "rerun",
+        "target": "order1_3",
+        "full": false,
+        "error": false,
+        "version": 3,
+        "value": "60.00"
+      }
+    ],
+    "ansiVerified": 4,
+    "staleWriteRejected": true,
+    "syntaxErrorRestored": true
+  },
+  "free": {
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "provider": "Nvidia",
+    "route": "openrouter/free",
+    "service": "standard",
+    "fingerprint": "7b190c8cc4ffd23a5a0e0604810e1116bfaabda7f7305a693df6b61c43f6a8aa",
+    "inputBytes": 4248,
+    "headersMs": 3266.0,
+    "totalMs": 7906.0,
+    "http": 200,
+    "finish": "tool_calls",
+    "case": "Python synthetic 5 lines",
+    "tools": 1,
+    "usage": {
+      "prompt_tokens": 1483,
+      "completion_tokens": 465,
+      "total_tokens": 1948,
+      "cost": 0
+    },
+    "chose": "edit",
+    "matches": true
+  },
+  "kns": {
+    "replayedModelChoice": true,
+    "events": [
+      {
+        "name": "rg",
+        "start": 0,
+        "end": 216,
+        "bytes": 43
+      },
+      {
+        "name": "catalog",
+        "start": 0,
+        "end": 1081,
+        "bytes": 6365
+      },
+      {
+        "name": "sdk",
+        "start": 0,
+        "end": 1847,
+        "bytes": 28905
+      },
+      {
+        "name": "detail",
+        "start": 1847,
+        "end": 2058,
+        "bytes": 11144
+      }
+    ],
+    "overlapMs": 1081,
+    "pages": 6,
+    "tools": [
+      "js",
+      "kompas3d_read_catalog",
+      "kompas3d_search_catalog",
+      "kompas3d_search_sdk"
+    ],
+    "complete": true
+  },
+  "exchange": {
+    "versionChecks": 34,
+    "distinctWorkers": 2,
+    "reused": true,
+    "overlapMs": [
+      1207,
+      1206
+    ],
+    "initialYield": true,
+    "bytesIntact": true,
+    "keys": 7,
+    "flow": [
+      {
+        "role": "child",
+        "requested": "CHILD1",
+        "intermediate": "CHILD2",
+        "committed": "CHILD3",
+        "edited": "CHILD3",
+        "origin": "role = \"CHILD\""
+      },
+      {
+        "role": "continued",
+        "requested": "ROOT1",
+        "intermediate": "ROOT2",
+        "committed": "ROOT3",
+        "edited": "ROOT3",
+        "origin": "role = \"ROOT\""
+      }
+    ]
+  },
+  "roles": {
+    "paths": [
+      "new",
+      "child",
+      "continued"
+    ],
+    "scripted": true,
+    "skill": "9f75496769c9867437f1c1addb1b461d352c26767c0ddaf1ab61a037ebb7d13c",
+    "nativeAndSdk": [
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ]
+    ],
+    "results": [
+      {
+        "role": "new",
+        "values": [
+          "ROOT1",
+          "ROOT1",
+          "ROOT1",
+          "ROOT1"
+        ]
+      },
+      {
+        "role": "child",
+        "values": [
+          "CHILD1",
+          "CHILD1",
+          "CHILD1",
+          "CHILD1"
+        ]
+      },
+      {
+        "role": "child",
+        "values": [
+          "CHILD2",
+          "CHILD2",
+          "CHILD2",
+          "CHILD2"
+        ]
+      },
+      {
+        "role": "continued",
+        "values": [
+          "ROOT2",
+          "ROOT2",
+          "ROOT2",
+          "ROOT2"
+        ]
+      }
+    ],
+    "granted": 0
+  },
+  "history": {
+    "component": "reader only",
+    "bytes": 5297031448,
+    "samples": [
+      8.37,
+      4.7,
+      4.85,
+      5.43,
+      4.97,
+      5.45,
+      5.33,
+      4.74,
+      4.29,
+      4.15,
+      4.59,
+      6.26,
+      4.65,
+      5.07,
+      4.89,
+      4.28,
+      5.32,
+      4.05,
+      4.12,
+      4.76
+    ],
+    "medianMs": 4.805,
+    "p90Ms": 5.45,
+    "previous": true
+  },
+  "evidenceSha256": {
+    "release-111": "e5629cc12a6b427ad12d0670fd0a7ca77febe7cbac0b81ea771a1d17189dada4",
+    "app-server-before111": "0d64bcef1bda0bf1f1ce55970e210be290726941ecf623948d9cc97f7faaaf84",
+    "app-server-after111": "0d888ff2878204f082c47f8763b7f9f976cdfba6921f25b8ba8cbd9f8d74e1aa",
+    "receiver-install-111": "8bd52d27917f6da6bc041d164a5dc48095d6dffbe18f26dbfb6776f2c615ee0a",
+    "marketplace-remote111": "9fcf4b3ee2af3992b0639349b7e8b87e6778ede8bb9d8d24dfb2ac3d3e18e05b",
+    "free-edit-choice111": "9c1e99603e57eb12dc740b7db56e14bfa68645bcaeaf5aafc16517a7ba8c4e99",
+    "working-turn111": "51b268ee91d77d92636c948e4671aaeaade584faa60b422724ba357c9c4220a3",
+    "working-edits111b": "7fda66a72b212c39ea34461b597cdc8cd4a8a6a6b8ec7eb610e8ada52beca8fe",
+    "working-kns111": "c44e55675bb71303ee60dca633be669f26aff3b73653cc10dff7fd85bc0e0cf1",
+    "working-transfer111b": "fe950fcda681eef763e555f18bb5828ced9b7561e1bfe5deae86f4badae64778",
+    "exchange-installed111": "eb2f4dba0823492b08d2cd47ed02d1888838623e015ac1974069a8393cc07d3c",
+    "receiver-roles-A111": "27c9d72d39b9c489e78ece212406142a24f336349ed8aa7133929bed443f3201",
+    "role-catalog-B111": "eba9f343f783805879fc0c2b25031898be8d15103ababc97dd0680fb040a521f",
+    "role-exchange-D111": "ff78771f5e79201985e77dfad6402f028c032bd3529dc5b6048409a294ba3526",
+    "history-live": "4231e105d9a173e11af03c5760b11023330f0c6df006cd8d4c5fe869794106e2"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "version": "1.0.11",
+  "inventory": "ca09531572f1ae2efe3b77a968ffb832deed0a9d72a337b2f79d2ff814f3cabd",
+  "source": "cbd71f6423b3383cf1c76df2b3656a572bb4ce2ee67f4501b9740a3a3c0ea0f7",
+  "driver": "b892a0f80ddfc00e3518fee82058eb8e75ed7b820fcc61a5ab023045b1fcd0f0",
+  "example": "11648239fce510b1965779de9d6948ffe14b2a37617f7fde47ecd03da6dda204",
+  "inputs": {
+    "csv": "10acf91dfb1ca82eaee1c42a709b8526c38ffc5c62dd42c081b40838e4aafee3",
+    "aux": "b5f19491fb4f22d187d0f8e724181b46f8dba3e7bdd6387396e4160d4ad95c14"
+  },
+  "local": {
+    "result": {
+      "page": 10,
+      "key": "DOOR_SERVICE",
+      "position": "SQ-S",
+      "quantity": null,
+      "aux": "ON",
+      "blocked": "QF3 CLOSE"
+    },
+    "reportSheet": 2,
+    "row": 100,
+    "bytes": 56761,
+    "checked": 11,
+    "callbacks": [
+      2,
+      2,
+      0
+    ],
+    "mismatchRejected": true,
+    "exactSnapshotReused": true,
+    "originalsIntact": true,
+    "inference": false
+  },
+  "historical": {
+    "receipt": "0131e20190f309e7b2a40053969151a1e5550dc63114441939810bbb5fcd34d8",
+    "statistics": {
+      "matched": 28,
+      "length": 4,
+      "http502": 1,
+      "wrongState": 7
+    },
+    "relabelled": false
+  }
+}

@@ -199,7 +199,118 @@ def verify_transfers(record):
     assert [t.get('load_values') for t in last['calls']] == [None, ['price'], ['reserve'], ['cost']]
 
 
+def verify_receiver(r,release):
+    """Recheck the published observations independently of the local deployment."""
+    assert r['schema']==1 and r['version']==release['version'] and r['engine']==release['engine']
+    assert r['inventory']==release['inventory'] and r['previous']==release['previous']
+    assert r['commit']=='b0d61cdbf65a5f2bff3bf2bb71f3925cbc89ab73'
+    assert r['archive']=='3e8ac28e71b8df328934875ae33a46b69d82c5fcdf993e8b4c59f39b68ca8cb0'
+    assert r['source']=='Efnatii/ai-agent-marketplace'
+    sources=r['evidenceSha256']
+    assert sources['release-111']==sha(KIT/'evidence/release-111.json')
+    assert all(len(v)==64 and int(v,16)>0 for v in sources.values())
+    inventory=get(KIT/'inventory.json')
+    files={k:v for k,v in inventory.items() if k.startswith('plugins/native-code-mode/')}
+    assert len(files)==85 and all(sha(REPO/k)==v for k,v in files.items())
+    assert r['views']==get(KIT/'evidence/live-hosts-111.json')['calls'][2]['views']
+    remote=r['marketplace']
+    assert remote['accepted'] and remote['unchanged'] and not remote['inference']
+    assert remote['files']==remote['checkedAgain']==len(files)
+    assert remote['sessions']==2 and remote['calls']==26 and len(remote['steps'])==5
+    assert [t['expected'] for t in remote['steps']]==['A1','A2','B1','A2','B2']
+    assert all(t['ok'] and t['values']==[t['expected']]*4 for t in remote['steps'])
+    local=r['installed']
+    assert local['extraArguments']==['code_ref','edit']
+    assert local['earlierConnection']=='1.0.10' and local['freshConnection']==r['version']
+    assert local['changed']==['marketplaces.native-local.source','mcp_servers.native_js.args']
+    assert local['backedUp']==local['verified']==len(inventory)
+    assert all(local[k] for k in ('complete','oldPreserved','controlPreserved','policyPreserved','codeModePreserved','otherSchemasPreserved'))
+    assert 0<local['empty']<local['servers'] and 0<local['native']<local['callable']<=local['methods']
+    a=r['launch']
+    assert not a['inference'] and len(a['calls'])==12
+    langs=['node','python','powershell','bun']
+    for phase in range(3):
+        calls=[t for t in a['calls'] if t['phase']==phase]
+        assert sorted(t['language']for t in calls)==sorted(langs)
+        assert all(t['ok'] and t['exit']in (None,0) for t in calls)
+    edits=r['edits']
+    rows=edits['checks']
+    assert len(rows)==22 and all(x['full']==(x['op']=='initial')for x in rows)
+    assert edits['ansiVerified']==4 and edits['staleWriteRejected'] and edits['syntaxErrorRestored']
+    assert [(t['op'],t['target'])for t in rows if t['error']]==[('apply','order1'),('initial','oops')]
+    assert [t['value']for t in rows[:10]]==['21','60.00','63','21','0','42','540.00','42','42','42']
+    assert [t['version']for t in rows[:10]]==[1]*5+[2]*5
+    assert [t['op'] for t in rows[10:]]==['show','fork','rerun','apply','initial','rollback','show','apply','history','show','show','rerun']
+    assert [(rows[i]['value'],rows[i]['version'])for i in [12,17,21]]==[('540.00',2),('42',2),('60.00',3)]
+    free=r['free']
+    assert free['route']=='openrouter/free' and free['service']=='standard' and free['usage']['cost']==0
+    assert free['http']==200 and free['tools']==1 and free['chose']=='edit' and free['matches']
+    assert free['usage']['prompt_tokens']+free['usage']['completion_tokens']==free['usage']['total_tokens']
+    kns=r['kns']
+    assert kns['replayedModelChoice'] and kns['pages']==6 and kns['complete']
+    assert set(kns['tools'])=={'js','kompas3d_search_catalog','kompas3d_search_sdk','kompas3d_read_catalog'}
+    ev={t['name']:t for t in kns['events']}
+    assert len(ev)==4 and all(e['end']>=e['start'] and e['bytes']>0 for e in ev.values())
+    assert ev['detail']['start']>=max(ev[t]['end']for t in ('rg','catalog','sdk'))
+    assert kns['overlapMs']==min(ev[t]['end'] for t in ('catalog','sdk'))-max(ev[t]['start'] for t in ('catalog','sdk'))>0
+    ex=r['exchange']
+    assert ex['versionChecks']==34 and ex['distinctWorkers']==2 and ex['reused']
+    assert len(ex['overlapMs'])==2 and min(ex['overlapMs'])>0 and ex['keys']==7
+    assert ex['initialYield'] and ex['bytesIntact'] and len(ex['flow'])==2
+    for entry,role,stem in zip(ex['flow'],['child','continued'],['CHILD','ROOT']):
+        assert entry['role']==role and entry['origin']=='role = "'+stem+'"'
+        assert entry['requested']==stem+'1' and entry['intermediate']==stem+'2'
+        assert entry['edited']==entry['committed']==stem+'3'
+    roles=r['roles']
+    assert roles['paths']==['new','child','continued'] and roles['scripted']
+    assert roles['skill']==files['plugins/native-code-mode/skills/native-execution/SKILL.md']
+    assert local['grants']==roles['granted']==0 and roles['nativeAndSdk']==[[True,True]]*3
+    assert [x['values'] for x in roles['results']]==[[v]*4 for v in ('ROOT1','CHILD1','CHILD2','ROOT2')]
+    h=r['history']
+    assert h['component']=='reader only' and len(h['samples'])==20 and h['previous'] and h['bytes']>0
+    assert min(h['samples'])>0 and round(statistics.median(h['samples']),3)==h['medianMs']
+    assert sorted(h['samples'])[math.ceil(len(h['samples'])*.9)-1]==h['p90Ms']
+
+
+def verify_pages(release):
+    """Keep the report sheet apart from the ten-row page used in the older decision task."""
+    record=HERE/'evidence/pages-installed-111.json'
+    assert sha(record)=='68f0f2e7e007447470e45bc90cddaa7ffa10e23743e483b6ad9ac7c9f04b4a51'
+    r=get(record)
+    assert r['version']==release['version'] and r['inventory']==release['inventory']
+    assert r['example']==sha(KIT/'examples/pages-in-code-mode.js')
+    h=HERE/'evidence/live-pairs-110.json'
+    original=get(h)['series']['e7']
+    history=r['historical']
+    assert history['receipt']==sha(h) and not history['relabelled']
+    sample=get(KIT/'evidence/pairs-111.json')
+    assert r['inputs']==original['pinned']['inputs']==sample['pinned']['inputs']['e7-before']['files']==sample['pinned']['inputs']['e7-after']['files']
+    current=r['local']
+    assert not current['inference'] and current['originalsIntact']
+    assert current['result']==get(HERE/'evidence/derived-e7-110.json')['check']['actual']
+    assert current['callbacks']==[2,2,0] and current['mismatchRejected'] and current['exactSnapshotReused']
+    assert current['reportSheet']==math.ceil(current['row']/50) and current['result']['page']==math.ceil(current['row']/10)
+    assert current['result']['quantity'] is None and current['checked']==11
+    steps=[t for block in sample['trials'] if block['case']=='e7' for t in block['turns']]
+    assert len(steps)==40 and all(t['passed'] and t['amount']==current['bytes'] and t['last']==current['row'] and t['aux']==current['result']['aux'] and t['position']==current['result']['position'] for t in steps)
+    ops=[t for row in original['observations'] for t in row['turns']]
+    assert len(ops)==len({t['raw'] for t in ops})==40 and len({t['question']for t in ops})==1
+    groups=dict(matched=0,http502=0,length=0,wrongState=0)
+    for trial in ops:
+        endpoint=trial['endpoint']
+        if trial['accepted']:
+            assert not trial['wrongFields']
+            groups['matched']+=1
+        elif endpoint['http']==502:groups['http502']+=1
+        elif endpoint['finish']=='length':groups['length']+=1
+        else:
+            assert endpoint['http']==200 and 'aux' in trial['wrongFields']
+            groups['wrongState']+=1
+    assert groups==history['statistics']==dict(matched=28,http502=1,length=4,wrongState=7)
+
+
 def verify():
+    if not __debug__:raise SystemExit('Нужна проверка без -O.')
     release=get(KIT/'evidence/release-111.json')
     assert release['inventory']==sha(KIT/'inventory.json')=='ca09531572f1ae2efe3b77a968ffb832deed0a9d72a337b2f79d2ff814f3cabd'
     assert release['previous']==sha(KIT/'evidence/inventory-110.json')
@@ -209,7 +320,11 @@ def verify():
     assert probe['inventory']==release['inventory'] and probe['version']==release['version']
     assert probe['accepted'] and probe['files']==probe['checkedAgain']==85 and probe['calls']==26
     assert probe['unchanged'] and probe['sessions']==2 and not probe['inference']
-    print('Сверены текущие файлы 1.0.11, установка из каталога и опись 40 подтверждений.')
+    receipt=HERE/'installation-1.0.11.json'
+    assert sha(receipt)=='b55d6449cef2b3235b85d346c7edc379c1bdcb4f814e31b833a4cbedc7787594'
+    verify_receiver(get(receipt),release)
+    verify_pages(release)
+    print('Сверены файлы 1.0.11, установка из GitHub, рабочее подключение, 22 операции с кодом и 40 подтверждений поставки.')
     check('1.0.9',109,RECEIPT,'de7e7f69368af4c8211e2f3b8b7eb0da42c01b1b55f35b33f6e1b07ed8f25c8d')
     record=check('1.0.10',110,'da61afba9c21551e36c029b057513a5fb1674802c47ae9a45ff767dc41be26e7','c00cb6240fe906e2328c6f2588fc388c0adc323fa5efc41a886fc2ed2365bb97')
     verify_latest(record)
