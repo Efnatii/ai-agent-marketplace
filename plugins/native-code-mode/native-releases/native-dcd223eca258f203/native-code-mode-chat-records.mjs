@@ -991,6 +991,12 @@ async function recoverCellWaits(lines, thread, cell, retainedParents, watchKey) 
   // The initial widget can precede both the reads and a subsequent execution.
   // Save references only, scoped to a completed cell and its original watch.
   const following = new Map();
+  // Older single-result snapshots only flushed failures, pages and waits.
+  // Recover the missing suffix from exact completed child IDs in the same
+  // sealed cell. Do not copy output, resolve unscoped calls or infer parents.
+  const tail = new Map();
+  let legacyAnchor;
+  let ambiguousAnchor = false;
   // The frozen widget may contain just the initial background call. The scan
   // runs backwards, so stop collecting as soon as we reach its exact item.
   let pendingOwner;
@@ -1013,6 +1019,26 @@ async function recoverCellWaits(lines, thread, cell, retainedParents, watchKey) 
     --order;
     const sameCell = cell.complete && recorded.parent === cell.itemId &&
       result?._meta?.['native-execution/code-mode-parent'] === cell.itemId;
+    if (sameCell && ['completed','failed'].includes(item.status) && Array.isArray(result.content)) {
+      const key = result._meta['native-execution/failure-watch'];
+      if (key) {
+        const batch = result._meta['native-execution/latest-batch'];
+        const indices = batch?.cellGroups?.find(g => g.id === cell.itemId)?.indices ??
+          (!batch?.cellGroups && batch?.parts?.length === 1 ? [0] : []);
+        if (legacyAnchor || key !== watchKey) ambiguousAnchor = true;
+        if (key === watchKey && !batch?.tracksContinuations && !batch?.key &&
+            Array.isArray(indices) && indices.length === 1 && indices[0] === batch?.current &&
+            Number.isSafeInteger(batch?.parts?.[indices[0]]) && !recordedInvocationFailed(item,result)) {
+          legacyAnchor = recorded.itemId;
+        }
+      } else if (!legacyAnchor && recorded.title && tail.size < 32 &&
+                 (item.tool === 'js' || inlineLanguages.has(item.tool) ||
+                  (isNativeJobFollowUp(item) && item.arguments?.job_id === recorded.recordedJobId &&
+                   (item.arguments.action === 'cancel' || descriptiveTitle(item.arguments.title))))) {
+        tail.set(recorded.itemId, {id:recorded.itemId,order,title:recorded.title,
+          failed:recordedInvocationFailed(item,result),afterAnchor:true});
+      }
+    }
     const control = isNativeJobFollowUp(item) && item.arguments?.job_id === recorded.recordedJobId &&
       terminalJobStates.has(recorded.jobState) && (item.arguments?.action === 'cancel' ||
         (typeof item.arguments?.title === 'string' && item.arguments.title.trim() &&
@@ -1128,6 +1154,9 @@ async function recoverCellWaits(lines, thread, cell, retainedParents, watchKey) 
   }
   const recoveredBranches = completePeers && host && savedBranchReferences(cell, host, peers);
   const extra = recoveredBranches?.length ? {recoveredBranches} : {};
+  if (legacyAnchor && !ambiguousAnchor && tail.size && !tail.has(legacyAnchor)) {
+    extra.recoveredBranches = [...tail.values()].reverse();
+  }
   if (watchedWait && reading.readingTitle !== undefined) extra.savedPageTitle = readingGroupTitle(reading);
   else if (reportTitle) extra.savedPageTitle = reportTitle;
   if (!validAnchor) return {entries:[], settledWaits:[], ...extra};

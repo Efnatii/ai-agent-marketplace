@@ -148,14 +148,18 @@ def integration(root,engine):
 def screen(root,revision='111',inventory=NEW,engine=ENGINE):
     u=evidence(root,'ui-'+revision)
     trials=u['trials'];scenes=u['scenes']
-    assert u['inventory']==inventory and u['engine']==engine and len(trials)==11 and len(scenes)==39
+    fixed=revision=='113'
+    assert u['inventory']==inventory and u['engine']==engine and len(trials)==(12 if fixed else 11) and len(scenes)==39
     for a in trials+[evidence(root,'desktop-images-'+revision)]:
         assert a['inventory']==inventory and u['app']==a['app'] and a['engine']==engine
         assert all(a[k]for k in ('isolated','focusUnchanged','signed','historyIntact','processMatched'))
-    assert sum(len(a['tabs']) for a in scenes.values())==152
+    tab_count=sum(len(a['tabs']) for a in scenes.values())
+    assert tab_count==(154 if fixed else 152)
     assert scenes['prefs']['panel']=='Настройки Native' and scenes['code-mode']['panel']=='Code Mode'
     # Peak is the measured visible-frame count, including transitions between tabs.
-    peaks={'timeout':0,'absent':0,'code-mode':2,'prefs':{'111':2,'112':1}[revision]}
+    peaks={'timeout':0,'absent':0,'code-mode':2,'prefs':{'111':2,'112':1,'113':2}[revision]}
+    if fixed:
+        assert scenes['prefs']['previousBeforeNavigation']==1 and scenes['prefs']['loadedFramePeak']==1
     for k,x in scenes.items():
         assert x['name']==k and x['framePeak']==peaks.get(k,1),k
         assert x['image']['width']>200 and x['image']['height']>50
@@ -176,7 +180,11 @@ def screen(root,revision='111',inventory=NEW,engine=ENGINE):
     assert scenes['first-failed']['tabs'][1]['red'] and scenes['cold-view']['panel']=='Code Mode'
     assert scenes['images']['tabs'][-1]['images']==2 and scenes['image-text']['tabs'][-1]['images']==1
     assert scenes['follow']['calls']==['completed']*4
-    assert len(scenes['exchange']['tabs'])==5 and all(len(scenes['pair-'+name]['tabs'])==3 for name in ('node','py','ps','bun'))
+    assert len(scenes['exchange']['tabs'])==(6 if fixed else 5) and all(len(scenes['pair-'+name]['tabs'])==3 for name in ('node','py','ps','bun'))
+    if fixed:
+        assert scenes['exchange']['initialSelected']==['Вывести итог']
+        assert scenes['cancel']['initialSelected']==['Проверить состояние после запроса отмены']
+        assert len(scenes['cancel']['tabs'])==3
     assert len(u['motion'])==11 and all(x['peak']==1 and x['frames']>0 for x in u['motion'])
     for a in u['motion']:
         # A different conversation can occupy the very first frame before its successor opens.
@@ -197,7 +205,7 @@ def screen(root,revision='111',inventory=NEW,engine=ENGINE):
     stable=evidence(root,'stability-'+revision)
     assert stable['rel']==engine and not stable['errors'] and stable['idle']['sizeChanges']==0
     assert len(stable['observations'])==17 and all(t['stable']for t in stable['observations'])
-    print('39 сцен, 152 вкладки, 97 старых строк, 132 события ввода. Два первых отказа видны только в строках клиента.')
+    print(f'39 сцен, {tab_count} вкладок, 97 старых строк, 132 события ввода. Два первых отказа видны только в строках клиента.')
 
 def source(root):
     tests=root/'tests'

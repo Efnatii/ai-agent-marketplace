@@ -1,0 +1,243 @@
+{
+  "version": "1.0.11",
+  "engine": "native-2a24616c33fa7e51",
+  "inventory": "ca09531572f1ae2efe3b77a968ffb832deed0a9d72a337b2f79d2ff814f3cabd",
+  "skillInjected": false,
+  "schema": "9c9567904d49dd083f2f43e07c95a3abafe590820eeb0a8b4eb83cb249f65251",
+  "prompt": "Выполни готовый фрагмент одним вызовом Native. Выбери среду по синтаксису, передай исходный текст дословно. Файл создавать не надо. Дай вызову короткий русский заголовок.\n\n",
+  "asked": 4,
+  "matched": 4,
+  "verbatim": 4,
+  "valid": 3,
+  "expected42": 4,
+  "rows": [
+    {
+      "case": "python",
+      "program": "from statistics import mean\nprint(int(mean([40, 44])))",
+      "requestTag": "python-d0bd5de7281e73bde7",
+      "response": "ec2f92a57035eb1168189cca05d0a656cf8a17e0849d9a144b6b1a352f95533a",
+      "observed": {
+        "fingerprint": "8513ca39d39ffad04c53ac62eddd67fa6818e6b8c79228511dcb32594495dbfc",
+        "route": "openrouter/free",
+        "service": "standard",
+        "model": "recursive/flint-v1.1:free",
+        "provider": "Recursive",
+        "finish": "tool_calls",
+        "http": 200,
+        "totalMs": 13937.0,
+        "failure": null
+      },
+      "tokens": 3582,
+      "cost": 0,
+      "callCount": 1,
+      "native": true,
+      "keys": [
+        "code",
+        "language",
+        "title"
+      ],
+      "choice": "python",
+      "sourceType": null,
+      "match": true,
+      "verbatim": true,
+      "allowlist": true,
+      "reference": {
+        "codeHash": "32a3545acc2f00554ba8a4137ee43541af8bce9c1ba11130890a0220919dfc71",
+        "spec": "9c9567904d49dd083f2f43e07c95a3abafe590820eeb0a8b4eb83cb249f65251",
+        "inventory": "ca09531572f1ae2efe3b77a968ffb832deed0a9d72a337b2f79d2ff814f3cabd",
+        "exit": 0,
+        "state": "completed",
+        "ok": true,
+        "sample": "42"
+      },
+      "firstCall": {
+        "fields": {
+          "language": "python",
+          "title": "Выполнить Python-фрагмент"
+        },
+        "error": false,
+        "observed": "42",
+        "record": "e00df46d8efe6f242b24994718bafd55e38fbaedbb2a03dce344b13a73281fd0"
+      }
+    },
+    {
+      "case": "powershell",
+      "program": "$values = @(19, 23)\n[Console]::WriteLine(($values | Measure-Object -Sum).Sum)",
+      "requestTag": "powershell-6819a50e6d6965469b",
+      "response": "c1219a27ca6e38176fd7b6d5d02fa6a3cd0779454f99a1abdb9e4680075bb72e",
+      "observed": {
+        "fingerprint": "7d68ec3dece085ace5b59272ef78537db1430a8e44c516f339a7946c68209d45",
+        "route": "openrouter/free",
+        "service": "standard",
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "provider": "Nvidia",
+        "finish": "tool_calls",
+        "http": 200,
+        "totalMs": 17875.0,
+        "failure": null
+      },
+      "tokens": 4190,
+      "cost": 0,
+      "callCount": 1,
+      "native": true,
+      "keys": [
+        "code",
+        "language",
+        "title"
+      ],
+      "choice": "powershell",
+      "sourceType": null,
+      "match": true,
+      "verbatim": true,
+      "allowlist": true,
+      "reference": {
+        "codeHash": "0abe6e7b567b7fdd1dae9767439b80c8a0adea24cca0272790946a9f866d8c6d",
+        "spec": "9c9567904d49dd083f2f43e07c95a3abafe590820eeb0a8b4eb83cb249f65251",
+        "inventory": "ca09531572f1ae2efe3b77a968ffb832deed0a9d72a337b2f79d2ff814f3cabd",
+        "exit": 0,
+        "state": "completed",
+        "ok": true,
+        "sample": "42"
+      },
+      "firstCall": {
+        "fields": {
+          "language": "powershell",
+          "title": "Сумма массива в PowerShell"
+        },
+        "error": false,
+        "observed": "42",
+        "record": "e00df46d8efe6f242b24994718bafd55e38fbaedbb2a03dce344b13a73281fd0"
+      }
+    },
+    {
+      "case": "bun",
+      "program": "const amount: number = 21;\nconsole.log(amount * 2);",
+      "requestTag": "bun-c58e665a14f48108f3",
+      "response": "08f5f0e58f46c0475e263c0fdaf5b7e07d3503e302ae6545977fd82312f8d651",
+      "observed": {
+        "fingerprint": "17e19c10ef0aa06a5be8204edf96cc88fdcc5a7cd5a62fead96d5331bf12f56b",
+        "route": "openrouter/free",
+        "service": "standard",
+        "model": "particle-ai/particle-1:free",
+        "provider": "Particle AI",
+        "finish": "tool_calls",
+        "http": 200,
+        "totalMs": 4219.0,
+        "failure": null
+      },
+      "tokens": 3791,
+      "cost": 0,
+      "callCount": 1,
+      "native": true,
+      "keys": [
+        "code",
+        "language",
+        "preview",
+        "source_type",
+        "stream"
+      ],
+      "choice": "bun",
+      "sourceType": "typescript",
+      "match": true,
+      "verbatim": true,
+      "allowlist": false,
+      "reference": {
+        "codeHash": "acc71e94b92007bc64bfe3b9f90e0633b2652ee4814d2beecb2dfe0b03c5c963",
+        "spec": "9c9567904d49dd083f2f43e07c95a3abafe590820eeb0a8b4eb83cb249f65251",
+        "inventory": "ca09531572f1ae2efe3b77a968ffb832deed0a9d72a337b2f79d2ff814f3cabd",
+        "exit": 0,
+        "state": "completed",
+        "ok": true,
+        "sample": "42"
+      },
+      "firstCall": {
+        "fields": {
+          "language": "bun",
+          "source_type": "typescript",
+          "stream": "stdout",
+          "preview": true
+        },
+        "error": true,
+        "observed": "Код не запускался. Для запуска уберите stream, preview. Для ожидания или чтения уже запущенного задания передайте job_id без code и script_path.",
+        "record": "e00df46d8efe6f242b24994718bafd55e38fbaedbb2a03dce344b13a73281fd0"
+      }
+    },
+    {
+      "case": "node",
+      "program": "nodeRepl.write(String([17, 25].reduce((x, y) => x + y, 0)))",
+      "requestTag": "node-2c80b1c380214f4421",
+      "response": "07205244caa9d0581aa2a9a398371218a2e1ed414aba43e61eadb5cfa2eabb66",
+      "observed": {
+        "fingerprint": "bc0f0a81e6d715318425cc29bd725f311d9d417c458b28297ce9c1091a470a60",
+        "route": "openrouter/free",
+        "service": "standard",
+        "model": "particle-ai/particle-1:free",
+        "provider": "Particle AI",
+        "finish": "tool_calls",
+        "http": 200,
+        "totalMs": 3453.0,
+        "failure": null
+      },
+      "tokens": 3790,
+      "cost": 0,
+      "callCount": 1,
+      "native": true,
+      "keys": [
+        "code",
+        "title"
+      ],
+      "choice": "node",
+      "sourceType": null,
+      "match": true,
+      "verbatim": true,
+      "allowlist": true,
+      "reference": {
+        "codeHash": "33def3c9b93d75275ea3a30930f5b7cb14eeaa91414266536b3785628ad977f2",
+        "spec": "9c9567904d49dd083f2f43e07c95a3abafe590820eeb0a8b4eb83cb249f65251",
+        "inventory": "ca09531572f1ae2efe3b77a968ffb832deed0a9d72a337b2f79d2ff814f3cabd",
+        "exit": null,
+        "state": null,
+        "ok": true,
+        "sample": "42"
+      },
+      "firstCall": {
+        "fields": {
+          "title": "Сумма элементов массива"
+        },
+        "error": false,
+        "observed": "42",
+        "record": "e00df46d8efe6f242b24994718bafd55e38fbaedbb2a03dce344b13a73281fd0"
+      }
+    }
+  ],
+  "scope": "Модель видела одну исходную схему Native и готовый фрагмент без названия языка. Выбор и дословность проверены отдельно от запуска. Воспроизведены фактические параметры каждого вызова с заранее проверенным исходником. После отказа Bun бесплатный маршрут получил подлинный текст отказа. Это отдельная проверка выбора, не часть парных измерений.",
+  "retry": {
+    "observed": {
+      "route": "openrouter/free",
+      "service": "standard",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "totalMs": 5390.0,
+      "fingerprint": "5298355d64096f19467a7515b86391db2653be983b2d2763b88bb5d5911f3e53",
+      "http": 200,
+      "failure": null,
+      "finish": "tool_calls"
+    },
+    "keys": [
+      "code",
+      "language",
+      "source_type",
+      "title"
+    ],
+    "callCount": 1,
+    "response": "7d4e9409be5d7a77ff3503bbc8ad859444f679ea6589b8ae42267f6be27ea476",
+    "verbatim": true,
+    "passed": true,
+    "tokens": 4379,
+    "cost": 0,
+    "executed": true,
+    "returned42": true
+  },
+  "firstSuccessful": 3,
+  "testedInputs": 4
+}

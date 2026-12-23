@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: Exact native receipt recognises the already loaded version without mutating the payload
+ok 1 - Exact native receipt recognises the already loaded version without mutating the payload
+  ---
+  duration_ms: 1.1158
+  type: 'test'
+  ...
+# Subtest: Preserves ordinary output
+ok 2 - Preserves ordinary output
+  ---
+  duration_ms: 0.1259
+  type: 'test'
+  ...
+# Subtest: Preserves not a data record
+ok 3 - Preserves not a data record
+  ---
+  duration_ms: 0.0569
+  type: 'test'
+  ...
+# Subtest: Preserves user JSON with additional data
+ok 4 - Preserves user JSON with additional data
+  ---
+  duration_ms: 0.0623
+  type: 'test'
+  ...
+# Subtest: Preserves unknown revision property
+ok 5 - Preserves unknown revision property
+  ---
+  duration_ms: 0.1283
+  type: 'test'
+  ...
+# Subtest: Preserves other row
+ok 6 - Preserves other row
+  ---
+  duration_ms: 0.0914
+  type: 'test'
+  ...
+# Subtest: Preserves edited version
+ok 7 - Preserves edited version
+  ---
+  duration_ms: 0.0953
+  type: 'test'
+  ...
+# Subtest: Preserves different line count
+ok 8 - Preserves different line count
+  ---
+  duration_ms: 0.051
+  type: 'test'
+  ...
+# Subtest: Preserves invalid numeric fields
+ok 9 - Preserves invalid numeric fields
+  ---
+  duration_ms: 0.1079
+  type: 'test'
+  ...
+# Subtest: Preserves missing original
+ok 10 - Preserves missing original
+  ---
+  duration_ms: 0.1858
+  type: 'test'
+  ...
+# Subtest: Preserves image
+ok 11 - Preserves image
+  ---
+  duration_ms: 0.0904
+  type: 'test'
+  ...
+# Subtest: Preserves incomplete JSON
+ok 12 - Preserves incomplete JSON
+  ---
+  duration_ms: 0.1134
+  type: 'test'
+  ...
+# Subtest: Preserves long data field
+ok 13 - Preserves long data field
+  ---
+  duration_ms: 0.0664
+  type: 'test'
+  ...
+# Subtest: Preserves empty row
+ok 14 - Preserves empty row
+  ---
+  duration_ms: 0.0652
+  type: 'test'
+  ...
+# Subtest: Preserves empty text
+ok 15 - Preserves empty text
+  ---
+  duration_ms: 0.0773
+  type: 'test'
+  ...
+# Subtest: Preserves null
+ok 16 - Preserves null
+  ---
+  duration_ms: 0.1617
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 93.1003

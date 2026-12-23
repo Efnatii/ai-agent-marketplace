@@ -1,0 +1,352 @@
+{
+  "version": "1.0.11",
+  "engine": "native-2a24616c33fa7e51",
+  "inventory": "ca09531572f1ae2efe3b77a968ffb832deed0a9d72a337b2f79d2ff814f3cabd",
+  "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+  "inference": false,
+  "policy": "inherited",
+  "runtimeCalls": [
+    {
+      "case": "python0",
+      "error": false,
+      "exit": 0,
+      "digest": "194bad125f047bd881dac333a9a0935bedae6d51a7aa15d60856580e8e2a4ba1",
+      "triplet": [
+        64660,
+        117,
+        117
+      ],
+      "interpreter": "python.exe"
+    },
+    {
+      "case": "python1",
+      "error": false,
+      "exit": 0,
+      "digest": "afdcbf51a0320098b69ce246b4e135e93797de7239136d4904f476fd0c308204",
+      "triplet": [
+        30664,
+        221,
+        221
+      ],
+      "interpreter": "python.exe"
+    },
+    {
+      "case": "powershell0",
+      "error": false,
+      "exit": 0,
+      "digest": "f881cbe80996143671bc98c66642c11fedbd715277401b144884cf34bc44cc78",
+      "triplet": [
+        53700,
+        117,
+        117
+      ],
+      "interpreter": "powershell.exe"
+    },
+    {
+      "case": "powershell1",
+      "error": false,
+      "exit": 0,
+      "digest": "22949fbff9689c366984638c15c027eb229d7a5c0610e923c6dde4990428454e",
+      "triplet": [
+        37148,
+        221,
+        221
+      ],
+      "interpreter": "powershell.exe"
+    },
+    {
+      "case": "bun0",
+      "error": false,
+      "exit": 0,
+      "digest": "1b814cf1f80e50e4b0ec6115bd211106f1b2dc8b0490a335e2cd3301686e4593",
+      "triplet": [
+        27764,
+        117,
+        117
+      ],
+      "interpreter": "bun.exe"
+    },
+    {
+      "case": "bun1",
+      "error": false,
+      "exit": 0,
+      "digest": "8f4164f7ed390fbdac477473eb6b4842325827cd63d10e210b18111f59eb0b12",
+      "triplet": [
+        43280,
+        221,
+        221
+      ],
+      "interpreter": "bun.exe"
+    },
+    {
+      "case": "node0",
+      "error": false,
+      "exit": 0,
+      "digest": "2d4919498492d228b78a0790dbd24b253d7a6e2065841461b08d073eddd11413",
+      "triplet": [
+        40120,
+        117,
+        117
+      ],
+      "interpreter": "node.exe"
+    },
+    {
+      "case": "node1",
+      "error": false,
+      "exit": 0,
+      "digest": "3d35d4132a6b828528d7b83279a1c063f3ddd350a566f13df8d3dfebc42cf0a6",
+      "triplet": [
+        39316,
+        221,
+        221
+      ],
+      "interpreter": "node.exe"
+    },
+    {
+      "case": "python0",
+      "error": false,
+      "exit": 0,
+      "digest": "194bad125f047bd881dac333a9a0935bedae6d51a7aa15d60856580e8e2a4ba1",
+      "triplet": [
+        64660,
+        117,
+        117
+      ],
+      "interpreter": "python.exe"
+    },
+    {
+      "case": "python1",
+      "error": false,
+      "exit": 0,
+      "digest": "afdcbf51a0320098b69ce246b4e135e93797de7239136d4904f476fd0c308204",
+      "triplet": [
+        30664,
+        221,
+        221
+      ],
+      "interpreter": "python.exe"
+    },
+    {
+      "case": "powershell0",
+      "error": false,
+      "exit": 0,
+      "digest": "f881cbe80996143671bc98c66642c11fedbd715277401b144884cf34bc44cc78",
+      "triplet": [
+        53700,
+        117,
+        117
+      ],
+      "interpreter": "powershell.exe"
+    },
+    {
+      "case": "powershell1",
+      "error": false,
+      "exit": 0,
+      "digest": "22949fbff9689c366984638c15c027eb229d7a5c0610e923c6dde4990428454e",
+      "triplet": [
+        37148,
+        221,
+        221
+      ],
+      "interpreter": "powershell.exe"
+    },
+    {
+      "case": "bun0",
+      "error": false,
+      "exit": 0,
+      "digest": "1b814cf1f80e50e4b0ec6115bd211106f1b2dc8b0490a335e2cd3301686e4593",
+      "triplet": [
+        27764,
+        117,
+        117
+      ],
+      "interpreter": "bun.exe"
+    },
+    {
+      "case": "bun1",
+      "error": false,
+      "exit": 0,
+      "digest": "8f4164f7ed390fbdac477473eb6b4842325827cd63d10e210b18111f59eb0b12",
+      "triplet": [
+        43280,
+        221,
+        221
+      ],
+      "interpreter": "bun.exe"
+    },
+    {
+      "case": "node0",
+      "error": false,
+      "exit": 0,
+      "digest": "2d4919498492d228b78a0790dbd24b253d7a6e2065841461b08d073eddd11413",
+      "triplet": [
+        40120,
+        117,
+        117
+      ],
+      "interpreter": "node.exe"
+    },
+    {
+      "case": "node1",
+      "error": false,
+      "exit": 0,
+      "digest": "3d35d4132a6b828528d7b83279a1c063f3ddd350a566f13df8d3dfebc42cf0a6",
+      "triplet": [
+        39316,
+        221,
+        221
+      ],
+      "interpreter": "node.exe"
+    },
+    {
+      "case": "threadjob",
+      "error": false,
+      "exit": 0,
+      "digest": "3e788c32ab6bf0102748ff36eb462bc5c8ffa306578536f051acd0fd018e8222",
+      "triplet": [
+        45472,
+        42,
+        0
+      ],
+      "interpreter": "powershell.exe"
+    },
+    {
+      "case": "threadjob",
+      "error": false,
+      "exit": 0,
+      "digest": "980740a7c77ce4a34e114b629452050309872b758358ed3f884c6ab14425c17b",
+      "triplet": [
+        45472,
+        49,
+        0
+      ],
+      "interpreter": "powershell.exe"
+    }
+  ],
+  "passed": true,
+  "before": {
+    "config": "e34887551b2b407ef5810dff80a6b47af4125689825b5e6f1b8cdc7e0eba8faa",
+    "rules": "cdc27d91b8b0f80485e2e58f8f372905b72da39089f4dbb96c44a1fb590354ab",
+    "policy": "c5538a77669518f8cfacde892d40bb4f66dc2d77dfa0eae4d07fe58b22c394c9",
+    "packages": "3168f35411e070b041bc566928627d035e64eb86f0309b09c723c99dc23cdb1d",
+    "user": "absent",
+    "system": "383e99c1f88cc8af40590c620c6237145a1fe629441828a186e3cfb048330ec4"
+  },
+  "library": {
+    "install": {
+      "sha256": "00c4e8b469323618ae41295b107b5ce937e7566a52f1ef49ca986797958870c4",
+      "package": "1678c5a5a5cf8ae65e127ecc77dfb7241513a61a1a398a4f79f44f12767108bc",
+      "version": "2.2.0"
+    },
+    "files": {
+      "LICENSE": "296604f12546653ed97726dc5fc2f3945d4cca1f07abd2589f531647177b06fc",
+      "Microsoft.PowerShell.ThreadJob.dll": "f89ab468ec1329474288fb0faad81600005be3da88dc2b8a2631cfbdd64f394a",
+      "Microsoft.PowerShell.ThreadJob.psd1": "4e9cb7a6d8a94560f0025b807162baaa9c4a6af4254d3fa7e71b23e0dcc1fb25",
+      "ThirdPartyNotices.txt": "296ff3e4a93bc8c20ca5c20d0e1a70b8c4622fadf0351a37845a63ed52585279",
+      "en-us/Microsoft.PowerShell.ThreadJob.dll-Help.xml": "6e5aa422bfde0133d9fc12cab32c404557ca7cddda1ff888bf69395595928003"
+    },
+    "verified": true,
+    "values": [
+      [
+        45472,
+        42,
+        0
+      ],
+      [
+        45472,
+        49,
+        0
+      ]
+    ]
+  },
+  "venv": [
+    {
+      "wheel": "ce0181c9886bee9eb04d612d01f8722c9f4183db68d4fdd7706180286ea723e1",
+      "program": "f4aabb6aafc760235cf8764f80037cb7d2ca42b5df4ca5faf18baa89c1c70e91",
+      "python": "d58e3263e934a5585ddcc7bc129728f8b4f5230c0e841d7547fda61ca9dd3b02",
+      "value": 117
+    },
+    {
+      "wheel": "c927e8e71ae26ed4b168f71d4b0a94c1c221f6c53157a71f31e2efbdc031d1f6",
+      "program": "6090372dca0fbaa7093c8c16194ebdc268867921e0a598fe76de0f9fb20916df",
+      "python": "d58e3263e934a5585ddcc7bc129728f8b4f5230c0e841d7547fda61ca9dd3b02",
+      "value": 221
+    }
+  ],
+  "setupReady": true,
+  "sandbox": "dangerFullAccess",
+  "approval": "never",
+  "provider": "localhost",
+  "model": "openrouter/openrouter-free",
+  "speed": "standard",
+  "shapes": {
+    "edit": true,
+    "languages": [
+      "python",
+      "powershell",
+      "bun"
+    ]
+  },
+  "isolated": {
+    "node": true,
+    "python": true,
+    "powershell": true,
+    "bun": true
+  },
+  "after": {
+    "config": "e34887551b2b407ef5810dff80a6b47af4125689825b5e6f1b8cdc7e0eba8faa",
+    "rules": "cdc27d91b8b0f80485e2e58f8f372905b72da39089f4dbb96c44a1fb590354ab",
+    "policy": "c5538a77669518f8cfacde892d40bb4f66dc2d77dfa0eae4d07fe58b22c394c9",
+    "packages": "3168f35411e070b041bc566928627d035e64eb86f0309b09c723c99dc23cdb1d",
+    "user": "absent",
+    "system": "383e99c1f88cc8af40590c620c6237145a1fe629441828a186e3cfb048330ec4"
+  },
+  "intact": true,
+  "script": "a176ae754bdb84c5ecb7094c531917aba708bffed46e8f72849d17baadca494b",
+  "rawDigest": "7e2842e3479b6ec2341dc3b1a92a21b002f8526f7aae4644705add713df858b2",
+  "checker": "437d9639c9574a62e41b3ec697920bd14a12f0bf2044e90fe95252e746eee2b1",
+  "sameSessionId": "equalName",
+  "projectBranches": 2,
+  "processes": 8,
+  "currentConnection": {
+    "query": "native_js js language python powershell bun code script_path",
+    "limit": 1,
+    "found": {
+      "name": "mcp__native_js__js",
+      "chars": 6220,
+      "parameters": [
+        "language",
+        "python",
+        "powershell",
+        "bun",
+        "script_path",
+        "title",
+        "code"
+      ],
+      "hasEdit": false
+    },
+    "action": "python",
+    "value": "Поиск Native 42",
+    "status": "completed",
+    "exit": 0
+  },
+  "launch": {
+    "flags": {
+      "code_mode_tool_search": true,
+      "code_mode_only_strict_3p_tools": true,
+      "code_mode": true,
+      "code_mode_only": true
+    },
+    "queryCount": 1,
+    "skillReferenceCount": 1,
+    "duplicatesInConfig": 0,
+    "loadedSkill": "9f75496769c9867437f1c1addb1b461d352c26767c0ddaf1ab61a037ebb7d13c",
+    "checkedRoles": [
+      "new",
+      "child",
+      "continued"
+    ],
+    "skillReceipt": "9f75496769c9867437f1c1addb1b461d352c26767c0ddaf1ab61a037ebb7d13c"
+  },
+  "scope": "Два проекта. Для Python в одной папке запущены два интерпретатора с одноимёнными пакетами, для остальных сред отличаются папки. Вызовы в новом подключении заданы локально. Поиск проверен в текущем чате с прежним подключением. Чужие файлы AGENTS.md не менялись."
+}

@@ -25,7 +25,8 @@ def check(version,number,receipt_sha,archive):
     current={k:h for k,h in get(KIT/'inventory.json').items() if k.startswith('plugins/')}
     active=get(KIT/'evidence/release-110.json')
     assert active['inventory' if latest else 'previous']==r['inventory'] and active['inventory']==sha(KIT/'evidence/inventory-110.json')
-    assert sha(KIT/'inventory.json')=='dbadce4cef568e0056ca48fded26f4234a4a5d0a29e68c06f9dafe77d698f8e9'
+    assert sha(KIT/'inventory.json')=='c388a891f03bf9bd721db1bc58f27d97b406660bf49be4fc960f31577a787ca3'
+    assert sha(KIT/'evidence/inventory-112.json')=='dbadce4cef568e0056ca48fded26f4234a4a5d0a29e68c06f9dafe77d698f8e9'
     assert len(current)==86 and all(sha(REPO/k)==v for k,v in current.items())
     index=get(REPO/'.agents/plugins/marketplace.json')
     entry,=[x for x in index['plugins']if x['name']=='native-code-mode']
@@ -313,10 +314,10 @@ def verify_112(r):
     release=get(KIT/'evidence/release-112.json')
     assert r['version']==release['version']=='1.0.12'
     assert r['engine']==r['engineLoaded']==release['engine']=='native-76e8841b71987dad'
-    assert r['inventory']==release['inventory']==sha(KIT/'inventory.json')
+    assert r['inventory']==release['inventory']==sha(KIT/'evidence/inventory-112.json')
     assert r['previous']==release['previous']==sha(KIT/'evidence/inventory-111.json')
     assert r['engineBefore']==get(KIT/'evidence/release-111.json')['engine']
-    assert r['manifest']==sha(KIT/'SHA256SUMS.txt')=='b98d639da1173a91c49171c36fa602210927eb1f41bc221dcf15a7e91e0d1d06'
+    assert r['manifest']==sha(HERE/'evidence/SHA256SUMS-112.txt')=='b98d639da1173a91c49171c36fa602210927eb1f41bc221dcf15a7e91e0d1d06'
     assert r['proofs']['release-112']==sha(KIT/'evidence/release-112.json')
     assert r['commit']=='9a8948e9aae1c0c98206a8507ae6e86e61f46696' and r['source']=='Efnatii/ai-agent-marketplace'
     assert r['archive']=='47ace15081fe0f088a5188181b36ad22efffee11842df8629dec604fb79f9f14' and r['zipEntries']==461

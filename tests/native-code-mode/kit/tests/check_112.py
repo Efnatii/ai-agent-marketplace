@@ -17,11 +17,11 @@ RECEIPTS={s+'.json' for s in (
 )}|{'receipt-widget-112.tap'}
 
 def components(root):
-    plugin=root/'plugins/native-code-mode'
-    source=plugin/'native-releases'/ENGINE
+    inv=evidence(root,'inventory-112')
+    prefix='plugins/native-code-mode/native-releases/'+ENGINE+'/'
     tests=root/'tests'
     graph=evidence(root,'imports-112')
-    assert set(graph)=={p.name for p in source.glob('*.mjs')}
+    assert set(graph)=={k[len(prefix):] for k in inv if k.startswith(prefix) and k.endswith('.mjs')}
     assert 'native-node-input.mjs' in graph['native-repl-bridge.mjs']
     assert not graph['native-node-input.mjs']
     suites=evidence(root,'suites-112')
@@ -38,10 +38,10 @@ def components(root):
     assert r['rejectedOrFailed']==2 and [i for i,x in enumerate(r['statuses']) if x!='completed']==[3,9]
     assert len(r['statuses'])==14 and r['statuses'][3]==r['statuses'][9]=='failed'
     assert r['values']==['21','42','42','revision conflict','24','21','1','42','1 21','expected-112','fixed-112','worker-1','worker-2','history']
-    assert set(r['source'])==set(graph) and all(sha(source/k)==h for k,h in r['source'].items())
+    assert set(r['source'])==set(graph) and all(inv[prefix+k]==h for k,h in r['source'].items())
     up=evidence(root,'update-112')
     assert up['before']['sourceHash']==OLD and up['after']['sourceHash']==NEW
-    assert up['after']['verified']==87 and up['after']['entryHash']==sha(plugin/'server.mjs')
+    assert up['after']['verified']==87 and up['after']['entryHash']==inv['plugins/native-code-mode/server.mjs']
     assert up['installer']==sha(root/'install.py') and up['cacheCases']==10 and up['cacheCheck']==sha(tests/'same_version.py')
     assert up['rollback']['restored'] and up['rollback']['savedRuntimes'] and up['configurationRestored'] and up['reinstalled']
     mp=evidence(root,'marketplace-local112')
@@ -55,7 +55,7 @@ def visual(root):
     assert len(re.findall('^ok ',tap,re.M))==16 and re.search('^# pass 16$',tap,re.M)
     assert all(re.search('^# '+k+' 0$',tap,re.M) for k in ('fail','cancelled','skipped','todo'))
     exe=evidence(root,'line-edits-112')
-    assert exe['engine']==ENGINE and exe['server']==sha(root/'plugins/native-code-mode/agent.mjs')
+    assert exe['engine']==ENGINE and exe['server']==evidence(root,'inventory-112')['plugins/native-code-mode/agent.mjs']
     assert exe['ok'] and not exe['failures'] and len(exe['cases'])==39 and exe['test']==sha(root/'tests/line_edits.py')
     m=evidence(root,'matrix-edits-112')
     assert m['engine']==ENGINE and len(m['cases'])==82 and not m['errors']
@@ -80,10 +80,9 @@ def visual(root):
 
 def verify(root=ROOT):
     if not __debug__:raise SystemExit('Запустите Python без -O')
-    assert root==ROOT and sha(root/'inventory.json')==NEW and sha(root/'evidence/inventory-111.json')==OLD
-    inv=load(root/'inventory.json')
-    assert len(inv)==87 and all(sha(root/k)==v for k,v in inv.items())
-    assert load(root/'plugins/native-code-mode/plugin.json')['version']==VERSION
+    assert root==ROOT and sha(root/'evidence/inventory-112.json')==NEW and sha(root/'evidence/inventory-111.json')==OLD
+    inv=evidence(root,'inventory-112')
+    assert len(inv)==87 and all(re.fullmatch('[a-f0-9]{64}',v) for v in inv.values())
     release=evidence(root,'release-112')
     assert release['version']==VERSION and release['inventory']==NEW and release['engine']==ENGINE and release['previous']==OLD
     assert release['installer']==sha(root/'install.py') and set(release['receipts'])==RECEIPTS

@@ -2378,7 +2378,9 @@ function connectRawView() {
     const missing = candidates.filter(index => index !== batch.current &&
       ['error', 'unconfirmed'].includes(batch.states?.[index]) && !batch.recordedResults?.[index] &&
       !batch.companions?.some(peer => peer.index === index));
-    if (!waits && !reportPages && !savedRead && !missing.length) return;
+    const legacy = !batch.tracksContinuations && !batch.key && candidates.includes(batch.current) &&
+      candidates.filter(index => Number.isSafeInteger(batch.parts?.[index])).length === 1;
+    if (!legacy && !waits && !reportPages && !savedRead && !missing.length) return;
     const {startedAt} = group.cell;
     const page = await readViewCell({item_id:parent, wait_watch_key:key,
       ...(Number.isSafeInteger(startedAt) && {started_at:startedAt})}, request.signal);
@@ -2387,9 +2389,9 @@ function connectRawView() {
       waits ? page.settledWaits ?? [] : [], page.savedPageTitle) : [];
     const restoredIds = new Set([...Object.values(batch.recordedResults ?? {}),
       ...batch.companions.map(call => call.result_id), ...events.map(event => event.result_id)]);
-    for (const {part, id, failed, afterRead, afterStart, order, title} of page.recoveredBranches ?? []) {
-      if (afterRead || afterStart) {
-        if (!waits || (afterRead && !page.savedPageTitle) || !Number.isSafeInteger(startedAt) ||
+    for (const {part, id, failed, afterRead, afterStart, afterAnchor, order, title} of page.recoveredBranches ?? []) {
+      if (afterRead || afterStart || afterAnchor) {
+        if ((afterAnchor ? !legacy : !waits) || (afterRead && !page.savedPageTitle) || !Number.isSafeInteger(startedAt) ||
             typeof id !== 'string' || !title || restoredIds.has(id)) continue;
         restoredIds.add(id);
         events.push({parent, waveId:batch.waveId, groupStart:batch.firstGroupStart, part:'saved:' + id,
@@ -2406,7 +2408,7 @@ function connectRawView() {
     if (!events.length) return;
     // Merge the settlement and saved tabs in journal order, including two
     // differently titled operations on the same job. Payloads stay lazy.
-    if (page.recoveredBranches?.some(branch => branch.afterStart)) {
+    if (page.recoveredBranches?.some(branch => branch.afterStart || branch.afterAnchor)) {
       events.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
       events.forEach((event, index) => { event.rank = startedAt + index / 128; });
       // The next successful attempt supersedes an earlier timeout. A manual

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "native-code-mode",
-  "version": "1.0.12",
+  "version": "1.0.13",
   "description": "Один вход Native для Node.js, Python, PowerShell и Bun. Сеансы, пакеты, фоновое выполнение и просмотр результатов в Code Mode.",
   "keywords": [
     "native",

@@ -9,12 +9,13 @@ REPO = HERE.parents[1]
 KIT = HERE / "kit"
 SHARED = frozenset({
     "installation-1.0.11.json",
+    "evidence/runtime-112-installed.json",
     "verification/compare_live.py", "verification/compare_release_111.py",
     "verification/check_api7.mjs", "verification/resolve_api7.mjs",
     "evidence/live-pairs-110.json", "evidence/live-pairs-111.json",
     "evidence/summary-live-pairs-111.json", "evidence/sdk-direct-111.json",
 })
-MANIFEST = "b98d639da1173a91c49171c36fa602210927eb1f41bc221dcf15a7e91e0d1d06"
+MANIFEST = "d678a2a548491fb12156d663f28609bda0900ac27e5394706c248f28dd76dd91"
 
 
 def checked(base, name, digest, restore_links=False):
@@ -31,7 +32,7 @@ def checked(base, name, digest, restore_links=False):
                     ref = record.encode("ascii") + b")"
                     data = data.replace(b"](../../" + ref, b"](../" + ref)
     if sha256(data).hexdigest() != digest:
-        raise ValueError("Файл не совпадает с описью 1.0.12 — " + name)
+        raise ValueError("Файл не совпадает с описью 1.0.13 — " + name)
     return data
 
 
@@ -62,7 +63,7 @@ def collect():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Проверить и собрать Native 1.0.12 для Windows x64.")
+    parser = argparse.ArgumentParser(description="Проверить и собрать Native 1.0.13 для Windows x64.")
     parser.add_argument("destination", type=Path, help="Новая папка вне репозитория")
     target = parser.parse_args().destination.resolve()
     if target.is_relative_to(REPO):
@@ -76,7 +77,7 @@ def main():
             fp.write(data)
         if out.read_bytes() != data:
             raise OSError("Ошибка записи — " + name)
-    print("Native 1.0.12. Проверено файлов", len(files))
+    print("Native 1.0.13. Проверено файлов", len(files))
     print(target)
 
 

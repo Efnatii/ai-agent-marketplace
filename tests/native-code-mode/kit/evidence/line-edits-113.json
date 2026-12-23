@@ -1,0 +1,337 @@
+{
+  "test": "1b28f0d0c8863dd38398a5ecf80340112034b92aee33da46bb61fa2961aa833e",
+  "cases": [
+    {
+      "case": "python-raw",
+      "ms": 721.53,
+      "ref": "python_raw_2",
+      "language": "python",
+      "source_bytes": 123,
+      "patch_bytes": 90,
+      "outcome": "540.00"
+    },
+    {
+      "case": "node-raw",
+      "ms": 395.98,
+      "ref": "node_raw_2",
+      "language": "javascript",
+      "source_bytes": 100,
+      "patch_bytes": 107,
+      "outcome": "42"
+    },
+    {
+      "case": "powershell-raw",
+      "ms": 1359.68,
+      "ref": "powershell_raw_2",
+      "language": "powershell",
+      "source_bytes": 84,
+      "patch_bytes": 68,
+      "outcome": "42"
+    },
+    {
+      "case": "powershell_crlf-raw",
+      "ms": 58.34,
+      "ref": "powershell_crlf_raw_2",
+      "language": "powershell",
+      "source_bytes": 76,
+      "patch_bytes": 79,
+      "outcome": "42"
+    },
+    {
+      "case": "typescript-raw",
+      "ms": 466.28,
+      "ref": "typescript_raw_2",
+      "language": "typescript",
+      "source_bytes": 82,
+      "patch_bytes": 89,
+      "outcome": "42"
+    },
+    {
+      "case": "bun-raw",
+      "ms": 49.37,
+      "ref": "bun_raw_2",
+      "language": "javascript",
+      "source_bytes": 72,
+      "patch_bytes": 121,
+      "outcome": "42"
+    },
+    {
+      "case": "multiline-raw",
+      "ms": 47.43,
+      "ref": "multiline_raw_2",
+      "language": "python",
+      "source_bytes": 132,
+      "patch_bytes": 82,
+      "outcome": "for value in [1, 2]: pass"
+    },
+    {
+      "case": "empty-row-raw",
+      "ms": 48.17,
+      "ref": "empty-row_raw_2",
+      "language": "python",
+      "source_bytes": 26,
+      "patch_bytes": 59,
+      "outcome": "42"
+    },
+    {
+      "case": "insert-raw",
+      "ms": 543.4,
+      "ref": "insert_raw_2",
+      "language": "python",
+      "source_bytes": 45,
+      "patch_bytes": 83,
+      "outcome": "42"
+    },
+    {
+      "case": "escape-raw",
+      "ms": 52.42,
+      "ref": "escape_raw_2",
+      "language": "python",
+      "source_bytes": 61,
+      "patch_bytes": 104,
+      "outcome": "<img src=x onerror=alert(1)> & </span>"
+    },
+    {
+      "case": "long-source-raw",
+      "ms": 66.27,
+      "ref": "long-source_raw_2",
+      "language": "python",
+      "source_bytes": 11990,
+      "patch_bytes": 70,
+      "outcome": "42"
+    },
+    {
+      "case": "python-report",
+      "ms": 50.96,
+      "ref": "python_report_2",
+      "language": "python",
+      "source_bytes": 123,
+      "patch_bytes": 93,
+      "outcome": "540.00"
+    },
+    {
+      "case": "node-report",
+      "ms": 47.84,
+      "ref": "node_report_2",
+      "language": "javascript",
+      "source_bytes": 100,
+      "patch_bytes": 110,
+      "outcome": "42"
+    },
+    {
+      "case": "powershell-report",
+      "ms": 53.78,
+      "ref": "powershell_report_2",
+      "language": "powershell",
+      "source_bytes": 84,
+      "patch_bytes": 71,
+      "outcome": "42"
+    },
+    {
+      "case": "powershell_crlf-report",
+      "ms": 57.92,
+      "ref": "powershell_crlf_report_2",
+      "language": "powershell",
+      "source_bytes": 76,
+      "patch_bytes": 82,
+      "outcome": "42"
+    },
+    {
+      "case": "typescript-report",
+      "ms": 51.12,
+      "ref": "typescript_report_2",
+      "language": "typescript",
+      "source_bytes": 82,
+      "patch_bytes": 92,
+      "outcome": "42"
+    },
+    {
+      "case": "bun-report",
+      "ms": 52.91,
+      "ref": "bun_report_2",
+      "language": "javascript",
+      "source_bytes": 72,
+      "patch_bytes": 124,
+      "outcome": "42"
+    },
+    {
+      "case": "multiline-report",
+      "ms": 50.02,
+      "ref": "multiline_report_2",
+      "language": "python",
+      "source_bytes": 132,
+      "patch_bytes": 85,
+      "outcome": "for value in [1, 2]: pass"
+    },
+    {
+      "case": "empty-row-report",
+      "ms": 47.55,
+      "ref": "empty-row_report_2",
+      "language": "python",
+      "source_bytes": 26,
+      "patch_bytes": 62,
+      "outcome": "42"
+    },
+    {
+      "case": "insert-report",
+      "ms": 499.7,
+      "ref": "insert_report_2",
+      "language": "python",
+      "source_bytes": 45,
+      "patch_bytes": 86,
+      "outcome": "42"
+    },
+    {
+      "case": "escape-report",
+      "ms": 55.31,
+      "ref": "escape_report_2",
+      "language": "python",
+      "source_bytes": 61,
+      "patch_bytes": 107,
+      "outcome": "<img src=x onerror=alert(1)> & </span>"
+    },
+    {
+      "case": "long-source-report",
+      "ms": 53.67,
+      "ref": "long-source_report_2",
+      "language": "python",
+      "source_bytes": 11990,
+      "patch_bytes": 73,
+      "outcome": "42"
+    },
+    {
+      "case": "python-raw_view",
+      "ms": 61.32,
+      "ref": "python_raw_view_2",
+      "language": "python",
+      "source_bytes": 123,
+      "patch_bytes": 95,
+      "outcome": "540.00"
+    },
+    {
+      "case": "node-raw_view",
+      "ms": 44.25,
+      "ref": "node_raw_view_2",
+      "language": "javascript",
+      "source_bytes": 100,
+      "patch_bytes": 112,
+      "outcome": "42"
+    },
+    {
+      "case": "powershell-raw_view",
+      "ms": 53.06,
+      "ref": "powershell_raw_view_2",
+      "language": "powershell",
+      "source_bytes": 84,
+      "patch_bytes": 73,
+      "outcome": "42"
+    },
+    {
+      "case": "powershell_crlf-raw_view",
+      "ms": 49.94,
+      "ref": "powershell_crlf_raw_view_2",
+      "language": "powershell",
+      "source_bytes": 76,
+      "patch_bytes": 84,
+      "outcome": "42"
+    },
+    {
+      "case": "typescript-raw_view",
+      "ms": 46.66,
+      "ref": "typescript_raw_view_2",
+      "language": "typescript",
+      "source_bytes": 82,
+      "patch_bytes": 94,
+      "outcome": "42"
+    },
+    {
+      "case": "bun-raw_view",
+      "ms": 54.37,
+      "ref": "bun_raw_view_2",
+      "language": "javascript",
+      "source_bytes": 72,
+      "patch_bytes": 126,
+      "outcome": "42"
+    },
+    {
+      "case": "multiline-raw_view",
+      "ms": 45.52,
+      "ref": "multiline_raw_view_2",
+      "language": "python",
+      "source_bytes": 132,
+      "patch_bytes": 87,
+      "outcome": "for value in [1, 2]: pass"
+    },
+    {
+      "case": "empty-row-raw_view",
+      "ms": 46.02,
+      "ref": "empty-row_raw_view_2",
+      "language": "python",
+      "source_bytes": 26,
+      "patch_bytes": 64,
+      "outcome": "42"
+    },
+    {
+      "case": "insert-raw_view",
+      "ms": 496.98,
+      "ref": "insert_raw_view_2",
+      "language": "python",
+      "source_bytes": 45,
+      "patch_bytes": 88,
+      "outcome": "42"
+    },
+    {
+      "case": "escape-raw_view",
+      "ms": 46.91,
+      "ref": "escape_raw_view_2",
+      "language": "python",
+      "source_bytes": 61,
+      "patch_bytes": 109,
+      "outcome": "<img src=x onerror=alert(1)> & </span>"
+    },
+    {
+      "case": "long-source-raw_view",
+      "ms": 49.25,
+      "ref": "long-source_raw_view_2",
+      "language": "python",
+      "source_bytes": 11990,
+      "patch_bytes": 75,
+      "outcome": "42"
+    },
+    {
+      "case": "automatic-after-syntax-error",
+      "ms": 65.25
+    },
+    {
+      "case": "warning",
+      "ms": 43.65
+    },
+    {
+      "case": "parallel-immutable-and-isolated",
+      "ms": 860.66,
+      "winners": 1,
+      "rejected": 2,
+      "state": 2
+    },
+    {
+      "case": "background",
+      "ms": 801.42
+    },
+    {
+      "case": "mixed-invalid",
+      "ms": 116.23
+    },
+    {
+      "case": "large-error-corrected",
+      "ms": 54.6,
+      "removed_bytes": 62006,
+      "bytes": 29197,
+      "source": "same-scope-only"
+    }
+  ],
+  "failures": [],
+  "server": "fe29ca1886afb3b4190d7b596be79068e9ff37984e33c17b1cc26d3c16d07b34",
+  "engine": "native-dcd223eca258f203",
+  "schema": "0e3aa919f0a7c03347349ec031c0b43e17451af52c92dfbf5f5e0fe493ec54ea",
+  "ok": true
+}

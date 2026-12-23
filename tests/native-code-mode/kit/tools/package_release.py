@@ -58,6 +58,10 @@ def payload(root=ROOT):
     paths.add('evidence/release-112.json')
     require(set(install.load(root/'evidence/release-112.json')['receipts'])==ROUNDS,'Неполная проверка 1.0.12')
     paths.update('evidence/'+k for k in ROUNDS)
+    from check_113 import RECEIPTS as CONTINUATIONS
+    paths.update(('evidence/inventory-112.json','evidence/release-113.json'))
+    require(set(install.load(root/'evidence/release-113.json')['receipts'])==CONTINUATIONS,'Неполная проверка 1.0.13')
+    paths.update('evidence/'+k for k in CONTINUATIONS)
     paths.update(('docs/source-viewer.html','evidence/installer-107-111.py.txt',
                   'evidence/installer-111-r2.json','evidence/installer-111-r2.py.txt',
                   'evidence/inventory-111.json','installation-1.0.11.json',

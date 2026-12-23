@@ -112,10 +112,11 @@ def verify():
     r = json.loads(RECEIPT.read_bytes())
     installation = json.loads((ROOT / "installation-1.0.12.json").read_bytes())
     assert r["version"] == installation["version"] == "1.0.12"
-    assert r["inventory"] == installation["inventory"] == digest(ROOT / "kit/inventory.json")
+    previous = ROOT / "kit/evidence/inventory-112.json"
+    assert r["inventory"] == installation["inventory"] == digest(previous)
     assert r["engine"] == installation["engineLoaded"]
     assert r["inference"] is False
-    assert r["entry"] == digest(ROOT.parents[1] / "plugins/native-code-mode/agent.mjs")
+    assert r["entry"] == json.loads(previous.read_bytes())["plugins/native-code-mode/agent.mjs"]
     results = r["results"]
     for name, info in r["sources"].items():
         base = ROOT if name == "allpairs" else TESTS

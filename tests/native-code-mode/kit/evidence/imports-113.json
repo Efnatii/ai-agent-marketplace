@@ -1,0 +1,151 @@
+{
+  "agent-permissions.mjs": [],
+  "native-bun-entry.mjs": [],
+  "native-bun-session.mjs": [],
+  "native-code-mode-chat-records.mjs": [
+    "native-repl-card-budget.mjs",
+    "native-code-mode-native-pages.mjs",
+    "native-code-mode-service-pages.mjs",
+    "native-code-mode-parent.mjs",
+    "native-inline-routing.mjs",
+    "native-raw-view.mjs"
+  ],
+  "native-code-mode-diagnostics.mjs": [],
+  "native-code-mode-dispatch.mjs": [],
+  "native-code-mode-history.mjs": [
+    "native-code-mode-chat-records.mjs",
+    "native-code-mode-diagnostics.mjs",
+    "native-source-edits.mjs",
+    "native-code-mode-parent.mjs",
+    "native-code-mode-dispatch.mjs",
+    "native-repl-presentation.mjs",
+    "native-raw-view.mjs",
+    "native-retained-output.mjs"
+  ],
+  "native-code-mode-native-pages.mjs": [
+    "native-repl-card-budget.mjs"
+  ],
+  "native-code-mode-output-archive.mjs": [],
+  "native-code-mode-parent.mjs": [
+    "native-raw-view.mjs"
+  ],
+  "native-code-mode-service-pages.mjs": [
+    "native-kompas-catalog-pages.mjs"
+  ],
+  "native-execution.mjs": [
+    "native-package-layout.mjs",
+    "native-shared-values.mjs",
+    "native-inline-routing.mjs",
+    "native-repl-card-budget.mjs",
+    "native-repl-presentation.mjs",
+    "native-raw-view.mjs",
+    "native-language-sessions.mjs",
+    "native-powershell-session-receipt.mjs",
+    "native-retained-output.mjs"
+  ],
+  "native-inline-routing.mjs": [],
+  "native-kompas-catalog-pages.mjs": [],
+  "native-language-sessions.mjs": [
+    "native-value-codec.mjs",
+    "native-inline-routing.mjs"
+  ],
+  "native-latest-view.mjs": [
+    "native-source-edits.mjs",
+    "native-code-mode-parent.mjs",
+    "native-code-mode-chat-records.mjs",
+    "native-code-mode-native-pages.mjs",
+    "native-raw-view.mjs",
+    "native-repl-card-budget.mjs"
+  ],
+  "native-named-file-observer.mjs": [],
+  "native-node-input.mjs": [],
+  "native-node-pool.mjs": [
+    "native-node-supervisor.mjs",
+    "native-repl-runtime.mjs",
+    "native-language-sessions.mjs",
+    "native-inline-routing.mjs"
+  ],
+  "native-node-process-observer.mjs": [
+    "native-process-launch-details.mjs"
+  ],
+  "native-node-receipt-host.mjs": [
+    "native-repl-card-budget.mjs",
+    "native-node-process-observer.mjs",
+    "native-node-receipt-wire.mjs",
+    "native-raw-view.mjs"
+  ],
+  "native-node-receipt-kernel.mjs": [
+    "native-node-process-observer.mjs",
+    "native-named-file-observer.mjs",
+    "native-node-receipt-wire.mjs",
+    "native-value-codec.mjs"
+  ],
+  "native-node-receipt-wire.mjs": [
+    "native-process-launch-details.mjs",
+    "native-value-codec.mjs"
+  ],
+  "native-node-script-session.mjs": [
+    "native-value-codec.mjs"
+  ],
+  "native-node-supervisor.mjs": [
+    "native-language-sessions.mjs"
+  ],
+  "native-package-layout.mjs": [],
+  "native-powershell-process-receipt.mjs": [
+    "native-process-launch-details.mjs"
+  ],
+  "native-powershell-session-receipt.mjs": [
+    "native-process-launch-details.mjs"
+  ],
+  "native-process-launch-details.mjs": [],
+  "native-raw-view.mjs": [],
+  "native-repl-bridge.mjs": [
+    "native-node-pool.mjs",
+    "native-node-input.mjs",
+    "native-shared-values.mjs",
+    "native-repl-presentation.mjs",
+    "native-code-mode-parent.mjs",
+    "native-node-receipt-host.mjs",
+    "native-repl-runtime.mjs",
+    "native-execution.mjs",
+    "native-package-layout.mjs",
+    "native-inline-routing.mjs",
+    "native-source-edits.mjs",
+    "native-retained-output.mjs",
+    "native-raw-view.mjs",
+    "native-settings.mjs",
+    "native-latest-view.mjs",
+    "agent-permissions.mjs"
+  ],
+  "native-repl-card-budget.mjs": [
+    "native-raw-view.mjs",
+    "native-retained-output.mjs"
+  ],
+  "native-repl-presentation.mjs": [
+    "native-node-process-observer.mjs",
+    "native-node-receipt-wire.mjs",
+    "native-inline-routing.mjs",
+    "native-shared-values.mjs",
+    "native-code-mode-parent.mjs",
+    "native-retained-output.mjs",
+    "native-repl-card-budget.mjs",
+    "native-raw-view.mjs"
+  ],
+  "native-repl-runtime.mjs": [
+    "native-package-layout.mjs"
+  ],
+  "native-retained-output.mjs": [],
+  "native-settings.mjs": [
+    "native-raw-view.mjs",
+    "native-repl-card-budget.mjs",
+    "native-code-mode-parent.mjs"
+  ],
+  "native-shared-values.mjs": [
+    "native-value-codec.mjs",
+    "native-inline-routing.mjs"
+  ],
+  "native-source-edits.mjs": [
+    "native-inline-routing.mjs"
+  ],
+  "native-value-codec.mjs": []
+}

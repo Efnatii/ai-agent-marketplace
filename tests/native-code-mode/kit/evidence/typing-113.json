@@ -1,0 +1,894 @@
+{
+  "version": "1.0.13",
+  "app": "0d0cb3591ac6660f577044df828e2238520f6ef6c2c7dc1632d94835a72360cc",
+  "engine": "native-dcd223eca258f203",
+  "inventory": "c388a891f03bf9bd721db1bc58f27d97b406660bf49be4fc960f31577a787ca3",
+  "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+  "width": 1280,
+  "sha256": {
+    "guard": "467a190ba08c365f916c712b2c8b4577f617f3bcde2ff7058d3c2919f0df4c29",
+    "renderer": "21c79477dae5ce5f3fecdc84720c75b727300a2f2a743a4eb31a6bda84d5f742",
+    "launcher": "f53f1ec87bc144a53d4503e4a0c458669c4c0d2229243b58c6ccbba0dac8f82c",
+    "check": "4d45b984bcd416388927bddff4eed624f1f62c9cf89e977b9e950c5515abe09c",
+    "probe": "d37dc2d1e8407d9e5a9265c8dcfa537422a1aeeb1f3d9798b08eb93ce7533c31"
+  },
+  "userFocusUnchanged": true,
+  "input": "unsent event in the isolated DOM, no physical input or system clipboard",
+  "timing": "dispatch event to next animation frame, ms, after chat becomes ready",
+  "activeDesktopUnchanged": true,
+  "scope": "Two dedicated conversations in one signed window. One foreground panel inside the inactive window. The host can retain a hidden panel for the other conversation. Not user thread latency.",
+  "storedFrames": 2,
+  "mountCount": 2,
+  "visits": [
+    {
+      "count": 1,
+      "record": "151bdad1ff5a7bd0ecf33aca65e1f72533213e111ea56c784157782d9829a062",
+      "image": "95149b06292f801957466c3d8ffe86a16b6e8afd474850de147a8e167fbac012",
+      "firstReadyMs": 2513,
+      "availableMs": 2015,
+      "renderedTabs": 2,
+      "visiblePanelPeak": 1,
+      "transitionMs": 640.4,
+      "openingFrames": 5159,
+      "meaning": "transitionMs includes startup gaps and precedes input",
+      "positions": [
+        {
+          "t": 103,
+          "rects": []
+        },
+        {
+          "t": 74108,
+          "rects": [
+            [
+              287,
+              287.75,
+              667,
+              200
+            ]
+          ]
+        },
+        {
+          "t": 75135,
+          "rects": [
+            [
+              287,
+              287.75,
+              667,
+              190
+            ]
+          ]
+        }
+      ],
+      "localOnly": true,
+      "cleared": true,
+      "frames": [
+        {
+          "dispatch": 21.099999994039536,
+          "frame": 44.29999998211861,
+          "chars": 1
+        },
+        {
+          "dispatch": 8.700000017881393,
+          "frame": 13,
+          "chars": 2
+        },
+        {
+          "dispatch": 12.300000011920929,
+          "frame": 13.800000011920929,
+          "chars": 3
+        },
+        {
+          "dispatch": 8.900000005960464,
+          "frame": 10.699999988079071,
+          "chars": 4
+        },
+        {
+          "dispatch": 8.599999994039536,
+          "frame": 10.400000005960464,
+          "chars": 5
+        },
+        {
+          "dispatch": 8.199999988079071,
+          "frame": 9.599999994039536,
+          "chars": 6
+        },
+        {
+          "dispatch": 11.799999982118607,
+          "frame": 13.399999976158142,
+          "chars": 7
+        },
+        {
+          "dispatch": 9.300000011920929,
+          "frame": 11.5,
+          "chars": 8
+        },
+        {
+          "dispatch": 12.400000005960464,
+          "frame": 13.900000005960464,
+          "chars": 9
+        },
+        {
+          "dispatch": 10.899999976158142,
+          "frame": 13.599999994039536,
+          "chars": 10
+        },
+        {
+          "dispatch": 9.400000005960464,
+          "frame": 11.900000005960464,
+          "chars": 11
+        },
+        {
+          "dispatch": 8,
+          "frame": 9.699999988079071,
+          "chars": 12
+        },
+        {
+          "dispatch": 9,
+          "frame": 10.5,
+          "chars": 13
+        },
+        {
+          "dispatch": 8,
+          "frame": 9.600000023841858,
+          "chars": 14
+        },
+        {
+          "dispatch": 10.199999988079071,
+          "frame": 12.699999988079071,
+          "chars": 15
+        },
+        {
+          "dispatch": 9,
+          "frame": 11.800000011920929,
+          "chars": 16
+        },
+        {
+          "dispatch": 7.9000000059604645,
+          "frame": 10.800000011920929,
+          "chars": 17
+        },
+        {
+          "dispatch": 9.599999994039536,
+          "frame": 11.200000017881393,
+          "chars": 18
+        },
+        {
+          "dispatch": 7.799999982118607,
+          "frame": 9.299999982118607,
+          "chars": 19
+        },
+        {
+          "dispatch": 8.400000005960464,
+          "frame": 9.900000005960464,
+          "chars": 20
+        },
+        {
+          "dispatch": 9,
+          "frame": 10.5,
+          "chars": 21
+        },
+        {
+          "dispatch": 9.799999982118607,
+          "frame": 12.5,
+          "chars": 22
+        },
+        {
+          "dispatch": 8.200000017881393,
+          "frame": 10.900000005960464,
+          "chars": 23
+        },
+        {
+          "dispatch": 9.200000017881393,
+          "frame": 10.900000005960464,
+          "chars": 24
+        },
+        {
+          "dispatch": 10,
+          "frame": 11.5,
+          "chars": 25
+        },
+        {
+          "dispatch": 8.599999994039536,
+          "frame": 10.099999994039536,
+          "chars": 26
+        },
+        {
+          "dispatch": 9.900000005960464,
+          "frame": 11.799999982118607,
+          "chars": 27
+        },
+        {
+          "dispatch": 8.099999994039536,
+          "frame": 9.699999988079071,
+          "chars": 28
+        },
+        {
+          "dispatch": 7.5,
+          "frame": 9,
+          "chars": 29
+        },
+        {
+          "dispatch": 7.9000000059604645,
+          "frame": 9.599999994039536,
+          "chars": 30
+        },
+        {
+          "dispatch": 8.199999988079071,
+          "frame": 10,
+          "chars": 31
+        },
+        {
+          "dispatch": 7.5999999940395355,
+          "frame": 9.5,
+          "chars": 32
+        },
+        {
+          "dispatch": 7.4000000059604645,
+          "frame": 9.799999982118607,
+          "chars": 33
+        }
+      ]
+    },
+    {
+      "count": 280,
+      "record": "77b02486be161ebf979521e706c86a2cbfb017f7f593f2907a385bcaa1aa0525",
+      "image": "3e8a01815e54c2b19aea7132329f04001ba3ad4f5fc1d2365aa355e2abb8d139",
+      "firstReadyMs": 1615,
+      "availableMs": 1133,
+      "renderedTabs": 40,
+      "visiblePanelPeak": 1,
+      "transitionMs": 306.8,
+      "openingFrames": 263,
+      "meaning": "transitionMs includes startup gaps and precedes input",
+      "positions": [
+        {
+          "t": -8,
+          "rects": [
+            [
+              287,
+              287.75,
+              667,
+              190
+            ]
+          ]
+        },
+        {
+          "t": 5,
+          "rects": []
+        },
+        {
+          "t": 926,
+          "rects": [
+            [
+              287,
+              324.75,
+              667,
+              200
+            ]
+          ]
+        },
+        {
+          "t": 1313,
+          "rects": [
+            [
+              287,
+              324.75,
+              667,
+              190
+            ]
+          ]
+        }
+      ],
+      "localOnly": true,
+      "cleared": true,
+      "frames": [
+        {
+          "dispatch": 13.5,
+          "frame": 39.20000001788139,
+          "chars": 1
+        },
+        {
+          "dispatch": 10.199999988079071,
+          "frame": 17.399999976158142,
+          "chars": 2
+        },
+        {
+          "dispatch": 10.900000005960464,
+          "frame": 13.400000005960464,
+          "chars": 3
+        },
+        {
+          "dispatch": 13.200000017881393,
+          "frame": 15.700000017881393,
+          "chars": 4
+        },
+        {
+          "dispatch": 11.700000017881393,
+          "frame": 15.800000011920929,
+          "chars": 5
+        },
+        {
+          "dispatch": 9.599999994039536,
+          "frame": 11.099999994039536,
+          "chars": 6
+        },
+        {
+          "dispatch": 7.800000011920929,
+          "frame": 9.5,
+          "chars": 7
+        },
+        {
+          "dispatch": 7.9000000059604645,
+          "frame": 10.199999988079071,
+          "chars": 8
+        },
+        {
+          "dispatch": 8,
+          "frame": 9.300000011920929,
+          "chars": 9
+        },
+        {
+          "dispatch": 8.099999994039536,
+          "frame": 9.5,
+          "chars": 10
+        },
+        {
+          "dispatch": 7.5,
+          "frame": 8.900000005960464,
+          "chars": 11
+        },
+        {
+          "dispatch": 8.5,
+          "frame": 11,
+          "chars": 12
+        },
+        {
+          "dispatch": 7.600000023841858,
+          "frame": 9.100000023841858,
+          "chars": 13
+        },
+        {
+          "dispatch": 8.099999994039536,
+          "frame": 10.099999994039536,
+          "chars": 14
+        },
+        {
+          "dispatch": 7.699999988079071,
+          "frame": 9.800000011920929,
+          "chars": 15
+        },
+        {
+          "dispatch": 11,
+          "frame": 13.700000017881393,
+          "chars": 16
+        },
+        {
+          "dispatch": 10.400000005960464,
+          "frame": 13.099999994039536,
+          "chars": 17
+        },
+        {
+          "dispatch": 11.900000005960464,
+          "frame": 13.699999988079071,
+          "chars": 18
+        },
+        {
+          "dispatch": 9.199999988079071,
+          "frame": 11.5,
+          "chars": 19
+        },
+        {
+          "dispatch": 10.900000005960464,
+          "frame": 14.099999994039536,
+          "chars": 20
+        },
+        {
+          "dispatch": 13.200000017881393,
+          "frame": 16.200000017881393,
+          "chars": 21
+        },
+        {
+          "dispatch": 8,
+          "frame": 11,
+          "chars": 22
+        },
+        {
+          "dispatch": 12.400000005960464,
+          "frame": 15,
+          "chars": 23
+        },
+        {
+          "dispatch": 11,
+          "frame": 14.599999994039536,
+          "chars": 24
+        },
+        {
+          "dispatch": 9.799999982118607,
+          "frame": 11.899999976158142,
+          "chars": 25
+        },
+        {
+          "dispatch": 13.299999982118607,
+          "frame": 15.399999976158142,
+          "chars": 26
+        },
+        {
+          "dispatch": 12.199999988079071,
+          "frame": 15,
+          "chars": 27
+        },
+        {
+          "dispatch": 11.400000005960464,
+          "frame": 13.600000023841858,
+          "chars": 28
+        },
+        {
+          "dispatch": 9,
+          "frame": 11.599999994039536,
+          "chars": 29
+        },
+        {
+          "dispatch": 11.100000023841858,
+          "frame": 15.200000017881393,
+          "chars": 30
+        },
+        {
+          "dispatch": 12.599999994039536,
+          "frame": 15.5,
+          "chars": 31
+        },
+        {
+          "dispatch": 13,
+          "frame": 15.400000005960464,
+          "chars": 32
+        },
+        {
+          "dispatch": 10.799999982118607,
+          "frame": 13.599999994039536,
+          "chars": 33
+        }
+      ]
+    },
+    {
+      "count": 1,
+      "record": "151bdad1ff5a7bd0ecf33aca65e1f72533213e111ea56c784157782d9829a062",
+      "image": "19366bf4d6c9214fdff5c09e4350bbd1684df6f80237b14e2ac5bbd2aee28dc9",
+      "firstReadyMs": 712,
+      "availableMs": 215,
+      "renderedTabs": 2,
+      "visiblePanelPeak": 1,
+      "transitionMs": 253.4,
+      "openingFrames": 234,
+      "meaning": "transitionMs includes startup gaps and precedes input",
+      "positions": [
+        {
+          "t": -11,
+          "rects": [
+            [
+              287,
+              324.75,
+              667,
+              190
+            ]
+          ]
+        },
+        {
+          "t": 2,
+          "rects": [
+            [
+              287,
+              287.75,
+              667,
+              190
+            ]
+          ]
+        }
+      ],
+      "localOnly": true,
+      "cleared": true,
+      "frames": [
+        {
+          "dispatch": 12.699999988079071,
+          "frame": 34,
+          "chars": 1
+        },
+        {
+          "dispatch": 10.699999988079071,
+          "frame": 16.099999994039536,
+          "chars": 2
+        },
+        {
+          "dispatch": 9,
+          "frame": 10.400000005960464,
+          "chars": 3
+        },
+        {
+          "dispatch": 10.199999988079071,
+          "frame": 11.599999994039536,
+          "chars": 4
+        },
+        {
+          "dispatch": 7.700000017881393,
+          "frame": 9.5,
+          "chars": 5
+        },
+        {
+          "dispatch": 7.800000011920929,
+          "frame": 9.100000023841858,
+          "chars": 6
+        },
+        {
+          "dispatch": 8.900000005960464,
+          "frame": 11.800000011920929,
+          "chars": 7
+        },
+        {
+          "dispatch": 7.4000000059604645,
+          "frame": 9.5,
+          "chars": 8
+        },
+        {
+          "dispatch": 8.600000023841858,
+          "frame": 10.5,
+          "chars": 9
+        },
+        {
+          "dispatch": 8.5,
+          "frame": 9.900000005960464,
+          "chars": 10
+        },
+        {
+          "dispatch": 8.400000005960464,
+          "frame": 9.900000005960464,
+          "chars": 11
+        },
+        {
+          "dispatch": 8.800000011920929,
+          "frame": 10.300000011920929,
+          "chars": 12
+        },
+        {
+          "dispatch": 8.799999982118607,
+          "frame": 11.400000005960464,
+          "chars": 13
+        },
+        {
+          "dispatch": 8.699999988079071,
+          "frame": 10.799999982118607,
+          "chars": 14
+        },
+        {
+          "dispatch": 8.399999976158142,
+          "frame": 11.5,
+          "chars": 15
+        },
+        {
+          "dispatch": 10.400000005960464,
+          "frame": 11.900000005960464,
+          "chars": 16
+        },
+        {
+          "dispatch": 10.899999976158142,
+          "frame": 12.599999994039536,
+          "chars": 17
+        },
+        {
+          "dispatch": 8.800000011920929,
+          "frame": 11.800000011920929,
+          "chars": 18
+        },
+        {
+          "dispatch": 9.399999976158142,
+          "frame": 11.199999988079071,
+          "chars": 19
+        },
+        {
+          "dispatch": 9,
+          "frame": 10.400000005960464,
+          "chars": 20
+        },
+        {
+          "dispatch": 9.199999988079071,
+          "frame": 10.599999994039536,
+          "chars": 21
+        },
+        {
+          "dispatch": 8.5,
+          "frame": 10.399999976158142,
+          "chars": 22
+        },
+        {
+          "dispatch": 7.9000000059604645,
+          "frame": 9.599999994039536,
+          "chars": 23
+        },
+        {
+          "dispatch": 9,
+          "frame": 11.699999988079071,
+          "chars": 24
+        },
+        {
+          "dispatch": 9.299999982118607,
+          "frame": 10.699999988079071,
+          "chars": 25
+        },
+        {
+          "dispatch": 8.599999994039536,
+          "frame": 10.299999982118607,
+          "chars": 26
+        },
+        {
+          "dispatch": 9,
+          "frame": 10.600000023841858,
+          "chars": 27
+        },
+        {
+          "dispatch": 11,
+          "frame": 13.400000005960464,
+          "chars": 28
+        },
+        {
+          "dispatch": 7.9000000059604645,
+          "frame": 10.5,
+          "chars": 29
+        },
+        {
+          "dispatch": 9.399999976158142,
+          "frame": 10.899999976158142,
+          "chars": 30
+        },
+        {
+          "dispatch": 9.400000005960464,
+          "frame": 10.799999982118607,
+          "chars": 31
+        },
+        {
+          "dispatch": 10.200000017881393,
+          "frame": 12.400000005960464,
+          "chars": 32
+        },
+        {
+          "dispatch": 8.799999982118607,
+          "frame": 10.699999988079071,
+          "chars": 33
+        }
+      ]
+    },
+    {
+      "count": 280,
+      "record": "77b02486be161ebf979521e706c86a2cbfb017f7f593f2907a385bcaa1aa0525",
+      "image": "c2bf255c960c89200c215046f928127c34043bb3ab53488d29eec95e0a93f759",
+      "firstReadyMs": 702,
+      "availableMs": 217,
+      "renderedTabs": 40,
+      "visiblePanelPeak": 1,
+      "transitionMs": 266.6,
+      "openingFrames": 234,
+      "meaning": "transitionMs includes startup gaps and precedes input",
+      "positions": [
+        {
+          "t": -8,
+          "rects": [
+            [
+              287,
+              287.75,
+              667,
+              190
+            ]
+          ]
+        },
+        {
+          "t": 6,
+          "rects": [
+            [
+              287,
+              324.75,
+              667,
+              190
+            ]
+          ]
+        }
+      ],
+      "localOnly": true,
+      "cleared": true,
+      "frames": [
+        {
+          "dispatch": 12.900000005960464,
+          "frame": 32.400000005960464,
+          "chars": 1
+        },
+        {
+          "dispatch": 10.900000005960464,
+          "frame": 17.599999994039536,
+          "chars": 2
+        },
+        {
+          "dispatch": 8.099999994039536,
+          "frame": 10.300000011920929,
+          "chars": 3
+        },
+        {
+          "dispatch": 8.599999994039536,
+          "frame": 10.099999994039536,
+          "chars": 4
+        },
+        {
+          "dispatch": 7.199999988079071,
+          "frame": 8.599999994039536,
+          "chars": 5
+        },
+        {
+          "dispatch": 10.199999988079071,
+          "frame": 12.099999994039536,
+          "chars": 6
+        },
+        {
+          "dispatch": 13.300000011920929,
+          "frame": 15.700000017881393,
+          "chars": 7
+        },
+        {
+          "dispatch": 7.699999988079071,
+          "frame": 9.599999994039536,
+          "chars": 8
+        },
+        {
+          "dispatch": 13,
+          "frame": 15.199999988079071,
+          "chars": 9
+        },
+        {
+          "dispatch": 12,
+          "frame": 15,
+          "chars": 10
+        },
+        {
+          "dispatch": 10.800000011920929,
+          "frame": 12.400000005960464,
+          "chars": 11
+        },
+        {
+          "dispatch": 10.400000005960464,
+          "frame": 11.900000005960464,
+          "chars": 12
+        },
+        {
+          "dispatch": 13,
+          "frame": 15.599999994039536,
+          "chars": 13
+        },
+        {
+          "dispatch": 10.599999994039536,
+          "frame": 12.199999988079071,
+          "chars": 14
+        },
+        {
+          "dispatch": 13.900000005960464,
+          "frame": 15.700000017881393,
+          "chars": 15
+        },
+        {
+          "dispatch": 10,
+          "frame": 13.700000017881393,
+          "chars": 16
+        },
+        {
+          "dispatch": 7.200000017881393,
+          "frame": 16.700000017881393,
+          "chars": 17
+        },
+        {
+          "dispatch": 10,
+          "frame": 11.700000017881393,
+          "chars": 18
+        },
+        {
+          "dispatch": 10.100000023841858,
+          "frame": 12,
+          "chars": 19
+        },
+        {
+          "dispatch": 11.099999994039536,
+          "frame": 13.400000005960464,
+          "chars": 20
+        },
+        {
+          "dispatch": 9.800000011920929,
+          "frame": 12,
+          "chars": 21
+        },
+        {
+          "dispatch": 8,
+          "frame": 9.300000011920929,
+          "chars": 22
+        },
+        {
+          "dispatch": 7.700000017881393,
+          "frame": 10.300000011920929,
+          "chars": 23
+        },
+        {
+          "dispatch": 8,
+          "frame": 9.599999994039536,
+          "chars": 24
+        },
+        {
+          "dispatch": 9.5,
+          "frame": 10.900000005960464,
+          "chars": 25
+        },
+        {
+          "dispatch": 14,
+          "frame": 15.5,
+          "chars": 26
+        },
+        {
+          "dispatch": 12.300000011920929,
+          "frame": 14.100000023841858,
+          "chars": 27
+        },
+        {
+          "dispatch": 16.5,
+          "frame": 19.599999994039536,
+          "chars": 28
+        },
+        {
+          "dispatch": 13.199999988079071,
+          "frame": 15.5,
+          "chars": 29
+        },
+        {
+          "dispatch": 8.400000005960464,
+          "frame": 10.800000011920929,
+          "chars": 30
+        },
+        {
+          "dispatch": 9.699999988079071,
+          "frame": 12.400000005960464,
+          "chars": 31
+        },
+        {
+          "dispatch": 10.600000023841858,
+          "frame": 12.5,
+          "chars": 32
+        },
+        {
+          "dispatch": 9.200000017881393,
+          "frame": 16.700000017881393,
+          "chars": 33
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "1": {
+      "chars": 66,
+      "dispatch": {
+        "median": 8.9,
+        "p90": 10.9,
+        "max": 21.1
+      },
+      "frame": {
+        "median": 10.75,
+        "p90": 13.4,
+        "max": 44.3
+      }
+    },
+    "280": {
+      "chars": 66,
+      "dispatch": {
+        "median": 10.4,
+        "p90": 13.2,
+        "max": 16.5
+      },
+      "frame": {
+        "median": 13.25,
+        "p90": 16.7,
+        "max": 39.2
+      }
+    }
+  },
+  "errors": [],
+  "ok": true,
+  "sourceInventory": "918377d9299439cfc58fb42fa96910258e478557624fa3c545e97302b43ae599"
+}

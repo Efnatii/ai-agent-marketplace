@@ -1,5 +1,5 @@
 // Public stdio entry. Codex holds the policy and the lifetime of this connection.
-const tag = 'native-76e8841b71987dad';
+const tag = 'native-dcd223eca258f203';
 const release = new URL('./native-releases/' + tag + '/', import.meta.url);
 if (process.platform !== 'win32' || process.arch !== 'x64' || Number(process.versions.node.split('.')[0]) < 22) {
   throw Error('Для этого выпуска Native требуется Windows x64 и Node.js 22 или новее.');

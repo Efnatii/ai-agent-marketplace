@@ -1,14 +1,14 @@
 # Native и Code Mode для Windows
 
-**Версия 1.0.12 запускает четыре среды из одного инструмента Native.** В Codex выберите навык «Inline запуск кода». Для проверки попросите сравнить два файла, параллельно прочитать независимые источники и передать найденную запись в следующий инструмент. За объединение вызовов отвечает штатный Code Mode клиента.
+**Версия 1.0.13 запускает четыре среды из одного инструмента Native.** В Codex выберите навык «Inline запуск кода». Для проверки попросите сравнить два файла, параллельно прочитать независимые источники и передать найденную запись в следующий инструмент. За объединение вызовов отвечает штатный Code Mode клиента.
 
-[Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture.md) · [Испытания 1.0.12](../../tests/native-code-mode/kit/docs/release-1.0.12.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md) · [Воспроизведение](verification-1.0.12.md)
+[Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture.md) · [Испытания 1.0.13](../../tests/native-code-mode/kit/docs/release-1.0.13.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md) · [Воспроизведение](verification-1.0.13.md)
 
 ### Найти уже выполненный код
 
 Скачайте [просмотрщик исходников](../../tests/native-code-mode/kit/docs/source-viewer.html), откройте его локально и выберите JSONL беседы. На одной вкладке видна ячейка Code Mode, на другой — исходник, переданный Native. Есть поиск по части журнала и сохранение выбранного текста. [Где искать журнал и версии программ](../../tests/native-code-mode/kit/docs/source-history.md).
 
-В [установщике](../../tests/native-code-mode/kit/docs/install.md) учтены открытые подключения, которые пережили несколько обновлений. Версия 1.0.12 различает подтверждение предыдущего запроса и новое выполнение Node. [Проверка продолжений](../../tests/native-code-mode/kit/evidence/node-rounds-112.json) · [40 прежних пар с ответами OpenRouter Free](live-generation-1.0.11.md).
+В [установщике](../../tests/native-code-mode/kit/docs/install.md) учтены открытые подключения, которые пережили несколько обновлений. Начиная с 1.0.12 мост различает подтверждение предыдущего запроса и новое выполнение Node. [Проверка продолжений](../../tests/native-code-mode/kit/evidence/node-rounds-112.json) · [40 прежних пар с ответами OpenRouter Free](live-generation-1.0.11.md).
 
 ### Как исправить программу после запуска
 
@@ -28,13 +28,15 @@
 codex plugin marketplace add Efnatii/ai-agent-marketplace
 codex plugin add native-code-mode@efnatii-ai-agent-marketplace
 $profilePath = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
-$pluginRoot = Join-Path $profilePath 'plugins/cache/efnatii-ai-agent-marketplace/native-code-mode/1.0.12'
+$pluginRoot = Join-Path $profilePath 'plugins/cache/efnatii-ai-agent-marketplace/native-code-mode/1.0.13'
 python -I -B (Join-Path $pluginRoot 'prepare.py') --profile $profilePath
 ```
 
 Если каталог уже есть, первую команду замените на `codex plugin marketplace upgrade efnatii-ai-agent-marketplace`. [Подробнее о подготовке сред и выборе версий](../../plugins/native-code-mode/README.md). Новый чат получает новую версию после подключения. Открытые сеансы могут сохранить уже загруженное ядро.
 
 ## Что видно в чате
+
+- В 1.0.13 видны результаты после ожидания фоновой задачи. [Одна и та же запись до и после обновления](../../tests/native-code-mode/kit/evidence/continuations-113.json) содержит пять действий. На 1.0.12 в панели были доступны четыре из них, на 1.0.13 открывается итог пятого. В новом чате проверено то же значение.
 
 - В 1.0.11 можно сохранить даже программу с ошибкой, изменить её по номерам строк и повторить запуск. В [сравнении 200 пар](verification-1.0.11.md) на длинном входе объём текста для модели уменьшился на 93–96%. Для короткой программы повторная отправка полного текста иногда дешевле.
 - В 1.0.10 долго работающие сеансы хранят функции и переменные. Свободные процессы завершаются через 300 секунд простоя. У каждой параллельной ветви может быть собственное имя. [Обмен данными между языками](../../plugins/native-code-mode/skills/native-execution/references/runtimes.md#обмен-данными) работает и между такими ветвями.
@@ -71,6 +73,6 @@ python -I -B .\tests\check_release.py
 
 [Проверки высоты](../../tests/native-code-mode/kit/evidence/stability-107.json) и [измерения в Codex Desktop](../../tests/native-code-mode/kit/evidence/ui-107.json) охватывают случай с пустыми строками в конце списка PowerShell. Четыре открытия дали 801 кадр без колебаний высоты после загрузки. Проверены 96 вкладок, 97 старых строк и отдельно 2 400 вариантов предпросмотра.
 
-В [120 ходах на App Server 1.0.12](../../tests/native-code-mode/kit/evidence/summary-bench-transport112.json) пакет из четырёх независимых чтений и зависимого запроса сократил время по медиане пар на 39,59% относительно последовательного выполнения и на 21,17% относительно параллельного контроля. На одном коротком вызове выигрыша не обнаружено. Замер относится к локальному ответчику. [Условия испытаний](../../tests/native-code-mode/kit/docs/release-1.0.12.md#время-выполнения).
+На 1.0.13 в [120 ходах App Server](../../tests/native-code-mode/kit/evidence/summary-bench-transport113.json) пакет из четырёх независимых чтений и зависимого запроса сократил время по медиане пар на 37,54% относительно последовательного выполнения и на 15,20% относительно параллельного контроля. На одном коротком вызове выигрыш не подтверждён. [Методика и ограничения](../../tests/native-code-mode/kit/docs/release-1.0.13.md).
 
-[Условия приёмки](../../tests/native-code-mode/kit/docs/acceptance.md) содержат ограничения. Если панель ещё не создана, первый отказ клиент может показать только обычной строкой. Политика Windows может отклонить выполнение файла PowerShell. [Как повторить проверки](verification-1.0.11.md).
+[Условия приёмки](../../tests/native-code-mode/kit/docs/acceptance.md) содержат ограничения. Если панель ещё не создана, первый отказ клиент может показать только обычной строкой. Политика Windows может отклонить выполнение файла PowerShell. [Как повторить проверки](verification-1.0.13.md).

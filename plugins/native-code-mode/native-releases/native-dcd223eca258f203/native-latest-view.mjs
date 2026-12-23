@@ -287,6 +287,11 @@ export function latestExecutionViews(retained, issueCellGrant, sessionOwner) {
     const observation = member.waitJobId && readNativeJobReceipt(result);
     const terminalWait = settledJob || (observation && observation.job_id === member.waitJobId &&
       observation.state !== 'unknown' && !pendingJobStates.has(observation.state));
+    // A dependent call can start once the wave has no active members. Its
+    // widget is already in the transcript. Persist the new result on that
+    // exact cell, even when a wait has been recorded and flushed earlier.
+    const continuation = member.parent && member.parent === watch.parent && wave.id === watch.waveId &&
+      !wave.holder && !settledJob && !groupedPage;
     const resultId = member.recordedSettlement?.id ?? member.callId;
     const full = {input:member.input, result};
     let call;
@@ -306,6 +311,7 @@ export function latestExecutionViews(retained, issueCellGrant, sessionOwner) {
       part:firstAttempt?.sequence ?? member.sequence, groupStart:group.start,
       parent:member.parent, title:groupedPage ? readingGroupTitle(group) : member.title ?? member.input.title, ...call,
       ...(settledJob && {settledJob:true, version:member.resultVersion}),
+      ...(continuation && !result.isError && {latestSaved:true}),
       ...(groupedPage && {groupedPage:true}),
       ...(resultId && {result_id:resultId}),
     });
@@ -315,7 +321,7 @@ export function latestExecutionViews(retained, issueCellGrant, sessionOwner) {
     // A failed tool result has no window of its own in hosts that reject
     // isError resources. Retain it on the last successful window in this
     // exact thread, including errors from the following Code Mode cell.
-    if (result.isError || ((terminalWait || retried || groupedPage) &&
+    if (result.isError || continuation || ((terminalWait || retried || groupedPage) &&
         member.parent === watch.parent && wave.id === watch.waveId)) {
       watch.waitRevision = watch.failures.at(-1).event.revision;
     }
@@ -538,6 +544,7 @@ export function latestExecutionViews(retained, issueCellGrant, sessionOwner) {
       firstGroupStart:wave.groups.values().next().value?.start,
       current:members.indexOf(holder),
       currentVersion:holder.sequence,
+      ...(holder.parent && {tracksContinuations:true}),
       parts:tabs.map(tab => tab.sequence),
       ...(launches.length && {launches:Object.fromEntries(launches)}),
       titles,
@@ -942,7 +949,7 @@ export function latestExecutionViews(retained, issueCellGrant, sessionOwner) {
       }
       if (pendingJobStates.has(job.state)) {
         // A zero-wait cancellation acknowledges the request before the process has stopped.
-        if (!member.cancelsJob) return true;
+        if (!member.showWaitResult) return true;
       } else {
         settleJob(wave, origin, result, member.finishedRevision, member.sequence, member);
       }
@@ -1026,7 +1033,10 @@ export function latestExecutionViews(retained, issueCellGrant, sessionOwner) {
               if (anchored) return anchored;
             }
             remember(wave, member, result, true);
-            if (result.isError === true || (member.showWaitResult && member.reportedJobId)) {
+            const owner = failureWatches.get(wave.scope);
+            if (result.isError === true || (member.showWaitResult && member.reportedJobId) ||
+                (!wave.holder && member.parent && member.parent === owner?.parent &&
+                 wave.id === owner.waveId && !groupedReading(member))) {
               recordBranchUpdate(wave, member, result);
             }
           } else {

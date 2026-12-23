@@ -1,0 +1,280 @@
+{
+  "version": "1.0.11",
+  "engine": "native-2a24616c33fa7e51",
+  "inventory": "ca09531572f1ae2efe3b77a968ffb832deed0a9d72a337b2f79d2ff814f3cabd",
+  "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+  "script": "71e75dc2a891d167f98a4c17fdada02423ff78a9bc8c8e366bb1321c3f52aa6d",
+  "rolloutCopied": false,
+  "externalInference": false,
+  "retention": {
+    "total": 37,
+    "counts": [
+      20,
+      17
+    ],
+    "original": true,
+    "correctOrder": true,
+    "unique": 37,
+    "samples": [
+      true,
+      true
+    ],
+    "bytes": 66295,
+    "lengths": [
+      32768,
+      32768,
+      759
+    ],
+    "digest": "ca03b2a2316fb45e0b507c5ec94e3164c2be52bebe254f4b2da1c006ba0d553f",
+    "followingJobs": 36
+  },
+  "reconnect": {
+    "afterCompaction": {
+      "originalIsIntact": true,
+      "lengths": [
+        32768,
+        32768,
+        14290
+      ],
+      "bytes": 79826,
+      "total": 79826,
+      "digest": "b992c52125420bf06ee2fabeb6f9e47494355e5e07b60459e17091c34af1c01f",
+      "stored": true,
+      "live": "9185",
+      "contents": true,
+      "marker": true
+    },
+    "afterReconnect": {
+      "originalIsIntact": true,
+      "lengths": [
+        32768,
+        32768,
+        14290
+      ],
+      "bytes": 79826,
+      "total": 79826,
+      "digest": "b992c52125420bf06ee2fabeb6f9e47494355e5e07b60459e17091c34af1c01f",
+      "stored": false,
+      "live": "missing",
+      "contents": true,
+      "marker": true
+    },
+    "recovered": {
+      "success": true,
+      "value": "9285",
+      "ref": "after_reconnect",
+      "version": 2
+    },
+    "filePatch": true,
+    "threadArchived": true
+  },
+  "node": {
+    "pairs": 20,
+    "readAllowed": 40,
+    "writeDenied": 40,
+    "recoveredConnections": 4,
+    "ms": {
+      "native": {
+        "connection": {
+          "p50": 165.633,
+          "p90": 174.312,
+          "min": 149.528,
+          "max": 180.779
+        },
+        "first": {
+          "p50": 184.917,
+          "p90": 195.084,
+          "min": 176.195,
+          "max": 211.922
+        },
+        "warm": {
+          "p50": 11.137,
+          "p90": 14.337,
+          "min": 9.017,
+          "max": 19.296
+        },
+        "assetsSpan": {
+          "p50": 2.969,
+          "p90": 4.21,
+          "min": 1.999,
+          "max": 5.996
+        },
+        "processStart": {
+          "p50": 3.685,
+          "p90": 5.006,
+          "min": 2.599,
+          "max": 5.399
+        },
+        "firstSetup": {
+          "p50": 181.449,
+          "p90": 191.951,
+          "min": 173.647,
+          "max": 208.423
+        },
+        "firstReturn": {
+          "p50": 3.295,
+          "p90": 3.939,
+          "min": 2.092,
+          "max": 7.875
+        },
+        "queue": {
+          "p50": 552.776,
+          "p90": 557.573,
+          "min": 543.796,
+          "max": 558.952
+        },
+        "dispatch": {
+          "p50": 2.0,
+          "p90": 3,
+          "min": 1,
+          "max": 3
+        },
+        "body": {
+          "p50": 227.0,
+          "p90": 230,
+          "min": 215,
+          "max": 231
+        },
+        "returnMs": {
+          "p50": 2.482,
+          "p90": 3.01,
+          "min": 1.799,
+          "max": 3.185
+        },
+        "total": {
+          "p50": 777.706,
+          "p90": 791.835,
+          "min": 767.544,
+          "max": 793.155
+        },
+        "after": {
+          "p50": 12.127,
+          "p90": 14.018,
+          "min": 9.942,
+          "max": 17.623
+        }
+      },
+      "stock": {
+        "connection": {
+          "p50": 34.85,
+          "p90": 37.979,
+          "min": 32.174,
+          "max": 54.185
+        },
+        "first": {
+          "p50": 162.373,
+          "p90": 177.005,
+          "min": 151.357,
+          "max": 185.025
+        },
+        "warm": {
+          "p50": 1.35,
+          "p90": 2.001,
+          "min": 0.529,
+          "max": 2.261
+        },
+        "assetsSpan": {
+          "p50": 2.661,
+          "p90": 3.159,
+          "min": 1.997,
+          "max": 4.517
+        },
+        "processStart": {
+          "p50": 3.216,
+          "p90": 4.287,
+          "min": 2.417,
+          "max": 5.697
+        },
+        "firstSetup": {
+          "p50": 160.773,
+          "p90": 176.343,
+          "min": 149.98,
+          "max": 184.174
+        },
+        "firstReturn": {
+          "p50": 1.45,
+          "p90": 1.885,
+          "min": 0.32,
+          "max": 2.37
+        },
+        "queue": {
+          "p50": 542.886,
+          "p90": 549.023,
+          "min": 534.582,
+          "max": 549.118
+        },
+        "dispatch": {
+          "p50": 2.0,
+          "p90": 4,
+          "min": 1,
+          "max": 4
+        },
+        "body": {
+          "p50": 229.0,
+          "p90": 231,
+          "min": 215,
+          "max": 231
+        },
+        "returnMs": {
+          "p50": 1.417,
+          "p90": 1.822,
+          "min": 0.53,
+          "max": 2.772
+        },
+        "total": {
+          "p50": 774.514,
+          "p90": 782.602,
+          "min": 754.06,
+          "max": 783.766
+        },
+        "after": {
+          "p50": 2.001,
+          "p90": 2.653,
+          "min": 0.999,
+          "max": 3.011
+        }
+      }
+    }
+  },
+  "installation": {
+    "safetyCases": 21,
+    "helpers": 10
+  },
+  "profiles": {
+    "inlinePassed": 8,
+    "deniedWrites": 8,
+    "ps1SameSource": "d83a09f189cb264646247e53dc62f93f7d8804a80fc492a6e32563c1441c5d55",
+    "actualShellCases": 6,
+    "readOnlyScript": "AuthorizationManager",
+    "stockProcessExit": 1,
+    "registryDenied": true,
+    "comment": "The generic passed field in the original control was never assigned. All six checks here use the recorded process and readback results."
+  },
+  "libraries": {
+    "installs": 4,
+    "site": "isolated profile only",
+    "workingByFile": 8,
+    "reused": true,
+    "restrictedByName": {
+      "node": "42",
+      "python": "42",
+      "powershell": "registry denied",
+      "bun": "scandir EPERM"
+    }
+  },
+  "unchangedSettings": true,
+  "receipts": {
+    "compact-reconnect111": "77c61380cbb3eef68715c6bda6b31edb98edcb8046ff3a5ce21b9647dd53ce2c",
+    "retention-C112": "8bc136f7e96b765e02ca744b2bad8eedb862e923be499f913c1538d30ab65fae",
+    "startup-handshake111": "5841f6b3d991a971d1892bd1bc5f0120f0da9b6fbd0c625de9ad79e4a124047d",
+    "startup-nodepairs111": "bb2d17871a8a1072eef39d27c88bfb84475783433560d906ccec7ee63a27adc9",
+    "installer-safety111": "8b0db79f968642b422c90c2598cb9b86f89a1567a38f48c29f69e0ef1a42c013",
+    "helper-integrity-core111": "eace0e9665f6d494a395d507efef14496a53a83e4bb2f7a03ea5ad8c2010d085",
+    "rights-P1": "900e58c4fc04d51301e40086cabc84183dd13a12ac66a08695fe25b136de81c9",
+    "working-actualPS111": "3694665ee29f014c70c4e15cb65038085a9247d606371d293e4baf1e622a4943",
+    "policy-control-S1": "26245d1197f8f245e6512a18c80129b7a27754bdfc080e8266c559e194bfff8c",
+    "packages-storea111": "4bbb48bbc1023015dcaba4534c1a7ee560c4fb10f80ccf6524d9836ceeb0080a",
+    "packages-inspect-restr111": "04f609743163b98c74c1daf288b0a3833c9ea081480db244d6df58f77b516b07",
+    "working-modules111": "b2a40fabe9d61b70a8478b721fbf0841406e7b685ebc0b2d3b7e1a8586ae1e6b"
+  }
+}
