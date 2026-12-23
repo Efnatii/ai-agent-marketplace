@@ -15,7 +15,7 @@ def components(root):
     assert sha(root/'evidence/release-109.json')=='78614dbff300dcd5c3cb6e5c83f2270082c66cc2f7f0476745675cd60cbb38cc'
     prior=evidence(root,'inventory-108');current=evidence(root,'inventory-109')
     prev=evidence(root,'release-108')
-    assert prev['inventory']==OLD and sha(root/'install.py')==prev['installer']
+    assert prev['inventory']==OLD and sha(root/'evidence/installer-107-111.py.txt')==prev['installer']
     old=prev['engine']
     prefix='plugins/native-code-mode/'
     engine,={n.split('/')[3] for n in current if n.startswith(prefix+'native-releases/')}
@@ -121,7 +121,7 @@ def measured(root,engine):
 def verify(root):
     engine=components(root)
     release=evidence(root,'release-109')
-    assert release['engine']==engine and release['version']=='1.0.9' and release['installer']==sha(root/'install.py')
+    assert release['engine']==engine and release['version']=='1.0.9' and release['installer']==sha(root/'evidence/installer-107-111.py.txt')
     assert release['inventory']==NEW and release['previous']==OLD and release['sourceInventory']==INPUT
     assert set(release['receipts'])==RECEIPTS
     for f,h in release['receipts'].items():assert sha(root/'evidence'/f)==h,f

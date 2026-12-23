@@ -1,0 +1,128 @@
+{
+  "protocolSha256": "d25855ddf10aa4e8f608ace3f958dc95186519e79d06a15d69a1dbf61dbd0278",
+  "sdkReceipt": "cadbd63385361a15b067b032c711294fd08a60c2dd8da069acb2ad9a39bb315f",
+  "cases": {
+    "e7": {
+      "task": "e7",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "pairs": 20,
+      "validPairs": 20,
+      "arms": [
+        {
+          "turns": 20,
+          "valid": 20,
+          "answersWithUsage": 20,
+          "tokens": 35397,
+          "tokensIn": 5020,
+          "tokensOut": 30377,
+          "answersOnModel": 20,
+          "cost": 0,
+          "toEndpointMedian": 1575.04,
+          "endpointMedian": 28211.0,
+          "endpointP90": 41391.0,
+          "realMcpCalls": 220,
+          "version": "1.0.10",
+          "medianMs": 29945.81,
+          "p90Ms": 42521.35,
+          "setupMedianMs": 338.83,
+          "coldMs": 32844.48,
+          "warmMs": 23985.615
+        },
+        {
+          "turns": 20,
+          "valid": 20,
+          "answersWithUsage": 20,
+          "tokens": 39760,
+          "tokensIn": 5020,
+          "tokensOut": 34740,
+          "answersOnModel": 20,
+          "cost": 0,
+          "toEndpointMedian": 1774.315,
+          "endpointMedian": 33390.5,
+          "endpointP90": 60812.0,
+          "realMcpCalls": 220,
+          "version": "1.0.11",
+          "medianMs": 34940.855,
+          "p90Ms": 62953.06,
+          "setupMedianMs": 339.105,
+          "coldMs": 33256.395,
+          "warmMs": 37044.695
+        }
+      ],
+      "medianGain": -12.2696,
+      "interval": [
+        -58.0922,
+        8.9018
+      ],
+      "deltaP90": 48.0505,
+      "speedup": false
+    },
+    "kns": {
+      "task": "kns",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "pairs": 20,
+      "validPairs": 12,
+      "arms": [
+        {
+          "turns": 20,
+          "valid": 14,
+          "answersWithUsage": 20,
+          "tokens": 36649,
+          "tokensIn": 4380,
+          "tokensOut": 32269,
+          "answersOnModel": 20,
+          "cost": 0,
+          "toEndpointMedian": 1745.86,
+          "endpointMedian": 17594.0,
+          "endpointP90": 40610.0,
+          "realMcpCalls": 80,
+          "version": "1.0.10",
+          "medianMs": 18559.785,
+          "p90Ms": 43002.14,
+          "setupMedianMs": 3207.335,
+          "coldMs": 21996.065,
+          "warmMs": 17489.995
+        },
+        {
+          "turns": 20,
+          "valid": 16,
+          "answersWithUsage": 20,
+          "tokens": 36438,
+          "tokensIn": 4380,
+          "tokensOut": 32058,
+          "answersOnModel": 20,
+          "cost": 0,
+          "toEndpointMedian": 1984.135,
+          "endpointMedian": 18492.5,
+          "endpointP90": 28203.0,
+          "realMcpCalls": 80,
+          "version": "1.0.11",
+          "medianMs": 20180.52,
+          "p90Ms": 28841.21,
+          "setupMedianMs": 3196.52,
+          "coldMs": 20180.52,
+          "warmMs": 20564.41
+        }
+      ],
+      "medianGain": 3.2064,
+      "interval": [
+        -41.6344,
+        13.9626
+      ],
+      "deltaP90": -32.9308,
+      "speedup": false
+    }
+  },
+  "faults": {
+    "length": 3,
+    "id_in_item": 5,
+    "collection_in_item": 2
+  },
+  "pilots": 8,
+  "measured": 80,
+  "localToolCalls": 600,
+  "correct": 70,
+  "tokens": 148244,
+  "networkRequests": 80,
+  "inference": "Final answer only. Fixed local Code Mode cell, standard speed, single free model per task."
+}

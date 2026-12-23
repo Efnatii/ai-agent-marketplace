@@ -174,6 +174,154 @@ def adjust(raw,profile,installed):
     result=text.encode('utf-8')
     if config(result)!=expected:raise RuntimeError('Обновление затронуло другие параметры')
     return result
+def registered_caches(profile,only=None,excluded=()):
+    """Only existing copies installed by this profile, identified by a complete receipt."""
+    cache=profile/'plugins/cache'/MARKET/NAME
+    records=owner(profile)/'transactions'
+    for path in (cache,records):
+        prepare.assert_no_redirect(profile,path)
+        if not path.is_dir():return
+    versions={p.name for p in cache.iterdir() if re.fullmatch(r'\d+\.\d+\.\d+',p.name)}
+    known={}
+    for tx in records.iterdir():
+        if not tx.name.isdecimal():continue
+        pointer=tx/'transaction.json'
+        prepare.assert_no_redirect(profile,pointer)
+        if not pointer.is_file():continue
+        entry=load(pointer)
+        if entry.get('stage') not in ('registered','rolled-back'):continue
+        status=entry.get('status') or {}
+        version=status.get('version')
+        if version not in versions or (only and version not in only):continue
+        folder=cache/version
+        if Path(status.get('installed',''))!=folder:continue
+        fingerprint=status.get('sourceHash','')
+        if not re.fullmatch('[0-9a-f]{64}',fingerprint):continue
+        previous=owner(profile)/'sources'/fingerprint[:20]
+        if Path(entry.get('source',''))!=previous or previous in excluded:continue
+        proof=(fingerprint,status.get('entryHash'))
+        if known.setdefault(version,proof)!=proof:
+            raise ValueError('Противоречивые квитанции Native '+version)
+    for version,(fingerprint,server) in sorted(known.items()):
+        folder=cache/version
+        prepare.assert_no_redirect(profile,folder)
+        if not folder.is_dir():continue
+        source=owner(profile)/'sources'/fingerprint[:20]
+        inventory=source/'inventory.json'
+        prepare.assert_no_redirect(profile,inventory)
+        if not inventory.is_file() or digest(inventory)!=fingerprint:
+            raise ValueError('Не подтверждена сохранённая опись Native '+version)
+        manifest=load(inventory)
+        if server!=manifest.get(REL+'/server.mjs'):
+            raise ValueError('Расхождение загрузчика Native '+version)
+        yield folder,source,manifest
+
+def cache_contents(profile,folder,source,manifest):
+    validate(source,manifest)
+    if load(source/REL/'plugin.json')['version']!=folder.name:
+        raise ValueError('Версия кэша расходится с источником')
+    existing,missing={},{}
+    for rel,expected in manifest.items():
+        if not rel.startswith(REL+'/'):continue
+        path=folder/rel[len(REL)+1:]
+        prepare.assert_no_redirect(profile,path)
+        if not path.exists():
+            missing[path]=(source/rel,expected)
+        elif not path.is_file() or digest(path)!=expected:
+            raise ValueError('Изменён файл прежнего Native. Запись отменена. '+rel)
+        else:existing[path]=expected
+    return existing,missing
+
+def restore_missing(profile,filename,original,expected):
+    """Publish a complete file only into a still empty slot. Never overwrite a live file."""
+    prepare.assert_no_redirect(profile,filename)
+    data=original.read_bytes()
+    if hash_bytes(data)!=expected:raise ValueError('Изменился исходный файл Native')
+    filename.parent.mkdir(parents=True,exist_ok=True)
+    prepare.assert_no_redirect(profile,filename)
+    temp=None
+    try:
+        with tempfile.NamedTemporaryFile(dir=filename.parent,delete=False) as out:
+            temp=Path(out.name)
+            out.write(data)
+            out.flush()
+            os.fsync(out.fileno())
+        if digest(temp)!=expected:raise OSError('Неполная запись файла Native')
+        prepare.assert_no_redirect(profile,filename)
+        if os.name=='nt':
+            os.rename(temp,filename)  # Windows refuses an existing destination.
+        else:
+            os.link(temp,filename)
+    finally:
+        if temp is not None:temp.unlink(missing_ok=True)
+
+def repair_cache(profile,version):
+    if not re.fullmatch(r'\d+\.\d+\.\d+',version or ''):
+        raise ValueError('Укажите версию существующего кэша Native')
+    with lock(profile):
+        found=list(registered_caches(profile,only={version}))
+        if not found:raise ValueError('Нет зарегистрированного кэша Native для этой версии')
+        folder,source,manifest=found[0]
+        existing,missing=cache_contents(profile,folder,source,manifest)
+        if not existing:raise ValueError('Пустую или удалённую установку восстанавливать нельзя')
+        for f in folder.rglob('*'):
+            prepare.assert_no_redirect(profile,f)
+            if f.is_file() and f not in existing:raise ValueError('Кэш содержит неизвестный файл')
+        result=dict(version=version,sourceHash=digest(source/'inventory.json'),preserved=len(existing),added=[])
+        if not missing:return result
+        journal=owner(profile)/'cache-repairs'/(str(time.time_ns())+'.json')
+        prepare.assert_no_redirect(profile,journal)
+        result.update(stage='repairing',missing=[p.relative_to(folder).as_posix() for p in missing])
+        atomic(journal,encode(result),b'')
+        try:
+            for path,(original,expected) in missing.items():
+                restore_missing(profile,path,original,expected)
+                result['added'].append(path.relative_to(folder).as_posix())
+            validate_cache(folder,manifest)
+            result['stage']='verified'
+        except BaseException:
+            result['stage']='incomplete'
+            raise
+        finally:
+            atomic(journal,encode(result))
+        return result
+
+def pin_sources(stack,path):
+    # A path pinned by the Windows kernel cannot be removed during plugin add.
+    # Native handles avoid exhausting Python's CRT file descriptors after many upgrades.
+    if os.name!='nt':
+        stack.enter_context(path.open('rb'))
+        return
+    import ctypes as win
+    from ctypes import wintypes as t
+    kernel=win.WinDLL('kernel32',use_last_error=True)
+    create,close=kernel.CreateFileW,kernel.CloseHandle
+    create.argtypes=[t.LPCWSTR,t.DWORD,t.DWORD,t.LPVOID,t.DWORD,t.DWORD,t.HANDLE]
+    create.restype=t.HANDLE
+    close.argtypes=[t.HANDLE]
+    close.restype=t.BOOL
+    # GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, OPEN_EXISTING.
+    handle=create(str(path),0x80000000,3,None,3,0x00200000,None)
+    if handle==t.HANDLE(-1).value:
+        raise win.WinError(win.get_last_error())
+    stack.callback(close,handle)
+
+@contextlib.contextmanager
+def protect_other_releases(profile,*excluded_sources):
+    """Codex can collect all older cache trees, even versions two updates behind."""
+    with contextlib.ExitStack() as held:
+        pinned={}
+        for folder,source,manifest in registered_caches(profile,excluded=excluded_sources):
+            existing,_=cache_contents(profile,folder,source,manifest)
+            for path,expected in existing.items():
+                pin_sources(held,path)
+                if digest(path)!=expected:
+                    raise ValueError('Файл Native изменился при подготовке обновления')
+                pinned[path]=expected
+        yield
+        if any(not path.is_file() or digest(path)!=expected for path,expected in pinned.items()):
+            raise RuntimeError('Кэш предыдущего подключения изменился при установке')
+
 @contextlib.contextmanager
 def read_previous_release(profile,previous,source):
     """Keep the verified resources of live, older Windows clients open while Codex updates its cache."""
@@ -317,7 +465,83 @@ def reverse_adjust(raw,prior,profile):
     if restored!=expected or selection_fingerprint(restored,profile)!=selection_fingerprint(prior,profile):
         raise RuntimeError('Выборочный откат затронул лишние параметры.')
     return data
+@contextlib.contextmanager
+def use_existing_cache(profile,record,prior):
+    """Rollback to a verified local version without replacing the whole Codex cache root."""
+    previous=record.get('previousMarker') or {}
+    status=record.get('status') or {}
+    old=previous.get('version')
+    new=status.get('version')
+    if not (old and new and old!=new and prior.get('plugins',{}).get(FULL,{}).get('enabled')):
+        yield False
+        return
+    copies={d.name:(d,s,m) for d,s,m in registered_caches(profile,only={old,new})}
+    if old not in copies or new not in copies:
+        yield False
+        return
+    prior_folder,prior_source,_=copies[old]
+    current,current_source,_=copies[new]
+    if prior_source!=previous_source(prior) or current_source!=Path(record['source']):
+        raise ValueError('Не совпадает источник версии при откате')
+    if not (tuple(map(int,old.split('.')))<tuple(map(int,new.split('.')))):
+        raise ValueError('Не подтверждён порядок версий')
+    for version,receipt in [(old,previous),(new,status)]:
+        folder,source,manifest=copies[version]
+        if receipt['sourceHash']!=digest(source/'inventory.json') or Path(receipt['installed'])!=folder:
+            raise ValueError('Не совпадает квитанция установки')
+        existing,missing=cache_contents(profile,folder,source,manifest)
+        if missing:raise ValueError('Неполный кэш для отката. Используйте repair-cache для '+version)
+        for f in folder.rglob('*'):
+            prepare.assert_no_redirect(profile,f)
+            if f.is_file() and f not in existing:raise ValueError('Посторонний файл в кэше')
+    parked=owner(profile)/'retired'/str(time.time_ns())/new
+    prepare.assert_no_redirect(profile,parked)
+    parked.parent.mkdir(exist_ok=False,parents=True)
+    for path in (current,parked):
+        prepare.assert_no_redirect(profile,path)
+        if path.resolve()!=path or not path.is_relative_to(profile):
+            raise ValueError('Перенаправление каталога установщика')
+    if parked.exists() or current==prior_folder:raise ValueError('Неожиданный путь версии')
+    # Only move the explicitly withdrawn version. Older clients may still have
+    # files locked. A lock on the withdrawn version fails before a config write.
+    before=read(profile/'config.toml')
+    before_marker=read(owner(profile)/'current.json')
+    try:
+        current.rename(parked)
+    except PermissionError as ex:
+        raise RuntimeError('Версия '+new+' занята или недоступна для перемещения. Закройте использующее её соединение перед откатом. Настройки сохранены.') from ex
+    try:
+        validate_cache(parked,copies[new][2])
+        yield True
+        record['retired']=str(parked)
+    except BaseException:
+        for path in (parked,current):
+            prepare.assert_no_redirect(profile,path)
+            if path.resolve()!=path or not path.is_relative_to(profile):
+                raise ValueError('Путь к восстановлению кэша изменён')
+        if current.exists():raise RuntimeError('Кэш снова появился. Возвращаемая копия сохранена.')
+        parked.rename(current)
+        # A CLI rejection can happen after marketplace remove and before marketplace add.
+        # Restore our settings only if unrelated profile sections have not changed.
+        cfg=profile/'config.toml'
+        marker=owner(profile)/'current.json'
+        now=read(cfg)
+        if read(marker)==before_marker and now!=before:
+            if protected(config(now),profile)!=protected(config(before),profile):
+                raise RuntimeError('При откате изменились сторонние параметры. Профиль сохранён.')
+            active=config(now)
+            if previous_source(active) not in (None,prior_source,current_source):
+                raise RuntimeError('Изменился источник Native. Профиль сохранён.')
+            if get_native(active) not in (get_native(config(before)),get_native(prior)):
+                raise RuntimeError('Изменился сервер Native. Профиль сохранён.')
+            atomic(cfg,before,now)
+        raise
+
 def restore(cli,profile,record,before,selective=False):
+    with use_existing_cache(profile,record,config(before)) as available:
+        return restore_selection(cli,profile,record,before,selective,available)
+
+def restore_selection(cli,profile,record,before,selective,available):
     f=profile/'config.toml'
     active=config(read(f))
     prior=config(before)
@@ -330,7 +554,7 @@ def restore(cli,profile,record,before,selective=False):
     if old:
         if old!=now and now:call(cli,profile,'plugin','marketplace','remove',MARKET)
         if now!=old:call(cli,profile,'plugin','marketplace','add',old)
-        if prior.get('plugins',{}).get(FULL,{}).get('enabled'):
+        if prior.get('plugins',{}).get(FULL,{}).get('enabled') and not available:
             call(cli,profile,'plugin','add',FULL,want_json=True)
     else:
         if FULL in active.get('plugins',{}):call(cli,profile,'plugin','remove',FULL,want_json=True)
@@ -381,7 +605,7 @@ def install(args,profile):
         write_event(tx,entry)
         selection_started=False
         try:
-            with read_previous_release(profile,previous,source):
+            with protect_other_releases(profile,previous,source),read_previous_release(profile,previous,source):
                 selection_started=True
                 installed=select(cli,profile,source,previous)
             rr=read(config_file)
@@ -482,7 +706,8 @@ def doctor(args,profile):
                 flags={n:flags.get(n,'default') for n in ('code_mode','code_mode_only')})
 def main():
     parser=argparse.ArgumentParser(description='Native · установка в Codex, отдельный MCP, проверка и возврат')
-    parser.add_argument('action',nargs='?',choices=['install','verify','rollback','agent','doctor'],default='install')
+    parser.add_argument('action',nargs='?',choices=['install','verify','rollback','agent','doctor','repair-cache'],default='install')
+    parser.add_argument('--version',help='Версия установленного кэша для repair-cache')
     parser.add_argument('--profile',type=Path)
     parser.add_argument('--workspace',type=Path)
     prepare.add_arguments(parser)
@@ -490,7 +715,9 @@ def main():
     if args.action=='agent' and not args.profile:parser.error('Для отдельного клиента нужен --profile')
     profile=(args.profile or Path(os.environ.get('CODEX_HOME') or Path.home()/'.codex')).resolve()
     if profile==Path(profile.anchor):raise ValueError('Укажите каталог профиля')
-    if args.action=='doctor':result=doctor(args,profile)
+    if args.version and args.action!='repair-cache':parser.error('--version применяется только с repair-cache')
+    if args.action=='repair-cache':result=repair_cache(profile,args.version)
+    elif args.action=='doctor':result=doctor(args,profile)
     elif args.action=='agent':result=agent(args,profile)
     elif args.action=='install':result=install(args,profile)
     elif args.action=='rollback':result=rollback(profile)

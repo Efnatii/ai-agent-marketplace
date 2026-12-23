@@ -225,7 +225,7 @@ def verify(root):
     assert 'plugins/native-code-mode/.codex-plugin/plugin.json' in a
     meta=evidence(root,'release-110')
     assert meta['engine']==ENGINE and meta['version']=='1.0.10' and meta['inventory']==NEW and meta['previous']==OLD
-    assert meta['installer']==sha(root/'install.py')
+    assert meta['installer']==sha(root/'evidence/installer-107-111.py.txt')
     assert set(meta['receipts'])==RECEIPTS and all(sha(root/'evidence'/n)==s for n,s in meta['receipts'].items())
     kernels(root)
     integration(root,ENGINE)

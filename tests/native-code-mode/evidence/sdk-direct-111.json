@@ -1,0 +1,22 @@
+{
+  "sample": "kns",
+  "source": "ee28fcc39aac3c6509387a1d06ee037a8cd241e6dd224789dff160afc717f345",
+  "bytes": 8399,
+  "lines": 208,
+  "record": "template.api7-object-access",
+  "revision": 3,
+  "pageCount": 6,
+  "wireTextBytes": 11144,
+  "expected": {
+    "top": "TopPart",
+    "children": "Parts",
+    "item": "Part",
+    "source": "template.api7-object-access"
+  },
+  "owner": "IPart7.Parts / IParts7.Part",
+  "checkedWith": "903c54d4f6e8f0475813cd52c10c3a0bde071f60b0629f323647dd4fec916124",
+  "test": "7922886634f528dc90ec2528975f207a00b495be2be84e6cff2697adeb832183",
+  "otherNamesVerified": true,
+  "rejections": 13,
+  "scope": "Independent extraction on one live SDK source. Never substituted for model answers."
+}

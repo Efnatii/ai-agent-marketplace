@@ -4,6 +4,12 @@
 
 [Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture.md) · [Испытания 1.0.11](../../tests/native-code-mode/kit/docs/release-1.0.11.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md) · [Воспроизведение](verification-1.0.11.md)
 
+### Найти уже выполненный код
+
+Скачайте [просмотрщик исходников](../../tests/native-code-mode/kit/docs/source-viewer.html), откройте его локально и выберите JSONL беседы. На одной вкладке видна ячейка Code Mode, на другой — исходник, переданный Native. Есть поиск по части журнала и сохранение выбранного текста. [Где искать журнал и версии программ](../../tests/native-code-mode/kit/docs/source-history.md).
+
+В [установщике R2](../../tests/native-code-mode/kit/docs/install.md) учтены открытые подключения, которые пережили несколько обновлений. Плагин остаётся 1.0.11. [Проверка обновления и отката](verification-1.0.11.md#обновление-через-несколько-версий) · [40 пар с ответами OpenRouter Free](live-generation-1.0.11.md).
+
 ### Как исправить программу после запуска
 
 Укажите `code_ref` либо возьмите ссылку из первого ответа. Передайте в `edit` эту ссылку, номер строки или диапазон и новый текст. Native сохранит новую версию и выполнит её в выбранном сеансе. В виджете можно посмотреть изменения и скопировать готовую программу. Для возврата к исходной версии есть `rollback`, для независимого опыта — `fork`. [Примеры и правила версий](../../plugins/native-code-mode/skills/native-execution/references/edits.md) · [Где хранятся исходники](../../tests/native-code-mode/kit/docs/source-history.md)

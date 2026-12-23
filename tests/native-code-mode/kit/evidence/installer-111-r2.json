@@ -1,0 +1,537 @@
+{
+  "schema": 1,
+  "version": "1.0.11",
+  "edition": 2,
+  "inventory": "ca09531572f1ae2efe3b77a968ffb832deed0a9d72a337b2f79d2ff814f3cabd",
+  "installer": "69b0938aa080e5d68077d0291c5704b046a981acc9145671c4af513e54b9fe4c",
+  "previousInstaller": "2d162f1a7910d9f8c37914ebed4c16a5a22e64e521ab21923535313ca286659f",
+  "checks": {
+    "upgrade_chain.py": "3ddfbe74af7ad6497cfb7b454bfe78e8b78ec429f477c67a2747dd3795edd7da",
+    "rollback_window.py": "241a7569ab4052e126a7ead3b0e4aa6bdcaf7c969e4357f7726f0813d99432ba",
+    "installer_interrupt.py": "77176133ca66853928f44690eaad14fb0b5de9015ee262f909988a7d3560ee95",
+    "check_cache_repair.py": "604263cae253f427fd9a824a64bca25207ed90345ee8545fb47d1785bc20e5cb",
+    "install_safety.py": "567a4c90a63512f09c954e58f4ec0dc38490497272d3e5c81ff0a87e46d90c90"
+  },
+  "safety": {
+    "ok": true,
+    "checks": [
+      [
+        "pristine",
+        "ok"
+      ],
+      [
+        "invalid name ../bad",
+        "ValueError"
+      ],
+      [
+        "invalid name plugins/native-code-mode/../bad",
+        "ValueError"
+      ],
+      [
+        "invalid name plugins/native-code-mode/name:alt",
+        "ValueError"
+      ],
+      [
+        "invalid name plugins/native-code-mode/hidden./q",
+        "ValueError"
+      ],
+      [
+        "invalid name plugins/native-code-mode/a\\b",
+        "ValueError"
+      ],
+      [
+        "invalid name plugins/native-code-mode/SERVER.MJS",
+        "ValueError"
+      ],
+      [
+        "invalid name (absolute test path)",
+        "ValueError"
+      ],
+      [
+        "invalid name /plugins/other/server.mjs",
+        "ValueError"
+      ],
+      [
+        "bad release preflight",
+        "ValueError"
+      ],
+      [
+        "interrupted copy preserved",
+        "ValueError"
+      ],
+      [
+        "resumable identical copy",
+        "ok"
+      ],
+      [
+        "untracked file",
+        "ValueError"
+      ],
+      [
+        "concurrent config preserved",
+        "RuntimeError"
+      ],
+      [
+        "unknown command",
+        "ValueError"
+      ],
+      [
+        "disabled",
+        "ValueError"
+      ],
+      [
+        "external profile not repurposed",
+        "ValueError"
+      ],
+      [
+        "workspace cannot contain profile",
+        "ValueError"
+      ],
+      [
+        "workspace cannot equal profile",
+        "ValueError"
+      ],
+      [
+        "unregistered environment",
+        "ValueError"
+      ],
+      [
+        "empty CODEX_HOME resolves to user profile",
+        "ok"
+      ]
+    ],
+    "index": "ca09531572f1ae2efe3b77a968ffb832deed0a9d72a337b2f79d2ff814f3cabd",
+    "installer": "69b0938aa080e5d68077d0291c5704b046a981acc9145671c4af513e54b9fe4c",
+    "test": "567a4c90a63512f09c954e58f4ec0dc38490497272d3e5c81ff0a87e46d90c90"
+  },
+  "steps": [
+    {
+      "stage": "install",
+      "version": "1.0.9",
+      "installer": "2d162f1a7910d9f8c37914ebed4c16a5a22e64e521ab21923535313ca286659f",
+      "elapsed": 9.954,
+      "cache": {
+        "1.0.9": 77
+      }
+    },
+    {
+      "stage": "install",
+      "version": "1.0.10",
+      "installer": "2d162f1a7910d9f8c37914ebed4c16a5a22e64e521ab21923535313ca286659f",
+      "elapsed": 4.219,
+      "cache": {
+        "1.0.9": 77,
+        "1.0.10": 83
+      }
+    },
+    {
+      "stage": "install",
+      "version": "1.0.11",
+      "installer": "69b0938aa080e5d68077d0291c5704b046a981acc9145671c4af513e54b9fe4c",
+      "elapsed": 4.578,
+      "cache": {
+        "1.0.9": 77,
+        "1.0.10": 83,
+        "1.0.11": 85
+      }
+    },
+    {
+      "stage": "rollback",
+      "version": "1.0.10",
+      "installer": "69b0938aa080e5d68077d0291c5704b046a981acc9145671c4af513e54b9fe4c",
+      "elapsed": 1.734,
+      "cache": {
+        "1.0.9": 77,
+        "1.0.10": 83
+      },
+      "retired": 85
+    },
+    {
+      "stage": "install",
+      "version": "1.0.11",
+      "installer": "69b0938aa080e5d68077d0291c5704b046a981acc9145671c4af513e54b9fe4c",
+      "elapsed": 3.453,
+      "cache": {
+        "1.0.9": 77,
+        "1.0.10": 83,
+        "1.0.11": 85
+      }
+    },
+    {
+      "stage": "install",
+      "version": "1.0.11",
+      "installer": "69b0938aa080e5d68077d0291c5704b046a981acc9145671c4af513e54b9fe4c",
+      "elapsed": 1.516,
+      "cache": {
+        "1.0.9": 77,
+        "1.0.10": 83,
+        "1.0.11": 85
+      }
+    },
+    {
+      "stage": "verify",
+      "version": "1.0.11",
+      "installer": "69b0938aa080e5d68077d0291c5704b046a981acc9145671c4af513e54b9fe4c",
+      "elapsed": 1.203,
+      "cache": {
+        "1.0.9": 77,
+        "1.0.10": 83,
+        "1.0.11": 85
+      }
+    }
+  ],
+  "originalInventories": [
+    "598e0cbacafdcb8ce1a058e8ea89faf61cd7d7afdb18c449070f1c115e44d32b",
+    "aa70807b9708bbeca1a19a9f9c3f4593c5fdda3e934eaf90fd05e9a3de4a87f5",
+    "ca09531572f1ae2efe3b77a968ffb832deed0a9d72a337b2f79d2ff814f3cabd"
+  ],
+  "selective": {
+    "installer": "69b0938aa080e5d68077d0291c5704b046a981acc9145671c4af513e54b9fe4c",
+    "cases": [
+      "busy target leaves all three caches, marker and profile unchanged",
+      "older client survives and an unrelated later setting is preserved",
+      "upgrade preserves the same unrelated setting",
+      "active installation verified by actual CLI",
+      "complete"
+    ],
+    "complete": true
+  },
+  "interrupt": {
+    "installer": "69b0938aa080e5d68077d0291c5704b046a981acc9145671c4af513e54b9fe4c",
+    "handles": 660,
+    "stages": [
+      "removed",
+      "failed before add"
+    ],
+    "profileRestored": true,
+    "markerRestored": true,
+    "versions": {
+      "1.0.9": 77,
+      "1.0.10": 83,
+      "1.0.11": 85
+    },
+    "cli": "1.0.11",
+    "ok": true
+  },
+  "damage109": {
+    "ok": true,
+    "tests": [
+      "missing receipt",
+      "wrong version",
+      "relative file",
+      "unrelated changes",
+      "non-overwrite",
+      "unrelated file",
+      "other source",
+      "damaged source",
+      "48 restored",
+      "29 preserved",
+      "idempotent",
+      "config unchanged"
+    ],
+    "inventory": "598e0cbacafdcb8ce1a058e8ea89faf61cd7d7afdb18c449070f1c115e44d32b",
+    "before": 29,
+    "after": 77,
+    "installer": "69b0938aa080e5d68077d0291c5704b046a981acc9145671c4af513e54b9fe4c",
+    "test": "8d028a7b710e069a1ea2ed92eca672d5c4e3ad56520ca876e51c77b3e28d21b9"
+  },
+  "damage111": {
+    "ok": true,
+    "tests": [
+      "missing receipt",
+      "wrong version",
+      "relative file",
+      "unrelated changes",
+      "non-overwrite",
+      "unrelated file",
+      "other source",
+      "damaged source",
+      "56 restored",
+      "29 preserved",
+      "idempotent",
+      "config unchanged"
+    ],
+    "inventory": "ca09531572f1ae2efe3b77a968ffb832deed0a9d72a337b2f79d2ff814f3cabd",
+    "before": 29,
+    "after": 85,
+    "installer": "69b0938aa080e5d68077d0291c5704b046a981acc9145671c4af513e54b9fe4c",
+    "test": "604263cae253f427fd9a824a64bca25207ed90345ee8545fb47d1785bc20e5cb"
+  },
+  "receiver": {
+    "old": "598e0cbacafdcb8ce1a058e8ea89faf61cd7d7afdb18c449070f1c115e44d32b",
+    "installer": "74aec06a3fb9d86d26f8dd3bec18b8c42731ce01762fa6713aef34a3ff1913c3",
+    "unchanged": 29,
+    "configSame": true,
+    "currentSame": true,
+    "after": {
+      "1.0.10": 83,
+      "1.0.11": 85,
+      "1.0.9": 77
+    },
+    "added": 48,
+    "probe": {
+      "ok": true,
+      "version": "1.0.9",
+      "entry": "607e60a1824d636a3681a44cfadbf64ef64578b7343d9096ec9fb2b210d57ea8",
+      "schema": "dc6679e1b863f10a5f9d8035ef0a1cf160700ff71693a2e3f776fe7f9726bea2",
+      "script": "4504f84a3799455c9fddec27be30b23abfeacf08fb5766ce12bdb21f55916aa2",
+      "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+      "result": 173,
+      "sandbox": "readOnly",
+      "inference": false
+    }
+  },
+  "reload": {
+    "app": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+    "plugin": "ca09531572f1ae2efe3b77a968ffb832deed0a9d72a337b2f79d2ff814f3cabd",
+    "profile": "isolated",
+    "inference": false,
+    "fixture": "loopback",
+    "versions": [
+      "1.0.9",
+      "1.0.11"
+    ],
+    "status": [
+      {
+        "stage": "before",
+        "schema": "dc6679e1b863f10a5f9d8035ef0a1cf160700ff71693a2e3f776fe7f9726bea2",
+        "edit": false,
+        "ref": false
+      },
+      {
+        "stage": "queued",
+        "schema": "6a47032e245ae38766a8c51f1a0a8a1845dabfd03090ce1bc66c0ab9d3b30ae2",
+        "edit": true,
+        "ref": true
+      },
+      {
+        "stage": "after turn",
+        "schema": "6a47032e245ae38766a8c51f1a0a8a1845dabfd03090ce1bc66c0ab9d3b30ae2",
+        "edit": true,
+        "ref": true
+      },
+      {
+        "stage": "resumed",
+        "schema": "6a47032e245ae38766a8c51f1a0a8a1845dabfd03090ce1bc66c0ab9d3b30ae2",
+        "edit": true,
+        "ref": true
+      }
+    ],
+    "ok": true,
+    "idleSeconds": 310.0,
+    "unchanged": true,
+    "calls": [
+      {
+        "stage": "first",
+        "calls": 1,
+        "ms": 594.0,
+        "output": "7d52b119e1d55e52bc8bf9ac3e07425cfa873e47058e00ad5b2443c6d37f3596",
+        "ok": true,
+        "status": "completed",
+        "version": null,
+        "revision": false,
+        "recovery": [],
+        "reset": false,
+        "length": 3
+      },
+      {
+        "stage": "next",
+        "calls": 1,
+        "ms": 468.0,
+        "output": "5404d993606df13210063a861cbfef8688cc83598c79e2c96708fb64a9b29f0e",
+        "ok": true,
+        "status": "completed",
+        "version": 1,
+        "revision": true,
+        "recovery": [],
+        "reset": false,
+        "length": 3
+      },
+      {
+        "stage": "on same connection",
+        "calls": 1,
+        "ms": 172.0,
+        "output": "39b775d2f99c3f244634ebb1d39355d01d7f231f87bae7c0115a70e77d824519",
+        "ok": true,
+        "status": "completed",
+        "version": 1,
+        "revision": true,
+        "recovery": [],
+        "reset": false,
+        "length": 3
+      },
+      {
+        "stage": "resumed write",
+        "calls": 1,
+        "ms": 547.0,
+        "output": "56b32f3433f41293c7c01bd58bafa2772bfce54d1170d71e3a988eb2fa799c56",
+        "ok": true,
+        "status": "completed",
+        "version": 1,
+        "revision": true,
+        "recovery": [],
+        "reset": false,
+        "length": 3
+      },
+      {
+        "stage": "resumed edit",
+        "calls": 1,
+        "ms": 172.0,
+        "output": "47bef66e624401de256bfbbe9bfb3b75891aad948d1dd369d8dac7941f71740f",
+        "ok": true,
+        "status": "completed",
+        "version": 2,
+        "revision": true,
+        "recovery": [],
+        "reset": false,
+        "length": 3
+      },
+      {
+        "stage": "post-idle",
+        "calls": 1,
+        "ms": 484.0,
+        "output": "2f6773813832ebe87874a67665c325a41a55cca333bc305f918933c6a78b377a",
+        "ok": true,
+        "status": "completed",
+        "version": 1,
+        "revision": true,
+        "recovery": [
+          "native-execution/recovery"
+        ],
+        "reset": false,
+        "length": 9
+      },
+      {
+        "stage": "post-idle source",
+        "calls": 1,
+        "ms": 172.0,
+        "output": "47bef66e624401de256bfbbe9bfb3b75891aad948d1dd369d8dac7941f71740f",
+        "ok": true,
+        "status": "completed",
+        "version": 2,
+        "revision": true,
+        "recovery": [],
+        "reset": false,
+        "length": 3
+      }
+    ],
+    "probe": "91a44afda1f14ac61b2b4e1a497bdc2c04e850e9cd01cecaaa1457f368def078",
+    "expected": [
+      "174",
+      "undefined",
+      "174"
+    ],
+    "digestOf": "whole response"
+  },
+  "viewer": {
+    "source": "7ef62a46ab16d97749e9e7274904256f4a8617dee3d56e6c194d232ed991d7ea",
+    "ok": true,
+    "externalRequests": 0,
+    "viewports": [
+      {
+        "width": 1280,
+        "height": 844,
+        "mode": "light",
+        "records": 7,
+        "groups": {
+          "all": 7,
+          "cm": 1,
+          "native": 4,
+          "ref": 2
+        },
+        "overflow": false,
+        "output": false
+      },
+      {
+        "width": 768,
+        "height": 872,
+        "mode": "dark",
+        "records": 7,
+        "groups": {
+          "all": 7,
+          "cm": 1,
+          "native": 4,
+          "ref": 2
+        },
+        "overflow": false,
+        "output": false
+      },
+      {
+        "width": 393,
+        "height": 852,
+        "mode": "dark",
+        "records": 7,
+        "groups": {
+          "all": 7,
+          "cm": 1,
+          "native": 4,
+          "ref": 2
+        },
+        "overflow": false,
+        "output": false
+      }
+    ],
+    "long": {
+      "delta": 0,
+      "accessible": true,
+      "restored": true,
+      "icon": 15,
+      "endpoint": true,
+      "literal": true,
+      "disabled": true
+    },
+    "boundary": {
+      "pages": 3,
+      "whole": 86
+    },
+    "skippedOversize": true,
+    "large": {
+      "bytes": 5335660952,
+      "header": 2049951,
+      "count": 154,
+      "types": {
+        "cm": 64,
+        "native": 81,
+        "ref": 9
+      },
+      "emptyParts": [
+        {
+          "i": 1,
+          "more": true,
+          "skipped": true
+        }
+      ],
+      "second": 204,
+      "distinct": true,
+      "back": true,
+      "clear": true,
+      "elapsedMs": 128
+    },
+    "archive": {
+      "cell": 5,
+      "native": 7,
+      "ref": 6,
+      "editVisible": true,
+      "stored": 1,
+      "slices": 2,
+      "changed": 1,
+      "codeOnly": true
+    }
+  },
+  "journal": {
+    "onlySample": true,
+    "readBytes": 4194304,
+    "matchedPython": true,
+    "output": 42,
+    "rawCodeRetained": true,
+    "matchedCodeModeInput": true,
+    "counts": {
+      "codeMode": 126,
+      "native": 141,
+      "inline": 122,
+      "job": 19,
+      "exactSource": 1
+    },
+    "installed": "1.0.11"
+  }
+}

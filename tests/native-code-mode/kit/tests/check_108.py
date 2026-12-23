@@ -14,7 +14,7 @@ def components(root):
     assert sha(root/'evidence/inventory-108.json')==NEW and sha(root/'evidence/inventory-107.json')==OLD
     prior=evidence(root,'inventory-107');now=evidence(root,'inventory-108')
     release=evidence(root,'release-107')
-    assert release['inventory']==OLD and release['installer']==sha(root/'install.py')
+    assert release['inventory']==OLD and release['installer']==sha(root/'evidence/installer-107-111.py.txt')
     old=release['engine']
     prefix='plugins/native-code-mode/'
     engine,={path.split('/')[3] for path in now if path.startswith(prefix+'native-releases/')}
@@ -119,7 +119,7 @@ def visual(root,suffix='108',inventory=NEW,version='1.0.8'):
 def verify(root):
     engine=components(root)
     release=evidence(root,'release-108')
-    assert release['engine']==engine and release['version']=='1.0.8' and release['installer']==sha(root/'install.py')
+    assert release['engine']==engine and release['version']=='1.0.8' and release['installer']==sha(root/'evidence/installer-107-111.py.txt')
     assert release['inventory']==NEW and release['sourceInventory']==OLD and len(release['receipts'])==14
     for f,v in release['receipts'].items():
         assert re.fullmatch(r'[\w-]+\.(json|tap)',f) and sha(root/'evidence'/f)==v,f

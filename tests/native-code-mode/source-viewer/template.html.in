@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; frame-src 'none'; connect-src 'none'; base-uri 'none'; object-src 'none'">
+<title>Исходники · Native и Code Mode</title>
+<style>
+:root{color-scheme:light;--bg:#f5f6f3;--fg:#152e2e;--sub:#596662;--paper:white;--line:#d8dfdb;--on:#e8f4ee;--accent:#0e6355;--code:#f5f8f6;--cm:#615795;--nn:#167568;--mut:#58656d;--err:#a23529}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.46 "Segoe UI",system-ui,sans-serif;color:var(--fg);background:var(--bg);font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}
+button,.pick{border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:8px 14px;cursor:pointer;font-weight:520;font-size:14px}
+button:hover:not(:disabled){border-color:var(--accent)}
+button:disabled{cursor:initial;opacity:.45}
+:focus-visible{outline:2px solid #329c83;outline-offset:3px}
+.pick{background:#aae9c6;border-color:transparent;color:#12332d;font-weight:630}
+.wrap{width:min(1230px,calc(100% - 72px));margin:auto}
+header{background:#152f2d;color:#effcf3}
+header .wrap,.brand,.flex,.row,.filters,.pages,.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header .wrap,.row,.pages{justify-content:space-between}
+header .wrap{min-height:68px;padding-block:12px}
+.brand{font-weight:630;font-size:16px}
+.brand svg{color:#90e2bd}
+section{margin:29px 0}
+h1,h2,h3,p,pre{margin:0}
+h1{font-size:32px;font-weight:650;letter-spacing:-.03em;line-height:1.3}
+h2{font-size:20px;line-height:1.35;font-weight:620}
+h3{font-size:17px}
+.heavy{font-weight:620}
+.description,.notice,.muted{color:var(--sub);font-size:14px}
+.description{margin:5px 0 19px}
+.code,code{font-family:Consolas,"Cascadia Mono",monospace;overflow-wrap:anywhere}
+code{background:var(--code);padding:2px 5px;border-radius:4px}
+#welcome{border:1px dashed #99afa9;border-radius:16px;padding:clamp(21px,4vw,48px);background:var(--paper);margin-top:26px}
+#welcome p{margin:13px 0;max-width:730px}
+#welcome .pick{margin:14px 0}
+.listGuide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.listGuide article{border-top:2px solid var(--line);padding:14px 4px}
+.listGuide p{margin-top:7px;font-size:14px}
+.listGuide .cm{color:var(--cm)}
+.listGuide .native{color:var(--nn)}
+#strip{gap:10px;margin:19px 0}
+.cell{min-width:0}
+#label{word-break:break-word;font-size:14px}
+#reset{background:transparent}
+.filters{margin:16px 0;gap:7px}
+.filters button{border-radius:22px}
+.filters button[aria-pressed=true]{background:var(--fg);color:var(--paper);border-color:var(--fg)}
+#query{margin-left:auto;min-width:180px;width:36%;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:9px 13px;font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.8fr);gap:17px;align-items:start}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:13px;min-width:0;overflow-wrap:anywhere}
+#choices{padding:5px}
+#choices button{display:block;width:100%;text-align:left;padding:11px 12px;border:0;line-height:1.33;background:none}
+#choices button:hover{background:var(--code)}
+#choices button[aria-current=true]{background:var(--on);box-shadow:inset 3px 0 var(--accent)}
+#choices .summary{margin-bottom:5px;display:flex;align-items:center;gap:7px;justify-content:space-between}
+#choices time,.stamp{font:12px/1.42 Consolas,monospace;color:var(--sub)}
+.kind{font-size:12px;line-height:1.35;color:var(--mut);font-weight:650}
+.kind.cm{color:var(--cm)}.kind.native{color:var(--nn)}
+.hljs-keyword,.hljs-doctag,.hljs-meta,.hljs-section{color:#81318f}
+.hljs-string,.hljs-addition,.hljs-regexp{color:#126844}
+.hljs-number,.hljs-literal,.hljs-deletion{color:#a44315}
+.hljs-attr,.hljs-variable,.hljs-title,.hljs-name,.hljs-built_in,.hljs-type,.hljs-attribute{color:#1659a4}
+.hljs-comment,.hljs-quote{color:#607574}
+#choices .title,.rightTitle{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#choices .errored{color:var(--err)}
+#choices .muted{padding:18px}
+#sourcePanel{padding:20px;scroll-margin:14px}
+#sourcePanel .rightTitle{margin:10px 0 7px;font-size:19px}
+#sourcePanel pre{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:3;background:var(--code);border:1px solid var(--line);border-radius:9px;padding:15px 16px;font:13px/1.56 "Cascadia Mono",Consolas,monospace}
+#details{margin:8px 0 14px}
+#extra{margin:10px 0;color:var(--sub);font-size:14px}
+#sourcePanel aside{padding:10px 0 0}
+.actions{gap:8px}
+.actions button,.pages button{font-size:13px;padding:6px 10px}
+.pages{border-top:1px solid var(--line);padding:12px;gap:7px;font-size:13px}
+#log{margin:16px 0 24px;color:var(--sub);font-size:13px}
+#log.error{color:var(--err)}
+#backList{display:none}
+#viewer{position:relative}
+#viewer.hasMore pre{padding-right:45px}
+#expand{position:absolute;inset:0 0 0 auto;width:30px;display:block;border:0;border-radius:0 8px 8px 0;background:color-mix(in srgb,var(--fg) 6%,transparent);padding:0;color:var(--sub)}
+#expand:hover,#expand:focus-visible{background:color-mix(in srgb,var(--fg) 12%,transparent);color:var(--fg)}
+#expand i{position:sticky;top:15px;display:block;font-style:normal;margin-top:7px;height:25px}
+#expand i::before{content:'';display:block;width:7px;height:7px;margin:0 auto;border-bottom:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:translateY(5px) rotate(45deg)}
+#expand[aria-expanded=true] i::before{transform:translateY(9px) rotate(225deg)}
+#expand::after{content:'';display:block;height:calc(100% - 32px)}
+footer{border-top:1px solid var(--line);margin:26px 0 0;padding:15px 0;color:var(--sub);font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:860px){
+.wrap{width:calc(100% - 36px)}.grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr)}
+#query{width:100%}.listGuide{gap:11px}#sourcePanel{padding:15px}
+}
+@media(max-width:690px){
+.wrap{width:calc(100% - 30px)}header .wrap{gap:12px}.grid,.listGuide{grid-template-columns:minmax(0,1fr)}
+.actions{gap:5px}.actions button{padding:7px 9px}
+#backList{display:inline-block;margin-top:12px}.filters button{font-size:13px;padding:7px 11px}.filters{gap:5px}
+h1{font-size:27px}#sourcePanel pre{font-size:12px;line-height:1.52}
+}
+@media(prefers-color-scheme:dark){
+.hljs-keyword,.hljs-doctag,.hljs-meta,.hljs-section{color:#d7aef3}
+.hljs-string,.hljs-addition,.hljs-regexp{color:#8bddb5}
+.hljs-number,.hljs-literal,.hljs-deletion{color:#ffb976}
+.hljs-attr,.hljs-variable,.hljs-title,.hljs-name,.hljs-built_in,.hljs-type,.hljs-attribute{color:#a5cafa}
+.hljs-comment,.hljs-quote{color:#a4b6b9}
+:root{color-scheme:dark;--bg:#141e20;--fg:#e9f4f0;--sub:#adbfbb;--paper:#202a2d;--line:#39484a;--on:#253e38;--accent:#96dec0;--code:#182224;--cm:#c3aff3;--nn:#8eddbc;--mut:#a7b9bb;--err:#ff9685}
+}
+</style></head>
+<body>
+<header><div class="wrap"><div class="brand"><svg width="30" height="25" viewBox="0 0 30 28" fill="none" aria-hidden="true"><path d="m10 6-8 8 8 8M20 6l8 8-8 8M18 3l-6 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Native и Code Mode</div>
+<button class="pick" id="browse">Выбрать журнал</button></div></header>
+<main class="wrap">
+<section><h1>Исходники из истории Codex</h1>
+<p class="description">Просмотр локального журнала без выполнения кода. Файл остаётся на компьютере.</p>
+<input type="file" id="file" hidden accept=".jsonl,.ndjson">
+<div id="intro">
+<div id="welcome">
+<h2>Найдите вызов, который нужно восстановить</h2>
+<p>Выберите файл <code>rollout-…jsonl</code> из папки нужного чата. В стандартной установке Windows журналы находятся в <code>%USERPROFILE%\.codex\sessions</code> в папках по году, месяцу и дню начала беседы.</p>
+<button class="pick" id="start">Открыть файл JSONL</button>
+<p class="notice">Сначала читается конец файла, до 4 МиБ. Более ранние вызовы можно открыть по частям. В журнале могут быть рабочие данные и секреты. Проверьте выбранный текст перед передачей кому-либо.</p>
+</div>
+<section class="listGuide">
+<article><h3 class="cm">Code Mode</h3><p class="muted">Исходный JavaScript, который объединил обращения. Вызов <code>load</code> может зависеть от данных прежней ячейки.</p></article>
+<article><h3 class="native">Native</h3><p class="muted">Фактический фрагмент, полученный средой. При наличии версии можно увидеть полный код после правки.</p></article>
+<article><h3>Файлы и ожидания</h3><p class="muted">Ссылка на скрипт, чтение части или запрос статуса могут не содержать текста программы. Такие события отмечены отдельно.</p></article>
+</section></div>
+<div id="inspector" hidden>
+<div class="row" id="strip">
+<div class="cell"><div id="label" class="heavy"></div><div class="muted" id="stats"></div></div>
+<div class="flex"><button id="newer">← Новее</button><button id="older">Раньше →</button><button id="reset">Закрыть</button></div>
+</div>
+<div class="filters" id="types">
+<button data-category="all">Все</button><button data-category="cm">Code Mode</button>
+<button data-category="native">Native</button><button data-category="ref">Ссылки</button>
+<input type="search" id="query" placeholder="Название, язык или код этой части" aria-label="Поиск в текущей части журнала">
+</div>
+<div class="grid">
+<div class="box" id="sidebar"><div id="choices"></div><div class="pages"><button id="prev">↑ Выше</button><span id="range"></span><button id="next">Ниже ↓</button></div></div>
+<article id="sourcePanel" class="box" tabindex="-1">
+<div class="row"><span id="language" class="kind"></span><div class="actions"><button id="copy">Копировать</button><button id="save">Сохранить .txt</button></div></div>
+<h2 id="title" class="rightTitle"></h2><div class="muted" id="details"></div>
+<div id="viewer"><pre id="program" dir="ltr" tabindex="0"></pre><button id="expand" aria-expanded="false" aria-controls="program" hidden><i></i></button></div>
+<aside id="extra" aria-live="polite"></aside>
+<button id="backList">↑ К вызовам</button>
+</article></div>
+</div>
+<p id="log" role="status"></p>
+<footer>Только чтение. Никаких сетевых запросов, автоматического запуска или изменения файлов проекта. Кнопка «Закрыть» очищает открытый фрагмент из интерфейса.</footer>
+</section></main>
+<!-- SYNTAX_LIBRARIES -->
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const maxPiece=4*1024*1024,pageSize=7,clip=4800;
+const buttonSet=Array.from(document.querySelectorAll('[data-category]'));
+const isText=v=>typeof v==='string';
+const label=v=>isText(v)?v.replace(/[\x00-\x1F\u202A-\u202E\u2066-\u2069]/g,' ').trim().slice(0,180):'';
+const num=n=>n.toLocaleString('ru-RU');
+const mobile=matchMedia('(max-width:690px)');
+const normalize=v=>String(v).toLowerCase().replaceAll('ё','е');
+let handle=null,cycle=0,cursor=-1,segments=[],events=[],rows=[],picked=null,offset=0,category='all',busy=false,expanded=false;
+function message(text,error=false){
+ const p=el('log');p.textContent=text;p.classList.toggle('error',error)
+}
+function time(stamp){
+ const d=new Date(stamp);
+ return !Number.isNaN(d.valueOf())?d.toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}):'Время не указано'
+}
+function actionTitle(args,tool){
+ if(args.script_path)return 'Запуск файла';
+ if(args.job_id&&args.stream)return 'Дочитать результат';
+ if(args.job_id)return 'Проверить состояние запуска';
+ if(args.edit)return 'Версия программы';
+ return label(tool)||'Вызов Native'
+}
+function record(r,start){
+ const p=r?.payload;if(!p||typeof p!=='object')return;
+ const stamp=time(r.timestamp);
+ if(r.type==='response_item' && p.type==='custom_tool_call' &&
+    (p.name==='exec'||p.name==='functions.exec'||p.name==='code_mode') && isText(p.input)){
+   const title=p.input.split('\n',3).map(a=>a.trim()).find(a=>a&&!a.startsWith('// @exec:'));
+   return {kind:'cm',stamp,start,lang:'JavaScript',title:label(title)||'Ячейка Code Mode',body:p.input,via:'Исходная ячейка · payload.input',failed:p.status==='failed'}
+ }
+ const it=p.item;
+ if(r.type!=='event_msg'||p.type!=='item_completed'||!it||!['native_js','native'].includes(it.server))return;
+ const a=it.arguments&&typeof it.arguments==='object'?it.arguments:{};
+ const res=it.result||{},meta=res._meta||{},rev=meta['native-execution/revision']||{},e=a.edit||{};
+ const extension=isText(a.script_path)?a.script_path.toLowerCase().split('.').at(-1):'';
+ const fromFile=({py:'python',ps1:'powershell',js:'js',mjs:'js',cjs:'js',ts:'typescript'})[extension];
+ let lang=label(a.source_type)||label(a.language)||label(rev.language)||label(fromFile)||
+    (a.job_id?(a.stream?'Чтение':'Состояние'):a.edit?'Версия':a.script_path?'Файл':label(it.tool));
+ if(lang==='js'||lang==='node')lang='JavaScript';
+ if(lang==='bun')lang='Bun';
+ if(lang==='typescript'||lang==='ts')lang='TypeScript';
+ if(lang==='powershell')lang='PowerShell';
+ if(lang==='python')lang='Python';
+ const ref=label(rev.ref)||label(res.structuredContent?.source_revision?.ref)||label(a.code_ref)||label(e.ref);
+ let title=label(a.title)||label(meta['native-execution/title'])||actionTitle(a,it.tool);
+ let body,via,reason='';
+ if(isText(a.code)&&a.code.length){
+   body=a.code;via='Текст запроса · arguments.code'
+ }else if(isText(rev.code)&&rev.code.length){
+   body=rev.code;via='Текст версии · '+(ref||'метаданные Native');
+   if(rev.start)via+=' · строки '+rev.start+'–'+(rev.end||rev.start);
+ }else if(e.action==='show'&&isText(res.structuredContent?.code)){
+   body=res.structuredContent.code;via='Запрошенный фрагмент · '+(ref||'show');
+   if(e.start)via+=' · строки '+e.start+'–'+(e.end||e.start);
+ }else if(isText(a.script_path)){
+   reason='Вызван файл '+a.script_path+'. Содержимое файла на момент запуска нельзя вывести из одного пути.';
+ }else if(a.job_id){
+   reason=(a.stream?'Читается ранее полученный поток.':'Запрошено состояние ранее запущенной программы.')+' Идентификатор задания '+label(a.job_id)+'. Найдите исходный запуск по описанию или этому идентификатору.';
+ }else if(ref){
+   reason='Ссылка на исходник «'+ref+'». В этой записи нет полного текста. В поддерживаемой версии Native откройте show в том же чате, пока сохранена программа.';
+ }else{
+   reason='В этой записи нет отдельного исходника. Вывод и служебные данные не подставляются вместо кода.';
+ }
+ const job=label(a.job_id)||label(res.structuredContent?.job_id)||label(meta['native-execution/launch']?.job_id);
+ if(body&&ref&&!via.includes('· '+ref))via+=' · '+ref;
+ return {kind:isText(body)?'native':'ref',title,body,lang,reason,stamp,start,via:via||'Ссылка',job,ref,failed:it.status==='failed'||res.isError===true}
+}
+async function scan(file,edge){
+ const from=Math.max(0,edge.end-maxPiece),chunk=new Uint8Array(await file.slice(from,edge.end).arrayBuffer());
+ if(chunk.length!==edge.end-from)throw Error('Файл изменился');
+ let right=chunk.length,ignore=edge.ignore,skipped=0,broken=0,items=[];
+ const dec=new TextDecoder('utf-8',{fatal:true});
+ while(right>0){
+   const cut=chunk.lastIndexOf(10,right-1);
+   if(cut<0&&from>0){
+     if(right===chunk.length){if(!ignore)skipped++;ignore=true;right=0}
+     break;
+   }
+   const slice=chunk.subarray(cut+1,right);
+   right=Math.max(0,cut);
+   if(ignore){ignore=false;continue}
+   if(!slice.length)continue;
+   try{
+     const line=dec.decode(slice);
+     if(!(line.includes('"item_completed"')||line.includes('"custom_tool_call"')))continue;
+     const data=record(JSON.parse(line),from+cut+1);
+     if(data)items.push(data)
+   }catch(e){broken++}
+ }
+ const end=from+right;
+ if(end>=edge.end&&end>0)throw Error('Нет следующей части');
+ return {items,more:end?{end,ignore}:null,from:end,to:edge.end,skipped,broken}
+}
+function setNav(){
+ el('newer').disabled=busy||cursor<=0;
+ el('older').disabled=busy||!segments[cursor+1];
+ for(const b of buttonSet)b.disabled=busy;
+ el('query').disabled=busy;
+}
+async function openPart(index){
+ if(!handle||busy||!segments[index])return;
+ busy=true;setNav();
+ const job=++cycle;
+ message('Читаю выбранную часть журнала…');
+ try{
+   const result=await scan(handle,segments[index]);
+   if(job!==cycle)return;
+   cursor=index;
+   if(result.more)segments[index+1]=result.more;else segments.length=index+1;
+   events=result.items;offset=0;
+   el('label').textContent=handle.name;
+   el('stats').textContent='Часть '+(index+1)+' с конца · байты '+num(result.from+1)+'–'+num(result.to)+' из '+num(handle.size);
+   const info=['В этой части '+num(events.length)+' записей Code Mode и Native.'];
+   if(result.broken)info.push('Не разобрано записей — '+num(result.broken)+'.');
+   if(result.skipped||result.more?.ignore)info.push('Событие длиннее 4 МиБ пропущено. Частичный текст не показан.');
+   if(result.more)info.push('Для продолжения нажмите «Раньше».');
+   message(info.join(' '));
+   el('intro').hidden=true;el('inspector').hidden=false;
+   filter()
+ }catch(e){
+   if(job!==cycle)return;
+   message('Не удалось прочитать эту часть. Если журнал изменился или переместился, выберите его ещё раз.',true)
+ }finally{if(job===cycle){busy=false;setNav()}}
+}
+function closeFile(){
+ ++cycle;handle=null;busy=false;segments=[];cursor=-1;events=[];rows=[];picked=null;category='all';expanded=false;offset=0;
+ el('file').value='';el('query').value='';el('choices').replaceChildren();
+ for(const x of ['language','title','program','details','label','stats','extra','range'])el(x).textContent='';
+ el('intro').hidden=false;el('inspector').hidden=true;message('')
+}
+function filter(){
+ const search=normalize(el('query').value.trim());
+ for(const b of buttonSet){
+  const k=b.dataset.category;b.setAttribute('aria-pressed',String(k===category));
+  b.textContent=({all:'Все',cm:'Code Mode',native:'Native',ref:'Ссылки'})[k]+' '+events.filter(e=>k==='all'||e.kind===k).length
+ }
+ rows=events.filter(e=>(category==='all'||e.kind===category)&&(!search||[e.lang,e.stamp,e.title,e.body,e.reason,e.job,e.ref].some(v=>v&&normalize(v).includes(search))));
+ offset=0;draw()
+}
+const elem=(tag,value,cls)=>{const o=document.createElement(tag);if(value!==null)o.textContent=value;if(cls)o.className=cls;return o};
+const kinds={native:'Native',cm:'Code Mode',ref:'Ссылка'};
+function draw(){
+ const list=el('choices');list.replaceChildren();picked=null;
+ const page=rows.slice(offset,offset+pageSize);
+ for(const [n,row] of page.entries()){
+  const div=elem('button',null);div.dataset.index=String(n+offset);
+  const line=elem('span',null,'summary');
+  line.append(elem('span',kinds[row.kind]+' · '+row.lang,'kind '+row.kind),elem('time',row.stamp));
+  div.append(line,elem('span',row.title,'title'+(row.failed?' errored':'')));
+  div.onclick=()=>select(n+offset,true);list.append(div)
+ }
+ el('range').textContent=page.length?(offset+1)+'–'+(offset+page.length)+' из '+num(rows.length):'0 записей';
+ el('prev').disabled=!offset;el('next').disabled=offset+pageSize>=rows.length;
+ el('sourcePanel').hidden=!page.length;
+ if(page.length)select(offset,false);
+ else{
+  list.append(elem('p',events.length?'По такому фильтру записей нет.':'В этом фрагменте подходящих вызовов нет.','muted'));
+  el('program').textContent='';el('extra').textContent=''
+ }
+}
+function paintText(box,raw,lang){
+ // Build only text nodes and spans. File content is never inserted as markup.
+ const grammar=({JavaScript:'javascript',TypeScript:'typescript',PowerShell:'powershell',Python:'python',Bun:'javascript'})[lang];
+ if(typeof grammar==='string'&&raw.length<=80000&&globalThis.hljs){
+  try{
+   const tree=globalThis.hljs.highlight(raw,{language:grammar,ignoreIllegals:true})._emitter.rootNode;
+   const output=document.createDocumentFragment();
+   const put=(parent,node)=>{
+    if(typeof node==='string'){parent.append(document.createTextNode(node));return}
+    const scope=node.scope?.split('.')[0];
+    const box=scope&&/^[\w-]+$/.test(scope)?elem('span',null,'hljs-'+scope):parent;
+    if(box!==parent)parent.append(box);
+    for(const child of node.children)put(box,child)
+   };
+   put(output,tree);
+   if(output.textContent===raw){box.replaceChildren(output);return}
+  }catch{}
+ }
+ box.textContent=raw
+}
+function paintSource(){
+ const box=el('program'),more=el('expand');
+ const body=picked?.body;
+ more.hidden=!body||body.length<=clip;
+ el('viewer').classList.toggle('hasMore',!more.hidden);
+ if(!body){box.textContent='';box.hidden=true;return}
+ box.hidden=false;
+ const short=!expanded&&body.length>clip;
+ paintText(box,short?body.slice(0,clip).replace(/[\uD800-\uDBFF]$/,''):body,picked.lang);
+ more.title=short?'Развернуть весь код · '+num(body.length)+' знаков':'Свернуть длинный код';
+ more.setAttribute('aria-label',more.title);more.setAttribute('aria-expanded',String(expanded))
+}
+function select(idx,focus){
+ picked=rows[idx];expanded=false;
+ for(const child of el('choices').children)child.setAttribute('aria-current',String(Number(child.dataset.index)===idx));
+ el('language').textContent=kinds[picked.kind]+' · '+picked.lang+(picked.failed?' · ошибка':'');
+ el('language').className='kind '+picked.kind;
+ el('title').textContent=picked.title;
+ el('details').textContent=picked.stamp+' · '+picked.via+(picked.body?' · '+num(picked.body.split(/\r\n?|\n/).length)+' стр.':'');
+ el('copy').disabled=el('save').disabled=!picked.body;
+ el('extra').textContent=picked.reason||'';
+ paintSource();
+ if(focus&&mobile.matches){el('sourcePanel').focus({preventScroll:true});el('sourcePanel').scrollIntoView({block:'start'})}
+}
+el('expand').onclick=()=>{
+ const top=el('viewer').getBoundingClientRect().top;
+ expanded=!expanded;paintSource();
+ if(!expanded&&top<0)el('sourcePanel').scrollIntoView({block:'start'});
+ else window.scrollBy(0,el('viewer').getBoundingClientRect().top-top)
+};
+el('copy').onclick=async()=>{
+ const from=picked;
+ if(!from?.body)return;
+ try{await navigator.clipboard.writeText(from.body);if(from===picked)el('extra').textContent='Текст скопирован целиком.'}
+ catch{if(from===picked)el('extra').textContent='Браузер не дал доступ к буферу. Можно сохранить полный текст в файл.'}
+};
+el('save').onclick=()=>{
+ if(!picked?.body)return;
+ const id=URL.createObjectURL(new Blob([picked.body],{type:'text/plain;charset=utf-8'}));
+ const download=elem('a',null);download.href=id;download.download=(picked.kind==='cm'?'code-mode-':'native-')+(picked.start+1)+'.txt';
+ document.body.append(download);download.click();download.remove();setTimeout(()=>URL.revokeObjectURL(id),30000);
+};
+el('backList').onclick=()=>el('sidebar').scrollIntoView({block:'start'});
+el('prev').onclick=()=>{offset-=pageSize;draw()};
+el('next').onclick=()=>{offset+=pageSize;draw()};
+el('newer').onclick=()=>openPart(cursor-1);
+el('older').onclick=()=>openPart(cursor+1);
+el('query').oninput=filter;
+buttonSet.forEach(b=>b.onclick=()=>{category=b.dataset.category;filter()});
+el('start').onclick=el('browse').onclick=()=>el('file').click();
+el('reset').onclick=closeFile;
+el('file').onchange=async()=>{
+ const file=el('file').files[0];if(!file)return;
+ closeFile();
+ if(!file.size||!/\.(jsonl|ndjson)$/i.test(file.name)){message('Выберите непустой журнал с расширением .jsonl или .ndjson.',true);return}
+ handle=file;segments=[{end:handle.size,ignore:false}];await openPart(0)
+};
+</script>
+</body>
+</html>

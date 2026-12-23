@@ -14,7 +14,7 @@ def current(root):
     catalog=get('inventory-107')
     inv=sha(e/'inventory-107.json')
     assert inv=='918377d9299439cfc58fb42fa96910258e478557624fa3c545e97302b43ae599' and len(catalog)==78
-    assert rel['version']=='1.0.7' and inv==rel['inventory'] and rel['installer']==sha(root/'install.py')
+    assert rel['version']=='1.0.7' and inv==rel['inventory'] and rel['installer']==sha(root/'evidence/installer-107-111.py.txt')
     assert len(rel['receipts'])>=25
     for name,digest in rel['receipts'].items():
         assert re.fullmatch(r'[\w-]+\.(json|tap)',name) and sha(e/name)==digest,name

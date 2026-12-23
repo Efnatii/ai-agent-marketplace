@@ -7,7 +7,14 @@ import re
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 KIT = HERE / "kit"
-MANIFEST = "1d97f06c6916e815da0f1da5a4d9d3ac23679f8fdbc298c3213195149706376f"
+SHARED = frozenset({
+    "installation-1.0.11.json",
+    "verification/compare_live.py", "verification/compare_release_111.py",
+    "verification/check_api7.mjs", "verification/resolve_api7.mjs",
+    "evidence/live-pairs-110.json", "evidence/live-pairs-111.json",
+    "evidence/summary-live-pairs-111.json", "evidence/sdk-direct-111.json",
+})
+MANIFEST = "4a5426870d5386b6a7ad1bf14cf464ac5fc64c4423141a4accffafd9c39195bf"
 
 
 def checked(base, name, digest, restore_links=False):
@@ -18,6 +25,11 @@ def checked(base, name, digest, restore_links=False):
     if restore_links:
         prefix = b"../" if name.startswith("docs/") else b""
         data = data.replace(b"](" + prefix + b"../../../plugins/", b"](" + prefix + b"plugins/")
+        if name.startswith("docs/"):
+            for record in SHARED:
+                if record.startswith("evidence/"):
+                    ref = record.encode("ascii") + b")"
+                    data = data.replace(b"](../../" + ref, b"](../" + ref)
     if sha256(data).hexdigest() != digest:
         raise ValueError("Файл не совпадает с описью 1.0.11 — " + name)
     return data
@@ -37,11 +49,15 @@ def collect():
         seen.add(name.casefold())
         if name == ".agents/plugins/marketplace.json":
             data = checked(KIT, "local-catalog.json", digest)
+        elif name in SHARED:
+            data = checked(HERE, name, digest)
         elif name.startswith("plugins/native-code-mode/"):
             data = checked(REPO, name, digest)
         else:
             data = checked(KIT, name, digest, name.endswith(".md"))
         files[name] = data
+    if not SHARED.issubset(files):
+        raise ValueError("В описи отсутствуют материалы сравнения версий")
     return files
 
 
