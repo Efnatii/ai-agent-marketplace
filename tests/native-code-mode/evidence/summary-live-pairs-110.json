@@ -1,0 +1,309 @@
+{
+  "stats": [
+    {
+      "layer": "OpenRouter Free",
+      "case": "kns",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "test": "КНС V643",
+      "control": "1.0.9",
+      "target": "1.0.10",
+      "medianBefore": 18671.77,
+      "medianAfter": 15539.34,
+      "p90Before": 23623.89,
+      "p90After": 26800.95,
+      "gain": 11.99692,
+      "interval": [
+        -18.08025,
+        26.31904
+      ],
+      "delta": 13.4485,
+      "wins": 12,
+      "pairs": 20,
+      "validPairs": 20,
+      "source": "evidence/live-pairs-110.json",
+      "gainOfMedians": 16.77629,
+      "cold": 1.20439,
+      "warm": 18.92375,
+      "coldTimes": [
+        19221.88,
+        16279.265
+      ],
+      "warmTimes": [
+        18205.465,
+        14930.9
+      ],
+      "setup": [
+        3782.12,
+        3452.155
+      ],
+      "arms": [
+        {
+          "turns": 20,
+          "valid": 20,
+          "answersWithUsage": 20,
+          "tokens": 19095,
+          "tokensIn": 4380,
+          "tokensOut": 14715,
+          "answersOnModel": 20,
+          "cost": 0,
+          "toEndpointMedian": 2029.27,
+          "endpointMedian": 16625.0,
+          "endpointP90": 22875.0,
+          "realMcpCalls": 80
+        },
+        {
+          "turns": 20,
+          "valid": 20,
+          "answersWithUsage": 20,
+          "tokens": 19829,
+          "tokensIn": 4380,
+          "tokensOut": 15449,
+          "answersOnModel": 20,
+          "cost": 0,
+          "toEndpointMedian": 1750.96,
+          "endpointMedian": 13945.0,
+          "endpointP90": 24297.0,
+          "realMcpCalls": 80
+        }
+      ],
+      "passed": false,
+      "allCorrect": true,
+      "overlaps": 40,
+      "times": "end of turn, errors included"
+    },
+    {
+      "layer": "OpenRouter Free",
+      "case": "e7",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "test": "Э7/AUX",
+      "control": "1.0.9",
+      "target": "1.0.10",
+      "medianBefore": 10665.835,
+      "medianAfter": 10607.975,
+      "p90Before": 16090.91,
+      "p90After": 19552.35,
+      "gain": -1.76069,
+      "interval": [
+        -28.08758,
+        27.92308
+      ],
+      "delta": 21.51177,
+      "wins": 10,
+      "pairs": 20,
+      "validPairs": 10,
+      "source": "evidence/live-pairs-110.json",
+      "gainOfMedians": 0.54248,
+      "cold": -14.7424,
+      "warm": 28.6036,
+      "coldTimes": [
+        10665.835,
+        11588.425
+      ],
+      "warmTimes": [
+        10525.47,
+        8921.31
+      ],
+      "setup": [
+        399.38,
+        417.29
+      ],
+      "arms": [
+        {
+          "turns": 20,
+          "valid": 13,
+          "answersWithUsage": 19,
+          "tokens": 19260,
+          "tokensIn": 3572,
+          "tokensOut": 15688,
+          "answersOnModel": 19,
+          "cost": 0,
+          "toEndpointMedian": 1914.35,
+          "endpointMedian": 8586.0,
+          "endpointP90": 14750.0,
+          "realMcpCalls": 220
+        },
+        {
+          "turns": 20,
+          "valid": 15,
+          "answersWithUsage": 20,
+          "tokens": 18840,
+          "tokensIn": 3760,
+          "tokensOut": 15080,
+          "answersOnModel": 20,
+          "cost": 0,
+          "toEndpointMedian": 1986.76,
+          "endpointMedian": 8718.5,
+          "endpointP90": 16609.0,
+          "realMcpCalls": 220
+        }
+      ],
+      "passed": false,
+      "allCorrect": false,
+      "overlaps": null,
+      "times": "end of turn, errors included"
+    }
+  ],
+  "turns": 80,
+  "fresh": 40,
+  "reused": 40,
+  "faults": [
+    {
+      "case": "e7",
+      "block": 0,
+      "version": "1.0.10",
+      "heat": "warm",
+      "http": 200,
+      "finish": "length",
+      "reason": null,
+      "correct": false,
+      "fields": []
+    },
+    {
+      "case": "e7",
+      "block": 1,
+      "version": "1.0.9",
+      "heat": "warm",
+      "http": 502,
+      "finish": null,
+      "reason": "http-502",
+      "correct": false,
+      "fields": []
+    },
+    {
+      "case": "e7",
+      "block": 1,
+      "version": "1.0.10",
+      "heat": "cold",
+      "http": 200,
+      "finish": "stop",
+      "reason": null,
+      "correct": false,
+      "fields": [
+        "aux",
+        "blocked"
+      ]
+    },
+    {
+      "case": "e7",
+      "block": 1,
+      "version": "1.0.10",
+      "heat": "warm",
+      "http": 200,
+      "finish": "stop",
+      "reason": null,
+      "correct": false,
+      "fields": [
+        "aux"
+      ]
+    },
+    {
+      "case": "e7",
+      "block": 3,
+      "version": "1.0.9",
+      "heat": "cold",
+      "http": 200,
+      "finish": "stop",
+      "reason": null,
+      "correct": false,
+      "fields": [
+        "aux",
+        "blocked"
+      ]
+    },
+    {
+      "case": "e7",
+      "block": 4,
+      "version": "1.0.9",
+      "heat": "warm",
+      "http": 200,
+      "finish": "length",
+      "reason": null,
+      "correct": false,
+      "fields": []
+    },
+    {
+      "case": "e7",
+      "block": 5,
+      "version": "1.0.9",
+      "heat": "cold",
+      "http": 200,
+      "finish": "stop",
+      "reason": null,
+      "correct": false,
+      "fields": [
+        "aux",
+        "blocked"
+      ]
+    },
+    {
+      "case": "e7",
+      "block": 5,
+      "version": "1.0.10",
+      "heat": "cold",
+      "http": 200,
+      "finish": "length",
+      "reason": null,
+      "correct": false,
+      "fields": []
+    },
+    {
+      "case": "e7",
+      "block": 6,
+      "version": "1.0.10",
+      "heat": "warm",
+      "http": 200,
+      "finish": "stop",
+      "reason": null,
+      "correct": false,
+      "fields": [
+        "aux",
+        "blocked"
+      ]
+    },
+    {
+      "case": "e7",
+      "block": 7,
+      "version": "1.0.9",
+      "heat": "warm",
+      "http": 200,
+      "finish": "stop",
+      "reason": null,
+      "correct": false,
+      "fields": [
+        "aux",
+        "blocked"
+      ]
+    },
+    {
+      "case": "e7",
+      "block": 8,
+      "version": "1.0.9",
+      "heat": "warm",
+      "http": 200,
+      "finish": "stop",
+      "reason": null,
+      "correct": false,
+      "fields": [
+        "aux",
+        "blocked"
+      ]
+    },
+    {
+      "case": "e7",
+      "block": 9,
+      "version": "1.0.9",
+      "heat": "warm",
+      "http": 200,
+      "finish": "length",
+      "reason": null,
+      "correct": false,
+      "fields": []
+    }
+  ],
+  "valid": 68,
+  "tokens": 77024,
+  "realMcpCalls": 600,
+  "source": "0131e20190f309e7b2a40053969151a1e5550dc63114441939810bbb5fcd34d8",
+  "script": "842ec71add027cb23fd6db3e1b092f5aad3d10f2f6fe11f3e84ff188dafdedb3",
+  "reader": "d0e032775cea41ffdd6f5671b2f1811846413665aebb8ee7a983c476b48c0495"
+}
