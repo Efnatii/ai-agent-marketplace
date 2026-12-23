@@ -10,6 +10,25 @@ if not __debug__:
     raise SystemExit("Run without -O")
 root = Path(__file__).resolve().parent
 kit = root / "kit"
+sys.path.insert(0, str(root))
+from assemble import collect
+
+# Check the same sealed inventory as the installer before loading its test client.
+sealed = collect()
+prefix = "plugins/native-code-mode/"
+release = json.loads(sealed[prefix + ".codex-plugin/plugin.json"])["version"]
+active, = (
+    record
+    for name, data in sealed.items()
+    if name.startswith("evidence/release-") and name.endswith(".json")
+    for record in [json.loads(data)]
+    if isinstance(record, dict) and record.get("version") == release
+)
+index = json.loads(sealed["inventory.json"])
+assert {name for name in sealed if name.startswith(prefix)} == {
+    name for name in index if name.startswith(prefix)
+}
+del sealed
 sys.path.insert(0, str(kit / "tests"))
 from session_client import Client, compact, content, digest, read
 
@@ -32,18 +51,16 @@ assert not any(out.is_relative_to(p) for p in (profile, work, plugin))
 assert profile == Path(manifest["env"]["NATIVE_AGENT_HOME"]).resolve(strict=True)
 assert work == Path(manifest["env"]["NATIVE_WORKSPACE"]).resolve(strict=True)
 assert read(profile / "native-agent-profile.json") == {"policy": "workspace-read-v1"}
-assert (
-    digest(kit / "inventory.json")
-    == "ca09531572f1ae2efe3b77a968ffb832deed0a9d72a337b2f79d2ff814f3cabd"
-)
-active = read(kit / "evidence/release-111.json")
 assert active["inventory"] == digest(kit / "inventory.json")
 expected = {
-    Path(k).relative_to("plugins/native-code-mode"): v
-    for k, v in read(kit / "inventory.json").items()
-    if k.startswith("plugins/native-code-mode/")
+    Path(k).relative_to(prefix): v
+    for k, v in index.items()
+    if k.startswith(prefix)
 }
-assert len(expected) == 85 and all(digest(plugin / k) == v for k, v in expected.items())
+assert Path("agent.mjs") in expected
+for name, checksum in expected.items():
+    entry = (plugin / name).resolve(strict=True)
+    assert entry.is_relative_to(plugin) and digest(entry) == checksum, name
 r = dict(
     version=active["version"],
     inventory=active["inventory"],

@@ -309,8 +309,52 @@ def verify_pages(release):
     assert groups==history['statistics']==dict(matched=28,http502=1,length=4,wrongState=7)
 
 
+def verify_112(r):
+    release=get(KIT/'evidence/release-112.json')
+    assert r['version']==release['version']=='1.0.12'
+    assert r['engine']==r['engineLoaded']==release['engine']=='native-76e8841b71987dad'
+    assert r['inventory']==release['inventory']==sha(KIT/'inventory.json')
+    assert r['previous']==release['previous']==sha(KIT/'evidence/inventory-111.json')
+    assert r['engineBefore']==get(KIT/'evidence/release-111.json')['engine']
+    assert r['manifest']==sha(KIT/'SHA256SUMS.txt')=='b98d639da1173a91c49171c36fa602210927eb1f41bc221dcf15a7e91e0d1d06'
+    assert r['proofs']['release-112']==sha(KIT/'evidence/release-112.json')
+    assert r['commit']=='9a8948e9aae1c0c98206a8507ae6e86e61f46696' and r['source']=='Efnatii/ai-agent-marketplace'
+    assert r['archive']=='47ace15081fe0f088a5188181b36ad22efffee11842df8629dec604fb79f9f14' and r['zipEntries']==461
+    mp=r['marketplace']
+    assert mp['accepted'] and not mp['inference'] and mp['unchanged']
+    assert mp['files']==mp['checkedAgain']==86 and mp['calls']==26 and mp['sessions']==2
+    assert [(t['kind'],t['expected'])for t in mp['steps']]==[('new','A1'),('in-place','A2'),('new','B1'),('resumed','A2'),('resumed','B2')]
+    assert all(t['values']==[t['expected']]*4 and t['ok']for t in mp['steps'])
+    installed=r['installed']
+    assert installed['backedUp']==88 and installed['verified']==87 and installed['registered']==1
+    assert set(installed['changed'])=={'marketplaces.native-local.source','mcp_servers.native_js.args'}
+    assert all(installed[k]for k in ['complete','protected','oldPreserved','controlPreserved'])
+    assert r['visibleSkill'] and r['policyUnchanged'] and r['configFlagsUnchanged']
+    assert [t['role']for t in r['roles']]==['new','child','continued']
+    # Compare observed catalogs across roles. Different installations can expose different tool sets.
+    assert len({(t['servers'],t['catalog'],t['visible'],t['nativeSchema'],t['nativeVisible'])for t in r['roles']})==1
+    for t in r['roles']:
+        assert 0<t['nativeVisible']<=t['nativeSchema']<=t['catalog'] and 0<t['visible']<=t['catalog']
+        assert t['schemaEqual'] and t['invoked']==['native_js','kompas3d']
+    assert r['runtimeCalls']==14 and r['childCalls']>=9
+    stages=r['languageTransfer']
+    assert [(a['name'],a['expected'])for a in stages]==[('new','ROOT1'),('child','CHILD1'),('child','CHILD2'),('continued','ROOT2')]
+    for (i,j),owner in [((0,3),'ROOT'),((1,2),'CHILD')]:
+        a,b=stages[i]['value'],stages[j]['value']
+        assert a['blank'] and a['value']==owner+'1' and 0<a['version']<b['version']
+        assert b['versions']==dict(owner=a['version'],decoded=b['version'])
+        assert b['stamp']==owner+'2' and b['values']==[owner+'2']*2
+        assert b['origin']=='role = "'+owner+'"' and b['patched']==owner+'3'
+        assert b['codeMode']==dict(owner=owner+'1',version=a['version'],offset=18)
+    assert all(t['ok']for t in stages)
+    assert r['gallery']['families']==55 and r['gallery']['screens']==433 and set(r['gallery']['widths'])=={393,768,1280}
+
 def verify():
     if not __debug__:raise SystemExit('Нужна проверка без -O.')
+    received=HERE/'installation-1.0.12.json'
+    assert sha(received)=='8e76e6a23b175ca4fd4302cbe90fd5f1efd0699467dcbf9a6949ae9035b055ae'
+    verify_112(get(received))
+    print('1.0.12. Подтверждены установка из GitHub, 14 операций Node, каталоги трёх ролей и обмен между четырьмя средами.')
     release=get(KIT/'evidence/release-111.json')
     assert release['inventory']==sha(KIT/'evidence/inventory-111.json')=='ca09531572f1ae2efe3b77a968ffb832deed0a9d72a337b2f79d2ff814f3cabd'
     assert release['previous']==sha(KIT/'evidence/inventory-110.json')

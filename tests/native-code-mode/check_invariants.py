@@ -64,3 +64,61 @@ for label,mutate in alterations.items():
     except AssertionError:continue
     raise RuntimeError('Проверка пропустила искажение. '+label)
 print('Для рабочего подключения 1.0.11 отклонено',len(alterations),'подмен. Исходная запись прошла проверку.')
+
+current=installed.get(home/'installation-1.0.12.json')
+installed.verify_112(current)
+changes={
+    'Запущен старый движок':lambda d:d.update(engineLoaded=d['engineBefore']),
+    'Потерян метод после продолжения':lambda d:d['roles'][2].update(visible=d['roles'][2]['visible']-1),
+    'Подменены права':lambda d:d.update(policyUnchanged=False),
+    'Не загружен навык':lambda d:d.update(visibleSkill=False),
+    'Не сохранён откат':lambda d:d['installed'].update(backedUp=0),
+    'Дублирование при подтверждении':lambda d:d.update(runtimeCalls=25),
+    'Чужой исходник':lambda d:d['languageTransfer'][2]['value'].update(origin='role = "ROOT"'),
+    'Взята версия соседнего чата':lambda d:d['languageTransfer'][2]['value']['versions'].update(owner=d['languageTransfer'][0]['value']['version']),
+    'Перепутаны данные Code Mode':lambda d:d['languageTransfer'][3]['value']['codeMode'].update(owner='CHILD1'),
+    'Значение потеряно при продолжении':lambda d:d['marketplace']['steps'][3]['values'].__setitem__(2,'B1'),
+}
+for label,mutate in changes.items():
+    damaged=deepcopy(current)
+    mutate(damaged)
+    if damaged==current:raise RuntimeError(label)
+    try:installed.verify_112(damaged)
+    except AssertionError:continue
+    raise RuntimeError(label)
+print('Для 1.0.12 отклонено',len(changes),'подмен данных приёмки.')
+
+spec = spec_from_file_location("verify_runtime", home / "verify_runtime.py")
+runtime = module_from_spec(spec)
+spec.loader.exec_module(runtime)
+runtime.verify()
+results = json.loads(runtime.RECEIPT.read_bytes())["results"]
+probes = [
+    ("Все потоки названы первым", runtime.verify_threads, "thread40",
+     lambda d: d["other"][0].update(thread=d["thread"])),
+    ("Правку исполнил чужой процесс", runtime.verify_threads, "thread40",
+     lambda d: d["edit"].__setitem__(0, d["initial"] + 1)),
+    ("Занятый процесс закрыт", runtime.verify_lifetime, "idle",
+     lambda d: d["events"][3].update(active="cancelled")),
+    ("Работа повторена другим процессом", runtime.verify_lifetime, "idle",
+     lambda d: d["events"][-1].update(samePid=False)),
+    ("Неверное время пересечения", runtime.verify_parallel, "parallel",
+     lambda d: d["cases"][0]["rows"][0].update(end=0)),
+    ("Тот же PID объявлен восстановленным", runtime.verify_recovery, "resilience",
+     lambda d: d["checks"][0].update(new=d["checks"][0]["old"])),
+    ("Пропущен получатель", lambda d: runtime.verify_values(results["exchange"], d), "allpairs",
+     lambda d: d["cases"][21].update(results=str([[True] * 4] * 3 + [[True] * 3]))),
+    ("Два победителя", lambda d: runtime.verify_values(results["exchange"], d), "allpairs",
+     lambda d: d["cases"][22].update(winners=[0, 1])),
+]
+for label, validate, key, mutate in probes:
+    damaged = deepcopy(results[key])
+    mutate(damaged)
+    if damaged == results[key]:
+        raise RuntimeError(label)
+    try:
+        validate(damaged)
+    except AssertionError:
+        continue
+    raise RuntimeError(label)
+print("Для сеансов и обмена отклонено", len(probes), "подмен.")

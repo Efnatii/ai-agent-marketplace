@@ -1,0 +1,244 @@
+{
+  "schema": 1,
+  "version": "1.0.12",
+  "inventory": "dbadce4cef568e0056ca48fded26f4234a4a5d0a29e68c06f9dafe77d698f8e9",
+  "engine": "native-76e8841b71987dad",
+  "previous": "ca09531572f1ae2efe3b77a968ffb832deed0a9d72a337b2f79d2ff814f3cabd",
+  "commit": "9a8948e9aae1c0c98206a8507ae6e86e61f46696",
+  "archive": "47ace15081fe0f088a5188181b36ad22efffee11842df8629dec604fb79f9f14",
+  "zipEntries": 461,
+  "manifest": "b98d639da1173a91c49171c36fa602210927eb1f41bc221dcf15a7e91e0d1d06",
+  "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+  "source": "Efnatii/ai-agent-marketplace",
+  "installed": {
+    "complete": true,
+    "protected": true,
+    "oldPreserved": true,
+    "controlPreserved": true,
+    "backedUp": 88,
+    "changed": [
+      "marketplaces.native-local.source",
+      "mcp_servers.native_js.args"
+    ],
+    "registered": 1,
+    "verified": 87
+  },
+  "marketplace": {
+    "files": 86,
+    "checkedAgain": 86,
+    "accepted": true,
+    "unchanged": true,
+    "inference": false,
+    "calls": 26,
+    "sessions": 2,
+    "steps": [
+      {
+        "kind": "new",
+        "expected": "A1",
+        "values": [
+          "A1",
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "ok": true
+      },
+      {
+        "kind": "in-place",
+        "expected": "A2",
+        "values": [
+          "A2",
+          "A2",
+          "A2",
+          "A2"
+        ],
+        "ok": true
+      },
+      {
+        "kind": "new",
+        "expected": "B1",
+        "values": [
+          "B1",
+          "B1",
+          "B1",
+          "B1"
+        ],
+        "ok": true
+      },
+      {
+        "kind": "resumed",
+        "expected": "A2",
+        "values": [
+          "A2",
+          "A2",
+          "A2",
+          "A2"
+        ],
+        "ok": true
+      },
+      {
+        "kind": "resumed",
+        "expected": "B2",
+        "values": [
+          "B2",
+          "B2",
+          "B2",
+          "B2"
+        ],
+        "ok": true
+      }
+    ]
+  },
+  "roles": [
+    {
+      "role": "new",
+      "servers": 19,
+      "catalog": 599,
+      "visible": 558,
+      "nativeSchema": 16,
+      "nativeVisible": 10,
+      "schemaEqual": true,
+      "invoked": [
+        "native_js",
+        "kompas3d"
+      ]
+    },
+    {
+      "role": "child",
+      "servers": 19,
+      "catalog": 599,
+      "visible": 558,
+      "nativeSchema": 16,
+      "nativeVisible": 10,
+      "schemaEqual": true,
+      "invoked": [
+        "native_js",
+        "kompas3d"
+      ]
+    },
+    {
+      "role": "continued",
+      "servers": 19,
+      "catalog": 599,
+      "visible": 558,
+      "nativeSchema": 16,
+      "nativeVisible": 10,
+      "schemaEqual": true,
+      "invoked": [
+        "native_js",
+        "kompas3d"
+      ]
+    }
+  ],
+  "languageTransfer": [
+    {
+      "name": "new",
+      "expected": "ROOT1",
+      "value": {
+        "value": "ROOT1",
+        "version": 1,
+        "blank": true
+      },
+      "ok": true
+    },
+    {
+      "name": "child",
+      "expected": "CHILD1",
+      "value": {
+        "value": "CHILD1",
+        "version": 2,
+        "blank": true
+      },
+      "ok": true
+    },
+    {
+      "name": "child",
+      "expected": "CHILD2",
+      "value": {
+        "versions": {
+          "owner": 2,
+          "decoded": 3
+        },
+        "stamp": "CHILD2",
+        "values": [
+          "CHILD2",
+          "CHILD2"
+        ],
+        "keys": [
+          "decoded",
+          "owner"
+        ],
+        "version": 3,
+        "codeMode": {
+          "owner": "CHILD1",
+          "offset": 18,
+          "version": 2
+        },
+        "origin": "role = \"CHILD\"",
+        "patched": "CHILD3"
+      },
+      "ok": true
+    },
+    {
+      "name": "continued",
+      "expected": "ROOT2",
+      "value": {
+        "versions": {
+          "owner": 1,
+          "decoded": 4
+        },
+        "stamp": "ROOT2",
+        "values": [
+          "ROOT2",
+          "ROOT2"
+        ],
+        "keys": [
+          "decoded",
+          "owner"
+        ],
+        "version": 4,
+        "codeMode": {
+          "owner": "ROOT1",
+          "offset": 18,
+          "version": 1
+        },
+        "origin": "role = \"ROOT\"",
+        "patched": "ROOT3"
+      },
+      "ok": true
+    }
+  ],
+  "childCalls": 9,
+  "visibleSkill": true,
+  "policyUnchanged": true,
+  "configFlagsUnchanged": true,
+  "engineBefore": "native-2a24616c33fa7e51",
+  "engineLoaded": "native-76e8841b71987dad",
+  "runtimeCalls": 14,
+  "scope": "Fresh and resumed test conversations in the installed profile. Test subagent. Real MCP, local Responses fixture, no external inference.",
+  "gallery": {
+    "file": "e2f42008aa39e4f0bf7d99e42fa022ccbe364c357414fd52f3552f980a732448",
+    "families": 55,
+    "screens": 433,
+    "photos": 416,
+    "widths": [
+      1280,
+      768,
+      393
+    ]
+  },
+  "proofs": {
+    "receiver-install-112": "a173f76789f1d676032cbc1b708d2fbac0bc702b7489878b17acb438819df7b0",
+    "app-server-before112": "dbc80b7655479c24f9a1851ba2dddfaa38924a505b37b6ed52206157504f7809",
+    "app-server-after112": "c86929339f2ac0a97b06d8bcef48b88a564d86f2cc4ea730604ba829017bceb6",
+    "marketplace-remote112": "02ca9ad80de40df5868180739e4f0f83cfa87f04a920af367a349ea695c657b4",
+    "working-release112C": "53637c3c664119c84bb35f52c04612e1db65d56b08d5e08b85a19ef0d0d2b229",
+    "role-catalog-R112a": "4ea28f7a0069c7d4bb78ea217d48f18b5c8d325bade79817ea130021dd132f6b",
+    "role-exchange-F112b": "3acb33c1414ff9e280598f74df8a638b4c9619d5418b2bbdace421817d167923",
+    "role-exchange-F112a": "23c760529f36ce52b6e379d86d2d08e534f07494c85d95bab891ced0a1425a5f",
+    "published": "e95a0865820685596d1b51255b3a8c43a0cf2b043a1bad0b6275f4f299ea5351",
+    "release-112": "3987181994217b730df96bcfadbe73986855d99685eef3daabeb913ec786be5e",
+    "gallery-v112": "2ef91ca62520ffbef3f729755485a99651e1ed33d399b6d4021624b622e78482",
+    "gallery-check-desktop112": "28991195effcb474f5a7933f77f7ac40ff6ef7b0f5907b605adeefd87cf9f943"
+  }
+}
