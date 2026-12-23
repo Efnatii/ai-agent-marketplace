@@ -1,0 +1,52 @@
+{
+  "trial": 799,
+  "app": "0d0cb3591ac6660f577044df828e2238520f6ef6c2c7dc1632d94835a72360cc",
+  "guard": "f6621e3dc20ebc33322e9b0133f32b06a144316ac209432f6fc97a2dd6772b2f",
+  "renderer": "f83801e9d5a025c2fc622103fd35d5ebd1bf8e480205b4d3a02dac52cc766301",
+  "probe": "933756405958d276bf8e49ec329435f29591d81a06662c20d0c973a272e53c27",
+  "width": 1280,
+  "processMatched": true,
+  "isolated": true,
+  "focusUnchanged": true,
+  "historyIntact": true,
+  "inventory": "ca09531572f1ae2efe3b77a968ffb832deed0a9d72a337b2f79d2ff814f3cabd",
+  "engine": "native-2a24616c33fa7e51",
+  "signed": true,
+  "framePeakProcess": 2,
+  "reference": "1.0.7",
+  "switches": [
+    {
+      "original": "f0d89225fed980b6e048b47a53f84e0f2d4ff5af63e937d1075028274177a8f5",
+      "host": true,
+      "preview": {
+        "file": "00-media-view107-thumbnail-б.png",
+        "sha256": "54be2d93e7127674be3929b8b99cc10d48cd153c6492ebdfd918767a19e397f2",
+        "width": 1280,
+        "height": 820
+      },
+      "source": {
+        "file": "00-media-view107-source-б.png",
+        "sha256": "ebd966156883512939b0ba1fdfd6662a362f131f1ba0b9fb6c2155a2387abc77",
+        "width": 1280,
+        "height": 820
+      }
+    },
+    {
+      "original": "2b5d2672412790c9b95181301b732df3af437b2f4fe4f1108ced8f2f238051b7",
+      "host": true,
+      "preview": {
+        "file": "00-media-view107-thumbnail-а.png",
+        "sha256": "f7aef8d287234fff6d7f0cea5890e4e6501a751ff863599f7d68023278507ffb",
+        "width": 1280,
+        "height": 820
+      },
+      "source": {
+        "file": "00-media-view107-source-а.png",
+        "sha256": "e0e5363dc7cbfe4068127f0368dc2f03cf562e926bc35e20cafc7e6962715c1f",
+        "width": 1280,
+        "height": 820
+      }
+    }
+  ],
+  "controls": 4
+}

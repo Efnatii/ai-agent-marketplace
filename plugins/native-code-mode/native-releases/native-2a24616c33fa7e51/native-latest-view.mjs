@@ -1,8 +1,9 @@
 import {createHash, randomBytes} from 'node:crypto';
+import {revisionKey,prepareRevision,revisionReport,rangeTicket} from './native-source-edits.mjs';
 import {isCodeModeItemId, requestCodeModeParent} from './native-code-mode-parent.mjs';
 import {addReadingTitle, isNativeJobStart, readingGroupTitle, readNativeJobReceipt} from './native-code-mode-chat-records.mjs';
 import {nativePageExcerpt, recordedNativePage} from './native-code-mode-native-pages.mjs';
-import {descriptiveTitle, executionViewScope, historyResultBytes, latestViewUri, mediaBlock, rawViewUri, reportDataReference} from './native-raw-view.mjs';
+import {codeBlock, descriptiveTitle, executionViewScope, historyResultBytes, latestViewUri, mediaBlock, rawViewUri, reportDataReference} from './native-raw-view.mjs';
 import {previewLiteralText, stderrTailPreview} from './native-repl-card-budget.mjs';
 
 const executionNames = new Set(['js', 'python', 'powershell', 'bun', 'exec_wait', 'exec_job']);
@@ -114,6 +115,13 @@ function companionPreview(result, input, available, callId, resultId = callId) {
     delete fields[key];
     if (!Object.keys(fields).length) delete snapshot.result._meta;
     return false;
+  }
+  if (meta[revisionKey]) {
+    const rev=meta[revisionKey];
+    if (!keepMeta(revisionKey,rev) && rev.key) {
+      keepMeta(revisionKey,{ref:rev.ref,version:rev.version,key:rev.key,language:rev.language,
+        start:rev.start,end:rev.end,readOnly:rev.readOnly,lazy:true});
+    }
   }
 
   const jobArchive = meta['native-execution/job-archive'];
@@ -231,6 +239,10 @@ export const latestWaveTool = {
   _meta:{ui:{visibility:['app']}},
   inputSchema:{type:'object',required:['key'],additionalProperties:false,properties:{
     key:{type:'string',pattern:'^[a-f0-9]{48}$'},
+    revision:{type:'boolean'},
+    source_ref:{type:'string',maxLength:64},
+    start:{type:'integer',minimum:1},
+    end:{type:'integer',minimum:1},
     after:{type:'integer',minimum:0},
     companionDeltas:{type:'boolean'},
     part:{type:'integer',minimum:0},
@@ -239,7 +251,16 @@ export const latestWaveTool = {
   }},
 };
 
-export function latestExecutionViews(retained, issueCellGrant) {
+export function latestExecutionViews(retained, issueCellGrant, sessionOwner) {
+  const sourceKeys = new Map();
+  function sourceKey(scope,source) {
+    const key=source.revision[rangeTicket];
+    if (!key) return;
+    const {ref,start,end}=source.revision;
+    sourceKeys.set(key,{scope,owner:source.scope,ref,start,end});
+    while (sourceKeys.size>256) sourceKeys.delete(sourceKeys.keys().next().value);
+    return key;
+  }
   const scopes = new Map();
   const settled = new Map();
   const pending = new Map();
@@ -544,6 +565,22 @@ export function latestExecutionViews(retained, issueCellGrant) {
     const {key, after, companionDeltas, failureAfter, failureWaitMs, part} = args ?? {};
     const unavailable = {content:[{type:'text',text:'Остальные результаты доступны в строках вызовов.'}], isError:true};
     if (!scope || typeof key !== 'string' || !/^[a-f0-9]{48}$/.test(key)) return unavailable;
+    if (args.revision===true) {
+      const grant=sourceKeys.get(key);
+      if ((grant && grant.scope!==scope) ||
+          Object.keys(args).some(k=>!['key','revision','source_ref','start','end'].includes(k))) return unavailable;
+      try {
+        const hasProfile=!!(_meta?.['codex/sandbox-state'] || _meta?.['codex/sandbox-state-meta']);
+        const owner=hasProfile && sessionOwner ? sessionOwner(_meta) : grant?.owner;
+        if (!owner || (grant && owner!==grant.owner)) return unavailable;
+        const ref=args.source_ref??grant?.ref, start=args.start??grant?.start, end=args.end??grant?.end;
+        const edit={action:'show',ref,...(start!==undefined && {start}),...(end!==undefined && {end})};
+        const {revision}=prepareRevision(retained,owner,{edit});
+        if (revision[rangeTicket]!==key) return unavailable;
+        return {content:[],_meta:{[revisionKey]:revision}};
+      } catch { return unavailable; }
+    }
+    if (args.source_ref!==undefined || args.start!==undefined || args.end!==undefined) return unavailable;
     if (part !== undefined) {
       if (!Number.isSafeInteger(part) || part < 0 || after !== undefined || failureAfter !== undefined) return unavailable;
       const wave = scopes.get(scope) ?? settled.get(scope);
@@ -616,7 +653,7 @@ export function latestExecutionViews(retained, issueCellGrant) {
     if (member.groupedPage) addReadingTitle(group, member.pageRequest);
   }
 
-  function begin(message, order) {
+  function begin(message, order, source) {
     const {name, arguments:args, _meta:meta} = message.params ?? {};
     const parent = requestCodeModeParent(meta);
     const isPage = pageNames.has(name);
@@ -659,7 +696,7 @@ export function latestExecutionViews(retained, issueCellGrant) {
     scopes.set(scope, wave);
     const input = {title:args?.title, code:args?.code, script_path:args?.script_path, language:args?.language ?? name,
       source_type:args?.source_type, result_language:args?.result_language, output_format:args?.output_format};
-    const member = {input, rank, parent, isPage, groupedPage,
+    const member = {input, rank, parent, isPage, groupedPage,source,
       jobStart:isNativeJobStart({server:'native_js', tool:name, arguments:args}),
       backgroundRead:isPage && args?.output_format !== 'raw_view' &&
         (args?.preview === false || (args?.output_format === 'raw' && args?.preview !== true)),
@@ -808,6 +845,7 @@ export function latestExecutionViews(retained, issueCellGrant) {
     const snapshot = {...result, _meta:meta};
     const oldInput = origin.input;
     const startSnapshot = origin === wave.holder ? wave.holderResult : origin.snapshot?.result;
+    if (startSnapshot?._meta?.[revisionKey]) meta[revisionKey]=startSnapshot._meta[revisionKey];
     // A retained group discards its original input after archiving the tab.
     origin.input = {...origin.snapshot?.input, ...oldInput};
     if (!meta['native-execution/raw'] && !origin.input.code) {
@@ -928,6 +966,44 @@ export function latestExecutionViews(retained, issueCellGrant) {
       remember(wave, member, snapshot);
       recordBranchUpdate(wave, member, snapshot);
     }
+    function decorateSource(reply,member,original) {
+      const source=member?.source;
+      if (!source) return;
+      const result=reply.result;
+      if (source.warning) {
+        (result._meta??={})['native-execution/source-warning']=source.warning;
+        return;
+      }
+      if (!source.revision) return;
+      const {ref,version,lines,language,action,code,hunks,parent,start,end}=source.revision;
+      const summary={ref,version,lines,language,action,parent,...(source.revision.engine && {engine:source.revision.engine}),...(start&&{start,end})};
+      // In raw mode Code Mode does not receive _meta. Add a receipt only
+      // when explicitly requested. Never rewrite the underlying text or bytes.
+      if (source.explicit && source.raw) {
+        const data=result.structuredContent;
+        if (!data || typeof data==='object' && !Array.isArray(data) && !Object.hasOwn(data,'source_revision')) {
+          result.structuredContent={...data,source_revision:{ref,version,lines}};
+        }
+      }
+      const meta=result._meta??={};
+      if (typeof code==='string') {
+        const key=member.sourceKey??=sourceKey(wave.scope,source);
+        const record={...summary,key,hunks,units:code.length,...(source.readOnly && {readOnly:true})};
+        const first=result.content[0]?.text;
+        const compact=!source.control && meta['native-execution/report']===true &&
+          revisionReport(first,source.revision);
+        if (compact) result.content[0]={...result.content[0],text:compact};
+        const expected=codeBlock(code,language);
+        const fenced=!source.raw && typeof first==='string' && (first===expected || first.startsWith(expected+'\n\n'));
+        if (!fenced || compact) record.code=code;
+        const bytes=Buffer.byteLength(JSON.stringify(record));
+        const replyBytes=compact ? Buffer.byteLength(JSON.stringify(reply)) : original.length;
+        meta[revisionKey]=bytes+replyBytes+4096<historyResultBytes
+          ? record : {...summary,key,lazy:true,...(source.readOnly && {readOnly:true})};
+      } else {
+        meta[revisionKey]=summary;
+      }
+    }
     function present(wire, resultForPreview, archiveReport) {
       if (!wire) {
         if (candidate) delete candidate.member.jobObservation;
@@ -967,6 +1043,16 @@ export function latestExecutionViews(retained, issueCellGrant) {
         return wire;
       }
       if (member && readJobReply(member, result)) return wire;
+      if (member?.source) {
+        decorateSource(reply,member,wire);
+        // Prefer the original result over pushing a borderline response
+        // beyond the host's history limit for an optional receipt.
+        if (wire.length+1200>historyResultBytes && Buffer.byteLength(JSON.stringify(reply))+1>historyResultBytes) {
+          reply.result=JSON.parse(wire.toString('utf8'),exactNumber).result;
+          delete member.source;
+          return present(wire,resultForPreview,archiveReport);
+        }
+      }
       const [onlyBlock] = result.content;
       const literalText = candidate?.member.input.output_format === 'raw' && !result.isError &&
         result.content.length === 1 && onlyBlock?.type === 'text' && onlyBlock.annotations === undefined &&
@@ -1011,7 +1097,7 @@ export function latestExecutionViews(retained, issueCellGrant) {
       }
       const snapshot = {...result, _meta:meta};
       const ordinary = () => {
-        if (!resource && !literalText) return wire;
+        if (!resource && !literalText && !member?.source) return wire;
         const encoded = Buffer.from(JSON.stringify({...reply, result:snapshot}) + '\n');
         return resource || encoded.length <= historyResultBytes ? encoded : wire;
       };
@@ -1056,6 +1142,9 @@ export function latestExecutionViews(retained, issueCellGrant) {
     } catch {
       return wire;
     } finally {
+      // The grant stores only a scoped reference. The source and the previous
+      // rows are no longer needed by the live wave once its snapshot exists.
+      if (candidate) delete candidate.member.source;
       if (wave) change(wave);
       const view = wave?.view;
       if (view && !wave.active) {

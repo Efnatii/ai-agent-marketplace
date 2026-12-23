@@ -1,6 +1,8 @@
 # Native и Code Mode
 
-**Версия 1.0.10 для Windows x64.** [Итоги испытаний](docs/release-1.0.10.md) · [Установка из маркетплейса](../../../plugins/native-code-mode/README.md) · [Как выбрать маршрут](docs/decisions.md) · [Подключение другого агента](docs/clients.md)
+**Версия 1.0.11 для Windows x64.** [Итоги испытаний](docs/release-1.0.11.md) · [Установка из маркетплейса](../../../plugins/native-code-mode/README.md) · [Как выбрать маршрут](docs/decisions.md) · [Подключение другого агента](docs/clients.md)
+
+**Повторный запуск и исправление строки.** Вызовите `native_js.js` с `code_ref`, а при исправлении передайте `edit.ref` и список изменённых строк. Вкладка показывает обе версии изменённых строк с подсветкой исходного языка. Предыдущую версию можно открыть и после закрытия процесса. [Попробовать на расчёте со скидкой](../../../plugins/native-code-mode/skills/native-execution/references/edits.md) · [Где хранятся код и переменные](docs/source-history.md)
 
 **Один плагин для запуска Node.js, Python, PowerShell и Bun из чата.** Native выполняет код, сохраняет состояние живого сеанса, обслуживает фоновые задачи и показывает результат. Штатный Code Mode клиента объединяет Native и другие инструменты, например чтение файла и два вызова инженерного MCP. В Codex App плагин добавляет русский навык **Inline запуск кода** и две панели, Native и Code Mode.
 
@@ -59,6 +61,7 @@ python -I -B .\install.py verify
 
 | Что проверить | Где смотреть |
 |---|---|
+| Версии, правки и повторный запуск 1.0.11 | [Практические проверки](docs/release-1.0.11.md) и [опись результатов](evidence/release-111.json) |
 | Архитектура и контракты | [12 проверок архитектуры](evidence/architecture-v110.tap), [10 контрактов](evidence/contract-v110.tap) и [10 проверок жизненного цикла](evidence/lifecycle-v110.tap) |
 | Переменные, файлы и параллельность | [Два чата](evidence/leases-110.json), [обмен значениями](evidence/exchange-110.json), [временные интервалы и процессы](evidence/parallel_sessions-110.json), [реальные 300 секунд](evidence/lifetime-110.json), [потеря ядер](evidence/resilience-110.json) |
 | Виджет и история 1.0.10 | [39 сцен и 152 вкладки](evidence/ui-110.json), [высота](evidence/stability-110.json), [открытие двух изображений](evidence/desktop-images-110.json), [132 события ввода](evidence/typing-110.json) |

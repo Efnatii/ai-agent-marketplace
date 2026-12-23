@@ -34,16 +34,16 @@ assert work == Path(manifest["env"]["NATIVE_WORKSPACE"]).resolve(strict=True)
 assert read(profile / "native-agent-profile.json") == {"policy": "workspace-read-v1"}
 assert (
     digest(kit / "inventory.json")
-    == "aa70807b9708bbeca1a19a9f9c3f4593c5fdda3e934eaf90fd05e9a3de4a87f5"
+    == "ca09531572f1ae2efe3b77a968ffb832deed0a9d72a337b2f79d2ff814f3cabd"
 )
-active = read(kit / "evidence/release-110.json")
+active = read(kit / "evidence/release-111.json")
 assert active["inventory"] == digest(kit / "inventory.json")
 expected = {
     Path(k).relative_to("plugins/native-code-mode"): v
     for k, v in read(kit / "inventory.json").items()
     if k.startswith("plugins/native-code-mode/")
 }
-assert len(expected) == 83 and all(digest(plugin / k) == v for k, v in expected.items())
+assert len(expected) == 85 and all(digest(plugin / k) == v for k, v in expected.items())
 r = dict(
     version=active["version"],
     inventory=active["inventory"],

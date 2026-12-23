@@ -1,8 +1,12 @@
 # Native и Code Mode для Windows
 
-**Версия 1.0.10 запускает четыре среды из одного инструмента Native.** В Codex выберите навык «Inline запуск кода». Для проверки попросите сравнить два файла, параллельно прочитать независимые источники и передать найденную запись в следующий инструмент. За объединение вызовов отвечает штатный Code Mode клиента.
+**Версия 1.0.11 запускает четыре среды из одного инструмента Native.** В Codex выберите навык «Inline запуск кода». Для проверки попросите сравнить два файла, параллельно прочитать независимые источники и передать найденную запись в следующий инструмент. За объединение вызовов отвечает штатный Code Mode клиента.
 
-[Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture.md) · [Испытания 1.0.10](../../tests/native-code-mode/kit/docs/release-1.0.10.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md) · [Воспроизведение](verification-1.0.10.md)
+[Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture.md) · [Испытания 1.0.11](../../tests/native-code-mode/kit/docs/release-1.0.11.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md) · [Воспроизведение](verification-1.0.11.md)
+
+### Как исправить программу после запуска
+
+Укажите `code_ref` либо возьмите ссылку из первого ответа. Передайте в `edit` эту ссылку, номер строки или диапазон и новый текст. Native сохранит новую версию и выполнит её в выбранном сеансе. В виджете можно посмотреть изменения и скопировать готовую программу. Для возврата к исходной версии есть `rollback`, для независимого опыта — `fork`. [Примеры и правила версий](../../plugins/native-code-mode/skills/native-execution/references/edits.md) · [Где хранятся исходники](../../tests/native-code-mode/kit/docs/source-history.md)
 
 ### Как продолжить вычисление
 
@@ -18,7 +22,7 @@
 codex plugin marketplace add Efnatii/ai-agent-marketplace
 codex plugin add native-code-mode@efnatii-ai-agent-marketplace
 $profilePath = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
-$pluginRoot = Join-Path $profilePath 'plugins/cache/efnatii-ai-agent-marketplace/native-code-mode/1.0.10'
+$pluginRoot = Join-Path $profilePath 'plugins/cache/efnatii-ai-agent-marketplace/native-code-mode/1.0.11'
 python -I -B (Join-Path $pluginRoot 'prepare.py') --profile $profilePath
 ```
 
@@ -26,6 +30,7 @@ python -I -B (Join-Path $pluginRoot 'prepare.py') --profile $profilePath
 
 ## Что видно в чате
 
+- В 1.0.11 можно сохранить даже программу с ошибкой, изменить её по номерам строк и повторить запуск. В [сравнении 200 пар](verification-1.0.11.md) на длинном входе объём текста для модели уменьшился на 93–96%. Для короткой программы повторная отправка полного текста иногда дешевле.
 - В 1.0.10 долго работающие сеансы хранят функции и переменные. Свободные процессы завершаются через 300 секунд простоя. У каждой параллельной ветви может быть собственное имя. [Обмен данными между языками](../../plugins/native-code-mode/skills/native-execution/references/runtimes.md#обмен-данными) работает и между такими ветвями.
 - В 1.0.9 исправлен запуск из глубоко вложенных профилей Windows. Если вы получали пустой ответ и код 4294967295, обновите плагин и выполните подготовку среды по [инструкции](../../plugins/native-code-mode/README.md). Сеанс, который уже выполняет задание, сохраняет свою версию до переподключения.
 - В 1.0.8 из панели Code Mode можно открыть два разных исходных изображения в просмотрщике Codex. Адрес и описание находятся под миниатюрой. В существующем сеансе до переподключения остаются его прежние панели и переменные.
@@ -62,4 +67,4 @@ python -I -B .\tests\check_release.py
 
 В [120 ходах CLI 1.0.10](../../tests/native-code-mode/kit/evidence/summary-bench-transport110.json) пакет из четырёх независимых чтений и зависимого запроса сократил время по медиане пар на 39,12% при сравнении с последовательным выполнением и на 22,79% при сравнении с прямыми параллельными вызовами. Для одного короткого вызова выгоды не было. [Методика и ограничения](../../tests/native-code-mode/kit/docs/benchmarks.md).
 
-[Условия приёмки](../../tests/native-code-mode/kit/docs/acceptance.md) содержат ограничения. Если панель ещё не создана, первый отказ клиент может показать только обычной строкой. Политика Windows может отклонить выполнение файла PowerShell. [Как повторить проверки](verification-1.0.10.md).
+[Условия приёмки](../../tests/native-code-mode/kit/docs/acceptance.md) содержат ограничения. Если панель ещё не создана, первый отказ клиент может показать только обычной строкой. Политика Windows может отклонить выполнение файла PowerShell. [Как повторить проверки](verification-1.0.11.md).

@@ -6,6 +6,7 @@ import {isMcpCall, isNativeJobFollowUp, isNativePageRead, isResourceOperation, r
   readRecordedFileChanges, readRecordedToolActivity, recordedFileChangeBody, recordedInvocationFailed, recordedJob, recordedMcpTitle,
   recordedToolInvocation} from './native-code-mode-chat-records.mjs';
 import {readCodeModeDiagnostics} from './native-code-mode-diagnostics.mjs';
+import {revisionKey,revisionReport} from './native-source-edits.mjs';
 import {recordedCodeModeParent, savedNativePageResult} from './native-code-mode-parent.mjs';
 import {recordedCodeModeCallId} from './native-code-mode-parent.mjs';
 import {desktopDispatch} from './native-code-mode-dispatch.mjs';
@@ -1680,7 +1681,13 @@ function recordedMcpOutput(item, line, source, language, decoded) {
   const first = content?.[0];
   if (source !== undefined && item.arguments?.output_format !== 'raw' &&
       first?.type === 'text' && typeof first.text === 'string') {
-    const displayedSource = codeBlock(source, language);
+    const fullSource = codeBlock(source, language);
+    const revision = item.result?._meta?.[revisionKey];
+    // Strip only the exact patch that the bridge produced for this source.
+    // A diff printed by the executed program is ordinary output.
+    const patch = item.arguments?.edit && item.result?._meta?.['native-execution/report'] &&
+      revision?.code === source && revisionReport(fullSource,revision);
+    const displayedSource = patch && (first.text === patch || first.text.startsWith(patch + '\n\n')) ? patch : fullSource;
     if (first.text === displayedSource) content = content.slice(1);
     else if (first.text.startsWith(displayedSource + '\n\n')) {
       content = [{...first,text:first.text.slice(displayedSource.length + 2)}, ...content.slice(1)];
@@ -1852,16 +1859,23 @@ async function nativeSourceAt(file, size, home, thread, id, invocation, offset, 
         return fits ? {...resultPage, recordedSource:source} : resultPage;
       }
       const {source, native:{language, script}} = call;
+      const available = Math.max(0, archiveReplyBytes - Buffer.byteLength(JSON.stringify(resultPage)));
+      let revision = call.revision;
+      let used = revision ? Buffer.byteLength(JSON.stringify(revision)) + 20 : 0;
+      if (used > available) {
+        revision = undefined;
+        used = 0;
+      }
       if (typeof source === 'string') {
         // Text escaping and inline media share the host's 64 KiB reply limit.
         // Leave room for the source cursor and the MCP response envelope.
-        const sourceBytes = Math.max(0, archiveReplyBytes - Buffer.byteLength(JSON.stringify(resultPage)));
+        const sourceBytes = available - used;
         const end = continuedResultEnd(source, 0, sourceBytes, sourcePageSize);
-        return {...resultPage, recordedSource:{code:source.slice(0, end), language,
+        return {...resultPage, recordedSource:{code:source.slice(0, end), language,revision,
           ...(end < source.length && {invocation:position, nextOffset:end})}};
       }
       const command = call.item.result?._meta?.['native-execution/raw']?.source;
-      return {...resultPage, recordedSource:{script,
+      return {...resultPage, recordedSource:{script,language,revision,
         ...(typeof command === 'string' && Buffer.byteLength(command) <= 4096 && {command})}};
     }
     if (typeof call.source !== 'string') return;

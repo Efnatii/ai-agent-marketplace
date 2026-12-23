@@ -1,0 +1,220 @@
+{
+  "source": "native_js",
+  "inventory": "ca09531572f1ae2efe3b77a968ffb832deed0a9d72a337b2f79d2ff814f3cabd",
+  "cases": [
+    {
+      "tag": "A",
+      "label": "именованные ветви",
+      "thread": "e2d13010892d5a41",
+      "states": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "passed": [
+        true,
+        true,
+        true
+      ],
+      "ms": 792
+    },
+    {
+      "tag": "A",
+      "label": "передачу снимка",
+      "thread": "e2d13010892d5a41",
+      "states": [
+        "completed"
+      ],
+      "passed": [
+        true
+      ],
+      "ms": 566
+    },
+    {
+      "tag": "B",
+      "label": "именованные ветви",
+      "thread": "bc2eb2ff18f82ae7",
+      "states": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "passed": [
+        true,
+        true,
+        true
+      ],
+      "ms": 631
+    },
+    {
+      "tag": "B",
+      "label": "передачу снимка",
+      "thread": "bc2eb2ff18f82ae7",
+      "states": [
+        "completed"
+      ],
+      "passed": [
+        true
+      ],
+      "ms": 571
+    },
+    {
+      "tag": "A",
+      "label": "переменные другого хода",
+      "thread": "e2d13010892d5a41",
+      "states": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "passed": [
+        true,
+        true,
+        true
+      ],
+      "ms": 215
+    },
+    {
+      "tag": "A",
+      "label": "общий ключ в своём чате",
+      "thread": "e2d13010892d5a41",
+      "states": [
+        "completed",
+        "completed"
+      ],
+      "passed": [
+        true,
+        true
+      ],
+      "ms": 210
+    },
+    {
+      "tag": "B",
+      "label": "переменные другого хода",
+      "thread": "bc2eb2ff18f82ae7",
+      "states": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "passed": [
+        true,
+        true,
+        true
+      ],
+      "ms": 215
+    },
+    {
+      "tag": "B",
+      "label": "общий ключ в своём чате",
+      "thread": "bc2eb2ff18f82ae7",
+      "states": [
+        "completed",
+        "completed"
+      ],
+      "passed": [
+        true,
+        true
+      ],
+      "ms": 206
+    },
+    {
+      "tag": "A",
+      "label": "переменные другого хода",
+      "thread": "e2d13010892d5a41",
+      "states": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "passed": [
+        true,
+        true,
+        true
+      ],
+      "ms": 205
+    },
+    {
+      "tag": "A",
+      "label": "общий ключ в своём чате",
+      "thread": "e2d13010892d5a41",
+      "states": [
+        "completed",
+        "completed"
+      ],
+      "passed": [
+        true,
+        true
+      ],
+      "ms": 206
+    },
+    {
+      "tag": "B",
+      "label": "переменные другого хода",
+      "thread": "bc2eb2ff18f82ae7",
+      "states": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "passed": [
+        true,
+        true,
+        true
+      ],
+      "ms": 213
+    },
+    {
+      "tag": "B",
+      "label": "общий ключ в своём чате",
+      "thread": "bc2eb2ff18f82ae7",
+      "states": [
+        "completed",
+        "completed"
+      ],
+      "passed": [
+        true,
+        true
+      ],
+      "ms": 200
+    },
+    {
+      "tag": "B",
+      "label": "данные после простоя",
+      "thread": "bc2eb2ff18f82ae7",
+      "states": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "passed": [
+        true,
+        true,
+        true
+      ],
+      "ms": 914
+    },
+    {
+      "tag": "A",
+      "label": "данные после простоя",
+      "thread": "e2d13010892d5a41",
+      "states": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "passed": [
+        true,
+        true,
+        true
+      ],
+      "ms": 840
+    }
+  ],
+  "ok": true,
+  "guide": "2ddc90e878256401146eff8557ff6c515868f2e35c5f882de1a798cb776bbf7c",
+  "guideValue": 48,
+  "guideCalls": 2,
+  "script": "0f073083b36f76f096033f84be64ca377299ed4baac6ad5e95efef91fb5fe4f2",
+  "original": "f6947d2792ab2ca31484bd4c3509f32ed0bb99799f3c1b48166c4bc4985c523d"
+}

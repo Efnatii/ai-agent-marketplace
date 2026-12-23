@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: Warm sessions are separate from job slots and respect memory pressure
+ok 1 - Warm sessions are separate from job slots and respect memory pressure
+  ---
+  duration_ms: 0.6827
+  type: 'test'
+  ...
+# Subtest: Typed exchange rejects ambiguity, accessors, hidden data and invalid frames
+ok 2 - Typed exchange rejects ambiguity, accessors, hidden data and invalid frames
+  ---
+  duration_ms: 7.5489
+  type: 'test'
+  ...
+# Subtest: A published value is immutable to consumers, has a version and a bounded lifetime
+ok 3 - A published value is immutable to consumers, has a version and a bounded lifetime
+  ---
+  duration_ms: 1.8653
+  type: 'test'
+  ...
+# Subtest: Exchange quotas reject excess data without dropping earlier entries or leaking values
+ok 4 - Exchange quotas reject excess data without dropping earlier entries or leaking values
+  ---
+  duration_ms: 5.24
+  type: 'test'
+  ...
+# Subtest: Срок бездействия и отказ REPL до исполнения
+ok 5 - Срок бездействия и отказ REPL до исполнения
+  ---
+  duration_ms: 0.4527
+  type: 'test'
+  ...
+# Subtest: Ожидание, ошибка и восстановление вкладок · отдельные вызовы
+ok 6 - Ожидание, ошибка и восстановление вкладок · отдельные вызовы
+  ---
+  duration_ms: 5.7087
+  type: 'test'
+  ...
+# Subtest: Ожидание, ошибка и восстановление вкладок · разные ячейки
+ok 7 - Ожидание, ошибка и восстановление вкладок · разные ячейки
+  ---
+  duration_ms: 1.4962
+  type: 'test'
+  ...
+# Subtest: Ожидание, ошибка и восстановление вкладок · одна ячейка
+ok 8 - Ожидание, ошибка и восстановление вкладок · одна ячейка
+  ---
+  duration_ms: 1.1817
+  type: 'test'
+  ...
+# Subtest: Ожидание, ошибка и восстановление вкладок · прямая ошибка после ячейки
+ok 9 - Ожидание, ошибка и восстановление вкладок · прямая ошибка после ячейки
+  ---
+  duration_ms: 1.0427
+  type: 'test'
+  ...
+# Subtest: Ожидание, ошибка и восстановление вкладок · ошибка ячейки после прямого вызова
+ok 10 - Ожидание, ошибка и восстановление вкладок · ошибка ячейки после прямого вызова
+  ---
+  duration_ms: 0.9581
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 142.0682

@@ -1,0 +1,906 @@
+{
+  "pinned": {
+    "sha256": "e02a067791398586e3b0c0ba2cb75a7094b14f02af1961a9b7d5971ceb6e91fa",
+    "inputsDriver": "f2cf0beb437ae0932796b7f402f6069fd80fac2074bff53dd8c7d226e4f887b5",
+    "transport": "08a61c59cf04390c1c576073208f755f9cbf7c622716ebacd766cc8b2a460f01",
+    "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+    "approval": "never",
+    "sandbox": "readOnly",
+    "speed": "standard",
+    "model": "openrouter/openrouter-free",
+    "inference": false,
+    "provider": "local fixture",
+    "purpose": "App Server paired version test, same tasks and workspace, independent of live inference",
+    "native": [
+      "aa70807b9708bbeca1a19a9f9c3f4593c5fdda3e934eaf90fd05e9a3de4a87f5",
+      "ca09531572f1ae2efe3b77a968ffb832deed0a9d72a337b2f79d2ff814f3cabd"
+    ],
+    "modes": {
+      "before": "1.0.10 main",
+      "after": "1.0.11 main"
+    },
+    "kompas": "612023dd208a3cb40b7419e97f3e47578e34e22244b4de49920e9633fa60a206",
+    "inputs": {
+      "e7-before": {
+        "source": "ab43ae3ab14ed57e7cab64cf9f4ede0077e06815861871e79f61de0f89e4810e",
+        "files": {
+          "csv": "10acf91dfb1ca82eaee1c42a709b8526c38ffc5c62dd42c081b40838e4aafee3",
+          "aux": "b5f19491fb4f22d187d0f8e724181b46f8dba3e7bdd6387396e4160d4ad95c14"
+        }
+      },
+      "e7-after": {
+        "source": "ab43ae3ab14ed57e7cab64cf9f4ede0077e06815861871e79f61de0f89e4810e",
+        "files": {
+          "csv": "10acf91dfb1ca82eaee1c42a709b8526c38ffc5c62dd42c081b40838e4aafee3",
+          "aux": "b5f19491fb4f22d187d0f8e724181b46f8dba3e7bdd6387396e4160d4ad95c14"
+        }
+      },
+      "kns-before": {
+        "source": "458b94f3dde8b115a747c7ffaeb14263366c143bb134c070e273999408ff6b37",
+        "files": {
+          "step": "19cffc5f2a42125d5a094d97add88d6cecdd15200d4b720513cdc8e0de038d31",
+          "rg": "26402b94f1a2b8ebeebd3585e23cad276f93e9885b4493f4b63e2536087565c2",
+          "selection": "3c2132ccd56d285b1fc236284cbd7411d26ce1c2582d47b8c3343a90aef4f3a3"
+        }
+      },
+      "kns-after": {
+        "source": "458b94f3dde8b115a747c7ffaeb14263366c143bb134c070e273999408ff6b37",
+        "files": {
+          "step": "19cffc5f2a42125d5a094d97add88d6cecdd15200d4b720513cdc8e0de038d31",
+          "rg": "26402b94f1a2b8ebeebd3585e23cad276f93e9885b4493f4b63e2536087565c2",
+          "selection": "3c2132ccd56d285b1fc236284cbd7411d26ce1c2582d47b8c3343a90aef4f3a3"
+        }
+      }
+    }
+  },
+  "trials": [
+    {
+      "block": -1,
+      "case": "kns",
+      "arm": "after",
+      "place": 0,
+      "turns": [
+        {
+          "heat": "cold",
+          "passed": true,
+          "ms": 2785.418,
+          "requests": 2,
+          "calls": [
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 457
+            },
+            {
+              "tool": "kompas3d_search_catalog",
+              "status": "completed",
+              "duration": 1414
+            },
+            {
+              "tool": "kompas3d_search_sdk",
+              "status": "completed",
+              "duration": 2234
+            },
+            {
+              "tool": "kompas3d_read_catalog",
+              "status": "completed",
+              "duration": 237
+            }
+          ],
+          "item": "template.api7-object-access",
+          "pages": 6,
+          "detailBytes": 11144,
+          "events": [
+            {
+              "name": "rg",
+              "start": 0,
+              "end": 476,
+              "bytes": 43
+            },
+            {
+              "name": "catalog",
+              "start": 0,
+              "end": 1431,
+              "bytes": 6365
+            },
+            {
+              "name": "sdk",
+              "start": 0,
+              "end": 2259,
+              "bytes": 28906
+            },
+            {
+              "name": "detail",
+              "start": 2260,
+              "end": 2509,
+              "bytes": 11144
+            }
+          ],
+          "overlap": 1431
+        },
+        {
+          "heat": "warm",
+          "passed": true,
+          "ms": 751.824,
+          "requests": 2,
+          "calls": [
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 57
+            },
+            {
+              "tool": "kompas3d_search_catalog",
+              "status": "completed",
+              "duration": 191
+            },
+            {
+              "tool": "kompas3d_search_sdk",
+              "status": "completed",
+              "duration": 509
+            },
+            {
+              "tool": "kompas3d_read_catalog",
+              "status": "completed",
+              "duration": 59
+            }
+          ],
+          "item": "template.api7-object-access",
+          "pages": 6,
+          "detailBytes": 11144,
+          "events": [
+            {
+              "name": "rg",
+              "start": 1,
+              "end": 81,
+              "bytes": 43
+            },
+            {
+              "name": "catalog",
+              "start": 1,
+              "end": 215,
+              "bytes": 6365
+            },
+            {
+              "name": "sdk",
+              "start": 1,
+              "end": 532,
+              "bytes": 28905
+            },
+            {
+              "name": "detail",
+              "start": 533,
+              "end": 605,
+              "bytes": 11144
+            }
+          ],
+          "overlap": 214
+        }
+      ],
+      "engine": "native-2a24616c33fa7e51",
+      "version": "1.0.11",
+      "entry": "b1b91c491d1abb936d4b2c65d0ae7e115c9b7d2ca238d94e56647a3ffc18eab9",
+      "profile": "6cec9940277c5a8215edd9740cd09a81da8adc8b2aaace6591d5de2575ce3454",
+      "schema": "6a47032e245ae38766a8c51f1a0a8a1845dabfd03090ce1bc66c0ab9d3b30ae2",
+      "setupMs": 4315.791,
+      "ok": true,
+      "elapsedMs": 8307.43
+    },
+    {
+      "block": -1,
+      "case": "kns",
+      "arm": "before",
+      "place": 1,
+      "turns": [
+        {
+          "heat": "cold",
+          "passed": true,
+          "ms": 2826.101,
+          "requests": 2,
+          "calls": [
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 506
+            },
+            {
+              "tool": "kompas3d_search_catalog",
+              "status": "completed",
+              "duration": 1580
+            },
+            {
+              "tool": "kompas3d_search_sdk",
+              "status": "completed",
+              "duration": 2322
+            },
+            {
+              "tool": "kompas3d_read_catalog",
+              "status": "completed",
+              "duration": 210
+            }
+          ],
+          "item": "template.api7-object-access",
+          "pages": 6,
+          "detailBytes": 11144,
+          "events": [
+            {
+              "name": "rg",
+              "start": 0,
+              "end": 535,
+              "bytes": 43
+            },
+            {
+              "name": "catalog",
+              "start": 0,
+              "end": 1600,
+              "bytes": 6365
+            },
+            {
+              "name": "sdk",
+              "start": 0,
+              "end": 2339,
+              "bytes": 28905
+            },
+            {
+              "name": "detail",
+              "start": 2339,
+              "end": 2564,
+              "bytes": 11144
+            }
+          ],
+          "overlap": 1600
+        },
+        {
+          "heat": "warm",
+          "passed": true,
+          "ms": 738.625,
+          "requests": 2,
+          "calls": [
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 46
+            },
+            {
+              "tool": "kompas3d_search_catalog",
+              "status": "completed",
+              "duration": 180
+            },
+            {
+              "tool": "kompas3d_search_sdk",
+              "status": "completed",
+              "duration": 475
+            },
+            {
+              "tool": "kompas3d_read_catalog",
+              "status": "completed",
+              "duration": 64
+            }
+          ],
+          "item": "template.api7-object-access",
+          "pages": 6,
+          "detailBytes": 11144,
+          "events": [
+            {
+              "name": "rg",
+              "start": 1,
+              "end": 70,
+              "bytes": 43
+            },
+            {
+              "name": "catalog",
+              "start": 1,
+              "end": 203,
+              "bytes": 6365
+            },
+            {
+              "name": "sdk",
+              "start": 1,
+              "end": 498,
+              "bytes": 28905
+            },
+            {
+              "name": "detail",
+              "start": 499,
+              "end": 576,
+              "bytes": 11144
+            }
+          ],
+          "overlap": 202
+        }
+      ],
+      "engine": "native-ae2d98ebd8f01acb",
+      "version": "1.0.10",
+      "entry": "b3d924eda195716fc3abb0a5d5dd262715b81360560b0dfbe0386dbf65ae0a3d",
+      "profile": "6cec9940277c5a8215edd9740cd09a81da8adc8b2aaace6591d5de2575ce3454",
+      "schema": "9c9d5698841f808cb54c0930751213da0562e629d14c540855353ecffe52bb67",
+      "setupMs": 4173.787,
+      "ok": true,
+      "elapsedMs": 8193.147
+    },
+    {
+      "block": -1,
+      "case": "e7",
+      "arm": "after",
+      "place": 0,
+      "turns": [
+        {
+          "heat": "cold",
+          "passed": true,
+          "ms": 2087.37,
+          "requests": 2,
+          "calls": [
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 1029
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 1041
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 1052
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 35
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 48
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 58
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 38
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 50
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 62
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 30
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 43
+            }
+          ],
+          "rows": 100,
+          "unique": true,
+          "last": 100,
+          "amount": 56761,
+          "aux": "ON",
+          "position": "SQ-S",
+          "match": "96977877207b360fbef420e0f2d0be5a32baeb28e9bb93bd782bafab0d338a98",
+          "timing": [
+            [
+              0,
+              0,
+              1177,
+              968
+            ],
+            [
+              1,
+              1,
+              1177,
+              936
+            ],
+            [
+              2,
+              1,
+              1177,
+              955
+            ],
+            [
+              3,
+              1178,
+              1380,
+              5
+            ],
+            [
+              4,
+              1178,
+              1381,
+              30
+            ],
+            [
+              5,
+              1178,
+              1381,
+              17
+            ],
+            [
+              6,
+              1381,
+              1576,
+              6
+            ],
+            [
+              7,
+              1381,
+              1576,
+              16
+            ],
+            [
+              8,
+              1381,
+              1576,
+              28
+            ],
+            [
+              9,
+              1576,
+              1718,
+              6
+            ],
+            [
+              10,
+              1576,
+              1718,
+              16
+            ]
+          ]
+        },
+        {
+          "heat": "warm",
+          "passed": true,
+          "ms": 1149.442,
+          "requests": 2,
+          "calls": [
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 37
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 50
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 65
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 39
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 52
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 77
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 41
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 54
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 65
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 31
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 46
+            }
+          ],
+          "rows": 100,
+          "unique": true,
+          "last": 100,
+          "amount": 56761,
+          "aux": "ON",
+          "position": "SQ-S",
+          "match": "96977877207b360fbef420e0f2d0be5a32baeb28e9bb93bd782bafab0d338a98",
+          "timing": [
+            [
+              0,
+              0,
+              241,
+              32
+            ],
+            [
+              1,
+              0,
+              241,
+              19
+            ],
+            [
+              2,
+              0,
+              241,
+              5
+            ],
+            [
+              3,
+              241,
+              475,
+              6
+            ],
+            [
+              4,
+              241,
+              476,
+              43
+            ],
+            [
+              5,
+              241,
+              476,
+              18
+            ],
+            [
+              6,
+              476,
+              694,
+              18
+            ],
+            [
+              7,
+              476,
+              695,
+              31
+            ],
+            [
+              8,
+              476,
+              694,
+              6
+            ],
+            [
+              9,
+              695,
+              852,
+              5
+            ],
+            [
+              10,
+              695,
+              852,
+              16
+            ]
+          ]
+        }
+      ],
+      "engine": "native-2a24616c33fa7e51",
+      "version": "1.0.11",
+      "entry": "b1b91c491d1abb936d4b2c65d0ae7e115c9b7d2ca238d94e56647a3ffc18eab9",
+      "profile": "6cec9940277c5a8215edd9740cd09a81da8adc8b2aaace6591d5de2575ce3454",
+      "schema": "6a47032e245ae38766a8c51f1a0a8a1845dabfd03090ce1bc66c0ab9d3b30ae2",
+      "setupMs": 349.367,
+      "ok": true,
+      "elapsedMs": 4041.611
+    },
+    {
+      "block": -1,
+      "case": "e7",
+      "arm": "before",
+      "place": 1,
+      "turns": [
+        {
+          "heat": "cold",
+          "passed": true,
+          "ms": 2156.283,
+          "requests": 2,
+          "calls": [
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 1120
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 1144
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 1144
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 22
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 36
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 47
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 21
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 33
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 43
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 24
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 36
+            }
+          ],
+          "rows": 100,
+          "unique": true,
+          "last": 100,
+          "amount": 56761,
+          "aux": "ON",
+          "position": "SQ-S",
+          "match": "96977877207b360fbef420e0f2d0be5a32baeb28e9bb93bd782bafab0d338a98",
+          "timing": [
+            [
+              0,
+              0,
+              1292,
+              1094
+            ],
+            [
+              1,
+              0,
+              1292,
+              1081
+            ],
+            [
+              2,
+              0,
+              1292,
+              1059
+            ],
+            [
+              3,
+              1292,
+              1478,
+              34
+            ],
+            [
+              4,
+              1292,
+              1478,
+              19
+            ],
+            [
+              5,
+              1292,
+              1478,
+              7
+            ],
+            [
+              6,
+              1479,
+              1662,
+              8
+            ],
+            [
+              7,
+              1479,
+              1663,
+              30
+            ],
+            [
+              8,
+              1479,
+              1663,
+              18
+            ],
+            [
+              9,
+              1663,
+              1788,
+              23
+            ],
+            [
+              10,
+              1663,
+              1788,
+              8
+            ]
+          ]
+        },
+        {
+          "heat": "warm",
+          "passed": true,
+          "ms": 1385.321,
+          "requests": 2,
+          "calls": [
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 22
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 35
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 47
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 23
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 34
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 64
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 20
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 32
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 46
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 21
+            },
+            {
+              "tool": "js",
+              "status": "completed",
+              "duration": 33
+            }
+          ],
+          "rows": 100,
+          "unique": true,
+          "last": 100,
+          "amount": 56761,
+          "aux": "ON",
+          "position": "SQ-S",
+          "match": "96977877207b360fbef420e0f2d0be5a32baeb28e9bb93bd782bafab0d338a98",
+          "timing": [
+            [
+              0,
+              0,
+              288,
+              33
+            ],
+            [
+              1,
+              0,
+              288,
+              7
+            ],
+            [
+              2,
+              0,
+              288,
+              20
+            ],
+            [
+              3,
+              288,
+              561,
+              46
+            ],
+            [
+              4,
+              288,
+              561,
+              8
+            ],
+            [
+              5,
+              288,
+              561,
+              20
+            ],
+            [
+              6,
+              561,
+              834,
+              6
+            ],
+            [
+              7,
+              562,
+              834,
+              30
+            ],
+            [
+              8,
+              562,
+              834,
+              18
+            ],
+            [
+              9,
+              834,
+              1020,
+              20
+            ],
+            [
+              10,
+              835,
+              1020,
+              6
+            ]
+          ]
+        }
+      ],
+      "engine": "native-ae2d98ebd8f01acb",
+      "version": "1.0.10",
+      "entry": "b3d924eda195716fc3abb0a5d5dd262715b81360560b0dfbe0386dbf65ae0a3d",
+      "profile": "6cec9940277c5a8215edd9740cd09a81da8adc8b2aaace6591d5de2575ce3454",
+      "schema": "9c9d5698841f808cb54c0930751213da0562e629d14c540855353ecffe52bb67",
+      "setupMs": 379.025,
+      "ok": true,
+      "elapsedMs": 4367.675
+    }
+  ]
+}

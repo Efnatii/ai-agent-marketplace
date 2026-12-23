@@ -15,6 +15,7 @@ import { resolveNativeDesktop, prepareNativeTemp, isolateNodeKernelAssets } from
 import { authority, executionTitle, nativeExecution, rejectedExecution } from './native-execution.mjs';
 import { nativePackages } from './native-package-layout.mjs';
 import { inlineLanguageInvocation } from './native-inline-routing.mjs';
+import { prepareRevision } from './native-source-edits.mjs';
 import { retainedOutput } from './native-retained-output.mjs';
 import { attachReportView, attachRawView, beginExecutionView, isLegacyExecutionView, rawViewResource } from './native-raw-view.mjs';
 import { nativeSettings } from './native-settings.mjs';
@@ -73,7 +74,7 @@ nativeTempEnvironment.NODE_REPL_JS_BANNER = processes.banner(nativeTempEnvironme
 const nodeKernelAssets = await isolateNodeKernelAssets(nativeTempEnvironment);
 const acceptPacket = await authorityBoundary(packages,nativeEnvironment,nodeKernelAssets.environment);
 const catalog = [...execution.tools.filter(tool => addedNames.has(tool.name)), ...settings.tools, latestWaveTool];
-const latestViews = latestExecutionViews(retained, settings.issueCellGrant);
+const latestViews = latestExecutionViews(retained, settings.issueCellGrant, meta=>authority(meta).sessionScope);
 const presentation = nativePresentation(catalog, retained, processes.read, release, {
   resources: settings.resources,
   previewLineCount: () => settings.presentation().preview_lines,
@@ -175,6 +176,47 @@ for await (const line of readline.createInterface({ input: process.stdin, crlfDe
       });
       continue;
     }
+    // Resolve the revision once, before dispatch. Neither the child kernel nor
+    // the language-specific validators should ever see editing instructions.
+    let source;
+    if (message.method==='tools/call' && message.id!==undefined && message.params?.name==='js') {
+      const args=message.params.arguments;
+      try {
+        let scope;
+        if (args && (typeof args.code==='string'||Object.hasOwn(args,'edit')||Object.hasOwn(args,'code_ref'))) {
+          try { scope=authority(requestMeta).sessionScope; }
+          catch (error) { if (Object.hasOwn(args,'edit')||Object.hasOwn(args,'code_ref')) throw error; }
+          source=prepareRevision(retained,scope,args);
+          if (source?.args) message.params.arguments=source.args;
+          if (source?.revision) {
+            source={revision:source.revision,scope,control:source.control,
+              explicit:Object.hasOwn(args,'edit')||Object.hasOwn(args,'code_ref'),
+              raw:args.output_format==='raw'};
+          }
+        }
+      } catch(error) {
+        const text=error.name==='NativeSourceError'?error.message:'Не удалось проверить версию и профиль Native. Код не выполнялся.';
+        latestViews.begin(message,view?.order);
+        writeReply({jsonrpc:'2.0',id:message.id,result:{isError:true,content:[{type:'text',text}]}});
+        continue;
+      }
+      if (source?.control) {
+        const {text,data}=source.control;
+        const result={content:[{type:'text',text}]};
+        if (args.output_format==='raw') result.structuredContent=data;
+        if (source.revision) {
+          const {revision,scope}=source;
+          const input={title:args.title,code:revision.code,language:revision.language,output_format:args.output_format};
+          latestViews.begin({...message,params:{...message.params,arguments:input}},view?.order,{revision,scope,readOnly:args.edit?.action==='show'});
+          if (args.output_format!=='raw') attachReportView(result,undefined,args.title);
+        } else {
+          latestViews.begin(message,view?.order);
+          if (args.output_format!=='raw') attachReportView(result,undefined,args.title);
+        }
+        writeReply({jsonrpc:'2.0',id:message.id,result});
+        continue;
+      }
+    }
     const inline = inlineLanguageInvocation(message);
     if(inline?.values){
       const auth=authority(requestMeta);
@@ -186,7 +228,7 @@ for await (const line of readline.createInterface({ input: process.stdin, crlfDe
     }
     const executionCall = inline?.call ?? message;
     settings.applyDefaults(executionCall);
-    latestViews.begin(executionCall, view?.order);
+    latestViews.begin(executionCall, view?.order,source);
     if (inline?.error) {
       const args = message.params.arguments;
       const runtime = Object.hasOwn(args, 'language') ? args.language : 'js';

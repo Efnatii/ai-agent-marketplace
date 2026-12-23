@@ -1,0 +1,92 @@
+{
+  "elapsed": 317.75,
+  "events": [
+    {
+      "t": 2.89,
+      "phase": "warm",
+      "pids": {
+        "python": 7856,
+        "powershell": 63984,
+        "bun": 31208,
+        "node": 29792,
+        "script": 41940
+      }
+    },
+    {
+      "t": 6.89,
+      "phase": "guard",
+      "independent": true
+    },
+    {
+      "t": 293.921,
+      "phase": "before",
+      "alive": [
+        "python",
+        "powershell",
+        "bun",
+        "node",
+        "script"
+      ]
+    },
+    {
+      "t": 306.906,
+      "phase": "after",
+      "alive": [],
+      "detached": "running",
+      "active": "running"
+    },
+    {
+      "t": 307.484,
+      "phase": "reopened",
+      "runtime": "python",
+      "pid": 59092,
+      "reason": "idle"
+    },
+    {
+      "t": 308.437,
+      "phase": "reopened",
+      "runtime": "powershell",
+      "pid": 10860,
+      "reason": "idle"
+    },
+    {
+      "t": 308.812,
+      "phase": "reopened",
+      "runtime": "bun",
+      "pid": 60076,
+      "reason": "idle"
+    },
+    {
+      "t": 309.218,
+      "phase": "reopened",
+      "runtime": "node",
+      "pid": 8016,
+      "reason": "idle"
+    },
+    {
+      "t": 309.578,
+      "phase": "reopened",
+      "runtime": "script",
+      "pid": 44332,
+      "reason": "idle"
+    },
+    {
+      "t": 317.437,
+      "phase": "final",
+      "runningSurvived": true,
+      "ownedTreeStopped": "cancelled",
+      "samePid": true,
+      "exchangeAfterIdle": true
+    }
+  ],
+  "server": {
+    "name": "rmcp",
+    "version": "3.5.1+native-2a24616c33fa7e51",
+    "title": "Native"
+  },
+  "entry": "0c390009a87df2c281661a8e87ea896232234ba7d01d108e945c6650377e35e3",
+  "controlledExit": 0,
+  "inventory": "ca09531572f1ae2efe3b77a968ffb832deed0a9d72a337b2f79d2ff814f3cabd",
+  "script": "3d22acef01b87c41cf73679de6967cb7dd594ddffb329d8964dc72287ff02c8a",
+  "original": "68b67bcf7bd613f45df78dc98ea7e080445c8444aa76b2d1620fee661a544bd8"
+}

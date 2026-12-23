@@ -1,0 +1,326 @@
+{
+  "test": "0575f4d7fd732f56d231bf3ec94d54ebd69668ecbd9cc5ac7e0ff6bb494a5e75",
+  "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+  "inference": false,
+  "runs": [
+    {
+      "case": "Сохранить четыре исходника",
+      "ms": 1612.6,
+      "tools": [
+        {
+          "tool": "js",
+          "status": "completed",
+          "server": "native_js",
+          "hasCode": true,
+          "hasEdit": false
+        },
+        {
+          "tool": "js",
+          "status": "completed",
+          "server": "native_js",
+          "hasCode": true,
+          "hasEdit": false
+        },
+        {
+          "tool": "js",
+          "status": "completed",
+          "server": "native_js",
+          "hasCode": true,
+          "hasEdit": false
+        },
+        {
+          "tool": "js",
+          "status": "completed",
+          "server": "native_js",
+          "hasCode": true,
+          "hasEdit": false
+        }
+      ],
+      "values": [
+        {
+          "err": false,
+          "waits": 0,
+          "text": "21"
+        },
+        {
+          "err": false,
+          "exit": 0,
+          "waits": 0,
+          "text": "21"
+        },
+        {
+          "err": false,
+          "exit": 0,
+          "waits": 0,
+          "text": "21"
+        },
+        {
+          "err": false,
+          "exit": 0,
+          "waits": 0,
+          "text": "21"
+        }
+      ]
+    },
+    {
+      "case": "Поменять строки после продолжения",
+      "ms": 267.2,
+      "tools": [
+        {
+          "tool": "js",
+          "status": "completed",
+          "server": "native_js",
+          "hasCode": false,
+          "hasEdit": true
+        },
+        {
+          "tool": "js",
+          "status": "completed",
+          "server": "native_js",
+          "hasCode": false,
+          "hasEdit": true
+        },
+        {
+          "tool": "js",
+          "status": "completed",
+          "server": "native_js",
+          "hasCode": false,
+          "hasEdit": true
+        },
+        {
+          "tool": "js",
+          "status": "completed",
+          "server": "native_js",
+          "hasCode": false,
+          "hasEdit": true
+        }
+      ],
+      "values": [
+        {
+          "err": false,
+          "waits": 0,
+          "text": "42"
+        },
+        {
+          "err": false,
+          "exit": 0,
+          "waits": 0,
+          "text": "42"
+        },
+        {
+          "err": false,
+          "exit": 0,
+          "waits": 0,
+          "text": "42"
+        },
+        {
+          "err": false,
+          "exit": 0,
+          "waits": 0,
+          "text": "42"
+        }
+      ]
+    },
+    {
+      "case": "Проверить изоляцию источников",
+      "ms": 176.1,
+      "tools": [
+        {
+          "tool": "js",
+          "status": "failed",
+          "server": "native_js",
+          "hasCode": false,
+          "hasEdit": true
+        }
+      ],
+      "values": [
+        {
+          "err": true,
+          "waits": 0,
+          "text": "Версия недоступна в этом чате и профиле или срок хранения истёк. Посмотрите edit.action=\"history\". Код не выполнялся."
+        }
+      ]
+    },
+    {
+      "case": "Проверить повторное использование имён",
+      "ms": 567.2,
+      "tools": [
+        {
+          "tool": "js",
+          "status": "completed",
+          "server": "native_js",
+          "hasCode": true,
+          "hasEdit": false
+        }
+      ],
+      "values": [
+        {
+          "err": false,
+          "exit": 0,
+          "waits": 0,
+          "text": "21"
+        }
+      ]
+    },
+    {
+      "case": "Проверить неизменённый повтор",
+      "ms": 516.7,
+      "tools": [
+        {
+          "tool": "js",
+          "status": "completed",
+          "server": "native_js",
+          "hasCode": false,
+          "hasEdit": true
+        }
+      ],
+      "values": [
+        {
+          "err": false,
+          "exit": 0,
+          "waits": 0,
+          "text": "42"
+        }
+      ]
+    },
+    {
+      "case": "Проверка ошибочного исходника",
+      "ms": 191.0,
+      "tools": [
+        {
+          "tool": "js",
+          "status": "failed",
+          "server": "native_js",
+          "hasCode": true,
+          "hasEdit": false
+        }
+      ],
+      "values": [
+        {
+          "err": true,
+          "exit": 1,
+          "waits": 0,
+          "text": "Код завершения: 1.\nFile \"<Native Python>\", line 1\r\n    1 +\r\n       ^"
+        }
+      ]
+    },
+    {
+      "case": "Исправление без передачи предыдущего исходника",
+      "ms": 185.3,
+      "tools": [
+        {
+          "tool": "js",
+          "status": "completed",
+          "server": "native_js",
+          "hasCode": false,
+          "hasEdit": true
+        }
+      ],
+      "values": [
+        {
+          "err": false,
+          "exit": 0,
+          "waits": 0,
+          "text": "42"
+        }
+      ]
+    }
+  ],
+  "started": 1798031985.7359223,
+  "ok": true,
+  "schemas": [
+    {
+      "hash": "cb0d540455564465f39e28f5334d56af21230c250ed3a19b733d2aa08194b276",
+      "total": 16,
+      "fields": [
+        "code",
+        "timeout_ms",
+        "title",
+        "output_format",
+        "result_language",
+        "language",
+        "script_path",
+        "mode",
+        "cwd",
+        "session_id",
+        "save_as",
+        "load_values",
+        "if_version",
+        "values",
+        "code_ref",
+        "edit",
+        "interpreter",
+        "args",
+        "yield_after_ms",
+        "source_type",
+        "job_id",
+        "wait_ms",
+        "stream",
+        "offset",
+        "preview"
+      ]
+    },
+    {
+      "hash": "cb0d540455564465f39e28f5334d56af21230c250ed3a19b733d2aa08194b276",
+      "total": 16,
+      "fields": [
+        "code",
+        "timeout_ms",
+        "title",
+        "output_format",
+        "result_language",
+        "language",
+        "script_path",
+        "mode",
+        "cwd",
+        "session_id",
+        "save_as",
+        "load_values",
+        "if_version",
+        "values",
+        "code_ref",
+        "edit",
+        "interpreter",
+        "args",
+        "yield_after_ms",
+        "source_type",
+        "job_id",
+        "wait_ms",
+        "stream",
+        "offset",
+        "preview"
+      ]
+    },
+    {
+      "hash": "cb0d540455564465f39e28f5334d56af21230c250ed3a19b733d2aa08194b276",
+      "total": 16,
+      "fields": [
+        "code",
+        "timeout_ms",
+        "title",
+        "output_format",
+        "result_language",
+        "language",
+        "script_path",
+        "mode",
+        "cwd",
+        "session_id",
+        "save_as",
+        "load_values",
+        "if_version",
+        "values",
+        "code_ref",
+        "edit",
+        "interpreter",
+        "args",
+        "yield_after_ms",
+        "source_type",
+        "job_id",
+        "wait_ms",
+        "stream",
+        "offset",
+        "preview"
+      ]
+    }
+  ]
+}

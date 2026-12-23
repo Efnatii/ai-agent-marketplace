@@ -1,0 +1,787 @@
+{
+  "inputs": {
+    "benchmark": "a6c72f520e1de319da22db9f7effe5b1d397c5a39e2c23c871d44cc4f967c158",
+    "cases": "1b28f0d0c8863dd38398a5ecf80340112034b92aee33da46bb61fa2961aa833e",
+    "agent": "0c390009a87df2c281661a8e87ea896232234ba7d01d108e945c6650377e35e3",
+    "inventory": "ca09531572f1ae2efe3b77a968ffb832deed0a9d72a337b2f79d2ff814f3cabd",
+    "model": false,
+    "route": "stdio",
+    "format": "report",
+    "tokenizer": "o200k_base",
+    "tokenizerVersion": "0.12.0",
+    "language": [
+      "python",
+      "node",
+      "bun",
+      "powershell",
+      "typescript"
+    ],
+    "size": "both",
+    "pilot": true
+  },
+  "pairs": [
+    {
+      "group": "python-short",
+      "index": 0,
+      "heat": "cold",
+      "order": [
+        "full",
+        "edit"
+      ],
+      "language": "python",
+      "sample": "short",
+      "accepted": true,
+      "codeHash": "f76b085f29d9671312a6bba93ca00029224123ab148cafd9ea359c3a007a7cc4",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "full": {
+        "ms": 448.135,
+        "request": 286,
+        "content": 617,
+        "transport": 1860,
+        "inputTokens": 84,
+        "resultTokens": 191,
+        "allTokens": 275
+      },
+      "edit": {
+        "ms": 432.427,
+        "request": 223,
+        "content": 599,
+        "transport": 2145,
+        "inputTokens": 59,
+        "resultTokens": 183,
+        "allTokens": 242
+      }
+    },
+    {
+      "group": "python-long",
+      "index": 0,
+      "heat": "cold",
+      "order": [
+        "full",
+        "edit"
+      ],
+      "language": "python",
+      "sample": "long",
+      "accepted": true,
+      "codeHash": "d51e17a2a1cb8a6ee307e11e3525394e2f97776f0c22a0cfd539e4f81cf67c57",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "full": {
+        "ms": 417.481,
+        "request": 9526,
+        "content": 9857,
+        "transport": 11102,
+        "inputTokens": 2124,
+        "resultTokens": 2231,
+        "allTokens": 4355
+      },
+      "edit": {
+        "ms": 456.937,
+        "request": 225,
+        "content": 603,
+        "transport": 11394,
+        "inputTokens": 59,
+        "resultTokens": 183,
+        "allTokens": 242
+      }
+    },
+    {
+      "group": "node-short",
+      "index": 0,
+      "heat": "cold",
+      "order": [
+        "full",
+        "edit"
+      ],
+      "language": "node",
+      "sample": "short",
+      "accepted": true,
+      "codeHash": "a2b4701f2dd5dfa484794e8808ac8ec2a7e9492e7d4959bbcfc84c3be3f25e02",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "full": {
+        "ms": 376.733,
+        "request": 219,
+        "content": 206,
+        "transport": 867,
+        "inputTokens": 62,
+        "resultTokens": 71,
+        "allTokens": 133
+      },
+      "edit": {
+        "ms": 367.883,
+        "request": 219,
+        "content": 238,
+        "transport": 1196,
+        "inputTokens": 60,
+        "resultTokens": 90,
+        "allTokens": 150
+      }
+    },
+    {
+      "group": "node-long",
+      "index": 0,
+      "heat": "cold",
+      "order": [
+        "full",
+        "edit"
+      ],
+      "language": "node",
+      "sample": "long",
+      "accepted": true,
+      "codeHash": "4f86cc5d7cdfb8a2675eea611df335cf8787c1dfc22f94980c4a2b2599a7210b",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "full": {
+        "ms": 394.362,
+        "request": 9579,
+        "content": 9566,
+        "transport": 10229,
+        "inputTokens": 2102,
+        "resultTokens": 2111,
+        "allTokens": 4213
+      },
+      "edit": {
+        "ms": 368.285,
+        "request": 223,
+        "content": 242,
+        "transport": 10565,
+        "inputTokens": 60,
+        "resultTokens": 90,
+        "allTokens": 150
+      }
+    },
+    {
+      "group": "bun-short",
+      "index": 0,
+      "heat": "cold",
+      "order": [
+        "full",
+        "edit"
+      ],
+      "language": "bun",
+      "sample": "short",
+      "accepted": true,
+      "codeHash": "469dc4e76aac7a6cec9c0914a23939aa1c69a8114c39c4be5610a671ebf2fe81",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "full": {
+        "ms": 331.25,
+        "request": 257,
+        "content": 568,
+        "transport": 1812,
+        "inputTokens": 67,
+        "resultTokens": 173,
+        "allTokens": 240
+      },
+      "edit": {
+        "ms": 318.48,
+        "request": 257,
+        "content": 652,
+        "transport": 2213,
+        "inputTokens": 68,
+        "resultTokens": 213,
+        "allTokens": 281
+      }
+    },
+    {
+      "group": "bun-long",
+      "index": 0,
+      "heat": "cold",
+      "order": [
+        "full",
+        "edit"
+      ],
+      "language": "bun",
+      "sample": "long",
+      "accepted": true,
+      "codeHash": "b39f41bc3284ef11aa156bb60f05a3c0299d4269dd533bc285546fa6f2fafbce",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "full": {
+        "ms": 390.288,
+        "request": 9617,
+        "content": 9928,
+        "transport": 11175,
+        "inputTokens": 2107,
+        "resultTokens": 2213,
+        "allTokens": 4320
+      },
+      "edit": {
+        "ms": 304.73,
+        "request": 261,
+        "content": 660,
+        "transport": 11588,
+        "inputTokens": 68,
+        "resultTokens": 213,
+        "allTokens": 281
+      }
+    },
+    {
+      "group": "powershell-short",
+      "index": 0,
+      "heat": "cold",
+      "order": [
+        "full",
+        "edit"
+      ],
+      "language": "powershell",
+      "sample": "short",
+      "accepted": true,
+      "codeHash": "644dc43f1245ca6578e61cfa53306c31ce6d55c2fe477a03a70d34c49b47d03d",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "full": {
+        "ms": 863.849,
+        "request": 248,
+        "content": 461,
+        "transport": 3960,
+        "inputTokens": 67,
+        "resultTokens": 144,
+        "allTokens": 211
+      },
+      "edit": {
+        "ms": 874.668,
+        "request": 197,
+        "content": 435,
+        "transport": 6291,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      }
+    },
+    {
+      "group": "powershell-long",
+      "index": 0,
+      "heat": "cold",
+      "order": [
+        "full",
+        "edit"
+      ],
+      "language": "powershell",
+      "sample": "long",
+      "accepted": true,
+      "codeHash": "da1a229e922a8e4394246ad7e7c91fa1ad9fca3085e92bbc0bdef9d8dc85dc3f",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "full": {
+        "ms": 864.497,
+        "request": 9488,
+        "content": 9701,
+        "transport": 22448,
+        "inputTokens": 2107,
+        "resultTokens": 2184,
+        "allTokens": 4291
+      },
+      "edit": {
+        "ms": 931.948,
+        "request": 199,
+        "content": 439,
+        "transport": 34034,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      }
+    },
+    {
+      "group": "typescript-short",
+      "index": 0,
+      "heat": "cold",
+      "order": [
+        "full",
+        "edit"
+      ],
+      "language": "typescript",
+      "sample": "short",
+      "accepted": true,
+      "codeHash": "320797f96b31a7ae81bb0c57e9fe12deb47d6e3433d83870351ece4cac58326b",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "full": {
+        "ms": 312.438,
+        "request": 267,
+        "content": 578,
+        "transport": 1823,
+        "inputTokens": 71,
+        "resultTokens": 177,
+        "allTokens": 248
+      },
+      "edit": {
+        "ms": 318.426,
+        "request": 218,
+        "content": 595,
+        "transport": 2115,
+        "inputTokens": 58,
+        "resultTokens": 191,
+        "allTokens": 249
+      }
+    },
+    {
+      "group": "typescript-long",
+      "index": 0,
+      "heat": "cold",
+      "order": [
+        "full",
+        "edit"
+      ],
+      "language": "typescript",
+      "sample": "long",
+      "accepted": true,
+      "codeHash": "898cdd3ff5dab7cb80e82ad09bbea6882e7a422c8d677e489e8d869d0ba4622f",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "full": {
+        "ms": 347.933,
+        "request": 9627,
+        "content": 9938,
+        "transport": 11184,
+        "inputTokens": 2111,
+        "resultTokens": 2217,
+        "allTokens": 4328
+      },
+      "edit": {
+        "ms": 343.104,
+        "request": 220,
+        "content": 599,
+        "transport": 11485,
+        "inputTokens": 58,
+        "resultTokens": 191,
+        "allTokens": 249
+      }
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "python-short": {
+      "median": {
+        "full": 448.135,
+        "edit": 432.427
+      },
+      "p90": {
+        "full": 448.135,
+        "edit": 432.427
+      },
+      "gain": 3.505,
+      "interval": [
+        3.505,
+        3.505
+      ],
+      "speedup": false,
+      "comparable": {
+        "warm": 0,
+        "cold": 1
+      },
+      "request": {
+        "full": 286,
+        "edit": 223
+      },
+      "content": {
+        "full": 617,
+        "edit": 599
+      },
+      "transport": {
+        "full": 1860,
+        "edit": 2145
+      },
+      "allTokens": {
+        "full": 275,
+        "edit": 242
+      },
+      "inputTokens": {
+        "full": 84,
+        "edit": 59
+      },
+      "resultTokens": {
+        "full": 191,
+        "edit": 183
+      }
+    },
+    "python-long": {
+      "median": {
+        "full": 417.481,
+        "edit": 456.937
+      },
+      "p90": {
+        "full": 417.481,
+        "edit": 456.937
+      },
+      "gain": -9.451,
+      "interval": [
+        -9.451,
+        -9.451
+      ],
+      "speedup": false,
+      "comparable": {
+        "warm": 0,
+        "cold": 1
+      },
+      "request": {
+        "full": 9526,
+        "edit": 225
+      },
+      "content": {
+        "full": 9857,
+        "edit": 603
+      },
+      "transport": {
+        "full": 11102,
+        "edit": 11394
+      },
+      "allTokens": {
+        "full": 4355,
+        "edit": 242
+      },
+      "inputTokens": {
+        "full": 2124,
+        "edit": 59
+      },
+      "resultTokens": {
+        "full": 2231,
+        "edit": 183
+      }
+    },
+    "node-short": {
+      "median": {
+        "full": 376.733,
+        "edit": 367.883
+      },
+      "p90": {
+        "full": 376.733,
+        "edit": 367.883
+      },
+      "gain": 2.349,
+      "interval": [
+        2.349,
+        2.349
+      ],
+      "speedup": false,
+      "comparable": {
+        "warm": 0,
+        "cold": 1
+      },
+      "request": {
+        "full": 219,
+        "edit": 219
+      },
+      "content": {
+        "full": 206,
+        "edit": 238
+      },
+      "transport": {
+        "full": 867,
+        "edit": 1196
+      },
+      "allTokens": {
+        "full": 133,
+        "edit": 150
+      },
+      "inputTokens": {
+        "full": 62,
+        "edit": 60
+      },
+      "resultTokens": {
+        "full": 71,
+        "edit": 90
+      }
+    },
+    "node-long": {
+      "median": {
+        "full": 394.362,
+        "edit": 368.285
+      },
+      "p90": {
+        "full": 394.362,
+        "edit": 368.285
+      },
+      "gain": 6.612,
+      "interval": [
+        6.612,
+        6.612
+      ],
+      "speedup": false,
+      "comparable": {
+        "warm": 0,
+        "cold": 1
+      },
+      "request": {
+        "full": 9579,
+        "edit": 223
+      },
+      "content": {
+        "full": 9566,
+        "edit": 242
+      },
+      "transport": {
+        "full": 10229,
+        "edit": 10565
+      },
+      "allTokens": {
+        "full": 4213,
+        "edit": 150
+      },
+      "inputTokens": {
+        "full": 2102,
+        "edit": 60
+      },
+      "resultTokens": {
+        "full": 2111,
+        "edit": 90
+      }
+    },
+    "bun-short": {
+      "median": {
+        "full": 331.25,
+        "edit": 318.48
+      },
+      "p90": {
+        "full": 331.25,
+        "edit": 318.48
+      },
+      "gain": 3.855,
+      "interval": [
+        3.855,
+        3.855
+      ],
+      "speedup": false,
+      "comparable": {
+        "warm": 0,
+        "cold": 1
+      },
+      "request": {
+        "full": 257,
+        "edit": 257
+      },
+      "content": {
+        "full": 568,
+        "edit": 652
+      },
+      "transport": {
+        "full": 1812,
+        "edit": 2213
+      },
+      "allTokens": {
+        "full": 240,
+        "edit": 281
+      },
+      "inputTokens": {
+        "full": 67,
+        "edit": 68
+      },
+      "resultTokens": {
+        "full": 173,
+        "edit": 213
+      }
+    },
+    "bun-long": {
+      "median": {
+        "full": 390.288,
+        "edit": 304.73
+      },
+      "p90": {
+        "full": 390.288,
+        "edit": 304.73
+      },
+      "gain": 21.922,
+      "interval": [
+        21.922,
+        21.922
+      ],
+      "speedup": false,
+      "comparable": {
+        "warm": 0,
+        "cold": 1
+      },
+      "request": {
+        "full": 9617,
+        "edit": 261
+      },
+      "content": {
+        "full": 9928,
+        "edit": 660
+      },
+      "transport": {
+        "full": 11175,
+        "edit": 11588
+      },
+      "allTokens": {
+        "full": 4320,
+        "edit": 281
+      },
+      "inputTokens": {
+        "full": 2107,
+        "edit": 68
+      },
+      "resultTokens": {
+        "full": 2213,
+        "edit": 213
+      }
+    },
+    "powershell-short": {
+      "median": {
+        "full": 863.849,
+        "edit": 874.668
+      },
+      "p90": {
+        "full": 863.849,
+        "edit": 874.668
+      },
+      "gain": -1.252,
+      "interval": [
+        -1.252,
+        -1.252
+      ],
+      "speedup": false,
+      "comparable": {
+        "warm": 0,
+        "cold": 1
+      },
+      "request": {
+        "full": 248,
+        "edit": 197
+      },
+      "content": {
+        "full": 461,
+        "edit": 435
+      },
+      "transport": {
+        "full": 3960,
+        "edit": 6291
+      },
+      "allTokens": {
+        "full": 211,
+        "edit": 195
+      },
+      "inputTokens": {
+        "full": 67,
+        "edit": 52
+      },
+      "resultTokens": {
+        "full": 144,
+        "edit": 143
+      }
+    },
+    "powershell-long": {
+      "median": {
+        "full": 864.497,
+        "edit": 931.948
+      },
+      "p90": {
+        "full": 864.497,
+        "edit": 931.948
+      },
+      "gain": -7.802,
+      "interval": [
+        -7.802,
+        -7.802
+      ],
+      "speedup": false,
+      "comparable": {
+        "warm": 0,
+        "cold": 1
+      },
+      "request": {
+        "full": 9488,
+        "edit": 199
+      },
+      "content": {
+        "full": 9701,
+        "edit": 439
+      },
+      "transport": {
+        "full": 22448,
+        "edit": 34034
+      },
+      "allTokens": {
+        "full": 4291,
+        "edit": 195
+      },
+      "inputTokens": {
+        "full": 2107,
+        "edit": 52
+      },
+      "resultTokens": {
+        "full": 2184,
+        "edit": 143
+      }
+    },
+    "typescript-short": {
+      "median": {
+        "full": 312.438,
+        "edit": 318.426
+      },
+      "p90": {
+        "full": 312.438,
+        "edit": 318.426
+      },
+      "gain": -1.917,
+      "interval": [
+        -1.917,
+        -1.917
+      ],
+      "speedup": false,
+      "comparable": {
+        "warm": 0,
+        "cold": 1
+      },
+      "request": {
+        "full": 267,
+        "edit": 218
+      },
+      "content": {
+        "full": 578,
+        "edit": 595
+      },
+      "transport": {
+        "full": 1823,
+        "edit": 2115
+      },
+      "allTokens": {
+        "full": 248,
+        "edit": 249
+      },
+      "inputTokens": {
+        "full": 71,
+        "edit": 58
+      },
+      "resultTokens": {
+        "full": 177,
+        "edit": 191
+      }
+    },
+    "typescript-long": {
+      "median": {
+        "full": 347.933,
+        "edit": 343.104
+      },
+      "p90": {
+        "full": 347.933,
+        "edit": 343.104
+      },
+      "gain": 1.388,
+      "interval": [
+        1.388,
+        1.388
+      ],
+      "speedup": false,
+      "comparable": {
+        "warm": 0,
+        "cold": 1
+      },
+      "request": {
+        "full": 9627,
+        "edit": 220
+      },
+      "content": {
+        "full": 9938,
+        "edit": 599
+      },
+      "transport": {
+        "full": 11184,
+        "edit": 11485
+      },
+      "allTokens": {
+        "full": 4328,
+        "edit": 249
+      },
+      "inputTokens": {
+        "full": 2111,
+        "edit": 58
+      },
+      "resultTokens": {
+        "full": 2217,
+        "edit": 191
+      }
+    }
+  }
+}

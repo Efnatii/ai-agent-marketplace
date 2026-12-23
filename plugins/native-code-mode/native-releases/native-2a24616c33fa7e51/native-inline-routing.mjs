@@ -1,5 +1,26 @@
 // Route inline source by language through the shared tool.
 // The original request metadata and each runtime's own validation are retained.
+const revisionName = {type:'string',minLength:1,maxLength:64,pattern:'^[A-Za-zА-Яа-яЁё0-9_][A-Za-zА-Яа-яЁё0-9_.-]{0,63}$'};
+export const sourceNamePattern = new RegExp(revisionName.pattern,'u');
+export const sourceLine = {type:'integer',minimum:1,maximum:1048577};
+export const sourceActions = ['apply','rerun','fork','rollback','history','show'];
+export const sourceFields = {
+  code_ref:{...revisionName,description:'Optional unique name for this inline source revision. Immutable within this chat and profile. Distinct from a saved value.'},
+  edit:{type:'object',additionalProperties:false,description:'Use an earlier Native source instead of code. edit:{ref:"calc",changes:[{start:3,end:5,text:"print(42)"}]}. All line numbers are 1-based, inclusive, before editing. No implicit retry. history lists references including failed cells.',
+    properties:{
+      action:{type:'string',enum:sourceActions,description:'apply (default) patches the latest version on this branch. rerun runs unchanged. fork from any version. rollback restores a previous source, not variable state or effects. history and show do not execute.'},
+      ref:{...revisionName,description:'Exact code_ref or generated reference. Omit only for history across the chat.'},
+      changes:{type:'array',minItems:1,maxItems:128,items:{type:'object',additionalProperties:false,required:['start','text'],properties:{
+        start:{...sourceLine,description:'First original line, 1-based.'},
+        end:{...sourceLine,minimum:0,description:'Last original line inclusive. Omit for one line. start-1 inserts before start.'},
+        text:{type:['string','null'],description:'Replacement source, with newlines for multiple rows. null removes the range. Empty string gives a blank line.'},
+      }}},
+      to:{...revisionName,description:'Ancestor on rollback. Defaults to the parent.'},
+      run:{type:'boolean',description:'apply runs by default. fork and rollback only save a version unless run:true. Rerun always executes.'},
+      start:sourceLine,end:sourceLine,
+      before:{type:'integer',minimum:1,maximum:Number.MAX_SAFE_INTEGER,description:'History cursor from the preceding page.'},
+    }},
+};
 const flat = /^[A-Za-zА-Яа-яЁё0-9_][A-Za-zА-Яа-яЁё0-9_.-]{0,47}$/;
 const key = {type:'string',minLength:1,maxLength:48,pattern:flat.source};
 export const validValueName = name => typeof name==='string' && flat.test(name);
@@ -65,7 +86,7 @@ export function addInlineLanguageOptions(tool, languageTools) {
   if (properties.title) properties.title = {...properties.title, description:'Give each call, including waits and reads, a short action and target in the user’s language (up to 80 characters). The App uses title for the collapsed row.'};
   properties.mode = {...bun.mode, description: bun.mode.description + ' Default inline Node.js uses the stock REPL. Explicit detached or isolated inline JavaScript runs a separate Node.js ES module with console.log, without nodeRepl.'};
   properties.cwd = {...bun.cwd};
-  Object.assign(properties,{session_id:sessionField,...transferFields,values:valuesField});
+  Object.assign(properties,{session_id:sessionField,...transferFields,values:valuesField,...sourceFields});
   properties.interpreter = {...python.interpreter, description: 'For Python files or inline Python. ' + python.interpreter.description};
   properties.args = {...bun.args, description: 'Literal arguments for a script file or for inline Python, Bun and separate Node modules. Omit for inline PowerShell and the stock Node REPL.'};
   if (properties.output_format) properties.output_format = {...properties.output_format, description:
@@ -90,6 +111,7 @@ export function addInlineLanguageOptions(tool, languageTools) {
     'Pass rg an explicit path e.g. ["-n", "--", pattern, "."] to avoid waiting for stdin.',
     'Use code for inline, script_path for files, interpreter for project Python. Chat sessions close after 300 idle seconds. After a restart, check the warning before reusing state. Use mode: detached for managed jobs.',
     'For parallel calls of the same language use different session_id names or auto. Pin the same name to reuse variables. To transfer typed data between languages use save_as and load_values.',
+    'Inline code is versioned even on failure. For a correction pass edit with ref and changes instead of generating the whole code. Rows start at 1, end inclusive. edit:{action:"history"} finds recent refs without code. Check prior effects before any run.',
     ...(wait && page ? ['For Code Mode analysis use raw. Return selected fields only. Call js again with job_id, title and either wait_ms or stream. Never rerun to get output.'] : []),
     'Node.js only: the homeDir field can be null; use node:os homedir() for the Windows user home. ' + nodeDetails,
   ].join(' ');

@@ -1,0 +1,92 @@
+{
+  "server": {
+    "name": "rmcp",
+    "version": "3.5.1+native-2a24616c33fa7e51",
+    "title": "Native"
+  },
+  "entry": "0c390009a87df2c281661a8e87ea896232234ba7d01d108e945c6650377e35e3",
+  "checks": [
+    {
+      "check": "node.exe restart",
+      "reason": "connection",
+      "old": 44260,
+      "new": 37796
+    },
+    {
+      "check": "node_repl.exe restart",
+      "reason": "connection",
+      "old": 33988,
+      "new": 3444
+    },
+    {
+      "check": "python restart",
+      "old": 32284,
+      "new": 10112,
+      "reason": "connection"
+    },
+    {
+      "check": "powershell restart",
+      "old": 16960,
+      "new": 63864,
+      "reason": "connection"
+    },
+    {
+      "check": "bun restart",
+      "old": 54488,
+      "new": 31828,
+      "reason": "connection"
+    },
+    {
+      "check": "Node timeout recovery",
+      "report": true
+    },
+    {
+      "check": "node isolated",
+      "status": "completed"
+    },
+    {
+      "check": "node detached",
+      "status": "completed"
+    },
+    {
+      "check": "python isolated",
+      "status": "completed"
+    },
+    {
+      "check": "python detached",
+      "status": "completed"
+    },
+    {
+      "check": "powershell isolated",
+      "status": "completed"
+    },
+    {
+      "check": "powershell detached",
+      "status": "completed"
+    },
+    {
+      "check": "bun isolated",
+      "status": "completed"
+    },
+    {
+      "check": "bun detached",
+      "status": "completed"
+    },
+    {
+      "check": "closed leader",
+      "gone": 39972
+    },
+    {
+      "check": "unknown cancellation",
+      "denied": true
+    },
+    {
+      "check": "owned cancellation",
+      "child": 42028,
+      "stopped": true
+    }
+  ],
+  "inventory": "ca09531572f1ae2efe3b77a968ffb832deed0a9d72a337b2f79d2ff814f3cabd",
+  "script": "19b713ec63e3acc1bc836318ef207fb567e5500a8b7e4cabecf72daf86549dd1",
+  "original": "725063290f5cd9883b3a5624e5a08bdf697e3d07bcffc84ad9aa6aea963a7275"
+}

@@ -5,7 +5,7 @@ import {nativePageExcerpt, recordedNativePage, summarizeNativePages} from './nat
 import {recordServicePage, summarizeServicePages} from './native-code-mode-service-pages.mjs';
 import {recordedCodeModeCallId, recordedCodeModeParent} from './native-code-mode-parent.mjs';
 import {inlineJobOperation, nativeScriptLanguage} from './native-inline-routing.mjs';
-import {descriptiveTitle, isLegacyExecutionView, latestViewUri} from './native-raw-view.mjs';
+import {codeBlock, descriptiveTitle, isLegacyExecutionView, latestViewUri} from './native-raw-view.mjs';
 
 const namePattern = /^[a-zA-Z][\w.-]{0,119}$/u;
 const fingerprintPattern = /^[a-f0-9]{64}$/u;
@@ -235,6 +235,16 @@ function nativeRoute(item) {
     const {language, script_path:script} = item.arguments ?? {};
     if (language !== undefined) return inlineLanguages.has(language) ? language : 'other';
     if (script !== undefined) return nativeScriptLanguage(script) ?? 'other';
+    if (object(item.arguments?.edit)) {
+      const meta = item.result?._meta;
+      const revision = meta?.['native-execution/revision'];
+      if (revision?.language === 'typescript' || revision?.engine === 'bun') return 'bun';
+      if (inlineLanguages.has(revision?.language)) return revision.language;
+      if (revision?.language !== 'javascript') return 'other';
+      // Older JavaScript revisions may predate the engine tag.
+      const executable = readNativeJobReceipt(item.result)?.executable;
+      if (typeof executable === 'string' && /(?:^|[\\/])bun(?:\.exe)?$/iu.test(executable)) return 'bun';
+    }
   }
   if (item.tool === 'js') return 'node';
   return 'other';
@@ -243,6 +253,31 @@ function nativeRoute(item) {
 function hasStockNodeSource(item) {
   return item?.type === 'McpToolCall' && item.server === 'node_repl' &&
     item.tool === 'js' && typeof item.arguments?.code === 'string';
+}
+
+// A revision belongs only to the completed item. Never resolve a movable
+// branch head or search a different thread by title when replaying history.
+function recordedRevision(item) {
+  const rev = item.result?._meta?.['native-execution/revision'];
+  if (!object(rev) || !Number.isSafeInteger(rev.version) || rev.version < 1 ||
+      typeof rev.ref !== 'string' || !['javascript','typescript','powershell','python'].includes(rev.language)) return;
+  const {ref,version,lines,language,hunks,start,end,key,readOnly} = rev;
+  const revision = {ref,version,lines,language,start,end,readOnly};
+  if (rev.lazy && typeof key === 'string') return {revision:{...revision,key,lazy:true}};
+  if (Array.isArray(hunks)) revision.hunks = hunks;
+  const {units,code} = rev;
+  if (!Number.isSafeInteger(units) || units < 0) return {revision};
+  if (typeof code === 'string') return code.length === units ? {revision,source:code} : undefined;
+  // RAW View keeps one copy. Accept only an exact fence of the recorded
+  // source length and syntax, never the stdout block or a diff preview.
+  if (item.arguments?.output_format === 'raw') return;
+  const first = item.result?.content?.[0];
+  const opening = first?.type === 'text' && typeof first.text === 'string' &&
+    /^\x60{3,}([a-z]{2,16})\n/u.exec(first.text);
+  if (!opening || opening[1] !== language || units > first.text.length - opening[0].length) return;
+  const source = first.text.slice(opening[0].length, opening[0].length + units);
+  const expected = codeBlock(source,language);
+  if (first.text === expected || first.text.startsWith(expected + '\n\n')) return {revision,source};
 }
 
 function recordedNativeInvocation(item, {includeCallsWithWidget = true} = {}) {
@@ -257,14 +292,17 @@ function recordedNativeInvocation(item, {includeCallsWithWidget = true} = {}) {
     if (resource && !isLegacyExecutionView(resource)) return;
   }
   const {code, script_path:script, source_type:sourceType} = item.arguments ?? {};
-  if (typeof code !== 'string' && typeof script !== 'string') return;
+  const edit = object(item.arguments?.edit);
+  if (!edit && typeof code !== 'string' && typeof script !== 'string') return;
+  const saved = recordedRevision(item);
   const route = nativeRoute(item);
   const typescript = sourceType === 'typescript' || (sourceType === undefined && item.tool === 'js' &&
     nativeScriptLanguage(script) === 'bun');
   const language = route === 'bun' && typescript ? 'typescript'
     : route === 'node' || route === 'bun' ? 'javascript' : route === 'other' ? 'text' : route;
-  return {item, source:typeof code === 'string' ? code : undefined,
-    native:{language,...(typeof script === 'string' && {script})}};
+  return {item, source:typeof code === 'string' ? code : saved?.source,
+    ...(saved?.revision && {revision:saved.revision}),
+    native:{language:saved?.revision?.language ?? language,...(typeof script === 'string' && {script})}};
 }
 
 export function isMcpCall(item) {
@@ -342,6 +380,9 @@ export function recordedToolInvocation(row, thread) {
 
 export function isNativeJobStart(item) {
   if (item.server !== 'native_js') return false;
+  const edit = item.arguments?.edit;
+  if (object(edit) && (edit.run === false || ['history','show'].includes(edit.action) ||
+      (['fork','rollback'].includes(edit.action) && edit.run !== true))) return false;
   const route = nativeRoute(item);
   return inlineLanguages.has(route) || (route === 'node' &&
     typeof item.arguments?.script_path === 'string' && item.arguments?.code === undefined);

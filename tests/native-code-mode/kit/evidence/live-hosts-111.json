@@ -1,0 +1,104 @@
+{
+  "previous": "aa70807b9708bbeca1a19a9f9c3f4593c5fdda3e934eaf90fd05e9a3de4a87f5",
+  "target": "ca09531572f1ae2efe3b77a968ffb832deed0a9d72a337b2f79d2ff814f3cabd",
+  "inference": false,
+  "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+  "test": "9591eaaf09e6483585ddb4b0ea8c1ea8d5727a3ce13299c600570920a35b2dce",
+  "configBefore": "385c2dda40619111b250d827be1fc6bb070ead072cf2738d669f9eea5a3a662b",
+  "calls": [
+    {
+      "phase": "before",
+      "loaded": "native-ae2d98ebd8f01acb",
+      "thread": "d99163866610fa8072f17759705dad095b609edebc95899bf4645b57fbf8be01",
+      "values": [
+        "A1",
+        "A1",
+        "A1",
+        "A1"
+      ],
+      "views": {
+        "native": "83347dfec850a06a7c231abb0b385af7de5cd02c48f72f554ef38ab4143d238a",
+        "code_mode": "87370e3ff313da690d2717228da72c1bb28a36443f441a3a4e11f6cd1710a9c0",
+        "settings": "0249e572cbcd25098b346260e2f5f4cdfd877fb6da7588f4faff39cb724d0272"
+      },
+      "assigned": "110",
+      "installed": "1.0.10"
+    },
+    {
+      "phase": "continuation",
+      "loaded": "native-ae2d98ebd8f01acb",
+      "thread": "d99163866610fa8072f17759705dad095b609edebc95899bf4645b57fbf8be01",
+      "values": [
+        "A2",
+        "A2",
+        "A2",
+        "A2"
+      ],
+      "views": {
+        "native": "83347dfec850a06a7c231abb0b385af7de5cd02c48f72f554ef38ab4143d238a",
+        "code_mode": "87370e3ff313da690d2717228da72c1bb28a36443f441a3a4e11f6cd1710a9c0",
+        "settings": "0249e572cbcd25098b346260e2f5f4cdfd877fb6da7588f4faff39cb724d0272"
+      },
+      "assigned": "110",
+      "installed": "1.0.11"
+    },
+    {
+      "phase": "new",
+      "loaded": "native-2a24616c33fa7e51",
+      "thread": "7c8ffbb2c29ecc9395a33a5179ae03d478eb068b1b65c1f9c78b15e580e40a96",
+      "values": [
+        "B1",
+        "B1",
+        "B1",
+        "B1"
+      ],
+      "views": {
+        "native": "4bcfe9931a9b525f1285290945fa5bb687231dab47a54b99e41fa6534bfd460b",
+        "code_mode": "9927c6f510a16fa96d1012285247e70c171e4976775cbf383e1d89e57a4e65ad",
+        "settings": "dbe81bdfd59c5727646a66a54e82264b1c8571908de3fc7f1c6ebe923a8711aa"
+      },
+      "assigned": "111",
+      "installed": "1.0.11"
+    },
+    {
+      "phase": "return",
+      "loaded": "native-ae2d98ebd8f01acb",
+      "thread": "d99163866610fa8072f17759705dad095b609edebc95899bf4645b57fbf8be01",
+      "values": [
+        "A2",
+        "A2",
+        "A2",
+        "A2"
+      ],
+      "views": {
+        "native": "83347dfec850a06a7c231abb0b385af7de5cd02c48f72f554ef38ab4143d238a",
+        "code_mode": "87370e3ff313da690d2717228da72c1bb28a36443f441a3a4e11f6cd1710a9c0",
+        "settings": "0249e572cbcd25098b346260e2f5f4cdfd877fb6da7588f4faff39cb724d0272"
+      },
+      "assigned": "110",
+      "installed": "1.0.11"
+    },
+    {
+      "phase": "rollback",
+      "loaded": "native-ae2d98ebd8f01acb",
+      "thread": "bef4778c13c17a5442e106e50050343c7355b4990748dc5048e61f1098fc8aef",
+      "values": [
+        "C1",
+        "C1",
+        "C1",
+        "C1"
+      ],
+      "views": {
+        "native": "83347dfec850a06a7c231abb0b385af7de5cd02c48f72f554ef38ab4143d238a",
+        "code_mode": "87370e3ff313da690d2717228da72c1bb28a36443f441a3a4e11f6cd1710a9c0",
+        "settings": "0249e572cbcd25098b346260e2f5f4cdfd877fb6da7588f4faff39cb724d0272"
+      },
+      "assigned": "110",
+      "installed": "1.0.10"
+    }
+  ],
+  "accepted": true,
+  "upgrade": true,
+  "restored": true,
+  "configAfter": "385c2dda40619111b250d827be1fc6bb070ead072cf2738d669f9eea5a3a662b"
+}

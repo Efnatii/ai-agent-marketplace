@@ -391,20 +391,32 @@ async function readFullNativeSource(itemId, language, signal, initial) {
     invocation = page.invocation;
     offset = page.offset;
   } while (offset !== undefined);
-  return archiveText(chunks.join(''), 'Код', language);
+  return initial?.revision ? revisionPanel(chunks.join(''), 'Код', language, initial.revision)
+    : archiveText(chunks.join(''), 'Код', language);
 }
 
 function appendRecordedSource(panel, recordedSource, itemId) {
-  const {code, script, language, nextOffset, command} = recordedSource;
+  const {code, script, language, nextOffset, command, revision} = recordedSource;
   if (typeof code === 'string') {
     if (nextOffset === undefined) {
-      panel.append(foldCode(code, 'Код', language));
+      panel.append(foldCode(code, 'Код', language,undefined,false,revision));
       return;
     }
     const preview = literalPanel(code + '…', 'Код', language);
     const source = foldOutput(preview, undefined, textFoldLimits.code.height);
     offerFullOutput(source, signal => readFullNativeSource(itemId, language, signal, recordedSource));
     panel.append(source);
+  } else if (revision?.lazy && revision.key) {
+    const controller = new AbortController();
+    revisionViews.get(panel)?.abort();
+    revisionViews.set(panel,controller);
+    resolveRevision(revision,controller.signal).then(view=>{
+      if (controller.signal.aborted || !panel.isConnected) return;
+      panel.replaceChildren(foldCode(view.code,'Код',view.language,undefined,false,view));
+    }).catch(()=>{
+      if (!controller.signal.aborted && panel.isConnected)
+        panel.textContent='Эта версия исходника недоступна. Сохранённый результат показан без изменений.';
+    });
   } else if (typeof script === 'string') {
     panel.append((command ? codePanel({type:'text',text:command}, 'Код') : undefined) ??
       outputPanel(script, 'Файл', 'text', false, 'detail'));

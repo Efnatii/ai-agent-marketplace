@@ -1,0 +1,1391 @@
+{
+  "inputs": {
+    "benchmark": "a6c72f520e1de319da22db9f7effe5b1d397c5a39e2c23c871d44cc4f967c158",
+    "cases": "1b28f0d0c8863dd38398a5ecf80340112034b92aee33da46bb61fa2961aa833e",
+    "agent": "0c390009a87df2c281661a8e87ea896232234ba7d01d108e945c6650377e35e3",
+    "inventory": "ca09531572f1ae2efe3b77a968ffb832deed0a9d72a337b2f79d2ff814f3cabd",
+    "model": false,
+    "route": "stdio",
+    "format": "report",
+    "tokenizer": "o200k_base",
+    "tokenizerVersion": "0.12.0",
+    "language": [
+      "powershell"
+    ],
+    "size": "both",
+    "pilot": false
+  },
+  "pairs": [
+    {
+      "group": "powershell-short",
+      "index": 0,
+      "heat": "cold",
+      "order": [
+        "full",
+        "edit"
+      ],
+      "language": "powershell",
+      "sample": "short",
+      "accepted": true,
+      "codeHash": "644dc43f1245ca6578e61cfa53306c31ce6d55c2fe477a03a70d34c49b47d03d",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "full": {
+        "ms": 828.209,
+        "request": 248,
+        "content": 461,
+        "transport": 3959,
+        "inputTokens": 67,
+        "resultTokens": 144,
+        "allTokens": 211
+      },
+      "edit": {
+        "ms": 784.877,
+        "request": 197,
+        "content": 435,
+        "transport": 6292,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      }
+    },
+    {
+      "group": "powershell-short",
+      "index": 1,
+      "heat": "warm",
+      "order": [
+        "edit",
+        "full"
+      ],
+      "language": "powershell",
+      "sample": "short",
+      "accepted": true,
+      "codeHash": "644dc43f1245ca6578e61cfa53306c31ce6d55c2fe477a03a70d34c49b47d03d",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "edit": {
+        "ms": 19.8,
+        "request": 197,
+        "content": 435,
+        "transport": 4172,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      },
+      "full": {
+        "ms": 13.533,
+        "request": 248,
+        "content": 461,
+        "transport": 6076,
+        "inputTokens": 67,
+        "resultTokens": 144,
+        "allTokens": 211
+      }
+    },
+    {
+      "group": "powershell-short",
+      "index": 2,
+      "heat": "warm",
+      "order": [
+        "full",
+        "edit"
+      ],
+      "language": "powershell",
+      "sample": "short",
+      "accepted": true,
+      "codeHash": "644dc43f1245ca6578e61cfa53306c31ce6d55c2fe477a03a70d34c49b47d03d",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "full": {
+        "ms": 15.375,
+        "request": 248,
+        "content": 461,
+        "transport": 3960,
+        "inputTokens": 67,
+        "resultTokens": 144,
+        "allTokens": 211
+      },
+      "edit": {
+        "ms": 15.08,
+        "request": 197,
+        "content": 435,
+        "transport": 6294,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      }
+    },
+    {
+      "group": "powershell-short",
+      "index": 3,
+      "heat": "cold",
+      "order": [
+        "edit",
+        "full"
+      ],
+      "language": "powershell",
+      "sample": "short",
+      "accepted": true,
+      "codeHash": "644dc43f1245ca6578e61cfa53306c31ce6d55c2fe477a03a70d34c49b47d03d",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "edit": {
+        "ms": 784.416,
+        "request": 197,
+        "content": 435,
+        "transport": 4172,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      },
+      "full": {
+        "ms": 844.267,
+        "request": 248,
+        "content": 461,
+        "transport": 6078,
+        "inputTokens": 67,
+        "resultTokens": 144,
+        "allTokens": 211
+      }
+    },
+    {
+      "group": "powershell-short",
+      "index": 4,
+      "heat": "cold",
+      "order": [
+        "full",
+        "edit"
+      ],
+      "language": "powershell",
+      "sample": "short",
+      "accepted": true,
+      "codeHash": "644dc43f1245ca6578e61cfa53306c31ce6d55c2fe477a03a70d34c49b47d03d",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "full": {
+        "ms": 783.526,
+        "request": 248,
+        "content": 461,
+        "transport": 3960,
+        "inputTokens": 67,
+        "resultTokens": 144,
+        "allTokens": 211
+      },
+      "edit": {
+        "ms": 804.002,
+        "request": 197,
+        "content": 435,
+        "transport": 6292,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      }
+    },
+    {
+      "group": "powershell-short",
+      "index": 5,
+      "heat": "warm",
+      "order": [
+        "edit",
+        "full"
+      ],
+      "language": "powershell",
+      "sample": "short",
+      "accepted": true,
+      "codeHash": "644dc43f1245ca6578e61cfa53306c31ce6d55c2fe477a03a70d34c49b47d03d",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "edit": {
+        "ms": 19.096,
+        "request": 197,
+        "content": 435,
+        "transport": 4174,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      },
+      "full": {
+        "ms": 12.754,
+        "request": 248,
+        "content": 461,
+        "transport": 6079,
+        "inputTokens": 67,
+        "resultTokens": 144,
+        "allTokens": 211
+      }
+    },
+    {
+      "group": "powershell-short",
+      "index": 6,
+      "heat": "warm",
+      "order": [
+        "full",
+        "edit"
+      ],
+      "language": "powershell",
+      "sample": "short",
+      "accepted": true,
+      "codeHash": "644dc43f1245ca6578e61cfa53306c31ce6d55c2fe477a03a70d34c49b47d03d",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "full": {
+        "ms": 17.022,
+        "request": 248,
+        "content": 461,
+        "transport": 3959,
+        "inputTokens": 67,
+        "resultTokens": 144,
+        "allTokens": 211
+      },
+      "edit": {
+        "ms": 15.66,
+        "request": 197,
+        "content": 435,
+        "transport": 6293,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      }
+    },
+    {
+      "group": "powershell-short",
+      "index": 7,
+      "heat": "cold",
+      "order": [
+        "edit",
+        "full"
+      ],
+      "language": "powershell",
+      "sample": "short",
+      "accepted": true,
+      "codeHash": "644dc43f1245ca6578e61cfa53306c31ce6d55c2fe477a03a70d34c49b47d03d",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "edit": {
+        "ms": 804.481,
+        "request": 197,
+        "content": 435,
+        "transport": 4174,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      },
+      "full": {
+        "ms": 756.85,
+        "request": 248,
+        "content": 461,
+        "transport": 6078,
+        "inputTokens": 67,
+        "resultTokens": 144,
+        "allTokens": 211
+      }
+    },
+    {
+      "group": "powershell-short",
+      "index": 8,
+      "heat": "cold",
+      "order": [
+        "full",
+        "edit"
+      ],
+      "language": "powershell",
+      "sample": "short",
+      "accepted": true,
+      "codeHash": "644dc43f1245ca6578e61cfa53306c31ce6d55c2fe477a03a70d34c49b47d03d",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "full": {
+        "ms": 793.375,
+        "request": 248,
+        "content": 461,
+        "transport": 3959,
+        "inputTokens": 67,
+        "resultTokens": 144,
+        "allTokens": 211
+      },
+      "edit": {
+        "ms": 791.054,
+        "request": 197,
+        "content": 435,
+        "transport": 6291,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      }
+    },
+    {
+      "group": "powershell-short",
+      "index": 9,
+      "heat": "warm",
+      "order": [
+        "edit",
+        "full"
+      ],
+      "language": "powershell",
+      "sample": "short",
+      "accepted": true,
+      "codeHash": "644dc43f1245ca6578e61cfa53306c31ce6d55c2fe477a03a70d34c49b47d03d",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "edit": {
+        "ms": 16.337,
+        "request": 197,
+        "content": 435,
+        "transport": 4173,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      },
+      "full": {
+        "ms": 16.395,
+        "request": 248,
+        "content": 461,
+        "transport": 6080,
+        "inputTokens": 67,
+        "resultTokens": 144,
+        "allTokens": 211
+      }
+    },
+    {
+      "group": "powershell-short",
+      "index": 10,
+      "heat": "warm",
+      "order": [
+        "full",
+        "edit"
+      ],
+      "language": "powershell",
+      "sample": "short",
+      "accepted": true,
+      "codeHash": "644dc43f1245ca6578e61cfa53306c31ce6d55c2fe477a03a70d34c49b47d03d",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "full": {
+        "ms": 13.814,
+        "request": 248,
+        "content": 461,
+        "transport": 3960,
+        "inputTokens": 67,
+        "resultTokens": 144,
+        "allTokens": 211
+      },
+      "edit": {
+        "ms": 19.772,
+        "request": 197,
+        "content": 435,
+        "transport": 6294,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      }
+    },
+    {
+      "group": "powershell-short",
+      "index": 11,
+      "heat": "cold",
+      "order": [
+        "edit",
+        "full"
+      ],
+      "language": "powershell",
+      "sample": "short",
+      "accepted": true,
+      "codeHash": "644dc43f1245ca6578e61cfa53306c31ce6d55c2fe477a03a70d34c49b47d03d",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "edit": {
+        "ms": 772.318,
+        "request": 197,
+        "content": 435,
+        "transport": 4173,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      },
+      "full": {
+        "ms": 781.221,
+        "request": 248,
+        "content": 461,
+        "transport": 6076,
+        "inputTokens": 67,
+        "resultTokens": 144,
+        "allTokens": 211
+      }
+    },
+    {
+      "group": "powershell-short",
+      "index": 12,
+      "heat": "cold",
+      "order": [
+        "full",
+        "edit"
+      ],
+      "language": "powershell",
+      "sample": "short",
+      "accepted": true,
+      "codeHash": "644dc43f1245ca6578e61cfa53306c31ce6d55c2fe477a03a70d34c49b47d03d",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "full": {
+        "ms": 799.626,
+        "request": 248,
+        "content": 461,
+        "transport": 3959,
+        "inputTokens": 67,
+        "resultTokens": 144,
+        "allTokens": 211
+      },
+      "edit": {
+        "ms": 818.599,
+        "request": 197,
+        "content": 435,
+        "transport": 6292,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      }
+    },
+    {
+      "group": "powershell-short",
+      "index": 13,
+      "heat": "warm",
+      "order": [
+        "edit",
+        "full"
+      ],
+      "language": "powershell",
+      "sample": "short",
+      "accepted": true,
+      "codeHash": "644dc43f1245ca6578e61cfa53306c31ce6d55c2fe477a03a70d34c49b47d03d",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "edit": {
+        "ms": 18.279,
+        "request": 197,
+        "content": 435,
+        "transport": 4172,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      },
+      "full": {
+        "ms": 16.548,
+        "request": 248,
+        "content": 461,
+        "transport": 6080,
+        "inputTokens": 67,
+        "resultTokens": 144,
+        "allTokens": 211
+      }
+    },
+    {
+      "group": "powershell-short",
+      "index": 14,
+      "heat": "warm",
+      "order": [
+        "full",
+        "edit"
+      ],
+      "language": "powershell",
+      "sample": "short",
+      "accepted": true,
+      "codeHash": "644dc43f1245ca6578e61cfa53306c31ce6d55c2fe477a03a70d34c49b47d03d",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "full": {
+        "ms": 19.635,
+        "request": 248,
+        "content": 461,
+        "transport": 3960,
+        "inputTokens": 67,
+        "resultTokens": 144,
+        "allTokens": 211
+      },
+      "edit": {
+        "ms": 19.992,
+        "request": 197,
+        "content": 435,
+        "transport": 6294,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      }
+    },
+    {
+      "group": "powershell-short",
+      "index": 15,
+      "heat": "cold",
+      "order": [
+        "edit",
+        "full"
+      ],
+      "language": "powershell",
+      "sample": "short",
+      "accepted": true,
+      "codeHash": "644dc43f1245ca6578e61cfa53306c31ce6d55c2fe477a03a70d34c49b47d03d",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "edit": {
+        "ms": 794.893,
+        "request": 197,
+        "content": 435,
+        "transport": 4173,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      },
+      "full": {
+        "ms": 799.179,
+        "request": 248,
+        "content": 461,
+        "transport": 6078,
+        "inputTokens": 67,
+        "resultTokens": 144,
+        "allTokens": 211
+      }
+    },
+    {
+      "group": "powershell-short",
+      "index": 16,
+      "heat": "cold",
+      "order": [
+        "full",
+        "edit"
+      ],
+      "language": "powershell",
+      "sample": "short",
+      "accepted": true,
+      "codeHash": "644dc43f1245ca6578e61cfa53306c31ce6d55c2fe477a03a70d34c49b47d03d",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "full": {
+        "ms": 817.615,
+        "request": 248,
+        "content": 461,
+        "transport": 3960,
+        "inputTokens": 67,
+        "resultTokens": 144,
+        "allTokens": 211
+      },
+      "edit": {
+        "ms": 800.104,
+        "request": 197,
+        "content": 435,
+        "transport": 6291,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      }
+    },
+    {
+      "group": "powershell-short",
+      "index": 17,
+      "heat": "warm",
+      "order": [
+        "edit",
+        "full"
+      ],
+      "language": "powershell",
+      "sample": "short",
+      "accepted": true,
+      "codeHash": "644dc43f1245ca6578e61cfa53306c31ce6d55c2fe477a03a70d34c49b47d03d",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "edit": {
+        "ms": 20.058,
+        "request": 197,
+        "content": 435,
+        "transport": 4173,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      },
+      "full": {
+        "ms": 14.846,
+        "request": 248,
+        "content": 461,
+        "transport": 6080,
+        "inputTokens": 67,
+        "resultTokens": 144,
+        "allTokens": 211
+      }
+    },
+    {
+      "group": "powershell-short",
+      "index": 18,
+      "heat": "warm",
+      "order": [
+        "full",
+        "edit"
+      ],
+      "language": "powershell",
+      "sample": "short",
+      "accepted": true,
+      "codeHash": "644dc43f1245ca6578e61cfa53306c31ce6d55c2fe477a03a70d34c49b47d03d",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "full": {
+        "ms": 15.256,
+        "request": 248,
+        "content": 461,
+        "transport": 3960,
+        "inputTokens": 67,
+        "resultTokens": 144,
+        "allTokens": 211
+      },
+      "edit": {
+        "ms": 18.932,
+        "request": 197,
+        "content": 435,
+        "transport": 6293,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      }
+    },
+    {
+      "group": "powershell-short",
+      "index": 19,
+      "heat": "cold",
+      "order": [
+        "edit",
+        "full"
+      ],
+      "language": "powershell",
+      "sample": "short",
+      "accepted": true,
+      "codeHash": "644dc43f1245ca6578e61cfa53306c31ce6d55c2fe477a03a70d34c49b47d03d",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "edit": {
+        "ms": 797.216,
+        "request": 197,
+        "content": 435,
+        "transport": 4173,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      },
+      "full": {
+        "ms": 794.214,
+        "request": 248,
+        "content": 461,
+        "transport": 6077,
+        "inputTokens": 67,
+        "resultTokens": 144,
+        "allTokens": 211
+      }
+    },
+    {
+      "group": "powershell-long",
+      "index": 0,
+      "heat": "cold",
+      "order": [
+        "full",
+        "edit"
+      ],
+      "language": "powershell",
+      "sample": "long",
+      "accepted": true,
+      "codeHash": "da1a229e922a8e4394246ad7e7c91fa1ad9fca3085e92bbc0bdef9d8dc85dc3f",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "full": {
+        "ms": 799.452,
+        "request": 9488,
+        "content": 9701,
+        "transport": 22448,
+        "inputTokens": 2107,
+        "resultTokens": 2184,
+        "allTokens": 4291
+      },
+      "edit": {
+        "ms": 767.73,
+        "request": 199,
+        "content": 439,
+        "transport": 34034,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      }
+    },
+    {
+      "group": "powershell-long",
+      "index": 1,
+      "heat": "warm",
+      "order": [
+        "edit",
+        "full"
+      ],
+      "language": "powershell",
+      "sample": "long",
+      "accepted": true,
+      "codeHash": "da1a229e922a8e4394246ad7e7c91fa1ad9fca3085e92bbc0bdef9d8dc85dc3f",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "edit": {
+        "ms": 18.374,
+        "request": 199,
+        "content": 439,
+        "transport": 22669,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      },
+      "full": {
+        "ms": 18.029,
+        "request": 9488,
+        "content": 9701,
+        "transport": 33814,
+        "inputTokens": 2107,
+        "resultTokens": 2184,
+        "allTokens": 4291
+      }
+    },
+    {
+      "group": "powershell-long",
+      "index": 2,
+      "heat": "warm",
+      "order": [
+        "full",
+        "edit"
+      ],
+      "language": "powershell",
+      "sample": "long",
+      "accepted": true,
+      "codeHash": "da1a229e922a8e4394246ad7e7c91fa1ad9fca3085e92bbc0bdef9d8dc85dc3f",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "full": {
+        "ms": 21.21,
+        "request": 9488,
+        "content": 9701,
+        "transport": 22446,
+        "inputTokens": 2107,
+        "resultTokens": 2184,
+        "allTokens": 4291
+      },
+      "edit": {
+        "ms": 23.076,
+        "request": 199,
+        "content": 439,
+        "transport": 34035,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      }
+    },
+    {
+      "group": "powershell-long",
+      "index": 3,
+      "heat": "cold",
+      "order": [
+        "edit",
+        "full"
+      ],
+      "language": "powershell",
+      "sample": "long",
+      "accepted": true,
+      "codeHash": "da1a229e922a8e4394246ad7e7c91fa1ad9fca3085e92bbc0bdef9d8dc85dc3f",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "edit": {
+        "ms": 782.904,
+        "request": 199,
+        "content": 439,
+        "transport": 22669,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      },
+      "full": {
+        "ms": 794.09,
+        "request": 9488,
+        "content": 9701,
+        "transport": 33811,
+        "inputTokens": 2107,
+        "resultTokens": 2184,
+        "allTokens": 4291
+      }
+    },
+    {
+      "group": "powershell-long",
+      "index": 4,
+      "heat": "cold",
+      "order": [
+        "full",
+        "edit"
+      ],
+      "language": "powershell",
+      "sample": "long",
+      "accepted": true,
+      "codeHash": "da1a229e922a8e4394246ad7e7c91fa1ad9fca3085e92bbc0bdef9d8dc85dc3f",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "full": {
+        "ms": 801.848,
+        "request": 9488,
+        "content": 9701,
+        "transport": 22448,
+        "inputTokens": 2107,
+        "resultTokens": 2184,
+        "allTokens": 4291
+      },
+      "edit": {
+        "ms": 793.668,
+        "request": 199,
+        "content": 439,
+        "transport": 34034,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      }
+    },
+    {
+      "group": "powershell-long",
+      "index": 5,
+      "heat": "warm",
+      "order": [
+        "edit",
+        "full"
+      ],
+      "language": "powershell",
+      "sample": "long",
+      "accepted": true,
+      "codeHash": "da1a229e922a8e4394246ad7e7c91fa1ad9fca3085e92bbc0bdef9d8dc85dc3f",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "edit": {
+        "ms": 20.185,
+        "request": 199,
+        "content": 439,
+        "transport": 22669,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      },
+      "full": {
+        "ms": 18.105,
+        "request": 9488,
+        "content": 9701,
+        "transport": 33814,
+        "inputTokens": 2107,
+        "resultTokens": 2184,
+        "allTokens": 4291
+      }
+    },
+    {
+      "group": "powershell-long",
+      "index": 6,
+      "heat": "warm",
+      "order": [
+        "full",
+        "edit"
+      ],
+      "language": "powershell",
+      "sample": "long",
+      "accepted": true,
+      "codeHash": "da1a229e922a8e4394246ad7e7c91fa1ad9fca3085e92bbc0bdef9d8dc85dc3f",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "full": {
+        "ms": 16.048,
+        "request": 9488,
+        "content": 9701,
+        "transport": 22447,
+        "inputTokens": 2107,
+        "resultTokens": 2184,
+        "allTokens": 4291
+      },
+      "edit": {
+        "ms": 17.138,
+        "request": 199,
+        "content": 439,
+        "transport": 34036,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      }
+    },
+    {
+      "group": "powershell-long",
+      "index": 7,
+      "heat": "cold",
+      "order": [
+        "edit",
+        "full"
+      ],
+      "language": "powershell",
+      "sample": "long",
+      "accepted": true,
+      "codeHash": "da1a229e922a8e4394246ad7e7c91fa1ad9fca3085e92bbc0bdef9d8dc85dc3f",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "edit": {
+        "ms": 822.55,
+        "request": 199,
+        "content": 439,
+        "transport": 22669,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      },
+      "full": {
+        "ms": 788.039,
+        "request": 9488,
+        "content": 9701,
+        "transport": 33810,
+        "inputTokens": 2107,
+        "resultTokens": 2184,
+        "allTokens": 4291
+      }
+    },
+    {
+      "group": "powershell-long",
+      "index": 8,
+      "heat": "cold",
+      "order": [
+        "full",
+        "edit"
+      ],
+      "language": "powershell",
+      "sample": "long",
+      "accepted": true,
+      "codeHash": "da1a229e922a8e4394246ad7e7c91fa1ad9fca3085e92bbc0bdef9d8dc85dc3f",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "full": {
+        "ms": 821.448,
+        "request": 9488,
+        "content": 9701,
+        "transport": 22447,
+        "inputTokens": 2107,
+        "resultTokens": 2184,
+        "allTokens": 4291
+      },
+      "edit": {
+        "ms": 777.996,
+        "request": 199,
+        "content": 439,
+        "transport": 34033,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      }
+    },
+    {
+      "group": "powershell-long",
+      "index": 9,
+      "heat": "warm",
+      "order": [
+        "edit",
+        "full"
+      ],
+      "language": "powershell",
+      "sample": "long",
+      "accepted": true,
+      "codeHash": "da1a229e922a8e4394246ad7e7c91fa1ad9fca3085e92bbc0bdef9d8dc85dc3f",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "edit": {
+        "ms": 19.149,
+        "request": 199,
+        "content": 439,
+        "transport": 22669,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      },
+      "full": {
+        "ms": 16.405,
+        "request": 9488,
+        "content": 9701,
+        "transport": 33814,
+        "inputTokens": 2107,
+        "resultTokens": 2184,
+        "allTokens": 4291
+      }
+    },
+    {
+      "group": "powershell-long",
+      "index": 10,
+      "heat": "warm",
+      "order": [
+        "full",
+        "edit"
+      ],
+      "language": "powershell",
+      "sample": "long",
+      "accepted": true,
+      "codeHash": "da1a229e922a8e4394246ad7e7c91fa1ad9fca3085e92bbc0bdef9d8dc85dc3f",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "full": {
+        "ms": 17.159,
+        "request": 9488,
+        "content": 9701,
+        "transport": 22448,
+        "inputTokens": 2107,
+        "resultTokens": 2184,
+        "allTokens": 4291
+      },
+      "edit": {
+        "ms": 17.821,
+        "request": 199,
+        "content": 439,
+        "transport": 34036,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      }
+    },
+    {
+      "group": "powershell-long",
+      "index": 11,
+      "heat": "cold",
+      "order": [
+        "edit",
+        "full"
+      ],
+      "language": "powershell",
+      "sample": "long",
+      "accepted": true,
+      "codeHash": "da1a229e922a8e4394246ad7e7c91fa1ad9fca3085e92bbc0bdef9d8dc85dc3f",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "edit": {
+        "ms": 787.986,
+        "request": 199,
+        "content": 439,
+        "transport": 22669,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      },
+      "full": {
+        "ms": 804.405,
+        "request": 9488,
+        "content": 9701,
+        "transport": 33812,
+        "inputTokens": 2107,
+        "resultTokens": 2184,
+        "allTokens": 4291
+      }
+    },
+    {
+      "group": "powershell-long",
+      "index": 12,
+      "heat": "cold",
+      "order": [
+        "full",
+        "edit"
+      ],
+      "language": "powershell",
+      "sample": "long",
+      "accepted": true,
+      "codeHash": "da1a229e922a8e4394246ad7e7c91fa1ad9fca3085e92bbc0bdef9d8dc85dc3f",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "full": {
+        "ms": 817.952,
+        "request": 9488,
+        "content": 9701,
+        "transport": 22448,
+        "inputTokens": 2107,
+        "resultTokens": 2184,
+        "allTokens": 4291
+      },
+      "edit": {
+        "ms": 783.489,
+        "request": 199,
+        "content": 439,
+        "transport": 34034,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      }
+    },
+    {
+      "group": "powershell-long",
+      "index": 13,
+      "heat": "warm",
+      "order": [
+        "edit",
+        "full"
+      ],
+      "language": "powershell",
+      "sample": "long",
+      "accepted": true,
+      "codeHash": "da1a229e922a8e4394246ad7e7c91fa1ad9fca3085e92bbc0bdef9d8dc85dc3f",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "edit": {
+        "ms": 23.762,
+        "request": 199,
+        "content": 439,
+        "transport": 22670,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      },
+      "full": {
+        "ms": 14.694,
+        "request": 9488,
+        "content": 9701,
+        "transport": 33814,
+        "inputTokens": 2107,
+        "resultTokens": 2184,
+        "allTokens": 4291
+      }
+    },
+    {
+      "group": "powershell-long",
+      "index": 14,
+      "heat": "warm",
+      "order": [
+        "full",
+        "edit"
+      ],
+      "language": "powershell",
+      "sample": "long",
+      "accepted": true,
+      "codeHash": "da1a229e922a8e4394246ad7e7c91fa1ad9fca3085e92bbc0bdef9d8dc85dc3f",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "full": {
+        "ms": 16.015,
+        "request": 9488,
+        "content": 9701,
+        "transport": 22447,
+        "inputTokens": 2107,
+        "resultTokens": 2184,
+        "allTokens": 4291
+      },
+      "edit": {
+        "ms": 14.915,
+        "request": 199,
+        "content": 439,
+        "transport": 34035,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      }
+    },
+    {
+      "group": "powershell-long",
+      "index": 15,
+      "heat": "cold",
+      "order": [
+        "edit",
+        "full"
+      ],
+      "language": "powershell",
+      "sample": "long",
+      "accepted": true,
+      "codeHash": "da1a229e922a8e4394246ad7e7c91fa1ad9fca3085e92bbc0bdef9d8dc85dc3f",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "edit": {
+        "ms": 816.711,
+        "request": 199,
+        "content": 439,
+        "transport": 22669,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      },
+      "full": {
+        "ms": 805.214,
+        "request": 9488,
+        "content": 9701,
+        "transport": 33811,
+        "inputTokens": 2107,
+        "resultTokens": 2184,
+        "allTokens": 4291
+      }
+    },
+    {
+      "group": "powershell-long",
+      "index": 16,
+      "heat": "cold",
+      "order": [
+        "full",
+        "edit"
+      ],
+      "language": "powershell",
+      "sample": "long",
+      "accepted": true,
+      "codeHash": "da1a229e922a8e4394246ad7e7c91fa1ad9fca3085e92bbc0bdef9d8dc85dc3f",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "full": {
+        "ms": 814.03,
+        "request": 9488,
+        "content": 9701,
+        "transport": 22448,
+        "inputTokens": 2107,
+        "resultTokens": 2184,
+        "allTokens": 4291
+      },
+      "edit": {
+        "ms": 822.386,
+        "request": 199,
+        "content": 439,
+        "transport": 34034,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      }
+    },
+    {
+      "group": "powershell-long",
+      "index": 17,
+      "heat": "warm",
+      "order": [
+        "edit",
+        "full"
+      ],
+      "language": "powershell",
+      "sample": "long",
+      "accepted": true,
+      "codeHash": "da1a229e922a8e4394246ad7e7c91fa1ad9fca3085e92bbc0bdef9d8dc85dc3f",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "edit": {
+        "ms": 18.138,
+        "request": 199,
+        "content": 439,
+        "transport": 22670,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      },
+      "full": {
+        "ms": 26.174,
+        "request": 9488,
+        "content": 9701,
+        "transport": 33813,
+        "inputTokens": 2107,
+        "resultTokens": 2184,
+        "allTokens": 4291
+      }
+    },
+    {
+      "group": "powershell-long",
+      "index": 18,
+      "heat": "warm",
+      "order": [
+        "full",
+        "edit"
+      ],
+      "language": "powershell",
+      "sample": "long",
+      "accepted": true,
+      "codeHash": "da1a229e922a8e4394246ad7e7c91fa1ad9fca3085e92bbc0bdef9d8dc85dc3f",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "full": {
+        "ms": 17.214,
+        "request": 9488,
+        "content": 9701,
+        "transport": 22447,
+        "inputTokens": 2107,
+        "resultTokens": 2184,
+        "allTokens": 4291
+      },
+      "edit": {
+        "ms": 17.368,
+        "request": 199,
+        "content": 439,
+        "transport": 34033,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      }
+    },
+    {
+      "group": "powershell-long",
+      "index": 19,
+      "heat": "cold",
+      "order": [
+        "edit",
+        "full"
+      ],
+      "language": "powershell",
+      "sample": "long",
+      "accepted": true,
+      "codeHash": "da1a229e922a8e4394246ad7e7c91fa1ad9fca3085e92bbc0bdef9d8dc85dc3f",
+      "engine": "3.5.1+native-2a24616c33fa7e51",
+      "edit": {
+        "ms": 845.506,
+        "request": 199,
+        "content": 439,
+        "transport": 22670,
+        "inputTokens": 52,
+        "resultTokens": 143,
+        "allTokens": 195
+      },
+      "full": {
+        "ms": 760.304,
+        "request": 9488,
+        "content": 9701,
+        "transport": 33812,
+        "inputTokens": 2107,
+        "resultTokens": 2184,
+        "allTokens": 4291
+      }
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "powershell-short": {
+      "median": {
+        "full": 388.2425,
+        "edit": 396.188
+      },
+      "p90": {
+        "full": 817.615,
+        "edit": 804.002
+      },
+      "gain": -2.047,
+      "interval": [
+        -25.25,
+        1.14
+      ],
+      "speedup": false,
+      "comparable": {
+        "warm": 10,
+        "cold": 10
+      },
+      "request": {
+        "full": 248.0,
+        "edit": 197.0
+      },
+      "content": {
+        "full": 461.0,
+        "edit": 435.0
+      },
+      "transport": {
+        "full": 5018.0,
+        "edit": 5232.5
+      },
+      "allTokens": {
+        "full": 211.0,
+        "edit": 195.0
+      },
+      "inputTokens": {
+        "full": 67.0,
+        "edit": 52.0
+      },
+      "resultTokens": {
+        "full": 144.0,
+        "edit": 143.0
+      }
+    },
+    "powershell-long": {
+      "median": {
+        "full": 393.239,
+        "edit": 395.746
+      },
+      "p90": {
+        "full": 814.03,
+        "edit": 822.386
+      },
+      "gain": -0.638,
+      "interval": [
+        -24.64,
+        17.359
+      ],
+      "speedup": false,
+      "comparable": {
+        "warm": 10,
+        "cold": 10
+      },
+      "request": {
+        "full": 9488.0,
+        "edit": 199.0
+      },
+      "content": {
+        "full": 9701.0,
+        "edit": 439.0
+      },
+      "transport": {
+        "full": 28129.0,
+        "edit": 28351.5
+      },
+      "allTokens": {
+        "full": 4291.0,
+        "edit": 195.0
+      },
+      "inputTokens": {
+        "full": 2107.0,
+        "edit": 52.0
+      },
+      "resultTokens": {
+        "full": 2184.0,
+        "edit": 143.0
+      }
+    }
+  }
+}

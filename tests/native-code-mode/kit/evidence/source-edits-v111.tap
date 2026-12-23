@@ -1,0 +1,84 @@
+TAP version 13
+# (node:6352) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Report changes only the verified source block and retains output verbatim
+ok 1 - Report changes only the verified source block and retains output verbatim
+  ---
+  duration_ms: 2.5093
+  type: 'test'
+  ...
+# Subtest: Reopened tabs restore that item, including failed edits, without following a newer head
+ok 2 - Reopened tabs restore that item, including failed edits, without following a newer head
+  ---
+  duration_ms: 2.8221
+  type: 'test'
+  ...
+# Subtest: Original coordinates, disjoint, adjacent and unordered edits
+ok 3 - Original coordinates, disjoint, adjacent and unordered edits
+  ---
+  duration_ms: 0.5026
+  type: 'test'
+  ...
+# Subtest: No implicit retry, overlapping or out-of-bounds edit
+ok 4 - No implicit retry, overlapping or out-of-bounds edit
+  ---
+  duration_ms: 0.6968
+  type: 'test'
+  ...
+# Subtest: Equivalence to a line-array reference including empty, Cyrillic and long rows
+ok 5 - Equivalence to a line-array reference including empty, Cyrillic and long rows
+  ---
+  duration_ms: 11.6187
+  type: 'test'
+  ...
+# Subtest: Immutable parent, stale update, fork, rollback to named ancestor and rerun
+ok 6 - Immutable parent, stale update, fork, rollback to named ancestor and rerun
+  ---
+  duration_ms: 64.0819
+  type: 'test'
+  ...
+# Subtest: Isolation by actual permission scope and reopening the same store
+ok 7 - Isolation by actual permission scope and reopening the same store
+  ---
+  duration_ms: 6.9996
+  type: 'test'
+  ...
+# Subtest: Raw arguments, transfer flags and commands cannot hitch a ride
+ok 8 - Raw arguments, transfer flags and commands cannot hitch a ride
+  ---
+  duration_ms: 38.3784
+  type: 'test'
+  ...
+# Subtest: No forced re-execution when storage cannot commit
+ok 9 - No forced re-execution when storage cannot commit
+  ---
+  duration_ms: 0.4521
+  type: 'test'
+  ...
+# Subtest: A scoped widget can recover exactly the selected source across reconnects, without running it
+ok 10 - A scoped widget can recover exactly the selected source across reconnects, without running it
+  ---
+  duration_ms: 44.703
+  type: 'test'
+  ...
+# Subtest: An expired parent cannot be replaced by reusing its alias in a different branch
+ok 11 - An expired parent cannot be replaced by reusing its alias in a different branch
+  ---
+  duration_ms: 82.3124
+  type: 'test'
+  ...
+# Subtest: Bounded index, stable cursors, expiration and refused stale references
+ok 12 - Bounded index, stable cursors, expiration and refused stale references
+  ---
+  duration_ms: 1652.9811
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2018.9606

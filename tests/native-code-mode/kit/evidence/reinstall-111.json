@@ -1,0 +1,33 @@
+{
+  "previous": {
+    "version": "1.0.10",
+    "engine": "native-ae2d98ebd8f01acb",
+    "verified": 84,
+    "registered": 1,
+    "sourceHash": "aa70807b9708bbeca1a19a9f9c3f4593c5fdda3e934eaf90fd05e9a3de4a87f5",
+    "entryHash": "b3d924eda195716fc3abb0a5d5dd262715b81360560b0dfbe0386dbf65ae0a3d"
+  },
+  "update": {
+    "version": "1.0.11",
+    "engine": "native-2a24616c33fa7e51",
+    "verified": 86,
+    "registered": 1,
+    "sourceHash": "ca09531572f1ae2efe3b77a968ffb832deed0a9d72a337b2f79d2ff814f3cabd",
+    "entryHash": "b1b91c491d1abb936d4b2c65d0ae7e115c9b7d2ca238d94e56647a3ffc18eab9"
+  },
+  "restore": {
+    "version": "1.0.11",
+    "engine": "native-2a24616c33fa7e51",
+    "verified": 86,
+    "registered": 1,
+    "sourceHash": "ca09531572f1ae2efe3b77a968ffb832deed0a9d72a337b2f79d2ff814f3cabd",
+    "entryHash": "b1b91c491d1abb936d4b2c65d0ae7e115c9b7d2ca238d94e56647a3ffc18eab9"
+  },
+  "rollback": {
+    "restored": true,
+    "savedRuntimes": true,
+    "configuration": "d37af1bfcb042c80209602762b10a94abf1d1e03aba527ae4a0f030bc71b9319",
+    "selective": false
+  },
+  "before": "d37af1bfcb042c80209602762b10a94abf1d1e03aba527ae4a0f030bc71b9319"
+}

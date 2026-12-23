@@ -27,6 +27,7 @@ const ARCHIVE_PAGE = 4 * 1024 * 1024;
 const REPORT_ORIGINAL_PAGE = 16 * 1024;
 const recentRawLimit = 16;
 const storage = {
+  sources: {file:'retained-code-v1.sqlite', diskMiB:40},
   output: {file:'retained-output-v1.sqlite', diskMiB:96},
   jobStatus: {file:'retained-job-status-v1.sqlite', diskMiB:48},
   archive: {file:'retained-archive-v1.sqlite', diskMiB:160, quota:128 * 1024 * 1024},
@@ -139,7 +140,12 @@ export function retainedOutput(root, clock = Date.now) {
       if (create) {
         const pageSize = db.prepare('PRAGMA page_size').get().page_size;
         db.exec('PRAGMA max_page_count=' + Math.ceil(diskMiB * 1024 * 1024 / pageSize) + ';');
-        if (store === 'wave') {
+        if (store === 'sources') {
+          db.exec('CREATE TABLE IF NOT EXISTS source_versions (seq INTEGER PRIMARY KEY AUTOINCREMENT, scope TEXT NOT NULL, name TEXT NOT NULL UNIQUE, branch TEXT NOT NULL, expires INTEGER NOT NULL, info BLOB NOT NULL, body BLOB NOT NULL);' +
+            'CREATE INDEX IF NOT EXISTS source_scope ON source_versions(scope,seq);' +
+            'CREATE INDEX IF NOT EXISTS source_branch ON source_versions(scope,branch,seq);' +
+            'CREATE INDEX IF NOT EXISTS source_expiry ON source_versions(expires);');
+        } else if (store === 'wave') {
           db.exec('CREATE TABLE IF NOT EXISTS latest_waves (scope TEXT PRIMARY KEY, rank REAL NOT NULL, body BLOB NOT NULL) WITHOUT ROWID;');
         } else if (store === 'jobStatus') {
           db.exec(`
@@ -298,7 +304,71 @@ export function retainedOutput(root, clock = Date.now) {
     return using(false, read, 'jobStatus') ?? (legacy ? using(false, read) : undefined);
   }
 
+  // Keep revision history independent from report, media and job quotas. No
+  // caller-supplied path or plain source, title or session id enters the index.
+  function sourceTransaction(scope, writing, task) {
+    if (typeof scope !== 'string' || !/^[a-f0-9]{64}$/.test(scope)) return;
+    const digest = (purpose, key) => createHash('sha256')
+      .update('codex-native-sources-v1\0' + scope + '\0' + purpose + '\0' + key).digest('hex');
+    const owner = digest('scope','');
+    const auth = (name,field) => ({name, key:Buffer.from(digest(field,name),'hex')});
+    const ttl = 7 * 24 * HOUR;
+    const maximum = 24 * 1024 * 1024;
+    let failure;
+    const reply = using(true, db => {
+      if (writing) db.exec('BEGIN IMMEDIATE');
+      else db.exec('BEGIN');
+      const now = clock();
+      const until = now + ttl;
+      const decode = (row,field) => {
+        const decoded = unpack(auth(row.name,field),row.expires,row[field]);
+        if (!decoded) throw Error('Не удалось прочитать версию исходника.');
+        return decoded.metadata;
+      };
+      const api = {
+        get(ref) {
+          const row = db.prepare('SELECT name,expires,body FROM source_versions WHERE scope=? AND name=? AND expires>? AND expires<=?')
+            .get(owner,digest('name',ref),now,until);
+          if (row) return decode(row,'body');
+        },
+        list(branch,limit,before=Number.MAX_SAFE_INTEGER) {
+          const filter = branch ? ' AND branch=?' : '';
+          const rows = db.prepare('SELECT seq,name,expires,info FROM source_versions WHERE scope=? AND expires>? AND expires<=? AND seq<?' + filter + ' ORDER BY seq DESC LIMIT ?')
+            .all(owner,now,until,before,...(branch ? [digest('branch',branch)] : []),limit);
+          return rows.map(row => ({...decode(row,'info'),cursor:row.seq}));
+        },
+        put(info,version) {
+          if (!writing) throw Error('Ожидалось чтение исходного кода.');
+          const name = digest('name',info.ref);
+          const body = pack(auth(name,'body'),until,version,[]);
+          const summary = pack(auth(name,'info'),until,info,[]);
+          if (!body || !summary || body.length > 2*1024*1024) throw Error('Исходник превышает предел истории Native.');
+          db.prepare('DELETE FROM source_versions WHERE expires<=?').run(now);
+          db.prepare('INSERT INTO source_versions(scope,name,branch,expires,info,body) VALUES(?,?,?,?,?,?)')
+            .run(owner,name,digest('branch',version.branchId??info.branch),until,summary,body);
+          db.prepare('DELETE FROM source_versions WHERE seq IN (SELECT seq FROM source_versions WHERE scope=? ORDER BY seq DESC LIMIT -1 OFFSET 256)').run(owner);
+          // Cap storage across chats as well. Trim only the source cache.
+          const used = db.prepare('SELECT sum(length(body)+length(info)) AS bytes,count(*) AS n FROM source_versions').get();
+          if (used.bytes > maximum || used.n > 2048) {
+            db.prepare('DELETE FROM source_versions WHERE seq IN (SELECT seq FROM (SELECT seq,sum(length(body)+length(info)) OVER (ORDER BY seq DESC) AS size,row_number() OVER (ORDER BY seq DESC) AS n FROM source_versions) WHERE size>? OR n>2048)').run(maximum);
+          }
+        },
+      };
+      let value;
+      try { value = task(api); }
+      catch (error) {
+        if (error?.name === 'NativeSourceError') failure = error;
+        throw error;
+      }
+      db.exec('COMMIT');
+      return value;
+    }, 'sources');
+    if (failure) throw failure;
+    return reply;
+  }
+
   return {
+    sourceTransaction,
     putArchive(scope, id, expires, bytes, title, preview, viewer, rawView, pagePreview, pageTextSpans) {
       const auth = credentials('archive', scope, id);
       const now = clock();

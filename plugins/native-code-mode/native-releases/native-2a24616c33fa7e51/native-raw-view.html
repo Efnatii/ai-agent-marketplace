@@ -158,6 +158,37 @@
     border-radius: 6px; tab-size: 4;
   }
   code { font: 12px/1.55 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+  .source-caption { display:flex; align-items:baseline; gap:.55em; flex-wrap:wrap; }
+  .source-count { color:color-mix(in srgb,CanvasText 64%,transparent); font-variant-numeric:tabular-nums; }
+  .source-count[data-change="add"] { color:light-dark(#166138,#8adbae); }
+  .source-count[data-change="remove"] { color:var(--failure); }
+  .source-rows { display:block; --digits:2; }
+  .source-row {
+    display:block; min-height:1lh; position:relative; margin-inline-start:-6px;
+    padding-inline:calc((var(--digits) + 3.75) * 1ch) 4px; white-space:pre-wrap; overflow-wrap:anywhere;
+  }
+  .source-row::before {
+    content:attr(data-gutter); color:color-mix(in srgb,CanvasText 53%,transparent);
+    position:absolute; inset-inline-start:0; inset-block-start:0; text-align:end;
+    width:calc((var(--digits) + 2.25) * 1ch); white-space:pre; user-select:none;
+  }
+  .source-row[data-change="remove"] {
+    background:light-dark(#c6243216,#e34c5930); user-select:none;
+  }
+  .source-row[data-change="add"] { background:light-dark(#15984b1c,#35bd7230); }
+  .source-row[data-change="remove"]::before { color:var(--failure); }
+  .source-row[data-change="add"]::before { color:light-dark(#166138,#8adbae); }
+  .source-switch {
+    border:0; color:inherit; background:transparent; font:inherit; padding:0 3px;
+    border-radius:4px; cursor:pointer; margin-inline-start:auto;
+  }
+  .source-switch:is(:focus-visible,:hover) { background:color-mix(in srgb,currentColor 10%,transparent); }
+  .source-row[hidden] { display:none; }
+  .source-rows[data-clean] .source-row[data-change="remove"] { display:none; }
+  .source-rows[data-clean] .source-row[data-change="add"] { background:none; }
+  .source-rows[data-clean] .source-row[data-change="add"]::before {
+    content:attr(data-number) "  "; color:color-mix(in srgb,CanvasText 53%,transparent);
+  }
   .ansi-black { color: light-dark(#303030, #a5a5a5); }
   .ansi-red { color: var(--failure); }
   .ansi-green { color: var(--string); }
@@ -646,7 +677,9 @@ function literalPanel(text, label, explicitLanguage, continuedString = 0, jsonRa
       const value = highlightedMarkup(text.slice(continuedString), grammar);
       if (typeof value === 'string') {
         code.className = 'language-' + language;
-        lines.innerHTML = value;
+        // The HTML parser normalizes literal CRLF to LF. Preserve the input
+        // before comparing it with the highlighted spans on Windows.
+        lines.innerHTML = value.replace(/\r/g,'&#13;');
       } else {
         lines.textContent = text.slice(continuedString);
       }
@@ -665,6 +698,161 @@ function literalPanel(text, label, explicitLanguage, continuedString = 0, jsonRa
   return panel;
 }
 
+// Highlight two complete, valid sources separately. Only after tokenization
+// do we split the DOM. Diff marks are CSS gutters, never language tokens.
+const revisionKey='native-execution/revision';
+function revisionRows(container) {
+  const rows=[];
+  let line,open;
+  function start() {
+    line=document.createElement('span');
+    line.className='source-row';
+    rows.push(line);
+    open=[];
+  }
+  function visit(node,parents) {
+    if (node.nodeType===Node.TEXT_NODE) {
+      for (const fragment of node.data.match(/[^\r\n]*(?:\r\n|[\r\n])|[^\r\n]+$/gu)??[]) {
+        if (!line) start();
+        let current=line;
+        for (const [i,ancestor] of parents.entries()) {
+          if (open[i]?.original!==ancestor) {
+            open.length=i;
+            const element=ancestor.cloneNode(false);
+            current.append(element);
+            open.push({original:ancestor,element});
+          }
+          current=open[i].element;
+        }
+        open.length=parents.length;
+        current.append(fragment);
+        if (/[\r\n]$/u.test(fragment)) line=undefined;
+      }
+      return;
+    }
+    for (const child of node.childNodes) visit(child,node===container ? parents : [...parents,node]);
+  }
+  visit(container,[]);
+  return rows;
+}
+
+function revisionPlan(text,hunks,limit) {
+  const lines=text.split(/\r\n|[\r\n]/u);
+  if (lines.at(-1)==='') lines.pop();
+  const original=[],rows=[];
+  const preview=Number.isFinite(limit);
+  let index=0,added=0,removed=0,used=0;
+  for (const h of hunks) {
+    if (!Number.isSafeInteger(h.start)||!Number.isSafeInteger(h.add)||h.add<0||
+        !Array.isArray(h.remove)) throw Error('Invalid edit metadata');
+    added+=h.add;
+    removed+=h.remove.length;
+  }
+  const available=()=>!preview || (rows.length<256 && used<limit);
+  function common(stop) {
+    if (stop<original.length || index+stop-original.length>lines.length) throw Error('Invalid source span');
+    while (original.length<stop && available()) {
+      used+=lines[index].length+1;
+      original.push(lines[index]);
+      rows.push({index:index++});
+    }
+  }
+  edits: for (const h of hunks) {
+    if (preview && h.start-1-original.length>lines.length-index) break;
+    common(h.start-1);
+    if (!available()) break;
+    if (!preview && index+h.add>lines.length) throw Error('Invalid replacement span');
+    for (const source of h.remove) {
+      if (!available()) break edits;
+      if (typeof source!=='string'||/[\r\n]/u.test(source)) throw Error('Invalid deleted line');
+      rows.push({index:original.length,change:'remove'});
+      original.push(preview?textPrefix(source,limit-used):source);
+      used+=source.length+1;
+    }
+    for (let i=0;i<h.add;i++) {
+      if (!available() || index>=lines.length) break edits;
+      used+=lines[index].length+1;
+      rows.push({index:index++,change:'add'});
+    }
+  }
+  common(original.length+lines.length-index);
+  return {rows,added,removed,before:original.join('\n')+(original.length?'\n':'')};
+}
+
+function revisionPanel(text,label,language,revision,limit=Infinity) {
+  // Never tokenize or clone an entire long revision just to paint the
+  // collapsed strip. Expansion builds both syntax trees from complete sources.
+  const shown=Number.isFinite(limit)?textPrefix(text,limit):text;
+  const original=literalPanel(shown,label,language);
+  const caption=original.querySelector('figcaption');
+  const container=original.querySelector('.output-lines');
+  const rows=revisionRows(container);
+  const previous=revisionPlan(shown,revision.hunks??[],limit);
+  const old=previous.removed ? revisionRows(literalPanel(previous.before,label,language).querySelector('.output-lines')) : [];
+  let width=1;
+  const output=document.createDocumentFragment();
+  for (const {index,change} of previous.rows) {
+    const row=change==='remove'?old[index]:rows[index];
+    if (!row) throw Error('Invalid revision row');
+    const number=index+(revision.start??1);
+    row.dataset.number=number;
+    width=Math.max(width,String(number).length);
+    row.dataset.gutter=String(number)+' '+(change==='remove'?'−':change==='add'?'+':' ');
+    if (change) {
+      row.dataset.change=change;
+      row.setAttribute('aria-label',(change==='remove'?'Удалена строка ':'Добавлена строка ')+number);
+    }
+    output.append(row);
+  }
+  container.classList.add('source-rows');
+  container.style.setProperty('--digits',String(width));
+  container.replaceChildren(output);
+  caption.classList.add('source-caption');
+  function counter(value,change) {
+    const part=document.createElement('span');
+    part.className='source-count';
+    if (change) part.dataset.change=change;
+    part.textContent=value;
+    caption.append(part);
+    return part;
+  }
+  const version=counter('v'+revision.version);
+  version.title=revision.ref;
+  if (previous.added) counter('+'+previous.added,'add');
+  if (previous.removed) counter('−'+previous.removed,'remove');
+  if (previous.added||previous.removed) {
+    const button=document.createElement('button');
+    button.className='source-switch';
+    button.type='button';
+    function toggle() {
+      container.toggleAttribute('data-clean',!!revision.clean);
+      button.textContent=revision.clean?'Показать изменения':'Только код';
+      button.setAttribute('aria-pressed',String(!!revision.clean));
+    }
+    button.addEventListener('click',()=>{
+      revision.clean=!revision.clean;
+      toggle();
+    });
+    toggle();
+    caption.append(button);
+  }
+  // Selecting the complete field copies the executable version, including
+  // original line endings. For a partial selection, exclude removed rows.
+  container.addEventListener('copy',event=>{
+    const sel=window.getSelection();
+    if (!event.clipboardData || !sel?.rangeCount || sel.isCollapsed ||
+        !container.contains(sel.anchorNode) || !container.contains(sel.focusNode)) return;
+    const selected=sel.getRangeAt(0).cloneContents();
+    for (const el of selected.querySelectorAll('[data-change="remove"]')) el.remove();
+    if (sel.anchorNode.parentElement?.closest('[data-change="remove"]') &&
+        sel.focusNode.parentElement?.closest('[data-change="remove"]')) return;
+    const value=selected.textContent;
+    event.clipboardData.setData('text/plain',value.replace(/\r\n?/gu,'\n')===text.replace(/\r\n?/gu,'\n')?text:value);
+    event.preventDefault();
+  });
+  return original;
+}
+
 function codePanel(block, label, command = false, input) {
   const match = fencedBlock.exec(block?.text);
   if (!match) return;
@@ -674,8 +862,10 @@ function codePanel(block, label, command = false, input) {
       ? input.code.length + 1 === body.length && body.startsWith(input.code)
       : input?.code_units === body.length - 1
   );
-  return foldCode(separator ? body.slice(0, -1) : body,
-    command && match[2] === 'text' ? 'Команда' : label, match[2]);
+  const revision=input?.nativeRevision;
+  const source=revision?.code ?? (separator ? body.slice(0,-1) : body);
+  return foldCode(source,command && !revision?.version && match[2] === 'text' ? 'Команда' : label,
+    revision?.language ?? match[2],undefined,false,revision);
 }
 
 const textFoldLimits = {
@@ -688,11 +878,19 @@ function textPrefix(text, chars) {
   return text.slice(0, chars).replace(/[\uD800-\uDBFF]$/, '');
 }
 
-function foldCode(text, label, language, container, initiallyExpanded = false) {
+function foldCode(text, label, language, container, initiallyExpanded = false,revision) {
   const limits = textFoldLimits.code;
-  const long = text.length > limits.chars;
-  const preview = literalPanel(long ? textPrefix(text, limits.chars) : text, label, language);
-  const renderFull = long ? () => literalPanel(text, label, language) : undefined;
+  const size=(revision?.hunks??[]).reduce((n,h)=>n+(h.remove??[]).reduce((t,s)=>t+s.length+1,0),text.length);
+  const long = size > limits.chars || (revision?.lines??0)>256;
+  function render(limit) {
+    if (revision?.version && !revision.lazy && !revision.clipped) {
+      try { return revisionPanel(text,label,language,revision,limit); }
+      catch { /* Historic cards may not contain the complete source. */ }
+    }
+    return literalPanel(limit?textPrefix(text,limit):text,label,language);
+  }
+  const preview = render(long?limits.chars:undefined);
+  const renderFull = long ? () => render() : undefined;
   const existing = container?.firstElementChild;
   const fold = outputFolds.get(existing);
   if (fold) {
@@ -1741,7 +1939,7 @@ function renderInlineResult(content, result, input, grant, panel, extras) {
       if (input.source_id) offerFullOutput(source, signal => readFullNativeSource(input.source_id, language, signal));
       panel.append(source);
     } else {
-      panel.append(foldCode(input.code, 'Код', language));
+      panel.append(foldCode(input.code, 'Код', language,undefined,false,input.nativeRevision));
     }
   } else if (typeof input?.script_path === 'string') {
     panel.append(outputPanel(input.script_path, 'Файл', 'text', false, 'detail'));
@@ -1816,6 +2014,16 @@ function mergeLiveMedia(content, preview) {
   return start ? [...merged, ...pending, ...original.slice(start)] : [...original, ...pending];
 }
 
+const revisionViews=new WeakMap();
+async function resolveRevision(revision,signal) {
+  const full=await callViewTool('native_view_wave',{key:revision.key,revision:true,
+    source_ref:revision.ref,...(revision.start && {start:revision.start,end:revision.end})},
+    'Эта версия исходника недоступна.','Не удалось получить версию.',signal);
+  const view=full?.[revisionKey];
+  if (view?.ref!==revision.ref || typeof view?.code!=='string' || view.version!==revision.version ||
+      (revision.start && (view.start!==revision.start || view.end!==revision.end))) throw Error('Invalid source range');
+  return view;
+}
 function renderCall(result, input, panel, failed = false) {
   const livePreview = result?._meta?.['native-execution/live-preview'];
   if (Array.isArray(livePreview?.content)) {
@@ -1825,6 +2033,42 @@ function renderCall(result, input, panel, failed = false) {
   }
   if (!result) return;
   if (failed && !result.isError) result = {...result, isError:true};
+  const revision=result._meta?.[revisionKey];
+  const previousRead=revisionViews.get(panel);
+  if (previousRead) {
+    previousRead.abort();
+    revisionViews.delete(panel);
+  }
+  if (revision?.ref && revision?.version) {
+    if (revision.lazy && revision.key) {
+      const controller=new AbortController();
+      revisionViews.set(panel,controller);
+      const originalInput=input;
+      // Only the selected, mounted tab asks for a large diff. There is no
+      // journal scan or implicit execution, even after the source expires.
+      queueMicrotask(async()=>{
+        if (controller.signal.aborted || !panel.isConnected) return;
+        try {
+          const view=await resolveRevision(revision,controller.signal);
+          if (controller.signal.aborted || !panel.isConnected) return;
+          const replacement={...result,_meta:{...result._meta,[revisionKey]:{...view,readOnly:revision.readOnly}}};
+          renderCall(replacement,originalInput,panel,failed);
+        } catch {
+          if (controller.signal.aborted || !panel.isConnected) return;
+          const notice=document.createElement('div');
+          notice.className='saved-call-note';
+          notice.textContent='Сравнение версий недоступно. Сохранённый результат показан без изменений.';
+          panel.append(notice);
+        }
+      });
+    }
+    input={...input,nativeRevision:revision,code_units:revision.units??input?.code_units,
+      ...(typeof revision.code==='string' && {code:revision.code,language:revision.language,source_clipped:false})};
+    if (revision.readOnly && revision.code) {
+      panel.replaceChildren(foldCode(revision.code,'Код',revision.language,undefined,false,revision));
+      return false;
+    }
+  }
   const content = result?.content ?? [];
   const extras = document.createElement('div');
   extras.className = 'call-details';
@@ -1873,6 +2117,13 @@ function renderCall(result, input, panel, failed = false) {
   }
   appendInvocationDetails({launch:result._meta?.['native-execution/launch'],
     fileChanges:result._meta?.['native-execution/file-changes']}, panel, extras);
+  const sourceWarning=result._meta?.['native-execution/source-warning'];
+  if (sourceWarning) {
+    const note=document.createElement('div');
+    note.className='saved-call-note';
+    note.textContent=sourceWarning;
+    panel.append(note);
+  }
   const recovery = result._meta?.['native-execution/recovery'] ?? result.structuredContent?.native_recovery ?? result.structuredContent?.recovery;
   if (typeof recovery?.message === 'string' && !panel.textContent.includes(recovery.message)) {
     const warning = document.createElement('div');
