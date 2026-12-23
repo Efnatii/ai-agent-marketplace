@@ -110,7 +110,7 @@ def verify_values(exchange, pairs):
 def verify_capture(r, version, number):
     installation = json.loads((ROOT / f"installation-{version}.json").read_bytes())
     assert r["version"] == installation["version"] == version
-    previous = ROOT / ("kit/inventory.json" if number == 113 else f"kit/evidence/inventory-{number}.json")
+    previous = ROOT / f"kit/evidence/inventory-{number}.json"
     assert r["inventory"] == installation["inventory"] == digest(previous)
     assert r["engine"] == installation["engineLoaded"]
     assert r["inference"] is False

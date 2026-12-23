@@ -1,0 +1,1002 @@
+{
+  "test": "3afa3a8bd4c31f561834b8a4a0929c15aba6d6e336b714f095ec02b910441678",
+  "profile": "f232830f6028f244086061b956e655d456697685ab8f22a7540b3aa7ce62647f",
+  "version": "1.0.14",
+  "engine": "native-b2e04a352cfb5451",
+  "inventory": "d4acc17ed7606484cafe4d90b3bbb3de7f8ca590b69fb5dac69fecb2d2e8157c",
+  "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+  "model": "openrouter/openrouter-free",
+  "speed": "standard",
+  "inference": false,
+  "transport": "loopback",
+  "grants": 0,
+  "languages": [
+    "node",
+    "python",
+    "powershell",
+    "bun"
+  ],
+  "guardian": true,
+  "started": 1798065090.611986,
+  "wire": [
+    {
+      "rule": true,
+      "stale": false,
+      "role": "parent",
+      "skill": true,
+      "model": "openrouter/openrouter-free",
+      "speed": "standard"
+    },
+    {
+      "rule": true,
+      "stale": false,
+      "role": "parent",
+      "skill": true,
+      "model": "openrouter/openrouter-free",
+      "speed": "standard"
+    },
+    {
+      "rule": true,
+      "stale": false,
+      "role": "parent",
+      "skill": true,
+      "model": "openrouter/openrouter-free",
+      "speed": "standard"
+    },
+    {
+      "rule": true,
+      "stale": false,
+      "role": "child",
+      "skill": true,
+      "model": "openrouter/openrouter-free",
+      "speed": "standard"
+    },
+    {
+      "rule": true,
+      "stale": false,
+      "role": "child",
+      "skill": true,
+      "model": "openrouter/openrouter-free",
+      "speed": "standard"
+    },
+    {
+      "rule": true,
+      "stale": false,
+      "role": "parent",
+      "skill": true,
+      "model": "openrouter/openrouter-free",
+      "speed": "standard"
+    },
+    {
+      "rule": true,
+      "stale": false,
+      "role": "parent",
+      "skill": true,
+      "model": "openrouter/openrouter-free",
+      "speed": "standard"
+    },
+    {
+      "rule": true,
+      "stale": false,
+      "role": "parent",
+      "skill": true,
+      "model": "openrouter/openrouter-free",
+      "speed": "standard"
+    }
+  ],
+  "tests": [
+    {
+      "name": "new",
+      "observation": {
+        "counts": {
+          "blender": {
+            "total": 14,
+            "callable": 14
+          },
+          "cua_repl": {
+            "total": 2,
+            "callable": 2
+          },
+          "dbhub": {
+            "total": 6,
+            "callable": 6
+          },
+          "fl_studio": {
+            "total": 64,
+            "callable": 64
+          },
+          "google_search": {
+            "total": 6,
+            "callable": 6
+          },
+          "imagegen": {
+            "total": 1,
+            "callable": 1
+          },
+          "kompas3d": {
+            "total": 10,
+            "callable": 10
+          },
+          "native_js": {
+            "total": 10,
+            "callable": 10
+          },
+          "node_repl": {
+            "total": 3,
+            "callable": 3
+          },
+          "openaiDeveloperDocs": {
+            "total": 5,
+            "callable": 5
+          },
+          "spec2cad": {
+            "total": 27,
+            "callable": 27
+          },
+          "wintab": {
+            "total": 29,
+            "callable": 29
+          },
+          "yandex_search": {
+            "total": 6,
+            "callable": 6
+          }
+        },
+        "found": [
+          true,
+          true
+        ],
+        "ok": [
+          true,
+          true
+        ],
+        "observed": [
+          {
+            "server": "native_js",
+            "tool": "js",
+            "transport": true,
+            "result": true,
+            "outcome": "verified"
+          },
+          {
+            "server": "kompas3d",
+            "tool": "kompas3d_search_sdk",
+            "transport": true,
+            "result": true,
+            "outcome": "verified"
+          },
+          {
+            "server": "node_repl",
+            "tool": "js",
+            "transport": true,
+            "result": true,
+            "outcome": "verified"
+          },
+          {
+            "server": "dbhub",
+            "tool": "execute_sql_shsn_0185",
+            "transport": true,
+            "result": true,
+            "outcome": "verified"
+          },
+          {
+            "server": "spec2cad",
+            "tool": "studio_catalog",
+            "transport": true,
+            "result": false,
+            "outcome": "permission"
+          },
+          {
+            "server": "google_search",
+            "tool": "search_link",
+            "transport": true,
+            "result": true,
+            "outcome": "verified"
+          },
+          {
+            "server": "yandex_search",
+            "tool": "search_link",
+            "transport": true,
+            "result": true,
+            "outcome": "verified"
+          },
+          {
+            "server": "wintab",
+            "tool": "list_active_runs",
+            "transport": true,
+            "result": false,
+            "outcome": "permission"
+          },
+          {
+            "server": "fl_studio",
+            "tool": "fl_connection_status",
+            "transport": true,
+            "result": false,
+            "outcome": "permission"
+          },
+          {
+            "server": "blender",
+            "tool": "get_addon_status",
+            "transport": true,
+            "result": false,
+            "outcome": "permission"
+          },
+          {
+            "server": "imagegen",
+            "tool": "read_resource",
+            "transport": true,
+            "result": true,
+            "outcome": "verified"
+          },
+          {
+            "server": "openaiDeveloperDocs",
+            "tool": "fetch_openai_doc",
+            "transport": true,
+            "result": true,
+            "outcome": "verified"
+          }
+        ]
+      },
+      "ok": true
+    },
+    {
+      "name": "child",
+      "observation": {
+        "counts": {
+          "blender": {
+            "total": 14,
+            "callable": 14
+          },
+          "cua_repl": {
+            "total": 2,
+            "callable": 2
+          },
+          "dbhub": {
+            "total": 6,
+            "callable": 6
+          },
+          "fl_studio": {
+            "total": 64,
+            "callable": 64
+          },
+          "google_search": {
+            "total": 6,
+            "callable": 6
+          },
+          "imagegen": {
+            "total": 1,
+            "callable": 1
+          },
+          "kompas3d": {
+            "total": 10,
+            "callable": 10
+          },
+          "native_js": {
+            "total": 10,
+            "callable": 10
+          },
+          "node_repl": {
+            "total": 3,
+            "callable": 3
+          },
+          "openaiDeveloperDocs": {
+            "total": 5,
+            "callable": 5
+          },
+          "spec2cad": {
+            "total": 27,
+            "callable": 27
+          },
+          "wintab": {
+            "total": 29,
+            "callable": 29
+          },
+          "yandex_search": {
+            "total": 6,
+            "callable": 6
+          }
+        },
+        "found": [
+          true,
+          true
+        ],
+        "ok": [
+          true,
+          true
+        ],
+        "observed": [
+          {
+            "server": "native_js",
+            "tool": "js",
+            "transport": true,
+            "result": true,
+            "outcome": "verified"
+          },
+          {
+            "server": "kompas3d",
+            "tool": "kompas3d_search_sdk",
+            "transport": true,
+            "result": true,
+            "outcome": "verified"
+          },
+          {
+            "server": "node_repl",
+            "tool": "js",
+            "transport": true,
+            "result": true,
+            "outcome": "verified"
+          },
+          {
+            "server": "dbhub",
+            "tool": "execute_sql_shsn_0185",
+            "transport": true,
+            "result": true,
+            "outcome": "verified"
+          },
+          {
+            "server": "spec2cad",
+            "tool": "studio_catalog",
+            "transport": true,
+            "result": false,
+            "outcome": "permission"
+          },
+          {
+            "server": "google_search",
+            "tool": "search_link",
+            "transport": true,
+            "result": true,
+            "outcome": "verified"
+          },
+          {
+            "server": "yandex_search",
+            "tool": "search_link",
+            "transport": true,
+            "result": true,
+            "outcome": "verified"
+          },
+          {
+            "server": "wintab",
+            "tool": "list_active_runs",
+            "transport": true,
+            "result": false,
+            "outcome": "permission"
+          },
+          {
+            "server": "fl_studio",
+            "tool": "fl_connection_status",
+            "transport": true,
+            "result": false,
+            "outcome": "permission"
+          },
+          {
+            "server": "blender",
+            "tool": "get_addon_status",
+            "transport": true,
+            "result": false,
+            "outcome": "permission"
+          },
+          {
+            "server": "imagegen",
+            "tool": "read_resource",
+            "transport": true,
+            "result": true,
+            "outcome": "verified"
+          },
+          {
+            "server": "openaiDeveloperDocs",
+            "tool": "fetch_openai_doc",
+            "transport": true,
+            "result": true,
+            "outcome": "verified"
+          }
+        ]
+      },
+      "ok": true
+    },
+    {
+      "name": "continued",
+      "observation": {
+        "counts": {
+          "blender": {
+            "total": 14,
+            "callable": 14
+          },
+          "cua_repl": {
+            "total": 2,
+            "callable": 2
+          },
+          "dbhub": {
+            "total": 6,
+            "callable": 6
+          },
+          "fl_studio": {
+            "total": 64,
+            "callable": 64
+          },
+          "google_search": {
+            "total": 6,
+            "callable": 6
+          },
+          "imagegen": {
+            "total": 1,
+            "callable": 1
+          },
+          "kompas3d": {
+            "total": 10,
+            "callable": 10
+          },
+          "native_js": {
+            "total": 10,
+            "callable": 10
+          },
+          "node_repl": {
+            "total": 3,
+            "callable": 3
+          },
+          "openaiDeveloperDocs": {
+            "total": 5,
+            "callable": 5
+          },
+          "spec2cad": {
+            "total": 27,
+            "callable": 27
+          },
+          "wintab": {
+            "total": 29,
+            "callable": 29
+          },
+          "yandex_search": {
+            "total": 6,
+            "callable": 6
+          }
+        },
+        "found": [
+          true,
+          true
+        ],
+        "ok": [
+          true,
+          true
+        ],
+        "observed": [
+          {
+            "server": "native_js",
+            "tool": "js",
+            "transport": true,
+            "result": true,
+            "outcome": "verified"
+          },
+          {
+            "server": "kompas3d",
+            "tool": "kompas3d_search_sdk",
+            "transport": true,
+            "result": true,
+            "outcome": "verified"
+          },
+          {
+            "server": "node_repl",
+            "tool": "js",
+            "transport": true,
+            "result": true,
+            "outcome": "verified"
+          },
+          {
+            "server": "dbhub",
+            "tool": "execute_sql_shsn_0185",
+            "transport": true,
+            "result": true,
+            "outcome": "verified"
+          },
+          {
+            "server": "spec2cad",
+            "tool": "studio_catalog",
+            "transport": true,
+            "result": false,
+            "outcome": "permission"
+          },
+          {
+            "server": "google_search",
+            "tool": "search_link",
+            "transport": true,
+            "result": true,
+            "outcome": "verified"
+          },
+          {
+            "server": "yandex_search",
+            "tool": "search_link",
+            "transport": true,
+            "result": true,
+            "outcome": "verified"
+          },
+          {
+            "server": "wintab",
+            "tool": "list_active_runs",
+            "transport": true,
+            "result": false,
+            "outcome": "permission"
+          },
+          {
+            "server": "fl_studio",
+            "tool": "fl_connection_status",
+            "transport": true,
+            "result": false,
+            "outcome": "permission"
+          },
+          {
+            "server": "blender",
+            "tool": "get_addon_status",
+            "transport": true,
+            "result": false,
+            "outcome": "permission"
+          },
+          {
+            "server": "imagegen",
+            "tool": "read_resource",
+            "transport": true,
+            "result": true,
+            "outcome": "verified"
+          },
+          {
+            "server": "openaiDeveloperDocs",
+            "tool": "fetch_openai_doc",
+            "transport": true,
+            "result": true,
+            "outcome": "verified"
+          }
+        ]
+      },
+      "ok": true
+    }
+  ],
+  "roles": [
+    {
+      "role": "new",
+      "id": "794cdf3f013cf73acf27cf2b5055b200b4f2b33e298ccf2b170120f43f047b61",
+      "servers": 14,
+      "counts": {
+        "blender": 19,
+        "codex_app": 0,
+        "cua_repl": 3,
+        "dbhub": 6,
+        "fl-studio": 64,
+        "google_search": 6,
+        "imagegen": 1,
+        "kompas3d": 10,
+        "native_js": 16,
+        "node_repl": 4,
+        "openaiDeveloperDocs": 5,
+        "spec2cad": 27,
+        "wintab": 29,
+        "yandex_search": 6
+      },
+      "nativeTools": [
+        "exec_job",
+        "exec_output",
+        "exec_session_reset",
+        "exec_wait",
+        "js",
+        "js_add_node_module_dir",
+        "js_read_report",
+        "js_reset",
+        "native_code_mode_cell",
+        "native_code_mode_history",
+        "native_code_mode_view",
+        "native_settings",
+        "native_settings_save",
+        "native_view_archive",
+        "native_view_wave",
+        "turn_ended"
+      ],
+      "versions": [
+        {
+          "active": "native-b2e04a352cfb5451",
+          "installed": "native-b2e04a352cfb5451"
+        }
+      ],
+      "compared": [],
+      "comparedSchemas": {},
+      "schemas": {
+        "blender": {
+          "count": 19,
+          "schema": "7e5401e5e2cdfdf6ca0a6d2bb66549ba6edcd40bc936304590018e4fb3f46ef3"
+        },
+        "codex_app": {
+          "count": 0,
+          "schema": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        },
+        "cua_repl": {
+          "count": 3,
+          "schema": "e233aa0eeba0f9e11c6e84498572f55bb4b66d74623b3e402a636cf04e503327"
+        },
+        "dbhub": {
+          "count": 6,
+          "schema": "d8ac9b81ee41828766c137891da258d04a6a57ec491671204f578354d3a0f466"
+        },
+        "fl-studio": {
+          "count": 64,
+          "schema": "82af3b80e35b1c51341b2b24ce09d8685889b2021b78a47dd0c0afc0b566a503"
+        },
+        "google_search": {
+          "count": 6,
+          "schema": "3b9b398827c146389914be9f6cd282a8c63c0e34ce39a5e02dd65b93b3a237eb"
+        },
+        "imagegen": {
+          "count": 1,
+          "schema": "8361a66b6d3bb1ed3470195df84d0f72499792654196bfd3b4aa2c7a7f6b639f"
+        },
+        "kompas3d": {
+          "count": 10,
+          "schema": "6922307d53e3d7837773cc8b864a7cfca8749ec51046458fcc5a04e162765b25"
+        },
+        "native_js": {
+          "count": 16,
+          "schema": "16bfb5674eb1bf0593de9b1a0c0370e17e27723216146061a1c3a25f37927a59"
+        },
+        "node_repl": {
+          "count": 4,
+          "schema": "4a8207cbba3785f4a10e026714b04f6da9df2783649047a276309525c24d9706"
+        },
+        "openaiDeveloperDocs": {
+          "count": 5,
+          "schema": "306465e8c1f5d9b556108437d18b1b6031ce9e9a47b6584ac04305beb6d22195"
+        },
+        "spec2cad": {
+          "count": 27,
+          "schema": "92d5de3592c74b9c4036da6defdd5a993bcb95622b1ade26e88fb0303b5ade5f"
+        },
+        "wintab": {
+          "count": 29,
+          "schema": "dbaaa2fbc0d077173a669499b573dc3099a5ce9c85aa46b4405a8d54cc9057f4"
+        },
+        "yandex_search": {
+          "count": 6,
+          "schema": "9c90bb9926b6835a3f949f8cb12941e4f32f705cdceb0e41c4660f74dca199ff"
+        }
+      }
+    },
+    {
+      "role": "child",
+      "id": "29bd1e0a9c68e1ed87001d4016652c1856333067c13e24e119c2d1051415b3ba",
+      "servers": 14,
+      "counts": {
+        "blender": 19,
+        "codex_app": 0,
+        "cua_repl": 3,
+        "dbhub": 6,
+        "fl-studio": 64,
+        "google_search": 6,
+        "imagegen": 1,
+        "kompas3d": 10,
+        "native_js": 16,
+        "node_repl": 4,
+        "openaiDeveloperDocs": 5,
+        "spec2cad": 27,
+        "wintab": 29,
+        "yandex_search": 6
+      },
+      "nativeTools": [
+        "exec_job",
+        "exec_output",
+        "exec_session_reset",
+        "exec_wait",
+        "js",
+        "js_add_node_module_dir",
+        "js_read_report",
+        "js_reset",
+        "native_code_mode_cell",
+        "native_code_mode_history",
+        "native_code_mode_view",
+        "native_settings",
+        "native_settings_save",
+        "native_view_archive",
+        "native_view_wave",
+        "turn_ended"
+      ],
+      "versions": [
+        {
+          "active": "native-b2e04a352cfb5451",
+          "installed": "native-b2e04a352cfb5451"
+        }
+      ],
+      "compared": [],
+      "comparedSchemas": {},
+      "schemas": {
+        "blender": {
+          "count": 19,
+          "schema": "7e5401e5e2cdfdf6ca0a6d2bb66549ba6edcd40bc936304590018e4fb3f46ef3"
+        },
+        "codex_app": {
+          "count": 0,
+          "schema": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        },
+        "cua_repl": {
+          "count": 3,
+          "schema": "e233aa0eeba0f9e11c6e84498572f55bb4b66d74623b3e402a636cf04e503327"
+        },
+        "dbhub": {
+          "count": 6,
+          "schema": "d8ac9b81ee41828766c137891da258d04a6a57ec491671204f578354d3a0f466"
+        },
+        "fl-studio": {
+          "count": 64,
+          "schema": "82af3b80e35b1c51341b2b24ce09d8685889b2021b78a47dd0c0afc0b566a503"
+        },
+        "google_search": {
+          "count": 6,
+          "schema": "3b9b398827c146389914be9f6cd282a8c63c0e34ce39a5e02dd65b93b3a237eb"
+        },
+        "imagegen": {
+          "count": 1,
+          "schema": "8361a66b6d3bb1ed3470195df84d0f72499792654196bfd3b4aa2c7a7f6b639f"
+        },
+        "kompas3d": {
+          "count": 10,
+          "schema": "6922307d53e3d7837773cc8b864a7cfca8749ec51046458fcc5a04e162765b25"
+        },
+        "native_js": {
+          "count": 16,
+          "schema": "16bfb5674eb1bf0593de9b1a0c0370e17e27723216146061a1c3a25f37927a59"
+        },
+        "node_repl": {
+          "count": 4,
+          "schema": "4a8207cbba3785f4a10e026714b04f6da9df2783649047a276309525c24d9706"
+        },
+        "openaiDeveloperDocs": {
+          "count": 5,
+          "schema": "306465e8c1f5d9b556108437d18b1b6031ce9e9a47b6584ac04305beb6d22195"
+        },
+        "spec2cad": {
+          "count": 27,
+          "schema": "92d5de3592c74b9c4036da6defdd5a993bcb95622b1ade26e88fb0303b5ade5f"
+        },
+        "wintab": {
+          "count": 29,
+          "schema": "dbaaa2fbc0d077173a669499b573dc3099a5ce9c85aa46b4405a8d54cc9057f4"
+        },
+        "yandex_search": {
+          "count": 6,
+          "schema": "9c90bb9926b6835a3f949f8cb12941e4f32f705cdceb0e41c4660f74dca199ff"
+        }
+      }
+    },
+    {
+      "role": "continued",
+      "id": "794cdf3f013cf73acf27cf2b5055b200b4f2b33e298ccf2b170120f43f047b61",
+      "servers": 14,
+      "counts": {
+        "blender": 19,
+        "codex_app": 0,
+        "cua_repl": 3,
+        "dbhub": 6,
+        "fl-studio": 64,
+        "google_search": 6,
+        "imagegen": 1,
+        "kompas3d": 10,
+        "native_js": 16,
+        "node_repl": 4,
+        "openaiDeveloperDocs": 5,
+        "spec2cad": 27,
+        "wintab": 29,
+        "yandex_search": 6
+      },
+      "nativeTools": [
+        "exec_job",
+        "exec_output",
+        "exec_session_reset",
+        "exec_wait",
+        "js",
+        "js_add_node_module_dir",
+        "js_read_report",
+        "js_reset",
+        "native_code_mode_cell",
+        "native_code_mode_history",
+        "native_code_mode_view",
+        "native_settings",
+        "native_settings_save",
+        "native_view_archive",
+        "native_view_wave",
+        "turn_ended"
+      ],
+      "versions": [
+        {
+          "active": "native-b2e04a352cfb5451",
+          "installed": "native-b2e04a352cfb5451"
+        }
+      ],
+      "compared": [],
+      "comparedSchemas": {},
+      "schemas": {
+        "blender": {
+          "count": 19,
+          "schema": "7e5401e5e2cdfdf6ca0a6d2bb66549ba6edcd40bc936304590018e4fb3f46ef3"
+        },
+        "codex_app": {
+          "count": 0,
+          "schema": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        },
+        "cua_repl": {
+          "count": 3,
+          "schema": "e233aa0eeba0f9e11c6e84498572f55bb4b66d74623b3e402a636cf04e503327"
+        },
+        "dbhub": {
+          "count": 6,
+          "schema": "d8ac9b81ee41828766c137891da258d04a6a57ec491671204f578354d3a0f466"
+        },
+        "fl-studio": {
+          "count": 64,
+          "schema": "82af3b80e35b1c51341b2b24ce09d8685889b2021b78a47dd0c0afc0b566a503"
+        },
+        "google_search": {
+          "count": 6,
+          "schema": "3b9b398827c146389914be9f6cd282a8c63c0e34ce39a5e02dd65b93b3a237eb"
+        },
+        "imagegen": {
+          "count": 1,
+          "schema": "8361a66b6d3bb1ed3470195df84d0f72499792654196bfd3b4aa2c7a7f6b639f"
+        },
+        "kompas3d": {
+          "count": 10,
+          "schema": "6922307d53e3d7837773cc8b864a7cfca8749ec51046458fcc5a04e162765b25"
+        },
+        "native_js": {
+          "count": 16,
+          "schema": "16bfb5674eb1bf0593de9b1a0c0370e17e27723216146061a1c3a25f37927a59"
+        },
+        "node_repl": {
+          "count": 4,
+          "schema": "4a8207cbba3785f4a10e026714b04f6da9df2783649047a276309525c24d9706"
+        },
+        "openaiDeveloperDocs": {
+          "count": 5,
+          "schema": "306465e8c1f5d9b556108437d18b1b6031ce9e9a47b6584ac04305beb6d22195"
+        },
+        "spec2cad": {
+          "count": 27,
+          "schema": "92d5de3592c74b9c4036da6defdd5a993bcb95622b1ade26e88fb0303b5ade5f"
+        },
+        "wintab": {
+          "count": 29,
+          "schema": "dbaaa2fbc0d077173a669499b573dc3099a5ce9c85aa46b4405a8d54cc9057f4"
+        },
+        "yandex_search": {
+          "count": 6,
+          "schema": "9c90bb9926b6835a3f949f8cb12941e4f32f705cdceb0e41c4660f74dca199ff"
+        }
+      }
+    }
+  ],
+  "archived": [
+    "29bd1e0a9c68e1ed87001d4016652c1856333067c13e24e119c2d1051415b3ba",
+    "794cdf3f013cf73acf27cf2b5055b200b4f2b33e298ccf2b170120f43f047b61"
+  ],
+  "ok": true,
+  "client": "native_release_check/0.179.0-alpha.5.1",
+  "memoryWorkerInTestProcess": false,
+  "flags": {
+    "code_mode": true,
+    "code_mode_only": true,
+    "code_mode_only_strict_3p_tools": true,
+    "code_mode_tool_search": true
+  },
+  "policy": "8f3a914983f3e60992f69843cf2f169629b2e540efd60c053dce3c3add078313",
+  "guide": "576ad80edece048778e6c31258384c65773fab339af91ab7084c01a4416d1fae",
+  "skill": "d66c55a2a6ac2665914af252dd84c09163351b2beddf6699b3fbc2a9dca685bc",
+  "linked": true,
+  "childCalls": [
+    {
+      "name": "execute_sql_shsn_0185",
+      "server": "dbhub",
+      "status": "completed",
+      "id": "22476341479e97bc46e2c4598a3402fadd23ccee8e541f417bde59d9efacc8d1"
+    },
+    {
+      "name": "js",
+      "server": "node_repl",
+      "status": "completed",
+      "id": "6b44cba696404bda2ba4271c427d2b5c5af41060dc1126ac7a441bbbcd787280"
+    },
+    {
+      "name": "kompas3d_search_sdk",
+      "server": "kompas3d",
+      "status": "completed",
+      "id": "bbdbef2c2dd6cd96b1d5d66dd02b4afaa442a829c6d42e24ede8d5f9052e67ed"
+    },
+    {
+      "name": "js",
+      "server": "native_js",
+      "status": "completed",
+      "id": "cd91fbbdd5209f7fcfe8da0898d59461adfcbbe46461c8fb0188cbaa51ef99b9"
+    },
+    {
+      "name": "studio_catalog",
+      "server": "spec2cad",
+      "status": "failed",
+      "id": "58ff97a82e11bf30b36610e884578e636e05be408eb61fb25cc9ef12e4fa6079"
+    },
+    {
+      "name": "search_link",
+      "server": "google_search",
+      "status": "completed",
+      "id": "565f9db15f71619b871f677b8e10c931fb5225ab5f98062750497b6a4b9488d0"
+    },
+    {
+      "name": "search_link",
+      "server": "yandex_search",
+      "status": "completed",
+      "id": "9c20face291405b0e9a7ed12701783117e69fe92627ec30bcabd873f9993669c"
+    },
+    {
+      "name": "list_active_runs",
+      "server": "wintab",
+      "status": "failed",
+      "id": "c28a3ce151509e5d02d5f93e7e5ff7a7ffa3e29ce153793c3c0efc3f7ed34c0d"
+    },
+    {
+      "name": "read_mcp_resource",
+      "server": "imagegen",
+      "status": "completed",
+      "id": "28d95b91b657d356a7aae0f99efe834a395bb83d060b471d15d790cbb7207004"
+    },
+    {
+      "name": "fl_connection_status",
+      "server": "fl-studio",
+      "status": "failed",
+      "id": "72f765164bec9ffaf336b49c1a2b6f9a089085ba280e6e82768607970eff8d6f"
+    },
+    {
+      "name": "fetch_openai_doc",
+      "server": "openaiDeveloperDocs",
+      "status": "completed",
+      "id": "99633c62ac3a8f29d398fbdbcccbdd43df5526113eb0ee625616a1da6e7cfb40"
+    },
+    {
+      "name": "get_addon_status",
+      "server": "blender",
+      "status": "failed",
+      "id": "7a064e7657152180a2dfbfe8dc5cb5169fae37d94f7145ae59c9833bab715519"
+    }
+  ],
+  "issues": [
+    {
+      "status": "failed",
+      "tool": "studio_catalog",
+      "reasonHash": "31f069b58db5b0c9b3c0bf590b9607605583048ba1068fd6eb3dd80a6d27f319"
+    },
+    {
+      "status": "failed",
+      "tool": "list_active_runs",
+      "reasonHash": "31f069b58db5b0c9b3c0bf590b9607605583048ba1068fd6eb3dd80a6d27f319"
+    },
+    {
+      "status": "failed",
+      "tool": "fl_connection_status",
+      "reasonHash": "31f069b58db5b0c9b3c0bf590b9607605583048ba1068fd6eb3dd80a6d27f319"
+    },
+    {
+      "status": "failed",
+      "tool": "get_addon_status",
+      "reasonHash": "31f069b58db5b0c9b3c0bf590b9607605583048ba1068fd6eb3dd80a6d27f319"
+    }
+  ],
+  "proven": true,
+  "compared": {
+    "observed": 12,
+    "missing": [
+      [
+        "imagegen",
+        "read_resource"
+      ]
+    ],
+    "extra": [
+      [
+        "imagegen",
+        "read_mcp_resource"
+      ]
+    ]
+  },
+  "refused": [],
+  "end": 1798065144.8529468,
+  "exited": 0,
+  "unchanged": true,
+  "mainUnchanged": true
+}

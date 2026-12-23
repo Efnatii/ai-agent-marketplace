@@ -1,0 +1,1726 @@
+{
+  "engine": "native-b2e04a352cfb5451",
+  "widget": "dc5b324d6d8d7e3bbccf7b100e2ca9bd7e9d4ca90b96d2b9befada8ad87a5d04",
+  "errors": [],
+  "cases": [
+    {
+      "name": "background",
+      "width": 736,
+      "theme": "dark",
+      "capture": "a1c0e6c143ea3b80eedc4b095a59293e2ebd7d932d0e052ba9b7214af345b901",
+      "screenshot": {
+        "file": "background-736-dark.png",
+        "digest": "dcee20809a30ffdcf5b2ac606de986adebe5d6a216d38a65567e81f38251bc9a"
+      },
+      "height": 263,
+      "language": "python",
+      "rows": 5,
+      "rails": 0,
+      "caption": "Код · pythonv2+2−2Только код",
+      "tokens": 7,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "bun_raw",
+      "width": 736,
+      "theme": "dark",
+      "capture": "ae8164335821324eaa3ba439db89795fd25a668090f19bd07bc0e2eb10ba197a",
+      "screenshot": {
+        "file": "bun_raw-736-dark.png",
+        "digest": "00b4fdb4b5fb0b4a410d02df4f77e0a95fc0ff9dc9a691f2faaf8656a8e0adc3"
+      },
+      "height": 300,
+      "language": "javascript",
+      "rows": 7,
+      "rails": 0,
+      "caption": "Код · javascriptv2+2−2Только код",
+      "tokens": 10,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "bun_raw_view",
+      "width": 736,
+      "theme": "dark",
+      "capture": "96f9a012815bc5c22b7906c8cf8fba028592056fdf3685f61f24c5804fc3567a",
+      "screenshot": {
+        "file": "bun_raw_view-736-dark.png",
+        "digest": "91d5f067074a293a60ae883d09256e3beffb5803aa9e458ab9798cf487b2f6ff"
+      },
+      "height": 300,
+      "language": "javascript",
+      "rows": 7,
+      "rails": 0,
+      "caption": "Код · javascriptv2+2−2Только код",
+      "tokens": 10,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "bun_report",
+      "width": 736,
+      "theme": "dark",
+      "capture": "3bb8e76396d85ce531a68d05061f716324b2d8b10b4f7e3d3326889d33123d68",
+      "screenshot": {
+        "file": "bun_report-736-dark.png",
+        "digest": "6f10ec2583a0d093778a94387d05473a438e28585b81798ead795807b6ca37f3"
+      },
+      "height": 300,
+      "language": "javascript",
+      "rows": 7,
+      "rails": 0,
+      "caption": "Код · javascriptv2+2−2Только код",
+      "tokens": 10,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "empty-row_raw",
+      "width": 736,
+      "theme": "dark",
+      "capture": "5f1a8ce2a863b61adbf654c882a07fc10a11db7846f4a3fd22cdeb54ccb83072",
+      "screenshot": {
+        "file": "empty-row_raw-736-dark.png",
+        "digest": "c9d889b40926090cbf23c9274260a7af648e18adbb29b27ef6f422b98e19e9c4"
+      },
+      "height": 226,
+      "language": "python",
+      "rows": 3,
+      "rails": 0,
+      "caption": "Код · pythonv2−1Только код",
+      "tokens": 5,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "empty-row_raw_view",
+      "width": 736,
+      "theme": "dark",
+      "capture": "fa2a3c0ceb0ac4aceb3bc47ccf1e525530123b58f0086cfd643b69c51dcff12f",
+      "screenshot": {
+        "file": "empty-row_raw_view-736-dark.png",
+        "digest": "1884756a010a187ab6e51a2c2691786e5d7c2f67750a58aba0b348ae9eec4736"
+      },
+      "height": 226,
+      "language": "python",
+      "rows": 3,
+      "rails": 0,
+      "caption": "Код · pythonv2−1Только код",
+      "tokens": 5,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "empty-row_report",
+      "width": 736,
+      "theme": "dark",
+      "capture": "0267800ed8737f7cffe934818398d5c1a005964533be2c437cdc400e2c98f1d5",
+      "screenshot": {
+        "file": "empty-row_report-736-dark.png",
+        "digest": "2f60685a7914250f6131604c98f612209cebe1f6521991604d67c2dbcacffc6f"
+      },
+      "height": 226,
+      "language": "python",
+      "rows": 3,
+      "rails": 0,
+      "caption": "Код · pythonv2−1Только код",
+      "tokens": 5,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "error",
+      "width": 736,
+      "theme": "dark",
+      "capture": "8ef7c9cf00cca053cad803d17425a44752ac63a0bc426560ecca65541eb8f26c",
+      "screenshot": {
+        "file": "error-736-dark.png",
+        "digest": "031a7de2e3a5de74fda1ce290c4d5e92dd8eed5b5b3a407558f7d8fb6f952920"
+      },
+      "height": 276,
+      "language": "python",
+      "rows": 2,
+      "rails": 0,
+      "caption": "Код · pythonv1",
+      "tokens": 1,
+      "calls": [],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "escape_raw",
+      "width": 736,
+      "theme": "dark",
+      "capture": "7c31c0859bc79a0988193d659ede8439fb89a52e648bdc7b0802313ebe01db60",
+      "screenshot": {
+        "file": "escape_raw-736-dark.png",
+        "digest": "da692e181c7a7003fa48fd25268a7e53f058d120aef7f23c6922091d80291c75"
+      },
+      "height": 226,
+      "language": "python",
+      "rows": 3,
+      "rails": 0,
+      "caption": "Код · pythonv2+1−1Только код",
+      "tokens": 3,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "escape_raw_view",
+      "width": 736,
+      "theme": "dark",
+      "capture": "2a2e4e40af2bb3e37f321b080872884ddd5185dd0de8892a8e3fe47c39944ea5",
+      "screenshot": {
+        "file": "escape_raw_view-736-dark.png",
+        "digest": "f65b6a7b056caf8feafc27123647f24529821a4041bf8948c7021d4cadbde5fe"
+      },
+      "height": 226,
+      "language": "python",
+      "rows": 3,
+      "rails": 0,
+      "caption": "Код · pythonv2+1−1Только код",
+      "tokens": 3,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "escape_report",
+      "width": 736,
+      "theme": "dark",
+      "capture": "ba54d3274769cb971f8d4d28e33fd986498c75975b56554b622d9ace088dfdc9",
+      "screenshot": {
+        "file": "escape_report-736-dark.png",
+        "digest": "26c0fd79562e71a3e3632b3a37ab67282c5cabea010c7ff3703447417e5f5385"
+      },
+      "height": 226,
+      "language": "python",
+      "rows": 3,
+      "rails": 0,
+      "caption": "Код · pythonv2+1−1Только код",
+      "tokens": 3,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "fixed",
+      "width": 736,
+      "theme": "dark",
+      "capture": "9b3a26673e7a80d03d52b0a17b3fe1e75a61185e56e63fb1abcca365e13893ad",
+      "screenshot": {
+        "file": "fixed-736-dark.png",
+        "digest": "98bf451a1e68a84fea9d30e4c633921f9eb0b6678d9018500861a7bd9aabb088"
+      },
+      "height": 226,
+      "language": "python",
+      "rows": 3,
+      "rails": 0,
+      "caption": "Код · pythonv2+1−1Только код",
+      "tokens": 2,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "fork",
+      "width": 736,
+      "theme": "dark",
+      "capture": "90ed437f80bc369f96049732d6c733c43e4e46a0b3703331952b95013c208f70",
+      "screenshot": {
+        "file": "fork-736-dark.png",
+        "digest": "29a0bc99f28f388b8538d0805d86d4078862e8ee9ae92f19af0c585e2efe4798"
+      },
+      "height": 199,
+      "language": "python",
+      "rows": 2,
+      "rails": 0,
+      "caption": "Код · pythonv1",
+      "tokens": 2,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "insert_raw",
+      "width": 736,
+      "theme": "dark",
+      "capture": "c48eb4232ca28cbffc35a2a67287034055139b134e572e19803d2312a8bc7565",
+      "screenshot": {
+        "file": "insert_raw-736-dark.png",
+        "digest": "ee99e61d59ae2a76c71ddaa4e49c29e73fbd60e5dcb61b0f1f8ecf36aafb251c"
+      },
+      "height": 207,
+      "language": "python",
+      "rows": 2,
+      "rails": 0,
+      "caption": "Код · pythonv2+1Только код",
+      "tokens": 2,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "insert_raw_view",
+      "width": 736,
+      "theme": "dark",
+      "capture": "0f2425a8606517617d8acf11dd8a6e6417b4af3dc042e005d4b008ed41c9fe36",
+      "screenshot": {
+        "file": "insert_raw_view-736-dark.png",
+        "digest": "cdbc08dac68ad60df427f2305381225f55763d5bd443a45cbbe8f3d2976711ea"
+      },
+      "height": 207,
+      "language": "python",
+      "rows": 2,
+      "rails": 0,
+      "caption": "Код · pythonv2+1Только код",
+      "tokens": 2,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "insert_report",
+      "width": 736,
+      "theme": "dark",
+      "capture": "86ed1ca3ee4474c0546ed5237f76e8da8acee8f676f09bfd3509f6e98bff6d51",
+      "screenshot": {
+        "file": "insert_report-736-dark.png",
+        "digest": "529825c84618080b7ad6a5507c0b5e133f18a1655fd7cec243c34990e08dfb3f"
+      },
+      "height": 207,
+      "language": "python",
+      "rows": 2,
+      "rails": 0,
+      "caption": "Код · pythonv2+1Только код",
+      "tokens": 2,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "long-source_raw",
+      "width": 736,
+      "theme": "dark",
+      "capture": "0836a922c63fec4b3a312f5fb8825cc259260ab29ea728b2670a8943b8d3fd68",
+      "screenshot": {
+        "file": "long-source_raw-736-dark.png",
+        "digest": "e908ea1c6260f7e53b4425068a32262947eb3702553522485841bf6fc338af4a"
+      },
+      "height": 430,
+      "language": "python",
+      "rows": 184,
+      "rails": 1,
+      "caption": "Код · pythonv2+1−1Только код",
+      "tokens": 184,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "long-source_raw_view",
+      "width": 736,
+      "theme": "dark",
+      "capture": "9d2bcb9de47289bc2893ed4993952beb62570af3268650eb767aa6c33a9a0cd4",
+      "screenshot": {
+        "file": "long-source_raw_view-736-dark.png",
+        "digest": "e8481d46b6d83f96a15239b858a09bdd9a0f497f5c3284ee38e99637c75e303c"
+      },
+      "height": 430,
+      "language": "python",
+      "rows": 184,
+      "rails": 1,
+      "caption": "Код · pythonv2+1−1Только код",
+      "tokens": 184,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "long-source_report",
+      "width": 736,
+      "theme": "dark",
+      "capture": "adb45c316295cca064841e567fc075d686321ed5ed9cff31c8e70eb8a46488fa",
+      "screenshot": {
+        "file": "long-source_report-736-dark.png",
+        "digest": "fd4959e922fd2af27b0c9be8390b4ec397abea4bee4a2ba728b18eb09aed612f"
+      },
+      "height": 430,
+      "language": "python",
+      "rows": 184,
+      "rails": 1,
+      "caption": "Код · pythonv2+1−1Только код",
+      "tokens": 184,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "multiline_raw",
+      "width": 736,
+      "theme": "dark",
+      "capture": "6dc13d5d10b15d56c9e83adbf76246b5932042cdf5ac945bbe32248c8f1e0eb1",
+      "screenshot": {
+        "file": "multiline_raw-736-dark.png",
+        "digest": "4ae0292db6584505f75038f41545c6a4a3657f5425a85ed8d9655f32d1f7a47a"
+      },
+      "height": 263,
+      "language": "python",
+      "rows": 5,
+      "rails": 0,
+      "caption": "Код · pythonv2+1−1Только код",
+      "tokens": 6,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "multiline_raw_view",
+      "width": 736,
+      "theme": "dark",
+      "capture": "81aa6878cea08d692b393aaa7e910f042539ce39eae2b7c4d2aa2b13e4dfa3ef",
+      "screenshot": {
+        "file": "multiline_raw_view-736-dark.png",
+        "digest": "7839ddf70dc530f835aca7703d9b1ce5513d8a5bd13acb5bd161ec3abba1d652"
+      },
+      "height": 263,
+      "language": "python",
+      "rows": 5,
+      "rails": 0,
+      "caption": "Код · pythonv2+1−1Только код",
+      "tokens": 6,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "multiline_report",
+      "width": 736,
+      "theme": "dark",
+      "capture": "af90b24df5be8bce65ec58426776f51074bbb02624e0810c8e84eccc57b8e4e9",
+      "screenshot": {
+        "file": "multiline_report-736-dark.png",
+        "digest": "28d480e17a7313549789fa33840a345111583e4950f2c50849a560a067d4bc14"
+      },
+      "height": 263,
+      "language": "python",
+      "rows": 5,
+      "rails": 0,
+      "caption": "Код · pythonv2+1−1Только код",
+      "tokens": 6,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "node_raw",
+      "width": 736,
+      "theme": "dark",
+      "capture": "ac6f1895ffd20d43d324bab8e7a8c803381f2561a2eceafa12451cf7f3a32fff",
+      "screenshot": {
+        "file": "node_raw-736-dark.png",
+        "digest": "18bc71b6b0f9a61482f3485a00123f89ccef233c861fcae2cdc07e13086feb2a"
+      },
+      "height": 292,
+      "language": "javascript",
+      "rows": 8,
+      "rails": 0,
+      "caption": "Код · javascriptv2+2−2Только код",
+      "tokens": 10,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "node_raw_view",
+      "width": 736,
+      "theme": "dark",
+      "capture": "d23ed6c1b3c0f8f7d000cd14adeb5612a381772ab59b6e99d6c18a8d542b8cc8",
+      "screenshot": {
+        "file": "node_raw_view-736-dark.png",
+        "digest": "466d5f683c07ffeb13b410acc1952cdcf8a1a53567c79b2e5c97c46f38995d12"
+      },
+      "height": 292,
+      "language": "javascript",
+      "rows": 8,
+      "rails": 0,
+      "caption": "Код · javascriptv2+2−2Только код",
+      "tokens": 10,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "node_report",
+      "width": 736,
+      "theme": "dark",
+      "capture": "b5acd1ff3e09da5d7d5f00238ec298b04918b4860de47fc1f36596aeb30c3ad7",
+      "screenshot": {
+        "file": "node_report-736-dark.png",
+        "digest": "8c5556398800632ff821a82b2281592e2f6dd7cf8233e589f62252bfebb6f1d9"
+      },
+      "height": 292,
+      "language": "javascript",
+      "rows": 8,
+      "rails": 0,
+      "caption": "Код · javascriptv2+2−2Только код",
+      "tokens": 10,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "powershell_crlf_raw",
+      "width": 736,
+      "theme": "dark",
+      "capture": "0bc728bbaeb6ea385cfc12ca0e86e23ebd5aae7256479e4d2bbfaa08610fcf0d",
+      "screenshot": {
+        "file": "powershell_crlf_raw-736-dark.png",
+        "digest": "8c8c663550508f24325d54e77f343d59555fc0de9e649f9418369ebf29fbe735"
+      },
+      "height": 244,
+      "language": "powershell",
+      "rows": 4,
+      "rails": 0,
+      "caption": "Код · powershellv2+1−1Только код",
+      "tokens": 7,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "powershell_crlf_raw_view",
+      "width": 736,
+      "theme": "dark",
+      "capture": "0a74b9313b1c253dd5be4c7a0f7bda2b0afff2a76cb21167ddcac00fdf169bbc",
+      "screenshot": {
+        "file": "powershell_crlf_raw_view-736-dark.png",
+        "digest": "fe582b6107f6a772f0b619efebce028839c1c5c948a06427cb7cf2c92b4bbf91"
+      },
+      "height": 244,
+      "language": "powershell",
+      "rows": 4,
+      "rails": 0,
+      "caption": "Код · powershellv2+1−1Только код",
+      "tokens": 7,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "powershell_crlf_report",
+      "width": 736,
+      "theme": "dark",
+      "capture": "82fbec124172b719f7eb8119c035677258aa426f42bbc7042207b53ef640aae8",
+      "screenshot": {
+        "file": "powershell_crlf_report-736-dark.png",
+        "digest": "ef09c071a26b652e29de37429bbcf188550b5a0e2a12d232d78706a63f7ba1ed"
+      },
+      "height": 244,
+      "language": "powershell",
+      "rows": 4,
+      "rails": 0,
+      "caption": "Код · powershellv2+1−1Только код",
+      "tokens": 7,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "powershell_raw",
+      "width": 736,
+      "theme": "dark",
+      "capture": "c10376dc871b05651ac66dc526c482b01e7e42f94653757f487830ef5ad33b37",
+      "screenshot": {
+        "file": "powershell_raw-736-dark.png",
+        "digest": "c1336ba8a6faee413ae4ae2b5dd8bbb9dce5e1ad4a4b69a198eafb382eaf65c6"
+      },
+      "height": 263,
+      "language": "powershell",
+      "rows": 5,
+      "rails": 0,
+      "caption": "Код · powershellv2+1−1Только код",
+      "tokens": 10,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "powershell_raw_view",
+      "width": 736,
+      "theme": "dark",
+      "capture": "2614388d1b7fa2eff79c8e798dadec4a386714159b021963ef87a285aa8fe2ec",
+      "screenshot": {
+        "file": "powershell_raw_view-736-dark.png",
+        "digest": "cb966137bcf728426b239ad48b44473d7429aefaf9da6b070651c83b2e316928"
+      },
+      "height": 263,
+      "language": "powershell",
+      "rows": 5,
+      "rails": 0,
+      "caption": "Код · powershellv2+1−1Только код",
+      "tokens": 10,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "powershell_report",
+      "width": 736,
+      "theme": "dark",
+      "capture": "dca73a4c3f887eec9177ebd37eb00a7845d6467a1412b676907178e01c541da6",
+      "screenshot": {
+        "file": "powershell_report-736-dark.png",
+        "digest": "5300e27eb921387d1496e3ed6f628920c64e57c507ccb2e43c8d85e6aebe1d63"
+      },
+      "height": 263,
+      "language": "powershell",
+      "rows": 5,
+      "rails": 0,
+      "caption": "Код · powershellv2+1−1Только код",
+      "tokens": 10,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "python_raw",
+      "width": 736,
+      "theme": "dark",
+      "capture": "546b5802eb9ecc5abe8af617e0037e1f0b7e6ae6219030052c6609b30e098cef",
+      "screenshot": {
+        "file": "python_raw-736-dark.png",
+        "digest": "ad79f8a042e1ca105e42f5cc07e217a3fbbef868eb58f8493431f24d5c11e546"
+      },
+      "height": 282,
+      "language": "python",
+      "rows": 6,
+      "rails": 0,
+      "caption": "Код · pythonv2+1−1Только код",
+      "tokens": 12,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "python_raw_view",
+      "width": 736,
+      "theme": "dark",
+      "capture": "eb2f6b06f1bd719f810cdb6d9995273a1e8c763832f663acc07606edcce59c3b",
+      "screenshot": {
+        "file": "python_raw_view-736-dark.png",
+        "digest": "4af95cc1e8e8809767194ecaf23715b031bb804a54c5e3d943e88be6218f0cf0"
+      },
+      "height": 282,
+      "language": "python",
+      "rows": 6,
+      "rails": 0,
+      "caption": "Код · pythonv2+1−1Только код",
+      "tokens": 12,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "python_report",
+      "width": 736,
+      "theme": "dark",
+      "capture": "beb370fdcb446d0dc35ae0a3e4523f1fcb46f9c40895a77854c272eda9b666f4",
+      "screenshot": {
+        "file": "python_report-736-dark.png",
+        "digest": "8b2c6f2e3a329d4828ebe243276c2d038242504283f70a8993c382304c2ee2d2"
+      },
+      "height": 282,
+      "language": "python",
+      "rows": 6,
+      "rails": 0,
+      "caption": "Код · pythonv2+1−1Только код",
+      "tokens": 12,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "rollback",
+      "width": 736,
+      "theme": "dark",
+      "capture": "8e464bc08f3d0dab8fa36d5abd7b3c1f63c4ad42bb29354e7657ad9aeb1fbde0",
+      "screenshot": {
+        "file": "rollback-736-dark.png",
+        "digest": "e29fe160ebbcf3154fc4d60d177477c0f7c3422a77d75417eb0837eb34549c0d"
+      },
+      "height": 218,
+      "language": "python",
+      "rows": 3,
+      "rails": 0,
+      "caption": "Код · pythonv3+1−2Только код",
+      "tokens": 3,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "show",
+      "width": 736,
+      "theme": "dark",
+      "capture": "baa996097486b951c70a836000d2d8f66bf2aeff8392135a6b25ff4120ce002e",
+      "screenshot": {
+        "file": "show-736-dark.png",
+        "digest": "d79d8a2b0b0a8c299ea270b02e214689601148da42dacfd578ea897527354128"
+      },
+      "height": 190,
+      "language": "python",
+      "rows": 6,
+      "rails": 0,
+      "caption": "Код · pythonv2+1−1Только код",
+      "tokens": 12,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "slice",
+      "width": 736,
+      "theme": "dark",
+      "capture": "dd97237dca34fbd9af3b1218ffe135a1b7c7183ddcad734e8ab3351eed4141fd",
+      "screenshot": {
+        "file": "slice-736-dark.png",
+        "digest": "efbb5a1235b70f6acd33d241d0d3c6689927065ef809f05542c0beedc8c7807a"
+      },
+      "height": 134,
+      "language": "python",
+      "rows": 3,
+      "rails": 0,
+      "caption": "Код · pythonv2",
+      "tokens": 6,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "typescript_raw",
+      "width": 736,
+      "theme": "dark",
+      "capture": "96afdb0916b5bcd38adf42a99f400f5f0d481e0d3971d7f9e5e290696ca6c266",
+      "screenshot": {
+        "file": "typescript_raw-736-dark.png",
+        "digest": "36d70f422afc597379ae2ad7af64c0a25a44d94d5090456b8589d026919c92df"
+      },
+      "height": 282,
+      "language": "typescript",
+      "rows": 6,
+      "rails": 0,
+      "caption": "Код · typescriptv2+1−1Только код",
+      "tokens": 14,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "typescript_raw_view",
+      "width": 736,
+      "theme": "dark",
+      "capture": "1b4b8f1bac8c5dbccf23c444830a4d8b350c41a0cc2b352d1568235c63143f55",
+      "screenshot": {
+        "file": "typescript_raw_view-736-dark.png",
+        "digest": "b4504617f8dfe1f56afc1a55c8ac1033f2ed2a54f59e1de90cc8a05e94d83ce0"
+      },
+      "height": 282,
+      "language": "typescript",
+      "rows": 6,
+      "rails": 0,
+      "caption": "Код · typescriptv2+1−1Только код",
+      "tokens": 14,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "typescript_report",
+      "width": 736,
+      "theme": "dark",
+      "capture": "65f7f162db5d487bc6c626720385b5dec6c42bffc7715d6a3789390bd588e6ce",
+      "screenshot": {
+        "file": "typescript_report-736-dark.png",
+        "digest": "efec92527d2457e0213ebbf75ec891aa040f96b8f14fec5108511ab073a47229"
+      },
+      "height": 282,
+      "language": "typescript",
+      "rows": 6,
+      "rails": 0,
+      "caption": "Код · typescriptv2+1−1Только код",
+      "tokens": 14,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "warning-fix",
+      "width": 736,
+      "theme": "dark",
+      "capture": "4e152dba901cede633ca3c60c93027bbee33ceefc697538c92ce6a329b231258",
+      "screenshot": {
+        "file": "warning-fix-736-dark.png",
+        "digest": "10e8af421e8c54f81d021a113ef3ff0e1dd1b65ce74631861924d51854f4bb23"
+      },
+      "height": 226,
+      "language": "python",
+      "rows": 3,
+      "rails": 0,
+      "caption": "Код · pythonv2−2Только код",
+      "tokens": 4,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "background",
+      "width": 338,
+      "theme": "light",
+      "capture": "a1c0e6c143ea3b80eedc4b095a59293e2ebd7d932d0e052ba9b7214af345b901",
+      "screenshot": {
+        "file": "background-338-light.png",
+        "digest": "d09b464dddd3110bd5a1426d722beca45fa26904f485b5edb793e14400596081"
+      },
+      "height": 282,
+      "language": "python",
+      "rows": 5,
+      "rails": 0,
+      "caption": "Код · pythonv2+2−2Только код",
+      "tokens": 7,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "bun_raw",
+      "width": 338,
+      "theme": "light",
+      "capture": "ae8164335821324eaa3ba439db89795fd25a668090f19bd07bc0e2eb10ba197a",
+      "screenshot": {
+        "file": "bun_raw-338-light.png",
+        "digest": "5cd68516c8b154626c2fb62da8a8042af6043acf53123c89bb6da4366e9ba06b"
+      },
+      "height": 300,
+      "language": "javascript",
+      "rows": 7,
+      "rails": 0,
+      "caption": "Код · javascriptv2+2−2Только код",
+      "tokens": 10,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "bun_raw_view",
+      "width": 338,
+      "theme": "light",
+      "capture": "96f9a012815bc5c22b7906c8cf8fba028592056fdf3685f61f24c5804fc3567a",
+      "screenshot": {
+        "file": "bun_raw_view-338-light.png",
+        "digest": "a623261dacecde655c6c85e72612caa92c708a60ab10bcbe8276179e990ea333"
+      },
+      "height": 300,
+      "language": "javascript",
+      "rows": 7,
+      "rails": 0,
+      "caption": "Код · javascriptv2+2−2Только код",
+      "tokens": 10,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "bun_report",
+      "width": 338,
+      "theme": "light",
+      "capture": "3bb8e76396d85ce531a68d05061f716324b2d8b10b4f7e3d3326889d33123d68",
+      "screenshot": {
+        "file": "bun_report-338-light.png",
+        "digest": "6db737a13e0de7b896a0d0da184e0702a5441a81f6fb8d217203dc8d3062d55e"
+      },
+      "height": 300,
+      "language": "javascript",
+      "rows": 7,
+      "rails": 0,
+      "caption": "Код · javascriptv2+2−2Только код",
+      "tokens": 10,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "empty-row_raw",
+      "width": 338,
+      "theme": "light",
+      "capture": "5f1a8ce2a863b61adbf654c882a07fc10a11db7846f4a3fd22cdeb54ccb83072",
+      "screenshot": {
+        "file": "empty-row_raw-338-light.png",
+        "digest": "6e287a97b112e86dbf50bdb11724dacb28250a71dacfadad0df5d33b38645704"
+      },
+      "height": 226,
+      "language": "python",
+      "rows": 3,
+      "rails": 0,
+      "caption": "Код · pythonv2−1Только код",
+      "tokens": 5,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "empty-row_raw_view",
+      "width": 338,
+      "theme": "light",
+      "capture": "fa2a3c0ceb0ac4aceb3bc47ccf1e525530123b58f0086cfd643b69c51dcff12f",
+      "screenshot": {
+        "file": "empty-row_raw_view-338-light.png",
+        "digest": "9acf2ac04528d362c97e433d687c67902989fe6c056e09860a87600d35c0e1e8"
+      },
+      "height": 226,
+      "language": "python",
+      "rows": 3,
+      "rails": 0,
+      "caption": "Код · pythonv2−1Только код",
+      "tokens": 5,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "empty-row_report",
+      "width": 338,
+      "theme": "light",
+      "capture": "0267800ed8737f7cffe934818398d5c1a005964533be2c437cdc400e2c98f1d5",
+      "screenshot": {
+        "file": "empty-row_report-338-light.png",
+        "digest": "f73080487d057cb2b0ea42a7ff7fba44b1f2e30224efeee53e55265542d3216a"
+      },
+      "height": 226,
+      "language": "python",
+      "rows": 3,
+      "rails": 0,
+      "caption": "Код · pythonv2−1Только код",
+      "tokens": 5,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "error",
+      "width": 338,
+      "theme": "light",
+      "capture": "8ef7c9cf00cca053cad803d17425a44752ac63a0bc426560ecca65541eb8f26c",
+      "screenshot": {
+        "file": "error-338-light.png",
+        "digest": "3d718c966829331da63b0745454f21ccb463bd2bea3e3b0d56aa4919b7355c1d"
+      },
+      "height": 276,
+      "language": "python",
+      "rows": 2,
+      "rails": 0,
+      "caption": "Код · pythonv1",
+      "tokens": 1,
+      "calls": [],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "escape_raw",
+      "width": 338,
+      "theme": "light",
+      "capture": "7c31c0859bc79a0988193d659ede8439fb89a52e648bdc7b0802313ebe01db60",
+      "screenshot": {
+        "file": "escape_raw-338-light.png",
+        "digest": "c91a68e3394275b5e3cf598e1c5e0b698670b04514101d5d7c2dc97f87fa0856"
+      },
+      "height": 244,
+      "language": "python",
+      "rows": 3,
+      "rails": 0,
+      "caption": "Код · pythonv2+1−1Только код",
+      "tokens": 3,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "escape_raw_view",
+      "width": 338,
+      "theme": "light",
+      "capture": "2a2e4e40af2bb3e37f321b080872884ddd5185dd0de8892a8e3fe47c39944ea5",
+      "screenshot": {
+        "file": "escape_raw_view-338-light.png",
+        "digest": "bfbb6be2d0ab2a30ca08ce49d8dbe5e023f2fe4613b1926e50c87461b1961236"
+      },
+      "height": 244,
+      "language": "python",
+      "rows": 3,
+      "rails": 0,
+      "caption": "Код · pythonv2+1−1Только код",
+      "tokens": 3,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "escape_report",
+      "width": 338,
+      "theme": "light",
+      "capture": "ba54d3274769cb971f8d4d28e33fd986498c75975b56554b622d9ace088dfdc9",
+      "screenshot": {
+        "file": "escape_report-338-light.png",
+        "digest": "9418de3ae3568c2c385879866cd20db9ed8e8afb289fcbd74ff35bce7b506c41"
+      },
+      "height": 244,
+      "language": "python",
+      "rows": 3,
+      "rails": 0,
+      "caption": "Код · pythonv2+1−1Только код",
+      "tokens": 3,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "fixed",
+      "width": 338,
+      "theme": "light",
+      "capture": "9b3a26673e7a80d03d52b0a17b3fe1e75a61185e56e63fb1abcca365e13893ad",
+      "screenshot": {
+        "file": "fixed-338-light.png",
+        "digest": "c2bb90bb44906216e54c92e498554cc015ba37aac735750cebed05fc59d99396"
+      },
+      "height": 226,
+      "language": "python",
+      "rows": 3,
+      "rails": 0,
+      "caption": "Код · pythonv2+1−1Только код",
+      "tokens": 2,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "fork",
+      "width": 338,
+      "theme": "light",
+      "capture": "90ed437f80bc369f96049732d6c733c43e4e46a0b3703331952b95013c208f70",
+      "screenshot": {
+        "file": "fork-338-light.png",
+        "digest": "b25a21d13b1051824eead866034de49509c6ab0bc0222fff7bb38c032ac4a349"
+      },
+      "height": 199,
+      "language": "python",
+      "rows": 2,
+      "rails": 0,
+      "caption": "Код · pythonv1",
+      "tokens": 2,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "insert_raw",
+      "width": 338,
+      "theme": "light",
+      "capture": "c48eb4232ca28cbffc35a2a67287034055139b134e572e19803d2312a8bc7565",
+      "screenshot": {
+        "file": "insert_raw-338-light.png",
+        "digest": "df48adc21606995927b2d642043943da943120e30d4fcec1d2eb2cdac041932b"
+      },
+      "height": 207,
+      "language": "python",
+      "rows": 2,
+      "rails": 0,
+      "caption": "Код · pythonv2+1Только код",
+      "tokens": 2,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "insert_raw_view",
+      "width": 338,
+      "theme": "light",
+      "capture": "0f2425a8606517617d8acf11dd8a6e6417b4af3dc042e005d4b008ed41c9fe36",
+      "screenshot": {
+        "file": "insert_raw_view-338-light.png",
+        "digest": "874e09e70f89018acae4ba558710eabe680187ff38225eab2ce4fb4aa0bac702"
+      },
+      "height": 207,
+      "language": "python",
+      "rows": 2,
+      "rails": 0,
+      "caption": "Код · pythonv2+1Только код",
+      "tokens": 2,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "insert_report",
+      "width": 338,
+      "theme": "light",
+      "capture": "86ed1ca3ee4474c0546ed5237f76e8da8acee8f676f09bfd3509f6e98bff6d51",
+      "screenshot": {
+        "file": "insert_report-338-light.png",
+        "digest": "0bcfa61a6a3f416d05f631c54168661153f1651b96f35ac3731ea0870b616581"
+      },
+      "height": 207,
+      "language": "python",
+      "rows": 2,
+      "rails": 0,
+      "caption": "Код · pythonv2+1Только код",
+      "tokens": 2,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "long-source_raw",
+      "width": 338,
+      "theme": "light",
+      "capture": "0836a922c63fec4b3a312f5fb8825cc259260ab29ea728b2670a8943b8d3fd68",
+      "screenshot": {
+        "file": "long-source_raw-338-light.png",
+        "digest": "772cf0e43a4a3e5eebdaeb0c13e10365627faeec5a24727410b999c20a028576"
+      },
+      "height": 430,
+      "language": "python",
+      "rows": 184,
+      "rails": 1,
+      "caption": "Код · pythonv2+1−1Только код",
+      "tokens": 184,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "long-source_raw_view",
+      "width": 338,
+      "theme": "light",
+      "capture": "9d2bcb9de47289bc2893ed4993952beb62570af3268650eb767aa6c33a9a0cd4",
+      "screenshot": {
+        "file": "long-source_raw_view-338-light.png",
+        "digest": "513c936f5507d99caf8fcf1ceea96b2fc21daecc335ca85254ec70ab1058a6d1"
+      },
+      "height": 430,
+      "language": "python",
+      "rows": 184,
+      "rails": 1,
+      "caption": "Код · pythonv2+1−1Только код",
+      "tokens": 184,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "long-source_report",
+      "width": 338,
+      "theme": "light",
+      "capture": "adb45c316295cca064841e567fc075d686321ed5ed9cff31c8e70eb8a46488fa",
+      "screenshot": {
+        "file": "long-source_report-338-light.png",
+        "digest": "d92ca1deca2a588ed282cd8ae8d4d00a90def50b51a20209d175586551fa013c"
+      },
+      "height": 430,
+      "language": "python",
+      "rows": 184,
+      "rails": 1,
+      "caption": "Код · pythonv2+1−1Только код",
+      "tokens": 184,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "multiline_raw",
+      "width": 338,
+      "theme": "light",
+      "capture": "6dc13d5d10b15d56c9e83adbf76246b5932042cdf5ac945bbe32248c8f1e0eb1",
+      "screenshot": {
+        "file": "multiline_raw-338-light.png",
+        "digest": "477d3dd7b1e13260d1167a7534e4656532f7719d24460f6a4d9008db63f3947b"
+      },
+      "height": 263,
+      "language": "python",
+      "rows": 5,
+      "rails": 0,
+      "caption": "Код · pythonv2+1−1Только код",
+      "tokens": 6,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "multiline_raw_view",
+      "width": 338,
+      "theme": "light",
+      "capture": "81aa6878cea08d692b393aaa7e910f042539ce39eae2b7c4d2aa2b13e4dfa3ef",
+      "screenshot": {
+        "file": "multiline_raw_view-338-light.png",
+        "digest": "3c3da16e44bb505a571aaf0ac98d4b3d5a6111264d385e6dafe60a11e05bdb4e"
+      },
+      "height": 263,
+      "language": "python",
+      "rows": 5,
+      "rails": 0,
+      "caption": "Код · pythonv2+1−1Только код",
+      "tokens": 6,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "multiline_report",
+      "width": 338,
+      "theme": "light",
+      "capture": "af90b24df5be8bce65ec58426776f51074bbb02624e0810c8e84eccc57b8e4e9",
+      "screenshot": {
+        "file": "multiline_report-338-light.png",
+        "digest": "90ebaec19320f40879333f67c0a55a8329c043ca0908619a9abb8079a228998f"
+      },
+      "height": 263,
+      "language": "python",
+      "rows": 5,
+      "rails": 0,
+      "caption": "Код · pythonv2+1−1Только код",
+      "tokens": 6,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "node_raw",
+      "width": 338,
+      "theme": "light",
+      "capture": "ac6f1895ffd20d43d324bab8e7a8c803381f2561a2eceafa12451cf7f3a32fff",
+      "screenshot": {
+        "file": "node_raw-338-light.png",
+        "digest": "8b3352755f792be66097be5dc3d222143f785915e97b210e8fadc65763a9bec4"
+      },
+      "height": 292,
+      "language": "javascript",
+      "rows": 8,
+      "rails": 0,
+      "caption": "Код · javascriptv2+2−2Только код",
+      "tokens": 10,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "node_raw_view",
+      "width": 338,
+      "theme": "light",
+      "capture": "d23ed6c1b3c0f8f7d000cd14adeb5612a381772ab59b6e99d6c18a8d542b8cc8",
+      "screenshot": {
+        "file": "node_raw_view-338-light.png",
+        "digest": "2473fc54d0458cd0df58f6d2ee50ff0d2653a6e7dbf91da493f93195c9c6f467"
+      },
+      "height": 292,
+      "language": "javascript",
+      "rows": 8,
+      "rails": 0,
+      "caption": "Код · javascriptv2+2−2Только код",
+      "tokens": 10,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "node_report",
+      "width": 338,
+      "theme": "light",
+      "capture": "b5acd1ff3e09da5d7d5f00238ec298b04918b4860de47fc1f36596aeb30c3ad7",
+      "screenshot": {
+        "file": "node_report-338-light.png",
+        "digest": "a32f47ea00378f68fb28679012019869c965d4a6c1726cf6300cebb470f44f3a"
+      },
+      "height": 292,
+      "language": "javascript",
+      "rows": 8,
+      "rails": 0,
+      "caption": "Код · javascriptv2+2−2Только код",
+      "tokens": 10,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "powershell_crlf_raw",
+      "width": 338,
+      "theme": "light",
+      "capture": "0bc728bbaeb6ea385cfc12ca0e86e23ebd5aae7256479e4d2bbfaa08610fcf0d",
+      "screenshot": {
+        "file": "powershell_crlf_raw-338-light.png",
+        "digest": "3c5d4a5cc07e5e3ed8a2dcf48b1451bad25a292531f1fbc373a6ad33d77a7a4e"
+      },
+      "height": 244,
+      "language": "powershell",
+      "rows": 4,
+      "rails": 0,
+      "caption": "Код · powershellv2+1−1Только код",
+      "tokens": 7,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "powershell_crlf_raw_view",
+      "width": 338,
+      "theme": "light",
+      "capture": "0a74b9313b1c253dd5be4c7a0f7bda2b0afff2a76cb21167ddcac00fdf169bbc",
+      "screenshot": {
+        "file": "powershell_crlf_raw_view-338-light.png",
+        "digest": "75f70509c66216e937287ddbaae5c119b8f4dfa32b3ec348a3c92e5bfb37e78c"
+      },
+      "height": 244,
+      "language": "powershell",
+      "rows": 4,
+      "rails": 0,
+      "caption": "Код · powershellv2+1−1Только код",
+      "tokens": 7,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "powershell_crlf_report",
+      "width": 338,
+      "theme": "light",
+      "capture": "82fbec124172b719f7eb8119c035677258aa426f42bbc7042207b53ef640aae8",
+      "screenshot": {
+        "file": "powershell_crlf_report-338-light.png",
+        "digest": "54e033464f3ba877eab4e8833f3d29d52fe688fa79e17d0d2420d2070e575657"
+      },
+      "height": 244,
+      "language": "powershell",
+      "rows": 4,
+      "rails": 0,
+      "caption": "Код · powershellv2+1−1Только код",
+      "tokens": 7,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "powershell_raw",
+      "width": 338,
+      "theme": "light",
+      "capture": "c10376dc871b05651ac66dc526c482b01e7e42f94653757f487830ef5ad33b37",
+      "screenshot": {
+        "file": "powershell_raw-338-light.png",
+        "digest": "8bbabc5d186410e1b91dce330126097e3c1c1aaa5b5086ac0effd3d0f3073be8"
+      },
+      "height": 263,
+      "language": "powershell",
+      "rows": 5,
+      "rails": 0,
+      "caption": "Код · powershellv2+1−1Только код",
+      "tokens": 10,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "powershell_raw_view",
+      "width": 338,
+      "theme": "light",
+      "capture": "2614388d1b7fa2eff79c8e798dadec4a386714159b021963ef87a285aa8fe2ec",
+      "screenshot": {
+        "file": "powershell_raw_view-338-light.png",
+        "digest": "c2fe10120ec62ac0b953dc7289cc304895b8387510fcc4170f13998413afcbe3"
+      },
+      "height": 263,
+      "language": "powershell",
+      "rows": 5,
+      "rails": 0,
+      "caption": "Код · powershellv2+1−1Только код",
+      "tokens": 10,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "powershell_report",
+      "width": 338,
+      "theme": "light",
+      "capture": "dca73a4c3f887eec9177ebd37eb00a7845d6467a1412b676907178e01c541da6",
+      "screenshot": {
+        "file": "powershell_report-338-light.png",
+        "digest": "b377edf7597b841205c6f7d9f9b857e400c6dc3a3755d898e444bf5ce7c121f3"
+      },
+      "height": 263,
+      "language": "powershell",
+      "rows": 5,
+      "rails": 0,
+      "caption": "Код · powershellv2+1−1Только код",
+      "tokens": 10,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "python_raw",
+      "width": 338,
+      "theme": "light",
+      "capture": "546b5802eb9ecc5abe8af617e0037e1f0b7e6ae6219030052c6609b30e098cef",
+      "screenshot": {
+        "file": "python_raw-338-light.png",
+        "digest": "24e9261ada45b9083ad5fc7de5a9cb6b94960364d6069f57a93b0bee4bffb775"
+      },
+      "height": 282,
+      "language": "python",
+      "rows": 6,
+      "rails": 0,
+      "caption": "Код · pythonv2+1−1Только код",
+      "tokens": 12,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "python_raw_view",
+      "width": 338,
+      "theme": "light",
+      "capture": "eb2f6b06f1bd719f810cdb6d9995273a1e8c763832f663acc07606edcce59c3b",
+      "screenshot": {
+        "file": "python_raw_view-338-light.png",
+        "digest": "55e737f20fcce5a1c221dcebb854d39c2b2d676a8c5d01f85f645bda073ab7e0"
+      },
+      "height": 282,
+      "language": "python",
+      "rows": 6,
+      "rails": 0,
+      "caption": "Код · pythonv2+1−1Только код",
+      "tokens": 12,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "python_report",
+      "width": 338,
+      "theme": "light",
+      "capture": "beb370fdcb446d0dc35ae0a3e4523f1fcb46f9c40895a77854c272eda9b666f4",
+      "screenshot": {
+        "file": "python_report-338-light.png",
+        "digest": "54324bd39f99a8e64ede9f7380fddea9f57f8e47a8903d1ad680a92488728740"
+      },
+      "height": 282,
+      "language": "python",
+      "rows": 6,
+      "rails": 0,
+      "caption": "Код · pythonv2+1−1Только код",
+      "tokens": 12,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "rollback",
+      "width": 338,
+      "theme": "light",
+      "capture": "8e464bc08f3d0dab8fa36d5abd7b3c1f63c4ad42bb29354e7657ad9aeb1fbde0",
+      "screenshot": {
+        "file": "rollback-338-light.png",
+        "digest": "fb87bb22524732ac6c8d557ac8f552e3d67db3d1e1af4bcf663c7fd0f33dc8ef"
+      },
+      "height": 218,
+      "language": "python",
+      "rows": 3,
+      "rails": 0,
+      "caption": "Код · pythonv3+1−2Только код",
+      "tokens": 3,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "show",
+      "width": 338,
+      "theme": "light",
+      "capture": "baa996097486b951c70a836000d2d8f66bf2aeff8392135a6b25ff4120ce002e",
+      "screenshot": {
+        "file": "show-338-light.png",
+        "digest": "2387b7b2e7c17d1bfbbcd0c5b386ba167864e1bb9a6a38750a0deedc4d528a0b"
+      },
+      "height": 190,
+      "language": "python",
+      "rows": 6,
+      "rails": 0,
+      "caption": "Код · pythonv2+1−1Только код",
+      "tokens": 12,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "slice",
+      "width": 338,
+      "theme": "light",
+      "capture": "dd97237dca34fbd9af3b1218ffe135a1b7c7183ddcad734e8ab3351eed4141fd",
+      "screenshot": {
+        "file": "slice-338-light.png",
+        "digest": "94d4698d05bc5ab31a5de82dc2b7fa5a4e8597e7c90daa1c7fd3a18615a1338c"
+      },
+      "height": 134,
+      "language": "python",
+      "rows": 3,
+      "rails": 0,
+      "caption": "Код · pythonv2",
+      "tokens": 6,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "typescript_raw",
+      "width": 338,
+      "theme": "light",
+      "capture": "96afdb0916b5bcd38adf42a99f400f5f0d481e0d3971d7f9e5e290696ca6c266",
+      "screenshot": {
+        "file": "typescript_raw-338-light.png",
+        "digest": "e778067fbdd88376ef07853502b8d780dff4393231b6173617f091c5fdf590c0"
+      },
+      "height": 282,
+      "language": "typescript",
+      "rows": 6,
+      "rails": 0,
+      "caption": "Код · typescriptv2+1−1Только код",
+      "tokens": 14,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "typescript_raw_view",
+      "width": 338,
+      "theme": "light",
+      "capture": "1b4b8f1bac8c5dbccf23c444830a4d8b350c41a0cc2b352d1568235c63143f55",
+      "screenshot": {
+        "file": "typescript_raw_view-338-light.png",
+        "digest": "d8756c5e4d0fee66d27937e0bf6c9fcbe576aed592e42347a4b065cc5c149be4"
+      },
+      "height": 282,
+      "language": "typescript",
+      "rows": 6,
+      "rails": 0,
+      "caption": "Код · typescriptv2+1−1Только код",
+      "tokens": 14,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "typescript_report",
+      "width": 338,
+      "theme": "light",
+      "capture": "65f7f162db5d487bc6c626720385b5dec6c42bffc7715d6a3789390bd588e6ce",
+      "screenshot": {
+        "file": "typescript_report-338-light.png",
+        "digest": "8bfc6e03a2c031dc20480bd1fcd809e85c1416b1550293bf2f26e721843ea4ae"
+      },
+      "height": 282,
+      "language": "typescript",
+      "rows": 6,
+      "rails": 0,
+      "caption": "Код · typescriptv2+1−1Только код",
+      "tokens": 14,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    },
+    {
+      "name": "warning-fix",
+      "width": 338,
+      "theme": "light",
+      "capture": "4e152dba901cede633ca3c60c93027bbee33ceefc697538c92ce6a329b231258",
+      "screenshot": {
+        "file": "warning-fix-338-light.png",
+        "digest": "e978942af35e9265f05ad3a50d1b190aa323854c61aaf541953951f0674e8e85"
+      },
+      "height": 226,
+      "language": "python",
+      "rows": 3,
+      "rails": 0,
+      "caption": "Код · pythonv2−2Только код",
+      "tokens": 4,
+      "calls": [
+        "native_view_wave"
+      ],
+      "ok": true,
+      "copiedExact": true
+    }
+  ],
+  "browser": "160.0.8195.19"
+}

@@ -1,0 +1,158 @@
+{
+  "attempts": [
+    {
+      "phase": "discover",
+      "http": 200,
+      "model": "recursive/flint-v1.1:free",
+      "provider": "Recursive",
+      "finish": "tool_calls",
+      "ms": 10969.0,
+      "tokens": 512,
+      "cost": 0,
+      "next": [
+        "tool_search",
+        "tool_search"
+      ],
+      "input": "1a09f676706e80551a2e287129af1074b13dfdd0ed656a31c183b5126e188ece",
+      "receipt": "f90dbdef1aad5de832fea80157f44584c172df4932da4b318e319225bbe6dadd"
+    },
+    {
+      "phase": "discover2",
+      "http": 200,
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "provider": "Nvidia",
+      "finish": "tool_calls",
+      "ms": 4531.0,
+      "tokens": 1389,
+      "cost": 0,
+      "next": [
+        "tool_search"
+      ],
+      "input": "707488a31c26e27a667b0ae8bb6ab6839808316c3c566fa1dae2fbf773f6dd45",
+      "receipt": "df30f2c4128fd4ccf14da3f2e7cdf3c92826de659e15e2720af40bde5098a590"
+    },
+    {
+      "phase": "choose",
+      "http": 200,
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "provider": "Nvidia",
+      "finish": "tool_calls",
+      "ms": 24375.0,
+      "tokens": 1711,
+      "cost": 0,
+      "next": [
+        "select_sources"
+      ],
+      "input": "be0c6ae47a487b7b6b96e7d37e15c6254a800c17c3c41823053cbbf924f185d8",
+      "receipt": "172ec3c4f3db4be9863872199c29cab3a372bddf9c3e45239435045d7bcc0670"
+    },
+    {
+      "phase": "descriptions",
+      "http": 200,
+      "model": "liquid/lfm-3-1.7b:free",
+      "provider": "Liquid",
+      "finish": "length",
+      "ms": 10438.0,
+      "tokens": 3990,
+      "cost": 0,
+      "next": [],
+      "input": "9d9bd8fe472e5c37f788846b2945087c32c56a9025b5da62a45cfd5129967d53",
+      "receipt": "1d3a70e60b2b45ab6182e9d99bfd5b3dadd7cf9217bdec8cac22a10ed0c4d152"
+    },
+    {
+      "phase": "typed",
+      "http": 200,
+      "model": "liquid/lfm-3-1.7b:free",
+      "provider": "Liquid",
+      "finish": "length",
+      "ms": 11219.0,
+      "tokens": 3230,
+      "cost": 0,
+      "next": [],
+      "input": "42bf07c7600d206201d316823da0ca788d59acf7c06252d0d4eda9f27cd36d26",
+      "receipt": "7a8c375f5c321f5e1f0574728a631b29b0aac2ff10ec38607a9114de2893e4a4"
+    },
+    {
+      "phase": "operations",
+      "http": 429,
+      "model": null,
+      "provider": null,
+      "finish": null,
+      "ms": 765.0,
+      "tokens": null,
+      "cost": null,
+      "next": [],
+      "input": "6e61c38887c3083d3e896dec215159d6921befc08eb7d7f9bc7d5919fe7a8959",
+      "receipt": "d1eaf2886b1fa6f1881c0fc0ad86a5842034d29788dfcc584c60bf6e431f9976"
+    },
+    {
+      "phase": "operations2",
+      "http": 200,
+      "model": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "finish": "tool_calls",
+      "ms": 6141.0,
+      "tokens": 2546,
+      "cost": 0,
+      "next": [
+        "mcp__kompas3d__kompas3d_search_sdk",
+        "mcp__kompas3d__kompas3d_search_catalog"
+      ],
+      "input": "6e61c38887c3083d3e896dec215159d6921befc08eb7d7f9bc7d5919fe7a8959",
+      "receipt": "ec181a6c61e4fc24b7e21513c97b6280e93270e0702f25b80610a90270d3ca68"
+    },
+    {
+      "phase": "actual-1",
+      "http": 200,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "provider": "Nvidia",
+      "finish": "tool_calls",
+      "ms": 19625.0,
+      "tokens": 1934,
+      "cost": 0,
+      "next": [
+        "mcp__kompas3d__kompas3d_search_sdk",
+        "mcp__kompas3d__kompas3d_search_catalog"
+      ],
+      "input": "50b9ea82d2759bda5346fb6bc7e414bd9a68313912d14aca47250dc32ec67fae",
+      "receipt": "8a1c77c8d1875963324893d8d8ce00c6d98c3a6dbf9639446ae101ad7787fa98"
+    }
+  ],
+  "exposed": 24,
+  "candidates": "d860f2a5953cefb5cc24e90e798d504b076a7a25253600b6499626b91bbc1cf6",
+  "registry": "72386b4b469f6090fa44324d5581e4bc45c215551ffeb16fb9d78afae2e1d56c",
+  "chain": {
+    "verified": {
+      "fields": {
+        "top": "TopPart",
+        "children": "Parts",
+        "item": "Part",
+        "source": "template.api7-object-access"
+      },
+      "root": "IKompasDocument3D.TopPart",
+      "children": "IPart7.Parts",
+      "member": "IParts7.Part",
+      "first": 0,
+      "revision": 3,
+      "checksum": "ee28fcc39aac3c6509387a1d06ee037a8cd241e6dd224789dff160afc717f345"
+    },
+    "selected": {
+      "id": "template.api7-object-access",
+      "owner": "IPart7.Parts / IParts7.Part"
+    },
+    "pages": 6,
+    "queries": [
+      {
+        "success": true,
+        "count": 4,
+        "characters": 23156
+      },
+      {
+        "success": true,
+        "count": 3,
+        "characters": 21881
+      }
+    ],
+    "match": true
+  }
+}

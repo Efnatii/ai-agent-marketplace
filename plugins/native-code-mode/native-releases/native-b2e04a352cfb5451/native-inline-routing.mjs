@@ -74,6 +74,8 @@ export function addInlineLanguageOptions(tool, languageTools) {
   if (definitions.some(item => !item)) return;
   const [python, powershell, bun] = definitions;
   tool.inputSchema.required = (tool.inputSchema.required ?? []).filter(name => name !== 'code');
+  properties.show_error = {type:'boolean', enum:[true], description:
+    'Read the first failed batch into an empty Native panel. In the same Code Mode cell, after all branches settle, if all failed call js once with only title and show_error:true. Keep the original failure. Never re-executes code.'};
   properties.code = {...properties.code, description: [
     'Launch only. Omit job_id, wait_ms, stream, offset and preview. For UTF-8 files in Windows PowerShell use [Console]::Write((Get-Content -LiteralPath $path -Raw -Encoding UTF8)).',
     `Inline source limits in UTF-16 code units: Python ${python.code.maxLength}, PowerShell ${powershell.code.maxLength}, Bun ${bun.code.maxLength}.`,

@@ -564,11 +564,48 @@ export function latestExecutionViews(retained, issueCellGrant, sessionOwner) {
     };
   }
 
-  const handles = message => message.method === 'tools/call' && message.params?.name === latestWaveTool.name;
+  const handles = message => message.method === 'tools/call' && (message.params?.name === latestWaveTool.name ||
+    (message.params?.name === 'js' && Object.hasOwn(message.params.arguments ?? {}, 'show_error')));
+
+  // Some hosts show an error row but never mount its UI resource. Read the
+  // settled result of this exact cell. Do not rewrite the failed MCP reply,
+  // replay the program, create a synthetic execution or keep a second cache.
+  function showFirstFailure(message, scope) {
+    const {arguments:args, _meta} = message.params;
+    const refuse = text => ({content:[{type:'text',text}], isError:true});
+    if (args?.show_error !== true || Object.keys(args).some(k=>k!=='title' && k!=='show_error') ||
+        (args.title !== undefined && (typeof args.title !== 'string' || args.title.length>80))) {
+      return refuse('Для чтения ошибки укажите только title и show_error со значением true.');
+    }
+    const wave = settled.get(scope);
+    const parent = requestCodeModeParent(_meta);
+    const group = wave?.groups.get(parent);
+    const member = group?.members.at(-1);
+    const unavailable = () => refuse('Нет сохранённой ошибки завершённой ячейки в этом сеансе.');
+    if (!scope || !member || !member.owner || member.state !== 'error' || !member.snapshot?.result?.isError ||
+        scopes.has(scope) || member.sequence !== wave.nextSequence-1) return unavailable();
+    try {
+      if (member.owner !== sessionOwner?.(_meta)) return unavailable();
+    } catch { return unavailable(); }
+    if (failureWatches.has(scope)) return {content:[{type:'text',text:'Ошибка уже передана в панель Native.'}]};
+    for (const previous of wave.groups.values()) {
+      if (previous.members.some(entry => entry.owner !== member.owner)) return unavailable();
+    }
+    const {result, input} = member.snapshot;
+    const meta = {'native-execution/title':member.title || 'Ошибка Native',
+      'native-execution/is-error':true, 'native-execution/failed-input':input,
+      ...(parent && {'native-execution/code-mode-parent':parent})};
+    const receipt = {content:[{type:'text',text:'Открыта сохранённая ошибка Native. Код повторно не запускался.'}]};
+    const packet = publish(wave,member,{result:receipt},meta,result,historyResultBytes,result);
+    if (!packet) return unavailable();
+    retainSettled(wave);
+    return JSON.parse(packet.toString('utf8'),exactNumber).result;
+  }
 
   async function read(message) {
     const {arguments:args, _meta} = message.params;
     const scope = executionViewScope(_meta);
+    if (message.params.name === 'js') return showFirstFailure(message,scope);
     const {key, after, companionDeltas, failureAfter, failureWaitMs, part} = args ?? {};
     const unavailable = {content:[{type:'text',text:'Остальные результаты доступны в строках вызовов.'}], isError:true};
     if (!scope || typeof key !== 'string' || !/^[a-f0-9]{48}$/.test(key)) return unavailable;
@@ -716,6 +753,10 @@ export function latestExecutionViews(retained, issueCellGrant, sessionOwner) {
       ...(jobObservation && {jobObservation}),
       archiveToken:parent && (!jobObservation || showWaitResult) ? issueCellGrant?.(meta) : undefined,
       state:'pending', callId:parent ? meta.callId : undefined};
+    if (!failureWatches.has(scope) && sessionOwner) {
+      // Bind the read to the effective permission profile, not just the chat.
+      try { member.owner = sessionOwner(meta); } catch { /* no permission for a later read */ }
+    }
     if (!jobObservation && !member.automaticWait) addMember(wave, member);
     wave.active++;
     wave.revision++;

@@ -1,8 +1,8 @@
 # Native и Code Mode для Windows
 
-**Версия 1.0.13 запускает четыре среды из одного инструмента Native.** В Codex выберите навык «Inline запуск кода». Для проверки попросите сравнить два файла, параллельно прочитать независимые источники и передать найденную запись в следующий инструмент. За объединение вызовов отвечает штатный Code Mode клиента.
+**Версия 1.0.14 запускает четыре среды из одного инструмента Native.** В Codex выберите навык «Inline запуск кода». Для проверки попросите сравнить два файла, параллельно прочитать независимые источники и передать найденную запись в следующий инструмент. За объединение вызовов отвечает штатный Code Mode клиента.
 
-[Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture.md) · [Испытания 1.0.13](../../tests/native-code-mode/kit/docs/release-1.0.13.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md) · [Воспроизведение](verification-1.0.13.md)
+[Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture.md) · [Испытания 1.0.14](../../tests/native-code-mode/kit/docs/release-1.0.14.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md) · [Воспроизведение](verification-1.0.14.md)
 
 ### Найти уже выполненный код
 
@@ -28,7 +28,7 @@
 codex plugin marketplace add Efnatii/ai-agent-marketplace
 codex plugin add native-code-mode@efnatii-ai-agent-marketplace
 $profilePath = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
-$pluginRoot = Join-Path $profilePath 'plugins/cache/efnatii-ai-agent-marketplace/native-code-mode/1.0.13'
+$pluginRoot = Join-Path $profilePath 'plugins/cache/efnatii-ai-agent-marketplace/native-code-mode/1.0.14'
 python -I -B (Join-Path $pluginRoot 'prepare.py') --profile $profilePath
 ```
 
@@ -36,6 +36,7 @@ python -I -B (Join-Path $pluginRoot 'prepare.py') --profile $profilePath
 
 ## Что видно в чате
 
+- В 1.0.14 после первого таймаута или ошибки в пустом чате можно открыть красную вкладку без повторного исполнения. Для Code Mode есть [пример чтения сохранённого отказа](../../tests/native-code-mode/kit/docs/release-1.0.14.md). Устаревшие замеры высоты виджета отбрасываются. Для КОМПАС доступна [проверка примера SDK по идентификатору](../../plugins/native-code-mode/skills/native-execution/references/sdk.md).
 - В 1.0.13 видны результаты после ожидания фоновой задачи. [Одна и та же запись до и после обновления](../../tests/native-code-mode/kit/evidence/continuations-113.json) содержит пять действий. На 1.0.12 в панели были доступны четыре из них, на 1.0.13 открывается итог пятого. В новом чате проверено то же значение.
 
 - В 1.0.11 можно сохранить даже программу с ошибкой, изменить её по номерам строк и повторить запуск. В [сравнении 200 пар](verification-1.0.11.md) на длинном входе объём текста для модели уменьшился на 93–96%. Для короткой программы повторная отправка полного текста иногда дешевле.
@@ -63,6 +64,8 @@ python -I -B .\tests\check_release.py
 
 ## Что проверили
 
+В [проверках 1.0.14](verification-1.0.14.md) воспроизводятся три сравнения по 20 пар. В локальной серии Desktop пакет из связанных действий занял на 16,24% меньше времени по медиане парных изменений. Для всей версии при работе с внешней моделью ускорение не подтверждено. [Таблица результатов и ограничений](../../tests/native-code-mode/kit/docs/release-1.0.14.md).
+
 На 1.0.10 проверены [39 сцен, 152 вкладки и открытие 97 старых строк](../../tests/native-code-mode/kit/evidence/ui-110.json), [время ввода](../../tests/native-code-mode/kit/evidence/typing-110.json) и [переход с откатом](../../tests/native-code-mode/kit/evidence/live-hosts-110.json). В отдельном профиле клиент открыл оба изображения в своём просмотрщике.
 
 [Итоги 1.0.10](../../tests/native-code-mode/kit/docs/release-1.0.10.md) включают восстановление процессов, отмену, одиночные отказы, обмен данными и проверку работы с другими клиентами. Измерения времени разделяют фактическое исполнение, интерфейс и влияние внешней модели.
@@ -75,4 +78,4 @@ python -I -B .\tests\check_release.py
 
 На 1.0.13 в [120 ходах App Server](../../tests/native-code-mode/kit/evidence/summary-bench-transport113.json) пакет из четырёх независимых чтений и зависимого запроса сократил время по медиане пар на 37,54% относительно последовательного выполнения и на 15,20% относительно параллельного контроля. На одном коротком вызове выигрыш не подтверждён. [Методика и ограничения](../../tests/native-code-mode/kit/docs/release-1.0.13.md).
 
-[Условия приёмки](../../tests/native-code-mode/kit/docs/acceptance.md) содержат ограничения. Если панель ещё не создана, первый отказ клиент может показать только обычной строкой. Политика Windows может отклонить выполнение файла PowerShell. [Как повторить проверки](verification-1.0.13.md).
+[Условия приёмки](../../tests/native-code-mode/kit/docs/acceptance.md) указывают версию и способ проверки. Первая ошибка без открытой панели может остаться строкой до запроса `show_error` в той же ячейке. Политика Windows может отклонить выполнение файла PowerShell. [Как повторить проверки](verification-1.0.14.md).

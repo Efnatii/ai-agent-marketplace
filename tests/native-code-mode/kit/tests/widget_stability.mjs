@@ -90,6 +90,34 @@ try {
     return obs;
   }
   const first=await show('powershell',output,input,55);
+  // The last layout of a burst can supersede the observer's sample before
+  // the host gets it. A new header belongs to the parent, never to the panel.
+  const frameRace=await page.evaluate(async()=>{
+    const iframe=document.querySelector('iframe'), doc=iframe.contentDocument;
+    const raf=()=>new Promise(resolve=>iframe.contentWindow.requestAnimationFrame(resolve));
+    const before=iframe.getBoundingClientRect();
+    const marker=doc.querySelector('pre code'), line=marker.getBoundingClientRect().top;
+    const sample=doc.createElement('div');
+    sample.style.height='72px';
+    window.sizes.length=0;
+    await raf();
+    doc.body.append(sample);
+    await raf();
+    sample.remove();
+    for(let i=0;i<5;i++) await raf();
+    const stale=window.sizes.splice(0);
+    const externalHeader=document.createElement('section');
+    externalHeader.style.height='37px';
+    document.body.prepend(externalHeader);
+    for(let i=0;i<4;i++)await raf();
+    const after=iframe.getBoundingClientRect();
+    const metric={stale,parentDelta:after.top-before.top,heightDelta:after.height-before.height,
+      contentDelta:marker.getBoundingClientRect().top-line,hostResize:window.sizes.splice(0)};
+    externalHeader.remove();
+    return metric;
+  });
+  report.frameRace=frameRace;
+  assert.deepEqual(frameRace,{stale:[],parentDelta:37,heightDelta:0,contentDelta:0,hostResize:[]});
   await page.screenshot({path:join(out,'powershell.png'),clip:{x:0,y:0,width:736,height:450}});
   for(const n of [5,6,7,8,9]){
     await show('trailing-'+n,output.trimEnd()+'\r\n'.repeat(n-4));

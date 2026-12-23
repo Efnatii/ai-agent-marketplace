@@ -1,0 +1,383 @@
+{
+  "events": [
+    {
+      "child": false,
+      "server": "dbhub",
+      "operation": "execute_sql_shsn_0185",
+      "status": "completed",
+      "parent": false,
+      "sessionTime": null
+    },
+    {
+      "child": false,
+      "server": "node_repl",
+      "operation": "js",
+      "status": "completed",
+      "parent": false,
+      "sessionTime": null
+    },
+    {
+      "child": false,
+      "server": "native_js",
+      "operation": "js",
+      "status": "completed",
+      "parent": true,
+      "sessionTime": {
+        "dispatch": "dispatched",
+        "queued_ms": 0,
+        "after_dispatch_ms": 255
+      }
+    },
+    {
+      "child": false,
+      "server": "kompas3d",
+      "operation": "kompas3d_search_sdk",
+      "status": "completed",
+      "parent": false,
+      "sessionTime": null
+    },
+    {
+      "child": false,
+      "server": "wintab",
+      "operation": "list_active_runs",
+      "status": "completed",
+      "parent": false,
+      "sessionTime": null
+    },
+    {
+      "child": false,
+      "server": "spec2cad",
+      "operation": "studio_catalog",
+      "status": "completed",
+      "parent": false,
+      "sessionTime": null
+    },
+    {
+      "child": false,
+      "server": "google_search",
+      "operation": "search_link",
+      "status": "completed",
+      "parent": false,
+      "sessionTime": null
+    },
+    {
+      "child": false,
+      "server": "yandex_search",
+      "operation": "search_link",
+      "status": "completed",
+      "parent": false,
+      "sessionTime": null
+    },
+    {
+      "child": false,
+      "server": "imagegen",
+      "operation": "read_mcp_resource",
+      "status": "completed",
+      "parent": false,
+      "sessionTime": null
+    },
+    {
+      "child": false,
+      "server": "fl-studio",
+      "operation": "fl_connection_status",
+      "status": "completed",
+      "parent": false,
+      "sessionTime": null
+    },
+    {
+      "child": false,
+      "server": "openaiDeveloperDocs",
+      "operation": "fetch_openai_doc",
+      "status": "completed",
+      "parent": false,
+      "sessionTime": null
+    },
+    {
+      "child": false,
+      "server": "blender",
+      "operation": "get_addon_status",
+      "status": "completed",
+      "parent": false,
+      "sessionTime": null
+    },
+    {
+      "child": false,
+      "server": "dbhub",
+      "operation": "execute_sql_shsn_0185",
+      "status": "completed",
+      "parent": false,
+      "sessionTime": null
+    },
+    {
+      "child": false,
+      "server": "node_repl",
+      "operation": "js",
+      "status": "completed",
+      "parent": false,
+      "sessionTime": null
+    },
+    {
+      "child": false,
+      "server": "native_js",
+      "operation": "js",
+      "status": "completed",
+      "parent": true,
+      "sessionTime": {
+        "dispatch": "dispatched",
+        "queued_ms": 0,
+        "after_dispatch_ms": 1
+      }
+    },
+    {
+      "child": false,
+      "server": "kompas3d",
+      "operation": "kompas3d_search_sdk",
+      "status": "completed",
+      "parent": false,
+      "sessionTime": null
+    },
+    {
+      "child": false,
+      "server": "spec2cad",
+      "operation": "studio_catalog",
+      "status": "completed",
+      "parent": false,
+      "sessionTime": null
+    },
+    {
+      "child": false,
+      "server": "wintab",
+      "operation": "list_active_runs",
+      "status": "completed",
+      "parent": false,
+      "sessionTime": null
+    },
+    {
+      "child": false,
+      "server": "yandex_search",
+      "operation": "search_link",
+      "status": "completed",
+      "parent": false,
+      "sessionTime": null
+    },
+    {
+      "child": false,
+      "server": "google_search",
+      "operation": "search_link",
+      "status": "completed",
+      "parent": false,
+      "sessionTime": null
+    },
+    {
+      "child": false,
+      "server": "imagegen",
+      "operation": "read_mcp_resource",
+      "status": "completed",
+      "parent": false,
+      "sessionTime": null
+    },
+    {
+      "child": false,
+      "server": "fl-studio",
+      "operation": "fl_connection_status",
+      "status": "completed",
+      "parent": false,
+      "sessionTime": null
+    },
+    {
+      "child": false,
+      "server": "openaiDeveloperDocs",
+      "operation": "fetch_openai_doc",
+      "status": "completed",
+      "parent": false,
+      "sessionTime": null
+    },
+    {
+      "child": false,
+      "server": "blender",
+      "operation": "get_addon_status",
+      "status": "completed",
+      "parent": false,
+      "sessionTime": null
+    },
+    {
+      "child": true,
+      "server": "dbhub",
+      "operation": "execute_sql_shsn_0185",
+      "status": "completed",
+      "parent": false,
+      "sessionTime": null
+    },
+    {
+      "child": true,
+      "server": "node_repl",
+      "operation": "js",
+      "status": "completed",
+      "parent": false,
+      "sessionTime": null
+    },
+    {
+      "child": true,
+      "server": "native_js",
+      "operation": "js",
+      "status": "completed",
+      "parent": true,
+      "sessionTime": {
+        "dispatch": "dispatched",
+        "queued_ms": 0,
+        "after_dispatch_ms": 225
+      }
+    },
+    {
+      "child": true,
+      "server": "kompas3d",
+      "operation": "kompas3d_search_sdk",
+      "status": "completed",
+      "parent": false,
+      "sessionTime": null
+    },
+    {
+      "child": true,
+      "server": "spec2cad",
+      "operation": "studio_catalog",
+      "status": "completed",
+      "parent": false,
+      "sessionTime": null
+    },
+    {
+      "child": true,
+      "server": "yandex_search",
+      "operation": "search_link",
+      "status": "completed",
+      "parent": false,
+      "sessionTime": null
+    },
+    {
+      "child": true,
+      "server": "google_search",
+      "operation": "search_link",
+      "status": "completed",
+      "parent": false,
+      "sessionTime": null
+    },
+    {
+      "child": true,
+      "server": "wintab",
+      "operation": "list_active_runs",
+      "status": "completed",
+      "parent": false,
+      "sessionTime": null
+    },
+    {
+      "child": true,
+      "server": "imagegen",
+      "operation": "read_mcp_resource",
+      "status": "completed",
+      "parent": false,
+      "sessionTime": null
+    },
+    {
+      "child": true,
+      "server": "fl-studio",
+      "operation": "fl_connection_status",
+      "status": "completed",
+      "parent": false,
+      "sessionTime": null
+    },
+    {
+      "child": true,
+      "server": "openaiDeveloperDocs",
+      "operation": "fetch_openai_doc",
+      "status": "completed",
+      "parent": false,
+      "sessionTime": null
+    },
+    {
+      "child": true,
+      "server": "blender",
+      "operation": "get_addon_status",
+      "status": "completed",
+      "parent": false,
+      "sessionTime": null
+    }
+  ],
+  "stockCatalog": {
+    "artifact_session": {
+      "advertised": 3,
+      "callable": 3
+    },
+    "blender": {
+      "advertised": 14,
+      "callable": 14
+    },
+    "codex_app": {
+      "advertised": 50,
+      "callable": 50
+    },
+    "codex_apps": {
+      "advertised": 368,
+      "callable": 368
+    },
+    "creative_production_mcp": {
+      "advertised": 1,
+      "callable": 1
+    },
+    "cua_repl": {
+      "advertised": 2,
+      "callable": 2
+    },
+    "dbhub": {
+      "advertised": 6,
+      "callable": 6
+    },
+    "fl_studio": {
+      "advertised": 64,
+      "callable": 64
+    },
+    "google_search": {
+      "advertised": 6,
+      "callable": 6
+    },
+    "imagegen": {
+      "advertised": 1,
+      "callable": 1
+    },
+    "kompas3d": {
+      "advertised": 10,
+      "callable": 10
+    },
+    "native_js": {
+      "advertised": 10,
+      "callable": 10
+    },
+    "node_repl": {
+      "advertised": 3,
+      "callable": 3
+    },
+    "openaiDeveloperDocs": {
+      "advertised": 5,
+      "callable": 5
+    },
+    "openai_api_credit_promo": {
+      "advertised": 3,
+      "callable": 3
+    },
+    "openai_api_key_local_confirmation": {
+      "advertised": 3,
+      "callable": 3
+    },
+    "spec2cad": {
+      "advertised": 27,
+      "callable": 27
+    },
+    "wintab": {
+      "advertised": 29,
+      "callable": 29
+    },
+    "yandex_search": {
+      "advertised": 6,
+      "callable": 6
+    }
+  },
+  "stockPlugin": "1.0.13"
+}

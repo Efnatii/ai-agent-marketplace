@@ -1,0 +1,181 @@
+{
+  "version": "1.0.14",
+  "source": "stdio agent.mjs + Chromium iframe, official plugin resource, local host protocol",
+  "hostResults": 1,
+  "watch": [
+    {
+      "name": "native_view_wave",
+      "after": 0,
+      "error": false,
+      "revision": 1
+    },
+    {
+      "name": "native_view_wave",
+      "after": 1,
+      "error": false,
+      "revision": 2
+    },
+    {
+      "name": "native_view_wave",
+      "after": 2,
+      "error": false,
+      "revision": 3
+    },
+    {
+      "name": "native_view_wave",
+      "after": 3,
+      "error": false,
+      "revision": 4
+    },
+    {
+      "name": "native_view_wave",
+      "after": 4
+    }
+  ],
+  "errors": [],
+  "observations": [
+    {
+      "key": "01-success",
+      "tabs": [
+        {
+          "failed": false,
+          "selected": true,
+          "title": "Получить контрольное значение\n×",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "errorFields": 0,
+      "empty": 0,
+      "content": "Получить контрольное значение\n×\nКод · python\nv1\nprint(42)\nВывод · text\n42\r\n\nДополнительно",
+      "sha256": "2500929dc4be97986c12a9b81d8fd7526ddaab0b3a24306827908877dacc9657"
+    },
+    {
+      "key": "02-timeout",
+      "tabs": [
+        {
+          "failed": false,
+          "selected": false,
+          "title": "Получить контрольное значение\n×",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "failed": true,
+          "selected": true,
+          "title": "Прервать скрипт по времени\n×",
+          "color": "rgb(245, 141, 151)"
+        }
+      ],
+      "errorFields": 1,
+      "empty": 0,
+      "content": "Получить контрольное значение\n×\nПрервать скрипт по времени\n×\nКод · python\nv1\nimport time\n\ntime.sleep(6)\nСостояние · text\nВремя выполнения истекло.\nДополнительно",
+      "sha256": "220ba3d7117699b3c0f0ab33e9ee024f6e0c9ed07fd93dab3d9dc1a007dc5921",
+      "durationMs": 6297
+    },
+    {
+      "key": "03-unknown",
+      "tabs": [
+        {
+          "failed": false,
+          "selected": false,
+          "title": "Получить контрольное значение\n×",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "failed": true,
+          "selected": false,
+          "title": "Прервать скрипт по времени\n×",
+          "color": "rgb(245, 141, 151)"
+        },
+        {
+          "failed": true,
+          "selected": true,
+          "title": "Дождаться отсутствующего запуска\n×",
+          "color": "rgb(245, 141, 151)"
+        }
+      ],
+      "errorFields": 1,
+      "empty": 0,
+      "content": "Получить контрольное значение\n×\nПрервать скрипт по времени\n×\nДождаться отсутствующего запуска\n×\nОшибка · text\nЗапуск недоступен в этом чате или профиле; возможно, срок хранения истёк.",
+      "sha256": "f6972c4fb6b60b44eb55f8bedbe56bf05f257ce27f9bcbc18c0ccfb06ccef150",
+      "durationMs": 403
+    },
+    {
+      "key": "04-stderr",
+      "tabs": [
+        {
+          "failed": false,
+          "selected": false,
+          "title": "Получить контрольное значение\n×",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "failed": true,
+          "selected": false,
+          "title": "Прервать скрипт по времени\n×",
+          "color": "rgb(245, 141, 151)"
+        },
+        {
+          "failed": true,
+          "selected": false,
+          "title": "Дождаться отсутствующего запуска\n×",
+          "color": "rgb(245, 141, 151)"
+        },
+        {
+          "failed": true,
+          "selected": true,
+          "title": "Показать диагностику Python\n×",
+          "color": "rgb(245, 141, 151)"
+        }
+      ],
+      "errorFields": 2,
+      "empty": 0,
+      "content": "Получить контрольное значение\n×\nПрервать скрипт по времени\n×\nДождаться отсутствующего запуска\n×\nПоказать диагностику Python\n×\nКод · python\nv1\nraise ValueError(\"Маркер события 319\")\nСостояние · text\nКод завершения: 1.\nОшибка · stderr · python\nTraceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\nValueError: Маркер события 319\r\n\nДополнительно",
+      "sha256": "af518383d41031331181260fc696eaf3b9780a9a60e274a6785e54606178fe2e",
+      "durationMs": 771
+    },
+    {
+      "key": "05-no-stderr",
+      "tabs": [
+        {
+          "failed": false,
+          "selected": false,
+          "title": "Получить контрольное значение\n×",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "failed": true,
+          "selected": false,
+          "title": "Прервать скрипт по времени\n×",
+          "color": "rgb(245, 141, 151)"
+        },
+        {
+          "failed": true,
+          "selected": false,
+          "title": "Дождаться отсутствующего запуска\n×",
+          "color": "rgb(245, 141, 151)"
+        },
+        {
+          "failed": true,
+          "selected": false,
+          "title": "Показать диагностику Python\n×",
+          "color": "rgb(245, 141, 151)"
+        },
+        {
+          "failed": true,
+          "selected": true,
+          "title": "Показать код завершения 7\n×",
+          "color": "rgb(245, 141, 151)"
+        }
+      ],
+      "errorFields": 1,
+      "empty": 0,
+      "content": "Получить контрольное значение\n×\nПрервать скрипт по времени\n×\nДождаться отсутствующего запуска\n×\nПоказать диагностику Python\n×\nПоказать код завершения 7\n×\nКод · python\nv1\nraise SystemExit(7)\nСостояние · text\nКод завершения: 7.\nДополнительно",
+      "sha256": "22e00b4d340a0728363faf4965deac4d1b4a21f438b5aa8ff542de9d28725150",
+      "durationMs": 5228
+    }
+  ],
+  "success": true,
+  "resourceSha256": "dc5b324d6d8d7e3bbccf7b100e2ca9bd7e9d4ca90b96d2b9befada8ad87a5d04",
+  "browser": "160.0.8195.19",
+  "stderrHash": "c2420f34518bc30b221805043ab72223025fde0225dc8d9a7ea5f34626f0ab7e"
+}

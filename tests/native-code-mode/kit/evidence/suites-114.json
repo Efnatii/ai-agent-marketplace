@@ -1,0 +1,192 @@
+{
+  "node": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+  "inventory": "d4acc17ed7606484cafe4d90b3bbb3de7f8ca590b69fb5dac69fecb2d2e8157c",
+  "suite": {
+    "architecture": {
+      "summary": {
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "file": "07292f3c27cb2fc1ade2999801dc0192b4097b530d0ffa72df0c9d8d2ffbd190",
+      "cases": [
+        "00 · modern and compatibility manifests select the very same server and version",
+        "01 · all ESM imports resolve, no third-party runtime import or cycle",
+        "02 · routing preserves arguments, identity, code and metadata without interpreter nesting",
+        "03 · ambiguous input, unrecognized script or disguised interpreter fails before spawn",
+        "04 · job controls cannot be mistaken for code or a new interpreter",
+        "05 · Codex path does not manufacture, alter or elevate profiles",
+        "06 · persistent identity differs by thread, session, working directory, rights and launcher",
+        "07 · only a verified child ID can link a native request to its Code Mode cell",
+        "08 · old resources do not spawn historical WebViews on resume",
+        "09 · split Unicode code points are never converted to replacement characters",
+        "10 · host display names are never accepted as a task description",
+        "11 · sensitive arg values and search strings are excluded from process summaries"
+      ],
+      "ok": true
+    },
+    "contract": {
+      "summary": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "file": "bde01a7825cd0de7a86c09978cb2511e1760f61b29eba074987320802bdcae4c",
+      "cases": [
+        "session rules in the advertised tool include cwd, interpreter and script limits",
+        "Жизненный цикл · исход отмены отделён от результата отменённого процесса",
+        "12 · separate external homes, mixed case, same prefix, dot prefix and roots",
+        "13 · installed label comes from both the enabled receipt and the matching entry",
+        "14 · exactly one matching compiled script, same bytes as the served resource",
+        "15 · full 32 KiB page follows a short display excerpt, without a second logical page",
+        "16 · no coalescing for genuine subsequent data, cancellation, another source, user text or a broken cursor",
+        "17 · a settled group gets a collective caption, only for complete and consecutive reads",
+        "18 · shared-connection caps never evict a live kernel or charge other chats to a single owner",
+        "19 · reserve embedded image geometry with a bounded read and reject unusable headers"
+      ],
+      "ok": true
+    },
+    "node-input": {
+      "summary": {
+        "tests": 27,
+        "pass": 27,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "file": "a6c0fd9246aa13e7028b7f13ed445c228f0089dd1569091a9118d9243c8d0edf",
+      "cases": [
+        "one revision, one logical call, new RPC id, narrowed profile and original transfer snapshot",
+        "reject rpc without taking the real continuation",
+        "reject state without taking the real continuation",
+        "reject wrongType without taking the real continuation",
+        "reject code without taking the real continuation",
+        "reject ref without taking the real continuation",
+        "reject thread without taking the real continuation",
+        "reject rights without taking the real continuation",
+        "reject session without taking the real continuation",
+        "reject lease without taking the real continuation",
+        "reject cell without taking the real continuation",
+        "reject call without taking the real continuation",
+        "reject missing without taking the real continuation",
+        "reject extra without taking the real continuation",
+        "reject empty without taking the real continuation",
+        "reject values without taking the real continuation",
+        "two successive questions preserve one prepared revision",
+        "out-of-order parallel same-title calls keep their respective worker",
+        "discard replaced exactly once",
+        "discard disconnect exactly once",
+        "discard expired exactly once",
+        "discard closed exactly once",
+        "discard noKernel exactly once",
+        "discard newEpoch exactly once",
+        "discard cancelled exactly once",
+        "bounded retention, no state collision and no use of missing authorization",
+        "real MCP formatter passes the question unchanged. Only the terminal message is an outcome"
+      ],
+      "ok": true
+    },
+    "source-edits": {
+      "summary": {
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "file": "0a925c3fd6066a6b38398011fc586c6616cb04e609607b398886f791ca281de3",
+      "cases": [
+        "Report changes only the verified source block and retains output verbatim",
+        "Reopened tabs restore that item, including failed edits, without following a newer head",
+        "Original coordinates, disjoint, adjacent and unordered edits",
+        "No implicit retry, overlapping or out-of-bounds edit",
+        "Equivalence to a line-array reference including empty, Cyrillic and long rows",
+        "Immutable parent, stale update, fork, rollback to named ancestor and rerun",
+        "Isolation by actual permission scope and reopening the same store",
+        "Raw arguments, transfer flags and commands cannot hitch a ride",
+        "No forced re-execution when storage cannot commit",
+        "A scoped widget can recover exactly the selected source across reconnects, without running it",
+        "An expired parent cannot be replaced by reusing its alias in a different branch",
+        "Bounded index, stable cursors, expiration and refused stale references"
+      ],
+      "ok": true
+    },
+    "lifecycle": {
+      "summary": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "file": "25fd2abbec678f0162327ef798dff916e2370cfb8e1c93a185300b4e67ea27f0",
+      "cases": [
+        "Warm sessions are separate from job slots and respect memory pressure",
+        "Typed exchange rejects ambiguity, accessors, hidden data and invalid frames",
+        "A published value is immutable to consumers, has a version and a bounded lifetime",
+        "Exchange quotas reject excess data without dropping earlier entries or leaking values",
+        "Срок бездействия и отказ REPL до исполнения",
+        "Ожидание, ошибка и восстановление вкладок · отдельные вызовы",
+        "Ожидание, ошибка и восстановление вкладок · разные ячейки",
+        "Ожидание, ошибка и восстановление вкладок · одна ячейка",
+        "Ожидание, ошибка и восстановление вкладок · прямая ошибка после ячейки",
+        "Ожидание, ошибка и восстановление вкладок · ошибка ячейки после прямого вызова"
+      ],
+      "ok": true
+    },
+    "continuations": {
+      "summary": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "file": "71f5a1d436815b7d1f2a4d3cfe182ceb794e3e8c6e4ec10bf4a7dd70fe12fd04",
+      "cases": [
+        "Пятая операция после ожидания присутствует в живом и вновь открытом чате",
+        "Две обычные зависимые операции сохраняют порядок, уникальные ID и одинаковые заголовки",
+        "Именованная проверка незавершённого процесса видна, пустой опрос не дублирует вкладки",
+        "Соседние ячейки остаются разными пакетами",
+        "Одновременные результаты не превращаются в последовательные дубли",
+        "История событий остаётся ограниченной при длинной цепочке",
+        "Дополнительный длинный результат сохраняет точный указатель, исходник не обрезается",
+        "Старый журнал восстанавливает точные ссылки, а не текст совпавшего заголовка"
+      ],
+      "ok": true
+    },
+    "first-failure": {
+      "summary": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "file": "62dffc5febcce067617b212d7bae5bd2d2b35521989730c37a2a1cd82a0a1174",
+      "cases": [
+        "Первый отказ · таймаут",
+        "Первый отказ · запуск недоступен",
+        "Первый отказ · сбой транспорта",
+        "Два параллельных отказа остаются двумя вкладками после одного чтения",
+        "Смешанный пакет получает только один виджет от успешной ветки",
+        "Права изменились между вызовами одной ячейки",
+        "Первый отказ ожидания с неизвестным job_id имеет отдельную вкладку"
+      ],
+      "ok": true
+    }
+  },
+  "label": "c1",
+  "passed": true
+}

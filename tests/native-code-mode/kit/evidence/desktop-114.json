@@ -1,0 +1,756 @@
+{
+  "errors": {
+    "inventory": "d4acc17ed7606484cafe4d90b3bbb3de7f8ca590b69fb5dac69fecb2d2e8157c",
+    "engine": "native-b2e04a352cfb5451",
+    "separateDesktop": true,
+    "focused": false,
+    "guard": "a4c67630532c7ca136a75dce98107029c3d64ec175defdff363a0c6fadd6933a",
+    "renderer": "5c5317a4d989581e7ac0e9ab2d69f15eecbe52ad71b0686604b816f8455b6574",
+    "launch": "17879695b75f10b0ef3847fb304b737ccba343f40cc603bfa39ca841558e5d68",
+    "width": 1280,
+    "app": "0d0cb3591ac6660f577044df828e2238520f6ef6c2c7dc1632d94835a72360cc",
+    "mounts": 1,
+    "peak": 1,
+    "inference": false,
+    "unchanged": true,
+    "restored": true,
+    "source": "fd7729817f6c4e13f29b9fa39798eb1d5b488911c7921c49f385f2fbd96e8f7f",
+    "cases": [
+      {
+        "n": 0,
+        "parts": [
+          {
+            "error": true
+          },
+          {
+            "firstFailureRead": true,
+            "viewError": false
+          }
+        ],
+        "ok": true,
+        "fromFailure": true,
+        "hasFrame": true
+      },
+      {
+        "n": 1,
+        "parts": [
+          {
+            "error": false
+          }
+        ],
+        "ok": true,
+        "title": "Прочитать номер первого документа",
+        "red": false,
+        "fields": [
+          "Код · python",
+          "Вывод · text"
+        ]
+      },
+      {
+        "n": 2,
+        "parts": [
+          {
+            "error": true,
+            "state": "timeout",
+            "exit": 130
+          }
+        ],
+        "ok": true,
+        "title": "Остановить длительное ожидание по сроку",
+        "red": true,
+        "fields": [
+          "Код · python",
+          "Состояние · text"
+        ]
+      },
+      {
+        "n": 3,
+        "parts": [
+          {
+            "error": true
+          }
+        ],
+        "ok": true,
+        "title": "Найти незарегистрированный запуск",
+        "red": true,
+        "fields": [
+          "Ошибка · text"
+        ]
+      },
+      {
+        "n": 4,
+        "parts": [
+          {
+            "error": false
+          }
+        ],
+        "ok": true,
+        "title": "Сохранить коэффициент без вывода",
+        "red": false,
+        "fields": [
+          "Код · python",
+          "Вывод · text"
+        ]
+      },
+      {
+        "n": 5,
+        "parts": [
+          {
+            "error": true,
+            "state": "failed",
+            "exit": 1
+          }
+        ],
+        "ok": true,
+        "title": "Проверить вывод при ошибке вычисления",
+        "red": true,
+        "fields": [
+          "Код · python",
+          "Состояние · text",
+          "Вывод · text",
+          "Ошибка · stderr · python"
+        ]
+      },
+      {
+        "n": 6,
+        "parts": [
+          {
+            "error": false,
+            "state": "running",
+            "exit": null
+          },
+          {
+            "error": false,
+            "state": "completed",
+            "exit": 0
+          }
+        ],
+        "ok": true,
+        "title": "Дождаться запуска и проверить сумму",
+        "red": false,
+        "fields": [
+          "Код · python",
+          "Вывод · text"
+        ]
+      },
+      {
+        "n": 7,
+        "parts": [
+          {
+            "error": false,
+            "state": "completed",
+            "exit": 0
+          },
+          {
+            "error": false
+          },
+          {
+            "error": false
+          },
+          {
+            "total": 51048,
+            "pages": 2,
+            "exact": true
+          }
+        ],
+        "ok": true,
+        "title": "Дочитать исходный вывод ведомости",
+        "red": false,
+        "fields": [
+          "Код · python",
+          "Вывод · text"
+        ]
+      },
+      {
+        "n": 8,
+        "parts": [
+          {
+            "error": false
+          }
+        ],
+        "ok": true,
+        "title": "Вывести состав заказа в RAW View",
+        "red": false,
+        "fields": [
+          "Код · python",
+          "Вывод · json"
+        ]
+      }
+    ],
+    "images": {
+      "00-realG-blank-case-0.png": "76d97b966cca478ed1c2cdb3b54e3da3384072c914f05af50e5e545260585014",
+      "00-realG-blank-case-1.png": "1cc82f51cb7e6c4c1739825d42e3eacbb258cd3f4a377ae01b3b99d95b7ed3f0",
+      "00-realG-blank-case-2.png": "b13e6136723f5abbbe001987552036400dcc7c47d990c6697dc96606d823c696",
+      "00-realG-blank-case-3.png": "f81acd69cfcf6339645ae279141f00249d87f8f751f4f2bc81f3076063b6afa7",
+      "00-realG-blank-case-4.png": "985e7fc4b7d6568ee8ca60a1bab977fefd89890cff2b0d963e79d213aa34f981",
+      "00-realG-blank-case-5.png": "0b23cdce963e3081c7e1f245f4541c18f39ca1837f3bd1bbcb00256e9af883c7",
+      "00-realG-blank-case-6.png": "0178dbc7966b01e665ead5bbe7de49bee835bade6beed4c101f3de6f1296b9fe",
+      "00-realG-blank-case-7.png": "159f0d324a83a4d18cb446a59c9592a17b9f6d0c040f48d0564b3ae849fd6563",
+      "00-realG-blank-case-8.png": "11b7deb9a82517f075414e21b063bf2bfe74c87eade92cc6d43a40346dddea6d",
+      "00-realG-blank-empty.png": "ada0f025649119a69de6c92cad7d460d58d6c496f9e0914a6cf9391c98669331"
+    }
+  },
+  "timeout": {
+    "inventory": "d4acc17ed7606484cafe4d90b3bbb3de7f8ca590b69fb5dac69fecb2d2e8157c",
+    "engine": "native-b2e04a352cfb5451",
+    "separateDesktop": true,
+    "focused": false,
+    "guard": "1802da764a8b4e225274fa92b619ff29927d28168ab4cef7f9eb8ea2ab4db4f0",
+    "renderer": "04346204fc361b79161696acf1fafc83681126e0ee2408e8b98137c1d18f052d",
+    "launch": "61e670e1a3f7fff451b6bf135b183ae3f75b4aacecff5ff0f2254744a9c7c54f",
+    "width": 1280,
+    "app": "0d0cb3591ac6660f577044df828e2238520f6ef6c2c7dc1632d94835a72360cc",
+    "mounts": 1,
+    "peak": 1,
+    "inference": false,
+    "unchanged": true,
+    "restored": true,
+    "source": "a8df42dbbe462943afb02ddbc5762262915fa75e04ba5149db4c87bd0069767f",
+    "cases": [
+      {
+        "n": 0,
+        "parts": [
+          {
+            "error": true,
+            "state": "timeout",
+            "exit": 130
+          },
+          {
+            "firstFailureRead": true,
+            "viewError": false
+          }
+        ],
+        "ok": true,
+        "fromFailure": true,
+        "hasFrame": true
+      },
+      {
+        "n": 1,
+        "parts": [
+          {
+            "error": false
+          }
+        ],
+        "ok": true,
+        "title": "Прочитать номер первого документа",
+        "red": false,
+        "fields": [
+          "Код · python",
+          "Вывод · text"
+        ]
+      }
+    ],
+    "images": {
+      "00-realH-blank-case-0.png": "653a5b29737ddb278449d23554f8ad13d2dd76a5f74090d457714f9578ef2c3c",
+      "00-realH-blank-case-1.png": "9d87bcdcc0c8a96bb6035ae76f2c9a5eaa2a0cf238dbccebdd88c788626d15fc",
+      "00-realH-blank-empty.png": "031541120f32c30d6c1a138217977be6ac5d9d420cada0ae24e5cc6904b000a5"
+    }
+  },
+  "details": {
+    "inventory": "d4acc17ed7606484cafe4d90b3bbb3de7f8ca590b69fb5dac69fecb2d2e8157c",
+    "engine": "native-b2e04a352cfb5451",
+    "separateDesktop": true,
+    "focused": false,
+    "guard": "9c993f28ea2c83c22bf58eb9aca194c6975dfe5d2ef66ecbebb0c2c26b2e0c5e",
+    "renderer": "c4925b62134085ffabfc3c35905cee5acecc01ddc3267efeeb4164f59f9994d4",
+    "launch": "228158bc3b7a10e5d39c32c02db351b759f8b9442cccba2e953f35d8cb78e05b",
+    "width": 1280,
+    "app": "0d0cb3591ac6660f577044df828e2238520f6ef6c2c7dc1632d94835a72360cc",
+    "mounts": 1,
+    "peak": 1,
+    "inference": false,
+    "unchanged": true,
+    "restored": true,
+    "source": "d347edbf1c893bdbca7b63ded49a1966536804759ea87c1e47301b97fb260e45",
+    "cases": [
+      {
+        "n": 0,
+        "parts": [
+          {
+            "error": false
+          }
+        ],
+        "ok": true,
+        "title": "Проверить фактический код дочерней программы",
+        "red": false,
+        "fields": [
+          "Код · python",
+          "Вывод · text"
+        ],
+        "parentExit": 0,
+        "childExit": 7
+      },
+      {
+        "n": 1,
+        "parts": [
+          {
+            "error": false
+          }
+        ],
+        "ok": true,
+        "title": "Сверить версию rg через PowerShell",
+        "red": false,
+        "fields": [
+          "Код · powershell",
+          "Вывод · text"
+        ],
+        "rgExit": 0,
+        "childWorkingDirectory": false
+      },
+      {
+        "n": 2,
+        "parts": [
+          {
+            "error": false,
+            "state": "completed",
+            "exit": 0
+          },
+          {
+            "error": false
+          },
+          {
+            "error": false
+          },
+          {
+            "total": 51048,
+            "pages": 2,
+            "exact": true
+          }
+        ],
+        "ok": true,
+        "title": "Проверить две страницы ведомости",
+        "red": false,
+        "fields": [
+          "Код · python",
+          "Вывод · text"
+        ],
+        "group": "Дочитать ведомость",
+        "ranges": [
+          "1–32 768 из 51 048 байт",
+          "32 769–51 048 из 51 048 байт"
+        ],
+        "controls": [
+          1,
+          1
+        ]
+      }
+    ],
+    "images": {
+      "00-realG-blank-case-0.png": "0bdcacfe742189642b475488e3d31ab05ba891bc74e08ca07505807a5ad5e279",
+      "00-realG-blank-case-1.png": "cb3b7a940cc2624c567bab50891b151796a8f1f8e400cd7d18dc19fc436a222c",
+      "00-realG-blank-case-2.png": "f7a1bc1c736ff9a2efb8bfdfd3bbcd2da53eb74a71faad07936766da934fc39a",
+      "00-realG-blank-open.png": "e68f5c23980ccabd972940f7a3f0c622153a2b52efac37ec31a0ec26c9875713",
+      "00-realG-blank-page-0.png": "f1fbea8f5c9a2d3cc044ab2c8295965f2f2dea8e17373beba955406cc11838ae",
+      "00-realG-blank-page-1.png": "f7a1bc1c736ff9a2efb8bfdfd3bbcd2da53eb74a71faad07936766da934fc39a"
+    }
+  },
+  "scroll": {
+    "inventory": "d4acc17ed7606484cafe4d90b3bbb3de7f8ca590b69fb5dac69fecb2d2e8157c",
+    "engine": "native-b2e04a352cfb5451",
+    "separateDesktop": true,
+    "focused": false,
+    "guard": "12e0005c2eb087390e5df611c573d2e1c67afb8db4a5ffcc504c71b91206de4b",
+    "renderer": "670bb91833cfeae425122bbb232122be8f9cefde8f161e32d0362a654f8ea27a",
+    "launch": "e97a322ead1434aa34486fca4e271480526fbf8a6e2264e57df2afba0d601f79",
+    "width": 1280,
+    "app": "0d0cb3591ac6660f577044df828e2238520f6ef6c2c7dc1632d94835a72360cc",
+    "mounts": 1,
+    "peak": 1,
+    "inference": false,
+    "unchanged": true,
+    "restored": true,
+    "source": "d39ea4685d6939df47e10ca6233babf0861b1b137068a80acca05c9df8cd0c67",
+    "visits": [
+      {
+        "scroll": 0,
+        "topDelta": -34,
+        "heightDelta": 0,
+        "readerDelta": -71,
+        "firstHeight": 228,
+        "frames": 514
+      },
+      {
+        "scroll": 212,
+        "topDelta": 37,
+        "heightDelta": 0,
+        "readerDelta": 0,
+        "firstHeight": 228,
+        "frames": 310
+      },
+      {
+        "scroll": 212,
+        "topDelta": 0,
+        "heightDelta": 0,
+        "readerDelta": 0,
+        "firstHeight": 228,
+        "frames": 362
+      },
+      {
+        "scroll": 212,
+        "topDelta": 0,
+        "heightDelta": 0,
+        "readerDelta": 0,
+        "firstHeight": 228,
+        "frames": 363
+      },
+      {
+        "scroll": 212,
+        "topDelta": 0,
+        "heightDelta": 0,
+        "readerDelta": 0,
+        "firstHeight": 228,
+        "frames": 365
+      }
+    ],
+    "images": {
+      "00-realG-ui-new-0.png": "aa070bb579c80e7acecc64ce5f19b450c07577dfd17e8715265f0af462e90358",
+      "00-realG-ui-new-1.png": "719c7ff5cacb37b1f2d6dae27dd3d74cc03765ed2c6f0a528c0a5d3e87137c83",
+      "00-realG-ui-new-2.png": "aa9df8a9ee1af0d995894e4379d6d08b0001842e085e8001efa77d28617d609b",
+      "00-realG-ui-new-3.png": "68272bbcaad6356c993ac76d12065dad80260b1d7b348f4e4f18cec66fcba64d",
+      "00-realG-ui-new-4.png": "d4944c8d6cd9c4253dcae63fbcce0b4a66fd0c2a7dbb4db06e5e44f406a84acd",
+      "00-realG-ui-open.png": "af876e2c9c69a245c36429ec57e34b807790f72dfc5e96abee4219eea34440dc"
+    },
+    "raceBefore": {
+      "stale": [
+        402,
+        330
+      ],
+      "parentDelta": 37,
+      "heightDelta": 0,
+      "contentDelta": 0,
+      "hostResize": []
+    }
+  },
+  "input": {
+    "inventory": "d4acc17ed7606484cafe4d90b3bbb3de7f8ca590b69fb5dac69fecb2d2e8157c",
+    "engine": "native-b2e04a352cfb5451",
+    "separateDesktop": true,
+    "focused": false,
+    "guard": "890eeb69b780907967a94ee5fce4c222d0c1da7cb898641329d8cd9d5e1106ab",
+    "renderer": "8355e07eac35ffb38b156ee82cbc823413d0e9f3ada9d039a1a46747caec0a59",
+    "launch": "d9c50d1ddaaa54ff6fd4742bdfe1ca3629d207cc0547a43939330215fb9f0f74",
+    "width": 1280,
+    "app": "0d0cb3591ac6660f577044df828e2238520f6ef6c2c7dc1632d94835a72360cc",
+    "mounts": 3,
+    "peak": 3,
+    "visits": [
+      {
+        "scene": "speed1",
+        "openMs": 1202,
+        "tabs": 2,
+        "visible": 1,
+        "frameMs": [
+          36.6,
+          13.6,
+          10.2,
+          11.3,
+          11,
+          11.1,
+          10.5,
+          10.8,
+          12.5,
+          10.1,
+          9.8,
+          11.5,
+          9.6,
+          10.5,
+          10.4,
+          9.8,
+          10.8,
+          9.9,
+          9.6,
+          8.7,
+          10.5,
+          11.3,
+          10.6,
+          10,
+          10,
+          11.3,
+          13.1,
+          9.9,
+          10.1,
+          10.6,
+          10.3,
+          11,
+          10
+        ],
+        "dispatchMs": [
+          15.8,
+          8.7,
+          8.8,
+          9.9,
+          9.5,
+          8.7,
+          8.5,
+          9.1,
+          10.9,
+          8.6,
+          8.3,
+          9.1,
+          8,
+          9,
+          9,
+          8.3,
+          8.8,
+          8.2,
+          8,
+          7.3,
+          7.7,
+          9.1,
+          8.9,
+          8.6,
+          8.6,
+          9.5,
+          10.4,
+          8.2,
+          8.4,
+          9.1,
+          8.8,
+          9.5,
+          8.5
+        ]
+      },
+      {
+        "scene": "speed280",
+        "openMs": 1062,
+        "tabs": 40,
+        "visible": 1,
+        "frameMs": [
+          30.3,
+          12.2,
+          11.4,
+          11.9,
+          9.7,
+          10.5,
+          9.4,
+          9.5,
+          10.2,
+          9.6,
+          9.6,
+          9.6,
+          10.1,
+          9.4,
+          11.9,
+          12.7,
+          10.4,
+          10.3,
+          11.8,
+          11.9,
+          11.9,
+          10.2,
+          12.3,
+          10.6,
+          9.3,
+          9.3,
+          9.2,
+          9.6,
+          9.5,
+          9.5,
+          10.8,
+          11.1,
+          10.9
+        ],
+        "dispatchMs": [
+          11.7,
+          8.1,
+          9.1,
+          9.8,
+          8,
+          9.1,
+          8,
+          8.2,
+          8.8,
+          8.1,
+          8,
+          8.2,
+          8.8,
+          7.9,
+          10.1,
+          10.9,
+          9,
+          8.7,
+          10.1,
+          9.6,
+          9.4,
+          8.6,
+          10.7,
+          9,
+          8,
+          7.9,
+          7.8,
+          7.6,
+          7.8,
+          7.7,
+          9.2,
+          9.6,
+          9.4
+        ]
+      },
+      {
+        "scene": "speed1",
+        "openMs": 210,
+        "tabs": 2,
+        "visible": 1,
+        "frameMs": [
+          41.2,
+          26.4,
+          17.6,
+          12.9,
+          12.2,
+          12.5,
+          11.8,
+          12.3,
+          12.3,
+          12.5,
+          10.4,
+          14,
+          11.7,
+          11.8,
+          10.4,
+          14.4,
+          13.4,
+          12.4,
+          15.9,
+          11.2,
+          12.1,
+          10.3,
+          13.2,
+          9.7,
+          11.1,
+          10.1,
+          9.8,
+          9.5,
+          9.2,
+          9.3,
+          10.1,
+          10.7,
+          10.8
+        ],
+        "dispatchMs": [
+          12.7,
+          16.5,
+          13.7,
+          10.7,
+          10.3,
+          10.7,
+          10,
+          9.6,
+          9.9,
+          10.8,
+          8.7,
+          10.8,
+          10.1,
+          10,
+          7.9,
+          12.5,
+          11,
+          10.8,
+          13,
+          9.6,
+          10.5,
+          8.6,
+          11.2,
+          8.2,
+          9.4,
+          8.5,
+          8.2,
+          8,
+          7.8,
+          7.6,
+          8.3,
+          8.5,
+          8.8
+        ]
+      },
+      {
+        "scene": "speed280",
+        "openMs": 222,
+        "tabs": 40,
+        "visible": 1,
+        "frameMs": [
+          32.6,
+          15.8,
+          11.9,
+          10.6,
+          10.5,
+          11.3,
+          9.8,
+          9.1,
+          9.9,
+          10.9,
+          10,
+          10.9,
+          9.9,
+          10.2,
+          11,
+          8.7,
+          9.5,
+          10.2,
+          10.7,
+          10.2,
+          12.4,
+          9.4,
+          10.6,
+          11.6,
+          11.1,
+          10.4,
+          10.5,
+          10.2,
+          9.3,
+          9.4,
+          10.6,
+          12,
+          10.8
+        ],
+        "dispatchMs": [
+          12.1,
+          10.9,
+          9.2,
+          9.1,
+          9.2,
+          9.9,
+          8.3,
+          7.6,
+          7.6,
+          8.1,
+          8.7,
+          9.4,
+          8.6,
+          8.6,
+          9.5,
+          7.3,
+          7.5,
+          7.6,
+          8.6,
+          8.6,
+          10.5,
+          8,
+          8.6,
+          9.9,
+          9.4,
+          8.9,
+          9,
+          8.6,
+          7.6,
+          7.3,
+          7.8,
+          9.8,
+          9
+        ]
+      }
+    ],
+    "images": {
+      "00-speed1-open.png": "cddcab559d1e690b810273e01965fb289028278fd0effd14024b3db4bd0bc8fa",
+      "00-speed1-window.png": "cddcab559d1e690b810273e01965fb289028278fd0effd14024b3db4bd0bc8fa",
+      "01-speed280-open.png": "8d9bd6ef6bdcdfd5dab62c591080152281516c4a6af0900be1dd5f82c5ca1bf9",
+      "01-speed280-window.png": "8d9bd6ef6bdcdfd5dab62c591080152281516c4a6af0900be1dd5f82c5ca1bf9",
+      "02-speed1-open.png": "cfdc9b6cd50635bbd9fe8a41e767f8fb98fc160f5d3a90b0578ff628089264d4",
+      "02-speed1-window.png": "cfdc9b6cd50635bbd9fe8a41e767f8fb98fc160f5d3a90b0578ff628089264d4",
+      "03-speed280-open.png": "e07e6910b467c210a598f12d48777f5f3484b7d0687bb29677177cbe360cc12c",
+      "03-speed280-window.png": "e07e6910b467c210a598f12d48777f5f3484b7d0687bb29677177cbe360cc12c",
+      "sidebar-loading-150.png": "b8f40c9bc853485c0042f3e3e41199f2a08c5090cf452607670604290517c30d",
+      "sidebar-loading-18.png": "ebb5c9f6aaab39ef6e431fce7324e6c36b277f2e110f306b3c27a4d93f009fcf",
+      "sidebar-loading-80.png": "690e6512243d15f94e4cbe824d31c6b838a8c05c9e3e599182db360e9ca7d04c"
+    }
+  }
+}

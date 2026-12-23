@@ -1,0 +1,63 @@
+{
+  "inventory": "d4acc17ed7606484cafe4d90b3bbb3de7f8ca590b69fb5dac69fecb2d2e8157c",
+  "configBefore": "fcfa3ccf7b47a29b5ef43023dc62e824a9d16468ce720d3370ed96ed4a194833",
+  "main": "646f30df5b6f4e779baa7fd7a827ddbbf78de94dbc917dd73838023a08407e12",
+  "progress": [
+    {
+      "action": "start",
+      "config": "fcfa3ccf7b47a29b5ef43023dc62e824a9d16468ce720d3370ed96ed4a194833",
+      "at": 1798064623.187355,
+      "version": "1.0.13",
+      "engine": "native-dcd223eca258f203",
+      "registered": 1,
+      "verified": 87,
+      "entryHash": "46840e295667e82b5441dc4de49a8ea2c41e9a7387bd5c8f20170cfb72448e63",
+      "sourceHash": "c388a891f03bf9bd721db1bc58f27d97b406660bf49be4fc960f31577a787ca3"
+    },
+    {
+      "action": "upgrade",
+      "config": "4fb697a070c7dcf34e17782a8e620e8c253175e0dafb7693424611c10428dad6",
+      "at": 1798064637.7383976,
+      "version": "1.0.14",
+      "engine": "native-b2e04a352cfb5451",
+      "registered": 1,
+      "verified": 89,
+      "entryHash": "efe65e365c734b6f404ed0f4702bda74af7d149a9cdf5b7834435cb4f379fd1f",
+      "sourceHash": "d4acc17ed7606484cafe4d90b3bbb3de7f8ca590b69fb5dac69fecb2d2e8157c"
+    },
+    {
+      "action": "idempotence",
+      "config": "4fb697a070c7dcf34e17782a8e620e8c253175e0dafb7693424611c10428dad6",
+      "at": 1798064639.481098,
+      "version": "1.0.14",
+      "engine": "native-b2e04a352cfb5451",
+      "registered": 1,
+      "verified": 89,
+      "entryHash": "efe65e365c734b6f404ed0f4702bda74af7d149a9cdf5b7834435cb4f379fd1f",
+      "sourceHash": "d4acc17ed7606484cafe4d90b3bbb3de7f8ca590b69fb5dac69fecb2d2e8157c"
+    },
+    {
+      "action": "rollback",
+      "config": "fcfa3ccf7b47a29b5ef43023dc62e824a9d16468ce720d3370ed96ed4a194833",
+      "at": 1798064641.2895644,
+      "version": "1.0.13",
+      "engine": "native-dcd223eca258f203",
+      "registered": 1,
+      "verified": 87,
+      "entryHash": "46840e295667e82b5441dc4de49a8ea2c41e9a7387bd5c8f20170cfb72448e63",
+      "sourceHash": "c388a891f03bf9bd721db1bc58f27d97b406660bf49be4fc960f31577a787ca3"
+    },
+    {
+      "action": "candidate",
+      "config": "4fb697a070c7dcf34e17782a8e620e8c253175e0dafb7693424611c10428dad6",
+      "at": 1798064646.984256,
+      "version": "1.0.14",
+      "engine": "native-b2e04a352cfb5451",
+      "registered": 1,
+      "verified": 89,
+      "entryHash": "efe65e365c734b6f404ed0f4702bda74af7d149a9cdf5b7834435cb4f379fd1f",
+      "sourceHash": "d4acc17ed7606484cafe4d90b3bbb3de7f8ca590b69fb5dac69fecb2d2e8157c"
+    }
+  ],
+  "complete": true
+}

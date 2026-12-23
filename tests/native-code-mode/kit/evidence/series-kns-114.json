@@ -1,0 +1,4978 @@
+{
+  "pinned": {
+    "case": "kns",
+    "tag": "pairedc",
+    "script": "b9f2216df04b6070737baf8d1fc104d21259882acbea458db191cb5adfbc031b",
+    "transport": "1c396075b179682e40d2a667c032ef4bf6c1b5360bda7591709b21c237f0734b",
+    "setup": "f2cf0beb437ae0932796b7f402f6069fd80fac2074bff53dd8c7d226e4f887b5",
+    "endpoint": "nvidia/nemotron-3.5-lightning:free",
+    "provider": "Nvidia",
+    "openrouterAutoPilot": "b57f6b6747451d5b3d543b50b2a207fa34e298fed209a2e6a1247d9ef7af5c6e",
+    "launcher": "openrouter/nvidia/nemotron-3.5-lightning:free",
+    "effort": "routeDefault",
+    "tier": "standard",
+    "speed": "standard",
+    "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+    "approval": "never",
+    "sandbox": "readOnly",
+    "inputs": {
+      "step": "19cffc5f2a42125d5a094d97add88d6cecdd15200d4b720513cdc8e0de038d31",
+      "rg": "26402b94f1a2b8ebeebd3585e23cad276f93e9885b4493f4b63e2536087565c2",
+      "selection": "3c2132ccd56d285b1fc236284cbd7411d26ce1c2582d47b8c3343a90aef4f3a3"
+    },
+    "code": "86886bb45bafce2d40c490eae3bb1e883005ff9947b18fd1fea9f6b11d86ede9",
+    "kompas": "612023dd208a3cb40b7419e97f3e47578e34e22244b4de49920e9633fa60a206",
+    "inventories": [
+      "c388a891f03bf9bd721db1bc58f27d97b406660bf49be4fc960f31577a787ca3",
+      "d4acc17ed7606484cafe4d90b3bbb3de7f8ca590b69fb5dac69fecb2d2e8157c"
+    ],
+    "freeOnly": true,
+    "modelScope": "Final answer only. The same recorded tool plan runs on both plugins via the signed CLI."
+  },
+  "observations": [
+    {
+      "block": 0,
+      "i": 0,
+      "place": 0,
+      "version": "1.0.13",
+      "engine": "native-dcd223eca258f203",
+      "entry": "46840e295667e82b5441dc4de49a8ea2c41e9a7387bd5c8f20170cfb72448e63",
+      "config": "4fb697a070c7dcf34e17782a8e620e8c253175e0dafb7693424611c10428dad6",
+      "turns": [
+        {
+          "heat": "cold",
+          "ok": true,
+          "stamp": 1798064938883119100,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 1,
+                "end": 469,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 0,
+                "end": 1628,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 2523,
+                "bytes": 28906
+              },
+              {
+                "name": "detail",
+                "start": 2523,
+                "end": 2721,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 2722,
+                "end": 2774,
+                "bytes": 64
+              }
+            ],
+            "overlap": 1628
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 3016.17,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 94.0,
+            "http": 200,
+            "headersMs": 1281.0,
+            "totalMs": 1281.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "38354d94a5edcb903d8f2436f1873cb8d8b81aef6604caadae81bbefabf6849e",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 4373.29,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 449
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 1611
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 2503
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 180
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 36
+            }
+          ],
+          "returned": true
+        },
+        {
+          "heat": "warm",
+          "ok": true,
+          "stamp": 1798064943260290500,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 0,
+                "end": 85,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 0,
+                "end": 265,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 487,
+                "bytes": 28905
+              },
+              {
+                "name": "detail",
+                "start": 487,
+                "end": 539,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 540,
+                "end": 582,
+                "bytes": 64
+              }
+            ],
+            "overlap": 265
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 682.16,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 78.0,
+            "http": 200,
+            "headersMs": 906.0,
+            "totalMs": 922.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "67f22473405cb6afc97b4c6e7911ca9696f5dc69bca360fff1df7918c879a0c6",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 1666.23,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 61
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 242
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 465
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 36
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 28
+            }
+          ],
+          "returned": true
+        }
+      ],
+      "ok": true,
+      "schema": "6a47032e245ae38766a8c51f1a0a8a1845dabfd03090ce1bc66c0ab9d3b30ae2",
+      "setupMs": 4159.42,
+      "timeMs": 10743.75
+    },
+    {
+      "block": 0,
+      "i": 1,
+      "place": 1,
+      "version": "1.0.14",
+      "engine": "native-b2e04a352cfb5451",
+      "entry": "efe65e365c734b6f404ed0f4702bda74af7d149a9cdf5b7834435cb4f379fd1f",
+      "config": "4fb697a070c7dcf34e17782a8e620e8c253175e0dafb7693424611c10428dad6",
+      "turns": [
+        {
+          "heat": "cold",
+          "ok": true,
+          "stamp": 1798064949686189200,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 1,
+                "end": 500,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 1,
+                "end": 1573,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 1,
+                "end": 2617,
+                "bytes": 28906
+              },
+              {
+                "name": "detail",
+                "start": 2618,
+                "end": 2858,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 2859,
+                "end": 2912,
+                "bytes": 64
+              }
+            ],
+            "overlap": 1572
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 3162.73,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 94.0,
+            "http": 200,
+            "headersMs": 1391.0,
+            "totalMs": 1391.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "720a1f9a7c87007597635cfd716ef57a7a961959561200493fc413e8f16c72ed",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 4664.35,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 481
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 1554
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 2599
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 220
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 34
+            }
+          ],
+          "returned": true
+        },
+        {
+          "heat": "warm",
+          "ok": true,
+          "stamp": 1798064954354766400,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 0,
+                "end": 113,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 0,
+                "end": 304,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 550,
+                "bytes": 28905
+              },
+              {
+                "name": "detail",
+                "start": 550,
+                "end": 616,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 617,
+                "end": 671,
+                "bytes": 64
+              }
+            ],
+            "overlap": 304
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 798.29,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 78.0,
+            "http": 200,
+            "headersMs": 1125.0,
+            "totalMs": 1125.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "28bfaa8fd76097c11fa507f97ad200047d9131b4e996ad9a6166c717ec5bf8b0",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 2003.2,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 81
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 279
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 521
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 48
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 37
+            }
+          ],
+          "returned": true
+        }
+      ],
+      "ok": true,
+      "schema": "abb993b9840590e673ade7ec7e9c52e8096cfc11f4bb0cb27d273f064eec8775",
+      "setupMs": 4195.07,
+      "timeMs": 11191.82
+    },
+    {
+      "block": 1,
+      "i": 1,
+      "place": 0,
+      "version": "1.0.14",
+      "engine": "native-b2e04a352cfb5451",
+      "entry": "efe65e365c734b6f404ed0f4702bda74af7d149a9cdf5b7834435cb4f379fd1f",
+      "config": "4fb697a070c7dcf34e17782a8e620e8c253175e0dafb7693424611c10428dad6",
+      "turns": [
+        {
+          "heat": "cold",
+          "ok": true,
+          "stamp": 1798064977357303800,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 1,
+                "end": 523,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 1,
+                "end": 1593,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 1,
+                "end": 2595,
+                "bytes": 28906
+              },
+              {
+                "name": "detail",
+                "start": 2596,
+                "end": 2829,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 2831,
+                "end": 2877,
+                "bytes": 64
+              }
+            ],
+            "overlap": 1592
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 3142.83,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 63.0,
+            "http": 200,
+            "headersMs": 1000.0,
+            "totalMs": 1000.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "5d6d2166e070c1911244fa377bfa869cc2bbe75296f6b47d9c57ce023f0835b8",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 4230.43,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 503
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 1576
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 2579
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 219
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 31
+            }
+          ],
+          "returned": true
+        },
+        {
+          "heat": "warm",
+          "ok": true,
+          "stamp": 1798064981592151800,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 0,
+                "end": 93,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 0,
+                "end": 338,
+                "bytes": 6364
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 1314,
+                "bytes": 28906
+              },
+              {
+                "name": "detail",
+                "start": 1315,
+                "end": 1381,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 1382,
+                "end": 1432,
+                "bytes": 64
+              }
+            ],
+            "overlap": 338
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 1552.07,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 94.0,
+            "http": 200,
+            "headersMs": 1015.0,
+            "totalMs": 1047.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "cdeb1a094669fe28c1dc6ce107814507bead7fd04eff4d5db51cb5b34792a85d",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 2677.68,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 66
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 315
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 1291
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 47
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 34
+            }
+          ],
+          "returned": true
+        }
+      ],
+      "ok": true,
+      "schema": "abb993b9840590e673ade7ec7e9c52e8096cfc11f4bb0cb27d273f064eec8775",
+      "setupMs": 4284.71,
+      "timeMs": 11595.57
+    },
+    {
+      "block": 1,
+      "i": 0,
+      "place": 1,
+      "version": "1.0.13",
+      "engine": "native-dcd223eca258f203",
+      "entry": "46840e295667e82b5441dc4de49a8ea2c41e9a7387bd5c8f20170cfb72448e63",
+      "config": "4fb697a070c7dcf34e17782a8e620e8c253175e0dafb7693424611c10428dad6",
+      "turns": [
+        {
+          "heat": "cold",
+          "ok": true,
+          "stamp": 1798064988649413700,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 0,
+                "end": 451,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 0,
+                "end": 1485,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 2246,
+                "bytes": 28905
+              },
+              {
+                "name": "detail",
+                "start": 2247,
+                "end": 2421,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 2422,
+                "end": 2466,
+                "bytes": 64
+              }
+            ],
+            "overlap": 1485
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 2695.61,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 94.0,
+            "http": 200,
+            "headersMs": 3141.0,
+            "totalMs": 3141.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "86c21ca3d212db674f4d6ebf9d2f3cbb03ada6cc37ccc196814bdf6fd427487b",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 5909.58,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 432
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 1466
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 2226
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 161
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 28
+            }
+          ],
+          "returned": true
+        },
+        {
+          "heat": "warm",
+          "ok": true,
+          "stamp": 1798064994564296600,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 0,
+                "end": 81,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 0,
+                "end": 271,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 510,
+                "bytes": 28905
+              },
+              {
+                "name": "detail",
+                "start": 511,
+                "end": 563,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 564,
+                "end": 603,
+                "bytes": 64
+              }
+            ],
+            "overlap": 271
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 705.34,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 141.0,
+            "http": 200,
+            "headersMs": 1063.0,
+            "totalMs": 1063.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "bae267f826084c866f20fe091ce0e9f4ce8bfa8cb0b07a28682bbaa44dc2d4b7",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 1838.97,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 58
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 249
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 488
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 38
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 26
+            }
+          ],
+          "returned": true
+        }
+      ],
+      "ok": true,
+      "schema": "6a47032e245ae38766a8c51f1a0a8a1845dabfd03090ce1bc66c0ab9d3b30ae2",
+      "setupMs": 3958.94,
+      "timeMs": 12104.77
+    },
+    {
+      "block": 2,
+      "i": 0,
+      "place": 0,
+      "version": "1.0.13",
+      "engine": "native-dcd223eca258f203",
+      "entry": "46840e295667e82b5441dc4de49a8ea2c41e9a7387bd5c8f20170cfb72448e63",
+      "config": "4fb697a070c7dcf34e17782a8e620e8c253175e0dafb7693424611c10428dad6",
+      "turns": [
+        {
+          "heat": "cold",
+          "ok": true,
+          "stamp": 1798065000791669600,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 0,
+                "end": 516,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 0,
+                "end": 1561,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 2378,
+                "bytes": 28904
+              },
+              {
+                "name": "detail",
+                "start": 2378,
+                "end": 2563,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 2564,
+                "end": 2608,
+                "bytes": 64
+              }
+            ],
+            "overlap": 1561
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 2891.6,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 94.0,
+            "http": 200,
+            "headersMs": 1031.0,
+            "totalMs": 1031.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "84a494de4b4a1d6ff52260ab6d04454728d21ddf4a2bf7126a5a53e49a76a4c4",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 4009.94,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 495
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 1542
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 2362
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 171
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 30
+            }
+          ],
+          "returned": true
+        },
+        {
+          "heat": "warm",
+          "ok": true,
+          "stamp": 1798065004807408800,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 0,
+                "end": 92,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 0,
+                "end": 276,
+                "bytes": 6364
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 491,
+                "bytes": 28905
+              },
+              {
+                "name": "detail",
+                "start": 491,
+                "end": 545,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 546,
+                "end": 594,
+                "bytes": 64
+              }
+            ],
+            "overlap": 276
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 710.08,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 94.0,
+            "http": 200,
+            "headersMs": 1610.0,
+            "totalMs": 1610.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "115d84cc3e0973e50764648ea75a9738cab60cffab004abd3da63241228db40d",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 2421.43,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 68
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 255
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 469
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 39
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 31
+            }
+          ],
+          "returned": true
+        }
+      ],
+      "ok": true,
+      "schema": "6a47032e245ae38766a8c51f1a0a8a1845dabfd03090ce1bc66c0ab9d3b30ae2",
+      "setupMs": 3974.02,
+      "timeMs": 10730.28
+    },
+    {
+      "block": 2,
+      "i": 1,
+      "place": 1,
+      "version": "1.0.14",
+      "engine": "native-b2e04a352cfb5451",
+      "entry": "efe65e365c734b6f404ed0f4702bda74af7d149a9cdf5b7834435cb4f379fd1f",
+      "config": "4fb697a070c7dcf34e17782a8e620e8c253175e0dafb7693424611c10428dad6",
+      "turns": [
+        {
+          "heat": "cold",
+          "ok": true,
+          "stamp": 1798065012000191500,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 1,
+                "end": 489,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 0,
+                "end": 1538,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 2358,
+                "bytes": 28906
+              },
+              {
+                "name": "detail",
+                "start": 2359,
+                "end": 2566,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 2568,
+                "end": 2614,
+                "bytes": 64
+              }
+            ],
+            "overlap": 1538
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 2883.29,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 94.0,
+            "http": 200,
+            "headersMs": 985.0,
+            "totalMs": 985.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "b7a33ac8ee03f88838e943628ae1a7f8466f55c371119c7c30b65b6e4ecf5c9b",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 3934.09,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 457
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 1520
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 2330
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 194
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 31
+            }
+          ],
+          "returned": true
+        },
+        {
+          "heat": "warm",
+          "ok": true,
+          "stamp": 1798065015942429900,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 0,
+                "end": 101,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 0,
+                "end": 285,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 531,
+                "bytes": 28905
+              },
+              {
+                "name": "detail",
+                "start": 531,
+                "end": 584,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 585,
+                "end": 624,
+                "bytes": 64
+              }
+            ],
+            "overlap": 285
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 741.63,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 78.0,
+            "http": 200,
+            "headersMs": 875.0,
+            "totalMs": 875.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "eac85346e32d23db2540644519f16244ff907657101b34b841b4114946e89b87",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 1699.68,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 72
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 254
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 502
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 39
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 26
+            }
+          ],
+          "returned": true
+        }
+      ],
+      "ok": true,
+      "schema": "abb993b9840590e673ade7ec7e9c52e8096cfc11f4bb0cb27d273f064eec8775",
+      "setupMs": 4425.22,
+      "timeMs": 10129.59
+    },
+    {
+      "block": 3,
+      "i": 1,
+      "place": 0,
+      "version": "1.0.14",
+      "engine": "native-b2e04a352cfb5451",
+      "entry": "efe65e365c734b6f404ed0f4702bda74af7d149a9cdf5b7834435cb4f379fd1f",
+      "config": "4fb697a070c7dcf34e17782a8e620e8c253175e0dafb7693424611c10428dad6",
+      "turns": [
+        {
+          "heat": "cold",
+          "ok": true,
+          "stamp": 1798065021826154700,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 0,
+                "end": 474,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 0,
+                "end": 1484,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 2373,
+                "bytes": 28906
+              },
+              {
+                "name": "detail",
+                "start": 2374,
+                "end": 2602,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 2603,
+                "end": 2659,
+                "bytes": 64
+              }
+            ],
+            "overlap": 1484
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 2906.0,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 94.0,
+            "http": 200,
+            "headersMs": 1000.0,
+            "totalMs": 1000.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "31b7f4ae1b83e12df3aa1a315d1614464f1f85d8a69a59d6fbf28534df94dc01",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 3981.05,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 457
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 1468
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 2357
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 212
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 38
+            }
+          ],
+          "returned": true
+        },
+        {
+          "heat": "warm",
+          "ok": true,
+          "stamp": 1798065025815173300,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 0,
+                "end": 83,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 0,
+                "end": 259,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 479,
+                "bytes": 28905
+              },
+              {
+                "name": "detail",
+                "start": 480,
+                "end": 531,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 532,
+                "end": 573,
+                "bytes": 64
+              }
+            ],
+            "overlap": 259
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 671.41,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 109.0,
+            "http": 200,
+            "headersMs": 1078.0,
+            "totalMs": 1094.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "8c8cea1649c811cbbf7dd011e94a880d6dd02b771936a869069ecadf51404ac1",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 1824.88,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 59
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 236
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 456
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 38
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 26
+            }
+          ],
+          "returned": true
+        }
+      ],
+      "ok": true,
+      "schema": "abb993b9840590e673ade7ec7e9c52e8096cfc11f4bb0cb27d273f064eec8775",
+      "setupMs": 4099.37,
+      "timeMs": 10294.18
+    },
+    {
+      "block": 3,
+      "i": 0,
+      "place": 1,
+      "version": "1.0.13",
+      "engine": "native-dcd223eca258f203",
+      "entry": "46840e295667e82b5441dc4de49a8ea2c41e9a7387bd5c8f20170cfb72448e63",
+      "config": "4fb697a070c7dcf34e17782a8e620e8c253175e0dafb7693424611c10428dad6",
+      "turns": [
+        {
+          "heat": "cold",
+          "ok": false,
+          "stamp": 1798065032267926700,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 0,
+                "end": 608,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 0,
+                "end": 1787,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 2852,
+                "bytes": 28906
+              },
+              {
+                "name": "detail",
+                "start": 2852,
+                "end": 3067,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 3068,
+                "end": 3117,
+                "bytes": 64
+              }
+            ],
+            "overlap": 1787
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 3409.19,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 94.0,
+            "http": 200,
+            "headersMs": 1156.0,
+            "totalMs": 1156.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 50,
+              "total_tokens": 189,
+              "cost": 0
+            }
+          },
+          "raw": "397918d563f86345afa12e0073748cce665568778e4d18d62843f4f897fede19",
+          "answer": "e43b779e264eb2f16ce5cc0b23dcdc5db6fb6692da63b23ebc728f1de56d8974",
+          "correct": false,
+          "wrong": [
+            "top",
+            "children",
+            "item"
+          ],
+          "unexpected": 0,
+          "normalized": {
+            "top": "52691d2a14c03f4a4777c5f1374827b429176b24b7e0095a3f8f49a81a5bb8de",
+            "children": "373e4818fc04776d10223cfccbc12f129c7f4810f9ae1b547094428e95b51e31",
+            "item": "4cf4fea94d2e91d9bea83e4c2072c3427dd34ad96d8a3ddfd753d88286d06395",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": false,
+          "trusted": true,
+          "finalHash": "30f60bdbcd77a6b7bb814e43053d852f5878435bf0c199a8ab15069ce13be87c",
+          "ms": 4646.68,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 583
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 1769
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 2835
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 200
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 33
+            }
+          ],
+          "returned": true
+        },
+        {
+          "heat": "warm",
+          "ok": true,
+          "stamp": 1798065036921944200,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 0,
+                "end": 87,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 0,
+                "end": 303,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 1168,
+                "bytes": 28906
+              },
+              {
+                "name": "detail",
+                "start": 1169,
+                "end": 1228,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 1229,
+                "end": 1278,
+                "bytes": 64
+              }
+            ],
+            "overlap": 303
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 1377.74,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 78.0,
+            "http": 200,
+            "headersMs": 3141.0,
+            "totalMs": 7766.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "6bce4fde8ced54a028b449f3f4e032f04dfe532f1f4e4d197053a2d7d17e583f",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 9224.5,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 65
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 282
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 1146
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 45
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 32
+            }
+          ],
+          "returned": true
+        }
+      ],
+      "ok": false,
+      "schema": "6a47032e245ae38766a8c51f1a0a8a1845dabfd03090ce1bc66c0ab9d3b30ae2",
+      "setupMs": 4217.95,
+      "timeMs": 18372.47
+    },
+    {
+      "block": 4,
+      "i": 0,
+      "place": 0,
+      "version": "1.0.13",
+      "engine": "native-dcd223eca258f203",
+      "entry": "46840e295667e82b5441dc4de49a8ea2c41e9a7387bd5c8f20170cfb72448e63",
+      "config": "4fb697a070c7dcf34e17782a8e620e8c253175e0dafb7693424611c10428dad6",
+      "turns": [
+        {
+          "heat": "cold",
+          "ok": true,
+          "stamp": 1798065050621418900,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 0,
+                "end": 519,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 0,
+                "end": 1500,
+                "bytes": 6364
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 2363,
+                "bytes": 28906
+              },
+              {
+                "name": "detail",
+                "start": 2364,
+                "end": 2548,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 2550,
+                "end": 2604,
+                "bytes": 64
+              }
+            ],
+            "overlap": 1500
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 2858.3,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 94.0,
+            "http": 200,
+            "headersMs": 844.0,
+            "totalMs": 844.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "c51e710faaaa7df490e82ae1f11d74fb1ee6fb707baf49cd7de5e26243872bfb",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 3781.0,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 499
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 1482
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 2346
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 167
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 38
+            }
+          ],
+          "returned": true
+        },
+        {
+          "heat": "warm",
+          "ok": true,
+          "stamp": 1798065054411211100,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 0,
+                "end": 87,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 0,
+                "end": 284,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 568,
+                "bytes": 28905
+              },
+              {
+                "name": "detail",
+                "start": 568,
+                "end": 628,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 629,
+                "end": 677,
+                "bytes": 64
+              }
+            ],
+            "overlap": 284
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 783.95,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 93.0,
+            "http": 200,
+            "headersMs": 984.0,
+            "totalMs": 984.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "a449b55a3bdf398300ae7586b2d3d93006e7ea365f1a5039d9bb5071372fe2c0",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 1853.12,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 63
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 259
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 545
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 45
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 33
+            }
+          ],
+          "returned": true
+        }
+      ],
+      "ok": true,
+      "schema": "6a47032e245ae38766a8c51f1a0a8a1845dabfd03090ce1bc66c0ab9d3b30ae2",
+      "setupMs": 4170.45,
+      "timeMs": 10276.18
+    },
+    {
+      "block": 4,
+      "i": 1,
+      "place": 1,
+      "version": "1.0.14",
+      "engine": "native-b2e04a352cfb5451",
+      "entry": "efe65e365c734b6f404ed0f4702bda74af7d149a9cdf5b7834435cb4f379fd1f",
+      "config": "4fb697a070c7dcf34e17782a8e620e8c253175e0dafb7693424611c10428dad6",
+      "turns": [
+        {
+          "heat": "cold",
+          "ok": true,
+          "stamp": 1798065060928747100,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 1,
+                "end": 562,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 1,
+                "end": 1598,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 1,
+                "end": 2409,
+                "bytes": 28906
+              },
+              {
+                "name": "detail",
+                "start": 2410,
+                "end": 2606,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 2607,
+                "end": 2654,
+                "bytes": 64
+              }
+            ],
+            "overlap": 1597
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 2917.26,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 94.0,
+            "http": 200,
+            "headersMs": 969.0,
+            "totalMs": 969.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "756d9d0e9080e3631d48de038f7dc4f871a97b209e80fd43ed79c380423adc93",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 3950.9,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 537
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 1578
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 2391
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 182
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 34
+            }
+          ],
+          "returned": true
+        },
+        {
+          "heat": "warm",
+          "ok": true,
+          "stamp": 1798065064886466800,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 0,
+                "end": 81,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 0,
+                "end": 306,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 1256,
+                "bytes": 28906
+              },
+              {
+                "name": "detail",
+                "start": 1257,
+                "end": 1312,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 1313,
+                "end": 1365,
+                "bytes": 64
+              }
+            ],
+            "overlap": 306
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 1477.37,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 94.0,
+            "http": 200,
+            "headersMs": 1156.0,
+            "totalMs": 1172.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "04bae19f94c286bad9e0ea09393783b39b5366842e27fe8ff0c51bd6e3a066d0",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 2717.07,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 59
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 285
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 1236
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 40
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 30
+            }
+          ],
+          "returned": true
+        }
+      ],
+      "ok": true,
+      "schema": "abb993b9840590e673ade7ec7e9c52e8096cfc11f4bb0cb27d273f064eec8775",
+      "setupMs": 4170.21,
+      "timeMs": 11154.39
+    },
+    {
+      "block": 5,
+      "i": 1,
+      "place": 0,
+      "version": "1.0.14",
+      "engine": "native-b2e04a352cfb5451",
+      "entry": "efe65e365c734b6f404ed0f4702bda74af7d149a9cdf5b7834435cb4f379fd1f",
+      "config": "4fb697a070c7dcf34e17782a8e620e8c253175e0dafb7693424611c10428dad6",
+      "turns": [
+        {
+          "heat": "cold",
+          "ok": true,
+          "stamp": 1798065072387252200,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 1,
+                "end": 494,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 1,
+                "end": 1577,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 2489,
+                "bytes": 28906
+              },
+              {
+                "name": "detail",
+                "start": 2489,
+                "end": 2717,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 2718,
+                "end": 2765,
+                "bytes": 64
+              }
+            ],
+            "overlap": 1576
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 3025.87,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 94.0,
+            "http": 200,
+            "headersMs": 1344.0,
+            "totalMs": 1344.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "6d848b6d3681d20f88cdeb20cb7534aaa6f0042bcc48331d02325813070d4402",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 4458.04,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 465
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 1549
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 2463
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 212
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 32
+            }
+          ],
+          "returned": true
+        },
+        {
+          "heat": "warm",
+          "ok": true,
+          "stamp": 1798065076856197500,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 0,
+                "end": 104,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 0,
+                "end": 297,
+                "bytes": 6364
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 588,
+                "bytes": 28905
+              },
+              {
+                "name": "detail",
+                "start": 589,
+                "end": 649,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 651,
+                "end": 698,
+                "bytes": 64
+              }
+            ],
+            "overlap": 297
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 818.21,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 78.0,
+            "http": 200,
+            "headersMs": 891.0,
+            "totalMs": 891.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "ff8376525959286c49e09cacbd83005d421dcd98630d721549f972752b205651",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 1800.45,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 74
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 271
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 561
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 44
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 32
+            }
+          ],
+          "returned": true
+        }
+      ],
+      "ok": true,
+      "schema": "abb993b9840590e673ade7ec7e9c52e8096cfc11f4bb0cb27d273f064eec8775",
+      "setupMs": 4439.24,
+      "timeMs": 11248.63
+    },
+    {
+      "block": 5,
+      "i": 0,
+      "place": 1,
+      "version": "1.0.13",
+      "engine": "native-dcd223eca258f203",
+      "entry": "46840e295667e82b5441dc4de49a8ea2c41e9a7387bd5c8f20170cfb72448e63",
+      "config": "4fb697a070c7dcf34e17782a8e620e8c253175e0dafb7693424611c10428dad6",
+      "turns": [
+        {
+          "heat": "cold",
+          "ok": true,
+          "stamp": 1798065083569009600,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 0,
+                "end": 481,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 0,
+                "end": 1465,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 2273,
+                "bytes": 28906
+              },
+              {
+                "name": "detail",
+                "start": 2274,
+                "end": 2454,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 2455,
+                "end": 2499,
+                "bytes": 64
+              }
+            ],
+            "overlap": 1465
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 2780.51,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 78.0,
+            "http": 200,
+            "headersMs": 953.0,
+            "totalMs": 953.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "6cf00a015b38f3e635e568dd77958f5b9feaba101bbc1957d3023996ba4e9486",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 3817.61,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 463
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 1447
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 2258
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 167
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 30
+            }
+          ],
+          "returned": true
+        },
+        {
+          "heat": "warm",
+          "ok": true,
+          "stamp": 1798065087397197700,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 0,
+                "end": 87,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 0,
+                "end": 315,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 1035,
+                "bytes": 28905
+              },
+              {
+                "name": "detail",
+                "start": 1036,
+                "end": 1090,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 1091,
+                "end": 1130,
+                "bytes": 64
+              }
+            ],
+            "overlap": 315
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 1242.91,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 110.0,
+            "http": 200,
+            "headersMs": 1110.0,
+            "totalMs": 1110.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "522adccf49a8c3fe0fbaade4534e887cf4afdc0f941890a7ba9cf000004bf6a4",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 2412.51,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 64
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 295
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 1015
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 41
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 26
+            }
+          ],
+          "returned": true
+        }
+      ],
+      "ok": true,
+      "schema": "6a47032e245ae38766a8c51f1a0a8a1845dabfd03090ce1bc66c0ab9d3b30ae2",
+      "setupMs": 4339.16,
+      "timeMs": 10934.66
+    },
+    {
+      "block": 6,
+      "i": 0,
+      "place": 0,
+      "version": "1.0.13",
+      "engine": "native-dcd223eca258f203",
+      "entry": "46840e295667e82b5441dc4de49a8ea2c41e9a7387bd5c8f20170cfb72448e63",
+      "config": "4fb697a070c7dcf34e17782a8e620e8c253175e0dafb7693424611c10428dad6",
+      "turns": [
+        {
+          "heat": "cold",
+          "ok": true,
+          "stamp": 1798065096338028800,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 1,
+                "end": 511,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 1,
+                "end": 1530,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 1,
+                "end": 2572,
+                "bytes": 28906
+              },
+              {
+                "name": "detail",
+                "start": 2573,
+                "end": 2764,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 2765,
+                "end": 2810,
+                "bytes": 64
+              }
+            ],
+            "overlap": 1529
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 3107.3,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 140.0,
+            "http": 200,
+            "headersMs": 1000.0,
+            "totalMs": 1000.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "7d6c0c9e5d3be1820bec662a0d64a4f6eba5f5a01ab0e98822c7bdd016dbb697",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 4203.15,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 491
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 1513
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 2554
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 177
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 31
+            }
+          ],
+          "returned": true
+        },
+        {
+          "heat": "warm",
+          "ok": true,
+          "stamp": 1798065100552898200,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 0,
+                "end": 128,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 0,
+                "end": 446,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 1560,
+                "bytes": 28906
+              },
+              {
+                "name": "detail",
+                "start": 1560,
+                "end": 1617,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 1618,
+                "end": 1666,
+                "bytes": 64
+              }
+            ],
+            "overlap": 446
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 1801.43,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 94.0,
+            "http": 200,
+            "headersMs": 1047.0,
+            "totalMs": 1047.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "e50d93e446c990374ced41885ecbae874b6832c6e6b96bd3f9ed5a5c39153830",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 2925.91,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 98
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 417
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 1533
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 41
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 31
+            }
+          ],
+          "returned": true
+        }
+      ],
+      "ok": true,
+      "schema": "6a47032e245ae38766a8c51f1a0a8a1845dabfd03090ce1bc66c0ab9d3b30ae2",
+      "setupMs": 6144.39,
+      "timeMs": 13710.99
+    },
+    {
+      "block": 6,
+      "i": 1,
+      "place": 1,
+      "version": "1.0.14",
+      "engine": "native-b2e04a352cfb5451",
+      "entry": "efe65e365c734b6f404ed0f4702bda74af7d149a9cdf5b7834435cb4f379fd1f",
+      "config": "4fb697a070c7dcf34e17782a8e620e8c253175e0dafb7693424611c10428dad6",
+      "turns": [
+        {
+          "heat": "cold",
+          "ok": true,
+          "stamp": 1798065108260628700,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 0,
+                "end": 464,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 0,
+                "end": 1205,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 1982,
+                "bytes": 28905
+              },
+              {
+                "name": "detail",
+                "start": 1983,
+                "end": 2234,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 2236,
+                "end": 2285,
+                "bytes": 64
+              }
+            ],
+            "overlap": 1205
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 2543.79,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 93.0,
+            "http": 200,
+            "headersMs": 1156.0,
+            "totalMs": 1156.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "ebb0b7ba3b1f13757207973d8d99ec8a4a5f00a34bdc245039e41fe1b999b8f7",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 3789.3,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 445
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 1189
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 1964
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 232
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 32
+            }
+          ],
+          "returned": true
+        },
+        {
+          "heat": "warm",
+          "ok": true,
+          "stamp": 1798065112059832000,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 1,
+                "end": 100,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 1,
+                "end": 325,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 1,
+                "end": 1036,
+                "bytes": 28905
+              },
+              {
+                "name": "detail",
+                "start": 1037,
+                "end": 1094,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 1095,
+                "end": 1139,
+                "bytes": 64
+              }
+            ],
+            "overlap": 324
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 1245.7,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 94.0,
+            "http": 200,
+            "headersMs": 1281.0,
+            "totalMs": 1281.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "4cf1cc36a42921640d8c929b2e44c29ba9c0e491e29a6ef6522efe10bd4f6b5a",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 2595.9,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 71
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 299
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 1012
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 44
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 29
+            }
+          ],
+          "returned": true
+        }
+      ],
+      "ok": true,
+      "schema": "abb993b9840590e673ade7ec7e9c52e8096cfc11f4bb0cb27d273f064eec8775",
+      "setupMs": 4326.86,
+      "timeMs": 10886.13
+    },
+    {
+      "block": 7,
+      "i": 1,
+      "place": 0,
+      "version": "1.0.14",
+      "engine": "native-b2e04a352cfb5451",
+      "entry": "efe65e365c734b6f404ed0f4702bda74af7d149a9cdf5b7834435cb4f379fd1f",
+      "config": "4fb697a070c7dcf34e17782a8e620e8c253175e0dafb7693424611c10428dad6",
+      "turns": [
+        {
+          "heat": "cold",
+          "ok": true,
+          "stamp": 1798065118780939300,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 0,
+                "end": 624,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 0,
+                "end": 1639,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 2661,
+                "bytes": 28906
+              },
+              {
+                "name": "detail",
+                "start": 2661,
+                "end": 2879,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 2880,
+                "end": 2924,
+                "bytes": 64
+              }
+            ],
+            "overlap": 1639
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 3202.57,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 94.0,
+            "http": 200,
+            "headersMs": 1625.0,
+            "totalMs": 1625.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "fbe5d97e61a51766b064d3b966ce905b460bd48611df9248e0a722330d478431",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 4909.76,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 598
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 1622
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 2635
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 204
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 29
+            }
+          ],
+          "returned": true
+        },
+        {
+          "heat": "warm",
+          "ok": true,
+          "stamp": 1798065123703770700,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 0,
+                "end": 82,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 0,
+                "end": 300,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 1058,
+                "bytes": 28905
+              },
+              {
+                "name": "detail",
+                "start": 1058,
+                "end": 1147,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 1148,
+                "end": 1230,
+                "bytes": 64
+              }
+            ],
+            "overlap": 300
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 1357.94,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 78.0,
+            "http": 200,
+            "headersMs": 859.0,
+            "totalMs": 859.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "bad596565b70cdb3eb2f6448d8c3599d3ea9933d0663cbfb7a3a16e2f26f2321",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 2313.74,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 60
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 279
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 1022
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 59
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 47
+            }
+          ],
+          "returned": true
+        }
+      ],
+      "ok": true,
+      "schema": "abb993b9840590e673ade7ec7e9c52e8096cfc11f4bb0cb27d273f064eec8775",
+      "setupMs": 3931.85,
+      "timeMs": 11242.86
+    },
+    {
+      "block": 7,
+      "i": 0,
+      "place": 1,
+      "version": "1.0.13",
+      "engine": "native-dcd223eca258f203",
+      "entry": "46840e295667e82b5441dc4de49a8ea2c41e9a7387bd5c8f20170cfb72448e63",
+      "config": "4fb697a070c7dcf34e17782a8e620e8c253175e0dafb7693424611c10428dad6",
+      "turns": [
+        {
+          "heat": "cold",
+          "ok": true,
+          "stamp": 1798065130123640000,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 1,
+                "end": 757,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 0,
+                "end": 1925,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 2888,
+                "bytes": 28906
+              },
+              {
+                "name": "detail",
+                "start": 2889,
+                "end": 3113,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 3114,
+                "end": 3163,
+                "bytes": 64
+              }
+            ],
+            "overlap": 1925
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 3421.32,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 94.0,
+            "http": 200,
+            "headersMs": 907.0,
+            "totalMs": 907.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "0d392ed528a566bca3c251c44e1d35d9ce9611a11735a5a364a72e43876754a0",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 4386.7,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 728
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 1899
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 2872
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 208
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 34
+            }
+          ],
+          "returned": true
+        },
+        {
+          "heat": "warm",
+          "ok": true,
+          "stamp": 1798065134522146200,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 0,
+                "end": 88,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 0,
+                "end": 257,
+                "bytes": 6364
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 560,
+                "bytes": 28903
+              },
+              {
+                "name": "detail",
+                "start": 560,
+                "end": 631,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 633,
+                "end": 688,
+                "bytes": 64
+              }
+            ],
+            "overlap": 257
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 794.42,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 93.0,
+            "http": 200,
+            "headersMs": 1078.0,
+            "totalMs": 1093.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "1b1dccf551a67b0af7f1c54ec9a5d320c920a72ef0925e7838b128deb5b71557",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 1971.64,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 66
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 236
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 539
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 55
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 36
+            }
+          ],
+          "returned": true
+        }
+      ],
+      "ok": true,
+      "schema": "6a47032e245ae38766a8c51f1a0a8a1845dabfd03090ce1bc66c0ab9d3b30ae2",
+      "setupMs": 3994.65,
+      "timeMs": 10719.11
+    },
+    {
+      "block": 8,
+      "i": 0,
+      "place": 0,
+      "version": "1.0.13",
+      "engine": "native-dcd223eca258f203",
+      "entry": "46840e295667e82b5441dc4de49a8ea2c41e9a7387bd5c8f20170cfb72448e63",
+      "config": "4fb697a070c7dcf34e17782a8e620e8c253175e0dafb7693424611c10428dad6",
+      "turns": [
+        {
+          "heat": "cold",
+          "ok": true,
+          "stamp": 1798065141627382400,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 0,
+                "end": 554,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 0,
+                "end": 1687,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 2778,
+                "bytes": 28905
+              },
+              {
+                "name": "detail",
+                "start": 2779,
+                "end": 3001,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 3002,
+                "end": 3049,
+                "bytes": 64
+              }
+            ],
+            "overlap": 1687
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 3322.82,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 93.0,
+            "http": 200,
+            "headersMs": 1000.0,
+            "totalMs": 1015.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "c84d36d4dd121ee8b490c31a3c807affe0357bfcb4d574bc24a3680d3e9396a5",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 4407.28,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 529
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 1666
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 2758
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 206
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 33
+            }
+          ],
+          "returned": true
+        },
+        {
+          "heat": "warm",
+          "ok": true,
+          "stamp": 1798065146046879100,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 0,
+                "end": 102,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 0,
+                "end": 269,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 463,
+                "bytes": 28904
+              },
+              {
+                "name": "detail",
+                "start": 463,
+                "end": 517,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 518,
+                "end": 558,
+                "bytes": 64
+              }
+            ],
+            "overlap": 269
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 660.35,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 78.0,
+            "http": 200,
+            "headersMs": 1078.0,
+            "totalMs": 1078.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "9f867cc94385f0e91a1744a537728867840724aec8575f5b86e8a7ea4c7be476",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 1832.87,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 75
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 247
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 440
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 39
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 26
+            }
+          ],
+          "returned": true
+        }
+      ],
+      "ok": true,
+      "schema": "6a47032e245ae38766a8c51f1a0a8a1845dabfd03090ce1bc66c0ab9d3b30ae2",
+      "setupMs": 4743.34,
+      "timeMs": 11344.07
+    },
+    {
+      "block": 8,
+      "i": 1,
+      "place": 1,
+      "version": "1.0.14",
+      "engine": "native-b2e04a352cfb5451",
+      "entry": "efe65e365c734b6f404ed0f4702bda74af7d149a9cdf5b7834435cb4f379fd1f",
+      "config": "4fb697a070c7dcf34e17782a8e620e8c253175e0dafb7693424611c10428dad6",
+      "turns": [
+        {
+          "heat": "cold",
+          "ok": true,
+          "stamp": 1798065152349274400,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 0,
+                "end": 480,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 0,
+                "end": 1535,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 2587,
+                "bytes": 28906
+              },
+              {
+                "name": "detail",
+                "start": 2588,
+                "end": 2765,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 2766,
+                "end": 2811,
+                "bytes": 64
+              }
+            ],
+            "overlap": 1535
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 3068.06,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 94.0,
+            "http": 200,
+            "headersMs": 1157.0,
+            "totalMs": 1157.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "4806a57b1f74a24aec6dc0d7edbf9df87ae7d88dc55bfd6d84246cfc621ddb73",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 4305.44,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 460
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 1506
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 2565
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 163
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 28
+            }
+          ],
+          "returned": true
+        },
+        {
+          "heat": "warm",
+          "ok": true,
+          "stamp": 1798065156667154000,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 1,
+                "end": 85,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 1,
+                "end": 258,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 472,
+                "bytes": 28905
+              },
+              {
+                "name": "detail",
+                "start": 472,
+                "end": 526,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 527,
+                "end": 570,
+                "bytes": 64
+              }
+            ],
+            "overlap": 257
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 675.15,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 78.0,
+            "http": 200,
+            "headersMs": 922.0,
+            "totalMs": 922.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "5733b0199e4ae2536a9226cd0b5a98fd46740f048da57e72a376c00f91288583",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 1671.27,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 59
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 235
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 447
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 40
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 28
+            }
+          ],
+          "returned": true
+        }
+      ],
+      "ok": true,
+      "schema": "abb993b9840590e673ade7ec7e9c52e8096cfc11f4bb0cb27d273f064eec8775",
+      "setupMs": 4080.24,
+      "timeMs": 10590.85
+    },
+    {
+      "block": 9,
+      "i": 1,
+      "place": 0,
+      "version": "1.0.14",
+      "engine": "native-b2e04a352cfb5451",
+      "entry": "efe65e365c734b6f404ed0f4702bda74af7d149a9cdf5b7834435cb4f379fd1f",
+      "config": "4fb697a070c7dcf34e17782a8e620e8c253175e0dafb7693424611c10428dad6",
+      "turns": [
+        {
+          "heat": "cold",
+          "ok": true,
+          "stamp": 1798065162988046500,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 0,
+                "end": 450,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 0,
+                "end": 1565,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 2369,
+                "bytes": 28906
+              },
+              {
+                "name": "detail",
+                "start": 2370,
+                "end": 2556,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 2558,
+                "end": 2600,
+                "bytes": 64
+              }
+            ],
+            "overlap": 1565
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 2840.33,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 78.0,
+            "http": 200,
+            "headersMs": 922.0,
+            "totalMs": 937.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "ceac94703517e74a547f49d828c2644fb1af031008bb4751dfea18186ce7d8ab",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 3829.78,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 427
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 1547
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 2346
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 171
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 27
+            }
+          ],
+          "returned": true
+        },
+        {
+          "heat": "warm",
+          "ok": true,
+          "stamp": 1798065166831867900,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 0,
+                "end": 77,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 0,
+                "end": 320,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 1142,
+                "bytes": 28906
+              },
+              {
+                "name": "detail",
+                "start": 1142,
+                "end": 1203,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 1204,
+                "end": 1252,
+                "bytes": 64
+              }
+            ],
+            "overlap": 320
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 1364.02,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 93.0,
+            "http": 200,
+            "headersMs": 890.0,
+            "totalMs": 890.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "75f72f61dc0b5fc0b225db360122a5bc49aedbca44d6f63c30006fa8ef6f9b2a",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 2329.5,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 55
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 300
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 1111
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 45
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 33
+            }
+          ],
+          "returned": true
+        }
+      ],
+      "ok": true,
+      "schema": "abb993b9840590e673ade7ec7e9c52e8096cfc11f4bb0cb27d273f064eec8775",
+      "setupMs": 4093.82,
+      "timeMs": 10835.63
+    },
+    {
+      "block": 9,
+      "i": 0,
+      "place": 1,
+      "version": "1.0.13",
+      "engine": "native-dcd223eca258f203",
+      "entry": "46840e295667e82b5441dc4de49a8ea2c41e9a7387bd5c8f20170cfb72448e63",
+      "config": "4fb697a070c7dcf34e17782a8e620e8c253175e0dafb7693424611c10428dad6",
+      "turns": [
+        {
+          "heat": "cold",
+          "ok": true,
+          "stamp": 1798065173189919200,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 0,
+                "end": 455,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 0,
+                "end": 1451,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 2340,
+                "bytes": 28906
+              },
+              {
+                "name": "detail",
+                "start": 2341,
+                "end": 2545,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 2546,
+                "end": 2594,
+                "bytes": 64
+              }
+            ],
+            "overlap": 1451
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 2842.03,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 94.0,
+            "http": 200,
+            "headersMs": 2469.0,
+            "totalMs": 2469.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "0a7e1d53b23f415d5f856fcd82b080e87dde762f7c2d9c52c0d16d46bc50b880",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 5381.87,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 435
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 1436
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 2324
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 190
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 33
+            }
+          ],
+          "returned": true
+        },
+        {
+          "heat": "warm",
+          "ok": true,
+          "stamp": 1798065178587218600,
+          "check": {
+            "item": "template.api7-object-access",
+            "pages": 6,
+            "detailBytes": 11144,
+            "events": [
+              {
+                "name": "rg",
+                "start": 1,
+                "end": 88,
+                "bytes": 43
+              },
+              {
+                "name": "catalog",
+                "start": 0,
+                "end": 314,
+                "bytes": 6365
+              },
+              {
+                "name": "sdk",
+                "start": 0,
+                "end": 1027,
+                "bytes": 28905
+              },
+              {
+                "name": "detail",
+                "start": 1028,
+                "end": 1087,
+                "bytes": 11144
+              },
+              {
+                "name": "verify",
+                "start": 1088,
+                "end": 1130,
+                "bytes": 64
+              }
+            ],
+            "overlap": 314
+          },
+          "verified": {
+            "top": "TopPart",
+            "children": "Parts",
+            "item": "Part",
+            "source": "template.api7-object-access"
+          },
+          "question": "8b1baa360d5944fc3d841d456850e6af8e71cbc908a55114d6678b8fea1c3e92",
+          "beforeFinalMs": 1244.75,
+          "verifiedInput": true,
+          "endpoint": {
+            "route": "nvidia/nemotron-3.5-lightning:free",
+            "service": "standard",
+            "fingerprint": "67d9bb67921777c210e1f80edf2ac3099617be2737a77a2c374c3bdf4e1d95a6",
+            "inputBytes": 946,
+            "connectMs": 94.0,
+            "http": 200,
+            "headersMs": 1032.0,
+            "totalMs": 1047.0,
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "provider": "Nvidia",
+            "finish": "stop",
+            "usage": {
+              "prompt_tokens": 139,
+              "completion_tokens": 36,
+              "total_tokens": 175,
+              "cost": 0
+            }
+          },
+          "raw": "76c5dd90fb154c5ebafa24568fcf72717c01b1752ce296d1bf6f9f3c154bb606",
+          "answer": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "correct": true,
+          "wrong": [],
+          "unexpected": 0,
+          "normalized": {
+            "top": "4da621b1851acff70696c324d0c9c8ece157839575f000338b997b9735f7cd99",
+            "children": "cef99ea7cc43a7e8aca784969d44156e0ea20c97ec98118ce7c5e2b1fd09970e",
+            "item": "0c247e29568efc7a174b857d82ea47858f312e35c526a95a306a4e6bc270c0fb",
+            "source": "ebb6cb1b8679378bdc27ca2714a9feb6dd3f2d5d3fbff2ce1001135f87e974bd"
+          },
+          "modelOk": true,
+          "accepted": true,
+          "trusted": true,
+          "finalHash": "9aeabc7f67866dacd9840263d52367783b8c2032c3547bfe6defc9e6503ede2d",
+          "ms": 2380.74,
+          "requests": 2,
+          "calls": [
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 62
+            },
+            {
+              "name": "kompas3d_search_catalog",
+              "status": "completed",
+              "ms": 287
+            },
+            {
+              "name": "kompas3d_search_sdk",
+              "status": "completed",
+              "ms": 999
+            },
+            {
+              "name": "kompas3d_read_catalog",
+              "status": "completed",
+              "ms": 42
+            },
+            {
+              "name": "js",
+              "status": "completed",
+              "ms": 28
+            }
+          ],
+          "returned": true
+        }
+      ],
+      "ok": true,
+      "schema": "6a47032e245ae38766a8c51f1a0a8a1845dabfd03090ce1bc66c0ab9d3b30ae2",
+      "setupMs": 3423.63,
+      "timeMs": 11597.88
+    }
+  ]
+}

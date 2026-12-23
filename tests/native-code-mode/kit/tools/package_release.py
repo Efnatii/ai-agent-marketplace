@@ -62,6 +62,15 @@ def payload(root=ROOT):
     paths.update(('evidence/inventory-112.json','evidence/release-113.json'))
     require(set(install.load(root/'evidence/release-113.json')['receipts'])==CONTINUATIONS,'Неполная проверка 1.0.13')
     paths.update('evidence/'+k for k in CONTINUATIONS)
+    from check_114 import RECEIPTS as CURRENT_114, verify as verify_114
+    if root.resolve()==ROOT.resolve():
+        verify_114()
+    else:
+        receipt=install.load(ROOT/'evidence/release-114.json')
+        require(install.load(root/'evidence/release-114.json')==receipt,'Другая опись проверок')
+        require(set(receipt['receipts'])==CURRENT_114 and all(install.digest(root/'evidence'/k)==v for k,v in receipt['receipts'].items()),'Результаты не совпали')
+    paths.update(('evidence/release-114.json','verification/compare_114.py'))
+    paths.update('evidence/'+k for k in CURRENT_114)
     paths.update(('docs/source-viewer.html','evidence/installer-107-111.py.txt',
                   'evidence/installer-111-r2.json','evidence/installer-111-r2.py.txt',
                   'evidence/inventory-111.json','installation-1.0.11.json',

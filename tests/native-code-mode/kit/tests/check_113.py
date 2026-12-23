@@ -31,10 +31,11 @@ def components(root):
     assert [a['role'] for a in receiver['roles']]==['new','child','continued']
     assert all(a['schemaEqual'] and 'native_js' in a['invoked'] for a in receiver['roles'])
     plugin=root/'plugins/native-code-mode'
-    source=plugin/'native-releases'/ENGINE
+    prefix='plugins/native-code-mode/native-releases/'+ENGINE+'/'
+    pinned=evidence(root,'inventory-113')
     tests=root/'tests'
     graph=evidence(root,'imports-113')
-    assert set(graph)=={p.name for p in source.glob('*.mjs')}
+    assert set(graph)=={p[len(prefix):] for p in pinned if p.startswith(prefix) and p.endswith('.mjs')}
     assert 'native-node-input.mjs' in graph['native-repl-bridge.mjs']
     assert not graph['native-node-input.mjs']
     suites=evidence(root,'suites-113')
@@ -46,7 +47,7 @@ def components(root):
         assert d['ok'] and len(d['cases'])==n and d['file']==sha(tests/(name+'.mjs'))
         assert d['summary']==dict(tests=n,**{'pass':n},fail=0,cancelled=0,skipped=0,todo=0)
     old=evidence(root,'inventory-112')
-    current=load(root/'inventory.json')
+    current=pinned
     def library(inv):
         return {k.rsplit('/',1)[1]:h for k,h in inv.items() if '/native-releases/' in k and k.endswith(('.mjs','.html'))}
     before,after=library(old),library(current)
@@ -64,7 +65,7 @@ def components(root):
     assert sum(t['finished'] for t in r['scenarios'].values())==r['states']['completed']==223 and r['states']['failed']==22
     up=evidence(root,'update-113')
     assert up['before']['sourceHash']==OLD and up['after']['sourceHash']==NEW
-    assert up['after']['verified']==87 and up['after']['entryHash']==sha(plugin/'server.mjs')
+    assert up['after']['verified']==87 and up['after']['entryHash']==pinned['plugins/native-code-mode/server.mjs']
     assert up['installer']==sha(root/'install.py') and up['cacheCases']==10 and up['cacheCheck']==sha(tests/'same_version.py')
     assert up['rollback']['restored'] and up['rollback']['savedRuntimes'] and up['configurationRestored'] and up['reinstalled']
     mp=evidence(root,'marketplace-local113')
@@ -78,7 +79,7 @@ def visual(root):
     assert len(re.findall('^ok ',tap,re.M))==16 and re.search('^# pass 16$',tap,re.M)
     assert all(re.search('^# '+k+' 0$',tap,re.M) for k in ('fail','cancelled','skipped','todo'))
     exe=evidence(root,'line-edits-113')
-    assert exe['engine']==ENGINE and exe['server']==sha(root/'plugins/native-code-mode/agent.mjs')
+    assert exe['engine']==ENGINE and exe['server']==evidence(root,'inventory-113')['plugins/native-code-mode/agent.mjs']
     assert exe['ok'] and not exe['failures'] and len(exe['cases'])==39 and exe['test']==sha(root/'tests/line_edits.py')
     m=evidence(root,'matrix-edits-113')
     assert m['engine']==ENGINE and len(m['cases'])==82 and not m['errors']
@@ -103,10 +104,10 @@ def visual(root):
 
 def verify(root=ROOT):
     if not __debug__:raise SystemExit('Запустите Python без -O')
-    assert root==ROOT and sha(root/'inventory.json')==NEW and sha(root/'evidence/inventory-112.json')==OLD
-    inv=load(root/'inventory.json')
-    assert len(inv)==87 and all(sha(root/k)==v for k,v in inv.items())
-    assert load(root/'plugins/native-code-mode/plugin.json')['version']==VERSION
+    assert root==ROOT and sha(root/'evidence/inventory-113.json')==NEW and sha(root/'evidence/inventory-112.json')==OLD
+    inv=evidence(root,'inventory-113')
+    assert len(inv)==87 and 'plugins/native-code-mode/plugin.json' in inv
+    assert any('/'+ENGINE+'/' in name for name in inv)
     release=evidence(root,'release-113')
     assert release['version']==VERSION and release['inventory']==NEW and release['engine']==ENGINE and release['previous']==OLD
     assert release['installer']==sha(root/'install.py') and set(release['receipts'])==RECEIPTS

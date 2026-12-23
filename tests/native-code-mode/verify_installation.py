@@ -25,9 +25,10 @@ def check(version,number,receipt_sha,archive):
     current={k:h for k,h in get(KIT/'inventory.json').items() if k.startswith('plugins/')}
     active=get(KIT/'evidence/release-110.json')
     assert active['inventory' if latest else 'previous']==r['inventory'] and active['inventory']==sha(KIT/'evidence/inventory-110.json')
-    assert sha(KIT/'inventory.json')=='c388a891f03bf9bd721db1bc58f27d97b406660bf49be4fc960f31577a787ca3'
+    assert sha(KIT/'inventory.json')=='d4acc17ed7606484cafe4d90b3bbb3de7f8ca590b69fb5dac69fecb2d2e8157c'
+    assert sha(KIT/'evidence/inventory-113.json')=='c388a891f03bf9bd721db1bc58f27d97b406660bf49be4fc960f31577a787ca3'
     assert sha(KIT/'evidence/inventory-112.json')=='dbadce4cef568e0056ca48fded26f4234a4a5d0a29e68c06f9dafe77d698f8e9'
-    assert len(current)==86 and all(sha(REPO/k)==v for k,v in current.items())
+    assert len(current)==88 and all(sha(REPO/k)==v for k,v in current.items())
     index=get(REPO/'.agents/plugins/marketplace.json')
     entry,=[x for x in index['plugins']if x['name']=='native-code-mode']
     assert entry['source']==dict(source='local',path='./plugins/native-code-mode')
@@ -357,10 +358,10 @@ def verify_113(r):
     release=get(KIT/'evidence/release-113.json')
     assert r['version']==release['version']=='1.0.13'
     assert r['engine']==r['engineLoaded']==release['engine']=='native-dcd223eca258f203'
-    assert r['inventory']==release['inventory']==sha(KIT/'inventory.json')
+    assert r['inventory']==release['inventory']==sha(KIT/'evidence/inventory-113.json')
     assert r['previous']==release['previous']==sha(KIT/'evidence/inventory-112.json')
     assert r['engineBefore']==get(KIT/'evidence/release-112.json')['engine']
-    assert r['manifest']==sha(KIT/'SHA256SUMS.txt')=='d678a2a548491fb12156d663f28609bda0900ac27e5394706c248f28dd76dd91'
+    assert r['manifest']==sha(HERE/'evidence/SHA256SUMS-113.txt')=='d678a2a548491fb12156d663f28609bda0900ac27e5394706c248f28dd76dd91'
     assert r['proofs']['release-113']==sha(KIT/'evidence/release-113.json')
     assert r['commit']=='0ed83e77d2acb0e1b618518d4bf9f377c729743d' and r['source']=='Efnatii/ai-agent-marketplace'
     assert r['archive']=='cac681f55d4b8bc8e4c6523f571a29d6b5b9d684b7edcf9134d1897d8d17581b' and r['zipEntries']==490

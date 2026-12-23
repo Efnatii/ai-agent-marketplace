@@ -1,0 +1,108 @@
+{
+  "test": "e5dfe79d2ee1224adf7393cf7a287b5577356658d68b1f4bb318e9406aefe609",
+  "source": "local marketplace",
+  "catalog": "efnatii-ai-agent-marketplace",
+  "version": "1.0.14",
+  "inventory": "d4acc17ed7606484cafe4d90b3bbb3de7f8ca590b69fb5dac69fecb2d2e8157c",
+  "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+  "flight": [
+    {
+      "step": "catalog",
+      "ms": 79,
+      "exit": 0,
+      "stdout": "45cb1b2314947406554fce9c64eb55013b5bb5e3a8aae2b9846b686522be4c66",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "preview",
+      "ms": 62,
+      "exit": 0,
+      "stdout": "f34f5775e50935d60b5e991e9ff019d22932ad1c98c9e9e15051d9ee1b1261bb",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "add",
+      "ms": 109,
+      "exit": 0,
+      "stdout": "fea6fdbbbc42259157cf58c6406e8551d3a53556e7a46dd770443ac239d959af",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "prepare",
+      "ms": 9719,
+      "exit": 0,
+      "stdout": "b2dd54903a9150e88b94e5a71e7481d73ae6360515241adfe2ac3b7f62370819",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "inference": false,
+  "accepted": true,
+  "files": 88,
+  "steps": [
+    {
+      "kind": "new",
+      "expected": "A1",
+      "values": [
+        "A1",
+        "A1",
+        "A1",
+        "A1"
+      ],
+      "ok": true
+    },
+    {
+      "kind": "in-place",
+      "expected": "A2",
+      "values": [
+        "A2",
+        "A2",
+        "A2",
+        "A2"
+      ],
+      "ok": true
+    },
+    {
+      "kind": "new",
+      "expected": "B1",
+      "values": [
+        "B1",
+        "B1",
+        "B1",
+        "B1"
+      ],
+      "ok": true
+    },
+    {
+      "kind": "resumed",
+      "expected": "A2",
+      "values": [
+        "A2",
+        "A2",
+        "A2",
+        "A2"
+      ],
+      "ok": true
+    },
+    {
+      "kind": "resumed",
+      "expected": "B2",
+      "values": [
+        "B2",
+        "B2",
+        "B2",
+        "B2"
+      ],
+      "ok": true
+    }
+  ],
+  "skills": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "calls": 26,
+  "sessions": 2,
+  "checkedAgain": 88,
+  "unchanged": true
+}

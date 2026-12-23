@@ -1,0 +1,531 @@
+{
+  "version": "1.0.14",
+  "rel": "native-b2e04a352cfb5451",
+  "sha256": "dc5b324d6d8d7e3bbccf7b100e2ca9bd7e9d4ca90b96d2b9befada8ad87a5d04",
+  "mode": "full",
+  "errors": [],
+  "observations": [
+    {
+      "key": "powershell",
+      "stable": true,
+      "rows": [
+        {
+          "i": 0,
+          "v": [
+            330,
+            131,
+            149,
+            93,
+            1,
+            1,
+            300
+          ]
+        },
+        {
+          "i": 1,
+          "v": [
+            330,
+            131,
+            149,
+            93,
+            1,
+            1,
+            330
+          ]
+        }
+      ],
+      "sizes": [
+        330
+      ]
+    },
+    {
+      "key": "trailing-5",
+      "stable": true,
+      "rows": [
+        {
+          "i": 0,
+          "v": [
+            330,
+            131,
+            93,
+            93,
+            0,
+            0,
+            330
+          ]
+        }
+      ],
+      "sizes": []
+    },
+    {
+      "key": "trailing-6",
+      "stable": true,
+      "rows": [
+        {
+          "i": 0,
+          "v": [
+            330,
+            131,
+            112,
+            93,
+            1,
+            1,
+            330
+          ]
+        }
+      ],
+      "sizes": []
+    },
+    {
+      "key": "trailing-7",
+      "stable": true,
+      "rows": [
+        {
+          "i": 0,
+          "v": [
+            330,
+            131,
+            130,
+            93,
+            1,
+            1,
+            330
+          ]
+        }
+      ],
+      "sizes": []
+    },
+    {
+      "key": "trailing-8",
+      "stable": true,
+      "rows": [
+        {
+          "i": 0,
+          "v": [
+            330,
+            131,
+            149,
+            93,
+            1,
+            1,
+            330
+          ]
+        }
+      ],
+      "sizes": []
+    },
+    {
+      "key": "trailing-9",
+      "stable": true,
+      "rows": [
+        {
+          "i": 0,
+          "v": [
+            330,
+            131,
+            167,
+            93,
+            1,
+            1,
+            330
+          ]
+        }
+      ],
+      "sizes": []
+    },
+    {
+      "key": "plain-lines",
+      "stable": true,
+      "rows": [
+        {
+          "i": 0,
+          "v": [
+            330,
+            131,
+            149,
+            93,
+            1,
+            1,
+            330
+          ]
+        }
+      ],
+      "sizes": []
+    },
+    {
+      "key": "short",
+      "stable": true,
+      "rows": [
+        {
+          "i": 0,
+          "v": [
+            255,
+            56,
+            19,
+            19,
+            0,
+            0,
+            330
+          ]
+        },
+        {
+          "i": 1,
+          "v": [
+            255,
+            56,
+            19,
+            19,
+            0,
+            0,
+            255
+          ]
+        }
+      ],
+      "sizes": [
+        255
+      ]
+    },
+    {
+      "key": "width-736",
+      "stable": true,
+      "rows": [
+        {
+          "i": 0,
+          "v": [
+            478,
+            131,
+            149,
+            93,
+            1,
+            1,
+            255
+          ]
+        },
+        {
+          "i": 1,
+          "v": [
+            478,
+            131,
+            149,
+            93,
+            1,
+            1,
+            478
+          ]
+        }
+      ],
+      "sizes": [
+        478
+      ]
+    },
+    {
+      "key": "width-340",
+      "stable": true,
+      "rows": [
+        {
+          "i": 0,
+          "v": [
+            478,
+            131,
+            149,
+            93,
+            1,
+            1,
+            478
+          ]
+        }
+      ],
+      "sizes": []
+    },
+    {
+      "key": "width-512",
+      "stable": true,
+      "rows": [
+        {
+          "i": 0,
+          "v": [
+            478,
+            131,
+            149,
+            93,
+            1,
+            1,
+            478
+          ]
+        }
+      ],
+      "sizes": []
+    },
+    {
+      "key": "width-940",
+      "stable": true,
+      "rows": [
+        {
+          "i": 0,
+          "v": [
+            478,
+            131,
+            149,
+            93,
+            1,
+            1,
+            478
+          ]
+        }
+      ],
+      "sizes": []
+    },
+    {
+      "key": "blank",
+      "stable": true,
+      "rows": [
+        {
+          "i": 0,
+          "v": [
+            330,
+            131,
+            223,
+            93,
+            1,
+            1,
+            478
+          ]
+        },
+        {
+          "i": 1,
+          "v": [
+            330,
+            131,
+            223,
+            93,
+            1,
+            1,
+            330
+          ]
+        }
+      ],
+      "sizes": [
+        330
+      ]
+    },
+    {
+      "key": "lf",
+      "stable": true,
+      "rows": [
+        {
+          "i": 0,
+          "v": [
+            330,
+            131,
+            205,
+            93,
+            1,
+            1,
+            330
+          ]
+        }
+      ],
+      "sizes": []
+    },
+    {
+      "key": "wrap",
+      "stable": true,
+      "rows": [
+        {
+          "i": 0,
+          "v": [
+            330,
+            131,
+            149,
+            93,
+            1,
+            1,
+            330
+          ]
+        }
+      ],
+      "sizes": []
+    },
+    {
+      "key": "tab",
+      "stable": true,
+      "rows": [
+        {
+          "i": 0,
+          "v": [
+            330,
+            131,
+            353,
+            93,
+            1,
+            1,
+            330
+          ]
+        }
+      ],
+      "sizes": []
+    },
+    {
+      "key": "wide",
+      "stable": true,
+      "rows": [
+        {
+          "i": 0,
+          "v": [
+            330,
+            131,
+            167,
+            93,
+            1,
+            1,
+            330
+          ]
+        }
+      ],
+      "sizes": []
+    }
+  ],
+  "browser": "160.0.8195.19",
+  "frameRace": {
+    "stale": [],
+    "parentDelta": 37,
+    "heightDelta": 0,
+    "contentDelta": 0,
+    "hostResize": []
+  },
+  "actions": [
+    {
+      "width": 736,
+      "Код": {
+        "open": {
+          "from": 298,
+          "to": 503,
+          "hostChanges": 1,
+          "textSha": "4c63622379a11e88c6f2e906af589aa5caf02ecfb32ebdbd36608db402b25975"
+        },
+        "close": {
+          "from": 503,
+          "to": 298,
+          "hostChanges": 1,
+          "textSha": "4c63622379a11e88c6f2e906af589aa5caf02ecfb32ebdbd36608db402b25975"
+        }
+      },
+      "Вывод": {
+        "open": {
+          "from": 131,
+          "to": 187,
+          "hostChanges": 1,
+          "textSha": "b58e0098bbf7a7b18fc4633776c56395897f139c16592c413f5dc26c432f390e"
+        },
+        "close": {
+          "from": 187,
+          "to": 131,
+          "hostChanges": 1,
+          "textSha": "b58e0098bbf7a7b18fc4633776c56395897f139c16592c413f5dc26c432f390e"
+        }
+      }
+    },
+    {
+      "width": 340,
+      "Код": {
+        "open": {
+          "from": 298,
+          "to": 577,
+          "hostChanges": 1,
+          "textSha": "4c63622379a11e88c6f2e906af589aa5caf02ecfb32ebdbd36608db402b25975"
+        },
+        "close": {
+          "from": 577,
+          "to": 298,
+          "hostChanges": 1,
+          "textSha": "4c63622379a11e88c6f2e906af589aa5caf02ecfb32ebdbd36608db402b25975"
+        }
+      },
+      "Вывод": {
+        "open": {
+          "from": 131,
+          "to": 187,
+          "hostChanges": 1,
+          "textSha": "969013930990e6a5ccae60fad1aca20b8e78cfd0b7dfd6648e4c01215b851917"
+        },
+        "close": {
+          "from": 187,
+          "to": 131,
+          "hostChanges": 1,
+          "textSha": "969013930990e6a5ccae60fad1aca20b8e78cfd0b7dfd6648e4c01215b851917"
+        }
+      }
+    },
+    {
+      "width": 512,
+      "Код": {
+        "open": {
+          "from": 298,
+          "to": 558,
+          "hostChanges": 1,
+          "textSha": "4c63622379a11e88c6f2e906af589aa5caf02ecfb32ebdbd36608db402b25975"
+        },
+        "close": {
+          "from": 558,
+          "to": 298,
+          "hostChanges": 1,
+          "textSha": "4c63622379a11e88c6f2e906af589aa5caf02ecfb32ebdbd36608db402b25975"
+        }
+      },
+      "Вывод": {
+        "open": {
+          "from": 131,
+          "to": 187,
+          "hostChanges": 1,
+          "textSha": "5785a1051ca6db192495165ed6a0cbce8e54b49381ce6a4b3a420488314fc54f"
+        },
+        "close": {
+          "from": 187,
+          "to": 131,
+          "hostChanges": 1,
+          "textSha": "5785a1051ca6db192495165ed6a0cbce8e54b49381ce6a4b3a420488314fc54f"
+        }
+      }
+    },
+    {
+      "width": 940,
+      "Код": {
+        "open": {
+          "from": 298,
+          "to": 503,
+          "hostChanges": 1,
+          "textSha": "4c63622379a11e88c6f2e906af589aa5caf02ecfb32ebdbd36608db402b25975"
+        },
+        "close": {
+          "from": 503,
+          "to": 298,
+          "hostChanges": 1,
+          "textSha": "4c63622379a11e88c6f2e906af589aa5caf02ecfb32ebdbd36608db402b25975"
+        }
+      },
+      "Вывод": {
+        "open": {
+          "from": 131,
+          "to": 187,
+          "hostChanges": 1,
+          "textSha": "5d55d236247270527a003f1fa5cd74bf3e12ce4dd27acf2eb78b563f61551ba8"
+        },
+        "close": {
+          "from": 187,
+          "to": 131,
+          "hostChanges": 1,
+          "textSha": "5d55d236247270527a003f1fa5cd74bf3e12ce4dd27acf2eb78b563f61551ba8"
+        }
+      }
+    }
+  ],
+  "parked": {
+    "initial": 2,
+    "after": 2,
+    "sizes": []
+  },
+  "idle": {
+    "frames": 60,
+    "sizeChanges": 0
+  }
+}

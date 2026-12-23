@@ -2683,7 +2683,7 @@ function connectRawView() {
       const meta = data.params?._meta;
       const rank = meta?.['native-execution/view-rank'];
       const ranked = Number.isFinite(rank);
-      const nextInput = pendingInput;
+      const nextInput = meta?.['native-execution/failed-input'] ?? pendingInput;
       pendingInput = undefined;
       if (latestRank !== undefined && (!ranked || rank < latestRank)) return;
       if (ranked && rank === latestRank) {
@@ -2740,6 +2740,12 @@ function connectRawView() {
       if (!canReportSize()) return;
       const {width, height} = observedSize;
       if (width === previousSize?.width && height === previousSize.height) return;
+      // Folding, switching tabs and the end of a turn can replace the layout
+      // between ResizeObserver and this frame. Never resize the host to an
+      // obsolete measurement. Its observer will deliver the current size.
+      // Measure only on a proposed change, never on scroll or while idle.
+      const current = document.body.getBoundingClientRect();
+      if (width !== Math.round(current.width) || height !== Math.ceil(current.height)) return;
       previousSize = observedSize;
       send({method:'ui/notifications/size-changed', params:{width,height}});
     });

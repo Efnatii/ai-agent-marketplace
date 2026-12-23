@@ -1,0 +1,228 @@
+{
+  "kns": {
+    "model": "nvidia/nemotron-3.5-lightning:free",
+    "arms": [
+      {
+        "version": "1.0.13",
+        "modelExact": 19,
+        "returned": 20,
+        "requests": 20,
+        "modelTokensReported": 3514,
+        "usageCount": 20,
+        "http503": 0,
+        "setup": {
+          "median": 4164.935,
+          "p90": 4743.34,
+          "maximum": 6144.39
+        },
+        "beforeProvider": {
+          "median": 2248.52,
+          "p90": 3322.82,
+          "maximum": 3421.32
+        },
+        "provider": {
+          "median": 1055.0,
+          "p90": 2469.0,
+          "maximum": 7766.0
+        },
+        "cold": {
+          "median": 4379.995,
+          "p90": 5381.87,
+          "maximum": 5909.58
+        },
+        "warm": {
+          "median": 2176.19,
+          "p90": 2925.91,
+          "maximum": 9224.5
+        },
+        "elapsed": {
+          "median": 3799.305,
+          "p90": 5381.87,
+          "maximum": 9224.5
+        },
+        "withInitialSetup": {
+          "median": 7967.705,
+          "p90": 9224.5,
+          "maximum": 10347.54
+        }
+      },
+      {
+        "version": "1.0.14",
+        "modelExact": 20,
+        "returned": 20,
+        "requests": 20,
+        "modelTokensReported": 3500,
+        "usageCount": 20,
+        "http503": 0,
+        "setup": {
+          "median": 4182.64,
+          "p90": 4425.22,
+          "maximum": 4439.24
+        },
+        "beforeProvider": {
+          "median": 2047.93,
+          "p90": 3142.83,
+          "maximum": 3202.57
+        },
+        "provider": {
+          "median": 1023.5,
+          "p90": 1344.0,
+          "maximum": 1625.0
+        },
+        "cold": {
+          "median": 4105.74,
+          "p90": 4664.35,
+          "maximum": 4909.76
+        },
+        "warm": {
+          "median": 2158.47,
+          "p90": 2677.68,
+          "maximum": 2717.07
+        },
+        "elapsed": {
+          "median": 3253.185,
+          "p90": 4458.04,
+          "maximum": 4909.76
+        },
+        "withInitialSetup": {
+          "median": 5320.335,
+          "p90": 8841.61,
+          "maximum": 8897.28
+        }
+      }
+    ],
+    "pairs": 20,
+    "medianGain": 2.2315,
+    "paired95": [
+      -9.2896,
+      12.8019
+    ],
+    "changeP90": -17.1656,
+    "thresholds": false,
+    "validPairs": 19,
+    "speedup": false
+  },
+  "e7": {
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "arms": [
+      {
+        "version": "1.0.13",
+        "modelExact": 16,
+        "returned": 20,
+        "requests": 20,
+        "modelTokensReported": 4736,
+        "usageCount": 16,
+        "http503": 4,
+        "setup": {
+          "median": 463.955,
+          "p90": 499.84,
+          "maximum": 524.77
+        },
+        "beforeProvider": {
+          "median": 2082.81,
+          "p90": 2457.8,
+          "maximum": 2890.09
+        },
+        "provider": {
+          "median": 1383.0,
+          "p90": 2406.0,
+          "maximum": 6000.0
+        },
+        "cold": {
+          "median": 4038.715,
+          "p90": 4191.08,
+          "maximum": 5527.47
+        },
+        "warm": {
+          "median": 3086.76,
+          "p90": 3717.75,
+          "maximum": 7958.85
+        },
+        "elapsed": {
+          "median": 3430.235,
+          "p90": 4191.08,
+          "maximum": 7958.85
+        },
+        "withInitialSetup": {
+          "median": 3676.105,
+          "p90": 4620.74,
+          "maximum": 7958.85
+        }
+      },
+      {
+        "version": "1.0.14",
+        "modelExact": 18,
+        "returned": 20,
+        "requests": 20,
+        "modelTokensReported": 5328,
+        "usageCount": 18,
+        "http503": 2,
+        "setup": {
+          "median": 471.715,
+          "p90": 515.75,
+          "maximum": 518.5
+        },
+        "beforeProvider": {
+          "median": 1980.435,
+          "p90": 2461.84,
+          "maximum": 2746.94
+        },
+        "provider": {
+          "median": 1429.5,
+          "p90": 1765.0,
+          "maximum": 3531.0
+        },
+        "cold": {
+          "median": 3837.2,
+          "p90": 4343.79,
+          "maximum": 5424.11
+        },
+        "warm": {
+          "median": 3080.595,
+          "p90": 3364.56,
+          "maximum": 5198.74
+        },
+        "elapsed": {
+          "median": 3477.065,
+          "p90": 4343.79,
+          "maximum": 5424.11
+        },
+        "withInitialSetup": {
+          "median": 3799.56,
+          "p90": 4776.55,
+          "maximum": 5898.51
+        }
+      }
+    ],
+    "pairs": 20,
+    "medianGain": 0.6714,
+    "paired95": [
+      -9.429,
+      7.3839
+    ],
+    "changeP90": 3.6437,
+    "thresholds": false,
+    "validPairs": 14,
+    "speedup": false
+  },
+  "desktop": {
+    "parallel": {
+      "median": 814.5,
+      "p90": 979,
+      "maximum": 1016
+    },
+    "cell": {
+      "median": 630.0,
+      "p90": 793,
+      "maximum": 1791
+    },
+    "pairs": 20,
+    "medianGain": 16.2383,
+    "paired95": [
+      8.7955,
+      29.903
+    ],
+    "changeP90": -18.999,
+    "thresholds": true
+  }
+}

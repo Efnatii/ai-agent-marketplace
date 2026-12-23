@@ -1,0 +1,24 @@
+✔ Exact native receipt recognises the already loaded version without mutating the payload (1.2222ms)
+✔ Preserves ordinary output (0.1546ms)
+✔ Preserves not a data record (0.0866ms)
+✔ Preserves user JSON with additional data (0.114ms)
+✔ Preserves unknown revision property (0.4846ms)
+✔ Preserves other row (0.1153ms)
+✔ Preserves edited version (0.1184ms)
+✔ Preserves different line count (0.0916ms)
+✔ Preserves invalid numeric fields (0.1034ms)
+✔ Preserves missing original (1.0544ms)
+✔ Preserves image (0.133ms)
+✔ Preserves incomplete JSON (0.1046ms)
+✔ Preserves long data field (0.072ms)
+✔ Preserves empty row (0.0579ms)
+✔ Preserves empty text (0.0639ms)
+✔ Preserves null (0.0862ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 100.8854
