@@ -15,7 +15,7 @@ RECEIPTS={n+'-v111.tap'for n in ('architecture','contract','lifecycle','source-e
     'reinstall-111','matrix-edits-111','pilot-111','pairs-111','summary-pairs-111','pair-deltas-111',
     'bench-pilot-final-111','bench-edit-native-111','bench-edit-ps-111')}
 def installed_digest(root,relative):
-    return sha(root/'plugins/native-code-mode'/relative)
+    return evidence(root,'inventory-111')['plugins/native-code-mode/'+relative]
 def kernels(root):
     d=root/'plugins/native-code-mode'
     tests=root/'tests'
@@ -87,14 +87,14 @@ def kernels(root):
     assert not any(row['thread']==w['thread'] for row in w['other'])
     assert w['edit']==[w['initial'],532] and w['script']==sha(root/'tests/continuity_111.py')
     print('Проверены обмен, гонки записи, параллельные ветви и восстановление после простоя и сбоев.')
-def measured(root,engine):
+def measured(root,engine,revision='111',version='1.0.11'):
     import benchmark_report,contextlib,io
     assert benchmark_report.BASE==root
-    pilot=evidence(root,'bench-pilot111')
-    series=evidence(root,'bench-transport111')
+    pilot=evidence(root,'bench-pilot'+revision)
+    series=evidence(root,'bench-transport'+revision)
     for data,blocks in ((pilot,1),(series,10)):
         assert data['complete'] and not data['auth'] and not data['inference'] and data['provider']=='loopback'
-        assert data['version']=='1.0.11' and data['engine']==engine and data['failures']==0
+        assert data['version']==version and data['engine']==engine and data['failures']==0
         assert len(data['cases'])==6*blocks and data['pinned']['blocks']==blocks
         assert len({s['tid']for s in data['cases']})==len(data['cases'])
         for item in data['cases']:
@@ -103,12 +103,12 @@ def measured(root,engine):
     assert dict(pilot['pinned'],blocks=10)==series['pinned']
     assert set(x['tid']for x in pilot['cases']).isdisjoint(x['tid']for x in series['cases'])
     # Recalculate rather than trusting flags in the reported summary.
-    summary=evidence(root,'summary-bench-transport111')
+    summary=evidence(root,'summary-bench-transport'+revision)
     assert summary['complete'] and not summary['failures']
     with contextlib.redirect_stdout(io.StringIO()):
-        benchmark_report.measure('transport111')
+        benchmark_report.measure('transport'+revision)
     for name,case in summary['matrix'].items():
-        print('1.0.11 ·',{'short':'Один вызов','bundle':'Четыре чтения и зависимый запрос'}[name])
+        print(version+' ·',{'short':'Один вызов','bundle':'Четыре чтения и зависимый запрос'}[name])
         for key,route in [('vsDirect','Последовательно'),('vsParallel','Параллельно')]:
             m=case[key]
             print(f"  {route} · {m['pairs']} пар · выигрыш {m['gain']*100:+.2f}% · порог пройден {'да' if m['speed'] else 'нет'}")
@@ -145,16 +145,19 @@ def integration(root,engine):
     current['native']=evidence(root,'stability-111')['sha256']
     assert calls[2]['views']==current and calls[1]['views']==calls[0]['views']==calls[3]['views']==calls[4]['views']
     print('Клиенты SDK, установка из каталога, продолжение сеанса и откат проверены.')
-def screen(root):
-    u=evidence(root,'ui-111')
+def screen(root,revision='111',inventory=NEW,engine=ENGINE):
+    u=evidence(root,'ui-'+revision)
     trials=u['trials'];scenes=u['scenes']
-    assert u['inventory']==NEW and u['engine']==ENGINE and len(trials)==11 and len(scenes)==39
-    for a in trials+[evidence(root,'desktop-images-111')]:
-        assert a['inventory']==NEW and u['app']==a['app'] and a['engine']==ENGINE
+    assert u['inventory']==inventory and u['engine']==engine and len(trials)==11 and len(scenes)==39
+    for a in trials+[evidence(root,'desktop-images-'+revision)]:
+        assert a['inventory']==inventory and u['app']==a['app'] and a['engine']==engine
         assert all(a[k]for k in ('isolated','focusUnchanged','signed','historyIntact','processMatched'))
     assert sum(len(a['tabs']) for a in scenes.values())==152
+    assert scenes['prefs']['panel']=='Настройки Native' and scenes['code-mode']['panel']=='Code Mode'
+    # Peak is the measured visible-frame count, including transitions between tabs.
+    peaks={'timeout':0,'absent':0,'code-mode':2,'prefs':{'111':2,'112':1}[revision]}
     for k,x in scenes.items():
-        assert x['name']==k and x['framePeak']==(0 if k in ('timeout','absent') else 2 if k in ('code-mode','prefs') else 1)
+        assert x['name']==k and x['framePeak']==peaks.get(k,1),k
         assert x['image']['width']>200 and x['image']['height']>50
         assert x['trial']in [a['trial']for a in trials]
         for i,t in enumerate(x['tabs']):
@@ -182,27 +185,25 @@ def screen(root):
     assert [x['calls']for x in u['history']]==[12,4,84]
     for x in u['history']:
         assert x['opened']==x['closed']==x['calls']-1 and x['peak']==1 and x['empty']==0
-    td=evidence(root,'typing-111')
-    assert td['inventory']==NEW and td['ok'] and td['userFocusUnchanged'] and td['app']==u['app']
+    td=evidence(root,'typing-'+revision)
+    assert td['inventory']==inventory and td['ok'] and td['userFocusUnchanged'] and td['app']==u['app']
     assert [x['count']for x in td['visits']]==[1,280,1,280]
     assert all(x['cleared']and x['visiblePanelPeak']==1 and len(x['frames'])==33 for x in td['visits'])
     assert all(x['chars']==66 for x in td['summary'].values())
-    im=evidence(root,'desktop-images-111')['switches']
+    im=evidence(root,'desktop-images-'+revision)['switches']
     assert len(im)==2 and all(t['host']for t in im) and len({t['original']for t in im})==2
-    chart=evidence(root,'history-images-111')
+    chart=evidence(root,'history-images-'+revision)
     assert chart['ok'] and not chart['errors'] and not chart['requests'] and len(chart['cases'])==4
-    stable=evidence(root,'stability-111')
-    assert stable['rel']==ENGINE and not stable['errors'] and stable['idle']['sizeChanges']==0
+    stable=evidence(root,'stability-'+revision)
+    assert stable['rel']==engine and not stable['errors'] and stable['idle']['sizeChanges']==0
     assert len(stable['observations'])==17 and all(t['stable']for t in stable['observations'])
     print('39 сцен, 152 вкладки, 97 старых строк, 132 события ввода. Два первых отказа видны только в строках клиента.')
 
 def source(root):
-    base=root/'plugins/native-code-mode'
     tests=root/'tests'
-    engine=base/'native-releases'/ENGINE
     cases=evidence(root,'line-edits-111')
     assert cases['ok'] and not cases['failures'] and cases['test']==sha(tests/'line_edits.py')
-    assert cases['server']==sha(base/'agent.mjs') and cases['engine']==ENGINE
+    assert cases['server']==installed_digest(root,'agent.mjs') and cases['engine']==ENGINE
     names={'python','powershell','powershell_crlf','node','typescript','bun','multiline','empty-row','insert','escape','long-source'}
     extra={'automatic-after-syntax-error','warning','parallel-immutable-and-isolated','background','mixed-invalid','large-error-corrected'}
     wanted={n+'-'+fmt for n in names for fmt in ('report','raw','raw_view')} | extra
@@ -245,9 +246,9 @@ def source(root):
     graph=evidence(root,'imports-111')
     assert 'native-source-edits.mjs' in graph['native-repl-bridge.mjs']
     assert graph['native-source-edits.mjs']==['native-inline-routing.mjs']
-    assert all((engine/k).is_file() for k in graph)
+    assert all(installed_digest(root,f'native-releases/{ENGINE}/{k}') for k in graph)
     m=evidence(root,'history-latency-111')
-    assert m['module']==sha(engine/'native-code-mode-history.mjs') and m['inventory']==NEW
+    assert m['module']==installed_digest(root,f'native-releases/{ENGINE}/native-code-mode-history.mjs') and m['inventory']==NEW
     assert 'thread' not in m and [x['previous'] for x in m['samples']]==[False]*20+[True]
     assert all(x['count']==10 and x['more'] and x['ms']>0 for x in m['samples'])
     reg=evidence(root,'reinstall-111')
@@ -308,9 +309,9 @@ def timings(root):
 
 def verify(root):
     if not __debug__:raise SystemExit('Включите проверки Python')
-    assert root==ROOT and sha(root/'inventory.json')==NEW and sha(root/'evidence/inventory-110.json')==OLD
-    inv=load(root/'inventory.json')
-    assert len(inv)==86 and all(sha(root/f)==h for f,h in inv.items())
+    assert root==ROOT and sha(root/'evidence/inventory-111.json')==NEW and sha(root/'evidence/inventory-110.json')==OLD
+    inv=evidence(root,'inventory-111')
+    assert len(inv)==86 and all(len(h)==64 for h in inv.values())
     meta=evidence(root,'release-111')
     assert meta['engine']==ENGINE and meta['version']=='1.0.11' and meta['inventory']==NEW and meta['previous']==OLD
     assert meta['installer']==sha(root/'evidence/installer-107-111.py.txt')

@@ -1166,5 +1166,13 @@ export function latestExecutionViews(retained, issueCellGrant, sessionOwner) {
     }
   }
 
-  return {begin, finish, backgroundObserver, handles, read};
+  // Park the same logical tab while the host collects a Node input response.
+  // The new JSON-RPC id must not create another member or finish the wave.
+  function move(from,to) {
+    const active=pending.get(from);
+    if (!active) return;
+    pending.delete(from);
+    pending.set(to,active);
+  }
+  return {begin, finish, move, backgroundObserver, handles, read};
 }

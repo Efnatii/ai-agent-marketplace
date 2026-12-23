@@ -230,15 +230,18 @@ export function superviseNodeRepl(executable, assets, presentation, {clock=globa
   return {
     get busy() { return !!connection || !!current?.stopping || !!current?.inflight.size; },
     get resident() { return !!connection || !!current; },
+    get epoch() { return current?.epoch; },
     owns(id) { return current?.inflight.has(id)===true; },
     hasLease(id){return current?.leases.has(id)===true;},
-    async write(message) {
+    async write(message, reviewedEpoch) {
       const cancel=message.method==='notifications/cancelled';
       if (cancel && !current?.inflight.has(message.params?.requestId)) return;
       if (message.method==='initialize'||message.method==='server/discover') initialization=message;
       if (message.method==='notifications/initialized') initialized=message;
       const link=await ensure();
       if (closing) return;
+      if (reviewedEpoch!==undefined && link.epoch!==reviewedEpoch)
+        throw Error('Процесс Node сменился во время проверки. Код не выполнялся.');
       await link.open(message);
       if (message.method==='tools/call' && ['js','js_reset'].includes(message.params?.name)) {
         clear(link);

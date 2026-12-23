@@ -1,0 +1,26 @@
+{
+  "before": {
+    "version": "1.0.11",
+    "engine": "native-2a24616c33fa7e51",
+    "verified": 86,
+    "sourceHash": "ca09531572f1ae2efe3b77a968ffb832deed0a9d72a337b2f79d2ff814f3cabd",
+    "entryHash": "b1b91c491d1abb936d4b2c65d0ae7e115c9b7d2ca238d94e56647a3ffc18eab9"
+  },
+  "after": {
+    "version": "1.0.12",
+    "engine": "native-76e8841b71987dad",
+    "verified": 87,
+    "sourceHash": "dbadce4cef568e0056ca48fded26f4234a4a5d0a29e68c06f9dafe77d698f8e9",
+    "entryHash": "d7413c139282cf0e2b67d1b22b1e81f44dfb0e5a728be783000c782023db2857"
+  },
+  "rollback": {
+    "restored": true,
+    "savedRuntimes": true,
+    "selective": false
+  },
+  "configurationRestored": true,
+  "reinstalled": true,
+  "cacheCases": 10,
+  "cacheCheck": "ad5f2727eb38c0ea6b7347c74062f30cc7fe9162f5b646f624d70c3d44b575ff",
+  "installer": "bd179e4eff3a7d0568c0ab1cd122fe1218779077aee2946034ccad079c4c75c1"
+}

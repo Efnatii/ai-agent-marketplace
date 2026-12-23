@@ -198,11 +198,19 @@ def registered_caches(profile,only=None,excluded=()):
         fingerprint=status.get('sourceHash','')
         if not re.fullmatch('[0-9a-f]{64}',fingerprint):continue
         previous=owner(profile)/'sources'/fingerprint[:20]
-        if Path(entry.get('source',''))!=previous or previous in excluded:continue
+        if Path(entry.get('source',''))!=previous:continue
         proof=(fingerprint,status.get('entryHash'))
-        if known.setdefault(version,proof)!=proof:
+        if not isinstance(proof[1],str):raise ValueError('Нет подписи загрузчика Native '+version)
+        known.setdefault(version,{}).setdefault(proof,set()).add(entry['stage'])
+    for version,receipts in sorted(known.items()):
+        # A rolled-back candidate can have the same label as a subsequent
+        # installation. Resolve before excluding the sources held separately.
+        # Never choose by timestamp or trust a partial directory in a tie.
+        ambiguous=len(receipts)>1
+        installed=[key for key,stages in receipts.items() if 'registered' in stages]
+        if ambiguous and len(installed)!=1:
             raise ValueError('Противоречивые квитанции Native '+version)
-    for version,(fingerprint,server) in sorted(known.items()):
+        fingerprint,server=installed[0] if installed else next(iter(receipts))
         folder=cache/version
         prepare.assert_no_redirect(profile,folder)
         if not folder.is_dir():continue
@@ -214,6 +222,15 @@ def registered_caches(profile,only=None,excluded=()):
         manifest=load(inventory)
         if server!=manifest.get(REL+'/server.mjs'):
             raise ValueError('Расхождение загрузчика Native '+version)
+        if ambiguous:
+            existing,missing=cache_contents(profile,folder,source,manifest)
+            if not existing or missing:
+                raise ValueError('Неоднозначная неполная копия Native '+version)
+            for path in folder.rglob('*'):
+                prepare.assert_no_redirect(profile,path)
+                if path.is_file() and path not in existing:
+                    raise ValueError('Неоднозначное содержимое кэша Native '+version)
+        if source in excluded:continue
         yield folder,source,manifest
 
 def cache_contents(profile,folder,source,manifest):

@@ -1095,7 +1095,7 @@ function unretainedReply(message, request, original, receipt, fallback) {
 
 export function nativePresentation(extraTools = [], retained, readReceipt, release,
   {resources, previewLineCount, preferredFormat, readJobCard, retainCodeModeParent, presentReply,
-    onReplReady, observeKernel} = {}) {
+    onReplReady, observeKernel, rounds} = {}) {
   const pending = new Map();
   const cards = reportCards(text => formatResultText(text, false), retained);
   const track = (id, request) => {
@@ -1160,6 +1160,7 @@ export function nativePresentation(extraTools = [], retained, readReceipt, relea
         const kind = format === 'data' ? 'raw' : format;
         const meta = message.params._meta;
         const request = {...options,kind, title:args.title, parent:requestCodeModeParent(meta), viewOrder, finishView};
+        if (rounds) request.forwarded=message.params;
         if (kind === 'raw' || request.parent) request.meta = meta;
         if (request.transfer || request.routed || kind !== 'raw' || (format === 'raw' && args.code.length <= rawCardByteLimit)) {
           request.code = args.code;
@@ -1181,6 +1182,13 @@ export function nativePresentation(extraTools = [], retained, readReceipt, relea
       delete args[outputFormat];
       delete args.result_language;
     },
+    resume(message) {
+      if (!hasId(message.id) || pending.has(message.id) || pending.size>=2048)
+        throw Error('Недопустимый номер продолжения Node. Код не выполнялся.');
+      const request=rounds.take(message);
+      pending.set(message.id,request);
+      return request;
+    },
     abandon(id) { finish(id); },
     output(acknowledge) {
 
@@ -1192,7 +1200,7 @@ export function nativePresentation(extraTools = [], retained, readReceipt, relea
         if (!large) {
           const rawId = pending.size ? headId : undefined;
           const rawRequest = pending.get(rawId);
-          if (!pending.size || (rawRequest?.kind === 'raw' && !rawRequest.processKey &&
+          if (!pending.size || (rawRequest?.kind === 'raw' && !rawRequest.processKey && !rawRequest.original &&
               rawRequest.code === undefined && !rawRequest.parent)) {
             const request = rawId !== undefined && finish(rawId);
             push(request && presentReply ? presentReply(rawId, line) : line);
@@ -1204,6 +1212,19 @@ export function nativePresentation(extraTools = [], retained, readReceipt, relea
           message = JSON.parse(line.toString('utf8'));
           if (message.method || !pending.has(message.id)) {
             if (!large) push(line);
+            return;
+          }
+          if (message.result?.resultType==='input_required' && rounds && pending.get(message.id)?.original) {
+            const live=pending.get(message.id);
+            if (!large && rounds.pause(message.id,live,message.result)) {
+              pending.delete(message.id);
+              push(line);
+            } else {
+              finish(message.id);
+              const failure=wire({jsonrpc:'2.0',id:message.id,result:{isError:true,
+                content:[{type:'text',text:'Не удалось сохранить запрос проверки Node. Код не выполнялся.'}]}});
+              push(presentReply ? presentReply(message.id,failure) : failure);
+            }
             return;
           }
           request = finish(message.id);

@@ -5,6 +5,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import { createNodePool } from './native-node-pool.mjs';
+import { createInputRounds, inputContinuation, originalInput } from './native-node-input.mjs';
 import { createValueStore } from './native-shared-values.mjs';
 import readline from 'node:readline';
 import { nativePresentation, wireNativeReply } from './native-repl-presentation.mjs';
@@ -75,7 +76,9 @@ const nodeKernelAssets = await isolateNodeKernelAssets(nativeTempEnvironment);
 const acceptPacket = await authorityBoundary(packages,nativeEnvironment,nodeKernelAssets.environment);
 const catalog = [...execution.tools.filter(tool => addedNames.has(tool.name)), ...settings.tools, latestWaveTool];
 const latestViews = latestExecutionViews(retained, settings.issueCellGrant, meta=>authority(meta).sessionScope);
+const rounds = createInputRounds(latestViews);
 const presentation = nativePresentation(catalog, retained, processes.read, release, {
+  rounds,
   resources: settings.resources,
   previewLineCount: () => settings.presentation().preview_lines,
   preferredFormat,
@@ -98,6 +101,7 @@ function closeBridge() {
   return draining ??= drain();
 }
 async function drain() {
+  rounds.close();
   await Promise.allSettled([native.close(),execution.close()]);
   await nodeKernelAssets.release?.().catch(error => process.stderr.write(String(error) + '\n'));
 }
@@ -146,6 +150,14 @@ for await (const line of readline.createInterface({ input: process.stdin, crlfDe
   try {
     message = JSON.parse(line);
     message = acceptPacket(message);
+    if (message.method==='codex/connection/close' && message.params?.leaseId) rounds.close(message.params.leaseId);
+    if (inputContinuation(message)) {
+      // The REPL requested additional input. Transport it to the original
+      // kernel without preparing another revision, export or widget.
+      const {lane,reviewedEpoch}=presentation.resume(message);
+      await lane.server.write(message,reviewedEpoch);
+      continue;
+    }
     if (latestViews.handles(message)) {
       void latestViews.read(message).then(result => {
         process.stdout.write(JSON.stringify({jsonrpc:'2.0',id:message.id,result}) + '\n');
@@ -155,6 +167,7 @@ for await (const line of readline.createInterface({ input: process.stdin, crlfDe
       continue;
     }
     if (message.method === 'notifications/cancelled') {
+      rounds.cancel(message.params?.requestId);
       latestViews.finish(message.params?.requestId);
       if (execution.cancelRequest(message.params?.requestId)) continue;
     }
@@ -178,9 +191,10 @@ for await (const line of readline.createInterface({ input: process.stdin, crlfDe
     }
     // Resolve the revision once, before dispatch. Neither the child kernel nor
     // the language-specific validators should ever see editing instructions.
-    let source;
+    let source, original;
     if (message.method==='tools/call' && message.id!==undefined && message.params?.name==='js') {
       const args=message.params.arguments;
+      original=originalInput(message.params);
       try {
         let scope;
         if (args && (typeof args.code==='string'||Object.hasOwn(args,'edit')||Object.hasOwn(args,'code_ref'))) {
@@ -318,7 +332,7 @@ for await (const line of readline.createInterface({ input: process.stdin, crlfDe
     if(transfer&&!enabled)throw Error('Хост не передал проверенные метаданные обмена. Код не выполнялся.');
     const routed=nodeAuth && (args.session_id!==undefined || lane.name!=='main');
     if(nodeAuth) for(const field of ['session_id','save_as','load_values','if_version'])delete args[field];
-    presentation.request(message, view?.order, view?.finish,{lane,transfer,routed});
+    presentation.request(message, view?.order, view?.finish,{lane,transfer,routed,original});
     await lane.server.write(message);
   } catch (error) {
     view?.finish?.();

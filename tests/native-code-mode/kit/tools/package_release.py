@@ -54,6 +54,17 @@ def payload(root=ROOT):
     paths.add('evidence/release-111.json')
     require(set(install.load(root/'evidence/release-111.json')['receipts'])==EDITS,'Неполная проверка 1.0.11')
     paths.update('evidence/'+k for k in EDITS)
+    from check_112 import RECEIPTS as ROUNDS
+    paths.add('evidence/release-112.json')
+    require(set(install.load(root/'evidence/release-112.json')['receipts'])==ROUNDS,'Неполная проверка 1.0.12')
+    paths.update('evidence/'+k for k in ROUNDS)
+    paths.update(('docs/source-viewer.html','evidence/installer-107-111.py.txt',
+                  'evidence/installer-111-r2.json','evidence/installer-111-r2.py.txt',
+                  'evidence/inventory-111.json','installation-1.0.11.json',
+                  'verification/compare_live.py','verification/compare_release_111.py',
+                  'verification/check_api7.mjs','verification/resolve_api7.mjs',
+                  'evidence/live-pairs-110.json','evidence/live-pairs-111.json',
+                  'evidence/summary-live-pairs-111.json','evidence/sdk-direct-111.json'))
     if 'marketplace-remote107.json' in install.load(root/'evidence/release-107.json')['receipts']:
         paths.add('evidence/marketplace-remote107.json')
     paths.update('evidence/'+s+'.json'for s in ('inventory-101','migration-verified','summary-desktop-R4',
@@ -84,7 +95,7 @@ def payload(root=ROOT):
             if path.suffix=='.json':json.loads(txt)
         files[name]=blob
     for name,b in files.items():
-        if not (name.startswith('docs/')or name=='README.md'):continue
+        if not (name.startswith('docs/') and name.endswith('.md') or name=='README.md'):continue
         for match in re.findall(r'\]\(([^)]+)\)',b.decode('utf-8')):
             dest=match.strip('<>').split('#',1)[0]
             if not dest or dest.startswith(('https://','http://')):continue
@@ -98,7 +109,7 @@ def archive(files):
     out=io.BytesIO()
     with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9,allowZip64=False)as arc:
         for name,data in sorted(files.items()):
-            info=zipfile.ZipInfo(name,date_time=(2026,12,22,0,0,0))
+            info=zipfile.ZipInfo(name,date_time=(2026,12,23,0,0,0))
             info.create_system=3
             info.external_attr=(stat.S_IFREG|0o644)<<16
             arc.writestr(info,data,compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)

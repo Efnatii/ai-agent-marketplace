@@ -33,7 +33,7 @@ export function createNodePool(executable,assets,presentation) {
       for(let n=1;n<=THREAD_LIMIT;n++){
         const candidate='worker-'+n,worker=table.get(key(candidate));
         if(!worker){vacancy??=candidate;continue;}
-        if(!worker.server.busy){name=candidate;break;}
+        if(!worker.reviewing && !worker.server.busy){name=candidate;break;}
       }
       name??=vacancy;
       if(!name)throw Error('Все сеансы Node заняты. Новый код не запускался.');

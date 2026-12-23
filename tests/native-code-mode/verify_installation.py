@@ -1,4 +1,4 @@
-"""Offline verification of earlier installations and the 1.0.11 distribution."""
+"""Verify marketplace files and retain the original identities of past receipts."""
 from pathlib import Path
 import hashlib, json, math, statistics
 HERE=Path(__file__).resolve().parent
@@ -25,8 +25,8 @@ def check(version,number,receipt_sha,archive):
     current={k:h for k,h in get(KIT/'inventory.json').items() if k.startswith('plugins/')}
     active=get(KIT/'evidence/release-110.json')
     assert active['inventory' if latest else 'previous']==r['inventory'] and active['inventory']==sha(KIT/'evidence/inventory-110.json')
-    assert sha(KIT/'inventory.json')=='ca09531572f1ae2efe3b77a968ffb832deed0a9d72a337b2f79d2ff814f3cabd'
-    assert len(current)==85 and all(sha(REPO/k)==v for k,v in current.items())
+    assert sha(KIT/'inventory.json')=='dbadce4cef568e0056ca48fded26f4234a4a5d0a29e68c06f9dafe77d698f8e9'
+    assert len(current)==86 and all(sha(REPO/k)==v for k,v in current.items())
     index=get(REPO/'.agents/plugins/marketplace.json')
     entry,=[x for x in index['plugins']if x['name']=='native-code-mode']
     assert entry['source']==dict(source='local',path='./plugins/native-code-mode')
@@ -209,9 +209,9 @@ def verify_receiver(r,release):
     sources=r['evidenceSha256']
     assert sources['release-111']==sha(KIT/'evidence/release-111.json')
     assert all(len(v)==64 and int(v,16)>0 for v in sources.values())
-    inventory=get(KIT/'inventory.json')
+    inventory=get(KIT/'evidence/inventory-111.json')
     files={k:v for k,v in inventory.items() if k.startswith('plugins/native-code-mode/')}
-    assert len(files)==85 and all(sha(REPO/k)==v for k,v in files.items())
+    assert len(files)==85 and sha(KIT/'evidence/inventory-111.json')==r['inventory']
     assert r['views']==get(KIT/'evidence/live-hosts-111.json')['calls'][2]['views']
     remote=r['marketplace']
     assert remote['accepted'] and remote['unchanged'] and not remote['inference']
@@ -312,7 +312,7 @@ def verify_pages(release):
 def verify():
     if not __debug__:raise SystemExit('Нужна проверка без -O.')
     release=get(KIT/'evidence/release-111.json')
-    assert release['inventory']==sha(KIT/'inventory.json')=='ca09531572f1ae2efe3b77a968ffb832deed0a9d72a337b2f79d2ff814f3cabd'
+    assert release['inventory']==sha(KIT/'evidence/inventory-111.json')=='ca09531572f1ae2efe3b77a968ffb832deed0a9d72a337b2f79d2ff814f3cabd'
     assert release['previous']==sha(KIT/'evidence/inventory-110.json')
     assert release['version']=='1.0.11' and len(release['receipts'])==40
     assert all(sha(KIT/'evidence'/n)==h for n,h in release['receipts'].items())

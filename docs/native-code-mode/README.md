@@ -1,14 +1,14 @@
 # Native и Code Mode для Windows
 
-**Версия 1.0.11 запускает четыре среды из одного инструмента Native.** В Codex выберите навык «Inline запуск кода». Для проверки попросите сравнить два файла, параллельно прочитать независимые источники и передать найденную запись в следующий инструмент. За объединение вызовов отвечает штатный Code Mode клиента.
+**Версия 1.0.12 запускает четыре среды из одного инструмента Native.** В Codex выберите навык «Inline запуск кода». Для проверки попросите сравнить два файла, параллельно прочитать независимые источники и передать найденную запись в следующий инструмент. За объединение вызовов отвечает штатный Code Mode клиента.
 
-[Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture.md) · [Испытания 1.0.11](../../tests/native-code-mode/kit/docs/release-1.0.11.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md) · [Воспроизведение](verification-1.0.11.md)
+[Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture.md) · [Испытания 1.0.12](../../tests/native-code-mode/kit/docs/release-1.0.12.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md) · [Воспроизведение](verification-1.0.12.md)
 
 ### Найти уже выполненный код
 
 Скачайте [просмотрщик исходников](../../tests/native-code-mode/kit/docs/source-viewer.html), откройте его локально и выберите JSONL беседы. На одной вкладке видна ячейка Code Mode, на другой — исходник, переданный Native. Есть поиск по части журнала и сохранение выбранного текста. [Где искать журнал и версии программ](../../tests/native-code-mode/kit/docs/source-history.md).
 
-В [установщике R2](../../tests/native-code-mode/kit/docs/install.md) учтены открытые подключения, которые пережили несколько обновлений. Плагин остаётся 1.0.11. [Проверка обновления и отката](verification-1.0.11.md#обновление-через-несколько-версий) · [40 пар с ответами OpenRouter Free](live-generation-1.0.11.md).
+В [установщике](../../tests/native-code-mode/kit/docs/install.md) учтены открытые подключения, которые пережили несколько обновлений. Версия 1.0.12 различает подтверждение предыдущего запроса и новое выполнение Node. [Проверка продолжений](../../tests/native-code-mode/kit/evidence/node-rounds-112.json) · [40 прежних пар с ответами OpenRouter Free](live-generation-1.0.11.md).
 
 ### Как исправить программу после запуска
 
@@ -28,7 +28,7 @@
 codex plugin marketplace add Efnatii/ai-agent-marketplace
 codex plugin add native-code-mode@efnatii-ai-agent-marketplace
 $profilePath = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
-$pluginRoot = Join-Path $profilePath 'plugins/cache/efnatii-ai-agent-marketplace/native-code-mode/1.0.11'
+$pluginRoot = Join-Path $profilePath 'plugins/cache/efnatii-ai-agent-marketplace/native-code-mode/1.0.12'
 python -I -B (Join-Path $pluginRoot 'prepare.py') --profile $profilePath
 ```
 
@@ -71,6 +71,6 @@ python -I -B .\tests\check_release.py
 
 [Проверки высоты](../../tests/native-code-mode/kit/evidence/stability-107.json) и [измерения в Codex Desktop](../../tests/native-code-mode/kit/evidence/ui-107.json) охватывают случай с пустыми строками в конце списка PowerShell. Четыре открытия дали 801 кадр без колебаний высоты после загрузки. Проверены 96 вкладок, 97 старых строк и отдельно 2 400 вариантов предпросмотра.
 
-В [120 ходах CLI 1.0.10](../../tests/native-code-mode/kit/evidence/summary-bench-transport110.json) пакет из четырёх независимых чтений и зависимого запроса сократил время по медиане пар на 39,12% при сравнении с последовательным выполнением и на 22,79% при сравнении с прямыми параллельными вызовами. Для одного короткого вызова выгоды не было. [Методика и ограничения](../../tests/native-code-mode/kit/docs/benchmarks.md).
+В [120 ходах на App Server 1.0.12](../../tests/native-code-mode/kit/evidence/summary-bench-transport112.json) пакет из четырёх независимых чтений и зависимого запроса сократил время по медиане пар на 39,59% относительно последовательного выполнения и на 21,17% относительно параллельного контроля. На одном коротком вызове выигрыша не обнаружено. Замер относится к локальному ответчику. [Условия испытаний](../../tests/native-code-mode/kit/docs/release-1.0.12.md#время-выполнения).
 
 [Условия приёмки](../../tests/native-code-mode/kit/docs/acceptance.md) содержат ограничения. Если панель ещё не создана, первый отказ клиент может показать только обычной строкой. Политика Windows может отклонить выполнение файла PowerShell. [Как повторить проверки](verification-1.0.11.md).

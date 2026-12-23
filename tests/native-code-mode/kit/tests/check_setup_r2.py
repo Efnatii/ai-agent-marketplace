@@ -15,9 +15,9 @@ def verify(root):
     data = json.loads(proof.read_bytes())
     assert data['edition']==2 and data['version']=='1.0.11'
     r1 = sha(root/'evidence/installer-107-111.py.txt')
-    r2 = sha(root/'install.py')
+    r2 = sha(root/'evidence/installer-111-r2.py.txt')
     assert r1==data['previousInstaller'] and r2==data['installer'] and r2!=r1
-    assert data['inventory']==sha(root/'inventory.json')==data['originalInventories'][2]
+    assert data['inventory']==sha(root/'evidence/inventory-111.json')==data['originalInventories'][2]
     checks = data['checks']
     assert set(checks)=={'upgrade_chain.py','rollback_window.py','installer_interrupt.py','check_cache_repair.py','install_safety.py'}
     assert all(sha(root/'tests'/k)==v for k,v in checks.items())

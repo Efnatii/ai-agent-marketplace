@@ -90,6 +90,21 @@ function archivedMediaPanel(part, source, readResult) {
   return detail;
 }
 
+// Keep the machine receipt in the original result. In a restored Native tab
+// its three fields already identify the version shown over the source.
+// Never match arbitrary program JSON, other MCP providers or a partial page.
+function isRecordedVersionReceipt(part, revision) {
+  if (!revision || typeof revision.ref !== 'string' || !Number.isSafeInteger(revision.version) ||
+      !Number.isSafeInteger(revision.lines) || part?.type !== 'text' || part.label !== 'Данные' ||
+      typeof part.text !== 'string' || part.text.length > 1024) return false;
+  try {
+    const data = JSON.parse(part.text);
+    const row = data?.source_revision;
+    return !!row && Object.keys(data).length === 1 && Object.keys(row).length === 3 &&
+      row.ref === revision.ref && row.version === revision.version && row.lines === revision.lines;
+  } catch {return false;}
+}
+
 function renderRecordedRawJob(presentation, parts, failed, panel, extras) {
   if (!presentation?.rawJob || parts.length !== 2 || parts[0].type !== 'text' || parts[0].label ||
       parts[1].type !== 'text' || parts[1].label !== 'Данные') return false;
@@ -253,6 +268,12 @@ function appendRecordedRead(container, label, readResult, enclosingDetails, {
       }
       const presentation = settled?.presentation ?? page.presentation;
       let parts = settled ? [] : page.parts;
+      const versionReceipt = inline && sourceLoaded && !following && !number &&
+        parts.find(part => isRecordedVersionReceipt(part, page.recordedSource?.revision));
+      if (versionReceipt) {
+        parts = parts.filter(part => part !== versionReceipt);
+        if (!parts.length) parts = [{type:'text', text:''}];
+      }
       // An empty RAW text block is a successful zero-byte result. Keep the
       // archived bytes untouched and never obscure adjacent media with a label.
       if (inline && !settled && !following && !number && !presentation?.jobOutput &&
@@ -261,7 +282,9 @@ function appendRecordedRead(container, label, readResult, enclosingDetails, {
       }
       const savedPage = parts.find(part => part.type === 'native_page_reference' && part.src);
       const pagePreview = savedPage && parts.find(part => part.type === 'text' && part.pagePreview);
-      const extras = presentation && document.createElement('div');
+      const extras = (presentation || versionReceipt) && document.createElement('div');
+      if (versionReceipt) appendTextDetail('Версия исходника',
+        () => outputPanel(versionReceipt.text, 'Версия исходника', 'json', false, 'detail'), extras);
       const metadata = presentation?.jobArchive && {[jobArchiveKey]:presentation.jobArchive};
       let renderedPage;
       if (settled) renderOutput(presentation.jobOutput, {isError:settled.failed, _meta:metadata}, '', body, extras);
@@ -301,7 +324,7 @@ function appendRecordedRead(container, label, readResult, enclosingDetails, {
         body.prepend(failedOutputNotice(message));
       }
       const emptyOutput = page.parts.length === 0 && !body.childElementCount && !following && !settled && !page.failed;
-      if (presentation) appendInvocationDetails(presentation, body, extras);
+      if (extras) appendInvocationDetails(presentation ?? {}, body, extras);
       disconnectViewOutput(content);
       content.replaceChildren(body);
       onPageOutput?.(renderedPage);
