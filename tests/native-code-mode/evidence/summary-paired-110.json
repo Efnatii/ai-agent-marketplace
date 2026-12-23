@@ -1,0 +1,260 @@
+{
+  "trials": 50,
+  "turns": 100,
+  "realMcpCalls": 820,
+  "knsOverlaps": 40,
+  "stats": [
+    {
+      "layer": "Сеансы",
+      "test": "КНС V643",
+      "control": "1.0.9 · main",
+      "target": "1.0.10 · main",
+      "medianBefore": 1801.7315,
+      "medianAfter": 1785.2945,
+      "p90Before": 2812.979,
+      "p90After": 2663.984,
+      "gain": 2.17607,
+      "delta": -5.2967,
+      "interval": [
+        -0.91633,
+        5.81262
+      ],
+      "wins": 12,
+      "source": "evidence/paired-110.json",
+      "pairs": 20,
+      "cold": 1.6782,
+      "warm": 2.17607,
+      "coldTimes": [
+        2595.841,
+        2549.648
+      ],
+      "warmTimes": [
+        629.6985,
+        694.7285
+      ],
+      "gainOfMedians": 0.91229,
+      "setup": [
+        3497.164,
+        3506.161
+      ],
+      "passPaired": false,
+      "passed": false
+    },
+    {
+      "layer": "Сеансы",
+      "test": "Э7/AUX",
+      "control": "1.0.9 · main",
+      "target": "1.0.10 · main",
+      "medianBefore": 1836.633,
+      "medianAfter": 1861.688,
+      "p90Before": 2129.506,
+      "p90After": 2162.052,
+      "gain": -3.96413,
+      "delta": 1.52834,
+      "interval": [
+        -7.68613,
+        3.21882
+      ],
+      "wins": 8,
+      "source": "evidence/paired-110.json",
+      "pairs": 20,
+      "cold": -3.96413,
+      "warm": -1.6674,
+      "coldTimes": [
+        2030.6625,
+        2084.193
+      ],
+      "warmTimes": [
+        1300.002,
+        1465.4485
+      ],
+      "gainOfMedians": -1.36418,
+      "setup": [
+        341.88,
+        356.5015
+      ],
+      "passPaired": false,
+      "passed": false
+    },
+    {
+      "layer": "Сеансы",
+      "test": "Э7/AUX",
+      "control": "1.0.9 · main",
+      "target": "1.0.10 · auto",
+      "medianBefore": 1836.633,
+      "medianAfter": 2027.818,
+      "p90Before": 2129.506,
+      "p90After": 2346.61,
+      "gain": -7.63503,
+      "delta": 10.19504,
+      "interval": [
+        -22.37366,
+        -3.50503
+      ],
+      "wins": 3,
+      "source": "evidence/paired-110.json",
+      "pairs": 20,
+      "cold": -7.05,
+      "warm": -16.08287,
+      "coldTimes": [
+        2030.6625,
+        2235.7965
+      ],
+      "warmTimes": [
+        1300.002,
+        1537.1245
+      ],
+      "gainOfMedians": -10.40954,
+      "setup": [
+        341.88,
+        349.8425
+      ],
+      "passPaired": false,
+      "passed": false
+    },
+    {
+      "layer": "Сеансы",
+      "test": "Э7/AUX",
+      "control": "1.0.10 · main",
+      "target": "1.0.10 · auto",
+      "medianBefore": 1861.688,
+      "medianAfter": 2027.818,
+      "p90Before": 2162.052,
+      "p90After": 2346.61,
+      "gain": -8.36119,
+      "delta": 8.53624,
+      "interval": [
+        -13.64148,
+        -0.28862
+      ],
+      "wins": 5,
+      "source": "evidence/paired-110.json",
+      "pairs": 20,
+      "cold": -8.62229,
+      "warm": -5.65204,
+      "coldTimes": [
+        2084.193,
+        2235.7965
+      ],
+      "warmTimes": [
+        1465.4485,
+        1537.1245
+      ],
+      "gainOfMedians": -8.92362,
+      "setup": [
+        356.5015,
+        349.8425
+      ],
+      "passPaired": false,
+      "passed": false
+    }
+  ],
+  "source": "87e925de93815ae8470088197917e2401adebe5c8c4b4c814485fc1c600e04db",
+  "script": "4f4f30b990ec05b415cc454e9d684471a09205daf4609336ece1743efcb1f73b",
+  "scope": "Codex App Server. Fixed response adapter, no inference. Same CLI and real tools. The first and second turn on each connection stay paired in each bootstrap sample. The setup time is reported separately. No desktop timings here.",
+  "pilot": [
+    {
+      "name": "pilotA",
+      "source": "722990d9563b1b2417b0089f4867c799d2283b7d4d3420efbf4676e7e3f8ad2a",
+      "script": "6ab51fa04362a4c20480c87cb90d087bc86367981ce5c25a481b16d490912923",
+      "results": [
+        {
+          "case": "kns",
+          "arm": "after",
+          "passed": [
+            true,
+            false
+          ],
+          "reason": "AssertionError"
+        },
+        {
+          "case": "kns",
+          "arm": "before",
+          "passed": [
+            true,
+            false
+          ],
+          "reason": "AssertionError"
+        }
+      ]
+    },
+    {
+      "name": "pilotB",
+      "source": "fd3ff1b88bd9db78fc5ace31c7467b7f83e8ca168216a063f736de6de553c8ad",
+      "script": "d9f91d1349e575d27f2456aa24e0347a88efe610d2257dc796562910ad1ee5d3",
+      "results": [
+        {
+          "case": "kns",
+          "arm": "after",
+          "passed": [
+            true,
+            false
+          ],
+          "reason": "AssertionError"
+        },
+        {
+          "case": "kns",
+          "arm": "before",
+          "passed": [
+            true,
+            false
+          ],
+          "reason": "AssertionError"
+        }
+      ]
+    },
+    {
+      "name": "pilotC",
+      "source": "d4b756f6e0434539885e5ad1fea568b261e9a20ea5b03fc49d3144cd13f2b01b",
+      "script": "f2cf0beb437ae0932796b7f402f6069fd80fac2074bff53dd8c7d226e4f887b5",
+      "results": [
+        {
+          "case": "kns",
+          "arm": "after",
+          "passed": [
+            true,
+            true
+          ],
+          "reason": null
+        },
+        {
+          "case": "kns",
+          "arm": "before",
+          "passed": [
+            true,
+            true
+          ],
+          "reason": null
+        },
+        {
+          "case": "e7",
+          "arm": "auto",
+          "passed": [
+            true,
+            true
+          ],
+          "reason": null
+        },
+        {
+          "case": "e7",
+          "arm": "after",
+          "passed": [
+            true,
+            true
+          ],
+          "reason": null
+        },
+        {
+          "case": "e7",
+          "arm": "before",
+          "passed": [
+            true,
+            true
+          ],
+          "reason": null
+        }
+      ]
+    }
+  ],
+  "warmup": "In both releases the initial repeated top-level const declaration included a warning before the file name. Pilot B isolated the reason. Pilot C and the complete series scoped the temporary bindings within braces. No output filtering."
+}
