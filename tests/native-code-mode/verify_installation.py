@@ -126,9 +126,80 @@ def verify_latest(r):
     assert (s['turns'],s['realMcpCalls'],s['knsOverlaps'])==(100,820,40)
 
 
+def verify_transfers(record):
+    receipt = HERE / 'evidence/exchange-110-installed.json'
+    assert sha(receipt) == '0dde78f2ea32c5e0ba752b752cb2ceae999dda5b9aa1718007e23b5f616f798d'
+    evidence = get(receipt)
+    matrix = evidence['matrix']
+    assert matrix['driver'] == sha(HERE / 'verify_exchange.py')
+    assert matrix['entry'] == sha(REPO / 'plugins/native-code-mode/agent.mjs')
+    assert matrix['inventory'] == record['inventory']
+    assert matrix['ok'] and matrix['model'] is None and not matrix['failures']
+    rows = {case['name']: case for case in matrix['cases']}
+    assert len(rows) == len(matrix['cases']) == 34
+    assert all(c['passed'] and not c.get('issues') for c in rows.values())
+    for label in 'zero zero_bytes empty_list empty_map one_null empty_string null false nested wide'.split():
+        assert rows['publish ' + label]['results'] == [True] * 4
+        assert rows['read ' + label]['results'] == str([True] * 4)
+    assert rows['all directions']['passed']
+    assert rows['all directions equality']['results'] == str([[True] * 4] * 4)
+    langs = ['python', 'powershell', 'node', 'bun']
+    winners = set()
+    for index in range(6):
+        race = rows[f'one writer {index}']
+        assert race['order'] == [langs[(index + i) % 4] for i in range(4)]
+        assert len(race['winners']) == 1 and race['errors'] == 3
+        assert race['languages'] == [langs[race['winners'][0]]]
+        assert rows[f'winning version {index}']['passed']
+        winners.update(race['languages'])
+    assert sorted(winners) == matrix['winners'] == sorted(langs)
+
+    plain, guided = evidence['requests']
+    assert plain['skill'] is None and guided['skill']['source'] == record['connected']['skill']
+    assert plain['schema'] == guided['schema']
+    skill = REPO / 'plugins/native-code-mode/skills/native-execution/SKILL.md'
+    lines = skill.read_text(encoding='utf-8-sig').splitlines()
+    excerpt = '\n'.join(lines[i - 1] for i in guided['skill']['lines'])
+    assert hashlib.sha256(excerpt.encode()).hexdigest() == guided['skill']['hash']
+    stages = ['inputs', 'increment', 'typed', 'final']
+    for batch, chosen in ((plain, 'final'), (guided, 'typed')):
+        assert not batch['accepted']
+        assert [step['phase'] for step in batch['checks']] == stages
+        for step in batch['checks']:
+            assert step['live'] and step['executed'] == step['selected'] == (step['phase'] == chosen)
+    attempts = evidence['plans']
+    records = plain['checks'] + guided['checks'] + attempts
+    assert len({entry.get('proof') or entry['source'] for entry in records}) == len(records) == 11
+    for entry in records:
+        assert entry['route'] == 'openrouter/free' and entry['service'] == 'standard'
+        assert entry['http'] == 200 and entry['model'].endswith(':free')
+        usage = entry['usage']
+        assert usage['cost'] == 0 and usage['total_tokens'] == usage['prompt_tokens'] + usage['completion_tokens']
+    assert [plan['accepted'] for plan in attempts] == [False, False, True]
+    last = attempts[-1]
+    old = evidence['beforeTitleFix']
+    assert old['source'] == last['source'] and not old['accepted']
+    assert [entry['match'] for entry in old['checks']] == [True, False, False, True]
+    assert last['checks'] == [dict(phase=s, match=True) for s in stages]
+    run = evidence['execution']
+    assert run['passed'] and run['configIntact'] and not run['inference']
+    assert run['source'] == last['receipt'] and run['planner'] == last['model']
+    assert run['plannerRoute'] == last['route'] and run['inventory'] == record['inventory']
+    assert run['version'] == matrix['version'] == '1.0.10'
+    assert hashlib.sha256(evidence['executedCell'].encode()).hexdigest() == run['cell']
+    assert json.JSONDecoder().raw_decode(evidence['executedCell'].split('const tasks=', 1)[1])[0] == last['calls']
+    assert len(run['runtimeCalls']) == 4
+    assert all(t['name'] == 'js' and t['status'] == 'completed' for t in run['runtimeCalls'])
+    assert run['data'] == dict(versions=[['price', 1], ['reserve', 2], ['cost', 3]], result='42')
+    assert [t.get('language', 'node') for t in last['calls']] == ['python', 'powershell', 'bun', 'node']
+    assert [t.get('save_as') for t in last['calls']] == ['price', 'reserve', 'cost', None]
+    assert [t.get('load_values') for t in last['calls']] == [None, ['price'], ['reserve'], ['cost']]
+
+
 def verify():
     check('1.0.9',109,RECEIPT,'de7e7f69368af4c8211e2f3b8b7eb0da42c01b1b55f35b33f6e1b07ed8f25c8d')
     record=check('1.0.10',110,'da61afba9c21551e36c029b057513a5fb1674802c47ae9a45ff767dc41be26e7','c00cb6240fe906e2328c6f2588fc388c0adc323fa5efc41a886fc2ed2365bb97')
     verify_latest(record)
+    verify_transfers(record)
     print('Сверены поставка 1.0.10, предыдущая опись, проверки установки, передачи и 100 ходов с 820 вызовами.')
 if __name__=='__main__':verify()

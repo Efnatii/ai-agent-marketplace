@@ -1,0 +1,810 @@
+{
+  "matrix": {
+    "version": "1.0.10",
+    "inventory": "aa70807b9708bbeca1a19a9f9c3f4593c5fdda3e934eaf90fd05e9a3de4a87f5",
+    "driver": "86ddbe4c9f4bc88650c37f0d6a3a5b05c07867dfec675cc49d073cc347e65ac4",
+    "entry": "be8f1661ad06b0934752f7e0ce7b397f6c2c2b36843308fdb5301f50c1d4b39e",
+    "model": null,
+    "cases": [
+      {
+        "name": "publish zero",
+        "passed": true,
+        "results": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "issues": []
+      },
+      {
+        "name": "read zero",
+        "passed": true,
+        "results": "[True, True, True, True]",
+        "issues": []
+      },
+      {
+        "name": "publish zero_bytes",
+        "passed": true,
+        "results": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "issues": []
+      },
+      {
+        "name": "read zero_bytes",
+        "passed": true,
+        "results": "[True, True, True, True]",
+        "issues": []
+      },
+      {
+        "name": "publish empty_list",
+        "passed": true,
+        "results": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "issues": []
+      },
+      {
+        "name": "read empty_list",
+        "passed": true,
+        "results": "[True, True, True, True]",
+        "issues": []
+      },
+      {
+        "name": "publish empty_map",
+        "passed": true,
+        "results": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "issues": []
+      },
+      {
+        "name": "read empty_map",
+        "passed": true,
+        "results": "[True, True, True, True]",
+        "issues": []
+      },
+      {
+        "name": "publish one_null",
+        "passed": true,
+        "results": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "issues": []
+      },
+      {
+        "name": "read one_null",
+        "passed": true,
+        "results": "[True, True, True, True]",
+        "issues": []
+      },
+      {
+        "name": "publish empty_string",
+        "passed": true,
+        "results": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "issues": []
+      },
+      {
+        "name": "read empty_string",
+        "passed": true,
+        "results": "[True, True, True, True]",
+        "issues": []
+      },
+      {
+        "name": "publish null",
+        "passed": true,
+        "results": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "issues": []
+      },
+      {
+        "name": "read null",
+        "passed": true,
+        "results": "[True, True, True, True]",
+        "issues": []
+      },
+      {
+        "name": "publish false",
+        "passed": true,
+        "results": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "issues": []
+      },
+      {
+        "name": "read false",
+        "passed": true,
+        "results": "[True, True, True, True]",
+        "issues": []
+      },
+      {
+        "name": "publish nested",
+        "passed": true,
+        "results": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "issues": []
+      },
+      {
+        "name": "read nested",
+        "passed": true,
+        "results": "[True, True, True, True]",
+        "issues": []
+      },
+      {
+        "name": "publish wide",
+        "passed": true,
+        "results": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "issues": []
+      },
+      {
+        "name": "read wide",
+        "passed": true,
+        "results": "[True, True, True, True]",
+        "issues": []
+      },
+      {
+        "name": "all directions",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "name": "all directions equality",
+        "passed": true,
+        "results": "[[True, True, True, True], [True, True, True, True], [True, True, True, True], [True, True, True, True]]",
+        "issues": []
+      },
+      {
+        "name": "one writer 0",
+        "passed": true,
+        "winners": [
+          0
+        ],
+        "languages": [
+          "python"
+        ],
+        "order": [
+          "python",
+          "powershell",
+          "node",
+          "bun"
+        ],
+        "errors": 3,
+        "reasons": [
+          "Версия «race» изменилась. Текущая версия 46. Данные не перезаписаны.\nСеанс «precision»."
+        ]
+      },
+      {
+        "name": "winning version 0",
+        "passed": true
+      },
+      {
+        "name": "one writer 1",
+        "passed": true,
+        "winners": [
+          1
+        ],
+        "languages": [
+          "powershell"
+        ],
+        "order": [
+          "powershell",
+          "node",
+          "bun",
+          "python"
+        ],
+        "errors": 3,
+        "reasons": [
+          "Версия «race» изменилась. Текущая версия 47. Данные не перезаписаны.\nСеанс «precision»."
+        ]
+      },
+      {
+        "name": "winning version 1",
+        "passed": true
+      },
+      {
+        "name": "one writer 2",
+        "passed": true,
+        "winners": [
+          2
+        ],
+        "languages": [
+          "node"
+        ],
+        "order": [
+          "node",
+          "bun",
+          "python",
+          "powershell"
+        ],
+        "errors": 3,
+        "reasons": [
+          "Версия «race» изменилась. Текущая версия 48. Данные не перезаписаны.\nСеанс «precision»."
+        ]
+      },
+      {
+        "name": "winning version 2",
+        "passed": true
+      },
+      {
+        "name": "one writer 3",
+        "passed": true,
+        "winners": [
+          3
+        ],
+        "languages": [
+          "bun"
+        ],
+        "order": [
+          "bun",
+          "python",
+          "powershell",
+          "node"
+        ],
+        "errors": 3,
+        "reasons": [
+          "Версия «race» изменилась. Текущая версия 49. Данные не перезаписаны.\nСеанс «precision»."
+        ]
+      },
+      {
+        "name": "winning version 3",
+        "passed": true
+      },
+      {
+        "name": "one writer 4",
+        "passed": true,
+        "winners": [
+          2
+        ],
+        "languages": [
+          "node"
+        ],
+        "order": [
+          "python",
+          "powershell",
+          "node",
+          "bun"
+        ],
+        "errors": 3,
+        "reasons": [
+          "Версия «race» изменилась. Текущая версия 50. Данные не перезаписаны.\nСеанс «precision»."
+        ]
+      },
+      {
+        "name": "winning version 4",
+        "passed": true
+      },
+      {
+        "name": "one writer 5",
+        "passed": true,
+        "winners": [
+          2
+        ],
+        "languages": [
+          "node"
+        ],
+        "order": [
+          "powershell",
+          "node",
+          "bun",
+          "python"
+        ],
+        "errors": 3,
+        "reasons": [
+          "Версия «race» изменилась. Текущая версия 51. Данные не перезаписаны.\nСеанс «precision»."
+        ]
+      },
+      {
+        "name": "winning version 5",
+        "passed": true
+      }
+    ],
+    "failures": [],
+    "totalMessages": 89,
+    "winners": [
+      "bun",
+      "node",
+      "powershell",
+      "python"
+    ],
+    "ok": true
+  },
+  "requests": [
+    {
+      "schema": "43f4ebf50ec30f431e26a92fd7503416179bacec5409885d65d4af03e59e458f",
+      "skill": null,
+      "checks": [
+        {
+          "http": 200,
+          "model": "particle-ai/particle-1:free",
+          "provider": "Particle AI",
+          "service": "standard",
+          "route": "openrouter/free",
+          "headersMs": 3172.0,
+          "totalMs": 5782.0,
+          "finish": "tool_calls",
+          "failure": null,
+          "usage": {
+            "prompt_tokens": 2856,
+            "completion_tokens": 244,
+            "total_tokens": 3100,
+            "cost": 0
+          },
+          "phase": "inputs",
+          "live": true,
+          "proof": "4d94498d2c4e3df8e34b8e3d7ab38c345efc1f8f1bf025c042c33ef8d9213de7",
+          "selected": false,
+          "executed": false,
+          "count": 1,
+          "language": "python",
+          "sourceExact": false,
+          "session": true,
+          "keys": true,
+          "unknownFields": 5,
+          "typed": false
+        },
+        {
+          "http": 200,
+          "model": "google/gemma-4-26b-a4b-it:free",
+          "provider": "Google AI Studio",
+          "service": "standard",
+          "route": "openrouter/free",
+          "headersMs": 3125.0,
+          "totalMs": 3672.0,
+          "finish": "tool_calls",
+          "failure": null,
+          "usage": {
+            "prompt_tokens": 2648,
+            "completion_tokens": 56,
+            "total_tokens": 2704,
+            "cost": 0
+          },
+          "phase": "increment",
+          "live": true,
+          "proof": "54562908caddfefd9dc9e75bd5a5349851d16de6190baefde8a492c21e706450",
+          "selected": false,
+          "executed": false,
+          "count": 1,
+          "language": "powershell",
+          "sourceExact": true,
+          "session": true,
+          "keys": false,
+          "unknownFields": 0,
+          "typed": true
+        },
+        {
+          "http": 200,
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "provider": "Nvidia",
+          "service": "standard",
+          "route": "openrouter/free",
+          "headersMs": 3156.0,
+          "totalMs": 21047.0,
+          "finish": "length",
+          "failure": null,
+          "usage": {
+            "prompt_tokens": 3184,
+            "completion_tokens": 1100,
+            "total_tokens": 4284,
+            "cost": 0
+          },
+          "phase": "typed",
+          "live": true,
+          "proof": "36f55ca6bae0491856dd30cf1788358b45a15dcd47c6f7a6c0b581f8d893f8ec",
+          "selected": false,
+          "executed": false,
+          "count": 0,
+          "language": "missing",
+          "sourceExact": false,
+          "session": false,
+          "keys": false,
+          "unknownFields": 0,
+          "typed": false
+        },
+        {
+          "http": 200,
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "provider": "Nvidia",
+          "service": "standard",
+          "route": "openrouter/free",
+          "headersMs": 3204.0,
+          "totalMs": 6954.0,
+          "finish": "tool_calls",
+          "failure": null,
+          "usage": {
+            "prompt_tokens": 3189,
+            "completion_tokens": 326,
+            "total_tokens": 3515,
+            "cost": 0
+          },
+          "phase": "final",
+          "live": true,
+          "proof": "d8930806d54fccf5611a1b9594f365c311a66558ecfd9f791331ff84d22ffa40",
+          "selected": true,
+          "executed": true,
+          "count": 1,
+          "language": "node",
+          "sourceExact": true,
+          "session": true,
+          "keys": true,
+          "unknownFields": 0,
+          "typed": true
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "schema": "43f4ebf50ec30f431e26a92fd7503416179bacec5409885d65d4af03e59e458f",
+      "skill": {
+        "lines": [
+          14,
+          16,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          43
+        ],
+        "source": "f7408cf0f820dc877498dd917c694263a7127d48baee79077d38665d83eab3d1",
+        "hash": "9dbcbf45dee8e02c96e5f47acafdebd5a3c40fa17abb60a7174f1c3518763e7b"
+      },
+      "checks": [
+        {
+          "http": 200,
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "provider": "Nvidia",
+          "service": "standard",
+          "route": "openrouter/free",
+          "headersMs": 3156.0,
+          "totalMs": 7406.0,
+          "finish": "tool_calls",
+          "failure": null,
+          "usage": {
+            "prompt_tokens": 3700,
+            "completion_tokens": 329,
+            "total_tokens": 4029,
+            "cost": 0
+          },
+          "phase": "inputs",
+          "live": true,
+          "proof": "b107193d1b393052db622fe5f716edf295d96a1231664c0cad39cd5c166f2522",
+          "selected": false,
+          "executed": false,
+          "count": 1,
+          "hasTitle": true,
+          "language": "node",
+          "sourceExact": true,
+          "session": true,
+          "keys": true,
+          "unknownFields": 1,
+          "typed": true
+        },
+        {
+          "http": 200,
+          "model": "particle-ai/particle-1:free",
+          "provider": "Particle AI",
+          "service": "standard",
+          "route": "openrouter/free",
+          "headersMs": 3140.0,
+          "totalMs": 8375.0,
+          "finish": "tool_calls",
+          "failure": null,
+          "usage": {
+            "prompt_tokens": 3402,
+            "completion_tokens": 301,
+            "total_tokens": 3703,
+            "cost": 0
+          },
+          "phase": "increment",
+          "live": true,
+          "proof": "81f9d9e8ed1e507429a45738def56ca382137e4448f25f1c0b09b58ecf51861f",
+          "selected": false,
+          "executed": false,
+          "count": 1,
+          "hasTitle": false,
+          "language": "powershell",
+          "sourceExact": true,
+          "session": true,
+          "keys": false,
+          "unknownFields": 4,
+          "typed": false
+        },
+        {
+          "http": 200,
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "provider": "Nvidia",
+          "service": "standard",
+          "route": "openrouter/free",
+          "headersMs": 3156.0,
+          "totalMs": 12297.0,
+          "finish": "tool_calls",
+          "failure": null,
+          "usage": {
+            "prompt_tokens": 3715,
+            "completion_tokens": 713,
+            "total_tokens": 4428,
+            "cost": 0
+          },
+          "phase": "typed",
+          "live": true,
+          "proof": "79ef162d520d3ff1674405793ac1217c3c99377a4ff599b2f4f1fc0f5aa685dd",
+          "selected": true,
+          "executed": true,
+          "count": 1,
+          "hasTitle": true,
+          "language": "bun",
+          "sourceExact": true,
+          "session": true,
+          "keys": true,
+          "unknownFields": 0,
+          "typed": true
+        },
+        {
+          "http": 200,
+          "model": "recursive/flint-v1.1:free",
+          "provider": "Recursive",
+          "service": "standard",
+          "route": "openrouter/free",
+          "headersMs": 4407.0,
+          "totalMs": 86828.0,
+          "finish": "length",
+          "failure": null,
+          "usage": {
+            "prompt_tokens": 3111,
+            "completion_tokens": 1100,
+            "total_tokens": 4211,
+            "cost": 0
+          },
+          "phase": "final",
+          "live": true,
+          "proof": "cc3bf166e2dac4edcceddccd07d91467f7e75f6157015765dc548ebd0097ecf5",
+          "selected": false,
+          "executed": false,
+          "count": 0,
+          "hasTitle": false,
+          "language": "missing",
+          "sourceExact": false,
+          "session": false,
+          "keys": false,
+          "unknownFields": 0,
+          "typed": true
+        }
+      ],
+      "accepted": false
+    }
+  ],
+  "plans": [
+    {
+      "http": 200,
+      "model": "liquid/lfm-3-1.7b:free",
+      "provider": "Liquid",
+      "service": "standard",
+      "route": "openrouter/free",
+      "headersMs": 3219.0,
+      "totalMs": 9890.0,
+      "finish": "length",
+      "failure": null,
+      "usage": {
+        "prompt_tokens": 331,
+        "completion_tokens": 1100,
+        "total_tokens": 1431,
+        "cost": 0
+      },
+      "signature": "64a9f8f55c8fe2739731faf9a93f5d061b0c5ed4d8c918502c9d102cc32187ee",
+      "source": "db77d9d52ddfb2b99823073a7021861d55109e90f2a6606a9320395182e05606",
+      "checks": [],
+      "accepted": false,
+      "receipt": "88aee0493f52a1ffcc9f2040945e3f7b6418db9abadf02a38ee9e9ff55270b4f"
+    },
+    {
+      "http": 200,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "provider": "Nvidia",
+      "service": "standard",
+      "route": "openrouter/free",
+      "headersMs": 3157.0,
+      "totalMs": 58813.0,
+      "finish": "stop",
+      "failure": null,
+      "usage": {
+        "prompt_tokens": 318,
+        "completion_tokens": 4848,
+        "total_tokens": 5166,
+        "cost": 0
+      },
+      "signature": "64a9f8f55c8fe2739731faf9a93f5d061b0c5ed4d8c918502c9d102cc32187ee",
+      "source": "ce4b3675d8084f6bd341449e3c63b3c3a997c041718ae816b012fc472b917510",
+      "checks": [],
+      "accepted": false,
+      "receipt": "80d60ab453fb9f7e2fc67c9f0f2bed7f70a9f5ca24b3c2ba37b208693291e919"
+    },
+    {
+      "http": 200,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "provider": "Nvidia",
+      "service": "standard",
+      "route": "openrouter/free",
+      "headersMs": 3235.0,
+      "totalMs": 20563.0,
+      "finish": "stop",
+      "failure": null,
+      "usage": {
+        "prompt_tokens": 300,
+        "completion_tokens": 1263,
+        "total_tokens": 1563,
+        "cost": 0
+      },
+      "signature": "fa04411d64abe6f0771d09859ac9df4b9458d91c7beb52113bd8441d0aa5ee4f",
+      "source": "67a6caab6f7d1ed7250df1756f846540ac41b0009472b83aea8cf388d612d54a",
+      "checks": [
+        {
+          "phase": "inputs",
+          "match": true
+        },
+        {
+          "phase": "increment",
+          "match": true
+        },
+        {
+          "phase": "typed",
+          "match": true
+        },
+        {
+          "phase": "final",
+          "match": true
+        }
+      ],
+      "accepted": true,
+      "calls": [
+        {
+          "title": "Сохранить как price",
+          "language": "python",
+          "save_as": "price",
+          "session_id": "calc",
+          "code": "native_send(8 + 9)"
+        },
+        {
+          "title": "Прочитать price, передать как reserve",
+          "language": "powershell",
+          "load_values": [
+            "price"
+          ],
+          "save_as": "reserve",
+          "session_id": "calc",
+          "code": "$NativeExport = $NativeValues['price'] + 3"
+        },
+        {
+          "title": "Прочитать reserve, передать как cost",
+          "language": "bun",
+          "source_type": "typescript",
+          "load_values": [
+            "reserve"
+          ],
+          "save_as": "cost",
+          "session_id": "calc",
+          "code": "const cost: number = nativeValues.reserve; nativeSend(cost * 2)"
+        },
+        {
+          "title": "Прочитать cost и вывести итог",
+          "load_values": [
+            "cost"
+          ],
+          "session_id": "calc",
+          "code": "nodeRepl.write(String(nativeValues.cost + 2))"
+        }
+      ],
+      "receipt": "226504e8dca999d7305752fe078929c41ab914fdd0e58a921fcfe8c43b13d2ed"
+    }
+  ],
+  "beforeTitleFix": {
+    "source": "67a6caab6f7d1ed7250df1756f846540ac41b0009472b83aea8cf388d612d54a",
+    "checks": [
+      {
+        "phase": "inputs",
+        "match": true
+      },
+      {
+        "phase": "increment",
+        "match": false
+      },
+      {
+        "phase": "typed",
+        "match": false
+      },
+      {
+        "phase": "final",
+        "match": true
+      }
+    ],
+    "accepted": false
+  },
+  "execution": {
+    "version": "1.0.10",
+    "inventory": "aa70807b9708bbeca1a19a9f9c3f4593c5fdda3e934eaf90fd05e9a3de4a87f5",
+    "engine": "native-ae2d98ebd8f01acb",
+    "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+    "inference": false,
+    "runtimeCalls": [
+      {
+        "name": "js",
+        "status": "completed",
+        "ms": 274
+      },
+      {
+        "name": "js",
+        "status": "completed",
+        "ms": 600
+      },
+      {
+        "name": "js",
+        "status": "completed",
+        "ms": 236
+      },
+      {
+        "name": "js",
+        "status": "completed",
+        "ms": 170
+      }
+    ],
+    "passed": true,
+    "configIntact": true,
+    "source": "226504e8dca999d7305752fe078929c41ab914fdd0e58a921fcfe8c43b13d2ed",
+    "cell": "07b5af1236d176787eabf0aaff9729573f7abf19dec035834878ca54dd62ad30",
+    "data": {
+      "versions": [
+        [
+          "price",
+          1
+        ],
+        [
+          "reserve",
+          2
+        ],
+        [
+          "cost",
+          3
+        ]
+      ],
+      "result": "42"
+    },
+    "planner": "nvidia/nemotron-3.5-super-vl:free",
+    "plannerRoute": "openrouter/free",
+    "scope": "Live chosen parameters used in a fixed locally controlled loop"
+  },
+  "executedCell": "// @exec: {\"yield_time_ms\": 60000}\nconst tasks=[{\"title\":\"Сохранить как price\",\"language\":\"python\",\"save_as\":\"price\",\"session_id\":\"calc\",\"code\":\"native_send(8 + 9)\"},{\"title\":\"Прочитать price, передать как reserve\",\"language\":\"powershell\",\"load_values\":[\"price\"],\"save_as\":\"reserve\",\"session_id\":\"calc\",\"code\":\"$NativeExport = $NativeValues['price'] + 3\"},{\"title\":\"Прочитать reserve, передать как cost\",\"language\":\"bun\",\"source_type\":\"typescript\",\"load_values\":[\"reserve\"],\"save_as\":\"cost\",\"session_id\":\"calc\",\"code\":\"const cost: number = nativeValues.reserve; nativeSend(cost * 2)\"},{\"title\":\"Прочитать cost и вывести итог\",\"load_values\":[\"cost\"],\"session_id\":\"calc\",\"code\":\"nodeRepl.write(String(nativeValues.cost + 2))\"}];\nif (typeof tools.tool_search==='function') await tools.tool_search({query:'native_js js language python powershell bun code script_path',limit:1});\nconst run=async args=>tools.mcp__native_js__js({...args,output_format:'raw'});\nconst saved=new Map();\nlet total='';\nfor(const t of tasks){\n let reply=await run(t);\n const id=reply.structuredContent?.job_id;\n while(!reply.isError && ['running','stopping'].includes(reply.structuredContent?.state)){\n   if(!id||reply.structuredContent.job_id!==id) throw Error('Идентификатор изменился');\n   reply=await run({title:'Дождаться результата вычисления',job_id:id,wait_ms:15000});\n }\n if(reply.isError)throw Error('Не удалось выполнить '+t.title);\n const result=reply.structuredContent;\n const loaded=result?.transfer?.loaded??[];\n if(t.load_values?.some(k=>!saved.has(k)||!loaded.some(v=>v.name===k&&v.version===saved.get(k))))\n     throw Error('Значение получено из другой версии');\n if(t.save_as){\n   const got=result.transfer.saved;\n   if(got.name!==t.save_as)throw Error('Нет квитанции');\n   saved.set(got.name,got.version);\n }else total=(result?.stdout?.text??reply.content.filter(b=>b.type==='text').map(b=>b.text).join('\\n')).trim();\n}\ntext(JSON.stringify({versions:[...saved],result:total}));"
+}
