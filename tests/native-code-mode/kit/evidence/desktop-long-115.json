@@ -1,0 +1,174 @@
+{
+  "inventory": "9bdc12540d053710d20938225a5a935a5ee6656f71018e231ec12c2fdf83f6ab",
+  "engine": "native-89877e007d2e5013",
+  "separateDesktop": true,
+  "focused": false,
+  "guard": "6832e63d64915c3a29a47284d168ea4388d0ca2ca66f49477fa0f19d09d28bfb",
+  "renderer": "eae567facc70b2f599fd878236d33e02eb3249dfde00462afe08697897548040",
+  "launch": "97998521996c43a99ca20f7c31f1b3724aae9def0138b5e3e7e6ad30da2ecbba",
+  "width": 1280,
+  "app": "0d0cb3591ac6660f577044df828e2238520f6ef6c2c7dc1632d94835a72360cc",
+  "mounts": 1,
+  "peak": 1,
+  "inference": false,
+  "unchanged": true,
+  "restored": true,
+  "source": "c718fb28361b49b1938bb54977eada30ef7e7f132b5d626c169ae3de95796d7e",
+  "images": {
+    "00-realO-ui-case-0.png": "8eae42b4b252e4071981d9879f7a7576a910775c6a87af2ca5f7d21d75debec7",
+    "00-realO-ui-json-3.png": "ded8f8c1b96e5a34b079622cdcd21fdc38a44eef4d07445ad86220e012f5adfc",
+    "00-realO-ui-json-4.png": "b98336f695f51bc2d9a1255dcd6405fd37284c8b0401a81ee98efde055c7bcf9",
+    "00-realO-ui-json-5.png": "be010eca4bd2e83dd6ab93824f48e20aeaaf3911872f3721d2c8c7b5d9a3a131",
+    "00-realO-ui-json-6.png": "ded8f8c1b96e5a34b079622cdcd21fdc38a44eef4d07445ad86220e012f5adfc",
+    "00-realO-ui-json-closed.png": "8eae42b4b252e4071981d9879f7a7576a910775c6a87af2ca5f7d21d75debec7",
+    "00-realO-ui-json-last.png": "9cf572b20c3e22c4ecc619c89751d3199a4802494bba57844f5fe3fda094fb90",
+    "00-realO-ui-json-open.png": "aff9a24a928fdaaf39e017a534170870e88e674c4e2e06c91f4d9e708f81e7ab",
+    "00-realO-ui-open.png": "06b709cf1f9aa7b705d20125f286573c1b1b3490e97510d699121bd5e5290dfb"
+  },
+  "pages": {
+    "rows": 1500,
+    "characters": 120782,
+    "ok": true,
+    "ranges": [
+      {
+        "next": true,
+        "back": false,
+        "status": "Вывод · jsonНазад1Далее",
+        "controls": 1,
+        "overflow": 0,
+        "nodes": 2814,
+        "chars": 24576
+      },
+      {
+        "next": true,
+        "back": true,
+        "status": "Вывод · jsonНазад2Далее",
+        "controls": 1,
+        "overflow": 0,
+        "nodes": 5853,
+        "chars": 24576
+      },
+      {
+        "next": true,
+        "back": true,
+        "status": "Вывод · jsonНазад3Далее",
+        "controls": 1,
+        "overflow": 0,
+        "nodes": 5854,
+        "chars": 24576
+      },
+      {
+        "next": true,
+        "back": true,
+        "status": "Вывод · jsonНазад4Далее",
+        "controls": 1,
+        "overflow": 0,
+        "nodes": 2730,
+        "chars": 24575
+      },
+      {
+        "next": false,
+        "back": true,
+        "status": "Вывод · jsonНазад5 / 5Далее",
+        "controls": 1,
+        "overflow": 0,
+        "nodes": 2492,
+        "chars": 22479
+      }
+    ],
+    "reverse": true
+  },
+  "points": [
+    {
+      "at": "collapsed",
+      "scroll": null,
+      "open": "false",
+      "controls": 1,
+      "length": 2048,
+      "overflow": 0,
+      "height": 131,
+      "chunks": 0,
+      "painted": 0,
+      "tokens": 503,
+      "nodes": 510
+    },
+    {
+      "at": "expanded",
+      "scroll": null,
+      "open": "true",
+      "controls": 1,
+      "length": 24576,
+      "overflow": 0,
+      "height": 35087,
+      "chunks": 8,
+      "painted": 8,
+      "tokens": 2790,
+      "nodes": 2814
+    },
+    {
+      "at": "0",
+      "scroll": 367,
+      "open": "true",
+      "controls": 1,
+      "length": 24576,
+      "overflow": 0,
+      "height": 35087,
+      "chunks": 8,
+      "painted": 8,
+      "tokens": 2790,
+      "nodes": 2814
+    },
+    {
+      "at": "0.5",
+      "scroll": 17627,
+      "open": "true",
+      "controls": 1,
+      "length": 24576,
+      "overflow": 0,
+      "height": 35087,
+      "chunks": 8,
+      "painted": 8,
+      "tokens": 2790,
+      "nodes": 2814
+    },
+    {
+      "at": "1",
+      "scroll": 34888,
+      "open": "true",
+      "controls": 1,
+      "length": 24576,
+      "overflow": 0,
+      "height": 35087,
+      "chunks": 8,
+      "painted": 8,
+      "tokens": 2790,
+      "nodes": 2814
+    },
+    {
+      "at": "0",
+      "scroll": 367,
+      "open": "true",
+      "controls": 1,
+      "length": 24576,
+      "overflow": 0,
+      "height": 35087,
+      "chunks": 8,
+      "painted": 8,
+      "tokens": 2790,
+      "nodes": 2814
+    },
+    {
+      "at": "restored",
+      "scroll": null,
+      "open": "false",
+      "controls": 1,
+      "length": 2048,
+      "overflow": 0,
+      "height": 131,
+      "chunks": 0,
+      "painted": 0,
+      "tokens": 503,
+      "nodes": 510
+    }
+  ]
+}

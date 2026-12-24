@@ -3,7 +3,7 @@ import {revisionKey,prepareRevision,revisionReport,rangeTicket} from './native-s
 import {isCodeModeItemId, requestCodeModeParent} from './native-code-mode-parent.mjs';
 import {addReadingTitle, isNativeJobStart, readingGroupTitle, readNativeJobReceipt} from './native-code-mode-chat-records.mjs';
 import {nativePageExcerpt, recordedNativePage} from './native-code-mode-native-pages.mjs';
-import {codeBlock, descriptiveTitle, executionViewScope, historyResultBytes, latestViewUri, mediaBlock, rawViewUri, reportDataReference} from './native-raw-view.mjs';
+import {codeBlock, codeFromRawRevision, descriptiveTitle, executionViewScope, historyResultBytes, latestViewUri, mediaBlock, rawViewUri, reportDataReference} from './native-raw-view.mjs';
 import {previewLiteralText, stderrTailPreview} from './native-repl-card-budget.mjs';
 
 const executionNames = new Set(['js', 'python', 'powershell', 'bun', 'exec_wait', 'exec_job']);
@@ -118,7 +118,11 @@ function companionPreview(result, input, available, callId, resultId = callId) {
   }
   if (meta[revisionKey]) {
     const rev=meta[revisionKey];
-    if (!keepMeta(revisionKey,rev) && rev.key) {
+    // A clipped companion may omit the raw envelope. Preserve its own code
+    // if it fits, otherwise use the original scoped revision grant.
+    const code = codeFromRawRevision(rev,raw);
+    const saved = code === undefined ? rev : {...rev,from_raw:undefined,code};
+    if (!keepMeta(revisionKey,saved) && rev.key) {
       keepMeta(revisionKey,{ref:rev.ref,version:rev.version,key:rev.key,language:rev.language,
         start:rev.start,end:rev.end,readOnly:rev.readOnly,lazy:true});
     }
@@ -251,7 +255,7 @@ export const latestWaveTool = {
   }},
 };
 
-export function latestExecutionViews(retained, issueCellGrant, sessionOwner) {
+export function latestExecutionViews(retained, issueCellGrant, sessionOwner, widgets = () => true) {
   const sourceKeys = new Map();
   function sourceKey(scope,source) {
     const key=source.revision[rangeTicket];
@@ -706,6 +710,12 @@ export function latestExecutionViews(retained, issueCellGrant, sessionOwner) {
         ![undefined, 'report', 'raw_view', 'raw', 'data'].includes(args?.output_format) ||
         (typeof message.id !== 'number' && typeof message.id !== 'string')) return;
     const [scope, rank] = order;
+    // Headless clients still get source versions, safe content and full tool
+    // data. They have no display in which to mount siblings or observe a wave.
+    if (!widgets() && args?.output_format !== 'raw_view') {
+      pending.set(message.id,{headless:true, member:{scope,source}});
+      return;
+    }
     // A standalone Native run and a Code Mode cell share the same history.
     // Reuse it even while the standalone run is the only one in flight.
     const compatible = settled.get(scope);
@@ -914,7 +924,7 @@ export function latestExecutionViews(retained, issueCellGrant, sessionOwner) {
 
   function backgroundObserver(id) {
     const candidate = pending.get(id);
-    if (!candidate) return;
+    if (!candidate || candidate.headless) return;
     const {wave:started, member} = candidate;
     const {scope, id:waveId} = started;
     const {parent, sequence, rank} = member;
@@ -957,7 +967,8 @@ export function latestExecutionViews(retained, issueCellGrant, sessionOwner) {
   function finish(id, wire, resultForPreview, archiveReport) {
     const candidate = pending.get(id);
     const wave = candidate?.wave;
-    if (candidate) {
+    if (candidate?.headless) pending.delete(id);
+    else if (candidate) {
       pending.delete(id);
       const {member} = candidate;
       member.state = wire ? 'error' : 'cancelled';
@@ -1035,7 +1046,7 @@ export function latestExecutionViews(retained, issueCellGrant, sessionOwner) {
       }
       const meta=result._meta??={};
       if (typeof code==='string') {
-        const key=member.sourceKey??=sourceKey(wave.scope,source);
+        const key=member.sourceKey??=sourceKey(wave?.scope ?? member.scope,source);
         const record={...summary,key,hunks,units:code.length,...(source.readOnly && {readOnly:true})};
         const first=result.content[0]?.text;
         const compact=!source.control && meta['native-execution/report']===true &&
@@ -1043,7 +1054,9 @@ export function latestExecutionViews(retained, issueCellGrant, sessionOwner) {
         if (compact) result.content[0]={...result.content[0],text:compact};
         const expected=codeBlock(code,language);
         const fenced=!source.raw && typeof first==='string' && (first===expected || first.startsWith(expected+'\n\n'));
-        if (!fenced || compact) record.code=code;
+        if (source.raw && !source.readOnly && meta['native-execution/raw']?.source===expected) {
+          record.from_raw=true;
+        } else if (!fenced || compact) record.code=code;
         const bytes=Buffer.byteLength(JSON.stringify(record));
         const replyBytes=compact ? Buffer.byteLength(JSON.stringify(reply)) : original.length;
         meta[revisionKey]=bytes+replyBytes+4096<historyResultBytes
@@ -1058,6 +1071,20 @@ export function latestExecutionViews(retained, issueCellGrant, sessionOwner) {
         return wire;
       }
       const member = candidate?.member;
+      if (candidate?.headless) {
+        if (wire.length > historyResultBytes) return wire;
+        const reply = JSON.parse(wire.toString('utf8'), exactNumber);
+        if (!Array.isArray(reply.result?.content)) return wire;
+        if (member.source) decorateSource(reply,member,wire);
+        const meta = reply.result._meta;
+        if (meta) {
+          delete meta['native-execution/view-order'];
+          delete meta['openai/widgetSessionId'];
+          if (meta.ui?.resourceUri === rawViewUri) delete meta.ui.resourceUri;
+        }
+        const encoded = Buffer.from(JSON.stringify(reply)+'\n');
+        return encoded.length <= historyResultBytes ? encoded : wire;
+      }
       // An oversized page loses its top-level widget metadata in Codex history.
       // Leave that response intact without taking the widget slot from a compact sibling.
       if (wire.length > historyResultBytes) {

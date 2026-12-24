@@ -1,0 +1,384 @@
+{
+  "inventory": "9bdc12540d053710d20938225a5a935a5ee6656f71018e231ec12c2fdf83f6ab",
+  "engine": "native-89877e007d2e5013",
+  "firstFailure": {
+    "missing": {
+      "inventory": "9bdc12540d053710d20938225a5a935a5ee6656f71018e231ec12c2fdf83f6ab",
+      "engine": "native-89877e007d2e5013",
+      "separateDesktop": true,
+      "focused": false,
+      "guard": "d83981cb41e485dc5c60634f458ec9595e97e86d9ee820b6e6631b03913c8cce",
+      "renderer": "5507bbceb61f4081b22dd5e5d4dac1d822a0473db7b9071666b405eb0f046dc4",
+      "launch": "74d7d3505e81160a4694aa1294de5844cecbbeb3160e46d7966264c5f1ca49a2",
+      "width": 1280,
+      "app": "0d0cb3591ac6660f577044df828e2238520f6ef6c2c7dc1632d94835a72360cc",
+      "mounts": 1,
+      "peak": 1,
+      "inference": false,
+      "unchanged": true,
+      "restored": true,
+      "source": "4a692fa96f5cea6886209a81f10b957c2221f4b3d315644e2f4aa167f58114af",
+      "steps": [
+        {
+          "title": "Первый отсутствующий запуск",
+          "red": true,
+          "fields": [
+            "Ошибка · text"
+          ],
+          "firstConfirmedAfterFinalMs": 2100,
+          "matched": true
+        },
+        {
+          "title": "Прочитать номер первого документа",
+          "red": false,
+          "fields": [
+            "Код · python",
+            "Вывод · text"
+          ],
+          "firstConfirmedAfterFinalMs": 1002,
+          "matched": true
+        }
+      ],
+      "images": {
+        "00-realP-blank-case-0.png": "61a2bb07526149167761187426281f5875052d1606efcc67bad9f1756b46f126",
+        "00-realP-blank-case-1.png": "a3d7d6f32642733c8ed909ff805b15127fdbdeecf3d86172134c1d8ce43bb898",
+        "00-realP-blank-empty.png": "7ab4e98b8a20ee119fb46591fa8d6a01fa6a854ba500ca97199b84d3dc4209c2"
+      }
+    },
+    "timeout": {
+      "inventory": "9bdc12540d053710d20938225a5a935a5ee6656f71018e231ec12c2fdf83f6ab",
+      "engine": "native-89877e007d2e5013",
+      "separateDesktop": true,
+      "focused": false,
+      "guard": "a55d4a5c1db163607ce1c06129cdd60135e9f8a3dbb167ff0c5e3418d2e1898c",
+      "renderer": "26df2dee5fc7972e46538c700bc25f67b00ed6ab77ecdcefd550c80f4046ccc6",
+      "launch": "b492f39d2c63ac080546a39d3c44ca3a207aec166d728bafb22049a3bbdd7f06",
+      "width": 1280,
+      "app": "0d0cb3591ac6660f577044df828e2238520f6ef6c2c7dc1632d94835a72360cc",
+      "mounts": 1,
+      "peak": 1,
+      "inference": false,
+      "unchanged": true,
+      "restored": true,
+      "source": "580bc07698647e9e6d9cdc0430501fd5b6639e03541c62afd872c5a7831e80d3",
+      "steps": [
+        {
+          "title": "Остановить длительное ожидание по сроку",
+          "red": true,
+          "fields": [
+            "Код · python",
+            "Состояние · text"
+          ],
+          "firstConfirmedAfterFinalMs": 1903,
+          "matched": true
+        },
+        {
+          "title": "Прочитать номер первого документа",
+          "red": false,
+          "fields": [
+            "Код · python",
+            "Вывод · text"
+          ],
+          "firstConfirmedAfterFinalMs": 818,
+          "matched": true
+        }
+      ],
+      "images": {
+        "00-realQ-blank-case-0.png": "37a07b89f661c9f0a4005125cd977637cebef2162eaa1d83207ae2896b265782",
+        "00-realQ-blank-case-1.png": "5c1674a5e2a3c5d1c60b9b0602e1c0b07f7efea6107cf5fb6ae96d6c29d4e139",
+        "00-realQ-blank-empty.png": "1fe8e33de62653409b84c2da0f484c23ebf6d34a1e1fb2bb62b40a93d81a42d7"
+      }
+    }
+  },
+  "tests": [
+    {
+      "test": 872,
+      "turns": 9,
+      "methodReads": 7,
+      "windowFeaturesObserved": true,
+      "peak": 1,
+      "visibleChecks": 8,
+      "widgetStarted": true,
+      "logs": [
+        "46317e91261873bd8519733c03dcee380eb2f67a88ab5a6cf4ed7b8624424f09",
+        "7615c9af82f468f7dcdafee1b4fdde79bf6c886e3e41484e5eb29d525c0e99df",
+        "a066c358b359848dead80dc4ecc8e84d385193b6f55befe9de567c3e18b898fb"
+      ],
+      "isolated": true,
+      "exited": true,
+      "guard": "257d65d0c094c7965b5107fff8d8a6afc5dee3d90946fd69dbf8a2566481c39b",
+      "screens": "48dccf008cbc16917b4857c04782ba306dfa1672b9f5650ee480066e36076a18"
+    },
+    {
+      "test": 873,
+      "turns": 5,
+      "methodReads": 7,
+      "windowFeaturesObserved": true,
+      "peak": 1,
+      "visibleChecks": 0,
+      "widgetStarted": true,
+      "logs": [
+        "29760d18a1b348c9c685c0818286e38992379094466d232ccfa2868e0b659904",
+        "2de56aa952b1a610ceaa2d5a17268388af316b81899e003d42eb0fab6097e261",
+        "6406bf39625c6129c383de937638c221fee5ff54acf2d83d6ac08a550b917f2b"
+      ],
+      "isolated": true,
+      "exited": true,
+      "guard": "a2f411ee9ce07e3ccb8482e197ce7c107fd8622ce2e1e3175f8bf0b5c2d4dce1",
+      "screens": "28fda15739ba39a62cbb2be73a534ed9e3fa988d54e21f4f0f6752e9e51ce09b"
+    },
+    {
+      "test": 874,
+      "turns": 1,
+      "methodReads": 3,
+      "windowFeaturesObserved": true,
+      "peak": 1,
+      "visibleChecks": 0,
+      "widgetStarted": true,
+      "logs": [
+        "3985909d892a88fccfb2d617423dcbfcfd50f361342290759b212a99c79d7779",
+        "445f9cc45b3dfe193f03902c75734bc2c2346d619adb6e8206a50359bd504ab4",
+        "5c72a2f8509fed13960d98887bad4fdb96ad8baf278c001c4ef657e21e280d1d"
+      ],
+      "isolated": true,
+      "exited": true,
+      "guard": "9dab3bec442e5fcc51ba58d9261f313df1cf867349233e87117be6efda46da35",
+      "screens": "cbb2329ebdea8025b146929590d9084ead46d7e76f29435394c383401e9d4a13"
+    },
+    {
+      "test": 875,
+      "turns": 40,
+      "methodReads": 77,
+      "windowFeaturesObserved": true,
+      "peak": 1,
+      "visibleChecks": 0,
+      "widgetStarted": true,
+      "logs": [
+        "29a067f72f193f86bc5b9e55def1e30481fa11dc8382d09c9d374876bbbaab13",
+        "2c39c2dddedc746eb64a7414a5af7e1ff1cb89a663b4893864cedf97a6437059",
+        "8c3c6209c3bb7694b4db2e63032588fbc0df9d1e45e7b9a3cf17d25f62962507"
+      ],
+      "isolated": true,
+      "exited": true,
+      "guard": "ab166013e3ca6476e7aea9bef5f4490a13fe3709cccf06c5f990c22a9cca8964",
+      "screens": "97a0fb5090d52878a6cc4112ac9637c9a269889db569247a3eb2b5f47926cfb6"
+    },
+    {
+      "test": 876,
+      "turns": 2,
+      "methodReads": 3,
+      "windowFeaturesObserved": true,
+      "peak": 1,
+      "visibleChecks": 0,
+      "widgetStarted": false,
+      "logs": [
+        "1b3031e3bf55d4b94f5ee9d567e2427cbaaab7e07ccdc5813b80c432d8ba3a3b",
+        "29e91952ef9a5f5653c2f89ad6f234189f2ee2f7fc7cc039e4855036b08ad40f",
+        "e29c3101295ef0039ec861d92aeb79a11e59478205ee3a74bf9657a0fbc4412b"
+      ],
+      "isolated": true,
+      "exited": true,
+      "guard": "3fdee20c5d63d4463e29be51f5b15d4bafd349baa5a5ffb45f58444fbd7a6764",
+      "screens": "9c142cb1505f56a75fd0b0ff08d3395d5eeee2175ed86a90ad7c55d19f1c4861"
+    },
+    {
+      "test": 877,
+      "turns": 3,
+      "methodReads": 5,
+      "windowFeaturesObserved": true,
+      "peak": 1,
+      "visibleChecks": 3,
+      "widgetStarted": true,
+      "logs": [
+        "8ea7ebae563c1019e0a51ef8c3d2e648671168436468963b8143e3d1bdfe4c1e",
+        "cb310d78cf5514f59d0d46d4625e61826e94d8b58d0bd85390ba346994d7f33c",
+        "db189ebcfb043489553e38e0c669de8e9e28f0834d497a74c5d018c0b78c1b82"
+      ],
+      "isolated": true,
+      "exited": true,
+      "guard": "4149ca4adfd8951d2bf551c773a3d2134da924525fc816a545c35bced99bd35f",
+      "screens": "a8ae174a2efdafcb9030401bf4fda439fbb15d5bb3e98d512bbfedd0f64e5633"
+    },
+    {
+      "test": 879,
+      "turns": 5,
+      "methodReads": 7,
+      "windowFeaturesObserved": true,
+      "peak": 1,
+      "visibleChecks": 0,
+      "widgetStarted": true,
+      "logs": [
+        "18f274bb9a2fbfe459193b779b0c57eb4ad572167b6ff193c242c10cf551f14b",
+        "825ac98c189384f7cbc6bcb6a4be74d14fca6a56c28311eb132ea5372e01d644",
+        "94d939aa39da410464505ca4d2a78a1eaad06f71adc618f3c1328684c7298e2b"
+      ],
+      "isolated": true,
+      "exited": true,
+      "guard": "a52f3043edda14759e0c65fcb1422880828850d466d478a2cc66fd6d04168772",
+      "screens": "f1b4a26b271a8748a1101ea193d6edbc43114e3151093f53799bb39307987ecd"
+    },
+    {
+      "test": 880,
+      "turns": 0,
+      "methodReads": 2,
+      "windowFeaturesObserved": true,
+      "peak": 1,
+      "visibleChecks": 0,
+      "widgetStarted": false,
+      "logs": [
+        "0e7af2633f02d640eff14aa91fe9a7ee7df76a13b94af5791312140dbc3c451e",
+        "408c7863dc28b97c41b1eff79849a0ec543cbf1cf5923fc8c7bd94c8bb630c22",
+        "7cada65229db4ea99420fdfec1fec16c8a7dd93543f024332959be308775cb75"
+      ],
+      "isolated": true,
+      "exited": true,
+      "guard": "42f9429cc6a355c60a446deb7a90d553c4dba3bc627983bc2f193c11672b061c",
+      "screens": "b4f96ca9d9188170f21df7ffcd5b46971466315fe40b29e7e8d65b38588fe5ed"
+    },
+    {
+      "test": 881,
+      "turns": 2,
+      "methodReads": 0,
+      "windowFeaturesObserved": false,
+      "peak": 0,
+      "visibleChecks": 0,
+      "widgetStarted": false,
+      "logs": [
+        "7f28a7b9ecee9ddaa8f5677a660ee5661e8941d5b0a5e783a8a3aef7af8fcdff",
+        "8829ae7669a2897b44ea84450679702d6456930d4686d79868744fb0e9cd8391",
+        "ef5ab96094447ffacff519561a46005919acaeae36d18226f5dd70422f12eb49"
+      ],
+      "isolated": true,
+      "exited": true,
+      "guard": "04e9f800c497e28da1bfd91ccc84d347cd3921bc82f2f548390c6be2f4b95403",
+      "screens": "210a040f119bb203485f787177b5922bc4f52557905506bdf9d219f8fb14a467",
+      "resultsWithUI": 2
+    },
+    {
+      "test": 882,
+      "turns": 1,
+      "methodReads": 0,
+      "windowFeaturesObserved": false,
+      "peak": 0,
+      "visibleChecks": 0,
+      "widgetStarted": false,
+      "logs": [
+        "3ed150ff38ebe3bd678a352331c06607a89e0e3365b3198de931947aae82617c",
+        "5be29308a9f498207964bca18a5c018d2d1aba4a4387cd43e7440f5168017f42",
+        "d5329ac4fe112dd0c0a04630dd98a17da9ce68e61a15ebe6ac09bd295cca16e3"
+      ],
+      "isolated": true,
+      "exited": true,
+      "guard": "d2ce60068c53c49644da16716c0ddf4b270d91f01d400b17093118dec24fa190",
+      "screens": "3f8ce4a3376c88f6f60675eda9667640e9083f3e3ec39175c644597e1961cd93",
+      "resultsWithUI": 1
+    },
+    {
+      "test": 883,
+      "turns": 1,
+      "methodReads": 3,
+      "windowFeaturesObserved": true,
+      "peak": 1,
+      "visibleChecks": 1,
+      "widgetStarted": true,
+      "logs": [
+        "8658054c444adb4f9d0c9c4c7712ec68a9278aa7d3e9eeab425ee7bc8ea2d989",
+        "ea676e0bae2b4f0cc20c8ce9ca2970fe5a0bf5d7cb6c1cdb11524c57695ee06c",
+        "f51ba2422b6d29d31948524bc19232b6f05496e1313f3446ecb1f93ac85bba73"
+      ],
+      "isolated": true,
+      "exited": true,
+      "guard": "80ae2768cfb534ca8220a646efd95bb6379b3f8c2365230cbb3816cd92af203c",
+      "screens": "b09b3a82a9069e1e7e6a54d36d748ccdb5e26c177e92eceb3378ca5379ca7f9d"
+    },
+    {
+      "test": 884,
+      "turns": 1,
+      "methodReads": 3,
+      "windowFeaturesObserved": true,
+      "peak": 1,
+      "visibleChecks": 1,
+      "widgetStarted": true,
+      "logs": [
+        "844171a528d743d6f856e44532df6e5dd5fb2556f764d7fbf9483e8e2119091e",
+        "db848dd596c91dec28347f769da27eada7340bea399c997d81f3739dcbb8b091",
+        "f943fd084307a04ec5316c984b5a1de2e87cdc722a819c1fbdfd9c7e66e49dfd"
+      ],
+      "isolated": true,
+      "exited": true,
+      "guard": "6832e63d64915c3a29a47284d168ea4388d0ca2ca66f49477fa0f19d09d28bfb",
+      "screens": "eae567facc70b2f599fd878236d33e02eb3249dfde00462afe08697897548040"
+    },
+    {
+      "test": 885,
+      "turns": 2,
+      "methodReads": 3,
+      "windowFeaturesObserved": true,
+      "peak": 1,
+      "visibleChecks": 1,
+      "widgetStarted": true,
+      "logs": [
+        "354ee5415d18c3535dd4a4da3f5d15f423fd0ec63335a4c343234c7cbedc1f2a",
+        "497dcd73f21b942968d4612650ea4833b1ebcba3b6ba5215baa3f17d59e07337",
+        "4c65ff5d9194b100af315ab934fc297c49d1c00d6251ddabac2628397a36866a"
+      ],
+      "isolated": true,
+      "exited": true,
+      "guard": "a41348792886f306a8739088d720135aae7bd0f6d58aac6f6d5ae989417c04ae",
+      "screens": "4a6638b483681afe079fd7e0726515ba366b09f96c3a4e5bf5dec9a7f8b33e4b"
+    },
+    {
+      "test": 886,
+      "turns": 2,
+      "methodReads": 3,
+      "windowFeaturesObserved": true,
+      "peak": 1,
+      "visibleChecks": 2,
+      "widgetStarted": true,
+      "logs": [
+        "447c2ebcc49d6889854005a888a64493a7d2bb8b8d079a86fdfdf5ddc09d2dc5",
+        "48f6e5953a2328d10ea5d80d9af93b742c1caff5f4bf31471849edc42a753439",
+        "7d2efaf8d50f1de9accdff87b1e0d2ecb972af0e858bde6e941d74b3b3d33c2c"
+      ],
+      "isolated": true,
+      "exited": true,
+      "guard": "d83981cb41e485dc5c60634f458ec9595e97e86d9ee820b6e6631b03913c8cce",
+      "screens": "5507bbceb61f4081b22dd5e5d4dac1d822a0473db7b9071666b405eb0f046dc4"
+    },
+    {
+      "test": 887,
+      "turns": 2,
+      "methodReads": 3,
+      "windowFeaturesObserved": true,
+      "peak": 1,
+      "visibleChecks": 2,
+      "widgetStarted": true,
+      "logs": [
+        "1ce9393cf561227d2256a234724d34892e1db3ccfb68ac497b0865a9ec402338",
+        "8e1f3e0bd9cfb3d5e08ef0b797c3a4cdc8ea48f02721a380d8e634db83d50cbd",
+        "fc3ff0639c69008f2fba55ce176a04b087615a288948d22c08751411aa044be5"
+      ],
+      "isolated": true,
+      "exited": true,
+      "guard": "a55d4a5c1db163607ce1c06129cdd60135e9f8a3dbb167ff0c5e3418d2e1898c",
+      "screens": "26df2dee5fc7972e46538c700bc25f67b00ed6ab77ecdcefd550c80f4046ccc6"
+    }
+  ],
+  "failedMeasurement": [
+    873,
+    874,
+    880
+  ],
+  "noMount": [
+    881,
+    882
+  ],
+  "earlyCapture": [
+    872,
+    876
+  ],
+  "completeCapture": [
+    886,
+    887
+  ]
+}

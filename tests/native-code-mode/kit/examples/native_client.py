@@ -35,6 +35,9 @@ async def connect(profile):
     entry=Path(spec['args'][0]).resolve(strict=True)
     if entry.name!='agent.mjs' or len(spec['args'])!=1 or not entry.is_relative_to(home/'code-mode/native-plugin/sources'):
         raise ValueError('Unexpected MCP entry point')
+    # This client consumes MCP blocks and never mounts a widget.
+    # Configure this one process only. Do not modify the saved profile.
+    spec={**spec, 'env':{**spec['env'], 'NATIVE_HEADLESS':'1'}}
     async with stdio_client(StdioServerParameters(**spec))as(rx,tx):
         async with ClientSession(rx,tx)as client:
             await client.initialize()

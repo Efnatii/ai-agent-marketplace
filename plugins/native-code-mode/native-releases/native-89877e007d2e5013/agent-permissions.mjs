@@ -5,6 +5,17 @@ import {readFile,realpath} from 'node:fs/promises';
 import {randomUUID} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 let mode;
+// Codex negotiates its own UI through the stock transport. Only agent.mjs
+// uses MCP Apps capabilities to decide whether to retain a live tab strip.
+let externalWidgets;
+export function usesNativeWidgets() { return !mode || externalWidgets !== false; }
+export function localRuntimeInfo(routes, maxWaitMs, idleMs) {
+  return {
+    entry:'js', platform:process.platform, arch:process.arch,
+    permissions:mode ? 'workspace-read-v1' : 'host',
+    widgets:usesNativeWidgets(), sessionIdleSeconds:idleMs/1000, routes, maxWaitMs,
+  };
+}
 export function distinctRoots(home,workspace) {
   const outside=(a,b)=>{
     const tail=path.relative(a,b);
@@ -13,10 +24,10 @@ export function distinctRoots(home,workspace) {
   return [home,workspace].every(p=>typeof p==='string'&&path.isAbsolute(p)&&path.parse(p).root!==path.resolve(p))&&
     outside(home,workspace)&&outside(workspace,home);
 }
-export function bindAgent({home,workspace}) {
+export function bindAgent({home,workspace,headless = false}) {
   if (mode) throw Error('Профиль подключения уже задан.');
   if (!distinctRoots(home,workspace)) throw Error('Нужны отдельные каталоги данных и проекта. Корень диска не подходит.');
-  mode=Object.freeze({home,workspace});
+  mode=Object.freeze({home,workspace,headless});
 }
 export async function authorityBoundary(packages,nativeEnv,kernelEnv) {
   if (!mode) return message=>message;
@@ -38,6 +49,14 @@ export async function authorityBoundary(packages,nativeEnv,kernelEnv) {
   const fixed={threadId:randomUUID(),sessionId:randomUUID(),'codex/sandbox-state':state,
     'codex/sandbox-launcher':{codexExecutable:binary}};
   return message=>{
+    if (message.method === 'initialize' && externalWidgets === undefined) {
+      const caps = message.params?.capabilities;
+      // Empty capabilities also occur on hosts that *do* render our
+      // resources. Only a positive opt-in may suppress widget metadata.
+      const optOut = mode.headless || caps?.experimental?.['native-execution/headless'] === true;
+      externalWidgets = !optOut || !!(caps?.extensions?.['io.modelcontextprotocol/ui'] ||
+        caps?.experimental?.['io.modelcontextprotocol/ui'] || caps?.experimental?.['mcp-ui']);
+    }
     if (message.method!=='tools/call')return message;
     const remote=message.params?._meta??{};
     if (!remote || typeof remote!=='object' || Object.keys(remote).some(k=>

@@ -86,7 +86,10 @@ async function check(page,name,width,theme) {
   const adds=changes.reduce((n,x)=>n+x.add,0);
   const removals=changes.reduce((n,x)=>n+x.remove.length,0);
   const shown=info.rows.filter(x=>x.kind!=='remove');
-  const expected=revision.code??value.input.code??value.result.content[0].text.match(/^(\x60{3,})[^\n]+\n([\s\S]*?)\n\1/)?.[2];
+  const rawSource = value.result._meta?.['native-execution/raw']?.source;
+  const body = revision.from_raw ? rawSource : value.result.content[0].text;
+  const expected = revision.code ?? value.input.code ?? body.match(/^(\x60{3,})[^\n]+\n([\s\S]*?)\n\1/)?.[2];
+  assert.equal(typeof expected,'string',name+' must have a complete independent source');
   // No system clipboard and no hardware keyboard. Dispatch the real copy
   // handler in the guest so a regression cannot turn a diff into a script.
   const copied=await guest.evaluate(async expand=>{

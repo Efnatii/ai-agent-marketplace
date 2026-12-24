@@ -25,10 +25,11 @@ def check(version,number,receipt_sha,archive):
     current={k:h for k,h in get(KIT/'inventory.json').items() if k.startswith('plugins/')}
     active=get(KIT/'evidence/release-110.json')
     assert active['inventory' if latest else 'previous']==r['inventory'] and active['inventory']==sha(KIT/'evidence/inventory-110.json')
-    assert sha(KIT/'inventory.json')=='d4acc17ed7606484cafe4d90b3bbb3de7f8ca590b69fb5dac69fecb2d2e8157c'
+    assert sha(KIT/'inventory.json')=='9bdc12540d053710d20938225a5a935a5ee6656f71018e231ec12c2fdf83f6ab'
+    assert sha(KIT/'evidence/inventory-114.json')=='d4acc17ed7606484cafe4d90b3bbb3de7f8ca590b69fb5dac69fecb2d2e8157c'
     assert sha(KIT/'evidence/inventory-113.json')=='c388a891f03bf9bd721db1bc58f27d97b406660bf49be4fc960f31577a787ca3'
     assert sha(KIT/'evidence/inventory-112.json')=='dbadce4cef568e0056ca48fded26f4234a4a5d0a29e68c06f9dafe77d698f8e9'
-    assert len(current)==88 and all(sha(REPO/k)==v for k,v in current.items())
+    assert len(current)==90 and all(sha(REPO/k)==v for k,v in current.items())
     index=get(REPO/'.agents/plugins/marketplace.json')
     entry,=[x for x in index['plugins']if x['name']=='native-code-mode']
     assert entry['source']==dict(source='local',path='./plugins/native-code-mode')

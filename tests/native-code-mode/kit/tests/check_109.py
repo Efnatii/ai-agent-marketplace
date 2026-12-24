@@ -58,11 +58,12 @@ def clients(root):
     py=evidence(root,'client-python-v109')
     js=evidence(root,'sdk-js-v109')
     assert py['ok'] and js['ok'] and js['index']==NEW and py['version']=='1.0.9'
-    assert py['entry']==evidence(root,'inventory-109')['plugins/native-code-mode/agent.mjs'] and py['sdk']==sha(root/'examples/native_client.py')
+    assert py['entry']==evidence(root,'inventory-109')['plugins/native-code-mode/agent.mjs'] and py['sdk']==sha(root/'evidence/before-115-native_client.py.txt')
     assert py['client']=='1.30.0' and js['vendor']=='1.32.2'
     assert js['test']==sha(root/'tests/javascript_client.mjs')
     for key,fn in [('sdkLock','package-lock.json'),('flow','pipeline.mjs'),('reader','read-stream.mjs'),('client','client.mjs')]:
-        assert js[key]==sha(root/'examples/javascript'/fn)
+        original=root/'evidence'/('before-115-'+fn+'.txt') if key in ('flow','client') else root/'examples/javascript'/fn
+        assert js[key]==sha(original)
     assert len(py['groups'])==27 and all(r['ok']for r in py['groups'])
     # A and B are independent. The first completed assignment need not belong to A.
     names=[r['name']for r in py['groups']]

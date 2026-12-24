@@ -270,6 +270,7 @@ const root = document.querySelector('main');
 const host = window.parent;
 const send = payload => host.postMessage({jsonrpc:'2.0', ...payload}, '*');
 const fencedBlock = new RegExp(__RAW_VIEW_FENCE__);
+const codeFromRawRevision = __RAW_REVISION_SOURCE__;
 const imageMime = /^image\/(?:png|jpeg|gif|webp)$/;
 const audioMime = /^audio\/(?:wav|x-wav|mpeg|mp4|ogg|flac|webm)$/;
 const imageData = /^[a-zA-Z0-9+/]+={0,2}$/;
@@ -381,10 +382,13 @@ function loadHighlighting() {
   registerYamlKeys(highlight);
 }
 
+function jsonTokens() {
+  return /("(?:[^"\\\u0000-\u001f]|\\(?:["\\/bfnrt]|u[\da-fA-F]{4}))*")([ \t\r\n]*:)?|(-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?)(?![\w.])|(true|false|null)\b|[ \t\r\n{}\[\],:]+/gy;
+}
 function jsonMarkup(text) {
   // JSON punctuation and spacing have the default text color. Avoid
   // creating DOM nodes for them, including in runs containing JSON Lines.
-  const tokens = /("(?:[^"\\\u0000-\u001f]|\\(?:["\\/bfnrt]|u[\da-fA-F]{4}))*")([ \t\r\n]*:)?|(-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?)(?![\w.])|(true|false|null)\b|[ \t\r\n{}\[\],:]+/gy;
+  const tokens = jsonTokens();
   const entities = {'&':'&amp;', '<':'&lt;', '>':'&gt;', '\r':'&#13;'};
   const parts = [];
   let end = 0;
@@ -406,6 +410,51 @@ function jsonMarkup(text) {
     }
   }
   if (end === text.length) return parts.join('');
+}
+
+// Preserve the entire text and native line wrapping. Highlight complete JSON
+// tokens near the viewport, without retaining thousands of spans off screen.
+let jsonVisibility;
+function windowJsonText(lines, text) {
+  if (!globalThis.IntersectionObserver || !globalThis.customElements ||
+      text.length < 16384 || text.length > 2 * 1024 * 1024) return false;
+  if (!jsonVisibility) {
+    const observer = new IntersectionObserver(entries => {
+      const selection = document.getSelection();
+      for (const {target, isIntersecting} of entries) {
+        if (!target.isConnected || isIntersecting === target.painted) continue;
+        if (selection && !selection.isCollapsed && selection.containsNode(target, true)) continue;
+        const value = target.textContent;
+        if (isIntersecting) {
+          const markup = jsonMarkup(value);
+          if (markup === undefined) continue;
+          target.innerHTML = markup;
+          if (target.textContent !== value) { target.textContent = value; continue; }
+        } else target.textContent = value;
+        target.painted = isIntersecting;
+      }
+    }, {rootMargin:'256px 0px'});
+    customElements.define('native-json-part', class extends HTMLElement {
+      painted = false;
+      connectedCallback() { observer.observe(this); }
+      disconnectedCallback() { observer.unobserve(this); }
+    });
+    jsonVisibility = observer;
+  }
+  const tokens = jsonTokens();
+  const parts = document.createDocumentFragment();
+  let start = 0, end = 0;
+  while (tokens.exec(text)) {
+    end = tokens.lastIndex;
+    if (end - start < 3072 && end !== text.length) continue;
+    const part = document.createElement('native-json-part');
+    part.textContent = text.slice(start,end);
+    parts.append(part);
+    start = end;
+  }
+  if (end !== text.length) return false;
+  lines.replaceChildren(parts);
+  return true;
 }
 
 const htmlEntities = {'&':'&amp;', '<':'&lt;', '>':'&gt;', '\r':'&#13;'};
@@ -672,6 +721,8 @@ function literalPanel(text, label, explicitLanguage, continuedString = 0, jsonRa
       lines.replaceChildren(...parts, text.slice(offset));
       if (lines.textContent !== text) lines.textContent = text;
     } catch { lines.textContent = text; }
+  } else if (grammar === 'json' && !continuedString && windowJsonText(lines, text)) {
+    code.className = 'language-' + language;
   } else if (canHighlight) {
     try {
       const value = highlightedMarkup(text.slice(continuedString), grammar);
@@ -1056,6 +1107,14 @@ function layoutPlainOutput(text, language, {
     }
   }
   if (automatic) language = validatedJsonl ? 'jsonl' : outputLanguage(text);
+  if (language === 'json' && !partial && limit === 96 * 1024 &&
+      text.length > 64 * 1024 && text.length <= 512 * 1024) {
+    // Keep the preview cheap. A full view formats only when the reader expands it.
+    const budget = 3 * text.length;
+    const preview = previewChars < limit ? previewChars : budget;
+    const formatted = formatJsonLayout(text, budget, preview, automatic, true);
+    return {text:formatted, language, deferred:preview < budget && formatted.length > preview};
+  }
   if (text.length > limit) return {text, language};
   if (partial && (language === 'json' || (automatic && language === 'text'))) {
     const formatted = jsonPreviewLayout(text, limit);
@@ -2033,7 +2092,12 @@ function renderCall(result, input, panel, failed = false) {
   }
   if (!result) return;
   if (failed && !result.isError) result = {...result, isError:true};
-  const revision=result._meta?.[revisionKey];
+  let revision=result._meta?.[revisionKey];
+  if (revision?.from_raw) {
+    const code = codeFromRawRevision(revision,result._meta['native-execution/raw']);
+    if (code !== undefined) revision = {...revision,code};
+    else if (revision.key) revision = {...revision,lazy:true};
+  }
   const previousRead=revisionViews.get(panel);
   if (previousRead) {
     previousRead.abort();

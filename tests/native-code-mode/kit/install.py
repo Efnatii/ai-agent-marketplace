@@ -721,9 +721,59 @@ def doctor(args,profile):
                 **({'powerShellPathsRepair':repair} if repair else {}),
                 client=resources.parents[1].name,existingNative=get_native(cfg) is not None,config=hash_bytes(raw),
                 flags={n:flags.get(n,'default') for n in ('code_mode','code_mode_only')})
+def storage_report(profile):
+    """Read counters without loading any retained scripts, keys or output."""
+    import sqlite3
+    if not profile.is_dir():
+        raise ValueError('Нет такого каталога профиля')
+    folder=profile/'code-mode'/'native-tmp'
+    prepare.assert_no_redirect(profile,folder)
+    free=shutil.disk_usage(profile).free
+    stores={}
+    tables={'output':['outputs'],'code':['source_versions'],
+            'job-status':['job_status','job_launches'],'view-wave':['latest_waves'],
+            'archive':['archive_pages'],'history':['archive_pages'],'report-original':['archive_pages']}
+    for key,names in tables.items():
+        path=folder/('retained-'+key+'-v1.sqlite')
+        row=stores[key]={'status':'absent'}
+        try:
+            prepare.assert_no_redirect(profile,path)
+            if not path.exists():
+                continue
+            if not path.is_file() or path.stat().st_nlink!=1:
+                row['status']='unavailable'
+                continue
+            if any((path.parent/(path.name+s)).exists() for s in ('-wal','-shm','-journal')):
+                row['status']='sidecar-present'
+                continue
+            deadline=time.monotonic()+0.5
+            with contextlib.closing(sqlite3.connect(path.as_uri()+'?mode=ro',uri=True,timeout=0.05)) as db:
+                db.set_progress_handler(lambda:int(time.monotonic()>deadline),1000)
+                db.execute('PRAGMA query_only=ON')
+                db.execute('PRAGMA trusted_schema=OFF')
+                db.execute('BEGIN')
+                size,pages,reusable=[db.execute('PRAGMA '+name).fetchone()[0]
+                                     for name in ('page_size','page_count','freelist_count')]
+                counts={}
+                for name in names:
+                    if not db.execute("SELECT 1 FROM sqlite_schema WHERE type='table' AND name=?",(name,)).fetchone():
+                        raise sqlite3.DatabaseError('unknown schema')
+                    if name=='latest_waves':
+                        counts[name]={'rows':db.execute('SELECT count(*) FROM '+name).fetchone()[0]}
+                    else:
+                        total,expiry,expired=db.execute('SELECT count(*),min(expires),count(*) FILTER (WHERE expires <= ?) FROM '+name,
+                                                       (int(time.time()*1000),)).fetchone()
+                        counts[name]={'rows':total,'earliestExpiryMs':expiry,'expired':expired}
+                row.update(status='ok',fileBytes=path.stat().st_size,pageBytes=size,pages=pages,
+                           reusablePages=reusable,reusableBytes=reusable*size,usedPages=pages-reusable,counts=counts)
+        except (sqlite3.Error,OSError,ValueError) as exc:
+            row.update(status='unavailable',reason=getattr(exc,'sqlite_errorname',type(exc).__name__))
+    return dict(readOnly=True,volumeFreeBytes=free,stores=stores,
+                reusableBytes=sum(x.get('reusableBytes',0) for x in stores.values()))
+
 def main():
     parser=argparse.ArgumentParser(description='Native · установка в Codex, отдельный MCP, проверка и возврат')
-    parser.add_argument('action',nargs='?',choices=['install','verify','rollback','agent','doctor','repair-cache'],default='install')
+    parser.add_argument('action',nargs='?',choices=['install','verify','rollback','agent','doctor','storage','repair-cache'],default='install')
     parser.add_argument('--version',help='Версия установленного кэша для repair-cache')
     parser.add_argument('--profile',type=Path)
     parser.add_argument('--workspace',type=Path)
@@ -735,6 +785,7 @@ def main():
     if args.version and args.action!='repair-cache':parser.error('--version применяется только с repair-cache')
     if args.action=='repair-cache':result=repair_cache(profile,args.version)
     elif args.action=='doctor':result=doctor(args,profile)
+    elif args.action=='storage':result=storage_report(profile)
     elif args.action=='agent':result=agent(args,profile)
     elif args.action=='install':result=install(args,profile)
     elif args.action=='rollback':result=rollback(profile)

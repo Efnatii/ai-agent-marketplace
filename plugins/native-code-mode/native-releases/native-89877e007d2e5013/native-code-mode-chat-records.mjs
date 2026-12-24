@@ -5,7 +5,7 @@ import {nativePageExcerpt, recordedNativePage, summarizeNativePages} from './nat
 import {recordServicePage, summarizeServicePages} from './native-code-mode-service-pages.mjs';
 import {recordedCodeModeCallId, recordedCodeModeParent} from './native-code-mode-parent.mjs';
 import {inlineJobOperation, nativeScriptLanguage} from './native-inline-routing.mjs';
-import {codeBlock, descriptiveTitle, isLegacyExecutionView, latestViewUri} from './native-raw-view.mjs';
+import {codeBlock, codeFromRawRevision, descriptiveTitle, isLegacyExecutionView, latestViewUri} from './native-raw-view.mjs';
 
 const namePattern = /^[a-zA-Z][\w.-]{0,119}$/u;
 const fingerprintPattern = /^[a-f0-9]{64}$/u;
@@ -265,7 +265,8 @@ function recordedRevision(item) {
   const revision = {ref,version,lines,language,start,end,readOnly};
   if (rev.lazy && typeof key === 'string') return {revision:{...revision,key,lazy:true}};
   if (Array.isArray(hunks)) revision.hunks = hunks;
-  const {units,code} = rev;
+  const {units} = rev;
+  const code = rev.from_raw ? codeFromRawRevision(rev,item.result?._meta?.['native-execution/raw']) : rev.code;
   if (!Number.isSafeInteger(units) || units < 0) return {revision};
   if (typeof code === 'string') return code.length === units ? {revision,source:code} : undefined;
   // RAW View keeps one copy. Accept only an exact fence of the recorded

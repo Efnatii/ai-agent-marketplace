@@ -107,21 +107,48 @@ function unpack(auth, expires, bytes) {
   if (offset === contents.length) return { metadata, blocks, expires };
 }
 
-function stat(file) {
-  try { return lstatSync(file); }
+function stat(file, options) {
+  try { return lstatSync(file, options); }
   catch(e) { if (e.code !== 'ENOENT') throw e; }
 }
 
-export function retainedOutput(root, clock = Date.now) {
+export function retainedOutput(root, clock = Date.now, {reuseMs = 0} = {}) {
   const dir = path.resolve(root);
+  // A short burst of jobs shares at most one idle, unlocked handle per store.
+  // Never share results, transactions or SQLite statements between owners.
+  const idle = new Map();
+  let closed = false;
+  function identity(file) {
+    const s = stat(file, {bigint:true});
+    if (s?.isFile() && s.nlink === 1n && s.ino !== 0n)
+      return [s.dev, s.ino, s.birthtimeNs].join('/');
+  }
+  function discard(db) { try { db?.close(); } catch {} }
+  function evict(store) {
+    const item = idle.get(store);
+    if (!item) return;
+    idle.delete(store);
+    clearTimeout(item.timer);
+    discard(item.db);
+  }
+  function close() {
+    closed = true;
+    for (const store of idle.keys()) evict(store);
+  }
 
   const normalize = value => process.platform === 'win32' ? path.normalize(value).toLowerCase() : path.normalize(value);
   function using(create, callback, store = 'output', busyStores) {
     const {file: name, diskMiB} = storage[store];
     const file = path.join(dir, name);
     let db;
+    const parked = idle.get(store);
+    if (parked) {
+      idle.delete(store);
+      clearTimeout(parked.timer);
+      db = parked.db;
+    }
     try {
-      if (create) mkdirSync(dir, { recursive:true, mode:0o700 });
+      if (create && !parked) mkdirSync(dir, { recursive:true, mode:0o700 });
       if (!stat(dir)?.isDirectory() || normalize(realpathSync(dir)) !== normalize(dir)) return;
       const current = stat(file);
       if (current ? (!current.isFile() || current.nlink !== 1) : !create) return;
@@ -131,13 +158,27 @@ export function retainedOutput(root, clock = Date.now) {
       }
       const sqlite = process.getBuiltinModule('node:sqlite');
       if (!sqlite?.DatabaseSync) return;
+      // Recheck path, link count, auxiliary files and identity on every use.
+      // A replacement never inherits the old file's initialized flag.
+      const canReuse = !closed && reuseMs > 0;
+      const existing = canReuse && current ? identity(file) : undefined;
+      if (db && (!existing || parked.id !== existing || db.isTransaction !== false)) {
+        discard(db);
+        db = undefined;
+      }
       // SQLite also opens files such as <name>-journal, which can exceed MAX_PATH.
-      db = new sqlite.DatabaseSync(path.toNamespacedPath(file), { allowExtension:false });
+      const warm = !!db;
+      db ??= new sqlite.DatabaseSync(path.toNamespacedPath(file), { allowExtension:false });
+      const id = canReuse ? (existing ?? identity(file)) : undefined;
       // Recheck the lock for each record, but wait only once per database
       // in this reservation. A constraint or a full record is not a lock.
-      db.exec(busyStores?.has(store) ? 'PRAGMA busy_timeout=0; PRAGMA trusted_schema=OFF;'
-                                     : 'PRAGMA busy_timeout=200; PRAGMA trusted_schema=OFF;');
-      if (create) {
+      const busy = !!busyStores?.has(store);
+      if (!warm || busy !== parked.busy) {
+        db.exec(busy ? 'PRAGMA busy_timeout=0; PRAGMA trusted_schema=OFF;'
+                     : 'PRAGMA busy_timeout=200; PRAGMA trusted_schema=OFF;');
+      }
+      const ready = warm && parked.ready;
+      if (create && !ready) {
         const pageSize = db.prepare('PRAGMA page_size').get().page_size;
         db.exec('PRAGMA max_page_count=' + Math.ceil(diskMiB * 1024 * 1024 / pageSize) + ';');
         if (store === 'sources') {
@@ -159,13 +200,20 @@ export function retainedOutput(root, clock = Date.now) {
           CREATE TABLE IF NOT EXISTS archive_raw (scope_index TEXT NOT NULL, report_id TEXT NOT NULL, expires INTEGER NOT NULL, PRIMARY KEY (scope_index,report_id)) WITHOUT ROWID;
         ` : 'CREATE TABLE IF NOT EXISTS outputs (name TEXT PRIMARY KEY, expires INTEGER NOT NULL, body BLOB NOT NULL) WITHOUT ROWID;');
       }
-      return callback(db);
+      const result = callback(db);
+      if (id && !closed && db.isTransaction === false && !idle.has(store)) {
+        const timer = setTimeout(() => evict(store), reuseMs);
+        timer.unref?.();
+        idle.set(store,{id,db,timer,busy,ready:create || ready});
+        db = undefined;
+      }
+      return result;
     } catch (error) {
       const code = error?.errcode & 0xff; // SQLite primary result code
       if (code === 5 || code === 6) busyStores?.add(store); // BUSY or LOCKED
       // A locked or unavailable backing store must never suppress the live result.
     } finally {
-      try { db?.close(); } catch {}
+      discard(db);
     }
   }
 
@@ -368,6 +416,7 @@ export function retainedOutput(root, clock = Date.now) {
   }
 
   return {
+    close,
     sourceTransaction,
     putArchive(scope, id, expires, bytes, title, preview, viewer, rawView, pagePreview, pageTextSpans) {
       const auth = credentials('archive', scope, id);

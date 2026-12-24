@@ -20,11 +20,13 @@ def run():
     inventory=sha(root/'inventory.json')
     content=json.loads((root/'inventory.json').read_bytes())
     assert all(sha(root/name)==val and name.casefold()in listed for name,val in content.items())
-    print('Целостность поставки подтверждена. В описи',len(listed),'позиций. В плагине',len(content),'файлов.')
+    print('Целостность поставки подтверждена. В описи',len(listed),'позиций. В плагине',sum(k.startswith('plugins/') for k in content),'файлов.')
     sys.path.insert(0,str(root/'tests'))
-    from check_114 import verify as verify_current
+    from check_115 import verify as verify_current
     verify_current()
-    print('Ниже идут отдельные исторические результаты 1.0.13 и прежних выпусков.')
+    print('Ниже идут отдельные исторические результаты 1.0.14 и прежних выпусков.')
+    from check_114 import verify as verify_114
+    verify_114()
     from check_113 import verify as verify_113
     verify_113(root)
     from check_112 import verify as verify_112

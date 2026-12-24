@@ -62,15 +62,20 @@ def payload(root=ROOT):
     paths.update(('evidence/inventory-112.json','evidence/release-113.json'))
     require(set(install.load(root/'evidence/release-113.json')['receipts'])==CONTINUATIONS,'Неполная проверка 1.0.13')
     paths.update('evidence/'+k for k in CONTINUATIONS)
-    from check_114 import RECEIPTS as CURRENT_114, verify as verify_114
+    from check_114 import RECEIPTS as PREV_114
+    paths.update(('evidence/installer-114.py.txt','evidence/inventory-114.json','evidence/release-114.json','verification/compare_114.py'))
+    require(set(install.load(root/'evidence/release-114.json')['receipts'])==PREV_114,'Неполная проверка 1.0.14')
+    paths.update('evidence/'+('widget-build-114.json' if k=='widget-build.json' else k) for k in PREV_114)
+    paths.update('evidence/before-115-'+fn+'.txt' for fn in ('guide_check.py','client.mjs','native_client.py','pipeline.mjs'))
+    from check_115 import RECEIPTS as CURRENT_115, verify as verify_115
     if root.resolve()==ROOT.resolve():
-        verify_114()
+        verify_115()
     else:
-        receipt=install.load(ROOT/'evidence/release-114.json')
-        require(install.load(root/'evidence/release-114.json')==receipt,'Другая опись проверок')
-        require(set(receipt['receipts'])==CURRENT_114 and all(install.digest(root/'evidence'/k)==v for k,v in receipt['receipts'].items()),'Результаты не совпали')
-    paths.update(('evidence/release-114.json','verification/compare_114.py'))
-    paths.update('evidence/'+k for k in CURRENT_114)
+        receipt=install.load(ROOT/'evidence/release-115.json')
+        require(install.load(root/'evidence/release-115.json')==receipt,'Другая опись проверок')
+        require(set(receipt['receipts'])==CURRENT_115 and all(install.digest(root/'evidence'/k)==v for k,v in receipt['receipts'].items()),'Результаты не совпали')
+    paths.update(('evidence/release-115.json','verification/compare_115.py'))
+    paths.update('evidence/'+k for k in CURRENT_115)
     paths.update(('docs/source-viewer.html','evidence/installer-107-111.py.txt',
                   'evidence/installer-111-r2.json','evidence/installer-111-r2.py.txt',
                   'evidence/inventory-111.json','installation-1.0.11.json',

@@ -26,7 +26,7 @@ export async function connect(home) {
       JSON.parse(inventory)['plugins/native-code-mode/agent.mjs']!==hash(await readFile(entry)))
     throw Error('The active entry point differs from the profile manifest');
   const transport=new StdioClientTransport({command,args:[entry],cwd,
-    env:{NATIVE_AGENT_HOME:root,NATIVE_WORKSPACE:cwd},stderr:'pipe'});
+    env:{NATIVE_AGENT_HOME:root,NATIVE_WORKSPACE:cwd,NATIVE_HEADLESS:'1'},stderr:'pipe'});
   const client=new Client({name:'native-standalone-example',version:'1.0.0'},{capabilities:{}});
   transport.stderr?.on('data',()=>{});
   try {

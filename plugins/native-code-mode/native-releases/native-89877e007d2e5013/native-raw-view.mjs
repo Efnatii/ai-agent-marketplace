@@ -126,6 +126,23 @@ export function codeBlock(code, language) {
   return fence + tag + '\n' + code + (code.endsWith('\n') || !code ? '' : '\n') + fence;
 }
 
+// A compact revision always points to the exact fenced source of this
+// very reply. Do not infer a script from stdout or from the latest branch.
+export function codeFromRawRevision(revision, raw) {
+  const text = raw?.source;
+  const units = revision?.units;
+  if (revision?.from_raw !== true || typeof text !== 'string' ||
+      !Number.isSafeInteger(units) || units < 0) return;
+  const start = /^(\x60{3,})([a-z]{2,16})\n/u.exec(text);
+  if (!start || start[2] !== revision.language || units > text.length - start[0].length) return;
+  const code = text.slice(start[0].length, start[0].length + units);
+  const gap = !code || code.endsWith('\n') ? '' : '\n';
+  if (text.slice(start[0].length + units) !== gap + start[1]) return;
+  let width = 3;
+  for (const match of code.matchAll(/\x60{3,}/gu)) width = Math.max(width, match[0].length + 1);
+  if (width === start[1].length) return code;
+}
+
 const hostClippingMarker = /…([1-9]\d*) chars truncated…/;
 
 export function truncatedMcpEnvelope(result, reviver) {
@@ -433,7 +450,7 @@ export function outputLanguage(source) {
   return 'text';
 }
 
-export function formatJsonLayout(source, limit = 96 * 1024, previewChars = limit, validated = false) {
+export function formatJsonLayout(source, limit = 96 * 1024, previewChars = limit, validated = false, compact = false) {
   if (source.length > limit) return source;
   if (!validated) {
     try { JSON.parse(source); } catch { return source; }
@@ -442,16 +459,22 @@ export function formatJsonLayout(source, limit = 96 * 1024, previewChars = limit
   function layout(expandNested) {
     // Preserve token spelling, including exact numbers, escapes and repeated keys.
     const pieces = [];
-    let depth = 0, size = 0, previous;
+    let depth = 0, size = 0, previous, top, child;
     for (const [token] of source.matchAll(/"(?:[^"\\]|\\.)*"|[{}\[\],:]|[^\s{}\[\],:"]+/gu)) {
       const closing = token === '}' || token === ']';
       const afterOpening = previous === '{' || previous === '[';
       if (closing) depth--;
       const lineBreak = previous === ',' || (closing ? !afterOpening : afterOpening);
-      const split = expandNested || (closing ? depth === 0 : depth === 1);
+      // Keep records on separate lines in both an array and {rows:[...]}.
+      if (depth === 0 && !closing) top = token;
+      if (depth === 1 && !closing && (token === '[' || token === '{')) child = token;
+      const records = compact && top === '{' && child === '[';
+      const split = expandNested || (closing ? depth === 0 || (records && depth === 1)
+        : depth === 1 || (records && depth === 2));
       let prefix = '';
-      if (previous === ':' && (expandNested || depth === 1)) prefix = ' ';
+      if (previous === ':' && (expandNested || compact || depth === 1)) prefix = ' ';
       else if (split && lineBreak) prefix = '\n' + '  '.repeat(depth);
+      else if (compact && previous === ',') prefix = ' ';
       size += prefix.length + token.length;
       if (size > limit) return;
       pieces.push(prefix, token);
@@ -464,7 +487,7 @@ export function formatJsonLayout(source, limit = 96 * 1024, previewChars = limit
   }
 
   // Keep one root entry per line when nested indentation would exceed the display budget.
-  return layout(true) ?? layout(false) ?? source;
+  return compact ? layout(false) ?? source : layout(true) ?? layout(false) ?? source;
 }
 
 export async function nativeViewPage(kind, runtime = 'javascript', {compiled = false} = {}) {
@@ -481,6 +504,7 @@ export async function nativeViewPage(kind, runtime = 'javascript', {compiled = f
   const highlighting = '<script>' + highlight + '\n' + powershell + '</script>';
   const common = html
     .replace('__RAW_VIEW_FENCE__', () => JSON.stringify(fencedBlock.source))
+    .replace('__RAW_REVISION_SOURCE__', () => codeFromRawRevision.toString())
     .replace('__RAW_VIEW_RECEIPT__', () => JSON.stringify(receiptUri.source))
     .replace('__RAW_VIEW_PREVIEW_NOTICE__', () => JSON.stringify(previewNotice.source))
     .replace('__RAW_VIEW_RUNTIME__', () => JSON.stringify(runtime))

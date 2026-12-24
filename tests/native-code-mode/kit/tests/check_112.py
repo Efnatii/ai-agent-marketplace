@@ -42,7 +42,7 @@ def components(root):
     up=evidence(root,'update-112')
     assert up['before']['sourceHash']==OLD and up['after']['sourceHash']==NEW
     assert up['after']['verified']==87 and up['after']['entryHash']==inv['plugins/native-code-mode/server.mjs']
-    assert up['installer']==sha(root/'install.py') and up['cacheCases']==10 and up['cacheCheck']==sha(tests/'same_version.py')
+    assert up['installer']==sha(root/'evidence/installer-114.py.txt') and up['cacheCases']==10 and up['cacheCheck']==sha(tests/'same_version.py')
     assert up['rollback']['restored'] and up['rollback']['savedRuntimes'] and up['configurationRestored'] and up['reinstalled']
     mp=evidence(root,'marketplace-local112')
     assert mp['version']==VERSION and mp['inventory']==NEW and mp['test']==sha(tests/'marketplace_install.py')
@@ -85,7 +85,7 @@ def verify(root=ROOT):
     assert len(inv)==87 and all(re.fullmatch('[a-f0-9]{64}',v) for v in inv.values())
     release=evidence(root,'release-112')
     assert release['version']==VERSION and release['inventory']==NEW and release['engine']==ENGINE and release['previous']==OLD
-    assert release['installer']==sha(root/'install.py') and set(release['receipts'])==RECEIPTS
+    assert release['installer']==sha(root/'evidence/installer-114.py.txt') and set(release['receipts'])==RECEIPTS
     assert all(sha(root/'evidence'/k)==d for k,d in release['receipts'].items())
     components(root)
     visual(root)

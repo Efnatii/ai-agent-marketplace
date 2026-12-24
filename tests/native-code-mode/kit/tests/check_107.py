@@ -34,7 +34,8 @@ def current(root):
     for name,script in [('installer-hold107','install_safety.py'),('live-upgrade-v107','live_upgrade.py'),
                         ('example-pages-v107a','verify_pages_example.py'),('guide-v107','guide_check.py'),
                         ('decisive-v107','decisive_page.py')]:
-        assert get(name)['test']==sha(root/'tests'/script),name
+        original=root/'evidence/before-115-guide_check.py.txt' if name=='guide-v107' else root/'tests'/script
+        assert get(name)['test']==sha(original),name
     assert len(get('runtime-v107')['checks'])==7
     assert len(get('installer-hold107')['checks'])==21
     assert get('guide-v107')['markdown']==sha(e/'usage-109.source')

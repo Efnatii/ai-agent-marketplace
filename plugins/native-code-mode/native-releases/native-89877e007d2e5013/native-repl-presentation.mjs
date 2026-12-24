@@ -1095,7 +1095,7 @@ function unretainedReply(message, request, original, receipt, fallback) {
 
 export function nativePresentation(extraTools = [], retained, readReceipt, release,
   {resources, previewLineCount, preferredFormat, readJobCard, retainCodeModeParent, presentReply,
-    onReplReady, observeKernel, rounds} = {}) {
+    onReplReady, observeKernel, rounds, localRuntimeInfo} = {}) {
   const pending = new Map();
   const cards = reportCards(text => formatResultText(text, false), retained);
   const track = (id, request) => {
@@ -1247,6 +1247,7 @@ export function nativePresentation(extraTools = [], retained, readReceipt, relea
             capabilities.experimental ??= {};
             capabilities.experimental['codex/sandbox-state'] ??= {};
             capabilities.resources ??= {};
+            if (localRuntimeInfo) capabilities.experimental['native-execution/runtime'] = localRuntimeInfo();
             const serverInfo = discovery
               ? message.result._meta?.['io.modelcontextprotocol/serverInfo']
               : message.result.serverInfo;

@@ -50,10 +50,10 @@ function numberOf(r) {
 export async function example(call) {
   const request = async spec => finish(call, await call({...spec, output_format:'raw'}));
   const reads = [
-    {title:'Сосчитать строки', language:'python', code:'print(19)', yield_after_ms:1},
-    {title:'Сосчитать столбцы', language:'powershell', code:'Write-Output 21', yield_after_ms:1},
+    {title:'Сосчитать строки', language:'python', code:'print(19)'},
+    {title:'Сосчитать столбцы', language:'powershell', code:'Write-Output 21'},
     {title:'Проверить поправку', language:'bun', source_type:'typescript',
-     code:'const extra: number = 2;console.log(String(extra));', yield_after_ms:1},
+     code:'const extra: number = 2;console.log(String(extra));'},
   ];
   const batch = await stage(reads.map(spec => () => request(spec)), values => {
     const numbers = values.map(numberOf);

@@ -197,6 +197,21 @@ export function createLanguageSessions(spawnSession, connectionLimit, clock = gl
   }
   const keyFor = (scope, name, interpreter, directory, slot='main') =>
     JSON.stringify([scope, name, sessionPathKey(interpreter), sessionPathKey(directory),slot]);
+  // A kernel's FIFO begins at run(). Preserve wire order through asynchronous
+  // preparation too. Release on enqueue, never on exit or while a client polls.
+  const dispatchTails = new Map();
+  async function acquireDispatch(scope, name, interpreter, directory, slot) {
+    const id = keyFor(scope, name, interpreter, directory, slot);
+    const previous = dispatchTails.get(id);
+    let unlock;
+    const tail = new Promise(resolve => { unlock = resolve; });
+    dispatchTails.set(id, tail);
+    if (previous) await previous;
+    return () => {
+      if (dispatchTails.get(id) === tail) dispatchTails.delete(id);
+      unlock();
+    };
+  }
   // An implicit inline call must always see its previous variables. Concurrent
   // files can spill to an idle worker. Explicit "auto" never uses the interactive
   // main session. Pinned names queue behind the same owner, never a different PID.
@@ -330,6 +345,7 @@ export function createLanguageSessions(spawnSession, connectionLimit, clock = gl
   }
 
   return {
+    acquireDispatch,
     async waitForIdleClose(scope, name, interpreter, directory, slot) {
       const kernel = kernels.get(keyFor(scope, name, interpreter, directory,slot));
       if (kernel?.closing && kernel.reason === 'idle') await kernel.closed;
@@ -342,7 +358,7 @@ export function createLanguageSessions(spawnSession, connectionLimit, clock = gl
       }
       if (previous.length) await Promise.all(previous.map(kernel => kernel.closed));
     },
-    run(name, args, argv, auth, interpreter, directory) {
+    run(name, args, argv, auth, interpreter, directory, admissionMs) {
       const key=slot=>keyFor(auth.scope,name,interpreter,directory,slot);
       const slot=chooseSlot({...args,owner:auth.thread},s=>kernels.get(key(s)));
       const id = key(slot);
@@ -382,6 +398,7 @@ export function createLanguageSessions(spawnSession, connectionLimit, clock = gl
           const end = finishedAt ?? performance.now();
           return {
             dispatch: dispatchedAt !== undefined ? 'dispatched' : finishedAt !== undefined ? 'not_dispatched' : 'queued',
+            ...(admissionMs !== undefined && {admission_ms:admissionMs}),
             queued_ms: Math.round((dispatchedAt ?? end) - enqueuedAt),
             ...(dispatchedAt !== undefined && {after_dispatch_ms:Math.round(end - dispatchedAt)}),
           };

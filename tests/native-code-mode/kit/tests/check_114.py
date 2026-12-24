@@ -1,4 +1,4 @@
-"""Проверяет именно 1.0.14. Работа без сети, вывода ключей и доступа к профилю."""
+"""Проверяет исходную опись и квитанции 1.0.14 независимо от установленной версии."""
 from pathlib import Path
 import hashlib,json,sys
 from collections import Counter
@@ -19,17 +19,16 @@ def hashfile(path):
 def payload():
     manifest=read('release-114.json')
     assert manifest['inventory']==NEW and manifest['version']==VERSION and manifest['engine']==ENGINE
-    assert hashfile(ROOT/'inventory.json')==NEW and hashfile(ROOT/'evidence/inventory-113.json')==manifest['previous']==OLD
-    assert manifest['installer']==hashfile(ROOT/'install.py')
+    evidence=ROOT/'evidence'
+    assert hashfile(evidence/'release-114.json')=='e2e7f4508ecf12a926499e39f40886bb0e65e52661c79bbce80749f6a90ec1c3'
+    assert hashfile(evidence/'inventory-114.json')==NEW and hashfile(evidence/'inventory-113.json')==manifest['previous']==OLD
+    assert manifest['installer']==hashfile(evidence/'installer-114.py.txt')
     assert set(manifest['receipts'])==RECEIPTS
-    assert all(hashfile(ROOT/'evidence'/k)==v for k,v in manifest['receipts'].items())
-    inv=json.loads((ROOT/'inventory.json').read_bytes())
+    assert all(hashfile(evidence/('widget-build-114.json' if k=='widget-build.json' else k))==v for k,v in manifest['receipts'].items())
+    inv=read('inventory-114.json')
     assert len(inv)==89 and sum(k.startswith('plugins/')for k in inv)==88
-    for k,v in inv.items():
-        p=ROOT/k
-        assert p.resolve(strict=True).is_relative_to(ROOT) and hashfile(p)==v,k
-    assert json.loads((ROOT/'plugins/native-code-mode/plugin.json').read_bytes())['version']==VERSION
-    build=read('widget-build.json')
+    assert 'plugins/native-code-mode/plugin.json' in inv
+    build=read('widget-build-114.json')
     assert inv['plugins/native-code-mode/native-releases/'+ENGINE+'/'+build['emitted']]==build['sha256']
     m=read('marketplace-local114.json')
     assert m['test']==hashfile(ROOT/'tests/marketplace_install.py') and m['accepted'] and m['unchanged']
@@ -66,7 +65,7 @@ def audit():
         r=read(mode+'-114.json')
         assert r['ok'] and r['linked'] and r['version']==VERSION and r['inventory']==NEW and r['engine']==ENGINE
         assert r['unchanged'] and r['mainUnchanged'] and r['grants']==0 and not r['inference']
-        assert r['skill']==hashfile(ROOT/'plugins/native-code-mode/skills/native-execution/SKILL.md')
+        assert r['skill']==read('inventory-114.json')['plugins/native-code-mode/skills/native-execution/SKILL.md']
         assert len(r['roles'])==len(r['tests'])==3 and len(r['archived'])==2
         if mode=='roles': assert r['matchesReceiver'] and not r['issues']
         a,b,c=r['roles']
@@ -132,7 +131,7 @@ def visual():
     assert m['engine']==ENGINE and len(m['cases'])==82 and not m['errors']
     err=read('errors-114.json')
     assert err['success'] and err['version']==VERSION and len(err['observations'])==5 and not err['errors']
-    assert a['sha256']==err['resourceSha256']==m['widget']==read('widget-build.json')['html']
+    assert a['sha256']==err['resourceSha256']==m['widget']==read('widget-build-114.json')['html']
     images=read('images-114.json')
     assert images['ok'] and not images['errors'] and len(images['cases'])==4 and all(c['ok']for c in images['cases'])
     f=read('preview-114.json')
@@ -145,6 +144,5 @@ def verify():
     measured=compare()
     assert measured==read('comparison-114.json')
     assert measured['desktop']['thresholds'] and not any(measured[v]['speedup'] for v in ('kns','e7'))
-    print('1.0.14 · файлы, установка, откат, две политики доступа, три роли и проверка интерфейса подтверждены.')
-    print('Воспроизведены расчёты по 60 парам. Ускорение подтверждено в локальном сравнении Desktop.')
+    print('Историческая проверка 1.0.14. Подтверждены опись, квитанции и пересчёт 60 пар на исходных данных.')
 if __name__=='__main__':verify()

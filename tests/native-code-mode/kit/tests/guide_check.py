@@ -29,8 +29,22 @@ def main(cli,profile,label):
             assert h['sandbox']['type']=='readOnly' and h['approvalPolicy']=='never'
             app=[v for v in client.catalog(tid)if v['name']=='native_js']
             tool=app[0]['tools']['js']
-            assert 'mode: session' in tool['inputSchema']['properties']['mode']['description']
-            assert 'cwd' in tool['description']
+            props=tool['inputSchema']['properties']
+            assert set(props['mode']['enum'])=={'session','isolated','detached'}
+            assert props['cwd']['type']=='string' and 'cwd' in props['mode']['description']
+            assert 'session_id' in props and '300' in props['mode']['description']
+            # Exercise the default instead of inferring it from a fixed English phrase.
+            calls=[]
+            for code,expected in [('import os\nfrom pathlib import Path\nprobe=(os.getpid(),Path.cwd())\nprint(41)','41'),
+                                  ('print(42 if probe==(os.getpid(),Path.cwd()) else -1)','42')]:
+                code="from pathlib import Path\nassert Path.cwd().resolve()==Path("+repr(str(sub))+").resolve()\n"+code
+                params={'language':'python','cwd':str(sub),'title':'Сверить рабочую папку и сеанс',
+                        'output_format':'raw','yield_after_ms':15000,'code':code}
+                results,events=client.turn(tid,[cell([params])],name='Проверить состояние стандартного сеанса')
+                [actual]=result(results)
+                assert actual.get('value')==expected and actual.get('exit')==0 and not actual.get('err'),actual
+                calls.append(sha(actual['value']))
+            rec['defaultSession']=calls
             launches=[*js[:3],cell([{'title':'Найти определение функции','code':js[3],'output_format':'raw'}])]
             for i,program in enumerate(launches):
                 answer,events=client.turn(tid,[program],name='Выполнить пример из инструкции '+str(i+1))

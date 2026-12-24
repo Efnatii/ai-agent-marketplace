@@ -21,13 +21,14 @@ import { retainedOutput } from './native-retained-output.mjs';
 import { attachReportView, attachRawView, beginExecutionView, isLegacyExecutionView, rawViewResource } from './native-raw-view.mjs';
 import { nativeSettings } from './native-settings.mjs';
 import { latestExecutionViews, latestWaveTool } from './native-latest-view.mjs';
-import { authorityBoundary } from './agent-permissions.mjs';
+import { authorityBoundary, usesNativeWidgets, localRuntimeInfo } from './agent-permissions.mjs';
+import { IDLE_MS } from './native-language-sessions.mjs';
 
 const codexHome = process.env.CODEX_HOME || path.join(os.homedir(), '.codex');
 const releaseDirectory = path.basename(import.meta.dirname);
 const release = path.basename(path.dirname(import.meta.dirname)) === 'native-releases'
   && /^native-[a-z\d.-]+$/i.test(releaseDirectory) ? releaseDirectory : undefined;
-const retained = retainedOutput(path.join(codexHome, 'code-mode', 'native-tmp'));
+const retained = retainedOutput(path.join(codexHome, 'code-mode', 'native-tmp'), Date.now, {reuseMs:1500});
 const settings = nativeSettings(codexHome, retained, release,
   (scope, thread, id, options) => execution.readSettledJob(scope, thread, id, options),
   (scope, id, exactScope) => execution.readJobStatus(scope, id, exactScope),
@@ -75,11 +76,16 @@ nativeTempEnvironment.NODE_REPL_JS_BANNER = processes.banner(nativeTempEnvironme
 const nodeKernelAssets = await isolateNodeKernelAssets(nativeTempEnvironment);
 const acceptPacket = await authorityBoundary(packages,nativeEnvironment,nodeKernelAssets.environment);
 const catalog = [...execution.tools.filter(tool => addedNames.has(tool.name)), ...settings.tools, latestWaveTool];
-const latestViews = latestExecutionViews(retained, settings.issueCellGrant, meta=>authority(meta).sessionScope);
+const latestViews = latestExecutionViews(retained, settings.issueCellGrant, meta=>authority(meta).sessionScope, usesNativeWidgets);
 const rounds = createInputRounds(latestViews);
 const presentation = nativePresentation(catalog, retained, processes.read, release, {
   rounds,
   resources: settings.resources,
+  localRuntimeInfo:() => {
+    const fields = name => execution.tools.find(t=>t.name===name)?.inputSchema?.properties;
+    const routes = fields('exec_session_reset')?.language?.enum ?? [];
+    return localRuntimeInfo(routes.map(n=>n==='js'?'node':n),fields('exec_wait')?.wait_ms?.maximum,IDLE_MS);
+  },
   previewLineCount: () => settings.presentation().preview_lines,
   preferredFormat,
   readJobCard: execution.readJobCard,
@@ -103,6 +109,7 @@ function closeBridge() {
 async function drain() {
   rounds.close();
   await Promise.allSettled([native.close(),execution.close()]);
+  retained.close();
   await nodeKernelAssets.release?.().catch(error => process.stderr.write(String(error) + '\n'));
 }
 process.on('SIGTERM', async () => { await closeBridge(); process.exit(0); });

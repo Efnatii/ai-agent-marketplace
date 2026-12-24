@@ -80,15 +80,15 @@ const formatField = nativeOutputFormat;
 const common = {
   title: titleField, output_format: {...formatField, description:formatField.description + ' A background report has a native-job.json resource link (state and job_id) for exec_wait.'}, result_language: resultLanguageField,
   timeout_ms: ms('Execution deadline in milliseconds. Defaults to 60000, or 3600000 for detached jobs.', 1, 3_600_000),
-  yield_after_ms: ms(`Milliseconds to wait before yielding a job ID (0–${WAIT_MAX}). Omit to use the user’s preference (initially ${WAIT_DEFAULT}). Set timeout_ms for the total execution deadline.`, 0, WAIT_MAX),
+  yield_after_ms: ms(`Wait before returning job_id, 0–${WAIT_MAX} ms (profile default initially ${WAIT_DEFAULT}). timeout_ms limits total execution.`, 0, WAIT_MAX),
 };
-const modeField = pick(['session', 'isolated', 'detached'], 'Default session reuses the runtime by chat, permissions, language, cwd and interpreter until 300 s idle. Isolated runs in a fresh process. Detached starts a separate supervised job, returns job_id immediately and keeps its children until exit, cancellation, timeout_ms (default 1 hour) or disconnect.');
+const modeField = pick(['session', 'isolated', 'detached'], 'Default session by chat, permissions, language, cwd and interpreter until 300 s idle. Isolated: fresh process. Detached: immediate job_id, supervised children until exit, cancellation, timeout_ms (1h default) or disconnect.');
 const sessionOptions = {session_id:sessionField,...transferFields};
 const workingDirectoryField = text('Absolute directory under the chat sandbox. Relative script_path is resolved here. Each directory has a separate session.', 4000);
 const pythonInterpreter = text('Absolute path to a project or virtual environment python.exe. Sessions are separate per interpreter. Omit for the managed Python environment.', 4000);
 const uuidPattern = /^[a-fA-F0-9]{8}(?:-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}$/;
 const jobID = {
-  ...text('Copy the exact UUID from structuredContent.job_id (raw) or native-job.json (Report). In Code Mode keep it in the current cell, or emit it with text(...) for a later cell. Terminal session IDs and Code Mode cell IDs are different.', 36),
+  ...text('Native UUID from structuredContent.job_id or native-job.json. Keep it across cells. Do not use cell/session IDs.', 36),
   pattern: uuidPattern.source,
 };
 const tool = (name, title, description, properties, required, readOnlyHint = false) => ({
@@ -132,9 +132,9 @@ export const executionTools = [
   tool('program', titles.program, 'Run rg, git, or a named absolute .exe with an argument array. Pass each argument separately. No shell expansion or terminal session.', {
     executable: text('rg, git, or an absolute .exe path.', 4000), args: argsField, ...common,
   }, ['executable']),
-  tool('exec_wait', 'Дождаться запуска', 'Wait for an existing Native background execution or read its current state using job_id from the same chat and permission profile. Дождаться фонового запуска и получить результат. Use wait_ms: 0 for immediate status. If still running, continue waiting on the same job ID. The native-job.json report receipt includes the state, exit code, and stream receipts. Cancellation is a separate action in exec_job.', {
+  tool('exec_wait', 'Дождаться запуска', 'Дождаться фонового запуска в этом чате и профиле. Wait or check status by job_id. Read native-job.json for state, exit and streams. Cancel via exec_job.', {
     job_id: jobID,
-    wait_ms: ms(`Milliseconds to wait in this call (0–${WAIT_MAX}, default ${WAIT_DEFAULT}); 0 reads status immediately. If still running, wait again with the same job_id. The execution deadline is timeout_ms on the original launch.`, 0, WAIT_MAX),
+    wait_ms: ms(`0–${WAIT_MAX} ms, default ${WAIT_DEFAULT}. Zero checks status. For running jobs wait on the same job_id.`, 0, WAIT_MAX),
     output_format: formatField, result_language: resultLanguageField, title: titleField,
   }, ['job_id'], true),
   tool('exec_job', 'Продолжить работу с запуском', 'Cancel a Native background execution from the same chat and permission profile. Отменить фоновый запуск. For waiting or reading its status, use exec_wait. Older clients can still use the wait and status actions here.', {
@@ -424,6 +424,17 @@ function response(line, structuredContent, isError = false) {
 function recordSessionTiming(result, timing) {
   if (timing) (result._meta ??= {})['native-execution/session-timing'] = timing;
   return result;
+}
+
+// Only describe what the file invocation actually reported. The same
+// script may behave differently in a different profile. Never retry it here.
+export function powerShellFileDiagnostic(text) {
+  if (typeof text !== 'string') return;
+  const first = stripVTControlCharacters(text).trim().split(/\r?\n/,1)[0];
+  if (/^(?:Запрошенный доступ к реестру запрещ[её]н|Requested registry access is not allowed)\.?$/iu.test(first))
+    return {code:'powershell_registry_access', message:'PowerShell сообщил об отказе в доступе к реестру при запуске файла. Проверьте доступ в текущем профиле.'};
+  if (/^(?:Ошибка при проверке AuthorizationManager|AuthorizationManager check failed)\.?$/iu.test(first))
+    return {code:'powershell_authorization_check', message:'PowerShell сообщил об ошибке проверки разрешений на сценарий. Проверьте политику запуска файла в текущем профиле.'};
 }
 
 function jobState(job) {
@@ -787,6 +798,7 @@ export function nativeExecution({ configured = {}, exchange = createValueStore()
         started: Date.now(), title: executionTitle(name, p), source: displayedSource(name, p, displayed), resultLanguage:p.result_language, sourceInStart: p.output_format !== 'raw',
         executable: argv[0], args: p.code === undefined ? displayed.slice(1) : p.args ?? [], launchCwd: workingDirectory, detached,
         argumentCount: Object.hasOwn(runtimeTitles, name) ? p.args?.length : undefined,
+        ...(name === 'powershell' && file && {powerShellFile:true}),
         ...(p.script_path !== undefined && p.args?.length && { reportSource: displayedSource(name, p, displayed, true) }),
         ...(name === 'powershell' && !session && typeof p.code === 'string' && { inlineSource: powershellInlineSource(p.code) }),
       };
@@ -796,12 +808,15 @@ export function nativeExecution({ configured = {}, exchange = createValueStore()
       // No asynchronous step between this check and handing off the work.
       checkStart(request);
       if (session) {
-        job.cell = cell = sessions.run(name, cellInput, argv, {...auth, scope: auth.sessionScope}, interpreter, sessionDirectory(directory, auth));
+        const admissionMs = Math.round(performance.now() - request.arrived);
+        job.cell = cell = sessions.run(name, cellInput, argv, {...auth, scope: auth.sessionScope}, interpreter, sessionDirectory(directory, auth), admissionMs);
         job.sessionId=cell.sessionId;
       }
       else job.child = child = launchProgram(argv, auth, duration, directory, receipt, detached);
       jobs.set(job.id, job);
       request.job = job;
+      request.releaseDispatch?.();
+      request.releaseDispatch = undefined;
     } catch (error) {
       receipt?.close();
       await Promise.allSettled(Object.values(handles).map(handle => handle.close()));
@@ -952,6 +967,7 @@ export function nativeExecution({ configured = {}, exchange = createValueStore()
     }
     const metadata = {exitCode,signal,kind,started,finished,title,source,sourceInStart,resultLanguage,executable,args,launchCwd,inlineSource,error,sessionLost,stop,streams,session,argumentCount,reportSource,launches,fileChanges,workingDirectory};
     if (job.sessionTiming) metadata.sessionTiming = job.sessionTiming;
+    if (job.powerShellFile) metadata.powerShellFile = true;
     if (job.detached) metadata.detached = true;
     if(job.sessionId)metadata.sessionId=job.sessionId;
     if(job.transfer)metadata.transfer=job.transfer;
@@ -1251,6 +1267,7 @@ export function nativeExecution({ configured = {}, exchange = createValueStore()
           ...(job.sessionLost && {session_lost:true}),
         }),
       };
+      if (details.diagnostic) value.diagnostic = details.diagnostic;
       return withJobReceipt(shown, value, job.finished ? 'Сведения об исходном выводе' : 'Сведения о запуске');
     };
     if (!job.finished) {
@@ -1310,11 +1327,23 @@ export function nativeExecution({ configured = {}, exchange = createValueStore()
           try { data = {encoding:'utf8', text:new TextDecoder('utf-8', {fatal:true}).decode(visible,{stream:true})}; }
           catch { /* Keep the binary classification. */ }
         }
+        let psFileText;
+        if (job.powerShellFile && state === 'failed' && stream === 'stderr' &&
+            readableStreams.stdout?.bytes === 0 && bytes <= INLINE_BYTES) {
+          if (data.encoding === 'base64' && powerShellErrorId(visible))
+            psFileText = await powerShellFileText(job, visible);
+          const diagnostic = powerShellFileDiagnostic(psFileText?.text ?? data.text);
+          if (diagnostic) {
+            details.diagnostic = diagnostic;
+            widgetStatus.push(diagnostic.message);
+            if (!literal) summary.push(diagnostic.message);
+          }
+        }
         if (outputFormat === 'raw' && bytes <= INLINE_BYTES) {
           details[stream] = data;
           if (failed && stream === 'stderr' && data.encoding === 'base64' &&
               job.kind === 'powershell' && powerShellErrorId(visible)) {
-            const legacy = await powerShellFileText(job, visible);
+            const legacy = psFileText ?? await powerShellFileText(job, visible);
             if (legacy) {
               const original = legacy.text.trimEnd();
               const {text} = previewLiteralText(original, 1600, 8);
@@ -1433,7 +1462,7 @@ export function nativeExecution({ configured = {}, exchange = createValueStore()
             // A hidden progress stream is still accessible through the output receipt.
             if (formatted !== plainText && !hiddenPowerShellDiagnostic) showJob = true;
           } else {
-            const legacy = data.encoding === 'base64' ? await powerShellFileText(job, visible, bytes > visible.length) : undefined;
+            const legacy = data.encoding === 'base64' ? psFileText ?? await powerShellFileText(job, visible, bytes > visible.length) : undefined;
             const diagnostic = !legacy && job.kind === 'powershell' && stream === 'stderr'
               ? await legacyPowerShellError(visible) : undefined;
             if (legacy || diagnostic) {
@@ -1595,12 +1624,25 @@ export function nativeExecution({ configured = {}, exchange = createValueStore()
 
   async function handle(message, request) {
     const { name, arguments: p, _meta } = message.params;
-    let validated = false;
+    let validated = false, releaseDispatch;
     try {
       validate(name, p);
       validated = true;
       const auth = authority(_meta);
       const observesJob = name === 'exec_wait' || name === 'exec_output';
+      const reset = name === 'exec_session_reset';
+      const pinned = request && Object.hasOwn(runtimeTitles, name) &&
+        p.mode !== 'isolated' && p.mode !== 'detached' && p.session_id !== 'auto' &&
+        (p.session_id !== undefined || p.script_path === undefined);
+      if (pinned || reset) {
+        releaseDispatch = await sessions.acquireDispatch(auth.sessionScope, reset ? p.language : name,
+          pythonInterpreterPath(p.interpreter), sessionDirectory(executionDirectory(p.cwd), auth),
+          nameForSession(p, {reset}));
+        if (request) {
+          request.releaseDispatch = releaseDispatch;
+          checkStart(request);
+        }
+      }
       if (!observesJob) await sessions.authorize({...auth, scope: auth.sessionScope});
       if (request) return await start(name, p, auth, request);
       if (name === 'exec_session_reset') {
@@ -1655,6 +1697,9 @@ export function nativeExecution({ configured = {}, exchange = createValueStore()
       if (!Object.hasOwn(runtimeTitles, name)) return response(error.message, undefined, true);
       const argv = validated && typeof p.script_path === 'string' ? [p.script_path, ...(p.args ?? [])] : [];
       return rejectedExecution(name, p, error.message, argv);
+    } finally {
+      if (request) request.releaseDispatch?.();
+      else releaseDispatch?.();
     }
   }
 
@@ -1676,7 +1721,7 @@ export function nativeExecution({ configured = {}, exchange = createValueStore()
     },
     async call(message, activity) {
       if (['exec_wait', 'exec_job', 'exec_output', 'exec_session_reset'].includes(message.params.name)) return handle(message);
-      const request = { cancelled: false, activity };
+      const request = { cancelled: false, activity, arrived: performance.now() };
       requests.set(message.id, request);
       try {
         request.done = handle(message, request);
