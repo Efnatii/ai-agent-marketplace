@@ -3,7 +3,7 @@ import base64, json, os, sys,time,traceback
 sys.dont_write_bytecode=True
 from local_host import local_host,pack,sha,short_id
 from visual_cases import scenes, png
-def seed(desktop,names):
+def seed(desktop,names,*,cases=None):
     root=Path(__file__).resolve().parents[1]
     assert __debug__ and desktop.resolve()==root/'work/desktop-plugin'
     profile=desktop/'codex'
@@ -19,7 +19,7 @@ def seed(desktop,names):
     dataset.mkdir(exist_ok=True)
     path=desktop/'targets.json'
     targets=json.loads(path.read_text('utf-8-sig')) if path.exists() else {}
-    cases=scenes()
+    if cases is None:cases=scenes()
     with local_host(Path(meta['cliExecutable']),profile,work,desktop/f'seed-{short_id()}.log') as (app,fixture):
         for name in names:
             title,items=cases[name]

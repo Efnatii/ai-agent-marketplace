@@ -92,6 +92,14 @@ def payload(root=ROOT):
     paths.add('evidence/release-117.json')
     paths.update('evidence/'+k for k in CURRENT_117)
     paths.update(FILES_117)
+    from check_118 import RECEIPTS as CURRENT_118, TRACKED as FILES_118, verify as verify_118
+    if root==ROOT:
+        verify_118()
+    else:
+        require(install.load(root/'evidence/release-118.json')==install.load(ROOT/'evidence/release-118.json'),'Несовпадение описи 1.0.18')
+    paths.add('evidence/release-118.json')
+    paths.update('evidence/'+k for k in CURRENT_118)
+    paths.update(FILES_118)
     paths.update(('docs/source-viewer.html','evidence/installer-107-111.py.txt',
                   'evidence/installer-111-r2.json','evidence/installer-111-r2.py.txt',
                   'evidence/inventory-111.json','installation-1.0.11.json',

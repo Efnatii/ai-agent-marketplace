@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Native 1.0.18 · Проверка повторных вычислений</title>
+<style>
+:root{color-scheme:dark;--ink:#eff4f3;--sub:#a9b5bd;--dim:#788896;--bg:#101417;--edge:#303940;--panel:#171d22;--green:#65e2bd;--blue:#a8b9ff;--amber:#ffcd96;--mono:ui-monospace,'Cascadia Mono',Consolas,monospace}
+*{box-sizing:border-box}
+button,select{font:inherit;color:inherit}
+button,a,select,summary{cursor:pointer}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.53 'Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{max-width:1230px;margin:auto;padding:0 32px}
+header,.brand,.row,nav,.switcher,.key,.rate,.labels,.count,.choices{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.headline,.labels,.count{justify-content:space-between}
+header{min-height:80px;border-bottom:1px solid var(--edge);padding-block:15px}
+.brand{font-size:21px;line-height:1;font-weight:650;letter-spacing:-.8px}
+.brand svg{width:34px;height:34px}.version,small{letter-spacing:.01em;font-weight:400;color:var(--sub);font-size:13px}
+nav{gap:5px}
+button,select{background:transparent;border:1px solid transparent;border-radius:8px;line-height:1.3;padding:9px 13px;font-weight:520;min-height:37px}
+select{background:#1b242b;min-width:0;max-width:100%;border-color:#39454c}
+select,button{font-size:14px}
+button:hover,summary:hover{color:#fff;background:#202a30}
+button[aria-pressed=true]{background:#29343c;color:white;border-color:#3b474e}
+nav button[aria-pressed=true]{background:#20352f;border-color:#2d493f;color:#91f0ce}
+nav button,.switcher button{color:var(--sub)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+button:disabled{opacity:.4;cursor:default}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,3vw,43px);line-height:1.13;letter-spacing:-.038em;font-weight:600}
+h2{font-size:21px;font-weight:570;letter-spacing:-.025em}
+h3{font-size:17px;font-weight:590}
+p{color:#b2c0c8;max-width:78ch}
+.lead{margin-top:12px;font-size:16px;line-height:1.6;max-width:78ch}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.15em;font-weight:650;color:var(--green);margin-bottom:14px}
+.headline{display:flex;flex-wrap:wrap;align-items:end;gap:18px;margin:34px 0 22px}
+.switcher{background:#0c1013;padding:4px;gap:2px;border:1px solid var(--edge);border-radius:10px}
+.switcher button{font-size:13px;min-height:32px;padding:7px 10px}
+.metrics,.panes,.cards,.example{display:grid;gap:16px}
+.metrics{grid-template-columns:minmax(0,1.2fr) 1fr 1fr}
+.panes{grid-template-columns:1.35fr 1fr;margin-top:16px}
+.cards{grid-template-columns:1fr 1fr}
+.example{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start}
+.card{background:var(--panel);border:1px solid var(--edge);border-radius:15px;padding:22px 23px;min-width:0}
+section{animation:fade .16s ease-out}
+@keyframes fade{from{opacity:.6}to{opacity:1}}
+.card>p:not(:first-child),.card>h3:not(:first-child){margin-top:10px}
+label,.metric .name{color:#becad0;font-size:14px}
+.rate{gap:10px;margin:6px 0 10px;align-items:baseline}
+.rate strong{font-size:clamp(27px,3vw,38px);font-weight:580;letter-spacing:-.04em}
+.gain{color:var(--green);font-size:16px;font-weight:550}
+.blue{color:var(--blue)}.green{color:var(--green)}.warn{color:var(--amber)}
+.key{color:var(--sub);font-size:13px;gap:13px}
+.key i{width:8px;height:8px;display:inline-block;border-radius:50%;margin-right:6px}
+.count{gap:8px;margin-bottom:16px}
+#plot svg{width:100%;height:auto;display:block}
+#plot{margin:8px 0 10px}
+.small,.hint{color:var(--sub);font-size:13px}
+.hint{line-height:1.58;margin-top:12px}
+.note{border-left:2px solid var(--edge);padding-left:16px;margin:20px 0;color:var(--sub)}
+.labels{gap:5px;margin-top:16px;font-size:13px}
+.labels b{font-weight:500}
+.line{height:6px;background:#273039;border-radius:9px;overflow:hidden;margin-top:5px}
+.line span{height:100%;display:block;border-radius:inherit}
+.bef{background:var(--blue)}.aft{background:var(--green)}
+.wide{margin-top:16px}
+details{border-top:1px solid var(--edge);margin-top:18px}
+summary{padding:13px 0;color:#d9e3e7}
+.table{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:right;padding:10px 10px;border-bottom:1px solid var(--edge);white-space:nowrap}
+td:first-child,th:first-child{text-align:left;padding-left:0}th{font-weight:500;font-size:13px;color:var(--sub)}
+td:nth-child(3){color:var(--green)}td:last-child,th:last-child{padding-right:0}
+kbd,code{font-family:var(--mono);font-size:.91em;color:#c7d6fa}
+pre{margin:8px 0 0;background:#11161a;line-height:1.58;tab-size:2;white-space:pre-wrap;overflow-wrap:anywhere;color:#deebef;padding:17px 18px;font:13.5px/1.58 var(--mono);border:1px solid #353d42;border-radius:9px}
+ol{margin:0;padding:0;list-style:none;counter-reset:steps}
+ol li{position:relative;padding-left:40px;margin-top:21px}
+ol li:before{content:counter(steps);counter-increment:steps;color:var(--green);border:1px solid #38665b;border-radius:50%;font:13px/24px var(--mono);position:absolute;left:0;width:24px;height:24px;text-align:center}
+ol li p{margin-top:6px}
+.ghost{border-color:#39454c;background:#1b242b;font-size:13px}
+#viewer{display:flex;align-items:center;justify-content:center;border:1px solid var(--edge);border-radius:12px;min-height:190px;background:#171b1e;padding:10px;width:100%;overflow:hidden;cursor:zoom-in}
+#viewer img{display:block;border-radius:4px;max-width:100%;max-height:calc(100vh - 258px);object-fit:contain}
+.panelbar{display:flex;align-items:end;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+label{display:grid;gap:5px;min-width:0}
+#scene-label{flex:1;min-width:min(315px,100%)}
+#screenLabel{max-width:90ch;color:#dce4e8}
+dialog{max-width:98vw;max-height:98vh;padding:8px;background:#11161a;border:1px solid var(--edge);border-radius:12px}
+dialog::backdrop{background:#06090dea}
+dialog img{display:block;cursor:zoom-out}
+dialog form{position:sticky;top:0;display:flex;justify-content:flex-end;background:#11161a}
+.tag{font:12px/1.3 var(--mono);padding:4px 7px;border-radius:5px;background:#233933;color:#89eed1}
+.panelbar .ghost{min-width:39px}
+footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:40px;border-top:1px solid var(--edge);padding-block:20px;color:var(--sub);font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:900px){.panes,.example{grid-template-columns:1fr}.metrics{gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}header,main,footer{padding-inline:18px}.card{padding:17px 16px}.headline{margin-top:24px}.rate{gap:5px}.card .name{font-size:13px}}
+@media(max-width:690px){.metrics,.cards{grid-template-columns:1fr}.rate{margin:1px 0 3px;gap:12px}header,main,footer{padding-inline:14px}nav{gap:1px;justify-content:space-between;width:100%}nav button{padding:7px;font-size:13px}.card{padding:15px}.lead{font-size:14px}label{width:100%}h2{font-size:19px}.version{font-size:12px}#plot{margin-inline:-5px}.card .name{font-size:14px}#viewer{padding:3px}.switcher button{font-size:12px}.panelbar .count{margin-bottom:0}#viewer img{max-height:none}pre{font-size:12px}}
+@media(prefers-reduced-motion:reduce){section{animation:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" fill="#203c36" rx="9"/><path d="M12 11 6 17l6 6m10-12 6 6-6 6M19 7l-4 20" stroke="#75eaca" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Native<span class="version">1.0.18 · Code Mode</span></div>
+<nav aria-label="Раздел отчёта">
+<button data-page="compare" aria-pressed="true">Сравнение</button>
+<button data-page="recipe" aria-pressed="false">Пример</button>
+<button data-page="gallery" aria-pressed="false">Галерея</button>
+<button data-page="checks" aria-pressed="false">Проверки</button>
+</nav></header>
+<main>
+<section id="compare">
+<div class="headline"><div><div class="eyebrow">1.0.17 → 1.0.18 · 20 пар на Windows x64</div><h1>Повторные расчёты в Native</h1></div>
+<div class="switcher" role="group" aria-label="Состояние ядер">
+<button data-split="cold" aria-pressed="false">Холодные ядра</button>
+<button data-split="warm" aria-pressed="true">Прогретые ядра</button></div></div>
+<div class="metrics" aria-live="polite" id="metrics"></div>
+<div class="panes">
+<article class="card"><div class="count"><h2>Время по парам</h2><div class="key"><span><i class="bef"></i>1.0.17</span><span><i class="aft"></i>1.0.18</span></div></div>
+<div id="plot"></div><p id="scope" class="hint"></p>
+</article>
+<article class="card"><div class="count"><h2>Где сэкономили время</h2><span class="small">мс</span></div>
+<div id="savings"></div>
+<p class="hint">Медианы по всем 20 парам. В каждом повторном расчёте использовались те же программы с проверкой результата.</p>
+</article></div>
+<p class="note">Время охватывает 14 операций через настоящий MCP по stdio. Запуск сервера, подготовка трёх программ, прогрев, генерация модели и отрисовка окна в сумму не входят. Объём обмена включает запросы и ответы этих операций.</p>
+<article class="card"><div class="count"><h2>Как сравнивали</h2><button class="ghost" data-page="checks">К проверкам →</button></div>
+<p>В каждую версию загружали одну синтетическую историю из 2 048 записей. Версии менялись местами, по пять стартов первой для каждой в каждом режиме. Все 560 результатов сверены с независимым расчётом. Две пилотные пары считались отдельно.</p>
+<details><summary>Показать 14 операций и процентиль p90</summary><div class="table"><table><thead><tr><th>Операция</th><th>1.0.17, мс</th><th>1.0.18, мс</th><th>p90 до</th><th>p90 после</th><th>Изменение</th></tr></thead><tbody id="ops"></tbody></table></div>
+<p class="hint">Здесь смешаны 10 холодных и 10 прогретых запусков. Время первой команды зависит от прогрева. Для неё смотрите отдельные данные ниже.</p></details>
+<details><summary>Где выигрыш не подтверждён</summary><p id="exception"></p></details>
+</article></section>
+<section id="recipe" hidden>
+<div class="headline"><div><div class="eyebrow">Штатная ячейка Code Mode</div><h1>Один набор, несколько расчётов</h1>
+<p class="lead">Пример из установленного навыка. Код берёт вторую и третью позиции ведомости, складывает их в Python и читает только итог.</p></div></div>
+<div class="example">
+<article class="card"><div class="count"><h2>Пример из навыка</h2><button id="copy" class="ghost">Скопировать код</button></div><pre id="recipeCode"></pre><p id="copied" class="hint" role="status">Выполняйте в Code Mode с подключённым Native. Эта страница не запускает код.</p></article>
+<div class="cards" style="grid-template-columns:1fr">
+<article class="card"><h2>Что происходит</h2>
+<ol><li><strong>Закрепить версию</strong><p><code>values: "put"</code> сохраняет четыре цены вместе с налогом. В ответе есть номер версии.</p></li>
+<li><strong>Выбрать строки</strong><p><code>start: 1, count: 2</code> передаёт в Python только 5 и 25. Нумерация начинается с нуля.</p></li>
+<li><strong>Получить 30</strong><p>Вместо повторной передачи всей ведомости Code Mode читает <code>subtotal</code>. Это значение проверено на App Server.</p></li></ol>
+<div class="row wide"><button data-page="gallery" class="ghost">Открыть снимки →</button></div></article>
+<article class="card"><h2>Следующая часть</h2><p>Оставьте формулу с именем <code>costRows</code>. При повторе подставьте новый диапазон в <code>load_parts</code> и укажите <code>edit.action = "rerun"</code>. При смене версии Native остановит расчёт до исполнения кода.</p>
+<p class="hint">Значения живут в памяти подключения. Для нового сеанса повторите загрузку из исходника. Страницы большого ответа нужны только при явном чтении.</p></article></div></div></section>
+<section id="gallery" hidden>
+<div class="headline"><div><div class="eyebrow">65 переключений вкладок · 9 открытий чата · 18 проверок в Chromium</div><h1>Виджет в работе</h1></div>
+<button class="ghost" id="zoom">Размер 1∶1 ↗</button></div>
+<div class="panelbar"><label>Прогон<select id="group"></select></label><label id="scene-label">Состояние<select id="scene"></select></label>
+<div class="row"><button class="ghost" id="back" aria-label="Предыдущий снимок">←</button><span id="number" class="small"></span><button class="ghost" id="next" aria-label="Следующий снимок">→</button></div></div>
+<button id="viewer" aria-label="Открыть снимок в исходном размере"><img id="photo" alt=""></button>
+<div class="count wide"><span id="screenLabel"></span><small id="dims"></small></div>
+<p id="screenNote" class="small"></p>
+<dialog id="large"><form method="dialog"><button class="ghost">Закрыть ×</button></form><img alt="" id="full"></dialog></section>
+<section id="checks" hidden><div class="headline"><div><div class="eyebrow">Доказательства и границы</div><h1>Что проверено в 1.0.18</h1></div>
+<button id="download" class="ghost">Сохранить замеры JSON ↓</button></div>
+<div class="cards">
+<article class="card"><div class="count"><h2>Перенос между средами</h2><span class="tag">5 из 5</span></div>
+<p>Node.js, Python, PowerShell, Bun JS и Bun TypeScript получили одну закреплённую цену. Все пять вернули 42. В соседнем чате чтение по чужой версии отклонено.</p>
+<p>После перезапуска тестового App Server исходные потоки на 131 073 и 40 481 байт снова прочитаны из архива. Их размеры и SHA-256 совпали. Значения в оперативной памяти истекли.</p></article>
+<article class="card"><div class="count"><h2>Визуальная проверка</h2><span class="tag">2 запуска</span></div>
+<p>Codex App открывал подготовленные чаты на отдельном столе. В истории из 13 ячеек одновременно отображался один виджет. При возврате в чат повторного монтирования не было.</p>
+<p>В одном прогоне в памяти клиента осталось три виджета посещённых чатов, в другом четыре. Максимальная пауза второй проверки до появления кадра составила 574 мс. При возврате наблюдалось 133 мс. Это наблюдения в тестовом окне.</p></article>
+<article class="card"><div class="count"><h2>Программы и архив</h2><span class="tag">80 пар</span></div>
+<p>Для двух размеров исходников проверены 40 записей в уже заполненном сеансе и 40 для нового владельца. На каждый из четырёх случаев пришлось по 20 пар. Состав, доступность и ограничения хранилища сверены после каждой серии.</p><div id="history"></div></article>
+<article class="card"><div class="count"><h2>Поставка и границы</h2><span class="tag">138 тестов</span></div>
+<p>Выполнены 12 наборов тестов модулей, проверка двух SDK и 26 реальных вызовов в двух чатах после установки из локального каталога. Проверен откат к 1.0.17 и повторная установка.</p>
+<p>На локальном сервере запросы задавал тестовый сценарий. Задержки провайдера, расход токенов и самостоятельный выбор инструментов моделью в этом сравнении не измерялись.</p>
+<p class="hint">Для принятия ускорения требуются экономия медианы от 15%, положительная нижняя граница парного интервала и рост p90 максимум на 10%. Проверяется также медиана парной экономии.</p></article>
+</div></section></main>
+<footer><span>Native · 1.0.18 &nbsp; / &nbsp; Windows x64 &nbsp; / &nbsp; локальное испытание</span><span>Весь отчёт доступен без сети</span></footer>
+<script type="application/json" id="material">__EVIDENCE__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),data=JSON.parse($('material').textContent),stats=data.stats;
+const n=(x,d=1)=>x.toLocaleString('ru-RU',{maximumFractionDigits:d}),pct=x=>n(x)+'%',ms=x=>n(x)+' мс';
+const parts={short:'Один запуск Python',register:'Сохранение 4 096 чисел',full_python:'Сумма в Python',repeat_python:'4 повтора Python',
+full_node:'Сумма в Node.js',repeat_node:'4 повтора Node.js',full_bun:'Сумма в Bun',repeat_bun:'4 повтора Bun',
+full_powershell:'Сумма в PowerShell',repeat_powershell:'4 повтора PowerShell',subset:'4 выборки по 32 числа',binary:'Передача 131 073 байт',
+binary_rerun:'3 чтения сохранённых байтов',alternate:'9 расчётов по 3 формулам'};
+function setPage(p){
+ document.querySelectorAll('main>section').forEach(x=>x.hidden=x.id!==p);
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.page===p));
+ if(p==='gallery'&&!$('photo').getAttribute('src'))switchGroup(0);
+ window.scrollTo(0,0)
+}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>setPage(b.dataset.page));
+function metric(label,value,extra,note){
+ return '<div class="card metric"><div class="name">'+label+'</div><div class="rate"><strong>'+value+'</strong><span class="gain">'+extra+'</span></div><small>'+note+'</small></div>'
+}
+function bars(title,v){
+ return '<div class="labels"><b>'+title+'</b><span>'+n(v.med[0])+' → <span class="green">'+n(v.med[1])+'</span></span></div>'+
+ '<div class="line"><span class="bef" style="width:100%"></span></div><div class="line"><span class="aft" style="width:'+100*v.med[1]/v.med[0]+'%"></span></div>'
+}
+function sum(m){return Object.values(m.measurements).reduce((s,x)=>s+x.ms,0)}
+function graph(rows){
+ const top=Math.ceil(Math.max(...rows.flatMap(r=>[sum(r.old),sum(r.new)]))/500)*500,W=520,H=228;
+ const y=v=>184-158*v/top;
+ let svg='<svg viewBox="0 0 520 228" role="img" aria-label="Длительность набора для каждой пары в миллисекундах">';
+ for(let i=0;i<=4;i++){
+  const value=i*top/4,pos=y(value);
+  svg+='<line x1="48" x2="514" y1="'+pos+'" y2="'+pos+'" stroke="#354149" stroke-dasharray="3 4"/><text x="40" text-anchor="end" y="'+(pos+4)+'" fill="#b4c2cb" font-size="12">'+n(value,0)+'</text>'
+ }
+ rows.forEach((r,i)=>{
+  const x=58+i*46.3,old=sum(r.old),now=sum(r.new);
+  svg+='<g><title>Пара '+(r.i+1)+' · '+ms(old)+' → '+ms(now)+'</title>';
+  for(const [c,val,dx]of [['#a8b9ff',old,0],['#65e2bd',now,14]]){
+   svg+='<rect x="'+(x+dx)+'" y="'+y(val)+'" width="11" rx="2" height="'+(184-y(val))+'" fill="'+c+'"/>'
+  }
+  svg+='<text x="'+(x+12)+'" text-anchor="middle" y="208" fill="#b4c2cb" font-size="12">'+(r.i+1)+'</text></g>'
+ });
+ $('plot').innerHTML=svg+'</svg>'
+}
+function render(which){
+ document.querySelectorAll('[data-split]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.split===which));
+ const warm=which==='warm',p=stats.parts[which].measured;
+ const rows=data.pairs.rows.filter(r=>r.warm===warm);
+ const wire=rows.map(r=>['old','new'].map(k=>Object.values(r[k].measurements).reduce((s,t)=>s+t.request+t.response,0)));
+ const mid=i=>{const a=wire.map(w=>w[i]).sort((a,b)=>a-b);return(a[4]+a[5])/2};
+ $('metrics').innerHTML=metric('14 операций · медиана',ms(p.med[1]),'−'+pct(p.gain),'Было '+ms(p.med[0])+' · '+p.n+' пар')+
+ metric('Обмен с MCP',n(mid(1)/1000)+' КБ','−'+pct(100*(1-mid(1)/mid(0))),'Было '+n(mid(0)/1000)+' КБ · запросы и ответы')+
+ metric('Вызовы инструментов','41','−4','Было 45 · одинаковые результаты');
+ graph(rows);
+ $('scope').textContent='По горизонтали — номер пары, по вертикали — мс. p90 сократился с '+n(p.p90[0])+' до '+ms(p.p90[1])+'. Интервал парной экономии с покрытием не менее 95% — от '+pct(p.ci[0])+' до '+pct(p.ci[1])+'.';
+ $('exception').textContent='Медиана старта MCP составила '+ms(stats.startup.med[0])+' и '+ms(stats.startup.med[1])+'. Интервал включает ноль. Первая короткая команда Python при холодном старте дала '+pct(stats.parts.cold.short.gain)+' экономии медианы, ниже порога в 15%. Схема инструментов выросла с 29 050 до 30 194 байт.'
+}
+$('savings').innerHTML=['subset','repeat_powershell','repeat_node','binary'].map(k=>bars(parts[k],stats.ops[k])).join('');
+$('ops').innerHTML=Object.entries(parts).map(([k,title])=>{const y=stats.ops[k];return '<tr><td>'+title+'</td>'+[...y.med,...y.p90].map(x=>'<td>'+n(x)+'</td>').join('')+'<td>'+pct(-y.gain)+'</td></tr>'}).join('');
+$('history').innerHTML=bars('Архив 5,1 МБ · существующий сеанс, мс',stats.compact.existing)+bars('Архив 14,6 МБ · новый сеанс, мс',stats.wide.newOwner);
+document.querySelectorAll('[data-split]').forEach(b=>b.onclick=()=>render(b.dataset.split));
+$('recipeCode').textContent=data.example;
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(data.example);$('copied').textContent='Код скопирован.'}
+ catch{const r=document.createRange();r.selectNodeContents($('recipeCode'));getSelection().removeAllRanges();getSelection().addRange(r);$('copied').textContent='Код выделен. Нажмите Ctrl+C.'}
+};
+const groups=data.gallery;
+function pick(options,dom){dom.replaceChildren(...options.map((v,i)=>new Option(v,i)))}
+pick(groups.map(g=>g.name),$('group'));
+let selected=0;
+function switchGroup(idx){
+ $('group').value=idx;
+ const g=groups[idx];pick(g.shots.map(x=>x.name),$('scene'));
+ $('screenNote').textContent=g.note;
+ show(g.first||0)
+}
+function show(i){
+ const g=groups[Number($('group').value)],total=g.shots.length;selected=(i+total)%total;
+ const item=g.shots[selected],p=$('photo');
+ $('scene').value=selected;
+ $('number').textContent=(selected+1)+' / '+total;
+ $('screenLabel').textContent=item.name;
+ p.onload=()=>$('dims').textContent=p.naturalWidth+' × '+p.naturalHeight+' · PNG';
+ p.alt=item.name;p.src='data:image/png;base64,'+data.png[item.sha];
+ $('full').removeAttribute('src')
+}
+$('group').onchange=e=>switchGroup(+e.target.value);
+$('scene').onchange=e=>show(+e.target.value);
+$('back').onclick=()=>show(selected-1);$('next').onclick=()=>show(selected+1);
+$('viewer').onclick=$('zoom').onclick=()=>{
+ $('full').src=$('photo').src;$('full').alt=$('photo').alt;$('large').showModal()
+};
+$('full').onclick=()=>$('large').close();
+document.addEventListener('keydown',e=>{
+ if($('gallery').hidden||$('large').open||e.target.tagName==='SELECT'||e.altKey||e.metaKey||e.ctrlKey)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){show(selected+(e.key==='ArrowLeft'?-1:1));e.preventDefault()}
+});
+$('download').onclick=()=>{
+ const raw=JSON.stringify({stats,pairs:data.pairs},null,2);
+ const a=document.createElement('a');a.download='native-1.0.18-measurements.json';a.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+};
+render('warm')
+</script>
+</body>
+</html>

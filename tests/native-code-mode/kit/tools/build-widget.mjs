@@ -79,5 +79,5 @@ for(const saved of previous){
 const proof={bun:result.bun,node:process.versions.node,source:hash(source),emitted:path.basename(out),sha256:hash(compact),html:hash(snapshot),
   sourceBytes:Buffer.byteLength(source),emittedBytes:Buffer.byteLength(compact),standaloneBytes:Buffer.byteLength(snapshot)};
 if(previous.length)await save(path.join(scratch,'past-'+hash(source).slice(0,20)+'.json'),JSON.stringify(previous));
-await writeFile(path.join(root,'evidence/widget-build.json'),JSON.stringify(proof,null,2)+'\n');
+await writeFile(path.join(root,'evidence/widget-build-118.json'),JSON.stringify(proof,null,2)+'\n');
 console.log('Клиент',proof.sourceBytes,'→',proof.emittedBytes,'байт. Предыдущие сборки сохранены отдельно',previous.length);

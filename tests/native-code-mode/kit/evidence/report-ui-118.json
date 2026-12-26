@@ -1,0 +1,60 @@
+{
+  "report": "a5cd863bd53e2764a34a2fe0fd25e8d027f240e9a8f98d2e0c273ca05effc4e9",
+  "source": "17392c590033f9dc881075c541badae4c6162ee9c43005a932547f17074aaa08",
+  "browser": "160.0.8195.19",
+  "screens": [
+    {
+      "name": "1440-summary",
+      "sha256": "2180ea9924b067b7de2a56e82f2f5c4d13452d746d0e33fcada138b2dc660e15"
+    },
+    {
+      "name": "1440-recipe",
+      "sha256": "83f4ae19489e10938eb49676f259789073b96301de8df3af01a188b99ec3ed60"
+    },
+    {
+      "name": "1440-view-0",
+      "sha256": "c37044dfbe2aeb1a9d40a5769292e3a76f5f4581e845b39cbdf3ed47faa375cd"
+    },
+    {
+      "name": "1440-view-11",
+      "sha256": "c3c7c3ea13fc61864b63a85d9898836a7ccc7b80d5a514ac4f4c4192692baf50"
+    },
+    {
+      "name": "1440-evidence",
+      "sha256": "feac836aaaede14f99e0daa28cfac8c7f396875917a99bf44d0c801ef777b9e0"
+    },
+    {
+      "name": "980-summary",
+      "sha256": "85dff80ccc572638aeabe577ab06f24f22e3bf6b24c1784eb26f1cc6873b6d1d"
+    },
+    {
+      "name": "980-view-0",
+      "sha256": "498a80b8157feec0b0d9226b77704bf5befd3df4c7438a6b5f88cf8f4cd7466c"
+    },
+    {
+      "name": "390-summary",
+      "sha256": "076dbe863ef3204d84d8808aa8e3fc73af47be9501149ab2520ab3b67ed6b004"
+    },
+    {
+      "name": "390-view-0",
+      "sha256": "2e655aa568f4dd45b5791bebfb20e6ee91e4dba4a5b6afee39dd8c281f30e0c3"
+    }
+  ],
+  "views": [
+    {
+      "width": 1440,
+      "loaded": 92,
+      "download": true
+    },
+    {
+      "width": 980,
+      "loaded": 92
+    },
+    {
+      "width": 390,
+      "loaded": 92
+    }
+  ],
+  "errors": [],
+  "ok": true
+}

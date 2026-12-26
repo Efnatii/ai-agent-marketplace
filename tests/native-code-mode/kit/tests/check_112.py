@@ -3,6 +3,7 @@ from pathlib import Path
 import re,sys
 sys.dont_write_bytecode=True
 from check_109 import sha,evidence,load
+from snapshot117 import prior
 from check_111 import measured,screen
 ROOT=Path(__file__).resolve().parents[1]
 NEW='dbadce4cef568e0056ca48fded26f4234a4a5d0a29e68c06f9dafe77d698f8e9'
@@ -30,7 +31,7 @@ def components(root):
     assert set(suites['suite'])==set(expect)
     for name,n in expect.items():
         d=suites['suite'][name]
-        assert d['ok'] and len(d['cases'])==n and d['file']==sha(tests/(name+'.mjs'))
+        assert d['ok'] and len(d['cases'])==n and d['file']==sha(prior('tests/'+name+'.mjs'))
         assert d['summary']==dict(tests=n,**{'pass':n},fail=0,cancelled=0,skipped=0,todo=0)
     r=evidence(root,'node-rounds-112')
     assert r['version']==VERSION and r['engine']==ENGINE and r['traceComplete'] and r['configIntact']

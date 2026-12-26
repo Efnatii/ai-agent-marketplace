@@ -1,0 +1,2167 @@
+[
+  {
+    "guard": {
+      "launch": "360a496eac7a15b9307eedfb7458fb7bb20bdbf9842fd86894111b9cac059df0",
+      "renderer": "bf52000ea509bd26c4a721292262f85376ed52c191a8962089b5089548cad309",
+      "inventory": "f7113988e526261c42458858f26b13c8d518a6245483fafea46c7b1be29993e7",
+      "testFocused": false,
+      "currentDesktopPreserved": true,
+      "desktopsMatch": true,
+      "loader": true,
+      "signed": true,
+      "historyCheck": {
+        "history118": {
+          "intact": true,
+          "sourceHash": "59855c1774f2f81d97323b70b964fb516ebaac9b48187ba61d11ede6800bdab4",
+          "appended": [
+            "thread_settings_applied"
+          ]
+        },
+        "values118": {
+          "intact": true,
+          "sourceHash": "f623413305cf80708c997133bdf579016a7ae63634762d0bcfeec3132ba2a300",
+          "appended": [
+            "thread_settings_applied"
+          ]
+        },
+        "recovery118": {
+          "intact": true,
+          "sourceHash": "22385c9e410f74588dd05cb4cda2245d5e6db4fd6005d87012abbdabdf61f0ef",
+          "appended": [
+            "thread_settings_applied"
+          ]
+        }
+      },
+      "accepted": true
+    },
+    "program": {
+      "appSha256": "0d0cb3591ac6660f577044df828e2238520f6ef6c2c7dc1632d94835a72360cc",
+      "desktopCount": 2,
+      "windowWidth": 1280,
+      "requestedWindowWidth": 1280,
+      "passed": true,
+      "closedTestProcess": 3608,
+      "exited": true
+    },
+    "focusPreserved": true,
+    "attempt": 118,
+    "mounts": {
+      "initial": 0,
+      "peak": 3,
+      "final": 3,
+      "eventCount": 3,
+      "events": [
+        {
+          "action": "mounted",
+          "title": "Native Js MCP Сохранить ведомость",
+          "count": 1,
+          "ms": 3491
+        },
+        {
+          "action": "mounted",
+          "title": "Native Js MCP Сохранить ведомость",
+          "count": 2,
+          "ms": 13410
+        },
+        {
+          "action": "mounted",
+          "title": "Native Js MCP Подготовить текст расчёта",
+          "count": 3,
+          "ms": 17166
+        }
+      ],
+      "startedEpochMs": 1798270737869.4
+    },
+    "exceptions": [],
+    "scenes": [
+      {
+        "name": "00-history118",
+        "visible": "visible",
+        "afterOpenMs": 3308,
+        "motion": {
+          "frames": 263,
+          "peak": 1,
+          "maxGap": 600.3000000000002,
+          "log": [
+            {
+              "t": -2,
+              "rects": []
+            },
+            {
+              "t": 2759,
+              "rects": [
+                [
+                  287,
+                  272.75,
+                  667,
+                  200
+                ]
+              ]
+            },
+            {
+              "t": 4066,
+              "rects": [
+                [
+                  287,
+                  272.75,
+                  667,
+                  188
+                ]
+              ]
+            }
+          ],
+          "cost": 44.199999898672104,
+          "longTasks": [
+            [
+              72,
+              74
+            ],
+            [
+              184,
+              100
+            ],
+            [
+              359,
+              54
+            ],
+            [
+              497,
+              306
+            ],
+            [
+              830,
+              92
+            ],
+            [
+              1160,
+              157
+            ],
+            [
+              1988,
+              67
+            ],
+            [
+              2750,
+              67
+            ]
+          ],
+          "ms": 5051.300000011921
+        },
+        "selected": [
+          {
+            "label": "Прочитать только сумму",
+            "selected": true,
+            "failure": false,
+            "color": "rgb(255, 255, 255)"
+          }
+        ],
+        "initialText": "</>\nПроверить строку ведомости №9\n×\n</>\nПроверить строку ведомости №10\n×\n</>\nПроверить строку ведомости №11\n×\n</>\nПроверить строку ведомости №12\n×\n</>\nСохранить ведомость\n×\nСложить вторую и третью строки\n×\nПрочитать только сумму\n×\nЗагружено «subtotal» v75145504909283.\nВывод · json\n{\n  \"subtotal\": 30\n}\nСохранённый вывод. Переменные доступны только в живом сеансе.",
+        "initialSize": [
+          667,
+          188
+        ],
+        "full": "2e926c79bac68df49406c0349c571dc462dc1c70171b8ef30d2f0b106065ccb2",
+        "tabs": [
+          {
+            "idx": 0,
+            "selected": [
+              {
+                "label": "Код Code Mode · Проверить строку ведомости №9",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(185, 164, 248)"
+              }
+            ],
+            "sha256": "76de0ec2722a3ccd30e7b0492efdcfb96ea069be207f8a24c7a5af7b401e39f0",
+            "size": [
+              667,
+              471
+            ]
+          },
+          {
+            "idx": 1,
+            "selected": [
+              {
+                "label": "Проверить строку ведомости №9",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "63971f66b49c2f91158896e9285d6f7d14a531eafad5b62b9e9d1ccb41c8bb14",
+            "size": [
+              667,
+              212
+            ]
+          },
+          {
+            "idx": 2,
+            "selected": [
+              {
+                "label": "Код Code Mode · Проверить строку ведомости №10",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(117, 210, 183)"
+              }
+            ],
+            "sha256": "b5eee4f92c44aa822f779c47fe736153dfb8fa59d6013903e908cf8ad8d53803",
+            "size": [
+              667,
+              471
+            ]
+          },
+          {
+            "idx": 3,
+            "selected": [
+              {
+                "label": "Проверить строку ведомости №10",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "c12d8979d0b980e2a0ffdcd85a9e9cabc1ea5bab652090a3dc1384ae4ac4c036",
+            "size": [
+              667,
+              212
+            ]
+          },
+          {
+            "idx": 4,
+            "selected": [
+              {
+                "label": "Код Code Mode · Проверить строку ведомости №11",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(137, 190, 239)"
+              }
+            ],
+            "sha256": "7a0b13872fd64ce07b5e4170f3500415ea723959541673c833b30d4b0d7e5bba",
+            "size": [
+              667,
+              471
+            ]
+          },
+          {
+            "idx": 5,
+            "selected": [
+              {
+                "label": "Проверить строку ведомости №11",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "9689a1bf19ea7e5e08f56426435b7faaef9eec87e745b8425bdd6b05ece9bdb2",
+            "size": [
+              667,
+              212
+            ]
+          },
+          {
+            "idx": 6,
+            "selected": [
+              {
+                "label": "Код Code Mode · Проверить строку ведомости №12",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(237, 185, 102)"
+              }
+            ],
+            "sha256": "435f325a4f8b5b30bef6e31876865df905f266a638b87938f68df95fc4c8c6e7",
+            "size": [
+              667,
+              471
+            ]
+          },
+          {
+            "idx": 7,
+            "selected": [
+              {
+                "label": "Проверить строку ведомости №12",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "b64abb82e1bfcb7e69bead537779234dacbf3751bba0b243b5cd515440ffb857",
+            "size": [
+              667,
+              212
+            ]
+          },
+          {
+            "idx": 8,
+            "selected": [
+              {
+                "label": "Код Code Mode · Сохранить ведомость",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(239, 160, 196)"
+              }
+            ],
+            "sha256": "bc9a02d5cc88c3ff7301665284cb40b554b3b1adc086d6c504bb9a90fc93ccc1",
+            "size": [
+              667,
+              509
+            ]
+          },
+          {
+            "idx": 9,
+            "selected": [
+              {
+                "label": "Сохранить ведомость",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "ba353432bba170f21466890f04064e4d0276488d574765f0688e796f8dad506d",
+            "size": [
+              667,
+              125
+            ]
+          },
+          {
+            "idx": 10,
+            "selected": [
+              {
+                "label": "Сложить вторую и третью строки",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "65c209e39279881e5678abfcde5e2efd21baa6bcd27a2166e8cd99518315f7d8",
+            "size": [
+              667,
+              235
+            ]
+          },
+          {
+            "idx": 11,
+            "selected": [
+              {
+                "label": "Прочитать только сумму",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "fc981ac36c0d66697693b8d2af1dbb259b49d98602aace02cd8fe9e3693642dc",
+            "size": [
+              667,
+              188
+            ]
+          }
+        ]
+      },
+      {
+        "name": "01-values118",
+        "visible": "visible",
+        "afterOpenMs": 711,
+        "motion": {
+          "frames": 104,
+          "peak": 1,
+          "maxGap": 186.6999999999989,
+          "log": [
+            {
+              "t": -12,
+              "rects": [
+                [
+                  287,
+                  272.75,
+                  667,
+                  188
+                ]
+              ]
+            },
+            {
+              "t": 1,
+              "rects": []
+            },
+            {
+              "t": 628,
+              "rects": [
+                [
+                  287,
+                  272.75,
+                  667,
+                  200
+                ]
+              ]
+            },
+            {
+              "t": 868,
+              "rects": [
+                [
+                  287,
+                  272.75,
+                  667,
+                  244
+                ]
+              ]
+            }
+          ],
+          "cost": 33.89999979734421,
+          "longTasks": [
+            [
+              1,
+              180
+            ],
+            [
+              618,
+              50
+            ]
+          ],
+          "ms": 1817.5
+        },
+        "selected": [
+          {
+            "label": "Уточнить цены позиций 2 и 3",
+            "selected": true,
+            "failure": false,
+            "color": "rgb(255, 255, 255)"
+          }
+        ],
+        "initialText": "</>\nСохранить ведомость\n×\nУточнить цены позиций 2 и 3\n×\nЗагружено «выборка» из «заказ» · элементы 2–3 из 4 · версия 75145504909280.\nВывод · json\n{\n  \"выборка\": [\n    42,\n    31\n  ]\n}\nСохранённый вывод. Переменные доступны только в живом сеансе.",
+        "initialSize": [
+          667,
+          244
+        ],
+        "full": "ecb7ed983746a29347fb989ba548228c2d2f2aa29f889f6c6ae5322f89c46421",
+        "tabs": [
+          {
+            "idx": 0,
+            "selected": [
+              {
+                "label": "Код Code Mode · Сохранить ведомость",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(185, 164, 248)"
+              }
+            ],
+            "sha256": "1fc36c2a9d34ada3a052fa2999a2da406924e666280f93c2398e07dc1f0107a4",
+            "size": [
+              667,
+              490
+            ]
+          },
+          {
+            "idx": 1,
+            "selected": [
+              {
+                "label": "Сохранить ведомость",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "38d476b9d79d66bcbbada44122833dec6cb1891f93e920dd775297934cc354cc",
+            "size": [
+              667,
+              125
+            ]
+          },
+          {
+            "idx": 2,
+            "selected": [
+              {
+                "label": "Уточнить цены позиций 2 и 3",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "e9031afcdcacb8bc2ae6a6be1300003f7f80b7660c93ddf2208f5c2f6accbe73",
+            "size": [
+              667,
+              244
+            ]
+          }
+        ]
+      },
+      {
+        "name": "02-recovery118",
+        "visible": "visible",
+        "afterOpenMs": 709,
+        "motion": {
+          "frames": 106,
+          "peak": 1,
+          "maxGap": 173.39999999999782,
+          "log": [
+            {
+              "t": -9,
+              "rects": [
+                [
+                  287,
+                  272.75,
+                  667,
+                  244
+                ]
+              ]
+            },
+            {
+              "t": 5,
+              "rects": []
+            },
+            {
+              "t": 605,
+              "rects": [
+                [
+                  287,
+                  272.75,
+                  667,
+                  200
+                ]
+              ]
+            },
+            {
+              "t": 832,
+              "rects": [
+                [
+                  287,
+                  272.75,
+                  667,
+                  144
+                ]
+              ]
+            }
+          ],
+          "cost": 36.70000019669533,
+          "longTasks": [
+            [
+              1,
+              171
+            ]
+          ],
+          "ms": 1822.800000011921
+        },
+        "selected": [
+          {
+            "label": "Сохранить выходные данные расчёта",
+            "selected": true,
+            "failure": false,
+            "color": "rgb(255, 255, 255)"
+          }
+        ],
+        "initialText": "</>\nПодготовить текст расчёта\n×\nСохранить выходные данные расчёта\n×\nВывод · text\nСохранено «сумма» · версия 75145504909281.\nstdout · 2 байт · код завершения 0.\nСохранённый вывод. Переменные доступны только в живом сеансе.",
+        "initialSize": [
+          667,
+          144
+        ],
+        "full": "25c082a30ac462518a721616dba64ab1ee86ac54748a465b9fb659b137f3634d",
+        "tabs": [
+          {
+            "idx": 0,
+            "selected": [
+              {
+                "label": "Код Code Mode · Подготовить текст расчёта",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(185, 164, 248)"
+              }
+            ],
+            "sha256": "ceb9a40f1d45066310a0289bf1890b41e95a2dac9f67c931cd505d1e572dcf0f",
+            "size": [
+              667,
+              490
+            ]
+          },
+          {
+            "idx": 1,
+            "selected": [
+              {
+                "label": "Подготовить текст расчёта",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "2d74f1bc50ae85eaf6d9d8e19b6325a25c24c37ace734cb775e3843e902774b1",
+            "size": [
+              667,
+              216
+            ]
+          },
+          {
+            "idx": 2,
+            "selected": [
+              {
+                "label": "Сохранить выходные данные расчёта",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "964b8a93f9e1300215caf1816eeacdfe8801423a49c02b3d271ffae1722543a8",
+            "size": [
+              667,
+              144
+            ]
+          }
+        ]
+      },
+      {
+        "name": "03-history118",
+        "visible": "visible",
+        "afterOpenMs": 164,
+        "motion": {
+          "frames": 84,
+          "peak": 1,
+          "maxGap": 133.5,
+          "log": [
+            {
+              "t": -8,
+              "rects": [
+                [
+                  287,
+                  272.75,
+                  667,
+                  144
+                ]
+              ]
+            },
+            {
+              "t": 5,
+              "rects": [
+                [
+                  287,
+                  272.75,
+                  667,
+                  188
+                ]
+              ]
+            }
+          ],
+          "cost": 20.500000059604645,
+          "longTasks": [
+            [
+              1,
+              136
+            ]
+          ],
+          "ms": 1226.199999988079
+        },
+        "selected": [
+          {
+            "label": "Прочитать только сумму",
+            "selected": true,
+            "failure": false,
+            "color": "rgb(255, 255, 255)"
+          }
+        ],
+        "initialText": "</>\nПроверить строку ведомости №9\n×\n</>\nПроверить строку ведомости №10\n×\n</>\nПроверить строку ведомости №11\n×\n</>\nПроверить строку ведомости №12\n×\n</>\nСохранить ведомость\n×\nСложить вторую и третью строки\n×\nПрочитать только сумму\n×\nЗагружено «subtotal» v75145504909283.\nВывод · json\n{\n  \"subtotal\": 30\n}\nСохранённый вывод. Переменные доступны только в живом сеансе.",
+        "initialSize": [
+          667,
+          188
+        ],
+        "full": "fc981ac36c0d66697693b8d2af1dbb259b49d98602aace02cd8fe9e3693642dc",
+        "tabs": [
+          {
+            "idx": 0,
+            "selected": [
+              {
+                "label": "Код Code Mode · Проверить строку ведомости №9",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(185, 164, 248)"
+              }
+            ],
+            "sha256": "76de0ec2722a3ccd30e7b0492efdcfb96ea069be207f8a24c7a5af7b401e39f0",
+            "size": [
+              667,
+              471
+            ]
+          },
+          {
+            "idx": 1,
+            "selected": [
+              {
+                "label": "Проверить строку ведомости №9",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "63971f66b49c2f91158896e9285d6f7d14a531eafad5b62b9e9d1ccb41c8bb14",
+            "size": [
+              667,
+              212
+            ]
+          },
+          {
+            "idx": 2,
+            "selected": [
+              {
+                "label": "Код Code Mode · Проверить строку ведомости №10",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(117, 210, 183)"
+              }
+            ],
+            "sha256": "b5eee4f92c44aa822f779c47fe736153dfb8fa59d6013903e908cf8ad8d53803",
+            "size": [
+              667,
+              471
+            ]
+          },
+          {
+            "idx": 3,
+            "selected": [
+              {
+                "label": "Проверить строку ведомости №10",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "6b237c9c5bde05373d35429c6b323c6388b40e08c56110f65b45c315095187d2",
+            "size": [
+              667,
+              212
+            ]
+          },
+          {
+            "idx": 4,
+            "selected": [
+              {
+                "label": "Код Code Mode · Проверить строку ведомости №11",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(137, 190, 239)"
+              }
+            ],
+            "sha256": "7a0b13872fd64ce07b5e4170f3500415ea723959541673c833b30d4b0d7e5bba",
+            "size": [
+              667,
+              471
+            ]
+          },
+          {
+            "idx": 5,
+            "selected": [
+              {
+                "label": "Проверить строку ведомости №11",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "9aa95606b65142fb976a135c3653eafa5d9102449fe4a139a9d9ab0fbf21d9fb",
+            "size": [
+              667,
+              212
+            ]
+          },
+          {
+            "idx": 6,
+            "selected": [
+              {
+                "label": "Код Code Mode · Проверить строку ведомости №12",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(237, 185, 102)"
+              }
+            ],
+            "sha256": "435f325a4f8b5b30bef6e31876865df905f266a638b87938f68df95fc4c8c6e7",
+            "size": [
+              667,
+              471
+            ]
+          },
+          {
+            "idx": 7,
+            "selected": [
+              {
+                "label": "Проверить строку ведомости №12",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "b64abb82e1bfcb7e69bead537779234dacbf3751bba0b243b5cd515440ffb857",
+            "size": [
+              667,
+              212
+            ]
+          },
+          {
+            "idx": 8,
+            "selected": [
+              {
+                "label": "Код Code Mode · Сохранить ведомость",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(239, 160, 196)"
+              }
+            ],
+            "sha256": "bc9a02d5cc88c3ff7301665284cb40b554b3b1adc086d6c504bb9a90fc93ccc1",
+            "size": [
+              667,
+              509
+            ]
+          },
+          {
+            "idx": 9,
+            "selected": [
+              {
+                "label": "Сохранить ведомость",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "ba353432bba170f21466890f04064e4d0276488d574765f0688e796f8dad506d",
+            "size": [
+              667,
+              125
+            ]
+          },
+          {
+            "idx": 10,
+            "selected": [
+              {
+                "label": "Сложить вторую и третью строки",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "65c209e39279881e5678abfcde5e2efd21baa6bcd27a2166e8cd99518315f7d8",
+            "size": [
+              667,
+              235
+            ]
+          },
+          {
+            "idx": 11,
+            "selected": [
+              {
+                "label": "Прочитать только сумму",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "fc981ac36c0d66697693b8d2af1dbb259b49d98602aace02cd8fe9e3693642dc",
+            "size": [
+              667,
+              188
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "guard": {
+      "launch": "360a496eac7a15b9307eedfb7458fb7bb20bdbf9842fd86894111b9cac059df0",
+      "renderer": "db73470611956f144fbc72e9c6276bcdc9555f9fc1240bea9f41f5a913994e9f",
+      "inventory": "f7113988e526261c42458858f26b13c8d518a6245483fafea46c7b1be29993e7",
+      "testFocused": false,
+      "currentDesktopPreserved": true,
+      "desktopsMatch": true,
+      "loader": true,
+      "signed": true,
+      "historyCheck": {
+        "history118": {
+          "intact": true,
+          "sourceHash": "e8b38e08a8b42f4e9b29cb04c7430037e77a965a37c2ff0f19c7d47c87bddc8c",
+          "appended": []
+        },
+        "repeat118": {
+          "intact": true,
+          "sourceHash": "96d3fc32e6e50fdf2b890359d3325b0a4e5e4bad4ff215aa721c21d96118e3b7",
+          "appended": [
+            "thread_settings_applied"
+          ]
+        },
+        "stale118": {
+          "intact": true,
+          "sourceHash": "da15d9bc7aafcacbe052de7a7c7ddee3c7c22204eb28ad02a21bbcffe1d23361",
+          "appended": [
+            "thread_settings_applied"
+          ]
+        },
+        "values118": {
+          "intact": true,
+          "sourceHash": "ed35e6a3fc868a8b29cf57407b4c627859af7887dd62cd58d546b50db6ef4fdd",
+          "appended": []
+        }
+      },
+      "accepted": true
+    },
+    "program": {
+      "appSha256": "0d0cb3591ac6660f577044df828e2238520f6ef6c2c7dc1632d94835a72360cc",
+      "desktopCount": 2,
+      "windowWidth": 1120,
+      "requestedWindowWidth": 1120,
+      "passed": true,
+      "closedTestProcess": 41964,
+      "exited": true
+    },
+    "focusPreserved": true,
+    "attempt": 119,
+    "mounts": {
+      "initial": 0,
+      "peak": 4,
+      "final": 4,
+      "eventCount": 4,
+      "events": [
+        {
+          "action": "mounted",
+          "title": "Native Js MCP Сохранить ведомость",
+          "count": 1,
+          "ms": 4301
+        },
+        {
+          "action": "mounted",
+          "title": "Native Js MCP Сохранить выборку",
+          "count": 2,
+          "ms": 14087
+        },
+        {
+          "action": "mounted",
+          "title": "Native Js MCP Сохранить исходные цены",
+          "count": 3,
+          "ms": 18420
+        },
+        {
+          "action": "mounted",
+          "title": "Native Js MCP Сохранить ведомость",
+          "count": 4,
+          "ms": 22692
+        }
+      ],
+      "startedEpochMs": 1798270933432.4
+    },
+    "exceptions": [],
+    "scenes": [
+      {
+        "name": "00-history118",
+        "visible": "visible",
+        "afterOpenMs": 2355,
+        "motion": {
+          "frames": 275,
+          "peak": 1,
+          "maxGap": 573.5,
+          "gaps": [
+            {
+              "start": 282,
+              "end": 335,
+              "ms": 53,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "start": 749,
+              "end": 802,
+              "ms": 53,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "start": 802,
+              "end": 1149,
+              "ms": 347,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "start": 1469,
+              "end": 2042,
+              "ms": 574,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "start": 2056,
+              "end": 2589,
+              "ms": 534,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "start": 2616,
+              "end": 2669,
+              "ms": 53,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "start": 2709,
+              "end": 2763,
+              "ms": 53,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "start": 2763,
+              "end": 2803,
+              "ms": 40,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "start": 2803,
+              "end": 2870,
+              "ms": 67,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "start": 2870,
+              "end": 2910,
+              "ms": 40,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "start": 2910,
+              "end": 3216,
+              "ms": 307,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "start": 3216,
+              "end": 3483,
+              "ms": 267,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "start": 3496,
+              "end": 3723,
+              "ms": 227,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "start": 3723,
+              "end": 3803,
+              "ms": 80,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "start": 3803,
+              "end": 3843,
+              "ms": 40,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "start": 3990,
+              "end": 4097,
+              "ms": 107,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "start": 4230,
+              "end": 4297,
+              "ms": 67,
+              "before": 1,
+              "after": 1
+            }
+          ],
+          "log": [
+            {
+              "t": 2,
+              "rects": []
+            },
+            {
+              "t": 4230,
+              "rects": [
+                [
+                  287,
+                  272.75,
+                  507,
+                  200
+                ]
+              ]
+            },
+            {
+              "t": 5497,
+              "rects": [
+                [
+                  287,
+                  272.75,
+                  507,
+                  187.25
+                ]
+              ]
+            },
+            {
+              "t": 5524,
+              "rects": [
+                [
+                  287,
+                  272.75,
+                  507,
+                  188
+                ]
+              ]
+            }
+          ],
+          "cost": 42.89999973773956,
+          "longTasks": [
+            [
+              272,
+              63
+            ],
+            [
+              747,
+              56
+            ],
+            [
+              805,
+              340
+            ],
+            [
+              1469,
+              558
+            ],
+            [
+              2107,
+              101
+            ],
+            [
+              2821,
+              53
+            ],
+            [
+              2917,
+              263
+            ],
+            [
+              3258,
+              60
+            ],
+            [
+              3332,
+              56
+            ],
+            [
+              3560,
+              165
+            ],
+            [
+              4229,
+              70
+            ]
+          ],
+          "ms": 6479.5999999940395
+        },
+        "selected": [
+          {
+            "label": "Прочитать только сумму",
+            "selected": true,
+            "failure": false,
+            "color": "rgb(255, 255, 255)"
+          }
+        ],
+        "initialText": "</>\nПроверить строку ведомости №9\n×\n</>\nПроверить строку ведомости №10\n×\n</>\nПроверить строку ведомости №11\n×\n</>\nПроверить строку ведомости №12\n×\n</>\nСохранить ведомость\n×\nСложить вторую и третью строки\n×\nПрочитать только сумму\n×\nЗагружено «subtotal» v75145504909283.\nВывод · json\n{\n  \"subtotal\": 30\n}\nСохранённый вывод. Переменные доступны только в живом сеансе.",
+        "initialSize": [
+          507,
+          188
+        ],
+        "full": "b836c973336db8bcdf28047036398c6d489fe489db4c9270f25d6a7146658c4f",
+        "tabs": [
+          {
+            "idx": 0,
+            "selected": [
+              {
+                "label": "Код Code Mode · Проверить строку ведомости №9",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(185, 164, 248)"
+              }
+            ],
+            "sha256": "cf1bcfe9dd90e6f48dec208037fe6d2288c0ca1e4602ec92fd348d5771efc0a4",
+            "size": [
+              507,
+              471
+            ]
+          },
+          {
+            "idx": 1,
+            "selected": [
+              {
+                "label": "Проверить строку ведомости №9",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "b6911528064bcb3df5e5caa13c871881ee3a8de4b566d52feb2f362a0cbac7d7",
+            "size": [
+              507,
+              212
+            ]
+          },
+          {
+            "idx": 2,
+            "selected": [
+              {
+                "label": "Код Code Mode · Проверить строку ведомости №10",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(117, 210, 183)"
+              }
+            ],
+            "sha256": "193a30d8afb51a06ca2ae5ec0554b0342a66c21762fda4642c305d9f5cdb3250",
+            "size": [
+              507,
+              471
+            ]
+          },
+          {
+            "idx": 3,
+            "selected": [
+              {
+                "label": "Проверить строку ведомости №10",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "b6dccca5ad8af8601d4ef9441284a3974c0f6e50e5ace8e33fff50cafc6e012f",
+            "size": [
+              507,
+              212
+            ]
+          },
+          {
+            "idx": 4,
+            "selected": [
+              {
+                "label": "Код Code Mode · Проверить строку ведомости №11",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(137, 190, 239)"
+              }
+            ],
+            "sha256": "b3fd9bc4e2c52d46387b0b964a237ec18f44ad31cfbe399c87d26ae506e03fc1",
+            "size": [
+              507,
+              471
+            ]
+          },
+          {
+            "idx": 5,
+            "selected": [
+              {
+                "label": "Проверить строку ведомости №11",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "3f729ea77c33b8b461e3a8edcbbe20715fcec089496da62a751444bbc423e4ad",
+            "size": [
+              507,
+              212
+            ]
+          },
+          {
+            "idx": 6,
+            "selected": [
+              {
+                "label": "Код Code Mode · Проверить строку ведомости №12",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(237, 185, 102)"
+              }
+            ],
+            "sha256": "764368ddc336b8239a1423ecfb1ba652f5584a39429f356302034a45408310cd",
+            "size": [
+              507,
+              471
+            ]
+          },
+          {
+            "idx": 7,
+            "selected": [
+              {
+                "label": "Проверить строку ведомости №12",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "afdc1a220fb3a67e68385ad390b6dd3dde8e40b1758a93519e35def66e48755c",
+            "size": [
+              507,
+              212
+            ]
+          },
+          {
+            "idx": 8,
+            "selected": [
+              {
+                "label": "Код Code Mode · Сохранить ведомость",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(239, 160, 196)"
+              }
+            ],
+            "sha256": "cc10c5845747a5c8c457341f87a55e42a42c35ddffecbe344bd3c9a226878dd4",
+            "size": [
+              507,
+              509
+            ]
+          },
+          {
+            "idx": 9,
+            "selected": [
+              {
+                "label": "Сохранить ведомость",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "4290ed1e16625fa5aed73a56448b61a50fad6b4b22a4460658e7a4d416ccbaab",
+            "size": [
+              507,
+              125
+            ]
+          },
+          {
+            "idx": 10,
+            "selected": [
+              {
+                "label": "Сложить вторую и третью строки",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "f0109700641ecfd9ea8f359c3c5ee31dd7394182c65685dda27cc44d090f7424",
+            "size": [
+              507,
+              254
+            ]
+          },
+          {
+            "idx": 11,
+            "selected": [
+              {
+                "label": "Прочитать только сумму",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "cc010179ac80b8fbce22c74bc76f61ff9d3cffd96fc01ad4a8bc03771d23e72d",
+            "size": [
+              507,
+              188
+            ]
+          }
+        ]
+      },
+      {
+        "name": "01-repeat118",
+        "visible": "visible",
+        "afterOpenMs": 719,
+        "motion": {
+          "frames": 104,
+          "peak": 1,
+          "maxGap": 160.10000000000036,
+          "gaps": [
+            {
+              "start": 5,
+              "end": 165,
+              "ms": 160,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "start": 165,
+              "end": 205,
+              "ms": 40,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "start": 205,
+              "end": 311,
+              "ms": 107,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "start": 311,
+              "end": 391,
+              "ms": 80,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "start": 498,
+              "end": 565,
+              "ms": 67,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "start": 605,
+              "end": 658,
+              "ms": 53,
+              "before": 1,
+              "after": 1
+            }
+          ],
+          "log": [
+            {
+              "t": -6,
+              "rects": [
+                [
+                  287,
+                  272.75,
+                  507,
+                  188
+                ]
+              ]
+            },
+            {
+              "t": 5,
+              "rects": []
+            },
+            {
+              "t": 605,
+              "rects": [
+                [
+                  287,
+                  272.75,
+                  507,
+                  200
+                ]
+              ]
+            },
+            {
+              "t": 872,
+              "rects": [
+                [
+                  287,
+                  272.75,
+                  507,
+                  216
+                ]
+              ]
+            }
+          ],
+          "cost": 35.19999998807907,
+          "longTasks": [
+            [
+              1,
+              162
+            ],
+            [
+              334,
+              50
+            ],
+            [
+              604,
+              52
+            ]
+          ],
+          "ms": 1807.4000000059605
+        },
+        "selected": [
+          {
+            "label": "Повторить расчёт для второй пары",
+            "selected": true,
+            "failure": false,
+            "color": "rgb(255, 255, 255)"
+          }
+        ],
+        "initialText": "</>\nСохранить выборку\n×\nПосчитать первую пару\n×\nПовторить расчёт для второй пары\n×\nКод · python\nv1\nprint(sum(native_values[\"часть\"]))\nВывод · text\n115\r\n\nДополнительно\nСохранённый вывод. Переменные доступны только в живом сеансе.",
+        "initialSize": [
+          507,
+          216
+        ],
+        "full": "7962f6288fdc2b218a572ca3ec9982dd3f60891b531663b7073074905131ecb0",
+        "tabs": [
+          {
+            "idx": 0,
+            "selected": [
+              {
+                "label": "Код Code Mode · Сохранить выборку",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(185, 164, 248)"
+              }
+            ],
+            "sha256": "231c477293580471bedc6851ab2eff447622883cb14e17a320d6f845f8a1bf0d",
+            "size": [
+              507,
+              509
+            ]
+          },
+          {
+            "idx": 1,
+            "selected": [
+              {
+                "label": "Сохранить выборку",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "56c4a2b1a6b9b682c93aab4b4834d8d4014b7518f09f95d4664bc68e8b332d3c",
+            "size": [
+              507,
+              125
+            ]
+          },
+          {
+            "idx": 2,
+            "selected": [
+              {
+                "label": "Посчитать первую пару",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "06af066cc41d3b11474a921c566396f31e18df623aa93ff80ba628d5137c25fd",
+            "size": [
+              507,
+              216
+            ]
+          },
+          {
+            "idx": 3,
+            "selected": [
+              {
+                "label": "Повторить расчёт для второй пары",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "9c50ddeda096e78d576248ff7b94b9d6a1045daf80a6a2d1c1c36ba28afbdf69",
+            "size": [
+              507,
+              216
+            ]
+          }
+        ]
+      },
+      {
+        "name": "02-stale118",
+        "visible": "visible",
+        "afterOpenMs": 713,
+        "motion": {
+          "frames": 104,
+          "peak": 1,
+          "maxGap": 173.5,
+          "gaps": [
+            {
+              "start": 6,
+              "end": 179,
+              "ms": 174,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "start": 179,
+              "end": 219,
+              "ms": 40,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "start": 219,
+              "end": 326,
+              "ms": 107,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "start": 326,
+              "end": 379,
+              "ms": 53,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "start": 499,
+              "end": 579,
+              "ms": 80,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "start": 619,
+              "end": 659,
+              "ms": 40,
+              "before": 1,
+              "after": 1
+            }
+          ],
+          "log": [
+            {
+              "t": -8,
+              "rects": [
+                [
+                  287,
+                  272.75,
+                  507,
+                  216
+                ]
+              ]
+            },
+            {
+              "t": 6,
+              "rects": []
+            },
+            {
+              "t": 619,
+              "rects": [
+                [
+                  287,
+                  272.75,
+                  507,
+                  200
+                ]
+              ]
+            },
+            {
+              "t": 859,
+              "rects": [
+                [
+                  287,
+                  272.75,
+                  507,
+                  144
+                ]
+              ]
+            }
+          ],
+          "cost": 26.89999982714653,
+          "longTasks": [
+            [
+              1,
+              175
+            ]
+          ],
+          "ms": 1820.300000011921
+        },
+        "selected": [
+          {
+            "label": "Проверить прежнюю редакцию",
+            "selected": true,
+            "failure": true,
+            "color": "rgb(245, 141, 151)"
+          }
+        ],
+        "initialText": "</>\nСохранить исходные цены\n×\nУточнить ведомость\n×\nПроверить прежнюю редакцию\n×\nОшибка · text\nДля «цены» запрошена версия 163902744530557, текущая 163902744530558. Код не выполнялся.\nСохранённый вывод. Переменные доступны только в живом сеансе.",
+        "initialSize": [
+          507,
+          144
+        ],
+        "full": "167b6f027a8d8f7f1046010cfa7fed888f4daacd66213d34e6b51d61a575d51c",
+        "tabs": [
+          {
+            "idx": 0,
+            "selected": [
+              {
+                "label": "Код Code Mode · Сохранить исходные цены",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(185, 164, 248)"
+              }
+            ],
+            "sha256": "5b807e7d2bdff676143b9e93e383bdaa603f33d607e87ea158447f721d679939",
+            "size": [
+              507,
+              509
+            ]
+          },
+          {
+            "idx": 1,
+            "selected": [
+              {
+                "label": "Сохранить исходные цены",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "f91acf104fc605632be5d7aba60b3b2dfe7061cafdb332bf6d3d5c02b5f73a51",
+            "size": [
+              507,
+              125
+            ]
+          },
+          {
+            "idx": 2,
+            "selected": [
+              {
+                "label": "Уточнить ведомость",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "2225a737ce5f0fcca5d116d9f70d1c0b26d15816aca53dbbe92e1ceb7a79c84c",
+            "size": [
+              507,
+              125
+            ]
+          },
+          {
+            "idx": 3,
+            "selected": [
+              {
+                "label": "Проверить прежнюю редакцию",
+                "selected": true,
+                "failure": true,
+                "color": "rgb(245, 141, 151)"
+              }
+            ],
+            "sha256": "b8d88485aa0ce9a7db321fabcdfee0cf783a6964d4e7ea02a0fd54d15bffc289",
+            "size": [
+              507,
+              144
+            ]
+          }
+        ]
+      },
+      {
+        "name": "03-values118",
+        "visible": "visible",
+        "afterOpenMs": 648,
+        "motion": {
+          "frames": 102,
+          "peak": 1,
+          "maxGap": 160,
+          "gaps": [
+            {
+              "start": 8,
+              "end": 168,
+              "ms": 160,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "start": 168,
+              "end": 208,
+              "ms": 40,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "start": 208,
+              "end": 315,
+              "ms": 107,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "start": 315,
+              "end": 368,
+              "ms": 53,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "start": 448,
+              "end": 502,
+              "ms": 54,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "start": 541,
+              "end": 595,
+              "ms": 53,
+              "before": 1,
+              "after": 1
+            }
+          ],
+          "log": [
+            {
+              "t": -5,
+              "rects": [
+                [
+                  287,
+                  272.75,
+                  507,
+                  144
+                ]
+              ]
+            },
+            {
+              "t": 8,
+              "rects": []
+            },
+            {
+              "t": 541,
+              "rects": [
+                [
+                  287,
+                  272.75,
+                  507,
+                  200
+                ]
+              ]
+            },
+            {
+              "t": 781,
+              "rects": [
+                [
+                  287,
+                  272.75,
+                  507,
+                  244
+                ]
+              ]
+            }
+          ],
+          "cost": 28.699999660253525,
+          "longTasks": [
+            [
+              1,
+              169
+            ],
+            [
+              541,
+              52
+            ]
+          ],
+          "ms": 1752.5
+        },
+        "selected": [
+          {
+            "label": "Уточнить цены позиций 2 и 3",
+            "selected": true,
+            "failure": false,
+            "color": "rgb(255, 255, 255)"
+          }
+        ],
+        "initialText": "</>\nСохранить ведомость\n×\nУточнить цены позиций 2 и 3\n×\nЗагружено «выборка» из «заказ» · элементы 2–3 из 4 · версия 75145504909280.\nВывод · json\n{\n  \"выборка\": [\n    42,\n    31\n  ]\n}\nСохранённый вывод. Переменные доступны только в живом сеансе.",
+        "initialSize": [
+          507,
+          244
+        ],
+        "full": "f81c0796499780fd0e35076271001d518cb5388766e4f8c4bca4423c165e88e5",
+        "tabs": [
+          {
+            "idx": 0,
+            "selected": [
+              {
+                "label": "Код Code Mode · Сохранить ведомость",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(185, 164, 248)"
+              }
+            ],
+            "sha256": "cb35fea3396a15111f111092c2de930c19ec6c573d64bf18bc3665d1951b7135",
+            "size": [
+              507,
+              490
+            ]
+          },
+          {
+            "idx": 1,
+            "selected": [
+              {
+                "label": "Сохранить ведомость",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "1938eb12f02bb9353abfaf705d5d8a4937f3a4607d1dafa2757f300b3f001de5",
+            "size": [
+              507,
+              125
+            ]
+          },
+          {
+            "idx": 2,
+            "selected": [
+              {
+                "label": "Уточнить цены позиций 2 и 3",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "8be4441f41bc580f14c0393bb6c8782414e9cb5af9671ec4143697214198d5d8",
+            "size": [
+              507,
+              244
+            ]
+          }
+        ]
+      },
+      {
+        "name": "04-history118",
+        "visible": "visible",
+        "afterOpenMs": 156,
+        "motion": {
+          "frames": 85,
+          "peak": 1,
+          "maxGap": 133.40000000000146,
+          "gaps": [
+            {
+              "start": 9,
+              "end": 142,
+              "ms": 133,
+              "before": 1,
+              "after": 1
+            }
+          ],
+          "log": [
+            {
+              "t": -5,
+              "rects": [
+                [
+                  287,
+                  272.75,
+                  507,
+                  244
+                ]
+              ]
+            },
+            {
+              "t": 9,
+              "rects": [
+                [
+                  287,
+                  272.75,
+                  507,
+                  188
+                ]
+              ]
+            }
+          ],
+          "cost": 20.69999983906746,
+          "longTasks": [
+            [
+              1,
+              141
+            ]
+          ],
+          "ms": 1237.800000011921
+        },
+        "selected": [
+          {
+            "label": "Прочитать только сумму",
+            "selected": true,
+            "failure": false,
+            "color": "rgb(255, 255, 255)"
+          }
+        ],
+        "initialText": "</>\nПроверить строку ведомости №9\n×\n</>\nПроверить строку ведомости №10\n×\n</>\nПроверить строку ведомости №11\n×\n</>\nПроверить строку ведомости №12\n×\n</>\nСохранить ведомость\n×\nСложить вторую и третью строки\n×\nПрочитать только сумму\n×\nЗагружено «subtotal» v75145504909283.\nВывод · json\n{\n  \"subtotal\": 30\n}\nСохранённый вывод. Переменные доступны только в живом сеансе.",
+        "initialSize": [
+          507,
+          188
+        ],
+        "full": "5e96f9b36d82762a1e695a9a4919e3b8a612d2f08c4e165c386c62b31d1e1c12",
+        "tabs": [
+          {
+            "idx": 0,
+            "selected": [
+              {
+                "label": "Код Code Mode · Проверить строку ведомости №9",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(185, 164, 248)"
+              }
+            ],
+            "sha256": "096c9320ece59c639119a76f99550b3b60ff207ab4af682406a4dd9779d443d5",
+            "size": [
+              507,
+              471
+            ]
+          },
+          {
+            "idx": 1,
+            "selected": [
+              {
+                "label": "Проверить строку ведомости №9",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "135cbb6aaa7cb18cfa8aefe1690c405298726c87d0949baca2d4f9d69ca71ca1",
+            "size": [
+              507,
+              212
+            ]
+          },
+          {
+            "idx": 2,
+            "selected": [
+              {
+                "label": "Код Code Mode · Проверить строку ведомости №10",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(117, 210, 183)"
+              }
+            ],
+            "sha256": "5a6ef321736b318d65d644c7980d77fd74ab402051c9f3cc7b245cba83c6c3ad",
+            "size": [
+              507,
+              471
+            ]
+          },
+          {
+            "idx": 3,
+            "selected": [
+              {
+                "label": "Проверить строку ведомости №10",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "d4975f8c15d167628273e68a6cf51c08ba1dade6b6bd426431ac38fbf3702d09",
+            "size": [
+              507,
+              212
+            ]
+          },
+          {
+            "idx": 4,
+            "selected": [
+              {
+                "label": "Код Code Mode · Проверить строку ведомости №11",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(137, 190, 239)"
+              }
+            ],
+            "sha256": "acac523e0e65d0cfec1a64b7beb7561996a0e02c9622bcec4d886018cb738f6f",
+            "size": [
+              507,
+              471
+            ]
+          },
+          {
+            "idx": 5,
+            "selected": [
+              {
+                "label": "Проверить строку ведомости №11",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "47ef39b3e686635643f8e7acea9cd2eb417be06803865b16be9aa0eb211f3456",
+            "size": [
+              507,
+              212
+            ]
+          },
+          {
+            "idx": 6,
+            "selected": [
+              {
+                "label": "Код Code Mode · Проверить строку ведомости №12",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(237, 185, 102)"
+              }
+            ],
+            "sha256": "9222bc76c2b8da4859471cf3760cddb81acdf5b1e35f5c6094b74b6aaa73b104",
+            "size": [
+              507,
+              471
+            ]
+          },
+          {
+            "idx": 7,
+            "selected": [
+              {
+                "label": "Проверить строку ведомости №12",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "53eb11999f40748fc9056f8c7d03922bbae9b17c441dea3cea48acca6574c6a5",
+            "size": [
+              507,
+              212
+            ]
+          },
+          {
+            "idx": 8,
+            "selected": [
+              {
+                "label": "Код Code Mode · Сохранить ведомость",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(239, 160, 196)"
+              }
+            ],
+            "sha256": "1f880efbc669b6e74ba44f327614ede371dbd95a8e54e5ad2d51726f51ca0424",
+            "size": [
+              507,
+              509
+            ]
+          },
+          {
+            "idx": 9,
+            "selected": [
+              {
+                "label": "Сохранить ведомость",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "4a0fd6303d43b4f98bdb76ef0626e2516e53f8924a3b005108b39d15bd76bd07",
+            "size": [
+              507,
+              125
+            ]
+          },
+          {
+            "idx": 10,
+            "selected": [
+              {
+                "label": "Сложить вторую и третью строки",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "43b71a46487209b583eba0491eb2e0fbea51340d79dae5c257d008e720906d66",
+            "size": [
+              507,
+              254
+            ]
+          },
+          {
+            "idx": 11,
+            "selected": [
+              {
+                "label": "Прочитать только сумму",
+                "selected": true,
+                "failure": false,
+                "color": "rgb(255, 255, 255)"
+              }
+            ],
+            "sha256": "5e96f9b36d82762a1e695a9a4919e3b8a612d2f08c4e165c386c62b31d1e1c12",
+            "size": [
+              507,
+              188
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

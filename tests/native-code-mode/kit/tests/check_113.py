@@ -3,6 +3,7 @@ from pathlib import Path
 import re,sys
 sys.dont_write_bytecode=True
 from check_109 import sha,evidence,load
+from snapshot117 import prior
 from check_111 import measured,screen
 ROOT=Path(__file__).resolve().parents[1]
 NEW='c388a891f03bf9bd721db1bc58f27d97b406660bf49be4fc960f31577a787ca3'
@@ -44,7 +45,7 @@ def components(root):
     assert set(suites['suite'])==set(expect)
     for name,n in expect.items():
         d=suites['suite'][name]
-        assert d['ok'] and len(d['cases'])==n and d['file']==sha(tests/(name+'.mjs'))
+        assert d['ok'] and len(d['cases'])==n and d['file']==sha(prior('tests/'+name+'.mjs'))
         assert d['summary']==dict(tests=n,**{'pass':n},fail=0,cancelled=0,skipped=0,todo=0)
     old=evidence(root,'inventory-112')
     current=pinned

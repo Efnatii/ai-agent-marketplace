@@ -6,6 +6,7 @@ from collections import Counter
 ROOT=Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode=True
 sys.path[:0]=[str(ROOT/'verification'),str(ROOT/'tests')]
+from snapshot117 import prior
 from compare_115 import OLD,NEW,ENGINE,read,sha,check
 from benchmark_report import measure
 
@@ -62,7 +63,7 @@ def contracts(plugin):
     assert len(f['suites'])==8
     passed=0
     for n,s in f['suites'].items():
-        assert s['file']==sha(ROOT/'tests'/(n+'.mjs')),n
+        assert s['file']==sha(prior('tests/'+n+'.mjs')),n
         assert s['ok'] and s['summary']['pass']==s['summary']['tests']==len(s['cases']) and not s['summary']['fail']
         passed+=s['summary']['pass']
     assert passed==97

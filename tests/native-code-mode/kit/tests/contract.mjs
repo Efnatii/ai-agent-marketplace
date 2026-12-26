@@ -83,7 +83,7 @@ test('13 · installed label comes from both the enabled receipt and the matching
   await save({active:false});assert.equal(installedRelease(profile),'native-old');
 });
 test('14 · exactly one matching compiled script, same bytes as the served resource',async()=>{
-  const receipt=JSON.parse(await readFile(path.join(folder,'evidence/widget-build.json'),'utf8'));
+  const receipt=JSON.parse(await readFile(path.join(folder,'evidence/widget-build-118.json'),'utf8'));
   const original=await nativeViewPage('raw');
   const script=nativeWidgetScript(original);
   const served=(await rawViewResource(latestViewUri)).contents[0].text;

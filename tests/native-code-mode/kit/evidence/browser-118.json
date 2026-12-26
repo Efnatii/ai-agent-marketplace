@@ -1,0 +1,571 @@
+{
+  "values": {
+    "version": "1.0.18",
+    "source": "stdio agent.mjs + Chromium iframe, official plugin resource, local host protocol",
+    "hostResults": 8,
+    "watch": [
+      {
+        "name": "native_view_wave",
+        "after": 0,
+        "error": false
+      },
+      {
+        "name": "native_view_wave",
+        "after": 0,
+        "error": false
+      },
+      {
+        "name": "native_view_wave",
+        "after": 0,
+        "error": false
+      },
+      {
+        "name": "native_view_wave",
+        "after": 0,
+        "error": false
+      },
+      {
+        "name": "native_view_wave",
+        "after": 0,
+        "error": false
+      },
+      {
+        "name": "native_view_wave",
+        "after": 0,
+        "error": false
+      },
+      {
+        "name": "native_view_wave",
+        "after": 0,
+        "error": false
+      },
+      {
+        "name": "native_view_wave",
+        "after": 0,
+        "error": false,
+        "revision": 1
+      },
+      {
+        "name": "native_view_wave",
+        "after": 1
+      }
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "key": "01-put",
+        "tabs": [
+          {
+            "title": "Сохранить позиции для расчёта×",
+            "failed": false
+          }
+        ],
+        "text": "Сохранить позиции для расчёта\n×\nВывод · text\nСохранено «заказ» · версия 18780811298512 · 206 байт.\nСохранено «скидка» · версия 18780811298513 · 17 байт.",
+        "boxes": [
+          "Сохранено «заказ» · версия 18780811298512 · 206 байт.\nСохранено «скидка» · версия 18780811298513 · 17 байт."
+        ],
+        "failed": false,
+        "toggles": 0,
+        "clipped": 0,
+        "height": 116,
+        "width": 748,
+        "windowWidth": 748,
+        "windowHeight": 116,
+        "sizes": [
+          116
+        ],
+        "sha256": "ec1352e5575b50697888d332267425a48a298942d39f121306514d6bf4f93e88"
+      },
+      {
+        "key": "02-raw",
+        "tabs": [
+          {
+            "title": "Сверить две цены · raw×",
+            "failed": false
+          }
+        ],
+        "text": "Сверить две цены · raw\n×\nЗагружено «выборка» из «заказ» · элементы 2–3 из 4 · версия 18780811298512.\nВывод · json\n{\n  \"выборка\": [\n    42,\n    31\n  ]\n}",
+        "boxes": [
+          "{\n  \"выборка\": [\n    42,\n    31\n  ]\n}"
+        ],
+        "failed": false,
+        "toggles": 0,
+        "clipped": 0,
+        "height": 216,
+        "width": 748,
+        "windowWidth": 748,
+        "windowHeight": 216,
+        "sizes": [
+          216
+        ],
+        "sha256": "9db9eb2801615ec3c9f34ad902aaa018816dde51f5744ceb8bb66dcbacde6452"
+      },
+      {
+        "key": "03-report",
+        "tabs": [
+          {
+            "title": "Сверить две цены · report×",
+            "failed": false
+          }
+        ],
+        "text": "Сверить две цены · report\n×\nЗагружено «выборка» из «заказ» · элементы 2–3 из 4 · версия 18780811298512.\nВывод · json\n{\n  \"выборка\": [\n    42,\n    31\n  ]\n}",
+        "boxes": [
+          "{\n  \"выборка\": [\n    42,\n    31\n  ]\n}"
+        ],
+        "failed": false,
+        "toggles": 0,
+        "clipped": 0,
+        "height": 216,
+        "width": 748,
+        "windowWidth": 748,
+        "windowHeight": 216,
+        "sizes": [],
+        "sha256": "c66ffe0ef5cf6242ac1007235cefa9b2a5e559f4412fd88a90aebe4138c8c7bc"
+      },
+      {
+        "key": "04-raw_view",
+        "tabs": [
+          {
+            "title": "Сверить две цены · raw_view×",
+            "failed": false
+          }
+        ],
+        "text": "Сверить две цены · raw_view\n×\nЗагружено «выборка» из «заказ» · элементы 2–3 из 4 · версия 18780811298512.\nВывод · json\n{\n  \"выборка\": [\n    42,\n    31\n  ]\n}",
+        "boxes": [
+          "{\n  \"выборка\": [\n    42,\n    31\n  ]\n}"
+        ],
+        "failed": false,
+        "toggles": 0,
+        "clipped": 0,
+        "height": 216,
+        "width": 748,
+        "windowWidth": 748,
+        "windowHeight": 216,
+        "sizes": [],
+        "sha256": "d046b065cf8f7a43645b13a4d7e82b147d5245b9dc9e4f3944a93562da8b1610"
+      },
+      {
+        "key": "05-exec",
+        "tabs": [
+          {
+            "title": "Сложить выбранные цены×",
+            "failed": false
+          }
+        ],
+        "text": "Сложить выбранные цены\n×\nКод · python\nv1\nprint(sum(native_values[\"цены\"]))\nВывод · text\n73\r\n\nДополнительно",
+        "boxes": [
+          "print(sum(native_values[\"цены\"]))",
+          "73"
+        ],
+        "failed": false,
+        "toggles": 0,
+        "clipped": 0,
+        "height": 189,
+        "width": 748,
+        "windowWidth": 748,
+        "windowHeight": 189,
+        "sizes": [
+          189
+        ],
+        "sha256": "b4f893fadf8e97d5fd6b975706ccdfa9737e178b3648242b003fe625577686f7"
+      },
+      {
+        "key": "06-capture",
+        "tabs": [
+          {
+            "title": "Передать результат без повторного чтения×",
+            "failed": false
+          }
+        ],
+        "text": "Передать результат без повторного чтения\n×\nВывод · text\nСохранено «итог» · версия 18780811298514.\nstdout · 4 байт · код завершения 0.",
+        "boxes": [
+          "Сохранено «итог» · версия 18780811298514.\nstdout · 4 байт · код завершения 0."
+        ],
+        "failed": false,
+        "toggles": 0,
+        "clipped": 0,
+        "height": 116,
+        "width": 748,
+        "windowWidth": 748,
+        "windowHeight": 116,
+        "sizes": [
+          116
+        ],
+        "sha256": "2e4cbb86bf02c10b13c8ff639ac2df0f227a58dcefe076ce5ac27783c3cd5d22"
+      },
+      {
+        "key": "07-list",
+        "tabs": [
+          {
+            "title": "Показать версии в чате×",
+            "failed": false
+          }
+        ],
+        "text": "Показать версии в чате\n×\nВывод · text\n«заказ» · версия 18780811298512 · 206 байт\n«скидка» · версия 18780811298513 · 17 байт\n«итог» · версия 18780811298514 · 24 байт",
+        "boxes": [
+          "«заказ» · версия 18780811298512 · 206 байт\n«скидка» · версия 18780811298513 · 17 байт\n«итог» · версия 18780811298514 · 24 байт"
+        ],
+        "failed": false,
+        "toggles": 0,
+        "clipped": 0,
+        "height": 135,
+        "width": 748,
+        "windowWidth": 748,
+        "windowHeight": 135,
+        "sizes": [
+          135
+        ],
+        "sha256": "069e4d3d461714828cf36e9172b6b347ecb1f15af8ca62e0c1e27da4c7085f77"
+      },
+      {
+        "key": "08-drop",
+        "tabs": [
+          {
+            "title": "Удалить временный итог×",
+            "failed": false
+          }
+        ],
+        "text": "Удалить временный итог\n×\nВывод · text\nУдалено значение «итог» версии 18780811298514.",
+        "boxes": [
+          "Удалено значение «итог» версии 18780811298514."
+        ],
+        "failed": false,
+        "toggles": 0,
+        "clipped": 0,
+        "height": 98,
+        "width": 748,
+        "windowWidth": 748,
+        "windowHeight": 98,
+        "sizes": [
+          98
+        ],
+        "sha256": "5abf5acf4277d1219222ff969889bcda7e0c3fe051efb714a9bbc03c19d6cb93"
+      },
+      {
+        "key": "09-stale",
+        "tabs": [
+          {
+            "title": "Удалить временный итог×",
+            "failed": false
+          },
+          {
+            "title": "Проверить устаревшую версию×",
+            "failed": true
+          }
+        ],
+        "text": "Удалить временный итог\n×\nПроверить устаревшую версию\n×\nОшибка · text\nДля «заказ» запрошена версия 18780811298517, текущая 18780811298512. Код не выполнялся.",
+        "boxes": [
+          "Для «заказ» запрошена версия 18780811298517, текущая 18780811298512. Код не выполнялся."
+        ],
+        "failed": true,
+        "toggles": 0,
+        "clipped": 0,
+        "height": 98,
+        "width": 748,
+        "windowWidth": 748,
+        "windowHeight": 98,
+        "sizes": [],
+        "sha256": "d58c8099ead3ba16622f204ce871ece8c19f5f251a5134ff696a62019a80eb4f"
+      }
+    ],
+    "success": true,
+    "resourceSha256": "b6189ee45c2ce4a5691dd635ca01c89cb6b079e02f298ee9a5a131cf44bfcbae",
+    "browser": "160.0.8195.19"
+  },
+  "errors": {
+    "version": "1.0.18",
+    "source": "stdio agent.mjs + Chromium iframe, official plugin resource, local host protocol",
+    "hostResults": 1,
+    "watch": [
+      {
+        "name": "native_view_wave",
+        "after": 0,
+        "error": false,
+        "revision": 1
+      },
+      {
+        "name": "native_view_wave",
+        "after": 1,
+        "error": false,
+        "revision": 2
+      },
+      {
+        "name": "native_view_wave",
+        "after": 2,
+        "error": false,
+        "revision": 3
+      },
+      {
+        "name": "native_view_wave",
+        "after": 3,
+        "error": false,
+        "revision": 4
+      },
+      {
+        "name": "native_view_wave",
+        "after": 4
+      }
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "key": "01-success",
+        "tabs": [
+          {
+            "failed": false,
+            "selected": true,
+            "title": "Получить контрольное значение\n×",
+            "color": "rgb(255, 255, 255)"
+          }
+        ],
+        "errorFields": 0,
+        "empty": 0,
+        "content": "Получить контрольное значение\n×\nКод · python\nv1\nprint(42)\nВывод · text\n42\r\n\nДополнительно",
+        "sha256": "2500929dc4be97986c12a9b81d8fd7526ddaab0b3a24306827908877dacc9657"
+      },
+      {
+        "key": "02-timeout",
+        "tabs": [
+          {
+            "failed": false,
+            "selected": false,
+            "title": "Получить контрольное значение\n×",
+            "color": "rgb(255, 255, 255)"
+          },
+          {
+            "failed": true,
+            "selected": true,
+            "title": "Прервать скрипт по времени\n×",
+            "color": "rgb(245, 141, 151)"
+          }
+        ],
+        "errorFields": 1,
+        "empty": 0,
+        "content": "Получить контрольное значение\n×\nПрервать скрипт по времени\n×\nКод · python\nv1\nimport time\n\ntime.sleep(6)\nСостояние · text\nВремя выполнения истекло.\nДополнительно",
+        "sha256": "220ba3d7117699b3c0f0ab33e9ee024f6e0c9ed07fd93dab3d9dc1a007dc5921",
+        "durationMs": 6311
+      },
+      {
+        "key": "03-unknown",
+        "tabs": [
+          {
+            "failed": false,
+            "selected": false,
+            "title": "Получить контрольное значение\n×",
+            "color": "rgb(255, 255, 255)"
+          },
+          {
+            "failed": true,
+            "selected": false,
+            "title": "Прервать скрипт по времени\n×",
+            "color": "rgb(245, 141, 151)"
+          },
+          {
+            "failed": true,
+            "selected": true,
+            "title": "Дождаться отсутствующего запуска\n×",
+            "color": "rgb(245, 141, 151)"
+          }
+        ],
+        "errorFields": 1,
+        "empty": 0,
+        "content": "Получить контрольное значение\n×\nПрервать скрипт по времени\n×\nДождаться отсутствующего запуска\n×\nОшибка · text\nЗапуск недоступен в этом чате или профиле; возможно, срок хранения истёк.",
+        "sha256": "f6972c4fb6b60b44eb55f8bedbe56bf05f257ce27f9bcbc18c0ccfb06ccef150",
+        "durationMs": 403
+      },
+      {
+        "key": "04-stderr",
+        "tabs": [
+          {
+            "failed": false,
+            "selected": false,
+            "title": "Получить контрольное значение\n×",
+            "color": "rgb(255, 255, 255)"
+          },
+          {
+            "failed": true,
+            "selected": false,
+            "title": "Прервать скрипт по времени\n×",
+            "color": "rgb(245, 141, 151)"
+          },
+          {
+            "failed": true,
+            "selected": false,
+            "title": "Дождаться отсутствующего запуска\n×",
+            "color": "rgb(245, 141, 151)"
+          },
+          {
+            "failed": true,
+            "selected": true,
+            "title": "Показать диагностику Python\n×",
+            "color": "rgb(245, 141, 151)"
+          }
+        ],
+        "errorFields": 2,
+        "empty": 0,
+        "content": "Получить контрольное значение\n×\nПрервать скрипт по времени\n×\nДождаться отсутствующего запуска\n×\nПоказать диагностику Python\n×\nКод · python\nv1\nraise ValueError(\"Маркер события 319\")\nСостояние · text\nКод завершения: 1.\nОшибка · stderr · python\nTraceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\nValueError: Маркер события 319\r\n\nДополнительно",
+        "sha256": "af518383d41031331181260fc696eaf3b9780a9a60e274a6785e54606178fe2e",
+        "durationMs": 731
+      },
+      {
+        "key": "05-no-stderr",
+        "tabs": [
+          {
+            "failed": false,
+            "selected": false,
+            "title": "Получить контрольное значение\n×",
+            "color": "rgb(255, 255, 255)"
+          },
+          {
+            "failed": true,
+            "selected": false,
+            "title": "Прервать скрипт по времени\n×",
+            "color": "rgb(245, 141, 151)"
+          },
+          {
+            "failed": true,
+            "selected": false,
+            "title": "Дождаться отсутствующего запуска\n×",
+            "color": "rgb(245, 141, 151)"
+          },
+          {
+            "failed": true,
+            "selected": false,
+            "title": "Показать диагностику Python\n×",
+            "color": "rgb(245, 141, 151)"
+          },
+          {
+            "failed": true,
+            "selected": true,
+            "title": "Показать код завершения 7\n×",
+            "color": "rgb(245, 141, 151)"
+          }
+        ],
+        "errorFields": 1,
+        "empty": 0,
+        "content": "Получить контрольное значение\n×\nПрервать скрипт по времени\n×\nДождаться отсутствующего запуска\n×\nПоказать диагностику Python\n×\nПоказать код завершения 7\n×\nКод · python\nv1\nraise SystemExit(7)\nСостояние · text\nКод завершения: 7.\nДополнительно",
+        "sha256": "22e00b4d340a0728363faf4965deac4d1b4a21f438b5aa8ff542de9d28725150",
+        "durationMs": 5187
+      }
+    ],
+    "success": true,
+    "resourceSha256": "b6189ee45c2ce4a5691dd635ca01c89cb6b079e02f298ee9a5a131cf44bfcbae",
+    "browser": "160.0.8195.19"
+  },
+  "reuse": {
+    "version": "1.0.18",
+    "source": "stdio agent.mjs + Chromium iframe, official plugin resource, local host protocol",
+    "hostResults": 3,
+    "watch": [
+      {
+        "name": "native_view_wave",
+        "after": 0,
+        "error": false
+      },
+      {
+        "name": "native_view_wave",
+        "after": 0,
+        "error": false
+      },
+      {
+        "name": "native_view_wave",
+        "after": 0,
+        "error": false,
+        "revision": 1
+      },
+      {
+        "name": "native_view_wave",
+        "after": 1
+      }
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "key": "01-start",
+        "tabs": [
+          {
+            "title": "Посчитать первую партию×",
+            "failed": false
+          }
+        ],
+        "text": "Посчитать первую партию\n×\nКод · python\nv1\nprint(sum(native_values[\"цены\"]) * native_values[\"количество\"])\nВывод · text\n180\r\n\nДополнительно",
+        "boxes": [
+          "print(sum(native_values[\"цены\"]) * native_values[\"количество\"])",
+          "180"
+        ],
+        "failed": false,
+        "width": 748,
+        "windowWidth": 748,
+        "height": 189,
+        "windowHeight": 189,
+        "sha256": "9c7d1ca2c6e9b61f4d4ed180f64c3a814f769889a0ed0ddd81157c5ecefc539b"
+      },
+      {
+        "key": "02-rerun",
+        "tabs": [
+          {
+            "title": "Посчитать повторную партию×",
+            "failed": false
+          }
+        ],
+        "text": "Посчитать повторную партию\n×\nКод · python\nv1\nprint(sum(native_values[\"цены\"]) * native_values[\"количество\"])\nВывод · text\n240\r\n\nДополнительно",
+        "boxes": [
+          "print(sum(native_values[\"цены\"]) * native_values[\"количество\"])",
+          "240"
+        ],
+        "failed": false,
+        "width": 748,
+        "windowWidth": 748,
+        "height": 189,
+        "windowHeight": 189,
+        "sha256": "1398737cf887f2c31e8db66570e5fe6f443ef9b199386a0530571d593595ab98"
+      },
+      {
+        "key": "03-history",
+        "tabs": [
+          {
+            "title": "Найти расчёт по названию входа×",
+            "failed": false
+          }
+        ],
+        "text": "Найти расчёт по названию входа\n×\nВывод · text\nпартия-6b6444ad-a · v1 · python · 1 стр. · inputs цены, количество · Посчитать первую партию",
+        "boxes": [
+          "партия-6b6444ad-a · v1 · python · 1 стр. · inputs цены, количество · Посчитать первую партию"
+        ],
+        "failed": false,
+        "width": 748,
+        "windowWidth": 748,
+        "height": 98,
+        "windowHeight": 98,
+        "sha256": "723ea0ba8121a56f7691fd4e5e7175ff0e2c1b589a24982cbd2b0922db0214a4"
+      },
+      {
+        "key": "04-missing",
+        "tabs": [
+          {
+            "title": "Найти расчёт по названию входа×",
+            "failed": false
+          },
+          {
+            "title": "Проверить версию остатка×",
+            "failed": true
+          }
+        ],
+        "text": "Найти расчёт по названию входа\n×\nПроверить версию остатка\n×\nКод · python\nprint(\"never-dispatched\")\nОшибка · text\nЗначение «остаток» отсутствует в этом чате и подключении. Код не выполнялся.",
+        "boxes": [
+          "print(\"never-dispatched\")",
+          "Значение «остаток» отсутствует в этом чате и подключении. Код не выполнялся."
+        ],
+        "failed": true,
+        "width": 748,
+        "windowWidth": 748,
+        "height": 162,
+        "windowHeight": 162,
+        "sha256": "da6438c70f66e3a94469a8abbd942fb8bceff91a148bbbab084e3952b7728e27"
+      }
+    ],
+    "success": true,
+    "resourceSha256": "b6189ee45c2ce4a5691dd635ca01c89cb6b079e02f298ee9a5a131cf44bfcbae",
+    "browser": "160.0.8195.19"
+  }
+}

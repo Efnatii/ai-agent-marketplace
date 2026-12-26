@@ -15,7 +15,7 @@ SHARED = frozenset({
     "evidence/live-pairs-110.json", "evidence/live-pairs-111.json",
     "evidence/summary-live-pairs-111.json", "evidence/sdk-direct-111.json",
 })
-MANIFEST = "8d30507fb7e59caf06cafb402aee52fb0abd2f35ced6098213172f40867828a3"
+MANIFEST = "c3a7ca5bb1982bcd57e50a0ba65b276aac5dbdf5f353a11906a5ac218f8673a9"
 
 
 def checked(base, name, digest, restore_links=False):
@@ -32,7 +32,7 @@ def checked(base, name, digest, restore_links=False):
                     ref = record.encode("ascii") + b")"
                     data = data.replace(b"](../../" + ref, b"](../" + ref)
     if sha256(data).hexdigest() != digest:
-        raise ValueError("Файл не совпадает с описью 1.0.17 — " + name)
+        raise ValueError("Файл не совпадает с описью 1.0.18 — " + name)
     return data
 
 
@@ -63,7 +63,7 @@ def collect():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Проверить и собрать Native 1.0.17 для Windows x64.")
+    parser = argparse.ArgumentParser(description="Проверить и собрать Native 1.0.18 для Windows x64.")
     parser.add_argument("destination", type=Path, help="Новая папка вне репозитория")
     target = parser.parse_args().destination.resolve()
     if target.is_relative_to(REPO):
@@ -77,7 +77,7 @@ def main():
             fp.write(data)
         if out.read_bytes() != data:
             raise OSError("Ошибка записи — " + name)
-    print("Native 1.0.17. Проверено файлов", len(files))
+    print("Native 1.0.18. Проверено файлов", len(files))
     print(target)
 
 

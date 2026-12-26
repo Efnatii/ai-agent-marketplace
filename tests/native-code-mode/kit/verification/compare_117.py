@@ -67,7 +67,7 @@ def check(data=None):
     data=data if data is not None else evidence('samples-117.json')
     assert data['version']==V and data['inventory']==INV and data['clock']=='perf_counter_ns'
     assert data['failed']==[] and len(data['pairs'])==PAIR_COUNT
-    bundle={'old':E/'inventory-116.json','new':ROOT/'inventory.json'}
+    bundle={'old':E/'inventory-116.json','new':E/'inventory-117.json'}
     manifests={}
     for k,p in bundle.items():
         assert sha(p.read_bytes())==INV[k]

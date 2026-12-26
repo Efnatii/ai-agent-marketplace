@@ -69,7 +69,7 @@ async function capturePanel(name){
 }
 async function beginMotion(){
   const response=await call('Runtime.evaluate',{expression:'('+function(){
-    const log=[],longTasks=[];
+    const log=[],longTasks=[],gaps=[];
     let active=true,frames=0,previous,lastTick,maxGap=0,t0=performance.now(),peak=0,cost=0;
     const listener=new PerformanceObserver(entries=>{
       for(const item of entries.getEntries())longTasks.push([Math.round(item.startTime-t0),Math.round(item.duration)]);
@@ -83,7 +83,12 @@ async function beginMotion(){
         .map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.height>0)
         .map(r=>[r.x,r.y,r.width,r.height].map(n=>Math.round(n*4)/4));
       peak=Math.max(peak,rects.length);
-      if(lastTick!==undefined)maxGap=Math.max(maxGap,t-lastTick);
+      if(lastTick!==undefined){
+        const step=t-lastTick;
+        maxGap=Math.max(maxGap,step);
+        if(step>=40&&gaps.length<300)gaps.push({start:Math.round(lastTick-t0),end:Math.round(t-t0),ms:Math.round(step),
+          before:log.at(-1)?.rects?.length??0,after:rects.length});
+      }
       lastTick=t;
       ++frames;
       const key=JSON.stringify(rects);
@@ -92,7 +97,7 @@ async function beginMotion(){
       requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
-    return {stop(){active=false;listener.disconnect();return {frames,peak,maxGap,log,cost,longTasks,ms:performance.now()-t0}}};
+    return {stop(){active=false;listener.disconnect();return {frames,peak,maxGap,gaps,log,cost,longTasks,ms:performance.now()-t0}}};
   }.toString()+')()'});
   assert(response.result?.objectId);
   return response.result.objectId;

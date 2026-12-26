@@ -4,6 +4,7 @@ import hashlib,json,sys
 ROOT=Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode=True
 sys.path[:0]=[str(ROOT/'verification'),str(ROOT/'tests')]
+from snapshot117 import prior
 from compare_116 import NEW, OLD, ENGINE, P, check, sha, read
 from benchmark_report import measure
 
@@ -31,7 +32,7 @@ def inventory():
     for name,digest in ledger['receipts'].items():assert sha(evidence/name)==digest,name
     for name,digest in ledger['files'].items():
         saved=name in changed or (name.startswith('docs/') and 'release-' not in name)
-        path=evidence/('before-117-'+Path(name).name+'.txt') if saved else ROOT/name
+        path=evidence/('before-117-'+Path(name).name+'.txt') if saved else prior(name)
         assert sha(path)==digest,name
     # The previous release retains the original bytes of every differing file,
     # including both manifests. Identical files need only one copy in the ZIP.
@@ -41,10 +42,9 @@ def inventory():
         'native-releases/'+ENGINE+'/native-retained-output.mjs','plugin.json','prepare.py','server.mjs']
     archived={'plugins/native-code-mode/'+name:evidence/f'prior-116-{i:02}.txt'
               for i,name in enumerate(replacements,1)}
-    engine,=(ROOT/'plugins/native-code-mode/native-releases').iterdir()
     assert set(archived)<=set(bundle)
     for name,digest in bundle.items():
-        old=archived.get(name,ROOT/name.replace(ENGINE,engine.name))
+        old=archived.get(name,prior(name.replace(ENGINE,'native-2534e2d1d1263386')))
         assert sha(old)==digest,name
     for n in ('plugin.json','.codex-plugin/plugin.json'):
         assert json.loads(archived['plugins/native-code-mode/'+n].read_bytes())['version']==ledger['version']
@@ -64,7 +64,7 @@ def functional(bundle):
     for name,x in f['suites'].items():
         s=x['summary']
         assert x['ok'] and s['pass']==s['tests']==len(x['cases']) and not sum(s[n]for n in ('fail','skipped','cancelled','todo'))
-        assert x['file']==sha(ROOT/'tests'/(name+'.mjs')),name
+        assert x['file']==sha(prior('tests/'+name+'.mjs')),name
     assert [(r['action'],r['version'])for r in f['transaction']]==list(zip(
         ['start','upgrade','idempotence','rollback','candidate'],['1.0.15','1.0.16','1.0.16','1.0.15','1.0.16']))
     assert all(t['verified']and t['registered']==1 for t in f['transaction'])

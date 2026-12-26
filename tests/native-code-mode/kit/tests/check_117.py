@@ -5,6 +5,7 @@ ROOT=Path(__file__).resolve().parents[1]
 E=ROOT/'evidence'
 sys.dont_write_bytecode=True
 sys.path[:0]=[str(ROOT/'verification'),str(ROOT/'tests')]
+from snapshot117 import prior
 import compare_117 as perf
 from check_116 import TRACKED as HISTORY
 import launch_profile
@@ -24,23 +25,23 @@ TRACKED=HISTORY|{'docs/batches.md','docs/release-1.0.17.md','examples/lots-in-co
  'tests/finish_python.py','tests/finish_js.mjs','examples/price-in-code-mode.js'}
 def versions():
     ledger=read('release-117.json')
-    assert ledger['inventory']==NEW==sha(ROOT/'inventory.json') and ledger['previous']==OLD==sha(E/'inventory-116.json')
+    assert ledger['inventory']==NEW==sha(E/'inventory-117.json') and ledger['previous']==OLD==sha(E/'inventory-116.json')
     assert ledger['version']=='1.0.17' and ledger['engine']==ENGINE
     assert set(ledger['files'])==TRACKED and set(ledger['receipts'])==RECEIPTS
-    for k,d in ledger['files'].items():assert sha(ROOT/k)==d,k
+    for k,d in ledger['files'].items():assert sha(prior(k))==d,k
     for k,d in ledger['receipts'].items():assert sha(E/k)==d,k
-    inventory=perf.load(ROOT/'inventory.json')
+    inventory=perf.load(E/'inventory-117.json')
     prev=read('inventory-116.json')
     assert len(prev)==len(inventory)==93
     delta=[]
     for k,d in prev.items():
         now=k.replace(perf.ENGINE['old'],ENGINE)
-        assert sha(ROOT/now)==inventory[now],now
+        assert sha(prior(now))==inventory[now],now
         if inventory[now]!=d:delta.append(now.removeprefix(P))
     assert set(delta)=={'.codex-plugin/plugin.json','plugin.json','.mcp.json','mcp.json','agent.mjs','server.mjs','prepare.py',
         'native-releases/'+ENGINE+'/native-retained-output.mjs'},delta
     for n in ('.mcp.json','mcp.json'):
-        args=perf.load(ROOT/P/n)['mcpServers']['native_js']['args']
+        args=perf.load(prior(P+n))['mcpServers']['native_js']['args']
         start='./server.mjs' if n=='.mcp.json' else '${PLUGIN_ROOT}/server.mjs'
         assert args==['--max-semi-space-size=8',start]
     m=read('marketplace-local117.json')
@@ -98,7 +99,7 @@ def functional(f,inventory):
     for name,x in f['suites'].items():
         s=x['summary']
         assert x['ok'] and s['pass']==s['tests']==len(x['cases']) and not sum(s[n]for n in ('fail','skipped','cancelled','todo'))
-        assert x['file']==sha(ROOT/'tests'/(name+'.mjs')),name
+        assert x['file']==sha(prior('tests/'+name+'.mjs')),name
     assert [(r['action'],r['version'])for r in f['transaction']]==list(zip(
         ['start','upgrade','idempotence','rollback','candidate'],['1.0.16','1.0.17','1.0.17','1.0.16','1.0.17']))
     assert all(t['verified']and t['registered']==1 for t in f['transaction'])
