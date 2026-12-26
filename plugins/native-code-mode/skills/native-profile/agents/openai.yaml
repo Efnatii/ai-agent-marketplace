@@ -1,0 +1,7 @@
+interface:
+  display_name: "Измерить выполнение"
+  short_description: "Измерить запуск, очередь и исполнение Native"
+  default_prompt: "Используй $native-profile и измерь задержку первого и повторного запроса."
+
+policy:
+  allow_implicit_invocation: false

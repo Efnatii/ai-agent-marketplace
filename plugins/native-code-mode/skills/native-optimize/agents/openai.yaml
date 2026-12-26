@@ -1,0 +1,7 @@
+interface:
+  display_name: "Оптимизировать вызовы"
+  short_description: "Найти ожидания и повторные чтения в Native"
+  default_prompt: "Используй $native-optimize и найди повторные чтения в моём расчёте."
+
+policy:
+  allow_implicit_invocation: false

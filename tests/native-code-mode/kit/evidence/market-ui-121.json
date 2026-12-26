@@ -1,0 +1,1049 @@
+{
+  "inventory": "d507b91f97fab103f0d7cac7e0324926883b337e29a351576a94cbbf660ef8b7",
+  "plugin_files": 173,
+  "engine": "native-9173d79a7d9eb094",
+  "executable": "0d0cb3591ac6660f577044df828e2238520f6ef6c2c7dc1632d94835a72360cc",
+  "host": "Codex Desktop",
+  "market": "local",
+  "method": "WinTab 0.46.0 PrintWindow + same-window CDP DOM and PNG, isolated instance; offline App Server fixture",
+  "focus_preserved_at_launch": true,
+  "different_desktop": true,
+  "closed": true,
+  "restored": true,
+  "live_model": false,
+  "threads": 24,
+  "calls": 68,
+  "deliberate_failures": 3,
+  "captures": 43,
+  "unique_actions": 40,
+  "interactive": 8,
+  "cases": {
+    "table": {
+      "sample": "table-view",
+      "calls": 1,
+      "failures": 0,
+      "shown": true
+    },
+    "pdf": {
+      "sample": "pdf-view",
+      "calls": 1,
+      "failures": 0,
+      "shown": true
+    },
+    "gallery": {
+      "sample": "gallery-view",
+      "calls": 1,
+      "failures": 0,
+      "shown": true
+    },
+    "timeline": {
+      "sample": "timeline-view",
+      "calls": 1,
+      "failures": 0,
+      "shown": true
+    },
+    "diff": {
+      "sample": "diff-view",
+      "calls": 1,
+      "failures": 0,
+      "shown": true
+    },
+    "err": {
+      "sample": "err-view",
+      "calls": 1,
+      "failures": 0,
+      "shown": true
+    },
+    "mesh": {
+      "sample": "mesh-view",
+      "calls": 1,
+      "failures": 0,
+      "shown": true
+    },
+    "tree": {
+      "sample": "tree-view",
+      "calls": 1,
+      "failures": 0,
+      "shown": true
+    },
+    "trace": {
+      "sample": "trace-view",
+      "calls": 1,
+      "failures": 0,
+      "shown": true
+    },
+    "plan": {
+      "sample": "plan-view",
+      "calls": 1,
+      "failures": 0,
+      "shown": true
+    },
+    "source": {
+      "sample": "source-view",
+      "calls": 1,
+      "failures": 0,
+      "shown": true
+    },
+    "quote": {
+      "sample": "quote-view",
+      "calls": 1,
+      "failures": 0,
+      "shown": true
+    },
+    "book": {
+      "sample": "book-view",
+      "calls": 1,
+      "failures": 0,
+      "shown": true
+    },
+    "history": {
+      "sample": "history-repeat",
+      "calls": 36,
+      "failures": 0,
+      "shown": true
+    },
+    "batch": {
+      "sample": "batch-view",
+      "calls": 4,
+      "failures": 0,
+      "shown": true
+    },
+    "work": {
+      "sample": "work-view",
+      "calls": 1,
+      "failures": 0,
+      "shown": true
+    },
+    "located": {
+      "sample": "located-view",
+      "calls": 2,
+      "failures": 1,
+      "shown": true
+    },
+    "saved": {
+      "sample": "saved-repeat",
+      "calls": 2,
+      "failures": 1,
+      "shown": true
+    },
+    "silent": {
+      "sample": "silent-view",
+      "calls": 1,
+      "failures": 0,
+      "shown": true
+    },
+    "wait": {
+      "sample": "wait-view",
+      "calls": 2,
+      "failures": 0,
+      "shown": true
+    },
+    "sql": {
+      "sample": "sql-view",
+      "calls": 1,
+      "failures": 0,
+      "shown": true
+    },
+    "revision": {
+      "sample": "revision-repeat",
+      "calls": 2,
+      "failures": 0,
+      "shown": true
+    },
+    "tail": {
+      "sample": "tail-repeat",
+      "calls": 3,
+      "failures": 0,
+      "shown": true
+    }
+  },
+  "unrendered": {
+    "negative": "Standard activity, no WebView supplied on a lone failing MCP call"
+  },
+  "history": [
+    {
+      "opened": "history-view",
+      "new_during_observation": 1,
+      "observed_ms": 3085,
+      "outer_webviews": 20
+    },
+    {
+      "opened": "history-repeat",
+      "new_during_observation": 0,
+      "observed_ms": 2997,
+      "outer_webviews": 10
+    }
+  ],
+  "desktop_table_rows": 9,
+  "output": {
+    "num_bytes": 65,
+    "sha256": "f5860c180eab0b69af0133323922c429a2f686aba1cd51fb02d647c719e30bb2",
+    "last": "QF500"
+  },
+  "source_edit": [
+    30,
+    45
+  ],
+  "quote_minor": 822130,
+  "screen": [
+    1280,
+    820
+  ],
+  "frames": {
+    "batch-repeat": {
+      "png": "88e6babb5368e9d6f3f5a5d812148d50251206aa9c4bb45ed8627e0e789185ef",
+      "visible": 1,
+      "tabs": 5,
+      "frameHeight": 216,
+      "samples": 79,
+      "visibleHeights": [
+        [
+          365
+        ],
+        [],
+        [
+          216
+        ]
+      ],
+      "frames": [
+        28
+      ],
+      "interaction": false
+    },
+    "batch-tab0": {
+      "png": "c835551e5b87326cf3a8b5b2eb0c772420c98f05a5293dda6bd18d47c0a3c2c6",
+      "visible": 1,
+      "tabs": 5,
+      "frameHeight": 580,
+      "samples": 52,
+      "visibleHeights": [
+        [
+          216
+        ],
+        [
+          92
+        ],
+        [
+          580
+        ]
+      ],
+      "frames": [
+        29
+      ],
+      "interaction": true
+    },
+    "batch-view": {
+      "png": "deebacd46b2ce0bea8502732ce9ec74fc0ccda1a15c91aacb9f06611aef31e26",
+      "visible": 1,
+      "tabs": 5,
+      "frameHeight": 216,
+      "samples": 136,
+      "visibleHeights": [
+        [
+          200
+        ],
+        [],
+        [
+          200
+        ],
+        [
+          216
+        ]
+      ],
+      "frames": [
+        1
+      ],
+      "interaction": false
+    },
+    "book-view": {
+      "png": "eb5efeb29dcdc9c47aee84bcb5073f9e7c291ebd6f6a00bb6e42732ccad2e05f",
+      "visible": 1,
+      "tabs": 2,
+      "frameHeight": 348,
+      "samples": 74,
+      "visibleHeights": [
+        [
+          325
+        ],
+        [],
+        [
+          200
+        ],
+        [
+          348
+        ]
+      ],
+      "frames": [
+        12
+      ],
+      "interaction": false
+    },
+    "diff-view": {
+      "png": "0a63ccf343b4ac0a4d5dc69307d83150fb47548918423bb0386f280a55621ab1",
+      "visible": 1,
+      "tabs": 2,
+      "frameHeight": 141,
+      "samples": 75,
+      "visibleHeights": [
+        [
+          220
+        ],
+        [],
+        [
+          200
+        ],
+        [
+          141
+        ]
+      ],
+      "frames": [
+        17
+      ],
+      "interaction": false
+    },
+    "err-view": {
+      "png": "1dfed753297fa049b936f880e22c897ea01987b5ca94e53f8e29ba7bec990e40",
+      "visible": 1,
+      "tabs": 2,
+      "frameHeight": 182,
+      "samples": 76,
+      "visibleHeights": [
+        [
+          141
+        ],
+        [],
+        [
+          200
+        ],
+        [
+          182
+        ]
+      ],
+      "frames": [
+        18
+      ],
+      "interaction": false
+    },
+    "gallery-view": {
+      "png": "d69bae06acec9479bd0bce8e2f4ba802c5b6ec5275a87b36c16c3bc8c7643e45",
+      "visible": 1,
+      "tabs": 2,
+      "frameHeight": 422,
+      "samples": 74,
+      "visibleHeights": [
+        [
+          422
+        ],
+        [],
+        [
+          200
+        ],
+        [
+          422
+        ]
+      ],
+      "frames": [
+        15
+      ],
+      "interaction": false
+    },
+    "history-repeat": {
+      "png": "b24b61b5b775312ef82f61abd010c54b378795f7abae0c3a6154cc1e6582d316",
+      "visible": 1,
+      "tabs": 35,
+      "frameHeight": 216,
+      "samples": 81,
+      "visibleHeights": [
+        [
+          126
+        ],
+        [
+          200
+        ],
+        [
+          216
+        ]
+      ],
+      "frames": [
+        9
+      ],
+      "interaction": false
+    },
+    "history-tab34": {
+      "png": "b3d055e5cedef18e6498773f1248984e97c268a24ffd00fe9ff8fcdce6cf2460",
+      "visible": 1,
+      "tabs": 35,
+      "frameHeight": 216,
+      "samples": 44,
+      "visibleHeights": [
+        [
+          216
+        ]
+      ],
+      "frames": [
+        35
+      ],
+      "interaction": true
+    },
+    "history-view": {
+      "png": "b3d055e5cedef18e6498773f1248984e97c268a24ffd00fe9ff8fcdce6cf2460",
+      "visible": 1,
+      "tabs": 35,
+      "frameHeight": 216,
+      "samples": 77,
+      "visibleHeights": [
+        [
+          235
+        ],
+        [],
+        [
+          216
+        ]
+      ],
+      "frames": [
+        34
+      ],
+      "interaction": false
+    },
+    "located-view": {
+      "png": "5df387a5fc43bb2eb004bfc3ac348a22b8cf11b93501bbdd5005d95632dd9d4a",
+      "visible": 1,
+      "tabs": 3,
+      "frameHeight": 184,
+      "samples": 80,
+      "visibleHeights": [
+        [
+          318
+        ],
+        [],
+        [
+          200
+        ],
+        [
+          184
+        ]
+      ],
+      "frames": [
+        4
+      ],
+      "interaction": false
+    },
+    "mesh-view": {
+      "png": "780baaa4f13e27b4bdf62a84ba47c35022ac987fc884174e70936c8c40911cf6",
+      "visible": 1,
+      "tabs": 2,
+      "frameHeight": 483,
+      "samples": 74,
+      "visibleHeights": [
+        [
+          182
+        ],
+        [],
+        [
+          200
+        ],
+        [
+          482
+        ],
+        [
+          483
+        ]
+      ],
+      "frames": [
+        19
+      ],
+      "interaction": false
+    },
+    "negative-detail": {
+      "png": "e65f1a01a7ecb97cc12d93f5e1506c80ec660914643a6ebeee6470269dd2d1da",
+      "visible": 0,
+      "tabs": 0,
+      "frameHeight": null,
+      "samples": 40,
+      "visibleHeights": [
+        []
+      ],
+      "frames": [
+        37
+      ],
+      "interaction": false
+    },
+    "negative-item": {
+      "png": "e65f1a01a7ecb97cc12d93f5e1506c80ec660914643a6ebeee6470269dd2d1da",
+      "visible": 0,
+      "tabs": 0,
+      "frameHeight": null,
+      "samples": 40,
+      "visibleHeights": [
+        []
+      ],
+      "frames": [
+        38
+      ],
+      "interaction": false
+    },
+    "negative-view": {
+      "png": "cc6e19f74d339c27ba0665b0170a035df08c9ba5a5bd9e5bb4f3f7bc14d9b74a",
+      "visible": 0,
+      "tabs": 0,
+      "frameHeight": null,
+      "samples": 389,
+      "visibleHeights": [
+        [
+          216
+        ],
+        []
+      ],
+      "frames": [
+        36
+      ],
+      "interaction": false
+    },
+    "pdf-view": {
+      "png": "38e74dabeac533261bcc35d4c3c1e49f8e313e2827468cbef6474daa392b1905",
+      "visible": 1,
+      "tabs": 2,
+      "frameHeight": 422,
+      "samples": 77,
+      "visibleHeights": [
+        [
+          254
+        ],
+        [],
+        [
+          200
+        ],
+        [
+          421
+        ],
+        [
+          422
+        ]
+      ],
+      "frames": [
+        14
+      ],
+      "interaction": false
+    },
+    "plan-view": {
+      "png": "77626faf0542077cd731ea6a76c9a10ec728320fd99fa8728884a690e8d8831c",
+      "visible": 1,
+      "tabs": 2,
+      "frameHeight": 242,
+      "samples": 76,
+      "visibleHeights": [
+        [
+          198
+        ],
+        [],
+        [
+          200
+        ],
+        [
+          242
+        ]
+      ],
+      "frames": [
+        22
+      ],
+      "interaction": false
+    },
+    "quote-view": {
+      "png": "60266bf8343247711f62e5f0055fd56b25be6f7f978c56ad58d43055ff5098d7",
+      "visible": 1,
+      "tabs": 2,
+      "frameHeight": 325,
+      "samples": 74,
+      "visibleHeights": [
+        [
+          318
+        ],
+        [],
+        [
+          200
+        ],
+        [
+          325
+        ]
+      ],
+      "frames": [
+        11
+      ],
+      "interaction": false
+    },
+    "revision-repeat": {
+      "png": "de2556d4656b10e921374fcd648f01228594c54babcbf0d2aa7c8a45f1695023",
+      "visible": 1,
+      "tabs": 3,
+      "frameHeight": 254,
+      "samples": 79,
+      "visibleHeights": [
+        [
+          188
+        ],
+        [],
+        [
+          254
+        ],
+        [
+          253
+        ],
+        [
+          254
+        ]
+      ],
+      "frames": [
+        32
+      ],
+      "interaction": false
+    },
+    "revision-tab1": {
+      "png": "9d9c0d28ae5a89bbad21efb60906713767d86bb08ff0f502348439cd016d1a5c",
+      "visible": 1,
+      "tabs": 3,
+      "frameHeight": 235,
+      "samples": 49,
+      "visibleHeights": [
+        [
+          254
+        ],
+        [
+          235
+        ]
+      ],
+      "frames": [
+        33
+      ],
+      "interaction": true
+    },
+    "revision-tab2": {
+      "png": "dbb01f40ea872b8e9df9cc23caf29a7d67fc2f5567f424fa743c4f750d42984a",
+      "visible": 1,
+      "tabs": 3,
+      "frameHeight": 254,
+      "samples": 44,
+      "visibleHeights": [
+        [
+          235
+        ],
+        [
+          254
+        ]
+      ],
+      "frames": [
+        43
+      ],
+      "interaction": true
+    },
+    "revision-view": {
+      "png": "0a4d222ceb558bb598974b84b4ea03b4f2ffb63b16fc7dfd15e8a7eaf29ff8d5",
+      "visible": 1,
+      "tabs": 3,
+      "frameHeight": 235,
+      "samples": 82,
+      "visibleHeights": [
+        [
+          349
+        ],
+        [
+          235
+        ]
+      ],
+      "frames": [
+        2,
+        42
+      ],
+      "interaction": false
+    },
+    "saved-repeat": {
+      "png": "7e659894a1e238bb3d9b7f8366c4cd483caa89f88a0a5ea013858bbfc478be07",
+      "visible": 1,
+      "tabs": 2,
+      "frameHeight": 318,
+      "samples": 82,
+      "visibleHeights": [
+        [
+          216
+        ],
+        [
+          318
+        ]
+      ],
+      "frames": [
+        10
+      ],
+      "interaction": false
+    },
+    "silent-view": {
+      "png": "a8cee880a3d7606973b26c802cd5dd0c1a7f8647cc833dd299a3d7ce769c9712",
+      "visible": 1,
+      "tabs": 2,
+      "frameHeight": 216,
+      "samples": 73,
+      "visibleHeights": [
+        [
+          254
+        ],
+        [],
+        [
+          200
+        ],
+        [
+          216
+        ]
+      ],
+      "frames": [
+        3
+      ],
+      "interaction": false
+    },
+    "source-expand": {
+      "png": "1ae35458b646ba82d7c22dfdcfa1f7d126d203e5aad9cc3ad4d1984855a92f14",
+      "visible": 1,
+      "tabs": 2,
+      "frameHeight": 188,
+      "samples": 45,
+      "visibleHeights": [
+        [
+          126
+        ],
+        [
+          188
+        ]
+      ],
+      "frames": [
+        31
+      ],
+      "interaction": true
+    },
+    "source-repeat": {
+      "png": "38aad0eceea6a2907d4cd5a3395e05f1c07baf0cc3fa1bc29fc7525aba4a2a57",
+      "visible": 1,
+      "tabs": 2,
+      "frameHeight": 126,
+      "samples": 78,
+      "visibleHeights": [
+        [
+          580
+        ],
+        [],
+        [
+          126
+        ]
+      ],
+      "frames": [
+        30
+      ],
+      "interaction": false
+    },
+    "source-view": {
+      "png": "39a5aa11bc7f8bf4252177d364eb42736135c8de872de3b4da273a23d2c5e153",
+      "visible": 1,
+      "tabs": 2,
+      "frameHeight": 126,
+      "samples": 77,
+      "visibleHeights": [
+        [
+          251
+        ],
+        [],
+        [
+          200
+        ],
+        [
+          125
+        ],
+        [
+          126
+        ]
+      ],
+      "frames": [
+        8
+      ],
+      "interaction": false
+    },
+    "sql-view": {
+      "png": "0f0a555af10641fb0c9514c58469f31c19aa632e5edd0cbc8f655b6f1fa0294a",
+      "visible": 1,
+      "tabs": 2,
+      "frameHeight": 251,
+      "samples": 72,
+      "visibleHeights": [
+        [
+          365
+        ],
+        [],
+        [
+          200
+        ],
+        [
+          251
+        ]
+      ],
+      "frames": [
+        7
+      ],
+      "interaction": false
+    },
+    "table-view": {
+      "png": "4ec9b29cce8491f3389a4dc19e2722669eadc99c284fec0594f82b1ea96ce95e",
+      "visible": 1,
+      "tabs": 2,
+      "frameHeight": 424,
+      "samples": 77,
+      "visibleHeights": [
+        [
+          242
+        ],
+        [],
+        [
+          200
+        ],
+        [
+          424
+        ]
+      ],
+      "frames": [
+        23
+      ],
+      "interaction": false
+    },
+    "tail-expand": {
+      "png": "3f06ec4376e9a2964162d970042a059481ef53696b210a7a6fa64a0c9e4945de",
+      "visible": 1,
+      "tabs": 4,
+      "frameHeight": 349,
+      "samples": 44,
+      "visibleHeights": [
+        [
+          111
+        ],
+        [
+          146
+        ],
+        [
+          349
+        ]
+      ],
+      "frames": [
+        41
+      ],
+      "interaction": true
+    },
+    "tail-repeat": {
+      "png": "e86fc50e8821156d63ba8f4cf64557ab9c1d1af7d17f935f84092c9b6a375c5f",
+      "visible": 1,
+      "tabs": 4,
+      "frameHeight": 365,
+      "samples": 80,
+      "visibleHeights": [
+        [
+          424
+        ],
+        [],
+        [
+          365
+        ]
+      ],
+      "frames": [
+        24
+      ],
+      "interaction": false
+    },
+    "tail-tab3": {
+      "png": "c76732b593f98bd4f976b8b02e05b4d1d867cbc9fbe0610e9e76a0028442900f",
+      "visible": 1,
+      "tabs": 4,
+      "frameHeight": 111,
+      "samples": 45,
+      "visibleHeights": [
+        [
+          111
+        ]
+      ],
+      "frames": [
+        25,
+        40
+      ],
+      "interaction": true
+    },
+    "tail-view": {
+      "png": "c76732b593f98bd4f976b8b02e05b4d1d867cbc9fbe0610e9e76a0028442900f",
+      "visible": 1,
+      "tabs": 4,
+      "frameHeight": 111,
+      "samples": 82,
+      "visibleHeights": [
+        [],
+        [
+          111
+        ]
+      ],
+      "frames": [
+        5,
+        39
+      ],
+      "interaction": false
+    },
+    "timeline-view": {
+      "png": "d0a7962159e56c4452ee258061e3fae612546ce7f42c0a3e238a2ea499d751b0",
+      "visible": 1,
+      "tabs": 2,
+      "frameHeight": 220,
+      "samples": 81,
+      "visibleHeights": [
+        [
+          422
+        ],
+        [],
+        [
+          200
+        ],
+        [
+          219
+        ],
+        [
+          220
+        ]
+      ],
+      "frames": [
+        16
+      ],
+      "interaction": false
+    },
+    "trace-view": {
+      "png": "bdcfdbc72074d2671440cb2014146b0f54d24a2c091ea4c2eb8379fa0df346db",
+      "visible": 1,
+      "tabs": 2,
+      "frameHeight": 198,
+      "samples": 77,
+      "visibleHeights": [
+        [
+          168
+        ],
+        [],
+        [
+          200
+        ],
+        [
+          197
+        ],
+        [
+          198
+        ]
+      ],
+      "frames": [
+        21
+      ],
+      "interaction": false
+    },
+    "tree-view": {
+      "png": "a39cc653b793b4ec71fb850ad82826f0fe7cb20c4e333b1c5d2f062655aca8fd",
+      "visible": 1,
+      "tabs": 2,
+      "frameHeight": 168,
+      "samples": 74,
+      "visibleHeights": [
+        [
+          483
+        ],
+        [],
+        [
+          200
+        ],
+        [
+          121
+        ],
+        [
+          168
+        ]
+      ],
+      "frames": [
+        20
+      ],
+      "interaction": false
+    },
+    "wait-repeat": {
+      "png": "d869a9fc03ed33a48b9e5b9b61f6a34a8b72089c1494edcffe981c42df5463b4",
+      "visible": 1,
+      "tabs": 3,
+      "frameHeight": 365,
+      "samples": 397,
+      "visibleHeights": [
+        [
+          111
+        ],
+        [],
+        [
+          365
+        ]
+      ],
+      "frames": [
+        26
+      ],
+      "interaction": false
+    },
+    "wait-tab2": {
+      "png": "d869a9fc03ed33a48b9e5b9b61f6a34a8b72089c1494edcffe981c42df5463b4",
+      "visible": 1,
+      "tabs": 3,
+      "frameHeight": 365,
+      "samples": 48,
+      "visibleHeights": [
+        [
+          365
+        ]
+      ],
+      "frames": [
+        27
+      ],
+      "interaction": true
+    },
+    "wait-view": {
+      "png": "7c18228d34884e6e496ef549a0148e766a52dfcfc6ad84bb8cb59c2c436a8696",
+      "visible": 1,
+      "tabs": 3,
+      "frameHeight": 365,
+      "samples": 389,
+      "visibleHeights": [
+        [
+          365
+        ],
+        [],
+        [
+          200
+        ],
+        [
+          365
+        ]
+      ],
+      "frames": [
+        6
+      ],
+      "interaction": false
+    },
+    "work-view": {
+      "png": "5e7fe5962cee31342062552d21c56394d7408d9e0d58441b5b51ae22086b7922",
+      "visible": 1,
+      "tabs": 2,
+      "frameHeight": 254,
+      "samples": 74,
+      "visibleHeights": [
+        [
+          348
+        ],
+        [],
+        [
+          200
+        ],
+        [
+          254
+        ]
+      ],
+      "frames": [
+        13
+      ],
+      "interaction": false
+    }
+  }
+}

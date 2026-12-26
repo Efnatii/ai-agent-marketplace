@@ -1,0 +1,7 @@
+interface:
+  display_name: "Проверить Native"
+  short_description: "Проверить функцию и воспроизвести отказ Native"
+  default_prompt: "Используй $native-test и воспроизведи ошибку на отдельной версии рецепта."
+
+policy:
+  allow_implicit_invocation: false

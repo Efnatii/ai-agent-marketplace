@@ -1,0 +1,7 @@
+interface:
+  display_name: "Диагностика Native"
+  short_description: "Проверить среды, библиотеки и доступность MCP"
+  default_prompt: "Используй $native-doctor и проверь, почему не запускается Python."
+
+policy:
+  allow_implicit_invocation: false

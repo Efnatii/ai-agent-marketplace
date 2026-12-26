@@ -47,14 +47,14 @@ def exercise(cli,profile,dest,marketplace='native-local'):
             if previous:assert tid==previous
             assert h['sandbox']['type']=='readOnly' and h['approvalPolicy']=='never'
             native=[r for r in rpc.catalog(tid) if r['name']=='native_js']
-            assert len(native)==1 and set(native[0]['tools']['js']['inputSchema']['properties']['language']['enum'])=={'python','powershell','bun'}
+            assert len(native)==1 and set(native[0]['tools']['js']['inputSchema']['properties']['language']['enum'])=={'python','powershell','bun','sql','csharp','c','cpp','rust','julia','r','matlab','octave','lua','wasm'}
             skills=rpc.rpc('skills/list',dict(cwds=[str(work)],forceReload=True))['data']
             loaded=[z for d in skills for z in d['skills'] if z['name'].split(':')[-1]=='native-execution' and z.get('enabled')]
             assert len(loaded)==1 and loaded[0]['name']=='native-code-mode:native-execution'
             registered=Path(loaded[0]['path']).resolve(strict=True)
             assert registered.is_relative_to(profile/'plugins/cache'/marketplace/'native-code-mode')
             assert sha(registered.read_bytes())==sha((Path(__file__).resolve().parents[1]/'plugins/native-code-mode/skills/native-execution/SKILL.md').read_bytes())
-            evidence['controls'].append(dict(thread=tid,tools=sorted(native[0]['tools']),skillCount=len(loaded),skillPlugin=[z.get('path','').endswith('SKILL.md') and 'native-code-mode' in z['path'] for z in loaded],sandbox=h['sandbox']['type'],source=h['thread']['source']))
+            evidence['controls'].append(dict(thread=tid,tools=sorted(native[0]['tools']),languages=sorted(native[0]['tools']['js']['inputSchema']['properties']['language']['enum']),skillCount=len(loaded),skillPlugin=[z.get('path','').endswith('SKILL.md') and 'native-code-mode' in z['path'] for z in loaded],sandbox=h['sandbox']['type'],source=h['thread']['source']))
             return tid
         def step(tid,tag,kind):
             ops=define(tag) if kind=='new' else reference()

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Продолжить расчёт"
+  short_description: "Возобновить проверенные этапы после сбоя"
+  default_prompt: "Используй $native-resume и восстанови расчёт с первого незавершённого шага."
+
+policy:
+  allow_implicit_invocation: false

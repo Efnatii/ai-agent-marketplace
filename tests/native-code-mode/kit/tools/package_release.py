@@ -14,8 +14,8 @@ def payload(root=ROOT):
     rel=install.REL
     catalog=install.load(root/'inventory.json')
     install.validate(root,catalog)
-    from check_120 import verify, TRACKED, RECEIPTS
-    from snapshot119 import previous, check
+    from check_121 import verify, TRACKED, RECEIPTS
+    from snapshot120 import previous, check
     check(root)
     verify(root)
     # Only files already shipped and individually pinned additions. Never scan work or profile.
@@ -23,7 +23,7 @@ def payload(root=ROOT):
     paths.update(catalog)
     paths.update(TRACKED)
     paths.update('evidence/'+n for n in RECEIPTS)
-    paths.add('evidence/release-120.json')
+    paths.add('evidence/release-121.json')
     require('docs/acceptance.md' in paths,'Нет таблицы приёмки')
     files={}
     for name in sorted(paths):

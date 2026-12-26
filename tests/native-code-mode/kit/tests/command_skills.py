@@ -9,7 +9,7 @@ def verify(profile,work,origin="native-local"):
     folder=root/component/'skills'
     installed=profile/'plugins/cache'/origin/'native-code-mode'/install.load(root/component/'plugin.json')['version']
     expected={s.name:s for s in folder.iterdir()if (s/'SKILL.md').is_file()}
-    assert set(expected)=={'native-'+name for name in 'execution edit env find install jobs link mod read settings'.split()}
+    assert set(expected)=={'native-'+name for name in 'execution edit env find install jobs link mod read settings compare cost doctor export index optimize profile query recipe resume test trace'.split()}
     cfg=install.read(profile/'config.toml')
     cli=install.prepare.resolve_tools()/'codex.exe'
     instance=Live(cli,profile,work)
@@ -52,9 +52,9 @@ def verify(profile,work,origin="native-local"):
 if __name__=='__main__':
     assert __debug__
     mode=sys.argv[1]
-    assert mode in ('demo','working','local120','remote120')
+    assert mode in ('demo','working','local121','remote121')
     origin='native-local' if mode in ('demo','working') else 'efnatii-ai-agent-marketplace'
-    desk=root/'work'/('desktop-plugin' if mode=='demo' else 'mp-'+mode)
+    desk=root/'work'/('desktop-121' if mode=='demo' else 'mp-'+mode)
     test=Path(os.environ.get('CODEX_HOME')or Path.home()/'.codex') if mode=='working' else desk/'codex'
     out=Path(sys.argv[2]); assert not out.exists() and (test/'config.toml').is_file()
     result=verify(test,root if mode=='working'else desk/'Задания',origin)

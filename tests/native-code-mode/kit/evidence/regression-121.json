@@ -1,0 +1,916 @@
+{
+  "inventory": "d507b91f97fab103f0d7cac7e0324926883b337e29a351576a94cbbf660ef8b7",
+  "real_app_server": true,
+  "driver": "fixed local responses",
+  "model_calls": 0,
+  "node": {
+    "architecture": {
+      "tests": 12,
+      "file": "07292f3c27cb2fc1ade2999801dc0192b4097b530d0ffa72df0c9d8d2ffbd190"
+    },
+    "contract": {
+      "tests": 10,
+      "file": "37d175425e93d4a94c31dfdc55c0ced8589f2f7f2ba3681ba204f0082750d804"
+    },
+    "node-input": {
+      "tests": 27,
+      "file": "a6c0fd9246aa13e7028b7f13ed445c228f0089dd1569091a9118d9243c8d0edf"
+    },
+    "source-edits": {
+      "tests": 12,
+      "file": "0a925c3fd6066a6b38398011fc586c6616cb04e609607b398886f791ca281de3"
+    },
+    "lifecycle": {
+      "tests": 10,
+      "file": "25fd2abbec678f0162327ef798dff916e2370cfb8e1c93a185300b4e67ea27f0"
+    },
+    "continuations": {
+      "tests": 8,
+      "file": "71f5a1d436815b7d1f2a4d3cfe182ceb794e3e8c6e4ec10bf4a7dd70fe12fd04"
+    },
+    "first-failure": {
+      "tests": 7,
+      "file": "62dffc5febcce067617b212d7bae5bd2d2b35521989730c37a2a1cd82a0a1174"
+    },
+    "efficiency": {
+      "tests": 11,
+      "file": "d964fe83d936672eb4a9d7ff0078063e466539df6436276c3a49372a8f109ddb"
+    },
+    "input-reuse": {
+      "tests": 14,
+      "file": "ce2c138ee4e5a858a18d9c6f1f9706d7ddb1f029e516007e03642b57d96931e5"
+    },
+    "archive-accounting": {
+      "tests": 11,
+      "file": "1d3270c63b64eace4b53fe78a2e91236b0bf654e238bc0fe3398c2024c7f5bf6"
+    },
+    "source-capacity": {
+      "tests": 5,
+      "file": "a5f3ecdd9f477a4fb9e4de0fac07eb7ef02f5abea773c8ee0790d7a3284a0e7e"
+    },
+    "value-parts": {
+      "tests": 11,
+      "file": "5e7c52c43e95124ec5b28d417b3e9330bfb5e669b3e2606ddf6e68584f93bfa0"
+    },
+    "batch-observation": {
+      "tests": 12,
+      "file": "f290c61bd877a68ea2d836bf63063dfdbc00a212fb4ed645d9fd55125ec7f772"
+    },
+    "package-catalog": {
+      "tests": 8,
+      "file": "23c5804b212f1c67e7bced9c4e284cb6e5bd2af31b007dfbe26e82772ae4cf86"
+    },
+    "catalog-batch": {
+      "tests": 7,
+      "file": "113d2e335a54390b2c592ee466c1c263413ef29c293f9b702d4c901781465d2e"
+    },
+    "archive-initial": {
+      "tests": 3,
+      "file": "1755fc1abef490402dc221edd16e73f26ff2ce7d40e7deae7446be07dd8e3a36"
+    },
+    "flow": {
+      "tests": 8,
+      "file": "93ff753dd2c08d0eefe707bac34825b18369222822b4342d2a4e13c4f76afdf8"
+    },
+    "window_grants": {
+      "tests": 4,
+      "file": "2573b9c450454c356bc8208fcce690f5f7725d3cf94fd87c112e99f11dabc7a0"
+    }
+  },
+  "python": {
+    "workbench": {
+      "tests": 15,
+      "file": "8527989b7e8a792f0ca193bdb5cd7aca2994c35800360c635f631dcbd48990b1",
+      "receipt": "c8a551f56aef69aabf9676a0d4980540ee7a94f476a3649a48b1ef7ff87afede"
+    },
+    "documents_121": {
+      "tests": 9,
+      "file": "fb3e7f27577578943f37b096bd3b450096b0383f29d93d5cf9c1b77c6fee1630",
+      "receipt": "90e92adec45c9c9059d747de5400c677b06f74735bae12bfa071b4fd7194fef7"
+    },
+    "recipes_121": {
+      "tests": 8,
+      "file": "89455bc7cbe7487899c255647374188e52b4711e2b36a28b3c16d8bce8ac1834",
+      "receipt": "49f2f91e6ae6def0270bfc42ef484320e5d04d039910b19eb32723adc8526f4f"
+    }
+  },
+  "languages": {
+    "octave": [
+      "completed"
+    ],
+    "julia": [
+      "completed"
+    ],
+    "matlab": [
+      "completed"
+    ],
+    "csharp": [
+      "completed",
+      "completed",
+      "failed",
+      "completed"
+    ],
+    "c": [
+      "completed"
+    ],
+    "cpp": [
+      "completed"
+    ],
+    "rust": [
+      "completed"
+    ],
+    "r": [
+      "completed"
+    ],
+    "lua": [
+      "completed"
+    ],
+    "wasm": [
+      "completed"
+    ]
+  },
+  "binary": {
+    "writers": [
+      "Python",
+      "Node",
+      "Bun"
+    ],
+    "readers": [
+      "Python",
+      "Node",
+      "Bun"
+    ],
+    "kinds": [
+      "arrow",
+      "parquet"
+    ],
+    "rows": 10003,
+    "return_rows": 3,
+    "return_arrow": "583276953f26048633156d88b186affec8ff579a6c02e76bce20ea9dbf64a62f"
+  },
+  "sdk": {
+    "policy": "workspace-read-v1",
+    "tests": {
+      "python": {
+        "integration": "mcp",
+        "version": "1.30.0",
+        "windows": 7,
+        "states": [
+          "completed",
+          "failed",
+          "unavailable"
+        ],
+        "sha256": "a329d15d94d57a78e400b96a75433e0297c8f4f0d8a2910ed9908aca96dae7ca",
+        "catalog": true,
+        "bytes": 48640
+      },
+      "node": {
+        "integration": "@modelcontextprotocol/sdk",
+        "version": "1.32.2",
+        "windows": 7,
+        "states": [
+          "completed",
+          "failed",
+          "unavailable"
+        ],
+        "sha256": "a329d15d94d57a78e400b96a75433e0297c8f4f0d8a2910ed9908aca96dae7ca",
+        "catalog": true,
+        "bytes": 48640
+      }
+    }
+  },
+  "install": [
+    {
+      "action": "start",
+      "version": "1.0.20",
+      "engine": "native-81f49bcd3a90e39e",
+      "verified": 125,
+      "registered": 1
+    },
+    {
+      "action": "upgrade",
+      "version": "1.0.21",
+      "engine": "native-9173d79a7d9eb094",
+      "verified": 174,
+      "registered": 1
+    },
+    {
+      "action": "idempotence",
+      "version": "1.0.21",
+      "engine": "native-9173d79a7d9eb094",
+      "verified": 174,
+      "registered": 1
+    },
+    {
+      "action": "rollback",
+      "version": "1.0.20",
+      "engine": "native-81f49bcd3a90e39e",
+      "verified": 125,
+      "registered": 1
+    },
+    {
+      "action": "candidate",
+      "version": "1.0.21",
+      "engine": "native-9173d79a7d9eb094",
+      "verified": 174,
+      "registered": 1
+    }
+  ],
+  "session": {
+    "plugin_tree": "5559351d1c22c32262ec1578286a224d6ccc0a16984086c50f7959cf7dbe4131",
+    "steps": [
+      22,
+      1
+    ],
+    "checks": {
+      "flow": {
+        "ok": true,
+        "info": "b076467046034d749c82c096a1571db0a51b455a5de634976a8203bb0daa3847"
+      },
+      "help": {
+        "ok": true,
+        "info": [
+          "calc.total",
+          "calc.update",
+          "calc.page"
+        ]
+      },
+      "total": {
+        "ok": true,
+        "info": {
+          "count": 1,
+          "persisted": false,
+          "totals": {
+            "sum": "42"
+          }
+        }
+      },
+      "delta": {
+        "ok": true,
+        "info": 1
+      },
+      "snapshot": {
+        "ok": true,
+        "info": [
+          1,
+          {
+            "stopped": true
+          },
+          "42 tuple Ё\r\n"
+        ]
+      },
+      "recipe": {
+        "ok": true,
+        "info": [
+          "42",
+          1
+        ]
+      },
+      "checkpoint": {
+        "ok": true,
+        "info": {
+          "attempts": 1,
+          "reused": 1
+        }
+      },
+      "profile": {
+        "ok": true,
+        "info": {
+          "calls": 19,
+          "repeats": 1,
+          "model": null,
+          "errors": 0,
+          "startup": {
+            "start_ms": 58.18,
+            "packages_ms": 89.93,
+            "desktop_ms": 92.1,
+            "assets_ms": 98.77,
+            "connected_ms": 195.79
+          }
+        }
+      },
+      "catalog": {
+        "ok": true,
+        "info": {
+          "name": "mcp__native_js__js",
+          "status": "verified"
+        }
+      },
+      "spans": {
+        "ok": true,
+        "info": [
+          19,
+          {
+            "tools": 19,
+            "waits": 1
+          }
+        ]
+      }
+    },
+    "used_again": true
+  },
+  "workflow": {
+    "positive": {
+      "ok": true,
+      "exclusions": [],
+      "api": {
+        "template": "template.api7-object-access",
+        "complete": true
+      },
+      "sdk": true,
+      "trace": 18,
+      "tools": 10,
+      "drawing": "Э7",
+      "circuit": "AUX",
+      "labels": [
+        "KM2",
+        "QF1"
+      ],
+      "step_hash": "19cffc5f2a42125d5a094d97add88d6cecdd15200d4b720513cdc8e0de038d31",
+      "solid_occurrences": 1010,
+      "size_mm": [
+        4486.1451,
+        5300.0014,
+        3166.4103
+      ],
+      "amount": "8221.3",
+      "rows": [
+        {
+          "tag": "KM2",
+          "quantity": "2",
+          "amount": "4380.4"
+        },
+        {
+          "tag": "QF1",
+          "quantity": "3",
+          "amount": "3840.9"
+        }
+      ],
+      "calls": [
+        [
+          "native_js",
+          "js",
+          "completed",
+          "kit"
+        ],
+        [
+          "native_js",
+          "js",
+          "completed",
+          null
+        ],
+        [
+          "native_js",
+          "js",
+          "completed",
+          "view"
+        ],
+        [
+          "native_js",
+          "js",
+          "completed",
+          "query"
+        ],
+        [
+          "native_js",
+          "js",
+          "completed",
+          "document.read"
+        ],
+        [
+          "kompas3d",
+          "kompas3d_search_catalog",
+          "completed",
+          null
+        ],
+        [
+          "native_js",
+          "js",
+          "completed",
+          null
+        ],
+        [
+          "kompas3d",
+          "kompas3d_read_catalog",
+          "completed",
+          null
+        ],
+        [
+          "native_js",
+          "js",
+          "completed",
+          null
+        ],
+        [
+          "kompas3d",
+          "kompas3d_search_sdk",
+          "completed",
+          null
+        ],
+        [
+          "native_js",
+          "js",
+          "completed",
+          "engineering.check"
+        ],
+        [
+          "native_js",
+          "js",
+          "completed",
+          "view"
+        ]
+      ],
+      "inputs": {
+        "book": "5e041a3c0ef5a0cf22a9fe5575a7d8456cac9c4bc8b230b731194ceaa8177289",
+        "pdf": "99a47aaecd179c9ff4a4cc3b9d8e1bd06b58e3eaf53465f500f22c975a91ae8c",
+        "step": "19cffc5f2a42125d5a094d97add88d6cecdd15200d4b720513cdc8e0de038d31",
+        "geometry": "eb2dd1a1b7cec92e6002cceff1980117f11ea0ed5f23e2020df3f372a178cb09"
+      },
+      "code": "8a074b315090f64910afbc9f64c3f7b36eea3f3bb0a2116770043e55a22e5831",
+      "plugin": "5559351d1c22c32262ec1578286a224d6ccc0a16984086c50f7959cf7dbe4131"
+    },
+    "negative": {
+      "ok": false,
+      "exclusions": [
+        {
+          "tag": "KM2",
+          "type": "missing_requirement"
+        }
+      ],
+      "api": {
+        "template": "template.api7-object-access",
+        "complete": true
+      },
+      "sdk": true,
+      "trace": 16,
+      "tools": 8,
+      "drawing": "Э7",
+      "circuit": "AUX",
+      "labels": [
+        "QF1"
+      ],
+      "step_hash": "19cffc5f2a42125d5a094d97add88d6cecdd15200d4b720513cdc8e0de038d31",
+      "solid_occurrences": 1010,
+      "size_mm": [
+        4486.1451,
+        5300.0014,
+        3166.4103
+      ],
+      "amount": null,
+      "rows": [
+        {
+          "tag": "KM2",
+          "quantity": "2",
+          "amount": "4380.4"
+        },
+        {
+          "tag": "QF1",
+          "quantity": "3",
+          "amount": "3840.9"
+        }
+      ]
+    },
+    "workbook": {
+      "file": "КП.xlsx",
+      "total": "8221.3",
+      "rows": 2,
+      "sha256": "c4f2aab1005ed5dab95ff45340aa00b69baca4acee708c3f8f90afd34229e441"
+    },
+    "cad": "0032-0525 V643 STEP, Open CASCADE",
+    "office": "controlled workbook and PDF"
+  },
+  "browser": {
+    "frames": 2400,
+    "runtime": "e0b6673774cf50cdae9abc253a4e7fb6c5c85a3a57d92ab07b05fe1d5e2b370f",
+    "lab": [
+      {
+        "k": "table",
+        "width": 736,
+        "theme": "dark",
+        "h": 487,
+        "excess": 0,
+        "elements": 135,
+        "elapsed_ms": 1289
+      },
+      {
+        "k": "pdf",
+        "width": 736,
+        "theme": "dark",
+        "h": 1136,
+        "excess": 0,
+        "elements": 90,
+        "elapsed_ms": 777
+      },
+      {
+        "k": "gallery",
+        "width": 736,
+        "theme": "dark",
+        "h": 464,
+        "excess": 0,
+        "elements": 82,
+        "elapsed_ms": 614
+      },
+      {
+        "k": "timeline",
+        "width": 736,
+        "theme": "dark",
+        "h": 194,
+        "excess": 0,
+        "elements": 93,
+        "elapsed_ms": 629
+      },
+      {
+        "k": "mesh",
+        "width": 736,
+        "theme": "dark",
+        "h": 494,
+        "excess": 0,
+        "elements": 81,
+        "elapsed_ms": 749
+      },
+      {
+        "k": "sql",
+        "width": 736,
+        "theme": "dark",
+        "h": 292,
+        "excess": 0,
+        "elements": 110,
+        "elapsed_ms": 634
+      },
+      {
+        "k": "diff",
+        "width": 736,
+        "theme": "dark",
+        "h": 115,
+        "excess": 0,
+        "elements": 71,
+        "elapsed_ms": 337
+      },
+      {
+        "k": "error",
+        "width": 736,
+        "theme": "dark",
+        "h": 156,
+        "excess": 0,
+        "elements": 73,
+        "elapsed_ms": 356
+      },
+      {
+        "k": "trace",
+        "width": 736,
+        "theme": "dark",
+        "h": 172,
+        "excess": 0,
+        "elements": 79,
+        "elapsed_ms": 333
+      },
+      {
+        "k": "source",
+        "width": 736,
+        "theme": "dark",
+        "h": 100,
+        "excess": 0,
+        "elements": 76,
+        "elapsed_ms": 320
+      },
+      {
+        "k": "json",
+        "width": 736,
+        "theme": "dark",
+        "h": 1177,
+        "excess": 0,
+        "elements": 214,
+        "elapsed_ms": 522
+      },
+      {
+        "k": "index.source",
+        "width": 736,
+        "theme": "dark",
+        "h": 479,
+        "excess": 0,
+        "elements": 169,
+        "elapsed_ms": 777
+      },
+      {
+        "k": "index.search",
+        "width": 736,
+        "theme": "dark",
+        "h": 503,
+        "excess": 0,
+        "elements": 161,
+        "elapsed_ms": 764
+      },
+      {
+        "k": "edit",
+        "width": 736,
+        "theme": "dark",
+        "h": 666,
+        "excess": 0,
+        "elements": 78,
+        "elapsed_ms": 383
+      },
+      {
+        "k": "query",
+        "width": 736,
+        "theme": "dark",
+        "h": 710,
+        "excess": 0,
+        "elements": 196,
+        "elapsed_ms": 597
+      },
+      {
+        "k": "table",
+        "width": 362,
+        "theme": "dark",
+        "h": 487,
+        "excess": 0,
+        "elements": 135,
+        "elapsed_ms": 896
+      },
+      {
+        "k": "pdf",
+        "width": 362,
+        "theme": "dark",
+        "h": 607,
+        "excess": 0,
+        "elements": 90,
+        "elapsed_ms": 635
+      },
+      {
+        "k": "gallery",
+        "width": 362,
+        "theme": "dark",
+        "h": 277,
+        "excess": 0,
+        "elements": 82,
+        "elapsed_ms": 610
+      },
+      {
+        "k": "timeline",
+        "width": 362,
+        "theme": "dark",
+        "h": 212,
+        "excess": 0,
+        "elements": 93,
+        "elapsed_ms": 531
+      },
+      {
+        "k": "mesh",
+        "width": 362,
+        "theme": "dark",
+        "h": 292,
+        "excess": 0,
+        "elements": 81,
+        "elapsed_ms": 624
+      },
+      {
+        "k": "sql",
+        "width": 362,
+        "theme": "dark",
+        "h": 292,
+        "excess": 0,
+        "elements": 110,
+        "elapsed_ms": 587
+      },
+      {
+        "k": "diff",
+        "width": 362,
+        "theme": "dark",
+        "h": 115,
+        "excess": 0,
+        "elements": 71,
+        "elapsed_ms": 335
+      },
+      {
+        "k": "error",
+        "width": 362,
+        "theme": "dark",
+        "h": 156,
+        "excess": 0,
+        "elements": 73,
+        "elapsed_ms": 325
+      },
+      {
+        "k": "trace",
+        "width": 362,
+        "theme": "dark",
+        "h": 172,
+        "excess": 0,
+        "elements": 79,
+        "elapsed_ms": 337
+      },
+      {
+        "k": "source",
+        "width": 362,
+        "theme": "dark",
+        "h": 100,
+        "excess": 0,
+        "elements": 76,
+        "elapsed_ms": 337
+      },
+      {
+        "k": "json",
+        "width": 362,
+        "theme": "dark",
+        "h": 1177,
+        "excess": 0,
+        "elements": 214,
+        "elapsed_ms": 501
+      },
+      {
+        "k": "index.source",
+        "width": 362,
+        "theme": "dark",
+        "h": 496,
+        "excess": 0,
+        "elements": 169,
+        "elapsed_ms": 606
+      },
+      {
+        "k": "index.search",
+        "width": 362,
+        "theme": "dark",
+        "h": 503,
+        "excess": 0,
+        "elements": 161,
+        "elapsed_ms": 783
+      },
+      {
+        "k": "edit",
+        "width": 362,
+        "theme": "dark",
+        "h": 695,
+        "excess": 0,
+        "elements": 78,
+        "elapsed_ms": 409
+      },
+      {
+        "k": "query",
+        "width": 362,
+        "theme": "dark",
+        "h": 729,
+        "excess": 0,
+        "elements": 196,
+        "elapsed_ms": 592
+      },
+      {
+        "k": "table",
+        "width": 1024,
+        "theme": "light",
+        "h": 487,
+        "excess": 0,
+        "elements": 135,
+        "elapsed_ms": 941
+      },
+      {
+        "k": "pdf",
+        "width": 1024,
+        "theme": "light",
+        "h": 1543,
+        "excess": 0,
+        "elements": 90,
+        "elapsed_ms": 686
+      },
+      {
+        "k": "gallery",
+        "width": 1024,
+        "theme": "light",
+        "h": 608,
+        "excess": 0,
+        "elements": 82,
+        "elapsed_ms": 650
+      },
+      {
+        "k": "timeline",
+        "width": 1024,
+        "theme": "light",
+        "h": 194,
+        "excess": 0,
+        "elements": 93,
+        "elapsed_ms": 529
+      },
+      {
+        "k": "mesh",
+        "width": 1024,
+        "theme": "light",
+        "h": 650,
+        "excess": 0,
+        "elements": 81,
+        "elapsed_ms": 626
+      },
+      {
+        "k": "sql",
+        "width": 1024,
+        "theme": "light",
+        "h": 292,
+        "excess": 0,
+        "elements": 110,
+        "elapsed_ms": 588
+      },
+      {
+        "k": "diff",
+        "width": 1024,
+        "theme": "light",
+        "h": 115,
+        "excess": 0,
+        "elements": 71,
+        "elapsed_ms": 334
+      },
+      {
+        "k": "error",
+        "width": 1024,
+        "theme": "light",
+        "h": 156,
+        "excess": 0,
+        "elements": 73,
+        "elapsed_ms": 335
+      },
+      {
+        "k": "trace",
+        "width": 1024,
+        "theme": "light",
+        "h": 172,
+        "excess": 0,
+        "elements": 79,
+        "elapsed_ms": 326
+      },
+      {
+        "k": "source",
+        "width": 1024,
+        "theme": "light",
+        "h": 100,
+        "excess": 0,
+        "elements": 76,
+        "elapsed_ms": 337
+      },
+      {
+        "k": "json",
+        "width": 1024,
+        "theme": "light",
+        "h": 1177,
+        "excess": 0,
+        "elements": 214,
+        "elapsed_ms": 509
+      },
+      {
+        "k": "index.source",
+        "width": 1024,
+        "theme": "light",
+        "h": 479,
+        "excess": 0,
+        "elements": 169,
+        "elapsed_ms": 604
+      },
+      {
+        "k": "index.search",
+        "width": 1024,
+        "theme": "light",
+        "h": 503,
+        "excess": 0,
+        "elements": 161,
+        "elapsed_ms": 770
+      },
+      {
+        "k": "edit",
+        "width": 1024,
+        "theme": "light",
+        "h": 666,
+        "excess": 0,
+        "elements": 78,
+        "elapsed_ms": 416
+      },
+      {
+        "k": "query",
+        "width": 1024,
+        "theme": "light",
+        "h": 710,
+        "excess": 0,
+        "elements": 196,
+        "elapsed_ms": 598
+      }
+    ],
+    "requests": 24,
+    "widths": [
+      362,
+      736,
+      1024
+    ],
+    "rows": 1000000,
+    "window": 999988,
+    "stability": 17,
+    "width_controls": 4,
+    "idle": {
+      "frames": 60,
+      "sizeChanges": 0
+    },
+    "frameRace": {
+      "stale": [],
+      "parentDelta": 37,
+      "heightDelta": 0,
+      "contentDelta": 0,
+      "hostResize": []
+    },
+    "browser": "160.0.8195.19",
+    "offline": true
+  }
+}

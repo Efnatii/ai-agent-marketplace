@@ -1,0 +1,7 @@
+interface:
+  display_name: "Экспортировать рецепт"
+  short_description: "Подготовить переносимый пакет с тестами"
+  default_prompt: "Используй $native-export и подготовь рецепт вместе с проверками для переноса."
+
+policy:
+  allow_implicit_invocation: false

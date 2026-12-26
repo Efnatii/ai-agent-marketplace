@@ -1,0 +1,7 @@
+interface:
+  display_name: "Проиндексировать проект"
+  short_description: "Обновить поиск по инженерным документам"
+  default_prompt: "Используй $native-index и найди, где в этом проекте упоминается QF1."
+
+policy:
+  allow_implicit_invocation: false

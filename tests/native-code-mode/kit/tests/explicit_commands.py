@@ -15,10 +15,14 @@ class InspectFixture(Fixture):
         s=pack(request.get('input',[]))+' '+pack(request.get('instructions',''))
         found=[]
         coverage={}
+        # A shared instruction alone cannot identify which of the 22 skills was selected.
+        own={k:{s.strip() for s in v.split('---',2)[2].splitlines() if len(s.strip())>=48} for k,v in self.bodies.items()}
         for key,body in self.bodies.items():
             parts=[(idx,line.strip())for idx,line in enumerate(body.split('---',2)[2].splitlines(),1) if len(line.strip())>=48]
             matches=[idx for idx,line in parts if pack(line)[1:-1]in s]
-            if matches:
+            unique=own[key].difference(*(seq for k,seq in own.items() if k!=key))
+            assert unique, key
+            if matches and any(pack(line)[1:-1]in s for line in unique):
                 found.append(key)
                 coverage[key]=dict(full=len(matches)==len(parts),lines=len(parts),matched=len(matches),
                     missing=[idx for idx,line in parts if idx not in matches])
@@ -33,7 +37,7 @@ class Selected(Rpc):
             params={**params,'input':[*params['input'],self.selected]}
         return super().rpc(method,params,timeout)
 def exercise(origin,logs,dst):
-    assert __debug__ and origin in ('local120','remote120')
+    assert __debug__ and origin in ('local121','remote121')
     folder=root/'work'/('mp-'+origin)
     profile=folder/'codex'
     workspace=folder/'Задания'
@@ -44,7 +48,7 @@ def exercise(origin,logs,dst):
     version=install.load(root/'plugins/native-code-mode/plugin.json')['version']
     prefix=profile/'plugins/cache/efnatii-ai-agent-marketplace/native-code-mode'/version/'skills'
     groups={f.name:f/'SKILL.md' for f in prefix.iterdir() if (f/'SKILL.md').is_file()}
-    assert len(groups)==10
+    assert len(groups)==22
     for k,path in groups.items():assert path.read_bytes()==(root/'plugins/native-code-mode/skills'/k/'SKILL.md').read_bytes()
     fixture=InspectFixture({k:p.read_text('utf-8')for k,p in groups.items()})
     proof=dict(inventory=install.digest(root/'inventory.json'),model_requests=0,rows=[],engine='Codex App Server',model='local response fixture')
@@ -84,7 +88,7 @@ def exercise(origin,logs,dst):
         fixture.close()
         proof.update(unchanged=install.read(profile/'config.toml')==cfg,calls=len(fixture.requests),failures=fixture.failures)
         with dst.open('x',encoding='utf8')as f:json.dump(proof,f,ensure_ascii=False,indent=2)
-    assert not fixture.failures and proof['unchanged'] and len(proof['rows'])==11
+    assert not fixture.failures and proof['unchanged'] and len(proof['rows'])==23
     for row in proof['rows']:
         assert row['received']==([] if row['key']=='baseline' else [row['key']])
         if row['key']!='baseline':assert row['body'][row['key']]['full']

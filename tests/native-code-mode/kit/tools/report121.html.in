@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Native + Code Mode · Испытания версии 1.0.21</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:light;--bg:#f4f6f7;--paper:#fff;--line:#dce1e5;--text:#121f2b;--muted:#516170;--sub:#e9eef2;--accent:#007565;--older:#798ca3;--other:#d59635;--denied:#a54029;--focus:#116bce}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#10161c;--paper:#18212b;--line:#34404d;--text:#f2f5f8;--muted:#b3c2d0;--sub:#23303e;--accent:#65dec2;--older:#859cb9;--other:#e8c783;--denied:#feac97;--focus:#75bbff}}
+body{margin:0;color:var(--text);background:var(--bg);font:15px/1.53 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}body,div,section,header,article,main,p,button,span{min-width:0} [hidden]{display:none!important}
+button,select{font:inherit;color:inherit;cursor:pointer;background:var(--paper);border:1px solid var(--line);border-radius:8px;line-height:1.28;padding:.63em .93em;font-weight:550;max-width:100%}button:hover,select:hover{border-color:var(--accent);color:var(--accent)}button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.container{width:min(1120px,93%);margin:auto}header{background:var(--paper);border-bottom:1px solid var(--line)}
+.brand,.row,.tabs,.split,.wrap{display:flex;align-items:center;gap:12px}.wrap,.split,.tabs{flex-wrap:wrap}.split{justify-content:space-between}
+.brand{font-size:18px;font-weight:660;letter-spacing:-.45px}.brand b{color:var(--accent)}.brand small{font-size:13px;font-weight:600;letter-spacing:0;border-left:1px solid var(--line);padding-left:12px}.mark{width:34px;height:34px}.mast{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 0}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button{background:transparent;border:0;padding:9px 13px;color:var(--muted);font-size:14px}nav button[aria-current=page]{color:var(--text);background:var(--sub)}
+main{padding:38px 0 24px}h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,4.1vw,43px);letter-spacing:-.042em;line-height:1.12;max-width:880px;font-weight:680}
+h2{font-size:22px;letter-spacing:-.028em;line-height:1.25}h3{font-size:17px;line-height:1.35;font-weight:630}p{color:var(--muted);max-width:77ch}p+p{margin-top:9px}.lead{font-size:17px;margin-top:12px}.label{font-size:12px;text-transform:uppercase;letter-spacing:.085em;color:var(--accent);font-weight:700;margin-bottom:12px}.panel,.note,details{border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.one{display:grid;gap:16px}.top{margin-top:24px}.space{margin-top:14px}.tiny{font-size:13px;color:var(--muted)}.good{color:var(--accent)}.bad{color:var(--denied)}.muted,small{color:var(--muted)}.kpi{font-size:clamp(24px,3vw,34px);line-height:1.25;letter-spacing:-.04em;font-weight:650;margin-bottom:4px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}.stats>div{border-left:1px solid var(--line);padding:3px 20px}.stats>div:first-child{border:0;padding-left:0}.metric{font-size:clamp(19px,2.4vw,27px);font-weight:650;letter-spacing:-.027em}
+.cardbuttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.cardbuttons button{padding:14px;text-align:left;background:var(--paper)}.cardbuttons small{display:block;color:var(--muted);margin:7px 0 0;font-weight:400}.cardbuttons button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.tabs,.switch{gap:6px}.switch{display:flex;flex-wrap:wrap;align-items:center}.switch button,.tabs button{font-size:14px;color:var(--muted);padding:8px 13px}.switch button[aria-pressed=true],.tabs button[aria-pressed=true]{background:var(--text);color:var(--paper);border-color:var(--text)}
+.chart{display:grid;gap:19px;margin:20px 0}.barcap{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:7px;font-size:14px}.barcap b{font-size:17px}.barbg{background:var(--sub);height:12px;border-radius:4px;overflow:hidden}.bar{height:100%;background:var(--accent);border-radius:4px}.old{background:var(--older)}.hand{background:var(--other)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}.sectionline{border-top:1px solid var(--line);margin:20px 0 16px}
+.pill{display:inline-block;padding:4px 9px;border-radius:6px;font-size:12px;background:var(--sub);font-weight:600}.note{border-left:4px solid var(--accent);font-size:14px}.note p,.note strong{max-width:none}.choice{width:100%;margin-top:10px}.steplist{display:grid;gap:13px;padding:0;list-style:none;margin:17px 0 0;counter-reset:step}
+.steplist li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px}.steplist li:before{content:counter(step);counter-increment:step;font-size:13px;font-weight:700;text-align:center;border-radius:6px;line-height:25px;height:25px;color:var(--accent);background:var(--sub)}
+summary{cursor:pointer;font-weight:620}details{padding:16px 19px}details[open] summary{margin-bottom:14px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:right;border-bottom:1px solid var(--line);padding:9px 6px;vertical-align:top}th{font-weight:550;color:var(--muted)}th:first-child,td:first-child{text-align:left;padding-left:0}tr:last-child td{border-bottom:0}
+code,.mono{font:13px/1.4 Consolas,monospace;overflow-wrap:anywhere}code{color:var(--accent)}.source{overflow-wrap:anywhere}
+footer{padding:18px 0 34px;border-top:1px solid var(--line);margin-top:24px}
+.commands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.cmd{display:grid;gap:8px;padding:15px;border-radius:12px}.cmd button{text-align:left;font:15px/1.4 Consolas,monospace;padding:0;border:0;color:var(--accent);background:transparent;overflow-wrap:anywhere}.cmd p{font-size:14px}.cmd .tiny{font-size:12px}
+#cmdStatus{min-height:22px}.pad{padding-bottom:10px}.clipper{margin-top:14px}.clipper img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:#1f1f1f;cursor:zoom-in}
+dialog{background:var(--paper);padding:10px;border:1px solid var(--line);color:var(--text);border-radius:10px;overflow:auto;max-height:97vh;max-width:98vw}dialog::backdrop{background:#101820dc}dialog img{display:block;max-width:none;cursor:zoom-out}dialog button{position:sticky;top:3px;left:8px;margin-bottom:4px}
+#shotSelect{flex:1;min-width:220px}.galleryLine{display:flex;flex-wrap:wrap;gap:10px}.nojs{margin:20px}.combo{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.combo section{padding:18px}.combo small{display:block;margin:6px 0 10px}.inline{display:inline}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.commands,.cardbuttons{grid-template-columns:1fr 1fr}.mast{gap:10px}nav{gap:2px}main{padding-top:27px}.stats>div{padding:3px 12px}.stats>div:last-child{padding-right:0}}
+@media(max-width:580px){.container{width:93%}.label{font-size:11px}.lead{font-size:15px}.panel,.note,details{padding:15px}.kpi{font-size:25px}.cardbuttons button{font-size:14px;padding:11px}.tabs button,.switch button,nav button{font-size:13px;padding:8px 10px}.commands,.combo{grid-template-columns:1fr}.stats{grid-template-columns:1fr;gap:9px}.stats>div,.stats>div:first-child{padding:7px 0;display:flex;align-items:center;justify-content:space-between;border:0;gap:10px}.metric{font-size:19px}.grid,.one{gap:12px}.top{margin-top:18px}.barcap{font-size:13px}.barcap b{font-size:15px}table{font-size:12px}td,th{padding:7px 4px}td.extra,th.extra{display:none}.brand{font-size:17px}.mark{width:29px;height:29px}.row{flex-wrap:wrap}.cardbuttons small{font-size:12px}.galleryLine{display:grid;grid-template-columns:1fr 1fr}#shotSelect{min-width:0;width:100%;grid-column:span 2}.galleryLine button{padding:9px 3px}.cmd .row{justify-content:space-between}}
+@media print{nav,button,select,dialog{display:none!important}main{padding-top:16px}.panel,article,details{break-inside:avoid}*{print-color-adjust:exact}}
+</style></head>
+<body>
+<header><div class="container mast">
+ <div class="brand"><svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#123d3b"/><path d="M12 11 5.5 18 12 25 M24 11l6.5 7-6.5 7" fill="none" stroke="#fff" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/><path d="m20.5 8-5 20" fill="none" stroke="#61ddc2" stroke-width="2.3" stroke-linecap="round"/></svg>Native <b>+</b> Code Mode <small>1.0.21</small></div>
+ <nav id="nav" aria-label="Разделы"></nav>
+</div></header>
+<noscript><p class="nojs">Для просмотра измерений включите JavaScript в браузере. Для отчёта достаточно этого файла.</p></noscript>
+<main class="container">
+<section id="home">
+<div class="label">Windows x64 · Проверка обновления с 1.0.20</div>
+<h1>Когда выгодно повторно использовать данные</h1>
+<p class="lead">Встроенный индекс сохраняет результаты между сеансами. В пределах одного живого Python быстрее оказался простой кэш в памяти. Здесь можно сопоставить оба способа с повторным чтением всех файлов.</p>
+<div class="grid top">
+<section class="panel">
+ <div class="label">300 PDF · изменены три файла</div>
+ <div class="kpi" id="headline"></div><p>Медиана повторного поиска по 600 страницам</p>
+ <div id="heroBars" class="chart"></div>
+ <button data-go="compare">Открыть все 20 сравнений →</button>
+</section>
+<section class="panel">
+ <h2>Как выбрать способ</h2>
+ <ol class="steplist">
+ <li><div><h3>Один раз</h3><p>Прочитайте нужные страницы. Создание индекса всего проекта увеличивает время первого ответа.</p></div></li>
+ <li><div><h3>Пока открыт Python</h3><p>Храните разобранный текст в памяти и сверяйте хеш каждого PDF. После потери сеанса понадобится повторный разбор.</p></div></li>
+ <li><div><h3>В следующем сеансе</h3><p id="repeats"></p></div></li>
+ </ol>
+</section>
+</div>
+<div class="combo top" id="cases"></div>
+<div class="grid top"><section class="panel"><div class="label">Сквозное задание</div><h2>От ведомости до проверенной суммы</h2>
+<p class="space">В контрольном примере КОМПАС MCP вернул данные каталога и SDK. Геометрию STEP прочитал Open CASCADE. DuckDB сопоставил две позиции из Excel с обозначениями на Э7.</p>
+<table class="space"><thead><tr><th>Тег</th><th>Шт.</th><th>Цена, ₽</th><th>Сумма, ₽</th></tr></thead>
+<tbody><tr><td>QF1</td><td>3</td><td>1 280,30</td><td>3 840,90</td></tr><tr><td>KM2</td><td>2</td><td>2 190,20</td><td>4 380,40</td></tr><tr><td colspan="3"><b>Повторное чтение XLSX</b></td><td><b>8 221,30</b></td></tr></tbody></table>
+<p class="space tiny">После удаления KM2 из контрольной схемы проверка вернула пропуск. Новую сумму не выдали. Цены учебные.</p></section>
+<section class="panel"><div class="label">Результаты испытаний</div><h2>Что именно прошло проверку</h2>
+<p class="space" id="summary"></p><p>В App Server действовал локальный сценарий ответов. Модель не вызывалась. Числа отражают выполнение инструментов и размер кода. Задержка внешнего провайдера, оплата и самостоятельный выбор действий агентом остаются за пределами замера.</p>
+<button data-go="checks" class="top">Посмотреть доказательства →</button></section></div>
+</section>
+<section id="compare" hidden>
+<div class="label">Парные измерения · время в миллисекундах</div><h1>Сравнение до и после</h1>
+<p class="lead">Сначала выберите задание. Для смешанных серий сравните первый запуск и повтор отдельно.</p>
+<div class="cardbuttons top" id="tasks"></div>
+<div class="panel top"><div id="controls" class="split"></div><p id="desc" class="space"></p>
+<div class="sectionline"></div>
+<div class="grid"><div><h3>Медиана полного времени</h3><div id="med" class="chart"></div></div><div><h3>90-й процентиль</h3><div id="p90" class="chart"></div></div></div>
+<div id="delta" class="stats"></div><div class="sectionline"></div>
+<div id="result"></div><p id="cost" class="tiny space"></p></div>
+<details class="space" id="observations"><summary id="pairCount">Все пары</summary><div id="values"></div></details>
+<details class="space"><summary>Как читать результат</summary><p>Снижение времени рассчитывается по отношению медиан. В 95%-м интервале использованы 8 000 повторных выборок с возвращением. Замеры начала и продолжения одного подключения при выборе остаются вместе. В испытаниях App Server это 10 независимых пар подключений, по два наблюдения в каждой паре.</p>
+<p>Критерий для заявления об ускорении требует 20 пар наблюдений, снижения медианы минимум на 15%, положительной нижней границы интервала и роста p90 максимум на 10%. Смешанная медиана может попасть в разрыв между быстрыми и медленными ответами. Для вывода о конкретном режиме нужна отдельная серия этого режима.</p>
+<p>Для 300 PDF выполнены 20 троек замеров. На каждом входе проверены имена файлов, номера страниц и хеши, включая устранение одного прежнего совпадения. Проект синтетический. Стоимость записи изменённых файлов и контрольной сверки исключена. Первый запуск включает подключение.</p>
+<p>Версии приложений, сверка исходов и исходные парные наблюдения входят в комплект. Медианы для запуска обозначают новый сеанс App Server, без специального сброса кэшей Windows.</p></details>
+</section>
+<section id="checks" hidden>
+<div class="label">Границы проверки</div><h1>Что подтверждают испытания</h1>
+<div class="grid top">
+<section class="panel"><div class="label">Установка</div><h2>Плагин из каталога</h2>
+<p class="space">В отдельном профиле локального маркетплейса проверены 173 файла плагина, 26 вызовов в двух чатах, продолжение чатов и изоляция. В контрольном профиле прошли обновление с 1.0.20, повторная установка, откат с возвратом конфигурации и повторный переход на 1.0.21.</p>
+<p>Клиенты Python и Node прочитали одинаковые 48 640 байт за семь частей. Проверены успешное завершение, ошибка и недоступный запуск.</p>
+<p class="tiny space">marketplace-local121.json · regression-121.json</p></section>
+<section class="panel"><div class="label">Windows · отдельный рабочий стол</div><h2>Два прогона в Codex App</h2>
+<p class="space">В первом прогоне сохранены 36 кадров того же ядра до финальных изменений инструкций. Во втором — 43 кадра установленного из локального каталога выпуска. Из 24 чатов виджет показан в 23. При одиночной ошибке MCP осталась строка активности. Явное открытие сохранённой ошибки показало код и причину.</p>
+<p>Для 36 вызовов виден один виджет, включая 30 вкладок вызовов и пять групп. При повторном переходе в этот чат создавалось от нуля до одного нового WebView. В тесте клиент сохранял и фоновые представления других чатов.</p><p class="tiny space">wintab-121.json · market-ui-121.json</p></section>
+<section class="panel"><div class="label">Виджеты · Chromium</div><h2>Высота, прокрутка и данные</h2>
+<p class="space">Проверены 15 сцен при ширине 362, 736 и 1 024 пикселя. Таблица из миллиона строк загружала только видимое окно, включая 12 последних строк. В проверке Desktop использована отдельная таблица на девять строк.</p>
+<p>17 сценариев стабильности, четыре ширины для элементов управления и 2 400 вариантов предпросмотра. В проверке добавления реплики содержимое виджета не двигалось, родитель сдвинулся на 37 пикселей. Это остаётся ограничением клиента.</p>
+<p class="tiny space">preview-final21.json · regression-121.json</p></section>
+<section class="panel"><div class="label">Среды и обмен</div><h2>Языки и форматы</h2>
+<p class="space">Выполнены проверки Node, Python, Bun, PowerShell, SQL, C#, C, C++, Julia, R, Rust, Lua, WebAssembly, MATLAB и Octave. В C# проверено сохранение значения после ошибки компиляции. Некоторые среды требуют установленной лицензии или отдельного компилятора.</p>
+<p>Arrow и Parquet передали 10 003 строки между Python, Node и Bun. При восстановлении Python проверены сохранённые значения и доступ к контрольной точке. Незаданные значения и открытые подключения требуют отдельного восстановления.</p><p class="tiny space">regression-121.json · commands-121.json · injection-121.json</p></section>
+</div>
+<section class="note top"><strong>Как перепроверить самостоятельно</strong>
+<p class="space">В распакованном комплекте выполните эти команды из его корня. Последняя проверяет отдельный опыт с PDF. Для проверки хешей откройте SHA256SUMS.txt.</p>
+<div class="space mono">python -B tests/check_release.py --history<br>python -B verification/compare_121.py<br>python -B verification/repeated_121.py</div>
+<p class="source tiny space" id="stamp"></p></section>
+</section>
+<section id="commands" hidden>
+<div class="label">Поиск по названию через $</div><h1>22 команды Native</h1>
+<p class="lead">Нажмите на имя, чтобы скопировать команду. В поле сообщения выберите навык и укажите конкретные входные данные. Описание выбранного навыка подключается отдельно.</p>
+<div class="tabs top" id="cmdSwitch"></div><p id="cmdStatus" role="status" class="space tiny"></p>
+<div class="commands" id="cmds"></div></section>
+<section id="frames" hidden>
+<div class="label">Локальная копия · Codex Desktop · 1280 × 820</div><h1>Виджеты в приложении</h1>
+<p class="lead">Каждый кадр снят в отдельном экземпляре Codex. Выберите тему, затем действие. Нажмите на кадр, чтобы открыть его в исходном размере.</p>
+<div class="tabs top" id="shotGroups"></div><div class="galleryLine space"><select id="shotSelect" aria-label="Сценарий"></select><button id="prev">← Предыдущий</button><button id="next">Следующий →</button></div>
+<div class="clipper"><img id="shot" alt="Снимок реального окна" tabindex="0" role="button"></div>
+<div class="split space"><strong id="shotTitle"></strong><small id="shotStatus"></small></div><p id="note" class="space"></p>
+<dialog id="zoom"><button id="unzoom">Закрыть ×</button><img id="large" alt="Полный размер"></dialog>
+</section>
+<footer class="tiny split"><span>Native + Code Mode 1.0.21 · Отчёт работает без сети</span><span>Windows x64 · Codex 26.1215.5372.0</span></footer>
+</main>
+<script type="application/json" id="dataset">%REPORT_DATA%</script>
+<script>
+'use strict';
+const by=k=>document.getElementById(k), D=JSON.parse(by('dataset').textContent), R=D.results;
+const fmt=(n,d=1)=>Number(n).toLocaleString('ru-RU',{maximumFractionDigits:d}), ms=n=>fmt(n)+' мс', pct=n=>fmt(n)+'%', signed=n=>(n>0?'+':'')+pct(n);
+function node(tag,name,txt){let e=document.createElement(tag);if(name)e.className=name;if(txt!=null)e.textContent=txt;return e}
+function btn(label,run,active){let b=node('button','',label);if(active!=null)b.setAttribute('aria-pressed',String(active));b.onclick=run;return b}
+function navOptions(where,options,current,change){const e=typeof where==='string'?by(where):where;e.replaceChildren();for(const [k,v]of Object.entries(options))e.append(btn(v,()=>change(k),current===k))}
+const pages={home:'Итоги',compare:'Сравнение',checks:'Проверки',commands:'Команды'};if(D.shots.length)pages.frames='Кадры';
+function go(id,update=true){if(!Object.hasOwn(pages,id))id='home';for(const name of Object.keys(pages))by(name).hidden=name!==id;
+ by('nav').replaceChildren();for(const [k,t]of Object.entries(pages)){const b=btn(t,()=>go(k));if(k===id)b.setAttribute('aria-current','page');by('nav').append(b)}
+ if(update&&location.hash!=='#'+id)history.pushState(null,'','#'+id);
+ if(id==='frames')setFrame();
+ window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0))}
+for(const el of document.querySelectorAll('[data-go]'))el.onclick=()=>{if(el.dataset.go==='compare'){choice='docs';army='full';stage='changed';change();by('observations').open=true}go(el.dataset.go)};
+window.addEventListener('hashchange',()=>go(location.hash.slice(1),false));
+function bars(id,labels,values,classes=['old','']){
+ const e=by(id);e.replaceChildren();values.forEach((v,i)=>{const a=node('div'),c=node('div','barcap'),bg=node('div','barbg'),fill=node('div','bar '+classes[i]);
+ c.append(node('span','',labels[i]),node('b','',ms(v)));fill.style.width=(100*v/Math.max(...values))+'%';bg.append(fill);a.append(c,bg);e.append(a)})}
+const labelsPDF=['Полный разбор','Индекс Native','Кэш Python'];
+const doc=R['full.changed'][0];by('headline').textContent=ms(doc.before)+' → '+ms(doc.after);
+bars('heroBars',labelsPDF,[doc.before,doc.after,R['manual.changed'][0].before],['old','','hand']);
+by('repeats').textContent='Индекс хранит результаты на диске. По этим медианам его построение окупилось бы за '+D.changed+' обновления по сравнению с полным разбором. Расчёт применим к этому корпусу.';
+by('summary').textContent=D.node+' проверок JavaScript и '+D.python+' проверок Python прошли. На финальном комплекте в отдельном Codex App проверено '+D.desktop.calls+' вызовов в '+D.desktop.sets+' чатах, включая три намеренных отказа.';
+by('stamp').textContent=D.setup+' · SHA-256 описи '+D.sha;
+const tasks={
+ docs:['Поиск по 300 PDF','20 троек замеров'],kns:['КНС · КОМПАС','Поиск и точное чтение'],pages:['Э7 / AUX','11 страниц · 100 строк'],book:['Excel','Две позиции и итог'],
+ small:['PowerShell','Размер файла'],connection:['Подключение','Запуск MCP'],calculation:['Расчёт','3 строки из 50 000']};
+const names={first:'Первый запуск',changed:'После правок',pair:'Пара',cold:'Первый',warm:'Повтор'};
+let choice='docs',army='full',stage='changed',route='release_route',start='warm';
+function openTask(id){choice=id;start='warm';route='release_route';by('observations').open=false;change();go('compare')}
+for(const [kind,id,cap]of [['connection','connection','Открытие соединения'],['kns','release_route.kns.warm','КНС · повтор в сеансе'],['book','release_route.book.warm','Excel · повтор в сеансе']]){
+ const e=node('section','panel'),m=R[id][0];e.append(node('h3','',cap),node('small','',m.n+' пар · медиана, мс'),node('div','metric',fmt(m.before)+' → '+fmt(m.after)),node('p','tiny space',kind==='connection'?'Прирост ниже заданных 15%.':kind==='kns'?'Наблюдение по десяти парам.':'Повторный расчёт стал медленнее.'),btn('Подробнее →',()=>openTask(kind)));e.lastChild.className='space';by('cases').append(e)}
+function addSwitch(options,current,cb){const bar=node('div','switch');navOptions(bar,options,current,k=>{cb(k);change()});by('controls').append(bar)}
+function metric(caption,v,color=''){let e=node('div');e.append(node('div','tiny',caption),node('div','metric '+color,v));by('delta').append(e)}
+function change(){
+ const all=by('tasks');all.replaceChildren();for(const [k,[v,detail]]of Object.entries(tasks)){let b=btn(v,()=>{choice=k;change()},k===choice);b.append(node('small','',detail));all.append(b)}
+ by('controls').replaceChildren();
+ let key=choice,titles=['1.0.20','1.0.21'],desc='',unit='';let mixed=false;
+ if(choice==='docs'){
+   addSwitch({full:'Полный разбор',manual:'Ручной кэш Python'},army,k=>army=k);
+   addSwitch({first:'Первое чтение',changed:'Повтор'},stage,k=>stage=k);
+   key=army+'.'+stage;titles=[army==='full'?'1.0.20 · все PDF':'1.0.20 · свой кэш','1.0.21 · индекс'];
+   desc=(stage==='first'?'Новый сеанс. Каждый вариант разбирает 300 файлов. Индекс сохраняет результаты и координаты на диске.':'В трёх документах изменились обозначения. Все пути возвращают одинаковые файлы, номера страниц и хеши. ')+(stage==='changed'?(army==='full'?'Заново разобрано 300 и 3 файла соответственно.':'Оба пути заново разобрали по три файла. Кэш Python живёт в памяти сеанса.'):'' );
+ }else if(choice==='connection'){
+   desc='От запуска сервера до готовности соединения. Здесь нет времени работы модели, открытия чата или выполнения первой программы.';
+ }else if(choice==='calculation'){
+   desc='Локальный Python и Decimal. Слева полный расчёт, справа обновление сохранённых зависимостей. При первом запуске '+ms(D.base[0])+' и '+ms(D.base[1])+'. На каждом повторе затронуты три строки и шесть вычисляемых ячеек.';
+   titles=['Полный расчёт','По изменениям'];
+ }else{
+    addSwitch({cold:'Первый запуск',warm:'Повтор',all:'Смешанная серия'},start,k=>start=k);
+    const select=node('select');select.setAttribute('aria-label','Стратегия');
+    for(const [k,v]of Object.entries({release_route:'Маршрут выпуска',identical_route:'Идентичный код',pilot_route:'Первый пилот',before_explicit:'Промежуточный вариант'})){let op=node('option','',v);op.value=k;select.append(op)}select.value=route;select.onchange=()=>{route=select.value;change()};by('controls').append(select);
+    key=route+'.'+choice+'.'+start;mixed=start==='all';if(route==='before_explicit'||route==='pilot_route')titles[1]='Промежуточная сборка';
+    desc=({kns:'КНС 0032-0525. Запуск rg, независимые чтения КОМПАС MCP, точное чтение по результату поиска. Проверено 208 строк в шести частях.',pages:'Контрольный сервис выдаёт страницы по курсорам. Ответ по служебной двери требует последней страницы.',book:'Чтение контрольной ведомости через openpyxl, проверка цен и количества с точным расчётом.',small:'Единственная операция PowerShell возвращает длину файла Э7 в байтах.'})[choice]+' '+({release_route:'Выпуск повторно использует код ячейки. Данные источника читаются заново.',identical_route:'Контроль с одинаковым кодом на обеих версиях.',pilot_route:'Исторический опыт с предварительной загрузкой функций. Отдельная серия.',before_explicit:'Опыт до настройки явного выбора команд. Отдельная серия.'})[route];
+ }
+ by('desc').textContent=desc;let [s,pairs]=R[key];
+ bars('med',titles,[s.before,s.after]);bars('p90',titles,[s.p90_before,s.p90_after]);
+ by('delta').replaceChildren();metric(s.gain>=0?'Снижение медианы':'Рост медианы',pct(Math.abs(s.gain)),s.gain>=0?'good':'bad');metric('95% интервал снижения',signed(s.interval[0])+' … '+signed(s.interval[1]));metric('Второй путь быстрее',s.wins+' из '+s.n);
+ const result=by('result');result.replaceChildren();
+ const label=mixed?'Смешанный результат':s.n<20?'Наблюдение по 10 парам':s.threshold?'Порог ускорения пройден':'Порог ускорения не пройден';
+ result.append(node('strong',s.threshold&&!mixed?'good':'',label+'. '),document.createTextNode('Изменение p90 '+signed(s.p90_change)+'. '+(mixed?'Две группы сильно различаются по времени. Смотрите первый запуск и повтор раздельно.':s.n<20?'Для отдельного вывода в этом режиме нужно 20 пар.':'При проверке исходов расхождений нет.')));
+ let more='';const tokens=s.tokens_in||s.tokens;
+ if(tokens)more='Медиана размера кода в токенах o200k_base — '+fmt(tokens[0])+' → '+fmt(tokens[1])+'. Это только текст вызова, без истории и биллинга.';
+ if(s.tool_calls)more+=' Вызовы инструментов по медиане — '+fmt(s.tool_calls[0])+' → '+fmt(s.tool_calls[1])+'.';
+ if(s.overlap_ms&&choice==='kns')more+=' Перекрытие ветвей КОМПАС — '+ms(s.overlap_ms[0])+' → '+ms(s.overlap_ms[1])+'.';
+ by('cost').textContent=more;
+ const container=by('values');container.replaceChildren();let tab=node('table');let head=node('tr');
+ const extras=pairs[0].length>4;for(const [i,t]of ['Пара','Режим','До, мс','После, мс','Δ, мс',...(extras?['Код, токены','Вызовы']:[])].entries())head.append(node('th',i>=5?'extra':'',t));
+ const th=node('thead'),body=node('tbody');th.append(head);tab.append(th,body);
+ for(const row of pairs){let [i,k,a,b,t,u,c,d]=row,ln=node('tr');for(const [n,val]of [i,names[k],fmt(a,2),fmt(b,2),fmt(b-a,2),...(extras?[t+' → '+u,c+' → '+d]:[])].entries())ln.append(node('td',n>=5?'extra':n===4?(b<a?'good':'bad'):'',val));body.append(ln)}
+ container.append(tab);by('pairCount').textContent='Исходные пары · '+pairs.length+' · Δ = после − до';
+}
+change();
+function fillCommands(what='all'){
+ navOptions('cmdSwitch',{all:'Все 22',new:'Новые 12',old:'Прежние 10'},what,fillCommands);
+ by('cmds').replaceChildren();by('cmdStatus').textContent='';
+ for(const [key,title,added]of D.commands){
+  if(what==='old'&&added||what==='new'&&!added)continue;
+  const block=node('section','panel cmd'),top=node('div','split'),button=btn(key,async()=>{try{await navigator.clipboard.writeText(key+' ');by('cmdStatus').textContent='Скопировано '+key}catch{const range=document.createRange();range.selectNodeContents(button);getSelection().removeAllRanges();getSelection().addRange(range);by('cmdStatus').textContent='Команда выделена. Нажмите Ctrl+C.'}});
+  top.append(button);if(added)top.append(node('span','tiny pill','1.0.21'));block.append(top,node('p','',title));by('cmds').append(block);
+ }
+}
+fillCommands();
+let selectedSet=0,frameIndex=0;
+const galleries=[
+ ['Code Mode',[
+ ['batch-view','Группа из четырёх сред','Одна вкладка на вызов и отдельная вкладка кода группы.'],
+ ['batch-tab0','Исходный JavaScript группы','Переход по цветной метке группы показывает код ячейки Code Mode.'],
+ ['timeline-view','Временная диаграмма','Демонстрационные интервалы для проверки отображения. Фактическое перекрытие ветвей КНС приведено в сравнении.'],
+ ['history-repeat','36 вызовов в чате','Одно видимое представление. В доступной части истории пять групп и 30 вызовов.'],
+ ['history-tab34','Конец истории','Выбрана последняя вкладка. Ожидается результат 36.']]],
+ ['Данные',[
+ ['quote-view','Результат Э7 и КП','Суммы двух позиций составляют 8 221,30 ₽.'],
+ ['book-view','Расчёт в Excel','Проверка строк и формулы. Это другая контрольная ведомость.'],
+ ['sql-view','Прямой SQL','Движок DuckDB вычислил 6 × 7.'],
+ ['plan-view','План запроса','Таблица с раскрываемым планом.'],
+ ['table-view','Сравнение строк','В заголовке карточки осталось название опыта с миллионом строк. В этой проверке Desktop в таблице 9 строк. Миллион строк проверен отдельно в Chromium.'],
+ ['tree-view','Вложенный JSON','Представление двух полей с вложенным массивом.'],
+ ['trace-view','Происхождение данных','Ссылки на вторую страницу PDF и ячейку D2 книги.']]],
+ ['Файлы и графика',[
+ ['pdf-view','Страница PDF','Подсветка одного совпадения на второй странице.'],
+ ['gallery-view','Два изображения','Первое изображение группы.'],
+ ['mesh-view','Геометрия STEP','Один фрагмент модели КНС. Виджет показывает 84 грани триангуляции этого фрагмента.'],
+ ['diff-view','Разница по спецификации','Количество QF2 изменилось с четырёх до шести.']]],
+ ['Запуски',[
+ ['wait-view','Ожидание запуска','Подготовка списка и ожидание видны в одной группе.'],
+ ['wait-tab2','Завершённый запуск','У ожидания есть вкладка с результатом завершившегося запуска.'],
+ ['tail-repeat','Дочитать диапазон','Ожидание и чтение завершающих байтов сохранились в одной группе.'],
+ ['tail-tab3','Короткий вид диапазона','Отображаются границы и первый фрагмент.'],
+ ['tail-expand','Последние 65 байт','Открыт диапазон 3 328–3 392, включая QF500.'],
+ ['silent-view','Без печати','Вызов без стандартного вывода имеет свой код и состояние.']]],
+ ['Редактор',[
+ ['revision-tab1','Версия 1','Исходный расчёт возвращает 30.'],
+ ['revision-tab2','Версия 2','Изменён множитель во второй строке. Теперь результат 45.'],
+ ['source-view','Карточка сравнения','Открыть значения можно в том же представлении.'],
+ ['source-expand','Поля версии','Проверена связь с редактированием исходника.'],
+ ['work-view','Запуск Python','Показ кода и результата отдельной программы.']]],
+ ['Отказы',[
+ ['saved-repeat','Сохранённая ошибка','При явном запросе результата сбоя показаны код, красная вкладка и причина.'],
+ ['located-view','Исходник и номер строки','Отдельное представление исходника указывает на вторую строку.'],
+ ['err-view','Разбор исключения','Тестовое сообщение об ошибке типа в третьей строке.'],
+ ['negative-detail','Одиночный отказ MCP','Клиент показывает строку действия. В этом случае WebView не создаётся. Граница поддержки штатного Codex App.']]]
+];
+function setFrame(){
+ const branch=galleries[selectedSet],items=branch[1];frameIndex=(frameIndex+items.length)%items.length;
+ const [key,title,note]=items[frameIndex],im=D.shots.find(s=>s[0]===key);if(!im)return;
+ navOptions('shotGroups',Object.fromEntries(galleries.map(([title],i)=>[i,title])),String(selectedSet),i=>{selectedSet=Number(i);frameIndex=0;setFrame()});
+ const select=by('shotSelect');select.replaceChildren();items.forEach((v,i)=>{const o=node('option','',v[1]);o.value=i;select.append(o)});select.value=frameIndex;
+ by('shot').src='data:image/png;base64,'+im[2];by('shot').alt=title;by('shotTitle').textContent=title;by('shotStatus').textContent=(frameIndex+1)+' / '+items.length+' · снимок окна '+im[1];by('note').textContent=note;
+}
+by('shotSelect').onchange=ev=>{frameIndex=Number(ev.target.value);setFrame()};
+by('prev').onclick=()=>{frameIndex--;setFrame()};by('next').onclick=()=>{frameIndex++;setFrame()};
+by('shot').onclick=()=>{by('large').src=by('shot').src;by('zoom').showModal()};
+by('shot').onkeydown=ev=>{if(['Enter',' '].includes(ev.key)){ev.preventDefault();by('shot').click()}};
+by('large').onclick=by('unzoom').onclick=()=>by('zoom').close();
+go(location.hash.slice(1),false);
+</script>
+</body></html>

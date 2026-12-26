@@ -1,12 +1,23 @@
 # Native и Code Mode для Windows
 
-**Версия 1.0.20 запускает четыре среды из одного инструмента Native.** В Codex выберите навык «Inline запуск кода». Для проверки попросите сравнить два файла, параллельно прочитать независимые источники и передать найденную запись в следующий инструмент. За объединение вызовов отвечает штатный Code Mode клиента.
+**Native 1.0.21 объединяет локальные языки, анализ документов и повторяемые расчёты.** В Codex выберите «Inline запуск кода» либо одну из команд ниже. Независимые чтения и передачу результата между MCP координирует штатный Code Mode клиента.
 
-[Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture.md) · [Испытания 1.0.20](../../tests/native-code-mode/kit/docs/release-1.0.20.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md) · [Воспроизведение](verification-1.0.20.md)
+[Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture.md) · [Испытания 1.0.21](../../tests/native-code-mode/kit/docs/release-1.0.21.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md) · [Воспроизведение](verification-1.0.21.md)
+
+## Что добавилось в 1.0.21
+
+- **Проект и документы.** `$native-index` обновляет индекс изменённых источников, `$native-compare` сравнивает версии, `$native-trace` показывает происхождение полей. Для поиска по одной ведомости попробуйте `$native-query`.
+- **Повторяемые задачи.** `$native-recipe` сохраняет проверенный сценарий. `$native-resume` продолжает его после проверки входов. `$native-export` подготавливает перенос.
+- **Время и затраты.** `$native-profile`, `$native-optimize` и `$native-cost` помогают разобрать повторы, ожидания и объёмы. Сведения о стоимости модели доступны при передаче их клиентом.
+- **Проверка среды.** `$native-doctor` проверяет доступность, `$native-test` помогает воспроизвести результат. Дополнительные среды устанавливаются отдельно. Есть поддержка SQL, C#, C, C++, Rust, Julia, R, MATLAB, Octave, Lua и WebAssembly.
+
+[От исходников до расчёта](../../tests/native-code-mode/kit/docs/workbench.md) · [Сравнение версий, автономный HTML](../../tests/native-code-mode/kit/docs/native-1.0.21.html) · [Как пересчитать показатели](verification-1.0.21.md)
+
+В серии на 300 контрольных PDF поиск после трёх изменений занял по медиане 231 мс с сохраняемым индексом, 530 мс с полным повторным чтением и 93 мс с ручным кэшем в живом Python. Первое индексирование дороже прямого чтения. Подробные результаты для КНС, Э7, Excel и PowerShell приведены раздельно в отчёте.
 
 ## Как выбрать действие в чате
 
-Введите `$native` и выберите нужный навык. Например, `$native-find` найдёт установленную библиотеку, `$native-install` проверит источник и предложит установку, а `$native-link` передаст данные между Native и другим плагином в одной задаче. Настройки открывает `$native-settings`. В [списке команд](../../tests/native-code-mode/kit/docs/commands.md) есть примеры для всех десяти навыков.
+Введите `$native` и выберите нужный навык. Например, `$native-find` найдёт установленную библиотеку, `$native-install` проверит источник и предложит установку, а `$native-link` передаст данные между Native и другим плагином в одной задаче. Настройки открывает `$native-settings`. В [списке команд](../../tests/native-code-mode/kit/docs/commands.md) есть примеры для всех 22 навыков.
 
 Пример для нескольких задач — `$native-find Подбери чтение PDF, распознавание сканов и формулы Excel`. В [автономном HTML](../../tests/native-code-mode/kit/docs/native-1.0.20.html) откройте «Подбор», выберите до 12 задач и скопируйте общую команду или код ячейки. Для запуска используйте загруженный из репозитория файл.
 
@@ -44,7 +55,7 @@
 codex plugin marketplace add Efnatii/ai-agent-marketplace
 codex plugin add native-code-mode@efnatii-ai-agent-marketplace
 $profilePath = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
-$pluginRoot = Join-Path $profilePath 'plugins/cache/efnatii-ai-agent-marketplace/native-code-mode/1.0.20'
+$pluginRoot = Join-Path $profilePath 'plugins/cache/efnatii-ai-agent-marketplace/native-code-mode/1.0.21'
 python -I -B (Join-Path $pluginRoot 'prepare.py') --profile $profilePath
 ```
 

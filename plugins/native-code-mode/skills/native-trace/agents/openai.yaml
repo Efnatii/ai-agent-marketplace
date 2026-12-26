@@ -1,0 +1,7 @@
+interface:
+  display_name: "Проверить происхождение"
+  short_description: "Проследить число до формулы и первоисточника"
+  default_prompt: "Используй $native-trace и покажи, откуда взялась цена позиции."
+
+policy:
+  allow_implicit_invocation: false

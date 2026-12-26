@@ -1,0 +1,7 @@
+interface:
+  display_name: "Проверить расходы"
+  short_description: "Сверить вызовы, токены и стоимость выполнения"
+  default_prompt: "Используй $native-cost и покажи расход этой задачи и что получится сэкономить."
+
+policy:
+  allow_implicit_invocation: false

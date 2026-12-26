@@ -1,0 +1,827 @@
+{
+  "engine": "native-9173d79a7d9eb094",
+  "executable_sha256": "0d0cb3591ac6660f577044df828e2238520f6ef6c2c7dc1632d94835a72360cc",
+  "test_inventory": "09a611217e960919dab4d7c08f4e31b0393e3d151de7421329cb6e66579eafbb",
+  "release_inventory": "d507b91f97fab103f0d7cac7e0324926883b337e29a351576a94cbbf660ef8b7",
+  "only_changes": [
+    "plugins/native-code-mode/README.md",
+    "plugins/native-code-mode/skills/native-compare/agents/openai.yaml",
+    "plugins/native-code-mode/skills/native-cost/agents/openai.yaml",
+    "plugins/native-code-mode/skills/native-doctor/agents/openai.yaml",
+    "plugins/native-code-mode/skills/native-execution/SKILL.md",
+    "plugins/native-code-mode/skills/native-execution/references/workbench.md",
+    "plugins/native-code-mode/skills/native-export/agents/openai.yaml",
+    "plugins/native-code-mode/skills/native-index/agents/openai.yaml",
+    "plugins/native-code-mode/skills/native-optimize/agents/openai.yaml",
+    "plugins/native-code-mode/skills/native-profile/agents/openai.yaml",
+    "plugins/native-code-mode/skills/native-query/agents/openai.yaml",
+    "plugins/native-code-mode/skills/native-recipe/agents/openai.yaml",
+    "plugins/native-code-mode/skills/native-resume/agents/openai.yaml",
+    "plugins/native-code-mode/skills/native-test/agents/openai.yaml",
+    "plugins/native-code-mode/skills/native-trace/agents/openai.yaml"
+  ],
+  "same_runtime": true,
+  "capture_method": "Win+Tab PrintWindow and scoped CDP",
+  "width": 1280,
+  "height": 820,
+  "captures": 36,
+  "other_desktop": true,
+  "background_instance_closed": true,
+  "runner": "official Codex Desktop",
+  "driver": "local fixture",
+  "live_model": false,
+  "view": [
+    {
+      "id": "source",
+      "calls": 1,
+      "failed": 0,
+      "expected": [
+        "Поля { 3 }"
+      ],
+      "rendered": true,
+      "screen": "2d932d65d85cd99b4f90065a92d2ec7ce8a6fac70c7cfa32995abd7bb8ef1a86",
+      "measurement": "source-view",
+      "connected": 15,
+      "visible": 1,
+      "height": 126,
+      "tabs": 2,
+      "sample": [
+        [
+          0,
+          [
+            325
+          ]
+        ],
+        [
+          246,
+          []
+        ],
+        [
+          709,
+          [
+            200
+          ]
+        ],
+        [
+          917,
+          [
+            125
+          ]
+        ],
+        [
+          947,
+          [
+            126
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "quote",
+      "calls": 1,
+      "failed": 0,
+      "expected": [
+        "KM2\t2\t2190.2\t4380.4",
+        "QF1\t3\t1280.3\t3840.9"
+      ],
+      "rendered": true,
+      "screen": "c6b72c4acab41ac680c86d73ff2abbbb75e68076ab3f19e26748d5d1fb2feeda",
+      "measurement": "quote-repeat",
+      "connected": 4,
+      "visible": 1,
+      "height": 325,
+      "tabs": 2,
+      "sample": [
+        [
+          0,
+          [
+            216
+          ]
+        ],
+        [
+          263,
+          []
+        ],
+        [
+          614,
+          [
+            200
+          ]
+        ],
+        [
+          920,
+          [
+            325
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "table",
+      "calls": 1,
+      "failed": 0,
+      "expected": [
+        "1–9 из 9",
+        "QF9"
+      ],
+      "rendered": true,
+      "screen": "c34a5261f717d659cef8d5fae1f80081fbcc14d3ff1280cdcfe0b394c05da4c5",
+      "measurement": "table-view",
+      "connected": 16,
+      "visible": 1,
+      "height": 424,
+      "tabs": 2,
+      "sample": [
+        [
+          0,
+          [
+            126
+          ]
+        ],
+        [
+          335,
+          []
+        ],
+        [
+          952,
+          [
+            200
+          ]
+        ],
+        [
+          1263,
+          [
+            424
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "pdf",
+      "calls": 1,
+      "failed": 0,
+      "expected": [
+        "Страница 2 из 2",
+        "найдено 1"
+      ],
+      "rendered": true,
+      "screen": "643455a34eb46c58322df5040ef9a9f44925236692a1068d752e56fa9bdd9b9a",
+      "measurement": "pdf-view",
+      "connected": 4,
+      "visible": 1,
+      "height": 422,
+      "tabs": 2,
+      "sample": [
+        [
+          0,
+          [
+            254
+          ]
+        ],
+        [
+          279,
+          [
+            422
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "gallery",
+      "calls": 1,
+      "failed": 0,
+      "expected": [
+        "1 из 2"
+      ],
+      "rendered": true,
+      "screen": "d93da36f1ba3fd267a3cba9610cb53b10fda537e75cbda28951a65842960d099",
+      "measurement": "gallery-view",
+      "connected": 5,
+      "visible": 1,
+      "height": 422,
+      "tabs": 2,
+      "sample": [
+        [
+          0,
+          [
+            422
+          ]
+        ],
+        [
+          304,
+          []
+        ],
+        [
+          973,
+          [
+            200
+          ]
+        ],
+        [
+          1237,
+          [
+            121
+          ]
+        ],
+        [
+          1269,
+          [
+            422
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "timeline",
+      "calls": 1,
+      "failed": 0,
+      "expected": [
+        "Перекрытий 2"
+      ],
+      "rendered": true,
+      "screen": "6c4e5703163c37a0b17807749d9e1b8c137bd33f1eccba982e8f514ee700a0d1",
+      "measurement": "timeline-view",
+      "connected": 6,
+      "visible": 1,
+      "height": 220,
+      "tabs": 2,
+      "sample": [
+        [
+          0,
+          [
+            422
+          ]
+        ],
+        [
+          254,
+          []
+        ],
+        [
+          790,
+          [
+            200
+          ]
+        ],
+        [
+          988,
+          [
+            219
+          ]
+        ],
+        [
+          1016,
+          [
+            220
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "diff",
+      "calls": 1,
+      "failed": 0,
+      "expected": [
+        "− QF2 × 4",
+        "+ QF2 × 6"
+      ],
+      "rendered": true,
+      "screen": "ff6e7469cea8f2d5040f45434e71320f4cfeb86cd9db44a54304aac333408efd",
+      "measurement": "diff-view",
+      "connected": 7,
+      "visible": 1,
+      "height": 141,
+      "tabs": 2,
+      "sample": [
+        [
+          0,
+          [
+            220
+          ]
+        ],
+        [
+          296,
+          []
+        ],
+        [
+          904,
+          [
+            200
+          ]
+        ],
+        [
+          1123,
+          [
+            141
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "err",
+      "calls": 1,
+      "failed": 0,
+      "expected": [
+        "TypeError",
+        "qty = None"
+      ],
+      "rendered": true,
+      "screen": "5475a0a6c25fdacefed3c06876c8ef51bb5b0c35fd1ff9ebb3b22e303fffb95d",
+      "measurement": "err-view",
+      "connected": 8,
+      "visible": 1,
+      "height": 182,
+      "tabs": 2,
+      "sample": [
+        [
+          0,
+          [
+            141
+          ]
+        ],
+        [
+          251,
+          []
+        ],
+        [
+          713,
+          [
+            200
+          ]
+        ],
+        [
+          954,
+          [
+            182
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "mesh",
+      "calls": 1,
+      "failed": 0,
+      "expected": [
+        "84 граней"
+      ],
+      "rendered": true,
+      "screen": "4dcd974bf6304bee4528353856434b5d27503e177d46d54456f0deab6776447d",
+      "measurement": "mesh-view",
+      "connected": 9,
+      "visible": 1,
+      "height": 483,
+      "tabs": 2,
+      "sample": [
+        [
+          0,
+          [
+            182
+          ]
+        ],
+        [
+          246,
+          []
+        ],
+        [
+          721,
+          [
+            200
+          ]
+        ],
+        [
+          951,
+          [
+            483
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "tree",
+      "calls": 1,
+      "failed": 0,
+      "expected": [
+        "Статус · Проверено",
+        "[ 45 ]"
+      ],
+      "rendered": true,
+      "screen": "32d88f169cca90d96ddbf9ad682e41a13b0a2752ba70cdf85402deb40b4553f2",
+      "measurement": "tree-view",
+      "connected": 10,
+      "visible": 1,
+      "height": 168,
+      "tabs": 2,
+      "sample": [
+        [
+          0,
+          [
+            483
+          ]
+        ],
+        [
+          238,
+          []
+        ],
+        [
+          661,
+          [
+            200
+          ]
+        ],
+        [
+          878,
+          [
+            168
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "trace",
+      "calls": 1,
+      "failed": 0,
+      "expected": [
+        "стр. 2",
+        "Э7 · D2"
+      ],
+      "rendered": true,
+      "screen": "d1e20e945e6c4bfd7c7e43c4795f1ee3b96129be4d05a378c96870018032f559",
+      "measurement": "trace-view",
+      "connected": 11,
+      "visible": 1,
+      "height": 198,
+      "tabs": 2,
+      "sample": [
+        [
+          1,
+          [
+            168
+          ]
+        ],
+        [
+          375,
+          []
+        ],
+        [
+          890,
+          [
+            200
+          ]
+        ],
+        [
+          1097,
+          [
+            197
+          ]
+        ],
+        [
+          1122,
+          [
+            198
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "plan",
+      "calls": 1,
+      "failed": 0,
+      "expected": [
+        "AUX\t34",
+        "Э7\t210",
+        "План DuckDB"
+      ],
+      "rendered": true,
+      "screen": "ee5a5c69d9c1a1935c9a172026de77218a3b0921406860c42fd63fd9d3c9ae2e",
+      "measurement": "plan-view",
+      "connected": 12,
+      "visible": 1,
+      "height": 242,
+      "tabs": 2,
+      "sample": [
+        [
+          0,
+          [
+            198
+          ]
+        ],
+        [
+          304,
+          []
+        ],
+        [
+          1061,
+          [
+            200
+          ]
+        ],
+        [
+          1312,
+          [
+            242
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "book",
+      "calls": 1,
+      "failed": 0,
+      "expected": [
+        "QF1\t5\t8\t40",
+        "QF2\t6\t20\t120"
+      ],
+      "rendered": true,
+      "screen": "555e44ec97a02a0df7c2f55f4d57a16919d4fdd5c9d407a1fdc7417418ba4efe",
+      "measurement": "book-view",
+      "connected": 13,
+      "visible": 1,
+      "height": 348,
+      "tabs": 2,
+      "sample": [
+        [
+          1,
+          [
+            242
+          ]
+        ],
+        [
+          391,
+          []
+        ],
+        [
+          1044,
+          [
+            200
+          ]
+        ],
+        [
+          1338,
+          [
+            348
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "history",
+      "calls": 36,
+      "failed": 0,
+      "expected": [
+        "nodeRepl.write(36)",
+        "Вывод · text\n36"
+      ],
+      "rendered": true,
+      "screen": "b29e57148d4a5ed6a4040c9995900f5dc60ca601cea81f02edf2a08ac618a91f",
+      "measurement": "history-view",
+      "connected": 2,
+      "visible": 1,
+      "height": 216,
+      "tabs": 35,
+      "sample": [
+        [
+          0,
+          [
+            318
+          ]
+        ],
+        [
+          215,
+          []
+        ],
+        [
+          569,
+          [
+            200
+          ]
+        ],
+        [
+          809,
+          [
+            216
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "negative",
+      "calls": 1,
+      "failed": 1,
+      "expected": [],
+      "rendered": false,
+      "screen": "1324a10e80e2d781c62c10c9d2010b93e584d8be8b49557751e053598cbdad8a",
+      "measurement": "negative-view",
+      "connected": 13,
+      "visible": 0,
+      "height": null,
+      "tabs": 0,
+      "sample": [
+        [
+          0,
+          [
+            348
+          ]
+        ],
+        [
+          306,
+          []
+        ]
+      ]
+    },
+    {
+      "id": "batch",
+      "calls": 4,
+      "failed": 0,
+      "expected": [
+        "Вывод · text\nQF1"
+      ],
+      "rendered": true,
+      "screen": "1d8c5245286b6a11bf1616a5a2e749061c546496723eecf48e5c3d9b17fadedc",
+      "measurement": "batch-view",
+      "connected": 3,
+      "visible": 1,
+      "height": 216,
+      "tabs": 5,
+      "sample": [
+        [
+          0,
+          [
+            216
+          ]
+        ],
+        [
+          200,
+          []
+        ],
+        [
+          486,
+          [
+            200
+          ]
+        ],
+        [
+          704,
+          [
+            216
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "work",
+      "calls": 1,
+      "failed": 0,
+      "expected": [
+        "Код · python",
+        "print(qty * price)",
+        "40"
+      ],
+      "rendered": true,
+      "screen": "ae1993e657730d85f820d4bb43665fd999f488f947e806cc98308bdd0efc7196",
+      "measurement": "work-view",
+      "connected": 4,
+      "visible": 1,
+      "height": 254,
+      "tabs": 2,
+      "sample": [
+        [
+          0,
+          [
+            216
+          ]
+        ],
+        [
+          224,
+          [
+            254
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "located",
+      "calls": 2,
+      "failed": 1,
+      "expected": [
+        "ValueError: Цена не заполнена",
+        "raise ValueError"
+      ],
+      "rendered": true,
+      "screen": "1e4352fe4ef4405dd57b6a0b53dbdfc4e40ce5c51fae551b1e868f039685f7f5",
+      "measurement": "located-repeat",
+      "connected": 1,
+      "visible": 1,
+      "height": 184,
+      "tabs": 3,
+      "sample": [
+        [
+          0,
+          []
+        ],
+        [
+          967,
+          [
+            200
+          ]
+        ],
+        [
+          1241,
+          [
+            184
+          ]
+        ]
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "located-tab1",
+      "screen": "96ab7a2b75102359b85b97f1ab6db28805756f46e7fcfa57907858cac77aff3a",
+      "tokens": [
+        "Traceback",
+        "ValueError: Цена не заполнена"
+      ]
+    },
+    {
+      "id": "batch-tab0",
+      "screen": "78bdb2004640bedbdaa2478b0b77eb23380626ed10abb239d6e34c775742ef9a",
+      "tokens": [
+        "Promise.allSettled",
+        "tools.mcp__native_js__js"
+      ]
+    },
+    {
+      "id": "batch-tab1",
+      "screen": "1d8c5245286b6a11bf1616a5a2e749061c546496723eecf48e5c3d9b17fadedc",
+      "tokens": [
+        "Код · javascript",
+        "Вывод · text\nQF1"
+      ]
+    },
+    {
+      "id": "batch-tab2",
+      "screen": "ac7a84d6e25b4bfec562f3d625db0cc21ad6783d82e2dbeb4238d4bc479fd7ff",
+      "tokens": [
+        "Код · typescript",
+        "Вывод · text\n40"
+      ]
+    },
+    {
+      "id": "batch-tab3",
+      "screen": "7fd7e855a46aee53c5a1516b6266f9d53db7a48e8e52e74f48d859f808940d4b",
+      "tokens": [
+        "Код · python",
+        "Вывод · text\n5"
+      ]
+    },
+    {
+      "id": "batch-tab4",
+      "screen": "7dd72b94d854db66c357c7d23426a43a6dad92adcd82504f4ea929cf6dc7bdfe",
+      "tokens": [
+        "Код · powershell",
+        "Вывод · text\nЭ7"
+      ]
+    },
+    {
+      "id": "source-expand",
+      "screen": "36b1eedea145a673e180e86d4dbe914bd2c85f9c5e81b88056c11ec7835548b4",
+      "tokens": [
+        "version · 3",
+        "operation · edit"
+      ]
+    },
+    {
+      "id": "history-tab34",
+      "screen": "5092c601332518977500c4075f7f8d01878810a841b3042e7f229f2699df89ba",
+      "tokens": [
+        "nodeRepl.write(36)"
+      ]
+    }
+  ],
+  "limited": {
+    "id": "negative",
+    "detail": "76ad5dbd9fbe7b8f7d2c6c5ab66b654027c1abb436c588dafd5b5145b1b338c8",
+    "reason": "Host rendered a single MCP failure only in the activity list",
+    "is_error": true
+  },
+  "history": [
+    {
+      "id": "history-view",
+      "mounts": 1,
+      "visible": 1,
+      "attached": 2,
+      "elapsed_ms": 553,
+      "screen": "b29e57148d4a5ed6a4040c9995900f5dc60ca601cea81f02edf2a08ac618a91f"
+    },
+    {
+      "id": "history-repeat",
+      "mounts": 1,
+      "visible": 1,
+      "attached": 4,
+      "elapsed_ms": 349,
+      "screen": "bbec887c4c4ccff3789bcf8d31a0ed7d9cdbb18af49b2d3e0c6b33f94539d72d"
+    }
+  ],
+  "calls": 57,
+  "failed_tools": 2,
+  "shown": 17
+}
