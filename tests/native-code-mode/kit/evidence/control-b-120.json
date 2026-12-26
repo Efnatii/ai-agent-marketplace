@@ -1,0 +1,687 @@
+{
+  "module": "16a6b55c3b87340870b1cb209afb4dde86d90620e27552375daa945d62524040",
+  "input": "80949f72593c6ba864fe431d18b41ef127ff0222526ffe741949bf8b113e547c",
+  "engine": "24.24.0",
+  "type": "single",
+  "attempted": 40,
+  "passed": 11,
+  "ms": 427.0336,
+  "wire": 13262,
+  "samples": [
+    {
+      "q": "распознай текст со сканов",
+      "expected": [
+        "rapidocr",
+        "native-documents"
+      ],
+      "answer": [],
+      "ok": false,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "Найди библиотеку для распознавания русского текста",
+      "expected": [
+        "rapidocr",
+        "native-documents"
+      ],
+      "answer": [],
+      "ok": false,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "Python для извлечения таблицы из PDF",
+      "expected": [
+        "pdfplumber",
+        "native-documents"
+      ],
+      "answer": [],
+      "ok": false,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "Разобрать таблицы из Word",
+      "expected": [
+        "mammoth",
+        "python-docx",
+        "native-documents"
+      ],
+      "answer": [],
+      "ok": false,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "прочитать XLSB",
+      "expected": [
+        "pyxlsb",
+        "python-calamine",
+        "native-documents"
+      ],
+      "answer": [],
+      "ok": false,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "записать таблицу в XLSX без Excel",
+      "expected": [
+        "xlsxwriter",
+        "write-excel-file",
+        "openpyxl"
+      ],
+      "answer": [],
+      "ok": false,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "Bun сравнение изображений",
+      "expected": [
+        "pixelmatch"
+      ],
+      "answer": [],
+      "ok": false,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "расчёт точной стоимости",
+      "expected": [
+        "decimal.js"
+      ],
+      "answer": [],
+      "ok": false,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "Подбери модуль для работы с графами",
+      "expected": [
+        "networkx",
+        "@dagrejs/graphlib",
+        "pydot"
+      ],
+      "answer": [],
+      "ok": false,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "Проверка размеров на чертеже PDF",
+      "expected": [
+        "pdfplumber",
+        "pymupdf"
+      ],
+      "answer": [],
+      "ok": false,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "Сравнение строк в ведомости",
+      "expected": [
+        "rapidfuzz",
+        "fast-fuzzy"
+      ],
+      "answer": [],
+      "ok": false,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "Считать объём STEP",
+      "expected": [
+        "cadquery-ocp-novtk"
+      ],
+      "answer": [],
+      "ok": false,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "прочитать файл .stp",
+      "expected": [
+        "cadquery-ocp-novtk",
+        "cascadio"
+      ],
+      "answer": [],
+      "ok": false,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "Открыть DWG",
+      "expected": [],
+      "answer": [],
+      "ok": true,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "Разбор файлов компас .cdw",
+      "expected": [],
+      "answer": [],
+      "ok": true,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "Вытащи таблицы из файла .doc",
+      "expected": [],
+      "answer": [],
+      "ok": true,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "построить график из CSV",
+      "expected": [
+        "matplotlib",
+        "plotly"
+      ],
+      "answer": [],
+      "ok": false,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "Рассчитать напряжение и ток",
+      "expected": [
+        "pint",
+        "complex.js"
+      ],
+      "answer": [],
+      "ok": false,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "Поиск по тексту документов",
+      "expected": [
+        "native-documents",
+        "fastembed"
+      ],
+      "answer": [],
+      "ok": false,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "Вывод ANSI",
+      "expected": [
+        "strip-ansi",
+        "rich"
+      ],
+      "answer": [
+        "strip-ansi",
+        "strip-ansi"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 2,
+      "invalid": false
+    },
+    {
+      "q": "Node.js для проверки JSON",
+      "expected": [
+        "ajv",
+        "zod"
+      ],
+      "answer": [],
+      "ok": false,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "Валидация json schema",
+      "expected": [
+        "ajv",
+        "ajv-formats"
+      ],
+      "answer": [
+        "ajv",
+        "ajv-formats",
+        "zod"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 8,
+      "invalid": false
+    },
+    {
+      "q": "разбор XML",
+      "expected": [
+        "fast-xml-parser",
+        "lxml",
+        "defusedxml"
+      ],
+      "answer": [],
+      "ok": false,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "прочитай геометрию 3D",
+      "expected": [
+        "trimesh",
+        "manifold3d",
+        "meshio"
+      ],
+      "answer": [],
+      "ok": false,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "посчитай объём STL",
+      "expected": [
+        "trimesh"
+      ],
+      "answer": [],
+      "ok": false,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "найди FastEmbed",
+      "expected": [
+        "fastembed"
+      ],
+      "answer": [],
+      "ok": false,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "Определить тип файла",
+      "expected": [
+        "file-type",
+        "filetype"
+      ],
+      "answer": [],
+      "ok": false,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "чтение больших таблиц",
+      "expected": [
+        "polars"
+      ],
+      "answer": [],
+      "ok": false,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "python парсинг CSV",
+      "expected": [
+        "pandas",
+        "polars",
+        "native-documents"
+      ],
+      "answer": [],
+      "ok": false,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "Проверить формат даты",
+      "expected": [
+        "babel",
+        "python-dateutil",
+        "dateparser"
+      ],
+      "answer": [],
+      "ok": false,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "превратить WAV в текст",
+      "expected": [
+        "faster-whisper"
+      ],
+      "answer": [],
+      "ok": false,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "видео ffmpeg",
+      "expected": [
+        "imageio-ffmpeg",
+        "av"
+      ],
+      "answer": [
+        "imageio-ffmpeg",
+        "av",
+        "soundfile"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 3,
+      "invalid": false
+    },
+    {
+      "q": "Запустить тесты PowerShell",
+      "expected": [
+        "Pester"
+      ],
+      "answer": [],
+      "ok": false,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "подсветка кода",
+      "expected": [
+        "highlight.js",
+        "rich"
+      ],
+      "answer": [
+        "highlight.js",
+        "highlight.js"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 2,
+      "invalid": false
+    },
+    {
+      "q": "сравнить JSON",
+      "expected": [
+        "jsondiffpatch",
+        "fast-deep-equal"
+      ],
+      "answer": [],
+      "ok": false,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "поиск по имени в Excel",
+      "expected": [
+        "pandas",
+        "openpyxl"
+      ],
+      "answer": [],
+      "ok": false,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "название.инструмента.999999",
+      "expected": [],
+      "answer": [],
+      "ok": true,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "numpy2-is-not-here",
+      "expected": [],
+      "answer": [],
+      "ok": true,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "скорость рандомного неустановленного xcv330",
+      "expected": [],
+      "answer": [],
+      "ok": true,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "файл 12345.xyzabc",
+      "expected": [],
+      "answer": [],
+      "ok": true,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    }
+  ],
+  "levels": [
+    {
+      "calls": 1,
+      "ms": 29.5024,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 14.272099999999995,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 11.23320000000001,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 10.588999999999999,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 12.926400000000001,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 10.146699999999996,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 8.550599999999989,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 9.84389999999999,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 10.984800000000007,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 8.47969999999998,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 9.580099999999987,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 9.331999999999994,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 9.517600000000016,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 8.802300000000002,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 8.849899999999991,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 8.801999999999992,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 8.030399999999986,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 9.754700000000014,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 10.3031,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 22.58450000000002,
+      "received": 992
+    },
+    {
+      "calls": 1,
+      "ms": 9.208799999999997,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 9.395800000000008,
+      "received": 1056
+    },
+    {
+      "calls": 1,
+      "ms": 8.918200000000013,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 9.032200000000046,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 8.67130000000003,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 7.974799999999959,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 8.809599999999989,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 9.745600000000024,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 10.66519999999997,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 11.877299999999991,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 10.134600000000034,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 8.61239999999998,
+      "received": 1101
+    },
+    {
+      "calls": 1,
+      "ms": 8.348500000000001,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 17.32619999999997,
+      "received": 933
+    },
+    {
+      "calls": 1,
+      "ms": 8.363200000000006,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 8.438699999999983,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 9.820400000000006,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 9.388599999999997,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 9.48939999999999,
+      "received": 255
+    },
+    {
+      "calls": 1,
+      "ms": 9.313199999999995,
+      "received": 255
+    }
+  ]
+}

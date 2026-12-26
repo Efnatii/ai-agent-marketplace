@@ -5,6 +5,10 @@ import sys,re,json,base64,hashlib
 sys.dont_write_bytecode=True
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/v) for v in ['tests','verification','tools']]
+if __name__=='__main__' and (Path(__file__).resolve().parents[1]/'evidence/manifest-119.txt').is_file():
+    from snapshot119 import historical
+    historical()
+    raise SystemExit(0)
 import snapshot118,compare_119 as bench,report119
 from compare_119 import OLD,NEW,CORE,ENG,dig,load
 V='1.0.19'

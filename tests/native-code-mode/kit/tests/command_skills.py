@@ -52,7 +52,7 @@ def verify(profile,work,origin="native-local"):
 if __name__=='__main__':
     assert __debug__
     mode=sys.argv[1]
-    assert mode in ('demo','working','local119','local119b','remote119')
+    assert mode in ('demo','working','local120','remote120')
     origin='native-local' if mode in ('demo','working') else 'efnatii-ai-agent-marketplace'
     desk=root/'work'/('desktop-plugin' if mode=='demo' else 'mp-'+mode)
     test=Path(os.environ.get('CODEX_HOME')or Path.home()/'.codex') if mode=='working' else desk/'codex'

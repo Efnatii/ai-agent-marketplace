@@ -1,0 +1,261 @@
+[
+ {
+  "q": "распознай текст со сканов",
+  "expected": [
+   "rapidocr",
+   "native-documents"
+  ]
+ },
+ {
+  "q": "Найди библиотеку для распознавания русского текста",
+  "expected": [
+   "rapidocr",
+   "native-documents"
+  ]
+ },
+ {
+  "q": "Python для извлечения таблицы из PDF",
+  "expected": [
+   "pdfplumber",
+   "native-documents"
+  ]
+ },
+ {
+  "q": "Разобрать таблицы из Word",
+  "expected": [
+   "mammoth",
+   "python-docx",
+   "native-documents"
+  ]
+ },
+ {
+  "q": "прочитать XLSB",
+  "expected": [
+   "pyxlsb",
+   "python-calamine",
+   "native-documents"
+  ]
+ },
+ {
+  "q": "записать таблицу в XLSX без Excel",
+  "expected": [
+   "xlsxwriter",
+   "write-excel-file",
+   "openpyxl"
+  ]
+ },
+ {
+  "q": "Bun сравнение изображений",
+  "expected": [
+   "pixelmatch"
+  ]
+ },
+ {
+  "q": "расчёт точной стоимости",
+  "expected": [
+   "decimal.js"
+  ]
+ },
+ {
+  "q": "Подбери модуль для работы с графами",
+  "expected": [
+   "networkx",
+   "@dagrejs/graphlib",
+   "pydot"
+  ]
+ },
+ {
+  "q": "Проверка размеров на чертеже PDF",
+  "expected": [
+   "pdfplumber",
+   "pymupdf"
+  ]
+ },
+ {
+  "q": "Сравнение строк в ведомости",
+  "expected": [
+   "rapidfuzz",
+   "fast-fuzzy"
+  ]
+ },
+ {
+  "q": "Считать объём STEP",
+  "expected": [
+   "cadquery-ocp-novtk"
+  ]
+ },
+ {
+  "q": "прочитать файл .stp",
+  "expected": [
+   "cadquery-ocp-novtk",
+   "cascadio"
+  ]
+ },
+ {
+  "q": "Открыть DWG",
+  "expected": []
+ },
+ {
+  "q": "Разбор файлов компас .cdw",
+  "expected": []
+ },
+ {
+  "q": "Вытащи таблицы из файла .doc",
+  "expected": []
+ },
+ {
+  "q": "построить график из CSV",
+  "expected": [
+   "matplotlib",
+   "plotly"
+  ]
+ },
+ {
+  "q": "Рассчитать напряжение и ток",
+  "expected": [
+   "pint",
+   "complex.js"
+  ]
+ },
+ {
+  "q": "Поиск по тексту документов",
+  "expected": [
+   "native-documents",
+   "fastembed"
+  ]
+ },
+ {
+  "q": "Вывод ANSI",
+  "expected": [
+   "strip-ansi",
+   "rich"
+  ]
+ },
+ {
+  "q": "Node.js для проверки JSON",
+  "expected": [
+   "ajv",
+   "zod"
+  ]
+ },
+ {
+  "q": "Валидация json schema",
+  "expected": [
+   "ajv",
+   "ajv-formats"
+  ]
+ },
+ {
+  "q": "разбор XML",
+  "expected": [
+   "fast-xml-parser",
+   "lxml",
+   "defusedxml"
+  ]
+ },
+ {
+  "q": "прочитай геометрию 3D",
+  "expected": [
+   "trimesh",
+   "manifold3d",
+   "meshio"
+  ]
+ },
+ {
+  "q": "посчитай объём STL",
+  "expected": [
+   "trimesh"
+  ]
+ },
+ {
+  "q": "найди FastEmbed",
+  "expected": [
+   "fastembed"
+  ]
+ },
+ {
+  "q": "Определить тип файла",
+  "expected": [
+   "file-type",
+   "filetype"
+  ]
+ },
+ {
+  "q": "чтение больших таблиц",
+  "expected": [
+   "polars"
+  ]
+ },
+ {
+  "q": "python парсинг CSV",
+  "expected": [
+   "pandas",
+   "polars",
+   "native-documents"
+  ]
+ },
+ {
+  "q": "Проверить формат даты",
+  "expected": [
+   "babel",
+   "python-dateutil",
+   "dateparser"
+  ]
+ },
+ {
+  "q": "превратить WAV в текст",
+  "expected": [
+   "faster-whisper"
+  ]
+ },
+ {
+  "q": "видео ffmpeg",
+  "expected": [
+   "imageio-ffmpeg",
+   "av"
+  ]
+ },
+ {
+  "q": "Запустить тесты PowerShell",
+  "expected": [
+   "Pester"
+  ]
+ },
+ {
+  "q": "подсветка кода",
+  "expected": [
+   "highlight.js",
+   "rich"
+  ]
+ },
+ {
+  "q": "сравнить JSON",
+  "expected": [
+   "jsondiffpatch",
+   "fast-deep-equal"
+  ]
+ },
+ {
+  "q": "поиск по имени в Excel",
+  "expected": [
+   "pandas",
+   "openpyxl"
+  ]
+ },
+ {
+  "q": "название.инструмента.999999",
+  "expected": []
+ },
+ {
+  "q": "numpy2-is-not-here",
+  "expected": []
+ },
+ {
+  "q": "скорость рандомного неустановленного xcv330",
+  "expected": []
+ },
+ {
+  "q": "файл 12345.xyzabc",
+  "expected": []
+ }
+]

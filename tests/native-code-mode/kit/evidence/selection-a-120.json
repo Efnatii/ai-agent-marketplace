@@ -1,0 +1,880 @@
+{
+  "module": "27982b2c99efae816d474907affcde3e457d946b32753aeb6f23c7553f7b462d",
+  "input": "297a5143d6a772c456db1bedc04167e3830113ef0872d0ff6a70901441f0dd07",
+  "engine": "24.24.0",
+  "type": "batch",
+  "attempted": 56,
+  "passed": 56,
+  "ms": 260.79089999999997,
+  "wire": 29196,
+  "samples": [
+    {
+      "q": "вытащи таблицы из PDF",
+      "expected": [
+        "pdfplumber",
+        "native-documents",
+        "pymupdf4llm"
+      ],
+      "answer": [
+        "pdfplumber",
+        "native-documents",
+        "pymupdf4llm"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 3,
+      "invalid": false
+    },
+    {
+      "q": "найди таблицу в скане",
+      "expected": [
+        "native-documents",
+        "rapidocr"
+      ],
+      "answer": [
+        "native-documents"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 1,
+      "invalid": false
+    },
+    {
+      "q": "распознать скан на русском языке",
+      "expected": [
+        "rapidocr",
+        "native-documents"
+      ],
+      "answer": [
+        "native-documents",
+        "rapidocr"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 2,
+      "invalid": false
+    },
+    {
+      "q": "читать PDF постранично",
+      "expected": [
+        "native-documents",
+        "pypdf",
+        "pymupdf",
+        "pypdfium2"
+      ],
+      "answer": [
+        "native-documents",
+        "unpdf",
+        "pymupdf4llm"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 7,
+      "invalid": false
+    },
+    {
+      "q": "извлечь текст из Word",
+      "expected": [
+        "native-documents",
+        "python-docx",
+        "mammoth"
+      ],
+      "answer": [
+        "mammoth",
+        "native-documents",
+        "mammoth"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 7,
+      "invalid": false
+    },
+    {
+      "q": "вынуть текст и заголовки из docx",
+      "expected": [
+        "native-documents",
+        "python-docx",
+        "mammoth"
+      ],
+      "answer": [
+        "python-docx"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 1,
+      "invalid": false
+    },
+    {
+      "q": "формулы в Excel",
+      "expected": [
+        "openpyxl"
+      ],
+      "answer": [
+        "openpyxl",
+        "xlsxwriter"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 2,
+      "invalid": false
+    },
+    {
+      "q": "открыть книгу xlsx",
+      "expected": [
+        "openpyxl",
+        "python-calamine",
+        "native-documents",
+        "read-excel-file"
+      ],
+      "answer": [
+        "native-documents",
+        "read-excel-file",
+        "python-calamine"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 6,
+      "invalid": false
+    },
+    {
+      "q": "создать книгу Excel без Office",
+      "expected": [
+        "ImportExcel",
+        "openpyxl",
+        "xlsxwriter",
+        "write-excel-file"
+      ],
+      "answer": [
+        "ImportExcel"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 1,
+      "invalid": false
+    },
+    {
+      "q": "распарсить таблицы xlsb",
+      "expected": [
+        "pyxlsb",
+        "python-calamine",
+        "native-documents"
+      ],
+      "answer": [
+        "native-documents",
+        "python-calamine",
+        "pyxlsb"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 3,
+      "invalid": false
+    },
+    {
+      "q": "выгрузить слайды из презентации PowerPoint",
+      "expected": [
+        "python-pptx",
+        "native-documents"
+      ],
+      "answer": [
+        "native-documents",
+        "python-pptx"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 2,
+      "invalid": false
+    },
+    {
+      "q": "прочитать письма EML",
+      "expected": [
+        "native-documents"
+      ],
+      "answer": [
+        "native-documents"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 1,
+      "invalid": false
+    },
+    {
+      "q": "достать таблицу из HTML",
+      "expected": [
+        "pandas",
+        "native-documents",
+        "lxml",
+        "beautifulsoup4"
+      ],
+      "answer": [
+        "beautifulsoup4",
+        "pandas",
+        "native-documents"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 10,
+      "invalid": false
+    },
+    {
+      "q": "превратить HTML в Markdown",
+      "expected": [
+        "markdownify",
+        "turndown",
+        "markitdown",
+        "native-documents"
+      ],
+      "answer": [
+        "markdownify",
+        "turndown",
+        "native-documents"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 8,
+      "invalid": false
+    },
+    {
+      "q": "конвертация PDF в Markdown",
+      "expected": [
+        "pymupdf4llm",
+        "native-documents",
+        "markitdown"
+      ],
+      "answer": [
+        "pymupdf4llm",
+        "native-documents"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 2,
+      "invalid": false
+    },
+    {
+      "q": "найти похожие строки",
+      "expected": [
+        "rapidfuzz",
+        "fast-levenshtein",
+        "fast-fuzzy",
+        "fuse.js"
+      ],
+      "answer": [
+        "fast-fuzzy",
+        "fuse.js",
+        "rapidfuzz"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 7,
+      "invalid": false
+    },
+    {
+      "q": "поиск по смыслу",
+      "expected": [
+        "fastembed",
+        "native-documents"
+      ],
+      "answer": [
+        "native-documents",
+        "fastembed"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 2,
+      "invalid": false
+    },
+    {
+      "q": "сравнить два текста",
+      "expected": [
+        "diff",
+        "unidiff"
+      ],
+      "answer": [
+        "diff",
+        "rapidfuzz",
+        "fast-levenshtein"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 5,
+      "invalid": false
+    },
+    {
+      "q": "посчитать токены",
+      "expected": [
+        "tiktoken"
+      ],
+      "answer": [
+        "tiktoken",
+        "markdown-it",
+        "markdown-it-py"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 5,
+      "invalid": false
+    },
+    {
+      "q": "геометрия сборки STEP",
+      "expected": [
+        "cadquery-ocp-novtk"
+      ],
+      "answer": [
+        "cadquery-ocp-novtk"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 1,
+      "invalid": false
+    },
+    {
+      "q": "прочитать модель IFC",
+      "expected": [
+        "ifcopenshell"
+      ],
+      "answer": [
+        "ifcopenshell"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 1,
+      "invalid": false
+    },
+    {
+      "q": "открыть чертёж DXF",
+      "expected": [
+        "ezdxf",
+        "dxf-parser"
+      ],
+      "answer": [
+        "ezdxf",
+        "dxf-parser",
+        "dxf-parser"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 3,
+      "invalid": false
+    },
+    {
+      "q": "перевести STEP в GLTF",
+      "expected": [
+        "cascadio"
+      ],
+      "answer": [
+        "cascadio"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 1,
+      "invalid": false
+    },
+    {
+      "q": "нарисовать электрическую схему",
+      "expected": [
+        "schemdraw"
+      ],
+      "answer": [
+        "schemdraw"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 1,
+      "invalid": false
+    },
+    {
+      "q": "схемы и платы KiCad",
+      "expected": [
+        "kiutils"
+      ],
+      "answer": [
+        "kiutils"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 1,
+      "invalid": false
+    },
+    {
+      "q": "прочитать журнал CAN",
+      "expected": [
+        "python-can",
+        "cantools"
+      ],
+      "answer": [
+        "python-can",
+        "cantools"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 2,
+      "invalid": false
+    },
+    {
+      "q": "моделирование ПИД",
+      "expected": [
+        "simple-pid",
+        "control"
+      ],
+      "answer": [
+        "simple-pid"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 1,
+      "invalid": false
+    },
+    {
+      "q": "считать данные из MATLAB",
+      "expected": [
+        "mat73",
+        "scipy"
+      ],
+      "answer": [
+        "mat73",
+        "scipy"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 2,
+      "invalid": false
+    },
+    {
+      "q": "сравнить два изображения",
+      "expected": [
+        "pixelmatch",
+        "opencv-python-headless"
+      ],
+      "answer": [
+        "pixelmatch",
+        "opencv-python-headless",
+        "pixelmatch"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 3,
+      "invalid": false
+    },
+    {
+      "q": "считать QR-код",
+      "expected": [
+        "jsqr",
+        "zxing-cpp"
+      ],
+      "answer": [
+        "jsqr",
+        "zxing-cpp",
+        "qrcode"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 4,
+      "invalid": false
+    },
+    {
+      "q": "проанализировать WAV",
+      "expected": [
+        "soundfile",
+        "av"
+      ],
+      "answer": [
+        "soundfile",
+        "av",
+        "faster-whisper"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 3,
+      "invalid": false
+    },
+    {
+      "q": "прочитать JSON потоково",
+      "expected": [
+        "ijson"
+      ],
+      "answer": [
+        "ijson"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 1,
+      "invalid": false
+    },
+    {
+      "q": "проверка схемы JSON",
+      "expected": [
+        "ajv"
+      ],
+      "answer": [
+        "ajv",
+        "ajv-formats",
+        "zod"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 7,
+      "invalid": false
+    },
+    {
+      "q": "проверить TypeScript",
+      "expected": [
+        "typescript"
+      ],
+      "answer": [
+        "typescript",
+        "zod",
+        "typescript"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 4,
+      "invalid": false
+    },
+    {
+      "q": "посчитать точную сумму цен",
+      "expected": [
+        "decimal.js"
+      ],
+      "answer": [
+        "decimal.js",
+        "decimal.js"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 2,
+      "invalid": false
+    },
+    {
+      "q": "найти кратчайший путь в графе",
+      "expected": [
+        "networkx",
+        "@dagrejs/graphlib"
+      ],
+      "answer": [
+        "networkx"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 1,
+      "invalid": false
+    },
+    {
+      "q": "нарисовать график",
+      "expected": [
+        "matplotlib",
+        "plotly"
+      ],
+      "answer": [
+        "matplotlib",
+        "plotly"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 2,
+      "invalid": false
+    },
+    {
+      "q": "конвертировать единицы измерения",
+      "expected": [
+        "pint"
+      ],
+      "answer": [
+        "pint"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 1,
+      "invalid": false
+    },
+    {
+      "q": "openpyxl",
+      "expected": [
+        "openpyxl"
+      ],
+      "answer": [
+        "openpyxl"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 1,
+      "invalid": false
+    },
+    {
+      "q": "@babel/parser",
+      "expected": [
+        "@babel/parser"
+      ],
+      "answer": [
+        "@babel/parser",
+        "@babel/parser",
+        "@babel/helper-string-parser"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 4,
+      "invalid": false
+    },
+    {
+      "q": "docx",
+      "expected": [
+        "docx",
+        "python-docx"
+      ],
+      "answer": [
+        "docx",
+        "docx",
+        "python-docx"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 7,
+      "invalid": false
+    },
+    {
+      "q": "смета",
+      "expected": [
+        "openpyxl",
+        "xlsxwriter",
+        "pandas",
+        "ImportExcel"
+      ],
+      "answer": [
+        "openpyxl",
+        "read-excel-file",
+        "write-excel-file"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 11,
+      "invalid": false
+    },
+    {
+      "q": "электротехника",
+      "expected": [
+        "schemdraw"
+      ],
+      "answer": [
+        "kiutils",
+        "schemdraw",
+        "complex.js"
+      ],
+      "ok": true,
+      "rank": 2,
+      "total": 5,
+      "invalid": false
+    },
+    {
+      "q": "REA",
+      "expected": [
+        "pefile",
+        "pyelftools"
+      ],
+      "answer": [
+        "pefile",
+        "pyelftools",
+        "binary-parser"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 12,
+      "invalid": false
+    },
+    {
+      "q": "Кодировка CSV",
+      "expected": [
+        "charset-normalizer",
+        "chardet",
+        "iconv-lite"
+      ],
+      "answer": [
+        "chardet",
+        "iconv-lite",
+        "charset-normalizer"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 5,
+      "invalid": false
+    },
+    {
+      "q": "PowerShell Excel",
+      "expected": [
+        "ImportExcel"
+      ],
+      "answer": [
+        "ImportExcel"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 1,
+      "invalid": false
+    },
+    {
+      "q": "PowerShell YAML",
+      "expected": [
+        "powershell-yaml"
+      ],
+      "answer": [
+        "powershell-yaml"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 1,
+      "invalid": false
+    },
+    {
+      "q": "python анализ таблиц",
+      "expected": [
+        "pandas",
+        "polars",
+        "duckdb"
+      ],
+      "answer": [
+        "pandas",
+        "polars",
+        "scikit-learn"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 3,
+      "invalid": false
+    },
+    {
+      "q": "Bun прочитать XLSX",
+      "expected": [
+        "read-excel-file"
+      ],
+      "answer": [
+        "read-excel-file"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 1,
+      "invalid": false
+    },
+    {
+      "q": "Node.js матрицы",
+      "expected": [
+        "ml-matrix",
+        "mathjs"
+      ],
+      "answer": [
+        "mathjs",
+        "ml-matrix"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 2,
+      "invalid": false
+    },
+    {
+      "q": "nonexistent-package-z8982",
+      "expected": [],
+      "answer": [],
+      "ok": true,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "несуществующий формат XYZ999919",
+      "expected": [],
+      "answer": [],
+      "ok": true,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "xlsx неизвестнаябиблиотека",
+      "expected": [],
+      "answer": [],
+      "ok": true,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "!;;;",
+      "expected": [],
+      "answer": [],
+      "ok": true,
+      "rank": 0,
+      "invalid": true
+    },
+    {
+      "q": "stepwise-nonexistent",
+      "expected": [],
+      "answer": [],
+      "ok": true,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "разблокировать несуществующий файл",
+      "expected": [],
+      "answer": [],
+      "ok": true,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    }
+  ],
+  "levels": [
+    {
+      "calls": 6,
+      "ms": 78.9464,
+      "received": 3663
+    },
+    {
+      "calls": 6,
+      "ms": 27.845700000000008,
+      "received": 3452
+    },
+    {
+      "calls": 6,
+      "ms": 21.523200000000003,
+      "received": 4086
+    },
+    {
+      "calls": 6,
+      "ms": 22.892899999999997,
+      "received": 2615
+    },
+    {
+      "calls": 6,
+      "ms": 22.288399999999996,
+      "received": 3076
+    },
+    {
+      "calls": 6,
+      "ms": 18.563299999999998,
+      "received": 3439
+    },
+    {
+      "calls": 6,
+      "ms": 22.004899999999992,
+      "received": 3320
+    },
+    {
+      "calls": 6,
+      "ms": 16.094300000000032,
+      "received": 3327
+    },
+    {
+      "calls": 5,
+      "ms": 16.171400000000006,
+      "received": 1518
+    },
+    {
+      "calls": 1,
+      "ms": 0.18709999999998672,
+      "received": 218
+    },
+    {
+      "calls": 2,
+      "ms": 13.028500000000008,
+      "received": 482
+    }
+  ]
+}

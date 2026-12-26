@@ -1,0 +1,612 @@
+{
+  "module": "27982b2c99efae816d474907affcde3e457d946b32753aeb6f23c7553f7b462d",
+  "input": "80949f72593c6ba864fe431d18b41ef127ff0222526ffe741949bf8b113e547c",
+  "engine": "24.24.0",
+  "type": "batch",
+  "attempted": 40,
+  "passed": 40,
+  "ms": 163.01839999999999,
+  "wire": 20455,
+  "samples": [
+    {
+      "q": "распознай текст со сканов",
+      "expected": [
+        "rapidocr",
+        "native-documents"
+      ],
+      "answer": [
+        "rapidocr",
+        "native-documents"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 2,
+      "invalid": false
+    },
+    {
+      "q": "Найди библиотеку для распознавания русского текста",
+      "expected": [
+        "rapidocr",
+        "native-documents"
+      ],
+      "answer": [
+        "rapidocr",
+        "native-documents"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 2,
+      "invalid": false
+    },
+    {
+      "q": "Python для извлечения таблицы из PDF",
+      "expected": [
+        "pdfplumber",
+        "native-documents"
+      ],
+      "answer": [
+        "pdfplumber",
+        "native-documents",
+        "pymupdf4llm"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 3,
+      "invalid": false
+    },
+    {
+      "q": "Разобрать таблицы из Word",
+      "expected": [
+        "mammoth",
+        "python-docx",
+        "native-documents"
+      ],
+      "answer": [
+        "native-documents",
+        "mammoth",
+        "mammoth"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 7,
+      "invalid": false
+    },
+    {
+      "q": "прочитать XLSB",
+      "expected": [
+        "pyxlsb",
+        "python-calamine",
+        "native-documents"
+      ],
+      "answer": [
+        "native-documents",
+        "python-calamine",
+        "pyxlsb"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 3,
+      "invalid": false
+    },
+    {
+      "q": "записать таблицу в XLSX без Excel",
+      "expected": [
+        "xlsxwriter",
+        "write-excel-file",
+        "openpyxl"
+      ],
+      "answer": [
+        "write-excel-file",
+        "xlsxwriter",
+        "openpyxl"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 5,
+      "invalid": false
+    },
+    {
+      "q": "Bun сравнение изображений",
+      "expected": [
+        "pixelmatch"
+      ],
+      "answer": [
+        "pixelmatch"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 1,
+      "invalid": false
+    },
+    {
+      "q": "расчёт точной стоимости",
+      "expected": [
+        "decimal.js"
+      ],
+      "answer": [
+        "decimal.js",
+        "decimal.js"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 2,
+      "invalid": false
+    },
+    {
+      "q": "Подбери модуль для работы с графами",
+      "expected": [
+        "networkx",
+        "@dagrejs/graphlib",
+        "pydot"
+      ],
+      "answer": [
+        "@dagrejs/graphlib",
+        "networkx",
+        "pydot"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 9,
+      "invalid": false
+    },
+    {
+      "q": "Проверка размеров на чертеже PDF",
+      "expected": [
+        "pdfplumber",
+        "pymupdf"
+      ],
+      "answer": [
+        "pdfplumber"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 1,
+      "invalid": false
+    },
+    {
+      "q": "Сравнение строк в ведомости",
+      "expected": [
+        "rapidfuzz",
+        "fast-fuzzy"
+      ],
+      "answer": [
+        "rapidfuzz"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 1,
+      "invalid": false
+    },
+    {
+      "q": "Считать объём STEP",
+      "expected": [
+        "cadquery-ocp-novtk"
+      ],
+      "answer": [
+        "cadquery-ocp-novtk"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 1,
+      "invalid": false
+    },
+    {
+      "q": "прочитать файл .stp",
+      "expected": [
+        "cadquery-ocp-novtk",
+        "cascadio"
+      ],
+      "answer": [
+        "cadquery-ocp-novtk",
+        "cascadio"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 2,
+      "invalid": false
+    },
+    {
+      "q": "Открыть DWG",
+      "expected": [],
+      "answer": [],
+      "ok": true,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "Разбор файлов компас .cdw",
+      "expected": [],
+      "answer": [],
+      "ok": true,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "Вытащи таблицы из файла .doc",
+      "expected": [],
+      "answer": [],
+      "ok": true,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "построить график из CSV",
+      "expected": [
+        "matplotlib",
+        "plotly"
+      ],
+      "answer": [
+        "matplotlib"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 1,
+      "invalid": false
+    },
+    {
+      "q": "Рассчитать напряжение и ток",
+      "expected": [
+        "pint",
+        "complex.js"
+      ],
+      "answer": [
+        "complex.js",
+        "pint",
+        "complex.js"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 3,
+      "invalid": false
+    },
+    {
+      "q": "Поиск по тексту документов",
+      "expected": [
+        "native-documents",
+        "fastembed"
+      ],
+      "answer": [
+        "native-documents",
+        "fastembed"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 2,
+      "invalid": false
+    },
+    {
+      "q": "Вывод ANSI",
+      "expected": [
+        "strip-ansi",
+        "rich"
+      ],
+      "answer": [
+        "strip-ansi",
+        "rich",
+        "strip-ansi"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 3,
+      "invalid": false
+    },
+    {
+      "q": "Node.js для проверки JSON",
+      "expected": [
+        "ajv",
+        "zod"
+      ],
+      "answer": [
+        "ajv",
+        "ajv-formats",
+        "zod"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 3,
+      "invalid": false
+    },
+    {
+      "q": "Валидация json schema",
+      "expected": [
+        "ajv",
+        "ajv-formats"
+      ],
+      "answer": [
+        "ajv",
+        "ajv-formats",
+        "ajv"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 4,
+      "invalid": false
+    },
+    {
+      "q": "разбор XML",
+      "expected": [
+        "fast-xml-parser",
+        "lxml",
+        "defusedxml"
+      ],
+      "answer": [
+        "fast-xml-parser",
+        "fast-xml-builder",
+        "xml-naming"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 13,
+      "invalid": false
+    },
+    {
+      "q": "прочитай геометрию 3D",
+      "expected": [
+        "trimesh",
+        "manifold3d",
+        "meshio"
+      ],
+      "answer": [
+        "trimesh",
+        "three",
+        "manifold3d"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 6,
+      "invalid": false
+    },
+    {
+      "q": "посчитай объём STL",
+      "expected": [
+        "trimesh"
+      ],
+      "answer": [
+        "trimesh",
+        "manifold3d"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 2,
+      "invalid": false
+    },
+    {
+      "q": "найди FastEmbed",
+      "expected": [
+        "fastembed"
+      ],
+      "answer": [
+        "fastembed"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 1,
+      "invalid": false
+    },
+    {
+      "q": "Определить тип файла",
+      "expected": [
+        "file-type",
+        "filetype"
+      ],
+      "answer": [
+        "file-type",
+        "papaparse",
+        "zod"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 14,
+      "invalid": false
+    },
+    {
+      "q": "чтение больших таблиц",
+      "expected": [
+        "polars"
+      ],
+      "answer": [
+        "polars"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 1,
+      "invalid": false
+    },
+    {
+      "q": "python парсинг CSV",
+      "expected": [
+        "pandas",
+        "polars",
+        "native-documents"
+      ],
+      "answer": [
+        "native-documents",
+        "charset-normalizer",
+        "duckdb"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 6,
+      "invalid": false
+    },
+    {
+      "q": "Проверить формат даты",
+      "expected": [
+        "babel",
+        "python-dateutil",
+        "dateparser"
+      ],
+      "answer": [
+        "dateparser",
+        "ajv-formats",
+        "ajv-formats"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 3,
+      "invalid": false
+    },
+    {
+      "q": "превратить WAV в текст",
+      "expected": [
+        "faster-whisper"
+      ],
+      "answer": [
+        "faster-whisper"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 1,
+      "invalid": false
+    },
+    {
+      "q": "видео ffmpeg",
+      "expected": [
+        "imageio-ffmpeg",
+        "av"
+      ],
+      "answer": [
+        "imageio-ffmpeg",
+        "av"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 2,
+      "invalid": false
+    },
+    {
+      "q": "Запустить тесты PowerShell",
+      "expected": [
+        "Pester"
+      ],
+      "answer": [
+        "Pester"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 1,
+      "invalid": false
+    },
+    {
+      "q": "подсветка кода",
+      "expected": [
+        "highlight.js",
+        "rich"
+      ],
+      "answer": [
+        "highlight.js",
+        "highlight.js"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 2,
+      "invalid": false
+    },
+    {
+      "q": "сравнить JSON",
+      "expected": [
+        "jsondiffpatch",
+        "fast-deep-equal"
+      ],
+      "answer": [
+        "jsondiffpatch",
+        "fast-deep-equal",
+        "deepdiff"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 5,
+      "invalid": false
+    },
+    {
+      "q": "поиск по имени в Excel",
+      "expected": [
+        "pandas",
+        "openpyxl"
+      ],
+      "answer": [
+        "openpyxl"
+      ],
+      "ok": true,
+      "rank": 1,
+      "total": 1,
+      "invalid": false
+    },
+    {
+      "q": "название.инструмента.999999",
+      "expected": [],
+      "answer": [],
+      "ok": true,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "numpy2-is-not-here",
+      "expected": [],
+      "answer": [],
+      "ok": true,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "скорость рандомного неустановленного xcv330",
+      "expected": [],
+      "answer": [],
+      "ok": true,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    },
+    {
+      "q": "файл 12345.xyzabc",
+      "expected": [],
+      "answer": [],
+      "ok": true,
+      "rank": 0,
+      "total": 0,
+      "invalid": false
+    }
+  ],
+  "levels": [
+    {
+      "calls": 6,
+      "ms": 39.22489999999999,
+      "received": 4407
+    },
+    {
+      "calls": 6,
+      "ms": 21.916700000000006,
+      "received": 2860
+    },
+    {
+      "calls": 6,
+      "ms": 23.295900000000003,
+      "received": 2103
+    },
+    {
+      "calls": 6,
+      "ms": 22.141999999999996,
+      "received": 4000
+    },
+    {
+      "calls": 6,
+      "ms": 16.6678,
+      "received": 3410
+    },
+    {
+      "calls": 6,
+      "ms": 17.826700000000017,
+      "received": 2879
+    },
+    {
+      "calls": 4,
+      "ms": 20.792699999999996,
+      "received": 796
+    }
+  ]
+}

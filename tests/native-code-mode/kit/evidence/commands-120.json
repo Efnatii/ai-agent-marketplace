@@ -1,0 +1,88 @@
+{
+  "inventory": "4f3bf886124dcdf2f01ceae8a6dd0b8fea0760e17ddd9ea0b018c3bee5bcf3ac",
+  "app": "native_release_check/0.179.0-alpha.5.1",
+  "commands": [
+    {
+      "registered": "native-code-mode:native-edit",
+      "title": "Исправить ячейку",
+      "command": "$native-edit",
+      "hash": "29d5d9f55176960b898c200790bc56e9e7c4d0dfc87571db581a2285f8f5ae38",
+      "policy": {},
+      "exclusive": true
+    },
+    {
+      "registered": "native-code-mode:native-env",
+      "title": "Выбрать среду",
+      "command": "$native-env",
+      "hash": "32ff7908b69e1004743241e1ed4a27eeff0760b1b6f8732848299491f706cd28",
+      "policy": {},
+      "exclusive": true
+    },
+    {
+      "registered": "native-code-mode:native-execution",
+      "title": "Inline запуск кода",
+      "command": "$native-execution",
+      "hash": "3214dfe9680621b8472da72942b0cedb8e921383d84a8d6279e14b4020cf11c8",
+      "policy": {},
+      "exclusive": false
+    },
+    {
+      "registered": "native-code-mode:native-find",
+      "title": "Найти инструмент",
+      "command": "$native-find",
+      "hash": "68123b4e25b031acacb656e988fb4941258ebc815609c28f0ba567caa91374da",
+      "policy": {},
+      "exclusive": true
+    },
+    {
+      "registered": "native-code-mode:native-install",
+      "title": "Установить библиотеку",
+      "command": "$native-install",
+      "hash": "8b0f6590a9fac5347fbf698a1980fae0f9bb58a35244be5881955d6c1a9d8976",
+      "policy": {},
+      "exclusive": true
+    },
+    {
+      "registered": "native-code-mode:native-jobs",
+      "title": "Проверить запуски",
+      "command": "$native-jobs",
+      "hash": "2e0a0ab4aa843b2f1d8f2b71d9620f9fa7c6d8a1badde2e7d39ba01e2ea3e6f0",
+      "policy": {},
+      "exclusive": true
+    },
+    {
+      "registered": "native-code-mode:native-link",
+      "title": "Связать с плагином",
+      "command": "$native-link",
+      "hash": "d309886d551401cc8424a4d068d6ada66ad063c2a74dd21fdd2889fa21d83d01",
+      "policy": {},
+      "exclusive": true
+    },
+    {
+      "registered": "native-code-mode:native-mod",
+      "title": "Подключить модуль",
+      "command": "$native-mod",
+      "hash": "fff8981ef6898598785f264bd194d0b17841049e080526dd0db9b19e6e60677f",
+      "policy": {},
+      "exclusive": true
+    },
+    {
+      "registered": "native-code-mode:native-read",
+      "title": "Разобрать документ",
+      "command": "$native-read",
+      "hash": "9afc762ba1f33f607cbd8eb217e3620f576ea054bf7625e947eced75b0b2e82d",
+      "policy": {},
+      "exclusive": true
+    },
+    {
+      "registered": "native-code-mode:native-settings",
+      "title": "Открыть настройки",
+      "command": "$native-settings",
+      "hash": "3ac595513fec33bb4788957d8814ce1d5cb759aebaee4f9ecd61ab75aa3727b6",
+      "policy": {},
+      "exclusive": true
+    }
+  ],
+  "unchanged": true,
+  "modelRequests": 0
+}

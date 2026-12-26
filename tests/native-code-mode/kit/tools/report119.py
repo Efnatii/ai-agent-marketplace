@@ -5,6 +5,14 @@ sys.dont_write_bytecode=True
 ROOT=Path(__file__).resolve().parents[1]
 FILE='docs/native-1.0.19.html'
 def material(root=ROOT):
+    if (root/'evidence/manifest-119.txt').is_file():
+        import tempfile
+        sys.path.insert(0,str(root/'tests'))
+        import snapshot119
+        with tempfile.TemporaryDirectory(prefix='native-docs-119-')as temp:
+            restored=Path(temp).resolve()
+            snapshot119.check(root,materialize=restored)
+            return material(restored)
     read=lambda key:json.loads((root/'evidence'/(key+'-119.json')).read_bytes())
     skills=read('commands')
     items={s['command']:s for s in skills['commands']}

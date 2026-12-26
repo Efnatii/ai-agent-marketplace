@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Native и Code Mode · команды и библиотеки · 1.0.20</title>
+<style>
+:root{color-scheme:dark;--bg:#18181a;--tray:#222225;--edge:#353538;--text:#efeff1;--weak:#afafb6;--lilac:#c6b1ff;--green:#84dfc7;--warn:#f7bd87;--code:"Cascadia Mono",Consolas,monospace;font:15px/1.55 "Segoe UI Variable","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text)}
+*{box-sizing:border-box}body{margin:0}main,header>div{width:min(1190px,100%);margin:auto;padding:0 26px}main{padding-bottom:36px}
+button,input,select{font:inherit;color:inherit;background:var(--tray);border:1px solid var(--edge);border-radius:8px;padding:7px 12px;min-height:36px}
+button{cursor:pointer}button:hover,button[aria-pressed=true]{background:#36363a}button[aria-pressed=true]{color:white}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--lilac);outline-offset:3px}
+button:disabled{opacity:.34;cursor:default}button.plain{border:none;background:none;color:var(--weak)}button.plain:hover{color:white}
+header{border-bottom:1px solid var(--edge);background:#171719}
+header>div,nav,.row,.insert,.page,.tabs,.filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header>div{padding-block:14px;justify-content:space-between}header strong{font-weight:600;letter-spacing:-.2px;font-size:17px;display:flex;align-items:center;gap:10px}
+header b{font:600 15px var(--code);color:var(--lilac);background:#312a40;border-radius:8px;padding:5px 7px}
+mark{font:12px var(--code);color:var(--weak);background:transparent}
+nav,.tabs{gap:5px;flex-wrap:nowrap;overflow:auto;scrollbar-width:none;padding:4px 1px}nav::-webkit-scrollbar,.tabs::-webkit-scrollbar{display:none}
+nav button,.tabs button{white-space:nowrap;background:transparent;border:0;color:var(--weak);padding:7px 12px;font-size:14px}
+nav button[aria-pressed=true]{background:#302b3b;color:#dfd1ff}
+.hero{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:26px 0}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3.5vw,32px);line-height:1.24;font-weight:620;letter-spacing:-.8px}h2{font-size:24px;line-height:1.3;font-weight:600;letter-spacing:-.5px}h3{font-size:16px;font-weight:600}
+p,small{color:var(--weak)}p{margin-top:7px}small{display:inline-block;font-size:13px}.row{justify-content:space-between}
+.split{display:grid;grid-template-columns:minmax(262px,30%) minmax(0,1fr);gap:24px;align-items:start}
+.list{display:grid;gap:4px;align-content:start;min-width:0}.list button{text-align:left;display:flex;align-items:center;gap:11px;flex-wrap:wrap;border:1px solid transparent;background:none;padding:9px 10px;justify-content:space-between;font-size:14px}
+.list button:hover{background:var(--tray)}.list button[aria-pressed=true]{background:#302b3b;border-color:#443b58}.list button[aria-pressed=true] code{color:var(--lilac)}.list button code{color:var(--weak);font-size:12px}
+code,.mono{font-family:var(--code);font-size:.93em;overflow-wrap:anywhere}
+.card{background:var(--tray);border:1px solid var(--edge);border-radius:15px;min-width:0;padding:24px}.card p{max-width:68ch}
+.eyebrow{font:14px var(--code);color:var(--lilac);margin:0 0 13px}
+.insert{margin:21px 0 14px;background:#18181a;border:1px solid #414045;border-radius:11px;align-items:center;justify-content:space-between;padding:16px 15px;gap:16px}
+.insert div{flex:1 1 220px;overflow-wrap:anywhere;white-space:pre-wrap}.insert code{color:var(--lilac)}
+.copy{color:#201831;background:#d3c2ff;font-weight:600;font-size:13px;border-color:#d3c2ff}.copy:hover{background:#e2d5ff}.copy.ok{background:var(--green)}
+details{margin-top:18px;padding:12px 0;border-top:1px solid var(--edge)}summary{cursor:pointer;color:var(--weak);font-weight:500}summary:hover{color:white}
+.tip{color:#ddd9e3;line-height:1.6;font-size:14px}.shown{padding-top:14px}.card .row{margin-top:17px}
+.frame{padding:0;border:1px solid var(--edge);border-radius:11px;background:#19191a;overflow:hidden;display:block;width:100%;cursor:zoom-in;font-size:0;line-height:0}
+img{width:100%;height:auto;display:block;object-fit:contain}.frame img{max-height:666px;object-position:left center}
+.filters{margin-bottom:14px}.filters input{flex:1 1 210px;min-width:0}.filters select{max-width:100%}
+.tag{display:inline-flex;font-size:12px;gap:6px;padding:4px 9px;border-radius:6px;color:var(--green);background:#213c35;align-items:center}.tag.w{color:var(--warn);background:#3d3025}.tag.alt{background:#333337;color:#c2c1ca}
+.smallrow{font-size:13px;color:var(--weak);padding-bottom:9px}
+.books{grid-template-columns:minmax(286px,39%) minmax(0,1fr)}.book button{white-space:normal;gap:6px;padding:8px 10px;overflow-wrap:anywhere}.book button>span{color:var(--weak);font-size:12px}
+.page{justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid var(--edge);font-size:13px;color:var(--weak)}
+.page button{padding:4px 14px;font-size:16px;line-height:1.1}
+.gallery{display:grid;grid-template-columns:240px minmax(0,1fr);align-items:start;gap:24px;margin-top:10px}
+.gallery .list{gap:1px}.gallery .list button{padding:7px 10px;min-height:34px}.labels{margin:14px 0}
+dialog{padding:12px;background:#151517;border:1px solid #424247;color:inherit;max-width:97vw;width:fit-content;max-height:97dvh;border-radius:14px}dialog::backdrop{background:#08080ad6}
+dialog>div{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:10px;flex-wrap:wrap}dialog img{width:auto;max-width:92vw;max-height:80dvh;cursor:zoom-out}
+.stat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);gap:18px;align-items:start}
+.stats{display:grid;gap:5px}.stats button{background:none;padding:13px 10px;text-align:left;border:1px solid transparent}
+.stats button[aria-pressed=true],.stats button:hover{border:1px solid var(--edge);background:var(--tray)}
+.stats .change{font-family:var(--code);color:var(--weak)}.stats .gain{color:var(--green)}.stats .loss{color:var(--warn)}
+.bar{height:6px;border-radius:3px;background:#38373c;overflow:hidden;margin-top:8px}.bar i{height:100%;display:block;background:#888793;border-radius:3px}.bar.new i{background:var(--lilac)}
+table{width:100%;font-size:14px;border-collapse:collapse;text-align:left}th,td{padding:10px 6px;border-bottom:1px solid var(--edge);overflow-wrap:anywhere}th{color:var(--weak);font-weight:400}td code{color:#dfd3ff}
+a{color:var(--lilac);text-underline-offset:3px}.num{font-variant-numeric:tabular-nums}.gap{margin-top:18px}
+@media(max-width:890px){.split,.gallery{grid-template-columns:1fr}.split{gap:14px}.cmds{display:flex;overflow-x:auto;scrollbar-width:thin;padding-bottom:5px}.cmds button{flex:none;display:flex;flex-direction:column;align-items:start;gap:2px}.stat{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:17px}.hero{margin:19px 0}header>div{gap:8px}nav{width:100%}header>div,main{padding-inline:15px}.filters{gap:6px}.filters select{font-size:13px}.books{display:flex;flex-direction:column}.books>div{width:100%}.books>.card{order:-1}.book{display:grid;grid-template-columns:1fr 1fr}.book button{min-width:0}.stats button{font-size:13px}h2{font-size:21px}}
+@media(max-width:520px){.book{grid-template-columns:1fr}.card{padding:14px}.page{gap:5px}th,td{font-size:13px}nav button{padding:7px 9px}dialog>div{gap:6px}.stats{grid-template-columns:1fr}.hero p{font-size:14px}}
+dialog img{cursor:zoom-in}dialog .bigview{overflow:auto;max-height:80dvh;max-width:92vw;overscroll-behavior:contain}
+dialog .bigview.expanded img{max-width:none;max-height:none;cursor:zoom-out;min-width:max(120%, min(1200px,145vw))}
+@media(max-width:520px){nav{flex-wrap:wrap;gap:2px}nav button{padding-inline:8px;min-height:32px;font-size:13px}.cmds{scrollbar-width:none}.cmds::-webkit-scrollbar{display:none}}
+#questions button{justify-content:space-between;gap:9px;overflow-wrap:anywhere}#questions small{flex:none;white-space:nowrap}
+#comparison .row+.row{margin-top:12px}#comparison .row{gap:7px}#comparison .hint,.chips button{text-wrap:wrap;white-space:normal;overflow-wrap:anywhere;max-width:100%;text-align:left}
+#comparison .suitable{background:#183c33;color:var(--green);border-color:#366e5d}
+#comparison .suitable:hover{background:#235146}
+#comparison h2{overflow-wrap:anywhere}#selection{margin-top:24px}.pack h2{margin:0}.pack .chips{margin:16px 0}
+.chips button{padding:5px 9px;font-size:13px}.pack [data-syntax=cell] code{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+.pack .row .plain{margin-left:auto}.pack .insert>div{min-width:0}.pack .tabs{margin-bottom:12px}
+#selection .tabs button[aria-pressed=true],#build{background:var(--lilac);color:var(--bg);font-weight:600}
+#comparison .row,#selection .chips{justify-content:flex-start;gap:8px}#comparison .row small{min-width:46px}#selection .chips button{border:1px solid var(--edge)}
+#selection{scroll-margin:18px}#selection .row>h2{margin-right:4px}#questions button[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--lilac)}
+@media(max-width:520px){#build{flex:1 1 100%}.pack .row .plain{margin-left:0}}
+</style>
+</head>
+<body>
+<header><div><strong><b>&lt;/&gt;</b> Native и Code Mode <mark>1.0.20</mark></strong><nav aria-label="Разделы" id="nav"></nav></div></header>
+<main id="body"></main>
+<dialog id="zoom"><div><span id="caption"></span><div class="row"><button id="prev" aria-label="Предыдущий снимок">←</button><button id="next" aria-label="Следующий снимок">→</button><button id="leave" aria-label="Закрыть">Закрыть</button></div></div><section class="bigview" id="imagearea"><img alt="" id="full"></section></dialog>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+'use strict';
+const D=JSON.parse(document.getElementById('data').textContent);
+document.getElementById('data').remove();
+const $=s=>document.getElementById(s);
+function el(tag,txt,cl){const item=document.createElement(tag);if(txt!==undefined&&txt!==null)item.textContent=String(txt);if(cl)item.className=cl;return item}
+function wrap(cls,...xs){const a=el('div',null,cls);a.append(...xs.filter(Boolean));return a}
+function btn(label,fn,active,cl){const b=el('button',label,cl);b.type='button';b.onclick=fn;if(active!==undefined)b.setAttribute('aria-pressed',String(active));return b}
+function notice(title,sub){$('body').append(wrap('hero',wrap('',el('h1',title),el('p',sub))))}
+function tabs(options,key,select){const line=wrap('tabs');for(const [n,label] of Object.entries(options))line.append(btn(label,()=>select(n),key===n));return line}
+function bring(root){const item=root.querySelector('[aria-pressed=true]');if(item&&root.scrollWidth>root.clientWidth)root.scrollLeft=Math.max(0,item.offsetLeft-root.offsetLeft-root.clientWidth/2+item.offsetWidth/2)}
+function insert(cmd,text='',prompt=true){const p=wrap('');p.append(el('code',cmd),document.createTextNode(text?' '+text:''));const b=btn('Скопировать',async()=>{
+const value=p.textContent;
+let copied=false;
+try{await navigator.clipboard.writeText(value);copied=true}catch(e){
+const sel=window.getSelection(),range=document.createRange();range.selectNodeContents(p);sel.removeAllRanges();sel.addRange(range);
+try{copied=document.execCommand('copy')}catch(e){}
+if(copied)sel.removeAllRanges()
+}
+b.textContent=copied?'Скопировано':'Выделено · Ctrl+C';b.classList.toggle('ok',copied);setTimeout(()=>{b.textContent='Скопировать';b.classList.remove('ok')},1900)
+},undefined,'copy');if(!prompt)p.classList.add('mono');return wrap('insert',p,b)}
+const samples={
+install:['Проверь, есть ли openpyxl в общей среде Python. Если пакета нет, установи его и прочитай первую строку ведомости.','Начните с названия библиотеки и укажите среду. Для набора библиотек можно сначала узнать объём загрузки. Установщик возвращает квитанцию для проверки и отката.'],
+link:['Возьми обозначения из спецификации через КОМПАС MCP и сравни с ведомостью Excel через Python. Покажи расхождения с номерами строк.','Code Mode связывает доступные инструменты в одной задаче. Сервисный MCP получает только нужные параметры. Настройки и разрешения стороннего плагина сохраняются.'],
+mod:['Подключи мой локальный модуль PowerShell и проверь список экспортируемых команд.','Укажите файл, целевую программу и её версию. Для модов приложений понадобится их собственный поддерживаемый загрузчик.'],
+settings:['','Открывает панель настроек Native. Для просмотра менять параметры не требуется.'],
+find:['Что из установленного подходит для STEP, DXF и IFC? Покажи версию и пример импорта.','Каталог строится по текущему окружению. После установки новой зависимости повторите поиск.'],
+read:['Найди AUX во всех листах ведомости. Дай название листа, номер строки и итог.','Для PDF запросите страницу, для таблицы строку, для скана при необходимости включите OCR. Модель может получить только найденный фрагмент.'],
+edit:['В последней ячейке замени строку 3, покажи изменения и проверь результат.','Укажите новый текст и при необходимости версию исходника. При наличии побочных эффектов сначала проверьте, можно ли повторять запуск.'],
+jobs:['Проверь все фоновые расчёты. Для ошибок покажи по 2 КиБ с конца stderr.','До 32 известных запусков можно опросить вместе. Ошибка одной ветки не скрывает результат остальных.'],
+env:['Покажи активные среды. Передай из Python в Bun только первые десять строк ведомости и сверь итог.','Переменные закреплены за сеансом. Для другой среды передаются данные или их части с проверкой версии.'],
+execution:['Прочитай ведомость в Python, параллельно проверь даты файлов в PowerShell и сверь результат.','Один вход Native выбирает нужный язык. Code Mode объединяет операции и передаёт подтверждённые данные в следующие вызовы.']
+};
+const screens=D.frames,labels={commands:'Команды $',planner:'Подбор',catalog:'Библиотеки',screens:'Виджет',stats:'Измерения',choices:'Отбор'};
+let active='commands',selected='install',frame=0,work='catalog';
+function picture(i){const f=screens[i],im=el('img');im.alt=f.name;im.src='data:image/png;base64,'+f.png;im.width=f.width;im.height=f.height;const b=btn('',()=>pop(i),undefined,'frame');b.setAttribute('aria-label','Увеличить снимок. '+f.name);b.append(im);return b}
+let large=0;
+function pop(index){$('imagearea').classList.remove('expanded');large=(index+screens.length)%screens.length;const f=screens[large];$('caption').textContent=f.name+' · '+(large+1)+' / '+screens.length;$('full').alt=f.name;$('full').src='data:image/png;base64,'+f.png;if(!$('zoom').open)$('zoom').showModal()}
+$('prev').onclick=()=>pop(large-1);$('next').onclick=()=>pop(large+1);$('leave').onclick=()=>$('zoom').close();$('full').onclick=()=>$('imagearea').classList.toggle('expanded');
+$('zoom').onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();pop(large+(e.key==='ArrowLeft'?-1:1))}};
+$('zoom').addEventListener('click',e=>{if(e.target===$('zoom'))$('zoom').close()});
+let planState={filter:'',page:0,selected:0,picks:[0,2,6],view:'all',format:'command'};
+function planner(){
+ const st=planState, all=D.scenarios;
+ notice('Подберите библиотеки по задаче','Отметьте до 12 задач. Внизу появится одна команда для Codex или готовая ячейка Code Mode. Здесь показаны результаты локальных проверок.');
+ const input=el('input');input.type='search';input.value=st.filter;input.placeholder='Поиск по задаче или пакету';input.setAttribute('aria-label',input.placeholder);
+ const filter=select({all:'Все 96 примеров',match:'Есть подходящий пакет',changed:'Раньше поиск не справился',empty:'Без совпадения'},'Вид примеров',st.view);
+ const menu=wrap('list book'),pages=wrap('page'),detail=wrap('card'),pack=wrap('card pack'),live=el('span',null,'muted');
+ live.setAttribute('aria-live','polite');menu.id='questions';detail.id='comparison';pack.id='selection';
+ const jump=btn('К запросу',()=>{pack.scrollIntoView({block:'start'});pack.querySelector('button[aria-pressed=true]')?.focus({preventScroll:true})});jump.id='build';
+ const build=()=>{
+   const count=st.picks.length,qs=st.picks.map(i=>all[i][0]),limit=count?Math.min(3,Math.floor(20/count)):0;
+   jump.textContent='К запросу · '+count;jump.disabled=!count;
+   const title=wrap('row',el('h2','Один запрос'),el('span',count+' из 12','tag alt'),btn('К задачам ↑',()=>{input.scrollIntoView({block:'center'});input.focus({preventScroll:true})},undefined,'plain'),btn('Очистить',()=>{st.picks=[];draw()},undefined,'plain'));
+   title.lastChild.disabled=!count;
+   pack.replaceChildren(title);
+   if(!count){pack.append(el('p','Найдите задачу и добавьте её в запрос.'));return}
+   const chips=wrap('row chips');
+   for(const i of st.picks){const tag=btn(all[i][0]+' ×',()=>{st.picks=st.picks.filter(x=>x!==i);draw()});tag.setAttribute('aria-label','Убрать '+all[i][0]);chips.append(tag)}
+   const code=[
+    'const result = await tools.mcp__native_js__js({',
+    '  title: "Подобрать библиотеки по задачам",',
+    '  catalog: {queries: '+JSON.stringify(qs)+', limit: '+limit+'},',
+    '  output_format: "raw"',
+    '})',
+    'if (result.isError) throw Error(result.content?.[0]?.text)',
+    'for (const {query, items, total} of result.structuredContent.results) {',
+    '  text([query, total, items.map(({name, version, language, mode}) => [name, version, language, mode])])',
+    '}'
+   ].join('\n');
+   const format=tabs({command:'Команда $',cell:'Код ячейки'},st.format,id=>{st.format=id;build()});
+   const output=st.format==='command'?insert('$native-find','Подбери установленные инструменты одним запросом для задач '+qs.map(q=>'«'+q+'»').join(', ')+'. Укажи версии, среду и способ применения.'):insert(code,'',false);
+   output.dataset.syntax=st.format;
+   pack.append(chips,format,output,el('p','До '+limit+' на задачу. Результат в Codex зависит от вашей среды. Установка пакетов не запускается.','tip'));
+ };
+ function choose(i){
+   st.selected=i;
+   for(const n of menu.children)n.setAttribute('aria-pressed',String(+n.dataset.q===i));
+   const [query,prior,now,match,invalid]=all[i];
+   const selected=st.picks.includes(i);
+   const toggle=btn(selected?'Убрать из запроса':st.picks.length===12?'Выбрано 12 из 12':'Добавить в запрос',()=>{
+    st.picks=selected?st.picks.filter(x=>x!==i):[...st.picks,i];draw()
+   },selected);toggle.id='choose';toggle.disabled=invalid||(!selected&&st.picks.length===12);
+   const options=(items,tag,issue=false)=>{
+     const line=wrap('row',el('small',tag));
+     if(!items.length)line.append(el('span',issue?'Нужно уточнить текст':'Пустой результат','tag alt'));
+     for(const name of items){
+       const b=btn(name,()=>{saved.catalog=[name,'all','all',0];show('catalog')},undefined,'hint');
+       if(match.includes(name))b.classList.add('suitable');
+       line.append(b);
+     }
+     return line
+   };
+   detail.replaceChildren(el('div','Задача '+(i+1)+' из '+all.length,'eyebrow'),el('h2',query),options(prior,'1.0.19'),options(now,'1.0.20',invalid),el('p',invalid?'Строка из знаков препинания отклонена.':match.length?'Цветом отмечены ожидаемые библиотеки. Нажмите название, чтобы найти его в каталоге.':'Совпадений нет. Уточните формат или проверьте профильный плагин.','tip'));
+   if(!invalid)detail.append(toggle);
+ }
+ function draw(){
+   const query=st.filter.trim().toLowerCase(),set=[];
+   all.forEach(([q,old,now,expect,bad],i)=>{
+    if(query&&![q,...old,...now].some(t=>t.toLowerCase().includes(query)))return;
+    if(st.view==='changed'&&(!expect.length||old.some(n=>expect.includes(n))))return;
+    if(st.view==='match'&&!expect.length||st.view==='empty'&&expect.length)return;
+    set.push(i);
+   });
+   const p=6;st.page=Math.max(0,Math.min(st.page,Math.max(0,Math.ceil(set.length/p)-1)));
+   const page=set.slice(st.page*p,(st.page+1)*p);live.textContent='Найдено '+set.length;
+   menu.replaceChildren();
+   for(const i of page){
+    const b=btn('',()=>choose(i),false);
+    b.dataset.q=i;b.append(el('span',all[i][0]),el('small',st.picks.includes(i)?'В запросе':String(i+1)));menu.append(b)
+   }
+   if(page.length)choose(page.includes(st.selected)?st.selected:page[0]);
+   else detail.replaceChildren(el('h2','Примеров не найдено'),el('p','Сбросьте фильтры или откройте полный каталог.'),btn('Все библиотеки',()=>{saved.catalog=[st.filter,'all','all',0];show('catalog')}));
+   const before=btn('←',()=>{st.page--;draw()}),next=btn('→',()=>{st.page++;draw()});
+   before.setAttribute('aria-label','Предыдущая страница');next.setAttribute('aria-label','Следующая страница');
+   before.disabled=!st.page;next.disabled=(st.page+1)*p>=set.length;
+   pages.replaceChildren(before,el('span',set.length?(st.page+1)+' / '+Math.ceil(set.length/p):'0 / 0'),next,live);
+   build()
+ }
+ input.oninput=()=>{st.filter=input.value;st.page=0;draw()};filter.onchange=()=>{st.view=filter.value;st.page=0;draw()};
+ const clear=btn('Сбросить',()=>{st.filter=input.value='';st.view=filter.value='all';st.page=0;draw()});
+ $('body').append(wrap('filters',input,filter,clear,jump),wrap('split books',wrap('',menu,pages),detail),pack);draw()
+}
+function commands(){
+notice('Выберите действие','В поле сообщения Codex наберите $native, выберите навык и допишите задачу.');
+const list=wrap('list cmds'),side=wrap('card'),pick=k=>{selected=k;for(const b of list.children)b.setAttribute('aria-pressed',String(b.dataset.key===k));
+const [,title,desc]=D.commands.find(t=>t[0]===k);const [sample,tip]=samples[k];
+side.replaceChildren(el('div','$native-'+k,'eyebrow'),el('h2',title),el('p',desc),insert('$native-'+k,sample),el('p',tip,'tip'));
+const jump=['install','find','env','read','mod'].includes(k)?'catalog':'screens';
+side.append(wrap('row',btn(jump==='catalog'?'К библиотекам →':'К снимкам →',()=>{if(jump==='screens')frame=k==='edit'?6:k==='jobs'?9:0;show(jump)},undefined,'plain'),el('small',k==='execution'?'Доступен автоматически':'Только по вашему выбору')));
+if(['find','install'].includes(k))side.append(btn('Собрать запрос из примеров',()=>show('planner'),undefined,'plain'));bring(list)};
+for(const [k,title] of D.commands){const b=btn(title,()=>pick(k),k===selected);b.dataset.key=k;b.append(el('code','$native-'+k));list.append(b)}
+const detail=el('details');detail.append(el('summary','Как выглядит меню в Codex App'),wrap('shown',picture(0)));
+$('body').append(wrap('split',list,wrap('',side,detail)));pick(selected)
+}
+const languages={python:'Python',node:'Node.js',bun:'Bun',powershell:'PowerShell',program:'Программы'};
+const decisions={chosen:'Выбран',dependency:'Зависимость',preserved:'Уже был',preserved_advisory:'Был · замечание',no_wheel:'Нет колеса',registry_warning:'Заметка реестра',initial_audit:'Аудит',not_in_resolution:'Не вошёл',other_runtime:'Другая среда',deprecated:'Устарел',alternate:'Альтернатива',broad:'Общий отбор'};
+const catalogs={pypi:'PyPI',npm:'npm',psgallery:'PowerShell Gallery'};
+function select(labels,name,value){const s=el('select');s.setAttribute('aria-label',name);for(const [id,caption]of Object.entries(labels)){const opt=el('option',caption);opt.value=id;opt.selected=value===id;s.append(opt)}return s}
+const compare=(a,b)=>a.localeCompare(b,'ru',{sensitivity:'base'});
+const saved={catalog:['','all','all',0],choices:['','all','all',0]};
+function browse(screen){
+const mode=screen?'choices':'catalog',state=saved[mode];
+const data=screen?D.screened.map(([language,name,version,decision])=>({language,name,version,decision})):Object.values(D.packages).flat();
+const lang=screen?catalogs:languages;
+notice(screen?'Как выбирали пакеты':'Библиотеки и программы',screen?'3 917 записей трёх реестров. Для каждой указан результат отбора по доступным сведениям.':'В 1.0.20 сверены 1 077 записей. Отметки вызовов относятся к тем же версиям библиотек в 1.0.19. В своём профиле используйте $native-find.');
+const q=el('input');q.type='search';q.value=state[0];q.placeholder=screen?'Название пакета':'Название или задача, например OCR';q.setAttribute('aria-label','Поиск');
+const family=select({all:screen?'Все реестры':'Все среды',...lang},screen?'Реестр':'Среда',state[1]);
+const scope=select(screen?{all:'Все решения',...decisions}:{all:'Все записи',checked:'Испытаны',isolated:'Отдельный процесс',direct:'Прямые зависимости JS'},'Статус',state[2]);
+const counter=wrap('row smallrow'),list=wrap('list book'),page=wrap('page'),box=wrap('card');
+const tips=wrap('filters',q,family,scope,btn('Сбросить',()=>{q.value='';scope.value=family.value='all';refresh()}));
+const status=el('div');status.setAttribute('aria-live','polite');counter.append(status);
+$('body').append(tips,counter,wrap('split books',wrap('',list,page),box));
+let rows=[],pageSize=10;
+const selectRow=(d,b)=>{
+ for(const k of list.children)k.setAttribute('aria-pressed',String(k===b));
+ const name=el('h2',d.name);name.style.overflowWrap='anywhere';
+ box.replaceChildren(el('div',lang[d.language]+(d.version?' · '+d.version:''),'eyebrow'),name);
+ if(screen){
+ box.append(wrap('labels',el('span',decisions[d.decision]||d.decision,'tag alt')),el('p',D.reasons[d.decision]||d.decision,'tip'));
+ box.append(el('p','Статус относится к проверке реестра. Доступность в конкретной среде проверяется отдельно.'));
+ box.append(wrap('row',btn('Найти в библиотеке →',()=>{saved.catalog=[d.name,'all','all',0];show('catalog')},undefined,'plain')));
+ }else{
+ const parts=[el('span',d.checked?'Проверен вызов':'Есть в каталоге',d.checked?'tag':'tag alt')];
+ if(d.mode==='isolated')parts.push(el('span','Отдельный процесс','tag w'));
+ if(d.direct===false)parts.push(el('span','Зависимость','tag alt'));
+ box.append(wrap('labels row',...parts),el('p',d.purpose||(d.package?'Команда из пакета '+d.package:'Поиск в установленной среде'),'tip'));
+ if(d.name.toLowerCase()==='pillow')box.append(el('p','Для версии 13.0.0 есть предупреждение GHSA-rr9w-vmjp-9cg9. Учитывайте его при выборе обработки.'));
+ if(d.usage)box.append(insert(d.usage,'',false));
+ if(d.mode==='isolated')box.append(el('p','Для Native задайте mode="isolated". В таком запуске переменные основного REPL недоступны.'));
+ if(d.relative_path)box.append(wrap('gap',el('small','Относительно каталога Native'),el('div',d.relative_path,'mono')));
+ box.append(el('h3','Проверить в своём профиле','gap'),insert('$native-find',d.name+' · '+lang[d.language]+'. Покажи доступную версию и проверь её на примере.'));
+ }
+};
+function draw(){
+ list.replaceChildren();page.replaceChildren();
+ const offset=state[3],size=rows.length;
+ status.textContent=size?('Показаны '+(1+offset)+'–'+Math.min(offset+pageSize,size)+' из '+size):'Совпадений нет';
+ let first=null;
+ for(const v of rows.slice(offset,offset+pageSize)){
+  const b=btn(v.name,()=>selectRow(v,b),false);
+  b.append(el('span',lang[v.language]));list.append(b);if(!first)first=b;
+ }
+ if(first){selectRow(rows[offset],first)}else{box.replaceChildren(el('h2','В этой выборке ничего нет'),el('p','Проверьте написание или сбросьте фильтры.'))}
+ const back=btn('←',()=>{state[3]-=pageSize;draw()}),forward=btn('→',()=>{state[3]+=pageSize;draw()});
+ back.setAttribute('aria-label','Предыдущие записи');forward.setAttribute('aria-label','Следующие записи');back.disabled=offset===0;forward.disabled=offset+pageSize>=size;
+ if(size>pageSize)page.append(back,el('span',(offset/pageSize+1)+' / '+Math.ceil(size/pageSize)),forward)
+}
+function refresh(ev=true){
+ const value=q.value.trim().toLowerCase();state[0]=q.value;state[1]=family.value;state[2]=scope.value;if(ev)state[3]=0;
+ const words=value.split(/\s+/).filter(Boolean);
+ rows=data.filter(v=>{
+  if(family.value!=='all'&&v.language!==family.value)return false;
+  if(scope.value!=='all'&&!(screen?v.decision===scope.value:scope.value==='isolated'?v.mode==='isolated':v[scope.value]))return false;
+  if(!words.length)return true;
+  const body=[v.name,v.version,lang[v.language],v.usage,v.purpose,v.package].filter(Boolean).join(' ').toLowerCase();
+  return words.every(w=>body.includes(w))
+ });
+ const rank=d=>d.name.toLowerCase()===value?0:d.name.toLowerCase().startsWith(value)&&value?1:d.checked?2:3;
+ rows.sort((a,b)=>rank(a)-rank(b)||compare(a.name,b.name));draw()
+}
+q.oninput=family.onchange=scope.onchange=refresh;
+refresh(false)
+}
+function gallery(){
+notice('Виджет и вызовы','Снимки проверки 1.0.19. В 1.0.20 код виджета сохранён. Нажмите снимок для увеличения, листайте стрелками.');
+const family=screens[frame].family;
+const controls=tabs({'Codex App':'Codex App','Вызовы':'Вызовы','Оформление':'Оформление'},family,key=>{frame=screens.findIndex(x=>x.family===key);show('screens')});
+const cases=wrap('list cmds'),box=wrap('');
+const choose=i=>{frame=i;const o=screens[i];box.replaceChildren(picture(i),el('p',o.caption),el('small',o.preview_build?'Отдельный Codex App · снимок этапа проверки интерфейса':'Chromium · собранный виджет 1.0.20'));
+for(const b of cases.children)b.setAttribute('aria-pressed',String(+b.dataset.i===i));bring(cases)};
+screens.forEach((f,i)=>{if(f.family===family){const b=btn(f.name,()=>choose(i),frame===i);b.dataset.i=i;cases.append(b)}});
+$('body').append(controls,wrap('gallery',cases,box));choose(frame);bring(controls)
+}
+const tasks={
+catalog:['Подбор семи библиотек','Семь параллельных запросов и один пакет. App Server выполнял готовую ячейку без модели. Сравнили JSON запросов и структурированных ответов. В обеих версиях совпали все семь имён, версий и режимов.'],
+status:['Статус шести задач','Один вызов с шестью идентификаторами в обеих версиях.'],
+range:['Фрагмент вывода','Чтение 81 байта с фиксированной позиции в обеих версиях.'],
+gap:['Пауза при записи','Самый долгий разрыв между итерациями цикла событий за время обработки 4 МиБ. Показывает отзывчивость процесса.'],
+archive:['Запись 4 МиБ','Раньше создание таблиц требовало отдельных транзакций. Здесь первая запись фиксирует вместе с данными и сами таблицы.'],
+tail:['Конец вывода','Обе версии читают 117 байт с конца вывода.'],
+short:['Короткий вызов','Отдельная короткая задача. Для этого пути вывод об ускорении не подтверждён.'],
+bridge:['Старт MCP','Инициализация подключения и чтение схем инструментов.']};
+function num(n,d=3){return n.toLocaleString('ru-RU',{maximumFractionDigits:d})}
+function pct(n){return (n>0?'+':'')+num(100*n,1)+'%'}
+function measure(){
+notice('Измерения на локальном MCP','20 пар на одной машине. 10 холодных и 10 тёплых. Время в миллисекундах без модели и отрисовки окна.');
+const list=wrap('stats'),box=wrap('card');
+const selectMetric=k=>{
+ work=k;for(const b of list.children)b.setAttribute('aria-pressed',String(b.dataset.k===k));
+ const m=D.stats[k],t=el('table');const tr=(arr,header)=>{const a=el('tr');for(const v of arr)a.append(el(header?'th':'td',v));t.append(a)};
+ tr(['Показатель','1.0.19','1.0.20'],true);
+ tr(['Медиана',num(m.old[0],4),num(m.new[0],4)]);
+ tr(['p90',num(m.old[1],4),num(m.new[1],4)]);
+ if(m.rx){tr(['Ответ, байт',...m.rx.map(x=>num(x))]);tr(['Запрос, байт',...m.tx.map(x=>num(x))]);tr(['Вызовов',...m.calls.map(x=>num(x))])}
+ box.replaceChildren(el('h2',tasks[k][0]),el('p',tasks[k][1]),wrap('labels',el('span',m.faster?(k==='catalog'?'Ускорение подтверждено':'Порог пройден после повтора'):m.p90_delta>.1?'Превышен порог p90':'Ускорение не заявлено',m.faster?'tag':m.p90_delta>.1?'tag w':'tag alt')),t,
+ el('p','Изменение p90 '+pct(m.p90_delta)+'. Парный 95% интервал снижения времени от '+pct(m.confidence_95[0])+' до '+pct(m.confidence_95[1])+'.'),
+ el('p',k==='catalog'?'Все 20 пар прошли сразу. Время включает обмен с локальным App Server.':'Стандартный ввод и вывод MCP. В исходной серии прошли 18 пар. В парах 18 и 19 обе версии остановились. В таблице учтён отдельный повтор этих четырёх запусков.','tip'),
+ el('p','Для заявления об ускорении медиана должна улучшиться хотя бы на 15%, интервал должен быть выше нуля, а рост p90 не должен превышать 10%.'))
+};
+for(const [k,[name]]of Object.entries(tasks)){
+ const b=btn('',()=>selectMetric(k),work===k);b.dataset.k=k;const m=D.stats[k],max=Math.max(m.old[0],m.new[0]);
+ b.append(wrap('row',el('span',name),el('span',pct(-m.relative_median),'change '+(m.faster?'gain':m.p90_delta>.1?'loss':''))));
+ for(const key of ['old','new']){const a=el('i');a.style.width=(m[key][0]*100/max)+'%';b.append(wrap('bar '+key,a))}list.append(b)
+}
+$('body').append(wrap('stat',list,box),el('p','Серая линия показывает медиану 1.0.19, сиреневая — 1.0.20. Масштаб свой у каждой пары.'));selectMetric(work)
+}
+function show(next){
+ active=next;const line=$('nav');
+ for(const b of line.children)b.setAttribute('aria-pressed',String(b.dataset.nav===next));
+ $('body').replaceChildren();bring(line);
+ if(next==='commands')commands();else if(next==='planner')planner();else if(next==='screens')gallery();else if(next==='stats')measure();else browse(next==='choices');
+ if(location.hash!=='#'+next)history.replaceState(null,'','#'+next)
+}
+for(const [k,txt]of Object.entries(labels)){const b=btn(txt,()=>show(k),false);b.dataset.nav=k;$('nav').append(b)}
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h in labels)show(h)});
+show(Object.hasOwn(labels,location.hash.slice(1))?location.hash.slice(1):'commands');
+</script>
+</body>
+</html>

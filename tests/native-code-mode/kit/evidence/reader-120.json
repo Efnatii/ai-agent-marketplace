@@ -1,0 +1,87 @@
+{
+  "html": "c585fba8c90bc518f84466c8cd012308eed23a9575858436e1dc2dd3c77f2901",
+  "source": "eb6c1ac907ed5c7ceb50ceffdd371431fb0e1ffc78f904cdd735b8380f29854d",
+  "requests": [],
+  "errors": [],
+  "cases": [
+    {
+      "width": 1366,
+      "height": 820,
+      "shots": {
+        "commands": "d00aa6176f0718fd6f7bbe246d59a815ec2b48e5a92c9d7197684bda5bec6ce6",
+        "planner": "e01ec85bfd1aa40dcb8d474b5283b9cc5524a5880e529067c92bc815808f49d1",
+        "ready": "6c24b66ded480c5cfb4d3bfad39bd8bace1f7a20bf8d4e6093bf9ecac8c44d09",
+        "library": "b65a13220dd6878a78ed36db19b87efc1025c6d967cf2bb60ffbed3cd657260e",
+        "screen-3": "44a81d3b9df53d439b5c354356f62d9d95f5e73bae803ccca057cb36979e015f",
+        "screen-9": "4dd4311b471d45b2f5b1490ded5d47fa5c08c4ce77dcb73c1950bece1178f1c8",
+        "archive": "f43252c208dc815be3127e9229ad68dc9440ec554cb395211ba5adfe488f7180",
+        "speed": "af5f7d7f3c6544a696121f8f9ab53b1871aa26c7f4b38be2847ea6999e837abe"
+      },
+      "frames": 28,
+      "commands": 10,
+      "stats": 8,
+      "checks": 58,
+      "planner": true
+    },
+    {
+      "width": 935,
+      "height": 720,
+      "shots": {
+        "commands": "71a348cd1a33402b2285c611f69a076b251b0ff13f82e875aaa84d36d6604d74",
+        "planner": "1c5cabe352832df9e241b6383c6784159c5e2d59eba47c0f6c99489c78d11fe9",
+        "ready": "44fab35596d53305d7377812d8272b7a8a50543567bb414fc2ce4abc43bb7636",
+        "library": "f0ec76e9212b551c40d6f39c6e127be44c0bc6b93e3eb28c8f8ed93e1f00b381",
+        "screen-3": "d3de8f26ac0c724db9a0d1927614b5d190d48915dd8de65d52c1b643b6278dbe",
+        "screen-9": "28fe4e2dc30ad4a38fb8ae535c356e896b70bdbb91976692bf63b198cfdefd99",
+        "archive": "50a1c00b882f4117f023bebe2f7fc5e6befef0b0e4be58bbc03edc3093844d00",
+        "speed": "5dd31fe316ed8591b3f82dab3a918f0c3f658f65e88f0af53296ec44475f9ccb"
+      },
+      "frames": 28,
+      "commands": 10,
+      "stats": 8,
+      "checks": 57,
+      "planner": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "shots": {
+        "commands": "7087473ccbc81d74dbbdd4636fa2d3ec8163d84dfed2fd4c4980deee8f7f3d89",
+        "planner": "3f1c853d78f761c83e13dbd817ff8c3e449eedba974b3665414d380005157b10",
+        "ready": "c7f978a187e3da458259553771aca85a54f475575518497ed3fdd38b488b66e8",
+        "library": "49395fa03e6b19f56f2cf8e00480ad711c06acc0d19dcebbdde21cc287ed07a9",
+        "screen-3": "561e2a5c6a005cbc1b48064e4d674e26f84d91b1a6b68fef91288f6d0a03d5a9",
+        "screen-9": "d26e96fb8b254b7c4db5016879cb446eb2fbd1711679c0dde9501898d752a67a",
+        "archive": "c5096662ddb3686cf8ce4f014c410cc3de1b30d097e58475af5c06207e80cf18",
+        "speed": "6c4a59461541b6ebbb16647ece7377ebc166d413e408aa83caede9a152c72ccf"
+      },
+      "frames": 28,
+      "commands": 10,
+      "stats": 8,
+      "checks": 57,
+      "planner": true
+    },
+    {
+      "width": 320,
+      "height": 710,
+      "shots": {
+        "commands": "b98a3fe518bb3e607e61651cfa4d4412b0c2df2663b59dbe1934b91771674b81",
+        "planner": "7d5eb3b653ec2825836abcb41eda574449bd5765f829bff0874af02522409a8e",
+        "ready": "1f59cc123ee5b5b804226df8a04cc4b8f9cfd994d157279d860ab62c2ad7dfa1",
+        "library": "008911b7b1fa310106576d6f948db43b2d92d94587057c7a972b48c5d39a69bc",
+        "screen-3": "3c2551bec1e51ad0c288e9e4ce3463eeb485df526ebc7deea967953b77713683",
+        "screen-9": "d95bf79884e6adb1da738d5bf6d776a4da5c7525b7e1bf7db7b7b05e461780f6",
+        "archive": "168b9ea97a1f981296c179c013461f25740be3a94e821dfc0449259e34c15b76",
+        "speed": "22a1a8c88b6bf106b4e22bb19a2aed0e9036f030d356f15590158e8ddfd056ce"
+      },
+      "frames": 28,
+      "commands": 10,
+      "stats": 8,
+      "checks": 58,
+      "planner": true
+    }
+  ],
+  "browser": "160.0.8195.19",
+  "sample": "23a7cf22f882e09841fa9aa4043586c25bf7f3836c7074d127e1691470db2e04",
+  "ok": true
+}

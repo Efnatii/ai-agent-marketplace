@@ -15,7 +15,7 @@ description: >-
 
 - Передай `code` на языке задачи. Python и его библиотеки запускай с `language:"python"`, командлеты и скрипты PowerShell с `language:"powershell"`, TypeScript с `language:"bun",source_type:"typescript"`. Для JavaScript в Bun поставь `source_type:"javascript"`. Для Node REPL опусти `language`, выводи через `nodeRepl.write`.
 - Существующий файл запускай через `script_path` и список `args`. Запускай программы из выбранного языка с явными аргументами, для `rg` в Node используй `execFile` и `shell:false`. Проверь код дочернего процесса. Правки текста делай через `apply_patch`.
-- Перед разработкой конвертера или установкой зависимости найди подходящие средства через `catalog:{query:"формат или задача",limit:5}`. Проверь `usage`, версию и `mode` фактическим действием. Известную библиотеку используй сразу. Для PDF, сканов, Office и поиска проверь `native-documents` в Python. [Установка, поиск и команды $](references/library.md).
+- Известную библиотеку используй сразу. Иначе перед установкой или написанием конвертера найди готовое через `catalog:{query:"задача"}`. Для нескольких задач используй `catalog:{queries:["открыть xlsx","сравнить строки"]}` и `structuredContent.results`. Проверь версию, `mode` и действие. Для документов и сканов проверь Python `native-documents`. [Примеры и команды $](references/library.md).
 
 ## Code Mode и данные
 

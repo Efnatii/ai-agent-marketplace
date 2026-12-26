@@ -35,7 +35,16 @@ def recalc(rows,field):
 def report(root=ROOT):
     if not __debug__:raise SystemExit('Требуется Python без -O')
     evidence=root/'evidence'
-    assert dig(root/'inventory.json')==NEW
+    if dig(root/'inventory.json')!=NEW:
+        # Reconstruct only the files pinned by the previous manifest. Never mix measurements.
+        import tempfile
+        sys.path.insert(0,str(root/'tests'))
+        import snapshot119
+        assert dig(root/'evidence/inventory-119.json')==NEW
+        with tempfile.TemporaryDirectory(prefix='native-report-119-') as temp:
+            restored=Path(temp).resolve()
+            snapshot119.check(root,materialize=restored)
+            return report(restored)
     assert dig(evidence/'inventory-118.json')==OLD and dig(evidence/'inventory-core119.json')==CORE
     before=load(evidence/'inventory-core119.json')
     now=load(root/'inventory.json')
@@ -71,4 +80,4 @@ def report(root=ROOT):
 if __name__=='__main__':
     print('20 пар на локальном MCP. Длительность в мс. Ответ в байтах.')
     for name,k in report().items():
-        print(f"{name:9} {k['old'][0]:9.3f} → {k['new'][0]:9.3f}   p90 {k['p90_delta']:+.1%}   {k.get('rx','')}  {'выигрыш подтверждён' if k['faster'] else 'нет заявления об ускорении'}")
+        print(f"{name:9} {k['old'][0]:9.3f} -> {k['new'][0]:9.3f}   p90 {k['p90_delta']:+.1%}   {k.get('rx','')}  {'выигрыш подтверждён' if k['faster'] else 'нет заявления об ускорении'}")

@@ -1,12 +1,14 @@
 # Native и Code Mode для Windows
 
-**Версия 1.0.19 запускает четыре среды из одного инструмента Native.** В Codex выберите навык «Inline запуск кода». Для проверки попросите сравнить два файла, параллельно прочитать независимые источники и передать найденную запись в следующий инструмент. За объединение вызовов отвечает штатный Code Mode клиента.
+**Версия 1.0.20 запускает четыре среды из одного инструмента Native.** В Codex выберите навык «Inline запуск кода». Для проверки попросите сравнить два файла, параллельно прочитать независимые источники и передать найденную запись в следующий инструмент. За объединение вызовов отвечает штатный Code Mode клиента.
 
-[Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture.md) · [Испытания 1.0.19](../../tests/native-code-mode/kit/docs/release-1.0.19.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md) · [Воспроизведение](verification-1.0.19.md)
+[Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture.md) · [Испытания 1.0.20](../../tests/native-code-mode/kit/docs/release-1.0.20.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md) · [Воспроизведение](verification-1.0.20.md)
 
 ## Как выбрать действие в чате
 
 Введите `$native` и выберите нужный навык. Например, `$native-find` найдёт установленную библиотеку, `$native-install` проверит источник и предложит установку, а `$native-link` передаст данные между Native и другим плагином в одной задаче. Настройки открывает `$native-settings`. В [списке команд](../../tests/native-code-mode/kit/docs/commands.md) есть примеры для всех десяти навыков.
+
+Пример для нескольких задач — `$native-find Подбери чтение PDF, распознавание сканов и формулы Excel`. В [автономном HTML](../../tests/native-code-mode/kit/docs/native-1.0.20.html) откройте «Подбор», выберите до 12 задач и скопируйте общую команду или код ячейки. Для запуска используйте загруженный из репозитория файл.
 
 Для чтения PDF, таблиц и чертежей доступны [дополнительные наборы](../../tests/native-code-mode/kit/docs/analysis-packages.md). Плагин поставляется с проверяемой описью. Загружайте только нужные наборы. Для Python в этих наборах требуется версия 3.12 x64.
 
@@ -42,7 +44,7 @@
 codex plugin marketplace add Efnatii/ai-agent-marketplace
 codex plugin add native-code-mode@efnatii-ai-agent-marketplace
 $profilePath = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
-$pluginRoot = Join-Path $profilePath 'plugins/cache/efnatii-ai-agent-marketplace/native-code-mode/1.0.19'
+$pluginRoot = Join-Path $profilePath 'plugins/cache/efnatii-ai-agent-marketplace/native-code-mode/1.0.20'
 python -I -B (Join-Path $pluginRoot 'prepare.py') --profile $profilePath
 ```
 
@@ -77,6 +79,8 @@ python -I -B .\tests\check_release.py
 Дальше выберите [обновление или откат в Codex](../../tests/native-code-mode/kit/docs/install.md) либо [собственный клиент MCP stdio](../../tests/native-code-mode/kit/docs/clients.md). Внешний клиент работает в выделенном профиле и требует установленного Windows-компонента Codex. Код примеров доступен на [Python](../../tests/native-code-mode/kit/examples/native_client.py) и [JavaScript](../../tests/native-code-mode/kit/examples/javascript/client.mjs). Отрисовка виджетов зависит от поддержки клиента.
 
 ## Что проверили
+
+В [20 парных прогонах 1.0.20 и 1.0.19](verification-1.0.20.md) один групповой запрос выбрал те же семь версий, что и семь параллельных запросов. Медиана времени в локальном App Server сократилась с 91,3 до 71,9 мс. Результат относится к подбору библиотек без задержки модели и отрисовки Desktop.
 
 В [20 парных прогонах 1.0.19 и 1.0.18](verification-1.0.19.md) запрос статуса шести задач стал быстрее на 59,1%, чтение фрагмента в 81 байт — на 70,8%. Время записи 4 МиБ в архив по p90 выросло на 14,1%. Замеры относятся к локальному MCP.
 

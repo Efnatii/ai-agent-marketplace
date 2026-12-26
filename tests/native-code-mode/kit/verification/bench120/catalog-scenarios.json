@@ -1,0 +1,379 @@
+[
+ {
+  "q": "вытащи таблицы из PDF",
+  "expected": [
+   "pdfplumber",
+   "native-documents",
+   "pymupdf4llm"
+  ]
+ },
+ {
+  "q": "найди таблицу в скане",
+  "expected": [
+   "native-documents",
+   "rapidocr"
+  ]
+ },
+ {
+  "q": "распознать скан на русском языке",
+  "expected": [
+   "rapidocr",
+   "native-documents"
+  ]
+ },
+ {
+  "q": "читать PDF постранично",
+  "expected": [
+   "native-documents",
+   "pypdf",
+   "pymupdf",
+   "pypdfium2"
+  ]
+ },
+ {
+  "q": "извлечь текст из Word",
+  "expected": [
+   "native-documents",
+   "python-docx",
+   "mammoth"
+  ]
+ },
+ {
+  "q": "вынуть текст и заголовки из docx",
+  "expected": [
+   "native-documents",
+   "python-docx",
+   "mammoth"
+  ]
+ },
+ {
+  "q": "формулы в Excel",
+  "expected": [
+   "openpyxl"
+  ]
+ },
+ {
+  "q": "открыть книгу xlsx",
+  "expected": [
+   "openpyxl",
+   "python-calamine",
+   "native-documents",
+   "read-excel-file"
+  ]
+ },
+ {
+  "q": "создать книгу Excel без Office",
+  "expected": [
+   "ImportExcel",
+   "openpyxl",
+   "xlsxwriter",
+   "write-excel-file"
+  ]
+ },
+ {
+  "q": "распарсить таблицы xlsb",
+  "expected": [
+   "pyxlsb",
+   "python-calamine",
+   "native-documents"
+  ]
+ },
+ {
+  "q": "выгрузить слайды из презентации PowerPoint",
+  "expected": [
+   "python-pptx",
+   "native-documents"
+  ]
+ },
+ {
+  "q": "прочитать письма EML",
+  "expected": [
+   "native-documents"
+  ]
+ },
+ {
+  "q": "достать таблицу из HTML",
+  "expected": [
+   "pandas",
+   "native-documents",
+   "lxml",
+   "beautifulsoup4"
+  ]
+ },
+ {
+  "q": "превратить HTML в Markdown",
+  "expected": [
+   "markdownify",
+   "turndown",
+   "markitdown",
+   "native-documents"
+  ]
+ },
+ {
+  "q": "конвертация PDF в Markdown",
+  "expected": [
+   "pymupdf4llm",
+   "native-documents",
+   "markitdown"
+  ]
+ },
+ {
+  "q": "найти похожие строки",
+  "expected": [
+   "rapidfuzz",
+   "fast-levenshtein",
+   "fast-fuzzy",
+   "fuse.js"
+  ]
+ },
+ {
+  "q": "поиск по смыслу",
+  "expected": [
+   "fastembed",
+   "native-documents"
+  ]
+ },
+ {
+  "q": "сравнить два текста",
+  "expected": [
+   "diff",
+   "unidiff"
+  ]
+ },
+ {
+  "q": "посчитать токены",
+  "expected": [
+   "tiktoken"
+  ]
+ },
+ {
+  "q": "геометрия сборки STEP",
+  "expected": [
+   "cadquery-ocp-novtk"
+  ]
+ },
+ {
+  "q": "прочитать модель IFC",
+  "expected": [
+   "ifcopenshell"
+  ]
+ },
+ {
+  "q": "открыть чертёж DXF",
+  "expected": [
+   "ezdxf",
+   "dxf-parser"
+  ]
+ },
+ {
+  "q": "перевести STEP в GLTF",
+  "expected": [
+   "cascadio"
+  ]
+ },
+ {
+  "q": "нарисовать электрическую схему",
+  "expected": [
+   "schemdraw"
+  ]
+ },
+ {
+  "q": "схемы и платы KiCad",
+  "expected": [
+   "kiutils"
+  ]
+ },
+ {
+  "q": "прочитать журнал CAN",
+  "expected": [
+   "python-can",
+   "cantools"
+  ]
+ },
+ {
+  "q": "моделирование ПИД",
+  "expected": [
+   "simple-pid",
+   "control"
+  ]
+ },
+ {
+  "q": "считать данные из MATLAB",
+  "expected": [
+   "mat73",
+   "scipy"
+  ]
+ },
+ {
+  "q": "сравнить два изображения",
+  "expected": [
+   "pixelmatch",
+   "opencv-python-headless"
+  ]
+ },
+ {
+  "q": "считать QR-код",
+  "expected": [
+   "jsqr",
+   "zxing-cpp"
+  ]
+ },
+ {
+  "q": "проанализировать WAV",
+  "expected": [
+   "soundfile",
+   "av"
+  ]
+ },
+ {
+  "q": "прочитать JSON потоково",
+  "expected": [
+   "ijson"
+  ]
+ },
+ {
+  "q": "проверка схемы JSON",
+  "expected": [
+   "ajv"
+  ]
+ },
+ {
+  "q": "проверить TypeScript",
+  "expected": [
+   "typescript"
+  ]
+ },
+ {
+  "q": "посчитать точную сумму цен",
+  "expected": [
+   "decimal.js"
+  ]
+ },
+ {
+  "q": "найти кратчайший путь в графе",
+  "expected": [
+   "networkx",
+   "@dagrejs/graphlib"
+  ]
+ },
+ {
+  "q": "нарисовать график",
+  "expected": [
+   "matplotlib",
+   "plotly"
+  ]
+ },
+ {
+  "q": "конвертировать единицы измерения",
+  "expected": [
+   "pint"
+  ]
+ },
+ {
+  "q": "openpyxl",
+  "expected": [
+   "openpyxl"
+  ]
+ },
+ {
+  "q": "@babel/parser",
+  "expected": [
+   "@babel/parser"
+  ]
+ },
+ {
+  "q": "docx",
+  "expected": [
+   "docx",
+   "python-docx"
+  ]
+ },
+ {
+  "q": "смета",
+  "expected": [
+   "openpyxl",
+   "xlsxwriter",
+   "pandas",
+   "ImportExcel"
+  ]
+ },
+ {
+  "q": "электротехника",
+  "expected": [
+   "schemdraw"
+  ]
+ },
+ {
+  "q": "REA",
+  "expected": [
+   "pefile",
+   "pyelftools"
+  ]
+ },
+ {
+  "q": "Кодировка CSV",
+  "expected": [
+   "charset-normalizer",
+   "chardet",
+   "iconv-lite"
+  ]
+ },
+ {
+  "q": "PowerShell Excel",
+  "expected": [
+   "ImportExcel"
+  ]
+ },
+ {
+  "q": "PowerShell YAML",
+  "expected": [
+   "powershell-yaml"
+  ]
+ },
+ {
+  "q": "python анализ таблиц",
+  "expected": [
+   "pandas",
+   "polars",
+   "duckdb"
+  ]
+ },
+ {
+  "q": "Bun прочитать XLSX",
+  "expected": [
+   "read-excel-file"
+  ]
+ },
+ {
+  "q": "Node.js матрицы",
+  "expected": [
+   "ml-matrix",
+   "mathjs"
+  ]
+ },
+ {
+  "q": "nonexistent-package-z8982",
+  "expected": []
+ },
+ {
+  "q": "несуществующий формат XYZ999919",
+  "expected": []
+ },
+ {
+  "q": "xlsx неизвестнаябиблиотека",
+  "expected": []
+ },
+ {
+  "q": "!;;;",
+  "expected": [],
+  "invalid": true
+ },
+ {
+  "q": "stepwise-nonexistent",
+  "expected": []
+ },
+ {
+  "q": "разблокировать несуществующий файл",
+  "expected": []
+ }
+]

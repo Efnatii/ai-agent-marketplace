@@ -33,7 +33,7 @@ class Selected(Rpc):
             params={**params,'input':[*params['input'],self.selected]}
         return super().rpc(method,params,timeout)
 def exercise(origin,logs,dst):
-    assert __debug__ and origin in ('local119','local119b','remote119')
+    assert __debug__ and origin in ('local120','remote120')
     folder=root/'work'/('mp-'+origin)
     profile=folder/'codex'
     workspace=folder/'Задания'
@@ -41,7 +41,8 @@ def exercise(origin,logs,dst):
     assert workspace.is_dir()and workspace.resolve()==workspace
     cfg=install.read(profile/'config.toml')
     cli=install.prepare.resolve_tools()/'codex.exe'
-    prefix=profile/'plugins/cache/efnatii-ai-agent-marketplace/native-code-mode/1.0.19/skills'
+    version=install.load(root/'plugins/native-code-mode/plugin.json')['version']
+    prefix=profile/'plugins/cache/efnatii-ai-agent-marketplace/native-code-mode'/version/'skills'
     groups={f.name:f/'SKILL.md' for f in prefix.iterdir() if (f/'SKILL.md').is_file()}
     assert len(groups)==10
     for k,path in groups.items():assert path.read_bytes()==(root/'plugins/native-code-mode/skills'/k/'SKILL.md').read_bytes()
@@ -69,7 +70,7 @@ def exercise(origin,logs,dst):
                 if k=='native-settings':
                     commands=['const a=await tools.mcp__native_js__native_settings({}); text({success:!a.isError,blocks:a.content.length})']
                 elif k=='native-find':
-                    commands=['const a=await tools.mcp__native_js__js({title:"Найти пакет для чтения",catalog:{query:"native-documents",limit:1},output_format:"raw"});text({success:!a.isError,inventory:Array.isArray(a.structuredContent?.items)})']
+                    commands=['const a=await tools.mcp__native_js__js({title:"Проверить два запроса к каталогу",catalog:{queries:["python","заведомо_пустой_запрос_99999"],limit:1},output_format:"raw"});const rows=a.structuredContent?.results;text({success:!a.isError && rows?.length===2 && rows[1].total===0})']
                 first=len(fixture.injected)
                 ans,events=c.turn(tid,commands,name=name,timeout=80)
                 trace=fixture.injected[first]

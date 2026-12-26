@@ -1,0 +1,7016 @@
+{
+  "python": [
+    {
+      "language": "python",
+      "name": "native-documents",
+      "version": "1.0.19",
+      "usage": "import native_documents",
+      "purpose": "Страницы, листы и разделы документов с указанием источника для ИИ"
+    },
+    {
+      "language": "python",
+      "name": "av",
+      "version": "19.1.0",
+      "usage": "import av",
+      "purpose": "Декодирование и кодирование кадров видео и звука"
+    },
+    {
+      "language": "python",
+      "name": "babel",
+      "version": "2.19.0",
+      "usage": "import babel",
+      "purpose": "Форматы дат, валют и чисел для разных стран"
+    },
+    {
+      "language": "python",
+      "name": "beautifulsoup4",
+      "version": "4.15.0",
+      "usage": "import bs4",
+      "purpose": "Поиск элементов и таблиц в HTML и XML"
+    },
+    {
+      "language": "python",
+      "name": "bitstring",
+      "version": "5.0.0",
+      "usage": "import bitstring",
+      "purpose": "Срезы битовых последовательностей и поиск по байтам"
+    },
+    {
+      "language": "python",
+      "name": "bitstruct",
+      "version": "8.24.0",
+      "usage": "import bitstruct",
+      "purpose": "Упаковка и чтение полей по битовым смещениям"
+    },
+    {
+      "language": "python",
+      "name": "cadquery-ocp-novtk",
+      "version": "8.0.1.1.0",
+      "usage": "import OCP",
+      "purpose": "Open Cascade для STEP, IGES и BREP"
+    },
+    {
+      "language": "python",
+      "name": "cantools",
+      "version": "46.0.0",
+      "usage": "import cantools",
+      "purpose": "Чтение DBC и декодирование сообщений CAN"
+    },
+    {
+      "language": "python",
+      "name": "cascadio",
+      "version": "0.1.1",
+      "usage": "import cascadio",
+      "purpose": "Преобразование STEP в glTF"
+    },
+    {
+      "language": "python",
+      "name": "cbor2",
+      "version": "6.3.0",
+      "usage": "import cbor2",
+      "purpose": "Кодирование и чтение CBOR"
+    },
+    {
+      "language": "python",
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "usage": "import charset_normalizer",
+      "purpose": "Определение кодировки текста и CSV"
+    },
+    {
+      "language": "python",
+      "name": "construct",
+      "version": "2.10.70",
+      "usage": "import construct",
+      "purpose": "Декларативное описание структур и чтение двоичных файлов"
+    },
+    {
+      "language": "python",
+      "name": "control",
+      "version": "0.10.2",
+      "usage": "import control",
+      "purpose": "Моделирование непрерывных и дискретных систем управления"
+    },
+    {
+      "language": "python",
+      "name": "cssselect",
+      "version": "1.6.0",
+      "usage": "import cssselect",
+      "purpose": "Разбор CSS и селекторов"
+    },
+    {
+      "language": "python",
+      "name": "dateparser",
+      "version": "1.5.1",
+      "usage": "import dateparser",
+      "purpose": "Разбор дат на естественном языке и с заданным форматом"
+    },
+    {
+      "language": "python",
+      "name": "dbfread",
+      "version": "2.0.7",
+      "usage": "import dbfread",
+      "purpose": "Устаревшие таблицы DBF"
+    },
+    {
+      "language": "python",
+      "name": "deepdiff",
+      "version": "9.3.0",
+      "usage": "import deepdiff",
+      "purpose": "Сравнение версий структур данных"
+    },
+    {
+      "language": "python",
+      "name": "defusedxml",
+      "version": "0.7.1",
+      "usage": "import defusedxml",
+      "purpose": "Чтение XML с ограничением обработки сущностей"
+    },
+    {
+      "language": "python",
+      "name": "dissect-eventlog",
+      "version": "3.11",
+      "usage": "import dissect.eventlog",
+      "purpose": "Чтение локальных файлов журналов Windows EVTX"
+    },
+    {
+      "language": "python",
+      "name": "dissect-regf",
+      "version": "3.14",
+      "usage": "import dissect.regf",
+      "purpose": "Чтение структуры экспортированного реестра Windows"
+    },
+    {
+      "language": "python",
+      "name": "dnfile",
+      "version": "0.18.0",
+      "usage": "import dnfile",
+      "purpose": "Просмотр метаданных сборок .NET"
+    },
+    {
+      "language": "python",
+      "name": "duckdb",
+      "version": "2.0.1",
+      "usage": "import duckdb",
+      "purpose": "SQL-запросы к CSV, JSON и Parquet"
+    },
+    {
+      "language": "python",
+      "name": "exifread",
+      "version": "3.5.1",
+      "usage": "import exifread",
+      "purpose": "Метаданные снимка EXIF"
+    },
+    {
+      "language": "python",
+      "name": "ezdxf",
+      "version": "1.4.5",
+      "usage": "import ezdxf",
+      "purpose": "Чтение чертежей DXF"
+    },
+    {
+      "language": "python",
+      "name": "fastembed",
+      "version": "0.10.0",
+      "usage": "import fastembed",
+      "purpose": "Локальные русские и многоязычные эмбеддинги MiniLM на CPU"
+    },
+    {
+      "language": "python",
+      "name": "faster-whisper",
+      "version": "1.2.1",
+      "usage": "import faster_whisper",
+      "purpose": "Локальная расшифровка речи при наличии модели"
+    },
+    {
+      "language": "python",
+      "name": "feedparser",
+      "version": "6.0.14",
+      "usage": "import feedparser",
+      "purpose": "Файлы RSS и Atom"
+    },
+    {
+      "language": "python",
+      "name": "filelock",
+      "version": "4.7.0",
+      "usage": "import filelock",
+      "purpose": "Очередь процессов через файл блокировки"
+    },
+    {
+      "language": "python",
+      "name": "filetype",
+      "version": "1.2.0",
+      "usage": "import filetype",
+      "purpose": "Определение типа файла по заголовку"
+    },
+    {
+      "language": "python",
+      "name": "ftfy",
+      "version": "6.3.1",
+      "usage": "import ftfy",
+      "purpose": "Исправление искажённого текста Юникода"
+    },
+    {
+      "language": "python",
+      "name": "h5py",
+      "version": "3.16.0",
+      "usage": "import h5py",
+      "purpose": "Доступ к группам и массивам HDF5"
+    },
+    {
+      "language": "python",
+      "name": "html5lib",
+      "version": "1.1",
+      "usage": "import html5lib",
+      "purpose": "Разбор HTML по правилам браузера"
+    },
+    {
+      "language": "python",
+      "name": "httpx",
+      "version": "0.29.0",
+      "usage": "import httpx",
+      "purpose": "Синхронный и асинхронный клиент HTTP"
+    },
+    {
+      "language": "python",
+      "name": "humanize",
+      "version": "4.17.0",
+      "usage": "import humanize",
+      "purpose": "Читаемая запись размеров, времени и чисел"
+    },
+    {
+      "language": "python",
+      "name": "hypothesis",
+      "version": "6.179.0",
+      "usage": "import hypothesis",
+      "purpose": "Генерация данных для проверки свойств функций"
+    },
+    {
+      "language": "python",
+      "name": "ifcopenshell",
+      "version": "0.9.0.post1",
+      "usage": "import ifcopenshell",
+      "purpose": "Модели IFC и свойства BIM"
+    },
+    {
+      "language": "python",
+      "name": "ijson",
+      "version": "3.6.0",
+      "usage": "import ijson",
+      "purpose": "Потоковый разбор больших JSON"
+    },
+    {
+      "language": "python",
+      "name": "imageio",
+      "version": "2.39.0",
+      "usage": "import imageio",
+      "purpose": "Чтение и запись массивов пикселей"
+    },
+    {
+      "language": "python",
+      "name": "imageio-ffmpeg",
+      "version": "0.8.2",
+      "usage": "import imageio_ffmpeg",
+      "purpose": "Чтение и запись видеокадров через FFmpeg"
+    },
+    {
+      "language": "python",
+      "name": "jinja2",
+      "version": "3.1.6",
+      "usage": "import jinja2",
+      "purpose": "Шаблоны текстовых документов"
+    },
+    {
+      "language": "python",
+      "name": "jmespath",
+      "version": "1.1.0",
+      "usage": "import jmespath",
+      "purpose": "Выбор полей JSON с помощью JMESPath"
+    },
+    {
+      "language": "python",
+      "name": "jsonpath-ng",
+      "version": "1.18.0",
+      "usage": "import jsonpath_ng",
+      "purpose": "Выбор и изменение полей JSON по JSONPath"
+    },
+    {
+      "language": "python",
+      "name": "kaitaistruct",
+      "version": "0.11",
+      "usage": "import kaitaistruct",
+      "purpose": "Поддержка описаний двоичных форматов Kaitai Struct"
+    },
+    {
+      "language": "python",
+      "name": "kiutils",
+      "version": "1.4.8",
+      "usage": "import kiutils",
+      "purpose": "Схемы и печатные платы KiCad"
+    },
+    {
+      "language": "python",
+      "name": "loguru",
+      "version": "0.7.3",
+      "usage": "import loguru",
+      "purpose": "Структурированное журналирование"
+    },
+    {
+      "language": "python",
+      "name": "lxml",
+      "version": "6.2.1",
+      "usage": "import lxml",
+      "purpose": "Обработка XML, HTML, XPath и XSLT"
+    },
+    {
+      "language": "python",
+      "name": "lz4",
+      "version": "4.4.5",
+      "usage": "import lz4",
+      "purpose": "Сжатие LZ4 блоками и потоками"
+    },
+    {
+      "language": "python",
+      "name": "macholib",
+      "version": "1.16.4",
+      "usage": "import macholib",
+      "purpose": "Структура файлов Mach-O"
+    },
+    {
+      "language": "python",
+      "name": "mammoth",
+      "version": "1.13.1",
+      "usage": "import mammoth",
+      "purpose": "Преобразование DOCX в HTML и извлечение текста"
+    },
+    {
+      "language": "python",
+      "name": "manifold3d",
+      "version": "4.0.0",
+      "usage": "import manifold3d",
+      "purpose": "Булевы операции над объёмными сетками"
+    },
+    {
+      "language": "python",
+      "name": "mapbox-earcut",
+      "version": "2.1.0",
+      "usage": "import mapbox_earcut",
+      "purpose": "Триангуляция многоугольников с отверстиями"
+    },
+    {
+      "language": "python",
+      "name": "markdown-it-py",
+      "version": "4.4.0",
+      "usage": "import markdown_it",
+      "purpose": "Разбор Markdown и вывод HTML"
+    },
+    {
+      "language": "python",
+      "name": "markdownify",
+      "version": "1.2.4",
+      "usage": "import markdownify",
+      "purpose": "Преобразование HTML в Markdown"
+    },
+    {
+      "language": "python",
+      "name": "markitdown",
+      "version": "0.1.10",
+      "usage": "import markitdown",
+      "purpose": "Перевод документов в Markdown"
+    },
+    {
+      "language": "python",
+      "name": "mat73",
+      "version": "0.65",
+      "usage": "import mat73",
+      "purpose": "Чтение файлов MATLAB v7.3 на основе HDF5"
+    },
+    {
+      "language": "python",
+      "name": "matplotlib",
+      "version": "3.11.2",
+      "usage": "import matplotlib",
+      "purpose": "Графики и диаграммы по массивам и строкам из модуля csv"
+    },
+    {
+      "language": "python",
+      "name": "mdit-py-plugins",
+      "version": "0.8.0",
+      "usage": "import mdit_py_plugins",
+      "purpose": "Расширения синтаксиса Markdown для markdown-it-py"
+    },
+    {
+      "language": "python",
+      "name": "meshio",
+      "version": "5.3.5",
+      "usage": "import meshio",
+      "purpose": "Чтение и запись расчётных сеток"
+    },
+    {
+      "language": "python",
+      "name": "mmh3",
+      "version": "5.3.1",
+      "usage": "import mmh3",
+      "purpose": "Короткие некриптографические отпечатки данных"
+    },
+    {
+      "language": "python",
+      "name": "msg-parser",
+      "version": "1.2.0",
+      "usage": "import msg_parser",
+      "purpose": "Письма Outlook .msg и вложения"
+    },
+    {
+      "language": "python",
+      "name": "msgpack",
+      "version": "1.2.4",
+      "usage": "import msgpack",
+      "purpose": "Чтение и запись MessagePack"
+    },
+    {
+      "language": "python",
+      "name": "msgspec",
+      "version": "0.23.0",
+      "usage": "import msgspec",
+      "purpose": "Быстрое чтение JSON и MessagePack по структуре данных"
+    },
+    {
+      "language": "python",
+      "name": "mutagen",
+      "version": "1.48.1",
+      "usage": "import mutagen",
+      "purpose": "Метаданные аудио"
+    },
+    {
+      "language": "python",
+      "name": "networkx",
+      "version": "3.7",
+      "usage": "import networkx",
+      "purpose": "Графы, связи и поиск кратчайшего пути"
+    },
+    {
+      "language": "python",
+      "name": "nptdms",
+      "version": "1.14.0",
+      "usage": "import nptdms",
+      "purpose": "Потоки измерений NI TDMS"
+    },
+    {
+      "language": "python",
+      "name": "numpy",
+      "version": "2.5.5",
+      "usage": "import numpy",
+      "purpose": "Массивы, численные расчёты и линейная алгебра"
+    },
+    {
+      "language": "python",
+      "name": "olefile",
+      "version": "0.47",
+      "usage": "import olefile",
+      "purpose": "Каталог потоков OLE, старые файлы Office"
+    },
+    {
+      "language": "python",
+      "name": "opencv-python-headless",
+      "version": "5.1.0.95",
+      "usage": "import cv2",
+      "purpose": "Обработка изображений, поиск контуров и сравнение кадров"
+    },
+    {
+      "language": "python",
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "usage": "import openpyxl",
+      "purpose": "Чтение и изменение ячеек XLSX, формул и стилей Excel"
+    },
+    {
+      "language": "python",
+      "name": "pandas",
+      "version": "3.1.2",
+      "usage": "import pandas",
+      "purpose": "Анализ и объединение таблиц Excel, CSV и HTML"
+    },
+    {
+      "language": "python",
+      "name": "pathspec",
+      "version": "1.1.1",
+      "usage": "import pathspec",
+      "purpose": "Поиск по маскам файлов"
+    },
+    {
+      "language": "python",
+      "name": "pdfplumber",
+      "version": "0.11.11",
+      "usage": "import pdfplumber",
+      "purpose": "Проверка координат и размеров надписей, таблицы PDF"
+    },
+    {
+      "language": "python",
+      "name": "pefile",
+      "version": "2024.8.26",
+      "usage": "import pefile",
+      "purpose": "Поля заголовка, секции и импорты PE"
+    },
+    {
+      "language": "python",
+      "name": "pikepdf",
+      "version": "10.19.0",
+      "usage": "import pikepdf",
+      "purpose": "Структура и метаданные PDF"
+    },
+    {
+      "language": "python",
+      "name": "pillow",
+      "version": "13.0.0",
+      "usage": "import PIL",
+      "purpose": "Открытие, обрезка и преобразование растровых изображений"
+    },
+    {
+      "language": "python",
+      "name": "pint",
+      "version": "0.26.2",
+      "usage": "import pint",
+      "purpose": "Преобразование физических единиц измерения"
+    },
+    {
+      "language": "python",
+      "name": "platformdirs",
+      "version": "4.16.0",
+      "usage": "import platformdirs",
+      "purpose": "Служебные каталоги пользователя и приложений"
+    },
+    {
+      "language": "python",
+      "name": "plotly",
+      "version": "7.3.0",
+      "usage": "import plotly",
+      "purpose": "Интерактивные графики и диаграммы HTML"
+    },
+    {
+      "language": "python",
+      "name": "polars",
+      "version": "2.2.0",
+      "usage": "import polars",
+      "purpose": "Ленивые запросы и группировка больших таблиц"
+    },
+    {
+      "language": "python",
+      "name": "portalocker",
+      "version": "4.5.0",
+      "usage": "import portalocker",
+      "purpose": "Блокировки открытых файлов и межпроцессные семафоры"
+    },
+    {
+      "language": "python",
+      "name": "psutil",
+      "version": "7.2.2",
+      "usage": "import psutil",
+      "purpose": "Процессы и показатели ресурсов"
+    },
+    {
+      "language": "python",
+      "name": "py-rust-stemmers",
+      "version": "0.1.8",
+      "usage": "import py_rust_stemmers",
+      "purpose": "Выделение основы слова"
+    },
+    {
+      "language": "python",
+      "name": "py7zr",
+      "version": "1.1.5",
+      "usage": "import py7zr",
+      "purpose": "Чтение и запись архивов 7z"
+    },
+    {
+      "language": "python",
+      "name": "pyarrow",
+      "version": "27.0.0",
+      "usage": "import pyarrow",
+      "purpose": "Колонки Arrow и файлы Parquet"
+    },
+    {
+      "language": "python",
+      "name": "pyclipper",
+      "version": "1.4.0",
+      "usage": "import pyclipper",
+      "purpose": "Пересечение и смещение контуров"
+    },
+    {
+      "language": "python",
+      "name": "pydantic",
+      "version": "2.14.4",
+      "usage": "import pydantic",
+      "purpose": "Проверка типов и моделей данных"
+    },
+    {
+      "language": "python",
+      "name": "pydot",
+      "version": "4.0.1",
+      "usage": "import pydot",
+      "purpose": "Чтение и построение графов Graphviz в формате DOT"
+    },
+    {
+      "language": "python",
+      "name": "pyelftools",
+      "version": "0.33",
+      "usage": "import elftools",
+      "purpose": "Структура ELF и отладочные сведения DWARF"
+    },
+    {
+      "language": "python",
+      "name": "pygltflib",
+      "version": "1.16.5",
+      "usage": "import pygltflib",
+      "purpose": "Модели и сцены glTF и GLB"
+    },
+    {
+      "language": "python",
+      "name": "pymodbus",
+      "version": "3.17.0",
+      "usage": "import pymodbus",
+      "purpose": "Формат сообщений Modbus"
+    },
+    {
+      "language": "python",
+      "name": "pymorphy3",
+      "version": "2.0.6",
+      "usage": "import pymorphy3",
+      "purpose": "Морфология русского текста и словоформы"
+    },
+    {
+      "language": "python",
+      "name": "pymupdf",
+      "version": "2.3",
+      "usage": "import pymupdf",
+      "purpose": "Страницы, блоки текста и рендер PDF"
+    },
+    {
+      "language": "python",
+      "name": "pymupdf4llm",
+      "version": "2.3",
+      "usage": "import pymupdf4llm",
+      "purpose": "Преобразование PDF в Markdown"
+    },
+    {
+      "language": "python",
+      "name": "pyodbc",
+      "version": "5.5.0",
+      "usage": "import pyodbc",
+      "purpose": "Запросы через драйвер ODBC"
+    },
+    {
+      "language": "python",
+      "name": "pypdf",
+      "version": "7.4.2",
+      "usage": "import pypdf",
+      "purpose": "Текст, закладки и объединение страниц PDF"
+    },
+    {
+      "language": "python",
+      "name": "pypdfium2",
+      "version": "5.15.2",
+      "usage": "import pypdfium2",
+      "purpose": "Рендер страниц PDF для просмотра и OCR"
+    },
+    {
+      "language": "python",
+      "name": "pyproj",
+      "version": "3.8.0",
+      "usage": "import pyproj",
+      "purpose": "Преобразование географических координат и проекций"
+    },
+    {
+      "language": "python",
+      "name": "pyserial",
+      "version": "3.5",
+      "usage": "import serial",
+      "purpose": "Работа с последовательными портами"
+    },
+    {
+      "language": "python",
+      "name": "pyshp",
+      "version": "3.2.0",
+      "usage": "import shapefile",
+      "purpose": "Чтение геометрии и полей Shapefile"
+    },
+    {
+      "language": "python",
+      "name": "pysubs2",
+      "version": "1.9.1",
+      "usage": "import pysubs2",
+      "purpose": "Субтитры SRT и ASS с изменением таймкодов"
+    },
+    {
+      "language": "python",
+      "name": "pytest",
+      "version": "9.2.0",
+      "usage": "import pytest",
+      "purpose": "Выполнение тестов Python с фикстурами"
+    },
+    {
+      "language": "python",
+      "name": "python-calamine",
+      "version": "0.11.0",
+      "usage": "import python_calamine",
+      "purpose": "Чтение значений из XLS, XLSX, XLSB и ODS"
+    },
+    {
+      "language": "python",
+      "name": "python-can",
+      "version": "4.7.0",
+      "usage": "import can",
+      "purpose": "Чтение и запись журналов сообщений CAN"
+    },
+    {
+      "language": "python",
+      "name": "python-dateutil",
+      "version": "4.0.0",
+      "usage": "import dateutil",
+      "purpose": "Разбор дат, интервалы и повторения"
+    },
+    {
+      "language": "python",
+      "name": "python-docx",
+      "version": "1.2.0",
+      "usage": "import docx",
+      "purpose": "Чтение и сборка Word DOCX по абзацам и таблицам"
+    },
+    {
+      "language": "python",
+      "name": "python-frontmatter",
+      "version": "1.3.0",
+      "usage": "import frontmatter",
+      "purpose": "Поля YAML в шапке Markdown"
+    },
+    {
+      "language": "python",
+      "name": "python-pptx",
+      "version": "1.0.2",
+      "usage": "import pptx",
+      "purpose": "Чтение и создание презентаций PPTX"
+    },
+    {
+      "language": "python",
+      "name": "python-slugify",
+      "version": "9.2.1",
+      "usage": "import slugify",
+      "purpose": "Преобразование заголовков в имена"
+    },
+    {
+      "language": "python",
+      "name": "pyxlsb",
+      "version": "1.0.10",
+      "usage": "import pyxlsb",
+      "purpose": "Чтение строк двоичной книги XLSB"
+    },
+    {
+      "language": "python",
+      "name": "pyyaml",
+      "version": "6.0.5",
+      "usage": "import yaml",
+      "purpose": "Чтение и запись конфигурации YAML"
+    },
+    {
+      "language": "python",
+      "name": "rapidfuzz",
+      "version": "4.0.1",
+      "usage": "import rapidfuzz",
+      "purpose": "Поиск похожих строк и сравнение наименований"
+    },
+    {
+      "language": "python",
+      "name": "rapidocr",
+      "version": "3.10.1",
+      "usage": "import rapidocr",
+      "purpose": "Распознавание текста на изображениях через ONNX"
+    },
+    {
+      "language": "python",
+      "name": "rarfile",
+      "version": "4.5",
+      "usage": "import rarfile",
+      "purpose": "Разбор архивов RAR"
+    },
+    {
+      "language": "python",
+      "name": "razdel",
+      "version": "0.5.0",
+      "usage": "import razdel",
+      "purpose": "Разбиение русского текста на предложения и слова"
+    },
+    {
+      "language": "python",
+      "name": "regex",
+      "version": "2026.12.25",
+      "usage": "import regex",
+      "purpose": "Регулярные выражения в тексте"
+    },
+    {
+      "language": "python",
+      "name": "reportlab",
+      "version": "5.2.0",
+      "usage": "import reportlab",
+      "purpose": "Формирование PDF для печати"
+    },
+    {
+      "language": "python",
+      "name": "requests",
+      "version": "2.34.2",
+      "usage": "import requests",
+      "purpose": "Синхронные HTTP-запросы"
+    },
+    {
+      "language": "python",
+      "name": "resvg-py",
+      "version": "0.6.0",
+      "usage": "import resvg_py",
+      "purpose": "Растровый рендер SVG"
+    },
+    {
+      "language": "python",
+      "name": "rich",
+      "version": "15.0.0",
+      "usage": "import rich",
+      "purpose": "Таблицы, подсветка и индикаторы выполнения в консоли"
+    },
+    {
+      "language": "python",
+      "name": "rtree",
+      "version": "1.4.1",
+      "usage": "import rtree",
+      "purpose": "Пространственный индекс объектов"
+    },
+    {
+      "language": "python",
+      "name": "ruff",
+      "version": "0.17.8",
+      "usage": "import ruff",
+      "purpose": "Проверка оформления кода"
+    },
+    {
+      "language": "python",
+      "name": "schemdraw",
+      "version": "0.23",
+      "usage": "import schemdraw",
+      "purpose": "Рисование электрических схем и обозначений"
+    },
+    {
+      "language": "python",
+      "name": "scikit-learn",
+      "version": "1.10.0",
+      "usage": "import sklearn",
+      "purpose": "Классификация, регрессия и кластеризация"
+    },
+    {
+      "language": "python",
+      "name": "scikit-rf",
+      "version": "2.3.0",
+      "usage": "import skrf",
+      "purpose": "Анализ радиочастотных цепей"
+    },
+    {
+      "language": "python",
+      "name": "scipy",
+      "version": "1.18.1",
+      "usage": "import scipy",
+      "purpose": "Численные методы, фильтры и обработка сигналов"
+    },
+    {
+      "language": "python",
+      "name": "segno",
+      "version": "1.6.6",
+      "usage": "import segno",
+      "purpose": "Создание QR-кодов"
+    },
+    {
+      "language": "python",
+      "name": "selectolax",
+      "version": "1.0.2",
+      "usage": "import selectolax",
+      "purpose": "Быстрые CSS-запросы к HTML"
+    },
+    {
+      "language": "python",
+      "name": "sexpdata",
+      "version": "1.0.2",
+      "usage": "import sexpdata",
+      "purpose": "Чтение и запись S-выражений"
+    },
+    {
+      "language": "python",
+      "name": "shapely",
+      "version": "2.2.0",
+      "usage": "import shapely",
+      "purpose": "Проверка пересечений и геометрия плоских фигур"
+    },
+    {
+      "language": "python",
+      "name": "simple-pid",
+      "version": "2.0.1",
+      "usage": "import simple_pid",
+      "purpose": "Моделирование ПИД-регулятора"
+    },
+    {
+      "language": "python",
+      "name": "soundfile",
+      "version": "0.14.0",
+      "usage": "import soundfile",
+      "purpose": "Чтение и запись звука в WAV, FLAC и OGG"
+    },
+    {
+      "language": "python",
+      "name": "sqlalchemy",
+      "version": "2.1.10",
+      "usage": "import sqlalchemy",
+      "purpose": "Запросы SQL и объектные модели баз данных"
+    },
+    {
+      "language": "python",
+      "name": "sqlglot",
+      "version": "30.41.0",
+      "usage": "import sqlglot",
+      "purpose": "Преобразование SQL между диалектами"
+    },
+    {
+      "language": "python",
+      "name": "sqlparse",
+      "version": "0.6.1",
+      "usage": "import sqlparse",
+      "purpose": "Разделение и форматирование запросов SQL"
+    },
+    {
+      "language": "python",
+      "name": "statsmodels",
+      "version": "0.15.0",
+      "usage": "import statsmodels",
+      "purpose": "Статистические модели и временные ряды"
+    },
+    {
+      "language": "python",
+      "name": "striprtf",
+      "version": "0.0.35",
+      "usage": "import striprtf",
+      "purpose": "Извлечение текста из RTF"
+    },
+    {
+      "language": "python",
+      "name": "svgpathtools",
+      "version": "1.8.0",
+      "usage": "import svgpathtools",
+      "purpose": "Кривые, контуры и длины путей SVG"
+    },
+    {
+      "language": "python",
+      "name": "svgwrite",
+      "version": "1.4.3",
+      "usage": "import svgwrite",
+      "purpose": "Создание векторных изображений SVG"
+    },
+    {
+      "language": "python",
+      "name": "sympy",
+      "version": "1.14.0",
+      "usage": "import sympy",
+      "purpose": "Символьные формулы и уравнения"
+    },
+    {
+      "language": "python",
+      "name": "tabulate",
+      "version": "0.10.0",
+      "usage": "import tabulate",
+      "purpose": "Таблица в Markdown или обычном тексте"
+    },
+    {
+      "language": "python",
+      "name": "tifffile",
+      "version": "2026.12.12",
+      "usage": "import tifffile",
+      "purpose": "Страницы и метаданные многослойного TIFF"
+    },
+    {
+      "language": "python",
+      "name": "tiktoken",
+      "version": "0.14.0",
+      "usage": "import tiktoken",
+      "purpose": "Подсчёт токенов текста при наличии словаря"
+    },
+    {
+      "language": "python",
+      "name": "tomlkit",
+      "version": "0.15.3",
+      "usage": "import tomlkit",
+      "purpose": "Редактирование TOML с сохранением комментариев"
+    },
+    {
+      "language": "python",
+      "name": "trafilatura",
+      "version": "2.4.0",
+      "usage": "import trafilatura",
+      "purpose": "Выделение основного текста страницы"
+    },
+    {
+      "language": "python",
+      "name": "transliterate",
+      "version": "1.10.2",
+      "usage": "import transliterate",
+      "purpose": "Транслитерация русского и других алфавитов"
+    },
+    {
+      "language": "python",
+      "name": "tree-sitter",
+      "version": "0.27.0",
+      "usage": "import tree_sitter",
+      "purpose": "Синтаксическое дерево исходного кода"
+    },
+    {
+      "language": "python",
+      "name": "tree-sitter-c",
+      "version": "0.24.2",
+      "usage": "import tree_sitter_c",
+      "purpose": "Грамматика C для синтаксического дерева Tree-sitter"
+    },
+    {
+      "language": "python",
+      "name": "tree-sitter-c-sharp",
+      "version": "0.25.1",
+      "usage": "import tree_sitter_c_sharp",
+      "purpose": "Грамматика C# для синтаксического дерева Tree-sitter"
+    },
+    {
+      "language": "python",
+      "name": "tree-sitter-cpp",
+      "version": "0.23.4",
+      "usage": "import tree_sitter_cpp",
+      "purpose": "Грамматика C++ для синтаксического дерева Tree-sitter"
+    },
+    {
+      "language": "python",
+      "name": "tree-sitter-javascript",
+      "version": "0.25.0",
+      "usage": "import tree_sitter_javascript",
+      "purpose": "Грамматика JavaScript для синтаксического дерева Tree-sitter"
+    },
+    {
+      "language": "python",
+      "name": "tree-sitter-python",
+      "version": "0.25.0",
+      "usage": "import tree_sitter_python",
+      "purpose": "Грамматика Python для синтаксического дерева Tree-sitter"
+    },
+    {
+      "language": "python",
+      "name": "tree-sitter-rust",
+      "version": "0.24.2",
+      "usage": "import tree_sitter_rust",
+      "purpose": "Грамматика Rust для синтаксического дерева Tree-sitter"
+    },
+    {
+      "language": "python",
+      "name": "tree-sitter-typescript",
+      "version": "0.23.2",
+      "usage": "import tree_sitter_typescript",
+      "purpose": "Грамматика TypeScript для синтаксического дерева Tree-sitter"
+    },
+    {
+      "language": "python",
+      "name": "trimesh",
+      "version": "5.2.6",
+      "usage": "import trimesh",
+      "purpose": "Геометрия, сборки и объём треугольных сеток"
+    },
+    {
+      "language": "python",
+      "name": "tzdata",
+      "version": "2026.6",
+      "usage": "import tzdata",
+      "purpose": "База часовых поясов IANA"
+    },
+    {
+      "language": "python",
+      "name": "uncertainties",
+      "version": "3.2.3",
+      "usage": "import uncertainties",
+      "purpose": "Погрешность инженерных расчётов"
+    },
+    {
+      "language": "python",
+      "name": "unidiff",
+      "version": "1.0.1",
+      "usage": "import unidiff",
+      "purpose": "Изменения исходников по строкам"
+    },
+    {
+      "language": "python",
+      "name": "watchdog",
+      "version": "7.1.1",
+      "usage": "import watchdog",
+      "purpose": "События изменения файлов"
+    },
+    {
+      "language": "python",
+      "name": "webvtt-py",
+      "version": "1.0.0",
+      "usage": "import webvtt",
+      "purpose": "Субтитры и интервалы времени WebVTT"
+    },
+    {
+      "language": "python",
+      "name": "xarray",
+      "version": "2026.12.0",
+      "usage": "import xarray",
+      "purpose": "Многомерные ряды и массивы"
+    },
+    {
+      "language": "python",
+      "name": "xlrd",
+      "version": "2.0.1",
+      "usage": "import xlrd",
+      "purpose": "Старые книги Excel XLS"
+    },
+    {
+      "language": "python",
+      "name": "xlsxwriter",
+      "version": "3.3.7",
+      "usage": "import xlsxwriter",
+      "purpose": "Создание таблиц XLSX, формул и диаграмм Excel"
+    },
+    {
+      "language": "python",
+      "name": "zstandard",
+      "version": "0.26.0",
+      "usage": "import zstandard",
+      "purpose": "Потоковое сжатие Zstandard"
+    },
+    {
+      "language": "python",
+      "name": "zxing-cpp",
+      "version": "3.2.2",
+      "usage": "import zxingcpp",
+      "purpose": "Чтение QR и штрихкодов"
+    },
+    {
+      "language": "python",
+      "name": "altgraph",
+      "version": "0.17.5",
+      "usage": "import altgraph"
+    },
+    {
+      "language": "python",
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "usage": "import annotated_types"
+    },
+    {
+      "language": "python",
+      "name": "anyio",
+      "version": "4.16.0",
+      "usage": "import anyio"
+    },
+    {
+      "language": "python",
+      "name": "argparse-addons",
+      "version": "0.12.0",
+      "usage": "import argparse_addons"
+    },
+    {
+      "language": "python",
+      "name": "backports-zstd",
+      "version": "1.9.0"
+    },
+    {
+      "language": "python",
+      "name": "brotli",
+      "version": "1.2.1",
+      "usage": "import brotli"
+    },
+    {
+      "language": "python",
+      "name": "cadquery-ocp-proxy",
+      "version": "8.0.1.1.0",
+      "usage": "import cadquery_ocp_proxy"
+    },
+    {
+      "language": "python",
+      "name": "certifi",
+      "version": "2026.11.20",
+      "usage": "import certifi"
+    },
+    {
+      "language": "python",
+      "name": "cffi",
+      "version": "2.1.1",
+      "usage": "import cffi"
+    },
+    {
+      "language": "python",
+      "name": "click",
+      "version": "8.5.1",
+      "usage": "import click"
+    },
+    {
+      "language": "python",
+      "name": "cloudpickle",
+      "version": "3.1.3",
+      "usage": "import cloudpickle"
+    },
+    {
+      "language": "python",
+      "name": "cobble",
+      "version": "0.1.4",
+      "usage": "import cobble"
+    },
+    {
+      "language": "python",
+      "name": "colorama",
+      "version": "0.4.6",
+      "usage": "import colorama"
+    },
+    {
+      "language": "python",
+      "name": "colorlog",
+      "version": "6.12.0",
+      "usage": "import colorlog"
+    },
+    {
+      "language": "python",
+      "name": "contourpy",
+      "version": "1.4.0",
+      "usage": "import contourpy"
+    },
+    {
+      "language": "python",
+      "name": "courlan",
+      "version": "1.5.0",
+      "usage": "import courlan"
+    },
+    {
+      "language": "python",
+      "name": "crccheck",
+      "version": "1.3.1",
+      "usage": "import crccheck"
+    },
+    {
+      "language": "python",
+      "name": "cryptography",
+      "version": "51.0.1",
+      "usage": "import cryptography"
+    },
+    {
+      "language": "python",
+      "name": "ctranslate2",
+      "version": "4.9.5",
+      "usage": "import ctranslate2"
+    },
+    {
+      "language": "python",
+      "name": "cycler",
+      "version": "0.12.1",
+      "usage": "import cycler"
+    },
+    {
+      "language": "python",
+      "name": "dataclasses-json",
+      "version": "0.6.7",
+      "usage": "import dataclasses_json"
+    },
+    {
+      "language": "python",
+      "name": "dawg2-python",
+      "version": "0.9.0"
+    },
+    {
+      "language": "python",
+      "name": "deprecated",
+      "version": "3.0.1",
+      "usage": "import deprecated"
+    },
+    {
+      "language": "python",
+      "name": "dissect-cstruct",
+      "version": "4.7"
+    },
+    {
+      "language": "python",
+      "name": "dissect-util",
+      "version": "3.24"
+    },
+    {
+      "language": "python",
+      "name": "et-xmlfile",
+      "version": "2.0.0",
+      "usage": "import et_xmlfile"
+    },
+    {
+      "language": "python",
+      "name": "feedparser-sgmllib",
+      "version": "2.2.0",
+      "usage": "import feedparser_sgmllib"
+    },
+    {
+      "language": "python",
+      "name": "flatbuffers",
+      "version": "26.12.11",
+      "usage": "import flatbuffers"
+    },
+    {
+      "language": "python",
+      "name": "flexcache",
+      "version": "0.3",
+      "usage": "import flexcache"
+    },
+    {
+      "language": "python",
+      "name": "flexparser",
+      "version": "0.4",
+      "usage": "import flexparser"
+    },
+    {
+      "language": "python",
+      "name": "fonttools",
+      "version": "4.69.1"
+    },
+    {
+      "language": "python",
+      "name": "formulaic",
+      "version": "1.2.2",
+      "usage": "import formulaic"
+    },
+    {
+      "language": "python",
+      "name": "fsspec",
+      "version": "2026.9.0",
+      "usage": "import fsspec"
+    },
+    {
+      "language": "python",
+      "name": "h11",
+      "version": "0.16.0",
+      "usage": "import h11"
+    },
+    {
+      "language": "python",
+      "name": "hf-xet",
+      "version": "1.8.2",
+      "usage": "import hf_xet"
+    },
+    {
+      "language": "python",
+      "name": "htmldate",
+      "version": "1.11.0",
+      "usage": "import htmldate"
+    },
+    {
+      "language": "python",
+      "name": "httpcore",
+      "version": "1.0.9",
+      "usage": "import httpcore"
+    },
+    {
+      "language": "python",
+      "name": "httpcore2",
+      "version": "2.18.2",
+      "usage": "import httpcore2"
+    },
+    {
+      "language": "python",
+      "name": "httpx2",
+      "version": "2.18.2",
+      "usage": "import httpx2"
+    },
+    {
+      "language": "python",
+      "name": "huggingface-hub",
+      "version": "2.8.0",
+      "usage": "import huggingface_hub"
+    },
+    {
+      "language": "python",
+      "name": "idna",
+      "version": "3.22",
+      "usage": "import idna"
+    },
+    {
+      "language": "python",
+      "name": "inflate64",
+      "version": "1.1.1",
+      "usage": "import inflate64"
+    },
+    {
+      "language": "python",
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "usage": "import iniconfig"
+    },
+    {
+      "language": "python",
+      "name": "interface-meta",
+      "version": "2.0.1",
+      "usage": "import interface_meta"
+    },
+    {
+      "language": "python",
+      "name": "isodate",
+      "version": "0.7.2",
+      "usage": "import isodate"
+    },
+    {
+      "language": "python",
+      "name": "joblib",
+      "version": "1.6.0",
+      "usage": "import joblib"
+    },
+    {
+      "language": "python",
+      "name": "kiwisolver",
+      "version": "1.5.1",
+      "usage": "import kiwisolver"
+    },
+    {
+      "language": "python",
+      "name": "lark",
+      "version": "1.3.1",
+      "usage": "import lark"
+    },
+    {
+      "language": "python",
+      "name": "magika",
+      "version": "1.0.3",
+      "usage": "import magika"
+    },
+    {
+      "language": "python",
+      "name": "markupsafe",
+      "version": "3.0.4",
+      "usage": "import markupsafe"
+    },
+    {
+      "language": "python",
+      "name": "marshmallow",
+      "version": "3.26.2",
+      "usage": "import marshmallow"
+    },
+    {
+      "language": "python",
+      "name": "mdurl",
+      "version": "0.1.2",
+      "usage": "import mdurl"
+    },
+    {
+      "language": "python",
+      "name": "mpmath",
+      "version": "1.3.0",
+      "usage": "import mpmath"
+    },
+    {
+      "language": "python",
+      "name": "multivolumefile",
+      "version": "0.2.3",
+      "usage": "import multivolumefile"
+    },
+    {
+      "language": "python",
+      "name": "mypy-extensions",
+      "version": "1.2.0",
+      "usage": "import mypy_extensions"
+    },
+    {
+      "language": "python",
+      "name": "narwhals",
+      "version": "2.31.0",
+      "usage": "import narwhals"
+    },
+    {
+      "language": "python",
+      "name": "omegaconf",
+      "version": "2.4.0",
+      "usage": "import omegaconf"
+    },
+    {
+      "language": "python",
+      "name": "onnxruntime",
+      "version": "1.32.0",
+      "usage": "import onnxruntime"
+    },
+    {
+      "language": "python",
+      "name": "orderly-set",
+      "version": "5.5.0",
+      "usage": "import orderly_set"
+    },
+    {
+      "language": "python",
+      "name": "packaging",
+      "version": "26.4",
+      "usage": "import packaging"
+    },
+    {
+      "language": "python",
+      "name": "patsy",
+      "version": "1.0.3",
+      "usage": "import patsy"
+    },
+    {
+      "language": "python",
+      "name": "pdfminer-six",
+      "version": "20260107"
+    },
+    {
+      "language": "python",
+      "name": "pip",
+      "version": "25.0.1",
+      "usage": "import pip"
+    },
+    {
+      "language": "python",
+      "name": "pluggy",
+      "version": "1.7.0",
+      "usage": "import pluggy"
+    },
+    {
+      "language": "python",
+      "name": "polars-runtime-32",
+      "version": "2.2.0"
+    },
+    {
+      "language": "python",
+      "name": "protobuf",
+      "version": "7.37.1"
+    },
+    {
+      "language": "python",
+      "name": "pybcj",
+      "version": "1.0.8"
+    },
+    {
+      "language": "python",
+      "name": "pycparser",
+      "version": "3.12",
+      "usage": "import pycparser"
+    },
+    {
+      "language": "python",
+      "name": "pycryptodome",
+      "version": "4.8.0"
+    },
+    {
+      "language": "python",
+      "name": "pydantic-core",
+      "version": "2.50.5",
+      "usage": "import pydantic_core"
+    },
+    {
+      "language": "python",
+      "name": "pygments",
+      "version": "2.21.1",
+      "usage": "import pygments"
+    },
+    {
+      "language": "python",
+      "name": "pymorphy3-dicts-ru",
+      "version": "2.4.417150.4580142",
+      "usage": "import pymorphy3_dicts_ru"
+    },
+    {
+      "language": "python",
+      "name": "pymupdf-layout",
+      "version": "2.3"
+    },
+    {
+      "language": "python",
+      "name": "pyparsing",
+      "version": "3.3.4",
+      "usage": "import pyparsing"
+    },
+    {
+      "language": "python",
+      "name": "pyppmd",
+      "version": "1.3.3",
+      "usage": "import pyppmd"
+    },
+    {
+      "language": "python",
+      "name": "pytz",
+      "version": "2026.6",
+      "usage": "import pytz"
+    },
+    {
+      "language": "python",
+      "name": "setuptools",
+      "version": "84.2.1",
+      "usage": "import setuptools"
+    },
+    {
+      "language": "python",
+      "name": "six",
+      "version": "1.17.0",
+      "usage": "import six"
+    },
+    {
+      "language": "python",
+      "name": "sortedcontainers",
+      "version": "2.4.0",
+      "usage": "import sortedcontainers"
+    },
+    {
+      "language": "python",
+      "name": "soupsieve",
+      "version": "4.1.6",
+      "usage": "import soupsieve"
+    },
+    {
+      "language": "python",
+      "name": "text-unidecode",
+      "version": "1.3",
+      "usage": "import text_unidecode"
+    },
+    {
+      "language": "python",
+      "name": "textparser",
+      "version": "0.26.2",
+      "usage": "import textparser"
+    },
+    {
+      "language": "python",
+      "name": "texttable",
+      "version": "1.7.6",
+      "usage": "import texttable"
+    },
+    {
+      "language": "python",
+      "name": "threadpoolctl",
+      "version": "3.8.0",
+      "usage": "import threadpoolctl"
+    },
+    {
+      "language": "python",
+      "name": "tibs",
+      "version": "2.0.2",
+      "usage": "import tibs"
+    },
+    {
+      "language": "python",
+      "name": "tokenizers",
+      "version": "0.23.3",
+      "usage": "import tokenizers"
+    },
+    {
+      "language": "python",
+      "name": "tqdm",
+      "version": "4.70.2",
+      "usage": "import tqdm"
+    },
+    {
+      "language": "python",
+      "name": "truststore",
+      "version": "0.10.5",
+      "usage": "import truststore"
+    },
+    {
+      "language": "python",
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "usage": "import typing_extensions"
+    },
+    {
+      "language": "python",
+      "name": "typing-inspect",
+      "version": "0.9.0",
+      "usage": "import typing_inspect"
+    },
+    {
+      "language": "python",
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "usage": "import typing_inspection"
+    },
+    {
+      "language": "python",
+      "name": "tzlocal",
+      "version": "5.4.5",
+      "usage": "import tzlocal"
+    },
+    {
+      "language": "python",
+      "name": "urllib3",
+      "version": "2.8.1",
+      "usage": "import urllib3"
+    },
+    {
+      "language": "python",
+      "name": "wcwidth",
+      "version": "0.9.6",
+      "usage": "import wcwidth"
+    },
+    {
+      "language": "python",
+      "name": "webencodings",
+      "version": "0.6.1",
+      "usage": "import webencodings"
+    },
+    {
+      "language": "python",
+      "name": "win32-setctime",
+      "version": "1.2.1",
+      "usage": "import win32_setctime"
+    },
+    {
+      "language": "python",
+      "name": "wrapt",
+      "version": "2.5.2",
+      "usage": "import wrapt"
+    }
+  ],
+  "node": [
+    {
+      "language": "node",
+      "name": "@babel/parser",
+      "usage": "await import(\"@babel/parser\")",
+      "purpose": "Синтаксическое дерево JavaScript, TypeScript и JSX",
+      "direct": true,
+      "version": "8.1.9"
+    },
+    {
+      "language": "node",
+      "name": "@dagrejs/graphlib",
+      "usage": "await import(\"@dagrejs/graphlib\")",
+      "purpose": "Графы и связи между объектами",
+      "direct": true,
+      "version": "4.1.0"
+    },
+    {
+      "language": "node",
+      "name": "@flatten-js/core",
+      "usage": "await import(\"@flatten-js/core\")",
+      "purpose": "Точки, отрезки, окружности и плоская геометрия",
+      "direct": true,
+      "version": "1.7.1"
+    },
+    {
+      "language": "node",
+      "name": "@mozilla/readability",
+      "usage": "await import(\"@mozilla/readability\")",
+      "purpose": "Выделение основного текста страницы",
+      "direct": true,
+      "version": "0.6.0"
+    },
+    {
+      "language": "node",
+      "name": "@msgpack/msgpack",
+      "usage": "await import(\"@msgpack/msgpack\")",
+      "purpose": "Чтение двоичных данных MessagePack или CBOR",
+      "direct": true,
+      "version": "3.1.3"
+    },
+    {
+      "language": "node",
+      "name": "@xmldom/xmldom",
+      "usage": "await import(\"@xmldom/xmldom\")",
+      "purpose": "Разбор HTML и дерева элементов",
+      "direct": true,
+      "version": "0.9.12"
+    },
+    {
+      "language": "node",
+      "name": "acorn",
+      "usage": "await import(\"acorn\")",
+      "purpose": "Разбор синтаксиса JavaScript в AST",
+      "direct": true,
+      "version": "8.19.2"
+    },
+    {
+      "language": "node",
+      "name": "acorn-walk",
+      "usage": "await import(\"acorn-walk\")",
+      "purpose": "Обход узлов дерева Acorn",
+      "direct": true,
+      "version": "8.3.5"
+    },
+    {
+      "language": "node",
+      "name": "ajv",
+      "usage": "await import(\"ajv\")",
+      "purpose": "Проверка данных по схеме JSON Schema",
+      "direct": true,
+      "version": "8.20.0"
+    },
+    {
+      "language": "node",
+      "name": "ajv-formats",
+      "usage": "await import(\"ajv-formats\")",
+      "purpose": "Расширение Ajv для полей JSON Schema",
+      "direct": true,
+      "version": "3.0.1"
+    },
+    {
+      "language": "node",
+      "name": "arquero",
+      "usage": "await import(\"arquero\")",
+      "purpose": "Анализ и объединение таблиц",
+      "direct": true,
+      "version": "8.0.3"
+    },
+    {
+      "language": "node",
+      "name": "binary-parser",
+      "usage": "await import(\"binary-parser\")",
+      "purpose": "Описание и разбор двоичных форматов",
+      "direct": true,
+      "version": "3.0.0"
+    },
+    {
+      "language": "node",
+      "name": "chardet",
+      "usage": "await import(\"chardet\")",
+      "purpose": "Определение кодировки текста и CSV",
+      "direct": true,
+      "version": "2.2.2"
+    },
+    {
+      "language": "node",
+      "name": "complex.js",
+      "usage": "await import(\"complex.js\")",
+      "purpose": "Арифметика комплексных чисел",
+      "direct": true,
+      "version": "2.4.3"
+    },
+    {
+      "language": "node",
+      "name": "csv-parse",
+      "usage": "await import(\"csv-parse\")",
+      "purpose": "Потоковое чтение CSV",
+      "direct": true,
+      "version": "7.0.3"
+    },
+    {
+      "language": "node",
+      "name": "csv-stringify",
+      "usage": "await import(\"csv-stringify\")",
+      "purpose": "Запись строк таблицы в CSV",
+      "direct": true,
+      "version": "6.9.0"
+    },
+    {
+      "language": "node",
+      "name": "d3-array",
+      "usage": "await import(\"d3-array\")",
+      "purpose": "Группировка массивов и выборки",
+      "direct": true,
+      "version": "3.2.5"
+    },
+    {
+      "language": "node",
+      "name": "d3-color",
+      "usage": "await import(\"d3-color\")",
+      "purpose": "Цветовые пространства",
+      "direct": true,
+      "version": "3.1.1"
+    },
+    {
+      "language": "node",
+      "name": "d3-dsv",
+      "usage": "await import(\"d3-dsv\")",
+      "purpose": "Чтение и создание CSV и TSV",
+      "direct": true,
+      "version": "3.0.2"
+    },
+    {
+      "language": "node",
+      "name": "date-fns",
+      "usage": "await import(\"date-fns\")",
+      "purpose": "Даты, часовые пояса и локализация",
+      "direct": true,
+      "version": "4.4.0"
+    },
+    {
+      "language": "node",
+      "name": "decimal.js",
+      "usage": "await import(\"decimal.js\")",
+      "purpose": "Точные десятичные числа, суммы и округление",
+      "direct": true,
+      "version": "10.6.0"
+    },
+    {
+      "language": "node",
+      "name": "delaunator",
+      "usage": "await import(\"delaunator\")",
+      "purpose": "Триангуляция Делоне на плоскости",
+      "direct": true,
+      "version": "5.1.0"
+    },
+    {
+      "language": "node",
+      "name": "diff",
+      "usage": "await import(\"diff\")",
+      "purpose": "Сравнение текстов построчно и по словам",
+      "direct": true,
+      "version": "10.0.1"
+    },
+    {
+      "language": "node",
+      "name": "docx",
+      "usage": "await import(\"docx\")",
+      "purpose": "Создание документов Word DOCX и изменение шаблонов",
+      "direct": true,
+      "version": "9.21.0"
+    },
+    {
+      "language": "node",
+      "name": "dxf-parser",
+      "usage": "await import(\"dxf-parser\")",
+      "purpose": "Чтение чертежей DXF",
+      "direct": true,
+      "version": "1.1.2"
+    },
+    {
+      "language": "node",
+      "name": "earcut",
+      "usage": "await import(\"earcut\")",
+      "purpose": "Триангуляция полигонов с отверстиями",
+      "direct": true,
+      "version": "3.3.0"
+    },
+    {
+      "language": "node",
+      "name": "entities",
+      "usage": "await import(\"entities\")",
+      "purpose": "Кодирование и чтение сущностей HTML и XML",
+      "direct": true,
+      "version": "9.0.0"
+    },
+    {
+      "language": "node",
+      "name": "exifr",
+      "usage": "await import(\"exifr\")",
+      "purpose": "Метаданные снимка EXIF",
+      "direct": true,
+      "version": "7.1.3"
+    },
+    {
+      "language": "node",
+      "name": "fast-deep-equal",
+      "usage": "await import(\"fast-deep-equal\")",
+      "purpose": "Сравнение объектов по значению",
+      "direct": true,
+      "version": "3.1.5"
+    },
+    {
+      "language": "node",
+      "name": "fast-fuzzy",
+      "usage": "await import(\"fast-fuzzy\")",
+      "purpose": "Нечёткий поиск по набору строк",
+      "direct": true,
+      "version": "1.12.0"
+    },
+    {
+      "language": "node",
+      "name": "fast-glob",
+      "usage": "await import(\"fast-glob\")",
+      "purpose": "Поиск файлов по маскам каталогов",
+      "direct": true,
+      "version": "3.3.3"
+    },
+    {
+      "language": "node",
+      "name": "fast-levenshtein",
+      "usage": "await import(\"fast-levenshtein\")",
+      "purpose": "Расстояние Левенштейна для пары строк",
+      "direct": true,
+      "version": "3.0.0"
+    },
+    {
+      "language": "node",
+      "name": "fast-xml-parser",
+      "usage": "await import(\"fast-xml-parser\")",
+      "purpose": "Преобразование XML в объекты JavaScript",
+      "direct": true,
+      "version": "5.12.2"
+    },
+    {
+      "language": "node",
+      "name": "fflate",
+      "usage": "await import(\"fflate\")",
+      "purpose": "Сжатие и распаковка ZIP, GZIP и DEFLATE",
+      "direct": true,
+      "version": "0.8.4"
+    },
+    {
+      "language": "node",
+      "name": "file-type",
+      "usage": "await import(\"file-type\")",
+      "purpose": "Определение типа файла по заголовку",
+      "direct": true,
+      "version": "22.4.0"
+    },
+    {
+      "language": "node",
+      "name": "fraction.js",
+      "usage": "await import(\"fraction.js\")",
+      "purpose": "Обыкновенные дроби и рациональные числа",
+      "direct": true,
+      "version": "5.3.4"
+    },
+    {
+      "language": "node",
+      "name": "franc",
+      "usage": "await import(\"franc\")",
+      "purpose": "Определение языка текста",
+      "direct": true,
+      "version": "6.2.0"
+    },
+    {
+      "language": "node",
+      "name": "fuse.js",
+      "usage": "await import(\"fuse.js\")",
+      "purpose": "Поиск похожих строк в полях объектов",
+      "direct": true,
+      "version": "7.5.0"
+    },
+    {
+      "language": "node",
+      "name": "highlight.js",
+      "usage": "await import(\"highlight.js\")",
+      "purpose": "Подсветка синтаксиса исходного кода",
+      "mode": "isolated",
+      "direct": true,
+      "version": "11.13.0"
+    },
+    {
+      "language": "node",
+      "name": "iconv-lite",
+      "usage": "await import(\"iconv-lite\")",
+      "purpose": "Преобразование кодировки текста и CSV",
+      "direct": true,
+      "version": "0.7.3"
+    },
+    {
+      "language": "node",
+      "name": "ignore",
+      "usage": "await import(\"ignore\")",
+      "purpose": "Исключение путей по правилам gitignore",
+      "direct": true,
+      "version": "7.0.18"
+    },
+    {
+      "language": "node",
+      "name": "ini",
+      "usage": "await import(\"ini\")",
+      "purpose": "Разбор и запись параметров INI",
+      "direct": true,
+      "version": "6.0.0"
+    },
+    {
+      "language": "node",
+      "name": "jmespath",
+      "usage": "await import(\"jmespath\")",
+      "purpose": "Выборка полей JSON",
+      "direct": true,
+      "version": "0.16.0"
+    },
+    {
+      "language": "node",
+      "name": "jpeg-js",
+      "usage": "await import(\"jpeg-js\")",
+      "purpose": "Декодирование и запись изображений JPEG",
+      "direct": true,
+      "version": "0.4.4"
+    },
+    {
+      "language": "node",
+      "name": "json5",
+      "usage": "await import(\"json5\")",
+      "purpose": "Чтение и запись расширенного формата JSON5",
+      "direct": true,
+      "version": "2.2.3"
+    },
+    {
+      "language": "node",
+      "name": "jsonc-parser",
+      "usage": "await import(\"jsonc-parser\")",
+      "purpose": "Разбор и правка JSONC по смещениям",
+      "direct": true,
+      "version": "3.3.1"
+    },
+    {
+      "language": "node",
+      "name": "jsondiffpatch",
+      "usage": "await import(\"jsondiffpatch\")",
+      "purpose": "Сравнение версий JSON и применение изменений",
+      "direct": true,
+      "version": "0.7.7"
+    },
+    {
+      "language": "node",
+      "name": "jsqr",
+      "usage": "await import(\"jsqr\")",
+      "purpose": "Чтение QR-кодов из массива пикселей",
+      "direct": true,
+      "version": "1.4.0"
+    },
+    {
+      "language": "node",
+      "name": "mammoth",
+      "usage": "await import(\"mammoth\")",
+      "purpose": "Преобразование Word DOCX в HTML и текст",
+      "direct": true,
+      "version": "1.13.1"
+    },
+    {
+      "language": "node",
+      "name": "markdown-it",
+      "usage": "await import(\"markdown-it\")",
+      "purpose": "Разбор Markdown и генерация HTML",
+      "direct": true,
+      "version": "15.2.1"
+    },
+    {
+      "language": "node",
+      "name": "marked",
+      "usage": "await import(\"marked\")",
+      "purpose": "Преобразование Markdown в HTML",
+      "direct": true,
+      "version": "18.4.4"
+    },
+    {
+      "language": "node",
+      "name": "mathjs",
+      "usage": "await import(\"mathjs\")",
+      "purpose": "Математические выражения и матрицы",
+      "mode": "isolated",
+      "direct": true,
+      "version": "15.3.0"
+    },
+    {
+      "language": "node",
+      "name": "mdast-util-to-string",
+      "usage": "await import(\"mdast-util-to-string\")",
+      "purpose": "Извлечение текста из узлов дерева Markdown",
+      "direct": true,
+      "version": "4.0.0"
+    },
+    {
+      "language": "node",
+      "name": "minimatch",
+      "usage": "await import(\"minimatch\")",
+      "purpose": "Проверка пути на соответствие маске glob",
+      "direct": true,
+      "version": "11.0.27"
+    },
+    {
+      "language": "node",
+      "name": "ml-matrix",
+      "usage": "await import(\"ml-matrix\")",
+      "purpose": "Матрицы и линейная алгебра",
+      "mode": "isolated",
+      "direct": true,
+      "version": "6.15.1"
+    },
+    {
+      "language": "node",
+      "name": "music-metadata",
+      "usage": "await import(\"music-metadata\")",
+      "purpose": "Метаданные аудио",
+      "direct": true,
+      "version": "13.8.0"
+    },
+    {
+      "language": "node",
+      "name": "opentype.js",
+      "usage": "await import(\"opentype.js\")",
+      "purpose": "Файлы шрифтов и контуры глифов",
+      "direct": true,
+      "version": "2.0.2"
+    },
+    {
+      "language": "node",
+      "name": "p-limit",
+      "usage": "await import(\"p-limit\")",
+      "purpose": "Ограничение параллелизма задач",
+      "direct": true,
+      "version": "7.3.3"
+    },
+    {
+      "language": "node",
+      "name": "papaparse",
+      "usage": "await import(\"papaparse\")",
+      "purpose": "Разбор и создание CSV, заголовки и типы данных",
+      "direct": true,
+      "version": "5.7.2"
+    },
+    {
+      "language": "node",
+      "name": "parse-diff",
+      "usage": "await import(\"parse-diff\")",
+      "purpose": "Разбор изменений в unified diff",
+      "direct": true,
+      "version": "0.15.0"
+    },
+    {
+      "language": "node",
+      "name": "pdf-lib",
+      "usage": "await import(\"pdf-lib\")",
+      "purpose": "Сборка и заполнение PDF",
+      "direct": true,
+      "version": "1.17.1"
+    },
+    {
+      "language": "node",
+      "name": "pixelmatch",
+      "usage": "await import(\"pixelmatch\")",
+      "purpose": "Сравнение двух изображений по пикселям",
+      "direct": true,
+      "version": "8.0.0"
+    },
+    {
+      "language": "node",
+      "name": "pngjs",
+      "usage": "await import(\"pngjs\")",
+      "purpose": "Чтение и запись пикселей PNG",
+      "direct": true,
+      "version": "7.0.0"
+    },
+    {
+      "language": "node",
+      "name": "polygon-clipping",
+      "usage": "await import(\"polygon-clipping\")",
+      "purpose": "Объединение и пересечение полигонов",
+      "direct": true,
+      "version": "0.15.7"
+    },
+    {
+      "language": "node",
+      "name": "postcss",
+      "usage": "await import(\"postcss\")",
+      "purpose": "Разбор CSS и селекторов",
+      "mode": "isolated",
+      "direct": true,
+      "version": "8.5.35"
+    },
+    {
+      "language": "node",
+      "name": "prettier",
+      "usage": "await import(\"prettier\")",
+      "purpose": "Проверка оформления кода",
+      "mode": "isolated",
+      "direct": true,
+      "version": "3.10.3"
+    },
+    {
+      "language": "node",
+      "name": "pretty-bytes",
+      "usage": "await import(\"pretty-bytes\")",
+      "purpose": "Компактная запись размера данных",
+      "direct": true,
+      "version": "7.2.0"
+    },
+    {
+      "language": "node",
+      "name": "proj4",
+      "usage": "await import(\"proj4\")",
+      "purpose": "Геоданные и системы координат",
+      "direct": true,
+      "version": "2.23.1"
+    },
+    {
+      "language": "node",
+      "name": "qrcode",
+      "usage": "await import(\"qrcode\")",
+      "purpose": "Создание QR-кодов",
+      "direct": true,
+      "version": "1.5.4"
+    },
+    {
+      "language": "node",
+      "name": "rbush",
+      "usage": "await import(\"rbush\")",
+      "purpose": "Пространственный индекс объектов",
+      "direct": true,
+      "version": "4.0.1"
+    },
+    {
+      "language": "node",
+      "name": "read-excel-file",
+      "usage": "await import(\"read-excel-file/node\")",
+      "purpose": "Чтение листов и таблиц XLSX в Excel",
+      "direct": true,
+      "version": "9.3.32"
+    },
+    {
+      "language": "node",
+      "name": "remark-gfm",
+      "usage": "await import(\"remark-gfm\")",
+      "purpose": "Таблицы и списки задач GitHub Markdown",
+      "direct": true,
+      "version": "4.0.1"
+    },
+    {
+      "language": "node",
+      "name": "remark-parse",
+      "usage": "await import(\"remark-parse\")",
+      "purpose": "Разбор Markdown в дерево mdast",
+      "direct": true,
+      "version": "11.0.0"
+    },
+    {
+      "language": "node",
+      "name": "remark-stringify",
+      "usage": "await import(\"remark-stringify\")",
+      "purpose": "Запись Markdown из дерева mdast",
+      "direct": true,
+      "version": "11.0.0"
+    },
+    {
+      "language": "node",
+      "name": "saxes",
+      "usage": "await import(\"saxes\")",
+      "purpose": "Потоковый разбор XML по событиям",
+      "direct": true,
+      "version": "6.0.0"
+    },
+    {
+      "language": "node",
+      "name": "semver",
+      "usage": "await import(\"semver\")",
+      "purpose": "Сравнение версий библиотек",
+      "direct": true,
+      "version": "7.8.6"
+    },
+    {
+      "language": "node",
+      "name": "simple-statistics",
+      "usage": "await import(\"simple-statistics\")",
+      "purpose": "Статистика и модели данных",
+      "direct": true,
+      "version": "8.0.1"
+    },
+    {
+      "language": "node",
+      "name": "smol-toml",
+      "usage": "await import(\"smol-toml\")",
+      "purpose": "Чтение и создание TOML",
+      "direct": true,
+      "version": "1.9.1"
+    },
+    {
+      "language": "node",
+      "name": "source-map",
+      "usage": "await import(\"source-map\")",
+      "purpose": "Связь сборки с исходными строками кода",
+      "direct": true,
+      "version": "0.8.0"
+    },
+    {
+      "language": "node",
+      "name": "sql.js",
+      "usage": "await import(\"sql.js\")",
+      "purpose": "SQLite в памяти",
+      "direct": true,
+      "version": "1.17.0"
+    },
+    {
+      "language": "node",
+      "name": "srt-parser-2",
+      "usage": "await import(\"srt-parser-2\")",
+      "purpose": "Текст и таймкоды субтитров",
+      "direct": true,
+      "version": "1.2.5"
+    },
+    {
+      "language": "node",
+      "name": "strip-ansi",
+      "usage": "await import(\"strip-ansi\")",
+      "purpose": "Очистка управляющих последовательностей ANSI",
+      "direct": true,
+      "version": "8.0.0"
+    },
+    {
+      "language": "node",
+      "name": "svg-path-parser",
+      "usage": "await import(\"svg-path-parser\")",
+      "purpose": "Сегменты контуров SVG",
+      "direct": true,
+      "version": "1.1.0"
+    },
+    {
+      "language": "node",
+      "name": "svgpath",
+      "usage": "await import(\"svgpath\")",
+      "purpose": "Изменение масштаба и координат контура SVG",
+      "direct": true,
+      "version": "2.7.3"
+    },
+    {
+      "language": "node",
+      "name": "tar-stream",
+      "usage": "await import(\"tar-stream\")",
+      "purpose": "Потоковое чтение и сборка TAR",
+      "direct": true,
+      "version": "3.3.0"
+    },
+    {
+      "language": "node",
+      "name": "three",
+      "usage": "await import(\"three\")",
+      "purpose": "Модели и сцены glTF и GLB",
+      "direct": true,
+      "version": "0.188.0"
+    },
+    {
+      "language": "node",
+      "name": "tldts",
+      "usage": "await import(\"tldts\")",
+      "purpose": "Выделение домена и суффикса адреса",
+      "direct": true,
+      "version": "7.6.10"
+    },
+    {
+      "language": "node",
+      "name": "turndown",
+      "usage": "await import(\"turndown\")",
+      "purpose": "Преобразование HTML в Markdown",
+      "direct": true,
+      "version": "7.2.5"
+    },
+    {
+      "language": "node",
+      "name": "turndown-plugin-gfm",
+      "usage": "await import(\"turndown-plugin-gfm\")",
+      "purpose": "Правила Turndown для таблиц GitHub Markdown",
+      "direct": true,
+      "version": "1.0.2"
+    },
+    {
+      "language": "node",
+      "name": "typescript",
+      "usage": "await import(\"typescript\")",
+      "purpose": "Версия TypeScript и компилятор tsc",
+      "direct": true,
+      "version": "7.1.2"
+    },
+    {
+      "language": "node",
+      "name": "unified",
+      "usage": "await import(\"unified\")",
+      "purpose": "Цепочка обработки дерева документа",
+      "mode": "isolated",
+      "direct": true,
+      "version": "11.0.5"
+    },
+    {
+      "language": "node",
+      "name": "unpdf",
+      "usage": "await import(\"unpdf\")",
+      "purpose": "Текст и страницы PDF",
+      "direct": true,
+      "version": "3.1.0"
+    },
+    {
+      "language": "node",
+      "name": "write-excel-file",
+      "usage": "await import(\"write-excel-file/node\")",
+      "purpose": "Создание таблиц и листов XLSX для Excel",
+      "mode": "isolated",
+      "direct": true,
+      "version": "4.1.23"
+    },
+    {
+      "language": "node",
+      "name": "xmlbuilder2",
+      "usage": "await import(\"xmlbuilder2\")",
+      "purpose": "Сборка документов XML из узлов",
+      "direct": true,
+      "version": "5.1.4"
+    },
+    {
+      "language": "node",
+      "name": "yaml",
+      "usage": "await import(\"yaml\")",
+      "purpose": "Разбор и запись YAML",
+      "direct": true,
+      "version": "2.9.1"
+    },
+    {
+      "language": "node",
+      "name": "yauzl",
+      "usage": "await import(\"yauzl\")",
+      "purpose": "Поочерёдное чтение записей ZIP",
+      "direct": true,
+      "version": "3.4.0"
+    },
+    {
+      "language": "node",
+      "name": "zod",
+      "usage": "await import(\"zod\")",
+      "purpose": "Проверка типов данных по схемам TypeScript",
+      "direct": true,
+      "version": "4.6.7"
+    },
+    {
+      "language": "node",
+      "name": "@babel/helper-string-parser",
+      "usage": "await import(\"@babel/helper-string-parser\")",
+      "version": "8.1.8"
+    },
+    {
+      "language": "node",
+      "name": "@babel/helper-validator-identifier",
+      "usage": "await import(\"@babel/helper-validator-identifier\")",
+      "version": "8.1.8"
+    },
+    {
+      "language": "node",
+      "name": "@babel/runtime",
+      "usage": "await import(\"@babel/runtime\")",
+      "version": "7.29.20"
+    },
+    {
+      "language": "node",
+      "name": "@babel/types",
+      "usage": "await import(\"@babel/types\")",
+      "version": "8.1.8"
+    },
+    {
+      "language": "node",
+      "name": "@borewit/text-codec",
+      "usage": "await import(\"@borewit/text-codec\")",
+      "version": "1.0.0"
+    },
+    {
+      "language": "node",
+      "name": "@dmsnell/diff-match-patch",
+      "usage": "await import(\"@dmsnell/diff-match-patch\")",
+      "version": "1.1.0"
+    },
+    {
+      "language": "node",
+      "name": "@flatten-js/interval-tree",
+      "usage": "await import(\"@flatten-js/interval-tree\")",
+      "version": "2.1.1"
+    },
+    {
+      "language": "node",
+      "name": "@isaacs/nonrecursive-glob-match",
+      "usage": "await import(\"@isaacs/nonrecursive-glob-match\")",
+      "version": "1.1.13"
+    },
+    {
+      "language": "node",
+      "name": "@mixmark-io/domino",
+      "usage": "await import(\"@mixmark-io/domino\")",
+      "version": "2.3.0"
+    },
+    {
+      "language": "node",
+      "name": "@nodable/entities",
+      "usage": "await import(\"@nodable/entities\")",
+      "version": "3.1.0"
+    },
+    {
+      "language": "node",
+      "name": "@nodelib/fs.scandir",
+      "usage": "await import(\"@nodelib/fs.scandir\")",
+      "version": "2.1.5"
+    },
+    {
+      "language": "node",
+      "name": "@nodelib/fs.stat",
+      "usage": "await import(\"@nodelib/fs.stat\")",
+      "version": "2.0.5"
+    },
+    {
+      "language": "node",
+      "name": "@nodelib/fs.walk",
+      "usage": "await import(\"@nodelib/fs.walk\")",
+      "version": "1.2.8"
+    },
+    {
+      "language": "node",
+      "name": "@oozcitak/dom",
+      "usage": "await import(\"@oozcitak/dom\")",
+      "version": "5.2.1"
+    },
+    {
+      "language": "node",
+      "name": "@oozcitak/infra",
+      "usage": "await import(\"@oozcitak/infra\")",
+      "version": "4.0.0"
+    },
+    {
+      "language": "node",
+      "name": "@oozcitak/url",
+      "usage": "await import(\"@oozcitak/url\")",
+      "version": "5.0.0"
+    },
+    {
+      "language": "node",
+      "name": "@oozcitak/util",
+      "usage": "await import(\"@oozcitak/util\")",
+      "version": "12.0.0"
+    },
+    {
+      "language": "node",
+      "name": "@pdf-lib/standard-fonts",
+      "usage": "await import(\"@pdf-lib/standard-fonts\")",
+      "version": "1.0.0"
+    },
+    {
+      "language": "node",
+      "name": "@pdf-lib/upng",
+      "usage": "await import(\"@pdf-lib/upng\")",
+      "version": "1.0.1"
+    },
+    {
+      "language": "node",
+      "name": "@tokenizer/inflate",
+      "usage": "await import(\"@tokenizer/inflate\")",
+      "version": "0.6.1"
+    },
+    {
+      "language": "node",
+      "name": "@tokenizer/token",
+      "usage": "await import(\"@tokenizer/token\")",
+      "version": "1.0.0"
+    },
+    {
+      "language": "node",
+      "name": "@types/debug",
+      "usage": "await import(\"@types/debug\")",
+      "version": "4.1.13"
+    },
+    {
+      "language": "node",
+      "name": "@types/mdast",
+      "usage": "await import(\"@types/mdast\")",
+      "version": "4.0.4"
+    },
+    {
+      "language": "node",
+      "name": "@types/ms",
+      "usage": "await import(\"@types/ms\")",
+      "version": "2.1.0"
+    },
+    {
+      "language": "node",
+      "name": "@types/node",
+      "usage": "await import(\"@types/node\")",
+      "version": "26.6.12"
+    },
+    {
+      "language": "node",
+      "name": "@types/unist",
+      "usage": "await import(\"@types/unist\")",
+      "version": "3.0.3"
+    },
+    {
+      "language": "node",
+      "name": "@typescript/typescript-win32-x64",
+      "usage": "await import(\"@typescript/typescript-win32-x64\")",
+      "version": "7.1.2"
+    },
+    {
+      "language": "node",
+      "name": "@uwdata/flechette",
+      "usage": "await import(\"@uwdata/flechette\")",
+      "version": "2.9.0"
+    },
+    {
+      "language": "node",
+      "name": "@uwdata/wk-geojson",
+      "usage": "await import(\"@uwdata/wk-geojson\")",
+      "version": "0.0.1"
+    },
+    {
+      "language": "node",
+      "name": "abort-controller",
+      "usage": "await import(\"abort-controller\")",
+      "version": "3.0.0"
+    },
+    {
+      "language": "node",
+      "name": "ansi-regex",
+      "usage": "await import(\"ansi-regex\")",
+      "version": "6.6.0"
+    },
+    {
+      "language": "node",
+      "name": "ansi-styles",
+      "usage": "await import(\"ansi-styles\")",
+      "version": "4.3.0"
+    },
+    {
+      "language": "node",
+      "name": "anynum",
+      "usage": "await import(\"anynum\")",
+      "version": "1.0.1"
+    },
+    {
+      "language": "node",
+      "name": "archiver-node",
+      "usage": "await import(\"archiver-node\")",
+      "version": "9.0.1"
+    },
+    {
+      "language": "node",
+      "name": "argparse",
+      "usage": "await import(\"argparse\")",
+      "version": "3.0.5"
+    },
+    {
+      "language": "node",
+      "name": "async",
+      "usage": "await import(\"async\")",
+      "version": "3.2.6"
+    },
+    {
+      "language": "node",
+      "name": "b4a",
+      "usage": "await import(\"b4a\")",
+      "version": "1.9.1"
+    },
+    {
+      "language": "node",
+      "name": "bail",
+      "usage": "await import(\"bail\")",
+      "version": "2.0.2"
+    },
+    {
+      "language": "node",
+      "name": "balanced-match",
+      "usage": "await import(\"balanced-match\")",
+      "version": "4.0.4"
+    },
+    {
+      "language": "node",
+      "name": "bare-buffer",
+      "usage": "await import(\"bare-buffer\")",
+      "version": "3.7.4"
+    },
+    {
+      "language": "node",
+      "name": "bare-events",
+      "usage": "await import(\"bare-events\")",
+      "version": "2.10.3"
+    },
+    {
+      "language": "node",
+      "name": "bare-fs",
+      "usage": "await import(\"bare-fs\")",
+      "version": "4.10.0"
+    },
+    {
+      "language": "node",
+      "name": "bare-path",
+      "usage": "await import(\"bare-path\")",
+      "version": "3.1.3"
+    },
+    {
+      "language": "node",
+      "name": "bare-stream",
+      "usage": "await import(\"bare-stream\")",
+      "version": "2.13.4"
+    },
+    {
+      "language": "node",
+      "name": "bare-url",
+      "usage": "await import(\"bare-url\")",
+      "version": "2.7.0"
+    },
+    {
+      "language": "node",
+      "name": "base64-js",
+      "usage": "await import(\"base64-js\")",
+      "version": "1.5.1"
+    },
+    {
+      "language": "node",
+      "name": "brace-expansion",
+      "usage": "await import(\"brace-expansion\")",
+      "version": "5.1.6"
+    },
+    {
+      "language": "node",
+      "name": "braces",
+      "usage": "await import(\"braces\")",
+      "version": "3.0.3"
+    },
+    {
+      "language": "node",
+      "name": "buffer",
+      "usage": "await import(\"buffer\")",
+      "version": "6.0.3"
+    },
+    {
+      "language": "node",
+      "name": "buffer-crc32",
+      "usage": "await import(\"buffer-crc32\")",
+      "version": "1.0.0"
+    },
+    {
+      "language": "node",
+      "name": "camelcase",
+      "usage": "await import(\"camelcase\")",
+      "version": "5.3.1"
+    },
+    {
+      "language": "node",
+      "name": "ccount",
+      "usage": "await import(\"ccount\")",
+      "version": "2.0.1"
+    },
+    {
+      "language": "node",
+      "name": "character-entities",
+      "usage": "await import(\"character-entities\")",
+      "version": "2.0.2"
+    },
+    {
+      "language": "node",
+      "name": "cliui",
+      "usage": "await import(\"cliui\")",
+      "version": "6.0.0"
+    },
+    {
+      "language": "node",
+      "name": "collapse-white-space",
+      "usage": "await import(\"collapse-white-space\")",
+      "version": "2.1.0"
+    },
+    {
+      "language": "node",
+      "name": "color-convert",
+      "usage": "await import(\"color-convert\")",
+      "version": "2.0.1"
+    },
+    {
+      "language": "node",
+      "name": "color-name",
+      "usage": "await import(\"color-name\")",
+      "version": "1.1.4"
+    },
+    {
+      "language": "node",
+      "name": "commander",
+      "usage": "await import(\"commander\")",
+      "version": "7.2.0"
+    },
+    {
+      "language": "node",
+      "name": "compress-commons",
+      "usage": "await import(\"compress-commons\")",
+      "version": "7.0.1"
+    },
+    {
+      "language": "node",
+      "name": "core-util-is",
+      "usage": "await import(\"core-util-is\")",
+      "version": "1.0.3"
+    },
+    {
+      "language": "node",
+      "name": "crc-32",
+      "usage": "await import(\"crc-32\")",
+      "version": "1.2.2"
+    },
+    {
+      "language": "node",
+      "name": "crc32-stream",
+      "usage": "await import(\"crc32-stream\")",
+      "version": "7.0.1"
+    },
+    {
+      "language": "node",
+      "name": "debug",
+      "usage": "await import(\"debug\")",
+      "version": "4.4.3"
+    },
+    {
+      "language": "node",
+      "name": "decamelize",
+      "usage": "await import(\"decamelize\")",
+      "version": "1.2.0"
+    },
+    {
+      "language": "node",
+      "name": "decode-named-character-reference",
+      "usage": "await import(\"decode-named-character-reference\")",
+      "version": "1.3.0"
+    },
+    {
+      "language": "node",
+      "name": "dequal",
+      "usage": "await import(\"dequal\")",
+      "version": "2.0.3"
+    },
+    {
+      "language": "node",
+      "name": "devlop",
+      "usage": "await import(\"devlop\")",
+      "version": "1.1.0"
+    },
+    {
+      "language": "node",
+      "name": "dijkstrajs",
+      "usage": "await import(\"dijkstrajs\")",
+      "version": "1.0.3"
+    },
+    {
+      "language": "node",
+      "name": "dingbat-to-unicode",
+      "usage": "await import(\"dingbat-to-unicode\")",
+      "version": "1.0.2"
+    },
+    {
+      "language": "node",
+      "name": "duck",
+      "usage": "await import(\"duck\")",
+      "version": "0.1.12"
+    },
+    {
+      "language": "node",
+      "name": "emoji-regex",
+      "usage": "await import(\"emoji-regex\")",
+      "version": "8.0.0"
+    },
+    {
+      "language": "node",
+      "name": "escalade",
+      "usage": "await import(\"escalade\")",
+      "version": "3.2.0"
+    },
+    {
+      "language": "node",
+      "name": "escape-latex",
+      "usage": "await import(\"escape-latex\")",
+      "version": "1.2.0"
+    },
+    {
+      "language": "node",
+      "name": "escape-string-regexp",
+      "usage": "await import(\"escape-string-regexp\")",
+      "version": "5.0.0"
+    },
+    {
+      "language": "node",
+      "name": "event-target-shim",
+      "usage": "await import(\"event-target-shim\")",
+      "version": "5.0.1"
+    },
+    {
+      "language": "node",
+      "name": "events",
+      "usage": "await import(\"events\")",
+      "version": "3.3.0"
+    },
+    {
+      "language": "node",
+      "name": "events-universal",
+      "usage": "await import(\"events-universal\")",
+      "version": "1.0.1"
+    },
+    {
+      "language": "node",
+      "name": "extend",
+      "usage": "await import(\"extend\")",
+      "version": "3.0.2"
+    },
+    {
+      "language": "node",
+      "name": "fast-fifo",
+      "usage": "await import(\"fast-fifo\")",
+      "version": "1.3.2"
+    },
+    {
+      "language": "node",
+      "name": "fast-uri",
+      "usage": "await import(\"fast-uri\")",
+      "version": "3.1.9"
+    },
+    {
+      "language": "node",
+      "name": "fast-xml-builder",
+      "usage": "await import(\"fast-xml-builder\")",
+      "version": "1.3.4"
+    },
+    {
+      "language": "node",
+      "name": "fastest-levenshtein",
+      "usage": "await import(\"fastest-levenshtein\")",
+      "version": "1.0.16"
+    },
+    {
+      "language": "node",
+      "name": "fastq",
+      "usage": "await import(\"fastq\")",
+      "version": "1.20.5"
+    },
+    {
+      "language": "node",
+      "name": "fill-range",
+      "usage": "await import(\"fill-range\")",
+      "version": "7.1.1"
+    },
+    {
+      "language": "node",
+      "name": "find-up",
+      "usage": "await import(\"find-up\")",
+      "version": "4.1.0"
+    },
+    {
+      "language": "node",
+      "name": "get-caller-file",
+      "usage": "await import(\"get-caller-file\")",
+      "version": "2.0.5"
+    },
+    {
+      "language": "node",
+      "name": "glob-parent",
+      "usage": "await import(\"glob-parent\")",
+      "version": "5.1.2"
+    },
+    {
+      "language": "node",
+      "name": "graceful-fs",
+      "usage": "await import(\"graceful-fs\")",
+      "version": "4.2.12"
+    },
+    {
+      "language": "node",
+      "name": "graphemesplit",
+      "usage": "await import(\"graphemesplit\")",
+      "version": "2.6.0"
+    },
+    {
+      "language": "node",
+      "name": "ieee754",
+      "usage": "await import(\"ieee754\")",
+      "version": "1.2.1"
+    },
+    {
+      "language": "node",
+      "name": "immediate",
+      "usage": "await import(\"immediate\")",
+      "version": "3.0.6"
+    },
+    {
+      "language": "node",
+      "name": "inherits",
+      "usage": "await import(\"inherits\")",
+      "version": "2.0.4"
+    },
+    {
+      "language": "node",
+      "name": "internmap",
+      "usage": "await import(\"internmap\")",
+      "version": "2.0.3"
+    },
+    {
+      "language": "node",
+      "name": "is-any-array",
+      "usage": "await import(\"is-any-array\")",
+      "version": "3.0.0"
+    },
+    {
+      "language": "node",
+      "name": "is-extglob",
+      "usage": "await import(\"is-extglob\")",
+      "version": "2.1.1"
+    },
+    {
+      "language": "node",
+      "name": "is-fullwidth-code-point",
+      "usage": "await import(\"is-fullwidth-code-point\")",
+      "version": "3.0.0"
+    },
+    {
+      "language": "node",
+      "name": "is-glob",
+      "usage": "await import(\"is-glob\")",
+      "version": "4.0.3"
+    },
+    {
+      "language": "node",
+      "name": "is-number",
+      "usage": "await import(\"is-number\")",
+      "version": "7.0.0"
+    },
+    {
+      "language": "node",
+      "name": "is-plain-obj",
+      "usage": "await import(\"is-plain-obj\")",
+      "version": "4.1.0"
+    },
+    {
+      "language": "node",
+      "name": "is-stream",
+      "usage": "await import(\"is-stream\")",
+      "version": "4.0.1"
+    },
+    {
+      "language": "node",
+      "name": "is-unsafe",
+      "usage": "await import(\"is-unsafe\")",
+      "version": "2.0.4"
+    },
+    {
+      "language": "node",
+      "name": "isarray",
+      "usage": "await import(\"isarray\")",
+      "version": "1.0.0"
+    },
+    {
+      "language": "node",
+      "name": "javascript-natural-sort",
+      "usage": "await import(\"javascript-natural-sort\")",
+      "version": "0.7.1"
+    },
+    {
+      "language": "node",
+      "name": "js-base64",
+      "usage": "await import(\"js-base64\")",
+      "version": "3.9.11"
+    },
+    {
+      "language": "node",
+      "name": "js-yaml",
+      "usage": "await import(\"js-yaml\")",
+      "version": "4.3.3"
+    },
+    {
+      "language": "node",
+      "name": "json-schema-traverse",
+      "usage": "await import(\"json-schema-traverse\")",
+      "version": "1.0.0"
+    },
+    {
+      "language": "node",
+      "name": "jszip",
+      "usage": "await import(\"jszip\")",
+      "version": "3.10.2"
+    },
+    {
+      "language": "node",
+      "name": "lie",
+      "usage": "await import(\"lie\")",
+      "version": "3.3.0"
+    },
+    {
+      "language": "node",
+      "name": "linkify-it",
+      "usage": "await import(\"linkify-it\")",
+      "version": "6.1.2"
+    },
+    {
+      "language": "node",
+      "name": "locate-path",
+      "usage": "await import(\"locate-path\")",
+      "version": "5.0.0"
+    },
+    {
+      "language": "node",
+      "name": "loglevel",
+      "usage": "await import(\"loglevel\")",
+      "version": "1.9.2"
+    },
+    {
+      "language": "node",
+      "name": "longest-streak",
+      "usage": "await import(\"longest-streak\")",
+      "version": "3.1.0"
+    },
+    {
+      "language": "node",
+      "name": "lop",
+      "usage": "await import(\"lop\")",
+      "version": "0.4.2"
+    },
+    {
+      "language": "node",
+      "name": "markdown-table",
+      "usage": "await import(\"markdown-table\")",
+      "version": "3.1.0"
+    },
+    {
+      "language": "node",
+      "name": "mdast-util-find-and-replace",
+      "usage": "await import(\"mdast-util-find-and-replace\")",
+      "version": "3.0.5"
+    },
+    {
+      "language": "node",
+      "name": "mdast-util-from-markdown",
+      "usage": "await import(\"mdast-util-from-markdown\")",
+      "version": "2.1.0"
+    },
+    {
+      "language": "node",
+      "name": "mdast-util-gfm",
+      "usage": "await import(\"mdast-util-gfm\")",
+      "version": "3.1.0"
+    },
+    {
+      "language": "node",
+      "name": "mdast-util-gfm-autolink-literal",
+      "usage": "await import(\"mdast-util-gfm-autolink-literal\")",
+      "version": "2.1.2"
+    },
+    {
+      "language": "node",
+      "name": "mdast-util-gfm-footnote",
+      "usage": "await import(\"mdast-util-gfm-footnote\")",
+      "version": "2.1.0"
+    },
+    {
+      "language": "node",
+      "name": "mdast-util-gfm-strikethrough",
+      "usage": "await import(\"mdast-util-gfm-strikethrough\")",
+      "version": "2.0.1"
+    },
+    {
+      "language": "node",
+      "name": "mdast-util-gfm-table",
+      "usage": "await import(\"mdast-util-gfm-table\")",
+      "version": "2.0.1"
+    },
+    {
+      "language": "node",
+      "name": "mdast-util-gfm-task-list-item",
+      "usage": "await import(\"mdast-util-gfm-task-list-item\")",
+      "version": "2.0.1"
+    },
+    {
+      "language": "node",
+      "name": "mdast-util-phrasing",
+      "usage": "await import(\"mdast-util-phrasing\")",
+      "version": "4.1.0"
+    },
+    {
+      "language": "node",
+      "name": "mdast-util-to-markdown",
+      "usage": "await import(\"mdast-util-to-markdown\")",
+      "version": "2.2.6"
+    },
+    {
+      "language": "node",
+      "name": "mdurl",
+      "usage": "await import(\"mdurl\")",
+      "version": "2.1.0"
+    },
+    {
+      "language": "node",
+      "name": "media-typer",
+      "usage": "await import(\"media-typer\")",
+      "version": "2.0.0"
+    },
+    {
+      "language": "node",
+      "name": "merge2",
+      "usage": "await import(\"merge2\")",
+      "version": "1.4.1"
+    },
+    {
+      "language": "node",
+      "name": "mgrs",
+      "usage": "await import(\"mgrs\")",
+      "version": "1.0.0"
+    },
+    {
+      "language": "node",
+      "name": "micromark",
+      "usage": "await import(\"micromark\")",
+      "version": "4.0.3"
+    },
+    {
+      "language": "node",
+      "name": "micromark-core-commonmark",
+      "usage": "await import(\"micromark-core-commonmark\")",
+      "version": "2.0.4"
+    },
+    {
+      "language": "node",
+      "name": "micromark-extension-gfm",
+      "usage": "await import(\"micromark-extension-gfm\")",
+      "version": "3.0.0"
+    },
+    {
+      "language": "node",
+      "name": "micromark-extension-gfm-autolink-literal",
+      "usage": "await import(\"micromark-extension-gfm-autolink-literal\")",
+      "version": "2.1.0"
+    },
+    {
+      "language": "node",
+      "name": "micromark-extension-gfm-footnote",
+      "usage": "await import(\"micromark-extension-gfm-footnote\")",
+      "version": "2.1.0"
+    },
+    {
+      "language": "node",
+      "name": "micromark-extension-gfm-strikethrough",
+      "usage": "await import(\"micromark-extension-gfm-strikethrough\")",
+      "version": "2.1.0"
+    },
+    {
+      "language": "node",
+      "name": "micromark-extension-gfm-table",
+      "usage": "await import(\"micromark-extension-gfm-table\")",
+      "version": "2.1.2"
+    },
+    {
+      "language": "node",
+      "name": "micromark-extension-gfm-tagfilter",
+      "usage": "await import(\"micromark-extension-gfm-tagfilter\")",
+      "version": "2.0.0"
+    },
+    {
+      "language": "node",
+      "name": "micromark-extension-gfm-task-list-item",
+      "usage": "await import(\"micromark-extension-gfm-task-list-item\")",
+      "version": "2.1.0"
+    },
+    {
+      "language": "node",
+      "name": "micromark-factory-destination",
+      "usage": "await import(\"micromark-factory-destination\")",
+      "version": "2.0.1"
+    },
+    {
+      "language": "node",
+      "name": "micromark-factory-label",
+      "usage": "await import(\"micromark-factory-label\")",
+      "version": "2.0.1"
+    },
+    {
+      "language": "node",
+      "name": "micromark-factory-space",
+      "usage": "await import(\"micromark-factory-space\")",
+      "version": "2.1.0"
+    },
+    {
+      "language": "node",
+      "name": "micromark-factory-title",
+      "usage": "await import(\"micromark-factory-title\")",
+      "version": "2.0.1"
+    },
+    {
+      "language": "node",
+      "name": "micromark-factory-whitespace",
+      "usage": "await import(\"micromark-factory-whitespace\")",
+      "version": "2.0.1"
+    },
+    {
+      "language": "node",
+      "name": "micromark-util-character",
+      "usage": "await import(\"micromark-util-character\")",
+      "version": "2.1.1"
+    },
+    {
+      "language": "node",
+      "name": "micromark-util-chunked",
+      "usage": "await import(\"micromark-util-chunked\")",
+      "version": "2.0.1"
+    },
+    {
+      "language": "node",
+      "name": "micromark-util-classify-character",
+      "usage": "await import(\"micromark-util-classify-character\")",
+      "version": "2.0.1"
+    },
+    {
+      "language": "node",
+      "name": "micromark-util-combine-extensions",
+      "usage": "await import(\"micromark-util-combine-extensions\")",
+      "version": "2.0.1"
+    },
+    {
+      "language": "node",
+      "name": "micromark-util-decode-numeric-character-reference",
+      "usage": "await import(\"micromark-util-decode-numeric-character-reference\")",
+      "version": "2.0.2"
+    },
+    {
+      "language": "node",
+      "name": "micromark-util-decode-string",
+      "usage": "await import(\"micromark-util-decode-string\")",
+      "version": "2.0.1"
+    },
+    {
+      "language": "node",
+      "name": "micromark-util-edit-map",
+      "usage": "await import(\"micromark-util-edit-map\")",
+      "version": "1.0.0"
+    },
+    {
+      "language": "node",
+      "name": "micromark-util-encode",
+      "usage": "await import(\"micromark-util-encode\")",
+      "version": "2.0.1"
+    },
+    {
+      "language": "node",
+      "name": "micromark-util-html-tag-name",
+      "usage": "await import(\"micromark-util-html-tag-name\")",
+      "version": "2.0.1"
+    },
+    {
+      "language": "node",
+      "name": "micromark-util-normalize-identifier",
+      "usage": "await import(\"micromark-util-normalize-identifier\")",
+      "version": "2.0.1"
+    },
+    {
+      "language": "node",
+      "name": "micromark-util-resolve-all",
+      "usage": "await import(\"micromark-util-resolve-all\")",
+      "version": "2.0.1"
+    },
+    {
+      "language": "node",
+      "name": "micromark-util-sanitize-uri",
+      "usage": "await import(\"micromark-util-sanitize-uri\")",
+      "version": "2.0.1"
+    },
+    {
+      "language": "node",
+      "name": "micromark-util-subtokenize",
+      "usage": "await import(\"micromark-util-subtokenize\")",
+      "version": "2.1.0"
+    },
+    {
+      "language": "node",
+      "name": "micromark-util-symbol",
+      "usage": "await import(\"micromark-util-symbol\")",
+      "version": "2.0.1"
+    },
+    {
+      "language": "node",
+      "name": "micromark-util-types",
+      "usage": "await import(\"micromark-util-types\")",
+      "version": "2.0.3"
+    },
+    {
+      "language": "node",
+      "name": "micromatch",
+      "usage": "await import(\"micromatch\")",
+      "version": "4.0.8"
+    },
+    {
+      "language": "node",
+      "name": "ml-array-max",
+      "usage": "await import(\"ml-array-max\")",
+      "version": "2.0.0"
+    },
+    {
+      "language": "node",
+      "name": "ml-array-min",
+      "usage": "await import(\"ml-array-min\")",
+      "version": "2.0.0"
+    },
+    {
+      "language": "node",
+      "name": "ml-array-rescale",
+      "usage": "await import(\"ml-array-rescale\")",
+      "version": "2.0.0"
+    },
+    {
+      "language": "node",
+      "name": "ms",
+      "usage": "await import(\"ms\")",
+      "version": "2.1.3"
+    },
+    {
+      "language": "node",
+      "name": "n-gram",
+      "usage": "await import(\"n-gram\")",
+      "version": "2.0.2"
+    },
+    {
+      "language": "node",
+      "name": "nanoid",
+      "usage": "await import(\"nanoid\")",
+      "version": "6.0.2"
+    },
+    {
+      "language": "node",
+      "name": "node-int64",
+      "usage": "await import(\"node-int64\")",
+      "version": "0.4.0"
+    },
+    {
+      "language": "node",
+      "name": "normalize-path",
+      "usage": "await import(\"normalize-path\")",
+      "version": "3.0.0"
+    },
+    {
+      "language": "node",
+      "name": "option",
+      "usage": "await import(\"option\")",
+      "version": "0.2.4"
+    },
+    {
+      "language": "node",
+      "name": "p-locate",
+      "usage": "await import(\"p-locate\")",
+      "version": "4.1.0"
+    },
+    {
+      "language": "node",
+      "name": "p-try",
+      "usage": "await import(\"p-try\")",
+      "version": "2.2.0"
+    },
+    {
+      "language": "node",
+      "name": "pako",
+      "usage": "await import(\"pako\")",
+      "version": "1.0.11"
+    },
+    {
+      "language": "node",
+      "name": "path-exists",
+      "usage": "await import(\"path-exists\")",
+      "version": "4.0.0"
+    },
+    {
+      "language": "node",
+      "name": "path-expression-matcher",
+      "usage": "await import(\"path-expression-matcher\")",
+      "version": "1.6.2"
+    },
+    {
+      "language": "node",
+      "name": "pend",
+      "usage": "await import(\"pend\")",
+      "version": "1.2.0"
+    },
+    {
+      "language": "node",
+      "name": "picocolors",
+      "usage": "await import(\"picocolors\")",
+      "version": "1.1.1"
+    },
+    {
+      "language": "node",
+      "name": "picomatch",
+      "usage": "await import(\"picomatch\")",
+      "version": "2.3.2"
+    },
+    {
+      "language": "node",
+      "name": "process",
+      "usage": "await import(\"process\")",
+      "version": "0.11.10"
+    },
+    {
+      "language": "node",
+      "name": "process-nextick-args",
+      "usage": "await import(\"process-nextick-args\")",
+      "version": "2.0.1"
+    },
+    {
+      "language": "node",
+      "name": "punycode.js",
+      "usage": "await import(\"punycode.js\")",
+      "version": "2.3.1"
+    },
+    {
+      "language": "node",
+      "name": "queue-microtask",
+      "usage": "await import(\"queue-microtask\")",
+      "version": "1.2.3"
+    },
+    {
+      "language": "node",
+      "name": "quickselect",
+      "usage": "await import(\"quickselect\")",
+      "version": "3.0.0"
+    },
+    {
+      "language": "node",
+      "name": "readable-stream",
+      "usage": "await import(\"readable-stream\")",
+      "version": "2.3.8"
+    },
+    {
+      "language": "node",
+      "name": "readdir-glob",
+      "usage": "await import(\"readdir-glob\")",
+      "version": "4.0.1"
+    },
+    {
+      "language": "node",
+      "name": "require-directory",
+      "usage": "await import(\"require-directory\")",
+      "version": "2.1.1"
+    },
+    {
+      "language": "node",
+      "name": "require-from-string",
+      "usage": "await import(\"require-from-string\")",
+      "version": "2.0.2"
+    },
+    {
+      "language": "node",
+      "name": "require-main-filename",
+      "usage": "await import(\"require-main-filename\")",
+      "version": "2.0.0"
+    },
+    {
+      "language": "node",
+      "name": "reusify",
+      "usage": "await import(\"reusify\")",
+      "version": "1.1.0"
+    },
+    {
+      "language": "node",
+      "name": "robust-predicates",
+      "usage": "await import(\"robust-predicates\")",
+      "version": "3.0.3"
+    },
+    {
+      "language": "node",
+      "name": "run-parallel",
+      "usage": "await import(\"run-parallel\")",
+      "version": "1.2.0"
+    },
+    {
+      "language": "node",
+      "name": "rw",
+      "usage": "await import(\"rw\")",
+      "version": "1.3.3"
+    },
+    {
+      "language": "node",
+      "name": "safe-buffer",
+      "usage": "await import(\"safe-buffer\")",
+      "version": "5.1.2"
+    },
+    {
+      "language": "node",
+      "name": "safer-buffer",
+      "usage": "await import(\"safer-buffer\")",
+      "version": "2.1.2"
+    },
+    {
+      "language": "node",
+      "name": "saxen",
+      "usage": "await import(\"saxen\")",
+      "version": "12.1.0"
+    },
+    {
+      "language": "node",
+      "name": "seedrandom",
+      "usage": "await import(\"seedrandom\")",
+      "version": "3.0.5"
+    },
+    {
+      "language": "node",
+      "name": "set-blocking",
+      "usage": "await import(\"set-blocking\")",
+      "version": "2.0.0"
+    },
+    {
+      "language": "node",
+      "name": "setimmediate",
+      "usage": "await import(\"setimmediate\")",
+      "version": "1.0.5"
+    },
+    {
+      "language": "node",
+      "name": "source-map-js",
+      "usage": "await import(\"source-map-js\")",
+      "version": "1.3.0"
+    },
+    {
+      "language": "node",
+      "name": "splaytree",
+      "usage": "await import(\"splaytree\")",
+      "version": "3.2.4"
+    },
+    {
+      "language": "node",
+      "name": "streamx",
+      "usage": "await import(\"streamx\")",
+      "version": "2.28.1"
+    },
+    {
+      "language": "node",
+      "name": "string_decoder",
+      "usage": "await import(\"string_decoder\")",
+      "version": "1.1.1"
+    },
+    {
+      "language": "node",
+      "name": "string-width",
+      "usage": "await import(\"string-width\")",
+      "version": "4.2.3"
+    },
+    {
+      "language": "node",
+      "name": "strnum",
+      "usage": "await import(\"strnum\")",
+      "version": "2.5.1"
+    },
+    {
+      "language": "node",
+      "name": "strtok3",
+      "usage": "await import(\"strtok3\")",
+      "version": "10.11.0"
+    },
+    {
+      "language": "node",
+      "name": "teex",
+      "usage": "await import(\"teex\")",
+      "version": "1.0.1"
+    },
+    {
+      "language": "node",
+      "name": "text-decoder",
+      "usage": "await import(\"text-decoder\")",
+      "version": "1.2.7"
+    },
+    {
+      "language": "node",
+      "name": "tiny-emitter",
+      "usage": "await import(\"tiny-emitter\")",
+      "version": "2.1.0"
+    },
+    {
+      "language": "node",
+      "name": "tiny-inflate",
+      "usage": "await import(\"tiny-inflate\")",
+      "version": "1.0.3"
+    },
+    {
+      "language": "node",
+      "name": "tldts-core",
+      "usage": "await import(\"tldts-core\")",
+      "version": "7.6.10"
+    },
+    {
+      "language": "node",
+      "name": "to-regex-range",
+      "usage": "await import(\"to-regex-range\")",
+      "version": "5.0.1"
+    },
+    {
+      "language": "node",
+      "name": "token-types",
+      "usage": "await import(\"token-types\")",
+      "version": "6.2.2"
+    },
+    {
+      "language": "node",
+      "name": "trigram-utils",
+      "usage": "await import(\"trigram-utils\")",
+      "version": "2.0.1"
+    },
+    {
+      "language": "node",
+      "name": "trough",
+      "usage": "await import(\"trough\")",
+      "version": "2.2.0"
+    },
+    {
+      "language": "node",
+      "name": "tslib",
+      "usage": "await import(\"tslib\")",
+      "version": "1.14.1"
+    },
+    {
+      "language": "node",
+      "name": "typed-function",
+      "usage": "await import(\"typed-function\")",
+      "version": "4.2.1"
+    },
+    {
+      "language": "node",
+      "name": "uc.micro",
+      "usage": "await import(\"uc.micro\")",
+      "version": "3.0.0"
+    },
+    {
+      "language": "node",
+      "name": "uint8array-extras",
+      "usage": "await import(\"uint8array-extras\")",
+      "version": "1.6.0"
+    },
+    {
+      "language": "node",
+      "name": "underscore",
+      "usage": "await import(\"underscore\")",
+      "version": "1.13.9"
+    },
+    {
+      "language": "node",
+      "name": "undici-types",
+      "usage": "await import(\"undici-types\")",
+      "version": "8.9.0"
+    },
+    {
+      "language": "node",
+      "name": "unicode-trie",
+      "usage": "await import(\"unicode-trie\")",
+      "version": "2.0.0"
+    },
+    {
+      "language": "node",
+      "name": "unist-util-is",
+      "usage": "await import(\"unist-util-is\")",
+      "version": "6.0.1"
+    },
+    {
+      "language": "node",
+      "name": "unist-util-stringify-position",
+      "usage": "await import(\"unist-util-stringify-position\")",
+      "version": "4.0.0"
+    },
+    {
+      "language": "node",
+      "name": "unist-util-visit",
+      "usage": "await import(\"unist-util-visit\")",
+      "version": "5.2.0"
+    },
+    {
+      "language": "node",
+      "name": "unist-util-visit-parents",
+      "usage": "await import(\"unist-util-visit-parents\")",
+      "version": "6.1.0"
+    },
+    {
+      "language": "node",
+      "name": "unzipper-esm",
+      "usage": "await import(\"unzipper-esm\")",
+      "version": "0.13.3"
+    },
+    {
+      "language": "node",
+      "name": "util-deprecate",
+      "usage": "await import(\"util-deprecate\")",
+      "version": "1.0.2"
+    },
+    {
+      "language": "node",
+      "name": "vfile",
+      "usage": "await import(\"vfile\")",
+      "version": "6.0.3"
+    },
+    {
+      "language": "node",
+      "name": "vfile-message",
+      "usage": "await import(\"vfile-message\")",
+      "version": "4.0.4"
+    },
+    {
+      "language": "node",
+      "name": "which-module",
+      "usage": "await import(\"which-module\")",
+      "version": "2.0.1"
+    },
+    {
+      "language": "node",
+      "name": "win-guid",
+      "usage": "await import(\"win-guid\")",
+      "version": "0.2.1"
+    },
+    {
+      "language": "node",
+      "name": "wkt-parser",
+      "usage": "await import(\"wkt-parser\")",
+      "version": "1.10.0"
+    },
+    {
+      "language": "node",
+      "name": "worker-f",
+      "usage": "await import(\"worker-f\")",
+      "version": "0.1.27"
+    },
+    {
+      "language": "node",
+      "name": "wrap-ansi",
+      "usage": "await import(\"wrap-ansi\")",
+      "version": "6.2.0"
+    },
+    {
+      "language": "node",
+      "name": "xml-naming",
+      "usage": "await import(\"xml-naming\")",
+      "version": "0.3.1"
+    },
+    {
+      "language": "node",
+      "name": "xmlbuilder",
+      "usage": "await import(\"xmlbuilder\")",
+      "version": "10.1.1"
+    },
+    {
+      "language": "node",
+      "name": "xmlchars",
+      "usage": "await import(\"xmlchars\")",
+      "version": "2.2.0"
+    },
+    {
+      "language": "node",
+      "name": "y18n",
+      "usage": "await import(\"y18n\")",
+      "version": "4.0.3"
+    },
+    {
+      "language": "node",
+      "name": "yargs",
+      "usage": "await import(\"yargs\")",
+      "version": "15.4.1"
+    },
+    {
+      "language": "node",
+      "name": "yargs-parser",
+      "usage": "await import(\"yargs-parser\")",
+      "version": "18.1.3"
+    },
+    {
+      "language": "node",
+      "name": "yocto-queue",
+      "usage": "await import(\"yocto-queue\")",
+      "version": "1.2.2"
+    },
+    {
+      "language": "node",
+      "name": "zip-stream",
+      "usage": "await import(\"zip-stream\")",
+      "version": "7.0.5"
+    },
+    {
+      "language": "node",
+      "name": "zwitch",
+      "usage": "await import(\"zwitch\")",
+      "version": "2.0.4"
+    }
+  ],
+  "bun": [
+    {
+      "language": "bun",
+      "name": "@babel/parser",
+      "usage": "await import(\"@babel/parser\")",
+      "purpose": "Синтаксическое дерево JavaScript, TypeScript и JSX",
+      "direct": true,
+      "version": "8.1.9"
+    },
+    {
+      "language": "bun",
+      "name": "@dagrejs/graphlib",
+      "usage": "await import(\"@dagrejs/graphlib\")",
+      "purpose": "Графы и связи между объектами",
+      "direct": true,
+      "version": "4.1.0"
+    },
+    {
+      "language": "bun",
+      "name": "@flatten-js/core",
+      "usage": "await import(\"@flatten-js/core\")",
+      "purpose": "Точки, отрезки, окружности и плоская геометрия",
+      "direct": true,
+      "version": "1.7.1"
+    },
+    {
+      "language": "bun",
+      "name": "@mozilla/readability",
+      "usage": "await import(\"@mozilla/readability\")",
+      "purpose": "Выделение основного текста страницы",
+      "direct": true,
+      "version": "0.6.0"
+    },
+    {
+      "language": "bun",
+      "name": "@msgpack/msgpack",
+      "usage": "await import(\"@msgpack/msgpack\")",
+      "purpose": "Чтение двоичных данных MessagePack или CBOR",
+      "direct": true,
+      "version": "3.1.3"
+    },
+    {
+      "language": "bun",
+      "name": "@xmldom/xmldom",
+      "usage": "await import(\"@xmldom/xmldom\")",
+      "purpose": "Разбор HTML и дерева элементов",
+      "direct": true,
+      "version": "0.9.12"
+    },
+    {
+      "language": "bun",
+      "name": "acorn",
+      "usage": "await import(\"acorn\")",
+      "purpose": "Разбор синтаксиса JavaScript в AST",
+      "direct": true,
+      "version": "8.19.2"
+    },
+    {
+      "language": "bun",
+      "name": "acorn-walk",
+      "usage": "await import(\"acorn-walk\")",
+      "purpose": "Обход узлов дерева Acorn",
+      "direct": true,
+      "version": "8.3.5"
+    },
+    {
+      "language": "bun",
+      "name": "ajv",
+      "usage": "await import(\"ajv\")",
+      "purpose": "Проверка данных по схеме JSON Schema",
+      "direct": true,
+      "version": "8.20.0"
+    },
+    {
+      "language": "bun",
+      "name": "ajv-formats",
+      "usage": "await import(\"ajv-formats\")",
+      "purpose": "Расширение Ajv для полей JSON Schema",
+      "direct": true,
+      "version": "3.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "arquero",
+      "usage": "await import(\"arquero\")",
+      "purpose": "Анализ и объединение таблиц",
+      "direct": true,
+      "version": "8.0.3"
+    },
+    {
+      "language": "bun",
+      "name": "binary-parser",
+      "usage": "await import(\"binary-parser\")",
+      "purpose": "Описание и разбор двоичных форматов",
+      "direct": true,
+      "version": "3.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "chardet",
+      "usage": "await import(\"chardet\")",
+      "purpose": "Определение кодировки текста и CSV",
+      "direct": true,
+      "version": "2.2.2"
+    },
+    {
+      "language": "bun",
+      "name": "complex.js",
+      "usage": "await import(\"complex.js\")",
+      "purpose": "Арифметика комплексных чисел",
+      "direct": true,
+      "version": "2.4.3"
+    },
+    {
+      "language": "bun",
+      "name": "csv-parse",
+      "usage": "await import(\"csv-parse\")",
+      "purpose": "Потоковое чтение CSV",
+      "direct": true,
+      "version": "7.0.3"
+    },
+    {
+      "language": "bun",
+      "name": "csv-stringify",
+      "usage": "await import(\"csv-stringify\")",
+      "purpose": "Запись строк таблицы в CSV",
+      "direct": true,
+      "version": "6.9.0"
+    },
+    {
+      "language": "bun",
+      "name": "d3-array",
+      "usage": "await import(\"d3-array\")",
+      "purpose": "Группировка массивов и выборки",
+      "direct": true,
+      "version": "3.2.5"
+    },
+    {
+      "language": "bun",
+      "name": "d3-color",
+      "usage": "await import(\"d3-color\")",
+      "purpose": "Цветовые пространства",
+      "direct": true,
+      "version": "3.1.1"
+    },
+    {
+      "language": "bun",
+      "name": "d3-dsv",
+      "usage": "await import(\"d3-dsv\")",
+      "purpose": "Чтение и создание CSV и TSV",
+      "direct": true,
+      "version": "3.0.2"
+    },
+    {
+      "language": "bun",
+      "name": "date-fns",
+      "usage": "await import(\"date-fns\")",
+      "purpose": "Даты, часовые пояса и локализация",
+      "direct": true,
+      "version": "4.4.0"
+    },
+    {
+      "language": "bun",
+      "name": "decimal.js",
+      "usage": "await import(\"decimal.js\")",
+      "purpose": "Точные десятичные числа, суммы и округление",
+      "direct": true,
+      "version": "10.6.0"
+    },
+    {
+      "language": "bun",
+      "name": "delaunator",
+      "usage": "await import(\"delaunator\")",
+      "purpose": "Триангуляция Делоне на плоскости",
+      "direct": true,
+      "version": "5.1.0"
+    },
+    {
+      "language": "bun",
+      "name": "diff",
+      "usage": "await import(\"diff\")",
+      "purpose": "Сравнение текстов построчно и по словам",
+      "direct": true,
+      "version": "10.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "docx",
+      "usage": "await import(\"docx\")",
+      "purpose": "Создание документов Word DOCX и изменение шаблонов",
+      "direct": true,
+      "version": "9.21.0"
+    },
+    {
+      "language": "bun",
+      "name": "dxf-parser",
+      "usage": "await import(\"dxf-parser\")",
+      "purpose": "Чтение чертежей DXF",
+      "direct": true,
+      "version": "1.1.2"
+    },
+    {
+      "language": "bun",
+      "name": "earcut",
+      "usage": "await import(\"earcut\")",
+      "purpose": "Триангуляция полигонов с отверстиями",
+      "direct": true,
+      "version": "3.3.0"
+    },
+    {
+      "language": "bun",
+      "name": "entities",
+      "usage": "await import(\"entities\")",
+      "purpose": "Кодирование и чтение сущностей HTML и XML",
+      "direct": true,
+      "version": "9.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "exifr",
+      "usage": "await import(\"exifr\")",
+      "purpose": "Метаданные снимка EXIF",
+      "direct": true,
+      "version": "7.1.3"
+    },
+    {
+      "language": "bun",
+      "name": "fast-deep-equal",
+      "usage": "await import(\"fast-deep-equal\")",
+      "purpose": "Сравнение объектов по значению",
+      "direct": true,
+      "version": "3.1.5"
+    },
+    {
+      "language": "bun",
+      "name": "fast-fuzzy",
+      "usage": "await import(\"fast-fuzzy\")",
+      "purpose": "Нечёткий поиск по набору строк",
+      "direct": true,
+      "version": "1.12.0"
+    },
+    {
+      "language": "bun",
+      "name": "fast-glob",
+      "usage": "await import(\"fast-glob\")",
+      "purpose": "Поиск файлов по маскам каталогов",
+      "direct": true,
+      "version": "3.3.3"
+    },
+    {
+      "language": "bun",
+      "name": "fast-levenshtein",
+      "usage": "await import(\"fast-levenshtein\")",
+      "purpose": "Расстояние Левенштейна для пары строк",
+      "direct": true,
+      "version": "3.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "fast-xml-parser",
+      "usage": "await import(\"fast-xml-parser\")",
+      "purpose": "Преобразование XML в объекты JavaScript",
+      "direct": true,
+      "version": "5.12.2"
+    },
+    {
+      "language": "bun",
+      "name": "fflate",
+      "usage": "await import(\"fflate\")",
+      "purpose": "Сжатие и распаковка ZIP, GZIP и DEFLATE",
+      "direct": true,
+      "version": "0.8.4"
+    },
+    {
+      "language": "bun",
+      "name": "file-type",
+      "usage": "await import(Bun.resolveSync(\"file-type\",process.env.NODE_PATH))",
+      "purpose": "Определение типа файла по заголовку",
+      "direct": true,
+      "version": "22.4.0"
+    },
+    {
+      "language": "bun",
+      "name": "fraction.js",
+      "usage": "await import(\"fraction.js\")",
+      "purpose": "Обыкновенные дроби и рациональные числа",
+      "direct": true,
+      "version": "5.3.4"
+    },
+    {
+      "language": "bun",
+      "name": "franc",
+      "usage": "await import(\"franc\")",
+      "purpose": "Определение языка текста",
+      "direct": true,
+      "version": "6.2.0"
+    },
+    {
+      "language": "bun",
+      "name": "fuse.js",
+      "usage": "await import(\"fuse.js\")",
+      "purpose": "Поиск похожих строк в полях объектов",
+      "direct": true,
+      "version": "7.5.0"
+    },
+    {
+      "language": "bun",
+      "name": "highlight.js",
+      "usage": "await import(\"highlight.js\")",
+      "purpose": "Подсветка синтаксиса исходного кода",
+      "direct": true,
+      "version": "11.13.0"
+    },
+    {
+      "language": "bun",
+      "name": "iconv-lite",
+      "usage": "await import(\"iconv-lite\")",
+      "purpose": "Преобразование кодировки текста и CSV",
+      "direct": true,
+      "version": "0.7.3"
+    },
+    {
+      "language": "bun",
+      "name": "ignore",
+      "usage": "await import(\"ignore\")",
+      "purpose": "Исключение путей по правилам gitignore",
+      "direct": true,
+      "version": "7.0.18"
+    },
+    {
+      "language": "bun",
+      "name": "ini",
+      "usage": "await import(\"ini\")",
+      "purpose": "Разбор и запись параметров INI",
+      "direct": true,
+      "version": "6.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "jmespath",
+      "usage": "await import(\"jmespath\")",
+      "purpose": "Выборка полей JSON",
+      "direct": true,
+      "version": "0.16.0"
+    },
+    {
+      "language": "bun",
+      "name": "jpeg-js",
+      "usage": "await import(\"jpeg-js\")",
+      "purpose": "Декодирование и запись изображений JPEG",
+      "direct": true,
+      "version": "0.4.4"
+    },
+    {
+      "language": "bun",
+      "name": "json5",
+      "usage": "await import(\"json5\")",
+      "purpose": "Чтение и запись расширенного формата JSON5",
+      "direct": true,
+      "version": "2.2.3"
+    },
+    {
+      "language": "bun",
+      "name": "jsonc-parser",
+      "usage": "await import(\"jsonc-parser\")",
+      "purpose": "Разбор и правка JSONC по смещениям",
+      "direct": true,
+      "version": "3.3.1"
+    },
+    {
+      "language": "bun",
+      "name": "jsondiffpatch",
+      "usage": "await import(\"jsondiffpatch\")",
+      "purpose": "Сравнение версий JSON и применение изменений",
+      "direct": true,
+      "version": "0.7.7"
+    },
+    {
+      "language": "bun",
+      "name": "jsqr",
+      "usage": "await import(\"jsqr\")",
+      "purpose": "Чтение QR-кодов из массива пикселей",
+      "direct": true,
+      "version": "1.4.0"
+    },
+    {
+      "language": "bun",
+      "name": "mammoth",
+      "usage": "await import(\"mammoth\")",
+      "purpose": "Преобразование Word DOCX в HTML и текст",
+      "direct": true,
+      "version": "1.13.1"
+    },
+    {
+      "language": "bun",
+      "name": "markdown-it",
+      "usage": "await import(\"markdown-it\")",
+      "purpose": "Разбор Markdown и генерация HTML",
+      "direct": true,
+      "version": "15.2.1"
+    },
+    {
+      "language": "bun",
+      "name": "marked",
+      "usage": "await import(\"marked\")",
+      "purpose": "Преобразование Markdown в HTML",
+      "direct": true,
+      "version": "18.4.4"
+    },
+    {
+      "language": "bun",
+      "name": "mathjs",
+      "usage": "await import(\"mathjs\")",
+      "purpose": "Математические выражения и матрицы",
+      "direct": true,
+      "version": "15.3.0"
+    },
+    {
+      "language": "bun",
+      "name": "mdast-util-to-string",
+      "usage": "await import(Bun.resolveSync(\"mdast-util-to-string\",process.env.NODE_PATH))",
+      "purpose": "Извлечение текста из узлов дерева Markdown",
+      "direct": true,
+      "version": "4.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "minimatch",
+      "usage": "await import(\"minimatch\")",
+      "purpose": "Проверка пути на соответствие маске glob",
+      "direct": true,
+      "version": "11.0.27"
+    },
+    {
+      "language": "bun",
+      "name": "ml-matrix",
+      "usage": "await import(\"ml-matrix\")",
+      "purpose": "Матрицы и линейная алгебра",
+      "direct": true,
+      "version": "6.15.1"
+    },
+    {
+      "language": "bun",
+      "name": "music-metadata",
+      "usage": "await import(Bun.resolveSync(\"music-metadata\",process.env.NODE_PATH))",
+      "purpose": "Метаданные аудио",
+      "direct": true,
+      "version": "13.8.0"
+    },
+    {
+      "language": "bun",
+      "name": "opentype.js",
+      "usage": "await import(\"opentype.js\")",
+      "purpose": "Файлы шрифтов и контуры глифов",
+      "direct": true,
+      "version": "2.0.2"
+    },
+    {
+      "language": "bun",
+      "name": "p-limit",
+      "usage": "await import(Bun.resolveSync(\"p-limit\",process.env.NODE_PATH))",
+      "purpose": "Ограничение параллелизма задач",
+      "direct": true,
+      "version": "7.3.3"
+    },
+    {
+      "language": "bun",
+      "name": "papaparse",
+      "usage": "await import(\"papaparse\")",
+      "purpose": "Разбор и создание CSV, заголовки и типы данных",
+      "direct": true,
+      "version": "5.7.2"
+    },
+    {
+      "language": "bun",
+      "name": "parse-diff",
+      "usage": "await import(\"parse-diff\")",
+      "purpose": "Разбор изменений в unified diff",
+      "direct": true,
+      "version": "0.15.0"
+    },
+    {
+      "language": "bun",
+      "name": "pdf-lib",
+      "usage": "await import(\"pdf-lib\")",
+      "purpose": "Сборка и заполнение PDF",
+      "direct": true,
+      "version": "1.17.1"
+    },
+    {
+      "language": "bun",
+      "name": "pixelmatch",
+      "usage": "await import(\"pixelmatch\")",
+      "purpose": "Сравнение двух изображений по пикселям",
+      "direct": true,
+      "version": "8.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "pngjs",
+      "usage": "await import(\"pngjs\")",
+      "purpose": "Чтение и запись пикселей PNG",
+      "direct": true,
+      "version": "7.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "polygon-clipping",
+      "usage": "await import(\"polygon-clipping\")",
+      "purpose": "Объединение и пересечение полигонов",
+      "direct": true,
+      "version": "0.15.7"
+    },
+    {
+      "language": "bun",
+      "name": "postcss",
+      "usage": "await import(\"postcss\")",
+      "purpose": "Разбор CSS и селекторов",
+      "direct": true,
+      "version": "8.5.35"
+    },
+    {
+      "language": "bun",
+      "name": "prettier",
+      "usage": "await import(\"prettier\")",
+      "purpose": "Проверка оформления кода",
+      "direct": true,
+      "version": "3.10.3"
+    },
+    {
+      "language": "bun",
+      "name": "pretty-bytes",
+      "usage": "await import(Bun.resolveSync(\"pretty-bytes\",process.env.NODE_PATH))",
+      "purpose": "Компактная запись размера данных",
+      "direct": true,
+      "version": "7.2.0"
+    },
+    {
+      "language": "bun",
+      "name": "proj4",
+      "usage": "await import(\"proj4\")",
+      "purpose": "Геоданные и системы координат",
+      "direct": true,
+      "version": "2.23.1"
+    },
+    {
+      "language": "bun",
+      "name": "qrcode",
+      "usage": "await import(\"qrcode\")",
+      "purpose": "Создание QR-кодов",
+      "direct": true,
+      "version": "1.5.4"
+    },
+    {
+      "language": "bun",
+      "name": "rbush",
+      "usage": "await import(\"rbush\")",
+      "purpose": "Пространственный индекс объектов",
+      "direct": true,
+      "version": "4.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "read-excel-file",
+      "usage": "await import(Bun.resolveSync(\"read-excel-file/node\",process.env.NODE_PATH))",
+      "purpose": "Чтение листов и таблиц XLSX в Excel",
+      "direct": true,
+      "version": "9.3.32"
+    },
+    {
+      "language": "bun",
+      "name": "remark-gfm",
+      "usage": "await import(Bun.resolveSync(\"remark-gfm\",process.env.NODE_PATH))",
+      "purpose": "Таблицы и списки задач GitHub Markdown",
+      "direct": true,
+      "version": "4.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "remark-parse",
+      "usage": "await import(Bun.resolveSync(\"remark-parse\",process.env.NODE_PATH))",
+      "purpose": "Разбор Markdown в дерево mdast",
+      "direct": true,
+      "version": "11.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "remark-stringify",
+      "usage": "await import(Bun.resolveSync(\"remark-stringify\",process.env.NODE_PATH))",
+      "purpose": "Запись Markdown из дерева mdast",
+      "direct": true,
+      "version": "11.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "saxes",
+      "usage": "await import(\"saxes\")",
+      "purpose": "Потоковый разбор XML по событиям",
+      "direct": true,
+      "version": "6.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "semver",
+      "usage": "await import(\"semver\")",
+      "purpose": "Сравнение версий библиотек",
+      "direct": true,
+      "version": "7.8.6"
+    },
+    {
+      "language": "bun",
+      "name": "simple-statistics",
+      "usage": "await import(\"simple-statistics\")",
+      "purpose": "Статистика и модели данных",
+      "direct": true,
+      "version": "8.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "smol-toml",
+      "usage": "await import(\"smol-toml\")",
+      "purpose": "Чтение и создание TOML",
+      "direct": true,
+      "version": "1.9.1"
+    },
+    {
+      "language": "bun",
+      "name": "source-map",
+      "usage": "await import(\"source-map\")",
+      "purpose": "Связь сборки с исходными строками кода",
+      "direct": true,
+      "version": "0.8.0"
+    },
+    {
+      "language": "bun",
+      "name": "sql.js",
+      "usage": "await import(\"sql.js\")",
+      "purpose": "SQLite в памяти",
+      "direct": true,
+      "version": "1.17.0"
+    },
+    {
+      "language": "bun",
+      "name": "srt-parser-2",
+      "usage": "await import(\"srt-parser-2\")",
+      "purpose": "Текст и таймкоды субтитров",
+      "direct": true,
+      "version": "1.2.5"
+    },
+    {
+      "language": "bun",
+      "name": "strip-ansi",
+      "usage": "await import(Bun.resolveSync(\"strip-ansi\",process.env.NODE_PATH))",
+      "purpose": "Очистка управляющих последовательностей ANSI",
+      "direct": true,
+      "version": "8.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "svg-path-parser",
+      "usage": "await import(\"svg-path-parser\")",
+      "purpose": "Сегменты контуров SVG",
+      "direct": true,
+      "version": "1.1.0"
+    },
+    {
+      "language": "bun",
+      "name": "svgpath",
+      "usage": "await import(\"svgpath\")",
+      "purpose": "Изменение масштаба и координат контура SVG",
+      "direct": true,
+      "version": "2.7.3"
+    },
+    {
+      "language": "bun",
+      "name": "tar-stream",
+      "usage": "await import(\"tar-stream\")",
+      "purpose": "Потоковое чтение и сборка TAR",
+      "direct": true,
+      "version": "3.3.0"
+    },
+    {
+      "language": "bun",
+      "name": "three",
+      "usage": "await import(\"three\")",
+      "purpose": "Модели и сцены glTF и GLB",
+      "direct": true,
+      "version": "0.188.0"
+    },
+    {
+      "language": "bun",
+      "name": "tldts",
+      "usage": "await import(\"tldts\")",
+      "purpose": "Выделение домена и суффикса адреса",
+      "direct": true,
+      "version": "7.6.10"
+    },
+    {
+      "language": "bun",
+      "name": "turndown",
+      "usage": "await import(\"turndown\")",
+      "purpose": "Преобразование HTML в Markdown",
+      "direct": true,
+      "version": "7.2.5"
+    },
+    {
+      "language": "bun",
+      "name": "turndown-plugin-gfm",
+      "usage": "await import(\"turndown-plugin-gfm\")",
+      "purpose": "Правила Turndown для таблиц GitHub Markdown",
+      "direct": true,
+      "version": "1.0.2"
+    },
+    {
+      "language": "bun",
+      "name": "typescript",
+      "usage": "await import(Bun.resolveSync(\"typescript\",process.env.NODE_PATH))",
+      "purpose": "Версия TypeScript и компилятор tsc",
+      "direct": true,
+      "version": "7.1.2"
+    },
+    {
+      "language": "bun",
+      "name": "unified",
+      "usage": "await import(Bun.resolveSync(\"unified\",process.env.NODE_PATH))",
+      "purpose": "Цепочка обработки дерева документа",
+      "direct": true,
+      "version": "11.0.5"
+    },
+    {
+      "language": "bun",
+      "name": "unpdf",
+      "usage": "await import(Bun.resolveSync(\"unpdf\",process.env.NODE_PATH))",
+      "purpose": "Текст и страницы PDF",
+      "direct": true,
+      "version": "3.1.0"
+    },
+    {
+      "language": "bun",
+      "name": "write-excel-file",
+      "usage": "await import(Bun.resolveSync(\"write-excel-file/node\",process.env.NODE_PATH))",
+      "purpose": "Создание таблиц и листов XLSX для Excel",
+      "direct": true,
+      "version": "4.1.23"
+    },
+    {
+      "language": "bun",
+      "name": "xmlbuilder2",
+      "usage": "await import(\"xmlbuilder2\")",
+      "purpose": "Сборка документов XML из узлов",
+      "direct": true,
+      "version": "5.1.4"
+    },
+    {
+      "language": "bun",
+      "name": "yaml",
+      "usage": "await import(\"yaml\")",
+      "purpose": "Разбор и запись YAML",
+      "direct": true,
+      "version": "2.9.1"
+    },
+    {
+      "language": "bun",
+      "name": "yauzl",
+      "usage": "await import(\"yauzl\")",
+      "purpose": "Поочерёдное чтение записей ZIP",
+      "direct": true,
+      "version": "3.4.0"
+    },
+    {
+      "language": "bun",
+      "name": "zod",
+      "usage": "await import(\"zod\")",
+      "purpose": "Проверка типов данных по схемам TypeScript",
+      "direct": true,
+      "version": "4.6.7"
+    },
+    {
+      "language": "bun",
+      "name": "@babel/helper-string-parser",
+      "usage": "await import(\"@babel/helper-string-parser\")",
+      "version": "8.1.8"
+    },
+    {
+      "language": "bun",
+      "name": "@babel/helper-validator-identifier",
+      "usage": "await import(\"@babel/helper-validator-identifier\")",
+      "version": "8.1.8"
+    },
+    {
+      "language": "bun",
+      "name": "@babel/runtime",
+      "usage": "await import(Bun.resolveSync(\"@babel/runtime\",process.env.NODE_PATH))",
+      "version": "7.29.20"
+    },
+    {
+      "language": "bun",
+      "name": "@babel/types",
+      "usage": "await import(\"@babel/types\")",
+      "version": "8.1.8"
+    },
+    {
+      "language": "bun",
+      "name": "@borewit/text-codec",
+      "usage": "await import(Bun.resolveSync(\"@borewit/text-codec\",process.env.NODE_PATH))",
+      "version": "1.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "@dmsnell/diff-match-patch",
+      "usage": "await import(\"@dmsnell/diff-match-patch\")",
+      "version": "1.1.0"
+    },
+    {
+      "language": "bun",
+      "name": "@flatten-js/interval-tree",
+      "usage": "await import(\"@flatten-js/interval-tree\")",
+      "version": "2.1.1"
+    },
+    {
+      "language": "bun",
+      "name": "@isaacs/nonrecursive-glob-match",
+      "usage": "await import(\"@isaacs/nonrecursive-glob-match\")",
+      "version": "1.1.13"
+    },
+    {
+      "language": "bun",
+      "name": "@mixmark-io/domino",
+      "usage": "await import(\"@mixmark-io/domino\")",
+      "version": "2.3.0"
+    },
+    {
+      "language": "bun",
+      "name": "@nodable/entities",
+      "usage": "await import(\"@nodable/entities\")",
+      "version": "3.1.0"
+    },
+    {
+      "language": "bun",
+      "name": "@nodelib/fs.scandir",
+      "usage": "await import(\"@nodelib/fs.scandir\")",
+      "version": "2.1.5"
+    },
+    {
+      "language": "bun",
+      "name": "@nodelib/fs.stat",
+      "usage": "await import(\"@nodelib/fs.stat\")",
+      "version": "2.0.5"
+    },
+    {
+      "language": "bun",
+      "name": "@nodelib/fs.walk",
+      "usage": "await import(\"@nodelib/fs.walk\")",
+      "version": "1.2.8"
+    },
+    {
+      "language": "bun",
+      "name": "@oozcitak/dom",
+      "usage": "await import(\"@oozcitak/dom\")",
+      "version": "5.2.1"
+    },
+    {
+      "language": "bun",
+      "name": "@oozcitak/infra",
+      "usage": "await import(\"@oozcitak/infra\")",
+      "version": "4.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "@oozcitak/url",
+      "usage": "await import(\"@oozcitak/url\")",
+      "version": "5.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "@oozcitak/util",
+      "usage": "await import(\"@oozcitak/util\")",
+      "version": "12.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "@pdf-lib/standard-fonts",
+      "usage": "await import(\"@pdf-lib/standard-fonts\")",
+      "version": "1.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "@pdf-lib/upng",
+      "usage": "await import(\"@pdf-lib/upng\")",
+      "version": "1.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "@tokenizer/inflate",
+      "usage": "await import(Bun.resolveSync(\"@tokenizer/inflate\",process.env.NODE_PATH))",
+      "version": "0.6.1"
+    },
+    {
+      "language": "bun",
+      "name": "@tokenizer/token",
+      "usage": "await import(\"@tokenizer/token\")",
+      "version": "1.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "@types/debug",
+      "usage": "await import(\"@types/debug\")",
+      "version": "4.1.13"
+    },
+    {
+      "language": "bun",
+      "name": "@types/mdast",
+      "usage": "await import(\"@types/mdast\")",
+      "version": "4.0.4"
+    },
+    {
+      "language": "bun",
+      "name": "@types/ms",
+      "usage": "await import(\"@types/ms\")",
+      "version": "2.1.0"
+    },
+    {
+      "language": "bun",
+      "name": "@types/node",
+      "usage": "await import(\"@types/node\")",
+      "version": "26.6.12"
+    },
+    {
+      "language": "bun",
+      "name": "@types/unist",
+      "usage": "await import(\"@types/unist\")",
+      "version": "3.0.3"
+    },
+    {
+      "language": "bun",
+      "name": "@typescript/typescript-win32-x64",
+      "usage": "await import(Bun.resolveSync(\"@typescript/typescript-win32-x64\",process.env.NODE_PATH))",
+      "version": "7.1.2"
+    },
+    {
+      "language": "bun",
+      "name": "@uwdata/flechette",
+      "usage": "await import(\"@uwdata/flechette\")",
+      "version": "2.9.0"
+    },
+    {
+      "language": "bun",
+      "name": "@uwdata/wk-geojson",
+      "usage": "await import(Bun.resolveSync(\"@uwdata/wk-geojson\",process.env.NODE_PATH))",
+      "version": "0.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "abort-controller",
+      "usage": "await import(\"abort-controller\")",
+      "version": "3.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "ansi-regex",
+      "usage": "await import(Bun.resolveSync(\"ansi-regex\",process.env.NODE_PATH))",
+      "version": "6.6.0"
+    },
+    {
+      "language": "bun",
+      "name": "ansi-styles",
+      "usage": "await import(\"ansi-styles\")",
+      "version": "4.3.0"
+    },
+    {
+      "language": "bun",
+      "name": "anynum",
+      "usage": "await import(\"anynum\")",
+      "version": "1.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "archiver-node",
+      "usage": "await import(Bun.resolveSync(\"archiver-node\",process.env.NODE_PATH))",
+      "version": "9.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "argparse",
+      "usage": "await import(\"argparse\")",
+      "version": "3.0.5"
+    },
+    {
+      "language": "bun",
+      "name": "async",
+      "usage": "await import(\"async\")",
+      "version": "3.2.6"
+    },
+    {
+      "language": "bun",
+      "name": "b4a",
+      "usage": "await import(Bun.resolveSync(\"b4a\",process.env.NODE_PATH))",
+      "version": "1.9.1"
+    },
+    {
+      "language": "bun",
+      "name": "bail",
+      "usage": "await import(\"bail\")",
+      "version": "2.0.2"
+    },
+    {
+      "language": "bun",
+      "name": "balanced-match",
+      "usage": "await import(\"balanced-match\")",
+      "version": "4.0.4"
+    },
+    {
+      "language": "bun",
+      "name": "bare-buffer",
+      "usage": "await import(Bun.resolveSync(\"bare-buffer\",process.env.NODE_PATH))",
+      "version": "3.7.4"
+    },
+    {
+      "language": "bun",
+      "name": "bare-events",
+      "usage": "await import(Bun.resolveSync(\"bare-events\",process.env.NODE_PATH))",
+      "version": "2.10.3"
+    },
+    {
+      "language": "bun",
+      "name": "bare-fs",
+      "usage": "await import(Bun.resolveSync(\"bare-fs\",process.env.NODE_PATH))",
+      "version": "4.10.0"
+    },
+    {
+      "language": "bun",
+      "name": "bare-path",
+      "usage": "await import(Bun.resolveSync(\"bare-path\",process.env.NODE_PATH))",
+      "version": "3.1.3"
+    },
+    {
+      "language": "bun",
+      "name": "bare-stream",
+      "usage": "await import(Bun.resolveSync(\"bare-stream\",process.env.NODE_PATH))",
+      "version": "2.13.4"
+    },
+    {
+      "language": "bun",
+      "name": "bare-url",
+      "usage": "await import(Bun.resolveSync(\"bare-url\",process.env.NODE_PATH))",
+      "version": "2.7.0"
+    },
+    {
+      "language": "bun",
+      "name": "base64-js",
+      "usage": "await import(\"base64-js\")",
+      "version": "1.5.1"
+    },
+    {
+      "language": "bun",
+      "name": "brace-expansion",
+      "usage": "await import(\"brace-expansion\")",
+      "version": "5.1.6"
+    },
+    {
+      "language": "bun",
+      "name": "braces",
+      "usage": "await import(\"braces\")",
+      "version": "3.0.3"
+    },
+    {
+      "language": "bun",
+      "name": "buffer",
+      "usage": "await import(\"buffer\")",
+      "version": "6.0.3"
+    },
+    {
+      "language": "bun",
+      "name": "buffer-crc32",
+      "usage": "await import(\"buffer-crc32\")",
+      "version": "1.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "camelcase",
+      "usage": "await import(\"camelcase\")",
+      "version": "5.3.1"
+    },
+    {
+      "language": "bun",
+      "name": "ccount",
+      "usage": "await import(\"ccount\")",
+      "version": "2.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "character-entities",
+      "usage": "await import(\"character-entities\")",
+      "version": "2.0.2"
+    },
+    {
+      "language": "bun",
+      "name": "cliui",
+      "usage": "await import(\"cliui\")",
+      "version": "6.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "collapse-white-space",
+      "usage": "await import(\"collapse-white-space\")",
+      "version": "2.1.0"
+    },
+    {
+      "language": "bun",
+      "name": "color-convert",
+      "usage": "await import(\"color-convert\")",
+      "version": "2.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "color-name",
+      "usage": "await import(\"color-name\")",
+      "version": "1.1.4"
+    },
+    {
+      "language": "bun",
+      "name": "commander",
+      "usage": "await import(\"commander\")",
+      "version": "7.2.0"
+    },
+    {
+      "language": "bun",
+      "name": "compress-commons",
+      "usage": "await import(Bun.resolveSync(\"compress-commons\",process.env.NODE_PATH))",
+      "version": "7.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "core-util-is",
+      "usage": "await import(\"core-util-is\")",
+      "version": "1.0.3"
+    },
+    {
+      "language": "bun",
+      "name": "crc-32",
+      "usage": "await import(\"crc-32\")",
+      "version": "1.2.2"
+    },
+    {
+      "language": "bun",
+      "name": "crc32-stream",
+      "usage": "await import(Bun.resolveSync(\"crc32-stream\",process.env.NODE_PATH))",
+      "version": "7.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "debug",
+      "usage": "await import(\"debug\")",
+      "version": "4.4.3"
+    },
+    {
+      "language": "bun",
+      "name": "decamelize",
+      "usage": "await import(\"decamelize\")",
+      "version": "1.2.0"
+    },
+    {
+      "language": "bun",
+      "name": "decode-named-character-reference",
+      "usage": "await import(\"decode-named-character-reference\")",
+      "version": "1.3.0"
+    },
+    {
+      "language": "bun",
+      "name": "dequal",
+      "usage": "await import(\"dequal\")",
+      "version": "2.0.3"
+    },
+    {
+      "language": "bun",
+      "name": "devlop",
+      "usage": "await import(Bun.resolveSync(\"devlop\",process.env.NODE_PATH))",
+      "version": "1.1.0"
+    },
+    {
+      "language": "bun",
+      "name": "dijkstrajs",
+      "usage": "await import(\"dijkstrajs\")",
+      "version": "1.0.3"
+    },
+    {
+      "language": "bun",
+      "name": "dingbat-to-unicode",
+      "usage": "await import(\"dingbat-to-unicode\")",
+      "version": "1.0.2"
+    },
+    {
+      "language": "bun",
+      "name": "duck",
+      "usage": "await import(\"duck\")",
+      "version": "0.1.12"
+    },
+    {
+      "language": "bun",
+      "name": "emoji-regex",
+      "usage": "await import(\"emoji-regex\")",
+      "version": "8.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "escalade",
+      "usage": "await import(\"escalade\")",
+      "version": "3.2.0"
+    },
+    {
+      "language": "bun",
+      "name": "escape-latex",
+      "usage": "await import(\"escape-latex\")",
+      "version": "1.2.0"
+    },
+    {
+      "language": "bun",
+      "name": "escape-string-regexp",
+      "usage": "await import(Bun.resolveSync(\"escape-string-regexp\",process.env.NODE_PATH))",
+      "version": "5.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "event-target-shim",
+      "usage": "await import(\"event-target-shim\")",
+      "version": "5.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "events",
+      "usage": "await import(\"events\")",
+      "version": "3.3.0"
+    },
+    {
+      "language": "bun",
+      "name": "events-universal",
+      "usage": "await import(Bun.resolveSync(\"events-universal\",process.env.NODE_PATH))",
+      "version": "1.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "extend",
+      "usage": "await import(\"extend\")",
+      "version": "3.0.2"
+    },
+    {
+      "language": "bun",
+      "name": "fast-fifo",
+      "usage": "await import(\"fast-fifo\")",
+      "version": "1.3.2"
+    },
+    {
+      "language": "bun",
+      "name": "fast-uri",
+      "usage": "await import(\"fast-uri\")",
+      "version": "3.1.9"
+    },
+    {
+      "language": "bun",
+      "name": "fast-xml-builder",
+      "usage": "await import(\"fast-xml-builder\")",
+      "version": "1.3.4"
+    },
+    {
+      "language": "bun",
+      "name": "fastest-levenshtein",
+      "usage": "await import(\"fastest-levenshtein\")",
+      "version": "1.0.16"
+    },
+    {
+      "language": "bun",
+      "name": "fastq",
+      "usage": "await import(\"fastq\")",
+      "version": "1.20.5"
+    },
+    {
+      "language": "bun",
+      "name": "fill-range",
+      "usage": "await import(\"fill-range\")",
+      "version": "7.1.1"
+    },
+    {
+      "language": "bun",
+      "name": "find-up",
+      "usage": "await import(\"find-up\")",
+      "version": "4.1.0"
+    },
+    {
+      "language": "bun",
+      "name": "get-caller-file",
+      "usage": "await import(\"get-caller-file\")",
+      "version": "2.0.5"
+    },
+    {
+      "language": "bun",
+      "name": "glob-parent",
+      "usage": "await import(\"glob-parent\")",
+      "version": "5.1.2"
+    },
+    {
+      "language": "bun",
+      "name": "graceful-fs",
+      "usage": "await import(\"graceful-fs\")",
+      "version": "4.2.12"
+    },
+    {
+      "language": "bun",
+      "name": "graphemesplit",
+      "usage": "await import(\"graphemesplit\")",
+      "version": "2.6.0"
+    },
+    {
+      "language": "bun",
+      "name": "ieee754",
+      "usage": "await import(\"ieee754\")",
+      "version": "1.2.1"
+    },
+    {
+      "language": "bun",
+      "name": "immediate",
+      "usage": "await import(\"immediate\")",
+      "version": "3.0.6"
+    },
+    {
+      "language": "bun",
+      "name": "inherits",
+      "usage": "await import(\"inherits\")",
+      "version": "2.0.4"
+    },
+    {
+      "language": "bun",
+      "name": "internmap",
+      "usage": "await import(\"internmap\")",
+      "version": "2.0.3"
+    },
+    {
+      "language": "bun",
+      "name": "is-any-array",
+      "usage": "await import(Bun.resolveSync(\"is-any-array\",process.env.NODE_PATH))",
+      "version": "3.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "is-extglob",
+      "usage": "await import(\"is-extglob\")",
+      "version": "2.1.1"
+    },
+    {
+      "language": "bun",
+      "name": "is-fullwidth-code-point",
+      "usage": "await import(\"is-fullwidth-code-point\")",
+      "version": "3.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "is-glob",
+      "usage": "await import(\"is-glob\")",
+      "version": "4.0.3"
+    },
+    {
+      "language": "bun",
+      "name": "is-number",
+      "usage": "await import(\"is-number\")",
+      "version": "7.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "is-plain-obj",
+      "usage": "await import(Bun.resolveSync(\"is-plain-obj\",process.env.NODE_PATH))",
+      "version": "4.1.0"
+    },
+    {
+      "language": "bun",
+      "name": "is-stream",
+      "usage": "await import(Bun.resolveSync(\"is-stream\",process.env.NODE_PATH))",
+      "version": "4.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "is-unsafe",
+      "usage": "await import(\"is-unsafe\")",
+      "version": "2.0.4"
+    },
+    {
+      "language": "bun",
+      "name": "isarray",
+      "usage": "await import(\"isarray\")",
+      "version": "1.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "javascript-natural-sort",
+      "usage": "await import(\"javascript-natural-sort\")",
+      "version": "0.7.1"
+    },
+    {
+      "language": "bun",
+      "name": "js-base64",
+      "usage": "await import(\"js-base64\")",
+      "version": "3.9.11"
+    },
+    {
+      "language": "bun",
+      "name": "js-yaml",
+      "usage": "await import(Bun.resolveSync(\"js-yaml\",process.env.NODE_PATH))",
+      "version": "4.3.3"
+    },
+    {
+      "language": "bun",
+      "name": "json-schema-traverse",
+      "usage": "await import(\"json-schema-traverse\")",
+      "version": "1.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "jszip",
+      "usage": "await import(\"jszip\")",
+      "version": "3.10.2"
+    },
+    {
+      "language": "bun",
+      "name": "lie",
+      "usage": "await import(\"lie\")",
+      "version": "3.3.0"
+    },
+    {
+      "language": "bun",
+      "name": "linkify-it",
+      "usage": "await import(\"linkify-it\")",
+      "version": "6.1.2"
+    },
+    {
+      "language": "bun",
+      "name": "locate-path",
+      "usage": "await import(\"locate-path\")",
+      "version": "5.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "loglevel",
+      "usage": "await import(\"loglevel\")",
+      "version": "1.9.2"
+    },
+    {
+      "language": "bun",
+      "name": "longest-streak",
+      "usage": "await import(\"longest-streak\")",
+      "version": "3.1.0"
+    },
+    {
+      "language": "bun",
+      "name": "lop",
+      "usage": "await import(\"lop\")",
+      "version": "0.4.2"
+    },
+    {
+      "language": "bun",
+      "name": "markdown-table",
+      "usage": "await import(\"markdown-table\")",
+      "version": "3.1.0"
+    },
+    {
+      "language": "bun",
+      "name": "mdast-util-find-and-replace",
+      "usage": "await import(Bun.resolveSync(\"mdast-util-find-and-replace\",process.env.NODE_PATH))",
+      "version": "3.0.5"
+    },
+    {
+      "language": "bun",
+      "name": "mdast-util-from-markdown",
+      "usage": "await import(Bun.resolveSync(\"mdast-util-from-markdown\",process.env.NODE_PATH))",
+      "version": "2.1.0"
+    },
+    {
+      "language": "bun",
+      "name": "mdast-util-gfm",
+      "usage": "await import(Bun.resolveSync(\"mdast-util-gfm\",process.env.NODE_PATH))",
+      "version": "3.1.0"
+    },
+    {
+      "language": "bun",
+      "name": "mdast-util-gfm-autolink-literal",
+      "usage": "await import(Bun.resolveSync(\"mdast-util-gfm-autolink-literal\",process.env.NODE_PATH))",
+      "version": "2.1.2"
+    },
+    {
+      "language": "bun",
+      "name": "mdast-util-gfm-footnote",
+      "usage": "await import(Bun.resolveSync(\"mdast-util-gfm-footnote\",process.env.NODE_PATH))",
+      "version": "2.1.0"
+    },
+    {
+      "language": "bun",
+      "name": "mdast-util-gfm-strikethrough",
+      "usage": "await import(Bun.resolveSync(\"mdast-util-gfm-strikethrough\",process.env.NODE_PATH))",
+      "version": "2.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "mdast-util-gfm-table",
+      "usage": "await import(Bun.resolveSync(\"mdast-util-gfm-table\",process.env.NODE_PATH))",
+      "version": "2.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "mdast-util-gfm-task-list-item",
+      "usage": "await import(Bun.resolveSync(\"mdast-util-gfm-task-list-item\",process.env.NODE_PATH))",
+      "version": "2.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "mdast-util-phrasing",
+      "usage": "await import(Bun.resolveSync(\"mdast-util-phrasing\",process.env.NODE_PATH))",
+      "version": "4.1.0"
+    },
+    {
+      "language": "bun",
+      "name": "mdast-util-to-markdown",
+      "usage": "await import(Bun.resolveSync(\"mdast-util-to-markdown\",process.env.NODE_PATH))",
+      "version": "2.2.6"
+    },
+    {
+      "language": "bun",
+      "name": "mdurl",
+      "usage": "await import(\"mdurl\")",
+      "version": "2.1.0"
+    },
+    {
+      "language": "bun",
+      "name": "media-typer",
+      "usage": "await import(Bun.resolveSync(\"media-typer\",process.env.NODE_PATH))",
+      "version": "2.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "merge2",
+      "usage": "await import(\"merge2\")",
+      "version": "1.4.1"
+    },
+    {
+      "language": "bun",
+      "name": "mgrs",
+      "usage": "await import(\"mgrs\")",
+      "version": "1.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "micromark",
+      "usage": "await import(Bun.resolveSync(\"micromark\",process.env.NODE_PATH))",
+      "version": "4.0.3"
+    },
+    {
+      "language": "bun",
+      "name": "micromark-core-commonmark",
+      "usage": "await import(Bun.resolveSync(\"micromark-core-commonmark\",process.env.NODE_PATH))",
+      "version": "2.0.4"
+    },
+    {
+      "language": "bun",
+      "name": "micromark-extension-gfm",
+      "usage": "await import(Bun.resolveSync(\"micromark-extension-gfm\",process.env.NODE_PATH))",
+      "version": "3.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "micromark-extension-gfm-autolink-literal",
+      "usage": "await import(Bun.resolveSync(\"micromark-extension-gfm-autolink-literal\",process.env.NODE_PATH))",
+      "version": "2.1.0"
+    },
+    {
+      "language": "bun",
+      "name": "micromark-extension-gfm-footnote",
+      "usage": "await import(Bun.resolveSync(\"micromark-extension-gfm-footnote\",process.env.NODE_PATH))",
+      "version": "2.1.0"
+    },
+    {
+      "language": "bun",
+      "name": "micromark-extension-gfm-strikethrough",
+      "usage": "await import(Bun.resolveSync(\"micromark-extension-gfm-strikethrough\",process.env.NODE_PATH))",
+      "version": "2.1.0"
+    },
+    {
+      "language": "bun",
+      "name": "micromark-extension-gfm-table",
+      "usage": "await import(Bun.resolveSync(\"micromark-extension-gfm-table\",process.env.NODE_PATH))",
+      "version": "2.1.2"
+    },
+    {
+      "language": "bun",
+      "name": "micromark-extension-gfm-tagfilter",
+      "usage": "await import(Bun.resolveSync(\"micromark-extension-gfm-tagfilter\",process.env.NODE_PATH))",
+      "version": "2.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "micromark-extension-gfm-task-list-item",
+      "usage": "await import(Bun.resolveSync(\"micromark-extension-gfm-task-list-item\",process.env.NODE_PATH))",
+      "version": "2.1.0"
+    },
+    {
+      "language": "bun",
+      "name": "micromark-factory-destination",
+      "usage": "await import(Bun.resolveSync(\"micromark-factory-destination\",process.env.NODE_PATH))",
+      "version": "2.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "micromark-factory-label",
+      "usage": "await import(Bun.resolveSync(\"micromark-factory-label\",process.env.NODE_PATH))",
+      "version": "2.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "micromark-factory-space",
+      "usage": "await import(Bun.resolveSync(\"micromark-factory-space\",process.env.NODE_PATH))",
+      "version": "2.1.0"
+    },
+    {
+      "language": "bun",
+      "name": "micromark-factory-title",
+      "usage": "await import(Bun.resolveSync(\"micromark-factory-title\",process.env.NODE_PATH))",
+      "version": "2.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "micromark-factory-whitespace",
+      "usage": "await import(Bun.resolveSync(\"micromark-factory-whitespace\",process.env.NODE_PATH))",
+      "version": "2.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "micromark-util-character",
+      "usage": "await import(Bun.resolveSync(\"micromark-util-character\",process.env.NODE_PATH))",
+      "version": "2.1.1"
+    },
+    {
+      "language": "bun",
+      "name": "micromark-util-chunked",
+      "usage": "await import(Bun.resolveSync(\"micromark-util-chunked\",process.env.NODE_PATH))",
+      "version": "2.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "micromark-util-classify-character",
+      "usage": "await import(Bun.resolveSync(\"micromark-util-classify-character\",process.env.NODE_PATH))",
+      "version": "2.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "micromark-util-combine-extensions",
+      "usage": "await import(Bun.resolveSync(\"micromark-util-combine-extensions\",process.env.NODE_PATH))",
+      "version": "2.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "micromark-util-decode-numeric-character-reference",
+      "usage": "await import(Bun.resolveSync(\"micromark-util-decode-numeric-character-reference\",process.env.NODE_PATH))",
+      "version": "2.0.2"
+    },
+    {
+      "language": "bun",
+      "name": "micromark-util-decode-string",
+      "usage": "await import(Bun.resolveSync(\"micromark-util-decode-string\",process.env.NODE_PATH))",
+      "version": "2.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "micromark-util-edit-map",
+      "usage": "await import(Bun.resolveSync(\"micromark-util-edit-map\",process.env.NODE_PATH))",
+      "version": "1.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "micromark-util-encode",
+      "usage": "await import(Bun.resolveSync(\"micromark-util-encode\",process.env.NODE_PATH))",
+      "version": "2.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "micromark-util-html-tag-name",
+      "usage": "await import(Bun.resolveSync(\"micromark-util-html-tag-name\",process.env.NODE_PATH))",
+      "version": "2.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "micromark-util-normalize-identifier",
+      "usage": "await import(Bun.resolveSync(\"micromark-util-normalize-identifier\",process.env.NODE_PATH))",
+      "version": "2.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "micromark-util-resolve-all",
+      "usage": "await import(Bun.resolveSync(\"micromark-util-resolve-all\",process.env.NODE_PATH))",
+      "version": "2.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "micromark-util-sanitize-uri",
+      "usage": "await import(Bun.resolveSync(\"micromark-util-sanitize-uri\",process.env.NODE_PATH))",
+      "version": "2.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "micromark-util-subtokenize",
+      "usage": "await import(Bun.resolveSync(\"micromark-util-subtokenize\",process.env.NODE_PATH))",
+      "version": "2.1.0"
+    },
+    {
+      "language": "bun",
+      "name": "micromark-util-symbol",
+      "usage": "await import(Bun.resolveSync(\"micromark-util-symbol\",process.env.NODE_PATH))",
+      "version": "2.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "micromark-util-types",
+      "usage": "await import(Bun.resolveSync(\"micromark-util-types\",process.env.NODE_PATH))",
+      "version": "2.0.3"
+    },
+    {
+      "language": "bun",
+      "name": "micromatch",
+      "usage": "await import(\"micromatch\")",
+      "version": "4.0.8"
+    },
+    {
+      "language": "bun",
+      "name": "ml-array-max",
+      "usage": "await import(Bun.resolveSync(\"ml-array-max\",process.env.NODE_PATH))",
+      "version": "2.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "ml-array-min",
+      "usage": "await import(Bun.resolveSync(\"ml-array-min\",process.env.NODE_PATH))",
+      "version": "2.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "ml-array-rescale",
+      "usage": "await import(Bun.resolveSync(\"ml-array-rescale\",process.env.NODE_PATH))",
+      "version": "2.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "ms",
+      "usage": "await import(\"ms\")",
+      "version": "2.1.3"
+    },
+    {
+      "language": "bun",
+      "name": "n-gram",
+      "usage": "await import(\"n-gram\")",
+      "version": "2.0.2"
+    },
+    {
+      "language": "bun",
+      "name": "nanoid",
+      "usage": "await import(Bun.resolveSync(\"nanoid\",process.env.NODE_PATH))",
+      "version": "6.0.2"
+    },
+    {
+      "language": "bun",
+      "name": "node-int64",
+      "usage": "await import(\"node-int64\")",
+      "version": "0.4.0"
+    },
+    {
+      "language": "bun",
+      "name": "normalize-path",
+      "usage": "await import(\"normalize-path\")",
+      "version": "3.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "option",
+      "usage": "await import(\"option\")",
+      "version": "0.2.4"
+    },
+    {
+      "language": "bun",
+      "name": "p-locate",
+      "usage": "await import(\"p-locate\")",
+      "version": "4.1.0"
+    },
+    {
+      "language": "bun",
+      "name": "p-try",
+      "usage": "await import(\"p-try\")",
+      "version": "2.2.0"
+    },
+    {
+      "language": "bun",
+      "name": "pako",
+      "usage": "await import(\"pako\")",
+      "version": "1.0.11"
+    },
+    {
+      "language": "bun",
+      "name": "path-exists",
+      "usage": "await import(\"path-exists\")",
+      "version": "4.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "path-expression-matcher",
+      "usage": "await import(\"path-expression-matcher\")",
+      "version": "1.6.2"
+    },
+    {
+      "language": "bun",
+      "name": "pend",
+      "usage": "await import(\"pend\")",
+      "version": "1.2.0"
+    },
+    {
+      "language": "bun",
+      "name": "picocolors",
+      "usage": "await import(\"picocolors\")",
+      "version": "1.1.1"
+    },
+    {
+      "language": "bun",
+      "name": "picomatch",
+      "usage": "await import(\"picomatch\")",
+      "version": "2.3.2"
+    },
+    {
+      "language": "bun",
+      "name": "process",
+      "usage": "await import(\"process\")",
+      "version": "0.11.10"
+    },
+    {
+      "language": "bun",
+      "name": "process-nextick-args",
+      "usage": "await import(\"process-nextick-args\")",
+      "version": "2.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "punycode.js",
+      "usage": "await import(\"punycode.js\")",
+      "version": "2.3.1"
+    },
+    {
+      "language": "bun",
+      "name": "queue-microtask",
+      "usage": "await import(\"queue-microtask\")",
+      "version": "1.2.3"
+    },
+    {
+      "language": "bun",
+      "name": "quickselect",
+      "usage": "await import(\"quickselect\")",
+      "version": "3.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "readable-stream",
+      "usage": "await import(\"readable-stream\")",
+      "version": "2.3.8"
+    },
+    {
+      "language": "bun",
+      "name": "readdir-glob",
+      "usage": "await import(\"readdir-glob\")",
+      "version": "4.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "require-directory",
+      "usage": "await import(\"require-directory\")",
+      "version": "2.1.1"
+    },
+    {
+      "language": "bun",
+      "name": "require-from-string",
+      "usage": "await import(\"require-from-string\")",
+      "version": "2.0.2"
+    },
+    {
+      "language": "bun",
+      "name": "require-main-filename",
+      "usage": "await import(\"require-main-filename\")",
+      "version": "2.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "reusify",
+      "usage": "await import(\"reusify\")",
+      "version": "1.1.0"
+    },
+    {
+      "language": "bun",
+      "name": "robust-predicates",
+      "usage": "await import(\"robust-predicates\")",
+      "version": "3.0.3"
+    },
+    {
+      "language": "bun",
+      "name": "run-parallel",
+      "usage": "await import(\"run-parallel\")",
+      "version": "1.2.0"
+    },
+    {
+      "language": "bun",
+      "name": "rw",
+      "usage": "await import(\"rw\")",
+      "version": "1.3.3"
+    },
+    {
+      "language": "bun",
+      "name": "safe-buffer",
+      "usage": "await import(\"safe-buffer\")",
+      "version": "5.1.2"
+    },
+    {
+      "language": "bun",
+      "name": "safer-buffer",
+      "usage": "await import(\"safer-buffer\")",
+      "version": "2.1.2"
+    },
+    {
+      "language": "bun",
+      "name": "saxen",
+      "usage": "await import(\"saxen\")",
+      "version": "12.1.0"
+    },
+    {
+      "language": "bun",
+      "name": "seedrandom",
+      "usage": "await import(\"seedrandom\")",
+      "version": "3.0.5"
+    },
+    {
+      "language": "bun",
+      "name": "set-blocking",
+      "usage": "await import(\"set-blocking\")",
+      "version": "2.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "setimmediate",
+      "usage": "await import(\"setimmediate\")",
+      "version": "1.0.5"
+    },
+    {
+      "language": "bun",
+      "name": "source-map-js",
+      "usage": "await import(\"source-map-js\")",
+      "version": "1.3.0"
+    },
+    {
+      "language": "bun",
+      "name": "splaytree",
+      "usage": "await import(\"splaytree\")",
+      "version": "3.2.4"
+    },
+    {
+      "language": "bun",
+      "name": "streamx",
+      "usage": "await import(\"streamx\")",
+      "version": "2.28.1"
+    },
+    {
+      "language": "bun",
+      "name": "string_decoder",
+      "usage": "await import(\"string_decoder\")",
+      "version": "1.1.1"
+    },
+    {
+      "language": "bun",
+      "name": "string-width",
+      "usage": "await import(\"string-width\")",
+      "version": "4.2.3"
+    },
+    {
+      "language": "bun",
+      "name": "strnum",
+      "usage": "await import(\"strnum\")",
+      "version": "2.5.1"
+    },
+    {
+      "language": "bun",
+      "name": "strtok3",
+      "usage": "await import(Bun.resolveSync(\"strtok3\",process.env.NODE_PATH))",
+      "version": "10.11.0"
+    },
+    {
+      "language": "bun",
+      "name": "teex",
+      "usage": "await import(\"teex\")",
+      "version": "1.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "text-decoder",
+      "usage": "await import(Bun.resolveSync(\"text-decoder\",process.env.NODE_PATH))",
+      "version": "1.2.7"
+    },
+    {
+      "language": "bun",
+      "name": "tiny-emitter",
+      "usage": "await import(\"tiny-emitter\")",
+      "version": "2.1.0"
+    },
+    {
+      "language": "bun",
+      "name": "tiny-inflate",
+      "usage": "await import(\"tiny-inflate\")",
+      "version": "1.0.3"
+    },
+    {
+      "language": "bun",
+      "name": "tldts-core",
+      "usage": "await import(\"tldts-core\")",
+      "version": "7.6.10"
+    },
+    {
+      "language": "bun",
+      "name": "to-regex-range",
+      "usage": "await import(\"to-regex-range\")",
+      "version": "5.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "token-types",
+      "usage": "await import(Bun.resolveSync(\"token-types\",process.env.NODE_PATH))",
+      "version": "6.2.2"
+    },
+    {
+      "language": "bun",
+      "name": "trigram-utils",
+      "usage": "await import(\"trigram-utils\")",
+      "version": "2.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "trough",
+      "usage": "await import(Bun.resolveSync(\"trough\",process.env.NODE_PATH))",
+      "version": "2.2.0"
+    },
+    {
+      "language": "bun",
+      "name": "tslib",
+      "usage": "await import(\"tslib\")",
+      "version": "1.14.1"
+    },
+    {
+      "language": "bun",
+      "name": "typed-function",
+      "usage": "await import(\"typed-function\")",
+      "version": "4.2.1"
+    },
+    {
+      "language": "bun",
+      "name": "uc.micro",
+      "usage": "await import(\"uc.micro\")",
+      "version": "3.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "uint8array-extras",
+      "usage": "await import(Bun.resolveSync(\"uint8array-extras\",process.env.NODE_PATH))",
+      "version": "1.6.0"
+    },
+    {
+      "language": "bun",
+      "name": "underscore",
+      "usage": "await import(\"underscore\")",
+      "version": "1.13.9"
+    },
+    {
+      "language": "bun",
+      "name": "undici-types",
+      "usage": "await import(\"undici-types\")",
+      "version": "8.9.0"
+    },
+    {
+      "language": "bun",
+      "name": "unicode-trie",
+      "usage": "await import(\"unicode-trie\")",
+      "version": "2.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "unist-util-is",
+      "usage": "await import(Bun.resolveSync(\"unist-util-is\",process.env.NODE_PATH))",
+      "version": "6.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "unist-util-stringify-position",
+      "usage": "await import(Bun.resolveSync(\"unist-util-stringify-position\",process.env.NODE_PATH))",
+      "version": "4.0.0"
+    },
+    {
+      "language": "bun",
+      "name": "unist-util-visit",
+      "usage": "await import(Bun.resolveSync(\"unist-util-visit\",process.env.NODE_PATH))",
+      "version": "5.2.0"
+    },
+    {
+      "language": "bun",
+      "name": "unist-util-visit-parents",
+      "usage": "await import(Bun.resolveSync(\"unist-util-visit-parents\",process.env.NODE_PATH))",
+      "version": "6.1.0"
+    },
+    {
+      "language": "bun",
+      "name": "unzipper-esm",
+      "usage": "await import(\"unzipper-esm\")",
+      "version": "0.13.3"
+    },
+    {
+      "language": "bun",
+      "name": "util-deprecate",
+      "usage": "await import(\"util-deprecate\")",
+      "version": "1.0.2"
+    },
+    {
+      "language": "bun",
+      "name": "vfile",
+      "usage": "await import(Bun.resolveSync(\"vfile\",process.env.NODE_PATH))",
+      "version": "6.0.3"
+    },
+    {
+      "language": "bun",
+      "name": "vfile-message",
+      "usage": "await import(Bun.resolveSync(\"vfile-message\",process.env.NODE_PATH))",
+      "version": "4.0.4"
+    },
+    {
+      "language": "bun",
+      "name": "which-module",
+      "usage": "await import(\"which-module\")",
+      "version": "2.0.1"
+    },
+    {
+      "language": "bun",
+      "name": "win-guid",
+      "usage": "await import(Bun.resolveSync(\"win-guid\",process.env.NODE_PATH))",
+      "version": "0.2.1"
+    },
+    {
+      "language": "bun",
+      "name": "wkt-parser",
+      "usage": "await import(\"wkt-parser\")",
+      "version": "1.10.0"
+    },
+    {
+      "language": "bun",
+      "name": "worker-f",
+      "usage": "await import(Bun.resolveSync(\"worker-f\",process.env.NODE_PATH))",
+      "version": "0.1.27"
+    },
+    {
+      "language": "bun",
+      "name": "wrap-ansi",
+      "usage": "await import(\"wrap-ansi\")",
+      "version": "6.2.0"
+    },
+    {
+      "language": "bun",
+      "name": "xml-naming",
+      "usage": "await import(\"xml-naming\")",
+      "version": "0.3.1"
+    },
+    {
+      "language": "bun",
+      "name": "xmlbuilder",
+      "usage": "await import(\"xmlbuilder\")",
+      "version": "10.1.1"
+    },
+    {
+      "language": "bun",
+      "name": "xmlchars",
+      "usage": "await import(\"xmlchars\")",
+      "version": "2.2.0"
+    },
+    {
+      "language": "bun",
+      "name": "y18n",
+      "usage": "await import(\"y18n\")",
+      "version": "4.0.3"
+    },
+    {
+      "language": "bun",
+      "name": "yargs",
+      "usage": "await import(\"yargs\")",
+      "version": "15.4.1"
+    },
+    {
+      "language": "bun",
+      "name": "yargs-parser",
+      "usage": "await import(\"yargs-parser\")",
+      "version": "18.1.3"
+    },
+    {
+      "language": "bun",
+      "name": "yocto-queue",
+      "usage": "await import(Bun.resolveSync(\"yocto-queue\",process.env.NODE_PATH))",
+      "version": "1.2.2"
+    },
+    {
+      "language": "bun",
+      "name": "zip-stream",
+      "usage": "await import(Bun.resolveSync(\"zip-stream\",process.env.NODE_PATH))",
+      "version": "7.0.5"
+    },
+    {
+      "language": "bun",
+      "name": "zwitch",
+      "usage": "await import(\"zwitch\")",
+      "version": "2.0.4"
+    }
+  ],
+  "powershell": [
+    {
+      "language": "powershell",
+      "name": "ImportExcel",
+      "version": "7.8.10",
+      "usage": "Import-Module 'ImportExcel' -RequiredVersion 7.8.10",
+      "purpose": "Чтение и создание Excel без запуска Office"
+    },
+    {
+      "language": "powershell",
+      "name": "InvokeBuild",
+      "version": "5.14.23",
+      "usage": "Import-Module 'InvokeBuild' -RequiredVersion 5.14.23",
+      "purpose": "Локальные задачи сборки"
+    },
+    {
+      "language": "powershell",
+      "name": "Microsoft.PowerShell.ThreadJob",
+      "version": "2.2.0",
+      "usage": "Import-Module 'Microsoft.PowerShell.ThreadJob' -RequiredVersion 2.2.0",
+      "purpose": "Задачи PowerShell в отдельных потоках"
+    },
+    {
+      "language": "powershell",
+      "name": "Pester",
+      "version": "6.3.0",
+      "usage": "Import-Module 'Pester' -RequiredVersion 6.3.0",
+      "purpose": "Тестирование командлетов и сценариев"
+    },
+    {
+      "language": "powershell",
+      "name": "PowerHTML",
+      "version": "0.2.0",
+      "usage": "Import-Module 'PowerHTML' -RequiredVersion 0.2.0",
+      "purpose": "Извлечение узлов HTML по XPath"
+    },
+    {
+      "language": "powershell",
+      "name": "powershell-yaml",
+      "version": "0.4.12",
+      "usage": "Import-Module 'powershell-yaml' -RequiredVersion 0.4.12",
+      "purpose": "Чтение и запись YAML"
+    },
+    {
+      "language": "powershell",
+      "name": "PSIni",
+      "version": "4.1.0",
+      "usage": "Import-Module 'PSIni' -RequiredVersion 4.1.0",
+      "purpose": "Чтение и запись настроек INI"
+    },
+    {
+      "language": "powershell",
+      "name": "PSScriptAnalyzer",
+      "version": "1.25.0",
+      "usage": "Import-Module 'PSScriptAnalyzer' -RequiredVersion 1.25.0",
+      "purpose": "Диагностика и форматирование сценариев"
+    }
+  ],
+  "program": [
+    {
+      "language": "program",
+      "name": "acorn",
+      "version": "8.19.2",
+      "store": "node",
+      "package": "acorn",
+      "relative_path": "node/node_modules/acorn/bin/acorn",
+      "interpreter": "node"
+    },
+    {
+      "language": "program",
+      "name": "can_bridge.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/can_bridge.exe"
+    },
+    {
+      "language": "program",
+      "name": "can_logconvert.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/can_logconvert.exe"
+    },
+    {
+      "language": "program",
+      "name": "can_logger.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/can_logger.exe"
+    },
+    {
+      "language": "program",
+      "name": "can_player.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/can_player.exe"
+    },
+    {
+      "language": "program",
+      "name": "can_viewer.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/can_viewer.exe"
+    },
+    {
+      "language": "program",
+      "name": "cantools.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/cantools.exe"
+    },
+    {
+      "language": "program",
+      "name": "cbor2.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/cbor2.exe"
+    },
+    {
+      "language": "program",
+      "name": "cffi-gen-src.exe",
+      "relative_path": "python/Scripts/cffi-gen-src.exe"
+    },
+    {
+      "language": "program",
+      "name": "courlan.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/courlan.exe"
+    },
+    {
+      "language": "program",
+      "name": "crc32",
+      "version": "1.2.2",
+      "store": "node",
+      "package": "crc-32",
+      "relative_path": "node/node_modules/crc-32/bin/crc32.njs",
+      "interpreter": "node"
+    },
+    {
+      "language": "program",
+      "name": "cstruct-stubgen.exe",
+      "relative_path": "python/NativePacks/engineering-72b09e9e0af68ba7/bin/cstruct-stubgen.exe"
+    },
+    {
+      "language": "program",
+      "name": "csv2json",
+      "version": "3.0.2",
+      "store": "node",
+      "package": "d3-dsv",
+      "relative_path": "node/node_modules/d3-dsv/bin/dsv2json.js",
+      "interpreter": "node"
+    },
+    {
+      "language": "program",
+      "name": "csv2tsv",
+      "version": "3.0.2",
+      "store": "node",
+      "package": "d3-dsv",
+      "relative_path": "node/node_modules/d3-dsv/bin/dsv2dsv.js",
+      "interpreter": "node"
+    },
+    {
+      "language": "program",
+      "name": "ct2-eole-converter.exe",
+      "relative_path": "python/Scripts/ct2-eole-converter.exe"
+    },
+    {
+      "language": "program",
+      "name": "ct2-fairseq-converter.exe",
+      "relative_path": "python/Scripts/ct2-fairseq-converter.exe"
+    },
+    {
+      "language": "program",
+      "name": "ct2-marian-converter.exe",
+      "relative_path": "python/Scripts/ct2-marian-converter.exe"
+    },
+    {
+      "language": "program",
+      "name": "ct2-omnivoice-converter.exe",
+      "relative_path": "python/Scripts/ct2-omnivoice-converter.exe"
+    },
+    {
+      "language": "program",
+      "name": "ct2-openai-gpt2-converter.exe",
+      "relative_path": "python/Scripts/ct2-openai-gpt2-converter.exe"
+    },
+    {
+      "language": "program",
+      "name": "ct2-opennmt-py-converter.exe",
+      "relative_path": "python/Scripts/ct2-opennmt-py-converter.exe"
+    },
+    {
+      "language": "program",
+      "name": "ct2-opennmt-tf-converter.exe",
+      "relative_path": "python/Scripts/ct2-opennmt-tf-converter.exe"
+    },
+    {
+      "language": "program",
+      "name": "ct2-opus-mt-converter.exe",
+      "relative_path": "python/Scripts/ct2-opus-mt-converter.exe"
+    },
+    {
+      "language": "program",
+      "name": "ct2-silero-vad-converter.exe",
+      "relative_path": "python/Scripts/ct2-silero-vad-converter.exe"
+    },
+    {
+      "language": "program",
+      "name": "ct2-transformers-converter.exe",
+      "relative_path": "python/Scripts/ct2-transformers-converter.exe"
+    },
+    {
+      "language": "program",
+      "name": "dateparser-download.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/dateparser-download.exe"
+    },
+    {
+      "language": "program",
+      "name": "deep.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/deep.exe"
+    },
+    {
+      "language": "program",
+      "name": "dsv2dsv",
+      "version": "3.0.2",
+      "store": "node",
+      "package": "d3-dsv",
+      "relative_path": "node/node_modules/d3-dsv/bin/dsv2dsv.js",
+      "interpreter": "node"
+    },
+    {
+      "language": "program",
+      "name": "dsv2json",
+      "version": "3.0.2",
+      "store": "node",
+      "package": "d3-dsv",
+      "relative_path": "node/node_modules/d3-dsv/bin/dsv2json.js",
+      "interpreter": "node"
+    },
+    {
+      "language": "program",
+      "name": "dump-nskeyedarchiver.exe",
+      "relative_path": "python/NativePacks/engineering-72b09e9e0af68ba7/bin/dump-nskeyedarchiver.exe"
+    },
+    {
+      "language": "program",
+      "name": "EXIF.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/EXIF.exe"
+    },
+    {
+      "language": "program",
+      "name": "ezdxf.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/ezdxf.exe"
+    },
+    {
+      "language": "program",
+      "name": "f2py.exe",
+      "relative_path": "python/Scripts/f2py.exe"
+    },
+    {
+      "language": "program",
+      "name": "filetype.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/filetype.exe"
+    },
+    {
+      "language": "program",
+      "name": "fonttools.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/fonttools.exe"
+    },
+    {
+      "language": "program",
+      "name": "ftfy.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/ftfy.exe"
+    },
+    {
+      "language": "program",
+      "name": "fxparser",
+      "version": "5.12.2",
+      "store": "node",
+      "package": "fast-xml-parser",
+      "relative_path": "node/node_modules/fast-xml-parser/src/cli/cli.js",
+      "interpreter": "node"
+    },
+    {
+      "language": "program",
+      "name": "hf.exe",
+      "relative_path": "python/Scripts/hf.exe"
+    },
+    {
+      "language": "program",
+      "name": "htmldate.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/htmldate.exe"
+    },
+    {
+      "language": "program",
+      "name": "httpx.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/httpx.exe"
+    },
+    {
+      "language": "program",
+      "name": "httpx2.exe",
+      "relative_path": "python/Scripts/httpx2.exe"
+    },
+    {
+      "language": "program",
+      "name": "hypothesis.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/hypothesis.exe"
+    },
+    {
+      "language": "program",
+      "name": "idna.exe",
+      "relative_path": "python/Scripts/idna.exe"
+    },
+    {
+      "language": "program",
+      "name": "imageio_download_bin.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/imageio_download_bin.exe"
+    },
+    {
+      "language": "program",
+      "name": "imageio_remove_bin.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/imageio_remove_bin.exe"
+    },
+    {
+      "language": "program",
+      "name": "isympy.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/isympy.exe"
+    },
+    {
+      "language": "program",
+      "name": "js-yaml",
+      "version": "4.3.3",
+      "store": "node",
+      "package": "js-yaml",
+      "relative_path": "node/node_modules/js-yaml/bin/js-yaml.js",
+      "interpreter": "node"
+    },
+    {
+      "language": "program",
+      "name": "json2csv",
+      "version": "3.0.2",
+      "store": "node",
+      "package": "d3-dsv",
+      "relative_path": "node/node_modules/d3-dsv/bin/json2dsv.js",
+      "interpreter": "node"
+    },
+    {
+      "language": "program",
+      "name": "json2dsv",
+      "version": "3.0.2",
+      "store": "node",
+      "package": "d3-dsv",
+      "relative_path": "node/node_modules/d3-dsv/bin/json2dsv.js",
+      "interpreter": "node"
+    },
+    {
+      "language": "program",
+      "name": "json2tsv",
+      "version": "3.0.2",
+      "store": "node",
+      "package": "d3-dsv",
+      "relative_path": "node/node_modules/d3-dsv/bin/json2dsv.js",
+      "interpreter": "node"
+    },
+    {
+      "language": "program",
+      "name": "json5",
+      "version": "2.2.3",
+      "store": "node",
+      "package": "json5",
+      "relative_path": "node/node_modules/json5/lib/cli.js",
+      "interpreter": "node"
+    },
+    {
+      "language": "program",
+      "name": "jsondiffpatch",
+      "version": "0.7.7",
+      "store": "node",
+      "package": "jsondiffpatch",
+      "relative_path": "node/node_modules/jsondiffpatch/bin/jsondiffpatch.js",
+      "interpreter": "node"
+    },
+    {
+      "language": "program",
+      "name": "jsonpath_ng.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/jsonpath_ng.exe"
+    },
+    {
+      "language": "program",
+      "name": "lsm2bin.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/lsm2bin.exe"
+    },
+    {
+      "language": "program",
+      "name": "macho_dump.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/macho_dump.exe"
+    },
+    {
+      "language": "program",
+      "name": "macho_find.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/macho_find.exe"
+    },
+    {
+      "language": "program",
+      "name": "macho_standalone.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/macho_standalone.exe"
+    },
+    {
+      "language": "program",
+      "name": "magika.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/magika.exe"
+    },
+    {
+      "language": "program",
+      "name": "mammoth",
+      "version": "1.13.1",
+      "store": "node",
+      "package": "mammoth",
+      "relative_path": "node/node_modules/mammoth/bin/mammoth",
+      "interpreter": "node"
+    },
+    {
+      "language": "program",
+      "name": "mammoth.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/mammoth.exe"
+    },
+    {
+      "language": "program",
+      "name": "markdown-it",
+      "version": "15.2.1",
+      "store": "node",
+      "package": "markdown-it",
+      "relative_path": "node/node_modules/markdown-it/bin/markdown-it.mjs",
+      "interpreter": "node"
+    },
+    {
+      "language": "program",
+      "name": "markdown-it.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/markdown-it.exe"
+    },
+    {
+      "language": "program",
+      "name": "markdownify.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/markdownify.exe"
+    },
+    {
+      "language": "program",
+      "name": "marked",
+      "version": "18.4.4",
+      "store": "node",
+      "package": "marked",
+      "relative_path": "node/node_modules/marked/bin/marked.js",
+      "interpreter": "node"
+    },
+    {
+      "language": "program",
+      "name": "markitdown.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/markitdown.exe"
+    },
+    {
+      "language": "program",
+      "name": "mathjs",
+      "version": "15.3.0",
+      "store": "node",
+      "package": "mathjs",
+      "relative_path": "node/node_modules/mathjs/bin/cli.js",
+      "interpreter": "node"
+    },
+    {
+      "language": "program",
+      "name": "meshio.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/meshio.exe"
+    },
+    {
+      "language": "program",
+      "name": "mid3cp.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/mid3cp.exe"
+    },
+    {
+      "language": "program",
+      "name": "mid3iconv.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/mid3iconv.exe"
+    },
+    {
+      "language": "program",
+      "name": "mid3v2.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/mid3v2.exe"
+    },
+    {
+      "language": "program",
+      "name": "moggsplit.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/moggsplit.exe"
+    },
+    {
+      "language": "program",
+      "name": "msg_parser.exe",
+      "relative_path": "python/NativePacks/engineering-72b09e9e0af68ba7/bin/msg_parser.exe"
+    },
+    {
+      "language": "program",
+      "name": "mutagen-inspect.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/mutagen-inspect.exe"
+    },
+    {
+      "language": "program",
+      "name": "mutagen-pony.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/mutagen-pony.exe"
+    },
+    {
+      "language": "program",
+      "name": "nanoid",
+      "version": "6.0.2",
+      "store": "node",
+      "package": "nanoid",
+      "relative_path": "node/node_modules/nanoid/bin/nanoid.js",
+      "interpreter": "node"
+    },
+    {
+      "language": "program",
+      "name": "normalizer.exe",
+      "relative_path": "python/Scripts/normalizer.exe"
+    },
+    {
+      "language": "program",
+      "name": "numpy-config.exe",
+      "relative_path": "python/Scripts/numpy-config.exe"
+    },
+    {
+      "language": "program",
+      "name": "onnxruntime_test.exe",
+      "relative_path": "python/Scripts/onnxruntime_test.exe"
+    },
+    {
+      "language": "program",
+      "name": "ot",
+      "version": "2.0.2",
+      "store": "node",
+      "package": "opentype.js",
+      "relative_path": "node/node_modules/opentype.js/bin/ot",
+      "interpreter": "node"
+    },
+    {
+      "language": "program",
+      "name": "parser",
+      "version": "8.1.9",
+      "store": "node",
+      "package": "@babel/parser",
+      "relative_path": "node/node_modules/@babel/parser/bin/babel-parser.js",
+      "interpreter": "node"
+    },
+    {
+      "language": "program",
+      "name": "pdfplumber.exe",
+      "relative_path": "python/Scripts/pdfplumber.exe"
+    },
+    {
+      "language": "program",
+      "name": "pint-convert.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/pint-convert.exe"
+    },
+    {
+      "language": "program",
+      "name": "pip.exe",
+      "relative_path": "python/Scripts/pip.exe"
+    },
+    {
+      "language": "program",
+      "name": "pip3.12.exe",
+      "relative_path": "python/Scripts/pip3.12.exe"
+    },
+    {
+      "language": "program",
+      "name": "pip3.exe",
+      "relative_path": "python/Scripts/pip3.exe"
+    },
+    {
+      "language": "program",
+      "name": "pixelmatch",
+      "version": "8.0.0",
+      "store": "node",
+      "package": "pixelmatch",
+      "relative_path": "node/node_modules/pixelmatch/bin/pixelmatch",
+      "interpreter": "node"
+    },
+    {
+      "language": "program",
+      "name": "plotly_get_chrome.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/plotly_get_chrome.exe"
+    },
+    {
+      "language": "program",
+      "name": "prettier",
+      "version": "3.10.3",
+      "store": "node",
+      "package": "prettier",
+      "relative_path": "node/node_modules/prettier/bin/prettier.cjs",
+      "interpreter": "node"
+    },
+    {
+      "language": "program",
+      "name": "py.test.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/py.test.exe"
+    },
+    {
+      "language": "program",
+      "name": "py7zr.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/py7zr.exe"
+    },
+    {
+      "language": "program",
+      "name": "pyav.exe",
+      "relative_path": "python/Scripts/pyav.exe"
+    },
+    {
+      "language": "program",
+      "name": "pybabel.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/pybabel.exe"
+    },
+    {
+      "language": "program",
+      "name": "pyftmerge.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/pyftmerge.exe"
+    },
+    {
+      "language": "program",
+      "name": "pyftsubset.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/pyftsubset.exe"
+    },
+    {
+      "language": "program",
+      "name": "pygmentize.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/pygmentize.exe"
+    },
+    {
+      "language": "program",
+      "name": "pymodbus.simulator.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/pymodbus.simulator.exe"
+    },
+    {
+      "language": "program",
+      "name": "pymorphy.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/pymorphy.exe"
+    },
+    {
+      "language": "program",
+      "name": "pymupdf-config.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/pymupdf-config.exe"
+    },
+    {
+      "language": "program",
+      "name": "pymupdf.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/pymupdf.exe"
+    },
+    {
+      "language": "program",
+      "name": "pypdfium2.exe",
+      "relative_path": "python/Scripts/pypdfium2.exe"
+    },
+    {
+      "language": "program",
+      "name": "pyproj.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/pyproj.exe"
+    },
+    {
+      "language": "program",
+      "name": "pyserial-miniterm.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/pyserial-miniterm.exe"
+    },
+    {
+      "language": "program",
+      "name": "pyserial-ports.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/pyserial-ports.exe"
+    },
+    {
+      "language": "program",
+      "name": "pysubs2.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/pysubs2.exe"
+    },
+    {
+      "language": "program",
+      "name": "pytest.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/pytest.exe"
+    },
+    {
+      "language": "program",
+      "name": "python.exe",
+      "relative_path": "python/Scripts/python.exe"
+    },
+    {
+      "language": "program",
+      "name": "pythonw.exe",
+      "relative_path": "python/Scripts/pythonw.exe"
+    },
+    {
+      "language": "program",
+      "name": "qrcode",
+      "version": "1.5.4",
+      "store": "node",
+      "package": "qrcode",
+      "relative_path": "node/node_modules/qrcode/bin/qrcode",
+      "interpreter": "node"
+    },
+    {
+      "language": "program",
+      "name": "rapidocr.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/rapidocr.exe"
+    },
+    {
+      "language": "program",
+      "name": "razdel-ctl.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/razdel-ctl.exe"
+    },
+    {
+      "language": "program",
+      "name": "ruff.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/ruff.exe"
+    },
+    {
+      "language": "program",
+      "name": "segno.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/segno.exe"
+    },
+    {
+      "language": "program",
+      "name": "semver",
+      "version": "7.8.6",
+      "store": "node",
+      "package": "semver",
+      "relative_path": "node/node_modules/semver/bin/semver.js",
+      "interpreter": "node"
+    },
+    {
+      "language": "program",
+      "name": "slugify.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/slugify.exe"
+    },
+    {
+      "language": "program",
+      "name": "sqlformat.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/sqlformat.exe"
+    },
+    {
+      "language": "program",
+      "name": "srt-parser-2",
+      "version": "1.2.5",
+      "store": "node",
+      "package": "srt-parser-2",
+      "relative_path": "node/node_modules/srt-parser-2/bin/index.js",
+      "interpreter": "node"
+    },
+    {
+      "language": "program",
+      "name": "striprtf.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/striprtf.exe"
+    },
+    {
+      "language": "program",
+      "name": "tabulate.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/tabulate.exe"
+    },
+    {
+      "language": "program",
+      "name": "tdmsinfo.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/tdmsinfo.exe"
+    },
+    {
+      "language": "program",
+      "name": "tiff2fsspec.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/tiff2fsspec.exe"
+    },
+    {
+      "language": "program",
+      "name": "tiffcomment.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/tiffcomment.exe"
+    },
+    {
+      "language": "program",
+      "name": "tifffile.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/tifffile.exe"
+    },
+    {
+      "language": "program",
+      "name": "tiny-agents.exe",
+      "relative_path": "python/Scripts/tiny-agents.exe"
+    },
+    {
+      "language": "program",
+      "name": "tldts",
+      "version": "7.6.10",
+      "store": "node",
+      "package": "tldts",
+      "relative_path": "node/node_modules/tldts/bin/cli.js",
+      "interpreter": "node"
+    },
+    {
+      "language": "program",
+      "name": "tqdm.exe",
+      "relative_path": "python/Scripts/tqdm.exe"
+    },
+    {
+      "language": "program",
+      "name": "trafilatura.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/trafilatura.exe"
+    },
+    {
+      "language": "program",
+      "name": "trimesh.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/trimesh.exe"
+    },
+    {
+      "language": "program",
+      "name": "tsc",
+      "version": "7.1.2",
+      "store": "node",
+      "package": "typescript",
+      "relative_path": "node/node_modules/typescript/bin/tsc",
+      "interpreter": "node"
+    },
+    {
+      "language": "program",
+      "name": "tsv2csv",
+      "version": "3.0.2",
+      "store": "node",
+      "package": "d3-dsv",
+      "relative_path": "node/node_modules/d3-dsv/bin/dsv2dsv.js",
+      "interpreter": "node"
+    },
+    {
+      "language": "program",
+      "name": "tsv2json",
+      "version": "3.0.2",
+      "store": "node",
+      "package": "d3-dsv",
+      "relative_path": "node/node_modules/d3-dsv/bin/dsv2json.js",
+      "interpreter": "node"
+    },
+    {
+      "language": "program",
+      "name": "ttx.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/ttx.exe"
+    },
+    {
+      "language": "program",
+      "name": "unidiff.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/unidiff.exe"
+    },
+    {
+      "language": "program",
+      "name": "watchmedo.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/watchmedo.exe"
+    },
+    {
+      "language": "program",
+      "name": "webvtt.exe",
+      "relative_path": "python/NativePacks/analysis-5deee3a5ee5fdc95/bin/webvtt.exe"
+    },
+    {
+      "language": "program",
+      "name": "yaml",
+      "version": "2.9.1",
+      "store": "node",
+      "package": "yaml",
+      "relative_path": "node/node_modules/yaml/bin.mjs",
+      "interpreter": "node"
+    }
+  ]
+}
