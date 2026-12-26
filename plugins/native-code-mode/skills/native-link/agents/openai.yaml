@@ -1,0 +1,7 @@
+interface:
+  display_name: "Связать с плагином"
+  short_description: "Вызвать другой MCP и передать данные в Native"
+  default_prompt: "Свяжи через $native-link Native с Win+Tab и покажи номера тестовых столов."
+
+policy:
+  allow_implicit_invocation: false

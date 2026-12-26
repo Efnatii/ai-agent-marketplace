@@ -1,0 +1,362 @@
+{
+  "node": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+  "inventory": "6d6dd65baa997cec0ea4d65af2a890ea5a680aee4863d9444219222bcf1469d1",
+  "suite": {
+    "architecture": {
+      "summary": {
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "file": "07292f3c27cb2fc1ade2999801dc0192b4097b530d0ffa72df0c9d8d2ffbd190",
+      "cases": [
+        "00 · modern and compatibility manifests select the very same server and version",
+        "01 · all ESM imports resolve, no third-party runtime import or cycle",
+        "02 · routing preserves arguments, identity, code and metadata without interpreter nesting",
+        "03 · ambiguous input, unrecognized script or disguised interpreter fails before spawn",
+        "04 · job controls cannot be mistaken for code or a new interpreter",
+        "05 · Codex path does not manufacture, alter or elevate profiles",
+        "06 · persistent identity differs by thread, session, working directory, rights and launcher",
+        "07 · only a verified child ID can link a native request to its Code Mode cell",
+        "08 · old resources do not spawn historical WebViews on resume",
+        "09 · split Unicode code points are never converted to replacement characters",
+        "10 · host display names are never accepted as a task description",
+        "11 · sensitive arg values and search strings are excluded from process summaries"
+      ],
+      "ok": true
+    },
+    "contract": {
+      "summary": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "file": "37d175425e93d4a94c31dfdc55c0ced8589f2f7f2ba3681ba204f0082750d804",
+      "cases": [
+        "session rules in the advertised tool include cwd, interpreter and script limits",
+        "Жизненный цикл · исход отмены отделён от результата отменённого процесса",
+        "12 · separate external homes, mixed case, same prefix, dot prefix and roots",
+        "13 · installed label comes from both the enabled receipt and the matching entry",
+        "14 · exactly one matching compiled script, same bytes as the served resource",
+        "15 · full 32 KiB page follows a short display excerpt, without a second logical page",
+        "16 · no coalescing for genuine subsequent data, cancellation, another source, user text or a broken cursor",
+        "17 · a settled group gets a collective caption, only for complete and consecutive reads",
+        "18 · shared-connection caps never evict a live kernel or charge other chats to a single owner",
+        "19 · reserve embedded image geometry with a bounded read and reject unusable headers"
+      ],
+      "ok": true
+    },
+    "node-input": {
+      "summary": {
+        "tests": 27,
+        "pass": 27,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "file": "a6c0fd9246aa13e7028b7f13ed445c228f0089dd1569091a9118d9243c8d0edf",
+      "cases": [
+        "one revision, one logical call, new RPC id, narrowed profile and original transfer snapshot",
+        "reject rpc without taking the real continuation",
+        "reject state without taking the real continuation",
+        "reject wrongType without taking the real continuation",
+        "reject code without taking the real continuation",
+        "reject ref without taking the real continuation",
+        "reject thread without taking the real continuation",
+        "reject rights without taking the real continuation",
+        "reject session without taking the real continuation",
+        "reject lease without taking the real continuation",
+        "reject cell without taking the real continuation",
+        "reject call without taking the real continuation",
+        "reject missing without taking the real continuation",
+        "reject extra without taking the real continuation",
+        "reject empty without taking the real continuation",
+        "reject values without taking the real continuation",
+        "two successive questions preserve one prepared revision",
+        "out-of-order parallel same-title calls keep their respective worker",
+        "discard replaced exactly once",
+        "discard disconnect exactly once",
+        "discard expired exactly once",
+        "discard closed exactly once",
+        "discard noKernel exactly once",
+        "discard newEpoch exactly once",
+        "discard cancelled exactly once",
+        "bounded retention, no state collision and no use of missing authorization",
+        "real MCP formatter passes the question unchanged. Only the terminal message is an outcome"
+      ],
+      "ok": true
+    },
+    "source-edits": {
+      "summary": {
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "file": "0a925c3fd6066a6b38398011fc586c6616cb04e609607b398886f791ca281de3",
+      "cases": [
+        "Report changes only the verified source block and retains output verbatim",
+        "Reopened tabs restore that item, including failed edits, without following a newer head",
+        "Original coordinates, disjoint, adjacent and unordered edits",
+        "No implicit retry, overlapping or out-of-bounds edit",
+        "Equivalence to a line-array reference including empty, Cyrillic and long rows",
+        "Immutable parent, stale update, fork, rollback to named ancestor and rerun",
+        "Isolation by actual permission scope and reopening the same store",
+        "Raw arguments, transfer flags and commands cannot hitch a ride",
+        "No forced re-execution when storage cannot commit",
+        "A scoped widget can recover exactly the selected source across reconnects, without running it",
+        "An expired parent cannot be replaced by reusing its alias in a different branch",
+        "Bounded index, stable cursors, expiration and refused stale references"
+      ],
+      "ok": true
+    },
+    "lifecycle": {
+      "summary": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "file": "25fd2abbec678f0162327ef798dff916e2370cfb8e1c93a185300b4e67ea27f0",
+      "cases": [
+        "Warm sessions are separate from job slots and respect memory pressure",
+        "Typed exchange rejects ambiguity, accessors, hidden data and invalid frames",
+        "A published value is immutable to consumers, has a version and a bounded lifetime",
+        "Exchange quotas reject excess data without dropping earlier entries or leaking values",
+        "Срок бездействия и отказ REPL до исполнения",
+        "Ожидание, ошибка и восстановление вкладок · отдельные вызовы",
+        "Ожидание, ошибка и восстановление вкладок · разные ячейки",
+        "Ожидание, ошибка и восстановление вкладок · одна ячейка",
+        "Ожидание, ошибка и восстановление вкладок · прямая ошибка после ячейки",
+        "Ожидание, ошибка и восстановление вкладок · ошибка ячейки после прямого вызова"
+      ],
+      "ok": true
+    },
+    "continuations": {
+      "summary": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "file": "71f5a1d436815b7d1f2a4d3cfe182ceb794e3e8c6e4ec10bf4a7dd70fe12fd04",
+      "cases": [
+        "Пятая операция после ожидания присутствует в живом и вновь открытом чате",
+        "Две обычные зависимые операции сохраняют порядок, уникальные ID и одинаковые заголовки",
+        "Именованная проверка незавершённого процесса видна, пустой опрос не дублирует вкладки",
+        "Соседние ячейки остаются разными пакетами",
+        "Одновременные результаты не превращаются в последовательные дубли",
+        "История событий остаётся ограниченной при длинной цепочке",
+        "Дополнительный длинный результат сохраняет точный указатель, исходник не обрезается",
+        "Старый журнал восстанавливает точные ссылки, а не текст совпавшего заголовка"
+      ],
+      "ok": true
+    },
+    "first-failure": {
+      "summary": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "file": "62dffc5febcce067617b212d7bae5bd2d2b35521989730c37a2a1cd82a0a1174",
+      "cases": [
+        "Первый отказ · таймаут",
+        "Первый отказ · запуск недоступен",
+        "Первый отказ · сбой транспорта",
+        "Два параллельных отказа остаются двумя вкладками после одного чтения",
+        "Смешанный пакет получает только один виджет от успешной ветки",
+        "Права изменились между вызовами одной ячейки",
+        "Первый отказ ожидания с неизвестным job_id имеет отдельную вкладку"
+      ],
+      "ok": true
+    },
+    "efficiency": {
+      "summary": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "file": "d964fe83d936672eb4a9d7ff0078063e466539df6436276c3a49372a8f109ddb",
+      "cases": [
+        "admission is FIFO even if late preparation would finish first",
+        "a pending dispatch does not block a separate thread, language, environment, folder or session",
+        "a stale release callback cannot clear its successor",
+        "only the explicitly linked source of this RAW result can back a revision",
+        "record layout preserves long numbers, duplicate keys, escapes and quoted symbols",
+        "PowerShell diagnostic needs an exact, localized first-line match",
+        "default transport keeps host widgets and uses the advertised live limits",
+        "cached SQLite connections preserve scope, expiry and cold reopening",
+        "warm handles still validate file identity and SQLite sidecars before use",
+        "a write lock is visible to the caller and a subsequent write succeeds",
+        "a failed edit transaction has no partial version and never poisons the following edit"
+      ],
+      "ok": true
+    },
+    "input-reuse": {
+      "summary": {
+        "tests": 14,
+        "pass": 14,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "file": "ce2c138ee4e5a858a18d9c6f1f9706d7ddb1f029e516007e03642b57d96931e5",
+      "cases": [
+        "direct inputs are typed fresh data, never source or a shared variable",
+        "version maps load only requested snapshots and allow a pinned subset",
+        "version and duplicate checks reject before dispatch",
+        "a stale queued snapshot never executes, simultaneous writers cannot overwrite",
+        "a pending result cannot be read and profile boundaries invalidate its publication",
+        "history records only schema names and rerun retains source, title, version and branch",
+        "history searches metadata only, with Unicode matching and stable pagination across sparse results",
+        "history lookup in another scope cannot expose a program by its metadata",
+        "a rejected edit cannot change the branch or consume a revision name",
+        "fork and rollback without running carry only reusable binding names",
+        "short and empty streams never need a scratch directory, even at the exact limit",
+        "concurrent streams spill independently and share one exclusive scratch directory",
+        "partial writes preserve byte offsets, zero writes fail loudly and owned files are closed",
+        "failure opening a spill file never unlinks another file or reports success"
+      ],
+      "ok": true
+    },
+    "archive-accounting": {
+      "summary": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "file": "1d3270c63b64eace4b53fe78a2e91236b0bf654e238bc0fe3398c2024c7f5bf6",
+      "cases": [
+        "one warm scan for 96 writes, no additional SQL state or schema",
+        "a history at capacity counts entries, excluding grants, raw views and continuation pages",
+        "a second owner on the same database cannot oversubscribe or see the other 15 records",
+        "expiry of an earlier deadline added later and raw-index-only expiry both invalidate",
+        "new child process fills remaining report quota, restores space and respects 16 KiB pages",
+        "rollback after an early page insert leaves the exact previous quota and can retry",
+        "per-stream ranges, card ownership, grants and zero-byte jobs count correctly",
+        "concurrent lock, rollback and unique conflict leave the store reusable",
+        "a clean idle reopen and non-reused connections agree at the expiry boundary",
+        "triggers that add extra local writes invalidate the total on that connection",
+        "disk I/O failure before commit preserves prior bytes and detects retry"
+      ],
+      "ok": true
+    },
+    "source-capacity": {
+      "summary": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "file": "a5f3ecdd9f477a4fb9e4de0fac07eb7ef02f5abea773c8ee0790d7a3284a0e7e",
+      "cases": [
+        "fast path skips byte scans only while the physical bound suffices",
+        "per-owner eviction is independent of global order and oldest among different owners",
+        "near 24 MiB use the exact BLOB lengths and keep the maximal newest suffix",
+        "the exact 24 MiB boundary and a one-byte overflow retain the expected prefix",
+        "rollback, expiry, a second writer, and a locked database do not publish phantom rows"
+      ],
+      "ok": true
+    },
+    "value-parts": {
+      "summary": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "file": "5e7c52c43e95124ec5b28d417b3e9330bfb5e669b3e2606ddf6e68584f93bfa0",
+      "cases": [
+        "put is atomic on collisions, capacity, bad data, pending writes and replacement",
+        "scope capacity is accounted on the canonical typed tree, including the last member",
+        "exact paths, aliases, empty slices and zero-like fields are data",
+        "literal object names are safe at the store boundary",
+        "invalid or ambiguous selections never fall back to the complete value",
+        "select small parts across oversized aggregate inputs without charging the source twice",
+        "byte slices and exact integers remain native. JSON never silently changes types",
+        "integer columns are compact only in the kernel transport and never reused by reference",
+        "reserving one name never revives a stale scope or a queued version",
+        "concurrent input commit wins over late capture and keeps its content",
+        "source replay keeps required aliases only, revalidates pins, never advances a failed revision"
+      ],
+      "ok": true
+    },
+    "batch-observation": {
+      "summary": {
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "file": "f290c61bd877a68ea2d836bf63063dfdbc00a212fb4ed645d9fd55125ec7f772",
+      "cases": [
+        "any and all observe the same live promises with one shared deadline",
+        "10,000 cancelled observers retain only one completion listener on each job",
+        "a mixed result preserves order and every branch but no payload or command",
+        "controls are unambiguously routed even when launch fields are present",
+        "recorded ranges require the requested tail, exact limit and consistent total",
+        "short streams grow predictably, notify once and keep no 12 KB slab per message",
+        "streamed job rollbacks preserve earlier grants and never accept holes",
+        "concurrent writer verifies both hash and byte count; scratch handles remain owned",
+        "find returns bounded, literal Unicode rows with a resumable cursor and original line numbers",
+        "diff uses the immutable parent and child coordinates through inserts, edits and rollback",
+        "a single medium job yields before opening the transaction and preserves both streams",
+        "overlapping medium writes do not stage unbounded encrypted copies on the main thread"
+      ],
+      "ok": true
+    },
+    "package-catalog": {
+      "summary": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "file": "23c5804b212f1c67e7bced9c4e284cb6e5bd2af31b007dfbe26e82772ae4cf86",
+      "cases": [
+        "catalog only accepts declarative reads and checks caller first",
+        "the catalog follows actual local installs and fixed manager bytes only",
+        "new packages show up without a guide and never execute project text",
+        "stable pages skip malformed manifests, incorrect names, oversized entries and links",
+        "Python respects site order, never executes .pth and ignores paths outside NativePacks",
+        "engineering and document queries rank relevant tools, disambiguate JS and retain other runtimes",
+        "exports-only Bun dependencies use the installed store, not auto-install",
+        "programs resolve actual JS entry points without a .cmd invocation or path escape"
+      ],
+      "ok": true
+    }
+  },
+  "label": "release119",
+  "passed": true
+}

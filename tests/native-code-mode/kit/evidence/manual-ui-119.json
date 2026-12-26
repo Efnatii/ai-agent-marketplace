@@ -1,0 +1,55 @@
+{
+  "html": "a294884c3f245d86ddda7d90cac115c512216a99a6014245931727873b0e49c2",
+  "source": "63d1256e24e36307bc4af7d3b382aaae43bb08ba322df247606c07869ca445de",
+  "requests": [],
+  "errors": [],
+  "cases": [
+    {
+      "width": 1366,
+      "height": 820,
+      "shots": {
+        "commands": "63a26cb35775041a22c4b982b3252f189c060bc323617db9f95afa63b8f7afd7",
+        "library": "b6d6e99f6011d7d0d5b5bbddc7d56bb1939d6698b7c31419b14f39d8a403108a",
+        "screen-3": "374b20d37bac79e020bf8e2dfbc6b48f611a714fd112f0359b6e8f6415ccac29",
+        "screen-9": "d49fcfff9cd5c9905f2e1cfec7cd6ab3c20ceeddf49e644537babc5671ef832e",
+        "archive": "ee6ca685d7ea9a483ea0b23a55558708bbec45d4dcafc8c24cdc0459109c30d6"
+      },
+      "frames": 28,
+      "commands": 10,
+      "stats": 7,
+      "checks": 51
+    },
+    {
+      "width": 935,
+      "height": 720,
+      "shots": {
+        "commands": "c3b7280bdcec336b7e4450813c7dfe8595d53240c13b3a7f4b0b3c1ca4141b02",
+        "library": "7ec76e0d05ee7ecd8ad4182bbb9855675366a8aedd4dac22aab8d3cb3ae49242",
+        "screen-3": "fa54f61b8b70915004d5b362d5a062760bb98ca4f42d077861daa46cef08d128",
+        "screen-9": "d6dab783046ad1a255b0723b15a12e15cdc8121ccefce2f53fac5e1b93bf5d48",
+        "archive": "c9556632acac49bdafa69292d3085afe9c81bb7eb5ee8c5e2dcee91a81c22c39"
+      },
+      "frames": 28,
+      "commands": 10,
+      "stats": 7,
+      "checks": 51
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "shots": {
+        "commands": "aafc316e436288287697a68a2bc2ab58b7bbd0e498e11566065a99bb892db390",
+        "library": "979593cc10548fd31a24d6ae31ce12e9a8f903cbe472f7725022a3569b96b920",
+        "screen-3": "a0e2f1e65e14f93c6c8e42bb25ddfe2aa23feea912e1f1f2bb29fb01e7f53b76",
+        "screen-9": "389e9401e30763c22e1f840789e3a6772bc5f35654612dff98c204aa1bf21df2",
+        "archive": "0172e009f7c29d69653a7aeedbbfcbb211a7a02a19ef3266e342143de1b819fb"
+      },
+      "frames": 28,
+      "commands": 10,
+      "stats": 7,
+      "checks": 51
+    }
+  ],
+  "browser": "160.0.8195.19",
+  "ok": true
+}

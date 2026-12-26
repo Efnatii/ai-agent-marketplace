@@ -1,0 +1,83 @@
+{
+  "inventory": "6d6dd65baa997cec0ea4d65af2a890ea5a680aee4863d9444219222bcf1469d1",
+  "configBefore": "23e448370dfc372c09a88f2726270fc937f5992abc96b3d62825a73d0c09b1c5",
+  "main": "a473adf1431551338c781b4143a8bf913b5026b76edd6fcd2589c3c50c29c3b8",
+  "progress": [
+    {
+      "action": "start",
+      "config": "23e448370dfc372c09a88f2726270fc937f5992abc96b3d62825a73d0c09b1c5",
+      "at": 1798294522.4421523,
+      "version": "1.0.18",
+      "engine": "native-0f09a30e681bd83c",
+      "registered": 1,
+      "verified": 93,
+      "entryHash": "a6d28862ae4abe5fea90d070b15a53b5aaa088eb437b4ccfab84d0c5540196bb",
+      "sourceHash": "f7113988e526261c42458858f26b13c8d518a6245483fafea46c7b1be29993e7",
+      "alias": false,
+      "prefix": [
+        "--max-semi-space-size=8"
+      ]
+    },
+    {
+      "action": "upgrade",
+      "config": "c804eb8d6f5eba6545fce6378a7de5ec667e0679c89fd3cd79032d836f99fac4",
+      "at": 1798294531.9387193,
+      "version": "1.0.19",
+      "engine": "native-e2183f1191b2d713",
+      "registered": 1,
+      "verified": 125,
+      "entryHash": "e21e59a615608af6ccbb86fd8bbf9a26512f7c47b344c279c2dbe26d2d92b3dd",
+      "sourceHash": "6d6dd65baa997cec0ea4d65af2a890ea5a680aee4863d9444219222bcf1469d1",
+      "alias": false,
+      "prefix": [
+        "--max-semi-space-size=8"
+      ]
+    },
+    {
+      "action": "idempotence",
+      "config": "c804eb8d6f5eba6545fce6378a7de5ec667e0679c89fd3cd79032d836f99fac4",
+      "at": 1798294534.7058594,
+      "version": "1.0.19",
+      "engine": "native-e2183f1191b2d713",
+      "registered": 1,
+      "verified": 125,
+      "entryHash": "e21e59a615608af6ccbb86fd8bbf9a26512f7c47b344c279c2dbe26d2d92b3dd",
+      "sourceHash": "6d6dd65baa997cec0ea4d65af2a890ea5a680aee4863d9444219222bcf1469d1",
+      "alias": false,
+      "prefix": [
+        "--max-semi-space-size=8"
+      ]
+    },
+    {
+      "action": "rollback",
+      "config": "23e448370dfc372c09a88f2726270fc937f5992abc96b3d62825a73d0c09b1c5",
+      "at": 1798294539.0739996,
+      "version": "1.0.18",
+      "engine": "native-0f09a30e681bd83c",
+      "registered": 1,
+      "verified": 93,
+      "entryHash": "a6d28862ae4abe5fea90d070b15a53b5aaa088eb437b4ccfab84d0c5540196bb",
+      "sourceHash": "f7113988e526261c42458858f26b13c8d518a6245483fafea46c7b1be29993e7",
+      "alias": false,
+      "prefix": [
+        "--max-semi-space-size=8"
+      ]
+    },
+    {
+      "action": "candidate",
+      "config": "c804eb8d6f5eba6545fce6378a7de5ec667e0679c89fd3cd79032d836f99fac4",
+      "at": 1798294544.7155445,
+      "version": "1.0.19",
+      "engine": "native-e2183f1191b2d713",
+      "registered": 1,
+      "verified": 125,
+      "entryHash": "e21e59a615608af6ccbb86fd8bbf9a26512f7c47b344c279c2dbe26d2d92b3dd",
+      "sourceHash": "6d6dd65baa997cec0ea4d65af2a890ea5a680aee4863d9444219222bcf1469d1",
+      "alias": false,
+      "prefix": [
+        "--max-semi-space-size=8"
+      ]
+    }
+  ],
+  "complete": true
+}

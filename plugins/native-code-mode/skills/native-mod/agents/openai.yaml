@@ -1,0 +1,7 @@
+interface:
+  display_name: "Подключить модуль"
+  short_description: "Добавить модуль, мод или макрос в нужном проекте"
+  default_prompt: "Подключи через $native-mod мой модуль к Native и проверь вызов функции."
+
+policy:
+  allow_implicit_invocation: false

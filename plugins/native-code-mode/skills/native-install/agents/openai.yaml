@@ -1,0 +1,7 @@
+interface:
+  display_name: "Установить библиотеку"
+  short_description: "Установка и проверка пакета в выбранной среде"
+  default_prompt: "Поставь через $native-install пакет для чтения Excel в Python."
+
+policy:
+  allow_implicit_invocation: false

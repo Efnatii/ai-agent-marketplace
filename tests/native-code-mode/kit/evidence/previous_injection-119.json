@@ -1,0 +1,252 @@
+{
+  "inventory": "128edf01bd5f9eeae0192c21c1d07160e62062eef87199aa13117b0a54b7d52a",
+  "model_requests": 0,
+  "rows": [
+    {
+      "key": "baseline",
+      "received": [],
+      "input_bytes": 20430,
+      "summary_names": 1,
+      "body": {},
+      "operations": [],
+      "selected": false,
+      "reply_count": 0
+    },
+    {
+      "key": "native-edit",
+      "received": [
+        "native-edit"
+      ],
+      "input_bytes": 22786,
+      "summary_names": 2,
+      "body": {
+        "native-edit": {
+          "full": true,
+          "lines": 3,
+          "matched": 3,
+          "missing": []
+        }
+      },
+      "operations": [],
+      "selected": true,
+      "reply_count": 0
+    },
+    {
+      "key": "native-env",
+      "received": [
+        "native-env"
+      ],
+      "input_bytes": 23110,
+      "summary_names": 2,
+      "body": {
+        "native-env": {
+          "full": true,
+          "lines": 3,
+          "matched": 3,
+          "missing": []
+        }
+      },
+      "operations": [],
+      "selected": true,
+      "reply_count": 0
+    },
+    {
+      "key": "native-execution",
+      "received": [
+        "native-execution"
+      ],
+      "input_bytes": 28965,
+      "summary_names": 1,
+      "body": {
+        "native-execution": {
+          "full": false,
+          "lines": 43,
+          "matched": 16,
+          "missing": [
+            38,
+            42,
+            44,
+            46,
+            48,
+            50,
+            52,
+            54,
+            58,
+            60,
+            61,
+            62,
+            63,
+            65,
+            67,
+            69,
+            70,
+            71,
+            73,
+            77,
+            79,
+            81,
+            83,
+            85,
+            86,
+            87,
+            89
+          ]
+        }
+      },
+      "operations": [],
+      "selected": true,
+      "reply_count": 0
+    },
+    {
+      "key": "native-find",
+      "received": [
+        "native-find"
+      ],
+      "input_bytes": 22797,
+      "summary_names": 2,
+      "body": {
+        "native-find": {
+          "full": true,
+          "lines": 3,
+          "matched": 3,
+          "missing": []
+        }
+      },
+      "operations": [
+        {
+          "call": "js",
+          "status": "completed"
+        }
+      ],
+      "selected": true,
+      "reply_count": 1,
+      "response": "[[{\"type\":\"input_text\",\"text\":\"Script completed\\nWall time 0.1 seconds\\nOutput:\\n\"},{\"type\":\"input_text\",\"text\":\"{\\\"success\\\":true,\\\"inventory\\\":true}\"}]]"
+    },
+    {
+      "key": "native-install",
+      "received": [
+        "native-install"
+      ],
+      "input_bytes": 25354,
+      "summary_names": 2,
+      "body": {
+        "native-install": {
+          "full": true,
+          "lines": 5,
+          "matched": 5,
+          "missing": []
+        }
+      },
+      "operations": [],
+      "selected": true,
+      "reply_count": 0
+    },
+    {
+      "key": "native-jobs",
+      "received": [
+        "native-jobs"
+      ],
+      "input_bytes": 22743,
+      "summary_names": 2,
+      "body": {
+        "native-jobs": {
+          "full": true,
+          "lines": 3,
+          "matched": 3,
+          "missing": []
+        }
+      },
+      "operations": [],
+      "selected": true,
+      "reply_count": 0
+    },
+    {
+      "key": "native-link",
+      "received": [
+        "native-link"
+      ],
+      "input_bytes": 23502,
+      "summary_names": 2,
+      "body": {
+        "native-link": {
+          "full": true,
+          "lines": 4,
+          "matched": 4,
+          "missing": []
+        }
+      },
+      "operations": [],
+      "selected": true,
+      "reply_count": 0
+    },
+    {
+      "key": "native-mod",
+      "received": [
+        "native-mod"
+      ],
+      "input_bytes": 23444,
+      "summary_names": 3,
+      "body": {
+        "native-mod": {
+          "full": true,
+          "lines": 3,
+          "matched": 3,
+          "missing": []
+        }
+      },
+      "operations": [],
+      "selected": true,
+      "reply_count": 0
+    },
+    {
+      "key": "native-read",
+      "received": [
+        "native-read"
+      ],
+      "input_bytes": 23256,
+      "summary_names": 2,
+      "body": {
+        "native-read": {
+          "full": true,
+          "lines": 5,
+          "matched": 5,
+          "missing": []
+        }
+      },
+      "operations": [],
+      "selected": true,
+      "reply_count": 0
+    },
+    {
+      "key": "native-settings",
+      "received": [
+        "native-settings"
+      ],
+      "input_bytes": 22245,
+      "summary_names": 2,
+      "body": {
+        "native-settings": {
+          "full": true,
+          "lines": 2,
+          "matched": 2,
+          "missing": []
+        }
+      },
+      "operations": [
+        {
+          "call": "native_settings",
+          "status": "completed"
+        }
+      ],
+      "selected": true,
+      "reply_count": 1,
+      "response": "[[{\"type\":\"input_text\",\"text\":\"Script completed\\nWall time 0.0 seconds\\nOutput:\\n\"},{\"type\":\"input_text\",\"text\":\"{\\\"success\\\":true,\\\"blocks\\\":1}\"}]]"
+    }
+  ],
+  "engine": "Codex App Server",
+  "model": "local response fixture",
+  "app": "native_release_check/0.179.0-alpha.5.1",
+  "unchanged": true,
+  "calls": 13,
+  "failures": []
+}

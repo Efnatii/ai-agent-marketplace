@@ -1,0 +1,7 @@
+interface:
+  display_name: "Открыть настройки"
+  short_description: "Показать настройки и предпросмотр Native"
+  default_prompt: "Открой $native-settings и покажи настройки Native."
+
+policy:
+  allow_implicit_invocation: false

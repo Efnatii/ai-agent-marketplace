@@ -1,0 +1,196 @@
+{
+  "engine": "native-e2183f1191b2d713",
+  "externalRequests": 0,
+  "versions": {
+    "node": "f0fc08dd6206ed72f0dd73785ebc9b8596ab8296e0561ebbbddc4d3b4cb735e3",
+    "bun": "f0fc08dd6206ed72f0dd73785ebc9b8596ab8296e0561ebbbddc4d3b4cb735e3",
+    "python": "d72b04b62268107ebf44d35a17be7e874ef9d452c332a96b58985db970bd316f",
+    "powershell": "6ddf39aceb456f9d2b480a2fbe17f52f7fcbceaca48caf14b8c32e6ec509f3a2"
+  },
+  "policy": {
+    "sandbox": "dangerFullAccess",
+    "approval": "never"
+  },
+  "client": "native_release_check/0.179.0-alpha.5.1",
+  "calls": [
+    {
+      "label": "Поставить четыре локальных пакета и подтвердить появление в каталоге",
+      "steps": [
+        [
+          "native_js",
+          "js",
+          "completed"
+        ],
+        [
+          "native_js",
+          "js",
+          "completed"
+        ],
+        [
+          "native_js",
+          "js",
+          "completed"
+        ],
+        [
+          "native_js",
+          "js",
+          "completed"
+        ],
+        [
+          "native_js",
+          "js",
+          "completed"
+        ],
+        [
+          "native_js",
+          "js",
+          "completed"
+        ],
+        [
+          "native_js",
+          "js",
+          "completed"
+        ],
+        [
+          "native_js",
+          "js",
+          "completed"
+        ],
+        [
+          "native_js",
+          "js",
+          "completed"
+        ],
+        [
+          "native_js",
+          "js",
+          "completed"
+        ],
+        [
+          "native_js",
+          "js",
+          "completed"
+        ],
+        [
+          "native_js",
+          "js",
+          "completed"
+        ]
+      ],
+      "ms": 12612.6066,
+      "input": "41d20e18c4c782a89327298a9424a4ebe1ed37368f0f60f155a04de2a50c17b0",
+      "output": "ee5717af68fdf539bda03c20668ccb928c0e641e6a6e6997dce27d57d7955b52"
+    },
+    {
+      "label": "Проверить работу новых функций",
+      "steps": [
+        [
+          "native_js",
+          "js",
+          "completed"
+        ],
+        [
+          "native_js",
+          "js",
+          "completed"
+        ],
+        [
+          "native_js",
+          "js",
+          "completed"
+        ],
+        [
+          "native_js",
+          "js",
+          "completed"
+        ]
+      ],
+      "ms": 1111.7936,
+      "input": "15908ec40a8f14f10dd9739f4625754b8a4f2c6d12d4799d533caa9b3a313512",
+      "output": "99b31af675ba640354d06a7fc0050b7943b89fcfefcd09571db91fec3dc65595"
+    },
+    {
+      "label": "Переиспользовать состояние каждой среды",
+      "steps": [
+        [
+          "native_js",
+          "js",
+          "completed"
+        ],
+        [
+          "native_js",
+          "js",
+          "completed"
+        ],
+        [
+          "native_js",
+          "js",
+          "completed"
+        ],
+        [
+          "native_js",
+          "js",
+          "completed"
+        ]
+      ],
+      "ms": 103.4512,
+      "input": "8ce17a372dfd6d210910e1bfb5cbbf35810153a9dce8b50f7180530241b6f898",
+      "output": "d27cb6901df748d0245d0914ebe1ba88ae3e386049dd06774b02f506cbd3597d"
+    }
+  ],
+  "installed": {
+    "node": {
+      "before": 0,
+      "exit": 0,
+      "after": [
+        [
+          "nativeproofb19",
+          "1.0.0"
+        ]
+      ]
+    },
+    "bun": {
+      "before": 0,
+      "exit": 0,
+      "after": [
+        [
+          "nativeproofb19",
+          "1.0.0"
+        ]
+      ]
+    },
+    "python": {
+      "before": 0,
+      "exit": 0,
+      "after": [
+        [
+          "nativeproofb19",
+          "1.0.0"
+        ]
+      ]
+    },
+    "powershell": {
+      "before": 0,
+      "exit": 0,
+      "after": [
+        [
+          "nativeproofb19",
+          "1.0.0"
+        ]
+      ]
+    }
+  },
+  "result0": {
+    "node": "42",
+    "python": "42",
+    "powershell": "42",
+    "bun": "42"
+  },
+  "result1": {
+    "node": "49",
+    "python": "49",
+    "powershell": "49",
+    "bun": "49"
+  },
+  "ok": true
+}

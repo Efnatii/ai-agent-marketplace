@@ -44,7 +44,8 @@ const save=()=>writeFile(join(output,'result.json'),JSON.stringify(report,null,2
 try{
   await rpc('initialize',{protocolVersion:'2025-06-18',capabilities:{},clientInfo:{name:'native-acceptance',version:'1'}});
   rpc('notifications/initialized',{},true);
-  const reuse=process.argv.includes('--values')?await import('./values-widget.mjs'):
+  const reuse=process.argv.includes('--observations')?await import('./observations-widget.mjs'):
+    process.argv.includes('--values')?await import('./values-widget.mjs'):
     process.argv.includes('--reuse')?await import('./reuse-widget.mjs'):null;
   const args=reuse?reuse.start():{title:'Получить контрольное значение',language:'python',code:'print(42)',output_format:'report',yield_after_ms:9500};
   const good=await run(args);

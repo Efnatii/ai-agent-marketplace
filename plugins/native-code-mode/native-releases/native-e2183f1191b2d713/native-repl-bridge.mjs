@@ -1,0 +1,402 @@
+// Compatibility for the native Windows drive-root permission serialization bug.
+// Runs the stock Node REPL. Only narrows a drive-root write grant to its existing
+// non-symlink children. All other policy fields and read/deny rules are preserved.
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import os from 'node:os';
+import { createNodePool } from './native-node-pool.mjs';
+import { createInputRounds, inputContinuation, originalInput } from './native-node-input.mjs';
+import { createValueStore } from './native-shared-values.mjs';
+import readline from 'node:readline';
+import { nativePresentation, wireNativeReply } from './native-repl-presentation.mjs';
+import { requestCodeModeParent } from './native-code-mode-parent.mjs';
+import { nodeProcessReceiptChannel } from './native-node-receipt-host.mjs';
+import { resolveNativeDesktop, prepareNativeTemp, isolateNodeKernelAssets } from './native-repl-runtime.mjs';
+
+import { authority, executionTitle, nativeExecution, rejectedExecution } from './native-execution.mjs';
+import { catalogReply } from './native-package-catalog.mjs';
+import { nativePackages } from './native-package-layout.mjs';
+import { inlineLanguageInvocation, transferFields } from './native-inline-routing.mjs';
+import { prepareRevision } from './native-source-edits.mjs';
+import { retainedOutput } from './native-retained-output.mjs';
+import {createArchiveWriter} from './native-archive-writer.mjs';
+import { attachReportView, attachRawView, beginExecutionView, isLegacyExecutionView, rawViewResource } from './native-raw-view.mjs';
+import { nativeSettings } from './native-settings.mjs';
+import { latestExecutionViews, latestWaveTool } from './native-latest-view.mjs';
+import { authorityBoundary, usesNativeWidgets, localRuntimeInfo } from './agent-permissions.mjs';
+import { IDLE_MS } from './native-language-sessions.mjs';
+
+const codexHome = process.env.CODEX_HOME || path.join(os.homedir(), '.codex');
+const releaseDirectory = path.basename(import.meta.dirname);
+const release = path.basename(path.dirname(import.meta.dirname)) === 'native-releases'
+  && /^native-[a-z\d.-]+$/i.test(releaseDirectory) ? releaseDirectory : undefined;
+const storageRoot=path.join(codexHome, 'code-mode', 'native-tmp');
+const retained = retainedOutput(storageRoot, Date.now, {reuseMs:1500});
+const settings = nativeSettings(codexHome, retained, release,
+  (scope, thread, id, options) => execution.readSettledJob(scope, thread, id, options),
+  (scope, id, exactScope) => execution.readJobStatus(scope, id, exactScope),
+  (scope, ids, exactScope) => execution.watchJobs(scope, ids, exactScope));
+const preferredFormat = () => settings.presentation().default_format;
+const [packages, { nativeExecutable, environment: nativeEnvironment, desktopPipe }] = await Promise.all([
+  nativePackages(path.join(codexHome, 'packages', 'native')),
+  resolveNativeDesktop(codexHome, process.argv[2] ?? '--registered-desktop-runtime', process.env),
+]);
+const exchange=createValueStore();
+const nodeLocalOptions=['session_id',...Object.keys(transferFields)];
+const execution = nativeExecution({
+  exchange,
+  configured: {
+    js: nativeEnvironment.NODE_REPL_NODE_PATH ?? path.join(path.dirname(nativeExecutable), 'node.exe'),
+    bun: packages?.bun ?? path.join(import.meta.dirname, 'bun.exe'),
+    ...(packages && { python: packages.python }),
+  },
+  packages,
+  retained,
+  archiveWriter:createArchiveWriter(storageRoot,undefined,retained),
+  previewLineCount: () => settings.presentation().preview_lines,
+  preferredFormat,
+});
+const addedNames = new Set(['python', 'powershell', 'bun', 'exec_wait', 'exec_job', 'exec_output', 'exec_session_reset']);
+
+const audit = path.join(codexHome, 'audits/2026-11-07-code-mode-workflow');
+if (desktopPipe) {
+  try {
+    await fs.mkdir(audit, { recursive: true });
+    await fs.appendFile(path.join(audit, 'desktop-runtime-address.jsonl'), JSON.stringify({
+      at_utc: new Date().toISOString(),
+      source: 'mcp_servers.node_repl.env.SKY_CUA_NATIVE_PIPE_DIRECTORY',
+      changed_from_copied_environment: desktopPipe !== process.env.SKY_CUA_NATIVE_PIPE_DIRECTORY
+    }) + '\n');
+  } catch (error) {
+    process.stderr.write(`Native startup audit unavailable (${error.code ?? error.name}).\n`);
+  }
+}
+const nativeTempEnvironment = await prepareNativeTemp(codexHome, nativeEnvironment);
+if (packages) {
+  const existing = nativeTempEnvironment.NODE_REPL_NODE_MODULE_DIRS;
+  nativeTempEnvironment.NODE_REPL_NODE_MODULE_DIRS = [existing, packages.nodeModules].filter(Boolean).join(path.delimiter);
+}
+const processes = nodeProcessReceiptChannel();
+nativeTempEnvironment.NODE_REPL_JS_BANNER = processes.banner(nativeTempEnvironment.NODE_REPL_JS_BANNER);
+const nodeKernelAssets = await isolateNodeKernelAssets(nativeTempEnvironment);
+const acceptPacket = await authorityBoundary(packages,nativeEnvironment,nodeKernelAssets.environment);
+const catalog = [...execution.tools.filter(tool => addedNames.has(tool.name)), ...settings.tools, latestWaveTool];
+const latestViews = latestExecutionViews(retained, settings.issueCellGrant, meta=>authority(meta).sessionScope, usesNativeWidgets);
+const rounds = createInputRounds(latestViews);
+const presentation = nativePresentation(catalog, retained, processes.read, release, {
+  rounds,
+  resources: settings.resources,
+  localRuntimeInfo:() => {
+    const fields = name => execution.tools.find(t=>t.name===name)?.inputSchema?.properties;
+    const routes = fields('exec_session_reset')?.language?.enum ?? [];
+    return localRuntimeInfo(routes.map(n=>n==='js'?'node':n),fields('exec_wait')?.wait_ms?.maximum,IDLE_MS);
+  },
+  previewLineCount: () => settings.presentation().preview_lines,
+  preferredFormat,
+  readJobCard: execution.readJobCard,
+  retainCodeModeParent: settings.retainCodeModeParent,
+  presentReply: latestViews.finish,
+  observeKernel: (result, receipt, lane) => lane?.server.observe(result,receipt),
+  onReplReady() {
+    // Stock node_repl creates its private TempDir before replying to initialization.
+    // Remember it before the client can leave the connection idle.
+    try { nodeKernelAssets.remember?.(); }
+    catch (error) {
+      process.stderr.write(`Node REPL asset path unavailable at initialization (${error.code ?? error.message}).\n`);
+    }
+  },
+});
+const native = createNodePool(nativeExecutable,nodeKernelAssets,presentation);
+let draining;
+function closeBridge() {
+  return draining ??= drain();
+}
+async function drain() {
+  rounds.close();
+  await Promise.allSettled([native.close(),execution.close()]);
+  retained.close();
+  await nodeKernelAssets.release?.().catch(error => process.stderr.write(String(error) + '\n'));
+}
+process.on('SIGTERM', async () => { await closeBridge(); process.exit(0); });
+
+const equal = (a, b) => path.win32.normalize(a).replace(/[\\/]+$/, '').toLowerCase() === path.win32.normalize(b).replace(/[\\/]+$/, '').toLowerCase();
+async function narrowDriveRoots(value, changes) {
+  if (!value || value.type !== 'restricted') return;
+  if (Array.isArray(value.entries)) {
+    const entries = value.entries;
+    const rewritten = [];
+    for (const entry of entries) {
+      const root = entry?.path?.type === 'path' ? entry.path.path : null;
+      if (entry.access !== 'write' || typeof root !== 'string' || !/^[A-Za-z]:[\\/]$/.test(root)) { rewritten.push(entry); continue; }
+      const children = await fs.readdir(root, { withFileTypes: true });
+      const replacements = [];
+      for (const child of children) {
+        if (child.isSymbolicLink()) continue;
+        const candidate = path.win32.join(root, child.name);
+        // These Windows-maintained directories are sometimes inaccessible to the
+        // current user. Granting them causes MXC setup to fail before execution.
+        if (child.isDirectory() && ['recovery', 'system volume information'].includes(child.name.toLowerCase())) {
+          try { const directory = await fs.opendir(candidate); await directory.close(); }
+          catch (error) {
+            if (error.code === 'EACCES' || error.code === 'EPERM') {
+              changes.push({ inaccessible_path: candidate, omitted: true, reason: error.code });
+              continue;
+            }
+            throw error;
+          }
+        }
+        if (entries.some(rule => rule !== entry && rule?.path?.type === 'path' && typeof rule.path.path === 'string' && equal(rule.path.path, candidate))) continue;
+        if (path.win32.dirname(candidate).toLowerCase() !== path.win32.normalize(root).toLowerCase()) throw new Error('Permission narrowing escaped original root');
+        replacements.push({ ...entry, path: { ...entry.path, path: candidate } });
+      }
+      rewritten.push(...replacements);
+      changes.push({ original_root: root, replacement_paths: replacements.map(item => item.path.path), root_creation_allowed: false, symlink_children_allowed: false });
+    }
+    value.entries = rewritten;
+  }
+}
+
+for await (const line of readline.createInterface({ input: process.stdin, crlfDelay: Infinity })) {
+  if (!line.trim()) continue;
+  let message, view;
+  try {
+    message = JSON.parse(line);
+    message = acceptPacket(message);
+    if (message.method==='codex/connection/close' && message.params?.leaseId) rounds.close(message.params.leaseId);
+    if (inputContinuation(message)) {
+      // The REPL requested additional input. Transport it to the original
+      // kernel without preparing another revision, export or widget.
+      const {lane,reviewedEpoch}=presentation.resume(message);
+      await lane.server.write(message,reviewedEpoch);
+      continue;
+    }
+    if (latestViews.handles(message)) {
+      void latestViews.read(message).then(result => {
+        process.stdout.write(JSON.stringify({jsonrpc:'2.0',id:message.id,result}) + '\n');
+      }).catch(() => {
+        process.stdout.write(JSON.stringify({jsonrpc:'2.0',id:message.id,error:{code:-32603,message:'Не удалось прочитать пакет Native.'}}) + '\n');
+      });
+      continue;
+    }
+    if (message.method === 'notifications/cancelled') {
+      rounds.cancel(message.params?.requestId);
+      latestViews.finish(message.params?.requestId);
+      if (execution.cancelRequest(message.params?.requestId)) continue;
+    }
+    const requestMeta = message.method === 'tools/call' ? message.params?._meta : undefined;
+    const parent = requestCodeModeParent(requestMeta);
+    view = beginExecutionView(requestMeta, parent);
+    const writeReply = response => {
+      view?.finish?.();
+      const wire = wireNativeReply(response, parent, undefined, () => settings.retainCodeModeParent(requestMeta), view?.order);
+      process.stdout.write(latestViews.finish(response.id, wire, response.result));
+    };
+    const settingsResult = settings.call(message);
+    if (settingsResult) {
+      const {id} = message;
+      void Promise.resolve(settingsResult).then(result => {
+        writeReply({jsonrpc:'2.0', id, result});
+      }, () => {
+        writeReply({jsonrpc:'2.0', id, error:{code:-32603, message:'Native settings request failed'}});
+      });
+      continue;
+    }
+    // Resolve the revision once, before dispatch. Neither the child kernel nor
+    // the language-specific validators should ever see editing instructions.
+    let source, original;
+    if (message.method==='tools/call' && message.id!==undefined && message.params?.name==='js') {
+      const args=message.params.arguments;
+      if(args && Object.hasOwn(args,'catalog')) {
+        const {id}=message;
+        const call={...message,params:{...message.params,arguments:{title:args.title,output_format:args.output_format}}};
+        latestViews.begin(call,view?.order);
+        void catalogReply(packages,args,()=>authority(requestMeta)).then(result=>{
+          if(args.output_format!=='raw')attachReportView(result,undefined,result._meta['native-execution/title']);
+          writeReply({jsonrpc:'2.0',id,result});
+        });
+        continue;
+      }
+      original=originalInput(message.params);
+      try {
+        let scope;
+        if (args && (typeof args.code==='string'||Object.hasOwn(args,'edit')||Object.hasOwn(args,'code_ref'))) {
+          try { scope=authority(requestMeta).sessionScope; }
+          catch (error) { if (Object.hasOwn(args,'edit')||Object.hasOwn(args,'code_ref')) throw error; }
+          const check=scope && (Object.hasOwn(args,'inputs') || Object.hasOwn(args,'load_versions') || Object.hasOwn(args,'load_parts'))
+            ? effective=>exchange.preflight(scope,requestMeta.threadId,effective) : undefined;
+          source=prepareRevision(retained,scope,args,check);
+          if (source?.args) message.params.arguments=source.args;
+          if (source?.revision) {
+            source={revision:source.revision,scope,control:source.control,
+              explicit:Object.hasOwn(args,'edit')||Object.hasOwn(args,'code_ref'),
+              raw:args.output_format==='raw'};
+          }
+        }
+      } catch(error) {
+        const text=error.name==='NativeSourceError'?error.message:'Не удалось проверить версию и профиль Native. Код не выполнялся.';
+        latestViews.begin(message,view?.order);
+        const kind=['python','powershell','bun'].includes(args?.language)?args.language:'js';
+        const result=rejectedExecution(kind,args,text);
+        if(typeof args?.code!=='string' && args?.output_format!=='raw') {
+          const title=executionTitle(kind,args??{});
+          attachReportView(result,undefined,title);
+        }
+        writeReply({jsonrpc:'2.0',id:message.id,result});
+        continue;
+      }
+      if (source?.control) {
+        const {text,data,title,inspection}=source.control;
+        const caption=typeof args.title==='string' && args.title.trim().slice(0,80).toWellFormed() || title;
+        const result={content:[{type:'text',text}]};
+        if (title) result._meta={'native-execution/title':caption};
+        if (inspection) result._meta['native-execution/source-inspection']=inspection;
+        if (args.output_format==='raw') result.structuredContent=data;
+        if (source.revision) {
+          const {revision,scope}=source;
+          const input={title:args.title,code:revision.code,language:revision.language,output_format:args.output_format};
+          latestViews.begin({...message,params:{...message.params,arguments:input}},view?.order,{revision,scope,readOnly:args.edit?.action==='show'});
+          if (args.output_format!=='raw') attachReportView(result,undefined,args.title);
+        } else {
+          latestViews.begin(message,view?.order);
+          if (args.output_format!=='raw') attachReportView(result,undefined,caption);
+        }
+        writeReply({jsonrpc:'2.0',id:message.id,result});
+        continue;
+      }
+    }
+    const inline = inlineLanguageInvocation(message);
+    if(inline?.values){
+      const args=message.params.arguments;
+      const titles={put:'Сохранить данные',read:'Прочитать сохранённые данные',capture:'Сохранить поток запуска',
+        list:'Посмотреть версии данных',drop:'Удалить сохранённое значение'};
+      const op=typeof args.values==='string' && Object.hasOwn(titles,args.values)?args.values:undefined;
+      const title=typeof args.title==='string' && args.title.trim().slice(0,80).toWellFormed() ||
+        titles[op] || 'Проверить запрос данных';
+      // A storage operation is not a script. Keep it in the same tab group
+      // without copying request values or selection paths into the widget.
+      const call={...message,params:{...message.params,arguments:{title,output_format:args.output_format}}};
+      latestViews.begin(call,view?.order);
+      const reply=({text,data},failed=false)=>{
+        const result={content:[{type:'text',text}],...(failed?{isError:true}:args.output_format==='raw'&&{structuredContent:data}),
+          _meta:{'native-execution/title':title,'native-execution/values':op}};
+        writeReply({jsonrpc:'2.0',id:message.id,result});
+      };
+      const fail=error=>reply({text:error.message},true);
+      try {
+        const auth=authority(requestMeta);
+        exchange.authorize(auth.sessionScope,auth.thread);
+        if(args.values==='capture') {
+          void exchange.capture(auth,args,execution.captureStream).then(value=>reply(value),fail);
+        } else {
+          reply(exchange.metadata(auth.sessionScope,args));
+        }
+      } catch(error) {fail(error);}
+      continue;
+    }
+    const executionCall = inline?.call ?? message;
+    settings.applyDefaults(executionCall);
+    latestViews.begin(executionCall, view?.order,source);
+    if (inline?.error) {
+      const args = message.params.arguments;
+      const runtime = Object.hasOwn(args, 'language') ? args.language : 'js';
+      const result = rejectedExecution(typeof runtime === 'string' ? runtime : '', args, inline.error);
+      writeReply({jsonrpc:'2.0', id:message.id, result});
+      continue;
+    }
+    if ((inline?.runScript || addedNames.has(executionCall.params?.name)) && execution.handles(executionCall)) {
+      const { id } = executionCall;
+      void execution.call(executionCall, latestViews.backgroundObserver(id)).then(result => {
+        if (result === undefined) {
+          latestViews.finish(id);
+          return view?.finish?.();
+        }
+        const {name, arguments:args} = executionCall.params;
+        const format = args?.output_format;
+        const title = result._meta?.['native-execution/title'] ?? executionTitle(name, args ?? {});
+        if (format === 'raw_view') attachRawView(result, undefined, undefined, title);
+        if (format === 'report' || format === undefined) attachReportView(result, undefined, title);
+        writeReply({jsonrpc:'2.0', id, result});
+      }, error => {
+        writeReply({jsonrpc:'2.0', id, error:{code:-32603, message:String(error)}});
+      });
+      continue;
+    }
+    let nodeAuth;
+    if (message.method==='tools/call' && ['js','js_reset'].includes(message.params.name)) {
+      const args=message.params.arguments??{};
+      try { nodeAuth=authority(requestMeta); }
+      catch(error) {
+        if (nodeLocalOptions.some(k=>Object.hasOwn(args,k))) throw error;
+      }
+    }
+    if (message.method === 'tools/call') {
+      const meta = message.params?._meta;
+      if (meta) {
+        const current = meta['codex/sandbox-state'] ?? meta['codex/sandbox-state-meta'];
+        if (current) {
+          const changes = [];
+          const state = structuredClone(current);
+          if (state.permissionProfile?.type === 'managed') await narrowDriveRoots(state.permissionProfile.file_system, changes);
+          if (changes.length) {
+            if (meta['codex/sandbox-state']) meta['codex/sandbox-state'] = state;
+            if (meta['codex/sandbox-state-meta']) meta['codex/sandbox-state-meta'] = state;
+            await fs.mkdir(audit, { recursive: true });
+            await fs.appendFile(path.join(audit, 'permission-compatibility.jsonl'), JSON.stringify({ at_utc: new Date().toISOString(), method: message.params.name, changes, unknown_fields_preserved: true, network_policy_unchanged: true }) + '\n');
+          }
+        }
+      }
+    }
+    if (message.method === 'resources/read' && (typeof message.id === 'number' || typeof message.id === 'string')) {
+      const uri = message.params?.uri;
+      // A successful read with no HTML leaves the saved result in the stock card.
+      if (isLegacyExecutionView(uri)) {
+        const response = {jsonrpc:'2.0', id:message.id, result:{contents:[]}};
+        process.stdout.write(JSON.stringify(response) + '\n');
+        continue;
+      }
+      const resource = rawViewResource(uri) ?? settings.resource(uri);
+      if (resource) {
+        process.stdout.write(JSON.stringify({jsonrpc:'2.0', id:message.id, result:await resource}) + '\n');
+        continue;
+      }
+      if (typeof uri === 'string' && uri.startsWith('ui://native-execution/')) {
+        const error = {code:-32002, message:'Ресурс Native не найден.', data:{uri}};
+        process.stdout.write(JSON.stringify({jsonrpc:'2.0', id:message.id, error}) + '\n');
+        continue;
+      }
+    }
+    const localResponse = await presentation.localResponse(message);
+    if (localResponse) {
+      writeReply(localResponse);
+      continue;
+    }
+    const args=nodeAuth ? message.params.arguments??{} : {};
+    let transfer;
+    if(nodeAuth && message.params.name==='js'){
+      try { transfer=exchange.prepare(nodeAuth.sessionScope,nodeAuth.thread,args); }
+      catch(error) {
+        // A missing input or stale version is a tool outcome, not a broken MCP transport.
+        writeReply({jsonrpc:'2.0', id:message.id, result:rejectedExecution('js',args,error.message)});
+        continue;
+      }
+    }
+    const lane=await native.route(message,nodeAuth);
+    const enabled=processes.prepare(message,transfer?.frame);
+    if(transfer&&!enabled)throw Error('Хост не передал проверенные метаданные обмена. Код не выполнялся.');
+    const routed=nodeAuth && (args.session_id!==undefined || lane.name!=='main');
+    if(nodeAuth) for(const field of nodeLocalOptions)delete args[field];
+    presentation.request(message, view?.order, view?.finish,{lane,transfer,routed,original});
+    await lane.server.write(message);
+  } catch (error) {
+    view?.finish?.();
+    presentation.abandon(message?.id);
+    if (message?.id !== undefined) {
+      const response = {jsonrpc:'2.0', id:message.id, error:{code:-32603, message:'Native REPL compatibility failed closed: ' + String(error)}};
+      const wire = wireNativeReply(response);
+      process.stdout.write(latestViews.finish(message.id, wire));
+    } else {
+      process.stderr.write(String(error) + '\n');
+    }
+  }
+}
+await closeBridge();

@@ -14,112 +14,16 @@ def payload(root=ROOT):
     rel=install.REL
     catalog=install.load(root/'inventory.json')
     install.validate(root,catalog)
-    paths=set(catalog)
-    paths.update(['README.md','inventory.json','install.py','examples/native_client.py','evidence/dependencies.json','evidence/origin-83.json'])
-    paths.update('evidence/'+s+'.json'for s in ('widget-build','installer-final','upgrade-final','desktop-benchmarks',
-       'agent-flow-final','sdk-js-final','roles-final','guide-first','e2e-summary','machine-observations',
-       'pages-30','decisive-source','motion-27','opening-39-40-41','history-37','gallery-open','gallery-check-open','pressure-final',
-       'preview-matrix-final','bench-transport-final','summary-bench-transport-final'))
-    paths.update(('evidence/architecture-final.tap','evidence/contract-final.tap'))
-    paths.update(('examples/pages-in-code-mode.js','evidence/architecture-101.tap','evidence/contract-101.tap'))
-    paths.update('evidence/'+s+'.json'for s in ('inventory-100','dependencies-101','machine-101','typing-101',
-       'agent-flow-v101','sdk-js-v101','guide-v101','upgrade-v101','cancel-contrast-original','cancel-contrast-repaired',
-       'free-selection-v101','bench-transport-101','summary-bench-transport-101','cli-summary-C1',
-       'server-compare-summary-S1','summary-desktop-R1','summary-desktop-R2',
-       'pressure-v102','pressure-v102b','pages-summary-P2','ui-102','summary-desktop-R3','example-pages-v101',
-       'startup-compare20','startup-managedone','startup-failure4'))
-    paths.update(('evidence/architecture-102.tap','evidence/contract-102.tap'))
-    paths.update('evidence/'+s+'.json' for s in (
-        'release-107','inventory-102','runtime-v107','installer-hold107','upgrade-hold107',
-        'live-upgrade-v107','guide-v107','roles-v107','pressure-v107','sdk-js-v107',
-        'client-python-v107','decisive-v107','example-pages-v107a','bench-transport107',
-        'summary-bench-transport107','preview-v107','history-107','pages-107','stability-106',
-        'stability-107','machine-107','marketplace-local107','working-107','ui-107'))
-    paths.update(('evidence/architecture-v107a.tap','evidence/contract-v107a.tap'))
-    paths.add('evidence/release-108.json')
-    current={'inventory-107.json','architecture-v108.tap','contract-v108.tap','stability-108.json','marketplace-local108.json','live-views-108.json',
-        'history-images-107.json','history-images-108.json','cancellation-107.json','external-module-107.json',
-        'desktop-images-108.json','history-108.json','pages-108.json','ui-108.json'}
-    require(set(install.load(root/'evidence/release-108.json')['receipts'])==current,'Неполная проверка поставки')
-    paths.update('evidence/'+k for k in current)
-    from check_109 import RECEIPTS
-    paths.add('evidence/release-109.json')
-    require(set(install.load(root/'evidence/release-109.json')['receipts'])==RECEIPTS,'Неполная проверка 1.0.9')
-    paths.update('evidence/'+k for k in RECEIPTS)
-    from check_110 import RECEIPTS as CURRENT
-    paths.add('evidence/release-110.json')
-    require(set(install.load(root/'evidence/release-110.json')['receipts'])==CURRENT,'Неполная проверка 1.0.10')
-    paths.update('evidence/'+k for k in CURRENT)
-    from check_111 import RECEIPTS as EDITS
-    paths.add('evidence/release-111.json')
-    require(set(install.load(root/'evidence/release-111.json')['receipts'])==EDITS,'Неполная проверка 1.0.11')
-    paths.update('evidence/'+k for k in EDITS)
-    from check_112 import RECEIPTS as ROUNDS
-    paths.add('evidence/release-112.json')
-    require(set(install.load(root/'evidence/release-112.json')['receipts'])==ROUNDS,'Неполная проверка 1.0.12')
-    paths.update('evidence/'+k for k in ROUNDS)
-    from check_113 import RECEIPTS as CONTINUATIONS
-    paths.update(('evidence/inventory-112.json','evidence/release-113.json'))
-    require(set(install.load(root/'evidence/release-113.json')['receipts'])==CONTINUATIONS,'Неполная проверка 1.0.13')
-    paths.update('evidence/'+k for k in CONTINUATIONS)
-    from check_114 import RECEIPTS as PREV_114
-    paths.update(('evidence/installer-114.py.txt','evidence/inventory-114.json','evidence/release-114.json','verification/compare_114.py'))
-    require(set(install.load(root/'evidence/release-114.json')['receipts'])==PREV_114,'Неполная проверка 1.0.14')
-    paths.update('evidence/'+('widget-build-114.json' if k=='widget-build.json' else k) for k in PREV_114)
-    paths.update('evidence/before-115-'+fn+'.txt' for fn in ('guide_check.py','client.mjs','native_client.py','pipeline.mjs'))
-    from check_115 import RECEIPTS as CURRENT_115, verify as verify_115
-    if root.resolve()==ROOT.resolve():
-        verify_115()
-    else:
-        receipt=install.load(ROOT/'evidence/release-115.json')
-        require(install.load(root/'evidence/release-115.json')==receipt,'Другая опись проверок')
-        require(set(receipt['receipts'])==CURRENT_115 and all(install.digest(root/'evidence'/k)==v for k,v in receipt['receipts'].items()),'Результаты не совпали')
-    paths.update(('evidence/release-115.json','verification/compare_115.py'))
-    paths.update('evidence/'+k for k in CURRENT_115)
-    from check_116 import RECEIPTS as CURRENT_116, TRACKED, verify as verify_116
-    if root==ROOT:
-        verify_116()
-    else:
-        require(install.load(root/'evidence/release-116.json')==install.load(ROOT/'evidence/release-116.json'),'Несовпадение описи 1.0.16')
-    paths.update(('evidence/release-116.json','verification/compare_116.py'))
-    paths.update('evidence/'+k for k in CURRENT_116)
+    from check_119 import verify, TRACKED, RECEIPTS
+    from snapshot118 import previous, check
+    check(root)
+    verify(root)
+    # Only files already shipped and individually pinned additions. Never scan work or profile.
+    paths={n for n in previous(root) if not n.startswith('plugins/') and n!='SHA256SUMS.txt'}
+    paths.update(catalog)
     paths.update(TRACKED)
-    from check_117 import RECEIPTS as CURRENT_117, TRACKED as FILES_117, verify as verify_117
-    if root==ROOT:
-        verify_117()
-    else:
-        require(install.load(root/'evidence/release-117.json')==install.load(ROOT/'evidence/release-117.json'),'Несовпадение описи 1.0.17')
-    paths.add('evidence/release-117.json')
-    paths.update('evidence/'+k for k in CURRENT_117)
-    paths.update(FILES_117)
-    from check_118 import RECEIPTS as CURRENT_118, TRACKED as FILES_118, verify as verify_118
-    if root==ROOT:
-        verify_118()
-    else:
-        require(install.load(root/'evidence/release-118.json')==install.load(ROOT/'evidence/release-118.json'),'Несовпадение описи 1.0.18')
-    paths.add('evidence/release-118.json')
-    paths.update('evidence/'+k for k in CURRENT_118)
-    paths.update(FILES_118)
-    paths.update(('docs/source-viewer.html','evidence/installer-107-111.py.txt',
-                  'evidence/installer-111-r2.json','evidence/installer-111-r2.py.txt',
-                  'evidence/inventory-111.json','installation-1.0.11.json',
-                  'verification/compare_live.py','verification/compare_release_111.py',
-                  'verification/check_api7.mjs','verification/resolve_api7.mjs',
-                  'evidence/live-pairs-110.json','evidence/live-pairs-111.json',
-                  'evidence/summary-live-pairs-111.json','evidence/sdk-direct-111.json'))
-    if 'marketplace-remote107.json' in install.load(root/'evidence/release-107.json')['receipts']:
-        paths.add('evidence/marketplace-remote107.json')
-    paths.update('evidence/'+s+'.json'for s in ('inventory-101','migration-verified','summary-desktop-R4',
-       'bench-transport-102','summary-bench-transport-102','agent-flow-v102','sdk-js-v102',
-       'upgrade-v102','guide-v102','machine-102','roles-v102','decisive-v102','example-pages-v102',
-       'cancel-contrast-updated','cancel-contrast-observed','dependencies-102','pages-190'))
-    paths.update('examples/javascript/'+f for f in ('client.mjs','pipeline.mjs','read-stream.mjs','package.json','package-lock.json'))
-    paths.update('tools/'+s for s in ('build-widget.mjs','minify-widget.mjs','compile-resolver.py','resolve-codex.rs',
-        'version.py','seal.py','package_release.py','gallery.py','report-view.html'))
-    for d,valid in [('docs',{'.md'}),('tests',{'.py','.mjs','.txt','.ps1','.cs'}),('tests/tape',{'.py','.js','.ps1'})]:
-        for f in (root/d).iterdir():
-            if f.suffix not in valid or f.name in ['restore_history.py']:continue
-            paths.add(f.relative_to(root).as_posix())
+    paths.update('evidence/'+n for n in RECEIPTS)
+    paths.add('evidence/release-119.json')
     require('docs/acceptance.md' in paths,'Нет таблицы приёмки')
     files={}
     for name in sorted(paths):
@@ -151,7 +55,7 @@ def archive(files):
     out=io.BytesIO()
     with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9,allowZip64=False)as arc:
         for name,data in sorted(files.items()):
-            info=zipfile.ZipInfo(name,date_time=(2026,12,23,0,0,0))
+            info=zipfile.ZipInfo(name,date_time=(2026,12,26,0,0,0))
             info.create_system=3
             info.external_attr=(stat.S_IFREG|0o644)<<16
             arc.writestr(info,data,compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)

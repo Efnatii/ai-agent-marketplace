@@ -1,0 +1,33 @@
+{
+  "approved": true,
+  "inventory": "6d6dd65baa997cec0ea4d65af2a890ea5a680aee4863d9444219222bcf1469d1",
+  "policy": "workspace-read-v1",
+  "tests": {
+    "python": {
+      "integration": "mcp",
+      "version": "1.30.0",
+      "windows": 7,
+      "states": [
+        "completed",
+        "failed",
+        "unavailable"
+      ],
+      "sha256": "a329d15d94d57a78e400b96a75433e0297c8f4f0d8a2910ed9908aca96dae7ca",
+      "catalog": true,
+      "bytes": 48640
+    },
+    "node": {
+      "integration": "@modelcontextprotocol/sdk",
+      "version": "1.32.2",
+      "windows": 7,
+      "states": [
+        "completed",
+        "failed",
+        "unavailable"
+      ],
+      "sha256": "a329d15d94d57a78e400b96a75433e0297c8f4f0d8a2910ed9908aca96dae7ca",
+      "catalog": true,
+      "bytes": 48640
+    }
+  }
+}
