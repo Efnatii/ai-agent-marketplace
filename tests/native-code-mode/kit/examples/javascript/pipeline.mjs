@@ -15,11 +15,24 @@ export async function finish(call, initial, {limitMs=90000, now=Date.now}={}) {
   const end = now() + limitMs;
   let r = initial;
   const id = initial?.structuredContent?.job_id;
+  let revision;
   for (;;) {
+    const data=r?.structuredContent;
+    if (id && data?.job_id!==id) {
+      checked(r);
+      throw Object.assign(new Error('Job changed'),{result:r});
+    }
+    if (revision) {
+      if (!Object.hasOwn(data,'source_revision')) {
+        // Do not mutate the server's reply or replace its blocks, media, status or _meta.
+        r={...r,structuredContent:{...data,source_revision:{...revision}}};
+      } else if (['ref','version','lines'].some(k=>data.source_revision?.[k]!==revision[k])) {
+        throw Object.assign(new Error('Source revision changed'),{result:r});
+      }
+    }
     checked(r);
-    const data = r.structuredContent;
-    if (id && data?.job_id !== id) throw Object.assign(new Error('Job changed'), {result:r});
     if (data?.state !== 'running' && data?.state !== 'stopping') return r;
+    if (!revision && data?.source_revision) revision={...data.source_revision};
     if (!id) throw Object.assign(new Error('Missing job identifier'), {result:r});
     const left = Math.floor(end - now());
     if (left < 1) throw Object.assign(new Error('Still running'), {job:id, result:r});

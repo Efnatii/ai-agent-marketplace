@@ -103,6 +103,14 @@ def previous_source(cfg):
     return p
 def owner(profile):
     return profile/'code-mode/native-plugin'
+# This option is local to the bridge. Never set NODE_OPTIONS for tools,
+# interpreters, other agents or the caller. Older packages have no prefix.
+BRIDGE_MEMORY='--max-semi-space-size=8'
+def bridge_args(installed):
+    args=load(installed/'.mcp.json')['mcpServers']['native_js']['args']
+    if args not in (['./server.mjs'],[BRIDGE_MEMORY,'./server.mjs']):
+        raise ValueError('Неизвестная команда запуска пакета Native.')
+    return [*args[:-1],str(installed/'server.mjs')]
 def assert_known(cfg,profile):
     item=get_native(cfg)
     if item is not None:
@@ -112,9 +120,15 @@ def assert_known(cfg,profile):
             raise ValueError('У native_js собственная команда запуска. Она оставлена без изменений.')
         home=item.get('env',{}).get('CODEX_HOME')
         if home and Path(home).resolve()!=profile:raise ValueError('Подключение Native указывает на другой профиль.')
-        if not item.get('enabled',True) or len(args)!=1 or not Path(args[0]).is_absolute():
+        legacy=isinstance(args,list) and len(args)==1
+        managed=isinstance(args,list) and len(args)==2 and args[0]==BRIDGE_MEMORY
+        if (not item.get('enabled',True) or not (legacy or managed)
+                or not isinstance(args[-1],str) or not Path(args[-1]).is_absolute()):
             raise ValueError('Настроенный native_js отключён либо имеет особый запуск. Он оставлен без изменений.')
-        entry=Path(args[0]).resolve()
+        entry=Path(args[-1]).resolve()
+        if managed and (entry.name!='server.mjs' or not entry.is_relative_to(profile/'plugins/cache'/MARKET/NAME)
+                        or entry.parent.is_symlink() or bridge_args(entry.parent)[:-1]!=args[:-1]):
+            raise ValueError('Аргументы запуска не принадлежат установленной версии Native.')
         if not (entry.is_file() and ((entry.name=='native-repl-bridge.mjs' and entry.is_relative_to(profile/'code-mode')) or
            (entry.name=='server.mjs' and entry.is_relative_to(profile/'plugins/cache'/MARKET/NAME)))):
             raise ValueError('Имя native_js принадлежит другому серверу. Проверьте конфигурацию.')
@@ -155,7 +169,7 @@ def adjust(raw,profile,installed):
         i=hits[0]
         m=re.fullmatch(r'(\s*args\s*=\s*)\[.*\]([^\r\n]*)(\r?\n)?',lines[i])
         if not m:raise RuntimeError('Не удалось безопасно заменить args существующего Native')
-        args=[str(installed/'server.mjs')]
+        args=bridge_args(installed)
         lines[i]=m[1]+json.dumps(args,ensure_ascii=False)+m[2]+(m[3] or '')
         text=''.join(lines)
         get_native(expected)['args']=args
@@ -405,7 +419,10 @@ def verify(cli,profile,source):
     entries=[q for q in rows if q.get('name')=='native_js' and q.get('enabled')]
     if len(entries)!=1:raise ValueError('Ожидался один активный сервер native_js')
     transport=entries[0]['transport']
-    if transport['type']!='stdio' or len(transport['args'])!=1 or Path(transport['args'][0]).resolve()!=installed/'server.mjs':
+    expected=bridge_args(installed)
+    actual=transport.get('args',[])
+    if (transport['type']!='stdio' or not actual or actual[:-1]!=expected[:-1]
+            or Path(actual[-1]).resolve()!=installed/'server.mjs'):
         raise ValueError('Codex выбрал иной исполняемый файл Native')
     engine=re.search(r"^const tag = '([a-z0-9.-]+)';$", (installed/'server.mjs').read_text('utf-8'),re.M)
     if not engine or not (installed/'native-releases'/engine[1]/'native-repl-bridge.mjs').is_file():raise RuntimeError('Не определена установленная среда Native')

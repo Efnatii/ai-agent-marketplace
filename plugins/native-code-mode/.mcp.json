@@ -3,6 +3,7 @@
     "native_js": {
       "command": "node.exe",
       "args": [
+        "--max-semi-space-size=8",
         "./server.mjs"
       ],
       "cwd": ".",

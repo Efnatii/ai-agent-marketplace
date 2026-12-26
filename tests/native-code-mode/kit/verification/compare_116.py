@@ -82,13 +82,13 @@ def part(receipt,labels,count,main):
 
 def check():
     if not __debug__:raise ValueError('Запустите без -O')
-    assert sha(ROOT/'inventory.json')==NEW and sha(E/'inventory-115.json')==OLD
+    assert sha(E/'inventory-116.json')==NEW and sha(E/'inventory-115.json')==OLD
     data=read('performance-116.json')
     assert data['inventory']==NEW and data['previous']==OLD
     a,b=data['warm'],data['coldLookup']
     assert (b['entries'],b['position'])==(56,52)
     assert a['bun']==b['bun']
-    for key,eng,manifest in [('new',ENGINE,ROOT/'inventory.json'),('old',PREVIOUS,E/'inventory-115.json')]:
+    for key,eng,manifest in [('new',ENGINE,E/'inventory-116.json'),('old',PREVIOUS,E/'inventory-115.json')]:
         known=json.loads(manifest.read_bytes())
         rec=a['engines'][key]
         assert rec['name']==b['engines'][key]==eng and rec['server']['version'].endswith(eng)

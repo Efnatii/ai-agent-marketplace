@@ -1,8 +1,8 @@
 # Native и Code Mode для Windows
 
-**Версия 1.0.16 запускает четыре среды из одного инструмента Native.** В Codex выберите навык «Inline запуск кода». Для проверки попросите сравнить два файла, параллельно прочитать независимые источники и передать найденную запись в следующий инструмент. За объединение вызовов отвечает штатный Code Mode клиента.
+**Версия 1.0.17 запускает четыре среды из одного инструмента Native.** В Codex выберите навык «Inline запуск кода». Для проверки попросите сравнить два файла, параллельно прочитать независимые источники и передать найденную запись в следующий инструмент. За объединение вызовов отвечает штатный Code Mode клиента.
 
-[Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture.md) · [Испытания 1.0.16](../../tests/native-code-mode/kit/docs/release-1.0.16.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md) · [Воспроизведение](verification-1.0.16.md)
+[Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture.md) · [Испытания 1.0.17](../../tests/native-code-mode/kit/docs/release-1.0.17.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md) · [Воспроизведение](verification-1.0.17.md)
 
 ## Как повторить формулу с новыми данными
 
@@ -32,7 +32,7 @@
 codex plugin marketplace add Efnatii/ai-agent-marketplace
 codex plugin add native-code-mode@efnatii-ai-agent-marketplace
 $profilePath = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
-$pluginRoot = Join-Path $profilePath 'plugins/cache/efnatii-ai-agent-marketplace/native-code-mode/1.0.16'
+$pluginRoot = Join-Path $profilePath 'plugins/cache/efnatii-ai-agent-marketplace/native-code-mode/1.0.17'
 python -I -B (Join-Path $pluginRoot 'prepare.py') --profile $profilePath
 ```
 
@@ -67,6 +67,8 @@ python -I -B .\tests\check_release.py
 Дальше выберите [обновление или откат в Codex](../../tests/native-code-mode/kit/docs/install.md) либо [собственный клиент MCP stdio](../../tests/native-code-mode/kit/docs/clients.md). Внешний клиент работает в выделенном профиле и требует установленного Windows-компонента Codex. Код примеров доступен на [Python](../../tests/native-code-mode/kit/examples/native_client.py) и [JavaScript](../../tests/native-code-mode/kit/examples/javascript/client.mjs). Отрисовка виджетов зависит от поддержки клиента.
 
 ## Что проверили
+
+В [20 парных прогонах 1.0.17 и 1.0.16](verification-1.0.17.md) серия из 4 100 расчётов заняла по медиане 31,92 с вместо 48,09 с. Пиковая память процесса Native снизилась со 188,5 до 91,6 МиБ. Для первого запуска ускорение не подтверждено. [Примеры с партиями и скидками](../../tests/native-code-mode/kit/docs/batches.md) показывают, как повторно использовать код и данные между языками, в том числе при уходе в фон.
 
 В [серии из 520 пар](verification-1.0.16.md) повтор сохранённой формулы Python занял 11,81 мс вместо 22,49 мс по медиане. Передача других входных данных вместе с повтором сократила два обращения до одного. Для поиска расчёта по имени параметра хватило одного запроса вместо трёх. Время первого запуска почти не изменилось. Измерения относятся к локальному MCP. Скорость ответа языковой модели в эту серию не входила.
 

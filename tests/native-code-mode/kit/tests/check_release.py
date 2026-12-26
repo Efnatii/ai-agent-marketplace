@@ -22,9 +22,11 @@ def run():
     assert all(sha(root/name)==val and name.casefold()in listed for name,val in content.items())
     print('Целостность поставки подтверждена. В описи',len(listed),'позиций. В плагине',sum(k.startswith('plugins/') for k in content),'файлов.')
     sys.path.insert(0,str(root/'tests'))
-    from check_116 import verify as verify_current
+    from check_117 import verify as verify_current
     verify_current()
-    print('Ниже идут отдельные исторические результаты 1.0.15 и прежних выпусков.')
+    print('Далее приведены исторические результаты 1.0.16 и прежних выпусков.')
+    from check_116 import verify as verify_116
+    verify_116()
     from check_115 import verify as verify_115
     verify_115()
     from check_114 import verify as verify_114

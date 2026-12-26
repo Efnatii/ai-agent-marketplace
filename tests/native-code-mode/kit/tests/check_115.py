@@ -35,6 +35,8 @@ def inventory():
     for name,digest in meta['files'].items():
         archived=(name.startswith('docs/') and 'release-' not in name) or name in ('tests/check_115.py','verification/compare_115.py')
         checked=evidence/('before-116-'+Path(name).name+'.txt') if archived else ROOT/name
+        if name in ('install.py','examples/native_client.py','examples/javascript/pipeline.mjs'):
+            checked=evidence/('before-117-'+Path(name).name+'.txt')
         assert sha(checked)==digest,name
     files=read('inventory-115.json')
     assert sha(evidence/'inventory-115.json')==NEW and len(files)==91

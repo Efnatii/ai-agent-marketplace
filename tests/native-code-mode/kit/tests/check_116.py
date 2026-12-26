@@ -22,17 +22,32 @@ TRACKED={'verification/bench116/'+f for f in SCRIPTS}|{'docs/'+f+'.md' for f in
  'reuse_server.py','archive_stream_116.py','guide_check.py','input-reuse.mjs','roundtrip.py')}
 def inventory():
     ledger=read('release-116.json')
-    assert ledger['version']=='1.0.16'and ledger['inventory']==sha(ROOT/'inventory.json')==NEW
+    assert ledger['version']=='1.0.16'and ledger['inventory']==sha(ROOT/'evidence/inventory-116.json')==NEW
     assert ledger['engine']==ENGINE and ledger['previous']==OLD
     assert set(ledger['receipts'])==RECEIPTS and set(ledger['files'])==TRACKED
-    for src,files in [(ROOT,ledger['files']),(ROOT/'evidence',ledger['receipts'])]:
-        for name,digest in files.items():assert sha(src/name)==digest,name
-    bundle=json.loads((ROOT/'inventory.json').read_bytes())
-    assert len(bundle)==93 and all(sha(ROOT/p)==h for p,h in bundle.items())
-    for n in ('plugin.json','.codex-plugin/plugin.json'):
-        assert json.loads((ROOT/'plugins/native-code-mode'/n).read_bytes())['version']==ledger['version']
+    evidence=ROOT/'evidence'
+    changed={'README.md','install.py','examples/native_client.py','examples/javascript/pipeline.mjs','tools/package_release.py','tests/check_release.py',
+        'tests/check_115.py','tests/check_116.py','verification/compare_116.py'}
+    for name,digest in ledger['receipts'].items():assert sha(evidence/name)==digest,name
+    for name,digest in ledger['files'].items():
+        saved=name in changed or (name.startswith('docs/') and 'release-' not in name)
+        path=evidence/('before-117-'+Path(name).name+'.txt') if saved else ROOT/name
+        assert sha(path)==digest,name
+    # The previous release retains the original bytes of every differing file,
+    # including both manifests. Identical files need only one copy in the ZIP.
+    bundle=read('inventory-116.json')
+    assert len(bundle)==93 and any(k.startswith(P+ENGINE+'/') for k in bundle)
+    replacements=['.codex-plugin/plugin.json','.mcp.json','agent.mjs','mcp.json',
+        'native-releases/'+ENGINE+'/native-retained-output.mjs','plugin.json','prepare.py','server.mjs']
+    archived={'plugins/native-code-mode/'+name:evidence/f'prior-116-{i:02}.txt'
+              for i,name in enumerate(replacements,1)}
     engine,=(ROOT/'plugins/native-code-mode/native-releases').iterdir()
-    assert engine.name==ENGINE
+    assert set(archived)<=set(bundle)
+    for name,digest in bundle.items():
+        old=archived.get(name,ROOT/name.replace(ENGINE,engine.name))
+        assert sha(old)==digest,name
+    for n in ('plugin.json','.codex-plugin/plugin.json'):
+        assert json.loads(archived['plugins/native-code-mode/'+n].read_bytes())['version']==ledger['version']
     m=read('marketplace-local116.json')
     assert m['test']==sha(ROOT/'tests/marketplace_install.py') and m['accepted'] and m['unchanged'] and not m['inference']
     assert m['source']=='local marketplace' and m['inventory']==NEW and m['version']==ledger['version']
@@ -64,7 +79,7 @@ def functional(bundle):
     assert f['ps'][0]['files']==f['ps'][1]['files']
     guide=read('guide-v116b.json')
     assert guide['test']==sha(ROOT/'tests/guide_check.py') and guide['build']==NEW and guide['ok']
-    assert guide['markdown']==sha(ROOT/'docs/usage.md') and len(guide['cases'])==4
+    assert guide['markdown']==sha(ROOT/'evidence/before-117-usage.md.txt') and len(guide['cases'])==4
     assert [c['value']for c in f['guide']['cases']]==['450','400','сумма-заказа',1,'40']
     assert f['guide']['skill']==f['roles']['installedSkill']==bundle['plugins/native-code-mode/skills/native-execution/SKILL.md']
     assert [z['expected']for z in f['hosts']]==['A1','A2','B1','A2','B2'] and all(z['values']==[z['expected']]*4 and z['ok'] for z in f['hosts'])

@@ -1,0 +1,164 @@
+{
+  "measures": {
+    "elapsedMs": {
+      "n": 20,
+      "medians": [
+        48089.393,
+        31916.037
+      ],
+      "p90": [
+        57067.141,
+        36108.007
+      ],
+      "ratioGain": 33.632,
+      "pairedGain": 31.205,
+      "ci95": [
+        28.381,
+        36.716
+      ],
+      "wins": 20,
+      "threshold": true
+    },
+    "coldMs": {
+      "n": 20,
+      "medians": [
+        890.827,
+        932.364
+      ],
+      "p90": [
+        974.3,
+        1020.363
+      ],
+      "ratioGain": -4.663,
+      "pairedGain": -1.907,
+      "ci95": [
+        -9.091,
+        1.796
+      ],
+      "wins": 8,
+      "threshold": false
+    },
+    "firstMs": {
+      "n": 20,
+      "medians": [
+        28.567,
+        28.468
+      ],
+      "p90": [
+        31.22,
+        32.547
+      ],
+      "ratioGain": 0.347,
+      "pairedGain": -0.039,
+      "ci95": [
+        -4.669,
+        3.669
+      ],
+      "wins": 10,
+      "threshold": false
+    },
+    "lastMs": {
+      "n": 20,
+      "medians": [
+        69.033,
+        26.998
+      ],
+      "p90": [
+        92.063,
+        30.311
+      ],
+      "ratioGain": 60.891,
+      "pairedGain": 59.773,
+      "ci95": [
+        56.271,
+        61.818
+      ],
+      "wins": 20,
+      "threshold": true
+    },
+    "allWarmMs": {
+      "n": 20,
+      "medians": [
+        35.591,
+        27.754
+      ],
+      "p90": [
+        47.665,
+        30.892
+      ],
+      "ratioGain": 22.021,
+      "pairedGain": 20.262,
+      "ci95": [
+        16.964,
+        28.936
+      ],
+      "wins": 20,
+      "threshold": true
+    },
+    "warmP90Ms": {
+      "n": 20,
+      "medians": [
+        67.444,
+        33.03
+      ],
+      "p90": [
+        93.049,
+        47.172
+      ],
+      "ratioGain": 51.026,
+      "pairedGain": 48.955,
+      "ci95": [
+        47.249,
+        50.412
+      ],
+      "wins": 20,
+      "threshold": true
+    },
+    "peakRssMiB": {
+      "n": 20,
+      "medians": [
+        188.537,
+        91.586
+      ],
+      "p90": [
+        190.371,
+        92.539
+      ],
+      "ratioGain": 51.423,
+      "pairedGain": 51.406,
+      "ci95": [
+        51.226,
+        51.892
+      ],
+      "wins": 20,
+      "threshold": true
+    },
+    "sampledPrivateMiB": {
+      "n": 20,
+      "medians": [
+        218.812,
+        94.846
+      ],
+      "p90": [
+        219.574,
+        95.336
+      ],
+      "ratioGain": 56.654,
+      "pairedGain": 56.7,
+      "ci95": [
+        56.56,
+        56.801
+      ],
+      "wins": 20,
+      "threshold": true
+    }
+  },
+  "requests": 168960,
+  "reruns": 163840,
+  "calculations": 164000,
+  "processes": 40,
+  "pairs": 20,
+  "controlBytes": 355758,
+  "controlChecksPerProcess": 6,
+  "dataset": "9f31b1cc6e300f7e0c0755a4cc35ee63b27a28e8c9adbd17fbef96a568d3d4d0"
+}

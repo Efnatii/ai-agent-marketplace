@@ -5,6 +5,7 @@
       "type": "stdio",
       "command": "node",
       "args": [
+        "--max-semi-space-size=8",
         "${PLUGIN_ROOT}/server.mjs"
       ],
       "cwd": "${PLUGIN_ROOT}"

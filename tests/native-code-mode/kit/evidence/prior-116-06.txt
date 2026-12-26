@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "native-code-mode",
+  "version": "1.0.16",
+  "description": "Один вход Native для Node.js, Python, PowerShell и Bun. Сеансы, пакеты, фоновое выполнение и просмотр результатов в Code Mode.",
+  "keywords": [
+    "native",
+    "code-mode",
+    "python",
+    "powershell",
+    "typescript",
+    "javascript",
+    "bun",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Native",
+        "shortDescription": "Запуск кода и пакетная работа с инструментами",
+        "longDescription": "Передайте код или путь к скрипту. Native сохраняет данные сеанса, показывает результат и позволяет дочитать его, дождаться задачи или отменить её. На Windows x64 использует установленный Codex Desktop. Оркестрацией инструментов управляет сам клиент.",
+        "category": "Developer Tools"
+      }
+    }
+  }
+}

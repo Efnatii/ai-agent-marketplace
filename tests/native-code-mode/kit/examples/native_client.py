@@ -52,11 +52,24 @@ async def finish(client,result,limit_seconds=90):
     # A transport timeout does not cancel a running process. Keep the original UUID.
     deadline=asyncio.get_running_loop().time()+limit_seconds
     job=None
+    revision=None
     while True:
-        checked(result)
         data=result.structuredContent or {}
-        if job is not None and data.get('job_id')!=job:raise ValueError('Changed job')
+        if job is not None:
+            if data.get('job_id')!=job:
+                checked(result)
+                raise ValueError('Changed job')
+            if revision and 'source_revision' not in data:
+                # MCP SDK returns a pydantic CallToolResult. Preserve blocks, meta and error status.
+                data={**data,'source_revision':dict(revision)}
+                result=result.model_copy(update={'structuredContent':data})
+            elif revision and any((data.get('source_revision') or {}).get(k)!=revision.get(k)
+                                  for k in ('ref','version','lines')):
+                raise ValueError('Changed source revision')
+        checked(result)
         if data.get('state') not in ('running','stopping'):return result
+        if revision is None and data.get('source_revision'):
+            revision=dict(data['source_revision'])
         job=str(uuid.UUID(data['job_id']))
         remaining=int((deadline-asyncio.get_running_loop().time())*1000)
         if remaining<=0:raise TimeoutError(job)
