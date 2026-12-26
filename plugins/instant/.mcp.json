@@ -1,0 +1,30 @@
+{
+  "mcpServers": {
+    "instant": {
+      "command": "pwsh.exe",
+      "args": [
+        "-NoLogo",
+        "-NoProfile",
+        "-NonInteractive",
+        "-File",
+        "./Start-Instant.ps1"
+      ],
+      "cwd": ".",
+      "env_vars": [
+        "INSTANT_INSTALL_ROOT",
+        "INSTANT_PLUGIN_MODE",
+        "INSTANT_KNOWLEDGE_DB",
+        "INSTANT_KOMPAS_HOME",
+        "SystemRoot",
+        "USERPROFILE",
+        "APPDATA",
+        "LOCALAPPDATA",
+        "ProgramFiles",
+        "TEMP",
+        "TMP"
+      ],
+      "startup_timeout_sec": 180,
+      "tool_timeout_sec": 120
+    }
+  }
+}

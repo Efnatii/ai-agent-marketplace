@@ -11,6 +11,16 @@ codex plugin marketplace list
 
 Для обновления запустите `codex plugin marketplace upgrade efnatii-ai-agent-marketplace`.
 
+## Instant AI-agentic KOMPAS-3D MCP
+
+[Установка и первая задача](plugins/instant/README.md) · Windows x64, КОМПАС-3D v24, WebView2 и PowerShell 7 x64.
+
+```sh
+codex plugin add instant@efnatii-ai-agent-marketplace
+```
+
+Попросите `@instant` проверить подключение панели. В КОМПАС выберите документ и выделите объекты. Поручение можно отдать CAD-агенту или выполнить из Codex одной программой на JavaScript или Python. Команды, ход работы и результат видны в адресованном чате Instant.
+
 ## Native и Code Mode
 
 Native запускает JavaScript в Node.js, Python, PowerShell и JavaScript или TypeScript в Bun. Штатный Code Mode объединяет инструменты в один этап. Виджет показывает код, результат, состояния фоновых задач и связанные вызовы. Плагин рассчитан на Windows x64 с установленным Codex Desktop.

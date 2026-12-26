@@ -1,0 +1,13 @@
+{
+  "name": "instant",
+  "version": "0.4.0",
+  "description": "Панель КОМПАС-3D и прямой Code Mode для CAD-задач. Выполняйте программы, передавайте выделение, ищите методы SDK и проверяйте результат в документе.",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Instant AI-agentic KOMPAS-3D MCP",
+    "shortDescription": "Работа агента с документами, выделением и SDK КОМПАС-3D",
+    "longDescription": "Анализируйте модель, запускайте CAD-программы и поручайте работу специалисту прямо в КОМПАС. Windows x64, КОМПАС-3D v24, PowerShell 7 и WebView2. Переносимая поставка с Python. Для первого подключения вызовите @instant и попросите настроить панель.",
+    "category": "Developer Tools"
+  }
+}

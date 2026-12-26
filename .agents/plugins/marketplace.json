@@ -89,6 +89,18 @@
       "category": "Productivity"
     },
     {
+      "name": "instant",
+      "source": {
+        "source": "local",
+        "path": "./plugins/instant"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
       "name": "native-code-mode",
       "source": {
         "source": "local",
