@@ -208,6 +208,7 @@ const evaluate = async (code, cell) => {
   }
 };
 
+let prepared;
 try {
   for await (const line of control) {
     const cell = JSON.parse(line);
@@ -225,6 +226,8 @@ try {
       const fields={nativeValues:transfer.nativeValues,nativeSend:transfer.nativeSend};
       Object.assign(globalThis,fields);
       Object.assign(repl.context,fields);
+      const previous=prepared;
+      prepared=undefined;
       if (cell.script) {
         process.argv = [process.execPath, cell.script, ...cell.args];
         process.exitCode = 0;
@@ -235,8 +238,12 @@ try {
         }
       } else {
         process.argv = [process.execPath, ...cell.args];
-        const code = cell.source_type === 'typescript' ? transpiler.transformSync(cell.code) : cell.code;
-        await evaluate(bunReplSource(code), observation);
+        const ts=cell.source_type==='typescript';
+        const mayReuse=cell.exchange && ts && cell.code.length<=6000;
+        const program=mayReuse && cell.reusePrepared && previous?.source===cell.code
+          ? previous.program : bunReplSource(ts ? transpiler.transformSync(cell.code) : cell.code);
+        await evaluate(program, observation);
+        if(mayReuse && program.length<=32768) prepared={source:cell.code,program};
       }
       observation.exported=transfer.exported();
       // Values travel only in the final protocol frame.

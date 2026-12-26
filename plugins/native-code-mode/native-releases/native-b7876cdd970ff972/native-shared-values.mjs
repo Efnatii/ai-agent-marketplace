@@ -1,8 +1,22 @@
-import {decodeValue, VALUE_BYTES} from './native-value-codec.mjs';
+import {decodeValue, encodeValue, VALUE_BYTES} from './native-value-codec.mjs';
 
 import {nameForSession,validValueName as valid} from './native-inline-routing.mjs';
 
+// Wire objects arrive as JSON. Keep arguments as data through all four
+// kernels, and never store a caller's parameter values with the source.
+function names(o,field) {
+  if(o===undefined)return [];
+  const keys=o && typeof o==='object' && !Array.isArray(o) &&
+    [null,Object.prototype].includes(Object.getPrototypeOf(o)) && Object.keys(o);
+  if(!keys || keys.length<1 || keys.length>16 || !keys.every(valid))
+    throw Error('В '+field+' передайте объект с 1–16 допустимыми именами. Код не выполнялся.');
+  return keys;
+}
+
 export function createValueStore() {
+  // Same nested JSON object on preflight and dispatch, never shared across
+  // RPCs. Re-check current snapshot versions when a queued request starts.
+  const staged=new WeakMap();
   const scopes=new Map();
   const pending=new Map();
   const waiting=(scope,name)=>[...(pending.get(scope)?.values()??[])].filter(v=>name===undefined||v.name===name);
@@ -50,15 +64,26 @@ export function createValueStore() {
     owners.set(thread,guard);
     return guard;
   }
-  function prepare(scope,thread,args) {
+  function preflight(scope,thread,args) {
+    // A stale binding must not advance the branch of an edited program.
+    prepare(scope,thread,args,true);
+  }
+  function prepare(scope,thread,args,stage=false) {
     nameForSession(args);
     const owner=authorize(scope,thread);
-    const {save_as:name,load_values:keys,if_version:expected=0}=args;
-    if(name===undefined&&keys===undefined&&args.if_version===undefined) return;
+    const {save_as:name,load_values:requested,if_version:expected=0,inputs,load_versions:pins}=args;
+    if(name===undefined&&requested===undefined&&args.if_version===undefined&&inputs===undefined&&pins===undefined) return;
+    const guards=names(pins,'load_versions');
+    const direct=names(inputs,'inputs');
+    const keys=requested===undefined && guards.length ? guards : requested;
     if((name!==undefined&&!valid(name))||(name===undefined&&args.if_version!==undefined)||!Number.isSafeInteger(expected)||expected<0)
       throw Error('Проверьте имя save_as и версию if_version. Код не выполнялся.');
     if(keys!==undefined&&(!Array.isArray(keys)||!keys.length||keys.length>16||!keys.every(valid)||new Set(keys).size!==keys.length))
       throw Error('В load_values передайте от 1 до 16 разных имён. Код не выполнялся.');
+    if(guards.some(k=>!keys.includes(k)||!Number.isSafeInteger(pins[k])||pins[k]<1))
+      throw Error('В load_versions нужны положительные целые версии запрошенных значений. Код не выполнялся.');
+    if(direct.some(k=>keys?.includes(k)) || direct.length+(keys?.length??0)>16)
+      throw Error('В inputs и загружаемых значениях укажите до 16 разных имён без совпадений. Код не выполнялся.');
     const values=scopes.get(scope);
     const current=values?.get(name);
     if(name && (current?.version??0)!==expected) throw Error(conflict(name,current).message+' Код не выполнялся.');
@@ -67,10 +92,28 @@ export function createValueStore() {
       if(running.length)throw Error('Значение «'+key+'» ещё готовится. Дождитесь запуска по job_id '+running.map(v=>v.job_id).join(', ')+'. Код чтения не выполнялся.');
       const obj=values?.get(key);
       if(!obj) throw Error('Значение «'+key+'» отсутствует в этом чате и подключении. Код не выполнялся.');
+      if(pins && Object.hasOwn(pins,key) && pins[key]!==obj.version)
+        throw Error('Для «'+key+'» запрошена версия '+pins[key]+', текущая '+obj.version+'. Код не выполнялся.');
       return obj;
     });
-    if(items.reduce((s,v)=>s+v.bytes,0)>VALUE_BYTES) throw Error('Вход больше 256 КиБ. Запросите меньше значений или используйте файл.');
     const loaded=items.map(describe);
+    const supplied=[];
+    let bytes=items.reduce((s,v)=>s+v.bytes,0);
+    const cached=stage?undefined:staged.get(inputs);
+    if(cached) staged.delete(inputs);
+    for(const key of direct) {
+      let value;
+      try { value=cached?.get(key)??encodeValue(inputs[key]); }
+      catch(error) {throw Error('Параметр «'+key+'». '+error.message+' Код не выполнялся.');}
+      const size=Buffer.byteLength(JSON.stringify(value));
+      bytes+=size;
+      if(bytes>VALUE_BYTES) break;
+      supplied.push({name:key,type:value.t,bytes:size});
+      items.push({name:key,value});
+    }
+    if(bytes>VALUE_BYTES) throw Error('Вход больше 256 КиБ. Запросите меньше значений или используйте файл.');
+    if(stage && inputs) staged.set(inputs,new Map(items.slice(loaded.length).map(item=>[item.name,item.value])));
+    const info=supplied.length ? {loaded,supplied} : {loaded};
     return {
       frame:{items:items.map(({name,value})=>({name,value})),save:!!name},
       loaded,
@@ -86,7 +129,7 @@ export function createValueStore() {
       },
       finish(value) {
         if(!owner.active) throw Error('Область разрешений изменилась. Сохранение отменено.');
-        if (!name) return {loaded};
+        if (!name) return info;
         if (!value) throw Error('Код завершился без значения для «'+name+'». Данные не изменены.');
         const data=scopes.get(scope)??new Map();
         const prior=data.get(name);
@@ -102,15 +145,16 @@ export function createValueStore() {
         data.set(name,saved);
         total+=delta;
         scopes.set(scope,data);
-        return {loaded,saved:describe(saved)};
+        return {...info,saved:describe(saved)};
       },
     };
   }
-  return {authorize,metadata,prepare};
+  return {authorize,metadata,prepare,preflight};
 }
 
 export function describeTransfer(info) {
   const lines=[];
+  if(info?.supplied?.length) lines.push('Параметры '+info.supplied.map(x=>'«'+x.name+'»').join(', ')+'.');
   if(info?.loaded?.length) lines.push('Загружено '+info.loaded.map(x=>'«'+x.name+'» v'+x.version).join(', ')+'.');
   if(info?.saved) lines.push('Сохранено «'+info.saved.name+'» · версия '+info.saved.version+' · '+info.saved.bytes+' байт.');
   return lines.join('\n');

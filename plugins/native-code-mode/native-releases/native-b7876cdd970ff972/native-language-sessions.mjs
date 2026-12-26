@@ -143,6 +143,7 @@ function split(lane, chunk, marker, pipe) {
       continue;
     }
     if (found > cursor) raw.push(input.subarray(cursor, found));
+    if (raw.length) lane.hasData = true;
     for (const bytes of raw) lane.output.write(bytes);
     lane.tail = idle();
     lane.status = flag - 48;
@@ -152,6 +153,7 @@ function split(lane, chunk, marker, pipe) {
   lane.tail = end ? Buffer.from(input.subarray(end)) : input;
   if (end > cursor) raw.push(input.subarray(cursor, end));
   let drain = false;
+  if (raw.length) lane.hasData = true;
   for (const bytes of raw) if (!lane.output.write(bytes)) drain = true;
   if (drain) {
     pipe.pause();
@@ -236,6 +238,9 @@ export function createLanguageSessions(spawnSession, connectionLimit, clock = gl
   }
 
   function finish(item, status) {
+    // Cancellation can happen before dispatch. Completed jobs retain timing
+    // and effects, never the queue's reference to executable input or values.
+    item.args = undefined;
     item.finishedAt = performance.now();
     for (const lane of Object.values(item.lanes)) {
       if (lane.tail.length && !lane.pendingObservation) lane.output.write(lane.tail);
@@ -262,9 +267,14 @@ export function createLanguageSessions(spawnSession, connectionLimit, clock = gl
     kernel.active = job;
     const token = randomBytes(16).toString('hex');
     job.marker = Buffer.from('\0codex-cell:' + token + ':', 'ascii');
-    const frame = JSON.stringify({ token, code: job.args.code, script:job.args.script_path, source_type: job.args.source_type, args: job.args.args ?? [], exchange:job.args.exchange }) + '\n';
+    // The kernel also compares the exact inline source. A diagnostic of any
+    // kind, even a successful compile warning, requires a fresh parse.
+    const frame = JSON.stringify({ token, code: job.args.code, script:job.args.script_path, source_type: job.args.source_type,
+      args: job.args.args ?? [], exchange:job.args.exchange,
+      ...(kernel.clean && job.args.exchange && {reusePrepared:true}) }) + '\n';
     job.dispatchedAt = performance.now();
     job.timer = setTimeout(() => closeKernel(kernel, 'timeout'), job.args.timeout_ms ?? 60000);
+    job.args = undefined;
     kernel.child.stdin.write(frame, 'utf8', error => {
       if (error && !kernel.closing) closeKernel(kernel, 'transport');
     });
@@ -309,6 +319,7 @@ export function createLanguageSessions(spawnSession, connectionLimit, clock = gl
         kernel.ready = true;
         restarts.delete(id);
         const stderr = job.lanes.stderr;
+        kernel.clean = out === 0 && !stderr.hasData;
         job.processReport = processObserver?.register(stderr.processWindow);
         finish(job, { code: stderr.exitCode ?? out, signal: null, ...stderr.observations,
           ...(kernel.restart && {recovery:kernel.restart}) });

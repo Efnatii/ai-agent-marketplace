@@ -15,7 +15,7 @@ import { resolveNativeDesktop, prepareNativeTemp, isolateNodeKernelAssets } from
 
 import { authority, executionTitle, nativeExecution, rejectedExecution } from './native-execution.mjs';
 import { nativePackages } from './native-package-layout.mjs';
-import { inlineLanguageInvocation } from './native-inline-routing.mjs';
+import { inlineLanguageInvocation, transferFields } from './native-inline-routing.mjs';
 import { prepareRevision } from './native-source-edits.mjs';
 import { retainedOutput } from './native-retained-output.mjs';
 import { attachReportView, attachRawView, beginExecutionView, isLegacyExecutionView, rawViewResource } from './native-raw-view.mjs';
@@ -39,6 +39,7 @@ const [packages, { nativeExecutable, environment: nativeEnvironment, desktopPipe
   resolveNativeDesktop(codexHome, process.argv[2] ?? '--registered-desktop-runtime', process.env),
 ]);
 const exchange=createValueStore();
+const nodeLocalOptions=['session_id',...Object.keys(transferFields)];
 const execution = nativeExecution({
   exchange,
   configured: {
@@ -207,7 +208,9 @@ for await (const line of readline.createInterface({ input: process.stdin, crlfDe
         if (args && (typeof args.code==='string'||Object.hasOwn(args,'edit')||Object.hasOwn(args,'code_ref'))) {
           try { scope=authority(requestMeta).sessionScope; }
           catch (error) { if (Object.hasOwn(args,'edit')||Object.hasOwn(args,'code_ref')) throw error; }
-          source=prepareRevision(retained,scope,args);
+          const check=scope && (Object.hasOwn(args,'inputs') || Object.hasOwn(args,'load_versions'))
+            ? effective=>exchange.preflight(scope,requestMeta.threadId,effective) : undefined;
+          source=prepareRevision(retained,scope,args,check);
           if (source?.args) message.params.arguments=source.args;
           if (source?.revision) {
             source={revision:source.revision,scope,control:source.control,
@@ -218,7 +221,13 @@ for await (const line of readline.createInterface({ input: process.stdin, crlfDe
       } catch(error) {
         const text=error.name==='NativeSourceError'?error.message:'Не удалось проверить версию и профиль Native. Код не выполнялся.';
         latestViews.begin(message,view?.order);
-        writeReply({jsonrpc:'2.0',id:message.id,result:{isError:true,content:[{type:'text',text}]}});
+        const kind=['python','powershell','bun'].includes(args?.language)?args.language:'js';
+        const result=rejectedExecution(kind,args,text);
+        if(typeof args?.code!=='string' && args?.output_format!=='raw') {
+          const title=executionTitle(kind,args??{});
+          attachReportView(result,undefined,title);
+        }
+        writeReply({jsonrpc:'2.0',id:message.id,result});
         continue;
       }
       if (source?.control) {
@@ -280,7 +289,7 @@ for await (const line of readline.createInterface({ input: process.stdin, crlfDe
       const args=message.params.arguments??{};
       try { nodeAuth=authority(requestMeta); }
       catch(error) {
-        if (['session_id','load_values','if_version','save_as'].some(k=>Object.hasOwn(args,k))) throw error;
+        if (nodeLocalOptions.some(k=>Object.hasOwn(args,k))) throw error;
       }
     }
     if (message.method === 'tools/call') {
@@ -338,7 +347,7 @@ for await (const line of readline.createInterface({ input: process.stdin, crlfDe
     const enabled=processes.prepare(message,transfer?.frame);
     if(transfer&&!enabled)throw Error('Хост не передал проверенные метаданные обмена. Код не выполнялся.');
     const routed=nodeAuth && (args.session_id!==undefined || lane.name!=='main');
-    if(nodeAuth) for(const field of ['session_id','save_as','load_values','if_version'])delete args[field];
+    if(nodeAuth) for(const field of nodeLocalOptions)delete args[field];
     presentation.request(message, view?.order, view?.finish,{lane,transfer,routed,original});
     await lane.server.write(message);
   } catch (error) {

@@ -89,7 +89,7 @@ def check():
         raise RuntimeError('Запустите Python без -O.')
     p=read('performance-115.json')
     assert p['inventory']==NEW and p['previous']==OLD and p['inference'] is False
-    assert sha(ROOT/'inventory.json')==NEW and sha(ROOT/'evidence/inventory-114.json')==OLD
+    assert sha(ROOT/'evidence/inventory-115.json')==NEW and sha(ROOT/'evidence/inventory-114.json')==OLD
     result={'start':{},'sessions':{},'e7':{},'digest':{}}
     result['stdio']=paired_native(p['stdio'])
     repeat=p['replication']

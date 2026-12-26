@@ -542,6 +542,10 @@ def main():
     module = types.ModuleType("__main__")
     sys.modules["__main__"] = module
     write, compile_source, execute, encode = os.write, compile, exec, json.dumps
+    # One parameterized inline program per live kernel. Never cache results,
+    # script files or user globals. A filter change forces a new compile.
+    import warnings
+    prepared = None
     stdout, stderr = sys.stdout, sys.stderr
     library_origin = getattr(encodings.__loader__, "archive", None) or encodings.__file__
     check_library = library_origin and os.path.isfile(library_origin)
@@ -582,6 +586,7 @@ def main():
         try:
             exported = bind_transfer(module, cell.get("exchange", {}))
             sys.argv = [script or "-c", *cell["args"]]
+            previous, prepared = prepared, None
             if script:
                 # Open the actual file inside the sandbox. compile(bytes) respects
                 # source encoding and BOM. Keep the module and interpreter alive.
@@ -591,7 +596,20 @@ def main():
                     program = compile_source(source.read(), script, "exec", dont_inherit=True)
                 execute(program, module.__dict__)
             else:
-                execute(compile_source(cell["code"], "<Native Python>", "exec", dont_inherit=True), module.__dict__)
+                text = cell["code"]
+                eligible = bool(cell.get("exchange")) and 128 <= len(text) <= 12000
+                if eligible:
+                    filters = getattr(warnings, "filters", None)
+                    eligible = type(filters) is list and len(filters) <= 128 and sys.gettrace() is None and sys.getprofile() is None
+                if eligible:
+                    stamp = (id(filters), tuple(map(id, filters)), id(getattr(warnings, "showwarning", None)))
+                if eligible and cell.get("reusePrepared") and previous and previous[:2] == (text, stamp):
+                    program = previous[2]
+                else:
+                    program = compile_source(text, "<Native Python>", "exec", dont_inherit=True)
+                if eligible and len(program.co_code) <= 131072:
+                    prepared = (text, stamp, program)
+                execute(program, module.__dict__)
         except SystemExit as error:
             value = error.code
             if value is not None and not isinstance(value, int):
@@ -609,6 +627,9 @@ def main():
             trace = error.__traceback__
             traceback.print_exception(type(error), error, trace.tb_next if trace else None, file=stderr)
         finally:
+            if code:
+                prepared = None
+            previous = program = text = filters = None
             sys.argv = original_argv
             if script:
                 sys.path = saved_path

@@ -2,7 +2,7 @@
 // All offsets below refer to rows of the same original, before any replacement.
 import {randomBytes,createHmac} from 'node:crypto';
 
-import {sourceNamePattern as valid,sourceLine as line,sourceActions as actions} from './native-inline-routing.mjs';
+import {sourceNamePattern as valid,sourceLine as line,sourceActions as actions,validValueName} from './native-inline-routing.mjs';
 export const revisionKey = 'native-execution/revision';
 // The per-version random key is private to the stored record. A widget can
 // reopen that exact range on another connection with the same verified owner.
@@ -13,7 +13,7 @@ function ticket(v,start=1,end=v.lines) {
     .update(JSON.stringify([v.ref,start,end])).digest('hex').slice(0,48);
 }
 const route = ['language','source_type','interpreter','cwd','mode','session_id'];
-const options = ['timeout_ms','title','args','yield_after_ms','output_format','result_language','load_values','save_as','if_version'];
+const options = ['timeout_ms','title','args','yield_after_ms','output_format','result_language','inputs','load_values','load_versions','save_as','if_version'];
 const owns = (o,k) => Object.hasOwn(o,k);
 const obj = o => !!o && typeof o === 'object' && !Array.isArray(o);
 const wellFormed = text => typeof text === 'string' && text.isWellFormed() && !text.includes('\0');
@@ -105,12 +105,16 @@ function find(db,ref) {
   return value;
 }
 function metadata(v) {
-  return fields(v,['ref','version','branch','parent','action','restored','language','lines','title']);
+  return fields(v,['ref','version','branch','parent','action','restored','language','lines','title','input_keys','value_keys','version_keys']);
 }
 function formatLanguage(args) {
   return args.language==='bun' ? args.source_type??'javascript' : args.language??'javascript';
 }
 function label(v) {return v.ref+' · v'+v.version+' · '+v.language+' · '+v.lines+' стр.';}
+function interfaceLabel(v) {
+  const names=(key,items)=>items?.length?' · '+key+' '+items.join(', '):'';
+  return label(v)+names('inputs',v.input_keys)+names('load_values',v.value_keys)+names('load_versions',v.version_keys);
+}
 // A report sent to a model needs the actual output and a precise patch, not
 // another copy of the input. Only change a positively identified source block.
 // Raw, Raw View, and the immutable cached source are deliberately untouched.
@@ -125,7 +129,7 @@ export function revisionReport(first,revision) {
   if (!suffix.startsWith(closing)) return;
   const output=suffix.slice(closing.length);
   if (output && !output.startsWith('\n\n')) return;
-  const lines=split(code);
+  const lines=hunks.length?split(code):[];
   let patch=action==='rerun'?label(revision)+' · повтор без изменений':
     '--- '+parent+'\n+++ '+ref;
   let delta=0;
@@ -148,14 +152,37 @@ export function revisionReport(first,revision) {
   return mark+(action==='rerun'?'text':'diff')+'\n'+patch+'\n'+mark+output;
 }
 function history(db,e) {
-  check(e,['action','ref','before']);
+  check(e,['action','ref','before','query','limit']);
+  const limit=owns(e,'limit')?e.limit:20;
+  if(!Number.isInteger(limit)||limit<1||limit>20) fail('Укажите целый limit от 1 до 20.');
+  if(owns(e,'query') && (!wellFormed(e.query)||!e.query.trim()||e.query.length>96)) fail('В query нужна непустая строка до 96 символов.');
+  const terms=e.query?.trim().normalize('NFC').toLowerCase().split(/\s+/u);
   if (owns(e,'before') && (!Number.isSafeInteger(e.before)||e.before<1)) fail('Некорректный курсор истории.');
   const pivot=owns(e,'ref') ? find(db,e.ref) : undefined;
   const branch=pivot?.branchId??pivot?.branch;
-  const rows=db.list(branch,21,e.before);
-  const items=rows.slice(0,20);
-  const before=rows.length>20 ? items.at(-1).cursor : undefined;
-  const text=items.map(v=>label(v)+(v.parent?' ← '+v.parent:'')+(v.title?' · '+v.title:'')).join('\n') || 'Здесь пока нет сохранённых исходников.';
+  // Search only the authorized, bounded metadata. Read no code bodies and
+  // continue with the cursor of the last match rather than the last scan.
+  const rows=[];
+  let beforeScan=e.before;
+  do {
+    const window=terms?32:limit+1;
+    const page=db.list(branch,window,beforeScan);
+    for(const item of page) {
+      if(terms) {
+        const fields=[item.ref,item.branch,item.title,item.language,...(item.input_keys??[]),...(item.value_keys??[]),...(item.version_keys??[])];
+        const text=fields.join(' ').normalize('NFC').toLowerCase();
+        if(!terms.every(term=>text.includes(term))) continue;
+      }
+      rows.push(item);
+      if(rows.length>limit) break;
+    }
+    if(!terms || page.length<window || rows.length>limit) break;
+    beforeScan=page.at(-1).cursor;
+  } while(beforeScan);
+  const items=rows.slice(0,limit);
+  const before=rows.length>limit ? items.at(-1).cursor : undefined;
+  const text=items.map(v=>interfaceLabel(v)+(v.parent?' ← '+v.parent:'')+(v.title?' · '+v.title:'')).join('\n') ||
+    (terms?'Подходящих версий в этом чате нет.':'Здесь пока нет сохранённых исходников.');
   return {control:{text:text+(before?'\nСледующая страница · before '+before:''),data:{items,before}}};
 }
 function readSource(db,e) {
@@ -166,7 +193,7 @@ function readSource(db,e) {
   const rows=split(v.code);
   const code=rows.slice(start-1,end).join('');
   const data={...metadata(v),start,end,code};
-  const text=label(v)+'\n'+rows.slice(start-1,end).map((s,i)=>String(i+start)+' │ '+bare(s)).join('\n');
+  const text=interfaceLabel(v)+'\n'+rows.slice(start-1,end).map((s,i)=>String(i+start)+' │ '+bare(s)).join('\n');
   const base=parentSnapshot(db,v);
   return {control:{text,data},revision:{...metadata(v),start,end,code,
     [rangeTicket]:ticket(v,start,end),...(base && start===1 && end===v.lines && {hunks:restoreHunks(v,base)})}};
@@ -205,6 +232,29 @@ function save(db,record,hunks) {
   db.put(info,record);
   return info;
 }
+function requirements(args) {
+  // Persist names, never the input data or the version number to be reused.
+  const valueKeys=Array.isArray(args.load_values) && args.load_values.length<=16 && args.load_values.every(validValueName)
+    ? args.load_values.filter(k=>!owns(args.load_versions??{},k)) : [];
+  return {needsArgs:!!args.args?.length,needsInputs:!!args.load_values?.length,
+    ...(obj(args.inputs) && {input_keys:Object.keys(args.inputs)}),
+    ...(valueKeys.length && {value_keys:valueKeys}),
+    ...(obj(args.load_versions) && {version_keys:Object.keys(args.load_versions)})};
+}
+function checkReplay(origin,args,changed) {
+  if(origin.needsArgs && !owns(args,'args')) fail('Укажите args заново. Аргументы запуска не сохраняются.');
+  if(origin.needsInputs && !owns(args,'load_values') && !owns(args,'load_versions') && !owns(args,'inputs'))
+    fail('Укажите load_values заново. Значения не сохраняются с кодом.');
+  // A new program may explicitly declare a different input contract. Reruns
+  // and unchanged forks must always supply the original required names.
+  const redefining=changed && (obj(args.inputs)||obj(args.load_versions)||Array.isArray(args.load_values));
+  const missing=(redefining?[]:origin.input_keys??[]).filter(k=>!owns(args.inputs??{},k) &&
+    !(Array.isArray(args.load_values) && args.load_values.includes(k)) && !owns(args.load_versions??{},k));
+  if(missing.length) fail('Для повтора укажите inputs или загрузите значения '+missing.join(', ')+'.');
+  const unpinned=(origin.version_keys??[]).filter(k=>!owns(args.load_versions??{},k) &&
+    (!redefining || (Array.isArray(args.load_values) && args.load_values.includes(k))));
+  if(unpinned.length) fail('Для повтора укажите load_versions для '+unpinned.join(', ')+'.');
+}
 function execute(db,args,e,action) {
   const optionsForAction={
     apply:['changes','run'],rerun:[],fork:['changes','run'],rollback:['to','run'],
@@ -233,21 +283,26 @@ function execute(db,args,e,action) {
     fail('Укажите session_id фактического сеанса или auto для независимого запуска.');
   }
   const replay=action==='rerun';
-  const ref=replay?base.ref:identifier(args.code_ref??fresh());
-  const next={...metadata(base),ref,branch:action==='fork'?ref:branch,
+  if(run) checkReplay(origin,args,code!==origin.code);
+  const forwarded=run?{...runtime,...fields(args,options),code}:undefined;
+  const engine=runtime.language==='bun'?{engine:'bun'}:{};
+  if(replay) {
+    // A repeat never creates a child revision. Do not split or recount the
+    // source, rederive parent identity or reserve another branch on this path.
+    return {args:forwarded,revision:{...metadata(base),action,code,hunks,...engine,[rangeTicket]:ticket(base)}};
+  }
+  const ref=identifier(args.code_ref??fresh());
+  reserve(db,ref);
+  const next={language:origin.language,ref,branch:action==='fork'?ref:branch,
     branchId:action==='fork'?undefined:base.branchId??branch,parentIdentity:ticket(base),
     version:action==='fork'?1:base.version+1,parent:base.ref,
     action,restored:restoring?.ref,code,lines:count(code),runtime,
     title:typeof args.title==='string'?args.title.slice(0,80):base.title};
-  if (!replay) reserve(db,ref);
-  if (run && origin.needsArgs && !owns(args,'args')) fail('Укажите args заново. Аргументы запуска не сохраняются.');
-  if (run && origin.needsInputs && !owns(args,'load_values')) fail('Укажите load_values заново. Значения не сохраняются с кодом.');
-  next.needsArgs=run?!!args.args?.length:origin.needsArgs;
-  next.needsInputs=run?!!args.load_values?.length:origin.needsInputs;
-  const info=replay?{...metadata(base),action}:save(db,next,hunks);
-  const revision={...info,code,hunks,...(runtime.language==='bun'&&{engine:'bun'}),[rangeTicket]:ticket(replay?base:next)};
+  Object.assign(next,run?requirements(args):fields(origin,['needsArgs','needsInputs','input_keys','value_keys','version_keys']));
+  const info=save(db,next,hunks);
+  const revision={...info,code,hunks,...engine,[rangeTicket]:ticket(next)};
   if (!run) return {control:{text:label(info)+'\nСохранено без запуска.',data:info},revision};
-  return {args:{...runtime,...fields(args,options),code},revision};
+  return {args:forwarded,revision};
 }
 
 function operation(db,args) {
@@ -269,12 +324,12 @@ function operation(db,args) {
   if (!wellFormed(code)||!code.trim()||code.length>sourceLimit) fail('Для сохранения нужен непустой допустимый исходник.');
   const runtime=fields(args,route);
   const record={ref,branch:ref,version:1,action:'save',code,runtime,
-    language:formatLanguage(args),lines:count(code),needsArgs:!!args.args?.length,needsInputs:!!args.load_values?.length,
+    language:formatLanguage(args),lines:count(code),...requirements(args),
     title:typeof args.title==='string'?args.title.slice(0,80):undefined};
   return {args:{...forward,code},revision:save(db,record)};
 }
 
-export function prepareRevision(retained,scope,args) {
+export function prepareRevision(retained,scope,args,preflight) {
   if (!obj(args)) return;
   const explicit=owns(args,'edit')||owns(args,'code_ref');
   if (['job_id','wait_ms','stream','offset','preview','values','script_path'].some(k=>owns(args,k))) {
@@ -287,7 +342,14 @@ export function prepareRevision(retained,scope,args) {
     return;
   }
   const writing=!['show','history','rerun'].includes(args.edit?.action);
-  const result=retained.sourceTransaction(scope,writing,db=>operation(db,args));
+  const result=retained.sourceTransaction(scope,writing,db=>{
+    const pending=operation(db,args);
+    if(writing && preflight && pending.args) {
+      try { preflight(pending.args); }
+      catch(error) { throw Object.assign(error,{name:'NativeSourceError'}); }
+    }
+    return pending;
+  });
   if (!result) {
     if (explicit) fail('История кода временно недоступна. Проверьте свободное место и доступ к каталогу Native.');
     return {warning:'Не удалось сохранить исходник для edit.'};

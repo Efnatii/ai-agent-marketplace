@@ -1,13 +1,12 @@
 import { execFile, spawn } from 'node:child_process';
-import { createHash, randomBytes, randomUUID } from 'node:crypto';
+import { randomBytes, randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { nativeHelper } from './native-package-layout.mjs';
 const bundledSupervisor = fileURLToPath(new URL('./native-process-job.exe', import.meta.url));
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { Writable } from 'node:stream';
-import { pipeline } from 'node:stream/promises';
+import { createStreamStore } from './native-stream-store.mjs';
 import { stripVTControlCharacters } from 'node:util';
 import { deflateRawSync } from 'node:zlib';
 import {createValueStore,describeTransfer} from './native-shared-values.mjs';
@@ -499,25 +498,6 @@ function withJobReceipt(result, value, title) {
   return result;
 }
 
-function capture(readable, handle) {
-  let bytes = 0;
-  const hash = createHash('sha256');
-  const writer = new Writable({
-    write(chunk, _encoding, callback) {
-      (async () => {
-        for (let written = 0; written < chunk.length;) {
-          const { bytesWritten } = await handle.write(chunk, written, chunk.length - written, bytes + written);
-          if (!bytesWritten) throw Error('Не удалось записать весь исходный вывод.');
-          written += bytesWritten;
-        }
-        hash.update(chunk);
-        bytes += chunk.length;
-      })().then(() => callback(), callback);
-    },
-  });
-  return pipeline(readable, writer).then(() => ({ bytes, sha256: hash.digest('hex') }));
-}
-
 async function range(handle, offset, bytes) {
   if (Buffer.isBuffer(handle)) return handle.subarray(offset, offset + bytes);
   const data = Buffer.alloc(bytes);
@@ -685,9 +665,7 @@ export function nativeExecution({ configured = {}, exchange = createValueStore()
 
   async function forget(job) {
     jobs.delete(job.id);
-    await Promise.allSettled(Object.values(job.handles).map(handle => handle.close()));
-    await Promise.allSettled(Object.values(job.files).map(file => fs.unlink(file)));
-    await fs.rmdir(job.dir).catch(() => {});
+    await job.storage.close();
   }
 
   function stop(job, reason) {
@@ -776,6 +754,7 @@ export function nativeExecution({ configured = {}, exchange = createValueStore()
     const file = p.script_path === undefined ? undefined : path.resolve(workingDirectory,p.script_path);
     const transfer=language ? exchange.prepare(auth.sessionScope,auth.thread,p) : undefined;
     const cellInput = session ? {...p,...(file&&{script_path:file}),...(transfer&&{exchange:transfer.frame})} : p;
+    if (session && transfer) delete cellInput.inputs; // Only the typed frame belongs in the kernel queue.
     // Keep the actual script and arguments on the receipt. The driver command
     // is private to the launcher and must never replace the user's source.
     const invocation = !session || file ? await command(name, p, auth, configured, workingDirectory) : undefined;
@@ -786,14 +765,12 @@ export function nativeExecution({ configured = {}, exchange = createValueStore()
     const displayed = invocation ?? argv;
     checkStart(request);
     await reserve();
-    const handles = {};
-    let dir, files, job, child, cell, receipt;
+    const storage = createStreamStore(temp, INLINE_BYTES);
+    let job, child, cell, receipt;
     try {
       checkStart(request);
-      dir = await fs.mkdtemp(path.join(temp, 'codex-native-output-'));
-      files = { stdout: path.join(dir, 'stdout'), stderr: path.join(dir, 'stderr') };
       job = {
-        id: randomUUID(), scope: auth.sessionScope, dir, files, handles, exitCode: null, signal: null, kind: name, session,
+        id: randomUUID(), scope: auth.sessionScope, storage, handles: storage.handles, exitCode: null, signal: null, kind: name, session,
         readers: 1,
         started: Date.now(), title: executionTitle(name, p), source: displayedSource(name, p, displayed), resultLanguage:p.result_language, sourceInStart: p.output_format !== 'raw',
         executable: argv[0], args: p.code === undefined ? displayed.slice(1) : p.args ?? [], launchCwd: workingDirectory, detached,
@@ -802,7 +779,6 @@ export function nativeExecution({ configured = {}, exchange = createValueStore()
         ...(p.script_path !== undefined && p.args?.length && { reportSource: displayedSource(name, p, displayed, true) }),
         ...(name === 'powershell' && !session && typeof p.code === 'string' && { inlineSource: powershellInlineSource(p.code) }),
       };
-      for (const stream of ['stdout', 'stderr']) handles[stream] = await fs.open(files[stream], 'wx+', 0o600);
       if (name === 'powershell' && !session) receipt = observePowerShellSession({ isolated:true });
       if (session) await sessions.waitForIdleClose(auth.sessionScope, name, interpreter, sessionDirectory(directory, auth),p.session_id);
       // No asynchronous step between this check and handing off the work.
@@ -819,9 +795,7 @@ export function nativeExecution({ configured = {}, exchange = createValueStore()
       request.releaseDispatch = undefined;
     } catch (error) {
       receipt?.close();
-      await Promise.allSettled(Object.values(handles).map(handle => handle.close()));
-      if (files) await Promise.allSettled(Object.values(files).map(file => fs.unlink(file)));
-      if (dir) await fs.rmdir(dir).catch(() => {});
+      await storage.close();
       throw error;
     } finally {
       startingJobs--;
@@ -847,7 +821,7 @@ export function nativeExecution({ configured = {}, exchange = createValueStore()
     const untrack=transfer?.track(job.id);
     if(untrack) job.waitingValue=p.save_as;
     const stderr = receipt ? receipt.stream(source.stderr) : source.stderr;
-    const collect = (stream, input) => capture(input, handles[stream]).catch(error => {
+    const collect = (stream, input) => storage.capture(stream,input).catch(error => {
       stop(job, 'cancelled');
       throw error;
     });

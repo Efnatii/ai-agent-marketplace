@@ -18,6 +18,8 @@ export const sourceFields = {
       to:{...revisionName,description:'Ancestor on rollback. Defaults to the parent.'},
       run:{type:'boolean',description:'apply runs by default. fork and rollback only save a version unless run:true. Rerun always executes.'},
       start:sourceLine,end:sourceLine,
+      query:{type:'string',minLength:1,maxLength:96,description:'History only. Match words in name, title, language or input names.'},
+      limit:{type:'integer',minimum:1,maximum:20,description:'History page size. Default 20.'},
       before:{type:'integer',minimum:1,maximum:Number.MAX_SAFE_INTEGER,description:'History cursor from the preceding page.'},
     }},
 };
@@ -26,6 +28,10 @@ const key = {type:'string',minLength:1,maxLength:48,pattern:flat.source};
 export const validValueName = name => typeof name==='string' && flat.test(name);
 export const sessionField = {...key, description:'Inline defaults to main. Pin a name to reuse variables in FIFO order. Use different names or auto for parallel work. Unpinned files may use other workers. Session mode only.'};
 export const transferFields={
+  inputs:{type:'object',minProperties:1,maxProperties:16,propertyNames:key,additionalProperties:true,
+    description:'Per-call JSON parameters, also with edit.rerun. Session only. Read nativeValues (Node/Bun), native_values (Python), $NativeValues (PowerShell). Not saved in revisions.'},
+  load_versions:{type:'object',minProperties:1,maxProperties:16,propertyNames:key,additionalProperties:{type:'integer',minimum:1,maximum:Number.MAX_SAFE_INTEGER},
+    description:'Read saved values at these exact versions, e.g. {"orders":3}. Alone or a subset of load_values. Stale inputs stop before execution.'},
   save_as:{...key,description:'On success only. Node/Bun nativeSend(value), Python native_send(value), PowerShell $NativeExport. For a running job wait on job_id then check transfer.saved. Survives kernel restart within the connection. Use if_version to replace.'},
   load_values:{type:'array',items:key,minItems:1,maxItems:16,uniqueItems:true,description:'Load named snapshots from the same chat and permissions. Read nativeValues in Node/Bun, native_values in Python, $NativeValues in PowerShell. Session mode only.'},
   if_version:{type:'integer',minimum:0,maximum:Number.MAX_SAFE_INTEGER,description:'Expected version for save_as. Zero creates a new name. Existing values require their current version.'},
@@ -34,7 +40,7 @@ export const valuesField={type:'string',enum:['list','drop'],description:'List s
 export function nameForSession(args,{reset=false}={}) {
   const id=args.session_id;
   if (id!==undefined&&(!validValueName(id)||reset&&id==='auto'))throw Error('Укажите точное имя сеанса длиной до 48 символов.');
-  if (['isolated','detached'].includes(args.mode) && (id!==undefined||args.save_as!==undefined||args.load_values!==undefined||args.if_version!==undefined))
+  if (['isolated','detached'].includes(args.mode) && (id!==undefined || Object.keys(transferFields).some(k=>Object.hasOwn(args,k))))
     throw Error('Имена сеансов и обмен значениями доступны в режиме session. Код не выполнялся.');
   return id ?? 'main';
 }
@@ -110,7 +116,7 @@ export function addInlineLanguageOptions(tool, languageTools) {
     'PowerShell Windows cmdlets: Get-ChildItem, Get-Item, Get-Content, Get-FileHash, Get-Process, Get-Service, Where-Object. Командлеты Windows, чтение файлов, процессы и службы.',
     'Never wrap interpreters in JS. Поиск через rg.exe (ripgrep) и работа с Git из Node.js через execFile или spawn с shell:false. Give rg a path ["-n","--",pattern,"."].',
     'Use interpreter for project Python. Sessions expire after 300 idle seconds. Check restart warning. Use mode: detached for supervised jobs.',
-    'Pin session_id to reuse variables. Use auto or separate names for parallel calls. Cross-language: save_as and load_values.',
+    'Pin session_id to reuse variables. Use auto or separate names for parallel calls. Pass JSON as inputs, reuse snapshots via save_as and load_values or load_versions.',
     'Inline code is versioned even on failure. Use edit with ref and 1-based inclusive changes or action history. Check effects before rerun.',
     ...(wait && page ? ['Default Report. For Code Mode analysis use raw and return selected fields. For waits or pages reuse job_id, never relaunch.'] : []),
     'Node.js only: the homeDir field can be null; use node:os homedir() for the Windows user home. ' + nodeDetails,

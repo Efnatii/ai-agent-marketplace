@@ -30,16 +30,17 @@ def inventory():
     evidence=ROOT/'evidence'
     assert meta['version']==VERSION and meta['engine']==ENGINE and meta['previous']==OLD and meta['inventory']==NEW
     assert set(meta['receipts'])==RECEIPTS and set(meta['files'])==TRACKED
-    for subdir,items in [(evidence,meta['receipts']),(ROOT,meta['files'])]:
-        for name,digest in items.items():
-            assert sha(subdir/name)==digest,name
-    from json import loads
-    files=loads((ROOT/'inventory.json').read_bytes())
-    assert sha(ROOT/'inventory.json')==NEW and len(files)==91
-    assert all(sha(ROOT/f)==h for f,h in files.items())
-    plugin=ROOT/'plugins/native-code-mode'
-    assert loads((plugin/'plugin.json').read_bytes())['version']==VERSION
-    assert [p.name for p in (plugin/'native-releases').iterdir()]==[ENGINE]
+    for name,digest in meta['receipts'].items():
+        assert sha(evidence/name)==digest,name
+    for name,digest in meta['files'].items():
+        archived=(name.startswith('docs/') and 'release-' not in name) or name in ('tests/check_115.py','verification/compare_115.py')
+        checked=evidence/('before-116-'+Path(name).name+'.txt') if archived else ROOT/name
+        assert sha(checked)==digest,name
+    files=read('inventory-115.json')
+    assert sha(evidence/'inventory-115.json')==NEW and len(files)==91
+    assert all(f.startswith(('plugins/native-code-mode/','.agents/plugins/')) for f in files)
+    assert any('/native-releases/'+ENGINE+'/' in f for f in files)
+    plugin={k.removeprefix('plugins/native-code-mode/'):v for k,v in files.items() if k.startswith('plugins/native-code-mode/')}
     assert sum(k.startswith('plugins/native-code-mode/') for k in files)==90
     app=read('marketplace-local115.json')
     assert app['accepted'] and app['unchanged'] and app['source']=='local marketplace' and app['inference'] is False
@@ -82,7 +83,7 @@ def contracts(plugin):
         assert {e['category'] for e in c['ps1']}=={'powershell_registry_access','powershell_authorization_check'}
     roles=f['roles']
     assert roles['engine']==ENGINE and roles['inference'] is False
-    assert roles['installedSkill']==sha(plugin/'skills/native-execution/SKILL.md')
+    assert roles['installedSkill']==plugin['skills/native-execution/SKILL.md']
     assert [a['role'] for a in roles['profiles']]==['new','child','continued']
     assert all(len(a['nativeTools'])==16 and a['nativeTools']==roles['profiles'][0]['nativeTools'] for a in roles['profiles'])
     assert len(roles['checks'])==4 and all(s['ok'] and s['values']==[s['expected']]*3 for s in roles['checks'])
@@ -116,7 +117,7 @@ def contracts(plugin):
 def visuals(plugin):
     v=read('visual-115.json')
     built=read('widget-build.json')
-    assert sha(plugin/'native-releases'/ENGINE/built['emitted'])==built['sha256']
+    assert plugin['native-releases/'+ENGINE+'/'+built['emitted']]==built['sha256']
     assert v['inventory']==NEW and v['widget']==built['html']
     window=v['window']
     assert window['passed'] and window['engine']==ENGINE and not(window['requests'] or window['errors'])

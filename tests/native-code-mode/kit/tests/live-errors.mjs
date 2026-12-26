@@ -44,7 +44,8 @@ const save=()=>writeFile(join(output,'result.json'),JSON.stringify(report,null,2
 try{
   await rpc('initialize',{protocolVersion:'2025-06-18',capabilities:{},clientInfo:{name:'native-acceptance',version:'1'}});
   rpc('notifications/initialized',{},true);
-  const args={title:'Получить контрольное значение',language:'python',code:'print(42)',output_format:'report',yield_after_ms:9500};
+  const reuse=process.argv.includes('--reuse')?await import('./reuse-widget.mjs'):null;
+  const args=reuse?reuse.start():{title:'Получить контрольное значение',language:'python',code:'print(42)',output_format:'report',yield_after_ms:9500};
   const good=await run(args);
   assert(!good.isError,'Initial call failed '+good.content?.[0]?.text?.slice(0,160));
   const uri=good._meta?.ui?.resourceUri;
@@ -112,6 +113,9 @@ try{
       assert(item.errorFields>0&&item.empty===0);
     }
   }
+  if(reuse){
+    await reuse.check({page,guest,args,good,output,run,report,save,hash});
+  }else{
   await snap('01-success',0);
   const trials=[
     ['02-timeout',{title:'Прервать скрипт по времени',language:'python',mode:'isolated',code:'import time\ntime.sleep(6)',timeout_ms:1350,yield_after_ms:4200}],
@@ -128,6 +132,7 @@ try{
   }
   assert.equal(report.hostResults,1);assert.equal(report.errors.length,0);
   assert.deepEqual(report.watch.map(e=>e.revision).filter(Boolean),[1,2,3,4]);
+  }
   report.success=true;
 } catch(e){report.exception=e.message;throw e}
 finally{

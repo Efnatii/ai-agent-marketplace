@@ -1,0 +1,57 @@
+{
+  "markdown": "f6fc8723aace3ff9bb164eab99f1bb79f58ebe0d298280ee6a2f2657f1917c57",
+  "test": "a0404378b1dc92175eacb1371621cd3823f68534cb274b37cbbb19a8fe0c66e4",
+  "build": "8ae7bce1e0088382a5706946d15652b092250b4785639d421b9e741f6b9024ca",
+  "ok": true,
+  "cases": [
+    {
+      "example": 1,
+      "source": "c33d942e1d6b839439acc3f30bacaef6695aed3f91689b614f56a5334c734bd9",
+      "result": "7bc770ff04867d0e819410efb3c2ed2c5603197d1770fb1f42cbe93dcc9a381d",
+      "operations": 4,
+      "checked": [
+        "Сложить показания",
+        "Вычислить стоимость",
+        "Сверить версию PowerShell",
+        "Сверить итог в TypeScript",
+        "42"
+      ],
+      "ok": true
+    },
+    {
+      "example": 2,
+      "source": "c0ec29f5c1c0644d928a2bdfc0038f4510769cc476d299a933b149635bbee46a",
+      "result": "ed732e78c0848e1a530d16dbc71149cc98719c855fed969099ac4ef6aca864de",
+      "operations": 1,
+      "checked": [
+        "Стоимость по ведомости — 42"
+      ],
+      "ok": true
+    },
+    {
+      "example": 3,
+      "source": "0e2f4732e75cb6c127a6287b6ac6418308bf5fcbb15b7de98c49b43c75bf4604",
+      "result": "310ac7c823a5705dab01fe6b363116b5636d505183b0fae0d0a5233e579b09a5",
+      "operations": 1,
+      "checked": [
+        "Подтверждённая сумма — 42"
+      ],
+      "ok": true
+    },
+    {
+      "example": 4,
+      "source": "de0f7c7f1e9c5c0abfd7d35cde64bfc355ea836e9704564a9a631e6764e432b1",
+      "result": "a58bce3f4ccc3573fa3e47bc012447ad114eb03f7ed43a08e2ea5dc76bb09eeb",
+      "operations": 1,
+      "checked": [
+        "sample.mjs",
+        "function cost(n)"
+      ],
+      "ok": true
+    }
+  ],
+  "defaultSession": [
+    "d41be9ad11f483bd49cf05e5624e93b769de2b603a77185630c6427f8cc5cb3c",
+    "8334c554c7276f59674810b92fff5197cd46bf6ccbe872742f9b04ca31dfe3d1"
+  ]
+}
