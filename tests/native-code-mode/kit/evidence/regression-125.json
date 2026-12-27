@@ -1,0 +1,976 @@
+{
+ "inventory": "f95a157df7ba82910dc8f3e3c94f94e61b03b55de1971afb3853ae0c2464a4cb",
+ "suites": {
+  "architecture.mjs": {
+   "tests": 12,
+   "pass": 12,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "07292f3c27cb2fc1ade2999801dc0192b4097b530d0ffa72df0c9d8d2ffbd190",
+   "log": "6143831edb620692d96a97655c7bec049dcd0550aee833679930bbe891f3b94f"
+  },
+  "contract.mjs": {
+   "tests": 10,
+   "pass": 10,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "37d175425e93d4a94c31dfdc55c0ced8589f2f7f2ba3681ba204f0082750d804",
+   "log": "ea2ecf552f48f7faa6bffac3874294f9eecb78f140850b17b3400d5f9ff1c7e3"
+  },
+  "node-input.mjs": {
+   "tests": 27,
+   "pass": 27,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "a6c0fd9246aa13e7028b7f13ed445c228f0089dd1569091a9118d9243c8d0edf",
+   "log": "683a4f07bd015590557ed12921be8ef2c8511882b12e0e0ca0b8807c01871b58"
+  },
+  "source-edits.mjs": {
+   "tests": 12,
+   "pass": 12,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "0a925c3fd6066a6b38398011fc586c6616cb04e609607b398886f791ca281de3",
+   "log": "b35f38c997e62978fe97157361b17035f51bdd29c99feee248542556f01ead99"
+  },
+  "lifecycle.mjs": {
+   "tests": 10,
+   "pass": 10,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "25fd2abbec678f0162327ef798dff916e2370cfb8e1c93a185300b4e67ea27f0",
+   "log": "a47844b2919469ad097e9859390f47374755e33211449458e1863d5dd8c4a92d"
+  },
+  "continuations.mjs": {
+   "tests": 8,
+   "pass": 8,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "71f5a1d436815b7d1f2a4d3cfe182ceb794e3e8c6e4ec10bf4a7dd70fe12fd04",
+   "log": "d8b2ec75cff633e7d07320a08050b4a3a2846bf0099ea41bc9ee3aa00f7adcb4"
+  },
+  "first-failure.mjs": {
+   "tests": 7,
+   "pass": 7,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "62dffc5febcce067617b212d7bae5bd2d2b35521989730c37a2a1cd82a0a1174",
+   "log": "f8db7a7773fa3364777169a9c0f818f7c440cd125dc4c6699b39016221f198ac"
+  },
+  "efficiency.mjs": {
+   "tests": 11,
+   "pass": 11,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "d964fe83d936672eb4a9d7ff0078063e466539df6436276c3a49372a8f109ddb",
+   "log": "3b13b7e4f1a58eedeab34177411549ca69addb7c1d57ef2eb247b0799762d7ab"
+  },
+  "input-reuse.mjs": {
+   "tests": 14,
+   "pass": 14,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "ce2c138ee4e5a858a18d9c6f1f9706d7ddb1f029e516007e03642b57d96931e5",
+   "log": "334125548a80af7c374f36d5dc2f9e56c0be76a8be303b829a1f19f5a2fb3631"
+  },
+  "archive-accounting.mjs": {
+   "tests": 11,
+   "pass": 11,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "1d3270c63b64eace4b53fe78a2e91236b0bf654e238bc0fe3398c2024c7f5bf6",
+   "log": "4b673b96fb207ee0deca346c161ee77e79e5648bf267ff1c8c4fe16a0fe37aa6"
+  },
+  "source-capacity.mjs": {
+   "tests": 5,
+   "pass": 5,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "a5f3ecdd9f477a4fb9e4de0fac07eb7ef02f5abea773c8ee0790d7a3284a0e7e",
+   "log": "95b9e9d42f4b79bc08e4b1ab5914c020129a32bc9956bcc78804fae7c5c4ce29"
+  },
+  "value-parts.mjs": {
+   "tests": 11,
+   "pass": 11,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "5e7c52c43e95124ec5b28d417b3e9330bfb5e669b3e2606ddf6e68584f93bfa0",
+   "log": "c2885f69dc3a0741a3ba2d175da573560a0d0dd8dec8b83dd35d07642fe4e97c"
+  },
+  "batch-observation.mjs": {
+   "tests": 12,
+   "pass": 12,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "f290c61bd877a68ea2d836bf63063dfdbc00a212fb4ed645d9fd55125ec7f772",
+   "log": "ddbf5bbce702f9bf0f72a933f22cc46eaee2f6cb1128b35ab3413f69da8c59e8"
+  },
+  "package-catalog.mjs": {
+   "tests": 8,
+   "pass": 8,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "23c5804b212f1c67e7bced9c4e284cb6e5bd2af31b007dfbe26e82772ae4cf86",
+   "log": "c1fab95262adba6abb5db20ddb18ff6ff4552d5b8f809913de28d8e3062a8efa"
+  },
+  "catalog-batch.mjs": {
+   "tests": 7,
+   "pass": 7,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "113d2e335a54390b2c592ee466c1c263413ef29c293f9b702d4c901781465d2e",
+   "log": "46e8e74fd2697227386516f87cc7f3137680e300994eb5635665548d3a9c8543"
+  },
+  "archive-initial.mjs": {
+   "tests": 3,
+   "pass": 3,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "1755fc1abef490402dc221edd16e73f26ff2ce7d40e7deae7446be07dd8e3a36",
+   "log": "b4720bcb4a398385b48acd1e1ea08313e89e8e20f88d6ee94a15c3f7a3778113"
+  },
+  "flow.mjs": {
+   "tests": 8,
+   "pass": 8,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "93ff753dd2c08d0eefe707bac34825b18369222822b4342d2a4e13c4f76afdf8",
+   "log": "8f26ada075aedfd791d3001bac6a8adf0fe1fcb3adcf37a122774b705fc77f07"
+  },
+  "window_grants.mjs": {
+   "tests": 5,
+   "pass": 5,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "1710e0ae538bbdf4a46558d9285a134baaabd200d216fe1f3dfe5fd5c95f1bf8",
+   "log": "b2b76ad26b012d7252cf9d9fd59e5bd8fc5a2dec736a2042f4a3e84aee77e1dc"
+  },
+  "intent_123.mjs": {
+   "tests": 77,
+   "pass": 77,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "8f347f5b7b762f48dfd79646d06e732edec72c03b289bfcae6cd2600014ad081",
+   "log": "52a85fae697d437d0cfef4cd5d59f9b07731496b56f69f9672cb08282e2f38dc"
+  },
+  "intent_124.mjs": {
+   "tests": 76,
+   "pass": 76,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "4cf5cd2f6280cafb9e2f42c9f8a4d0ffa134706f795fb7f4f3290f350874774a",
+   "log": "03828252b313fa8135422f18b7f60920ae829215722a0c97a5e5576dce13c97b"
+  },
+  "intent_125.mjs": {
+   "tests": 101,
+   "pass": 101,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "043401df64439bfbcafa4862b83c06641a4eedc70c6647ee3c4fffe49d5990bc",
+   "log": "82095b81a35dc01d870ad15bf6e4c31437663804772fbf0eaaee399dbd2b3c8c"
+  }
+ },
+ "node": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+ "python": {
+  "workbench.py": {
+   "file": "8527989b7e8a792f0ca193bdb5cd7aca2994c35800360c635f631dcbd48990b1",
+   "cases": 15,
+   "log": "c12b9589dc1c2030a4d25e5f11c26bd5396f6e0dc604ddee9d076b361be943e8"
+  },
+  "documents_121.py": {
+   "file": "fb3e7f27577578943f37b096bd3b450096b0383f29d93d5cf9c1b77c6fee1630",
+   "cases": 9,
+   "log": "b1ff1ad02688e0fa2210ef771748c591b7b535bbabc08fc24f1e3de9424a1789"
+  },
+  "recipes_121.py": {
+   "file": "89455bc7cbe7487899c255647374188e52b4711e2b36a28b3c16d8bce8ac1834",
+   "cases": 8,
+   "log": "845f059d28684b687db33c03111f37fd37dcef084dc04fff42860671e681c50c"
+  }
+ },
+ "selection": {
+  "old": {
+   "node": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+   "sources": {
+    "intent_123.mjs": "8f347f5b7b762f48dfd79646d06e732edec72c03b289bfcae6cd2600014ad081",
+    "intent_124.mjs": "4cf5cd2f6280cafb9e2f42c9f8a4d0ffa134706f795fb7f4f3290f350874774a",
+    "intent_125.mjs": "043401df64439bfbcafa4862b83c06641a4eedc70c6647ee3c4fffe49d5990bc"
+   },
+   "release": "1.0.24",
+   "entry": "5256aaec5ee4126c46582dd8b503e7cea067d8cf8043d5bd96327da39296bc65",
+   "tests": 254,
+   "pass": 214,
+   "fail": 40,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "examples": [
+    "Контроль · Вычисли медиану через библиотеку Python numpy.",
+    "Контроль · У меня четыре идентификатора задач, дождись первой завершившейся одним вызовом.",
+    "Контроль · Запроси деталь у подключённого сервиса КОМПАС-3D по обозначению.",
+    "Контроль · Сохрани результат расчёта Python по имени для следующей ячейки PowerShell.",
+    "Контроль · Запусти существующий скрипт .ps1 двумя аргументами без переписывания текста.",
+    "Контроль · Возьми только байты 400–500 сохранённой версии объекта.",
+    "Контроль · Одновременно запроси данные из двух разных сервисов и по их ответам вычисли точный третий запрос.",
+    "Границы · Из сохранённой переменной возьми срез массива для ячейки Python",
+    "Границы · Передай в ячейку срез массива из именованной переменной",
+    "Границы · load_parts",
+    "Границы · Возьми 120 байтов с середины сохранённого объекта",
+    "Границы · Читать байты 25–90 уже записанной версии объекта",
+    "Границы · Запусти расчёт report.ps1, не переписывай код",
+    "Границы · Запустить файл scripts/build.js без замены содержимого",
+    "Границы · Выполни готовый файл main.py без правки кода",
+    "Границы · Есть три фоновые задачи. Дождись первой завершённой",
+    "Границы · Дождись всех запусков одним вызовом",
+    "Границы · Подожди завершения двух запусков",
+    "Границы · Дождаться завершения 4 задач",
+    "Границы · Дождись любого из имеющихся идентификаторов запусков",
+    "Границы · Подожди окончания этого запуска",
+    "Границы · Вычисли среднее в Python с помощью библиотеки statistics",
+    "Границы · Через библиотеку pandas в Python посчитай количество строк",
+    "Границы · Используй библиотеку numpy в Python для вычисления среднего",
+    "Границы · Выполни расчёт на Python через библиотеку NumPy",
+    "Границы · Выполни TypeScript в Bun с помощью библиотеки zod",
+    "Границы · Запомни итог Python для следующего вызова в Bun",
+    "Границы · Сохрани результат по имени для другой ячейки",
+    "Границы · Сохрани таблицу как parquet",
+    "Границы · Прочитать карточку изделия через подключённый MCP сервиса",
+    "Границы · Запроси сведения из внешнего сервиса по номеру детали",
+    "Границы · Узнай массу детали через КОМПАС-3D MCP",
+    "Границы · Получить документ от сервиса через его MCP",
+    "Границы · Запроси два сервиса параллельно, затем проверь ответы и передай результат в третий",
+    "Границы · Сделать два независимых чтения MCP и использовать их в зависимом запросе",
+    "Границы · Запусти несколько запросов разных MCP одновременно",
+    "Границы · Объедини две ветки вызовов из разных сервисов в одной ячейке",
+    "Границы · Сначала прочитай у двух сервисов, затем передай идентификатор в третий сервис",
+    "Границы · Два параллельных обращения к MCP, затем запрос на основе ответов",
+    "Границы · В Code Mode соедини два запроса сторонних MCP"
+   ],
+   "tap": "67ab9777aed2496d957600415dd26358036709362d5d48970b8343e3904f0383"
+  },
+  "new": {
+   "node": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+   "sources": {
+    "intent_123.mjs": "8f347f5b7b762f48dfd79646d06e732edec72c03b289bfcae6cd2600014ad081",
+    "intent_124.mjs": "4cf5cd2f6280cafb9e2f42c9f8a4d0ffa134706f795fb7f4f3290f350874774a",
+    "intent_125.mjs": "043401df64439bfbcafa4862b83c06641a4eedc70c6647ee3c4fffe49d5990bc"
+   },
+   "release": "1.0.25",
+   "entry": "e1b1522b256890f1ec291996d9a25d7b4d960b7cffc9973e684b3a7f95d906f1",
+   "tests": 254,
+   "pass": 254,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "examples": [],
+   "tap": "25b07dd933bc4110b2784ec049bb51904b80d47cb2f56e7066f9c38f0a708b5e"
+  }
+ },
+ "prior": {
+  "inventory": "5f1f227f1e8d8fd02956ff7e0dfd54c3b5d19121d2f441c5398f0bc2294463c8",
+  "observed": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "evidence": "370f221a36ed34716dc88a9b05addda84b8f588badcfdb42d854eaf0f0ba04cd",
+  "samePrompts": [
+   "сравнить две таблицы Excel изменения по ключу артикул",
+   "прочитать страницы pdf извлечь текст документа",
+   "проверить полноту ведомости сверить позиции и единицы",
+   "найти проверенный рецепт продолжить расчёт",
+   "сохранить данные передать из Python в Node.js",
+   "дочитать вывод фонового запуска",
+   "проверить установленные интерпретаторы",
+   "PowerShell Get-Content",
+   "выполнить TypeScript в Bun",
+   "сравнить изменения двух редакций документа",
+   "изменить строки кода ячейки",
+   "фоновая задача ожидание нескольких запусков",
+   "интерпретатор Python запустить скрипт"
+  ],
+  "runtime": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57"
+ },
+ "install": [
+  {
+   "action": "start",
+   "engine": "native-70f511ae2c651ca1",
+   "entryHash": "f8531520e389d3194045baae91b7d4d15bfdfc73d91b8a40fd6d02fd24603205",
+   "sourceHash": "5f1f227f1e8d8fd02956ff7e0dfd54c3b5d19121d2f441c5398f0bc2294463c8",
+   "registered": 1,
+   "verified": 175,
+   "version": "1.0.24"
+  },
+  {
+   "action": "upgrade",
+   "engine": "native-e7398049b418ace7",
+   "entryHash": "0c2d885e5b3f4e0f3a63615ff45bff21f8fd1571167b5b54e285e2a48ba92c8a",
+   "sourceHash": "f95a157df7ba82910dc8f3e3c94f94e61b03b55de1971afb3853ae0c2464a4cb",
+   "registered": 1,
+   "verified": 175,
+   "version": "1.0.25"
+  },
+  {
+   "action": "idempotence",
+   "engine": "native-e7398049b418ace7",
+   "entryHash": "0c2d885e5b3f4e0f3a63615ff45bff21f8fd1571167b5b54e285e2a48ba92c8a",
+   "sourceHash": "f95a157df7ba82910dc8f3e3c94f94e61b03b55de1971afb3853ae0c2464a4cb",
+   "registered": 1,
+   "verified": 175,
+   "version": "1.0.25"
+  },
+  {
+   "action": "rollback",
+   "engine": "native-70f511ae2c651ca1",
+   "entryHash": "f8531520e389d3194045baae91b7d4d15bfdfc73d91b8a40fd6d02fd24603205",
+   "sourceHash": "5f1f227f1e8d8fd02956ff7e0dfd54c3b5d19121d2f441c5398f0bc2294463c8",
+   "registered": 1,
+   "verified": 175,
+   "version": "1.0.24"
+  },
+  {
+   "action": "candidate",
+   "engine": "native-e7398049b418ace7",
+   "entryHash": "0c2d885e5b3f4e0f3a63615ff45bff21f8fd1571167b5b54e285e2a48ba92c8a",
+   "sourceHash": "f95a157df7ba82910dc8f3e3c94f94e61b03b55de1971afb3853ae0c2464a4cb",
+   "registered": 1,
+   "verified": 175,
+   "version": "1.0.25"
+  }
+ ],
+ "installRecord": "9c4c56a23de1ebb682600ac5e87c4e7f465dac786f271a63e60c51d45abbdd36",
+ "additional": {
+  "previous": {
+   "entry": "5256aaec5ee4126c46582dd8b503e7cea067d8cf8043d5bd96327da39296bc65",
+   "total": 30,
+   "passed": 17,
+   "rows": [
+    {
+     "expected": "code_mode",
+     "value": "save_as",
+     "query": "Запусти несколько параллельных вызовов MCP и передай ответ сервиса дальше"
+    },
+    {
+     "expected": "code_mode",
+     "value": "save_as",
+     "query": "Прочитать данные двух внешних MCP и передать их в третью ячейку"
+    },
+    {
+     "expected": "service_mcp",
+     "value": "checkpoint.get",
+     "query": "Получи по обозначению деталь через MCP системы КОМПАС"
+    },
+    {
+     "expected": "service_mcp",
+     "value": "query",
+     "query": "Запросить у сервиса историю одной детали"
+    },
+    {
+     "expected": "service_mcp",
+     "value": "object.read",
+     "query": "Получить у поставщика через MCP данные за два дня"
+    },
+    {
+     "expected": "profile",
+     "value": "profile",
+     "query": "Покажи время и расход вызовов этого подключения к MCP"
+    },
+    {
+     "expected": "job_id",
+     "value": "job_id",
+     "query": "Дождись завершения всего одного запуска"
+    },
+    {
+     "expected": "job_id",
+     "value": "job_id",
+     "query": "Ожидание запуска до четырех секунд"
+    },
+    {
+     "expected": "job_id",
+     "value": null,
+     "query": "Подожди 5 секунд завершение одной задачи"
+    },
+    {
+     "expected": "job_ids",
+     "value": "job_id",
+     "query": "Дождись завершения шести фоновых заданий"
+    },
+    {
+     "expected": "job_ids",
+     "value": "job_id",
+     "query": "Дождись 12 фоновых задач"
+    },
+    {
+     "expected": "job_ids",
+     "value": "job_ids",
+     "query": "Ожидание нескольких задач в группе"
+    },
+    {
+     "expected": "table.page",
+     "value": "table.page",
+     "query": "Дай 5 строк таблицы по ссылке с позиции 25"
+    },
+    {
+     "expected": "table.write",
+     "value": "table.page",
+     "query": "Запиши таблицу в xlsx"
+    },
+    {
+     "expected": "script_path",
+     "value": "script_path",
+     "query": "Запусти мой файл C:/src/test.py, не изменяй его"
+    },
+    {
+     "expected": "script_path",
+     "value": "apply_patch",
+     "query": "Запусти скрипт без редактирования файла"
+    },
+    {
+     "expected": "apply_patch",
+     "value": "apply_patch",
+     "query": "Отредактируй код в файле test.py, не переписывая всё"
+    },
+    {
+     "expected": "apply_patch",
+     "value": "apply_patch",
+     "query": "Исправь опечатку в README.md, не меняя формат"
+    },
+    {
+     "expected": "catalog",
+     "value": "catalog",
+     "query": "Найди пакет Python для вычисления расстояния"
+    },
+    {
+     "expected": "python",
+     "value": "catalog",
+     "query": "Посчитай сумму с помощью библиотеки Python"
+    },
+    {
+     "expected": "load_parts",
+     "value": "snapshot.load",
+     "query": "Читай срез массива из переменной"
+    },
+    {
+     "expected": "object.page",
+     "value": "object.page",
+     "query": "Дочитай 80 байт начиная с 200 у версии объекта"
+    },
+    {
+     "expected": "object.put",
+     "value": "object.put",
+     "query": "Записать новый объект из массива байтов"
+    },
+    {
+     "expected": "object.read",
+     "value": "object.read",
+     "query": "Прочитать значение сохраненного объекта"
+    },
+    {
+     "expected": "save_as",
+     "value": "snapshot.load",
+     "query": "Запомни результат в именованной переменной для следующей ячейки"
+    },
+    {
+     "expected": "snapshot.save",
+     "value": "snapshot.save",
+     "query": "Сохрани снимок переменных для работы завтра"
+    },
+    {
+     "expected": "doctor",
+     "value": "doctor",
+     "query": "Проверь доступность интерпретаторa Bun"
+    },
+    {
+     "expected": "recipe.search",
+     "value": "recipe.search",
+     "query": "Покажи готовый рецепт переноса данных"
+    },
+    {
+     "expected": "document.read",
+     "value": "document.read",
+     "query": "Извлеки текст PDF со статьёй про MCP"
+    },
+    {
+     "expected": "index.source",
+     "value": "index.source",
+     "query": "Показать исходный документ из локального индекса MCP"
+    }
+   ],
+   "file": "52afd5375a777ff4d3209eae493f0fd0f57564113c3e1b1fb6152788a9c4a630"
+  },
+  "current": {
+   "entry": "e1b1522b256890f1ec291996d9a25d7b4d960b7cffc9973e684b3a7f95d906f1",
+   "total": 30,
+   "passed": 30,
+   "rows": [
+    {
+     "expected": "code_mode",
+     "value": "code_mode",
+     "query": "Запусти несколько параллельных вызовов MCP и передай ответ сервиса дальше"
+    },
+    {
+     "expected": "code_mode",
+     "value": "code_mode",
+     "query": "Прочитать данные двух внешних MCP и передать их в третью ячейку"
+    },
+    {
+     "expected": "service_mcp",
+     "value": "service_mcp",
+     "query": "Получи по обозначению деталь через MCP системы КОМПАС"
+    },
+    {
+     "expected": "service_mcp",
+     "value": "service_mcp",
+     "query": "Запросить у сервиса историю одной детали"
+    },
+    {
+     "expected": "service_mcp",
+     "value": "service_mcp",
+     "query": "Получить у поставщика через MCP данные за два дня"
+    },
+    {
+     "expected": "profile",
+     "value": "profile",
+     "query": "Покажи время и расход вызовов этого подключения к MCP"
+    },
+    {
+     "expected": "job_id",
+     "value": "job_id",
+     "query": "Дождись завершения всего одного запуска"
+    },
+    {
+     "expected": "job_id",
+     "value": "job_id",
+     "query": "Ожидание запуска до четырех секунд"
+    },
+    {
+     "expected": "job_id",
+     "value": "job_id",
+     "query": "Подожди 5 секунд завершение одной задачи"
+    },
+    {
+     "expected": "job_ids",
+     "value": "job_ids",
+     "query": "Дождись завершения шести фоновых заданий"
+    },
+    {
+     "expected": "job_ids",
+     "value": "job_ids",
+     "query": "Дождись 12 фоновых задач"
+    },
+    {
+     "expected": "job_ids",
+     "value": "job_ids",
+     "query": "Ожидание нескольких задач в группе"
+    },
+    {
+     "expected": "table.page",
+     "value": "table.page",
+     "query": "Дай 5 строк таблицы по ссылке с позиции 25"
+    },
+    {
+     "expected": "table.write",
+     "value": "table.write",
+     "query": "Запиши таблицу в xlsx"
+    },
+    {
+     "expected": "script_path",
+     "value": "script_path",
+     "query": "Запусти мой файл C:/src/test.py, не изменяй его"
+    },
+    {
+     "expected": "script_path",
+     "value": "script_path",
+     "query": "Запусти скрипт без редактирования файла"
+    },
+    {
+     "expected": "apply_patch",
+     "value": "apply_patch",
+     "query": "Отредактируй код в файле test.py, не переписывая всё"
+    },
+    {
+     "expected": "apply_patch",
+     "value": "apply_patch",
+     "query": "Исправь опечатку в README.md, не меняя формат"
+    },
+    {
+     "expected": "catalog",
+     "value": "catalog",
+     "query": "Найди пакет Python для вычисления расстояния"
+    },
+    {
+     "expected": "python",
+     "value": "python",
+     "query": "Посчитай сумму с помощью библиотеки Python"
+    },
+    {
+     "expected": "load_parts",
+     "value": "load_parts",
+     "query": "Читай срез массива из переменной"
+    },
+    {
+     "expected": "object.page",
+     "value": "object.page",
+     "query": "Дочитай 80 байт начиная с 200 у версии объекта"
+    },
+    {
+     "expected": "object.put",
+     "value": "object.put",
+     "query": "Записать новый объект из массива байтов"
+    },
+    {
+     "expected": "object.read",
+     "value": "object.read",
+     "query": "Прочитать значение сохраненного объекта"
+    },
+    {
+     "expected": "save_as",
+     "value": "save_as",
+     "query": "Запомни результат в именованной переменной для следующей ячейки"
+    },
+    {
+     "expected": "snapshot.save",
+     "value": "snapshot.save",
+     "query": "Сохрани снимок переменных для работы завтра"
+    },
+    {
+     "expected": "doctor",
+     "value": "doctor",
+     "query": "Проверь доступность интерпретаторa Bun"
+    },
+    {
+     "expected": "recipe.search",
+     "value": "recipe.search",
+     "query": "Покажи готовый рецепт переноса данных"
+    },
+    {
+     "expected": "document.read",
+     "value": "document.read",
+     "query": "Извлеки текст PDF со статьёй про MCP"
+    },
+    {
+     "expected": "index.source",
+     "value": "index.source",
+     "query": "Показать исходный документ из локального индекса MCP"
+    }
+   ],
+   "file": "52afd5375a777ff4d3209eae493f0fd0f57564113c3e1b1fb6152788a9c4a630"
+  }
+ },
+ "advice": {
+  "verified": true,
+  "source": "f95a157df7ba82910dc8f3e3c94f94e61b03b55de1971afb3853ae0c2464a4cb",
+  "host": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+  "inference": false,
+  "rows": [
+   {
+    "prompt": "Сравни две таблицы в памяти по артикулу и найди изменившиеся позиции.",
+    "advice": {
+     "operations": [
+      "table.diff"
+     ]
+    }
+   },
+   {
+    "prompt": "Извлеки текст с 3-й и 8-й страниц локального PDF.",
+    "advice": {
+     "operations": [
+      "document.read"
+     ]
+    }
+   },
+   {
+    "prompt": "Выполни командлет Get-Service для списка системных служб.",
+    "advice": {
+     "field": "language",
+     "hint": "language:\"powershell\" и code с командлетами"
+    }
+   },
+   {
+    "prompt": "Найди ранее проверенный рецепт сверки сметы, ничего не запускай.",
+    "advice": {
+     "operations": [
+      "recipe.search",
+      "recipe.test"
+     ]
+    }
+   },
+   {
+    "prompt": "Проверь строки на пропуски, повторные ключи, единицы измерения и полноту страниц.",
+    "advice": {
+     "operations": [
+      "table.check"
+     ]
+    }
+   },
+   {
+    "prompt": "Дождись результата уже начатой фоновой задачи, идентификатор известен.",
+    "advice": {
+     "field": "job_id",
+     "hint": "job_id с wait_ms или со stream и offset в байтах"
+    }
+   },
+   {
+    "prompt": "Найди фразу в уже построенном локальном индексе проекта.",
+    "advice": {
+     "operations": [
+      "index.search",
+      "index.update"
+     ]
+    }
+   },
+   {
+    "prompt": "Исправь конкретную опечатку в файле проекта, не запуская скрипт.",
+    "advice": {
+     "hostTool": "apply_patch"
+    }
+   },
+   {
+    "prompt": "Подбери установленную библиотеку распознавания сканов.",
+    "advice": {
+     "field": "catalog",
+     "hint": "catalog:{query:\"формат\"} или catalog.queries для нескольких задач, без op и inputs"
+    }
+   },
+   {
+    "prompt": "Покажи время и объём вызовов этого подключения.",
+    "advice": {
+     "operations": [
+      "profile",
+      "kit"
+     ]
+    }
+   },
+   {
+    "prompt": "Вычисли медиану через библиотеку Python numpy.",
+    "advice": {
+     "field": "language",
+     "hint": "language:\"python\" и code с исходником Python"
+    }
+   },
+   {
+    "prompt": "Найди, что именно изменилось между двумя редакциями документа.",
+    "advice": {
+     "operations": [
+      "document.diff"
+     ]
+    }
+   },
+   {
+    "prompt": "У меня четыре идентификатора задач, дождись первой завершившейся одним вызовом.",
+    "advice": {
+     "field": "job_ids",
+     "hint": "job_ids с wait_for any или all и wait_ms до 15000"
+    }
+   },
+   {
+    "prompt": "Покажи исходную страницу по названному номеру записи в готовом индексе.",
+    "advice": {
+     "operations": [
+      "index.source"
+     ]
+    }
+   },
+   {
+    "prompt": "Узнай происхождение версии сохранённого набора данных.",
+    "advice": {
+     "operations": [
+      "object.trace",
+      "object.put",
+      "object.list"
+     ]
+    }
+   },
+   {
+    "prompt": "Запроси деталь у подключённого сервиса КОМПАС-3D по обозначению.",
+    "advice": {
+     "route": "service_mcp"
+    }
+   },
+   {
+    "prompt": "С учётом поправки к двум строкам пересчитай затронутые позиции сохранённой сметы.",
+    "advice": {
+     "operations": [
+      "calc.update",
+      "calc.page"
+     ]
+    }
+   },
+   {
+    "prompt": "Выполни фрагмент TypeScript без записи в файл.",
+    "advice": {
+     "field": "language",
+     "hint": "language:\"bun\", code и source_type:\"typescript\""
+    }
+   },
+   {
+    "prompt": "В уже сохранённой ячейке исправь только строки 5–6 и выполни новый вариант.",
+    "advice": {
+     "field": "edit",
+     "hint": "edit.ref и changes для строк ячейки с нумерацией от 1"
+    }
+   },
+   {
+    "prompt": "Сохрани результат расчёта Python по имени для следующей ячейки PowerShell.",
+    "advice": {
+     "field": "save_as",
+     "hint": "save_as, затем load_values по имени в следующем вызове"
+    }
+   },
+   {
+    "prompt": "Проверь качество извлечения текста из локального документа.",
+    "advice": {
+     "operations": [
+      "document.verify",
+      "document.read"
+     ]
+    }
+   },
+   {
+    "prompt": "Выполни только чтение SQL с группировкой по артикулу.",
+    "advice": {
+     "operations": [
+      "query",
+      "snapshot.load",
+      "recipe.run"
+     ]
+    }
+   },
+   {
+    "prompt": "Получить ещё двадцать строк сохранённой таблицы по ссылке, начиная с 800.",
+    "advice": {
+     "operations": [
+      "table.page"
+     ]
+    }
+   },
+   {
+    "prompt": "Загрузи контрольную точку ранее начатой операции по идентификатору.",
+    "advice": {
+     "operations": [
+      "checkpoint.get",
+      "snapshot.load"
+     ]
+    }
+   },
+   {
+    "prompt": "Уточни, какие дополнительные среды выполнения доступны в текущей установке.",
+    "advice": {
+     "operations": [
+      "doctor",
+      "recipe.run",
+      "recipe.import"
+     ]
+    }
+   },
+   {
+    "prompt": "Запусти существующий скрипт .ps1 двумя аргументами без переписывания текста.",
+    "advice": {
+     "field": "script_path",
+     "hint": "script_path и args для файла. Для .js в Bun задайте language:\"bun\""
+    }
+   },
+   {
+    "prompt": "Покажи проверенные шаги готового рецепта и необходимые привязки без выполнения.",
+    "advice": {
+     "operations": [
+      "recipe.plan",
+      "recipe.search",
+      "recipe.test"
+     ]
+    }
+   },
+   {
+    "prompt": "Найди затронутые документы проекта по изменившимся тегам в готовом индексе.",
+    "advice": {
+     "operations": [
+      "index.impact",
+      "index.search"
+     ]
+    }
+   },
+   {
+    "prompt": "Возьми только байты 400–500 сохранённой версии объекта.",
+    "advice": {
+     "operations": [
+      "object.page",
+      "object.put",
+      "object.list"
+     ]
+    }
+   },
+   {
+    "prompt": "Одновременно запроси данные из двух разных сервисов и по их ответам вычисли точный третий запрос.",
+    "advice": {
+     "route": "code_mode"
+    }
+   }
+  ]
+ },
+ "zoom": {
+  "html": "fe94e696019c7f74a75a24e6f728845efa437ab1d53f7069b990062d19947b8b",
+  "counts": {
+   "tab-local": 72,
+   "tab-measure": 300,
+   "tab-edge": 120
+  },
+  "gaps": {
+   "75": 0.5,
+   "90": 0.100677490234375
+  },
+  "previous": "ad1af6ef83572ca37a96720b781d720b88d3f9cb11e5315fdd344fcb0098e32d"
+ }
+}

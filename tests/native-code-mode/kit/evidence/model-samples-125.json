@@ -1,0 +1,728 @@
+{
+ "survey-125": [
+  {
+   "harness": "7b04b8393f74d206361133a00d9a50f1773653602c47351ffb22fa6ec530caea",
+   "group": 0,
+   "model": "openrouter/openrouter-free",
+   "wire": "openrouter/free",
+   "tier": "default",
+   "sent": "8b76894900d571b19a4ab546277f8126595676cd60035260dbe17a545bf2c268",
+   "surface": "fd386df386eff4258e2cc4362209779fb37778e8f1362f7bfbe5d711674b45d7",
+   "characters": 20465,
+   "synthetic": true,
+   "toolExecution": false,
+   "started": 1798351795.025337,
+   "ok": false,
+   "structured": true,
+   "http": 200,
+   "responseHash": "e2e13ef3d78157e22815d01bfc59d7ad6f25506a42292b564732a634b0e43bd4",
+   "reported": "nvidia/nemotron-3.5-lightning:free",
+   "usage": {
+    "prompt_tokens": 6334,
+    "completion_tokens": 2560,
+    "total_tokens": 8894,
+    "cost": 0
+   },
+   "reportedTier": null,
+   "finish": "length",
+   "answer": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "failure": "JSONDecodeError",
+   "elapsed": 57.049
+  },
+  {
+   "harness": "7b04b8393f74d206361133a00d9a50f1773653602c47351ffb22fa6ec530caea",
+   "group": 1,
+   "model": "openrouter/openrouter-free",
+   "wire": "openrouter/free",
+   "tier": "default",
+   "sent": "e83b704dcdf2f6ed48afb8bc8ce3204a7348f7dc452292e5309f9e0189cbeca7",
+   "surface": "fd386df386eff4258e2cc4362209779fb37778e8f1362f7bfbe5d711674b45d7",
+   "characters": 20465,
+   "synthetic": true,
+   "toolExecution": false,
+   "started": 1798351852.0864956,
+   "ok": false,
+   "structured": true,
+   "http": 200,
+   "responseHash": "bfaa7d2ba7f74d395be06c0523dc0965c10c0f1415830ca712f5615a224ba39b",
+   "reported": "liquid/lfm-3-1.7b:free",
+   "usage": {
+    "prompt_tokens": 6221,
+    "completion_tokens": 2560,
+    "total_tokens": 8781,
+    "cost": 0
+   },
+   "reportedTier": null,
+   "finish": "length",
+   "answer": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "failure": "JSONDecodeError",
+   "elapsed": 10.47
+  },
+  {
+   "harness": "7b04b8393f74d206361133a00d9a50f1773653602c47351ffb22fa6ec530caea",
+   "group": 2,
+   "model": "openrouter/openrouter-free",
+   "wire": "openrouter/free",
+   "tier": "default",
+   "sent": "576cd492523ec89e2a3e60a31e0851ad840e3000d858f0243026346edaa9117f",
+   "surface": "fd386df386eff4258e2cc4362209779fb37778e8f1362f7bfbe5d711674b45d7",
+   "characters": 20465,
+   "synthetic": true,
+   "toolExecution": false,
+   "started": 1798351862.5664144,
+   "ok": false,
+   "structured": true,
+   "http": 200,
+   "responseHash": "10d0ac8a09a3fc4522476b24025d5bdbdec1c8f38f138c6b8a118eefb4980d19",
+   "reported": "nvidia/nemotron-3.5-super-vl:free",
+   "usage": {
+    "prompt_tokens": 6361,
+    "completion_tokens": 2560,
+    "total_tokens": 8921,
+    "cost": 0
+   },
+   "reportedTier": null,
+   "finish": "length",
+   "answer": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "failure": "JSONDecodeError",
+   "elapsed": 38.295
+  }
+ ],
+ "concise-124": [
+  {
+   "harness": "042075c2831be2487768091cea1810660188c6e0dbeeb67273f00898206fff40",
+   "group": 0,
+   "variant": "description, field names, skill body",
+   "model": "openrouter/openrouter-free",
+   "wire": "openrouter/free",
+   "tier": "default",
+   "sent": "d1f2269ced8ddd0e2438842fdf9b6745b2f596d4bf27f96210f7e289f47192cf",
+   "surface": "f734e12a659d31ea592051a159d0136c72a098c7cd4aceacf1fcdf73a792d127",
+   "characters": 8543,
+   "synthetic": true,
+   "toolExecution": false,
+   "started": 1798351997.4368925,
+   "ok": false,
+   "structured": true,
+   "http": 200,
+   "responseHash": "922530f80559f164caf1f8b8b783642181de033776b538979dd1d33a16af24af",
+   "reported": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "usage": {
+    "prompt_tokens": 2840,
+    "completion_tokens": 67,
+    "total_tokens": 2907,
+    "cost": 0
+   },
+   "reportedTier": null,
+   "finish": "stop",
+   "answer": "ea91ebe5b310fc4c639c1d93ebb1d03b87770e60d8c857c5258260c43e7b3e1f",
+   "visibleCharacters": 122,
+   "failure": "AssertionError",
+   "elapsed": 2.096
+  },
+  {
+   "harness": "042075c2831be2487768091cea1810660188c6e0dbeeb67273f00898206fff40",
+   "group": 1,
+   "variant": "description, field names, skill body",
+   "model": "openrouter/openrouter-free",
+   "wire": "openrouter/free",
+   "tier": "default",
+   "sent": "3c5d8256eadb3cff6a48e99497a09001a245bf5249143a0107c3168f76197d6c",
+   "surface": "f734e12a659d31ea592051a159d0136c72a098c7cd4aceacf1fcdf73a792d127",
+   "characters": 8543,
+   "synthetic": true,
+   "toolExecution": false,
+   "started": 1798351999.5432951,
+   "ok": false,
+   "structured": true,
+   "http": 200,
+   "responseHash": "40cf00f66912bcefda8351a5db1b402fb696783f3f3142879c1e6331dd5501f6",
+   "reported": "nvidia/nemotron-3.5-lightning:free",
+   "usage": {
+    "prompt_tokens": 2853,
+    "completion_tokens": 264,
+    "total_tokens": 3117,
+    "cost": 0
+   },
+   "reportedTier": null,
+   "finish": "stop",
+   "answer": "490ef30f817472cd62166ffbca0cb6f703e5de5bd8658b73af9801dae173449a",
+   "visibleCharacters": 807,
+   "failure": "AssertionError",
+   "elapsed": 4.422
+  },
+  {
+   "harness": "042075c2831be2487768091cea1810660188c6e0dbeeb67273f00898206fff40",
+   "group": 2,
+   "variant": "description, field names, skill body",
+   "model": "openrouter/openrouter-free",
+   "wire": "openrouter/free",
+   "tier": "default",
+   "sent": "28afb92797ef8c9d49b7d66b2bde102a019e2e3396e13639bed3b8692af5a723",
+   "surface": "f734e12a659d31ea592051a159d0136c72a098c7cd4aceacf1fcdf73a792d127",
+   "characters": 8543,
+   "synthetic": true,
+   "toolExecution": false,
+   "started": 1798352003.9893584,
+   "ok": false,
+   "structured": true,
+   "http": 200,
+   "responseHash": "f3080dcc53813c93d0a7825b9678de4a0a3a4af21791477dbd8a4dc6b765538e",
+   "reported": "nvidia/nemotron-3.5-lightning:free",
+   "usage": {
+    "prompt_tokens": 2867,
+    "completion_tokens": 66,
+    "total_tokens": 2933,
+    "cost": 0
+   },
+   "reportedTier": null,
+   "finish": "stop",
+   "answer": "728736da9c7ef35e6abee9b36f6013ec08ed6b4a59a1b033cdd0a002a29e44b2",
+   "visibleCharacters": 146,
+   "failure": "AssertionError",
+   "elapsed": 1.748
+  }
+ ],
+ "concise-125": [
+  {
+   "harness": "edf686dab4f49e74aed31070922f42b77c3c9760442cd3f9302109d428d44ca0",
+   "group": 0,
+   "variant": "description, field names, skill body",
+   "model": "openrouter/openrouter-free",
+   "wire": "openrouter/free",
+   "tier": "default",
+   "sent": "dc11a3985fb40f1676d55d037a53d3446e41e33ca67ea13dea80e1c4cc3ccfb2",
+   "surface": "0495115dd7387872cd0b73950633df513425686e07a9c67f447b6d6b5e957e61",
+   "characters": 8413,
+   "synthetic": true,
+   "toolExecution": false,
+   "started": 1798351948.1178124,
+   "ok": true,
+   "structured": true,
+   "http": 200,
+   "responseHash": "0f123233f9d7b64668903bfc1b3c62c8d413c8d488fcdcaffdd3ba4cd0311746",
+   "reported": "nvidia/nemotron-3.5-super-vl:free",
+   "usage": {
+    "prompt_tokens": 2821,
+    "completion_tokens": 46,
+    "total_tokens": 2867,
+    "cost": 0
+   },
+   "reportedTier": null,
+   "finish": "stop",
+   "answer": "b7b068ca9d9e4894c5275e009b762b74ed2a9746f426cf651ff849616cbaf1fb",
+   "cases": [
+    {
+     "index": 1,
+     "choice": "table.diff",
+     "accepted": true
+    },
+    {
+     "index": 2,
+     "choice": "document.read",
+     "accepted": true
+    },
+    {
+     "index": 3,
+     "choice": "powershell",
+     "accepted": true
+    },
+    {
+     "index": 4,
+     "choice": "recipe.search",
+     "accepted": true
+    },
+    {
+     "index": 5,
+     "choice": "table.check",
+     "accepted": true
+    },
+    {
+     "index": 6,
+     "choice": "wait_ms",
+     "accepted": false
+    },
+    {
+     "index": 7,
+     "choice": "index.search",
+     "accepted": true
+    },
+    {
+     "index": 8,
+     "choice": "apply_patch",
+     "accepted": true
+    },
+    {
+     "index": 9,
+     "choice": "catalog",
+     "accepted": true
+    },
+    {
+     "index": 10,
+     "choice": "profile",
+     "accepted": true
+    }
+   ],
+   "correct": 9,
+   "elapsed": 3.574
+  },
+  {
+   "harness": "edf686dab4f49e74aed31070922f42b77c3c9760442cd3f9302109d428d44ca0",
+   "group": 1,
+   "variant": "description, field names, skill body",
+   "model": "openrouter/openrouter-free",
+   "wire": "openrouter/free",
+   "tier": "default",
+   "sent": "b1318ee055b539c81f2eb41682b7f6c90c1c693f9d709654af7373c8489ca989",
+   "surface": "0495115dd7387872cd0b73950633df513425686e07a9c67f447b6d6b5e957e61",
+   "characters": 8413,
+   "synthetic": true,
+   "toolExecution": false,
+   "started": 1798351951.7055585,
+   "ok": true,
+   "structured": true,
+   "http": 200,
+   "responseHash": "1ba2728d09d7629afd359be1b2ef73a3251b3155cce2463f55c61fc9627fdeed",
+   "reported": "nvidia/nemotron-3.5-super-vl:free",
+   "usage": {
+    "prompt_tokens": 2834,
+    "completion_tokens": 45,
+    "total_tokens": 2879,
+    "cost": 0
+   },
+   "reportedTier": null,
+   "finish": "stop",
+   "answer": "f2a3da71eecebb59e51df019ec0d37dea98bce6f3c96a5e163ed83be8bdefe4a",
+   "cases": [
+    {
+     "index": 11,
+     "choice": "python",
+     "accepted": true
+    },
+    {
+     "index": 12,
+     "choice": "document.diff",
+     "accepted": true
+    },
+    {
+     "index": 13,
+     "choice": "profile",
+     "accepted": false
+    },
+    {
+     "index": 14,
+     "choice": "index.source",
+     "accepted": true
+    },
+    {
+     "index": 15,
+     "choice": "object.trace",
+     "accepted": true
+    },
+    {
+     "index": 16,
+     "choice": "service_mcp",
+     "accepted": true
+    },
+    {
+     "index": 17,
+     "choice": "calc.update",
+     "accepted": true
+    },
+    {
+     "index": 18,
+     "choice": "bun",
+     "accepted": true
+    },
+    {
+     "index": 19,
+     "choice": "apply_patch",
+     "accepted": false
+    },
+    {
+     "index": 20,
+     "choice": "python",
+     "accepted": false
+    }
+   ],
+   "correct": 7,
+   "elapsed": 2.461
+  },
+  {
+   "harness": "edf686dab4f49e74aed31070922f42b77c3c9760442cd3f9302109d428d44ca0",
+   "group": 2,
+   "variant": "description, field names, skill body",
+   "model": "openrouter/openrouter-free",
+   "wire": "openrouter/free",
+   "tier": "default",
+   "sent": "8e76428b8261bc35a0bd9635d9c14a737ea409cde86cabbd00da41eb515d6459",
+   "surface": "0495115dd7387872cd0b73950633df513425686e07a9c67f447b6d6b5e957e61",
+   "characters": 8413,
+   "synthetic": true,
+   "toolExecution": false,
+   "started": 1798351954.1807013,
+   "ok": true,
+   "structured": true,
+   "http": 200,
+   "responseHash": "dc9c636a36839d09fad341da6b25853c85f06bad5962c9e1c7f2d9a1f61d1b4d",
+   "reported": "nvidia/nemotron-3.5-super-vl:free",
+   "usage": {
+    "prompt_tokens": 2848,
+    "completion_tokens": 48,
+    "total_tokens": 2896,
+    "cost": 0
+   },
+   "reportedTier": null,
+   "finish": "stop",
+   "answer": "97037b6511b67f12044468ad55fc1c6d816cecd396ab823835aa0ed42b606bfa",
+   "cases": [
+    {
+     "index": 21,
+     "choice": "document.verify",
+     "accepted": true
+    },
+    {
+     "index": 22,
+     "choice": "sql",
+     "accepted": true
+    },
+    {
+     "index": 23,
+     "choice": "table.page",
+     "accepted": true
+    },
+    {
+     "index": 24,
+     "choice": "checkpoint.load",
+     "accepted": false
+    },
+    {
+     "index": 25,
+     "choice": "doctor",
+     "accepted": true
+    },
+    {
+     "index": 26,
+     "choice": "powershell",
+     "accepted": false
+    },
+    {
+     "index": 27,
+     "choice": "recipe.plan",
+     "accepted": true
+    },
+    {
+     "index": 28,
+     "choice": "index.impact",
+     "accepted": true
+    },
+    {
+     "index": 29,
+     "choice": "object.page",
+     "accepted": true
+    },
+    {
+     "index": 30,
+     "choice": "code_mode",
+     "accepted": true
+    }
+   ],
+   "correct": 8,
+   "elapsed": 2.391
+  }
+ ],
+ "guided-125": [
+  {
+   "harness": "7de3acdc162b57f18493b3901f0f29d0bc6d8dc310f78cc26123aad7f0805c62",
+   "group": 0,
+   "variant": "description, field names, skill body plus live op help",
+   "model": "openrouter/openrouter-free",
+   "wire": "openrouter/free",
+   "tier": "default",
+   "sent": "a49732583adb6cb01bfa869682f7889084730556bffdd83ba186ca628f75137f",
+   "surface": "0495115dd7387872cd0b73950633df513425686e07a9c67f447b6d6b5e957e61",
+   "characters": 8413,
+   "synthetic": true,
+   "toolExecution": false,
+   "started": 1798352102.9401119,
+   "ok": false,
+   "structured": true,
+   "http": 200,
+   "responseHash": "0682ded602c086cab42209a339137cacba41b112322a88a8c4c4c1b53624666f",
+   "reported": "nvidia/nemotron-3.5-lightning:free",
+   "usage": {
+    "prompt_tokens": 3051,
+    "completion_tokens": 65,
+    "total_tokens": 3116,
+    "cost": 0
+   },
+   "reportedTier": null,
+   "finish": "stop",
+   "answer": "140418e8ddc17ca15cccd54a22ba7421f6905061600b7b6996355ed466a9ad5d",
+   "visibleCharacters": 144,
+   "failure": "AssertionError",
+   "elapsed": 1.95
+  },
+  {
+   "harness": "7de3acdc162b57f18493b3901f0f29d0bc6d8dc310f78cc26123aad7f0805c62",
+   "group": 1,
+   "variant": "description, field names, skill body plus live op help",
+   "model": "openrouter/openrouter-free",
+   "wire": "openrouter/free",
+   "tier": "default",
+   "sent": "c3b0950773d9f44b2bfc341b4c88d844c4cac2d322639db1a0060ed36daef92f",
+   "surface": "0495115dd7387872cd0b73950633df513425686e07a9c67f447b6d6b5e957e61",
+   "characters": 8413,
+   "synthetic": true,
+   "toolExecution": false,
+   "started": 1798352104.9016793,
+   "ok": true,
+   "structured": true,
+   "http": 200,
+   "responseHash": "94685824cbff20bb09694926e5fb6403a716b0d6bd2badc3304b3ab776a77037",
+   "reported": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "usage": {
+    "prompt_tokens": 3095,
+    "completion_tokens": 60,
+    "total_tokens": 3155,
+    "cost": 0
+   },
+   "reportedTier": null,
+   "finish": "stop",
+   "answer": "4ce0160be5c3278f0fda8371df0e672b2e8e777a899599450b09db183f62ed40",
+   "cases": [
+    {
+     "index": 11,
+     "choice": "python",
+     "accepted": true
+    },
+    {
+     "index": 12,
+     "choice": "document.diff",
+     "accepted": true
+    },
+    {
+     "index": 13,
+     "choice": "job_ids",
+     "accepted": true
+    },
+    {
+     "index": 14,
+     "choice": "index.source",
+     "accepted": true
+    },
+    {
+     "index": 15,
+     "choice": "object.trace",
+     "accepted": true
+    },
+    {
+     "index": 16,
+     "choice": "service_mcp",
+     "accepted": true
+    },
+    {
+     "index": 17,
+     "choice": "calc.update",
+     "accepted": true
+    },
+    {
+     "index": 18,
+     "choice": "bun",
+     "accepted": true
+    },
+    {
+     "index": 19,
+     "choice": "edit",
+     "accepted": true
+    },
+    {
+     "index": 20,
+     "choice": "save_as",
+     "accepted": true
+    }
+   ],
+   "correct": 10,
+   "elapsed": 2.888
+  },
+  {
+   "harness": "7de3acdc162b57f18493b3901f0f29d0bc6d8dc310f78cc26123aad7f0805c62",
+   "group": 2,
+   "variant": "description, field names, skill body plus live op help",
+   "model": "openrouter/openrouter-free",
+   "wire": "openrouter/free",
+   "tier": "default",
+   "sent": "ffaf94b3608fc552f4598e49ad3e14898d12e7f9de5e2f708bd9b6a38f0e1cbd",
+   "surface": "0495115dd7387872cd0b73950633df513425686e07a9c67f447b6d6b5e957e61",
+   "characters": 8413,
+   "synthetic": true,
+   "toolExecution": false,
+   "started": 1798352107.8096013,
+   "ok": true,
+   "structured": true,
+   "http": 200,
+   "responseHash": "0d146a7bca561f4b28a7a9c9e01392ed04c89d166a6dad21664e6a977120eb8e",
+   "reported": "nvidia/nemotron-3.5-lightning:free",
+   "usage": {
+    "prompt_tokens": 3075,
+    "completion_tokens": 62,
+    "total_tokens": 3137,
+    "cost": 0
+   },
+   "reportedTier": null,
+   "finish": "stop",
+   "answer": "12687fc9beb293c29133da049e07d001edec4dbbe97baedbfff839f79c4a2bcc",
+   "cases": [
+    {
+     "index": 21,
+     "choice": "document.read",
+     "accepted": false
+    },
+    {
+     "index": 22,
+     "choice": "query",
+     "accepted": true
+    },
+    {
+     "index": 23,
+     "choice": "table.page",
+     "accepted": true
+    },
+    {
+     "index": 24,
+     "choice": "checkpoint.get",
+     "accepted": true
+    },
+    {
+     "index": 25,
+     "choice": "doctor",
+     "accepted": true
+    },
+    {
+     "index": 26,
+     "choice": "script_path",
+     "accepted": true
+    },
+    {
+     "index": 27,
+     "choice": "recipe.plan",
+     "accepted": true
+    },
+    {
+     "index": 28,
+     "choice": "index.impact",
+     "accepted": true
+    },
+    {
+     "index": 29,
+     "choice": "object.page",
+     "accepted": true
+    },
+    {
+     "index": 30,
+     "choice": "code_mode",
+     "accepted": true
+    }
+   ],
+   "correct": 9,
+   "elapsed": 2.424
+  }
+ ],
+ "syntax-125": [
+  {
+   "harness": "c3c2430067d3e5629b786ddc26d12e0337fb9145e3a6f2d03df13d1f2bd4bf48",
+   "group": 0,
+   "variant": "description, field names, skill body plus live op help",
+   "model": "openrouter/openrouter-free",
+   "wire": "openrouter/free",
+   "tier": "default",
+   "sent": "6413e0d7b561e81e58598cfb5ef25ec296dce4241c009c72692b6a6d5dba1f2f",
+   "surface": "0495115dd7387872cd0b73950633df513425686e07a9c67f447b6d6b5e957e61",
+   "characters": 8413,
+   "synthetic": true,
+   "toolExecution": false,
+   "started": 1798352141.3120582,
+   "ok": true,
+   "structured": true,
+   "http": 200,
+   "responseHash": "df0efc25b0c61c68c836b853bb7fb004611dff8fb12c78676a21d65c8396ffd1",
+   "reported": "nvidia/nemotron-3.5-super-vl:free",
+   "usage": {
+    "prompt_tokens": 3069,
+    "completion_tokens": 46,
+    "total_tokens": 3115,
+    "cost": 0
+   },
+   "reportedTier": null,
+   "finish": "stop",
+   "answer": "d36f0b46c23040413123e1a30bcce79c5e28f5cf05ac250c324aea4b5a093384",
+   "count": 10,
+   "well_formed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "cases": [
+    {
+     "index": 1,
+     "choice": "table.diff",
+     "accepted": true
+    },
+    {
+     "index": 2,
+     "choice": "document.read",
+     "accepted": true
+    },
+    {
+     "index": 3,
+     "choice": "powershell",
+     "accepted": true
+    },
+    {
+     "index": 4,
+     "choice": "recipe.search",
+     "accepted": true
+    },
+    {
+     "index": 5,
+     "choice": "table.check",
+     "accepted": true
+    },
+    {
+     "index": 6,
+     "choice": "job_id",
+     "accepted": true
+    },
+    {
+     "index": 7,
+     "choice": "index.search",
+     "accepted": true
+    },
+    {
+     "index": 8,
+     "choice": "apply_patch",
+     "accepted": true
+    },
+    {
+     "index": 9,
+     "choice": "catalog",
+     "accepted": true
+    },
+    {
+     "index": 10,
+     "choice": "profile",
+     "accepted": true
+    }
+   ],
+   "correct": 10,
+   "elapsed": 1.984
+  }
+ ]
+}

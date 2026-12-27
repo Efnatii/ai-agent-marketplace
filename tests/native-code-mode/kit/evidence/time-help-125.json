@@ -1,0 +1,765 @@
+{
+ "hashes": {
+  "measure": "15eaed575f8404480106a8c03a07186024b51b566a9d35e289bf637499233655",
+  "tasks": "92aa21577514f40cf760259efcdc1ed688fd8beafd91531946784d75d81706e5",
+  "node": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+  "old": "f8531520e389d3194045baae91b7d4d15bfdfc73d91b8a40fd6d02fd24603205",
+  "new": "0c2d885e5b3f4e0f3a63615ff45bff21f8fd1571167b5b54e285e2a48ba92c8a"
+ },
+ "pilot": {
+  "i": 0,
+  "hashes": {
+   "measure": "15eaed575f8404480106a8c03a07186024b51b566a9d35e289bf637499233655",
+   "tasks": "92aa21577514f40cf760259efcdc1ed688fd8beafd91531946784d75d81706e5",
+   "node": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+   "old": "f8531520e389d3194045baae91b7d4d15bfdfc73d91b8a40fd6d02fd24603205",
+   "new": "0c2d885e5b3f4e0f3a63615ff45bff21f8fd1571167b5b54e285e2a48ba92c8a"
+  },
+  "order": [
+   "new",
+   "old"
+  ],
+  "new": {
+   "version": "1.0.25",
+   "cold": 17.837500000000002,
+   "first": 299,
+   "warm": 5.003591666666666,
+   "bytes": 10593,
+   "tasks": 30,
+   "repetitions": 24,
+   "wall": 256.3254999695346
+  },
+  "old": {
+   "version": "1.0.24",
+   "cold": 18.953300000000006,
+   "first": 299,
+   "warm": 4.593533333333333,
+   "bytes": 11006,
+   "tasks": 30,
+   "repetitions": 24,
+   "wall": 241.04509997414425
+  }
+ },
+ "pairs": [
+  {
+   "i": 1,
+   "hashes": {
+    "measure": "15eaed575f8404480106a8c03a07186024b51b566a9d35e289bf637499233655",
+    "tasks": "92aa21577514f40cf760259efcdc1ed688fd8beafd91531946784d75d81706e5",
+    "node": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+    "old": "f8531520e389d3194045baae91b7d4d15bfdfc73d91b8a40fd6d02fd24603205",
+    "new": "0c2d885e5b3f4e0f3a63615ff45bff21f8fd1571167b5b54e285e2a48ba92c8a"
+   },
+   "order": [
+    "old",
+    "new"
+   ],
+   "old": {
+    "version": "1.0.24",
+    "cold": 18.5953,
+    "first": 310,
+    "warm": 5.072433333333334,
+    "bytes": 11006,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 254.41930000670254
+   },
+   "new": {
+    "version": "1.0.25",
+    "cold": 16.488,
+    "first": 310,
+    "warm": 6.315020833333333,
+    "bytes": 10593,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 297.07229998894036
+   }
+  },
+  {
+   "i": 2,
+   "hashes": {
+    "measure": "15eaed575f8404480106a8c03a07186024b51b566a9d35e289bf637499233655",
+    "tasks": "92aa21577514f40cf760259efcdc1ed688fd8beafd91531946784d75d81706e5",
+    "node": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+    "old": "f8531520e389d3194045baae91b7d4d15bfdfc73d91b8a40fd6d02fd24603205",
+    "new": "0c2d885e5b3f4e0f3a63615ff45bff21f8fd1571167b5b54e285e2a48ba92c8a"
+   },
+   "order": [
+    "new",
+    "old"
+   ],
+   "new": {
+    "version": "1.0.25",
+    "cold": 17.4105,
+    "first": 258,
+    "warm": 8.254979166666667,
+    "bytes": 10593,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 423.3597000129521
+   },
+   "old": {
+    "version": "1.0.24",
+    "cold": 38.18679999999999,
+    "first": 258,
+    "warm": 7.507149999999999,
+    "bytes": 11006,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 403.160999994725
+   }
+  },
+  {
+   "i": 3,
+   "hashes": {
+    "measure": "15eaed575f8404480106a8c03a07186024b51b566a9d35e289bf637499233655",
+    "tasks": "92aa21577514f40cf760259efcdc1ed688fd8beafd91531946784d75d81706e5",
+    "node": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+    "old": "f8531520e389d3194045baae91b7d4d15bfdfc73d91b8a40fd6d02fd24603205",
+    "new": "0c2d885e5b3f4e0f3a63615ff45bff21f8fd1571167b5b54e285e2a48ba92c8a"
+   },
+   "order": [
+    "old",
+    "new"
+   ],
+   "old": {
+    "version": "1.0.24",
+    "cold": 26.668000000000006,
+    "first": 384,
+    "warm": 8.371162499999999,
+    "bytes": 11006,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 403.35989999584854
+   },
+   "new": {
+    "version": "1.0.25",
+    "cold": 20.737100000000005,
+    "first": 384,
+    "warm": 6.131425000000001,
+    "bytes": 10593,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 333.0237999907695
+   }
+  },
+  {
+   "i": 4,
+   "hashes": {
+    "measure": "15eaed575f8404480106a8c03a07186024b51b566a9d35e289bf637499233655",
+    "tasks": "92aa21577514f40cf760259efcdc1ed688fd8beafd91531946784d75d81706e5",
+    "node": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+    "old": "f8531520e389d3194045baae91b7d4d15bfdfc73d91b8a40fd6d02fd24603205",
+    "new": "0c2d885e5b3f4e0f3a63615ff45bff21f8fd1571167b5b54e285e2a48ba92c8a"
+   },
+   "order": [
+    "new",
+    "old"
+   ],
+   "new": {
+    "version": "1.0.25",
+    "cold": 18.0169,
+    "first": 347,
+    "warm": 6.161783333333333,
+    "bytes": 10593,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 301.95789999561384
+   },
+   "old": {
+    "version": "1.0.24",
+    "cold": 21.694100000000006,
+    "first": 347,
+    "warm": 4.740083333333334,
+    "bytes": 11006,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 265.46500000404194
+   }
+  },
+  {
+   "i": 5,
+   "hashes": {
+    "measure": "15eaed575f8404480106a8c03a07186024b51b566a9d35e289bf637499233655",
+    "tasks": "92aa21577514f40cf760259efcdc1ed688fd8beafd91531946784d75d81706e5",
+    "node": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+    "old": "f8531520e389d3194045baae91b7d4d15bfdfc73d91b8a40fd6d02fd24603205",
+    "new": "0c2d885e5b3f4e0f3a63615ff45bff21f8fd1571167b5b54e285e2a48ba92c8a"
+   },
+   "order": [
+    "old",
+    "new"
+   ],
+   "old": {
+    "version": "1.0.24",
+    "cold": 16.4221,
+    "first": 259,
+    "warm": 4.467975,
+    "bytes": 11006,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 241.48210004204884
+   },
+   "new": {
+    "version": "1.0.25",
+    "cold": 15.2085,
+    "first": 259,
+    "warm": 5.09475,
+    "bytes": 10593,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 254.2527000186965
+   }
+  },
+  {
+   "i": 6,
+   "hashes": {
+    "measure": "15eaed575f8404480106a8c03a07186024b51b566a9d35e289bf637499233655",
+    "tasks": "92aa21577514f40cf760259efcdc1ed688fd8beafd91531946784d75d81706e5",
+    "node": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+    "old": "f8531520e389d3194045baae91b7d4d15bfdfc73d91b8a40fd6d02fd24603205",
+    "new": "0c2d885e5b3f4e0f3a63615ff45bff21f8fd1571167b5b54e285e2a48ba92c8a"
+   },
+   "order": [
+    "new",
+    "old"
+   ],
+   "new": {
+    "version": "1.0.25",
+    "cold": 15.093899999999998,
+    "first": 390,
+    "warm": 5.223741666666666,
+    "bytes": 10593,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 257.87500001024455
+   },
+   "old": {
+    "version": "1.0.24",
+    "cold": 19.1443,
+    "first": 390,
+    "warm": 4.944254166666666,
+    "bytes": 11006,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 261.6691999719478
+   }
+  },
+  {
+   "i": 7,
+   "hashes": {
+    "measure": "15eaed575f8404480106a8c03a07186024b51b566a9d35e289bf637499233655",
+    "tasks": "92aa21577514f40cf760259efcdc1ed688fd8beafd91531946784d75d81706e5",
+    "node": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+    "old": "f8531520e389d3194045baae91b7d4d15bfdfc73d91b8a40fd6d02fd24603205",
+    "new": "0c2d885e5b3f4e0f3a63615ff45bff21f8fd1571167b5b54e285e2a48ba92c8a"
+   },
+   "order": [
+    "old",
+    "new"
+   ],
+   "old": {
+    "version": "1.0.24",
+    "cold": 20.965000000000003,
+    "first": 329,
+    "warm": 7.002766666666666,
+    "bytes": 11006,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 323.6231000046246
+   },
+   "new": {
+    "version": "1.0.25",
+    "cold": 12.586300000000001,
+    "first": 329,
+    "warm": 4.6792083333333325,
+    "bytes": 10593,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 243.974499986507
+   }
+  },
+  {
+   "i": 8,
+   "hashes": {
+    "measure": "15eaed575f8404480106a8c03a07186024b51b566a9d35e289bf637499233655",
+    "tasks": "92aa21577514f40cf760259efcdc1ed688fd8beafd91531946784d75d81706e5",
+    "node": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+    "old": "f8531520e389d3194045baae91b7d4d15bfdfc73d91b8a40fd6d02fd24603205",
+    "new": "0c2d885e5b3f4e0f3a63615ff45bff21f8fd1571167b5b54e285e2a48ba92c8a"
+   },
+   "order": [
+    "new",
+    "old"
+   ],
+   "new": {
+    "version": "1.0.25",
+    "cold": 10.7625,
+    "first": 313,
+    "warm": 4.354691666666667,
+    "bytes": 10593,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 212.4965999973938
+   },
+   "old": {
+    "version": "1.0.24",
+    "cold": 14.375199999999996,
+    "first": 313,
+    "warm": 4.928979166666667,
+    "bytes": 11006,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 237.44240001542494
+   }
+  },
+  {
+   "i": 9,
+   "hashes": {
+    "measure": "15eaed575f8404480106a8c03a07186024b51b566a9d35e289bf637499233655",
+    "tasks": "92aa21577514f40cf760259efcdc1ed688fd8beafd91531946784d75d81706e5",
+    "node": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+    "old": "f8531520e389d3194045baae91b7d4d15bfdfc73d91b8a40fd6d02fd24603205",
+    "new": "0c2d885e5b3f4e0f3a63615ff45bff21f8fd1571167b5b54e285e2a48ba92c8a"
+   },
+   "order": [
+    "old",
+    "new"
+   ],
+   "old": {
+    "version": "1.0.24",
+    "cold": 38.8543,
+    "first": 427,
+    "warm": 8.905554166666667,
+    "bytes": 11006,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 411.6334000136703
+   },
+   "new": {
+    "version": "1.0.25",
+    "cold": 37.4416,
+    "first": 427,
+    "warm": 8.084408333333334,
+    "bytes": 10593,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 481.6307000000961
+   }
+  },
+  {
+   "i": 10,
+   "hashes": {
+    "measure": "15eaed575f8404480106a8c03a07186024b51b566a9d35e289bf637499233655",
+    "tasks": "92aa21577514f40cf760259efcdc1ed688fd8beafd91531946784d75d81706e5",
+    "node": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+    "old": "f8531520e389d3194045baae91b7d4d15bfdfc73d91b8a40fd6d02fd24603205",
+    "new": "0c2d885e5b3f4e0f3a63615ff45bff21f8fd1571167b5b54e285e2a48ba92c8a"
+   },
+   "order": [
+    "new",
+    "old"
+   ],
+   "new": {
+    "version": "1.0.25",
+    "cold": 51.8183,
+    "first": 257,
+    "warm": 7.873354166666668,
+    "bytes": 10593,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 497.88789998274297
+   },
+   "old": {
+    "version": "1.0.24",
+    "cold": 19.812000000000005,
+    "first": 313,
+    "warm": 5.855216666666666,
+    "bytes": 11006,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 313.4726999560371
+   }
+  },
+  {
+   "i": 11,
+   "hashes": {
+    "measure": "15eaed575f8404480106a8c03a07186024b51b566a9d35e289bf637499233655",
+    "tasks": "92aa21577514f40cf760259efcdc1ed688fd8beafd91531946784d75d81706e5",
+    "node": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+    "old": "f8531520e389d3194045baae91b7d4d15bfdfc73d91b8a40fd6d02fd24603205",
+    "new": "0c2d885e5b3f4e0f3a63615ff45bff21f8fd1571167b5b54e285e2a48ba92c8a"
+   },
+   "order": [
+    "old",
+    "new"
+   ],
+   "old": {
+    "version": "1.0.24",
+    "cold": 23.3803,
+    "first": 306,
+    "warm": 8.022745833333332,
+    "bytes": 11006,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 365.4971999931149
+   },
+   "new": {
+    "version": "1.0.25",
+    "cold": 25.964,
+    "first": 306,
+    "warm": 6.706045833333332,
+    "bytes": 10593,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 348.9786999998614
+   }
+  },
+  {
+   "i": 12,
+   "hashes": {
+    "measure": "15eaed575f8404480106a8c03a07186024b51b566a9d35e289bf637499233655",
+    "tasks": "92aa21577514f40cf760259efcdc1ed688fd8beafd91531946784d75d81706e5",
+    "node": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+    "old": "f8531520e389d3194045baae91b7d4d15bfdfc73d91b8a40fd6d02fd24603205",
+    "new": "0c2d885e5b3f4e0f3a63615ff45bff21f8fd1571167b5b54e285e2a48ba92c8a"
+   },
+   "order": [
+    "new",
+    "old"
+   ],
+   "new": {
+    "version": "1.0.25",
+    "cold": 22.516000000000005,
+    "first": 254,
+    "warm": 8.092708333333333,
+    "bytes": 10593,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 417.6832999801263
+   },
+   "old": {
+    "version": "1.0.24",
+    "cold": 25.494099999999996,
+    "first": 259,
+    "warm": 10.359554166666666,
+    "bytes": 11006,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 469.228399975691
+   }
+  },
+  {
+   "i": 13,
+   "hashes": {
+    "measure": "15eaed575f8404480106a8c03a07186024b51b566a9d35e289bf637499233655",
+    "tasks": "92aa21577514f40cf760259efcdc1ed688fd8beafd91531946784d75d81706e5",
+    "node": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+    "old": "f8531520e389d3194045baae91b7d4d15bfdfc73d91b8a40fd6d02fd24603205",
+    "new": "0c2d885e5b3f4e0f3a63615ff45bff21f8fd1571167b5b54e285e2a48ba92c8a"
+   },
+   "order": [
+    "old",
+    "new"
+   ],
+   "old": {
+    "version": "1.0.24",
+    "cold": 30.43979999999999,
+    "first": 313,
+    "warm": 9.806233333333333,
+    "bytes": 11006,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 549.2967999889515
+   },
+   "new": {
+    "version": "1.0.25",
+    "cold": 22.360299999999995,
+    "first": 313,
+    "warm": 11.952079166666666,
+    "bytes": 10593,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 594.0327999996953
+   }
+  },
+  {
+   "i": 14,
+   "hashes": {
+    "measure": "15eaed575f8404480106a8c03a07186024b51b566a9d35e289bf637499233655",
+    "tasks": "92aa21577514f40cf760259efcdc1ed688fd8beafd91531946784d75d81706e5",
+    "node": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+    "old": "f8531520e389d3194045baae91b7d4d15bfdfc73d91b8a40fd6d02fd24603205",
+    "new": "0c2d885e5b3f4e0f3a63615ff45bff21f8fd1571167b5b54e285e2a48ba92c8a"
+   },
+   "order": [
+    "new",
+    "old"
+   ],
+   "new": {
+    "version": "1.0.25",
+    "cold": 44.311199999999985,
+    "first": 492,
+    "warm": 17.805995833333338,
+    "bytes": 10593,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 942.8631999762729
+   },
+   "old": {
+    "version": "1.0.24",
+    "cold": 24.592099999999988,
+    "first": 492,
+    "warm": 9.697537500000001,
+    "bytes": 11006,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 488.02389996126294
+   }
+  },
+  {
+   "i": 15,
+   "hashes": {
+    "measure": "15eaed575f8404480106a8c03a07186024b51b566a9d35e289bf637499233655",
+    "tasks": "92aa21577514f40cf760259efcdc1ed688fd8beafd91531946784d75d81706e5",
+    "node": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+    "old": "f8531520e389d3194045baae91b7d4d15bfdfc73d91b8a40fd6d02fd24603205",
+    "new": "0c2d885e5b3f4e0f3a63615ff45bff21f8fd1571167b5b54e285e2a48ba92c8a"
+   },
+   "order": [
+    "old",
+    "new"
+   ],
+   "old": {
+    "version": "1.0.24",
+    "cold": 27.401899999999998,
+    "first": 326,
+    "warm": 10.291970833333334,
+    "bytes": 11006,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 510.715699987486
+   },
+   "new": {
+    "version": "1.0.25",
+    "cold": 24.573099999999997,
+    "first": 227,
+    "warm": 7.831779166666667,
+    "bytes": 10593,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 466.13160002743825
+   }
+  },
+  {
+   "i": 16,
+   "hashes": {
+    "measure": "15eaed575f8404480106a8c03a07186024b51b566a9d35e289bf637499233655",
+    "tasks": "92aa21577514f40cf760259efcdc1ed688fd8beafd91531946784d75d81706e5",
+    "node": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+    "old": "f8531520e389d3194045baae91b7d4d15bfdfc73d91b8a40fd6d02fd24603205",
+    "new": "0c2d885e5b3f4e0f3a63615ff45bff21f8fd1571167b5b54e285e2a48ba92c8a"
+   },
+   "order": [
+    "new",
+    "old"
+   ],
+   "new": {
+    "version": "1.0.25",
+    "cold": 22.734499999999997,
+    "first": 454,
+    "warm": 6.233341666666668,
+    "bytes": 10593,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 322.2622000030242
+   },
+   "old": {
+    "version": "1.0.24",
+    "cold": 18.1995,
+    "first": 454,
+    "warm": 4.7439625,
+    "bytes": 11006,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 254.24440001370385
+   }
+  },
+  {
+   "i": 17,
+   "hashes": {
+    "measure": "15eaed575f8404480106a8c03a07186024b51b566a9d35e289bf637499233655",
+    "tasks": "92aa21577514f40cf760259efcdc1ed688fd8beafd91531946784d75d81706e5",
+    "node": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+    "old": "f8531520e389d3194045baae91b7d4d15bfdfc73d91b8a40fd6d02fd24603205",
+    "new": "0c2d885e5b3f4e0f3a63615ff45bff21f8fd1571167b5b54e285e2a48ba92c8a"
+   },
+   "order": [
+    "old",
+    "new"
+   ],
+   "old": {
+    "version": "1.0.24",
+    "cold": 32.5563,
+    "first": 251,
+    "warm": 6.6530708333333335,
+    "bytes": 11006,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 343.31760002532974
+   },
+   "new": {
+    "version": "1.0.25",
+    "cold": 15.0092,
+    "first": 251,
+    "warm": 5.401233333333334,
+    "bytes": 10593,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 263.43239995185286
+   }
+  },
+  {
+   "i": 18,
+   "hashes": {
+    "measure": "15eaed575f8404480106a8c03a07186024b51b566a9d35e289bf637499233655",
+    "tasks": "92aa21577514f40cf760259efcdc1ed688fd8beafd91531946784d75d81706e5",
+    "node": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+    "old": "f8531520e389d3194045baae91b7d4d15bfdfc73d91b8a40fd6d02fd24603205",
+    "new": "0c2d885e5b3f4e0f3a63615ff45bff21f8fd1571167b5b54e285e2a48ba92c8a"
+   },
+   "order": [
+    "new",
+    "old"
+   ],
+   "new": {
+    "version": "1.0.25",
+    "cold": 19.7768,
+    "first": 276,
+    "warm": 5.802645833333333,
+    "bytes": 10593,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 300.54730002302676
+   },
+   "old": {
+    "version": "1.0.24",
+    "cold": 21.839399999999998,
+    "first": 276,
+    "warm": 5.286695833333334,
+    "bytes": 11006,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 277.10710000246763
+   }
+  },
+  {
+   "i": 19,
+   "hashes": {
+    "measure": "15eaed575f8404480106a8c03a07186024b51b566a9d35e289bf637499233655",
+    "tasks": "92aa21577514f40cf760259efcdc1ed688fd8beafd91531946784d75d81706e5",
+    "node": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+    "old": "f8531520e389d3194045baae91b7d4d15bfdfc73d91b8a40fd6d02fd24603205",
+    "new": "0c2d885e5b3f4e0f3a63615ff45bff21f8fd1571167b5b54e285e2a48ba92c8a"
+   },
+   "order": [
+    "old",
+    "new"
+   ],
+   "old": {
+    "version": "1.0.24",
+    "cold": 19.877499999999998,
+    "first": 525,
+    "warm": 4.977754166666667,
+    "bytes": 11006,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 263.80680000875145
+   },
+   "new": {
+    "version": "1.0.25",
+    "cold": 13.514900000000004,
+    "first": 280,
+    "warm": 4.525637499999999,
+    "bytes": 10593,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 238.94960002508014
+   }
+  },
+  {
+   "i": 20,
+   "hashes": {
+    "measure": "15eaed575f8404480106a8c03a07186024b51b566a9d35e289bf637499233655",
+    "tasks": "92aa21577514f40cf760259efcdc1ed688fd8beafd91531946784d75d81706e5",
+    "node": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+    "old": "f8531520e389d3194045baae91b7d4d15bfdfc73d91b8a40fd6d02fd24603205",
+    "new": "0c2d885e5b3f4e0f3a63615ff45bff21f8fd1571167b5b54e285e2a48ba92c8a"
+   },
+   "order": [
+    "new",
+    "old"
+   ],
+   "new": {
+    "version": "1.0.25",
+    "cold": 15.575399999999995,
+    "first": 396,
+    "warm": 4.919775,
+    "bytes": 10593,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 250.5104000447318
+   },
+   "old": {
+    "version": "1.0.24",
+    "cold": 18.203000000000003,
+    "first": 396,
+    "warm": 4.258308333333333,
+    "bytes": 11006,
+    "tasks": 30,
+    "repetitions": 24,
+    "wall": 228.93460001796484
+   }
+  }
+ ],
+ "raw": "6597797a3419d1d5f15125e48aa429117ba9e38179bbf263d95655383d471ce6",
+ "stats": {
+  "cold": [
+   21.7668,
+   18.8969,
+   32.5563,
+   37.4416,
+   13.0583,
+   7.6587,
+   23.6856
+  ],
+  "warm": [
+   6.2541,
+   6.1976,
+   9.8062,
+   8.255,
+   -7.7061,
+   -18.708,
+   14.0317
+  ],
+  "wall": [
+   318.5479,
+   312.11,
+   488.0239,
+   497.8879,
+   -5.1493,
+   -11.5856,
+   9.0761
+  ],
+  "bytes": [
+   11006.0,
+   10593.0,
+   11006,
+   10593,
+   3.7525,
+   3.7525,
+   3.7525
+  ]
+ },
+ "timeouts": 0
+}
