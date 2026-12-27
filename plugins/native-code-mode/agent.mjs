@@ -2,7 +2,7 @@
 // experimental sandbox protocol. It never accepts a policy from a tool call.
 import {realpath,readFile,stat} from 'node:fs/promises';
 import path from 'node:path';
-import {bindAgent} from './native-releases/native-c1d71a39ec696e2e/agent-permissions.mjs';
+import {bindAgent} from './native-releases/native-2c9e9445b8026a19/agent-permissions.mjs';
 const required = async key => {
   const name=process.env[key];
   if (!name || !path.isAbsolute(name)) throw Error('Укажите абсолютный путь в '+key);

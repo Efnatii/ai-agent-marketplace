@@ -1,0 +1,178 @@
+{
+  "current": {
+    "version": "1.0.33",
+    "test": "912162dbc9fd714d8fc3ae965c3db97094d34de4772ad0a6b30aec4cc34348b4",
+    "inventory": "24d968f416db553c0241270a472e294511346de58e757462a194efc4722285df",
+    "inference": false,
+    "rows": [
+      {
+        "failed": true,
+        "blocks": [
+          "```javascript\nawait tools.mcp__native_js__js({title:\"Прочитать список операций\",op:\"help\"})\n```\n\ntools is not defined\n\nВызовите tools.mcp__native_js__js во внешней ячейке Code Mode. Для поиска передайте title, op=\"help\" и inputs.query. В code поместите только исходник выбранного языка."
+        ]
+      },
+      {
+        "failed": true,
+        "blocks": [
+          "tools is not defined"
+        ]
+      },
+      {
+        "failed": true,
+        "blocks": [
+          "```javascript\nawait tools.mcp__native_js__js({title:\"Прочитать список операций\",op:\"help\"})\n```",
+          "```text\ntools is not defined\n```"
+        ]
+      },
+      {
+        "failed": true,
+        "blocks": [
+          "```javascript\nnodeRepl.write(missingName133)\n```\n\nmissingName133 is not defined"
+        ]
+      },
+      {
+        "failed": false,
+        "blocks": [
+          "```javascript\n{const tools={mcp__native_js__js:()=>17}; nodeRepl.write(String(tools.mcp__native_js__js()))}\n```\n\n17"
+        ]
+      },
+      {
+        "failed": false,
+        "blocks": [
+          "В каталоге совпадений нет. Есть кандидат в описи · powershell · powershell-yaml 0.4.12. Если установка разрешена, проверьте менеджер. В следующем вызове передайте title и поле catalog (query=\"powershell-yaml\", language=\"powershell\", manager=true) без op и code."
+        ]
+      }
+    ],
+    "statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "completed",
+      "completed"
+    ],
+    "shell": 0,
+    "api": [
+      [
+        "native_js",
+        "js"
+      ],
+      [
+        "native_js",
+        "js"
+      ],
+      [
+        "native_js",
+        "js"
+      ],
+      [
+        "native_js",
+        "js"
+      ],
+      [
+        "native_js",
+        "js"
+      ],
+      [
+        "native_js",
+        "js"
+      ]
+    ]
+  },
+  "audit": {
+    "version": "1.0.33",
+    "inventory": "24d968f416db553c0241270a472e294511346de58e757462a194efc4722285df",
+    "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+    "harness": "09fb582808d58c02efd4427cb7332999f68a4c0791680c90a2d8833df3263832",
+    "fixture": "08a61c59cf04390c1c576073208f755f9cbf7c622716ebacd766cc8b2a460f01",
+    "inference": false,
+    "endpoint": "loopback",
+    "speed": "standard",
+    "model": "openrouter/openrouter-free",
+    "connections": [
+      {
+        "sandbox": "dangerFullAccess",
+        "network": true,
+        "resumed": false,
+        "verifiedTitles": 6,
+        "cells": [
+          {
+            "caption": "Проследить передачу отказа отдельными форматами",
+            "ms": 1218,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "node",
+                "title": "Разобрать область видимости Code Mode",
+                "status": "failed"
+              },
+              {
+                "tool": "js",
+                "route": "node",
+                "title": "Сохранить исходную ошибку",
+                "status": "failed"
+              },
+              {
+                "tool": "js",
+                "route": "node",
+                "title": "Проверить дословный вид ошибки",
+                "status": "failed"
+              },
+              {
+                "tool": "js",
+                "route": "node",
+                "title": "Не подменять ошибку другой переменной",
+                "status": "failed"
+              },
+              {
+                "tool": "js",
+                "route": "node",
+                "title": "Проверить свой одноимённый объект",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "help",
+                "title": "Использовать встроенный поиск непосредственно",
+                "status": "completed"
+              }
+            ]
+          }
+        ],
+        "replies": 2
+      }
+    ],
+    "rows": [
+      {
+        "key": "error-shape",
+        "want": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "observed": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "key": "hint-present",
+        "want": true,
+        "observed": true,
+        "ok": true
+      }
+    ],
+    "calls": 6,
+    "shell": 0,
+    "accepted": true,
+    "unchanged": true
+  }
+}

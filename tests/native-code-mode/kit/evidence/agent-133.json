@@ -1,0 +1,109 @@
+{
+  "inventory": "24d968f416db553c0241270a472e294511346de58e757462a194efc4722285df",
+  "version": "1.0.33",
+  "test": "7b3947ef6addd5d288b3eb2ccf5d8b9826ac7ae5dbc8023904fa0eae937d6061",
+  "model": "gpt-6.1-terra",
+  "speed": "standard",
+  "inference": false,
+  "agents": {
+    "PARENT": {
+      "id": "ff7fd6444e894396bfe22659fb2cee6a0b9a767ed702b42e1731b0e00ec49117",
+      "nodeTested": false,
+      "successful": 7,
+      "outputs": [
+        [
+          "1.0.33",
+          "PARENT",
+          "PARENT",
+          "PARENT"
+        ],
+        [
+          "PARENT",
+          "PARENT",
+          "PARENT"
+        ]
+      ],
+      "methods": [
+        "help",
+        "bun",
+        "python",
+        "powershell",
+        "python",
+        "powershell",
+        "bun"
+      ]
+    },
+    "A": {
+      "id": "bad731271efb5a06edee57ed5318f271ff8381a3d9a8a3d2bfca6378c901cdc9",
+      "nodeTested": false,
+      "successful": 7,
+      "outputs": [
+        [
+          "1.0.33",
+          "A",
+          "A",
+          "A"
+        ],
+        [
+          "A",
+          "A",
+          "A"
+        ]
+      ],
+      "methods": [
+        "help",
+        "bun",
+        "python",
+        "powershell",
+        "python",
+        "bun",
+        "powershell"
+      ]
+    },
+    "B": {
+      "id": "da5ff69403d73de3b3df9192dd33b675e612236a72af9a323768aae7224df66b",
+      "nodeTested": false,
+      "successful": 7,
+      "outputs": [
+        [
+          "1.0.33",
+          "B",
+          "B",
+          "B"
+        ],
+        [
+          "B",
+          "B",
+          "B"
+        ]
+      ],
+      "methods": [
+        "help",
+        "python",
+        "bun",
+        "powershell",
+        "python",
+        "powershell",
+        "bun"
+      ]
+    }
+  },
+  "modelCatalog": "bd78982e11d996029549135818fb99de0d9a0b1d1a7f273220dc42cecbd0a382",
+  "reviewRequired": true,
+  "runtimes": [
+    "python",
+    "powershell",
+    "bun"
+  ],
+  "skills": {
+    "parent": true,
+    "A": true,
+    "B": true
+  },
+  "events": 12,
+  "shell": 0,
+  "calls": 21,
+  "accepted": true,
+  "unchanged": true,
+  "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57"
+}

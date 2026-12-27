@@ -1,0 +1,69 @@
+// Resolves only literal imports in the current REPL program, inside Bun's own grant.
+// Never hook global resolution, change the working directory or alter a script file.
+import { isBuiltin } from 'node:module';
+import { lstatSync, readFileSync, realpathSync } from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+function manifest(dir) {
+  const file=path.join(dir,'package.json');
+  const meta=lstatSync(file,{throwIfNoEntry:false});
+  if(!meta)return;
+  if(!meta.isFile()||meta.size>1048576)throw Error('Unsupported package manifest');
+  return JSON.parse(readFileSync(file,'utf8').replace(/^\uFEFF/,''));
+}
+
+function ownedByProject(cwd,pkg) {
+  for(let dir=cwd; ;dir=path.dirname(dir)){
+    if(lstatSync(path.join(dir,'node_modules',pkg),{throwIfNoEntry:false}))return true;
+    const p=manifest(dir);
+    if(p&&(p.name===pkg||['dependencies','devDependencies','peerDependencies','optionalDependencies'].some(k=>Object.hasOwn(p[k]??{},pkg))))return true;
+    if(path.dirname(dir)===dir)return false;
+  }
+}
+function under(root,target) {
+  const rel=path.relative(root,target);
+  return !!rel&&rel!=='..'&&!rel.startsWith('..'+path.sep)&&!path.isAbsolute(rel);
+}
+
+export async function makeResolver(lexer,modules) {
+  await lexer.init;
+  if(!modules||!path.isAbsolute(modules)||path.basename(modules)!=='node_modules')return source=>source;
+  return function prepare(source){
+    let refs;
+    try{[refs]=lexer.parse(source);}catch{return source;}
+    let from=0,body='',catalog;
+    const paths=new Map();
+    function locate(name) {
+      if(paths.has(name))return paths.get(name);
+      paths.set(name,null);
+      if(!/^(?:@[a-zA-Z0-9_~-][\w.~-]*\/)?[a-zA-Z0-9_~-][\w.~-]*(?:\/[\w~-][\w.~-]*)*$/.test(name)
+          ||name.length>512||name==='bun'||isBuiltin(name))return;
+      const parts=name.split('/');
+      const pkg=parts.slice(0,name.startsWith('@')?2:1).join('/');
+      if(isBuiltin(pkg))return;
+      try{
+        catalog??=manifest(path.dirname(modules))??{};
+        if(!Object.hasOwn(catalog.dependencies??{},pkg))return;
+        const cwd=process.cwd();
+        try{Bun.resolveSync(name,cwd);return;}
+        catch(error){if(error.code!=='ERR_MODULE_NOT_FOUND'&&error.code!=='MODULE_NOT_FOUND')return;}
+        if(ownedByProject(cwd,pkg))return;
+        const file=Bun.resolveSync(name,modules);
+        const directory=path.join(modules,pkg);
+        if(!under(directory,file)||!under(realpathSync(modules),realpathSync(file)))return;
+        const href=pathToFileURL(file).href.replaceAll("'",'%27');
+        paths.set(name,href);
+        return href;
+      }catch{return;}
+    }
+    for(const {n,t,s,e}of refs){
+      if(!n||(t!==1&&t!==2))continue;
+      const a=t===2?s+1:s,b=t===2?e-1:e;
+      if(a<from||source.slice(a,b)!==n||!["'",'"'].includes(source[a-1])||source[a-1]!==source[b])continue;
+      const file=locate(n);
+      if(file){body+=source.slice(from,a)+file;from=b;}
+    }
+    return from?body+source.slice(from):source;
+  };
+}

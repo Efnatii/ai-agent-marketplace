@@ -10,11 +10,11 @@ description: >-
 
 # Inline запуск кода
 
-Локально вызови `mcp__native_js__js` (`native_js.js`) инструментом. В `code` только исполняемый исходник. `exec_command` только по просьбе о терминале или при недоступности Native. Правка → `apply_patch`.
+Локально — `mcp__native_js__js` (`native_js.js`). В `code` только исходник. `exec_command` по просьбе о терминале или при недоступности Native. Правка → `apply_patch`.
 
 `title` до 80 символов на языке пользователя. Действие и объект даже для ожидания и `raw`.
 
-До сложного кода сначала вызови Native. Аргументы поиска — `title`, `op:"help"` и `inputs` с полем `query` о задаче. Добавь `inputs.language` для заданного языка. Дождись ответа. Простое вычисление, командлет, готовый `op` или проверенный импорт выполняй сразу.
+Перед сложным кодом и для любой методики или версии алгоритма, даже в простом расчёте, сначала вызови `title`, `op:"help"`, `inputs:{query:"задача"}`. Если язык задан, добавь `inputs.language`. Дождись ответа. Обычная арифметика, командлет, готовый `op`, проверенный импорт → сразу.
 
 Python — XLSX openpyxl, опечатки RapidFuzz, графы NetworkX, геометрия Shapely, единицы Pint, XPath lxml. PowerShell — ImportExcel и powershell-yaml. Node — CSV papaparse, AST @babel/parser. Bun — decimal.js.
 
@@ -28,7 +28,7 @@ Python — XLSX openpyxl, опечатки RapidFuzz, графы NetworkX, ге�
 
 ## Выбор операции
 
-`selection` → используй найденное. `proposal` → кандидат. Если разрешено и выгодно, [установи](../native-install/SKILL.md) через `catalog.manager` и `script_path`, проверь версию, импорт и результат. Без прямой установки из кода. Сверь `field`, `hostTool`, `route`. `catalog`, `job_id`, `edit`, `script_path` наверху.
+`selection` → в найденной среде проверь импорт и функции, примени подходящий модуль. Формула не доказывает версию. `proposal` → [установи](../native-install/SKILL.md) через `catalog.manager` и `script_path` лишь при разрешении и пользе. Сверь версию и результат. Проверь `field`, `hostTool`, `route`. `catalog`, `job_id`, `edit`, `script_path` наверху.
 
 | Задача | Что вызвать |
 |---|---|
@@ -49,7 +49,7 @@ Python — XLSX openpyxl, опечатки RapidFuzz, графы NetworkX, ге�
 
 ## Данные и Code Mode
 
-Только в ячейке Code Mode вызывай `tools.mcp__native_js__js`. Внутри Native нет `tools`. Для пакета — `Promise.allSettled`. Проверь `isError`, медиа и страницы до зависимого запроса. Новое решение отдельно.
+`tools.mcp__native_js__js` — только в Code Mode. Внутри Native нет `tools`. Пакет → `Promise.allSettled`, проверь `isError`, медиа и страницы до зависимого вызова. Новое решение отдельно.
 
 Report для показа, `raw_view` для дословного просмотра. В Code Mode `output_format:"raw"`. Сначала проверь блоки, `structuredContent`, код выхода и stderr. Передай итог, ошибки и ссылку. У расчёта JSON в `stdout.text`. Все ветки упали и нет карточки → в этой ячейке передай один раз `title` и `show_error:true`. [Страницы](references/pages.md).
 

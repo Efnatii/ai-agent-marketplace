@@ -1,0 +1,703 @@
+{
+  "version": "1.0.33",
+  "inventory": "24d968f416db553c0241270a472e294511346de58e757462a194efc4722285df",
+  "old": "cfbc61c7f8c7dc365b49c55770d3cf19b457b9e96788722294ddc48f53c27459",
+  "inference": false,
+  "source": "7ae3d54dc6cf5ad82d6e10120913a12f5526673890392f375d17ecdd696bbecc",
+  "inputs": "7d3aebc5c05d453411cb4b335a1dcd7e8df2690428d88b5eb9ec992a6bc4e718",
+  "baseline": {
+    "engine": "native-c1d71a39ec696e2e",
+    "rows": [
+      {
+        "query": "Подобрать неотрицательные коэффициенты многоканальной калибровки методом наименьших квадратов с ограничениями и проверить невязку",
+        "wanted": "scipy",
+        "found": "-",
+        "scope": [],
+        "ok": false
+      },
+      {
+        "query": "Проверить два документа по JSON Schema draft-07 и перечислить ошибки JSON Pointer",
+        "wanted": "ajv",
+        "found": "document.verify",
+        "scope": [
+          "ijson",
+          "polars",
+          "ajv",
+          "pydantic"
+        ],
+        "type": "operation",
+        "ok": false
+      },
+      {
+        "query": "Прочитать формулы и форматы из Excel xlsx, проверить условное форматирование и скрытые листы",
+        "wanted": "openpyxl",
+        "found": "openpyxl",
+        "scope": [
+          "openpyxl",
+          "importexcel",
+          "python-calamine",
+          "read-excel-file"
+        ],
+        "type": "library",
+        "version": "3.1.5",
+        "lang": "python",
+        "ok": true
+      },
+      {
+        "query": "Выполнить выражение JMESPath на данных JSON и отсортировать ведомость",
+        "wanted": "jmespath",
+        "found": "jmespath",
+        "scope": [
+          "ijson",
+          "polars"
+        ],
+        "type": "library",
+        "version": "1.1.0",
+        "lang": "python",
+        "ok": true
+      },
+      {
+        "query": "Подбери неотрицательные коэффициенты линейной регрессии и норму невязки",
+        "wanted": "scipy",
+        "found": "-",
+        "scope": [],
+        "ok": false
+      },
+      {
+        "query": "Проверить две версии документа JSON по схеме draft-07 с вложенными полями",
+        "wanted": "ajv",
+        "found": "ajv",
+        "scope": [
+          "ijson",
+          "polars",
+          "ajv",
+          "pydantic"
+        ],
+        "type": "library",
+        "version": "8.20.0",
+        "lang": "node",
+        "ok": true
+      },
+      {
+        "query": "Validate two JSON documents against a supplied JSON Schema with additionalProperties false",
+        "wanted": "ajv",
+        "found": "ajv",
+        "scope": [
+          "ijson",
+          "polars",
+          "ajv",
+          "pydantic"
+        ],
+        "type": "library",
+        "version": "8.20.0",
+        "lang": "node",
+        "ok": true
+      },
+      {
+        "query": "Валидация по JSON Schema с выдачей всех ошибок по обоим документам",
+        "wanted": "ajv",
+        "found": "ajv",
+        "scope": [
+          "ijson",
+          "polars",
+          "ajv",
+          "pydantic"
+        ],
+        "type": "library",
+        "version": "8.20.0",
+        "lang": "node",
+        "ok": true
+      },
+      {
+        "query": "Сверь документ XML с XSD, вычисли XPath с пространством имён",
+        "wanted": "lxml",
+        "found": "lxml",
+        "scope": [
+          "lxml",
+          "fast-xml-parser",
+          "@xmldom/xmldom"
+        ],
+        "type": "library",
+        "version": "6.2.1",
+        "lang": "python",
+        "ok": true
+      },
+      {
+        "query": "Least squares fit with bounds and residual norm",
+        "wanted": "scipy",
+        "found": "-",
+        "scope": [],
+        "ok": false
+      },
+      {
+        "query": "Solve a non-negative least squares problem with upper bounds",
+        "wanted": "scipy",
+        "found": "-",
+        "scope": [],
+        "ok": false
+      },
+      {
+        "query": "Найти приближение методом МНК при ограничениях на коэффициенты",
+        "wanted": "scipy",
+        "found": "-",
+        "scope": [],
+        "ok": false
+      },
+      {
+        "query": "Проверь калибровку датчика температуры и выведи версию расчёта для ведомости.",
+        "wanted": "-",
+        "found": "-",
+        "scope": [],
+        "ok": true
+      },
+      {
+        "query": "Сравни две редакции документа PDF",
+        "wanted": "document.verify|document.diff|document.compare|document.read",
+        "found": "document.diff",
+        "scope": [
+          "pymupdf",
+          "pdfplumber",
+          "pypdf",
+          "pdf-lib"
+        ],
+        "type": "operation",
+        "ok": true
+      },
+      {
+        "query": "Сложить несколько чисел",
+        "wanted": "node",
+        "found": "node",
+        "scope": [],
+        "type": "runtime",
+        "lang": "node",
+        "ok": true
+      },
+      {
+        "query": "Проверить данные по JSON Schema без сторонних библиотек",
+        "wanted": "node",
+        "found": "node",
+        "scope": [],
+        "type": "runtime",
+        "lang": "node",
+        "ok": true
+      },
+      {
+        "query": "Проверка по схеме JSON Schema без Ajv",
+        "wanted": "-|jsonschema",
+        "found": "pydantic",
+        "scope": [
+          "ijson",
+          "polars",
+          "ajv",
+          "pydantic"
+        ],
+        "type": "library",
+        "version": "2.14.4",
+        "lang": "python",
+        "ok": false
+      },
+      {
+        "query": "Сверить имена файлов и прочитать таблицу Excel с формулами",
+        "wanted": "openpyxl",
+        "found": "openpyxl",
+        "scope": [
+          "openpyxl",
+          "importexcel",
+          "python-calamine",
+          "read-excel-file"
+        ],
+        "type": "library",
+        "version": "3.1.5",
+        "lang": "python",
+        "ok": true
+      },
+      {
+        "query": "Объект JSON из строки",
+        "wanted": "node",
+        "found": "node",
+        "scope": [
+          "ijson",
+          "polars"
+        ],
+        "type": "runtime",
+        "lang": "node",
+        "ok": true
+      },
+      {
+        "query": "Проверить балансы фаз и измерить среднее напряжение без библиотек",
+        "wanted": "node",
+        "found": "node",
+        "scope": [],
+        "type": "runtime",
+        "lang": "node",
+        "ok": true
+      },
+      {
+        "query": "Подбери коэффициенты методом наименьших квадратов с ограничениями",
+        "language": "python",
+        "wanted": "scipy",
+        "found": "python",
+        "scope": [],
+        "type": "runtime",
+        "lang": "python",
+        "ok": false
+      },
+      {
+        "query": "Обработать разреженную матрицу для решения системы",
+        "wanted": "scipy",
+        "found": "scipy",
+        "scope": [
+          "scipy",
+          "numpy",
+          "ml-matrix"
+        ],
+        "type": "library",
+        "version": "1.18.1",
+        "lang": "python",
+        "ok": true
+      },
+      {
+        "query": "Собери итог по двум полям через JMESPath, исходник JSON",
+        "wanted": "jmespath",
+        "found": "jmespath",
+        "scope": [
+          "ijson",
+          "polars"
+        ],
+        "type": "library",
+        "version": "1.1.0",
+        "lang": "python",
+        "ok": true
+      },
+      {
+        "query": "Рассчитать калибровку по методу наименьших квадратов без SciPy",
+        "wanted": "numpy|-",
+        "found": "-",
+        "scope": [],
+        "ok": true
+      },
+      {
+        "query": "Рассчитать коэффициенты NNLS при требовании неотрицательности",
+        "wanted": "scipy",
+        "found": "-",
+        "scope": [],
+        "ok": false
+      },
+      {
+        "query": "Сравнить 2 цены и округлить результат",
+        "wanted": "decimal.js|node|-",
+        "found": "decimal.js",
+        "scope": [
+          "decimal.js"
+        ],
+        "type": "library",
+        "version": "10.6.0",
+        "lang": "node",
+        "ok": true
+      },
+      {
+        "query": "Сравнить таблицы Excel по ключу, вывести расхождения",
+        "wanted": "table.diff|openpyxl",
+        "found": "table.diff",
+        "scope": [
+          "openpyxl",
+          "importexcel",
+          "python-calamine",
+          "read-excel-file"
+        ],
+        "type": "operation",
+        "ok": true
+      },
+      {
+        "query": "Выполни XPath 1.0 для двух документов XML",
+        "wanted": "lxml",
+        "found": "lxml",
+        "scope": [
+          "lxml",
+          "fast-xml-parser",
+          "@xmldom/xmldom"
+        ],
+        "type": "library",
+        "version": "6.2.1",
+        "lang": "python",
+        "ok": true
+      },
+      {
+        "query": "Проверить два документа по схеме JSON Schema",
+        "language": "python",
+        "wanted": "-|jsonschema",
+        "found": "pydantic",
+        "scope": [
+          "ijson",
+          "polars",
+          "ajv",
+          "pydantic"
+        ],
+        "type": "library",
+        "version": "2.14.4",
+        "lang": "python",
+        "ok": false
+      }
+    ],
+    "matched": 19
+  },
+  "current": {
+    "engine": "native-2c9e9445b8026a19",
+    "rows": [
+      {
+        "query": "Подобрать неотрицательные коэффициенты многоканальной калибровки методом наименьших квадратов с ограничениями и проверить невязку",
+        "wanted": "scipy",
+        "found": "scipy",
+        "scope": [
+          "scipy"
+        ],
+        "type": "library",
+        "version": "1.18.1",
+        "lang": "python",
+        "ok": true
+      },
+      {
+        "query": "Проверить два документа по JSON Schema draft-07 и перечислить ошибки JSON Pointer",
+        "wanted": "ajv",
+        "found": "ajv",
+        "scope": [
+          "ajv",
+          "jsonschema"
+        ],
+        "type": "library",
+        "version": "8.20.0",
+        "lang": "node",
+        "ok": true
+      },
+      {
+        "query": "Прочитать формулы и форматы из Excel xlsx, проверить условное форматирование и скрытые листы",
+        "wanted": "openpyxl",
+        "found": "openpyxl",
+        "scope": [
+          "openpyxl",
+          "importexcel",
+          "python-calamine",
+          "read-excel-file"
+        ],
+        "type": "library",
+        "version": "3.1.5",
+        "lang": "python",
+        "ok": true
+      },
+      {
+        "query": "Выполнить выражение JMESPath на данных JSON и отсортировать ведомость",
+        "wanted": "jmespath",
+        "found": "jmespath",
+        "scope": [
+          "ijson",
+          "polars"
+        ],
+        "type": "library",
+        "version": "1.1.0",
+        "lang": "python",
+        "ok": true
+      },
+      {
+        "query": "Подбери неотрицательные коэффициенты линейной регрессии и норму невязки",
+        "wanted": "scipy",
+        "found": "scipy",
+        "scope": [
+          "scipy"
+        ],
+        "type": "library",
+        "version": "1.18.1",
+        "lang": "python",
+        "ok": true
+      },
+      {
+        "query": "Проверить две версии документа JSON по схеме draft-07 с вложенными полями",
+        "wanted": "ajv",
+        "found": "ajv",
+        "scope": [
+          "ajv",
+          "jsonschema"
+        ],
+        "type": "library",
+        "version": "8.20.0",
+        "lang": "node",
+        "ok": true
+      },
+      {
+        "query": "Validate two JSON documents against a supplied JSON Schema with additionalProperties false",
+        "wanted": "ajv",
+        "found": "ajv",
+        "scope": [
+          "ajv",
+          "jsonschema"
+        ],
+        "type": "library",
+        "version": "8.20.0",
+        "lang": "node",
+        "ok": true
+      },
+      {
+        "query": "Валидация по JSON Schema с выдачей всех ошибок по обоим документам",
+        "wanted": "ajv",
+        "found": "ajv",
+        "scope": [
+          "ajv",
+          "jsonschema"
+        ],
+        "type": "library",
+        "version": "8.20.0",
+        "lang": "node",
+        "ok": true
+      },
+      {
+        "query": "Сверь документ XML с XSD, вычисли XPath с пространством имён",
+        "wanted": "lxml",
+        "found": "lxml",
+        "scope": [
+          "lxml",
+          "fast-xml-parser",
+          "@xmldom/xmldom"
+        ],
+        "type": "library",
+        "version": "6.2.1",
+        "lang": "python",
+        "ok": true
+      },
+      {
+        "query": "Least squares fit with bounds and residual norm",
+        "wanted": "scipy",
+        "found": "scipy",
+        "scope": [
+          "scipy"
+        ],
+        "type": "library",
+        "version": "1.18.1",
+        "lang": "python",
+        "ok": true
+      },
+      {
+        "query": "Solve a non-negative least squares problem with upper bounds",
+        "wanted": "scipy",
+        "found": "scipy",
+        "scope": [
+          "scipy"
+        ],
+        "type": "library",
+        "version": "1.18.1",
+        "lang": "python",
+        "ok": true
+      },
+      {
+        "query": "Найти приближение методом МНК при ограничениях на коэффициенты",
+        "wanted": "scipy",
+        "found": "scipy",
+        "scope": [
+          "scipy"
+        ],
+        "type": "library",
+        "version": "1.18.1",
+        "lang": "python",
+        "ok": true
+      },
+      {
+        "query": "Проверь калибровку датчика температуры и выведи версию расчёта для ведомости.",
+        "wanted": "-",
+        "found": "-",
+        "scope": [],
+        "ok": true
+      },
+      {
+        "query": "Сравни две редакции документа PDF",
+        "wanted": "document.verify|document.diff|document.compare|document.read",
+        "found": "document.diff",
+        "scope": [
+          "pymupdf",
+          "pdfplumber",
+          "pypdf",
+          "pdf-lib"
+        ],
+        "type": "operation",
+        "ok": true
+      },
+      {
+        "query": "Сложить несколько чисел",
+        "wanted": "node",
+        "found": "node",
+        "scope": [],
+        "type": "runtime",
+        "lang": "node",
+        "ok": true
+      },
+      {
+        "query": "Проверить данные по JSON Schema без сторонних библиотек",
+        "wanted": "node",
+        "found": "node",
+        "scope": [],
+        "type": "runtime",
+        "lang": "node",
+        "ok": true
+      },
+      {
+        "query": "Проверка по схеме JSON Schema без Ajv",
+        "wanted": "-|jsonschema",
+        "found": "-",
+        "scope": [
+          "ajv",
+          "jsonschema"
+        ],
+        "ok": true
+      },
+      {
+        "query": "Сверить имена файлов и прочитать таблицу Excel с формулами",
+        "wanted": "openpyxl",
+        "found": "openpyxl",
+        "scope": [
+          "openpyxl",
+          "importexcel",
+          "python-calamine",
+          "read-excel-file"
+        ],
+        "type": "library",
+        "version": "3.1.5",
+        "lang": "python",
+        "ok": true
+      },
+      {
+        "query": "Объект JSON из строки",
+        "wanted": "node",
+        "found": "node",
+        "scope": [
+          "ijson",
+          "polars"
+        ],
+        "type": "runtime",
+        "lang": "node",
+        "ok": true
+      },
+      {
+        "query": "Проверить балансы фаз и измерить среднее напряжение без библиотек",
+        "wanted": "node",
+        "found": "node",
+        "scope": [],
+        "type": "runtime",
+        "lang": "node",
+        "ok": true
+      },
+      {
+        "query": "Подбери коэффициенты методом наименьших квадратов с ограничениями",
+        "language": "python",
+        "wanted": "scipy",
+        "found": "scipy",
+        "scope": [
+          "scipy"
+        ],
+        "type": "library",
+        "version": "1.18.1",
+        "lang": "python",
+        "ok": true
+      },
+      {
+        "query": "Обработать разреженную матрицу для решения системы",
+        "wanted": "scipy",
+        "found": "scipy",
+        "scope": [
+          "scipy",
+          "numpy",
+          "ml-matrix"
+        ],
+        "type": "library",
+        "version": "1.18.1",
+        "lang": "python",
+        "ok": true
+      },
+      {
+        "query": "Собери итог по двум полям через JMESPath, исходник JSON",
+        "wanted": "jmespath",
+        "found": "jmespath",
+        "scope": [
+          "ijson",
+          "polars"
+        ],
+        "type": "library",
+        "version": "1.1.0",
+        "lang": "python",
+        "ok": true
+      },
+      {
+        "query": "Рассчитать калибровку по методу наименьших квадратов без SciPy",
+        "wanted": "numpy|-",
+        "found": "numpy",
+        "scope": [
+          "scipy",
+          "numpy"
+        ],
+        "type": "library",
+        "version": "2.5.5",
+        "lang": "python",
+        "ok": true
+      },
+      {
+        "query": "Рассчитать коэффициенты NNLS при требовании неотрицательности",
+        "wanted": "scipy",
+        "found": "scipy",
+        "scope": [
+          "scipy"
+        ],
+        "type": "library",
+        "version": "1.18.1",
+        "lang": "python",
+        "ok": true
+      },
+      {
+        "query": "Сравнить 2 цены и округлить результат",
+        "wanted": "decimal.js|node|-",
+        "found": "decimal.js",
+        "scope": [
+          "decimal.js"
+        ],
+        "type": "library",
+        "version": "10.6.0",
+        "lang": "node",
+        "ok": true
+      },
+      {
+        "query": "Сравнить таблицы Excel по ключу, вывести расхождения",
+        "wanted": "table.diff|openpyxl",
+        "found": "table.diff",
+        "scope": [
+          "openpyxl",
+          "importexcel",
+          "python-calamine",
+          "read-excel-file"
+        ],
+        "type": "operation",
+        "ok": true
+      },
+      {
+        "query": "Выполни XPath 1.0 для двух документов XML",
+        "wanted": "lxml",
+        "found": "lxml",
+        "scope": [
+          "lxml",
+          "fast-xml-parser",
+          "@xmldom/xmldom"
+        ],
+        "type": "library",
+        "version": "6.2.1",
+        "lang": "python",
+        "ok": true
+      },
+      {
+        "query": "Проверить два документа по схеме JSON Schema",
+        "language": "python",
+        "wanted": "-|jsonschema",
+        "found": "-",
+        "scope": [
+          "ajv",
+          "jsonschema"
+        ],
+        "ok": true
+      }
+    ],
+    "matched": 29
+  }
+}
