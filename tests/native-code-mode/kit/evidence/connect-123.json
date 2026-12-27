@@ -1,0 +1,1006 @@
+{
+ "inventory": "5d168bf05c5568393c862ed27b9f928de91209b0b56ac5081014734b45f787a1",
+ "pairs": [
+  {
+   "index": 0,
+   "version": "22",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 272.2874,
+   "thread": 70.87529999999998,
+   "services": 303.0212,
+   "ready": 646.1839,
+   "opened": 675.432,
+   "first": 176.4953,
+   "runtime": {
+    "start_ms": 67.79,
+    "packages_ms": 93.33,
+    "desktop_ms": 95.58,
+    "assets_ms": 97.23,
+    "connected_ms": 150.99
+   }
+  },
+  {
+   "index": 0,
+   "version": "23",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 267.2976,
+   "thread": 61.450800000000015,
+   "services": 384.00589999999994,
+   "ready": 712.7543,
+   "opened": 723.7806,
+   "first": 188.3516,
+   "runtime": {
+    "start_ms": 75.06,
+    "packages_ms": 100.98,
+    "desktop_ms": 104.27,
+    "assets_ms": 106.61,
+    "connected_ms": 179.69
+   }
+  },
+  {
+   "index": 1,
+   "version": "23",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 181.8913,
+   "thread": 39.3862,
+   "services": 288.3424,
+   "ready": 509.6199,
+   "opened": 516.782,
+   "first": 172.7769,
+   "runtime": {
+    "start_ms": 64.85,
+    "packages_ms": 82.03,
+    "desktop_ms": 84.47,
+    "assets_ms": 86.24,
+    "connected_ms": 147.9
+   }
+  },
+  {
+   "index": 1,
+   "version": "22",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 203.0171,
+   "thread": 42.383399999999995,
+   "services": 293.6077,
+   "ready": 539.0082,
+   "opened": 546.7391,
+   "first": 191.2448,
+   "runtime": {
+    "start_ms": 66.1,
+    "packages_ms": 89.54,
+    "desktop_ms": 91.98,
+    "assets_ms": 93.98,
+    "connected_ms": 158.78
+   }
+  },
+  {
+   "index": 2,
+   "version": "22",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 165.4157,
+   "thread": 42.11640000000003,
+   "services": 476.38419999999996,
+   "ready": 683.9163,
+   "opened": 689.8767,
+   "first": 171.7153,
+   "runtime": {
+    "start_ms": 127.63,
+    "packages_ms": 93.66,
+    "desktop_ms": 96.17,
+    "assets_ms": 98.44,
+    "connected_ms": 170.07
+   }
+  },
+  {
+   "index": 2,
+   "version": "23",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 168.9887,
+   "thread": 36.13550000000001,
+   "services": 288.16859999999997,
+   "ready": 493.2928,
+   "opened": 499.3374,
+   "first": 200.9559,
+   "runtime": {
+    "start_ms": 55.68,
+    "packages_ms": 88.86,
+    "desktop_ms": 91.47,
+    "assets_ms": 93.44,
+    "connected_ms": 161.34
+   }
+  },
+  {
+   "index": 3,
+   "version": "23",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 136.7867,
+   "thread": 40.1824,
+   "services": 307.4181,
+   "ready": 484.3872,
+   "opened": 491.7626,
+   "first": 204.8507,
+   "runtime": {
+    "start_ms": 59.21,
+    "packages_ms": 94.55,
+    "desktop_ms": 97.93,
+    "assets_ms": 100.43,
+    "connected_ms": 178.75
+   }
+  },
+  {
+   "index": 3,
+   "version": "22",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 217.9624,
+   "thread": 44.75970000000001,
+   "services": 338.36809999999997,
+   "ready": 601.0902,
+   "opened": 607.8725,
+   "first": 212.3054,
+   "runtime": {
+    "start_ms": 64.82,
+    "packages_ms": 103.79,
+    "desktop_ms": 105.54,
+    "assets_ms": 107.55,
+    "connected_ms": 175.48
+   }
+  },
+  {
+   "index": 4,
+   "version": "22",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 153.2722,
+   "thread": 49.7971,
+   "services": 368.2649,
+   "ready": 571.3342,
+   "opened": 579.3151,
+   "first": 231.1903,
+   "runtime": {
+    "start_ms": 69.63,
+    "packages_ms": 97.32,
+    "desktop_ms": 102.53,
+    "assets_ms": 109.46,
+    "connected_ms": 188.25
+   }
+  },
+  {
+   "index": 4,
+   "version": "23",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 153.2126,
+   "thread": 39.467899999999986,
+   "services": 336.8966,
+   "ready": 529.5771,
+   "opened": 541.8157,
+   "first": 209.4983,
+   "runtime": {
+    "start_ms": 62.57,
+    "packages_ms": 101.35,
+    "desktop_ms": 104.71,
+    "assets_ms": 107.29,
+    "connected_ms": 189.15
+   }
+  },
+  {
+   "index": 5,
+   "version": "23",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 178.8862,
+   "thread": 47.276399999999995,
+   "services": 407.80679999999995,
+   "ready": 633.9694,
+   "opened": 642.3059,
+   "first": 249.6449,
+   "runtime": {
+    "start_ms": 79.48,
+    "packages_ms": 115.59,
+    "desktop_ms": 118.49,
+    "assets_ms": 120.91,
+    "connected_ms": 227.47
+   }
+  },
+  {
+   "index": 5,
+   "version": "22",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 158.0188,
+   "thread": 41.574299999999994,
+   "services": 373.13360000000006,
+   "ready": 572.7267,
+   "opened": 578.7696,
+   "first": 190.466,
+   "runtime": {
+    "start_ms": 59.67,
+    "packages_ms": 109.56,
+    "desktop_ms": 114.95,
+    "assets_ms": 119.54,
+    "connected_ms": 207.2
+   }
+  },
+  {
+   "index": 6,
+   "version": "22",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 146.6807,
+   "thread": 42.484999999999985,
+   "services": 359.4299,
+   "ready": 548.5956,
+   "opened": 556.0619,
+   "first": 318.1907,
+   "runtime": {
+    "start_ms": 64.04,
+    "packages_ms": 90.73,
+    "desktop_ms": 93.6,
+    "assets_ms": 95.91,
+    "connected_ms": 259.14
+   }
+  },
+  {
+   "index": 6,
+   "version": "23",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 156.7278,
+   "thread": 40.18430000000001,
+   "services": 355.3677,
+   "ready": 552.2798,
+   "opened": 558.516,
+   "first": 211.2885,
+   "runtime": {
+    "start_ms": 59.33,
+    "packages_ms": 131.68,
+    "desktop_ms": 134.89,
+    "assets_ms": 137.44,
+    "connected_ms": 221.23
+   }
+  },
+  {
+   "index": 7,
+   "version": "23",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 116.4935,
+   "thread": 45.39550000000001,
+   "services": 293.1347,
+   "ready": 455.0237,
+   "opened": 463.6457,
+   "first": 191.315,
+   "runtime": {
+    "start_ms": 58.65,
+    "packages_ms": 85.66,
+    "desktop_ms": 93.32,
+    "assets_ms": 95.26,
+    "connected_ms": 162.85
+   }
+  },
+  {
+   "index": 7,
+   "version": "22",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 149.7875,
+   "thread": 36.26510000000002,
+   "services": 302.33539999999994,
+   "ready": 488.388,
+   "opened": 495.0894,
+   "first": 205.5302,
+   "runtime": {
+    "start_ms": 62.44,
+    "packages_ms": 82.86,
+    "desktop_ms": 84.88,
+    "assets_ms": 86.66,
+    "connected_ms": 152.25
+   }
+  },
+  {
+   "index": 8,
+   "version": "22",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 133.4171,
+   "thread": 40.9436,
+   "services": 337.2677,
+   "ready": 511.6284,
+   "opened": 518.2985,
+   "first": 189.0686,
+   "runtime": {
+    "start_ms": 79.27,
+    "packages_ms": 108.42,
+    "desktop_ms": 111.94,
+    "assets_ms": 113.85,
+    "connected_ms": 182.56
+   }
+  },
+  {
+   "index": 8,
+   "version": "23",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 140.1866,
+   "thread": 35.10210000000001,
+   "services": 292.3306,
+   "ready": 467.6193,
+   "opened": 473.488,
+   "first": 175.3927,
+   "runtime": {
+    "start_ms": 55.74,
+    "packages_ms": 85.31,
+    "desktop_ms": 87.78,
+    "assets_ms": 89.77,
+    "connected_ms": 166.12
+   }
+  },
+  {
+   "index": 9,
+   "version": "23",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 105.734,
+   "thread": 36.772800000000004,
+   "services": 306.8889,
+   "ready": 449.3957,
+   "opened": 455.3407,
+   "first": 212.635,
+   "runtime": {
+    "start_ms": 74.77,
+    "packages_ms": 90.4,
+    "desktop_ms": 93.12,
+    "assets_ms": 95.12,
+    "connected_ms": 160.33
+   }
+  },
+  {
+   "index": 9,
+   "version": "22",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 151.2429,
+   "thread": 34.06990000000002,
+   "services": 277.18280000000004,
+   "ready": 462.4956,
+   "opened": 468.7503,
+   "first": 201.4321,
+   "runtime": {
+    "start_ms": 53.3,
+    "packages_ms": 88.76,
+    "desktop_ms": 91.92,
+    "assets_ms": 94.52,
+    "connected_ms": 160.38
+   }
+  },
+  {
+   "index": 10,
+   "version": "22",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 155.2618,
+   "thread": 43.863500000000016,
+   "services": 259.76379999999995,
+   "ready": 458.8891,
+   "opened": 467.9569,
+   "first": 179.0442,
+   "runtime": {
+    "start_ms": 52.83,
+    "packages_ms": 78.57,
+    "desktop_ms": 80.38,
+    "assets_ms": 82.39,
+    "connected_ms": 142.83
+   }
+  },
+  {
+   "index": 10,
+   "version": "23",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 147.9305,
+   "thread": 43.29140000000001,
+   "services": 349.27739999999994,
+   "ready": 540.4993,
+   "opened": 545.8873,
+   "first": 179.0704,
+   "runtime": {
+    "start_ms": 91.91,
+    "packages_ms": 81.81,
+    "desktop_ms": 83.92,
+    "assets_ms": 86.32,
+    "connected_ms": 138.64
+   }
+  },
+  {
+   "index": 11,
+   "version": "23",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 111.9572,
+   "thread": 38.3571,
+   "services": 278.9069,
+   "ready": 429.2212,
+   "opened": 438.5732,
+   "first": 173.3077,
+   "runtime": {
+    "start_ms": 54.51,
+    "packages_ms": 80.17,
+    "desktop_ms": 81.76,
+    "assets_ms": 83.8,
+    "connected_ms": 144.88
+   }
+  },
+  {
+   "index": 11,
+   "version": "22",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 138.7042,
+   "thread": 33.58100000000002,
+   "services": 294.41110000000003,
+   "ready": 466.6963,
+   "opened": 472.5826,
+   "first": 171.887,
+   "runtime": {
+    "start_ms": 58.41,
+    "packages_ms": 84.3,
+    "desktop_ms": 88.97,
+    "assets_ms": 91.53,
+    "connected_ms": 168.1
+   }
+  },
+  {
+   "index": 12,
+   "version": "22",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 131.6256,
+   "thread": 51.033500000000004,
+   "services": 289.8542,
+   "ready": 472.5133,
+   "opened": 478.8243,
+   "first": 165.9793,
+   "runtime": {
+    "start_ms": 48.73,
+    "packages_ms": 73.19,
+    "desktop_ms": 77.02,
+    "assets_ms": 79.3,
+    "connected_ms": 138.89
+   }
+  },
+  {
+   "index": 12,
+   "version": "23",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 124.8324,
+   "thread": 35.98749999999998,
+   "services": 253.00610000000003,
+   "ready": 413.826,
+   "opened": 420.0361,
+   "first": 182.7564,
+   "runtime": {
+    "start_ms": 50.72,
+    "packages_ms": 73.86,
+    "desktop_ms": 75.79,
+    "assets_ms": 77.83,
+    "connected_ms": 135
+   }
+  },
+  {
+   "index": 13,
+   "version": "23",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 135.1865,
+   "thread": 44.39320000000001,
+   "services": 311.9495,
+   "ready": 491.5292,
+   "opened": 497.2903,
+   "first": 173.5066,
+   "runtime": {
+    "start_ms": 69.18,
+    "packages_ms": 91.07,
+    "desktop_ms": 94.03,
+    "assets_ms": 95.92,
+    "connected_ms": 164.72
+   }
+  },
+  {
+   "index": 13,
+   "version": "22",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 137.8929,
+   "thread": 38.74889999999999,
+   "services": 303.2743,
+   "ready": 479.9161,
+   "opened": 486.0509,
+   "first": 220.6941,
+   "runtime": {
+    "start_ms": 62.5,
+    "packages_ms": 88.54,
+    "desktop_ms": 88.98,
+    "assets_ms": 91.54,
+    "connected_ms": 158.02
+   }
+  },
+  {
+   "index": 14,
+   "version": "22",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 277.37,
+   "thread": 104.2251,
+   "services": 732.6974,
+   "ready": 1114.2925,
+   "opened": 1126.9363,
+   "first": 203.1465,
+   "runtime": {
+    "start_ms": 64.42,
+    "packages_ms": 95.58,
+    "desktop_ms": 98.84,
+    "assets_ms": 101.7,
+    "connected_ms": 376.52
+   }
+  },
+  {
+   "index": 14,
+   "version": "23",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 130.0211,
+   "thread": 34.999300000000005,
+   "services": 278.9377,
+   "ready": 443.9581,
+   "opened": 450.3146,
+   "first": 164.8016,
+   "runtime": {
+    "start_ms": 51.16,
+    "packages_ms": 101.53,
+    "desktop_ms": 104.16,
+    "assets_ms": 106.95,
+    "connected_ms": 176.66
+   }
+  },
+  {
+   "index": 15,
+   "version": "23",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 133.6648,
+   "thread": 39.343999999999994,
+   "services": 346.37679999999995,
+   "ready": 519.3856,
+   "opened": 524.5936,
+   "first": 173.9945,
+   "runtime": {
+    "start_ms": 102.82,
+    "packages_ms": 92.67,
+    "desktop_ms": 95.28,
+    "assets_ms": 96.95,
+    "connected_ms": 164.55
+   }
+  },
+  {
+   "index": 15,
+   "version": "22",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 150.7108,
+   "thread": 38.4974,
+   "services": 288.25969999999995,
+   "ready": 477.4679,
+   "opened": 484.6086,
+   "first": 186.0539,
+   "runtime": {
+    "start_ms": 54.28,
+    "packages_ms": 88.28,
+    "desktop_ms": 88.68,
+    "assets_ms": 91.09,
+    "connected_ms": 173.41
+   }
+  },
+  {
+   "index": 16,
+   "version": "22",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 110.2032,
+   "thread": 39.721199999999996,
+   "services": 335.4595,
+   "ready": 485.3839,
+   "opened": 491.4347,
+   "first": 186.0825,
+   "runtime": {
+    "start_ms": 52.43,
+    "packages_ms": 97.06,
+    "desktop_ms": 99.81,
+    "assets_ms": 102.48,
+    "connected_ms": 200.98
+   }
+  },
+  {
+   "index": 16,
+   "version": "23",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 119.024,
+   "thread": 43.336600000000004,
+   "services": 334.49019999999996,
+   "ready": 496.8508,
+   "opened": 504.0028,
+   "first": 232.6672,
+   "runtime": {
+    "start_ms": 56.81,
+    "packages_ms": 92.2,
+    "desktop_ms": 94.27,
+    "assets_ms": 96.76,
+    "connected_ms": 195.04
+   }
+  },
+  {
+   "index": 17,
+   "version": "23",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 156.8118,
+   "thread": 55.0745,
+   "services": 455.4824,
+   "ready": 667.3687,
+   "opened": 683.1717,
+   "first": 233.2704,
+   "runtime": {
+    "start_ms": 63.35,
+    "packages_ms": 95.2,
+    "desktop_ms": 97.95,
+    "assets_ms": 100.23,
+    "connected_ms": 240.19
+   }
+  },
+  {
+   "index": 17,
+   "version": "22",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 137.8053,
+   "thread": 48.205600000000004,
+   "services": 305.9135,
+   "ready": 491.9244,
+   "opened": 507.5694,
+   "first": 232.8504,
+   "runtime": {
+    "start_ms": 64.69,
+    "packages_ms": 85.18,
+    "desktop_ms": 87.24,
+    "assets_ms": 90.12,
+    "connected_ms": 172.5
+   }
+  },
+  {
+   "index": 18,
+   "version": "22",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 128.1075,
+   "thread": 53.591200000000015,
+   "services": 932.9881999999999,
+   "ready": 1114.6869,
+   "opened": 1121.4298,
+   "first": 251.6778,
+   "runtime": {
+    "start_ms": 196.49,
+    "packages_ms": 224.51,
+    "desktop_ms": 244.35,
+    "assets_ms": 248.32,
+    "connected_ms": 451.58
+   }
+  },
+  {
+   "index": 18,
+   "version": "23",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 181.4083,
+   "thread": 52.275499999999994,
+   "services": 394.36220000000003,
+   "ready": 628.046,
+   "opened": 637.5187,
+   "first": 216.2368,
+   "runtime": {
+    "start_ms": 62.32,
+    "packages_ms": 132.87,
+    "desktop_ms": 138.91,
+    "assets_ms": 140.88,
+    "connected_ms": 228.94
+   }
+  },
+  {
+   "index": 19,
+   "version": "23",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 153.2729,
+   "thread": 37.394499999999994,
+   "services": 320.01320000000004,
+   "ready": 510.6806,
+   "opened": 517.2356,
+   "first": 167.0889,
+   "runtime": {
+    "start_ms": 61.11,
+    "packages_ms": 88.53,
+    "desktop_ms": 91.68,
+    "assets_ms": 93.25,
+    "connected_ms": 154.23
+   }
+  },
+  {
+   "index": 19,
+   "version": "22",
+   "driver": "4630cffaff92c73bde6a38d27526c5f0a9dfe0882b6d8f238adda4e812a103be",
+   "source": "3674ac4f5142f9dde681a807f3cac84636f68664feebe00d78ffc42deadc36f9",
+   "build": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "ok": true,
+   "initialize": 156.846,
+   "thread": 45.28020000000001,
+   "services": 278.39609999999993,
+   "ready": 480.5223,
+   "opened": 486.895,
+   "first": 182.5079,
+   "runtime": {
+    "start_ms": 55.44,
+    "packages_ms": 81.15,
+    "desktop_ms": 84.81,
+    "assets_ms": 86.59,
+    "connected_ms": 143.76
+   }
+  }
+ ],
+ "summary": {
+  "initialize": {
+   "n": 20,
+   "median": [
+    150.977,
+    144.059
+   ],
+   "p90": [
+    217.9624,
+    181.4083
+   ],
+   "gain": 4.582,
+   "ci": [
+    -6.85,
+    13.114
+   ],
+   "accepted": false
+  },
+  "thread": {
+   "n": 20,
+   "median": [
+    42.434,
+    39.825
+   ],
+   "p90": [
+    53.591200000000015,
+    52.275499999999994
+   ],
+   "gain": 6.148,
+   "ci": [
+    -5.036,
+    15.829
+   ],
+   "accepted": false
+  },
+  "services": {
+   "n": 20,
+   "median": [
+    304.594,
+    315.981
+   ],
+   "p90": [
+    476.38419999999996,
+    394.36220000000003
+   ],
+   "gain": -3.739,
+   "ci": [
+    -14.241,
+    11.191
+   ],
+   "accepted": false
+  },
+  "ready": {
+   "n": 20,
+   "median": [
+    501.776,
+    503.235
+   ],
+   "p90": [
+    683.9163,
+    633.9694
+   ],
+   "gain": -0.291,
+   "ci": [
+    -7.182,
+    13.248
+   ],
+   "accepted": false
+  },
+  "opened": {
+   "n": 20,
+   "median": [
+    512.934,
+    510.392
+   ],
+   "p90": [
+    689.8767,
+    642.3059
+   ],
+   "gain": 0.495,
+   "ci": [
+    -6.694,
+    13.321
+   ],
+   "accepted": false
+  },
+  "connected_ms": {
+   "n": 20,
+   "median": [
+    171.285,
+    165.42
+   ],
+   "p90": [
+    259.14,
+    227.47
+   ],
+   "gain": 3.424,
+   "ci": [
+    -6.962,
+    6.666
+   ],
+   "accepted": false
+  },
+  "first": {
+   "n": 20,
+   "median": [
+    190.855,
+    189.833
+   ],
+   "p90": [
+    232.8504,
+    232.6672
+   ],
+   "gain": 0.536,
+   "ci": [
+    -9.004,
+    10.668
+   ],
+   "accepted": false
+  }
+ }
+}

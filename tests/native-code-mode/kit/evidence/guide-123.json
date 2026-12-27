@@ -1,0 +1,164 @@
+{
+  "inventory": "5d168bf05c5568393c862ed27b9f928de91209b0b56ac5081014734b45f787a1",
+  "assist": [
+    {
+      "case": 1,
+      "wire": "openrouter/free",
+      "model": "openrouter/openrouter-free",
+      "tier": "default",
+      "reported": "nvidia/nemotron-3.5-lightning:free",
+      "sent": "dc27b391d73fef2ac5d071daf43fed07402dfd8a0754f9c0bbc1cad2087c4625",
+      "responseHash": "fed7dbef0e0d7084370491f8bde4f5d906cd4d9ecc37e561077ff666893c760b",
+      "usage": {
+        "prompt_tokens": 7306,
+        "completion_tokens": 650,
+        "total_tokens": 7956,
+        "cost": 0
+      },
+      "finish": "tool_calls",
+      "fields": [
+        "inputs",
+        "op"
+      ],
+      "choice": "table.check",
+      "knownFields": [
+        "expected",
+        "key",
+        "source",
+        "sums"
+      ],
+      "mismatchedFields": [
+        "expected"
+      ],
+      "selected": true,
+      "exact": false,
+      "elapsed": 8.35
+    },
+    {
+      "case": 3,
+      "wire": "openrouter/free",
+      "model": "openrouter/openrouter-free",
+      "tier": "default",
+      "reported": "particle-ai/particle-1:free",
+      "sent": "8c3a131f7af82559d4315ef4cdb37a8eee0dd3185bbb220f71625d3dd5c646b1",
+      "responseHash": "cebeb3fa9eeebb4ff8a567ce9b9eb0dfc8ac00f94d398d867af3c46e0ce47f55",
+      "usage": {
+        "prompt_tokens": 6716,
+        "completion_tokens": 139,
+        "total_tokens": 6855,
+        "cost": 0
+      },
+      "finish": "tool_calls",
+      "fields": [
+        "catalog",
+        "code_ref",
+        "limit_bytes",
+        "preview"
+      ],
+      "choice": "catalog",
+      "knownFields": [
+        "query"
+      ],
+      "mismatchedFields": [],
+      "selected": true,
+      "exact": false,
+      "elapsed": 6.631
+    }
+  ],
+  "verified": [
+    {
+      "scenario": "ok",
+      "table": {
+        "ok": true,
+        "count": 1,
+        "sums": {
+          "qty": "0"
+        },
+        "issues": []
+      },
+      "catalog": {
+        "found": 6
+      },
+      "calls": [
+        [
+          "native_js",
+          "js",
+          "completed"
+        ],
+        [
+          "native_js",
+          "js",
+          "completed"
+        ]
+      ]
+    },
+    {
+      "scenario": "sum",
+      "table": {
+        "ok": false,
+        "count": 1,
+        "sums": {
+          "qty": "0"
+        },
+        "issues": [
+          {
+            "actual": "0",
+            "expected": 1,
+            "field": "qty",
+            "kind": "sum"
+          }
+        ]
+      },
+      "catalog": {
+        "found": 6
+      },
+      "calls": [
+        [
+          "native_js",
+          "js",
+          "completed"
+        ],
+        [
+          "native_js",
+          "js",
+          "completed"
+        ]
+      ]
+    },
+    {
+      "scenario": "count",
+      "table": {
+        "ok": false,
+        "count": 1,
+        "sums": {
+          "qty": "0"
+        },
+        "issues": [
+          {
+            "actual": 1,
+            "expected": 2,
+            "kind": "count"
+          }
+        ]
+      },
+      "catalog": {
+        "found": 6
+      },
+      "calls": [
+        [
+          "native_js",
+          "js",
+          "completed"
+        ],
+        [
+          "native_js",
+          "js",
+          "completed"
+        ]
+      ]
+    }
+  ],
+  "code": "0212129daee7c2c65f7293cc84ae350f75701f4361b8484c36e07af3aa189068",
+  "before": "9e72dcb816106b385ed893cfbf70a97f811b17065d6915c0b084dfcfc8997138",
+  "originalParsedTable": false
+}

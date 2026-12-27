@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Native + Code Mode · 1.0.23</title>
+<style>
+:root{color-scheme:dark;--page:#141516;--plate:#1e1f22;--alt:#292b30;--line:#36393d;--sub:#aeb3bc;--fg:#f1f2f4;--accent:#c1b5ff;--info:#84dbbf;--warn:#f0bf78}
+*{box-sizing:border-box}body{background:var(--page);color:var(--fg);font:14px/1.47 "Segoe UI",system-ui,sans-serif;margin:0}h1,h2,h3,p{margin:0}h2{font-size:23px;letter-spacing:-.025em;font-weight:620}h3{font-size:16px}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;border:0;border-radius:6px;min-height:34px;padding:6px 12px;text-align:left}select,input,.pill{background:var(--alt);border:1px solid var(--line);border-radius:7px;padding:7px 10px;max-width:100%;min-width:0}select{min-height:36px}button:hover,.pill:hover{background:#35373c}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}button[aria-pressed=true]{color:var(--accent);background:#383345}button:disabled{opacity:.44;cursor:default}small,.minor,label{color:var(--sub);font-size:13px}b{font-weight:620}code,.mono{font:13px/1.55 Consolas,monospace;color:var(--accent);overflow-wrap:anywhere}main,header{max-width:1350px;margin:auto;padding:0 clamp(12px,3vw,46px)}header,.brand,.row,nav,.controls,.choice{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header{padding-block:20px 15px;gap:16px;justify-content:space-between}.brand{font-size:17px;font-weight:600;letter-spacing:-.025em}.brand i{font:600 16px Consolas,monospace;font-style:normal;color:var(--accent);background:#302c40;border-radius:8px;padding:6px 8px}.brand span{font-size:12px;color:var(--sub);font-weight:500;border-left:1px solid var(--line);padding:0 11px;margin-left:5px}.rule{border-top:1px solid var(--line)}nav{gap:5px}nav button{font-size:14px;color:var(--sub)}[hidden]{display:none!important}main{padding-top:24px;padding-bottom:46px}.title{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 18px}.title>span,.tag{font-size:13px;color:var(--info)}.layout{display:grid;grid-template-columns:minmax(168px,217px) minmax(0,1fr);gap:24px}.side{align-self:start;display:grid;gap:2px}.side button{color:var(--sub);min-height:31px;font-size:13.5px;padding:5px 9px;line-height:1.45}.controls{justify-content:space-between;margin:0 0 16px;gap:12px}.choice{background:var(--plate);padding:3px;gap:3px;border-radius:8px}.choice button{font-size:13px;min-height:30px;padding:5px 9px;text-align:center}.choice button[aria-pressed=true]{background:#43404e;color:#fff}.plate{min-width:0;background:var(--plate);border-radius:12px;border:1px solid var(--line);padding:18px}.preview{min-height:268px;max-width:100%;border:1px solid var(--line);border-radius:9px;background:radial-gradient(#303238 0.7px,transparent 1px) 0 0/15px 15px,#1b1d20;display:grid;align-items:start;justify-items:center;padding:clamp(8px,1.6vw,22px)}.frame{display:block;max-width:100%;padding:0;min-height:0;cursor:zoom-in;overflow:hidden;border-radius:4px}.frame img{max-width:100%;display:block;height:auto}.caption{justify-content:space-between;margin:14px 0;gap:10px}.caption>div{display:flex;flex-wrap:wrap;column-gap:16px;align-items:baseline}.caption button{min-height:32px;font-size:13px}.hint{margin:12px 0 0;max-width:80ch;color:var(--sub)}.panel{display:grid;gap:16px;min-width:0;align-content:start}.layout .body{min-width:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pad{margin-top:17px}.pass{color:var(--info)}.warn{color:var(--warn)}.action{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;justify-content:space-between;align-items:center}#skilltext{white-space:pre-wrap;overflow-wrap:anywhere;background:#16171a;border-radius:8px;padding:14px;line-height:1.6;user-select:text}.codeblock{display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;border-radius:7px;background:#15171a}table{width:100%;border-collapse:collapse;line-height:1.5;font-variant-numeric:tabular-nums}th,td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}th{font-weight:500;color:var(--sub)}th:first-child,td:first-child{text-align:left}td:last-child{color:var(--sub)}tr:last-child td{border-bottom:none}#guide .layout{grid-template-columns:minmax(200px,.8fr) minmax(0,2.1fr)}#cmd,#scene,#desktopchoice,#op,#which,#filter{width:100%}.pick{display:none}#cmd{display:grid;gap:3px}#cmd button{color:var(--sub);padding:4px 10px;min-height:29px;overflow-wrap:anywhere}#cmd button[aria-pressed=true]{color:var(--accent)}dialog{max-width:100vw;max-height:100dvh;width:100vw;height:100dvh;inset:0;margin:auto;padding:0;border:0;background:var(--page);color:var(--fg)}dialog[open]{display:flex;flex-direction:column}dialog .row{padding:12px 15px;justify-content:space-between;flex:none;border-bottom:1px solid var(--line)}#stage{overflow:auto;display:flex;flex:1 1 auto;min-height:0}#stage img{display:block;margin:auto;max-width:none;flex-shrink:0;cursor:zoom-out}#stage.fit img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}#dialogtitle{color:var(--sub);font-size:13px}#routetext{margin-top:8px}#run button{font-size:13px}#meta{min-height:1.6em}#stats .plate{padding:22px 20px}
+@media(max-width:920px){.layout{grid-template-columns:1fr;gap:12px}#scenes{display:none}.pick{display:block}#filters{margin-top:10px}.grid{grid-template-columns:1fr}#guide .layout{grid-template-columns:1fr}#cmd{display:none}#filter{display:none}header{gap:11px;padding-top:15px;padding-bottom:11px}main{padding-top:16px}h2{font-size:20px}.title{margin-bottom:12px}.controls{margin-bottom:10px}.preview{padding:7px}.plate{padding:13px}#stats .plate{padding:11px}}
+@media(max-width:640px){nav button{font-size:13px;padding:5px 7px}nav{gap:2px}.title{gap:6px 16px}.choice{max-width:100%;gap:2px}.choice button{font-size:12px;padding:4px 6px;flex:1}.controls{justify-content:flex-start;gap:7px}.brand{font-size:16px}.brand span{font-size:11px;padding:0 8px;margin-left:3px}th,td{padding:8px 4px;font-size:12px;overflow-wrap:anywhere}.measure thead{display:none}.measure tr{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--line);padding:6px 0}.measure td{border:0;text-align:left}.measure td:first-child{grid-column:1/-1;font-size:14px;font-weight:600}.measure td:not(:first-child)::before{display:block;content:attr(data-t);font-size:11px;color:var(--sub);margin-bottom:4px}.measure td:last-child{grid-column:1/-1}.plate{padding:12px}.caption{margin-top:9px;gap:6px}.caption button{padding:5px 7px}}
+</style></head><body>
+<header><div class="brand"><i>&lt;/&gt;</i>Native + Code Mode<span>1.0.23</span></div><nav id="nav" aria-label="Разделы"></nav></header><div class="rule"></div>
+<main>
+<section id="widget"><div class="title"><h2 id="headline">Таблица</h2><span id="score"></span></div>
+<div class="layout"><div id="scenes" class="side" aria-label="Варианты карточек"></div>
+<div class="body"><select aria-label="Вариант карточки" id="scene" class="pick"></select>
+<div class="controls" id="filters"><div id="size" class="choice"></div><div id="color" class="choice"></div><div id="zoom" class="choice"></div></div>
+<div class="controls" id="desktopfilters" hidden><div class="choice" id="screen"></div><select aria-label="Снимок окна" id="desktopchoice" class="pick"></select></div>
+<div class="preview"><button class="frame" id="open" aria-label="Открыть снимок в полном размере"><img id="shot" alt=""></button></div>
+<div class="row caption"><div><b id="meta"></b><small id="dimensions"></small></div><div id="run"><button id="previous" class="pill" hidden>Сравнить с 1.0.22</button><button class="pill" id="actual">Размер 1:1 ↗</button></div></div>
+<p id="note" class="minor"></p></div></div></section>
+<section id="guide" hidden><div class="title"><h2>Выбор инструмента</h2><span>22 навыка · 46 операций</span></div>
+<div class="layout"><aside><input type="search" id="filter" placeholder="Найти навык" aria-label="Найти навык"><div id="cmd" class="pad"></div><select class="pick" id="which" aria-label="Навык"></select></aside>
+<div class="panel"><div class="plate panel">
+<div><code id="name"></code><h2 id="skilltitle"></h2></div><p id="meaning"></p><div id="skilltext"></div><div class="row"><button class="pill" id="copy">Скопировать запрос</button><small id="copied" role="status"></small></div></div>
+<div class="plate panel"><h3>Операции Native</h3><select id="op" aria-label="Операция Native"></select><p id="optext"></p><code class="codeblock" id="ophelp"></code><p class="minor">Запрос справки показывает параметры и ничего не запускает. Если название неизвестно, вместо action передайте query с описанием задачи.</p></div>
+<div class="plate"><h3>Что выбрала модель</h3><div id="routetext"></div><p class="hint">Четыре задания с OpenRouter Free. Автовыбор назначал разные модели. Через Codex воспроизведены два точных вызова. Остальные ответы сохранены в результатах испытаний.</p></div>
+</div></div></section>
+<section id="stats" hidden><div class="title"><h2>Сравнение с 1.0.22</h2><span>App Server · 20 пар · 420 вызовов MCP</span></div>
+<div class="panel"><div class="plate"><h3>Одинаковые задания, время в миллисекундах</h3><div id="matched"></div>
+<p class="hint">Порядок версий чередуется. Одна пара включает холодный старт, повтор, пакет и короткий вызов. Задания подаёт локальный сценарий. Время ответа модели и отрисовки Desktop сюда не входит.</p></div>
+<div class="plate"><h3>Отдельная повторная проверка подключения</h3><div id="connections"></div><p class="hint">Ещё 20 пар с теми же версиями. Разброс времени запуска заметен. Интервалы включают ноль, поэтому ускорение не подтверждено.</p></div>
+<div class="grid"><div class="plate"><h3>Проверка масштабирования</h3><p class="hint">15 карточек, две темы и две ширины на шести уровнях масштаба. В 1.0.22 у 48 вариантов обрезалась область сортировки. В 1.0.23 дефект не повторился ни в одном из 360 вариантов. Дополнительно проверены 144 быстрых переключения.</p></div>
+<div class="plate"><h3>Что подтверждено в Codex App</h3><p class="hint">На отдельном рабочем столе проверено 24 сценария при 100% и восемь при 125%. Во время проверки фокуса стол стал активным. После изменения обработки фокуса повторная проверка прошла в Chromium. В самом App она остаётся открытой.</p></div></div></div></section>
+</main>
+<dialog id="lightbox"><div class="row"><span id="dialogtitle"></span><div><button id="fit" class="pill">Вписать</button> <button id="close" class="pill">Закрыть ×</button></div></div><div id="stage"><img id="full" alt=""></div></dialog>
+<script id="payload" type="application/json">__ATLAS__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),data=JSON.parse($('payload').textContent),pics=data.images,keys=Object.keys(pics),local=!!pics['at100-table'];
+$('payload').remove();
+const labels={table:'Таблица',pdf:'Документ PDF',gallery:'Изображения',timeline:'Ход выполнения',mesh:'Модель 3D',sql:'Результат SQL',diff:'Различия',error:'Ошибка в коде',trace:'Источник данных',source:'Исходный текст',json:'Структура JSON','index.source':'Документ в индексе','index.search':'Поиск по индексу',edit:'Правка ячейки',query:'Редактор SQL'};
+const more={err:'Ошибка в ячейке',tree:'Дерево',plan:'План запроса',quote:'Фрагмент',book:'Рабочая книга',history:'История вызовов',negative:'Одиночная ошибка',batch:'Параллельный пакет',work:'Выполнение',located:'Переход к источнику',saved:'Восстановленная ошибка',silent:'Пустой вывод',wait:'Ожидание',tail:'Дочитать',revision:'Версии кода','mag-zoom':'Приближение','mag-reset':'Исходный размер','sheet-end':'Миллионная строка'};
+const desktopLabels={...labels,...more};
+let section='view',card='table',w='736',theme='dark',scale='100',group='at100',cap='table',old=false,cmd='native-execution';
+const options=(e,map,id,fn)=>{e.replaceChildren(...Object.entries(map).map(([k,t])=>new Option(t,k)));e.value=id;e.onchange=()=>fn(e.value)};
+function fill(e,map,id,fn){
+ e.replaceChildren(...Object.entries(map).map(([k,t])=>{let b=document.createElement('button');b.type='button';b.dataset.key=k;b.textContent=t;b.setAttribute('aria-pressed',k===id);b.onclick=()=>{for(let x of e.children)x.setAttribute('aria-pressed',x===b);fn(k)};return b}))
+}
+function selectCard(k){card=k;render()}
+function current(){return [theme,w,scale,card].join('-')}
+function render(reset=true){
+ if(reset)old=false;
+ const desk=section==='app';
+ $('widget').hidden=!['app','view'].includes(section);$('guide').hidden=section!=='guide';$('stats').hidden=section!=='stats';
+ if($('widget').hidden)return;
+ $('filters').hidden=desk;$('scene').hidden=desk;$('desktopfilters').hidden=!desk;
+ const items=desk?Object.fromEntries(keys.filter(k=>k.startsWith(group+'-')).map(k=>{let c=k.slice(group.length+1);return [c,desktopLabels[c]||c]})):labels;
+ if(desk&&!items[cap])cap=Object.keys(items)[0];
+ let chosen=desk?cap:card,fn=desk?k=>{cap=k;render()}:selectCard;
+ fill($('scenes'),items,chosen,fn);options($(desk?'desktopchoice':'scene'),items,chosen,fn);
+ $('headline').textContent=items[chosen];$('score').textContent=desk?'Codex App · 35 снимков':'Виджет · 360 снимков';
+ const key=desk?group+'-'+cap:(old?'old-':'')+current();
+ const version=desk?'Codex App · '+(group==='at100'?'100':'125')+'%':(old?'1.0.22':'1.0.23')+' · '+w+' px · '+scale+'%';
+ $('meta').textContent=version;$('previous').hidden=desk||!pics['old-'+current()];$('previous').textContent=old?'Вернуть 1.0.23':'Сравнить с 1.0.22';
+ const shot=$('shot');const bytes=atob(pics[key].slice(0,32)),view=new DataView(Uint8Array.from(bytes,c=>c.charCodeAt(0)).buffer);
+ $('dimensions').textContent='PNG '+view.getUint32(16)+' × '+view.getUint32(20);shot.alt=items[chosen]+' · '+version;shot.src='data:image/png;base64,'+pics[key];
+ $('note').textContent=desk?'Снимок отдельного экземпляра Codex на Win+Tab до последней правки фокуса. '+(cap==='negative'?'При одиночной ошибке клиент показал штатную строку без виджета.':'Файлы приложения и системный масштаб сохранены.'):old?'Контрольный кадр 1.0.22 при тех же параметрах.':'Кадр реального виджета 1.0.23 в Chromium. Ширина указана до масштабирования. Для просмотра по пикселям нажмите на снимок.';
+}
+fill($('nav'),{view:'Виджет',...(local?{app:'Codex App'}:{}),guide:'Для агентов',stats:'Замеры'},section,k=>{section=k;render()});
+fill($('size'),{'384':'384 px','736':'736 px'},w,k=>{w=k;render()});
+fill($('color'),{dark:'Тёмная',light:'Светлая'},theme,k=>{theme=k;render()});
+fill($('zoom'),Object.fromEntries([80,100,125,150,175,200].map(n=>[n,n+'%'])),scale,k=>{scale=k;render()});
+fill($('screen'),{at100:'100%',at125:'125%',actions:'Действия при 125%'},group,k=>{group=k;render()});
+const box=$('lightbox'),stage=$('stage');
+function resize(fit){stage.classList.toggle('fit',fit);$('fit').textContent=fit?'Размер 1:1':'Вписать'}
+$('previous').onclick=()=>{old=!old;render(false)};
+$('open').onclick=$('actual').onclick=()=>{let s=$('shot');$('full').src=s.src;$('full').alt=s.alt;$('dialogtitle').textContent=s.alt;resize(false);box.showModal();stage.scrollTo(0,0)};
+$('full').onclick=$('fit').onclick=()=>resize(!stage.classList.contains('fit'));
+$('close').onclick=()=>box.close();box.onclose=()=>$('full').removeAttribute('src');
+const all=Object.fromEntries(Object.entries(data.skills).map(([k,v])=>[k,v[0]]));
+function choose(k){cmd=k;$('which').value=k;let [label,desc,sample]=data.skills[k];$('skilltitle').textContent=label;$('name').textContent='$'+k;$('meaning').textContent=desc;$('skilltext').textContent=sample;$('copied').textContent=''}
+function filter(){let q=$('filter').value.trim().toLowerCase(),items=Object.fromEntries(Object.entries(all).filter(([k,v])=>(k+' '+v+' '+data.skills[k][1]).toLowerCase().includes(q)));fill($('cmd'),items,cmd,choose);if(!Object.keys(items).length)$('cmd').textContent='Нет совпадений'}
+$('filter').oninput=filter;options($('which'),all,cmd,k=>{choose(k);filter()});choose(cmd);filter();
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('skilltext').textContent);$('copied').textContent='Скопировано'}catch{let sel=getSelection(),r=document.createRange();r.selectNodeContents($('skilltext'));sel.removeAllRanges();sel.addRange(r);$('copied').textContent='Нажмите Ctrl+C'}};
+function op(k){$('optext').textContent=data.ops[k];$('ophelp').textContent=JSON.stringify({op:'help',inputs:{action:k}},null,2)}
+options($('op'),Object.fromEntries(Object.keys(data.ops).map(k=>[k,k])),'table.diff',op);op('table.diff');
+function table(id,names,rows,klass=''){
+ let el=document.createElement('table');el.className=klass;let header=el.createTHead().insertRow(),b=el.createTBody();
+ names.forEach(t=>{let th=document.createElement('th');th.textContent=t;header.append(th)});
+ for(let row of rows){let tr=b.insertRow();row.forEach((v,i)=>{const c=tr.insertCell();c.dataset.t=names[i];c.textContent=v})}$(id).replaceChildren(el);
+}
+table('routetext',['Задача','Выбор','Точность'],data.agent.map(([c,y,x],i)=>[['Сравнение','Проверка','Расход','Библиотека'][i],c||'—',x?'Точно':y?'Лишнее поле':'Лимит токенов']));
+const mlabels={first:'Первое задание',reuse:'Повтор',lookup:'Короткий вызов',batch:'Пакет',connection:'Подключение',opened:'Открытие чата',connected_ms:'Готовность Native'};
+const number=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2});
+for(let [id,s] of [['matched',data.stats],['connections',data.extra]]){
+ table(id,['Операция','1.0.22','1.0.23','p90 · до → после','95% интервал выигрыша'],Object.entries(s).map(([k,v])=>[mlabels[k],...v.median.map(number),v.p90.map(number).join(' → '),v.ci.map(number).join(' … ')+' %']),'measure')
+}
+render();
+</script></body></html>

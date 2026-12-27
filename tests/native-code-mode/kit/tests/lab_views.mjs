@@ -11,7 +11,8 @@ const plugin=resolve(process.env.NATIVE_TEST_PLUGIN||join(import.meta.dirname,'.
 const [rel,...extra]=await readdir(join(plugin,'native-releases'));
 assert(!extra.length);
 const {nativeViewPage}=await import(pathToFileURL(join(plugin,'native-releases',rel,'native-raw-view.mjs')));
-const html=await nativeViewPage('raw','javascript',{compiled:mode!=='source'});
+const scale=mode.startsWith('scale-');
+const html=await nativeViewPage('raw','javascript',{compiled:!mode.endsWith('source')});
 const {chromium}=createRequire(import.meta.url)(pw||'playwright-core');
 const read=async id=>JSON.parse(await readFile(join(fixtures,id+'.json'),'utf8'));
 const fixturesByKind=await read('examples'),end=await read('end'),asc=await read('asc'),sort=await read('sort'),page1=await read('page');
@@ -34,7 +35,7 @@ report.browser=br.version();
 try{
   const ctx=await br.newContext({locale:'ru-RU',viewport:{width:1088,height:900}});
   await ctx.route('**/*',r=>{report.errors.push('Unexpected network');return r.abort()});
-  for(const [width,theme]of(mode==='full'?[[736,'dark'],[362,'dark'],[1024,'light']]:[[736,'dark']])){
+  for(const [width,theme]of(scale?[[736,'dark'],[736,'light']]:mode==='full'?[[736,'dark'],[362,'dark'],[1024,'light']]:[[736,'dark']])){
     const page=await ctx.newPage();page.setDefaultTimeout(3800);
     await page.emulateMedia({colorScheme:theme});
     page.on('pageerror',e=>report.errors.push(e.message));
@@ -81,6 +82,17 @@ try{
     const click=sel=>q(sel).first().evaluate(el=>el.click());
     const summary=t=>ui.locator('summary').filter({hasText:t}).first().evaluate(el=>el.click());
     const snap=async name=>{await idle();return page.locator('iframe').screenshot({path:join(out,name+'-'+width+'.png'),animations:'disabled'})};
+    if(mode.startsWith('focus')){
+      const {checkFocus}=await import('./focus_123.mjs');
+      await checkFocus({ui,show,q,click,report,idle});
+      await page.close();continue;
+    }
+    if(scale){
+      const {checkScale}=await import('./scaling_123.mjs');
+      await checkScale({page,theme,q,ui,report,fixturesByKind,show,click,summary,mode,idle,out});
+      report.requests.push(...await page.evaluate(()=>window.calls));
+      await page.close();continue;
+    }
     let rank=100;
     for(const k of ['table','pdf','gallery','timeline','mesh','sql','diff','error','trace','source','json','index.source','index.search','edit','query']){
       const start=performance.now();
@@ -128,7 +140,9 @@ try{
           assert(await q('.lab-picture img').evaluate(im=>im.complete&&im.naturalWidth>0));
           if(k==='pdf')assert.equal(await q('.lab-mark').count(),1);
           await click('.lab-picture');assert(await q('.lab-picture.lab-full').count());
-          await click('.lab-media [aria-label="'+(k==='pdf'?'Назад':'Вперёд')+'"]');await idle();
+          const go='.native-lab[data-kind="'+k+'"] [aria-label="'+(k==='pdf'?'Назад':'Вперёд')+'"]';
+          assert.equal(await q(go).count(),1);assert(await q(go).isVisible());assert(await q(go).isEnabled());
+          await click(go);await idle();
           assert.match(await q('.lab-count').first().innerText(),k==='pdf'?/1 из 2/:/2 из 2/);
           await snap(k+'-next');
         }

@@ -14,8 +14,8 @@ def payload(root=ROOT):
     rel=install.REL
     catalog=install.load(root/'inventory.json')
     install.validate(root,catalog)
-    from check_122 import verify, TRACKED, RECEIPTS
-    from snapshot121 import previous, check
+    from check_123 import verify, TRACKED, RECEIPTS
+    from snapshot122 import previous, check
     check(root)
     verify(root)
     # Only files already shipped and individually pinned additions. Never scan work or profile.
@@ -23,7 +23,7 @@ def payload(root=ROOT):
     paths.update(catalog)
     paths.update(TRACKED)
     paths.update('evidence/'+n for n in RECEIPTS)
-    paths.add('evidence/release-122.json')
+    paths.add('evidence/release-123.json')
     require('docs/acceptance.md' in paths,'Нет таблицы приёмки')
     files={}
     for name in sorted(paths):
@@ -55,7 +55,7 @@ def archive(files):
     out=io.BytesIO()
     with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9,allowZip64=False)as arc:
         for name,data in sorted(files.items()):
-            info=zipfile.ZipInfo(name,date_time=(2026,12,26,0,0,0))
+            info=zipfile.ZipInfo(name,date_time=(2026,12,27,0,0,0))
             info.create_system=3
             info.external_attr=(stat.S_IFREG|0o644)<<16
             arc.writestr(info,data,compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)

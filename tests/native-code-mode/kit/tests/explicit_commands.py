@@ -24,7 +24,10 @@ class InspectFixture(Fixture):
             assert unique, key
             if matches and any(pack(line)[1:-1]in s for line in unique):
                 found.append(key)
-                coverage[key]=dict(full=len(matches)==len(parts),lines=len(parts),matched=len(matches),
+                expected=body.split('---',2)[2].strip()
+                complete=pack(expected)[1:-1] in s
+                coverage[key]=dict(full=complete and len(matches)==len(parts),lines=len(parts),matched=len(matches),
+                    complete_body=complete,body_bytes=len(expected.encode('utf-8')),
                     missing=[idx for idx,line in parts if idx not in matches])
         self.injected.append(dict(received=sorted(found),input_bytes=len(s.encode()),
                                   summary_names=sum(key in s for key in self.bodies),body=coverage))
@@ -37,7 +40,7 @@ class Selected(Rpc):
             params={**params,'input':[*params['input'],self.selected]}
         return super().rpc(method,params,timeout)
 def exercise(origin,logs,dst):
-    assert __debug__ and origin in ('local121','remote121','local122','remote122')
+    assert __debug__ and origin in ('local121','remote121','local122','remote122','local123','remote123','final123','ready123')
     folder=root/'work'/('mp-'+origin)
     profile=folder/'codex'
     workspace=folder/'Задания'

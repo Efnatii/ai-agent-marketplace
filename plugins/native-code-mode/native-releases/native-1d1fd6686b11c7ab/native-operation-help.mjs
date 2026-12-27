@@ -1,0 +1,167 @@
+// Optional, local lookup. Imported only by op:help. Recommendations are inert data.
+// Names and parameter summaries always come from the same table as the dispatcher.
+const groups={
+  table:'таблиц xls csv ведомост table spreadsheet parquet строк столбц',
+  document:'документ редакци страниц pdf docx word текст скан извлечен ocr document page',
+  calc:'смет расчёт расчет пересчит пересчёт сумм итог total calculat formula',
+  object:'объект набор байт значен верси object bytes dataset',
+  snapshot:'снимок снимк переменн snapshot variable',
+  index:'индекс проект index project',
+  recipe:'рецепт сценари макрос recipe workflow macro',
+  checkpoint:'контрольн точк checkpoint',
+};
+const tags={
+  help:'справк помощ help',
+  api:'модули модул sdk api',
+  kit:'граф оркестрац зависимост зависим вызов DAG toolkit',
+  profile:'время задержк ресурс расход затрат токен длительн производит объём профил profile latency tokens',
+  doctor:'сред интерпретатор компилятор диагностик установлен runtime interpreter doctor',
+  query:'sql duckdb запрос группиров объедин join select query',
+  'table.page':'продолжен следующ диапазон offset строк порци page',
+  'table.check':'полнот дубли повторяющ единиц провер недостающ пропуск ключ required validate duplicate missing',
+  'table.write':'записа сохранить экспорт write save export',
+  'table.diff':'сравн измен отличи разниц разност ключ diff compare',
+  'calc.total':'разов однократ всего итог total sum',
+  'calc.update':'измен затронут поправк пересчит пересчет обнов incremental update recalculate',
+  'calc.page':'страниц строк page',
+  'object.put':'сохран запис нов put save',
+  'object.list':'список истори найти версии list history',
+  'object.info':'хеш хэш провер путь hash info',
+  'object.read':'значен прочит получить value read',
+  'object.page':'байт дочит диапазон bytes range page',
+  'object.fork':'ответв ветк ветв копи fork branch',
+  'object.restore':'восстанов откат вернут rollback restore',
+  'object.trace':'происхожд источн откуда lineage provenance trace',
+  'snapshot.save':'сохран снимок save',
+  'snapshot.load':'загруз восстанов чтение load restore',
+  'snapshot.watch':'автомат отслеж следит watch',
+  'snapshot.unwatch':'отключ прекрат останов unwatch',
+  'document.read':'извлечь прочит разобра распозна распарс текст ocr read extract',
+  'document.verify':'качеств провер проверь validate verify',
+  'document.diff':'сравн редакци измен разниц отличи diff compare',
+  'index.update':'обнов постро созда пополн update build',
+  'index.search':'най найти поиск фраз содержим текст search content',
+  'index.impact':'связ затронут тег влияни зависим impact affected tags',
+  'index.source':'показ исходн первоисточник ячейк страниц source cell',
+  'engineering.check':'ведомост требован спецификац доказатель позиции engineering bill evidence bom',
+  'recipe.save':'сохран запис save',
+  'recipe.search':'най список готов проверенн поиск search find',
+  'recipe.impact':'завис влиян затронут impact',
+  'recipe.test':'тест провер испыт test',
+  'recipe.plan':'шаг план привязк безвыполнен раскрыть plan steps',
+  'recipe.run':'запуст выполн run execute',
+  'recipe.resume':'продолж возобнов resume',
+  'recipe.export':'экспорт перенос подготов export',
+  'recipe.import':'импорт пакет импортир установ import',
+  'recipe.parameters':'параметр различа изменя поля parameters',
+  'checkpoint.get':'загруз получ прочита восстанов get load',
+  'checkpoint.put':'записа сохран сохранить put save',
+  view:'виджет показ визуализац представл график view render',
+};
+// This module neither reads files nor issues calls. All inputs are bounded and
+// compared as literal tokens (including op names), never as user-supplied regexes.
+const clean=s=>s.toLowerCase().replaceAll('ё','е');
+const tokens=s=>clean(s).match(/[\p{Letter}\p{Number}_]+/gu)??[];
+const terms=list=>new Set(tokens(list));
+// Inflected nouns such as «значения» describe the data. The requested action
+// («откуда», «возобновить», «загрузить») should win even when the data is saved.
+const emphasis={
+  'recipe.resume':'продолж возобнов resume',
+  'object.trace':'происхожд откуда lineage provenance trace',
+  'snapshot.load':'загруз восстанов load restore',
+  'snapshot.watch':'автомат следит watch',
+  'snapshot.unwatch':'прекрат отключ останов unwatch',
+  'recipe.plan':'шаг привязк plan steps',
+  'document.verify':'качеств verify',
+  'index.impact':'затронут влиян impact affected',
+  'calc.update':'пересчит пересчет recalculate incremental',
+};
+const firstByGroup={
+  table:'table.page',object:'object.list',snapshot:'snapshot.load',recipe:'recipe.search',
+  index:'index.search',checkpoint:'checkpoint.get',calc:'calc.total',document:'document.read',
+};
+const emphatic=Object.fromEntries(Object.entries(emphasis).map(([k,v])=>[k,terms(v)]));
+const groupTerms=Object.fromEntries(Object.entries(groups).map(([k,v])=>[k,terms(v)]));
+const opTerms=Object.fromEntries(Object.entries(tags).map(([k,v])=>[k,terms(v)]));
+function matches(set,words){
+  if(!set)return 0;
+  let count=0;
+  for(const word of words){
+    for(const stem of set){
+      if(word===stem||(stem.length>=3&&word.startsWith(stem))){count++;break}
+    }
+  }
+  return count;
+}
+const directFields=[
+  ['catalog','библиотек пакет зависимост library package','catalog:{query:"формат"} или catalog.queries для нескольких задач, без op и inputs'],
+  ['job_ids','нескольк параллельн jobs','job_ids с wait_for any или all и wait_ms до 15000'],
+  ['job_id','дочит дожда дождис ожидат ожидани wait stderr stdout','job_id с wait_ms или со stream и offset в байтах'],
+  ['edit','исправ правк перепис замен rerun поправить','edit.ref и changes для строк ячейки с нумерацией от 1'],
+  ['script_path','скрипт script','script_path и args для существующего файла'],
+  ['save_as','передат переда обмен переиспользоват transfer','save_as, затем load_values по имени в следующем вызове'],
+].map(([field,list,hint])=>[field,terms(list),hint]);
+const directHint=name=>({name,hint:directFields.find(([id])=>id===name)[2]});
+export function findField(query){
+  const q=clean(query),words=terms(q),has=list=>matches(terms(list),words)>0;
+  // Resolve a field by its exact name first. «Пакет» can mean a batch or a library.
+  for(const [name,,hint] of directFields)if(words.has(name))return {name,hint};
+  const asksWait=has('дожда ожидан дождис wait');
+  if(asksWait&&has('пакет групп')&&has('задач запуск работ вызов job'))return directHint('job_ids');
+  if(has('инструмент tool')&&has('установлен подобра подбер найти available installed')&&!has('вызов профил')){
+    return directHint('catalog');
+  }
+  if(has('командлет cmdlet'))return {name:'language',hint:'language:"powershell" и code с командлетами'};
+  if(has('запуст выполн исполн run execute')&&/\.(pyw?|ps1|ts|mjs|cjs|js)(?:\b|$)/u.test(q))
+    return {name:'script_path',hint:'script_path и args для файла. Для .js в Bun задайте language:"bun"'};
+  if(has('автомат снимок снимк отслеж загруз восстанов')&&has('переменн снимок снимк'))return null;
+  if(has('сред интерпретатор runtime')&&has('доступн провер диагностик runtime check'))return null;
+  for(const [field,set,hint] of directFields){
+    if(!matches(set,words))continue;
+    if(field==='job_ids'&&!matches(terms('задач запуск работ фон дожда дождис job wait'),words))continue;
+    if(field==='script_path'&&has('напис генерир inline код new create'))continue;
+    if(field==='edit'&&!matches(terms('ячейк код строк cell source'),words))continue;
+    if(field==='save_as'&&!matches(terms('язык вызов сеанс ячейк значен данн python node bun powershell'),words))continue;
+    if(field==='catalog'&&has('рецепт проект индекс зависимы recipe граф вызов задач этап шаг параллел пакетн batch'))continue;
+    if(field==='job_id'&&matches(terms('таблиц объект строк запис document'),words))continue;
+    return {name:field,hint};
+  }
+  if(has('rg ripgrep git')&&!has('индекс рецепт')){
+    return {name:'code',hint:'Node.js, execFile с явными аргументами и shell:false. Для rg укажите каталог.'};
+  }
+  if(has('код выполн запуст исполн run execute inline')&&!has('рецепт индекс задач запуск перезапуск снимок')){
+    if(has('typescript bun'))return {name:'language',hint:'language:"bun", code и source_type:"'+(has('typescript')?'typescript':'javascript')+'"'};
+    if(has('python'))return {name:'language',hint:'language:"python" и code с исходником Python'};
+    if(has('powershell'))return {name:'language',hint:'language:"powershell" и code с исходником PowerShell'};
+    if(has('javascript node'))return {name:'code',hint:'code без language для Node REPL, вывод через nodeRepl.write'};
+  }
+  return null;
+}
+export function findOperations(topics,p){
+  if(typeof p.query!=='string'||p.query.length>256||!p.query.trim())
+    throw Error('Для поиска укажите непустую строку inputs.query длиной до 256 символов.');
+  if(p.action!=null)throw Error('Для известной операции оставьте только inputs.action.');
+  const q=clean(p.query.trim()),words=terms(q);
+  const groupsFound=new Map(Object.entries(groupTerms).map(([k,v])=>[k,matches(v,words)]));
+  const candidates=[];
+  for(const [name,description] of Object.entries(topics)){
+    const [group]=name.split('.');
+    if(p.topic!=null&&p.topic!==group)continue;
+    const section=groupsFound.get(group)??0;
+    const intent=matches(opTerms[name],words);
+    const exact=q===name;
+    const orchestration=name==='kit'&&(
+      words.has('граф')&&matches(terms('вызов зависим шаг'),words)||
+      words.has('code')&&words.has('mode')&&matches(terms('пакет ячейк граф зависим batch'),words));
+    if(!(exact||section||intent||orchestration))continue;
+    const priority=orchestration?14:matches(emphatic[name],words)?5:0;
+    if(!exact&&section&&!intent&&name!==firstByGroup[group])continue;
+    const score=exact?1000:(section*4+intent*3+priority+(section&&intent?4:0));
+    candidates.push({name,description,score});
+  }
+  candidates.sort((a,b)=>b.score-a.score);
+  const best=candidates[0]?.score??0;
+  const result=candidates.filter(x=>x.score>=best*.5).slice(0,3);
+  if(result[0]?.score===1000)result.length=1;
+  return Object.fromEntries(result.map(x=>[x.name,x.description]));
+}

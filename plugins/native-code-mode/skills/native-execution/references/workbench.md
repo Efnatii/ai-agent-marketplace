@@ -1,6 +1,41 @@
-# Данные, сценарии и представления Native 1.0.22
+# Данные, сценарии и представления Native 1.0.23
 
-Действуй в текущем профиле. Точка входа `native_js.js`. Укажи краткий `title` действия. Вызов принимает один `op` и параметры `inputs` либо один `language` и `code`. Список доступных операций выдаёт `op:"help"`. Сузь запрос до `inputs.topic` или `inputs.action`. Смотри исполняемые примеры в навыках `$native-query` и `$native-recipe`.
+Действуй в текущем профиле. Точка входа `native_js.js`. Укажи краткий `title` действия. Вызов принимает один `op` и параметры `inputs` либо один `language` и `code`. Список доступных операций выдаёт `op:"help"`. Поиск по задаче работает через `inputs.query`, список раздела через `inputs.topic`, точные поля действия через `inputs.action`. Поиск даёт до трёх кандидатов или поле общего входа. Он не исполняет найденный код и не читает файлы. Смотри исполняемые примеры в навыках `$native-query` и `$native-recipe`.
+
+## Как выбрать вызов
+
+Для известной задачи используй подходящее действие сразу. Помощь полезна при сомнении или расхождении схем. В режиме `raw` доступны `structuredContent.operations` или `structuredContent.field`, в обычной карточке видны имена, назначение и параметры.
+
+```javascript
+const native = tools.mcp__native_js__js;
+const lookup = await native({title:"Найти способ сверки",op:"help",inputs:{query:"сравнить таблицы по ключу"},output_format:"raw"});
+if (lookup.isError) throw Error(lookup.content.find(c=>c.type==="text")?.text);
+text(lookup.structuredContent);
+```
+
+Не запускай первое совпадение автоматически. Проверь назначение и реальные входы. Если нужны только изменения между наборами, достаточно одного вызова.
+
+```javascript
+let result = await tools.mcp__native_js__js({
+  title:"Сверить количество по артикулам",op:"table.diff",
+  inputs:{before:[{sku:"QF1",qty:0}],after:[{sku:"QF1",qty:3}],key:"sku"},
+  output_format:"raw"
+});
+const id = result.structuredContent?.job_id;
+while (!result.isError && result.structuredContent?.state==="running") {
+  if (!id || result.structuredContent.job_id!==id) throw Error("Проверьте идентификатор запуска");
+  result = await tools.mcp__native_js__js({title:"Дождаться сверки",job_id:id,wait_ms:15000,output_format:"raw"});
+}
+const data = result.structuredContent;
+if (result.isError || data?.exit_code) throw Error(data?.stderr?.text || result.content.find(c=>c.type==="text")?.text);
+if (id && data?.job_id!==id) throw Error("Изменился запуск");
+if (id && (data.stdout?.truncated || !data.stdout?.text)) text({job_id:id,stream:"stdout",bytes:data.streams?.stdout?.bytes});
+else text(id ? JSON.parse(data.stdout.text) : data);
+```
+
+Это короткий результат с одной позицией. Для большого ответа используй указатель и границы, не принимай решение по неполным данным. При нескольких вызовах данных проще один раз загрузить проверенный модуль ниже и пользоваться `flow.data`. Он проверяет завершение, дочитывает поток и разбирает результат.
+
+Для штатного изменения файла проекта используй `apply_patch`. Поле `edit` адресует уже выполненную ячейку. Для установленной программы и библиотеки используй `catalog`, для проверки доступности интерпретаторов — `op:"doctor"`. Существующий файл запускай через `script_path` и `args`. Чтобы дождаться одного фонового запуска, передай его `job_id` и `wait_ms`. Поле `wait_for` имеет смысл только в группе с `job_ids`.
 
 ## Управление данными
 
@@ -44,7 +79,7 @@
 const expectedHash = "b076467046034d749c82c096a1571db0a51b455a5de634976a8203bb0daa3847"
 const packet = await tools.mcp__native_js__js({op:"kit", title:"Подготовить пакет", output_format:"raw"})
 const m = packet.structuredContent
-if (packet.isError || m?.sha256 !== expectedHash || m.version !== "1.0.22") throw Error("Проверьте выпуск Native")
+if (packet.isError || m?.sha256 !== expectedHash || m.version !== "1.0.23") throw Error("Проверьте выпуск Native")
 store("native-kit", m)
 ```
 

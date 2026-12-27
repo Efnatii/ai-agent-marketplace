@@ -1,0 +1,391 @@
+{
+ "version": "1.0.23",
+ "engine": "native-12c9ffb806104204",
+ "desktopBaseline": "111a6d5a1c85d8fcb90d264fbaa0f7dfaa832dbbc6c42103419a69f46ccf982b",
+ "app": "0d0cb3591ac6660f577044df828e2238520f6ef6c2c7dc1632d94835a72360cc",
+ "inventoryAt100": "1c25fffc86ced503d4c65ceb370f65ed102fc306e3692e3f4d0f7b9227cd8167",
+ "inventoryAt125": "111a6d5a1c85d8fcb90d264fbaa0f7dfaa832dbbc6c42103419a69f46ccf982b",
+ "desktopBuildIsRelease": false,
+ "codeUnderTest": "pre-focus",
+ "focusHandoff": "paused",
+ "beforeDesktopDifferent": true,
+ "knownEqual": [
+  "native-workbench.css"
+ ],
+ "at100": {
+  "table": {
+   "shot": "9024d24537360387836ee9375f8c717a1e9d903abb6e9ab7b118d6d55bba4e5a",
+   "calls": 1,
+   "errors": 0,
+   "visible": 1,
+   "tabs": 2,
+   "capture": "5abe07922a3cc9ad7635a893b085e047e17490642dcbf5685d30a9b5bbc5d213"
+  },
+  "pdf": {
+   "shot": "75c82498f44c908e2e4cd9e51fb6e243cd540a68727d40f13fd99012936e4c2a",
+   "calls": 1,
+   "errors": 0,
+   "visible": 1,
+   "tabs": 2,
+   "capture": "683b216ec390b74233826f6a1d364947c92cfbe84c8ba4122f1387836f1aa241"
+  },
+  "gallery": {
+   "shot": "295c981d8220449af2ac0ab84812403af1a4205c061bcd64d9fe517e9c8c5104",
+   "calls": 1,
+   "errors": 0,
+   "visible": 1,
+   "tabs": 2,
+   "capture": "1b6d2a578912ee301725318eeb252720ae9ecd98e25f0b02ea19865ff9ed9dd8"
+  },
+  "timeline": {
+   "shot": "5cea6461fc519e68ef446154eec375d912f5e095185e8a514a2a0ba55b2b45d3",
+   "calls": 1,
+   "errors": 0,
+   "visible": 1,
+   "tabs": 2,
+   "capture": "29228b480eb29d7dd10d10b20a76287f2bfefad3bf87969defd9564b3f5fc664"
+  },
+  "diff": {
+   "shot": "2ab1e7a9b7c3d7d04650b89b23b40ae6b84204cc0b1760b4d9ac08727fc9653e",
+   "calls": 1,
+   "errors": 0,
+   "visible": 1,
+   "tabs": 2,
+   "capture": "7be95b99d7725622167aa73fdb48cec6af617bb444ac3469d97d268dbf384ec3"
+  },
+  "err": {
+   "shot": "0c67c10ba006579df1b9738dd24b3bbd9a4ef197d06d7e23ca974c5efa98e768",
+   "calls": 1,
+   "errors": 0,
+   "visible": 1,
+   "tabs": 2,
+   "capture": "4512d31f6dd70f8f438f95426a0d44dff69f58d46815b8913c0c73d63201a3e5"
+  },
+  "mesh": {
+   "shot": "57b36894ba51a9e0e042b5883231bf1fab10a03646050c3d26d8c390410f1e8c",
+   "calls": 1,
+   "errors": 0,
+   "visible": 1,
+   "tabs": 2,
+   "capture": "e65599cb9e63dd3649357ca946035cc07fb5ff491bc70ec063d4f2a3a216cdfe"
+  },
+  "tree": {
+   "shot": "3a1eb578b0b063a3be1b08f60a19f9fcdfc5de7e1e32425e812c66dccf5fd6b2",
+   "calls": 1,
+   "errors": 0,
+   "visible": 1,
+   "tabs": 2,
+   "capture": "0ae9aba03e6657ca14e0a3df618f0a0d749a583fa23f502b0d8b41c23c9ce790"
+  },
+  "trace": {
+   "shot": "ddd08169f349b699de46c7238fb4521a1f7202cd0000664ba75adefdf9859db7",
+   "calls": 1,
+   "errors": 0,
+   "visible": 1,
+   "tabs": 2,
+   "capture": "69a5a38ced3559b671725c3f3e53a2c070e80d0e09aa0027184e98472779195e"
+  },
+  "plan": {
+   "shot": "372b8218a1c67f04d238fd7d7f1d736d8e6720c3ba8c57f72742bdd25845acd5",
+   "calls": 1,
+   "errors": 0,
+   "visible": 1,
+   "tabs": 2,
+   "capture": "b712308973de8ecc43fb48745a3546f9d057b7ed37874881648361dac2ed3466"
+  },
+  "source": {
+   "shot": "7526c0fc4b790b16946a680527447778fa9cb3dbbdc2daa17ec75cdfa632acb6",
+   "calls": 1,
+   "errors": 0,
+   "visible": 1,
+   "tabs": 2,
+   "capture": "33a477c46695958e5a8d8a4a182442ce0754f6a565c32f5fc3fb40b7b9990c9c"
+  },
+  "quote": {
+   "shot": "c9cc61994bf4a8236213a871620dd59ef41ccabc5e4a4b38d681d3fbb4d92cf1",
+   "calls": 1,
+   "errors": 0,
+   "visible": 1,
+   "tabs": 2,
+   "capture": "71b8edacb1196e0dd18f4c4060dd6fb42f7f45e9898aa93fd5e35c5dd2070064"
+  },
+  "book": {
+   "shot": "660e2757ca0b5d62e455ff64ac6a89f69036e708e0704bd634e38c09793ec8a4",
+   "calls": 1,
+   "errors": 0,
+   "visible": 1,
+   "tabs": 2,
+   "capture": "e70902e92e9099f1bdf922ba95a023fe976b13ac10b9a75e08c5e91f1584b5aa"
+  },
+  "history": {
+   "shot": "62374bc182315ab82579fa271ee9ef5d688afc7761223b815f4964bb6c52fb0f",
+   "calls": 36,
+   "errors": 0,
+   "visible": 1,
+   "tabs": 35,
+   "capture": "3bab548a0e5ff066b08ed6a4278400cf1054288f0ba3dd1b07cd91f81774b525"
+  },
+  "negative": {
+   "shot": "8698ef8ff88ebd899e1ddd9e8c5287304ee83985ad8ee8e10d2761a448c6b6bf",
+   "calls": 1,
+   "errors": 1,
+   "visible": 0,
+   "tabs": 0,
+   "capture": "27cf7151a87e62b80e8d27ae5b8d68dd0d7024e603efa587d46334dc7d80724f"
+  },
+  "batch": {
+   "shot": "8c61890316af9fe455e2d28f95b1e3d9c68f60d7e9295d34c2344f3fa2b5fc36",
+   "calls": 4,
+   "errors": 0,
+   "visible": 1,
+   "tabs": 5,
+   "capture": "c374771870cf31917798eef878bb0e3133f0ac67177c3e28a29f184ac571fc71"
+  },
+  "work": {
+   "shot": "ac2c2c9d7f3314b1f9c9d4b723fdbead7809acf86e6760e6052a62bfa394f54b",
+   "calls": 1,
+   "errors": 0,
+   "visible": 1,
+   "tabs": 2,
+   "capture": "ae2654b95ca0d015068cc650b2e94cd085c07c157316d6047bbc503b7a04ee68"
+  },
+  "located": {
+   "shot": "a3d3e970ebd3b9369699d709da45db56f3e00378757d6d6a788b3483f9b55fe4",
+   "calls": 2,
+   "errors": 1,
+   "visible": 1,
+   "tabs": 3,
+   "capture": "920449c71f71ad44828a2ee5c6b6ec98a9b28d1acafe2ba2b6007b8bde025e43"
+  },
+  "saved": {
+   "shot": "4a668692c8bd03ccb77ce955dcd559104b5be8b85717b1279cd41d7153b77cb4",
+   "calls": 2,
+   "errors": 1,
+   "visible": 1,
+   "tabs": 2,
+   "capture": "d2449a5c271d0fb6cf3926706e474d1176c4a636be1c031b2401fe897f03c317"
+  },
+  "silent": {
+   "shot": "0f80468023f8c60932081351ea051f0cfdf135963bc9fd9308374bdff9cc3ce0",
+   "calls": 1,
+   "errors": 0,
+   "visible": 1,
+   "tabs": 2,
+   "capture": "e7edef70789e94d402cbf49452a623df7c4070ee575231155d1d0155ded55b76"
+  },
+  "wait": {
+   "shot": "820c29941e6a5d30b6f8a6f4aa9c2c24130a1ba7eb0a423d637eb221a823a0a0",
+   "calls": 2,
+   "errors": 0,
+   "visible": 1,
+   "tabs": 3,
+   "capture": "91f3f607fe957dac6c5bb879aab5a4ff91e724794800aac057c0542deb155f36"
+  },
+  "tail": {
+   "shot": "35d5469f08db926360a85d6ca0cc46a2d9da20963242e1d819c8f3971e77c21f",
+   "calls": 3,
+   "errors": 0,
+   "visible": 1,
+   "tabs": 4,
+   "capture": "0b5f405f02a1bb2bf3247c34914462aa6da27b1591027a064bd44df9ec9b52f2"
+  },
+  "sql": {
+   "shot": "290d2a50ac7fb7d417393554f4523fe42783b7075394482ebc5cd492e00603c0",
+   "calls": 1,
+   "errors": 0,
+   "visible": 1,
+   "tabs": 2,
+   "capture": "d495122ba7778aa2c9fb3f040c336993d2ecb7131ec8ac70ee5411b290252ce0"
+  },
+  "revision": {
+   "shot": "568648cf68ac9647629c27989afab5e43ae97ef22fd858c46c36934d5bbd8860",
+   "calls": 2,
+   "errors": 0,
+   "visible": 1,
+   "tabs": 3,
+   "capture": "1f5366381b9e9b6ba52af14529203278be9df22ebb613754e7e2ca7055e80ff3"
+  }
+ },
+ "at125": {
+  "batch": {
+   "width": 666,
+   "height": 215,
+   "motion": {
+    "arr": [
+     [
+      0,
+      "666-215"
+     ]
+    ],
+    "count": 20
+   },
+   "scale": 125,
+   "shot": "39691e7024260810f188a0c7bc2630bd0fe4d5e8dc588778fd3a836c6491f6fd",
+   "capture": "5f6e7860e69d10777febaa37949933fcf3d2df55ede8815953c5cf0a63a0f788",
+   "tabs": 5
+  },
+  "gallery": {
+   "width": 666,
+   "height": 458,
+   "motion": {
+    "arr": [
+     [
+      1,
+      "666-457"
+     ]
+    ],
+    "count": 20
+   },
+   "scale": 125,
+   "shot": "db4d61495fe535723acf3033e120b44bf8b5e297a782841b9cde8793a58d724c",
+   "capture": "ac78a31d0e0bebc5df5a833abef7d6733f8b73907d1fed34b00714cdd33cd944",
+   "tabs": 2
+  },
+  "history": {
+   "width": 666,
+   "height": 215,
+   "motion": {
+    "arr": [
+     [
+      1,
+      "666-215"
+     ]
+    ],
+    "count": 20
+   },
+   "scale": 125,
+   "shot": "a8f27a386d0b87e5dee124e7a07c2d6cf84167b0a77ee11da183a880f73b5c88",
+   "capture": "f242ae0acdda83372d990960c79833798839eecaa6dc80eeb9fabb2ee96238dd",
+   "tabs": 35
+  },
+  "revision": {
+   "width": 666,
+   "height": 252,
+   "motion": {
+    "arr": [
+     [
+      0,
+      "666-252"
+     ]
+    ],
+    "count": 20
+   },
+   "scale": 125,
+   "shot": "fd2c762e4a59c13e2cf31f8fe88a9cda77b6c91c6ebdeaa658f3ab8767fba107",
+   "capture": "7be71abe6b6d62d967fdcad880e9819335c8671512adea31a447add8110e1a55",
+   "tabs": 3
+  },
+  "saved": {
+   "width": 666,
+   "height": 318,
+   "motion": {
+    "arr": [
+     [
+      0,
+      "666-317"
+     ]
+    ],
+    "count": 20
+   },
+   "scale": 125,
+   "shot": "f395de2ffd2edf9b48fac3dcf345cdf896ad0d2f32e105503baa0d42c263f96d",
+   "capture": "a772200a8ea21eb724c016c05634364c99757a34fa160b48fe3b355690e71887",
+   "tabs": 2
+  },
+  "table": {
+   "width": 666,
+   "height": 402,
+   "motion": {
+    "arr": [
+     [
+      0,
+      "666-402"
+     ]
+    ],
+    "count": 20
+   },
+   "scale": 125,
+   "shot": "3bea27ca90ae2c01ad47bca464c40ce0b12caa71d42761f29f94b61e49f8ae5b",
+   "capture": "fed6ac022b2830fd3b3706881dc50fe8e7d882d2194b26282e95ca442e256a2b",
+   "tabs": 2
+  },
+  "tail": {
+   "width": 666,
+   "height": 346,
+   "motion": {
+    "arr": [
+     [
+      1,
+      "666-345"
+     ]
+    ],
+    "count": 20
+   },
+   "scale": 125,
+   "shot": "86a86b3b368eec15c341f5f98f7de108808b6e8de65b2346c8bc016e8152090a",
+   "capture": "0cc970b2d2440902a9232ee9bb353cf345efc1669bdad90be0969da542cad641",
+   "tabs": 4
+  },
+  "work": {
+   "width": 666,
+   "height": 252,
+   "motion": {
+    "arr": [
+     [
+      0,
+      "666-252"
+     ]
+    ],
+    "count": 20
+   },
+   "scale": 125,
+   "shot": "e21ecb826e2077860c528d1be80e416622a69754de65468d75a366267af03f1f",
+   "capture": "67efa58b4d373d1a1e7427b5161675e10452ed07546d45140ed42d52f2735913",
+   "tabs": 2
+  }
+ },
+ "actions": {
+  "mag-zoom": {
+   "count": "QF-1.png · 1 из 2",
+   "zoom": "true",
+   "img": [
+    [
+     640,
+     664,
+     332
+    ]
+   ],
+   "shot": "fd0e3de9ca7fe4b5573208e614e413b30923b08118e549389ffdf4fd6b5339f6"
+  },
+  "mag-reset": {
+   "count": "QF-1.png · 1 из 2",
+   "zoom": "false",
+   "img": [
+    [
+     640,
+     600,
+     300
+    ]
+   ],
+   "shot": "a5050bde486e8ba7633f6695684c55ac50fa4343c8eee784d9d837800f201eb5"
+  },
+  "sheet-end": {
+   "first": "999989\t12\t27",
+   "last": "1000000\t1\t1",
+   "count": "999 989–1 000 000 из 1 000 000",
+   "img": [],
+   "shot": "c2651958083f1d70aab86baeb550e5436d82c398aa967279fc2e392b9df8f8f6"
+  }
+ },
+ "tail": {
+  "ok": true,
+  "last": "QF500",
+  "count": 65
+ },
+ "hidden": 22,
+ "ms": 3196,
+ "visible": 1,
+ "scriptSeconds": 0,
+ "layouts": 0,
+ "usedExternalModel": false
+}

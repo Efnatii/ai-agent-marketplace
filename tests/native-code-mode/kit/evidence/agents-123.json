@@ -1,0 +1,213 @@
+{
+ "inventory": "5d168bf05c5568393c862ed27b9f928de91209b0b56ac5081014734b45f787a1",
+ "engine": "native-1d1fd6686b11c7ab",
+ "server": "1353d99004331d742ad5ae494440243363edf3358706c9d602fffb8e31a6aae6",
+ "driver": "openrouter/openrouter-free",
+ "provider": "openrouter/free",
+ "tier": "default",
+ "synthetic": true,
+ "beforePrompt": [
+  {
+   "case": 0,
+   "sent": "b4f025fba55170dd90adcb74b7b67157acd5480e5942b4096094709f35789048",
+   "reported": "nvidia/nemotron-3.5-lightning:free",
+   "http": 200,
+   "selected": true,
+   "exact": true,
+   "title": true,
+   "choice": "table.diff",
+   "fields": [
+    "inputs",
+    "op"
+   ],
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 7218,
+    "completion_tokens": 3244,
+    "total_tokens": 10462,
+    "cost": 0
+   },
+   "elapsed": 42.113
+  },
+  {
+   "case": 1,
+   "sent": "aa1d2084aee7e9741447c29fa1e6f09614dee8816fc1a434a2e81f883fc4ff47",
+   "reported": "nvidia/nemotron-3.5-lightning:free",
+   "http": 200,
+   "selected": true,
+   "exact": true,
+   "title": true,
+   "choice": "table.check",
+   "fields": [
+    "inputs",
+    "op"
+   ],
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 7189,
+    "completion_tokens": 3319,
+    "total_tokens": 10508,
+    "cost": 0
+   },
+   "elapsed": 43.225
+  },
+  {
+   "case": 2,
+   "sent": "7d421be17ddad15483f8a63173e2028bf23e051645f5865ac2f36a585ed8c2bc",
+   "reported": "particle-ai/particle-1:free",
+   "http": 200,
+   "selected": false,
+   "exact": false,
+   "title": false,
+   "choice": "code",
+   "fields": [
+    "code",
+    "code_ref",
+    "session_id"
+   ],
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 6583,
+    "completion_tokens": 160,
+    "total_tokens": 6743,
+    "cost": 0
+   },
+   "elapsed": 6.582
+  },
+  {
+   "case": 3,
+   "sent": "be44d534ca319f31d2deebed1fd07c97ed72ab917d67a25fd1438ae97708ed25",
+   "reported": "nvidia/nemotron-3.5-lightning:free",
+   "http": 200,
+   "selected": false,
+   "exact": false,
+   "title": true,
+   "choice": "help",
+   "fields": [
+    "inputs",
+    "op"
+   ],
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 7162,
+    "completion_tokens": 2803,
+    "total_tokens": 9965,
+    "cost": 0
+   },
+   "elapsed": 38.937
+  }
+ ],
+ "releasedPrompt": [
+  {
+   "case": 0,
+   "sent": "c5076cf85f635db587aac1127d6605e0485209242361f8d59437376e11ed338c",
+   "reported": "nvidia/nemotron-3.5-super-vl:free",
+   "http": 200,
+   "selected": true,
+   "exact": true,
+   "title": true,
+   "choice": "table.diff",
+   "fields": [
+    "inputs",
+    "op"
+   ],
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 7285,
+    "completion_tokens": 382,
+    "total_tokens": 7667,
+    "cost": 0
+   },
+   "elapsed": 7.999
+  },
+  {
+   "case": 1,
+   "sent": "0160d388d181cc0fffbd579ac091b2e449236a51ce274a9951f4098c4bca2813",
+   "reported": "particle-ai/particle-1:free",
+   "http": 200,
+   "selected": true,
+   "exact": false,
+   "title": false,
+   "choice": "table.check",
+   "fields": [
+    "code_ref",
+    "inputs",
+    "op"
+   ],
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 6690,
+    "completion_tokens": 158,
+    "total_tokens": 6848,
+    "cost": 0
+   },
+   "elapsed": 6.418
+  },
+  {
+   "case": 2,
+   "sent": "51139e17eea811b47f0f7fca6e412ae28b96012c17414e011cc3eb05d03719c9",
+   "reported": "nvidia/nemotron-3.5-lightning:free",
+   "http": 200,
+   "selected": true,
+   "exact": true,
+   "title": true,
+   "choice": "profile",
+   "fields": [
+    "op"
+   ],
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 7227,
+    "completion_tokens": 1250,
+    "total_tokens": 8477,
+    "cost": 0
+   },
+   "elapsed": 23.682
+  },
+  {
+   "case": 3,
+   "sent": "3acd292a2c17384bc854af67498114b84ef13b8d9a355d4bd6fcd600f347fde2",
+   "reported": "nvidia/nemotron-3.5-lightning:free",
+   "http": 200,
+   "selected": false,
+   "exact": false,
+   "finish": "length",
+   "usage": {
+    "prompt_tokens": 7235,
+    "completion_tokens": 4200,
+    "total_tokens": 11435,
+    "cost": 0
+   },
+   "elapsed": 49.471,
+   "failure": "ValueError"
+  }
+ ],
+ "executed": [
+  {
+   "type": "table.diff",
+   "fields": [
+    {
+     "fields": {
+      "qty": {
+       "after": 3,
+       "before": 0
+      }
+     },
+     "key": [
+      "QF1"
+     ]
+    }
+   ],
+   "ok": true
+  },
+  {
+   "type": "profile",
+   "calls": 2,
+   "version": "native-1d1fd6686b11c7ab"
+  }
+ ],
+ "schema": "c06e88934e9ba1fd690010ef32165a41e966b8bd3bd4c808abd055a2075cfbe6",
+ "examplesPassed": true,
+ "probe": "8db2deac317298556dd13801cdfa48d8c340960046e7c7309326d0e9aee489b6",
+ "skillBody": "7764aa737694d9d3a9a9f6e097146e5107f01b8a7edc824c7519a282ed310bbb"
+}

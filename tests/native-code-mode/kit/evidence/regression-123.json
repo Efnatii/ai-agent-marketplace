@@ -1,0 +1,286 @@
+{
+ "inventory": "5d168bf05c5568393c862ed27b9f928de91209b0b56ac5081014734b45f787a1",
+ "engine": "native-1d1fd6686b11c7ab",
+ "server": "1353d99004331d742ad5ae494440243363edf3358706c9d602fffb8e31a6aae6",
+ "node": {
+  "architecture": {
+   "file": "07292f3c27cb2fc1ade2999801dc0192b4097b530d0ffa72df0c9d8d2ffbd190",
+   "tests": 12
+  },
+  "contract": {
+   "file": "37d175425e93d4a94c31dfdc55c0ced8589f2f7f2ba3681ba204f0082750d804",
+   "tests": 10
+  },
+  "node-input": {
+   "file": "a6c0fd9246aa13e7028b7f13ed445c228f0089dd1569091a9118d9243c8d0edf",
+   "tests": 27
+  },
+  "source-edits": {
+   "file": "0a925c3fd6066a6b38398011fc586c6616cb04e609607b398886f791ca281de3",
+   "tests": 12
+  },
+  "lifecycle": {
+   "file": "25fd2abbec678f0162327ef798dff916e2370cfb8e1c93a185300b4e67ea27f0",
+   "tests": 10
+  },
+  "continuations": {
+   "file": "71f5a1d436815b7d1f2a4d3cfe182ceb794e3e8c6e4ec10bf4a7dd70fe12fd04",
+   "tests": 8
+  },
+  "first-failure": {
+   "file": "62dffc5febcce067617b212d7bae5bd2d2b35521989730c37a2a1cd82a0a1174",
+   "tests": 7
+  },
+  "efficiency": {
+   "file": "d964fe83d936672eb4a9d7ff0078063e466539df6436276c3a49372a8f109ddb",
+   "tests": 11
+  },
+  "input-reuse": {
+   "file": "ce2c138ee4e5a858a18d9c6f1f9706d7ddb1f029e516007e03642b57d96931e5",
+   "tests": 14
+  },
+  "archive-accounting": {
+   "file": "1d3270c63b64eace4b53fe78a2e91236b0bf654e238bc0fe3398c2024c7f5bf6",
+   "tests": 11
+  },
+  "source-capacity": {
+   "file": "a5f3ecdd9f477a4fb9e4de0fac07eb7ef02f5abea773c8ee0790d7a3284a0e7e",
+   "tests": 5
+  },
+  "value-parts": {
+   "file": "5e7c52c43e95124ec5b28d417b3e9330bfb5e669b3e2606ddf6e68584f93bfa0",
+   "tests": 11
+  },
+  "batch-observation": {
+   "file": "f290c61bd877a68ea2d836bf63063dfdbc00a212fb4ed645d9fd55125ec7f772",
+   "tests": 12
+  },
+  "package-catalog": {
+   "file": "23c5804b212f1c67e7bced9c4e284cb6e5bd2af31b007dfbe26e82772ae4cf86",
+   "tests": 8
+  },
+  "catalog-batch": {
+   "file": "113d2e335a54390b2c592ee466c1c263413ef29c293f9b702d4c901781465d2e",
+   "tests": 7
+  },
+  "archive-initial": {
+   "file": "1755fc1abef490402dc221edd16e73f26ff2ce7d40e7deae7446be07dd8e3a36",
+   "tests": 3
+  },
+  "flow": {
+   "file": "93ff753dd2c08d0eefe707bac34825b18369222822b4342d2a4e13c4f76afdf8",
+   "tests": 8
+  },
+  "window_grants": {
+   "file": "1710e0ae538bbdf4a46558d9285a134baaabd200d216fe1f3dfe5fd5c95f1bf8",
+   "tests": 5
+  },
+  "intent_123": {
+   "file": "8f347f5b7b762f48dfd79646d06e732edec72c03b289bfcae6cd2600014ad081",
+   "tests": 77
+  }
+ },
+ "python": {
+  "workbench": {
+   "tests": 15,
+   "file": "8527989b7e8a792f0ca193bdb5cd7aca2994c35800360c635f631dcbd48990b1",
+   "receipt": "a3b47b7c838196aae6e53e05b97b01cf4c9db98a3731ba24465f78dfcb08af83"
+  },
+  "documents_121": {
+   "tests": 9,
+   "file": "fb3e7f27577578943f37b096bd3b450096b0383f29d93d5cf9c1b77c6fee1630",
+   "receipt": "45dfc674c78aad1f521a8a74240adc35a9977ac1fa65fc3ed067cdce02344bdb"
+  },
+  "recipes_121": {
+   "tests": 8,
+   "file": "89455bc7cbe7487899c255647374188e52b4711e2b36a28b3c16d8bce8ac1834",
+   "receipt": "7be6bb6c61ce9ba25b12275f6b70ce1122beb6797f11cb0781a76fa907c1fe65"
+  }
+ },
+ "workflow": {
+  "positive": {
+   "calls": [
+    [
+     "native_js",
+     "js",
+     "completed",
+     "kit"
+    ],
+    [
+     "native_js",
+     "js",
+     "completed",
+     null
+    ],
+    [
+     "native_js",
+     "js",
+     "completed",
+     "view"
+    ],
+    [
+     "native_js",
+     "js",
+     "completed",
+     "document.read"
+    ],
+    [
+     "native_js",
+     "js",
+     "completed",
+     "query"
+    ],
+    [
+     "native_js",
+     "js",
+     "completed",
+     null
+    ],
+    [
+     "native_js",
+     "js",
+     "completed",
+     null
+    ],
+    [
+     "native_js",
+     "js",
+     "completed",
+     "engineering.check"
+    ],
+    [
+     "kompas3d",
+     "kompas3d_search_catalog",
+     "completed",
+     null
+    ],
+    [
+     "kompas3d",
+     "kompas3d_read_catalog",
+     "completed",
+     null
+    ],
+    [
+     "kompas3d",
+     "kompas3d_search_sdk",
+     "completed",
+     null
+    ],
+    [
+     "native_js",
+     "js",
+     "completed",
+     "view"
+    ]
+   ],
+   "trace": 18,
+   "tools": 10,
+   "solid_occurrences": 1010,
+   "amount": "8221.3",
+   "labels": [
+    "KM2",
+    "QF1"
+   ],
+   "code": "8a074b315090f64910afbc9f64c3f7b36eea3f3bb0a2116770043e55a22e5831",
+   "plugin": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94"
+  },
+  "negative": {
+   "missing": "KM2",
+   "amount": null,
+   "blocked": true
+  }
+ },
+ "languages": {
+  "csharp": [
+   0,
+   0,
+   1,
+   0
+  ],
+  "c": [
+   0
+  ],
+  "cpp": [
+   0
+  ],
+  "rust": [
+   0
+  ],
+  "r": [
+   0
+  ],
+  "lua": [
+   0
+  ],
+  "wasm": [
+   0
+  ],
+  "julia": [
+   0
+  ],
+  "octave": [
+   0
+  ],
+  "matlab": [
+   0
+  ]
+ },
+ "lab": {
+  "tasks": [
+   "catalog",
+   "checkpoint",
+   "delta",
+   "flow",
+   "help",
+   "profile",
+   "recipe",
+   "snapshot",
+   "spans",
+   "total"
+  ],
+  "turns": [
+   21,
+   1
+  ],
+  "reused": true
+ },
+ "parts": {
+  "count": 23,
+  "bytes": 154228933,
+  "before": [
+   "failed"
+  ],
+  "after": [
+   "completed"
+  ],
+  "answer": 42
+ },
+ "install": [
+  [
+   "start",
+   "1.0.22",
+   174
+  ],
+  [
+   "upgrade",
+   "1.0.23",
+   175
+  ],
+  [
+   "idempotence",
+   "1.0.23",
+   175
+  ],
+  [
+   "rollback",
+   "1.0.22",
+   174
+  ],
+  [
+   "candidate",
+   "1.0.23",
+   175
+  ]
+ ],
+ "transaction": "268dafa6a5fca84bd5a8069a5a0fce081f482781307a49ed8add21216fdca8fc"
+}

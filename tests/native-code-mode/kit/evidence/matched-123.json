@@ -1,0 +1,4669 @@
+{
+ "pairs": [
+  {
+   "index": 0,
+   "order": [
+    "22",
+    "23"
+   ],
+   "version": "1.0.22",
+   "engine": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1461.591,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 1996.347
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 29.04,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 62.384,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 70.47,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 70.47
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 28.643,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 45.369,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 534.756,
+   "ready_ms": 509.7876
+  },
+  {
+   "index": 0,
+   "order": [
+    "22",
+    "23"
+   ],
+   "version": "1.0.23",
+   "engine": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1555.3,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 2374.034
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 29.635,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 64.552,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 65.124,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 65.124
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 35.833,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 52.648,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 818.734,
+   "ready_ms": 802.5609,
+   "query": {
+    "case": "query",
+    "ok": true,
+    "ms": 41.844,
+    "result": {
+     "ok": true,
+     "answers": 2,
+     "first": "table.diff"
+    },
+    "calls": 1,
+    "cell": 209,
+    "output": 48
+   }
+  },
+  {
+   "index": 1,
+   "order": [
+    "23",
+    "22"
+   ],
+   "version": "1.0.22",
+   "engine": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1401.453,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 1813.923
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 30.236,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 54.623,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 76.855,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 76.855
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 24.56,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 44.999,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 412.47,
+   "ready_ms": 405.384
+  },
+  {
+   "index": 1,
+   "order": [
+    "23",
+    "22"
+   ],
+   "version": "1.0.23",
+   "engine": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1353.498,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 1886.142
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 33.997,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 46.589,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 46.87,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 46.87
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 22.975,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 44.613,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 532.644,
+   "ready_ms": 526.6899,
+   "query": {
+    "case": "query",
+    "ok": true,
+    "ms": 41.145,
+    "result": {
+     "ok": true,
+     "answers": 2,
+     "first": "table.diff"
+    },
+    "calls": 1,
+    "cell": 209,
+    "output": 48
+   }
+  },
+  {
+   "index": 10,
+   "order": [
+    "22",
+    "23"
+   ],
+   "version": "1.0.22",
+   "engine": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1708.436,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 2252.658
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 43.253,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 55.796,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 61.732,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 61.732
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 36.02,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 75.944,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 544.222,
+   "ready_ms": 538.0699
+  },
+  {
+   "index": 10,
+   "order": [
+    "22",
+    "23"
+   ],
+   "version": "1.0.23",
+   "engine": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1848.724,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 2522.727
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 42.164,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 83.369,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 80.279,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 80.279
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 42.266,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 63.68,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 674.003,
+   "ready_ms": 664.7683,
+   "query": {
+    "case": "query",
+    "ok": true,
+    "ms": 49.347,
+    "result": {
+     "ok": true,
+     "answers": 2,
+     "first": "table.diff"
+    },
+    "calls": 1,
+    "cell": 209,
+    "output": 48
+   }
+  },
+  {
+   "index": 11,
+   "order": [
+    "23",
+    "22"
+   ],
+   "version": "1.0.22",
+   "engine": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1934.311,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 2496.6
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 35.48,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 64.082,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 57.248,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 57.248
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 35.719,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 56.429,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 562.289,
+   "ready_ms": 552.8324
+  },
+  {
+   "index": 11,
+   "order": [
+    "23",
+    "22"
+   ],
+   "version": "1.0.23",
+   "engine": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 2028.354,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 2846.292
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 32.557,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 72.892,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 59.266,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 59.266
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 45.892,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 63.684,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 817.938,
+   "ready_ms": 805.3972,
+   "query": {
+    "case": "query",
+    "ok": true,
+    "ms": 37.608,
+    "result": {
+     "ok": true,
+     "answers": 2,
+     "first": "table.diff"
+    },
+    "calls": 1,
+    "cell": 209,
+    "output": 48
+   }
+  },
+  {
+   "index": 12,
+   "order": [
+    "22",
+    "23"
+   ],
+   "version": "1.0.22",
+   "engine": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1790.84,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 2303.68
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 30.615,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 61.014,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 76.821,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 76.821
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 33.101,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 55.799,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 512.84,
+   "ready_ms": 506.8959
+  },
+  {
+   "index": 12,
+   "order": [
+    "22",
+    "23"
+   ],
+   "version": "1.0.23",
+   "engine": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1831.042,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 2380.285
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 31.379,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 50.062,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 64.302,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 64.302
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 36.985,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 65.285,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 549.243,
+   "ready_ms": 540.9673,
+   "query": {
+    "case": "query",
+    "ok": true,
+    "ms": 32.865,
+    "result": {
+     "ok": true,
+     "answers": 2,
+     "first": "table.diff"
+    },
+    "calls": 1,
+    "cell": 209,
+    "output": 48
+   }
+  },
+  {
+   "index": 13,
+   "order": [
+    "23",
+    "22"
+   ],
+   "version": "1.0.22",
+   "engine": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1674.219,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 2087.898
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 31.5,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 54.934,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 56.186,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 56.186
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 28.654,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 65.301,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 413.679,
+   "ready_ms": 407.3822
+  },
+  {
+   "index": 13,
+   "order": [
+    "23",
+    "22"
+   ],
+   "version": "1.0.23",
+   "engine": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1657.337,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 2220.343
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 31.319,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 54.912,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 63.46,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 63.46
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 40.203,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 61.9,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 563.006,
+   "ready_ms": 554.1396,
+   "query": {
+    "case": "query",
+    "ok": true,
+    "ms": 38.733,
+    "result": {
+     "ok": true,
+     "answers": 2,
+     "first": "table.diff"
+    },
+    "calls": 1,
+    "cell": 209,
+    "output": 48
+   }
+  },
+  {
+   "index": 14,
+   "order": [
+    "22",
+    "23"
+   ],
+   "version": "1.0.22",
+   "engine": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1684.192,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 2099.911
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 28.977,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 72.331,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 54.778,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 54.778
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 31.698,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 48.488,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 415.719,
+   "ready_ms": 406.1524
+  },
+  {
+   "index": 14,
+   "order": [
+    "22",
+    "23"
+   ],
+   "version": "1.0.23",
+   "engine": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1659.447,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 2122.35
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 27.165,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 70.078,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 49.342,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 49.342
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 31.652,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 66.42,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 462.903,
+   "ready_ms": 454.6717,
+   "query": {
+    "case": "query",
+    "ok": true,
+    "ms": 34.941,
+    "result": {
+     "ok": true,
+     "answers": 2,
+     "first": "table.diff"
+    },
+    "calls": 1,
+    "cell": 209,
+    "output": 48
+   }
+  },
+  {
+   "index": 15,
+   "order": [
+    "23",
+    "22"
+   ],
+   "version": "1.0.22",
+   "engine": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1529.499,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 1972.773
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 26.692,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 94.335,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 48.246,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 48.246
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 32.61,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 42.867,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 443.274,
+   "ready_ms": 436.2016
+  },
+  {
+   "index": 15,
+   "order": [
+    "23",
+    "22"
+   ],
+   "version": "1.0.23",
+   "engine": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1671.762,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 2168.484
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 32.231,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 70.111,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 60.363,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 60.363
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 32.468,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 50.644,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 496.722,
+   "ready_ms": 489.8669,
+   "query": {
+    "case": "query",
+    "ok": true,
+    "ms": 38.599,
+    "result": {
+     "ok": true,
+     "answers": 2,
+     "first": "table.diff"
+    },
+    "calls": 1,
+    "cell": 209,
+    "output": 48
+   }
+  },
+  {
+   "index": 16,
+   "order": [
+    "22",
+    "23"
+   ],
+   "version": "1.0.22",
+   "engine": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1672.569,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 2139.707
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 29.342,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 69.448,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 55.749,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 55.749
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 27.212,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 50.498,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 467.138,
+   "ready_ms": 461.4899
+  },
+  {
+   "index": 16,
+   "order": [
+    "22",
+    "23"
+   ],
+   "version": "1.0.23",
+   "engine": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1485.039,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 1939.243
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 26.287,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 54.108,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 47.421,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 47.421
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 27.669,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 46.344,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 454.204,
+   "ready_ms": 446.3376,
+   "query": {
+    "case": "query",
+    "ok": true,
+    "ms": 32.407,
+    "result": {
+     "ok": true,
+     "answers": 2,
+     "first": "table.diff"
+    },
+    "calls": 1,
+    "cell": 209,
+    "output": 48
+   }
+  },
+  {
+   "index": 17,
+   "order": [
+    "23",
+    "22"
+   ],
+   "version": "1.0.22",
+   "engine": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1460.659,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 1859.237
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 29.349,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 55.816,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 51.949,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 51.949
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 26.61,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 41.474,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 398.578,
+   "ready_ms": 393.9227
+  },
+  {
+   "index": 17,
+   "order": [
+    "23",
+    "22"
+   ],
+   "version": "1.0.23",
+   "engine": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1609.229,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 2073.463
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 24.694,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 50.252,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 56.244,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 56.244
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 25.914,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 53.992,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 464.234,
+   "ready_ms": 458.2575,
+   "query": {
+    "case": "query",
+    "ok": true,
+    "ms": 32.659,
+    "result": {
+     "ok": true,
+     "answers": 2,
+     "first": "table.diff"
+    },
+    "calls": 1,
+    "cell": 209,
+    "output": 48
+   }
+  },
+  {
+   "index": 18,
+   "order": [
+    "22",
+    "23"
+   ],
+   "version": "1.0.22",
+   "engine": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1441.973,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 1975.606
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 26.409,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 50.807,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 42.065,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 42.065
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 34.675,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 48.828,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 533.633,
+   "ready_ms": 527.9953
+  },
+  {
+   "index": 18,
+   "order": [
+    "22",
+    "23"
+   ],
+   "version": "1.0.23",
+   "engine": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1420.434,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 1851.88
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 25.549,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 51.046,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 47.271,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 47.271
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 25.692,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 48.167,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 431.446,
+   "ready_ms": 425.1058,
+   "query": {
+    "case": "query",
+    "ok": true,
+    "ms": 28.658,
+    "result": {
+     "ok": true,
+     "answers": 2,
+     "first": "table.diff"
+    },
+    "calls": 1,
+    "cell": 209,
+    "output": 48
+   }
+  },
+  {
+   "index": 19,
+   "order": [
+    "23",
+    "22"
+   ],
+   "version": "1.0.22",
+   "engine": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1385.23,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 1782.974
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 25.167,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 96.658,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 56.264,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 56.264
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 25.527,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 67.196,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 397.744,
+   "ready_ms": 388.0149
+  },
+  {
+   "index": 19,
+   "order": [
+    "23",
+    "22"
+   ],
+   "version": "1.0.23",
+   "engine": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1454.705,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 1912.731
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 28.139,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 55.145,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 52.572,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 52.572
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 27.376,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 45.294,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 458.026,
+   "ready_ms": 452.4943,
+   "query": {
+    "case": "query",
+    "ok": true,
+    "ms": 28.942,
+    "result": {
+     "ok": true,
+     "answers": 2,
+     "first": "table.diff"
+    },
+    "calls": 1,
+    "cell": 209,
+    "output": 48
+   }
+  },
+  {
+   "index": 2,
+   "order": [
+    "22",
+    "23"
+   ],
+   "version": "1.0.22",
+   "engine": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1471.069,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 1915.522
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 27.787,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 54.342,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 51.649,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 51.649
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 27.742,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 44.797,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 444.453,
+   "ready_ms": 439.3756
+  },
+  {
+   "index": 2,
+   "order": [
+    "22",
+    "23"
+   ],
+   "version": "1.0.23",
+   "engine": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1476.935,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 1917.855
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 28.284,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 48.753,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 54.288,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 54.288
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 29.841,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 46.212,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 440.92,
+   "ready_ms": 435.2033,
+   "query": {
+    "case": "query",
+    "ok": true,
+    "ms": 30.438,
+    "result": {
+     "ok": true,
+     "answers": 2,
+     "first": "table.diff"
+    },
+    "calls": 1,
+    "cell": 209,
+    "output": 48
+   }
+  },
+  {
+   "index": 3,
+   "order": [
+    "23",
+    "22"
+   ],
+   "version": "1.0.22",
+   "engine": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1482.566,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 1932.287
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 29.013,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 64.056,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 88.238,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 88.238
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 28.386,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 62.071,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 449.721,
+   "ready_ms": 442.7719
+  },
+  {
+   "index": 3,
+   "order": [
+    "23",
+    "22"
+   ],
+   "version": "1.0.23",
+   "engine": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1408.332,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 1804.14
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 26.465,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 52.124,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 46.063,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 46.063
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 29.316,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 45.094,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 395.808,
+   "ready_ms": 390.4682,
+   "query": {
+    "case": "query",
+    "ok": true,
+    "ms": 34.442,
+    "result": {
+     "ok": true,
+     "answers": 2,
+     "first": "table.diff"
+    },
+    "calls": 1,
+    "cell": 209,
+    "output": 48
+   }
+  },
+  {
+   "index": 4,
+   "order": [
+    "22",
+    "23"
+   ],
+   "version": "1.0.22",
+   "engine": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1552.565,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 1990.185
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 33.729,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 56.62,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 58.252,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 58.252
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 29.184,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 63.471,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 437.62,
+   "ready_ms": 431.0669
+  },
+  {
+   "index": 4,
+   "order": [
+    "22",
+    "23"
+   ],
+   "version": "1.0.23",
+   "engine": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1475.76,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 1939.705
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 26.168,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 48.631,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 53.91,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 53.91
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 26.471,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 52.087,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 463.945,
+   "ready_ms": 457.4338,
+   "query": {
+    "case": "query",
+    "ok": true,
+    "ms": 31.617,
+    "result": {
+     "ok": true,
+     "answers": 2,
+     "first": "table.diff"
+    },
+    "calls": 1,
+    "cell": 209,
+    "output": 48
+   }
+  },
+  {
+   "index": 5,
+   "order": [
+    "23",
+    "22"
+   ],
+   "version": "1.0.22",
+   "engine": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1467.515,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 1837.571
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 36.91,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 61.429,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 62.724,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 62.724
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 24.735,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 44.595,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 370.056,
+   "ready_ms": 363.8416
+  },
+  {
+   "index": 5,
+   "order": [
+    "23",
+    "22"
+   ],
+   "version": "1.0.23",
+   "engine": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1520.595,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 1961.775
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 30.788,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 45.85,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 48.971,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 48.971
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 25.768,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 51.025,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 441.18,
+   "ready_ms": 432.2639,
+   "query": {
+    "case": "query",
+    "ok": true,
+    "ms": 32.198,
+    "result": {
+     "ok": true,
+     "answers": 2,
+     "first": "table.diff"
+    },
+    "calls": 1,
+    "cell": 209,
+    "output": 48
+   }
+  },
+  {
+   "index": 6,
+   "order": [
+    "22",
+    "23"
+   ],
+   "version": "1.0.22",
+   "engine": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1313.824,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 1669.717
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 24.565,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 52.044,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 46.627,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 46.627
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 24.164,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 44.067,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 355.893,
+   "ready_ms": 351.6965
+  },
+  {
+   "index": 6,
+   "order": [
+    "22",
+    "23"
+   ],
+   "version": "1.0.23",
+   "engine": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1390.699,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 1809.141
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 27.459,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 39.551,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 53.694,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 53.694
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 26.052,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 48.356,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 418.442,
+   "ready_ms": 411.6881,
+   "query": {
+    "case": "query",
+    "ok": true,
+    "ms": 29.313,
+    "result": {
+     "ok": true,
+     "answers": 2,
+     "first": "table.diff"
+    },
+    "calls": 1,
+    "cell": 209,
+    "output": 48
+   }
+  },
+  {
+   "index": 7,
+   "order": [
+    "23",
+    "22"
+   ],
+   "version": "1.0.22",
+   "engine": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1194.868,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 1590.217
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 23.508,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 51.549,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 49.225,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 49.225
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 33.353,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 37.641,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 395.349,
+   "ready_ms": 386.9472
+  },
+  {
+   "index": 7,
+   "order": [
+    "23",
+    "22"
+   ],
+   "version": "1.0.23",
+   "engine": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1445.011,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 1930.863
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 40.298,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 63.515,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 59.685,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 59.685
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 23.877,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 43.999,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 485.852,
+   "ready_ms": 474.4081,
+   "query": {
+    "case": "query",
+    "ok": true,
+    "ms": 30.598,
+    "result": {
+     "ok": true,
+     "answers": 2,
+     "first": "table.diff"
+    },
+    "calls": 1,
+    "cell": 209,
+    "output": 48
+   }
+  },
+  {
+   "index": 8,
+   "order": [
+    "22",
+    "23"
+   ],
+   "version": "1.0.22",
+   "engine": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1162.593,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 1493.545
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 23.17,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 43.83,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 47.433,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 47.433
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 22.954,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 45.2,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 330.952,
+   "ready_ms": 326.3481
+  },
+  {
+   "index": 8,
+   "order": [
+    "22",
+    "23"
+   ],
+   "version": "1.0.23",
+   "engine": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1234.169,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 1600.921
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 23.009,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 43.359,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 49.785,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 49.785
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 24.626,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 45.969,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 366.752,
+   "ready_ms": 361.4485,
+   "query": {
+    "case": "query",
+    "ok": true,
+    "ms": 27.47,
+    "result": {
+     "ok": true,
+     "answers": 2,
+     "first": "table.diff"
+    },
+    "calls": 1,
+    "cell": 209,
+    "output": 48
+   }
+  },
+  {
+   "index": 9,
+   "order": [
+    "23",
+    "22"
+   ],
+   "version": "1.0.22",
+   "engine": "67e8d06b28ed7f18778d731acf6c99ee3e321ba63ab1836f84a0a60b828bd26c",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1794.191,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 2419.393
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 32.171,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 53.371,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 52.653,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 52.653
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 29.389,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 51.244,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 625.202,
+   "ready_ms": 615.4732
+  },
+  {
+   "index": 9,
+   "order": [
+    "23",
+    "22"
+   ],
+   "version": "1.0.23",
+   "engine": "e4f604b246ea0f655017bc3cfb5616f87aa2ca5c02f928df7c7334caf300fd94",
+   "driverHash": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+   "client": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+   "scripts": {
+    "table": "00fed511613648ef4d5cdd44c82b83b5ec090e3d414de4cc56fa7421b4bc290d",
+    "short": "3f43a0e5ab96e6dae756fb7861715684779c0f02fc6875a1a3ba9c4e6690d1c4",
+    "parallel": "db65d11c4fb01b0e23dc3cf3ad6e72c2ab0c5b0922e7e4d3aced80272b240df0",
+    "query": "5014aa64f54e9657598bea0a5ebe8b846487f6b51ee450a8a7f210ea98347c9f"
+   },
+   "outcomes": [
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 1228.628,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "fresh",
+     "end_to_end_ms": 1722.537
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 25.853,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 55.203,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    },
+    {
+     "case": "table",
+     "ok": true,
+     "ms": 94.816,
+     "result": {
+      "ok": true,
+      "before": 0,
+      "after": 3
+     },
+     "calls": 1,
+     "cell": 298,
+     "output": 46,
+     "mode": "warm",
+     "end_to_end_ms": 94.816
+    },
+    {
+     "case": "short",
+     "ok": true,
+     "ms": 32.824,
+     "result": {
+      "ok": true,
+      "fields": "Сравнить таблицы · before, after, key"
+     },
+     "calls": 1,
+     "cell": 202,
+     "output": 53,
+     "mode": "after_table"
+    },
+    {
+     "case": "parallel",
+     "ok": true,
+     "ms": 56.164,
+     "result": {
+      "ok": true,
+      "items": 3,
+      "check": true
+     },
+     "calls": 3,
+     "cell": 298,
+     "output": 46,
+     "mode": "after_table"
+    }
+   ],
+   "complete": true,
+   "stage": "data",
+   "open_ms": 493.909,
+   "ready_ms": 489.3991,
+   "query": {
+    "case": "query",
+    "ok": true,
+    "ms": 40.815,
+    "result": {
+     "ok": true,
+     "answers": 2,
+     "first": "table.diff"
+    },
+    "calls": 1,
+    "cell": 209,
+    "output": 48
+   }
+  }
+ ],
+ "driver": "Codex App Server, local fixture, no inference",
+ "inventory": "5d168bf05c5568393c862ed27b9f928de91209b0b56ac5081014734b45f787a1",
+ "new_server": "1353d99004331d742ad5ae494440243363edf3358706c9d602fffb8e31a6aae6",
+ "old_server": "0f11b5d0dba244b4783f0a470be13e32138b0daaedb9c3ec8f17d0db83e6d81c",
+ "driver_sources": {
+  "benchready.py": "5c8aecba90ea2b8fdc3d2b6952ba4bf75c7a58eb2e3aaeeb643bd608d34b90a0",
+  "host.py": "7976dee146208ebd60c488b1d6373ba7dc0e1b4eba9418aa84aec3f0df6a4c0b",
+  "compare21.py": "0d8be486bfb90f7440f147e7da9c26553c7693896fcae2ce68529b36a38ccb42"
+ },
+ "tokenizer": "o200k_base",
+ "pilotIncluded": false,
+ "summary": {
+  "connection": {
+   "n": 20,
+   "median": [
+    440.447,
+    464.089
+   ],
+   "p90": [
+    544.222,
+    674.003
+   ],
+   "gain": -5.368,
+   "ci": [
+    -19.394,
+    1.726
+   ],
+   "accepted": false
+  },
+  "first": {
+   "n": 20,
+   "median": [
+    1974.189,
+    1939.474
+   ],
+   "p90": [
+    2303.68,
+    2380.285
+   ],
+   "gain": 1.758,
+   "ci": [
+    -7.512,
+    5.958
+   ],
+   "accepted": false
+  },
+  "first_tool": {
+   "n": 20,
+   "median": [
+    1476.818,
+    1480.987
+   ],
+   "p90": [
+    1790.84,
+    1831.042
+   ],
+   "gain": -0.282,
+   "ci": [
+    -6.785,
+    9.112
+   ],
+   "accepted": false
+  },
+  "reuse": {
+   "n": 20,
+   "median": [
+    55.968,
+    54.099
+   ],
+   "p90": [
+    76.821,
+    65.124
+   ],
+   "gain": 3.339,
+   "ci": [
+    -11.09,
+    12.501
+   ],
+   "accepted": false
+  },
+  "lookup": {
+   "n": 20,
+   "median": [
+    29.246,
+    28.774
+   ],
+   "p90": [
+    31.857999999999997,
+    35.761
+   ],
+   "gain": 1.614,
+   "ci": [
+    -8.323,
+    7.738
+   ],
+   "accepted": false
+  },
+  "batch": {
+   "n": 20,
+   "median": [
+    56.142,
+    51.24
+   ],
+   "p90": [
+    65.87,
+    68.249
+   ],
+   "gain": 8.73,
+   "ci": [
+    -4.613,
+    16.308
+   ],
+   "accepted": false
+  },
+  "query_ms": 32.762,
+  "calls": 420,
+  "cell_tokens": [
+   31920,
+   31920
+  ],
+  "output_tokens": [
+   5800,
+   5800
+  ]
+ }
+}

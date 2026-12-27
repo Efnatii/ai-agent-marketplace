@@ -1,8 +1,14 @@
 # Native и Code Mode для Windows
 
-**Native 1.0.22 объединяет локальные языки, анализ документов и повторяемые расчёты.** В Codex выберите «Inline запуск кода» либо одну из команд ниже. Независимые чтения и передачу результата между MCP координирует штатный Code Mode клиента.
+**Native 1.0.23 объединяет локальные языки, анализ документов и повторяемые расчёты.** В Codex выберите «Inline запуск кода» либо одну из команд ниже. Независимые чтения и передачу результата между MCP координирует штатный Code Mode клиента.
 
-[Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture.md) · [Испытания 1.0.22](../../tests/native-code-mode/kit/docs/release-1.0.22.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md) · [Воспроизведение](verification-1.0.22.md)
+[Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture.md) · [Испытания 1.0.23](../../tests/native-code-mode/kit/docs/release-1.0.23.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md) · [Воспроизведение](verification-1.0.23.md)
+
+## Что изменилось в 1.0.23
+
+Откройте [автономную галерею](../../tests/native-code-mode/kit/docs/native-1.0.23.html) после скачивания. Выберите карточку, светлую или тёмную тему, ширину 384 или 736 пикселей и масштаб от 80 до 200%. В новой версии сортировка оставляет достаточно места для нажатия. Для перехода по таблице нажмите на диапазон строк и введите номер. В неактивном документе редактор не запрашивает фокус при выборе вкладки.
+
+Если нужное действие уже известно, сразу передайте его аргументы. Для поиска по задаче используйте `op:"help", inputs:{query:"сравнить ведомости по ключу"}`. Справка различает выбор операции и прямое поле, например каталог библиотек. В [руководстве](../../tests/native-code-mode/kit/docs/release-1.0.23.md) есть проверенный пример с параллельными вызовами и измерения на 20 парах. Подтверждённого ускорения относительно 1.0.22 нет.
 
 ## Что изменилось в 1.0.22
 
@@ -61,7 +67,7 @@
 codex plugin marketplace add Efnatii/ai-agent-marketplace
 codex plugin add native-code-mode@efnatii-ai-agent-marketplace
 $profilePath = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
-$pluginRoot = Join-Path $profilePath 'plugins/cache/efnatii-ai-agent-marketplace/native-code-mode/1.0.22'
+$pluginRoot = Join-Path $profilePath 'plugins/cache/efnatii-ai-agent-marketplace/native-code-mode/1.0.23'
 python -I -B (Join-Path $pluginRoot 'prepare.py') --profile $profilePath
 ```
 
