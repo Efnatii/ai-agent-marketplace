@@ -48,7 +48,7 @@ def exercise(cli,profile,dest,marketplace='native-local'):
             assert h['sandbox']['type']=='readOnly' and h['approvalPolicy']=='never'
             native=[r for r in rpc.catalog(tid) if r['name']=='native_js']
             build=json.loads((Path(__file__).resolve().parents[1]/'plugins/native-code-mode/plugin.json').read_bytes())['version']
-            automatic=({'auto'} if build in {f'1.0.30-rc.{i}' for i in range(1,5)} else {'auto','typescript','ts'}) if build.split('-')[0]=='1.0.30' else set()
+            automatic=({'auto'} if build in {f'1.0.30-rc.{i}' for i in range(1,5)} else {'auto','typescript','ts'}) if tuple(map(int,build.split('-')[0].split('.'))) >= (1,0,30) else set()
             assert len(native)==1 and set(native[0]['tools']['js']['inputSchema']['properties']['language']['enum'])=={'node','js','javascript','python','powershell','bun','sql','csharp','c','cpp','rust','julia','r','matlab','octave','lua','wasm'}|automatic
             skills=rpc.rpc('skills/list',dict(cwds=[str(work)],forceReload=True))['data']
             loaded=[z for d in skills for z in d['skills'] if z['name'].split(':')[-1]=='native-execution' and z.get('enabled')]

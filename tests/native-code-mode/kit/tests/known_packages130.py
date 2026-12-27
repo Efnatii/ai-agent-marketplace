@@ -1,7 +1,8 @@
 """Offline installation of four locked public packages. Distinguish registry matches from real usage."""
 import sys
-from harness130 import Audit,digest,pack,make
-from libraries129 import names,install,exercise,sources
+from harness131 import Audit,digest,pack,make
+from libraries129 import names,exercise,sources
+from approved131 import install
 def main(label,tag,phase='all'):
     a=Audit(label,tag)
     a.log.update(test=digest(__file__),packageTests=digest(__file__.replace('known_packages130.py','libraries129.py')),phase=phase)

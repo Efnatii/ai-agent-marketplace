@@ -1,0 +1,109 @@
+{
+  "inventory": "f60992ab3af1604f44ffba3236d08b8b9c914df97fa730ec5d7b7a85eb5d14e9",
+  "version": "1.0.31",
+  "test": "a7dbd3c391259f807f081acc679e1bb310426577a17b2ad77fb81ff94efef2e5",
+  "model": "openrouter/openrouter-free",
+  "speed": "standard",
+  "inference": false,
+  "agents": {
+    "PARENT": {
+      "id": "a534c39f485d6a42d3068a91392455dea25db9f9e232acd7e61243acf80e8719",
+      "nodeTested": false,
+      "successful": 7,
+      "outputs": [
+        [
+          "1.0.31",
+          "PARENT",
+          "PARENT",
+          "PARENT"
+        ],
+        [
+          "PARENT",
+          "PARENT",
+          "PARENT"
+        ]
+      ],
+      "methods": [
+        "help",
+        "bun",
+        "python",
+        "powershell",
+        "python",
+        "bun",
+        "powershell"
+      ]
+    },
+    "A": {
+      "id": "e34b971d0d27b16ff240fbcc8c31234dd8e99d5ef16a8df22139a33a50c73666",
+      "nodeTested": false,
+      "successful": 7,
+      "outputs": [
+        [
+          "1.0.31",
+          "A",
+          "A",
+          "A"
+        ],
+        [
+          "A",
+          "A",
+          "A"
+        ]
+      ],
+      "methods": [
+        "help",
+        "python",
+        "bun",
+        "powershell",
+        "python",
+        "bun",
+        "powershell"
+      ]
+    },
+    "B": {
+      "id": "5905ddc609f0909091a8e9cb92794be2232aeedeafa53f789a720856090fd6ff",
+      "nodeTested": false,
+      "successful": 7,
+      "outputs": [
+        [
+          "1.0.31",
+          "B",
+          "B",
+          "B"
+        ],
+        [
+          "B",
+          "B",
+          "B"
+        ]
+      ],
+      "methods": [
+        "help",
+        "bun",
+        "python",
+        "powershell",
+        "python",
+        "bun",
+        "powershell"
+      ]
+    }
+  },
+  "modelCatalog": "570588575c0bdebf0db8f864e2c2aa33cc31ee7100bd36caea3d1314e4ad4d46",
+  "reviewRequired": true,
+  "runtimes": [
+    "python",
+    "powershell",
+    "bun"
+  ],
+  "skills": {
+    "parent": true,
+    "A": true,
+    "B": true
+  },
+  "events": 10,
+  "shell": 0,
+  "calls": 21,
+  "accepted": true,
+  "unchanged": true,
+  "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57"
+}

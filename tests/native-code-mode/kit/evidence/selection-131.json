@@ -1,0 +1,2888 @@
+{
+  "original": [
+    {
+      "version": "1.0.30",
+      "engine": "native-37e7d6f78ac2095c",
+      "sha": "11b25025971b68552ce9daf72db7fab2c6bfcc7f92e446e6089057a4b96f62c6",
+      "summary": {
+        "tasks": 60,
+        "help": 60,
+        "libraries": 45,
+        "top1": 45,
+        "top3": 45
+      },
+      "records": [
+        {
+          "query": "Найти похожие названия позиций с опечатками",
+          "want": "rapidfuzz",
+          "lang": "python",
+          "got": "rapidfuzz",
+          "language": "python",
+          "ok": true,
+          "help_ms": 59.092,
+          "bytes": 391,
+          "catalog_ms": 56.199,
+          "packages": [
+            "python/rapidfuzz",
+            "node/fast-fuzzy",
+            "node/fuse.js"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Проверить пересечение многоугольников и площадь",
+          "want": "shapely",
+          "lang": "python",
+          "got": "shapely",
+          "language": "python",
+          "ok": true,
+          "help_ms": 6.803,
+          "bytes": 391,
+          "catalog_ms": 35.808,
+          "packages": [
+            "python/shapely",
+            "node/polygon-clipping",
+            "node/@flatten-js/core"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Вычислить кратчайший путь во взвешенном графе",
+          "want": "networkx",
+          "lang": "python",
+          "got": "networkx",
+          "language": "python",
+          "ok": true,
+          "help_ms": 14.159,
+          "bytes": 372,
+          "catalog_ms": 38.439,
+          "packages": [
+            "python/networkx",
+            "node/@dagrejs/graphlib",
+            "bun/@dagrejs/graphlib"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Прочитать XLSX с формулами и стилями",
+          "want": "openpyxl",
+          "lang": "python",
+          "got": "openpyxl",
+          "language": "python",
+          "ok": true,
+          "help_ms": 15.974,
+          "bytes": 392,
+          "catalog_ms": 71.85,
+          "packages": [
+            "python/openpyxl",
+            "powershell/ImportExcel",
+            "python/python-calamine"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Посчитать сводные суммы по большому Parquet",
+          "want": "duckdb polars",
+          "lang": "python",
+          "got": "polars",
+          "language": "python",
+          "ok": true,
+          "help_ms": 6.693,
+          "bytes": 385,
+          "catalog_ms": 18.71,
+          "packages": [
+            "python/polars",
+            "python/duckdb",
+            "python/pyarrow"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Извлечь координаты слов на странице PDF",
+          "want": "pymupdf pdfplumber",
+          "lang": "python",
+          "got": "pdfplumber",
+          "language": "python",
+          "ok": true,
+          "help_ms": 4.914,
+          "bytes": 404,
+          "catalog_ms": 34.399,
+          "packages": [
+            "python/pdfplumber",
+            "python/pymupdf",
+            "python/pypdf"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Разобрать документ XML с XPath",
+          "want": "lxml",
+          "lang": "python",
+          "got": "lxml",
+          "language": "python",
+          "ok": true,
+          "help_ms": 18.413,
+          "bytes": 341,
+          "catalog_ms": 65.577,
+          "packages": [
+            "python/lxml",
+            "node/fast-xml-parser",
+            "node/@xmldom/xmldom"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Перевести миллиметры в метры с контролем единиц измерения",
+          "want": "pint",
+          "lang": "python",
+          "got": "pint",
+          "language": "python",
+          "ok": true,
+          "help_ms": 4.557,
+          "bytes": 380,
+          "catalog_ms": 20.24,
+          "packages": [
+            "python/pint"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Построить разреженную матрицу и решить систему уравнений",
+          "want": "scipy",
+          "lang": "python",
+          "got": "scipy",
+          "language": "python",
+          "ok": true,
+          "help_ms": 6.731,
+          "bytes": 387,
+          "catalog_ms": 30.643,
+          "packages": [
+            "python/scipy",
+            "python/numpy",
+            "bun/ml-matrix"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Объединить таблицы по ключу в SQL",
+          "want": "@query",
+          "lang": "",
+          "got": "@query",
+          "ok": true,
+          "help_ms": 0.768,
+          "bytes": 406
+        },
+        {
+          "query": "Прочитать таблицу из скана",
+          "want": "@document.read",
+          "lang": "",
+          "got": "@document.read",
+          "ok": true,
+          "help_ms": 1.008,
+          "bytes": 269
+        },
+        {
+          "query": "Изменить ширину изображения с прозрачностью",
+          "want": "pillow",
+          "lang": "python",
+          "got": "pillow",
+          "language": "python",
+          "ok": true,
+          "help_ms": 6.02,
+          "bytes": 406,
+          "catalog_ms": 27.096,
+          "packages": [
+            "python/pillow",
+            "python/imageio",
+            "node/pngjs"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Проверить TypeScript на ошибки типов",
+          "want": "typescript",
+          "lang": "",
+          "got": "typescript",
+          "language": "bun",
+          "ok": true,
+          "help_ms": 9.213,
+          "bytes": 435,
+          "catalog_ms": 4.445,
+          "packages": [
+            "bun/typescript"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Получить список процессов Windows с помощью командлета",
+          "want": "@powershell",
+          "lang": "",
+          "got": "@powershell",
+          "language": "powershell",
+          "ok": true,
+          "help_ms": 0.732,
+          "bytes": 243
+        },
+        {
+          "query": "Распарсить YAML в PowerShell",
+          "want": "powershell-yaml",
+          "lang": "powershell",
+          "got": "powershell-yaml",
+          "language": "powershell",
+          "ok": true,
+          "help_ms": 3.205,
+          "bytes": 391,
+          "catalog_ms": 2.55,
+          "packages": [
+            "powershell/powershell-yaml"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Разобрать дерево исходника JavaScript в Node",
+          "want": "@babel/parser acorn",
+          "lang": "node",
+          "got": "@babel/parser",
+          "language": "node",
+          "ok": true,
+          "help_ms": 6.774,
+          "bytes": 396,
+          "catalog_ms": 5.753,
+          "packages": [
+            "node/@babel/parser",
+            "node/acorn",
+            "node/typescript"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Проверить JSON по схеме без генерации кода",
+          "want": "ajv",
+          "lang": "",
+          "got": "ajv",
+          "language": "node",
+          "ok": true,
+          "help_ms": 27.929,
+          "bytes": 363,
+          "catalog_ms": 13.335,
+          "packages": [
+            "node/ajv",
+            "python/pydantic",
+            "python/ijson"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Разобрать DXF и получить длину полилинии",
+          "want": "ezdxf",
+          "lang": "python",
+          "got": "ezdxf",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.4,
+          "bytes": 333,
+          "catalog_ms": 25.804,
+          "packages": [
+            "python/ezdxf",
+            "node/dxf-parser",
+            "bun/dxf-parser"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Открыть STEP и получить объём детали",
+          "want": "cadquery-ocp-novtk",
+          "lang": "python",
+          "got": "cadquery-ocp-novtk",
+          "language": "python",
+          "ok": true,
+          "help_ms": 4.066,
+          "bytes": 353,
+          "catalog_ms": 13.361,
+          "packages": [
+            "python/cadquery-ocp-novtk"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Рассчитать контрольную сумму SHA256 файла",
+          "want": "@node",
+          "lang": "",
+          "got": "@node",
+          "language": "node",
+          "ok": true,
+          "help_ms": 1.044,
+          "bytes": 335
+        },
+        {
+          "query": "Извлеки текст второй страницы PDF",
+          "want": "@document.read",
+          "got": "@document.read",
+          "ok": true,
+          "help_ms": 0.608,
+          "bytes": 212
+        },
+        {
+          "query": "Проверь дубли в строках Excel по ключу",
+          "want": "@table.check",
+          "got": "@table.check",
+          "ok": true,
+          "help_ms": 0.403,
+          "bytes": 404
+        },
+        {
+          "query": "Сравни две таблицы по ключу",
+          "want": "@table.diff",
+          "got": "@table.diff",
+          "ok": true,
+          "help_ms": 0.417,
+          "bytes": 315
+        },
+        {
+          "query": "Извлечь логотипы из PDF в PNG",
+          "want": "pymupdf",
+          "lang": "python",
+          "got": "pymupdf",
+          "language": "python",
+          "ok": true,
+          "help_ms": 4.966,
+          "bytes": 363,
+          "catalog_ms": 18.466,
+          "packages": [
+            "python/pymupdf",
+            "python/pdfplumber",
+            "node/pngjs"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Вычисли номиналы элементов в символьной формуле",
+          "want": "sympy",
+          "lang": "python",
+          "got": "sympy",
+          "language": "python",
+          "ok": true,
+          "help_ms": 7.338,
+          "bytes": 358,
+          "catalog_ms": 17.084,
+          "packages": [
+            "python/sympy"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Определи назначение сигнала из базы CAN DBC",
+          "want": "cantools",
+          "lang": "python",
+          "got": "cantools",
+          "language": "python",
+          "ok": true,
+          "help_ms": 4.937,
+          "bytes": 376,
+          "catalog_ms": 15.899,
+          "packages": [
+            "python/cantools"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Прочитай обозначения компонентов KiCad",
+          "want": "kiutils",
+          "lang": "python",
+          "got": "kiutils",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.283,
+          "bytes": 351,
+          "catalog_ms": 16.267,
+          "packages": [
+            "python/kiutils"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Проверь данные испытаний в TDMS",
+          "want": "nptdms",
+          "lang": "python",
+          "got": "nptdms",
+          "language": "python",
+          "ok": true,
+          "help_ms": 6.914,
+          "bytes": 342,
+          "catalog_ms": 16.88,
+          "packages": [
+            "python/nptdms"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Проанализируй частотную характеристику фильтра по Touchstone",
+          "want": "scikit-rf",
+          "lang": "python",
+          "got": "scikit-rf",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.944,
+          "bytes": 355,
+          "catalog_ms": 20.678,
+          "packages": [
+            "python/scikit-rf"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Рассчитай устойчивость передаточной функции и построй диаграмму Боде",
+          "want": "control",
+          "lang": "python",
+          "got": "control",
+          "language": "python",
+          "ok": true,
+          "help_ms": 6.147,
+          "bytes": 412,
+          "catalog_ms": 18.772,
+          "packages": [
+            "python/control"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Проверь суммы с погрешностями измерений",
+          "want": "uncertainties",
+          "lang": "python",
+          "got": "uncertainties",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.01,
+          "bytes": 376,
+          "catalog_ms": 12.377,
+          "packages": [
+            "python/uncertainties"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Обрежь многоканальный TIFF без потери глубины",
+          "want": "tifffile",
+          "lang": "python",
+          "got": "tifffile",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.57,
+          "bytes": 383,
+          "catalog_ms": 12.648,
+          "packages": [
+            "python/tifffile",
+            "python/pillow"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Извлечь текст статьи из HTML на Node.js",
+          "want": "@mozilla/readability",
+          "lang": "node",
+          "got": "@mozilla/readability",
+          "language": "node",
+          "ok": true,
+          "help_ms": 17.986,
+          "bytes": 406,
+          "catalog_ms": 5.086,
+          "packages": [
+            "node/@mozilla/readability"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Определи расхождения двух PNG по пикселям в Bun",
+          "want": "pixelmatch",
+          "lang": "bun",
+          "got": "pixelmatch",
+          "language": "bun",
+          "ok": true,
+          "help_ms": 22.867,
+          "bytes": 390,
+          "catalog_ms": 5.977,
+          "packages": [
+            "bun/pixelmatch",
+            "bun/pngjs",
+            "bun/jpeg-js"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Распознать QR-код с изображения",
+          "want": "zxing-cpp jsqr",
+          "got": "zxing-cpp",
+          "language": "python",
+          "ok": true,
+          "help_ms": 4.971,
+          "bytes": 346,
+          "catalog_ms": 24.56,
+          "packages": [
+            "python/zxing-cpp",
+            "node/jsqr",
+            "python/pillow"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Сгенерировать QR с текстом заказа",
+          "want": "segno qrcode",
+          "got": "segno",
+          "language": "python",
+          "ok": true,
+          "help_ms": 4.562,
+          "bytes": 330,
+          "catalog_ms": 15.344,
+          "packages": [
+            "python/segno",
+            "node/qrcode",
+            "python/zxing-cpp"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Сравнить два JSON по ключам в Node.js",
+          "want": "jsondiffpatch",
+          "lang": "node",
+          "got": "jsondiffpatch",
+          "language": "node",
+          "ok": true,
+          "help_ms": 23.36,
+          "bytes": 404,
+          "catalog_ms": 4.458,
+          "packages": [
+            "node/jsondiffpatch"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Собрать новый XLSX в TypeScript",
+          "want": "write-excel-file",
+          "lang": "bun",
+          "got": "write-excel-file",
+          "language": "bun",
+          "ok": true,
+          "help_ms": 26.14,
+          "bytes": 465,
+          "catalog_ms": 6.791,
+          "packages": [
+            "bun/write-excel-file",
+            "bun/read-excel-file"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Вычислить сумму денег без ошибок округления в TypeScript",
+          "want": "decimal.js",
+          "lang": "bun",
+          "got": "decimal.js",
+          "language": "bun",
+          "ok": true,
+          "help_ms": 7.3,
+          "bytes": 426,
+          "catalog_ms": 7.001,
+          "packages": [
+            "bun/decimal.js"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Импортировать таблицу Excel через командлет",
+          "want": "ImportExcel",
+          "lang": "powershell",
+          "got": "ImportExcel",
+          "language": "powershell",
+          "ok": true,
+          "help_ms": 3.163,
+          "bytes": 514,
+          "catalog_ms": 2.686,
+          "packages": [
+            "powershell/ImportExcel"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Статический анализ скрипта PowerShell",
+          "want": "PSScriptAnalyzer",
+          "lang": "powershell",
+          "got": "PSScriptAnalyzer",
+          "language": "powershell",
+          "ok": true,
+          "help_ms": 3.541,
+          "bytes": 538,
+          "catalog_ms": 2.579,
+          "packages": [
+            "powershell/PSScriptAnalyzer"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Чтение INI в PowerShell",
+          "want": "PSIni",
+          "lang": "powershell",
+          "got": "PSIni",
+          "language": "powershell",
+          "ok": true,
+          "help_ms": 2.608,
+          "bytes": 385,
+          "catalog_ms": 2.249,
+          "packages": [
+            "powershell/PSIni"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Распаковать 7z средствами Python",
+          "want": "py7zr",
+          "lang": "python",
+          "got": "py7zr",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.282,
+          "bytes": 346,
+          "catalog_ms": 4.453,
+          "packages": [
+            "python/py7zr"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Получить размеры твердого тела IFC и атрибуты BIM",
+          "want": "ifcopenshell",
+          "lang": "python",
+          "got": "ifcopenshell",
+          "language": "python",
+          "ok": true,
+          "help_ms": 4.754,
+          "bytes": 360,
+          "catalog_ms": 30.485,
+          "packages": [
+            "python/ifcopenshell"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Read all messages from an Outlook MSG attachment",
+          "want": "msg-parser",
+          "lang": "python",
+          "got": "msg-parser",
+          "language": "python",
+          "ok": true,
+          "help_ms": 9.673,
+          "bytes": 355,
+          "catalog_ms": 14.333,
+          "packages": [
+            "python/msg-parser"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Decode the waveform from a WAV file in Python",
+          "want": "soundfile",
+          "lang": "python",
+          "got": "soundfile",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.586,
+          "bytes": 368,
+          "catalog_ms": 11.344,
+          "packages": [
+            "python/soundfile",
+            "python/av"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Разобрать дерево синтаксиса C++",
+          "want": "tree-sitter-cpp",
+          "lang": "python",
+          "got": "tree-sitter-cpp",
+          "language": "python",
+          "ok": true,
+          "help_ms": 6.333,
+          "bytes": 408,
+          "catalog_ms": 14.786,
+          "packages": [
+            "python/tree-sitter-cpp"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Извлечь свойства CAD-модели из файла STL",
+          "want": "trimesh",
+          "lang": "python",
+          "got": "trimesh",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.755,
+          "bytes": 384,
+          "catalog_ms": 24.363,
+          "packages": [
+            "python/trimesh",
+            "python/meshio"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Преобразовать таблицу Parquet в Arrow",
+          "want": "pyarrow",
+          "lang": "python",
+          "got": "pyarrow",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.057,
+          "bytes": 347,
+          "catalog_ms": 14.339,
+          "packages": [
+            "python/pyarrow",
+            "python/polars",
+            "python/duckdb"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Read Excel in Bun",
+          "want": "read-excel-file",
+          "lang": "bun",
+          "got": "read-excel-file",
+          "language": "bun",
+          "ok": true,
+          "help_ms": 25.236,
+          "bytes": 428,
+          "catalog_ms": 160.641,
+          "packages": [
+            "bun/read-excel-file",
+            "bun/arquero"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Быстро разобрать CSV в Node.js с заголовками",
+          "want": "papaparse csv-parse",
+          "lang": "node",
+          "got": "papaparse",
+          "language": "node",
+          "ok": true,
+          "help_ms": 36.111,
+          "bytes": 398,
+          "catalog_ms": 5.96,
+          "packages": [
+            "node/papaparse",
+            "node/csv-parse",
+            "node/d3-dsv"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Построчно разобрать огромный JSON без загрузки в память",
+          "want": "ijson",
+          "lang": "python",
+          "got": "ijson",
+          "language": "python",
+          "ok": true,
+          "help_ms": 6.155,
+          "bytes": 351,
+          "catalog_ms": 13.815,
+          "packages": [
+            "python/ijson",
+            "python/polars"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Найти имя ветки Git",
+          "want": "@node",
+          "got": "@node",
+          "language": "node",
+          "ok": true,
+          "help_ms": 0.486,
+          "bytes": 287
+        },
+        {
+          "query": "Список активных служб командлетом Get-Service",
+          "want": "@powershell",
+          "got": "@powershell",
+          "language": "powershell",
+          "ok": true,
+          "help_ms": 0.307,
+          "bytes": 243
+        },
+        {
+          "query": "Переименуй переменную в файле logic.py",
+          "want": "@apply_patch",
+          "got": "@apply_patch",
+          "ok": true,
+          "help_ms": 0.099,
+          "bytes": 312
+        },
+        {
+          "query": "Запустить report.ts с параметрами",
+          "want": "@script_path",
+          "got": "@script_path",
+          "ok": true,
+          "help_ms": 0.391,
+          "bytes": 258
+        },
+        {
+          "query": "Одновременно запросить данные у двух MCP",
+          "want": "@code_mode",
+          "got": "@code_mode",
+          "ok": true,
+          "help_ms": 0.442,
+          "bytes": 340
+        },
+        {
+          "query": "Сравнить редакции документов PDF",
+          "want": "@document.diff",
+          "got": "@document.diff",
+          "ok": true,
+          "help_ms": 0.287,
+          "bytes": 288
+        },
+        {
+          "query": "Найти запись в актуальном индексе проекта",
+          "want": "@index.search",
+          "got": "@index.search",
+          "ok": true,
+          "help_ms": 0.169,
+          "bytes": 209
+        },
+        {
+          "query": "Сними время вызовов этого подключения",
+          "want": "@profile",
+          "got": "@profile",
+          "ok": true,
+          "help_ms": 0.359,
+          "bytes": 221
+        }
+      ]
+    },
+    {
+      "version": "1.0.30",
+      "engine": "native-37e7d6f78ac2095c",
+      "sha": "539cbefe50e60a47b2aa8f5c51d134f56fbee6a110d55b8e26f8d9293c042184",
+      "summary": {
+        "tasks": 36,
+        "help": 36,
+        "libraries": 26,
+        "top1": 26,
+        "top3": 26
+      },
+      "records": [
+        {
+          "query": "Подбери ближайшую марку провода из большой номенклатуры при ошибке в написании",
+          "want": "rapidfuzz",
+          "lang": "python",
+          "got": "rapidfuzz",
+          "language": "python",
+          "ok": true,
+          "help_ms": 63.39,
+          "bytes": 391,
+          "catalog_ms": 33.412,
+          "packages": [
+            "python/rapidfuzz",
+            "node/fast-fuzzy",
+            "node/fuse.js"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Вычисли сходство наименований по редакционному расстоянию",
+          "want": "rapidfuzz",
+          "lang": "python",
+          "got": "rapidfuzz",
+          "language": "python",
+          "ok": true,
+          "help_ms": 8.805,
+          "bytes": 391,
+          "catalog_ms": 17.116,
+          "packages": [
+            "python/rapidfuzz",
+            "node/fast-fuzzy",
+            "node/fuse.js"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Вычисли пересекающуюся часть двух полигонов",
+          "want": "shapely",
+          "lang": "python",
+          "got": "shapely",
+          "language": "python",
+          "ok": true,
+          "help_ms": 6.196,
+          "bytes": 391,
+          "catalog_ms": 19.226,
+          "packages": [
+            "python/shapely",
+            "node/polygon-clipping",
+            "node/@flatten-js/core"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Find the shortest path through a directed graph in Python",
+          "want": "networkx",
+          "lang": "python",
+          "got": "networkx",
+          "language": "python",
+          "ok": true,
+          "help_ms": 11.619,
+          "bytes": 372,
+          "catalog_ms": 3.973,
+          "packages": [
+            "python/networkx"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Найди контуры плохо различимых деталей на фотографии",
+          "want": "opencv-python-headless",
+          "lang": "python",
+          "got": "opencv-python-headless",
+          "language": "python",
+          "ok": true,
+          "help_ms": 6.095,
+          "bytes": 423,
+          "catalog_ms": 16.125,
+          "packages": [
+            "python/opencv-python-headless",
+            "python/pillow",
+            "python/imageio"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Считай QR с отсканированного листа",
+          "want": "zxing-cpp jsqr",
+          "got": "zxing-cpp",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.458,
+          "bytes": 346,
+          "catalog_ms": 18.492,
+          "packages": [
+            "python/zxing-cpp",
+            "node/jsqr",
+            "python/native-documents"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Выгрузи строки из бинарной книги .xlsb",
+          "want": "pyxlsb python-calamine",
+          "lang": "python",
+          "got": "pyxlsb",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.267,
+          "bytes": 359,
+          "catalog_ms": 17.311,
+          "packages": [
+            "python/pyxlsb",
+            "python/python-calamine"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Перепиши стиль заголовка в книге XLSX, формулы трогать нельзя",
+          "want": "openpyxl",
+          "lang": "python",
+          "got": "openpyxl",
+          "language": "python",
+          "ok": true,
+          "help_ms": 7.315,
+          "bytes": 392,
+          "catalog_ms": 21.505,
+          "packages": [
+            "python/openpyxl",
+            "powershell/ImportExcel",
+            "python/python-calamine"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Старый файл .xls надо прочесть в Python",
+          "want": "xlrd python-calamine",
+          "lang": "python",
+          "got": "python-calamine",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.019,
+          "bytes": 378,
+          "catalog_ms": 12.453,
+          "packages": [
+            "python/python-calamine",
+            "python/xlrd"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Прочитай таблицы с границами из многостраничного PDF",
+          "want": "pdfplumber",
+          "lang": "python",
+          "got": "pdfplumber",
+          "language": "python",
+          "ok": true,
+          "help_ms": 8.835,
+          "bytes": 404,
+          "catalog_ms": 20.558,
+          "packages": [
+            "python/pdfplumber",
+            "python/pymupdf",
+            "python/pypdf"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Поменяй местами страницы в PDF",
+          "want": "pypdf pikepdf pdf-lib",
+          "got": "pypdf",
+          "language": "python",
+          "ok": true,
+          "help_ms": 4.727,
+          "bytes": 373,
+          "catalog_ms": 14.368,
+          "packages": [
+            "python/pypdf",
+            "python/pikepdf",
+            "node/pdf-lib"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Посчитай площади всех полигонов на слоях .dxf",
+          "want": "ezdxf dxf-parser",
+          "got": "ezdxf",
+          "language": "python",
+          "ok": true,
+          "help_ms": 4.404,
+          "bytes": 333,
+          "catalog_ms": 14.195,
+          "packages": [
+            "python/ezdxf",
+            "node/dxf-parser",
+            "python/shapely"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Получи сечения и свойства перекрытий из IFC",
+          "want": "ifcopenshell",
+          "lang": "python",
+          "got": "ifcopenshell",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.632,
+          "bytes": 360,
+          "catalog_ms": 14.899,
+          "packages": [
+            "python/ifcopenshell"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Пересчитай погрешность косвенного измерения силы в Python",
+          "want": "uncertainties",
+          "lang": "python",
+          "got": "uncertainties",
+          "language": "python",
+          "ok": true,
+          "help_ms": 4.223,
+          "bytes": 376,
+          "catalog_ms": 4.37,
+          "packages": [
+            "python/uncertainties"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Пересчитай кПа в МПа и проверь размерность",
+          "want": "pint",
+          "lang": "python",
+          "got": "pint",
+          "language": "python",
+          "ok": true,
+          "help_ms": 7.464,
+          "bytes": 380,
+          "catalog_ms": 13.49,
+          "packages": [
+            "python/pint"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Сверни 6 ГБ CSV в суммы по маркам с малым расходом памяти",
+          "want": "polars duckdb",
+          "lang": "python",
+          "got": "polars",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.243,
+          "bytes": 385,
+          "catalog_ms": 18.059,
+          "packages": [
+            "python/polars",
+            "python/duckdb",
+            "node/papaparse"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Parse XML with namespaces and an XPath predicate in Python",
+          "want": "lxml",
+          "lang": "python",
+          "got": "lxml",
+          "language": "python",
+          "ok": true,
+          "help_ms": 4.624,
+          "bytes": 341,
+          "catalog_ms": 4.129,
+          "packages": [
+            "python/lxml",
+            "python/tree-sitter-python"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Вычисли собственные значения матрицы в Python",
+          "want": "numpy scipy",
+          "lang": "python",
+          "got": "numpy",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.134,
+          "bytes": 384,
+          "catalog_ms": 4.549,
+          "packages": [
+            "python/numpy",
+            "python/scipy"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Запусти проверку типов в .tsx без сборки",
+          "want": "typescript",
+          "got": "typescript",
+          "language": "bun",
+          "ok": true,
+          "help_ms": 9.901,
+          "bytes": 435,
+          "catalog_ms": 5.154,
+          "packages": [
+            "bun/typescript"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "В TypeScript проверь корректность округления для цены в долях копейки",
+          "want": "decimal.js",
+          "lang": "bun",
+          "got": "decimal.js",
+          "language": "bun",
+          "ok": true,
+          "help_ms": 7.294,
+          "bytes": 426,
+          "catalog_ms": 4.544,
+          "packages": [
+            "bun/decimal.js"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Прочесть значения YAML в Bun",
+          "want": "yaml",
+          "lang": "bun",
+          "got": "yaml",
+          "language": "bun",
+          "ok": true,
+          "help_ms": 16.218,
+          "bytes": 339,
+          "catalog_ms": 8.416,
+          "packages": [
+            "bun/yaml"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Parse a CSV with quoted newlines and headers in Node.js",
+          "want": "papaparse csv-parse",
+          "lang": "node",
+          "got": "papaparse",
+          "language": "node",
+          "ok": true,
+          "help_ms": 6.122,
+          "bytes": 398,
+          "catalog_ms": 6.779,
+          "packages": [
+            "node/papaparse",
+            "node/csv-parse",
+            "node/csv-stringify"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "В Node.js найти различия между JSON-документами",
+          "want": "jsondiffpatch",
+          "lang": "node",
+          "got": "jsondiffpatch",
+          "language": "node",
+          "ok": true,
+          "help_ms": 6.763,
+          "bytes": 404,
+          "catalog_ms": 6.302,
+          "packages": [
+            "node/jsondiffpatch"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Построй дерево AST из JSX в Node",
+          "want": "@babel/parser",
+          "lang": "node",
+          "got": "@babel/parser",
+          "language": "node",
+          "ok": true,
+          "help_ms": 6.716,
+          "bytes": 396,
+          "catalog_ms": 5.456,
+          "packages": [
+            "node/@babel/parser",
+            "node/acorn",
+            "node/typescript"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Use a PowerShell cmdlet to show worksheets in accounts.xlsx",
+          "want": "ImportExcel",
+          "lang": "powershell",
+          "got": "ImportExcel",
+          "language": "powershell",
+          "ok": true,
+          "help_ms": 3.026,
+          "bytes": 514,
+          "catalog_ms": 2.703,
+          "packages": [
+            "powershell/ImportExcel"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Найди ошибки в .ps1 без его запуска",
+          "want": "PSScriptAnalyzer",
+          "lang": "powershell",
+          "got": "PSScriptAnalyzer",
+          "language": "powershell",
+          "ok": true,
+          "help_ms": 2.47,
+          "bytes": 433,
+          "catalog_ms": 15.381,
+          "packages": [
+            "powershell/PSScriptAnalyzer"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Найти установленные службы командлетом Get-Service через PowerShell",
+          "want": "@powershell",
+          "got": "@powershell",
+          "language": "powershell",
+          "ok": true,
+          "help_ms": 0.836,
+          "bytes": 243
+        },
+        {
+          "query": "Сумма 2 и 9 в Python. Никаких зависимостей",
+          "want": "@python",
+          "got": "@python",
+          "language": "python",
+          "ok": true,
+          "help_ms": 0.616,
+          "bytes": 294
+        },
+        {
+          "query": "В Node.js прочти маленький объект JSON из строки",
+          "want": "@node",
+          "got": "@node",
+          "language": "node",
+          "ok": true,
+          "help_ms": 1.38,
+          "bytes": 227
+        },
+        {
+          "query": "В Python конвертируй словарь в обычный JSON без сторонних модулей",
+          "want": "@python",
+          "got": "@python",
+          "language": "python",
+          "ok": true,
+          "help_ms": 0.326,
+          "bytes": 244
+        },
+        {
+          "query": "Рассчитай SHA-256 по файлу firmware.bin без внешних программ",
+          "want": "@node",
+          "got": "@node",
+          "language": "node",
+          "ok": true,
+          "help_ms": 0.554,
+          "bytes": 140
+        },
+        {
+          "query": "Убери дубли в файле через правку исходника data_reader.ts",
+          "want": "@apply_patch",
+          "got": "@apply_patch",
+          "ok": true,
+          "help_ms": 0.115,
+          "bytes": 312
+        },
+        {
+          "query": "Выполни скрипт convert.ps1 с позиционным параметром",
+          "want": "@script_path",
+          "got": "@script_path",
+          "ok": true,
+          "help_ms": 0.371,
+          "bytes": 258
+        },
+        {
+          "query": "Сравни пару Excel таблиц по ключу \"код\"",
+          "want": "@table.diff",
+          "got": "@table.diff",
+          "ok": true,
+          "help_ms": 0.48,
+          "bytes": 315
+        },
+        {
+          "query": "Получить текст страницы 7 из pdf",
+          "want": "@document.read",
+          "got": "@document.read",
+          "ok": true,
+          "help_ms": 0.82,
+          "bytes": 212
+        },
+        {
+          "query": "Проверить сумму по группам SQL",
+          "want": "@query",
+          "got": "@query",
+          "ok": true,
+          "help_ms": 0.529,
+          "bytes": 446
+        }
+      ]
+    }
+  ],
+  "candidate": [
+    {
+      "version": "1.0.31",
+      "engine": "native-984869f43ddc2d38",
+      "sha": "11b25025971b68552ce9daf72db7fab2c6bfcc7f92e446e6089057a4b96f62c6",
+      "summary": {
+        "tasks": 60,
+        "help": 60,
+        "libraries": 45,
+        "top1": 45,
+        "top3": 45
+      },
+      "records": [
+        {
+          "query": "Найти похожие названия позиций с опечатками",
+          "want": "rapidfuzz",
+          "lang": "python",
+          "got": "rapidfuzz",
+          "language": "python",
+          "ok": true,
+          "help_ms": 64.926,
+          "bytes": 391,
+          "catalog_ms": 33.254,
+          "packages": [
+            "python/rapidfuzz",
+            "node/fast-fuzzy",
+            "node/fuse.js"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Проверить пересечение многоугольников и площадь",
+          "want": "shapely",
+          "lang": "python",
+          "got": "shapely",
+          "language": "python",
+          "ok": true,
+          "help_ms": 7.377,
+          "bytes": 391,
+          "catalog_ms": 21.201,
+          "packages": [
+            "python/shapely",
+            "node/polygon-clipping",
+            "node/@flatten-js/core"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Вычислить кратчайший путь во взвешенном графе",
+          "want": "networkx",
+          "lang": "python",
+          "got": "networkx",
+          "language": "python",
+          "ok": true,
+          "help_ms": 11.41,
+          "bytes": 372,
+          "catalog_ms": 22.371,
+          "packages": [
+            "python/networkx",
+            "node/@dagrejs/graphlib",
+            "bun/@dagrejs/graphlib"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Прочитать XLSX с формулами и стилями",
+          "want": "openpyxl",
+          "lang": "python",
+          "got": "openpyxl",
+          "language": "python",
+          "ok": true,
+          "help_ms": 9.595,
+          "bytes": 392,
+          "catalog_ms": 23.536,
+          "packages": [
+            "python/openpyxl",
+            "powershell/ImportExcel",
+            "python/python-calamine"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Посчитать сводные суммы по большому Parquet",
+          "want": "duckdb polars",
+          "lang": "python",
+          "got": "polars",
+          "language": "python",
+          "ok": true,
+          "help_ms": 7.652,
+          "bytes": 385,
+          "catalog_ms": 17.964,
+          "packages": [
+            "python/polars",
+            "python/duckdb",
+            "python/pyarrow"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Извлечь координаты слов на странице PDF",
+          "want": "pymupdf pdfplumber",
+          "lang": "python",
+          "got": "pdfplumber",
+          "language": "python",
+          "ok": true,
+          "help_ms": 6.47,
+          "bytes": 404,
+          "catalog_ms": 17.692,
+          "packages": [
+            "python/pdfplumber",
+            "python/pymupdf",
+            "python/pypdf"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Разобрать документ XML с XPath",
+          "want": "lxml",
+          "lang": "python",
+          "got": "lxml",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.292,
+          "bytes": 341,
+          "catalog_ms": 16.99,
+          "packages": [
+            "python/lxml",
+            "node/fast-xml-parser",
+            "node/@xmldom/xmldom"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Перевести миллиметры в метры с контролем единиц измерения",
+          "want": "pint",
+          "lang": "python",
+          "got": "pint",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.066,
+          "bytes": 380,
+          "catalog_ms": 18.777,
+          "packages": [
+            "python/pint"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Построить разреженную матрицу и решить систему уравнений",
+          "want": "scipy",
+          "lang": "python",
+          "got": "scipy",
+          "language": "python",
+          "ok": true,
+          "help_ms": 7.143,
+          "bytes": 387,
+          "catalog_ms": 19.853,
+          "packages": [
+            "python/scipy",
+            "python/numpy",
+            "bun/ml-matrix"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Объединить таблицы по ключу в SQL",
+          "want": "@query",
+          "lang": "",
+          "got": "@query",
+          "ok": true,
+          "help_ms": 0.854,
+          "bytes": 406
+        },
+        {
+          "query": "Прочитать таблицу из скана",
+          "want": "@document.read",
+          "lang": "",
+          "got": "@document.read",
+          "ok": true,
+          "help_ms": 1.405,
+          "bytes": 269
+        },
+        {
+          "query": "Изменить ширину изображения с прозрачностью",
+          "want": "pillow",
+          "lang": "python",
+          "got": "pillow",
+          "language": "python",
+          "ok": true,
+          "help_ms": 7.728,
+          "bytes": 406,
+          "catalog_ms": 19.043,
+          "packages": [
+            "python/pillow",
+            "python/imageio",
+            "node/pngjs"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Проверить TypeScript на ошибки типов",
+          "want": "typescript",
+          "lang": "",
+          "got": "typescript",
+          "language": "bun",
+          "ok": true,
+          "help_ms": 9.738,
+          "bytes": 435,
+          "catalog_ms": 7.731,
+          "packages": [
+            "bun/typescript"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Получить список процессов Windows с помощью командлета",
+          "want": "@powershell",
+          "lang": "",
+          "got": "@powershell",
+          "language": "powershell",
+          "ok": true,
+          "help_ms": 0.685,
+          "bytes": 243
+        },
+        {
+          "query": "Распарсить YAML в PowerShell",
+          "want": "powershell-yaml",
+          "lang": "powershell",
+          "got": "powershell-yaml",
+          "language": "powershell",
+          "ok": true,
+          "help_ms": 3.034,
+          "bytes": 391,
+          "catalog_ms": 2.746,
+          "packages": [
+            "powershell/powershell-yaml"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Разобрать дерево исходника JavaScript в Node",
+          "want": "@babel/parser acorn",
+          "lang": "node",
+          "got": "@babel/parser",
+          "language": "node",
+          "ok": true,
+          "help_ms": 8.366,
+          "bytes": 396,
+          "catalog_ms": 7.411,
+          "packages": [
+            "node/@babel/parser",
+            "node/acorn",
+            "node/typescript"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Проверить JSON по схеме без генерации кода",
+          "want": "ajv",
+          "lang": "",
+          "got": "ajv",
+          "language": "node",
+          "ok": true,
+          "help_ms": 23.364,
+          "bytes": 363,
+          "catalog_ms": 19.838,
+          "packages": [
+            "node/ajv",
+            "python/pydantic",
+            "python/ijson"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Разобрать DXF и получить длину полилинии",
+          "want": "ezdxf",
+          "lang": "python",
+          "got": "ezdxf",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.097,
+          "bytes": 333,
+          "catalog_ms": 16.907,
+          "packages": [
+            "python/ezdxf",
+            "node/dxf-parser",
+            "bun/dxf-parser"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Открыть STEP и получить объём детали",
+          "want": "cadquery-ocp-novtk",
+          "lang": "python",
+          "got": "cadquery-ocp-novtk",
+          "language": "python",
+          "ok": true,
+          "help_ms": 6.938,
+          "bytes": 353,
+          "catalog_ms": 19.197,
+          "packages": [
+            "python/cadquery-ocp-novtk"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Рассчитать контрольную сумму SHA256 файла",
+          "want": "@node",
+          "lang": "",
+          "got": "@node",
+          "language": "node",
+          "ok": true,
+          "help_ms": 1.355,
+          "bytes": 335
+        },
+        {
+          "query": "Извлеки текст второй страницы PDF",
+          "want": "@document.read",
+          "got": "@document.read",
+          "ok": true,
+          "help_ms": 0.826,
+          "bytes": 212
+        },
+        {
+          "query": "Проверь дубли в строках Excel по ключу",
+          "want": "@table.check",
+          "got": "@table.check",
+          "ok": true,
+          "help_ms": 0.518,
+          "bytes": 404
+        },
+        {
+          "query": "Сравни две таблицы по ключу",
+          "want": "@table.diff",
+          "got": "@table.diff",
+          "ok": true,
+          "help_ms": 0.668,
+          "bytes": 315
+        },
+        {
+          "query": "Извлечь логотипы из PDF в PNG",
+          "want": "pymupdf",
+          "lang": "python",
+          "got": "pymupdf",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.321,
+          "bytes": 363,
+          "catalog_ms": 17.698,
+          "packages": [
+            "python/pymupdf",
+            "python/pdfplumber",
+            "node/pngjs"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Вычисли номиналы элементов в символьной формуле",
+          "want": "sympy",
+          "lang": "python",
+          "got": "sympy",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.903,
+          "bytes": 358,
+          "catalog_ms": 16.036,
+          "packages": [
+            "python/sympy"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Определи назначение сигнала из базы CAN DBC",
+          "want": "cantools",
+          "lang": "python",
+          "got": "cantools",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.757,
+          "bytes": 376,
+          "catalog_ms": 16.799,
+          "packages": [
+            "python/cantools"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Прочитай обозначения компонентов KiCad",
+          "want": "kiutils",
+          "lang": "python",
+          "got": "kiutils",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.058,
+          "bytes": 351,
+          "catalog_ms": 16.085,
+          "packages": [
+            "python/kiutils"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Проверь данные испытаний в TDMS",
+          "want": "nptdms",
+          "lang": "python",
+          "got": "nptdms",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.637,
+          "bytes": 342,
+          "catalog_ms": 15.911,
+          "packages": [
+            "python/nptdms"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Проанализируй частотную характеристику фильтра по Touchstone",
+          "want": "scikit-rf",
+          "lang": "python",
+          "got": "scikit-rf",
+          "language": "python",
+          "ok": true,
+          "help_ms": 4.723,
+          "bytes": 355,
+          "catalog_ms": 13.097,
+          "packages": [
+            "python/scikit-rf"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Рассчитай устойчивость передаточной функции и построй диаграмму Боде",
+          "want": "control",
+          "lang": "python",
+          "got": "control",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.235,
+          "bytes": 412,
+          "catalog_ms": 13.08,
+          "packages": [
+            "python/control"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Проверь суммы с погрешностями измерений",
+          "want": "uncertainties",
+          "lang": "python",
+          "got": "uncertainties",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.769,
+          "bytes": 376,
+          "catalog_ms": 14.367,
+          "packages": [
+            "python/uncertainties"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Обрежь многоканальный TIFF без потери глубины",
+          "want": "tifffile",
+          "lang": "python",
+          "got": "tifffile",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.057,
+          "bytes": 383,
+          "catalog_ms": 15.562,
+          "packages": [
+            "python/tifffile",
+            "python/pillow"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Извлечь текст статьи из HTML на Node.js",
+          "want": "@mozilla/readability",
+          "lang": "node",
+          "got": "@mozilla/readability",
+          "language": "node",
+          "ok": true,
+          "help_ms": 7.18,
+          "bytes": 406,
+          "catalog_ms": 8.916,
+          "packages": [
+            "node/@mozilla/readability"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Определи расхождения двух PNG по пикселям в Bun",
+          "want": "pixelmatch",
+          "lang": "bun",
+          "got": "pixelmatch",
+          "language": "bun",
+          "ok": true,
+          "help_ms": 9.719,
+          "bytes": 390,
+          "catalog_ms": 5.303,
+          "packages": [
+            "bun/pixelmatch",
+            "bun/pngjs",
+            "bun/jpeg-js"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Распознать QR-код с изображения",
+          "want": "zxing-cpp jsqr",
+          "got": "zxing-cpp",
+          "language": "python",
+          "ok": true,
+          "help_ms": 3.882,
+          "bytes": 346,
+          "catalog_ms": 14.419,
+          "packages": [
+            "python/zxing-cpp",
+            "node/jsqr",
+            "python/pillow"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Сгенерировать QR с текстом заказа",
+          "want": "segno qrcode",
+          "got": "segno",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.871,
+          "bytes": 330,
+          "catalog_ms": 13.263,
+          "packages": [
+            "python/segno",
+            "node/qrcode",
+            "python/zxing-cpp"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Сравнить два JSON по ключам в Node.js",
+          "want": "jsondiffpatch",
+          "lang": "node",
+          "got": "jsondiffpatch",
+          "language": "node",
+          "ok": true,
+          "help_ms": 6.085,
+          "bytes": 404,
+          "catalog_ms": 6.144,
+          "packages": [
+            "node/jsondiffpatch"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Собрать новый XLSX в TypeScript",
+          "want": "write-excel-file",
+          "lang": "bun",
+          "got": "write-excel-file",
+          "language": "bun",
+          "ok": true,
+          "help_ms": 6.488,
+          "bytes": 465,
+          "catalog_ms": 5.472,
+          "packages": [
+            "bun/write-excel-file",
+            "bun/read-excel-file"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Вычислить сумму денег без ошибок округления в TypeScript",
+          "want": "decimal.js",
+          "lang": "bun",
+          "got": "decimal.js",
+          "language": "bun",
+          "ok": true,
+          "help_ms": 7.754,
+          "bytes": 426,
+          "catalog_ms": 6.469,
+          "packages": [
+            "bun/decimal.js"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Импортировать таблицу Excel через командлет",
+          "want": "ImportExcel",
+          "lang": "powershell",
+          "got": "ImportExcel",
+          "language": "powershell",
+          "ok": true,
+          "help_ms": 3.2,
+          "bytes": 514,
+          "catalog_ms": 2.333,
+          "packages": [
+            "powershell/ImportExcel"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Статический анализ скрипта PowerShell",
+          "want": "PSScriptAnalyzer",
+          "lang": "powershell",
+          "got": "PSScriptAnalyzer",
+          "language": "powershell",
+          "ok": true,
+          "help_ms": 2.604,
+          "bytes": 538,
+          "catalog_ms": 3.796,
+          "packages": [
+            "powershell/PSScriptAnalyzer"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Чтение INI в PowerShell",
+          "want": "PSIni",
+          "lang": "powershell",
+          "got": "PSIni",
+          "language": "powershell",
+          "ok": true,
+          "help_ms": 3.311,
+          "bytes": 385,
+          "catalog_ms": 2.487,
+          "packages": [
+            "powershell/PSIni"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Распаковать 7z средствами Python",
+          "want": "py7zr",
+          "lang": "python",
+          "got": "py7zr",
+          "language": "python",
+          "ok": true,
+          "help_ms": 4.053,
+          "bytes": 346,
+          "catalog_ms": 5.265,
+          "packages": [
+            "python/py7zr"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Получить размеры твердого тела IFC и атрибуты BIM",
+          "want": "ifcopenshell",
+          "lang": "python",
+          "got": "ifcopenshell",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.151,
+          "bytes": 360,
+          "catalog_ms": 15.08,
+          "packages": [
+            "python/ifcopenshell"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Read all messages from an Outlook MSG attachment",
+          "want": "msg-parser",
+          "lang": "python",
+          "got": "msg-parser",
+          "language": "python",
+          "ok": true,
+          "help_ms": 8.61,
+          "bytes": 355,
+          "catalog_ms": 12.862,
+          "packages": [
+            "python/msg-parser"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Decode the waveform from a WAV file in Python",
+          "want": "soundfile",
+          "lang": "python",
+          "got": "soundfile",
+          "language": "python",
+          "ok": true,
+          "help_ms": 3.718,
+          "bytes": 368,
+          "catalog_ms": 5.597,
+          "packages": [
+            "python/soundfile",
+            "python/av"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Разобрать дерево синтаксиса C++",
+          "want": "tree-sitter-cpp",
+          "lang": "python",
+          "got": "tree-sitter-cpp",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.065,
+          "bytes": 408,
+          "catalog_ms": 13.966,
+          "packages": [
+            "python/tree-sitter-cpp"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Извлечь свойства CAD-модели из файла STL",
+          "want": "trimesh",
+          "lang": "python",
+          "got": "trimesh",
+          "language": "python",
+          "ok": true,
+          "help_ms": 4.571,
+          "bytes": 384,
+          "catalog_ms": 16.098,
+          "packages": [
+            "python/trimesh",
+            "python/meshio"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Преобразовать таблицу Parquet в Arrow",
+          "want": "pyarrow",
+          "lang": "python",
+          "got": "pyarrow",
+          "language": "python",
+          "ok": true,
+          "help_ms": 6.045,
+          "bytes": 347,
+          "catalog_ms": 15.483,
+          "packages": [
+            "python/pyarrow",
+            "python/polars",
+            "python/duckdb"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Read Excel in Bun",
+          "want": "read-excel-file",
+          "lang": "bun",
+          "got": "read-excel-file",
+          "language": "bun",
+          "ok": true,
+          "help_ms": 6.036,
+          "bytes": 428,
+          "catalog_ms": 8.951,
+          "packages": [
+            "bun/read-excel-file",
+            "bun/arquero"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Быстро разобрать CSV в Node.js с заголовками",
+          "want": "papaparse csv-parse",
+          "lang": "node",
+          "got": "papaparse",
+          "language": "node",
+          "ok": true,
+          "help_ms": 11.231,
+          "bytes": 398,
+          "catalog_ms": 9.022,
+          "packages": [
+            "node/papaparse",
+            "node/csv-parse",
+            "node/d3-dsv"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Построчно разобрать огромный JSON без загрузки в память",
+          "want": "ijson",
+          "lang": "python",
+          "got": "ijson",
+          "language": "python",
+          "ok": true,
+          "help_ms": 6.308,
+          "bytes": 351,
+          "catalog_ms": 22.054,
+          "packages": [
+            "python/ijson",
+            "python/polars"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Найти имя ветки Git",
+          "want": "@node",
+          "got": "@node",
+          "language": "node",
+          "ok": true,
+          "help_ms": 0.516,
+          "bytes": 287
+        },
+        {
+          "query": "Список активных служб командлетом Get-Service",
+          "want": "@powershell",
+          "got": "@powershell",
+          "language": "powershell",
+          "ok": true,
+          "help_ms": 0.424,
+          "bytes": 243
+        },
+        {
+          "query": "Переименуй переменную в файле logic.py",
+          "want": "@apply_patch",
+          "got": "@apply_patch",
+          "ok": true,
+          "help_ms": 0.099,
+          "bytes": 312
+        },
+        {
+          "query": "Запустить report.ts с параметрами",
+          "want": "@script_path",
+          "got": "@script_path",
+          "ok": true,
+          "help_ms": 0.428,
+          "bytes": 258
+        },
+        {
+          "query": "Одновременно запросить данные у двух MCP",
+          "want": "@code_mode",
+          "got": "@code_mode",
+          "ok": true,
+          "help_ms": 0.137,
+          "bytes": 340
+        },
+        {
+          "query": "Сравнить редакции документов PDF",
+          "want": "@document.diff",
+          "got": "@document.diff",
+          "ok": true,
+          "help_ms": 0.341,
+          "bytes": 288
+        },
+        {
+          "query": "Найти запись в актуальном индексе проекта",
+          "want": "@index.search",
+          "got": "@index.search",
+          "ok": true,
+          "help_ms": 0.301,
+          "bytes": 209
+        },
+        {
+          "query": "Сними время вызовов этого подключения",
+          "want": "@profile",
+          "got": "@profile",
+          "ok": true,
+          "help_ms": 0.871,
+          "bytes": 221
+        }
+      ]
+    },
+    {
+      "version": "1.0.31",
+      "engine": "native-984869f43ddc2d38",
+      "sha": "539cbefe50e60a47b2aa8f5c51d134f56fbee6a110d55b8e26f8d9293c042184",
+      "summary": {
+        "tasks": 36,
+        "help": 36,
+        "libraries": 26,
+        "top1": 26,
+        "top3": 26
+      },
+      "records": [
+        {
+          "query": "Подбери ближайшую марку провода из большой номенклатуры при ошибке в написании",
+          "want": "rapidfuzz",
+          "lang": "python",
+          "got": "rapidfuzz",
+          "language": "python",
+          "ok": true,
+          "help_ms": 52.558,
+          "bytes": 391,
+          "catalog_ms": 29.186,
+          "packages": [
+            "python/rapidfuzz",
+            "node/fast-fuzzy",
+            "node/fuse.js"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Вычисли сходство наименований по редакционному расстоянию",
+          "want": "rapidfuzz",
+          "lang": "python",
+          "got": "rapidfuzz",
+          "language": "python",
+          "ok": true,
+          "help_ms": 9.068,
+          "bytes": 391,
+          "catalog_ms": 15.734,
+          "packages": [
+            "python/rapidfuzz",
+            "node/fast-fuzzy",
+            "node/fuse.js"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Вычисли пересекающуюся часть двух полигонов",
+          "want": "shapely",
+          "lang": "python",
+          "got": "shapely",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.464,
+          "bytes": 391,
+          "catalog_ms": 18.403,
+          "packages": [
+            "python/shapely",
+            "node/polygon-clipping",
+            "node/@flatten-js/core"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Find the shortest path through a directed graph in Python",
+          "want": "networkx",
+          "lang": "python",
+          "got": "networkx",
+          "language": "python",
+          "ok": true,
+          "help_ms": 8.116,
+          "bytes": 372,
+          "catalog_ms": 4.657,
+          "packages": [
+            "python/networkx"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Найди контуры плохо различимых деталей на фотографии",
+          "want": "opencv-python-headless",
+          "lang": "python",
+          "got": "opencv-python-headless",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.422,
+          "bytes": 423,
+          "catalog_ms": 24.995,
+          "packages": [
+            "python/opencv-python-headless",
+            "python/pillow",
+            "python/imageio"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Считай QR с отсканированного листа",
+          "want": "zxing-cpp jsqr",
+          "got": "zxing-cpp",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.374,
+          "bytes": 346,
+          "catalog_ms": 16.352,
+          "packages": [
+            "python/zxing-cpp",
+            "node/jsqr",
+            "python/native-documents"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Выгрузи строки из бинарной книги .xlsb",
+          "want": "pyxlsb python-calamine",
+          "lang": "python",
+          "got": "pyxlsb",
+          "language": "python",
+          "ok": true,
+          "help_ms": 6.909,
+          "bytes": 359,
+          "catalog_ms": 17.284,
+          "packages": [
+            "python/pyxlsb",
+            "python/python-calamine"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Перепиши стиль заголовка в книге XLSX, формулы трогать нельзя",
+          "want": "openpyxl",
+          "lang": "python",
+          "got": "openpyxl",
+          "language": "python",
+          "ok": true,
+          "help_ms": 6.886,
+          "bytes": 392,
+          "catalog_ms": 18.847,
+          "packages": [
+            "python/openpyxl",
+            "powershell/ImportExcel",
+            "python/python-calamine"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Старый файл .xls надо прочесть в Python",
+          "want": "xlrd python-calamine",
+          "lang": "python",
+          "got": "python-calamine",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.684,
+          "bytes": 378,
+          "catalog_ms": 5.225,
+          "packages": [
+            "python/python-calamine",
+            "python/xlrd"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Прочитай таблицы с границами из многостраничного PDF",
+          "want": "pdfplumber",
+          "lang": "python",
+          "got": "pdfplumber",
+          "language": "python",
+          "ok": true,
+          "help_ms": 6.743,
+          "bytes": 404,
+          "catalog_ms": 16.474,
+          "packages": [
+            "python/pdfplumber",
+            "python/pymupdf",
+            "python/pypdf"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Поменяй местами страницы в PDF",
+          "want": "pypdf pikepdf pdf-lib",
+          "got": "pypdf",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.385,
+          "bytes": 373,
+          "catalog_ms": 13.451,
+          "packages": [
+            "python/pypdf",
+            "python/pikepdf",
+            "node/pdf-lib"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Посчитай площади всех полигонов на слоях .dxf",
+          "want": "ezdxf dxf-parser",
+          "got": "ezdxf",
+          "language": "python",
+          "ok": true,
+          "help_ms": 6.402,
+          "bytes": 333,
+          "catalog_ms": 16.186,
+          "packages": [
+            "python/ezdxf",
+            "node/dxf-parser",
+            "python/shapely"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Получи сечения и свойства перекрытий из IFC",
+          "want": "ifcopenshell",
+          "lang": "python",
+          "got": "ifcopenshell",
+          "language": "python",
+          "ok": true,
+          "help_ms": 4.836,
+          "bytes": 360,
+          "catalog_ms": 13.641,
+          "packages": [
+            "python/ifcopenshell"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Пересчитай погрешность косвенного измерения силы в Python",
+          "want": "uncertainties",
+          "lang": "python",
+          "got": "uncertainties",
+          "language": "python",
+          "ok": true,
+          "help_ms": 5.546,
+          "bytes": 376,
+          "catalog_ms": 5.029,
+          "packages": [
+            "python/uncertainties"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Пересчитай кПа в МПа и проверь размерность",
+          "want": "pint",
+          "lang": "python",
+          "got": "pint",
+          "language": "python",
+          "ok": true,
+          "help_ms": 6.756,
+          "bytes": 380,
+          "catalog_ms": 13.771,
+          "packages": [
+            "python/pint"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Сверни 6 ГБ CSV в суммы по маркам с малым расходом памяти",
+          "want": "polars duckdb",
+          "lang": "python",
+          "got": "polars",
+          "language": "python",
+          "ok": true,
+          "help_ms": 6.18,
+          "bytes": 385,
+          "catalog_ms": 17.802,
+          "packages": [
+            "python/polars",
+            "python/duckdb",
+            "node/papaparse"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Parse XML with namespaces and an XPath predicate in Python",
+          "want": "lxml",
+          "lang": "python",
+          "got": "lxml",
+          "language": "python",
+          "ok": true,
+          "help_ms": 7.742,
+          "bytes": 341,
+          "catalog_ms": 5.149,
+          "packages": [
+            "python/lxml",
+            "python/tree-sitter-python"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Вычисли собственные значения матрицы в Python",
+          "want": "numpy scipy",
+          "lang": "python",
+          "got": "numpy",
+          "language": "python",
+          "ok": true,
+          "help_ms": 8.512,
+          "bytes": 384,
+          "catalog_ms": 4.259,
+          "packages": [
+            "python/numpy",
+            "python/scipy"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Запусти проверку типов в .tsx без сборки",
+          "want": "typescript",
+          "got": "typescript",
+          "language": "bun",
+          "ok": true,
+          "help_ms": 10.195,
+          "bytes": 435,
+          "catalog_ms": 6.869,
+          "packages": [
+            "bun/typescript"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "В TypeScript проверь корректность округления для цены в долях копейки",
+          "want": "decimal.js",
+          "lang": "bun",
+          "got": "decimal.js",
+          "language": "bun",
+          "ok": true,
+          "help_ms": 9.782,
+          "bytes": 426,
+          "catalog_ms": 7.143,
+          "packages": [
+            "bun/decimal.js"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Прочесть значения YAML в Bun",
+          "want": "yaml",
+          "lang": "bun",
+          "got": "yaml",
+          "language": "bun",
+          "ok": true,
+          "help_ms": 12.366,
+          "bytes": 339,
+          "catalog_ms": 7.026,
+          "packages": [
+            "bun/yaml"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Parse a CSV with quoted newlines and headers in Node.js",
+          "want": "papaparse csv-parse",
+          "lang": "node",
+          "got": "papaparse",
+          "language": "node",
+          "ok": true,
+          "help_ms": 8.201,
+          "bytes": 398,
+          "catalog_ms": 6.194,
+          "packages": [
+            "node/papaparse",
+            "node/csv-parse",
+            "node/csv-stringify"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "В Node.js найти различия между JSON-документами",
+          "want": "jsondiffpatch",
+          "lang": "node",
+          "got": "jsondiffpatch",
+          "language": "node",
+          "ok": true,
+          "help_ms": 9.984,
+          "bytes": 404,
+          "catalog_ms": 7.311,
+          "packages": [
+            "node/jsondiffpatch"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Построй дерево AST из JSX в Node",
+          "want": "@babel/parser",
+          "lang": "node",
+          "got": "@babel/parser",
+          "language": "node",
+          "ok": true,
+          "help_ms": 8.097,
+          "bytes": 396,
+          "catalog_ms": 7.099,
+          "packages": [
+            "node/@babel/parser",
+            "node/acorn",
+            "node/typescript"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Use a PowerShell cmdlet to show worksheets in accounts.xlsx",
+          "want": "ImportExcel",
+          "lang": "powershell",
+          "got": "ImportExcel",
+          "language": "powershell",
+          "ok": true,
+          "help_ms": 3.685,
+          "bytes": 514,
+          "catalog_ms": 2.676,
+          "packages": [
+            "powershell/ImportExcel"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Найди ошибки в .ps1 без его запуска",
+          "want": "PSScriptAnalyzer",
+          "lang": "powershell",
+          "got": "PSScriptAnalyzer",
+          "language": "powershell",
+          "ok": true,
+          "help_ms": 4.119,
+          "bytes": 433,
+          "catalog_ms": 14.977,
+          "packages": [
+            "powershell/PSScriptAnalyzer"
+          ],
+          "top1": true,
+          "top3": true
+        },
+        {
+          "query": "Найти установленные службы командлетом Get-Service через PowerShell",
+          "want": "@powershell",
+          "got": "@powershell",
+          "language": "powershell",
+          "ok": true,
+          "help_ms": 0.693,
+          "bytes": 243
+        },
+        {
+          "query": "Сумма 2 и 9 в Python. Никаких зависимостей",
+          "want": "@python",
+          "got": "@python",
+          "language": "python",
+          "ok": true,
+          "help_ms": 0.653,
+          "bytes": 294
+        },
+        {
+          "query": "В Node.js прочти маленький объект JSON из строки",
+          "want": "@node",
+          "got": "@node",
+          "language": "node",
+          "ok": true,
+          "help_ms": 0.966,
+          "bytes": 227
+        },
+        {
+          "query": "В Python конвертируй словарь в обычный JSON без сторонних модулей",
+          "want": "@python",
+          "got": "@python",
+          "language": "python",
+          "ok": true,
+          "help_ms": 0.214,
+          "bytes": 244
+        },
+        {
+          "query": "Рассчитай SHA-256 по файлу firmware.bin без внешних программ",
+          "want": "@node",
+          "got": "@node",
+          "language": "node",
+          "ok": true,
+          "help_ms": 0.171,
+          "bytes": 140
+        },
+        {
+          "query": "Убери дубли в файле через правку исходника data_reader.ts",
+          "want": "@apply_patch",
+          "got": "@apply_patch",
+          "ok": true,
+          "help_ms": 0.055,
+          "bytes": 312
+        },
+        {
+          "query": "Выполни скрипт convert.ps1 с позиционным параметром",
+          "want": "@script_path",
+          "got": "@script_path",
+          "ok": true,
+          "help_ms": 0.192,
+          "bytes": 258
+        },
+        {
+          "query": "Сравни пару Excel таблиц по ключу \"код\"",
+          "want": "@table.diff",
+          "got": "@table.diff",
+          "ok": true,
+          "help_ms": 0.364,
+          "bytes": 315
+        },
+        {
+          "query": "Получить текст страницы 7 из pdf",
+          "want": "@document.read",
+          "got": "@document.read",
+          "ok": true,
+          "help_ms": 0.721,
+          "bytes": 212
+        },
+        {
+          "query": "Проверить сумму по группам SQL",
+          "want": "@query",
+          "got": "@query",
+          "ok": true,
+          "help_ms": 0.444,
+          "bytes": 446
+        }
+      ]
+    }
+  ]
+}

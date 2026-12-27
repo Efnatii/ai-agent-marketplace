@@ -1,8 +1,12 @@
 # Native и Code Mode для Windows
 
-**Native 1.0.30 объединяет локальные языки, анализ документов и повторяемые расчёты.** В Codex выберите «Inline запуск кода» либо одну из команд ниже. Независимые чтения и передачу результата между MCP координирует штатный Code Mode клиента.
+**Native 1.0.31 объединяет локальные языки, анализ документов и повторяемые расчёты.** В Codex выберите «Inline запуск кода» либо одну из команд ниже. Независимые чтения и передачу результата между MCP координирует штатный Code Mode клиента.
 
-[Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture.md) · [Испытания 1.0.30](../../tests/native-code-mode/kit/docs/release-1.0.30.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md) · [Воспроизведение](verification-1.0.30.md)
+[Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture.md) · [Испытания 1.0.31](../../tests/native-code-mode/kit/docs/release-1.0.31.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md) · [Воспроизведение](verification-1.0.31.md)
+
+## Как найти и подключить недостающий пакет
+
+Начните с `$native-find` и опишите задачу. Если библиотека доступна, используйте её сразу. Если отсутствует, `$native-install` проверит выбранную поставку. Для Code Mode доступна проверка с условной установкой через `flow.ensure`. [Условия, результаты и воспроизведение 1.0.31](verification-1.0.31.md).
 
 ## Как Native выбирает инструмент в 1.0.30
 

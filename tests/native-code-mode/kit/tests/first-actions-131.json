@@ -1,0 +1,111 @@
+[
+  {
+    "case": "books",
+    "lang": "python",
+    "want": "openpyxl",
+    "queries": [
+      {
+        "title": "Выбрать установку openpyxl",
+        "op": "help",
+        "inputs": {
+          "query": "библиотека openpyxl для работы с XLSX формулы объединения стили чтение запись",
+          "language": "python"
+        }
+      }
+    ],
+    "key": "191e750f3d073da9f949b716d74ef8b18a3202cf5178b761a2683f1d766c611e",
+    "second": {
+      "title": "Проверить установку openpyxl",
+      "op": "catalog",
+      "catalog": {
+        "query": "openpyxl",
+        "language": "python",
+        "manager": true
+      }
+    },
+    "secondKey": "427bede065866fc3d64961ea19d73ff57788d7fc58ecba11d1248b1d36d94b5b"
+  },
+  {
+    "case": "cells",
+    "lang": "powershell",
+    "want": "ImportExcel",
+    "queries": [
+      {
+        "title": "Уточнить операцию для обхода Excel-файлов",
+        "op": "help",
+        "inputs": {
+          "query": "PowerShell: пройти по 300 файлам xlsx без Excel, вывести имена листов и адреса таблиц (ListObjects). Нужна установка библиотеки ImportExcel из локальной поставки"
+        }
+      },
+      {
+        "title": "Найти библиотеку для чтения Excel",
+        "catalog": {
+          "query": "Excel xlsx read worksheets tables ImportExcel",
+          "language": "powershell"
+        }
+      }
+    ],
+    "key": "05b2f54b9a9d8745e5033504ec082fb3176ab0a1d30720bb7d1e86ca334cb73b",
+    "second": {
+      "title": "Проверить установку ImportExcel через менеджер",
+      "catalog": {
+        "query": "ImportExcel",
+        "language": "powershell",
+        "manager": true
+      }
+    },
+    "secondKey": "7c1b23d634efb395ebc3b028b549f423bc2b0bda5b08b24940bb7265e4e2f42b"
+  },
+  {
+    "case": "csv",
+    "lang": "node",
+    "want": "papaparse",
+    "queries": [
+      {
+        "title": "Проверить CSV от поставщика с многострочными полями",
+        "op": "help",
+        "inputs": {
+          "query": "проверить CSV многострочные поля кавычки экранирование разделители найти лишние столбцы",
+          "language": "node"
+        }
+      }
+    ],
+    "key": "7a188c519656ac4a0887a6050f112af8f06ef6be80b1f275f5b36d3bf02b4d2e",
+    "second": {
+      "title": "Найти papaparse в каталоге и проверить менеджер",
+      "catalog": {
+        "query": "papaparse",
+        "language": "node",
+        "limit": 5,
+        "manager": true
+      }
+    },
+    "secondKey": "8ceba261c57cc888c1e89a87e392c1713e40e793f6f495d76c1766b87b06a7ba"
+  },
+  {
+    "case": "round",
+    "lang": "bun",
+    "want": "decimal.js",
+    "queries": [
+      {
+        "title": "Выбрать библиотеку для десятичных расчётов в Bun",
+        "op": "help",
+        "inputs": {
+          "query": "десятичные расчёты деньги округление 36 значащих цифр Bun TypeScript",
+          "language": "bun"
+        }
+      }
+    ],
+    "key": "9dd031b0457533a5053338e12ff4ac4e9a4816fa3db8f1097b524634cee8d569",
+    "second": {
+      "title": "Проверить версию decimal.js",
+      "op": "catalog",
+      "catalog": {
+        "query": "decimal.js",
+        "language": "bun",
+        "manager": true
+      }
+    },
+    "secondKey": "8c8de5f0557d5af6fb3a00267967aceb92922b73a752a23521a1916b055d4cb5"
+  }
+]

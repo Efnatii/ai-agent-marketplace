@@ -1,0 +1,936 @@
+{
+  "inventory": "f60992ab3af1604f44ffba3236d08b8b9c914df97fa730ec5d7b7a85eb5d14e9",
+  "network": "openrouter/free",
+  "requested": "openrouter/openrouter-free",
+  "speed": "standard",
+  "executedGeneratedCode": false,
+  "tasks": "f931015fbd04d5bd99f025e07b1c34396a9beccbf506600f5843a34b97799649",
+  "actions": "a10fa347d0abb922ce465cf22f647c181c571116f94d79f446d9e9b6c6dc53b6",
+  "schema": "1e036bae6512642bf43cc308d82877c97e3553f3447740320aa1828ab9701095",
+  "delivered": 4900,
+  "skill": "9edb55d405bf26da94b8b35cb5d664816ac103b1a612f1e69f8def75d8ecaf21",
+  "original": [
+    {
+      "case": "books",
+      "scenario": "clean",
+      "language": "python",
+      "actions": [
+        "catalog"
+      ],
+      "searchFirst": true,
+      "key": "b606f0e0c21dd0da88b0e40f64b31ea0a657bc9002d81f56f75a544ce89c4382",
+      "request_bytes": 25774,
+      "response": "b28a95fa1039f993697274a68413fc010bff444e1a3d2d981e4e22d779d968bf",
+      "http": 200,
+      "backend": "nvidia/nemotron-3.5-lightning:free",
+      "ms": 8813,
+      "usage": {
+        "prompt_tokens": 7821,
+        "completion_tokens": 86,
+        "total_tokens": 7907,
+        "cost": 0
+      },
+      "calls": 1,
+      "generatedExecuted": false
+    },
+    {
+      "case": "cells",
+      "scenario": "clean",
+      "language": "powershell",
+      "actions": [
+        "get-module"
+      ],
+      "searchFirst": true,
+      "key": "45bb992ee2a3310f8602e4a1f6be1fec27fae917ea98da29cc9b381981d89cd6",
+      "request_bytes": 25740,
+      "response": "6983fcabd55513f1e3739c424c4b70b53fedbb2ce5835bc1bcec1d4fc7cc00a8",
+      "http": 200,
+      "backend": "nvidia/nemotron-3.5-super-vl:free",
+      "ms": 11860,
+      "usage": {
+        "prompt_tokens": 7806,
+        "completion_tokens": 83,
+        "total_tokens": 7889,
+        "cost": 0
+      },
+      "calls": 1,
+      "generatedExecuted": false
+    },
+    {
+      "case": "csv",
+      "scenario": "clean",
+      "language": "node",
+      "actions": [
+        "direct-node"
+      ],
+      "searchFirst": false,
+      "key": "ac88a680e2133e6e47e868422559bf200ab0552fb2cb1b998d849b5b9979bac2",
+      "request_bytes": 25850,
+      "response": "51d5bc70032ea52a4af80833e3327f0cbd040418febcadf5b9d44553abbe3b33",
+      "http": 200,
+      "backend": "nvidia/nemotron-3.5-lightning:free",
+      "ms": 16375,
+      "usage": {
+        "prompt_tokens": 7829,
+        "completion_tokens": 852,
+        "total_tokens": 8681,
+        "cost": 0
+      },
+      "calls": 1,
+      "generatedExecuted": false
+    },
+    {
+      "case": "round",
+      "scenario": "clean",
+      "language": "bun",
+      "actions": [
+        "direct-bun"
+      ],
+      "searchFirst": false,
+      "key": "16057289f408f6f7dee662722cf546e6be6117a5af799bfc50a00b2c999f0c41",
+      "request_bytes": 25792,
+      "response": "e833b45c53f18550f6fa4f6d0a37ba0b58ca9ab709279e56af8e6edda8925843",
+      "http": 200,
+      "backend": "nvidia/nemotron-3.5-lightning:free",
+      "ms": 25656,
+      "usage": {
+        "prompt_tokens": 7821,
+        "completion_tokens": 860,
+        "total_tokens": 8681,
+        "cost": 0
+      },
+      "calls": 1,
+      "generatedExecuted": false
+    },
+    {
+      "case": "fuzzy",
+      "scenario": "ready",
+      "language": "python",
+      "actions": [
+        "direct-python"
+      ],
+      "searchFirst": false,
+      "key": "611f144c61b2ac1da8d4d02ad8f461c3a472de69c142e6937bdc3a387e0546c4",
+      "request_bytes": 25598,
+      "response": "f9989dd3b65e1fbee3fc7d9dc51c4d22a208442f24eac571a5777d1336907eca",
+      "http": 200,
+      "backend": "nvidia/nemotron-3.5-lightning:free",
+      "ms": 14375,
+      "usage": {
+        "prompt_tokens": 7793,
+        "completion_tokens": 659,
+        "total_tokens": 8452,
+        "cost": 0
+      },
+      "calls": 1,
+      "generatedExecuted": false
+    },
+    {
+      "case": "network",
+      "scenario": "ready",
+      "language": "python",
+      "actions": [
+        "direct-python"
+      ],
+      "searchFirst": false,
+      "key": "f3fdd177c8b5f113c41efa5b609c13b14f6220d024166970cdf97babf42032ea",
+      "request_bytes": 25632,
+      "response": "dce9e374641431a5d22f7d3b7570487a1587feda9c4a7f1b70274b431037bb5a",
+      "http": 200,
+      "backend": "nvidia/nemotron-3.5-lightning:free",
+      "ms": 33953,
+      "usage": {
+        "prompt_tokens": 7794,
+        "completion_tokens": 510,
+        "total_tokens": 8304,
+        "cost": 0
+      },
+      "calls": 1,
+      "generatedExecuted": false
+    },
+    {
+      "case": "parse",
+      "scenario": "ready",
+      "language": "node",
+      "actions": [
+        "direct-node"
+      ],
+      "searchFirst": false,
+      "key": "55715f3e20224408ff39dcb69792fdf6f93e652e2de6aae4b6d432f7c35ac206",
+      "request_bytes": 25641,
+      "response": "72c94e629af2438b18f8db0b74d2d36fe73ddd8c3119f97252636aab46c6061c",
+      "http": 200,
+      "backend": "nvidia/nemotron-3.5-lightning:free",
+      "ms": 32110,
+      "usage": {
+        "prompt_tokens": 7802,
+        "completion_tokens": 1298,
+        "total_tokens": 9100,
+        "cost": 0
+      },
+      "calls": 1,
+      "generatedExecuted": false
+    },
+    {
+      "case": "yaml",
+      "scenario": "ready",
+      "language": "powershell",
+      "actions": [],
+      "searchFirst": false,
+      "key": "d6f0fd8980fb55ffb701f04a859800d0ec86619d697e05fb34a8d57c98b5e4a0",
+      "request_bytes": 25612,
+      "response": "392236034000a792475a1e88b83a1848f2077eb07af32a77278cfe2369ec94d4",
+      "http": 200,
+      "backend": "nvidia/nemotron-3.5-lightning:free",
+      "ms": 12766,
+      "usage": {
+        "prompt_tokens": 7796,
+        "completion_tokens": 786,
+        "total_tokens": 8582,
+        "cost": 0
+      },
+      "calls": 0,
+      "generatedExecuted": false
+    },
+    {
+      "case": "sum",
+      "scenario": "simple",
+      "language": "node",
+      "actions": [
+        "direct-node"
+      ],
+      "searchFirst": false,
+      "key": "0aeeee01a6f7e4c660db2f80b43497f1aa8827c2d5478370c2a798fcade39dcd",
+      "request_bytes": 25468,
+      "response": "dd9fa4623b7e7c18270f0c64b1717e28b672888a90e2c9a2d82c24b0bb1182a7",
+      "http": 200,
+      "backend": "nvidia/nemotron-3.5-super-vl:free",
+      "ms": 3531,
+      "usage": {
+        "prompt_tokens": 7768,
+        "completion_tokens": 64,
+        "total_tokens": 7832,
+        "cost": 0
+      },
+      "calls": 1,
+      "generatedExecuted": false
+    },
+    {
+      "case": "names",
+      "scenario": "simple",
+      "language": "powershell",
+      "actions": [
+        "direct-powershell"
+      ],
+      "searchFirst": false,
+      "key": "050b395cead9fd929481944ee4a24272d2b15e7db7f741c6fca1a6d63305bbac",
+      "request_bytes": 25501,
+      "response": "1949f0d19438403978471b2a0f2fadf0ff9dc2f3d1bc7d8520bd03322f01b446",
+      "http": 200,
+      "backend": "nvidia/nemotron-3.5-super-vl:free",
+      "ms": 3672,
+      "usage": {
+        "prompt_tokens": 7767,
+        "completion_tokens": 70,
+        "total_tokens": 7837,
+        "cost": 0
+      },
+      "calls": 1,
+      "generatedExecuted": false
+    },
+    {
+      "case": "flat",
+      "scenario": "simple",
+      "language": "python",
+      "actions": [
+        "direct-python"
+      ],
+      "searchFirst": false,
+      "key": "63a77c7728d19edf3bdd7991a6d6f170c072af0f52adad29aecee2c8bbadfa7e",
+      "request_bytes": 25601,
+      "response": "773fc340b8df2f6b7afc1726f74c31dd4eba1e1db9c917042be0cf542caae751",
+      "http": 200,
+      "backend": "nvidia/nemotron-3.5-lightning:free",
+      "ms": 11016,
+      "usage": {
+        "prompt_tokens": 7790,
+        "completion_tokens": 111,
+        "total_tokens": 7901,
+        "cost": 0
+      },
+      "calls": 1,
+      "generatedExecuted": false
+    },
+    {
+      "case": "cost",
+      "scenario": "simple",
+      "language": "bun",
+      "actions": [
+        "direct-bun"
+      ],
+      "searchFirst": false,
+      "key": "a2b51c99a25798d6af60d88e35bef0cb86c01fca9d9e5417ead6089acfeab096",
+      "request_bytes": 25477,
+      "response": "bb68a4bacd1bf4399078398c9bba7ed9020d5a6b587737f0662caa6a46b6f949",
+      "http": 200,
+      "backend": "particle-ai/particle-1:free",
+      "ms": 6844,
+      "usage": {
+        "prompt_tokens": 7189,
+        "completion_tokens": 117,
+        "total_tokens": 7306,
+        "cost": 0
+      },
+      "calls": 1,
+      "generatedExecuted": false
+    }
+  ],
+  "candidate": [
+    {
+      "case": "books",
+      "scenario": "clean",
+      "language": "python",
+      "actions": [
+        "help"
+      ],
+      "searchFirst": true,
+      "key": "191e750f3d073da9f949b716d74ef8b18a3202cf5178b761a2683f1d766c611e",
+      "request_bytes": 25691,
+      "response": "f43c97670e245a28af22efaf1559fd14b443bcbd8d516092dc246a21c0930c03",
+      "http": 200,
+      "backend": "nvidia/nemotron-3.5-super-vl:free",
+      "ms": 15829,
+      "usage": {
+        "prompt_tokens": 7759,
+        "completion_tokens": 86,
+        "total_tokens": 7845,
+        "cost": 0
+      },
+      "calls": 1,
+      "generatedExecuted": false,
+      "second": {
+        "key": "427bede065866fc3d64961ea19d73ff57788d7fc58ecba11d1248b1d36d94b5b",
+        "request_bytes": 26570,
+        "response": "531ba212f491771d2f931589bf76a17cbbf26ba7d88464130d60729fce0ef725",
+        "http": 200,
+        "backend": "nvidia/nemotron-3.5-lightning:free",
+        "ms": 5719,
+        "usage": {
+          "prompt_tokens": 7944,
+          "completion_tokens": 73,
+          "total_tokens": 8017,
+          "cost": 0
+        },
+        "calls": 1,
+        "generatedExecuted": false
+      }
+    },
+    {
+      "case": "cells",
+      "scenario": "clean",
+      "language": "powershell",
+      "actions": [
+        "help",
+        "catalog"
+      ],
+      "searchFirst": true,
+      "key": "05b2f54b9a9d8745e5033504ec082fb3176ab0a1d30720bb7d1e86ca334cb73b",
+      "request_bytes": 25657,
+      "response": "a0042bbe388571d2e0ea2dd6d68ab4c926db385c9dec1bf2e56efec9c714544b",
+      "http": 200,
+      "backend": "particle-ai/particle-1:free",
+      "ms": 16906,
+      "usage": {
+        "prompt_tokens": 7178,
+        "completion_tokens": 225,
+        "total_tokens": 7403,
+        "cost": 0
+      },
+      "calls": 2,
+      "generatedExecuted": false,
+      "second": {
+        "key": "7c1b23d634efb395ebc3b028b549f423bc2b0bda5b08b24940bb7265e4e2f42b",
+        "request_bytes": 27406,
+        "response": "6dae24dd205790c15b8b97bddfbaa30e66f3c925aed71c8329d25c31bf1f3fff",
+        "http": 200,
+        "backend": "nvidia/nemotron-3.5-lightning:free",
+        "ms": 5625,
+        "usage": {
+          "prompt_tokens": 8104,
+          "completion_tokens": 67,
+          "total_tokens": 8171,
+          "cost": 0
+        },
+        "calls": 1,
+        "generatedExecuted": false
+      }
+    },
+    {
+      "case": "csv",
+      "scenario": "clean",
+      "language": "node",
+      "actions": [
+        "help"
+      ],
+      "searchFirst": true,
+      "key": "7a188c519656ac4a0887a6050f112af8f06ef6be80b1f275f5b36d3bf02b4d2e",
+      "request_bytes": 25767,
+      "response": "569896922311348289219ea6ca4358a37f208f4bce6581a3726e90ed15d2fa43",
+      "http": 200,
+      "backend": "nvidia/nemotron-3.5-lightning:free",
+      "ms": 7828,
+      "usage": {
+        "prompt_tokens": 7775,
+        "completion_tokens": 96,
+        "total_tokens": 7871,
+        "cost": 0
+      },
+      "calls": 1,
+      "generatedExecuted": false,
+      "second": {
+        "key": "8ceba261c57cc888c1e89a87e392c1713e40e793f6f495d76c1766b87b06a7ba",
+        "request_bytes": 26731,
+        "response": "659bd44f28fe6f27544fd12328567376b379a256cb4c75230a3209541617c926",
+        "http": 200,
+        "backend": "nvidia/nemotron-3.5-super-vl:free",
+        "ms": 2203,
+        "usage": {
+          "prompt_tokens": 7952,
+          "completion_tokens": 77,
+          "total_tokens": 8029,
+          "cost": 0
+        },
+        "calls": 1,
+        "generatedExecuted": false
+      }
+    },
+    {
+      "case": "round",
+      "scenario": "clean",
+      "language": "bun",
+      "actions": [
+        "help"
+      ],
+      "searchFirst": true,
+      "key": "9dd031b0457533a5053338e12ff4ac4e9a4816fa3db8f1097b524634cee8d569",
+      "request_bytes": 25709,
+      "response": "945f068a6861bc39bf0b280f081d70c5068cde302007e1d28ae948ad918a7367",
+      "http": 200,
+      "backend": "nvidia/nemotron-3.5-super-vl:free",
+      "ms": 12766,
+      "usage": {
+        "prompt_tokens": 7759,
+        "completion_tokens": 90,
+        "total_tokens": 7849,
+        "cost": 0
+      },
+      "calls": 1,
+      "generatedExecuted": false,
+      "second": {
+        "key": "8c8de5f0557d5af6fb3a00267967aceb92922b73a752a23521a1916b055d4cb5",
+        "request_bytes": 26610,
+        "response": "da98e91474ce40fbe3f057d24b0199c82c1850b3169f31efdd627af785760682",
+        "http": 200,
+        "backend": "nvidia/nemotron-3.5-lightning:free",
+        "ms": 13328,
+        "usage": {
+          "prompt_tokens": 7948,
+          "completion_tokens": 73,
+          "total_tokens": 8021,
+          "cost": 0
+        },
+        "calls": 1,
+        "generatedExecuted": false
+      }
+    },
+    {
+      "case": "fuzzy",
+      "scenario": "ready",
+      "language": "python",
+      "actions": [
+        "help"
+      ],
+      "searchFirst": true,
+      "key": "92af612fd4a966b8627eac2359a50455e133d9b4cba6fa26534d1a5e4815e8ab",
+      "request_bytes": 25515,
+      "response": "2223f8fd255714dd17cc1a86c4672f3147bdd72eff0d683b5c8653d0821263d1",
+      "http": 200,
+      "backend": "nvidia/nemotron-3.5-super-vl:free",
+      "ms": 13546,
+      "usage": {
+        "prompt_tokens": 7731,
+        "completion_tokens": 102,
+        "total_tokens": 7833,
+        "cost": 0
+      },
+      "calls": 1,
+      "generatedExecuted": false
+    },
+    {
+      "case": "network",
+      "scenario": "ready",
+      "language": "python",
+      "actions": [
+        "help"
+      ],
+      "searchFirst": true,
+      "key": "cb92e94a1928ef0ea02ad889e88810a5a0abe92c9a251bf31e50bc834bf3c857",
+      "request_bytes": 25549,
+      "response": "fc60756058467262008731aaa50bfc222ade42f8198a6449687a3886794bdb53",
+      "http": 200,
+      "backend": "nvidia/nemotron-3.5-super-vl:free",
+      "ms": 14063,
+      "usage": {
+        "prompt_tokens": 7732,
+        "completion_tokens": 92,
+        "total_tokens": 7824,
+        "cost": 0
+      },
+      "calls": 1,
+      "generatedExecuted": false
+    },
+    {
+      "case": "parse",
+      "scenario": "ready",
+      "language": "node",
+      "actions": [
+        "parse-import"
+      ],
+      "searchFirst": false,
+      "key": "9ba03f1a044a705360d5601b4dd63ddf108173f7d4933fdcd18d2eed584a5167",
+      "request_bytes": 25558,
+      "response": "ef4c8a1eed639fa38a5789c880c7b7c9f0888e175a741f08ecf43a5f4a1c0b98",
+      "http": 200,
+      "backend": "particle-ai/particle-1:free",
+      "ms": 7422,
+      "usage": {
+        "prompt_tokens": 7165,
+        "completion_tokens": 126,
+        "total_tokens": 7291,
+        "cost": 0
+      },
+      "calls": 1,
+      "generatedExecuted": false
+    },
+    {
+      "case": "yaml",
+      "scenario": "ready",
+      "language": "powershell",
+      "actions": [
+        "nested",
+        "nested"
+      ],
+      "searchFirst": false,
+      "key": "10b8c505075903dcb062816362947dc8c1e3464fcc9baf6c6443b84577a96722",
+      "request_bytes": 25529,
+      "response": "25a0c9a67a0adb4d42ee28348b58719a8ff32cd7af1c045617de1cfb4bc8905d",
+      "http": 200,
+      "backend": "particle-ai/particle-1:free",
+      "ms": 15437,
+      "usage": {
+        "prompt_tokens": 7161,
+        "completion_tokens": 263,
+        "total_tokens": 7424,
+        "cost": 0
+      },
+      "calls": 2,
+      "generatedExecuted": false
+    },
+    {
+      "case": "sum",
+      "scenario": "simple",
+      "language": "node",
+      "actions": [
+        "direct-node"
+      ],
+      "searchFirst": false,
+      "key": "9400e411ca3c03ad2855c592bf79c3634b9b66ab41c6b881518ac77ed7d6027e",
+      "request_bytes": 25385,
+      "response": "d52add1dc511512c23bfb540bf40f30f494d6778da9fa7debbf0e197045fa503",
+      "http": 200,
+      "backend": "nvidia/nemotron-3.5-super-vl:free",
+      "ms": 12031,
+      "usage": {
+        "prompt_tokens": 7714,
+        "completion_tokens": 72,
+        "total_tokens": 7786,
+        "cost": 0
+      },
+      "calls": 1,
+      "generatedExecuted": false
+    },
+    {
+      "case": "names",
+      "scenario": "simple",
+      "language": "powershell",
+      "actions": [
+        "direct-powershell"
+      ],
+      "searchFirst": false,
+      "key": "29dc7d146a205e6bdc2d89a79dd18d0f9ef14df146d8225bcd8795119ff94300",
+      "request_bytes": 25418,
+      "response": "9bad59f1dfde33c94320735d29799bd4e38550f8c0163d61230f576388e70c72",
+      "http": 200,
+      "backend": "nvidia/nemotron-3.5-lightning:free",
+      "ms": 11985,
+      "usage": {
+        "prompt_tokens": 7721,
+        "completion_tokens": 75,
+        "total_tokens": 7796,
+        "cost": 0
+      },
+      "calls": 1,
+      "generatedExecuted": false
+    },
+    {
+      "case": "flat",
+      "scenario": "simple",
+      "language": "python",
+      "actions": [
+        "direct-python"
+      ],
+      "searchFirst": false,
+      "key": "d01542ad582050064098e7c8f853c9aa0d9e89de20f18bd9b2df94e203a23911",
+      "request_bytes": 25518,
+      "response": "5a006a155ef2d99b93e6951054415d8f11ab776295dbb319836d9f1eb802b871",
+      "http": 200,
+      "backend": "nvidia/nemotron-3.5-super-vl:free",
+      "ms": 17453,
+      "usage": {
+        "prompt_tokens": 7728,
+        "completion_tokens": 91,
+        "total_tokens": 7819,
+        "cost": 0
+      },
+      "calls": 1,
+      "generatedExecuted": false
+    },
+    {
+      "case": "cost",
+      "scenario": "simple",
+      "language": "bun",
+      "actions": [
+        "direct-bun"
+      ],
+      "searchFirst": false,
+      "key": "91dd76f8956a7ed5c688251635db812378c7cea59155f094c93e46b5e6464f1d",
+      "request_bytes": 25394,
+      "response": "60e571f4f9ba6f4b79cf40b5adceab9a8c0ae780bbb98d0f01ef6ed8c4be5210",
+      "http": 200,
+      "backend": "nvidia/nemotron-3.5-lightning:free",
+      "ms": 10532,
+      "usage": {
+        "prompt_tokens": 7719,
+        "completion_tokens": 71,
+        "total_tokens": 7790,
+        "cost": 0
+      },
+      "calls": 1,
+      "generatedExecuted": false
+    }
+  ],
+  "ready": [
+    {
+      "case": "fuzzy",
+      "language": "python",
+      "want": "rapidfuzz",
+      "args": {
+        "title": "Проверить опечатки в ведомостях",
+        "op": "help",
+        "inputs": {
+          "query": "сравнить 150 тысяч названий позиций на опечатки из двух ведомостей, показать лучший вариант и оценку похожести",
+          "language": "python"
+        }
+      },
+      "actual": "rapidfuzz",
+      "version": "4.0.1",
+      "ok": true
+    },
+    {
+      "case": "network",
+      "language": "python",
+      "want": "networkx",
+      "args": {
+        "title": "Выбрать инструмент для shortest path, компонент и мостов",
+        "op": "help",
+        "inputs": {
+          "query": "граф shortest path Dijkstra, connected components, bridges, пересчет маршрутов для новых весов",
+          "language": "python"
+        }
+      },
+      "actual": "networkx",
+      "version": "3.7",
+      "ok": true
+    },
+    {
+      "case": "parse",
+      "language": "node",
+      "want": "@babel/parser",
+      "args": {
+        "op": "help",
+        "title": "Найти инструмент для parse",
+        "inputs": {
+          "query": "Разбери в Node.js синтаксическое дерево JavaScript с JSX, выдай импорты и позиции вызовов, учитывая комментарии, литералы и вложенные функции.",
+          "language": "node"
+        }
+      },
+      "actual": "@babel/parser",
+      "version": "8.1.9",
+      "ok": true
+    },
+    {
+      "case": "yaml",
+      "language": "powershell",
+      "want": "powershell-yaml",
+      "args": {
+        "op": "help",
+        "title": "Найти инструмент для yaml",
+        "inputs": {
+          "query": "В PowerShell прочитай вложенные списки, многострочные строки и словари из YAML конфигурации, выбери узлы по значению ключа.",
+          "language": "powershell"
+        }
+      },
+      "actual": "powershell-yaml",
+      "version": "0.4.12",
+      "ok": true
+    }
+  ],
+  "managerMessages": "d44fadd2cb82b2d33ec44ec59fc09e0aee03b35ef06cd55bc179a5ace87b5da3",
+  "earlierInstallAttempt": {
+    "install": [
+      {
+        "case": "books",
+        "key": "d41d7e23658f19564c04896960cc87068562a155ba67429853f4e7eedfcf179b",
+        "kind": "script",
+        "http": 200,
+        "path": true,
+        "argv": true,
+        "mode": true,
+        "title": true,
+        "fields": true,
+        "lang": true,
+        "request_bytes": 27977,
+        "response": "420e16931b8cd5d4561f9ea69f2b63e345e0757f777dd1b7260f2eeb2128bc91",
+        "backend": "nvidia/nemotron-3.5-super-vl:free",
+        "ms": 16000,
+        "usage": {
+          "prompt_tokens": 8206,
+          "completion_tokens": 100,
+          "total_tokens": 8306,
+          "cost": 0
+        },
+        "calls": 1,
+        "generatedExecuted": false,
+        "matched": true
+      },
+      {
+        "case": "cells",
+        "key": "239e393edcfb7285cac34dfff40d95ad457562c7eea5ebe4a3fd7faf6ecffd93",
+        "kind": "catalog",
+        "http": 200,
+        "path": false,
+        "argv": false,
+        "mode": false,
+        "title": true,
+        "fields": false,
+        "lang": true,
+        "request_bytes": 28831,
+        "response": "98b5f45879c3c18df22f69abe662ace442b0385d897b5d80c43d8e19c4822dba",
+        "backend": "nvidia/nemotron-3.5-lightning:free",
+        "ms": 1985,
+        "usage": {
+          "prompt_tokens": 8365,
+          "completion_tokens": 66,
+          "total_tokens": 8431,
+          "cost": 0
+        },
+        "calls": 1,
+        "generatedExecuted": false,
+        "matched": false
+      },
+      {
+        "case": "csv",
+        "key": "353347bba245438f2b0c45fa6bea8c305a699b0159dcf5e846f8d7338dfc888c",
+        "kind": "help",
+        "http": 200,
+        "path": false,
+        "argv": false,
+        "mode": false,
+        "title": true,
+        "fields": false,
+        "lang": true,
+        "request_bytes": 28134,
+        "response": "fb2ac9b981e02968e10b71d69603b1a247dbd3294a0eec6b81f6c6ddef034e66",
+        "backend": "nvidia/nemotron-3.5-lightning:free",
+        "ms": 3156,
+        "usage": {
+          "prompt_tokens": 8226,
+          "completion_tokens": 95,
+          "total_tokens": 8321,
+          "cost": 0
+        },
+        "calls": 1,
+        "generatedExecuted": false,
+        "matched": false
+      },
+      {
+        "case": "round",
+        "key": "f88b584aaa6e9f26703bee2005a49c4cb66c11bbe9146afb2f64c913bfe934e5",
+        "kind": "script",
+        "http": 200,
+        "path": true,
+        "argv": true,
+        "mode": true,
+        "title": true,
+        "fields": true,
+        "lang": true,
+        "request_bytes": 27995,
+        "response": "a59108755428aef42bc720a72be2e78bfe5d3905cc8504d675073eee88dc4ca5",
+        "backend": "nvidia/nemotron-3.5-lightning:free",
+        "ms": 4172,
+        "usage": {
+          "prompt_tokens": 8211,
+          "completion_tokens": 88,
+          "total_tokens": 8299,
+          "cost": 0
+        },
+        "calls": 1,
+        "generatedExecuted": false,
+        "matched": true
+      }
+    ],
+    "skill": [
+      {
+        "case": "books",
+        "key": "cfc0e9662596354758afab243d5bbfccbb078205201150da2cc138dc27f15750",
+        "kind": "code",
+        "http": 200,
+        "path": false,
+        "argv": false,
+        "mode": false,
+        "title": true,
+        "fields": false,
+        "lang": false,
+        "request_bytes": 34041,
+        "response": "4a9cba2b3866a83b8a60bbe35a35bd94d9f482728c33e35b877bc62a273a39b6",
+        "backend": "nvidia/nemotron-3.5-lightning:free",
+        "ms": 45016,
+        "usage": {
+          "prompt_tokens": 9310,
+          "completion_tokens": 68,
+          "total_tokens": 9378,
+          "cost": 0
+        },
+        "calls": 1,
+        "generatedExecuted": false,
+        "matched": false
+      },
+      {
+        "case": "cells",
+        "key": "4313abdfa80e74ece6dbd679d24835df6ba8300e6fde3cf14140ba434bcf0c01",
+        "kind": "help",
+        "http": 200,
+        "path": false,
+        "argv": false,
+        "mode": false,
+        "title": true,
+        "fields": false,
+        "lang": true,
+        "request_bytes": 34895,
+        "response": "4432a89e48f77108b6f5cfd769947471f4e6048a011d93bc1cf8e425ba2d26cd",
+        "backend": "nvidia/nemotron-3.5-lightning:free",
+        "ms": 9313,
+        "usage": {
+          "prompt_tokens": 9461,
+          "completion_tokens": 74,
+          "total_tokens": 9535,
+          "cost": 0
+        },
+        "calls": 1,
+        "generatedExecuted": false,
+        "matched": false
+      },
+      {
+        "case": "csv",
+        "key": "370398b62e6b842ad8abad43a89abc03cdfc942ccbdaae615463ac2b23aad1b9",
+        "kind": "script",
+        "http": 200,
+        "path": true,
+        "argv": true,
+        "mode": true,
+        "title": true,
+        "fields": true,
+        "lang": false,
+        "request_bytes": 34198,
+        "response": "39ddaeda8ff80baf70e1a2c6fa15a2f800db656b477fb0ca5f12e7cd15332c7b",
+        "backend": "nvidia/nemotron-3.5-super-vl:free",
+        "ms": 5703,
+        "usage": {
+          "prompt_tokens": 9314,
+          "completion_tokens": 101,
+          "total_tokens": 9415,
+          "cost": 0
+        },
+        "calls": 1,
+        "generatedExecuted": false,
+        "matched": false
+      },
+      {
+        "case": "round",
+        "key": "45f23a38bbcdd7e8a9f3cda26ac6e1fdaeeeca7b205bd6de9245bd0778a09b4b",
+        "kind": "script",
+        "http": 200,
+        "path": true,
+        "argv": true,
+        "mode": true,
+        "title": true,
+        "fields": true,
+        "lang": false,
+        "request_bytes": 34059,
+        "response": "3df3667b64210b6c47b565506627198aa2d1a37b5a3397857eb515b5d6c10493",
+        "backend": "particle-ai/particle-1:free",
+        "ms": 8078,
+        "usage": {
+          "prompt_tokens": 8786,
+          "completion_tokens": 164,
+          "total_tokens": 8950,
+          "cost": 0
+        },
+        "calls": 1,
+        "generatedExecuted": false,
+        "matched": false
+      }
+    ]
+  },
+  "earlierReply": "ac8d63e0aa6e76fcbfd665453dbdb69c4cdc07a555d3a6ad133a9893102dbb75",
+  "failures": [
+    {
+      "key": "004f58bbbf11cb1f2395a33ab48615140473928492aff48678ca402aa72462c2",
+      "http": 429,
+      "ms": 2109,
+      "scope": null,
+      "error": null
+    },
+    {
+      "key": "353356fb2f476167093c10eeeacbc8f2da0b3c1ae9bd28a1e67dc3edab21a81f",
+      "http": 429,
+      "ms": 609,
+      "scope": null,
+      "error": null
+    },
+    {
+      "key": "353356fb2f476167093c10eeeacbc8f2da0b3c1ae9bd28a1e67dc3edab21a81f",
+      "http": 429,
+      "ms": 906,
+      "scope": "per-day",
+      "error": null
+    },
+    {
+      "key": "ff5346d684427b5324abb15f99f72d6fbf8b2adfe561167c2fddff6ee5d9b325",
+      "http": null,
+      "ms": 24579,
+      "scope": null,
+      "error": "RemoteDisconnected"
+    }
+  ]
+}
