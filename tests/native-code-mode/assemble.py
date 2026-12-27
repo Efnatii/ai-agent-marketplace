@@ -16,7 +16,7 @@ SHARED = frozenset({
     "evidence/live-pairs-110.json", "evidence/live-pairs-111.json",
     "evidence/summary-live-pairs-111.json", "evidence/sdk-direct-111.json",
 })
-MANIFEST = "c7405e13a9f0b6916fa9f3a89aeaec0fa4b58a0c1143129800ae8454e38594c6"
+MANIFEST = "9e7a4f97f0dbc266e200074912ca6d47cf0c6db83d4a92a7d7522f033377511b"
 
 
 def checked(base, name, digest, restore_links=False):

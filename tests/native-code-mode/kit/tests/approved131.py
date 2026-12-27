@@ -1,7 +1,7 @@
 """Use a supplied local manifest as the authority. Never derive permission from a tool suggestion."""
 from pathlib import Path
 import base64,hashlib
-from harness131 import root,pack,digest,load,check
+from harness132 import root,pack,digest,load,check
 from libraries129 import sources,names,find
 def install(a):
     stamp=sources(a)

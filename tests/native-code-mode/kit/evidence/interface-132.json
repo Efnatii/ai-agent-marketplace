@@ -1,0 +1,495 @@
+{
+  "name": "mcp__native_js__js",
+  "description": "Native (native_js.js): local code. Start with title in the user’s language, e.g. {title:\"Проверить каталог\",script_path:\"verify_catalog.py\"}. PowerShell cmdlet → language:\"powershell\" even for a single command. Python → language:\"python\". TypeScript → language:\"bun\",source_type:\"typescript\". Node.js → language:\"node\" or omit. Файл → script_path + args без code. Ячейка → code. Правка → apply_patch. Сервис → service MCP. Code Mode → Promise.allSettled, проверка, зависимый запрос. Before complex code, FIRST call this tool directly with title, op:\"help\" and inputs.query describing the task. Set inputs.language if required. No code for search. Wait for selection. If missing, check proposal and use $native-install when beneficial and authorized. Simple built-ins, known ops and verified imports go directly. Пакеты → catalog:{query:\"OCR\"} без op. Время → op:\"profile\". PDF, DOCX, Excel, OCR: текст страницы document.read, сравнить редакции document.diff, проверить извлечение document.verify. Таблицы CSV, XLSX: сравнить по ключу table.diff, дубли, единицы и суммы table.check, страница по ref table.page (start, limit), SQL query. Ведомость engineering.check. Итоги calc.total, пересчёт calc.update. Индекс проекта index.search, источник index.source, связи index.impact. Рецепт recipe.search, шаги recipe.plan, продолжить recipe.resume. Контрольная точка checkpoint.get. Данные: происхождение object.trace, байты object.page, снимок snapshot.save и snapshot.load. SQL: language sql + inputs.tables. C#: csharp. Среды: op doctor. Командлеты Windows и файлы — Get-ChildItem, Get-Item, Get-Content, Get-FileHash, Get-Process, Get-Service, Where-Object. Never wrap interpreters in JS. Поиск через rg.exe (ripgrep) и работа с Git из Node.js через execFile или spawn с shell:false. Give rg a path [\"-n\",\"--\",pattern,\".\"]. Project Python: interpreter. Session expires after 300 idle seconds. Check restart warnings. Supervise with mode: detached. Reuse session_id, parallelize via auto or named sessions. Обмен: inputs, save_as, values:put, load_values, load_versions, срез по версии load_parts. edit.ref для сохранённой ячейки, changes со строками от 1 включительно. action history доступна при ошибке. Перед повтором сверь эффект. Report by default. Code Mode: raw, return selected fields. Дождаться одной фоновой задачи: job_id + wait_ms, нескольких: job_ids (wait_for). Дочитать: job_id + stream + offset. Never relaunch. Node.js only: the homeDir field can be null; use node:os homedir() for the Windows user home. Top-level await is supported. Top-level bindings persist until `js_reset` or an idle reset and can be redeclared. Use `const` for stable values and `let` for changing values. Use dynamic imports such as `await import(\"playwright\")`; top-level static imports and `node:process` are unavailable. Use `nodeRepl.write(value)` for output and `await nodeRepl.emitImage(image)` for images. Execution context is available through `nodeRepl.cwd`, `nodeRepl.homeDir`, `nodeRepl.tmpDir`, and `nodeRepl.requestMeta`. The default timeout is 30000 ms (30 seconds); increase `timeout_ms` for longer operations. Use `js_add_node_module_dir` when an additional package directory is required. Reuse only top-level Node bindings. Variables inside blocks, functions, or functions.exec are separate. After a timeout or reconnect, verify the binding or reload its source. This tool is part of plugin `Native`.",
+  "parameters": {
+    "additionalProperties": false,
+    "properties": {
+      "code": {
+        "description": "Inline source verbatim. No tools object inside code. For complex tasks first call op=\"help\" without code. Do not install from code. Never with script_path, wait or stream. For text in PowerShell use Get-Content -LiteralPath $path -Raw -Encoding UTF8. Inline source limits in UTF-16 code units: Python 12000, PowerShell 6000, Bun 6000.",
+        "type": "string"
+      },
+      "timeout_ms": {
+        "description": "Optional execution timeout in milliseconds. Defaults to 30000 (30 seconds) when omitted.",
+        "minimum": 1,
+        "type": "integer"
+      },
+      "title": {
+        "type": "string",
+        "maxLength": 80,
+        "description": "Short action and target in the user’s language for every call, including waits and reads (80 chars). Use a distinct title for each parallel branch, also in raw.",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "output_format": {
+        "type": "string",
+        "enum": [
+          "report",
+          "raw",
+          "raw_view"
+        ],
+        "description": "Omit for profile default (initially report). raw_view separates code and literal output. For analysis use raw. Node REPL keeps content (js_read_report for archives). Otherwise use structuredContent.stdout or stderr (text or base64). If absent, call js with job_id, stream and title. Node script files also return job_id and streams."
+      },
+      "result_language": {
+        "type": "string",
+        "maxLength": 24,
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_+-]{0,23}$",
+        "description": "Optional output language in raw_view, e.g. json, diff, xml, python or text. Omit to detect the format."
+      },
+      "show_error": {
+        "type": "boolean",
+        "enum": [
+          true
+        ],
+        "description": "After all branches fail in an empty panel call js once in the same Code Mode cell with only title and show_error:true. Reads the error without rerunning."
+      },
+      "language": {
+        "type": "string",
+        "enum": [
+          "python",
+          "powershell",
+          "bun",
+          "node",
+          "js",
+          "javascript",
+          "typescript",
+          "ts",
+          "auto",
+          "sql",
+          "csharp",
+          "c",
+          "cpp",
+          "rust",
+          "julia",
+          "r",
+          "matlab",
+          "octave",
+          "lua",
+          "wasm"
+        ],
+        "description": "PowerShell cmdlet: powershell. Python: python. TypeScript: typescript (Bun), or bun + source_type typescript. Node.js: node (default, also js or javascript). Omit for script_path. Omission detects distinct import/def, [Console]:: and typed declarations. auto rejects ambiguous code."
+      },
+      "script_path": {
+        "type": "string",
+        "description": "Run a file in this chat session directly. Pass args, omit code. .py/.pyw → Python, .ps1 → PowerShell, .ts → Bun. .js/.mjs/.cjs use a separate worker for Node or set language bun.",
+        "maxLength": 4000
+      },
+      "op": {
+        "type": "string",
+        "maxLength": 48,
+        "description": "Omit inputs when empty. profile: past call times and resource usage. help: {query:\"задача\"} selects an action, runtime or installed package (selection), {topic:\"table\"} lists the topic, {action:\"table.diff\"} returns fields. Also view, kit (Code Mode), api, doctor."
+      },
+      "catalog": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Only catalog, title and output_format. Find installed packages by task, including newly installed modules and CLI. Use 2–4 domain keywords, e.g. cable tray capacity. Omit language if unknown. Check version, usage, mode and import. In raw read items (query) or results[].items (queries). No imports.",
+        "properties": {
+          "query": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 12,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                }
+              }
+            ],
+            "description": "One task as a string. For an array of tasks the reply is results[].items, as with queries."
+          },
+          "queries": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 12,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "description": "Instead of query. Find several packages/tasks in a single scan. results[] follows query order. limit per query, 20 total."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "python",
+              "node",
+              "bun",
+              "powershell",
+              "program",
+              "typescript",
+              "ts",
+              "javascript",
+              "js"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Default 6 for query, up to 3 per query in a batch."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "manager": {
+            "type": "boolean",
+            "description": "Include checked packages.mjs path for an explicit install request."
+          }
+        }
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "session",
+          "isolated",
+          "detached"
+        ],
+        "description": "Default session by chat, permissions, language, cwd and interpreter until 300 s idle. Isolated: fresh process. Detached: immediate job_id, supervised children until exit, cancellation, timeout_ms (1h default) or disconnect. Isolated/detached JS uses an ES module with console.log, without nodeRepl."
+      },
+      "cwd": {
+        "type": "string",
+        "description": "Absolute directory under the chat sandbox. Relative script_path is resolved here. Each directory has a separate session.",
+        "maxLength": 4000
+      },
+      "session_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 48,
+        "pattern": "^[A-Za-zА-Яа-яЁё0-9_][A-Za-zА-Яа-яЁё0-9_.-]{0,47}$",
+        "description": "Inline defaults to main. Pin a name to reuse variables in FIFO order. Use different names or auto for parallel work. Unpinned files may use other workers. Session mode only."
+      },
+      "inputs": {
+        "type": "object",
+        "minProperties": 1,
+        "maxProperties": 16,
+        "propertyNames": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48,
+          "pattern": "^[A-Za-zА-Яа-яЁё0-9_][A-Za-zА-Яа-яЁё0-9_.-]{0,47}$"
+        },
+        "additionalProperties": true,
+        "description": "Per-call JSON parameters, also with edit.rerun. Session only. Read nativeValues (Node/Bun), native_values (Python), $NativeValues (PowerShell). Not saved in revisions."
+      },
+      "load_parts": {
+        "type": "object",
+        "minProperties": 1,
+        "maxProperties": 16,
+        "propertyNames": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48,
+          "pattern": "^[A-Za-zА-Яа-яЁё0-9_][A-Za-zА-Яа-яЁё0-9_.-]{0,47}$"
+        },
+        "additionalProperties": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "version"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 48,
+              "pattern": "^[A-Za-zА-Яа-яЁё0-9_][A-Za-zА-Яа-яЁё0-9_.-]{0,47}$"
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "path": {
+              "type": "array",
+              "maxItems": 20,
+              "items": {
+                "type": [
+                  "string",
+                  "integer"
+                ],
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "start": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 262144
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 262144
+            }
+          }
+        },
+        "description": "Slice a named variable by version. For rows by table ref use op table.page. E.g. {rows:{name:\"orders\",version:3,path:[\"items\"],start:0,count:10}}. Optional path uses keys or 0-based indices. start+count require an exact array or byte slice."
+      },
+      "load_versions": {
+        "type": "object",
+        "minProperties": 1,
+        "maxProperties": 16,
+        "propertyNames": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48,
+          "pattern": "^[A-Za-zА-Яа-яЁё0-9_][A-Za-zА-Яа-яЁё0-9_.-]{0,47}$"
+        },
+        "additionalProperties": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "description": "Read saved values at these exact versions, e.g. {\"orders\":3}. Alone or a subset of load_values. Stale inputs stop before execution."
+      },
+      "save_as": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 48,
+        "pattern": "^[A-Za-zА-Яа-яЁё0-9_][A-Za-zА-Яа-яЁё0-9_.-]{0,47}$",
+        "description": "On success only. Node/Bun nativeSend(value), Python native_send(value), PowerShell $NativeExport. For a running job wait on job_id then check transfer.saved. Survives kernel restart within the connection. Use if_version to replace."
+      },
+      "load_values": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48,
+          "pattern": "^[A-Za-zА-Яа-яЁё0-9_][A-Za-zА-Яа-яЁё0-9_.-]{0,47}$"
+        },
+        "minItems": 1,
+        "maxItems": 16,
+        "uniqueItems": true,
+        "description": "Load named snapshots from the same chat and permissions. Read nativeValues in Node/Bun, native_values in Python, $NativeValues in PowerShell. Session mode only."
+      },
+      "if_version": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991,
+        "description": "Expected version for save_as. Zero creates a new name. Existing values require their current version."
+      },
+      "values": {
+        "type": "string",
+        "enum": [
+          "list",
+          "drop",
+          "put",
+          "read",
+          "capture"
+        ],
+        "description": "No code. put: save inputs atomically, replace one with if_version. capture: save completed job_id + stream as bytes under save_as. read: small JSON via load_versions or load_parts (raw structuredContent.values). list: names and versions. drop: save_as + if_version."
+      },
+      "code_ref": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-zА-Яа-яЁё0-9_][A-Za-zА-Яа-яЁё0-9_.-]{0,63}$",
+        "description": "Optional unique name for this inline source revision. Immutable within this chat and profile. Distinct from a saved value."
+      },
+      "edit": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Use an earlier Native source instead of code. edit:{ref:\"calc\",changes:[{start:3,end:5,text:\"print(42)\"}]}. All line numbers are 1-based, inclusive, before editing. No implicit retry. history lists references including failed cells.",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "apply",
+              "rerun",
+              "fork",
+              "rollback",
+              "history",
+              "show",
+              "find",
+              "diff"
+            ],
+            "description": "apply (default) patches the latest version on this branch. rerun runs unchanged. fork from any version. rollback restores a previous source, not variable state or effects. history, show, find (literal lines) and diff (parent changes) never execute."
+          },
+          "ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-zА-Яа-яЁё0-9_][A-Za-zА-Яа-яЁё0-9_.-]{0,63}$",
+            "description": "Exact code_ref or generated reference. Omit only for history across the chat."
+          },
+          "changes": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 128,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "start",
+                "text"
+              ],
+              "properties": {
+                "start": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1048577,
+                  "description": "First original line, 1-based."
+                },
+                "end": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1048577,
+                  "description": "Last original line inclusive. Omit for one line. start-1 inserts before start."
+                },
+                "text": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Replacement source, with newlines for multiple rows. null removes the range. Empty string gives a blank line."
+                }
+              }
+            }
+          },
+          "to": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-zА-Яа-яЁё0-9_][A-Za-zА-Яа-яЁё0-9_.-]{0,63}$",
+            "description": "Ancestor on rollback. Defaults to the parent."
+          },
+          "run": {
+            "type": "boolean",
+            "description": "apply runs by default. fork and rollback only save a version unless run:true. Rerun always executes."
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1048577
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1048577
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 96,
+            "description": "history: words in metadata. find: exact case-sensitive text on a line."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "History, find or diff page size. Continue find/diff with start=next_start."
+          },
+          "before": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "History cursor from the preceding page."
+          }
+        }
+      },
+      "interpreter": {
+        "type": "string",
+        "description": "Absolute path to a project or virtual environment python.exe. Sessions are separate per interpreter. Omit for the managed Python environment.",
+        "maxLength": 4000
+      },
+      "args": {
+        "type": "array",
+        "maxItems": 128,
+        "items": {
+          "type": "string",
+          "description": "One literal argument.",
+          "maxLength": 4000
+        },
+        "description": "One literal per argument for script_path, inline Python, Bun or separate Node modules."
+      },
+      "yield_after_ms": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 15000,
+        "description": "For script files, separate Node modules or Python/PowerShell/Bun. Wait before returning job_id, 0–15000 ms (profile default initially 1200). timeout_ms limits total execution. For Node REPL use Code Mode yield_time_ms."
+      },
+      "source_type": {
+        "type": "string",
+        "enum": [
+          "javascript",
+          "typescript"
+        ],
+        "description": "Set typescript for inline TypeScript with language bun. Defaults to javascript."
+      },
+      "job_id": {
+        "type": "string",
+        "description": "Observe an existing Native UUID in this chat. Omit code and launch options. Only wait if state is running. Set stream to read original bytes.",
+        "maxLength": 36,
+        "pattern": "^[a-fA-F0-9]{8}(?:-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}$"
+      },
+      "wait_ms": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 15000,
+        "description": "Wait on job_id or job_ids for 0–15000 ms. Zero reads status. Omit for a stream read."
+      },
+      "job_ids": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 32,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "maxLength": 36,
+          "pattern": "^[a-fA-F0-9]{8}(?:-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}$"
+        },
+        "description": "Observe many background UUIDs instead of job_id. No code. Default wait_ms 0. Raw jobs in input order, no stdout or stderr."
+      },
+      "wait_for": {
+        "type": "string",
+        "enum": [
+          "any",
+          "all"
+        ],
+        "description": "Only with job_ids. First settled job (default) or all within one deadline."
+      },
+      "stream": {
+        "type": "string",
+        "enum": [
+          "stdout",
+          "stderr"
+        ],
+        "description": "Only with job_id. Code Mode has no atob, TextDecoder or crypto. For result r: const b=Uint8Array.fromBase64,utf=x=>decodeURIComponent(x.toHex().replace(/../g,\"%$&\")),p=JSON.parse(utf(b(r.content.find(x=>x.type===\"resource_link\").uri.split(\",\")[1]))); Join b(p.base64) bytes up to next_offset=null before utf(all). Use p.sha256. Never print r."
+      },
+      "offset": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991,
+        "description": "Only with job_id and stream. Byte offset from zero."
+      },
+      "limit_bytes": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 32768,
+        "description": "Maximum bytes at offset. Omit for a full page."
+      },
+      "tail_bytes": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 32768,
+        "description": "Read the last bytes. Omit offset and limit_bytes."
+      },
+      "preview": {
+        "type": "boolean",
+        "description": "Only with job_id and stream. False skips the page preview. Omit on launch."
+      }
+    },
+    "required": [
+      "title"
+    ],
+    "type": "object"
+  }
+}

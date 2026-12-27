@@ -1,6 +1,6 @@
 """Offline installation of four locked public packages. Distinguish registry matches from real usage."""
 import sys
-from harness131 import Audit,digest,pack,make
+from harness132 import Audit,digest,pack,make
 from libraries129 import names,exercise,sources
 from approved131 import install
 def main(label,tag,phase='all'):
