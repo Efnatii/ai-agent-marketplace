@@ -24,6 +24,15 @@ from layers import file_hash, physical, require
 HERE = Path(__file__).resolve().parent
 LOCK = HERE / "analysis.lock.json"
 COMPONENTS = ("python", "documents", "engineering", "semantic", "node", "bun", "powershell")
+# Selected wheels come from this same frozen inventory. Additional readers do not
+# opt a clean client into OCR models, CAD packages or a separate package registry.
+LIGHT = {
+    "tables": frozenset("duckdb et-xmlfile numpy openpyxl pyarrow".split()),
+    "readers": frozenset((
+        "beautifulsoup4 et-xmlfile flatbuffers lxml networkx numpy onnxruntime openpyxl packaging pillow "
+        "protobuf psutil pymupdf pymupdf-layout pymupdf4llm pypdf python-docx pyyaml soupsieve tabulate typing-extensions"
+    ).split()),
+}
 COMMANDS = ("plan", "install", "verify", "rollback")
 DOC_MODEL = "models/fastembed/models--Qdrant--paraphrase-multilingual-MiniLM-L12-v2-onnx-Q"
 MANAGER = HERE.parent / "packages.mjs"
@@ -78,13 +87,15 @@ print(json.dumps([list(sys.version_info[:2]),struct.calcsize('P'),sys.platform,
 
 def selections(parts):
     names=set(parts)
-    require(names and names<=set(COMPONENTS)|{"all"},"Неизвестная среда")
+    require(names and names<=set(COMPONENTS)|set(LIGHT)|{"all"},"Неизвестная среда")
     if "all" in names:
         names=set(COMPONENTS)
     if names.intersection(["documents","engineering","semantic"]):
         names.add("python")
     if "semantic" in names:
         names.add("documents")
+    if "python" in names:
+        names.difference_update(LIGHT)
     return sorted(names)
 
 
@@ -103,9 +114,13 @@ def check_npm(lock):
 def plan(root,lock,parts):
     parts=selections(parts)
     todo=dict(parts=parts,python={},npm=[],powershell=[],models=[],warnings=[],payload_bytes=0)
-    if "python" in parts:
+    chosen=set().union(*(LIGHT[k] for k in parts if k in LIGHT))
+    if "python" in parts or chosen:
+        require(chosen<=set(lock["python"]),"Неполная опись минимального набора")
         current=python_versions(root)
         for key,x in lock["python"].items():
+            if chosen and key not in chosen:
+                continue
             if x["layer"] not in ("foundation","analysis") and x["layer"] not in parts:
                 continue
             if "warnings" in x:
@@ -276,10 +291,25 @@ def postcheck(root,lock,parts):
     remaining=plan(root,lock,parts)
     require(not changes(remaining),"После подключения остались неустановленные компоненты")
     checks={"inventory":True}
-    if "python" in parts:
+    if "python" in parts or set(parts).intersection(LIGHT):
         py=root/"python/Scripts/python.exe"
         communicate([py,"-I","-B","-m","pip","--isolated","--disable-pip-version-check","check"],root)
-        tests=["from decimal import Decimal","import polars as p","assert p.DataFrame({'value':[7,11]}).sum().item()==18"]
+        tests=[]
+        if "python" in parts:
+            tests+=["from decimal import Decimal","import polars as p","assert p.DataFrame({'value':[7,11]}).sum().item()==18"]
+        if "tables" in parts:
+            tests+=["import duckdb, numpy, pyarrow as pa, pyarrow.parquet as pq, openpyxl",
+                    "table=duckdb.sql('select 6*7 as n').to_arrow_table()",
+                    "b=pa.BufferOutputStream(); pq.write_table(table,b)",
+                    "assert pq.read_table(pa.BufferReader(b.getvalue()),use_threads=False).column('n')[0].as_py()==42"]
+        if "readers" in parts:
+            tests+=["import io, pymupdf, pypdf, docx, openpyxl, bs4, PIL.Image, lxml.etree",
+                    "d=pymupdf.open(); d.new_page(); pdf=d.tobytes(); d.close()",
+                    "assert len(pypdf.PdfReader(io.BytesIO(pdf)).pages)==1",
+                    "w=docx.Document(); w.add_paragraph('42'); assert w.paragraphs[0].text=='42'",
+                    "assert bs4.BeautifulSoup('<b>42</b>','html.parser').b.string=='42'"]
+        if set(parts).intersection(LIGHT):
+            tests+=["w=openpyxl.Workbook(); w.active['A1']=42; assert w.active['A1'].value==42"]
         if "documents" in parts:
             tests+=["import native_documents as docs, openpyxl","assert docs.__version__=="+repr(lock["version"])]
         if "engineering" in parts:
@@ -333,7 +363,7 @@ def main():
     parser=argparse.ArgumentParser(description="Установка проверенных библиотек Native")
     parser.add_argument("action",choices=COMMANDS,nargs="?",default="plan")
     parser.add_argument("--manager",type=Path,required=True,help="Проверенный путь packages.mjs из catalog.manager")
-    parser.add_argument("--parts",nargs="+",choices=[*COMPONENTS,"all"])
+    parser.add_argument("--parts",nargs="+",choices=[*COMPONENTS,*LIGHT,"all"])
     parser.add_argument("--cache",type=Path)
     parser.add_argument("--fetch",action="store_true",help="Загрузить недостающие архивы из зафиксированных источников")
     parser.add_argument("--receipt",help="Номер транзакции для проверки или отката")

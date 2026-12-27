@@ -1,0 +1,80 @@
+{
+  "inventory": "7db2f0ce62a9d734494f34905b12188342c7595d53bff924586f920dcb3e76f3",
+  "wheel_bytes": {
+    "tables-before": 59065311,
+    "readers-before": 108012780,
+    "both-before": 154228933,
+    "full-before": 646416191,
+    "readers-delta": 95163622,
+    "reinstalled": 0
+  },
+  "files": {
+    "tables-before": 5,
+    "readers-before": 21,
+    "both-before": 23,
+    "full-before": 246,
+    "readers-delta": 18,
+    "reinstalled": 0
+  },
+  "receipts": {
+    "readers": {
+      "installed": true,
+      "verified": true,
+      "rollback": true,
+      "check": "1122851e4a1473968262e6705ac36404047c787f98c353d09e1e640150a071c9",
+      "removed": "4e218a467ad9926cb900e626ea8787232b2461cbe170f2def49307ad7ac22ee0"
+    },
+    "tables": {
+      "installed": true,
+      "verified": true,
+      "rollback": true,
+      "check": "616ffcf1dad682a689dbccc2687ed1f08a02c92743ce83ed1622533d8682f3f0",
+      "removed": "4e092d07d1bb8c03a13f8dbba66e2c3cfa2517304b2bfb8445f391fc02bb77b7"
+    },
+    "reinstall": {
+      "installed": true,
+      "verified": true,
+      "rollback": true,
+      "check": "a899e88781c65cdc689112d647f43d2c17810eac69ef04ba43f33ec7e75d7431",
+      "removed": "2df0ce23dcc4865c8fb8252d9511431a5ecb6a7ab201652e15456a79fd7e51c3"
+    }
+  },
+  "warnings": [
+    {
+      "package": "pillow",
+      "version": "13.0.0",
+      "advisories": [
+        "GHSA-rr9w-vmjp-9cg9"
+      ]
+    }
+  ],
+  "shared": 3,
+  "installed_twice": true,
+  "verified_rollback": true,
+  "trial": {
+    "missing": {
+      "installer": true,
+      "scope": true,
+      "module": true
+    },
+    "hint": "$native-install · tables · duckdb",
+    "answer": 42,
+    "before": [
+      "failed"
+    ],
+    "after": [
+      "completed"
+    ],
+    "elapsed_offline_ms": 17922,
+    "network_fetch": false
+  },
+  "reproduction": {
+    "before": "1.0.21",
+    "message": "Cannot read properties of undefined (reading 'length')",
+    "condition": "AssertionError [ERR_ASSERTION]: The original plan was discarded on page change",
+    "after": "1.0.22",
+    "assertions_passed": true,
+    "script": "7b1e5e5cb8ae7c735efd742e13e1734858329bd8774cc2b5b56c874105fd8ae3",
+    "rendered": 45
+  }
+}

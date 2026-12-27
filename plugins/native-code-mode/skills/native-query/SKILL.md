@@ -8,7 +8,7 @@ description: >-
 
 Вход Native — `native_js.js`. В Code Mode используй `tools.mcp__native_js__js`. В `title` укажи суть действия.
 
-Выбери `language:"sql"` для одного SELECT. Назови таблицы в `inputs.tables`. Разрешены строки, `{path,sheet}` и `{ref}` с версией и хешем. Передавай значения через `bind` и параметры SQL. Для примера:
+Выбери `language:"sql"` для одного SELECT. Назови таблицы в `inputs.tables`. Разрешены строки, `{path,sheet}` и `{ref}` с версией и хешем. Передавай значения через `bind` и параметры SQL. Если отсутствует модуль, сообщи его имя и предложи `$native-install` с набором `tables`. Не повторяй запрос без изменения условий. Ниже пример проверки суммы.
 
 ```json
 {"language":"sql","code":"SELECT sum(q * p) total FROM bill WHERE q >= ?","inputs":{"tables":{"bill":[{"q":2,"p":21}]},"bind":[0],"plan":true}}

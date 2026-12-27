@@ -37,7 +37,7 @@ class Selected(Rpc):
             params={**params,'input':[*params['input'],self.selected]}
         return super().rpc(method,params,timeout)
 def exercise(origin,logs,dst):
-    assert __debug__ and origin in ('local121','remote121')
+    assert __debug__ and origin in ('local121','remote121','local122','remote122')
     folder=root/'work'/('mp-'+origin)
     profile=folder/'codex'
     workspace=folder/'Задания'

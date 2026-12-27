@@ -62,3 +62,39 @@ test('Active windows are bounded, old grants evicted, concurrent recoveries seri
   await assert.rejects(readWindow(req,live,services));await a;
   await readWindow(req,live,services)
 });
+
+test('Explicit source links issue narrow grants only for the selected, hash-bound PDF and workbook',async()=>{
+  const path1=path.resolve('measurement.xlsx'),path2=path.resolve('a.pdf');
+  const docs=[{path:path1,loc:{cell:'D2',sheet:'Э7'},hash:ref.hash},
+    {path:path2,loc:{page:7},hash:ref.hash},{path:'relative.pdf',loc:{page:2},hash:ref.hash},
+    {path:path1,loc:{sheet:'Э7',cell:'D0'},hash:ref.hash},{path:path1,loc:{sheet:'Э7',cell:'A2'}},
+    {path:path2,loc:{page:0},hash:ref.hash}];
+  const get=async(data,more={})=>{
+    const v={kind:'trace',data};
+    const job=await workbench({op:'view',inputs:{data,kind:'trace',...more}},{auth,session:sessionId,codexHome:process.cwd()});
+    const assign=job.params[Symbol.for('native-execution/authorize-view')];
+    assign({op:'view',view:v});
+    return v.locations;
+  };
+  const expected={...docs[0],focus:true};
+  const link=await get({records:docs});
+  assert.deepEqual(link.indices,[0,1]);
+  assert.deepEqual((await get(docs)).indices,[0,1]);
+  assert.equal(await get({records:docs},{space:{scope:'call'}}),undefined);
+  assert.equal(await get({ref,records:docs}),undefined);
+  let emitted=0;
+  const s={...services,execution:{async call(req){
+    emitted++;
+    assert.deepEqual(req.params.arguments.inputs.data,expected);
+    return {_meta:{'native-execution/workbench':{view:{kind:'source',data:{hash:ref.hash}}}}}
+  }}};
+  const opts={workbench:true,key:link.key,offset:0};
+  for(const a of [{path:path2},{hash:ref.hash},{count:1},{sort:'p'},{offset:3}]){
+    await assert.rejects(readWindow({...opts,...a},live,s));
+  }
+  await assert.rejects(readWindow(opts,{...live,threadId:'other'},s));
+  assert.equal(emitted,0);
+  const out=await readWindow(opts,live,s);
+  assert.equal(out._meta['native-execution/window'].kind,'source');
+  assert.equal(emitted,1);
+});

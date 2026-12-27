@@ -1,17 +1,23 @@
 # Native и Code Mode для Windows
 
-**Native 1.0.21 объединяет локальные языки, анализ документов и повторяемые расчёты.** В Codex выберите «Inline запуск кода» либо одну из команд ниже. Независимые чтения и передачу результата между MCP координирует штатный Code Mode клиента.
+**Native 1.0.22 объединяет локальные языки, анализ документов и повторяемые расчёты.** В Codex выберите «Inline запуск кода» либо одну из команд ниже. Независимые чтения и передачу результата между MCP координирует штатный Code Mode клиента.
 
-[Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture.md) · [Испытания 1.0.21](../../tests/native-code-mode/kit/docs/release-1.0.21.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md) · [Воспроизведение](verification-1.0.21.md)
+[Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture.md) · [Испытания 1.0.22](../../tests/native-code-mode/kit/docs/release-1.0.22.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md) · [Воспроизведение](verification-1.0.22.md)
 
-## Что добавилось в 1.0.21
+## Что изменилось в 1.0.22
+
+В DuckDB прокрутка и сортировка сохраняют план запроса и ссылки на исходники. В карточке можно открыть страницу PDF и ячейку Excel. С помощью `$native-install` выбирайте [набор для таблиц или документов](../../tests/native-code-mode/kit/docs/release-1.0.22.md#библиотеки). Комплект из обоих наборов требует 23 файла wheel в чистой среде Python 3.12 на Windows x64.
+
+В [автономном отчёте](../../tests/native-code-mode/kit/docs/native-1.0.22.html) доступны 20 пар для каждого режима запуска, сравнение с ручным кэшем и контроль одинакового кода. Скачайте HTML и откройте его локально. Отчёт не обращается к сети. [Предыдущие измерения 1.0.21](verification-1.0.21.md) сохранены отдельно.
+
+## Возможности, добавленные в 1.0.21
 
 - **Проект и документы.** `$native-index` обновляет индекс изменённых источников, `$native-compare` сравнивает версии, `$native-trace` показывает происхождение полей. Для поиска по одной ведомости попробуйте `$native-query`.
 - **Повторяемые задачи.** `$native-recipe` сохраняет проверенный сценарий. `$native-resume` продолжает его после проверки входов. `$native-export` подготавливает перенос.
 - **Время и затраты.** `$native-profile`, `$native-optimize` и `$native-cost` помогают разобрать повторы, ожидания и объёмы. Сведения о стоимости модели доступны при передаче их клиентом.
 - **Проверка среды.** `$native-doctor` проверяет доступность, `$native-test` помогает воспроизвести результат. Дополнительные среды устанавливаются отдельно. Есть поддержка SQL, C#, C, C++, Rust, Julia, R, MATLAB, Octave, Lua и WebAssembly.
 
-[От исходников до расчёта](../../tests/native-code-mode/kit/docs/workbench.md) · [Сравнение версий, автономный HTML](../../tests/native-code-mode/kit/docs/native-1.0.21.html) · [Как пересчитать показатели](verification-1.0.21.md)
+[От исходников до расчёта](../../tests/native-code-mode/kit/docs/workbench.md) · [Сравнение версий, автономный HTML](../../tests/native-code-mode/kit/docs/native-1.0.22.html) · [Как пересчитать показатели](verification-1.0.22.md)
 
 В серии на 300 контрольных PDF поиск после трёх изменений занял по медиане 231 мс с сохраняемым индексом, 530 мс с полным повторным чтением и 93 мс с ручным кэшем в живом Python. Первое индексирование дороже прямого чтения. Подробные результаты для КНС, Э7, Excel и PowerShell приведены раздельно в отчёте.
 
@@ -55,7 +61,7 @@
 codex plugin marketplace add Efnatii/ai-agent-marketplace
 codex plugin add native-code-mode@efnatii-ai-agent-marketplace
 $profilePath = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
-$pluginRoot = Join-Path $profilePath 'plugins/cache/efnatii-ai-agent-marketplace/native-code-mode/1.0.21'
+$pluginRoot = Join-Path $profilePath 'plugins/cache/efnatii-ai-agent-marketplace/native-code-mode/1.0.22'
 python -I -B (Join-Path $pluginRoot 'prepare.py') --profile $profilePath
 ```
 

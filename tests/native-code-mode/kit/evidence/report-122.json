@@ -1,0 +1,53 @@
+{
+  "version": "1.0.22",
+  "browser": "160.0.8195.19",
+  "reports": {
+    "public": {
+      "sha256": "7f2038b939b84ad69148d2bb835a3d0b2386f0bb883ae270052cd990b0a37c37",
+      "pages": 5,
+      "combinations": 36,
+      "rows": 720,
+      "shots": 0,
+      "features": 46,
+      "commands": 22,
+      "errors": [],
+      "network": [],
+      "captures": {
+        "home": "e071e4522522383cdb5c3167cf827331163d8365cbe5451fa7801673adb36b04",
+        "compare": "6163a50168fe271138e9ac73621174f33c08f471da66a9309088972c84ef539e",
+        "desktop": "ccb53dca29f63929d89091fbfc4d2e16d48dabf93fbff6303ec09ed8220af467",
+        "features": "0123a92c6b6619677e289bccca134c840b69021a9712bb12fd1e8899cf392c3f",
+        "release": "be9fdf3662f845cb27abbd07c77f09bc6081909532ddbfd707344702a15bcc23",
+        "phone-home": "d2c668a76b474997445b3475318d889cfbc08881fe8a971aeca8d7338a9cd8c9",
+        "phone-compare": "a0ae7b2d31474a63e67385037987bbf051603c370a0838cb1b47e97dab7fd3e4",
+        "phone-desktop": "d01ce75ed07eb71eb3f383e88d12d05048201ae50d26143f4d36d34eccd271a5",
+        "phone-features": "6ada377c75da09559a7ce744522c7fcbe783c5dfbaba050d7d47e38d07262516",
+        "phone-release": "1569d39b5dc61e0c26a761277ed75bdea847b298b1d1481a2122ee47dd984a85"
+      }
+    },
+    "desktop": {
+      "sha256": "d7b62954b9ed9ca49eb171652a96eb7d9b06f74110990dde374ff4c8e9db591b",
+      "pages": 5,
+      "combinations": 36,
+      "rows": 720,
+      "shots": 49,
+      "features": 46,
+      "commands": 22,
+      "errors": [],
+      "network": [],
+      "captures": {
+        "home": "e071e4522522383cdb5c3167cf827331163d8365cbe5451fa7801673adb36b04",
+        "compare": "6163a50168fe271138e9ac73621174f33c08f471da66a9309088972c84ef539e",
+        "desktop": "5937df542cc1fd6959fc62974a8f2a97135ec01f484ea2a02419d55896c07f94",
+        "features": "0123a92c6b6619677e289bccca134c840b69021a9712bb12fd1e8899cf392c3f",
+        "release": "be9fdf3662f845cb27abbd07c77f09bc6081909532ddbfd707344702a15bcc23",
+        "zoom": "162d9e23a94ef76260363467694bc5ca6ab49dd6e549350eb4a5d8665cc94ebc",
+        "phone-home": "d2c668a76b474997445b3475318d889cfbc08881fe8a971aeca8d7338a9cd8c9",
+        "phone-compare": "a0ae7b2d31474a63e67385037987bbf051603c370a0838cb1b47e97dab7fd3e4",
+        "phone-desktop": "371a70d8a7e6f41be3fe4aad8adbfdd6b97dbdec4f64aa0a55a5ac8318976277",
+        "phone-features": "6ada377c75da09559a7ce744522c7fcbe783c5dfbaba050d7d47e38d07262516",
+        "phone-release": "1569d39b5dc61e0c26a761277ed75bdea847b298b1d1481a2122ee47dd984a85"
+      }
+    }
+  }
+}

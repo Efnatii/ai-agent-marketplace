@@ -1,0 +1,958 @@
+{
+  "inventory": "7db2f0ce62a9d734494f34905b12188342c7595d53bff924586f920dcb3e76f3",
+  "executable": "0d0cb3591ac6660f577044df828e2238520f6ef6c2c7dc1632d94835a72360cc",
+  "engine": "native-66892d099cb51888",
+  "host": "Codex App 26.1215.5372.0",
+  "method": "Win+Tab 0.46.0 / PrintWindow + renderer capture",
+  "size": [
+    1280,
+    820
+  ],
+  "captures": 54,
+  "focus_preserved_at_launch": true,
+  "different_desktop": true,
+  "closed": true,
+  "restored": true,
+  "live_model": false,
+  "provider": "local loopback",
+  "plugin_files": 173,
+  "threads": 24,
+  "calls": 68,
+  "cards": {
+    "table": {
+      "widgets": 1,
+      "connected": 23,
+      "tabs": 2,
+      "cells": 1,
+      "width": 667,
+      "height": 424,
+      "calls": 1,
+      "duration": 3156,
+      "heights": [
+        [
+          1,
+          [
+            422
+          ]
+        ],
+        [
+          314,
+          []
+        ],
+        [
+          952,
+          [
+            200
+          ]
+        ],
+        [
+          1167,
+          [
+            424
+          ]
+        ]
+      ],
+      "image": "8cee4b49f3a1ca5b9f02b136a51b6d72a99f2fa2d879f628ec07d4b6c981da31"
+    },
+    "pdf": {
+      "widgets": 1,
+      "connected": 22,
+      "tabs": 2,
+      "cells": 1,
+      "width": 667,
+      "height": 422,
+      "calls": 1,
+      "duration": 3629,
+      "heights": [
+        [
+          0,
+          [
+            422
+          ]
+        ],
+        [
+          412,
+          []
+        ],
+        [
+          1270,
+          [
+            200
+          ]
+        ],
+        [
+          1515,
+          [
+            421
+          ]
+        ],
+        [
+          1546,
+          [
+            422
+          ]
+        ]
+      ],
+      "image": "e476805e27d1853b93f09a78352281bbd2d9e55fb18e9c46c708770a8a2a0022"
+    },
+    "gallery": {
+      "widgets": 1,
+      "connected": 21,
+      "tabs": 2,
+      "cells": 1,
+      "width": 667,
+      "height": 422,
+      "calls": 1,
+      "duration": 3512,
+      "heights": [
+        [
+          1,
+          [
+            220
+          ]
+        ],
+        [
+          415,
+          []
+        ],
+        [
+          1275,
+          [
+            200
+          ]
+        ],
+        [
+          1518,
+          [
+            121
+          ]
+        ],
+        [
+          1552,
+          [
+            422
+          ]
+        ]
+      ],
+      "image": "e360ae78a435666cad1304c066f150fc757b93883faf7c0c71518b5212394f42"
+    },
+    "timeline": {
+      "widgets": 1,
+      "connected": 20,
+      "tabs": 2,
+      "cells": 1,
+      "width": 667,
+      "height": 220,
+      "calls": 1,
+      "duration": 3707,
+      "heights": [
+        [
+          1,
+          [
+            141
+          ]
+        ],
+        [
+          587,
+          []
+        ],
+        [
+          1309,
+          [
+            200
+          ]
+        ],
+        [
+          1551,
+          [
+            220
+          ]
+        ]
+      ],
+      "image": "e412a313b0d4f1c5fcbff8bec00ece765abe6af445133b5f6288bda5e9c82199"
+    },
+    "diff": {
+      "widgets": 1,
+      "connected": 19,
+      "tabs": 2,
+      "cells": 1,
+      "width": 667,
+      "height": 141,
+      "calls": 1,
+      "duration": 3621,
+      "heights": [
+        [
+          2,
+          [
+            182
+          ]
+        ],
+        [
+          416,
+          []
+        ],
+        [
+          1158,
+          [
+            200
+          ]
+        ],
+        [
+          1442,
+          [
+            141
+          ]
+        ]
+      ],
+      "image": "8261b53f58cc0a6c75e0ca6a468c79f4e75067c560cd5107a23425412c9552cf"
+    },
+    "err": {
+      "widgets": 1,
+      "connected": 18,
+      "tabs": 2,
+      "cells": 1,
+      "width": 667,
+      "height": 182,
+      "calls": 1,
+      "duration": 3211,
+      "heights": [
+        [
+          1,
+          [
+            483
+          ]
+        ],
+        [
+          366,
+          []
+        ],
+        [
+          1016,
+          [
+            200
+          ]
+        ],
+        [
+          1337,
+          [
+            182
+          ]
+        ]
+      ],
+      "image": "21c4dbbd3ce99e2a284cfaab991f0592a31ca6aec47a50923aac44eb451541e3"
+    },
+    "mesh": {
+      "widgets": 1,
+      "connected": 17,
+      "tabs": 2,
+      "cells": 1,
+      "width": 667,
+      "height": 483,
+      "calls": 1,
+      "duration": 3187,
+      "heights": [
+        [
+          1,
+          [
+            168
+          ]
+        ],
+        [
+          361,
+          []
+        ],
+        [
+          953,
+          [
+            200
+          ]
+        ],
+        [
+          1196,
+          [
+            483
+          ]
+        ]
+      ],
+      "image": "9efc90edce4438aa4eea17ea5905db5dfa8063cb561f06d10ac3ba5b9bf767d9"
+    },
+    "tree": {
+      "widgets": 1,
+      "connected": 16,
+      "tabs": 2,
+      "cells": 1,
+      "width": 667,
+      "height": 168,
+      "calls": 1,
+      "duration": 3480,
+      "heights": [
+        [
+          0,
+          [
+            198
+          ]
+        ],
+        [
+          479,
+          []
+        ],
+        [
+          1241,
+          [
+            200
+          ]
+        ],
+        [
+          1477,
+          [
+            168
+          ]
+        ]
+      ],
+      "image": "7ccbdee43459aa327f11e4f46d8098107448c9b6fd43a14dc3a8680fee190d9a"
+    },
+    "trace": {
+      "widgets": 1,
+      "connected": 15,
+      "tabs": 2,
+      "cells": 1,
+      "width": 667,
+      "height": 198,
+      "calls": 1,
+      "duration": 3440,
+      "heights": [
+        [
+          1,
+          [
+            242
+          ]
+        ],
+        [
+          386,
+          []
+        ],
+        [
+          1066,
+          [
+            200
+          ]
+        ],
+        [
+          1305,
+          [
+            197
+          ]
+        ],
+        [
+          1344,
+          [
+            198
+          ]
+        ]
+      ],
+      "image": "2cbbc13215e1c190a877d6d3d95789f9955cabe0d4c387d202a7bcdd2b52fe03"
+    },
+    "plan": {
+      "widgets": 1,
+      "connected": 14,
+      "tabs": 2,
+      "cells": 1,
+      "width": 667,
+      "height": 242,
+      "calls": 1,
+      "duration": 3507,
+      "heights": [
+        [
+          0,
+          [
+            126
+          ]
+        ],
+        [
+          364,
+          []
+        ],
+        [
+          1291,
+          [
+            200
+          ]
+        ],
+        [
+          1586,
+          [
+            242
+          ]
+        ]
+      ],
+      "image": "9574de567a0b7869971fbbffd0da2dc5fc70b76d63e4e76c2e0030849d22c7a6"
+    },
+    "source": {
+      "widgets": 1,
+      "connected": 13,
+      "tabs": 2,
+      "cells": 1,
+      "width": 667,
+      "height": 126,
+      "calls": 1,
+      "duration": 3411,
+      "heights": [
+        [
+          1,
+          [
+            251
+          ]
+        ],
+        [
+          374,
+          []
+        ],
+        [
+          1087,
+          [
+            200
+          ]
+        ],
+        [
+          1353,
+          [
+            126
+          ]
+        ]
+      ],
+      "image": "702f691e16c529add90569c981ec20114139769efede0a3b3f184134b7637216"
+    },
+    "quote": {
+      "widgets": 1,
+      "connected": 11,
+      "tabs": 2,
+      "cells": 1,
+      "width": 667,
+      "height": 325,
+      "calls": 1,
+      "duration": 3377,
+      "heights": [
+        [
+          0,
+          [
+            348
+          ]
+        ],
+        [
+          365,
+          []
+        ],
+        [
+          1073,
+          [
+            200
+          ]
+        ],
+        [
+          1334,
+          [
+            325
+          ]
+        ]
+      ],
+      "image": "4dd71eb7be333f2e6cd4884d0379672041781c664de077428edea07975e2d2da"
+    },
+    "book": {
+      "widgets": 1,
+      "connected": 10,
+      "tabs": 2,
+      "cells": 1,
+      "width": 667,
+      "height": 348,
+      "calls": 1,
+      "duration": 3637,
+      "heights": [
+        [
+          1,
+          []
+        ],
+        [
+          1284,
+          [
+            200
+          ]
+        ],
+        [
+          1576,
+          [
+            348
+          ]
+        ]
+      ],
+      "image": "27eee362ac6d91ccd7c232c551c7cd3c0f2fb3703e2a417cac0ceaab65baa839"
+    },
+    "history": {
+      "widgets": 1,
+      "connected": 9,
+      "tabs": 35,
+      "cells": 5,
+      "width": 667,
+      "height": 216,
+      "calls": 36,
+      "duration": 3036,
+      "heights": [
+        [
+          1,
+          [
+            254
+          ]
+        ],
+        [
+          314,
+          []
+        ],
+        [
+          861,
+          [
+            200
+          ]
+        ],
+        [
+          1064,
+          [
+            216
+          ]
+        ]
+      ],
+      "image": "1db425a6d91ae9dc3974801ec88c5830d9580d7df3ae06cac77c8f24bc720e44"
+    },
+    "negative": {
+      "native_line": true,
+      "widgets": 0,
+      "image": "5b3ef99e72cb1c909708fa5c3abcff5ab3eb5606606266503f41b62036fa00fd",
+      "failed": true
+    },
+    "batch": {
+      "widgets": 1,
+      "connected": 7,
+      "tabs": 5,
+      "cells": 1,
+      "width": 667,
+      "height": 216,
+      "calls": 4,
+      "duration": 3410,
+      "heights": [
+        [
+          1,
+          []
+        ],
+        [
+          1136,
+          [
+            200
+          ]
+        ],
+        [
+          1378,
+          [
+            216
+          ]
+        ]
+      ],
+      "image": "b9285183f956a63887dc45bddd4d823e634512d3f91ff5c69b332db5af7401ff"
+    },
+    "work": {
+      "widgets": 1,
+      "connected": 1,
+      "tabs": 2,
+      "cells": 1,
+      "width": 667,
+      "height": 254,
+      "calls": 1,
+      "duration": 13877,
+      "heights": [
+        [
+          0,
+          [
+            254
+          ]
+        ]
+      ],
+      "image": "07e376767f3c94b9564cb6c7213e88e5094148fed105a534755538b8987b2215"
+    },
+    "located": {
+      "widgets": 1,
+      "connected": 5,
+      "tabs": 3,
+      "cells": 1,
+      "width": 667,
+      "height": 184,
+      "calls": 2,
+      "duration": 4318,
+      "heights": [
+        [
+          1,
+          [
+            216
+          ]
+        ],
+        [
+          734,
+          []
+        ],
+        [
+          2079,
+          [
+            200
+          ]
+        ],
+        [
+          2448,
+          [
+            184
+          ]
+        ]
+      ],
+      "image": "5909fadc3eced7889686173646a3e8636692c21d7e6eee3575dcd48a67639559"
+    },
+    "saved": {
+      "widgets": 1,
+      "connected": 6,
+      "tabs": 2,
+      "cells": 1,
+      "width": 667,
+      "height": 318,
+      "calls": 2,
+      "duration": 4443,
+      "heights": [
+        [
+          0,
+          [
+            184
+          ]
+        ],
+        [
+          763,
+          []
+        ],
+        [
+          2274,
+          [
+            200
+          ]
+        ],
+        [
+          2750,
+          [
+            318
+          ]
+        ]
+      ],
+      "image": "914b8fa6eed56401dec2cf03510ad8a7d4b41d28f0422c82382a768b7986f450"
+    },
+    "silent": {
+      "widgets": 1,
+      "connected": 4,
+      "tabs": 2,
+      "cells": 1,
+      "width": 667,
+      "height": 216,
+      "calls": 1,
+      "duration": 4534,
+      "heights": [
+        [
+          1,
+          [
+            365
+          ]
+        ],
+        [
+          766,
+          []
+        ],
+        [
+          2278,
+          [
+            200
+          ]
+        ],
+        [
+          2684,
+          [
+            216
+          ]
+        ]
+      ],
+      "image": "a52799ae2a0cb4dccdd503f8dc891786293497dee5cbcb1bdb01f03ccc780b21"
+    },
+    "wait": {
+      "widgets": 1,
+      "connected": 3,
+      "tabs": 3,
+      "cells": 1,
+      "width": 667,
+      "height": 365,
+      "calls": 2,
+      "duration": 14762,
+      "heights": [
+        [
+          0,
+          [
+            365
+          ]
+        ],
+        [
+          682,
+          []
+        ],
+        [
+          1931,
+          [
+            200
+          ]
+        ],
+        [
+          2450,
+          [
+            365
+          ]
+        ]
+      ],
+      "image": "e21216e19df66f137f8b546632375686b19c10dadce01426b29dd124f5f72da0"
+    },
+    "tail": {
+      "widgets": 1,
+      "connected": 2,
+      "tabs": 4,
+      "cells": 1,
+      "width": 667,
+      "height": 365,
+      "calls": 3,
+      "duration": 4541,
+      "heights": [
+        [
+          1,
+          [
+            265
+          ]
+        ],
+        [
+          770,
+          []
+        ],
+        [
+          2314,
+          [
+            200
+          ]
+        ],
+        [
+          2831,
+          [
+            365
+          ]
+        ]
+      ],
+      "image": "08b41e5e3b28920b047c46a7122a37b2a5f352ef04d08d9ad276f9d9ab662ec5"
+    },
+    "sql": {
+      "widgets": 1,
+      "connected": 12,
+      "tabs": 2,
+      "cells": 1,
+      "width": 667,
+      "height": 251,
+      "calls": 1,
+      "duration": 3412,
+      "heights": [
+        [
+          1,
+          [
+            325
+          ]
+        ],
+        [
+          378,
+          []
+        ],
+        [
+          1036,
+          [
+            200
+          ]
+        ],
+        [
+          1301,
+          [
+            251
+          ]
+        ]
+      ],
+      "image": "754bff9b3024ef364e5876da4d05633677d26a315bce98a695794db6ca9341ca"
+    },
+    "revision": {
+      "widgets": 1,
+      "connected": 8,
+      "tabs": 3,
+      "cells": 1,
+      "width": 667,
+      "height": 254,
+      "calls": 2,
+      "duration": 3078,
+      "heights": [
+        [
+          0,
+          [
+            216
+          ]
+        ],
+        [
+          279,
+          []
+        ],
+        [
+          839,
+          [
+            200
+          ]
+        ],
+        [
+          1062,
+          [
+            253
+          ]
+        ],
+        [
+          1088,
+          [
+            254
+          ]
+        ]
+      ],
+      "image": "a72cc4846ef08ca744a362dabd21a947f725e3779011e35b26f85f8dedbf4cb8"
+    }
+  },
+  "visible_peers": 1,
+  "inactive_views_during_switch": 22,
+  "tail": {
+    "bytes": 65,
+    "start": 492,
+    "last": 500
+  },
+  "live": [
+    {
+      "case": "million",
+      "command": "Проверить миллион строк",
+      "mounts": 1,
+      "answer": {
+        "ok": true,
+        "total": 1000000,
+        "rows": 24,
+        "first": {
+          "Код": 1,
+          "Остаток": 1000000,
+          "Строка": 1
+        },
+        "hash": "17d80aa2dd4e9b3b182e72e53e5d9c9f3e8667ce2999cd957803bfc3d3bd5c62"
+      },
+      "size": 307
+    },
+    {
+      "case": "linked",
+      "command": "Проверить источники таблицы",
+      "mounts": 1,
+      "answer": {
+        "ok": true,
+        "total": 1000000,
+        "rows": 24,
+        "first": {
+          "Код": 1,
+          "Остаток": 1000000,
+          "Строка": 1
+        },
+        "hash": "17d80aa2dd4e9b3b182e72e53e5d9c9f3e8667ce2999cd957803bfc3d3bd5c62"
+      },
+      "size": 307
+    },
+    {
+      "case": "pdf",
+      "command": "Показать QF1 на схеме",
+      "mounts": 1,
+      "answer": {
+        "ok": true,
+        "page": 2,
+        "pages": 2,
+        "hits": 1
+      },
+      "size": 162
+    },
+    {
+      "case": "locate",
+      "command": "Найти первоисточники в Э7",
+      "mounts": 1,
+      "answer": {
+        "ok": true,
+        "kind": "trace"
+      },
+      "size": 147
+    },
+    {
+      "case": "pair",
+      "command": "Сверить итог партии",
+      "mounts": 1,
+      "answer": {
+        "ok": true,
+        "sum": 8300
+      },
+      "size": 141
+    },
+    {
+      "case": "profile",
+      "command": "Показать профиль операций",
+      "mounts": 1,
+      "answer": {
+        "ok": true,
+        "release": "native-66892d099cb51888",
+        "calls": 6
+      },
+      "size": 180
+    }
+  ],
+  "targeted": {
+    "rows": 1000000,
+    "pageSize": 12,
+    "first": 1,
+    "middle": 499995,
+    "last": 1000000,
+    "after_navigation": {
+      "before": "1.0.21",
+      "after": "1.0.22",
+      "old_missing": true,
+      "plan": 792,
+      "source": true
+    },
+    "pdf": [
+      2,
+      1,
+      2
+    ],
+    "cell": "Э7!D2",
+    "formula": "=B2*C2",
+    "snapshots": {
+      "ascending": "8387941ecef2963812951f827d8a196d9b81e3faf59bb84a46bf795b07437df6",
+      "both": "29bb3baf90043ec3c39d82ba18151c59abb158396f87afca61c57200158e03f4",
+      "descending": "d50a3f933d3ba4633dfbfb504095ccc903f8ef116690ec3b74cae7b70d1a1e32",
+      "end": "b5e9c3523bfe987b2afc6e1c279571e5ee4d932d81a3864dca136f04665d3943",
+      "excel": "34d28a85cfe7e5bdebd77d5d96b33711a17580632f5c10d85af6046ac33095c1",
+      "first": "1b2c220ca6958cfbb6225ebb127e61ff2bde1034f80c10f8b13cc8b4b17eb9fa",
+      "linkedboth": "607a787a463fe864721802850c6ba709e5f31985879cdaff3f7dde9417be65fd",
+      "linkedend": "6a6886e14b9429f3d31b5cb913b7115e0ac66751537078a0ef206610b90fb81c",
+      "linkedinputs": "56b5eb561f40bf7431e5c2e736a2e0c49cdee14793cd683d6ad7f4dad40ad0f7",
+      "linkedpreview": "2bfa260d40084d5cf35342617cd9677cd9481675b3816b6fc40408fa70346694",
+      "middle": "ece0d62dda5c875ed2c47034541120b0e6d53facd9193d88bc45db73406fe6e6",
+      "page1": "0dd25733cfa4efcfeae6f41f1520949ef35128bb25a212b4a4cb831b2a34a387",
+      "page2": "3bafc82caf3367fd85be027b9617c2c447f389a6dd53b7eb7c78505b9193a34d",
+      "pair": "c7d7f995a6b267651b1a2cc6682e8056a569f9801ba8864ceb0ad3384b06b13e",
+      "planfull": "8b3dc09b5ac9eb7d64ad28a283d35f87284f0b9d4100cad9c6137d5818fb9c8b",
+      "profile": "555bd8d3217391a4233248abac8b1df8e4d3de38ab1d8df5ca4c4346d9765e5d",
+      "revisit": "3bafc82caf3367fd85be027b9617c2c447f389a6dd53b7eb7c78505b9193a34d",
+      "sources": "8f59c9573546ff45314c5955c9cf0c4e6baf07666eed819b4512d55020371591",
+      "sqlplan": "aaca742565aaa9dd3f0613535be7e527e9875501195d38d63ad99f08c5a3ace2"
+    }
+  }
+}

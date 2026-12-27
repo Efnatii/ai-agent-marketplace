@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Native + Code Mode · Проверка 1.0.22</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#141516;--card:#1c1d20;--raised:#232428;--stroke:#34363c;--fg:#f0f0f2;--muted:#aaaeb8;--accent:#78dac2;--before:#b0a1f2;--warn:#ffd18e;--red:#ffa39b;--font:Inter,"Segoe UI",system-ui,sans-serif}
+html{background:var(--bg);color:var(--fg);font:15px/1.48 var(--font);scroll-padding-top:95px}
+body{margin:0}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;border:0;border-radius:.58rem;padding:.54rem .9rem;line-height:1.35;text-align:left}button:hover{background:#2b2c31}button:active{transform:translateY(1px)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+[hidden]{display:none!important}.frame{width:min(1240px,93%);margin:0 auto}
+header{border-bottom:1px solid var(--stroke);background:#141516f5;position:sticky;top:0;z-index:4;backdrop-filter:blur(16px)}
+header .frame,.inline,.head,.brand,.split,.controls,.switch,.barrow,.caption{display:flex;align-items:center;gap:12px}
+header .frame,.split,.head{justify-content:space-between}header .frame{min-height:77px;gap:18px}
+.brand{font-size:17px;font-weight:650;letter-spacing:-.3px}.brand span{color:var(--muted);font-size:13px;font-weight:500;letter-spacing:normal}
+.mark{width:32px;height:32px;flex-shrink:0}
+nav,.switch{display:flex;gap:4px;flex-wrap:wrap}
+nav button,.switch button{font-size:14px;color:var(--muted);font-weight:550}
+button[aria-pressed=true]{background:var(--raised);color:white;box-shadow:inset 0 0 0 1px #ffffff12}
+nav button[aria-pressed=true]{color:var(--accent);background:#23312f}
+main{padding-top:2.4rem;min-height:72vh}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,3.8vw,48px);font-weight:600;letter-spacing:-.039em;line-height:1.13}
+h2{font-size:clamp(22px,2.1vw,30px);font-weight:600;letter-spacing:-.026em;line-height:1.24}
+h3{font-size:17px;font-weight:600;line-height:1.29;letter-spacing:-.012em}
+.eyebrow{font-size:12px;font-weight:650;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent);margin-bottom:13px}
+.small,.sub,footer{font-size:13px;color:var(--muted)}.lead{color:#c0c3cb;font-size:clamp(15px,1.3vw,17px);max-width:79ch;margin-top:12px}
+.head{margin-bottom:22px;gap:20px;align-items:flex-end}
+.panel,.tile{min-width:0;background:var(--card);border:1px solid var(--stroke);border-radius:16px;padding:22px}
+.panel+.panel,.space{margin-top:17px}.two,.three,.four,.layout,.facts,.commandlist{display:grid;gap:15px;align-items:stretch}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.four{grid-template-columns:repeat(4,minmax(0,1fr))}.layout{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}
+.hero{padding:27px 28px;background:linear-gradient(112deg,#1d2828,#1c1d20 73%)}
+.meta{border-radius:8px;font-size:12px;line-height:1.4;padding:.4em .72em;background:#2c2d33;color:#d6d7dc;font-weight:580;display:inline-block}
+.good{color:var(--accent)}.warn{color:var(--warn)}.old{color:var(--before)}.red{color:var(--red)}
+.meta.good{background:#223832}.meta.warn{background:#393024}.meta.old{background:#2f2a42}
+.huge,.stat,.num,.value,td,th{font-variant-numeric:tabular-nums}
+.huge{font-size:clamp(46px,6.6vw,86px);font-weight:550;letter-spacing:-.058em;line-height:1.08;margin:13px 0}
+.stat{font-size:clamp(25px,2.5vw,36px);font-weight:590;letter-spacing:-.04em;margin:4px 0;line-height:1.2}
+.mono,code{font:13px/1.48 Consolas,ui-monospace,monospace;overflow-wrap:anywhere}
+.barrow{margin-top:13px;align-items:center;display:grid;grid-template-columns:minmax(95px,1fr) minmax(47px,1.4fr) minmax(64px,auto);gap:10px;font-size:14px}
+.value{text-align:right;font-weight:600;white-space:nowrap}.track{overflow:hidden;position:relative;background:#303238;border-radius:4px;height:10px}
+.track i{display:block;height:100%;border-radius:inherit;background:var(--accent)}.track i.violet{background:var(--before)}.track i.grey{background:#9da1ad}
+.note{line-height:1.55;border-left:2px solid #51565d;padding:2px 0 2px 14px;margin-top:18px;color:#c8cbd0;font-size:14px}
+.compact{font-size:14px;color:#d0d1d6}.tidy{margin-top:9px}
+.link{padding:0;color:var(--accent);font-weight:580;font-size:14px}.link:hover{background:none;text-decoration:underline}
+.tile{display:flex;flex-direction:column;gap:9px}.tile p{flex:1}
+button.tile:hover{border-color:#5a6668;background:#202529}
+.number{color:#7a7e89;font-weight:450;font-size:14px}.sub{line-height:1.5}
+.controls,.inline,.split,.caption{flex-wrap:wrap}.controls{justify-content:space-between;align-items:flex-start;gap:9px 16px}.controls+.controls{margin-top:9px}
+.slab{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:15px}
+.facts{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:22px}.facts>.metric{border-top:1px solid #373a3f;padding-top:14px}
+.bars{margin:18px 0 8px}.pairdots{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));height:96px;align-items:center;gap:3px;position:relative;margin:10px 0}
+.pairdots:after{content:'';position:absolute;left:0;right:0;height:1px;top:50%;background:#68707a;pointer-events:none}
+.dot{position:relative;height:100%;cursor:help;min-width:0}.dot i{position:absolute;left:10%;width:80%;background:var(--accent);border-radius:3px}.dot i.loss{background:#eba797}.dot:focus,.dot:hover{background:#ffffff09}
+.nowrap{white-space:nowrap}.scroller{overflow:auto;max-width:100%;scrollbar-width:thin}
+table{width:100%;font-size:14px;border-spacing:0;border-collapse:collapse}
+th,td{text-align:right;padding:10px;border-bottom:1px solid var(--stroke);white-space:nowrap}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th{font-size:12px;color:var(--muted);font-weight:600}tr:last-child td{border-bottom:0}tr:hover td{background:#ffffff03}summary{cursor:pointer;font-weight:600}
+select,input{font-size:14px;max-width:100%;background:#222428;border:1px solid #42464c;border-radius:9px;padding:10px 12px}
+input[type=search]{width:100%;max-width:420px}
+select{min-width:138px}label{min-width:0}
+.shotbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:14px 0}
+.shotbar select{flex:1;min-width:0}.prev{background:#25272b;text-align:center;min-width:36px;border:1px solid #3c4148;border-radius:8px;padding:.44em .8em}
+.shotwrap{background:#101112;border:1px solid var(--stroke);border-radius:12px;overflow:hidden}
+.shot{display:block;position:relative;width:100%;padding:0;cursor:zoom-in}
+.shot img{display:block;width:100%;height:auto;max-height:76vh;object-fit:contain}
+dialog{background:#0b0b0c;color:white;border:1px solid #333;position:fixed;inset:0;padding:0;width:99vw;height:99vh;max-height:none;max-width:none;overflow:auto}
+dialog::backdrop{background:#0b0b0cf2}dialog img{width:100%;height:calc(100% - 60px);object-fit:contain;cursor:zoom-in}
+dialog.full img{width:auto;height:auto;max-width:none;cursor:zoom-out;display:block;margin:auto}
+dialog .split{position:sticky;top:0;left:0;background:#141516;padding:9px 16px;z-index:1}
+#caption{display:grid;grid-template-columns:1fr auto;align-items:start;gap:12px;margin:12px 0;color:#cbced4;font-size:14px}
+#caption small{color:var(--muted)}.stack{display:grid;gap:10px}.commandlist{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.cmd{display:flex;align-items:center;gap:10px;padding:13px 15px;border-radius:10px;background:var(--raised);justify-content:space-between}
+.features{border-right:1px solid var(--stroke)}
+.chapter{display:grid;grid-template-columns:40px 1.1fr 1fr;gap:16px;align-items:start;padding:14px 2px;border-top:1px solid var(--stroke);font-size:14px}
+.chapter strong{font-weight:540}.chapter .small{font-size:14px}
+footer{padding:26px 0 34px;border-top:1px solid var(--stroke);margin-top:32px!important}
+footer .mono{font-size:11.5px}.spaced{display:flex;flex-direction:column;justify-content:space-between;gap:19px}
+.rule{margin:21px 0 0;padding-top:16px;border-top:1px solid #3a3b40}
+@media(max-width:970px){header .frame{gap:10px;display:block;padding:14px 0 9px}.brand{margin-bottom:10px}header{position:static}.layout,.two{grid-template-columns:1fr}.three,.four{grid-template-columns:repeat(2,minmax(0,1fr))}.head{align-items:flex-start;flex-direction:column}.facts{gap:16px}.panel+.panel{margin-top:0}.space,.panel.space{margin-top:15px}.panel{padding:18px}}
+@media(min-width:971px){.two>.panel+.panel,.layout>.panel+.panel,.three>.panel+.panel{margin-top:0}}
+@media(max-width:640px){.frame{width:94%}main{padding-top:17px}nav button,.switch button{font-size:13px;padding:7px 9px}.three,.four,.commandlist{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr;gap:14px}.eyebrow{font-size:11px}.chapter{grid-template-columns:25px 1fr;gap:4px 10px}.chapter .small{grid-column:2}.panel,.hero,.tile{padding:15px;border-radius:13px}.barrow{font-size:13px;gap:7px;grid-template-columns:minmax(86px,1fr) minmax(20px,1fr) auto}.shotbar{gap:6px}#caption{grid-template-columns:1fr}#caption small{grid-row:1}dialog .split{padding:9px 6px;gap:5px}.brand{font-size:16px}select{font-size:13px;padding:9px 6px}.head{gap:12px}.shot img{max-height:none}.lead{font-size:15px}.note{font-size:13px}.sub{font-size:12px}.caption{font-size:13px}dialog #modalname{width:100%}dialog img{height:calc(100% - 100px)}}
+</style>
+</head>
+<body>
+<header><div class="frame"><div class="brand"><svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#243a37"/><path d="M7 24V10l16 14V10M27 10v14" fill="none" stroke="#78dac2" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>Native + Code Mode <span>1.0.22</span></div><nav id="nav" aria-label="Раздел отчёта"></nav></div></header>
+<main class="frame">
+<section id="home">
+<div class="head"><div><div class="eyebrow">Проверка выпуска · Windows x64</div><h1>Где экономится время</h1><p class="lead">Сравнение с 1.0.20 на одном ПК. Действия выполняли Codex App Server, Native и MCP. Ответы для запуска задал локальный сценарий. Время внешней модели и стоимость API здесь не измерялись.</p></div></div>
+<div class="layout">
+<article class="panel hero"><div class="slab"><h3>Повторный поиск по 300 PDF</h3><span class="meta good">20 сопоставимых троек</span></div>
+<div class="huge good" id="gain"></div><p class="compact" id="headline"></p><div class="bars" id="introtime"></div>
+<p class="note" id="breakeven"></p><button class="link space" data-go="docs">Сравнить с ручным кэшем →</button></article>
+<article class="panel spaced"><div><div class="slab"><h3>Подключение библиотек</h3><span class="meta">Изолированная среда</span></div>
+<div class="stat" id="weight"></div><p class="compact">Размер пакетов Python для двух основных наборов</p><div class="bars" id="introbytes"></div>
+<p class="small">МБ по 1 000 000 байт. Показаны файлы для установки без учёта готового кэша. Место на диске после распаковки отличается.</p></div>
+<div><p class="note">После установки таблиц к чтению документов добавились 18 пакетов. Три уже были общими. Отдельно проверены откат и повторная установка.</p><button class="link space" data-page="release">Посмотреть состав →</button></div>
+</article></div>
+<div class="head space"><h2>Первый запуск и повтор</h2><span class="small">Значения по 20 парам каждого режима</span></div>
+<div class="four" id="cards"></div>
+<p class="compact space" id="startcost"></p>
+<div class="panel space"><div class="slab"><h3>Проверено в стандартном Codex App</h3><button class="link" data-page="desktop">Открыть проверку →</button></div>
+<div class="facts" id="facts"></div><p class="note">В истории из 36 вызовов виден один виджет. При переходах между чатами в клиенте оставались до 22 скрытых представлений. В одном из 24 чатов с одиночным отказом MCP отобразилась штатная строка. Эти случаи учитываются отдельно.</p></div>
+</section>
+<section id="compare" hidden>
+<div class="head"><div><div class="eyebrow">Сравнение с 1.0.20</div><h1>Время и объём вызовов</h1></div><span class="meta">Пары сохранены вместе с выбросами</span></div>
+<div class="panel">
+<div class="controls"><div id="tasks" class="switch"></div></div>
+<div class="controls rule"><div class="switch" id="routes"></div><div class="switch" id="stages"></div></div>
+</div>
+<div class="layout space">
+<article class="panel"><div class="slab"><h2 id="task_title"></h2><span id="verdict" class="meta"></span></div><p class="compact" id="explain"></p>
+<div class="bars" id="times"></div>
+<div class="facts" id="detail_stats"></div>
+<p class="note" id="why"></p></article>
+<article class="panel"><div class="slab"><h3>Разница в каждой паре</h3><span class="small">мс</span></div>
+<div class="inline small"><span class="good">Выше — быстрее</span><span class="red">Ниже — медленнее</span></div>
+<div class="pairdots" id="diffs"></div><p class="small" id="hint" aria-live="polite"></p>
+<div class="rule stack" id="secondary"></div></article>
+</div>
+<details class="panel space" id="observations"><summary>Посмотреть все 20 пар</summary><div class="scroller space"><table id="raw"></table></div><p class="small space" id="method"></p></details>
+<details class="panel space" id="usage"><summary>Код, ответы и повторное использование</summary><p class="compact space" id="callnote"></p>
+<div class="scroller space"><table id="counts"></table></div>
+<p class="small space">Подсчёт по o200k_base. Объём кода не включает всю переписку и инструкции. Токены схем указаны отдельно. Показаны медианы по отдельным этапам и сумма размеров двух ячеек при повторе.</p></details>
+<details class="panel space"><summary>Какие измерения считаются достаточными</summary><div class="compact space stack">
+<p>Процент экономии равен единице за вычетом отношения медианы после изменения к медиане до изменения. Для интервала 95% выполнено 8 000 повторных выборок с возвращением. Пара сохраняется при каждой выборке.</p>
+<p>Первый и повторный запросы к одному экземпляру измерены отдельно. В раздельных оценках объединены два одинаковых блока по 10 пар каждого режима. В исходных смешанных оценках оба обращения остаются в одном кластере. У смешанной медианы есть особенность — её могут определить самые быстрые первые запуски и самые медленные повторы.</p>
+<p>Порог требует выигрыша по медиане не меньше 15%, положительной нижней границы интервала, роста p90 максимум на 10% и правильности всех ответов. Интервалы относятся к отдельным сценариям. В карточках отдельно отмечено совпадение направления в двух блоках.</p>
+<p>Повторный поиск по PDF проверяли в 20 тройках с перестановкой порядка. Время первого поиска включает подготовку. Токены относятся к измеренным программам ячеек в кодировке o200k_base. Работа модели, её выбор инструментов и цена вызовов провайдера здесь не оценивались.</p>
+</div></details>
+</section>
+<section id="desktop" hidden>
+<div class="head"><div><div class="eyebrow">E2E · окно 1 280 × 820 · Win+Tab</div><h1>Что видно в чате</h1><p id="screenintro" class="lead"></p></div></div>
+<div id="gallery" hidden>
+ <div class="switch" id="categories"></div>
+ <div class="shotbar"><button id="prev" class="prev" aria-label="Предыдущий кадр">←</button><select id="shotpick" aria-label="Выбрать снимок"></select><button id="next" class="prev" aria-label="Следующий кадр">→</button></div>
+ <div class="shotwrap"><button id="zoom" class="shot" aria-label="Открыть снимок крупнее"><img id="shot" alt="" width="1280" height="820"></button></div>
+ <div id="caption"><p id="shotnote"></p><small id="shotcount"></small></div>
+</div>
+<div class="panel space"><div class="slab"><h3>Проверки в открытом чате</h3><span class="meta good">6 из 6</span></div>
+<div class="stack compact">
+<p>Таблица из миллиона строк. В начале, в середине и в конце отрисовано по 12 строк. После смены сортировки раскрылся план DuckDB. У таблицы с условием из XLSX отдельно открылись источники.</p>
+<p>В просмотрщике PDF найден QF1. Пройден путь 2 → 1 → 2. В составе результата раскрыты вторая страница PDF и исходная формула =B2*C2 в ячейке Э7!D2.</p>
+<p>Параллельная ячейка объединила значения 415 из Python и 20 из PowerShell. Получено 8 300. Профиль в последнем запросе вернул идентификатор этого же выпуска.</p>
+</div></div>
+<details id="receipts" class="panel space"><summary>24 чата и 68 вызовов из сохранённой истории</summary><div class="scroller space"><table id="chats"></table></div>
+<p class="small space">Вкладки включают код ячейки. В чате с большой историей доступны 30 действий и 5 вкладок Code Mode. На месте виден один виджет. У отдельных ошибок без виджета остаётся строка активности.</p></details>
+<p class="note">Проверка прошла в изолированном профиле штатной сборки с той же описью плагина. Программа использовала отдельный видимый стол без переноса пользовательского окна. При смене чатов зарегистрировано до 22 скрытых WebView других чатов. В отдельном тесте высоты карточки сдвиг составил 0 пикселей, родитель после финальной реплики сдвинулся на 37 пикселей.</p>
+</section>
+<section id="features" hidden>
+<div class="head"><div><div class="eyebrow">Возможности и условия применения</div><h1>46 функций и 22 команды</h1><p class="lead">Возможности 1.0.21 с уточнениями по карточкам и источникам в 1.0.22. Выберите раздел или найдите команду по названию.</p></div></div>
+<div class="controls"><div class="switch" id="groups"></div><input id="find" type="search" aria-label="Поиск по функциям и командам" placeholder="Например, PDF, снимок или SQL"></div>
+<div class="panel space"><div class="slab"><h3 id="found"></h3><button class="link" id="clear">Сбросить фильтры</button></div><div id="functions"></div></div>
+<div class="head space"><h2>Команды через $</h2><span class="small">Выберите команду и допишите задачу в чате</span></div><div class="commandlist" id="commands"></div>
+</section>
+<section id="release" hidden>
+<div class="head"><div><div class="eyebrow">Комплект для Windows x64</div><h1>Состав и проверка</h1></div></div>
+<div class="two">
+<div class="panel"><h2>Что ставить</h2>
+<p class="compact space">Через маркетплейс выберите Native + Code Mode. Затем проверьте доступные среды командой <code>$native-doctor</code>. Для работы с таблицами или PDF уточните текущий набор через <code>$native-find</code>.</p>
+<div class="scroller space"><table id="packs"></table></div>
+<p class="small space">Состав проверен для Python 3.12 на Windows x64. Полный каталог содержит дополнительные возможности, в том числе распознавание текста. Если библиотека уже доступна, объём может быть меньше.</p>
+<p class="note">Для набора readers в описи есть предупреждение GHSA-rr9w-vmjp-9cg9 для Pillow 13.0.0. Компонент ImageMath в этой проверке не использовался. Перед установкой проверьте предупреждения плана.</p></div>
+<div class="panel"><h2>Что проверено</h2>
+<div id="verification" class="stack space compact"></div>
+<h3 class="rule">Чего не доказывают замеры</h3>
+<p class="compact tidy">Проверки используют локальные ответы с заданными вызовами. Выбор инструментов живой моделью, тариф и время провайдера не измерены. Клиенты без совместимого механизма виджетов получают стандартные результаты MCP. Первый запуск дополнительных языков требует соответствующих сред.</p></div>
+</div>
+<div class="panel space"><h3>Сверить версию</h3><div id="build" class="stack space mono"></div><p class="small space">Для локальной проверки в распакованном комплекте выполните следующие команды.</p>
+<div class="stack space mono"><span>python -B tests/check_release.py --history</span><span>python -B verification/starts_122.py</span><span>python -B verification/repeated_122.py</span></div></div>
+</section>
+</main>
+<footer class="frame split"><span>Native + Code Mode · Сборка 1.0.22</span><span>Автономный отчёт · Без запросов в сеть</span></footer>
+<dialog id="modal"><div class="split"><span id="modalname"></span><div class="inline"><button id="earlier" class="prev" aria-label="Назад">←</button><button id="later" class="prev" aria-label="Вперёд">→</button><button id="dismiss" class="prev">Закрыть</button></div></div><img id="big" alt="Развернутый снимок" title="Переключить масштаб"></dialog>
+<script id="data" type="application/json">%REPORT_DATA%</script>
+<script>
+'use strict';
+const D=JSON.parse(document.getElementById('data').textContent),$=id=>document.getElementById(id),
+ num=(v,n=1)=>Number(v).toLocaleString('ru-RU',{maximumFractionDigits:n}),
+ ms=v=>num(v)+' мс',pct=v=>num(v)+'%',sig=v=>(v>0?'+':'')+pct(v),fields=D.results;
+function el(tag,cl,txt){let e=document.createElement(tag);if(cl)e.className=cl;if(txt!==undefined)e.textContent=txt;return e}
+function txt(id,v){$(id).textContent=v}
+function button(label,fn,cl=''){const e=el('button',cl,label);e.onclick=fn;return e}
+function nav(where,opts,active,fn){
+ const host=$(where);host.replaceChildren();
+ for(const [key,value]of Object.entries(opts)){
+  const b=button(value,()=>fn(key));b.setAttribute('aria-pressed',String(key===active));b.dataset.key=key;host.append(b)
+ }
+}
+const pages={home:'Обзор',compare:'Сравнение',desktop:'Виджеты',features:'Функции',release:'Проверка'};
+function go(p,hash=true){
+ if(!Object.hasOwn(pages,p))p='home';
+ for(const name in pages)$(name).hidden=name!==p;
+ nav('nav',pages,p,k=>go(k));
+ if(hash&&location.hash!=='#'+p)location.hash=p;
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',()=>go(location.hash.slice(1),false))
+function stats(host,entries){
+ const h=$(host);h.replaceChildren();
+ for(const [v,k,cl]of entries){
+  let b=el('div','metric');b.append(el('div','small',k),el('div','stat '+(cl||''),v));h.append(b)
+ }
+}
+function bars(host,lines,fmt=ms){
+ let h=$(host);h.replaceChildren();let cap=Math.max(...lines.map(v=>v[1]));
+ for(const [name,v,cl]of lines){
+  let l=el('div','barrow'),bar=el('div','track'),p=el('i',cl||'');p.style.width=(100*v/cap)+'%';bar.append(p);
+  l.append(el('span','',name),bar,el('span','value',fmt(v)));h.append(l)
+ }
+}
+function tab(id,columns,list){
+ let table=$(id),head=el('thead'),body=el('tbody'),row=el('tr');
+ for(const k of columns)row.append(el('th','',k));head.append(row);
+ for(const values of list){let tr=el('tr');for(const v of values)tr.append(el('td','',v));body.append(tr)}
+ table.replaceChildren(head,body)
+}
+const m=D.parts.wheel_bytes,mb=n=>num(n/1e6,2)+' МБ',
+ one=fields['full.changed'][0],cache=fields['manual.changed'][0],a0=fields['full.first'][0];
+txt('gain','−'+pct(one.gain));
+txt('headline','времени относительно повторного чтения всех документов после изменения трёх файлов. Сохранились правильные ссылки на документы и страницы.')
+bars('introtime',[['Полное чтение',one.before,'violet'],['Индекс Native',one.after],['Кэш в Python',cache.before,'grey']]);
+txt('breakeven','Первый поиск с построением индекса занял '+ms(a0.after)+' против '+ms(a0.before)+' при полном чтении. По медианам затраты окупаются примерно за '+D.changed+' повтора. В живом сеансе ручной кэш Python оказался быстрее индекса.');
+txt('weight',mb(m['both-before']));
+bars('introbytes',[['Полный набор',m['full-before'],'violet'],['Оба набора',m['both-before']],['Таблицы',m['tables-before'],'grey']],mb);
+const tasks={docs:'300 PDF',kns:'КНС',pages:'Э7 / AUX',book:'Ведомость',small:'Один вызов'};
+const explain={
+ kns:'Сборка КНС 0032-0525 V643. rg находит исходный STEP. КОМПАС MCP параллельно читает каталог и SDK. Идентификатор записи нужен для чтения всех шести частей.',
+ pages:'Э7 / AUX. Проверка 100 строк по 11 страницам. Правило выбора находится в конце. Источником служит локальный контрольный MCP.',
+ book:'Чтение контрольной ведомости XLSX в Python и сверка рассчитанного результата.',
+ small:'Один короткий вызов PowerShell без зависимых чтений.'
+};
+let choice='docs',arm='full',phase='changed',route='release_route',start='warm';
+function openTask(t){choice=t;route='release_route';phase='changed';arm=t==='docs'?'manual':'full';start='warm';change();go('compare')}
+for(const t of ['kns','pages','book','small']){
+ let tag='release_route.'+t+'.',cold=fields[tag+'cold'][0],warm=fields[tag+'warm'][0],b=button('',()=>openTask(t),'tile');
+ b.append(el('h3','',tasks[t]),el('div','small','Медиана повтора, мс'),el('div','stat',num(warm.before)+' → '+num(warm.after)),el('p','compact','При старте '+ms(cold.before)+' → '+ms(cold.after)),el('span','link','Разобрать пары →'));
+ $('cards').append(b)
+}
+stats('facts',[[D.desktop.sets,'Чатов'],[D.desktop.calls,'Вызовов из истории'],[D.desktop.live.length,'Новых заданий'],[D.desktop.frames,'Снимков Win+Tab']]);
+for(const b of document.querySelectorAll('[data-page]'))b.onclick=()=>go(b.dataset.page);
+for(const b of document.querySelectorAll('[data-go]'))b.onclick=()=>openTask(b.dataset.go)
+const sumcells=(name,key)=>['cold','warm'].map(stage=>fields[name+'.'+key+'.'+stage][0].tokens_in).reduce((a,b)=>a.map((v,i)=>v+b[i]));
+const costs=sumcells('release_route','pages');
+txt('startcost','Во всех четырёх задачах ответы совпали с эталонами. По отдельным режимам запуска общий выигрыш во времени не подтверждён. Для Э7 две ячейки вместе занимают '+costs[0]+' → '+costs[1]+' токенов кода. Все 11 страниц прочитаны при каждом запросе.');
+const routes={release_route:'Использовать возможности выпуска',identical_route:'Запустить одинаковый код'};
+const phases={first:'Первый поиск',changed:'После правок'};
+const starts={cold:'С запуском',warm:'Повтор',all:'Смешанные · A',duplicate:'Смешанные · Б'};
+function change(){
+ $('observations').open=false;
+ nav('tasks',tasks,choice,k=>{choice=k;change()});
+ const docs=choice==='docs',mixed=!docs&&['all','duplicate'].includes(start);
+ nav('routes',docs?{full:'Против полного чтения',manual:'Против кэша Python'}:routes,docs?arm:route,k=>{if(docs)arm=k;else route=k;change()});
+ nav('stages',docs?phases:starts,docs?phase:start,k=>{if(docs)phase=k;else start=k;change()});
+ let id=docs?arm+'.'+phase:route+'.'+choice+'.'+start,[s,rows]=fields[id];
+ const names=docs?[arm==='full'?'Все PDF':'Кэш Python','Индекс Native']:['1.0.20','1.0.22'];
+ txt('task_title',tasks[choice]+' · '+(docs?phases[phase]:starts[start]).toLowerCase());
+ txt('explain',docs?'В 300 документах по две страницы. При повторном запросе изменены три файла, одно найденное совпадение исчезает. Проверены номер страницы и хеш каждого найденного фрагмента.':explain[choice]);
+ const decisive=s.threshold&&s.consistent!==false;
+ txt('verdict',decisive?'Порог пройден':s.threshold?'Разное направление по блокам':'Порог не пройден');
+ $('verdict').className='meta '+(decisive?'good':'warn');
+ bars('times',[[names[0],s.before,'violet'],[names[1],s.after]]);
+ stats('detail_stats',[[pct(Math.abs(s.gain)),s.gain>=0?'Времени меньше':'Времени больше',decisive?'good':s.gain<0?'warn':''],[s.wins+' / 20','Быстрее в парах'],[ms(s.p90_before),'p90 до'],[ms(s.p90_after),'p90 после']]);
+ let notes='Интервал 95% для выигрыша от '+pct(s.interval[0])+' до '+pct(s.interval[1])+'. Изменение p90 '+sig(s.p90_change)+'.';
+ if(mixed)notes+=' Медиана между двумя режимами может сильно зависеть от единичного медленного повтора.';
+ if(s.blocks)notes+=' Выигрыш по блокам A и Б составил '+pct(s.blocks[0])+' и '+pct(s.blocks[1])+'.';
+ if(docs&&phase==='changed'&&arm==='manual')notes+=' Сравнение учитывает собственный кэш в памяти работающего Python.';
+ txt('why',notes);
+ const diff=$('diffs'),max=Math.max(.001,...rows.map(v=>Math.abs(v[2]-v[3])));diff.replaceChildren();
+ for(let [i,record] of rows.entries()){
+   const delta=record[2]-record[3],w=el('div','dot'),b=el('i',delta<0?'loss':'');
+   b.style[delta<0?'top':'bottom']='50%';b.style.height=Math.max(.6,Math.abs(delta)/max*46)+'%';
+   const hint='Пара '+(i+1)+' · '+ms(record[2])+' → '+ms(record[3])+' · '+(delta<0?'дольше на ':'быстрее на ')+ms(Math.abs(delta));
+   w.tabIndex=0;w.setAttribute('role','img');w.setAttribute('aria-label',hint);
+   w.onfocus=w.onmouseenter=()=>txt('hint',hint);
+   w.append(b);diff.append(w)
+ }
+ txt('hint','Наведите на столбик или выберите его клавишей Tab.');
+ const sec=$('secondary');sec.replaceChildren();
+ function secondary(title,values,format=num){
+  if(!values)return;
+  let d=el('div','split compact');d.append(el('span','small',title),el('strong','num',values.map(z=>format(z)).join(' → ')));sec.append(d)
+ }
+ secondary('Токены кода ячейки',s.tokens_in||s.tokens);
+ secondary('Вызовы инструментов',s.tool_calls||s.calls);
+ secondary('Обработанные PDF',s.scans);
+ if(!docs&&start==='cold')secondary('Готовность процесса',s.cold_ms,ms);
+ if(!docs&&choice==='kns')secondary('От ID до начала чтения',s.gap_ms,ms);
+ const labels={cold:'Первый',warm:'Повтор',first:'Первый',changed:'Повтор'};
+ $('usage').hidden=docs;
+ if(!docs){
+  const pair=['cold','warm'].map(stage=>fields[route+'.'+choice+'.'+stage][0]);
+  txt('callnote',route==='identical_route'?'Одинаковый код в версиях 1.0.20 и 1.0.22. Это контроль влияния самого обновления.':'В первом обращении сохраняется повторяемая программа. При следующем обращении программа заново получает входные данные. Для КНС при первом запуске дополнительно загружается модуль управления зависимостями.');
+  const join=(x)=>x.map(v=>num(v,0)).join(' → ');
+  tab('counts',['Показатель · до → после','С запуском','Повтор'],[
+   ...[['Код ячейки','tokens_in'],['Текст результата','tokens_out'],['Схемы','schema_tokens'],['Вызовы инструментов','tool_calls'],['Загрузка модуля','kit_count']].map(([n,k])=>[n,...pair.map(b=>join(b[k]))]),
+   ['Код двух ячеек вместе','',join(sumcells(route,choice))]
+  ])
+ }
+ const last=docs?'PDF':choice==='kns'?'После ID, мс':'Старт, мс';
+ tab('raw',['№','Запуск',names[0]+', мс',names[1]+', мс','Токены','Вызовы',last],
+ rows.map((r,i)=>[i+1,labels[r[1]]+(docs?'':mixed?' · '+r[0]:r[0]>10?' · Б':' · А'),num(r[2],2),num(r[3],2),r[4]+' → '+r[5],r[6]+' → '+r[7],(docs||choice==='kns'?r.slice(10,12):r.slice(8,10)).map(x=>num(x,2)).join(' → ')]));
+ txt('method',docs?'В каждой тройке одинаковые входы. Приведены только два выбранных варианта.':mixed?'Десять подключений на вариант. Первое и второе обращения сопоставлены в одном блоке по номеру подключения.':'Пары 1–10 из блока А, 11–20 из независимого повторного блока Б. Порядок версий чередовался. Смешанные оценки используют эти же наблюдения.');
+}
+change();
+const story=[
+ ['Прокрутка и SQL',[
+ ['old-plan','1.0.21 · план исчез','Проверка прежнего выпуска. Вкладка плана раскрыта после сортировки, содержимое не появилось.'],
+ ['live-planfull','1.0.22 · план доступен','После прокрутки и двух сортировок открывается план с блоком Projection. Справа внутри поля можно развернуть весь текст.'],
+ ['live-first','1–12 · начало таблицы','Окно из 12 строк. В проверочном наборе ровно миллион записей.'],
+ ['live-middle','499 995–500 006 · середина','Ползунок перемещает окно таблицы. Первая строка — 499 995.'],
+ ['live-end','999 989–1 000 000 · конец','Последняя строка существует, её номер и значения сверены.'],
+ ['live-ascending','Остаток ↑','Сортируется полный набор, в начало переместилась миллионная запись.'],
+ ['live-descending','Остаток ↓','Обратная сортировка вернула первую запись в начало.'],
+ ['live-sqlplan','Момент раскрытия','План только что появился под таблицей. В кадре «1.0.22 · план доступен» показано поле после сдвига в видимую область.'],
+ ['live-linkedend','Условие из Excel','Запрос возвращает миллион строк, только если проверенная сумма из ведомости равна 160.'],
+ ['live-linkedinputs','Открытие источников','Ссылки на исходные данные после перехода в конец таблицы.'],
+ ['live-linkedboth','Источники после прокрутки','В поле «Источники» осталось имя файла Позиции.xlsx.']
+ ]],
+ ['PDF и Excel',[
+ ['live-sources','Список первоисточников','Схема и ячейка исходной ведомости доступны в одной карточке.'],
+ ['live-excel','Стоимость · Э7!D2','Открыта ячейка с формулой =B2*C2. Соседние строки позволяют увидеть исходное количество и цену.'],
+ ['live-both','Ячейка и схема','Оба фрагмента доступны вместе. Здесь видна нижняя часть с ячейкой D2.'],
+ ['live-linkedpreview','Обе ссылки','Тот же результат с начала карточки.'],
+ ['live-page2','Схема · страница 2','На второй странице найдено обозначение QF1.'],
+ ['live-page1','Назад к странице 1','Переключение страницы внутри виджета.'],
+ ['live-revisit','Возврат к совпадению','Страница 2 и метка совпадения восстановлены.'],
+ ['seen-book-view','Цены по ведомости','Контрольные строки 5 × 8 и 6 × 20 дали 40 и 120.'],
+ ['seen-quote-view','Итог КП','Контрольный итог ведомости равен 822 130 копейкам. Использованы проверочные данные.']
+ ]],
+ ['Выполнение',[
+ ['live-pair','Две среды в одной ячейке','Значения 415 и 20 из Python и PowerShell использованы в одном результате 8 300.'],
+ ['live-profile','Профиль испытания','Профиль возвращает идентификатор загруженного ядра 1.0.22.'],
+ ['seen-batch-view','Четыре среды','Четыре действия и вкладка Code Mode в одном виджете.'],
+ ['seen-work-repeat','Python','Расчёт с переменными в сеансе. Пять единиц по восемь дают 40.'],
+ ['seen-sql-view','SQL','Выполнен прямой запрос, ожидаемый результат 42.'],
+ ['seen-revision-view','Версия 1','До правки строки формула возвращает 30.'],
+ ['seen-revision-tab2','Версия 2 · исправленная строка','Вычисление возвращает 45. Удалённая и добавленная строки видны с сохранением подсветки.'],
+ ['seen-silent-view','Успех без печати','Присваивание выполнено. Для программы без печати показан статус.'],
+ ['seen-wait-view','Фоновый запуск','В одной группе доступны запуск и ожидание.'],
+ ['seen-history-view','История · 36 вызовов','Один видимый виджет. Полоса вкладок содержит 30 действий и 5 ячеек Code Mode.'],
+ ['seen-history-tab34','Последний вызов истории','Вручную выбран последний элемент. Исходная программа и выведенное число 36 проверены.']
+ ]],
+ ['Вывод и отказы',[
+ ['seen-tail-view','Запуск длинного вывода','Три вызова в одной группе. Ничего повторно не запускалось ради показа.'],
+ ['seen-tail-tab2','Дождаться завершения','Тот же запуск по окончании работы.'],
+ ['seen-tail-tab3','Дочитать · свернуто','Краткая строка с диапазоном байтов и началом содержимого.'],
+ ['seen-tail-expand','Дочитать · раскрыто','Один блок исходного вывода. Проверены все записи от QF492 до QF500.'],
+ ['seen-negative-item','Одиночная ошибка MCP','Ограничение хоста. Для одиночного isError осталась штатная строка активности без отдельного WebView.'],
+ ['seen-located-view','Ошибка с местом в коде','Код обработчика сохранил отказ. Карточка показывает исходную причину и строку 2.'],
+ ['seen-saved-view','Сохранённая ошибка','Повторное открытие данных отказа без повтора расчёта.'],
+ ['seen-err-view','Разбор исключения','Сохранённый пример с выделением причины.']
+ ]],
+ ['Представления',[
+ ['seen-table-view','Строки ведомости','Табличное представление в сохранённом чате.'],
+ ['seen-pdf-view','Лист PDF','Сохранённое состояние документа.'],
+ ['seen-gallery-view','Несколько изображений','Группа изображений с начальным кадром.'],
+ ['seen-timeline-view','Зависимости и время','Визуальное представление данных о вызовах.'],
+ ['seen-diff-view','Изменения','Сопоставление двух версий.'],
+ ['seen-mesh-view','КНС · геометрия','Фрагмент сборки V643, выбранный для показа. Он не заменяет проверку всей сборки.'],
+ ['seen-tree-view','Вложенные поля','Структура данных с раскрытием отдельных ветвей.'],
+ ['seen-trace-view','Связь с исходником','Сохранённые ссылки на документы.'],
+ ['seen-plan-view','План SQL','Представление плана отдельной карточкой.'],
+ ['seen-source-view','Версия исходника','Карточка исходного кода.']
+ ]]
+];
+const hasFrames=Object.keys(D.shots).length>0;let cat=0,ix=1;
+function choose(c=cat,i=ix){
+ cat=+c;const list=story[cat][1];ix=(+i+list.length)%list.length;
+ nav('categories',Object.fromEntries(story.map(([name],i)=>[i,name])),String(cat),c=>choose(c,0));
+ $('shotpick').replaceChildren(...list.map(([k,note],i)=>new Option(note,i)));$('shotpick').value=ix;
+ const [key,caption,note]=list[ix];
+ if(!Object.hasOwn(D.shots,key))throw Error(key);
+ const src='data:image/png;base64,'+D.shots[key];$('shot').src=src;$('shot').alt=caption;
+ if($('modal').open){$('big').src=src;$('modal').scrollTo(0,0)}
+ txt('modalname',caption);txt('shotnote',note);
+ txt('shotcount',(ix+1)+' / '+list.length+' в разделе · '+Object.keys(D.shots).length+' всего')
+}
+$('gallery').hidden=!hasFrames;
+if(hasFrames){
+ if(story.flatMap(z=>z[1]).length!==Object.keys(D.shots).length)throw Error('Число снимков');
+ txt('screenintro','Снимки отдельного экземпляра Codex App. Выберите раздел и кадр, нажмите на изображение для увеличения. Увеличенные кадры можно листать стрелками клавиатуры.');
+ choose();
+ $('shotpick').onchange=e=>choose(cat,e.target.value);
+ $('prev').onclick=$('earlier').onclick=()=>choose(cat,ix-1);
+ $('next').onclick=$('later').onclick=()=>choose(cat,ix+1);
+ $('zoom').onclick=()=>{$('modal').classList.remove('full');$('big').src=$('shot').src;$('modal').showModal()};
+ $('dismiss').onclick=()=>$('modal').close();
+ $('modal').addEventListener('close',()=>$('big').removeAttribute('src'));
+ $('big').onclick=()=>$('modal').classList.toggle('full');
+ document.addEventListener('keydown',e=>{if($('modal').open&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();choose(cat,ix+(e.key==='ArrowRight'?1:-1))}})
+}else{
+ txt('screenintro','В общем отчёте приведены измерения и проверенные состояния. Снимки рабочего стола остались в отдельной локальной версии отчёта.');
+ $('receipts').open=true
+}
+const named={};for(const [,list]of story)for(const [k,v]of list)if(k.startsWith('seen-')&&!named[k.split('-')[1]])named[k.split('-')[1]]=v;
+tab('chats',['Сценарий','Вызовы','Вкладки','Виджет','Высота, px'],Object.entries(D.desktop.cards).map(([k,v])=>[named[k]||k,v.calls||1,v.tabs||0,v.widgets?'виден':'строка',v.height||'—']));
+const groups=[['Все',1,46],['Исполнение',1,8],['Контекст',9,15],['Данные',16,22],['Рецепты',23,29],['Документы',30,36],['Связи',37,40],['Карточки',41,46]];
+let g=0;
+function search(){
+ nav('groups',Object.fromEntries(groups.map(([v],i)=>[i,v])),String(g),k=>{g=+k;search()});
+ const q=$('find').value.toLocaleLowerCase('ru').trim(),has=x=>x.join(' ').toLocaleLowerCase('ru').includes(q);
+ const list=D.features.filter(s=>s[0]>=groups[g][1]&&s[0]<=groups[g][2]&&has(s));
+ txt('found','Возможности · '+list.length+' из 46');
+ const out=$('functions');out.replaceChildren();
+ for(const [id,title,test] of list){
+  let row=el('div','chapter');row.append(el('span','mono number',String(id).padStart(2,'0')),el('strong','',title),el('span','small',test));out.append(row)
+ }
+ if(!list.length)out.append(el('p','small','В этом разделе совпадений нет.'));
+ const cmd=$('commands');cmd.replaceChildren();
+ for(const [id,name]of D.commands.filter(has)){
+  const r=el('div','cmd');r.append(el('span','mono good',id),el('span','small',name));cmd.append(r)
+ }
+ if(!cmd.children.length)cmd.append(el('p','small','Команд с таким названием нет.'))
+}
+$('find').oninput=search;$('clear').onclick=()=>{g=0;$('find').value='';search()};search();
+tab('packs',['Наборы','Пакеты','Размер'],[['tables','tables-before'],['readers','readers-before'],['Оба','both-before'],['После tables','readers-delta'],['Весь Python','full-before']].map(([n,k])=>[n,D.parts.files[k],mb(m[k])]));
+for(const t of [
+ '173 файла плагина сверены с описью. Пройдены установка, повторная установка, откат к 1.0.21 и возврат на новую версию.',
+ 'Проверены 22 команды и доступность нужных инструкций в App Server.',
+ D.node+' тест JavaScript и '+D.python+' теста Python. Отдельно проверены обмен Arrow и Parquet, сохранение кода и состояние сеанса.',
+ 'Стандартный Codex App и отдельная проверка в Chromium. В браузере пройдены 45 сценариев представлений, 17 проверок стабильности и 2 400 кадров настроек.',
+ 'В файле STEP сборки КНС 0032-0525 V643 прочитано 1 010 вхождений тел. Расчёт с контрольным PDF и ведомостью дал 8 221,30 ₽. После исключения KM2 программа остановила выдачу итога.'
+])$('verification').append(el('p','',t));
+for(const [name,value]of [['Сборка Codex',D.setup],['Ядро',D.engine],['SHA-256 файла inventory.json',D.sha]])$('build').append(el('div','',name+' · '+value));
+go(location.hash.slice(1),false)
+</script></body></html>

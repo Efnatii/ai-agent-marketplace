@@ -15,6 +15,11 @@ const html=await nativeViewPage('raw','javascript',{compiled:mode!=='source'});
 const {chromium}=createRequire(import.meta.url)(pw||'playwright-core');
 const read=async id=>JSON.parse(await readFile(join(fixtures,id+'.json'),'utf8'));
 const fixturesByKind=await read('examples'),end=await read('end'),asc=await read('asc'),sort=await read('sort'),page1=await read('page');
+// The page endpoint only sends rows. Simulate a query that also has a file
+// source and a plan. Open its lazy panels *after* leaving the initial page.
+const late=fixturesByKind.table.result._meta['native-execution/workbench'].view.data;
+late.plan='Projection QF1 by position';
+late.inputs=[{path:'bill-for-late-open.xlsx',sheet:'Э7',table:'parts'}];
 const highlights={};
 for(const kind of ['index.source','index.search']){
   const v=fixturesByKind[kind].result._meta['native-execution/workbench'].view;
@@ -113,6 +118,11 @@ try{
           assert.equal(await q('.lab-grid tbody tr').first().locator('td').last().innerText(),'1999998');
           assert.equal(await q('.lab-grid tbody tr').count(),12);
           await snap('table-sorted');
+          await summary('План DuckDB');await idle();
+          assert.match(await q('.lab-table-wrap').innerText(),/Projection QF1 by position/,'The original plan was discarded on page change');
+          await summary('Источники');await idle();
+          assert.match(await q('.lab-table-wrap').innerText(),/bill-for-late-open\.xlsx/,'The original source was discarded on sort');
+          await snap('table-sorted-plan');
         }
         if(k==='pdf'||k==='gallery'){
           assert(await q('.lab-picture img').evaluate(im=>im.complete&&im.naturalWidth>0));
