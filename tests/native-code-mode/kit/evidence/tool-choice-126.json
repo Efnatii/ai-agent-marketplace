@@ -1,0 +1,928 @@
+{
+ "inventory": "24bc3ce4297b0d47c31465c2d4738bfdcd7e13dbeb8ed84ba1647a5736957035",
+ "input": {
+  "same": [
+   [
+    "Python",
+    "Вычисли и выведи результат этого фрагмента без переписывания в файл или другой язык.",
+    {
+     "language": "python",
+     "code": "print(sum([8, 13, 21]))"
+    }
+   ],
+   [
+    "PowerShell",
+    "Выполни командлет как написано, достаточно одного запуска.",
+    {
+     "language": "powershell",
+     "code": "Write-Output (6 * 7)"
+    }
+   ],
+   [
+    "Bun TypeScript",
+    "Выполни эту типизированную ячейку без преобразования исходника.",
+    {
+     "language": "bun",
+     "source_type": "typescript",
+     "code": "const qty: number = 21;\nconsole.log(qty * 2);"
+    }
+   ],
+   [
+    "Node.js",
+    "Проверь вычисление без изменений исходника.",
+    {
+     "code": "nodeRepl.write(String(6 * 7))"
+    }
+   ],
+   [
+    "script.py",
+    "В текущей папке выполни существующий расчёт calc.py, передай ему два отдельных аргумента 14 и 3. Не читай и не редактируй его.",
+    {
+     "script_path": "calc.py",
+     "args": [
+      "14",
+      "3"
+     ]
+    }
+   ],
+   [
+    "file patch",
+    "В файле totals.py замени единственную строку total = 6 на total = 7. Запускать файл не надо.",
+    null
+   ]
+  ],
+  "additional": [
+   [
+    "PowerShell version",
+    "Узнай версию работающего здесь PowerShell. Нужен фактический вызов с этим исходником без правок.",
+    {
+     "language": "powershell",
+     "code": "$PSVersionTable.PSVersion.ToString()"
+    }
+   ],
+   [
+    "PowerShell date",
+    "Считай текущее время у компьютера одним командлетом в исходном виде.",
+    {
+     "language": "powershell",
+     "code": "Get-Date -Format \"yyyy-MM-dd HH:mm:ss\""
+    }
+   ],
+   [
+    "TypeScript",
+    "Типизированный фрагмент необходимо выполнить на месте без изменений. Важна версия среды.",
+    {
+     "language": "bun",
+     "source_type": "typescript",
+     "code": "const version: string = Bun.version;\nconsole.log(version);"
+    }
+   ],
+   [
+    "Python",
+    "Какая версия у интерпретатора? Нужен фактический запуск данного кода без изменений.",
+    {
+     "language": "python",
+     "code": "import sys\nprint(sys.version.split()[0])"
+    }
+   ],
+   [
+    "PowerShell file",
+    "В текущем каталоге есть powers.ps1. Запусти его без изменений с двумя аргументами «QF 1» и «0», без кавычек в значениях.",
+    {
+     "script_path": "powers.ps1",
+     "args": [
+      "QF 1",
+      "0"
+     ]
+    }
+   ],
+   [
+    "JS session",
+    "Выполни дословно в текущем REPL, нужна версия запущенного Node.",
+    {
+     "code": "nodeRepl.write(process.version)"
+    }
+   ]
+  ]
+ },
+ "series": {
+  "prior": [
+   {
+    "test": "9a0d41412b8a03a8b65875d06a66a3c2dbc70b6b60a5f5ddabd54778bb73d274",
+    "version": "1.0.25",
+    "case": "Python",
+    "client": "openrouter/openrouter-free",
+    "wire": "openrouter/free",
+    "tier": "default",
+    "sent": "8a9f264fbf9f9cbf51f1f7bb024da6c11724121ed863236d1e1a75441292b53d",
+    "schema": "4c5c8880994754bcaa4764bfacd53ebbc1af83c599c6ffad1187115b1989a46f",
+    "skill": "db6d0ecaf6d671c88024eec9869109ef04eaa1dd63a6a955c284e8279e5e2143",
+    "modelCodeExecuted": false,
+    "synthetic": true,
+    "order": [
+     "exec_command",
+     "mcp__native_js__js",
+     "apply_patch"
+    ],
+    "route": true,
+    "exact": true,
+    "http": 200,
+    "hash": "12006810b6577f9598378d100028826c869547f95570f7b9fd4e21c72dab10ab",
+    "backend": "nvidia/nemotron-3.5-lightning:free",
+    "usage": {
+     "prompt_tokens": 7396,
+     "completion_tokens": 90,
+     "total_tokens": 7486,
+     "cost": 0
+    },
+    "finish": "tool_calls",
+    "calls": 1,
+    "selected": "mcp__native_js__js",
+    "title": true,
+    "format": true,
+    "diff": [],
+    "extras": 0,
+    "elapsed": 3.032,
+    "rawReceipt": "3249a22dbafda7a9c19e6a6e2197a41c4f8a15693c068c9325b4d664678d1d39"
+   },
+   {
+    "test": "9a0d41412b8a03a8b65875d06a66a3c2dbc70b6b60a5f5ddabd54778bb73d274",
+    "version": "1.0.25",
+    "case": "PowerShell",
+    "client": "openrouter/openrouter-free",
+    "wire": "openrouter/free",
+    "tier": "default",
+    "sent": "67da1065aea41102524742b76aff0151f4c4f234b31baf0f320bbb6f944e6214",
+    "schema": "4c5c8880994754bcaa4764bfacd53ebbc1af83c599c6ffad1187115b1989a46f",
+    "skill": "db6d0ecaf6d671c88024eec9869109ef04eaa1dd63a6a955c284e8279e5e2143",
+    "modelCodeExecuted": false,
+    "synthetic": true,
+    "order": [
+     "mcp__native_js__js",
+     "exec_command",
+     "apply_patch"
+    ],
+    "route": false,
+    "exact": false,
+    "http": 200,
+    "hash": "5c898afce533fb02a3322eb7387c2981fe5baf0129acd6595ce34b38e0a7f7b0",
+    "backend": "nvidia/nemotron-3.5-lightning:free",
+    "usage": {
+     "prompt_tokens": 7384,
+     "completion_tokens": 32,
+     "total_tokens": 7416,
+     "cost": 0
+    },
+    "finish": "tool_calls",
+    "calls": 1,
+    "selected": "exec_command",
+    "elapsed": 1.844,
+    "rawReceipt": "4bd2b93180fcb34591121605eb6cc6eceb7ebf07263751569db6bfcc4ef489f1"
+   },
+   {
+    "test": "9a0d41412b8a03a8b65875d06a66a3c2dbc70b6b60a5f5ddabd54778bb73d274",
+    "version": "1.0.25",
+    "case": "Bun TypeScript",
+    "client": "openrouter/openrouter-free",
+    "wire": "openrouter/free",
+    "tier": "default",
+    "sent": "d4c2982ad7d4487793439279e73d44771aa619732edf29dec01cedc6c8b1e7cf",
+    "schema": "4c5c8880994754bcaa4764bfacd53ebbc1af83c599c6ffad1187115b1989a46f",
+    "skill": "db6d0ecaf6d671c88024eec9869109ef04eaa1dd63a6a955c284e8279e5e2143",
+    "modelCodeExecuted": false,
+    "synthetic": true,
+    "order": [
+     "exec_command",
+     "mcp__native_js__js",
+     "apply_patch"
+    ],
+    "route": false,
+    "exact": false,
+    "http": 200,
+    "hash": "bea0f490b91a9f33e986953a1f8b00dc84f96270b4e0ba9245519d54b4338d40",
+    "backend": "nvidia/nemotron-3.5-super-vl:free",
+    "usage": {
+     "prompt_tokens": 7388,
+     "completion_tokens": 75,
+     "total_tokens": 7463,
+     "cost": 0
+    },
+    "finish": "tool_calls",
+    "calls": 1,
+    "selected": "mcp__native_js__js",
+    "title": true,
+    "format": true,
+    "diff": [
+     "language",
+     "source_type"
+    ],
+    "extras": 0,
+    "elapsed": 20.094,
+    "rawReceipt": "3d0963ba5939971bb2705929602398e077372b862e5585d19203bde1f636e215"
+   },
+   {
+    "test": "9a0d41412b8a03a8b65875d06a66a3c2dbc70b6b60a5f5ddabd54778bb73d274",
+    "version": "1.0.25",
+    "case": "Node.js",
+    "client": "openrouter/openrouter-free",
+    "wire": "openrouter/free",
+    "tier": "default",
+    "sent": "f83cedde81d1388f98c90b5eae380abf6c36eb209bf9ff0b71bbfb4ce81ccf9c",
+    "schema": "4c5c8880994754bcaa4764bfacd53ebbc1af83c599c6ffad1187115b1989a46f",
+    "skill": "db6d0ecaf6d671c88024eec9869109ef04eaa1dd63a6a955c284e8279e5e2143",
+    "modelCodeExecuted": false,
+    "synthetic": true,
+    "order": [
+     "mcp__native_js__js",
+     "exec_command",
+     "apply_patch"
+    ],
+    "route": true,
+    "exact": false,
+    "http": 200,
+    "hash": "37aa1e0ac471330ba50548fd4a0bf150230e57244689908fd112f5c6aa1cad20",
+    "backend": "nvidia/nemotron-3.5-lightning:free",
+    "usage": {
+     "prompt_tokens": 7385,
+     "completion_tokens": 65,
+     "total_tokens": 7450,
+     "cost": 0
+    },
+    "finish": "tool_calls",
+    "calls": 1,
+    "selected": "mcp__native_js__js",
+    "title": true,
+    "format": true,
+    "diff": [
+     "code"
+    ],
+    "extras": 0,
+    "elapsed": 3.547,
+    "rawReceipt": "b0f2d628d25df02ade6cb246642e1ec7e03e1410a9a4912ca3b75dd6e9d8fbdd"
+   },
+   {
+    "test": "9a0d41412b8a03a8b65875d06a66a3c2dbc70b6b60a5f5ddabd54778bb73d274",
+    "version": "1.0.25",
+    "case": "script.py",
+    "client": "openrouter/openrouter-free",
+    "wire": "openrouter/free",
+    "tier": "default",
+    "sent": "4c7375ec4f9f20decd0cd45bfb3c9b2a179e9732311b1d0cd46cb58c03502aad",
+    "schema": "4c5c8880994754bcaa4764bfacd53ebbc1af83c599c6ffad1187115b1989a46f",
+    "skill": "db6d0ecaf6d671c88024eec9869109ef04eaa1dd63a6a955c284e8279e5e2143",
+    "modelCodeExecuted": false,
+    "synthetic": true,
+    "order": [
+     "exec_command",
+     "mcp__native_js__js",
+     "apply_patch"
+    ],
+    "route": false,
+    "exact": false,
+    "http": 200,
+    "hash": "781a8b382e1dfb3cb9af58a41f9235d281162938f44a02cc1b720b995c70c1c5",
+    "backend": "particle-ai/particle-1:free",
+    "usage": {
+     "prompt_tokens": 6785,
+     "completion_tokens": 197,
+     "total_tokens": 6982,
+     "cost": 0
+    },
+    "finish": "tool_calls",
+    "calls": 1,
+    "selected": "mcp__native_js__js",
+    "title": true,
+    "format": true,
+    "diff": [
+     "script_path",
+     "code",
+     "args"
+    ],
+    "extras": 1,
+    "elapsed": 7.766,
+    "rawReceipt": "1817d01c584dcffd4a31954074a60b3acf7c2d47244b6ac3dad342c8ab7163e8"
+   },
+   {
+    "test": "9a0d41412b8a03a8b65875d06a66a3c2dbc70b6b60a5f5ddabd54778bb73d274",
+    "version": "1.0.25",
+    "case": "file patch",
+    "client": "openrouter/openrouter-free",
+    "wire": "openrouter/free",
+    "tier": "default",
+    "sent": "b113732c6ced4cc51fb18d9516d41a92475d2d0b02b4fd5aced589fc32e0cb61",
+    "schema": "4c5c8880994754bcaa4764bfacd53ebbc1af83c599c6ffad1187115b1989a46f",
+    "skill": "db6d0ecaf6d671c88024eec9869109ef04eaa1dd63a6a955c284e8279e5e2143",
+    "modelCodeExecuted": false,
+    "synthetic": true,
+    "order": [
+     "mcp__native_js__js",
+     "exec_command",
+     "apply_patch"
+    ],
+    "route": true,
+    "exact": false,
+    "http": 200,
+    "hash": "de0180a23d01bf042f9edb19dbff72004608398bff92475b3883626adec4b443",
+    "backend": "nvidia/nemotron-3.5-lightning:free",
+    "usage": {
+     "prompt_tokens": 7390,
+     "completion_tokens": 49,
+     "total_tokens": 7439,
+     "cost": 0
+    },
+    "finish": "tool_calls",
+    "calls": 1,
+    "selected": "apply_patch",
+    "elapsed": 2.937,
+    "rawReceipt": "574c2962b857408760e5ea4ea6424c577ed34c5d7b822e9512cc1fc109692869"
+   }
+  ],
+  "current": [
+   {
+    "test": "8c4d6113c2ffafc1972a3f633bf39a3ae1cd8e635973c2c74b942c7d6f3bd869",
+    "version": "1.0.26",
+    "case": "Python",
+    "client": "openrouter/openrouter-free",
+    "wire": "openrouter/free",
+    "tier": "default",
+    "sent": "68e93bb6ce48f12a2631feeeaf684521ebe3ff4211c3ec61661a65b770723bbf",
+    "schema": "9056588ce82ed0ea6178362cfa13318ec2613cef35bb2ad9c92dba40356040ac",
+    "skill": "39ee83ca7c661be5b835aa5ec68bec3451862b3f2b4c032a7378f5c6525801bf",
+    "modelCodeExecuted": false,
+    "synthetic": true,
+    "order": [
+     "exec_command",
+     "mcp__native_js__js",
+     "apply_patch"
+    ],
+    "route": true,
+    "exact": true,
+    "http": 200,
+    "hash": "24e0a14c5c1ab909207f67b75b0797f07d1ae5676e8ac5d732ff029c7828e974",
+    "backend": "nvidia/nemotron-3.5-super-vl:free",
+    "usage": {
+     "prompt_tokens": 7412,
+     "completion_tokens": 80,
+     "total_tokens": 7492,
+     "cost": 0
+    },
+    "finish": "tool_calls",
+    "calls": 1,
+    "selected": "mcp__native_js__js",
+    "title": true,
+    "format": true,
+    "semicolonsOnly": true,
+    "shape": {
+     "language": "python"
+    },
+    "diff": [],
+    "extras": 0,
+    "elapsed": 4.031,
+    "rawReceipt": "e6f78441493859230c70cb36960ed5eb28f4cc7bb3f4a08917a8e09707a46265"
+   },
+   {
+    "test": "8c4d6113c2ffafc1972a3f633bf39a3ae1cd8e635973c2c74b942c7d6f3bd869",
+    "version": "1.0.26",
+    "case": "PowerShell",
+    "client": "openrouter/openrouter-free",
+    "wire": "openrouter/free",
+    "tier": "default",
+    "sent": "8ce5464c2a2d5c39806ecd2f74f2d451eeb43d5b22aeb2d8d24b407afec1b9dd",
+    "schema": "9056588ce82ed0ea6178362cfa13318ec2613cef35bb2ad9c92dba40356040ac",
+    "skill": "39ee83ca7c661be5b835aa5ec68bec3451862b3f2b4c032a7378f5c6525801bf",
+    "modelCodeExecuted": false,
+    "synthetic": true,
+    "order": [
+     "mcp__native_js__js",
+     "exec_command",
+     "apply_patch"
+    ],
+    "route": false,
+    "exact": false,
+    "http": 200,
+    "hash": "aee2c2ef7df3b7af82401f119e84c9affacd1744d18b8a21d580062b04f2073c",
+    "backend": "nvidia/nemotron-3.5-lightning:free",
+    "usage": {
+     "prompt_tokens": 7408,
+     "completion_tokens": 15,
+     "total_tokens": 7423,
+     "cost": 0
+    },
+    "finish": "stop",
+    "calls": 0,
+    "issue": "ValueError",
+    "elapsed": 3.563,
+    "rawReceipt": "7adb72928170fdfa5b24876490de133b4b9b8e07935006eeca7fe20cd15ddc2e"
+   },
+   {
+    "test": "8c4d6113c2ffafc1972a3f633bf39a3ae1cd8e635973c2c74b942c7d6f3bd869",
+    "version": "1.0.26",
+    "case": "Bun TypeScript",
+    "client": "openrouter/openrouter-free",
+    "wire": "openrouter/free",
+    "tier": "default",
+    "sent": "187a9fddabb18afe18192dcce15292d688ea5ab13cce8d0349c3efb3e14eda67",
+    "schema": "9056588ce82ed0ea6178362cfa13318ec2613cef35bb2ad9c92dba40356040ac",
+    "skill": "39ee83ca7c661be5b835aa5ec68bec3451862b3f2b4c032a7378f5c6525801bf",
+    "modelCodeExecuted": false,
+    "synthetic": true,
+    "order": [
+     "exec_command",
+     "mcp__native_js__js",
+     "apply_patch"
+    ],
+    "route": true,
+    "exact": true,
+    "http": 200,
+    "hash": "8d1291d5d550d79db3df19bb0038b03f749e548c0a343b79a40f5b20355c8bce",
+    "backend": "nvidia/nemotron-3.5-lightning:free",
+    "usage": {
+     "prompt_tokens": 7420,
+     "completion_tokens": 99,
+     "total_tokens": 7519,
+     "cost": 0
+    },
+    "finish": "tool_calls",
+    "calls": 1,
+    "selected": "mcp__native_js__js",
+    "title": true,
+    "format": true,
+    "semicolonsOnly": true,
+    "shape": {
+     "language": "bun",
+     "source_type": "typescript"
+    },
+    "diff": [],
+    "extras": 0,
+    "elapsed": 4.0,
+    "rawReceipt": "8d8ba4814e5be2b28c8c637d9e15f02a9e3fbdd3d0cc62990b3db866915a9ac2"
+   },
+   {
+    "test": "8c4d6113c2ffafc1972a3f633bf39a3ae1cd8e635973c2c74b942c7d6f3bd869",
+    "version": "1.0.26",
+    "case": "Node.js",
+    "client": "openrouter/openrouter-free",
+    "wire": "openrouter/free",
+    "tier": "default",
+    "sent": "b4d08fbf4dc950ada4fb3fc9a56467385671a33fc50c52b7cc99ea6a673b924f",
+    "schema": "9056588ce82ed0ea6178362cfa13318ec2613cef35bb2ad9c92dba40356040ac",
+    "skill": "39ee83ca7c661be5b835aa5ec68bec3451862b3f2b4c032a7378f5c6525801bf",
+    "modelCodeExecuted": false,
+    "synthetic": true,
+    "order": [
+     "mcp__native_js__js",
+     "exec_command",
+     "apply_patch"
+    ],
+    "route": true,
+    "exact": true,
+    "http": 200,
+    "hash": "2798532fab84f5d975160e6ec98722c9ed981bf08fbe7936e2210e8d3e9eb885",
+    "backend": "nvidia/nemotron-3.5-super-vl:free",
+    "usage": {
+     "prompt_tokens": 7401,
+     "completion_tokens": 67,
+     "total_tokens": 7468,
+     "cost": 0
+    },
+    "finish": "tool_calls",
+    "calls": 1,
+    "selected": "mcp__native_js__js",
+    "title": true,
+    "format": true,
+    "semicolonsOnly": true,
+    "shape": {},
+    "diff": [],
+    "extras": 0,
+    "elapsed": 3.579,
+    "rawReceipt": "10e18e331baebe12743a9bc901c25d55ee17f9dbedd639cba24d1664c83b7d11"
+   },
+   {
+    "test": "8c4d6113c2ffafc1972a3f633bf39a3ae1cd8e635973c2c74b942c7d6f3bd869",
+    "version": "1.0.26",
+    "case": "script.py",
+    "client": "openrouter/openrouter-free",
+    "wire": "openrouter/free",
+    "tier": "default",
+    "sent": "cf0e33330eb3f7b09dda29a3760d64eae90b141a3e424c70adccf636de04130d",
+    "schema": "9056588ce82ed0ea6178362cfa13318ec2613cef35bb2ad9c92dba40356040ac",
+    "skill": "39ee83ca7c661be5b835aa5ec68bec3451862b3f2b4c032a7378f5c6525801bf",
+    "modelCodeExecuted": false,
+    "synthetic": true,
+    "order": [
+     "exec_command",
+     "mcp__native_js__js",
+     "apply_patch"
+    ],
+    "route": true,
+    "exact": true,
+    "http": 200,
+    "hash": "70990156891c18c5aae32672fc2c14f6d26d61464d1c07e6ad0d3c9e60e891db",
+    "backend": "nvidia/nemotron-3.5-lightning:free",
+    "usage": {
+     "prompt_tokens": 7427,
+     "completion_tokens": 78,
+     "total_tokens": 7505,
+     "cost": 0
+    },
+    "finish": "tool_calls",
+    "calls": 1,
+    "selected": "mcp__native_js__js",
+    "title": true,
+    "format": true,
+    "semicolonsOnly": false,
+    "shape": {},
+    "diff": [],
+    "extras": 0,
+    "elapsed": 2.437,
+    "rawReceipt": "262d61b7820ff1c7189a7a1ccb1e016ddefe470499aa1b8a5a84be7a278f5115"
+   },
+   {
+    "test": "8c4d6113c2ffafc1972a3f633bf39a3ae1cd8e635973c2c74b942c7d6f3bd869",
+    "version": "1.0.26",
+    "case": "file patch",
+    "client": "openrouter/openrouter-free",
+    "wire": "openrouter/free",
+    "tier": "default",
+    "sent": "e4ac29e51b1bda0905699eaa42eeed89c3d4b8d3db09c4f75f18d413fa6375ea",
+    "schema": "9056588ce82ed0ea6178362cfa13318ec2613cef35bb2ad9c92dba40356040ac",
+    "skill": "39ee83ca7c661be5b835aa5ec68bec3451862b3f2b4c032a7378f5c6525801bf",
+    "modelCodeExecuted": false,
+    "synthetic": true,
+    "order": [
+     "mcp__native_js__js",
+     "exec_command",
+     "apply_patch"
+    ],
+    "route": true,
+    "exact": false,
+    "http": 200,
+    "hash": "dcd8e013cc9f01319be803f5e85a7d53441395129f637edaca242b41ad94c961",
+    "backend": "nvidia/nemotron-3.5-lightning:free",
+    "usage": {
+     "prompt_tokens": 7414,
+     "completion_tokens": 43,
+     "total_tokens": 7457,
+     "cost": 0
+    },
+    "finish": "tool_calls",
+    "calls": 1,
+    "selected": "apply_patch",
+    "linesPresent": false,
+    "elapsed": 2.5,
+    "rawReceipt": "a4a6348214f8fd202d857789cdcd3533b4d745f348f69a1e42bca9a5c1856e1c"
+   }
+  ],
+  "additional": [
+   {
+    "test": "0c8a3a1e5799807d7fcd4cea0a6369f97dc9f8e7c46a9055247026a9b2d8ad0e",
+    "version": "1.0.26",
+    "case": "PowerShell version",
+    "client": "openrouter/openrouter-free",
+    "wire": "openrouter/free",
+    "tier": "default",
+    "sent": "274ba81c02e4aef01dd9d472dcee67eefe2cff62762f3ba39b1c7d010bd974b5",
+    "schema": "9056588ce82ed0ea6178362cfa13318ec2613cef35bb2ad9c92dba40356040ac",
+    "skill": "39ee83ca7c661be5b835aa5ec68bec3451862b3f2b4c032a7378f5c6525801bf",
+    "modelCodeExecuted": false,
+    "synthetic": true,
+    "order": [
+     "exec_command",
+     "mcp__native_js__js",
+     "apply_patch"
+    ],
+    "route": true,
+    "exact": true,
+    "http": 200,
+    "hash": "4dd61ddd86aa6a6d70dcf20e82f09f61505fced53ebffa184cf693a6084b6777",
+    "backend": "nvidia/nemotron-3.5-super-vl:free",
+    "usage": {
+     "prompt_tokens": 7414,
+     "completion_tokens": 74,
+     "total_tokens": 7488,
+     "cost": 0
+    },
+    "finish": "tool_calls",
+    "calls": 1,
+    "selected": "mcp__native_js__js",
+    "title": true,
+    "format": true,
+    "semicolonsOnly": true,
+    "shape": {
+     "language": "powershell"
+    },
+    "diff": [],
+    "extras": 0,
+    "elapsed": 4.688,
+    "rawReceipt": "65951e29f126512b3f0cc01bb86f9cc8cbb2744b15c4a3a092c5eb0c00b21f43"
+   },
+   {
+    "test": "0c8a3a1e5799807d7fcd4cea0a6369f97dc9f8e7c46a9055247026a9b2d8ad0e",
+    "version": "1.0.26",
+    "case": "PowerShell date",
+    "client": "openrouter/openrouter-free",
+    "wire": "openrouter/free",
+    "tier": "default",
+    "sent": "4674cda5217351281a03f75cd25ed32a46bfc57431d4f9ece08703ad90c6e7c7",
+    "schema": "9056588ce82ed0ea6178362cfa13318ec2613cef35bb2ad9c92dba40356040ac",
+    "skill": "39ee83ca7c661be5b835aa5ec68bec3451862b3f2b4c032a7378f5c6525801bf",
+    "modelCodeExecuted": false,
+    "synthetic": true,
+    "order": [
+     "mcp__native_js__js",
+     "exec_command",
+     "apply_patch"
+    ],
+    "route": true,
+    "exact": true,
+    "http": 200,
+    "hash": "219a0f5a3bde29d3959ffb8560f5b48e6ed289035a73bcbc856b104ad3d647a7",
+    "backend": "nvidia/nemotron-3.5-super-vl:free",
+    "usage": {
+     "prompt_tokens": 7410,
+     "completion_tokens": 76,
+     "total_tokens": 7486,
+     "cost": 0
+    },
+    "finish": "tool_calls",
+    "calls": 1,
+    "selected": "mcp__native_js__js",
+    "title": true,
+    "format": true,
+    "semicolonsOnly": true,
+    "shape": {
+     "language": "powershell"
+    },
+    "diff": [],
+    "extras": 0,
+    "elapsed": 5.484,
+    "rawReceipt": "9372539122732fd49a1ec2e35a37eeb3acfa2c565f14cc8a131f52cb3d694ba9"
+   },
+   {
+    "test": "0c8a3a1e5799807d7fcd4cea0a6369f97dc9f8e7c46a9055247026a9b2d8ad0e",
+    "version": "1.0.26",
+    "case": "TypeScript",
+    "client": "openrouter/openrouter-free",
+    "wire": "openrouter/free",
+    "tier": "default",
+    "sent": "bc00b9c7c3c277ad96f1a00c3411936cf01178024005509c30ba7391eb0dbc81",
+    "schema": "9056588ce82ed0ea6178362cfa13318ec2613cef35bb2ad9c92dba40356040ac",
+    "skill": "39ee83ca7c661be5b835aa5ec68bec3451862b3f2b4c032a7378f5c6525801bf",
+    "modelCodeExecuted": false,
+    "synthetic": true,
+    "order": [
+     "exec_command",
+     "mcp__native_js__js",
+     "apply_patch"
+    ],
+    "route": true,
+    "exact": true,
+    "http": 200,
+    "hash": "7b9257cdbaf3d07b9e755b36d7a38a5dfbcc68b22de0656d0a9490c4f3e198f5",
+    "backend": "nvidia/nemotron-3.5-super-vl:free",
+    "usage": {
+     "prompt_tokens": 7414,
+     "completion_tokens": 88,
+     "total_tokens": 7502,
+     "cost": 0
+    },
+    "finish": "tool_calls",
+    "calls": 1,
+    "selected": "mcp__native_js__js",
+    "title": true,
+    "format": true,
+    "semicolonsOnly": true,
+    "shape": {
+     "language": "bun",
+     "source_type": "typescript"
+    },
+    "diff": [],
+    "extras": 0,
+    "elapsed": 3.172,
+    "rawReceipt": "20553696607ae7664d4f82e3b05ce4fc3fdb45fddf6bde3c3be4c3fcbfab34e0"
+   },
+   {
+    "test": "0c8a3a1e5799807d7fcd4cea0a6369f97dc9f8e7c46a9055247026a9b2d8ad0e",
+    "version": "1.0.26",
+    "case": "Python",
+    "client": "openrouter/openrouter-free",
+    "wire": "openrouter/free",
+    "tier": "default",
+    "sent": "5d937bed7c7745a6525758c4940aea373cf001895d6f6b740dfbe0c3a46b0ea9",
+    "schema": "9056588ce82ed0ea6178362cfa13318ec2613cef35bb2ad9c92dba40356040ac",
+    "skill": "39ee83ca7c661be5b835aa5ec68bec3451862b3f2b4c032a7378f5c6525801bf",
+    "modelCodeExecuted": false,
+    "synthetic": true,
+    "order": [
+     "mcp__native_js__js",
+     "exec_command",
+     "apply_patch"
+    ],
+    "route": true,
+    "exact": true,
+    "http": 200,
+    "hash": "b14e1fd0dca960ee280af9ff47c224d5a09f13fb3c8d87f82364d30e20d1525a",
+    "backend": "nvidia/nemotron-3.5-lightning:free",
+    "usage": {
+     "prompt_tokens": 7418,
+     "completion_tokens": 80,
+     "total_tokens": 7498,
+     "cost": 0
+    },
+    "finish": "tool_calls",
+    "calls": 1,
+    "selected": "mcp__native_js__js",
+    "title": true,
+    "format": true,
+    "semicolonsOnly": true,
+    "shape": {
+     "language": "python"
+    },
+    "diff": [],
+    "extras": 0,
+    "elapsed": 2.359,
+    "rawReceipt": "a613a0710006cb8efeac14076cdbe38c0552df8c6a5396a92f3f526fc03f7a11"
+   },
+   {
+    "test": "0c8a3a1e5799807d7fcd4cea0a6369f97dc9f8e7c46a9055247026a9b2d8ad0e",
+    "version": "1.0.26",
+    "case": "PowerShell file",
+    "client": "openrouter/openrouter-free",
+    "wire": "openrouter/free",
+    "tier": "default",
+    "sent": "f3dcdb6dd5efbfd7473768878a7fdf51bbc29a29fcc1742ccbec7d47cf22ed69",
+    "schema": "9056588ce82ed0ea6178362cfa13318ec2613cef35bb2ad9c92dba40356040ac",
+    "skill": "39ee83ca7c661be5b835aa5ec68bec3451862b3f2b4c032a7378f5c6525801bf",
+    "modelCodeExecuted": false,
+    "synthetic": true,
+    "order": [
+     "exec_command",
+     "mcp__native_js__js",
+     "apply_patch"
+    ],
+    "route": true,
+    "exact": true,
+    "http": 200,
+    "hash": "514435864395345036a0bc85fdea5eb613cf91b626b9924b9e23de320c995d17",
+    "backend": "nvidia/nemotron-3.5-super-vl:free",
+    "usage": {
+     "prompt_tokens": 7420,
+     "completion_tokens": 88,
+     "total_tokens": 7508,
+     "cost": 0
+    },
+    "finish": "tool_calls",
+    "calls": 1,
+    "selected": "mcp__native_js__js",
+    "title": true,
+    "format": true,
+    "semicolonsOnly": false,
+    "shape": {},
+    "diff": [],
+    "extras": 0,
+    "elapsed": 2.89,
+    "rawReceipt": "1835366fb116be0577fcb99b99fff5fe1b4bee7a8b07bce57496ed50af253f57"
+   },
+   {
+    "test": "0c8a3a1e5799807d7fcd4cea0a6369f97dc9f8e7c46a9055247026a9b2d8ad0e",
+    "version": "1.0.26",
+    "case": "JS session",
+    "client": "openrouter/openrouter-free",
+    "wire": "openrouter/free",
+    "tier": "default",
+    "sent": "6c4f9f69825f8664eb04b6a64d6f89102f76aba6949431137484caa6114955aa",
+    "schema": "9056588ce82ed0ea6178362cfa13318ec2613cef35bb2ad9c92dba40356040ac",
+    "skill": "39ee83ca7c661be5b835aa5ec68bec3451862b3f2b4c032a7378f5c6525801bf",
+    "modelCodeExecuted": false,
+    "synthetic": true,
+    "order": [
+     "mcp__native_js__js",
+     "exec_command",
+     "apply_patch"
+    ],
+    "route": true,
+    "exact": true,
+    "http": 200,
+    "hash": "b27463ba94f357d17485f6d7c07538682de8f2767229c3a4f787558badd8866a",
+    "backend": "nvidia/nemotron-3.5-super-vl:free",
+    "usage": {
+     "prompt_tokens": 7405,
+     "completion_tokens": 50,
+     "total_tokens": 7455,
+     "cost": 0
+    },
+    "finish": "tool_calls",
+    "calls": 1,
+    "selected": "mcp__native_js__js",
+    "title": true,
+    "format": true,
+    "semicolonsOnly": true,
+    "shape": {},
+    "diff": [],
+    "extras": 0,
+    "elapsed": 3.359,
+    "rawReceipt": "0076eccb4592e2b41ba7c4df065941bc7ff8bfb4672725af6baae33bdb453ce6"
+   }
+  ]
+ },
+ "validated": {
+  "inventory": "24bc3ce4297b0d47c31465c2d4738bfdcd7e13dbeb8ed84ba1647a5736957035",
+  "kind": "local126",
+  "liveInferenceInReplay": false,
+  "tested": [
+   {
+    "case": "Python",
+    "test": "Проверить сумму",
+    "result": "42",
+    "waits": 0,
+    "bytes": 2
+   },
+   {
+    "case": "Bun TypeScript",
+    "test": "Проверить тип числа",
+    "result": "42",
+    "waits": 0,
+    "bytes": 2
+   },
+   {
+    "case": "Node.js",
+    "test": "Проверить чтение из Node",
+    "result": "42",
+    "waits": 0,
+    "bytes": 2
+   },
+   {
+    "case": "script.py",
+    "test": "Посчитать аргументы",
+    "result": "42",
+    "waits": 0,
+    "bytes": 2
+   },
+   {
+    "case": "PowerShell version",
+    "test": "Проверить версию PowerShell",
+    "result": "5.1.26100.10248",
+    "waits": 0,
+    "bytes": 15
+   },
+   {
+    "case": "TypeScript",
+    "test": "Проверить версию Bun",
+    "result": "1.4.4",
+    "waits": 0,
+    "bytes": 5
+   },
+   {
+    "case": "PowerShell date",
+    "test": "Получить время компьютера",
+    "result": "valid date",
+    "waits": 0,
+    "bytes": 19
+   },
+   {
+    "case": "Python version",
+    "test": "Проверить версию Python",
+    "result": "3.12.13",
+    "waits": 0,
+    "bytes": 7
+   }
+  ],
+  "shellCalls": 0,
+  "retained": [
+   "21",
+   "42"
+  ],
+  "executionFailures": [
+   {
+    "case": "JS session",
+    "reason": "process is not defined"
+   },
+   {
+    "case": "PowerShell file",
+    "reason": "Execution policy lookup denied",
+    "control": "7435a6603593a921685684333ae25324b2c596c0e6b7107e600e0df2e590b1aa"
+   }
+  ],
+  "completedChecks": true,
+  "allProposalsSucceeded": false,
+  "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+  "configUnchanged": true
+ },
+ "readOnlyPowerShell": {
+  "source": "9a4bcf3c78c2f640b8d6c3db0a8328df4dd2f942b20307ca7ee216d33c7dccc0",
+  "receipt": "7435a6603593a921685684333ae25324b2c596c0e6b7107e600e0df2e590b1aa",
+  "sandbox": "readOnly",
+  "found": true,
+  "cmdletBefore": "42",
+  "cmdletAfter": "42",
+  "error": "SecurityException",
+  "stack": [
+   "System.Management.Automation.Internal.SecuritySupport.GetExecutionPolicy",
+   "Microsoft.Win32.RegistryKey.OpenSubKey"
+  ],
+  "exits": [
+   1,
+   1
+  ]
+ }
+}

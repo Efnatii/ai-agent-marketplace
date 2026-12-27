@@ -1,0 +1,291 @@
+{
+  "inventory": "24bc3ce4297b0d47c31465c2d4738bfdcd7e13dbeb8ed84ba1647a5736957035",
+  "test": "cbfdafa3f655fd5f795f323ae4c186397e16405d9a56263fa7e0c22f51f65c03",
+  "model": "openrouter/openrouter-free",
+  "speed": "standard",
+  "inference": false,
+  "probes": [
+    {
+      "calls": [],
+      "status": []
+    },
+    {
+      "calls": [
+        "help",
+        "help",
+        "help",
+        "help"
+      ],
+      "status": [
+        "completed",
+        "completed",
+        "completed",
+        "completed"
+      ]
+    },
+    {
+      "calls": [
+        "help",
+        "help",
+        "help",
+        "help"
+      ],
+      "status": [
+        "completed",
+        "completed",
+        "completed",
+        "completed"
+      ]
+    },
+    {
+      "calls": [
+        "help",
+        "help",
+        "help",
+        "help"
+      ],
+      "status": [
+        "completed",
+        "completed",
+        "completed",
+        "completed"
+      ]
+    },
+    {
+      "calls": [
+        "help"
+      ],
+      "status": [
+        "completed"
+      ]
+    },
+    {
+      "calls": [
+        "help",
+        "help",
+        "help",
+        "help",
+        "help"
+      ],
+      "status": [
+        "completed",
+        "completed",
+        "completed",
+        "completed",
+        "completed"
+      ]
+    },
+    {
+      "calls": [
+        "help",
+        "help",
+        "help",
+        "help",
+        "help"
+      ],
+      "status": [
+        "completed",
+        "completed",
+        "completed",
+        "completed",
+        "completed"
+      ]
+    },
+    {
+      "calls": [
+        "help",
+        "help",
+        "help",
+        "python",
+        "powershell",
+        "edit",
+        "edit"
+      ],
+      "status": [
+        "completed",
+        "completed",
+        "completed",
+        "completed",
+        "completed",
+        "completed",
+        "completed"
+      ]
+    }
+  ],
+  "prompts": [
+    "сравнить две таблицы Excel изменения по ключу артикул",
+    "прочитать страницы pdf извлечь текст документа",
+    "проверить полноту ведомости сверить позиции и единицы",
+    "найти проверенный рецепт продолжить расчёт",
+    "сохранить данные передать из Python в Node.js",
+    "дочитать вывод фонового запуска",
+    "проверить установленные интерпретаторы",
+    "PowerShell Get-Content",
+    "выполнить TypeScript в Bun",
+    "сравнить изменения двух редакций документа",
+    "изменить строки кода ячейки",
+    "фоновая задача ожидание нескольких запусков",
+    "интерпретатор Python запустить скрипт"
+  ],
+  "ranks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "choices": [
+    {
+      "v": "1.0.26",
+      "field": null,
+      "actions": [
+        "table.diff",
+        "table.check"
+      ]
+    },
+    {
+      "v": "1.0.26",
+      "field": null,
+      "actions": [
+        "document.read"
+      ]
+    },
+    {
+      "v": "1.0.26",
+      "field": null,
+      "actions": [
+        "table.check"
+      ]
+    },
+    {
+      "v": "1.0.26",
+      "field": null,
+      "actions": [
+        "recipe.resume",
+        "recipe.search",
+        "recipe.test"
+      ]
+    },
+    {
+      "v": "1.0.26",
+      "field": "save_as",
+      "actions": []
+    },
+    {
+      "v": "1.0.26",
+      "field": "job_id",
+      "actions": []
+    },
+    {
+      "v": "1.0.26",
+      "field": null,
+      "actions": [
+        "doctor",
+        "table.check",
+        "object.info"
+      ]
+    },
+    {
+      "v": "1.0.26",
+      "field": "language",
+      "actions": []
+    },
+    {
+      "v": "1.0.26",
+      "field": "language",
+      "actions": []
+    },
+    {
+      "v": "1.0.26",
+      "field": null,
+      "actions": [
+        "document.diff"
+      ]
+    },
+    {
+      "v": "1.0.26",
+      "field": "edit",
+      "actions": []
+    },
+    {
+      "v": "1.0.26",
+      "field": "job_ids",
+      "actions": []
+    },
+    {
+      "v": "1.0.26",
+      "field": "script_path",
+      "actions": []
+    }
+  ],
+  "discovery": {
+    "count": 26,
+    "entry": 1,
+    "available": true,
+    "viaSearch": null
+  },
+  "boundary": [
+    {
+      "version": "1.0.26",
+      "choice": "script_path"
+    },
+    {
+      "version": "1.0.26",
+      "choice": "job_ids"
+    },
+    {
+      "version": "1.0.26",
+      "choice": "load_parts"
+    },
+    {
+      "version": "1.0.26",
+      "choice": "table.page"
+    },
+    {
+      "version": "1.0.26",
+      "choice": "service_mcp"
+    },
+    {
+      "version": "1.0.26",
+      "choice": "code_mode"
+    },
+    {
+      "version": "1.0.26",
+      "choice": "save_as"
+    },
+    {
+      "version": "1.0.26",
+      "choice": "object.page"
+    },
+    {
+      "version": "1.0.26",
+      "choice": "language"
+    },
+    {
+      "version": "1.0.26",
+      "choice": "apply_patch"
+    }
+  ],
+  "actions": {
+    "file": "apply_patch",
+    "read": "---\nname: native-execution",
+    "ref": [
+      "42",
+      "63",
+      "42"
+    ],
+    "powershell": "language",
+    "cell": "edit"
+  },
+  "calls": 30,
+  "verified": true,
+  "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57"
+}

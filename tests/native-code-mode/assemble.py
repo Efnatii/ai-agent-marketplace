@@ -2,6 +2,7 @@
 from pathlib import Path, PurePosixPath
 from hashlib import sha256
 import argparse
+import json
 import re
 
 HERE = Path(__file__).resolve().parent
@@ -15,7 +16,7 @@ SHARED = frozenset({
     "evidence/live-pairs-110.json", "evidence/live-pairs-111.json",
     "evidence/summary-live-pairs-111.json", "evidence/sdk-direct-111.json",
 })
-MANIFEST = "b5bdce33c7445f05131152b9a34e3543a8c96d30ba42fdcd7d0c034def0ee5f7"
+MANIFEST = "c31d2fe24d0f8c40719c5ddb94f4af8dd823f66dcbf9add2d6031ff30446e4bf"
 
 
 def checked(base, name, digest, restore_links=False):
@@ -32,7 +33,7 @@ def checked(base, name, digest, restore_links=False):
                     ref = record.encode("ascii") + b")"
                     data = data.replace(b"](../../" + ref, b"](../" + ref)
     if sha256(data).hexdigest() != digest:
-        raise ValueError("Файл не совпадает с описью 1.0.22 — " + name)
+        raise ValueError("Файл не совпадает с описью — " + name)
     return data
 
 
@@ -63,12 +64,17 @@ def collect():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Проверить и собрать Native 1.0.22 для Windows x64.")
+    parser = argparse.ArgumentParser(description="Проверить и собрать Native для Windows x64.")
     parser.add_argument("destination", type=Path, help="Новая папка вне репозитория")
     target = parser.parse_args().destination.resolve()
     if target.is_relative_to(REPO):
         parser.error("Выберите новую папку вне рабочей копии маркетплейса")
     files = collect()
+    version = json.loads(files["plugins/native-code-mode/plugin.json"])["version"]
+    if not re.fullmatch(r"\d+\.\d+\.\d+(?:-rc\.\d+)?", version):
+        raise ValueError("Неверная версия в манифесте Native")
+    if json.loads(files["plugins/native-code-mode/.codex-plugin/plugin.json"])["version"] != version:
+        raise ValueError("Разные версии в манифестах Native")
     target.mkdir(parents=True, exist_ok=False)
     for name, data in files.items():
         out = target / name
@@ -77,7 +83,7 @@ def main():
             fp.write(data)
         if out.read_bytes() != data:
             raise OSError("Ошибка записи — " + name)
-    print("Native 1.0.22. Проверено файлов", len(files))
+    print(f"Native {version}. Проверено файлов", len(files))
     print(target)
 
 

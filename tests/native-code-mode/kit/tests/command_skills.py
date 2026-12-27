@@ -3,6 +3,14 @@ import sys
 sys.dont_write_bytecode=True
 from installed_server import Live,install,root,Path,hash_obj
 import hashlib,json,re,os
+def is_catalog_session(label):
+    version=install.load(root/'plugins/native-code-mode/plugin.json')['version']
+    if not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+',version):return False
+    major,minor,patch=version.split('.')
+    current=major+(minor if minor!='0' else '')+patch
+    return label in {'local'+current,'remote'+current} or label in (
+        'local121','remote121','local122','remote122','local123','remote123',
+        'final123','ready123','local124','remote124','local125','remote125')
 def verify(profile,work,origin="native-local"):
     import yaml
     component='plugins/native-code-mode'
@@ -52,7 +60,7 @@ def verify(profile,work,origin="native-local"):
 if __name__=='__main__':
     assert __debug__
     mode=sys.argv[1]
-    assert mode in ('demo','working','local121','remote121','local122','remote122','local123','remote123','final123','ready123','local124','remote124','local125','remote125')
+    assert mode in ('demo','working') or is_catalog_session(mode)
     origin='native-local' if mode in ('demo','working') else 'efnatii-ai-agent-marketplace'
     desk=root/'work'/('desktop-121' if mode=='demo' else 'mp-'+mode)
     test=Path(os.environ.get('CODEX_HOME')or Path.home()/'.codex') if mode=='working' else desk/'codex'
