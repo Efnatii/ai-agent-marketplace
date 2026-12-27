@@ -1,0 +1,96 @@
+{
+  "version": "1.0.34",
+  "inventory": "cade1b9960d74ed2b8b7989119717ffcf20816533ef4ec41b37092a3497b4084",
+  "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+  "harness": "f88ae507237889fc4d56b65e87607b007e8d15b6ba50d841510e0c8ba7f07ac2",
+  "fixture": "08a61c59cf04390c1c576073208f755f9cbf7c622716ebacd766cc8b2a460f01",
+  "inference": false,
+  "endpoint": "loopback",
+  "speed": "standard",
+  "model": "openrouter/openrouter-free",
+  "connections": [
+    {
+      "sandbox": "dangerFullAccess",
+      "network": true,
+      "resumed": false,
+      "verifiedTitles": 6,
+      "cells": [
+        {
+          "caption": "Проследить передачу отказа отдельными форматами",
+          "ms": 843,
+          "steps": [
+            {
+              "tool": "js",
+              "route": "node",
+              "title": "Разобрать область видимости Code Mode",
+              "status": "failed"
+            },
+            {
+              "tool": "js",
+              "route": "node",
+              "title": "Сохранить исходную ошибку",
+              "status": "failed"
+            },
+            {
+              "tool": "js",
+              "route": "node",
+              "title": "Проверить дословный вид ошибки",
+              "status": "failed"
+            },
+            {
+              "tool": "js",
+              "route": "node",
+              "title": "Не подменять ошибку другой переменной",
+              "status": "failed"
+            },
+            {
+              "tool": "js",
+              "route": "node",
+              "title": "Проверить свой одноимённый объект",
+              "status": "completed"
+            },
+            {
+              "tool": "js",
+              "route": "help",
+              "title": "Использовать встроенный поиск непосредственно",
+              "status": "completed"
+            }
+          ]
+        }
+      ],
+      "replies": 2
+    }
+  ],
+  "rows": [
+    {
+      "key": "error-shape",
+      "want": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "observed": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "ok": true
+    },
+    {
+      "key": "hint-present",
+      "want": true,
+      "observed": true,
+      "ok": true
+    }
+  ],
+  "calls": 6,
+  "shell": 0,
+  "accepted": true,
+  "unchanged": true
+}

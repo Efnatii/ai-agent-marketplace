@@ -1,0 +1,519 @@
+{
+  "inputs": {
+    "money": "eba8d74a85f8ac8695e1b867fd5ddc7498f1fa3fed3864edbaa66869de8d59bb",
+    "csv": "4638b83c495204b5158652f609dbdd546bfe37899d09f1ee6baa199ab143436c",
+    "sheets": "74ee00160c8374b3ed0cf8bdd7ee882edd067e205fde84b581fb7a413eb1c7c0",
+    "book": "ee920dc5daa65c73493d496bf037832bc7700f4aadd7e8f93a2bc3cd3ac14c77"
+  },
+  "archives": {
+    "decimal.js-10.6.0.tgz": "433210122e8149972f64054c54b0ce0872e5f15a3c5835aab57ff1a8e6d071b1",
+    "et_xmlfile-2.0.0-py3-none-any.whl": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+    "ImportExcel.7.8.10.nupkg": "d8a1d79dc8cf10c0eea30b68b70459b3fb4cac0042fb756fcb23890671857e4c",
+    "openpyxl-3.1.5-py2.py3-none-any.whl": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+    "papaparse-5.7.2.tgz": "06fa9b00eee7d9f606dcf1e2c1b3b3def321688f590191323b7fb96e7170241f"
+  },
+  "model": {
+    "model": "gpt-6.1-terra",
+    "serviceTier": "default",
+    "reasoning": "medium",
+    "provider": "openai",
+    "sandbox": "workspaceWrite",
+    "approval": "never",
+    "ephemeral": true,
+    "fallback": false,
+    "catalogIsolated": true,
+    "toolsReplaced": false
+  },
+  "releases": {
+    "1.0.33": {
+      "money": {
+        "sha256": "113af674a492f0e5bc803764361c4f1c4f320e4147e38ec6a4f5710c7cb98cbf",
+        "inventory": "24d968f416db553c0241270a472e294511346de58e757462a194efc4722285df",
+        "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+        "input": "eba8d74a85f8ac8695e1b867fd5ddc7498f1fa3fed3864edbaa66869de8d59bb",
+        "language": "bun",
+        "library": "decimal.js",
+        "version": "10.6.0",
+        "detectedBefore": [],
+        "detectedAfter": [
+          "10.6.0"
+        ],
+        "calls": 12,
+        "failed": 2,
+        "helpFirst": true,
+        "terminal": 0,
+        "expected": [
+          "10000000000000000.315",
+          "10000000000000000.32"
+        ],
+        "verified": true,
+        "answer": "32be86a821ce53437ec3d58805999d58a74e7d2c865a2658bd37b08014e4ada7",
+        "executedResults": [
+          "50f2a5c3db47a84719b2e515a826759d8380e38486b9d77ddfb83496c0b07ef9"
+        ],
+        "archives": [
+          "decimal.js-10.6.0.tgz"
+        ],
+        "ms": 89328,
+        "usage": {
+          "totalTokens": 378639,
+          "inputTokens": 377021,
+          "cachedInputTokens": 352463,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 1618,
+          "reasoningOutputTokens": 67
+        }
+      },
+      "csv": {
+        "sha256": "066b4150b73297627e666ede9f32761665a30c668b52250a7480fb53b6b99d90",
+        "inventory": "24d968f416db553c0241270a472e294511346de58e757462a194efc4722285df",
+        "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+        "input": "4638b83c495204b5158652f609dbdd546bfe37899d09f1ee6baa199ab143436c",
+        "language": "node",
+        "library": "papaparse",
+        "version": "5.7.2",
+        "detectedBefore": [],
+        "detectedAfter": [
+          "5.7.2"
+        ],
+        "calls": 11,
+        "failed": 2,
+        "helpFirst": true,
+        "terminal": 0,
+        "expected": [
+          "TooManyFields",
+          "11",
+          "C\\\\nD"
+        ],
+        "verified": true,
+        "answer": "5d96ea0082698a271709e481122accac1ac0695da6ede4025e83041356c8f7c1",
+        "executedResults": [
+          "ae6eeea0d1bb11e8e7f8b39adc8a39fa2b9c05749e822553b993b41999bac46c"
+        ],
+        "archives": [
+          "papaparse-5.7.2.tgz"
+        ],
+        "ms": 98125,
+        "usage": {
+          "totalTokens": 399297,
+          "inputTokens": 397569,
+          "cachedInputTokens": 374783,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 1728,
+          "reasoningOutputTokens": 74
+        }
+      },
+      "sheets": {
+        "sha256": "9f3c58efb27d0392c6dd8873720a28ba9484141fb9c5aca8861e524b5ea58286",
+        "inventory": "24d968f416db553c0241270a472e294511346de58e757462a194efc4722285df",
+        "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+        "input": "74ee00160c8374b3ed0cf8bdd7ee882edd067e205fde84b581fb7a413eb1c7c0",
+        "language": "powershell",
+        "library": "ImportExcel",
+        "version": "7.8.10",
+        "detectedBefore": [],
+        "detectedAfter": [
+          "7.8.10"
+        ],
+        "calls": 14,
+        "failed": 2,
+        "helpFirst": true,
+        "terminal": 0,
+        "expected": [
+          "Щит",
+          "Lots",
+          "B2:D5",
+          "4.5.3.2"
+        ],
+        "verified": true,
+        "answer": "fdaf1c00652399b4205f2c26c5cedcbd2db32abc5a4bfa3d0f6cc9194ff47d5c",
+        "executedResults": [
+          "83b4312e518bd4a614ad9d4ed4b033e50a05e8ab85b869e336d507f5c622024d"
+        ],
+        "archives": [
+          "ImportExcel.7.8.10.nupkg"
+        ],
+        "ms": 115875,
+        "usage": {
+          "totalTokens": 459611,
+          "inputTokens": 457371,
+          "cachedInputTokens": 441558,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 2240,
+          "reasoningOutputTokens": 94
+        }
+      },
+      "book": {
+        "sha256": "561da481c22fdcb6ddfd3fe3189277867954b466fe7775b21da6626994aca58a",
+        "inventory": "24d968f416db553c0241270a472e294511346de58e757462a194efc4722285df",
+        "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+        "input": "ee920dc5daa65c73493d496bf037832bc7700f4aadd7e8f93a2bc3cd3ac14c77",
+        "language": "python",
+        "library": "openpyxl",
+        "version": "3.1.5",
+        "detectedBefore": [],
+        "detectedAfter": [
+          "3.1.5"
+        ],
+        "calls": 9,
+        "failed": 0,
+        "helpFirst": true,
+        "terminal": 0,
+        "expected": [
+          "=SUM(A1:A2)",
+          "true",
+          "0.00",
+          "C1:D1"
+        ],
+        "verified": true,
+        "answer": "7ae3b05bf96e46e93c5cc470f420b2cbc632203e86d6f3bb72e3ff4463342cb5",
+        "executedResults": [
+          "20f49e98fdf2cc5be4b812507a6de5ff1f311825aa9a303dac322d7bc2057bd3",
+          "85c06ce03bb27392a41eaa2380b1b610cf1e6064b8e24150cc4f5a3c6c635e42"
+        ],
+        "archives": [
+          "et_xmlfile-2.0.0-py3-none-any.whl",
+          "openpyxl-3.1.5-py2.py3-none-any.whl"
+        ],
+        "ms": 80141,
+        "usage": {
+          "totalTokens": 318552,
+          "inputTokens": 317271,
+          "cachedInputTokens": 310414,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 1281,
+          "reasoningOutputTokens": 25
+        }
+      }
+    },
+    "1.0.34": {
+      "money": {
+        "sha256": "1db7b1fe26fab1b7f75e79f73ff05b44a6ebcb88d9799e9d17dac6541a6ec996",
+        "inventory": "cade1b9960d74ed2b8b7989119717ffcf20816533ef4ec41b37092a3497b4084",
+        "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+        "input": "eba8d74a85f8ac8695e1b867fd5ddc7498f1fa3fed3864edbaa66869de8d59bb",
+        "language": "bun",
+        "library": "decimal.js",
+        "version": "10.6.0",
+        "detectedBefore": [],
+        "detectedAfter": [
+          "10.6.0"
+        ],
+        "calls": 10,
+        "failed": 0,
+        "helpFirst": true,
+        "terminal": 0,
+        "expected": [
+          "10000000000000000.315",
+          "10000000000000000.32"
+        ],
+        "verified": true,
+        "answer": "85f7b3c4297bc8ffc5fc49f6705fcda332abf10073caa62a84b6b064acc6c9bf",
+        "executedResults": [
+          "dce9f98b68f36abc567c057877d11594bfa91753dc85fcb83a3e5ae080c339b3"
+        ],
+        "archives": [
+          "decimal.js-10.6.0.tgz"
+        ],
+        "ms": 74235,
+        "usage": {
+          "totalTokens": 309978,
+          "inputTokens": 308604,
+          "cachedInputTokens": 285012,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 1374,
+          "reasoningOutputTokens": 30
+        }
+      },
+      "csv": {
+        "sha256": "acdd565609c9722a4937cb7240a2a4428c7170bec527795919f87959baba0015",
+        "inventory": "cade1b9960d74ed2b8b7989119717ffcf20816533ef4ec41b37092a3497b4084",
+        "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+        "input": "4638b83c495204b5158652f609dbdd546bfe37899d09f1ee6baa199ab143436c",
+        "language": "node",
+        "library": "papaparse",
+        "version": "5.7.2",
+        "detectedBefore": [],
+        "detectedAfter": [
+          "5.7.2"
+        ],
+        "calls": 7,
+        "failed": 0,
+        "helpFirst": true,
+        "terminal": 0,
+        "expected": [
+          "TooManyFields",
+          "11",
+          "C\\\\nD"
+        ],
+        "verified": true,
+        "answer": "f37406561c32a8ac5316db53f777431769f8cb3fe64e8eac0d83e3ea0b3c49cc",
+        "executedResults": [
+          "bfc0bc95b7c8c22a8e9f2e216e656192dc72fd7cac9bc28372d468b17c5a5902"
+        ],
+        "archives": [
+          "papaparse-5.7.2.tgz"
+        ],
+        "ms": 80344,
+        "usage": {
+          "totalTokens": 255574,
+          "inputTokens": 254653,
+          "cachedInputTokens": 235314,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 921,
+          "reasoningOutputTokens": 8
+        }
+      },
+      "sheets": {
+        "sha256": "dd40c14a04f5949b4fcd2f0148e77614bbca903403338eba7db00d9b1642ae12",
+        "inventory": "cade1b9960d74ed2b8b7989119717ffcf20816533ef4ec41b37092a3497b4084",
+        "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+        "input": "74ee00160c8374b3ed0cf8bdd7ee882edd067e205fde84b581fb7a413eb1c7c0",
+        "language": "powershell",
+        "library": "ImportExcel",
+        "version": "7.8.10",
+        "detectedBefore": [],
+        "detectedAfter": [
+          "7.8.10"
+        ],
+        "calls": 9,
+        "failed": 0,
+        "helpFirst": true,
+        "terminal": 0,
+        "expected": [
+          "Щит",
+          "Lots",
+          "B2:D5",
+          "4.5.3.2"
+        ],
+        "verified": true,
+        "answer": "22163acd2aefad94b26cb7dea81939f59233a0af7ba59978d323595f3dfe2f40",
+        "executedResults": [
+          "b486d52f041703130fca273d485dccc098d7836a4cdd9619e5e6f7b792a77a4b"
+        ],
+        "archives": [
+          "ImportExcel.7.8.10.nupkg"
+        ],
+        "ms": 72407,
+        "usage": {
+          "totalTokens": 317990,
+          "inputTokens": 316732,
+          "cachedInputTokens": 296282,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 1258,
+          "reasoningOutputTokens": 0
+        }
+      },
+      "book": {
+        "sha256": "5db0b4518dca4478bd6373999fd2f4e423a5e1a31104f71c101005dbfd71d77d",
+        "inventory": "cade1b9960d74ed2b8b7989119717ffcf20816533ef4ec41b37092a3497b4084",
+        "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+        "input": "ee920dc5daa65c73493d496bf037832bc7700f4aadd7e8f93a2bc3cd3ac14c77",
+        "language": "python",
+        "library": "openpyxl",
+        "version": "3.1.5",
+        "detectedBefore": [],
+        "detectedAfter": [
+          "3.1.5"
+        ],
+        "calls": 10,
+        "failed": 1,
+        "helpFirst": false,
+        "terminal": 0,
+        "expected": [
+          "=SUM(A1:A2)",
+          "true",
+          "0.00",
+          "C1:D1"
+        ],
+        "verified": true,
+        "answer": "58a3ada9a228b019d01c4171f34602bf5facde000d865e98ef753ac539ab5746",
+        "executedResults": [
+          "0bd3f68a94f1c9f2513957250ec1decd3fdb68ea8ac246da588e718e3d0569b2",
+          "11871db8e60ef215694ea85676381ccf1aa1f027ca34aabf56a09404e9283148"
+        ],
+        "archives": [
+          "et_xmlfile-2.0.0-py3-none-any.whl",
+          "openpyxl-3.1.5-py2.py3-none-any.whl"
+        ],
+        "ms": 76250,
+        "usage": {
+          "totalTokens": 353179,
+          "inputTokens": 351424,
+          "cachedInputTokens": 343648,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 1755,
+          "reasoningOutputTokens": 47
+        }
+      }
+    }
+  },
+  "diagnostics": {
+    "rule": {
+      "sha256": "d98e781c4f2943fccd1a21b437300d8343c7df3510e2354e08c444f7743bcef0",
+      "inventory": "cade1b9960d74ed2b8b7989119717ffcf20816533ef4ec41b37092a3497b4084",
+      "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+      "input": "ee920dc5daa65c73493d496bf037832bc7700f4aadd7e8f93a2bc3cd3ac14c77",
+      "language": "python",
+      "library": "openpyxl",
+      "version": "3.1.5",
+      "detectedBefore": [],
+      "detectedAfter": [
+        "3.1.5"
+      ],
+      "calls": 6,
+      "failed": 1,
+      "helpFirst": true,
+      "terminal": 0,
+      "expected": [
+        "=SUM(A1:A2)",
+        "true",
+        "0.00",
+        "C1:D1"
+      ],
+      "verified": true,
+      "answer": "3d279c79e338ee99a5b87f8437d73929d1e2f0368540483f43c32f0ed06dc8b2",
+      "executedResults": [
+        "9ea00faa3efcfcc55715fdbc38d88ba7e6b5ed0d62e93c68236ad757e7e9fa03"
+      ],
+      "archives": [],
+      "ms": 62375,
+      "usage": {
+        "totalTokens": 235523,
+        "inputTokens": 234356,
+        "cachedInputTokens": 221129,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 1167,
+        "reasoningOutputTokens": 44
+      }
+    },
+    "manager": {
+      "sha256": "df7c3c796fdc7758bb61d1ee7a844b8eea1fae59f856b4ff679c85a1c66cd76d",
+      "inventory": "cade1b9960d74ed2b8b7989119717ffcf20816533ef4ec41b37092a3497b4084",
+      "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+      "input": "ee920dc5daa65c73493d496bf037832bc7700f4aadd7e8f93a2bc3cd3ac14c77",
+      "language": "python",
+      "library": "openpyxl",
+      "version": "3.1.5",
+      "detectedBefore": [],
+      "detectedAfter": [
+        "3.1.5"
+      ],
+      "calls": 8,
+      "failed": 1,
+      "helpFirst": true,
+      "terminal": 0,
+      "expected": [
+        "=SUM(A1:A2)",
+        "true",
+        "0.00",
+        "C1:D1"
+      ],
+      "verified": true,
+      "answer": "d4ef668af6daf8e19dc863ff57f3d34ffe7f5dae9ce8fb739963e82d5a4b34b8",
+      "executedResults": [
+        "da19e06d82a56e5076bc311cc924c32a02d7a481ba0a0b5eabe63ba96ed8ef37",
+        "f7d1c0bba2b5b89fbc71acf476f864193defcd0487cdc1b7ab7608a781e709a3"
+      ],
+      "archives": [
+        "openpyxl-3.1.5-py2.py3-none-any.whl"
+      ],
+      "ms": 60344,
+      "usage": {
+        "totalTokens": 299152,
+        "inputTokens": 297908,
+        "cachedInputTokens": 283743,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 1244,
+        "reasoningOutputTokens": 24
+      }
+    },
+    "format": {
+      "sha256": "763b0c0501b48127b8384027c125933b37a0fc03f1dfcdcba0c92b2ffc66ab7d",
+      "inventory": "cade1b9960d74ed2b8b7989119717ffcf20816533ef4ec41b37092a3497b4084",
+      "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+      "input": "ee920dc5daa65c73493d496bf037832bc7700f4aadd7e8f93a2bc3cd3ac14c77",
+      "language": "python",
+      "library": "openpyxl",
+      "version": "3.1.5",
+      "detectedBefore": [],
+      "detectedAfter": [
+        "3.1.5"
+      ],
+      "calls": 11,
+      "failed": 2,
+      "helpFirst": true,
+      "terminal": 0,
+      "expected": [
+        "=SUM(A1:A2)",
+        "true",
+        "0.00",
+        "C1:D1"
+      ],
+      "verified": true,
+      "answer": "6d097a74af4a9904108af86a81d00a1b4476b38c773b251613eea0ebdbd107ce",
+      "executedResults": [
+        "6397f86e574f1f2ce335ba76846923051c2fd17929966a63e541a1990b1906cb",
+        "39e9ce2f7a593875f8408dcafbfd52f5561f4ca1b5180beb516d0b0a12bc7384"
+      ],
+      "archives": [
+        "et_xmlfile-2.0.0-py3-none-any.whl",
+        "openpyxl-3.1.5-py2.py3-none-any.whl",
+        "openpyxl-3.1.5-py2.py3-none-any.whl",
+        "openpyxl-3.1.5-py2.py3-none-any.whl"
+      ],
+      "ms": 68375,
+      "usage": {
+        "totalTokens": 354588,
+        "inputTokens": 353173,
+        "cachedInputTokens": 331738,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 1415,
+        "reasoningOutputTokens": 8
+      }
+    },
+    "sequential": {
+      "sha256": "e9722633a36c7b3971d5340af4bd3e45afe9a42de44767d0537fd4e9b808ab85",
+      "inventory": "cade1b9960d74ed2b8b7989119717ffcf20816533ef4ec41b37092a3497b4084",
+      "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+      "input": "ee920dc5daa65c73493d496bf037832bc7700f4aadd7e8f93a2bc3cd3ac14c77",
+      "language": "python",
+      "library": "openpyxl",
+      "version": "3.1.5",
+      "detectedBefore": [],
+      "detectedAfter": [
+        "3.1.5"
+      ],
+      "calls": 8,
+      "failed": 0,
+      "helpFirst": true,
+      "terminal": 0,
+      "expected": [
+        "=SUM(A1:A2)",
+        "true",
+        "0.00",
+        "C1:D1"
+      ],
+      "verified": true,
+      "answer": "538ca255456c523182dbb59bf29dac965a9e2ae0b81e2b6d49b281e054bff28e",
+      "executedResults": [
+        "2f2822df57224346a0bb6acec938afd8420f9d50fdc05bbc6350154bfa61b6a5"
+      ],
+      "archives": [
+        "et_xmlfile-2.0.0-py3-none-any.whl",
+        "openpyxl-3.1.5-py2.py3-none-any.whl"
+      ],
+      "ms": 63000,
+      "usage": {
+        "totalTokens": 290351,
+        "inputTokens": 289094,
+        "cachedInputTokens": 268345,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 1257,
+        "reasoningOutputTokens": 8
+      }
+    }
+  },
+  "finalGuidance": "706add43468f2c94ab227e9ce786d7402b1704cfa712015ca569739ace7880a8",
+  "inventory": "cade1b9960d74ed2b8b7989119717ffcf20816533ef4ec41b37092a3497b4084"
+}

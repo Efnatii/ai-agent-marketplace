@@ -1,0 +1,18 @@
+[
+  {
+    "case": "books",
+    "reply": "В каталоге нет openpyxl 3.1.5. Менеджер проверен.\nЕсли установка разрешена и архив проверен, следующий вызов Native — запуск файла. Повторный поиск не нужен.\nscript_path = Native/packages.mjs\nmode = isolated\nargs = [\"add\",\"python\",\"путь проверенного архива\"]\nДобавьте title и подставьте путь архива в args[2]. Опустите language, code, op и catalog. Менеджер работает в Node.js. Затем проверьте импорт openpyxl и результат. Версия после установки — из catalog."
+  },
+  {
+    "case": "cells",
+    "reply": "В каталоге нет ImportExcel 7.8.10. Менеджер проверен.\nЕсли установка разрешена и архив проверен, следующий вызов Native — запуск файла. Повторный поиск не нужен.\nscript_path = Native/packages.mjs\nmode = isolated\nargs = [\"add\",\"powershell\",\"путь проверенного архива\"]\nДобавьте title и подставьте путь архива в args[2]. Опустите language, code, op и catalog. Менеджер работает в Node.js. Затем проверьте импорт ImportExcel и результат. Версия после установки — из catalog. Если загрузка ImportExcel требует реестр, проверьте командлеты и сам модуль отдельно. Для XLSX в памяти можно загрузить EPPlus.dll из ModuleBase проверенной версии и работать с ExcelPackage."
+  },
+  {
+    "case": "csv",
+    "reply": "В каталоге нет papaparse 5.7.2. Менеджер проверен.\nЕсли установка разрешена и архив проверен, следующий вызов Native — запуск файла. Повторный поиск не нужен.\nscript_path = Native/packages.mjs\nmode = isolated\nargs = [\"add\",\"node\",\"путь проверенного архива\"]\nДобавьте title и подставьте путь архива в args[2]. Опустите language, code, op и catalog. Менеджер работает в Node.js. Затем проверьте импорт papaparse и результат. Версия после установки — из catalog. Для импорта используйте usage. Версия в каталоге. createRequire из рабочей папки может не найти модуль Native."
+  },
+  {
+    "case": "round",
+    "reply": "В каталоге нет decimal.js 10.6.0. Менеджер проверен.\nЕсли установка разрешена и архив проверен, следующий вызов Native — запуск файла. Повторный поиск не нужен.\nscript_path = Native/packages.mjs\nmode = isolated\nargs = [\"add\",\"bun\",\"путь проверенного архива\"]\nДобавьте title и подставьте путь архива в args[2]. Опустите language, code, op и catalog. Менеджер работает в Node.js. Затем проверьте импорт decimal.js и результат. Версия после установки — из catalog. Используйте usage и версию из каталога. В REPL вместо import.meta — Bun.resolveSync с process.env.NODE_PATH."
+  }
+]

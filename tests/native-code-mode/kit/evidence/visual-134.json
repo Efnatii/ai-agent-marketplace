@@ -1,0 +1,118 @@
+{
+  "inventory": "cade1b9960d74ed2b8b7989119717ffcf20816533ef4ec41b37092a3497b4084",
+  "loopback": true,
+  "inference": false,
+  "failure": {
+    "1.0.33": {
+      "sha256": "895d5387673d47d6cc6b8089ad063210efd2755c84980521294f02c5c0ecc8e7",
+      "snapshot": "b7b67b87662818418303ee916d2a4bf2ae369a1708d450767a5cb4cf1cdcf041",
+      "size": [
+        1600,
+        830
+      ],
+      "dpr": 1.25,
+      "overflow": 0,
+      "visible": 0,
+      "emptyEditor": true,
+      "app": "0d0cb3591ac6660f577044df828e2238520f6ef6c2c7dc1632d94835a72360cc",
+      "engine": "native-2c9e9445b8026a19",
+      "verifiedWindow": true,
+      "markdownFence": true,
+      "exit": 1
+    },
+    "1.0.34": {
+      "sha256": "17c47801472d26dc21273f7cbab0437c959e354a3f359f627c4bb03e8f66584b",
+      "snapshot": "342719ac472ae18754b2158365fa743f8c4be38ecfceba87caff07b20a0f5869",
+      "size": [
+        1600,
+        830
+      ],
+      "dpr": 1.25,
+      "overflow": 0,
+      "visible": 0,
+      "emptyEditor": true,
+      "app": "0d0cb3591ac6660f577044df828e2238520f6ef6c2c7dc1632d94835a72360cc",
+      "engine": "native-a7351434cce981ca",
+      "verifiedWindow": true,
+      "markdownFence": false,
+      "exit": 1
+    }
+  },
+  "tabs": [
+    {
+      "sha256": "c7f5b0cba2f94af68a48c6d7da43345a4aa4a3eb263614b8d535616787eef2fe",
+      "snapshot": "de7cc9093a0b86592350ae58849f213fc626bd1386b00b8eede49ecb356b27aa",
+      "size": [
+        1600,
+        830
+      ],
+      "dpr": 1.25,
+      "overflow": 0,
+      "visible": 1,
+      "emptyEditor": true,
+      "language": "cell",
+      "token": "tools.",
+      "header": "Код ячейки · javascript"
+    },
+    {
+      "sha256": "d5021e590032f125bb4471ab24c8209f8682f28a6f4afb7cf40444a58a84e80a",
+      "snapshot": "e56f1bcca8bb088fad44ff353461ccda68b0699406d5d5e7a3a3e663bab22999",
+      "size": [
+        1600,
+        830
+      ],
+      "dpr": 1.25,
+      "overflow": 0,
+      "visible": 1,
+      "emptyEditor": true,
+      "language": "powershell",
+      "token": "Э7",
+      "header": "Код · powershell"
+    },
+    {
+      "sha256": "8552afa430afcd545cb97b1e9af9736cd3be87123450ab653f21332f792bff7e",
+      "snapshot": "9470d8d341dbc38b4fda15e56f5ba73cd3c416b992a4f0c3cd77f8ce43377dfd",
+      "size": [
+        1600,
+        830
+      ],
+      "dpr": 1.25,
+      "overflow": 0,
+      "visible": 1,
+      "emptyEditor": true,
+      "language": "python",
+      "token": "AB",
+      "header": "Код · python"
+    },
+    {
+      "sha256": "907e802734b2f8c67d6e0a8210afd7d42ca76fa1ce9c9267dddcd8cbe4c0ec05",
+      "snapshot": "67e2fcf52b745784d9d7ed371a74a808fd0f16b52b6f95cfa2c2aa5dc6862928",
+      "size": [
+        1600,
+        830
+      ],
+      "dpr": 1.25,
+      "overflow": 0,
+      "visible": 1,
+      "emptyEditor": true,
+      "language": "node",
+      "token": "QF1, QF2",
+      "header": "Код · javascript"
+    },
+    {
+      "sha256": "c8103c01787c162dd70bc9eead3d03937f473359180f149fe5c568d49634a575",
+      "snapshot": "6e24186f7ca4fd574fc3a9dc3413f8edd403009b07c68efdbb25616d1dd7eb6c",
+      "size": [
+        1600,
+        830
+      ],
+      "dpr": 1.25,
+      "overflow": 0,
+      "visible": 1,
+      "emptyEditor": true,
+      "language": "bun",
+      "token": "11",
+      "header": "Код · typescript"
+    }
+  ]
+}
