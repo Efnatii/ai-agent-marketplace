@@ -14,7 +14,7 @@ import time
 import venv
 
 ROOT=Path(__file__).resolve().parent
-RELEASE='native-976b5952bb783771'
+RELEASE='native-5a894a63a29a009b'
 RESOLVER=ROOT/'native-releases'/RELEASE/'native-codex-package.exe'
 def digest(path):
     with path.open('rb') as fd: return hashlib.file_digest(fd,'sha256').hexdigest()

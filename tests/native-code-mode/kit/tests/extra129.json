@@ -1,0 +1,135 @@
+[
+  {
+    "key": "sql",
+    "title": "Проверить итог ведомости запросом SQL",
+    "language": "sql",
+    "code": "SELECT sum(qty) AS total FROM parts WHERE qty > 0",
+    "inputs": {
+      "tables": {
+        "parts": [
+          {
+            "qty": 3
+          },
+          {
+            "qty": 8
+          },
+          {
+            "qty": 0
+          }
+        ]
+      }
+    },
+    "expected": "11",
+    "session_id": "lab"
+  },
+  {
+    "key": "lua",
+    "title": "Проверить количество элементов на Lua",
+    "language": "lua",
+    "code": "local sum=0; for _, n in ipairs(arg) do sum=sum+tonumber(n) end; print(sum)",
+    "inputs": {
+      "args": [
+        "3",
+        "8"
+      ]
+    },
+    "expected": "11",
+    "session_id": "lab"
+  },
+  {
+    "key": "csharp",
+    "title": "Сохранить функцию расчёта на C#",
+    "language": "csharp",
+    "code": "int CountNative129(int qty) => 3 + qty; System.Console.WriteLine(CountNative129(8));",
+    "expected": "11",
+    "session_id": "lab-csharp"
+  },
+  {
+    "key": "keep-csharp",
+    "title": "Переиспользовать функцию C# с новым значением",
+    "language": "csharp",
+    "code": "System.Console.WriteLine(CountNative129(10));",
+    "expected": "13",
+    "session_id": "lab-csharp"
+  },
+  {
+    "key": "c",
+    "title": "Собрать и выполнить сверку количества на C",
+    "language": "c",
+    "code": "#include <stdio.h>\nint main(void){ const int q[]={3,8}; printf(\"%d\\n\",q[0]+q[1]); return 0; }",
+    "expected": "11",
+    "session_id": "lab"
+  },
+  {
+    "key": "cpp",
+    "title": "Сложить элементы массива на C++17",
+    "language": "cpp",
+    "code": "#include <numeric>\n#include <array>\n#include <iostream>\nint main(){std::array<int,2> parts{3,8};std::cout << std::accumulate(parts.begin(),parts.end(),0) << \"\\n\";}",
+    "session_id": "lab",
+    "expected": "11"
+  },
+  {
+    "key": "rust",
+    "title": "Сверить итог ведомости на Rust",
+    "language": "rust",
+    "code": "fn main(){ let qty: Vec<i32> = vec![3,8]; println!(\"{}\",qty.iter().sum::<i32>()); }",
+    "session_id": "lab",
+    "expected": "11"
+  },
+  {
+    "key": "wasm",
+    "title": "Проверить передачу двух аргументов в WebAssembly",
+    "language": "wasm",
+    "code": "(module (func (export \"main\") (param i32 i32) (result i32) local.get 0 local.get 1 i32.add))",
+    "inputs": {
+      "args": [
+        "3",
+        "8"
+      ]
+    },
+    "expected": "11",
+    "session_id": "lab"
+  },
+  {
+    "key": "r",
+    "title": "Посчитать итог строк в R",
+    "language": "r",
+    "code": "parts <- data.frame(id=c(\"QF1\",\"QS2\"),qty=c(3,8))\ncat(sum(parts$qty),\"\\n\")",
+    "session_id": "lab",
+    "expected": "11"
+  },
+  {
+    "key": "julia",
+    "title": "Сложить вектор количеств в Julia",
+    "language": "julia",
+    "code": "qty = [3,8]\nprintln(sum(qty))",
+    "inputs": {
+      "seconds": 70
+    },
+    "session_id": "lab",
+    "expected": "11"
+  },
+  {
+    "key": "octave",
+    "title": "Проверить сумму элементов матрицы в Octave",
+    "language": "octave",
+    "code": "qty = [3,8]; printf(\"%d\\n\",sum(qty));",
+    "inputs": {
+      "seconds": 70
+    },
+    "session_id": "lab",
+    "expected": "11"
+  },
+  {
+    "key": "matlab",
+    "title": "Сверить сумму ведомости в пакетном MATLAB",
+    "language": "matlab",
+    "code": "qty = [3,8]; fprintf('%d\\n',sum(qty));",
+    "inputs": {
+      "seconds": 110
+    },
+    "timeout_ms": 135000,
+    "session_id": "lab",
+    "expected": "11"
+  }
+]

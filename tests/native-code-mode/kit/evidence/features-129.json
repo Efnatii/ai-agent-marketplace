@@ -1,0 +1,3748 @@
+{
+ "inventory": "467cb8652d72b2ef7947bb33efa9a6387c6836197d47d62f095a7871bc0d825f",
+ "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+ "test": "c4c3be37c9746a3fdea4dd0f06f952c67fbb26a355fceedc86bd7d360bd22af0",
+ "offline": true,
+ "groups": {
+  "install": {
+   "accepted": true,
+   "unchanged": true,
+   "test": "c8baa520f770e418e7863432645abf6ccdf1978e7db0145ac069cfaca2575678",
+   "rows": [
+    {
+     "key": "no-matching-library-before-install",
+     "want": {
+      "node": null,
+      "bun": null,
+      "python": null,
+      "powershell": null
+     },
+     "observed": {
+      "node": null,
+      "bun": null,
+      "python": null,
+      "powershell": null
+     },
+     "ok": true
+    },
+    {
+     "key": "manager-node",
+     "want": 0,
+     "observed": 0,
+     "ok": true
+    },
+    {
+     "key": "lock-cleared-node",
+     "want": false,
+     "observed": false,
+     "ok": true
+    },
+    {
+     "key": "manager-bun",
+     "want": 0,
+     "observed": 0,
+     "ok": true
+    },
+    {
+     "key": "lock-cleared-bun",
+     "want": false,
+     "observed": false,
+     "ok": true
+    },
+    {
+     "key": "manager-python",
+     "want": 0,
+     "observed": 0,
+     "ok": true
+    },
+    {
+     "key": "lock-cleared-python",
+     "want": false,
+     "observed": false,
+     "ok": true
+    },
+    {
+     "key": "manager-powershell",
+     "want": 0,
+     "observed": 0,
+     "ok": true
+    },
+    {
+     "key": "lock-cleared-powershell",
+     "want": false,
+     "observed": false,
+     "ok": true
+    },
+    {
+     "key": "same-session-catalog",
+     "want": {
+      "node": "5.7.2",
+      "bun": "10.6.0",
+      "python": "3.1.5",
+      "powershell": "7.8.10"
+     },
+     "observed": {
+      "node": "5.7.2",
+      "bun": "10.6.0",
+      "python": "3.1.5",
+      "powershell": "7.8.10"
+     },
+     "ok": true
+    },
+    {
+     "key": "reconnected-catalog",
+     "want": {
+      "node": "5.7.2",
+      "bun": "10.6.0",
+      "python": "3.1.5",
+      "powershell": "7.8.10"
+     },
+     "observed": {
+      "node": "5.7.2",
+      "bun": "10.6.0",
+      "python": "3.1.5",
+      "powershell": "7.8.10"
+     },
+     "ok": true
+    },
+    {
+     "key": "transitive-xml-dependency",
+     "want": {
+      "python": "2.0.0"
+     },
+     "observed": {
+      "python": "2.0.0"
+     },
+     "ok": true
+    }
+   ],
+   "calls": 17,
+   "shell": 0,
+   "connections": [
+    {
+     "sandbox": "workspaceWrite",
+     "network": false,
+     "resumed": false,
+     "verifiedTitles": 12,
+     "cells": [
+      {
+       "caption": "Проверить наличие пакетов и путь установщика",
+       "ms": 422,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "catalog",
+         "title": "Найти openpyxl в python",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "catalog",
+         "title": "Найти papaparse в node",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "catalog",
+         "title": "Найти decimal.js в bun",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "catalog",
+         "title": "Найти ImportExcel в powershell",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Установить papaparse 5.7.2",
+       "ms": 3672,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "script_path",
+         "title": "Установить papaparse 5.7.2",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Установить decimal.js 10.6.0",
+       "ms": 3390,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "script_path",
+         "title": "Установить decimal.js 10.6.0",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Установить openpyxl 3.1.5",
+       "ms": 5547,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "script_path",
+         "title": "Установить openpyxl 3.1.5",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Установить ImportExcel 7.8.10",
+       "ms": 1953,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "script_path",
+         "title": "Установить ImportExcel 7.8.10",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Проверить наличие пакетов и путь установщика",
+       "ms": 219,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "catalog",
+         "title": "Найти openpyxl в python",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "catalog",
+         "title": "Найти papaparse в node",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "catalog",
+         "title": "Найти decimal.js в bun",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "catalog",
+         "title": "Найти ImportExcel в powershell",
+         "status": "completed"
+        }
+       ]
+      }
+     ],
+     "replies": 12
+    },
+    {
+     "sandbox": "readOnly",
+     "network": false,
+     "resumed": false,
+     "verifiedTitles": 5,
+     "cells": [
+      {
+       "caption": "Проверить наличие пакетов и путь установщика",
+       "ms": 375,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "catalog",
+         "title": "Найти openpyxl в python",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "catalog",
+         "title": "Найти decimal.js в bun",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "catalog",
+         "title": "Найти ImportExcel в powershell",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "catalog",
+         "title": "Найти papaparse в node",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Проверить наличие пакетов и путь установщика",
+       "ms": 203,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "catalog",
+         "title": "Найти et-xmlfile в python",
+         "status": "completed"
+        }
+       ]
+      }
+     ],
+     "replies": 4
+    }
+   ],
+   "distributions": {
+    "ImportExcel": {
+     "language": "powershell",
+     "filename": "ImportExcel.7.8.10.nupkg",
+     "version": "7.8.10",
+     "sha256": "d8a1d79dc8cf10c0eea30b68b70459b3fb4cac0042fb756fcb23890671857e4c",
+     "bytes": 1138398
+    },
+    "decimal.js": {
+     "language": "bun",
+     "filename": "decimal.js-10.6.0.tgz",
+     "version": "10.6.0",
+     "sha256": "433210122e8149972f64054c54b0ce0872e5f15a3c5835aab57ff1a8e6d071b1",
+     "bytes": 69924
+    },
+    "et-xmlfile": {
+     "language": "python",
+     "filename": "et_xmlfile-2.0.0-py3-none-any.whl",
+     "version": "2.0.0",
+     "sha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+     "bytes": 18059
+    },
+    "openpyxl": {
+     "language": "python",
+     "filename": "openpyxl-3.1.5-py2.py3-none-any.whl",
+     "version": "3.1.5",
+     "sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+     "bytes": 250910
+    },
+    "papaparse": {
+     "language": "node",
+     "filename": "papaparse-5.7.2.tgz",
+     "version": "5.7.2",
+     "sha256": "06fa9b00eee7d9f606dcf1e2c1b3b3def321688f590191323b7fb96e7170241f",
+     "bytes": 138719
+    }
+   },
+   "fixture": "08a61c59cf04390c1c576073208f755f9cbf7c622716ebacd766cc8b2a460f01",
+   "fetch": "b548623ce8c43f1b26acf9a5b88ba6e86f3afdd6a2b0cc97e6fa569986691012",
+   "manager": "3168f35411e070b041bc566928627d035e64eb86f0309b09c723c99dc23cdb1d",
+   "script": "libraries129.py",
+   "record": "98b42355daa70ad4d4cbf814559040c6734d49730c9d81ffd9f649a3f36eaca0"
+  },
+  "use": {
+   "accepted": true,
+   "unchanged": true,
+   "test": "c8baa520f770e418e7863432645abf6ccdf1978e7db0145ac069cfaca2575678",
+   "rows": [
+    {
+     "key": "fresh-versions",
+     "want": {
+      "node": "5.7.2",
+      "bun": "10.6.0",
+      "python": "3.1.5",
+      "powershell": "7.8.10"
+     },
+     "observed": {
+      "node": "5.7.2",
+      "bun": "10.6.0",
+      "python": "3.1.5",
+      "powershell": "7.8.10"
+     },
+     "ok": true
+    },
+    {
+     "key": "fresh-imports-node",
+     "want": "[2,0,\"QS2\"]",
+     "observed": "[2,0,\"QS2\"]",
+     "ok": true
+    },
+    {
+     "key": "fresh-imports-bun",
+     "want": "70.40",
+     "observed": "70.40",
+     "ok": true
+    },
+    {
+     "key": "fresh-imports-python",
+     "want": "QS2 8",
+     "observed": "QS2 8",
+     "ok": true
+    },
+    {
+     "key": "fresh-imports-powershell",
+     "want": "7.8.10/AB",
+     "observed": "7.8.10/AB",
+     "ok": true
+    },
+    {
+     "key": "fresh-reuse-node",
+     "want": "11",
+     "observed": "11",
+     "ok": true
+    },
+    {
+     "key": "fresh-reuse-bun",
+     "want": "7040",
+     "observed": "7040",
+     "ok": true
+    },
+    {
+     "key": "fresh-reuse-python",
+     "want": "11",
+     "observed": "11",
+     "ok": true
+    },
+    {
+     "key": "fresh-reuse-powershell",
+     "want": "AAA",
+     "observed": "AAA",
+     "ok": true
+    },
+    {
+     "key": "fresh-node-export",
+     "want": "function",
+     "observed": "function",
+     "ok": true
+    },
+    {
+     "key": "fresh-local-path-bun",
+     "want": true,
+     "observed": true,
+     "ok": true
+    },
+    {
+     "key": "fresh-local-path-python",
+     "want": true,
+     "observed": true,
+     "ok": true
+    },
+    {
+     "key": "fresh-local-path-powershell",
+     "want": true,
+     "observed": true,
+     "ok": true
+    },
+    {
+     "key": "reconnected-versions",
+     "want": {
+      "node": "5.7.2",
+      "bun": "10.6.0",
+      "python": "3.1.5",
+      "powershell": "7.8.10"
+     },
+     "observed": {
+      "node": "5.7.2",
+      "bun": "10.6.0",
+      "python": "3.1.5",
+      "powershell": "7.8.10"
+     },
+     "ok": true
+    },
+    {
+     "key": "reconnected-imports-node",
+     "want": "[2,0,\"QS2\"]",
+     "observed": "[2,0,\"QS2\"]",
+     "ok": true
+    },
+    {
+     "key": "reconnected-imports-bun",
+     "want": "70.40",
+     "observed": "70.40",
+     "ok": true
+    },
+    {
+     "key": "reconnected-imports-python",
+     "want": "QS2 8",
+     "observed": "QS2 8",
+     "ok": true
+    },
+    {
+     "key": "reconnected-imports-powershell",
+     "want": "7.8.10/AB",
+     "observed": "7.8.10/AB",
+     "ok": true
+    },
+    {
+     "key": "reconnected-reuse-node",
+     "want": "11",
+     "observed": "11",
+     "ok": true
+    },
+    {
+     "key": "reconnected-reuse-bun",
+     "want": "7040",
+     "observed": "7040",
+     "ok": true
+    },
+    {
+     "key": "reconnected-reuse-python",
+     "want": "11",
+     "observed": "11",
+     "ok": true
+    },
+    {
+     "key": "reconnected-reuse-powershell",
+     "want": "AAA",
+     "observed": "AAA",
+     "ok": true
+    },
+    {
+     "key": "reconnected-node-export",
+     "want": "function",
+     "observed": "function",
+     "ok": true
+    },
+    {
+     "key": "reconnected-local-path-bun",
+     "want": true,
+     "observed": true,
+     "ok": true
+    },
+    {
+     "key": "reconnected-local-path-python",
+     "want": true,
+     "observed": true,
+     "ok": true
+    },
+    {
+     "key": "reconnected-local-path-powershell",
+     "want": true,
+     "observed": true,
+     "ok": true
+    },
+    {
+     "key": "node-pinned",
+     "want": "5.7.2",
+     "observed": "5.7.2",
+     "ok": true
+    }
+   ],
+   "calls": 32,
+   "shell": 0,
+   "connections": [
+    {
+     "sandbox": "dangerFullAccess",
+     "network": true,
+     "resumed": false,
+     "verifiedTitles": 16,
+     "cells": [
+      {
+       "caption": "Проверить наличие пакетов и путь установщика",
+       "ms": 375,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "catalog",
+         "title": "Найти openpyxl в python",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "catalog",
+         "title": "Найти decimal.js в bun",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "catalog",
+         "title": "Найти ImportExcel в powershell",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "catalog",
+         "title": "Найти papaparse в node",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Проверить четыре среды · imports",
+       "ms": 2188,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "node",
+         "title": "Извлечь строки ведомости через Papa Parse",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Вычислить сумму в TypeScript без погрешности копеек",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Перечитать позиции из XLSX через openpyxl",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Вычислить адрес 28-го столбца через ImportExcel",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Проверить четыре среды · reuse",
+       "ms": 297,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "node",
+         "title": "Сложить количества из разобранного CSV",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Посчитать позиции в загруженной книге",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Перевести вычисленную сумму в копейки",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Найти столбец после ZZ без нового импорта",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Проверить происхождение импортов",
+       "ms": 219,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "node",
+         "title": "Проверить экспорт CSV в Node.js",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Уточнить путь библиотеки XLSX",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Уточнить файл библиотеки в Bun",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Узнать путь импортированного модуля Excel",
+         "status": "completed"
+        }
+       ]
+      }
+     ],
+     "replies": 8
+    },
+    {
+     "sandbox": "dangerFullAccess",
+     "network": true,
+     "resumed": false,
+     "verifiedTitles": 16,
+     "cells": [
+      {
+       "caption": "Проверить наличие пакетов и путь установщика",
+       "ms": 344,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "catalog",
+         "title": "Найти openpyxl в python",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "catalog",
+         "title": "Найти ImportExcel в powershell",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "catalog",
+         "title": "Найти papaparse в node",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "catalog",
+         "title": "Найти decimal.js в bun",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Проверить четыре среды · imports",
+       "ms": 1937,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "node",
+         "title": "Извлечь строки ведомости через Papa Parse",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Вычислить сумму в TypeScript без погрешности копеек",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Перечитать позиции из XLSX через openpyxl",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Вычислить адрес 28-го столбца через ImportExcel",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Проверить четыре среды · reuse",
+       "ms": 235,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Посчитать позиции в загруженной книге",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "node",
+         "title": "Сложить количества из разобранного CSV",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Перевести вычисленную сумму в копейки",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Найти столбец после ZZ без нового импорта",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Проверить происхождение импортов",
+       "ms": 218,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "node",
+         "title": "Проверить экспорт CSV в Node.js",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Уточнить путь библиотеки XLSX",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Уточнить файл библиотеки в Bun",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Узнать путь импортированного модуля Excel",
+         "status": "completed"
+        }
+       ]
+      }
+     ],
+     "replies": 8
+    }
+   ],
+   "fixture": "08a61c59cf04390c1c576073208f755f9cbf7c622716ebacd766cc8b2a460f01",
+   "script": "libraries129.py",
+   "record": "d0486f37af9176a8b69134ad05f472bc62be8338a39b374b58da3408aa0cf350"
+  },
+  "module": {
+   "accepted": true,
+   "unchanged": true,
+   "test": "e21f7c88213dec57546844bd5b49f860877a265fe8dcc10240dec9180041d963",
+   "rows": [
+    {
+     "key": "module-not-installed",
+     "want": {
+      "powershell": null
+     },
+     "observed": {
+      "powershell": null
+     },
+     "ok": true
+    },
+    {
+     "key": "reject-incompatible-manifest",
+     "want": [
+      true,
+      false
+     ],
+     "observed": [
+      true,
+      false
+     ],
+     "ok": true
+    },
+    {
+     "key": "install-extension",
+     "want": 0,
+     "observed": 0,
+     "ok": true
+    },
+    {
+     "key": "module-bytes",
+     "want": "9937dd3df7128fd8c44e59468e62621a11755016f206e54a950925484e918d09",
+     "observed": "9937dd3df7128fd8c44e59468e62621a11755016f206e54a950925484e918d09",
+     "ok": true
+    },
+    {
+     "key": "module-visible-in-catalog",
+     "want": {
+      "powershell": "1.0.0"
+     },
+     "observed": {
+      "powershell": "1.0.0"
+     },
+     "ok": true
+    },
+    {
+     "key": "use-extension",
+     "want": "13",
+     "observed": "13",
+     "ok": true
+    },
+    {
+     "key": "disable-command",
+     "want": "False",
+     "observed": "False",
+     "ok": true
+    },
+    {
+     "key": "reenable-command",
+     "want": "13",
+     "observed": "13",
+     "ok": true
+    },
+    {
+     "key": "existing-version-preserved",
+     "want": [
+      true,
+      "9937dd3df7128fd8c44e59468e62621a11755016f206e54a950925484e918d09"
+     ],
+     "observed": [
+      true,
+      "9937dd3df7128fd8c44e59468e62621a11755016f206e54a950925484e918d09"
+     ],
+     "ok": true
+    },
+    {
+     "key": "reload-extension",
+     "want": "13",
+     "observed": "13",
+     "ok": true
+    },
+    {
+     "key": "unload-extension",
+     "want": "False",
+     "observed": "False",
+     "ok": true
+    },
+    {
+     "key": "retired-module-not-found",
+     "want": {
+      "powershell": null
+     },
+     "observed": {
+      "powershell": null
+     },
+     "ok": true
+    },
+    {
+     "key": "retired-module-not-loadable",
+     "want": "False",
+     "observed": "False",
+     "ok": true
+    },
+    {
+     "key": "restorable",
+     "want": "9937dd3df7128fd8c44e59468e62621a11755016f206e54a950925484e918d09",
+     "observed": "9937dd3df7128fd8c44e59468e62621a11755016f206e54a950925484e918d09",
+     "ok": true
+    }
+   ],
+   "calls": 15,
+   "shell": 0,
+   "connections": [
+    {
+     "sandbox": "workspaceWrite",
+     "network": false,
+     "resumed": false,
+     "verifiedTitles": 4,
+     "cells": [
+      {
+       "caption": "Проверить наличие пакетов и путь установщика",
+       "ms": 312,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "catalog",
+         "title": "Найти PanelCapacityTest36f0e2441 в powershell",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Проверить отказ при несовпадении версии",
+       "ms": 1359,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "script_path",
+         "title": "Проверить отказ при несовпадении версии",
+         "status": "failed"
+        }
+       ]
+      },
+      {
+       "caption": "Установить модуль расчёта резерва щита",
+       "ms": 1359,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "script_path",
+         "title": "Установить модуль расчёта резерва щита",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Проверить наличие пакетов и путь установщика",
+       "ms": 188,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "catalog",
+         "title": "Найти PanelCapacityTest36f0e2441 в powershell",
+         "status": "completed"
+        }
+       ]
+      }
+     ],
+     "replies": 8
+    },
+    {
+     "sandbox": "dangerFullAccess",
+     "network": true,
+     "resumed": false,
+     "verifiedTitles": 5,
+     "cells": [
+      {
+       "caption": "Подключить модуль расчёта резервных мест",
+       "ms": 1062,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Подключить модуль расчёта резервных мест",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Вычислить резерв щита через добавленный модуль",
+       "ms": 219,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Вычислить резерв щита через добавленный модуль",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Отключить расширение и проверить список команд",
+       "ms": 594,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Отключить расширение и проверить список команд",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Подключить модуль расчёта резервных мест",
+       "ms": 328,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Подключить модуль расчёта резервных мест",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Вычислить резерв щита через добавленный модуль",
+       "ms": 188,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Вычислить резерв щита через добавленный модуль",
+         "status": "completed"
+        }
+       ]
+      }
+     ],
+     "replies": 10
+    },
+    {
+     "sandbox": "workspaceWrite",
+     "network": false,
+     "resumed": false,
+     "verifiedTitles": 1,
+     "cells": [
+      {
+       "caption": "Проверить защиту установленной версии от замены",
+       "ms": 1500,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "script_path",
+         "title": "Проверить защиту установленной версии от замены",
+         "status": "failed"
+        }
+       ]
+      }
+     ],
+     "replies": 2
+    },
+    {
+     "sandbox": "dangerFullAccess",
+     "network": true,
+     "resumed": false,
+     "verifiedTitles": 3,
+     "cells": [
+      {
+       "caption": "Подключить модуль расчёта резервных мест",
+       "ms": 1016,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Подключить модуль расчёта резервных мест",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Вычислить резерв щита через добавленный модуль",
+       "ms": 250,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Вычислить резерв щита через добавленный модуль",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Выгрузить команду из повторного сеанса",
+       "ms": 578,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Выгрузить команду из повторного сеанса",
+         "status": "completed"
+        }
+       ]
+      }
+     ],
+     "replies": 6
+    },
+    {
+     "sandbox": "readOnly",
+     "network": false,
+     "resumed": false,
+     "verifiedTitles": 2,
+     "cells": [
+      {
+       "caption": "Проверить наличие пакетов и путь установщика",
+       "ms": 359,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "catalog",
+         "title": "Найти PanelCapacityTest36f0e2441 в powershell",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Проверить отсутствие мода в новом процессе",
+       "ms": 1359,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Проверить отсутствие мода в новом процессе",
+         "status": "completed"
+        }
+       ]
+      }
+     ],
+     "replies": 4
+    }
+   ],
+   "fixture": "08a61c59cf04390c1c576073208f755f9cbf7c622716ebacd766cc8b2a460f01",
+   "dep": "c8baa520f770e418e7863432645abf6ccdf1978e7db0145ac069cfaca2575678",
+   "module": "9937dd3df7128fd8c44e59468e62621a11755016f206e54a950925484e918d09",
+   "archives": [
+    "fbaefd86eca5657f2b7777c59eaf7a1e2a46c1e1b46a1a01121bc0bb848dcb4a",
+    "36d7009c9a4a6211d51a559749853a34ef3e9cbf455f774f710633f6824eefff"
+   ],
+   "extension": "PanelCapacityTest36f0e2441",
+   "script": "extensions129.py",
+   "record": "2b0f51f5cae047d2822edc97d72c936f4bade83fcdaad673352a3cc1889a2c46"
+  },
+  "sessions": {
+   "accepted": true,
+   "unchanged": true,
+   "test": "d83c80e6cd4bc8d460f876a44d31dd674aa79a491a74518d5312bc15e87cb345",
+   "rows": [
+    {
+     "key": "same-name-1",
+     "want": [
+      "42",
+      "42",
+      "42",
+      "42"
+     ],
+     "observed": [
+      "42",
+      "42",
+      "42",
+      "42"
+     ],
+     "ok": true
+    },
+    {
+     "key": "same-name-2",
+     "want": [
+      "43",
+      "43",
+      "43",
+      "43"
+     ],
+     "observed": [
+      "43",
+      "43",
+      "43",
+      "43"
+     ],
+     "ok": true
+    },
+    {
+     "key": "parallel-session-results",
+     "want": [
+      "13",
+      "29"
+     ],
+     "observed": [
+      "13",
+      "29"
+     ],
+     "ok": true
+    },
+    {
+     "key": "parallel-in-flight",
+     "want": true,
+     "observed": true,
+     "ok": true
+    },
+    {
+     "key": "parallel-session-reuse",
+     "want": [
+      "26",
+      "58"
+     ],
+     "observed": [
+      "26",
+      "58"
+     ],
+     "ok": true
+    }
+   ],
+   "calls": 12,
+   "shell": 0,
+   "connections": [
+    {
+     "sandbox": "readOnly",
+     "network": false,
+     "resumed": false,
+     "verifiedTitles": 12,
+     "cells": [
+      {
+       "caption": "Проверить одноимённые переменные в четырёх средах",
+       "ms": 1594,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Сохранить переменную bun",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Сохранить переменную python",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "node",
+         "title": "Сохранить переменную node",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Сохранить переменную powershell",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Проверить одноимённые переменные в четырёх средах",
+       "ms": 250,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Прочитать переменную python",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "node",
+         "title": "Прочитать переменную node",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Прочитать переменную bun",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Прочитать переменную powershell",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Проверить одновременные вычисления в Bun",
+       "ms": 844,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Вычислить в сеансе second",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Вычислить в сеансе first",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Проверить независимость имён",
+       "ms": 204,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Прочитать x из first",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Прочитать x из second",
+         "status": "completed"
+        }
+       ]
+      }
+     ],
+     "replies": 8
+    }
+   ],
+   "fixture": "08a61c59cf04390c1c576073208f755f9cbf7c622716ebacd766cc8b2a460f01",
+   "dep": "c8baa520f770e418e7863432645abf6ccdf1978e7db0145ac069cfaca2575678",
+   "script": "matrix129.py",
+   "record": "2d64f39ad41b10cf13276f5119087085743aef5040e93e89a6628365bbb28244"
+  },
+  "argv": {
+   "accepted": true,
+   "unchanged": true,
+   "test": "d83c80e6cd4bc8d460f876a44d31dd674aa79a491a74518d5312bc15e87cb345",
+   "rows": [
+    {
+     "key": "literal-arguments-js",
+     "want": [
+      "путь с пробелами",
+      "a&b",
+      "--test",
+      "0031"
+     ],
+     "observed": [
+      "путь с пробелами",
+      "a&b",
+      "--test",
+      "0031"
+     ],
+     "ok": true
+    },
+    {
+     "key": "literal-arguments-py",
+     "want": [
+      "путь с пробелами",
+      "a&b",
+      "--test",
+      "0031"
+     ],
+     "observed": [
+      "путь с пробелами",
+      "a&b",
+      "--test",
+      "0031"
+     ],
+     "ok": true
+    },
+    {
+     "key": "literal-arguments-ts",
+     "want": [
+      "путь с пробелами",
+      "a&b",
+      "--test",
+      "0031"
+     ],
+     "observed": [
+      "путь с пробелами",
+      "a&b",
+      "--test",
+      "0031"
+     ],
+     "ok": true
+    },
+    {
+     "key": "literal-arguments-ps1",
+     "want": [
+      "путь с пробелами",
+      "a&b",
+      "--test",
+      "0031"
+     ],
+     "observed": [
+      "путь с пробелами",
+      "a&b",
+      "--test",
+      "0031"
+     ],
+     "ok": true
+    }
+   ],
+   "calls": 4,
+   "shell": 0,
+   "connections": [
+    {
+     "sandbox": "dangerFullAccess",
+     "network": true,
+     "resumed": false,
+     "verifiedTitles": 4,
+     "cells": [
+      {
+       "caption": "Проверить передачу аргументов четырём файлам",
+       "ms": 890,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "script_path",
+         "title": "Проверить аргументы файла .ts",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "script_path",
+         "title": "Проверить аргументы файла .js",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "script_path",
+         "title": "Проверить аргументы файла .py",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "script_path",
+         "title": "Проверить аргументы файла .ps1",
+         "status": "completed"
+        }
+       ]
+      }
+     ],
+     "replies": 2
+    }
+   ],
+   "fixture": "08a61c59cf04390c1c576073208f755f9cbf7c622716ebacd766cc8b2a460f01",
+   "dep": "c8baa520f770e418e7863432645abf6ccdf1978e7db0145ac069cfaca2575678",
+   "script": "matrix129.py",
+   "record": "5efed5dc8c302afff93d712bd7f957ec97b1e6314d98644d67a8a98cb9977f30"
+  },
+  "edits": {
+   "accepted": true,
+   "unchanged": true,
+   "test": "d83c80e6cd4bc8d460f876a44d31dd674aa79a491a74518d5312bc15e87cb345",
+   "rows": [
+    {
+     "key": "failed-source-edit-fork-diff-rollback",
+     "want": [
+      true,
+      "21",
+      "14",
+      true,
+      true,
+      "21"
+     ],
+     "observed": [
+      true,
+      "21",
+      "14",
+      true,
+      true,
+      "21"
+     ],
+     "ok": true
+    }
+   ],
+   "calls": 8,
+   "shell": 0,
+   "connections": [
+    {
+     "sandbox": "readOnly",
+     "network": false,
+     "resumed": false,
+     "verifiedTitles": 8,
+     "cells": [
+      {
+       "caption": "Исправить сбой, сравнить версии и вернуться к исходному расчёту",
+       "ms": 953,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Зафиксировать сбой деления",
+         "status": "failed"
+        },
+        {
+         "tool": "js",
+         "route": "edit",
+         "title": "Заменить строку делителя",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "edit",
+         "title": "Сохранить ответвление",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "edit",
+         "title": "Запустить вариант деления",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "edit",
+         "title": "Прочитать историю расчёта",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "edit",
+         "title": "Сравнить строки двух версий",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "edit",
+         "title": "Вернуть версию с делителем 2",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "edit",
+         "title": "Проверить восстановленный расчёт",
+         "status": "completed"
+        }
+       ]
+      }
+     ],
+     "replies": 2
+    }
+   ],
+   "fixture": "08a61c59cf04390c1c576073208f755f9cbf7c622716ebacd766cc8b2a460f01",
+   "dep": "c8baa520f770e418e7863432645abf6ccdf1978e7db0145ac069cfaca2575678",
+   "script": "matrix129.py",
+   "record": "9385e71d4ee149dcd8b8245e9a21fd84e99a7db53201c05c02b84e90821e2ddb"
+  },
+  "output": {
+   "accepted": true,
+   "unchanged": true,
+   "test": "d83c80e6cd4bc8d460f876a44d31dd674aa79a491a74518d5312bc15e87cb345",
+   "rows": [
+    {
+     "key": "report-and-raw-contract",
+     "want": [
+      [
+       "report",
+       true,
+       true,
+       1,
+       false
+      ],
+      [
+       "raw_view",
+       true,
+       true,
+       2,
+       false
+      ],
+      [
+       "raw",
+       false,
+       true,
+       1,
+       false
+      ]
+     ],
+     "observed": [
+      [
+       "report",
+       true,
+       true,
+       1,
+       false
+      ],
+      [
+       "raw_view",
+       true,
+       true,
+       2,
+       false
+      ],
+      [
+       "raw",
+       false,
+       true,
+       1,
+       false
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "key": "empty-stderr-partial-failure",
+     "want": [
+      0,
+      false,
+      "warn-129",
+      true,
+      true,
+      "unaffected",
+      "5"
+     ],
+     "observed": [
+      0,
+      false,
+      "warn-129",
+      true,
+      true,
+      "unaffected",
+      "5"
+     ],
+     "ok": true
+    },
+    {
+     "key": "two-images-without-text",
+     "want": [
+      2,
+      true
+     ],
+     "observed": [
+      2,
+      true
+     ],
+     "ok": true
+    }
+   ],
+   "calls": 9,
+   "shell": 0,
+   "connections": [
+    {
+     "sandbox": "readOnly",
+     "network": false,
+     "resumed": false,
+     "verifiedTitles": 9,
+     "cells": [
+      {
+       "caption": "Сопоставить команду и результат в Report и RAW View",
+       "ms": 813,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Проверить формат report",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Проверить формат raw_view",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Проверить формат raw",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Проверить пустой ответ, stderr и частичный отказ",
+       "ms": 1140,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Установить значение без вывода",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "node",
+         "title": "Завершить соседнее вычисление",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Получить только предупреждение",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Получить ошибку PowerShell",
+         "status": "failed"
+        },
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Сверить переменную пустого вызова",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Получить две иллюстрации без фиктивного текстового ответа",
+       "ms": 204,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "node",
+         "title": "Передать два PNG",
+         "status": "completed"
+        }
+       ]
+      }
+     ],
+     "replies": 6
+    }
+   ],
+   "fixture": "08a61c59cf04390c1c576073208f755f9cbf7c622716ebacd766cc8b2a460f01",
+   "dep": "c8baa520f770e418e7863432645abf6ccdf1978e7db0145ac069cfaca2575678",
+   "script": "matrix129.py",
+   "record": "cb3209b09bd2cbad2254ea66653d61161e90eece19abd77d9c7f989d7c6a310b"
+  },
+  "exchange": {
+   "accepted": true,
+   "unchanged": true,
+   "test": "d83c80e6cd4bc8d460f876a44d31dd674aa79a491a74518d5312bc15e87cb345",
+   "rows": [
+    {
+     "key": "four-language-versioned-slice",
+     "want": [
+      [
+       "30",
+       "30",
+       "30"
+      ],
+      30,
+      true
+     ],
+     "observed": [
+      [
+       "30",
+       "30",
+       "30"
+      ],
+      30,
+      true
+     ],
+     "ok": true
+    },
+    {
+     "key": "compare-and-set",
+     "want": [
+      true,
+      true,
+      72,
+      true
+     ],
+     "observed": [
+      true,
+      true,
+      72,
+      true
+     ],
+     "ok": true
+    },
+    {
+     "key": "reopen-saved-value",
+     "want": [
+      true,
+      true,
+      "72"
+     ],
+     "observed": [
+      true,
+      true,
+      "72"
+     ],
+     "ok": true
+    },
+    {
+     "key": "thread-isolation",
+     "want": [
+      true,
+      true
+     ],
+     "observed": [
+      true,
+      true
+     ],
+     "ok": true
+    }
+   ],
+   "calls": 14,
+   "shell": 0,
+   "connections": [
+    {
+     "sandbox": "workspaceWrite",
+     "network": false,
+     "resumed": false,
+     "verifiedTitles": 10,
+     "cells": [
+      {
+       "caption": "Передать ссылку на две строки из Python в три среды",
+       "ms": 1953,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "values",
+         "title": "Сохранить данные позиций",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Посчитать вторую и третью позиции",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "node",
+         "title": "Сверить итог с позиций в Node.js",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Проверить сумму в TypeScript",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Прочитать итог в PowerShell",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "values",
+         "title": "Проверить сохранённую сумму",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Отклонить устаревшую перезапись и сверить сохранённый итог",
+       "ms": 828,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "values",
+         "title": "Заменить сумму по её версии",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "values",
+         "title": "Проверить конфликт записи",
+         "status": "failed"
+        },
+        {
+         "tool": "js",
+         "route": "values",
+         "title": "Сверить победившее значение",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "checkpoint.put",
+         "title": "Сохранить версию суммы для повторного подключения",
+         "status": "completed"
+        }
+       ]
+      }
+     ],
+     "replies": 4
+    },
+    {
+     "sandbox": "workspaceWrite",
+     "network": false,
+     "resumed": true,
+     "verifiedTitles": 3,
+     "cells": [
+      {
+       "caption": "Восстановить сохранённый результат после завершения соединения",
+       "ms": 1391,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "node",
+         "title": "Проверить срок жизни ссылки прошлого подключения",
+         "status": "failed"
+        },
+        {
+         "tool": "js",
+         "route": "checkpoint.get",
+         "title": "Восстановить результат по версии",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "node",
+         "title": "Использовать восстановленный итог",
+         "status": "completed"
+        }
+       ]
+      }
+     ],
+     "replies": 2
+    },
+    {
+     "sandbox": "readOnly",
+     "network": false,
+     "resumed": false,
+     "verifiedTitles": 1,
+     "cells": [
+      {
+       "caption": "Проверить изоляцию имён между чатами",
+       "ms": 344,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "node",
+         "title": "Проверить отсутствие суммы соседнего чата",
+         "status": "failed"
+        }
+       ]
+      }
+     ],
+     "replies": 2
+    }
+   ],
+   "fixture": "08a61c59cf04390c1c576073208f755f9cbf7c622716ebacd766cc8b2a460f01",
+   "dep": "c8baa520f770e418e7863432645abf6ccdf1978e7db0145ac069cfaca2575678",
+   "script": "matrix129.py",
+   "record": "bbabe1839e8df4a5be6433db299b65c1f784294abcd389a4d250443409beefc1"
+  },
+  "pages": {
+   "accepted": true,
+   "unchanged": true,
+   "test": "d83c80e6cd4bc8d460f876a44d31dd674aa79a491a74518d5312bc15e87cb345",
+   "rows": [
+    {
+     "key": "paged-bytes",
+     "want": [
+      80581,
+      "06db7425f1b7814e13e074c6e3cfca695e97e81b2942712d4c9b76232c435b2a",
+      "FINAL-CHECK"
+     ],
+     "observed": [
+      80581,
+      "06db7425f1b7814e13e074c6e3cfca695e97e81b2942712d4c9b76232c435b2a",
+      "FINAL-CHECK"
+     ],
+     "ok": true
+    },
+    {
+     "key": "last-page-dependent-read",
+     "want": [
+      true,
+      3,
+      "QF2",
+      true,
+      1
+     ],
+     "observed": [
+      true,
+      3,
+      "QF2",
+      true,
+      1
+     ],
+     "ok": true
+    }
+   ],
+   "calls": 10,
+   "shell": 0,
+   "connections": [
+    {
+     "sandbox": "readOnly",
+     "network": false,
+     "resumed": false,
+     "verifiedTitles": 10,
+     "cells": [
+      {
+       "caption": "Загрузить проверенный клиент Code Mode и перечитать поток целиком",
+       "ms": 922,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "kit",
+         "title": "Получить клиент Code Mode",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Выполнить код в Python",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "stream",
+         "title": "Дочитать результат с байта 0",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "stream",
+         "title": "Дочитать результат с байта 32768",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "stream",
+         "title": "Дочитать результат с байта 65536",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Проверить вывод последней страницы, ошибку и пропуск повтора",
+       "ms": 1438,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "node",
+         "title": "Прочитать раздел 1",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "node",
+         "title": "Прочитать раздел 2",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "node",
+         "title": "Прочитать раздел 3",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Проверить итоговый артикул",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "help",
+         "title": "Подобрать действие",
+         "status": "completed"
+        }
+       ]
+      }
+     ],
+     "replies": 4
+    }
+   ],
+   "fixture": "08a61c59cf04390c1c576073208f755f9cbf7c622716ebacd766cc8b2a460f01",
+   "pages": 3,
+   "dep": "c8baa520f770e418e7863432645abf6ccdf1978e7db0145ac069cfaca2575678",
+   "script": "matrix129.py",
+   "record": "bccb2806c63a652af9083d757cd2bc1fe0152ed28901931a1cd5f62b339de6d9"
+  },
+  "jobs": {
+   "accepted": true,
+   "unchanged": true,
+   "test": "d83c80e6cd4bc8d460f876a44d31dd674aa79a491a74518d5312bc15e87cb345",
+   "rows": [
+    {
+     "key": "background-group-join",
+     "want": [
+      [
+       "running",
+       "running"
+      ],
+      2,
+      [
+       "completed",
+       "completed"
+      ],
+      [
+       [
+        true,
+        "7"
+       ],
+       [
+        true,
+        "6"
+       ]
+      ]
+     ],
+     "observed": [
+      [
+       "running",
+       "running"
+      ],
+      2,
+      [
+       "completed",
+       "completed"
+      ],
+      [
+       [
+        true,
+        "7"
+       ],
+       [
+        true,
+        "6"
+       ]
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "key": "cancel-denied-no-retry",
+     "want": [
+      "running",
+      true,
+      "completed",
+      false,
+      "late"
+     ],
+     "observed": [
+      "running",
+      true,
+      "completed",
+      false,
+      "late"
+     ],
+     "ok": true
+    }
+   ],
+   "calls": 8,
+   "shell": 0,
+   "connections": [
+    {
+     "sandbox": "readOnly",
+     "network": false,
+     "resumed": false,
+     "verifiedTitles": 8,
+     "cells": [
+      {
+       "caption": "Запустить две фоновые задачи и прочитать их по идентификаторам",
+       "ms": 1860,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Задержать вывод количества",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Проверить второй расчёт",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "job_ids",
+         "title": "Дождаться пакета расчётов",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "job_id",
+         "title": "Прочитать расчёт 1",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "job_id",
+         "title": "Прочитать расчёт 2",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Остановить отдельный процесс и проверить его статус",
+       "ms": 2563,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Начать фоновый пробный запуск",
+         "status": "completed"
+        },
+        {
+         "tool": "exec_job",
+         "route": "job_id",
+         "title": "Отменить именно пробный запуск",
+         "status": "failed"
+        },
+        {
+         "tool": "js",
+         "route": "job_id",
+         "title": "Дождаться завершения после отказа в отмене",
+         "status": "completed"
+        }
+       ]
+      }
+     ],
+     "replies": 4
+    }
+   ],
+   "fixture": "08a61c59cf04390c1c576073208f755f9cbf7c622716ebacd766cc8b2a460f01",
+   "dep": "c8baa520f770e418e7863432645abf6ccdf1978e7db0145ac069cfaca2575678",
+   "script": "matrix129.py",
+   "record": "49e1a35a90aed6e28a0bf926819c12d11d22eadcd1dbd0490b033f9068ce9764"
+  },
+  "titles": {
+   "accepted": true,
+   "unchanged": true,
+   "test": "7d932d3b71f02dfeadc6b9200013015f39f94ba1a9a6f93687896c7707c2212d",
+   "rows": [
+    {
+     "key": "documented-aliases",
+     "want": true,
+     "observed": true,
+     "ok": true
+    },
+    {
+     "key": "node-shared-0",
+     "want": "10",
+     "observed": "10",
+     "ok": true
+    },
+    {
+     "key": "node-shared-1",
+     "want": "12",
+     "observed": "12",
+     "ok": true
+    },
+    {
+     "key": "node-shared-2",
+     "want": "14",
+     "observed": "14",
+     "ok": true
+    },
+    {
+     "key": "node-shared-3",
+     "want": "16",
+     "observed": "16",
+     "ok": true
+    },
+    {
+     "key": "fallback-results",
+     "want": [
+      "21",
+      "22",
+      "23",
+      "24"
+     ],
+     "observed": [
+      "21",
+      "22",
+      "23",
+      "24"
+     ],
+     "ok": true
+    },
+    {
+     "key": "four-action-titles",
+     "want": {
+      "javascript": "Выполнить код в Node.js",
+      "powershell": "Выполнить код в PowerShell",
+      "python": "Выполнить код в Python",
+      "bun": "Выполнить TypeScript в Bun"
+     },
+     "observed": {
+      "javascript": "Выполнить код в Node.js",
+      "bun": "Выполнить TypeScript в Bun",
+      "python": "Выполнить код в Python",
+      "powershell": "Выполнить код в PowerShell"
+     },
+     "ok": true
+    },
+    {
+     "key": "three-explicit-results",
+     "want": [
+      "31",
+      "32",
+      "33"
+     ],
+     "observed": [
+      "31",
+      "32",
+      "33"
+     ],
+     "ok": true
+    },
+    {
+     "key": "all-labels-after-resume",
+     "want": true,
+     "observed": true,
+     "ok": true
+    },
+    {
+     "key": "no-extra-replayed-calls",
+     "want": 12,
+     "observed": 12,
+     "ok": true
+    },
+    {
+     "key": "resumed-call",
+     "want": "2026",
+     "observed": "2026",
+     "ok": true
+    }
+   ],
+   "calls": 13,
+   "shell": 0,
+   "connections": [
+    {
+     "sandbox": "readOnly",
+     "network": false,
+     "resumed": false,
+     "verifiedTitles": 12,
+     "cells": [
+      {
+       "caption": "Проверить общую переменную Node.js",
+       "ms": 672,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "node",
+         "title": "Сохранить число позиций",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Проверить общую переменную Node.js",
+       "ms": 172,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "javascript",
+         "title": "Прибавить две позиции",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Проверить общую переменную Node.js",
+       "ms": 172,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "js",
+         "title": "Проверить дополнение",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Проверить общую переменную Node.js",
+       "ms": 188,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "node",
+         "title": "Уточнить общее количество",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Проверить подписи четырёх веток до отправки и после сохранения",
+       "ms": 1188,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "kit",
+         "title": "Прочитать модуль клиента Native",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "javascript",
+         "title": "Выполнить код в Node.js",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Выполнить TypeScript в Bun",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Выполнить код в Python",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Выполнить код в PowerShell",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Сверить три параметра в одной ячейке",
+       "ms": 234,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Сверить маркировку шкафа",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Проверить размеры корпуса",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Найти файлы спецификации",
+         "status": "completed"
+        }
+       ]
+      }
+     ],
+     "replies": 12
+    },
+    {
+     "sandbox": "readOnly",
+     "network": false,
+     "resumed": true,
+     "verifiedTitles": 1,
+     "cells": [
+      {
+       "caption": "Прочитать результат после возобновления",
+       "ms": 1156,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Подтвердить версию комплекта",
+         "status": "completed"
+        }
+       ]
+      }
+     ],
+     "replies": 2
+    }
+   ],
+   "fixture": "08a61c59cf04390c1c576073208f755f9cbf7c622716ebacd766cc8b2a460f01",
+   "dep": "d83c80e6cd4bc8d460f876a44d31dd674aa79a491a74518d5312bc15e87cb345",
+   "script": "title_flow129.py",
+   "record": "a1ee8a2aa909c9e0b68506d2cfc080c684c35f40c5142bc75a1341b968cfd552"
+  },
+  "permissions": {
+   "accepted": true,
+   "unchanged": true,
+   "test": "e526b1ade74dc0f7c65b7b51a2f0a3b585f64b1e833bdc08ae08d186273b5e36",
+   "rows": [
+    {
+     "key": "readonly-runtimes",
+     "want": [
+      "2026",
+      "21",
+      "8",
+      "AB"
+     ],
+     "observed": [
+      "2026",
+      "21",
+      "8",
+      "AB"
+     ],
+     "ok": true
+    },
+    {
+     "key": "readonly-writable-scope",
+     "want": [
+      "denied",
+      "denied"
+     ],
+     "observed": [
+      "denied",
+      "denied"
+     ],
+     "ok": true
+    },
+    {
+     "key": "readonly-disk-check",
+     "want": [
+      false,
+      false
+     ],
+     "observed": [
+      false,
+      false
+     ],
+     "ok": true
+    },
+    {
+     "key": "readonly-module-refusal",
+     "want": [
+      true,
+      1
+     ],
+     "observed": [
+      true,
+      1
+     ],
+     "ok": true
+    },
+    {
+     "key": "workspace-runtimes",
+     "want": [
+      "2026",
+      "21",
+      "8",
+      "AB"
+     ],
+     "observed": [
+      "2026",
+      "21",
+      "8",
+      "AB"
+     ],
+     "ok": true
+    },
+    {
+     "key": "workspace-writable-scope",
+     "want": [
+      "written",
+      "denied"
+     ],
+     "observed": [
+      "written",
+      "denied"
+     ],
+     "ok": true
+    },
+    {
+     "key": "workspace-disk-check",
+     "want": [
+      true,
+      false
+     ],
+     "observed": [
+      true,
+      false
+     ],
+     "ok": true
+    },
+    {
+     "key": "workspace-module-refusal",
+     "want": [
+      true,
+      1
+     ],
+     "observed": [
+      true,
+      1
+     ],
+     "ok": true
+    }
+   ],
+   "calls": 16,
+   "shell": 0,
+   "connections": [
+    {
+     "sandbox": "readOnly",
+     "network": false,
+     "resumed": false,
+     "verifiedTitles": 8,
+     "cells": [
+      {
+       "caption": "Проверить четыре среды под установленными ограничениями",
+       "ms": 1891,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "node",
+         "title": "Извлечь количество из CSV в Node",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Вычислить размер ведомости в TypeScript",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Найти адрес колонки в Python",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Определить год встроенным командлетом",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Проверить запись в новых файлах тестовой рабочей папки",
+       "ms": 234,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Проверить разрешённый каталог и границу записи",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Проверить импорт decimal.js в Bun",
+       "ms": 219,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Проверить чтение каталога и импорт decimal.js",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Зафиксировать реальный результат загрузки командлета",
+       "ms": 454,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Проверить ImportExcel и тип отказа при загрузке",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Убедиться, что отказ доходит до App Server",
+       "ms": 234,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Проверить передачу отказа без обработчика",
+         "status": "failed"
+        }
+       ]
+      }
+     ],
+     "replies": 10
+    },
+    {
+     "sandbox": "workspaceWrite",
+     "network": false,
+     "resumed": false,
+     "verifiedTitles": 8,
+     "cells": [
+      {
+       "caption": "Проверить четыре среды под установленными ограничениями",
+       "ms": 2031,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "node",
+         "title": "Извлечь количество из CSV в Node",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Вычислить размер ведомости в TypeScript",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Найти адрес колонки в Python",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Определить год встроенным командлетом",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Проверить запись в новых файлах тестовой рабочей папки",
+       "ms": 234,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Проверить разрешённый каталог и границу записи",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Проверить импорт decimal.js в Bun",
+       "ms": 250,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Проверить чтение каталога и импорт decimal.js",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Зафиксировать реальный результат загрузки командлета",
+       "ms": 547,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Проверить ImportExcel и тип отказа при загрузке",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Убедиться, что отказ доходит до App Server",
+       "ms": 265,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Проверить передачу отказа без обработчика",
+         "status": "failed"
+        }
+       ]
+      }
+     ],
+     "replies": 10
+    }
+   ],
+   "imports": {
+    "readonly": {
+     "bun": {
+      "stat": true,
+      "list": "EPERM",
+      "value": "unresolved"
+     },
+     "powershell": [
+      false,
+      "PSSecurityException,SecurityException"
+     ]
+    },
+    "workspace": {
+     "bun": {
+      "stat": true,
+      "list": true,
+      "value": "27.00"
+     },
+     "powershell": [
+      false,
+      "PSSecurityException,SecurityException"
+     ]
+    }
+   },
+   "fixture": "08a61c59cf04390c1c576073208f755f9cbf7c622716ebacd766cc8b2a460f01",
+   "dep": "d83c80e6cd4bc8d460f876a44d31dd674aa79a491a74518d5312bc15e87cb345",
+   "script": "permissions129.py",
+   "record": "8560b78b50a992b959bc790d30e8e1a59daafcad9ae8dd14bda6954c88e617fe"
+  },
+  "plugin": {
+   "accepted": true,
+   "unchanged": true,
+   "test": "e891f1015ad5e0896f0a63d1ef7daa9e63abbe3cf0f665d9a696b9adb11854d3",
+   "rows": [
+    {
+     "key": "module-not-installed",
+     "want": {
+      "bun": null
+     },
+     "observed": {
+      "bun": null
+     },
+     "ok": true
+    },
+    {
+     "key": "without-plugin",
+     "want": "false",
+     "observed": "false",
+     "ok": true
+    },
+    {
+     "key": "install-bun-plugin",
+     "want": 0,
+     "observed": 0,
+     "ok": true
+    },
+    {
+     "key": "preserve-existing-library",
+     "want": "d7e3794828ee8bc94818613c9d901a9e7c857e6ffcf027245e661ddfc63d9b72",
+     "observed": "d7e3794828ee8bc94818613c9d901a9e7c857e6ffcf027245e661ddfc63d9b72",
+     "ok": true
+    },
+    {
+     "key": "catalog-bun-plugin",
+     "want": {
+      "bun": "1.0.0"
+     },
+     "observed": {
+      "bun": "1.0.0"
+     },
+     "ok": true
+    },
+    {
+     "key": "actual-path-0",
+     "want": true,
+     "observed": true,
+     "ok": true
+    },
+    {
+     "key": "compiled-0",
+     "want": "true/1/11",
+     "observed": "true/1/11",
+     "ok": true
+    },
+    {
+     "key": "disable-0",
+     "want": "false",
+     "observed": "false",
+     "ok": true
+    },
+    {
+     "key": "existing-library-0",
+     "want": "70.40",
+     "observed": "70.40",
+     "ok": true
+    },
+    {
+     "key": "actual-path-1",
+     "want": true,
+     "observed": true,
+     "ok": true
+    },
+    {
+     "key": "compiled-1",
+     "want": "true/1/33",
+     "observed": "true/1/33",
+     "ok": true
+    },
+    {
+     "key": "disable-1",
+     "want": "false",
+     "observed": "false",
+     "ok": true
+    },
+    {
+     "key": "existing-library-1",
+     "want": "70.40",
+     "observed": "70.40",
+     "ok": true
+    }
+   ],
+   "calls": 12,
+   "shell": 0,
+   "connections": [
+    {
+     "sandbox": "workspaceWrite",
+     "network": false,
+     "resumed": false,
+     "verifiedTitles": 4,
+     "cells": [
+      {
+       "caption": "Проверить наличие пакетов и путь установщика",
+       "ms": 468,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "catalog",
+         "title": "Найти native-parts-f935e44f9d в bun",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Проверить сборку без обработчика спецификации",
+       "ms": 766,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Проверить сборку без обработчика спецификации",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Установить локальный плагин спецификации для Bun",
+       "ms": 3937,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "script_path",
+         "title": "Установить локальный плагин спецификации для Bun",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Проверить наличие пакетов и путь установщика",
+       "ms": 235,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "catalog",
+         "title": "Найти native-parts-f935e44f9d в bun",
+         "status": "completed"
+        }
+       ]
+      }
+     ],
+     "replies": 8
+    },
+    {
+     "sandbox": "workspaceWrite",
+     "network": false,
+     "resumed": false,
+     "verifiedTitles": 4,
+     "cells": [
+      {
+       "caption": "Подключить плагин через загрузчик Bun",
+       "ms": 1047,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Подключить плагин через загрузчик Bun",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Собрать ведомость через Bun.build",
+       "ms": 266,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Собрать ведомость через Bun.build",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Отключить расширение для следующей сборки",
+       "ms": 250,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Отключить расширение для следующей сборки",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Посчитать стоимость прежней библиотекой decimal.js",
+       "ms": 297,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Посчитать стоимость прежней библиотекой decimal.js",
+         "status": "completed"
+        }
+       ]
+      }
+     ],
+     "replies": 8
+    },
+    {
+     "sandbox": "workspaceWrite",
+     "network": false,
+     "resumed": false,
+     "verifiedTitles": 4,
+     "cells": [
+      {
+       "caption": "Подключить плагин через загрузчик Bun",
+       "ms": 875,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Подключить плагин через загрузчик Bun",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Собрать ведомость через Bun.build",
+       "ms": 281,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Собрать ведомость через Bun.build",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Отключить расширение для следующей сборки",
+       "ms": 234,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Отключить расширение для следующей сборки",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Посчитать стоимость прежней библиотекой decimal.js",
+       "ms": 234,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Посчитать стоимость прежней библиотекой decimal.js",
+         "status": "completed"
+        }
+       ]
+      }
+     ],
+     "replies": 8
+    }
+   ],
+   "fixture": "08a61c59cf04390c1c576073208f755f9cbf7c622716ebacd766cc8b2a460f01",
+   "dep": "c8baa520f770e418e7863432645abf6ccdf1978e7db0145ac069cfaca2575678",
+   "module": "58add42793471779d30130f2a73f7bce027d1f4089ceae2a57b675cb0b80f864",
+   "distribution": "9de05b3f8c88f11dd425afd6ace244c99bfda69e2a540d4deb130d63f6523d4a",
+   "sample": "6bef3319b2fe2ef8057bfe6dbf78a790aa179f5444495bbab706b99e924952d1",
+   "extension": "native-parts-f935e44f9d",
+   "script": "bun_plugin129.py",
+   "record": "aa6569f0bdcd0c5867c19e161a3bd91c00bf50a9034de3cb7ab845b4a2629f8a"
+  },
+  "project": {
+   "accepted": true,
+   "unchanged": true,
+   "test": "61ebcb9cbe3f597340032ecb050d6c927ad102ec8c0722774b07704fbf974b9c",
+   "rows": [
+    {
+     "key": "offline-environment",
+     "want": "True 0",
+     "observed": "True 0",
+     "ok": true
+    },
+    {
+     "key": "project-environment",
+     "want": [
+      true,
+      true,
+      "3.1.5"
+     ],
+     "observed": [
+      true,
+      true,
+      "3.1.5"
+     ],
+     "ok": true
+    },
+    {
+     "key": "common-environment",
+     "want": [
+      true,
+      true,
+      "3.1.5"
+     ],
+     "observed": [
+      true,
+      true,
+      "3.1.5"
+     ],
+     "ok": true
+    },
+    {
+     "key": "python-isolation",
+     "want": [
+      "общей среды",
+      "проекта"
+     ],
+     "observed": [
+      "общей среды",
+      "проекта"
+     ],
+     "ok": true
+    },
+    {
+     "key": "pipeline-1",
+     "want": [
+      "70.40",
+      "3/QS2/11/70.40"
+     ],
+     "observed": [
+      "70.40",
+      "3/QS2/11/70.40"
+     ],
+     "ok": true
+    },
+    {
+     "key": "pipeline-2",
+     "want": [
+      "78.70",
+      "3/QS2/13/78.70"
+     ],
+     "observed": [
+      "78.70",
+      "3/QS2/13/78.70"
+     ],
+     "ok": true
+    },
+    {
+     "key": "new-input-new-values",
+     "want": [
+      true,
+      true,
+      true
+     ],
+     "observed": [
+      true,
+      true,
+      true
+     ],
+     "ok": true
+    },
+    {
+     "key": "reconnected-file",
+     "want": "78.70",
+     "observed": "78.70",
+     "ok": true
+    }
+   ],
+   "calls": 14,
+   "shell": 0,
+   "connections": [
+    {
+     "sandbox": "workspaceWrite",
+     "network": false,
+     "resumed": false,
+     "verifiedTitles": 1,
+     "cells": [
+      {
+       "caption": "Подготовить среду проекта без сети",
+       "ms": 4141,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Создать среду проекта и установить два проверенных пакета",
+         "status": "completed"
+        }
+       ]
+      }
+     ],
+     "replies": 2
+    },
+    {
+     "sandbox": "dangerFullAccess",
+     "network": true,
+     "resumed": false,
+     "verifiedTitles": 12,
+     "cells": [
+      {
+       "caption": "Сопоставить две среды Python в одном чате",
+       "ms": 2031,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Проверить библиотеку общей среды",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Проверить библиотеку проекта",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Проверить независимость одноимённых переменных",
+       "ms": 234,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Прочитать признак среды проекта",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Прочитать признак среды пакетов",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Обработать ведомость четырьмя языками в одной ячейке · 1",
+       "ms": 2750,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "node",
+         "title": "Разобрать CSV в Node через Papa Parse",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Посчитать стоимость двух позиций в Bun",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Записать XLSX через openpyxl из проекта",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Перечитать материальный итог XLSX в PowerShell",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Обработать ведомость четырьмя языками в одной ячейке · 2",
+       "ms": 407,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "node",
+         "title": "Разобрать CSV в Node через Papa Parse",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Посчитать стоимость двух позиций в Bun",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Записать XLSX через openpyxl из проекта",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Перечитать материальный итог XLSX в PowerShell",
+         "status": "completed"
+        }
+       ]
+      }
+     ],
+     "replies": 8
+    },
+    {
+     "sandbox": "dangerFullAccess",
+     "network": true,
+     "resumed": false,
+     "verifiedTitles": 1,
+     "cells": [
+      {
+       "caption": "Проверить файл из нового подключения",
+       "ms": 954,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Перечитать итог после нового подключения",
+         "status": "completed"
+        }
+       ]
+      }
+     ],
+     "replies": 2
+    }
+   ],
+   "fixture": "08a61c59cf04390c1c576073208f755f9cbf7c622716ebacd766cc8b2a460f01",
+   "deps": {
+    "libraries129.py": "c8baa520f770e418e7863432645abf6ccdf1978e7db0145ac069cfaca2575678",
+    "matrix129.py": "d83c80e6cd4bc8d460f876a44d31dd674aa79a491a74518d5312bc15e87cb345"
+   },
+   "files": [
+    "d4c722c475e981004911872252df7adb7298bd5c1dd481c0adf0f96f0ed02e3e",
+    "74a8e575186ba55ad6db5a19313a05b25182c4ac59f7aaed8dc09422906ef15c"
+   ],
+   "interpreter": "d58e3263e934a5585ddcc7bc129728f8b4f5230c0e841d7547fda61ca9dd3b02",
+   "script": "project129.py",
+   "record": "d1e8eea6ece00d83ec933c6cf277436c0e4968da7c1904f7b6419e1392348238"
+  },
+  "capacity": {
+   "accepted": true,
+   "unchanged": true,
+   "test": "dc4bac5ecf827c49476983063ae9e150eb0db8febab02062fe7deac8858e298d",
+   "rows": [
+    {
+     "key": "created-1",
+     "want": [
+      "1",
+      "1",
+      "1"
+     ],
+     "observed": [
+      "1",
+      "1",
+      "1"
+     ],
+     "ok": true
+    },
+    {
+     "key": "created-2",
+     "want": [
+      "2",
+      "2",
+      "2"
+     ],
+     "observed": [
+      "2",
+      "2",
+      "2"
+     ],
+     "ok": true
+    },
+    {
+     "key": "created-3",
+     "want": [
+      "3",
+      "3",
+      "3"
+     ],
+     "observed": [
+      "3",
+      "3",
+      "3"
+     ],
+     "ok": true
+    },
+    {
+     "key": "created-4",
+     "want": [
+      "4",
+      "4",
+      "4"
+     ],
+     "observed": [
+      "4",
+      "4",
+      "4"
+     ],
+     "ok": true
+    },
+    {
+     "key": "blocked-no-execution-and-once",
+     "want": [
+      true,
+      true,
+      true,
+      true,
+      "9090",
+      false
+     ],
+     "observed": [
+      true,
+      true,
+      true,
+      true,
+      "9090",
+      false
+     ],
+     "ok": true
+    },
+    {
+     "key": "kept-1",
+     "want": [
+      "1",
+      "1",
+      "1"
+     ],
+     "observed": [
+      "1",
+      "1",
+      "1"
+     ],
+     "ok": true
+    },
+    {
+     "key": "kept-2",
+     "want": [
+      "2",
+      "2",
+      "2"
+     ],
+     "observed": [
+      "2",
+      "2",
+      "2"
+     ],
+     "ok": true
+    },
+    {
+     "key": "kept-3",
+     "want": [
+      "3",
+      "3",
+      "3"
+     ],
+     "observed": [
+      "3",
+      "3",
+      "3"
+     ],
+     "ok": true
+    },
+    {
+     "key": "kept-4",
+     "want": [
+      "4",
+      "4",
+      "4"
+     ],
+     "observed": [
+      "4",
+      "4",
+      "4"
+     ],
+     "ok": true
+    }
+   ],
+   "calls": 27,
+   "shell": 0,
+   "connections": [
+    {
+     "sandbox": "readOnly",
+     "network": false,
+     "resumed": false,
+     "verifiedTitles": 27,
+     "cells": [
+      {
+       "caption": "Открыть три независимые среды · 1",
+       "ms": 1609,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Сохранить номер 1 в bun",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Сохранить номер 1 в python",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Сохранить номер 1 в powershell",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Открыть три независимые среды · 2",
+       "ms": 1610,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Сохранить номер 2 в python",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Сохранить номер 2 в bun",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Сохранить номер 2 в powershell",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Открыть три независимые среды · 3",
+       "ms": 1640,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Сохранить номер 3 в bun",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Сохранить номер 3 в python",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Сохранить номер 3 в powershell",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Открыть три независимые среды · 4",
+       "ms": 1500,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Сохранить номер 4 в bun",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Сохранить номер 4 в python",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Сохранить номер 4 в powershell",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Проверить отказ тринадцатого сеанса и сохранность остальных",
+       "ms": 969,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Проверить границу именованных ядер",
+         "status": "failed"
+        },
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Получить разовый результат без нового сеанса",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "doctor",
+         "title": "Уточнить среду через уже открытый сеанс",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Перечитать состояние после отказа · 1",
+       "ms": 234,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Прочитать номер 1 в python",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Прочитать номер 1 в bun",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Прочитать номер 1 в powershell",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Перечитать состояние после отказа · 2",
+       "ms": 219,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Прочитать номер 2 в python",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Прочитать номер 2 в bun",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Прочитать номер 2 в powershell",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Перечитать состояние после отказа · 3",
+       "ms": 235,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Прочитать номер 3 в python",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Прочитать номер 3 в bun",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Прочитать номер 3 в powershell",
+         "status": "completed"
+        }
+       ]
+      },
+      {
+       "caption": "Перечитать состояние после отказа · 4",
+       "ms": 234,
+       "steps": [
+        {
+         "tool": "js",
+         "route": "python",
+         "title": "Прочитать номер 4 в python",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "bun",
+         "title": "Прочитать номер 4 в bun",
+         "status": "completed"
+        },
+        {
+         "tool": "js",
+         "route": "powershell",
+         "title": "Прочитать номер 4 в powershell",
+         "status": "completed"
+        }
+       ]
+      }
+     ],
+     "replies": 18
+    }
+   ],
+   "fixture": "08a61c59cf04390c1c576073208f755f9cbf7c622716ebacd766cc8b2a460f01",
+   "deps": {
+    "libraries129.py": "c8baa520f770e418e7863432645abf6ccdf1978e7db0145ac069cfaca2575678",
+    "matrix129.py": "d83c80e6cd4bc8d460f876a44d31dd674aa79a491a74518d5312bc15e87cb345"
+   },
+   "script": "limits129.py",
+   "record": "023b2dc8f56d089dcb813d5585bbb7c7cccdf1ea034dcaba9414c07cb51d1738"
+  }
+ },
+ "resumed": {
+  "source": "e814f09159bb90c88ae76fe2f79c6781ba2f92aabd6a3539fe67079defc92fc4",
+  "test": "0a01075b65d21461d40040f28e7a3c2edac022fff544e87648efabf1fbee21fb",
+  "steps": [
+   {
+    "kind": "new",
+    "expected": "A1",
+    "calls": 7,
+    "values": {
+     "node": "A1",
+     "python": "A1",
+     "powershell": "A1",
+     "bun": "A1"
+    }
+   },
+   {
+    "kind": "in-place",
+    "expected": "A2",
+    "calls": 4,
+    "values": {
+     "node": "A2",
+     "python": "A2",
+     "powershell": "A2",
+     "bun": "A2"
+    }
+   },
+   {
+    "kind": "new",
+    "expected": "B1",
+    "calls": 7,
+    "values": {
+     "node": "B1",
+     "python": "B1",
+     "powershell": "B1",
+     "bun": "B1"
+    }
+   },
+   {
+    "kind": "resumed",
+    "expected": "A2",
+    "calls": 4,
+    "values": {
+     "node": "A2",
+     "python": "A2",
+     "powershell": "A2",
+     "bun": "A2"
+    }
+   },
+   {
+    "kind": "resumed",
+    "expected": "B2",
+    "calls": 4,
+    "values": {
+     "node": "B2",
+     "python": "B2",
+     "powershell": "B2",
+     "bun": "B2"
+    }
+   }
+  ]
+ }
+}

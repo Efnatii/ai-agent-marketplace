@@ -10,17 +10,21 @@ description: >-
 
 # Inline запуск кода
 
-`native_js.js` для всех языков. В Code Mode вызывай `tools.mcp__native_js__js`. Дай короткий `title` на языке пользователя.
+Для локального кода вызывай `native_js.js` (в Code Mode — `tools.mcp__native_js__js`). Любой командлет вроде `Get-ChildItem` запускай с `language:"powershell"` в Native. `exec_command` допускается при недоступности Native или если пользователь явно попросил терминал.
 
-- **Запуск файла** → `{"script_path":"audit.py","args":["за май","5"]}`. Один аргумент на элемент, среда по расширению, без `code`.
-- **Ячейка** → исходник дословно в `code`. Python → `language:"python"`. Даже один командлет → `language:"powershell"`. TypeScript → `language:"bun",source_type:"typescript"`. JavaScript в Bun → `language:"bun"`. Для Node REPL опусти `language`, выводи через `nodeRepl.write`.
-- **Правка файла** → `apply_patch`. Один сервис → его MCP.
+В каждой ветке, включая `raw` и ожидание, начни с `title` до 80 символов. Назови действие и объект на языке пользователя.
 
-Без обёртки на JS. При доступном Native `exec_command` допустим только по явной просьбе. Ищи `native_js js language python powershell bun code script_path` через `tools.tool_search` или `ALL_TOOLS`.
+- PowerShell и его модули → `{"title":"Узнать версию модуля","language":"powershell","code":"Get-Module -ListAvailable Pester"}`
+- Python → `{"title":"Определить каталог","language":"python","code":"from pathlib import Path\nprint(Path.cwd())"}`
+- TypeScript → `{"title":"Проверить цену","language":"bun","source_type":"typescript","code":"const p: number=6;console.log(p*2)"}`. JavaScript в Bun — без `source_type`.
+- Node.js → `{"title":"Узнать рабочую папку","language":"node","code":"nodeRepl.write(nodeRepl.cwd)"}`. По умолчанию та же среда.
+- Файл → `{"title":"Сверить май","script_path":"audit.py","args":["за май","5"]}`. Без `code`.
+
+Не запускай другой интерпретатор из JavaScript. Выполняй исходник дословно. Не указывай `op` вместе с кодом. Правка файла → `apply_patch`. Один сервис → его MCP. Поиск — `native_js js script_path`.
 
 ## Выбор операции
 
-Знаешь `op` — передай `inputs` сразу. Иначе задай `op:"help",inputs:{query:"сравнить таблицы по ключу"}`. Уточни `inputs.action` или `inputs.topic`. Ответ в `structuredContent` — `operations`, `field` без `op`, `hostTool` или совет `route`. `catalog`, `job_id`, `edit`, `script_path` идут наверху.
+Знаешь `op` — укажи `inputs`. Иначе `op:"help",inputs:{query:"сравнить таблицы по ключу"}`. Уточни `inputs.action` или `inputs.topic`. Ответ в `structuredContent` — `operations`, `field` без `op`, `hostTool` или совет `route`. `catalog`, `job_id`, `edit`, `script_path` идут наверху.
 
 | Задача | Что вызвать |
 |---|---|
@@ -41,7 +45,7 @@ description: >-
 
 ## Данные и Code Mode
 
-Несколько MCP координируй в одной ячейке Code Mode. Независимые чтения запускай через `Promise.allSettled`. Проверь ветки, `isError`, медиа и страницы. Вычисли вход и выполни зависимый запрос здесь же. Остановись для согласования или нового решения. Не записывай по неполным данным.
+В одной ячейке Code Mode прочитай MCP через `Promise.allSettled`, проверь `isError`, медиа, страницы и сделай зависимый запрос. При пропуске, новом решении или согласовании остановись.
 
 Оставь Report для показа, `raw_view` для дословного просмотра. В Code Mode задай `output_format:"raw"`. Разбери блоки и `structuredContent` до оформления. Передай модели итог, ошибки и доступ к оригиналу. Проверь код завершения и stderr. У расчёта JSON в `stdout.text`. Если все ветки завершились ошибкой и карточки нет, в той же ячейке один раз передай только `title` и `show_error:true`. [Страницы и полнота](references/pages.md).
 

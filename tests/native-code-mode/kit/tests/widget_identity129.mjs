@@ -1,0 +1,22 @@
+// Check that the exact widget, including bundled CSS and scripts, is the one measured in Chrome.
+import {readFile,readdir} from 'node:fs/promises';
+import {join,resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+const root=resolve(import.meta.dirname,'..');
+const base=join(root,'plugins','native-code-mode');
+const read=async n=>JSON.parse(await readFile(join(root,'evidence',n+'.json'),'utf8'));
+const [rel,...extra]=await readdir(join(base,'native-releases'));
+assert.equal(extra.length,0);
+const {nativeViewPage}=await import(pathToFileURL(join(base,'native-releases',rel,'native-raw-view.mjs')));
+const page=await nativeViewPage('raw','javascript',{compiled:true});
+const html=createHash('sha256').update(page).digest('hex');
+const [geo,view,tr]=await Promise.all(['geometry-123','viewport-128','transition-128'].map(read));
+assert.equal(geo.compiled,html);
+assert.equal(tr.html,html);
+for(const s of Object.values(view))assert.equal(s.html,html);
+const count=Object.fromEntries(Object.entries(view).map(([k,v])=>[k,Object.keys(v.items).length]));
+const output={rel,html,count,transitions:tr.results.length,version:JSON.parse(await readFile(join(base,'plugin.json'),'utf8')).version};
+assert.equal(output.version,'1.0.29');
+console.log(JSON.stringify(output));

@@ -1,0 +1,184 @@
+{
+  "inventory": "467cb8652d72b2ef7947bb33efa9a6387c6836197d47d62f095a7871bc0d825f",
+  "app": "native_release_check/0.179.0-alpha.5.1",
+  "commands": [
+    {
+      "registered": "native-code-mode:native-compare",
+      "title": "Сравнить версии",
+      "command": "$native-compare",
+      "hash": "764a606ac49c542e5e6978105e83aff9d90adbe3a9df17d2af0a8d86ff2368c8",
+      "policy": {},
+      "exclusive": true
+    },
+    {
+      "registered": "native-code-mode:native-cost",
+      "title": "Проверить расходы",
+      "command": "$native-cost",
+      "hash": "88c35a7a5f73fb5ac0789f29e02a4bf15268355b4d8b401d4cf5b645376dc0ef",
+      "policy": {},
+      "exclusive": true
+    },
+    {
+      "registered": "native-code-mode:native-doctor",
+      "title": "Диагностика Native",
+      "command": "$native-doctor",
+      "hash": "67e71a99f15f5c745d77b1d9f217fbd12891f45236dd8d1c75ff2dcc3a3f1f0e",
+      "policy": {},
+      "exclusive": true
+    },
+    {
+      "registered": "native-code-mode:native-edit",
+      "title": "Исправить ячейку",
+      "command": "$native-edit",
+      "hash": "c27c24d5cd36f67b8f4db5d262ae5aac9b43ad2a2e72137a9cf19aa4f57eb85a",
+      "policy": {},
+      "exclusive": true
+    },
+    {
+      "registered": "native-code-mode:native-env",
+      "title": "Выбрать среду",
+      "command": "$native-env",
+      "hash": "7f94851d3e3e0827ed84d3efb11b96fe1cac8fd944fab965da5c5522a8811c69",
+      "policy": {},
+      "exclusive": true
+    },
+    {
+      "registered": "native-code-mode:native-execution",
+      "title": "Inline запуск кода",
+      "command": "$native-execution",
+      "hash": "4639eb6eed6672b7789f055b1deeeff3ccffbfcfdeb39a119ff6eccaf5f0b8f1",
+      "policy": {},
+      "exclusive": false
+    },
+    {
+      "registered": "native-code-mode:native-export",
+      "title": "Экспортировать рецепт",
+      "command": "$native-export",
+      "hash": "ebbda10035b55aeedaaf5ce62574a5b67902f161c92613f85cb552dcb0f7bf15",
+      "policy": {},
+      "exclusive": true
+    },
+    {
+      "registered": "native-code-mode:native-find",
+      "title": "Найти инструмент",
+      "command": "$native-find",
+      "hash": "5416718c206dc7c381577a50dc2284f773742cc366bf80f2ce56eab5bc5c4ca3",
+      "policy": {},
+      "exclusive": true
+    },
+    {
+      "registered": "native-code-mode:native-index",
+      "title": "Проиндексировать проект",
+      "command": "$native-index",
+      "hash": "3b031f186f2cd79ee0842a1f03cf4e42bf2387c0ebb659fb618367b162482a82",
+      "policy": {},
+      "exclusive": true
+    },
+    {
+      "registered": "native-code-mode:native-install",
+      "title": "Установить библиотеку",
+      "command": "$native-install",
+      "hash": "66af104b428873f13dc2a83586e262a6af233ca6bc86ef702a47753db520a10b",
+      "policy": {},
+      "exclusive": true
+    },
+    {
+      "registered": "native-code-mode:native-jobs",
+      "title": "Проверить запуски",
+      "command": "$native-jobs",
+      "hash": "2f705b84b070d281b0978b0247092d32eaa74ab3c1f2b4e0e1858a6cb9cf6353",
+      "policy": {},
+      "exclusive": true
+    },
+    {
+      "registered": "native-code-mode:native-link",
+      "title": "Связать с плагином",
+      "command": "$native-link",
+      "hash": "ff37b779e0888f6f1c351f8db9d8f4ae178a4d71948c2c2bde0e0f670adf8d6d",
+      "policy": {},
+      "exclusive": true
+    },
+    {
+      "registered": "native-code-mode:native-mod",
+      "title": "Подключить модуль",
+      "command": "$native-mod",
+      "hash": "c177fe569932cb0754307772d614f6417106e75065514614babf9cef79e032c7",
+      "policy": {},
+      "exclusive": true
+    },
+    {
+      "registered": "native-code-mode:native-optimize",
+      "title": "Оптимизировать вызовы",
+      "command": "$native-optimize",
+      "hash": "84db9d0d03fc7c72723e94d78de9516d121a4f92de555d16021d02e1c5ac1b32",
+      "policy": {},
+      "exclusive": true
+    },
+    {
+      "registered": "native-code-mode:native-profile",
+      "title": "Измерить выполнение",
+      "command": "$native-profile",
+      "hash": "508c1a3c53d181bd5dc34489861cc68e3adbb00420a6752eccd8047d10d54329",
+      "policy": {},
+      "exclusive": true
+    },
+    {
+      "registered": "native-code-mode:native-query",
+      "title": "Запросить данные",
+      "command": "$native-query",
+      "hash": "25f19bf0068b2843c256a9414c2b843e08c27e1d0fa23649d09419bd7d37c30d",
+      "policy": {},
+      "exclusive": true
+    },
+    {
+      "registered": "native-code-mode:native-read",
+      "title": "Разобрать документ",
+      "command": "$native-read",
+      "hash": "c724e50ae451f1c1a992482cb09c421fa871a0f74f9673b651f7b3d3da08d86f",
+      "policy": {},
+      "exclusive": true
+    },
+    {
+      "registered": "native-code-mode:native-recipe",
+      "title": "Сохранить рецепт",
+      "command": "$native-recipe",
+      "hash": "798f4505d1bf2d67447c554ad3a6f7e74af8849091d1852a101255e1d5790057",
+      "policy": {},
+      "exclusive": true
+    },
+    {
+      "registered": "native-code-mode:native-resume",
+      "title": "Продолжить расчёт",
+      "command": "$native-resume",
+      "hash": "fa944061cbdfe0f14a3ff4305017be881bbb53cc051c8f9561d3b89014e7dcf6",
+      "policy": {},
+      "exclusive": true
+    },
+    {
+      "registered": "native-code-mode:native-settings",
+      "title": "Открыть настройки",
+      "command": "$native-settings",
+      "hash": "4d972ab2bb1e2faf817417ac3b9a6de5ab66eefbc332aa62cd2c6bfe08855bf5",
+      "policy": {},
+      "exclusive": true
+    },
+    {
+      "registered": "native-code-mode:native-test",
+      "title": "Проверить Native",
+      "command": "$native-test",
+      "hash": "60b0c4778db237996a35d24429948920d03d6853bb0b68806a7f782832009bb6",
+      "policy": {},
+      "exclusive": true
+    },
+    {
+      "registered": "native-code-mode:native-trace",
+      "title": "Проверить происхождение",
+      "command": "$native-trace",
+      "hash": "6800ea8636743c0417fc7b54b417303d17a1a96eb09fcac09eaf95299b7d736f",
+      "policy": {},
+      "exclusive": true
+    }
+  ],
+  "unchanged": true,
+  "modelRequests": 0
+}

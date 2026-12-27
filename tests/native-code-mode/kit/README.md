@@ -1,8 +1,10 @@
 # Native и Code Mode
 
-**Версия 1.0.28 для Windows x64.** [Карточки и замеры 1.0.23](docs/native-1.0.23.html) · [Установка](../../../plugins/native-code-mode/README.md) · [22 команды](docs/commands.md) · [Что изменилось и как проверить](docs/release-1.0.28.md) · [Подбор библиотек](docs/native-1.0.20.html#planner)
+**Версия 1.0.29 для Windows x64.** [Карточки и замеры 1.0.23](docs/native-1.0.23.html) · [Установка](../../../plugins/native-code-mode/README.md) · [22 команды](docs/commands.md) · [Что изменилось и как проверить](docs/release-1.0.29.md) · [Подбор библиотек](docs/native-1.0.20.html#planner)
 
 Наберите `$native` в поле сообщения Codex, выберите действие и допишите задачу. Отдельно доступны [21 команда](docs/commands.md) и универсальный навык «Inline запуск кода». Пример запроса — `$native-read Найди AUX во всех листах и покажи строки с расхождениями`.
+
+**Подписи и языки в 1.0.29.** Укажите действие и объект в `title`. Через единый вход Native запускаются разные среды. Для скриптов PowerShell, Python и TypeScript задайте `language` или путь файла. Нужна библиотека — выберите `$native-install`, расширение для конкретного приложения — `$native-mod`. [Результаты испытаний и ограничения](docs/release-1.0.29.md).
 
 **Команды в 1.0.28.** Все 22 навыка ссылаются на соответствующий вызов в Code Mode. Краткая команда `$native-read` читает документы и таблицы. Поиск, индексация и экспорт описаны в [руководстве по документам](../../../plugins/native-code-mode/skills/native-execution/references/library.md#документы). [Сравнение на 12 задачах](docs/release-1.0.28.md).
 
@@ -101,6 +103,7 @@ python -I -B .\install.py verify
 
 | Что проверить | Где смотреть |
 |---|---|
+| Подписи, библиотеки, расширения и расчёт в четырёх средах 1.0.29 | [Руководство](docs/release-1.0.29.md) · [Сценарии](evidence/features-129.json) · [Окно Codex](evidence/desktop-129.json) · [Измерения](evidence/paired-129.json) |
 | Сравнения и проверка карточек 1.0.22 | [Условия испытаний](docs/release-1.0.22.md) · [Пересчитать пары](verification/compare_122.py) · [Измерения](evidence/compare-122.json) · [Кадры и сценарии](evidence/market-ui-122.json) |
 | Пересчёт, документы, языки и карточки 1.0.21 | [Условия испытаний](docs/release-1.0.21.md) · [Проверить цифры](verification/compare_121.py) · [Измерения](evidence/compare-121.json) |
 | Подбор библиотек и сохранение архива 1.0.20 | [Границы испытаний](docs/release-1.0.20.md) · [Пересчёт](verification/compare_120.py) · [20 пар для каталога](evidence/catalog-pairs-120.json) |

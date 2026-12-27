@@ -1,8 +1,14 @@
 # Native и Code Mode для Windows
 
-**Native 1.0.28 объединяет локальные языки, анализ документов и повторяемые расчёты.** В Codex выберите «Inline запуск кода» либо одну из команд ниже. Независимые чтения и передачу результата между MCP координирует штатный Code Mode клиента.
+**Native 1.0.29 объединяет локальные языки, анализ документов и повторяемые расчёты.** В Codex выберите «Inline запуск кода» либо одну из команд ниже. Независимые чтения и передачу результата между MCP координирует штатный Code Mode клиента.
 
-[Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture.md) · [Испытания 1.0.28](../../tests/native-code-mode/kit/docs/release-1.0.28.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md) · [Воспроизведение](verification-1.0.28.md)
+[Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture.md) · [Испытания 1.0.29](../../tests/native-code-mode/kit/docs/release-1.0.29.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md) · [Воспроизведение](verification-1.0.29.md)
+
+## Что изменилось в 1.0.29
+
+Укажите `title` с действием и объектом, чтобы видеть разные подписи в истории Codex. Плагин выбирает среду по аргументу `language`. Допустимы `node`, `python`, `powershell`, `bun` и другие языки из схемы. Для TypeScript на Bun добавьте `source_type:"typescript"`. Установка пакета доступна через `$native-install`, подключение расширения через `$native-mod`.
+
+[Что проверено в окне Codex, с библиотеками и на реальных входах](verification-1.0.29.md) · [Предыдущие испытания](verification-1.0.28.md)
 
 ## Что изменилось в 1.0.28
 

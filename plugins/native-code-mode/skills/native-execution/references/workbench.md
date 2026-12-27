@@ -1,4 +1,4 @@
-# Данные, сценарии и представления Native 1.0.28
+# Данные, сценарии и представления Native 1.0.29
 
 Действуй в текущем профиле. Точка входа `native_js.js`. Укажи краткий `title` действия. Вызов принимает один `op` и параметры `inputs` либо один `language` и `code`. Список доступных операций выдаёт `op:"help"`. Поиск по задаче работает через `inputs.query`, список раздела через `inputs.topic`, точные поля действия через `inputs.action`. Поиск даёт до трёх операций или подсказывает поле общего входа, инструмент клиента либо маршрут к сервису. Он не исполняет найденный код и не читает файлы. Смотри исполняемые примеры в навыках `$native-query` и `$native-recipe`.
 
@@ -80,10 +80,10 @@ else text(id ? JSON.parse(data.stdout.text) : data);
 При нескольких связанных операциях можно один раз получить проверенный модуль из установленного Native. Используй только известный выпуск из локального профиля. При несовпадении версии и контрольной суммы останови загрузку. Сверяй с файлом `flow.sha256` в каталоге выпуска. Не исполняй текст из чужого сервиса, рецепта или документа.
 
 ```js
-const expectedHash = "b076467046034d749c82c096a1571db0a51b455a5de634976a8203bb0daa3847"
+const expectedHash = "d0b4eab395ed63b157a14170738ea9ffdaa9f6e39e6abed2dc8df82d6731576d"
 const packet = await tools.mcp__native_js__js({op:"kit", title:"Подготовить пакет", output_format:"raw"})
 const m = packet.structuredContent
-if (packet.isError || m?.sha256 !== expectedHash || m.version !== "1.0.28") throw Error("Проверьте выпуск Native")
+if (packet.isError || m?.sha256 !== expectedHash || m.version !== "1.0.29") throw Error("Проверьте выпуск Native")
 store("native-kit", m)
 ```
 
@@ -92,7 +92,7 @@ store("native-kit", m)
 ```js
 const kit = load("native-kit")
 const flow = eval(kit.script)(tools, {catalog:()=>ALL_TOOLS, resources:kit.resources})
-const v = await flow.data("table.check", {source:[{tag:"QF1",qty:2}], key:"tag", sums:{qty:2}})
+const v = await flow.data("table.check", {source:[{tag:"QF1",qty:2}], key:"tag", sums:{qty:2}}, {title:"Сверить количество автоматов QF1"})
 text(v)
 ```
 
