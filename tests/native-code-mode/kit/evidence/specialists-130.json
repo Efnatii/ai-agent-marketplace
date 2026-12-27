@@ -1,0 +1,1270 @@
+{
+  "script": "ff649cf2ab35e69971591feded4a18ac30e1d29f5256c46efeaacff0194f0d10",
+  "kind": "local-python",
+  "version": "3.12.13",
+  "libs": {
+    "RapidFuzz": "4.0.1",
+    "numpy": "2.5.5"
+  },
+  "desktop": false,
+  "inference": false,
+  "inputs": {
+    "typos": {
+      "rows": [
+        {
+          "i": 0,
+          "mode": "cold",
+          "results": [
+            {
+              "impl": "builtin",
+              "ns": 56263500,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753,
+              "process_ns": 149987800
+            },
+            {
+              "impl": "library",
+              "ns": 43953000,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753,
+              "process_ns": 135337300
+            }
+          ]
+        },
+        {
+          "i": 1,
+          "mode": "warm",
+          "results": [
+            {
+              "impl": "library",
+              "ns": 369800,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753
+            },
+            {
+              "impl": "builtin",
+              "ns": 56498100,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753
+            }
+          ]
+        },
+        {
+          "i": 2,
+          "mode": "warm",
+          "results": [
+            {
+              "impl": "builtin",
+              "ns": 64066700,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753
+            },
+            {
+              "impl": "library",
+              "ns": 439900,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753
+            }
+          ]
+        },
+        {
+          "i": 3,
+          "mode": "cold",
+          "results": [
+            {
+              "impl": "library",
+              "ns": 43024600,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753,
+              "process_ns": 137664300
+            },
+            {
+              "impl": "builtin",
+              "ns": 63171000,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753,
+              "process_ns": 146428700
+            }
+          ]
+        },
+        {
+          "i": 4,
+          "mode": "cold",
+          "results": [
+            {
+              "impl": "builtin",
+              "ns": 55747600,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753,
+              "process_ns": 147204200
+            },
+            {
+              "impl": "library",
+              "ns": 42546700,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753,
+              "process_ns": 127783300
+            }
+          ]
+        },
+        {
+          "i": 5,
+          "mode": "warm",
+          "results": [
+            {
+              "impl": "library",
+              "ns": 374700,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753
+            },
+            {
+              "impl": "builtin",
+              "ns": 59068000,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753
+            }
+          ]
+        },
+        {
+          "i": 6,
+          "mode": "warm",
+          "results": [
+            {
+              "impl": "builtin",
+              "ns": 60143100,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753
+            },
+            {
+              "impl": "library",
+              "ns": 408100,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753
+            }
+          ]
+        },
+        {
+          "i": 7,
+          "mode": "cold",
+          "results": [
+            {
+              "impl": "library",
+              "ns": 46178700,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753,
+              "process_ns": 143865300
+            },
+            {
+              "impl": "builtin",
+              "ns": 59386700,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753,
+              "process_ns": 148262300
+            }
+          ]
+        },
+        {
+          "i": 8,
+          "mode": "cold",
+          "results": [
+            {
+              "impl": "builtin",
+              "ns": 55484200,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753,
+              "process_ns": 149076100
+            },
+            {
+              "impl": "library",
+              "ns": 48302600,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753,
+              "process_ns": 136653900
+            }
+          ]
+        },
+        {
+          "i": 9,
+          "mode": "warm",
+          "results": [
+            {
+              "impl": "library",
+              "ns": 393300,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753
+            },
+            {
+              "impl": "builtin",
+              "ns": 69029900,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753
+            }
+          ]
+        },
+        {
+          "i": 10,
+          "mode": "warm",
+          "results": [
+            {
+              "impl": "builtin",
+              "ns": 58536900,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753
+            },
+            {
+              "impl": "library",
+              "ns": 378700,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753
+            }
+          ]
+        },
+        {
+          "i": 11,
+          "mode": "cold",
+          "results": [
+            {
+              "impl": "library",
+              "ns": 43252500,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753,
+              "process_ns": 132203300
+            },
+            {
+              "impl": "builtin",
+              "ns": 56005900,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753,
+              "process_ns": 143000700
+            }
+          ]
+        },
+        {
+          "i": 12,
+          "mode": "cold",
+          "results": [
+            {
+              "impl": "builtin",
+              "ns": 56382200,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753,
+              "process_ns": 146846200
+            },
+            {
+              "impl": "library",
+              "ns": 44511700,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753,
+              "process_ns": 133465000
+            }
+          ]
+        },
+        {
+          "i": 13,
+          "mode": "warm",
+          "results": [
+            {
+              "impl": "library",
+              "ns": 385400,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753
+            },
+            {
+              "impl": "builtin",
+              "ns": 56983900,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753
+            }
+          ]
+        },
+        {
+          "i": 14,
+          "mode": "warm",
+          "results": [
+            {
+              "impl": "builtin",
+              "ns": 61180300,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753
+            },
+            {
+              "impl": "library",
+              "ns": 422200,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753
+            }
+          ]
+        },
+        {
+          "i": 15,
+          "mode": "cold",
+          "results": [
+            {
+              "impl": "library",
+              "ns": 43614200,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753,
+              "process_ns": 133301300
+            },
+            {
+              "impl": "builtin",
+              "ns": 54766800,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753,
+              "process_ns": 150248900
+            }
+          ]
+        },
+        {
+          "i": 16,
+          "mode": "cold",
+          "results": [
+            {
+              "impl": "builtin",
+              "ns": 59454700,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753,
+              "process_ns": 144504500
+            },
+            {
+              "impl": "library",
+              "ns": 44308300,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753,
+              "process_ns": 130768400
+            }
+          ]
+        },
+        {
+          "i": 17,
+          "mode": "warm",
+          "results": [
+            {
+              "impl": "library",
+              "ns": 641400,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753
+            },
+            {
+              "impl": "builtin",
+              "ns": 61064000,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753
+            }
+          ]
+        },
+        {
+          "i": 18,
+          "mode": "warm",
+          "results": [
+            {
+              "impl": "builtin",
+              "ns": 59281300,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753
+            },
+            {
+              "impl": "library",
+              "ns": 381900,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753
+            }
+          ]
+        },
+        {
+          "i": 19,
+          "mode": "cold",
+          "results": [
+            {
+              "impl": "library",
+              "ns": 49900700,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753,
+              "process_ns": 136878500
+            },
+            {
+              "impl": "builtin",
+              "ns": 63914600,
+              "signature": "93b2c6cc6156386c2fed765a425c8b6620f6e0c4caf36f73ed7a53ef76955456",
+              "size": 1753,
+              "process_ns": 164824400
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "cold-process_ns": {
+          "builtin": {
+            "median_ms": 147.73325,
+            "p90_ms": 150.2489
+          },
+          "library": {
+            "median_ms": 134.40115,
+            "p90_ms": 137.6643
+          },
+          "wins": 10
+        },
+        "cold-ns": {
+          "builtin": {
+            "median_ms": 56.32285,
+            "p90_ms": 63.171
+          },
+          "library": {
+            "median_ms": 44.13065,
+            "p90_ms": 48.3026
+          },
+          "wins": 10
+        },
+        "warm-ns": {
+          "builtin": {
+            "median_ms": 59.7122,
+            "p90_ms": 64.0667
+          },
+          "library": {
+            "median_ms": 0.38935,
+            "p90_ms": 0.4399
+          },
+          "wins": 10
+        }
+      }
+    },
+    "small": {
+      "rows": [
+        {
+          "i": 0,
+          "mode": "cold",
+          "results": [
+            {
+              "impl": "builtin",
+              "ns": 3900,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12,
+              "process_ns": 89485800
+            },
+            {
+              "impl": "library",
+              "ns": 125247600,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12,
+              "process_ns": 227065700
+            }
+          ]
+        },
+        {
+          "i": 1,
+          "mode": "warm",
+          "results": [
+            {
+              "impl": "library",
+              "ns": 31500,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12
+            },
+            {
+              "impl": "builtin",
+              "ns": 3400,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12
+            }
+          ]
+        },
+        {
+          "i": 2,
+          "mode": "warm",
+          "results": [
+            {
+              "impl": "builtin",
+              "ns": 1300,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12
+            },
+            {
+              "impl": "library",
+              "ns": 3400,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12
+            }
+          ]
+        },
+        {
+          "i": 3,
+          "mode": "cold",
+          "results": [
+            {
+              "impl": "library",
+              "ns": 139637400,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12,
+              "process_ns": 235883100
+            },
+            {
+              "impl": "builtin",
+              "ns": 6000,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12,
+              "process_ns": 85903000
+            }
+          ]
+        },
+        {
+          "i": 4,
+          "mode": "cold",
+          "results": [
+            {
+              "impl": "builtin",
+              "ns": 4800,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12,
+              "process_ns": 91063400
+            },
+            {
+              "impl": "library",
+              "ns": 143101800,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12,
+              "process_ns": 264798300
+            }
+          ]
+        },
+        {
+          "i": 5,
+          "mode": "warm",
+          "results": [
+            {
+              "impl": "library",
+              "ns": 25600,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12
+            },
+            {
+              "impl": "builtin",
+              "ns": 2900,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12
+            }
+          ]
+        },
+        {
+          "i": 6,
+          "mode": "warm",
+          "results": [
+            {
+              "impl": "builtin",
+              "ns": 1400,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12
+            },
+            {
+              "impl": "library",
+              "ns": 3900,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12
+            }
+          ]
+        },
+        {
+          "i": 7,
+          "mode": "cold",
+          "results": [
+            {
+              "impl": "library",
+              "ns": 173129000,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12,
+              "process_ns": 318723700
+            },
+            {
+              "impl": "builtin",
+              "ns": 7200,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12,
+              "process_ns": 132634100
+            }
+          ]
+        },
+        {
+          "i": 8,
+          "mode": "cold",
+          "results": [
+            {
+              "impl": "builtin",
+              "ns": 6300,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12,
+              "process_ns": 172993700
+            },
+            {
+              "impl": "library",
+              "ns": 211275300,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12,
+              "process_ns": 410740400
+            }
+          ]
+        },
+        {
+          "i": 9,
+          "mode": "warm",
+          "results": [
+            {
+              "impl": "library",
+              "ns": 30600,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12
+            },
+            {
+              "impl": "builtin",
+              "ns": 3600,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12
+            }
+          ]
+        },
+        {
+          "i": 10,
+          "mode": "warm",
+          "results": [
+            {
+              "impl": "builtin",
+              "ns": 1600,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12
+            },
+            {
+              "impl": "library",
+              "ns": 4300,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12
+            }
+          ]
+        },
+        {
+          "i": 11,
+          "mode": "cold",
+          "results": [
+            {
+              "impl": "library",
+              "ns": 163769800,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12,
+              "process_ns": 298463700
+            },
+            {
+              "impl": "builtin",
+              "ns": 3800,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12,
+              "process_ns": 94970600
+            }
+          ]
+        },
+        {
+          "i": 12,
+          "mode": "cold",
+          "results": [
+            {
+              "impl": "builtin",
+              "ns": 3700,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12,
+              "process_ns": 95578500
+            },
+            {
+              "impl": "library",
+              "ns": 139328600,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12,
+              "process_ns": 242459800
+            }
+          ]
+        },
+        {
+          "i": 13,
+          "mode": "warm",
+          "results": [
+            {
+              "impl": "library",
+              "ns": 29900,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12
+            },
+            {
+              "impl": "builtin",
+              "ns": 3400,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12
+            }
+          ]
+        },
+        {
+          "i": 14,
+          "mode": "warm",
+          "results": [
+            {
+              "impl": "builtin",
+              "ns": 1300,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12
+            },
+            {
+              "impl": "library",
+              "ns": 4300,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12
+            }
+          ]
+        },
+        {
+          "i": 15,
+          "mode": "cold",
+          "results": [
+            {
+              "impl": "library",
+              "ns": 145805900,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12,
+              "process_ns": 255285800
+            },
+            {
+              "impl": "builtin",
+              "ns": 3900,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12,
+              "process_ns": 94295100
+            }
+          ]
+        },
+        {
+          "i": 16,
+          "mode": "cold",
+          "results": [
+            {
+              "impl": "builtin",
+              "ns": 5400,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12,
+              "process_ns": 104503400
+            },
+            {
+              "impl": "library",
+              "ns": 155696800,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12,
+              "process_ns": 272566400
+            }
+          ]
+        },
+        {
+          "i": 17,
+          "mode": "warm",
+          "results": [
+            {
+              "impl": "library",
+              "ns": 45500,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12
+            },
+            {
+              "impl": "builtin",
+              "ns": 4200,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12
+            }
+          ]
+        },
+        {
+          "i": 18,
+          "mode": "warm",
+          "results": [
+            {
+              "impl": "builtin",
+              "ns": 1600,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12
+            },
+            {
+              "impl": "library",
+              "ns": 5500,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12
+            }
+          ]
+        },
+        {
+          "i": 19,
+          "mode": "cold",
+          "results": [
+            {
+              "impl": "library",
+              "ns": 128809200,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12,
+              "process_ns": 236705100
+            },
+            {
+              "impl": "builtin",
+              "ns": 3600,
+              "signature": "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc",
+              "size": 12,
+              "process_ns": 94729800
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "cold-process_ns": {
+          "builtin": {
+            "median_ms": 94.8502,
+            "p90_ms": 132.6341
+          },
+          "library": {
+            "median_ms": 260.04205,
+            "p90_ms": 318.7237
+          },
+          "wins": 0
+        },
+        "cold-ns": {
+          "builtin": {
+            "median_ms": 0.00435,
+            "p90_ms": 0.0063
+          },
+          "library": {
+            "median_ms": 144.45385,
+            "p90_ms": 173.129
+          },
+          "wins": 0
+        },
+        "warm-ns": {
+          "builtin": {
+            "median_ms": 0.00225,
+            "p90_ms": 0.0036
+          },
+          "library": {
+            "median_ms": 0.01555,
+            "p90_ms": 0.0315
+          },
+          "wins": 0
+        }
+      }
+    },
+    "large": {
+      "rows": [
+        {
+          "i": 0,
+          "mode": "cold",
+          "results": [
+            {
+              "impl": "builtin",
+              "ns": 3572600,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000,
+              "process_ns": 105245500
+            },
+            {
+              "impl": "library",
+              "ns": 151433800,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000,
+              "process_ns": 263660900
+            }
+          ]
+        },
+        {
+          "i": 1,
+          "mode": "warm",
+          "results": [
+            {
+              "impl": "library",
+              "ns": 89000,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000
+            },
+            {
+              "impl": "builtin",
+              "ns": 3633600,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000
+            }
+          ]
+        },
+        {
+          "i": 2,
+          "mode": "warm",
+          "results": [
+            {
+              "impl": "builtin",
+              "ns": 3551100,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000
+            },
+            {
+              "impl": "library",
+              "ns": 81400,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000
+            }
+          ]
+        },
+        {
+          "i": 3,
+          "mode": "cold",
+          "results": [
+            {
+              "impl": "library",
+              "ns": 127986200,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000,
+              "process_ns": 230354800
+            },
+            {
+              "impl": "builtin",
+              "ns": 3732100,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000,
+              "process_ns": 106578200
+            }
+          ]
+        },
+        {
+          "i": 4,
+          "mode": "cold",
+          "results": [
+            {
+              "impl": "builtin",
+              "ns": 6050200,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000,
+              "process_ns": 113048700
+            },
+            {
+              "impl": "library",
+              "ns": 137095600,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000,
+              "process_ns": 253990800
+            }
+          ]
+        },
+        {
+          "i": 5,
+          "mode": "warm",
+          "results": [
+            {
+              "impl": "library",
+              "ns": 107700,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000
+            },
+            {
+              "impl": "builtin",
+              "ns": 5106500,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000
+            }
+          ]
+        },
+        {
+          "i": 6,
+          "mode": "warm",
+          "results": [
+            {
+              "impl": "builtin",
+              "ns": 4010700,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000
+            },
+            {
+              "impl": "library",
+              "ns": 87400,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000
+            }
+          ]
+        },
+        {
+          "i": 7,
+          "mode": "cold",
+          "results": [
+            {
+              "impl": "library",
+              "ns": 159856400,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000,
+              "process_ns": 276010100
+            },
+            {
+              "impl": "builtin",
+              "ns": 4752900,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000,
+              "process_ns": 118156000
+            }
+          ]
+        },
+        {
+          "i": 8,
+          "mode": "cold",
+          "results": [
+            {
+              "impl": "builtin",
+              "ns": 4996900,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000,
+              "process_ns": 115216700
+            },
+            {
+              "impl": "library",
+              "ns": 138506900,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000,
+              "process_ns": 251774000
+            }
+          ]
+        },
+        {
+          "i": 9,
+          "mode": "warm",
+          "results": [
+            {
+              "impl": "library",
+              "ns": 99900,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000
+            },
+            {
+              "impl": "builtin",
+              "ns": 4443800,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000
+            }
+          ]
+        },
+        {
+          "i": 10,
+          "mode": "warm",
+          "results": [
+            {
+              "impl": "builtin",
+              "ns": 4654900,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000
+            },
+            {
+              "impl": "library",
+              "ns": 95900,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000
+            }
+          ]
+        },
+        {
+          "i": 11,
+          "mode": "cold",
+          "results": [
+            {
+              "impl": "library",
+              "ns": 156612500,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000,
+              "process_ns": 271558900
+            },
+            {
+              "impl": "builtin",
+              "ns": 5916600,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000,
+              "process_ns": 121516000
+            }
+          ]
+        },
+        {
+          "i": 12,
+          "mode": "cold",
+          "results": [
+            {
+              "impl": "builtin",
+              "ns": 5992200,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000,
+              "process_ns": 117792900
+            },
+            {
+              "impl": "library",
+              "ns": 144791500,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000,
+              "process_ns": 265590000
+            }
+          ]
+        },
+        {
+          "i": 13,
+          "mode": "warm",
+          "results": [
+            {
+              "impl": "library",
+              "ns": 116800,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000
+            },
+            {
+              "impl": "builtin",
+              "ns": 4311200,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000
+            }
+          ]
+        },
+        {
+          "i": 14,
+          "mode": "warm",
+          "results": [
+            {
+              "impl": "builtin",
+              "ns": 5365700,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000
+            },
+            {
+              "impl": "library",
+              "ns": 501600,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000
+            }
+          ]
+        },
+        {
+          "i": 15,
+          "mode": "cold",
+          "results": [
+            {
+              "impl": "library",
+              "ns": 143048200,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000,
+              "process_ns": 260595500
+            },
+            {
+              "impl": "builtin",
+              "ns": 6265100,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000,
+              "process_ns": 118969600
+            }
+          ]
+        },
+        {
+          "i": 16,
+          "mode": "cold",
+          "results": [
+            {
+              "impl": "builtin",
+              "ns": 5834000,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000,
+              "process_ns": 126567400
+            },
+            {
+              "impl": "library",
+              "ns": 146377400,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000,
+              "process_ns": 261862300
+            }
+          ]
+        },
+        {
+          "i": 17,
+          "mode": "warm",
+          "results": [
+            {
+              "impl": "library",
+              "ns": 99000,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000
+            },
+            {
+              "impl": "builtin",
+              "ns": 5074100,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000
+            }
+          ]
+        },
+        {
+          "i": 18,
+          "mode": "warm",
+          "results": [
+            {
+              "impl": "builtin",
+              "ns": 4530000,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000
+            },
+            {
+              "impl": "library",
+              "ns": 82500,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000
+            }
+          ]
+        },
+        {
+          "i": 19,
+          "mode": "cold",
+          "results": [
+            {
+              "impl": "library",
+              "ns": 147584200,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000,
+              "process_ns": 266054700
+            },
+            {
+              "impl": "builtin",
+              "ns": 4648900,
+              "signature": "7aeef9b578176c9391cc4fb19238a77f9f980403b025d03c7fd2f99e54cb06d9",
+              "size": 120000,
+              "process_ns": 116447600
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "cold-process_ns": {
+          "builtin": {
+            "median_ms": 117.12025,
+            "p90_ms": 121.516
+          },
+          "library": {
+            "median_ms": 262.7616,
+            "p90_ms": 271.5589
+          },
+          "wins": 0
+        },
+        "cold-ns": {
+          "builtin": {
+            "median_ms": 5.41545,
+            "p90_ms": 6.0502
+          },
+          "library": {
+            "median_ms": 145.58445,
+            "p90_ms": 156.6125
+          },
+          "wins": 0
+        },
+        "warm-ns": {
+          "builtin": {
+            "median_ms": 4.4869,
+            "p90_ms": 5.1065
+          },
+          "library": {
+            "median_ms": 0.09745,
+            "p90_ms": 0.1168
+          },
+          "wins": 10
+        }
+      }
+    }
+  }
+}

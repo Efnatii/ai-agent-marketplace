@@ -1,0 +1,176 @@
+{
+  "inventory": "3d64b64097f8a3c586d18f71966a3074771cbd0d01798853d8abd8383a395590",
+  "script": "7ae4d4d59509e8e816a432539be790b6ae50f6ce4902ce688626af5fe38a93a8",
+  "recipes": "5eddbaa0fee224fd9d26c8cea46ec687991800f383e2649d54d034dae0291804",
+  "tasks": "76dc67ada33b244bbf7bf04680881d5217403d62a5be9f7096d01328fdb118df",
+  "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+  "version": "1.0.30",
+  "flow": "375214963b660277ae1f5916b6965bebc181249d8a3a8f1b6c024168d26e623a",
+  "mode": "preview",
+  "inference": false,
+  "speed": "standard",
+  "calls": 29,
+  "terminal": 0,
+  "cases": [
+    {
+      "case": "fuzzy",
+      "ok": true,
+      "key": "python/rapidfuzz",
+      "version": "4.0.1",
+      "value": "кабель медный"
+    },
+    {
+      "case": "js",
+      "ok": true,
+      "key": "node/@babel/parser",
+      "version": "8.1.9",
+      "value": "quote,price"
+    },
+    {
+      "case": "round",
+      "ok": true,
+      "key": "bun/decimal.js",
+      "version": "10.6.0",
+      "value": "9.09"
+    },
+    {
+      "case": "excel",
+      "ok": true,
+      "key": "powershell/ImportExcel",
+      "version": "7.8.10",
+      "value": "Ввод,Резерв"
+    },
+    {
+      "case": "grid",
+      "ok": true,
+      "key": "python/shapely",
+      "version": "2.2.0",
+      "value": "2.0"
+    },
+    {
+      "case": "csv",
+      "ok": true,
+      "key": "node/papaparse",
+      "version": "5.7.2",
+      "value": "[\"QF,7\",\"Ввод\\nЗапас\",\"Клемма \\\"А\\\"\"]"
+    },
+    {
+      "case": "yaml",
+      "ok": true,
+      "key": "powershell/powershell-yaml",
+      "version": "0.4.12",
+      "value": "QF7"
+    },
+    {
+      "case": "units",
+      "ok": true,
+      "key": "python/pint",
+      "version": "0.26.2",
+      "value": "1500"
+    },
+    {
+      "case": "basic",
+      "ok": true,
+      "key": "node",
+      "version": null,
+      "value": "12"
+    },
+    {
+      "case": "connect",
+      "ok": true,
+      "key": "python/networkx",
+      "version": "3.7",
+      "value": "7"
+    },
+    {
+      "case": "parsexml",
+      "ok": true,
+      "key": "python/lxml",
+      "version": "6.2.1",
+      "value": "QF7"
+    },
+    {
+      "case": "table",
+      "ok": true,
+      "key": "python/openpyxl",
+      "version": "3.1.5",
+      "value": "C2"
+    }
+  ],
+  "turns": [
+    {
+      "caption": "Подготовить данные в двух средах",
+      "source": "36738e1388c83d83952862ea89774e4a6e2ffe097363e40183a4f84d46cceb71",
+      "operations": [
+        "kit",
+        "node",
+        "python",
+        "wait"
+      ]
+    },
+    {
+      "caption": "Проверить расчёт · fuzzy, js, round, excel",
+      "source": "fe37a62bf0b3997b231e327da9e528aa28264bd78a81bace28d129b780135205",
+      "operations": [
+        "help",
+        "help",
+        "help",
+        "help",
+        "node",
+        "python",
+        "bun",
+        "powershell",
+        "wait"
+      ]
+    },
+    {
+      "caption": "Проверить расчёт · grid, csv, yaml",
+      "source": "f0e528bebcf6626e595113940aaed0366df982a967b7122b5131eff183b16559",
+      "operations": [
+        "help",
+        "help",
+        "help",
+        "node",
+        "python",
+        "powershell"
+      ]
+    },
+    {
+      "caption": "Проверить расчёт · units, basic",
+      "source": "081e319c73faf8b5846f0fb2a6e63e0e97b476eee0e4a683d1a160dee8651c70",
+      "operations": [
+        "help",
+        "help",
+        "node",
+        "python"
+      ]
+    },
+    {
+      "caption": "Проверить расчёт · connect",
+      "source": "f1c0e13ffeef92ca59d09f03f04b958c31ae8d68c43f5879534726a1ac4e8cef",
+      "operations": [
+        "help",
+        "python"
+      ]
+    },
+    {
+      "caption": "Проверить расчёт · parsexml",
+      "source": "b1ba172e45296c342534e5b685de0680e4673b3209598f21c54caf757101e5d0",
+      "operations": [
+        "help",
+        "python"
+      ]
+    },
+    {
+      "caption": "Проверить расчёт · table",
+      "source": "f03fcbb29994bbe48e5786c6832e503428a97d50cd39957802798d03fd8bde5f",
+      "operations": [
+        "help",
+        "python"
+      ]
+    }
+  ],
+  "accepted": true,
+  "workbooksUnchanged": true,
+  "unchanged": true
+}

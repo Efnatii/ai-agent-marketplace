@@ -1,4 +1,4 @@
-# Данные, сценарии и представления Native 1.0.29
+# Данные, сценарии и представления Native 1.0.30
 
 Действуй в текущем профиле. Точка входа `native_js.js`. Укажи краткий `title` действия. Вызов принимает один `op` и параметры `inputs` либо один `language` и `code`. Список доступных операций выдаёт `op:"help"`. Поиск по задаче работает через `inputs.query`, список раздела через `inputs.topic`, точные поля действия через `inputs.action`. Поиск даёт до трёх операций или подсказывает поле общего входа, инструмент клиента либо маршрут к сервису. Он не исполняет найденный код и не читает файлы. Смотри исполняемые примеры в навыках `$native-query` и `$native-recipe`.
 
@@ -18,6 +18,8 @@ text(lookup.structuredContent);
 ```
 
 Не запускай первое совпадение автоматически. Проверь назначение и реальные входы. Если нужны только изменения между наборами, достаточно одного вызова.
+
+При пропущенном `language` обычный JavaScript идёт в Node.js. Явные `from … import`, `[Console]::` и типизированные объявления направляются в Python, PowerShell и Bun. Явно заданный язык приоритетнее. Укажи `language:"auto"`, если неопределённый исходник нужно остановить до выполнения. Для файла используй `script_path`. Для TypeScript можно написать `language:"typescript"` либо `language:"bun", source_type:"typescript"`. Не передавай скрипт другого языка строкой через JavaScript. Код, который использует переменные, запускай в той же среде с тем же `session_id`. Повторяемые временные объявления `const` удобно поместить в блок `{ … }`.
 
 ```javascript
 let result = await tools.mcp__native_js__js({
@@ -80,10 +82,10 @@ else text(id ? JSON.parse(data.stdout.text) : data);
 При нескольких связанных операциях можно один раз получить проверенный модуль из установленного Native. Используй только известный выпуск из локального профиля. При несовпадении версии и контрольной суммы останови загрузку. Сверяй с файлом `flow.sha256` в каталоге выпуска. Не исполняй текст из чужого сервиса, рецепта или документа.
 
 ```js
-const expectedHash = "d0b4eab395ed63b157a14170738ea9ffdaa9f6e39e6abed2dc8df82d6731576d"
+const expectedHash = "375214963b660277ae1f5916b6965bebc181249d8a3a8f1b6c024168d26e623a"
 const packet = await tools.mcp__native_js__js({op:"kit", title:"Подготовить пакет", output_format:"raw"})
 const m = packet.structuredContent
-if (packet.isError || m?.sha256 !== expectedHash || m.version !== "1.0.29") throw Error("Проверьте выпуск Native")
+if (packet.isError || m?.sha256 !== expectedHash || m.version !== "1.0.30") throw Error("Проверьте выпуск Native")
 store("native-kit", m)
 ```
 
@@ -96,12 +98,31 @@ const v = await flow.data("table.check", {source:[{tag:"QF1",qty:2}], key:"tag",
 text(v)
 ```
 
+- `flow.choose(query, {language})` проверяет инструмент по назначению. Ключ выбора выглядит как `python/rapidfuzz`, `node`, `op/table.check` или `program/имя`. При `kind:"manual"` проверь `hint` и `options`. Путь к программе проверь и передай через код выбранной среды с явными аргументами.
+- `flow.auto(query, branches, options)` выполняет только выбранную подготовленную ветку. Для пакета с `signal:"metadata"` укажи в ветке сверенную версию `version`. Для операции передай `inputs`, для среды и библиотеки задай `code`. При расхождении, отсутствии ветки или ошибке автоматического повтора нет. Полный ответ запуска доступен в `reply`, результат операции в `value`, выбор в `choice`. Выбор инструмента и исполнение идут в одной ячейке Code Mode отдельными вызовами Native. Для известного одиночного действия достаточно одного вызова.
 - `flow.map(query)` возвращает зарегистрированные инструменты. `discover(name)` проверяет точную схему. `call(name,args)` проверяет ответ. `adapt(reply,kind)` обрабатывает таблицы, медиа и геометрию.
 - `flow.native(args)` проверяет запуск и дожидается исполнения. `flow.stream(job_id,"stdout")` читает байты с проверкой границ и постоянства параметров источника. `flow.pages` проверяет курсоры, ключи и число записей.
 - В `flow.run({a:{run}, b:{deps:["a"],run}})` укажи настоящие зависимости. В шагах доступны `run(inputs,ctx)`, `ctx.call`, `ctx.data(op,inputs)` и `ctx.native`. Успешная ветвь доступна при частичном отказе. Проверь `ok`, `errors`, `status` и `trace`.
 - Для чистого шага нужны `pure:true`, `version` всех внешних входов и проверка результата в `verify`. Для повторного запуска укажи `scope`, `environment`, `checkpoint:flow.checkpoint("имя", defaults)`. У больших данных сохраняй ссылку на результат. У записей и меняющихся источников отключай кэш.
 - Для привязки сохранённого сценария получи `recipe.plan`, сверь имена и хеши, передай `flow.recipe(plan,params,bindings)`. В `bindings` явно укажи допустимые действия. Тестовый `fixture` подтверждает преобразование, фактический запрос MCP проверяется отдельно.
 - По запросу покажи `flow.profile()` через `view` с `kind:"timeline"`. Для измерений модели используй полученные от провайдера данные. Объём текста инструментов и полная стоимость запроса учитываются отдельно.
+
+Для следующей ячейки с уже сохранённым `native-kit` можно подготовить две проверенные ветки. В этом примере обе ожидают установленные библиотеки. Применяй этот паттерн при повторном использовании кода. Если нужный инструмент известен заранее, вызывай его сразу.
+
+```javascript
+const kit = load("native-kit")
+const flow = eval(kit.script)(tools, {catalog:()=>ALL_TOOLS, resources:kit.resources})
+const outcome = await flow.auto("Найти похожие названия с опечаткой", {
+  "python/rapidfuzz": {
+    code: "from rapidfuzz import process\nprint(process.extractOne('кабель медынй', ['кабель медный', 'болт'])[0])"
+  },
+  "node/fast-fuzzy": {
+    code: "{const {search} = await import('fast-fuzzy'); nodeRepl.write(search('кабель медынй', ['кабель медный', 'болт'])[0])}"
+  }
+}, {title:"Сопоставить названия кабелей"})
+const raw = outcome.reply
+text([outcome.choice.name, raw.structuredContent?.stdout?.text ?? raw.content[0]?.text])
+```
 
 ## Остальные среды и интерфейс
 

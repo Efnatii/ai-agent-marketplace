@@ -1,0 +1,2415 @@
+{
+  "auto": {
+    "version": "1.0.30",
+    "inventory": "3d64b64097f8a3c586d18f71966a3074771cbd0d01798853d8abd8383a395590",
+    "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+    "harness": "6e0f2671e4e7efe1ecda21e82493b262f39494f99163421b3cf7a633ade1937b",
+    "fixture": "08a61c59cf04390c1c576073208f755f9cbf7c622716ebacd766cc8b2a460f01",
+    "inference": false,
+    "endpoint": "loopback",
+    "speed": "standard",
+    "model": "openrouter/openrouter-free",
+    "connections": [
+      {
+        "sandbox": "dangerFullAccess",
+        "network": true,
+        "resumed": false,
+        "verifiedTitles": 15,
+        "cells": [
+          {
+            "caption": "Определить среду по первой инструкции",
+            "ms": 5328,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "auto",
+                "title": "Сложить значения в Node.js",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "auto",
+                "title": "Сумма по массиву Python",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "auto",
+                "title": "Рассчитать сумму в TypeScript",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "job_id",
+                "title": "Дождаться · Сумма по массиву Python",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "auto",
+                "title": "Сложить целые в PowerShell",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Распознать среды без указания языка",
+            "ms": 422,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "node",
+                "title": "Автовыбор · Сумма по массиву Python",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "node",
+                "title": "Автовыбор · Рассчитать сумму в TypeScript",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "node",
+                "title": "Автовыбор · Сложить значения в Node.js",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "node",
+                "title": "Автовыбор · Сложить целые в PowerShell",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Отдельно направить TypeScript в Bun",
+            "ms": 234,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "typescript",
+                "title": "Обработать точную дробь в Bun",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Сохранить штатный JavaScript при пропуске среды",
+            "ms": 328,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "node",
+                "title": "Проверить вложенный текст",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Исключить запуск неоднозначного исходника",
+            "ms": 250,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "auto",
+                "title": "Проверить границу распознавания",
+                "status": "failed"
+              }
+            ]
+          },
+          {
+            "caption": "Выбрать и выполнить единственную ветку",
+            "ms": 359,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "kit",
+                "title": "Получить Code Mode",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "help",
+                "title": "Подобрать средство · Определить SHA256 файла",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "node",
+                "title": "Вычислить проверочную сумму",
+                "status": "completed"
+              }
+            ]
+          }
+        ],
+        "replies": 12
+      }
+    ],
+    "rows": [
+      {
+        "key": "explicit-auto",
+        "want": true,
+        "observed": true,
+        "ok": true
+      },
+      {
+        "key": "auto-inline",
+        "want": [
+          "42",
+          "42",
+          "42",
+          "42"
+        ],
+        "observed": [
+          "42",
+          "42",
+          "42",
+          "42"
+        ],
+        "ok": true
+      },
+      {
+        "key": "implicit",
+        "want": [
+          "42",
+          "42",
+          "42",
+          "42"
+        ],
+        "observed": [
+          "42",
+          "42",
+          "42",
+          "42"
+        ],
+        "ok": true
+      },
+      {
+        "key": "ts-alias",
+        "want": "42",
+        "observed": "42",
+        "ok": true
+      },
+      {
+        "key": "no-implicit-string-exec",
+        "want": "42",
+        "observed": "42",
+        "ok": true
+      },
+      {
+        "key": "ambiguous-refused",
+        "want": true,
+        "observed": true,
+        "ok": true
+      },
+      {
+        "key": "actual-dispatch",
+        "want": [
+          "node",
+          "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        ],
+        "observed": [
+          "node",
+          "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        ],
+        "ok": true
+      },
+      {
+        "key": "no-wrapper",
+        "want": 3,
+        "observed": 3,
+        "ok": true
+      }
+    ],
+    "calls": 15,
+    "shell": 0,
+    "test": "e6a3a06a3e1c521ea2d045e1b9b72d49ce36af4ba23d49696789021bfb51c0db",
+    "schema": "ccb39c691a1866d9eb3dc2c1eee546e031f553fb8b4a0514b2541a583120631a",
+    "accepted": true,
+    "unchanged": true
+  },
+  "cli": {
+    "version": "1.0.30",
+    "inventory": "3d64b64097f8a3c586d18f71966a3074771cbd0d01798853d8abd8383a395590",
+    "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+    "harness": "6e0f2671e4e7efe1ecda21e82493b262f39494f99163421b3cf7a633ade1937b",
+    "fixture": "08a61c59cf04390c1c576073208f755f9cbf7c622716ebacd766cc8b2a460f01",
+    "inference": false,
+    "endpoint": "loopback",
+    "speed": "standard",
+    "model": "openrouter/openrouter-free",
+    "connections": [
+      {
+        "sandbox": "workspaceWrite",
+        "network": false,
+        "resumed": false,
+        "verifiedTitles": 14,
+        "cells": [
+          {
+            "caption": "Проверить наличие пакетов и путь установщика",
+            "ms": 687,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Найти ncm-tool-074ba401e1 в node",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Проверить видимость утилиты · before",
+            "ms": 641,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Найти команду по ключевым словам",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "help",
+                "title": "Выбрать утилиту расчёта резерва",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Добавить локальную утилиту 1.0.0",
+            "ms": 10234,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "script_path",
+                "title": "Добавить локальную утилиту 1.0.0",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Проверить видимость утилиты · found-1.0.0",
+            "ms": 282,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "help",
+                "title": "Выбрать утилиту расчёта резерва",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Найти команду по ключевым словам",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Вызвать проверенную точку входа 1.0.0",
+            "ms": 1000,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "script_path",
+                "title": "Вычислить резерв · 1.0.0",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Добавить локальную утилиту 2.0.0",
+            "ms": 7390,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "script_path",
+                "title": "Добавить локальную утилиту 2.0.0",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Проверить видимость утилиты · found-2.0.0",
+            "ms": 313,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "help",
+                "title": "Выбрать утилиту расчёта резерва",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Найти команду по ключевым словам",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Вызвать проверенную точку входа 2.0.0",
+            "ms": 968,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "script_path",
+                "title": "Вычислить резерв · 2.0.0",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Исключить созданную утилиту из тестового каталога",
+            "ms": 5469,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "script_path",
+                "title": "Снять только одноразовый тестовый пакет",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Проверить видимость утилиты · removed",
+            "ms": 297,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Найти команду по ключевым словам",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "help",
+                "title": "Выбрать утилиту расчёта резерва",
+                "status": "completed"
+              }
+            ]
+          }
+        ],
+        "replies": 20
+      },
+      {
+        "sandbox": "readOnly",
+        "network": false,
+        "resumed": false,
+        "verifiedTitles": 2,
+        "cells": [
+          {
+            "caption": "Проверить видимость утилиты · reopened",
+            "ms": 562,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "help",
+                "title": "Выбрать утилиту расчёта резерва",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Найти команду по ключевым словам",
+                "status": "completed"
+              }
+            ]
+          }
+        ],
+        "replies": 2
+      }
+    ],
+    "rows": [
+      {
+        "key": "empty",
+        "want": {
+          "node": null
+        },
+        "observed": {
+          "node": null
+        },
+        "ok": true
+      },
+      {
+        "key": "before",
+        "want": [
+          null,
+          null
+        ],
+        "observed": [
+          null,
+          null
+        ],
+        "ok": true
+      },
+      {
+        "key": "install-1.0.0",
+        "want": 0,
+        "observed": 0,
+        "ok": true
+      },
+      {
+        "key": "found-1.0.0",
+        "want": [
+          [
+            "program",
+            "probe-074ba401e1",
+            "ncm-tool-074ba401e1",
+            "1.0.0",
+            "node",
+            "node/node_modules/ncm-tool-074ba401e1/calc.mjs",
+            "metadata"
+          ],
+          [
+            "program",
+            "probe-074ba401e1",
+            "ncm-tool-074ba401e1",
+            "1.0.0",
+            "node",
+            "node/node_modules/ncm-tool-074ba401e1/calc.mjs",
+            "metadata"
+          ]
+        ],
+        "observed": [
+          [
+            "program",
+            "probe-074ba401e1",
+            "ncm-tool-074ba401e1",
+            "1.0.0",
+            "node",
+            "node/node_modules/ncm-tool-074ba401e1/calc.mjs",
+            "metadata"
+          ],
+          [
+            "program",
+            "probe-074ba401e1",
+            "ncm-tool-074ba401e1",
+            "1.0.0",
+            "node",
+            "node/node_modules/ncm-tool-074ba401e1/calc.mjs",
+            "metadata"
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "key": "result-1.0.0",
+        "want": [
+          72,
+          1
+        ],
+        "observed": [
+          72,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "key": "install-2.0.0",
+        "want": 0,
+        "observed": 0,
+        "ok": true
+      },
+      {
+        "key": "found-2.0.0",
+        "want": [
+          [
+            "program",
+            "probe-074ba401e1",
+            "ncm-tool-074ba401e1",
+            "2.0.0",
+            "node",
+            "node/node_modules/ncm-tool-074ba401e1/calc.mjs",
+            "metadata"
+          ],
+          [
+            "program",
+            "probe-074ba401e1",
+            "ncm-tool-074ba401e1",
+            "2.0.0",
+            "node",
+            "node/node_modules/ncm-tool-074ba401e1/calc.mjs",
+            "metadata"
+          ]
+        ],
+        "observed": [
+          [
+            "program",
+            "probe-074ba401e1",
+            "ncm-tool-074ba401e1",
+            "2.0.0",
+            "node",
+            "node/node_modules/ncm-tool-074ba401e1/calc.mjs",
+            "metadata"
+          ],
+          [
+            "program",
+            "probe-074ba401e1",
+            "ncm-tool-074ba401e1",
+            "2.0.0",
+            "node",
+            "node/node_modules/ncm-tool-074ba401e1/calc.mjs",
+            "metadata"
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "key": "result-2.0.0",
+        "want": [
+          72,
+          2
+        ],
+        "observed": [
+          72,
+          2
+        ],
+        "ok": true
+      },
+      {
+        "key": "uninstall",
+        "want": [
+          0,
+          false
+        ],
+        "observed": [
+          0,
+          false
+        ],
+        "ok": true
+      },
+      {
+        "key": "removed",
+        "want": [
+          null,
+          null
+        ],
+        "observed": [
+          null,
+          null
+        ],
+        "ok": true
+      },
+      {
+        "key": "reopened",
+        "want": [
+          null,
+          null
+        ],
+        "observed": [
+          null,
+          null
+        ],
+        "ok": true
+      }
+    ],
+    "calls": 16,
+    "shell": 0,
+    "test": "d4effdbd53e3104e1f868f6806fd80af425f4fe35e5d4d40afd464c96066ba44",
+    "inputDigests": {
+      "1.0.0": "8c73cd76b662fd05f0893d084b1b4e3e3ebfe961f8830a1e17398d851461e347",
+      "2.0.0": "91582bd51f669e1229234a636e34df9b7a449ea8ff20905f2955d172f55b66eb"
+    },
+    "accepted": true,
+    "unchanged": true
+  },
+  "locked": {
+    "version": "1.0.30",
+    "inventory": "3d64b64097f8a3c586d18f71966a3074771cbd0d01798853d8abd8383a395590",
+    "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+    "harness": "6e0f2671e4e7efe1ecda21e82493b262f39494f99163421b3cf7a633ade1937b",
+    "fixture": "08a61c59cf04390c1c576073208f755f9cbf7c622716ebacd766cc8b2a460f01",
+    "inference": false,
+    "endpoint": "loopback",
+    "speed": "standard",
+    "model": "openrouter/openrouter-free",
+    "connections": [
+      {
+        "sandbox": "workspaceWrite",
+        "network": false,
+        "resumed": false,
+        "verifiedTitles": 12,
+        "cells": [
+          {
+            "caption": "Проверить наличие пакетов и путь установщика",
+            "ms": 719,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Найти ImportExcel в powershell",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Найти decimal.js в bun",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Найти papaparse в node",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Найти openpyxl в python",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Установить papaparse 5.7.2",
+            "ms": 5797,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "script_path",
+                "title": "Установить papaparse 5.7.2",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Установить decimal.js 10.6.0",
+            "ms": 7641,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "script_path",
+                "title": "Установить decimal.js 10.6.0",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Установить openpyxl 3.1.5",
+            "ms": 10688,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "script_path",
+                "title": "Установить openpyxl 3.1.5",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Установить ImportExcel 7.8.10",
+            "ms": 2640,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "script_path",
+                "title": "Установить ImportExcel 7.8.10",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Проверить наличие пакетов и путь установщика",
+            "ms": 297,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Найти openpyxl в python",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Найти ImportExcel в powershell",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Найти decimal.js в bun",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Найти papaparse в node",
+                "status": "completed"
+              }
+            ]
+          }
+        ],
+        "replies": 12
+      },
+      {
+        "sandbox": "readOnly",
+        "network": false,
+        "resumed": false,
+        "verifiedTitles": 5,
+        "cells": [
+          {
+            "caption": "Проверить наличие пакетов и путь установщика",
+            "ms": 515,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Найти openpyxl в python",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Найти decimal.js в bun",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Найти ImportExcel в powershell",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Найти papaparse в node",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Проверить наличие пакетов и путь установщика",
+            "ms": 219,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Найти et-xmlfile в python",
+                "status": "completed"
+              }
+            ]
+          }
+        ],
+        "replies": 4
+      },
+      {
+        "sandbox": "dangerFullAccess",
+        "network": true,
+        "resumed": false,
+        "verifiedTitles": 16,
+        "cells": [
+          {
+            "caption": "Проверить наличие пакетов и путь установщика",
+            "ms": 531,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Найти openpyxl в python",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Найти ImportExcel в powershell",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Найти decimal.js в bun",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Найти papaparse в node",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Проверить четыре среды · imports",
+            "ms": 3235,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "node",
+                "title": "Извлечь строки ведомости через Papa Parse",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "bun",
+                "title": "Вычислить сумму в TypeScript без погрешности копеек",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "python",
+                "title": "Перечитать позиции из XLSX через openpyxl",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "powershell",
+                "title": "Вычислить адрес 28-го столбца через ImportExcel",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Проверить четыре среды · reuse",
+            "ms": 360,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "node",
+                "title": "Сложить количества из разобранного CSV",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "python",
+                "title": "Посчитать позиции в загруженной книге",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "bun",
+                "title": "Перевести вычисленную сумму в копейки",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "powershell",
+                "title": "Найти столбец после ZZ без нового импорта",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Проверить происхождение импортов",
+            "ms": 360,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "node",
+                "title": "Проверить экспорт CSV в Node.js",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "python",
+                "title": "Уточнить путь библиотеки XLSX",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "bun",
+                "title": "Уточнить файл библиотеки в Bun",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "powershell",
+                "title": "Узнать путь импортированного модуля Excel",
+                "status": "completed"
+              }
+            ]
+          }
+        ],
+        "replies": 8
+      },
+      {
+        "sandbox": "dangerFullAccess",
+        "network": true,
+        "resumed": false,
+        "verifiedTitles": 16,
+        "cells": [
+          {
+            "caption": "Проверить наличие пакетов и путь установщика",
+            "ms": 485,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Найти openpyxl в python",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Найти papaparse в node",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Найти decimal.js в bun",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Найти ImportExcel в powershell",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Проверить четыре среды · imports",
+            "ms": 3062,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "node",
+                "title": "Извлечь строки ведомости через Papa Parse",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "bun",
+                "title": "Вычислить сумму в TypeScript без погрешности копеек",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "python",
+                "title": "Перечитать позиции из XLSX через openpyxl",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "powershell",
+                "title": "Вычислить адрес 28-го столбца через ImportExcel",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Проверить четыре среды · reuse",
+            "ms": 328,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "node",
+                "title": "Сложить количества из разобранного CSV",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "python",
+                "title": "Посчитать позиции в загруженной книге",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "bun",
+                "title": "Перевести вычисленную сумму в копейки",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "powershell",
+                "title": "Найти столбец после ZZ без нового импорта",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Проверить происхождение импортов",
+            "ms": 297,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "node",
+                "title": "Проверить экспорт CSV в Node.js",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "python",
+                "title": "Уточнить путь библиотеки XLSX",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "bun",
+                "title": "Уточнить файл библиотеки в Bun",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "powershell",
+                "title": "Узнать путь импортированного модуля Excel",
+                "status": "completed"
+              }
+            ]
+          }
+        ],
+        "replies": 8
+      },
+      {
+        "sandbox": "dangerFullAccess",
+        "network": true,
+        "resumed": false,
+        "verifiedTitles": 4,
+        "cells": [
+          {
+            "caption": "Выбрать специализированный пакет без указания его имени",
+            "ms": 797,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "help",
+                "title": "Выбрать средство · Показать листы Excel через PowerShell",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "help",
+                "title": "Выбрать средство · Получить поля CSV с заголовками и переносами в кавычках",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "help",
+                "title": "Выбрать средство · Прочитать формулы и стили в файле XLSX",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "help",
+                "title": "Выбрать средство · Проверить в TypeScript округление сумм до копеек",
+                "status": "completed"
+              }
+            ]
+          }
+        ],
+        "replies": 2
+      }
+    ],
+    "rows": [
+      {
+        "key": "no-matching-library-before-install",
+        "want": {
+          "node": null,
+          "bun": null,
+          "python": null,
+          "powershell": null
+        },
+        "observed": {
+          "node": null,
+          "bun": null,
+          "python": null,
+          "powershell": null
+        },
+        "ok": true
+      },
+      {
+        "key": "manager-node",
+        "want": 0,
+        "observed": 0,
+        "ok": true
+      },
+      {
+        "key": "lock-cleared-node",
+        "want": false,
+        "observed": false,
+        "ok": true
+      },
+      {
+        "key": "manager-bun",
+        "want": 0,
+        "observed": 0,
+        "ok": true
+      },
+      {
+        "key": "lock-cleared-bun",
+        "want": false,
+        "observed": false,
+        "ok": true
+      },
+      {
+        "key": "manager-python",
+        "want": 0,
+        "observed": 0,
+        "ok": true
+      },
+      {
+        "key": "lock-cleared-python",
+        "want": false,
+        "observed": false,
+        "ok": true
+      },
+      {
+        "key": "manager-powershell",
+        "want": 0,
+        "observed": 0,
+        "ok": true
+      },
+      {
+        "key": "lock-cleared-powershell",
+        "want": false,
+        "observed": false,
+        "ok": true
+      },
+      {
+        "key": "same-session-catalog",
+        "want": {
+          "node": "5.7.2",
+          "bun": "10.6.0",
+          "python": "3.1.5",
+          "powershell": "7.8.10"
+        },
+        "observed": {
+          "node": "5.7.2",
+          "bun": "10.6.0",
+          "python": "3.1.5",
+          "powershell": "7.8.10"
+        },
+        "ok": true
+      },
+      {
+        "key": "reconnected-catalog",
+        "want": {
+          "node": "5.7.2",
+          "bun": "10.6.0",
+          "python": "3.1.5",
+          "powershell": "7.8.10"
+        },
+        "observed": {
+          "node": "5.7.2",
+          "bun": "10.6.0",
+          "python": "3.1.5",
+          "powershell": "7.8.10"
+        },
+        "ok": true
+      },
+      {
+        "key": "transitive-xml-dependency",
+        "want": {
+          "python": "2.0.0"
+        },
+        "observed": {
+          "python": "2.0.0"
+        },
+        "ok": true
+      },
+      {
+        "key": "fresh-versions",
+        "want": {
+          "node": "5.7.2",
+          "bun": "10.6.0",
+          "python": "3.1.5",
+          "powershell": "7.8.10"
+        },
+        "observed": {
+          "node": "5.7.2",
+          "bun": "10.6.0",
+          "python": "3.1.5",
+          "powershell": "7.8.10"
+        },
+        "ok": true
+      },
+      {
+        "key": "fresh-imports-node",
+        "want": "[2,0,\"QS2\"]",
+        "observed": "[2,0,\"QS2\"]",
+        "ok": true
+      },
+      {
+        "key": "fresh-imports-bun",
+        "want": "70.40",
+        "observed": "70.40",
+        "ok": true
+      },
+      {
+        "key": "fresh-imports-python",
+        "want": "QS2 8",
+        "observed": "QS2 8",
+        "ok": true
+      },
+      {
+        "key": "fresh-imports-powershell",
+        "want": "7.8.10/AB",
+        "observed": "7.8.10/AB",
+        "ok": true
+      },
+      {
+        "key": "fresh-reuse-node",
+        "want": "11",
+        "observed": "11",
+        "ok": true
+      },
+      {
+        "key": "fresh-reuse-bun",
+        "want": "7040",
+        "observed": "7040",
+        "ok": true
+      },
+      {
+        "key": "fresh-reuse-python",
+        "want": "11",
+        "observed": "11",
+        "ok": true
+      },
+      {
+        "key": "fresh-reuse-powershell",
+        "want": "AAA",
+        "observed": "AAA",
+        "ok": true
+      },
+      {
+        "key": "fresh-node-export",
+        "want": "function",
+        "observed": "function",
+        "ok": true
+      },
+      {
+        "key": "fresh-local-path-bun",
+        "want": true,
+        "observed": true,
+        "ok": true
+      },
+      {
+        "key": "fresh-local-path-python",
+        "want": true,
+        "observed": true,
+        "ok": true
+      },
+      {
+        "key": "fresh-local-path-powershell",
+        "want": true,
+        "observed": true,
+        "ok": true
+      },
+      {
+        "key": "reconnected-versions",
+        "want": {
+          "node": "5.7.2",
+          "bun": "10.6.0",
+          "python": "3.1.5",
+          "powershell": "7.8.10"
+        },
+        "observed": {
+          "node": "5.7.2",
+          "bun": "10.6.0",
+          "python": "3.1.5",
+          "powershell": "7.8.10"
+        },
+        "ok": true
+      },
+      {
+        "key": "reconnected-imports-node",
+        "want": "[2,0,\"QS2\"]",
+        "observed": "[2,0,\"QS2\"]",
+        "ok": true
+      },
+      {
+        "key": "reconnected-imports-bun",
+        "want": "70.40",
+        "observed": "70.40",
+        "ok": true
+      },
+      {
+        "key": "reconnected-imports-python",
+        "want": "QS2 8",
+        "observed": "QS2 8",
+        "ok": true
+      },
+      {
+        "key": "reconnected-imports-powershell",
+        "want": "7.8.10/AB",
+        "observed": "7.8.10/AB",
+        "ok": true
+      },
+      {
+        "key": "reconnected-reuse-node",
+        "want": "11",
+        "observed": "11",
+        "ok": true
+      },
+      {
+        "key": "reconnected-reuse-bun",
+        "want": "7040",
+        "observed": "7040",
+        "ok": true
+      },
+      {
+        "key": "reconnected-reuse-python",
+        "want": "11",
+        "observed": "11",
+        "ok": true
+      },
+      {
+        "key": "reconnected-reuse-powershell",
+        "want": "AAA",
+        "observed": "AAA",
+        "ok": true
+      },
+      {
+        "key": "reconnected-node-export",
+        "want": "function",
+        "observed": "function",
+        "ok": true
+      },
+      {
+        "key": "reconnected-local-path-bun",
+        "want": true,
+        "observed": true,
+        "ok": true
+      },
+      {
+        "key": "reconnected-local-path-python",
+        "want": true,
+        "observed": true,
+        "ok": true
+      },
+      {
+        "key": "reconnected-local-path-powershell",
+        "want": true,
+        "observed": true,
+        "ok": true
+      },
+      {
+        "key": "node-pinned",
+        "want": "5.7.2",
+        "observed": "5.7.2",
+        "ok": true
+      },
+      {
+        "key": "matched-locked-packages",
+        "want": [
+          [
+            "node",
+            "papaparse",
+            "5.7.2"
+          ],
+          [
+            "bun",
+            "decimal.js",
+            "10.6.0"
+          ],
+          [
+            "python",
+            "openpyxl",
+            "3.1.5"
+          ],
+          [
+            "powershell",
+            "ImportExcel",
+            "7.8.10"
+          ]
+        ],
+        "observed": [
+          [
+            "node",
+            "papaparse",
+            "5.7.2"
+          ],
+          [
+            "bun",
+            "decimal.js",
+            "10.6.0"
+          ],
+          [
+            "python",
+            "openpyxl",
+            "3.1.5"
+          ],
+          [
+            "powershell",
+            "ImportExcel",
+            "7.8.10"
+          ]
+        ],
+        "ok": true
+      }
+    ],
+    "calls": 53,
+    "shell": 0,
+    "test": "b9d8c431fa58051755d0c137661cb132e403b0573d26e2b0f4abea7b698442a2",
+    "packageTests": "c8baa520f770e418e7863432645abf6ccdf1978e7db0145ac069cfaca2575678",
+    "phase": "all",
+    "distributions": {
+      "ImportExcel": {
+        "language": "powershell",
+        "filename": "ImportExcel.7.8.10.nupkg",
+        "version": "7.8.10",
+        "sha256": "d8a1d79dc8cf10c0eea30b68b70459b3fb4cac0042fb756fcb23890671857e4c",
+        "bytes": 1138398
+      },
+      "decimal.js": {
+        "language": "bun",
+        "filename": "decimal.js-10.6.0.tgz",
+        "version": "10.6.0",
+        "sha256": "433210122e8149972f64054c54b0ce0872e5f15a3c5835aab57ff1a8e6d071b1",
+        "bytes": 69924
+      },
+      "et-xmlfile": {
+        "language": "python",
+        "filename": "et_xmlfile-2.0.0-py3-none-any.whl",
+        "version": "2.0.0",
+        "sha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+        "bytes": 18059
+      },
+      "openpyxl": {
+        "language": "python",
+        "filename": "openpyxl-3.1.5-py2.py3-none-any.whl",
+        "version": "3.1.5",
+        "sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+        "bytes": 250910
+      },
+      "papaparse": {
+        "language": "node",
+        "filename": "papaparse-5.7.2.tgz",
+        "version": "5.7.2",
+        "sha256": "06fa9b00eee7d9f606dcf1e2c1b3b3def321688f590191323b7fb96e7170241f",
+        "bytes": 138719
+      }
+    },
+    "fetch": "b548623ce8c43f1b26acf9a5b88ba6e86f3afdd6a2b0cc97e6fa569986691012",
+    "manager": "3168f35411e070b041bc566928627d035e64eb86f0309b09c723c99dc23cdb1d",
+    "accepted": true,
+    "unchanged": true
+  },
+  "unknown": {
+    "version": "1.0.30",
+    "inventory": "3d64b64097f8a3c586d18f71966a3074771cbd0d01798853d8abd8383a395590",
+    "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+    "harness": "6e0f2671e4e7efe1ecda21e82493b262f39494f99163421b3cf7a633ade1937b",
+    "fixture": "08a61c59cf04390c1c576073208f755f9cbf7c622716ebacd766cc8b2a460f01",
+    "inference": false,
+    "endpoint": "loopback",
+    "speed": "standard",
+    "model": "openrouter/openrouter-free",
+    "connections": [
+      {
+        "sandbox": "workspaceWrite",
+        "network": false,
+        "resumed": false,
+        "verifiedTitles": 20,
+        "cells": [
+          {
+            "caption": "Проверить наличие пакетов и путь установщика",
+            "ms": 469,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Найти ncma7bcbebbf4 в node",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Найти ncmc7bcbebbf4 в bun",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Найти ncme7bcbebbf4 в powershell",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Найти ncmd7bcbebbf4 в python",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Подобрать по назначению · before",
+            "ms": 297,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "help",
+                "title": "Подбор · Резерв шкафа",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "help",
+                "title": "Подбор · Прогноз закупок в TypeScript",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "help",
+                "title": "Подбор · Калибровка датчика температуры",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "help",
+                "title": "Подбор · Заполнение кабельного лотка",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Добавить модуль · Заполнение кабельного лотка",
+            "ms": 3813,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "script_path",
+                "title": "Добавить модуль · Заполнение кабельного лотка",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Добавить модуль · Прогноз закупок в TypeScript",
+            "ms": 4375,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "script_path",
+                "title": "Добавить модуль · Прогноз закупок в TypeScript",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Добавить модуль · Калибровка датчика температуры",
+            "ms": 3750,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "script_path",
+                "title": "Добавить модуль · Калибровка датчика температуры",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Добавить модуль · Резерв шкафа",
+            "ms": 1735,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "script_path",
+                "title": "Добавить модуль · Резерв шкафа",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Подобрать по назначению · warm",
+            "ms": 281,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "help",
+                "title": "Подбор · Прогноз закупок в TypeScript",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "help",
+                "title": "Подбор · Резерв шкафа",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "help",
+                "title": "Подбор · Калибровка датчика температуры",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "help",
+                "title": "Подбор · Заполнение кабельного лотка",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Проверить вычисления модулей · workspace",
+            "ms": 875,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "node",
+                "title": "Заполнение кабельного лотка",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "python",
+                "title": "Калибровка датчика температуры",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Проверить разрешение импорта в Bun · workspace",
+            "ms": 656,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "bun",
+                "title": "Проверить каталог и импорт",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Проверить допуск модуля PowerShell · workspace",
+            "ms": 1485,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "powershell",
+                "title": "Проверить политику модуля",
+                "status": "completed"
+              }
+            ]
+          }
+        ],
+        "replies": 20
+      },
+      {
+        "sandbox": "dangerFullAccess",
+        "network": true,
+        "resumed": false,
+        "verifiedTitles": 26,
+        "cells": [
+          {
+            "caption": "Подобрать по назначению · desktop",
+            "ms": 468,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "help",
+                "title": "Подбор · Резерв шкафа",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "help",
+                "title": "Подбор · Прогноз закупок в TypeScript",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "help",
+                "title": "Подбор · Калибровка датчика температуры",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "help",
+                "title": "Подбор · Заполнение кабельного лотка",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Применить все четыре модуля с правами Desktop",
+            "ms": 1125,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "node",
+                "title": "Заполнение кабельного лотка",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "python",
+                "title": "Калибровка датчика температуры",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "bun",
+                "title": "Прогноз закупок в TypeScript",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "powershell",
+                "title": "Резерв шкафа",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Проверить формулировки поиска при реальной установке",
+            "ms": 266,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Выбрать модуль по описанию · 3",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Выбрать модуль по описанию · 7",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Выбрать модуль по описанию · 2",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Выбрать модуль по описанию · 4",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Выбрать модуль по описанию · 6",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Выбрать модуль по описанию · 5",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "catalog",
+                "title": "Выбрать модуль по описанию · 1",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Выбрать четыре новых инструмента и применить их",
+            "ms": 313,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "kit",
+                "title": "Проверить версию библиотеки Code Mode",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "help",
+                "title": "Подобрать средство · Прогноз закупок в TypeScript",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "help",
+                "title": "Подобрать средство · Резерв шкафа",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "help",
+                "title": "Подобрать средство · Калибровка датчика температуры",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "help",
+                "title": "Подобрать средство · Заполнение кабельного лотка",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "python",
+                "title": "Калибровка датчика температуры",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "node",
+                "title": "Заполнение кабельного лотка",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "bun",
+                "title": "Прогноз закупок в TypeScript",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "powershell",
+                "title": "Резерв шкафа",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Остановить устаревшую ветку до запуска",
+            "ms": 203,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "kit",
+                "title": "Проверить код диспетчера перед сверкой версий",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "help",
+                "title": "Подобрать средство · Калибровка датчика температуры",
+                "status": "completed"
+              }
+            ]
+          }
+        ],
+        "replies": 10
+      },
+      {
+        "sandbox": "readOnly",
+        "network": false,
+        "resumed": false,
+        "verifiedTitles": 8,
+        "cells": [
+          {
+            "caption": "Подобрать по назначению · reconnected",
+            "ms": 438,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "help",
+                "title": "Подбор · Прогноз закупок в TypeScript",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "help",
+                "title": "Подбор · Заполнение кабельного лотка",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "help",
+                "title": "Подбор · Резерв шкафа",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "help",
+                "title": "Подбор · Калибровка датчика температуры",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Проверить вычисления модулей · read-only",
+            "ms": 735,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "node",
+                "title": "Заполнение кабельного лотка",
+                "status": "completed"
+              },
+              {
+                "tool": "js",
+                "route": "python",
+                "title": "Калибровка датчика температуры",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Проверить разрешение импорта в Bun · read-only",
+            "ms": 609,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "bun",
+                "title": "Проверить каталог и импорт",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "caption": "Проверить допуск модуля PowerShell · read-only",
+            "ms": 1640,
+            "steps": [
+              {
+                "tool": "js",
+                "route": "powershell",
+                "title": "Проверить политику модуля",
+                "status": "completed"
+              }
+            ]
+          }
+        ],
+        "replies": 8
+      }
+    ],
+    "rows": [
+      {
+        "key": "fresh-names",
+        "want": {
+          "node": null,
+          "bun": null,
+          "python": null,
+          "powershell": null
+        },
+        "observed": {
+          "node": null,
+          "bun": null,
+          "python": null,
+          "powershell": null
+        },
+        "ok": true
+      },
+      {
+        "key": "before",
+        "want": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "observed": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "ok": true
+      },
+      {
+        "key": "add-node",
+        "want": 0,
+        "observed": 0,
+        "ok": true
+      },
+      {
+        "key": "add-bun",
+        "want": 0,
+        "observed": 0,
+        "ok": true
+      },
+      {
+        "key": "add-python",
+        "want": 0,
+        "observed": 0,
+        "ok": true
+      },
+      {
+        "key": "add-powershell",
+        "want": 0,
+        "observed": 0,
+        "ok": true
+      },
+      {
+        "key": "warm-node",
+        "want": [
+          "node",
+          "ncma7bcbebbf4",
+          "1.0.0",
+          "metadata"
+        ],
+        "observed": [
+          "node",
+          "ncma7bcbebbf4",
+          "1.0.0",
+          "metadata"
+        ],
+        "ok": true
+      },
+      {
+        "key": "warm-bun",
+        "want": [
+          "bun",
+          "ncmc7bcbebbf4",
+          "1.0.0",
+          "metadata"
+        ],
+        "observed": [
+          "bun",
+          "ncmc7bcbebbf4",
+          "1.0.0",
+          "metadata"
+        ],
+        "ok": true
+      },
+      {
+        "key": "warm-python",
+        "want": [
+          "python",
+          "ncmd7bcbebbf4",
+          "1.0.0",
+          "metadata"
+        ],
+        "observed": [
+          "python",
+          "ncmd7bcbebbf4",
+          "1.0.0",
+          "metadata"
+        ],
+        "ok": true
+      },
+      {
+        "key": "warm-powershell",
+        "want": [
+          "powershell",
+          "ncme7bcbebbf4",
+          "1.0.0",
+          "metadata"
+        ],
+        "observed": [
+          "powershell",
+          "ncme7bcbebbf4",
+          "1.0.0",
+          "metadata"
+        ],
+        "ok": true
+      },
+      {
+        "key": "workspace-results",
+        "want": [
+          "40",
+          "10.0"
+        ],
+        "observed": [
+          "40",
+          "10.0"
+        ],
+        "ok": true
+      },
+      {
+        "key": "desktop-node",
+        "want": [
+          "node",
+          "ncma7bcbebbf4",
+          "1.0.0",
+          "metadata"
+        ],
+        "observed": [
+          "node",
+          "ncma7bcbebbf4",
+          "1.0.0",
+          "metadata"
+        ],
+        "ok": true
+      },
+      {
+        "key": "desktop-bun",
+        "want": [
+          "bun",
+          "ncmc7bcbebbf4",
+          "1.0.0",
+          "metadata"
+        ],
+        "observed": [
+          "bun",
+          "ncmc7bcbebbf4",
+          "1.0.0",
+          "metadata"
+        ],
+        "ok": true
+      },
+      {
+        "key": "desktop-python",
+        "want": [
+          "python",
+          "ncmd7bcbebbf4",
+          "1.0.0",
+          "metadata"
+        ],
+        "observed": [
+          "python",
+          "ncmd7bcbebbf4",
+          "1.0.0",
+          "metadata"
+        ],
+        "ok": true
+      },
+      {
+        "key": "desktop-powershell",
+        "want": [
+          "powershell",
+          "ncme7bcbebbf4",
+          "1.0.0",
+          "metadata"
+        ],
+        "observed": [
+          "powershell",
+          "ncme7bcbebbf4",
+          "1.0.0",
+          "metadata"
+        ],
+        "ok": true
+      },
+      {
+        "key": "desktop-results",
+        "want": [
+          "40",
+          "31",
+          "10.0",
+          "17"
+        ],
+        "observed": [
+          "40",
+          "31",
+          "10.0",
+          "17"
+        ],
+        "ok": true
+      },
+      {
+        "key": "model-lookups",
+        "want": [
+          [
+            "node",
+            "ncma7bcbebbf4",
+            "1.0.0"
+          ],
+          [
+            "bun",
+            "ncmc7bcbebbf4",
+            "1.0.0"
+          ],
+          [
+            "python",
+            "ncmd7bcbebbf4",
+            "1.0.0"
+          ],
+          [
+            "powershell",
+            "ncme7bcbebbf4",
+            "1.0.0"
+          ],
+          [
+            "node",
+            "ncma7bcbebbf4",
+            "1.0.0"
+          ],
+          [
+            "bun",
+            "ncmc7bcbebbf4",
+            "1.0.0"
+          ],
+          [
+            "powershell",
+            "ncme7bcbebbf4",
+            "1.0.0"
+          ]
+        ],
+        "observed": [
+          [
+            "node",
+            "ncma7bcbebbf4",
+            "1.0.0"
+          ],
+          [
+            "bun",
+            "ncmc7bcbebbf4",
+            "1.0.0"
+          ],
+          [
+            "python",
+            "ncmd7bcbebbf4",
+            "1.0.0"
+          ],
+          [
+            "powershell",
+            "ncme7bcbebbf4",
+            "1.0.0"
+          ],
+          [
+            "node",
+            "ncma7bcbebbf4",
+            "1.0.0"
+          ],
+          [
+            "bun",
+            "ncmc7bcbebbf4",
+            "1.0.0"
+          ],
+          [
+            "powershell",
+            "ncme7bcbebbf4",
+            "1.0.0"
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "key": "dispatch",
+        "want": [
+          [
+            "node/ncma7bcbebbf4",
+            "40"
+          ],
+          [
+            "bun/ncmc7bcbebbf4",
+            "31"
+          ],
+          [
+            "python/ncmd7bcbebbf4",
+            "10.0"
+          ],
+          [
+            "powershell/ncme7bcbebbf4",
+            "17"
+          ]
+        ],
+        "observed": [
+          [
+            "node/ncma7bcbebbf4",
+            "40"
+          ],
+          [
+            "bun/ncmc7bcbebbf4",
+            "31"
+          ],
+          [
+            "python/ncmd7bcbebbf4",
+            "10.0"
+          ],
+          [
+            "powershell/ncme7bcbebbf4",
+            "17"
+          ]
+        ],
+        "ok": true
+      },
+      {
+        "key": "branches",
+        "want": 4,
+        "observed": 4,
+        "ok": true
+      },
+      {
+        "key": "stale",
+        "want": [
+          true,
+          0
+        ],
+        "observed": [
+          true,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "key": "reconnected-node",
+        "want": [
+          "node",
+          "ncma7bcbebbf4",
+          "1.0.0",
+          "metadata"
+        ],
+        "observed": [
+          "node",
+          "ncma7bcbebbf4",
+          "1.0.0",
+          "metadata"
+        ],
+        "ok": true
+      },
+      {
+        "key": "reconnected-bun",
+        "want": [
+          "bun",
+          "ncmc7bcbebbf4",
+          "1.0.0",
+          "metadata"
+        ],
+        "observed": [
+          "bun",
+          "ncmc7bcbebbf4",
+          "1.0.0",
+          "metadata"
+        ],
+        "ok": true
+      },
+      {
+        "key": "reconnected-python",
+        "want": [
+          "python",
+          "ncmd7bcbebbf4",
+          "1.0.0",
+          "metadata"
+        ],
+        "observed": [
+          "python",
+          "ncmd7bcbebbf4",
+          "1.0.0",
+          "metadata"
+        ],
+        "ok": true
+      },
+      {
+        "key": "reconnected-powershell",
+        "want": [
+          "powershell",
+          "ncme7bcbebbf4",
+          "1.0.0",
+          "metadata"
+        ],
+        "observed": [
+          "powershell",
+          "ncme7bcbebbf4",
+          "1.0.0",
+          "metadata"
+        ],
+        "ok": true
+      },
+      {
+        "key": "read-only-results",
+        "want": [
+          "40",
+          "10.0"
+        ],
+        "observed": [
+          "40",
+          "10.0"
+        ],
+        "ok": true
+      }
+    ],
+    "calls": 54,
+    "shell": 0,
+    "test": "a9e6b865f1c9eb647aaf24047fc136c1e2c54fa787961aacaeca0abc485c4889",
+    "archives": {
+      "ncma7bcbebbf4": "e9f762a766d0d74430aab8f90306e6618d4f50070b9f8c9093ba0f7fa58b6a98",
+      "ncmc7bcbebbf4": "ac8f44f1312af3cd7fa65a943fefa07ef2c181d4631f13ca1a89d2553602c81d",
+      "ncmd7bcbebbf4": "aa6d3a66574f1d66344c7e5117e008ec2b0829203fc5c37e0e34a779aba4a63f",
+      "ncme7bcbebbf4": "7a629a2feb9b8217519d353b1feef5f3bf463960b51178b0d44a4cc275dfb331"
+    },
+    "bunImports": {
+      "workspace": {
+        "observed": "31",
+        "imported": true
+      },
+      "read-only": {
+        "observed": "EPERM: unresolved",
+        "imported": false
+      }
+    },
+    "restrictedImports": {
+      "workspace": {
+        "observed": "PSSecurityException,SecurityException",
+        "imported": false
+      },
+      "read-only": {
+        "observed": "PSSecurityException,SecurityException",
+        "imported": false
+      }
+    },
+    "accepted": true,
+    "unchanged": true
+  }
+}

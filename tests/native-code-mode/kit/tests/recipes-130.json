@@ -1,0 +1,86 @@
+[
+  [
+    "fuzzy",
+    "python/rapidfuzz",
+    "Сопоставить позицию с ошибкой",
+    "from rapidfuzz import process, fuzz\nprint(process.extractOne(\"кабель мединй\",[\"кабель медный\",\"труба\",\"болт\"],scorer=fuzz.ratio)[0])",
+    "кабель медный"
+  ],
+  [
+    "grid",
+    "python/shapely",
+    "Определить площадь пересечения панелей",
+    "from shapely.geometry import Polygon\nprint(Polygon([(0,0),(4,0),(4,4),(0,4)]).intersection(Polygon([(3,2),(6,2),(6,6),(3,6)])).area)",
+    "2.0"
+  ],
+  [
+    "units",
+    "python/pint",
+    "Проверить единицы нагрузки и ошибочный размер",
+    "from pint import UnitRegistry, DimensionalityError\nu=UnitRegistry()\nload=1.5*u.kilonewton/u.meter**2\ntry:\n    load.to(\"volt\")\nexcept DimensionalityError:\n    print(int(load.to(\"pascal\").magnitude))",
+    "1500"
+  ],
+  [
+    "connect",
+    "python/networkx",
+    "Найти кратчайший путь между вводами",
+    "import networkx as nx\ng=nx.Graph()\ng.add_weighted_edges_from([(\"A\",\"B\",2),(\"B\",\"C\",5),(\"A\",\"C\",9)])\nprint(nx.shortest_path_length(g, \"A\",\"C\",weight=\"weight\"))",
+    "7"
+  ],
+  [
+    "parsexml",
+    "python/lxml",
+    "Извлечь код аппарата по XPath",
+    "from lxml import etree\ntree=etree.fromstring(b'<root><part code=\"QF7\"/></root>')\nprint(tree.xpath(\"//part[contains(@code,'QF')]/@code\")[0])",
+    "QF7"
+  ],
+  [
+    "table",
+    "python/openpyxl",
+    "Найти ячейки с формулой и заданным стилем",
+    "from openpyxl import load_workbook\nbook=load_workbook(\"sample.xlsx\", data_only=False)\nprint(\",\".join(c.coordinate for row in book.worksheets[0] for c in row if c.data_type==\"f\" and c.has_style))\nbook.close()",
+    "C2"
+  ],
+  [
+    "js",
+    "node/@babel/parser",
+    "Разобрать функции верхнего уровня",
+    "{const parser=await import('@babel/parser');\nnodeRepl.write(parser.parse(draft).program.body.filter(n=>n.type==='FunctionDeclaration').map(n=>n.id.name).join(','));}",
+    "quote,price"
+  ],
+  [
+    "csv",
+    "node/papaparse",
+    "Прочитать многострочные значения CSV",
+    "{const papa=(await import(\"papaparse\")).default;\nconst parsed=papa.parse(rawRows,{header:true});\nif(parsed.errors.length)throw Error(\"CSV\");nodeRepl.write(JSON.stringify(parsed.data.map(x=>x.name)));}",
+    "[\"QF,7\",\"Ввод\\nЗапас\",\"Клемма \\\"А\\\"\"]"
+  ],
+  [
+    "round",
+    "bun/decimal.js",
+    "Округлить позиции с точностью до копейки",
+    "{const {default:Decimal}=await import(Bun.resolveSync(\"decimal.js\",process.env.NODE_PATH));const quantity:number=9;console.log(new Decimal('1.005').toDecimalPlaces(2,Decimal.ROUND_HALF_UP).times(quantity).toFixed(2))}",
+    "9.09"
+  ],
+  [
+    "excel",
+    "powershell/ImportExcel",
+    "Проверить имена листов без Excel",
+    "Import-Module ImportExcel -ErrorAction Stop\n[Console]::WriteLine(((Get-ExcelSheetInfo -Path (Join-Path $PWD \"test.xlsx\") -ErrorAction Stop).Name -join \",\"))",
+    "Ввод,Резерв"
+  ],
+  [
+    "yaml",
+    "powershell/powershell-yaml",
+    "Прочитать номер панели из YAML",
+    "Import-Module powershell-yaml -ErrorAction Stop\n[Console]::WriteLine((ConvertFrom-Yaml 'panel: {id: QF7}').panel.id)",
+    "QF7"
+  ],
+  [
+    "basic",
+    "node",
+    "Сложить две позиции без загрузки библиотеки",
+    "nodeRepl.write(4+8)",
+    "12"
+  ]
+]

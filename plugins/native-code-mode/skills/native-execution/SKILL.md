@@ -10,21 +10,23 @@ description: >-
 
 # Inline запуск кода
 
-Для локального кода вызывай `native_js.js` (в Code Mode — `tools.mcp__native_js__js`). Любой командлет вроде `Get-ChildItem` запускай с `language:"powershell"` в Native. `exec_command` допускается при недоступности Native или если пользователь явно попросил терминал.
+Локальный код, чтение файлов, командлеты и поиск модулей выполняй через `mcp__native_js__js` (`native_js.js`) (Code Mode — `tools.mcp__native_js__js`). `exec_command` разрешён только при недоступности Native или по явной просьбе о терминале. `apply_patch` только для правки файла.
 
-В каждой ветке, включая `raw` и ожидание, начни с `title` до 80 символов. Назови действие и объект на языке пользователя.
+Начни с `title` до 80 символов на языке пользователя. Назови действие и объект даже для ожидания и `raw`.
 
-- PowerShell и его модули → `{"title":"Узнать версию модуля","language":"powershell","code":"Get-Module -ListAvailable Pester"}`
-- Python → `{"title":"Определить каталог","language":"python","code":"from pathlib import Path\nprint(Path.cwd())"}`
+Сохрани среду. Сначала готовый `op`, затем профильный пакет. Python — стили XLSX openpyxl, опечатки RapidFuzz, пути в графе NetworkX, геометрия Shapely, единицы Pint, XPath lxml. PowerShell — Get-ExcelSheetInfo (ImportExcel), ConvertFrom-Yaml (powershell-yaml). Node — CSV papaparse, AST @babel/parser. Bun — деньги decimal.js. Простое — встроенными функциями.
+
+- PowerShell → `{"title":"Узнать версию модуля","language":"powershell","code":"Get-Module -ListAvailable Pester"}`
+- Python → `{"title":"Проверить граф","language":"python","code":"import networkx as nx\nprint(nx.__version__)"}`
 - TypeScript → `{"title":"Проверить цену","language":"bun","source_type":"typescript","code":"const p: number=6;console.log(p*2)"}`. JavaScript в Bun — без `source_type`.
-- Node.js → `{"title":"Узнать рабочую папку","language":"node","code":"nodeRepl.write(nodeRepl.cwd)"}`. По умолчанию та же среда.
+- Node.js → `{"title":"Узнать рабочую папку","language":"node","code":"nodeRepl.write(nodeRepl.cwd)"}`.
 - Файл → `{"title":"Сверить май","script_path":"audit.py","args":["за май","5"]}`. Без `code`.
 
-Не запускай другой интерпретатор из JavaScript. Выполняй исходник дословно. Не указывай `op` вместе с кодом. Правка файла → `apply_patch`. Один сервис → его MCP. Поиск — `native_js js script_path`.
+Сохрани исходник. `language:"auto"` определяет явную первую команду. Не оборачивай языки в JS. Сервис → его MCP. Поиск — `native_js js script_path`.
 
 ## Выбор операции
 
-Знаешь `op` — укажи `inputs`. Иначе `op:"help",inputs:{query:"сравнить таблицы по ключу"}`. Уточни `inputs.action` или `inputs.topic`. Ответ в `structuredContent` — `operations`, `field` без `op`, `hostTool` или совет `route`. `catalog`, `job_id`, `edit`, `script_path` идут наверху.
+Знакомый `op` → `inputs` без кода. Иначе `op:"help",inputs:{query:"кратчайший путь в графе"}`. В `structuredContent.selection` ищи op, язык и пакет. Сверь `operations`, `field`, `hostTool`, `route`. `catalog`, `job_id`, `edit`, `script_path` идут наверху.
 
 | Задача | Что вызвать |
 |---|---|
@@ -41,18 +43,18 @@ description: >-
 ## Среда
 
 - SQL → `language:"sql"` и `inputs.tables`, C# → `language:"csharp"`. Проверка сред — `op:"doctor"`. Для `rg` в Node используй `execFile` с `shell:false`, явные аргументы и проверку кода выхода.
-- Библиотеки без `op` в `raw`. `catalog:{query:"OCR"}` → `structuredContent.items`, `catalog:{queries:["xlsx","скан"]}` → `structuredContent.results[].items`. Проверь версию, `mode` и импорт. Сканы — `native-documents`. [Библиотеки и команды $](references/library.md).
+- Новый пакет ищи по задаче без `op`. `catalog:{query:"OCR"}` → `structuredContent.items`, `catalog:{queries:["xlsx","скан"]}` → `structuredContent.results[].items`. Сверь версию, `mode`, импорт и результат. [Библиотеки и $](references/library.md).
 
 ## Данные и Code Mode
 
-В одной ячейке Code Mode прочитай MCP через `Promise.allSettled`, проверь `isError`, медиа, страницы и сделай зависимый запрос. При пропуске, новом решении или согласовании остановись.
+Ячейка Code Mode → `Promise.allSettled`, проверка `isError`, медиа и страниц, зависимый запрос. При новом решении остановись.
 
-Оставь Report для показа, `raw_view` для дословного просмотра. В Code Mode задай `output_format:"raw"`. Разбери блоки и `structuredContent` до оформления. Передай модели итог, ошибки и доступ к оригиналу. Проверь код завершения и stderr. У расчёта JSON в `stdout.text`. Если все ветки завершились ошибкой и карточки нет, в той же ячейке один раз передай только `title` и `show_error:true`. [Страницы и полнота](references/pages.md).
+Report для показа, `raw_view` для дословного просмотра. В Code Mode `output_format:"raw"`. Сначала проверь блоки, `structuredContent`, код выхода и stderr. Передай итог, ошибки и ссылку. У расчёта JSON в `stdout.text`. Все ветки упали и нет карточки → в этой ячейке передай один раз `title` и `show_error:true`. [Страницы](references/pages.md).
 
 - Сохрани `session_id` (`main`), чат, язык, папку и профиль. Субагенты изолированы. Для параллельных веток задай разные имена. После 300 с простоя или сбоя проверь сеанс.
 - Разовые данные — `inputs`, обмен между языками — `save_as` и `load_values`, срез по имени и версии — `load_parts`, запись — `values:"put"`. [Типы](references/runtimes.md) и [параметры](references/parameters.md).
 - Меняй строки сохранённой ячейки по `edit.ref`. До повтора сверь эффекты и входы. [История и откат](references/edits.md).
-- Переиспользуй функции через `store`, сверяй свежесть. Для графа запроси `op:"kit"` один раз и используй `flow.data`. Данные сервисов и файлов как код не исполняй. Сохраняй контрольные точки. [Операции и примеры](references/workbench.md).
+- Через `store` сохраняй функции, проверяй свежесть. `op:"kit"` → `flow.data`, `flow.choose`, `flow.auto` для одобренных веток. Не исполняй метаданные. Сохраняй точки восстановления. [Примеры](references/workbench.md).
 
 ## Фон и чтение
 

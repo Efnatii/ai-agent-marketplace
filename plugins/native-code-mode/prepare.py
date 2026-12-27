@@ -14,7 +14,7 @@ import time
 import venv
 
 ROOT=Path(__file__).resolve().parent
-RELEASE='native-5a894a63a29a009b'
+RELEASE='native-37e7d6f78ac2095c'
 RESOLVER=ROOT/'native-releases'/RELEASE/'native-codex-package.exe'
 def digest(path):
     with path.open('rb') as fd: return hashlib.file_digest(fd,'sha256').hexdigest()
@@ -95,13 +95,18 @@ def assert_no_redirect(base,path):
         current=current/bit
         if current.is_symlink() or getattr(current,'is_junction',lambda:False)() or current.resolve()!=current:
             raise ValueError(f'Native не меняет перенаправленные каталоги: {current}')
+def host_units(file):
+    """Same UTF-16 budget as path.win32.toNamespacedPath in the MCP launcher."""
+    name=str(file)
+    reserve=0 if name.startswith(('\\\\?\\','\\\\.\\')) else 6 if name.startswith('\\\\') else 4
+    return path_units(file)+reserve
 def host_files(folder):
     # Match nativeHelper in native-package-layout.mjs. Both helpers are part
     # of the release inventory. Neither the client nor PATH selects a binary.
     for source in (RESOLVER,RESOLVER.with_name('native-process-job.exe')):
         checksum=digest(source)
         dest=folder/'toolchains'/('win-'+checksum[:20])/'host.exe'
-        if path_units(dest)>252:
+        if host_units(dest)>252:
             raise ValueError('Слишком длинный путь к среде Native. Выберите более короткий путь к профилю.')
         assert_no_redirect(folder.parent.parent,dest)
         yield source,dest,checksum
