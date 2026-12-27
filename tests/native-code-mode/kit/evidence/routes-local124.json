@@ -1,0 +1,217 @@
+{
+  "inventory": "5f1f227f1e8d8fd02956ff7e0dfd54c3b5d19121d2f441c5398f0bc2294463c8",
+  "test": "357f2e9477df6bba98f98ba8d66c54000ca1d18cbc5ee59340dcd7e587a75e07",
+  "model": "openrouter/openrouter-free",
+  "speed": "standard",
+  "inference": false,
+  "probes": [
+    {
+      "calls": [],
+      "status": []
+    },
+    {
+      "calls": [
+        "help",
+        "help",
+        "help",
+        "help"
+      ],
+      "status": [
+        "completed",
+        "completed",
+        "completed",
+        "completed"
+      ]
+    },
+    {
+      "calls": [
+        "help",
+        "help",
+        "help",
+        "help"
+      ],
+      "status": [
+        "completed",
+        "completed",
+        "completed",
+        "completed"
+      ]
+    },
+    {
+      "calls": [
+        "help",
+        "help",
+        "help",
+        "help"
+      ],
+      "status": [
+        "completed",
+        "completed",
+        "completed",
+        "completed"
+      ]
+    },
+    {
+      "calls": [
+        "help"
+      ],
+      "status": [
+        "completed"
+      ]
+    },
+    {
+      "calls": [
+        "help",
+        "help",
+        "help",
+        "python",
+        "powershell",
+        "edit",
+        "edit"
+      ],
+      "status": [
+        "completed",
+        "completed",
+        "completed",
+        "completed",
+        "completed",
+        "completed",
+        "completed"
+      ]
+    }
+  ],
+  "prompts": [
+    "сравнить две таблицы Excel изменения по ключу артикул",
+    "прочитать страницы pdf извлечь текст документа",
+    "проверить полноту ведомости сверить позиции и единицы",
+    "найти проверенный рецепт продолжить расчёт",
+    "сохранить данные передать из Python в Node.js",
+    "дочитать вывод фонового запуска",
+    "проверить установленные интерпретаторы",
+    "PowerShell Get-Content",
+    "выполнить TypeScript в Bun",
+    "сравнить изменения двух редакций документа",
+    "изменить строки кода ячейки",
+    "фоновая задача ожидание нескольких запусков",
+    "интерпретатор Python запустить скрипт"
+  ],
+  "ranks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "choices": [
+    {
+      "v": "1.0.24",
+      "field": null,
+      "actions": [
+        "table.diff",
+        "table.check"
+      ]
+    },
+    {
+      "v": "1.0.24",
+      "field": null,
+      "actions": [
+        "document.read"
+      ]
+    },
+    {
+      "v": "1.0.24",
+      "field": null,
+      "actions": [
+        "table.check"
+      ]
+    },
+    {
+      "v": "1.0.24",
+      "field": null,
+      "actions": [
+        "recipe.resume",
+        "recipe.search",
+        "recipe.test"
+      ]
+    },
+    {
+      "v": "1.0.24",
+      "field": "save_as",
+      "actions": []
+    },
+    {
+      "v": "1.0.24",
+      "field": "job_id",
+      "actions": []
+    },
+    {
+      "v": "1.0.24",
+      "field": null,
+      "actions": [
+        "doctor",
+        "table.check",
+        "object.info"
+      ]
+    },
+    {
+      "v": "1.0.24",
+      "field": "language",
+      "actions": []
+    },
+    {
+      "v": "1.0.24",
+      "field": "language",
+      "actions": []
+    },
+    {
+      "v": "1.0.24",
+      "field": null,
+      "actions": [
+        "document.diff"
+      ]
+    },
+    {
+      "v": "1.0.24",
+      "field": "edit",
+      "actions": []
+    },
+    {
+      "v": "1.0.24",
+      "field": "job_ids",
+      "actions": []
+    },
+    {
+      "v": "1.0.24",
+      "field": "script_path",
+      "actions": []
+    }
+  ],
+  "discovery": {
+    "count": 26,
+    "entry": 1,
+    "available": true,
+    "viaSearch": null
+  },
+  "actions": {
+    "file": "apply_patch",
+    "read": "---\nname: native-execution",
+    "ref": [
+      "42",
+      "63",
+      "42"
+    ],
+    "powershell": "language",
+    "cell": "edit"
+  },
+  "calls": 20,
+  "verified": true,
+  "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57"
+}

@@ -1,8 +1,14 @@
 # Native и Code Mode для Windows
 
-**Native 1.0.23 объединяет локальные языки, анализ документов и повторяемые расчёты.** В Codex выберите «Inline запуск кода» либо одну из команд ниже. Независимые чтения и передачу результата между MCP координирует штатный Code Mode клиента.
+**Native 1.0.24 объединяет локальные языки, анализ документов и повторяемые расчёты.** В Codex выберите «Inline запуск кода» либо одну из команд ниже. Независимые чтения и передачу результата между MCP координирует штатный Code Mode клиента.
 
-[Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture.md) · [Испытания 1.0.23](../../tests/native-code-mode/kit/docs/release-1.0.23.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md) · [Воспроизведение](verification-1.0.23.md)
+[Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture.md) · [Испытания 1.0.24](../../tests/native-code-mode/kit/docs/release-1.0.24.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md) · [Воспроизведение](verification-1.0.24.md)
+
+## Что изменилось в 1.0.24
+
+Поиск по задаче распознаёт командлеты PowerShell и отличает правку файла от замены строк в ячейке. Агент может выбрать «Inline запуск кода» автоматически. Чтобы подсказать конкретное действие, введите `$native` и выберите одну из [22 команд](../../tests/native-code-mode/kit/docs/commands.md).
+
+[Проверки 1.0.24](verification-1.0.24.md) включают подбор по 153 примерам, реальный вызов PowerShell и Python, проверку передачи инструкций и масштаба виджета. Сохранены [контрольные результаты 1.0.23](verification-1.0.23.md).
 
 ## Что изменилось в 1.0.23
 

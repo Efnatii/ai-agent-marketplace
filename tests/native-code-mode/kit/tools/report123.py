@@ -15,7 +15,14 @@ def proof(path):
 def cards(root,shots):
     q=root/'plugins/native-code-mode'
     eng=read(root/'evidence/geometry-123.json')['engine']
-    s=(q/'native-releases'/eng/'native-workbench.mjs').read_text(encoding='utf-8')
+    file=q/'native-releases'/eng/'native-workbench.mjs'
+    if not file.exists():
+        import sys
+        sys.path.insert(0,str(root/'tests'))
+        import snapshot123
+        name=file.relative_to(root).as_posix()
+        file=snapshot123.resolve(name,snapshot123.previous(root)[name],root)
+    s=file.read_text(encoding='utf-8')
     ops=dict(re.findall(r"^  '?([\w.]+)'?:'([^'\n]+)',\s*$",s.split('const topics={',1)[1].split('};',1)[0],re.M))
     skills={}
     for path in sorted((q/'skills').glob('*/agents/openai.yaml')):
