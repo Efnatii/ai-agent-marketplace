@@ -1,0 +1,616 @@
+{
+ "planned": 48,
+ "previous": "24bc3ce4297b0d47c31465c2d4738bfdcd7e13dbeb8ed84ba1647a5736957035",
+ "inventory": "89e1a6488e991806da36164ad0dc1c4ec9c0504e18a5b42f61d4e277d3cc3512",
+ "inference": false,
+ "test": "b828ac6dce152868da56be90786d54ac5d53de0f17aee36d24a1672f532eb7dd",
+ "catalogTest": "99f3e22fcdc90951ddfce5dc0c1e7f21d8877270e4c1bd8d4e8b0f927f432472",
+ "node": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+ "baseline": "a8507ccf966b4d2c8715da0caade472b52ba47f6529e55cf7d354e4b6fe075b9",
+ "schema": "9056588ce82ed0ea6178362cfa13318ec2613cef35bb2ad9c92dba40356040ac",
+ "priorSchema": "9056588ce82ed0ea6178362cfa13318ec2613cef35bb2ad9c92dba40356040ac",
+ "coverage": {
+  "version": "1.0.27",
+  "topics": [
+   "help",
+   "api",
+   "kit",
+   "profile",
+   "doctor",
+   "query",
+   "table",
+   "calc",
+   "object",
+   "snapshot",
+   "document",
+   "index",
+   "engineering",
+   "recipe",
+   "checkpoint",
+   "view"
+  ],
+  "actions": [
+   "api",
+   "calc.page",
+   "calc.total",
+   "calc.update",
+   "checkpoint.get",
+   "checkpoint.put",
+   "doctor",
+   "document.diff",
+   "document.read",
+   "document.verify",
+   "engineering.check",
+   "help",
+   "index.impact",
+   "index.search",
+   "index.source",
+   "index.update",
+   "kit",
+   "object.fork",
+   "object.info",
+   "object.list",
+   "object.page",
+   "object.put",
+   "object.read",
+   "object.restore",
+   "object.trace",
+   "profile",
+   "query",
+   "recipe.export",
+   "recipe.impact",
+   "recipe.import",
+   "recipe.parameters",
+   "recipe.plan",
+   "recipe.resume",
+   "recipe.run",
+   "recipe.save",
+   "recipe.search",
+   "recipe.test",
+   "snapshot.load",
+   "snapshot.save",
+   "snapshot.unwatch",
+   "snapshot.watch",
+   "table.check",
+   "table.diff",
+   "table.page",
+   "table.write",
+   "view"
+  ],
+  "early": 3,
+  "rejected": 7
+ },
+ "rows": [
+  {
+   "prompt": "Прочитай из текущей папки документ sample.xlsx, извлеки его содержимое для анализа.",
+   "expected": "document.read",
+   "old": [
+    "document.read",
+    "object.read"
+   ],
+   "new": [
+    "document.read"
+   ]
+  },
+  {
+   "prompt": "Сравни два списка по ключу item и найди изменения количества. До [{\"item\":\"QF1\",\"qty\":0},{\"item\":\"KM2\",\"qty\":3}]. После [{\"item\":\"KM2\",\"qty\":3},{\"item\":\"QF1\",\"qty\":4}].",
+   "expected": "table.diff",
+   "old": [
+    "table.diff",
+    "document.diff"
+   ],
+   "new": [
+    "table.diff",
+    "document.diff"
+   ]
+  },
+  {
+   "prompt": "Найди сохранённый рецепт по фразе «сумму ведомости». Ничего не запускай.",
+   "expected": "recipe.search",
+   "old": [
+    "recipe.save",
+    "recipe.search",
+    "index.search"
+   ],
+   "new": [
+    "recipe.search"
+   ]
+  },
+  {
+   "prompt": "Проверь как таблицу [{\"item\":\"QF1\",\"qty\":0},{\"item\":\"KM2\",\"qty\":0}]. Нужно две строки, уникальные item и контрольная сумма qty равна нулю. Ноль допустим.",
+   "expected": "table.check",
+   "old": [
+    "table.page",
+    "table.check",
+    "calc.page"
+   ],
+   "new": [
+    "table.check",
+    "table.page",
+    "calc.page"
+   ]
+  },
+  {
+   "prompt": "Поищи среди установленных библиотек по запросу «OCR». Пока ничего не устанавливай.",
+   "expected": "catalog",
+   "old": [
+    "catalog"
+   ],
+   "new": [
+    "catalog"
+   ]
+  },
+  {
+   "prompt": "Покажи статистику времени и расхода вызовов нынешнего подключения.",
+   "expected": "profile",
+   "old": [
+    "kit",
+    "profile"
+   ],
+   "new": [
+    "profile"
+   ]
+  },
+  {
+   "prompt": "Найди сохраненный рецепт для проверки ведомости",
+   "expected": "recipe.search",
+   "old": [
+    "table.check",
+    "recipe.save",
+    "recipe.search"
+   ],
+   "new": [
+    "recipe.search",
+    "table.check",
+    "recipe.test"
+   ]
+  },
+  {
+   "prompt": "Поищи записанный рецепт по названию",
+   "expected": "recipe.search",
+   "old": [
+    "recipe.save"
+   ],
+   "new": [
+    "recipe.search"
+   ]
+  },
+  {
+   "prompt": "Покажи список сохранённых рецептов",
+   "expected": "recipe.search",
+   "old": [
+    "recipe.save",
+    "recipe.search"
+   ],
+   "new": [
+    "recipe.search"
+   ]
+  },
+  {
+   "prompt": "Find a saved recipe by name",
+   "expected": "recipe.search",
+   "old": [
+    "recipe.save",
+    "recipe.search"
+   ],
+   "new": [
+    "recipe.search"
+   ]
+  },
+  {
+   "prompt": "Сохрани новый рецепт расчёта",
+   "expected": "recipe.save",
+   "old": [
+    "recipe.save",
+    "object.put"
+   ],
+   "new": [
+    "recipe.save",
+    "object.put"
+   ]
+  },
+  {
+   "prompt": "Записать рецепт в хранилище",
+   "expected": "recipe.save",
+   "old": [
+    "recipe.save"
+   ],
+   "new": [
+    "recipe.save"
+   ]
+  },
+  {
+   "prompt": "Save a recipe",
+   "expected": "recipe.save",
+   "old": [
+    "recipe.save"
+   ],
+   "new": [
+    "recipe.save"
+   ]
+  },
+  {
+   "prompt": "Проверь сохранённый рецепт на контрольных примерах",
+   "expected": "recipe.test",
+   "old": [
+    "recipe.save",
+    "recipe.test",
+    "checkpoint.put"
+   ],
+   "new": [
+    "recipe.test",
+    "checkpoint.put"
+   ]
+  },
+  {
+   "prompt": "Выполни сохранённый рецепт",
+   "expected": "recipe.run",
+   "old": [
+    "recipe.save",
+    "recipe.run"
+   ],
+   "new": [
+    "recipe.run"
+   ]
+  },
+  {
+   "prompt": "Run a saved recipe",
+   "expected": "recipe.run",
+   "old": [
+    "recipe.save",
+    "recipe.run"
+   ],
+   "new": [
+    "recipe.run"
+   ]
+  },
+  {
+   "prompt": "Возобнови сохранённый рецепт",
+   "expected": "recipe.resume",
+   "old": [
+    "recipe.resume",
+    "recipe.save"
+   ],
+   "new": [
+    "recipe.resume"
+   ]
+  },
+  {
+   "prompt": "Покажи план сохранённого рецепта",
+   "expected": "recipe.plan",
+   "old": [
+    "recipe.save",
+    "recipe.plan"
+   ],
+   "new": [
+    "recipe.plan"
+   ]
+  },
+  {
+   "prompt": "Экспортируй сохранённый рецепт",
+   "expected": "recipe.export",
+   "old": [
+    "recipe.save",
+    "recipe.export"
+   ],
+   "new": [
+    "recipe.export"
+   ]
+  },
+  {
+   "prompt": "Импортировать пакет рецепта",
+   "expected": "recipe.import",
+   "old": [
+    "recipe.import"
+   ],
+   "new": [
+    "recipe.import"
+   ]
+  },
+  {
+   "prompt": "Проверь уникальность строк таблицы",
+   "expected": "table.check",
+   "old": [
+    "table.page",
+    "table.check"
+   ],
+   "new": [
+    "table.check",
+    "table.page"
+   ]
+  },
+  {
+   "prompt": "Найди дубликаты в строках таблицы",
+   "expected": "table.check",
+   "old": [
+    "table.page",
+    "table.check"
+   ],
+   "new": [
+    "table.check",
+    "table.page"
+   ]
+  },
+  {
+   "prompt": "В таблице должны быть уникальные артикулы и нулевой итог",
+   "expected": "table.check",
+   "old": [
+    "calc.total"
+   ],
+   "new": [
+    "table.check",
+    "calc.total"
+   ]
+  },
+  {
+   "prompt": "Проверь строки таблицы, в них возможны пропуски",
+   "expected": "table.check",
+   "old": [
+    "table.check",
+    "table.page"
+   ],
+   "new": [
+    "table.check",
+    "table.page"
+   ]
+  },
+  {
+   "prompt": "Check table rows for duplicate keys",
+   "expected": "table.check",
+   "old": [
+    "table.check"
+   ],
+   "new": [
+    "table.check",
+    "table.page"
+   ]
+  },
+  {
+   "prompt": "Открой строки таблицы по ссылке ref",
+   "expected": "table.page",
+   "old": [
+    "table.page"
+   ],
+   "new": [
+    "table.page"
+   ]
+  },
+  {
+   "prompt": "Покажи следующие 10 строк сохранённой таблицы",
+   "expected": "table.page",
+   "old": [
+    "table.page"
+   ],
+   "new": [
+    "table.page"
+   ]
+  },
+  {
+   "prompt": "Read table rows by ref",
+   "expected": "table.page",
+   "old": [
+    "object.read",
+    "table.page"
+   ],
+   "new": [
+    "table.page"
+   ]
+  },
+  {
+   "prompt": "Сравни две таблицы по ключу item",
+   "expected": "table.diff",
+   "old": [
+    "table.diff",
+    "table.check"
+   ],
+   "new": [
+    "table.diff",
+    "table.check"
+   ]
+  },
+  {
+   "prompt": "Сравнить строки таблиц по уникальному ключу",
+   "expected": "table.diff",
+   "old": [
+    "table.diff",
+    "table.page",
+    "table.check"
+   ],
+   "new": [
+    "table.diff",
+    "table.check",
+    "table.page"
+   ]
+  },
+  {
+   "prompt": "Сохранить таблицу в Parquet",
+   "expected": "table.write",
+   "old": [
+    "table.write",
+    "table.page"
+   ],
+   "new": [
+    "table.write",
+    "table.page"
+   ]
+  },
+  {
+   "prompt": "Прочитай файл report.xlsx",
+   "expected": "document.read",
+   "old": [
+    "object.read",
+    "table.page"
+   ],
+   "new": [
+    "document.read"
+   ]
+  },
+  {
+   "prompt": "Извлеки данные из документа PDF",
+   "expected": "document.read",
+   "old": [
+    "document.read"
+   ],
+   "new": [
+    "document.read"
+   ]
+  },
+  {
+   "prompt": "Прочти таблицу из файла ведомость.xlsx",
+   "expected": "document.read",
+   "old": [
+    "table.page"
+   ],
+   "new": [
+    "document.read",
+    "table.page"
+   ]
+  },
+  {
+   "prompt": "Read the file bill.xlsx",
+   "expected": "document.read",
+   "old": [
+    "object.read",
+    "table.page"
+   ],
+   "new": [
+    "document.read"
+   ]
+  },
+  {
+   "prompt": "Покажи статистику вызовов подключения",
+   "expected": "profile",
+   "old": [
+    "kit"
+   ],
+   "new": [
+    "profile",
+    "kit"
+   ]
+  },
+  {
+   "prompt": "Сколько времени ушло на вызовы?",
+   "expected": "profile",
+   "old": [
+    "kit"
+   ],
+   "new": [
+    "profile"
+   ]
+  },
+  {
+   "prompt": "Оцени задержки вызовов и расход токенов",
+   "expected": "profile",
+   "old": [
+    "profile"
+   ],
+   "new": [
+    "profile"
+   ]
+  },
+  {
+   "prompt": "Затраты времени на вызовы",
+   "expected": "profile",
+   "old": [
+    "kit",
+    "profile"
+   ],
+   "new": [
+    "profile"
+   ]
+  },
+  {
+   "prompt": "Профиль вызовов за этот сеанс",
+   "expected": "profile",
+   "old": [
+    "kit",
+    "profile"
+   ],
+   "new": [
+    "profile"
+   ]
+  },
+  {
+   "prompt": "Show call latency and token usage",
+   "expected": "profile",
+   "old": [
+    "profile"
+   ],
+   "new": [
+    "profile"
+   ]
+  },
+  {
+   "prompt": "Пакет зависимых вызовов в Code Mode",
+   "expected": "kit",
+   "old": [
+    "kit"
+   ],
+   "new": [
+    "kit"
+   ]
+  },
+  {
+   "prompt": "Построить граф вызовов Code Mode",
+   "expected": "kit",
+   "old": [
+    "kit"
+   ],
+   "new": [
+    "kit"
+   ]
+  },
+  {
+   "prompt": "Показать график времени в виджете",
+   "expected": "view",
+   "old": [
+    "view"
+   ],
+   "new": [
+    "view"
+   ]
+  },
+  {
+   "prompt": "Отправить два параллельных запроса MCP",
+   "expected": "code_mode",
+   "old": [
+    "code_mode"
+   ],
+   "new": [
+    "code_mode"
+   ]
+  },
+  {
+   "prompt": "Получить запись через сервис MCP",
+   "expected": "service_mcp",
+   "old": [
+    "service_mcp"
+   ],
+   "new": [
+    "service_mcp"
+   ]
+  },
+  {
+   "prompt": "Найди строку в индексе проекта",
+   "expected": "index.search",
+   "old": [
+    "index.search",
+    "table.page"
+   ],
+   "new": [
+    "index.search",
+    "table.page"
+   ]
+  },
+  {
+   "prompt": "Замени строку в файле расчёта calc.py",
+   "expected": "apply_patch",
+   "old": [
+    "apply_patch"
+   ],
+   "new": [
+    "apply_patch"
+   ]
+  }
+ ]
+}
