@@ -1,0 +1,339 @@
+{
+ "inventory": "a5d2800ca2f2e221f112ce96e0a0cdc92d0c24eb49dcd4b6780368eb05ba5fef",
+ "suites": {
+  "architecture.mjs": {
+   "tests": 12,
+   "pass": 12,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "07292f3c27cb2fc1ade2999801dc0192b4097b530d0ffa72df0c9d8d2ffbd190",
+   "log": "0599c15f83d36e90f7cc79e8b56221d3be1a6fd338460672c7c01828099c3a80"
+  },
+  "contract.mjs": {
+   "tests": 10,
+   "pass": 10,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "37d175425e93d4a94c31dfdc55c0ced8589f2f7f2ba3681ba204f0082750d804",
+   "log": "1a6fbb7b93ef1551ccdb77f45ef6a3286accffe37f5a02e7dd46f6c40f08d5a7"
+  },
+  "node-input.mjs": {
+   "tests": 27,
+   "pass": 27,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "a6c0fd9246aa13e7028b7f13ed445c228f0089dd1569091a9118d9243c8d0edf",
+   "log": "61cd6ed61613f8501beccdfc3df92c6b951e3cf9aba10853aca42410c01a0a1b"
+  },
+  "source-edits.mjs": {
+   "tests": 12,
+   "pass": 12,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "0a925c3fd6066a6b38398011fc586c6616cb04e609607b398886f791ca281de3",
+   "log": "9e1a4b63cbfb68c1f92a1a73847c370b434e8fe7cf6a395431891971fb461266"
+  },
+  "lifecycle.mjs": {
+   "tests": 10,
+   "pass": 10,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "25fd2abbec678f0162327ef798dff916e2370cfb8e1c93a185300b4e67ea27f0",
+   "log": "18638d3cbad77a84616b1cebc9165f01d3c9af0a23650ab300d0f482a08d9295"
+  },
+  "continuations.mjs": {
+   "tests": 8,
+   "pass": 8,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "71f5a1d436815b7d1f2a4d3cfe182ceb794e3e8c6e4ec10bf4a7dd70fe12fd04",
+   "log": "44ffebd68fdf15eca4d26386e6f48442d3ee5b0bedf8e47192991bc3ec0643b6"
+  },
+  "first-failure.mjs": {
+   "tests": 7,
+   "pass": 7,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "62dffc5febcce067617b212d7bae5bd2d2b35521989730c37a2a1cd82a0a1174",
+   "log": "6281605ecc73471e4a6c53e1d51faeec7a8e9f947c03f35b0f31dc6da50ff787"
+  },
+  "efficiency.mjs": {
+   "tests": 11,
+   "pass": 11,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "d964fe83d936672eb4a9d7ff0078063e466539df6436276c3a49372a8f109ddb",
+   "log": "4b178b3b83ae1125fbabd20afaa09a87489010f4be90ba016009e5978942049d"
+  },
+  "input-reuse.mjs": {
+   "tests": 14,
+   "pass": 14,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "ce2c138ee4e5a858a18d9c6f1f9706d7ddb1f029e516007e03642b57d96931e5",
+   "log": "d1d69e664de12949c0dcdfd3622e04005aa4f46da5618236c72cd688eee9d68d"
+  },
+  "archive-accounting.mjs": {
+   "tests": 11,
+   "pass": 11,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "1d3270c63b64eace4b53fe78a2e91236b0bf654e238bc0fe3398c2024c7f5bf6",
+   "log": "c71ee39550ac353f5c8e2985ab58e11c5e552b8a98ea254a10f230e8af1359f1"
+  },
+  "source-capacity.mjs": {
+   "tests": 5,
+   "pass": 5,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "a5f3ecdd9f477a4fb9e4de0fac07eb7ef02f5abea773c8ee0790d7a3284a0e7e",
+   "log": "1e8cc727171545119f95f1950f9e7d329a0aeac3cd0311593ed25631e2a52425"
+  },
+  "value-parts.mjs": {
+   "tests": 11,
+   "pass": 11,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "5e7c52c43e95124ec5b28d417b3e9330bfb5e669b3e2606ddf6e68584f93bfa0",
+   "log": "79a4515919c678db947afdeb5870f9ed7d8330110937008b777278e05ef14cc4"
+  },
+  "batch-observation.mjs": {
+   "tests": 12,
+   "pass": 12,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "f290c61bd877a68ea2d836bf63063dfdbc00a212fb4ed645d9fd55125ec7f772",
+   "log": "3bb733621a5742190e628a4913a08d8b52690278f2d0e7da6a02bef721e32159"
+  },
+  "package-catalog.mjs": {
+   "tests": 8,
+   "pass": 8,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "23c5804b212f1c67e7bced9c4e284cb6e5bd2af31b007dfbe26e82772ae4cf86",
+   "log": "87b6ca5cb61bd5c9aa52b359b48a148113d3cc462bbade635c1f65521ea65d0b"
+  },
+  "catalog-batch.mjs": {
+   "tests": 7,
+   "pass": 7,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "113d2e335a54390b2c592ee466c1c263413ef29c293f9b702d4c901781465d2e",
+   "log": "606eb15554813664a110c0a8c246473278c8f3700adaef2dcf6dd6982b213ec4"
+  },
+  "archive-initial.mjs": {
+   "tests": 3,
+   "pass": 3,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "1755fc1abef490402dc221edd16e73f26ff2ce7d40e7deae7446be07dd8e3a36",
+   "log": "019666243f58d84837e84e88c533947afc029189db976003bfbc2aaa0cb7dc18"
+  },
+  "flow.mjs": {
+   "tests": 8,
+   "pass": 8,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "93ff753dd2c08d0eefe707bac34825b18369222822b4342d2a4e13c4f76afdf8",
+   "log": "e1d59b8ed103cc8c419906411d2b2a71f9b1a044927f36d5a6873b1e396b6a04"
+  },
+  "window_grants.mjs": {
+   "tests": 5,
+   "pass": 5,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "1710e0ae538bbdf4a46558d9285a134baaabd200d216fe1f3dfe5fd5c95f1bf8",
+   "log": "865147712267d4374287c2060bce921cc8101d878073fd86a3bab0c0efcce3cd"
+  },
+  "intent_123.mjs": {
+   "tests": 77,
+   "pass": 77,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "8f347f5b7b762f48dfd79646d06e732edec72c03b289bfcae6cd2600014ad081",
+   "log": "f1907e08f68c6571724983e0cd47fb74106fa6744f89ac1333ecaa444cc47351"
+  },
+  "intent_124.mjs": {
+   "tests": 76,
+   "pass": 76,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "4cf5cd2f6280cafb9e2f42c9f8a4d0ffa134706f795fb7f4f3290f350874774a",
+   "log": "0746944cd112bf7b1c47bff6798234ddc7336114defe257e827e6697e69893f6"
+  },
+  "intent_125.mjs": {
+   "tests": 101,
+   "pass": 101,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "043401df64439bfbcafa4862b83c06641a4eedc70c6647ee3c4fffe49d5990bc",
+   "log": "53040c2df4f31772de3998ac9475d3fdcec22a57666aa8ede18c2c0d4713891c"
+  },
+  "intent_127.mjs": {
+   "tests": 48,
+   "pass": 48,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0,
+   "file": "fafbfe589f9427de7a8e8b2b3f6e4f7a3cb4566610645228d38ee410458cbcc3",
+   "log": "ead23206010ae52c9253ab8e1aea109390e0a71731416eee0746974630b1abee"
+  }
+ },
+ "node": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+ "python": {
+  "workbench.py": {
+   "file": "8527989b7e8a792f0ca193bdb5cd7aca2994c35800360c635f631dcbd48990b1",
+   "cases": 15,
+   "log": "fcb28ae3e4516b4ec273633f5cc3564008d49de51b2a4fb85f474244bc55b980"
+  },
+  "documents_121.py": {
+   "file": "fb3e7f27577578943f37b096bd3b450096b0383f29d93d5cf9c1b77c6fee1630",
+   "cases": 9,
+   "log": "126ac6b8e2b1bb80258100537387ca302e5e443cdad9fa398d9d8f155a968bff"
+  },
+  "recipes_121.py": {
+   "file": "89455bc7cbe7487899c255647374188e52b4711e2b36a28b3c16d8bce8ac1834",
+   "cases": 8,
+   "log": "86b24a355db80855452a99557447fc25aec2d38071f7d49b0b8db7144c23e5b4"
+  }
+ },
+ "prior": {
+  "inventory": "89e1a6488e991806da36164ad0dc1c4ec9c0504e18a5b42f61d4e277d3cc3512",
+  "observed": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "evidence": "774f40830b6cc587399a46a943f5c9dd5d28d9cdc6af1c744fd7cfd600909df7",
+  "samePrompts": [
+   "сравнить две таблицы Excel изменения по ключу артикул",
+   "прочитать страницы pdf извлечь текст документа",
+   "проверить полноту ведомости сверить позиции и единицы",
+   "найти проверенный рецепт продолжить расчёт",
+   "сохранить данные передать из Python в Node.js",
+   "дочитать вывод фонового запуска",
+   "проверить установленные интерпретаторы",
+   "PowerShell Get-Content",
+   "выполнить TypeScript в Bun",
+   "сравнить изменения двух редакций документа",
+   "изменить строки кода ячейки",
+   "фоновая задача ожидание нескольких запусков",
+   "интерпретатор Python запустить скрипт"
+  ],
+  "runtime": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57"
+ },
+ "install": [
+  {
+   "action": "start",
+   "engine": "native-7ecc242cfdabdc24",
+   "entryHash": "fa44928d635fd8d82d77214691cb675cd5b05939582a7543a12976a508022dd0",
+   "sourceHash": "89e1a6488e991806da36164ad0dc1c4ec9c0504e18a5b42f61d4e277d3cc3512",
+   "registered": 1,
+   "verified": 175,
+   "version": "1.0.27"
+  },
+  {
+   "action": "upgrade",
+   "engine": "native-976b5952bb783771",
+   "entryHash": "94450bf663e64c072266e5654d46569e4056b6f8a1831f29d977a33869457df6",
+   "sourceHash": "a5d2800ca2f2e221f112ce96e0a0cdc92d0c24eb49dcd4b6780368eb05ba5fef",
+   "registered": 1,
+   "verified": 175,
+   "version": "1.0.28"
+  },
+  {
+   "action": "idempotence",
+   "engine": "native-976b5952bb783771",
+   "entryHash": "94450bf663e64c072266e5654d46569e4056b6f8a1831f29d977a33869457df6",
+   "sourceHash": "a5d2800ca2f2e221f112ce96e0a0cdc92d0c24eb49dcd4b6780368eb05ba5fef",
+   "registered": 1,
+   "verified": 175,
+   "version": "1.0.28"
+  },
+  {
+   "action": "rollback",
+   "engine": "native-7ecc242cfdabdc24",
+   "entryHash": "fa44928d635fd8d82d77214691cb675cd5b05939582a7543a12976a508022dd0",
+   "sourceHash": "89e1a6488e991806da36164ad0dc1c4ec9c0504e18a5b42f61d4e277d3cc3512",
+   "registered": 1,
+   "verified": 175,
+   "version": "1.0.27"
+  },
+  {
+   "action": "candidate",
+   "engine": "native-976b5952bb783771",
+   "entryHash": "94450bf663e64c072266e5654d46569e4056b6f8a1831f29d977a33869457df6",
+   "sourceHash": "a5d2800ca2f2e221f112ce96e0a0cdc92d0c24eb49dcd4b6780368eb05ba5fef",
+   "registered": 1,
+   "verified": 175,
+   "version": "1.0.28"
+  }
+ ],
+ "installRecord": "50ef6c4f26f423e9d92562f0341e3353e5502ff990392ae4cddacf50f451f1d8",
+ "zoom": {
+  "html": "fe94e696019c7f74a75a24e6f728845efa437ab1d53f7069b990062d19947b8b",
+  "counts": {
+   "tab-local": 72,
+   "tab-measure": 300,
+   "tab-edge": 120
+  },
+  "gaps": {
+   "75": 0.5,
+   "90": 0.100677490234375
+  },
+  "previous": "ad1af6ef83572ca37a96720b781d720b88d3f9cb11e5315fdd344fcb0098e32d"
+ }
+}
