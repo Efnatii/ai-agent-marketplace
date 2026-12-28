@@ -5,7 +5,18 @@ description: Решайте задачи КОМПАС-3D через Instant. П�
 
 # Instant AI-agentic KOMPAS-3D MCP
 
-Сначала вызови `installation_status`. В режиме `offline` работают локальные справочные источники из `sdk.sources`. Причина отключения панели и следующий шаг указаны в `binding`, `reason` и `next`. При `bundle_mismatch` проверь обе версии, чтобы не понизить установленную панель. По просьбе установить или обновить панель при закрытом КОМПАС запусти PowerShell 7 с параметрами `-NoProfile -File <корень плагина>/Setup-Instant.ps1`. Корень расположен на два уровня выше папки этого навыка. Не закрывай чужие документы. При запросе только о проверке передай `-VerifyOnly`. После регистрации переподключи плагин и проверь результат.
+Сверь `installation_status.tool_profile`. В полном профиле вызывай методы по именам ниже. В профиле `compact` Codex оставляет прямыми цели, наблюдение, CAD, поиск и все десять методов `kompas3d_*`. Для следующих методов выбери соответствующую группу. В `request` передай `method` и рядом с ним исходные аргументы. Например, `agent_memory({"request":{"method":"read_system_pin","chat_id":"…"}})`.
+
+| Группа | Значения `request.method` |
+|---|---|
+| `agent_memory` | `agent_context`, `read_system_pin`, `expert_profiles`, `read_expert`, `expert_context` |
+| `agent_edit` | `set_message_pin`, `patch_prompt`, `save_expert`, `select_expert`, `branch_chat` |
+| `asset_upload` | `begin_asset_upload`, `append_asset_chunk` |
+| `cad_programs` | `cad_find_programs`, `cad_read_program`, `recipe_catalog`, `recipe_version` |
+| `cad_edit_program` | `cad_save_program`, `publish_recipe`, `save_pipeline_code`, `update_recipe_inputs` |
+| `cad_execute_program` | `cad_run_program`, `run_recipe`, `rerun_code_cell` |
+
+Сначала вызови `installation_status`. В режиме `offline` работают локальные справочные источники из `sdk.sources`. Причина отключения панели и следующий шаг указаны в `binding`, `reason` и `next`. При `bundle_mismatch` сравни `version` и `panel_version`, чтобы не понизить установленную панель. По просьбе установить или обновить панель при закрытом КОМПАС запусти PowerShell 7 с параметрами `-NoProfile -File <корень плагина>/Setup-Instant.ps1`. Корень расположен на два уровня выше папки этого навыка. Не закрывай чужие документы. При запросе только о проверке передай `-VerifyOnly`. После регистрации повтори `installation_status` в том же клиенте. Если сам клиент устарел или получен `runtime_mismatch`, переподключи Instant. Проверь `registered` и совпадение версий.
 
 В режиме `registered` вызови `instances`, затем `workspace` для нужного экземпляра. Сверь фактический документ, окно и выделение. Устаревшая запись о сеансе не доказывает активность КОМПАС. Для первого подключения инженер выбирает «Приложения → Instant AI-agentic KOMPAS-3D MCP».
 

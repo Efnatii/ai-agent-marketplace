@@ -43,5 +43,5 @@ Set-InstantKnowledgeSource $root $source $projects
     Reference = $result.Reference
     Backup = $result.Backup
     KitBackup = $result.KompasKit.Backup
-    Next = 'Переподключите Instant в MCP-клиенте. Запустите приложение Instant из меню КОМПАС.'
+    Next = 'Проверьте installation_status. Если версия клиента устарела, переподключите Instant. Откройте Instant в меню КОМПАС.'
 }

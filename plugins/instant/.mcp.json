@@ -7,7 +7,8 @@
         "-NoProfile",
         "-NonInteractive",
         "-File",
-        "./Start-Instant.ps1"
+        "./Start-Instant.ps1",
+        "-CompactTools"
       ],
       "cwd": ".",
       "env_vars": [
