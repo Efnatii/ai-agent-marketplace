@@ -69,12 +69,48 @@ def card_candidates(m,drive,goals):
             ('price' not in goals or 'price' in m['lib'][k])]
 
 
+def mechanism_limits(m,wire):
+    """Separate repeated drives in each protected output's actual upstream cone.
+
+    Follow both shared supplies and coils driven by earlier outputs. Never infer
+    a requirement for other, unrelated consumers of the same binary input.
+    """
+    parents=defaultdict(set)
+    for name,source in wire.get('feeds',{}).items():
+        parents[name].add(source)
+    for pole in wire['contacts']:
+        if pole['drive'] in m['functions']:
+            parents[pole['owner']].add(pole['drive'])
+    rules=[]
+    for guard in m.get('guards',()):
+        if guard['fault']!='mechanism':
+            continue
+        pending=[guard['output']]
+        upstream=set()
+        while pending:
+            name=pending.pop()
+            if name not in upstream:
+                upstream.add(name)
+                pending.extend(parents[name]-upstream)
+        ids=sorted(p['id'] for p in wire['contacts']
+                   if p['owner'] in upstream and p['drive']==guard['input'])
+        rules.append(dict(ref=guard['ref'],drive=guard['input'],output=guard['output'],contacts=ids))
+    return rules
+
+
+def full_separation(m,separate):
+    """A user- or hardware-imposed restriction always applies to the entire signal."""
+    return (set(separate)|set(m['options'].get('separate',()))|
+            {a['signal'] for a in m['hardware'] if a['separate']})
+
+
 def resource_input(m,wire,plan,omit=()):
     """The solver depends on required contacts and resources, not delay settings."""
     cp=m['options']
     relevant=sorted({c['drive'] for c in wire['contacts']})
     parts={s:card_candidates(m,s,plan['goals']) for s in relevant}
-    return dict(wire=wire,goals=plan['goals'],separate=sorted(set(plan['separate'])&set(relevant)),
+    return dict(wire=wire,goals=plan['goals'],separate=sorted(full_separation(m,plan['separate'])&set(relevant)),
+                mechanism_limits=mechanism_limits(m,wire),
                 per=cp['max_per_signal'],codes=parts,
                 width_mm=min(m['supply']['width_mm'],cp['width_mm']),
                 cards={k:{f:v for f,v in m['lib'][k].items()if f in
@@ -105,6 +141,12 @@ def allocate(config):
         top=min(config['per'],len(requests))
         if drive in sep and len(requests)>top:
             return blocked('separation_limit',drive=drive,needed=len(requests),available=top)
+        protected={tuple(rule['contacts']) for rule in config.get('mechanism_limits',())
+                   if rule['drive']==drive and len(rule['contacts'])>1}
+        for refs in sorted(protected):
+            if len(refs)>top:
+                return blocked('separation_limit',drive=drive,needed=len(refs),available=top,
+                               protected=list(refs))
         for slot in range(top):
             ids=[]
             for number,code in enumerate(codes):
@@ -135,6 +177,11 @@ def allocate(config):
                 s.constraint({**occupied,x:-1},low=0)
                 if drive in sep:
                     s.constraint({**occupied,x:-1},high=0)
+                else:
+                    for refs in sorted(protected):
+                        same={y:1 for y in occupied if usage[y][0] in refs}
+                        if same:
+                            s.constraint({**same,x:-1},high=0)
                 if s.size>30000:
                     return blocked('size_limit',drive=drive)
             s.constraint({j:1 for j in ids},high=1)
@@ -194,6 +241,7 @@ def allocate(config):
 
 def audit(net,m,separate=()):
     """Read back contact group number, physical common and its selected throw."""
+    separate=full_separation(m,separate)
     for out,src in net.get('feeds',{}).items():
         ensure(out in m['order'] and src in m['order'] and m['order'].index(src)<m['order'].index(out),
                'Некорректная общая ветвь')
@@ -232,9 +280,17 @@ def audit(net,m,separate=()):
         ensure(dev['coil']==[feed,'0V'],'Потеря источника или возврата '+ref)
         if drive in separate:
             ensure(len(allocated[ref])==1,'Общий механизм в независимых каналах')
+    protected=mechanism_limits(m,net)
+    for rule in protected:
+        refs=rule['contacts']
+        devices=[graph[contact]['relay'] for contact in refs]
+        ensure(len(set(devices))==len(refs),
+               'Общий механизм в защищённой цепи '+rule['ref']+' → '+rule['output'])
+        rule['relays']=devices
     count=Counter(d['drive']for d in net['devices'].values())
     ensure(all(q<=m['options']['max_per_signal']for q in count.values()),'Превышен лимит аппаратов')
     width=sum(m['lib'][d['code']]['mm']for d in net['devices'].values())
     ensure(width<=min(m['options']['width_mm'],m['supply']['width_mm'])+1.e-7,'Превышено место')
-    return dict(checked=len(claims),devices=len(count) and len(net['devices']),independent=sorted(set(separate)),
+    return dict(checked=len(claims),devices=len(count) and len(net['devices']),independent=sorted(separate),
+                protected=protected,
                 shared=[k for k,d in net['devices'].items()if len({graph[q]['owner'] for q in d['uses']})>1])

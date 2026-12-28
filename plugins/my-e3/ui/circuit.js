@@ -15,6 +15,7 @@ function overviewPanel(){
   lead+=`<div class="keyline"><span>Входы / выходы</span><b>${D.inputs.length} / ${D.order.length}</b></div>`+
         kv('Состояния',d.continuity.normal.length)+kv('Одиночные отказы',fmt(d.continuity.tests))+
         `<p class="sub">${H(w)}</p>`;
+  if(q.audit?.protected?.length)lead+=button('go','faults','Какие контакты разделены','link');
   if(q.issues.length)lead+=flag(cause(q.issues[0]),'danger');
   if(q.margin_us===0)lead+=flag('Граница 0 мс. Есть одновременные события. Нужна проверка разброса задержек.');
   if(q.warnings)lead+=button('go','transfer',fmt(q.warnings)+' предупреждений по времени','link');

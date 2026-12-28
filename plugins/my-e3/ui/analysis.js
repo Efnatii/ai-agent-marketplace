@@ -375,6 +375,21 @@ function electrical(){
  return split(cols(marks,card(table(['Точка','Ед.','Расчёт','По узлам','№'+row,'Итог'],rows,'table-tight'))),
    pad(info+block)+pad(`<h2>Модель цепи</h2><p>${H(x.scope)}</p>${kv('Подача и возврат',fmt(supply.feed_mohm)+' мОм')}${kv('Замкнутый контакт',fmt(supply.contact_mohm)+' мОм')}${kv('Напряжение нагрузки от',fmt(supply.min_mv/1000)+' В')}<p class="sub">Катушки и нагрузки представлены постоянными сопротивлениями, полученными из токов при 24 В. Привод задан временной моделью и отдельным входным током команды.</p>`))
 }
+function protectiveContacts(key){
+ const rule=q.audit?.protected?.find(g=>g.ref===key);
+ if(!rule||!rule.contacts.length)return '';
+ const parts=rule.contacts.map(id=>net.contacts.find(t=>t.id===id)).filter(Boolean);
+ if(!parts.length)return '';
+ const group=new Set(parts.map(t=>t.relay));
+ const branch=parts.map(t=>{
+   const more=net.contacts.filter(n=>n.relay===t.relay&&!rule.contacts.includes(n.id));
+   return '<div class="pills">'+button('el',t.id,t.relay+' · '+t.pins.join('–')+' → '+t.owner,'compact')+
+    more.map(n=>button('el',n.id,n.pins.join('–')+' → '+n.owner,'link','Другая группа того же реле')).join('')+'</div>'
+ }).join('');
+ return '<div data-protection="'+H(key)+'">'+label('Защита '+rule.output+' по '+rule.drive)+
+    kv('Контактов / механизмов',parts.length+' / '+group.size)+branch+
+    (parts.some(t=>net.devices[t.relay].uses.some(x=>!rule.contacts.includes(x)))?'<p class="sub">На одной строке показаны разные группы одного реле. При заклинивании якоря все его группы остаются в одном механическом положении.</p>':'')+'</div>'
+}
 function faults(){
  const f=d.continuity;
  const selected=f.faults.map((item,i)=>[item,i]).filter(([r])=>faultMode==='all'||faultMode==='guard'&&r.mandatory_failures.length||faultMode==='changes'&&r.deviations);
@@ -385,7 +400,7 @@ function faults(){
  const rows=selected.map(([r,i])=>tr([H(r.item),name(r),r.checked,r.deviations,r.hazards,r.missed,r.mandatory_failures.length?badge(r.mandatory_failures.join(', '),'danger'):badge('—')],'fault',i,i===fault)).join('');
  const r=f.faults[fault],cases=Object.entries(f.guards);
  let panel=cases.length?pad(`<h2>Обязательная проверка</h2>${cases.map(([k,o])=>`<div class="between">${button('req',k,k,'link')}${badge(fmt(o.violations)+' наруш. из '+fmt(o.cases),o.violations?'danger':'good')}</div>
-   <p>${H(D.history[k].text)}</p>${o.example?`<p class="code">${H(o.example.path.join(' → '))}</p>${button('rowDiagram',o.example.row,'Штатное состояние №'+o.example.row,'link')}`:''}`).join('')}`):pad('В реестре нет обязательных запретов на одиночный отказ.');
+   <p>${H(D.history[k].text)}</p>${protectiveContacts(k)}${o.example?`<p class="code">${H(o.example.path.join(' → '))}</p>${button('rowDiagram',o.example.row,'Штатное состояние №'+o.example.row,'link')}`:''}`).join('')}`):pad('В реестре нет обязательных запретов на одиночный отказ.');
  if(r){
    const sample=r.sample;
    const view=`<h2>${H(r.item)}</h2>${badge(name(r),'blue')}${kv('Отклонения',r.deviations)}${kv('Ложная выдача',r.hazards)}${kv('Нет выдачи',r.missed)}

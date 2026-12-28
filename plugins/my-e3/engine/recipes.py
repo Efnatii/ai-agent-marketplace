@@ -104,7 +104,7 @@ def requests(m,local):
                     goals=[engine]+[k for k in goals if k!=engine]
                 divided=set(opt['separate'])
                 divided.update(a['signal']for a in m['hardware'] if a['separate'])
-                divided.update(a['input'] for a in m['guards'] if a['fault']=='mechanism')
+                # Output-specific mechanism guards are applied to the emitted wiring in packing.
                 if engine=='separate':
                     targets=set(opt['focus'] or m['order'])
                     divided.update(d[1] for name,v in plan['trees'].items() if name in targets for d in f.leaves(v))
