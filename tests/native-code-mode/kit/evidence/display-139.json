@@ -1,0 +1,5317 @@
+{
+  "inventory": "d1a318d8716d8fcb0ebe86573215e69c2bd587a9044159bd2a5ffaf9e8f4e479",
+  "gutter": [
+    {
+      "zoom": 0.8,
+      "width": 428,
+      "old": -3.48,
+      "new": 1.32,
+      "before": "99fb22d4cbe9e736dfda05c1620d30dcbe154305e31cc5aa2c421b9c3825ce1e",
+      "after": "ec8279910900761360c299a65e0aaf7db4a585db726a83ecd0d6a7871785f456"
+    },
+    {
+      "zoom": 0.8,
+      "width": 910,
+      "old": -3.48,
+      "new": 1.32,
+      "before": "107b14b02fb21a2ed4c55e5053ce9edac2458e39bd602dabe903e236cc9b100f",
+      "after": "f0d8fdb3847b7989a168b800c0dd6acd8c1a2b0a7c38073737efb6c911645acc"
+    },
+    {
+      "zoom": 0.8,
+      "width": 1220,
+      "old": -3.48,
+      "new": 1.32,
+      "before": "26195c769eb37d6fb9cafbd349fbc4360952d701d689aa21486e217a2db5f065",
+      "after": "c82f12b265e7422513776c20e84a8fa928ed95e0163c3d0ab354e6bee8a6b51b"
+    },
+    {
+      "zoom": 1,
+      "width": 342,
+      "old": -4.36,
+      "new": 1.64,
+      "before": "72a1113e36664c51b4bd23222d7e495014f89727369f9176275a6348bc2d9e56",
+      "after": "ccda9a1617d2a791167dfa93f4413a2642a857b7baccc544375baf96c53ef499"
+    },
+    {
+      "zoom": 1,
+      "width": 728,
+      "old": -4.36,
+      "new": 1.64,
+      "before": "af2accab3428b8d47f97ff4579d69ef55b1115551f4ea75fddc525e464fb430a",
+      "after": "baf4fc0c73bb752975246dea36e7a22d3e9eb9dfb476a235c4354e07fc32160d"
+    },
+    {
+      "zoom": 1,
+      "width": 976,
+      "old": -4.36,
+      "new": 1.64,
+      "before": "9ae222a92ceb9f6299458be565abd7fb2438c6fd7d83590ca6cf7a7482381667",
+      "after": "3a21f07acfcbd234f76779bd70ca1a9757999a5e51fb5615ba27bc30798236f1"
+    },
+    {
+      "zoom": 1.25,
+      "width": 274,
+      "old": -5.44,
+      "new": 2.06,
+      "before": "f8eec17b7335ad1d660b94482162ba927b518118eba53c9fe52f41a2f8223624",
+      "after": "237b0551d36427471e028a8cc168b97faf0af526ea0f84784b47f6315099668c"
+    },
+    {
+      "zoom": 1.25,
+      "width": 582,
+      "old": -5.44,
+      "new": 2.06,
+      "before": "65ee1ecfc21cbad09bbfd6835dd32e8a04f895b98ec19065d03f322d5c63c147",
+      "after": "38d04f3c7ce5c38829440daac6afcc65b3ae8eccb6c3b2f35413592ed4b230ce"
+    },
+    {
+      "zoom": 1.25,
+      "width": 781,
+      "old": -5.44,
+      "new": 2.06,
+      "before": "3283ca31d42698847c6af48be3f11c3635ba09e9373877377174d3aff1ca4a64",
+      "after": "64800b5e70d2ed9e1e529f3bae234aeb1bb1318b967c52d9728131a6f926ca53"
+    },
+    {
+      "zoom": 1.5,
+      "width": 228,
+      "old": -6.53,
+      "new": 2.47,
+      "before": "decceff46ba1eae2802210e93c20dfe5a1db1ef7ecdeaa667526ba18735aa0d6",
+      "after": "f898f3d7c32aa3f6ce3a34eb997776b381044728c484234caeae906343aa2005"
+    },
+    {
+      "zoom": 1.5,
+      "width": 485,
+      "old": -6.53,
+      "new": 2.47,
+      "before": "5888a2c9eacc75be6513ac91650c9cb0a723437e5d6c0ca7d8fea486d4c3b220",
+      "after": "fc1c1d83ea444e208debc0e90c3794596de20af79ad963285bf82e79b8fe57cb"
+    },
+    {
+      "zoom": 1.5,
+      "width": 651,
+      "old": -6.53,
+      "new": 2.47,
+      "before": "672e6e043facbfef71195d382aa57b64c060009c1216e30c771e1c4926b985e6",
+      "after": "bdc78b20b59b6a917cfbd0e40805dc725dcb63192b2e2d314edf61250da3bbc0"
+    }
+  ],
+  "used": {
+    "inventory": "d1a318d8716d8fcb0ebe86573215e69c2bd587a9044159bd2a5ffaf9e8f4e479",
+    "engine": "native-9b86c1502bcd989c",
+    "priorEngine": "native-bd89da84f318e934",
+    "previous": "9e87f64d8b05c3046e21d7c5f81b4b2b03b24c037a149ab8b991cc49ce75a77a",
+    "search": "353116125277d1f6fa7645755735cd853797e6f626e83b7df788b177d703200f",
+    "changed": [
+      "plugins/native-code-mode/agent.mjs",
+      "plugins/native-code-mode/native-releases/native-bd89da84f318e934/native-raw-view.html",
+      "plugins/native-code-mode/prepare.py",
+      "plugins/native-code-mode/server.mjs"
+    ],
+    "earlierSkill": "4076e216d40133aa055fceaffbb35ae15b397e01fd186df0515712df702b21a1",
+    "proof": "07647848657d577254c4f84096a9e4a1d708ac69d7fc9a7c3bf3da0b98000dbc"
+  },
+  "widget": "1366be9b01ad3ff47ccc75a34b43912b6c440867ac21e64e51bea0061e1dd5a5",
+  "formatter": "bc11f49f163428b183e09837e75a9d066f82e6a3b488f138972caf0de4fe2686",
+  "browser": [
+    {
+      "name": "editnode-node",
+      "width": 728,
+      "theme": "dark",
+      "height": 321,
+      "language": "javascript",
+      "capture": "bedc32750e3c3da75f3c0fb23b910d4743efdec1ada725964ff89057fd04e0e9",
+      "screenshot": {
+        "file": "editnode-node-728-dark.png",
+        "digest": "43fcf33a94ac1b34f733626b38ea0a0835bcb5efd51c7194ca75a6331a81c6c2"
+      },
+      "lines": 3,
+      "tokens": 20,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "editpowershell-node",
+      "width": 728,
+      "theme": "dark",
+      "height": 321,
+      "language": "powershell",
+      "capture": "e9965c40560c791e2ad9309bf382b4a62b50faf78464b342a586f23fc05a442f",
+      "screenshot": {
+        "file": "editpowershell-node-728-dark.png",
+        "digest": "1f103d4b295a21f350374c45f020bdde5ec9feace87b396dea3c42cccfd94a84"
+      },
+      "lines": 4,
+      "tokens": 18,
+      "colors": 3,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "editpython-node",
+      "width": 728,
+      "theme": "dark",
+      "height": 284,
+      "language": "python",
+      "capture": "2a45e8f90a7e2899fd225a4ad347e00a69f7b8d48563c6b90dda60a7c4db9964",
+      "screenshot": {
+        "file": "editpython-node-728-dark.png",
+        "digest": "ecc1d04b3a3de7d3652a6f8707f4775b61749779bfa07a39edca5744e5c0cc1a"
+      },
+      "lines": 3,
+      "tokens": 8,
+      "colors": 3,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "edittypescript-node",
+      "width": 728,
+      "theme": "dark",
+      "height": 358,
+      "language": "typescript",
+      "capture": "ed28a2972c2f1dde1caff08243c39b31b60a0fb10710086a6cc6a3f9b627f853",
+      "screenshot": {
+        "file": "edittypescript-node-728-dark.png",
+        "digest": "0682feea2c081f282a28747c3b302b543cde0bf5b8bb019be219c051a8234af9"
+      },
+      "lines": 5,
+      "tokens": 32,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "multiple_raw-node",
+      "width": 728,
+      "theme": "dark",
+      "height": 433,
+      "language": "node",
+      "capture": "b51a756e759382a7ab633cffd1d569dd7a3e4b7d42843e505cb0e79f8dc92367",
+      "screenshot": {
+        "file": "multiple_raw-node-728-dark.png",
+        "digest": "efead912dba5056f36fe9b1b6de496cbef034d64b0de01f12e5ba77e34f0f765"
+      },
+      "lines": 29,
+      "tokens": 56,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "multiple_raw-python",
+      "width": 728,
+      "theme": "dark",
+      "height": 406,
+      "language": "python",
+      "capture": "b137bb5f52cd9207e01d49d52fa590504356221e915b2feb3bc4282f26db125a",
+      "screenshot": {
+        "file": "multiple_raw-python-728-dark.png",
+        "digest": "f0cd2402d7a8078822ea9078b89c0e57bfe6fc2f45f913c41482d7aa3feb1819"
+      },
+      "lines": 11,
+      "tokens": 25,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "multiple_raw-typescript",
+      "width": 728,
+      "theme": "dark",
+      "height": 313,
+      "language": "typescript",
+      "capture": "f5e64f2d887a0923d7bcda01f592ddf0f30e0075c96358290c23437fa7c38226",
+      "screenshot": {
+        "file": "multiple_raw-typescript-728-dark.png",
+        "digest": "0fddaa37da2b3bd09106791342bf72984f545675794234a2263b69a9ac992bbd"
+      },
+      "lines": 5,
+      "tokens": 21,
+      "colors": 4,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "multiple_raw_view-node",
+      "width": 728,
+      "theme": "dark",
+      "height": 433,
+      "language": "javascript",
+      "capture": "e83daa6fc0b5be6a81ee8fb18d0f0a1f0b58d68b9047f7ec727d7ebd4ab2f5f4",
+      "screenshot": {
+        "file": "multiple_raw_view-node-728-dark.png",
+        "digest": "b5ac755b60df2f9a23d97e127734ef3336b9b89c05139879f51ec245dc5894d5"
+      },
+      "lines": 29,
+      "tokens": 56,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "multiple_raw_view-python",
+      "width": 728,
+      "theme": "dark",
+      "height": 406,
+      "language": "python",
+      "capture": "6e3708da5ee2f6a3b16697a921e83468e9c1488ae29a69b0c1b232dde42ef52f",
+      "screenshot": {
+        "file": "multiple_raw_view-python-728-dark.png",
+        "digest": "f0cd2402d7a8078822ea9078b89c0e57bfe6fc2f45f913c41482d7aa3feb1819"
+      },
+      "lines": 11,
+      "tokens": 25,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "multiple_raw_view-typescript",
+      "width": 728,
+      "theme": "dark",
+      "height": 313,
+      "language": "typescript",
+      "capture": "99bcb739c5798f2bb1e59bc3bd47e84c451f4e9c0e0ab4c485e5b733fe572a22",
+      "screenshot": {
+        "file": "multiple_raw_view-typescript-728-dark.png",
+        "digest": "0fddaa37da2b3bd09106791342bf72984f545675794234a2263b69a9ac992bbd"
+      },
+      "lines": 5,
+      "tokens": 21,
+      "colors": 4,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "multiple_report-node",
+      "width": 728,
+      "theme": "dark",
+      "height": 433,
+      "language": "javascript",
+      "capture": "058ff3f472de743920f54d36d60cac4c815bbcd33717b3f7c5446175d8a77114",
+      "screenshot": {
+        "file": "multiple_report-node-728-dark.png",
+        "digest": "b7b6426435520b977f3a8fbf33f5b47f931d1c008f828361f85a1381df77906f"
+      },
+      "lines": 29,
+      "tokens": 56,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "multiple_report-python",
+      "width": 728,
+      "theme": "dark",
+      "height": 406,
+      "language": "python",
+      "capture": "0e369e97260d1a25da4b116465dc6148c2ad9a3b7543909a5697ccc200f70295",
+      "screenshot": {
+        "file": "multiple_report-python-728-dark.png",
+        "digest": "f0cd2402d7a8078822ea9078b89c0e57bfe6fc2f45f913c41482d7aa3feb1819"
+      },
+      "lines": 11,
+      "tokens": 25,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "multiple_report-typescript",
+      "width": 728,
+      "theme": "dark",
+      "height": 313,
+      "language": "typescript",
+      "capture": "86cddd55bcdca87a93ffcc9753c9df5706dec8b92bc70091babed522469bf82e",
+      "screenshot": {
+        "file": "multiple_report-typescript-728-dark.png",
+        "digest": "0fddaa37da2b3bd09106791342bf72984f545675794234a2263b69a9ac992bbd"
+      },
+      "lines": 5,
+      "tokens": 21,
+      "colors": 4,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw-bun",
+      "width": 728,
+      "theme": "dark",
+      "height": 239,
+      "language": "javascript",
+      "capture": "021168baea4ffa039a1768294ca8772019776e4b0d9fbd2e8ed9810ecf8f9360",
+      "screenshot": {
+        "file": "raw-bun-728-dark.png",
+        "digest": "20d02974eb50d93dde32b73ef94c81a67269087d80a06118e987da219315fa8d"
+      },
+      "lines": 3,
+      "tokens": 9,
+      "colors": 4,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw-node",
+      "width": 728,
+      "theme": "dark",
+      "height": 265,
+      "language": "javascript",
+      "capture": "f3adc3acbf26b526eb9d7740fd7ac1c31e8abec713536732455b1277e0c6a5d7",
+      "screenshot": {
+        "file": "raw-node-728-dark.png",
+        "digest": "dfd98301a2dccd6478bcbcf86d7f56366c6bd7128649ba1a1d11b08ba6bc90f0"
+      },
+      "lines": 3,
+      "tokens": 10,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw-powershell",
+      "width": 728,
+      "theme": "dark",
+      "height": 258,
+      "language": "powershell",
+      "capture": "f0f557acd0e6aca85239ecba903adb9097ecaf07348761b4ce0a6a8c6fad40a7",
+      "screenshot": {
+        "file": "raw-powershell-728-dark.png",
+        "digest": "657165d9f9cb8b6032d74b80076ddeab3e68d07de5d5dcd7f7734a3e3b849eef"
+      },
+      "lines": 4,
+      "tokens": 9,
+      "colors": 3,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw-python",
+      "width": 728,
+      "theme": "dark",
+      "height": 239,
+      "language": "python",
+      "capture": "f9bb5c45ec4bf5f9e1213e226ec035ede666cca4c957b314368b781d86035d21",
+      "screenshot": {
+        "file": "raw-python-728-dark.png",
+        "digest": "caf61be1d1acf68a258bb4b92054ba108ec91304d4c8b023113c50c2be1008aa"
+      },
+      "lines": 3,
+      "tokens": 4,
+      "colors": 3,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw-sql",
+      "width": 728,
+      "theme": "dark",
+      "height": 260,
+      "language": "sql",
+      "capture": "c1e388990dd9208c09f0256f0408c18c866c231227f52beb300a716f017a6db3",
+      "screenshot": {
+        "file": "raw-sql-728-dark.png",
+        "digest": "fed257a5fb22382ebb07e47d3a2f665e9e05cee8c97a06359f49c774edc182f1"
+      },
+      "lines": 3,
+      "tokens": 11,
+      "colors": 4,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw-typescript",
+      "width": 728,
+      "theme": "dark",
+      "height": 276,
+      "language": "typescript",
+      "capture": "475e2ccf4c92e5b1c70d640a75b5931684cf865e98b1226ca1fdd241c85d40b0",
+      "screenshot": {
+        "file": "raw-typescript-728-dark.png",
+        "digest": "f490bc95a34629503c782ba55fe8f235625a19f2aec3d12b34d3efba73db5522"
+      },
+      "lines": 5,
+      "tokens": 16,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw_view-bun",
+      "width": 728,
+      "theme": "dark",
+      "height": 239,
+      "language": "javascript",
+      "capture": "cd6a97f5420420f9b905d2597c23454f6e83b4703d24d9b807357706656e67b8",
+      "screenshot": {
+        "file": "raw_view-bun-728-dark.png",
+        "digest": "20d02974eb50d93dde32b73ef94c81a67269087d80a06118e987da219315fa8d"
+      },
+      "lines": 3,
+      "tokens": 9,
+      "colors": 4,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw_view-node",
+      "width": 728,
+      "theme": "dark",
+      "height": 265,
+      "language": "javascript",
+      "capture": "9e51e61396192195496fda4af7ec261504307cffac0b9c7caf861c15cd1e4373",
+      "screenshot": {
+        "file": "raw_view-node-728-dark.png",
+        "digest": "1e3a8972ff6d0984a9d427de3bcf090218fc4807a760cf56da408e3317c6425a"
+      },
+      "lines": 3,
+      "tokens": 10,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw_view-powershell",
+      "width": 728,
+      "theme": "dark",
+      "height": 258,
+      "language": "powershell",
+      "capture": "0b6935e90b1128fb1786bbe57d678a29d2d8d1174eab8f135f642dd7bd841e01",
+      "screenshot": {
+        "file": "raw_view-powershell-728-dark.png",
+        "digest": "657165d9f9cb8b6032d74b80076ddeab3e68d07de5d5dcd7f7734a3e3b849eef"
+      },
+      "lines": 4,
+      "tokens": 9,
+      "colors": 3,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw_view-python",
+      "width": 728,
+      "theme": "dark",
+      "height": 239,
+      "language": "python",
+      "capture": "48cb6e8eda4882a52486c4ed08dd6545d7e22a82ede3ba9542cd572a894e76f4",
+      "screenshot": {
+        "file": "raw_view-python-728-dark.png",
+        "digest": "caf61be1d1acf68a258bb4b92054ba108ec91304d4c8b023113c50c2be1008aa"
+      },
+      "lines": 3,
+      "tokens": 4,
+      "colors": 3,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw_view-sql",
+      "width": 728,
+      "theme": "dark",
+      "height": 260,
+      "language": "sql",
+      "capture": "8cec00af02bbb4b60bb5a20f8ceda6e207d46e7669dd39a6213bd1add0adb810",
+      "screenshot": {
+        "file": "raw_view-sql-728-dark.png",
+        "digest": "1841fa6373452c6b6cc1566e4562a3a0d6915b7ab0132de0716e122d28c4ea9f"
+      },
+      "lines": 3,
+      "tokens": 11,
+      "colors": 4,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw_view-typescript",
+      "width": 728,
+      "theme": "dark",
+      "height": 276,
+      "language": "typescript",
+      "capture": "7a77ed686fad13757e7dc4afcdfaabb78473791cf20480ac4ad42e1f9a50187c",
+      "screenshot": {
+        "file": "raw_view-typescript-728-dark.png",
+        "digest": "f490bc95a34629503c782ba55fe8f235625a19f2aec3d12b34d3efba73db5522"
+      },
+      "lines": 5,
+      "tokens": 16,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "report-bun",
+      "width": 728,
+      "theme": "dark",
+      "height": 239,
+      "language": "javascript",
+      "capture": "5f4f5b4c01ea5bb1ad75a4bb4d981ba54cec67b70446e4bd778afe8d5e11d29a",
+      "screenshot": {
+        "file": "report-bun-728-dark.png",
+        "digest": "20d02974eb50d93dde32b73ef94c81a67269087d80a06118e987da219315fa8d"
+      },
+      "lines": 3,
+      "tokens": 9,
+      "colors": 4,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "report-node",
+      "width": 728,
+      "theme": "dark",
+      "height": 228,
+      "language": "javascript",
+      "capture": "363f3f83ad85503dbe209262184315db7b86be9c3d3d6e284bac87e93b8ce640",
+      "screenshot": {
+        "file": "report-node-728-dark.png",
+        "digest": "3e2078abe57d34505d6baf0bbfddc8b83fec76d88a42d8a7b067da18ba282c00"
+      },
+      "lines": 3,
+      "tokens": 10,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "report-powershell",
+      "width": 728,
+      "theme": "dark",
+      "height": 258,
+      "language": "powershell",
+      "capture": "c3d6960eb1fb1b5484ae95de6bccf487c53b5e2397fe8a1a081f47693b5bfd8b",
+      "screenshot": {
+        "file": "report-powershell-728-dark.png",
+        "digest": "657165d9f9cb8b6032d74b80076ddeab3e68d07de5d5dcd7f7734a3e3b849eef"
+      },
+      "lines": 4,
+      "tokens": 9,
+      "colors": 3,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "report-python",
+      "width": 728,
+      "theme": "dark",
+      "height": 239,
+      "language": "python",
+      "capture": "43daf162ad8e1a79c095a2a8df7cf0d683c78ecf987be073c5e32e29fa0e6dc9",
+      "screenshot": {
+        "file": "report-python-728-dark.png",
+        "digest": "caf61be1d1acf68a258bb4b92054ba108ec91304d4c8b023113c50c2be1008aa"
+      },
+      "lines": 3,
+      "tokens": 4,
+      "colors": 3,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "report-sql",
+      "width": 728,
+      "theme": "dark",
+      "height": 260,
+      "language": "sql",
+      "capture": "1903451c7de448d5707c3831e274c0a67fe97b82078628c8dfd3f4e05155e751",
+      "screenshot": {
+        "file": "report-sql-728-dark.png",
+        "digest": "b61c027faea9a57acf2f5c7f1d4159947c053c9801bf820d7ff3292c197c1e56"
+      },
+      "lines": 3,
+      "tokens": 11,
+      "colors": 4,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "report-typescript",
+      "width": 728,
+      "theme": "dark",
+      "height": 276,
+      "language": "typescript",
+      "capture": "f9073442df956584d657240a96e695b320c2ba7b28141c13fc02249209a567f8",
+      "screenshot": {
+        "file": "report-typescript-728-dark.png",
+        "digest": "f490bc95a34629503c782ba55fe8f235625a19f2aec3d12b34d3efba73db5522"
+      },
+      "lines": 5,
+      "tokens": 16,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "editnode-node",
+      "width": 342,
+      "theme": "light",
+      "height": 358,
+      "language": "javascript",
+      "capture": "bedc32750e3c3da75f3c0fb23b910d4743efdec1ada725964ff89057fd04e0e9",
+      "screenshot": {
+        "file": "editnode-node-342-light.png",
+        "digest": "9842697d5f9c74cab338338eb90db2d8d321fecaba74fa4ddf04f610dc99d557"
+      },
+      "lines": 3,
+      "tokens": 20,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "editpowershell-node",
+      "width": 342,
+      "theme": "light",
+      "height": 321,
+      "language": "powershell",
+      "capture": "e9965c40560c791e2ad9309bf382b4a62b50faf78464b342a586f23fc05a442f",
+      "screenshot": {
+        "file": "editpowershell-node-342-light.png",
+        "digest": "43e35a66ea10c422aa4a2057be3b3caa4011dec5bc3150a200bf7aa0fbbaa9ce"
+      },
+      "lines": 4,
+      "tokens": 18,
+      "colors": 3,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "editpython-node",
+      "width": 342,
+      "theme": "light",
+      "height": 284,
+      "language": "python",
+      "capture": "2a45e8f90a7e2899fd225a4ad347e00a69f7b8d48563c6b90dda60a7c4db9964",
+      "screenshot": {
+        "file": "editpython-node-342-light.png",
+        "digest": "6b2b853aa7e6cf7479aae8e0f9ac53ece0a4d721c9f5f418bb70c65dc12e05b4"
+      },
+      "lines": 3,
+      "tokens": 8,
+      "colors": 3,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "edittypescript-node",
+      "width": 342,
+      "theme": "light",
+      "height": 358,
+      "language": "typescript",
+      "capture": "ed28a2972c2f1dde1caff08243c39b31b60a0fb10710086a6cc6a3f9b627f853",
+      "screenshot": {
+        "file": "edittypescript-node-342-light.png",
+        "digest": "7c6441bcfa7f75ad7c78580b066352b4f0ac6b3fd13de880a6df22e9b510b2ff"
+      },
+      "lines": 5,
+      "tokens": 32,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "multiple_raw-node",
+      "width": 342,
+      "theme": "light",
+      "height": 433,
+      "language": "node",
+      "capture": "b51a756e759382a7ab633cffd1d569dd7a3e4b7d42843e505cb0e79f8dc92367",
+      "screenshot": {
+        "file": "multiple_raw-node-342-light.png",
+        "digest": "ab8c4ba2607bfaf251d4c5059a0f13237d45962c20836ba160ed3eb24156dede"
+      },
+      "lines": 29,
+      "tokens": 56,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "multiple_raw-python",
+      "width": 342,
+      "theme": "light",
+      "height": 462,
+      "language": "python",
+      "capture": "b137bb5f52cd9207e01d49d52fa590504356221e915b2feb3bc4282f26db125a",
+      "screenshot": {
+        "file": "multiple_raw-python-342-light.png",
+        "digest": "282098e0fbbe84d1a40176e1c62c3e79438c513fb168e54a2beb266a0cfc601b"
+      },
+      "lines": 11,
+      "tokens": 25,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "multiple_raw-typescript",
+      "width": 342,
+      "theme": "light",
+      "height": 332,
+      "language": "typescript",
+      "capture": "f5e64f2d887a0923d7bcda01f592ddf0f30e0075c96358290c23437fa7c38226",
+      "screenshot": {
+        "file": "multiple_raw-typescript-342-light.png",
+        "digest": "201a21c3666ab4c3c154f1e99b4c9039a7d109e6c4a135a3a0d9e19c1e7c2dfe"
+      },
+      "lines": 5,
+      "tokens": 21,
+      "colors": 4,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "multiple_raw_view-node",
+      "width": 342,
+      "theme": "light",
+      "height": 433,
+      "language": "javascript",
+      "capture": "e83daa6fc0b5be6a81ee8fb18d0f0a1f0b58d68b9047f7ec727d7ebd4ab2f5f4",
+      "screenshot": {
+        "file": "multiple_raw_view-node-342-light.png",
+        "digest": "24963d119e8920db0fd66a1518c0c3a79c6bbf3d95b431f219ef5e99f614ac1f"
+      },
+      "lines": 29,
+      "tokens": 56,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "multiple_raw_view-python",
+      "width": 342,
+      "theme": "light",
+      "height": 462,
+      "language": "python",
+      "capture": "6e3708da5ee2f6a3b16697a921e83468e9c1488ae29a69b0c1b232dde42ef52f",
+      "screenshot": {
+        "file": "multiple_raw_view-python-342-light.png",
+        "digest": "282098e0fbbe84d1a40176e1c62c3e79438c513fb168e54a2beb266a0cfc601b"
+      },
+      "lines": 11,
+      "tokens": 25,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "multiple_raw_view-typescript",
+      "width": 342,
+      "theme": "light",
+      "height": 332,
+      "language": "typescript",
+      "capture": "99bcb739c5798f2bb1e59bc3bd47e84c451f4e9c0e0ab4c485e5b733fe572a22",
+      "screenshot": {
+        "file": "multiple_raw_view-typescript-342-light.png",
+        "digest": "201a21c3666ab4c3c154f1e99b4c9039a7d109e6c4a135a3a0d9e19c1e7c2dfe"
+      },
+      "lines": 5,
+      "tokens": 21,
+      "colors": 4,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "multiple_report-node",
+      "width": 342,
+      "theme": "light",
+      "height": 433,
+      "language": "javascript",
+      "capture": "058ff3f472de743920f54d36d60cac4c815bbcd33717b3f7c5446175d8a77114",
+      "screenshot": {
+        "file": "multiple_report-node-342-light.png",
+        "digest": "ddf121ec5c5b63ffa7bc17625fd2fb5496c9243f164267f27e192adf94a9c4de"
+      },
+      "lines": 29,
+      "tokens": 56,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "multiple_report-python",
+      "width": 342,
+      "theme": "light",
+      "height": 462,
+      "language": "python",
+      "capture": "0e369e97260d1a25da4b116465dc6148c2ad9a3b7543909a5697ccc200f70295",
+      "screenshot": {
+        "file": "multiple_report-python-342-light.png",
+        "digest": "282098e0fbbe84d1a40176e1c62c3e79438c513fb168e54a2beb266a0cfc601b"
+      },
+      "lines": 11,
+      "tokens": 25,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "multiple_report-typescript",
+      "width": 342,
+      "theme": "light",
+      "height": 332,
+      "language": "typescript",
+      "capture": "86cddd55bcdca87a93ffcc9753c9df5706dec8b92bc70091babed522469bf82e",
+      "screenshot": {
+        "file": "multiple_report-typescript-342-light.png",
+        "digest": "201a21c3666ab4c3c154f1e99b4c9039a7d109e6c4a135a3a0d9e19c1e7c2dfe"
+      },
+      "lines": 5,
+      "tokens": 21,
+      "colors": 4,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw-bun",
+      "width": 342,
+      "theme": "light",
+      "height": 239,
+      "language": "javascript",
+      "capture": "021168baea4ffa039a1768294ca8772019776e4b0d9fbd2e8ed9810ecf8f9360",
+      "screenshot": {
+        "file": "raw-bun-342-light.png",
+        "digest": "4963605ca51a942ded437932fd7c424aefc636aa932a21bf621d1b3a90a67726"
+      },
+      "lines": 3,
+      "tokens": 9,
+      "colors": 4,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw-node",
+      "width": 342,
+      "theme": "light",
+      "height": 303,
+      "language": "javascript",
+      "capture": "f3adc3acbf26b526eb9d7740fd7ac1c31e8abec713536732455b1277e0c6a5d7",
+      "screenshot": {
+        "file": "raw-node-342-light.png",
+        "digest": "4bcbf49a83404f464cbc437ade536e0d3366ccac5e28e3935e3dd8db48ea55d7"
+      },
+      "lines": 3,
+      "tokens": 10,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw-powershell",
+      "width": 342,
+      "theme": "light",
+      "height": 258,
+      "language": "powershell",
+      "capture": "f0f557acd0e6aca85239ecba903adb9097ecaf07348761b4ce0a6a8c6fad40a7",
+      "screenshot": {
+        "file": "raw-powershell-342-light.png",
+        "digest": "e5622c7df18bfd791d0c96c72dd03a5f7ebdaf0d89d8db5ca5a7ab6186a41a3b"
+      },
+      "lines": 4,
+      "tokens": 9,
+      "colors": 3,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw-python",
+      "width": 342,
+      "theme": "light",
+      "height": 239,
+      "language": "python",
+      "capture": "f9bb5c45ec4bf5f9e1213e226ec035ede666cca4c957b314368b781d86035d21",
+      "screenshot": {
+        "file": "raw-python-342-light.png",
+        "digest": "2dbc2ef662e43014f0e16350fbc80f18d380312fc787615e0e9cc4097a9c75ee"
+      },
+      "lines": 3,
+      "tokens": 4,
+      "colors": 3,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw-sql",
+      "width": 342,
+      "theme": "light",
+      "height": 260,
+      "language": "sql",
+      "capture": "c1e388990dd9208c09f0256f0408c18c866c231227f52beb300a716f017a6db3",
+      "screenshot": {
+        "file": "raw-sql-342-light.png",
+        "digest": "b6ca96f25f6a99cb5aca1de862d1a9a8f611ce78955678266dc5f643fc5b45ee"
+      },
+      "lines": 3,
+      "tokens": 11,
+      "colors": 4,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw-typescript",
+      "width": 342,
+      "theme": "light",
+      "height": 276,
+      "language": "typescript",
+      "capture": "475e2ccf4c92e5b1c70d640a75b5931684cf865e98b1226ca1fdd241c85d40b0",
+      "screenshot": {
+        "file": "raw-typescript-342-light.png",
+        "digest": "3b504b97437ee26a4483db15be0f89382121bcfbf503bff83ba6d3f854094cf2"
+      },
+      "lines": 5,
+      "tokens": 16,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw_view-bun",
+      "width": 342,
+      "theme": "light",
+      "height": 239,
+      "language": "javascript",
+      "capture": "cd6a97f5420420f9b905d2597c23454f6e83b4703d24d9b807357706656e67b8",
+      "screenshot": {
+        "file": "raw_view-bun-342-light.png",
+        "digest": "4963605ca51a942ded437932fd7c424aefc636aa932a21bf621d1b3a90a67726"
+      },
+      "lines": 3,
+      "tokens": 9,
+      "colors": 4,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw_view-node",
+      "width": 342,
+      "theme": "light",
+      "height": 303,
+      "language": "javascript",
+      "capture": "9e51e61396192195496fda4af7ec261504307cffac0b9c7caf861c15cd1e4373",
+      "screenshot": {
+        "file": "raw_view-node-342-light.png",
+        "digest": "1bd98db55e428b434929beedc746742b0149aa462fbb14facce8f1e5994cb481"
+      },
+      "lines": 3,
+      "tokens": 10,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw_view-powershell",
+      "width": 342,
+      "theme": "light",
+      "height": 258,
+      "language": "powershell",
+      "capture": "0b6935e90b1128fb1786bbe57d678a29d2d8d1174eab8f135f642dd7bd841e01",
+      "screenshot": {
+        "file": "raw_view-powershell-342-light.png",
+        "digest": "e5622c7df18bfd791d0c96c72dd03a5f7ebdaf0d89d8db5ca5a7ab6186a41a3b"
+      },
+      "lines": 4,
+      "tokens": 9,
+      "colors": 3,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw_view-python",
+      "width": 342,
+      "theme": "light",
+      "height": 239,
+      "language": "python",
+      "capture": "48cb6e8eda4882a52486c4ed08dd6545d7e22a82ede3ba9542cd572a894e76f4",
+      "screenshot": {
+        "file": "raw_view-python-342-light.png",
+        "digest": "2dbc2ef662e43014f0e16350fbc80f18d380312fc787615e0e9cc4097a9c75ee"
+      },
+      "lines": 3,
+      "tokens": 4,
+      "colors": 3,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw_view-sql",
+      "width": 342,
+      "theme": "light",
+      "height": 260,
+      "language": "sql",
+      "capture": "8cec00af02bbb4b60bb5a20f8ceda6e207d46e7669dd39a6213bd1add0adb810",
+      "screenshot": {
+        "file": "raw_view-sql-342-light.png",
+        "digest": "5ab00241d35bbf57838904c9035d9b6dc6d657adbd423207f6047b7c333ede57"
+      },
+      "lines": 3,
+      "tokens": 11,
+      "colors": 4,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw_view-typescript",
+      "width": 342,
+      "theme": "light",
+      "height": 276,
+      "language": "typescript",
+      "capture": "7a77ed686fad13757e7dc4afcdfaabb78473791cf20480ac4ad42e1f9a50187c",
+      "screenshot": {
+        "file": "raw_view-typescript-342-light.png",
+        "digest": "3b504b97437ee26a4483db15be0f89382121bcfbf503bff83ba6d3f854094cf2"
+      },
+      "lines": 5,
+      "tokens": 16,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "report-bun",
+      "width": 342,
+      "theme": "light",
+      "height": 239,
+      "language": "javascript",
+      "capture": "5f4f5b4c01ea5bb1ad75a4bb4d981ba54cec67b70446e4bd778afe8d5e11d29a",
+      "screenshot": {
+        "file": "report-bun-342-light.png",
+        "digest": "4963605ca51a942ded437932fd7c424aefc636aa932a21bf621d1b3a90a67726"
+      },
+      "lines": 3,
+      "tokens": 9,
+      "colors": 4,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "report-node",
+      "width": 342,
+      "theme": "light",
+      "height": 228,
+      "language": "javascript",
+      "capture": "363f3f83ad85503dbe209262184315db7b86be9c3d3d6e284bac87e93b8ce640",
+      "screenshot": {
+        "file": "report-node-342-light.png",
+        "digest": "7e7b5d75f02f06f8d71e67215946ceb05f1a406e9d6b6f261e0cb2ea15251293"
+      },
+      "lines": 3,
+      "tokens": 10,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "report-powershell",
+      "width": 342,
+      "theme": "light",
+      "height": 258,
+      "language": "powershell",
+      "capture": "c3d6960eb1fb1b5484ae95de6bccf487c53b5e2397fe8a1a081f47693b5bfd8b",
+      "screenshot": {
+        "file": "report-powershell-342-light.png",
+        "digest": "e5622c7df18bfd791d0c96c72dd03a5f7ebdaf0d89d8db5ca5a7ab6186a41a3b"
+      },
+      "lines": 4,
+      "tokens": 9,
+      "colors": 3,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "report-python",
+      "width": 342,
+      "theme": "light",
+      "height": 239,
+      "language": "python",
+      "capture": "43daf162ad8e1a79c095a2a8df7cf0d683c78ecf987be073c5e32e29fa0e6dc9",
+      "screenshot": {
+        "file": "report-python-342-light.png",
+        "digest": "2dbc2ef662e43014f0e16350fbc80f18d380312fc787615e0e9cc4097a9c75ee"
+      },
+      "lines": 3,
+      "tokens": 4,
+      "colors": 3,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "report-sql",
+      "width": 342,
+      "theme": "light",
+      "height": 260,
+      "language": "sql",
+      "capture": "1903451c7de448d5707c3831e274c0a67fe97b82078628c8dfd3f4e05155e751",
+      "screenshot": {
+        "file": "report-sql-342-light.png",
+        "digest": "e2370a09aca62fa23db355cf2c04858a030985e1c513c7b263c7f43eaff0b103"
+      },
+      "lines": 3,
+      "tokens": 11,
+      "colors": 4,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "report-typescript",
+      "width": 342,
+      "theme": "light",
+      "height": 276,
+      "language": "typescript",
+      "capture": "f9073442df956584d657240a96e695b320c2ba7b28141c13fc02249209a567f8",
+      "screenshot": {
+        "file": "report-typescript-342-light.png",
+        "digest": "3b504b97437ee26a4483db15be0f89382121bcfbf503bff83ba6d3f854094cf2"
+      },
+      "lines": 5,
+      "tokens": 16,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "editnode-node",
+      "width": 976,
+      "theme": "dark",
+      "height": 321,
+      "language": "javascript",
+      "capture": "bedc32750e3c3da75f3c0fb23b910d4743efdec1ada725964ff89057fd04e0e9",
+      "screenshot": {
+        "file": "editnode-node-976-dark.png",
+        "digest": "3efd97be1be6286b8775a4b12dc2d5aa3b133040a0b5d176f9be371ecfb6f266"
+      },
+      "lines": 3,
+      "tokens": 20,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "editpowershell-node",
+      "width": 976,
+      "theme": "dark",
+      "height": 321,
+      "language": "powershell",
+      "capture": "e9965c40560c791e2ad9309bf382b4a62b50faf78464b342a586f23fc05a442f",
+      "screenshot": {
+        "file": "editpowershell-node-976-dark.png",
+        "digest": "176670c44b38a34f4a15839498487e08e2a7409b44bf2423473a2bc808e5b7e1"
+      },
+      "lines": 4,
+      "tokens": 18,
+      "colors": 3,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "editpython-node",
+      "width": 976,
+      "theme": "dark",
+      "height": 284,
+      "language": "python",
+      "capture": "2a45e8f90a7e2899fd225a4ad347e00a69f7b8d48563c6b90dda60a7c4db9964",
+      "screenshot": {
+        "file": "editpython-node-976-dark.png",
+        "digest": "ec4a48e39147942e391c88b8272a33de2e28ba40ea6642b1d5cb754c9472524c"
+      },
+      "lines": 3,
+      "tokens": 8,
+      "colors": 3,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "edittypescript-node",
+      "width": 976,
+      "theme": "dark",
+      "height": 358,
+      "language": "typescript",
+      "capture": "ed28a2972c2f1dde1caff08243c39b31b60a0fb10710086a6cc6a3f9b627f853",
+      "screenshot": {
+        "file": "edittypescript-node-976-dark.png",
+        "digest": "8d5ea636a13ffb3fc0a409f61adc5aeb852f051598d3026f7578c9c970927069"
+      },
+      "lines": 5,
+      "tokens": 32,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "multiple_raw-node",
+      "width": 976,
+      "theme": "dark",
+      "height": 433,
+      "language": "node",
+      "capture": "b51a756e759382a7ab633cffd1d569dd7a3e4b7d42843e505cb0e79f8dc92367",
+      "screenshot": {
+        "file": "multiple_raw-node-976-dark.png",
+        "digest": "f71fe71162a72032eb5a89017158e1f4e7ebb9a377da8f60790378f568b5341d"
+      },
+      "lines": 29,
+      "tokens": 56,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "multiple_raw-python",
+      "width": 976,
+      "theme": "dark",
+      "height": 406,
+      "language": "python",
+      "capture": "b137bb5f52cd9207e01d49d52fa590504356221e915b2feb3bc4282f26db125a",
+      "screenshot": {
+        "file": "multiple_raw-python-976-dark.png",
+        "digest": "d4c24d0af85a1727f9af159309dd95e68a36dd9be98662e737a8bb3a96a60cce"
+      },
+      "lines": 11,
+      "tokens": 25,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "multiple_raw-typescript",
+      "width": 976,
+      "theme": "dark",
+      "height": 313,
+      "language": "typescript",
+      "capture": "f5e64f2d887a0923d7bcda01f592ddf0f30e0075c96358290c23437fa7c38226",
+      "screenshot": {
+        "file": "multiple_raw-typescript-976-dark.png",
+        "digest": "a59c5d2a36030bc755911dfa9814bed015c9aae414d74f901ea0be223aa461ec"
+      },
+      "lines": 5,
+      "tokens": 21,
+      "colors": 4,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "multiple_raw_view-node",
+      "width": 976,
+      "theme": "dark",
+      "height": 433,
+      "language": "javascript",
+      "capture": "e83daa6fc0b5be6a81ee8fb18d0f0a1f0b58d68b9047f7ec727d7ebd4ab2f5f4",
+      "screenshot": {
+        "file": "multiple_raw_view-node-976-dark.png",
+        "digest": "b09f967a646db503267d17a2c2c90117e34859c0c50581406a88cb07b89ef6f8"
+      },
+      "lines": 29,
+      "tokens": 56,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "multiple_raw_view-python",
+      "width": 976,
+      "theme": "dark",
+      "height": 406,
+      "language": "python",
+      "capture": "6e3708da5ee2f6a3b16697a921e83468e9c1488ae29a69b0c1b232dde42ef52f",
+      "screenshot": {
+        "file": "multiple_raw_view-python-976-dark.png",
+        "digest": "d4c24d0af85a1727f9af159309dd95e68a36dd9be98662e737a8bb3a96a60cce"
+      },
+      "lines": 11,
+      "tokens": 25,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "multiple_raw_view-typescript",
+      "width": 976,
+      "theme": "dark",
+      "height": 313,
+      "language": "typescript",
+      "capture": "99bcb739c5798f2bb1e59bc3bd47e84c451f4e9c0e0ab4c485e5b733fe572a22",
+      "screenshot": {
+        "file": "multiple_raw_view-typescript-976-dark.png",
+        "digest": "a59c5d2a36030bc755911dfa9814bed015c9aae414d74f901ea0be223aa461ec"
+      },
+      "lines": 5,
+      "tokens": 21,
+      "colors": 4,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "multiple_report-node",
+      "width": 976,
+      "theme": "dark",
+      "height": 433,
+      "language": "javascript",
+      "capture": "058ff3f472de743920f54d36d60cac4c815bbcd33717b3f7c5446175d8a77114",
+      "screenshot": {
+        "file": "multiple_report-node-976-dark.png",
+        "digest": "08c30e8aded5db3f3890b406a5d0e1353675eaf0e54c73bf5c55faa74c0b9b7c"
+      },
+      "lines": 29,
+      "tokens": 56,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "multiple_report-python",
+      "width": 976,
+      "theme": "dark",
+      "height": 406,
+      "language": "python",
+      "capture": "0e369e97260d1a25da4b116465dc6148c2ad9a3b7543909a5697ccc200f70295",
+      "screenshot": {
+        "file": "multiple_report-python-976-dark.png",
+        "digest": "d4c24d0af85a1727f9af159309dd95e68a36dd9be98662e737a8bb3a96a60cce"
+      },
+      "lines": 11,
+      "tokens": 25,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "multiple_report-typescript",
+      "width": 976,
+      "theme": "dark",
+      "height": 313,
+      "language": "typescript",
+      "capture": "86cddd55bcdca87a93ffcc9753c9df5706dec8b92bc70091babed522469bf82e",
+      "screenshot": {
+        "file": "multiple_report-typescript-976-dark.png",
+        "digest": "a59c5d2a36030bc755911dfa9814bed015c9aae414d74f901ea0be223aa461ec"
+      },
+      "lines": 5,
+      "tokens": 21,
+      "colors": 4,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw-bun",
+      "width": 976,
+      "theme": "dark",
+      "height": 239,
+      "language": "javascript",
+      "capture": "021168baea4ffa039a1768294ca8772019776e4b0d9fbd2e8ed9810ecf8f9360",
+      "screenshot": {
+        "file": "raw-bun-976-dark.png",
+        "digest": "21781031e5dd32fe2bbc59b4548ef9480ddc640fbef1502321a8213ef65d23a6"
+      },
+      "lines": 3,
+      "tokens": 9,
+      "colors": 4,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw-node",
+      "width": 976,
+      "theme": "dark",
+      "height": 265,
+      "language": "javascript",
+      "capture": "f3adc3acbf26b526eb9d7740fd7ac1c31e8abec713536732455b1277e0c6a5d7",
+      "screenshot": {
+        "file": "raw-node-976-dark.png",
+        "digest": "6ea1b6a87b0fd1188a2c1a6ac24e721a2d94c603cb32bbc60c39a2aacc98c852"
+      },
+      "lines": 3,
+      "tokens": 10,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw-powershell",
+      "width": 976,
+      "theme": "dark",
+      "height": 258,
+      "language": "powershell",
+      "capture": "f0f557acd0e6aca85239ecba903adb9097ecaf07348761b4ce0a6a8c6fad40a7",
+      "screenshot": {
+        "file": "raw-powershell-976-dark.png",
+        "digest": "887ec0d507f92045f07237e5a5ad041d5e86dc27aa2ac0472f3f54cf30a8dafb"
+      },
+      "lines": 4,
+      "tokens": 9,
+      "colors": 3,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw-python",
+      "width": 976,
+      "theme": "dark",
+      "height": 239,
+      "language": "python",
+      "capture": "f9bb5c45ec4bf5f9e1213e226ec035ede666cca4c957b314368b781d86035d21",
+      "screenshot": {
+        "file": "raw-python-976-dark.png",
+        "digest": "6e38cbf5eae76606c8cfea503f7c027668be21966572dfe3ac2a20bf62382d9f"
+      },
+      "lines": 3,
+      "tokens": 4,
+      "colors": 3,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw-sql",
+      "width": 976,
+      "theme": "dark",
+      "height": 260,
+      "language": "sql",
+      "capture": "c1e388990dd9208c09f0256f0408c18c866c231227f52beb300a716f017a6db3",
+      "screenshot": {
+        "file": "raw-sql-976-dark.png",
+        "digest": "a11c2e0ed5499565c1efad61acf619f334a07551122579358134657c7342a86a"
+      },
+      "lines": 3,
+      "tokens": 11,
+      "colors": 4,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw-typescript",
+      "width": 976,
+      "theme": "dark",
+      "height": 276,
+      "language": "typescript",
+      "capture": "475e2ccf4c92e5b1c70d640a75b5931684cf865e98b1226ca1fdd241c85d40b0",
+      "screenshot": {
+        "file": "raw-typescript-976-dark.png",
+        "digest": "41c6310ff92dd109f8d0983d6b5e8ce29023bce2731f7179f8407551a928ad16"
+      },
+      "lines": 5,
+      "tokens": 16,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw_view-bun",
+      "width": 976,
+      "theme": "dark",
+      "height": 239,
+      "language": "javascript",
+      "capture": "cd6a97f5420420f9b905d2597c23454f6e83b4703d24d9b807357706656e67b8",
+      "screenshot": {
+        "file": "raw_view-bun-976-dark.png",
+        "digest": "21781031e5dd32fe2bbc59b4548ef9480ddc640fbef1502321a8213ef65d23a6"
+      },
+      "lines": 3,
+      "tokens": 9,
+      "colors": 4,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw_view-node",
+      "width": 976,
+      "theme": "dark",
+      "height": 265,
+      "language": "javascript",
+      "capture": "9e51e61396192195496fda4af7ec261504307cffac0b9c7caf861c15cd1e4373",
+      "screenshot": {
+        "file": "raw_view-node-976-dark.png",
+        "digest": "7be944aeaf4f01cede35c88905c128dd9b16a8bb1408ea5acd2b41ca278f5ea3"
+      },
+      "lines": 3,
+      "tokens": 10,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw_view-powershell",
+      "width": 976,
+      "theme": "dark",
+      "height": 258,
+      "language": "powershell",
+      "capture": "0b6935e90b1128fb1786bbe57d678a29d2d8d1174eab8f135f642dd7bd841e01",
+      "screenshot": {
+        "file": "raw_view-powershell-976-dark.png",
+        "digest": "887ec0d507f92045f07237e5a5ad041d5e86dc27aa2ac0472f3f54cf30a8dafb"
+      },
+      "lines": 4,
+      "tokens": 9,
+      "colors": 3,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw_view-python",
+      "width": 976,
+      "theme": "dark",
+      "height": 239,
+      "language": "python",
+      "capture": "48cb6e8eda4882a52486c4ed08dd6545d7e22a82ede3ba9542cd572a894e76f4",
+      "screenshot": {
+        "file": "raw_view-python-976-dark.png",
+        "digest": "6e38cbf5eae76606c8cfea503f7c027668be21966572dfe3ac2a20bf62382d9f"
+      },
+      "lines": 3,
+      "tokens": 4,
+      "colors": 3,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw_view-sql",
+      "width": 976,
+      "theme": "dark",
+      "height": 260,
+      "language": "sql",
+      "capture": "8cec00af02bbb4b60bb5a20f8ceda6e207d46e7669dd39a6213bd1add0adb810",
+      "screenshot": {
+        "file": "raw_view-sql-976-dark.png",
+        "digest": "1707ea3aee11d1165a25adfc60cefac559938a3dac7172745e2faa75e17f571c"
+      },
+      "lines": 3,
+      "tokens": 11,
+      "colors": 4,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "raw_view-typescript",
+      "width": 976,
+      "theme": "dark",
+      "height": 276,
+      "language": "typescript",
+      "capture": "7a77ed686fad13757e7dc4afcdfaabb78473791cf20480ac4ad42e1f9a50187c",
+      "screenshot": {
+        "file": "raw_view-typescript-976-dark.png",
+        "digest": "41c6310ff92dd109f8d0983d6b5e8ce29023bce2731f7179f8407551a928ad16"
+      },
+      "lines": 5,
+      "tokens": 16,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "report-bun",
+      "width": 976,
+      "theme": "dark",
+      "height": 239,
+      "language": "javascript",
+      "capture": "5f4f5b4c01ea5bb1ad75a4bb4d981ba54cec67b70446e4bd778afe8d5e11d29a",
+      "screenshot": {
+        "file": "report-bun-976-dark.png",
+        "digest": "21781031e5dd32fe2bbc59b4548ef9480ddc640fbef1502321a8213ef65d23a6"
+      },
+      "lines": 3,
+      "tokens": 9,
+      "colors": 4,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "report-node",
+      "width": 976,
+      "theme": "dark",
+      "height": 228,
+      "language": "javascript",
+      "capture": "363f3f83ad85503dbe209262184315db7b86be9c3d3d6e284bac87e93b8ce640",
+      "screenshot": {
+        "file": "report-node-976-dark.png",
+        "digest": "caed54843b90dd5f403a8560c4f07be1fbcd8c3e3bfdfbf1c58550c4e9c152a7"
+      },
+      "lines": 3,
+      "tokens": 10,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "report-powershell",
+      "width": 976,
+      "theme": "dark",
+      "height": 258,
+      "language": "powershell",
+      "capture": "c3d6960eb1fb1b5484ae95de6bccf487c53b5e2397fe8a1a081f47693b5bfd8b",
+      "screenshot": {
+        "file": "report-powershell-976-dark.png",
+        "digest": "887ec0d507f92045f07237e5a5ad041d5e86dc27aa2ac0472f3f54cf30a8dafb"
+      },
+      "lines": 4,
+      "tokens": 9,
+      "colors": 3,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "report-python",
+      "width": 976,
+      "theme": "dark",
+      "height": 239,
+      "language": "python",
+      "capture": "43daf162ad8e1a79c095a2a8df7cf0d683c78ecf987be073c5e32e29fa0e6dc9",
+      "screenshot": {
+        "file": "report-python-976-dark.png",
+        "digest": "6e38cbf5eae76606c8cfea503f7c027668be21966572dfe3ac2a20bf62382d9f"
+      },
+      "lines": 3,
+      "tokens": 4,
+      "colors": 3,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "report-sql",
+      "width": 976,
+      "theme": "dark",
+      "height": 260,
+      "language": "sql",
+      "capture": "1903451c7de448d5707c3831e274c0a67fe97b82078628c8dfd3f4e05155e751",
+      "screenshot": {
+        "file": "report-sql-976-dark.png",
+        "digest": "699e43d83c218146fa7bde2b47e61ead8ca1a77b621fbc08416845df765c6d36"
+      },
+      "lines": 3,
+      "tokens": 11,
+      "colors": 4,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    },
+    {
+      "name": "report-typescript",
+      "width": 976,
+      "theme": "dark",
+      "height": 276,
+      "language": "typescript",
+      "capture": "f9073442df956584d657240a96e695b320c2ba7b28141c13fc02249209a567f8",
+      "screenshot": {
+        "file": "report-typescript-976-dark.png",
+        "digest": "41c6310ff92dd109f8d0983d6b5e8ce29023bce2731f7179f8407551a928ad16"
+      },
+      "lines": 5,
+      "tokens": 16,
+      "colors": 5,
+      "checks": {
+        "structure": true,
+        "theme": true,
+        "stable": true,
+        "exactCopy": true,
+        "safe": true,
+        "noOverflow": true,
+        "formatted": true,
+        "sameChars": true,
+        "numbered": true,
+        "syntax": true,
+        "diff": true,
+        "output": true
+      }
+    }
+  ],
+  "archive": [
+    {
+      "language": "node",
+      "fields": {
+        "code": {
+          "lines": 3,
+          "chars": 64,
+          "tokens": 9,
+          "colors": 4,
+          "changed": true,
+          "clean": true
+        },
+        "archiveCode": {
+          "lines": 3,
+          "chars": 64,
+          "tokens": 9,
+          "colors": 4,
+          "changed": true,
+          "clean": true
+        },
+        "output": {
+          "lines": 3,
+          "chars": 64,
+          "tokens": 9,
+          "colors": 4,
+          "changed": true,
+          "clean": true
+        },
+        "archive": {
+          "lines": 3,
+          "chars": 64,
+          "tokens": 9,
+          "colors": 4,
+          "changed": true,
+          "clean": true
+        },
+        "extra": {
+          "lines": 3,
+          "chars": 64,
+          "tokens": 9,
+          "colors": 4,
+          "changed": true,
+          "clean": true
+        }
+      },
+      "long": {
+        "pages": 2,
+        "chars": 39863,
+        "copy": true,
+        "layout": true,
+        "highlighted": true,
+        "previewCopy": true,
+        "previewLines": 290,
+        "firstLines": 97,
+        "maxChars": 24576,
+        "controls": 1
+      }
+    },
+    {
+      "language": "bun",
+      "fields": {
+        "code": {
+          "lines": 3,
+          "chars": 85,
+          "tokens": 10,
+          "colors": 4,
+          "changed": true,
+          "clean": true
+        },
+        "archiveCode": {
+          "lines": 3,
+          "chars": 85,
+          "tokens": 10,
+          "colors": 4,
+          "changed": true,
+          "clean": true
+        },
+        "output": {
+          "lines": 3,
+          "chars": 85,
+          "tokens": 10,
+          "colors": 4,
+          "changed": true,
+          "clean": true
+        },
+        "archive": {
+          "lines": 3,
+          "chars": 85,
+          "tokens": 10,
+          "colors": 4,
+          "changed": true,
+          "clean": true
+        },
+        "extra": {
+          "lines": 3,
+          "chars": 85,
+          "tokens": 10,
+          "colors": 4,
+          "changed": true,
+          "clean": true
+        }
+      },
+      "long": {
+        "pages": 2,
+        "chars": 39880,
+        "copy": true,
+        "layout": true,
+        "highlighted": true,
+        "previewCopy": true,
+        "previewLines": 242,
+        "firstLines": 81,
+        "maxChars": 24570,
+        "controls": 1
+      }
+    },
+    {
+      "language": "typescript",
+      "fields": {
+        "code": {
+          "lines": 3,
+          "chars": 61,
+          "tokens": 10,
+          "colors": 3,
+          "changed": true,
+          "clean": true
+        },
+        "archiveCode": {
+          "lines": 3,
+          "chars": 61,
+          "tokens": 10,
+          "colors": 3,
+          "changed": true,
+          "clean": true
+        },
+        "output": {
+          "lines": 3,
+          "chars": 61,
+          "tokens": 10,
+          "colors": 3,
+          "changed": true,
+          "clean": true
+        },
+        "archive": {
+          "lines": 3,
+          "chars": 61,
+          "tokens": 10,
+          "colors": 3,
+          "changed": true,
+          "clean": true
+        },
+        "extra": {
+          "lines": 3,
+          "chars": 61,
+          "tokens": 10,
+          "colors": 3,
+          "changed": true,
+          "clean": true
+        }
+      },
+      "long": {
+        "pages": 2,
+        "chars": 39850,
+        "copy": true,
+        "layout": true,
+        "highlighted": true,
+        "previewCopy": true,
+        "previewLines": 304,
+        "firstLines": 102,
+        "maxChars": 24552,
+        "controls": 1
+      }
+    },
+    {
+      "language": "python",
+      "fields": {
+        "code": {
+          "lines": 6,
+          "chars": 117,
+          "tokens": 10,
+          "colors": 4,
+          "changed": true,
+          "clean": true
+        },
+        "archiveCode": {
+          "lines": 6,
+          "chars": 117,
+          "tokens": 10,
+          "colors": 4,
+          "changed": true,
+          "clean": true
+        },
+        "output": {
+          "lines": 6,
+          "chars": 117,
+          "tokens": 10,
+          "colors": 4,
+          "changed": true,
+          "clean": true
+        },
+        "archive": {
+          "lines": 6,
+          "chars": 117,
+          "tokens": 10,
+          "colors": 4,
+          "changed": true,
+          "clean": true
+        },
+        "extra": {
+          "lines": 6,
+          "chars": 117,
+          "tokens": 10,
+          "colors": 4,
+          "changed": true,
+          "clean": true
+        }
+      },
+      "long": {
+        "pages": 2,
+        "chars": 35176,
+        "copy": true,
+        "layout": true,
+        "highlighted": true,
+        "previewCopy": true,
+        "previewLines": 400,
+        "firstLines": 267,
+        "maxChars": 24568,
+        "controls": 1
+      }
+    },
+    {
+      "language": "powershell",
+      "fields": {
+        "code": {
+          "lines": 3,
+          "chars": 61,
+          "tokens": 10,
+          "colors": 3,
+          "changed": true,
+          "clean": true
+        },
+        "archiveCode": {
+          "lines": 3,
+          "chars": 61,
+          "tokens": 10,
+          "colors": 3,
+          "changed": true,
+          "clean": true
+        },
+        "output": {
+          "lines": 3,
+          "chars": 61,
+          "tokens": 10,
+          "colors": 3,
+          "changed": true,
+          "clean": true
+        },
+        "archive": {
+          "lines": 3,
+          "chars": 61,
+          "tokens": 10,
+          "colors": 3,
+          "changed": true,
+          "clean": true
+        },
+        "extra": {
+          "lines": 3,
+          "chars": 61,
+          "tokens": 10,
+          "colors": 3,
+          "changed": true,
+          "clean": true
+        }
+      },
+      "long": {
+        "pages": 2,
+        "chars": 39838,
+        "copy": true,
+        "layout": true,
+        "highlighted": true,
+        "previewCopy": true,
+        "previewLines": 309,
+        "firstLines": 103,
+        "maxChars": 24564,
+        "controls": 1
+      }
+    },
+    {
+      "language": "sql",
+      "fields": {
+        "code": {
+          "lines": 4,
+          "chars": 47,
+          "tokens": 7,
+          "colors": 3,
+          "changed": true,
+          "clean": true
+        },
+        "archiveCode": {
+          "lines": 4,
+          "chars": 47,
+          "tokens": 7,
+          "colors": 3,
+          "changed": true,
+          "clean": true
+        },
+        "output": {
+          "lines": 4,
+          "chars": 47,
+          "tokens": 7,
+          "colors": 3,
+          "changed": true,
+          "clean": true
+        },
+        "archive": {
+          "lines": 4,
+          "chars": 47,
+          "tokens": 7,
+          "colors": 3,
+          "changed": true,
+          "clean": true
+        },
+        "extra": {
+          "lines": 4,
+          "chars": 47,
+          "tokens": 7,
+          "colors": 3,
+          "changed": true,
+          "clean": true
+        }
+      },
+      "long": {
+        "pages": 2,
+        "chars": 31818,
+        "copy": true,
+        "layout": true,
+        "highlighted": true,
+        "previewCopy": true,
+        "previewLines": 444,
+        "firstLines": 111,
+        "maxChars": 24560,
+        "controls": 1
+      }
+    },
+    {
+      "language": "javascript",
+      "fields": {
+        "code": {
+          "lines": 2,
+          "chars": 67,
+          "tokens": 7,
+          "colors": 2,
+          "changed": true,
+          "clean": true
+        },
+        "archiveCode": {
+          "lines": 2,
+          "chars": 67,
+          "tokens": 7,
+          "colors": 2,
+          "changed": true,
+          "clean": true
+        },
+        "output": {
+          "lines": 2,
+          "chars": 67,
+          "tokens": 7,
+          "colors": 2,
+          "changed": true,
+          "clean": true
+        },
+        "archive": {
+          "lines": 2,
+          "chars": 67,
+          "tokens": 7,
+          "colors": 2,
+          "changed": true,
+          "clean": true
+        },
+        "extra": {
+          "lines": 2,
+          "chars": 67,
+          "tokens": 7,
+          "colors": 2,
+          "changed": true,
+          "clean": true
+        }
+      },
+      "long": {
+        "pages": 2,
+        "chars": 39856,
+        "copy": true,
+        "layout": true,
+        "highlighted": true,
+        "previewCopy": true,
+        "previewLines": 181,
+        "firstLines": 91,
+        "maxChars": 24500,
+        "controls": 1
+      }
+    },
+    {
+      "language": "json",
+      "fields": {
+        "output": {
+          "lines": 8,
+          "chars": 60,
+          "tokens": 7,
+          "colors": 3,
+          "changed": true,
+          "clean": true
+        },
+        "archive": {
+          "lines": 8,
+          "chars": 60,
+          "tokens": 7,
+          "colors": 3,
+          "changed": true,
+          "clean": true
+        },
+        "extra": {
+          "lines": 8,
+          "chars": 60,
+          "tokens": 7,
+          "colors": 3,
+          "changed": true,
+          "clean": true
+        }
+      },
+      "long": null
+    },
+    {
+      "language": "xml",
+      "fields": {
+        "output": {
+          "lines": 4,
+          "chars": 46,
+          "tokens": 12,
+          "colors": 2,
+          "changed": true,
+          "clean": true
+        },
+        "archive": {
+          "lines": 4,
+          "chars": 46,
+          "tokens": 12,
+          "colors": 2,
+          "changed": true,
+          "clean": true
+        },
+        "extra": {
+          "lines": 4,
+          "chars": 46,
+          "tokens": 12,
+          "colors": 2,
+          "changed": true,
+          "clean": true
+        }
+      },
+      "long": null
+    },
+    {
+      "language": "jsonl",
+      "fields": {
+        "output": {
+          "lines": 8,
+          "chars": 55,
+          "tokens": 8,
+          "colors": 3,
+          "changed": true,
+          "clean": true
+        },
+        "archive": {
+          "lines": 8,
+          "chars": 55,
+          "tokens": 8,
+          "colors": 3,
+          "changed": true,
+          "clean": true
+        },
+        "extra": {
+          "lines": 8,
+          "chars": 55,
+          "tokens": 8,
+          "colors": 3,
+          "changed": true,
+          "clean": true
+        }
+      },
+      "long": null
+    },
+    {
+      "language": "auto",
+      "fields": {
+        "output": {
+          "lines": 6,
+          "chars": 78,
+          "tokens": 7,
+          "colors": 4,
+          "changed": true,
+          "clean": true
+        },
+        "archive": {
+          "lines": 6,
+          "chars": 78,
+          "tokens": 7,
+          "colors": 4,
+          "changed": true,
+          "clean": true
+        },
+        "extra": {
+          "lines": 6,
+          "chars": 78,
+          "tokens": 7,
+          "colors": 4,
+          "changed": true,
+          "clean": true
+        }
+      },
+      "long": null
+    },
+    {
+      "language": "http",
+      "fields": {
+        "output": {
+          "lines": 10,
+          "chars": 90,
+          "tokens": 7,
+          "colors": 3,
+          "changed": true,
+          "clean": true
+        },
+        "archive": {
+          "lines": 10,
+          "chars": 90,
+          "tokens": 7,
+          "colors": 3,
+          "changed": true,
+          "clean": true
+        },
+        "extra": {
+          "lines": 10,
+          "chars": 90,
+          "tokens": 7,
+          "colors": 3,
+          "changed": true,
+          "clean": true
+        }
+      },
+      "long": null
+    },
+    {
+      "language": "diff",
+      "fields": {
+        "output": {
+          "lines": 3,
+          "chars": 25,
+          "tokens": 2,
+          "colors": 2,
+          "changed": false,
+          "clean": true
+        },
+        "archive": {
+          "lines": 3,
+          "chars": 25,
+          "tokens": 2,
+          "colors": 2,
+          "changed": false,
+          "clean": true
+        },
+        "extra": {
+          "lines": 3,
+          "chars": 25,
+          "tokens": 2,
+          "colors": 2,
+          "changed": false,
+          "clean": true
+        }
+      },
+      "long": null
+    },
+    {
+      "language": "toml",
+      "fields": {
+        "output": {
+          "lines": 3,
+          "chars": 33,
+          "tokens": 5,
+          "colors": 4,
+          "changed": false,
+          "clean": true
+        },
+        "archive": {
+          "lines": 3,
+          "chars": 33,
+          "tokens": 5,
+          "colors": 4,
+          "changed": false,
+          "clean": true
+        },
+        "extra": {
+          "lines": 3,
+          "chars": 33,
+          "tokens": 5,
+          "colors": 4,
+          "changed": false,
+          "clean": true
+        }
+      },
+      "long": null
+    },
+    {
+      "language": "markdown",
+      "fields": {
+        "output": {
+          "lines": 4,
+          "chars": 18,
+          "tokens": 3,
+          "colors": 2,
+          "changed": false,
+          "clean": true
+        },
+        "archive": {
+          "lines": 4,
+          "chars": 18,
+          "tokens": 3,
+          "colors": 2,
+          "changed": false,
+          "clean": true
+        },
+        "extra": {
+          "lines": 4,
+          "chars": 18,
+          "tokens": 3,
+          "colors": 2,
+          "changed": false,
+          "clean": true
+        }
+      },
+      "long": null
+    },
+    {
+      "language": "ansi",
+      "fields": {
+        "output": {
+          "lines": 1,
+          "chars": 22,
+          "tokens": 0,
+          "colors": 0,
+          "changed": true,
+          "clean": true
+        },
+        "archive": {
+          "lines": 1,
+          "chars": 22,
+          "tokens": 0,
+          "colors": 0,
+          "changed": true,
+          "clean": true
+        },
+        "extra": {
+          "lines": 1,
+          "chars": 22,
+          "tokens": 0,
+          "colors": 0,
+          "changed": true,
+          "clean": true
+        }
+      },
+      "long": null
+    },
+    {
+      "language": "error",
+      "fields": {
+        "output": {
+          "lines": 3,
+          "chars": 87,
+          "tokens": 2,
+          "colors": 2,
+          "changed": false,
+          "clean": true
+        },
+        "archive": {
+          "lines": 3,
+          "chars": 87,
+          "tokens": 2,
+          "colors": 2,
+          "changed": false,
+          "clean": true
+        },
+        "extra": {
+          "lines": 3,
+          "chars": 87,
+          "tokens": 2,
+          "colors": 2,
+          "changed": false,
+          "clean": true
+        }
+      },
+      "long": null
+    }
+  ],
+  "parser": [
+    {
+      "language": "javascript",
+      "id": 0,
+      "before": "a65130142b309ba1b0085c55fb93d7dd716207cccf4de5ed7c3cf19d2a6f159c",
+      "after": "fce811ca8296ab463e611631d594467d752fbbac3fa58bc613c41219bcd3d184",
+      "match": true
+    },
+    {
+      "language": "javascript",
+      "id": 1,
+      "before": "b3ec3dd190229772041eab3c9a5ce96f6c20aa299156bdd79aba78456f796da2",
+      "after": "4fabfce43edce0508bf558c197e74a0c4dd0c8806ab21bd052a3936ce2b941cc",
+      "match": true
+    },
+    {
+      "language": "javascript",
+      "id": 2,
+      "before": "c74d31636ec569d45096d631fb00fb8fa745c9e66823fe1a4f529d52c3d071df",
+      "after": "03beeee64fe12ec70f5ba8516e96fc775d7560a500543cc8c25ceac4707beefa",
+      "match": true
+    },
+    {
+      "language": "javascript",
+      "id": 3,
+      "before": "e7a2f4063224f6e4df67f05df51d5f0f14d0c462b054ba92a4b41938d31db67f",
+      "after": "9ab2f76a8cb62250fbaf78ffd3b072474f9d46ac90b4583cb06e8965b79651c1",
+      "match": true
+    },
+    {
+      "language": "javascript",
+      "id": 4,
+      "before": "08a06c49c31543627a787847e071c14d2a57a7e5e0316239928135a8b491bd16",
+      "after": "0cf0f929320dff1d8fb6aad461e8f682f8e04c230876fb6024629c10d25a7220",
+      "match": true
+    },
+    {
+      "language": "javascript",
+      "id": 5,
+      "before": "1467aed47d4d519c797dd37b807904c3e2f2ab988ffaa5b5bbee75de618e2b18",
+      "after": "bda80f33c094b8ef33f8d75f6a3cc2a7e30e858ccb1cbcf2818e323adac5ff29",
+      "match": true
+    },
+    {
+      "language": "javascript",
+      "id": 6,
+      "before": "8f1da0ca9acd134333a4324cb467dae86e55a2fe68721cb8af01c336fbf525ba",
+      "after": "45a0bb86636824557f544269bcbc6c8bd613649af0c30d1e10349c939cb38dfe",
+      "match": true
+    },
+    {
+      "language": "javascript",
+      "id": 7,
+      "before": "7845a60de137ba17b8f860107da5133bd5ecc1050c78af1c454c8d6958e348f9",
+      "after": "089d5717286f300e3f60796ce1314275695d887e4ff291bbbdec4f6a161b84bd",
+      "match": true
+    },
+    {
+      "language": "javascript",
+      "id": 8,
+      "before": "ab048c18c1c27bd4177be859d41b4b0f3e00e1f05c8cd1bd3f6a7e65f0cd51cd",
+      "after": "80057dfc3c45fc5db88d2d7e97bfeabec79f1a6d72e74be89ffa6d188652c52d",
+      "match": true
+    },
+    {
+      "language": "javascript",
+      "id": 9,
+      "before": "b776940a37a123825203a69c5538f6f8fc09c55277d99a37d075d683f6685f8b",
+      "after": "a8c5f128eaf091214f2faf35d73bd462f6b3538b724015c95a327edbaedae620",
+      "match": true
+    },
+    {
+      "language": "javascript",
+      "id": 10,
+      "before": "f5a9d4a51e9818cf93ab58752d1523dedecdb987ea3cacc87facac1fda17d983",
+      "after": "b5108d046c95a069fba8a4285587411d365f13cf411af9ea395f49258d8236a4",
+      "match": true
+    },
+    {
+      "language": "javascript",
+      "id": 11,
+      "before": "08f924b76aab2f85e65285acd73e4050c332db2f5c0cdf737419ca1221aac8bb",
+      "after": "4c2a2fb7961a3093f159a0f5b731798b4966e3bd17494b7bf931c28ab0c00260",
+      "match": true
+    },
+    {
+      "language": "javascript",
+      "id": 12,
+      "before": "69295cd3de1b696a58ba41827b3282ebbd2eda33510f517b6e9c41d42b24ef50",
+      "after": "9e6c9e6bbd089390f171a03801032b4cacfa52d9c4076f2b5875516911d030b1",
+      "match": true
+    },
+    {
+      "language": "javascript",
+      "id": 13,
+      "before": "aced0c1d99c30af64b495afdfbb5aa9d261e28c08d2f5c10cd9abf6b1b34828d",
+      "after": "95ef147c7ded11e130e077a5eff2156b6ce2277fb9f9851a6e94d4796346676c",
+      "match": true
+    },
+    {
+      "language": "javascript",
+      "id": 14,
+      "before": "d5f3444d056467c0d7052154dcfd12eccce52ff43e82f6995ed249610017a036",
+      "after": "9a3d92fcec5982fc55aa50f497ac703e82279fb9a18c8c32e8ca41610395beeb",
+      "match": true
+    },
+    {
+      "language": "javascript",
+      "id": 15,
+      "before": "2ba6637859920bd42115a1fb82aeb587db23dee24964b9d051059c8ba7d57aae",
+      "after": "41fd99f8708441e11f7713df52318d2039161380c33691e1982aff756309eeac",
+      "match": true
+    },
+    {
+      "language": "javascript",
+      "id": 16,
+      "before": "f071dfe2d053dc6ddecae2f55d1693b385920cdcea8f96a77b1a6ceecdabb12f",
+      "after": "975577e12ea2323df672d2d5127edca99f5bf39140e5a188eddeeed730069dc1",
+      "match": true
+    },
+    {
+      "language": "javascript",
+      "id": 17,
+      "before": "e85fd3eda6135b4067fe1ade1a00deb88bfd47259e234e555a2ddda5696c505d",
+      "after": "e85fd3eda6135b4067fe1ade1a00deb88bfd47259e234e555a2ddda5696c505d",
+      "match": true
+    },
+    {
+      "language": "javascript",
+      "id": 18,
+      "before": "82a40acab27c6ad2117655fbe6266c036befc4a5f77dd7786eacabdf4782fafa",
+      "after": "17d33359273abbb138501158e03be823ed84fd3218103fdc263698428abcff1d",
+      "match": true
+    },
+    {
+      "language": "javascript",
+      "id": 19,
+      "before": "590930fef0e7f8dd456659318e0741a34454f72e90e0f58187e72231e5b06f33",
+      "after": "5a3d94ff0d5e5d935f89096ad42f1a2861738cf0e06a890bd0b43d08787c7a63",
+      "match": true
+    },
+    {
+      "language": "javascript",
+      "id": 20,
+      "before": "ebc96961932c0ee1c4a9901de1c8cfbf93f342d7a2493314f8fd157eb285fd40",
+      "after": "3b9c836652866e5a3ef6cec0682601a511d4b60ce32d31e725c0ec471e845e40",
+      "match": true
+    },
+    {
+      "language": "javascript",
+      "id": 21,
+      "before": "ec27a367ed8bda187e8a9b5d14d12109f25bbf3a03d63cf6652c0a0696d29799",
+      "after": "067b38a5e1b4bb6ff5f4f71157b57ec4c722f62cd598ed5fe894d8e16b175a9a",
+      "match": true
+    },
+    {
+      "language": "javascript",
+      "id": 22,
+      "before": "127e735f11d773a644459691770fdc0f6865f521dca3a90eb78927246d3c5174",
+      "after": "d6db843f7040ad13ebe3f8c10a1fa135c697362f18ca29f0a49105a6f5c23409",
+      "match": true
+    },
+    {
+      "language": "javascript",
+      "id": 23,
+      "before": "578e0aa7aa9c5f8806f849ea813999226981ffdfe89b76c6707672a6b4dc226d",
+      "after": "a8f001088ede58e213e4bc17db8e64e18deb7859f3d29e99f4cbae6420db307a",
+      "match": true
+    },
+    {
+      "language": "javascript",
+      "id": 24,
+      "before": "3644080a9766ed45dcaae57470bd6468ba1ec018f914ae812543b3d5e40d73fc",
+      "after": "8738a0384e5678ed370c06811887e565ee30a20d01444d562bea74b9f8a04db3",
+      "match": true
+    },
+    {
+      "language": "javascript",
+      "id": 25,
+      "before": "eada28f6feb8c930b09fc40eaf92cb121569768b2386d79c61a734fa04381336",
+      "after": "5af46d437c6e8dd16b00bfc8efeab313d7028e2275382c97347ac1aa85e59815",
+      "match": true
+    },
+    {
+      "language": "javascript",
+      "id": 26,
+      "before": "b799f1e59fad211e8f3c523c730d3cfe2df81d6107b128c644f3b13896235aa6",
+      "after": "3c9ceaaba75f076611cb52fb19638f16f759a47e1bee6ce1b400d968ffe4b8a0",
+      "match": true
+    },
+    {
+      "language": "javascript",
+      "id": 27,
+      "before": "8d0cec6ca7231a638b72ca67f5a60a45e509c0fc2e0722249d81f8bbc32f6a07",
+      "after": "c36e33c08fe83cb8b52164f73ee6253a2c38326e2b8bdf273c89f121e3780481",
+      "match": true
+    },
+    {
+      "language": "javascript",
+      "id": 28,
+      "before": "b045781fc128da9aa985db24a0e11594dbe5df8118a5c99d515b30294fd34ae3",
+      "after": "0435bbf3ba01859628ccf1ee4860f535cedf1b27234e07d45bc1127b8b076f08",
+      "match": true
+    },
+    {
+      "language": "javascript",
+      "id": 29,
+      "before": "c2673c814456a03fa1a2988394071123e4ed7d3374c8c618950410de42b548a1",
+      "after": "3a0f99c2d0175b0da7c48b86879036fb8822bebb2ed76b97e22e8cecec51c6e6",
+      "match": true
+    },
+    {
+      "language": "javascript",
+      "id": 30,
+      "before": "8ab4bcd8e119d7a2d949699cea40b17f16bfb369a3dce5205f2abd4ee8529ed4",
+      "after": "ed34d5dc60dafea27e85339c6f5ce3e8291aa8a28f7d50fd0e90f04e10b58138",
+      "match": true
+    },
+    {
+      "language": "javascript",
+      "id": 31,
+      "before": "3c552f411441c4338162b696f47aa373c9001219519eb8fd2e49203453b9cea0",
+      "after": "3c552f411441c4338162b696f47aa373c9001219519eb8fd2e49203453b9cea0",
+      "match": true
+    },
+    {
+      "language": "javascript",
+      "id": 32,
+      "before": "c245b3790706967d55ac782f054b18daf1c838247364a79e654556f695c89537",
+      "after": "6b69251763dba941e1bc32e0e56a26cd6c4d6909339678d8a04b11badb7dc2e2",
+      "match": true
+    },
+    {
+      "language": "typescript",
+      "id": 0,
+      "before": "dcd8d3b192078fae5d6bcb230c823aae3eb90ac42b1471b47c2ef861f2e687e7",
+      "after": "984515e77f74b494aff201eedbbcc65195cb3d714f0495c54e5de971bddd5f47",
+      "match": true
+    },
+    {
+      "language": "typescript",
+      "id": 1,
+      "before": "fbfcd474beed99b31c6fccbc8bf87f2dcc8407d5bf51d99536c6ce01c3de1fe8",
+      "after": "23cda23072aa649a25ce265fdbcf13bfd22c11940e775144c9a97cc953cd1f97",
+      "match": true
+    },
+    {
+      "language": "typescript",
+      "id": 2,
+      "before": "4a29a0dd7ddc3de77d05a7b8eff0d63f9b9974c2b1e9d6f67ff5693e2e8dfbc2",
+      "after": "8f927ef2779f168443edc74909525baa1536000dd3f16a4a28e5149da259b918",
+      "match": true
+    },
+    {
+      "language": "typescript",
+      "id": 3,
+      "before": "803f0bfb47c1dd0debc4709f2ced5d205153195e47e78716ca19374836e294cd",
+      "after": "b81dd047faede7df9d27f6cfe2eb1895661fb7bdb7937b3e68024c0a709d50d9",
+      "match": true
+    },
+    {
+      "language": "typescript",
+      "id": 4,
+      "before": "a63568c79f9adc3c5e2840dc53f5acd4215860663b7682ad2bf641fa9b25523f",
+      "after": "e8c3d9a15b0f13f961f788323a2e3866f3870e60f49b5415d8e9601608d4d01a",
+      "match": true
+    },
+    {
+      "language": "typescript",
+      "id": 5,
+      "before": "430841d32161cd1da421daf9c44ae33a673a56ce015bf06e72f756a6d67473bd",
+      "after": "2410d945ed67f2ac39d7de6ef71079377b32ffd1b6527dcedba3b9c4ab89baaa",
+      "match": true
+    },
+    {
+      "language": "typescript",
+      "id": 6,
+      "before": "be7caaee987addacd1113336193a3597d8940a61c2be059f4f2d09b447f276e5",
+      "after": "e6ea2aa1d41be8ee805f1bbe66c0e8711e3f64a0ff198c8eef8f052a67742bef",
+      "match": true
+    },
+    {
+      "language": "typescript",
+      "id": 7,
+      "before": "16175d79567dcf644cd82d8118ef374022cd0fb459a742335af0dbba12349340",
+      "after": "81c9ea3046d84541a5119f2a1760e9f0ddc853fda3b3600f2815d542056b79bc",
+      "match": true
+    },
+    {
+      "language": "typescript",
+      "id": 8,
+      "before": "c99d42b3932f85fadbc3bb96d48dcf7d4c22c0dd60de5d226e31bb9b8c6c6ec8",
+      "after": "3260c82cb27fdf4f59ccdcfbe5572f0f8da8be18b165479c5b17b31378560dcb",
+      "match": true
+    },
+    {
+      "language": "typescript",
+      "id": 9,
+      "before": "17baee6a43ff82b355b1cad80fdc5da6aca7cad4dbee209f50b7e7f9b46fab96",
+      "after": "b485fc61f54cd27441361b60af4df71627b21a0193ce8fae1aad52cef5bb4475",
+      "match": true
+    },
+    {
+      "language": "typescript",
+      "id": 10,
+      "before": "9f42acb7ec3ad52a0a7ff752a51a181763d0f1e70901fab7afd9f005cd851645",
+      "after": "b5eb92f74df3eaa53fc0466f425a87f9a5604b06cc929f970f4fe5577e5edbb8",
+      "match": true
+    },
+    {
+      "language": "python",
+      "id": 0,
+      "before": "d8383ecf5534bd7e8a1bea36ce81cd0b60613aa7def42e16c45911d73d21a0b9",
+      "after": "b7a13dcde4c5c839d64db8c35398d6a678bc73212e29e32210ddacfd7301af29",
+      "match": true
+    },
+    {
+      "language": "python",
+      "id": 1,
+      "before": "3f9c2e796e133da4a131090f38dfcca629ba47c446446580186bb8c638be7111",
+      "after": "63a794064e6d58c594c7ad911b5db4686f26cac36bc17b391d4bd50c485f30c6",
+      "match": true
+    },
+    {
+      "language": "python",
+      "id": 2,
+      "before": "222e10847576ccae2a6bd67dcf4f930bf28c0afe57046c27cb1e05e0f7fde274",
+      "after": "854bc38f4ddbbb3ae73c0afc0a06eb8649dd76fd465c678f7c4ed6f9d529465d",
+      "match": true
+    },
+    {
+      "language": "python",
+      "id": 3,
+      "before": "d38ba52ec48a09e9c0865facc624b3d4379b957d0a7699211b896b9757977167",
+      "after": "7128a427960385cf2efa8c181c7f058f6fc10f40b971a7708abe1d0f70ac6e5d",
+      "match": true
+    },
+    {
+      "language": "python",
+      "id": 4,
+      "before": "77d12d096eda1cd1011adf95c2ffeafe863041d36030ebeb19bd6e86533cceb0",
+      "after": "84e06e7b9cc2263430071be2021d6b5254ef1b8f20f90b69121f9c03c235fe6f",
+      "match": true
+    },
+    {
+      "language": "python",
+      "id": 5,
+      "before": "0ce36d4df846a5e4188a8e74796769663027580de096fda7c82ac8de48503671",
+      "after": "c06866e6bc9f6636ce348277ffa7ec708ca72f2e940889de49b614d771a2d2c8",
+      "match": true
+    },
+    {
+      "language": "python",
+      "id": 6,
+      "before": "3cbf61c89fd8bb2f8cb96f0048b272f606122dd34c9e4530a5a1652e22b082d5",
+      "after": "d92fcff6763c5ee755121664734cb9005aa54c8f40b614f56598a2ccd952ea3c",
+      "match": true
+    },
+    {
+      "language": "python",
+      "id": 7,
+      "before": "8a4949c9f0179fdb7cc6d11035b308d06411c43322b370bd3e53b73e824378a6",
+      "after": "51a7bb2348bb46c45565cc1316b8610991acf477062cce9bca84d9f9c5032a72",
+      "match": true
+    },
+    {
+      "language": "python",
+      "id": 8,
+      "before": "a2cf1f28840eae8139e10867625c152a44af65081fac2849b85230bc047c87b5",
+      "after": "351c421dc839642c3a9e25cddc289f2d572106f5f849fe4e1b2e93a34a838a1b",
+      "match": true
+    },
+    {
+      "language": "python",
+      "id": 9,
+      "before": "dd37797a03243f1fff1954fd3b8dab9e8bcb801e73a2778eb487f7dd7caa09cd",
+      "after": "c1b6b2418643291c78f5e63161b9792d93a480d455c3abbc0f17d8128d8506c4",
+      "match": true
+    },
+    {
+      "language": "python",
+      "id": 10,
+      "before": "d0a8aad5789617b0eb67f9faa9b4a12e6781f7b152259bd95c20239606a4d140",
+      "after": "d059688561db94c4f57e4b4319222e7ec2b924a473c9634def01ae0a0a6b0bc9",
+      "match": true
+    },
+    {
+      "language": "python",
+      "id": 11,
+      "before": "04087675b28fab4c2e4a7754dd206436e1bbe23683124c9df5ef163d822f9309",
+      "after": "824b71515b571be4094be0bd6bf5827ddd3f5e92a6d2a0be2d5b847969ce149e",
+      "match": true
+    },
+    {
+      "language": "python",
+      "id": 12,
+      "before": "ab7bf2d231d5010756dc5f4def28c328ec7e900291b1a189a9bbb88086f8cc5a",
+      "after": "9ff6ed9aa049cc1a3de6bc72c22abbc27799a3f77f21acd3e4dffbf429b0a10a",
+      "match": true
+    },
+    {
+      "language": "python",
+      "id": 13,
+      "before": "d1b072be6a65c70e30002ee2c61846860ac8bf9152556624849e56128ced9d23",
+      "after": "e92a80955620e3f2a0bad305e1394f775b1fa96ff064512908a3e0a7a7e2f8f3",
+      "match": true
+    },
+    {
+      "language": "python",
+      "id": 14,
+      "before": "62e0face79ee2b9175d62136a1b27d5f91ceda554d927df27c6ff5e9d58ada4f",
+      "after": "e8cdc298730faed37d36a200cb8ed208780d3fb37bce62e64bc9685a86ba12ec",
+      "match": true
+    },
+    {
+      "language": "python",
+      "id": 15,
+      "before": "c9224070be83279d5fd26691597c0f172ce4f303be0ef23c3f259a09927779d8",
+      "after": "58a0f977e936d825a822e78477965f1f4998b3c41ee397e30be8644d209f3316",
+      "match": true
+    },
+    {
+      "language": "python",
+      "id": 16,
+      "before": "5ea6469867c9f5353fea4c0ef8a64e7a5476641d6a555135beaae5d5442e9032",
+      "after": "a5ebbebfbb97b838d86af7976c7dda79d6d47b3b7323bf83fdad6ccbdd8d4a7b",
+      "match": true
+    },
+    {
+      "language": "python",
+      "id": 17,
+      "before": "cf71ddaa98911a3811851b6387c4eaa6bd164628c2cdac02c465b8e4521e8ef9",
+      "after": "f498f12bb50a5cde4054f51820680459142b4c4660743f608ee127ef9e67fd5a",
+      "match": true
+    },
+    {
+      "language": "python",
+      "id": 18,
+      "before": "74efb6ea85442e84125036fcac681c3b4bded0375ded5956c16a0e08377bcaac",
+      "after": "e85e3f36876a4bbd5ff9a7418071e94bf46c27a2acd91d7432f934fde3bcc813",
+      "match": true
+    },
+    {
+      "language": "python",
+      "id": 19,
+      "before": "2b4ca7370d03b1efc23bb5eb83785b45a86d32ccb4c36ccf2c8ab55b7c3bbd9c",
+      "after": "ff1361763969b152ad059d8232e0fe7da6c50ba594a1f22e84f8abb4f47d833b",
+      "match": true
+    },
+    {
+      "language": "python",
+      "id": 20,
+      "before": "df2762d309c8b2e24f2b06e065c9e3faf811ee6dd7d441645930e4b0746ed12b",
+      "after": "3ef45166eac58a4a49de9445a210ef972781900e5193ca95b07bda11499b049c",
+      "match": true
+    },
+    {
+      "language": "python",
+      "id": 21,
+      "before": "e4dc5a65991040fbfcd336df7a9d5bb4da2782c2dfda22b709cda0564dd08b6d",
+      "after": "b777deced3a653d454588b1fe270f6cf2e3285264e06c67b3b5b130b11c79dc5",
+      "match": true
+    },
+    {
+      "language": "python",
+      "id": 22,
+      "before": "1b8f48fe6a67ec94a49735d562cde6d0401e33d42f1a471d72030dac4184b6d8",
+      "after": "83f27867db35ee8a42e770c36d8bb6db1cf536dba66989f7d6121968babd817f",
+      "match": true
+    },
+    {
+      "language": "python",
+      "id": 23,
+      "before": "03a973ca63879769162b77da8d050a1946f043ab28d38cb77522fd9cd9d8e9b0",
+      "after": "ad02780f31eaf599228539d90364625b2df90e17814d93311292acc10c01c472",
+      "match": true
+    },
+    {
+      "language": "python",
+      "id": 24,
+      "before": "1f679bfc9d1dd517a54d5ea2230b433e27702f07426e68c3c7d841516556b4bc",
+      "after": "e896890f9bb919f390b3b4e409c93fa1a2b6240b7f164fd45cf943669010a777",
+      "match": true
+    },
+    {
+      "language": "python",
+      "id": 25,
+      "before": "6c17d36368aabc0c62f04a6a29ba0c03cc9b892ac69635c9b34c6e67161525fe",
+      "after": "6c17d36368aabc0c62f04a6a29ba0c03cc9b892ac69635c9b34c6e67161525fe",
+      "match": true
+    },
+    {
+      "language": "python",
+      "id": 26,
+      "before": "6199ac3b35ac70c27ef8137bf8592707530328cfa1bfdc291b568cf815b185f5",
+      "after": "6199ac3b35ac70c27ef8137bf8592707530328cfa1bfdc291b568cf815b185f5",
+      "match": true
+    },
+    {
+      "language": "python",
+      "id": 27,
+      "before": "902115ad333d3c8c15ea2f54126b54fb17300e32f84047504617cb9bab8fde70",
+      "after": "f7bc6767f3f0912ba67be406c166768d2b42254551abf31b8d71a866f4ec2312",
+      "match": true
+    },
+    {
+      "language": "python",
+      "id": 28,
+      "before": "b2e14e1b756187b6492b90fbd2cfa87bc58fefa82d3146f16d396b68a02476f9",
+      "after": "73e91af599423a4f04f0c9eefb1222c6d25877e72f8180f79b340858e7e7eb08",
+      "match": true
+    },
+    {
+      "language": "powershell",
+      "id": 0,
+      "before": "b75f2ca289d293e95d7be94ffda21b30e0bd8e533300a5b3d22b85d92f0d45d7",
+      "after": "f9da73a0982d8658e2582a6d513c12c8779c452f352c0747b4982500d796a699",
+      "match": true
+    },
+    {
+      "language": "powershell",
+      "id": 1,
+      "before": "459ee8e13df27676889efdb948088ec8bfeea6e94e90d40ccd4f27eeb7487714",
+      "after": "2862e3d5839e05ab340733852a7d48783199563365cc330e33f095fa8c5095ad",
+      "match": true
+    },
+    {
+      "language": "powershell",
+      "id": 2,
+      "before": "778839eccabc06780b108b4ff42b686ac64970b28d12bf81eb844fc69d0e9674",
+      "after": "a57f4cf115543d88eb0e3ab442c4f76b692dce3f9413c632694ccc1bf15ec59d",
+      "match": true
+    },
+    {
+      "language": "powershell",
+      "id": 3,
+      "before": "d25213d572001744c0a4c7fb13175dfcef977d249e9e5db5fbf9cc0b7393673e",
+      "after": "3a17bcb7b35b383646911936ed0818912ad03ff8e346da90cd0099de1fe41ce7",
+      "match": true
+    },
+    {
+      "language": "powershell",
+      "id": 4,
+      "before": "3d3368aef8b0529bf0c13f8150925ecf4f4492a9f1499fbd9e9db8d5700824d2",
+      "after": "e3a0fae3443d5aa6b9677f2b350a6b5299e92ae281c28cf4b381febdabf112f5",
+      "match": true
+    },
+    {
+      "language": "powershell",
+      "id": 5,
+      "before": "294d323904fada998e1025771f674a5a06cb071b4d46f852c65101cccde6c940",
+      "after": "7473af4275687181de04b019c48599f1e5db23f40fc2757d63158a28b1ee68b1",
+      "match": true
+    },
+    {
+      "language": "powershell",
+      "id": 6,
+      "before": "1e75754a27c849699deeb9d65df361471649042039c973c6b5b5bcfb1fe7bf75",
+      "after": "985facf499bb8bcd1f583b460529dca15bf5008ec5b042c219b0cdaae647191a",
+      "match": true
+    },
+    {
+      "language": "powershell",
+      "id": 7,
+      "before": "ff75da1bbc6122b319337018aa0ee891db7a2614e14956608ca38c966c7785c4",
+      "after": "7bc3700d040366fc162e9ad704b893579496202280dd92937923edf3cd8594e3",
+      "match": true
+    },
+    {
+      "language": "powershell",
+      "id": 8,
+      "before": "e1e17792a1c0e831e5911c8717bb500d70a38ac69ca09d654c4c12d745d5a8de",
+      "after": "e1e17792a1c0e831e5911c8717bb500d70a38ac69ca09d654c4c12d745d5a8de",
+      "match": true
+    },
+    {
+      "language": "powershell",
+      "id": 9,
+      "before": "db370b7438836120d47db6669263678f4de9ec3efe65d8cc9cba86aec36fd082",
+      "after": "4582cf886296de48f65d8e2566f8544b9d8210ab4912295bf4f5eff144e14c3c",
+      "match": true
+    },
+    {
+      "language": "sql",
+      "id": 0,
+      "before": "db224c6c4b0554170a94e99e34eba6c5417465930e22234c3d782791737991be",
+      "after": "123cbc951313955ad63db2c23574376c63e6774b7bf7c4ce3d1b41cdc028fbc3",
+      "match": true
+    },
+    {
+      "language": "sql",
+      "id": 1,
+      "before": "e37d8ca4373b3858c9c120352c182043a8f1542e2ba94d0cbb3aab85c44d953f",
+      "after": "eeee6d8008711f814529cd3c9c40eddbd9e6806da9795cee61559ada18ea7f5f",
+      "match": true
+    },
+    {
+      "language": "sql",
+      "id": 2,
+      "before": "f42fe298a090e8a3605b659dadcae3f9c13d1bede579a2cde0daf08eaa6f6740",
+      "after": "2470637eb9b07564eca50eb55826da902b2f588c5a9e0604e8b5fcc1ed52b0e0",
+      "match": true
+    },
+    {
+      "language": "sql",
+      "id": 3,
+      "before": "f82aedde238d7d210bd11f18526cb83c6e2e23fb7e49563ef4f938a90130f92d",
+      "after": "bd885f8c471970b9754a94d2e436af6aad87a2b06a08dbd790a583388056814e",
+      "match": true
+    },
+    {
+      "language": "sql",
+      "id": 4,
+      "before": "44dcc23371a4be1121884be1d0877b0ef23d505fc7ec180187dbbba4db40b7c5",
+      "after": "c3300cfb5f43506b397bfc7e089237380a977ffc4a545e9b6bbb5b25b2ad8ce8",
+      "match": true
+    },
+    {
+      "language": "sql",
+      "id": 5,
+      "before": "80136ee10d96491960ff840abe98b4b1100ffb2519e9b08fae6ee289e135ca8c",
+      "after": "34088f5caaf6b67b2f465fbcc0dadb72853fa506cf553895830ccd2663e50c6f",
+      "match": true
+    },
+    {
+      "language": "sql",
+      "id": 6,
+      "before": "e8c04b0d57a645efb743ca275a1fad74bb2e81b2cfd20dd8afaa90d3fbdfa940",
+      "after": "23c7e38ba290e42b7a086f4e707d4807cf5bf22160ceef6f7abb642c68114fe2",
+      "match": true
+    },
+    {
+      "language": "sql",
+      "id": 7,
+      "before": "367cdd4a0fb23554d8d5bdeed146e63afc9402bfae35f92952eb9729f5686f02",
+      "after": "e526880f7e61104a925aef7ea4294bb376708880ff2295ce42fb6602e4933669",
+      "match": true
+    },
+    {
+      "language": "sql",
+      "id": 8,
+      "before": "b71b0f847d4de078b8430b862a9d5cf2f3d8513503e2c8588aecfcce53a15ce0",
+      "after": "061f010fa22fc3a1524176d8c315edb96dc028d054fef8b9a3c69cdcc5a2f06f",
+      "match": true
+    }
+  ],
+  "executions": {
+    "c": {
+      "checked": true,
+      "receipt": "efca8a203913d44b528314af06ffd1ac379cb8286c98d90a06ae123354ece064",
+      "before": "051d2797116a36aa2660fcb4fa58fe552fa9daf785f52600751d7f8b702602e1",
+      "after": "3739f181b8860cb3ea849e6c51e4baecfcf326d782a34895ce5cdf04ea89f1de"
+    },
+    "cpp": {
+      "checked": true,
+      "receipt": "96cccbeecc05582b212f4892105b77f6d1c7a72644b70a379cf53643dab00e5c",
+      "before": "4a9aa8e728a36895a2fa375e62c2b2c2e9940d2195467109ac957cbe377abbe4",
+      "after": "f7ecb3c827ebdf1f2af410b9176f3365b174ebbd4f65b1dab6c0b303420647a7"
+    },
+    "csharp": {
+      "checked": true,
+      "receipt": "72fd7e66dc1bb6345704b6a89a378c32650b45d286aedb58dbf1e288b2d760a7",
+      "before": "995001c81bacbd84e6941f6f685454190987178289bda4873dae4bfd8219e4f7",
+      "after": "0ff610d27f3a2f68a602f1f47f0a5ded59e05da24322333b37e16ebf487f3745"
+    },
+    "julia": {
+      "checked": true,
+      "receipt": "0cf12ec76a0426c07016fedca6e4edc0721ce5153b38a340ef3cea93378482cc",
+      "before": "15c068b00d72b0455530d266d2a1bd3a8e8ffa255b5f960070decfe43f1b37db",
+      "after": "fc469b815a31237fcc4c792a8ae880955906cf85864b2e6e6a1a57183e8bea11"
+    },
+    "lua": {
+      "checked": true,
+      "receipt": "fd8299d927e92515a60d6ed7fc89c66443380bab4ee1a5c73c953fe2c4000da3",
+      "before": "75d96a86526cbcef9f9ad2508940472506bf507b9bad6dd84716a413f9e64e68",
+      "after": "113a284991d6c65c4b339d0cc448057c1a036f3081fa7353c338cd0171b2714a"
+    },
+    "matlab": {
+      "checked": true,
+      "receipt": "d69656eb5a1ef44b0dca691d1d79056df71580bf880afb8ce34998a3aab3fd70",
+      "before": "38274f509e19b27e08097a1a5f740f651114315e05e22c0b3425afa2d694e2fa",
+      "after": "2267e2ef9d40c4632068cc1c03713953a0b78d74f2c6318effd5a089991b8beb"
+    },
+    "node": {
+      "checked": true,
+      "receipt": "99864f92b696fe6aa40fa8e47c63c3692ee23d034de81caea1eca9a02aa90a44",
+      "before": "c1fd73e7b28f11292d6e42d8257fbdd6ca357c49fcef0f6fd987df289e1c287e",
+      "after": "205ba64da920ad3bf3b4675c41631a9fd46dc1cc6b0a6c7ad49f1ae1de25efd5"
+    },
+    "octave": {
+      "checked": true,
+      "receipt": "69a820875b2ba62186d3bfce130f6433ad497715c5ba3c3e777ef3e7aef8eeb3",
+      "before": "38274f509e19b27e08097a1a5f740f651114315e05e22c0b3425afa2d694e2fa",
+      "after": "2267e2ef9d40c4632068cc1c03713953a0b78d74f2c6318effd5a089991b8beb"
+    },
+    "powershell": {
+      "checked": true,
+      "receipt": "d1b55ee6be6d20864733991d3bec906d7c1c138217b27d0f58fe75e80e0692cf",
+      "before": "705f30ef78941264b537794cdf8fdabebda1fccfd94b9c559d41005370c426e2",
+      "after": "9c0f2ba0579b85e990d1a4941bc915332c03e7e116f940cb771af8591a82e01c"
+    },
+    "python": {
+      "checked": true,
+      "receipt": "84f3d314bfc8e6bdf3873e4c56abfd9e9148fe981cf1ad23a7b5460660a0d9da",
+      "before": "ee3958f5cf3c584704cbd6248e31badf73157e35fc8138896992ce86fde6f067",
+      "after": "56db8db47b378814f595a2e45787ee4c944c7f1bc91dbf590519322c25e34cbc"
+    },
+    "r": {
+      "checked": true,
+      "receipt": "24935f676e4ce1984648cbf563b15bdbb8bc860eb2ad3ae8629a682a978cd368",
+      "before": "04a01cbff78282c6aefaaae9c83cd7dce205b1f7e4f74b46606ce462543b9b39",
+      "after": "bcdcfc05c70109b4a18ab0f3fd30d5961fd086114064ce5dabaff30d8a320372"
+    },
+    "rust": {
+      "checked": true,
+      "receipt": "9243b77c05c6fa5e04fefd4fe86945bcd029c7c83722ae0947b38b7ee2f15c24",
+      "before": "feff6f85765fd2deb67b7dd113bca3bcced1b81eb96ae4be77280d3615f4b38d",
+      "after": "b9d7513bef745fdef6fc31fbfef9c8571c5cea3882815900a4287e22ef69460f"
+    },
+    "sql": {
+      "checked": true,
+      "receipt": "e660c516ede914f7131f733e8bfcbfd3d6037801d521b92f503c860633eebe39",
+      "before": "22c4ee4b017613cafad5ca43e1863fe6a0f2fa78e77857e08d89d035743ff3ab",
+      "after": "a6ed98c599e04827e90ad96dfabb8ee3125b570869c790fb413bf6879fb0167d"
+    },
+    "typescript": {
+      "checked": true,
+      "receipt": "c2f7dd0d154a09ff365b3e7d84a747c76dbbc9edbf54808ab65267e7d0dafce3",
+      "before": "8dc5ee34181136b934ca8b6f0bd76240d0a84a33db501801be51ce6b297eb609",
+      "after": "91d4bd267a7f6091bdcd360df2a14a586128ebcc99ac6f1db9ea136a87835093"
+    },
+    "wasm": {
+      "checked": true,
+      "receipt": "0bc5b8d50ad4e0759fd79fae8e272006fce40c31d6e3719d2cd9fb9682b0f940",
+      "before": "ebda41774d1506547416cb1640f12ff7c465b614349b5170e6485abb84ec9fc4",
+      "after": "bb4773e1abf15f0477f9ac45a0b7fc62a1707d0b40ce8d7ffc285f47db72eb7c"
+    }
+  },
+  "panes": [
+    {
+      "language": "node",
+      "source": "c1fd73e7b28f11292d6e42d8257fbdd6ca357c49fcef0f6fd987df289e1c287e",
+      "text": "205ba64da920ad3bf3b4675c41631a9fd46dc1cc6b0a6c7ad49f1ae1de25efd5",
+      "rule": {
+        "inferred": true,
+        "layout": true,
+        "stable": true,
+        "report": true,
+        "literal": true
+      },
+      "overflow": [
+        0,
+        0
+      ],
+      "blocks": {
+        "code": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 5
+        },
+        "cell": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 5
+        },
+        "archiveCode": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 5
+        },
+        "output": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 5
+        },
+        "extra": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 5
+        },
+        "archive": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 5
+        },
+        "automatic": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 5
+        },
+        "autoArchive": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 5
+        }
+      }
+    },
+    {
+      "language": "typescript",
+      "source": "8dc5ee34181136b934ca8b6f0bd76240d0a84a33db501801be51ce6b297eb609",
+      "text": "91d4bd267a7f6091bdcd360df2a14a586128ebcc99ac6f1db9ea136a87835093",
+      "rule": {
+        "inferred": true,
+        "layout": true,
+        "stable": true,
+        "report": true,
+        "literal": true
+      },
+      "overflow": [
+        0,
+        0
+      ],
+      "blocks": {
+        "code": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 9
+        },
+        "cell": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 9
+        },
+        "archiveCode": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 9
+        },
+        "output": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 9
+        },
+        "extra": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 9
+        },
+        "archive": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 9
+        },
+        "automatic": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 9
+        },
+        "autoArchive": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 9
+        }
+      }
+    },
+    {
+      "language": "python",
+      "source": "ee3958f5cf3c584704cbd6248e31badf73157e35fc8138896992ce86fde6f067",
+      "text": "56db8db47b378814f595a2e45787ee4c944c7f1bc91dbf590519322c25e34cbc",
+      "rule": {
+        "inferred": true,
+        "layout": true,
+        "stable": true,
+        "report": true,
+        "literal": true
+      },
+      "overflow": [
+        0,
+        0
+      ],
+      "blocks": {
+        "code": {
+          "matches": true,
+          "copy": true,
+          "colors": 4,
+          "tokens": 7
+        },
+        "cell": {
+          "matches": true,
+          "copy": true,
+          "colors": 4,
+          "tokens": 7
+        },
+        "archiveCode": {
+          "matches": true,
+          "copy": true,
+          "colors": 4,
+          "tokens": 7
+        },
+        "output": {
+          "matches": true,
+          "copy": true,
+          "colors": 4,
+          "tokens": 7
+        },
+        "extra": {
+          "matches": true,
+          "copy": true,
+          "colors": 4,
+          "tokens": 7
+        },
+        "archive": {
+          "matches": true,
+          "copy": true,
+          "colors": 4,
+          "tokens": 7
+        },
+        "automatic": {
+          "matches": true,
+          "copy": true,
+          "colors": 4,
+          "tokens": 7
+        },
+        "autoArchive": {
+          "matches": true,
+          "copy": true,
+          "colors": 4,
+          "tokens": 7
+        }
+      }
+    },
+    {
+      "language": "powershell",
+      "source": "705f30ef78941264b537794cdf8fdabebda1fccfd94b9c559d41005370c426e2",
+      "text": "9c0f2ba0579b85e990d1a4941bc915332c03e7e116f940cb771af8591a82e01c",
+      "rule": {
+        "inferred": true,
+        "layout": true,
+        "stable": true,
+        "report": true,
+        "literal": true
+      },
+      "overflow": [
+        0,
+        0
+      ],
+      "blocks": {
+        "code": {
+          "matches": true,
+          "copy": true,
+          "colors": 2,
+          "tokens": 7
+        },
+        "cell": {
+          "matches": true,
+          "copy": true,
+          "colors": 2,
+          "tokens": 7
+        },
+        "archiveCode": {
+          "matches": true,
+          "copy": true,
+          "colors": 2,
+          "tokens": 7
+        },
+        "output": {
+          "matches": true,
+          "copy": true,
+          "colors": 2,
+          "tokens": 7
+        },
+        "extra": {
+          "matches": true,
+          "copy": true,
+          "colors": 2,
+          "tokens": 7
+        },
+        "archive": {
+          "matches": true,
+          "copy": true,
+          "colors": 2,
+          "tokens": 7
+        },
+        "automatic": {
+          "matches": true,
+          "copy": true,
+          "colors": 2,
+          "tokens": 7
+        },
+        "autoArchive": {
+          "matches": true,
+          "copy": true,
+          "colors": 2,
+          "tokens": 7
+        }
+      }
+    },
+    {
+      "language": "sql",
+      "source": "22c4ee4b017613cafad5ca43e1863fe6a0f2fa78e77857e08d89d035743ff3ab",
+      "text": "a6ed98c599e04827e90ad96dfabb8ee3125b570869c790fb413bf6879fb0167d",
+      "rule": {
+        "inferred": true,
+        "layout": true,
+        "stable": true,
+        "report": true,
+        "literal": true
+      },
+      "overflow": [
+        0,
+        0
+      ],
+      "blocks": {
+        "code": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 14
+        },
+        "cell": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 14
+        },
+        "archiveCode": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 14
+        },
+        "output": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 14
+        },
+        "extra": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 14
+        },
+        "archive": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 14
+        },
+        "automatic": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 14
+        },
+        "autoArchive": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 14
+        }
+      }
+    },
+    {
+      "language": "c",
+      "source": "051d2797116a36aa2660fcb4fa58fe552fa9daf785f52600751d7f8b702602e1",
+      "text": "3739f181b8860cb3ea849e6c51e4baecfcf326d782a34895ce5cdf04ea89f1de",
+      "rule": {
+        "inferred": true,
+        "layout": true,
+        "stable": true,
+        "report": true,
+        "literal": true
+      },
+      "overflow": [
+        0,
+        0
+      ],
+      "blocks": {
+        "code": {
+          "matches": true,
+          "copy": true,
+          "colors": 5,
+          "tokens": 14
+        },
+        "cell": {
+          "matches": true,
+          "copy": true,
+          "colors": 5,
+          "tokens": 14
+        },
+        "archiveCode": {
+          "matches": true,
+          "copy": true,
+          "colors": 5,
+          "tokens": 14
+        },
+        "output": {
+          "matches": true,
+          "copy": true,
+          "colors": 5,
+          "tokens": 14
+        },
+        "extra": {
+          "matches": true,
+          "copy": true,
+          "colors": 5,
+          "tokens": 14
+        },
+        "archive": {
+          "matches": true,
+          "copy": true,
+          "colors": 5,
+          "tokens": 14
+        },
+        "automatic": {
+          "matches": true,
+          "copy": true,
+          "colors": 5,
+          "tokens": 14
+        },
+        "autoArchive": {
+          "matches": true,
+          "copy": true,
+          "colors": 5,
+          "tokens": 14
+        }
+      }
+    },
+    {
+      "language": "cpp",
+      "source": "4a9aa8e728a36895a2fa375e62c2b2c2e9940d2195467109ac957cbe377abbe4",
+      "text": "f7ecb3c827ebdf1f2af410b9176f3365b174ebbd4f65b1dab6c0b303420647a7",
+      "rule": {
+        "inferred": true,
+        "layout": true,
+        "stable": true,
+        "report": true,
+        "literal": true
+      },
+      "overflow": [
+        0,
+        0
+      ],
+      "blocks": {
+        "code": {
+          "matches": true,
+          "copy": true,
+          "colors": 5,
+          "tokens": 12
+        },
+        "cell": {
+          "matches": true,
+          "copy": true,
+          "colors": 5,
+          "tokens": 12
+        },
+        "archiveCode": {
+          "matches": true,
+          "copy": true,
+          "colors": 5,
+          "tokens": 12
+        },
+        "output": {
+          "matches": true,
+          "copy": true,
+          "colors": 5,
+          "tokens": 12
+        },
+        "extra": {
+          "matches": true,
+          "copy": true,
+          "colors": 5,
+          "tokens": 12
+        },
+        "archive": {
+          "matches": true,
+          "copy": true,
+          "colors": 5,
+          "tokens": 12
+        },
+        "automatic": {
+          "matches": true,
+          "copy": true,
+          "colors": 5,
+          "tokens": 12
+        },
+        "autoArchive": {
+          "matches": true,
+          "copy": true,
+          "colors": 5,
+          "tokens": 12
+        }
+      }
+    },
+    {
+      "language": "rust",
+      "source": "feff6f85765fd2deb67b7dd113bca3bcced1b81eb96ae4be77280d3615f4b38d",
+      "text": "b9d7513bef745fdef6fc31fbfef9c8571c5cea3882815900a4287e22ef69460f",
+      "rule": {
+        "inferred": true,
+        "layout": true,
+        "stable": true,
+        "report": true,
+        "literal": true
+      },
+      "overflow": [
+        0,
+        0
+      ],
+      "blocks": {
+        "code": {
+          "matches": true,
+          "copy": true,
+          "colors": 4,
+          "tokens": 8
+        },
+        "cell": {
+          "matches": true,
+          "copy": true,
+          "colors": 4,
+          "tokens": 8
+        },
+        "archiveCode": {
+          "matches": true,
+          "copy": true,
+          "colors": 4,
+          "tokens": 8
+        },
+        "output": {
+          "matches": true,
+          "copy": true,
+          "colors": 4,
+          "tokens": 8
+        },
+        "extra": {
+          "matches": true,
+          "copy": true,
+          "colors": 4,
+          "tokens": 8
+        },
+        "archive": {
+          "matches": true,
+          "copy": true,
+          "colors": 4,
+          "tokens": 8
+        },
+        "automatic": {
+          "matches": true,
+          "copy": true,
+          "colors": 4,
+          "tokens": 8
+        },
+        "autoArchive": {
+          "matches": true,
+          "copy": true,
+          "colors": 4,
+          "tokens": 8
+        }
+      }
+    },
+    {
+      "language": "csharp",
+      "source": "995001c81bacbd84e6941f6f685454190987178289bda4873dae4bfd8219e4f7",
+      "text": "0ff610d27f3a2f68a602f1f47f0a5ded59e05da24322333b37e16ebf487f3745",
+      "rule": {
+        "inferred": true,
+        "layout": true,
+        "stable": true,
+        "report": true,
+        "literal": true
+      },
+      "overflow": [
+        0,
+        0
+      ],
+      "blocks": {
+        "code": {
+          "matches": true,
+          "copy": true,
+          "colors": 2,
+          "tokens": 3
+        },
+        "cell": {
+          "matches": true,
+          "copy": true,
+          "colors": 2,
+          "tokens": 3
+        },
+        "archiveCode": {
+          "matches": true,
+          "copy": true,
+          "colors": 2,
+          "tokens": 3
+        },
+        "output": {
+          "matches": true,
+          "copy": true,
+          "colors": 2,
+          "tokens": 3
+        },
+        "extra": {
+          "matches": true,
+          "copy": true,
+          "colors": 2,
+          "tokens": 3
+        },
+        "archive": {
+          "matches": true,
+          "copy": true,
+          "colors": 2,
+          "tokens": 3
+        },
+        "automatic": {
+          "matches": true,
+          "copy": true,
+          "colors": 2,
+          "tokens": 3
+        },
+        "autoArchive": {
+          "matches": true,
+          "copy": true,
+          "colors": 2,
+          "tokens": 3
+        }
+      }
+    },
+    {
+      "language": "r",
+      "source": "04a01cbff78282c6aefaaae9c83cd7dce205b1f7e4f74b46606ce462543b9b39",
+      "text": "bcdcfc05c70109b4a18ab0f3fd30d5961fd086114064ce5dabaff30d8a320372",
+      "rule": {
+        "inferred": true,
+        "layout": true,
+        "stable": true,
+        "report": true,
+        "literal": true
+      },
+      "overflow": [
+        0,
+        0
+      ],
+      "blocks": {
+        "code": {
+          "matches": true,
+          "copy": true,
+          "colors": 5,
+          "tokens": 16
+        },
+        "cell": {
+          "matches": true,
+          "copy": true,
+          "colors": 5,
+          "tokens": 16
+        },
+        "archiveCode": {
+          "matches": true,
+          "copy": true,
+          "colors": 5,
+          "tokens": 16
+        },
+        "output": {
+          "matches": true,
+          "copy": true,
+          "colors": 5,
+          "tokens": 16
+        },
+        "extra": {
+          "matches": true,
+          "copy": true,
+          "colors": 5,
+          "tokens": 16
+        },
+        "archive": {
+          "matches": true,
+          "copy": true,
+          "colors": 5,
+          "tokens": 16
+        },
+        "automatic": {
+          "matches": true,
+          "copy": true,
+          "colors": 5,
+          "tokens": 16
+        },
+        "autoArchive": {
+          "matches": true,
+          "copy": true,
+          "colors": 5,
+          "tokens": 16
+        }
+      }
+    },
+    {
+      "language": "julia",
+      "source": "15c068b00d72b0455530d266d2a1bd3a8e8ffa255b5f960070decfe43f1b37db",
+      "text": "fc469b815a31237fcc4c792a8ae880955906cf85864b2e6e6a1a57183e8bea11",
+      "rule": {
+        "inferred": true,
+        "layout": true,
+        "stable": true,
+        "report": true,
+        "literal": true
+      },
+      "overflow": [
+        0,
+        0
+      ],
+      "blocks": {
+        "code": {
+          "matches": true,
+          "copy": true,
+          "colors": 2,
+          "tokens": 3
+        },
+        "cell": {
+          "matches": true,
+          "copy": true,
+          "colors": 2,
+          "tokens": 3
+        },
+        "archiveCode": {
+          "matches": true,
+          "copy": true,
+          "colors": 2,
+          "tokens": 3
+        },
+        "output": {
+          "matches": true,
+          "copy": true,
+          "colors": 2,
+          "tokens": 3
+        },
+        "extra": {
+          "matches": true,
+          "copy": true,
+          "colors": 2,
+          "tokens": 3
+        },
+        "archive": {
+          "matches": true,
+          "copy": true,
+          "colors": 2,
+          "tokens": 3
+        },
+        "automatic": {
+          "matches": true,
+          "copy": true,
+          "colors": 2,
+          "tokens": 3
+        },
+        "autoArchive": {
+          "matches": true,
+          "copy": true,
+          "colors": 2,
+          "tokens": 3
+        }
+      }
+    },
+    {
+      "language": "lua",
+      "source": "75d96a86526cbcef9f9ad2508940472506bf507b9bad6dd84716a413f9e64e68",
+      "text": "113a284991d6c65c4b339d0cc448057c1a036f3081fa7353c338cd0171b2714a",
+      "rule": {
+        "inferred": true,
+        "layout": true,
+        "stable": true,
+        "report": true,
+        "literal": true
+      },
+      "overflow": [
+        0,
+        0
+      ],
+      "blocks": {
+        "code": {
+          "matches": true,
+          "copy": true,
+          "colors": 4,
+          "tokens": 6
+        },
+        "cell": {
+          "matches": true,
+          "copy": true,
+          "colors": 4,
+          "tokens": 6
+        },
+        "archiveCode": {
+          "matches": true,
+          "copy": true,
+          "colors": 4,
+          "tokens": 6
+        },
+        "output": {
+          "matches": true,
+          "copy": true,
+          "colors": 4,
+          "tokens": 6
+        },
+        "extra": {
+          "matches": true,
+          "copy": true,
+          "colors": 4,
+          "tokens": 6
+        },
+        "archive": {
+          "matches": true,
+          "copy": true,
+          "colors": 4,
+          "tokens": 6
+        },
+        "automatic": {
+          "matches": true,
+          "copy": true,
+          "colors": 4,
+          "tokens": 6
+        },
+        "autoArchive": {
+          "matches": true,
+          "copy": true,
+          "colors": 4,
+          "tokens": 6
+        }
+      }
+    },
+    {
+      "language": "matlab",
+      "source": "38274f509e19b27e08097a1a5f740f651114315e05e22c0b3425afa2d694e2fa",
+      "text": "2267e2ef9d40c4632068cc1c03713953a0b78d74f2c6318effd5a089991b8beb",
+      "rule": {
+        "inferred": true,
+        "layout": true,
+        "stable": true,
+        "report": true,
+        "literal": true
+      },
+      "overflow": [
+        0,
+        0
+      ],
+      "blocks": {
+        "code": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 4
+        },
+        "cell": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 4
+        },
+        "archiveCode": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 4
+        },
+        "output": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 4
+        },
+        "extra": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 4
+        },
+        "archive": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 4
+        },
+        "automatic": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 4
+        },
+        "autoArchive": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 4
+        }
+      }
+    },
+    {
+      "language": "octave",
+      "source": "38274f509e19b27e08097a1a5f740f651114315e05e22c0b3425afa2d694e2fa",
+      "text": "2267e2ef9d40c4632068cc1c03713953a0b78d74f2c6318effd5a089991b8beb",
+      "rule": {
+        "inferred": true,
+        "layout": true,
+        "stable": true,
+        "report": true,
+        "literal": true
+      },
+      "overflow": [
+        0,
+        0
+      ],
+      "blocks": {
+        "code": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 4
+        },
+        "cell": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 4
+        },
+        "archiveCode": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 4
+        },
+        "output": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 4
+        },
+        "extra": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 4
+        },
+        "archive": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 4
+        },
+        "automatic": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 4
+        },
+        "autoArchive": {
+          "matches": true,
+          "copy": true,
+          "colors": 3,
+          "tokens": 4
+        }
+      }
+    },
+    {
+      "language": "wasm",
+      "source": "ebda41774d1506547416cb1640f12ff7c465b614349b5170e6485abb84ec9fc4",
+      "text": "bb4773e1abf15f0477f9ac45a0b7fc62a1707d0b40ce8d7ffc285f47db72eb7c",
+      "rule": {
+        "inferred": true,
+        "layout": true,
+        "stable": true,
+        "report": true,
+        "literal": true
+      },
+      "overflow": [
+        0,
+        0
+      ],
+      "blocks": {
+        "code": {
+          "matches": true,
+          "copy": true,
+          "colors": 5,
+          "tokens": 25
+        },
+        "cell": {
+          "matches": true,
+          "copy": true,
+          "colors": 5,
+          "tokens": 25
+        },
+        "archiveCode": {
+          "matches": true,
+          "copy": true,
+          "colors": 5,
+          "tokens": 25
+        },
+        "output": {
+          "matches": true,
+          "copy": true,
+          "colors": 5,
+          "tokens": 25
+        },
+        "extra": {
+          "matches": true,
+          "copy": true,
+          "colors": 5,
+          "tokens": 25
+        },
+        "archive": {
+          "matches": true,
+          "copy": true,
+          "colors": 5,
+          "tokens": 25
+        },
+        "automatic": {
+          "matches": true,
+          "copy": true,
+          "colors": 5,
+          "tokens": 25
+        },
+        "autoArchive": {
+          "matches": true,
+          "copy": true,
+          "colors": 5,
+          "tokens": 25
+        }
+      }
+    }
+  ],
+  "controls": 11,
+  "signals": [
+    {
+      "expected": "javascript",
+      "observed": "javascript"
+    },
+    {
+      "expected": "python",
+      "observed": "python"
+    },
+    {
+      "expected": "octave",
+      "observed": "octave"
+    },
+    {
+      "expected": "julia",
+      "observed": "julia"
+    },
+    {
+      "expected": "lua",
+      "observed": "lua"
+    },
+    {
+      "expected": "r",
+      "observed": "r"
+    },
+    {
+      "expected": "json",
+      "observed": "json"
+    },
+    {
+      "expected": "xml",
+      "observed": "xml"
+    },
+    {
+      "expected": "text",
+      "observed": "text"
+    },
+    {
+      "expected": "text",
+      "observed": "text"
+    },
+    {
+      "expected": "text",
+      "observed": "text"
+    },
+    {
+      "expected": "text",
+      "observed": "text"
+    },
+    {
+      "expected": "text",
+      "observed": "text"
+    },
+    {
+      "expected": "text",
+      "observed": "text"
+    },
+    {
+      "expected": "markdown",
+      "observed": "markdown"
+    }
+  ],
+  "raw": {
+    "display139/checks": "b4230421cd4ecb12cfc5eddd20ebcc0735d5b7e0d068211ede128864645880a2",
+    "archive139/data": "55adf9ca5778eacc19131db568bb68af898d09ce1eb1c288d5338f4be3ea4caa",
+    "parse139-all": "e24e616f3376939bddc5a9beaba628431ea6c0cf70b50d368deb784c2d141ecb",
+    "browser139/results": "8117f907efe4dc3aacf936ec161ea7ddab026db6822c3ecbc5a1564c4e155b8d"
+  }
+}

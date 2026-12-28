@@ -1,0 +1,162 @@
+{
+  "inventory": "d1a318d8716d8fcb0ebe86573215e69c2bd587a9044159bd2a5ffaf9e8f4e479",
+  "groups": {
+    "automatic": {
+      "calls": 14,
+      "cli": "354298e06c4272b6e5413bfd0554bc8f35e7862bc0dabe432909948964751beb",
+      "script": "49aee45b13659a54e741873ae94474008b3fef212aaf4b4ade8e384e0dde135f",
+      "receipt": "27d331a337e7d1833bd6a97850345355225416809369121908835c13f1592cb5",
+      "names": [
+        "explicit-auto",
+        "auto-inline",
+        "implicit",
+        "ts-alias",
+        "no-implicit-string-exec",
+        "ambiguous-refused",
+        "actual-dispatch",
+        "no-wrapper"
+      ]
+    },
+    "locked": {
+      "calls": 78,
+      "cli": "354298e06c4272b6e5413bfd0554bc8f35e7862bc0dabe432909948964751beb",
+      "script": "7061d1445bb96b86c27b9dc692f278e5ef66069fde19865885e3e2e26fdff3c4",
+      "receipt": "4f874fc5c6216be44cc4c91ce4fd9852e51fe9a4cfaff0a20e06f2c86c39091f",
+      "names": [
+        "no-matching-library-before-install",
+        "matching-helper",
+        "wrong-bytes-blocked",
+        "no-launch-for-mismatch",
+        "ready-node",
+        "manager-runs-node",
+        "lock-cleared-node",
+        "ready-bun",
+        "manager-runs-bun",
+        "lock-cleared-bun",
+        "ready-python",
+        "manager-runs-python",
+        "lock-cleared-python",
+        "ready-powershell",
+        "manager-runs-powershell",
+        "lock-cleared-powershell",
+        "same-session-catalog",
+        "reconnected-catalog",
+        "transitive-xml-dependency",
+        "fresh-versions",
+        "fresh-imports-node",
+        "fresh-imports-bun",
+        "fresh-imports-python",
+        "fresh-imports-powershell",
+        "fresh-reuse-node",
+        "fresh-reuse-bun",
+        "fresh-reuse-python",
+        "fresh-reuse-powershell",
+        "fresh-node-export",
+        "fresh-local-path-bun",
+        "fresh-local-path-python",
+        "fresh-local-path-powershell",
+        "reconnected-versions",
+        "reconnected-imports-node",
+        "reconnected-imports-bun",
+        "reconnected-imports-python",
+        "reconnected-imports-powershell",
+        "reconnected-reuse-node",
+        "reconnected-reuse-bun",
+        "reconnected-reuse-python",
+        "reconnected-reuse-powershell",
+        "reconnected-node-export",
+        "reconnected-local-path-bun",
+        "reconnected-local-path-python",
+        "reconnected-local-path-powershell",
+        "node-pinned",
+        "matched-locked-packages"
+      ]
+    },
+    "novel": {
+      "calls": 54,
+      "cli": "354298e06c4272b6e5413bfd0554bc8f35e7862bc0dabe432909948964751beb",
+      "script": "b47200c54b1a9c40fd8573b5d059eeaa83071f53623536a170c57a051e9ada45",
+      "receipt": "04e21a8ee76adf097ff4cf52ea343b4690656090cc9c924ad636ba7f40436855",
+      "names": [
+        "fresh-names",
+        "before",
+        "add-node",
+        "add-bun",
+        "add-python",
+        "add-powershell",
+        "warm-node",
+        "warm-bun",
+        "warm-python",
+        "warm-powershell",
+        "workspace-results",
+        "desktop-node",
+        "desktop-bun",
+        "desktop-python",
+        "desktop-powershell",
+        "desktop-results",
+        "model-lookups",
+        "dispatch",
+        "branches",
+        "stale",
+        "reconnected-node",
+        "reconnected-bun",
+        "reconnected-python",
+        "reconnected-powershell",
+        "read-only-results"
+      ]
+    },
+    "program": {
+      "calls": 16,
+      "cli": "354298e06c4272b6e5413bfd0554bc8f35e7862bc0dabe432909948964751beb",
+      "script": "40b08dafed2ca35483d6e665a9168aca7462f2711da45112b41541b0efc72879",
+      "receipt": "e8f26386e298885ee3aead7ee13284b4020a8ed04125da2234e6d3b98a3c04ed",
+      "names": [
+        "empty",
+        "before",
+        "install-1.0.0",
+        "found-1.0.0",
+        "result-1.0.0",
+        "install-2.0.0",
+        "found-2.0.0",
+        "result-2.0.0",
+        "uninstall",
+        "removed",
+        "reopened"
+      ]
+    }
+  },
+  "transaction": [
+    {
+      "action": "start",
+      "version": "1.0.38",
+      "sourceHash": "31543e481d0bc22e7dfc5372f907448ef52aca6cda235d91a90ab93e174eb197",
+      "verified": 186
+    },
+    {
+      "action": "upgrade",
+      "version": "1.0.39",
+      "sourceHash": "d1a318d8716d8fcb0ebe86573215e69c2bd587a9044159bd2a5ffaf9e8f4e479",
+      "verified": 187
+    },
+    {
+      "action": "idempotence",
+      "version": "1.0.39",
+      "sourceHash": "d1a318d8716d8fcb0ebe86573215e69c2bd587a9044159bd2a5ffaf9e8f4e479",
+      "verified": 187
+    },
+    {
+      "action": "rollback",
+      "version": "1.0.38",
+      "sourceHash": "31543e481d0bc22e7dfc5372f907448ef52aca6cda235d91a90ab93e174eb197",
+      "verified": 186
+    },
+    {
+      "action": "candidate",
+      "version": "1.0.39",
+      "sourceHash": "d1a318d8716d8fcb0ebe86573215e69c2bd587a9044159bd2a5ffaf9e8f4e479",
+      "verified": 187
+    }
+  ],
+  "transactionLog": "9daf817b83544016cbd0ba36b1a3e9575c599938e3c6de843f79ac7c2183a5e3",
+  "inference": false
+}

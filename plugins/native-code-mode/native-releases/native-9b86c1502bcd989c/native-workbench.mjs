@@ -1,0 +1,436 @@
+// Dispatch only. Data, interpreters, user paths and recipes stay in the language sandbox.
+import path from 'node:path';
+import {readFile} from 'node:fs/promises';
+import {diskBudget} from './native-activity.mjs';
+import {fileURLToPath} from 'node:url';
+import {createHash,randomBytes,randomUUID} from 'node:crypto';
+import {extraLanguages as languages} from './native-inline-routing.mjs';
+const VERSION='1.0.39';
+const topics={
+  help:'Выбрать действие · query, topic или action',
+  api:'Найти модули для передачи таблиц через Node.js, Bun и Python',
+  kit:'Получить локальную библиотеку Code Mode · output_format raw',
+  profile:'Время и объём вызовов этого подключения · limit',
+  doctor:'Проверить доступность сред и библиотек',
+  query:'Сверить данные через DuckDB · sql, tables, bind, plan, save, limit',
+  'table.write':'Сохранить таблицу · source, save, format, if_version',
+  'table.page':'Открыть строки таблицы · ref, start, limit, columns',
+  'table.check':'Проверить полноту · source, key, required, units, bounds (min, max, integer), sums, expected, pages, page_count',
+  'table.diff':'Сравнить таблицы · before, after, key',
+  'calc.total':'Разовый расчёт без записи индекса · key, formulas, sums, source',
+  'calc.update':'Пересчитать затронутые строки · name, key, formulas, sums, source или changes, remove, if_version',
+  'calc.page':'Открыть расчёт · name, version, start, limit',
+  'object.put':'Сохранить данные · name, value или path, if_version',
+  'object.list':'Найти версии данных · name, history, offset, limit',
+  'object.info':'Проверить хеш и получить путь · ref',
+  'object.read':'Получить значение · ref',
+  'object.page':'Дочитать байты · ref, start, count',
+  'object.fork':'Создать ветку данных · ref, name',
+  'object.restore':'Вернуть версию данных · ref, name, if_version',
+  'object.trace':'Установить происхождение · ref, depth',
+  'snapshot.save':'Сохранить снимок · name, values, code_refs, libraries, if_version',
+  'snapshot.load':'Восстановить снимок · ref, keys, into_session, replace',
+  'snapshot.watch':'Сохранять изменения переменных Python · name, keys, if_version',
+  'snapshot.unwatch':'Завершить наблюдение · name',
+  'document.read':'Разобрать документ · path, pages, ocr, save',
+  'document.diff':'Сравнить документы · before, after, key',
+  'document.verify':'Проверить извлечение · path, pages, ocr',
+  'index.update':'Обновить индекс · name, project, paths, ocr',
+  'index.search':'Найти в созданном индексе · name и query обязательны, limit',
+  'index.impact':'Найти связанные документы · name, tags, paths',
+  'index.source':'Показать страницу или ячейку · name, id',
+  'engineering.check':'Сверить ведомость и источники · source, evidence, requirements, key, quantity, price, compare, expected_total',
+  'recipe.save':'Проверить и сохранить рецепт · name, steps, tests, dependencies, if_version',
+  'recipe.search':'Найти проверенный рецепт · query, limit',
+  'recipe.impact':'Проверить зависимые рецепты · name',
+  'recipe.test':'Проверить рецепт · ref, dependents',
+  'recipe.plan':'Показать проверенные шаги и необходимые привязки для Code Mode · ref',
+  'recipe.run':'Выполнить рецепт · ref, params, run_id',
+  'recipe.resume':'Продолжить проверенные шаги · ref, params, run_id',
+  'recipe.export':'Подготовить перенос · ref',
+  'recipe.import':'Проверить пакет перед установкой · path, name',
+  'recipe.parameters':'Выделить изменяемые поля · before, after',
+  'checkpoint.get':'Загрузить контрольную точку · id, version',
+  'checkpoint.put':'Записать контрольную точку · id, version, value',
+  view:'Подготовить данные для просмотра · kind, data, title',
+};
+// A renderer can request a different window of exactly one immutable reference.
+const windows=new Map();
+function grantLocations(p,auth,opts,session,view){
+  if(!session||p.space?.scope==='call'||opts.session_id==='auto'||view?.kind!=='trace')return;
+  const data=view.data;
+  if(!data||typeof data!=='object')return;
+  const items=Array.isArray(data)?data:(data.matches??data.records??data.sources??data.affected??[data]);
+  if(!Array.isArray(items))return;
+  const entries=new Map();
+  let bytes=0;
+  for(const [i,o]of items.entries()){
+    if(!o?.loc||typeof o.loc!=='object')continue;
+    const hash=o.hash??data.hash;
+    if(!/^[a-f0-9]{64}$/.test(hash))continue;
+    let file=o.path??data.path;
+    if(typeof file!=='string')file='';
+    if(!path.isAbsolute(file)&&typeof o.url==='string'&&o.url.startsWith('file:')){try{file=fileURLToPath(o.url)}catch{continue}}
+    if(!path.isAbsolute(file??''))continue;
+    const loc=o.loc;
+    const pdf=/\.pdf$/i.test(file)&&Number.isSafeInteger(loc.page)&&loc.page>0;
+    const excel=/\.xls[xm]$/i.test(file)&&typeof loc.sheet==='string'&&!!loc.sheet&&typeof loc.cell==='string'&&/^[A-Z]{1,3}[1-9][0-9]{0,6}$/.test(loc.cell);
+    if(!pdf&&!excel)continue;
+    const d={focus:true,path:file,hash,loc};
+    bytes+=Buffer.byteLength(JSON.stringify(d));
+    if(bytes>65536||entries.size>=200)break;
+    entries.set(i,d);
+  }
+  if(!entries.size)return;
+  while(windows.size>=40)windows.delete(windows.keys().next().value);
+  const key=randomBytes(24).toString('hex');
+  windows.set(key,{session,scope:auth.sessionScope,thread:auth.thread,entries,inputs:{kind:'source'},
+    opts:{session_id:opts.session_id??'lab',...(opts.cwd&&{cwd:opts.cwd})},until:Date.now()+1800000});
+  view.locations={key,indices:[...entries.keys()]};
+}
+const grant=(p,auth,opts,session)=>{
+  if(typeof session!=='string'||!session)return;
+  if(!['table','sql','pdf'].includes(p.kind)||!p.data||p.space?.scope==='call'||opts.session_id==='auto')return;
+  const ref=p.data.ref;
+  const pdf=p.kind==='pdf';
+  if(pdf?(!path.isAbsolute(p.data.path||'')||!/^[a-f0-9]{64}$/.test(p.data.hash)):
+     (!ref||typeof ref.name!=='string'||!Number.isSafeInteger(ref.version)||!/^[a-f0-9]{64}$/.test(ref.hash)))return;
+  while(windows.size>=40)windows.delete(windows.keys().next().value);
+  const key=randomBytes(24).toString('hex');
+  const data=pdf?{path:p.data.path,hash:p.data.hash,...(p.data.query&&{query:String(p.data.query).slice(0,320)})}:{ref};
+  const inputs={kind:p.kind,data,...(p.storage&&{storage:p.storage}),...(p.space&&{space:p.space})};
+  if(Buffer.byteLength(JSON.stringify(inputs))>4096)return;
+  windows.set(key,{session,scope:auth.sessionScope,thread:auth.thread,inputs,opts:{session_id:opts.session_id??'lab',...(opts.cwd&&{cwd:opts.cwd})},until:Date.now()+1800000});
+  return key;
+};
+export async function readWindow(args,meta,services){
+  const {authority,execution}=services;
+  const old=windows.get(args.key);
+  // UI requests may omit sessionId. Only the original, server-issued grant can
+  // supply it. The live thread, launcher, cwd, policy and any provided ID must match.
+  if(!old||old.busy||old.until<Date.now()||old.thread!==meta?.threadId||
+    (Object.hasOwn(meta,'sessionId')&&meta.sessionId!==old.session))throw Error('Недействительное окно просмотра.');
+  meta={...meta,sessionId:old.session};
+  const auth=authority(meta);
+  if(old.scope!==auth.sessionScope||old.thread!==auth.thread)
+    throw Error('Откройте эту таблицу или PDF повторно в исходном чате.');
+  if(!Number.isSafeInteger(args.offset)||args.offset<0||args.workbench!==true||
+     Object.keys(args).some(k=>!['offset','key','workbench','sort','desc','count'].includes(k))||
+     (args.sort!=null&&(typeof args.sort!=='string'||args.sort.length>160))||
+     (args.count!=null&&(!Number.isInteger(args.count)||args.count<1||args.count>100)))throw Error('Некорректный диапазон просмотра.');
+  old.busy=true;
+  try{
+    const inputs={...old.inputs};
+    if(old.entries){
+      inputs.data=old.entries.get(args.offset);
+      if(!inputs.data||args.sort!=null||args.count!=null||args.desc!=null)throw Error('Неизвестная область документа.');
+    }else if(inputs.kind==='pdf')inputs.data={...inputs.data,page:args.offset+1};
+    else Object.assign(inputs,{start:args.offset,limit:args.count||32,...(args.sort&&{sort:args.sort,desc:!!args.desc})});
+    const {params}=await workbench({op:'view',inputs,output_format:'raw',...old.opts,title:'Открыть область просмотра',yield_after_ms:15000,timeout_ms:18000},{...services,auth},true);
+    const request=(name,p)=>execution.call({method:'tools/call',id:randomUUID(),params:{name,arguments:p,_meta:meta}});
+    let result=await request('python',params);
+    if(result?.structuredContent?.state==='running')result=await request('exec_wait',{job_id:result.structuredContent.job_id,wait_ms:4000,output_format:'raw'});
+    const shown=result?._meta?.['native-execution/workbench']?.view;
+    if(result?.isError||!shown||shown.kind!==inputs.kind)throw Error('Нельзя прочитать область просмотра. Проверьте доступность версии и прав.');
+    return {content:[],_meta:{'native-execution/window':shown}};
+  }finally{old.busy=false}
+}
+const key=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
+const allowed=new Set(['op','inputs','code','title','language','session_id','output_format','save_as','load_values','load_versions','load_parts','if_version','yield_after_ms','timeout_ms','cwd','result_language']);
+const pyLoader=[
+  'def _native_workbench_121():',
+  '    import importlib.util as u, sys, os',
+  '    cache=sys.dont_write_bytecode',
+  '    sys.dont_write_bytecode=True',
+  '    try:',
+  '        ctl=native_values["nativeLabControl"]',
+  '        k="_native_lab_121"',
+  '        pkg=sys.modules.get(k)',
+  '        if pkg is None:',
+  '            spec=u.spec_from_file_location(k,ctl["module"],submodule_search_locations=[os.path.dirname(ctl["module"])])',
+  '            pkg=u.module_from_spec(spec)',
+  '            sys.modules[k]=pkg',
+  '            try:spec.loader.exec_module(pkg)',
+  '            except BaseException:',
+  '                sys.modules.pop(k,None);raise',
+  '        if os.path.normcase(pkg.__file__)!=os.path.normcase(ctl["module"]):raise RuntimeError("Сменился выпуск Native.")',
+  '        pkg.run(globals())',
+  '    finally:sys.dont_write_bytecode=cache',
+  'try:_native_workbench_121()',
+  'finally:del _native_workbench_121'
+].join('\n');
+function renderInline(title,data,raw,source){
+  const content=[{type:'text',text:source||JSON.stringify(data,null,2)}];
+  return {content,...(raw&&{structuredContent:data}),_meta:{'native-execution/title':title}};
+}
+// Merge only simultaneous read requests from the same chat, permission
+// scope, directory and store. Nothing survives until the next dispatch.
+// In particular an install followed by an awaited lookup always sees disk.
+const reads=new Map();
+function gather(kind,root,auth,input,lookup){
+  if(!auth?.sessionScope||!auth.thread||!root)return lookup([input]).then(rows=>rows[0]);
+  const key=JSON.stringify([kind,root,auth.thread,auth.sessionScope,auth.cwd]);
+  let wave=reads.get(key);
+  if(!wave||wave.length===12){
+    wave=[];
+    reads.set(key,wave);
+    setImmediate(async()=>{
+      if(reads.get(key)===wave)reads.delete(key);
+      try{
+        const rows=await lookup(wave.map(row=>row.input));
+        if(rows.length!==wave.length)throw Error('Неполный ответ при поиске.');
+        for(const [index,entry]of wave.entries())entry.resolve(rows[index]);
+      }catch(error){
+        // A malformed or unreadable manifest in one runtime must not
+        // suppress results from other runtimes. Only metadata reads retry.
+        if(wave.length===1){wave[0].reject(error);return;}
+        for(const entry of wave){
+          try{entry.resolve((await lookup([entry.input]))[0]);}
+          catch(failure){entry.reject(failure);}
+        }
+      }
+    });
+  }
+  return new Promise((resolve,reject)=>wave.push({input,resolve,reject}));
+}
+export async function workbench(args,context,readOnlyPage=false) {
+  if(args.op!=='help')return selectedOperation(args,context,readOnlyPage);
+  const p=args.inputs??{};
+  const explicit=Object.hasOwn(p,'project')||Object.hasOwn(args,'project');
+  const {auth,inspectEnvironment}=context;
+  // No directory scans at startup or on ordinary execution. Consider the
+  // current project only during a real search within a local unrestricted cwd.
+  const implicit=!explicit&&inspectEnvironment&&auth?.state?.permissionProfile?.type==='disabled'&&
+    /^[a-z]:[\\/][^\\/]/iu.test(auth.cwd)&&!p.topic&&(typeof p.query==='string'||Array.isArray(p.queries));
+  if(!explicit&&!implicit)return selectedOperation(args,context,readOnlyPage);
+  if(explicit&&(Object.keys(args).some(k=>!['op','title','output_format','inputs','language','project'].includes(k))||
+     ownProject(p)&&ownProject(args)||!p||Array.isArray(p)||typeof p!=='object'||
+     ![undefined,'raw','raw_view','report'].includes(args.output_format)))
+    throw Error('Для поиска по проекту передайте только op help, title и inputs с project.');
+  const {project:top,...plain}=args;
+  const {project=top===undefined?true:top,...inputs}=p;
+  plain.inputs=inputs;
+  if(project===false)return selectedOperation(plain,context,readOnlyPage);
+  const {readProjectRequest,useProjectReply,describeProject,projectCannotOverride}=await import('./native-project.mjs');
+  // Only overlap independent work after the planner confirms a library lookup.
+  // A plain operation never scans a project. A miss cannot mask the main reply.
+  async function inspectProject() {
+    const filter={...inputs,project,...(args.language&&{language:args.language})};
+    const request=readProjectRequest(filter,auth);
+    if(request.queries.length===1&&auth?.state?.permissionProfile?.type==='disabled'){
+      return gather('project',request.root,auth,request.queries[0],async queries=>{
+        const result=await inspectEnvironment(auth,{...request,queries});
+        return result.matches.map(match=>({
+          root:result.root,environments:result.environments.map(item=>({...item})),
+          matches:[match&&{...match}],
+        }));
+      });
+    }
+    return inspectEnvironment(auth,request);
+  }
+  let probe, prior, lookup, pending;
+  if (implicit) {
+    const start = () => {
+      pending ??= inspectProject().catch(() => undefined);
+    };
+    prior = await selectedOperation(plain, context, readOnlyPage, data => { lookup = data; }, start);
+    if (!lookup || lookup.separated || (lookup.results ?? [lookup]).every(projectCannotOverride)) return prior;
+    start();
+    probe = await pending;
+    if (!probe) return prior;
+  } else {
+    probe = await inspectProject();
+  }
+  const hasQuery=probe.matches.length>0;
+  const raw=args.output_format==='raw';
+  if(implicit&&!probe.matches.some(Boolean))return prior;
+  const base=lookup??(hasQuery?(await selectedOperation({...plain,output_format:'raw'},context,readOnlyPage)).result.structuredContent:
+    {version:VERSION,input:'Для проекта задайте project при запуске. В общей среде опустите это поле.'});
+  if(base.separated)return selectedOperation(plain,context,readOnlyPage);
+  const data=useProjectReply(base,probe,inputs);
+  const title=(typeof args.title==='string'&&args.title.trim().slice(0,80).toWellFormed())||'Проверить среды проекта';
+  const {choiceText}=await import('./native-task-choices.mjs');
+  const lines=hasQuery?(data.results??[data]).map((row,i)=>{
+    const pick=row.selection??row.proposal;
+    const info=pick?choiceText(pick,topics):row.field?.hint??row.input??'Совпадений в среде проекта нет.';
+    return (data.results?(i+1)+'. ':'')+(pick?.environment==='project'?'В проекте · ':
+      pick?.environment==='native'?'Общая среда · ':'')+info;
+  }):[data.input];
+  return {result:renderInline(title,data,raw,[describeProject(data),...lines].join('\n\n'))};
+}
+const ownProject=v=>Object.hasOwn(v,'project');
+async function selectedOperation(args,{auth,codexHome,packages,activity,profile,release,session},readOnlyPage=false,observeLookup,onLibrary) {
+  // Do not parse a rendered string or repeat the catalog scan on a project miss.
+  const inline=observeLookup ? (title,data,raw,text)=>{
+    observeLookup(data);
+    return renderInline(title,data,raw,text);
+  } : renderInline;
+  // A runtime on a lookup is a filter only. Preserve all execution guards
+  // and reject conflicting environments or extra fields.
+  if(args.op==='help'&&Object.hasOwn(args,'language')&&typeof args.inputs?.query==='string'&&
+     args.inputs.query.trim()&&!Array.isArray(args.inputs)&&Object.keys(args.inputs).every(k=>k==='query'||k==='language')){
+    const {packageRuntime,validSearchRuntime}=await import('./native-task-choices.mjs');
+    const {language,inputs,...rest}=args;
+    if(typeof language!=='string'||!validSearchRuntime(language)||
+       (Object.hasOwn(inputs,'language')&&packageRuntime(language)!==packageRuntime(inputs.language)))
+      throw Error('Укажите одну среду поиска в inputs.language.');
+    args={...rest,inputs:{...inputs,language:inputs.language??language}};
+  }
+  const lang=args.language, code=args.code;
+  if(!args.op&&!languages.includes(lang))throw Error('Укажите op или язык.');
+  if(args.op&&lang)throw Error('Передайте только op либо language.');
+  const op=args.op||(lang==='sql'?'query':'language');
+  if(typeof op!=='string'||!(Object.hasOwn(topics,op)||(!args.op&&op==='language')))throw Error('Неизвестная операция Native. Выберите op help.');
+  if(!['raw','raw_view','report',undefined].includes(args.output_format))throw Error('Неизвестный формат.');
+  if(Object.keys(args).some(k=>!allowed.has(k)))throw Error('Не смешивайте op или расширенный язык с файловым запуском, настройками либо повторным чтением.');
+  if ((lang && (typeof code!=='string'||!code.trim()))||(!lang&&Object.hasOwn(args,'code')))throw Error('Передайте код через language или используйте op с inputs.');
+  const p=args.inputs??{};
+  if(!p||typeof p!=='object'||Array.isArray(p)||Object.hasOwn(p,'nativeLabControl'))throw Error('Нужен словарь inputs без зарезервированных имён.');
+  if(op==='index.search'){
+    if(!Object.hasOwn(p,'name')||typeof p.name!=='string'||!p.name.trim())
+      throw Error('Для index.search укажите inputs.name созданного индекса и inputs.query. Для поиска инструмента или методики используйте op:"help" с inputs.query.');
+    if(!Object.hasOwn(p,'query')||typeof p.query!=='string'||!p.query.trim())
+      throw Error('Для index.search укажите непустой текст в inputs.query.');
+  }
+  const title=(typeof args.title==='string'?args.title.trim():'').slice(0,80).toWellFormed()||
+    (lang?'Выполнить '+lang:topics[op].split(' · ')[0]);
+  const raw=args.output_format==='raw';
+  if(['help','profile','kit','api'].includes(op)){
+    if(Object.keys(args).some(k=>!['op','title','output_format','inputs'].includes(k)))throw Error('Управляющий вызов не запускает программу.');
+    if(op==='help'){
+      if(Object.hasOwn(p,'queries')||typeof p.query==='string'&&/[,;]\s/u.test(p.query)){
+        const {helpList}=await import('./native-help-list.mjs');
+        const batch=await helpList(packages?.root,p,topics,VERSION,raw,Array.isArray(p.queries)?onLibrary:undefined);
+        if(batch)return {result:inline(title,batch.index,raw,batch.lines)};
+      }
+      if(Object.hasOwn(p,'query')){
+        const {recommend}=await import('./native-operation-help.mjs');
+        if(p.topic!=null&&!Object.keys(topics).some(k=>k.split('.')[0]===p.topic))throw Error('Нет такого раздела.');
+        const match=recommend(topics,p);
+        const {operations,field,hostTool,route}=match;
+        const index={version:VERSION,operations};
+        if(route){
+          Object.assign(index,route,{operations:{}});
+          return {result:inline(title,index,raw,raw?undefined:index.input)};
+        }
+        if(hostTool){
+          index.hostTool=hostTool.name;
+          index.input=hostTool.hint;
+          return {result:inline(title,index,raw,raw?undefined:index.input)};
+        }
+        if(field)index.field=field;
+        if(packages?.root&&!p.topic&&Object.keys(p).every(k=>k==='query'||k==='language')){
+          const {chooseTask,choiceText,usageAdvice,environmentAdvice,runtimeAdvice}=await import('./native-task-choices.mjs');
+          const pick=await chooseTask(packages.root,p,match,topics,
+            (input, read) => {
+              onLibrary?.();
+              return gather('packages', packages.root, auth, input, read);
+            });
+          if(pick) {
+            if(pick.kind==='install'){
+              index.proposal=pick;
+              index.operations={};
+              index.input='Сверьте проект и полномочия. Только для разрешённой установки передайте proposal.next и title отдельным вызовом. Проверьте пакет через $native-install.';
+              return {result:inline(title,index,raw,raw?undefined:choiceText(pick,topics))};
+            }
+            index.selection=pick;
+            if(pick.kind==='runtime'&&pick.check==='doctor')delete index.field;
+            if(pick.kind==='operation')index.operations={[pick.op]:topics[pick.op],...operations};
+            else if(pick.kind!=='runtime'||pick.check)index.operations={};
+            const advice=[usageAdvice(pick),environmentAdvice(pick)].filter(Boolean).join(' ');
+            index.input=pick.kind==='operation'?'Передайте op и inputs.':
+              pick.kind==='runtime'?runtimeAdvice(pick):
+              pick.kind==='program'?'Сверьте путь и аргументы программы.':
+              advice?advice+' Не исполняйте метаданные.':'Проверьте импорт и действие в указанной среде. Не исполняйте метаданные.';
+            return {result:inline(title,index,raw,raw?undefined:choiceText(pick,topics))};
+          }
+        }
+        index.input=field?'Используйте указанное поле js напрямую, без op.':
+          Object.keys(operations).length?'Передайте выбранный op и словарь inputs. Уточните критерии и проверьте ссылки перед записью.':
+          'Совпадений нет. Запросите op help без параметров или уточните задачу. Для библиотек используйте catalog.';
+        const lines=field?[field.name+' — '+field.hint]:Object.entries(operations).map(([name,desc])=>name+' — '+desc);
+        return {result:inline(title,index,raw,raw?undefined:[...lines,index.input].join('\n'))};
+      }
+      const list=Object.entries(topics).filter(([k])=>p.action?k===p.action:(p.topic?k.split('.')[0]===p.topic:true));
+      if(!list.length)throw Error('Нет такого раздела.');
+      const index={version:VERSION,languages,operations:p.action||p.topic?Object.fromEntries(list):[...new Set(list.map(([k])=>k.split('.')[0]))],
+        input:'Параметры в inputs. Для списка операций раздела задайте inputs.topic. Для одной — inputs.action.',
+        result:'Бюджет в inputs.budget, выбор полей в fields, указатель original. Для полного результата object.read или object.page.'};
+      if(p.action==='query'||p.topic==='table')index.install={skill:'$native-install',parts:['tables']};
+      if(p.topic==='document'||p.topic==='index'||p.action==='document.read'||p.action==='view')
+        index.install={skill:'$native-install',parts:['readers'],ocr:'documents'};
+      return {result:inline(title,index,raw)};
+    }
+    if(op==='api')return {result:inline(title,{packages:packages?.root,tables:new URL('./native-data.mjs',import.meta.url).href,python:import.meta.dirname,flow:new URL('./native-flow.mjs',import.meta.url).href},raw)};
+    const summary=activity.get(auth.sessionScope,p.limit);
+    Object.assign(summary.resources,await diskBudget(codexHome));
+    if(op==='profile'){
+      if(p.usage!=null){
+        if(!p.usage||typeof p.usage!=='object'||Array.isArray(p.usage))throw Error('Передайте численные данные о расходе.');
+        const reported={};
+        for(const k of ['model_calls','input_tokens','output_tokens','cached_tokens','cost','currency']){
+          const v=p.usage[k];
+          if(v==null)continue;
+          if(k==='currency'?typeof v!=='string'||!/^[A-Z]{3}$/.test(v):
+            !Number.isFinite(v)||v<0||(k!=='cost'&&!Number.isSafeInteger(v)))throw Error('Неверные данные о расходе.');
+          reported[k]=v;
+        }
+        if(Object.keys(reported).length)summary.model={...reported,source:'caller'};
+      }
+      const body={release,startup:profile(),...summary},result=inline(title,body,raw);
+      result._meta['native-execution/workbench']={op,view:{kind:'json',data:body}};
+      return {result};
+    }
+    const {createFlow}=await import('./native-flow.mjs');
+    const script='('+createFlow.toString()+')';
+    const sha256=createHash('sha256').update(script).digest('hex');
+    const expected=(await readFile(new URL('./flow.sha256',import.meta.url),'utf8')).trim();
+    if(expected!==sha256)throw Error('Библиотека Code Mode отличается от сборки. Восстановите плагин.');
+    const {resources}=summary;
+    return {result:inline(title,{version:VERSION,script,sha256,resources},raw,
+      'Библиотека Code Mode '+VERSION+' · '+Buffer.byteLength(script)+' Б · SHA-256 '+sha256+(raw?'':'\nДля загрузки укажите output_format raw.'))};
+  }
+  const control={op,code,language:lang,callRoot:auth.cwd,
+    root:path.join(codexHome,'code-mode','native-data'),module:path.join(import.meta.dirname,'native_lab','__init__.py'),
+    toolsRoot:packages?.root,chat:key(auth.thread),session:auth.sessionScope,
+    policy:key([auth.launcher,auth.state.permissionProfile,auth.state.useMxc,auth.state.useLegacyLandlock]),
+    save:!!args.save_as};
+  const {inputs,language,code:_,op:__,...opts}=args;
+  if(op==='view'&&!readOnlyPage)control.viewKey=grant(p,auth,opts,session);
+  // Only C# keeps bindings in a long-lived compiler session. The other
+  // guest processes exit after one invocation. Reuse their idle dispatchers
+  // instead of pinning a Python process per language. Never redirect a named run.
+  const pooled=op==='language'&&lang!=='csharp'&&opts.session_id===undefined;
+  const params={...opts,title,code:pyLoader,inputs:{...p,nativeLabControl:JSON.parse(JSON.stringify(control))},
+    session_id:opts.session_id??(op.startsWith('snapshot.')?'main':pooled?'auto':op==='language'?'lab-'+lang:'lab')};
+  if(pooled)params[Symbol.for('native-execution/guest-pool')]=true;
+  if (op==='language' && opts.timeout_ms==null) {
+    const seconds=Number.isInteger(p.seconds)?p.seconds:lang==='matlab'?150:60;
+    params.timeout_ms=Math.max(1000,Math.min(3600000,(seconds+10)*1000));
+    if(p.seconds==null && lang==='matlab')params.inputs.seconds=seconds;
+  }
+  const caption=lang||'json';
+  const printable=lang?code:op==='query'&&typeof p.sql==='string'?p.sql:JSON.stringify({op,inputs:Object.keys(p)},null,2);
+  // A Symbol cannot be injected from JSON-RPC. Keep the actual source on the visible card.
+  params[Symbol.for('native-execution/display-source')]={language:op==='query'?'sql':caption,code:printable};
+  params[Symbol.for('native-execution/authorize-view')]=record=>{
+    if(!record || record.op!==op)return;
+    // Explicit, hash-bound locations use the same path and scope checks as indexed hits.
+    // Never use a substituted location from an archived result to grant a new preview.
+    if(op==='view'&&p.kind==='trace'&&record.view?.kind==='trace'){
+      if(!p.data||typeof p.data!=='object'||Object.hasOwn(p.data,'ref'))return;
+      const source={kind:'trace',data:p.data};
+      grantLocations(p,auth,opts,session,source);
+      if(source.locations)record.view.locations=source.locations;
+      return;
+    }
+    if(['index.source','index.search','document.read','document.verify'].includes(op))
+      return grantLocations(p,auth,opts,session,record.view);
+    if(!['query','table.write','table.page'].includes(op))return;
+    const v=record.view,ref=v?.data?.object?.ref??v?.data?.source?.ref;
+    if(!ref||v.key||!v.data.rows||v.data.total<=v.data.rows.length)return;
+    const windowKey=grant({...p,kind:v.kind,data:{ref}},auth,opts,session);
+    if(windowKey){v.key=windowKey;v.data.ref=ref}
+  };
+  return {params,title,display:{language:op==='query'?'sql':caption,code:printable},op};
+}

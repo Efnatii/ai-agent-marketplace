@@ -1,0 +1,1557 @@
+{
+  "inventory": "d1a318d8716d8fcb0ebe86573215e69c2bd587a9044159bd2a5ffaf9e8f4e479",
+  "used": {
+    "inventory": "d1a318d8716d8fcb0ebe86573215e69c2bd587a9044159bd2a5ffaf9e8f4e479",
+    "engine": "native-9b86c1502bcd989c",
+    "priorEngine": "native-bd89da84f318e934",
+    "previous": "9e87f64d8b05c3046e21d7c5f81b4b2b03b24c037a149ab8b991cc49ce75a77a",
+    "search": "353116125277d1f6fa7645755735cd853797e6f626e83b7df788b177d703200f",
+    "changed": [
+      "plugins/native-code-mode/agent.mjs",
+      "plugins/native-code-mode/native-releases/native-bd89da84f318e934/native-raw-view.html",
+      "plugins/native-code-mode/prepare.py",
+      "plugins/native-code-mode/server.mjs"
+    ],
+    "earlierSkill": "4076e216d40133aa055fceaffbb35ae15b397e01fd186df0515712df702b21a1",
+    "proof": "07647848657d577254c4f84096a9e4a1d708ac69d7fc9a7c3bf3da0b98000dbc"
+  },
+  "previous": {
+    "requested": 15,
+    "matched": 1,
+    "negative": 24,
+    "falsePositives": 0,
+    "receipt": "2d4e395653b0e7a0dc310b0aa3dc870c36607c854da40487fb5e3a4a58165301",
+    "rows": [
+      {
+        "id": 0,
+        "ok": false,
+        "actual": null,
+        "kind": null
+      },
+      {
+        "id": 1,
+        "ok": false,
+        "actual": null,
+        "lang": "bun",
+        "kind": "runtime"
+      },
+      {
+        "id": 2,
+        "ok": false,
+        "actual": null,
+        "kind": null
+      },
+      {
+        "id": 3,
+        "ok": false,
+        "actual": null,
+        "kind": null
+      },
+      {
+        "id": 4,
+        "ok": false,
+        "actual": null,
+        "kind": null
+      },
+      {
+        "id": 5,
+        "ok": false,
+        "actual": null,
+        "lang": "node",
+        "kind": "runtime"
+      },
+      {
+        "id": 6,
+        "ok": false,
+        "actual": null,
+        "kind": null
+      },
+      {
+        "id": 7,
+        "ok": false,
+        "actual": null,
+        "lang": "bun",
+        "kind": "runtime"
+      },
+      {
+        "id": 8,
+        "ok": false,
+        "actual": null,
+        "lang": "node",
+        "kind": "runtime"
+      },
+      {
+        "id": 9,
+        "ok": false,
+        "actual": null,
+        "kind": null
+      },
+      {
+        "id": 10,
+        "ok": false,
+        "actual": null,
+        "kind": null
+      },
+      {
+        "id": 11,
+        "ok": false,
+        "actual": null,
+        "lang": "bun",
+        "kind": "runtime"
+      },
+      {
+        "id": 12,
+        "ok": false,
+        "actual": "object.list",
+        "kind": "operation"
+      },
+      {
+        "id": 13,
+        "ok": false,
+        "actual": null,
+        "kind": null
+      },
+      {
+        "id": 14,
+        "ok": true,
+        "actual": "semver",
+        "lang": "node",
+        "kind": "library"
+      },
+      {
+        "id": 15,
+        "ok": true,
+        "actual": "object.list",
+        "kind": "operation"
+      },
+      {
+        "id": 16,
+        "ok": true,
+        "actual": null,
+        "lang": "bun",
+        "kind": "runtime"
+      },
+      {
+        "id": 17,
+        "ok": true,
+        "actual": "object.list",
+        "kind": "operation"
+      },
+      {
+        "id": 18,
+        "ok": true,
+        "actual": null,
+        "lang": "bun",
+        "kind": "runtime"
+      },
+      {
+        "id": 19,
+        "ok": true,
+        "actual": null,
+        "kind": null
+      },
+      {
+        "id": 20,
+        "ok": true,
+        "actual": "object.list",
+        "kind": "operation"
+      },
+      {
+        "id": 21,
+        "ok": true,
+        "actual": "object.list",
+        "kind": "operation"
+      },
+      {
+        "id": 22,
+        "ok": true,
+        "actual": null,
+        "kind": null
+      },
+      {
+        "id": 23,
+        "ok": true,
+        "actual": null,
+        "kind": null
+      },
+      {
+        "id": 24,
+        "ok": true,
+        "actual": null,
+        "lang": "powershell",
+        "kind": "runtime"
+      },
+      {
+        "id": 25,
+        "ok": true,
+        "actual": null,
+        "lang": "node",
+        "kind": "runtime"
+      },
+      {
+        "id": 26,
+        "ok": true,
+        "actual": null,
+        "kind": null
+      },
+      {
+        "id": 27,
+        "ok": true,
+        "actual": null,
+        "lang": "node",
+        "kind": "runtime"
+      },
+      {
+        "id": 28,
+        "ok": true,
+        "actual": "pymupdf",
+        "lang": "python",
+        "kind": "library"
+      },
+      {
+        "id": 29,
+        "ok": true,
+        "actual": null,
+        "lang": "node",
+        "kind": "runtime"
+      },
+      {
+        "id": 30,
+        "ok": true,
+        "actual": null,
+        "kind": null
+      },
+      {
+        "id": 31,
+        "ok": true,
+        "actual": "object.info",
+        "kind": "operation"
+      },
+      {
+        "id": 32,
+        "ok": true,
+        "actual": null,
+        "kind": null
+      },
+      {
+        "id": 33,
+        "ok": true,
+        "actual": null,
+        "kind": null
+      },
+      {
+        "id": 34,
+        "ok": true,
+        "actual": "yaml",
+        "lang": "node",
+        "kind": "library"
+      },
+      {
+        "id": 35,
+        "ok": true,
+        "actual": "pdf-lib",
+        "lang": "bun",
+        "kind": "library"
+      },
+      {
+        "id": 36,
+        "ok": true,
+        "actual": "object.list",
+        "kind": "operation"
+      },
+      {
+        "id": 37,
+        "ok": true,
+        "actual": "object.list",
+        "kind": "operation"
+      },
+      {
+        "id": 38,
+        "ok": true,
+        "actual": null,
+        "kind": null
+      }
+    ]
+  },
+  "range": {
+    "requested": 15,
+    "matched": 15,
+    "negative": 24,
+    "falsePositives": 0,
+    "receipt": "e43ed68c017dd0cb4b7c23b46c5a444ae4588d9617125b70d7d0b49aab164c2a",
+    "rows": [
+      {
+        "id": 0,
+        "ok": true,
+        "actual": "semver",
+        "lang": "bun",
+        "kind": "library"
+      },
+      {
+        "id": 1,
+        "ok": true,
+        "actual": "semver",
+        "lang": "bun",
+        "kind": "library"
+      },
+      {
+        "id": 2,
+        "ok": true,
+        "actual": "semver",
+        "lang": "node",
+        "kind": "library"
+      },
+      {
+        "id": 3,
+        "ok": true,
+        "actual": "semver",
+        "lang": "node",
+        "kind": "library"
+      },
+      {
+        "id": 4,
+        "ok": true,
+        "actual": "semver",
+        "lang": "bun",
+        "kind": "library"
+      },
+      {
+        "id": 5,
+        "ok": true,
+        "actual": "semver",
+        "lang": "node",
+        "kind": "library"
+      },
+      {
+        "id": 6,
+        "ok": true,
+        "actual": "semver",
+        "lang": "bun",
+        "kind": "library"
+      },
+      {
+        "id": 7,
+        "ok": true,
+        "actual": "semver",
+        "lang": "bun",
+        "kind": "library"
+      },
+      {
+        "id": 8,
+        "ok": true,
+        "actual": "semver",
+        "lang": "node",
+        "kind": "library"
+      },
+      {
+        "id": 9,
+        "ok": true,
+        "actual": "semver",
+        "lang": "bun",
+        "kind": "library"
+      },
+      {
+        "id": 10,
+        "ok": true,
+        "actual": "semver",
+        "lang": "node",
+        "kind": "library"
+      },
+      {
+        "id": 11,
+        "ok": true,
+        "actual": "semver",
+        "lang": "bun",
+        "kind": "library"
+      },
+      {
+        "id": 12,
+        "ok": true,
+        "actual": "semver",
+        "lang": "node",
+        "kind": "library"
+      },
+      {
+        "id": 13,
+        "ok": true,
+        "actual": "semver",
+        "lang": "bun",
+        "kind": "library"
+      },
+      {
+        "id": 14,
+        "ok": true,
+        "actual": "semver",
+        "lang": "node",
+        "kind": "library"
+      },
+      {
+        "id": 15,
+        "ok": true,
+        "actual": "object.list",
+        "kind": "operation"
+      },
+      {
+        "id": 16,
+        "ok": true,
+        "actual": null,
+        "lang": "bun",
+        "kind": "runtime"
+      },
+      {
+        "id": 17,
+        "ok": true,
+        "actual": "object.list",
+        "kind": "operation"
+      },
+      {
+        "id": 18,
+        "ok": true,
+        "actual": null,
+        "lang": "bun",
+        "kind": "runtime"
+      },
+      {
+        "id": 19,
+        "ok": true,
+        "actual": null,
+        "kind": null
+      },
+      {
+        "id": 20,
+        "ok": true,
+        "actual": "object.list",
+        "kind": "operation"
+      },
+      {
+        "id": 21,
+        "ok": true,
+        "actual": "object.list",
+        "kind": "operation"
+      },
+      {
+        "id": 22,
+        "ok": true,
+        "actual": null,
+        "kind": null
+      },
+      {
+        "id": 23,
+        "ok": true,
+        "actual": null,
+        "kind": null
+      },
+      {
+        "id": 24,
+        "ok": true,
+        "actual": null,
+        "lang": "powershell",
+        "kind": "runtime"
+      },
+      {
+        "id": 25,
+        "ok": true,
+        "actual": null,
+        "lang": "node",
+        "kind": "runtime"
+      },
+      {
+        "id": 26,
+        "ok": true,
+        "actual": null,
+        "kind": null
+      },
+      {
+        "id": 27,
+        "ok": true,
+        "actual": null,
+        "lang": "node",
+        "kind": "runtime"
+      },
+      {
+        "id": 28,
+        "ok": true,
+        "actual": "pymupdf",
+        "lang": "python",
+        "kind": "library"
+      },
+      {
+        "id": 29,
+        "ok": true,
+        "actual": null,
+        "lang": "node",
+        "kind": "runtime"
+      },
+      {
+        "id": 30,
+        "ok": true,
+        "actual": null,
+        "kind": null
+      },
+      {
+        "id": 31,
+        "ok": true,
+        "actual": "object.info",
+        "kind": "operation"
+      },
+      {
+        "id": 32,
+        "ok": true,
+        "actual": null,
+        "kind": null
+      },
+      {
+        "id": 33,
+        "ok": true,
+        "actual": null,
+        "kind": null
+      },
+      {
+        "id": 34,
+        "ok": true,
+        "actual": "yaml",
+        "lang": "node",
+        "kind": "library"
+      },
+      {
+        "id": 35,
+        "ok": true,
+        "actual": "pdf-lib",
+        "lang": "bun",
+        "kind": "library"
+      },
+      {
+        "id": 36,
+        "ok": true,
+        "actual": "object.list",
+        "kind": "operation"
+      },
+      {
+        "id": 37,
+        "ok": true,
+        "actual": "object.list",
+        "kind": "operation"
+      },
+      {
+        "id": 38,
+        "ok": true,
+        "actual": null,
+        "kind": null
+      }
+    ]
+  },
+  "common": {
+    "requested": 64,
+    "matched": 64,
+    "negative": 15,
+    "falsePositives": 0,
+    "receipt": "920c393f2c130849a651400140b908c82e9854fefdcdb5f38ddafb6a22971400",
+    "rows": [
+      {
+        "id": 0,
+        "ok": true,
+        "actual": "networkx",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 1,
+        "ok": true,
+        "actual": "networkx",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 2,
+        "ok": true,
+        "actual": "networkx",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 3,
+        "ok": true,
+        "actual": "pint",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 4,
+        "ok": true,
+        "actual": "pint",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 5,
+        "ok": true,
+        "actual": "rapidfuzz",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 6,
+        "ok": true,
+        "actual": "rapidfuzz",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 7,
+        "ok": true,
+        "actual": "openpyxl",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 8,
+        "ok": true,
+        "actual": "python-docx",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 9,
+        "ok": true,
+        "actual": "pdfplumber",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 10,
+        "ok": true,
+        "actual": "pymupdf4llm",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 11,
+        "ok": true,
+        "actual": "shapely",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 12,
+        "ok": true,
+        "actual": "ezdxf",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 13,
+        "ok": true,
+        "actual": "ifcopenshell",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 14,
+        "ok": true,
+        "actual": "kiutils",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 15,
+        "ok": true,
+        "actual": "cantools",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 16,
+        "ok": true,
+        "actual": "pymodbus",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 17,
+        "ok": true,
+        "actual": "nptdms",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 18,
+        "ok": true,
+        "actual": "scikit-rf",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 19,
+        "ok": true,
+        "actual": "scipy",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 20,
+        "ok": true,
+        "actual": "sympy",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 21,
+        "ok": true,
+        "actual": "uncertainties",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 22,
+        "ok": true,
+        "actual": "jsonschema",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 23,
+        "ok": true,
+        "actual": "pyyaml",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 24,
+        "ok": true,
+        "actual": "deepdiff",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 25,
+        "ok": true,
+        "actual": "psutil",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 26,
+        "ok": true,
+        "actual": "psscriptanalyzer",
+        "runtime": "powershell",
+        "kind": "library"
+      },
+      {
+        "id": 27,
+        "ok": true,
+        "actual": "pester",
+        "runtime": "powershell",
+        "kind": "library"
+      },
+      {
+        "id": 28,
+        "ok": true,
+        "actual": "importexcel",
+        "runtime": "powershell",
+        "kind": "library"
+      },
+      {
+        "id": 29,
+        "ok": true,
+        "actual": "powershell-yaml",
+        "runtime": "powershell",
+        "kind": "library"
+      },
+      {
+        "id": 30,
+        "ok": true,
+        "actual": "psini",
+        "runtime": "powershell",
+        "kind": "library"
+      },
+      {
+        "id": 31,
+        "ok": true,
+        "actual": "powerhtml",
+        "runtime": "powershell",
+        "kind": "library"
+      },
+      {
+        "id": 32,
+        "ok": true,
+        "actual": "invokebuild",
+        "runtime": "powershell",
+        "kind": "library"
+      },
+      {
+        "id": 33,
+        "ok": true,
+        "actual": "microsoft.powershell.threadjob",
+        "runtime": "powershell",
+        "kind": "library"
+      },
+      {
+        "id": 34,
+        "ok": true,
+        "actual": "iconv-lite",
+        "runtime": "node",
+        "kind": "library"
+      },
+      {
+        "id": 35,
+        "ok": true,
+        "actual": "ajv",
+        "runtime": "node",
+        "kind": "library"
+      },
+      {
+        "id": 36,
+        "ok": true,
+        "actual": "papaparse",
+        "runtime": "node",
+        "kind": "library"
+      },
+      {
+        "id": 37,
+        "ok": true,
+        "actual": "@babel/parser",
+        "runtime": "node",
+        "kind": "library"
+      },
+      {
+        "id": 38,
+        "ok": true,
+        "actual": "pngjs",
+        "runtime": "node",
+        "kind": "library"
+      },
+      {
+        "id": 39,
+        "ok": true,
+        "actual": "pixelmatch",
+        "runtime": "node",
+        "kind": "library"
+      },
+      {
+        "id": 40,
+        "ok": true,
+        "actual": "smol-toml",
+        "runtime": "node",
+        "kind": "library"
+      },
+      {
+        "id": 41,
+        "ok": true,
+        "actual": "fast-xml-parser",
+        "runtime": "node",
+        "kind": "library"
+      },
+      {
+        "id": 42,
+        "ok": true,
+        "actual": "@mozilla/readability",
+        "runtime": "node",
+        "kind": "library"
+      },
+      {
+        "id": 43,
+        "ok": true,
+        "actual": "fflate",
+        "runtime": "bun",
+        "kind": "library"
+      },
+      {
+        "id": 44,
+        "ok": true,
+        "actual": "decimal.js",
+        "runtime": "bun",
+        "kind": "library"
+      },
+      {
+        "id": 45,
+        "ok": true,
+        "actual": "fast-fuzzy",
+        "runtime": "bun",
+        "kind": "library"
+      },
+      {
+        "id": 46,
+        "ok": true,
+        "actual": "qrcode",
+        "runtime": "bun",
+        "kind": "library"
+      },
+      {
+        "id": 47,
+        "ok": true,
+        "actual": "jsonc-parser",
+        "runtime": "bun",
+        "kind": "library"
+      },
+      {
+        "id": 48,
+        "ok": true,
+        "actual": "semver",
+        "runtime": "bun",
+        "kind": "library"
+      },
+      {
+        "id": 49,
+        "ok": true,
+        "actual": "markdown-it",
+        "runtime": "bun",
+        "kind": "library"
+      },
+      {
+        "id": 50,
+        "ok": true,
+        "actual": "yaml",
+        "runtime": "bun",
+        "kind": "library"
+      },
+      {
+        "id": 51,
+        "ok": true,
+        "actual": "prettier",
+        "runtime": "bun",
+        "kind": "library"
+      },
+      {
+        "id": 52,
+        "ok": true,
+        "actual": "source-map",
+        "runtime": "bun",
+        "kind": "library"
+      },
+      {
+        "id": 53,
+        "ok": true,
+        "actual": "networkx",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 54,
+        "ok": true,
+        "actual": "openpyxl",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 55,
+        "ok": true,
+        "actual": "psscriptanalyzer",
+        "runtime": "powershell",
+        "kind": "library"
+      },
+      {
+        "id": 56,
+        "ok": true,
+        "actual": "importexcel",
+        "runtime": "powershell",
+        "kind": "library"
+      },
+      {
+        "id": 57,
+        "ok": true,
+        "actual": "fflate",
+        "runtime": "bun",
+        "kind": "library"
+      },
+      {
+        "id": 58,
+        "ok": true,
+        "actual": "decimal.js",
+        "runtime": "node",
+        "kind": "library"
+      },
+      {
+        "id": 59,
+        "ok": true,
+        "actual": "rapidfuzz",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 60,
+        "ok": true,
+        "actual": "pymupdf",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 61,
+        "ok": true,
+        "actual": "networkx",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 62,
+        "ok": true,
+        "actual": "psscriptanalyzer",
+        "runtime": "powershell",
+        "kind": "library"
+      },
+      {
+        "id": 63,
+        "ok": true,
+        "actual": "openpyxl",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 64,
+        "ok": true,
+        "kind": "none"
+      },
+      {
+        "id": 65,
+        "ok": true,
+        "actual": "importexcel",
+        "runtime": "powershell",
+        "kind": "library"
+      },
+      {
+        "id": 66,
+        "ok": true,
+        "kind": "none"
+      },
+      {
+        "id": 67,
+        "ok": true,
+        "runtime": "powershell",
+        "kind": "runtime"
+      },
+      {
+        "id": 68,
+        "ok": true,
+        "kind": "none"
+      },
+      {
+        "id": 69,
+        "ok": true,
+        "runtime": "node",
+        "kind": "runtime"
+      },
+      {
+        "id": 70,
+        "ok": true,
+        "kind": "none"
+      },
+      {
+        "id": 71,
+        "ok": true,
+        "kind": "none"
+      },
+      {
+        "id": 72,
+        "ok": true,
+        "kind": "none"
+      },
+      {
+        "id": 73,
+        "ok": true,
+        "kind": "none"
+      },
+      {
+        "id": 74,
+        "ok": true,
+        "kind": "none"
+      },
+      {
+        "id": 75,
+        "ok": true,
+        "actual": "catalog",
+        "kind": "none"
+      },
+      {
+        "id": 76,
+        "ok": true,
+        "kind": "none"
+      },
+      {
+        "id": 77,
+        "ok": true,
+        "actual": "catalog",
+        "kind": "none"
+      },
+      {
+        "id": 78,
+        "ok": true,
+        "kind": "none"
+      }
+    ]
+  },
+  "additional": {
+    "requested": 26,
+    "matched": 26,
+    "negative": 6,
+    "falsePositives": 0,
+    "receipt": "c9a5e48e0db6964f9072c48f5f4991bd6c0a1390b04087a5c62df7c66a081282",
+    "rows": [
+      {
+        "id": 0,
+        "ok": true,
+        "actual": "networkx",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 1,
+        "ok": true,
+        "actual": "rapidfuzz",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 2,
+        "ok": true,
+        "actual": "pint",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 3,
+        "ok": true,
+        "actual": "shapely",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 4,
+        "ok": true,
+        "actual": "ezdxf",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 5,
+        "ok": true,
+        "actual": "ifcopenshell",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 6,
+        "ok": true,
+        "actual": "cantools",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 7,
+        "ok": true,
+        "actual": "sympy",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 8,
+        "ok": true,
+        "actual": "pdfplumber",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 9,
+        "ok": true,
+        "actual": "python-docx",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 10,
+        "ok": true,
+        "actual": "openpyxl",
+        "runtime": "python",
+        "kind": "library"
+      },
+      {
+        "id": 11,
+        "ok": true,
+        "actual": "powershell-yaml",
+        "runtime": "powershell",
+        "kind": "library"
+      },
+      {
+        "id": 12,
+        "ok": true,
+        "actual": "importexcel",
+        "runtime": "powershell",
+        "kind": "library"
+      },
+      {
+        "id": 13,
+        "ok": true,
+        "actual": "psscriptanalyzer",
+        "runtime": "powershell",
+        "kind": "library"
+      },
+      {
+        "id": 14,
+        "ok": true,
+        "actual": "pester",
+        "runtime": "powershell",
+        "kind": "library"
+      },
+      {
+        "id": 15,
+        "ok": true,
+        "actual": "semver",
+        "runtime": "node",
+        "kind": "library"
+      },
+      {
+        "id": 16,
+        "ok": true,
+        "actual": "iconv-lite",
+        "runtime": "node",
+        "kind": "library"
+      },
+      {
+        "id": 17,
+        "ok": true,
+        "actual": "qrcode",
+        "runtime": "node",
+        "kind": "library"
+      },
+      {
+        "id": 18,
+        "ok": true,
+        "actual": "fast-xml-parser",
+        "runtime": "node",
+        "kind": "library"
+      },
+      {
+        "id": 19,
+        "ok": true,
+        "actual": "ajv",
+        "runtime": "node",
+        "kind": "library"
+      },
+      {
+        "id": 20,
+        "ok": true,
+        "actual": "fflate",
+        "runtime": "bun",
+        "kind": "library"
+      },
+      {
+        "id": 21,
+        "ok": true,
+        "actual": "decimal.js",
+        "runtime": "bun",
+        "kind": "library"
+      },
+      {
+        "id": 22,
+        "ok": true,
+        "actual": "jsonc-parser",
+        "runtime": "bun",
+        "kind": "library"
+      },
+      {
+        "id": 23,
+        "ok": true,
+        "actual": "prettier",
+        "runtime": "bun",
+        "kind": "library"
+      },
+      {
+        "id": 24,
+        "ok": true,
+        "actual": "papaparse",
+        "runtime": "node",
+        "kind": "library"
+      },
+      {
+        "id": 25,
+        "ok": true,
+        "actual": "pixelmatch",
+        "runtime": "bun",
+        "kind": "library"
+      },
+      {
+        "id": 26,
+        "ok": true,
+        "runtime": "node",
+        "kind": "runtime"
+      },
+      {
+        "id": 27,
+        "ok": true,
+        "kind": "none"
+      },
+      {
+        "id": 28,
+        "ok": true,
+        "kind": "none"
+      },
+      {
+        "id": 29,
+        "ok": true,
+        "actual": "object.put",
+        "kind": "operation"
+      },
+      {
+        "id": 30,
+        "ok": true,
+        "actual": "kit",
+        "kind": "operation"
+      },
+      {
+        "id": 31,
+        "ok": true,
+        "kind": "none"
+      }
+    ]
+  },
+  "catalog": [
+    {
+      "caseId": "empty",
+      "language": "bun",
+      "expected": null,
+      "observed": null,
+      "full": null
+    },
+    {
+      "caseId": "empty",
+      "language": "python",
+      "expected": null,
+      "observed": null,
+      "full": null
+    },
+    {
+      "caseId": "added",
+      "language": "bun",
+      "expected": [
+        "semver",
+        "7.0.1"
+      ],
+      "observed": [
+        "semver",
+        "7.0.1"
+      ],
+      "full": [
+        "semver",
+        "7.0.1"
+      ]
+    },
+    {
+      "caseId": "added",
+      "language": "python",
+      "expected": [
+        "pint",
+        "0.24"
+      ],
+      "observed": [
+        "pint",
+        "0.24"
+      ],
+      "full": [
+        "pint",
+        "0.24"
+      ]
+    },
+    {
+      "caseId": "added",
+      "language": "node",
+      "expected": [
+        "semver",
+        "7.0.3"
+      ],
+      "observed": [
+        "semver",
+        "7.0.3"
+      ],
+      "full": [
+        "semver",
+        "7.0.3"
+      ]
+    },
+    {
+      "caseId": "added",
+      "language": "powershell",
+      "expected": [
+        "ImportExcel",
+        "7.1"
+      ],
+      "observed": [
+        "ImportExcel",
+        "7.1"
+      ],
+      "full": [
+        "ImportExcel",
+        "7.1"
+      ]
+    },
+    {
+      "caseId": "replaced",
+      "language": "bun",
+      "expected": [
+        "semver",
+        "7.0.2"
+      ],
+      "observed": [
+        "semver",
+        "7.0.2"
+      ],
+      "full": [
+        "semver",
+        "7.0.2"
+      ]
+    },
+    {
+      "caseId": "replaced",
+      "language": "python",
+      "expected": [
+        "pint",
+        "0.25"
+      ],
+      "observed": [
+        "pint",
+        "0.25"
+      ],
+      "full": [
+        "pint",
+        "0.25"
+      ]
+    },
+    {
+      "caseId": "replaced",
+      "language": "powershell",
+      "expected": [
+        "ImportExcel",
+        "7.10"
+      ],
+      "observed": [
+        "ImportExcel",
+        "7.10"
+      ],
+      "full": [
+        "ImportExcel",
+        "7.10"
+      ]
+    },
+    {
+      "caseId": "invalid",
+      "language": "bun",
+      "expected": null,
+      "observed": null,
+      "full": null
+    },
+    {
+      "caseId": "invalid",
+      "language": "python",
+      "expected": null,
+      "observed": null,
+      "full": null
+    },
+    {
+      "caseId": "invalid",
+      "language": "node",
+      "expected": [
+        "semver",
+        "7.0.3"
+      ],
+      "observed": [
+        "semver",
+        "7.0.3"
+      ],
+      "full": [
+        "semver",
+        "7.0.3"
+      ]
+    },
+    {
+      "caseId": "scoped",
+      "language": "bun",
+      "expected": [
+        "@local/meter",
+        "1.0.1"
+      ],
+      "observed": [
+        "@local/meter",
+        "1.0.1"
+      ],
+      "full": [
+        "@local/meter",
+        "1.0.1"
+      ]
+    },
+    {
+      "caseId": "scoped",
+      "language": "python",
+      "expected": [
+        "pint",
+        "0.24"
+      ],
+      "observed": [
+        "pint",
+        "0.24"
+      ],
+      "full": [
+        "pint",
+        "0.24"
+      ]
+    },
+    {
+      "caseId": "inactive",
+      "language": "bun",
+      "expected": null,
+      "observed": null,
+      "full": null
+    },
+    {
+      "caseId": "inactive",
+      "language": "python",
+      "expected": null,
+      "observed": null,
+      "full": null
+    },
+    {
+      "caseId": "inactive",
+      "language": "node",
+      "expected": [
+        "semver",
+        "7.0.3"
+      ],
+      "observed": [
+        "semver",
+        "7.0.3"
+      ],
+      "full": [
+        "semver",
+        "7.0.3"
+      ]
+    },
+    {
+      "caseId": "restored",
+      "language": "bun",
+      "expected": [
+        "@local/meter",
+        "1.0.1"
+      ],
+      "observed": [
+        "@local/meter",
+        "1.0.1"
+      ],
+      "full": [
+        "@local/meter",
+        "1.0.1"
+      ]
+    },
+    {
+      "caseId": "restored",
+      "language": "python",
+      "expected": [
+        "pint",
+        "0.24"
+      ],
+      "observed": [
+        "pint",
+        "0.24"
+      ],
+      "full": [
+        "pint",
+        "0.24"
+      ]
+    }
+  ]
+}

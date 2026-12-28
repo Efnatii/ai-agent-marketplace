@@ -1,0 +1,1874 @@
+{
+  "inventory": "d1a318d8716d8fcb0ebe86573215e69c2bd587a9044159bd2a5ffaf9e8f4e479",
+  "app": "213e9f9d4ed7aef6be06b202e2744950180b738fc3e5d5f1f0e463c344fbc008",
+  "cli": "354298e06c4272b6e5413bfd0554bc8f35e7862bc0dabe432909948964751beb",
+  "run": "e3c21a34-51f9-4c72-9ceb-2274de4b748c",
+  "isolated": true,
+  "unchanged": true,
+  "errors": [],
+  "inference": false,
+  "requests": 22,
+  "profiles": {
+    "history": 36,
+    "legacy": 1,
+    "batch": 4,
+    "timeout": 3,
+    "problem": 1,
+    "empty": 1,
+    "table": 1,
+    "raw": 4,
+    "title": 4,
+    "recovery": 2,
+    "unnamed": 3,
+    "named": 3
+  },
+  "turns": {
+    "auto": {
+      "source": "842912dca7a7b9cf9e303570c4213c3f4f6502144d8758bbe17e7d00b11b156c",
+      "height": 283,
+      "width": 736,
+      "overflow": 0,
+      "tabs": [
+        "Код Code Mode · Прочитать результаты измерений Python",
+        "Прочитать результаты измерений Python",
+        "Код Code Mode · Проверить отступы кода Julia в результате чтения",
+        "Проверить отступы кода Julia в результате чтения",
+        "Код Code Mode · Проверить сумму по двум цепям",
+        "Проверить сумму по двум цепям",
+        "Код Code Mode · Сверить подпись и версию локальной программы",
+        "Сверить подпись и версию локальной программы",
+        "Код Code Mode · Прочитать структуру записей",
+        "Прочитать структуру записей"
+      ],
+      "selected": [
+        "Прочитать структуру записей"
+      ],
+      "panels": [
+        {
+          "title": "Код · javascriptv1",
+          "lines": 1,
+          "colors": 3,
+          "tokens": 11,
+          "length": 84,
+          "hasText": true
+        },
+        {
+          "title": "Вывод · json",
+          "lines": 10,
+          "colors": 3,
+          "tokens": 8,
+          "length": 89,
+          "hasText": true
+        }
+      ]
+    },
+    "edits": {
+      "source": "adf4e4a7de8d56dbb1a227bef389572b3e86441203442712c13327a73ef4e72a",
+      "height": 227,
+      "width": 736,
+      "overflow": 0,
+      "tabs": [
+        "Код Code Mode · Проверить отступы кода Julia в результате чтения",
+        "Проверить отступы кода Julia в результате чтения",
+        "Код Code Mode · Проверить сумму по двум цепям",
+        "Проверить сумму по двум цепям",
+        "Код Code Mode · Сверить подпись и версию локальной программы",
+        "Сверить подпись и версию локальной программы",
+        "Код Code Mode · Прочитать структуру записей",
+        "Прочитать структуру записей",
+        "Код Code Mode · Сосчитать позиции в секции",
+        "Сосчитать позиции в секции",
+        "Изменить первую строку и пересчитать"
+      ],
+      "selected": [
+        "Изменить первую строку и пересчитать"
+      ],
+      "panels": [
+        {
+          "title": "Код · pythonv2+1−1Только код",
+          "lines": 5,
+          "colors": 2,
+          "tokens": 4,
+          "length": 26,
+          "hasText": true
+        },
+        {
+          "title": "Вывод · text",
+          "lines": 2,
+          "colors": 0,
+          "tokens": 0,
+          "length": 4,
+          "hasText": true
+        }
+      ]
+    },
+    "fail": {
+      "source": "ba4c78e2cf71c814cee8704b648bf16797a715cb83efde7115c265feede62863",
+      "height": 254,
+      "width": 736,
+      "overflow": 0,
+      "tabs": [
+        "Код Code Mode · Сосчитать позиции в секции",
+        "Сосчитать позиции в секции",
+        "Изменить первую строку и пересчитать",
+        "Код Code Mode · Подобрать библиотеки для четырёх проверок",
+        "Подобрать библиотеки для четырёх проверок",
+        "Код Code Mode · Получить адрес столбца Excel",
+        "Получить адрес столбца Excel",
+        "Определить редакцию ведомости",
+        "Прочитать позиции из CSV",
+        "Проверить количество в TypeScript",
+        "Код Code Mode · Собрать перечень оборудования",
+        "Собрать перечень оборудования",
+        "Дождаться списка обозначений",
+        "Дочитать последние обозначения",
+        "Код Code Mode · Проверить номер аппарата",
+        "Проверить номер аппарата"
+      ],
+      "selected": [
+        "Проверить номер аппарата"
+      ],
+      "panels": [
+        {
+          "title": "Код · powershellv1",
+          "lines": 1,
+          "colors": 2,
+          "tokens": 2,
+          "length": 23,
+          "hasText": true
+        },
+        {
+          "title": "Состояние · text",
+          "lines": 1,
+          "colors": 0,
+          "tokens": 0,
+          "length": 18,
+          "hasText": true
+        },
+        {
+          "title": "Ошибка · stderr · text",
+          "lines": 2,
+          "colors": 0,
+          "tokens": 0,
+          "length": 17,
+          "hasText": true
+        }
+      ]
+    },
+    "julia": {
+      "source": "6073b4b9b6df155f14f7b05e23b13e7558a275fe052abee371b067f187a2f157",
+      "height": 227,
+      "width": 736,
+      "overflow": 0,
+      "tabs": [
+        "Код Code Mode · Сосчитать пути в словаре Node.js",
+        "Сосчитать пути в словаре Node.js",
+        "Код Code Mode · Прочитать результаты измерений Python",
+        "Прочитать результаты измерений Python",
+        "Код Code Mode · Проверить отступы кода Julia в результате чтения",
+        "Проверить отступы кода Julia в результате чтения"
+      ],
+      "selected": [
+        "Проверить отступы кода Julia в результате чтения"
+      ],
+      "panels": [
+        {
+          "title": "Код · javascriptv1",
+          "lines": 1,
+          "colors": 2,
+          "tokens": 2,
+          "length": 62,
+          "hasText": true
+        },
+        {
+          "title": "Вывод · julia",
+          "lines": 3,
+          "colors": 2,
+          "tokens": 3,
+          "length": 50,
+          "hasText": true
+        }
+      ]
+    },
+    "lib": {
+      "source": "76292251a81835a9c77b5c4047ddfbc40566bcf0a209b6c50fc10cd575376dd0",
+      "height": 192,
+      "width": 736,
+      "overflow": 0,
+      "tabs": [
+        "Код Code Mode · Проверить сумму по двум цепям",
+        "Проверить сумму по двум цепям",
+        "Код Code Mode · Сверить подпись и версию локальной программы",
+        "Сверить подпись и версию локальной программы",
+        "Код Code Mode · Прочитать структуру записей",
+        "Прочитать структуру записей",
+        "Код Code Mode · Сосчитать позиции в секции",
+        "Сосчитать позиции в секции",
+        "Изменить первую строку и пересчитать",
+        "Код Code Mode · Подобрать библиотеки для четырёх проверок",
+        "Подобрать библиотеки для четырёх проверок"
+      ],
+      "selected": [
+        "Подобрать библиотеки для четырёх проверок"
+      ],
+      "panels": [
+        {
+          "title": "Вывод · json",
+          "lines": 47,
+          "colors": 2,
+          "tokens": 59,
+          "length": 1270,
+          "hasText": true
+        }
+      ]
+    },
+    "mixed": {
+      "source": "d50b5af7c41c75f6eed7dc06235b13400bc451da1a90baf94241c8bd8ffa693c",
+      "height": 302,
+      "width": 736,
+      "overflow": 0,
+      "tabs": [
+        "Код Code Mode · Сосчитать пути в словаре Node.js",
+        "Сосчитать пути в словаре Node.js",
+        "Код Code Mode · Прочитать результаты измерений Python",
+        "Прочитать результаты измерений Python",
+        "Код Code Mode · Проверить отступы кода Julia в результате чтения",
+        "Проверить отступы кода Julia в результате чтения",
+        "Код Code Mode · Проверить сумму по двум цепям",
+        "Проверить сумму по двум цепям",
+        "Код Code Mode · Сверить подпись и версию локальной программы",
+        "Сверить подпись и версию локальной программы"
+      ],
+      "selected": [
+        "Сверить подпись и версию локальной программы"
+      ],
+      "panels": [
+        {
+          "title": "Код · javascriptv1",
+          "lines": 2,
+          "colors": 4,
+          "tokens": 11,
+          "length": 139,
+          "hasText": true
+        },
+        {
+          "title": "Вывод · text + json",
+          "lines": 6,
+          "colors": 4,
+          "tokens": 7,
+          "length": 91,
+          "hasText": true
+        }
+      ]
+    },
+    "node": {
+      "source": "1fd9555a4dccd932f47d9f5b9aab74b18fcd3b1032d220a39119cefb88f5177c",
+      "height": 432,
+      "width": 736,
+      "overflow": 0,
+      "tabs": [
+        "Код Code Mode · Сосчитать пути в словаре Node.js",
+        "Сосчитать пути в словаре Node.js"
+      ],
+      "selected": [
+        "Сосчитать пути в словаре Node.js"
+      ],
+      "panels": [
+        {
+          "title": "Код · javascriptv1",
+          "lines": 31,
+          "colors": 5,
+          "tokens": 56,
+          "length": 1970,
+          "hasText": true
+        },
+        {
+          "title": "Вывод · text",
+          "lines": 1,
+          "colors": 0,
+          "tokens": 0,
+          "length": 2,
+          "hasText": true
+        }
+      ]
+    },
+    "parallel": {
+      "source": "94e3e2dfaafa7d0e2e4553deb04de6c110a248d811db73e7be47ffe7ad6151c2",
+      "height": 208,
+      "width": 736,
+      "overflow": 0,
+      "tabs": [
+        "Код Code Mode · Сверить подпись и версию локальной программы",
+        "Сверить подпись и версию локальной программы",
+        "Код Code Mode · Прочитать структуру записей",
+        "Прочитать структуру записей",
+        "Код Code Mode · Сосчитать позиции в секции",
+        "Сосчитать позиции в секции",
+        "Изменить первую строку и пересчитать",
+        "Код Code Mode · Подобрать библиотеки для четырёх проверок",
+        "Подобрать библиотеки для четырёх проверок",
+        "Код Code Mode · Получить адрес столбца Excel",
+        "Получить адрес столбца Excel",
+        "Определить редакцию ведомости",
+        "Прочитать позиции из CSV",
+        "Проверить количество в TypeScript"
+      ],
+      "selected": [
+        "Проверить количество в TypeScript"
+      ],
+      "panels": [
+        {
+          "title": "Код · typescriptv1",
+          "lines": 3,
+          "colors": 4,
+          "tokens": 11,
+          "length": 77,
+          "hasText": true
+        },
+        {
+          "title": "Вывод · text",
+          "lines": 2,
+          "colors": 0,
+          "tokens": 0,
+          "length": 3,
+          "hasText": true
+        }
+      ]
+    },
+    "parts": {
+      "source": "ad977ce288d2a62be6998054451d5768b9ac19d5c2abd6a873cda9d9c4bc5e6f",
+      "height": 302,
+      "width": 736,
+      "overflow": 0,
+      "tabs": [
+        "Код Code Mode · Прочитать структуру записей",
+        "Прочитать структуру записей",
+        "Код Code Mode · Сосчитать позиции в секции",
+        "Сосчитать позиции в секции",
+        "Изменить первую строку и пересчитать",
+        "Код Code Mode · Подобрать библиотеки для четырёх проверок",
+        "Подобрать библиотеки для четырёх проверок",
+        "Код Code Mode · Получить адрес столбца Excel",
+        "Получить адрес столбца Excel",
+        "Определить редакцию ведомости",
+        "Прочитать позиции из CSV",
+        "Проверить количество в TypeScript",
+        "Код Code Mode · Собрать перечень оборудования",
+        "Собрать перечень оборудования",
+        "Дождаться списка обозначений",
+        "Дочитать последние обозначения"
+      ],
+      "selected": [
+        "Дождаться списка обозначений"
+      ],
+      "panels": [
+        {
+          "title": "Код · powershell",
+          "lines": 3,
+          "colors": 4,
+          "tokens": 10,
+          "length": 95,
+          "hasText": true
+        },
+        {
+          "title": "Вывод · text",
+          "lines": 86,
+          "colors": 0,
+          "tokens": 0,
+          "length": 501,
+          "hasText": true
+        }
+      ]
+    },
+    "python": {
+      "source": "e79466bbbac85b5c4e07eac0c9dba6cf15ea82dc7c9d352562bee9d17be7301d",
+      "height": 394,
+      "width": 736,
+      "overflow": 0,
+      "tabs": [
+        "Код Code Mode · Сосчитать пути в словаре Node.js",
+        "Сосчитать пути в словаре Node.js",
+        "Код Code Mode · Прочитать результаты измерений Python",
+        "Прочитать результаты измерений Python"
+      ],
+      "selected": [
+        "Прочитать результаты измерений Python"
+      ],
+      "panels": [
+        {
+          "title": "Код · pythonv1",
+          "lines": 19,
+          "colors": 5,
+          "tokens": 25,
+          "length": 413,
+          "hasText": true
+        },
+        {
+          "title": "Вывод · text",
+          "lines": 3,
+          "colors": 0,
+          "tokens": 0,
+          "length": 40,
+          "hasText": true
+        }
+      ]
+    },
+    "typ": {
+      "source": "b065edbe6f46eee296765d719744e382bcb41366b7a69385667d1d70299e954e",
+      "height": 302,
+      "width": 736,
+      "overflow": 0,
+      "tabs": [
+        "Код Code Mode · Сосчитать пути в словаре Node.js",
+        "Сосчитать пути в словаре Node.js",
+        "Код Code Mode · Прочитать результаты измерений Python",
+        "Прочитать результаты измерений Python",
+        "Код Code Mode · Проверить отступы кода Julia в результате чтения",
+        "Проверить отступы кода Julia в результате чтения",
+        "Код Code Mode · Проверить сумму по двум цепям",
+        "Проверить сумму по двум цепям"
+      ],
+      "selected": [
+        "Проверить сумму по двум цепям"
+      ],
+      "panels": [
+        {
+          "title": "Код · typescriptv1",
+          "lines": 5,
+          "colors": 4,
+          "tokens": 21,
+          "length": 161,
+          "hasText": true
+        },
+        {
+          "title": "Вывод · json",
+          "lines": 3,
+          "colors": 2,
+          "tokens": 2,
+          "length": 20,
+          "hasText": true
+        }
+      ]
+    }
+  },
+  "frames": {
+    "batch-view-a": {
+      "source": "a13a9187ba456947e22c506baac7847010ea77f7598d219e05551440d2f943b7",
+      "png": "75a0476b4703fba87f9ba4748eaf6bf0de32da9b88cc2c5aa3b3a21e0350188f",
+      "visible": 1,
+      "width": 736,
+      "height": 234,
+      "tabs": 5,
+      "peak": 2,
+      "retained": 2,
+      "guests": {
+        "before": 1,
+        "after": 2,
+        "arrived": 1,
+        "left": 0
+      },
+      "samples": [
+        [
+          0,
+          [
+            215
+          ]
+        ],
+        [
+          206,
+          []
+        ],
+        [
+          766,
+          [
+            200
+          ]
+        ],
+        [
+          1029,
+          [
+            234
+          ]
+        ]
+      ],
+      "matched": []
+    },
+    "batch-view-second": {
+      "source": "888d5f40e0f47274f76250dfd07e75bb993d641a5e3c41229286a0989640b1ba",
+      "png": "5459f5aa950c7256bc3692130479e261c946349672a5cae8e0cc9c295aff0d49",
+      "visible": 1,
+      "width": 736,
+      "height": 234,
+      "tabs": 5,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 9,
+        "after": 9,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          1,
+          [
+            254
+          ]
+        ],
+        [
+          297,
+          []
+        ],
+        [
+          459,
+          [
+            234
+          ]
+        ]
+      ],
+      "matched": []
+    },
+    "batch-view-third": {
+      "source": "094769b73def266daac375f6084e472b69a850096bf25cd2b0f64b0069db013d",
+      "png": "5459f5aa950c7256bc3692130479e261c946349672a5cae8e0cc9c295aff0d49",
+      "visible": 1,
+      "width": 736,
+      "height": 234,
+      "tabs": 5,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 9,
+        "after": 9,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          0,
+          [
+            254
+          ]
+        ],
+        [
+          167,
+          [
+            234
+          ]
+        ]
+      ],
+      "matched": []
+    },
+    "empty-view-a": {
+      "source": "0d17a67e4d693cf7e3793e304ca68aaa836e719eb34e72b1618ca6fbd7910f01",
+      "png": "e305308d0ae8c4b72c73546f96614ede2d7174d4fd2e3bf20db466cbcc58de00",
+      "visible": 1,
+      "width": 736,
+      "height": 215,
+      "tabs": 2,
+      "peak": 4,
+      "retained": 4,
+      "guests": {
+        "before": 3,
+        "after": 4,
+        "arrived": 1,
+        "left": 0
+      },
+      "samples": [
+        [
+          0,
+          [
+            327
+          ]
+        ],
+        [
+          217,
+          []
+        ],
+        [
+          761,
+          [
+            200
+          ]
+        ],
+        [
+          1021,
+          [
+            215
+          ]
+        ]
+      ],
+      "matched": []
+    },
+    "history-align-auto": {
+      "source": "d627d75b51595bd0c80450e04b2aa72780d164176dd7acef71847e8076b8450e",
+      "png": "a827dcfb584daf9c0b9c3d3798ccc0f40246b854d5c730262c583c1f8c6a3257",
+      "visible": 1,
+      "width": 736,
+      "height": 283,
+      "tabs": 10,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 9,
+        "after": 9,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          0,
+          [
+            283
+          ]
+        ]
+      ],
+      "matched": []
+    },
+    "history-align-code": {
+      "source": "575771219b4739319e72aed6422df3f2a4ccd07db4b30499f9a2721333e89fcf",
+      "png": "0f94b3b3905d9506dd91de9df55d3024c2ac28843d8b60c95806fa7ebeea6681",
+      "visible": 1,
+      "width": 736,
+      "height": 522,
+      "tabs": 16,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 9,
+        "after": 9,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          1,
+          [
+            522
+          ]
+        ]
+      ],
+      "matched": [
+        "Код ячейки"
+      ]
+    },
+    "history-align-edited": {
+      "source": "f9d65b1d87b04e384cc17f584a286405ae611c7164f4cb32ec42582c3ba02ae1",
+      "png": "d6f47339da950ca0f6456838f4bacb10224787e6d79dddcc8d419f5a1f8eef24",
+      "visible": 1,
+      "width": 736,
+      "height": 227,
+      "tabs": 16,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 9,
+        "after": 9,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          0,
+          [
+            227
+          ]
+        ]
+      ],
+      "matched": [
+        "+1",
+        "−1"
+      ]
+    },
+    "history-align-edits": {
+      "source": "9faa4cf014e96f049870d51be1242fac508908e0dcaa10b6e3a93a472a40527c",
+      "png": "1e473cb74824bf7afc7e3017563c334bda1860928117c28135829ee28bc6b79c",
+      "visible": 1,
+      "width": 736,
+      "height": 227,
+      "tabs": 11,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 9,
+        "after": 9,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          1,
+          [
+            227
+          ]
+        ]
+      ],
+      "matched": [
+        "+1",
+        "−1"
+      ]
+    },
+    "history-align-fail": {
+      "source": "35a91a1645bd6baac0c1b396204ab4cbd6176bf029649a6d8e070b0e3c7d8f1f",
+      "png": "c92c22a315254dde9ed2d5728e9772dd44a465999d38ea4091e2f1cfa09e67ed",
+      "visible": 1,
+      "width": 736,
+      "height": 254,
+      "tabs": 16,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 9,
+        "after": 9,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          1,
+          [
+            254
+          ]
+        ]
+      ],
+      "matched": [
+        "Нет позиции QF5"
+      ]
+    },
+    "history-align-final": {
+      "source": "737f85e227c4a69da35ec37653ab06dde2c460a3b65b74111443d6c5db00624f",
+      "png": "c92c22a315254dde9ed2d5728e9772dd44a465999d38ea4091e2f1cfa09e67ed",
+      "visible": 1,
+      "width": 736,
+      "height": 254,
+      "tabs": 16,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 9,
+        "after": 9,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          1,
+          [
+            254
+          ]
+        ]
+      ],
+      "matched": [
+        "Нет позиции QF5"
+      ]
+    },
+    "history-align-julia": {
+      "source": "6a88d4e247411e1ccd2f6022a9cdcace768b0a5968946b83e794e31ee5074b27",
+      "png": "6ab06439c32b1634e9a30bd9576083229cb0a16794e02677bd1d7a807a36fd25",
+      "visible": 1,
+      "width": 736,
+      "height": 227,
+      "tabs": 6,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 9,
+        "after": 9,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          1,
+          [
+            227
+          ]
+        ]
+      ],
+      "matched": []
+    },
+    "history-align-lib": {
+      "source": "44b50f5a95555f83294e5ca55bcd888141606b0209c6a3190aa0d004b83a4957",
+      "png": "91b0278a8c8d23f3a6328fb005afc59bc3ea43a05508d1e60a3e57c02f438798",
+      "visible": 1,
+      "width": 736,
+      "height": 192,
+      "tabs": 11,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 9,
+        "after": 9,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          1,
+          [
+            192
+          ]
+        ]
+      ],
+      "matched": []
+    },
+    "history-align-mixed": {
+      "source": "a9716ca58d6b96ecb44ca110815a0ba56ee233eb6927c700582cc7519fe26816",
+      "png": "fa851e40a1390e6fd962284bf23f6ddf3044c521d7c2e26ec28d77e0fe4ba8db",
+      "visible": 1,
+      "width": 736,
+      "height": 302,
+      "tabs": 10,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 9,
+        "after": 9,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          0,
+          [
+            301
+          ]
+        ]
+      ],
+      "matched": []
+    },
+    "history-align-node": {
+      "source": "ed6ea93447bef44f50c96ca89e8da86356442a52f1fe92df52738a27a02e4732",
+      "png": "9e142afaa577bba8ddf80605abb580a9442e87b05dc13af11c00f37239e0bb01",
+      "visible": 1,
+      "width": 736,
+      "height": 432,
+      "tabs": 2,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 9,
+        "after": 9,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          1,
+          [
+            432
+          ]
+        ]
+      ],
+      "matched": []
+    },
+    "history-align-py": {
+      "source": "d540b8526d17014c29a0b8e65eae94519a53cf03214b410f096c9e1ed355dd7c",
+      "png": "3b8430588192e38a4797c8118c2ae017a3845af935c14d4c1a23fa8c0dd4c2fc",
+      "visible": 1,
+      "width": 736,
+      "height": 394,
+      "tabs": 4,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 9,
+        "after": 9,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          0,
+          [
+            394
+          ]
+        ]
+      ],
+      "matched": []
+    },
+    "history-align-typ": {
+      "source": "c00bf8319fb8857ec5c7abf1ba96ec09433d753d16ab55ba7fb010d27c44f728",
+      "png": "170a50fcacf65ca5551db59555d71ebcbcfad7450048f2a51b9a1af56ad2f02e",
+      "visible": 1,
+      "width": 736,
+      "height": 302,
+      "tabs": 8,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 9,
+        "after": 9,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          0,
+          [
+            301
+          ]
+        ]
+      ],
+      "matched": []
+    },
+    "history-fold-last": {
+      "source": "a033a68c4724cf902d3e7ef6422118e610603273e7b8d068e5d553a6b4d9485c",
+      "png": "6cf64555c7566de6d95fe26948ae20e7a62d0368449a9684b43ad10592ba564c",
+      "visible": 1,
+      "width": 736,
+      "height": 194,
+      "tabs": 16,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 9,
+        "after": 9,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          0,
+          [
+            342
+          ]
+        ],
+        [
+          43,
+          [
+            193
+          ]
+        ]
+      ],
+      "matched": []
+    },
+    "history-repeat-reload": {
+      "source": "fcb243a69465c7a4dc0e27c0ed50cbe1e2fea95053cc25dee3b07db82f1a334e",
+      "png": "88ba359efcacc8730ee4fd248710f240abafdc39d6979e796e42915a533cf500",
+      "visible": 1,
+      "width": 736,
+      "height": 254,
+      "tabs": 16,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 9,
+        "after": 9,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          1,
+          [
+            254
+          ]
+        ]
+      ],
+      "matched": [
+        "Нет позиции QF5"
+      ]
+    },
+    "history-tab0-code": {
+      "source": "e7195cdcb82aff26dcda7f634dd2a33a1438d7a556b7bea00244655aea58d04f",
+      "png": "476e0aa38c563754d3d8f96430000d0e225233b8316058a20f28db8197b9ee9d",
+      "visible": 1,
+      "width": 736,
+      "height": 522,
+      "tabs": 16,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 9,
+        "after": 9,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          1,
+          [
+            227
+          ]
+        ],
+        [
+          83,
+          [
+            522
+          ]
+        ]
+      ],
+      "matched": [
+        "Код ячейки"
+      ]
+    },
+    "history-tab12-wait": {
+      "source": "94d85379bedf04e2ccf42183e060f49203724fa5e68854d090552611ffa8b525",
+      "png": "c08f102df6f49a6b7c513df84c097fe30d35cccb4f6ed8e1d0d5899720111c3e",
+      "visible": 1,
+      "width": 736,
+      "height": 302,
+      "tabs": 16,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 9,
+        "after": 9,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          1,
+          [
+            193
+          ]
+        ],
+        [
+          76,
+          [
+            301
+          ]
+        ]
+      ],
+      "matched": [
+        "QF85"
+      ]
+    },
+    "history-tab13-last": {
+      "source": "6c37620583d448a462e423ec5fcdc6de5e3f7060720d75b2a140a459a3d79597",
+      "png": "097ac01cab03087bfc325144965498b39281689e52cb8e8b586c25ccfd362d9d",
+      "visible": 1,
+      "width": 736,
+      "height": 194,
+      "tabs": 16,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 9,
+        "after": 9,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          1,
+          [
+            254
+          ]
+        ],
+        [
+          42,
+          [
+            193
+          ]
+        ]
+      ],
+      "matched": []
+    },
+    "history-tab15-error": {
+      "source": "16877ea137aa52dc26832ed87f8269e46ecc5588a0f2415f8af51f6a49115bcb",
+      "png": "4e109d1508b6108632a0222883d89fff75460380f7481771f34a81d2185e0abf",
+      "visible": 1,
+      "width": 736,
+      "height": 254,
+      "tabs": 16,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 9,
+        "after": 9,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          0,
+          [
+            522
+          ]
+        ],
+        [
+          56,
+          [
+            254
+          ]
+        ]
+      ],
+      "matched": [
+        "Нет позиции QF5"
+      ]
+    },
+    "history-tab2-edited": {
+      "source": "658a1a5d21e59e0ad09a9f03e15a20132ef38b270a2d28b7cb5838d263353ff1",
+      "png": "6d56e914f699c3c2425c981b0d84e8460eac8d1adfab3ec089b185cfaad0b398",
+      "visible": 1,
+      "width": 736,
+      "height": 227,
+      "tabs": 16,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 9,
+        "after": 9,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          0,
+          [
+            209
+          ]
+        ],
+        [
+          81,
+          [
+            227
+          ]
+        ]
+      ],
+      "matched": [
+        "+1",
+        "−1"
+      ]
+    },
+    "history-tab6-js": {
+      "source": "695bd4aa9d57a162ebabd60322a02fad60c6ec88420d2394ffb6f84170ece14b",
+      "png": "5e607d912da941cc8f8b8b54bcd1075b03101e1b7f0967a1479b827b10ff8c6e",
+      "visible": 1,
+      "width": 736,
+      "height": 210,
+      "tabs": 16,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 9,
+        "after": 9,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          1,
+          [
+            208
+          ]
+        ],
+        [
+          72,
+          [
+            209
+          ]
+        ]
+      ],
+      "matched": []
+    },
+    "history-tab7-ts": {
+      "source": "7254a2bd6a8989b80876e0e172700c8e2276c303a0e7088cc630fea49ff8904e",
+      "png": "27ecb66168c38a963a8ded7707c84457037849d1e9df0b1d92d2ac72993de844",
+      "visible": 1,
+      "width": 736,
+      "height": 208,
+      "tabs": 16,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 9,
+        "after": 9,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          0,
+          [
+            227
+          ]
+        ],
+        [
+          86,
+          [
+            208
+          ]
+        ]
+      ],
+      "matched": []
+    },
+    "history-tab8-csv": {
+      "source": "07cbc71478374842d5bb7be6dc386aaa88a526ea7e16abc1e3df31db6bed58e3",
+      "png": "6a88254da6b4b66a8beca4223358c29f7f41d153d29995c82362015fe3f33d99",
+      "visible": 1,
+      "width": 736,
+      "height": 227,
+      "tabs": 16,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 9,
+        "after": 9,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          0,
+          [
+            208
+          ]
+        ],
+        [
+          74,
+          [
+            227
+          ]
+        ]
+      ],
+      "matched": []
+    },
+    "history-tab9-board": {
+      "source": "67b04bede7a745c08fcfeb1e005aec6322e5d8ce2319ae84b7999620331dadcc",
+      "png": "2e0c3125f5992f635f6e100bc3dfe6e98a7fdf82f427e382217ae5dd28a38f85",
+      "visible": 1,
+      "width": 736,
+      "height": 208,
+      "tabs": 16,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 9,
+        "after": 9,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          1,
+          [
+            301
+          ]
+        ],
+        [
+          91,
+          [
+            208
+          ]
+        ]
+      ],
+      "matched": []
+    },
+    "history-unfold-last": {
+      "source": "6f08aba63e49272a9cb82a80a8ae73d960c8659c561fc8cadcb57815dcd83a77",
+      "png": "2618151e335ff39504c9ab1d1a5d7165a3b89967de7c898d7c99142be9800b62",
+      "visible": 1,
+      "width": 736,
+      "height": 342,
+      "tabs": 16,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 9,
+        "after": 9,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          1,
+          [
+            193
+          ]
+        ],
+        [
+          80,
+          [
+            342
+          ]
+        ]
+      ],
+      "matched": [
+        "QF85"
+      ]
+    },
+    "history-view-a": {
+      "source": "616bd11e7471a380a6ae6b2151528dcf0537974ebf8bf7108e2c47f946317658",
+      "png": "e1160031467a965fe4223a614428446482823b6ad6e09e728256f3dbbd7a9d79",
+      "visible": 1,
+      "width": 736,
+      "height": 215,
+      "tabs": 35,
+      "peak": 1,
+      "retained": 1,
+      "guests": {
+        "before": 0,
+        "after": 1,
+        "arrived": 1,
+        "left": 0
+      },
+      "samples": [
+        [
+          0,
+          []
+        ],
+        [
+          2620,
+          [
+            200
+          ]
+        ],
+        [
+          6976,
+          [
+            215
+          ]
+        ]
+      ],
+      "matched": []
+    },
+    "history-view-b": {
+      "source": "a4a6f90d5ac0282f207d21d6534e5a4f0b7f33d1f241bb5fb45982f0315738a8",
+      "png": "223f7eed150822c1e9949495f75b6d84477b875d063b532be25da6499f13a484",
+      "visible": 1,
+      "width": 736,
+      "height": 215,
+      "tabs": 35,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 9,
+        "after": 9,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          0,
+          []
+        ],
+        [
+          320,
+          [
+            215
+          ]
+        ]
+      ],
+      "matched": []
+    },
+    "history-view-fourth": {
+      "source": "dcb73fb8b574739d30d654693e00e2d7bd64be4f9f6adcfcc905c58a9174e82f",
+      "png": "2bae23300759f76cadaa704ad74eef8bcc825a2aa619b9accacfca52abab37b6",
+      "visible": 1,
+      "width": 736,
+      "height": 254,
+      "tabs": 16,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 9,
+        "after": 9,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          0,
+          [
+            234
+          ]
+        ],
+        [
+          161,
+          [
+            254
+          ]
+        ]
+      ],
+      "matched": [
+        "Нет позиции QF5"
+      ]
+    },
+    "history-view-second": {
+      "source": "842304e37653195a37d15082035797ee334b1bcd880e1114b539730e607f99c3",
+      "png": "2bae23300759f76cadaa704ad74eef8bcc825a2aa619b9accacfca52abab37b6",
+      "visible": 1,
+      "width": 736,
+      "height": 254,
+      "tabs": 16,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 9,
+        "after": 9,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          1,
+          [
+            234
+          ]
+        ],
+        [
+          169,
+          [
+            254
+          ]
+        ]
+      ],
+      "matched": [
+        "Нет позиции QF5"
+      ]
+    },
+    "history-view-third": {
+      "source": "2cd0d70c65798fbb61dd20e75dcd35d90c042868c6d3a760698abc41f730f4bb",
+      "png": "2bae23300759f76cadaa704ad74eef8bcc825a2aa619b9accacfca52abab37b6",
+      "visible": 1,
+      "width": 736,
+      "height": 254,
+      "tabs": 16,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 9,
+        "after": 9,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          0,
+          [
+            327
+          ]
+        ],
+        [
+          181,
+          [
+            254
+          ]
+        ]
+      ],
+      "matched": [
+        "Нет позиции QF5"
+      ]
+    },
+    "legacy-view-a": {
+      "source": "2eb17cf2676e10fe5560d242bb5ec56f1d852c3bdbf834110c2eaa8885363fad",
+      "png": "d70f204f1bcd31e41938d38818436201834c6679635e1a73e4d628b44ed28802",
+      "visible": 1,
+      "width": 736,
+      "height": 271,
+      "tabs": 2,
+      "peak": 7,
+      "retained": 7,
+      "guests": {
+        "before": 6,
+        "after": 7,
+        "arrived": 1,
+        "left": 0
+      },
+      "samples": [
+        [
+          0,
+          [
+            252
+          ]
+        ],
+        [
+          216,
+          []
+        ],
+        [
+          729,
+          [
+            200
+          ]
+        ],
+        [
+          991,
+          [
+            271
+          ]
+        ]
+      ],
+      "matched": []
+    },
+    "named-view-a": {
+      "source": "223409d159e161179479bdcad79c64450699d179f9431d43fc85616643c34cf9",
+      "png": "432077e05025c629516707a5978917d12ccb1334436514e3234237b148c48606",
+      "visible": 0,
+      "width": null,
+      "height": null,
+      "tabs": 0,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 9,
+        "after": 9,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          1,
+          []
+        ]
+      ],
+      "matched": []
+    },
+    "problem-detail-op": {
+      "source": "9114dd3cf455607af628e37c594287de287296f9cdd89dac0871a87a1866a669",
+      "png": "17b75e36155f488164c07b166b571416d24d2426119bf27fe7eb256b2cb33192",
+      "visible": 0,
+      "width": null,
+      "height": null,
+      "tabs": 0,
+      "peak": 2,
+      "retained": 2,
+      "guests": {
+        "before": 2,
+        "after": 2,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          0,
+          []
+        ]
+      ],
+      "matched": []
+    },
+    "problem-err-ps": {
+      "source": "1653edca89ae7295a9e316d73eefafa65285237de84f1c7864e673ec121fec38",
+      "png": "fdbc5fccc74f68ce11f66c9f7f1965232d66945e474f1b71e3c5675fe9fcae3a",
+      "visible": 0,
+      "width": null,
+      "height": null,
+      "tabs": 0,
+      "peak": 2,
+      "retained": 2,
+      "guests": {
+        "before": 2,
+        "after": 2,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          0,
+          []
+        ]
+      ],
+      "matched": [
+        "Нет позиции QF5"
+      ]
+    },
+    "problem-view-a": {
+      "source": "67aab906c25a0d1f311bc3ffa52cec1a228ab977b8dcb2683fecd0a5c38bceba",
+      "png": "eb3b7275d3f63918df38bc03dcc7c0933f31f9f79c7f5a718176e362802056a9",
+      "visible": 0,
+      "width": null,
+      "height": null,
+      "tabs": 0,
+      "peak": 2,
+      "retained": 2,
+      "guests": {
+        "before": 2,
+        "after": 2,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          0,
+          [
+            234
+          ]
+        ],
+        [
+          211,
+          []
+        ]
+      ],
+      "matched": []
+    },
+    "raw-view-a": {
+      "source": "3fc88b45a10b65ab232c815d514e93da411f738a2dfa27bab759e4f0381a9a33",
+      "png": "6ac242b7b25554c855f0707b67ca6faa52d443f1961a7e62555714bea4d14e65",
+      "visible": 1,
+      "width": 736,
+      "height": 252,
+      "tabs": 5,
+      "peak": 6,
+      "retained": 6,
+      "guests": {
+        "before": 5,
+        "after": 6,
+        "arrived": 1,
+        "left": 0
+      },
+      "samples": [
+        [
+          0,
+          [
+            271
+          ]
+        ],
+        [
+          217,
+          []
+        ],
+        [
+          737,
+          [
+            200
+          ]
+        ],
+        [
+          981,
+          [
+            252
+          ]
+        ]
+      ],
+      "matched": []
+    },
+    "recovery-view-a": {
+      "source": "4877b68f3c2501cbc0d7c3935fae8a7e7236a9e53168f56818e765f19a057735",
+      "png": "8514138ad31d1844b0db502245eac86cde0c16b9db351b36acf43e1edf6ac045",
+      "visible": 1,
+      "width": 736,
+      "height": 279,
+      "tabs": 2,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 8,
+        "after": 9,
+        "arrived": 1,
+        "left": 0
+      },
+      "samples": [
+        [
+          0,
+          [
+            512
+          ]
+        ],
+        [
+          192,
+          []
+        ],
+        [
+          700,
+          [
+            200
+          ]
+        ],
+        [
+          923,
+          [
+            279
+          ]
+        ]
+      ],
+      "matched": [
+        "Нет позиции QF5"
+      ]
+    },
+    "table-view-a": {
+      "source": "849f529f6f269f6572ca1f9218773f8ad3f3e2465efd2e56bfc4a4545367ef95",
+      "png": "cee2c26754a28bcc460eba131e3d7affedeb6337e7a37002ff6bf79baba0f2aa",
+      "visible": 1,
+      "width": 736,
+      "height": 512,
+      "tabs": 2,
+      "peak": 8,
+      "retained": 8,
+      "guests": {
+        "before": 7,
+        "after": 8,
+        "arrived": 1,
+        "left": 0
+      },
+      "samples": [
+        [
+          0,
+          [
+            271
+          ]
+        ],
+        [
+          249,
+          []
+        ],
+        [
+          833,
+          [
+            200
+          ]
+        ],
+        [
+          1099,
+          [
+            512
+          ]
+        ]
+      ],
+      "matched": []
+    },
+    "timeout-view-a": {
+      "source": "d5cd885eeebe25bb515af7a6ade67fb52bf0150daf5659c5accf89159c3cd249",
+      "png": "0e32f86c33b8338fc108b77f31869696977301608c37aa551f62f8e74bad6f40",
+      "visible": 1,
+      "width": 736,
+      "height": 327,
+      "tabs": 4,
+      "peak": 3,
+      "retained": 3,
+      "guests": {
+        "before": 2,
+        "after": 3,
+        "arrived": 1,
+        "left": 0
+      },
+      "samples": [
+        [
+          0,
+          []
+        ],
+        [
+          918,
+          [
+            200
+          ]
+        ],
+        [
+          1206,
+          [
+            327
+          ]
+        ]
+      ],
+      "matched": [
+        "QF85"
+      ]
+    },
+    "timeout-view-second": {
+      "source": "b28fbd87cb62f4e14cad19744bd6f0e6cd4e4791857515f9b64b6fd7d1b74096",
+      "png": "6410e3e5713572a427772be86dac3b99413e79e6ac07762f89dc0346b011292c",
+      "visible": 1,
+      "width": 736,
+      "height": 327,
+      "tabs": 4,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 9,
+        "after": 9,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          1,
+          [
+            254
+          ]
+        ],
+        [
+          337,
+          []
+        ],
+        [
+          470,
+          [
+            327
+          ]
+        ]
+      ],
+      "matched": [
+        "QF85"
+      ]
+    },
+    "title-view-a": {
+      "source": "f3ad2253631c3e8f3e36318b4273d03446bbf5cf77eb98b31b537236df612cdc",
+      "png": "a07d539d8a9fbe9444b23be7cf364e968c3c16c63904fc3460334fae4279d9fa",
+      "visible": 1,
+      "width": 736,
+      "height": 271,
+      "tabs": 6,
+      "peak": 5,
+      "retained": 5,
+      "guests": {
+        "before": 4,
+        "after": 5,
+        "arrived": 1,
+        "left": 0
+      },
+      "samples": [
+        [
+          0,
+          [
+            215
+          ]
+        ],
+        [
+          212,
+          []
+        ],
+        [
+          779,
+          [
+            200
+          ]
+        ],
+        [
+          1026,
+          [
+            271
+          ]
+        ]
+      ],
+      "matched": []
+    },
+    "unnamed-view-a": {
+      "source": "2e21abfc155ebd58260a788bfea2fa6b5cc0d1de5f7bf95aa842a988e69099ad",
+      "png": "3876f2ad74788e30314f67d81aad05df267bc4debd5b447a8b48c06011fd0012",
+      "visible": 0,
+      "width": null,
+      "height": null,
+      "tabs": 0,
+      "peak": 9,
+      "retained": 9,
+      "guests": {
+        "before": 9,
+        "after": 9,
+        "arrived": 0,
+        "left": 0
+      },
+      "samples": [
+        [
+          0,
+          [
+            279
+          ]
+        ],
+        [
+          208,
+          []
+        ]
+      ],
+      "matched": []
+    }
+  },
+  "records": {
+    "desktop-launch-639": "aa46ee6d92ed9dc801a70d62b55fdbd3c04f3ee3d1e64d6aa6b120c2633e93e0",
+    "owner-639": "89bbbade27b2a4bc7fc6a54dfd8b273772e2e714a937e147dbf81f993fd79ce5",
+    "desktop-service-end": "07ed02feabb1dc2f6970c82a0d79506b7b26c00c11e42d8eead9955b0d9b82f9",
+    "targets": "d4f8cd2155b2bc1de23a7daef82878dd602a68d51f2decd26d7b7ec915d2bde4"
+  }
+}

@@ -59,7 +59,7 @@ text(JSON.stringify({count:ALL_TOOLS.length,entry:found.length,available:typeof 
    return {v:value.version,field:value.field?.name??null,actions:Object.keys(value.operations??{})};
  })));""",len(queries))
   assert len(calls)==len(queries)and sorted(queries)==sorted(x['inputs']['query'] for x in calls)
-  assert all(v.get('v')=='1.0.38'for v in res)and len(res)==len(queries)
+  assert all(v.get('v')=='1.0.39'for v in res)and len(res)==len(queries)
   out['choices'].extend(res)
  for ix,v in enumerate(out['choices']):
   names=([v['field']]if v['field']else[])+v['actions']
@@ -79,7 +79,7 @@ text(JSON.stringify({count:ALL_TOOLS.length,entry:found.length,available:typeof 
     return {version:v.version,choice:v.route||v.hostTool||v.field?.name||Object.keys(v.operations)[0]};
   })));""",len(questions))
   assert sorted(questions)==sorted(x['inputs']['query'] for x in requests)
-  assert [x['choice']for x in result25]==[x[0]for x in subset]and all(x['version']=='1.0.38' for x in result25),result25
+  assert [x['choice']for x in result25]==[x[0]for x in subset]and all(x['version']=='1.0.39' for x in result25),result25
   out['boundary'].extend(result25)
  # Same inputs as the observed failures. Selection alone must never execute a suggestion.
  disputed=[["document.read","Прочитай из текущей папки документ sample.xlsx, извлеки его содержимое для анализа."],["table.diff","Сравни два списка по ключу item и найди изменения количества. До [{\"item\":\"QF1\",\"qty\":0},{\"item\":\"KM2\",\"qty\":3}]. После [{\"item\":\"KM2\",\"qty\":3},{\"item\":\"QF1\",\"qty\":4}]."],["recipe.search","Найди сохранённый рецепт по фразе «сумму ведомости». Ничего не запускай."],["table.check","Проверь как таблицу [{\"item\":\"QF1\",\"qty\":0},{\"item\":\"KM2\",\"qty\":0}]. Нужно две строки, уникальные item и контрольная сумма qty равна нулю. Ноль допустим."],["catalog","Поищи среди установленных библиотек по запросу «OCR». Пока ничего не устанавливай."],["profile","Покажи статистику времени и расхода вызовов нынешнего подключения."]]
@@ -96,7 +96,7 @@ text(JSON.stringify({count:ALL_TOOLS.length,entry:found.length,available:typeof 
   })));""",len(inputs))
   assert len(requests)==len(inputs)and all(u.get('op')=='help' for u in requests)
   assert sorted(inputs)==sorted(u['inputs']['query']for u in requests)
-  assert all(u['v']=='1.0.38'for u in actual)and [u['first']for u in actual]==[u[0]for u in subset],actual
+  assert all(u['v']=='1.0.39'for u in actual)and [u['first']for u in actual]==[u[0]for u in subset],actual
   out['workbench'].extend(actual)
  # Use known inputs with a fixed allowlist. The helper only selects the route.
  ps="Get-Content -Encoding UTF8 -LiteralPath '"+str(skill).replace("'","''")+"' -TotalCount 2"
@@ -125,11 +125,11 @@ text(JSON.stringify({count:ALL_TOOLS.length,entry:found.length,available:typeof 
  return out
 def main(label):
  import installed_server
- assert label in ('local138','remote138','field138','clean138','ship138')
+ assert label in ('local139','remote139','field139','clean139','ship139')
  temp=root/'work'/('mp-'+label)
  home=temp/'codex'
  assert not(home/'auth.json').exists()
- skill=home/'plugins/cache/efnatii-ai-agent-marketplace/native-code-mode/1.0.38/skills/native-execution/SKILL.md'
+ skill=home/'plugins/cache/efnatii-ai-agent-marketplace/native-code-mode/1.0.39/skills/native-execution/SKILL.md'
  cli=installed_server.install.prepare.resolve_tools()/'codex.exe'
  output=root/'evidence'/('routes-'+label+'.json')
  assert not output.exists()
