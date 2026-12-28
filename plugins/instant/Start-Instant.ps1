@@ -1,6 +1,7 @@
 #Requires -Version 7.0
-param([switch]$CompactTools, [switch]$CodexTools)
+param([switch]$CompactTools, [switch]$CodexTools, [switch]$Call, [switch]$ListTools)
 if ($CompactTools -and $CodexTools) { throw 'Choose one Instant tool profile.' }
+if ($Call -and $ListTools) { throw 'Choose either -Call or -ListTools.' }
 . (Join-Path $PSScriptRoot 'Bootstrap.ps1')
 $homePath = $env:INSTANT_INSTALL_ROOT
 if (-not $homePath -and $env:INSTANT_PLUGIN_MODE -ne 'offline' -and (Test-Path -LiteralPath $InstantClsid)) {
@@ -24,5 +25,7 @@ if ($env:INSTANT_PLUGIN_MODE -eq 'offline') {
 }
 if ($CompactTools) { $options += '--compact-tools' }
 if ($CodexTools) { $options += '--codex-tools' }
+if ($Call) { $options += '--call' }
+if ($ListTools) { $options += '--list-tools' }
 & $python -I -B $binding.Launcher mcp @options
 exit $LASTEXITCODE
