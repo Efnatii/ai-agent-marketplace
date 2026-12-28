@@ -1,0 +1,102 @@
+{
+  "c": {
+    "title": "C · декодировать четыре регистра из байтов",
+    "code": "#include <stdint.h>\n#include <stdio.h>\nint main(void) {\n    const uint8_t data[] = { 0x10,0x01, 0x00,0x3F, 0x08,0x98, 0x01,0x90 };\n    for (int i = 0; i < 8; i += 2)\n        printf(\"%s%d\", i ? \",\" : \"\", (data[i] << 8) | data[i+1]);\n    printf(\"\\n\");\n    return 0;\n}",
+    "expected": "4097,63,2200,400",
+    "inputs": {},
+    "fileProbe": "Выполнить декодер регистров в файле decode.c"
+  },
+  "cpp": {
+    "title": "C++ · получить уникальные номиналы по возрастанию",
+    "code": "#include <iostream>\n#include <set>\nint main() {\n    std::set<int> amps {63, 16, 32, 63, 10, 16};\n    for (auto a : amps) std::cout << a << ' ';\n    std::cout << std::endl;\n}",
+    "expected": "10 16 32 63",
+    "inputs": {},
+    "fileProbe": "Собрать и проверить сигналы в panel.cpp"
+  },
+  "csharp": {
+    "title": "C# · проверить округление сметы в десятичных числах",
+    "code": "Console.WriteLine((int)(Math.Round(12.345m * 3m, 2, MidpointRounding.AwayFromZero) * 100m));",
+    "expected": "3704",
+    "inputs": {},
+    "fileProbe": "Выполнить расчёт стоимости в cost.csx"
+  },
+  "rust": {
+    "title": "Rust · найти максимальный скачок показаний",
+    "code": "fn main() {\n    let sample: [i32; 6] = [220, 219, 223, 194, 217, 219];\n    let peak = sample.windows(2).map(|w| (w[1] - w[0]).abs()).max().unwrap();\n    println!(\"{}\", peak);\n}",
+    "expected": "29",
+    "inputs": {},
+    "fileProbe": "Проверить итератор измерений в measure.rs"
+  },
+  "r": {
+    "title": "R · восстановить коэффициенты калибровки",
+    "code": "x <- c(1, 2, 3, 4, 5)\ny <- c(7, 10, 13, 16, 19)\nfit <- lm(y ~ x)\ncat(sprintf(\"%.0f %.0f\\n\", coef(fit)[1], coef(fit)[2]))",
+    "expected": "4 3",
+    "inputs": {},
+    "fileProbe": "Выполнить код калибровки из script.R"
+  },
+  "julia": {
+    "title": "Julia · проверить спектр матрицы проводимостей",
+    "code": "using LinearAlgebra\nG = Symmetric([3.0 -1.0; -1.0 3.0])\nprintln(join(round.(Int, eigvals(G)), \" \"))",
+    "expected": "2 4",
+    "inputs": {},
+    "fileProbe": "Вычислить собственные значения в spectrum.jl"
+  },
+  "octave": {
+    "title": "Octave · решить систему и проверить невязку",
+    "code": "A = [3 1; 1 4];\nb = [10; 18];\nx = A \\ b;\nfprintf('%.0f %.0f %d\\n', x(1), x(2), norm(A*x-b) < 1e-10);",
+    "expected": "2 4 1",
+    "inputs": {},
+    "fileProbe": "В GNU Octave проверить solve.m"
+  },
+  "lua": {
+    "title": "Lua · отобрать сигналы выше порога",
+    "code": "local alarms = {}\nfor i, value in ipairs({11, 32, 12, 37, 50, 30}) do\n  if value > 30 then table.insert(alarms, i) end\nend\nprint(table.concat(alarms, \",\"))",
+    "expected": "2,4,5",
+    "inputs": {},
+    "fileProbe": "Вычислить маску тревог из alarms.lua"
+  },
+  "wasm": {
+    "title": "WebAssembly · подсчитать активные сигналы маски",
+    "code": "(module\n  (func (export \"main\") (param i32) (result i32)\n    local.get 0\n    i32.popcnt))",
+    "expected": "5",
+    "inputs": {
+      "args": [
+        "181"
+      ]
+    },
+    "fileProbe": "Вычислить функцию popcnt из signals.wat"
+  },
+  "matlab": {
+    "title": "MATLAB · найти частоту с максимальной амплитудой без запуска рабочего стола",
+    "code": "n = 0:63;\ny = 3*sin(2*pi*7*n/64) + 0.5*cos(2*pi*11*n/64);\nspec = abs(fft(y));\n[peak, k] = max(spec(1:32));\nfprintf('%d %.0f\\n', k-1, 2*peak/64);",
+    "expected": "7 3",
+    "inputs": {
+      "seconds": 155
+    },
+    "fileProbe": "В MATLAB выполнить разложение fft из signal.m"
+  },
+  "sql": {
+    "title": "SQL · сгруппировать данные трёх потребителей по щитам",
+    "code": "SELECT panel, sum(watts) AS load_w FROM lines GROUP BY panel ORDER BY panel",
+    "expected": "A = 2050, B = 455",
+    "inputs": {
+      "tables": {
+        "lines": [
+          {
+            "panel": "A",
+            "watts": 1200
+          },
+          {
+            "panel": "B",
+            "watts": 455
+          },
+          {
+            "panel": "A",
+            "watts": 850
+          }
+        ]
+      }
+    },
+    "fileProbe": "Выполнить запрос из totals.sql"
+  }
+}

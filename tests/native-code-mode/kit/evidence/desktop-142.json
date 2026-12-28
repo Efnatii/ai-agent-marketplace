@@ -1,0 +1,1434 @@
+{
+ "inventory": "707247258149b93ef97e47fa558cf71577413f923c23d03a73234ced020a311e",
+ "app": "9429026a913953932e3446741fba7ff0ea4337c401eda795699ef2996e349474",
+ "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+ "scale": 1.25,
+ "desktop": "Win+Tab",
+ "isolated": true,
+ "focusKept": true,
+ "controls": {
+  "history-view-base": {
+   "source": "cae589a459064a31dc5b7fb49bc6d4eacb44da2474ddd61d1d63a71f8c5c3098",
+   "image": "4e392c49cf0f9fbf489f87c3f191a7dc291ab48eca35ad35f0ea1fdeba5d9b38",
+   "size": [
+    1603,
+    830
+   ],
+   "frame": "history-view-base",
+   "visible": 1,
+   "connected": 1,
+   "mounted": 1,
+   "overflow": 0,
+   "switched": false,
+   "tabs": 35,
+   "height": 215,
+   "changes": [
+    [
+     0,
+     []
+    ],
+    [
+     2381,
+     [
+      200
+     ]
+    ],
+    [
+     3786,
+     [
+      215
+     ]
+    ]
+   ]
+  },
+  "legacy-view-start": {
+   "source": "c9910859c58830551353cc96f39850448dbd716bdc58e15c25986e112d8a63b0",
+   "image": "b296d5ce846dd082a4e9dd133e246da05d81e522d4d5c9bda96068c524286e56",
+   "size": [
+    1603,
+    830
+   ],
+   "frame": "legacy-view-start",
+   "visible": 1,
+   "connected": 2,
+   "mounted": 1,
+   "overflow": 0,
+   "switched": false,
+   "tabs": 2,
+   "height": 271,
+   "changes": [
+    [
+     0,
+     [
+      215
+     ]
+    ],
+    [
+     189,
+     []
+    ],
+    [
+     690,
+     [
+      200
+     ]
+    ],
+    [
+     956,
+     [
+      271
+     ]
+    ]
+   ]
+  },
+  "batch-view-start": {
+   "source": "da6f8fe93712402d17bffc95623ce8874c0a60bc999dd5246da5013382a41f04",
+   "image": "c3fc002648ee17baa4b0b0559273965d2096a36ccfc7351b11b6296c01294982",
+   "size": [
+    1603,
+    830
+   ],
+   "frame": "batch-view-start",
+   "visible": 1,
+   "connected": 3,
+   "mounted": 1,
+   "overflow": 0,
+   "switched": false,
+   "tabs": 5,
+   "height": 252,
+   "changes": [
+    [
+     0,
+     [
+      271
+     ]
+    ],
+    [
+     156,
+     []
+    ],
+    [
+     565,
+     [
+      200
+     ]
+    ],
+    [
+     809,
+     [
+      252
+     ]
+    ]
+   ]
+  },
+  "timeout-view-start": {
+   "source": "e774716b6a94a0d208b51d73cbb2790ce488aa8b5b275d2e196f79c25945687c",
+   "image": "169362e6b21d9f6d3af21cc20562d354442d25616c1a499935bc28357849aab3",
+   "size": [
+    1603,
+    830
+   ],
+   "frame": "timeout-view-start",
+   "visible": 1,
+   "connected": 4,
+   "mounted": 1,
+   "overflow": 0,
+   "switched": false,
+   "tabs": 4,
+   "height": 327,
+   "changes": [
+    [
+     0,
+     [
+      252
+     ]
+    ],
+    [
+     171,
+     []
+    ],
+    [
+     556,
+     [
+      200
+     ]
+    ],
+    [
+     772,
+     [
+      327
+     ]
+    ]
+   ]
+  },
+  "problem-view-start": {
+   "source": "3cc02814db69112e90ed5e576b93cb484c9523c579a993d36634db403ed2d4f8",
+   "image": "c9112556c6ece16e32324054a769eaac24f14c5f1917e514196de2fd46e13ba4",
+   "size": [
+    1603,
+    830
+   ],
+   "frame": "problem-view-start",
+   "visible": 0,
+   "connected": 4,
+   "mounted": 0,
+   "overflow": null,
+   "switched": false,
+   "tabs": 0,
+   "height": null,
+   "changes": [
+    [
+     0,
+     [
+      327
+     ]
+    ],
+    [
+     147,
+     []
+    ]
+   ]
+  },
+  "empty-view-start": {
+   "source": "a5bc4fb8c115376d126e4af192134616a15ae9c0515130b5c263776715b903ce",
+   "image": "b5077f9fe50b2f1694626e49bfa08f1cae06dc7ac7d2336fa366a30e47dee972",
+   "size": [
+    1603,
+    830
+   ],
+   "frame": "empty-view-start",
+   "visible": 1,
+   "connected": 5,
+   "mounted": 1,
+   "overflow": 0,
+   "switched": false,
+   "tabs": 2,
+   "height": 215,
+   "changes": [
+    [
+     0,
+     []
+    ],
+    [
+     521,
+     [
+      200
+     ]
+    ],
+    [
+     738,
+     [
+      215
+     ]
+    ]
+   ]
+  },
+  "table-view-start": {
+   "source": "4e4f57eb4b92a44abd6ea63bb81abe0e62cc8f803608d6d0d2937653eb5344d8",
+   "image": "edff2277b0a2f3ab1b1556c23e9bb7f3b2ba1dee2e1826ff7eaa814c5e3acf76",
+   "size": [
+    1603,
+    830
+   ],
+   "frame": "table-view-start",
+   "visible": 1,
+   "connected": 6,
+   "mounted": 1,
+   "overflow": 0,
+   "switched": false,
+   "tabs": 2,
+   "height": 512,
+   "changes": [
+    [
+     0,
+     [
+      215
+     ]
+    ],
+    [
+     150,
+     []
+    ],
+    [
+     810,
+     [
+      200
+     ]
+    ],
+    [
+     1127,
+     [
+      512
+     ]
+    ]
+   ]
+  },
+  "raw-view-start": {
+   "source": "1219b84ac459b23135587e87842db48095ef87116221bf8e98f1f2ae20744108",
+   "image": "1db9b02ac7354718bdc6b8bb7329d46e002d62d8364a86d954538a57f1f22b3f",
+   "size": [
+    1603,
+    830
+   ],
+   "frame": "raw-view-start",
+   "visible": 1,
+   "connected": 7,
+   "mounted": 1,
+   "overflow": 0,
+   "switched": false,
+   "tabs": 5,
+   "height": 234,
+   "changes": [
+    [
+     0,
+     [
+      512
+     ]
+    ],
+    [
+     157,
+     []
+    ],
+    [
+     539,
+     [
+      200
+     ]
+    ],
+    [
+     752,
+     [
+      233
+     ]
+    ],
+    [
+     778,
+     [
+      234
+     ]
+    ]
+   ]
+  },
+  "title-view-start": {
+   "source": "b8b74b075bb2dc4cae6e13dedf233ce69f86e1f88fad011efcfbd31e1a5f55de",
+   "image": "ff507eb05adc9673dc41e95ec2087d62901fda2ea45af77f60ad95ba359854d5",
+   "size": [
+    1603,
+    830
+   ],
+   "frame": "title-view-start",
+   "visible": 1,
+   "connected": 8,
+   "mounted": 1,
+   "overflow": 0,
+   "switched": false,
+   "tabs": 6,
+   "height": 271,
+   "changes": [
+    [
+     0,
+     [
+      234
+     ]
+    ],
+    [
+     159,
+     []
+    ],
+    [
+     588,
+     [
+      200
+     ]
+    ],
+    [
+     785,
+     [
+      271
+     ]
+    ]
+   ]
+  },
+  "recovery-view-start": {
+   "source": "5c251736a32e813c13a15af5ad041293029baf7425093970df22ff5cc849819b",
+   "image": "8514138ad31d1844b0db502245eac86cde0c16b9db351b36acf43e1edf6ac045",
+   "size": [
+    1603,
+    830
+   ],
+   "frame": "recovery-view-start",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 1,
+   "overflow": 0,
+   "switched": false,
+   "tabs": 2,
+   "height": 279,
+   "changes": [
+    [
+     0,
+     [
+      271
+     ]
+    ],
+    [
+     157,
+     []
+    ],
+    [
+     575,
+     [
+      200
+     ]
+    ],
+    [
+     773,
+     [
+      279
+     ]
+    ]
+   ]
+  },
+  "unnamed-view-start": {
+   "source": "69429e85d8b58d7053a6cc35fba2d78a80e1836240527a34c3c8ac8fb577a125",
+   "image": "3876f2ad74788e30314f67d81aad05df267bc4debd5b447a8b48c06011fd0012",
+   "size": [
+    1603,
+    830
+   ],
+   "frame": "unnamed-view-start",
+   "visible": 0,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": null,
+   "switched": false,
+   "tabs": 0,
+   "height": null,
+   "changes": [
+    [
+     0,
+     [
+      279
+     ]
+    ],
+    [
+     164,
+     []
+    ]
+   ]
+  },
+  "named-view-start": {
+   "source": "61f6261ea0618ca74bbce6adf9fffb44d47b20433fb31958b34cfbda83f4e12b",
+   "image": "432077e05025c629516707a5978917d12ccb1334436514e3234237b148c48606",
+   "size": [
+    1603,
+    830
+   ],
+   "frame": "named-view-start",
+   "visible": 0,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": null,
+   "switched": false,
+   "tabs": 0,
+   "height": null,
+   "changes": [
+    [
+     0,
+     []
+    ]
+   ]
+  },
+  "named-tools-named": {
+   "source": "b0fe70dba886c147a52d7787e794606a8d0f7ba61f0e9b6f26341e336f72ce44",
+   "image": "8bafaac11f2bf739e86e11c49ce8b5639134b0f71bb7c282dec873a221664283",
+   "size": [
+    1603,
+    830
+   ],
+   "frame": "named-tools-named",
+   "visible": 0,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": null,
+   "switched": false,
+   "tabs": 0,
+   "height": null,
+   "changes": [
+    [
+     0,
+     []
+    ]
+   ]
+  },
+  "unnamed-tools-untitled": {
+   "source": "70553dad3ecd0e0f18a224a4055b024c0dad3a489b08eb21bd72fa58922fd08f",
+   "image": "37f50cd2d04d3dad7c0cd299dfd02f63cbd80d9c15fbbacb88ddc4befd1060c3",
+   "size": [
+    1603,
+    830
+   ],
+   "frame": "unnamed-tools-untitled",
+   "visible": 0,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": null,
+   "switched": false,
+   "tabs": 0,
+   "height": null,
+   "changes": [
+    [
+     0,
+     []
+    ]
+   ]
+  },
+  "problem-err-open": {
+   "source": "647c19ab90255a5a10ea84837057cfb582e36865f99f44f4b8103ddf9245face",
+   "image": "ff1d7b4a2f76e6b73cd565696b9deae2ec252abfce6f5352bd94af36713c23e3",
+   "size": [
+    1603,
+    830
+   ],
+   "frame": "problem-err-open",
+   "visible": 0,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": null,
+   "switched": false,
+   "tabs": 0,
+   "height": null,
+   "changes": [
+    [
+     0,
+     []
+    ]
+   ]
+  },
+  "history-view-two": {
+   "source": "836bc6d2d28ae9f962e1e4b965bdd11246993256ff977524c241a2710b206f78",
+   "image": "4e392c49cf0f9fbf489f87c3f191a7dc291ab48eca35ad35f0ea1fdeba5d9b38",
+   "size": [
+    1603,
+    830
+   ],
+   "frame": "history-view-two",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": false,
+   "tabs": 35,
+   "height": 215,
+   "changes": [
+    [
+     0,
+     []
+    ],
+    [
+     279,
+     [
+      215
+     ]
+    ]
+   ]
+  },
+  "history-repeat-one": {
+   "source": "288db8dff233082a18e1819257b73900dbd9b214c5cabaf99522c6c754d0eb70",
+   "image": "e736e9831fb2f7b4d076a5ade42669c147fad23320a661fd82e78c414556620d",
+   "size": [
+    1603,
+    830
+   ],
+   "frame": "history-repeat-one",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": false,
+   "tabs": 35,
+   "height": 215,
+   "changes": [
+    [
+     0,
+     [
+      215
+     ]
+    ]
+   ]
+  },
+  "history-repeat-two": {
+   "source": "2a21d166d587c1699918c5bf5353042c99f5f5a9b5256e73e9815ff4de2f14f5",
+   "image": "e736e9831fb2f7b4d076a5ade42669c147fad23320a661fd82e78c414556620d",
+   "size": [
+    1603,
+    830
+   ],
+   "frame": "history-repeat-two",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": false,
+   "tabs": 35,
+   "height": 215,
+   "changes": [
+    [
+     0,
+     [
+      215
+     ]
+    ]
+   ]
+  },
+  "table-next-more": {
+   "source": "7003974f872bfb4ee108f976c51e26bea97726715b8b372a4943d60943432d04",
+   "image": "f8664a8e8916d2781e56556ee8e1407a3fc2f7de7dd5b8d27ecb23af40d8b18c",
+   "size": [
+    1603,
+    830
+   ],
+   "frame": "table-next-more",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": true,
+   "tabs": 2,
+   "height": 512,
+   "changes": [
+    [
+     1,
+     [
+      512
+     ]
+    ]
+   ]
+  },
+  "table-byquantity-sort": {
+   "source": "59304c184729bdef99206b09ae2d8d1aa88810f64e49f9e2006c41a190206a21",
+   "image": "c209e2ceaae1ede6a3283954d2448858f5ad8dcd9f386c193adef28cfead1d73",
+   "size": [
+    1603,
+    830
+   ],
+   "frame": "table-byquantity-sort",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": true,
+   "tabs": 2,
+   "height": 512,
+   "changes": [
+    [
+     0,
+     [
+      512
+     ]
+    ]
+   ]
+  },
+  "batch-tab0-parent": {
+   "source": "3b07750188afc6f51bd6a1875be562f4f8e1198d794e99926dadfe9e93d1aa90",
+   "image": "e059d8b97ea57cbb91236b0f6d3e5c86f7dcd546ee759be90587d2d92b846a05",
+   "size": [
+    1603,
+    830
+   ],
+   "frame": "batch-tab0-parent",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": true,
+   "tabs": 5,
+   "height": 578,
+   "changes": [
+    [
+     1,
+     [
+      234
+     ]
+    ],
+    [
+     38,
+     [
+      92
+     ]
+    ],
+    [
+     107,
+     [
+      578
+     ]
+    ]
+   ]
+  },
+  "batch-tab1-python": {
+   "source": "04ec2ef46586b87fe09b3740f1ca7912b9b2a8f0c0690aedbafd4d5a1bf64de0",
+   "image": "c3fc002648ee17baa4b0b0559273965d2096a36ccfc7351b11b6296c01294982",
+   "size": [
+    1603,
+    830
+   ],
+   "frame": "batch-tab1-python",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": true,
+   "tabs": 5,
+   "height": 252,
+   "changes": [
+    [
+     1,
+     [
+      252
+     ]
+    ]
+   ],
+   "language": "javascript",
+   "checkedResult": "QF1, QF2"
+  },
+  "batch-tab2-second": {
+   "source": "d29f176072c14b7fb410fe75b9126f15eba4e6a0dabc215d50f67cb867653e5e",
+   "image": "d61a0a9ef11e622b26b7e58a061864880406f558a68ce87ccf9f6c97ca4d5a12",
+   "size": [
+    1603,
+    830
+   ],
+   "frame": "batch-tab2-second",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": true,
+   "tabs": 5,
+   "height": 234,
+   "changes": [
+    [
+     0,
+     [
+      252
+     ]
+    ],
+    [
+     46,
+     [
+      234
+     ]
+    ]
+   ],
+   "language": "python",
+   "checkedResult": "AB"
+  },
+  "batch-tab3-third": {
+   "source": "e084da9fa4221453a44bbd45f97290a0ff81de30dd5840ea3f6c598e2a0bf36b",
+   "image": "64f4a9a68b74b55f0c9055ed6c929f64155dfa7e0a89291eecaa7ffb01e5b0ca",
+   "size": [
+    1603,
+    830
+   ],
+   "frame": "batch-tab3-third",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": true,
+   "tabs": 5,
+   "height": 234,
+   "changes": [
+    [
+     0,
+     [
+      234
+     ]
+    ]
+   ],
+   "language": "typescript",
+   "checkedResult": "11"
+  },
+  "batch-tab4-fourth": {
+   "source": "c4aeb0c2372dc856bc2f3850df11010f33b4ef6cc2e6d5e6e0acf082db03b2e0",
+   "image": "799b08c9ddb0b7d5293165b03876d4b725c90786305bc9d5fec193ce88982de7",
+   "size": [
+    1603,
+    830
+   ],
+   "frame": "batch-tab4-fourth",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": true,
+   "tabs": 5,
+   "height": 234,
+   "changes": [
+    [
+     1,
+     [
+      234
+     ]
+    ]
+   ],
+   "language": "powershell",
+   "checkedResult": "Э7"
+  },
+  "timeout-tab2-wait": {
+   "source": "e427705d70e10d38145e7266b782791f5b87df1547171f37180bf6e9856e3e2e",
+   "image": "169362e6b21d9f6d3af21cc20562d354442d25616c1a499935bc28357849aab3",
+   "size": [
+    1603,
+    830
+   ],
+   "frame": "timeout-tab2-wait",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": true,
+   "tabs": 4,
+   "height": 327,
+   "changes": [
+    [
+     0,
+     [
+      327
+     ]
+    ]
+   ]
+  },
+  "timeout-tab3-read": {
+   "source": "5f7fb350327294ce3b145725154e7bcc629ed759bd1981a030d9e76ca133e17a",
+   "image": "cf23480a5a1cd8438ea1878dc72f18966feb251a2588d220d1f4e999369ba825",
+   "size": [
+    1603,
+    830
+   ],
+   "frame": "timeout-tab3-read",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": true,
+   "tabs": 4,
+   "height": 110,
+   "changes": [
+    [
+     0,
+     [
+      327
+     ]
+    ],
+    [
+     45,
+     [
+      92
+     ]
+    ],
+    [
+     108,
+     [
+      110
+     ]
+    ]
+   ]
+  },
+  "timeout-expand-page": {
+   "source": "2f5da1104c2360e35b7c8605dca5e94813d159844906c62514ddd6eb4cda0796",
+   "image": "1eba7694a9a49da7a2992848e0918c3a262238c535192fcf1e1b05be3c4f8308",
+   "size": [
+    1603,
+    830
+   ],
+   "frame": "timeout-expand-page",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": true,
+   "tabs": 4,
+   "height": 374,
+   "changes": [
+    [
+     0,
+     [
+      110
+     ]
+    ],
+    [
+     74,
+     [
+      123
+     ]
+    ],
+    [
+     122,
+     [
+      373
+     ]
+    ]
+   ]
+  },
+  "timeout-fold-parent": {
+   "source": "49d67b436ec6887a75a9b5dd98c3a2c2924e613ec96654d0dbed97dc6f9a6d8b",
+   "image": "85577c374b2b5fa775e7557245ad01c161797d3ac66ad79d12cd8d7dd90f48fe",
+   "size": [
+    1603,
+    830
+   ],
+   "frame": "timeout-fold-confirm",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": true,
+   "tabs": 4,
+   "height": 110,
+   "changes": [
+    [
+     0,
+     [
+      373
+     ]
+    ],
+    [
+     71,
+     [
+      110
+     ]
+    ]
+   ]
+  },
+  "timeout-expand-repeat": {
+   "source": "5150379eed047440eaa3ee24849a03a92ea23a007d98ebe0d1e84052d418329c",
+   "image": "18e9a59920dc5000d9071115c1eece7bcf677aff7c305d0000b52aef16908cb2",
+   "size": [
+    1603,
+    830
+   ],
+   "frame": "timeout-expand-confirm",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": true,
+   "tabs": 4,
+   "height": 374,
+   "changes": [
+    [
+     0,
+     [
+      110
+     ]
+    ],
+    [
+     90,
+     [
+      373
+     ]
+    ]
+   ]
+  },
+  "timeout-align-last": {
+   "source": "eee64738c4b2af6bce7d82871a3f1f12817d16baa975140533951ca8a80a9524",
+   "image": "0c7d29562c35e8f6d84eee59c919f3aeb0cbcbd6a315ffe68aefcc0736f40b27",
+   "size": [
+    1603,
+    830
+   ],
+   "frame": "timeout-align-last",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": false,
+   "tabs": 4,
+   "height": 374,
+   "changes": [
+    [
+     0,
+     [
+      373
+     ]
+    ]
+   ]
+  },
+  "history-closetab-last": {
+   "source": "28c55fd048af3c69bf104fb41dbad7d006a580a1eb756d01f3dd90be06ca1026",
+   "image": "828f0327e70348379045fb20203c173f443ed616468d3453c9cec7ae9740ac54",
+   "size": [
+    1603,
+    830
+   ],
+   "frame": "history-closetab-last",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": true,
+   "tabs": 34,
+   "height": 215,
+   "changes": [
+    [
+     1,
+     [
+      215
+     ]
+    ]
+   ]
+  },
+  "history-repeat-last": {
+   "source": "99a87aac8b68606862ac22e360f01709294567200deb77727c7617fc8cce4c1d",
+   "image": "828f0327e70348379045fb20203c173f443ed616468d3453c9cec7ae9740ac54",
+   "size": [
+    1603,
+    830
+   ],
+   "frame": "history-repeat-last",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": false,
+   "tabs": 34,
+   "height": 215,
+   "changes": [
+    [
+     0,
+     [
+      215
+     ]
+    ]
+   ]
+  }
+ },
+ "turns": {
+  "choose": {
+   "source": "91f0875249807b844359b6d2642752805db6e10b1cec94500494654d546aa2f3",
+   "image": "8b4667e79dfb5d00b83de52f1a6b0a3570db5ec0f4b362dd6cab9e02889146e5",
+   "size": [
+    1603,
+    830
+   ],
+   "visible": 1,
+   "finishMs": 1202,
+   "height": 192,
+   "width": 736,
+   "overflow": 0,
+   "selected": "Подобрать библиотеки для четырёх проверок",
+   "panels": [
+    {
+     "label": "Вывод · json",
+     "lines": 60,
+     "tokens": 73,
+     "colors": 2,
+     "overflow": 0
+    }
+   ]
+  },
+  "revise": {
+   "source": "9479115a2327a60eab6bb2c6de3375eb3c16ddfec001e25e22a22fff53dad1a2",
+   "image": "04e4a0323b7904d4b662a117bb17b8747c256338b9493033520c71c02d42bf0c",
+   "size": [
+    1603,
+    830
+   ],
+   "visible": 1,
+   "finishMs": 1451,
+   "height": 227,
+   "width": 736,
+   "overflow": 0,
+   "selected": "Изменить первую строку и пересчитать",
+   "panels": [
+    {
+     "label": "Код · pythonv2+1−1Только код",
+     "lines": 5,
+     "tokens": 4,
+     "colors": 2,
+     "overflow": 0
+    },
+    {
+     "label": "Вывод · text",
+     "lines": 2,
+     "tokens": 0,
+     "colors": 0,
+     "overflow": 0
+    }
+   ]
+  },
+  "python": {
+   "source": "9d75457dff8da4204147af25b94a38bf01f7b8a4557b6e0345b0878414b0efc3",
+   "image": "60e549596585734bac4078bc7c57506cd0899cee3f50df8bbcdaa81afed553c8",
+   "size": [
+    1603,
+    830
+   ],
+   "visible": 1,
+   "finishMs": 995,
+   "height": 394,
+   "width": 736,
+   "overflow": 0,
+   "selected": "Прочитать результаты измерений Python",
+   "panels": [
+    {
+     "label": "Код · pythonv1",
+     "lines": 19,
+     "tokens": 25,
+     "colors": 5,
+     "overflow": 0
+    },
+    {
+     "label": "Вывод · text",
+     "lines": 3,
+     "tokens": 0,
+     "colors": 0,
+     "overflow": 0
+    }
+   ]
+  },
+  "node": {
+   "source": "abd1c52aa66aa4b4425e9a8433330884053f549ef4f6f7939bbd455cc1e89102",
+   "image": "1514859fd13f5874d7b5b0956ff46c533e04d1d4389d898e3adac32e88231dbf",
+   "size": [
+    1603,
+    830
+   ],
+   "visible": 1,
+   "finishMs": 1287,
+   "height": 432,
+   "width": 736,
+   "overflow": 0,
+   "selected": "Сосчитать пути в словаре Node.js",
+   "panels": [
+    {
+     "label": "Код · javascriptv1",
+     "lines": 31,
+     "tokens": 56,
+     "colors": 5,
+     "overflow": 0
+    },
+    {
+     "label": "Вывод · text",
+     "lines": 1,
+     "tokens": 0,
+     "colors": 0,
+     "overflow": 0
+    }
+   ]
+  },
+  "julia": {
+   "source": "8261eea763f67d3743c4d9d1e5649cf2779053763b0785c6ce3ccb87f34e4d81",
+   "image": "3a66a9e0cbea1ab04e5ff0cfdd6bb0029a8b97e74cd3f94e352ee95a013c49cd",
+   "size": [
+    1603,
+    830
+   ],
+   "visible": 1,
+   "finishMs": 1193,
+   "height": 227,
+   "width": 736,
+   "overflow": 0,
+   "selected": "Проверить отступы кода Julia в результате чтения",
+   "panels": [
+    {
+     "label": "Код · javascriptv1",
+     "lines": 1,
+     "tokens": 2,
+     "colors": 2,
+     "overflow": 0
+    },
+    {
+     "label": "Вывод · julia",
+     "lines": 3,
+     "tokens": 3,
+     "colors": 2,
+     "overflow": 0
+    }
+   ]
+  },
+  "bun": {
+   "source": "136826d3728b4dd6281b462e05d1ad569e9993f0e2426b995f238cfcc7984840",
+   "image": "11c663e7ef5975b0fc4e26f928a595aafaee4abf3e2561be8e8b6e2e633785b4",
+   "size": [
+    1603,
+    830
+   ],
+   "visible": 1,
+   "finishMs": 1415,
+   "height": 302,
+   "width": 736,
+   "overflow": 0,
+   "selected": "Проверить сумму по двум цепям",
+   "panels": [
+    {
+     "label": "Код · typescriptv1",
+     "lines": 5,
+     "tokens": 21,
+     "colors": 4,
+     "overflow": 0
+    },
+    {
+     "label": "Вывод · json",
+     "lines": 3,
+     "tokens": 2,
+     "colors": 2,
+     "overflow": 0
+    }
+   ]
+  },
+  "arch": {
+   "source": "2fae11e1a700cfd5532cd6a8b49e989e8b5342ceeaf6b00f24aff8e861c91a4f",
+   "image": "5a9f557550d6c9e5884d5d05749f59165d14aedc5baf9d990b3d055ecab82aaa",
+   "size": [
+    1603,
+    830
+   ],
+   "visible": 1,
+   "finishMs": 1179,
+   "height": 283,
+   "width": 736,
+   "overflow": 0,
+   "selected": "Прочитать структуру записей",
+   "panels": [
+    {
+     "label": "Код · javascriptv1",
+     "lines": 1,
+     "tokens": 11,
+     "colors": 3,
+     "overflow": 0
+    },
+    {
+     "label": "Вывод · json",
+     "lines": 10,
+     "tokens": 8,
+     "colors": 3,
+     "overflow": 0
+    }
+   ]
+  },
+  "mixed": {
+   "source": "87828233c02dbb980e363598d4acb4ace6a3ccf90d66edb250508eba18cb5293",
+   "image": "db2896ed2fc8fc0fef95e31dbe1b4aff5a05558d05a8a68cc664ca1337d86c43",
+   "size": [
+    1603,
+    830
+   ],
+   "visible": 1,
+   "finishMs": 1195,
+   "height": 302,
+   "width": 736,
+   "overflow": 0,
+   "selected": "Сверить подпись и версию локальной программы",
+   "panels": [
+    {
+     "label": "Код · javascriptv1",
+     "lines": 2,
+     "tokens": 11,
+     "colors": 4,
+     "overflow": 0
+    },
+    {
+     "label": "Вывод · text + json",
+     "lines": 6,
+     "tokens": 7,
+     "colors": 4,
+     "overflow": 0
+    }
+   ]
+  },
+  "error": {
+   "source": "f46ce187547311fb4f1680e662baa9259b25be33554857f2604a01bf46c14422",
+   "image": "44e77299665919a4d9c29f90cb82430bd34c4dc860d255825ccf0ba255debaa6",
+   "size": [
+    1603,
+    830
+   ],
+   "visible": 1,
+   "finishMs": 1876,
+   "height": 254,
+   "width": 736,
+   "overflow": 0,
+   "selected": "Проверить номер аппарата",
+   "panels": [
+    {
+     "label": "Код · powershellv1",
+     "lines": 1,
+     "tokens": 2,
+     "colors": 2,
+     "overflow": 0
+    },
+    {
+     "label": "Состояние · text",
+     "lines": 1,
+     "tokens": 0,
+     "colors": 0,
+     "overflow": 0
+    },
+    {
+     "label": "Ошибка · stderr · text",
+     "lines": 2,
+     "tokens": 0,
+     "colors": 0,
+     "overflow": 0
+    }
+   ]
+  },
+  "batch": {
+   "source": "07bfae1e64f7838774f88def3d02ace5af499d779a7ff895ea3f9159b03189ad",
+   "image": "49d7aade7cf9617747fe8d95af83f4932cf8966068fc5c9272ecd2287364965d",
+   "size": [
+    1603,
+    830
+   ],
+   "visible": 1,
+   "finishMs": 1861,
+   "height": 208,
+   "width": 736,
+   "overflow": 0,
+   "selected": "Проверить количество в TypeScript",
+   "panels": [
+    {
+     "label": "Код · typescriptv1",
+     "lines": 3,
+     "tokens": 11,
+     "colors": 4,
+     "overflow": 0
+    },
+    {
+     "label": "Вывод · text",
+     "lines": 2,
+     "tokens": 0,
+     "colors": 0,
+     "overflow": 0
+    }
+   ]
+  },
+  "page": {
+   "source": "86437d62feb7dbc85cd9694a87b52b96811ec526cb0f0f509acda1f368bb1c5e",
+   "image": "49cdab4b4960f4a0bc0252b02fd4b567d80f0407b8f7bef2cf182c20eb6ac166",
+   "size": [
+    1603,
+    830
+   ],
+   "visible": 1,
+   "finishMs": 2028,
+   "height": 302,
+   "width": 736,
+   "overflow": 0,
+   "selected": "Дождаться списка обозначений",
+   "panels": [
+    {
+     "label": "Код · powershell",
+     "lines": 3,
+     "tokens": 10,
+     "colors": 4,
+     "overflow": 0
+    },
+    {
+     "label": "Вывод · text",
+     "lines": 86,
+     "tokens": 0,
+     "colors": 0,
+     "overflow": 0
+    }
+   ]
+  },
+  "table": {
+   "source": "cacbf8de7ac62688da1d3127849a0a6fb4fbb1dfe8c049e2bbe5b0e0962ede74",
+   "image": "f54a30e30af9ec87858ef64edc4b9ba02be94b155e6113e2d28a4fd9eb4297d9",
+   "size": [
+    1603,
+    830
+   ],
+   "visible": 1,
+   "finishMs": 2081,
+   "height": 487,
+   "width": 736,
+   "overflow": 0,
+   "selected": "Сверить строки ведомости",
+   "panels": [
+    {
+     "label": "Вывод · таблица1–12 из 16",
+     "lines": 1,
+     "tokens": 0,
+     "colors": 0,
+     "overflow": 0
+    },
+    {
+     "label": "Код · json",
+     "lines": 9,
+     "tokens": 6,
+     "colors": 2,
+     "overflow": 0
+    },
+    {
+     "label": "Вывод · json",
+     "lines": 8,
+     "tokens": 12,
+     "colors": 3,
+     "overflow": 0
+    }
+   ]
+  },
+  "dup": {
+   "source": "ab108848f2061345b559ec375618ae69f2e2b76586f873b5388cd4bfde28c0e7",
+   "image": "30e4b00c3ac5b2f6aab9d535d5e5654f31129f16f2d38cb8da7f1ea7fb94e4b4",
+   "size": [
+    1603,
+    830
+   ],
+   "visible": 1,
+   "finishMs": 1169,
+   "height": 414,
+   "width": 736,
+   "overflow": 0,
+   "selected": "Найти повторы A17 и оба количества",
+   "panels": [
+    {
+     "label": "Код · json",
+     "lines": 9,
+     "tokens": 6,
+     "colors": 2,
+     "overflow": 0
+    },
+    {
+     "label": "Вывод · json",
+     "lines": 25,
+     "tokens": 21,
+     "colors": 4,
+     "overflow": 0
+    }
+   ],
+   "projected": [
+    4,
+    6
+   ],
+   "cardHeights": [
+    413,
+    766,
+    413
+   ],
+   "centered": "06c55af2a38c403a539b954a3c30fc0b0ac29dedb2b745ad85d94663423ecae5",
+   "followedBottom": true,
+   "centerPosition": [
+    -331.0500183105469,
+    -10.25
+   ]
+  }
+ },
+ "inference": false,
+ "acceptedRequests": 26,
+ "runner": {
+  "desktop140.py": "1fec89d31873e61000c98921bf1472ffcf847d7e5adf5420aaf8e59ce80340be",
+  "act40.py": "fc35800450b11cceabe020efa52d7f57c5ba49ce815bc0982c8710bff14fcaa0",
+  "interact640.mjs": "9f38c72de9cef6211538e60e8449a683e50a86ee64c9cd794078be7e6487e48b",
+  "active640.mjs": "ff2956bd765f71af6a04de7b988305544c2c5dff44822139e99df141d8dab0ef"
+ },
+ "sameProfile": true,
+ "activeAndCachedAtPeak": 9,
+ "nativeUnchanged": true,
+ "rulesChangedDuringTest": false,
+ "otherSettingsChanged": []
+}

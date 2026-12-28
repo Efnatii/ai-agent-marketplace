@@ -2,7 +2,7 @@
 name: native-execution
 description: >-
   Используй для локальных файлов, программ, ячеек и скриптов в Codex. Выбор среды
-  Node.js, Python, PowerShell, Bun, TypeScript, SQL и других языков. Поиск библиотек, среды проекта,
+  Node.js, Python, PowerShell, Bun, TypeScript, SQL, C, C++, C#, Rust, R, Julia, MATLAB, Octave, Lua, WAT. Поиск библиотек, среды проекта,
   извлечение страниц PDF, сверка документов и таблиц Excel, проверка ведомостей,
   пересчёт сметы, поиск в индексе проекта, передача данных, сохранённые рецепты,
   запуск с сохранением файла, правка и повтор кода, ожидание фоновых задач и чтение вывода по частям.
@@ -27,7 +27,8 @@ description: >-
 - Python → `{"title":"Проверить граф","language":"python","code":"import networkx as nx\nprint(nx.__version__)"}`
 - TypeScript → `{"title":"Проверить цену","language":"bun","source_type":"typescript","code":"const p: number = 6;\nconsole.log(p * 2)"}`. JS в Bun — без `source_type`.
 - Node.js → `{"title":"Узнать папку","code":"nodeRepl.write(nodeRepl.cwd)"}`. В REPL нет `process` и `node:process`. Для импорта из проекта используй `project` вместо `cwd`. Для отдельного процесса — `mode:"isolated"` и `console.log`.
-- SQL → `language:"sql"` и `inputs.tables`. Другие среды → `c`, `cpp`, `csharp`, `rust`, `r`, `julia`, `matlab`, `octave`, `lua`, `wasm`. Проверь `op:"doctor"`.
+- Язык исходника и зависимости проекта имеют приоритет. Если язык свободен, выбирай готовую операцию или подходящую проверенную библиотеку.
+- SQL → `language:"sql"` и `inputs.tables`. Для C, C++, C#, Rust, R, Julia, MATLAB, Octave, Lua и WAT сначала проверь `op:"doctor"`, затем передай `code` в [соответствующую среду](references/runtimes.md). Путь из текста запроса служит подсказкой. До запуска проверь сам код.
 - Готовый файл → `script_path:"audit.py", args:["за май"]` без `code`.
 - Исполни `code` с `code_ref:"calc", save_source:"tools/calc.py"`. Правка и запуск → `edit:{ref:"calc",changes:[{start:2,text:"print(q * 8)"}]}` и тот же путь. Проверь `source_file.ok`. [История](references/edits.md).
 

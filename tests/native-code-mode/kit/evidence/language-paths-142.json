@@ -1,0 +1,898 @@
+{
+ "inventory": "707247258149b93ef97e47fa558cf71577413f923c23d03a73234ced020a311e",
+ "previous": "4936f8810080e44b3b459851e21ed3c7611ab7e2881d3a9ee08a923e3e602950",
+ "runs": [
+  [
+   {
+    "query": "Выполнить декодер регистров в файле decode.c",
+    "expected": "c",
+    "actual": null,
+    "batch": null,
+    "ok": false
+   },
+   {
+    "query": "Собрать и проверить сигналы в panel.cpp",
+    "expected": "cpp",
+    "actual": null,
+    "batch": null,
+    "ok": false
+   },
+   {
+    "query": "Выполнить расчёт стоимости в cost.csx",
+    "expected": "csharp",
+    "actual": null,
+    "batch": null,
+    "ok": false
+   },
+   {
+    "query": "Проверить итератор измерений в measure.rs",
+    "expected": "rust",
+    "actual": null,
+    "batch": null,
+    "ok": false
+   },
+   {
+    "query": "Выполнить код калибровки из script.R",
+    "expected": "r",
+    "actual": null,
+    "batch": null,
+    "ok": false
+   },
+   {
+    "query": "Вычислить собственные значения в spectrum.jl",
+    "expected": "julia",
+    "actual": null,
+    "batch": null,
+    "ok": false
+   },
+   {
+    "query": "В MATLAB выполнить разложение fft из signal.m",
+    "expected": "matlab",
+    "actual": "matlab",
+    "batch": "matlab",
+    "ok": true
+   },
+   {
+    "query": "В GNU Octave проверить solve.m",
+    "expected": "octave",
+    "actual": "octave",
+    "batch": "octave",
+    "ok": true
+   },
+   {
+    "query": "Вычислить маску тревог из alarms.lua",
+    "expected": "lua",
+    "actual": "lua",
+    "batch": "lua",
+    "ok": true
+   },
+   {
+    "query": "Вычислить функцию popcnt из signals.wat",
+    "expected": "wasm",
+    "actual": "wasm",
+    "batch": "wasm",
+    "ok": true
+   },
+   {
+    "query": "Выполнить WAT модуль и посчитать активные биты маски",
+    "expected": "wasm",
+    "actual": null,
+    "batch": null,
+    "ok": false
+   },
+   {
+    "query": "Run a WebAssembly module with export main",
+    "expected": "wasm",
+    "actual": "wasm",
+    "batch": "wasm",
+    "ok": true
+   },
+   {
+    "query": "Выполнить скрипт расчёта в «каталог с пробелом/ток.данные.jl»",
+    "expected": "julia",
+    "actual": null,
+    "batch": null,
+    "ok": false
+   },
+   {
+    "query": "Compile control.cc, run all checks",
+    "expected": "cpp",
+    "actual": null,
+    "batch": null,
+    "ok": false
+   },
+   {
+    "query": "Скомпилируй C:\\Платы\\MAIN.CXX",
+    "expected": "cpp",
+    "actual": "cpp",
+    "batch": "cpp",
+    "ok": true
+   },
+   {
+    "query": "Проверь расчёт из суммы.r",
+    "expected": "r",
+    "actual": null,
+    "batch": null,
+    "ok": false
+   },
+   {
+    "query": "Run script analysis.R",
+    "expected": "r",
+    "actual": null,
+    "batch": null,
+    "ok": false
+   },
+   {
+    "query": "Execute C:\\firmware\\unit.RS",
+    "expected": "rust",
+    "actual": null,
+    "batch": null,
+    "ok": false
+   },
+   {
+    "query": "Проверить результат в журнале.csx",
+    "expected": "csharp",
+    "actual": null,
+    "batch": null,
+    "ok": false
+   },
+   {
+    "query": "Выполнить модуль Lua",
+    "expected": "lua",
+    "actual": null,
+    "batch": null,
+    "ok": false
+   },
+   {
+    "query": "Run C++20 calculation",
+    "expected": "cpp",
+    "actual": "cpp",
+    "batch": "cpp",
+    "ok": true
+   },
+   {
+    "query": "Выполни калибровку скриптом shift.R без сети",
+    "expected": "r",
+    "actual": null,
+    "batch": null,
+    "ok": false
+   },
+   {
+    "query": "Выполни расчёт «Проект/скорость.rs» без записи файлов",
+    "expected": "rust",
+    "actual": null,
+    "batch": null,
+    "ok": false
+   },
+   {
+    "query": "Без установки пакетов выполни скрипт compute.jl",
+    "expected": "julia",
+    "actual": null,
+    "batch": null,
+    "ok": false
+   },
+   {
+    "query": "Calculate totals from tests/prices.csx",
+    "expected": "csharp",
+    "actual": null,
+    "batch": null,
+    "ok": false
+   },
+   {
+    "query": "Run a script from lab/fit.R without network access",
+    "expected": "r",
+    "actual": null,
+    "batch": null,
+    "ok": false
+   },
+   {
+    "query": "Compute the spectrum from transform.jl",
+    "expected": "julia",
+    "actual": null,
+    "batch": null,
+    "ok": false
+   },
+   {
+    "query": "Открой исходный код файла old.rs как текст",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Не запускать расчёт из project.jl",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Read the source code of path/to/fft.c",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Проверить размер файла test.csx",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Сравнить файлы before.c и after.cpp",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Run either code.r or code.jl",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Run C:\\lib.rs\\sample.txt",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Проверить цифровую подпись solve.cpp.zip",
+    "expected": null,
+    "actual": "cpp",
+    "batch": "cpp",
+    "ok": false
+   },
+   {
+    "query": "Проверить расчёт у папки src.R/inputs",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Проверить файл записей в файле data.csv",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Без Rust выполнить проверку sample.rs",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Выполнить поиск файла в каталоге samples.jl",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Выполнить компиляцию C:/tmp.c/thing.txt",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Вычислить результат после миграции из solution.cpp в Rust",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Выполнить solve.m",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Найти модуль Lua в каталоге пакетов",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "В Python прочитать sample.R и проверить текст",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Запуск кода parser.rs через PowerShell",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Вычислить ток в журнале main.c.bak",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Выполни анализ в таблице температуры °C и сопротивления R",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Run without loading model.jl",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Дождаться запуска job_id для task.c",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Собрать данные из отчёта отчёт.r.csv",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Перенеси код из source.jl в R",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Найди библиотеку для разбора модулей WAT",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "List the installed packages for the Julia module",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Run script analysis.rmd",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Выполнить скрипт verify.py для Octave",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Запусти через script_path скрипт MATLAB",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Сохранить результат вычисления в output.rs",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Migrate code from C++ to Julia",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Find the code in a directory calc.lua/data",
+    "expected": null,
+    "actual": "lua",
+    "batch": "lua",
+    "ok": false
+   },
+   {
+    "query": "Run model.jl without Julia",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Не запускай функцию popcnt из signals.wat",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Сравнить исходные тексты a.cpp и b.cpp",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Check the signature of archive.cpp.zip",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   }
+  ],
+  [
+   {
+    "query": "Выполнить декодер регистров в файле decode.c",
+    "expected": "c",
+    "actual": "c",
+    "batch": "c",
+    "ok": true
+   },
+   {
+    "query": "Собрать и проверить сигналы в panel.cpp",
+    "expected": "cpp",
+    "actual": "cpp",
+    "batch": "cpp",
+    "ok": true
+   },
+   {
+    "query": "Выполнить расчёт стоимости в cost.csx",
+    "expected": "csharp",
+    "actual": "csharp",
+    "batch": "csharp",
+    "ok": true
+   },
+   {
+    "query": "Проверить итератор измерений в measure.rs",
+    "expected": "rust",
+    "actual": "rust",
+    "batch": "rust",
+    "ok": true
+   },
+   {
+    "query": "Выполнить код калибровки из script.R",
+    "expected": "r",
+    "actual": "r",
+    "batch": "r",
+    "ok": true
+   },
+   {
+    "query": "Вычислить собственные значения в spectrum.jl",
+    "expected": "julia",
+    "actual": "julia",
+    "batch": "julia",
+    "ok": true
+   },
+   {
+    "query": "В MATLAB выполнить разложение fft из signal.m",
+    "expected": "matlab",
+    "actual": "matlab",
+    "batch": "matlab",
+    "ok": true
+   },
+   {
+    "query": "В GNU Octave проверить solve.m",
+    "expected": "octave",
+    "actual": "octave",
+    "batch": "octave",
+    "ok": true
+   },
+   {
+    "query": "Вычислить маску тревог из alarms.lua",
+    "expected": "lua",
+    "actual": "lua",
+    "batch": "lua",
+    "ok": true
+   },
+   {
+    "query": "Вычислить функцию popcnt из signals.wat",
+    "expected": "wasm",
+    "actual": "wasm",
+    "batch": "wasm",
+    "ok": true
+   },
+   {
+    "query": "Выполнить WAT модуль и посчитать активные биты маски",
+    "expected": "wasm",
+    "actual": "wasm",
+    "batch": "wasm",
+    "ok": true
+   },
+   {
+    "query": "Run a WebAssembly module with export main",
+    "expected": "wasm",
+    "actual": "wasm",
+    "batch": "wasm",
+    "ok": true
+   },
+   {
+    "query": "Выполнить скрипт расчёта в «каталог с пробелом/ток.данные.jl»",
+    "expected": "julia",
+    "actual": "julia",
+    "batch": "julia",
+    "ok": true
+   },
+   {
+    "query": "Compile control.cc, run all checks",
+    "expected": "cpp",
+    "actual": "cpp",
+    "batch": "cpp",
+    "ok": true
+   },
+   {
+    "query": "Скомпилируй C:\\Платы\\MAIN.CXX",
+    "expected": "cpp",
+    "actual": "cpp",
+    "batch": "cpp",
+    "ok": true
+   },
+   {
+    "query": "Проверь расчёт из суммы.r",
+    "expected": "r",
+    "actual": "r",
+    "batch": "r",
+    "ok": true
+   },
+   {
+    "query": "Run script analysis.R",
+    "expected": "r",
+    "actual": "r",
+    "batch": "r",
+    "ok": true
+   },
+   {
+    "query": "Execute C:\\firmware\\unit.RS",
+    "expected": "rust",
+    "actual": "rust",
+    "batch": "rust",
+    "ok": true
+   },
+   {
+    "query": "Проверить результат в журнале.csx",
+    "expected": "csharp",
+    "actual": "csharp",
+    "batch": "csharp",
+    "ok": true
+   },
+   {
+    "query": "Выполнить модуль Lua",
+    "expected": "lua",
+    "actual": "lua",
+    "batch": "lua",
+    "ok": true
+   },
+   {
+    "query": "Run C++20 calculation",
+    "expected": "cpp",
+    "actual": "cpp",
+    "batch": "cpp",
+    "ok": true
+   },
+   {
+    "query": "Выполни калибровку скриптом shift.R без сети",
+    "expected": "r",
+    "actual": "r",
+    "batch": "r",
+    "ok": true
+   },
+   {
+    "query": "Выполни расчёт «Проект/скорость.rs» без записи файлов",
+    "expected": "rust",
+    "actual": "rust",
+    "batch": "rust",
+    "ok": true
+   },
+   {
+    "query": "Без установки пакетов выполни скрипт compute.jl",
+    "expected": "julia",
+    "actual": "julia",
+    "batch": "julia",
+    "ok": true
+   },
+   {
+    "query": "Calculate totals from tests/prices.csx",
+    "expected": "csharp",
+    "actual": "csharp",
+    "batch": "csharp",
+    "ok": true
+   },
+   {
+    "query": "Run a script from lab/fit.R without network access",
+    "expected": "r",
+    "actual": "r",
+    "batch": "r",
+    "ok": true
+   },
+   {
+    "query": "Compute the spectrum from transform.jl",
+    "expected": "julia",
+    "actual": "julia",
+    "batch": "julia",
+    "ok": true
+   },
+   {
+    "query": "Открой исходный код файла old.rs как текст",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Не запускать расчёт из project.jl",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Read the source code of path/to/fft.c",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Проверить размер файла test.csx",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Сравнить файлы before.c и after.cpp",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Run either code.r or code.jl",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Run C:\\lib.rs\\sample.txt",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Проверить цифровую подпись solve.cpp.zip",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Проверить расчёт у папки src.R/inputs",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Проверить файл записей в файле data.csv",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Без Rust выполнить проверку sample.rs",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Выполнить поиск файла в каталоге samples.jl",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Выполнить компиляцию C:/tmp.c/thing.txt",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Вычислить результат после миграции из solution.cpp в Rust",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Выполнить solve.m",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Найти модуль Lua в каталоге пакетов",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "В Python прочитать sample.R и проверить текст",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Запуск кода parser.rs через PowerShell",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Вычислить ток в журнале main.c.bak",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Выполни анализ в таблице температуры °C и сопротивления R",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Run without loading model.jl",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Дождаться запуска job_id для task.c",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Собрать данные из отчёта отчёт.r.csv",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Перенеси код из source.jl в R",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Найди библиотеку для разбора модулей WAT",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "List the installed packages for the Julia module",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Run script analysis.rmd",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Выполнить скрипт verify.py для Octave",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Запусти через script_path скрипт MATLAB",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Сохранить результат вычисления в output.rs",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Migrate code from C++ to Julia",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Find the code in a directory calc.lua/data",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Run model.jl without Julia",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Не запускай функцию popcnt из signals.wat",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Сравнить исходные тексты a.cpp и b.cpp",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   },
+   {
+    "query": "Check the signature of archive.cpp.zip",
+    "expected": null,
+    "actual": null,
+    "batch": null,
+    "ok": true
+   }
+  ]
+ ],
+ "sources": [
+  "727128c1e025b20fd01ee87ce58c45473992f302d49028887055cd6b3d5c38af",
+  "5250e93002688f617ef954837bc42816fe59f7b922a763bef41e5c5c3fa4c902"
+ ],
+ "inference": false,
+ "test": "c469f47b162195636b03267f5f4a1d9357df2217abc859d8248027de53934d37"
+}
