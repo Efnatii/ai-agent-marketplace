@@ -1,0 +1,238 @@
+{
+  "inventory": "4628673e614d7b84d8c91e484ed3afe57ad64bf34a23e63b7082a60488d79b94",
+  "previous": "cade1b9960d74ed2b8b7989119717ffcf20816533ef4ec41b37092a3497b4084",
+  "test": "31afb83c89c0b81756e8cc314563b9205cbd0803597d903293754d7ce7c5ef39",
+  "before": {
+    "verified": false,
+    "defects": [
+      "no per-cell link"
+    ],
+    "engine": "f273288522d9dd3597bddf4d51f7fd78e4799020e1f3a7b37657c50b3435c066",
+    "cases": {
+      "history": {
+        "log": "52fd9972522f94048544471bde7504fb6157cd6da40d09ef9470f6859895a298",
+        "expected": 36,
+        "cells": 6,
+        "titles": 12,
+        "shown": 36,
+        "readable": 36,
+        "code": 36,
+        "errors": 0,
+        "linked": 36
+      },
+      "legacy": {
+        "log": "0d8e5c57d4bb183e78a45e22b28e929d01ad09300e12188be02d417127eea85b",
+        "expected": 1,
+        "cells": 1,
+        "titles": 1,
+        "shown": 1,
+        "readable": 1,
+        "code": 1,
+        "errors": 0,
+        "linked": 1
+      },
+      "batch": {
+        "log": "c1f26c2255617d60a75fdc58609e37bb167833ecc5249850cd17c05d63354316",
+        "expected": 4,
+        "cells": 1,
+        "titles": 2,
+        "shown": 4,
+        "readable": 4,
+        "code": 4,
+        "errors": 0,
+        "linked": 4
+      },
+      "timeout": {
+        "log": "67edfcdca8cc7acb7804c0a704d17c0d9682c2055ce4eadfa614496831e336fd",
+        "expected": 3,
+        "cells": 1,
+        "titles": 2,
+        "shown": 3,
+        "readable": 3,
+        "code": 1,
+        "errors": 0,
+        "linked": 3
+      },
+      "problem": {
+        "log": "9acfda62180979906b49aebba6148ada8cbce4de4d47c19fbb6f5c41ea619231",
+        "expected": 1,
+        "cells": 1,
+        "titles": 1,
+        "shown": 1,
+        "readable": 1,
+        "code": 1,
+        "errors": 1,
+        "linked": 1
+      },
+      "empty": {
+        "log": "e1535cb82cc9e467cfe4554591443bcb9baad7cb02a84be600e89495b35d0e11",
+        "expected": 1,
+        "cells": 1,
+        "titles": 1,
+        "shown": 1,
+        "readable": 1,
+        "code": 1,
+        "errors": 0,
+        "linked": 1
+      },
+      "table": {
+        "log": "8f98c0f5640d7db900b93e6b9589562b6c26819de40a0269c4257aa749e28f83",
+        "expected": 1,
+        "cells": 1,
+        "titles": 1,
+        "shown": 1,
+        "readable": 0,
+        "code": 0,
+        "errors": 0
+      },
+      "raw": {
+        "log": "b5c89f9e866fc8c5391826c58b44b8f977111cad6f0d03b3d71aea7df4038eb8",
+        "expected": 4,
+        "cells": 1,
+        "titles": 2,
+        "shown": 4,
+        "readable": 4,
+        "code": 4,
+        "errors": 0,
+        "linked": 4
+      },
+      "title": {
+        "log": "e9a91dd68621b559b0e001a7e1b52e68ccb9a8a9645f0f298ffd64d11723a0a1",
+        "expected": 4,
+        "cells": 2,
+        "titles": 3,
+        "shown": 4,
+        "readable": 4,
+        "code": 4,
+        "errors": 0,
+        "linked": 4
+      }
+    },
+    "expected": 55,
+    "cells": 15,
+    "shown": 55,
+    "readable": 54,
+    "code": 52,
+    "errors": 1,
+    "linked": 54
+  },
+  "after": {
+    "verified": true,
+    "defects": [],
+    "engine": "c042819241fb1140728e7b3f11ee5dead3af21fad561e48cf185ad32bc0f8102",
+    "cases": {
+      "history": {
+        "log": "52fd9972522f94048544471bde7504fb6157cd6da40d09ef9470f6859895a298",
+        "expected": 36,
+        "cells": 6,
+        "titles": 12,
+        "shown": 36,
+        "readable": 36,
+        "code": 36,
+        "errors": 0,
+        "linked": 36
+      },
+      "legacy": {
+        "log": "0d8e5c57d4bb183e78a45e22b28e929d01ad09300e12188be02d417127eea85b",
+        "expected": 1,
+        "cells": 1,
+        "titles": 1,
+        "shown": 1,
+        "readable": 1,
+        "code": 1,
+        "errors": 0,
+        "linked": 1
+      },
+      "batch": {
+        "log": "c1f26c2255617d60a75fdc58609e37bb167833ecc5249850cd17c05d63354316",
+        "expected": 4,
+        "cells": 1,
+        "titles": 2,
+        "shown": 4,
+        "readable": 4,
+        "code": 4,
+        "errors": 0,
+        "linked": 4
+      },
+      "timeout": {
+        "log": "67edfcdca8cc7acb7804c0a704d17c0d9682c2055ce4eadfa614496831e336fd",
+        "expected": 3,
+        "cells": 1,
+        "titles": 2,
+        "shown": 3,
+        "readable": 3,
+        "code": 1,
+        "errors": 0,
+        "linked": 3
+      },
+      "problem": {
+        "log": "9acfda62180979906b49aebba6148ada8cbce4de4d47c19fbb6f5c41ea619231",
+        "expected": 1,
+        "cells": 1,
+        "titles": 1,
+        "shown": 1,
+        "readable": 1,
+        "code": 1,
+        "errors": 1,
+        "linked": 1
+      },
+      "empty": {
+        "log": "e1535cb82cc9e467cfe4554591443bcb9baad7cb02a84be600e89495b35d0e11",
+        "expected": 1,
+        "cells": 1,
+        "titles": 1,
+        "shown": 1,
+        "readable": 1,
+        "code": 1,
+        "errors": 0,
+        "linked": 1
+      },
+      "table": {
+        "log": "8f98c0f5640d7db900b93e6b9589562b6c26819de40a0269c4257aa749e28f83",
+        "expected": 1,
+        "cells": 1,
+        "titles": 1,
+        "shown": 1,
+        "readable": 1,
+        "code": 0,
+        "errors": 0,
+        "linked": 1,
+        "savedRows": 16,
+        "lastRow": {
+          "Позиция": "QF16",
+          "Поле": "Секция № 4",
+          "Количество": 16
+        }
+      },
+      "raw": {
+        "log": "b5c89f9e866fc8c5391826c58b44b8f977111cad6f0d03b3d71aea7df4038eb8",
+        "expected": 4,
+        "cells": 1,
+        "titles": 2,
+        "shown": 4,
+        "readable": 4,
+        "code": 4,
+        "errors": 0,
+        "linked": 4
+      },
+      "title": {
+        "log": "e9a91dd68621b559b0e001a7e1b52e68ccb9a8a9645f0f298ffd64d11723a0a1",
+        "expected": 4,
+        "cells": 2,
+        "titles": 3,
+        "shown": 4,
+        "readable": 4,
+        "code": 4,
+        "errors": 0,
+        "linked": 4
+      }
+    },
+    "expected": 55,
+    "cells": 15,
+    "shown": 55,
+    "readable": 55,
+    "code": 52,
+    "errors": 1,
+    "linked": 55
+  }
+}

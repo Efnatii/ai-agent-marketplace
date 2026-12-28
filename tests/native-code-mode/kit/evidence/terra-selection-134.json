@@ -1,0 +1,97 @@
+{
+  "version": "1.0.34",
+  "inventory": "cade1b9960d74ed2b8b7989119717ffcf20816533ef4ec41b37092a3497b4084",
+  "model": "gpt-6.1-terra",
+  "standard": true,
+  "live": true,
+  "child": {
+    "verified": true,
+    "event": "156382b30948f430dcba9673c936379db7675e6df05ffad949ac6de73e771b15",
+    "tool": "ajv",
+    "version": "8.20.0",
+    "cases": [
+      {
+        "qty": 2,
+        "valid": false,
+        "errors": [
+          {
+            "instancePath": "/qty",
+            "schemaPath": "#/properties/qty/minimum",
+            "keyword": "minimum",
+            "params": {
+              "comparison": ">=",
+              "limit": 3
+            },
+            "message": "must be >= 3"
+          }
+        ]
+      },
+      {
+        "qty": 5,
+        "valid": true,
+        "errors": null
+      }
+    ]
+  },
+  "verified": true,
+  "count": 4,
+  "evidenceDigest": "25b58ddf25f957a125c653b25d682e7e3aada644b6b7ae8731df28a90b298702",
+  "rows": [
+    {
+      "task": "tray2",
+      "language": "node",
+      "package": "ncma0f471f0e9",
+      "method": "ratio",
+      "first": "help",
+      "calls": 4,
+      "code": 3,
+      "waiting": 0,
+      "answer": "40 %",
+      "ms": 31562,
+      "terminal": 0,
+      "observedLibrary": true
+    },
+    {
+      "task": "forecast2",
+      "language": "bun",
+      "package": "ncmc0f471f0e9",
+      "method": "order",
+      "first": "help",
+      "calls": 4,
+      "code": 3,
+      "waiting": 0,
+      "answer": "31 шт.",
+      "ms": 32422,
+      "terminal": 0,
+      "observedLibrary": true
+    },
+    {
+      "task": "thermal2",
+      "language": "python",
+      "package": "ncmd0f471f0e9",
+      "method": "convert",
+      "first": "help",
+      "calls": 4,
+      "code": 2,
+      "waiting": 1,
+      "answer": "+10 °C",
+      "ms": 39344,
+      "terminal": 0,
+      "observedLibrary": true
+    },
+    {
+      "task": "cabinet2",
+      "language": "powershell",
+      "package": "ncme0f471f0e9",
+      "method": "Get-PanelReserve",
+      "first": "help",
+      "calls": 4,
+      "code": 2,
+      "waiting": 1,
+      "answer": "17 мест",
+      "ms": 31015,
+      "terminal": 0,
+      "observedLibrary": true
+    }
+  ]
+}

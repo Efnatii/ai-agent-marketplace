@@ -1,0 +1,2022 @@
+{
+  "inventory": "4628673e614d7b84d8c91e484ed3afe57ad64bf34a23e63b7082a60488d79b94",
+  "test": "70c3a875811e44251f49bd547e2cb1763ef78aea2fafcf487d8d60ba830d5a1c",
+  "cases": {
+    "actual": {
+      "version": "1.0.35",
+      "kind": "saved",
+      "markup": "9096646ef4aa758d433cd4d7e8f207f0ade5c71c9d0412aee8384e4003b91154",
+      "network": [],
+      "errors": [],
+      "views": [
+        {
+          "width": 360,
+          "scale": 1,
+          "taps": [
+            "cell",
+            "disclosure",
+            "disclosure"
+          ],
+          "states": [
+            {
+              "name": "native",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 0,
+              "height": 489,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "summary",
+              "tables": 0,
+              "rows": [],
+              "summaries": 1,
+              "height": 489,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "first",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 5,
+              "height": 950,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 1
+            },
+            {
+              "name": "last",
+              "tables": 1,
+              "rows": [
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12",
+                "QF13",
+                "QF14",
+                "QF15",
+                "QF16"
+              ],
+              "summaries": 5,
+              "height": 950,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 1,
+              "image": "history-360-1-last.png",
+              "sha": "1386195c06991cbdff109012b7bf45f93a00adc77beaabd9438ec1771b716d09"
+            },
+            {
+              "name": "closed",
+              "tables": 0,
+              "rows": [],
+              "summaries": 1,
+              "height": 489,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "again",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 5,
+              "height": 950,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 1
+            },
+            {
+              "name": "return",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 0,
+              "height": 489,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            }
+          ]
+        },
+        {
+          "width": 595,
+          "scale": 1.25,
+          "taps": [
+            "cell",
+            "disclosure",
+            "disclosure"
+          ],
+          "states": [
+            {
+              "name": "native",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 0,
+              "height": 489,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "summary",
+              "tables": 0,
+              "rows": [],
+              "summaries": 1,
+              "height": 470,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "first",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 5,
+              "height": 913,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 1
+            },
+            {
+              "name": "last",
+              "tables": 1,
+              "rows": [
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12",
+                "QF13",
+                "QF14",
+                "QF15",
+                "QF16"
+              ],
+              "summaries": 5,
+              "height": 913,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 1,
+              "image": "history-595-1.25-last.png",
+              "sha": "dedbd8bcfaa7d711e5e051fd5c8ff3cae913f3d3cfd895f8b49d86e18cdc1072"
+            },
+            {
+              "name": "closed",
+              "tables": 0,
+              "rows": [],
+              "summaries": 1,
+              "height": 470,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "again",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 5,
+              "height": 913,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 1
+            },
+            {
+              "name": "return",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 0,
+              "height": 489,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            }
+          ]
+        },
+        {
+          "width": 736,
+          "scale": 1,
+          "taps": [
+            "cell",
+            "disclosure",
+            "disclosure"
+          ],
+          "states": [
+            {
+              "name": "native",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 0,
+              "height": 489,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0,
+              "image": "history-736-1-native.png",
+              "sha": "648fa980a3639e6168c35858636bc74c511979de167f7ed92ad214a7a2113162"
+            },
+            {
+              "name": "summary",
+              "tables": 0,
+              "rows": [],
+              "summaries": 1,
+              "height": 470,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0,
+              "image": "history-736-1-summary.png",
+              "sha": "000e46e51781e3b7f0a739781744f4a6bfcfbd389c1f17dbb737288718317d11"
+            },
+            {
+              "name": "first",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 5,
+              "height": 913,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 1,
+              "image": "history-736-1-first.png",
+              "sha": "e015ebc818fc05c1f97de2976344a0d6d45954fd2fec3401c574cbe302a7d39d"
+            },
+            {
+              "name": "last",
+              "tables": 1,
+              "rows": [
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12",
+                "QF13",
+                "QF14",
+                "QF15",
+                "QF16"
+              ],
+              "summaries": 5,
+              "height": 913,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 1,
+              "image": "history-736-1-last.png",
+              "sha": "6adafafd5f15b19f62999c4ffa4eb887186ed204df3a907a7bf1f1f36159395b"
+            },
+            {
+              "name": "closed",
+              "tables": 0,
+              "rows": [],
+              "summaries": 1,
+              "height": 470,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0,
+              "image": "history-736-1-closed.png",
+              "sha": "000e46e51781e3b7f0a739781744f4a6bfcfbd389c1f17dbb737288718317d11"
+            },
+            {
+              "name": "again",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 5,
+              "height": 913,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 1,
+              "image": "history-736-1-again.png",
+              "sha": "e015ebc818fc05c1f97de2976344a0d6d45954fd2fec3401c574cbe302a7d39d"
+            },
+            {
+              "name": "return",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 0,
+              "height": 489,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0,
+              "image": "history-736-1-return.png",
+              "sha": "648fa980a3639e6168c35858636bc74c511979de167f7ed92ad214a7a2113162"
+            }
+          ]
+        },
+        {
+          "width": 736,
+          "scale": 1.5,
+          "taps": [
+            "cell",
+            "disclosure",
+            "disclosure"
+          ],
+          "states": [
+            {
+              "name": "native",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 0,
+              "height": 489,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "summary",
+              "tables": 0,
+              "rows": [],
+              "summaries": 1,
+              "height": 470,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "first",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 5,
+              "height": 913,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 1
+            },
+            {
+              "name": "last",
+              "tables": 1,
+              "rows": [
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12",
+                "QF13",
+                "QF14",
+                "QF15",
+                "QF16"
+              ],
+              "summaries": 5,
+              "height": 913,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 1,
+              "image": "history-736-1.5-last.png",
+              "sha": "347c54a16f67764bec92cdefd3e1d1d45acb10c8d9063aef12906bdfceaede6f"
+            },
+            {
+              "name": "closed",
+              "tables": 0,
+              "rows": [],
+              "summaries": 1,
+              "height": 470,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "again",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 5,
+              "height": 913,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 1
+            },
+            {
+              "name": "return",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 0,
+              "height": 489,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            }
+          ]
+        },
+        {
+          "width": 1060,
+          "scale": 1,
+          "taps": [
+            "cell",
+            "disclosure",
+            "disclosure"
+          ],
+          "states": [
+            {
+              "name": "native",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 0,
+              "height": 489,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "summary",
+              "tables": 0,
+              "rows": [],
+              "summaries": 1,
+              "height": 470,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "first",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 5,
+              "height": 913,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 1
+            },
+            {
+              "name": "last",
+              "tables": 1,
+              "rows": [
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12",
+                "QF13",
+                "QF14",
+                "QF15",
+                "QF16"
+              ],
+              "summaries": 5,
+              "height": 913,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 1,
+              "image": "history-1060-1-last.png",
+              "sha": "733cb22407e296a329a9a66d43959d9e6ab0fd5c7265a84ee68fe5b78329a997"
+            },
+            {
+              "name": "closed",
+              "tables": 0,
+              "rows": [],
+              "summaries": 1,
+              "height": 470,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "again",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 5,
+              "height": 913,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 1
+            },
+            {
+              "name": "return",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 0,
+              "height": 489,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            }
+          ]
+        },
+        {
+          "width": 490,
+          "scale": 2,
+          "taps": [
+            "cell",
+            "disclosure",
+            "disclosure"
+          ],
+          "states": [
+            {
+              "name": "native",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 0,
+              "height": 489,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "summary",
+              "tables": 0,
+              "rows": [],
+              "summaries": 1,
+              "height": 470,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "first",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 5,
+              "height": 913,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 1
+            },
+            {
+              "name": "last",
+              "tables": 1,
+              "rows": [
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12",
+                "QF13",
+                "QF14",
+                "QF15",
+                "QF16"
+              ],
+              "summaries": 5,
+              "height": 913,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 1,
+              "image": "history-490-2-last.png",
+              "sha": "4d36610b93de2a726d9d4d0979781deae94c35e2b189560955d5c93b4f76f175"
+            },
+            {
+              "name": "closed",
+              "tables": 0,
+              "rows": [],
+              "summaries": 1,
+              "height": 470,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "again",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 5,
+              "height": 913,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 1
+            },
+            {
+              "name": "return",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 0,
+              "height": 489,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            }
+          ]
+        }
+      ],
+      "browser": "160.0.8195.19",
+      "verified": true
+    },
+    "fresh": {
+      "version": "1.0.35",
+      "kind": "fixture",
+      "markup": "9096646ef4aa758d433cd4d7e8f207f0ade5c71c9d0412aee8384e4003b91154",
+      "network": [],
+      "errors": [],
+      "views": [
+        {
+          "width": 360,
+          "scale": 1,
+          "taps": [
+            "cell",
+            "disclosure",
+            "disclosure"
+          ],
+          "states": [
+            {
+              "name": "native",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 0,
+              "height": 489,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "summary",
+              "tables": 0,
+              "rows": [],
+              "summaries": 1,
+              "height": 239,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "first",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 3,
+              "height": 681,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "last",
+              "tables": 1,
+              "rows": [
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12",
+                "QF13",
+                "QF14",
+                "QF15",
+                "QF16"
+              ],
+              "summaries": 3,
+              "height": 681,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0,
+              "image": "history-360-1-last.png",
+              "sha": "bdf61c83703b77c8379ac1ecde573b44b32428f48e8911aea3dec9a00b949ba1"
+            },
+            {
+              "name": "closed",
+              "tables": 0,
+              "rows": [],
+              "summaries": 1,
+              "height": 239,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "again",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 3,
+              "height": 681,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "return",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 0,
+              "height": 489,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            }
+          ]
+        },
+        {
+          "width": 595,
+          "scale": 1.25,
+          "taps": [
+            "cell",
+            "disclosure",
+            "disclosure"
+          ],
+          "states": [
+            {
+              "name": "native",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 0,
+              "height": 489,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "summary",
+              "tables": 0,
+              "rows": [],
+              "summaries": 1,
+              "height": 220,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "first",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 3,
+              "height": 663,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "last",
+              "tables": 1,
+              "rows": [
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12",
+                "QF13",
+                "QF14",
+                "QF15",
+                "QF16"
+              ],
+              "summaries": 3,
+              "height": 663,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0,
+              "image": "history-595-1.25-last.png",
+              "sha": "fb4e316ed4e9d3becd8f0984b7471375359f7f60d2f9bb0ec16bf2e21e683b73"
+            },
+            {
+              "name": "closed",
+              "tables": 0,
+              "rows": [],
+              "summaries": 1,
+              "height": 220,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "again",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 3,
+              "height": 663,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "return",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 0,
+              "height": 489,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            }
+          ]
+        },
+        {
+          "width": 736,
+          "scale": 1,
+          "taps": [
+            "cell",
+            "disclosure",
+            "disclosure"
+          ],
+          "states": [
+            {
+              "name": "native",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 0,
+              "height": 489,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0,
+              "image": "history-736-1-native.png",
+              "sha": "648fa980a3639e6168c35858636bc74c511979de167f7ed92ad214a7a2113162"
+            },
+            {
+              "name": "summary",
+              "tables": 0,
+              "rows": [],
+              "summaries": 1,
+              "height": 220,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0,
+              "image": "history-736-1-summary.png",
+              "sha": "ad26307a358f0a664ff39ad95cb4e6ef23a10efc12295d0d20827eea54e8d8a8"
+            },
+            {
+              "name": "first",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 3,
+              "height": 663,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0,
+              "image": "history-736-1-first.png",
+              "sha": "57f83bad7d177356895fbe9a1f3da689c6f6e3b495d2541774f94852e43d98db"
+            },
+            {
+              "name": "last",
+              "tables": 1,
+              "rows": [
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12",
+                "QF13",
+                "QF14",
+                "QF15",
+                "QF16"
+              ],
+              "summaries": 3,
+              "height": 663,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0,
+              "image": "history-736-1-last.png",
+              "sha": "1819759343717a59cb376b981390aea624daffc620c4dac36dbefc0b1cddf228"
+            },
+            {
+              "name": "closed",
+              "tables": 0,
+              "rows": [],
+              "summaries": 1,
+              "height": 220,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0,
+              "image": "history-736-1-closed.png",
+              "sha": "ad26307a358f0a664ff39ad95cb4e6ef23a10efc12295d0d20827eea54e8d8a8"
+            },
+            {
+              "name": "again",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 3,
+              "height": 663,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0,
+              "image": "history-736-1-again.png",
+              "sha": "57f83bad7d177356895fbe9a1f3da689c6f6e3b495d2541774f94852e43d98db"
+            },
+            {
+              "name": "return",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 0,
+              "height": 489,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0,
+              "image": "history-736-1-return.png",
+              "sha": "648fa980a3639e6168c35858636bc74c511979de167f7ed92ad214a7a2113162"
+            }
+          ]
+        },
+        {
+          "width": 736,
+          "scale": 1.5,
+          "taps": [
+            "cell",
+            "disclosure",
+            "disclosure"
+          ],
+          "states": [
+            {
+              "name": "native",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 0,
+              "height": 489,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "summary",
+              "tables": 0,
+              "rows": [],
+              "summaries": 1,
+              "height": 220,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "first",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 3,
+              "height": 663,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "last",
+              "tables": 1,
+              "rows": [
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12",
+                "QF13",
+                "QF14",
+                "QF15",
+                "QF16"
+              ],
+              "summaries": 3,
+              "height": 663,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0,
+              "image": "history-736-1.5-last.png",
+              "sha": "f4506f424a074e0e3bb17dad73709e05148a30a6810ad1df5f80ff270045e1e0"
+            },
+            {
+              "name": "closed",
+              "tables": 0,
+              "rows": [],
+              "summaries": 1,
+              "height": 220,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "again",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 3,
+              "height": 663,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "return",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 0,
+              "height": 489,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            }
+          ]
+        },
+        {
+          "width": 1060,
+          "scale": 1,
+          "taps": [
+            "cell",
+            "disclosure",
+            "disclosure"
+          ],
+          "states": [
+            {
+              "name": "native",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 0,
+              "height": 489,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "summary",
+              "tables": 0,
+              "rows": [],
+              "summaries": 1,
+              "height": 220,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "first",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 3,
+              "height": 663,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "last",
+              "tables": 1,
+              "rows": [
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12",
+                "QF13",
+                "QF14",
+                "QF15",
+                "QF16"
+              ],
+              "summaries": 3,
+              "height": 663,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0,
+              "image": "history-1060-1-last.png",
+              "sha": "1c10504690f30bf81b0f60ace7191cafdc6f55d8c50d476d5567520e1e5e1fc5"
+            },
+            {
+              "name": "closed",
+              "tables": 0,
+              "rows": [],
+              "summaries": 1,
+              "height": 220,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "again",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 3,
+              "height": 663,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "return",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 0,
+              "height": 489,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            }
+          ]
+        },
+        {
+          "width": 490,
+          "scale": 2,
+          "taps": [
+            "cell",
+            "disclosure",
+            "disclosure"
+          ],
+          "states": [
+            {
+              "name": "native",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 0,
+              "height": 489,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "summary",
+              "tables": 0,
+              "rows": [],
+              "summaries": 1,
+              "height": 220,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "first",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 3,
+              "height": 663,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "last",
+              "tables": 1,
+              "rows": [
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12",
+                "QF13",
+                "QF14",
+                "QF15",
+                "QF16"
+              ],
+              "summaries": 3,
+              "height": 663,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0,
+              "image": "history-490-2-last.png",
+              "sha": "13a8b4b9763f5a36c3b25a2df521497fcf45537ebe07e4ae6da2a2d3a4174e0e"
+            },
+            {
+              "name": "closed",
+              "tables": 0,
+              "rows": [],
+              "summaries": 1,
+              "height": 220,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "again",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 3,
+              "height": 663,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            },
+            {
+              "name": "return",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 0,
+              "height": 489,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0
+            }
+          ]
+        }
+      ],
+      "browser": "160.0.8195.19",
+      "verified": true
+    },
+    "interrupt": {
+      "version": "1.0.35",
+      "kind": "fixture",
+      "markup": "9096646ef4aa758d433cd4d7e8f207f0ade5c71c9d0412aee8384e4003b91154",
+      "network": [],
+      "errors": [],
+      "views": [
+        {
+          "width": 736,
+          "scale": 1,
+          "taps": [
+            "cell",
+            "disclosure",
+            "disclosure",
+            "disclosure",
+            "disclosure",
+            "disclosure",
+            "disclosure",
+            "disclosure",
+            "disclosure",
+            "disclosure"
+          ],
+          "states": [
+            {
+              "name": "native",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 0,
+              "height": 554,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0,
+              "image": "history-736-1-native.png",
+              "sha": "6a80e53c4b5f9b0383c9d90d1ecf4390e4ea3be67a8d82dbebea638b9f9cfb4d"
+            },
+            {
+              "name": "summary",
+              "tables": 0,
+              "rows": [],
+              "summaries": 1,
+              "height": 220,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0,
+              "image": "history-736-1-summary.png",
+              "sha": "ad26307a358f0a664ff39ad95cb4e6ef23a10efc12295d0d20827eea54e8d8a8"
+            },
+            {
+              "name": "interrupted",
+              "tables": 0,
+              "rows": [],
+              "summaries": 1,
+              "height": 350,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0,
+              "image": "history-736-1-interrupted.png",
+              "sha": "ba767ab7b49e17d2f4c8a326d0cda5033dda871618e7817d31c4ea5606f1f268"
+            },
+            {
+              "name": "first",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 15,
+              "height": 728,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0,
+              "image": "history-736-1-first.png",
+              "sha": "f74704cf2f6dddb2719daf62dc3d69799a194c6e33681a039030ac12806e218b"
+            },
+            {
+              "name": "last",
+              "tables": 1,
+              "rows": [
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12",
+                "QF13",
+                "QF14",
+                "QF15",
+                "QF16"
+              ],
+              "summaries": 15,
+              "height": 728,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0,
+              "image": "history-736-1-last.png",
+              "sha": "79e4d5f5f2e05310db54dac3355c502fcf61554ccff40603c82613b73b9d987e"
+            },
+            {
+              "name": "closed",
+              "tables": 0,
+              "rows": [],
+              "summaries": 1,
+              "height": 220,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0,
+              "image": "history-736-1-closed.png",
+              "sha": "ad26307a358f0a664ff39ad95cb4e6ef23a10efc12295d0d20827eea54e8d8a8"
+            },
+            {
+              "name": "again",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 15,
+              "height": 728,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0,
+              "image": "history-736-1-again.png",
+              "sha": "f74704cf2f6dddb2719daf62dc3d69799a194c6e33681a039030ac12806e218b"
+            },
+            {
+              "name": "return",
+              "tables": 1,
+              "rows": [
+                "QF1",
+                "QF2",
+                "QF3",
+                "QF4",
+                "QF5",
+                "QF6",
+                "QF7",
+                "QF8",
+                "QF9",
+                "QF10",
+                "QF11",
+                "QF12"
+              ],
+              "summaries": 0,
+              "height": 554,
+              "jitter": 0,
+              "overflow": 0,
+              "rails": 0,
+              "image": "history-736-1-return.png",
+              "sha": "6a80e53c4b5f9b0383c9d90d1ecf4390e4ea3be67a8d82dbebea638b9f9cfb4d"
+            }
+          ],
+          "hiddenWhileReading": true,
+          "bytes": 73510,
+          "pieces": 2,
+          "injected": true
+        }
+      ],
+      "browser": "160.0.8195.19",
+      "verified": true
+    }
+  }
+}

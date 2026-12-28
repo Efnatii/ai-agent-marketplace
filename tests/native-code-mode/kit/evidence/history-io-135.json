@@ -1,0 +1,20 @@
+{
+  "benchmark": "bb149d277a156a6057c77f96d6aa83eb89e300f350c2da0fb3eb220977f4814f",
+  "script": "2df20494e214d45ec2c723a70aa72f0964b95fcdd5111f8aec6eef32dadc5fe7",
+  "results": {
+    "A": {
+      "opens": 24,
+      "realpaths": 96,
+      "readdirs": 0,
+      "reads": 93,
+      "bytes": 3422990
+    },
+    "B": {
+      "opens": 24,
+      "realpaths": 96,
+      "readdirs": 0,
+      "reads": 93,
+      "bytes": 3422990
+    }
+  }
+}
