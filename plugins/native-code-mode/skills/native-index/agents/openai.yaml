@@ -4,4 +4,4 @@ interface:
   default_prompt: "Используй $native-index и найди, где в этом проекте упоминается QF1."
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

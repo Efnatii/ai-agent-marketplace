@@ -4,4 +4,4 @@ interface:
   default_prompt: "Покажи через $native-jobs состояние запусков и последние строки ошибок."
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

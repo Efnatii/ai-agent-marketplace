@@ -4,4 +4,4 @@ interface:
   default_prompt: "Используй $native-recipe и сохрани проверку количества как рецепт."
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

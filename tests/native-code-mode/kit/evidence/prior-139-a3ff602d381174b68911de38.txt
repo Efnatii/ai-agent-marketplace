@@ -1,0 +1,7 @@
+interface:
+  display_name: "Сохранить рецепт"
+  short_description: "Проверить, найти и запустить расчёт с параметрами"
+  default_prompt: "Используй $native-recipe и сохрани проверку количества как рецепт."
+
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Найти инструмент"
+  short_description: "Подобрать установленные пакеты по имени или задаче"
+  default_prompt: "Подбери через $native-find библиотеки для OCR русских сканов."
+
+policy:
+  allow_implicit_invocation: false

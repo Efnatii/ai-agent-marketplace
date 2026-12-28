@@ -1,0 +1,7 @@
+interface:
+  display_name: "Запросить данные"
+  short_description: "Выполнить SQL по ведомостям и таблицам MCP"
+  default_prompt: "Используй $native-query и проверь сумму и количество строк по листам."
+
+policy:
+  allow_implicit_invocation: false

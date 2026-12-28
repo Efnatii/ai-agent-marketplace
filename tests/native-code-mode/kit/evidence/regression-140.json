@@ -1,0 +1,2075 @@
+{
+ "inventory": "c0aecad4a547aa57e48acdbeb92e25b9f505976ac1b45fcee84bf63598c1536f",
+ "engine": "native-2f141dfb2db8c5d7",
+ "suites": {
+  "architecture": {
+   "file": "architecture.mjs",
+   "sha": "07292f3c27cb2fc1ade2999801dc0192b4097b530d0ffa72df0c9d8d2ffbd190",
+   "result": {
+    "tests": 12,
+    "pass": 12,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "c09bbba7d3bc0f8634",
+    "dd08c975b5228b25ae",
+    "a676c0fd939cf6864f",
+    "69f4079e498a284ab7",
+    "58fc0846df7c321e67",
+    "b6e163fee5f48cba78",
+    "2b8ce2a73fd95e4a6d",
+    "41cb3f234896283583",
+    "a386a9e7ea506e352b",
+    "4d82a9aa2720edff5f",
+    "2bfc5e36b39e80d761",
+    "18d40d9cb1a9f883d6"
+   ]
+  },
+  "contract": {
+   "file": "contract.mjs",
+   "sha": "37d175425e93d4a94c31dfdc55c0ced8589f2f7f2ba3681ba204f0082750d804",
+   "result": {
+    "tests": 10,
+    "pass": 10,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "9f9d87a2d17e98bdcb",
+    "b5a732f5ce0d5e7e16",
+    "978b716eb5704d7662",
+    "4f27507edc23988c19",
+    "af3c7d3256feec403e",
+    "39baf1eb9d3048af17",
+    "5eabd5275ee8ea8086",
+    "addfed33e13158c111",
+    "eab30d0b6c517f065b",
+    "6275398a3bd1b01453"
+   ]
+  },
+  "node-input": {
+   "file": "node-input.mjs",
+   "sha": "a6c0fd9246aa13e7028b7f13ed445c228f0089dd1569091a9118d9243c8d0edf",
+   "result": {
+    "tests": 27,
+    "pass": 27,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "9731c9a6152b280ca1",
+    "424fc2f0da3128b97c",
+    "7c0db647c70b324787",
+    "9de6a95a0028fa07fe",
+    "ec72d5e08c7d2d08da",
+    "5fdf2f336289cc5993",
+    "96c17b8f1919646b32",
+    "fbdf5ef95050ed00cd",
+    "0af9eb3a9e44a350f2",
+    "5e1c6d51857c781d4f",
+    "e5a21f157318d89a26",
+    "f79c3f1cd591527252",
+    "63b95058d56f37ff13",
+    "d36ac2858d408eafe1",
+    "7def8f6746e9fca6b8",
+    "091d8cfe50bcf68d77",
+    "22f9e94f7ea35f07b3",
+    "99b2610c7f00148341",
+    "927b5072dde45a299e",
+    "5212a1a5c208a55fea",
+    "20678fcd784a528987",
+    "294fcd90ff9d54a63d",
+    "6470741198275e4ca9",
+    "def2e80cdf092ae9e4",
+    "c9b2261e7c4db924fc",
+    "44b1d4a94215a8f2ef",
+    "5891cc0f609a87fed3"
+   ]
+  },
+  "source-edits": {
+   "file": "source-edits.mjs",
+   "sha": "0a925c3fd6066a6b38398011fc586c6616cb04e609607b398886f791ca281de3",
+   "result": {
+    "tests": 12,
+    "pass": 12,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "74ea422c54dbf02988",
+    "0ad2985a6062e55346",
+    "58cc926a622f396de0",
+    "9eb602583aa67a2391",
+    "5e02640dc90f69eadf",
+    "6a97f2cb461a149643",
+    "2eeba1931f596c2507",
+    "5f48a79255e20375c6",
+    "8bd6df8eff1ebf60da",
+    "c67fcc22c7bf60b7a2",
+    "d3f904d21b2fb6b222",
+    "3ef8592c0a2798d2b6"
+   ]
+  },
+  "lifecycle": {
+   "file": "lifecycle.mjs",
+   "sha": "25fd2abbec678f0162327ef798dff916e2370cfb8e1c93a185300b4e67ea27f0",
+   "result": {
+    "tests": 10,
+    "pass": 10,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "5e5bc302d6a5b4d733",
+    "67c0e855e52c5a38d7",
+    "f94a647762897e7486",
+    "f4f189429ff4f2acd8",
+    "9332fcaf293c68aff2",
+    "13b827f40b693f194d",
+    "31db939194df8e26d6",
+    "e67c33742e3596a895",
+    "bf8577abb21bb99d3c",
+    "6ebb1997289e9131a7"
+   ]
+  },
+  "continuations": {
+   "file": "continuations.mjs",
+   "sha": "71f5a1d436815b7d1f2a4d3cfe182ceb794e3e8c6e4ec10bf4a7dd70fe12fd04",
+   "result": {
+    "tests": 8,
+    "pass": 8,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "131356dea2908c6c77",
+    "e997d334ed50c0a49f",
+    "1e56218af72886e1dd",
+    "bae4fd44fb1fbb5c7c",
+    "302e6e76d8f31dbb67",
+    "279e6eff70f750235e",
+    "7bc03adc14fa9f5ce5",
+    "31d4e37f78aec4e4e3"
+   ]
+  },
+  "first-failure": {
+   "file": "first-failure.mjs",
+   "sha": "62dffc5febcce067617b212d7bae5bd2d2b35521989730c37a2a1cd82a0a1174",
+   "result": {
+    "tests": 7,
+    "pass": 7,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "d6ebe112c9a40ebe50",
+    "3503c5e71b58080101",
+    "c4e5ea828989bb4cb2",
+    "f45de008c348d68ea3",
+    "dfea61007c5dc8a138",
+    "5edb94d1029bfbfb4b",
+    "a71366068110005b04"
+   ]
+  },
+  "efficiency": {
+   "file": "efficiency.mjs",
+   "sha": "d964fe83d936672eb4a9d7ff0078063e466539df6436276c3a49372a8f109ddb",
+   "result": {
+    "tests": 11,
+    "pass": 11,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "cd77b876e0f2bc218c",
+    "c5931a8a598d5df9f6",
+    "bdd0c24be02fa58e7d",
+    "f083d1107436f2cefe",
+    "08761c6a160d1c1bde",
+    "efc1230f9bf8162e54",
+    "fb1e1ed48d6c604d95",
+    "a1682ee4a2ef644745",
+    "9023ee0c408626b966",
+    "00d11cff9e526880ab",
+    "32086c668b07e7a844"
+   ]
+  },
+  "input-reuse": {
+   "file": "input-reuse.mjs",
+   "sha": "ce2c138ee4e5a858a18d9c6f1f9706d7ddb1f029e516007e03642b57d96931e5",
+   "result": {
+    "tests": 14,
+    "pass": 14,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "0b0aa9776bdc80374d",
+    "2ade6bda1d27fab494",
+    "62f5c47c7197d018d8",
+    "5ecd2d194802755e00",
+    "696e011589192d7f9e",
+    "f1a2b8a5898e3b8743",
+    "b108d0fc163f4c647d",
+    "60f58ad6fdca44b1dc",
+    "cd81a99e3793206446",
+    "7e041a33acc97bd20a",
+    "c503519beba17899db",
+    "1f8ba30c949c60ca69",
+    "01e5a63e249d101c57",
+    "73a13f40eed537d0d9"
+   ]
+  },
+  "archive-accounting": {
+   "file": "archive-accounting.mjs",
+   "sha": "1d3270c63b64eace4b53fe78a2e91236b0bf654e238bc0fe3398c2024c7f5bf6",
+   "result": {
+    "tests": 11,
+    "pass": 11,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "40f02b6765b9469b05",
+    "8d13628aff50bab1c1",
+    "b710e0a8f0329dad9d",
+    "1bc0d16ccb8e9f90c0",
+    "de01b7e1d160489644",
+    "fb358a6b3e9e50e2eb",
+    "cdbed41c2d5703aeb1",
+    "b16600e1aea68b1f4a",
+    "862e3155058798f9b6",
+    "ac2fe9190a62c1b195",
+    "c8d023ad5d75ddb76e"
+   ]
+  },
+  "source-capacity": {
+   "file": "source-capacity.mjs",
+   "sha": "a5f3ecdd9f477a4fb9e4de0fac07eb7ef02f5abea773c8ee0790d7a3284a0e7e",
+   "result": {
+    "tests": 5,
+    "pass": 5,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "097bd8d0bd859c22f0",
+    "719749c2d6dabaee22",
+    "abb610825cd1ce1331",
+    "e4476628c84727f008",
+    "2be8892d0e4fdbf64c"
+   ]
+  },
+  "value-parts": {
+   "file": "value-parts.mjs",
+   "sha": "5e7c52c43e95124ec5b28d417b3e9330bfb5e669b3e2606ddf6e68584f93bfa0",
+   "result": {
+    "tests": 11,
+    "pass": 11,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "cec82a1e0015ff8292",
+    "701716a6d4fac000d1",
+    "7478374268d52a7441",
+    "b60315468d1ea3e215",
+    "c8e07dfa972e01fb27",
+    "60075c4fd36443b286",
+    "fe1505b5e489f136bb",
+    "9c4bd2d070b205a2f8",
+    "9cf29da0a9cfa20a41",
+    "39765010a3615e9f73",
+    "0836e4ef36695a23bf"
+   ]
+  },
+  "batch-observation": {
+   "file": "batch-observation.mjs",
+   "sha": "f290c61bd877a68ea2d836bf63063dfdbc00a212fb4ed645d9fd55125ec7f772",
+   "result": {
+    "tests": 12,
+    "pass": 12,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "30c7b1f068473db5cb",
+    "c2b6497d68075d5403",
+    "61109e2c716688788b",
+    "4bda7289aa6744dc56",
+    "15c879e19c1e91292b",
+    "822509449b3157abd2",
+    "7bbbcdef46e9b88bbe",
+    "c291b8ea25d104436a",
+    "3482b450b77d4bf55a",
+    "63564040256566786a",
+    "6d21f7041fb320340d",
+    "d70b08852131553c1f"
+   ]
+  },
+  "package-catalog": {
+   "file": "package-catalog.mjs",
+   "sha": "23c5804b212f1c67e7bced9c4e284cb6e5bd2af31b007dfbe26e82772ae4cf86",
+   "result": {
+    "tests": 8,
+    "pass": 8,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "79188c425beeb59829",
+    "6af8f2d019f8e45f90",
+    "cdef0fede217bd9575",
+    "663df242c297d773d5",
+    "cd7f6c2d82aca2e8b6",
+    "292e4bfd5968f5be15",
+    "14680c26dea3e698e6",
+    "d8bdd933f9e573339f"
+   ]
+  },
+  "catalog-batch": {
+   "file": "catalog-batch.mjs",
+   "sha": "113d2e335a54390b2c592ee466c1c263413ef29c293f9b702d4c901781465d2e",
+   "result": {
+    "tests": 7,
+    "pass": 7,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "88c957965a1d32cd6c",
+    "986562ffd529723e75",
+    "b975a1d9ef9c31d3cf",
+    "304b838b0917d0d4c3",
+    "64899d34285270d942",
+    "9c84f3bcc4a5908e2a",
+    "44ad54fd74289f604a"
+   ]
+  },
+  "archive-initial": {
+   "file": "archive-initial.mjs",
+   "sha": "1755fc1abef490402dc221edd16e73f26ff2ce7d40e7deae7446be07dd8e3a36",
+   "result": {
+    "tests": 3,
+    "pass": 3,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "20ff2f4b946b4f97e9",
+    "9fea71a1d103705ca8",
+    "14eaea2a9005034401"
+   ]
+  },
+  "flow": {
+   "file": "flow.mjs",
+   "sha": "93ff753dd2c08d0eefe707bac34825b18369222822b4342d2a4e13c4f76afdf8",
+   "result": {
+    "tests": 8,
+    "pass": 8,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "6cd1b1cb60acfe63e6",
+    "ebc6b01e34aa528850",
+    "27b375c834b3ee119c",
+    "55a8e89a71902fa136",
+    "92ba1a4606971d9059",
+    "52684503dcb869d898",
+    "2297941dfe65670bca",
+    "c00ab561af33ca69d2"
+   ]
+  },
+  "window_grants": {
+   "file": "window_grants.mjs",
+   "sha": "1710e0ae538bbdf4a46558d9285a134baaabd200d216fe1f3dfe5fd5c95f1bf8",
+   "result": {
+    "tests": 5,
+    "pass": 5,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "3ff8c020870f3bd001",
+    "2bd0f07490367ee1c9",
+    "a2330d7cfd94cd27f1",
+    "5a9a3a65ca4c709902",
+    "8f5fe1fcf98ea567c3"
+   ]
+  },
+  "intent_123": {
+   "file": "intent_123.mjs",
+   "sha": "8f347f5b7b762f48dfd79646d06e732edec72c03b289bfcae6cd2600014ad081",
+   "result": {
+    "tests": 77,
+    "pass": 77,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "19f64b9b03b38d61cc",
+    "c5581befed1507a504",
+    "e62d3172816cde73a5",
+    "f1db3dee347420b6ba",
+    "3fa06a41c29d2cf69b",
+    "8a450508f0624b0a0a",
+    "c1df36b89417603ce6",
+    "db673abaa3ba35c2cc",
+    "5a39858850164ceedc",
+    "188b2f0439db64e45b",
+    "0efa249e795ae8d7c8",
+    "3e38d0e557fc5131fa",
+    "fda0fe048afb7e9050",
+    "e756f171daf1218adb",
+    "b3f3d715ce2ebde566",
+    "bc1fb999c91aeb1185",
+    "9c6e64be735606b03e",
+    "81ce558314240785c8",
+    "8e3d24f3b8e932de7b",
+    "73fba86898ce442134",
+    "08f6f37f646b8e260a",
+    "5676ffb9388598c914",
+    "4526e9dd34fe73714f",
+    "efea1aca7bf5f8d553",
+    "bf4f59ad13a69e549d",
+    "e20ec7aa9268c2279c",
+    "a72409e3df827ce350",
+    "151e219bf81c9ea849",
+    "bad5ee1d357626c452",
+    "b5b2402da7f76e7477",
+    "731cd9fc69a2b52f30",
+    "1dd1e8b844642d9109",
+    "6a99811781bbb80d33",
+    "b7d8f80621e9afc9d0",
+    "10673e230a1dddf362",
+    "474a641778e68ac257",
+    "b1579024a2595e6d67",
+    "f1754cb759a3203a16",
+    "c35554e3333fbb34ff",
+    "d437956f4559e945c8",
+    "d5ede51afd1172873b",
+    "7d8468b65da8f3b61c",
+    "7884df9569db9e0b33",
+    "a9f3e8a4ef6fb4ac20",
+    "56ed7262f1aed1d020",
+    "929fc36b9944189149",
+    "4ce486212946109a1b",
+    "48a773718fffd2c192",
+    "2fa2180f923fe0ec93",
+    "6a822021b539de6cc1",
+    "6272a2b6de13b3a6b8",
+    "0c52fbaeb28fbf77e1",
+    "13f209f7a675956211",
+    "70ef91e1ef4230761e",
+    "18d2f13021942f4746",
+    "7b87aeaad3514e421f",
+    "8fb9dde47a375aaa87",
+    "c035737ad7d4472b69",
+    "4986fa094c47d4567f",
+    "2966750456f5333e7a",
+    "923c10216f364038b2",
+    "546dae4326fa730dc2",
+    "2c745ea46494fcf744",
+    "0f199a31fb45addec3",
+    "4a7286a27d0c176c0c",
+    "3c4df723f612e9ce2b",
+    "24092af3c2ac0cbcdd",
+    "fb1e191d2381c961aa",
+    "220ab9122e17a62baf",
+    "1065f57e3d7fcc5469",
+    "12f3731c857acc2533",
+    "6d592e85ccba14b9f2",
+    "801d471759010fcc9a",
+    "a35c22db50b92ae35a",
+    "20a0baff1d1d238705",
+    "e4a71ef36642373059",
+    "90de04c9c683068064"
+   ]
+  },
+  "intent_124": {
+   "file": "intent_124.mjs",
+   "sha": "4cf5cd2f6280cafb9e2f42c9f8a4d0ffa134706f795fb7f4f3290f350874774a",
+   "result": {
+    "tests": 76,
+    "pass": 76,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "e9dd4e3906164a690f",
+    "729c854519b5af3950",
+    "fd91ba2bee49f4649b",
+    "1a30069f8fc062b543",
+    "73d65763868920eaa6",
+    "475a728010dae74768",
+    "b636f45f2013fe84ad",
+    "faa6760348b0d657d2",
+    "d0f4320e9e944246ff",
+    "5478cd242d0ae07793",
+    "c66d20ff49133c3972",
+    "1246e296cfff8d95ec",
+    "181a8e0a9cd83f96ad",
+    "e89786ef282e70bbab",
+    "b9d122f9ce7a23d3b1",
+    "fe03d923bba6b89494",
+    "3fad487cbef4a8ab0e",
+    "ba0b6af0c18470e741",
+    "c59d76ae9e2b44bca5",
+    "16f795583a70f7a6be",
+    "3b0a889fe1932a7372",
+    "73470dda63a992c9e4",
+    "de7388df4ed91b6e56",
+    "9054987a324a289daf",
+    "7bee98df05024931ff",
+    "4f3c9fe03d5c318e0f",
+    "1ef7081458f4d35f58",
+    "e10c802eefe1e04533",
+    "1b1645823d9fb7577c",
+    "0e0050de37e7f8aed8",
+    "3add6ed657aa0fb73a",
+    "86134d2639ecf5e8c7",
+    "9ec7afbe1fe9745ff8",
+    "253085a0764fb22989",
+    "e746679ccade0ff103",
+    "a6ec71ec9da9a3efc9",
+    "194804420a42f85aac",
+    "31105f11ca42b15eca",
+    "8e588c46a59ab51233",
+    "52964f28f564b74b28",
+    "5740665339cb6c5ec3",
+    "77c5a7b72d8958b29b",
+    "638788c01c702ff8af",
+    "47863c8b9fd64c0378",
+    "a137479b35c9edaba1",
+    "0fd406cb82ea468516",
+    "7a36030f149eedccbb",
+    "441a3f560e95fe120b",
+    "1ba069a321ea36362f",
+    "b515eb1dcd4a32f4c2",
+    "8add4ce5c7556f09b9",
+    "e417262cb9f395cd58",
+    "7635b58f9adf12afb1",
+    "da06d154ab4a141fea",
+    "00463c77e895524533",
+    "b650ac6d6ce3ffec5a",
+    "ba3d1871abfad6ce6a",
+    "64b7e98ffc63ff6b3d",
+    "8750aa84567bf02012",
+    "338cfb111692510e8f",
+    "15fe9222b75b4800d9",
+    "fb7f0f409bfeef5a11",
+    "ebb812db8b23e38ad6",
+    "e13f7e8edb52ff15e1",
+    "fe5a0348b6e9f3d631",
+    "78d34fe4022fcb36ce",
+    "8cfbb123f9967e6194",
+    "4c08c62ef986531d55",
+    "5c64678e13515a3a57",
+    "d1efd427f8a5baa90d",
+    "26eee1c7b51a7eee77",
+    "35b0cd1e17175e68c6",
+    "6132f71c37d1272a3d",
+    "018d4574c58fc2a265",
+    "1ac57152f60152691c",
+    "0ea2a5d2f596b6c1cd"
+   ]
+  },
+  "intent_125": {
+   "file": "intent_125.mjs",
+   "sha": "043401df64439bfbcafa4862b83c06641a4eedc70c6647ee3c4fffe49d5990bc",
+   "result": {
+    "tests": 101,
+    "pass": 101,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "e8e9727a8143aae3cb",
+    "236ec668bc0bdd807b",
+    "22f9b33a912afacbdd",
+    "27c8aa5494bb7c17e3",
+    "111210df025ac817bd",
+    "0645f641607ddf12ee",
+    "e38e317bcb0cd104e1",
+    "d9fe0edca49336e56e",
+    "0e7a0e5360cd70a837",
+    "7536df6d4cdded4974",
+    "615c41ae3870dbc494",
+    "e5a2778bb82795e3eb",
+    "8b23f0658f8486179d",
+    "eb4065ef365ac258dd",
+    "e5b93a6807d96bbc56",
+    "99ddcb6e5f62447e5c",
+    "7f03b967f4d4e46b4f",
+    "4a9ded2e82e0818519",
+    "584e5d5bc751572dea",
+    "8222beb8e609755f47",
+    "ee7c1de5cf818caa72",
+    "913588316d01447e04",
+    "9c832dbbdb290db2b2",
+    "a60c8f4a4b389b1a51",
+    "11628087f06ff1b745",
+    "db43160bc1493312ba",
+    "7b7021e22875d5895e",
+    "f7dd51b2e7be03e177",
+    "23143cd25861c88330",
+    "7382b98ce03a4607c6",
+    "f43d801196cd21f86e",
+    "6ca01232a05b3ac22c",
+    "ce51915611aa86cf7c",
+    "f0e4b428fff7e700e5",
+    "6b38bb4ad0afb85db0",
+    "4ce86ab2cc62c6c281",
+    "8951b26f6601f51311",
+    "9903797b89fb22626f",
+    "e004359bbef766fca8",
+    "499444b8bad37f7e15",
+    "7e4eed24ccde3e44db",
+    "1101fcb814edcbb1e2",
+    "53e2eed480943eead1",
+    "02ce0f298f922f2542",
+    "e96df64ef96f287b56",
+    "d256919830acc74e6d",
+    "35fbc851d3bc37f0b6",
+    "5bbdd3925cffe61d79",
+    "79deb997ca28d3a489",
+    "6cd85ce86b108a71f2",
+    "8ea6567aa7de13b496",
+    "689eed28e8b05da7e9",
+    "55bb1f6e4911ae1d6b",
+    "c959ed2df12f7762c7",
+    "50df56942cdcb643a6",
+    "e76d63077caf4a0b5b",
+    "80ae535a9d44c4e5b5",
+    "5a5cab6a9c8ba0e15d",
+    "94181c43218babfd4f",
+    "8c027deebd7b80d6fc",
+    "70405ff632ed9049e1",
+    "ccb391a52d3e86956b",
+    "9fe97a9dd71ebdb19e",
+    "96a818ba59fc6a2c42",
+    "571c4f083e004a5482",
+    "ed471a6f8f69259ec6",
+    "19eac4e533cc518af6",
+    "238d42921e72027c9d",
+    "585aedeffbcf88e668",
+    "b2f14d642c319e8517",
+    "87e8ac544d7461a4f0",
+    "560e3e87f3eb8c0f69",
+    "080afdbd6456aa0fb7",
+    "0b4c7a6861fb692ddd",
+    "2c73093fc8b869c58b",
+    "e2e027d75081d4a534",
+    "cb7cab4dceea6f1651",
+    "45d8e3b80fd0af2491",
+    "b6eb7c1e47d4b90a80",
+    "9ed5e884a11ad48c47",
+    "c7cfc7803b5e363da2",
+    "5bebd7c1f505ffe4a9",
+    "a4c309ba77e710e6ed",
+    "8b5699c333f3b315ae",
+    "c7052a7cd3f5feee5a",
+    "d2a50cc6f93c2dec76",
+    "7f5318eb6dc1386500",
+    "06ff42e2b2bf5123d1",
+    "919acb187c7bf2bab9",
+    "19a7bf15e24be62bf5",
+    "3e1bcf32ed5ee3efb3",
+    "d9f8ec463489d7a90f",
+    "ebff66b31e20b75e28",
+    "d18259a55a2c863e01",
+    "f423b77bde7028824f",
+    "f6f852549060fabb3b",
+    "8ca43bf4b9bc5b312e",
+    "c5f3366480d7a8764d",
+    "1e694d38edec88987c",
+    "b1c4fbf75aac45003b",
+    "cf758eb49a9cc557f8"
+   ]
+  },
+  "intent_127": {
+   "file": "intent_127.mjs",
+   "sha": "fafbfe589f9427de7a8e8b2b3f6e4f7a3cb4566610645228d38ee410458cbcc3",
+   "result": {
+    "tests": 48,
+    "pass": 48,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "fd4e88eaae0c094261",
+    "6b9850ca8f1e5b5efd",
+    "2088c6b0d94f57179f",
+    "4e2d6e357731cd5203",
+    "d85f631008e6b076ca",
+    "f091244ee14e691ed6",
+    "cc0c803837d2e417e2",
+    "7a0094fb8b8a7e2f2d",
+    "a076fae804f58e2ae5",
+    "535f62302d590ef1ac",
+    "08d804e23a1910a4dd",
+    "8a575da45a8ebf98c9",
+    "2508cd12d70249b94e",
+    "8d248b23b4fbaca031",
+    "5ad05ce079721645b2",
+    "3c299708a33c6a6054",
+    "8d23facf3a34d1baa1",
+    "40349bb056f028ffd2",
+    "3e0108348368f78f7c",
+    "c8da285fbd3b55c8d5",
+    "8253ae763d31402775",
+    "4f3d93144bf6dd18b5",
+    "6bfda50defe171745a",
+    "730cfbd4c8db44d8eb",
+    "9bbf52ed628b8fc625",
+    "30fe80b980fcaa4a07",
+    "08930b0469572d69da",
+    "b9e7f34377d6eb33c1",
+    "7f6e1d4d3f27f76c10",
+    "e517d27c63330561a6",
+    "efe6fa1a174468a0e3",
+    "91836699a3a7b12812",
+    "e30b0bc3ca4fc3d234",
+    "c377ec3b3ef387f20b",
+    "a552a42ed3c14e2e87",
+    "44c93c13891a8054a1",
+    "2442c7306ba6bd3e6d",
+    "2de019fa626db82b46",
+    "3399f5b6b1073b0254",
+    "b0e447966b923afe84",
+    "ff66381bdadc2fe80e",
+    "2044514c37d7c7cb88",
+    "76a6780dd05ab9144a",
+    "673df4f58d58743f3c",
+    "9cbcd55058c8a6c5e5",
+    "366865b82a5677daaf",
+    "fc03477ebb3094c8e5",
+    "6b4c16f34a5fcf1211"
+   ]
+  },
+  "titles_129": {
+   "file": "titles_129.mjs",
+   "sha": "a25edd6c703ff02771ad6732fa0e763cac55f3e6a9601fb96d40ae8692ae87f7",
+   "result": {
+    "tests": 31,
+    "pass": 31,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "6c23d84106bae1fbc2",
+    "5475efe14add74a2bd",
+    "96217a6e20f829bad7",
+    "e701bd4da54e0f54ab",
+    "6cd0568519b2b07e26",
+    "f3e7f45c8d05a55331",
+    "bd44b0185cd32fa0a7",
+    "8027b01a163c341b93",
+    "a308c5cb5ffc9509bb",
+    "852befaf9350270d50",
+    "81ee05565de1a1d4a7",
+    "431eb5fdb4898afd02",
+    "78dfeb0e6bf84ee92a",
+    "6926f624fd9d98f3c1",
+    "237eaa605932cb5cdb",
+    "563cbf3fa65a62de18",
+    "ed67a52b90e5a1790e",
+    "94fc80158c1e16bbc4",
+    "c629d6f70cb94c84ea",
+    "95904eaa33f46c340e",
+    "229d5c6a36575d6b93",
+    "67d2e0134d2bae29ed",
+    "1da8868631ff9f5dd3",
+    "e53d41666678ae5b0b",
+    "f6567ccaec1b7a1cf4",
+    "bc0b9539d1ba51feea",
+    "21902be87b26d90831",
+    "80db339e3cce32cb62",
+    "47c24a2337a39dcbe4",
+    "3f373dcd21f1e8faf5",
+    "2ec25a09b9e3b8cba6"
+   ]
+  },
+  "future-130": {
+   "file": "future-130.mjs",
+   "sha": "3ec4aabf9c8ffab57dd080f2b140b7e924607bec650fd5a496979eb3da06e59b",
+   "result": {
+    "tests": 12,
+    "pass": 12,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "f6e35d89c053191d6b",
+    "4a7a253df5d93fdc0e",
+    "8aec09f20c3fba279a",
+    "7e9f85d0b6746059fe",
+    "db81cc545b9045b8de",
+    "5aff073baf1815d5a1",
+    "e9173be7c0d2a788b2",
+    "5e372522b186cd2670",
+    "b072f579090301546c",
+    "8eb573b5b1f29c57d6",
+    "1eb57b31e6e3374f9d",
+    "70843aff4c7da7ecfc"
+   ]
+  },
+  "readiness-131": {
+   "file": "readiness-131.mjs",
+   "sha": "9dd7f2f803bc74bede101826eb0706d81d33e52ce8dd79f04c5f7aa57228a27b",
+   "result": {
+    "tests": 23,
+    "pass": 23,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "180464b5d305960bea",
+    "1042da82798165785f",
+    "bfdac408912c9b39b0",
+    "9d13eb97b1f3ce4cd7",
+    "34ecca6f7a144b3382",
+    "e363ade9458d53326a",
+    "7fcbed42ef0b594690",
+    "a9e542da0500d09c92",
+    "4e1a6d91d2e3312bab",
+    "f604c745c46f2640fb",
+    "b736a836a0d6b4ee71",
+    "66e46ed3058306ac64",
+    "05343a9a1da9bca3ad",
+    "699d1ba93a7e9bd79b",
+    "14f152c514d8cc06b6",
+    "bcc9adfb9217db5a78",
+    "edf552c17b38bc47e1",
+    "ccba37313e79b4037e",
+    "1aec59733e0981f03b",
+    "8c646433d1747a74bd",
+    "64ecd66a78ca619bbf",
+    "392653c0b1f729a200",
+    "f772883fdde64263cb"
+   ]
+  },
+  "methods-132": {
+   "file": "methods-132.mjs",
+   "sha": "289508f6cd584a7f2eb730454f8482bb4e490ffe13a22179eb9e682a06efb7ee",
+   "result": {
+    "tests": 25,
+    "pass": 25,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "e2eb8faf72c56a086c",
+    "c33ddfdd4f89629e1b",
+    "93e412d093f1e452d0",
+    "8fa894c719b2cd63e8",
+    "e8736d289ccd203279",
+    "5b7f212076c1a7acdd",
+    "52a3458f519b11c3af",
+    "67c10d021a70d5eb57",
+    "618cc9bc6cc880aaac",
+    "2258b2b9bcfbdffb89",
+    "f0a859260e685ff022",
+    "04fcaff0dd29f6d45b",
+    "b0a4948a8da305b065",
+    "347adf891d1ab63329",
+    "19b1bf44747115a1de",
+    "8631d3e7b20280addb",
+    "cdd8fb5be6b084afe7",
+    "bea06100be3d1d34e5",
+    "44a839cc3861a3b07f",
+    "99568893d214df05f3",
+    "400555e5abc0ed3123",
+    "0239eeb56165dcb15e",
+    "5b880d6bc6469c8394",
+    "94d6315474e4d9938c",
+    "2d58774505ed2c2533"
+   ]
+  },
+  "method-agents-133": {
+   "file": "method-agents-133.mjs",
+   "sha": "dc332d41b7fa14cf2fd78582bbc61bf410bbf4a0657157c8399f204a45875450",
+   "result": {
+    "tests": 13,
+    "pass": 13,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "b9e5ae301ca47dd627",
+    "fa33b54ca5f75b0527",
+    "22e981eb0cb854ef8f",
+    "cee866aa981fc488cd",
+    "92e499091c9f0d8758",
+    "11a78deddf77f534e5",
+    "ddeddc4b165ffd79da",
+    "8a715a63cf4e7a1f66",
+    "f57bc0d5c343f82692",
+    "bdcf66f2594427fac1",
+    "9a8a42bd33bc6a7fad",
+    "9b2ac7da3a46c70456",
+    "f7fbc4fb79e85042f5"
+   ]
+  },
+  "bun-imports-133": {
+   "file": "bun-imports-133.mjs",
+   "sha": "95033707d3ca21aa08395a618a26aa59e4fa37ea2989743a54adad59432b81f1",
+   "result": {
+    "tests": 7,
+    "pass": 7,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "6e30dd70c2604bdeb6",
+    "e44df26f1d76540e04",
+    "81a26e890722a851ad",
+    "37473073596c4ea9dc",
+    "886c2a5aa4877006ee",
+    "739980eef274ae88f3",
+    "fdfdbe1b3249afe65b"
+   ]
+  },
+  "selection-134": {
+   "file": "selection-134.mjs",
+   "sha": "82576a71ffef3f49cbf7a706b1264c1ac881cac861a6bbd3dba4362a41770f3c",
+   "result": {
+    "tests": 12,
+    "pass": 12,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "87f763d1922ff8c5fc",
+    "d3e8a9ee77020d9fd5",
+    "1bba6e0fe3c043a6de",
+    "a6895f8b73f259b5a5",
+    "cac9d52132b7ffed05",
+    "911df2377519618282",
+    "8872c503194affa8a6",
+    "66d438bedb9d374e9a",
+    "605c39f58c7fb52675",
+    "7436ee0ad191a20bbd",
+    "a0770dd214dac87a94",
+    "b9b204b566707ba02d"
+   ]
+  },
+  "intent_extra125": {
+   "file": "intent_extra125.mjs",
+   "sha": "a206593d03c04271d5254cce0a24d4b4937d72221529dcdd1ab6a65cb0b98459",
+   "result": {
+    "tests": 1,
+    "pass": 1,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "6f1f15337df9e43a15"
+   ]
+  },
+  "history-actions-135": {
+   "file": "history-actions-135.mjs",
+   "sha": "8c144ad30e1a82946b80f07a230086b4bb38ac975880bc3d01d115033f8ca181",
+   "result": {
+    "tests": 9,
+    "pass": 9,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "f0fb962c7c52f7b391",
+    "2285aacf4f55ea9303",
+    "8bf12304661080a9be",
+    "fc27c259c93552b27b",
+    "c8a9fd1fb95b74cee4",
+    "33318555bd41659943",
+    "bcd02470fbfecaf492",
+    "2d784f78d35efb339a",
+    "c82681c06b8afd06c8"
+   ]
+  },
+  "runtime-selection-136": {
+   "file": "runtime-selection-136.mjs",
+   "sha": "d159492d4db9e63b6d2e7dc2ecaa5492a8730c891f18d351d6c4877c1682c5e6",
+   "result": {
+    "tests": 28,
+    "pass": 28,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "8a1892c15783777d11",
+    "3865223374ab228803",
+    "fc8371b2ab3a3bac21",
+    "b287a649b10121ae9f",
+    "954fb8fa03aca81d9e",
+    "a6a91f947f7df9d421",
+    "3dccaae677969eb268",
+    "c627ffa57ff58c7b63",
+    "116738d4e81a7827d9",
+    "972f35ae73888aa19e",
+    "983cee773fc4e5fb46",
+    "c8ff1ae6c8486fe583",
+    "bad60a88629e564918",
+    "3de95ab412bf7d2a47",
+    "2084df5982190f4e0d",
+    "8b96b1c4775f269273",
+    "5ac0e133ccea53bc44",
+    "26eba78e66f2761339",
+    "b06f8c11959c1d1e65",
+    "54d921d31dc093c97c",
+    "c68dc3bf6e8795dc40",
+    "60db08feacbe493e8c",
+    "164773e3137757f3c0",
+    "a4dec0283a6480a00f",
+    "2ba3f3a387c59494fc",
+    "956171811b0a288a93",
+    "dd6c85a0a1436cf7f6",
+    "0aebee1bdf98c464c1"
+   ]
+  },
+  "progressive-history-136": {
+   "file": "progressive-history-136.mjs",
+   "sha": "49577be76e5129d06749b6882a090064f45e63bb028f8a7b2b92856497edbdfe",
+   "result": {
+    "tests": 3,
+    "pass": 3,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "e1b156ef63b2ae0154",
+    "85bc19bc20348c10be",
+    "31b39d4fb222330234"
+   ]
+  },
+  "short-retention-136": {
+   "file": "short-retention-136.mjs",
+   "sha": "10003c7d592b329d31f8f67ac5f7e8f603fa9287a94560582ebf98a71b4f90ff",
+   "result": {
+    "tests": 3,
+    "pass": 3,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "24b095c658db2b6a26",
+    "0e52bd3959ac647803",
+    "eee5bba8b3aac45ba9"
+   ]
+  },
+  "guest-view-136": {
+   "file": "guest-view-136.mjs",
+   "sha": "454544f920d0a27372f41d3a0abf9189cf624797405e9b8f6a44d0f165bf0ffd",
+   "result": {
+    "tests": 4,
+    "pass": 4,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "3d2281043571aef7c5",
+    "c3c5eda7f95b62c9d5",
+    "539da7e1c04ee7ae6c",
+    "3f15c2bbf8c9fffc71"
+   ]
+  },
+  "format-choices-136": {
+   "file": "format-choices-136.mjs",
+   "sha": "84c47eee5d4401f0e907c9294cfb3a8d13f09845f752bee9c189f6dc7fa5bee1",
+   "result": {
+    "tests": 26,
+    "pass": 26,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "cd38dd284e1652a303",
+    "4e54fb03812203d338",
+    "8c4b1ba75bc653c71a",
+    "127d800d8c7a8aeef1",
+    "45df35251d91f19cb2",
+    "39f5cae83a2afbf7d7",
+    "575eda74e10140ea55",
+    "cea1d03948ac4554f9",
+    "a31e3f508d0ec54954",
+    "2a85462c0c2c07d796",
+    "f3cdd456c9f3329915",
+    "ce9e9fa234e7708816",
+    "810e6ba9e195c761ee",
+    "b77ed8c3fba3abd64e",
+    "0a530cf68f44583ba2",
+    "e54b328c6103ff4a71",
+    "c6d23eea721e4dac13",
+    "d6e608e52f15df5182",
+    "7bc56845f70f03f2f3",
+    "4bbd29d834a460f7af",
+    "9d9bf1db22153956a0",
+    "223ae81dcee23a1a7e",
+    "02f8ee484dbf7c5e27",
+    "b7fc7d4fff86f3314b",
+    "1bf99703dbb259d8a1",
+    "f287f14ad28211f7ea"
+   ]
+  },
+  "manual-136": {
+   "file": "manual-136.mjs",
+   "sha": "d926f3210510bf73da737a220c03e34de0d99d15c1ff98637dc51f84fac86c9f",
+   "result": {
+    "tests": 10,
+    "pass": 10,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "2c8f6f7e8c32f669b5",
+    "9fca353a035bda5a95",
+    "c4b4371005f523079b",
+    "b84f3a377d8c67e640",
+    "beb507516a54d4c62f",
+    "8ca74be6fc46f8092a",
+    "49dcacf2625974516b",
+    "6faef251039aabf5f6",
+    "85afdd7c3935df6244",
+    "62ebcfd72c6cd68393"
+   ]
+  },
+  "help-list-137": {
+   "file": "help-list-137.mjs",
+   "sha": "2a7c87eb3edc54fd7076c5f78f142ea6d640a4cd93b8442ac22a035c2f647826",
+   "result": {
+    "tests": 12,
+    "pass": 12,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "7b24e5e2d070b8d506",
+    "457f3c1b0400ac633a",
+    "439ac1a28c90d6abb3",
+    "88b9d4635cf2aa85b1",
+    "4a7354f2e6bb7d61b3",
+    "0ab984c02d75bc7e35",
+    "723e7e32035ba40c46",
+    "f4512fe23cc25ebf8f",
+    "7921c6f2b3f19e841d",
+    "98ffa37262ee7166cb",
+    "7ab03f9669a56f3789",
+    "e54ee715637e3c2deb"
+   ]
+  },
+  "source-selection-138": {
+   "file": "source-selection-138.mjs",
+   "sha": "45f6a7b6fb0155d32f42ae1d43109bd5c213a9a79b7d62c7091b4da3818a988e",
+   "result": {
+    "tests": 25,
+    "pass": 25,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+   },
+   "names": [
+    "da97015982cd3d0d47",
+    "a41a2bf4609d9f9872",
+    "722bb490f05b28c8fa",
+    "b6f71eb61e9a12f360",
+    "12df345622649694a5",
+    "838a25f939b498f0e8",
+    "2f35da9861a2002281",
+    "ba5d4c093653ed55df",
+    "d4d178e3c86e94ec1c",
+    "4dc19caf39436436be",
+    "03061323df9d232fdb",
+    "b7484971300785e99d",
+    "955762f044303bd894",
+    "272228428ac458fc24",
+    "453bf17b543d7dd1eb",
+    "f11c3ba52ae2541531",
+    "fcad16a742f6a74744",
+    "59ae76525cfa1b0bea",
+    "c783ff446c711e484a",
+    "845bb9490f2f76ade3",
+    "444ea1603930e3d43e",
+    "852d428607d31317b0",
+    "4e2b2f8abb69070970",
+    "ac2112391365a2032d",
+    "3f8ab5e8d5a78b26c9"
+   ]
+  }
+ },
+ "node": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+ "extra": {
+  "inventory": "c0aecad4a547aa57e48acdbeb92e25b9f505976ac1b45fcee84bf63598c1536f",
+  "files": {
+   "shortcuts_140.mjs": "3d9408c33c4ee5ae8afe59ebc6b97abecdb1cc6cc10f15bb86bed7d686718c7f",
+   "project-choices-140.mjs": "39c546c4f7abb59998526ce540beaf6e8485d63457506e359964f85637dddbcd",
+   "range-check-139.mjs": "b3787401a081cb0ce0b3ef0509f0479429ff0813b387aa11024c1885e6e21404",
+   "search-holdout-138.mjs": "1b00c5f5727137dc307184ac1c35608c633ea72cc9efa7fa9a6abb94a4723fd7",
+   "routes-138.mjs": "6f915e4644d0896ff41ef38e7126fdd4e409ec2125331e07387af24ab4dfa9d3"
+  },
+  "results": {
+   "shortcuts_140.mjs": {
+    "direct": 8,
+    "unnecessaryReads": 0,
+    "unnecessaryProbes": 0,
+    "libraryLookup": true,
+    "projectLookup": true,
+    "unknownModules": 3
+   },
+   "project-choices-140.mjs": {
+    "roots": 2,
+    "versions": [
+     "2.0.1",
+     "7.0.3"
+    ],
+    "groupedLookups": 1,
+    "actions": 3,
+    "invalidRequests": 7,
+    "preventedDispatches": 7
+   },
+   "range-check-139.mjs": {
+    "wanted": 15,
+    "hits": 15,
+    "controls": 24,
+    "adverse": 0,
+    "records": [
+     {
+      "id": 0,
+      "ok": true,
+      "actual": "semver",
+      "lang": "bun",
+      "version": "7.8.6",
+      "kind": "library"
+     },
+     {
+      "id": 1,
+      "ok": true,
+      "actual": "semver",
+      "lang": "bun",
+      "version": "7.8.6",
+      "kind": "library"
+     },
+     {
+      "id": 2,
+      "ok": true,
+      "actual": "semver",
+      "lang": "node",
+      "version": "7.8.6",
+      "kind": "library"
+     },
+     {
+      "id": 3,
+      "ok": true,
+      "actual": "semver",
+      "lang": "node",
+      "version": "7.8.6",
+      "kind": "library"
+     },
+     {
+      "id": 4,
+      "ok": true,
+      "actual": "semver",
+      "lang": "bun",
+      "version": "7.8.6",
+      "kind": "library"
+     },
+     {
+      "id": 5,
+      "ok": true,
+      "actual": "semver",
+      "lang": "node",
+      "version": "7.8.6",
+      "kind": "library"
+     },
+     {
+      "id": 6,
+      "ok": true,
+      "actual": "semver",
+      "lang": "bun",
+      "version": "7.8.6",
+      "kind": "library"
+     },
+     {
+      "id": 7,
+      "ok": true,
+      "actual": "semver",
+      "lang": "bun",
+      "version": "7.8.6",
+      "kind": "library"
+     },
+     {
+      "id": 8,
+      "ok": true,
+      "actual": "semver",
+      "lang": "node",
+      "version": "7.8.6",
+      "kind": "library"
+     },
+     {
+      "id": 9,
+      "ok": true,
+      "actual": "semver",
+      "lang": "bun",
+      "version": "7.8.6",
+      "kind": "library"
+     },
+     {
+      "id": 10,
+      "ok": true,
+      "actual": "semver",
+      "lang": "node",
+      "version": "7.8.6",
+      "kind": "library"
+     },
+     {
+      "id": 11,
+      "ok": true,
+      "actual": "semver",
+      "lang": "bun",
+      "version": "7.8.6",
+      "kind": "library"
+     },
+     {
+      "id": 12,
+      "ok": true,
+      "actual": "semver",
+      "lang": "node",
+      "version": "7.8.6",
+      "kind": "library"
+     },
+     {
+      "id": 13,
+      "ok": true,
+      "actual": "semver",
+      "lang": "bun",
+      "version": "7.8.6",
+      "kind": "library"
+     },
+     {
+      "id": 14,
+      "ok": true,
+      "actual": "semver",
+      "lang": "node",
+      "version": "7.8.6",
+      "kind": "library"
+     },
+     {
+      "id": 15,
+      "ok": true,
+      "actual": "object.list",
+      "kind": "operation"
+     },
+     {
+      "id": 16,
+      "ok": true,
+      "actual": null,
+      "lang": "bun",
+      "kind": "runtime"
+     },
+     {
+      "id": 17,
+      "ok": true,
+      "actual": "object.list",
+      "kind": "operation"
+     },
+     {
+      "id": 18,
+      "ok": true,
+      "actual": null,
+      "lang": "bun",
+      "kind": "runtime"
+     },
+     {
+      "id": 19,
+      "ok": true,
+      "actual": null,
+      "kind": null
+     },
+     {
+      "id": 20,
+      "ok": true,
+      "actual": "object.list",
+      "kind": "operation"
+     },
+     {
+      "id": 21,
+      "ok": true,
+      "actual": "object.list",
+      "kind": "operation"
+     },
+     {
+      "id": 22,
+      "ok": true,
+      "actual": null,
+      "kind": null
+     },
+     {
+      "id": 23,
+      "ok": true,
+      "actual": null,
+      "kind": null
+     },
+     {
+      "id": 24,
+      "ok": true,
+      "actual": null,
+      "lang": "powershell",
+      "kind": "runtime"
+     },
+     {
+      "id": 25,
+      "ok": true,
+      "actual": null,
+      "lang": "node",
+      "kind": "runtime"
+     },
+     {
+      "id": 26,
+      "ok": true,
+      "actual": null,
+      "kind": null
+     },
+     {
+      "id": 27,
+      "ok": true,
+      "actual": null,
+      "lang": "node",
+      "kind": "runtime"
+     },
+     {
+      "id": 28,
+      "ok": true,
+      "actual": "pymupdf",
+      "lang": "python",
+      "version": "2.3",
+      "kind": "library"
+     },
+     {
+      "id": 29,
+      "ok": true,
+      "actual": null,
+      "lang": "node",
+      "kind": "runtime"
+     },
+     {
+      "id": 30,
+      "ok": true,
+      "actual": null,
+      "kind": null
+     },
+     {
+      "id": 31,
+      "ok": true,
+      "actual": "object.info",
+      "kind": "operation"
+     },
+     {
+      "id": 32,
+      "ok": true,
+      "actual": null,
+      "kind": null
+     },
+     {
+      "id": 33,
+      "ok": true,
+      "actual": null,
+      "kind": null
+     },
+     {
+      "id": 34,
+      "ok": true,
+      "actual": "yaml",
+      "lang": "node",
+      "version": "2.9.1",
+      "kind": "library"
+     },
+     {
+      "id": 35,
+      "ok": true,
+      "actual": "pdf-lib",
+      "lang": "bun",
+      "version": "1.17.1",
+      "kind": "library"
+     },
+     {
+      "id": 36,
+      "ok": true,
+      "actual": "object.list",
+      "kind": "operation"
+     },
+     {
+      "id": 37,
+      "ok": true,
+      "actual": "object.list",
+      "kind": "operation"
+     },
+     {
+      "id": 38,
+      "ok": true,
+      "actual": null,
+      "kind": null
+     }
+    ]
+   },
+   "search-holdout-138.mjs": {
+    "requests": 26,
+    "hits": 26,
+    "controls": 6,
+    "undesired": 0,
+    "rows": [
+     {
+      "id": 0,
+      "ok": true,
+      "kind": "library",
+      "actual": "networkx",
+      "runtime": "python",
+      "version": "3.7",
+      "batchMs": 89.6054
+     },
+     {
+      "id": 1,
+      "ok": true,
+      "kind": "library",
+      "actual": "rapidfuzz",
+      "runtime": "python",
+      "version": "4.0.1"
+     },
+     {
+      "id": 2,
+      "ok": true,
+      "kind": "library",
+      "actual": "pint",
+      "runtime": "python",
+      "version": "0.26.2"
+     },
+     {
+      "id": 3,
+      "ok": true,
+      "kind": "library",
+      "actual": "shapely",
+      "runtime": "python",
+      "version": "2.2.0"
+     },
+     {
+      "id": 4,
+      "ok": true,
+      "kind": "library",
+      "actual": "ezdxf",
+      "runtime": "python",
+      "version": "1.4.5"
+     },
+     {
+      "id": 5,
+      "ok": true,
+      "kind": "library",
+      "actual": "ifcopenshell",
+      "runtime": "python",
+      "version": "0.9.0.post1"
+     },
+     {
+      "id": 6,
+      "ok": true,
+      "kind": "library",
+      "actual": "cantools",
+      "runtime": "python",
+      "version": "46.0.0"
+     },
+     {
+      "id": 7,
+      "ok": true,
+      "kind": "library",
+      "actual": "sympy",
+      "runtime": "python",
+      "version": "1.14.0"
+     },
+     {
+      "id": 8,
+      "ok": true,
+      "kind": "library",
+      "actual": "pdfplumber",
+      "runtime": "python",
+      "version": "0.11.11"
+     },
+     {
+      "id": 9,
+      "ok": true,
+      "kind": "library",
+      "actual": "python-docx",
+      "runtime": "python",
+      "version": "1.2.0"
+     },
+     {
+      "id": 10,
+      "ok": true,
+      "kind": "library",
+      "actual": "openpyxl",
+      "runtime": "python",
+      "version": "3.1.5",
+      "batchMs": 59.702799999999996
+     },
+     {
+      "id": 11,
+      "ok": true,
+      "kind": "library",
+      "actual": "powershell-yaml",
+      "runtime": "powershell",
+      "version": "0.4.12"
+     },
+     {
+      "id": 12,
+      "ok": true,
+      "kind": "library",
+      "actual": "importexcel",
+      "runtime": "powershell",
+      "version": "7.8.10"
+     },
+     {
+      "id": 13,
+      "ok": true,
+      "kind": "library",
+      "actual": "psscriptanalyzer",
+      "runtime": "powershell",
+      "version": "1.25.0"
+     },
+     {
+      "id": 14,
+      "ok": true,
+      "kind": "library",
+      "actual": "pester",
+      "runtime": "powershell",
+      "version": "6.3.0"
+     },
+     {
+      "id": 15,
+      "ok": true,
+      "kind": "library",
+      "actual": "semver",
+      "runtime": "node",
+      "version": "7.8.6"
+     },
+     {
+      "id": 16,
+      "ok": true,
+      "kind": "library",
+      "actual": "iconv-lite",
+      "runtime": "node",
+      "version": "0.7.3"
+     },
+     {
+      "id": 17,
+      "ok": true,
+      "kind": "library",
+      "actual": "qrcode",
+      "runtime": "node",
+      "version": "1.5.4"
+     },
+     {
+      "id": 18,
+      "ok": true,
+      "kind": "library",
+      "actual": "fast-xml-parser",
+      "runtime": "node",
+      "version": "5.12.2"
+     },
+     {
+      "id": 19,
+      "ok": true,
+      "kind": "library",
+      "actual": "ajv",
+      "runtime": "node",
+      "version": "8.20.0"
+     },
+     {
+      "id": 20,
+      "ok": true,
+      "kind": "library",
+      "actual": "fflate",
+      "runtime": "bun",
+      "version": "0.8.4",
+      "batchMs": 91.4202
+     },
+     {
+      "id": 21,
+      "ok": true,
+      "kind": "library",
+      "actual": "decimal.js",
+      "runtime": "bun",
+      "version": "10.6.0"
+     },
+     {
+      "id": 22,
+      "ok": true,
+      "kind": "library",
+      "actual": "jsonc-parser",
+      "runtime": "bun",
+      "version": "3.3.1"
+     },
+     {
+      "id": 23,
+      "ok": true,
+      "kind": "library",
+      "actual": "prettier",
+      "runtime": "bun",
+      "version": "3.10.3"
+     },
+     {
+      "id": 24,
+      "ok": true,
+      "kind": "library",
+      "actual": "papaparse",
+      "runtime": "node",
+      "version": "5.7.2"
+     },
+     {
+      "id": 25,
+      "ok": true,
+      "kind": "library",
+      "actual": "pixelmatch",
+      "runtime": "bun",
+      "version": "8.0.0"
+     },
+     {
+      "id": 26,
+      "ok": true,
+      "kind": "runtime",
+      "runtime": "node"
+     },
+     {
+      "id": 27,
+      "ok": true,
+      "kind": "none"
+     },
+     {
+      "id": 28,
+      "ok": true,
+      "kind": "none"
+     },
+     {
+      "id": 29,
+      "ok": true,
+      "kind": "operation",
+      "actual": "object.put"
+     },
+     {
+      "id": 30,
+      "ok": true,
+      "kind": "operation",
+      "actual": "kit",
+      "batchMs": 19.300099999999986
+     },
+     {
+      "id": 31,
+      "ok": true,
+      "kind": "none"
+     }
+    ]
+   },
+   "routes-138.mjs": {
+    "checks": [
+     {
+      "id": 0,
+      "expected": "save_source",
+      "selected": "save_source",
+      "ok": true
+     },
+     {
+      "id": 1,
+      "expected": "save_source",
+      "selected": "save_source",
+      "ok": true
+     },
+     {
+      "id": 2,
+      "expected": "edit",
+      "selected": "edit",
+      "ok": true
+     },
+     {
+      "id": 3,
+      "expected": "save_source",
+      "selected": "save_source",
+      "ok": true
+     },
+     {
+      "id": 4,
+      "expected": "save_source",
+      "selected": "save_source",
+      "ok": true
+     },
+     {
+      "id": 5,
+      "expected": "save_source",
+      "selected": "save_source",
+      "ok": true
+     },
+     {
+      "id": 6,
+      "expected": "project",
+      "selected": "project",
+      "ok": true
+     },
+     {
+      "id": 7,
+      "expected": "project",
+      "selected": "project",
+      "ok": true
+     },
+     {
+      "id": 8,
+      "expected": "script_path",
+      "selected": "script_path",
+      "ok": true
+     },
+     {
+      "id": 9,
+      "expected": "apply_patch",
+      "selected": "apply_patch",
+      "ok": true
+     },
+     {
+      "id": 10,
+      "expected": "save_as",
+      "selected": "save_as",
+      "ok": true
+     },
+     {
+      "id": 11,
+      "expected": "qrcode",
+      "selected": "qrcode",
+      "ok": true
+     },
+     {
+      "id": 12,
+      "expected": "save_source",
+      "selected": "save_source",
+      "ok": true
+     },
+     {
+      "id": 13,
+      "expected": "prettier",
+      "selected": "prettier",
+      "ok": true
+     },
+     {
+      "id": 14,
+      "expected": "!save_source",
+      "selected": "openpyxl",
+      "ok": true
+     },
+     {
+      "id": 15,
+      "expected": "!save_source",
+      "selected": "script_path",
+      "ok": true
+     },
+     {
+      "id": 16,
+      "expected": "!project",
+      "selected": null,
+      "ok": true
+     },
+     {
+      "id": 17,
+      "expected": "!save_source",
+      "selected": null,
+      "ok": true
+     },
+     {
+      "id": 18,
+      "expected": "!save_source",
+      "selected": "snapshot.load",
+      "ok": true
+     },
+     {
+      "id": 19,
+      "expected": "!project",
+      "selected": null,
+      "ok": true
+     },
+     {
+      "id": 20,
+      "expected": "job_id",
+      "selected": "job_id",
+      "ok": true
+     }
+    ],
+    "priority": 3
+   }
+  }
+ },
+ "historyDigest": "fc2e1935cfa9523331456e10efb7b6d1679e23afe115d838ab6fb3dbfade0f1b",
+ "hashes": {
+  "run-release4-suites.json": "04e05987d6210bb51c552a127fc937992fa81b6fab8d255740f94d1e0c174729",
+  "test-reuse-release.json": "82e47528b4054a9eaa9f281da44a51bb258b4c956021d4ad0be03a7825d5f067",
+  "transaction-140.json": "88a54631ad7fda5b34f5bc3c6aac51f3d0023f41b9d420133dd7ea794bc077c5"
+ },
+ "repeat": {
+  "engine": "native-2f141dfb2db8c5d7",
+  "test": "644f16eb23b28439f6be4d8f86a7261355dd3ea217946c47be4ae58d33fc9842",
+  "policy": "workspace-read-v1",
+  "passed": [
+   "init",
+   "typescript",
+   "same session",
+   "still shared",
+   "no lost state",
+   "javascript",
+   "same JS",
+   "other session",
+   "new binding",
+   "no silent recovery",
+   "no replay of failures",
+   "no duplicate effects",
+   "explicit failure",
+   "one effect",
+   "fresh inputs",
+   "changed inputs",
+   "no inherited values",
+   "async binding",
+   "async binding reused",
+   "static import",
+   "static import reused",
+   "python failed source",
+   "python automatic receipt",
+   "python one-line repair",
+   "python original success",
+   "python no unrequested success metadata",
+   "powershell failed source",
+   "powershell automatic receipt",
+   "powershell one-line repair",
+   "powershell original success",
+   "powershell no unrequested success metadata",
+   "bun failed source",
+   "bun automatic receipt",
+   "bun one-line repair",
+   "bun original success",
+   "bun no unrequested success metadata",
+   "node failed source",
+   "node automatic receipt",
+   "node one-line repair",
+   "node original success",
+   "node no unrequested success metadata"
+  ]
+ },
+ "deployment": [
+  {
+   "action": "start",
+   "engine": "native-9b86c1502bcd989c",
+   "registered": 1,
+   "sourceHash": "d1a318d8716d8fcb0ebe86573215e69c2bd587a9044159bd2a5ffaf9e8f4e479",
+   "verified": 187,
+   "version": "1.0.39"
+  },
+  {
+   "action": "upgrade",
+   "engine": "native-2f141dfb2db8c5d7",
+   "registered": 1,
+   "sourceHash": "c0aecad4a547aa57e48acdbeb92e25b9f505976ac1b45fcee84bf63598c1536f",
+   "verified": 187,
+   "version": "1.0.40"
+  },
+  {
+   "action": "idempotence",
+   "engine": "native-2f141dfb2db8c5d7",
+   "registered": 1,
+   "sourceHash": "c0aecad4a547aa57e48acdbeb92e25b9f505976ac1b45fcee84bf63598c1536f",
+   "verified": 187,
+   "version": "1.0.40"
+  },
+  {
+   "action": "rollback",
+   "engine": "native-9b86c1502bcd989c",
+   "registered": 1,
+   "sourceHash": "d1a318d8716d8fcb0ebe86573215e69c2bd587a9044159bd2a5ffaf9e8f4e479",
+   "verified": 187,
+   "version": "1.0.39"
+  },
+  {
+   "action": "candidate",
+   "engine": "native-2f141dfb2db8c5d7",
+   "registered": 1,
+   "sourceHash": "c0aecad4a547aa57e48acdbeb92e25b9f505976ac1b45fcee84bf63598c1536f",
+   "verified": 187,
+   "version": "1.0.40"
+  }
+ ]
+}

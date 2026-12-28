@@ -1,0 +1,7 @@
+interface:
+  display_name: "Исправить ячейку"
+  short_description: "Найти строки, изменить их и сравнить версии кода"
+  default_prompt: "Найди через $native-edit нужную строку в прошлой ячейке и покажи изменения."
+
+policy:
+  allow_implicit_invocation: false

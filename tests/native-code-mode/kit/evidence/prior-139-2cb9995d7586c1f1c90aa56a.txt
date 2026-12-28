@@ -1,0 +1,7 @@
+interface:
+  display_name: "Разобрать документ"
+  short_description: "Прочитать PDF, таблицу или скан с адресами фрагментов"
+  default_prompt: "Найди через $native-read нужную запись в документе и укажи страницу или лист."
+
+policy:
+  allow_implicit_invocation: false

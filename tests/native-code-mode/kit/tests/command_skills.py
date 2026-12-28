@@ -17,6 +17,7 @@ def verify(profile,work,origin="native-local"):
     folder=root/component/'skills'
     installed=profile/'plugins/cache'/origin/'native-code-mode'/install.load(root/component/'plugin.json')['version']
     expected={s.name:s for s in folder.iterdir()if (s/'SKILL.md').is_file()}
+    implicit={'native-'+name for name in 'execution find compare query read env edit recipe jobs index'.split()}
     assert set(expected)=={'native-'+name for name in 'execution edit env find install jobs link mod read settings compare cost doctor export index optimize profile query recipe resume test trace'.split()}
     cfg=install.read(profile/'config.toml')
     cli=install.prepare.resolve_tools()/'codex.exe'
@@ -43,14 +44,14 @@ def verify(profile,work,origin="native-local"):
                 policy=item.get('policy')or {}
                 assert visible.get('displayName')==meta['display_name'] and visible.get('shortDescription')==meta['short_description'], visible
                 if key!='native-execution':
-                    assert fields['policy']['allow_implicit_invocation']==False
-                    if 'allowImplicitInvocation' in policy:assert policy['allowImplicitInvocation']==False
+                    assert fields['policy']['allow_implicit_invocation'] is (key in implicit),key
+                    if 'allowImplicitInvocation' in policy:assert policy['allowImplicitInvocation'] is (key in implicit),key
                 for target in re.findall(r'\]\(([^)]+)\)',(src/'SKILL.md').read_text('utf8')):
                     if '://' not in target:
                         dest=(on_disk.parent/target.split('#')[0]).resolve()
                         assert dest.is_relative_to(installed) and dest.is_file(),target
                 data.append(dict(registered=item['name'],title=meta['display_name'],command='$'+key,hash=install.digest(on_disk),
-                    policy=policy,exclusive=key!='native-execution'))
+                    policy=policy,exclusive=key not in implicit))
         assert len(data)==len(expected) and {i['command'][1:]for i in data}==set(expected),data
     finally:
         instance.close()

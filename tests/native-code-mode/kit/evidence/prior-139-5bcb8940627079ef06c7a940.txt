@@ -1,0 +1,7 @@
+interface:
+  display_name: "Сравнить версии"
+  short_description: "Найти изменения строк, документов и исходников"
+  default_prompt: "Используй $native-compare и сверь две ведомости по позиционным обозначениям."
+
+policy:
+  allow_implicit_invocation: false

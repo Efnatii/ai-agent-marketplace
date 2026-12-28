@@ -1,0 +1,7 @@
+interface:
+  display_name: "Выбрать среду"
+  short_description: "Выбрать интерпретатор и обменяться данными сеансов"
+  default_prompt: "Проверь через $native-env окружение и передай результат Python в Bun."
+
+policy:
+  allow_implicit_invocation: false

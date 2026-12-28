@@ -4,4 +4,4 @@ interface:
   default_prompt: "Используй $native-compare и сверь две ведомости по позиционным обозначениям."
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

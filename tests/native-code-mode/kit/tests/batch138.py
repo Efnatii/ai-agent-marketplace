@@ -37,7 +37,7 @@ def trial(label,name):
             code='const queries='+pack(body)+r""";
 const reply=await tools.mcp__native_js__js({title:'Найти средства для всех независимых проверок',op:'help',inputs:{queries},output_format:'raw'});
 const data=reply.structuredContent;
-if(reply.isError||data?.version!=='1.0.38'||data.results.length!==queries.length)throw Error('Unexpected batch');
+if(reply.isError||data?.version!=="""+pack(a.log['version'])+r"""||data.results.length!==queries.length)throw Error('Unexpected batch');
 text(JSON.stringify(data.results.map(({selection:s,route,hostTool})=>{
  if(!s)return route||hostTool;
  if(s.kind!=='library'||!s.usage)throw Error('Incomplete package selection');

@@ -4,4 +4,4 @@ interface:
   default_prompt: "Найди через $native-edit нужную строку в прошлой ячейке и покажи изменения."
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true
