@@ -1,10 +1,12 @@
 ---
 name: native-env
 description: >-
-  Для выбора окружения, повторного использования переменных в сеансе и передачи значения между Node.js, Python, PowerShell и Bun.
+  Окружение проекта и его зависимости, изоляция версий, импорт из node_modules и .venv, обмен данными и повторное использование сеансов Node.js, Python, PowerShell и Bun.
 ---
 
 # Выбрать среду
+
+Для импорта в Node REPL укажи `project` с полным путём, опусти `cwd`. Вывод через `nodeRepl.write`. Глобальная переменная `process` и импорт `node:process` недоступны. Если нужен Node с рабочей папкой, используй `mode:"isolated"`, `cwd` и `console.log`. Значение `process.version` такого запуска относится к отдельному процессу.
 
 Для локальной проверки языка в Code Mode вызывай `tools.mcp__native_js__js`.
 

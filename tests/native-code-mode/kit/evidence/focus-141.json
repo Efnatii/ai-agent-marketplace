@@ -1,0 +1,477 @@
+{
+ "inventory": "4936f8810080e44b3b459851e21ed3c7611ab7e2881d3a9ee08a923e3e602950",
+ "previous": "c0aecad4a547aa57e48acdbeb92e25b9f505976ac1b45fcee84bf63598c1536f",
+ "model": false,
+ "test": "4ce637c37bee362add8339dfe3926fd2b52e2b52a388ba899373483ac1eb2a62",
+ "runs": [
+  [
+   {
+    "query": "Проверь ведомость по ключу Код и выведи оба количества для повторяющихся кодов",
+    "expected": "table.check",
+    "actual": "table.check",
+    "batch": "table.check",
+    "ok": true
+   },
+   {
+    "query": "Найти повторы в спецификации по артикулу и показать цены",
+    "expected": "table.check",
+    "actual": "object.list",
+    "batch": "object.list",
+    "ok": false
+   },
+   {
+    "query": "В ведомости повторяется обозначение, нужны значения по строкам",
+    "expected": "table.check",
+    "actual": "none",
+    "batch": "none",
+    "ok": false
+   },
+   {
+    "query": "Дубли в перечне по коду, показать столбец «Объём»",
+    "expected": "table.check",
+    "actual": "profile",
+    "batch": "profile",
+    "ok": false
+   },
+   {
+    "query": "Отобрать повторные позиции в реестре по номеру",
+    "expected": "table.check",
+    "actual": "none",
+    "batch": "none",
+    "ok": false
+   },
+   {
+    "query": "Report the quantities for repeated SKUs in this spreadsheet",
+    "expected": "table.check",
+    "actual": "openpyxl",
+    "batch": "openpyxl",
+    "ok": false,
+    "version": "3.1.5",
+    "language": "python"
+   },
+   {
+    "query": "Сравни отдельно две версии ведомости по коду и покажи только изменения",
+    "expected": "table.diff",
+    "actual": "table.diff",
+    "batch": "table.diff",
+    "ok": true
+   },
+   {
+    "query": "Сопоставь две версии перечня по ключу и покажи изменённые строки",
+    "expected": "table.diff",
+    "actual": "none",
+    "batch": "none",
+    "ok": false
+   },
+   {
+    "query": "Что поменялось в двух реестрах по артикулу?",
+    "expected": "table.diff",
+    "actual": "none",
+    "batch": "none",
+    "ok": false
+   },
+   {
+    "query": "Reconcile these two lists by key, report changed quantities",
+    "expected": "table.diff",
+    "actual": "none",
+    "batch": "none",
+    "ok": false
+   },
+   {
+    "query": "Какие записи в индексе проекта затронет изменение зависимостей?",
+    "expected": "index.impact",
+    "actual": "index.impact",
+    "batch": "index.impact",
+    "ok": true
+   },
+   {
+    "query": "Показать зависимости в индексе по изменённому тегу",
+    "expected": "index.impact",
+    "actual": "index.impact",
+    "batch": "index.impact",
+    "ok": true
+   },
+   {
+    "query": "Вычислить выражение на Node.js",
+    "expected": "node",
+    "actual": "node",
+    "batch": "node",
+    "ok": true,
+    "language": "node"
+   },
+   {
+    "query": "Выполнить код TypeScript",
+    "expected": "bun",
+    "actual": "bun",
+    "batch": "bun",
+    "ok": true,
+    "language": "bun"
+   },
+   {
+    "query": "импортировать зависимость panel-series-x40 и вызвать capacity в проекте Node.js",
+    "expected": "panel-series-x40",
+    "actual": "panel-series-x40",
+    "batch": "panel-series-x40",
+    "ok": true,
+    "version": "2.0.1",
+    "language": "node"
+   },
+   {
+    "query": "Загрузить библиотеку panel-series-x40 в TypeScript",
+    "expected": "panel-series-x40",
+    "actual": "panel-series-x40",
+    "batch": "panel-series-x40",
+    "ok": true,
+    "version": "7.0.3",
+    "language": "bun"
+   },
+   {
+    "query": "Показать версию зависимости panel-series-x40 из проекта",
+    "expected": "panel-series-x40",
+    "actual": "index.impact",
+    "batch": "index.impact",
+    "ok": false
+   },
+   {
+    "query": "Используй модуль panel-series-x40 из node_modules",
+    "expected": "panel-series-x40",
+    "actual": "panel-series-x40",
+    "batch": "panel-series-x40",
+    "ok": true,
+    "version": "7.0.3",
+    "language": "node"
+   },
+   {
+    "query": "panel-series-x40",
+    "expected": "panel-series-x40",
+    "actual": "panel-series-x40",
+    "batch": "panel-series-x40",
+    "ok": true,
+    "version": "2.0.1",
+    "language": "node"
+   },
+   {
+    "query": "panel-series-x40",
+    "expected": "panel-series-x40",
+    "actual": "panel-series-x40",
+    "batch": "panel-series-x40",
+    "ok": true,
+    "version": "7.0.3",
+    "language": "bun"
+   },
+   {
+    "query": "Сравнить две ведомости по ключу",
+    "expected": "table.diff",
+    "actual": "table.diff",
+    "batch": "table.diff",
+    "ok": true
+   },
+   {
+    "query": "Проверь три строки таблицы на дубликаты по номеру",
+    "expected": "table.check",
+    "actual": "table.check",
+    "batch": "table.check",
+    "ok": true
+   },
+   {
+    "query": "Узнать версию зависимости локального модуля в Node.js",
+    "expected": "!index.impact",
+    "actual": "catalog",
+    "batch": "catalog",
+    "ok": true
+   },
+   {
+    "query": "Показать версию пакета my-local-panel установленного в проекте Node.js",
+    "expected": "!index.impact",
+    "actual": "index.source",
+    "batch": "index.source",
+    "ok": true
+   },
+   {
+    "query": "Сравни два проекта по зависимости panel-series-x40",
+    "expected": "!table.diff",
+    "actual": "panel-series-x40",
+    "batch": "panel-series-x40",
+    "ok": true,
+    "version": "2.0.1",
+    "language": "node"
+   },
+   {
+    "query": "Покажи повтор запуска прошлого скрипта",
+    "expected": "!table.check",
+    "actual": "script_path",
+    "batch": "script_path",
+    "ok": true
+   },
+   {
+    "query": "Поищи повторяющиеся блоки текста в письме",
+    "expected": "!table.check",
+    "actual": "none",
+    "batch": "none",
+    "ok": true
+   },
+   {
+    "query": "Найти опечатки в артикулах старой и новой ведомости по коду",
+    "expected": "!table.diff",
+    "actual": "rapidfuzz",
+    "batch": "rapidfuzz",
+    "ok": true,
+    "version": "4.0.1",
+    "language": "python"
+   },
+   {
+    "query": "Проверить номер страницы в документе",
+    "expected": "!table.check",
+    "actual": "none",
+    "batch": "none",
+    "ok": true
+   },
+   {
+    "query": "compare two versions of a library by semver in TypeScript",
+    "expected": "!table.diff",
+    "actual": "semver",
+    "batch": "semver",
+    "ok": true,
+    "version": "7.8.6",
+    "language": "bun"
+   }
+  ],
+  [
+   {
+    "query": "Проверь ведомость по ключу Код и выведи оба количества для повторяющихся кодов",
+    "expected": "table.check",
+    "actual": "table.check",
+    "batch": "table.check",
+    "ok": true
+   },
+   {
+    "query": "Найти повторы в спецификации по артикулу и показать цены",
+    "expected": "table.check",
+    "actual": "table.check",
+    "batch": "table.check",
+    "ok": true
+   },
+   {
+    "query": "В ведомости повторяется обозначение, нужны значения по строкам",
+    "expected": "table.check",
+    "actual": "table.check",
+    "batch": "table.check",
+    "ok": true
+   },
+   {
+    "query": "Дубли в перечне по коду, показать столбец «Объём»",
+    "expected": "table.check",
+    "actual": "table.check",
+    "batch": "table.check",
+    "ok": true
+   },
+   {
+    "query": "Отобрать повторные позиции в реестре по номеру",
+    "expected": "table.check",
+    "actual": "table.check",
+    "batch": "table.check",
+    "ok": true
+   },
+   {
+    "query": "Report the quantities for repeated SKUs in this spreadsheet",
+    "expected": "table.check",
+    "actual": "table.check",
+    "batch": "table.check",
+    "ok": true
+   },
+   {
+    "query": "Сравни отдельно две версии ведомости по коду и покажи только изменения",
+    "expected": "table.diff",
+    "actual": "table.diff",
+    "batch": "table.diff",
+    "ok": true
+   },
+   {
+    "query": "Сопоставь две версии перечня по ключу и покажи изменённые строки",
+    "expected": "table.diff",
+    "actual": "table.diff",
+    "batch": "table.diff",
+    "ok": true
+   },
+   {
+    "query": "Что поменялось в двух реестрах по артикулу?",
+    "expected": "table.diff",
+    "actual": "table.diff",
+    "batch": "table.diff",
+    "ok": true
+   },
+   {
+    "query": "Reconcile these two lists by key, report changed quantities",
+    "expected": "table.diff",
+    "actual": "table.diff",
+    "batch": "table.diff",
+    "ok": true
+   },
+   {
+    "query": "Какие записи в индексе проекта затронет изменение зависимостей?",
+    "expected": "index.impact",
+    "actual": "index.impact",
+    "batch": "index.impact",
+    "ok": true
+   },
+   {
+    "query": "Показать зависимости в индексе по изменённому тегу",
+    "expected": "index.impact",
+    "actual": "index.impact",
+    "batch": "index.impact",
+    "ok": true
+   },
+   {
+    "query": "Вычислить выражение на Node.js",
+    "expected": "node",
+    "actual": "node",
+    "batch": "node",
+    "ok": true,
+    "language": "node"
+   },
+   {
+    "query": "Выполнить код TypeScript",
+    "expected": "bun",
+    "actual": "bun",
+    "batch": "bun",
+    "ok": true,
+    "language": "bun"
+   },
+   {
+    "query": "импортировать зависимость panel-series-x40 и вызвать capacity в проекте Node.js",
+    "expected": "panel-series-x40",
+    "actual": "panel-series-x40",
+    "batch": "panel-series-x40",
+    "ok": true,
+    "version": "2.0.1",
+    "language": "node"
+   },
+   {
+    "query": "Загрузить библиотеку panel-series-x40 в TypeScript",
+    "expected": "panel-series-x40",
+    "actual": "panel-series-x40",
+    "batch": "panel-series-x40",
+    "ok": true,
+    "version": "7.0.3",
+    "language": "bun"
+   },
+   {
+    "query": "Показать версию зависимости panel-series-x40 из проекта",
+    "expected": "panel-series-x40",
+    "actual": "panel-series-x40",
+    "batch": "panel-series-x40",
+    "ok": true,
+    "version": "2.0.1",
+    "language": "node"
+   },
+   {
+    "query": "Используй модуль panel-series-x40 из node_modules",
+    "expected": "panel-series-x40",
+    "actual": "panel-series-x40",
+    "batch": "panel-series-x40",
+    "ok": true,
+    "version": "7.0.3",
+    "language": "node"
+   },
+   {
+    "query": "panel-series-x40",
+    "expected": "panel-series-x40",
+    "actual": "panel-series-x40",
+    "batch": "panel-series-x40",
+    "ok": true,
+    "version": "2.0.1",
+    "language": "node"
+   },
+   {
+    "query": "panel-series-x40",
+    "expected": "panel-series-x40",
+    "actual": "panel-series-x40",
+    "batch": "panel-series-x40",
+    "ok": true,
+    "version": "7.0.3",
+    "language": "bun"
+   },
+   {
+    "query": "Сравнить две ведомости по ключу",
+    "expected": "table.diff",
+    "actual": "table.diff",
+    "batch": "table.diff",
+    "ok": true
+   },
+   {
+    "query": "Проверь три строки таблицы на дубликаты по номеру",
+    "expected": "table.check",
+    "actual": "table.check",
+    "batch": "table.check",
+    "ok": true
+   },
+   {
+    "query": "Узнать версию зависимости локального модуля в Node.js",
+    "expected": "!index.impact",
+    "actual": "catalog",
+    "batch": "catalog",
+    "ok": true
+   },
+   {
+    "query": "Показать версию пакета my-local-panel установленного в проекте Node.js",
+    "expected": "!index.impact",
+    "actual": "node",
+    "batch": "node",
+    "ok": true,
+    "language": "node"
+   },
+   {
+    "query": "Сравни два проекта по зависимости panel-series-x40",
+    "expected": "!table.diff",
+    "actual": "panel-series-x40",
+    "batch": "panel-series-x40",
+    "ok": true,
+    "version": "2.0.1",
+    "language": "node"
+   },
+   {
+    "query": "Покажи повтор запуска прошлого скрипта",
+    "expected": "!table.check",
+    "actual": "script_path",
+    "batch": "script_path",
+    "ok": true
+   },
+   {
+    "query": "Поищи повторяющиеся блоки текста в письме",
+    "expected": "!table.check",
+    "actual": "none",
+    "batch": "none",
+    "ok": true
+   },
+   {
+    "query": "Найти опечатки в артикулах старой и новой ведомости по коду",
+    "expected": "!table.diff",
+    "actual": "rapidfuzz",
+    "batch": "rapidfuzz",
+    "ok": true,
+    "version": "4.0.1",
+    "language": "python"
+   },
+   {
+    "query": "Проверить номер страницы в документе",
+    "expected": "!table.check",
+    "actual": "none",
+    "batch": "none",
+    "ok": true
+   },
+   {
+    "query": "compare two versions of a library by semver in TypeScript",
+    "expected": "!table.diff",
+    "actual": "semver",
+    "batch": "semver",
+    "ok": true,
+    "version": "7.8.6",
+    "language": "bun"
+   }
+  ]
+ ],
+ "sources": [
+  "841c750e034dae137e705e7910e24fc382e97aca2ec50d614f5e99de9e43a3a1",
+  "b455d8fff3e580da022509d00d2968c57a961c58f951fdd992c13a719d5ba8fe"
+ ]
+}

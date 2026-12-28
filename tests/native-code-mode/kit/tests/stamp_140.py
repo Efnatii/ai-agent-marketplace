@@ -13,7 +13,7 @@ def exercise(source):
     before=catalog(root/part)
     assert before and not any('__pycache__' in key for key in before)
     dummy='5.7.19-rc.8'
-    probe='1.0.40'
+    probe='1.0.41'
     with TemporaryDirectory(prefix='native-version-')as folder:
         kit=Path(folder).resolve()/'Native-Code-Mode'
         tools=kit/'tools'
@@ -53,7 +53,7 @@ def exercise(source):
             assert catalog(plugin)==before
         # A mismatched copy of the Python version must prevent the whole update before any file changes.
         metadata=original/'native_lab/__init__.py'
-        metadata.write_bytes(metadata.read_bytes().replace(b"VERSION='1.0.40'",b"VERSION='1.0.29'"))
+        metadata.write_bytes(metadata.read_bytes().replace(b"VERSION='1.0.41'",b"VERSION='1.0.29'"))
         stale=catalog(plugin)
         assert before!=stale
         run(dummy,False)

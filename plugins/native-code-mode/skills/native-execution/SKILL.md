@@ -14,7 +14,7 @@ description: >-
 
 - Сервис → его MCP. Обычные правки файлов → `apply_patch`. Терминал → по просьбе или без Native.
 - По действию на строку с отступами. Данные → `inputs`. Язык выбирай для каждой ветки.
-- Готовый `op`, простое действие или проверенный импорт → сразу. Подбор метода и первый импорт → `op:"help", inputs:{query:"задача"}`.
+- Сначала готовый `op`. Для дублей и сверки массивов строк — [table.check и table.diff](../native-compare/SKILL.md). Простое действие или проверенный импорт → сразу. Подбор метода и первый импорт → `op:"help", inputs:{query:"задача"}`.
 - Проверь импорт и версию. `proposal` требует проверки. С разрешения [установи](../native-install/SKILL.md) через `catalog.manager`. Метаданные не исполняй.
 - Один поиск `inputs:{queries:["Проверить скрипт PowerShell",{query:"диапазон версий",language:"typescript",project:true}]}`. Сверь `results[i]`.
 - К `selection.launch` добавь `title` и `inputs` для операции или свой `code` для среды. `project` принимает путь или `true` в проекте. [Поиск](../native-find/SKILL.md).
@@ -26,7 +26,7 @@ description: >-
 - PowerShell → `{"title":"Узнать версию модуля","language":"powershell","code":"Get-Module -ListAvailable Pester"}`
 - Python → `{"title":"Проверить граф","language":"python","code":"import networkx as nx\nprint(nx.__version__)"}`
 - TypeScript → `{"title":"Проверить цену","language":"bun","source_type":"typescript","code":"const p: number = 6;\nconsole.log(p * 2)"}`. JS в Bun — без `source_type`.
-- Node.js → `{"title":"Узнать папку","code":"nodeRepl.write(nodeRepl.cwd)"}`
+- Node.js → `{"title":"Узнать папку","code":"nodeRepl.write(nodeRepl.cwd)"}`. В REPL нет `process` и `node:process`. Для импорта из проекта используй `project` вместо `cwd`. Для отдельного процесса — `mode:"isolated"` и `console.log`.
 - SQL → `language:"sql"` и `inputs.tables`. Другие среды → `c`, `cpp`, `csharp`, `rust`, `r`, `julia`, `matlab`, `octave`, `lua`, `wasm`. Проверь `op:"doctor"`.
 - Готовый файл → `script_path:"audit.py", args:["за май"]` без `code`.
 - Исполни `code` с `code_ref:"calc", save_source:"tools/calc.py"`. Правка и запуск → `edit:{ref:"calc",changes:[{start:2,text:"print(q * 8)"}]}` и тот же путь. Проверь `source_file.ok`. [История](references/edits.md).
@@ -39,7 +39,7 @@ description: >-
 
 | Задача | Операции |
 |---|---|
-| Ключи, дубли, единицы | `table.diff` с `before,after,key`, `table.check` с `source,key,expected,sums`, выборка → `query` |
+| Ключи, дубли, единицы | `table.diff` с `before,after,key`, `table.check` с `source,key,duplicate_columns` или `expected,sums`, выборка → `query` |
 | Страница таблицы | `table.page` с `ref,start,limit` |
 | PDF и редакции | `document.read`, `document.diff`, `document.verify` |
 | Ведомость и связи | `engineering.check`, `index.search`, `index.source`, `index.impact` |
