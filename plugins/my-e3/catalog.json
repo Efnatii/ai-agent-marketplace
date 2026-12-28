@@ -1,0 +1,617 @@
+{
+  "version": 2,
+  "role": "DC signalling, illustrative points only",
+  "parts": [
+    {
+      "code": "K24",
+      "article": "G6K-2F-Y DC24",
+      "designation": "Omron G6K-2F-Y",
+      "mm": 7.8,
+      "umin": 19.2,
+      "umax": 24,
+      "ma_typ": 4.6,
+      "operate_typ_ms": 3,
+      "release_typ_ms": 3,
+      "lower_ma": 1,
+      "upper_ma": 50,
+      "contact": "CO",
+      "groups": [
+        [
+          "3",
+          "2",
+          "4"
+        ],
+        [
+          "6",
+          "7",
+          "5"
+        ]
+      ],
+      "coil": "1+ 8−",
+      "link": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf",
+      "page": "2, 3, 6",
+      "restriction": "Полярная катушка. Монтаж на плате без колодки, проекция по выводам 7,8 мм. В модели только 1…50 мА на резистивной нагрузке и не выше 24 В на катушке. Это ограничения примера. Проверить расстояния и тепловой режим платы.",
+      "family": "pcb",
+      "functions": [
+        "alarm",
+        "control",
+        "interlock"
+      ],
+      "basis": "Исполнение с одной устойчивой позицией. По листу 3 времена 3 мс являются верхними пределами. Модель использует неблагоприятную точку 3 мс, типовое время и нижний предел не заданы. 4,6 мА при 23 °C, допуск ±10 %. Ширина по листу 6.",
+      "time_basis": "upper"
+    },
+    {
+      "code": "MR1",
+      "article": "2961121",
+      "designation": "Phoenix Contact REL-MR- 24DC/21AU",
+      "mm": 5,
+      "umin": 14.4,
+      "umax": 66,
+      "ma_typ": 7,
+      "operate_typ_ms": 5,
+      "release_typ_ms": 2.5,
+      "lower_ma": 1,
+      "upper_ma": 50,
+      "contact": "CO",
+      "groups": [
+        [
+          "11",
+          "12",
+          "14"
+        ]
+      ],
+      "coil": "A1 A2",
+      "link": "https://www.phoenixcontact.com/en-gb/products/single-relay-rel-mr-24dc21au-2961121?type=pdf",
+      "page": "2–3, 7–8",
+      "restriction": "Отдельное реле с позолоченным контактом, без LED и без цоколя. Ширина 5 мм относится к корпусу. Монтажная плата и зазоры требуют отдельной проверки. Не заменять модулем со встроенным диодом без перерасчёта отпускания.",
+      "family": "interface",
+      "functions": [
+        "control",
+        "alarm",
+        "interlock"
+      ],
+      "basis": "24 В, 7 мА при номинальном напряжении, типовые 5 и 2,5 мс. Для малосигнального контакта допустимы 1…50 мА при номинальной цепи 24 В. В модели тока используется паспортная типовая точка. Допуск сопротивления ±10 % при 20 °C не покрыт."
+    },
+    {
+      "code": "F41",
+      "article": "39.41.0.024.5060",
+      "designation": "Finder 39.41 MasterINPUT",
+      "mm": 6.2,
+      "umin": 19.2,
+      "umax": 26.4,
+      "ma_typ": 11,
+      "operate_typ_ms": 5,
+      "release_typ_ms": 6,
+      "lower_ma": 2.5,
+      "upper_ma": 50,
+      "contact": "CO",
+      "groups": [
+        [
+          "11",
+          "12",
+          "14"
+        ]
+      ],
+      "coil": "A1 A2",
+      "link": "https://cdn.findernet.com/app/uploads/S39EN.pdf",
+      "page": "III-2026, 10, 22, 29",
+      "restriction": "Минимум 50 мВт, 5 В, 2 мА. Для этой модели область 20…24 В DC и 2,5…50 мА на резистивной нагрузке. Контакт AgNi + Au. Потенциал A2 на BB.",
+      "family": "interface",
+      "functions": [
+        "control",
+        "alarm",
+        "interlock"
+      ],
+      "basis": "39.41.0.024.5060 с реле 34.51.7.024.5010 и базой 93.64.7.024. 5/6 мс — расчётные точки. Предел 50 мА — ограничение модели для малых сигналов. Ток при 24 В.",
+      "min_signal_mv": 20000
+    },
+    {
+      "code": "G6",
+      "article": "7S.16.9.024.5420T",
+      "designation": "Finder 7S.16",
+      "mm": 22.5,
+      "umin": 16.8,
+      "umax": 30.0,
+      "ma_typ": 41.666666666666664,
+      "operate_typ_ms": 12.0,
+      "release_typ_ms": 10.0,
+      "lower_ma": 5.0,
+      "upper_ma": 5000.0,
+      "contact": "FG",
+      "groups": [
+        [
+          "11",
+          "12",
+          null
+        ],
+        [
+          "21",
+          "22",
+          null
+        ],
+        [
+          "33",
+          null,
+          "34"
+        ],
+        [
+          "43",
+          null,
+          "44"
+        ],
+        [
+          "53",
+          null,
+          "54"
+        ],
+        [
+          "63",
+          null,
+          "64"
+        ]
+      ],
+      "coil": "A1+ A2−",
+      "link": "https://cdn.findernet.com/app/uploads/T7S12_14_16TEN.pdf",
+      "page": "3–7",
+      "restriction": "Общая принудительная связь 4 НО и 2 НЗ. Минимум 60 мВт, 5 В, 5 мА. До 5 А DC13 при 24 В. Исполнение требует контроля возврата по назначению.",
+      "family": "guided",
+      "functions": [
+        "control",
+        "alarm",
+        "interlock"
+      ],
+      "basis": "Учебная параметризация 24 В. Проверьте конкретное исполнение и область применения по паспорту."
+    },
+    {
+      "code": "N44",
+      "article": "1SBH136001R3044",
+      "designation": "ABB NFZ44E-30",
+      "mm": 45.0,
+      "umin": 20.4,
+      "umax": 26.4,
+      "ma_typ": 70.83333333333333,
+      "operate_typ_ms": 53.0,
+      "release_typ_ms": 57.0,
+      "lower_ma": 3.0,
+      "upper_ma": 6000.0,
+      "contact": "NF",
+      "groups": [
+        [
+          "13",
+          null,
+          "14"
+        ],
+        [
+          "23",
+          null,
+          "24"
+        ],
+        [
+          "33",
+          null,
+          "34"
+        ],
+        [
+          "43",
+          null,
+          "44"
+        ],
+        [
+          "51",
+          "52",
+          null
+        ],
+        [
+          "61",
+          "62",
+          null
+        ],
+        [
+          "71",
+          "72",
+          null
+        ],
+        [
+          "81",
+          "82",
+          null
+        ]
+      ],
+      "coil": "A1+ A2−",
+      "link": "https://library.e.abb.com/public/588e4f731e4346ad969e25aa2edd2d0c/1SBC101440D0201.pdf",
+      "page": "4, 6–7, 9",
+      "restriction": "Границы до 60 °С. A1+, A2−. Среднее включение 6 Вт, удержание 1,7 Вт. НО 27–53/17–29 мс, НЗ 20–35/22–57 мс. Минимум 12 В 3 мА. Отдельно проверить запаздывание и бросок. Не заменяет реле безопасности.",
+      "family": "auxiliary",
+      "functions": [
+        "control",
+        "alarm",
+        "interlock"
+      ],
+      "basis": "Учебная параметризация 24 В. Проверьте конкретное исполнение и область применения по паспорту."
+    },
+    {
+      "code": "N53",
+      "article": "1SBH136001R3053",
+      "designation": "ABB NFZ53E-30",
+      "mm": 45.0,
+      "umin": 20.4,
+      "umax": 26.4,
+      "ma_typ": 70.83333333333333,
+      "operate_typ_ms": 53.0,
+      "release_typ_ms": 57.0,
+      "lower_ma": 3.0,
+      "upper_ma": 6000.0,
+      "contact": "NF",
+      "groups": [
+        [
+          "13",
+          null,
+          "14"
+        ],
+        [
+          "23",
+          null,
+          "24"
+        ],
+        [
+          "33",
+          null,
+          "34"
+        ],
+        [
+          "43",
+          null,
+          "44"
+        ],
+        [
+          "53",
+          null,
+          "54"
+        ],
+        [
+          "61",
+          "62",
+          null
+        ],
+        [
+          "71",
+          "72",
+          null
+        ],
+        [
+          "81",
+          "82",
+          null
+        ]
+      ],
+      "coil": "A1+ A2−",
+      "link": "https://library.e.abb.com/public/588e4f731e4346ad969e25aa2edd2d0c/1SBC101440D0201.pdf",
+      "page": "4, 6–7, 9",
+      "restriction": "Границы до 60 °С. A1+, A2−. Среднее включение 6 Вт, удержание 1,7 Вт. НО 27–53/17–29 мс, НЗ 20–35/22–57 мс. Минимум 12 В 3 мА. Отдельно проверить запаздывание и бросок. Не заменяет реле безопасности.",
+      "family": "auxiliary",
+      "functions": [
+        "control",
+        "alarm",
+        "interlock"
+      ],
+      "basis": "Учебная параметризация 24 В. Проверьте конкретное исполнение и область применения по паспорту."
+    },
+    {
+      "code": "N62",
+      "article": "1SBH136001R3062",
+      "designation": "ABB NFZ62E-30",
+      "mm": 45.0,
+      "umin": 20.4,
+      "umax": 26.4,
+      "ma_typ": 70.83333333333333,
+      "operate_typ_ms": 53.0,
+      "release_typ_ms": 57.0,
+      "lower_ma": 3.0,
+      "upper_ma": 6000.0,
+      "contact": "NF",
+      "groups": [
+        [
+          "13",
+          null,
+          "14"
+        ],
+        [
+          "23",
+          null,
+          "24"
+        ],
+        [
+          "33",
+          null,
+          "34"
+        ],
+        [
+          "43",
+          null,
+          "44"
+        ],
+        [
+          "53",
+          null,
+          "54"
+        ],
+        [
+          "61",
+          "62",
+          null
+        ],
+        [
+          "71",
+          "72",
+          null
+        ],
+        [
+          "83",
+          null,
+          "84"
+        ]
+      ],
+      "coil": "A1+ A2−",
+      "link": "https://library.e.abb.com/public/588e4f731e4346ad969e25aa2edd2d0c/1SBC101440D0201.pdf",
+      "page": "4, 6–7, 9",
+      "restriction": "Границы до 60 °С. A1+, A2−. Среднее включение 6 Вт, удержание 1,7 Вт. НО 27–53/17–29 мс, НЗ 20–35/22–57 мс. Минимум 12 В 3 мА. Отдельно проверить запаздывание и бросок. Не заменяет реле безопасности.",
+      "family": "auxiliary",
+      "functions": [
+        "control",
+        "alarm",
+        "interlock"
+      ],
+      "basis": "Учебная параметризация 24 В. Проверьте конкретное исполнение и область применения по паспорту."
+    },
+    {
+      "code": "N71",
+      "article": "1SBH136001R3071",
+      "designation": "ABB NFZ71E-30",
+      "mm": 45.0,
+      "umin": 20.4,
+      "umax": 26.4,
+      "ma_typ": 70.83333333333333,
+      "operate_typ_ms": 53.0,
+      "release_typ_ms": 57.0,
+      "lower_ma": 3.0,
+      "upper_ma": 6000.0,
+      "contact": "NF",
+      "groups": [
+        [
+          "13",
+          null,
+          "14"
+        ],
+        [
+          "23",
+          null,
+          "24"
+        ],
+        [
+          "33",
+          null,
+          "34"
+        ],
+        [
+          "43",
+          null,
+          "44"
+        ],
+        [
+          "53",
+          null,
+          "54"
+        ],
+        [
+          "61",
+          "62",
+          null
+        ],
+        [
+          "73",
+          null,
+          "74"
+        ],
+        [
+          "83",
+          null,
+          "84"
+        ]
+      ],
+      "coil": "A1+ A2−",
+      "link": "https://library.e.abb.com/public/588e4f731e4346ad969e25aa2edd2d0c/1SBC101440D0201.pdf",
+      "page": "4, 6–7, 9",
+      "restriction": "Границы до 60 °С. A1+, A2−. Среднее включение 6 Вт, удержание 1,7 Вт. НО 27–53/17–29 мс, НЗ 20–35/22–57 мс. Минимум 12 В 3 мА. Отдельно проверить запаздывание и бросок. Не заменяет реле безопасности.",
+      "family": "auxiliary",
+      "functions": [
+        "control",
+        "alarm",
+        "interlock"
+      ],
+      "basis": "Учебная параметризация 24 В. Проверьте конкретное исполнение и область применения по паспорту."
+    },
+    {
+      "code": "N80",
+      "article": "1SBH136001R3080",
+      "designation": "ABB NFZ80E-30",
+      "mm": 45.0,
+      "umin": 20.4,
+      "umax": 26.4,
+      "ma_typ": 70.83333333333333,
+      "operate_typ_ms": 53.0,
+      "release_typ_ms": 57.0,
+      "lower_ma": 3.0,
+      "upper_ma": 6000.0,
+      "contact": "NF",
+      "groups": [
+        [
+          "13",
+          null,
+          "14"
+        ],
+        [
+          "23",
+          null,
+          "24"
+        ],
+        [
+          "33",
+          null,
+          "34"
+        ],
+        [
+          "43",
+          null,
+          "44"
+        ],
+        [
+          "53",
+          null,
+          "54"
+        ],
+        [
+          "63",
+          null,
+          "64"
+        ],
+        [
+          "73",
+          null,
+          "74"
+        ],
+        [
+          "83",
+          null,
+          "84"
+        ]
+      ],
+      "coil": "A1+ A2−",
+      "link": "https://library.e.abb.com/public/588e4f731e4346ad969e25aa2edd2d0c/1SBC101440D0201.pdf",
+      "page": "4, 6–7, 9",
+      "restriction": "Границы до 60 °С. A1+, A2−. Среднее включение 6 Вт, удержание 1,7 Вт. НО 27–53/17–29 мс, НЗ 20–35/22–57 мс. Минимум 12 В 3 мА. Отдельно проверить запаздывание и бросок. Не заменяет реле безопасности.",
+      "family": "auxiliary",
+      "functions": [
+        "control",
+        "alarm",
+        "interlock"
+      ],
+      "basis": "Учебная параметризация 24 В. Проверьте конкретное исполнение и область применения по паспорту."
+    },
+    {
+      "code": "P1",
+      "article": "2900306",
+      "designation": "PLC-RPT-24DC/21AU",
+      "mm": 6.2,
+      "umin": 18.5,
+      "umax": 33.6,
+      "ma_typ": 9.0,
+      "operate_typ_ms": 5.0,
+      "release_typ_ms": 8.0,
+      "lower_ma": 1.0,
+      "upper_ma": 50.0,
+      "contact": "CO",
+      "groups": [
+        [
+          "11",
+          "12",
+          "14"
+        ]
+      ],
+      "coil": "A1+ A2−",
+      "link": "https://www.phoenixcontact.com/en-gb/products/relay-module-plc-rpt-24dc21au-2900306",
+      "page": "2–3, 7",
+      "restriction": "Электромеханическое реле, не контроллер. Одно переключение. Цепь сигнала до 50 мА при сохранении позолоты. Катушка при 20 °C.",
+      "family": "interface",
+      "functions": [
+        "control",
+        "alarm",
+        "interlock"
+      ],
+      "basis": "Учебная параметризация 24 В. Проверьте конкретное исполнение и область применения по паспорту."
+    },
+    {
+      "code": "P2",
+      "article": "2903330",
+      "designation": "RIF-1-RPT-LDP-24DC/2X21AU",
+      "mm": 16.0,
+      "umin": 19.2,
+      "umax": 33.6,
+      "ma_typ": 18.0,
+      "operate_typ_ms": 8.0,
+      "release_typ_ms": 10.0,
+      "lower_ma": 1.0,
+      "upper_ma": 50.0,
+      "contact": "CO",
+      "groups": [
+        [
+          "11",
+          "12",
+          "14"
+        ],
+        [
+          "21",
+          "22",
+          "24"
+        ]
+      ],
+      "coil": "A1+ A2−",
+      "link": "https://www.phoenixcontact.com/en-gb/products/relay-module-rif-1-rpt-ldp-24dc2x21au-2903330",
+      "page": "4–6, 13",
+      "restriction": "Два переключения. Сигнал до 50 мА при сохранении позолоты. Рабочая область катушки при 20 °C.",
+      "family": "interface",
+      "functions": [
+        "control",
+        "alarm",
+        "interlock"
+      ],
+      "basis": "Учебная параметризация 24 В. Проверьте конкретное исполнение и область применения по паспорту."
+    },
+    {
+      "code": "P4",
+      "article": "2908332",
+      "designation": "RIF-2-RPT-LDP-24DC/4X21 AU",
+      "mm": 31.0,
+      "umin": 18.0,
+      "umax": 40.8,
+      "ma_typ": 32.0,
+      "operate_typ_ms": 15.0,
+      "release_typ_ms": 18.0,
+      "lower_ma": 1.0,
+      "upper_ma": 4000.0,
+      "contact": "CO",
+      "groups": [
+        [
+          "11",
+          "12",
+          "14"
+        ],
+        [
+          "21",
+          "22",
+          "24"
+        ],
+        [
+          "31",
+          "32",
+          "34"
+        ],
+        [
+          "41",
+          "42",
+          "44"
+        ]
+      ],
+      "coil": "A1+ A2−",
+      "link": "https://www.phoenixcontact.com/en-gb/products/relay-module-rif-2-rpt-ldp-24dc4x21-au-2908332",
+      "page": "10, Input/Output data",
+      "restriction": "Четыре переключения. Предел 4 А DC13 при 24 В и минимум 1 мА относятся к разным режимам. Проверить ресурс и покрытие при фактической нагрузке.",
+      "family": "interface",
+      "functions": [
+        "control",
+        "alarm",
+        "interlock"
+      ],
+      "basis": "Учебная параметризация 24 В. Проверьте конкретное исполнение и область применения по паспорту."
+    }
+  ]
+}

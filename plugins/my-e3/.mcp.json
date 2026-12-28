@@ -1,0 +1,26 @@
+{
+  "mcpServers": {
+    "my_e3": {
+      "command": "python",
+      "args": [
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "server.py"
+      ],
+      "cwd": ".",
+      "env_vars": [
+        "MY_E3_HOME",
+        "MY_E3_RUNTIME",
+        "LOCALAPPDATA",
+        "USERPROFILE",
+        "SystemRoot",
+        "TEMP",
+        "TMP"
+      ],
+      "startup_timeout_sec": 30,
+      "tool_timeout_sec": 240
+    }
+  }
+}

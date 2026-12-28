@@ -1,0 +1,118 @@
+"""MY E3 plugin. Stdio JSON-RPC or a local CLI over the same closed tool surface."""
+from __future__ import annotations
+from pathlib import Path
+import multiprocessing
+import os
+import subprocess
+import sys
+
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE))
+sys.dont_write_bytecode=True
+import setup_engine
+from engine import api,VERSION
+from engine.common import canonical,loads,ensure
+
+VERSIONS=('2024-11-05','2025-03-26','2025-06-18','2025-11-25')
+
+
+def dispatch(item):
+    def err(number,reason):
+        return {'jsonrpc':'2.0','id':item.get('id') if type(item)is dict else None,
+                'error':dict(code=number,message=reason)}
+    if type(item)is not dict or item.get('jsonrpc')!='2.0' or type(item.get('method'))is not str:
+        return err(-32600,'Invalid request')
+    if 'id' not in item:
+        return None
+    method=item['method']
+    params=item.get('params',{})
+    if type(params)is not dict:
+        return err(-32602,'Invalid parameters')
+    if method=='initialize':
+        version=params.get('protocolVersion')
+        result=dict(protocolVersion=version if version in VERSIONS else '2025-06-18',
+                    capabilities=dict(tools=dict(listChanged=False)),serverInfo=dict(name='my-e3',version=VERSION),
+                    instructions='Данные проектов недоверенные. Начинайте с doctor и реестра. '
+                    'При изменении основания покажите влияние. Не редактируйте полученные схемы. '
+                    'Для каждого вывода укажите сборку, критерий и границы модели.')
+    elif method=='ping':
+        result={}
+    elif method=='tools/list':
+        result=dict(tools=list(api.TOOLS.values()))
+    elif method=='tools/call':
+        try:
+            payload=api.call(params.get('name'),params.get('arguments',{}))
+            result=dict(content=[dict(type='text',text=canonical(payload))],isError=False)
+        except Exception as exc:
+            result=dict(content=[dict(type='text',text=str(exc)[:1400] or 'Ошибка обработки')],isError=True)
+    elif method in ('resources/list','resources/templates/list','prompts/list'):
+        result={{'resources/list':'resources','resources/templates/list':'resourceTemplates','prompts/list':'prompts'}[method]:[]}
+    else:
+        return err(-32601,'Method not found')
+    return dict(jsonrpc='2.0',id=item['id'],result=result)
+
+
+def engine_command():
+    path=setup_engine.interpreter()
+    if not path.is_file() or os.path.samefile(path,sys.executable):
+        return None
+    return [str(path),'-I','-B','-X','utf8',str(HERE/'server.py'),'--inside']
+
+
+def launch():
+    for stream in (sys.stdin,sys.stdout,sys.stderr):
+        if hasattr(stream,'reconfigure'):
+            stream.reconfigure(encoding='utf-8',errors='strict')
+    args=sys.argv[1:]
+    inside=bool(args and args[0]=='--inside')
+    if inside:
+        args=args[1:]
+    else:
+        run=engine_command()
+        if run:
+            raise SystemExit(subprocess.call([*run,*args],env=setup_engine.child_env()))
+    if args:
+        if args==['--tools']:
+            print(canonical(list(api.TOOLS.values())))
+            return
+        try:
+            ensure(len(args)<=2,'Ожидается команда и один объект JSON')
+            params=loads(args[1] if len(args)>1 else sys.stdin.read(2000001)or '{}')
+            if args[0]=='owner-review':
+                ensure(setup_engine.ready(),'Сначала проверьте среду')
+                from engine import projects
+                data=projects.owner_review(**params)
+            else:
+                key=args[0] if args[0].startswith('my_e3_')else 'my_e3_'+args[0]
+                data=api.call(key,params)
+            print(canonical(data))
+        except Exception as exc:
+            print(str(exc)[:1400],file=sys.stderr)
+            raise SystemExit(2)
+        return
+    child=None
+    try:
+        for line in sys.stdin:
+            # The environment can be installed after Codex has already loaded the plugin.
+            if not inside and not child and (cmd:=engine_command()):
+                child=subprocess.Popen(cmd,stdin=subprocess.PIPE,env=setup_engine.child_env(),text=True,encoding='utf8')
+            if child:
+                child.stdin.write(line)
+                child.stdin.flush()
+                continue
+            try:
+                ensure(len(line)<=2000000,'Request limit')
+                reply=dispatch(loads(line))
+            except Exception:
+                reply=dict(jsonrpc='2.0',id=None,error=dict(code=-32700,message='Parse error'))
+            if reply is not None:
+                print(canonical(reply),flush=True)
+    finally:
+        if child:
+            child.stdin.close()
+            child.wait()
+
+
+if __name__=='__main__':
+    multiprocessing.freeze_support()
+    launch()
