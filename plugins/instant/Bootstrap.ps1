@@ -27,20 +27,34 @@ function Assert-InstantHash([string]$Path, [string]$Expected) {
     if ($actual -ine $Expected) { throw "Файл изменился после сборки. Проверьте $Path" }
 }
 
-function Get-InstantBinding {
-    if ($env:INSTANT_PLUGIN_MODE -eq 'offline' -or -not (Test-Path -LiteralPath $InstantClsid)) { return }
+function Get-InstantBinding([ref]$Reason) {
+    # Keep the no-argument contract for Setup-Instant. Only pass stable reason
+    # codes to stdio. Registry values, filenames and exceptions stay local.
+    if ($null -ne $Reason) { $Reason.Value = 'forced_offline' }
+    if ($env:INSTANT_PLUGIN_MODE -eq 'offline') { return }
+    if ($null -ne $Reason) { $Reason.Value = 'not_registered' }
+    if (-not (Test-Path -LiteralPath $InstantClsid)) { return }
+    if ($null -ne $Reason) { $Reason.Value = 'invalid_registration' }
     $dll = (Get-Item -LiteralPath $InstantClsid).GetValue('')
     if (-not $dll -or -not [IO.Path]::IsPathFullyQualified($dll) -or [IO.Path]::GetFileName($dll) -ine 'Instant.dll' -or
         -not (Test-Path -LiteralPath $InstantSettings)) { return }
-    $python = (Get-Item -LiteralPath $InstantSettings).GetValue('Python')
+    $settings = Get-Item -LiteralPath $InstantSettings
+    $pipe = $settings.GetValue('Pipe')
+    $storage = $settings.GetValue('WebViewStorage')
+    if (-not $storage -or -not [IO.Path]::IsPathFullyQualified($storage) -or
+        $pipe -cnotmatch '^\\\\\.\\pipe\\EGACI\.KompasInstant\.[0-9a-f]{20}$') { return }
+    if ($null -ne $Reason) { $Reason.Value = 'missing_runtime' }
+    $python = $settings.GetValue('Python')
     if (-not $python -or -not [IO.Path]::IsPathFullyQualified($python) -or
         [IO.Path]::GetFileName($python) -ine 'python.exe' -or -not [IO.File]::Exists($python)) { return }
     $base = [IO.Path]::GetDirectoryName($dll)
+    if ($null -ne $Reason) { $Reason.Value = 'bundle_mismatch' }
     try {
         foreach ($entry in $InstantManifest.bundle.GetEnumerator()) {
             Assert-InstantHash (Join-Path $base $entry.Key) $entry.Value
         }
     } catch { return }
+    if ($null -ne $Reason) { $Reason.Value = 'registered' }
     [pscustomobject]@{Python=$python; Launcher=(Join-Path $base 'service/launch.py'); Binding='--registered'}
 }
 
