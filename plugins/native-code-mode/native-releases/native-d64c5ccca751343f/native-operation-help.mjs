@@ -1,0 +1,310 @@
+// Optional, local lookup. Imported only by op:help. Recommendations are inert data.
+// Names and parameter summaries always come from the same table as the dispatcher.
+const groups={
+  table:'таблиц xls csv ведомост table spreadsheet parquet строк столбц',
+  document:'документ редакци страниц pdf docx word текст скан извлечен ocr document page',
+  calc:'смет расчёт расчет пересчит пересчёт сумм итог total calculat formula',
+  object:'объект набор байт значен верси object bytes dataset',
+  snapshot:'снимок снимк переменн snapshot variable',
+  index:'индекс проект index project',
+  recipe:'рецепт сценари макрос recipe workflow macro',
+  checkpoint:'контрольн точк checkpoint',
+};
+const tags={
+  help:'справк помощ help',
+  api:'модули модул sdk api',
+  kit:'граф оркестрац зависимост зависим вызов DAG toolkit',
+  profile:'время времени задержк ресурс расход затрат токен длительн производит объём профил profile latency tokens',
+  doctor:'сред интерпретатор компилятор диагностик установлен runtime interpreter doctor',
+  query:'sql duckdb запрос группиров объедин join select query',
+  'table.page':'продолжен следующ диапазон offset строк порци page rows',
+  'table.check':'уникальн полнот дубли повторяющ единиц провер недостающ пропуск ключ required validate duplicate missing',
+  'table.write':'записа запиши сохрани экспорт write save export',
+  'table.diff':'сравн измен отличи разниц разност ключ diff compare',
+  'calc.total':'разов однократ всего итог total sum',
+  'calc.update':'измен затронут поправк пересчит пересчет обнов incremental update recalculate',
+  'calc.page':'страниц строк page',
+  'object.put':'сохран запис нов put save',
+  'object.list':'список истори найти версии list history',
+  'object.info':'хеш хэш провер путь hash info',
+  'object.read':'значен прочит получить value read',
+  'object.page':'байт дочит диапазон bytes range page',
+  'object.fork':'ответв ветк ветв копи fork branch',
+  'object.restore':'восстанов откат вернут rollback restore',
+  'object.trace':'происхожд источн откуда lineage provenance trace',
+  'snapshot.save':'сохран снимок save',
+  'snapshot.load':'загруз восстанов чтение load restore',
+  'snapshot.watch':'автомат отслеж следит watch',
+  'snapshot.unwatch':'отключ прекрат останов unwatch',
+  'document.read':'извлек извлечь прочт прочит разобра распозна распарс текст ocr read extract',
+  'document.verify':'качеств провер проверь validate verify',
+  'document.diff':'сравн редакци измен разниц отличи diff compare',
+  'index.update':'обнов постро созда пополн update build',
+  'index.search':'най найти поиск фраз содержим текст search content',
+  'index.impact':'связ затронут тег влияни зависим impact affected tags',
+  'index.source':'показ исходн первоисточник ячейк страниц source cell',
+  'engineering.check':'ведомост требован спецификац доказатель позиции engineering bill evidence bom',
+  'recipe.save':'сохран запис save',
+  'recipe.search':'най поищ ищи список готов проверенн поиск search find',
+  'recipe.impact':'завис влиян затронут impact',
+  'recipe.test':'тест провер испыт test',
+  'recipe.plan':'шаг план привязк безвыполнен раскрыть plan steps',
+  'recipe.run':'запуст выполн run execute',
+  'recipe.resume':'продолж возобнов resume',
+  'recipe.export':'экспорт перенос подготов export',
+  'recipe.import':'импорт пакет импортир установ import',
+  'recipe.parameters':'параметр различа изменя поля parameters',
+  'checkpoint.get':'загруз получ прочита восстанов get load',
+  'checkpoint.put':'записа сохран сохранить put save',
+  view:'виджет показ визуализац представл график view render',
+};
+// This module neither reads files nor issues calls. All inputs are bounded and
+// compared as literal tokens (including op names), never as user-supplied regexes.
+const clean=s=>s.toLowerCase().replaceAll('ё','е');
+const tokens=s=>clean(s).match(/[\p{Letter}\p{Number}_]+/gu)??[];
+const terms=list=>new Set(tokens(list));
+// Only the fixed word lists below are shared. Never cache a query, its
+// tokens, a user's file name, the list of topics or the returned actions.
+const vocabulary=new Map();
+function grammar(literal){
+  let set=vocabulary.get(literal);
+  if(!set){set=terms(literal);vocabulary.set(literal,set)}
+  return set;
+}
+// Inflected nouns such as «значения» describe the data. The requested action
+// («откуда», «возобновить», «загрузить») should win even when the data is saved.
+const emphasis={
+  'recipe.resume':'продолж возобнов resume',
+  'recipe.search':'найди найти поищ ищи список search find',
+  'object.trace':'происхожд откуда lineage provenance trace',
+  'object.read':'прочит read',
+  'snapshot.load':'загруз восстанов load restore',
+  'snapshot.watch':'автомат следит watch',
+  'snapshot.unwatch':'прекрат отключ останов unwatch',
+  'recipe.plan':'шаг привязк plan steps',
+  'document.verify':'качеств verify',
+  'index.impact':'затронут влиян impact affected',
+  'calc.update':'пересчит пересчет recalculate incremental',
+};
+const firstByGroup={
+  table:'table.page',object:'object.list',snapshot:'snapshot.load',recipe:'recipe.search',
+  index:'index.search',checkpoint:'checkpoint.get',calc:'calc.total',document:'document.read',
+};
+const emphatic=Object.fromEntries(Object.entries(emphasis).map(([k,v])=>[k,terms(v)]));
+const groupTerms=Object.fromEntries(Object.entries(groups).map(([k,v])=>[k,terms(v)]));
+const opTerms=Object.fromEntries(Object.entries(tags).map(([k,v])=>[k,terms(v)]));
+function matches(set,words){
+  if(!set)return 0;
+  let count=0;
+  for(const word of words){
+    for(const stem of set){
+      if(word===stem||(stem.length>=3&&word.startsWith(stem))){count++;break}
+    }
+  }
+  return count;
+}
+const directFields=[
+  ['save_source','save_source','Передайте code, code_ref и save_source:true или путь. Для исправления edit:{ref,changes} и тот же путь. Для экспорта без запуска edit:{ref,action:"export"} и новый путь.'],
+  ['catalog','библиотек пакет зависимост library package','catalog:{query:"формат"} или catalog.queries для нескольких задач, без op и inputs'],
+  ['job_ids','нескольк параллельн jobs','job_ids с wait_for any или all и wait_ms до 15000'],
+  ['load_parts','срез slice','load_parts с name, version, start, count для среза переменной. Для строк таблицы по ref используйте op table.page'],
+  ['job_id','дочит дожда дождис подожд ожидат ожидани wait stderr stdout','job_id с wait_ms или со stream и offset в байтах'],
+  ['edit','исправ правк перепис замен rerun поправ подправ измени поменя переимен rename редактир отредактир replace rewrite modify','edit.ref и changes для строк ячейки с нумерацией от 1'],
+  ['script_path','скрипт script','script_path и args для существующего файла'],
+  ['save_as','передат переда обмен переиспользоват transfer','save_as, затем load_values по имени в следующем вызове'],
+].map(([field,list,hint])=>[field,terms(list),hint]);
+const directHint=name=>({name,hint:directFields.find(([id])=>id===name)[2]});
+// A cmdlet is a single verb-noun pair. Splitting it on the dash lets "get"
+// and "content" outrank the interpreter. Do not treat indexed text as a command.
+const shellRequest=/(?:^|[\s;|])(?:[\x60"'& ]*)(?:[\w.]+\\)?(?:get|set|write|read|where|select|measure|sort|group|test|resolve|import|export|convertfrom|convertto|join|split|new|invoke|start|stop|wait|find|foreach|format|out|compare)-[a-z][a-z0-9]*(?![\w-])/u;
+const explicitShell=/(?:^|\s)(?:powershell|pwsh)(?:\.exe)?[\s:]+(?:\$[\w]+\s*=\s*)?[\x60"']?(?:[\w.]+\\)?[a-z]+-[a-z][a-z0-9]*(?![\w-])/u;
+const editWords=directFields.find(([k])=>k==='edit')[1];
+// Ignore only negated edit verbs. A positive correction elsewhere still takes precedence.
+const withoutEdit=/(^|[\s,;])(?:(?:без|не)\s+(?:правк|правок|замен|измен|исправ|перепис|поправ|редактир|отредактир)[а-я]*|(?:without|do not|don't)\s+(?:edit|rewrit|chang|modif|replac)\w*)/gu;
+function editContext(words,text){
+  const positive=text.replace(withoutEdit,'$1');
+  if(positive!==text)words=terms(positive);
+  if(!matches(editWords,words)&&!words.has('edit')&&!words.has('change'))return null;
+  const has=s=>matches(grammar(s),words)>0;
+  const sheet=has('таблиц столбц лист excel csv xls spreadsheet workbook sheet table');
+  const cell=has('ячейк cell')&&(!sheet||has('исходник выполненн запущенн native repl'));
+  const file=(has('файл file')||/\.(?:[cm]?[tj]sx?|pyw?|ps1|md|json|toml|ya?ml|html?|txt|css|cs|rs|go|java|cpp|sh)(?=$|[\s\x60"',;:])/u.test(text))&&
+    !has('pdf word docx pptx изображен картинк binary бинарн архив png jpg dll exe');
+  if(cell)return 'cell';
+  if(sheet)return null;
+  if(file)return 'file';
+  return has('исходник код code source repl')||has('строк')&&has('native')?'cell':null;
+}
+export function findHostAction(query){return fileHint(terms(query),clean(query))}
+function fileHint(words,q){
+  if(editContext(words,q)==='file')return {name:'apply_patch',hint:'Для точечной правки текстового файла проекта используйте штатный apply_patch после чтения файла. Поле edit меняет сохранённую ячейку Native.'};
+  return null;
+}
+function executionLanguage(has){
+  if(has('typescript bun'))return {name:'language',hint:'language:"bun", code и source_type:"'+(has('typescript')?'typescript':'javascript')+'"'};
+  if(has('python'))return {name:'language',hint:'language:"python" и code с исходником Python'};
+  if(has('powershell'))return {name:'language',hint:'language:"powershell" и code с исходником PowerShell'};
+  if(has('javascript node'))return {name:'code',hint:'code без language для Node REPL, вывод через nodeRepl.write'};
+  return null;
+}
+// Count the jobs or calls, not seconds, rows, prices or dates mentioned elsewhere.
+const several='(?:[2-9]|[1-9]\\d+|дв[ае]|двух|три|трех|четыре|четырех|пят[ьи]|шест[ьи]|сем[ьи]|восемь|восьми|девят[ьи]|десят[ьи]|two|three|four)';
+const countBefore=(adjective,noun)=>new RegExp('(?:^|\\s)'+several+'\\s+(?:(?:'+adjective+')[а-яa-z]*\\s+){0,3}(?:'+noun+')','u');
+const jobCount=countBefore('фонов|текущ|идущ|независим|разн|background','задач|задани|запуск|идентификатор|jobs?');
+const serviceCount=countBefore('параллельн|разн|сторонн|внешн|независим|подключен|parallel|различн','сервис|mcp|вызов|запрос|обращени|чтени|ветк|service|request|call');
+export function findField(query){
+  const q=clean(query.trim());
+  return fieldHint(q,terms(q));
+}
+function fieldHint(q,words){
+  const has=list=>matches(grammar(list),words)>0;
+  // Resolve a field by its exact name first. «Пакет» can mean a batch or a library.
+  for(const [name,,hint] of directFields)if(q===name||(name!=='edit'&&words.has(name)))return {name,hint};
+  const edit=editContext(words,q);
+  if(edit==='cell'||q.startsWith('edit.'))return directHint('edit');
+  if(edit==='file')return null;
+  // Distinguish a request to save source from a script processing records
+  // («список записей») or reading an already saved script («сохранённый»).
+  const writeSource=[...words].some(w=>/^(?:сохран(?:и(?:ть|те|м)?|я(?:ть|й(?:те)?)|ени(?:е|ем|я))|запи(?:сать|шем|ши(?:те)?|сыва(?:ть|й(?:те)?))|экспорт(?:ир(?:уй(?:те)?|овать))?|save|saving|export(?:ing)?|persist(?:ing)?)$/u.test(w))||
+    /(?:^|\s)запись\s+(?:исходного\s+)?(?:кода|исходника|скрипта)(?:\s|$)/u.test(q);
+  if(writeSource&&has('код исходник скрипт source script')&&
+     !has('форматир подсвет анализ style lint format parse итог результат лог журнал рецепт снимо таблиц архив output result log recipe snapshot table')&&
+     !/(?:не |без |without |never |don.t )(?:нужно )?(?:сохран|запис|save|export)/u.test(q))
+    return directHint('save_source');
+  if(q==='project'||has('проект project')&&has('окружен сред виртуальн venv environment node_modules интерпретатор')&&!has('индекс index'))
+    return {name:'project',hint:'Поиск — op:"help", inputs:{project:true,query:"задача"}. Для запуска передайте selection.launch и code. Для общей среды опустите project.'};
+  const asksWait=has('дожда ожидан дождис подожд wait');
+  if(asksWait&&has('задач задан запуск работ вызов job')){
+    const many=has('пакет групп нескольк параллельн списо jobs any all')||['все','всех','любого','любой','любую'].some(w=>words.has(w))||
+      jobCount.test(q);
+    if(many)return directHint('job_ids');
+  }
+  if(has('переменн массив variable array')&&has('срез диапазон slice')&&!has('таблиц table'))return directHint('load_parts');
+  if(has('сохрани запомни save')&&has('итог результат result')&&has('вызов ячейк имени cell call')&&
+     !has('файл таблиц объект снимок file table object snapshot'))return directHint('save_as');
+  if(has('инструмент tool')&&has('установлен подобра подбер найти available installed')&&!has('вызов профил')){
+    return directHint('catalog');
+  }
+  const refer=(has('индекс рецепт index recipe')||/(?:^|\s)(?:пример[а-я]*|examples?)(?:\s|$)/u.test(q))&&
+    !has('выполни запусти execute run');
+  const command=shellRequest.test(q.replace(/\b(?:read|write)-only\b/gu,' '));
+  if(!refer&&(has('командлет cmdlet')||command||explicitShell.test(q)))
+    return {name:'language',hint:'language:"powershell" и code с командлетами'};
+  if(has('запуст выполн исполн run execute')&&/\.(pyw?|ps1|ts|mjs|cjs|js)(?:\b|$)/u.test(q))
+    return {name:'script_path',hint:'script_path и args для файла. Для .js в Bun задайте language:"bun"'};
+  if(has('библиотек пакет library package')&&has('вычисл посчита используй выполн исполн run execute compute calculate')&&
+     !has('поиск подбер подобра доступн найд найти установи ищи catalog search install find available')){
+    const language=executionLanguage(has);
+    if(language)return language;
+  }
+  if(has('автомат снимок снимк отслеж загруз восстанов')&&has('переменн снимок снимк'))return null;
+  if(has('сред интерпретатор runtime')&&has('доступн провер диагностик runtime check'))return null;
+  for(const [field,set,hint] of directFields){
+    if(!matches(set,words))continue;
+    if(field==='job_ids'&&!matches(grammar('задач запуск работ фон дожда дождис job wait'),words))continue;
+    if(field==='script_path'&&has('напис генерир inline код new create'))continue;
+    if(field==='edit'||field==='load_parts')continue;
+    if(field==='save_as'&&has('mcp сервис service')&&!has('переменн языкам save_as'))continue;
+    if(field==='save_as'&&has('размерност единиц units dimensional')&&!has('переменн между сеанс вызов ячейк variable session transfer'))continue;
+    if(field==='save_as'&&!matches(grammar('язык вызов сеанс ячейк значен данн python node bun powershell'),words))continue;
+    if(field==='catalog'&&has('рецепт проект индекс зависимы recipe граф вызов задач этап шаг параллел пакетн batch'))continue;
+    if(field==='job_id'&&matches(grammar('таблиц объект строк запис document'),words))continue;
+    return {name:field,hint};
+  }
+  if(has('rg ripgrep git')&&!has('индекс рецепт')){
+    return {name:'code',hint:'Node.js, execFile с явными аргументами и shell:false. Для rg укажите каталог.'};
+  }
+  if(has('код выполн запуст исполн run execute inline')&&!has('рецепт индекс задач запуск перезапуск снимок')){
+    return executionLanguage(has);
+  }
+  return null;
+}
+// A client route is guidance only. These are neither Native operations nor tool names.
+export function findRoute(query){return routeHint(terms(query),clean(query))}
+function routeHint(words,q){
+  const has=list=>matches(grammar(list),words)>0;
+  if(!has('mcp сервис service')||has('sql duckdb индекс рецепт скан pdf docx токен расход задержк профил index recipe profile'))return null;
+  if(!has('запрос получ прочит чита чтени обращен вызов вызва вызыва узнай запросить соедини объедини fetch request call invoke read query'))return null;
+  if(has('одновременн параллельн независим зависим parallel concurrent')||serviceCount.test(q)||
+     has('нескольк разных')&&has('сервисов mcp вызов запрос')||has('code')&&has('mode'))
+    return {route:'code_mode',input:'В одной ячейке Code Mode запустите независимые чтения MCP через Promise.allSettled. Проверьте ответы, вычислите параметры следующего запроса и вызовите его там же.'};
+  return {route:'service_mcp',input:'Найдите MCP нужного сервиса, сверьте схему и вызовите его инструмент напрямую.'};
+}
+// A saved recipe is the input of a lookup, run or test. Do not interpret an
+// adjective as another instruction to write it. Only filter action tokens
+// for this group, never names or the caller's input.
+const savedDescriptor=/^(?:сохраненн|сохранен$|записанн|записан$|saved$|recorded$)/u;
+const recipeNegative=/(^|[^\p{Letter}])(?:(?:не|без)\s+(?:сохраня|сохрани|записыва|запиши|запуск|запуст|выполня|выполни)[а-я]*|(?:without|do not|don't)\s+(?:sav|run|writ|execut)[a-z]*)/gu;
+const statsWords=terms('время времени длительн задержк статистик расход затрат профил токен latency stats profile tokens');
+const callWords=terms('вызов подключен сеанс calls call connection');
+const compareRows=terms('сравн сопостав разниц отличи compare diff');
+const tableChecks=terms('уникальн повторяющ дубли пропуск недостающ полнот missing duplicate unique');
+const rowReads=terms('строк диапазон порци rows offset range');
+const sheetNames=terms('xlsx xlsm csv');
+const docReads=terms('прочт прочит извлеч извлек разобра разбер read extract');
+function parse(p){
+  if(typeof p.query!=='string'||p.query.length>256||!p.query.trim())
+    throw Error('Для поиска укажите непустую строку inputs.query длиной до 256 символов.');
+  if(p.action!=null)throw Error('Для известной операции оставьте только inputs.action.');
+  const q=clean(p.query.trim());
+  return {q,words:terms(q)};
+}
+// Validate once before taking any shortcut. When a field, a file edit or a
+// service route is decisive there is no need to rank all workbench operations.
+export function recommend(topics,p){
+  const input=parse(p);
+  if(p.topic==null){
+    const {q,words}=input;
+    const field=fieldHint(q,words);
+    if(field)return {field,operations:{}};
+    const hostTool=fileHint(words,q);
+    if(hostTool)return {hostTool,operations:{}};
+    const route=routeHint(words,q);
+    if(route)return {route,operations:{}};
+  }
+  return {operations:rank(topics,p,input)};
+}
+export function findOperations(topics,p){return rank(topics,p,parse(p))}
+function rank(topics,p,{q,words}){
+  const groupsFound=new Map(Object.entries(groupTerms).map(([k,v])=>[k,matches(v,words)]));
+  const readBytes=matches(grammar('байт bytes'),words)&&matches(grammar('объект набор object dataset'),words)&&
+    matches(grammar('возьм нужн чита прочит получ дочит диапазон range read get'),words);
+  const recipeWords=groupsFound.get('recipe')
+    ?new Set(tokens(q.replace(recipeNegative,'$1')).filter(w=>!savedDescriptor.test(w))):words;
+  const comparing=groupsFound.get('table')&&matches(compareRows,words);
+  const checking=!comparing&&groupsFound.get('table')&&matches(tableChecks,words);
+  const sheetRead=matches(sheetNames,words)&&matches(docReads,words)&&!groupsFound.get('index');
+  const rowRead=groupsFound.get('table')&&matches(rowReads,words)&&words.has('ref');
+  const stats=matches(callWords,words)&&matches(statsWords,words);
+  const candidates=[];
+  // A recipe has its own version. That word alone is not an object history request.
+  const recipeVersion=groupsFound.get('recipe')&&matches(grammar('верси version'),words)&&
+    !matches(grammar('объект набор байт object bytes dataset'),words);
+  for(const [name,description] of Object.entries(topics)){
+    const [group]=name.split('.');
+    if(p.topic!=null&&p.topic!==group)continue;
+    if(recipeVersion&&group==='object'&&p.topic==null&&!q.startsWith('object.'))continue;
+    const section=groupsFound.get(group)??0;
+    const context=group==='recipe'?recipeWords:words;
+    const intent=matches(opTerms[name],context);
+    const exact=q===name;
+    const orchestration=name==='kit'&&(
+      words.has('граф')&&matches(grammar('вызов зависим шаг'),words)||
+      words.has('code')&&words.has('mode')&&matches(grammar('пакет ячейк граф зависим batch'),words));
+    const cue=(name==='profile'&&stats)||(name==='document.read'&&sheetRead&&!comparing)||
+      (name==='table.diff'&&comparing)||
+      (name==='table.page'&&rowRead)||(name==='table.check'&&checking);
+    if(!(exact||section||intent||orchestration||cue))continue;
+    const priority=orchestration?14:readBytes&&name==='object.page'?10:
+      cue?(name==='document.read'?14:name==='table.check'?4:6):
+      (name!=='recipe.search'||section)&&matches(emphatic[name],context)?5:0;
+    if(!exact&&!cue&&section&&!intent&&name!==firstByGroup[group])continue;
+    const score=exact?1000:(section*4+intent*3+priority+(section&&intent?4:0));
+    candidates.push({name,description,score});
+  }
+  candidates.sort((a,b)=>b.score-a.score);
+  const best=candidates[0]?.score??0;
+  const result=candidates.filter(x=>x.score>=best*.5).slice(0,3);
+  if(result[0]?.score===1000)result.length=1;
+  return Object.fromEntries(result.map(x=>[x.name,x.description]));
+}

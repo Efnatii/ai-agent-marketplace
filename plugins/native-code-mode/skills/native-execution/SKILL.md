@@ -2,64 +2,56 @@
 name: native-execution
 description: >-
   Используй для локальных файлов, программ, ячеек и скриптов в Codex. Выбор среды
-  Node.js, Python, PowerShell, Bun, TypeScript, SQL и других языков. Поиск библиотек,
+  Node.js, Python, PowerShell, Bun, TypeScript, SQL и других языков. Поиск библиотек, среды проекта,
   извлечение страниц PDF, сверка документов и таблиц Excel, проверка ведомостей,
   пересчёт сметы, поиск в индексе проекта, передача данных, сохранённые рецепты,
-  правка и повтор кода, ожидание фоновых задач и чтение вывода по частям.
+  запуск с сохранением файла, правка и повтор кода, ожидание фоновых задач и чтение вывода по частям.
 ---
 
 # Inline запуск кода
 
-Локально → `mcp__native_js__js` (`native_js.js`), в `code` только исходник. Правка → `apply_patch`. `exec_command` лишь по просьбе о терминале или без Native.
+Для локальной работы вызывай `native_js.js` (в Code Mode — `tools.mcp__native_js__js`). Передай `title` до 80 знаков с действием и объектом на языке пользователя. Заголовок нужен и при ожидании, и в RAW.
 
-`title` до 80 символов. Действие и объект на языке пользователя, даже при ожидании и `raw`.
+- Сервис → его MCP. Обычные правки файлов → `apply_patch`. Терминал → по просьбе или без Native.
+- Пиши код с отступами, по действию на строку. Передавай данные через `inputs`, переиспользуй сеанс и `edit.ref` вместо повторной вставки словарей путей. Без JS-обёрток для других языков.
+- Перед выбором библиотеки или методики вызови `op:"help", inputs:{query:"задача"}`. Для нескольких задач — `inputs:{queries:["путь в графе",{query:"распаковать ZIP",language:"bun"}]}`. Для простого действия, готового `op` или проверенного импорта поиск пропусти.
+- Используй `selection`, проверь импорт, версию и результат. Если зависимости нет, сверь `proposal` и альтернативы. При пользе и разрешении [установи](../native-install/SKILL.md) через `catalog.manager` и `script_path`. Не исполняй метаданные.
+- Если нужен пакет проекта, добавь к поиску `inputs.project:true` или путь проекта. Передай поля `selection.launch` вместе с `code` и проверь путь импорта. Без `project` запуск в общей среде.
 
-До сложного кода и выбора методики — `op:"help"`, `inputs:{query:"задача"}`. Если задан язык, укажи `inputs.language`. Несколько задач → `inputs:{queries:["путь в графе",{query:"распаковать ZIP",language:"bun"}]}`. Проверь `results` по порядку. Простое действие, проверенный импорт или готовый `op` → сразу.
+## Среды и повтор
 
-Python → openpyxl, NetworkX, Pint, Shapely, RapidFuzz. PowerShell → ImportExcel. Node → papaparse. Bun → decimal.js. ZIP → fflate, кодировки → iconv-lite. В Node и Bun — `await import("имя")`, сверяй `usage`.
+Граф → Python с NetworkX, точные суммы → Node.js с decimal.js, командлеты → PowerShell, TypeScript → Bun. В Node и Bun используй `await import("имя")`. Для `rg` и Git — `execFile` с аргументами и `shell:false`.
 
 - PowerShell → `{"title":"Узнать версию модуля","language":"powershell","code":"Get-Module -ListAvailable Pester"}`
 - Python → `{"title":"Проверить граф","language":"python","code":"import networkx as nx\nprint(nx.__version__)"}`
-- TypeScript → `{"title":"Проверить цену","language":"bun","source_type":"typescript","code":"const p: number=6;console.log(p*2)"}`. JavaScript в Bun — без `source_type`.
-- Node.js → `{"title":"Узнать папку","code":"nodeRepl.write(nodeRepl.cwd)"}`.
-- Файл → `{"title":"Сверить май","script_path":"audit.py","args":["за май","5"]}`. Без `code`.
-
-`language:"auto"` для явной первой команды. Не оборачивай языки в JS. Сервис → его MCP.
+- TypeScript → `{"title":"Проверить цену","language":"bun","source_type":"typescript","code":"const p: number = 6;\nconsole.log(p * 2)"}`. JS в Bun — без `source_type`.
+- Node.js → `{"title":"Узнать папку","code":"nodeRepl.write(nodeRepl.cwd)"}`
+- SQL → `language:"sql"` и `inputs.tables`. Другие среды → `c`, `cpp`, `csharp`, `rust`, `r`, `julia`, `matlab`, `octave`, `lua`, `wasm`. Проверь `op:"doctor"`.
+- Готовый файл → `script_path:"audit.py", args:["за май"]` без `code`.
+- Новый скрипт → запусти `code` с `code_ref:"calc", save_source:"tools/calc.py"`. Для правки и запуска укажи `edit:{ref:"calc",changes:[{start:2,text:"print(q * 8)"}]}` и тот же `save_source`. Номер строки исходный. Проверь эффекты до повтора, `source_file.ok` отдельно от запуска. [История и откат](references/edits.md).
 
 ## Выбор операции
 
-Проверь `selection`, импорт и версию. Нет модуля → поиск по формату. `proposal` → [установи](../native-install/SKILL.md) через `catalog.manager` и `script_path` при пользе и разрешении. Сверь `field`, `hostTool`, `route`. `catalog`, `job_id`, `edit`, `script_path` наверху.
+Передай `op` и словарь `inputs`. Поля `catalog`, `job_id`, `edit`, `script_path` относятся к верхнему уровню. Сверяй `field`, `hostTool`, `route`.
 
-| Задача | Что вызвать |
+| Задача | Операции |
 |---|---|
-| Ключи, дубли, единицы | `op:"table.diff"` с `before,after,key`, `table.check` с `source,key,expected,sums`, выборка → `query` |
+| Ключи, дубли, единицы | `table.diff` с `before,after,key`, `table.check` с `source,key,expected,sums`, выборка → `query` |
 | Страница таблицы | `table.page` с `ref,start,limit` |
-| PDF, редакции, качество извлечения | `document.read`, `document.diff`, `document.verify`. Для правки см. профильный навык |
-| Ведомость и связи | `engineering.check`, на свежем индексе `index.search`, `index.source`, `index.impact` |
-| Итог, пересчёт, источник | `calc.total`, `calc.update`, `object.trace` |
-| Повторить расчёт | `recipe.search`, `recipe.plan`, `recipe.resume` |
-| Затраты сеанса | `op:"profile"` без кода и параметров |
-
-Пример для двух строк с нулевой суммой — `expected:2,sums:{amount:0}`. Сверь `ok` и `issues`.
-
-## Среда
-
-- SQL → `language:"sql"` и `inputs.tables`. Другие среды → `c`, `cpp`, `csharp`, `rust`, `r`, `julia`, `matlab`, `octave`, `lua`, `wasm`. Проверь `op:"doctor"`. Для `rg` в Node используй `execFile`, `shell:false`, явные аргументы, проверь код выхода.
-- `catalog:{query:"OCR"}` без `op` → `structuredContent.items`, `catalog:{queries:["xlsx","скан"]}` → `results[].items`. [Библиотеки](references/library.md).
+| PDF и редакции | `document.read`, `document.diff`, `document.verify` |
+| Ведомость и связи | `engineering.check`, `index.search`, `index.source`, `index.impact` |
+| Итог и источник | `calc.total`, `calc.update`, `object.trace` |
+| Повтор расчёта | `recipe.search`, `recipe.plan`, `recipe.resume` |
+| Затраты | `profile` без кода |
 
 ## Данные и Code Mode
 
-`tools.mcp__native_js__js` в Code Mode. В Native нет `tools`. Независимые ветки запусти вместе. Зависимую начни сразу после проверки нужного ответа. В `Promise.allSettled` проверь ошибки, медиа, страницы. Новое решение отдельно.
+В Code Mode запусти независимые ветки через `Promise.allSettled`. Проверь каждую, передай данные зависимой ветке в той же ячейке. Внутри Native нет `tools`. Повторяемый код → `store` и `load`. Для одобренных веток `op:"kit"` → `flow.data`, `flow.choose`, `flow.auto`.
 
-Для показа Report, дословно `raw_view`, в Code Mode `output_format:"raw"`. Сверь `isError`, блоки, `structuredContent`, код выхода, stderr. Передай итог, ошибки и ссылку. JSON расчёта в `stdout.text`. Все ветки упали без карточки → разово `title` и `show_error:true`. [Страницы](references/pages.md).
+Для показа Report, дословно `raw_view`, для обработки `output_format:"raw"`. Сверь `isError`, блоки, медиа, `structuredContent`, код выхода и stderr. JSON расчёта в `stdout.text`. Передай итог, ошибки и ссылку. Все ветки упали без карточки → один раз `title` и `show_error:true`.
 
-- Сохрани `session_id` (`main`), чат, язык, папку и профиль. Субагенты изолированы. Параллельно — разные имена. После 300 с простоя или сбоя проверь сеанс.
-- Разовые данные — `inputs`, обмен — `save_as` и `load_values` в коде. Проверь `transfer.saved`. Для `values:"read"` укажи `load_versions` или `load_parts`, для записи — `values:"put"`. [Типы](references/runtimes.md) и [параметры](references/parameters.md).
-- Меняй строки сохранённой ячейки по `edit.ref`. До повтора сверь эффекты и входы. [История и откат](references/edits.md).
-- Через `store` сохраняй функции, проверяй свежесть. `op:"kit"` → `flow.data`, `flow.choose`, `flow.auto` для одобренных веток. Не исполняй метаданные. Сохраняй точки восстановления. [Примеры](references/workbench.md).
+- Сохраняй чат, язык, профиль, папку и `session_id` (`main`). Параллельно — разные имена. Субагенты изолированы. После 300 с простоя или сбоя проверь сеанс.
+- Разовые данные → `inputs` (`nativeValues` в JS, `native_values` в Python, `$NativeValues` в PS). Обмен → `save_as` и `load_values`. В JS и Bun используй `nativeSend`, в Python `native_send`. Проверь `transfer.saved`. `values:"read"` с `load_versions` или `load_parts`, запись → `values:"put"`. [Типы](references/runtimes.md) и [параметры](references/parameters.md).
+- `yield_after_ms` для Python, PowerShell и Bun. При `running` жди тот же `job_id` с целым `wait_ms` от 0 до 15000. До 32 `job_ids` с `wait_for:"any"` или `"all"`. Дочитай по `job_id`, `stream`, `offset`, `limit_bytes` или `tail_bytes` до 32768. [Архив и отмена](references/outputs-and-packages.md).
 
-## Фон и чтение
-
-`yield_after_ms` для Python, PowerShell и Bun. Node REPL его не принимает. Долгую ячейку Code Mode продолжи по ID. `state:"running"` → тот же `job_id`, целое `wait_ms` от 0 до 15000. До 32 `job_ids` с `wait_for:"any"` или `"all"`. Проверь каждый итог. Дочитай через `job_id`, `stream`, `offset`, `limit_bytes` или `tail_bytes` до 32768. [Архив и отмена](references/outputs-and-packages.md).
-
-[Руководство](references/guide.md) · [Виджет](references/presentation.md) · [Клиенты MCP](references/sdk.md)
+[Примеры](references/workbench.md) · [Библиотеки](references/library.md) · [Страницы](references/pages.md) · [Виджет](references/presentation.md) · [Клиенты MCP](references/sdk.md) · [Руководство](references/guide.md)

@@ -1,0 +1,294 @@
+{
+  "inventory": "31543e481d0bc22e7dfc5372f907448ef52aca6cda235d91a90ab93e174eb197",
+  "scenarios": {
+    "automatic": {
+      "cli": "354298e06c4272b6e5413bfd0554bc8f35e7862bc0dabe432909948964751beb",
+      "version": "1.0.38",
+      "calls": 15,
+      "inference": false,
+      "shell": 0,
+      "accepted": true,
+      "unchanged": true,
+      "harness": "cf2aa3c8d112cb6ef94688f1711e716d4e98487266cdd010eaa163c8c289f9e5",
+      "test": "49aee45b13659a54e741873ae94474008b3fef212aaf4b4ade8e384e0dde135f",
+      "speed": "standard",
+      "testFile": "auto138.py",
+      "ids": [
+        "explicit-auto",
+        "auto-inline",
+        "implicit",
+        "ts-alias",
+        "no-implicit-string-exec",
+        "ambiguous-refused",
+        "actual-dispatch",
+        "no-wrapper"
+      ],
+      "checked": 8,
+      "receipt": "cc41eac221a2ca24c4c1530e71d74a022e85944aae97c01c0ded43bee5807977"
+    },
+    "locked": {
+      "cli": "354298e06c4272b6e5413bfd0554bc8f35e7862bc0dabe432909948964751beb",
+      "version": "1.0.38",
+      "calls": 78,
+      "inference": false,
+      "shell": 0,
+      "accepted": true,
+      "unchanged": true,
+      "harness": "cf2aa3c8d112cb6ef94688f1711e716d4e98487266cdd010eaa163c8c289f9e5",
+      "test": "7061d1445bb96b86c27b9dc692f278e5ef66069fde19865885e3e2e26fdff3c4",
+      "speed": "standard",
+      "testFile": "known_packages138.py",
+      "ids": [
+        "no-matching-library-before-install",
+        "matching-helper",
+        "wrong-bytes-blocked",
+        "no-launch-for-mismatch",
+        "ready-node",
+        "manager-runs-node",
+        "lock-cleared-node",
+        "ready-bun",
+        "manager-runs-bun",
+        "lock-cleared-bun",
+        "ready-python",
+        "manager-runs-python",
+        "lock-cleared-python",
+        "ready-powershell",
+        "manager-runs-powershell",
+        "lock-cleared-powershell",
+        "same-session-catalog",
+        "reconnected-catalog",
+        "transitive-xml-dependency",
+        "fresh-versions",
+        "fresh-imports-node",
+        "fresh-imports-bun",
+        "fresh-imports-python",
+        "fresh-imports-powershell",
+        "fresh-reuse-node",
+        "fresh-reuse-bun",
+        "fresh-reuse-python",
+        "fresh-reuse-powershell",
+        "fresh-node-export",
+        "fresh-local-path-bun",
+        "fresh-local-path-python",
+        "fresh-local-path-powershell",
+        "reconnected-versions",
+        "reconnected-imports-node",
+        "reconnected-imports-bun",
+        "reconnected-imports-python",
+        "reconnected-imports-powershell",
+        "reconnected-reuse-node",
+        "reconnected-reuse-bun",
+        "reconnected-reuse-python",
+        "reconnected-reuse-powershell",
+        "reconnected-node-export",
+        "reconnected-local-path-bun",
+        "reconnected-local-path-python",
+        "reconnected-local-path-powershell",
+        "node-pinned",
+        "matched-locked-packages"
+      ],
+      "checked": 47,
+      "receipt": "bc53e11195554ef40f331c81af5cff21e881010b713995ef74ef838763d8bdb7",
+      "packages": {
+        "ImportExcel": {
+          "version": "7.8.10",
+          "language": "powershell",
+          "sha256": "d8a1d79dc8cf10c0eea30b68b70459b3fb4cac0042fb756fcb23890671857e4c"
+        },
+        "decimal.js": {
+          "version": "10.6.0",
+          "language": "bun",
+          "sha256": "433210122e8149972f64054c54b0ce0872e5f15a3c5835aab57ff1a8e6d071b1"
+        },
+        "et-xmlfile": {
+          "version": "2.0.0",
+          "language": "python",
+          "sha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa"
+        },
+        "openpyxl": {
+          "version": "3.1.5",
+          "language": "python",
+          "sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2"
+        },
+        "papaparse": {
+          "version": "5.7.2",
+          "language": "node",
+          "sha256": "06fa9b00eee7d9f606dcf1e2c1b3b3def321688f590191323b7fb96e7170241f"
+        }
+      }
+    },
+    "novel": {
+      "cli": "354298e06c4272b6e5413bfd0554bc8f35e7862bc0dabe432909948964751beb",
+      "version": "1.0.38",
+      "calls": 54,
+      "inference": false,
+      "shell": 0,
+      "accepted": true,
+      "unchanged": true,
+      "harness": "cf2aa3c8d112cb6ef94688f1711e716d4e98487266cdd010eaa163c8c289f9e5",
+      "test": "b47200c54b1a9c40fd8573b5d059eeaa83071f53623536a170c57a051e9ada45",
+      "speed": "standard",
+      "testFile": "new_packages138.py",
+      "ids": [
+        "fresh-names",
+        "before",
+        "add-node",
+        "add-bun",
+        "add-python",
+        "add-powershell",
+        "warm-node",
+        "warm-bun",
+        "warm-python",
+        "warm-powershell",
+        "workspace-results",
+        "desktop-node",
+        "desktop-bun",
+        "desktop-python",
+        "desktop-powershell",
+        "desktop-results",
+        "model-lookups",
+        "dispatch",
+        "branches",
+        "stale",
+        "reconnected-node",
+        "reconnected-bun",
+        "reconnected-python",
+        "reconnected-powershell",
+        "read-only-results"
+      ],
+      "checked": 25,
+      "receipt": "a0f20e5853c111cdf5f0cd81b02d8ee71b48efd09b6b4db8bea5dc83c472495b",
+      "modules": 4,
+      "restrictedImports": {
+        "workspace": {
+          "observed": "PSSecurityException,SecurityException",
+          "imported": false
+        },
+        "read-only": {
+          "observed": "PSSecurityException,SecurityException",
+          "imported": false
+        }
+      },
+      "bunImports": {
+        "workspace": {
+          "observed": "31",
+          "imported": true
+        },
+        "read-only": {
+          "observed": "EPERM: unresolved",
+          "imported": false
+        }
+      }
+    },
+    "program": {
+      "cli": "354298e06c4272b6e5413bfd0554bc8f35e7862bc0dabe432909948964751beb",
+      "version": "1.0.38",
+      "calls": 16,
+      "inference": false,
+      "shell": 0,
+      "accepted": true,
+      "unchanged": true,
+      "harness": "cf2aa3c8d112cb6ef94688f1711e716d4e98487266cdd010eaa163c8c289f9e5",
+      "test": "40b08dafed2ca35483d6e665a9168aca7462f2711da45112b41541b0efc72879",
+      "speed": "standard",
+      "testFile": "cli_lifecycle138.py",
+      "ids": [
+        "empty",
+        "before",
+        "install-1.0.0",
+        "found-1.0.0",
+        "result-1.0.0",
+        "install-2.0.0",
+        "found-2.0.0",
+        "result-2.0.0",
+        "uninstall",
+        "removed",
+        "reopened"
+      ],
+      "checked": 11,
+      "receipt": "0105dab4050a8f9fdb4241f34567d2187b9ca19d612b871a534f8b1704d4e3a8"
+    },
+    "combined": {
+      "cli": "354298e06c4272b6e5413bfd0554bc8f35e7862bc0dabe432909948964751beb",
+      "version": "1.0.38",
+      "calls": 2,
+      "inference": false,
+      "shell": 0,
+      "accepted": true,
+      "unchanged": true,
+      "harness": "cf2aa3c8d112cb6ef94688f1711e716d4e98487266cdd010eaa163c8c289f9e5",
+      "test": "6d94ec0b934ae19659389327725cf69d6ccfbefe72c981e6326a16e74bec90e2",
+      "speed": "standard",
+      "testFile": "batch138.py",
+      "ids": [
+        "match-0",
+        "one-request-0",
+        "ordered-0",
+        "match-1",
+        "one-request-1",
+        "ordered-1"
+      ],
+      "checked": 6,
+      "receipt": "ac42ab83b75e65ec8853966db06775449aa3a7f25d70650fc0400636079a98b7",
+      "sizes": [
+        12,
+        12
+      ]
+    }
+  },
+  "transaction": [
+    {
+      "action": "start",
+      "version": "1.0.37",
+      "engine": "native-51caf9b30cba8a75",
+      "sourceHash": "9d8941398a2f80feba643adb39ec75edf20d5c2b2e0d1a1c31b614a01089509b",
+      "verified": 180,
+      "registered": 1
+    },
+    {
+      "action": "upgrade",
+      "version": "1.0.38",
+      "engine": "native-d64c5ccca751343f",
+      "sourceHash": "31543e481d0bc22e7dfc5372f907448ef52aca6cda235d91a90ab93e174eb197",
+      "verified": 186,
+      "registered": 1
+    },
+    {
+      "action": "idempotence",
+      "version": "1.0.38",
+      "engine": "native-d64c5ccca751343f",
+      "sourceHash": "31543e481d0bc22e7dfc5372f907448ef52aca6cda235d91a90ab93e174eb197",
+      "verified": 186,
+      "registered": 1
+    },
+    {
+      "action": "rollback",
+      "version": "1.0.37",
+      "engine": "native-51caf9b30cba8a75",
+      "sourceHash": "9d8941398a2f80feba643adb39ec75edf20d5c2b2e0d1a1c31b614a01089509b",
+      "verified": 180,
+      "registered": 1
+    },
+    {
+      "action": "candidate",
+      "version": "1.0.38",
+      "engine": "native-d64c5ccca751343f",
+      "sourceHash": "31543e481d0bc22e7dfc5372f907448ef52aca6cda235d91a90ab93e174eb197",
+      "verified": 186,
+      "registered": 1
+    }
+  ],
+  "setup": {
+    "kept": true,
+    "missingPair": true,
+    "partial": true,
+    "absolute": true,
+    "relativeIgnored": true,
+    "refusal": true,
+    "repairScope": true,
+    "unregistered": true,
+    "configured": true,
+    "explicit": true
+  },
+  "setupTest": "18abbbd9593bd6e02732ab881ee6af60b7cce3e21888cfa50fb934af37c06452"
+}

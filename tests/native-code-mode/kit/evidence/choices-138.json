@@ -1,0 +1,1943 @@
+{
+  "inventory": "31543e481d0bc22e7dfc5372f907448ef52aca6cda235d91a90ab93e174eb197",
+  "previous": "9d8941398a2f80feba643adb39ec75edf20d5c2b2e0d1a1c31b614a01089509b",
+  "changes": {
+    "version": "1.0.38",
+    "inventory": "31543e481d0bc22e7dfc5372f907448ef52aca6cda235d91a90ab93e174eb197",
+    "engine": "native-d64c5ccca751343f",
+    "changed": [
+      ".codex-plugin/plugin.json",
+      "README.md",
+      "agent.mjs",
+      "native-archive-view-ui.js",
+      "native-bun-session.mjs",
+      "native-code-mode-link-ui.js",
+      "native-execution.mjs",
+      "native-help-list.mjs",
+      "native-inline-routing.mjs",
+      "native-language-sessions.mjs",
+      "native-node-pool.mjs",
+      "native-node-receipt-kernel.mjs",
+      "native-node-script-session.mjs",
+      "native-node-supervisor.mjs",
+      "native-operation-help.mjs",
+      "native-package-catalog.mjs",
+      "native-powershell-session.ps1",
+      "native-python-session.py",
+      "native-raw-view.html",
+      "native-raw-view.mjs",
+      "native-repl-bridge.mjs",
+      "native-repl-presentation.mjs",
+      "native-source-edits.mjs",
+      "native-startup.mjs",
+      "native-task-choices.mjs",
+      "native-value-codec.mjs",
+      "native-workbench.mjs",
+      "native_lab/__init__.py",
+      "plugin.json",
+      "prepare.py",
+      "server.mjs",
+      "skills/native-edit/SKILL.md",
+      "skills/native-env/SKILL.md",
+      "skills/native-execution/SKILL.md",
+      "skills/native-execution/references/edits.md",
+      "skills/native-execution/references/presentation.md",
+      "skills/native-execution/references/workbench.md",
+      "skills/native-export/SKILL.md",
+      "skills/native-find/SKILL.md",
+      "skills/native-install/SKILL.md",
+      "skills/native-link/SKILL.md",
+      "skills/native-mod/SKILL.md"
+    ],
+    "addition": [
+      "native-project-inspect.mjs",
+      "native-project-probe.mjs",
+      "native-project.mjs",
+      "native-save-source-probe.mjs",
+      "native-save-source.mjs",
+      "native-search-language.mjs",
+      "native-widget-client-b17e087e1474601c5a2ff0521e8ed73880891d09226d0ad312bb5a59408a08e1.js"
+    ],
+    "dropped": [
+      "native-widget-client-7b375f8205f11c513948f29ff8a06b81657881d3b757a632b5ba21dd312b0932.js"
+    ],
+    "unchanged": 137,
+    "files": 186,
+    "previous": "9d8941398a2f80feba643adb39ec75edf20d5c2b2e0d1a1c31b614a01089509b"
+  },
+  "checks": {
+    "saveFinal": {
+      "names": [
+        "node",
+        "powershell",
+        "typescript",
+        "bun",
+        "python",
+        "edit",
+        "same",
+        "conflict",
+        "export",
+        "background",
+        "error-python",
+        "error-node",
+        "error-powershell",
+        "error-bun",
+        "invalid0",
+        "invalid1",
+        "invalid2",
+        "invalid3",
+        "invalid4",
+        "invalid5",
+        "invalid6",
+        "invalid7",
+        "report",
+        "conflict-node-raw",
+        "conflict-node-report",
+        "conflict-node-raw_view",
+        "edit-typescript",
+        "large-report",
+        "failure-reference",
+        "fix-error"
+      ],
+      "checked": 30,
+      "file": "aed2ff1d76b50db61e8aa593f117248939068381651f0a70549147b3489d99e3",
+      "cli": "354298e06c4272b6e5413bfd0554bc8f35e7862bc0dabe432909948964751beb",
+      "test": "af9f5a1f9789943d482db18f66d668c4811939b4a31b287407a0b518bbd7d10f"
+    },
+    "saveRestrictedFinal": {
+      "names": [
+        "node",
+        "powershell",
+        "typescript",
+        "bun",
+        "python",
+        "edit",
+        "same",
+        "conflict",
+        "export",
+        "background",
+        "error-python",
+        "error-node",
+        "error-powershell",
+        "error-bun",
+        "invalid0",
+        "invalid1",
+        "invalid2",
+        "invalid3",
+        "invalid4",
+        "invalid5",
+        "invalid6",
+        "invalid7",
+        "report",
+        "conflict-node-raw",
+        "conflict-node-report",
+        "conflict-node-raw_view",
+        "edit-typescript",
+        "large-report",
+        "failure-reference",
+        "fix-error",
+        "sandbox"
+      ],
+      "checked": 31,
+      "file": "9ffb4e4e6db71abed8180aedb5f29ceab3afbe040d52a7561f787c950426ec8d",
+      "cli": "354298e06c4272b6e5413bfd0554bc8f35e7862bc0dabe432909948964751beb",
+      "test": "af9f5a1f9789943d482db18f66d668c4811939b4a31b287407a0b518bbd7d10f"
+    },
+    "saveOther": {
+      "names": [
+        "sql",
+        "csharp",
+        "c",
+        "cpp",
+        "rust",
+        "lua",
+        "wasm",
+        "r",
+        "julia",
+        "octave",
+        "matlab"
+      ],
+      "checked": 11,
+      "file": "862938ee8c9e0d10af377a94362c1dbff171b72538208ac774132d78d09b27cd",
+      "cli": "354298e06c4272b6e5413bfd0554bc8f35e7862bc0dabe432909948964751beb",
+      "test": "af9f5a1f9789943d482db18f66d668c4811939b4a31b287407a0b518bbd7d10f"
+    },
+    "projectFinal": {
+      "names": [
+        "lookup1",
+        "load1",
+        "lookup2",
+        "load2",
+        "implicit",
+        "baseLookup",
+        "recall1",
+        "script1",
+        "recall2",
+        "script2",
+        "shared",
+        "validation"
+      ],
+      "checked": 12,
+      "file": "ecd3bd3451f5178a558f00696c9c4f31bfbfa1d68ec22fed007d35b630e3fa74",
+      "cli": "354298e06c4272b6e5413bfd0554bc8f35e7862bc0dabe432909948964751beb",
+      "test": "eee9a93c6a35f6f8199c947afcdb6bb9b4774df8e463757474ca03a67b6a26a3"
+    },
+    "projectLimitedFinal": {
+      "names": [
+        "lookup1",
+        "load1",
+        "denied-module-1",
+        "denied-ps1-1",
+        "lookup2",
+        "load2",
+        "denied-module-2",
+        "denied-ps1-2",
+        "implicit",
+        "baseLookup",
+        "recall1",
+        "script1",
+        "recall2",
+        "script2",
+        "shared",
+        "validation"
+      ],
+      "checked": 16,
+      "file": "3b5dc6a4868aa7b7682646cd15162c32e119ea29f3963c8567240ba04e5318b2",
+      "cli": "354298e06c4272b6e5413bfd0554bc8f35e7862bc0dabe432909948964751beb",
+      "test": "eee9a93c6a35f6f8199c947afcdb6bb9b4774df8e463757474ca03a67b6a26a3"
+    },
+    "inputsFinal": {
+      "names": [
+        "01-node-1",
+        "02-python-1",
+        "03-bun-1",
+        "04-powershell-1",
+        "05-node-1",
+        "06-python-1",
+        "07-bun-1",
+        "08-powershell-1",
+        "09-node-2",
+        "10-python-2",
+        "11-bun-2",
+        "12-powershell-2",
+        "13-node-3",
+        "14-python-3",
+        "15-bun-3",
+        "16-powershell-3",
+        "17-node-4",
+        "18-python-4",
+        "19-bun-4",
+        "20-powershell-4"
+      ],
+      "checked": 20,
+      "file": "4b6453b0737de28c385623f5ea19a8fb778ab0c507e6f4a9e06d251bb5fb89df",
+      "cli": "354298e06c4272b6e5413bfd0554bc8f35e7862bc0dabe432909948964751beb",
+      "test": "8666a51ac2e67c68a00fa8c4506e52052989a949c551d123d2954337b48599ec"
+    }
+  },
+  "search": {
+    "main": {
+      "old": {
+        "requests": 64,
+        "hits": 35,
+        "controls": 15,
+        "undesired": 0,
+        "rows": [
+          {
+            "id": 0,
+            "ok": false,
+            "kind": "none",
+            "batchMs": 293.47970000000004
+          },
+          {
+            "id": 1,
+            "ok": true,
+            "kind": "library",
+            "actual": "networkx",
+            "runtime": "python",
+            "version": "3.7"
+          },
+          {
+            "id": 2,
+            "ok": false,
+            "kind": "none"
+          },
+          {
+            "id": 3,
+            "ok": false,
+            "kind": "none"
+          },
+          {
+            "id": 4,
+            "ok": false,
+            "kind": "none",
+            "actual": "catalog"
+          },
+          {
+            "id": 5,
+            "ok": true,
+            "kind": "library",
+            "actual": "rapidfuzz",
+            "runtime": "python",
+            "version": "4.0.1"
+          },
+          {
+            "id": 6,
+            "ok": true,
+            "kind": "library",
+            "actual": "rapidfuzz",
+            "runtime": "python",
+            "version": "4.0.1"
+          },
+          {
+            "id": 7,
+            "ok": true,
+            "kind": "library",
+            "actual": "openpyxl",
+            "runtime": "python",
+            "version": "3.1.5"
+          },
+          {
+            "id": 8,
+            "ok": false,
+            "kind": "none"
+          },
+          {
+            "id": 9,
+            "ok": false,
+            "kind": "none"
+          },
+          {
+            "id": 10,
+            "ok": false,
+            "kind": "library",
+            "actual": "pdfplumber",
+            "runtime": "python",
+            "version": "0.11.11",
+            "batchMs": 45.57400000000001
+          },
+          {
+            "id": 11,
+            "ok": true,
+            "kind": "library",
+            "actual": "shapely",
+            "runtime": "python",
+            "version": "2.2.0"
+          },
+          {
+            "id": 12,
+            "ok": true,
+            "kind": "library",
+            "actual": "ezdxf",
+            "runtime": "python",
+            "version": "1.4.5"
+          },
+          {
+            "id": 13,
+            "ok": true,
+            "kind": "library",
+            "actual": "ifcopenshell",
+            "runtime": "python",
+            "version": "0.9.0.post1"
+          },
+          {
+            "id": 14,
+            "ok": true,
+            "kind": "library",
+            "actual": "kiutils",
+            "runtime": "python",
+            "version": "1.4.8"
+          },
+          {
+            "id": 15,
+            "ok": true,
+            "kind": "library",
+            "actual": "cantools",
+            "runtime": "python",
+            "version": "46.0.0"
+          },
+          {
+            "id": 16,
+            "ok": true,
+            "kind": "library",
+            "actual": "pymodbus",
+            "runtime": "python",
+            "version": "3.17.0"
+          },
+          {
+            "id": 17,
+            "ok": true,
+            "kind": "library",
+            "actual": "nptdms",
+            "runtime": "python",
+            "version": "1.14.0"
+          },
+          {
+            "id": 18,
+            "ok": true,
+            "kind": "library",
+            "actual": "scikit-rf",
+            "runtime": "python",
+            "version": "2.3.0"
+          },
+          {
+            "id": 19,
+            "ok": true,
+            "kind": "library",
+            "actual": "scipy",
+            "runtime": "python",
+            "version": "1.18.1"
+          },
+          {
+            "id": 20,
+            "ok": true,
+            "kind": "library",
+            "actual": "sympy",
+            "runtime": "python",
+            "version": "1.14.0",
+            "batchMs": 34.41399999999999
+          },
+          {
+            "id": 21,
+            "ok": true,
+            "kind": "library",
+            "actual": "uncertainties",
+            "runtime": "python",
+            "version": "3.2.3"
+          },
+          {
+            "id": 22,
+            "ok": true,
+            "kind": "library",
+            "actual": "jsonschema",
+            "runtime": "python",
+            "version": "4.26.0"
+          },
+          {
+            "id": 23,
+            "ok": true,
+            "kind": "library",
+            "actual": "pyyaml",
+            "runtime": "python",
+            "version": "6.0.5"
+          },
+          {
+            "id": 24,
+            "ok": false,
+            "kind": "runtime",
+            "runtime": "python"
+          },
+          {
+            "id": 25,
+            "ok": false,
+            "kind": "runtime",
+            "runtime": "python"
+          },
+          {
+            "id": 26,
+            "ok": false,
+            "kind": "none",
+            "actual": "script_path"
+          },
+          {
+            "id": 27,
+            "ok": false,
+            "kind": "runtime",
+            "runtime": "powershell"
+          },
+          {
+            "id": 28,
+            "ok": true,
+            "kind": "library",
+            "actual": "importexcel",
+            "runtime": "powershell",
+            "version": "7.8.10"
+          },
+          {
+            "id": 29,
+            "ok": false,
+            "kind": "runtime",
+            "runtime": "powershell"
+          },
+          {
+            "id": 30,
+            "ok": true,
+            "kind": "library",
+            "actual": "psini",
+            "runtime": "powershell",
+            "version": "4.1.0",
+            "batchMs": 23.470899999999972
+          },
+          {
+            "id": 31,
+            "ok": true,
+            "kind": "library",
+            "actual": "powerhtml",
+            "runtime": "powershell",
+            "version": "0.2.0"
+          },
+          {
+            "id": 32,
+            "ok": false,
+            "kind": "runtime",
+            "runtime": "powershell"
+          },
+          {
+            "id": 33,
+            "ok": false,
+            "kind": "none",
+            "actual": "job_ids"
+          },
+          {
+            "id": 34,
+            "ok": true,
+            "kind": "library",
+            "actual": "iconv-lite",
+            "runtime": "node",
+            "version": "0.7.3"
+          },
+          {
+            "id": 35,
+            "ok": true,
+            "kind": "library",
+            "actual": "ajv",
+            "runtime": "node",
+            "version": "8.20.0"
+          },
+          {
+            "id": 36,
+            "ok": true,
+            "kind": "library",
+            "actual": "papaparse",
+            "runtime": "node",
+            "version": "5.7.2"
+          },
+          {
+            "id": 37,
+            "ok": true,
+            "kind": "library",
+            "actual": "@babel/parser",
+            "runtime": "node",
+            "version": "8.1.9"
+          },
+          {
+            "id": 38,
+            "ok": true,
+            "kind": "library",
+            "actual": "pngjs",
+            "runtime": "node",
+            "version": "7.0.0"
+          },
+          {
+            "id": 39,
+            "ok": true,
+            "kind": "library",
+            "actual": "pixelmatch",
+            "runtime": "node",
+            "version": "8.0.0"
+          },
+          {
+            "id": 40,
+            "ok": true,
+            "kind": "library",
+            "actual": "smol-toml",
+            "runtime": "node",
+            "version": "1.9.1",
+            "batchMs": 32.521199999999965
+          },
+          {
+            "id": 41,
+            "ok": true,
+            "kind": "library",
+            "actual": "fast-xml-parser",
+            "runtime": "node",
+            "version": "5.12.2"
+          },
+          {
+            "id": 42,
+            "ok": false,
+            "kind": "runtime",
+            "runtime": "node"
+          },
+          {
+            "id": 43,
+            "ok": false,
+            "kind": "runtime",
+            "runtime": "bun"
+          },
+          {
+            "id": 44,
+            "ok": true,
+            "kind": "library",
+            "actual": "decimal.js",
+            "runtime": "bun",
+            "version": "10.6.0"
+          },
+          {
+            "id": 45,
+            "ok": true,
+            "kind": "library",
+            "actual": "fast-fuzzy",
+            "runtime": "bun",
+            "version": "1.12.0"
+          },
+          {
+            "id": 46,
+            "ok": true,
+            "kind": "library",
+            "actual": "qrcode",
+            "runtime": "bun",
+            "version": "1.5.4"
+          },
+          {
+            "id": 47,
+            "ok": false,
+            "kind": "none"
+          },
+          {
+            "id": 48,
+            "ok": false,
+            "kind": "none",
+            "actual": "catalog"
+          },
+          {
+            "id": 49,
+            "ok": true,
+            "kind": "library",
+            "actual": "markdown-it",
+            "runtime": "bun",
+            "version": "15.2.1"
+          },
+          {
+            "id": 50,
+            "ok": true,
+            "kind": "library",
+            "actual": "yaml",
+            "runtime": "bun",
+            "version": "2.9.1",
+            "batchMs": 50.902499999999975
+          },
+          {
+            "id": 51,
+            "ok": false,
+            "kind": "runtime",
+            "runtime": "bun"
+          },
+          {
+            "id": 52,
+            "ok": false,
+            "kind": "runtime",
+            "runtime": "bun"
+          },
+          {
+            "id": 53,
+            "ok": false,
+            "kind": "none"
+          },
+          {
+            "id": 54,
+            "ok": false,
+            "kind": "none"
+          },
+          {
+            "id": 55,
+            "ok": false,
+            "kind": "none"
+          },
+          {
+            "id": 56,
+            "ok": false,
+            "kind": "none"
+          },
+          {
+            "id": 57,
+            "ok": false,
+            "kind": "runtime",
+            "runtime": "bun"
+          },
+          {
+            "id": 58,
+            "ok": false,
+            "kind": "runtime",
+            "runtime": "node"
+          },
+          {
+            "id": 59,
+            "ok": false,
+            "kind": "none"
+          },
+          {
+            "id": 60,
+            "ok": false,
+            "kind": "none",
+            "batchMs": 44.305900000000065
+          },
+          {
+            "id": 61,
+            "ok": true,
+            "kind": "library",
+            "actual": "networkx",
+            "runtime": "python",
+            "version": "3.7"
+          },
+          {
+            "id": 62,
+            "ok": false,
+            "kind": "runtime",
+            "runtime": "powershell"
+          },
+          {
+            "id": 63,
+            "ok": true,
+            "kind": "library",
+            "actual": "openpyxl",
+            "runtime": "python",
+            "version": "3.1.5"
+          },
+          {
+            "id": 64,
+            "ok": true,
+            "kind": "none"
+          },
+          {
+            "id": 65,
+            "ok": true,
+            "kind": "library",
+            "actual": "importexcel",
+            "runtime": "powershell",
+            "version": "7.8.10"
+          },
+          {
+            "id": 66,
+            "ok": true,
+            "kind": "none"
+          },
+          {
+            "id": 67,
+            "ok": true,
+            "kind": "runtime",
+            "runtime": "powershell"
+          },
+          {
+            "id": 68,
+            "ok": true,
+            "kind": "none"
+          },
+          {
+            "id": 69,
+            "ok": true,
+            "kind": "runtime",
+            "runtime": "node"
+          },
+          {
+            "id": 70,
+            "ok": true,
+            "kind": "none",
+            "batchMs": 39.61360000000002
+          },
+          {
+            "id": 71,
+            "ok": true,
+            "kind": "none"
+          },
+          {
+            "id": 72,
+            "ok": true,
+            "kind": "none"
+          },
+          {
+            "id": 73,
+            "ok": true,
+            "kind": "none"
+          },
+          {
+            "id": 74,
+            "ok": true,
+            "kind": "none"
+          },
+          {
+            "id": 75,
+            "ok": true,
+            "kind": "none",
+            "actual": "catalog"
+          },
+          {
+            "id": 76,
+            "ok": true,
+            "kind": "none"
+          },
+          {
+            "id": 77,
+            "ok": true,
+            "kind": "none",
+            "actual": "catalog"
+          },
+          {
+            "id": 78,
+            "ok": true,
+            "kind": "none"
+          }
+        ],
+        "cases": "811a514e888221eff4c0a814c33d4a0d29c9ac313a258e1a0af2efe3896fd3df",
+        "runner": "243313cb0380d6a3358c41402aecebaca40793e6b8e90da92645160f80db635a",
+        "engine": {
+          "native-package-index.json": "3e161a1648e797754c2ef10ed86f048951ab3d7fd500f575b1d8026c8d9b7f69",
+          "native-package-catalog.mjs": "7904233cd9441f3e057a8aa61ec062346bd52110e33e70ffabcf5b8915ef3e72",
+          "native-task-choices.mjs": "3a86a13ef266ca335fcab210fac54c62c6158c93e49bfc5ff9fe419cb9ee6205"
+        }
+      },
+      "new": {
+        "requests": 64,
+        "hits": 64,
+        "controls": 15,
+        "undesired": 0,
+        "rows": [
+          {
+            "id": 0,
+            "ok": true,
+            "kind": "library",
+            "actual": "networkx",
+            "runtime": "python",
+            "version": "3.7",
+            "batchMs": 145.3989
+          },
+          {
+            "id": 1,
+            "ok": true,
+            "kind": "library",
+            "actual": "networkx",
+            "runtime": "python",
+            "version": "3.7"
+          },
+          {
+            "id": 2,
+            "ok": true,
+            "kind": "library",
+            "actual": "networkx",
+            "runtime": "python",
+            "version": "3.7"
+          },
+          {
+            "id": 3,
+            "ok": true,
+            "kind": "library",
+            "actual": "pint",
+            "runtime": "python",
+            "version": "0.26.2"
+          },
+          {
+            "id": 4,
+            "ok": true,
+            "kind": "library",
+            "actual": "pint",
+            "runtime": "python",
+            "version": "0.26.2"
+          },
+          {
+            "id": 5,
+            "ok": true,
+            "kind": "library",
+            "actual": "rapidfuzz",
+            "runtime": "python",
+            "version": "4.0.1"
+          },
+          {
+            "id": 6,
+            "ok": true,
+            "kind": "library",
+            "actual": "rapidfuzz",
+            "runtime": "python",
+            "version": "4.0.1"
+          },
+          {
+            "id": 7,
+            "ok": true,
+            "kind": "library",
+            "actual": "openpyxl",
+            "runtime": "python",
+            "version": "3.1.5"
+          },
+          {
+            "id": 8,
+            "ok": true,
+            "kind": "library",
+            "actual": "python-docx",
+            "runtime": "python",
+            "version": "1.2.0"
+          },
+          {
+            "id": 9,
+            "ok": true,
+            "kind": "library",
+            "actual": "pdfplumber",
+            "runtime": "python",
+            "version": "0.11.11"
+          },
+          {
+            "id": 10,
+            "ok": true,
+            "kind": "library",
+            "actual": "pymupdf4llm",
+            "runtime": "python",
+            "version": "2.3",
+            "batchMs": 36.12270000000001
+          },
+          {
+            "id": 11,
+            "ok": true,
+            "kind": "library",
+            "actual": "shapely",
+            "runtime": "python",
+            "version": "2.2.0"
+          },
+          {
+            "id": 12,
+            "ok": true,
+            "kind": "library",
+            "actual": "ezdxf",
+            "runtime": "python",
+            "version": "1.4.5"
+          },
+          {
+            "id": 13,
+            "ok": true,
+            "kind": "library",
+            "actual": "ifcopenshell",
+            "runtime": "python",
+            "version": "0.9.0.post1"
+          },
+          {
+            "id": 14,
+            "ok": true,
+            "kind": "library",
+            "actual": "kiutils",
+            "runtime": "python",
+            "version": "1.4.8"
+          },
+          {
+            "id": 15,
+            "ok": true,
+            "kind": "library",
+            "actual": "cantools",
+            "runtime": "python",
+            "version": "46.0.0"
+          },
+          {
+            "id": 16,
+            "ok": true,
+            "kind": "library",
+            "actual": "pymodbus",
+            "runtime": "python",
+            "version": "3.17.0"
+          },
+          {
+            "id": 17,
+            "ok": true,
+            "kind": "library",
+            "actual": "nptdms",
+            "runtime": "python",
+            "version": "1.14.0"
+          },
+          {
+            "id": 18,
+            "ok": true,
+            "kind": "library",
+            "actual": "scikit-rf",
+            "runtime": "python",
+            "version": "2.3.0"
+          },
+          {
+            "id": 19,
+            "ok": true,
+            "kind": "library",
+            "actual": "scipy",
+            "runtime": "python",
+            "version": "1.18.1"
+          },
+          {
+            "id": 20,
+            "ok": true,
+            "kind": "library",
+            "actual": "sympy",
+            "runtime": "python",
+            "version": "1.14.0",
+            "batchMs": 21.345499999999987
+          },
+          {
+            "id": 21,
+            "ok": true,
+            "kind": "library",
+            "actual": "uncertainties",
+            "runtime": "python",
+            "version": "3.2.3"
+          },
+          {
+            "id": 22,
+            "ok": true,
+            "kind": "library",
+            "actual": "jsonschema",
+            "runtime": "python",
+            "version": "4.26.0"
+          },
+          {
+            "id": 23,
+            "ok": true,
+            "kind": "library",
+            "actual": "pyyaml",
+            "runtime": "python",
+            "version": "6.0.5"
+          },
+          {
+            "id": 24,
+            "ok": true,
+            "kind": "library",
+            "actual": "deepdiff",
+            "runtime": "python",
+            "version": "9.3.0"
+          },
+          {
+            "id": 25,
+            "ok": true,
+            "kind": "library",
+            "actual": "psutil",
+            "runtime": "python",
+            "version": "7.2.2"
+          },
+          {
+            "id": 26,
+            "ok": true,
+            "kind": "library",
+            "actual": "psscriptanalyzer",
+            "runtime": "powershell",
+            "version": "1.25.0"
+          },
+          {
+            "id": 27,
+            "ok": true,
+            "kind": "library",
+            "actual": "pester",
+            "runtime": "powershell",
+            "version": "6.3.0"
+          },
+          {
+            "id": 28,
+            "ok": true,
+            "kind": "library",
+            "actual": "importexcel",
+            "runtime": "powershell",
+            "version": "7.8.10"
+          },
+          {
+            "id": 29,
+            "ok": true,
+            "kind": "library",
+            "actual": "powershell-yaml",
+            "runtime": "powershell",
+            "version": "0.4.12"
+          },
+          {
+            "id": 30,
+            "ok": true,
+            "kind": "library",
+            "actual": "psini",
+            "runtime": "powershell",
+            "version": "4.1.0",
+            "batchMs": 22.023299999999978
+          },
+          {
+            "id": 31,
+            "ok": true,
+            "kind": "library",
+            "actual": "powerhtml",
+            "runtime": "powershell",
+            "version": "0.2.0"
+          },
+          {
+            "id": 32,
+            "ok": true,
+            "kind": "library",
+            "actual": "invokebuild",
+            "runtime": "powershell",
+            "version": "5.14.23"
+          },
+          {
+            "id": 33,
+            "ok": true,
+            "kind": "library",
+            "actual": "microsoft.powershell.threadjob",
+            "runtime": "powershell",
+            "version": "2.2.0"
+          },
+          {
+            "id": 34,
+            "ok": true,
+            "kind": "library",
+            "actual": "iconv-lite",
+            "runtime": "node",
+            "version": "0.7.3"
+          },
+          {
+            "id": 35,
+            "ok": true,
+            "kind": "library",
+            "actual": "ajv",
+            "runtime": "node",
+            "version": "8.20.0"
+          },
+          {
+            "id": 36,
+            "ok": true,
+            "kind": "library",
+            "actual": "papaparse",
+            "runtime": "node",
+            "version": "5.7.2"
+          },
+          {
+            "id": 37,
+            "ok": true,
+            "kind": "library",
+            "actual": "@babel/parser",
+            "runtime": "node",
+            "version": "8.1.9"
+          },
+          {
+            "id": 38,
+            "ok": true,
+            "kind": "library",
+            "actual": "pngjs",
+            "runtime": "node",
+            "version": "7.0.0"
+          },
+          {
+            "id": 39,
+            "ok": true,
+            "kind": "library",
+            "actual": "pixelmatch",
+            "runtime": "node",
+            "version": "8.0.0"
+          },
+          {
+            "id": 40,
+            "ok": true,
+            "kind": "library",
+            "actual": "smol-toml",
+            "runtime": "node",
+            "version": "1.9.1",
+            "batchMs": 29.977100000000007
+          },
+          {
+            "id": 41,
+            "ok": true,
+            "kind": "library",
+            "actual": "fast-xml-parser",
+            "runtime": "node",
+            "version": "5.12.2"
+          },
+          {
+            "id": 42,
+            "ok": true,
+            "kind": "library",
+            "actual": "@mozilla/readability",
+            "runtime": "node",
+            "version": "0.6.0"
+          },
+          {
+            "id": 43,
+            "ok": true,
+            "kind": "library",
+            "actual": "fflate",
+            "runtime": "bun",
+            "version": "0.8.4"
+          },
+          {
+            "id": 44,
+            "ok": true,
+            "kind": "library",
+            "actual": "decimal.js",
+            "runtime": "bun",
+            "version": "10.6.0"
+          },
+          {
+            "id": 45,
+            "ok": true,
+            "kind": "library",
+            "actual": "fast-fuzzy",
+            "runtime": "bun",
+            "version": "1.12.0"
+          },
+          {
+            "id": 46,
+            "ok": true,
+            "kind": "library",
+            "actual": "qrcode",
+            "runtime": "bun",
+            "version": "1.5.4"
+          },
+          {
+            "id": 47,
+            "ok": true,
+            "kind": "library",
+            "actual": "jsonc-parser",
+            "runtime": "bun",
+            "version": "3.3.1"
+          },
+          {
+            "id": 48,
+            "ok": true,
+            "kind": "library",
+            "actual": "semver",
+            "runtime": "bun",
+            "version": "7.8.6"
+          },
+          {
+            "id": 49,
+            "ok": true,
+            "kind": "library",
+            "actual": "markdown-it",
+            "runtime": "bun",
+            "version": "15.2.1"
+          },
+          {
+            "id": 50,
+            "ok": true,
+            "kind": "library",
+            "actual": "yaml",
+            "runtime": "bun",
+            "version": "2.9.1",
+            "batchMs": 96.80019999999996
+          },
+          {
+            "id": 51,
+            "ok": true,
+            "kind": "library",
+            "actual": "prettier",
+            "runtime": "bun",
+            "version": "3.10.3"
+          },
+          {
+            "id": 52,
+            "ok": true,
+            "kind": "library",
+            "actual": "source-map",
+            "runtime": "bun",
+            "version": "0.8.0"
+          },
+          {
+            "id": 53,
+            "ok": true,
+            "kind": "library",
+            "actual": "networkx",
+            "runtime": "python",
+            "version": "3.7",
+            "signal": "spelling"
+          },
+          {
+            "id": 54,
+            "ok": true,
+            "kind": "library",
+            "actual": "openpyxl",
+            "runtime": "python",
+            "version": "3.1.5",
+            "signal": "spelling"
+          },
+          {
+            "id": 55,
+            "ok": true,
+            "kind": "library",
+            "actual": "psscriptanalyzer",
+            "runtime": "powershell",
+            "version": "1.25.0",
+            "signal": "spelling"
+          },
+          {
+            "id": 56,
+            "ok": true,
+            "kind": "library",
+            "actual": "importexcel",
+            "runtime": "powershell",
+            "version": "7.8.10",
+            "signal": "spelling"
+          },
+          {
+            "id": 57,
+            "ok": true,
+            "kind": "library",
+            "actual": "fflate",
+            "runtime": "bun",
+            "version": "0.8.4",
+            "signal": "spelling"
+          },
+          {
+            "id": 58,
+            "ok": true,
+            "kind": "library",
+            "actual": "decimal.js",
+            "runtime": "node",
+            "version": "10.6.0",
+            "signal": "spelling"
+          },
+          {
+            "id": 59,
+            "ok": true,
+            "kind": "library",
+            "actual": "rapidfuzz",
+            "runtime": "python",
+            "version": "4.0.1",
+            "signal": "spelling"
+          },
+          {
+            "id": 60,
+            "ok": true,
+            "kind": "library",
+            "actual": "pymupdf",
+            "runtime": "python",
+            "version": "2.3",
+            "signal": "spelling",
+            "batchMs": 52.85849999999999
+          },
+          {
+            "id": 61,
+            "ok": true,
+            "kind": "library",
+            "actual": "networkx",
+            "runtime": "python",
+            "version": "3.7"
+          },
+          {
+            "id": 62,
+            "ok": true,
+            "kind": "library",
+            "actual": "psscriptanalyzer",
+            "runtime": "powershell",
+            "version": "1.25.0"
+          },
+          {
+            "id": 63,
+            "ok": true,
+            "kind": "library",
+            "actual": "openpyxl",
+            "runtime": "python",
+            "version": "3.1.5"
+          },
+          {
+            "id": 64,
+            "ok": true,
+            "kind": "none"
+          },
+          {
+            "id": 65,
+            "ok": true,
+            "kind": "library",
+            "actual": "importexcel",
+            "runtime": "powershell",
+            "version": "7.8.10"
+          },
+          {
+            "id": 66,
+            "ok": true,
+            "kind": "none"
+          },
+          {
+            "id": 67,
+            "ok": true,
+            "kind": "runtime",
+            "runtime": "powershell"
+          },
+          {
+            "id": 68,
+            "ok": true,
+            "kind": "none"
+          },
+          {
+            "id": 69,
+            "ok": true,
+            "kind": "runtime",
+            "runtime": "node"
+          },
+          {
+            "id": 70,
+            "ok": true,
+            "kind": "none",
+            "batchMs": 41.186800000000005
+          },
+          {
+            "id": 71,
+            "ok": true,
+            "kind": "none"
+          },
+          {
+            "id": 72,
+            "ok": true,
+            "kind": "none"
+          },
+          {
+            "id": 73,
+            "ok": true,
+            "kind": "none"
+          },
+          {
+            "id": 74,
+            "ok": true,
+            "kind": "none"
+          },
+          {
+            "id": 75,
+            "ok": true,
+            "kind": "none",
+            "actual": "catalog"
+          },
+          {
+            "id": 76,
+            "ok": true,
+            "kind": "none"
+          },
+          {
+            "id": 77,
+            "ok": true,
+            "kind": "none",
+            "actual": "catalog"
+          },
+          {
+            "id": 78,
+            "ok": true,
+            "kind": "none"
+          }
+        ],
+        "cases": "811a514e888221eff4c0a814c33d4a0d29c9ac313a258e1a0af2efe3896fd3df",
+        "runner": "243313cb0380d6a3358c41402aecebaca40793e6b8e90da92645160f80db635a",
+        "engine": {
+          "native-package-index.json": "3e161a1648e797754c2ef10ed86f048951ab3d7fd500f575b1d8026c8d9b7f69",
+          "native-package-catalog.mjs": "790d180b755d3b66593e54869972831982a0996d547bc7623a7d0f344835966c",
+          "native-task-choices.mjs": "aecbb7e7517e8772e97165c06cc3ba52b36de9ba94ce9b3c24634e3ab7d46eec"
+        }
+      }
+    },
+    "holdout": {
+      "old": {
+        "requests": 26,
+        "hits": 21,
+        "controls": 6,
+        "undesired": 0,
+        "rows": [
+          {
+            "id": 0,
+            "ok": true,
+            "kind": "library",
+            "actual": "networkx",
+            "runtime": "python",
+            "version": "3.7",
+            "batchMs": 98.2678
+          },
+          {
+            "id": 1,
+            "ok": true,
+            "kind": "library",
+            "actual": "rapidfuzz",
+            "runtime": "python",
+            "version": "4.0.1"
+          },
+          {
+            "id": 2,
+            "ok": true,
+            "kind": "library",
+            "actual": "pint",
+            "runtime": "python",
+            "version": "0.26.2"
+          },
+          {
+            "id": 3,
+            "ok": true,
+            "kind": "library",
+            "actual": "shapely",
+            "runtime": "python",
+            "version": "2.2.0"
+          },
+          {
+            "id": 4,
+            "ok": true,
+            "kind": "library",
+            "actual": "ezdxf",
+            "runtime": "python",
+            "version": "1.4.5"
+          },
+          {
+            "id": 5,
+            "ok": true,
+            "kind": "library",
+            "actual": "ifcopenshell",
+            "runtime": "python",
+            "version": "0.9.0.post1"
+          },
+          {
+            "id": 6,
+            "ok": true,
+            "kind": "library",
+            "actual": "cantools",
+            "runtime": "python",
+            "version": "46.0.0"
+          },
+          {
+            "id": 7,
+            "ok": true,
+            "kind": "library",
+            "actual": "sympy",
+            "runtime": "python",
+            "version": "1.14.0"
+          },
+          {
+            "id": 8,
+            "ok": true,
+            "kind": "library",
+            "actual": "pdfplumber",
+            "runtime": "python",
+            "version": "0.11.11"
+          },
+          {
+            "id": 9,
+            "ok": true,
+            "kind": "library",
+            "actual": "python-docx",
+            "runtime": "python",
+            "version": "1.2.0"
+          },
+          {
+            "id": 10,
+            "ok": true,
+            "kind": "library",
+            "actual": "openpyxl",
+            "runtime": "python",
+            "version": "3.1.5",
+            "batchMs": 549.2739
+          },
+          {
+            "id": 11,
+            "ok": true,
+            "kind": "library",
+            "actual": "powershell-yaml",
+            "runtime": "powershell",
+            "version": "0.4.12"
+          },
+          {
+            "id": 12,
+            "ok": true,
+            "kind": "library",
+            "actual": "importexcel",
+            "runtime": "powershell",
+            "version": "7.8.10"
+          },
+          {
+            "id": 13,
+            "ok": true,
+            "kind": "library",
+            "actual": "psscriptanalyzer",
+            "runtime": "powershell",
+            "version": "1.25.0"
+          },
+          {
+            "id": 14,
+            "ok": false,
+            "kind": "runtime",
+            "runtime": "powershell"
+          },
+          {
+            "id": 15,
+            "ok": false,
+            "kind": "library",
+            "actual": "ijson",
+            "runtime": "python",
+            "version": "3.6.0"
+          },
+          {
+            "id": 16,
+            "ok": true,
+            "kind": "library",
+            "actual": "iconv-lite",
+            "runtime": "node",
+            "version": "0.7.3"
+          },
+          {
+            "id": 17,
+            "ok": false,
+            "kind": "library",
+            "actual": "pillow",
+            "runtime": "python",
+            "version": "13.0.0"
+          },
+          {
+            "id": 18,
+            "ok": true,
+            "kind": "library",
+            "actual": "fast-xml-parser",
+            "runtime": "node",
+            "version": "5.12.2"
+          },
+          {
+            "id": 19,
+            "ok": true,
+            "kind": "library",
+            "actual": "ajv",
+            "runtime": "node",
+            "version": "8.20.0"
+          },
+          {
+            "id": 20,
+            "ok": true,
+            "kind": "library",
+            "actual": "fflate",
+            "runtime": "bun",
+            "version": "0.8.4",
+            "batchMs": 139.72050000000002
+          },
+          {
+            "id": 21,
+            "ok": true,
+            "kind": "library",
+            "actual": "decimal.js",
+            "runtime": "bun",
+            "version": "10.6.0"
+          },
+          {
+            "id": 22,
+            "ok": false,
+            "kind": "runtime",
+            "runtime": "bun"
+          },
+          {
+            "id": 23,
+            "ok": false,
+            "kind": "runtime",
+            "runtime": "bun"
+          },
+          {
+            "id": 24,
+            "ok": true,
+            "kind": "library",
+            "actual": "papaparse",
+            "runtime": "node",
+            "version": "5.7.2"
+          },
+          {
+            "id": 25,
+            "ok": true,
+            "kind": "library",
+            "actual": "pixelmatch",
+            "runtime": "bun",
+            "version": "8.0.0"
+          },
+          {
+            "id": 26,
+            "ok": true,
+            "kind": "runtime",
+            "runtime": "node"
+          },
+          {
+            "id": 27,
+            "ok": true,
+            "kind": "none"
+          },
+          {
+            "id": 28,
+            "ok": true,
+            "kind": "none"
+          },
+          {
+            "id": 29,
+            "ok": true,
+            "kind": "operation",
+            "actual": "object.put"
+          },
+          {
+            "id": 30,
+            "ok": true,
+            "kind": "operation",
+            "actual": "kit",
+            "batchMs": 21.279499999999985
+          },
+          {
+            "id": 31,
+            "ok": true,
+            "kind": "none"
+          }
+        ],
+        "cases": "d87698b1a4ef6ec59d9ccbeb458ef00668e0ddc7617b40e462eccbd9f4d128f7",
+        "runner": "1b00c5f5727137dc307184ac1c35608c633ea72cc9efa7fa9a6abb94a4723fd7",
+        "engine": {
+          "native-package-index.json": "3e161a1648e797754c2ef10ed86f048951ab3d7fd500f575b1d8026c8d9b7f69",
+          "native-package-catalog.mjs": "7904233cd9441f3e057a8aa61ec062346bd52110e33e70ffabcf5b8915ef3e72",
+          "native-task-choices.mjs": "3a86a13ef266ca335fcab210fac54c62c6158c93e49bfc5ff9fe419cb9ee6205"
+        }
+      },
+      "new": {
+        "requests": 26,
+        "hits": 26,
+        "controls": 6,
+        "undesired": 0,
+        "rows": [
+          {
+            "id": 0,
+            "ok": true,
+            "kind": "library",
+            "actual": "networkx",
+            "runtime": "python",
+            "version": "3.7",
+            "batchMs": 116.13860000000001
+          },
+          {
+            "id": 1,
+            "ok": true,
+            "kind": "library",
+            "actual": "rapidfuzz",
+            "runtime": "python",
+            "version": "4.0.1"
+          },
+          {
+            "id": 2,
+            "ok": true,
+            "kind": "library",
+            "actual": "pint",
+            "runtime": "python",
+            "version": "0.26.2"
+          },
+          {
+            "id": 3,
+            "ok": true,
+            "kind": "library",
+            "actual": "shapely",
+            "runtime": "python",
+            "version": "2.2.0"
+          },
+          {
+            "id": 4,
+            "ok": true,
+            "kind": "library",
+            "actual": "ezdxf",
+            "runtime": "python",
+            "version": "1.4.5"
+          },
+          {
+            "id": 5,
+            "ok": true,
+            "kind": "library",
+            "actual": "ifcopenshell",
+            "runtime": "python",
+            "version": "0.9.0.post1"
+          },
+          {
+            "id": 6,
+            "ok": true,
+            "kind": "library",
+            "actual": "cantools",
+            "runtime": "python",
+            "version": "46.0.0"
+          },
+          {
+            "id": 7,
+            "ok": true,
+            "kind": "library",
+            "actual": "sympy",
+            "runtime": "python",
+            "version": "1.14.0"
+          },
+          {
+            "id": 8,
+            "ok": true,
+            "kind": "library",
+            "actual": "pdfplumber",
+            "runtime": "python",
+            "version": "0.11.11"
+          },
+          {
+            "id": 9,
+            "ok": true,
+            "kind": "library",
+            "actual": "python-docx",
+            "runtime": "python",
+            "version": "1.2.0"
+          },
+          {
+            "id": 10,
+            "ok": true,
+            "kind": "library",
+            "actual": "openpyxl",
+            "runtime": "python",
+            "version": "3.1.5",
+            "batchMs": 42.760700000000014
+          },
+          {
+            "id": 11,
+            "ok": true,
+            "kind": "library",
+            "actual": "powershell-yaml",
+            "runtime": "powershell",
+            "version": "0.4.12"
+          },
+          {
+            "id": 12,
+            "ok": true,
+            "kind": "library",
+            "actual": "importexcel",
+            "runtime": "powershell",
+            "version": "7.8.10"
+          },
+          {
+            "id": 13,
+            "ok": true,
+            "kind": "library",
+            "actual": "psscriptanalyzer",
+            "runtime": "powershell",
+            "version": "1.25.0"
+          },
+          {
+            "id": 14,
+            "ok": true,
+            "kind": "library",
+            "actual": "pester",
+            "runtime": "powershell",
+            "version": "6.3.0"
+          },
+          {
+            "id": 15,
+            "ok": true,
+            "kind": "library",
+            "actual": "semver",
+            "runtime": "node",
+            "version": "7.8.6"
+          },
+          {
+            "id": 16,
+            "ok": true,
+            "kind": "library",
+            "actual": "iconv-lite",
+            "runtime": "node",
+            "version": "0.7.3"
+          },
+          {
+            "id": 17,
+            "ok": true,
+            "kind": "library",
+            "actual": "qrcode",
+            "runtime": "node",
+            "version": "1.5.4"
+          },
+          {
+            "id": 18,
+            "ok": true,
+            "kind": "library",
+            "actual": "fast-xml-parser",
+            "runtime": "node",
+            "version": "5.12.2"
+          },
+          {
+            "id": 19,
+            "ok": true,
+            "kind": "library",
+            "actual": "ajv",
+            "runtime": "node",
+            "version": "8.20.0"
+          },
+          {
+            "id": 20,
+            "ok": true,
+            "kind": "library",
+            "actual": "fflate",
+            "runtime": "bun",
+            "version": "0.8.4",
+            "batchMs": 93.156
+          },
+          {
+            "id": 21,
+            "ok": true,
+            "kind": "library",
+            "actual": "decimal.js",
+            "runtime": "bun",
+            "version": "10.6.0"
+          },
+          {
+            "id": 22,
+            "ok": true,
+            "kind": "library",
+            "actual": "jsonc-parser",
+            "runtime": "bun",
+            "version": "3.3.1"
+          },
+          {
+            "id": 23,
+            "ok": true,
+            "kind": "library",
+            "actual": "prettier",
+            "runtime": "bun",
+            "version": "3.10.3"
+          },
+          {
+            "id": 24,
+            "ok": true,
+            "kind": "library",
+            "actual": "papaparse",
+            "runtime": "node",
+            "version": "5.7.2"
+          },
+          {
+            "id": 25,
+            "ok": true,
+            "kind": "library",
+            "actual": "pixelmatch",
+            "runtime": "bun",
+            "version": "8.0.0"
+          },
+          {
+            "id": 26,
+            "ok": true,
+            "kind": "runtime",
+            "runtime": "node"
+          },
+          {
+            "id": 27,
+            "ok": true,
+            "kind": "none"
+          },
+          {
+            "id": 28,
+            "ok": true,
+            "kind": "none"
+          },
+          {
+            "id": 29,
+            "ok": true,
+            "kind": "operation",
+            "actual": "object.put"
+          },
+          {
+            "id": 30,
+            "ok": true,
+            "kind": "operation",
+            "actual": "kit",
+            "batchMs": 38.8673
+          },
+          {
+            "id": 31,
+            "ok": true,
+            "kind": "none"
+          }
+        ],
+        "cases": "d87698b1a4ef6ec59d9ccbeb458ef00668e0ddc7617b40e462eccbd9f4d128f7",
+        "runner": "1b00c5f5727137dc307184ac1c35608c633ea72cc9efa7fa9a6abb94a4723fd7",
+        "engine": {
+          "native-package-index.json": "3e161a1648e797754c2ef10ed86f048951ab3d7fd500f575b1d8026c8d9b7f69",
+          "native-package-catalog.mjs": "790d180b755d3b66593e54869972831982a0996d547bc7623a7d0f344835966c",
+          "native-task-choices.mjs": "aecbb7e7517e8772e97165c06cc3ba52b36de9ba94ce9b3c24634e3ab7d46eec"
+        }
+      }
+    }
+  },
+  "wave": {
+    "equal": 111,
+    "project": 31,
+    "reads": 6,
+    "maxPerRead": 12,
+    "changedAfterAwait": true,
+    "isolatedFailure": true,
+    "managedCalls": 2
+  },
+  "waveTest": "b638e0989fc44fb91502588258559a839f5d31bcaee11d54112a210ef4e6029f",
+  "inference": false
+}
