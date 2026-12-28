@@ -7,18 +7,19 @@ description: Решайте задачи КОМПАС-3D через Instant. П�
 
 В Codex инструменты могут загружаться по требованию. Если их нет в текущем списке, найди `instant installation_status` через поиск инструментов, вызови его и затем найди нужные методы по имени. Сообщай о недоступности только по результату поиска или конкретной ошибке подключения.
 
-Сверь `installation_status.tool_profile`. В полном профиле вызывай методы по именам ниже. В профиле `compact` Codex оставляет прямыми цели, наблюдение, CAD, поиск и все десять методов `kompas3d_*`. Для следующих методов выбери соответствующую группу. В `request` передай `method` и рядом с ним исходные аргументы. Например, `agent_memory({"request":{"method":"read_system_pin","chat_id":"…"}})`.
+Сверь `installation_status` в текущем чате. Для профиля `codex` проверь `workspace`, `submit_goal`, `steer` и `kompas3d_search_sdk`. Эти методы доступны напрямую. Для остальных вызовов ниже сначала найди имя в `request_methods` и применяй таблицу. Если имени там нет, вызывай его напрямую. В группе передай `request.method` и рядом с ним исходные аргументы. Например, `agent_memory({"request":{"method":"read_system_pin","chat_id":"…"}})`. В `full` все имена прямые. В прежнем `compact` используй только группы и варианты из схемы своего клиента.
 
 Для пакетного перемещения прямых вхождений получи через `cad_search_sdk` и `cad_read_sdk` примеры `IPlacement3D.GetMatrix3D` и `IPart.UpdatePlacement` с `scope="ksapi"` и `document_kind=5`. Возьми `owner_id`, ID и 16 чисел `PlacementMatrix` из актуальной выборки сборки. Передавай `parameters.owner_id` и `parameters.changes` со строками `{object_id,before,value}` одной страницы. Индексы 12–14 соответствуют XYZ в миллиметрах. В готовой ячейке один запрос и одна правка с общим перестроением. Проверь фактические матрицы, соседей и сопряжения. Сохранение и открытие проверяй отдельно, если это входит в задачу. Для положения, заданного сопряжением, измени управляющий параметр. Не меняй общий прототип вместо одного вхождения.
 
 | Группа | Значения `request.method` |
 |---|---|
-| `agent_memory` | `agent_context`, `read_system_pin`, `expert_profiles`, `read_expert`, `expert_context` |
-| `agent_edit` | `set_message_pin`, `patch_prompt`, `save_expert`, `select_expert`, `branch_chat` |
-| `asset_upload` | `begin_asset_upload`, `append_asset_chunk` |
+| `agent_memory` | `agent_context`, `read_system_pin`, `expert_profiles`, `read_expert`, `expert_context`, `cad_document_status` |
+| `agent_edit` | `set_message_pin`, `patch_prompt`, `save_expert`, `select_expert`, `branch_chat`, `post_message`, `post_agent_result` |
+| `asset_upload` | `begin_asset_upload`, `append_asset_chunk`, `attach`, `provide_asset` |
 | `cad_programs` | `cad_find_programs`, `cad_read_program`, `recipe_catalog`, `recipe_version` |
 | `cad_edit_program` | `cad_save_program`, `publish_recipe`, `save_pipeline_code`, `update_recipe_inputs` |
-| `cad_execute_program` | `cad_run_program`, `run_recipe`, `rerun_code_cell` |
+| `cad_execute_program` | `cad_run_program`, `run_recipe`, `rerun_code_cell`, `kompas3d_run_sdk`, `kompas3d_analyze_cad` |
+| `cad_project` | `cad_bind_session`, `cad_open_document`, `cad_capture_project`, `kompas3d_manage_project`, `kompas3d_search_project_code`, `kompas3d_read_project_evidence` |
 
 Сначала вызови `installation_status`. В режиме `offline` работают локальные справочные источники из `sdk.sources`. Причина отключения панели и следующий шаг указаны в `binding`, `reason` и `next`. При `bundle_mismatch` сравни `version` и `panel_version`, чтобы не понизить установленную панель. По просьбе установить или обновить панель при закрытом КОМПАС запусти PowerShell 7 с параметрами `-NoProfile -File <корень плагина>/Setup-Instant.ps1`. Корень расположен на два уровня выше папки этого навыка. Не закрывай чужие документы. При запросе только о проверке передай `-VerifyOnly`. После регистрации повтори `installation_status` в том же клиенте. Если сам клиент устарел или получен `runtime_mismatch`, переподключи Instant. Проверь `registered` и совпадение версий.
 

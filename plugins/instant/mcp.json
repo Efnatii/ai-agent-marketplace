@@ -10,7 +10,7 @@
         "-NonInteractive",
         "-File",
         "${PLUGIN_ROOT}/Start-Instant.ps1",
-        "-CompactTools"
+        "-CodexTools"
       ],
       "cwd": "${PLUGIN_ROOT}"
     }

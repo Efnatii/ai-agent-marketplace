@@ -8,7 +8,7 @@
         "-NonInteractive",
         "-File",
         "./Start-Instant.ps1",
-        "-CompactTools"
+        "-CodexTools"
       ],
       "cwd": ".",
       "env_vars": [
