@@ -1,0 +1,436 @@
+{
+  "inventory": "9d8941398a2f80feba643adb39ec75edf20d5c2b2e0d1a1c31b614a01089509b",
+  "previous": "de0ccb1a54cc7390eb27acf56323a4c5aa0f9c98e53c89fac9cc47b837c31c75",
+  "originModel": "gpt-6.1-terra",
+  "originalQuery": "кратчайший путь граф, PSScriptAnalyzer запрет алиасов, Node windows-1251, Bun TypeScript ZIP в памяти",
+  "modelEvidence": "33b3e47e31936e153cad2ff051295363b5eaf0596765fa7afd0a33e812b6ab7a",
+  "old": {
+    "version": "1.0.36",
+    "choice": [
+      "PSScriptAnalyzer",
+      "powershell"
+    ],
+    "bytes": 433
+  },
+  "current": {
+    "version": "1.0.37",
+    "choice": [
+      "PSScriptAnalyzer",
+      "powershell"
+    ],
+    "list": [
+      [
+        "networkx",
+        "python"
+      ],
+      [
+        "PSScriptAnalyzer",
+        "powershell"
+      ],
+      [
+        "iconv-lite",
+        "node"
+      ],
+      [
+        "fflate",
+        "bun"
+      ]
+    ],
+    "bytes": 1496
+  },
+  "explicit": {
+    "version": "1.0.37",
+    "choice": [
+      null,
+      null
+    ],
+    "list": [
+      [
+        "networkx",
+        "python"
+      ],
+      [
+        "PSScriptAnalyzer",
+        "powershell"
+      ],
+      [
+        "iconv-lite",
+        "node"
+      ],
+      [
+        "fflate",
+        "bun"
+      ]
+    ],
+    "bytes": 1210
+  },
+  "unchangedSingles": {
+    "count": 86,
+    "diff": [],
+    "list": [
+      {
+        "id": 0,
+        "name": "scipy"
+      },
+      {
+        "id": 1,
+        "name": "ajv"
+      },
+      {
+        "id": 2,
+        "name": "openpyxl"
+      },
+      {
+        "id": 3,
+        "name": "jmespath"
+      },
+      {
+        "id": 4,
+        "name": "scipy"
+      },
+      {
+        "id": 5,
+        "name": "ajv"
+      },
+      {
+        "id": 6,
+        "name": "ajv"
+      },
+      {
+        "id": 7,
+        "name": "ajv"
+      },
+      {
+        "id": 8,
+        "name": "lxml"
+      },
+      {
+        "id": 9,
+        "name": "scipy"
+      },
+      {
+        "id": 10,
+        "name": "scipy"
+      },
+      {
+        "id": 11,
+        "name": "scipy"
+      },
+      {
+        "id": 12
+      },
+      {
+        "id": 13,
+        "name": "document.diff"
+      },
+      {
+        "id": 14,
+        "name": "node"
+      },
+      {
+        "id": 15,
+        "name": "node"
+      },
+      {
+        "id": 16,
+        "name": "jsonschema"
+      },
+      {
+        "id": 17,
+        "name": "openpyxl"
+      },
+      {
+        "id": 18,
+        "name": "node"
+      },
+      {
+        "id": 19,
+        "name": "node"
+      },
+      {
+        "id": 20,
+        "name": "scipy"
+      },
+      {
+        "id": 21,
+        "name": "scipy"
+      },
+      {
+        "id": 22,
+        "name": "jmespath"
+      },
+      {
+        "id": 23,
+        "name": "numpy"
+      },
+      {
+        "id": 24,
+        "name": "scipy"
+      },
+      {
+        "id": 25,
+        "name": "decimal.js"
+      },
+      {
+        "id": 26,
+        "name": "table.diff"
+      },
+      {
+        "id": 27,
+        "name": "lxml"
+      },
+      {
+        "id": 28,
+        "name": "jsonschema"
+      },
+      {
+        "id": 29,
+        "name": "decimal.js"
+      },
+      {
+        "id": 30,
+        "name": "decimal.js"
+      },
+      {
+        "id": 31,
+        "name": "decimal.js"
+      },
+      {
+        "id": 32,
+        "name": "decimal.js"
+      },
+      {
+        "id": 33,
+        "name": "decimal.js"
+      },
+      {
+        "id": 34,
+        "name": "decimal.js"
+      },
+      {
+        "id": 35,
+        "name": "decimal.js"
+      },
+      {
+        "id": 36,
+        "name": "decimal.js"
+      },
+      {
+        "id": 37,
+        "name": "decimal.js"
+      },
+      {
+        "id": 38,
+        "name": "decimal.js"
+      },
+      {
+        "id": 39,
+        "name": "typescript"
+      },
+      {
+        "id": 40,
+        "name": "bun"
+      },
+      {
+        "id": 41,
+        "name": "sql"
+      },
+      {
+        "id": 42,
+        "name": "c"
+      },
+      {
+        "id": 43,
+        "name": "cpp"
+      },
+      {
+        "id": 44,
+        "name": "csharp"
+      },
+      {
+        "id": 45,
+        "name": "rust"
+      },
+      {
+        "id": 46,
+        "name": "r"
+      },
+      {
+        "id": 47,
+        "name": "matlab"
+      },
+      {
+        "id": 48,
+        "name": "julia"
+      },
+      {
+        "id": 49,
+        "name": "octave"
+      },
+      {
+        "id": 50,
+        "name": "lua"
+      },
+      {
+        "id": 51,
+        "name": "wasm"
+      },
+      {
+        "id": 52,
+        "name": "c"
+      },
+      {
+        "id": 53,
+        "name": "cpp"
+      },
+      {
+        "id": 54,
+        "name": "csharp"
+      },
+      {
+        "id": 55,
+        "name": "rust"
+      },
+      {
+        "id": 56,
+        "name": "r"
+      },
+      {
+        "id": 57,
+        "name": "julia"
+      },
+      {
+        "id": 58,
+        "name": "octave"
+      },
+      {
+        "id": 59,
+        "name": "matlab"
+      },
+      {
+        "id": 60,
+        "name": "lua"
+      },
+      {
+        "id": 61,
+        "name": "wasm"
+      },
+      {
+        "id": 62,
+        "name": "pint"
+      },
+      {
+        "id": 63,
+        "name": "networkx"
+      },
+      {
+        "id": 64,
+        "name": "shapely"
+      },
+      {
+        "id": 65,
+        "name": "rapidfuzz"
+      },
+      {
+        "id": 66,
+        "name": "scipy"
+      },
+      {
+        "id": 67,
+        "name": "lxml"
+      },
+      {
+        "id": 68,
+        "name": "openpyxl"
+      },
+      {
+        "id": 69,
+        "name": "polars"
+      },
+      {
+        "id": 70,
+        "name": "ezdxf"
+      },
+      {
+        "id": 71,
+        "name": "pdfplumber"
+      },
+      {
+        "id": 72,
+        "name": "yaml"
+      },
+      {
+        "id": 73,
+        "name": "papaparse"
+      },
+      {
+        "id": 74,
+        "name": "ajv"
+      },
+      {
+        "id": 75,
+        "name": "iconv-lite"
+      },
+      {
+        "id": 76,
+        "name": "svg-path-parser"
+      },
+      {
+        "id": 77,
+        "name": "jmespath"
+      },
+      {
+        "id": 78,
+        "name": "decimal.js"
+      },
+      {
+        "id": 79,
+        "name": "fflate"
+      },
+      {
+        "id": 80,
+        "name": "semver"
+      },
+      {
+        "id": 81,
+        "name": "fast-xml-parser"
+      },
+      {
+        "id": 82,
+        "name": "ImportExcel"
+      },
+      {
+        "id": 83,
+        "name": "powershell-yaml"
+      },
+      {
+        "id": 84,
+        "name": "PSScriptAnalyzer"
+      },
+      {
+        "id": 85,
+        "name": "PowerHTML"
+      }
+    ]
+  },
+  "changed": [
+    "plugins/native-code-mode/.codex-plugin/plugin.json",
+    "plugins/native-code-mode/README.md",
+    "plugins/native-code-mode/agent.mjs",
+    "plugins/native-code-mode/native-releases/native-51caf9b30cba8a75/native-inline-routing.mjs",
+    "plugins/native-code-mode/native-releases/native-51caf9b30cba8a75/native-operation-help.mjs",
+    "plugins/native-code-mode/native-releases/native-51caf9b30cba8a75/native-package-catalog.mjs",
+    "plugins/native-code-mode/native-releases/native-51caf9b30cba8a75/native-task-choices.mjs",
+    "plugins/native-code-mode/native-releases/native-51caf9b30cba8a75/native-workbench.mjs",
+    "plugins/native-code-mode/native-releases/native-51caf9b30cba8a75/native_lab/__init__.py",
+    "plugins/native-code-mode/plugin.json",
+    "plugins/native-code-mode/prepare.py",
+    "plugins/native-code-mode/server.mjs",
+    "plugins/native-code-mode/skills/native-execution/SKILL.md",
+    "plugins/native-code-mode/skills/native-execution/references/workbench.md",
+    "plugins/native-code-mode/skills/native-find/SKILL.md"
+  ],
+  "added": [
+    "plugins/native-code-mode/native-releases/native-51caf9b30cba8a75/native-help-list.mjs"
+  ]
+}

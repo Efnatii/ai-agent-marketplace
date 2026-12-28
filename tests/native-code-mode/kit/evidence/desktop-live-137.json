@@ -1,0 +1,332 @@
+{
+  "inventory": "9d8941398a2f80feba643adb39ec75edf20d5c2b2e0d1a1c31b614a01089509b",
+  "driver": "4872fb209e52b4ea9858b4c306ceb88597c6820849511f63991c8bf5daf02535",
+  "source": "fad235ca80b9786511dc1712ebb9ce7f24f70dac864057133dc0da0babc0c866",
+  "engine": "native-51caf9b30cba8a75",
+  "app": "0d0cb3591ac6660f577044df828e2238520f6ef6c2c7dc1632d94835a72360cc",
+  "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+  "unchanged": true,
+  "items": [
+    {
+      "part": "tools",
+      "labels": [
+        "Подобрать библиотеки для четырёх проверок"
+      ],
+      "picked": [
+        "Подобрать библиотеки для четырёх проверок"
+      ],
+      "total": 2,
+      "receipt": "258b0f460c2616e5a3bf0aa3197f1c9aabe324697fbbba49c7dbfe61cff0a01f",
+      "failed": false
+    },
+    {
+      "part": "error",
+      "labels": [
+        "Проверить номер аппарата"
+      ],
+      "picked": [
+        "Проверить номер аппарата"
+      ],
+      "total": 4,
+      "receipt": "5307ec2b37bbdd27f272c3f57e4131b1d0f7eaae8cb50fd462f443574604cdb9",
+      "failed": true
+    },
+    {
+      "part": "batch",
+      "labels": [
+        "Определить редакцию ведомости",
+        "Проверить количество в TypeScript",
+        "Прочитать позиции из CSV",
+        "Получить адрес столбца Excel"
+      ],
+      "picked": [
+        "Определить редакцию ведомости"
+      ],
+      "total": 9,
+      "receipt": "f2041c9803c613be81bbbea76f7114eade1875c6e5ba2601b5bb97c096c48853",
+      "failed": false
+    },
+    {
+      "part": "readout",
+      "labels": [
+        "Собрать перечень оборудования",
+        "Дождаться списка обозначений",
+        "Дочитать последние обозначения"
+      ],
+      "picked": [
+        "Дождаться списка обозначений"
+      ],
+      "total": 13,
+      "receipt": "af344d2662ad1cfe04ee5237167c900bf15a8ad3b3d883a7269d2d1f4730334b",
+      "failed": false
+    },
+    {
+      "part": "table",
+      "labels": [
+        "Сверить строки ведомости"
+      ],
+      "picked": [
+        "Сверить строки ведомости"
+      ],
+      "total": 15,
+      "receipt": "9a8cdaf704967fe7110d34ee42103572d7acab8885c7ed8fe609477fc84b5cde",
+      "failed": false
+    }
+  ],
+  "choices": [
+    {
+      "language": "node",
+      "version": "1.0.0",
+      "name": "ncmaf2110e6cf"
+    },
+    {
+      "language": "bun",
+      "version": "1.0.0",
+      "name": "ncmcf2110e6cf"
+    },
+    {
+      "language": "python",
+      "version": "1.0.0",
+      "name": "ncmdf2110e6cf"
+    },
+    {
+      "language": "powershell",
+      "version": "1.0.0",
+      "name": "ncmef2110e6cf"
+    }
+  ],
+  "firstWaiting": [
+    0,
+    9,
+    13
+  ],
+  "tabs": [
+    {
+      "label": "Код Code Mode · Подобрать библиотеки для четырёх проверок",
+      "height": 414,
+      "width": 666,
+      "overflow": 0,
+      "wait": 1798,
+      "content": true
+    },
+    {
+      "label": "Подобрать библиотеки для четырёх проверок",
+      "height": 192,
+      "width": 666,
+      "overflow": 0,
+      "wait": null,
+      "content": true
+    },
+    {
+      "label": "Код Code Mode · Проверить номер аппарата",
+      "height": 470,
+      "width": 666,
+      "overflow": 0,
+      "wait": null,
+      "content": true
+    },
+    {
+      "label": "Проверить номер аппарата",
+      "height": 254,
+      "width": 666,
+      "overflow": 0,
+      "wait": null,
+      "content": true
+    },
+    {
+      "label": "Код Code Mode · Проверить количество в TypeScript",
+      "height": 578,
+      "width": 666,
+      "overflow": 0,
+      "wait": null,
+      "content": true
+    },
+    {
+      "label": "Проверить количество в TypeScript",
+      "height": 208,
+      "width": 666,
+      "overflow": 0,
+      "wait": null,
+      "content": true
+    },
+    {
+      "label": "Получить адрес столбца Excel",
+      "height": 210,
+      "width": 666,
+      "overflow": 0,
+      "wait": null,
+      "content": true
+    },
+    {
+      "label": "Прочитать позиции из CSV",
+      "height": 200,
+      "width": 666,
+      "overflow": 0,
+      "wait": null,
+      "content": true
+    },
+    {
+      "label": "Определить редакцию ведомости",
+      "height": 208,
+      "width": 666,
+      "overflow": 0,
+      "wait": null,
+      "content": true
+    },
+    {
+      "label": "Код Code Mode · Собрать перечень оборудования",
+      "height": 559,
+      "width": 666,
+      "overflow": 0,
+      "wait": 1603,
+      "content": true
+    },
+    {
+      "label": "Собрать перечень оборудования",
+      "height": 302,
+      "width": 666,
+      "overflow": 0,
+      "wait": null,
+      "content": true
+    },
+    {
+      "label": "Дождаться списка обозначений",
+      "height": 302,
+      "width": 666,
+      "overflow": 0,
+      "wait": null,
+      "content": true
+    },
+    {
+      "label": "Дочитать последние обозначения",
+      "height": 194,
+      "width": 666,
+      "overflow": 0,
+      "wait": null,
+      "content": true
+    },
+    {
+      "label": "Код Code Mode · Сверить строки ведомости",
+      "height": 470,
+      "width": 666,
+      "overflow": 0,
+      "wait": 1592,
+      "content": true
+    },
+    {
+      "label": "Сверить строки ведомости",
+      "height": 487,
+      "width": 666,
+      "overflow": 0,
+      "wait": null,
+      "content": true
+    }
+  ],
+  "images": {
+    "probe-637-tools": {
+      "event": "de37cde7ab37bb122a1b1be9c7125a1c441b5b9cb319326ff63d992f9dca0cd6",
+      "png": "38072d0200017707abcd47ed437631950750d0327b7e6f0258093daa7140e2f8"
+    },
+    "probe-637-error": {
+      "event": "c055bb9d91611e197f231a1af36638bb9a1b0120c3440761d3a88e5ec6afd956",
+      "png": "7fc372fc09ad618ea5012e704aedaefb3e086b7d417cda09dd171354ceffd011"
+    },
+    "probe-637-batch": {
+      "event": "f2e70d29ed063b5ea22d0141d755024da3062cdd85174e26c14df8a708b09783",
+      "png": "f8c0d9f46190ffba646ef770f10ab37b4813cdd2dda57bd0c3dbe40a0fc74651"
+    },
+    "probe-637-readout": {
+      "event": "a08926782273d53ae3a29fa061118894cac70d0e44cb2910fc54e990e814be8d",
+      "png": "2c3c2ca2cc309cd810fce05bd64c6aca17437325d22425f7603999d042513091"
+    },
+    "probe-637-table": {
+      "event": "d2c29fac9a2e218342a3788859c09fdda631799d5936baf36fd119a5f20c14ec",
+      "png": "216d11510d071291a91122f745bc78171d7de6d416cdb5643ffe9f6d0d3d9b47"
+    },
+    "case-637-history-tab0-live": {
+      "event": "9517be16308a74aea0b7acc33dc7cdedc003defb0160918c3df81a989c17b3d0",
+      "png": "853f132fdf55c63e2d707135090fefde254bc5ad00468a89b8df1fc1407b13d5"
+    },
+    "case-637-history-tab0-settled": {
+      "event": "709ef1aa8e5140b239a0b196bb56e00c68cfed4880d2c3b1560c898e722c81aa",
+      "png": "91d8a8b1d8872297c26232fead68fb80e5895e3bf91e6fcf09562b77d70692e3"
+    },
+    "case-637-history-tab1-live": {
+      "event": "fc071b411cb18a2d24972e84d71465e3ad68f6e47dade808860b84a19a8424ee",
+      "png": "c46f075baefcee6481e3b8bef234ea2befcbee1a9bf4ad45358f84225d4328a3"
+    },
+    "case-637-history-tab2-live": {
+      "event": "78671748bb03819ea91f59f1cd8a61ebea5bfdadc496f617de4751ace3bb1204",
+      "png": "5238d7e464ccecb89aa588e760dc896dc64d96b34fcb57e63caf9590470ea7cd"
+    },
+    "case-637-history-tab3-live": {
+      "event": "d9aed36ee3dbcc3bcba6ec2f10dc48758fddc920f491321f00e7c5fe27745c0a",
+      "png": "384247a3ac1f2d50849650d80a6a503362399066974f9cafba4b90904b6b67b7"
+    },
+    "case-637-history-tab4-live": {
+      "event": "5894cb9fce63c7b5e0608ee06fb74d6e34131064049666cc3bfa030c803a1204",
+      "png": "75e186eb46ed94d5cdb0dc86c2f9d20ccf1b645287cc9a1ad3b04dcdbf053a92"
+    },
+    "case-637-history-tab5-live": {
+      "event": "8070929a13874453a005a37a20ec9e4be27edc157288663943d37027adcff10e",
+      "png": "de559299ea2b272d75d032dcb02225f6fa5595cf499deff09ccef3b8b5e58143"
+    },
+    "case-637-history-tab6-live": {
+      "event": "910df633c934a46c832f8352a020039395f54f824914507efad04754a9d10de9",
+      "png": "25949ead11ddd43d538c8a0c4b6eacd82e4c569e5b6a78ae6c579a3737222894"
+    },
+    "case-637-history-tab7-live": {
+      "event": "6dfb0f5029cc5ce7c72f68ed742bd649bcc6bea3521a5ad1ae8ef50cca48724c",
+      "png": "cd573b8d9beae8e30459a002fc401684002d3579a8eb41e71e93f2f468e3517c"
+    },
+    "case-637-history-tab8-live": {
+      "event": "3c9dc751258ccea2d70138139cc35e086b29091143b8c681788d65aa3e7883a7",
+      "png": "533cad09b590e7b4bf344bbd3020ae8505af45fe87d77e6b037634582d042a6b"
+    },
+    "case-637-history-tab9-live": {
+      "event": "99a247a12b21f9e5445cefa3fd2a24227e7d9c3e639d2d34ec0935a95276bd70",
+      "png": "ad1e47b3cf674bc7f1d49bb8f430aabc5e0f5f8566ed0ee5e42543e4d03add02"
+    },
+    "case-637-history-tab9-settled": {
+      "event": "0b1393b46aded7e62b23902868a8e70779484eaa80bd1fc7a4ca725d2fd840f1",
+      "png": "85902962908f685450da237812da50915ea714a8725af4c9457b9dea0423cfd3"
+    },
+    "case-637-history-tab10-live": {
+      "event": "83ea44b6b737228a80ce5886d8d0ce7a98b52d43149d5af4e96b0accd1da7562",
+      "png": "58b58ab5e4c6082a08c2ffbe571c3a9fde2b7b42a8f597d070a978b2a9d4b9fe"
+    },
+    "case-637-history-tab11-live": {
+      "event": "6cafbb47fe2c2c08773304d19e53261573a6e193d3f0dcc37e4869cc44541938",
+      "png": "99ed18e4d787556a19491014026b9c32cb615b0f604907891d2e6c8f626f959f"
+    },
+    "case-637-history-tab12-live": {
+      "event": "af0593b9d181f52701feb8b880d01570dbb71dfb93725f0ca9942cd801502e0c",
+      "png": "b5d0ad262b99dccab73e4838308c9229a641b6d89b22a4abb1b9542be4d203ab"
+    },
+    "case-637-history-tab13-live": {
+      "event": "9e796ce173c9a61f673a359b13478a73c1704260bb369ffaede6a96c127e499c",
+      "png": "c24a902e25cadf2bcac5fce0778c9f281e911de83b290c2c92271242e740bca6"
+    },
+    "case-637-history-tab13-settled": {
+      "event": "ff3d1652338c2976e5390f90aef3b11d05a6c03d79b5043178d76dcf6e163768",
+      "png": "01b10606ad09ff8404af9dc5b8f736be132a7a6f974c7dbd62875c5d777dda15"
+    },
+    "case-637-history-tab14-live": {
+      "event": "fa0cc87eac2747ac8632d1150ecd8d97a5921fecd914d5b8eff2fbb529d01141",
+      "png": "216d11510d071291a91122f745bc78171d7de6d416cdb5643ffe9f6d0d3d9b47"
+    },
+    "case-637-history-tab12-settled": {
+      "event": "9e7ffdc1497473df206f157484f8f93152d4af727f1f95ac81cdd66fd2d186ce",
+      "png": "227f7c9d576d5fb5a27f6a255d823cd4209a3e5a2ef88743bdd19f49a09f4e55"
+    },
+    "case-637-history-next-live": {
+      "event": "860237e8ef8f8f97e130659a0b8ffb3424be0846c46545951df4b807ccfbebfe",
+      "png": "35e02df1490f84ae1ced6e982df8cc83e224cb931fe2054d4425ed6a23cbca87"
+    },
+    "case-637-history-expand-settled": {
+      "event": "d2ca58c114ff1fff3ca58b7651c04951e255596b96705b6495fc95a2d5b2d85c",
+      "png": "f5489ce66535308a242c0b3bba739e7e959ae36290f0c338f2e26a3ce1b1fe6b"
+    }
+  },
+  "inference": false
+}

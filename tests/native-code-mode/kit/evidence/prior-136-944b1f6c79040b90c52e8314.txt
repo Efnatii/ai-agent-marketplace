@@ -1,0 +1,13 @@
+{
+  "name": "native-code-mode",
+  "version": "1.0.36",
+  "description": "Запуск кода, запросы к данным, поиск по документам и повторяемые расчёты в Code Mode. Node.js, Python, PowerShell, Bun, SQL и подключаемые языки.",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Native",
+    "shortDescription": "Исполнение кода, работа с данными и сценарии Code Mode",
+    "longDescription": "Сравнивайте ведомости, переходите к источникам в PDF и Excel, сохраняйте расчёты с проверками. Native ведёт сеансы, показывает код, ошибки и ход работы. Для Windows x64 с Codex Desktop. Дополнительные библиотеки и компиляторы устанавливаются по выбору. Оркестрацией управляет клиент.",
+    "category": "Developer Tools"
+  }
+}

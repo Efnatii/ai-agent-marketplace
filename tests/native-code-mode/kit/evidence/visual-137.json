@@ -1,0 +1,245 @@
+{
+  "inventory": "9d8941398a2f80feba643adb39ec75edf20d5c2b2e0d1a1c31b614a01089509b",
+  "sources": {
+    "gallery": {
+      "test": "a239b2c2b2559f239140927e4e39c63fad301f069883e0042c64584a265e89ff",
+      "result": "26f6e970ea42cfe82bdefbbe6607e92e2f0c1a64162e0d151976d415027339be",
+      "status": 0
+    },
+    "history": {
+      "test": "70c3a875811e44251f49bd547e2cb1763ef78aea2fafcf487d8d60ba830d5a1c",
+      "result": "79bc931e77db798ac6ac32898b4b0f66482e3bfed04e328ecc17bb797a3f509f",
+      "status": 0
+    },
+    "interrupt": {
+      "test": "70c3a875811e44251f49bd547e2cb1763ef78aea2fafcf487d8d60ba830d5a1c",
+      "result": "49a5702e0eab843b907c430b11d08ec0d299cbab001f05da55efcab27c082d64",
+      "status": 0
+    },
+    "stable": {
+      "test": "da85efbdc9280b1a936939870d8be7f8b7aeb45fb5f294675a0cb96c76ddff10",
+      "result": "6432d81635907bc01a16bf28cff75cebc37cf16497816abd7c4b8d03d41a0360",
+      "status": 0
+    }
+  },
+  "markup": "9096646ef4aa758d433cd4d7e8f207f0ade5c71c9d0412aee8384e4003b91154",
+  "observations": [
+    {
+      "key": "powershell",
+      "stable": true
+    },
+    {
+      "key": "trailing-5",
+      "stable": true
+    },
+    {
+      "key": "trailing-6",
+      "stable": true
+    },
+    {
+      "key": "trailing-7",
+      "stable": true
+    },
+    {
+      "key": "trailing-8",
+      "stable": true
+    },
+    {
+      "key": "trailing-9",
+      "stable": true
+    },
+    {
+      "key": "plain-lines",
+      "stable": true
+    },
+    {
+      "key": "short",
+      "stable": true
+    },
+    {
+      "key": "width-736",
+      "stable": true
+    },
+    {
+      "key": "width-340",
+      "stable": true
+    },
+    {
+      "key": "width-512",
+      "stable": true
+    },
+    {
+      "key": "width-940",
+      "stable": true
+    },
+    {
+      "key": "blank",
+      "stable": true
+    },
+    {
+      "key": "lf",
+      "stable": true
+    },
+    {
+      "key": "wrap",
+      "stable": true
+    },
+    {
+      "key": "tab",
+      "stable": true
+    },
+    {
+      "key": "wide",
+      "stable": true
+    }
+  ],
+  "frameRace": {
+    "stale": [],
+    "parentDelta": 37,
+    "heightDelta": 0,
+    "contentDelta": 0,
+    "hostResize": []
+  },
+  "idle": {
+    "frames": 60,
+    "sizeChanges": 0
+  },
+  "widths": [
+    {
+      "width": 360,
+      "scale": 1,
+      "frames": [
+        "native",
+        "summary",
+        "first",
+        "last",
+        "closed",
+        "again",
+        "return"
+      ],
+      "taps": [
+        "cell",
+        "disclosure",
+        "disclosure"
+      ]
+    },
+    {
+      "width": 595,
+      "scale": 1.25,
+      "frames": [
+        "native",
+        "summary",
+        "first",
+        "last",
+        "closed",
+        "again",
+        "return"
+      ],
+      "taps": [
+        "cell",
+        "disclosure",
+        "disclosure"
+      ]
+    },
+    {
+      "width": 736,
+      "scale": 1,
+      "frames": [
+        "native",
+        "summary",
+        "first",
+        "last",
+        "closed",
+        "again",
+        "return"
+      ],
+      "taps": [
+        "cell",
+        "disclosure",
+        "disclosure"
+      ]
+    },
+    {
+      "width": 736,
+      "scale": 1.5,
+      "frames": [
+        "native",
+        "summary",
+        "first",
+        "last",
+        "closed",
+        "again",
+        "return"
+      ],
+      "taps": [
+        "cell",
+        "disclosure",
+        "disclosure"
+      ]
+    },
+    {
+      "width": 1060,
+      "scale": 1,
+      "frames": [
+        "native",
+        "summary",
+        "first",
+        "last",
+        "closed",
+        "again",
+        "return"
+      ],
+      "taps": [
+        "cell",
+        "disclosure",
+        "disclosure"
+      ]
+    },
+    {
+      "width": 490,
+      "scale": 2,
+      "frames": [
+        "native",
+        "summary",
+        "first",
+        "last",
+        "closed",
+        "again",
+        "return"
+      ],
+      "taps": [
+        "cell",
+        "disclosure",
+        "disclosure"
+      ]
+    }
+  ],
+  "interrupt": [
+    {
+      "width": 736,
+      "scale": 1,
+      "frames": [
+        "native",
+        "summary",
+        "interrupted",
+        "first",
+        "last",
+        "closed",
+        "again",
+        "return"
+      ],
+      "taps": [
+        "cell",
+        "disclosure",
+        "disclosure",
+        "disclosure",
+        "disclosure",
+        "disclosure",
+        "disclosure",
+        "disclosure",
+        "disclosure",
+        "disclosure"
+      ]
+    }
+  ]
+}

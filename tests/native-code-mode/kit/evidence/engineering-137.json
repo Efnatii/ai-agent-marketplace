@@ -1,0 +1,498 @@
+{
+  "inventory": "9d8941398a2f80feba643adb39ec75edf20d5c2b2e0d1a1c31b614a01089509b",
+  "probe": "f1e12448c89c6009a42f157d70f6e768919f873cb93fe5339dd5674d795e81d3",
+  "examples": {
+    "version": "1.0.37",
+    "hashes": {
+      "bill": "5e041a3c0ef5a0cf22a9fe5575a7d8456cac9c4bc8b230b731194ceaa8177289",
+      "csv": "10acf91dfb1ca82eaee1c42a709b8526c38ffc5c62dd42c081b40838e4aafee3",
+      "aux": "b5f19491fb4f22d187d0f8e724181b46f8dba3e7bdd6387396e4160d4ad95c14"
+    },
+    "csv": {
+      "total": 100,
+      "withQuantity": 95,
+      "missing": [
+        63,
+        95,
+        96,
+        97,
+        100
+      ],
+      "knownSubtotal": 137,
+      "unknownAtEnd": true,
+      "tablePages": 10,
+      "issues": 5,
+      "removed": 1,
+      "changed": 1
+    },
+    "estimate": {
+      "base": "8221.3",
+      "updated": "10411.5",
+      "full": "10411.5",
+      "recomputed": 1,
+      "reused": 1
+    },
+    "review": {
+      "files": 2,
+      "hits": 3,
+      "related": 1,
+      "sources": true
+    },
+    "calls": [
+      {
+        "op": "query",
+        "ms": 632.9433
+      },
+      {
+        "op": "query",
+        "ms": 70.2315
+      },
+      {
+        "op": "query",
+        "ms": 145.9757
+      },
+      {
+        "op": "table.page",
+        "ms": 18.5277
+      },
+      {
+        "op": "table.page",
+        "ms": 19.2684
+      },
+      {
+        "op": "table.page",
+        "ms": 19.078
+      },
+      {
+        "op": "table.page",
+        "ms": 17.5036
+      },
+      {
+        "op": "table.page",
+        "ms": 7.1268
+      },
+      {
+        "op": "table.page",
+        "ms": 6.6434
+      },
+      {
+        "op": "table.page",
+        "ms": 6.2013
+      },
+      {
+        "op": "table.page",
+        "ms": 6.5861
+      },
+      {
+        "op": "table.page",
+        "ms": 5.2223
+      },
+      {
+        "op": "table.check",
+        "ms": 9.1703
+      },
+      {
+        "op": "table.check",
+        "ms": 0.5846
+      },
+      {
+        "op": "engineering.check",
+        "ms": 53.4949
+      },
+      {
+        "op": "table.diff",
+        "ms": 0.5404
+      },
+      {
+        "op": "query",
+        "ms": 1719.2592
+      },
+      {
+        "op": "engineering.check",
+        "ms": 0.5973
+      },
+      {
+        "op": "engineering.check",
+        "ms": 0.0546
+      },
+      {
+        "op": "calc.update",
+        "ms": 24.992
+      },
+      {
+        "op": "calc.update",
+        "ms": 16.2667
+      },
+      {
+        "op": "calc.total",
+        "ms": 0.2119
+      },
+      {
+        "op": "index.update",
+        "ms": 106.3233
+      },
+      {
+        "op": "index.update",
+        "ms": 9.6547
+      },
+      {
+        "op": "index.search",
+        "ms": 5.0815
+      },
+      {
+        "op": "index.source",
+        "ms": 15.1838
+      },
+      {
+        "op": "index.impact",
+        "ms": 5.4029
+      }
+    ]
+  },
+  "reference": "6e77350452ac71ef67e3bc81e2b324e3918628780d396854a17aed63b6c2900e",
+  "checks": 85,
+  "before": 85,
+  "after": 85,
+  "rows": {
+    "zero-priced-line": [
+      true,
+      true
+    ],
+    "mismatch-unit": [
+      true,
+      true
+    ],
+    "one-absent-unit": [
+      true,
+      true
+    ],
+    "default-one-absent-unit": [
+      true,
+      true
+    ],
+    "both-absent-explicit-unit": [
+      true,
+      true
+    ],
+    "both-blank-explicit-unit": [
+      true,
+      true
+    ],
+    "mismatch-article": [
+      true,
+      true
+    ],
+    "one-absent-article": [
+      true,
+      true
+    ],
+    "default-one-absent-article": [
+      true,
+      true
+    ],
+    "both-absent-explicit-article": [
+      true,
+      true
+    ],
+    "both-blank-explicit-article": [
+      true,
+      true
+    ],
+    "duplicate-evidence": [
+      true,
+      true
+    ],
+    "duplicate-source": [
+      true,
+      true
+    ],
+    "require-from-spec": [
+      true,
+      true
+    ],
+    "evidence-row-gone": [
+      true,
+      true
+    ],
+    "zero-not-null": [
+      true,
+      true
+    ],
+    "quantity-changed": [
+      true,
+      true
+    ],
+    "negative-quantity": [
+      true,
+      true
+    ],
+    "bad-grouping": [
+      true,
+      true
+    ],
+    "absent-price": [
+      true,
+      true
+    ],
+    "required-amount": [
+      true,
+      true
+    ],
+    "total-requires-prices": [
+      true,
+      true
+    ],
+    "nonempty-prices": [
+      true,
+      true
+    ],
+    "unrequested-vacuous-compare": [
+      true,
+      true
+    ],
+    "empty-spec-not-valid": [
+      true,
+      true
+    ],
+    "check-unit-even-if-quantity-invalid": [
+      true,
+      true
+    ],
+    "malformed-evidence": [
+      true,
+      true
+    ],
+    "empty-requirement": [
+      true,
+      true
+    ],
+    "columns": [
+      true,
+      true
+    ],
+    "one-column-string": [
+      true,
+      true
+    ],
+    "negative-blocked": [
+      true,
+      true
+    ],
+    "decimal-count": [
+      true,
+      true
+    ],
+    "limit-exceeded": [
+      true,
+      true
+    ],
+    "limit-valid": [
+      true,
+      true
+    ],
+    "bounds-inverted": [
+      true,
+      true
+    ],
+    "bounds-unknown-option": [
+      true,
+      true
+    ],
+    "duplicate-flag": [
+      true,
+      true
+    ],
+    "missing-code": [
+      true,
+      true
+    ],
+    "unit-check": [
+      true,
+      true
+    ],
+    "omitted-page": [
+      true,
+      true
+    ],
+    "count-check": [
+      true,
+      true
+    ],
+    "RU-amount": [
+      true,
+      true
+    ],
+    "null-vs-zero": [
+      true,
+      true
+    ],
+    "empty-evidence": [
+      true,
+      true
+    ],
+    "pages-without-row-set": [
+      true,
+      true
+    ],
+    "invalid-units": [
+      true,
+      true
+    ],
+    "page-boolean": [
+      true,
+      true
+    ],
+    "expected-boolean": [
+      true,
+      true
+    ],
+    "all-missing-amounts": [
+      true,
+      true
+    ],
+    "no-duplicate-amount-issue": [
+      true,
+      true
+    ],
+    "multi-key-diff": [
+      true,
+      true
+    ],
+    "absent-vs-null": [
+      true,
+      true
+    ],
+    "recipe-decimal": [
+      true,
+      true
+    ],
+    "duplicate-diff": [
+      true,
+      true
+    ],
+    "space-key-diff": [
+      true,
+      true
+    ],
+    "calculation-localized": [
+      true,
+      true
+    ],
+    "same-decimal": [
+      true,
+      true
+    ],
+    "fractional-precision": [
+      true,
+      true
+    ],
+    "formula-cycle": [
+      true,
+      true
+    ],
+    "initial": [
+      true,
+      true
+    ],
+    "version-boolean": [
+      true,
+      true
+    ],
+    "blank-row-key": [
+      true,
+      true
+    ],
+    "rollback-on-bad-input": [
+      true,
+      true
+    ],
+    "increment-only": [
+      true,
+      true
+    ],
+    "edit-stale": [
+      true,
+      true
+    ],
+    "note-no-recompute": [
+      true,
+      true
+    ],
+    "remove-add": [
+      true,
+      true
+    ],
+    "sql-sum": [
+      true,
+      true
+    ],
+    "page-start": [
+      true,
+      true
+    ],
+    "last-page": [
+      true,
+      true
+    ],
+    "input-xlsx": [
+      true,
+      true
+    ],
+    "index-add": [
+      true,
+      true
+    ],
+    "index-reuse": [
+      true,
+      true
+    ],
+    "index-search": [
+      true,
+      true
+    ],
+    "index-origin": [
+      true,
+      true
+    ],
+    "index-reject-stale": [
+      true,
+      true
+    ],
+    "index-update": [
+      true,
+      true
+    ],
+    "impact-by-tag": [
+      true,
+      true
+    ],
+    "add-multitag": [
+      true,
+      true
+    ],
+    "maintain-full-designation": [
+      true,
+      true
+    ],
+    "split-tag-set": [
+      true,
+      true
+    ],
+    "not-terminal-group": [
+      true,
+      true
+    ],
+    "requirements-with-group": [
+      true,
+      true
+    ],
+    "replace-multitag": [
+      true,
+      true
+    ],
+    "discard-old-groups": [
+      true,
+      true
+    ]
+  }
+}

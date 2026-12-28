@@ -14,21 +14,21 @@ description: >-
 
 `title` до 80 символов. Действие и объект на языке пользователя, даже при ожидании и `raw`.
 
-До сложного кода, выбора метода или проверки его версии вызови `title`, `op:"help"`, `inputs:{query:"задача"}` без кода. Язык задан → `inputs.language`. Простая арифметика, командлет, готовый `op`, проверенный импорт → сразу.
+До сложного кода и выбора методики — `op:"help"`, `inputs:{query:"задача"}`. Если задан язык, укажи `inputs.language`. Несколько задач → `inputs:{queries:["путь в графе",{query:"распаковать ZIP",language:"bun"}]}`. Проверь `results` по порядку. Простое действие, проверенный импорт или готовый `op` → сразу.
 
-Python → openpyxl, RapidFuzz, NetworkX, Shapely, Pint, lxml. PowerShell → ImportExcel, powershell-yaml. Node → papaparse, @babel/parser. Bun → decimal.js. ZIP → fflate, кодировки → iconv-lite. В REPL Node и Bun используй `await import("имя")`, проверь экспорт по `usage`.
+Python → openpyxl, NetworkX, Pint, Shapely, RapidFuzz. PowerShell → ImportExcel. Node → papaparse. Bun → decimal.js. ZIP → fflate, кодировки → iconv-lite. В Node и Bun — `await import("имя")`, сверяй `usage`.
 
 - PowerShell → `{"title":"Узнать версию модуля","language":"powershell","code":"Get-Module -ListAvailable Pester"}`
 - Python → `{"title":"Проверить граф","language":"python","code":"import networkx as nx\nprint(nx.__version__)"}`
 - TypeScript → `{"title":"Проверить цену","language":"bun","source_type":"typescript","code":"const p: number=6;console.log(p*2)"}`. JavaScript в Bun — без `source_type`.
-- Node.js → `{"title":"Узнать рабочую папку","language":"node","code":"nodeRepl.write(nodeRepl.cwd)"}`.
+- Node.js → `{"title":"Узнать папку","code":"nodeRepl.write(nodeRepl.cwd)"}`.
 - Файл → `{"title":"Сверить май","script_path":"audit.py","args":["за май","5"]}`. Без `code`.
 
 `language:"auto"` для явной первой команды. Не оборачивай языки в JS. Сервис → его MCP.
 
 ## Выбор операции
 
-Проверь `selection`, импорт и версию. Если нет подходящего модуля, ищи по формату. `proposal` → [установи](../native-install/SKILL.md) через `catalog.manager` и `script_path` при пользе и разрешении. Сверь `field`, `hostTool`, `route`. `catalog`, `job_id`, `edit`, `script_path` наверху.
+Проверь `selection`, импорт и версию. Нет модуля → поиск по формату. `proposal` → [установи](../native-install/SKILL.md) через `catalog.manager` и `script_path` при пользе и разрешении. Сверь `field`, `hostTool`, `route`. `catalog`, `job_id`, `edit`, `script_path` наверху.
 
 | Задача | Что вызвать |
 |---|---|

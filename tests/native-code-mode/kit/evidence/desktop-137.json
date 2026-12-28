@@ -1,0 +1,3431 @@
+{
+  "inventory": "9d8941398a2f80feba643adb39ec75edf20d5c2b2e0d1a1c31b614a01089509b",
+  "engine": "native-51caf9b30cba8a75",
+  "app": "0d0cb3591ac6660f577044df828e2238520f6ef6c2c7dc1632d94835a72360cc",
+  "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+  "driver": "fb1786be9d58cc546b7cf5ca310481516abf3878c7809575addd8df53e494439",
+  "seeded": {
+    "history": [
+      36,
+      0
+    ],
+    "legacy": [
+      1,
+      0
+    ],
+    "batch": [
+      4,
+      0
+    ],
+    "timeout": [
+      3,
+      0
+    ],
+    "problem": [
+      1,
+      1
+    ],
+    "empty": [
+      1,
+      0
+    ],
+    "table": [
+      1,
+      0
+    ],
+    "raw": [
+      4,
+      0
+    ],
+    "title": [
+      4,
+      0
+    ],
+    "recovery": [
+      2,
+      1
+    ],
+    "unnamed": [
+      3,
+      3
+    ],
+    "named": [
+      3,
+      3
+    ]
+  },
+  "inference": false,
+  "desktop": "separate Win+Tab",
+  "hwndChecked": true,
+  "activeDeskPreserved": true,
+  "history": {
+    "actions": 36,
+    "shown": 30,
+    "visible": 1,
+    "groups": 5,
+    "repeat": 22,
+    "firstUnsettled": false
+  },
+  "earlyExtraInsertions": [
+    "batch-repeat-e",
+    "batch-repeat-r",
+    "table-repeat-f",
+    "table-repeat-r"
+  ],
+  "guestObservations": {
+    "batch-repeat-h": {
+      "before": 9,
+      "after": 9,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 9
+    },
+    "batch-repeat-i": {
+      "before": 9,
+      "after": 9,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 9
+    },
+    "batch-repeat-k": {
+      "before": 9,
+      "after": 9,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 9
+    },
+    "batch-repeat-n": {
+      "before": 9,
+      "after": 9,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 9
+    },
+    "batch-repeat-q": {
+      "before": 1,
+      "after": 2,
+      "arrived": 1,
+      "left": 0,
+      "created": 1,
+      "peak": 2
+    },
+    "batch-repeat-r": {
+      "before": 9,
+      "after": 9,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 9
+    },
+    "empty-repeat-q": {
+      "before": 4,
+      "after": 5,
+      "arrived": 1,
+      "left": 0,
+      "created": 1,
+      "peak": 5
+    },
+    "history-repeat-h": {
+      "before": 9,
+      "after": 9,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 9
+    },
+    "history-repeat-i": {
+      "before": 9,
+      "after": 9,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 9
+    },
+    "history-repeat-j": {
+      "before": 9,
+      "after": 9,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 9
+    },
+    "history-repeat-k": {
+      "before": 9,
+      "after": 9,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 9
+    },
+    "history-repeat-l": {
+      "before": 9,
+      "after": 9,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 9
+    },
+    "history-repeat-m": {
+      "before": 9,
+      "after": 9,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 9
+    },
+    "history-repeat-n": {
+      "before": 9,
+      "after": 9,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 9
+    },
+    "history-repeat-o": {
+      "before": 9,
+      "after": 9,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 9
+    },
+    "history-repeat-p": {
+      "before": 9,
+      "after": 9,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 9
+    },
+    "history-repeat-q": {
+      "before": 0,
+      "after": 1,
+      "arrived": 1,
+      "left": 0,
+      "created": 1,
+      "peak": 1
+    },
+    "history-repeat-r": {
+      "before": 4,
+      "after": 4,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 4
+    },
+    "history-repeat-s": {
+      "before": 9,
+      "after": 9,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 9
+    },
+    "history-repeat-t": {
+      "before": 9,
+      "after": 9,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 9
+    },
+    "history-repeat-u": {
+      "before": 9,
+      "after": 9,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 9
+    },
+    "history-repeat-v": {
+      "before": 9,
+      "after": 9,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 9
+    },
+    "history-repeat-w": {
+      "before": 9,
+      "after": 9,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 9
+    },
+    "legacy-repeat-q": {
+      "before": 5,
+      "after": 6,
+      "arrived": 1,
+      "left": 0,
+      "created": 1,
+      "peak": 6
+    },
+    "named-repeat-q": {
+      "before": 9,
+      "after": 9,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 9
+    },
+    "problem-repeat-n": {
+      "before": 9,
+      "after": 9,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 9
+    },
+    "problem-repeat-q": {
+      "before": 4,
+      "after": 4,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 4
+    },
+    "problem-repeat-r": {
+      "before": 8,
+      "after": 8,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 8
+    },
+    "problem-repeat-s": {
+      "before": 9,
+      "after": 9,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 9
+    },
+    "raw-repeat-q": {
+      "before": 6,
+      "after": 7,
+      "arrived": 1,
+      "left": 0,
+      "created": 1,
+      "peak": 7
+    },
+    "recovery-repeat-q": {
+      "before": 8,
+      "after": 9,
+      "arrived": 1,
+      "left": 0,
+      "created": 1,
+      "peak": 9
+    },
+    "table-repeat-h": {
+      "before": 9,
+      "after": 9,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 9
+    },
+    "table-repeat-j": {
+      "before": 9,
+      "after": 9,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 9
+    },
+    "table-repeat-l": {
+      "before": 9,
+      "after": 9,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 9
+    },
+    "table-repeat-o": {
+      "before": 9,
+      "after": 9,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 9
+    },
+    "table-repeat-q": {
+      "before": 3,
+      "after": 4,
+      "arrived": 1,
+      "left": 0,
+      "created": 1,
+      "peak": 4
+    },
+    "table-repeat-r": {
+      "before": 9,
+      "after": 9,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 9
+    },
+    "timeout-repeat-q": {
+      "before": 2,
+      "after": 3,
+      "arrived": 1,
+      "left": 0,
+      "created": 1,
+      "peak": 3
+    },
+    "title-refresh-q": {
+      "before": 0,
+      "after": 0,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 0
+    },
+    "title-repeat-n": {
+      "before": 9,
+      "after": 9,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 9
+    },
+    "title-repeat-q": {
+      "before": 9,
+      "after": 9,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 9
+    },
+    "title-repeat-r": {
+      "before": 7,
+      "after": 8,
+      "arrived": 1,
+      "left": 0,
+      "created": 1,
+      "peak": 8
+    },
+    "title-repeat-s": {
+      "before": 9,
+      "after": 9,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 9
+    },
+    "unnamed-repeat-q": {
+      "before": 9,
+      "after": 9,
+      "arrived": 0,
+      "left": 0,
+      "created": 0,
+      "peak": 9
+    }
+  },
+  "maximumRetained": 9,
+  "scenes": {
+    "batch-repeat-e": {
+      "own": true,
+      "entered": true,
+      "total": 78,
+      "samples": [
+        [
+          1,
+          [
+            215
+          ]
+        ],
+        [
+          462,
+          []
+        ],
+        [
+          606,
+          [
+            234
+          ]
+        ]
+      ],
+      "visible": [
+        234
+      ],
+      "added": 2,
+      "retained": 8,
+      "frame": true,
+      "tabs": 5,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "21cb2900028f47ae80232c61404a194041ebc94e99225f344d767b448edb9d17",
+      "image": "4bf56bf25b405dd0f38dac9a3b64d93c0a616341ecad969b1f3120c1c0f740e7"
+    },
+    "batch-repeat-h": {
+      "own": true,
+      "entered": true,
+      "total": 83,
+      "samples": [
+        [
+          1,
+          [
+            215
+          ]
+        ],
+        [
+          369,
+          [
+            234
+          ]
+        ]
+      ],
+      "visible": [
+        234
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 5,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "b8b41b2ffe5a52c3cde7e10e9843e8ac80d201d2375842a9fbb6f4ddb0502b09",
+      "image": "928ea379b24c59bc66300aeac114fcd33d2907f67031f3d31075e05a0aa23dba"
+    },
+    "batch-repeat-i": {
+      "own": true,
+      "entered": true,
+      "total": 85,
+      "samples": [
+        [
+          1,
+          [
+            215
+          ]
+        ],
+        [
+          381,
+          [
+            234
+          ]
+        ]
+      ],
+      "visible": [
+        234
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 5,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "ea157a5e6c1eac66d457e503d3600535abc3a1d92695b91a3e018a80b72c1e52",
+      "image": "928ea379b24c59bc66300aeac114fcd33d2907f67031f3d31075e05a0aa23dba"
+    },
+    "batch-repeat-k": {
+      "own": true,
+      "entered": true,
+      "total": 82,
+      "samples": [
+        [
+          1,
+          [
+            215
+          ]
+        ],
+        [
+          302,
+          [
+            234
+          ]
+        ]
+      ],
+      "visible": [
+        234
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 5,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "4580d099c09c27ff60adfc61590f9768a1844d2eb422a36a10ed521517264928",
+      "image": "928ea379b24c59bc66300aeac114fcd33d2907f67031f3d31075e05a0aa23dba"
+    },
+    "batch-repeat-n": {
+      "own": true,
+      "entered": true,
+      "total": 85,
+      "samples": [
+        [
+          1,
+          [
+            215
+          ]
+        ],
+        [
+          309,
+          [
+            234
+          ]
+        ]
+      ],
+      "visible": [
+        234
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 5,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "8a4018a66a4fa13eadb61960de43cac3b781c76f54dd8d741a2ec049c5fba40f",
+      "image": "928ea379b24c59bc66300aeac114fcd33d2907f67031f3d31075e05a0aa23dba"
+    },
+    "batch-repeat-q": {
+      "own": true,
+      "entered": true,
+      "total": 75,
+      "samples": [
+        [
+          0,
+          [
+            215
+          ]
+        ],
+        [
+          302,
+          []
+        ],
+        [
+          688,
+          [
+            200
+          ]
+        ],
+        [
+          1038,
+          [
+            234
+          ]
+        ]
+      ],
+      "visible": [
+        234
+      ],
+      "added": 1,
+      "retained": 1,
+      "frame": true,
+      "tabs": 5,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "058045311be415d9555352df71ef230d9941d9aa09964572a194bfff1ebf3944",
+      "image": "7850e5d83e30735addd9b25fd18ca12ac1aad33c5797b9b4c76fef2c9b0ecab7"
+    },
+    "batch-repeat-r": {
+      "own": true,
+      "entered": true,
+      "total": 78,
+      "samples": [
+        [
+          1,
+          [
+            215
+          ]
+        ],
+        [
+          393,
+          []
+        ],
+        [
+          537,
+          [
+            234
+          ]
+        ]
+      ],
+      "visible": [
+        234
+      ],
+      "added": 2,
+      "retained": 8,
+      "frame": true,
+      "tabs": 5,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "975f7bad49efb0dd38e7ca2125ff53c30ad9b44533840e0136107407297fabb3",
+      "image": "6413aa506a3254e9278f993a42213e8f76b0d5fe7dd168305d5061414bf9b086"
+    },
+    "batch-tab0-b": {
+      "own": true,
+      "entered": false,
+      "total": 88,
+      "samples": [
+        [
+          0,
+          [
+            234
+          ]
+        ],
+        [
+          1019,
+          [
+            92
+          ]
+        ],
+        [
+          1211,
+          [
+            578
+          ]
+        ]
+      ],
+      "visible": [
+        578
+      ],
+      "added": 0,
+      "retained": 1,
+      "frame": true,
+      "tabs": 5,
+      "actions": true,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "fafd6d14e41d6ea7b1efb790fa08c2d4f5a9588a012a689206522b784746fda1",
+      "image": "0d0e2f5850e92df3aaafe0227b5d256d1ea55865d2b3731cb8c265152e0c5968"
+    },
+    "batch-tab1-b": {
+      "own": true,
+      "entered": false,
+      "total": 70,
+      "samples": [
+        [
+          0,
+          [
+            578
+          ]
+        ],
+        [
+          841,
+          [
+            234
+          ]
+        ]
+      ],
+      "visible": [
+        234
+      ],
+      "added": 0,
+      "retained": 1,
+      "frame": true,
+      "tabs": 5,
+      "actions": true,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "7fa109ff902536a8fe4a2f48b73974384bef80aa3d61cc2b9d9b2648eac1a5ae",
+      "image": "c06ead9d60762342f3e230ef02e8e71fea5ba73ef9caaa0b90a3149d8ddbce55"
+    },
+    "batch-tab2-b": {
+      "own": true,
+      "entered": false,
+      "total": 48,
+      "samples": [
+        [
+          0,
+          [
+            234
+          ]
+        ]
+      ],
+      "visible": [
+        234
+      ],
+      "added": 0,
+      "retained": 1,
+      "frame": true,
+      "tabs": 5,
+      "actions": true,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "e9bf5ee29379e7171eff8b2b12fcabf68df42889912e6855eca526add955970d",
+      "image": "7850e5d83e30735addd9b25fd18ca12ac1aad33c5797b9b4c76fef2c9b0ecab7"
+    },
+    "batch-tab3-b": {
+      "own": true,
+      "entered": false,
+      "total": 58,
+      "samples": [
+        [
+          1,
+          [
+            234
+          ]
+        ],
+        [
+          260,
+          [
+            226
+          ]
+        ]
+      ],
+      "visible": [
+        226
+      ],
+      "added": 0,
+      "retained": 1,
+      "frame": true,
+      "tabs": 5,
+      "actions": true,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "1bbd50d7c91268736a9f0a6b22bab9c10a7f9ff7620f68750a75d0928415f98e",
+      "image": "dfe26ad6c5f98ff37e3ab5d5e072682cd278bba64072b86a9c76c976e25fcb6d"
+    },
+    "batch-tab4-b": {
+      "own": true,
+      "entered": false,
+      "total": 56,
+      "samples": [
+        [
+          1,
+          [
+            226
+          ]
+        ],
+        [
+          332,
+          [
+            234
+          ]
+        ]
+      ],
+      "visible": [
+        234
+      ],
+      "added": 0,
+      "retained": 1,
+      "frame": true,
+      "tabs": 5,
+      "actions": true,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "35879e22ba2f4b7cf0a2e58f1ee5647f318ae3c7c29f5573facf37a35b7501db",
+      "image": "4bf56bf25b405dd0f38dac9a3b64d93c0a616341ecad969b1f3120c1c0f740e7"
+    },
+    "batch-view-a": {
+      "own": true,
+      "entered": true,
+      "total": 127,
+      "samples": [
+        [
+          1,
+          [
+            215
+          ]
+        ],
+        [
+          480,
+          []
+        ],
+        [
+          1540,
+          [
+            200
+          ]
+        ],
+        [
+          2017,
+          [
+            234
+          ]
+        ]
+      ],
+      "visible": [
+        234
+      ],
+      "added": 1,
+      "retained": 1,
+      "frame": true,
+      "tabs": 5,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "d8de5941722b8d808fe0d64bea147c026ad2e1df52dc279974ce4a1ee24663e1",
+      "image": "7850e5d83e30735addd9b25fd18ca12ac1aad33c5797b9b4c76fef2c9b0ecab7"
+    },
+    "empty-repeat-q": {
+      "own": true,
+      "entered": true,
+      "total": 76,
+      "samples": [
+        [
+          0,
+          []
+        ],
+        [
+          1021,
+          [
+            200
+          ]
+        ],
+        [
+          1349,
+          [
+            215
+          ]
+        ]
+      ],
+      "visible": [
+        215
+      ],
+      "added": 1,
+      "retained": 4,
+      "frame": true,
+      "tabs": 2,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "7c5857b67b67c365a30a53186612a26c6cac9e23dc27285de28dc2ad78f0bbb5",
+      "image": "44218665208539e8d7c071d846cfe1734fdcb5a15a4d6afa4856947defdbf404"
+    },
+    "empty-view-a": {
+      "own": true,
+      "entered": true,
+      "total": 82,
+      "samples": [
+        [
+          0,
+          []
+        ],
+        [
+          1284,
+          [
+            200
+          ]
+        ],
+        [
+          1737,
+          [
+            215
+          ]
+        ]
+      ],
+      "visible": [
+        215
+      ],
+      "added": 1,
+      "retained": 4,
+      "frame": true,
+      "tabs": 2,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "e8f0f7cac7abde6e4f113ef7a3e019183a6864270a968bff8afaaca652b63151",
+      "image": "44218665208539e8d7c071d846cfe1734fdcb5a15a4d6afa4856947defdbf404"
+    },
+    "history-detail-d": {
+      "own": true,
+      "entered": false,
+      "total": 39,
+      "samples": [
+        [
+          1,
+          [
+            215
+          ]
+        ]
+      ],
+      "visible": [
+        215
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 35,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "c00052c5d45fc8e94bbc75bbf26065213e3e496496897970792f14fe306a7476",
+      "image": "39da1710e90b49844a7693a981bda325c76029858c72846365843afa419477a8"
+    },
+    "history-repeat-b": {
+      "own": true,
+      "entered": true,
+      "total": 82,
+      "samples": [
+        [
+          0,
+          [
+            512
+          ]
+        ],
+        [
+          310,
+          [
+            215
+          ]
+        ]
+      ],
+      "visible": [
+        215
+      ],
+      "added": 0,
+      "retained": 3,
+      "frame": true,
+      "tabs": 35,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "23b27c90c9c24a002a83b3950b6936b20212c0b02bf8e23143cb2badcef9a15c",
+      "image": "e8745f7bd145967ede1b6c941042c46d8469c5a7190dc5dc9a15cfbe18f8444b"
+    },
+    "history-repeat-c": {
+      "own": true,
+      "entered": true,
+      "total": 82,
+      "samples": [
+        [
+          2,
+          []
+        ],
+        [
+          355,
+          [
+            215
+          ]
+        ]
+      ],
+      "visible": [
+        215
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 35,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "5b2892a5e8a2f0e95c0be581095f6d8a213668ea7fa9c2cdc07df0f3ec6ac81d",
+      "image": "7e963afd79d44c55158779415f52b4539fedd41d683a4c1c182c43db83c9c83e"
+    },
+    "history-repeat-d": {
+      "own": true,
+      "entered": true,
+      "total": 82,
+      "samples": [
+        [
+          1,
+          []
+        ],
+        [
+          348,
+          [
+            215
+          ]
+        ]
+      ],
+      "visible": [
+        215
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 35,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "eaea5485f1425f68a68069154579094c5aeaad26c6f970d184f590cba36f2f72",
+      "image": "7e963afd79d44c55158779415f52b4539fedd41d683a4c1c182c43db83c9c83e"
+    },
+    "history-repeat-e": {
+      "own": true,
+      "entered": true,
+      "total": 80,
+      "samples": [
+        [
+          1,
+          [
+            271
+          ]
+        ],
+        [
+          359,
+          [
+            215
+          ]
+        ]
+      ],
+      "visible": [
+        215
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 35,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "f64aada3687909aa89d2c1136710d5ebb43c1bd66f6aac6f928fd1b3894ff856",
+      "image": "39da1710e90b49844a7693a981bda325c76029858c72846365843afa419477a8"
+    },
+    "history-repeat-f": {
+      "own": true,
+      "entered": true,
+      "total": 82,
+      "samples": [
+        [
+          1,
+          [
+            234
+          ]
+        ],
+        [
+          288,
+          [
+            215
+          ]
+        ]
+      ],
+      "visible": [
+        215
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 35,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "0636792b34cfea70c958c5d7bad559906510e3d9b442c55920ffc229fd0e9911",
+      "image": "39da1710e90b49844a7693a981bda325c76029858c72846365843afa419477a8"
+    },
+    "history-repeat-g": {
+      "own": true,
+      "entered": true,
+      "total": 81,
+      "samples": [
+        [
+          1,
+          [
+            512
+          ]
+        ],
+        [
+          256,
+          [
+            215
+          ]
+        ]
+      ],
+      "visible": [
+        215
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 35,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "fbae6967b402e84c5419fd566aa99b2a7e5953113c6cb3e75b5265c084416c1b",
+      "image": "39da1710e90b49844a7693a981bda325c76029858c72846365843afa419477a8"
+    },
+    "history-repeat-h": {
+      "own": true,
+      "entered": true,
+      "total": 79,
+      "samples": [
+        [
+          1,
+          [
+            234
+          ]
+        ],
+        [
+          362,
+          [
+            215
+          ]
+        ]
+      ],
+      "visible": [
+        215
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 35,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "5b0d24569b6758a3237a5a29c7a04bc6d6fdb917fcbe2946c6cc9f069bbf50b3",
+      "image": "39da1710e90b49844a7693a981bda325c76029858c72846365843afa419477a8"
+    },
+    "history-repeat-i": {
+      "own": true,
+      "entered": true,
+      "total": 79,
+      "samples": [
+        [
+          1,
+          [
+            512
+          ]
+        ],
+        [
+          309,
+          [
+            215
+          ]
+        ]
+      ],
+      "visible": [
+        215
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 35,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "478192c7ed099cbfb5f1a683f0c5690980dc8222d8bfd396d2d2d358b168fbed",
+      "image": "39da1710e90b49844a7693a981bda325c76029858c72846365843afa419477a8"
+    },
+    "history-repeat-j": {
+      "own": true,
+      "entered": true,
+      "total": 80,
+      "samples": [
+        [
+          1,
+          [
+            234
+          ]
+        ],
+        [
+          339,
+          [
+            215
+          ]
+        ]
+      ],
+      "visible": [
+        215
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 35,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "8504ec2e642a6fea97047aba184d2a914f457230adff3e8a82122cf758f353fa",
+      "image": "39da1710e90b49844a7693a981bda325c76029858c72846365843afa419477a8"
+    },
+    "history-repeat-k": {
+      "own": true,
+      "entered": true,
+      "total": 81,
+      "samples": [
+        [
+          1,
+          [
+            512
+          ]
+        ],
+        [
+          268,
+          [
+            215
+          ]
+        ]
+      ],
+      "visible": [
+        215
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 35,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "05929f981a419a761afb054f08886b51c90034a8d045160d79d883f874ee2963",
+      "image": "39da1710e90b49844a7693a981bda325c76029858c72846365843afa419477a8"
+    },
+    "history-repeat-l": {
+      "own": true,
+      "entered": true,
+      "total": 82,
+      "samples": [
+        [
+          1,
+          [
+            234
+          ]
+        ],
+        [
+          266,
+          [
+            215
+          ]
+        ]
+      ],
+      "visible": [
+        215
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 35,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "4d76a568d548077a6cee799b58eb9bbe3cb3239632e81f1b40586d8cdd316f06",
+      "image": "39da1710e90b49844a7693a981bda325c76029858c72846365843afa419477a8"
+    },
+    "history-repeat-m": {
+      "own": true,
+      "entered": true,
+      "total": 85,
+      "samples": [
+        [
+          1,
+          [
+            512
+          ]
+        ],
+        [
+          322,
+          [
+            215
+          ]
+        ]
+      ],
+      "visible": [
+        215
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 35,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "d617663cf37a66bc4c2e93a340b9fe65ea99232281c92561793a85c53d5957aa",
+      "image": "39da1710e90b49844a7693a981bda325c76029858c72846365843afa419477a8"
+    },
+    "history-repeat-n": {
+      "own": true,
+      "entered": true,
+      "total": 83,
+      "samples": [
+        [
+          1,
+          [
+            271
+          ]
+        ],
+        [
+          362,
+          [
+            215
+          ]
+        ]
+      ],
+      "visible": [
+        215
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 35,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "c4e099945205c41a9a22b02a95a79613506e341204c182d55ca1a671ceca5408",
+      "image": "39da1710e90b49844a7693a981bda325c76029858c72846365843afa419477a8"
+    },
+    "history-repeat-o": {
+      "own": true,
+      "entered": true,
+      "total": 84,
+      "samples": [
+        [
+          0,
+          [
+            234
+          ]
+        ],
+        [
+          328,
+          [
+            215
+          ]
+        ]
+      ],
+      "visible": [
+        215
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 35,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "f781e737a78c5acc18f89ea78c4905ca02ddc537a730bdcb2c5fd44cae8e5e64",
+      "image": "39da1710e90b49844a7693a981bda325c76029858c72846365843afa419477a8"
+    },
+    "history-repeat-p": {
+      "own": true,
+      "entered": true,
+      "total": 82,
+      "samples": [
+        [
+          1,
+          [
+            512
+          ]
+        ],
+        [
+          307,
+          [
+            215
+          ]
+        ]
+      ],
+      "visible": [
+        215
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 35,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "7b5eb4bd628f739636aeeaca14a71a284f146d1a8d0bd154df72866c585f4439",
+      "image": "39da1710e90b49844a7693a981bda325c76029858c72846365843afa419477a8"
+    },
+    "history-repeat-q": {
+      "own": true,
+      "entered": true,
+      "total": 91,
+      "samples": [
+        [
+          0,
+          []
+        ],
+        [
+          2458,
+          [
+            200
+          ]
+        ],
+        [
+          2942,
+          [
+            215
+          ]
+        ]
+      ],
+      "visible": [
+        215
+      ],
+      "added": 1,
+      "retained": 0,
+      "frame": true,
+      "tabs": 35,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "86c47c85b79a90bf4c1041235c219a5d12b61a51226fc6bc3eeb64629e3f3578",
+      "image": "e8745f7bd145967ede1b6c941042c46d8469c5a7190dc5dc9a15cfbe18f8444b"
+    },
+    "history-repeat-r": {
+      "own": true,
+      "entered": true,
+      "total": 82,
+      "samples": [
+        [
+          1,
+          [
+            512
+          ]
+        ],
+        [
+          308,
+          [
+            215
+          ]
+        ]
+      ],
+      "visible": [
+        215
+      ],
+      "added": 0,
+      "retained": 3,
+      "frame": true,
+      "tabs": 35,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "a3d12aa22cb1b11b50fe4e8202ccf6f362c6abba54fcecb39ed206488b045c80",
+      "image": "e8745f7bd145967ede1b6c941042c46d8469c5a7190dc5dc9a15cfbe18f8444b"
+    },
+    "history-repeat-s": {
+      "own": true,
+      "entered": true,
+      "total": 82,
+      "samples": [
+        [
+          1,
+          []
+        ],
+        [
+          311,
+          [
+            215
+          ]
+        ]
+      ],
+      "visible": [
+        215
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 35,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "7199781ebba1f186f0b605b4273486525a99e897458cc1575c98579fc5496aa4",
+      "image": "7e963afd79d44c55158779415f52b4539fedd41d683a4c1c182c43db83c9c83e"
+    },
+    "history-repeat-t": {
+      "own": true,
+      "entered": true,
+      "total": 83,
+      "samples": [
+        [
+          1,
+          []
+        ],
+        [
+          308,
+          [
+            215
+          ]
+        ]
+      ],
+      "visible": [
+        215
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 35,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "7f75730e7b1b1ef467d017d18b78732819b650fdd604e87039060a4b25caa0b3",
+      "image": "7e963afd79d44c55158779415f52b4539fedd41d683a4c1c182c43db83c9c83e"
+    },
+    "history-repeat-u": {
+      "own": true,
+      "entered": true,
+      "total": 82,
+      "samples": [
+        [
+          1,
+          [
+            271
+          ]
+        ],
+        [
+          274,
+          [
+            215
+          ]
+        ]
+      ],
+      "visible": [
+        215
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 35,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "ce9aceff0239e2354004f745c619b17a8035e0b90ade998f038476b2ce313f77",
+      "image": "7e963afd79d44c55158779415f52b4539fedd41d683a4c1c182c43db83c9c83e"
+    },
+    "history-repeat-v": {
+      "own": true,
+      "entered": true,
+      "total": 81,
+      "samples": [
+        [
+          1,
+          [
+            234
+          ]
+        ],
+        [
+          369,
+          [
+            215
+          ]
+        ]
+      ],
+      "visible": [
+        215
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 35,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "c671bd9de77f3e226a25fe7f7964fcfdec002f701ba6a213bf8badb645eec097",
+      "image": "7e963afd79d44c55158779415f52b4539fedd41d683a4c1c182c43db83c9c83e"
+    },
+    "history-repeat-w": {
+      "own": true,
+      "entered": true,
+      "total": 82,
+      "samples": [
+        [
+          1,
+          [
+            512
+          ]
+        ],
+        [
+          370,
+          [
+            215
+          ]
+        ]
+      ],
+      "visible": [
+        215
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 35,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "2d44fac2be03dbb58bd7daceceb85e487ad647065811ee6c83f3a3c013ff5ede",
+      "image": "7e963afd79d44c55158779415f52b4539fedd41d683a4c1c182c43db83c9c83e"
+    },
+    "history-tab1-g": {
+      "own": true,
+      "entered": false,
+      "total": 46,
+      "samples": [
+        [
+          1,
+          [
+            215
+          ]
+        ],
+        [
+          107,
+          [
+            99
+          ]
+        ],
+        [
+          151,
+          [
+            192
+          ]
+        ]
+      ],
+      "visible": [
+        192
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 35,
+      "actions": true,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "6bd1f3f64f4c14bc926a33f5489c3767b4166112066d4019e52bc08a3cd6c3d1",
+      "image": "4f263160d2110ad003fad7727b989f4dbe0ffcfa1df83d22f83ab20da5d49c15"
+    },
+    "history-tab34-g": {
+      "own": true,
+      "entered": false,
+      "total": 46,
+      "samples": [
+        [
+          1,
+          [
+            192
+          ]
+        ],
+        [
+          111,
+          [
+            215
+          ]
+        ]
+      ],
+      "visible": [
+        215
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 35,
+      "actions": true,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "ea8c8a756ba650983e8de42bb211abad0adf7f6b7d7d447ecc88ef6ca552ec1a",
+      "image": "39da1710e90b49844a7693a981bda325c76029858c72846365843afa419477a8"
+    },
+    "history-view-a": {
+      "own": true,
+      "entered": true,
+      "total": 119,
+      "samples": [
+        [
+          0,
+          []
+        ],
+        [
+          2886,
+          [
+            200
+          ]
+        ],
+        [
+          5013,
+          [
+            215
+          ]
+        ]
+      ],
+      "visible": [
+        215
+      ],
+      "added": 1,
+      "retained": 0,
+      "frame": true,
+      "tabs": 35,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "96b563f9249990f7ee1d86fab0e9f22ce332932d472fff3b2cf917d2a8ed669a",
+      "image": "e8745f7bd145967ede1b6c941042c46d8469c5a7190dc5dc9a15cfbe18f8444b"
+    },
+    "legacy-repeat-q": {
+      "own": true,
+      "entered": true,
+      "total": 73,
+      "samples": [
+        [
+          1,
+          [
+            215
+          ]
+        ],
+        [
+          288,
+          []
+        ],
+        [
+          742,
+          [
+            200
+          ]
+        ],
+        [
+          1071,
+          [
+            271
+          ]
+        ]
+      ],
+      "visible": [
+        271
+      ],
+      "added": 1,
+      "retained": 5,
+      "frame": true,
+      "tabs": 2,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "ae0e147bc781fc231f95445094717bb7ab864f9f3e557b10ab64f713ac2c6a1b",
+      "image": "064fb46f845b2c9505780c7a501a3cf3cb4f5d501511c7719d0ad1e98f2faf6e"
+    },
+    "legacy-view-a": {
+      "own": true,
+      "entered": true,
+      "total": 77,
+      "samples": [
+        [
+          1,
+          [
+            215
+          ]
+        ],
+        [
+          392,
+          []
+        ],
+        [
+          1215,
+          [
+            200
+          ]
+        ],
+        [
+          1775,
+          [
+            246
+          ]
+        ]
+      ],
+      "visible": [
+        246
+      ],
+      "added": 1,
+      "retained": 5,
+      "frame": true,
+      "tabs": 2,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "74d3b18f4edd743c96d5b28a51f1f494f6b92cf99be13ace9d24709641cdb3d8",
+      "image": "f2980bea7f3af62058909e3d52d9ac3d2c388a04f60d2500e1705e6e92fba3c7"
+    },
+    "named-repeat-q": {
+      "own": true,
+      "entered": true,
+      "total": 76,
+      "samples": [
+        [
+          1,
+          []
+        ]
+      ],
+      "visible": [],
+      "added": 1,
+      "retained": 9,
+      "frame": false,
+      "tabs": 0,
+      "actions": false,
+      "overflow": null,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "c0cf4b78b33b28f07f2ebc636fc771ad9ded202a8b7108c29c23b5c3523e2b33",
+      "image": "8888221b87d259232f5460862e37e0574bd8680dee6d8ccab65e80097be07bbf"
+    },
+    "named-view-a": {
+      "own": true,
+      "entered": true,
+      "total": 71,
+      "samples": [
+        [
+          1,
+          []
+        ]
+      ],
+      "visible": [],
+      "added": 1,
+      "retained": 9,
+      "frame": false,
+      "tabs": 0,
+      "actions": false,
+      "overflow": null,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "f0acc8e67d3e2db8af004e796b5c17f9925cdc147c6782f18a89519a10f380ba",
+      "image": "98298a172b6a6683282d11af779b7dff8acfbf78a39270183d81c6e73617b637"
+    },
+    "problem-detail-c": {
+      "own": true,
+      "entered": false,
+      "total": 40,
+      "samples": [
+        [
+          1,
+          []
+        ]
+      ],
+      "visible": [],
+      "added": 0,
+      "retained": 8,
+      "frame": false,
+      "tabs": 0,
+      "actions": false,
+      "overflow": null,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "7b8ae7e26b1444c9cddb83a06d39f6c36149344be98fbb152bb52efcbc199c73",
+      "image": "5d26d2d240925ce6932c5627aa714058044baffe592e09897b38ee23442cd10e"
+    },
+    "problem-err-d": {
+      "own": true,
+      "entered": false,
+      "total": 40,
+      "samples": [
+        [
+          1,
+          []
+        ]
+      ],
+      "visible": [],
+      "added": 0,
+      "retained": 9,
+      "frame": false,
+      "tabs": 0,
+      "actions": false,
+      "overflow": null,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "e31d6344a3c6730722b186e8004250d215d031154ab0a0b09a5e909eb06191eb",
+      "image": "60a4c746467218a1319229855c9707ec74bc9fb5a4bc5887a53bcf55c16e7793"
+    },
+    "problem-repeat-c": {
+      "own": true,
+      "entered": true,
+      "total": 81,
+      "samples": [
+        [
+          1,
+          [
+            271
+          ]
+        ],
+        [
+          347,
+          []
+        ]
+      ],
+      "visible": [],
+      "added": 0,
+      "retained": 8,
+      "frame": false,
+      "tabs": 0,
+      "actions": false,
+      "overflow": null,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "34f78edd5afd464629220f7f666898ec1280ec378aa58c18e3949e3db18c9106",
+      "image": "411a254610e1d3b0c40086019c5d8c330cf0650415a3dfaa4927e003b2350e46"
+    },
+    "problem-repeat-d": {
+      "own": true,
+      "entered": true,
+      "total": 80,
+      "samples": [
+        [
+          1,
+          [
+            215
+          ]
+        ],
+        [
+          323,
+          []
+        ]
+      ],
+      "visible": [],
+      "added": 0,
+      "retained": 9,
+      "frame": false,
+      "tabs": 0,
+      "actions": false,
+      "overflow": null,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "65aafe6337c24403f4273079b1faa8863487f68c79a10ab90232e7a389f33590",
+      "image": "ac641081135a4cdcb5690ce84ee8b1f81f83cf9dfbcb6b4833880b1514ae08d5"
+    },
+    "problem-repeat-n": {
+      "own": true,
+      "entered": true,
+      "total": 453,
+      "samples": [
+        [
+          1,
+          [
+            215
+          ]
+        ],
+        [
+          356,
+          []
+        ]
+      ],
+      "visible": [],
+      "added": 0,
+      "retained": 9,
+      "frame": false,
+      "tabs": 0,
+      "actions": false,
+      "overflow": null,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "5d3bddc2de07ae06d46df28b74916654a1af3360b68c8fdfc550d03e028cafd9",
+      "image": "60a4c746467218a1319229855c9707ec74bc9fb5a4bc5887a53bcf55c16e7793"
+    },
+    "problem-repeat-q": {
+      "own": true,
+      "entered": true,
+      "total": 72,
+      "samples": [
+        [
+          1,
+          [
+            215
+          ]
+        ],
+        [
+          301,
+          []
+        ]
+      ],
+      "visible": [],
+      "added": 0,
+      "retained": 4,
+      "frame": false,
+      "tabs": 0,
+      "actions": false,
+      "overflow": null,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "b6aca77bfb1fd02a0dfd5690be929be06dae131fe6cf72b43b57fa9a012e71be",
+      "image": "51f7d318b42e8b113797aa600a7c8e89e178fd0271557127cc9ebb5d2d0040b4"
+    },
+    "problem-repeat-r": {
+      "own": true,
+      "entered": true,
+      "total": 81,
+      "samples": [
+        [
+          0,
+          [
+            271
+          ]
+        ],
+        [
+          249,
+          []
+        ]
+      ],
+      "visible": [],
+      "added": 0,
+      "retained": 8,
+      "frame": false,
+      "tabs": 0,
+      "actions": false,
+      "overflow": null,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "91e024800333d9f1f30173e708458ee4de752cf2c2cb64cfc21ee602328d6ad0",
+      "image": "3e501c81fc8a0b128f8c83589fe94e3ace18b080aa5ec4f8926004dc52224a51"
+    },
+    "problem-repeat-s": {
+      "own": true,
+      "entered": true,
+      "total": 81,
+      "samples": [
+        [
+          1,
+          [
+            215
+          ]
+        ],
+        [
+          338,
+          []
+        ]
+      ],
+      "visible": [],
+      "added": 0,
+      "retained": 9,
+      "frame": false,
+      "tabs": 0,
+      "actions": false,
+      "overflow": null,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "95e8f44d84bfa42d84aa11a0a305a2c68874b39dbdc898c5bcbc0066480f04f3",
+      "image": "51f7d318b42e8b113797aa600a7c8e89e178fd0271557127cc9ebb5d2d0040b4"
+    },
+    "problem-view-a": {
+      "own": true,
+      "entered": true,
+      "total": 71,
+      "samples": [
+        [
+          0,
+          [
+            215
+          ]
+        ],
+        [
+          486,
+          []
+        ]
+      ],
+      "visible": [],
+      "added": 0,
+      "retained": 4,
+      "frame": false,
+      "tabs": 0,
+      "actions": false,
+      "overflow": null,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "a1324074bff9dc1e908d7d9b8d098f04f11e9f4e700665a14e3da7226f395bb3",
+      "image": "51f7d318b42e8b113797aa600a7c8e89e178fd0271557127cc9ebb5d2d0040b4"
+    },
+    "raw-repeat-q": {
+      "own": true,
+      "entered": true,
+      "total": 78,
+      "samples": [
+        [
+          1,
+          [
+            271
+          ]
+        ],
+        [
+          232,
+          []
+        ],
+        [
+          558,
+          [
+            200
+          ]
+        ],
+        [
+          841,
+          [
+            234
+          ]
+        ]
+      ],
+      "visible": [
+        234
+      ],
+      "added": 1,
+      "retained": 6,
+      "frame": true,
+      "tabs": 5,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "2cf4206e1f8bbe8bf21afcfede302f523954fa7041f9e5752431c7a988d8afc0",
+      "image": "de46d70e96606b80390a57d577288616bde9d8e68b13f47f221ad79e13f19fe2"
+    },
+    "raw-view-a": {
+      "own": true,
+      "entered": true,
+      "total": 81,
+      "samples": [
+        [
+          1,
+          [
+            271
+          ]
+        ],
+        [
+          460,
+          []
+        ],
+        [
+          1297,
+          [
+            200
+          ]
+        ],
+        [
+          1738,
+          [
+            234
+          ]
+        ]
+      ],
+      "visible": [
+        234
+      ],
+      "added": 1,
+      "retained": 6,
+      "frame": true,
+      "tabs": 5,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "ef11e5595dd18a9315897f96b04538f6203c6874433cd020f8eaff6a6075327f",
+      "image": "9222eecd828eb890c5c898daee141e2f61af2deb6578a9e132e78b8db751072e"
+    },
+    "recovery-repeat-q": {
+      "own": true,
+      "entered": true,
+      "total": 75,
+      "samples": [
+        [
+          0,
+          []
+        ],
+        [
+          739,
+          [
+            200
+          ]
+        ],
+        [
+          1087,
+          [
+            279
+          ]
+        ]
+      ],
+      "visible": [
+        279
+      ],
+      "added": 1,
+      "retained": 8,
+      "frame": true,
+      "tabs": 2,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "860f6aea9b9b2d71b0a9093a01502e1a68129bcb35d8a2a6bab61a1c851d1cb5",
+      "image": "d7cc20239c33d20faf878c34488b134cd9e775a2fdf78d972fd59f445d484b09"
+    },
+    "recovery-view-a": {
+      "own": true,
+      "entered": true,
+      "total": 80,
+      "samples": [
+        [
+          1,
+          []
+        ],
+        [
+          1229,
+          [
+            200
+          ]
+        ],
+        [
+          1542,
+          [
+            279
+          ]
+        ]
+      ],
+      "visible": [
+        279
+      ],
+      "added": 1,
+      "retained": 8,
+      "frame": true,
+      "tabs": 2,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "ff8f9ac59368846e4db8ffb960bf5bbe0b67b4adb7c4b5c309522446c116ff3a",
+      "image": "26d67d4b66beeb05405dbe20d829a6c6761fb023cac894913074e4b712e25ab3"
+    },
+    "table-next-a": {
+      "own": true,
+      "entered": false,
+      "total": 44,
+      "samples": [
+        [
+          0,
+          [
+            512
+          ]
+        ]
+      ],
+      "visible": [
+        512
+      ],
+      "added": 0,
+      "retained": 3,
+      "frame": true,
+      "tabs": 2,
+      "actions": true,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "0d346958b47ca8cbe70989f636cdf3c8c80c8aae721e5e6078d994a522c08ecf",
+      "image": "bae2a8719428f61b751f26e7f64f7cb6047c7804da81389ef544455152c13222"
+    },
+    "table-repeat-f": {
+      "own": true,
+      "entered": true,
+      "total": 84,
+      "samples": [
+        [
+          2,
+          [
+            215
+          ]
+        ],
+        [
+          394,
+          []
+        ],
+        [
+          516,
+          [
+            512
+          ]
+        ]
+      ],
+      "visible": [
+        512
+      ],
+      "added": 2,
+      "retained": 8,
+      "frame": true,
+      "tabs": 2,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "3fc773ad856e75658e2758b17326d0b038085bb583ff108f999d7bab08fe8ec4",
+      "image": "bae2a8719428f61b751f26e7f64f7cb6047c7804da81389ef544455152c13222"
+    },
+    "table-repeat-h": {
+      "own": true,
+      "entered": true,
+      "total": 83,
+      "samples": [
+        [
+          1,
+          [
+            215
+          ]
+        ],
+        [
+          380,
+          [
+            512
+          ]
+        ]
+      ],
+      "visible": [
+        512
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 2,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "c3a7da2420c199be9eb6a852812b7bd7c2449d289b4b52d98d537a397dd6375a",
+      "image": "bae2a8719428f61b751f26e7f64f7cb6047c7804da81389ef544455152c13222"
+    },
+    "table-repeat-j": {
+      "own": true,
+      "entered": true,
+      "total": 87,
+      "samples": [
+        [
+          1,
+          [
+            215
+          ]
+        ],
+        [
+          364,
+          [
+            512
+          ]
+        ]
+      ],
+      "visible": [
+        512
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 2,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "7d5de5bc1af77393961b3dabb0f65739802d06068a2d6cebddee7683a4c66402",
+      "image": "bae2a8719428f61b751f26e7f64f7cb6047c7804da81389ef544455152c13222"
+    },
+    "table-repeat-l": {
+      "own": true,
+      "entered": true,
+      "total": 90,
+      "samples": [
+        [
+          1,
+          [
+            215
+          ]
+        ],
+        [
+          353,
+          [
+            512
+          ]
+        ]
+      ],
+      "visible": [
+        512
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 2,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "a291e62fb7ae7ee16e1263f258f0df87d060711ae2f4774f799a11e55a5f27ce",
+      "image": "bae2a8719428f61b751f26e7f64f7cb6047c7804da81389ef544455152c13222"
+    },
+    "table-repeat-o": {
+      "own": true,
+      "entered": true,
+      "total": 93,
+      "samples": [
+        [
+          0,
+          [
+            215
+          ]
+        ],
+        [
+          325,
+          [
+            512
+          ]
+        ]
+      ],
+      "visible": [
+        512
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 2,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "38152ab73ac7af0dc1ed452373c70d5a13a7a32de23acd3bde0496af3ec84999",
+      "image": "bae2a8719428f61b751f26e7f64f7cb6047c7804da81389ef544455152c13222"
+    },
+    "table-repeat-q": {
+      "own": true,
+      "entered": true,
+      "total": 75,
+      "samples": [
+        [
+          1,
+          [
+            327
+          ]
+        ],
+        [
+          278,
+          []
+        ],
+        [
+          637,
+          [
+            200
+          ]
+        ],
+        [
+          954,
+          [
+            512
+          ]
+        ]
+      ],
+      "visible": [
+        512
+      ],
+      "added": 1,
+      "retained": 3,
+      "frame": true,
+      "tabs": 2,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "559ab0ac2c0753ea820909f1469cc76f78efb444fd42c5984c25c5726ca1e1e8",
+      "image": "b8f65a125718e9799cc04a87dc5ad06e45e26fce255a0b125c59d3f838f4688e"
+    },
+    "table-repeat-r": {
+      "own": true,
+      "entered": true,
+      "total": 79,
+      "samples": [
+        [
+          1,
+          [
+            215
+          ]
+        ],
+        [
+          437,
+          []
+        ],
+        [
+          590,
+          [
+            512
+          ]
+        ]
+      ],
+      "visible": [
+        512
+      ],
+      "added": 2,
+      "retained": 8,
+      "frame": true,
+      "tabs": 2,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "54be6515c2a04ea2d815f88b36ed0c9a58309e2cea96ba246ebf29d986d5fa2d",
+      "image": "386abec26d6a2d021e71b8b0147a44606e2ad025ef6bc81262393f08f2ca2be9"
+    },
+    "table-view-a": {
+      "own": true,
+      "entered": true,
+      "total": 87,
+      "samples": [
+        [
+          0,
+          [
+            373
+          ]
+        ],
+        [
+          498,
+          []
+        ],
+        [
+          1705,
+          [
+            200
+          ]
+        ],
+        [
+          2140,
+          [
+            512
+          ]
+        ]
+      ],
+      "visible": [
+        512
+      ],
+      "added": 1,
+      "retained": 3,
+      "frame": true,
+      "tabs": 2,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "383f556c2d16369fd62ee564d43c89042fe14b8f3c601a5f57043a0dfe7727f3",
+      "image": "b8f65a125718e9799cc04a87dc5ad06e45e26fce255a0b125c59d3f838f4688e"
+    },
+    "timeout-expand-c": {
+      "own": true,
+      "entered": false,
+      "total": 51,
+      "samples": [
+        [
+          0,
+          [
+            327
+          ]
+        ],
+        [
+          141,
+          [
+            377
+          ]
+        ]
+      ],
+      "visible": [
+        377
+      ],
+      "added": 0,
+      "retained": 2,
+      "frame": true,
+      "tabs": 4,
+      "actions": true,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "2d24782301b815ed96b1402f4ca22a7a0530b8f1e638384de36c1c3baa427f75",
+      "image": "23fe1feb75e53bfc981ad9c59366c67b125c2e16f05c56874c13b5993e5e3e97"
+    },
+    "timeout-expand-d": {
+      "own": true,
+      "entered": false,
+      "total": 46,
+      "samples": [
+        [
+          0,
+          [
+            110
+          ]
+        ],
+        [
+          107,
+          [
+            123
+          ]
+        ],
+        [
+          176,
+          [
+            373
+          ]
+        ]
+      ],
+      "visible": [
+        373
+      ],
+      "added": 0,
+      "retained": 2,
+      "frame": true,
+      "tabs": 4,
+      "actions": true,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "ac41c3fbde4e8759517dc9b718eaa8c8b9599e62021cf5efb0222b98010123d6",
+      "image": "97efdfe4b31730dac73a3c1dc4fdbdf7e94149398d4a24e917c01a57b3efdb47"
+    },
+    "timeout-repeat-q": {
+      "own": true,
+      "entered": true,
+      "total": 99,
+      "samples": [
+        [
+          0,
+          [
+            234
+          ]
+        ],
+        [
+          295,
+          []
+        ],
+        [
+          1814,
+          [
+            200
+          ]
+        ],
+        [
+          2136,
+          [
+            327
+          ]
+        ]
+      ],
+      "visible": [
+        327
+      ],
+      "added": 1,
+      "retained": 2,
+      "frame": true,
+      "tabs": 4,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "cca139807437655a4f14286e7bbc46351ae8ddd5e74e710e3ebc85ec11505b9a",
+      "image": "24507a7fc449ea6959cdbe8d34ff4034984b1cfea719aa82464dd2625757cdd4"
+    },
+    "timeout-tab2-b": {
+      "own": true,
+      "entered": false,
+      "total": 53,
+      "samples": [
+        [
+          0,
+          [
+            327
+          ]
+        ]
+      ],
+      "visible": [
+        327
+      ],
+      "added": 0,
+      "retained": 2,
+      "frame": true,
+      "tabs": 4,
+      "actions": true,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "5917a73f6c56a7a44b7db7b8a5f580fb0b3c78d5015bad63a4ff7bc61ff92d22",
+      "image": "b11650fa2892b11f7458ff03079ec1911f2faac5a555f79091ebe965fb697bd4"
+    },
+    "timeout-tab3-c": {
+      "own": true,
+      "entered": false,
+      "total": 45,
+      "samples": [
+        [
+          1,
+          [
+            377
+          ]
+        ],
+        [
+          107,
+          [
+            92
+          ]
+        ],
+        [
+          177,
+          [
+            110
+          ]
+        ]
+      ],
+      "visible": [
+        110
+      ],
+      "added": 0,
+      "retained": 2,
+      "frame": true,
+      "tabs": 4,
+      "actions": true,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "91b8bf824f580b2d66f91c4f7ebf1c2ef11279fdb5482d8268f4277b2cbcf1f5",
+      "image": "e551fdbf0968ec548512860fb6f49aac50584beb983392625de71ba9fa7ea528"
+    },
+    "timeout-view-a": {
+      "own": true,
+      "entered": true,
+      "total": 102,
+      "samples": [
+        [
+          1,
+          [
+            234
+          ]
+        ],
+        [
+          526,
+          []
+        ],
+        [
+          1829,
+          [
+            200
+          ]
+        ],
+        [
+          2322,
+          [
+            327
+          ]
+        ]
+      ],
+      "visible": [
+        327
+      ],
+      "added": 1,
+      "retained": 2,
+      "frame": true,
+      "tabs": 4,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "b3a2eb894510bc668712cfbcf6c2999f3402fd85d96c1b0d6eb4d3d5c982f7ea",
+      "image": "b11650fa2892b11f7458ff03079ec1911f2faac5a555f79091ebe965fb697bd4"
+    },
+    "title-detail-a": {
+      "own": true,
+      "entered": false,
+      "total": 49,
+      "samples": [
+        [
+          1,
+          [
+            271
+          ]
+        ]
+      ],
+      "visible": [
+        271
+      ],
+      "added": 0,
+      "retained": 7,
+      "frame": true,
+      "tabs": 6,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "0b65767f12ad0c73f6664d385714229b31500b62e8f4e14b980ec4b09217eda3",
+      "image": "dfaa759e0c36965694b5b39d4eee1616fcee0868dea17c4c1e745a2eb1a8da51"
+    },
+    "title-refresh-q": {
+      "own": true,
+      "entered": false,
+      "total": 7,
+      "samples": [
+        [
+          0,
+          []
+        ]
+      ],
+      "visible": [],
+      "added": 0,
+      "retained": 0,
+      "frame": false,
+      "tabs": 0,
+      "actions": false,
+      "overflow": null,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "67e55b492455e7baae67754a642d6297aa4c8c4188001634c3249007943d736d",
+      "image": "df62ac641bd2fb6c5b470e7c82316d68259ebde871df773c0ea6486f02a91939"
+    },
+    "title-repeat-d": {
+      "own": true,
+      "entered": true,
+      "total": 132,
+      "samples": [
+        [
+          1,
+          [
+            215
+          ]
+        ],
+        [
+          350,
+          [
+            271
+          ]
+        ]
+      ],
+      "visible": [
+        271
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 6,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "e1433d277f6364a93c739d87a33d940eb43c4ee4caa166b4cafd3daa9fe08e0c",
+      "image": "dfaa759e0c36965694b5b39d4eee1616fcee0868dea17c4c1e745a2eb1a8da51"
+    },
+    "title-repeat-n": {
+      "own": true,
+      "entered": true,
+      "total": 159,
+      "samples": [
+        [
+          1,
+          []
+        ],
+        [
+          386,
+          [
+            271
+          ]
+        ]
+      ],
+      "visible": [
+        271
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 6,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "5708658bbb79699149d85f6ac4c1a18ed9e9ba95b2f72e8c043d8a5bafb3ab42",
+      "image": "ffd48aee03c3fc40bf22a30ea50a4a7299ccbb4d8776cb5a2ed90bb0b5eb49c4"
+    },
+    "title-repeat-q": {
+      "own": true,
+      "entered": true,
+      "total": 94,
+      "samples": [
+        [
+          1,
+          [
+            215
+          ]
+        ],
+        [
+          330,
+          [
+            271
+          ]
+        ]
+      ],
+      "visible": [
+        271
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 6,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "e07ceecc46c2183a7b49ab555b537c39391eeb97a6da2517e05c37b96eacb719",
+      "image": "ffd48aee03c3fc40bf22a30ea50a4a7299ccbb4d8776cb5a2ed90bb0b5eb49c4"
+    },
+    "title-repeat-r": {
+      "own": true,
+      "entered": true,
+      "total": 74,
+      "samples": [
+        [
+          1,
+          [
+            234
+          ]
+        ],
+        [
+          264,
+          []
+        ],
+        [
+          633,
+          [
+            200
+          ]
+        ],
+        [
+          946,
+          [
+            271
+          ]
+        ]
+      ],
+      "visible": [
+        271
+      ],
+      "added": 1,
+      "retained": 7,
+      "frame": true,
+      "tabs": 6,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "47ac0e49eaf23eb1e90b35d9a0941600ecd56f4a7672f6fdab134e982f3df380",
+      "image": "56be63150a9e3a7b1785fb4f8f27b0ffc889572f7d601a634619bb6b3231db5b"
+    },
+    "title-repeat-s": {
+      "own": true,
+      "entered": true,
+      "total": 87,
+      "samples": [
+        [
+          1,
+          [
+            215
+          ]
+        ],
+        [
+          357,
+          [
+            271
+          ]
+        ]
+      ],
+      "visible": [
+        271
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 6,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "1d6dadad0c78b2c35af9329ac128b2f8cac5045c86d8e0f4d51455e210b05c91",
+      "image": "56be63150a9e3a7b1785fb4f8f27b0ffc889572f7d601a634619bb6b3231db5b"
+    },
+    "title-tools-d": {
+      "own": true,
+      "entered": false,
+      "total": 49,
+      "samples": [
+        [
+          1,
+          [
+            271
+          ]
+        ]
+      ],
+      "visible": [
+        271
+      ],
+      "added": 0,
+      "retained": 8,
+      "frame": true,
+      "tabs": 6,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "b3ac3927fab5b5b3da253346528fc3577f2ad9847b94fda3a4a1dfaa58dd2d72",
+      "image": "ffd48aee03c3fc40bf22a30ea50a4a7299ccbb4d8776cb5a2ed90bb0b5eb49c4"
+    },
+    "title-view-a": {
+      "own": true,
+      "entered": true,
+      "total": 84,
+      "samples": [
+        [
+          0,
+          [
+            234
+          ]
+        ],
+        [
+          410,
+          []
+        ],
+        [
+          1260,
+          [
+            200
+          ]
+        ],
+        [
+          1647,
+          [
+            271
+          ]
+        ]
+      ],
+      "visible": [
+        271
+      ],
+      "added": 1,
+      "retained": 7,
+      "frame": true,
+      "tabs": 6,
+      "actions": false,
+      "overflow": 0,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "2a4180ec4dee32015a096cd3788e9c371c8f6e0548bf17f205db886b87a94a3f",
+      "image": "0ed7c3dc6b740b75bba3ed4da54b1cc4a9ea804a7ae92eba62b72bed66af5038"
+    },
+    "unnamed-repeat-q": {
+      "own": true,
+      "entered": true,
+      "total": 75,
+      "samples": [
+        [
+          1,
+          [
+            279
+          ]
+        ],
+        [
+          371,
+          []
+        ]
+      ],
+      "visible": [],
+      "added": 1,
+      "retained": 9,
+      "frame": false,
+      "tabs": 0,
+      "actions": false,
+      "overflow": null,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "52e483790c41bce48fb0d1ad058231538492c6772b79b4c924219ba78e4e4d2c",
+      "image": "475f95488841306fb1bd78bc08f3416acba59ae98fd52f814a9dc6a6663dc032"
+    },
+    "unnamed-view-a": {
+      "own": true,
+      "entered": true,
+      "total": 70,
+      "samples": [
+        [
+          1,
+          [
+            279
+          ]
+        ],
+        [
+          412,
+          []
+        ]
+      ],
+      "visible": [],
+      "added": 1,
+      "retained": 9,
+      "frame": false,
+      "tabs": 0,
+      "actions": false,
+      "overflow": null,
+      "viewport": [
+        1280,
+        664,
+        1.25
+      ],
+      "event": "8a50ed9c97fea877cb232133642213e148f023ba168b1d67e1e760c11a2e7bcc",
+      "image": "96102f1db426ea5d34312b080661d6e75362d0be9390f980bbe1217441d0c941"
+    }
+  },
+  "failuresAsNative": [
+    "named",
+    "unnamed",
+    "problem"
+  ],
+  "failureRecovery": "recovery-view-a",
+  "samples": 6836
+}
