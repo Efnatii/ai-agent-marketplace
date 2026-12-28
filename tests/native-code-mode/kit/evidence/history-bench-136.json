@@ -1,0 +1,525 @@
+{
+  "script": "b257002330464946a3b625849a71b9acc5cf9c1f696836db30ab2a00329fda80",
+  "node": "v24.14.0",
+  "engines": {
+    "A": "c042819241fb1140728e7b3f11ee5dead3af21fad561e48cf185ad32bc0f8102",
+    "B": "2168102d0d7a6c658b8e4000eb7d53f5aa2892413d4b3da98c9e18c2815647a3"
+  },
+  "index": "1b59c7ad0502b6f133070c7572ce6594062f11d3ca30e522c9c53511519a150b",
+  "inventory": "b07103be0edabe44739945416f1e914b9e77545bc9143d92286f99ebe5df451f",
+  "summary": {
+    "all": {
+      "n": 20,
+      "medians": [
+        852.351,
+        452.534
+      ],
+      "p90": [
+        3135.625,
+        2437.446
+      ],
+      "gain": 46.91,
+      "ci95": [
+        -70.83,
+        74.83
+      ],
+      "timeouts": 0
+    },
+    "cold": {
+      "n": 10,
+      "medians": [
+        1228.3,
+        716.522
+      ],
+      "p90": [
+        2799.438,
+        2328.407
+      ],
+      "gain": 41.67,
+      "ci95": [
+        -70.26,
+        73.67
+      ],
+      "timeouts": 0
+    },
+    "warm": {
+      "n": 10,
+      "medians": [
+        417.973,
+        270.386
+      ],
+      "p90": [
+        3333.339,
+        2437.446
+      ],
+      "gain": 35.31,
+      "ci95": [
+        -155.53,
+        77.78
+      ],
+      "timeouts": 0
+    }
+  },
+  "pairs": [
+    {
+      "i": 1,
+      "phase": "cold",
+      "order": "AB",
+      "A": {
+        "ms": 1281.8876,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 1979.1543,
+        "timeout": false
+      },
+      "B": {
+        "ms": 2328.1647000000003,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 2864.6665,
+        "timeout": false
+      }
+    },
+    {
+      "i": 2,
+      "phase": "warm",
+      "order": "BA",
+      "B": {
+        "ms": 2437.4461,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 4111.0949,
+        "timeout": false
+      },
+      "A": {
+        "ms": 1403.3590999999997,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 3916.0203,
+        "timeout": false
+      }
+    },
+    {
+      "i": 3,
+      "phase": "cold",
+      "order": "BA",
+      "B": {
+        "ms": 2037.0305,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 2802.1248,
+        "timeout": false
+      },
+      "A": {
+        "ms": 2799.4375,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 3654.5479,
+        "timeout": false
+      }
+    },
+    {
+      "i": 4,
+      "phase": "warm",
+      "order": "AB",
+      "A": {
+        "ms": 511.4200000000001,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 2562.9839,
+        "timeout": false
+      },
+      "B": {
+        "ms": 185.82330000000002,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 844.5719,
+        "timeout": false
+      }
+    },
+    {
+      "i": 5,
+      "phase": "cold",
+      "order": "AB",
+      "A": {
+        "ms": 1174.7127,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 1785.7828,
+        "timeout": false
+      },
+      "B": {
+        "ms": 309.34220000000005,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 850.9742,
+        "timeout": false
+      }
+    },
+    {
+      "i": 6,
+      "phase": "warm",
+      "order": "BA",
+      "B": {
+        "ms": 246.31759999999997,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 950.8519,
+        "timeout": false
+      },
+      "A": {
+        "ms": 222.54880000000003,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 1296.6457,
+        "timeout": false
+      }
+    },
+    {
+      "i": 7,
+      "phase": "cold",
+      "order": "BA",
+      "B": {
+        "ms": 145.03789999999998,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 331.2824,
+        "timeout": false
+      },
+      "A": {
+        "ms": 135.4405,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 355.8918,
+        "timeout": false
+      }
+    },
+    {
+      "i": 8,
+      "phase": "warm",
+      "order": "AB",
+      "A": {
+        "ms": 109.19900000000001,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 434.619,
+        "timeout": false
+      },
+      "B": {
+        "ms": 119.54509999999999,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 541.6335,
+        "timeout": false
+      }
+    },
+    {
+      "i": 9,
+      "phase": "cold",
+      "order": "AB",
+      "A": {
+        "ms": 247.1401,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 493.5335,
+        "timeout": false
+      },
+      "B": {
+        "ms": 175.8395,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 461.6862,
+        "timeout": false
+      }
+    },
+    {
+      "i": 10,
+      "phase": "warm",
+      "order": "BA",
+      "B": {
+        "ms": 188.04720000000003,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 597.0691,
+        "timeout": false
+      },
+      "A": {
+        "ms": 1171.2349,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 2167.3731,
+        "timeout": false
+      }
+    },
+    {
+      "i": 11,
+      "phase": "cold",
+      "order": "BA",
+      "B": {
+        "ms": 281.17269999999996,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 1076.4972,
+        "timeout": false
+      },
+      "A": {
+        "ms": 533.4681,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 1312.8481,
+        "timeout": false
+      }
+    },
+    {
+      "i": 12,
+      "phase": "warm",
+      "order": "AB",
+      "A": {
+        "ms": 246.78009999999995,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 1557.8638,
+        "timeout": false
+      },
+      "B": {
+        "ms": 985.32,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 2331.0061,
+        "timeout": false
+      }
+    },
+    {
+      "i": 13,
+      "phase": "cold",
+      "order": "AB",
+      "A": {
+        "ms": 1598.4471000000003,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 2912.7442,
+        "timeout": false
+      },
+      "B": {
+        "ms": 837.3178,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 1510.1994,
+        "timeout": false
+      }
+    },
+    {
+      "i": 14,
+      "phase": "warm",
+      "order": "BA",
+      "B": {
+        "ms": 1429.9609999999998,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 4348.4732,
+        "timeout": false
+      },
+      "A": {
+        "ms": 4428.441000000001,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 7127.352,
+        "timeout": false
+      }
+    },
+    {
+      "i": 15,
+      "phase": "cold",
+      "order": "BA",
+      "B": {
+        "ms": 5909.6743,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 7293.7444,
+        "timeout": false
+      },
+      "A": {
+        "ms": 3135.6249,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 4775.9525,
+        "timeout": false
+      }
+    },
+    {
+      "i": 16,
+      "phase": "warm",
+      "order": "AB",
+      "A": {
+        "ms": 3333.3394000000003,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 6857.2795,
+        "timeout": false
+      },
+      "B": {
+        "ms": 3006.5742,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 6884.2074,
+        "timeout": false
+      }
+    },
+    {
+      "i": 17,
+      "phase": "cold",
+      "order": "AB",
+      "A": {
+        "ms": 1786.3989000000001,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 2960.2743,
+        "timeout": false
+      },
+      "B": {
+        "ms": 2328.4074,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 3038.3085,
+        "timeout": false
+      }
+    },
+    {
+      "i": 18,
+      "phase": "warm",
+      "order": "BA",
+      "B": {
+        "ms": 274.88329999999996,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 2453.4267,
+        "timeout": false
+      },
+      "A": {
+        "ms": 259.76699999999994,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 974.6335,
+        "timeout": false
+      }
+    },
+    {
+      "i": 19,
+      "phase": "cold",
+      "order": "BA",
+      "B": {
+        "ms": 595.7255,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 1061.0175,
+        "timeout": false
+      },
+      "A": {
+        "ms": 358.833,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 816.043,
+        "timeout": false
+      }
+    },
+    {
+      "i": 20,
+      "phase": "warm",
+      "order": "AB",
+      "A": {
+        "ms": 324.52610000000004,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 990.1504,
+        "timeout": false
+      },
+      "B": {
+        "ms": 265.88860000000005,
+        "sessions": 9,
+        "cells": 15,
+        "shown": 55,
+        "linked": 55,
+        "processMs": 838.1948,
+        "timeout": false
+      }
+    }
+  ]
+}

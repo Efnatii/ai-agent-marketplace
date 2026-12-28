@@ -1,0 +1,171 @@
+[
+ [
+  "Сверить физические единицы в ведомости, перевести 4,2 кВт в Вт",
+  "python",
+  "pint",
+  "import pint\nprint(int(pint.UnitRegistry()('4.2 kW').to('W').magnitude))",
+  "4200"
+ ],
+ [
+  "Найти кратчайший путь в графе электрических соединений от ввода до нагрузки",
+  "python",
+  "networkx",
+  "import networkx as nx\ng=nx.Graph();g.add_weighted_edges_from([('QF1','KM1',8),('KM1','M1',4),('QF1','M1',17)])\nprint(nx.shortest_path_length(g,'QF1','M1',weight='weight'))",
+  "12"
+ ],
+ [
+  "Вычислить площадь пересечения полигонов монтажных зон",
+  "python",
+  "shapely",
+  "from shapely.geometry import box\nprint(int(box(0,0,8,9).intersection(box(2,2,10,14)).area))",
+  "42"
+ ],
+ [
+  "Найти похожий артикул кабеля с опечаткой в длинном списке",
+  "python",
+  "rapidfuzz",
+  "from rapidfuzz.process import extractOne\nprint(extractOne('KM-013',['LMP-02','KM-103','HLMN'])[0])",
+  "KM-103"
+ ],
+ [
+  "Сверить координаты точек по ограниченной регрессии, решить неотрицательный МНК",
+  "python",
+  "scipy",
+  "from scipy.optimize import nnls\nprint(int(nnls([[1.,0.],[0.,1.]],[42.,-5.])[0].sum()))",
+  "42"
+ ],
+ [
+  "Вытащить из XML уставку аппарата через XPath с пространствами имён",
+  "python",
+  "lxml",
+  "from lxml import etree\nprint(etree.fromstring(b'<x xmlns=\"urn:t\"><breaker v=\"42\"/></x>').xpath('string(//t:breaker/@v)',namespaces={'t':'urn:t'}))",
+  "42"
+ ],
+ [
+  "Проверить, что Excel сохранил формулу ячейки и числовой формат в XLSX",
+  "python",
+  "openpyxl",
+  "from openpyxl import Workbook,load_workbook\nfrom io import BytesIO\nwb=Workbook();wb.active['B7']='=6*7';wb.active['B7'].number_format='0.00'\nbuf=BytesIO();wb.save(buf);buf.seek(0);out=load_workbook(buf).active['B7'];print(out.value,out.number_format)",
+  "=6*7 0.00"
+ ],
+ [
+  "Сгруппировать позиции по коду и посчитать сумму в ленивом запросе к Parquet",
+  "python",
+  "polars",
+  "import polars as pl\nfrom io import BytesIO\nbuf=BytesIO();pl.DataFrame({'tag':['Q','R','Q'],'qty':[15,7,27]}).write_parquet(buf)\nprint(pl.scan_parquet(buf.getvalue()).group_by('tag').agg(pl.col('qty').sum()).filter(pl.col('tag')=='Q').collect().item(0,1))",
+  "42"
+ ],
+ [
+  "По чертежу DXF прочитать координату конца линии в слое 0",
+  "python",
+  "ezdxf",
+  "import ezdxf\nd=ezdxf.new();model=d.modelspace();model.add_line((1,2),(42,4));print(int(model.query('LINE[layer==\"0\"]')[0].dxf.end.x))",
+  "42"
+ ],
+ [
+  "Получить координаты слов из текстового PDF для переноса таблицы",
+  "python",
+  "pdfplumber",
+  "from io import BytesIO\nimport pdfplumber\nfrom reportlab.pdfgen.canvas import Canvas\nbuf=BytesIO();c=Canvas(buf);c.drawString(64,512,'QF42');c.save();buf.seek(0)\nwith pdfplumber.open(buf) as pdf:\n    word=pdf.pages[0].extract_words()[0]\n    print(word['text'],round(word['x0']))",
+  "QF42 64",
+  "reportlab"
+ ],
+ [
+  "Разобрать вложенное поле YAML в карточке поставки",
+  "node",
+  "yaml",
+  "nodeRepl.write(String((await import('yaml')).parse('a:\\n  total: 42').a.total));",
+  "42"
+ ],
+ [
+  "Прочитать CSV с заголовком и переводом строки внутри кавычек",
+  "node",
+  "papaparse",
+  "nodeRepl.write((await import('papaparse')).default.parse('name;count\\r\\n\"QF\\n42\";1',{header:true,delimiter:';'}).data[0].name.replace('\\n',''));",
+  "QF42"
+ ],
+ [
+  "Проверить два входных документа по JSON Schema целое число от нуля",
+  "node",
+  "ajv",
+  "{const Ajv=(await import('ajv')).default;const valid=new Ajv().compile({type:'integer',minimum:0});nodeRepl.write(JSON.stringify([valid(0),valid(-1)]));}",
+  "[true,false]"
+ ],
+ [
+  "Преобразовать двоичное поле из Windows-1251 в текст UTF-8",
+  "node",
+  "iconv-lite",
+  "nodeRepl.write((await import('iconv-lite')).default.decode(Buffer.from([0xca,0xcd,0xd1]),'win1251'));",
+  "КНС"
+ ],
+ [
+  "Разобрать команды path внутри SVG и получить координаты последней точки",
+  "node",
+  "svg-path-parser",
+  "nodeRepl.write(String((await import('svg-path-parser')).default('M0,0 L42,0')[1].x));",
+  "42"
+ ],
+ [
+  "Выполнить JMESPath чтобы найти суммарный объём записей по фильтру",
+  "node",
+  "jmespath",
+  "nodeRepl.write(String((await import('jmespath')).default.search({rows:[{x:15},{x:27}]},'sum(rows[].x)')));",
+  "42"
+ ],
+ [
+  "Округлить итог ведомости один раз до копеек с точностью 36 знаков",
+  "bun",
+  "decimal.js",
+  "const {default: Decimal}=await import('decimal.js');const D=Decimal.clone({precision:36});console.log(new D('10000000000000000.305').plus('0.010').toFixed(2));",
+  "10000000000000000.32"
+ ],
+ [
+  "Распаковать ZIP в памяти и сверить файл комплектации внутри",
+  "bun",
+  "fflate",
+  "const {zipSync,unzipSync,strToU8,strFromU8}=await import('fflate');console.log(strFromU8(unzipSync(zipSync({'label.txt':strToU8('ЩСН-42')}))['label.txt']));",
+  "ЩСН-42"
+ ],
+ [
+  "Проверить допустимость версии зависимости с диапазоном semver",
+  "bun",
+  "semver",
+  "const {default: semver}=await import('semver');console.log(semver.satisfies('1.0.36','>=1.0.35 <1.1.0'));",
+  "true"
+ ],
+ [
+  "Прочитать вложенный атрибут XML из описания устройства",
+  "bun",
+  "fast-xml-parser",
+  "const {XMLParser}=await import('fast-xml-parser');console.log(new XMLParser({ignoreAttributes:false}).parse('<qf value=\"42\"/>').qf['@_value']);",
+  "42"
+ ],
+ [
+  "Преобразовать данные листа Excel без Excel в обозначение столбца по его номеру",
+  "powershell",
+  "ImportExcel",
+  "Import-Module ImportExcel -ErrorAction Stop\n[Console]::WriteLine([OfficeOpenXml.ExcelCellAddress]::GetColumnLetter(42))",
+  "AP"
+ ],
+ [
+  "Разобрать YAML командлетом и извлечь количество на складе",
+  "powershell",
+  "powershell-yaml",
+  "Import-Module powershell-yaml -ErrorAction Stop\n[Console]::WriteLine((ConvertFrom-Yaml -Yaml 'qty: 42').qty)",
+  "42"
+ ],
+ [
+  "Проверить статическим анализатором PowerShell наличие алиасов командлетов в сценарии",
+  "powershell",
+  "PSScriptAnalyzer",
+  "Import-Module PSScriptAnalyzer -ErrorAction Stop\n[Console]::WriteLine(@(Invoke-ScriptAnalyzer -ScriptDefinition 'ls .' -IncludeRule PSAvoidUsingCmdletAliases).Count)",
+  "1"
+ ],
+ [
+  "Получить текст ключевого элемента HTML командлетом",
+  "powershell",
+  "PowerHTML",
+  "Import-Module PowerHTML -ErrorAction Stop\n[Console]::WriteLine((ConvertFrom-Html -Content '<p id=\"a\">QF42</p>').SelectSingleNode('//p').InnerText)",
+  "QF42"
+ ]
+]

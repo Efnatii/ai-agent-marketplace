@@ -14,7 +14,7 @@ import time
 import venv
 
 ROOT=Path(__file__).resolve().parent
-RELEASE='native-3f971d8e03e79ddf'
+RELEASE='native-fcac991b8f354f7a'
 RESOLVER=ROOT/'native-releases'/RELEASE/'native-codex-package.exe'
 def digest(path):
     with path.open('rb') as fd: return hashlib.file_digest(fd,'sha256').hexdigest()
@@ -56,10 +56,32 @@ def which_file(name):
 def ps_query(ps,query):
     return run([ps,'-NoLogo','-NoProfile','-NonInteractive','-Command',
         '$ErrorActionPreference="Stop"\n[Console]::OutputEncoding=[Text.Encoding]::UTF8\n'+query])
+def program_files():
+    # A restricted launcher can omit ProgramFiles. Use the system's registered
+    # location for x64, never a relative fallback or the caller's current folder.
+    location = os.environ.get('ProgramFiles')
+    if location and Path(location).is_absolute():
+        return Path(location)
+    if os.name != 'nt':
+        return None
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r'SOFTWARE\Microsoft\Windows\CurrentVersion',
+                            0, winreg.KEY_READ | winreg.KEY_WOW64_64KEY) as key:
+            value,kind=winreg.QueryValueEx(key,'ProgramFilesDir')
+        if kind == winreg.REG_SZ and value and Path(value).is_absolute():
+            return Path(value)
+    except OSError:
+        pass
+    return None
+
 def ps7(ps,explicit=None):
     if explicit:return select('PowerShell 7',explicit)
-    candidate=which_file('pwsh.exe') or Path(os.environ['ProgramFiles'])/'PowerShell/7/pwsh.exe'
-    if candidate.is_file():return candidate.resolve()
+    candidate=which_file('pwsh.exe')
+    if not candidate:
+        base=program_files()
+        candidate=base/'PowerShell/7/pwsh.exe' if base else None
+    if candidate and candidate.is_file():return candidate.resolve()
     folder=ps_query(ps,"Get-AppxPackage -Name 'OpenAI.CodexPrimaryRuntime.*' | Sort-Object Version -Descending | Select-Object -ExpandProperty InstallLocation")
     return select('PowerShell 7',*(Path(f)/'dependencies/native/powershell/pwsh.exe' for f in folder.splitlines()))
 def installed_bun():
@@ -149,13 +171,16 @@ def registered_powershell(manifest):
     paths=[manifest.get(k) for k in ('psInstaller','psResourceGet')]
     if not all(isinstance(x,str) and x for x in paths):return None
     old_exe,old_module=map(Path,paths)
-    apps=Path(os.environ['ProgramFiles'])/'WindowsApps'
+    if old_exe.exists() or old_module.exists():return None
+    base=program_files()
+    if base is None:return None
+    apps=base/'WindowsApps'
     if not old_exe.is_relative_to(apps) or not old_exe.is_absolute():return None
     rel=old_exe.relative_to(apps)
     if len(rel.parts)!=5 or not re.fullmatch(r'OpenAI\.CodexPrimaryRuntime\.v[\d-]+_[\d.]+_x64__3k8sg7r9htsxt',rel.parts[0]):return None
     if Path(*rel.parts[1:])!=Path('dependencies/native/powershell/pwsh.exe'):return None
     module=Path('Modules/Microsoft.PowerShell.PSResourceGet/Microsoft.PowerShell.PSResourceGet.psd1')
-    if old_module!=old_exe.parent/module or old_exe.exists() or old_module.exists():return None
+    if old_module!=old_exe.parent/module:return None
     ps=Path(os.environ['SystemRoot'])/'System32/WindowsPowerShell/v1.0/powershell.exe'
     packages=ps_query(ps,"Get-AppxPackage -Name 'OpenAI.CodexPrimaryRuntime.*' | Sort-Object Version -Descending | Select-Object -ExpandProperty InstallLocation")
     for line in packages.splitlines():

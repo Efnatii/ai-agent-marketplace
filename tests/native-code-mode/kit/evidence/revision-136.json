@@ -1,0 +1,53 @@
+{
+  "first": "b07103be0edabe44739945416f1e914b9e77545bc9143d92286f99ebe5df451f",
+  "firstEngine": "native-721731813ec24f51",
+  "inventory": "de0ccb1a54cc7390eb27acf56323a4c5aa0f9c98e53c89fac9cc47b837c31c75",
+  "engine": "native-fcac991b8f354f7a",
+  "intermediate": "5dce33385275393f0e04d1af176fbf4d6335ad8c8d37a2f694b4cef32f3af513",
+  "partialSkill": "bb7062b8275886492839bf1bf37d79cc3fab036430dd90fa92f3c4a63ef294cc",
+  "retained": 174,
+  "changed": [
+    "plugins/native-code-mode/native-releases/native-721731813ec24f51/native-task-choices.mjs",
+    "plugins/native-code-mode/skills/native-execution/SKILL.md"
+  ],
+  "paths": [
+    "plugins/native-code-mode/agent.mjs",
+    "plugins/native-code-mode/prepare.py",
+    "plugins/native-code-mode/server.mjs"
+  ],
+  "skills": {
+    "first": {
+      "full": false,
+      "lines": 29,
+      "matched": 27,
+      "complete_body": false,
+      "body_bytes": 7769,
+      "missing": [
+        55,
+        57
+      ]
+    },
+    "final": {
+      "full": true,
+      "lines": 29,
+      "matched": 29,
+      "complete_body": true,
+      "body_bytes": 6443,
+      "missing": []
+    },
+    "firstReceived": 7280,
+    "test": "d7afaa31a2d1dcf421312569b785ca53f38674e0661fe28afddadaf20bbe9093",
+    "possibleCause": "length",
+    "confirmedEnd": true
+  },
+  "retainedEvidence": [
+    "desktop",
+    "desktop-live",
+    "pressure",
+    "history-bench",
+    "large-window",
+    "kns",
+    "pages",
+    "chat"
+  ]
+}

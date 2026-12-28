@@ -1,0 +1,226 @@
+{
+  "inventory": "de0ccb1a54cc7390eb27acf56323a4c5aa0f9c98e53c89fac9cc47b837c31c75",
+  "pre": "f79b26ca576f77df3aa1886728e952d34bcbecccab35a4c38d60d4a54c480488",
+  "test": "899b2d39397876f0b944cbf77fff7456c7b9f2602af5f0838f84f45b0f0ce7ec",
+  "cases": "29d16f937f52e8067ae9773a8ff966bc8646f5bb7902a7b11b5beb74e41f0dc0",
+  "runner": "364083b92272fe67592d90da2987c0a5ed352c6b713824f6939b1787b0c324a2",
+  "inference": false,
+  "rows": [
+    {
+      "id": 0,
+      "language": "python",
+      "first": "pint",
+      "expected": "pint",
+      "recommended": "pint",
+      "baseline": true,
+      "baselineCalculated": true
+    },
+    {
+      "id": 1,
+      "language": "python",
+      "first": "networkx",
+      "expected": "networkx",
+      "recommended": "networkx",
+      "baseline": true,
+      "baselineCalculated": true
+    },
+    {
+      "id": 2,
+      "language": "python",
+      "first": "shapely",
+      "expected": "shapely",
+      "recommended": "shapely",
+      "baseline": true,
+      "baselineCalculated": true
+    },
+    {
+      "id": 3,
+      "language": "python",
+      "first": "rapidfuzz",
+      "expected": "rapidfuzz",
+      "recommended": "rapidfuzz",
+      "baseline": true,
+      "baselineCalculated": true
+    },
+    {
+      "id": 4,
+      "language": "python",
+      "first": "scipy",
+      "expected": "scipy",
+      "recommended": "scipy",
+      "baseline": true,
+      "baselineCalculated": true
+    },
+    {
+      "id": 5,
+      "language": "python",
+      "first": "lxml",
+      "expected": "lxml",
+      "recommended": "lxml",
+      "baseline": true,
+      "baselineCalculated": true
+    },
+    {
+      "id": 6,
+      "language": "python",
+      "first": "openpyxl",
+      "expected": "openpyxl",
+      "recommended": "openpyxl",
+      "baseline": true,
+      "baselineCalculated": true
+    },
+    {
+      "id": 7,
+      "language": "python",
+      "first": "polars",
+      "expected": "polars",
+      "recommended": "polars",
+      "baseline": true,
+      "baselineCalculated": true
+    },
+    {
+      "id": 8,
+      "language": "python",
+      "first": "ezdxf",
+      "expected": "ezdxf",
+      "recommended": "ezdxf",
+      "baseline": true,
+      "baselineCalculated": true
+    },
+    {
+      "id": 9,
+      "language": "python",
+      "first": "pdfplumber",
+      "expected": "pdfplumber",
+      "recommended": "pdfplumber",
+      "baseline": true,
+      "baselineCalculated": true
+    },
+    {
+      "id": 10,
+      "language": "node",
+      "first": "yaml",
+      "expected": "yaml",
+      "recommended": "yaml",
+      "baseline": true,
+      "baselineCalculated": true
+    },
+    {
+      "id": 11,
+      "language": "node",
+      "first": "papaparse",
+      "expected": "papaparse",
+      "recommended": "papaparse",
+      "baseline": true,
+      "baselineCalculated": true
+    },
+    {
+      "id": 12,
+      "language": "node",
+      "first": "ajv",
+      "expected": "ajv",
+      "recommended": "ajv",
+      "baseline": true,
+      "baselineCalculated": true
+    },
+    {
+      "id": 13,
+      "language": "node",
+      "first": "node",
+      "expected": "iconv-lite",
+      "recommended": "iconv-lite",
+      "baseline": false,
+      "baselineCalculated": true
+    },
+    {
+      "id": 14,
+      "language": "node",
+      "first": "svg-path-parser",
+      "expected": "svg-path-parser",
+      "recommended": "svg-path-parser",
+      "baseline": true,
+      "baselineCalculated": true
+    },
+    {
+      "id": 15,
+      "language": "node",
+      "first": "jmespath",
+      "expected": "jmespath",
+      "recommended": "jmespath",
+      "baseline": true,
+      "baselineCalculated": true
+    },
+    {
+      "id": 16,
+      "language": "bun",
+      "first": "decimal.js",
+      "expected": "decimal.js",
+      "recommended": "decimal.js",
+      "baseline": true,
+      "baselineCalculated": true
+    },
+    {
+      "id": 17,
+      "language": "bun",
+      "first": "bun",
+      "expected": "fflate",
+      "recommended": "fflate",
+      "baseline": false,
+      "baselineCalculated": true
+    },
+    {
+      "id": 18,
+      "language": "bun",
+      "first": "semver",
+      "expected": "semver",
+      "recommended": "semver",
+      "baseline": true,
+      "baselineCalculated": true
+    },
+    {
+      "id": 19,
+      "language": "bun",
+      "first": "fast-xml-parser",
+      "expected": "fast-xml-parser",
+      "recommended": "fast-xml-parser",
+      "baseline": true,
+      "baselineCalculated": true
+    },
+    {
+      "id": 20,
+      "language": "powershell",
+      "first": "ImportExcel",
+      "expected": "ImportExcel",
+      "recommended": "ImportExcel",
+      "baseline": true,
+      "baselineCalculated": true
+    },
+    {
+      "id": 21,
+      "language": "powershell",
+      "first": "powershell-yaml",
+      "expected": "powershell-yaml",
+      "recommended": "powershell-yaml",
+      "baseline": true,
+      "baselineCalculated": true
+    },
+    {
+      "id": 22,
+      "language": "powershell",
+      "first": "PSScriptAnalyzer",
+      "expected": "PSScriptAnalyzer",
+      "recommended": "PSScriptAnalyzer",
+      "baseline": true,
+      "baselineCalculated": true
+    },
+    {
+      "id": 23,
+      "language": "powershell",
+      "first": "PowerHTML",
+      "expected": "PowerHTML",
+      "recommended": "PowerHTML",
+      "baseline": true,
+      "baselineCalculated": true
+    }
+  ]
+}

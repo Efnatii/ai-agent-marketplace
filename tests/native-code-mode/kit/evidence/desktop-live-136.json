@@ -1,0 +1,73 @@
+{
+  "inventory": "b07103be0edabe44739945416f1e914b9e77545bc9143d92286f99ebe5df451f",
+  "test": "12eb56278bbede518161af1354ceef79e15a133a1eb5a69db3e1b58b9680779c",
+  "driver": "e4d152cba1837250d7dceedc15141b60aa38cbf3f65382be6dc51290e32d0008",
+  "fixture": "e6a8cea30ec0366d5c7cbca1cd41bb6b9bc4b902de6e4954c6c3dd66e4f828ab",
+  "inference": false,
+  "turns": [
+    4,
+    3,
+    3,
+    1,
+    1
+  ],
+  "calls": 12,
+  "matchedTabs": 12,
+  "groups": 5,
+  "expectedFailures": 1,
+  "spawnedOnce": 3,
+  "resolved": {
+    "bun": "11",
+    "python": "AB",
+    "powershell": "Э7"
+  },
+  "node": "QF1, QF2",
+  "tail": 64,
+  "end": "QF85",
+  "consumerError": "stdout is an object in this reply. First reader failed. Revalidated three outputs by matching job_id and reading stdout.text.",
+  "controller": "Shell transition during postcheck of jobs. Timed capture retained, desktop verified again before next interaction.",
+  "errorUpdated": true,
+  "tableUpdated": true,
+  "samples": {
+    "batch": {
+      "events": 0,
+      "interval": 28488,
+      "visible": 1,
+      "height": 208,
+      "event": "80bfb4c16ccbbd1c3e02eb840d4192d9a9a6fa1dbb809f62e3cfae0821e8c921",
+      "capture": "b99ec9423e71c7f35a9dabc8084e4884c4908fd2d300da7582ef93192cf161ff"
+    },
+    "jobs": {
+      "events": 0,
+      "interval": 2589,
+      "visible": 1,
+      "height": 208,
+      "event": "e464b0a7bfb7952e71f2c886335bd02427d416ccccc67bc780e30a1cd85493ca",
+      "capture": "bb477da832d944fd38e1fcd327879dbb6b197fee11525bbcc5d7ab818d3401c5"
+    },
+    "tail": {
+      "events": 0,
+      "interval": 3943,
+      "visible": 1,
+      "height": 301,
+      "event": "ffa2a5f4baec54dc1a6f8f5479fd242941e5bfeef61f6e03b0d184c0809b92f7",
+      "capture": "35d5e570098095493fae359559bea8866c2d0c44817a603e38d434f5a117f43f"
+    },
+    "error": {
+      "events": 0,
+      "interval": 4047,
+      "visible": 1,
+      "height": 254,
+      "event": "3e6ca772ca85e4d6ee3275e6b962f3a8e33a5b42a9f9a13808305606ed3c788d",
+      "capture": "79cfa2dfdf8a9bdd9e9719e1d232e07c0528ba7faa3245f70643c129b2b82f22"
+    },
+    "tablerows": {
+      "events": 0,
+      "interval": 7175,
+      "visible": 1,
+      "height": 487,
+      "event": "d67c85c368519558485b176b107721aaa8fc1e8955d75be2c5dcdcfd8a702314",
+      "capture": "69e2478b71577882f299b8b87dde17a1f6ca415242252599b2451929312ab445"
+    }
+  }
+}

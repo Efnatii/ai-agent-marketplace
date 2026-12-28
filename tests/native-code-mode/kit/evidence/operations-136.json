@@ -1,0 +1,1470 @@
+{
+  "inventory": "de0ccb1a54cc7390eb27acf56323a4c5aa0f9c98e53c89fac9cc47b837c31c75",
+  "operations": {
+    "source": "3ee3fed9e456cb120e2f381028a74d22dbec21a850515b5ae5f1ae10132214b2",
+    "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+    "test": "actions-136.js",
+    "script": "ee4e588a65ddfe2e49b7bb33af1a9931fab45dd170a2725bd8af18e46fb0d86a",
+    "launch": "7c777e472d93c878e346c3e607fe3805e2b3d744d649e4dce360dfcd46249479",
+    "engine": "native-fcac991b8f354f7a",
+    "declared": [
+      "help",
+      "api",
+      "kit",
+      "profile",
+      "doctor",
+      "query",
+      "table.write",
+      "table.page",
+      "table.check",
+      "table.diff",
+      "calc.total",
+      "calc.update",
+      "calc.page",
+      "object.put",
+      "object.list",
+      "object.info",
+      "object.read",
+      "object.page",
+      "object.fork",
+      "object.restore",
+      "object.trace",
+      "snapshot.save",
+      "snapshot.load",
+      "snapshot.watch",
+      "snapshot.unwatch",
+      "document.read",
+      "document.diff",
+      "document.verify",
+      "index.update",
+      "index.search",
+      "index.impact",
+      "index.source",
+      "engineering.check",
+      "recipe.save",
+      "recipe.search",
+      "recipe.impact",
+      "recipe.test",
+      "recipe.plan",
+      "recipe.run",
+      "recipe.resume",
+      "recipe.export",
+      "recipe.import",
+      "recipe.parameters",
+      "checkpoint.get",
+      "checkpoint.put",
+      "view"
+    ],
+    "calls": 56,
+    "groups": [
+      {
+        "name": "discovery",
+        "steps": [
+          {
+            "name": "help",
+            "ms": 277,
+            "waits": 0,
+            "ok": true,
+            "bytes": 344
+          },
+          {
+            "name": "api",
+            "ms": 191,
+            "waits": 0,
+            "ok": true,
+            "bytes": 885
+          },
+          {
+            "name": "kit",
+            "ms": 214,
+            "waits": 0,
+            "ok": true,
+            "bytes": 34282
+          },
+          {
+            "name": "profile",
+            "ms": 170,
+            "waits": 0,
+            "ok": true,
+            "bytes": 385
+          },
+          {
+            "name": "doctor",
+            "ms": 970,
+            "waits": 0,
+            "ok": true,
+            "bytes": 2627
+          }
+        ],
+        "count": 5,
+        "ops": [
+          "profile",
+          "api",
+          "kit",
+          "help",
+          "doctor"
+        ],
+        "ms": 1433.286,
+        "facts": {
+          "found": [
+            "c",
+            "cpp",
+            "csharp",
+            "lua",
+            "matlab",
+            "r",
+            "rust",
+            "sql",
+            "wasm"
+          ]
+        },
+        "statuses": {
+          "completed": 5
+        }
+      },
+      {
+        "name": "tables",
+        "steps": [
+          {
+            "name": "query",
+            "ms": 2501,
+            "waits": 1,
+            "ok": true,
+            "bytes": 1167
+          },
+          {
+            "name": "table.write",
+            "ms": 108,
+            "waits": 0,
+            "ok": true,
+            "bytes": 2155
+          },
+          {
+            "name": "table.page",
+            "ms": 61,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1299
+          },
+          {
+            "name": "table.check",
+            "ms": 53,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1071
+          },
+          {
+            "name": "table.diff",
+            "ms": 33,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1015
+          },
+          {
+            "name": "calc.total",
+            "ms": 43,
+            "waits": 0,
+            "ok": true,
+            "bytes": 987
+          },
+          {
+            "name": "calc.update",
+            "ms": 46,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1347
+          },
+          {
+            "name": "calc.update",
+            "ms": 54,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1343
+          },
+          {
+            "name": "calc.page",
+            "ms": 43,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1083
+          }
+        ],
+        "count": 10,
+        "ops": [
+          "query",
+          "wait",
+          "table.write",
+          "table.page",
+          "table.check",
+          "table.diff",
+          "calc.total",
+          "calc.update",
+          "calc.update",
+          "calc.page"
+        ],
+        "ms": 2997.367,
+        "facts": {
+          "total": "42.00",
+          "changed": 1,
+          "reused": 1
+        },
+        "statuses": {
+          "completed": 10
+        }
+      },
+      {
+        "name": "engineering",
+        "steps": [
+          {
+            "name": "engineering.check",
+            "ms": 46,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1654
+          },
+          {
+            "name": "engineering.check",
+            "ms": 44,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1671
+          },
+          {
+            "name": "document.read",
+            "ms": 65,
+            "waits": 0,
+            "ok": true,
+            "bytes": 2298
+          },
+          {
+            "name": "document.verify",
+            "ms": 31,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1458
+          },
+          {
+            "name": "document.diff",
+            "ms": 381,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1744
+          },
+          {
+            "name": "index.update",
+            "ms": 76,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1043
+          },
+          {
+            "name": "index.search",
+            "ms": 55,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1538
+          },
+          {
+            "name": "index.source",
+            "ms": 40,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1371
+          },
+          {
+            "name": "index.impact",
+            "ms": 41,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1058
+          }
+        ],
+        "count": 9,
+        "ops": [
+          "engineering.check",
+          "engineering.check",
+          "document.read",
+          "document.verify",
+          "document.diff",
+          "index.update",
+          "index.search",
+          "index.source",
+          "index.impact"
+        ],
+        "ms": 842.089,
+        "facts": {
+          "missingUnitRejected": true
+        },
+        "statuses": {
+          "completed": 9
+        }
+      },
+      {
+        "name": "objects",
+        "steps": [
+          {
+            "name": "object.put",
+            "ms": 42,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1363
+          },
+          {
+            "name": "object.info",
+            "ms": 40,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1323
+          },
+          {
+            "name": "object.read",
+            "ms": 38,
+            "waits": 0,
+            "ok": true,
+            "bytes": 941
+          },
+          {
+            "name": "object.page",
+            "ms": 45,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1156
+          },
+          {
+            "name": "object.fork",
+            "ms": 40,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1491
+          },
+          {
+            "name": "object.put",
+            "ms": 47,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1515
+          },
+          {
+            "name": "object.restore",
+            "ms": 49,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1537
+          },
+          {
+            "name": "object.trace",
+            "ms": 34,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1499
+          },
+          {
+            "name": "object.list",
+            "ms": 40,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1874
+          },
+          {
+            "name": "checkpoint.put",
+            "ms": 51,
+            "waits": 0,
+            "ok": true,
+            "bytes": 996
+          },
+          {
+            "name": "checkpoint.get",
+            "ms": 50,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1007
+          },
+          {
+            "name": "checkpoint.get",
+            "ms": 35,
+            "waits": 0,
+            "ok": true,
+            "bytes": 879
+          },
+          {
+            "name": "view",
+            "ms": 44,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1002
+          }
+        ],
+        "count": 13,
+        "ops": [
+          "object.put",
+          "object.info",
+          "object.read",
+          "object.page",
+          "object.fork",
+          "object.put",
+          "object.restore",
+          "object.trace",
+          "object.list",
+          "checkpoint.put",
+          "checkpoint.get",
+          "checkpoint.get",
+          "view"
+        ],
+        "ms": 646.51,
+        "facts": {},
+        "statuses": {
+          "completed": 13
+        }
+      },
+      {
+        "name": "snapshots",
+        "steps": [
+          {
+            "name": "snapshot.save",
+            "ms": 1490,
+            "waits": 1,
+            "ok": true,
+            "bytes": 1678
+          },
+          {
+            "name": "snapshot.load",
+            "ms": 41,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1045
+          },
+          {
+            "name": "python.create",
+            "ms": 679,
+            "waits": 0,
+            "ok": true,
+            "bytes": 679
+          },
+          {
+            "name": "snapshot.watch",
+            "ms": 254,
+            "waits": 0,
+            "ok": true,
+            "bytes": 923
+          },
+          {
+            "name": "python.advance",
+            "ms": 56,
+            "waits": 0,
+            "ok": true,
+            "bytes": 678
+          },
+          {
+            "name": "snapshot.unwatch",
+            "ms": 39,
+            "waits": 0,
+            "ok": true,
+            "bytes": 822
+          },
+          {
+            "name": "object.list",
+            "ms": 39,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1784
+          },
+          {
+            "name": "snapshot.load",
+            "ms": 52,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1052
+          }
+        ],
+        "count": 9,
+        "ops": [
+          "snapshot.save",
+          "wait",
+          "snapshot.load",
+          "python",
+          "snapshot.watch",
+          "python",
+          "snapshot.unwatch",
+          "object.list",
+          "snapshot.load"
+        ],
+        "ms": 2715.32,
+        "facts": {},
+        "statuses": {
+          "completed": 9
+        }
+      },
+      {
+        "name": "recipes",
+        "steps": [
+          {
+            "name": "recipe.save",
+            "ms": 56,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1726
+          },
+          {
+            "name": "recipe.search",
+            "ms": 68,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1205
+          },
+          {
+            "name": "recipe.test",
+            "ms": 54,
+            "waits": 0,
+            "ok": true,
+            "bytes": 956
+          },
+          {
+            "name": "recipe.plan",
+            "ms": 36,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1152
+          },
+          {
+            "name": "recipe.impact",
+            "ms": 39,
+            "waits": 0,
+            "ok": true,
+            "bytes": 858
+          },
+          {
+            "name": "recipe.run",
+            "ms": 52,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1228
+          },
+          {
+            "name": "recipe.resume",
+            "ms": 54,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1307
+          },
+          {
+            "name": "recipe.parameters",
+            "ms": 80,
+            "waits": 0,
+            "ok": true,
+            "bytes": 982
+          },
+          {
+            "name": "recipe.export",
+            "ms": 46,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1179
+          },
+          {
+            "name": "recipe.import",
+            "ms": 34,
+            "waits": 0,
+            "ok": true,
+            "bytes": 1106
+          }
+        ],
+        "count": 10,
+        "ops": [
+          "recipe.save",
+          "recipe.search",
+          "recipe.test",
+          "recipe.plan",
+          "recipe.impact",
+          "recipe.run",
+          "recipe.resume",
+          "recipe.parameters",
+          "recipe.export",
+          "recipe.import"
+        ],
+        "ms": 619.248,
+        "facts": {},
+        "statuses": {
+          "completed": 10
+        }
+      }
+    ],
+    "inference": false,
+    "shell": 0
+  },
+  "more": {
+    "source": "6e83eac3300e8de35d0342f9b53ba70bdc833f920d058362f45e4848b7637580",
+    "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+    "test": "extended-136.js",
+    "script": "ab14cd6e0158e8e4ceae5d0fbf4f5eb0edb12e7cc5db670ef63898b6bd5fc793",
+    "launch": "7c777e472d93c878e346c3e607fe3805e2b3d744d649e4dce360dfcd46249479",
+    "engine": "native-fcac991b8f354f7a",
+    "declared": null,
+    "calls": 49,
+    "groups": [
+      {
+        "name": "versions",
+        "steps": [
+          {
+            "name": "source",
+            "ms": 1200,
+            "waits": 0,
+            "ok": true,
+            "bytes": 731
+          },
+          {
+            "name": "edit.apply",
+            "ms": 153,
+            "waits": 0,
+            "ok": true,
+            "bytes": 728
+          },
+          {
+            "name": "conflict",
+            "ok": true,
+            "negative": true,
+            "ms": 19
+          },
+          {
+            "name": "edit.show",
+            "ms": 23,
+            "waits": 0,
+            "ok": true,
+            "bytes": 243
+          },
+          {
+            "name": "edit.find",
+            "ms": 19,
+            "waits": 0,
+            "ok": true,
+            "bytes": 289
+          },
+          {
+            "name": "edit.diff",
+            "ms": 20,
+            "waits": 0,
+            "ok": true,
+            "bytes": 356
+          },
+          {
+            "name": "edit.fork",
+            "ms": 28,
+            "waits": 0,
+            "ok": true,
+            "bytes": 199
+          },
+          {
+            "name": "edit.rollback",
+            "ms": 27,
+            "waits": 0,
+            "ok": true,
+            "bytes": 205
+          },
+          {
+            "name": "edit.rerun",
+            "ms": 32,
+            "waits": 0,
+            "ok": true,
+            "bytes": 728
+          },
+          {
+            "name": "edit.rerun",
+            "ms": 29,
+            "waits": 0,
+            "ok": true,
+            "bytes": 728
+          },
+          {
+            "name": "edit.rerun",
+            "ms": 32,
+            "waits": 0,
+            "ok": true,
+            "bytes": 728
+          },
+          {
+            "name": "edit.history",
+            "ms": 23,
+            "waits": 0,
+            "ok": true,
+            "bytes": 820
+          }
+        ],
+        "count": 12,
+        "ops": [
+          "python",
+          "other",
+          "other",
+          "other",
+          "other",
+          "other",
+          "other",
+          "other",
+          "other",
+          "other",
+          "other",
+          "other"
+        ],
+        "ms": 1931.094,
+        "facts": {
+          "totals": [
+            28,
+            42,
+            28,
+            56,
+            42
+          ]
+        },
+        "statuses": {
+          "completed": 11,
+          "failed": 1
+        }
+      },
+      {
+        "name": "transfer",
+        "steps": [
+          {
+            "name": "values.put",
+            "ms": 9,
+            "waits": 0,
+            "ok": true,
+            "bytes": 114
+          },
+          {
+            "name": "handoff.python",
+            "ms": 43,
+            "waits": 0,
+            "ok": true,
+            "bytes": 828
+          },
+          {
+            "name": "handoff.bun",
+            "ms": 1287,
+            "waits": 0,
+            "ok": true,
+            "bytes": 794
+          },
+          {
+            "name": "handoff.powershell",
+            "ms": 3863,
+            "waits": 1,
+            "ok": true,
+            "bytes": 967
+          },
+          {
+            "name": "handoff.node",
+            "ms": 682,
+            "waits": 0,
+            "ok": true,
+            "bytes": 166
+          },
+          {
+            "name": "unpinned",
+            "ok": true,
+            "negative": true,
+            "ms": 22
+          },
+          {
+            "name": "values.read",
+            "ms": 26,
+            "waits": 0,
+            "ok": true,
+            "bytes": 132
+          },
+          {
+            "name": "values.list",
+            "ms": 16,
+            "waits": 0,
+            "ok": true,
+            "bytes": 341
+          },
+          {
+            "name": "conflict",
+            "ok": true,
+            "negative": true,
+            "ms": 32
+          },
+          {
+            "name": "values.drop",
+            "ms": 19,
+            "waits": 0,
+            "ok": true,
+            "bytes": 77
+          }
+        ],
+        "count": 11,
+        "ops": [
+          "other",
+          "python",
+          "bun",
+          "powershell",
+          "wait",
+          "node",
+          "other",
+          "other",
+          "other",
+          "other",
+          "other"
+        ],
+        "ms": 6060.801,
+        "facts": {
+          "final": 42
+        },
+        "statuses": {
+          "completed": 9,
+          "failed": 2
+        }
+      },
+      {
+        "name": "pages",
+        "steps": [
+          {
+            "name": "large",
+            "ms": 207,
+            "waits": 0,
+            "ok": true,
+            "bytes": 629
+          },
+          {
+            "name": "page",
+            "ok": true,
+            "negative": false,
+            "ms": 30
+          },
+          {
+            "name": "page",
+            "ok": true,
+            "negative": false,
+            "ms": 13
+          },
+          {
+            "name": "page",
+            "ok": true,
+            "negative": false,
+            "ms": 15
+          },
+          {
+            "name": "page",
+            "ok": true,
+            "negative": false,
+            "ms": 13
+          },
+          {
+            "name": "page",
+            "ok": true,
+            "negative": false,
+            "ms": 16
+          },
+          {
+            "name": "values.capture",
+            "ms": 21,
+            "waits": 0,
+            "ok": true,
+            "bytes": 319
+          },
+          {
+            "name": "roundtrip",
+            "ms": 758,
+            "waits": 0,
+            "ok": true,
+            "bytes": 770
+          }
+        ],
+        "count": 8,
+        "ops": [
+          "python",
+          "wait",
+          "wait",
+          "wait",
+          "wait",
+          "wait",
+          "wait",
+          "python"
+        ],
+        "ms": 1137.817,
+        "facts": {
+          "bytes": 20003,
+          "parts": 5
+        },
+        "statuses": {
+          "completed": 8
+        }
+      },
+      {
+        "name": "jobs",
+        "steps": [
+          {
+            "name": "running",
+            "ok": true,
+            "negative": false,
+            "ms": 67
+          },
+          {
+            "name": "running",
+            "ok": true,
+            "negative": false,
+            "ms": 72
+          },
+          {
+            "name": "group.any",
+            "ok": true,
+            "negative": false,
+            "ms": 1584
+          },
+          {
+            "name": "group.all",
+            "ok": true,
+            "negative": false,
+            "ms": 200
+          },
+          {
+            "name": "wait",
+            "ms": 24,
+            "waits": 0,
+            "ok": true,
+            "bytes": 673
+          },
+          {
+            "name": "wait",
+            "ms": 24,
+            "waits": 0,
+            "ok": true,
+            "bytes": 675
+          },
+          {
+            "name": "running",
+            "ok": true,
+            "negative": false,
+            "ms": 81
+          },
+          {
+            "name": "stop",
+            "ok": true,
+            "negative": false,
+            "ms": 529
+          },
+          {
+            "name": "cancel.finished",
+            "ok": true,
+            "negative": false,
+            "ms": 19
+          },
+          {
+            "name": "cancel.unavailable",
+            "ok": true,
+            "negative": true,
+            "ms": 27
+          },
+          {
+            "name": "wait.cancelled",
+            "ok": true,
+            "negative": true,
+            "ms": 30
+          }
+        ],
+        "count": 11,
+        "ops": [
+          "python",
+          "bun",
+          "other",
+          "other",
+          "wait",
+          "wait",
+          "python",
+          "wait",
+          "wait",
+          "wait",
+          "wait"
+        ],
+        "ms": 2645.511,
+        "facts": {},
+        "statuses": {
+          "completed": 9,
+          "failed": 2
+        }
+      },
+      {
+        "name": "signals",
+        "steps": [
+          {
+            "name": "empty",
+            "ms": 47,
+            "waits": 0,
+            "ok": true,
+            "bytes": 625
+          },
+          {
+            "name": "stderr",
+            "ok": true,
+            "negative": true,
+            "ms": 53
+          },
+          {
+            "name": "timeout",
+            "ok": true,
+            "negative": true,
+            "ms": 472
+          },
+          {
+            "name": "afterTimeout",
+            "ms": 850,
+            "waits": 0,
+            "ok": true,
+            "bytes": 965
+          },
+          {
+            "name": "miss",
+            "ok": true,
+            "negative": true,
+            "ms": 29
+          },
+          {
+            "name": "report",
+            "ok": true,
+            "negative": false,
+            "ms": 35
+          },
+          {
+            "name": "raw_view",
+            "ok": true,
+            "negative": false,
+            "ms": 41
+          }
+        ],
+        "count": 7,
+        "ops": [
+          "python",
+          "python",
+          "python",
+          "python",
+          "wait",
+          "python",
+          "python"
+        ],
+        "ms": 1578.5,
+        "facts": {},
+        "statuses": {
+          "completed": 4,
+          "failed": 3
+        }
+      }
+    ],
+    "inference": false,
+    "shell": 0
+  },
+  "runtime": {
+    "source": "ee62304649a57b2ddc459dc9c00cbf293f3c7be37bce266eb814ca71e71d4217",
+    "cli": "eec68e349be489dae916a63c8d63ded1e5ed4467d8938672f48fd8fcd3f47e57",
+    "test": "runtimes-136.js",
+    "script": "e321b0d137e124813538069f5abdeb5bfbf5ef0ebaac097aac11b16337f07a8e",
+    "launch": "7c777e472d93c878e346c3e607fe3805e2b3d744d649e4dce360dfcd46249479",
+    "engine": "native-fcac991b8f354f7a",
+    "declared": null,
+    "calls": 43,
+    "groups": [
+      {
+        "name": "core",
+        "steps": [
+          {
+            "name": "help",
+            "ms": 208,
+            "waits": 0,
+            "ok": true,
+            "bytes": 292
+          },
+          {
+            "name": "node",
+            "ms": 403,
+            "waits": 0,
+            "ok": true,
+            "bytes": 26
+          },
+          {
+            "name": "help",
+            "ms": 20,
+            "waits": 0,
+            "ok": true,
+            "bytes": 294
+          },
+          {
+            "name": "python",
+            "ms": 1139,
+            "waits": 0,
+            "ok": true,
+            "bytes": 683
+          },
+          {
+            "name": "help",
+            "ms": 37,
+            "waits": 0,
+            "ok": true,
+            "bytes": 243
+          },
+          {
+            "name": "powershell",
+            "ms": 1623,
+            "waits": 1,
+            "ok": true,
+            "bytes": 870
+          },
+          {
+            "name": "help",
+            "ms": 25,
+            "waits": 0,
+            "ok": true,
+            "bytes": 291
+          },
+          {
+            "name": "bun",
+            "ms": 596,
+            "waits": 0,
+            "ok": true,
+            "bytes": 681
+          },
+          {
+            "name": "help",
+            "ms": 17,
+            "waits": 0,
+            "ok": true,
+            "bytes": 318
+          },
+          {
+            "name": "typescript",
+            "ms": 53,
+            "waits": 0,
+            "ok": true,
+            "bytes": 679
+          }
+        ],
+        "count": 11,
+        "ops": [
+          "help",
+          "node",
+          "help",
+          "python",
+          "help",
+          "powershell",
+          "wait",
+          "help",
+          "bun",
+          "help",
+          "bun"
+        ],
+        "ms": 4416.228,
+        "facts": {
+          "node": {
+            "language": "node",
+            "value": "42",
+            "via": "runtime"
+          },
+          "python": {
+            "language": "python",
+            "value": "42",
+            "via": "runtime"
+          },
+          "powershell": {
+            "language": "powershell",
+            "value": "42",
+            "via": "runtime"
+          },
+          "bun": {
+            "language": "bun",
+            "value": "42",
+            "via": "runtime"
+          },
+          "typescript": {
+            "language": "bun",
+            "value": "42",
+            "via": "runtime"
+          }
+        },
+        "statuses": {
+          "completed": 11
+        }
+      },
+      {
+        "name": "compiled",
+        "steps": [
+          {
+            "name": "help",
+            "ms": 13,
+            "waits": 0,
+            "ok": true,
+            "bytes": 200
+          },
+          {
+            "name": "c",
+            "ms": 3043,
+            "waits": 1,
+            "ok": true,
+            "bytes": 775
+          },
+          {
+            "name": "help",
+            "ms": 36,
+            "waits": 0,
+            "ok": true,
+            "bytes": 204
+          },
+          {
+            "name": "cpp",
+            "ms": 3067,
+            "waits": 1,
+            "ok": true,
+            "bytes": 775
+          },
+          {
+            "name": "help",
+            "ms": 26,
+            "waits": 0,
+            "ok": true,
+            "bytes": 206
+          },
+          {
+            "name": "rust",
+            "ms": 6336,
+            "waits": 1,
+            "ok": true,
+            "bytes": 773
+          },
+          {
+            "name": "help",
+            "ms": 11,
+            "waits": 0,
+            "ok": true,
+            "bytes": 210
+          },
+          {
+            "name": "csharp",
+            "ms": 4298,
+            "waits": 1,
+            "ok": true,
+            "bytes": 774
+          },
+          {
+            "name": "help",
+            "ms": 18,
+            "waits": 0,
+            "ok": true,
+            "bytes": 206
+          },
+          {
+            "name": "wasm",
+            "ms": 485,
+            "waits": 0,
+            "ok": true,
+            "bytes": 772
+          }
+        ],
+        "count": 14,
+        "ops": [
+          "help",
+          "c",
+          "wait",
+          "help",
+          "cpp",
+          "wait",
+          "help",
+          "rust",
+          "wait",
+          "help",
+          "csharp",
+          "wait",
+          "help",
+          "wasm"
+        ],
+        "ms": 17414.292,
+        "facts": {
+          "c": {
+            "language": "c",
+            "value": "42",
+            "via": "runtime"
+          },
+          "cpp": {
+            "language": "cpp",
+            "value": "42",
+            "via": "runtime"
+          },
+          "rust": {
+            "language": "rust",
+            "value": "42",
+            "via": "runtime"
+          },
+          "csharp": {
+            "language": "csharp",
+            "value": "42",
+            "via": "runtime"
+          },
+          "wasm": {
+            "language": "wasm",
+            "value": "42",
+            "via": "runtime"
+          }
+        },
+        "statuses": {
+          "completed": 14
+        }
+      },
+      {
+        "name": "numeric",
+        "steps": [
+          {
+            "name": "help",
+            "ms": 9,
+            "waits": 0,
+            "ok": true,
+            "bytes": 256
+          },
+          {
+            "name": "sql",
+            "ms": 1829,
+            "waits": 1,
+            "ok": true,
+            "bytes": 926
+          },
+          {
+            "name": "help",
+            "ms": 11,
+            "waits": 0,
+            "ok": true,
+            "bytes": 200
+          },
+          {
+            "name": "r",
+            "ms": 2680,
+            "waits": 1,
+            "ok": true,
+            "bytes": 776
+          },
+          {
+            "name": "help",
+            "ms": 27,
+            "waits": 0,
+            "ok": true,
+            "bytes": 208
+          },
+          {
+            "name": "julia",
+            "ms": 11379,
+            "waits": 1,
+            "ok": true,
+            "bytes": 819
+          },
+          {
+            "name": "help",
+            "ms": 16,
+            "waits": 0,
+            "ok": true,
+            "bytes": 210
+          },
+          {
+            "name": "octave",
+            "ms": 7865,
+            "waits": 1,
+            "ok": true,
+            "bytes": 833
+          },
+          {
+            "name": "help",
+            "ms": 12,
+            "waits": 0,
+            "ok": true,
+            "bytes": 204
+          },
+          {
+            "name": "lua",
+            "ms": 765,
+            "waits": 0,
+            "ok": true,
+            "bytes": 772
+          }
+        ],
+        "count": 14,
+        "ops": [
+          "help",
+          "sql",
+          "wait",
+          "help",
+          "r",
+          "wait",
+          "help",
+          "julia",
+          "wait",
+          "help",
+          "octave",
+          "wait",
+          "help",
+          "lua"
+        ],
+        "ms": 24676.769,
+        "facts": {
+          "sql": {
+            "language": "sql",
+            "value": "42",
+            "via": "runtime"
+          },
+          "r": {
+            "language": "r",
+            "value": "42",
+            "via": "runtime"
+          },
+          "julia": {
+            "language": "julia",
+            "value": "42",
+            "via": "runtime"
+          },
+          "octave": {
+            "language": "octave",
+            "value": "Native result 42",
+            "via": "runtime"
+          },
+          "lua": {
+            "language": "lua",
+            "value": "42",
+            "via": "runtime"
+          }
+        },
+        "statuses": {
+          "completed": 14
+        }
+      },
+      {
+        "name": "matrix",
+        "steps": [
+          {
+            "name": "help",
+            "ms": 7,
+            "waits": 0,
+            "ok": true,
+            "bytes": 210
+          },
+          {
+            "name": "matlab",
+            "ms": 27458,
+            "waits": 2,
+            "ok": true,
+            "bytes": 832
+          }
+        ],
+        "count": 4,
+        "ops": [
+          "help",
+          "matlab",
+          "wait",
+          "wait"
+        ],
+        "ms": 27518.978,
+        "facts": {
+          "matlab": {
+            "language": "matlab",
+            "value": "Native result 42",
+            "via": "runtime"
+          }
+        },
+        "statuses": {
+          "completed": 4
+        }
+      }
+    ],
+    "inference": false,
+    "shell": 0
+  }
+}

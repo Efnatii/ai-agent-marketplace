@@ -1,4 +1,4 @@
-# Данные, сценарии и представления Native 1.0.35
+# Данные, сценарии и представления Native 1.0.36
 
 Действуй в текущем профиле. Точка входа `native_js.js`. Укажи краткий `title` действия. Вызов принимает один `op` и параметры `inputs` либо один `language` и `code`. Список доступных операций выдаёт `op:"help"`. Поиск по задаче работает через `inputs.query`, список раздела через `inputs.topic`, точные поля действия через `inputs.action`. Поиск даёт до трёх операций или подсказывает поле общего входа, инструмент клиента либо маршрут к сервису. Он не исполняет найденный код и не читает файлы. Смотри исполняемые примеры в навыках `$native-query` и `$native-recipe`.
 
@@ -67,6 +67,8 @@ else text(id ? JSON.parse(data.stdout.text) : data);
 
 Для парной сверки обязательных позиций задай `engineering.check` с `source`, `requirements` и `require_all:true`. Для независимой проверки количества нужен отдельный список `evidence`. Разрешённый перечень меток сам по себе не подтверждает количество. У SQL используй один из эквивалентных параметров `bind` или `parameters`.
 
+В расчётах допустимы десятичная запятая и группы тысяч через пробел, включая неразрывный и узкий неразрывный. Проверяй пустые поля отдельно от нуля. Если данные неполны, подпиши сумму как итог известных строк и перечисли пропуски. Проверка индекса указывает затронутые источники для чтения. До вывода о последствиях сверь исходную строку по `index.source` с актуальной ревизией.
+
 
 ```json
 {"op":"calc.update","inputs":{"name":"bill","key":"n","formulas":{"base":"qty * price","total":"base * 1.2"},"source":[{"n":1,"qty":2,"price":21}]}}
@@ -85,7 +87,7 @@ else text(id ? JSON.parse(data.stdout.text) : data);
 const expectedHash = "5200cef007bb5319d4884126237de3d57238e32d31216c193fd14aacf8a3cbad"
 const packet = await tools.mcp__native_js__js({op:"kit", title:"Подготовить пакет", output_format:"raw"})
 const m = packet.structuredContent
-if (packet.isError || m?.sha256 !== expectedHash || m.version !== "1.0.35") throw Error("Проверьте выпуск Native")
+if (packet.isError || m?.sha256 !== expectedHash || m.version !== "1.0.36") throw Error("Проверьте выпуск Native")
 store("native-kit", m)
 ```
 
