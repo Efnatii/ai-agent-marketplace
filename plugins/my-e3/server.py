@@ -59,6 +59,22 @@ def engine_command():
     return [str(path),'-I','-B','-X','utf8',str(HERE/'server.py'),'--inside']
 
 
+def run_pending():
+    """Claim a queued, immutable revision before running outside the MCP reader."""
+    from engine import build, storage as st, VERSION
+    request=loads(sys.stdin.buffer.read(4097).decode('utf8'))
+    ensure(type(request) is dict and set(request)=={'name','token','fingerprint'},'Нужна квитанция запуска')
+    name,token=request['name'],request['token']
+    with st.opened(name,True) as db:
+        state=st.status(db,token)
+        ensure(state['state']=='running' and state['progress'].get('phase')=='queued'
+               and state['progress'].get('version')==VERSION,'Задание уже взято или устарело')
+        row=st.revision(db,state['revision'])
+        ensure(request['fingerprint']==row['fingerprint'],'Редакция не соответствует заданию')
+        st.update(db,token,dict(state['progress'],phase='loading'))
+    build.execute(dict(name=name,token=token,revision=row['id'],fingerprint=row['fingerprint']))
+
+
 def launch():
     for stream in (sys.stdin,sys.stdout,sys.stderr):
         if hasattr(stream,'reconfigure'):
@@ -72,6 +88,9 @@ def launch():
         if run:
             raise SystemExit(subprocess.call([*run,*args],env=setup_engine.child_env()))
     if args:
+        if inside and args==['--background']:
+            run_pending()
+            return
         if args==['--tools']:
             print(canonical(list(api.TOOLS.values())))
             return

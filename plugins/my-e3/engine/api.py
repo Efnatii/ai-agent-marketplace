@@ -138,16 +138,65 @@ def optimize(name,parent,note,settings):
 
 
 _busy=Lock()
+_active_task=None
+
+
+def _acquire():
+    if _busy.acquire(blocking=False):
+        return True
+    task=_active_task
+    if task is None:
+        return _busy.acquire(blocking=False)
+    from . import storage as st
+    name,token=task
+    with st.opened(name) as db:
+        done=st.status(db,token)['state']!='running'
+    # The final transaction can be visible while the worker is shutting
+    # down. Accept a follow-up immediately after completion, never overlap.
+    return _busy.acquire(timeout=8) if done else False
+
+
 _queue=ThreadPoolExecutor(max_workers=1,thread_name_prefix='my-e3')
 def _launch(**params):
-    from . import build
+    global _active_task
+    # Keep stdin and the native extension loader of the calculation isolated
+    # from the MCP reader. On Windows a blocking read can delay DLL loading
+    # and the creation of the next process until another request arrives.
+    import subprocess
+    from . import build,storage as st
+    from .common import canonical
     ticket=build.incoming(**{('rev' if k=='revision' else k):v for k,v in params.items()})
-    def safely():
+
+    def fail(reason):
+        with st.opened(ticket['name'],True) as db:
+            old=st.status(db,ticket['token'])
+            if old['state']=='running':
+                st.update(db,ticket['token'],dict(old['progress'],phase='error',error=reason),'error')
+
+    def wait_for_result(child):
+        global _active_task
         try:
-            build.execute(ticket)
+            code=child.wait()
+            if code:
+                fail('Расчётный процесс завершился с кодом '+str(code))
         finally:
+            _active_task=None
             _busy.release()
-    _queue.submit(safely)
+
+    try:
+        child=subprocess.Popen([sys.executable,'-I','-B','-X','utf8',str(ROOT/'server.py'),'--inside','--background'],
+                              cwd=ROOT,stdin=subprocess.PIPE,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,
+                              env=setup_engine.child_env(),creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+        # Only an existing ticket is transferred. No user code, solver choices
+        # or serialized graph are accepted by the private worker.
+        with child.stdin:
+            child.stdin.write(canonical({k:ticket[k] for k in ('name','token','fingerprint')}).encode('utf8'))
+        _active_task=(ticket['name'],ticket['token'])
+        _queue.submit(wait_for_result,child)
+    except Exception as exc:
+        _active_task=None
+        fail('Ошибка запуска расчёта. '+str(exc)[:240])
+        raise
     return dict(ticket,phase='queued')
 
 
@@ -174,7 +223,7 @@ def call(tool,args):
     if key in ('status','catalog','network','tree','system','evidence','timing','transition','compare','progress','experiment'):
         return getattr(access,key)(**args)
     if key in ('start','compile','optimize','verify'):
-        ensure(_busy.acquire(blocking=False),'Процесс занят расчётом. Запросите status или откройте рассчитанную ветвь.')
+        ensure(_acquire(),'Процесс занят расчётом. Запросите status или откройте рассчитанную ветвь.')
         try:
             result=actions[key](**args)
         except BaseException:

@@ -98,6 +98,36 @@ class Protocol(LocalCase):
         self.project('transition',start=0,end=0,err=True)
         self.assertTrue(self.project('transition',start=0,end=1)['matches'])
 
+    def test_background_finishes_without_any_more_messages(self):
+        """Reading the database must suffice. No ping or status may unblock a DLL load."""
+        import sqlite3
+        self.setup_check()
+        created=self.project('create',case='two')
+        ticket=self.project('start')
+        cutoff=time.monotonic()+45
+        uri=Path(created['path']).as_uri()+'?mode=ro'
+        while True:
+            with sqlite3.connect(uri,uri=True,timeout=4) as db:
+                db.execute('PRAGMA query_only=ON')
+                state,idx=db.execute('SELECT state,build FROM attempt WHERE token=?',
+                                     (ticket['token'],)).fetchone()
+            db.close()
+            if state!='running' or time.monotonic()>=cutoff:
+                break
+            time.sleep(.25)
+        self.assertEqual((state,idx),('complete',1))
+        answer=self.project('status',token=ticket['token'])
+        self.assertEqual(answer['outcome']['status'],'passed')
+        self.assertTrue(self.project('verify',build_id=idx)['verified'])
+        # The private worker must refuse to reclaim a completed calculation.
+        data={k:ticket[k] for k in ('name','token','fingerprint')}
+        again=subprocess.run([sys.executable,'-I','-B','-X','utf8',str(PLUGIN/'server.py'),
+                              '--inside','--background'],input=json.dumps(data).encode(),
+                             capture_output=True,timeout=20,cwd=self.dir.name,
+                             creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+        self.assertNotEqual(again.returncode,0)
+        self.assertEqual(self.project('inspect',section='builds')['total'],1)
+
     def test_background_search_and_timed_replay(self):
         self.setup_check()
         self.project('create',case='system')
