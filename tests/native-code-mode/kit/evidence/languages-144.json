@@ -1,0 +1,132 @@
+{
+  "version": "1.0.44",
+  "inventory": "ab6a7834a5483ffb6a6c82b13c574154d8b76aa64f0633a70ccd744539e192d5",
+  "host": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+  "source": "325da6f61fc758642d56ba79da5b514aa7fcd666a2ff18833a1f28a7505c1c13",
+  "examples": "719544d177698ad46c9a9686b6c7362bc6f25611a8227f94bac364fbe08bcf28",
+  "executed": {
+    "c": {
+      "route": "c",
+      "language": "c",
+      "program": "cl.exe",
+      "output": "4097,63,2200,400",
+      "exit": 0,
+      "runMs": 2601,
+      "hostMs": 2935.53,
+      "hintMs": 309.04,
+      "calls": 2
+    },
+    "cpp": {
+      "route": "cpp",
+      "language": "cpp",
+      "program": "cl.exe",
+      "output": "10 16 32 63",
+      "exit": 0,
+      "runMs": 1489,
+      "hostMs": 1814.29,
+      "hintMs": 360.82,
+      "calls": 2
+    },
+    "csharp": {
+      "route": "csharp",
+      "language": "csharp",
+      "program": "csi.exe",
+      "output": "3704",
+      "exit": 0,
+      "runMs": 3997,
+      "hostMs": 4402.24,
+      "hintMs": 360.56,
+      "calls": 2
+    },
+    "rust": {
+      "route": "rust",
+      "language": "rust",
+      "program": "rustc.exe",
+      "output": "29",
+      "exit": 0,
+      "runMs": 6394,
+      "hostMs": 6791.89,
+      "hintMs": 285.88,
+      "calls": 3
+    },
+    "r": {
+      "route": "r",
+      "language": "r",
+      "program": "Rscript.exe",
+      "output": "4 3",
+      "exit": 0,
+      "runMs": 2308,
+      "hostMs": 2697.13,
+      "hintMs": 494.34,
+      "calls": 2
+    },
+    "julia": {
+      "route": "julia",
+      "language": "julia",
+      "program": "julia.exe",
+      "output": "2 4",
+      "exit": 0,
+      "runMs": 11330,
+      "hostMs": 11663.56,
+      "hintMs": 339.69,
+      "calls": 3
+    },
+    "octave": {
+      "route": "octave",
+      "language": "octave",
+      "program": "octave-cli.exe",
+      "output": "2 4 1",
+      "exit": 0,
+      "runMs": 7330,
+      "hostMs": 7733.71,
+      "hintMs": 273.64,
+      "calls": 3
+    },
+    "lua": {
+      "route": "lua",
+      "language": "lua",
+      "program": "node.exe",
+      "output": "2,4,5",
+      "exit": 0,
+      "runMs": 731,
+      "hostMs": 1086.03,
+      "hintMs": 300.14,
+      "calls": 2
+    },
+    "wasm": {
+      "route": "wasm",
+      "language": "wasm",
+      "program": "node.exe",
+      "output": "5",
+      "exit": 0,
+      "runMs": 672,
+      "hostMs": 1036.13,
+      "hintMs": 298.8,
+      "calls": 2
+    },
+    "matlab": {
+      "route": "matlab",
+      "language": "matlab",
+      "program": "matlab.exe",
+      "output": "7 3",
+      "exit": 0,
+      "runMs": 58863,
+      "hostMs": 59526.14,
+      "hintMs": 351.48,
+      "calls": 6
+    },
+    "sql": {
+      "route": "query",
+      "language": "sql",
+      "program": "python.exe",
+      "output": "A = 2050, B = 455",
+      "exit": 0,
+      "runMs": 4521,
+      "hostMs": 5079.6,
+      "hintMs": 401.51,
+      "calls": 2
+    }
+  },
+  "modelInference": false,
+  "sourceOfCommands": "scripted loopback, real local App Server and language runtimes"
+}

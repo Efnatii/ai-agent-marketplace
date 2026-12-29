@@ -1,12 +1,12 @@
 # Native и Code Mode для Windows
 
-**Native 1.0.43 распознаёт язык по коду даже без имени файла.** Для неоднозначного фрагмента можно указать среду явно. Проверка доступности, запуск и правка сохранённого кода охватывают 11 дополнительных сред и четыре основные.
+**Native 1.0.44 повторно исполняет файл Bun при каждом вызове.** В уже открытой среде можно изменить аргументы, исправить программу или локальную зависимость и проверить новый результат. Проверки также охватывают Node.js, Python, PowerShell и 11 дополнительных языков и сред.
 
-[Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture-143.md) · [Испытания 1.0.43](../../tests/native-code-mode/kit/docs/release-1.0.43.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md) · [Воспроизведение](verification-1.0.43.md)
+[Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture-144.md) · [Испытания 1.0.44](../../tests/native-code-mode/kit/docs/release-1.0.44.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md) · [Воспроизведение](verification-1.0.44.md)
 
 Для запуска с сохранением достаточно передать `code`, `code_ref` и `save_source`. При следующем вызове передайте `edit.ref`, номера исходных строк и тот же путь. Виджет показывает оформленный код с подсветкой, а на диск попадает выполненный текст.
 
-Для поиска по задаче выберите `$native-find`. Список `inputs.queries` принимает до 12 элементов, у каждого может быть свой `project`. Чтобы повторно использовать готовый выбор в Code Mode, передайте его в `flow.auto`. Проверка установки и рабочей версии описана в [руководстве](verification-1.0.43.md). [Результаты 1.0.42](verification-1.0.42.md) · [Результаты 1.0.41](verification-1.0.41.md) · [Результаты 1.0.40](verification-1.0.40.md) · [Результаты 1.0.39](verification-1.0.39.md) · [Сравнение 1.0.38 и 1.0.37](../../tests/native-code-mode/kit/docs/verification-138.md).
+Для поиска по задаче выберите `$native-find`. Список `inputs.queries` принимает до 12 элементов, у каждого может быть свой `project`. Чтобы повторно использовать готовый выбор в Code Mode, передайте его в `flow.auto`. Проверка установки и рабочей версии описана в [руководстве](verification-1.0.44.md). [Результаты 1.0.43](verification-1.0.43.md) · [Результаты 1.0.42](verification-1.0.42.md) · [Результаты 1.0.41](verification-1.0.41.md) · [Результаты 1.0.40](verification-1.0.40.md) · [Результаты 1.0.39](verification-1.0.39.md) · [Сравнение 1.0.38 и 1.0.37](../../tests/native-code-mode/kit/docs/verification-138.md).
 
 [Прежняя приёмка 1.0.37](verification-1.0.37.md)
 

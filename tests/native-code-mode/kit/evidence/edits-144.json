@@ -1,0 +1,118 @@
+{
+  "version": "1.0.44",
+  "inventory": "ab6a7834a5483ffb6a6c82b13c574154d8b76aa64f0633a70ccd744539e192d5",
+  "source": "e8ec73f4e78a25af886a9d66175ad8ac2286c26c8438589970e579c27d1bc4d0",
+  "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+  "checks": {
+    "c": {
+      "line": 4,
+      "old": "4097,63,2200,400",
+      "new": "4098,63,2200,400",
+      "conflict": true,
+      "full": 265,
+      "patch": 74,
+      "calls": 3,
+      "ms": 4067.34
+    },
+    "cpp": {
+      "line": 4,
+      "old": "10 16 32 63",
+      "new": "16 20 32 63",
+      "conflict": true,
+      "full": 173,
+      "patch": 48,
+      "calls": 3,
+      "ms": 5820.53
+    },
+    "csharp": {
+      "line": 1,
+      "old": "3704",
+      "new": "2469",
+      "conflict": true,
+      "full": 92,
+      "patch": 92,
+      "calls": 3,
+      "ms": 6306.87
+    },
+    "rust": {
+      "line": 2,
+      "old": "29",
+      "new": "19",
+      "conflict": true,
+      "full": 176,
+      "patch": 58,
+      "calls": 3,
+      "ms": 5931.45
+    },
+    "r": {
+      "line": 2,
+      "old": "4 3",
+      "new": "5 3",
+      "conflict": true,
+      "full": 120,
+      "patch": 25,
+      "calls": 3,
+      "ms": 3244.41
+    },
+    "julia": {
+      "line": 2,
+      "old": "2 4",
+      "new": "3 5",
+      "conflict": true,
+      "full": 99,
+      "patch": 35,
+      "calls": 3,
+      "ms": 6859.56
+    },
+    "octave": {
+      "line": 2,
+      "old": "2 4 1",
+      "new": "1 4 1",
+      "conflict": true,
+      "full": 100,
+      "patch": 12,
+      "calls": 3,
+      "ms": 6368.33
+    },
+    "lua": {
+      "line": 3,
+      "old": "2,4,5",
+      "new": "4,5",
+      "conflict": true,
+      "full": 155,
+      "patch": 48,
+      "calls": 3,
+      "ms": 3604.22
+    },
+    "wasm": {
+      "line": 4,
+      "old": "5",
+      "new": "24",
+      "conflict": true,
+      "full": 89,
+      "patch": 13,
+      "calls": 3,
+      "ms": 2419.43
+    },
+    "matlab": {
+      "line": 2,
+      "old": "7 3",
+      "new": "9 3",
+      "conflict": true,
+      "full": 144,
+      "patch": 47,
+      "calls": 7,
+      "ms": 48091.96
+    },
+    "sql": {
+      "line": 1,
+      "old": "A = 2050, B = 455",
+      "new": "A = 4100, B = 910",
+      "conflict": true,
+      "full": 75,
+      "patch": 77,
+      "calls": 3,
+      "ms": 7697.51
+    }
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "version": "1.0.44",
+  "inventory": "ab6a7834a5483ffb6a6c82b13c574154d8b76aa64f0633a70ccd744539e192d5",
+  "source": "cddd9773e0cffe22316ec1774891fa40a0eab68cef78e674bc4c0cae89e75cab",
+  "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+  "examples": 11,
+  "checks": {
+    "all": {
+      "calls": 2,
+      "elapsed": 3015.84,
+      "waits": 1,
+      "wire": "3d35d30f7fd64c272c7f8ca36eb009767c888d6f068865fef7e97afe3755cc12",
+      "states": {
+        "bun": "found",
+        "c": "found",
+        "cpp": "found",
+        "csharp": "found",
+        "julia": "found",
+        "lua": "found",
+        "matlab": "found",
+        "node": "found",
+        "octave": "found",
+        "powershell": "found",
+        "python": "found",
+        "r": "found",
+        "rust": "found",
+        "sql": "found",
+        "wasm": "found"
+      }
+    },
+    "filter": {
+      "calls": 3,
+      "elapsed": 495.37,
+      "waits": 0,
+      "wire": "246f4a96c8b0685f33adc5f21e8ef41ce3c0480b69dfb3e4db8451f3aa8f277b",
+      "matched": [
+        "sql",
+        "wasm",
+        "lua"
+      ]
+    },
+    "isolated-c": {
+      "calls": 2,
+      "elapsed": 4956.15,
+      "waits": 1,
+      "wire": "28084650f96427dcebb83d8d37a5dd2543a05478f23298975eeed507f18236b5",
+      "output": "4097,63,2200,400",
+      "isolated": true,
+      "exit": 0,
+      "public": []
+    },
+    "isolated-cpp": {
+      "calls": 2,
+      "elapsed": 8625.19,
+      "waits": 1,
+      "wire": "83b83d91b2fd2018de298f641edb913d504d249dbfad18ba6223be0d8dd88ec3",
+      "output": "10 16 32 63",
+      "isolated": true,
+      "exit": 0,
+      "public": []
+    },
+    "isolated-csharp": {
+      "calls": 2,
+      "elapsed": 5805.84,
+      "waits": 1,
+      "wire": "7fa999312577bc46195f4e13eca20082257b3b328caa59c7ba2182b9ae67c280",
+      "output": "3704",
+      "isolated": true,
+      "exit": 0,
+      "public": []
+    },
+    "isolated-rust": {
+      "calls": 2,
+      "elapsed": 5455.5,
+      "waits": 1,
+      "wire": "368732ff227f6c35508a597b314640f5820066dd587e8fe3b3f6242f8558849b",
+      "output": "29",
+      "isolated": true,
+      "exit": 0,
+      "public": []
+    },
+    "isolated-r": {
+      "calls": 2,
+      "elapsed": 2830.05,
+      "waits": 1,
+      "wire": "156389afb7d21b3db227893eaf7ffd577d077c392dc317a1c1c58bd3578e2d95",
+      "output": "4 3",
+      "isolated": true,
+      "exit": 0,
+      "public": []
+    },
+    "isolated-julia": {
+      "calls": 2,
+      "elapsed": 6205.93,
+      "waits": 1,
+      "wire": "409c8a7c50158a0809f03d86ab91d261d736fbc6ba8b0008cd46d838f893793f",
+      "output": "2 4",
+      "isolated": true,
+      "exit": 0,
+      "public": []
+    },
+    "isolated-octave": {
+      "calls": 2,
+      "elapsed": 3155.67,
+      "waits": 1,
+      "wire": "f1781fb4b8fe4917d1351e09cd6e50986a3f3461d0be8eb55ad9e7778b79f690",
+      "output": "2 4 1",
+      "isolated": true,
+      "exit": 0,
+      "public": []
+    },
+    "isolated-lua": {
+      "calls": 1,
+      "elapsed": 2027.69,
+      "waits": 0,
+      "wire": "92905e9fae33f28375e7657e102b09c04905bc6f4162f9759792f72333c1ffb7",
+      "output": "2,4,5",
+      "isolated": true,
+      "exit": 0,
+      "public": []
+    },
+    "isolated-wasm": {
+      "calls": 1,
+      "elapsed": 2008.52,
+      "waits": 0,
+      "wire": "8b638c2473ee3509e643f0a83d35adc0f32f155ac559c1bcfb6217db6e03dfe3",
+      "output": "5",
+      "isolated": true,
+      "exit": 0,
+      "public": [
+        "args",
+        "export"
+      ]
+    },
+    "isolated-matlab": {
+      "calls": 3,
+      "elapsed": 27454.02,
+      "waits": 2,
+      "wire": "8ae609e9cf1fc3192f645d62869025f0723ffa7ffa6b7e09a1feb4e374eb2936",
+      "output": "7 3",
+      "isolated": true,
+      "exit": 0,
+      "public": [
+        "seconds"
+      ]
+    },
+    "isolated-sql": {
+      "calls": 2,
+      "elapsed": 3560.97,
+      "waits": 1,
+      "wire": "317123d59f87845637dad10e310d20ba1d38507e4a65a14588f0b3fe61daa9a1",
+      "output": "A = 2050, B = 455",
+      "isolated": true,
+      "exit": 0,
+      "public": [
+        "tables"
+      ]
+    },
+    "roslyn": {
+      "calls": 5,
+      "observed": [
+        37,
+        89,
+        42
+      ]
+    },
+    "parallel": {
+      "calls": 6,
+      "elapsed": 2325.4,
+      "waits": 3,
+      "wire": "40ba4223fdf37c4b6bb7ffe789ac8336f3e3558f113f3d39bf158c284556dde5",
+      "distinct": 3
+    },
+    "user-name": {
+      "calls": 1,
+      "elapsed": 1129.41,
+      "waits": 0,
+      "wire": "12b8be552e87035e5a8bd1790101029ea2c63f02dca7766d9dca47d8952e2896",
+      "preserved": true
+    },
+    "reject": {
+      "calls": 5,
+      "elapsed": 370.71,
+      "waits": 0,
+      "wire": "25f79939cfbae09c063101378121960e6148e2ef0e2182682afb16689f0610e0",
+      "rejected": 5
+    },
+    "report": {
+      "calls": 1,
+      "elapsed": 1767.72,
+      "waits": 0,
+      "wire": "cca76febd1b76e1a093e25cc4fc452b283ba8051bc106cd4dbbbf60889feb98d",
+      "internalShown": false
+    },
+    "i64": {
+      "calls": 1,
+      "elapsed": 577.11,
+      "waits": 0,
+      "wire": "03bd2799f992f2a0eba80f2a7d5138e4c1a4429820a6c48203f99495750e1df3",
+      "exact": true
+    }
+  }
+}

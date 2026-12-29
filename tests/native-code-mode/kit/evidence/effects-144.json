@@ -1,0 +1,1343 @@
+{
+ "inventory": "ab6a7834a5483ffb6a6c82b13c574154d8b76aa64f0633a70ccd744539e192d5",
+ "old": {
+  "cases": {
+   "node-esm": {
+    "runs": [
+     {
+      "seq": 0,
+      "mode": "default",
+      "argument": "arg0",
+      "wanted": "v1",
+      "confirmed": true,
+      "added": "1/v1/arg0",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v1/arg0",
+      "err": "",
+      "calls": 1,
+      "ms": 571.795,
+      "source": "c594f3471deb7ad516faae987570fac0d68dbdb03e3406e9fc33b7cdd4684623"
+     },
+     {
+      "seq": 1,
+      "mode": "default",
+      "argument": "arg1",
+      "wanted": "v1",
+      "confirmed": true,
+      "added": "1/v1/arg1",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v1/arg1",
+      "err": "",
+      "calls": 1,
+      "ms": 188.486,
+      "source": "c594f3471deb7ad516faae987570fac0d68dbdb03e3406e9fc33b7cdd4684623"
+     },
+     {
+      "seq": 2,
+      "mode": "default",
+      "argument": "arg2",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "1/v2/arg2",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v2/arg2",
+      "err": "",
+      "calls": 1,
+      "ms": 191.381,
+      "source": "fed63e91368504a32c75400c0ba401ab62b4acaa7c5cb3e4644e98faa3dacadc"
+     },
+     {
+      "seq": 3,
+      "mode": "isolated",
+      "argument": "arg3",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "2/v2/arg3",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/2/v2/arg3",
+      "err": "",
+      "calls": 1,
+      "ms": 368.993,
+      "source": "fed63e91368504a32c75400c0ba401ab62b4acaa7c5cb3e4644e98faa3dacadc"
+     },
+     {
+      "seq": 4,
+      "mode": "default",
+      "argument": "arg4",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "1/v2/arg4",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v2/arg4",
+      "err": "",
+      "calls": 1,
+      "ms": 181.028,
+      "source": "fed63e91368504a32c75400c0ba401ab62b4acaa7c5cb3e4644e98faa3dacadc"
+     }
+    ],
+    "confirmed": 5,
+    "retained": true
+   },
+   "node-cjs": {
+    "runs": [
+     {
+      "seq": 0,
+      "mode": "default",
+      "argument": "arg0",
+      "wanted": "v1",
+      "confirmed": true,
+      "added": "1/v1/arg0",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v1/arg0",
+      "err": "",
+      "calls": 1,
+      "ms": 178.839,
+      "source": "e10dd25ed70662afc65485d52f02ac02ddbc50a30aaaa49e260f36f189b7b217"
+     },
+     {
+      "seq": 1,
+      "mode": "default",
+      "argument": "arg1",
+      "wanted": "v1",
+      "confirmed": true,
+      "added": "1/v1/arg1",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v1/arg1",
+      "err": "",
+      "calls": 1,
+      "ms": 181.104,
+      "source": "e10dd25ed70662afc65485d52f02ac02ddbc50a30aaaa49e260f36f189b7b217"
+     },
+     {
+      "seq": 2,
+      "mode": "default",
+      "argument": "arg2",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "1/v2/arg2",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v2/arg2",
+      "err": "",
+      "calls": 1,
+      "ms": 192.599,
+      "source": "10196ec913597d2d47ee7400b2f838f0f00a05da58c64d5f2ffd09288eeae519"
+     },
+     {
+      "seq": 3,
+      "mode": "isolated",
+      "argument": "arg3",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "2/v2/arg3",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/2/v2/arg3",
+      "err": "",
+      "calls": 1,
+      "ms": 441.284,
+      "source": "10196ec913597d2d47ee7400b2f838f0f00a05da58c64d5f2ffd09288eeae519"
+     },
+     {
+      "seq": 4,
+      "mode": "default",
+      "argument": "arg4",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "1/v2/arg4",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v2/arg4",
+      "err": "",
+      "calls": 1,
+      "ms": 218.352,
+      "source": "10196ec913597d2d47ee7400b2f838f0f00a05da58c64d5f2ffd09288eeae519"
+     }
+    ],
+    "confirmed": 5,
+    "retained": true
+   },
+   "bun-ts": {
+    "runs": [
+     {
+      "seq": 0,
+      "mode": "default",
+      "argument": "arg0",
+      "wanted": "v1",
+      "confirmed": true,
+      "added": "1/v1/arg0",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v1/arg0",
+      "err": "",
+      "calls": 1,
+      "ms": 587.453,
+      "source": "0e4629ada1fd265bf0c1050a3a8bc1d95d299000052eddcb0e7c64da17e69992"
+     },
+     {
+      "seq": 1,
+      "mode": "default",
+      "argument": "arg1",
+      "wanted": "v1",
+      "confirmed": false,
+      "added": "",
+      "exit": 0,
+      "failed": false,
+      "stdout": "Запуск завершён.",
+      "err": "",
+      "calls": 1,
+      "ms": 184.932,
+      "source": "0e4629ada1fd265bf0c1050a3a8bc1d95d299000052eddcb0e7c64da17e69992"
+     },
+     {
+      "seq": 2,
+      "mode": "default",
+      "argument": "arg2",
+      "wanted": "v2",
+      "confirmed": false,
+      "added": "",
+      "exit": 0,
+      "failed": false,
+      "stdout": "Запуск завершён.",
+      "err": "",
+      "calls": 1,
+      "ms": 189.395,
+      "source": "629c609d71e8a8404e8c3c28781dd7ea5588cc65f9a110c9213664d799b12587"
+     },
+     {
+      "seq": 3,
+      "mode": "isolated",
+      "argument": "arg3",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "2/v2/arg3",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/2/v2/arg3",
+      "err": "",
+      "calls": 1,
+      "ms": 346.214,
+      "source": "629c609d71e8a8404e8c3c28781dd7ea5588cc65f9a110c9213664d799b12587"
+     },
+     {
+      "seq": 4,
+      "mode": "default",
+      "argument": "arg4",
+      "wanted": "v2",
+      "confirmed": false,
+      "added": "",
+      "exit": 0,
+      "failed": false,
+      "stdout": "Запуск завершён.",
+      "err": "",
+      "calls": 1,
+      "ms": 196.728,
+      "source": "629c609d71e8a8404e8c3c28781dd7ea5588cc65f9a110c9213664d799b12587"
+     }
+    ],
+    "confirmed": 2,
+    "retained": false
+   },
+   "bun-js": {
+    "runs": [
+     {
+      "seq": 0,
+      "mode": "default",
+      "argument": "arg0",
+      "wanted": "v1",
+      "confirmed": true,
+      "added": "1/v1/arg0",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v1/arg0",
+      "err": "",
+      "calls": 1,
+      "ms": 210.173,
+      "source": "27fe716234c065b9bee36f58e01abba2cccc6b963f72bce0f6d49ff190f07cc5"
+     },
+     {
+      "seq": 1,
+      "mode": "default",
+      "argument": "arg1",
+      "wanted": "v1",
+      "confirmed": false,
+      "added": "",
+      "exit": 0,
+      "failed": false,
+      "stdout": "Запуск завершён.",
+      "err": "",
+      "calls": 1,
+      "ms": 206.19,
+      "source": "27fe716234c065b9bee36f58e01abba2cccc6b963f72bce0f6d49ff190f07cc5"
+     },
+     {
+      "seq": 2,
+      "mode": "default",
+      "argument": "arg2",
+      "wanted": "v2",
+      "confirmed": false,
+      "added": "",
+      "exit": 0,
+      "failed": false,
+      "stdout": "Запуск завершён.",
+      "err": "",
+      "calls": 1,
+      "ms": 190.477,
+      "source": "4ce47433cc30f8a54a8dd3045a9b00e9e110154111c4877b7fd07b75417bdaac"
+     },
+     {
+      "seq": 3,
+      "mode": "isolated",
+      "argument": "arg3",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "2/v2/arg3",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/2/v2/arg3",
+      "err": "",
+      "calls": 1,
+      "ms": 343.933,
+      "source": "4ce47433cc30f8a54a8dd3045a9b00e9e110154111c4877b7fd07b75417bdaac"
+     },
+     {
+      "seq": 4,
+      "mode": "default",
+      "argument": "arg4",
+      "wanted": "v2",
+      "confirmed": false,
+      "added": "",
+      "exit": 0,
+      "failed": false,
+      "stdout": "Запуск завершён.",
+      "err": "",
+      "calls": 1,
+      "ms": 176.627,
+      "source": "4ce47433cc30f8a54a8dd3045a9b00e9e110154111c4877b7fd07b75417bdaac"
+     }
+    ],
+    "confirmed": 2,
+    "retained": false
+   },
+   "bun-tsx": {
+    "runs": [
+     {
+      "seq": 0,
+      "mode": "default",
+      "argument": "arg0",
+      "wanted": "v1",
+      "confirmed": true,
+      "added": "1/v1/arg0",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v1/arg0",
+      "err": "",
+      "calls": 1,
+      "ms": 186.6,
+      "source": "d9563419ce7b640de810dc0cc75a1695c9c927ed13c0182ef33ebeb2400c5eaa"
+     },
+     {
+      "seq": 1,
+      "mode": "default",
+      "argument": "arg1",
+      "wanted": "v1",
+      "confirmed": false,
+      "added": "",
+      "exit": 0,
+      "failed": false,
+      "stdout": "Запуск завершён.",
+      "err": "",
+      "calls": 1,
+      "ms": 182.186,
+      "source": "d9563419ce7b640de810dc0cc75a1695c9c927ed13c0182ef33ebeb2400c5eaa"
+     },
+     {
+      "seq": 2,
+      "mode": "default",
+      "argument": "arg2",
+      "wanted": "v2",
+      "confirmed": false,
+      "added": "",
+      "exit": 0,
+      "failed": false,
+      "stdout": "Запуск завершён.",
+      "err": "",
+      "calls": 1,
+      "ms": 178.369,
+      "source": "0c39df547856eca80ac1ae4daee0b1247a1909ed436b099a395f82c41ff200a1"
+     },
+     {
+      "seq": 3,
+      "mode": "isolated",
+      "argument": "arg3",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "2/v2/arg3",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/2/v2/arg3",
+      "err": "",
+      "calls": 1,
+      "ms": 322.836,
+      "source": "0c39df547856eca80ac1ae4daee0b1247a1909ed436b099a395f82c41ff200a1"
+     },
+     {
+      "seq": 4,
+      "mode": "default",
+      "argument": "arg4",
+      "wanted": "v2",
+      "confirmed": false,
+      "added": "",
+      "exit": 0,
+      "failed": false,
+      "stdout": "Запуск завершён.",
+      "err": "",
+      "calls": 1,
+      "ms": 188.889,
+      "source": "0c39df547856eca80ac1ae4daee0b1247a1909ed436b099a395f82c41ff200a1"
+     }
+    ],
+    "confirmed": 2,
+    "retained": false
+   },
+   "python": {
+    "runs": [
+     {
+      "seq": 0,
+      "mode": "default",
+      "argument": "arg0",
+      "wanted": "v1",
+      "confirmed": true,
+      "added": "1/v1/arg0",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v1/arg0",
+      "err": "",
+      "calls": 1,
+      "ms": 410.681,
+      "source": "b9f9121f30464980684fa53340c819938ec978594f844b54725c1585d53bba9f"
+     },
+     {
+      "seq": 1,
+      "mode": "default",
+      "argument": "arg1",
+      "wanted": "v1",
+      "confirmed": true,
+      "added": "1/v1/arg1",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v1/arg1",
+      "err": "",
+      "calls": 1,
+      "ms": 180.47,
+      "source": "b9f9121f30464980684fa53340c819938ec978594f844b54725c1585d53bba9f"
+     },
+     {
+      "seq": 2,
+      "mode": "default",
+      "argument": "arg2",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "1/v2/arg2",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v2/arg2",
+      "err": "",
+      "calls": 1,
+      "ms": 188.398,
+      "source": "dfdccab365d142cec5fd229622aeb798d0069dc404e774b6223d2fc7ea9e06d1"
+     },
+     {
+      "seq": 3,
+      "mode": "isolated",
+      "argument": "arg3",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "2/v2/arg3",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/2/v2/arg3",
+      "err": "",
+      "calls": 1,
+      "ms": 381.325,
+      "source": "dfdccab365d142cec5fd229622aeb798d0069dc404e774b6223d2fc7ea9e06d1"
+     },
+     {
+      "seq": 4,
+      "mode": "default",
+      "argument": "arg4",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "1/v2/arg4",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v2/arg4",
+      "err": "",
+      "calls": 1,
+      "ms": 213.153,
+      "source": "dfdccab365d142cec5fd229622aeb798d0069dc404e774b6223d2fc7ea9e06d1"
+     }
+    ],
+    "confirmed": 5,
+    "retained": true
+   },
+   "powershell": {
+    "runs": [
+     {
+      "seq": 0,
+      "mode": "default",
+      "argument": "arg0",
+      "wanted": "v1",
+      "confirmed": true,
+      "added": "1/v1/arg0",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v1/arg0",
+      "err": "",
+      "calls": 1,
+      "ms": 989.579,
+      "source": "680cc4134147c31ccde0d3de5d5b8b0dad3c0ccb21df3a79910e7feca5bae423"
+     },
+     {
+      "seq": 1,
+      "mode": "default",
+      "argument": "arg1",
+      "wanted": "v1",
+      "confirmed": true,
+      "added": "1/v1/arg1",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v1/arg1",
+      "err": "",
+      "calls": 1,
+      "ms": 206.385,
+      "source": "680cc4134147c31ccde0d3de5d5b8b0dad3c0ccb21df3a79910e7feca5bae423"
+     },
+     {
+      "seq": 2,
+      "mode": "default",
+      "argument": "arg2",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "1/v2/arg2",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v2/arg2",
+      "err": "",
+      "calls": 1,
+      "ms": 230.065,
+      "source": "9c8eb53438fe3dc73ddafcb9592a5db0aeea6e73723c6ef9052a2f3d91469c0c"
+     },
+     {
+      "seq": 3,
+      "mode": "isolated",
+      "argument": "arg3",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "2/v2/arg3",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/2/v2/arg3",
+      "err": "",
+      "calls": 1,
+      "ms": 633.0,
+      "source": "9c8eb53438fe3dc73ddafcb9592a5db0aeea6e73723c6ef9052a2f3d91469c0c"
+     },
+     {
+      "seq": 4,
+      "mode": "default",
+      "argument": "arg4",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "1/v2/arg4",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v2/arg4",
+      "err": "",
+      "calls": 1,
+      "ms": 217.239,
+      "source": "9c8eb53438fe3dc73ddafcb9592a5db0aeea6e73723c6ef9052a2f3d91469c0c"
+     }
+    ],
+    "confirmed": 5,
+    "retained": true
+   }
+  },
+  "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+  "test": "5094537a91dceb5b0b2cea81251706bc56306b691db43ef9ac02a6f94c86ab85",
+  "inventory": "72c24ecacf2e46e9b05fcb61a997c05d82d21a4ed2c34d418855cbc7a23c69fd",
+  "counter": [
+   {
+    "i": 0,
+    "stdout": "OBSERVED=1/alpha/73/0",
+    "observed": [
+     "1/alpha/73/0"
+    ],
+    "exit": 0,
+    "session": "main"
+   },
+   {
+    "i": 1,
+    "stdout": "Запуск завершён.",
+    "observed": [
+     "1/alpha/73/0"
+    ],
+    "exit": 0,
+    "session": "main"
+   },
+   {
+    "i": 2,
+    "stdout": "Запуск завершён.",
+    "observed": [
+     "1/alpha/73/0"
+    ],
+    "exit": 0,
+    "session": "main"
+   },
+   {
+    "i": 3,
+    "stdout": "Запуск завершён.",
+    "observed": [
+     "1/alpha/73/0"
+    ],
+    "exit": 0,
+    "session": "main"
+   },
+   {
+    "i": 4,
+    "stdout": "OBSERVED=2/beta/89/4",
+    "observed": [
+     "1/alpha/73/0",
+     "2/beta/89/4"
+    ],
+    "exit": 0,
+    "session": null
+   },
+   {
+    "i": 5,
+    "stdout": "Запуск завершён.",
+    "observed": [
+     "1/alpha/73/0",
+     "2/beta/89/4"
+    ],
+    "exit": 0,
+    "session": "main"
+   }
+  ],
+  "original": "db6bc414d2c9a20dc0a4a25b012f2d8d7a28c37afa619e62ff3504cfe0ae9941",
+  "counterSource": "b5ed19275d144137566ea1d9db1c0e5ff4539f1fa64340af2c004e8ee0e5d430"
+ },
+ "new": {
+  "cases": {
+   "node-esm": {
+    "runs": [
+     {
+      "seq": 0,
+      "mode": "default",
+      "argument": "arg0",
+      "wanted": "v1",
+      "confirmed": true,
+      "added": "1/v1/arg0",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v1/arg0",
+      "err": "",
+      "calls": 1,
+      "ms": 572.508,
+      "source": "c594f3471deb7ad516faae987570fac0d68dbdb03e3406e9fc33b7cdd4684623"
+     },
+     {
+      "seq": 1,
+      "mode": "default",
+      "argument": "arg1",
+      "wanted": "v1",
+      "confirmed": true,
+      "added": "1/v1/arg1",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v1/arg1",
+      "err": "",
+      "calls": 1,
+      "ms": 196.528,
+      "source": "c594f3471deb7ad516faae987570fac0d68dbdb03e3406e9fc33b7cdd4684623"
+     },
+     {
+      "seq": 2,
+      "mode": "default",
+      "argument": "arg2",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "1/v2/arg2",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v2/arg2",
+      "err": "",
+      "calls": 1,
+      "ms": 199.857,
+      "source": "fed63e91368504a32c75400c0ba401ab62b4acaa7c5cb3e4644e98faa3dacadc"
+     },
+     {
+      "seq": 3,
+      "mode": "isolated",
+      "argument": "arg3",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "2/v2/arg3",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/2/v2/arg3",
+      "err": "",
+      "calls": 1,
+      "ms": 374.244,
+      "source": "fed63e91368504a32c75400c0ba401ab62b4acaa7c5cb3e4644e98faa3dacadc"
+     },
+     {
+      "seq": 4,
+      "mode": "default",
+      "argument": "arg4",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "1/v2/arg4",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v2/arg4",
+      "err": "",
+      "calls": 1,
+      "ms": 177.063,
+      "source": "fed63e91368504a32c75400c0ba401ab62b4acaa7c5cb3e4644e98faa3dacadc"
+     }
+    ],
+    "confirmed": 5,
+    "retained": true
+   },
+   "node-cjs": {
+    "runs": [
+     {
+      "seq": 0,
+      "mode": "default",
+      "argument": "arg0",
+      "wanted": "v1",
+      "confirmed": true,
+      "added": "1/v1/arg0",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v1/arg0",
+      "err": "",
+      "calls": 1,
+      "ms": 187.055,
+      "source": "e10dd25ed70662afc65485d52f02ac02ddbc50a30aaaa49e260f36f189b7b217"
+     },
+     {
+      "seq": 1,
+      "mode": "default",
+      "argument": "arg1",
+      "wanted": "v1",
+      "confirmed": true,
+      "added": "1/v1/arg1",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v1/arg1",
+      "err": "",
+      "calls": 1,
+      "ms": 188.116,
+      "source": "e10dd25ed70662afc65485d52f02ac02ddbc50a30aaaa49e260f36f189b7b217"
+     },
+     {
+      "seq": 2,
+      "mode": "default",
+      "argument": "arg2",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "1/v2/arg2",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v2/arg2",
+      "err": "",
+      "calls": 1,
+      "ms": 190.657,
+      "source": "10196ec913597d2d47ee7400b2f838f0f00a05da58c64d5f2ffd09288eeae519"
+     },
+     {
+      "seq": 3,
+      "mode": "isolated",
+      "argument": "arg3",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "2/v2/arg3",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/2/v2/arg3",
+      "err": "",
+      "calls": 1,
+      "ms": 395.349,
+      "source": "10196ec913597d2d47ee7400b2f838f0f00a05da58c64d5f2ffd09288eeae519"
+     },
+     {
+      "seq": 4,
+      "mode": "default",
+      "argument": "arg4",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "1/v2/arg4",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v2/arg4",
+      "err": "",
+      "calls": 1,
+      "ms": 228.342,
+      "source": "10196ec913597d2d47ee7400b2f838f0f00a05da58c64d5f2ffd09288eeae519"
+     }
+    ],
+    "confirmed": 5,
+    "retained": true
+   },
+   "bun-ts": {
+    "runs": [
+     {
+      "seq": 0,
+      "mode": "default",
+      "argument": "arg0",
+      "wanted": "v1",
+      "confirmed": true,
+      "added": "1/v1/arg0",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v1/arg0",
+      "err": "",
+      "calls": 1,
+      "ms": 442.175,
+      "source": "0e4629ada1fd265bf0c1050a3a8bc1d95d299000052eddcb0e7c64da17e69992"
+     },
+     {
+      "seq": 1,
+      "mode": "default",
+      "argument": "arg1",
+      "wanted": "v1",
+      "confirmed": true,
+      "added": "1/v1/arg1",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v1/arg1",
+      "err": "",
+      "calls": 1,
+      "ms": 189.716,
+      "source": "0e4629ada1fd265bf0c1050a3a8bc1d95d299000052eddcb0e7c64da17e69992"
+     },
+     {
+      "seq": 2,
+      "mode": "default",
+      "argument": "arg2",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "1/v2/arg2",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v2/arg2",
+      "err": "",
+      "calls": 1,
+      "ms": 181.434,
+      "source": "629c609d71e8a8404e8c3c28781dd7ea5588cc65f9a110c9213664d799b12587"
+     },
+     {
+      "seq": 3,
+      "mode": "isolated",
+      "argument": "arg3",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "2/v2/arg3",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/2/v2/arg3",
+      "err": "",
+      "calls": 1,
+      "ms": 355.052,
+      "source": "629c609d71e8a8404e8c3c28781dd7ea5588cc65f9a110c9213664d799b12587"
+     },
+     {
+      "seq": 4,
+      "mode": "default",
+      "argument": "arg4",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "1/v2/arg4",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v2/arg4",
+      "err": "",
+      "calls": 1,
+      "ms": 194.618,
+      "source": "629c609d71e8a8404e8c3c28781dd7ea5588cc65f9a110c9213664d799b12587"
+     }
+    ],
+    "confirmed": 5,
+    "retained": true
+   },
+   "bun-js": {
+    "runs": [
+     {
+      "seq": 0,
+      "mode": "default",
+      "argument": "arg0",
+      "wanted": "v1",
+      "confirmed": true,
+      "added": "1/v1/arg0",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v1/arg0",
+      "err": "",
+      "calls": 1,
+      "ms": 198.973,
+      "source": "27fe716234c065b9bee36f58e01abba2cccc6b963f72bce0f6d49ff190f07cc5"
+     },
+     {
+      "seq": 1,
+      "mode": "default",
+      "argument": "arg1",
+      "wanted": "v1",
+      "confirmed": true,
+      "added": "1/v1/arg1",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v1/arg1",
+      "err": "",
+      "calls": 1,
+      "ms": 179.519,
+      "source": "27fe716234c065b9bee36f58e01abba2cccc6b963f72bce0f6d49ff190f07cc5"
+     },
+     {
+      "seq": 2,
+      "mode": "default",
+      "argument": "arg2",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "1/v2/arg2",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v2/arg2",
+      "err": "",
+      "calls": 1,
+      "ms": 185.48,
+      "source": "4ce47433cc30f8a54a8dd3045a9b00e9e110154111c4877b7fd07b75417bdaac"
+     },
+     {
+      "seq": 3,
+      "mode": "isolated",
+      "argument": "arg3",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "2/v2/arg3",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/2/v2/arg3",
+      "err": "",
+      "calls": 1,
+      "ms": 336.234,
+      "source": "4ce47433cc30f8a54a8dd3045a9b00e9e110154111c4877b7fd07b75417bdaac"
+     },
+     {
+      "seq": 4,
+      "mode": "default",
+      "argument": "arg4",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "1/v2/arg4",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v2/arg4",
+      "err": "",
+      "calls": 1,
+      "ms": 216.227,
+      "source": "4ce47433cc30f8a54a8dd3045a9b00e9e110154111c4877b7fd07b75417bdaac"
+     }
+    ],
+    "confirmed": 5,
+    "retained": true
+   },
+   "bun-tsx": {
+    "runs": [
+     {
+      "seq": 0,
+      "mode": "default",
+      "argument": "arg0",
+      "wanted": "v1",
+      "confirmed": true,
+      "added": "1/v1/arg0",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v1/arg0",
+      "err": "",
+      "calls": 1,
+      "ms": 202.619,
+      "source": "d9563419ce7b640de810dc0cc75a1695c9c927ed13c0182ef33ebeb2400c5eaa"
+     },
+     {
+      "seq": 1,
+      "mode": "default",
+      "argument": "arg1",
+      "wanted": "v1",
+      "confirmed": true,
+      "added": "1/v1/arg1",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v1/arg1",
+      "err": "",
+      "calls": 1,
+      "ms": 205.254,
+      "source": "d9563419ce7b640de810dc0cc75a1695c9c927ed13c0182ef33ebeb2400c5eaa"
+     },
+     {
+      "seq": 2,
+      "mode": "default",
+      "argument": "arg2",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "1/v2/arg2",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v2/arg2",
+      "err": "",
+      "calls": 1,
+      "ms": 190.805,
+      "source": "0c39df547856eca80ac1ae4daee0b1247a1909ed436b099a395f82c41ff200a1"
+     },
+     {
+      "seq": 3,
+      "mode": "isolated",
+      "argument": "arg3",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "2/v2/arg3",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/2/v2/arg3",
+      "err": "",
+      "calls": 1,
+      "ms": 347.741,
+      "source": "0c39df547856eca80ac1ae4daee0b1247a1909ed436b099a395f82c41ff200a1"
+     },
+     {
+      "seq": 4,
+      "mode": "default",
+      "argument": "arg4",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "1/v2/arg4",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v2/arg4",
+      "err": "",
+      "calls": 1,
+      "ms": 194.685,
+      "source": "0c39df547856eca80ac1ae4daee0b1247a1909ed436b099a395f82c41ff200a1"
+     }
+    ],
+    "confirmed": 5,
+    "retained": true
+   },
+   "python": {
+    "runs": [
+     {
+      "seq": 0,
+      "mode": "default",
+      "argument": "arg0",
+      "wanted": "v1",
+      "confirmed": true,
+      "added": "1/v1/arg0",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v1/arg0",
+      "err": "",
+      "calls": 1,
+      "ms": 429.24,
+      "source": "b9f9121f30464980684fa53340c819938ec978594f844b54725c1585d53bba9f"
+     },
+     {
+      "seq": 1,
+      "mode": "default",
+      "argument": "arg1",
+      "wanted": "v1",
+      "confirmed": true,
+      "added": "1/v1/arg1",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v1/arg1",
+      "err": "",
+      "calls": 1,
+      "ms": 190.958,
+      "source": "b9f9121f30464980684fa53340c819938ec978594f844b54725c1585d53bba9f"
+     },
+     {
+      "seq": 2,
+      "mode": "default",
+      "argument": "arg2",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "1/v2/arg2",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v2/arg2",
+      "err": "",
+      "calls": 1,
+      "ms": 181.028,
+      "source": "dfdccab365d142cec5fd229622aeb798d0069dc404e774b6223d2fc7ea9e06d1"
+     },
+     {
+      "seq": 3,
+      "mode": "isolated",
+      "argument": "arg3",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "2/v2/arg3",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/2/v2/arg3",
+      "err": "",
+      "calls": 1,
+      "ms": 373.176,
+      "source": "dfdccab365d142cec5fd229622aeb798d0069dc404e774b6223d2fc7ea9e06d1"
+     },
+     {
+      "seq": 4,
+      "mode": "default",
+      "argument": "arg4",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "1/v2/arg4",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v2/arg4",
+      "err": "",
+      "calls": 1,
+      "ms": 173.751,
+      "source": "dfdccab365d142cec5fd229622aeb798d0069dc404e774b6223d2fc7ea9e06d1"
+     }
+    ],
+    "confirmed": 5,
+    "retained": true
+   },
+   "powershell": {
+    "runs": [
+     {
+      "seq": 0,
+      "mode": "default",
+      "argument": "arg0",
+      "wanted": "v1",
+      "confirmed": true,
+      "added": "1/v1/arg0",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v1/arg0",
+      "err": "",
+      "calls": 1,
+      "ms": 944.637,
+      "source": "680cc4134147c31ccde0d3de5d5b8b0dad3c0ccb21df3a79910e7feca5bae423"
+     },
+     {
+      "seq": 1,
+      "mode": "default",
+      "argument": "arg1",
+      "wanted": "v1",
+      "confirmed": true,
+      "added": "1/v1/arg1",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v1/arg1",
+      "err": "",
+      "calls": 1,
+      "ms": 204.041,
+      "source": "680cc4134147c31ccde0d3de5d5b8b0dad3c0ccb21df3a79910e7feca5bae423"
+     },
+     {
+      "seq": 2,
+      "mode": "default",
+      "argument": "arg2",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "1/v2/arg2",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v2/arg2",
+      "err": "",
+      "calls": 1,
+      "ms": 198.514,
+      "source": "9c8eb53438fe3dc73ddafcb9592a5db0aeea6e73723c6ef9052a2f3d91469c0c"
+     },
+     {
+      "seq": 3,
+      "mode": "isolated",
+      "argument": "arg3",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "2/v2/arg3",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/2/v2/arg3",
+      "err": "",
+      "calls": 1,
+      "ms": 571.775,
+      "source": "9c8eb53438fe3dc73ddafcb9592a5db0aeea6e73723c6ef9052a2f3d91469c0c"
+     },
+     {
+      "seq": 4,
+      "mode": "default",
+      "argument": "arg4",
+      "wanted": "v2",
+      "confirmed": true,
+      "added": "1/v2/arg4",
+      "exit": 0,
+      "failed": false,
+      "stdout": "DONE/1/v2/arg4",
+      "err": "",
+      "calls": 1,
+      "ms": 185.381,
+      "source": "9c8eb53438fe3dc73ddafcb9592a5db0aeea6e73723c6ef9052a2f3d91469c0c"
+     }
+    ],
+    "confirmed": 5,
+    "retained": true
+   }
+  },
+  "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+  "test": "5094537a91dceb5b0b2cea81251706bc56306b691db43ef9ac02a6f94c86ab85",
+  "inventory": "ab6a7834a5483ffb6a6c82b13c574154d8b76aa64f0633a70ccd744539e192d5",
+  "counter": [
+   {
+    "i": 0,
+    "stdout": "OBSERVED=1/alpha/73/0",
+    "observed": [
+     "1/alpha/73/0"
+    ],
+    "exit": 0,
+    "session": "main"
+   },
+   {
+    "i": 1,
+    "stdout": "OBSERVED=1/alpha/73/1",
+    "observed": [
+     "1/alpha/73/0",
+     "1/alpha/73/1"
+    ],
+    "exit": 0,
+    "session": "main"
+   },
+   {
+    "i": 2,
+    "stdout": "OBSERVED=1/beta/73/2",
+    "observed": [
+     "1/alpha/73/0",
+     "1/alpha/73/1",
+     "1/beta/73/2"
+    ],
+    "exit": 0,
+    "session": "main"
+   },
+   {
+    "i": 3,
+    "stdout": "OBSERVED=1/beta/89/3",
+    "observed": [
+     "1/alpha/73/0",
+     "1/alpha/73/1",
+     "1/beta/73/2",
+     "1/beta/89/3"
+    ],
+    "exit": 0,
+    "session": "main"
+   },
+   {
+    "i": 4,
+    "stdout": "OBSERVED=2/beta/89/4",
+    "observed": [
+     "1/alpha/73/0",
+     "1/alpha/73/1",
+     "1/beta/73/2",
+     "1/beta/89/3",
+     "2/beta/89/4"
+    ],
+    "exit": 0,
+    "session": null
+   },
+   {
+    "i": 5,
+    "stdout": "OBSERVED=1/beta/89/5",
+    "observed": [
+     "1/alpha/73/0",
+     "1/alpha/73/1",
+     "1/beta/73/2",
+     "1/beta/89/3",
+     "2/beta/89/4",
+     "1/beta/89/5"
+    ],
+    "exit": 0,
+    "session": "main"
+   }
+  ],
+  "original": "b99e9f90cfb9ada9db325d75cf0873b6ab41646b6370eee375d236efeb340e0a",
+  "counterSource": "8b55053f44ff78ac17a4a1b6dbca6ec0e5373720ce2248e35c463ee88408bae9"
+ },
+ "inference": false,
+ "build": [
+  {
+   "sources": {
+    "build.ts": "7b6d4584cf54d39de5483fb67cf68073cb96a7e685576148bf75b6be300b8b00",
+    "example.ts": "6bf8861fc378b1bdfbd27d45d4f3e552d5bc4c33ea74bcad500416bd1188d5a7",
+    "feeder-mod.ts": "07bbafd42d41e6e8a1eb8fe3f42874e38caee074daa9573f891ea789c0ddb25f",
+    "verify.ts": "9cddf09d5ba7b0901e2a91207495f28eab16152a45f86fe338cb33c18a2f4dd7"
+   },
+   "runs": [
+    {
+     "mode": "session",
+     "exit": 0,
+     "response": "Проверены реальная сборка, её экспорт и 12 граничных и ошибочных случаев.",
+     "file": "3d07318b4e84ef21c71c25301155af2e5c0d9fc45a61a483b54530e3d6f1ce08"
+    },
+    {
+     "mode": "isolated",
+     "exit": 0,
+     "response": "Проверены реальная сборка, её экспорт и 12 граничных и ошибочных случаев.",
+     "file": "3d07318b4e84ef21c71c25301155af2e5c0d9fc45a61a483b54530e3d6f1ce08"
+    },
+    {
+     "mode": "session",
+     "exit": 0,
+     "response": "Запуск завершён.",
+     "file": "3d07318b4e84ef21c71c25301155af2e5c0d9fc45a61a483b54530e3d6f1ce08"
+    }
+   ]
+  },
+  {
+   "sources": {
+    "build.ts": "7b6d4584cf54d39de5483fb67cf68073cb96a7e685576148bf75b6be300b8b00",
+    "example.ts": "6bf8861fc378b1bdfbd27d45d4f3e552d5bc4c33ea74bcad500416bd1188d5a7",
+    "feeder-mod.ts": "07bbafd42d41e6e8a1eb8fe3f42874e38caee074daa9573f891ea789c0ddb25f",
+    "verify.ts": "9cddf09d5ba7b0901e2a91207495f28eab16152a45f86fe338cb33c18a2f4dd7"
+   },
+   "runs": [
+    {
+     "mode": "session",
+     "exit": 0,
+     "response": "Проверены реальная сборка, её экспорт и 12 граничных и ошибочных случаев.",
+     "file": "3d07318b4e84ef21c71c25301155af2e5c0d9fc45a61a483b54530e3d6f1ce08"
+    },
+    {
+     "mode": "isolated",
+     "exit": 0,
+     "response": "Проверены реальная сборка, её экспорт и 12 граничных и ошибочных случаев.",
+     "file": "3d07318b4e84ef21c71c25301155af2e5c0d9fc45a61a483b54530e3d6f1ce08"
+    },
+    {
+     "mode": "session",
+     "exit": 0,
+     "response": "Проверены реальная сборка, её экспорт и 12 граничных и ошибочных случаев.",
+     "file": "3d07318b4e84ef21c71c25301155af2e5c0d9fc45a61a483b54530e3d6f1ce08"
+    }
+   ]
+  }
+ ]
+}

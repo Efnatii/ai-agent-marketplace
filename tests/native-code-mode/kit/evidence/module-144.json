@@ -1,0 +1,29 @@
+{
+ "version": "1.0.44",
+ "inventory": "ab6a7834a5483ffb6a6c82b13c574154d8b76aa64f0633a70ccd744539e192d5",
+ "adapter": "cbfa6b480fc0a4e5c0afada0beb2630f80df3cf420065d55f52c9a5948b4f62b",
+ "driver": "9d6da96e27e0e7616c5a46ae2f581047b6166a83117cf1ec13cf27dd825555bd",
+ "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+ "result": {
+  "runtime": "1.4.4",
+  "passed": [
+   "entry-twice",
+   "warm-dependency",
+   "reexport-after-edit",
+   "throw-no-retry",
+   "entry-repair",
+   "failed-dependency-repaired",
+   "missing-dependency-restored",
+   "syntax-repaired",
+   "repeat-eighty",
+   "stable-cache",
+   "warm-package",
+   "cjs-twice",
+   "file-preserved"
+  ],
+  "calls": 93,
+  "cache": 4,
+  "effects": 88
+ },
+ "inference": false
+}
