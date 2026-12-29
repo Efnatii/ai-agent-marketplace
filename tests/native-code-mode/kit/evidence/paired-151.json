@@ -1,0 +1,433 @@
+{
+ "inventory": "51a278652e008700bb23c263dc42f494eca3c1adf2cd2c5b8d386acfd6540470",
+ "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+ "input": [
+  "25113ac37efc093705a519dbf6e02caa762c2450d9750d60f9c1f955ca588edf",
+  "58d0f6af63603dc52c804db0b9cd477493071c734f997f3e6da4f48f7f60821e"
+ ],
+ "engine": "native-5f57e41e7d6f9ebf",
+ "script": "a91edd9053c70ad16569a60ac6aa1ca8cbac1edc446b5e82ca253f6d6badbc33",
+ "rows": [
+  {
+   "number": 1,
+   "order": "AB",
+   "A": {
+    "ms": 263.646,
+    "calls": 3,
+    "args": 568,
+    "code": 1593,
+    "correct": true
+   },
+   "B": {
+    "ms": 253.962,
+    "calls": 1,
+    "args": 229,
+    "code": 1149,
+    "correct": true
+   }
+  },
+  {
+   "number": 2,
+   "order": "BA",
+   "B": {
+    "ms": 232.627,
+    "calls": 1,
+    "args": 229,
+    "code": 1149,
+    "correct": true
+   },
+   "A": {
+    "ms": 233.224,
+    "calls": 3,
+    "args": 568,
+    "code": 1593,
+    "correct": true
+   }
+  },
+  {
+   "number": 3,
+   "order": "AB",
+   "A": {
+    "ms": 244.811,
+    "calls": 3,
+    "args": 568,
+    "code": 1593,
+    "correct": true
+   },
+   "B": {
+    "ms": 225.985,
+    "calls": 1,
+    "args": 229,
+    "code": 1149,
+    "correct": true
+   }
+  },
+  {
+   "number": 4,
+   "order": "BA",
+   "B": {
+    "ms": 243.944,
+    "calls": 1,
+    "args": 229,
+    "code": 1149,
+    "correct": true
+   },
+   "A": {
+    "ms": 289.243,
+    "calls": 3,
+    "args": 568,
+    "code": 1593,
+    "correct": true
+   }
+  },
+  {
+   "number": 5,
+   "order": "AB",
+   "A": {
+    "ms": 272.577,
+    "calls": 3,
+    "args": 568,
+    "code": 1593,
+    "correct": true
+   },
+   "B": {
+    "ms": 243.061,
+    "calls": 1,
+    "args": 229,
+    "code": 1149,
+    "correct": true
+   }
+  },
+  {
+   "number": 6,
+   "order": "BA",
+   "B": {
+    "ms": 254.086,
+    "calls": 1,
+    "args": 229,
+    "code": 1149,
+    "correct": true
+   },
+   "A": {
+    "ms": 271.68,
+    "calls": 3,
+    "args": 568,
+    "code": 1593,
+    "correct": true
+   }
+  },
+  {
+   "number": 7,
+   "order": "AB",
+   "A": {
+    "ms": 284.451,
+    "calls": 3,
+    "args": 568,
+    "code": 1593,
+    "correct": true
+   },
+   "B": {
+    "ms": 298.559,
+    "calls": 1,
+    "args": 229,
+    "code": 1149,
+    "correct": true
+   }
+  },
+  {
+   "number": 8,
+   "order": "BA",
+   "B": {
+    "ms": 238.291,
+    "calls": 1,
+    "args": 229,
+    "code": 1149,
+    "correct": true
+   },
+   "A": {
+    "ms": 312.332,
+    "calls": 3,
+    "args": 568,
+    "code": 1593,
+    "correct": true
+   }
+  },
+  {
+   "number": 9,
+   "order": "AB",
+   "A": {
+    "ms": 274.026,
+    "calls": 3,
+    "args": 568,
+    "code": 1593,
+    "correct": true
+   },
+   "B": {
+    "ms": 225.491,
+    "calls": 1,
+    "args": 229,
+    "code": 1149,
+    "correct": true
+   }
+  },
+  {
+   "number": 10,
+   "order": "BA",
+   "B": {
+    "ms": 217.185,
+    "calls": 1,
+    "args": 229,
+    "code": 1149,
+    "correct": true
+   },
+   "A": {
+    "ms": 232.325,
+    "calls": 3,
+    "args": 568,
+    "code": 1593,
+    "correct": true
+   }
+  },
+  {
+   "number": 11,
+   "order": "AB",
+   "A": {
+    "ms": 229.293,
+    "calls": 3,
+    "args": 568,
+    "code": 1593,
+    "correct": true
+   },
+   "B": {
+    "ms": 237.594,
+    "calls": 1,
+    "args": 229,
+    "code": 1149,
+    "correct": true
+   }
+  },
+  {
+   "number": 12,
+   "order": "BA",
+   "B": {
+    "ms": 210.906,
+    "calls": 1,
+    "args": 229,
+    "code": 1149,
+    "correct": true
+   },
+   "A": {
+    "ms": 241.947,
+    "calls": 3,
+    "args": 568,
+    "code": 1593,
+    "correct": true
+   }
+  },
+  {
+   "number": 13,
+   "order": "AB",
+   "A": {
+    "ms": 286.198,
+    "calls": 3,
+    "args": 568,
+    "code": 1593,
+    "correct": true
+   },
+   "B": {
+    "ms": 260.162,
+    "calls": 1,
+    "args": 229,
+    "code": 1149,
+    "correct": true
+   }
+  },
+  {
+   "number": 14,
+   "order": "BA",
+   "B": {
+    "ms": 284.607,
+    "calls": 1,
+    "args": 229,
+    "code": 1149,
+    "correct": true
+   },
+   "A": {
+    "ms": 306.394,
+    "calls": 3,
+    "args": 568,
+    "code": 1593,
+    "correct": true
+   }
+  },
+  {
+   "number": 15,
+   "order": "AB",
+   "A": {
+    "ms": 306.897,
+    "calls": 3,
+    "args": 568,
+    "code": 1593,
+    "correct": true
+   },
+   "B": {
+    "ms": 285.742,
+    "calls": 1,
+    "args": 229,
+    "code": 1149,
+    "correct": true
+   }
+  },
+  {
+   "number": 16,
+   "order": "BA",
+   "B": {
+    "ms": 276.295,
+    "calls": 1,
+    "args": 229,
+    "code": 1149,
+    "correct": true
+   },
+   "A": {
+    "ms": 298.638,
+    "calls": 3,
+    "args": 568,
+    "code": 1593,
+    "correct": true
+   }
+  },
+  {
+   "number": 17,
+   "order": "AB",
+   "A": {
+    "ms": 272.598,
+    "calls": 3,
+    "args": 568,
+    "code": 1593,
+    "correct": true
+   },
+   "B": {
+    "ms": 262.945,
+    "calls": 1,
+    "args": 229,
+    "code": 1149,
+    "correct": true
+   }
+  },
+  {
+   "number": 18,
+   "order": "BA",
+   "B": {
+    "ms": 264.824,
+    "calls": 1,
+    "args": 229,
+    "code": 1149,
+    "correct": true
+   },
+   "A": {
+    "ms": 284.212,
+    "calls": 3,
+    "args": 568,
+    "code": 1593,
+    "correct": true
+   }
+  },
+  {
+   "number": 19,
+   "order": "AB",
+   "A": {
+    "ms": 262.351,
+    "calls": 3,
+    "args": 568,
+    "code": 1593,
+    "correct": true
+   },
+   "B": {
+    "ms": 234.178,
+    "calls": 1,
+    "args": 229,
+    "code": 1149,
+    "correct": true
+   }
+  },
+  {
+   "number": 20,
+   "order": "BA",
+   "B": {
+    "ms": 235.598,
+    "calls": 1,
+    "args": 229,
+    "code": 1149,
+    "correct": true
+   },
+   "A": {
+    "ms": 275.287,
+    "calls": 3,
+    "args": 568,
+    "code": 1593,
+    "correct": true
+   }
+  }
+ ],
+ "inference": false,
+ "route": {
+  "name": "mcp__native_js__js",
+  "action": "1.0.51",
+  "description": true,
+  "server": true,
+  "picked": "bpy",
+  "launch": "python",
+  "interpreter": true,
+  "error": false
+ },
+ "initial": [
+  {
+   "hint": true,
+   "server": true
+  }
+ ],
+ "firstB": {
+  "ms": 885.284,
+  "calls": 1,
+  "args": 229,
+  "code": 1149,
+  "correct": true
+ },
+ "oldRoute": {
+  "name": "mcp__native_js__js",
+  "action": "1.0.50",
+  "description": false,
+  "server": false,
+  "picked": "bpy",
+  "launch": "python",
+  "interpreter": true,
+  "error": false
+ },
+ "oldInitial": [
+  {
+   "hint": false,
+   "server": true
+  }
+ ],
+ "firstA": {
+  "ms": 1220.185,
+  "calls": 3,
+  "args": 568,
+  "code": 1593,
+  "correct": true
+ },
+ "summary": {
+  "A": {
+   "median": 273.312,
+   "p90": 306.394,
+   "calls": 60
+  },
+  "B": {
+   "median": 243.502,
+   "p90": 284.607,
+   "calls": 20
+  }
+ },
+ "testedInventory": "cb8409c36215c01bc06c40f422f442cf2514cf834de45c43c5de96c95877cf29",
+ "before": "9de847ee8a9034c70933d6731c8b0f0d77910719b3d86c16a46afd2b1bdfee21"
+}

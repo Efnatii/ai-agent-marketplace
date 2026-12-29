@@ -14,9 +14,9 @@ description: >-
 
 ## Сначала выбери способ
 
-1. Если задача и входы уже известны, используй готовую операцию с `op` и `inputs`. Две таблицы → `{op:"table.diff",inputs:{before,after,key:"Артикул"}}`. Дубли → `{op:"table.check",inputs:{source,key:"Артикул",duplicate_columns:["Количество"]}}`. [Сверка строк](../native-compare/SKILL.md).
-2. Перед выбором метода или первым импортом задай `op:"help",inputs:{query:"задача и формат данных"}`. Несколько вопросов → `inputs.queries`, проверь каждый `results[i]`. Задавай язык только по условию проекта. Проверь `selection`, `field`, `hostTool` и `route`. Если пакета нет, проверь `proposal`, версию и разрешение на [установку](../native-install/SKILL.md) через `catalog.manager`. Метаданные не исполняй.
-3. [Среда проекта](../native-find/SKILL.md) → `project:true` или путь. Сохрани `selection.launch`, включая `interpreter` для Python с `.runtime/python`. После проверки добавь свой `title`, `inputs`, `code` либо путь к файлу при `selection.file`. При пакетном поиске задай до 12 запросов. Для дополнительных языков проверь `selection.preflight`.
+1. Две таблицы с проверкой ключей обеих → `op:"table.diff",inputs:{before,after,key:"Артикул",audit:true}`. Проверь `ok`, `key_audit` и `issues`. Одна таблица → `op:"table.check",inputs:{source,key:"Артикул",duplicate_columns:["Количество"]}`. [Сверка строк](../native-compare/SKILL.md).
+2. Для поиска пакета или [среды проекта](../native-find/SKILL.md) начни с `op:"help",inputs:{project:true,query:"задача"}` без кода. Вне рабочей папки укажи абсолютный путь вместо true. Для проверки импорта и версии передай `selection.launch` с собственным кодом, включая найденный `interpreter`. Python запускай напрямую, без обёртки JS.
+3. Для выбора метода и первого импорта вне проекта используй `op:"help",inputs:{query:"задача и формат"}`. До 12 вопросов → `inputs.queries`, проверь каждый `results[i]`. Проверь `selection`, `field`, `hostTool` и `route`. Укажи `script_path` при `selection.file`. Для дополнительных языков проверь `selection.preflight`. Нет пакета → проверь `proposal`, версию и разрешение на [установку](../native-install/SKILL.md) через `catalog.manager`. Метаданные не исполняй.
 
 ## Выполнение и обмен
 

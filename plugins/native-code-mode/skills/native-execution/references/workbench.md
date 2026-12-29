@@ -1,4 +1,4 @@
-# Данные, сценарии и представления Native 1.0.50
+# Данные, сценарии и представления Native 1.0.51
 
 Действуй в текущем профиле. Точка входа `native_js.js`. Укажи краткий `title` действия. Вызов принимает один `op` и параметры `inputs` либо один `language` и `code`. Список доступных операций выдаёт `op:"help"`. Поиск по задаче работает через `inputs.query`, список раздела через `inputs.topic`, точные поля действия через `inputs.action`. Поиск даёт до трёх операций или подсказывает поле общего входа, инструмент клиента либо маршрут к сервису. Он не исполняет найденный код и не читает файлы. Смотри исполняемые примеры в навыках `$native-query` и `$native-recipe`.
 
@@ -26,7 +26,7 @@ text(lookup.structuredContent);
 ```javascript
 let result = await tools.mcp__native_js__js({
   title:"Сверить количество по артикулам",op:"table.diff",
-  inputs:{before:[{sku:"QF1",qty:0}],after:[{sku:"QF1",qty:3}],key:"sku"},
+  inputs:{before:[{sku:"QF1",qty:0}],after:[{sku:"QF1",qty:3}],key:"sku",audit:true},
   output_format:"raw"
 });
 const id = result.structuredContent?.job_id;
@@ -40,6 +40,8 @@ if (id && data?.job_id!==id) throw Error("Изменился запуск");
 if (id && (data.stdout?.truncated || !data.stdout?.text)) text({job_id:id,stream:"stdout",bytes:data.streams?.stdout?.bytes});
 else text(id ? JSON.parse(data.stdout.text) : data);
 ```
+
+С `audit:true` одна сверка проверяет ключи обеих таблиц. Сначала разбери `ok`, `key_audit` и `issues`. Пустые и повторные ключи выводятся по обеим сторонам с номерами строк данных. Изменения вычисляются только при однозначном сопоставлении.
 
 Это короткий результат с одной позицией. Для большого ответа используй указатель и границы, не принимай решение по неполным данным. При нескольких вызовах данных проще один раз загрузить проверенный модуль ниже и пользоваться `flow.data`. Он проверяет завершение, дочитывает поток и разбирает результат.
 
@@ -89,7 +91,7 @@ else text(id ? JSON.parse(data.stdout.text) : data);
 const expectedHash = "464110ba2e23e25c3e685872d952962bc2f90fb96959b3b8a96e3574e9be01ce"
 const packet = await tools.mcp__native_js__js({op:"kit", title:"Подготовить пакет", output_format:"raw"})
 const m = packet.structuredContent
-if (packet.isError || m?.sha256 !== expectedHash || m.version !== "1.0.50") throw Error("Проверьте выпуск Native")
+if (packet.isError || m?.sha256 !== expectedHash || m.version !== "1.0.51") throw Error("Проверьте выпуск Native")
 store("native-kit", m)
 ```
 

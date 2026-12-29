@@ -1,0 +1,1126 @@
+{
+ "inventory": "51a278652e008700bb23c263dc42f494eca3c1adf2cd2c5b8d386acfd6540470",
+ "marketplace": {
+  "test": "e5dfe79d2ee1224adf7393cf7a287b5577356658d68b1f4bb318e9406aefe609",
+  "source": "local marketplace",
+  "version": "1.0.51",
+  "inventory": "51a278652e008700bb23c263dc42f494eca3c1adf2cd2c5b8d386acfd6540470",
+  "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+  "flight": [
+   {
+    "step": "catalog",
+    "ms": 157,
+    "exit": 0,
+    "stdout": "36a7fcdc02d1329fe25378192ab8422774c2359f95ea4d9c8189aedbf7c0d4eb",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "step": "preview",
+    "ms": 125,
+    "exit": 0,
+    "stdout": "78da7c6a94bfd649a10cc57ab24efc25aaea4f23ad308f4872ae04ebb71d555e",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "step": "add",
+    "ms": 406,
+    "exit": 0,
+    "stdout": "e89b5996e7bef4569d3eedb0fed628a4cfd4a1d0393f304fced6fcf3dded5b3e",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "step": "prepare",
+    "ms": 14484,
+    "exit": 0,
+    "stdout": "884ef2c8565a736bb25f1a4c2b7b19c2c5b469df79ebca00f0cccff72eb4fdea",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  ],
+  "inference": false,
+  "accepted": true,
+  "files": 187,
+  "steps": [
+   {
+    "kind": "new",
+    "expected": "A1",
+    "values": [
+     "A1",
+     "A1",
+     "A1",
+     "A1"
+    ],
+    "ok": true
+   },
+   {
+    "kind": "in-place",
+    "expected": "A2",
+    "values": [
+     "A2",
+     "A2",
+     "A2",
+     "A2"
+    ],
+    "ok": true
+   },
+   {
+    "kind": "new",
+    "expected": "B1",
+    "values": [
+     "B1",
+     "B1",
+     "B1",
+     "B1"
+    ],
+    "ok": true
+   },
+   {
+    "kind": "resumed",
+    "expected": "A2",
+    "values": [
+     "A2",
+     "A2",
+     "A2",
+     "A2"
+    ],
+    "ok": true
+   },
+   {
+    "kind": "resumed",
+    "expected": "B2",
+    "values": [
+     "B2",
+     "B2",
+     "B2",
+     "B2"
+    ],
+    "ok": true
+   }
+  ],
+  "skills": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "calls": 26,
+  "sessions": 2,
+  "checkedAgain": 187,
+  "unchanged": true
+ },
+ "routes": {
+  "inventory": "51a278652e008700bb23c263dc42f494eca3c1adf2cd2c5b8d386acfd6540470",
+  "test": "1d5d5228f5e6a5979cf67ce579109448f656b5024a17400897520c26d73b69b7",
+  "model": "openrouter/openrouter-free",
+  "speed": "standard",
+  "inference": false,
+  "probes": [
+   {
+    "calls": [],
+    "status": []
+   },
+   {
+    "calls": [
+     "help",
+     "help",
+     "help",
+     "help"
+    ],
+    "status": [
+     "completed",
+     "completed",
+     "completed",
+     "completed"
+    ]
+   },
+   {
+    "calls": [
+     "help",
+     "help",
+     "help",
+     "help"
+    ],
+    "status": [
+     "completed",
+     "completed",
+     "completed",
+     "completed"
+    ]
+   },
+   {
+    "calls": [
+     "help",
+     "help",
+     "help",
+     "help"
+    ],
+    "status": [
+     "completed",
+     "completed",
+     "completed",
+     "completed"
+    ]
+   },
+   {
+    "calls": [
+     "help"
+    ],
+    "status": [
+     "completed"
+    ]
+   },
+   {
+    "calls": [
+     "help",
+     "help",
+     "help",
+     "help",
+     "help"
+    ],
+    "status": [
+     "completed",
+     "completed",
+     "completed",
+     "completed",
+     "completed"
+    ]
+   },
+   {
+    "calls": [
+     "help",
+     "help",
+     "help",
+     "help",
+     "help"
+    ],
+    "status": [
+     "completed",
+     "completed",
+     "completed",
+     "completed",
+     "completed"
+    ]
+   },
+   {
+    "calls": [
+     "help",
+     "help",
+     "help"
+    ],
+    "status": [
+     "completed",
+     "completed",
+     "completed"
+    ]
+   },
+   {
+    "calls": [
+     "help",
+     "help",
+     "help"
+    ],
+    "status": [
+     "completed",
+     "completed",
+     "completed"
+    ]
+   },
+   {
+    "calls": [
+     "help",
+     "help",
+     "help",
+     "python",
+     "powershell",
+     "edit",
+     "edit"
+    ],
+    "status": [
+     "completed",
+     "completed",
+     "completed",
+     "completed",
+     "completed",
+     "completed",
+     "completed"
+    ]
+   }
+  ],
+  "prompts": [
+   "сравнить две таблицы Excel изменения по ключу артикул",
+   "прочитать страницы pdf извлечь текст документа",
+   "проверить полноту ведомости сверить позиции и единицы",
+   "найти проверенный рецепт продолжить расчёт",
+   "сохранить данные передать из Python в Node.js",
+   "дочитать вывод фонового запуска",
+   "проверить установленные интерпретаторы",
+   "PowerShell Get-Content",
+   "выполнить TypeScript в Bun",
+   "сравнить изменения двух редакций документа",
+   "изменить строки кода ячейки",
+   "фоновая задача ожидание нескольких запусков",
+   "интерпретатор Python запустить скрипт"
+  ],
+  "ranks": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "choices": [
+   {
+    "v": "1.0.51",
+    "field": null,
+    "actions": [
+     "table.diff"
+    ]
+   },
+   {
+    "v": "1.0.51",
+    "field": null,
+    "actions": [
+     "document.read"
+    ]
+   },
+   {
+    "v": "1.0.51",
+    "field": null,
+    "actions": [
+     "table.check"
+    ]
+   },
+   {
+    "v": "1.0.51",
+    "field": null,
+    "actions": [
+     "recipe.resume"
+    ]
+   },
+   {
+    "v": "1.0.51",
+    "field": "save_as",
+    "actions": []
+   },
+   {
+    "v": "1.0.51",
+    "field": "job_id",
+    "actions": []
+   },
+   {
+    "v": "1.0.51",
+    "field": null,
+    "actions": [
+     "doctor"
+    ]
+   },
+   {
+    "v": "1.0.51",
+    "field": "language",
+    "actions": []
+   },
+   {
+    "v": "1.0.51",
+    "field": "language",
+    "actions": []
+   },
+   {
+    "v": "1.0.51",
+    "field": null,
+    "actions": [
+     "document.diff"
+    ]
+   },
+   {
+    "v": "1.0.51",
+    "field": "edit",
+    "actions": []
+   },
+   {
+    "v": "1.0.51",
+    "field": "job_ids",
+    "actions": []
+   },
+   {
+    "v": "1.0.51",
+    "field": "script_path",
+    "actions": []
+   }
+  ],
+  "discovery": {
+   "count": 26,
+   "entry": 1,
+   "available": true,
+   "viaSearch": null
+  },
+  "boundary": [
+   {
+    "version": "1.0.51",
+    "choice": "script_path"
+   },
+   {
+    "version": "1.0.51",
+    "choice": "job_ids"
+   },
+   {
+    "version": "1.0.51",
+    "choice": "load_parts"
+   },
+   {
+    "version": "1.0.51",
+    "choice": "table.page"
+   },
+   {
+    "version": "1.0.51",
+    "choice": "service_mcp"
+   },
+   {
+    "version": "1.0.51",
+    "choice": "code_mode"
+   },
+   {
+    "version": "1.0.51",
+    "choice": "save_as"
+   },
+   {
+    "version": "1.0.51",
+    "choice": "object.page"
+   },
+   {
+    "version": "1.0.51",
+    "choice": "language"
+   },
+   {
+    "version": "1.0.51",
+    "choice": "apply_patch"
+   }
+  ],
+  "workbench": [
+   {
+    "v": "1.0.51",
+    "first": "document.read"
+   },
+   {
+    "v": "1.0.51",
+    "first": "table.diff"
+   },
+   {
+    "v": "1.0.51",
+    "first": "recipe.search"
+   },
+   {
+    "v": "1.0.51",
+    "first": "table.check"
+   },
+   {
+    "v": "1.0.51",
+    "first": "catalog"
+   },
+   {
+    "v": "1.0.51",
+    "first": "profile"
+   }
+  ],
+  "actions": {
+   "file": "apply_patch",
+   "read": "---\nname: native-execution",
+   "ref": [
+    "42",
+    "63",
+    "42"
+   ],
+   "powershell": "language",
+   "cell": "edit"
+  },
+  "calls": 36,
+  "verified": true,
+  "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330"
+ },
+ "commands": {
+  "inventory": "51a278652e008700bb23c263dc42f494eca3c1adf2cd2c5b8d386acfd6540470",
+  "app": "native_release_check/0.180.0-alpha.5.1",
+  "commands": [
+   {
+    "registered": "native-code-mode:native-compare",
+    "title": "Сравнить версии",
+    "command": "$native-compare",
+    "hash": "0adac22ce8c16889ddb5299ea403f4e2596abe3ddeace8b29b2e3e2ef67a5253",
+    "policy": {},
+    "exclusive": false
+   },
+   {
+    "registered": "native-code-mode:native-cost",
+    "title": "Проверить расходы",
+    "command": "$native-cost",
+    "hash": "88c35a7a5f73fb5ac0789f29e02a4bf15268355b4d8b401d4cf5b645376dc0ef",
+    "policy": {},
+    "exclusive": true
+   },
+   {
+    "registered": "native-code-mode:native-doctor",
+    "title": "Диагностика Native",
+    "command": "$native-doctor",
+    "hash": "67e71a99f15f5c745d77b1d9f217fbd12891f45236dd8d1c75ff2dcc3a3f1f0e",
+    "policy": {},
+    "exclusive": true
+   },
+   {
+    "registered": "native-code-mode:native-edit",
+    "title": "Исправить ячейку",
+    "command": "$native-edit",
+    "hash": "814dbe4c1c860ed3d3fc487d75d118623e225ae6f6c9c8cd06b3365d05d0a5e0",
+    "policy": {},
+    "exclusive": false
+   },
+   {
+    "registered": "native-code-mode:native-env",
+    "title": "Выбрать среду",
+    "command": "$native-env",
+    "hash": "0a8da7f1975f867ab0a28399ffde2c6ad69cd902e779fc53a8b13fad9c6d1078",
+    "policy": {},
+    "exclusive": false
+   },
+   {
+    "registered": "native-code-mode:native-execution",
+    "title": "Inline запуск кода",
+    "command": "$native-execution",
+    "hash": "bfaf7632570a888f605f9770b54cb89e851edb4ed82b8ebc39831f13d010a6dd",
+    "policy": {},
+    "exclusive": false
+   },
+   {
+    "registered": "native-code-mode:native-export",
+    "title": "Экспортировать рецепт",
+    "command": "$native-export",
+    "hash": "a01b3418736194955cd791f58b0c4889440963c15db7e64d505c4f9efd4b12fa",
+    "policy": {},
+    "exclusive": true
+   },
+   {
+    "registered": "native-code-mode:native-find",
+    "title": "Найти инструмент",
+    "command": "$native-find",
+    "hash": "0e7ff41d2c212a123002ef6f27b10e392594ae328664e587aa76271de169350c",
+    "policy": {},
+    "exclusive": false
+   },
+   {
+    "registered": "native-code-mode:native-index",
+    "title": "Проиндексировать проект",
+    "command": "$native-index",
+    "hash": "a4fcd1260dd73314fdc4e0e2584a2fe037e3a1f09d4a884e664b64c02674a2a0",
+    "policy": {},
+    "exclusive": false
+   },
+   {
+    "registered": "native-code-mode:native-install",
+    "title": "Установить библиотеку",
+    "command": "$native-install",
+    "hash": "32b17a4a834f85bf5bbd3363ca9ce0ed24c2c159853aac014c245f275ced9790",
+    "policy": {},
+    "exclusive": true
+   },
+   {
+    "registered": "native-code-mode:native-jobs",
+    "title": "Проверить запуски",
+    "command": "$native-jobs",
+    "hash": "ffd6b543b7ea5498fcf00ec27cf39e180ad993ec6e299ff07a000bbf9531aa0b",
+    "policy": {},
+    "exclusive": false
+   },
+   {
+    "registered": "native-code-mode:native-link",
+    "title": "Связать с плагином",
+    "command": "$native-link",
+    "hash": "3c06be7cce6a8bb96f125e44aa070f3e4160019e3d63f5c2ae5f99319729025c",
+    "policy": {},
+    "exclusive": true
+   },
+   {
+    "registered": "native-code-mode:native-mod",
+    "title": "Подключить модуль",
+    "command": "$native-mod",
+    "hash": "0d5fc2b1f7df9f2c0d289cb4bd2d5d6253e92587858f999c0c836fa4d2707696",
+    "policy": {},
+    "exclusive": true
+   },
+   {
+    "registered": "native-code-mode:native-optimize",
+    "title": "Оптимизировать вызовы",
+    "command": "$native-optimize",
+    "hash": "84db9d0d03fc7c72723e94d78de9516d121a4f92de555d16021d02e1c5ac1b32",
+    "policy": {},
+    "exclusive": true
+   },
+   {
+    "registered": "native-code-mode:native-profile",
+    "title": "Измерить выполнение",
+    "command": "$native-profile",
+    "hash": "508c1a3c53d181bd5dc34489861cc68e3adbb00420a6752eccd8047d10d54329",
+    "policy": {},
+    "exclusive": true
+   },
+   {
+    "registered": "native-code-mode:native-query",
+    "title": "Запросить данные",
+    "command": "$native-query",
+    "hash": "25f19bf0068b2843c256a9414c2b843e08c27e1d0fa23649d09419bd7d37c30d",
+    "policy": {},
+    "exclusive": false
+   },
+   {
+    "registered": "native-code-mode:native-read",
+    "title": "Разобрать документ",
+    "command": "$native-read",
+    "hash": "c724e50ae451f1c1a992482cb09c421fa871a0f74f9673b651f7b3d3da08d86f",
+    "policy": {},
+    "exclusive": false
+   },
+   {
+    "registered": "native-code-mode:native-recipe",
+    "title": "Сохранить рецепт",
+    "command": "$native-recipe",
+    "hash": "798f4505d1bf2d67447c554ad3a6f7e74af8849091d1852a101255e1d5790057",
+    "policy": {},
+    "exclusive": false
+   },
+   {
+    "registered": "native-code-mode:native-resume",
+    "title": "Продолжить расчёт",
+    "command": "$native-resume",
+    "hash": "fa944061cbdfe0f14a3ff4305017be881bbb53cc051c8f9561d3b89014e7dcf6",
+    "policy": {},
+    "exclusive": true
+   },
+   {
+    "registered": "native-code-mode:native-settings",
+    "title": "Открыть настройки",
+    "command": "$native-settings",
+    "hash": "4d972ab2bb1e2faf817417ac3b9a6de5ab66eefbc332aa62cd2c6bfe08855bf5",
+    "policy": {},
+    "exclusive": true
+   },
+   {
+    "registered": "native-code-mode:native-test",
+    "title": "Проверить Native",
+    "command": "$native-test",
+    "hash": "60b0c4778db237996a35d24429948920d03d6853bb0b68806a7f782832009bb6",
+    "policy": {},
+    "exclusive": true
+   },
+   {
+    "registered": "native-code-mode:native-trace",
+    "title": "Проверить происхождение",
+    "command": "$native-trace",
+    "hash": "6800ea8636743c0417fc7b54b417303d17a1a96eb09fcac09eaf95299b7d736f",
+    "policy": {},
+    "exclusive": true
+   }
+  ],
+  "unchanged": true,
+  "modelRequests": 0
+ },
+ "injection": {
+  "inventory": "51a278652e008700bb23c263dc42f494eca3c1adf2cd2c5b8d386acfd6540470",
+  "model_requests": 0,
+  "rows": [
+   {
+    "key": "baseline",
+    "received": [],
+    "input_bytes": 21379,
+    "summary_names": 10,
+    "body": {},
+    "operations": [],
+    "selected": false,
+    "reply_count": 0
+   },
+   {
+    "key": "native-compare",
+    "received": [
+     "native-compare"
+    ],
+    "input_bytes": 25288,
+    "summary_names": 10,
+    "body": {
+     "native-compare": {
+      "full": true,
+      "lines": 14,
+      "matched": 14,
+      "complete_body": true,
+      "body_bytes": 3067,
+      "missing": []
+     }
+    },
+    "operations": [],
+    "selected": true,
+    "reply_count": 0
+   },
+   {
+    "key": "native-cost",
+    "received": [
+     "native-cost"
+    ],
+    "input_bytes": 23067,
+    "summary_names": 11,
+    "body": {
+     "native-cost": {
+      "full": true,
+      "lines": 3,
+      "matched": 3,
+      "complete_body": true,
+      "body_bytes": 1057,
+      "missing": []
+     }
+    },
+    "operations": [],
+    "selected": true,
+    "reply_count": 0
+   },
+   {
+    "key": "native-doctor",
+    "received": [
+     "native-doctor"
+    ],
+    "input_bytes": 23108,
+    "summary_names": 11,
+    "body": {
+     "native-doctor": {
+      "full": true,
+      "lines": 3,
+      "matched": 3,
+      "complete_body": true,
+      "body_bytes": 1111,
+      "missing": []
+     }
+    },
+    "operations": [],
+    "selected": true,
+    "reply_count": 0
+   },
+   {
+    "key": "native-edit",
+    "received": [
+     "native-edit"
+    ],
+    "input_bytes": 25911,
+    "summary_names": 10,
+    "body": {
+     "native-edit": {
+      "full": true,
+      "lines": 7,
+      "matched": 7,
+      "complete_body": true,
+      "body_bytes": 3800,
+      "missing": []
+     }
+    },
+    "operations": [],
+    "selected": true,
+    "reply_count": 0
+   },
+   {
+    "key": "native-env",
+    "received": [
+     "native-env"
+    ],
+    "input_bytes": 26378,
+    "summary_names": 10,
+    "body": {
+     "native-env": {
+      "full": true,
+      "lines": 7,
+      "matched": 7,
+      "complete_body": true,
+      "body_bytes": 4220,
+      "missing": []
+     }
+    },
+    "operations": [],
+    "selected": true,
+    "reply_count": 0
+   },
+   {
+    "key": "native-execution",
+    "received": [
+     "native-execution"
+    ],
+    "input_bytes": 29184,
+    "summary_names": 11,
+    "body": {
+     "native-execution": {
+      "full": true,
+      "lines": 21,
+      "matched": 21,
+      "complete_body": true,
+      "body_bytes": 6428,
+      "missing": []
+     }
+    },
+    "operations": [],
+    "selected": true,
+    "reply_count": 0
+   },
+   {
+    "key": "native-export",
+    "received": [
+     "native-export"
+    ],
+    "input_bytes": 23525,
+    "summary_names": 11,
+    "body": {
+     "native-export": {
+      "full": true,
+      "lines": 4,
+      "matched": 4,
+      "complete_body": true,
+      "body_bytes": 1478,
+      "missing": []
+     }
+    },
+    "operations": [],
+    "selected": true,
+    "reply_count": 0
+   },
+   {
+    "key": "native-find",
+    "received": [
+     "native-find"
+    ],
+    "input_bytes": 28427,
+    "summary_names": 11,
+    "body": {
+     "native-find": {
+      "full": true,
+      "lines": 15,
+      "matched": 15,
+      "complete_body": true,
+      "body_bytes": 6272,
+      "missing": []
+     }
+    },
+    "operations": [
+     {
+      "call": "js",
+      "status": "completed"
+     }
+    ],
+    "selected": true,
+    "reply_count": 1,
+    "response": "[[{\"type\":\"input_text\",\"text\":\"Script completed\\nWall time 0.3 seconds\\nOutput:\\n\"},{\"type\":\"input_text\",\"text\":\"{\\\"success\\\":true}\"}]]"
+   },
+   {
+    "key": "native-index",
+    "received": [
+     "native-index"
+    ],
+    "input_bytes": 23600,
+    "summary_names": 10,
+    "body": {
+     "native-index": {
+      "full": true,
+      "lines": 4,
+      "matched": 4,
+      "complete_body": true,
+      "body_bytes": 1554,
+      "missing": []
+     }
+    },
+    "operations": [],
+    "selected": true,
+    "reply_count": 0
+   },
+   {
+    "key": "native-install",
+    "received": [
+     "native-install"
+    ],
+    "input_bytes": 29270,
+    "summary_names": 11,
+    "body": {
+     "native-install": {
+      "full": true,
+      "lines": 11,
+      "matched": 11,
+      "complete_body": true,
+      "body_bytes": 6968,
+      "missing": []
+     }
+    },
+    "operations": [],
+    "selected": true,
+    "reply_count": 0
+   },
+   {
+    "key": "native-jobs",
+    "received": [
+     "native-jobs"
+    ],
+    "input_bytes": 24706,
+    "summary_names": 10,
+    "body": {
+     "native-jobs": {
+      "full": true,
+      "lines": 5,
+      "matched": 5,
+      "complete_body": true,
+      "body_bytes": 2644,
+      "missing": []
+     }
+    },
+    "operations": [],
+    "selected": true,
+    "reply_count": 0
+   },
+   {
+    "key": "native-link",
+    "received": [
+     "native-link"
+    ],
+    "input_bytes": 24772,
+    "summary_names": 11,
+    "body": {
+     "native-link": {
+      "full": true,
+      "lines": 5,
+      "matched": 5,
+      "complete_body": true,
+      "body_bytes": 2644,
+      "missing": []
+     }
+    },
+    "operations": [],
+    "selected": true,
+    "reply_count": 0
+   },
+   {
+    "key": "native-mod",
+    "received": [
+     "native-mod"
+    ],
+    "input_bytes": 25389,
+    "summary_names": 12,
+    "body": {
+     "native-mod": {
+      "full": true,
+      "lines": 6,
+      "matched": 6,
+      "complete_body": true,
+      "body_bytes": 3239,
+      "missing": []
+     }
+    },
+    "operations": [],
+    "selected": true,
+    "reply_count": 0
+   },
+   {
+    "key": "native-optimize",
+    "received": [
+     "native-optimize"
+    ],
+    "input_bytes": 23292,
+    "summary_names": 11,
+    "body": {
+     "native-optimize": {
+      "full": true,
+      "lines": 3,
+      "matched": 3,
+      "complete_body": true,
+      "body_bytes": 1303,
+      "missing": []
+     }
+    },
+    "operations": [],
+    "selected": true,
+    "reply_count": 0
+   },
+   {
+    "key": "native-profile",
+    "received": [
+     "native-profile"
+    ],
+    "input_bytes": 23003,
+    "summary_names": 11,
+    "body": {
+     "native-profile": {
+      "full": true,
+      "lines": 3,
+      "matched": 3,
+      "complete_body": true,
+      "body_bytes": 992,
+      "missing": []
+     }
+    },
+    "operations": [],
+    "selected": true,
+    "reply_count": 0
+   },
+   {
+    "key": "native-query",
+    "received": [
+     "native-query"
+    ],
+    "input_bytes": 23213,
+    "summary_names": 11,
+    "body": {
+     "native-query": {
+      "full": true,
+      "lines": 4,
+      "matched": 4,
+      "complete_body": true,
+      "body_bytes": 1228,
+      "missing": []
+     }
+    },
+    "operations": [],
+    "selected": true,
+    "reply_count": 0
+   },
+   {
+    "key": "native-read",
+    "received": [
+     "native-read"
+    ],
+    "input_bytes": 23881,
+    "summary_names": 10,
+    "body": {
+     "native-read": {
+      "full": true,
+      "lines": 7,
+      "matched": 7,
+      "complete_body": true,
+      "body_bytes": 1773,
+      "missing": []
+     }
+    },
+    "operations": [],
+    "selected": true,
+    "reply_count": 0
+   },
+   {
+    "key": "native-recipe",
+    "received": [
+     "native-recipe"
+    ],
+    "input_bytes": 23474,
+    "summary_names": 10,
+    "body": {
+     "native-recipe": {
+      "full": true,
+      "lines": 4,
+      "matched": 4,
+      "complete_body": true,
+      "body_bytes": 1370,
+      "missing": []
+     }
+    },
+    "operations": [],
+    "selected": true,
+    "reply_count": 0
+   },
+   {
+    "key": "native-resume",
+    "received": [
+     "native-resume"
+    ],
+    "input_bytes": 23200,
+    "summary_names": 11,
+    "body": {
+     "native-resume": {
+      "full": true,
+      "lines": 3,
+      "matched": 3,
+      "complete_body": true,
+      "body_bytes": 1195,
+      "missing": []
+     }
+    },
+    "operations": [],
+    "selected": true,
+    "reply_count": 0
+   },
+   {
+    "key": "native-settings",
+    "received": [
+     "native-settings"
+    ],
+    "input_bytes": 23253,
+    "summary_names": 11,
+    "body": {
+     "native-settings": {
+      "full": true,
+      "lines": 2,
+      "matched": 2,
+      "complete_body": true,
+      "body_bytes": 1105,
+      "missing": []
+     }
+    },
+    "operations": [
+     {
+      "call": "native_settings",
+      "status": "completed"
+     }
+    ],
+    "selected": true,
+    "reply_count": 1,
+    "response": "[[{\"type\":\"input_text\",\"text\":\"Script completed\\nWall time 0.0 seconds\\nOutput:\\n\"},{\"type\":\"input_text\",\"text\":\"{\\\"success\\\":true,\\\"blocks\\\":1}\"}]]"
+   },
+   {
+    "key": "native-test",
+    "received": [
+     "native-test"
+    ],
+    "input_bytes": 22958,
+    "summary_names": 11,
+    "body": {
+     "native-test": {
+      "full": true,
+      "lines": 3,
+      "matched": 3,
+      "complete_body": true,
+      "body_bytes": 965,
+      "missing": []
+     }
+    },
+    "operations": [],
+    "selected": true,
+    "reply_count": 0
+   },
+   {
+    "key": "native-trace",
+    "received": [
+     "native-trace"
+    ],
+    "input_bytes": 23126,
+    "summary_names": 11,
+    "body": {
+     "native-trace": {
+      "full": true,
+      "lines": 3,
+      "matched": 3,
+      "complete_body": true,
+      "body_bytes": 1074,
+      "missing": []
+     }
+    },
+    "operations": [],
+    "selected": true,
+    "reply_count": 0
+   }
+  ],
+  "engine": "Codex App Server",
+  "model": "local response fixture",
+  "app": "native_release_check/0.180.0-alpha.5.1",
+  "unchanged": true,
+  "calls": 25,
+  "failures": []
+ }
+}

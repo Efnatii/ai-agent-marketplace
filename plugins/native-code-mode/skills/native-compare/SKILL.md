@@ -8,32 +8,33 @@ description: >-
 
 Вход Native — `native_js.js`. В Code Mode используй `tools.mcp__native_js__js`. В `title` укажи суть действия.
 
-Если строки уже даны, передай их в `inputs` как массивы. Для дублей и сравнения двух независимых ведомостей используй два вызова в одной ячейке Code Mode. Ключ может быть именем столбца или списком имён.
+Для сверки двух версий с одновременной проверкой ключей используй один вызов. Для CSV или Excel передай пути в `before` и `after`. Для уже полученных строк передай массивы объектов. Ключ — имя столбца или список имён.
 
 ```javascript
-const checks = await Promise.allSettled([
-  tools.mcp__native_js__js({
-    title: "Проверить повторные позиции",
-    op: "table.check",
-    inputs: {source: rows, key: "Код", duplicate_columns: ["Количество"]},
-    output_format: "raw"
-  }),
-  tools.mcp__native_js__js({
-    title: "Сверить количества двух версий",
-    op: "table.diff",
-    inputs: {before, after, key: "Код"},
-    output_format: "raw"
-  })
-])
-for (const r of checks) {
-  if (r.status === "rejected") text(String(r.reason))
-  else if (r.value.isError) text(r.value.content)
-  else text(r.value.structuredContent?.stdout?.text ?? r.value.content)
+const call = args => tools.mcp__native_js__js({...args, output_format: "raw"})
+let r = await call({
+  title: "Сверить изменения и ключи обеих ведомостей",
+  op: "table.diff",
+  inputs: {before, after, key: "Код", audit: true},
+  yield_after_ms: 15000
+})
+const id = r.structuredContent?.job_id
+if (r.structuredContent?.state === "running" && id)
+  r = await call({title: "Дождаться сверки ведомостей", job_id: id, wait_total_ms: 60000})
+const s = r.structuredContent
+if (r.isError || s?.exit_code) throw Error(s?.stderr?.text || r.content[0]?.text)
+if (s?.state === "running") text({job_id:id})
+else if (id && (!s?.stdout?.text || s.stdout.truncated)) text({job_id:id,stream:"stdout"})
+else {
+  const d = id ? JSON.parse(s.stdout.text) : s
+  text({keys:d.key_audit, issues:d.issues, original:d.original})
 }
 ```
 
-В `issues[].rows` номера идут от единицы. По ним выбери значения из `duplicate_rows`. Каждая строка там встречается один раз. Пропущенное поле отсутствует, явный `null` и ноль сохраняются. Когда нужны только номера, опусти `duplicate_columns`. Если сравниваешь те же данные, сначала устрани неоднозначность ключей.
+В `key_audit.before` и `after` видны число строк, разных непустых ключей, повторных и пустых строк. При `ok:false` найди в `issues` сторону, тип и номера строк от единицы. Неоднозначные записи не сопоставляются. При `ok:true` сверяй `key_audit.totals`, `changed[].fields`, `added` и `removed`. Для `filtered` проверь `original`. Продолжай ожидание по тому же идентификатору, пока результат не готов.
 
-Для документов задай `op:"document.diff"`, для таблиц — `op:"table.diff"`. Передай `inputs.before`, `after`, `key`. Укажи устойчивое поле, проверь повторы и пустые ключи. В таблице сравни результат по `changed[].fields`, добавленные и удалённые строки. При наличии только текстовых абзацев совпадение `suggestion` требует сверки.
+Для одной таблицы с проверкой количества, единиц, сумм или полей у дублей используй `op:"table.check", inputs:{source:rows,key:"Код",duplicate_columns:["Количество"]}`. Найди номера из `issues[].rows` в `duplicate_rows`. Пропущенное поле, `null` и ноль различаются.
+
+Для документов используй `op:"document.diff"`, сопоставление текстовых абзацев по `suggestion` требует сверки.
 
 Для сравнения исходников Native используй `edit.action:"diff"` и точные ссылки на версии после проверки текущей схемы. В виджете «Версии и правка» сравни доступные исходники и результаты. Для изменения отдельных строк нумерация начинается с единицы.

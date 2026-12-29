@@ -1,0 +1,439 @@
+{
+ "inventory": "51a278652e008700bb23c263dc42f494eca3c1adf2cd2c5b8d386acfd6540470",
+ "testedInventory": "cb8409c36215c01bc06c40f422f442cf2514cf834de45c43c5de96c95877cf29",
+ "before": "9de847ee8a9034c70933d6731c8b0f0d77910719b3d86c16a46afd2b1bdfee21",
+ "mode": "per-process candidate override",
+ "model_runs_per_case_per_version": 1,
+ "cases": {
+  "project": {
+   "A": {
+    "model": "gpt-6.1-terra",
+    "tier": "default",
+    "effort": "medium",
+    "sandbox": "dangerFullAccess",
+    "engine": "native-65041eac22457d5c",
+    "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+    "prompt": "101b92b96f5f98315806f7220e1a4dafe24b93cf5faedf3f8462016b7ede0f5d",
+    "elapsed": 45.468,
+    "usage": {
+     "totalTokens": 204835,
+     "inputTokens": 203170,
+     "cachedInputTokens": 180226,
+     "cacheWriteInputTokens": 0,
+     "outputTokens": 1665,
+     "reasoningOutputTokens": 113
+    },
+    "fallback": false,
+    "provider": "openai",
+    "calls": [
+     {
+      "op": null,
+      "lang": null,
+      "keys": [
+       "code",
+       "output_format",
+       "title"
+      ],
+      "argHash": "216ed92923a742b1f5e76993dd52eb2d77b8469b0453897d090108f222812f3e",
+      "replyHash": "bbcb1fb58f05646aadc6f8851e81046670bafd4aed78bd2859ab829dab87017c",
+      "hasProject": false,
+      "isError": false,
+      "picked": [],
+      "audit": false
+     },
+     {
+      "op": null,
+      "lang": null,
+      "keys": [
+       "code",
+       "output_format",
+       "title"
+      ],
+      "argHash": "3ee68728456252c72974a56c4c241fa622ed28a4c5d8f079d0e11e03ac8e7715",
+      "replyHash": "de97c1e27c9c72f7fe85540bd0544b7de5a5480cabcc2c2252af5d9a32d2119c",
+      "hasProject": false,
+      "isError": false,
+      "picked": [],
+      "audit": false
+     },
+     {
+      "op": null,
+      "lang": null,
+      "keys": [
+       "code",
+       "output_format",
+       "title"
+      ],
+      "argHash": "da8ca2fb9311ad854e4667c3d5f01c4a54cc52c94c8e6b82a8c4c02458f0e51f",
+      "replyHash": "845dd7cd5e9562ffe71b3ae9de2373b419c706847c2311322ba081dd1c8cdbea",
+      "hasProject": false,
+      "isError": false,
+      "picked": [],
+      "audit": false
+     },
+     {
+      "op": null,
+      "lang": null,
+      "keys": [
+       "code",
+       "output_format",
+       "title"
+      ],
+      "argHash": "acc30354a7af235ec490d68968e9f67f93d2b88298a0cae28c60ce004d2b462c",
+      "replyHash": "6a5f23d4112d1d58da631710025fefb12201a6509150c21fdf5f21a5559828b1",
+      "hasProject": false,
+      "isError": true,
+      "picked": [],
+      "audit": false
+     },
+     {
+      "op": null,
+      "lang": null,
+      "keys": [
+       "code",
+       "output_format",
+       "title"
+      ],
+      "argHash": "768158a351460a7ef5adcd8ae19bf16e2c15dd551b18c263559ff8988e208ac8",
+      "replyHash": "cc52ee2b4e68ac39bdb7b52000f5f2254c28166c81925cee982a9a11b0a62c29",
+      "hasProject": false,
+      "isError": false,
+      "picked": [],
+      "audit": false
+     }
+    ],
+    "answer": "9ccbf65fdf0709ec4adc41a69cfa16cb1b6cfa1bba7be675b730b846e2220a0f",
+    "bpy": "5.3.1"
+   },
+   "B": {
+    "model": "gpt-6.1-terra",
+    "tier": "default",
+    "effort": "medium",
+    "sandbox": "dangerFullAccess",
+    "engine": "native-5f57e41e7d6f9ebf",
+    "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+    "prompt": "101b92b96f5f98315806f7220e1a4dafe24b93cf5faedf3f8462016b7ede0f5d",
+    "elapsed": 29.438,
+    "usage": {
+     "totalTokens": 104805,
+     "inputTokens": 104158,
+     "cachedInputTokens": 87169,
+     "cacheWriteInputTokens": 0,
+     "outputTokens": 647,
+     "reasoningOutputTokens": 35
+    },
+    "fallback": false,
+    "provider": "openai",
+    "calls": [
+     {
+      "op": "help",
+      "lang": null,
+      "keys": [
+       "inputs",
+       "op",
+       "output_format",
+       "title"
+      ],
+      "argHash": "c1571ce00bca4aa24cbeb019b9360360701166652739cd7556d3a17751027bce",
+      "replyHash": "ec9c314763ba05061c562ea6ea55c6f7844cc86c0d2efac04b0049330b8cf048",
+      "hasProject": true,
+      "isError": false,
+      "picked": [
+       "bpy"
+      ],
+      "audit": false
+     },
+     {
+      "op": null,
+      "lang": "python",
+      "keys": [
+       "code",
+       "interpreter",
+       "language",
+       "output_format",
+       "project",
+       "title"
+      ],
+      "argHash": "66b0424f32d0f533c47709f3a9b974a07ae95ea04ce99872b7372f15c8ebe1e5",
+      "replyHash": "3101d8aa5665f11615023f7e5fb28dc2278ae9fea7ca09b2825806137bd5c9e9",
+      "hasProject": true,
+      "isError": false,
+      "picked": [],
+      "audit": false
+     }
+    ],
+    "answer": "4a968272dac57b728ea97e8f3fc967ea3ac8ac7c6fa05595f9c0f9163e5668f5",
+    "python": "3.13.12",
+    "bpy": "5.3.1"
+   }
+  },
+  "tables": {
+   "A": {
+    "model": "gpt-6.1-terra",
+    "tier": "default",
+    "effort": "medium",
+    "sandbox": "dangerFullAccess",
+    "engine": "native-65041eac22457d5c",
+    "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+    "prompt": "9f984472d94e8dbb70a4cac50ac055c19468861f3769dfef3e54256177db11d9",
+    "elapsed": 45.735,
+    "usage": {
+     "totalTokens": 226261,
+     "inputTokens": 225113,
+     "cachedInputTokens": 193893,
+     "cacheWriteInputTokens": 0,
+     "outputTokens": 1148,
+     "reasoningOutputTokens": 43
+    },
+    "fallback": false,
+    "provider": "openai",
+    "calls": [
+     {
+      "op": "table.diff",
+      "lang": null,
+      "keys": [
+       "inputs",
+       "op",
+       "output_format",
+       "title"
+      ],
+      "argHash": "dfd8b5a5a099696ebbe4c00eae0acc45b3d45a8c7000d06b6c0f579ba42907a8",
+      "replyHash": "5a6539de287d339bc2c5db43ac525632e0ec46ebb214bd5fcc9fd4732d9fcc56",
+      "hasProject": false,
+      "isError": false,
+      "picked": [],
+      "audit": false
+     },
+     {
+      "op": "table.check",
+      "lang": null,
+      "keys": [
+       "inputs",
+       "op",
+       "output_format",
+       "title"
+      ],
+      "argHash": "548fcd5f204bb53ce5b5cdda61ebee2e21bdc6f36a16b19561a0f60b4c00a770",
+      "replyHash": "24115dc8c16bb134c6908fd9ff8443018cd41616fb4eceb939cb622782ce74c4",
+      "hasProject": false,
+      "isError": false,
+      "picked": [],
+      "audit": false
+     },
+     {
+      "op": "table.check",
+      "lang": null,
+      "keys": [
+       "inputs",
+       "op",
+       "output_format",
+       "title"
+      ],
+      "argHash": "d44613e34fdae96d4122183deb1a288c2d04d2aa31957a5ef197ab926b0b27be",
+      "replyHash": "b9374f40b2f568a61f33758ce80fce4daeb5c76747c00d2c7d2a5f2df42bc120",
+      "hasProject": false,
+      "isError": false,
+      "picked": [],
+      "audit": false
+     },
+     {
+      "op": null,
+      "lang": null,
+      "keys": [
+       "job_ids",
+       "output_format",
+       "title",
+       "wait_for",
+       "wait_total_ms"
+      ],
+      "argHash": "1aa19fd0719f0911ce71a1fa1a08bd610d9344cfb40fb68226f3c94dd2355960",
+      "replyHash": "0d2d88aff68e0aea801f2c9fcbe91839f4b4b4385ab8e57563f3b0f1bedc280a",
+      "hasProject": false,
+      "isError": false,
+      "picked": [],
+      "audit": false
+     },
+     {
+      "op": null,
+      "lang": null,
+      "keys": [
+       "job_id",
+       "output_format",
+       "stream",
+       "title"
+      ],
+      "argHash": "4729e15741b64669fb0233618487be4c8cfede89c55daed96c71692f896481e2",
+      "replyHash": "627ae38647cfcb7ff39a997b8c11d04867915332d9885c4b19485eb99f5e9db3",
+      "hasProject": false,
+      "isError": false,
+      "picked": [],
+      "audit": false
+     },
+     {
+      "op": null,
+      "lang": null,
+      "keys": [
+       "job_id",
+       "output_format",
+       "stream",
+       "title"
+      ],
+      "argHash": "3ce0f1e83c78bcb2f4715954d7edbd3ce0b981a8ef1fadacddadc5bbd67e0e7f",
+      "replyHash": "b53ccfa46dfc0e911e49c9da8b8a0c0bc2ae6207ad319f8758e678a78cb51ec1",
+      "hasProject": false,
+      "isError": false,
+      "picked": [],
+      "audit": false
+     },
+     {
+      "op": null,
+      "lang": null,
+      "keys": [
+       "job_id",
+       "output_format",
+       "stream",
+       "title"
+      ],
+      "argHash": "a331cfc7a9ec5f0c7db0503bc6b28cd6e6e07841ea85a2eb1a01ad28f2f83635",
+      "replyHash": "0f7ab6dd7ddea810b7ecce87343aa0c082dcff299c21d8db88056b5870e2418e",
+      "hasProject": false,
+      "isError": false,
+      "picked": [],
+      "audit": false
+     },
+     {
+      "op": null,
+      "lang": null,
+      "keys": [
+       "job_id",
+       "output_format",
+       "stream",
+       "title"
+      ],
+      "argHash": "16e58a7a527717a6eae9acfb339b48e0d2c02ab568e628e79defd66f2e09de2e",
+      "replyHash": "c7ef9aa3a3e36da74ba7afe19c188ee75ad2927863db92089ddcc68bef9d32d9",
+      "hasProject": false,
+      "isError": false,
+      "picked": [],
+      "audit": false
+     },
+     {
+      "op": null,
+      "lang": null,
+      "keys": [
+       "job_id",
+       "output_format",
+       "stream",
+       "title"
+      ],
+      "argHash": "16e58a7a527717a6eae9acfb339b48e0d2c02ab568e628e79defd66f2e09de2e",
+      "replyHash": "7497bbafc4b5229d4c5dbcb5ee0ef566eb7814817a06629d4f8bde12979550cf",
+      "hasProject": false,
+      "isError": false,
+      "picked": [],
+      "audit": false
+     },
+     {
+      "op": null,
+      "lang": null,
+      "keys": [
+       "job_id",
+       "output_format",
+       "stream",
+       "title"
+      ],
+      "argHash": "16e58a7a527717a6eae9acfb339b48e0d2c02ab568e628e79defd66f2e09de2e",
+      "replyHash": "47d2c07964b973203f3b662fa4c3f4f666fc1eebf683590c0a4130e947d2054d",
+      "hasProject": false,
+      "isError": false,
+      "picked": [],
+      "audit": false
+     }
+    ],
+    "answer": "82f35129f8c872b43c2d5dd6f59a3d657bfd6632130442f115c035c941f24ea3",
+    "keys": [
+     3,
+     7,
+     8,
+     13,
+     16,
+     18,
+     28,
+     35,
+     38,
+     39,
+     44,
+     45,
+     46,
+     47,
+     49,
+     51,
+     55,
+     56,
+     57
+    ]
+   },
+   "B": {
+    "model": "gpt-6.1-terra",
+    "tier": "default",
+    "effort": "medium",
+    "sandbox": "dangerFullAccess",
+    "engine": "native-5f57e41e7d6f9ebf",
+    "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+    "prompt": "9f984472d94e8dbb70a4cac50ac055c19468861f3769dfef3e54256177db11d9",
+    "elapsed": 9.844,
+    "usage": {
+     "totalTokens": 76935,
+     "inputTokens": 76659,
+     "cachedInputTokens": 49693,
+     "cacheWriteInputTokens": 0,
+     "outputTokens": 276,
+     "reasoningOutputTokens": 0
+    },
+    "fallback": false,
+    "provider": "openai",
+    "calls": [
+     {
+      "op": "table.diff",
+      "lang": null,
+      "keys": [
+       "inputs",
+       "op",
+       "output_format",
+       "title",
+       "yield_after_ms"
+      ],
+      "argHash": "eba4a11806a62556e9ec19bb07edbf02a0f86f24234a05c16c175e39b0f9d6aa",
+      "replyHash": "62b51516925e33a1e722cde19d48c85c5d7be9976f0f95873a8929c60c78adec",
+      "hasProject": false,
+      "isError": false,
+      "picked": [],
+      "audit": true
+     }
+    ],
+    "answer": "b2e83b5841d17c9a4d0749c84335d4732ba0d8e400f393134594a540fa403ee5",
+    "keys": [
+     3,
+     7,
+     8,
+     13,
+     16,
+     18,
+     28,
+     35,
+     38,
+     39,
+     44,
+     45,
+     46,
+     47,
+     49,
+     51,
+     55,
+     56,
+     57
+    ]
+   }
+  }
+ }
+}
