@@ -10,14 +10,15 @@ description: >-
 
 # Inline запуск кода
 
-В Code Mode вызывай `tools.mcp__native_js__js` (`native_js.js`). Для каждого `title` укажи действие и объект до 80 знаков на языке пользователя.
+В Code Mode вызывай `tools.mcp__native_js__js` (`native_js.js`). `title` — действие и объект на языке пользователя до 80 знаков.
 
 - Сервис → его MCP. Обычные правки файлов → `apply_patch`. Терминал → по просьбе или без Native.
 - По действию на строку с отступами. Данные → `inputs`. Язык выбирай для каждой ветки.
 - Сначала готовый `op`. Для дублей и сверки массивов строк — [table.check и table.diff](../native-compare/SKILL.md). Простое действие или проверенный импорт → сразу. Подбор метода и первый импорт → `op:"help", inputs:{query:"задача"}`.
 - Проверь импорт и версию. `proposal` требует проверки. С разрешения [установи](../native-install/SKILL.md) через `catalog.manager`. Метаданные не исполняй.
 - Один поиск `inputs:{queries:["Проверить скрипт PowerShell",{query:"диапазон версий",language:"typescript",project:true}]}`. Сверь `results[i]`.
-- К `selection.launch` добавь `title` и `inputs` для операции или свой `code` для среды. `project` принимает путь или `true` в проекте. [Поиск](../native-find/SKILL.md).
+- К `selection.launch` добавь `title` и `inputs` для операции или `code` для среды. `project` — путь или `true`. [Поиск](../native-find/SKILL.md).
+- Укажи имя файла или короткий признак кода (`fn main() { println!("ok"); }`). Для проверки пути добавь `title` к `selection.preflight`.
 
 ## Среды и повтор
 
@@ -26,9 +27,9 @@ description: >-
 - PowerShell → `{"title":"Узнать версию модуля","language":"powershell","code":"Get-Module -ListAvailable Pester"}`
 - Python → `{"title":"Проверить граф","language":"python","code":"import networkx as nx\nprint(nx.__version__)"}`
 - TypeScript → `{"title":"Проверить цену","language":"bun","source_type":"typescript","code":"const p: number = 6;\nconsole.log(p * 2)"}`. JS в Bun — без `source_type`.
-- Node.js → `{"title":"Узнать папку","code":"nodeRepl.write(nodeRepl.cwd)"}`. В REPL нет `process` и `node:process`. Для импорта из проекта используй `project` вместо `cwd`. Для отдельного процесса — `mode:"isolated"` и `console.log`.
-- Язык исходника и зависимости проекта имеют приоритет. Если язык свободен, выбирай готовую операцию или подходящую проверенную библиотеку.
-- SQL → `language:"sql"` и `inputs.tables`. Для C, C++, C#, Rust, R, Julia, MATLAB, Octave, Lua и WAT сначала проверь `op:"doctor"`, затем передай `code` в [соответствующую среду](references/runtimes.md). Путь из текста запроса служит подсказкой. До запуска проверь сам код.
+- Node.js → `{"title":"Узнать папку","code":"nodeRepl.write(nodeRepl.cwd)"}`. В REPL нет `process` и `node:process`. Импорт из проекта → `project`. Отдельный процесс → `mode:"isolated"` и `console.log`.
+- Приоритет у языка и зависимостей проекта. Иначе выбирай готовую операцию или проверенную библиотеку.
+- SQL → `language:"sql"` и `inputs.tables`. Для C, C++, C#, Rust, R, Julia, MATLAB, Octave, Lua и WAT проверь среды одним `op:"doctor"` с `inputs.languages`. Передай `language` и проверенный `code` в [выбранную среду](references/runtimes.md). Отдельный запуск → `mode:"isolated"`.
 - Готовый файл → `script_path:"audit.py", args:["за май"]` без `code`.
 - Исполни `code` с `code_ref:"calc", save_source:"tools/calc.py"`. Правка и запуск → `edit:{ref:"calc",changes:[{start:2,text:"print(q * 8)"}]}` и тот же путь. Проверь `source_file.ok`. [История](references/edits.md).
 
@@ -50,7 +51,7 @@ description: >-
 
 ## Данные и Code Mode
 
-Code Mode → `Promise.allSettled`, проверь каждую ветку, передай данные дальше. Повтор → `store`, `load`. В Native нет `tools`. Для готовых веток [пакетный выбор](references/workbench.md#передать-выбор-в-запуск) через `op:"kit"`.
+Code Mode → `Promise.allSettled`, проверь ветки, передай результат дальше. Повтор → `store`, `load`. В Native нет `tools`. [Пакетный выбор](references/workbench.md#передать-выбор-в-запуск) → `op:"kit"`.
 
 Для показа Report, дословно `raw_view`, для обработки `output_format:"raw"`. Сверь `isError`, блоки, медиа, `structuredContent`, код выхода и stderr. JSON расчёта в `stdout.text`. Передай итог, ошибки и ссылку. Все ветки упали без карточки → один раз `title` и `show_error:true`.
 - Для показа исходника укажи `result_language`, если известен. `edit` использует исходные номера строк.

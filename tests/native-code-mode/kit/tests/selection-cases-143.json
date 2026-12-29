@@ -1,0 +1,414 @@
+[
+  [
+    "source",
+    "c",
+    "Скомпилируй #include <stdio.h> int main(void) { printf(\"%d\", 17); }"
+  ],
+  [
+    "source",
+    "cpp",
+    "Выполни int main() { std::cout << 42; }"
+  ],
+  [
+    "source",
+    "csharp",
+    "Выполни using System; decimal price = 2m; Console.WriteLine(price * 3); "
+  ],
+  [
+    "source",
+    "rust",
+    "Собери и запусти fn main() { let mut v = vec![3,2,1]; v.sort(); println!(\"{:?}\", v); }"
+  ],
+  [
+    "source",
+    "lua",
+    "Вычисли local t = {4,6}; for _,v in ipairs(t) do print(v) end"
+  ],
+  [
+    "source",
+    "julia",
+    "Посчитай спектр через using LinearAlgebra; A = [2 -1; -1 2]; println(eigvals(A))"
+  ],
+  [
+    "source",
+    "r",
+    "Выполни калибровку fit <- lm(y ~ x); print(coef(fit))"
+  ],
+  [
+    "source",
+    "wasm",
+    "Вычисли main (module (func (export \"main\") (result i32) i32.const 7))"
+  ],
+  [
+    "source",
+    "octave",
+    "Запусти disp(OCTAVE_VERSION); disp(2+2)"
+  ],
+  [
+    "source",
+    "matlab",
+    "Выполни disp(matlab.lang.makeValidName('A B')) в пакетном режиме"
+  ],
+  [
+    "source",
+    "query",
+    "Выполни SELECT circuit, SUM(p) AS kw FROM loads GROUP BY circuit"
+  ],
+  [
+    "source",
+    "rust",
+    "Run fn main() { println!(\"{}\", 17); }"
+  ],
+  [
+    "source",
+    "r",
+    "Calculate fit <- lm(current ~ voltage); summary(fit)"
+  ],
+  [
+    "source",
+    "csharp",
+    "Run Console.WriteLine(Math.Round(2.7m));"
+  ],
+  [
+    "source",
+    "cpp",
+    "Compile #include <iostream> int main(){ std::cout << 3; }"
+  ],
+  [
+    "source",
+    "lua",
+    "Run local x={1,2}; for i,v in ipairs(x) do print(i,v) end"
+  ],
+  [
+    "source",
+    "julia",
+    "Compute using LinearAlgebra; println(norm([3,4]))"
+  ],
+  [
+    "source",
+    "wasm",
+    "Evaluate (module (func (export \"main\") (result i32) i32.const 2 i32.popcnt))"
+  ],
+  [
+    "source",
+    "octave",
+    "Run function y=f(x); y=x.*2; endfunction; disp(f(4))"
+  ],
+  [
+    "source",
+    "matlab",
+    "Run x = matlab.lang.makeValidName('R1'); disp(x)"
+  ],
+  [
+    "source",
+    "query",
+    "Run SELECT part, count(*) FROM items GROUP BY part"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Покажи исходник fn main() { println!(\"x\"); } как текст"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Не запускай fn main() { println!(\"x\"); }"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Вычисли значение R при 5 В и 2 A"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Проверь текст регистра C и количество дней"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Выполни X = [1 2;3 4]; disp(eig(X))"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Покажи, как перевести код using LinearAlgebra; println(norm(A)) на Python"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Посчитай число вхождений строки Console.WriteLine в логе"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Запусти print(42)"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Проверь код y = sin(t); end"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Выполни выборку по ключу из ведомости"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Проверь условие y <- x+1"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Run print(x)"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Run ./calc.m and show the result"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Проверь размер файла script.R"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Выполни текстовый поиск функции fn main() с println!"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Run example with Rust and Julia"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Выполнить расчёт без R"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Do not run this: using System; Console.WriteLine(1);"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Проверь документацию для matlab.lang.makeValidName"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Не выполнять SELECT name FROM test"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Выполни код только в Python, строка 'fn main() { println!(1); }'"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Проанализируй запрос SELECT price FROM costs как текст"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Проверь CSV с колонкой named R"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Перепиши функцию fn main(){println!(\"x\");} на JavaScript"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Run #include <stdio.h> int main(){printf(\"Hello\");} or fn main(){println!(\"2\");}"
+  ],
+  [
+    "method",
+    "scipy",
+    "Python воспроизводимая парная оценка изменения p90 задержки с перестановкой порядка, bootstrap с повторным отбором блоков и контрольным вариантом A/A"
+  ],
+  [
+    "method",
+    "scipy",
+    "Bootstrap для перцентилей и доверительных интервалов в Python"
+  ],
+  [
+    "method",
+    "scipy",
+    "Оценить парный доверительный интервал bootstrap по времени вызовов двух версий"
+  ],
+  [
+    "method",
+    "scipy",
+    "Бутстрэп разницы медиан по двум парным выборкам"
+  ],
+  [
+    "method",
+    "scipy",
+    "Estimate a paired bootstrap confidence interval of p90 latency"
+  ],
+  [
+    "method",
+    "scipy",
+    "Python scipy.stats.bootstrap"
+  ],
+  [
+    "method",
+    "scipy",
+    "Определить ранговую корреляцию Спирмена"
+  ],
+  [
+    "method",
+    "scipy",
+    "Python двусторонний t-тест Стьюдента"
+  ],
+  [
+    "method",
+    "numpy",
+    "Посчитать квантили времени отклика по выборке",
+    "python"
+  ],
+  [
+    "method",
+    "numpy",
+    "Оценить p90 и p99 задержки по массиву измерений"
+  ],
+  [
+    "method",
+    "numpy",
+    "Вычисли квантили и медиану массива значений"
+  ],
+  [
+    "method",
+    "simple-statistics",
+    "TypeScript sample variance and median of a time series"
+  ],
+  [
+    "method",
+    "simple-statistics",
+    "Стандартное отклонение и медиана по всем значениям",
+    "node"
+  ],
+  [
+    "method",
+    "simple-statistics",
+    "Node.js посчитать коэффициент линейной корреляции и выборочную дисперсию"
+  ],
+  [
+    "method",
+    "simple-statistics",
+    "Bun медиана и дисперсия по выборке"
+  ],
+  [
+    "method",
+    "d3-array",
+    "Node.js calculate percentiles and quantiles from numeric measurements"
+  ],
+  [
+    "method",
+    "d3-array",
+    "Оценить p95 задержек по выборке, TypeScript"
+  ],
+  [
+    "method",
+    "semver",
+    "Проверь совместимость версий пакетов npm с диапазоном ^2.3.0"
+  ],
+  [
+    "method",
+    "PSScriptAnalyzer",
+    "Проверь псевдонимы в скрипте PowerShell"
+  ],
+  [
+    "method",
+    "ImportExcel",
+    "Прочитай Excel файл через PowerShell модуль"
+  ],
+  [
+    "method",
+    "checkpoint.get",
+    "Загрузить контрольную точку по id"
+  ],
+  [
+    "method",
+    "object.list",
+    "Покажи историю версий объекта"
+  ],
+  [
+    "method",
+    "profile",
+    "Покажи время и объём вызовов этого подключения"
+  ],
+  [
+    "method",
+    "profile",
+    "Проверить затраты и время вызовов Native"
+  ],
+  [
+    "method",
+    "!object.list",
+    "Сравнить время двух версий программы в Python"
+  ],
+  [
+    "method",
+    "!checkpoint.get",
+    "Сколько процентов времени занял контрольный запуск программы"
+  ],
+  [
+    "method",
+    "!scipy",
+    "Добавить на страницу стили Bootstrap 5"
+  ],
+  [
+    "method",
+    "!scipy",
+    "Установить тему bootstrap для интерфейса статистики"
+  ],
+  [
+    "method",
+    "!scipy",
+    "Bootstrap CI pipeline for Windows build"
+  ],
+  [
+    "method",
+    "!scipy",
+    "Оценить бутстрэп доверительного интервала без scipy"
+  ],
+  [
+    "method",
+    "!numpy",
+    "Проверь p95 задержек без библиотек"
+  ],
+  [
+    "method",
+    "!simple-statistics",
+    "Вычисли медиану и дисперсию на TypeScript без сторонних зависимостей"
+  ],
+  [
+    "method",
+    "!scipy",
+    "Вычислить дисперсию в TypeScript"
+  ],
+  [
+    "method",
+    "!scipy",
+    "Сделать загрузчик bootstrapping для приложения на Node.js"
+  ],
+  [
+    "method",
+    "!numpy",
+    "Сколько стоит процессор Pentium P90"
+  ],
+  [
+    "method",
+    "!scipy",
+    "Найти надпись p90 на электрической схеме"
+  ]
+]

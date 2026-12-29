@@ -1,0 +1,172 @@
+[
+  [
+    "source",
+    "c",
+    "Выполни #include <stdio.h> void dump(){ puts(\"QF5\"); }"
+  ],
+  [
+    "source",
+    "cpp",
+    "Build #include <vector> int main() {std::vector<int> x{1,2};}"
+  ],
+  [
+    "source",
+    "csharp",
+    "Посчитай using System; var channel = 3; Console.WriteLine(channel * 11);"
+  ],
+  [
+    "source",
+    "rust",
+    "Compile fn main(){ let v = vec![2,4]; eprintln!(\"{:?}\", v); }"
+  ],
+  [
+    "source",
+    "r",
+    "Проверь модель a <- glm(pass ~ current); print(summary(a))"
+  ],
+  [
+    "source",
+    "julia",
+    "Вычисли using LinearAlgebra; S = svd([1 0; 0 1])"
+  ],
+  [
+    "source",
+    "lua",
+    "Проверь скрипт local msg = {\"AB\", \"03\"}; print(table.concat(msg, \"-\"))"
+  ],
+  [
+    "source",
+    "matlab",
+    "Выполни varname = matlab.lang.makeValidName('I-1')"
+  ],
+  [
+    "source",
+    "octave",
+    "Run printf('%s', OCTAVE_VERSION)"
+  ],
+  [
+    "source",
+    "wasm",
+    "Run (module (func (export \"run\") (result f64) f64.const 1.25))"
+  ],
+  [
+    "source",
+    "query",
+    "Выполни SELECT id, AVG(v) FROM readings GROUP BY id ORDER BY id"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Выполни функцию f(x)=sin(x)"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Вычисли U = I * R для цепи RC"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Проверь пример в справке: printk(x)"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Сколько раз в тексте встречается «Console.WriteLine»?"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Найди упоминание fn main() { println!(\"test\"); } в логах"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Не компилируй #include <iostream> int main(){std::cout<<123;}"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Посчитать число строк SELECT id, SUM(qty) FROM items GROUP BY id как текст"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Описание скрипта print(coef(fit))"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Execute an example without Rscript"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Compile fn main() {println!(\"1\");} using PowerShell"
+  ],
+  [
+    "ambiguous",
+    "abstain",
+    "Выполни расчёт thermal.m для имеющейся модели"
+  ],
+  [
+    "method",
+    "scipy",
+    "Бутстрап доверительного интервала для средней погрешности с повторным отбором"
+  ],
+  [
+    "method",
+    "numpy",
+    "Python p99 времени открытия по выборке"
+  ],
+  [
+    "method",
+    "simple-statistics",
+    "TypeScript рассчитать выборочную дисперсию показаний"
+  ],
+  [
+    "method",
+    "d3-array",
+    "Измерения задержки ответа, p95 и p99 в Bun"
+  ],
+  [
+    "method",
+    "checkpoint.get",
+    "Восстановить контрольную точку с указанным id"
+  ],
+  [
+    "method",
+    "object.list",
+    "Найди историю версий объекта"
+  ],
+  [
+    "method",
+    "!scipy",
+    "Проверь оформление доверительных интервалов в HTML через Bootstrap"
+  ],
+  [
+    "method",
+    "!numpy",
+    "Python без сторонних зависимостей найти p95 задержки"
+  ],
+  [
+    "method",
+    "!scipy",
+    "Проверить контрольную сумму файла bootstrap.csv"
+  ],
+  [
+    "method",
+    "!d3-array",
+    "TypeScript тип для процессора P90"
+  ],
+  [
+    "method",
+    "!object.list",
+    "Сравнить скорость работы версий утилиты в тесте"
+  ],
+  [
+    "method",
+    "!scipy",
+    "Node.js в проекте нужен bootstrap CSS"
+  ]
+]

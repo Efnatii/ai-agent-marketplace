@@ -1,0 +1,375 @@
+{
+ "inventory": "72c24ecacf2e46e9b05fcb61a997c05d82d21a4ed2c34d418855cbc7a23c69fd",
+ "tests": {
+  "automatic": {
+   "runner": "auto138.py",
+   "test": "49aee45b13659a54e741873ae94474008b3fef212aaf4b4ade8e384e0dde135f",
+   "harness": "8eef760231737f111dbb627679a3b288d66e449382de78dec6cc17e383cf2b87",
+   "source": "ab3c752a18f694bd612de4c4aab06f85aebac709063186aa6fef6e9253dea93f",
+   "calls": 15,
+   "sessions": 1,
+   "checks": [
+    "explicit-auto",
+    "auto-inline",
+    "implicit",
+    "ts-alias",
+    "no-implicit-string-exec",
+    "ambiguous-refused",
+    "actual-dispatch",
+    "no-wrapper"
+   ],
+   "results": [
+    "314fb4ff06d5199bea1ea905730a699fce296ef076acdb3d058e4a4883c9e4e4",
+    "8ee12b0c1db16267ddb077387842d1ae9d2d5283040e5931ebb1297dd18c8bc7",
+    "099869a22a680349f6e49adca1c9d8f8ee90b3c4749b247d3e80eb62b5838490",
+    "b15b8018f4800d470de2dc5286fdab5bed2de4087cdab4aa048e642c7a3a842b",
+    "b2a2241a3a909597d1ef5c69473b8d1900547ae0ca9ab709fd4328990d09fd95",
+    "ea9f67a42b91e5b9ce3fdf8958adfa881e454cbc8b4a2d8756bd088ff010fbe1",
+    "16a159a973aa658d170a239b81a7c5db0cf106e3d548a93af12b8b7a782ae549",
+    "305be5314a7559845a6f2d050336a882b111e8b94d4f91ea3e1793720c75d4eb"
+   ]
+  },
+  "locked": {
+   "runner": "known_packages138.py",
+   "test": "7061d1445bb96b86c27b9dc692f278e5ef66069fde19865885e3e2e26fdff3c4",
+   "harness": "8eef760231737f111dbb627679a3b288d66e449382de78dec6cc17e383cf2b87",
+   "source": "fa2e27362b64baf0b66cad57828b45ddbf4306d5ed1af58df7e8ef02274e160b",
+   "calls": 78,
+   "sessions": 5,
+   "checks": [
+    "no-matching-library-before-install",
+    "matching-helper",
+    "wrong-bytes-blocked",
+    "no-launch-for-mismatch",
+    "ready-node",
+    "manager-runs-node",
+    "lock-cleared-node",
+    "ready-bun",
+    "manager-runs-bun",
+    "lock-cleared-bun",
+    "ready-python",
+    "manager-runs-python",
+    "lock-cleared-python",
+    "ready-powershell",
+    "manager-runs-powershell",
+    "lock-cleared-powershell",
+    "same-session-catalog",
+    "reconnected-catalog",
+    "transitive-xml-dependency",
+    "fresh-versions",
+    "fresh-imports-node",
+    "fresh-imports-bun",
+    "fresh-imports-python",
+    "fresh-imports-powershell",
+    "fresh-reuse-node",
+    "fresh-reuse-bun",
+    "fresh-reuse-python",
+    "fresh-reuse-powershell",
+    "fresh-node-export",
+    "fresh-local-path-bun",
+    "fresh-local-path-python",
+    "fresh-local-path-powershell",
+    "reconnected-versions",
+    "reconnected-imports-node",
+    "reconnected-imports-bun",
+    "reconnected-imports-python",
+    "reconnected-imports-powershell",
+    "reconnected-reuse-node",
+    "reconnected-reuse-bun",
+    "reconnected-reuse-python",
+    "reconnected-reuse-powershell",
+    "reconnected-node-export",
+    "reconnected-local-path-bun",
+    "reconnected-local-path-python",
+    "reconnected-local-path-powershell",
+    "node-pinned",
+    "matched-locked-packages"
+   ],
+   "results": [
+    "49524674557b7984bfb6bd05968c2756244fde72ba9e47c6b7834d06fdee9ba4",
+    "3bf33822f98ab1fa47b1e73681ba88068cc8ef9d7cb023bd5a517f477c279d6c",
+    "3cafd1f96ec0904164ba30588dc7cd1290313bafcee341b221d9784ae1ad5347",
+    "14c14492ca0b50e65d9b336260c2ce45996604921d224bedfc487a48e2711ed8",
+    "b315101181f6d3aef9134de5964f3a016e310eedbc8b34ebcc06274fb2b147e5",
+    "d3d1293ae6b1a65d1a5a0d4af1b9d2e48636083516d7298da779b150b7ab7480",
+    "7d5e0483b7e77aadffda9e06f2f4f766c28fac94ade297e5ef72bf238da255ee",
+    "a25db890f46d751d1bad8bff6a68e63f9f3134e2f4161cd1bc1f5fff9458a100",
+    "c87cf081c9ad30b538e9022574897cab5696ca52abc77e61a4076aa91e7be898",
+    "08a59399b0bf2d16b2698178ea1dba218e9d8e83b48049e2fb1e22d2822e9fc7",
+    "a63544f27619e6a3599101fab43c4a80adb1e762858d3bd38b5a1e8c4d569492",
+    "66fe99f4ca5f0c945e5a437b5ce71fa09a7e4907cfb18597189532b6d78c7eae",
+    "8e83662efc38602651404dfa3b1adda4ddbcac53fca2cef557de392ebf0c8b93",
+    "14df63251734d940ee90b85a07126fa2296a40c5e946d042af801da9d0a0bbf5",
+    "adb064a7da633a322e46067f0437933fad64992cdcbf43386edb754a36b72e04",
+    "7706dc527c91eff9b92979af6f8e844e3e880da4ea78116dc0bcc5d7007a2977",
+    "77d8230d154001fa1655feecb019cf7c680ea2da2547df787e3dbf790976d07a",
+    "4668c640aaf6b268cc8c330b9a299317f37f8616d7c4f0662d698f74330c3ca1",
+    "a655036108123393d86429d6cf5b1f3a096cd51bb88b16f8aca26ae26800c17c",
+    "170e5bf828f0a2e008cfa7988f1c9054a7a4a30b6a5de4bbe3920ada5455b49a",
+    "c87dc296ac656290e1225cb1646fedfc24ce44d2e7796a665e9aad033c6ba5f0",
+    "848dedd083cabeb647c87792f983c632a2dce2c584c35eafefb22d480483a41f",
+    "35ae860d4c5ab42b014ab58e66e94095238404a0a4899881f41e34c0056b9e79",
+    "f435ad31947686cdb325d692b6d2a4ff8fbbe5fd8b07433da8ef4120fa1dbea7",
+    "8271654012668fba478b7d52fdf089f9fd4dc30c820b3639b020da96b6ff0a5f",
+    "cae8135dbfb61549afdfb31ab3257fa346275a54f8f60870faabcd497c6f9f47",
+    "f80d132738cfdb123e2d7abc4b31733b39d54b2a0b0da754b3bc0fec6334ad9c",
+    "054ae6f112ea43a48f1a23c739a66d970e4e70cb6e5789988d2884fbc8c6ac91",
+    "78bf59cbac659b210591b127f83639eb081ada6de2245fa7e1dd9cadfe2c393f",
+    "f52d070ff9b9fec16992038a69310d3ce2acce0f0b885f591e6444a2d0864f88",
+    "da5151cd0fdfb8098f2b608e8de9d7c91370d12a4b36f4e062fc3e7365a5f9f8",
+    "08dc68b9d403ed00cacfed34b47596aaf0dae942f0bb32e58df4a83bfd2a92a6",
+    "34a820860ba78878a5b7ce35d13e4c1add49b2c5169f90b2b61eacc29e9d394c",
+    "5ebe7991e0fda8bd12a41665d6bf7f77b0cdd96425b231dad9a5d99e3e04d6ad",
+    "91039a701e5dc6e01b45a4475e185a5a537c2f45821806e51e18926ae6f3e68d",
+    "b66860defccae053a077303c2ff2cf7e152e500d49b5bb0db744f80d96ed59b8",
+    "a7e8dd6dfaef698934a99772bca68860c47dd4e5b50c686fed65656ca9135844",
+    "695aa61a8c2b4bd2500ca299371e5b271c81a4bfd6cfe50b007294768ea361dd",
+    "80f1868c2051df611bef63d3b414e8924eab612b279ece3082428f806f10d3d8",
+    "80ab05b3bad36acc07bed039b7ebef98aafae72bd120a5a923779e0a5f6f5485",
+    "21183e02920c59dc6ce8963d17be26fdbbce89ef7b924eaa83e444b79a1ed055",
+    "b6810abfe781e2075b961cadc8b8e9b779aac46ddd0273d7155d68dc89df6ca2",
+    "5db988e383303f8944c32f501002f46a2d1bffbbfcb6d70e692187354259ecbd",
+    "887cbdefaf4579fa22d3c2801e6ab3cb6852fa01cae1604c202e11a0f12027db",
+    "ce8000a00d12d9c99b1e1c927d6291f4302af355002297c937e004b0725dd2af",
+    "259967a2afa8f8f4b22531a7e240a938ae74741f6e4e28610665888ffe9d9369",
+    "264bb2485fb78ca443c681d10665def0d289b9061b3d9af40c811105dd40cd6a"
+   ]
+  },
+  "novel": {
+   "runner": "new_packages138.py",
+   "test": "b47200c54b1a9c40fd8573b5d059eeaa83071f53623536a170c57a051e9ada45",
+   "harness": "8eef760231737f111dbb627679a3b288d66e449382de78dec6cc17e383cf2b87",
+   "source": "8f621e9fa8d23b373ab079521cb1ebfeaa5d9ff92b0d832d127bd87c8de2c1bc",
+   "calls": 54,
+   "sessions": 3,
+   "checks": [
+    "fresh-names",
+    "before",
+    "add-node",
+    "add-bun",
+    "add-python",
+    "add-powershell",
+    "warm-node",
+    "warm-bun",
+    "warm-python",
+    "warm-powershell",
+    "workspace-results",
+    "desktop-node",
+    "desktop-bun",
+    "desktop-python",
+    "desktop-powershell",
+    "desktop-results",
+    "model-lookups",
+    "dispatch",
+    "branches",
+    "stale",
+    "reconnected-node",
+    "reconnected-bun",
+    "reconnected-python",
+    "reconnected-powershell",
+    "read-only-results"
+   ],
+   "results": [
+    "f94da490dc331fa5824bdd537ad64e3262890249a16de390e7ecc3ff067b013d",
+    "ed7f1a7cb10e86ad1255fe549eca0dda8eaaa74e3dc40deba49aa8fbe696f455",
+    "fad5970bcfddbfbf061c5e32fb843763d567748a9e4d5c666c7b85553e8885f9",
+    "7f19d4423f61f6e6b2eec3b6fb74921369f6fec20c8881d13c4ad1c7d75b53b6",
+    "895c1a88fae611125987cecf5c05ce292ad7de777751b52284f61cb27de2f8d1",
+    "380bd9ad2dd058c9cdabe012768d342bcf9013a580b1507f5b8e6c2854f5a26b",
+    "e718586b661271e2d133c5cef697d06178f86fe473e116ad1415b7981c248730",
+    "6c3922b01e9e63df325ff54eb111064359add17d2c7a7fa6fde4cc0c4261701f",
+    "760d88a10421e34eae9b14d24b214b2304da66544017896f6d95a37963ffefe7",
+    "36d3e806fa421d90ab3e9b558ac76d75c9750eeead724533866a97109f263dbf",
+    "e1cf5f38b0e33b759c94d0747354a89df33bdb781c61b288065081c7e9f71f4b",
+    "f16808c7f8d0e17cb09f1e861fa9eff1424327b9cc4a610b2940c9e4530f9e5a",
+    "e6003201c28866059e2d51cdf35370f46a941e358ee8e0211634a41a7447ff67",
+    "49cd096e117488220443acc734fe555f2ed8b27b7266f383c31ee5f28e53aaaa",
+    "6b518128cd1178eec317dfe24753af1cd9aa16d2f1d50c8fc7d6434fc2258fee",
+    "bf2a5a4974ed5e36fbe4898d16a082a4545766ab2c624b79af8819a5d04d5c8d",
+    "16f5c5690079acbe1fec736c30c85a00dff29b829a39d2860bd0f66aa2a8a209",
+    "f2aaedb973c52550835046f73654878a6c3d79d6be524184c13567351d8f1dfe",
+    "ee2deb6449980b24b3a0e3b4fb4b734faced5da387f63452f0b57f80ce81e11b",
+    "4524f65db5df278625bcca478a282de2bbde3090317948fd24463ed390ccd325",
+    "6a03f02a5ad1c2b982ee099ed3ed9e9f4e59bcbf08101b22357f7a26a2712dcf",
+    "b803105a119098d13506bcd8addc8a628974e5fd8706932344e60acfc36bb103",
+    "b86034628c3cba0b7623a9ccaaacf30fd96edc4ef051dd4504ffc92721c79bab",
+    "07c51c8e2a741df288b83ecfca944e74dd290a767c08b35e8a7a22931506639a",
+    "5312900fab8f41ae2c7a4e650b79fa1ad7e62e798929b770a996196d25ef1037"
+   ]
+  },
+  "batch": {
+   "runner": "batch138.py",
+   "test": "7a9e8225e45744cd7226f8d77a9d322e73a9ae57109cf5dc667155a5361113ba",
+   "harness": "8eef760231737f111dbb627679a3b288d66e449382de78dec6cc17e383cf2b87",
+   "source": "8d9dce63d79b187cc97330b6001aaa3bd3678d1daac9893962f8fc6b418704ef",
+   "calls": 2,
+   "sessions": 1,
+   "checks": [
+    "match-0",
+    "one-request-0",
+    "ordered-0",
+    "match-1",
+    "one-request-1",
+    "ordered-1"
+   ],
+   "results": [
+    "2a5d97456cc14f7d1159df09b9fcb3f07d3feb80a7e37ae1d13af85d5e7af8f1",
+    "d342876a90ff4e48dc961d49b2782df8c311b64e4fb083ad4fbc6113f96b9036",
+    "9ec5f7c7a7ca2d4129675688e56da48a47cfbc6d0759e396c1e7cca3cc1de2dc",
+    "816801ac806becc901868589411f70bbf4a9071e0469be12da332a2160f8df15",
+    "4136b5bafe846edb9330442d7df5880f3b73c55cc9be206ff650e535c15e1a61",
+    "2ae804a096c68c95865ce6e8a87cfe798175f62e3d7a69031cbebbd3f3c649ec"
+   ]
+  },
+  "program": {
+   "runner": "cli_lifecycle138.py",
+   "test": "40b08dafed2ca35483d6e665a9168aca7462f2711da45112b41541b0efc72879",
+   "harness": "8eef760231737f111dbb627679a3b288d66e449382de78dec6cc17e383cf2b87",
+   "source": "7528d48de819a28dba8ada429a1767d0727dd9aa432561bf8660256aeeee55b5",
+   "calls": 16,
+   "sessions": 2,
+   "checks": [
+    "empty",
+    "before",
+    "install-1.0.0",
+    "found-1.0.0",
+    "result-1.0.0",
+    "install-2.0.0",
+    "found-2.0.0",
+    "result-2.0.0",
+    "uninstall",
+    "removed",
+    "reopened"
+   ],
+   "results": [
+    "53abce6a57408b2ed663e320176b27b9260093753033ae2f7bbaacbbb91575e8",
+    "f4392430e50994cab9a2b7081e90b8eef9ae55007e2d49424defcde44db39841",
+    "30e55566979927ac763746b7d467b28f03bdfb1f0e3eca1919873fed602c87ee",
+    "a86cd2b3b7846ee265e07694d9205348ef7c5897023a8928f4497df80ed98e3c",
+    "141feaf132f8e7d552516a5d63d1a16dc10efb885f0bc9572b517f3fd2090706",
+    "6e709d6dd3f4cdd987f00032b69a0c1a632b99cdd65f53afce6e690425b71f3d",
+    "211d66060c3d52b789f282a6b41132d4b02b87c0aa7b4c023cce3d586518077b",
+    "da77261a3738a9b87e89b32759c6fd6afc5b6a333f714ff5b99b135997bcfb8b",
+    "bdc0383efe0c7aa8193fb6eeb84d0389c6f88e10af0d34e6613da582476cdbae",
+    "6953b42f21403f5528a3ddd3b752f2e51e5502b6fc296bea9cffa858fffcb7bb",
+    "bf58ad1b221cb03514dedfcf7fd007ec3ff8355813fd6b65223444fbdedd33a1"
+   ]
+  },
+  "projects": {
+   "runner": "project_server_140.py",
+   "test": "5179ea4c459513b27ba841c7aacdc7eaee86f3bdc304f1c4b205e8e6b683973e",
+   "harness": "8eef760231737f111dbb627679a3b288d66e449382de78dec6cc17e383cf2b87",
+   "source": "5d091b421daf35c7e5655b448af26d16dd20a2a5dce588d5e4eb137a910ea64b",
+   "calls": 8,
+   "sessions": 1,
+   "checks": [
+    "project-versions",
+    "one-batch",
+    "six-project-executions"
+   ],
+   "results": [
+    "363538437cce6b003a917527ec04702700141c94cd4233427bfef946fcd366a3",
+    "b0183540b31b4d1f6970513657c13f60efce6936d1aad534c323d8f44068146f",
+    "a17ab3d0036d1d711c8bc55249fc496e8914aa97f6c489b8381f5cb0e464ea7f"
+   ]
+  }
+ },
+ "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+ "model": false,
+ "shell": 0,
+ "restricted": {
+  "entry": "3712acb42515a7a0c3d66ee7776b11f09ef250a966ed43ccdad709a9312f420c",
+  "engine": "native-5abbea1abdb2b5d9",
+  "results": [
+   {
+    "project": 0,
+    "language": "node",
+    "want": "2.0.1",
+    "got": "2.0.1"
+   },
+   {
+    "project": 1,
+    "language": "typescript",
+    "want": "7.0.3",
+    "got": null,
+    "manifest": "7.0.3",
+    "denied": "EPERM"
+   },
+   {
+    "project": 0,
+    "language": "typescript",
+    "want": "2.0.1",
+    "got": null,
+    "manifest": "2.0.1",
+    "denied": "EPERM"
+   },
+   {
+    "project": 1,
+    "language": "node",
+    "want": "7.0.3",
+    "got": "7.0.3"
+   },
+   {
+    "project": 0,
+    "language": "node",
+    "want": "2.0.1",
+    "got": "2.0.1"
+   },
+   {
+    "project": 1,
+    "language": "typescript",
+    "want": "7.0.3",
+    "got": null,
+    "manifest": "7.0.3",
+    "denied": "EPERM"
+   }
+  ],
+  "lookups": 1,
+  "queries": 6,
+  "missingIsolated": true,
+  "baseIsolated": true
+ },
+ "policy": {
+  "workspace": {
+   "observed": "PSSecurityException,SecurityException",
+   "imported": false
+  },
+  "read-only": {
+   "observed": "PSSecurityException,SecurityException",
+   "imported": false
+  }
+ },
+ "projects": [
+  [
+   0,
+   "node",
+   "2.0.1"
+  ],
+  [
+   1,
+   "bun",
+   "7.0.3"
+  ],
+  [
+   2,
+   "bun",
+   "2.0.1"
+  ],
+  [
+   3,
+   "node",
+   "7.0.3"
+  ],
+  [
+   0,
+   "node",
+   "2.0.1"
+  ],
+  [
+   1,
+   "bun",
+   "7.0.3"
+  ]
+ ],
+ "restrictedSha": "c731885df51564fe2db520559051e64b58faebffcc7d897f65be5e82d69754f1"
+}

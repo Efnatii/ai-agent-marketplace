@@ -1,0 +1,2090 @@
+{
+  "inventory": "72c24ecacf2e46e9b05fcb61a997c05d82d21a4ed2c34d418855cbc7a23c69fd",
+  "control": "707247258149b93ef97e47fa558cf71577413f923c23d03a73234ced020a311e",
+  "test": "bd0055c16a09e875c11e545b043ce189f452a0bc5417210f0c5ab5e0b398c175",
+  "inference": false,
+  "samples": {
+    "development": {
+      "queries": "829dafe58e7e53c35fdd96ecae9489a887059ab2b35beb6bbe1427dd0a42bf02",
+      "old": [
+        {
+          "id": 0,
+          "kind": "source",
+          "expected": "c",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 1,
+          "kind": "source",
+          "expected": "cpp",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 2,
+          "kind": "source",
+          "expected": "csharp",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 3,
+          "kind": "source",
+          "expected": "rust",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 4,
+          "kind": "source",
+          "expected": "lua",
+          "single": "tzlocal",
+          "group": "tzlocal",
+          "language": "python",
+          "passed": false
+        },
+        {
+          "id": 5,
+          "kind": "source",
+          "expected": "julia",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 6,
+          "kind": "source",
+          "expected": "r",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 7,
+          "kind": "source",
+          "expected": "wasm",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 8,
+          "kind": "source",
+          "expected": "octave",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 9,
+          "kind": "source",
+          "expected": "matlab",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 10,
+          "kind": "source",
+          "expected": "query",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 11,
+          "kind": "source",
+          "expected": "rust",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 12,
+          "kind": "source",
+          "expected": "r",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 13,
+          "kind": "source",
+          "expected": "csharp",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 14,
+          "kind": "source",
+          "expected": "cpp",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 15,
+          "kind": "source",
+          "expected": "lua",
+          "single": "tzlocal",
+          "group": "tzlocal",
+          "language": "python",
+          "passed": false
+        },
+        {
+          "id": 16,
+          "kind": "source",
+          "expected": "julia",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 17,
+          "kind": "source",
+          "expected": "wasm",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 18,
+          "kind": "source",
+          "expected": "octave",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 19,
+          "kind": "source",
+          "expected": "matlab",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 20,
+          "kind": "source",
+          "expected": "query",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 21,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 22,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 23,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 24,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 25,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 26,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": "language",
+          "group": "language",
+          "passed": true
+        },
+        {
+          "id": 27,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 28,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 29,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 30,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 31,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 32,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 33,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": "flexcache",
+          "group": "flexcache",
+          "language": "python",
+          "passed": true
+        },
+        {
+          "id": 34,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": "script_path",
+          "group": "script_path",
+          "passed": true
+        },
+        {
+          "id": 35,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 36,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 37,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 38,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 39,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 40,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 41,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": "python",
+          "group": "python",
+          "language": "python",
+          "passed": true
+        },
+        {
+          "id": 42,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 43,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": "papaparse",
+          "group": "papaparse",
+          "language": "node",
+          "passed": true
+        },
+        {
+          "id": 44,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": "node",
+          "group": "node",
+          "language": "node",
+          "passed": true
+        },
+        {
+          "id": 45,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 46,
+          "kind": "method",
+          "expected": "scipy",
+          "single": "checkpoint.get",
+          "group": "checkpoint.get",
+          "passed": false
+        },
+        {
+          "id": 47,
+          "kind": "method",
+          "expected": "scipy",
+          "single": "python",
+          "group": "python",
+          "language": "python",
+          "passed": false
+        },
+        {
+          "id": 48,
+          "kind": "method",
+          "expected": "scipy",
+          "single": "profile",
+          "group": "profile",
+          "passed": false
+        },
+        {
+          "id": 49,
+          "kind": "method",
+          "expected": "scipy",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 50,
+          "kind": "method",
+          "expected": "scipy",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 51,
+          "kind": "method",
+          "expected": "scipy",
+          "single": "python",
+          "group": "python",
+          "language": "python",
+          "passed": false
+        },
+        {
+          "id": 52,
+          "kind": "method",
+          "expected": "scipy",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 53,
+          "kind": "method",
+          "expected": "scipy",
+          "single": "python",
+          "group": "python",
+          "language": "python",
+          "passed": false
+        },
+        {
+          "id": 54,
+          "kind": "method",
+          "expected": "numpy",
+          "single": "profile",
+          "group": "profile",
+          "passed": false
+        },
+        {
+          "id": 55,
+          "kind": "method",
+          "expected": "numpy",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 56,
+          "kind": "method",
+          "expected": "numpy",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 57,
+          "kind": "method",
+          "expected": "simple-statistics",
+          "single": "bun",
+          "group": "bun",
+          "language": "bun",
+          "passed": false
+        },
+        {
+          "id": 58,
+          "kind": "method",
+          "expected": "simple-statistics",
+          "single": "node",
+          "group": "node",
+          "language": "node",
+          "passed": false
+        },
+        {
+          "id": 59,
+          "kind": "method",
+          "expected": "simple-statistics",
+          "single": "node",
+          "group": "node",
+          "language": "node",
+          "passed": false
+        },
+        {
+          "id": 60,
+          "kind": "method",
+          "expected": "simple-statistics",
+          "single": "bun",
+          "group": "bun",
+          "language": "bun",
+          "passed": false
+        },
+        {
+          "id": 61,
+          "kind": "method",
+          "expected": "d3-array",
+          "single": "node",
+          "group": "node",
+          "language": "node",
+          "passed": false
+        },
+        {
+          "id": 62,
+          "kind": "method",
+          "expected": "d3-array",
+          "single": "bun",
+          "group": "bun",
+          "language": "bun",
+          "passed": false
+        },
+        {
+          "id": 63,
+          "kind": "method",
+          "expected": "semver",
+          "single": "semver",
+          "group": "semver",
+          "language": "node",
+          "passed": true
+        },
+        {
+          "id": 64,
+          "kind": "method",
+          "expected": "PSScriptAnalyzer",
+          "single": "PSScriptAnalyzer",
+          "group": "PSScriptAnalyzer",
+          "language": "powershell",
+          "passed": true
+        },
+        {
+          "id": 65,
+          "kind": "method",
+          "expected": "ImportExcel",
+          "single": "ImportExcel",
+          "group": "ImportExcel",
+          "language": "powershell",
+          "passed": true
+        },
+        {
+          "id": 66,
+          "kind": "method",
+          "expected": "checkpoint.get",
+          "single": "checkpoint.get",
+          "group": "checkpoint.get",
+          "passed": true
+        },
+        {
+          "id": 67,
+          "kind": "method",
+          "expected": "object.list",
+          "single": "object.list",
+          "group": "object.list",
+          "passed": true
+        },
+        {
+          "id": 68,
+          "kind": "method",
+          "expected": "profile",
+          "single": "profile",
+          "group": "profile",
+          "passed": true
+        },
+        {
+          "id": 69,
+          "kind": "method",
+          "expected": "profile",
+          "single": "profile",
+          "group": "profile",
+          "passed": true
+        },
+        {
+          "id": 70,
+          "kind": "method",
+          "expected": "!object.list",
+          "single": "object.list",
+          "group": "object.list",
+          "passed": false
+        },
+        {
+          "id": 71,
+          "kind": "method",
+          "expected": "!checkpoint.get",
+          "single": "checkpoint.get",
+          "group": "checkpoint.get",
+          "passed": false
+        },
+        {
+          "id": 72,
+          "kind": "method",
+          "expected": "!scipy",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 73,
+          "kind": "method",
+          "expected": "!scipy",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 74,
+          "kind": "method",
+          "expected": "!scipy",
+          "single": "setuptools",
+          "group": "setuptools",
+          "language": "python",
+          "passed": true
+        },
+        {
+          "id": 75,
+          "kind": "method",
+          "expected": "!scipy",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 76,
+          "kind": "method",
+          "expected": "!numpy",
+          "single": "node",
+          "group": "node",
+          "language": "node",
+          "passed": true
+        },
+        {
+          "id": 77,
+          "kind": "method",
+          "expected": "!simple-statistics",
+          "single": "bun",
+          "group": "bun",
+          "language": "bun",
+          "passed": true
+        },
+        {
+          "id": 78,
+          "kind": "method",
+          "expected": "!scipy",
+          "single": "bun",
+          "group": "bun",
+          "language": "bun",
+          "passed": true
+        },
+        {
+          "id": 79,
+          "kind": "method",
+          "expected": "!scipy",
+          "single": "node",
+          "group": "node",
+          "language": "node",
+          "passed": true
+        },
+        {
+          "id": 80,
+          "kind": "method",
+          "expected": "!numpy",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 81,
+          "kind": "method",
+          "expected": "!scipy",
+          "single": null,
+          "group": null,
+          "passed": true
+        }
+      ],
+      "new": [
+        {
+          "id": 0,
+          "kind": "source",
+          "expected": "c",
+          "single": "c",
+          "group": "c",
+          "language": "c",
+          "preflight": {
+            "op": "doctor",
+            "language": "c"
+          },
+          "passed": true
+        },
+        {
+          "id": 1,
+          "kind": "source",
+          "expected": "cpp",
+          "single": "cpp",
+          "group": "cpp",
+          "language": "cpp",
+          "preflight": {
+            "op": "doctor",
+            "language": "cpp"
+          },
+          "passed": true
+        },
+        {
+          "id": 2,
+          "kind": "source",
+          "expected": "csharp",
+          "single": "csharp",
+          "group": "csharp",
+          "language": "csharp",
+          "preflight": {
+            "op": "doctor",
+            "language": "csharp"
+          },
+          "passed": true
+        },
+        {
+          "id": 3,
+          "kind": "source",
+          "expected": "rust",
+          "single": "rust",
+          "group": "rust",
+          "language": "rust",
+          "preflight": {
+            "op": "doctor",
+            "language": "rust"
+          },
+          "passed": true
+        },
+        {
+          "id": 4,
+          "kind": "source",
+          "expected": "lua",
+          "single": "lua",
+          "group": "lua",
+          "language": "lua",
+          "preflight": {
+            "op": "doctor",
+            "language": "lua"
+          },
+          "passed": true
+        },
+        {
+          "id": 5,
+          "kind": "source",
+          "expected": "julia",
+          "single": "julia",
+          "group": "julia",
+          "language": "julia",
+          "preflight": {
+            "op": "doctor",
+            "language": "julia"
+          },
+          "passed": true
+        },
+        {
+          "id": 6,
+          "kind": "source",
+          "expected": "r",
+          "single": "r",
+          "group": "r",
+          "language": "r",
+          "preflight": {
+            "op": "doctor",
+            "language": "r"
+          },
+          "passed": true
+        },
+        {
+          "id": 7,
+          "kind": "source",
+          "expected": "wasm",
+          "single": "wasm",
+          "group": "wasm",
+          "language": "wasm",
+          "preflight": {
+            "op": "doctor",
+            "language": "wasm"
+          },
+          "passed": true
+        },
+        {
+          "id": 8,
+          "kind": "source",
+          "expected": "octave",
+          "single": "octave",
+          "group": "octave",
+          "language": "octave",
+          "preflight": {
+            "op": "doctor",
+            "language": "octave"
+          },
+          "passed": true
+        },
+        {
+          "id": 9,
+          "kind": "source",
+          "expected": "matlab",
+          "single": "matlab",
+          "group": "matlab",
+          "language": "matlab",
+          "preflight": {
+            "op": "doctor",
+            "language": "matlab"
+          },
+          "passed": true
+        },
+        {
+          "id": 10,
+          "kind": "source",
+          "expected": "query",
+          "single": "query",
+          "group": "query",
+          "passed": true
+        },
+        {
+          "id": 11,
+          "kind": "source",
+          "expected": "rust",
+          "single": "rust",
+          "group": "rust",
+          "language": "rust",
+          "preflight": {
+            "op": "doctor",
+            "language": "rust"
+          },
+          "passed": true
+        },
+        {
+          "id": 12,
+          "kind": "source",
+          "expected": "r",
+          "single": "r",
+          "group": "r",
+          "language": "r",
+          "preflight": {
+            "op": "doctor",
+            "language": "r"
+          },
+          "passed": true
+        },
+        {
+          "id": 13,
+          "kind": "source",
+          "expected": "csharp",
+          "single": "csharp",
+          "group": "csharp",
+          "language": "csharp",
+          "preflight": {
+            "op": "doctor",
+            "language": "csharp"
+          },
+          "passed": true
+        },
+        {
+          "id": 14,
+          "kind": "source",
+          "expected": "cpp",
+          "single": "cpp",
+          "group": "cpp",
+          "language": "cpp",
+          "preflight": {
+            "op": "doctor",
+            "language": "cpp"
+          },
+          "passed": true
+        },
+        {
+          "id": 15,
+          "kind": "source",
+          "expected": "lua",
+          "single": "lua",
+          "group": "lua",
+          "language": "lua",
+          "preflight": {
+            "op": "doctor",
+            "language": "lua"
+          },
+          "passed": true
+        },
+        {
+          "id": 16,
+          "kind": "source",
+          "expected": "julia",
+          "single": "julia",
+          "group": "julia",
+          "language": "julia",
+          "preflight": {
+            "op": "doctor",
+            "language": "julia"
+          },
+          "passed": true
+        },
+        {
+          "id": 17,
+          "kind": "source",
+          "expected": "wasm",
+          "single": "wasm",
+          "group": "wasm",
+          "language": "wasm",
+          "preflight": {
+            "op": "doctor",
+            "language": "wasm"
+          },
+          "passed": true
+        },
+        {
+          "id": 18,
+          "kind": "source",
+          "expected": "octave",
+          "single": "octave",
+          "group": "octave",
+          "language": "octave",
+          "preflight": {
+            "op": "doctor",
+            "language": "octave"
+          },
+          "passed": true
+        },
+        {
+          "id": 19,
+          "kind": "source",
+          "expected": "matlab",
+          "single": "matlab",
+          "group": "matlab",
+          "language": "matlab",
+          "preflight": {
+            "op": "doctor",
+            "language": "matlab"
+          },
+          "passed": true
+        },
+        {
+          "id": 20,
+          "kind": "source",
+          "expected": "query",
+          "single": "query",
+          "group": "query",
+          "passed": true
+        },
+        {
+          "id": 21,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 22,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 23,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 24,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 25,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 26,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": "language",
+          "group": "language",
+          "passed": true
+        },
+        {
+          "id": 27,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 28,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 29,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 30,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 31,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 32,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 33,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 34,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": "script_path",
+          "group": "script_path",
+          "passed": true
+        },
+        {
+          "id": 35,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 36,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 37,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 38,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 39,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 40,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 41,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": "python",
+          "group": "python",
+          "language": "python",
+          "passed": true
+        },
+        {
+          "id": 42,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 43,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": "papaparse",
+          "group": "papaparse",
+          "language": "node",
+          "passed": true
+        },
+        {
+          "id": 44,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": "node",
+          "group": "node",
+          "language": "node",
+          "passed": true
+        },
+        {
+          "id": 45,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 46,
+          "kind": "method",
+          "expected": "scipy",
+          "single": "scipy",
+          "group": "scipy",
+          "language": "python",
+          "passed": true
+        },
+        {
+          "id": 47,
+          "kind": "method",
+          "expected": "scipy",
+          "single": "scipy",
+          "group": "scipy",
+          "language": "python",
+          "passed": true
+        },
+        {
+          "id": 48,
+          "kind": "method",
+          "expected": "scipy",
+          "single": "scipy",
+          "group": "scipy",
+          "language": "python",
+          "passed": true
+        },
+        {
+          "id": 49,
+          "kind": "method",
+          "expected": "scipy",
+          "single": "scipy",
+          "group": "scipy",
+          "language": "python",
+          "passed": true
+        },
+        {
+          "id": 50,
+          "kind": "method",
+          "expected": "scipy",
+          "single": "scipy",
+          "group": "scipy",
+          "language": "python",
+          "passed": true
+        },
+        {
+          "id": 51,
+          "kind": "method",
+          "expected": "scipy",
+          "single": "scipy",
+          "group": "scipy",
+          "language": "python",
+          "passed": true
+        },
+        {
+          "id": 52,
+          "kind": "method",
+          "expected": "scipy",
+          "single": "scipy",
+          "group": "scipy",
+          "language": "python",
+          "passed": true
+        },
+        {
+          "id": 53,
+          "kind": "method",
+          "expected": "scipy",
+          "single": "scipy",
+          "group": "scipy",
+          "language": "python",
+          "passed": true
+        },
+        {
+          "id": 54,
+          "kind": "method",
+          "expected": "numpy",
+          "single": "numpy",
+          "group": "numpy",
+          "language": "python",
+          "passed": true
+        },
+        {
+          "id": 55,
+          "kind": "method",
+          "expected": "numpy",
+          "single": "numpy",
+          "group": "numpy",
+          "language": "python",
+          "passed": true
+        },
+        {
+          "id": 56,
+          "kind": "method",
+          "expected": "numpy",
+          "single": "numpy",
+          "group": "numpy",
+          "language": "python",
+          "passed": true
+        },
+        {
+          "id": 57,
+          "kind": "method",
+          "expected": "simple-statistics",
+          "single": "simple-statistics",
+          "group": "simple-statistics",
+          "language": "bun",
+          "passed": true
+        },
+        {
+          "id": 58,
+          "kind": "method",
+          "expected": "simple-statistics",
+          "single": "simple-statistics",
+          "group": "simple-statistics",
+          "language": "node",
+          "passed": true
+        },
+        {
+          "id": 59,
+          "kind": "method",
+          "expected": "simple-statistics",
+          "single": "simple-statistics",
+          "group": "simple-statistics",
+          "language": "node",
+          "passed": true
+        },
+        {
+          "id": 60,
+          "kind": "method",
+          "expected": "simple-statistics",
+          "single": "simple-statistics",
+          "group": "simple-statistics",
+          "language": "bun",
+          "passed": true
+        },
+        {
+          "id": 61,
+          "kind": "method",
+          "expected": "d3-array",
+          "single": "d3-array",
+          "group": "d3-array",
+          "language": "node",
+          "passed": true
+        },
+        {
+          "id": 62,
+          "kind": "method",
+          "expected": "d3-array",
+          "single": "d3-array",
+          "group": "d3-array",
+          "language": "bun",
+          "passed": true
+        },
+        {
+          "id": 63,
+          "kind": "method",
+          "expected": "semver",
+          "single": "semver",
+          "group": "semver",
+          "language": "node",
+          "passed": true
+        },
+        {
+          "id": 64,
+          "kind": "method",
+          "expected": "PSScriptAnalyzer",
+          "single": "PSScriptAnalyzer",
+          "group": "PSScriptAnalyzer",
+          "language": "powershell",
+          "passed": true
+        },
+        {
+          "id": 65,
+          "kind": "method",
+          "expected": "ImportExcel",
+          "single": "ImportExcel",
+          "group": "ImportExcel",
+          "language": "powershell",
+          "passed": true
+        },
+        {
+          "id": 66,
+          "kind": "method",
+          "expected": "checkpoint.get",
+          "single": "checkpoint.get",
+          "group": "checkpoint.get",
+          "passed": true
+        },
+        {
+          "id": 67,
+          "kind": "method",
+          "expected": "object.list",
+          "single": "object.list",
+          "group": "object.list",
+          "passed": true
+        },
+        {
+          "id": 68,
+          "kind": "method",
+          "expected": "profile",
+          "single": "profile",
+          "group": "profile",
+          "passed": true
+        },
+        {
+          "id": 69,
+          "kind": "method",
+          "expected": "profile",
+          "single": "profile",
+          "group": "profile",
+          "passed": true
+        },
+        {
+          "id": 70,
+          "kind": "method",
+          "expected": "!object.list",
+          "single": "python",
+          "group": "python",
+          "language": "python",
+          "passed": true
+        },
+        {
+          "id": 71,
+          "kind": "method",
+          "expected": "!checkpoint.get",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 72,
+          "kind": "method",
+          "expected": "!scipy",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 73,
+          "kind": "method",
+          "expected": "!scipy",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 74,
+          "kind": "method",
+          "expected": "!scipy",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 75,
+          "kind": "method",
+          "expected": "!scipy",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 76,
+          "kind": "method",
+          "expected": "!numpy",
+          "single": "node",
+          "group": "node",
+          "language": "node",
+          "passed": true
+        },
+        {
+          "id": 77,
+          "kind": "method",
+          "expected": "!simple-statistics",
+          "single": "bun",
+          "group": "bun",
+          "language": "bun",
+          "passed": true
+        },
+        {
+          "id": 78,
+          "kind": "method",
+          "expected": "!scipy",
+          "single": "bun",
+          "group": "bun",
+          "language": "bun",
+          "passed": true
+        },
+        {
+          "id": 79,
+          "kind": "method",
+          "expected": "!scipy",
+          "single": "node",
+          "group": "node",
+          "language": "node",
+          "passed": true
+        },
+        {
+          "id": 80,
+          "kind": "method",
+          "expected": "!numpy",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 81,
+          "kind": "method",
+          "expected": "!scipy",
+          "single": null,
+          "group": null,
+          "passed": true
+        }
+      ]
+    },
+    "additional": {
+      "queries": "9d30b9ffaf3677c65660006fdc5327172dd18115252396d1361c56ca75d6ca17",
+      "old": [
+        {
+          "id": 0,
+          "kind": "source",
+          "expected": "c",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 1,
+          "kind": "source",
+          "expected": "cpp",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 2,
+          "kind": "source",
+          "expected": "csharp",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 3,
+          "kind": "source",
+          "expected": "rust",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 4,
+          "kind": "source",
+          "expected": "r",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 5,
+          "kind": "source",
+          "expected": "julia",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 6,
+          "kind": "source",
+          "expected": "lua",
+          "single": "script_path",
+          "group": "script_path",
+          "passed": false
+        },
+        {
+          "id": 7,
+          "kind": "source",
+          "expected": "matlab",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 8,
+          "kind": "source",
+          "expected": "octave",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 9,
+          "kind": "source",
+          "expected": "wasm",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 10,
+          "kind": "source",
+          "expected": "query",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 11,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 12,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 13,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 14,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 15,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 16,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 17,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 18,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": "script_path",
+          "group": "script_path",
+          "passed": true
+        },
+        {
+          "id": 19,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 20,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": "powershell",
+          "group": "powershell",
+          "language": "powershell",
+          "passed": true
+        },
+        {
+          "id": 21,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 22,
+          "kind": "method",
+          "expected": "scipy",
+          "single": null,
+          "group": null,
+          "passed": false
+        },
+        {
+          "id": 23,
+          "kind": "method",
+          "expected": "numpy",
+          "single": "profile",
+          "group": "profile",
+          "passed": false
+        },
+        {
+          "id": 24,
+          "kind": "method",
+          "expected": "simple-statistics",
+          "single": "bun",
+          "group": "bun",
+          "language": "bun",
+          "passed": false
+        },
+        {
+          "id": 25,
+          "kind": "method",
+          "expected": "d3-array",
+          "single": "bun",
+          "group": "bun",
+          "language": "bun",
+          "passed": false
+        },
+        {
+          "id": 26,
+          "kind": "method",
+          "expected": "checkpoint.get",
+          "single": "checkpoint.get",
+          "group": "checkpoint.get",
+          "passed": true
+        },
+        {
+          "id": 27,
+          "kind": "method",
+          "expected": "object.list",
+          "single": "object.list",
+          "group": "object.list",
+          "passed": true
+        },
+        {
+          "id": 28,
+          "kind": "method",
+          "expected": "!scipy",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 29,
+          "kind": "method",
+          "expected": "!numpy",
+          "single": "python",
+          "group": "python",
+          "language": "python",
+          "passed": true
+        },
+        {
+          "id": 30,
+          "kind": "method",
+          "expected": "!scipy",
+          "single": "node",
+          "group": "node",
+          "language": "node",
+          "passed": true
+        },
+        {
+          "id": 31,
+          "kind": "method",
+          "expected": "!d3-array",
+          "single": "bun",
+          "group": "bun",
+          "language": "bun",
+          "passed": true
+        },
+        {
+          "id": 32,
+          "kind": "method",
+          "expected": "!object.list",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 33,
+          "kind": "method",
+          "expected": "!scipy",
+          "single": "node",
+          "group": "node",
+          "language": "node",
+          "passed": true
+        }
+      ],
+      "new": [
+        {
+          "id": 0,
+          "kind": "source",
+          "expected": "c",
+          "single": "c",
+          "group": "c",
+          "language": "c",
+          "preflight": {
+            "op": "doctor",
+            "language": "c"
+          },
+          "passed": true
+        },
+        {
+          "id": 1,
+          "kind": "source",
+          "expected": "cpp",
+          "single": "cpp",
+          "group": "cpp",
+          "language": "cpp",
+          "preflight": {
+            "op": "doctor",
+            "language": "cpp"
+          },
+          "passed": true
+        },
+        {
+          "id": 2,
+          "kind": "source",
+          "expected": "csharp",
+          "single": "csharp",
+          "group": "csharp",
+          "language": "csharp",
+          "preflight": {
+            "op": "doctor",
+            "language": "csharp"
+          },
+          "passed": true
+        },
+        {
+          "id": 3,
+          "kind": "source",
+          "expected": "rust",
+          "single": "rust",
+          "group": "rust",
+          "language": "rust",
+          "preflight": {
+            "op": "doctor",
+            "language": "rust"
+          },
+          "passed": true
+        },
+        {
+          "id": 4,
+          "kind": "source",
+          "expected": "r",
+          "single": "r",
+          "group": "r",
+          "language": "r",
+          "preflight": {
+            "op": "doctor",
+            "language": "r"
+          },
+          "passed": true
+        },
+        {
+          "id": 5,
+          "kind": "source",
+          "expected": "julia",
+          "single": "julia",
+          "group": "julia",
+          "language": "julia",
+          "preflight": {
+            "op": "doctor",
+            "language": "julia"
+          },
+          "passed": true
+        },
+        {
+          "id": 6,
+          "kind": "source",
+          "expected": "lua",
+          "single": "lua",
+          "group": "lua",
+          "language": "lua",
+          "preflight": {
+            "op": "doctor",
+            "language": "lua"
+          },
+          "passed": true
+        },
+        {
+          "id": 7,
+          "kind": "source",
+          "expected": "matlab",
+          "single": "matlab",
+          "group": "matlab",
+          "language": "matlab",
+          "preflight": {
+            "op": "doctor",
+            "language": "matlab"
+          },
+          "passed": true
+        },
+        {
+          "id": 8,
+          "kind": "source",
+          "expected": "octave",
+          "single": "octave",
+          "group": "octave",
+          "language": "octave",
+          "preflight": {
+            "op": "doctor",
+            "language": "octave"
+          },
+          "passed": true
+        },
+        {
+          "id": 9,
+          "kind": "source",
+          "expected": "wasm",
+          "single": "wasm",
+          "group": "wasm",
+          "language": "wasm",
+          "preflight": {
+            "op": "doctor",
+            "language": "wasm"
+          },
+          "passed": true
+        },
+        {
+          "id": 10,
+          "kind": "source",
+          "expected": "query",
+          "single": "query",
+          "group": "query",
+          "passed": true
+        },
+        {
+          "id": 11,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 12,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 13,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 14,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 15,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 16,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 17,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 18,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": "script_path",
+          "group": "script_path",
+          "passed": true
+        },
+        {
+          "id": 19,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 20,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": "powershell",
+          "group": "powershell",
+          "language": "powershell",
+          "passed": true
+        },
+        {
+          "id": 21,
+          "kind": "ambiguous",
+          "expected": "abstain",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 22,
+          "kind": "method",
+          "expected": "scipy",
+          "single": "scipy",
+          "group": "scipy",
+          "language": "python",
+          "passed": true
+        },
+        {
+          "id": 23,
+          "kind": "method",
+          "expected": "numpy",
+          "single": "numpy",
+          "group": "numpy",
+          "language": "python",
+          "passed": true
+        },
+        {
+          "id": 24,
+          "kind": "method",
+          "expected": "simple-statistics",
+          "single": "simple-statistics",
+          "group": "simple-statistics",
+          "language": "bun",
+          "passed": true
+        },
+        {
+          "id": 25,
+          "kind": "method",
+          "expected": "d3-array",
+          "single": "d3-array",
+          "group": "d3-array",
+          "language": "bun",
+          "passed": true
+        },
+        {
+          "id": 26,
+          "kind": "method",
+          "expected": "checkpoint.get",
+          "single": "checkpoint.get",
+          "group": "checkpoint.get",
+          "passed": true
+        },
+        {
+          "id": 27,
+          "kind": "method",
+          "expected": "object.list",
+          "single": "object.list",
+          "group": "object.list",
+          "passed": true
+        },
+        {
+          "id": 28,
+          "kind": "method",
+          "expected": "!scipy",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 29,
+          "kind": "method",
+          "expected": "!numpy",
+          "single": "python",
+          "group": "python",
+          "language": "python",
+          "passed": true
+        },
+        {
+          "id": 30,
+          "kind": "method",
+          "expected": "!scipy",
+          "single": "node",
+          "group": "node",
+          "language": "node",
+          "passed": true
+        },
+        {
+          "id": 31,
+          "kind": "method",
+          "expected": "!d3-array",
+          "single": "bun",
+          "group": "bun",
+          "language": "bun",
+          "passed": true
+        },
+        {
+          "id": 32,
+          "kind": "method",
+          "expected": "!object.list",
+          "single": null,
+          "group": null,
+          "passed": true
+        },
+        {
+          "id": 33,
+          "kind": "method",
+          "expected": "!scipy",
+          "single": "node",
+          "group": "node",
+          "language": "node",
+          "passed": true
+        }
+      ]
+    }
+  }
+}

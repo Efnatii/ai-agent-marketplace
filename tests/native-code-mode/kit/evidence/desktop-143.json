@@ -1,0 +1,1503 @@
+{
+ "inventory": "72c24ecacf2e46e9b05fcb61a997c05d82d21a4ed2c34d418855cbc7a23c69fd",
+ "app": "9429026a913953932e3446741fba7ff0ea4337c401eda795699ef2996e349474",
+ "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+ "scale": 1.25,
+ "desktop": "Win+Tab",
+ "isolated": true,
+ "focusKept": true,
+ "controls": {
+  "history-view-base": {
+   "source": "2ce52312e05ad52e822ea4a6e2ae277149cd3bd056b18c0bf24e478de985ca8a",
+   "image": "488ec75e2ea86e5767ce23d49296b6382414475208d8d9a359927dcfacff0462",
+   "size": [
+    1600,
+    830
+   ],
+   "frame": "history-view-base",
+   "visible": 1,
+   "connected": 1,
+   "mounted": 1,
+   "overflow": 0,
+   "switched": false,
+   "tabs": 35,
+   "height": 215,
+   "changes": [
+    [
+     0,
+     []
+    ],
+    [
+     3052,
+     [
+      200
+     ]
+    ],
+    [
+     4257,
+     [
+      215
+     ]
+    ]
+   ]
+  },
+  "legacy-view-start": {
+   "source": "8aec77bff5584109ee6357da4f327b7f91c290f2cfbdd8bd3c7e7f405a86a2f9",
+   "image": "86a2669e3fb262e3316c4ef82db42b8b8c534a830470282e0e892cd1a532df1d",
+   "size": [
+    1600,
+    830
+   ],
+   "frame": "legacy-view-start",
+   "visible": 1,
+   "connected": 2,
+   "mounted": 1,
+   "overflow": 0,
+   "switched": false,
+   "tabs": 2,
+   "height": 271,
+   "changes": [
+    [
+     0,
+     [
+      215
+     ]
+    ],
+    [
+     275,
+     []
+    ],
+    [
+     997,
+     [
+      200
+     ]
+    ],
+    [
+     1303,
+     [
+      271
+     ]
+    ]
+   ]
+  },
+  "batch-view-start": {
+   "source": "ae7c72baa00519a195c462de1f3e0ce8401e6a86643e3454179882b3b86c82b4",
+   "image": "a65eb7f4bab3a0f1b5c4270ec7750ab7d22d6124af4bf11c2e42f9ea5e1aaac6",
+   "size": [
+    1600,
+    830
+   ],
+   "frame": "batch-view-start",
+   "visible": 1,
+   "connected": 3,
+   "mounted": 1,
+   "overflow": 0,
+   "switched": false,
+   "tabs": 5,
+   "height": 252,
+   "changes": [
+    [
+     0,
+     [
+      271
+     ]
+    ],
+    [
+     172,
+     []
+    ],
+    [
+     604,
+     [
+      200
+     ]
+    ],
+    [
+     849,
+     [
+      252
+     ]
+    ]
+   ]
+  },
+  "timeout-view-start": {
+   "source": "dc6db6c4fb36852f7168c279fbcc5d659eedee4d073fbfd7b6122c80754bdd11",
+   "image": "9457a1a0e4ff0b5c004cc450c66c7ea26727ec8a8f57bf22851d95d8c51f392a",
+   "size": [
+    1600,
+    830
+   ],
+   "frame": "timeout-view-start",
+   "visible": 1,
+   "connected": 4,
+   "mounted": 1,
+   "overflow": 0,
+   "switched": false,
+   "tabs": 4,
+   "height": 327,
+   "changes": [
+    [
+     0,
+     [
+      252
+     ]
+    ],
+    [
+     284,
+     []
+    ],
+    [
+     1078,
+     [
+      200
+     ]
+    ],
+    [
+     1385,
+     [
+      327
+     ]
+    ]
+   ]
+  },
+  "problem-view-start": {
+   "source": "fc36d140280e98393477e98480756a3c81f1f86ca029457d5629dc1a501f210e",
+   "image": "46cacc206c3aa8775b9522be17b357092a0bd6efcbc28331d280d3a66b13972b",
+   "size": [
+    1600,
+    830
+   ],
+   "frame": "problem-view-start",
+   "visible": 0,
+   "connected": 4,
+   "mounted": 0,
+   "overflow": null,
+   "switched": false,
+   "tabs": 0,
+   "height": null,
+   "changes": [
+    [
+     1,
+     [
+      327
+     ]
+    ],
+    [
+     297,
+     []
+    ]
+   ]
+  },
+  "empty-view-start": {
+   "source": "988d178ea6a089ea30f697658affabc9dec68bc8b26b294040f629c7ca9235d0",
+   "image": "ece91052dfaffeca5801f66658587265dfb47909fe6f4c92c179ab0a5f8e16d6",
+   "size": [
+    1600,
+    830
+   ],
+   "frame": "empty-view-start",
+   "visible": 1,
+   "connected": 5,
+   "mounted": 1,
+   "overflow": 0,
+   "switched": false,
+   "tabs": 2,
+   "height": 215,
+   "changes": [
+    [
+     1,
+     []
+    ],
+    [
+     1387,
+     [
+      200
+     ]
+    ],
+    [
+     1784,
+     [
+      215
+     ]
+    ]
+   ]
+  },
+  "table-view-start": {
+   "source": "3fd291a52b9d537604a7380c1649c0f105c78d99c6ce634ef3d8ed93cbdc5b51",
+   "image": "ca7760a280161d4e4532e6b6e0b99f4a068e182150fe9c405e452eaf1f2b0376",
+   "size": [
+    1600,
+    830
+   ],
+   "frame": "table-view-start",
+   "visible": 1,
+   "connected": 6,
+   "mounted": 1,
+   "overflow": 0,
+   "switched": false,
+   "tabs": 2,
+   "height": 512,
+   "changes": [
+    [
+     1,
+     [
+      215
+     ]
+    ],
+    [
+     364,
+     []
+    ],
+    [
+     1336,
+     [
+      200
+     ]
+    ],
+    [
+     1667,
+     [
+      512
+     ]
+    ]
+   ]
+  },
+  "raw-view-start": {
+   "source": "e9e83f14ceca84df6e16f7fdf0b7d2f11bde9ee113714da427c5856f19580c54",
+   "image": "d49b10c5ba274b002c7e5d8f4f7af13c1d17606275eea6700065092b09c4fd97",
+   "size": [
+    1600,
+    830
+   ],
+   "frame": "raw-view-start",
+   "visible": 1,
+   "connected": 7,
+   "mounted": 1,
+   "overflow": 0,
+   "switched": false,
+   "tabs": 5,
+   "height": 234,
+   "changes": [
+    [
+     1,
+     [
+      512
+     ]
+    ],
+    [
+     341,
+     []
+    ],
+    [
+     1185,
+     [
+      200
+     ]
+    ],
+    [
+     1514,
+     [
+      234
+     ]
+    ]
+   ]
+  },
+  "title-view-start": {
+   "source": "4e5a5f9c151efd8e94a716a5559571f315a0200a737631814800d36ec5086584",
+   "image": "8a3102c56451d91fc950565e1771fa7b3c929ef4d889928882a9495931057465",
+   "size": [
+    1600,
+    830
+   ],
+   "frame": "title-view-start",
+   "visible": 1,
+   "connected": 8,
+   "mounted": 1,
+   "overflow": 0,
+   "switched": false,
+   "tabs": 6,
+   "height": 271,
+   "changes": [
+    [
+     1,
+     [
+      234
+     ]
+    ],
+    [
+     360,
+     []
+    ],
+    [
+     1217,
+     [
+      200
+     ]
+    ],
+    [
+     1517,
+     [
+      271
+     ]
+    ]
+   ]
+  },
+  "recovery-view-start": {
+   "source": "2aca4d244d087f0048654d0da1cf21c1184b457ea6fa632559d5ae68948f9103",
+   "image": "b86ccec08e430db83c33469fd7eaf735939f9d91da240a39a4684a036c9afa1b",
+   "size": [
+    1600,
+    830
+   ],
+   "frame": "recovery-view-start",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 1,
+   "overflow": 0,
+   "switched": false,
+   "tabs": 2,
+   "height": 279,
+   "changes": [
+    [
+     1,
+     [
+      271
+     ]
+    ],
+    [
+     272,
+     []
+    ],
+    [
+     969,
+     [
+      200
+     ]
+    ],
+    [
+     1244,
+     [
+      279
+     ]
+    ]
+   ]
+  },
+  "unnamed-view-start": {
+   "source": "f50dbc780018a8c78a97fd1922871fa7594bbcd23636d79458011f29f1522a3c",
+   "image": "44189091388b8b7eebfd5c618bd56ceff2bf0be887ea231b23ea72978e1095ac",
+   "size": [
+    1600,
+    830
+   ],
+   "frame": "unnamed-view-start",
+   "visible": 0,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": null,
+   "switched": false,
+   "tabs": 0,
+   "height": null,
+   "changes": [
+    [
+     0,
+     [
+      279
+     ]
+    ],
+    [
+     296,
+     []
+    ]
+   ]
+  },
+  "named-view-start": {
+   "source": "28126f487167b720074d0b6ee63489e208b6319dfa7ddf81b513b2c97ef886d6",
+   "image": "f86f555e23c702e8d40957f726a3186abd65c0936e6c8c6e7939cbad61992102",
+   "size": [
+    1600,
+    830
+   ],
+   "frame": "named-view-start",
+   "visible": 0,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": null,
+   "switched": false,
+   "tabs": 0,
+   "height": null,
+   "changes": [
+    [
+     0,
+     []
+    ]
+   ]
+  },
+  "named-tools-named": {
+   "source": "ef08083cab787e51a0240cbcea51aa380ce5a1f137f4a9d7da1f309783d03eaf",
+   "image": "bd87b91a08ca51e18aeeee742346eb590aea6ee86633e28c624c4debb5be8ea2",
+   "size": [
+    1600,
+    830
+   ],
+   "frame": "named-tools-named",
+   "visible": 0,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": null,
+   "switched": false,
+   "tabs": 0,
+   "height": null,
+   "changes": [
+    [
+     0,
+     []
+    ]
+   ]
+  },
+  "unnamed-tools-untitled": {
+   "source": "354ca74674bda91c0c07025fc1e367fa5d028e4aa2fa5373d4dd196e662e2f27",
+   "image": "1fee8595a3856be6cadd04608dc849086f0b8c15ccf8d47893f5a3730d31689e",
+   "size": [
+    1600,
+    830
+   ],
+   "frame": "unnamed-tools-untitled",
+   "visible": 0,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": null,
+   "switched": false,
+   "tabs": 0,
+   "height": null,
+   "changes": [
+    [
+     0,
+     []
+    ]
+   ]
+  },
+  "problem-err-open": {
+   "source": "f15f04bcfc98b02d26291456f4344baa6c9e03f397ad6e93302d48f18844d01a",
+   "image": "f22cb5579dc4b82e826053641fe0c9258bf3611355cbc0a7e5bd8a6da4bfcd8a",
+   "size": [
+    1600,
+    830
+   ],
+   "frame": "problem-err-open",
+   "visible": 0,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": null,
+   "switched": false,
+   "tabs": 0,
+   "height": null,
+   "changes": [
+    [
+     0,
+     []
+    ]
+   ]
+  },
+  "history-view-two": {
+   "source": "17014bddd5df42b44e1bd13edd59cf67bf266ea6f9576814858ef9d9bbb8d3d3",
+   "image": "663cb3fb0cf23a07e6bbef988082db88a3036f38a28b2abb4e3d4137b00dffa7",
+   "size": [
+    1600,
+    830
+   ],
+   "frame": "history-view-two",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": false,
+   "tabs": 35,
+   "height": 215,
+   "changes": [
+    [
+     0,
+     []
+    ],
+    [
+     307,
+     [
+      215
+     ]
+    ]
+   ]
+  },
+  "history-repeat-one": {
+   "source": "b4826627a4bbd6215d32f5f09b21a72e5490625543e5fd8490e9a7750445a3dc",
+   "image": "0c7df118b0a3811b474fba92b654e35bae40c30de06d2b16cad8998074f1f4b4",
+   "size": [
+    1600,
+    830
+   ],
+   "frame": "history-repeat-one",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": false,
+   "tabs": 35,
+   "height": 215,
+   "changes": [
+    [
+     0,
+     [
+      215
+     ]
+    ]
+   ]
+  },
+  "history-repeat-two": {
+   "source": "c599a9dcaff80c77c2466ee2376395a629781563da16e71841e37430d307123d",
+   "image": "0c7df118b0a3811b474fba92b654e35bae40c30de06d2b16cad8998074f1f4b4",
+   "size": [
+    1600,
+    830
+   ],
+   "frame": "history-repeat-two",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": false,
+   "tabs": 35,
+   "height": 215,
+   "changes": [
+    [
+     0,
+     [
+      215
+     ]
+    ]
+   ]
+  },
+  "table-next-more": {
+   "source": "8df339d8a3a6e65842a24eb97f30f972bce9d800f811f3cf2ce33cf347b00f02",
+   "image": "60c5bc0530bac587249856870760220954791e3d5dec71fab9bd5f01e7072b90",
+   "size": [
+    1600,
+    830
+   ],
+   "frame": "table-next-more",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": true,
+   "tabs": 2,
+   "height": 512,
+   "changes": [
+    [
+     0,
+     [
+      512
+     ]
+    ]
+   ]
+  },
+  "table-byquantity-sort": {
+   "source": "92fd88d9907f3656a852f27ff68c707f31dc1a4fa515c06ae7a1d13d4362cd64",
+   "image": "0495e96e24c8bbd91fc4b3a5c14f0102f36bc81d9448f1981e3d9014980bbb57",
+   "size": [
+    1600,
+    830
+   ],
+   "frame": "table-byquantity-sort",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": true,
+   "tabs": 2,
+   "height": 512,
+   "changes": [
+    [
+     1,
+     [
+      512
+     ]
+    ]
+   ]
+  },
+  "batch-tab0-parent": {
+   "source": "f93cf5f41d3e01503ee178753a6773937865a1a019434c533cc44ea9aac3eef4",
+   "image": "70af3866fd764df05d4946aab81f621a672edb7bc8339ddc7e3e6fc7292beaae",
+   "size": [
+    1600,
+    830
+   ],
+   "frame": "batch-tab0-parent",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": true,
+   "tabs": 5,
+   "height": 578,
+   "changes": [
+    [
+     0,
+     [
+      234
+     ]
+    ],
+    [
+     45,
+     [
+      92
+     ]
+    ],
+    [
+     108,
+     [
+      578
+     ]
+    ]
+   ]
+  },
+  "batch-tab1-python": {
+   "source": "2abe6fbdc4d9b69855c1f49fca38731fdb4e5550dd47d8e4d636fd868ffb1cc7",
+   "image": "a65eb7f4bab3a0f1b5c4270ec7750ab7d22d6124af4bf11c2e42f9ea5e1aaac6",
+   "size": [
+    1600,
+    830
+   ],
+   "frame": "batch-tab1-python",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": true,
+   "tabs": 5,
+   "height": 252,
+   "changes": [
+    [
+     0,
+     [
+      252
+     ]
+    ]
+   ],
+   "language": "javascript",
+   "checkedResult": "QF1, QF2"
+  },
+  "batch-tab2-second": {
+   "source": "fcdea45b835e5f461d20083fc89b093ce2c97bacb1d8533f39245894590cdd34",
+   "image": "8d8314ef06ddbf83ff601715f22199494a0bc0eebc43aef0d5d9230c9f2fb84a",
+   "size": [
+    1600,
+    830
+   ],
+   "frame": "batch-tab2-second",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": true,
+   "tabs": 5,
+   "height": 234,
+   "changes": [
+    [
+     0,
+     [
+      252
+     ]
+    ],
+    [
+     83,
+     [
+      234
+     ]
+    ]
+   ],
+   "language": "powershell",
+   "checkedResult": "Э7"
+  },
+  "batch-tab3-third": {
+   "source": "e4d247357a7b655c9752ac6413903776a7f60280b5a374f01fa99a205d968406",
+   "image": "631d0b059cca3428ee4adea53c33eb76a8cf2e5b2235f983d0a3a1a3a71a42ab",
+   "size": [
+    1600,
+    830
+   ],
+   "frame": "batch-tab3-third",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": true,
+   "tabs": 5,
+   "height": 234,
+   "changes": [
+    [
+     0,
+     [
+      234
+     ]
+    ]
+   ],
+   "language": "python",
+   "checkedResult": "AB"
+  },
+  "batch-tab4-fourth": {
+   "source": "c9da6b79eb580a048f5c8be12ae330663a51bb2d31309cafbacd348901541cfa",
+   "image": "7132142ba4653fe6a624649d1969519dc1d43bf6784aa08b51e56fd71f571626",
+   "size": [
+    1600,
+    830
+   ],
+   "frame": "batch-tab4-fourth",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": true,
+   "tabs": 5,
+   "height": 234,
+   "changes": [
+    [
+     1,
+     [
+      234
+     ]
+    ]
+   ],
+   "language": "typescript",
+   "checkedResult": "11"
+  },
+  "timeout-tab2-wait": {
+   "source": "bcb0cc5fe2d172a487ecac1ac94753595258ae92039de8aebd3953e99d3dab30",
+   "image": "9457a1a0e4ff0b5c004cc450c66c7ea26727ec8a8f57bf22851d95d8c51f392a",
+   "size": [
+    1600,
+    830
+   ],
+   "frame": "timeout-tab2-wait",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": true,
+   "tabs": 4,
+   "height": 327,
+   "changes": [
+    [
+     0,
+     [
+      327
+     ]
+    ]
+   ]
+  },
+  "timeout-tab3-read": {
+   "source": "99663b46e8a15c02201cca9ce675cc5aadee5a0c5222d60baa82ad4b26e74085",
+   "image": "9c3279316e8139b6980a401df1f41c6177e59679cea2922baba7e3795a867995",
+   "size": [
+    1600,
+    830
+   ],
+   "frame": "timeout-tab3-read",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": true,
+   "tabs": 4,
+   "height": 110,
+   "changes": [
+    [
+     0,
+     [
+      327
+     ]
+    ],
+    [
+     75,
+     [
+      92
+     ]
+    ],
+    [
+     110,
+     [
+      110
+     ]
+    ]
+   ]
+  },
+  "timeout-expand-page": {
+   "source": "bab0df10c26184d7cae253618a9a2527068b7352761b7617f7d034848541d077",
+   "image": "c25bd8df308b58b773354c08cf429914cf0f396f5dca47d8a448558c763fc8fc",
+   "size": [
+    1600,
+    830
+   ],
+   "frame": "timeout-expand-page",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": true,
+   "tabs": 4,
+   "height": 374,
+   "changes": [
+    [
+     0,
+     [
+      110
+     ]
+    ],
+    [
+     76,
+     [
+      123
+     ]
+    ],
+    [
+     113,
+     [
+      373
+     ]
+    ]
+   ]
+  },
+  "timeout-fold-parent": {
+   "source": "5829a29da524be792b1cb3f61937619eae105cbb2be567c5fd04b7d8141bcd30",
+   "image": "8e2f1ddb2b9ce8f7de92efbe8b18dfe1b7731db9751528e97d8de833cdb008f7",
+   "size": [
+    1600,
+    830
+   ],
+   "frame": "timeout-fold-confirm",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": true,
+   "tabs": 4,
+   "height": 110,
+   "changes": [
+    [
+     0,
+     [
+      373
+     ]
+    ],
+    [
+     72,
+     [
+      110
+     ]
+    ]
+   ]
+  },
+  "timeout-expand-repeat": {
+   "source": "1fc9d1e5ab38bce823ceb7265fb9210720387aa389f127d27b55228b18d0b4a6",
+   "image": "23dc065c48b21c5f89e226b085e56d0e17d950bd78a8d0c02d16cef6a993a698",
+   "size": [
+    1600,
+    830
+   ],
+   "frame": "timeout-expand-confirm",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": true,
+   "tabs": 4,
+   "height": 374,
+   "changes": [
+    [
+     0,
+     [
+      110
+     ]
+    ],
+    [
+     74,
+     [
+      141
+     ]
+    ],
+    [
+     107,
+     [
+      373
+     ]
+    ]
+   ]
+  },
+  "timeout-align-last": {
+   "source": "77d2da56b79070149417d33d29880359730a6491adf411c7fa4c48556da48ab0",
+   "image": "b343ead1896e4d9cabf58c8ba50ecf5ae949d7360b8ebc16422ff36aa205d16b",
+   "size": [
+    1600,
+    830
+   ],
+   "frame": "timeout-align-last",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": false,
+   "tabs": 4,
+   "height": 374,
+   "changes": [
+    [
+     0,
+     [
+      373
+     ]
+    ]
+   ]
+  },
+  "history-closetab-last": {
+   "source": "e577389a4fd56b54f0cd13e2e851c272ea11e30bbecd9ae97ad55415e36c8be4",
+   "image": "75ba9daaf884311af5b420ee446c285d968e653ca1d8752845f1ee73230825e0",
+   "size": [
+    1600,
+    830
+   ],
+   "frame": "history-closetab-last",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": true,
+   "tabs": 34,
+   "height": 215,
+   "changes": [
+    [
+     0,
+     [
+      215
+     ]
+    ]
+   ]
+  },
+  "history-repeat-last": {
+   "source": "f524b2bbd7435e21c46787d65fcdc81e9341b8adad9573cf713843942cb0a809",
+   "image": "75ba9daaf884311af5b420ee446c285d968e653ca1d8752845f1ee73230825e0",
+   "size": [
+    1600,
+    830
+   ],
+   "frame": "history-repeat-last",
+   "visible": 1,
+   "connected": 9,
+   "mounted": 0,
+   "overflow": 0,
+   "switched": false,
+   "tabs": 34,
+   "height": 215,
+   "changes": [
+    [
+     1,
+     [
+      215
+     ]
+    ]
+   ]
+  }
+ },
+ "turns": {
+  "choose": {
+   "source": "2d7b6e0936bafe67a3e5bdba4c69e639570452f66bfd7fa32d2269a1cbad58e5",
+   "image": "0a156c6ff836bc1d92da0c3e1d51f94c4b59793f5b33be2f981a388fc6879a35",
+   "size": [
+    1600,
+    830
+   ],
+   "visible": 1,
+   "finishMs": 1174,
+   "height": 192,
+   "width": 736,
+   "overflow": 0,
+   "selected": "Подобрать библиотеки для четырёх проверок",
+   "panels": [
+    {
+     "label": "Вывод · json",
+     "lines": 60,
+     "tokens": 73,
+     "colors": 2,
+     "overflow": 0
+    }
+   ]
+  },
+  "revise": {
+   "source": "ccc9c3936564863aa406f7d9e75981bc811c9b345cf750f6b7ed55ec0a240467",
+   "image": "fd2699938e738cc765a0e06ab027348f7bc82918a8139c08f047f1c64656c913",
+   "size": [
+    1600,
+    830
+   ],
+   "visible": 1,
+   "finishMs": 1423,
+   "height": 227,
+   "width": 736,
+   "overflow": 0,
+   "selected": "Изменить первую строку и пересчитать",
+   "panels": [
+    {
+     "label": "Код · pythonv2+1−1Только код",
+     "lines": 5,
+     "tokens": 4,
+     "colors": 2,
+     "overflow": 0
+    },
+    {
+     "label": "Вывод · text",
+     "lines": 2,
+     "tokens": 0,
+     "colors": 0,
+     "overflow": 0
+    }
+   ]
+  },
+  "python": {
+   "source": "964150babd6669d1805cd05a431272f5fe1b679b9a4ed67bbbcd20f61d474659",
+   "image": "330a2ec45314828b0e22104a28f6660079dc1e4f6f8f7afea5853c17e5220f17",
+   "size": [
+    1600,
+    830
+   ],
+   "visible": 1,
+   "finishMs": 981,
+   "height": 394,
+   "width": 736,
+   "overflow": 0,
+   "selected": "Прочитать результаты измерений Python",
+   "panels": [
+    {
+     "label": "Код · pythonv1",
+     "lines": 19,
+     "tokens": 25,
+     "colors": 5,
+     "overflow": 0
+    },
+    {
+     "label": "Вывод · text",
+     "lines": 3,
+     "tokens": 0,
+     "colors": 0,
+     "overflow": 0
+    }
+   ]
+  },
+  "node": {
+   "source": "f4fde8862d41b54566a7de8def1cedc8921ec195cc44b02776cc157461823235",
+   "image": "41f332907b7920b47cb54425667d5757c10ab2c45b0c993aaf978cf3ae22d8ab",
+   "size": [
+    1600,
+    830
+   ],
+   "visible": 1,
+   "finishMs": 1302,
+   "height": 432,
+   "width": 736,
+   "overflow": 0,
+   "selected": "Сосчитать пути в словаре Node.js",
+   "panels": [
+    {
+     "label": "Код · javascriptv1",
+     "lines": 31,
+     "tokens": 56,
+     "colors": 5,
+     "overflow": 0
+    },
+    {
+     "label": "Вывод · text",
+     "lines": 1,
+     "tokens": 0,
+     "colors": 0,
+     "overflow": 0
+    }
+   ]
+  },
+  "julia": {
+   "source": "4326d67e3d3f7afa51a1d4e27d5a4490b8b620ec1ebdb1da35bda4ecf7c3bd92",
+   "image": "268c70471c8159dc6547b7d0b1eeab592d21597ddea8119e546754a1dbaac1a0",
+   "size": [
+    1600,
+    830
+   ],
+   "visible": 1,
+   "finishMs": 1875,
+   "height": 227,
+   "width": 736,
+   "overflow": 0,
+   "selected": "Проверить отступы кода Julia в результате чтения",
+   "panels": [
+    {
+     "label": "Код · javascriptv1",
+     "lines": 1,
+     "tokens": 2,
+     "colors": 2,
+     "overflow": 0
+    },
+    {
+     "label": "Вывод · julia",
+     "lines": 3,
+     "tokens": 3,
+     "colors": 2,
+     "overflow": 0
+    }
+   ]
+  },
+  "bun": {
+   "source": "e30f1aa61bf7a0718d2e13d38cacce9a507794e5505819e2dd8aa69d8eedfa36",
+   "image": "01a85d2e72f8b118d80eee8fa683b93b696f7ca2be7712e497272b7290196140",
+   "size": [
+    1600,
+    830
+   ],
+   "visible": 1,
+   "finishMs": 1821,
+   "height": 302,
+   "width": 736,
+   "overflow": 0,
+   "selected": "Проверить сумму по двум цепям",
+   "panels": [
+    {
+     "label": "Код · typescriptv1",
+     "lines": 5,
+     "tokens": 21,
+     "colors": 4,
+     "overflow": 0
+    },
+    {
+     "label": "Вывод · json",
+     "lines": 3,
+     "tokens": 2,
+     "colors": 2,
+     "overflow": 0
+    }
+   ]
+  },
+  "arch": {
+   "source": "473d49bf3d413dc3166ba6e591ed73981c844194a982f3c946c5ed99ed2f35db",
+   "image": "723fcef50e4e8eb1390c5dbd001e992a77e65cf0e44a163d5f13fb1e70685d69",
+   "size": [
+    1600,
+    830
+   ],
+   "visible": 1,
+   "finishMs": 1507,
+   "height": 283,
+   "width": 736,
+   "overflow": 0,
+   "selected": "Прочитать структуру записей",
+   "panels": [
+    {
+     "label": "Код · javascriptv1",
+     "lines": 1,
+     "tokens": 11,
+     "colors": 3,
+     "overflow": 0
+    },
+    {
+     "label": "Вывод · json",
+     "lines": 10,
+     "tokens": 8,
+     "colors": 3,
+     "overflow": 0
+    }
+   ]
+  },
+  "mixed": {
+   "source": "8fe2b3fbdfecf942d6a41058a90a7d25a9506c59013a0cc8b9c0cb22f55efd01",
+   "image": "baa31d6947f092416c9922c9b7eadc9f42bae2c7eda91255b3a9013689356e34",
+   "size": [
+    1600,
+    830
+   ],
+   "visible": 1,
+   "finishMs": 1444,
+   "height": 302,
+   "width": 736,
+   "overflow": 0,
+   "selected": "Сверить подпись и версию локальной программы",
+   "panels": [
+    {
+     "label": "Код · javascriptv1",
+     "lines": 2,
+     "tokens": 11,
+     "colors": 4,
+     "overflow": 0
+    },
+    {
+     "label": "Вывод · text + json",
+     "lines": 6,
+     "tokens": 7,
+     "colors": 4,
+     "overflow": 0
+    }
+   ]
+  },
+  "error": {
+   "source": "9a5d671e326267fe13d109316dbd0013a9e4afa3d0000bc8bbfd2ef5e92d951d",
+   "image": "3f09fdeaec8cdbd8ab4e37ace2da19271dff9b8eb83586de86791901e21f2b6e",
+   "size": [
+    1600,
+    830
+   ],
+   "visible": 1,
+   "finishMs": 4707,
+   "height": 254,
+   "width": 736,
+   "overflow": 0,
+   "selected": "Проверить номер аппарата",
+   "panels": [
+    {
+     "label": "Код · powershellv1",
+     "lines": 1,
+     "tokens": 2,
+     "colors": 2,
+     "overflow": 0
+    },
+    {
+     "label": "Состояние · text",
+     "lines": 1,
+     "tokens": 0,
+     "colors": 0,
+     "overflow": 0
+    },
+    {
+     "label": "Ошибка · stderr · text",
+     "lines": 2,
+     "tokens": 0,
+     "colors": 0,
+     "overflow": 0
+    }
+   ]
+  },
+  "batch": {
+   "source": "97472eda9cf9e65685e61e530b3638a00f0f3bc9ae8719d90d5e46c159ff8e5c",
+   "image": "6144fdbcf8587f3be7fbe7e916b78b20f49c4cbf91638984b9e5daba3352d21c",
+   "size": [
+    1600,
+    830
+   ],
+   "visible": 1,
+   "finishMs": 2722,
+   "height": 208,
+   "width": 736,
+   "overflow": 0,
+   "selected": "Проверить количество в TypeScript",
+   "panels": [
+    {
+     "label": "Код · typescriptv1",
+     "lines": 3,
+     "tokens": 11,
+     "colors": 4,
+     "overflow": 0
+    },
+    {
+     "label": "Вывод · text",
+     "lines": 2,
+     "tokens": 0,
+     "colors": 0,
+     "overflow": 0
+    }
+   ]
+  },
+  "page": {
+   "source": "5a2f8c0cf0e91c5e490cf7786fa9622d0516a06f626068685a5477da74204d61",
+   "image": "8b53295135b80bc2ddbc3708cecd66d92057723c11e20ce543d8375f1025e061",
+   "size": [
+    1600,
+    830
+   ],
+   "visible": 1,
+   "finishMs": 2784,
+   "height": 302,
+   "width": 736,
+   "overflow": 0,
+   "selected": "Дождаться списка обозначений",
+   "panels": [
+    {
+     "label": "Код · powershell",
+     "lines": 3,
+     "tokens": 10,
+     "colors": 4,
+     "overflow": 0
+    },
+    {
+     "label": "Вывод · text",
+     "lines": 86,
+     "tokens": 0,
+     "colors": 0,
+     "overflow": 0
+    }
+   ]
+  },
+  "table": {
+   "source": "c9ee212e3322780f4a098558d97cb5f85c86d62ca5c2fc990818532c3507779f",
+   "image": "231fbe86f841ef8441b761b535900c041b82c0ec6987134ed802448a257e2b99",
+   "size": [
+    1600,
+    830
+   ],
+   "visible": 1,
+   "finishMs": 2728,
+   "height": 487,
+   "width": 736,
+   "overflow": 0,
+   "selected": "Сверить строки ведомости",
+   "panels": [
+    {
+     "label": "Вывод · таблица1–12 из 16",
+     "lines": 1,
+     "tokens": 0,
+     "colors": 0,
+     "overflow": 0
+    },
+    {
+     "label": "Код · json",
+     "lines": 9,
+     "tokens": 6,
+     "colors": 2,
+     "overflow": 0
+    },
+    {
+     "label": "Вывод · json",
+     "lines": 8,
+     "tokens": 12,
+     "colors": 3,
+     "overflow": 0
+    }
+   ]
+  },
+  "dup": {
+   "source": "2720d016683be9ad7e91bc8677cb792be022dc61dc8bb9b6beefd18be3b68fbb",
+   "image": "ef879ec39470d3f5703e76fa9de08290bd2fa84b3aeea22a2882e39fa7b65e37",
+   "size": [
+    1600,
+    830
+   ],
+   "visible": 1,
+   "finishMs": 1534,
+   "height": 414,
+   "width": 736,
+   "overflow": 0,
+   "selected": "Найти повторы A17 и оба количества",
+   "panels": [
+    {
+     "label": "Код · json",
+     "lines": 9,
+     "tokens": 6,
+     "colors": 2,
+     "overflow": 0
+    },
+    {
+     "label": "Вывод · json",
+     "lines": 25,
+     "tokens": 21,
+     "colors": 4,
+     "overflow": 0
+    }
+   ],
+   "projected": [
+    4,
+    6
+   ],
+   "cardHeights": [
+    413,
+    766,
+    413
+   ],
+   "centered": "3c9f06e9707b8c0ce634b6d6b9b96f809c8590d9309299bb6dd174adff77772d",
+   "followedBottom": true,
+   "centerPosition": [
+    -331.0500183105469,
+    -10.25
+   ]
+  },
+  "diag": {
+   "source": "680e721fbf3fd88b94dcea7f6466a5d1673065fc373a1a575543e5e8d865e4ff",
+   "image": "f407ee71f8fecff00ea9d2a32163ec0428559a48b3d251d08e361971f2342607",
+   "size": [
+    1600,
+    830
+   ],
+   "visible": 1,
+   "finishMs": 1803,
+   "height": 376,
+   "width": 736,
+   "overflow": 0,
+   "selected": "Проверить среды Node.js, Bun и R",
+   "panels": [
+    {
+     "label": "Код · json",
+     "lines": 7,
+     "tokens": 4,
+     "colors": 2,
+     "overflow": 0
+    },
+    {
+     "label": "Вывод · json",
+     "lines": 24,
+     "tokens": 30,
+     "colors": 4,
+     "overflow": 0
+    }
+   ],
+   "discovery": {
+    "bun": "found",
+    "node": "found",
+    "r": "found"
+   }
+  },
+  "calibrate": {
+   "source": "a2b2dd486c3af578229274796f488a17ec0bb6579b4ed856d16c94eb6bbec78e",
+   "image": "0570a315e3482dc2e77bab67ee5fac7c1d4d0e86456b70e049613beae0804a10",
+   "size": [
+    1600,
+    830
+   ],
+   "visible": 1,
+   "finishMs": 4083,
+   "height": 246,
+   "width": 736,
+   "overflow": 0,
+   "selected": "Вычислить калибровку датчика",
+   "panels": [
+    {
+     "label": "Код · rv1",
+     "lines": 7,
+     "tokens": 47,
+     "colors": 4,
+     "overflow": 0
+    },
+    {
+     "label": "Вывод · text",
+     "lines": 2,
+     "tokens": 0,
+     "colors": 0,
+     "overflow": 0
+    }
+   ],
+   "measuredCoefficients": [
+    4,
+    3
+   ]
+  }
+ },
+ "inference": false,
+ "acceptedRequests": 30,
+ "runner": {
+  "desktop140.py": "8ae97fde2cecee5556380716f13bdc022e2624c068cb15cddedd3ee76da79e56",
+  "act40.py": "f481753cf7dd6f293d3e5c338c6b20661703e5f1d887509e94106eee52c2e35e",
+  "interact640.mjs": "30124c3ad5f82b8cf39d91e00cf96312ddeaac37f6cf71df8bbf694f52caf77f",
+  "active640.mjs": "5682ea27e54ea3b545e83d51a3c4381776cabd9dfd2246c9cf6791965623fcf7"
+ },
+ "sameProfile": true,
+ "activeAndCachedAtPeak": 9,
+ "nativeUnchanged": true,
+ "rulesChangedDuringTest": false,
+ "otherSettingsChanged": []
+}
