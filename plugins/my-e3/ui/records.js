@@ -1,14 +1,12 @@
-const recordsNames={separation:'Запас времени',inputs:'Входы',selector:'Выбор режима',function:'Функция',guard:'Отказ',mutex:'Блокировка',supply:'Питание',settle:'Установление',hardware:'Исполнение',pulse:'Выдержка',analog:'Порог',review:'Согласование',citation:'Связь с источником'};
+const recordsNames={equipment:'Подбор аппарата',separation:'Запас времени',inputs:'Входы',selector:'Выбор режима',function:'Функция',guard:'Отказ',mutex:'Блокировка',supply:'Питание',settle:'Установление',hardware:'Исполнение',pulse:'Выдержка',analog:'Порог',review:'Согласование',citation:'Связь с источником'};
 const changesNames={add:'Дополнить',clarify:'Уточнить',replace:'Заменить',cancel:'Отменить'};
 const judgment={accepted:'Принято',pending:'Ожидает решения',rejected:'Отклонено'};
 const rowList=Object.values(D.history);
 function registry(){
  const searchId=req&&D.history[req]?req:(Object.keys(proof).find(k=>proof[k].state!=='passed')||D.active[0]||Object.keys(D.history)[0]);
- if(!searchId){title('Требования','Нет записей в текущем снимке');return pad('Нужны требования уровня P0.')}
+ if(!searchId)return pad('Нужны требования уровня P0.')
  req=searchId;
  const rec=D.history[searchId],test=proof[searchId],check=rec.check||{},e=test?.evidence||{},area=D.bindings[searchId]||[];
- title('Почему принято решение','Исходный текст, изменения, логика и свидетельства для одной ревизии.',
-    choice('req',rowList.map(r=>[r.id,r.id+' · '+crop(r.text,27)]),searchId,'Основание'));
  const order=[...rowList].sort((a,b)=>(a.level||0)-(b.level||0)||a.id.localeCompare(b.id,'ru',{numeric:true}));
  const number=state=>Object.values(proof).filter(p=>p.state===state).length;
  const ledgerStats=grid(stat('Действуют',D.active.length),stat('Прошли',number('passed'),'inkgood'),stat('Нарушены',number('failed'),'inkbad'),stat('Открыты',number('open'),'inkwarn'));
@@ -38,6 +36,11 @@ function registry(){
      for(const [name,x]of Object.entries(e.worst||{}))explain+=kv('Минимум · '+name,x?fmt(x.gap_us)+' мкс':'Нет пары')
    }
    if(e.source==='necessary_conditions')explain+=button('checkPage','gate','Почему подбор остановлен','link');
+   if(check.kind==='equipment'){
+     if(e.article)explain+=kv(e.complete?'Выбор':'Предварительно',e.article);
+     if(e.scope)explain+='<p>'+H(e.scope)+'</p>';
+     if(Atlas.has('assigned'))explain+=button('atAssign',searchId,'Сравнить аппараты','compact')
+   }
    const dest=({separation:'reserve',pulse:'time',supply:'power',guard:'faults',analog:'sensor',settle:'time',mutex:'transfer',hardware:'library',inputs:'power'})[check.kind];
    if(dest&&net)explain+=`<div style="margin-top:8px">${button('detail',dest,'Открыть проверку','compact')}</div>`;
    if(check.expr)explain+=`<div class="note">${label('Критерий P0 / P1')}<div class="mono">${H(check.output+' = '+check.expr)}</div></div>`
@@ -55,7 +58,6 @@ function catalog(){
  const devs=Object.values(net?.devices||{}),stock=S.options.catalog,lib=Object.values(D.cards);
  if(!D.cards[book])book=devs[0]?.code||stock[0]||lib[0].code;
  const card0=D.cards[book],used=devs.filter(d=>d.code===book),app=stock.includes(book);
- title('Библиотека оборудования','Одна карточка описывает исполнение. Функция и выводы зависят от места в схеме.');
  const layout=lib.sort((a,b)=>Number(stock.includes(b.code))-Number(stock.includes(a.code))||a.code.localeCompare(b.code)).map(a=>{
    const count=devs.filter(d=>d.code===a.code).length,allowed=stock.includes(a.code);
    return `<button type="button" class="tile ${a.code===book?'on':''}" data-do="book" data-key="${H(a.code)}">
@@ -81,7 +83,6 @@ function catalog(){
 
 function trace(){
  const saved=Object.entries(D.cache),reused=saved.filter(k=>k[1]).length,opt=S.options;
- title('Как воспроизвести результат','Изменение формулы или ограничений создаёт следующую редакцию. Просмотр не меняет проект.');
  const info=`<div class="between"><h2>${H(D.name)}</h2>${verdict(S.status)}</div>`+
  kv('Редакция',D.revision+' из '+D.latest)+kv('Сборка',D.build||'Предварительная')+kv('Сохранена',D.at)+
  kv('Зерно поиска',opt.seed)+kv('Рабочие процессы',opt.workers)+kv('Раунды',opt.rounds)+

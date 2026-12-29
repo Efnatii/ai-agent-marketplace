@@ -15,10 +15,11 @@ from . import acceptance,iteration
 
 def engine_info():
     files=[ROOT/'engine'/f'{key}.py' for key in
-           ('build','ledger','trials','formal','proof','library','timer','formula','refine','recipes',
+           ('build','ledger','atlas','device_checks','equipment','trials','formal','proof','library','timer','formula','refine','recipes',
             'comparator','packing','continuity','dc','waves','matrix','common','projects','storage','synchrony','transfers','indication','sensors','separation','feasibility','acceptance','iteration','unit','switched')]
     files += [ROOT/'catalog.json',ROOT/'requirements.lock']
     sources={p.name:sha256(p.read_bytes().replace(b'\r\n',b'\n')).hexdigest() for p in files}
+    sources['equipment.json.gz']=sha256((ROOT/'resources/equipment.json.gz').read_bytes()).hexdigest()
     data=dict(version=VERSION,packages=setup_engine.versions(),python='.'.join(map(str,sys.version_info[:2])),
               sources=digest(sources))
     return dict(data,id=digest(data))
@@ -454,8 +455,22 @@ class Pipeline:
                 if working is None and 'opposite' in opt['passes']:
                     # A conservative current bound left open can be a starting point,
                     # never a passing result. Try a different physical principle.
+                    def supply_only(q):
+                        # A device may depend on the very same current bound.
+                        # Coalesce this cause for routing, never for acceptance.
+                        ref=self.m['supply']['ref']
+                        pending=set(q['unverified'])
+                        if ref not in pending:
+                            return False
+                        proof_rows=self.data[q['proof']]
+                        for key in pending-{ref}:
+                            evidence=proof_rows[key]['evidence']
+                            if not (evidence.get('role')=='dc_source' and evidence.get('selected')
+                                    and evidence.get('inputs',{}).get('bound_status')=='open'):
+                                return False
+                        return True
                     unresolved=[q for q in self.tree if q['state']=='open' and not q.get('same_as')
-                                and q['unverified']==[self.m['supply']['ref']] and q.get('stages')]
+                                and q.get('stages') and supply_only(q)]
                     working=min(unresolved,key=lambda c:(c['warnings'],c['metrics']['coil_ma'],c['id']),default=None)
                 if working and 'quiet' in opt['passes']:
                     trial=self.data[working['stages']['transfers']]

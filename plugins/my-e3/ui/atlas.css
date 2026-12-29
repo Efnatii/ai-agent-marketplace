@@ -1,0 +1,24 @@
+/* This reader shares the CAD canvas, scale and contextual tool strip. */
+#atlas-query,.atlas-need{font:12.5px var(--mono);color:var(--ink);background:var(--plate);border:1px solid var(--lead);height:27px;border-radius:2px;padding:3px 8px}
+#atlas-query{width:min(248px,69vw);font-family:inherit}
+#atlas-query::placeholder,.atlas-need::placeholder{color:var(--dim)}
+#atlas-query:focus,.atlas-need:focus{border-color:var(--current);outline:none}
+.atlas-nav,.atlas-chips{display:flex;align-items:center;gap:6px}
+.c-tools .atlas-nav button{font-size:17px;padding:0 8px;line-height:1}
+.c-tools .atlas-nav .chip{min-width:83px;justify-content:center}
+.c-tools label.atlas-need{display:inline-flex;align-items:center;gap:5px}
+.c-tools label.atlas-need input{color:var(--ink);font:12px var(--mono);width:40px}
+#atlas-value{width:96px}
+.atlas-chips{flex-wrap:wrap}
+#world [data-do]:is(:hover,:focus)>.atlas-tile{stroke:var(--current)}
+#world .atlas-glyph text{font-family:"Segoe UI",sans-serif}
+.c-detail .pad button.compact{padding:5px 8px;margin:2px 3px 2px 0;text-align:left;height:auto;white-space:normal;max-width:100%;overflow-wrap:anywhere}
+.c-detail .atlas-link{color:var(--current);text-underline-offset:3px}
+.c-detail .atlas-warn{color:var(--amber)}
+.c-detail .keyline b{white-space:normal;text-align:right;min-width:0}
+.c-footer .chip{display:inline-flex;gap:6px;font-size:11px}
+.c-footer .chip b{font-size:11.5px}
+.c-groups .group-button{padding-inline:12px}
+@media(max-width:1190px){.c-groups .group-button{padding-inline:7px}}
+@media(max-width:960px){.c-groups .group-button:not(.on){display:none}}
+@media(max-width:800px){#panes:has(#atlas-query) .c-tools {max-height:119px;overflow:auto}.c-tools select{max-width:224px}}

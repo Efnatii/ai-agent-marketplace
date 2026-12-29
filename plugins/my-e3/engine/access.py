@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from . import build,ledger,projects,library,storage as st,timer,acceptance
+from . import equipment,device_checks
 from .common import ensure,digest,integer,pick,stem,string
 
 
@@ -92,6 +93,8 @@ def network(name,build_id=None,variant=None,token=None):
     r=target(name,build_id,token)
     q,pack,data=_net(r,variant,())
     return dict(header(r),variant=q['id'],verdict=q['state'],assignment=pack['net'],resources=q['metrics'],
+                equipment=equipment.inventory(ledger.prepare(r['editor']['intent']),pack['net']),
+                selected_equipment=device_checks.assignments(r['results'].get(q.get('proof'),{})),
                 material=q['audit'],issues_by_variant=q['issues'],warnings=q['warnings'],
                 proof=q['summary'],nominal_assumption='Токи и задержки согласно карточкам. Шина 24 В DC.')
 
@@ -311,5 +314,6 @@ def catalog(name=None,revision=None):
     meta,row=projects.read(name,revision)
     m=ledger.prepare(row['intent'])
     return dict(library.describe(),cards=list(m['lib'].values()),active=m['options']['catalog'],
+                equipment=equipment.interfaces(m['history'],m['active']),
                 frozen=m['frozen_catalog'],recipes=m['recipes'],fingerprint=digest(m['lib']),
                 families=m['options']['families'],products=m['options']['products'],constraints=m['hardware'])

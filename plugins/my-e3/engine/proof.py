@@ -1,5 +1,6 @@
 """Evidence tied to atomic accepted requirements, separate from preferences."""
 from __future__ import annotations
+from . import device_checks
 
 
 def checks(m,facts,bands,timers,circuit=None,checked=None,precheck=None):
@@ -109,6 +110,10 @@ def checks(m,facts,bands,timers,circuit=None,checked=None,precheck=None):
                 if guard['status']=='failed':good=False
                 if good and guard['status']=='open':good=None
             if good and (not dynamic or transfer['state']!='complete' or not checked['waves']['full_corners']):
+                good=None
+        elif kind=='equipment':
+            good,witness=device_checks.check(rule,m,checked if selected else None,timers)
+            if good is True and not selected:
                 good=None
         elif kind=='hardware' and selected:
             dev={a:m['lib'][s['code']]['family'] for a,s in hardware['devices'].items() if s['drive']==rule['signal']}

@@ -13,7 +13,7 @@ from . import packing,timer
 
 def key(m,facts,timers,bands):
     opt=m['options']
-    return [facts['rows'],m['functions'],m['supply'],m['hardware'],m['lib'],m['inputs'],
+    return [[z['check']for z in m['active'].values()if z["check"]["kind"]=="equipment"],facts['rows'],m['functions'],m['supply'],m['hardware'],m['lib'],m['inputs'],
             m['bands'],m['pulses'],opt['timer'],opt['bands'],
             {x:opt[x] for x in ('catalog','products','families','width_mm','objectives')},
             {n:(t['ok'],t['examined'],t['ref'])for n,t in timers.items()},
@@ -143,6 +143,8 @@ def analyze(m,facts,timers,bands):
                                   ref=dc['ref']))
         if width<=width_limit+1.e-7 and peak<=dc['limit_ma']+1.e-7:
             conflicts.append(dict(reason='incompatible_floors',width_limit=width_limit,current_limit=dc['limit_ma']))
+    from . import device_checks
+    conflicts.extend(device_checks.conflicts(m))
     return dict(ok=not conflicts,conflicts=conflicts,minimum_width=width,minimum_peak=peak,
                 timer_windows=windows,sensor_windows=thresholds,
                 max_width=width_limit,max_current=dc['limit_ma'],distinguish=constraints,

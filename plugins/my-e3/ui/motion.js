@@ -20,6 +20,47 @@ function eventProfile(a,b,c){
  records.sort((x,y)=>x[0]-y[0]||x[1].localeCompare(y[1]));
  return {title:'№ '+a+' → № '+b,initial,records,inputs:target,to:b,start:a,transition:true,live:true}
 }
+// The playback clock advances by recorded events only. It is not a physical time base.
+let clockHandle=0,playing=false;
+function pauseReplay(){
+ if(clockHandle)clearTimeout(clockHandle);
+ clockHandle=0;playing=false
+}
+function toggleReplay(){
+ if(tab!=='circuit'||!motion)return;
+ if(playing){pauseReplay();display();return}
+ const record=motion;
+ if(record.times.length<2)return;
+ if(record.frame.ms===record.times.at(-1))freezeAt(record.times[0]);
+ playing=true;display();
+ const next=()=>{
+   if(record!==motion||!playing||tab!=='circuit'){pauseReplay();return}
+   const ms=record.times[record.times.indexOf(record.frame.ms)+1];
+   if(ms==null){pauseReplay();display();return}
+   freezeAt(ms);
+   if(ms===record.times.at(-1))pauseReplay();
+   display();
+   if(playing)clockHandle=setTimeout(next,800)
+ };
+ clockHandle=setTimeout(next,800)
+}
+function recordedStrip(w,h){
+ const m=motion,t=m.times,idx=t.indexOf(m.frame.ms),pitch=(w-205)/Math.max(1,t.length-1),mid=h+36;
+ let g=line(24,h,w-25,h,'var(--line)',1)+txt(24,h+21,'СОБЫТИЯ',12,muted,'start',570,true)+
+    txt(24,mid+9,fmt(m.frame.ms)+' мс',16,'var(--amber)','start',620,true);
+ const at=i=>151+i*pitch,step=Math.max(1,Math.ceil(54/pitch)),data=new Map((m.powerTrace||[]).map(row=>[row[0],row]));
+ g+=line(at(0),mid,at(t.length-1),mid,wire,1.2)+line(at(0),mid,at(idx),mid,live,2);
+ for(const [i,ms]of t.entries()){
+   const x=at(i),pt=data.get(Math.round(ms*1000)),here=idx===i,col=pt?.[3]?danger:here?'var(--amber)':i<idx?live:wire;
+   let s=dot(x,mid,here?5.8:3.8,col)+dot(x,mid,Math.min(13,pitch*.47),'transparent');
+   if(here)s+='<circle cx="'+x+'" cy="'+mid+'" r="9" fill="none" stroke="var(--amber)"/>';
+   if(here||i%step===0&&Math.abs(idx-i)*pitch>48)s+=txt(x,mid+24,fmt(ms),11.6,here?'var(--amber)':muted,'middle',520,true);
+   if(pt&&pitch>=68)s+=txt(x,mid-16,fmt(pt[1],2),11.8,pt[3]?danger:muted,'middle',530,true);
+   g+=clickable('stamp',ms,s,fmt(ms)+' мс'+(pt?' · '+fmt(pt[1],5)+' мА':''))
+ }
+ if(data.size&&pitch>=68)g+=txt(w-10,mid-16,'мА',11.4,muted,'end');
+ return g
+}
 function startProfile(id){
  const t=d.waves,rec=t.cases[id];
  if(!rec)return null;

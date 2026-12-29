@@ -5,7 +5,7 @@ from threading import Lock
 import sys
 
 import setup_engine
-from . import VERSION,FORMAT,examples,library
+from . import VERSION,FORMAT,examples,library,equipment,atlas
 from .common import ensure,fields,integer,number,string,projects as listing,home,ROOT
 
 NAME=dict(type='string',minLength=1,maxLength=78,description='Имя проекта без каталога, можно с .my_e3.')
@@ -22,7 +22,7 @@ READ={**RUN,'token':STR}
 CIRCUIT={**READ,'variant':STR}
 PAGE={'offset':INDEX,'limit':INT}
 EXTRA={**BASE,'parent':INT,'note':STR}
-EXAMPLES=('system','two','module','consumer','library','margin','selector')
+EXAMPLES=('system','two','module','consumer','library','margin','selector','apparatus','devices')
 def enum(*v):
     return dict(type='string',enum=list(v))
 def obj(attrs,need=()):
@@ -41,8 +41,14 @@ def add(name,description,arguments=None,required=(),writes=False):
 add('doctor','Проверить версию MY E3, расчётные библиотеки и папку проектов. Установщик не запускается.')
 add('list','Найти локальные проекты в MY_E3_HOME.')
 add('example','Пример P0, логики, параметров и поправки. Для форматирования новых данных.',{'case':enum(*EXAMPLES)})
-add('catalog','Карточки с физическими группами, ролями, задержками и ограничениями. С проектом доступны его карточки.',
+add('catalog','Модели питания, входов, нагрузок, датчиков, функций времени и карточки реле. С проектом доступны его назначения.',
     {**BASE,'revision':INT})
+add('reference','УГО, оборудование и конфигурации. Фильтр category по классу или семейству. key раскрывает карточку или геометрию. Локальные позиции доступны при local=true.',
+    {**PAGE,'section':enum(*atlas.MATRIX,'profiles'),'query':STR,'category':STR,'key':STR,'profile':STR,'local':BOOL})
+add('select','Сопоставить числовые характеристики аппаратов в точных единицах или независимые контактные группы. Не изменяет схему.',
+    {**PAGE,'category':STR,'local':BOOL,'contacts':obj(dict(NO=INDEX,NC=INDEX,CO=INDEX)),
+     'criteria':dict(type='array',minItems=1,maxItems=18,items=obj(dict(property=STR,unit=STR,
+        op=enum(*atlas.OPS,'contains'),value=dict(type='number')),('property','unit','op','value')))},['category'])
 add('create','Создать новый проект. Передайте spec с исходными требованиями или case. parents закрепляет другие проекты.',
     {**BASE,'case':enum(*EXAMPLES),'spec':SPEC,'parents':PARENTS,'example':BOOL},['name'],True)
 add('migrate','Перенести проект формата 1 в новый файл формата 2. Нужна проверка новой модели.',
@@ -59,7 +65,7 @@ add('start','Запустить расчёт и сразу получить toke
 add('status','Показать состояние запуска и уже испытанные варианты.',{**BASE,'token':STR},['name'])
 add('optimize','Создать дочернюю редакцию с другим поиском и собрать. Для локального прохода задайте settings.focus.',
     {**EXTRA,'settings':SETTINGS},['name','parent','note','settings'],True)
-add('network','Показать схему выбранной ветви, физические группы, катушки и выводы. Только чтение.',CIRCUIT,['name'])
+add('network','Показать схему, источник, органы управления, датчики, нагрузки, реле, функции времени и выводы. Только чтение.',CIRCUIT,['name'])
 add('tree','Варианты, оценки и причины отказа. Для дерева уставок укажите output.',{**READ,**PAGE,
     'scope':enum('all','selected','pass','fail','in_scope','skipped','open'),'output':STR},['name'])
 add('evidence','Проследить одно основание до решения, выхода, схемы и результата. Учитывает замену и отмену.',
@@ -83,8 +89,8 @@ add('compare','Разница между двумя сборками. Для д�
     {**BASE,'left':INT,'right':INT,'first':STR,'second':STR},['name','left','right'])
 add('verify','Холодное открытие и повтор без кэша. Различает воспроизведение, актуальность и выполнение требований.',RUN,['name'])
 add('report','Сохранить автономный HTML. revision открывает также исходные данные до расчёта. '
-    'Вместо revision можно указать build_id или token, для выбранной ветви передайте variant.',
-    {**CIRCUIT,'revision':INT},['name'],True)
+    'Вместо revision можно указать build_id или token, для выбранной ветви передайте variant. references=local включает частную библиотеку только по запросу.',
+    {**CIRCUIT,'revision':INT,'references':enum('common','local','off')},['name'],True)
 
 
 def validate(obj,s,depth=0):
@@ -114,7 +120,7 @@ def validate(obj,s,depth=0):
 
 
 def diagnose():
-    return dict(version=VERSION,format=FORMAT,ready=setup_engine.ready(),runtime=str(setup_engine.target()),
+    return dict(version=VERSION,references=atlas.catalog(),format=FORMAT,ready=setup_engine.ready(),runtime=str(setup_engine.target()),
                 packages=setup_engine.versions(),required=setup_engine.EXPECTED,python=sys.version.split()[0],
                 setup=str(ROOT/'setup_engine.py'),directory=str(home()),platform='Windows x64 · Python 3.12',
                 limits='24 В DC, 8 входов, 16 выходов. Дискретные контакты, гистерезис, таймеры. '
@@ -200,6 +206,17 @@ def _launch(**params):
     return dict(ticket,phase='queued')
 
 
+def interface_catalog():
+    """Describe the existing model and its scope, independently of the drawings."""
+    return dict(inputs=list(equipment.INPUTS),receivers=list(equipment.LOADS),
+                rules=dict(supply='24 В DC, сопротивление линии и общий предел тока',
+                           selector='Ровно одно активное положение в установившемся режиме',
+                           analog='Гистерезис, шум, погрешность и заданные пределы',
+                           pulse='Требование к длительности сигнала без назначения аппаратного таймера'),
+                equipment=['catalog','dc_source','drive_window'],
+                limits='Идеальные входные контакты и резистивные нагрузки. Синтез релейных групп. Для прочих изделий проверяются явно заданные свойства, запас источника и длительность команды привода.')
+
+
 def call(tool,args):
     ensure(isinstance(tool,str) and tool in TOOLS,'Нет такого инструмента MY E3')
     validate(args,TOOLS[tool]['inputSchema'])
@@ -210,8 +227,12 @@ def call(tool,args):
         return listing()
     if key=='example':
         return examples.example(**args)
+    if key=='reference':
+        return atlas.lookup(**args)
+    if key=='select':
+        return atlas.select(**args)
     if key=='catalog' and not args:
-        return library.describe()
+        return dict(library.describe(),references=atlas.catalog(),interfaces=interface_catalog())
     ensure(setup_engine.ready(),'Нужна среда MY E3. Для установки выполните py -3.12 -I "'+
            str(ROOT/'setup_engine.py')+'" --install, затем вызовите doctor.')
     from . import access,build,projects,legacy
@@ -220,7 +241,9 @@ def call(tool,args):
         return render(**args)
     actions=dict(create=new,inspect=projects.preview,propose=projects.propose,migrate=legacy.migrate,
                  compile=build.compile_project,verify=build.verify,optimize=optimize,start=_launch)
-    if key in ('status','catalog','network','tree','system','evidence','timing','transition','compare','progress','experiment'):
+    if key=='catalog':
+        return dict(access.catalog(**args),references=atlas.catalog(),interfaces=interface_catalog())
+    if key in ('status','network','tree','system','evidence','timing','transition','compare','progress','experiment'):
         return getattr(access,key)(**args)
     if key in ('start','compile','optimize','verify'):
         ensure(_acquire(),'Процесс занят расчётом. Запросите status или откройте рассчитанную ветвь.')

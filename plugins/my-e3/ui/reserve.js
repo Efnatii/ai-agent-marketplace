@@ -47,18 +47,18 @@ function probeChart(exp,initial,signals,out){
  const fmtMs=t=>fmt(t,4);
  const shade=errors.filter(p=>p.begin_us/1000<hi&&p.end_us/1000>lo).map(p=>{
    const a=x(Math.max(lo,p.begin_us/1000)),b=x(Math.min(hi,p.end_us/1000));
-   return `<rect x="${a}" y="1" height="108" width="${b-a}" fill="#fee3e5"/>`
+   return `<rect x="${a}" y="1" height="108" width="${b-a}" fill="var(--danger)"/>`
  }).join('');
  let art=shade;
  for(let i=0;i<4;i++){
     const t=lo+(hi-lo)*i/3,at=x(t);
-    art+=line(at,5,at,109,'#c9dadd',.8)+txt(at,125,fmtMs(Math.round(t*1000)/1000),11,muted,'middle')
+    art+=line(at,5,at,109,'var(--line)',.8)+txt(at,125,fmtMs(Math.round(t*1000)/1000),11,muted,'middle')
  }
  signals.forEach((id,k)=>{
    const y=Y(k);
    let high=!!initial[id],at=lo;
    const stroke=id==='Y.'+out&&critical?danger:live;
-   const move=t=>{art+=line(x(at),y-16*high,x(t),y-16*high,high?stroke:'#76959a',high?2.6:1.6);at=t};
+   const move=t=>{art+=line(x(at),y-16*high,x(t),y-16*high,high?stroke:'var(--wire)',high?2.6:1.6);at=t};
    art+=txt(87,y-5,crop(id,12),11,dark,'end',600,true);
    for(const [ms,key,bit]of exp.events){
      if(key!==id||ms>hi)continue;
@@ -107,12 +107,9 @@ function probeCard(z){
 function reserveView(){
  const data=reserveData();
  if(!data){
-   title('Запас между событиями','Доступен после проверки переходов');
    return pad(flag('Нет полной записи по этой ветви.')+button('go','search','Показать причину →','link'))
  }
  const {s,group,trials,keys,order,selected}=data;
- const menu=choice('profile',keys.map(k=>{const p=s.profiles[k];return [k,k==='0:0'?'По карточкам':'Входы до '+fmt(p.skew_us)+' мкс · реле ±'+fmt(p.tolerance_us)+' мкс']}),reserveKey,'Расчётный разброс');
- title('Запас между событиями',short(v)+' · границы по контактным группам. Отрицательный запас указывает на риск изменения порядка.',menu);
  let msg=grid(stat('Проверено переходов',fmt(group.checked)),stat('Пар по выходам',group.comparisons),
    stat('Опытов на границе',trials?trials.tested:'—'),stat('Лишних импульсов',trials?trials.pulses:'—',trials?.pulses?'inkbad':''));
  if(trials?.invalid.length)msg+=flag('Допуск включает неположительное время. Уточните данные реле '+trials.invalid.join(', '),'danger');

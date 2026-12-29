@@ -3,7 +3,7 @@ from __future__ import annotations
 from base64 import b64encode
 from hashlib import sha256
 from html import escape
-from . import VERSION,access,ledger,library,projects
+from . import VERSION,access,ledger,library,projects,equipment,atlas
 from .common import ROOT,canonical,ensure,export_file,home,stem
 from . import storage as st
 
@@ -80,16 +80,17 @@ def payload(name,r,variant=None):
                 edges=m['edges'],pins=[{k:p[k]for k in ('name','revision','fingerprint')}for p in row['intent']['parents']])
 
 
-def html(obj):
+def html(obj,references='common'):
     ui=ROOT/'ui'
     js='\n'.join((ui/k).read_text(encoding='utf8') for k in
-                 ('core.js','circuit.js','tree.js','analysis.js','records.js','project.js','motion.js',
-                  'review.js','reserve.js','app.js'))
-    css=(ui/'theme.css').read_text(encoding='utf8')
+                 ('core.js','symbols.js','equipment.js','circuit.js','tree.js','analysis.js','records.js','project.js','motion.js',
+                  'review.js','reserve.js','engineering.js','atlas.js','canvas-views.js','canvas.js','app.js'))
+    css='\n'.join((ui/k).read_text(encoding='utf8') for k in ('theme.css','canvas.css','atlas.css'))
     icon=(ROOT/'assets'/'icon.svg').read_text(encoding='utf8')
     code=b64encode(sha256(js.encode()).digest()).decode()
     raw=canonical(obj).replace('<',r'\u003c').replace('>',r'\u003e').replace('&',r'\u0026')
     title='MY E3 · '+obj['name']
+    ports=escape(canonical(equipment.interfaces(obj['history'],obj['active'])))
     csp=("default-src 'none'; script-src 'sha256-"+code+"'; style-src 'unsafe-inline'; "
          "img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'")
     document=f'''<!doctype html>
@@ -97,20 +98,21 @@ def html(obj):
 <meta http-equiv="Content-Security-Policy" content="{csp}">
 <title>{escape(title)}</title><link rel="icon" href="data:image/svg+xml;base64,{b64encode(icon.encode()).decode()}">
 <style>{css}</style></head><body>
-<header><div class="brand">{icon}<b>MY E3</b></div><div id="file"></div><div id="head"></div></header>
-<div id="notice"></div><nav id="nav" aria-label="Разделы"></nav>
-<main><div id="bar"></div><div id="content"></div></main><div id="tip" hidden></div>
-<noscript>Для этого автономного отчёта нужен JavaScript.</noscript>
+<template id="emblem">{icon}</template>
+<template id="equipment">{ports}</template>
+<main id="studio" aria-label="MY E3"></main><div id="tip" hidden></div>
+{atlas.inline(references)}
+<noscript>Для работы с полотном MY E3 нужен JavaScript.</noscript>
 <script id="evidence" type="application/json">{raw}</script><script>{js}</script></body></html>'''
     return document.encode('utf-8')
 
 
-def render(name,build_id=None,variant=None,token=None,revision=None):
+def render(name,build_id=None,variant=None,token=None,revision=None,references="common"):
     r=_source(name,build_id,token,revision)
     data=payload(name,r,variant)
-    result=html(data)
+    result=html(data,references)
     h=sha256(result).hexdigest()
     label='сборка '+str(r['build']) if r['build'] else 'редакция '+str(r['revision']) if data['draft'] else 'в работе'
     dest=home()/(stem(name)+' · '+label+' · '+h[:10]+'.html')
     return dict(path=export_file(dest,result),sha256=h,bytes=len(result),variant=data['selected'],
-                partial=data['partial'],draft=data['draft'],**access.header(r))
+                references=references,partial=data['partial'],draft=data['draft'],**access.header(r))

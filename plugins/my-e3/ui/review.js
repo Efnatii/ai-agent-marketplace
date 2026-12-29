@@ -179,8 +179,3 @@ function attemptsView(){
    stat('После двух неудач',two),stat('Всего пропущено',p.stopped.length));
  return split(cols(score,main),side)
 }
-function progressView(){
- title('Доказательства по функциям',q?short(v)+' · '+names[q.state]:'Текущая сборка',
-       tabs('checkPage',{functions:'Функции',gate:'До перебора',attempts:'Повторы',delta:'Изменения'},checkPage));
- return ({gate:gateView,functions:functionView,attempts:attemptsView,delta:changesView})[checkPage]()
-}

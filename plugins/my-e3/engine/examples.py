@@ -118,11 +118,46 @@ def change():
         check={'kind':'guard','input':'A','output':'READY','fault':'mechanism'})
 
 
+def apparatus():
+    """All operator signals are post-contact electrical levels. No safety claim."""
+    x=selector()
+    rows={r['id']:r for r in x['requirements']}
+    for ref,operators,text in (
+        ('I.1',dict(A='push_nc',B='push_no'),'A — размыкающая кнопка, B — замыкающая.'),
+        ('I.2',dict(LOCAL='switch_no',STOP='push_no'),'LOCAL — выключатель. STOP — учебная замыкающая кнопка.')):
+        rows[ref]['check']['operators']=operators
+        rows[ref]['text']+=' '+text+' Единица означает замкнутый контакт.'
+    for ref,receiver,label in [('F.2','receiver','Вход приёмника'),('F.3','indicator','Лампа режима'),
+                               ('F.4','lighting','Светильник'),('F.5','indicator','Лампа отказа')]:
+        rows[ref]['check']['receiver']=receiver
+        rows[ref]['text']+=' '+label+'. Резистивная модель 24 В без пускового тока.'
+    return x
+
+
+def devices():
+    """Exercise three independent predicates on a source, a drive and a contactor."""
+    project=apparatus()
+    project["requirements"].extend([
+        row("DEV.DC","Для питания цепей 24 В DC обеспечить запас по току 25 % и вход 230 В AC.",
+            "equipment",role="dc_source",category="SUPPLY",reserve_pct=25,
+            articles=["6EP3333-7SB00-0AX0","WDR-240-24"],
+            criteria=[dict(property="input_voltage_AC",unit="V AC",op="contains",value=230)]),
+        row("DEV.S2","Сверить минимальную непрерывную длительность команды RUN с порогом S2 привода.",
+            "equipment",role="drive_window",category="MOTOR",command="S2",output="RUN",articles=["357178"]),
+        row("DEV.KM","Для RUN нужны не менее четырёх главных замыкающих полюсов и диапазон катушки с точкой 24 В DC.",
+            "equipment",role="catalog",category="CONTACTOR",output="RUN",
+            articles=["LC1G225BEEA","1SFL487102R1111"],
+            criteria=[dict(property="main_poles_NO",unit="count",op="ge",value=4),
+                      dict(property="coil_voltage",unit="V DC",op="contains",value=24)])
+    ])
+    return project
+
+
 def example(case='system'):
-    which={'system':demo,'two':two,'module':module,'consumer':services,'margin':margin,'selector':selector,
+    which={'system':demo,'devices':devices,'two':two,'module':module,'consumer':services,'margin':margin,'selector':selector,'apparatus':apparatus,
            'library':lambda:dict(requirements=[],logic={},cards=[dict(next(q for q in DEFAULTS if q['code']=='G6'),code='SAMPLE6',
                                       basis='Демонстрационная копия карточки. Сверить по паспорту.')])}
     if case not in which:
-        raise ValueError('Выберите system, margin, selector, two, module, consumer или library')
+        raise ValueError('Выберите system, apparatus, devices, margin, selector, two, module, consumer или library')
     return dict(spec=which[case](),amendment=change(),
                 note='Пара module и consumer предназначена для подключения с явной фиксацией версии.')

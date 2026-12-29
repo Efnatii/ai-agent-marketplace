@@ -25,8 +25,6 @@ function overview(){
  const errors=D.stale.filter(z=>!['no_build','unfinished'].includes(z.reason));
  const usable=D.current&&S.status==='passed';
  const banner=D.draft?'Расчёт не запускался':D.partial?'Идёт расчёт':!D.current?'Архивный результат':names[S.status];
- const viewNote=net?`Просматривается ${short(v)} · ${names[q.state]}`:D.draft?'Формулы и основания доступны до компиляции':'Выберите ветвь с назначенными контактами';
- title('Обзор проекта',viewNote,net?button('go','circuit','Открыть схему →','primary'):button('go','logic','Проверить логику →','primary'));
  let top=pad(`<div class="between">${label('Редакция '+D.revision+' · '+(D.build?'сборка '+D.build:'данные проекта'))}${badge(banner,usable?'good':'warn')}</div>
  <h2 style="font-size:23px;margin:8px 0">${H(D.name)}</h2>
  <div class="overview-flow">${[
@@ -60,7 +58,6 @@ function overview(){
  return split(cols(top),side)
 }
 function logicMap(){
- title('Формальная логика и зависимости','Строка влияет на столбец. Выберите функцию для просмотра условий, контактов и результата.');
  const outs=D.order;
  if(!outs.length)return pad('Сейчас это библиотека без активных выходов. '+button('go','ledger','Проверить основания','link'));
  if(!outs.includes(logicOut))logicOut=outs.find(n=>changedProblems(n).length)||outs.find(n=>changed.has(n))||outs[0];
@@ -71,7 +68,7 @@ function logicMap(){
  }).join('');
  const cells=[...D.inputs,...outs].map(sig=>tr([H(sig),...outs.map(n=>{
     const direct=(ctrl.predecessors[n]||[]).includes(sig),coupled=(ctrl.successors[sig]||[]).includes(n),self=sig===n;
-    if(!direct&&!coupled&&!self)return '<span style="color:#bdcbcc">·</span>';
+    if(!direct&&!coupled&&!self)return '<span style="color:var(--line)">·</span>';
     return button('func',n,self?'—':direct?'●':'○',n===logicOut?'compact active':changed.has(n)?'compact inkwarn':'compact',sig+' → '+n);
   })])).join('');
  const n=logicOut,c=D.functions[n],l=D.logic[n],issues=changedProblems(n);

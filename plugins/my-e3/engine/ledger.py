@@ -7,12 +7,12 @@ from __future__ import annotations
 from copy import deepcopy
 
 import networkx as nx
-from . import formula,library,timer
+from . import formula,library,timer,equipment,device_checks
 from .common import (allowed,digest,ensure,fields,integer,number,pick,rid,
                      sequence,string,symbol,unique)
 
 KINDS = ('inputs','selector','function','supply','guard','mutex','analog','pulse',
-         'settle','hardware','review','citation','separation')
+         'equipment','settle','hardware','review','citation','separation')
 GOALS = ('width','housings','coil_ma','price','warnings','contacts')
 ORIGIN=('id','text','source','address','edition')
 DEFAULT_SETTINGS = {
@@ -41,14 +41,17 @@ def check_rule(c):
     def shape(*required):
         fields(c,('kind',*required))
     if k=='function':
-        shape('output','expr','load_ma','role')
+        fields(c,('kind','output','expr','load_ma','role'),('receiver',))
+        pick(c.get('receiver','resistive'),equipment.LOADS)
         symbol(c['output'])
         formula.parse(string(c['expr'],400))
         number(c['load_ma'],1,50)
         pick(c['role'],library.ROLES)
     elif k in ('inputs','selector'):
-        shape('signals')
+        fields(c,('kind','signals'),('operators',) if k=='inputs' else ())
         signals(c['signals'],8)
+        if k=='inputs':
+            equipment.check_inputs(c)
         if k=='selector':
             ensure(len(c['signals'])>=2,'Переключателю нужны как минимум два положения')
     elif k=='supply':
@@ -95,6 +98,8 @@ def check_rule(c):
         shape('output','max_ms')
         symbol(c['output'])
         integer(c['max_ms'],1,1000000)
+    elif k=='equipment':
+        device_checks.validate(c)
     elif k=='hardware':
         shape('signal','families','separate')
         symbol(c['signal'])
@@ -133,7 +138,7 @@ def record(r,change=False):
         if r['level']==2:
             ensure(a in ('add','clarify'),'Проектное решение не вправе отменять требования')
             if a=='add':
-                ensure(r['check'].get('kind') in ('hardware','settle','mutex','guard','review','separation'),
+                ensure(r['check'].get('kind') in ('equipment','hardware','settle','mutex','guard','review','separation'),
                        'Решение P2 может только вводить дополнительные ограничения')
     rid(r['id'])
     for k,n in zip(ORIGIN[1:],(3500,350,240,100)):
@@ -283,6 +288,8 @@ def references(rule,names):
         # Fault evidence belongs to the protected receiver and its consumers.
         # Other users of the same coil are rechecked in the resource stage.
         return {rule['output']}
+    if rule['kind']=='equipment' and rule['role']=='dc_source':
+        return set(names)
     if rule['kind']=='supply':
         return set(names)
     if rule.get('outputs'):
@@ -351,6 +358,7 @@ def prepare(intent):
         ensure(not used.intersection(item['signals']),'Пересекающиеся группы переключателя')
         used.update(item['signals'])
     bands=by_key(rows_of(active,'analog'),'signal')
+    equipment.bindings(decl,selectors,bands)
     pulses=by_key(rows_of(active,'pulse'),'output')
     guards=rows_of(active,'guard')
     separation=rows_of(active,'separation')
@@ -374,6 +382,8 @@ def prepare(intent):
             for linked in c['rules']:
                 if linked not in active or active[linked]['check']['kind']=='citation':
                     issue('broken_citation',k,'Уточните связь с действующим критерием '+linked)
+        if c['kind']=='equipment' and c['role']=='drive_window' and c['output'] not in pulses:
+            issue('no_pulse',k,'Привяжите привод к проверяемому импульсу '+c['output'])
         if c['kind']=='guard':
             ensure(c['input'] in inputs,'Защищаемый сигнал должен быть внешним входом')
             if c['input'] not in nx.ancestors(rg,c['output']):
