@@ -1,6 +1,8 @@
 # Native и Code Mode
 
-**Версия 1.0.46 для Windows x64.** [Установка](../../../plugins/native-code-mode/README.md) · [Изменения](docs/release-1.0.46.md) · [Измерения](docs/verification-146.md) · [22 команды](docs/commands.md)
+**Версия 1.0.47 для Windows x64.** [Установка](../../../plugins/native-code-mode/README.md) · [Изменения](docs/release-1.0.47.md) · [Измерения](docs/verification-147.md) · [22 команды](docs/commands.md)
+
+**Если код начинается с `require`.** В изолированном вызове Node.js можно передать `const path = require('node:path')` и вычисление сразу. Native проверяет синтаксис до запуска. Ошибка после записи файла не приведёт к автоматическому повтору программы. [Как определяется формат](docs/architecture-147.md) · [Измерения](docs/verification-147.md) · [Выпуск 1.0.46](docs/release-1.0.46.md).
 
 **Когда программа уже есть в проекте.** Передайте `{"title":"Рассчитать остаток","script_path":"cut.rs"}`. Native сам выберет Rust. Для `.m` добавьте `"language":"octave"` либо `"language":"matlab"`. Чтобы просто прочитать файл, используйте чтение текста. [Расширения, аргументы, проверка запуска](docs/architecture-146.md) · [Предыдущий выпуск](docs/release-1.0.45.md).
 

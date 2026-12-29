@@ -1,0 +1,300 @@
+{
+ "inventory": "47737d09c439f6e6bcd63a797f104b84e24a97b7b1cf2f1e18c7271e2740af68",
+ "before": {
+  "version": "1.0.46",
+  "token": "f0e6e99e6a85eda4371847b04f1b4b0686420634561f449b5c5bb9a01647d000",
+  "records": [
+   {
+    "id": "original-1",
+    "calls": 1,
+    "exit": 1,
+    "error": true,
+    "source": "789c17559b2248d41ac47c0afd606c315c98eb05ccd758c78434729a64ee8eb7",
+    "elapsed": 539.932,
+    "sgr": false,
+    "raw": "d57b2654c7b92b281f15c0033ade6ac49fe025384c9d5f157da32afdec74b25e",
+    "out": "d57b2654c7b92b281f15c0033ade6ac49fe025384c9d5f157da32afdec74b25e"
+   },
+   {
+    "id": "original-2",
+    "calls": 1,
+    "exit": 1,
+    "error": true,
+    "source": "d861c5209021c23fbe024060b8b03c10762da1ec9d1c131c3862ea64462ca344",
+    "elapsed": 377.609,
+    "sgr": false,
+    "raw": "d57b2654c7b92b281f15c0033ade6ac49fe025384c9d5f157da32afdec74b25e",
+    "out": "d57b2654c7b92b281f15c0033ade6ac49fe025384c9d5f157da32afdec74b25e"
+   },
+   {
+    "id": "strict",
+    "calls": 1,
+    "exit": 0,
+    "error": false,
+    "source": "a1a04fc9bbc03a2d7b35661897d86f4de7996129be261bf9c545d39dcc95a125",
+    "elapsed": 381.522,
+    "sgr": true,
+    "raw": "24f92d1b99c0856ee0b62c739ebbac06a18b68889c4a312981a169b79790ddff",
+    "out": "4d8dc0c3f2a2570ffd7a440b40b431bbe5a350c46907d580905e89e0300b76e6"
+   },
+   {
+    "id": "esm",
+    "calls": 1,
+    "exit": 0,
+    "error": false,
+    "source": "cd378d66f36bf6be03fe3d02d1a240e9ea88aed6f104ee321a38c60f5e872c49",
+    "elapsed": 420.459,
+    "sgr": false,
+    "raw": "78f9ac018e554365069108352dacabb7fbd15246edf19400677e3b54fe24e126",
+    "out": "78f9ac018e554365069108352dacabb7fbd15246edf19400677e3b54fe24e126"
+   },
+   {
+    "id": "top-await",
+    "calls": 1,
+    "exit": 0,
+    "error": false,
+    "source": "9001c7cb36a0c4f3483b9991450ec79cb6f7fa10cfe2ea1c66af276a81d329fd",
+    "elapsed": 371.101,
+    "sgr": false,
+    "raw": "78f9ac018e554365069108352dacabb7fbd15246edf19400677e3b54fe24e126",
+    "out": "78f9ac018e554365069108352dacabb7fbd15246edf19400677e3b54fe24e126"
+   },
+   {
+    "id": "explicit",
+    "calls": 1,
+    "exit": 0,
+    "error": false,
+    "source": "9925417893705c9d2de6be0c9ff36766fe0a21ff38c57ed54028d9aa9a415a3b",
+    "elapsed": 361.721,
+    "sgr": false,
+    "raw": "c084fba7baf6b259d2eaf35dc39bdcc0e37737560a022eb6ced4018424c2a3d8",
+    "out": "c084fba7baf6b259d2eaf35dc39bdcc0e37737560a022eb6ced4018424c2a3d8"
+   },
+   {
+    "id": "text",
+    "calls": 1,
+    "exit": 0,
+    "error": false,
+    "source": "693d66bde80a875e6d11b62a4fd8425af1d92e6207ead15341eafe9ac98c3d3a",
+    "elapsed": 367.288,
+    "sgr": false,
+    "raw": "9ffc87135f1e98e57b2ffc1d8e8c6e974b0ca50df0c41d9e8f28178ca4596a06",
+    "out": "9ffc87135f1e98e57b2ffc1d8e8c6e974b0ca50df0c41d9e8f28178ca4596a06"
+   },
+   {
+    "id": "ecma-file",
+    "calls": 1,
+    "exit": 0,
+    "error": false,
+    "source": "26868df45a21e17c3eea6f6d7c888d4025a162bfc6c7e73814db9be7af6eaafc",
+    "elapsed": 360.173,
+    "sgr": false,
+    "raw": "d635eb0f04715e8f7aa100b732492b223e0c5d9cd881d2027ca7e78a6ca57d8c",
+    "out": "d635eb0f04715e8f7aa100b732492b223e0c5d9cd881d2027ca7e78a6ca57d8c"
+   },
+   {
+    "id": "common-file",
+    "calls": 1,
+    "exit": 0,
+    "error": false,
+    "source": "35cd41315676ad582407c036a21e4fee231bc4773af940f3b6a200d7ba740603",
+    "elapsed": 365.325,
+    "sgr": false,
+    "raw": "fbf025750dabfb12afa24012b9f849e7b38648099da61917a4c3813b9bd0e3bf",
+    "out": "fbf025750dabfb12afa24012b9f849e7b38648099da61917a4c3813b9bd0e3bf"
+   }
+  ],
+  "modelUsed": false,
+  "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+  "driver": "5ac7f455b2ad24320f779d64d2d27b2a448d34c41df2ed4b518779bccebc044c",
+  "client": "08a61c59cf04390c1c576073208f755f9cbf7c622716ebacd766cc8b2a460f01",
+  "unchanged": true
+ },
+ "after": {
+  "version": "1.0.47",
+  "token": "47737d09c439f6e6bcd63a797f104b84e24a97b7b1cf2f1e18c7271e2740af68",
+  "records": [
+   {
+    "id": "original-1",
+    "calls": 1,
+    "exit": 0,
+    "error": false,
+    "source": "789c17559b2248d41ac47c0afd606c315c98eb05ccd758c78434729a64ee8eb7",
+    "elapsed": 812.773,
+    "sgr": false,
+    "raw": "7905a424f497c2243662dcd049f2329ca5f1ac016caef41623839315f9c94ae9",
+    "out": "20f525852130394034b12eb292ada881833a3aeeac3ea75b1b7e70a39c1d1466"
+   },
+   {
+    "id": "original-2",
+    "calls": 1,
+    "exit": 0,
+    "error": false,
+    "source": "d861c5209021c23fbe024060b8b03c10762da1ec9d1c131c3862ea64462ca344",
+    "elapsed": 422.162,
+    "sgr": false,
+    "raw": "2b6c449c3d810b3ee21d3e64c0b285e69647468bfaffc1788ed60fb2d948feeb",
+    "out": "21f243eec3e375683de4c877ce2d3ed25fe42b423c6247c2bc5f7bf71359962d"
+   },
+   {
+    "id": "project",
+    "calls": 1,
+    "exit": 0,
+    "error": false,
+    "source": "77b3c53d2891fe0873cf1cbb9428b48271434534c60e7b4b500b88b31df5c8dd",
+    "elapsed": 428.837,
+    "sgr": true,
+    "raw": "7b0acc7bc0ba39385aab1639e1cb9d984432bc3856763d55a857c90c6ac4cc4b",
+    "out": "3038bfb575bee6a0e61945eff8784835bb2c720634e42734678c083994b7f018"
+   },
+   {
+    "id": "argv",
+    "calls": 1,
+    "exit": 0,
+    "error": false,
+    "source": "93d26792c2b17643a99084141b7134a8b6d4ba3f423c8c3b1befa02fd8c1dc17",
+    "elapsed": 444.922,
+    "sgr": false,
+    "raw": "4c0d41079af8b4b22f7489814498717e8f350de5ff5557017d85d552846916f8",
+    "out": "4c0d41079af8b4b22f7489814498717e8f350de5ff5557017d85d552846916f8"
+   },
+   {
+    "id": "builtin",
+    "calls": 1,
+    "exit": 0,
+    "error": false,
+    "source": "5763171550c7bc93f3a68383cef84c0008cdc04030b091a58acb84794c7e10d7",
+    "elapsed": 387.682,
+    "sgr": false,
+    "raw": "59e4c86f30a071ecf648a036a06151d749f5a6c3805d15451da4be5af5b59d5d",
+    "out": "59e4c86f30a071ecf648a036a06151d749f5a6c3805d15451da4be5af5b59d5d"
+   },
+   {
+    "id": "no-retry",
+    "calls": 1,
+    "exit": 1,
+    "error": true,
+    "source": "b3ff14cc27863b2b9a329570fab86bb059316176b750f71f4538414cde7e11a8",
+    "elapsed": 363.494,
+    "sgr": false,
+    "raw": "c834f2b7ef2f64e303e55c43cc1d4f8fcc17d0243612e35552708cca6fbb36eb",
+    "out": "c834f2b7ef2f64e303e55c43cc1d4f8fcc17d0243612e35552708cca6fbb36eb"
+   },
+   {
+    "id": "parse-error",
+    "calls": 1,
+    "exit": 1,
+    "error": true,
+    "source": "ab92384b647599beb14bacab345f739e52d58d5dce97f46f5316452d068d82ff",
+    "elapsed": 387.45,
+    "sgr": false,
+    "raw": "999689ab76f273f0d8871979658f0467db5b5e725bb8cd10b67f13e2a1bf9c89",
+    "out": "999689ab76f273f0d8871979658f0467db5b5e725bb8cd10b67f13e2a1bf9c89"
+   },
+   {
+    "id": "detached-cjs",
+    "calls": 2,
+    "exit": 0,
+    "error": false,
+    "source": "125710da00b6556ccd6892e1d12016d5f170dffab82533c300895ae8cbe884f3",
+    "elapsed": 455.548,
+    "sgr": false,
+    "raw": "c0d5ab991d8309154b7143c36ace4ad5017cf8d1b54f051d3b868719b5ce2e9e",
+    "out": "c0d5ab991d8309154b7143c36ace4ad5017cf8d1b54f051d3b868719b5ce2e9e"
+   },
+   {
+    "id": "read",
+    "calls": 1,
+    "exit": 0,
+    "error": false,
+    "source": "130507a452e3c21b8534fef9b7f97dd9e7bac24909c30b0cb50dbe0b766e8ee2",
+    "elapsed": 444.352,
+    "sgr": false,
+    "raw": "c0d5ab991d8309154b7143c36ace4ad5017cf8d1b54f051d3b868719b5ce2e9e",
+    "out": "c0d5ab991d8309154b7143c36ace4ad5017cf8d1b54f051d3b868719b5ce2e9e"
+   },
+   {
+    "id": "strict",
+    "calls": 1,
+    "exit": 0,
+    "error": false,
+    "source": "a1a04fc9bbc03a2d7b35661897d86f4de7996129be261bf9c545d39dcc95a125",
+    "elapsed": 411.388,
+    "sgr": true,
+    "raw": "24f92d1b99c0856ee0b62c739ebbac06a18b68889c4a312981a169b79790ddff",
+    "out": "4d8dc0c3f2a2570ffd7a440b40b431bbe5a350c46907d580905e89e0300b76e6"
+   },
+   {
+    "id": "esm",
+    "calls": 1,
+    "exit": 0,
+    "error": false,
+    "source": "cd378d66f36bf6be03fe3d02d1a240e9ea88aed6f104ee321a38c60f5e872c49",
+    "elapsed": 432.084,
+    "sgr": false,
+    "raw": "78f9ac018e554365069108352dacabb7fbd15246edf19400677e3b54fe24e126",
+    "out": "78f9ac018e554365069108352dacabb7fbd15246edf19400677e3b54fe24e126"
+   },
+   {
+    "id": "top-await",
+    "calls": 1,
+    "exit": 0,
+    "error": false,
+    "source": "9001c7cb36a0c4f3483b9991450ec79cb6f7fa10cfe2ea1c66af276a81d329fd",
+    "elapsed": 421.972,
+    "sgr": false,
+    "raw": "78f9ac018e554365069108352dacabb7fbd15246edf19400677e3b54fe24e126",
+    "out": "78f9ac018e554365069108352dacabb7fbd15246edf19400677e3b54fe24e126"
+   },
+   {
+    "id": "explicit",
+    "calls": 1,
+    "exit": 0,
+    "error": false,
+    "source": "9925417893705c9d2de6be0c9ff36766fe0a21ff38c57ed54028d9aa9a415a3b",
+    "elapsed": 425.627,
+    "sgr": false,
+    "raw": "c084fba7baf6b259d2eaf35dc39bdcc0e37737560a022eb6ced4018424c2a3d8",
+    "out": "c084fba7baf6b259d2eaf35dc39bdcc0e37737560a022eb6ced4018424c2a3d8"
+   },
+   {
+    "id": "text",
+    "calls": 1,
+    "exit": 0,
+    "error": false,
+    "source": "693d66bde80a875e6d11b62a4fd8425af1d92e6207ead15341eafe9ac98c3d3a",
+    "elapsed": 422.037,
+    "sgr": false,
+    "raw": "9ffc87135f1e98e57b2ffc1d8e8c6e974b0ca50df0c41d9e8f28178ca4596a06",
+    "out": "9ffc87135f1e98e57b2ffc1d8e8c6e974b0ca50df0c41d9e8f28178ca4596a06"
+   },
+   {
+    "id": "ecma-file",
+    "calls": 1,
+    "exit": 0,
+    "error": false,
+    "source": "26868df45a21e17c3eea6f6d7c888d4025a162bfc6c7e73814db9be7af6eaafc",
+    "elapsed": 405.872,
+    "sgr": false,
+    "raw": "d635eb0f04715e8f7aa100b732492b223e0c5d9cd881d2027ca7e78a6ca57d8c",
+    "out": "d635eb0f04715e8f7aa100b732492b223e0c5d9cd881d2027ca7e78a6ca57d8c"
+   },
+   {
+    "id": "common-file",
+    "calls": 1,
+    "exit": 0,
+    "error": false,
+    "source": "35cd41315676ad582407c036a21e4fee231bc4773af940f3b6a200d7ba740603",
+    "elapsed": 418.745,
+    "sgr": false,
+    "raw": "fbf025750dabfb12afa24012b9f849e7b38648099da61917a4c3813b9bd0e3bf",
+    "out": "fbf025750dabfb12afa24012b9f849e7b38648099da61917a4c3813b9bd0e3bf"
+   }
+  ],
+  "modelUsed": false,
+  "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+  "driver": "5ac7f455b2ad24320f779d64d2d27b2a448d34c41df2ed4b518779bccebc044c",
+  "client": "08a61c59cf04390c1c576073208f755f9cbf7c622716ebacd766cc8b2a460f01",
+  "unchanged": true
+ }
+}

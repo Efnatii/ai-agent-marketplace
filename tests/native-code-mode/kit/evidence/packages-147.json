@@ -1,0 +1,1606 @@
+{
+ "inventory": "47737d09c439f6e6bcd63a797f104b84e24a97b7b1cf2f1e18c7271e2740af68",
+ "inference": false,
+ "scenarios": {
+  "automatic": {
+   "rows": [
+    {
+     "key": "explicit-auto",
+     "want": true,
+     "observed": true,
+     "ok": true
+    },
+    {
+     "key": "auto-inline",
+     "want": [
+      "42",
+      "42",
+      "42",
+      "42"
+     ],
+     "observed": [
+      "42",
+      "42",
+      "42",
+      "42"
+     ],
+     "ok": true
+    },
+    {
+     "key": "implicit",
+     "want": [
+      "42",
+      "42",
+      "42",
+      "42"
+     ],
+     "observed": [
+      "42",
+      "42",
+      "42",
+      "42"
+     ],
+     "ok": true
+    },
+    {
+     "key": "ts-alias",
+     "want": "42",
+     "observed": "42",
+     "ok": true
+    },
+    {
+     "key": "no-implicit-string-exec",
+     "want": "42",
+     "observed": "42",
+     "ok": true
+    },
+    {
+     "key": "ambiguous-refused",
+     "want": true,
+     "observed": true,
+     "ok": true
+    },
+    {
+     "key": "actual-dispatch",
+     "want": [
+      "node",
+      "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+     ],
+     "observed": [
+      "node",
+      "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+     ],
+     "ok": true
+    },
+    {
+     "key": "no-wrapper",
+     "want": 3,
+     "observed": 3,
+     "ok": true
+    }
+   ],
+   "test": "49aee45b13659a54e741873ae94474008b3fef212aaf4b4ade8e384e0dde135f",
+   "version": "1.0.47",
+   "harness": "e66968ed1fed56c9c7889792b2bc48de5808eb95257a1b05f81e8360dfd76806",
+   "calls": 14,
+   "shell": 0,
+   "accepted": true,
+   "unchanged": true,
+   "runner": "auto138.py",
+   "source": "01449adc50a3a984a6379e43234147b8f3234afd2f0bdcb3d05bd629dded4a7a"
+  },
+  "locked": {
+   "rows": [
+    {
+     "key": "no-matching-library-before-install",
+     "want": {
+      "node": null,
+      "bun": null,
+      "python": null,
+      "powershell": null
+     },
+     "observed": {
+      "node": null,
+      "bun": null,
+      "python": null,
+      "powershell": null
+     },
+     "ok": true
+    },
+    {
+     "key": "matching-helper",
+     "want": [
+      "1.0.47",
+      "5f6df02733e64bb6c564c1431ce04cef0d04c42cb1824926e2adbe1d74551458"
+     ],
+     "observed": [
+      "1.0.47",
+      "5f6df02733e64bb6c564c1431ce04cef0d04c42cb1824926e2adbe1d74551458"
+     ],
+     "ok": true
+    },
+    {
+     "key": "wrong-bytes-blocked",
+     "want": [
+      "install",
+      false,
+      true
+     ],
+     "observed": [
+      "install",
+      false,
+      true
+     ],
+     "ok": true
+    },
+    {
+     "key": "no-launch-for-mismatch",
+     "want": 0,
+     "observed": 0,
+     "ok": true
+    },
+    {
+     "key": "ready-node",
+     "want": [
+      "node",
+      "papaparse",
+      "5.7.2",
+      true,
+      false
+     ],
+     "observed": [
+      "node",
+      "papaparse",
+      "5.7.2",
+      true,
+      false
+     ],
+     "ok": true
+    },
+    {
+     "key": "manager-runs-node",
+     "want": 1,
+     "observed": 1,
+     "ok": true
+    },
+    {
+     "key": "lock-cleared-node",
+     "want": false,
+     "observed": false,
+     "ok": true
+    },
+    {
+     "key": "ready-bun",
+     "want": [
+      "bun",
+      "decimal.js",
+      "10.6.0",
+      true,
+      false
+     ],
+     "observed": [
+      "bun",
+      "decimal.js",
+      "10.6.0",
+      true,
+      false
+     ],
+     "ok": true
+    },
+    {
+     "key": "manager-runs-bun",
+     "want": 1,
+     "observed": 1,
+     "ok": true
+    },
+    {
+     "key": "lock-cleared-bun",
+     "want": false,
+     "observed": false,
+     "ok": true
+    },
+    {
+     "key": "ready-python",
+     "want": [
+      "python",
+      "openpyxl",
+      "3.1.5",
+      true,
+      false
+     ],
+     "observed": [
+      "python",
+      "openpyxl",
+      "3.1.5",
+      true,
+      false
+     ],
+     "ok": true
+    },
+    {
+     "key": "manager-runs-python",
+     "want": 1,
+     "observed": 1,
+     "ok": true
+    },
+    {
+     "key": "lock-cleared-python",
+     "want": false,
+     "observed": false,
+     "ok": true
+    },
+    {
+     "key": "ready-powershell",
+     "want": [
+      "powershell",
+      "ImportExcel",
+      "7.8.10",
+      true,
+      false
+     ],
+     "observed": [
+      "powershell",
+      "ImportExcel",
+      "7.8.10",
+      true,
+      false
+     ],
+     "ok": true
+    },
+    {
+     "key": "manager-runs-powershell",
+     "want": 1,
+     "observed": 1,
+     "ok": true
+    },
+    {
+     "key": "lock-cleared-powershell",
+     "want": false,
+     "observed": false,
+     "ok": true
+    },
+    {
+     "key": "same-session-catalog",
+     "want": {
+      "node": "5.7.2",
+      "bun": "10.6.0",
+      "python": "3.1.5",
+      "powershell": "7.8.10"
+     },
+     "observed": {
+      "node": "5.7.2",
+      "bun": "10.6.0",
+      "python": "3.1.5",
+      "powershell": "7.8.10"
+     },
+     "ok": true
+    },
+    {
+     "key": "reconnected-catalog",
+     "want": {
+      "node": "5.7.2",
+      "bun": "10.6.0",
+      "python": "3.1.5",
+      "powershell": "7.8.10"
+     },
+     "observed": {
+      "node": "5.7.2",
+      "bun": "10.6.0",
+      "python": "3.1.5",
+      "powershell": "7.8.10"
+     },
+     "ok": true
+    },
+    {
+     "key": "transitive-xml-dependency",
+     "want": {
+      "python": "2.0.0"
+     },
+     "observed": {
+      "python": "2.0.0"
+     },
+     "ok": true
+    },
+    {
+     "key": "fresh-versions",
+     "want": {
+      "node": "5.7.2",
+      "bun": "10.6.0",
+      "python": "3.1.5",
+      "powershell": "7.8.10"
+     },
+     "observed": {
+      "node": "5.7.2",
+      "bun": "10.6.0",
+      "python": "3.1.5",
+      "powershell": "7.8.10"
+     },
+     "ok": true
+    },
+    {
+     "key": "fresh-imports-node",
+     "want": "[2,0,\"QS2\"]",
+     "observed": "[2,0,\"QS2\"]",
+     "ok": true
+    },
+    {
+     "key": "fresh-imports-bun",
+     "want": "70.40",
+     "observed": "70.40",
+     "ok": true
+    },
+    {
+     "key": "fresh-imports-python",
+     "want": "QS2 8",
+     "observed": "QS2 8",
+     "ok": true
+    },
+    {
+     "key": "fresh-imports-powershell",
+     "want": "7.8.10/AB",
+     "observed": "7.8.10/AB",
+     "ok": true
+    },
+    {
+     "key": "fresh-reuse-node",
+     "want": "11",
+     "observed": "11",
+     "ok": true
+    },
+    {
+     "key": "fresh-reuse-bun",
+     "want": "7040",
+     "observed": "7040",
+     "ok": true
+    },
+    {
+     "key": "fresh-reuse-python",
+     "want": "11",
+     "observed": "11",
+     "ok": true
+    },
+    {
+     "key": "fresh-reuse-powershell",
+     "want": "AAA",
+     "observed": "AAA",
+     "ok": true
+    },
+    {
+     "key": "fresh-node-export",
+     "want": "function",
+     "observed": "function",
+     "ok": true
+    },
+    {
+     "key": "fresh-local-path-bun",
+     "want": true,
+     "observed": true,
+     "ok": true
+    },
+    {
+     "key": "fresh-local-path-python",
+     "want": true,
+     "observed": true,
+     "ok": true
+    },
+    {
+     "key": "fresh-local-path-powershell",
+     "want": true,
+     "observed": true,
+     "ok": true
+    },
+    {
+     "key": "reconnected-versions",
+     "want": {
+      "node": "5.7.2",
+      "bun": "10.6.0",
+      "python": "3.1.5",
+      "powershell": "7.8.10"
+     },
+     "observed": {
+      "node": "5.7.2",
+      "bun": "10.6.0",
+      "python": "3.1.5",
+      "powershell": "7.8.10"
+     },
+     "ok": true
+    },
+    {
+     "key": "reconnected-imports-node",
+     "want": "[2,0,\"QS2\"]",
+     "observed": "[2,0,\"QS2\"]",
+     "ok": true
+    },
+    {
+     "key": "reconnected-imports-bun",
+     "want": "70.40",
+     "observed": "70.40",
+     "ok": true
+    },
+    {
+     "key": "reconnected-imports-python",
+     "want": "QS2 8",
+     "observed": "QS2 8",
+     "ok": true
+    },
+    {
+     "key": "reconnected-imports-powershell",
+     "want": "7.8.10/AB",
+     "observed": "7.8.10/AB",
+     "ok": true
+    },
+    {
+     "key": "reconnected-reuse-node",
+     "want": "11",
+     "observed": "11",
+     "ok": true
+    },
+    {
+     "key": "reconnected-reuse-bun",
+     "want": "7040",
+     "observed": "7040",
+     "ok": true
+    },
+    {
+     "key": "reconnected-reuse-python",
+     "want": "11",
+     "observed": "11",
+     "ok": true
+    },
+    {
+     "key": "reconnected-reuse-powershell",
+     "want": "AAA",
+     "observed": "AAA",
+     "ok": true
+    },
+    {
+     "key": "reconnected-node-export",
+     "want": "function",
+     "observed": "function",
+     "ok": true
+    },
+    {
+     "key": "reconnected-local-path-bun",
+     "want": true,
+     "observed": true,
+     "ok": true
+    },
+    {
+     "key": "reconnected-local-path-python",
+     "want": true,
+     "observed": true,
+     "ok": true
+    },
+    {
+     "key": "reconnected-local-path-powershell",
+     "want": true,
+     "observed": true,
+     "ok": true
+    },
+    {
+     "key": "node-pinned",
+     "want": "5.7.2",
+     "observed": "5.7.2",
+     "ok": true
+    },
+    {
+     "key": "matched-locked-packages",
+     "want": [
+      [
+       "node",
+       "papaparse",
+       "5.7.2"
+      ],
+      [
+       "bun",
+       "decimal.js",
+       "10.6.0"
+      ],
+      [
+       "python",
+       "openpyxl",
+       "3.1.5"
+      ],
+      [
+       "powershell",
+       "ImportExcel",
+       "7.8.10"
+      ]
+     ],
+     "observed": [
+      [
+       "node",
+       "papaparse",
+       "5.7.2"
+      ],
+      [
+       "bun",
+       "decimal.js",
+       "10.6.0"
+      ],
+      [
+       "python",
+       "openpyxl",
+       "3.1.5"
+      ],
+      [
+       "powershell",
+       "ImportExcel",
+       "7.8.10"
+      ]
+     ],
+     "ok": true
+    }
+   ],
+   "test": "7061d1445bb96b86c27b9dc692f278e5ef66069fde19865885e3e2e26fdff3c4",
+   "version": "1.0.47",
+   "harness": "e66968ed1fed56c9c7889792b2bc48de5808eb95257a1b05f81e8360dfd76806",
+   "calls": 84,
+   "shell": 0,
+   "accepted": true,
+   "unchanged": true,
+   "runner": "known_packages138.py",
+   "source": "537f30bdecd7fda4c2fa0024d9d04cd0e4d84a277c440f90bb7cb10e7c8360aa"
+  },
+  "novel": {
+   "rows": [
+    {
+     "key": "fresh-names",
+     "want": {
+      "node": null,
+      "bun": null,
+      "python": null,
+      "powershell": null
+     },
+     "observed": {
+      "node": null,
+      "bun": null,
+      "python": null,
+      "powershell": null
+     },
+     "ok": true
+    },
+    {
+     "key": "before",
+     "want": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "observed": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "ok": true
+    },
+    {
+     "key": "add-node",
+     "want": 0,
+     "observed": 0,
+     "ok": true
+    },
+    {
+     "key": "add-bun",
+     "want": 0,
+     "observed": 0,
+     "ok": true
+    },
+    {
+     "key": "add-python",
+     "want": 0,
+     "observed": 0,
+     "ok": true
+    },
+    {
+     "key": "add-powershell",
+     "want": 0,
+     "observed": 0,
+     "ok": true
+    },
+    {
+     "key": "warm-node",
+     "want": [
+      "node",
+      "ncmaf2110e6cf",
+      "1.0.0",
+      "metadata"
+     ],
+     "observed": [
+      "node",
+      "ncmaf2110e6cf",
+      "1.0.0",
+      "metadata"
+     ],
+     "ok": true
+    },
+    {
+     "key": "warm-bun",
+     "want": [
+      "bun",
+      "ncmcf2110e6cf",
+      "1.0.0",
+      "metadata"
+     ],
+     "observed": [
+      "bun",
+      "ncmcf2110e6cf",
+      "1.0.0",
+      "metadata"
+     ],
+     "ok": true
+    },
+    {
+     "key": "warm-python",
+     "want": [
+      "python",
+      "ncmdf2110e6cf",
+      "1.0.0",
+      "metadata"
+     ],
+     "observed": [
+      "python",
+      "ncmdf2110e6cf",
+      "1.0.0",
+      "metadata"
+     ],
+     "ok": true
+    },
+    {
+     "key": "warm-powershell",
+     "want": [
+      "powershell",
+      "ncmef2110e6cf",
+      "1.0.0",
+      "metadata"
+     ],
+     "observed": [
+      "powershell",
+      "ncmef2110e6cf",
+      "1.0.0",
+      "metadata"
+     ],
+     "ok": true
+    },
+    {
+     "key": "workspace-results",
+     "want": [
+      "40",
+      "10.0"
+     ],
+     "observed": [
+      "40",
+      "10.0"
+     ],
+     "ok": true
+    },
+    {
+     "key": "desktop-node",
+     "want": [
+      "node",
+      "ncmaf2110e6cf",
+      "1.0.0",
+      "metadata"
+     ],
+     "observed": [
+      "node",
+      "ncmaf2110e6cf",
+      "1.0.0",
+      "metadata"
+     ],
+     "ok": true
+    },
+    {
+     "key": "desktop-bun",
+     "want": [
+      "bun",
+      "ncmcf2110e6cf",
+      "1.0.0",
+      "metadata"
+     ],
+     "observed": [
+      "bun",
+      "ncmcf2110e6cf",
+      "1.0.0",
+      "metadata"
+     ],
+     "ok": true
+    },
+    {
+     "key": "desktop-python",
+     "want": [
+      "python",
+      "ncmdf2110e6cf",
+      "1.0.0",
+      "metadata"
+     ],
+     "observed": [
+      "python",
+      "ncmdf2110e6cf",
+      "1.0.0",
+      "metadata"
+     ],
+     "ok": true
+    },
+    {
+     "key": "desktop-powershell",
+     "want": [
+      "powershell",
+      "ncmef2110e6cf",
+      "1.0.0",
+      "metadata"
+     ],
+     "observed": [
+      "powershell",
+      "ncmef2110e6cf",
+      "1.0.0",
+      "metadata"
+     ],
+     "ok": true
+    },
+    {
+     "key": "desktop-results",
+     "want": [
+      "40",
+      "31",
+      "10.0",
+      "17"
+     ],
+     "observed": [
+      "40",
+      "31",
+      "10.0",
+      "17"
+     ],
+     "ok": true
+    },
+    {
+     "key": "model-lookups",
+     "want": [
+      [
+       "node",
+       "ncmaf2110e6cf",
+       "1.0.0"
+      ],
+      [
+       "bun",
+       "ncmcf2110e6cf",
+       "1.0.0"
+      ],
+      [
+       "python",
+       "ncmdf2110e6cf",
+       "1.0.0"
+      ],
+      [
+       "powershell",
+       "ncmef2110e6cf",
+       "1.0.0"
+      ],
+      [
+       "node",
+       "ncmaf2110e6cf",
+       "1.0.0"
+      ],
+      [
+       "bun",
+       "ncmcf2110e6cf",
+       "1.0.0"
+      ],
+      [
+       "powershell",
+       "ncmef2110e6cf",
+       "1.0.0"
+      ]
+     ],
+     "observed": [
+      [
+       "node",
+       "ncmaf2110e6cf",
+       "1.0.0"
+      ],
+      [
+       "bun",
+       "ncmcf2110e6cf",
+       "1.0.0"
+      ],
+      [
+       "python",
+       "ncmdf2110e6cf",
+       "1.0.0"
+      ],
+      [
+       "powershell",
+       "ncmef2110e6cf",
+       "1.0.0"
+      ],
+      [
+       "node",
+       "ncmaf2110e6cf",
+       "1.0.0"
+      ],
+      [
+       "bun",
+       "ncmcf2110e6cf",
+       "1.0.0"
+      ],
+      [
+       "powershell",
+       "ncmef2110e6cf",
+       "1.0.0"
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "key": "dispatch",
+     "want": [
+      [
+       "node/ncmaf2110e6cf",
+       "40"
+      ],
+      [
+       "bun/ncmcf2110e6cf",
+       "31"
+      ],
+      [
+       "python/ncmdf2110e6cf",
+       "10.0"
+      ],
+      [
+       "powershell/ncmef2110e6cf",
+       "17"
+      ]
+     ],
+     "observed": [
+      [
+       "node/ncmaf2110e6cf",
+       "40"
+      ],
+      [
+       "bun/ncmcf2110e6cf",
+       "31"
+      ],
+      [
+       "python/ncmdf2110e6cf",
+       "10.0"
+      ],
+      [
+       "powershell/ncmef2110e6cf",
+       "17"
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "key": "branches",
+     "want": 4,
+     "observed": 4,
+     "ok": true
+    },
+    {
+     "key": "stale",
+     "want": [
+      true,
+      0
+     ],
+     "observed": [
+      true,
+      0
+     ],
+     "ok": true
+    },
+    {
+     "key": "reconnected-node",
+     "want": [
+      "node",
+      "ncmaf2110e6cf",
+      "1.0.0",
+      "metadata"
+     ],
+     "observed": [
+      "node",
+      "ncmaf2110e6cf",
+      "1.0.0",
+      "metadata"
+     ],
+     "ok": true
+    },
+    {
+     "key": "reconnected-bun",
+     "want": [
+      "bun",
+      "ncmcf2110e6cf",
+      "1.0.0",
+      "metadata"
+     ],
+     "observed": [
+      "bun",
+      "ncmcf2110e6cf",
+      "1.0.0",
+      "metadata"
+     ],
+     "ok": true
+    },
+    {
+     "key": "reconnected-python",
+     "want": [
+      "python",
+      "ncmdf2110e6cf",
+      "1.0.0",
+      "metadata"
+     ],
+     "observed": [
+      "python",
+      "ncmdf2110e6cf",
+      "1.0.0",
+      "metadata"
+     ],
+     "ok": true
+    },
+    {
+     "key": "reconnected-powershell",
+     "want": [
+      "powershell",
+      "ncmef2110e6cf",
+      "1.0.0",
+      "metadata"
+     ],
+     "observed": [
+      "powershell",
+      "ncmef2110e6cf",
+      "1.0.0",
+      "metadata"
+     ],
+     "ok": true
+    },
+    {
+     "key": "read-only-results",
+     "want": [
+      "40",
+      "10.0"
+     ],
+     "observed": [
+      "40",
+      "10.0"
+     ],
+     "ok": true
+    }
+   ],
+   "test": "b47200c54b1a9c40fd8573b5d059eeaa83071f53623536a170c57a051e9ada45",
+   "version": "1.0.47",
+   "harness": "e66968ed1fed56c9c7889792b2bc48de5808eb95257a1b05f81e8360dfd76806",
+   "calls": 54,
+   "shell": 0,
+   "accepted": true,
+   "unchanged": true,
+   "runner": "new_packages138.py",
+   "source": "260141d612a015c27bf23a0c69691c223c5c4608a7e2a87f7d9a0b7fc4987134"
+  },
+  "batch": {
+   "rows": [
+    {
+     "key": "match-0",
+     "want": [
+      [
+       "node",
+       "papaparse",
+       "5.7.2"
+      ],
+      [
+       "bun",
+       "decimal.js",
+       "10.6.0"
+      ],
+      [
+       "python",
+       "openpyxl",
+       "3.1.5"
+      ],
+      [
+       "powershell",
+       "ImportExcel",
+       "7.8.10"
+      ],
+      [
+       "node",
+       "ncmaf2110e6cf",
+       "1.0.0"
+      ],
+      [
+       "bun",
+       "ncmcf2110e6cf",
+       "1.0.0"
+      ],
+      [
+       "python",
+       "ncmdf2110e6cf",
+       "1.0.0"
+      ],
+      [
+       "powershell",
+       "ncmef2110e6cf",
+       "1.0.0"
+      ],
+      "apply_patch",
+      "service_mcp",
+      "code_mode",
+      [
+       "node",
+       "ncmaf2110e6cf",
+       "1.0.0"
+      ]
+     ],
+     "observed": [
+      [
+       "node",
+       "papaparse",
+       "5.7.2"
+      ],
+      [
+       "bun",
+       "decimal.js",
+       "10.6.0"
+      ],
+      [
+       "python",
+       "openpyxl",
+       "3.1.5"
+      ],
+      [
+       "powershell",
+       "ImportExcel",
+       "7.8.10"
+      ],
+      [
+       "node",
+       "ncmaf2110e6cf",
+       "1.0.0"
+      ],
+      [
+       "bun",
+       "ncmcf2110e6cf",
+       "1.0.0"
+      ],
+      [
+       "python",
+       "ncmdf2110e6cf",
+       "1.0.0"
+      ],
+      [
+       "powershell",
+       "ncmef2110e6cf",
+       "1.0.0"
+      ],
+      "apply_patch",
+      "service_mcp",
+      "code_mode",
+      [
+       "node",
+       "ncmaf2110e6cf",
+       "1.0.0"
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "key": "one-request-0",
+     "want": 1,
+     "observed": 1,
+     "ok": true
+    },
+    {
+     "key": "ordered-0",
+     "want": [
+      "Получить поля CSV с заголовками и переносами в кавычках в Node.js",
+      "Проверить в TypeScript округление сумм до копеек",
+      "Прочитать формулы и стили в файле XLSX",
+      "Показать листы Excel через PowerShell",
+      "Заполнение кабельного лотка",
+      {
+       "query": "Прогноз закупок в TypeScript",
+       "language": "bun"
+      },
+      {
+       "query": "Калибровка датчика температуры",
+       "language": "python"
+      },
+      "Резерв шкафа",
+      "Исправить две строки файла через apply_patch",
+      "Вызвать один инструмент сервиса MCP",
+      "Параллельно прочитать данные из двух MCP",
+      "Заполнение кабельного лотка"
+     ],
+     "observed": [
+      "Получить поля CSV с заголовками и переносами в кавычках в Node.js",
+      "Проверить в TypeScript округление сумм до копеек",
+      "Прочитать формулы и стили в файле XLSX",
+      "Показать листы Excel через PowerShell",
+      "Заполнение кабельного лотка",
+      {
+       "query": "Прогноз закупок в TypeScript",
+       "language": "bun"
+      },
+      {
+       "query": "Калибровка датчика температуры",
+       "language": "python"
+      },
+      "Резерв шкафа",
+      "Исправить две строки файла через apply_patch",
+      "Вызвать один инструмент сервиса MCP",
+      "Параллельно прочитать данные из двух MCP",
+      "Заполнение кабельного лотка"
+     ],
+     "ok": true
+    },
+    {
+     "key": "match-1",
+     "want": [
+      "code_mode",
+      [
+       "bun",
+       "decimal.js",
+       "10.6.0"
+      ],
+      [
+       "bun",
+       "ncmcf2110e6cf",
+       "1.0.0"
+      ],
+      [
+       "powershell",
+       "ImportExcel",
+       "7.8.10"
+      ],
+      [
+       "python",
+       "openpyxl",
+       "3.1.5"
+      ],
+      [
+       "python",
+       "ncmdf2110e6cf",
+       "1.0.0"
+      ],
+      [
+       "node",
+       "ncmaf2110e6cf",
+       "1.0.0"
+      ],
+      [
+       "powershell",
+       "ncmef2110e6cf",
+       "1.0.0"
+      ],
+      [
+       "node",
+       "papaparse",
+       "5.7.2"
+      ],
+      "apply_patch",
+      [
+       "node",
+       "ncmaf2110e6cf",
+       "1.0.0"
+      ],
+      "service_mcp"
+     ],
+     "observed": [
+      "code_mode",
+      [
+       "bun",
+       "decimal.js",
+       "10.6.0"
+      ],
+      [
+       "bun",
+       "ncmcf2110e6cf",
+       "1.0.0"
+      ],
+      [
+       "powershell",
+       "ImportExcel",
+       "7.8.10"
+      ],
+      [
+       "python",
+       "openpyxl",
+       "3.1.5"
+      ],
+      [
+       "python",
+       "ncmdf2110e6cf",
+       "1.0.0"
+      ],
+      [
+       "node",
+       "ncmaf2110e6cf",
+       "1.0.0"
+      ],
+      [
+       "powershell",
+       "ncmef2110e6cf",
+       "1.0.0"
+      ],
+      [
+       "node",
+       "papaparse",
+       "5.7.2"
+      ],
+      "apply_patch",
+      [
+       "node",
+       "ncmaf2110e6cf",
+       "1.0.0"
+      ],
+      "service_mcp"
+     ],
+     "ok": true
+    },
+    {
+     "key": "one-request-1",
+     "want": 1,
+     "observed": 1,
+     "ok": true
+    },
+    {
+     "key": "ordered-1",
+     "want": [
+      "Параллельно прочитать данные из двух MCP",
+      "Проверить в TypeScript округление сумм до копеек",
+      {
+       "query": "Прогноз закупок в TypeScript",
+       "language": "bun"
+      },
+      "Показать листы Excel через PowerShell",
+      "Прочитать формулы и стили в файле XLSX",
+      {
+       "query": "Калибровка датчика температуры",
+       "language": "python"
+      },
+      "Заполнение кабельного лотка",
+      "Резерв шкафа",
+      "Получить поля CSV с заголовками и переносами в кавычках в Node.js",
+      "Исправить две строки файла через apply_patch",
+      "Заполнение кабельного лотка",
+      "Вызвать один инструмент сервиса MCP"
+     ],
+     "observed": [
+      "Параллельно прочитать данные из двух MCP",
+      "Проверить в TypeScript округление сумм до копеек",
+      {
+       "query": "Прогноз закупок в TypeScript",
+       "language": "bun"
+      },
+      "Показать листы Excel через PowerShell",
+      "Прочитать формулы и стили в файле XLSX",
+      {
+       "query": "Калибровка датчика температуры",
+       "language": "python"
+      },
+      "Заполнение кабельного лотка",
+      "Резерв шкафа",
+      "Получить поля CSV с заголовками и переносами в кавычках в Node.js",
+      "Исправить две строки файла через apply_patch",
+      "Заполнение кабельного лотка",
+      "Вызвать один инструмент сервиса MCP"
+     ],
+     "ok": true
+    }
+   ],
+   "test": "7a9e8225e45744cd7226f8d77a9d322e73a9ae57109cf5dc667155a5361113ba",
+   "version": "1.0.47",
+   "harness": "e66968ed1fed56c9c7889792b2bc48de5808eb95257a1b05f81e8360dfd76806",
+   "calls": 2,
+   "shell": 0,
+   "accepted": true,
+   "unchanged": true,
+   "runner": "batch138.py",
+   "source": "95e85dc6d534800a727ca753fd010c06ad1234d3a6611f2fb69596be194489f9"
+  },
+  "program": {
+   "rows": [
+    {
+     "key": "empty",
+     "want": {
+      "node": null
+     },
+     "observed": {
+      "node": null
+     },
+     "ok": true
+    },
+    {
+     "key": "before",
+     "want": [
+      null,
+      null
+     ],
+     "observed": [
+      null,
+      null
+     ],
+     "ok": true
+    },
+    {
+     "key": "install-1.0.0",
+     "want": 0,
+     "observed": 0,
+     "ok": true
+    },
+    {
+     "key": "found-1.0.0",
+     "want": [
+      [
+       "program",
+       "probe-c2116cd4bb",
+       "ncm-tool-c2116cd4bb",
+       "1.0.0",
+       "node",
+       "node/node_modules/ncm-tool-c2116cd4bb/calc.mjs",
+       "metadata"
+      ],
+      [
+       "program",
+       "probe-c2116cd4bb",
+       "ncm-tool-c2116cd4bb",
+       "1.0.0",
+       "node",
+       "node/node_modules/ncm-tool-c2116cd4bb/calc.mjs",
+       "metadata"
+      ]
+     ],
+     "observed": [
+      [
+       "program",
+       "probe-c2116cd4bb",
+       "ncm-tool-c2116cd4bb",
+       "1.0.0",
+       "node",
+       "node/node_modules/ncm-tool-c2116cd4bb/calc.mjs",
+       "metadata"
+      ],
+      [
+       "program",
+       "probe-c2116cd4bb",
+       "ncm-tool-c2116cd4bb",
+       "1.0.0",
+       "node",
+       "node/node_modules/ncm-tool-c2116cd4bb/calc.mjs",
+       "metadata"
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "key": "result-1.0.0",
+     "want": [
+      72,
+      1
+     ],
+     "observed": [
+      72,
+      1
+     ],
+     "ok": true
+    },
+    {
+     "key": "install-2.0.0",
+     "want": 0,
+     "observed": 0,
+     "ok": true
+    },
+    {
+     "key": "found-2.0.0",
+     "want": [
+      [
+       "program",
+       "probe-c2116cd4bb",
+       "ncm-tool-c2116cd4bb",
+       "2.0.0",
+       "node",
+       "node/node_modules/ncm-tool-c2116cd4bb/calc.mjs",
+       "metadata"
+      ],
+      [
+       "program",
+       "probe-c2116cd4bb",
+       "ncm-tool-c2116cd4bb",
+       "2.0.0",
+       "node",
+       "node/node_modules/ncm-tool-c2116cd4bb/calc.mjs",
+       "metadata"
+      ]
+     ],
+     "observed": [
+      [
+       "program",
+       "probe-c2116cd4bb",
+       "ncm-tool-c2116cd4bb",
+       "2.0.0",
+       "node",
+       "node/node_modules/ncm-tool-c2116cd4bb/calc.mjs",
+       "metadata"
+      ],
+      [
+       "program",
+       "probe-c2116cd4bb",
+       "ncm-tool-c2116cd4bb",
+       "2.0.0",
+       "node",
+       "node/node_modules/ncm-tool-c2116cd4bb/calc.mjs",
+       "metadata"
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "key": "result-2.0.0",
+     "want": [
+      72,
+      2
+     ],
+     "observed": [
+      72,
+      2
+     ],
+     "ok": true
+    },
+    {
+     "key": "uninstall",
+     "want": [
+      0,
+      false
+     ],
+     "observed": [
+      0,
+      false
+     ],
+     "ok": true
+    },
+    {
+     "key": "removed",
+     "want": [
+      null,
+      null
+     ],
+     "observed": [
+      null,
+      null
+     ],
+     "ok": true
+    },
+    {
+     "key": "reopened",
+     "want": [
+      null,
+      null
+     ],
+     "observed": [
+      null,
+      null
+     ],
+     "ok": true
+    }
+   ],
+   "test": "40b08dafed2ca35483d6e665a9168aca7462f2711da45112b41541b0efc72879",
+   "version": "1.0.47",
+   "harness": "e66968ed1fed56c9c7889792b2bc48de5808eb95257a1b05f81e8360dfd76806",
+   "calls": 16,
+   "shell": 0,
+   "accepted": true,
+   "unchanged": true,
+   "runner": "cli_lifecycle138.py",
+   "source": "7717a539fbe89bd31126dddba4bae75b411879c3721f1bea25f9f37f549e3634"
+  },
+  "projects": {
+   "rows": [
+    {
+     "key": "project-versions",
+     "want": [
+      [
+       0,
+       "node",
+       "2.0.1"
+      ],
+      [
+       1,
+       "bun",
+       "7.0.3"
+      ],
+      [
+       2,
+       "bun",
+       "2.0.1"
+      ],
+      [
+       3,
+       "node",
+       "7.0.3"
+      ],
+      [
+       0,
+       "node",
+       "2.0.1"
+      ],
+      [
+       1,
+       "bun",
+       "7.0.3"
+      ]
+     ],
+     "observed": [
+      [
+       0,
+       "node",
+       "2.0.1"
+      ],
+      [
+       1,
+       "bun",
+       "7.0.3"
+      ],
+      [
+       2,
+       "bun",
+       "2.0.1"
+      ],
+      [
+       3,
+       "node",
+       "7.0.3"
+      ],
+      [
+       0,
+       "node",
+       "2.0.1"
+      ],
+      [
+       1,
+       "bun",
+       "7.0.3"
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "key": "one-batch",
+     "want": 1,
+     "observed": 1,
+     "ok": true
+    },
+    {
+     "key": "six-project-executions",
+     "want": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "observed": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "ok": true
+    }
+   ],
+   "test": "5179ea4c459513b27ba841c7aacdc7eaee86f3bdc304f1c4b205e8e6b683973e",
+   "version": "1.0.47",
+   "harness": "e66968ed1fed56c9c7889792b2bc48de5808eb95257a1b05f81e8360dfd76806",
+   "calls": 8,
+   "shell": 0,
+   "accepted": true,
+   "unchanged": true,
+   "runner": "project_server_140.py",
+   "source": "5c77a13ba03ecd993a283915c08b83ac5bb15b2935ac495c080a165aa4cd4683"
+  }
+ }
+}

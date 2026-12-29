@@ -27,7 +27,7 @@ description: >-
 - PowerShell → `{"title":"Узнать версию модуля","language":"powershell","code":"Get-Module -ListAvailable Pester"}`
 - Python → `{"title":"Проверить граф","language":"python","code":"import networkx as nx\nprint(nx.__version__)"}`
 - TypeScript → `{"title":"Проверить цену","language":"bun","source_type":"typescript","code":"const p: number = 6;\nconsole.log(p * 2)"}`. JS в Bun — без `source_type`.
-- Node.js → `{"title":"Узнать папку","code":"nodeRepl.write(nodeRepl.cwd)"}`. В REPL нет `process` и `node:process`. Импорт из проекта → `project`. Отдельный процесс → `mode:"isolated"` и `console.log`.
+- Node.js → `{"title":"Узнать папку","code":"nodeRepl.write(nodeRepl.cwd)"}`. В REPL нет `process` и `node:process`. Импорт из проекта → `project`. В отдельном процессе используй `mode:"isolated"`, `await import()` и `console.log`. Если готовый код начинается с `const fs = require("node:fs")`, Native выберет CommonJS. Для `await` верхнего уровня применяй `import`.
 - Сохраняй язык исходника и зависимости проекта. SQL → `language:"sql"`, `inputs.tables`.
 - C, C++, C#, Rust, R, Julia, MATLAB, Octave, Lua и WAT → `op:"doctor"`, `inputs.languages`. [Среды](references/runtimes.md).
 - Готовый файл любого языка → `script_path:"audit.py", args:["за май"]` без `code` и обёртки JS. Для `.m` укажи `language:"matlab"` или `"octave"`.
