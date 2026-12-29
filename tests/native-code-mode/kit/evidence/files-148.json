@@ -1,0 +1,441 @@
+{
+  "inventory": "ccb3a386d5577743ee05963b3b3adf009c65aa073c6f5847d99fb6b4d05e9da4",
+  "version": "1.0.48",
+  "helper": "d03a9c7d8148173d6e2245ad3a8d6605a23d0184a7df670f07b564f148983d8b",
+  "fixtures": "719544d177698ad46c9a9686b6c7362bc6f25611a8227f94bac364fbe08bcf28",
+  "queries": [
+    "Запусти готовый расчёт из файла feed.jl без изменения исходника",
+    "Запусти готовый расчёт из файла matrix.R без изменения исходника",
+    "Запусти готовый расчёт из файла analyse.rs без изменения исходника",
+    "Запусти готовый расчёт из файла net.lua без изменения исходника",
+    "Запусти готовый расчёт из файла logic.c без изменения исходника",
+    "Запусти готовый расчёт из файла power.cpp без изменения исходника",
+    "Запусти готовый расчёт из файла points.csx без изменения исходника",
+    "Запусти готовый расчёт из файла score.wat без изменения исходника",
+    "Запусти готовый расчёт из файла queries.sql без изменения исходника",
+    "Запусти готовый расчёт из файла sample.js без изменения исходника",
+    "Запусти готовый расчёт из файла capacity.ts без изменения исходника",
+    "Запусти готовый расчёт из файла new.py без изменения исходника",
+    "Запусти готовый расчёт из файла prices.ps1 без изменения исходника",
+    "Запусти готовый расчёт из файла нагрузка.m в MATLAB без изменения исходника",
+    "Запусти готовый расчёт из файла потери.m в Octave без изменения исходника",
+    "Только прочитай файл feed.jl как текст без запуска",
+    "Запусти файл curve.m",
+    "Проверь файл analyse.rs без выполнения"
+  ],
+  "hints": [
+    {
+      "selection": {
+        "kind": "runtime",
+        "language": "julia",
+        "check": "doctor",
+        "preflight": {
+          "op": "doctor",
+          "language": "julia"
+        },
+        "file": true
+      }
+    },
+    {
+      "selection": {
+        "kind": "runtime",
+        "language": "r",
+        "check": "doctor",
+        "preflight": {
+          "op": "doctor",
+          "language": "r"
+        },
+        "file": true
+      }
+    },
+    {
+      "selection": {
+        "kind": "runtime",
+        "language": "rust",
+        "check": "doctor",
+        "preflight": {
+          "op": "doctor",
+          "language": "rust"
+        },
+        "file": true
+      }
+    },
+    {
+      "selection": {
+        "kind": "runtime",
+        "language": "lua",
+        "check": "doctor",
+        "preflight": {
+          "op": "doctor",
+          "language": "lua"
+        },
+        "file": true
+      }
+    },
+    {
+      "selection": {
+        "kind": "runtime",
+        "language": "c",
+        "check": "doctor",
+        "preflight": {
+          "op": "doctor",
+          "language": "c"
+        },
+        "file": true
+      }
+    },
+    {
+      "selection": {
+        "kind": "runtime",
+        "language": "cpp",
+        "check": "doctor",
+        "preflight": {
+          "op": "doctor",
+          "language": "cpp"
+        },
+        "file": true
+      }
+    },
+    {
+      "selection": {
+        "kind": "runtime",
+        "language": "csharp",
+        "check": "doctor",
+        "preflight": {
+          "op": "doctor",
+          "language": "csharp"
+        },
+        "file": true
+      }
+    },
+    {
+      "selection": {
+        "kind": "runtime",
+        "language": "wasm",
+        "check": "doctor",
+        "preflight": {
+          "op": "doctor",
+          "language": "wasm"
+        },
+        "file": true
+      }
+    },
+    {
+      "selection": {
+        "kind": "runtime",
+        "language": "sql",
+        "check": "doctor",
+        "preflight": {
+          "op": "doctor",
+          "language": "sql"
+        },
+        "file": true
+      }
+    },
+    {
+      "field": {
+        "name": "script_path",
+        "hint": "script_path и args для файла. Для .js в Bun задайте language:\"bun\""
+      }
+    },
+    {
+      "field": {
+        "name": "script_path",
+        "hint": "script_path и args для файла. Для .js в Bun задайте language:\"bun\""
+      }
+    },
+    {
+      "field": {
+        "name": "script_path",
+        "hint": "script_path и args для файла. Для .js в Bun задайте language:\"bun\""
+      }
+    },
+    {
+      "field": {
+        "name": "script_path",
+        "hint": "script_path и args для файла. Для .js в Bun задайте language:\"bun\""
+      }
+    },
+    {
+      "selection": {
+        "kind": "runtime",
+        "language": "matlab",
+        "check": "doctor",
+        "preflight": {
+          "op": "doctor",
+          "language": "matlab"
+        },
+        "file": true
+      }
+    },
+    {
+      "selection": {
+        "kind": "runtime",
+        "language": "octave",
+        "check": "doctor",
+        "preflight": {
+          "op": "doctor",
+          "language": "octave"
+        },
+        "file": true
+      }
+    },
+    {
+      "field": {
+        "name": "code",
+        "sourceText": true,
+        "hint": "Для просмотра прочитайте файл как текст, например через fs.readFile. Оставьте script_path пустым."
+      }
+    },
+    {
+      "field": {
+        "name": "language",
+        "ambiguousScript": true,
+        "hint": "Расширение .m неоднозначно. Уточните среду проекта, затем передайте matlab либо octave вместе с script_path."
+      }
+    },
+    {
+      "field": {
+        "name": "code",
+        "sourceText": true,
+        "hint": "Для просмотра прочитайте файл как текст, например через fs.readFile. Оставьте script_path пустым."
+      }
+    }
+  ],
+  "doctor": {
+    "bun": "found",
+    "c": "found",
+    "cpp": "found",
+    "csharp": "found",
+    "julia": "found",
+    "lua": "found",
+    "matlab": "found",
+    "node": "found",
+    "octave": "found",
+    "powershell": "found",
+    "python": "found",
+    "r": "found",
+    "rust": "found",
+    "sql": "found",
+    "wasm": "found"
+  },
+  "runs": {
+    "julia": {
+      "path": "feed.jl",
+      "languageArg": null,
+      "calls": 1,
+      "before": "e7dbd3c36b77107a9878992311b0532d229da34b318026e42a6cbbce7c26dc87",
+      "after": "e7dbd3c36b77107a9878992311b0532d229da34b318026e42a6cbbce7c26dc87",
+      "noShell": true,
+      "ms": 1434.742,
+      "out": "2 4",
+      "exit": 0,
+      "waits": 0,
+      "rawSha": "0e400bbcbc6a5bffc759a272e70fc4f97530fa71d5c23f7e140aab44c942c00d",
+      "rawBytes": 5
+    },
+    "r": {
+      "path": "matrix.R",
+      "languageArg": null,
+      "calls": 1,
+      "before": "4f93ea8057e045595b0c4eca6a906af1da2fd4d0c576e4d6b1d5b062579dbf43",
+      "after": "4f93ea8057e045595b0c4eca6a906af1da2fd4d0c576e4d6b1d5b062579dbf43",
+      "noShell": true,
+      "ms": 386.971,
+      "out": "4 3",
+      "exit": 0,
+      "waits": 0,
+      "rawSha": "6503cbe80edf28b843dbe42e8ca28eae79de2a7ccf7ac45baecf08886f36fa1c",
+      "rawBytes": 6
+    },
+    "rust": {
+      "path": "analyse.rs",
+      "languageArg": null,
+      "calls": 1,
+      "before": "51ee064b5524b19cab3972b7a5d01b1f5fbff8d772b631d9674cb81e7ca41a47",
+      "after": "51ee064b5524b19cab3972b7a5d01b1f5fbff8d772b631d9674cb81e7ca41a47",
+      "noShell": true,
+      "ms": 726.635,
+      "out": "29",
+      "exit": 0,
+      "waits": 0,
+      "rawSha": "cc40d093b4b0aa5f9ce40061b3489183aab268da0be0400dee53e5a6480d9346",
+      "rawBytes": 4
+    },
+    "lua": {
+      "path": "net.lua",
+      "languageArg": null,
+      "calls": 1,
+      "before": "61ca812c85d31259079a622db443b63b29fd4d74a364446c3fb85ed839f39eb7",
+      "after": "61ca812c85d31259079a622db443b63b29fd4d74a364446c3fb85ed839f39eb7",
+      "noShell": true,
+      "ms": 410.623,
+      "out": "2,4,5",
+      "exit": 0,
+      "waits": 0,
+      "rawSha": "45c8ebb6f3740d646474d072826ab43a7e38e62de1a3956ab3caa8ad35de100d",
+      "rawBytes": 7
+    },
+    "c": {
+      "path": "logic.c",
+      "languageArg": null,
+      "calls": 1,
+      "before": "68232cf0e4dffb7750309280b54d2ea7c013acebcf777c3c0175096b4cdf2de1",
+      "after": "68232cf0e4dffb7750309280b54d2ea7c013acebcf777c3c0175096b4cdf2de1",
+      "noShell": true,
+      "ms": 441.199,
+      "out": "4097,63,2200,400",
+      "exit": 0,
+      "waits": 0,
+      "rawSha": "1883a7c07eaec56af845f55321f96e1a568aad0c536df6fe14b3d05a9082ba70",
+      "rawBytes": 19
+    },
+    "cpp": {
+      "path": "power.cpp",
+      "languageArg": null,
+      "calls": 1,
+      "before": "f6e12f871f475b22d80bc23f030d9b105eda5806b458a1ad07a8297327cadd72",
+      "after": "f6e12f871f475b22d80bc23f030d9b105eda5806b458a1ad07a8297327cadd72",
+      "noShell": true,
+      "ms": 796.003,
+      "out": "10 16 32 63",
+      "exit": 0,
+      "waits": 0,
+      "rawSha": "e2b9eeeeb3732595d6abda194d96eb99e6161c884add87fc21a300358dd60e95",
+      "rawBytes": 15
+    },
+    "csharp": {
+      "path": "points.csx",
+      "languageArg": null,
+      "calls": 1,
+      "before": "833af291cb3ac6f719b0415fa7dda48dfb508c0e697d24f6777bec44d676c954",
+      "after": "833af291cb3ac6f719b0415fa7dda48dfb508c0e697d24f6777bec44d676c954",
+      "noShell": true,
+      "ms": 1371.117,
+      "out": "3704",
+      "exit": 0,
+      "waits": 0,
+      "rawSha": "356b17e8f771971eb7fdbd7f5188172740ecb0f72bb032772de41ab2e97092fe",
+      "rawBytes": 7
+    },
+    "wasm": {
+      "path": "score.wat",
+      "languageArg": null,
+      "calls": 1,
+      "before": "fea62c63563573090b47e7cb9ecea508804dbe19fb51fdb32fa45d2f00396209",
+      "after": "fea62c63563573090b47e7cb9ecea508804dbe19fb51fdb32fa45d2f00396209",
+      "noShell": true,
+      "ms": 381.568,
+      "out": "5",
+      "exit": 0,
+      "waits": 0,
+      "rawSha": "7fb2aaeaf3eef66b52db104118c30f62899f5f0df520350a94a8fcb843c0dfdf",
+      "rawBytes": 3
+    },
+    "sql": {
+      "path": "queries.sql",
+      "languageArg": null,
+      "calls": 1,
+      "before": "b8a74a2a45f1b87b51a3bb92d404ebb4d269882ba36e4a6d03f18da95f8a0db8",
+      "after": "b8a74a2a45f1b87b51a3bb92d404ebb4d269882ba36e4a6d03f18da95f8a0db8",
+      "noShell": true,
+      "ms": 1065.968,
+      "out": "A = 2050, B = 455",
+      "exit": 0,
+      "waits": 0,
+      "rawSha": "f1015c3a5a4d198eec38a9a02ae2ae11b607aafda062b1f95a9ea32b85cf5093",
+      "rawBytes": 331
+    },
+    "node": {
+      "path": "sample.js",
+      "languageArg": null,
+      "calls": 1,
+      "before": "a0fd2f015b025465365a43e54b2a41b1e931302cdc43bb025f834c8d5313cae4",
+      "after": "a0fd2f015b025465365a43e54b2a41b1e931302cdc43bb025f834c8d5313cae4",
+      "noShell": true,
+      "ms": 356.251,
+      "out": "A-B-C",
+      "exit": 0,
+      "waits": 0,
+      "rawSha": "059a801fbfd110d563b2863441d2750a52bd4c24a6c476517db9c8a7496652e2",
+      "rawBytes": 6
+    },
+    "bun": {
+      "path": "capacity.ts",
+      "languageArg": null,
+      "calls": 1,
+      "before": "63b05fdcfda509dd58dc5d63fa09acdfa8057335133ad7c66b0bedd7acdde3fe",
+      "after": "63b05fdcfda509dd58dc5d63fa09acdfa8057335133ad7c66b0bedd7acdde3fe",
+      "noShell": true,
+      "ms": 434.572,
+      "out": "120",
+      "exit": 0,
+      "waits": 0,
+      "rawSha": "36b1dadb9ca59c05f52f31b07972c609189dcde9f66d874d6780a325c64dac7c",
+      "rawBytes": 17,
+      "verbatim": "\u001b[0m\u001b[33m120\u001b[0m\n"
+    },
+    "python": {
+      "path": "new.py",
+      "languageArg": null,
+      "calls": 1,
+      "before": "497be2de08959667101405c88676ecfd0532c53a7ffa6026db8ed33e6e4667c2",
+      "after": "497be2de08959667101405c88676ecfd0532c53a7ffa6026db8ed33e6e4667c2",
+      "noShell": true,
+      "ms": 471.142,
+      "out": "25",
+      "exit": 0,
+      "waits": 0,
+      "rawSha": "50e1c70ff6acbb8a6c78e18ccc9428fb7b473a6be9320e52019a66cd32afba95",
+      "rawBytes": 4
+    },
+    "powershell": {
+      "path": "prices.ps1",
+      "languageArg": null,
+      "calls": 1,
+      "before": "38f8f74690f6892fbde588a766a2416b1e6a8c85b660ca744ce52d3a65f8c310",
+      "after": "38f8f74690f6892fbde588a766a2416b1e6a8c85b660ca744ce52d3a65f8c310",
+      "noShell": true,
+      "ms": 1117.263,
+      "out": "238",
+      "exit": 0,
+      "waits": 0,
+      "rawSha": "ab0aa92c770fbdf4bbd191382d9730d06d2c8de842ca3816d362b9706c4f4b68",
+      "rawBytes": 5
+    },
+    "matlab": {
+      "path": "нагрузка.m",
+      "languageArg": "matlab",
+      "calls": 2,
+      "before": "15b2682b2381ba97c891c3490ea31de2d2f9a0b8dafd8a5d2f54e2983cbaabae",
+      "after": "15b2682b2381ba97c891c3490ea31de2d2f9a0b8dafd8a5d2f54e2983cbaabae",
+      "noShell": true,
+      "ms": 8170.048,
+      "out": "7 3",
+      "exit": 0,
+      "waits": 1,
+      "rawSha": "778e4f3fa5b36b5982705a3c300dc7aa6788a80545a8c46e88680dd993a2dd2a",
+      "rawBytes": 6,
+      "runtime": "matlab",
+      "sourceAlias": true
+    },
+    "octave": {
+      "path": "потери.m",
+      "languageArg": "octave",
+      "calls": 1,
+      "before": "b1fbcebd181fa4c34e599b22a8478725688d4e6b564a7310920e7671909bae88",
+      "after": "b1fbcebd181fa4c34e599b22a8478725688d4e6b564a7310920e7671909bae88",
+      "noShell": true,
+      "ms": 1229.731,
+      "out": "2 4 1",
+      "exit": 0,
+      "waits": 0,
+      "rawSha": "418720c4843028e876abae40f98661be9dffaa0a02473d8e7a7e6aa596d5686e",
+      "rawBytes": 7
+    }
+  },
+  "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+  "inference": false,
+  "caller": "08a61c59cf04390c1c576073208f755f9cbf7c622716ebacd766cc8b2a460f01",
+  "unchanged": true
+}

@@ -1,0 +1,902 @@
+{
+ "inventory": "ccb3a386d5577743ee05963b3b3adf009c65aa073c6f5847d99fb6b4d05e9da4",
+ "html": "84c6e030d449e435bca8a11e56df2b6deac12bdbfc71076eeb6d2007117cff62",
+ "before": {
+  "inventory": "47737d09c439f6e6bcd63a797f104b84e24a97b7b1cf2f1e18c7271e2740af68",
+  "engine": "native-482bf41345cd8dfb",
+  "app": "9429026a913953932e3446741fba7ff0ea4337c401eda795699ef2996e349474",
+  "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+  "fixture": "local-only",
+  "modelInference": false,
+  "run": "99e5c674fdf3e23a93ae26b5df558922bf7b5bbc5c2568da6ceefed2ad236d7d",
+  "desktop": "0adf8e4f4503b90a3b362baa0dc33accd7044bc91b982158e60262fd58a59250",
+  "server": "edd70dd9bf4f5d760ba6d2e2b42d0709837a5ea82bfbe188de62890bc4692fc0",
+  "probes": {
+   "cjs": {
+    "json": "ff682ec34404fdb265ffe304b4fd072aa1319be33567928e8c2485f69c1fd52e",
+    "png": "bce608f9557b561112ee64128e05a779c11c8931a97af0e3d6a0971b3b6dfadc",
+    "size": [
+     1600,
+     830
+    ],
+    "title": "Рассчитать количество клемм по имени файла",
+    "tabs": 2,
+    "visible": 1,
+    "peak": 2,
+    "changes": 0,
+    "height": 302,
+    "overflow": 0,
+    "result": {
+     "cabinets": 17,
+     "terminals": 221
+    }
+   },
+   "mixed": {
+    "json": "dc39131d59b8406cc07f6bcc8eba7a954edef987804060c5988c0f2359950545",
+    "png": "4f4ccfde9094733c9327b8d963b9db47c1a875e11507df031489eeb6834931c6",
+    "size": [
+     1600,
+     830
+    ],
+    "title": "Проверить длину линии",
+    "tabs": 5,
+    "visible": 1,
+    "peak": 2,
+    "changes": 0,
+    "height": 208,
+    "overflow": 0,
+    "result": 168
+   },
+   "error": {
+    "json": "33e18622458a6f99b4d4b47bb64d0776d72395c993828ace34fd6e65a9c8aec9",
+    "png": "ca9acc44713a5beb9933cadf09f278324936c515ab8c1451f1808a7a9f216493",
+    "size": [
+     1600,
+     830
+    ],
+    "title": "Проверить допустимую нагрузку",
+    "tabs": 7,
+    "visible": 1,
+    "peak": 2,
+    "changes": 0,
+    "height": 310,
+    "overflow": 0,
+    "source": "681e5efdd6daeb726b5828849806f25570181b6eb979a65facdbcac8c515457d",
+    "raw": "f4d977d3f51e3bbc21e5a51979f6d190302ace03ac37bcbcc1da4a93cb9de36a",
+    "shown": "f4d977d3f51e3bbc21e5a51979f6d190302ace03ac37bcbcc1da4a93cb9de36a",
+    "rawBytes": 694,
+    "shownBytes": 694,
+    "reason": "Код завершения: 1. Error: Превышен предел 24 А",
+    "lines": 3,
+    "stderr": "Ошибка · stderr · text",
+    "report": true
+   }
+  },
+  "aligned": {
+   "json": "fdd964e2a1061f6efd2cfc2495a1021102ff209d9f2719e70bfb040a86d4190b",
+   "png": "4203248c5bb6ec8999cf3f66d5200d5adc57661ccf097d903954857ea157db7f",
+   "size": [
+    1600,
+    830
+   ]
+  }
+ },
+ "after": {
+  "inventory": "ccb3a386d5577743ee05963b3b3adf009c65aa073c6f5847d99fb6b4d05e9da4",
+  "engine": "native-23400fc737328841",
+  "app": "9429026a913953932e3446741fba7ff0ea4337c401eda795699ef2996e349474",
+  "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+  "fixture": "local-only",
+  "modelInference": false,
+  "run": "6a5fd032b276a5dcfa9b81b980aefd0a77b44b7321a66774ebc4f578da8547e7",
+  "desktop": "346337122d5d2cc01d121ead977373720237478521220c2550370410ee2ceee8",
+  "server": "7273366faf409a1dd1cb25db1398c6394c2e23928f0ff42be280f366661774a9",
+  "probes": {
+   "cjs": {
+    "json": "78383569437ae7e4d9455dd374f55a0ebcb383f4e1c02fdbb9240c9fb061589e",
+    "png": "5f8751f3f031e6ec18dabb9c149344dbef2ccd9ba98f9f85786ffe3ce3ea534b",
+    "size": [
+     1600,
+     830
+    ],
+    "title": "Рассчитать количество клемм по имени файла",
+    "tabs": 2,
+    "visible": 1,
+    "peak": 2,
+    "changes": 0,
+    "height": 302,
+    "overflow": 0,
+    "result": {
+     "cabinets": 17,
+     "terminals": 221
+    }
+   },
+   "mixed": {
+    "json": "ce722ab3d531b8b40128e51bbf325c00e938a0601a7d28c89b437fe13f69663a",
+    "png": "4f4ccfde9094733c9327b8d963b9db47c1a875e11507df031489eeb6834931c6",
+    "size": [
+     1600,
+     830
+    ],
+    "title": "Проверить длину линии",
+    "tabs": 5,
+    "visible": 1,
+    "peak": 2,
+    "changes": 0,
+    "height": 208,
+    "overflow": 0,
+    "result": 168
+   },
+   "error": {
+    "json": "47114cfb828a89e19b4cf51fcde8b7b3a31275392b938d4356a7ce119ed6df4b",
+    "png": "ca9acc44713a5beb9933cadf09f278324936c515ab8c1451f1808a7a9f216493",
+    "size": [
+     1600,
+     830
+    ],
+    "title": "Проверить допустимую нагрузку",
+    "tabs": 7,
+    "visible": 1,
+    "peak": 2,
+    "changes": 0,
+    "height": 310,
+    "overflow": 0,
+    "source": "681e5efdd6daeb726b5828849806f25570181b6eb979a65facdbcac8c515457d",
+    "raw": "f4d977d3f51e3bbc21e5a51979f6d190302ace03ac37bcbcc1da4a93cb9de36a",
+    "shown": "f4d977d3f51e3bbc21e5a51979f6d190302ace03ac37bcbcc1da4a93cb9de36a",
+    "rawBytes": 694,
+    "shownBytes": 694,
+    "reason": "Код завершения: 1. Error: Превышен предел 24 А",
+    "lines": 3,
+    "stderr": "Ошибка · stderr · text",
+    "report": true
+   }
+  },
+  "aligned": {
+   "json": "bc155cdf893e5ecf73fdc527d73fca70130675594056d2e0b08cca90e3ad53c4",
+   "png": "4203248c5bb6ec8999cf3f66d5200d5adc57661ccf097d903954857ea157db7f",
+   "size": [
+    1600,
+    830
+   ]
+  }
+ },
+ "cases": {
+  "batch-align-again": {
+   "json": "e2d34e87fd3288f7bbccdd5ff2c9156450a885b8cfe34c6603b6094878f95171",
+   "png": "4203248c5bb6ec8999cf3f66d5200d5adc57661ccf097d903954857ea157db7f",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 2,
+   "loaded": 2,
+   "visible": 1,
+   "height": 310,
+   "action": false
+  },
+  "batch-align-awaited": {
+   "json": "0a4860babed6b29f4ed928cdbfa92e2f8ce08df42fcc639d0c77fe9e99b7d0e5",
+   "png": "65e4e051f877d05a7cdac3b4e03f9cdba9a1056501a9d99f618e61d763644a89",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 9,
+   "loaded": 9,
+   "visible": 1,
+   "height": 339,
+   "action": false,
+   "contains": [
+    "Рассчитать мощность из файла нагрузка.m",
+    "Продолжается в фоне"
+   ]
+  },
+  "batch-align-cjs": {
+   "json": "020831f8478da7cc28ff23dddcd8b717364c66973d9e60d9cd09456c9ca5f1ac",
+   "png": "51dc4be7a9df9ffa9182e7c6d5f131a5989ba6796d41f25cbb3534b0a1c93924",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 2,
+   "loaded": 2,
+   "visible": 1,
+   "height": 302,
+   "action": false,
+   "contains": [
+    "\"terminals\": 221"
+   ]
+  },
+  "batch-align-code": {
+   "json": "2756cfe13a8801345dc6e469b7d3d984dff306e7e79db468e587c14a09573561",
+   "png": "56f57bcd74c08a8a9f72ce394e652b03c13ee3cdd482553e5ad2f097d25e39ec",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 9,
+   "loaded": 9,
+   "visible": 1,
+   "height": 544,
+   "action": false,
+   "contains": [
+    "Код ячейки · javascript",
+    "Выбрать среду для готового расчёта"
+   ]
+  },
+  "batch-align-done": {
+   "json": "1cbdb8ffe8e74ab17b3431225379fe3aa6680824cc25ae64640c0afac58b4f48",
+   "png": "8f8a995fd7c6411487474ab4aa6beaf2005478c419d12b89181443b77b5b31d3",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 9,
+   "loaded": 9,
+   "visible": 1,
+   "height": 339,
+   "action": false
+  },
+  "batch-align-error": {
+   "json": "bc155cdf893e5ecf73fdc527d73fca70130675594056d2e0b08cca90e3ad53c4",
+   "png": "4203248c5bb6ec8999cf3f66d5200d5adc57661ccf097d903954857ea157db7f",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 2,
+   "loaded": 2,
+   "visible": 1,
+   "height": 310,
+   "action": false
+  },
+  "batch-align-exit": {
+   "json": "02b09a2bde5fcd9922326b6ba1b8a5a6b2bb853a8b81407da8ffd72aa5d6cb4e",
+   "png": "25c6db788b4d9ca4bc9f8bbb62dd131639dbdb82e1176972f91e2947bdd7d62d",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 9,
+   "loaded": 9,
+   "visible": 1,
+   "height": 422,
+   "action": false
+  },
+  "batch-align-ext": {
+   "json": "dc9b6e93041e86fffc11fa679d9d90b5e215d2a3d5571166ba0c2fded97be60e",
+   "png": "0d93e850da44c82a57fe3d166b1fab5263bcd4cd2ec2d0738c8d05f0889409a4",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 2,
+   "loaded": 2,
+   "visible": 1,
+   "height": 208,
+   "action": false,
+   "contains": [
+    ".csv"
+   ]
+  },
+  "batch-align-final": {
+   "json": "a0c0a993c74947496d962372849f7cf440b43f0932c66e070f6a8495de0185e1",
+   "png": "b19ef612c815d2afc409e3a88327980d0ce5d64e176dd561d7e1619d7487f89e",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 2,
+   "loaded": 2,
+   "visible": 1,
+   "height": 422,
+   "action": false,
+   "contains": [
+    "Код · matlab",
+    "Ошибка · stderr",
+    "Дождаться расчёта мощности",
+    "Код завершения: 1."
+   ]
+  },
+  "batch-align-focus": {
+   "json": "1d9471a3c6a08ba0bc60e868b9334dd8e21d9aee7532a425721894506987fad0",
+   "png": "25c6db788b4d9ca4bc9f8bbb62dd131639dbdb82e1176972f91e2947bdd7d62d",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 9,
+   "loaded": 9,
+   "visible": 1,
+   "height": 422,
+   "action": false
+  },
+  "batch-align-hint": {
+   "json": "95ef4d74cf49e81a1f8f34570cd8266effe1d523e692e358e85b1295b0830988",
+   "png": "a12424ab2490869f5a278cad405ada6af8a339e7f6b77802faef6946a40d195e",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 9,
+   "loaded": 9,
+   "visible": 1,
+   "height": 192,
+   "action": false,
+   "contains": [
+    "Выбрать среду для готового расчёта"
+   ]
+  },
+  "batch-align-matlab": {
+   "json": "cdceb8106bd3716985cbdefbfe3c774a9f719a72d5c8cdc37e91f24b97176f60",
+   "png": "8f8a995fd7c6411487474ab4aa6beaf2005478c419d12b89181443b77b5b31d3",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 9,
+   "loaded": 9,
+   "visible": 1,
+   "height": 339,
+   "action": false,
+   "contains": [
+    "Код · matlab",
+    "Продолжается в фоне"
+   ]
+  },
+  "batch-align-parent": {
+   "json": "a730de6291e9f185ec7d0f8f097afadc23764442bf6636f2b122ec953e030969",
+   "png": "41fce352a5c3f5e332855e94902578eabba6ff45c57a7ee22f728e79a60db2f0",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 9,
+   "loaded": 9,
+   "visible": 1,
+   "height": 434,
+   "action": false,
+   "contains": [
+    "Код ячейки · javascript",
+    "wait_ms"
+   ]
+  },
+  "batch-align-reopened": {
+   "json": "e94921f87fd7bcde5d14835f9a377d6608af0bd42b2d34e129f2a533846ff370",
+   "png": "0a986369af971bbcb132776dca7d63643138ebdaf2fc02de7cfdc117ba3453c9",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 2,
+   "loaded": 2,
+   "visible": 1,
+   "height": 302,
+   "action": false,
+   "contains": [
+    "\"terminals\": 221"
+   ]
+  },
+  "batch-align-restored": {
+   "json": "40cf0b1b910f77d72970beafa664bc04200857b923f07501d4c84f15b92f589b",
+   "png": "b19ef612c815d2afc409e3a88327980d0ce5d64e176dd561d7e1619d7487f89e",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 9,
+   "loaded": 9,
+   "visible": 1,
+   "height": 422,
+   "action": false,
+   "contains": [
+    "Ошибка · stderr",
+    "Код · matlab"
+   ]
+  },
+  "batch-align-source": {
+   "json": "7725412b754a535b63c7a77014357a309df3efa7285377f16c5e2c917d1a77b1",
+   "png": "b5cd3bba6cdbd6bb7aed2fee5d2b7e4083a85313933374947c8d334f02a7746a",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 9,
+   "loaded": 9,
+   "visible": 1,
+   "height": 302,
+   "action": false
+  },
+  "batch-align-trace": {
+   "json": "286fb9fdbd36126557926acf3dd8ba704fd815f7399774c25206f98e6f05b6f5",
+   "png": "f16a997a0e4d371238322b44d5ae02ab7f44c745079f8896bc9cf6909d1fb637",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 2,
+   "loaded": 2,
+   "visible": 1,
+   "height": 552,
+   "action": false
+  },
+  "batch-fold-trace": {
+   "json": "5c2d8c335ab4bf6cd768ec1ded04428659cd2ca591261f75c1fb96bdc30dbfad",
+   "png": "a3ca5038ec072091482a1788368593b75c27fb985853d1b64a64b0807221a31a",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 2,
+   "loaded": 2,
+   "visible": 1,
+   "height": 310,
+   "action": true
+  },
+  "batch-repeat-again": {
+   "json": "4a79628e56d5eb3d65512321bdea098e91fb7e882356149c1fb0d01e12ebcaca",
+   "png": "0a986369af971bbcb132776dca7d63643138ebdaf2fc02de7cfdc117ba3453c9",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 9,
+   "loaded": 9,
+   "visible": 1,
+   "height": 302,
+   "action": false
+  },
+  "batch-repeat-final": {
+   "json": "6768e25b2a5404254ecadd9d663ca2bf6efc69e71fcd2625ce2495813b0a5e34",
+   "png": "b19ef612c815d2afc409e3a88327980d0ce5d64e176dd561d7e1619d7487f89e",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 2,
+   "loaded": 2,
+   "visible": 1,
+   "height": 422,
+   "action": false
+  },
+  "batch-repeat-latest": {
+   "json": "0b4824e912430059cb8942dad4fbb5ad6f232b834ea41bea997f135b6c90eb4d",
+   "png": "b19ef612c815d2afc409e3a88327980d0ce5d64e176dd561d7e1619d7487f89e",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 9,
+   "loaded": 9,
+   "visible": 1,
+   "height": 422,
+   "action": false
+  },
+  "batch-repeat-reopen": {
+   "json": "1f0b5756592dc4690891bbef2e5a06f0730b9ceef69fad25597a52ca912c26fa",
+   "png": "0a986369af971bbcb132776dca7d63643138ebdaf2fc02de7cfdc117ba3453c9",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 2,
+   "loaded": 2,
+   "visible": 1,
+   "height": 302,
+   "action": false
+  },
+  "batch-tab1-cjs": {
+   "json": "d519ca093b2759e3e15ac30288bf30d417b4224796fed6abad0d346560543761",
+   "png": "d54157bf4921016bf635f10a24720dad2579eb46e226edfc7c350b0df9dcfd55",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 2,
+   "loaded": 2,
+   "visible": 1,
+   "height": 302,
+   "action": true
+  },
+  "batch-tab10-parent": {
+   "json": "c545ac4279c2f33fef3bdf6f20998acd196cce3706ad60ad0f2e07f991d71184",
+   "png": "e93e95b66bbd3f2e36934d6db1b3c75cfa7baa77e10202f2c5c50f492e7f3198",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 9,
+   "loaded": 9,
+   "visible": 1,
+   "height": 434,
+   "action": true
+  },
+  "batch-tab11-return": {
+   "json": "b61b65cb2fae5152228789af3bd44aad305941d22209aef418e075ae59a7744e",
+   "png": "1c13860411a004f0d46f5610c810b3b23d1fdcbf1b5bf3a8c1a5662231176295",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 9,
+   "loaded": 9,
+   "visible": 1,
+   "height": 422,
+   "action": true
+  },
+  "batch-tab11-waited": {
+   "json": "ce6efeb51a7dfe0f75b1f1e826e479ed574188c5a0e7faa4cf81b94a92b1161d",
+   "png": "36311777386f3201645599fcc51a2719b3d09b3912f729c8a6ca15c1813b351f",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 9,
+   "loaded": 9,
+   "visible": 1,
+   "height": 422,
+   "action": true
+  },
+  "batch-tab4-ext": {
+   "json": "1b26a58056ba5c9894b44d3264d27617935495b87f63ce8449de6ac129b0a4e0",
+   "png": "530eb696a2183d2c9a2417dcfe6e3fa2fc7dada462d25dd3c57b395f19922403",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 2,
+   "loaded": 2,
+   "visible": 1,
+   "height": 208,
+   "action": true
+  },
+  "batch-tab7-code": {
+   "json": "057671cbea03464c3972a2d1314e477dbe3ff8cdb72140ee72fe1f3ce125ea05",
+   "png": "b287586a6ac46182dee5281a709e5e8f2f7c8051fb0fc69d12ad97d326af1f22",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 9,
+   "loaded": 9,
+   "visible": 1,
+   "height": 544,
+   "action": true
+  },
+  "batch-tab8-hint": {
+   "json": "0652fdcab53624b6f7824e647830a3959f2e7cbd916f2e62455d7963268dd4a5",
+   "png": "f68f1912e230372bc077f29ccdd13216919276331fcbf3929f3b8d7f903b1011",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 9,
+   "loaded": 9,
+   "visible": 1,
+   "height": 192,
+   "action": true
+  },
+  "batch-tab9-latest": {
+   "json": "6c2c465c0e083f6cc2e95794c69e161b3521fc33782591bba9736fd56284d971",
+   "png": "6b4e77883dc5309e46df9a360bdda8649951df59dbbc0a3eb8a9dfa03a589cf0",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 9,
+   "loaded": 9,
+   "visible": 1,
+   "height": 339,
+   "action": true
+  },
+  "batch-tab9-result": {
+   "json": "97c83da8b27833a5bc4ec5fca6afd9e2f2d4f373e901f480e3bc971af79603e4",
+   "png": "6cac9b74eb2fee86d04bac0aa9740d03dc11a3a598da99778f8332c4988d4b68",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 9,
+   "loaded": 9,
+   "visible": 1,
+   "height": 339,
+   "action": true
+  },
+  "batch-unfold-stack": {
+   "json": "26608694839f5bbc4c4e8a1fd27d8dfb023042ed93eae9722b57e9e26fb23ea9",
+   "png": "4b6380d8a506f76ffc6011b826e37e5a5c65992e3c57b53053eb6754d0da35d0",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 2,
+   "loaded": 2,
+   "visible": 1,
+   "height": 552,
+   "action": true
+  },
+  "batch-view-four": {
+   "json": "e0457bf10ade1b2c036e3ef18d16c250afed19bbb2fce9b0daa04630b242f243",
+   "png": "2912ff725448a987430a73cfcf254cfc0eada44ea80d60b7de25a63af966635a",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 2,
+   "loaded": 2,
+   "visible": 1,
+   "height": 234,
+   "action": false
+  },
+  "empty-view-silent": {
+   "json": "c156602c7a59f6469ff030cec743eb63d2791d5ccebdfd28b0e2aa40d564d79e",
+   "png": "61c86592f5aba2e3870aab42817f6fac044a598296295e0001d4c27ba15aef10",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 5,
+   "loaded": 5,
+   "visible": 1,
+   "height": 215,
+   "action": false,
+   "contains": [
+    "Запомнить номер шкафа"
+   ]
+  },
+  "history-repeat-again": {
+   "json": "0ec8b7ce18c6cc6a17f89d024cbb5df762c48c236c17bf0ca43847871d470fa1",
+   "png": "83fb4e1fc4e00e474596504b911ccde8df09f7a985c75164630c1eef32d0b2ab",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 9,
+   "loaded": 9,
+   "visible": 1,
+   "height": 215,
+   "action": false,
+   "contains": [
+    "Прочитать позицию № 7",
+    "Прочитать позицию № 11"
+   ]
+  },
+  "history-repeat-final": {
+   "json": "7f8cd24fd8a8b62516463adcfbc7ecb61bede40c1d0e695541111e3a9861e2ec",
+   "png": "912650503715c7a00cc5709500a4911cc522ae7fa09af3307e94b9dd87e58850",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 2,
+   "loaded": 2,
+   "visible": 1,
+   "height": 215,
+   "action": false
+  },
+  "history-repeat-old": {
+   "json": "caa6f397dd9f014d17c42fe89238f3e6d1db9ac1102b83ec1c567dae93f79995",
+   "png": "912650503715c7a00cc5709500a4911cc522ae7fa09af3307e94b9dd87e58850",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 9,
+   "loaded": 9,
+   "visible": 1,
+   "height": 215,
+   "action": false
+  },
+  "history-repeat-return": {
+   "json": "3f08f91ec439ec8595a978c6275a204379528c27668b6d0b4d580fbb0074e9c2",
+   "png": "912650503715c7a00cc5709500a4911cc522ae7fa09af3307e94b9dd87e58850",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 2,
+   "loaded": 2,
+   "visible": 1,
+   "height": 215,
+   "action": false
+  },
+  "history-view-prior": {
+   "json": "989b674b128e2326563566ce0107c541b6f1ed89907863213d6660bb4117afe3",
+   "png": "140497b2b7917e0ff65f41945be593b76730c61559124bfbfd8a63ed1daedaab",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 1,
+   "loaded": 1,
+   "visible": 1,
+   "height": 215,
+   "action": false
+  },
+  "legacy-view-old": {
+   "json": "678fe0d373a691608c30ae3b05f6bbaebc4071aca142ec88942ecc08ba553657",
+   "png": "98fdf82598b05e40b023c7d33699a6a0451ede22e8bf81cb4f69b00d8454e185",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 9,
+   "loaded": 9,
+   "visible": 1,
+   "height": 271,
+   "action": false
+  },
+  "problem-detail-open": {
+   "json": "39b6dcdae5c7c56998017ba1d28c7e2f23ec8fddbef33a84cef3bfb766680ad0",
+   "png": "e61a567edf42f5eda2bb5be6a8c8027968dee2af947fc46f7453caffa57d6780",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 6,
+   "loaded": 5,
+   "visible": 0,
+   "height": null,
+   "action": false
+  },
+  "problem-err-panel": {
+   "json": "9c79d874cf6b5abcdcfd485e766ec32fb7a94aa293bf278bec4027226fd78d1b",
+   "png": "921d01deeb9d1361738ae5522791f582a4c482f553863f54fd62ebe05a86ed16",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 5,
+   "loaded": 5,
+   "visible": 0,
+   "height": null,
+   "action": false
+  },
+  "problem-repeat-why": {
+   "json": "85427d0f757b27f15d926a5714f6e37ac4102ffe2afd03244177e9b9b7acb907",
+   "png": "d9680c79847ed75ce3807a315370102175344f3a269b35794021b60fc654743f",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 7,
+   "loaded": 6,
+   "visible": 0,
+   "height": null,
+   "action": false
+  },
+  "problem-view-failed": {
+   "json": "c5fc642ef1ac73013924dd7a299becfcc7b62e991f2b3f92b6817a85efb6c0f1",
+   "png": "366b5cab7f52718420829b8f7e3dbd133fa903595819c4d4a054089b7ab801aa",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 4,
+   "loaded": 4,
+   "visible": 0,
+   "height": null,
+   "action": false
+  },
+  "raw-view-raw": {
+   "json": "afdec396dd0075f287e512145d63d715b967dc20b3d862e26aeacd80b16b6c20",
+   "png": "da145320159544476cf07354167601555d1d6515e0397e47de7282ee69d1cca7",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 7,
+   "loaded": 7,
+   "visible": 1,
+   "height": 234,
+   "action": false
+  },
+  "recovery-view-retry": {
+   "json": "647aa2c98fa065501bc756ac5ab1cfaed31c1c5345d4446456db4ae2866685ec",
+   "png": "c45ab43c444a0a8f091aa734b6a351acafd436df19fe6209e52e3444cb53b34c",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 8,
+   "loaded": 8,
+   "visible": 1,
+   "height": 279,
+   "action": false,
+   "contains": [
+    "Нет позиции QF5",
+    "Ошибка · stderr"
+   ]
+  },
+  "table-view-grid": {
+   "json": "02b66c05ce915f2f148ed2f4ea6f743bc792f9bd821e1299b3778cf4f1f2f06a",
+   "png": "20f95914fbd43c29e45a7187467ea6fd5965478cf180ac724f3ed6e41c83c045",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 6,
+   "loaded": 6,
+   "visible": 1,
+   "height": 512,
+   "action": false,
+   "contains": [
+    "1–12 из 16",
+    "QF3"
+   ]
+  },
+  "timeout-view-wait": {
+   "json": "d0b06de6920db3807a16950f32c80625c13cac5adc4d2706634acff89c43f39c",
+   "png": "c3bb9855a7b7df57a2100a134d26a0fa62ba332e2076dd7485d6e08dbb2600ef",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 4,
+   "loaded": 4,
+   "visible": 1,
+   "height": 327,
+   "action": false,
+   "contains": [
+    "Дождаться списка обозначений",
+    "Дочитать последние обозначения"
+   ]
+  },
+  "title-view-titles": {
+   "json": "2ac9255f123be04bcbc87731a93185b954c5dbdf8e6b168d203c7889f974a7cf",
+   "png": "31e92b5e55b0ec5db2e12a008ba3c7f86b563882a4764e2e3051f8dd21c64451",
+   "size": [
+    1600,
+    830
+   ],
+   "peak": 3,
+   "loaded": 3,
+   "visible": 1,
+   "height": 271,
+   "action": false,
+   "contains": [
+    "Найти аналоги в ведомости"
+   ]
+  }
+ },
+ "additional": {
+  "original": "11b71da1fe3bc21df4ca3960456c5cf11c91f4e4732fbd4b6501dc94042a4726",
+  "inputs": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+  "background": true,
+  "continuation": "a8dea23af84e1eae4c65d56c3efc1d9c7b4f3fb8748589bf65557a02d7113bb9",
+  "reusedJob": true,
+  "executionCount": 1,
+  "timedOutSec": 102,
+  "result": "failed",
+  "totalMs": 103436,
+  "sameSelection": {
+   "source": {
+    "json": "6efc9ba1e5b0bb42d1cd16097a91600519721974d169d331fdc46d248ed9296f",
+    "png": "f32f4a2047f58e249693ea56b50c7d80864649abafb8be46e765bf9947ea3de2",
+    "size": [
+     1600,
+     830
+    ],
+    "tabs": 10,
+    "picked": "Рассчитать количество клемм по имени файла",
+    "newest": "Рассчитать мощность из файла нагрузка.m"
+   },
+   "complete": {
+    "json": "a99a33e9bf0a377d25cafc344ac9d1c4bbf013832be1d5f894e45b01481ce6c9",
+    "png": "a7ba9366df03b5b87852a955171149109020751f429cee06fe499d0714f54690",
+    "size": [
+     1600,
+     830
+    ],
+    "tabs": 12,
+    "picked": "Рассчитать мощность из файла нагрузка.m",
+    "newest": "Дождаться расчёта мощности"
+   }
+  },
+  "profile": "read-only",
+  "singleError": "report",
+  "moreThanOneInCache": 9,
+  "visible": 1
+ }
+}

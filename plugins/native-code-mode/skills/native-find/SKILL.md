@@ -10,6 +10,8 @@ description: >-
 
 Сохрани имя исходника в `inputs.query`. «Вычислить спектр из solver.jl» укажет на Julia. Для `.m` различай MATLAB и Octave по зависимостям. Чтение не разрешает запуск.
 
+Если просят запустить готовый расчёт без правки исходника, передай файл через `script_path`. Если задано только чтение, соблюдай `field.sourceText`. При `field.pathRequired` найди настоящий путь к программе. При `field.ambiguousScript` проверь среду по проекту.
+
 Без имени файла укажи действие и признак кода, например «Выполни калибровку fit <- lm(y ~ x)». Одно `print(x)` неоднозначно. При `selection.check:"doctor"` добавь `title` к `selection.preflight` или проверь сразу несколько сред одним `op:"doctor"` с `inputs.languages`. После `found` проверь сам расчёт через `language` и `code`.
 
 К `selection.launch` добавь `title` и `inputs` для операции или свой `code` для среды. Метаданные пакета не исполняй. [Передать выбор в запуск](../native-execution/references/workbench.md#передать-выбор-в-запуск).

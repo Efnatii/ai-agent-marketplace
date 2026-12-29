@@ -30,7 +30,7 @@ description: >-
 - Node.js → `{"title":"Узнать папку","code":"nodeRepl.write(nodeRepl.cwd)"}`. В REPL нет `process` и `node:process`. Импорт из проекта → `project`. В отдельном процессе используй `mode:"isolated"`, `await import()` и `console.log`. Если готовый код начинается с `const fs = require("node:fs")`, Native выберет CommonJS. Для `await` верхнего уровня применяй `import`.
 - Сохраняй язык исходника и зависимости проекта. SQL → `language:"sql"`, `inputs.tables`.
 - C, C++, C#, Rust, R, Julia, MATLAB, Octave, Lua и WAT → `op:"doctor"`, `inputs.languages`. [Среды](references/runtimes.md).
-- Готовый файл любого языка → `script_path:"audit.py", args:["за май"]` без `code` и обёртки JS. Для `.m` укажи `language:"matlab"` или `"octave"`.
+- Готовый файл любого языка → `script_path:"audit.py", args:["за май"]` без `code` и обёртки JS. Для `.m` укажи `language:"matlab"` или `"octave"`. После правки и проверки эффектов повторяй `script_path` в той же среде. Например, для сборки Bun передай `{"title":"Проверить сборку","language":"bun","script_path":"build.ts"}`.
 - Исполни `code` с `code_ref:"calc", save_source:"tools/calc.py"`. Правка и запуск → `edit:{ref:"calc",changes:[{start:2,text:"print(q * 8)"}]}` и тот же путь. Проверь `source_file.ok`. [История](references/edits.md).
 
 - Ошибка RAW → `structuredContent.source_revision.ref`. Проверь эффекты до повтора. Новые данные → `edit:{ref,action:"rerun"}` с `inputs`. [Перенос](../native-env/SKILL.md).

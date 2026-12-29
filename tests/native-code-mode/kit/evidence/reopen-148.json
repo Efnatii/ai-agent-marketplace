@@ -1,0 +1,98 @@
+{
+  "inventory": "ccb3a386d5577743ee05963b3b3adf009c65aa073c6f5847d99fb6b4d05e9da4",
+  "version": "1.0.48",
+  "newWindow": true,
+  "app": "9429026a913953932e3446741fba7ff0ea4337c401eda795699ef2996e349474",
+  "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+  "permission": "read-only",
+  "changedProfile": false,
+  "local": true,
+  "model": false,
+  "host": "ccbf58ce7d026aa35c2f1debabb93c3a0cae8223339df973b401a216c75b1626",
+  "fixture": "c383e9db0dd3b4311f0d8456bf34c016a88d3fb5d2027b4fdbe92b903500d69d",
+  "status": [
+    "running",
+    "running",
+    "running",
+    "completed"
+  ],
+  "elapsed": [
+    6531,
+    21583,
+    36623,
+    40790
+  ],
+  "code": 0,
+  "output": "total = 588 W",
+  "sameJob": true,
+  "submitted": 1,
+  "waits": 3,
+  "inputs": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+  "original": "11b71da1fe3bc21df4ca3960456c5cf11c91f4e4732fbd4b6501dc94042a4726",
+  "images": {
+    "case-641-batch-align-after": {
+      "image": "fa86df7e03bd104d1377c592f114ae391c20bc58dd12af350c237b0af4bf2417",
+      "observation": "dca1ce3fafc0e9e3a932acf9867311984f6a8d32434afb6c64f4c29eda02249f",
+      "size": [
+        1600,
+        833
+      ]
+    },
+    "case-641-batch-align-restored": {
+      "image": "f1d7cfb72974db0fefc3b8e04e99f4bb907a0c9720c30cbfa96031c4745055ce",
+      "observation": "399e41750127453e486a0a1f9c3e1c4cdd6ab4d51b8a451fa01747961e7bf696",
+      "size": [
+        1600,
+        833
+      ]
+    },
+    "case-641-batch-repeat-back": {
+      "image": "f1d7cfb72974db0fefc3b8e04e99f4bb907a0c9720c30cbfa96031c4745055ce",
+      "observation": "b0aa297501c97481bc493aea05f67104356d502c0f8cdaf9f8bbfa51d0d9ffa4",
+      "size": [
+        1600,
+        833
+      ]
+    },
+    "case-641-batch-view-before": {
+      "image": "9a95e402bec6ab7966d2aa0e70beab4499c6713954fedf2b9219c60d365a699d",
+      "observation": "fe5fd493145fba4431a4b3f4dfc4165819025d06030257a728d519180e80fa4d",
+      "size": [
+        1600,
+        833
+      ]
+    },
+    "case-641-history-repeat-lite": {
+      "image": "c18106932dbdb7183d2a81260c44e636a79462c21b5aae194709c7cde326307a",
+      "observation": "77c78e4a16c65420709c38979edbd7d8435719fd59d4a0e66b993cb2e85101e0",
+      "size": [
+        1600,
+        833
+      ]
+    },
+    "probe-641-confirmed": {
+      "image": "9bb6eaa90be968037c03af19e1e5086a6d10816f69ed10b463f7d81632891b5e",
+      "observation": "8d8fef2ce8346988d5cb402308c1de47538ff96ee79a4936b92ad1b462b90e07",
+      "size": [
+        1600,
+        833
+      ],
+      "colors": 5,
+      "marked": 13,
+      "height": 320,
+      "out": "total = 588 W",
+      "tabs": 6
+    },
+    "probe-641-retained": {
+      "image": null,
+      "observation": "3e0fadb0e1895057c00b0edae17816e9c919ffe267685ea2ded34e0024145a6b",
+      "size": null,
+      "colors": 5,
+      "marked": 13,
+      "height": 320,
+      "out": "total = 588 W",
+      "tabs": 6
+    }
+  },
+  "sourceAlias": true
+}

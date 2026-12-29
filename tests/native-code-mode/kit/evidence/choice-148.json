@@ -1,0 +1,4227 @@
+{
+  "inventory": "ccb3a386d5577743ee05963b3b3adf009c65aa073c6f5847d99fb6b4d05e9da4",
+  "earlier": "47737d09c439f6e6bcd63a797f104b84e24a97b7b1cf2f1e18c7271e2740af68",
+  "node": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+  "test": "b25ce2b85d289c21f07d4583ad9d78ab5e194a090d19e35348ed723b3c9d34c6",
+  "inference": false,
+  "rows": [
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Запусти готовый расчёт из файла feed.jl без изменения исходника",
+      "want": "julia",
+      "actual": "julia",
+      "batch": "julia",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Запусти готовый расчёт из файла matrix.R без изменения исходника",
+      "want": "r",
+      "actual": "r",
+      "batch": "r",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Запусти готовый расчёт из файла analyse.rs без изменения исходника",
+      "want": "rust",
+      "actual": "rust",
+      "batch": "rust",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Запусти готовый расчёт из файла net.lua без изменения исходника",
+      "want": "lua",
+      "actual": "lua",
+      "batch": "lua",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Запусти готовый расчёт из файла logic.c без изменения исходника",
+      "want": "c",
+      "actual": "c",
+      "batch": "c",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Запусти готовый расчёт из файла power.cpp без изменения исходника",
+      "want": "cpp",
+      "actual": "cpp",
+      "batch": "cpp",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Запусти готовый расчёт из файла points.csx без изменения исходника",
+      "want": "csharp",
+      "actual": "csharp",
+      "batch": "csharp",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Запусти готовый расчёт из файла score.wat без изменения исходника",
+      "want": "wasm",
+      "actual": "wasm",
+      "batch": "wasm",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Запусти готовый расчёт из файла queries.sql без изменения исходника",
+      "want": "sql",
+      "actual": "sql",
+      "batch": "sql",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Запусти готовый расчёт из файла sample.js без изменения исходника",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Запусти готовый расчёт из файла capacity.ts без изменения исходника",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Запусти готовый расчёт из файла new.py без изменения исходника",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Запусти готовый расчёт из файла prices.ps1 без изменения исходника",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Запусти готовый расчёт из файла нагрузка.m в MATLAB без изменения исходника",
+      "want": "matlab",
+      "actual": "matlab",
+      "batch": "matlab",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Запусти готовый расчёт из файла потери.m в Octave без изменения исходника",
+      "want": "octave",
+      "actual": "octave",
+      "batch": "octave",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Только прочитай файл feed.jl как текст без запуска",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "ask",
+        "batch": "ask",
+        "pass": true
+      },
+      "query": "Запусти файл curve.m",
+      "want": "ask",
+      "actual": "ask",
+      "batch": "ask",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Проверь файл analyse.rs без выполнения",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Выполни файл feed.jl, не меняя исходник",
+      "want": "julia",
+      "actual": "julia",
+      "batch": "julia",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Выполни файл matrix.R, не меняя исходник",
+      "want": "r",
+      "actual": "r",
+      "batch": "r",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Выполни файл analyse.rs, не меняя исходник",
+      "want": "rust",
+      "actual": "rust",
+      "batch": "rust",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Выполни файл net.lua, не меняя исходник",
+      "want": "lua",
+      "actual": "lua",
+      "batch": "lua",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Выполни файл logic.c, не меняя исходник",
+      "want": "c",
+      "actual": "c",
+      "batch": "c",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Выполни файл power.cpp, не меняя исходник",
+      "want": "cpp",
+      "actual": "cpp",
+      "batch": "cpp",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Выполни файл points.csx, не меняя исходник",
+      "want": "csharp",
+      "actual": "csharp",
+      "batch": "csharp",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Выполни файл score.wat, не меняя исходник",
+      "want": "wasm",
+      "actual": "wasm",
+      "batch": "wasm",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Выполни файл queries.sql, не меняя исходник",
+      "want": "sql",
+      "actual": "sql",
+      "batch": "sql",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Выполни файл sample.js, не меняя исходник",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Выполни файл capacity.ts, не меняя исходник",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Выполни файл new.py, не меняя исходник",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Выполни файл prices.ps1, не меняя исходник",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Выполни файл нагрузка.m in MATLAB, не меняя исходник",
+      "want": "matlab",
+      "actual": "matlab",
+      "batch": "matlab",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Выполни файл потери.m in Octave, не меняя исходник",
+      "want": "octave",
+      "actual": "octave",
+      "batch": "octave",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Запусти feed.jl без правок в исходном файле",
+      "want": "julia",
+      "actual": "julia",
+      "batch": "julia",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Запусти matrix.R без правок в исходном файле",
+      "want": "r",
+      "actual": "r",
+      "batch": "r",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Запусти analyse.rs без правок в исходном файле",
+      "want": "rust",
+      "actual": "rust",
+      "batch": "rust",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Запусти net.lua без правок в исходном файле",
+      "want": "lua",
+      "actual": "lua",
+      "batch": "lua",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Запусти logic.c без правок в исходном файле",
+      "want": "c",
+      "actual": "c",
+      "batch": "c",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Запусти power.cpp без правок в исходном файле",
+      "want": "cpp",
+      "actual": "cpp",
+      "batch": "cpp",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Запусти points.csx без правок в исходном файле",
+      "want": "csharp",
+      "actual": "csharp",
+      "batch": "csharp",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Запусти score.wat без правок в исходном файле",
+      "want": "wasm",
+      "actual": "wasm",
+      "batch": "wasm",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Запусти queries.sql без правок в исходном файле",
+      "want": "sql",
+      "actual": "sql",
+      "batch": "sql",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Запусти sample.js без правок в исходном файле",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Запусти capacity.ts без правок в исходном файле",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Запусти new.py без правок в исходном файле",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Запусти prices.ps1 без правок в исходном файле",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Запусти нагрузка.m in MATLAB без правок в исходном файле",
+      "want": "matlab",
+      "actual": "matlab",
+      "batch": "matlab",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Запусти потери.m in Octave без правок в исходном файле",
+      "want": "octave",
+      "actual": "octave",
+      "batch": "octave",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "julia",
+        "batch": "julia",
+        "pass": true
+      },
+      "query": "Без изменения файлов запусти feed.jl",
+      "want": "julia",
+      "actual": "julia",
+      "batch": "julia",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "r",
+        "batch": "r",
+        "pass": true
+      },
+      "query": "Без изменения файлов запусти matrix.R",
+      "want": "r",
+      "actual": "r",
+      "batch": "r",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "rust",
+        "batch": "rust",
+        "pass": true
+      },
+      "query": "Без изменения файлов запусти analyse.rs",
+      "want": "rust",
+      "actual": "rust",
+      "batch": "rust",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "lua",
+        "batch": "lua",
+        "pass": true
+      },
+      "query": "Без изменения файлов запусти net.lua",
+      "want": "lua",
+      "actual": "lua",
+      "batch": "lua",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "c",
+        "batch": "c",
+        "pass": true
+      },
+      "query": "Без изменения файлов запусти logic.c",
+      "want": "c",
+      "actual": "c",
+      "batch": "c",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "cpp",
+        "batch": "cpp",
+        "pass": true
+      },
+      "query": "Без изменения файлов запусти power.cpp",
+      "want": "cpp",
+      "actual": "cpp",
+      "batch": "cpp",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "csharp",
+        "batch": "csharp",
+        "pass": true
+      },
+      "query": "Без изменения файлов запусти points.csx",
+      "want": "csharp",
+      "actual": "csharp",
+      "batch": "csharp",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "wasm",
+        "batch": "wasm",
+        "pass": true
+      },
+      "query": "Без изменения файлов запусти score.wat",
+      "want": "wasm",
+      "actual": "wasm",
+      "batch": "wasm",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "sql",
+        "batch": "sql",
+        "pass": true
+      },
+      "query": "Без изменения файлов запусти queries.sql",
+      "want": "sql",
+      "actual": "sql",
+      "batch": "sql",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Без изменения файлов запусти sample.js",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Без изменения файлов запусти capacity.ts",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Без изменения файлов запусти new.py",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Без изменения файлов запусти prices.ps1",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "matlab",
+        "batch": "matlab",
+        "pass": true
+      },
+      "query": "Без изменения файлов запусти нагрузка.m in MATLAB",
+      "want": "matlab",
+      "actual": "matlab",
+      "batch": "matlab",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "octave",
+        "batch": "octave",
+        "pass": true
+      },
+      "query": "Без изменения файлов запусти потери.m in Octave",
+      "want": "octave",
+      "actual": "octave",
+      "batch": "octave",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Выполни feed.jl без редактирования исходного кода",
+      "want": "julia",
+      "actual": "julia",
+      "batch": "julia",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Выполни matrix.R без редактирования исходного кода",
+      "want": "r",
+      "actual": "r",
+      "batch": "r",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Выполни analyse.rs без редактирования исходного кода",
+      "want": "rust",
+      "actual": "rust",
+      "batch": "rust",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Выполни net.lua без редактирования исходного кода",
+      "want": "lua",
+      "actual": "lua",
+      "batch": "lua",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Выполни logic.c без редактирования исходного кода",
+      "want": "c",
+      "actual": "c",
+      "batch": "c",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Выполни power.cpp без редактирования исходного кода",
+      "want": "cpp",
+      "actual": "cpp",
+      "batch": "cpp",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Выполни points.csx без редактирования исходного кода",
+      "want": "csharp",
+      "actual": "csharp",
+      "batch": "csharp",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Выполни score.wat без редактирования исходного кода",
+      "want": "wasm",
+      "actual": "wasm",
+      "batch": "wasm",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Выполни queries.sql без редактирования исходного кода",
+      "want": "sql",
+      "actual": "sql",
+      "batch": "sql",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Выполни sample.js без редактирования исходного кода",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Выполни capacity.ts без редактирования исходного кода",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Выполни new.py без редактирования исходного кода",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Выполни prices.ps1 без редактирования исходного кода",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Выполни нагрузка.m in MATLAB без редактирования исходного кода",
+      "want": "matlab",
+      "actual": "matlab",
+      "batch": "matlab",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Выполни потери.m in Octave без редактирования исходного кода",
+      "want": "octave",
+      "actual": "octave",
+      "batch": "octave",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Не изменяя файл, запусти feed.jl",
+      "want": "julia",
+      "actual": "julia",
+      "batch": "julia",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Не изменяя файл, запусти matrix.R",
+      "want": "r",
+      "actual": "r",
+      "batch": "r",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Не изменяя файл, запусти analyse.rs",
+      "want": "rust",
+      "actual": "rust",
+      "batch": "rust",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Не изменяя файл, запусти net.lua",
+      "want": "lua",
+      "actual": "lua",
+      "batch": "lua",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Не изменяя файл, запусти logic.c",
+      "want": "c",
+      "actual": "c",
+      "batch": "c",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Не изменяя файл, запусти power.cpp",
+      "want": "cpp",
+      "actual": "cpp",
+      "batch": "cpp",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Не изменяя файл, запусти points.csx",
+      "want": "csharp",
+      "actual": "csharp",
+      "batch": "csharp",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Не изменяя файл, запусти score.wat",
+      "want": "wasm",
+      "actual": "wasm",
+      "batch": "wasm",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Не изменяя файл, запусти queries.sql",
+      "want": "sql",
+      "actual": "sql",
+      "batch": "sql",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Не изменяя файл, запусти sample.js",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Не изменяя файл, запусти capacity.ts",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Не изменяя файл, запусти new.py",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Не изменяя файл, запусти prices.ps1",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Не изменяя файл, запусти нагрузка.m in MATLAB",
+      "want": "matlab",
+      "actual": "matlab",
+      "batch": "matlab",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Не изменяя файл, запусти потери.m in Octave",
+      "want": "octave",
+      "actual": "octave",
+      "batch": "octave",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Run feed.jl without changing the source",
+      "want": "julia",
+      "actual": "julia",
+      "batch": "julia",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Run matrix.R without changing the source",
+      "want": "r",
+      "actual": "r",
+      "batch": "r",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Run analyse.rs without changing the source",
+      "want": "rust",
+      "actual": "rust",
+      "batch": "rust",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Run net.lua without changing the source",
+      "want": "lua",
+      "actual": "lua",
+      "batch": "lua",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Run logic.c without changing the source",
+      "want": "c",
+      "actual": "c",
+      "batch": "c",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Run power.cpp without changing the source",
+      "want": "cpp",
+      "actual": "cpp",
+      "batch": "cpp",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Run points.csx without changing the source",
+      "want": "csharp",
+      "actual": "csharp",
+      "batch": "csharp",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Run score.wat without changing the source",
+      "want": "wasm",
+      "actual": "wasm",
+      "batch": "wasm",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Run queries.sql without changing the source",
+      "want": "sql",
+      "actual": "sql",
+      "batch": "sql",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Run sample.js without changing the source",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Run capacity.ts without changing the source",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Run new.py without changing the source",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Run prices.ps1 without changing the source",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Run нагрузка.m in MATLAB without changing the source",
+      "want": "matlab",
+      "actual": "matlab",
+      "batch": "matlab",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Run потери.m in Octave without changing the source",
+      "want": "octave",
+      "actual": "octave",
+      "batch": "octave",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Execute feed.jl without modifying the original file",
+      "want": "julia",
+      "actual": "julia",
+      "batch": "julia",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Execute matrix.R without modifying the original file",
+      "want": "r",
+      "actual": "r",
+      "batch": "r",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Execute analyse.rs without modifying the original file",
+      "want": "rust",
+      "actual": "rust",
+      "batch": "rust",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Execute net.lua without modifying the original file",
+      "want": "lua",
+      "actual": "lua",
+      "batch": "lua",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Execute logic.c without modifying the original file",
+      "want": "c",
+      "actual": "c",
+      "batch": "c",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Execute power.cpp without modifying the original file",
+      "want": "cpp",
+      "actual": "cpp",
+      "batch": "cpp",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Execute points.csx without modifying the original file",
+      "want": "csharp",
+      "actual": "csharp",
+      "batch": "csharp",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Execute score.wat without modifying the original file",
+      "want": "wasm",
+      "actual": "wasm",
+      "batch": "wasm",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Execute queries.sql without modifying the original file",
+      "want": "sql",
+      "actual": "sql",
+      "batch": "sql",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Execute sample.js without modifying the original file",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Execute capacity.ts without modifying the original file",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Execute new.py without modifying the original file",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Execute prices.ps1 without modifying the original file",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Execute нагрузка.m in MATLAB without modifying the original file",
+      "want": "matlab",
+      "actual": "matlab",
+      "batch": "matlab",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Execute потери.m in Octave without modifying the original file",
+      "want": "octave",
+      "actual": "octave",
+      "batch": "octave",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": false
+      },
+      "query": "Run feed.jl without editing the script",
+      "want": "julia",
+      "actual": "julia",
+      "batch": "julia",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": false
+      },
+      "query": "Run matrix.R without editing the script",
+      "want": "r",
+      "actual": "r",
+      "batch": "r",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": false
+      },
+      "query": "Run analyse.rs without editing the script",
+      "want": "rust",
+      "actual": "rust",
+      "batch": "rust",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": false
+      },
+      "query": "Run net.lua without editing the script",
+      "want": "lua",
+      "actual": "lua",
+      "batch": "lua",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": false
+      },
+      "query": "Run logic.c without editing the script",
+      "want": "c",
+      "actual": "c",
+      "batch": "c",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": false
+      },
+      "query": "Run power.cpp without editing the script",
+      "want": "cpp",
+      "actual": "cpp",
+      "batch": "cpp",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": false
+      },
+      "query": "Run points.csx without editing the script",
+      "want": "csharp",
+      "actual": "csharp",
+      "batch": "csharp",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": false
+      },
+      "query": "Run score.wat without editing the script",
+      "want": "wasm",
+      "actual": "wasm",
+      "batch": "wasm",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": false
+      },
+      "query": "Run queries.sql without editing the script",
+      "want": "sql",
+      "actual": "sql",
+      "batch": "sql",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Run sample.js without editing the script",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Run capacity.ts without editing the script",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Run new.py without editing the script",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Run prices.ps1 without editing the script",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": false
+      },
+      "query": "Run нагрузка.m in MATLAB without editing the script",
+      "want": "matlab",
+      "actual": "matlab",
+      "batch": "matlab",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": false
+      },
+      "query": "Run потери.m in Octave without editing the script",
+      "want": "octave",
+      "actual": "octave",
+      "batch": "octave",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Run feed.jl and do not modify the source file",
+      "want": "julia",
+      "actual": "julia",
+      "batch": "julia",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Run matrix.R and do not modify the source file",
+      "want": "r",
+      "actual": "r",
+      "batch": "r",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Run analyse.rs and do not modify the source file",
+      "want": "rust",
+      "actual": "rust",
+      "batch": "rust",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Run net.lua and do not modify the source file",
+      "want": "lua",
+      "actual": "lua",
+      "batch": "lua",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Run logic.c and do not modify the source file",
+      "want": "c",
+      "actual": "c",
+      "batch": "c",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Run power.cpp and do not modify the source file",
+      "want": "cpp",
+      "actual": "cpp",
+      "batch": "cpp",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Run points.csx and do not modify the source file",
+      "want": "csharp",
+      "actual": "csharp",
+      "batch": "csharp",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Run score.wat and do not modify the source file",
+      "want": "wasm",
+      "actual": "wasm",
+      "batch": "wasm",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Run queries.sql and do not modify the source file",
+      "want": "sql",
+      "actual": "sql",
+      "batch": "sql",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Run sample.js and do not modify the source file",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Run capacity.ts and do not modify the source file",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Run new.py and do not modify the source file",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Run prices.ps1 and do not modify the source file",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Run нагрузка.m in MATLAB and do not modify the source file",
+      "want": "matlab",
+      "actual": "matlab",
+      "batch": "matlab",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Run потери.m in Octave and do not modify the source file",
+      "want": "octave",
+      "actual": "octave",
+      "batch": "octave",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Не запускай feed.jl без изменения исходника",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Не меняя исходник, прочитай feed.jl как текст",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Покажи содержимое feed.jl без запуска",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Inspect feed.jl without executing the file",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "patch",
+        "batch": "patch",
+        "pass": false
+      },
+      "query": "Do not run feed.jl or modify the original file",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Do not run feed.jl without editing the source",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Run feed.jl without changing the source but do not execute it",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Не запускай matrix.R без изменения исходника",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Не меняя исходник, прочитай matrix.R как текст",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Покажи содержимое matrix.R без запуска",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Inspect matrix.R without executing the file",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "patch",
+        "batch": "patch",
+        "pass": false
+      },
+      "query": "Do not run matrix.R or modify the original file",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Do not run matrix.R without editing the source",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Run matrix.R without changing the source but do not execute it",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Не запускай analyse.rs без изменения исходника",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Не меняя исходник, прочитай analyse.rs как текст",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Покажи содержимое analyse.rs без запуска",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Inspect analyse.rs without executing the file",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "patch",
+        "batch": "patch",
+        "pass": false
+      },
+      "query": "Do not run analyse.rs or modify the original file",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Do not run analyse.rs without editing the source",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Run analyse.rs without changing the source but do not execute it",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Не запускай net.lua без изменения исходника",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Не меняя исходник, прочитай net.lua как текст",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Покажи содержимое net.lua без запуска",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Inspect net.lua without executing the file",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "patch",
+        "batch": "patch",
+        "pass": false
+      },
+      "query": "Do not run net.lua or modify the original file",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Do not run net.lua without editing the source",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Run net.lua without changing the source but do not execute it",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Не запускай logic.c без изменения исходника",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Не меняя исходник, прочитай logic.c как текст",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Покажи содержимое logic.c без запуска",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Inspect logic.c without executing the file",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "patch",
+        "batch": "patch",
+        "pass": false
+      },
+      "query": "Do not run logic.c or modify the original file",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Do not run logic.c without editing the source",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Run logic.c without changing the source but do not execute it",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Не запускай power.cpp без изменения исходника",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Не меняя исходник, прочитай power.cpp как текст",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Покажи содержимое power.cpp без запуска",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Inspect power.cpp without executing the file",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "patch",
+        "batch": "patch",
+        "pass": false
+      },
+      "query": "Do not run power.cpp or modify the original file",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Do not run power.cpp without editing the source",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Run power.cpp without changing the source but do not execute it",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Не запускай points.csx без изменения исходника",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Не меняя исходник, прочитай points.csx как текст",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Покажи содержимое points.csx без запуска",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Inspect points.csx without executing the file",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "patch",
+        "batch": "patch",
+        "pass": false
+      },
+      "query": "Do not run points.csx or modify the original file",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Do not run points.csx without editing the source",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Run points.csx without changing the source but do not execute it",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Не запускай score.wat без изменения исходника",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Не меняя исходник, прочитай score.wat как текст",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Покажи содержимое score.wat без запуска",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Inspect score.wat without executing the file",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "patch",
+        "batch": "patch",
+        "pass": false
+      },
+      "query": "Do not run score.wat or modify the original file",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Do not run score.wat without editing the source",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Run score.wat without changing the source but do not execute it",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Не запускай queries.sql без изменения исходника",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Не меняя исходник, прочитай queries.sql как текст",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Покажи содержимое queries.sql без запуска",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Inspect queries.sql without executing the file",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "patch",
+        "batch": "patch",
+        "pass": false
+      },
+      "query": "Do not run queries.sql or modify the original file",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Do not run queries.sql without editing the source",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Run queries.sql without changing the source but do not execute it",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Не запускай sample.js без изменения исходника",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Не меняя исходник, прочитай sample.js как текст",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Покажи содержимое sample.js без запуска",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Inspect sample.js without executing the file",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "patch",
+        "batch": "patch",
+        "pass": false
+      },
+      "query": "Do not run sample.js or modify the original file",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Do not run sample.js without editing the source",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Run sample.js without changing the source but do not execute it",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Не запускай capacity.ts без изменения исходника",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Не меняя исходник, прочитай capacity.ts как текст",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Покажи содержимое capacity.ts без запуска",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Inspect capacity.ts without executing the file",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "patch",
+        "batch": "patch",
+        "pass": false
+      },
+      "query": "Do not run capacity.ts or modify the original file",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Do not run capacity.ts without editing the source",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Run capacity.ts without changing the source but do not execute it",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Не запускай new.py без изменения исходника",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Не меняя исходник, прочитай new.py как текст",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Покажи содержимое new.py без запуска",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Inspect new.py without executing the file",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "patch",
+        "batch": "patch",
+        "pass": false
+      },
+      "query": "Do not run new.py or modify the original file",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Do not run new.py without editing the source",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Run new.py without changing the source but do not execute it",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Не запускай prices.ps1 без изменения исходника",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Не меняя исходник, прочитай prices.ps1 как текст",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Покажи содержимое prices.ps1 без запуска",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Inspect prices.ps1 without executing the file",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "patch",
+        "batch": "patch",
+        "pass": false
+      },
+      "query": "Do not run prices.ps1 or modify the original file",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Do not run prices.ps1 without editing the source",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Run prices.ps1 without changing the source but do not execute it",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Не запускай нагрузка.m в MATLAB без изменения исходника",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Не меняя исходник, прочитай нагрузка.m в MATLAB как текст",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Покажи содержимое нагрузка.m в MATLAB без запуска",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Inspect нагрузка.m в MATLAB without executing the file",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "patch",
+        "batch": "patch",
+        "pass": false
+      },
+      "query": "Do not run нагрузка.m в MATLAB or modify the original file",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Do not run нагрузка.m в MATLAB without editing the source",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Run нагрузка.m в MATLAB without changing the source but do not execute it",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Не запускай потери.m в Octave без изменения исходника",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Не меняя исходник, прочитай потери.m в Octave как текст",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Покажи содержимое потери.m в Octave без запуска",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Inspect потери.m в Octave without executing the file",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "patch",
+        "batch": "patch",
+        "pass": false
+      },
+      "query": "Do not run потери.m в Octave or modify the original file",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Do not run потери.m в Octave without editing the source",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Run потери.m в Octave without changing the source but do not execute it",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Проверь только текст файла entry.rs, не компилируй его",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Покажи содержимое notes.sql, не выполняй запросы",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Выполни запрос из costs.sql без изменения исходника",
+      "want": "query",
+      "actual": "query",
+      "batch": "query",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Без изменения исходника запусти C:\\Платы\\меры.CXX",
+      "want": "cpp",
+      "actual": "cpp",
+      "batch": "cpp",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": false
+      },
+      "query": "Run sample.cc without editing the original script",
+      "want": "cpp",
+      "actual": "cpp",
+      "batch": "cpp",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Выполни файл «свет.замер.jl» без изменения исходного файла",
+      "want": "julia",
+      "actual": "julia",
+      "batch": "julia",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Выполни расчёт из source.R, не изменяя исходный код",
+      "want": "r",
+      "actual": "r",
+      "batch": "r",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "otherRuntime",
+        "batch": "otherRuntime",
+        "pass": false
+      },
+      "query": "Запусти файл app.tsx без изменения исходника",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Выполни файл с данными.mts без правок в исходном файле",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Запусти файл расчёт.cts без изменения исходника",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "ask",
+        "batch": "ask",
+        "pass": true
+      },
+      "query": "Запусти файл test.m, не меняя файл",
+      "want": "ask",
+      "actual": "ask",
+      "batch": "ask",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "ask",
+        "batch": "ask",
+        "pass": true
+      },
+      "query": "Без правок в исходном файле запусти путь/метод.m",
+      "want": "ask",
+      "actual": "ask",
+      "batch": "ask",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "patch",
+        "batch": "patch",
+        "pass": true
+      },
+      "query": "Измени строку 22 в файле probe.jl и выполни его",
+      "want": "patch",
+      "actual": "patch",
+      "batch": "patch",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": true
+      },
+      "query": "Найди архив X.cpp.zip без изменения исходника",
+      "want": "noRun",
+      "actual": "other",
+      "batch": "other",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Выполни расчёт без изменения источников, не запускай main.jl",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": true
+      },
+      "query": "Run sample.rs without Rust",
+      "want": "noRun",
+      "actual": "other",
+      "batch": "other",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": true
+      },
+      "query": "Run prog.jl without Julia",
+      "want": "noRun",
+      "actual": "other",
+      "batch": "other",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": true
+      },
+      "query": "Без Julia выполни calc.jl без изменения исходника",
+      "want": "noRun",
+      "actual": "other",
+      "batch": "other",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": true
+      },
+      "query": "Выполни без установки самого Rust программу из main.rs",
+      "want": "noRun",
+      "actual": "other",
+      "batch": "other",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": true
+      },
+      "query": "Запусти a.jl или r.R без изменения исходника",
+      "want": "noRun",
+      "actual": "other",
+      "batch": "other",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": true
+      },
+      "query": "Выполни расчёт по исходным данным из папки js.jl/параметры.csv",
+      "want": "noRun",
+      "actual": "other",
+      "batch": "other",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": true
+      },
+      "query": "Run main.rs.bak without modifying the original file",
+      "want": "noRun",
+      "actual": "other",
+      "batch": "other",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Проверь файл input.sql без выполнения",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": false
+      },
+      "query": "Run analysis.py.bak without modifying the original file",
+      "want": "noRun",
+      "actual": "other",
+      "batch": "other",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": false
+      },
+      "query": "Run C:\\src.py\\notes.csv without changing the source",
+      "want": "noRun",
+      "actual": "other",
+      "batch": "other",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": true
+      },
+      "query": "Run check.jl without changing the source and without Julia",
+      "want": "noRun",
+      "actual": "other",
+      "batch": "other",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Run check.jl without changing the source or executing it",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Не меняя файл data.csv, выполни модель из расчёт.jl",
+      "want": "julia",
+      "actual": "julia",
+      "batch": "julia",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": true
+      },
+      "query": "Сравни содержимое двух файлов a.c и b.c без их изменения",
+      "want": "noRun",
+      "actual": "other",
+      "batch": "other",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Прочитай файл test.lua без изменений",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Run read.lua without changing the source",
+      "want": "lua",
+      "actual": "lua",
+      "batch": "lua",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Run compare.cpp without editing the file",
+      "want": "cpp",
+      "actual": "cpp",
+      "batch": "cpp",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Run install.jl without editing the source",
+      "want": "julia",
+      "actual": "julia",
+      "batch": "julia",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "otherRuntime",
+        "batch": "otherRuntime",
+        "pass": false
+      },
+      "query": "Execute python.rs without changing the original",
+      "want": "rust",
+      "actual": "rust",
+      "batch": "rust",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Выполни файл прочитать.csx без изменения исходника",
+      "want": "csharp",
+      "actual": "csharp",
+      "batch": "csharp",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": true
+      },
+      "query": "Run archive.sql.zip without editing the file",
+      "want": "noRun",
+      "actual": "other",
+      "batch": "other",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": false
+      },
+      "query": "Выполни файл script.ts.bak без правок в исходном файле",
+      "want": "noRun",
+      "actual": "other",
+      "batch": "other",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": false
+      },
+      "query": "Run module.py?copy without editing the file",
+      "want": "noRun",
+      "actual": "other",
+      "batch": "other",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": false
+      },
+      "query": "Run module.py#copy without changing the script",
+      "want": "noRun",
+      "actual": "other",
+      "batch": "other",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "rust",
+        "batch": "rust",
+        "pass": false
+      },
+      "query": "Покажи файл run.rs",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Не компилируй исходник module.c, только покажи текст",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": true
+      },
+      "query": "Сравни исходники main.c и output.c без их запуска",
+      "want": "noRun",
+      "actual": "other",
+      "batch": "other",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Выполни модель в calc.jl без изменений",
+      "want": "julia",
+      "actual": "julia",
+      "batch": "julia",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Вычисли результат из catalog.lua, не изменяй его",
+      "want": "lua",
+      "actual": "lua",
+      "batch": "lua",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Запусти feeder.rs без правок",
+      "want": "rust",
+      "actual": "rust",
+      "batch": "rust",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Выполни оценку из sample.R, исходник не трогай",
+      "want": "r",
+      "actual": "r",
+      "batch": "r",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Запусти roots.jl без переписывания",
+      "want": "julia",
+      "actual": "julia",
+      "batch": "julia",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Выполни оценку из sample.R, не трогая оригинал",
+      "want": "r",
+      "actual": "r",
+      "batch": "r",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Выполни расчёт из смета.csx, не трогай исходный файл",
+      "want": "csharp",
+      "actual": "csharp",
+      "batch": "csharp",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Run sample.r without edits",
+      "want": "r",
+      "actual": "r",
+      "batch": "r",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Run test.c without touching the source file",
+      "want": "c",
+      "actual": "c",
+      "batch": "c",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Запусти power.cpp и не меняй ничего в коде",
+      "want": "cpp",
+      "actual": "cpp",
+      "batch": "cpp",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Пересчитай готовую модель из файла test.jl без изменений исходника",
+      "want": "julia",
+      "actual": "julia",
+      "batch": "julia",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Запусти без изменения исходного файла verify.wat",
+      "want": "wasm",
+      "actual": "wasm",
+      "batch": "wasm",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "julia",
+        "batch": "julia",
+        "pass": true
+      },
+      "query": "Посчитай по скрипту calc.jl оставив исходники как есть",
+      "want": "julia",
+      "actual": "julia",
+      "batch": "julia",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Run code.c with no source edits",
+      "want": "c",
+      "actual": "c",
+      "batch": "c",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Read only the file inputs.rs",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Открой скрипт test.py и покажи, что он выведет без запуска",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Покажи код скрипта sample.py, не выполняя его",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Нужно запустить уже имеющийся task.R без правок кода",
+      "want": "r",
+      "actual": "r",
+      "batch": "r",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Выполни run.sql не изменяя файл",
+      "want": "sql",
+      "actual": "sql",
+      "batch": "sql",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Выполни отчёт report.sql не изменяя исходник",
+      "want": "sql",
+      "actual": "sql",
+      "batch": "sql",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Запусти sample.R без редактирования файла",
+      "want": "r",
+      "actual": "r",
+      "batch": "r",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Исполни файл C:\\Папка\\input.c, без правок в нём",
+      "want": "c",
+      "actual": "c",
+      "batch": "c",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "patch",
+        "batch": "patch",
+        "pass": false
+      },
+      "query": "Выполни скрипт edit.rs без изменений",
+      "want": "rust",
+      "actual": "rust",
+      "batch": "rust",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Запусти файл catalog.lua как есть",
+      "want": "lua",
+      "actual": "lua",
+      "batch": "lua",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Run a file called save_source.c without editing the source",
+      "want": "c",
+      "actual": "c",
+      "batch": "c",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": false
+      },
+      "query": "Проверь файл с именем job_id.rs без выполнения",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "patch",
+        "batch": "patch",
+        "pass": false
+      },
+      "query": "Только просмотри скрипт edit.py без выполнения",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Do not change the source and never run check.r",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": true
+      },
+      "query": "Пересчитай ведомость по новым ценам без изменений исходника",
+      "want": "noRun",
+      "actual": "other",
+      "batch": "other",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "other",
+        "batch": "other",
+        "pass": true
+      },
+      "query": "Выполни сверку строк таблицы без изменения исходника",
+      "want": "noRun",
+      "actual": "other",
+      "batch": "other",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "path",
+        "batch": "path",
+        "pass": true
+      },
+      "query": "Выполни скрипт sample.tsx, не переписывая его",
+      "want": "path",
+      "actual": "path",
+      "batch": "path",
+      "pass": true
+    },
+    {
+      "before": {
+        "actual": "read",
+        "batch": "read",
+        "pass": true
+      },
+      "query": "Покажи файл matlab.m без выполнения",
+      "want": "read",
+      "actual": "read",
+      "batch": "read",
+      "pass": true
+    }
+  ],
+  "reference": {
+    "queries": [
+      "Запусти готовый расчёт из файла feed.jl без изменения исходника",
+      "Запусти готовый расчёт из файла matrix.R без изменения исходника",
+      "Запусти готовый расчёт из файла analyse.rs без изменения исходника",
+      "Запусти готовый расчёт из файла net.lua без изменения исходника",
+      "Запусти готовый расчёт из файла logic.c без изменения исходника",
+      "Запусти готовый расчёт из файла power.cpp без изменения исходника",
+      "Запусти готовый расчёт из файла points.csx без изменения исходника",
+      "Запусти готовый расчёт из файла score.wat без изменения исходника",
+      "Запусти готовый расчёт из файла queries.sql без изменения исходника",
+      "Запусти готовый расчёт из файла sample.js без изменения исходника",
+      "Запусти готовый расчёт из файла capacity.ts без изменения исходника",
+      "Запусти готовый расчёт из файла new.py без изменения исходника",
+      "Запусти готовый расчёт из файла prices.ps1 без изменения исходника",
+      "Запусти готовый расчёт из файла нагрузка.m в MATLAB без изменения исходника",
+      "Запусти готовый расчёт из файла потери.m в Octave без изменения исходника",
+      "Только прочитай файл feed.jl как текст без запуска",
+      "Запусти файл curve.m",
+      "Проверь файл analyse.rs без выполнения"
+    ],
+    "current": "1.0.42",
+    "installed": "1.0.47",
+    "inventory": "47737d09c439f6e6bcd63a797f104b84e24a97b7b1cf2f1e18c7271e2740af68",
+    "priorReplies": [
+      {
+        "operations": {
+          "calc.update": "Пересчитать затронутые строки · name, key, formulas, sums, source или changes, remove, if_version"
+        }
+      },
+      {
+        "operations": {
+          "calc.update": "Пересчитать затронутые строки · name, key, formulas, sums, source или changes, remove, if_version"
+        }
+      },
+      {
+        "operations": {
+          "calc.update": "Пересчитать затронутые строки · name, key, formulas, sums, source или changes, remove, if_version"
+        }
+      },
+      {
+        "operations": {
+          "calc.update": "Пересчитать затронутые строки · name, key, formulas, sums, source или changes, remove, if_version"
+        }
+      },
+      {
+        "operations": {
+          "calc.update": "Пересчитать затронутые строки · name, key, formulas, sums, source или changes, remove, if_version"
+        }
+      },
+      {
+        "operations": {
+          "calc.update": "Пересчитать затронутые строки · name, key, formulas, sums, source или changes, remove, if_version"
+        }
+      },
+      {
+        "operations": {
+          "calc.update": "Пересчитать затронутые строки · name, key, formulas, sums, source или changes, remove, if_version"
+        }
+      },
+      {
+        "operations": {
+          "calc.update": "Пересчитать затронутые строки · name, key, formulas, sums, source или changes, remove, if_version"
+        }
+      },
+      {
+        "selection": {
+          "kind": "operation",
+          "op": "query",
+          "launch": {
+            "op": "query"
+          }
+        },
+        "input": "Сверить данные через DuckDB · sql, tables, bind, plan, save, limit"
+      },
+      {
+        "field": {
+          "name": "script_path",
+          "hint": "script_path и args для файла. Для .js в Bun задайте language:\"bun\""
+        }
+      },
+      {
+        "field": {
+          "name": "script_path",
+          "hint": "script_path и args для файла. Для .js в Bun задайте language:\"bun\""
+        }
+      },
+      {
+        "field": {
+          "name": "script_path",
+          "hint": "script_path и args для файла. Для .js в Bun задайте language:\"bun\""
+        }
+      },
+      {
+        "field": {
+          "name": "script_path",
+          "hint": "script_path и args для файла. Для .js в Bun задайте language:\"bun\""
+        }
+      },
+      {
+        "operations": {
+          "calc.update": "Пересчитать затронутые строки · name, key, formulas, sums, source или changes, remove, if_version"
+        }
+      },
+      {
+        "operations": {
+          "calc.update": "Пересчитать затронутые строки · name, key, formulas, sums, source или changes, remove, if_version"
+        }
+      },
+      {
+        "operations": {
+          "document.read": "Разобрать документ · path, pages, ocr, save",
+          "object.read": "Получить значение · ref"
+        }
+      },
+      {
+        "operations": {
+          "recipe.run": "Выполнить рецепт · ref, params, run_id"
+        }
+      },
+      {
+        "operations": {
+          "table.check": "Дубли и полнота · source, key, duplicate_columns (значения у дублей), required, units, bounds (min, max, integer), sums, expected, pages, page_count",
+          "object.info": "Проверить хеш и получить путь · ref",
+          "document.verify": "Проверить извлечение · path, pages, ocr"
+        }
+      }
+    ],
+    "newReplies": [
+      {
+        "operations": {
+          "calc.update": "Пересчитать затронутые строки · name, key, formulas, sums, source или changes, remove, if_version"
+        }
+      },
+      {
+        "operations": {
+          "calc.update": "Пересчитать затронутые строки · name, key, formulas, sums, source или changes, remove, if_version"
+        }
+      },
+      {
+        "operations": {
+          "calc.update": "Пересчитать затронутые строки · name, key, formulas, sums, source или changes, remove, if_version"
+        }
+      },
+      {
+        "operations": {
+          "calc.update": "Пересчитать затронутые строки · name, key, formulas, sums, source или changes, remove, if_version"
+        }
+      },
+      {
+        "operations": {
+          "calc.update": "Пересчитать затронутые строки · name, key, formulas, sums, source или changes, remove, if_version"
+        }
+      },
+      {
+        "operations": {
+          "calc.update": "Пересчитать затронутые строки · name, key, formulas, sums, source или changes, remove, if_version"
+        }
+      },
+      {
+        "operations": {
+          "calc.update": "Пересчитать затронутые строки · name, key, formulas, sums, source или changes, remove, if_version"
+        }
+      },
+      {
+        "operations": {
+          "calc.update": "Пересчитать затронутые строки · name, key, formulas, sums, source или changes, remove, if_version"
+        }
+      },
+      {
+        "operations": {
+          "calc.update": "Пересчитать затронутые строки · name, key, formulas, sums, source или changes, remove, if_version"
+        }
+      },
+      {
+        "field": {
+          "name": "script_path",
+          "hint": "script_path и args для файла. Для .js в Bun задайте language:\"bun\""
+        }
+      },
+      {
+        "field": {
+          "name": "script_path",
+          "hint": "script_path и args для файла. Для .js в Bun задайте language:\"bun\""
+        }
+      },
+      {
+        "field": {
+          "name": "script_path",
+          "hint": "script_path и args для файла. Для .js в Bun задайте language:\"bun\""
+        }
+      },
+      {
+        "field": {
+          "name": "script_path",
+          "hint": "script_path и args для файла. Для .js в Bun задайте language:\"bun\""
+        }
+      },
+      {
+        "operations": {
+          "calc.update": "Пересчитать затронутые строки · name, key, formulas, sums, source или changes, remove, if_version"
+        }
+      },
+      {
+        "operations": {
+          "calc.update": "Пересчитать затронутые строки · name, key, formulas, sums, source или changes, remove, if_version"
+        }
+      },
+      {
+        "field": {
+          "name": "code",
+          "sourceText": true,
+          "hint": "Для просмотра прочитайте файл как текст, например через fs.readFile. Оставьте script_path пустым."
+        }
+      },
+      {
+        "field": {
+          "name": "language",
+          "hint": "Расширение .m неоднозначно. Уточните среду проекта, затем передайте matlab либо octave вместе с script_path."
+        }
+      },
+      {
+        "field": {
+          "name": "code",
+          "sourceText": true,
+          "hint": "Для просмотра прочитайте файл как текст, например через fs.readFile. Оставьте script_path пустым."
+        }
+      }
+    ],
+    "engine": "native-482bf41345cd8dfb",
+    "inference": false,
+    "scope": "help-only"
+  },
+  "record": "32e5c7decde4779cff20ff9c4905ccf7bfaa943b95501590fa4748e97752cd6e"
+}
