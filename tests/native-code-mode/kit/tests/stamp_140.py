@@ -34,7 +34,9 @@ def exercise(source):
             assert ("VERSION='"+v+"'")in(engine/'native_lab/__init__.py').read_text('utf8')
             dispatcher=(engine/'native-workbench.mjs').read_text('utf8')
             assert ("const VERSION='"+v+"';") in dispatcher
-            assert dispatcher.count('version:VERSION') == 4
+            assert dispatcher.count('version:VERSION') == 6
+            assert 'active:{version:VERSION,engine:release}' in dispatcher
+            assert 'const body={version:VERSION,release,connection,' in dispatcher
             assert "{version:VERSION,input:'Для проекта задайте project" in dispatcher
             assert "'Библиотека Code Mode '+VERSION"in dispatcher
             assert (plugin/'skills/native-execution/references/workbench.md').read_text('utf8').count(v)==2

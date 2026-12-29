@@ -1,0 +1,1223 @@
+{
+ "inventory": "9de847ee8a9034c70933d6731c8b0f0d77910719b3d86c16a46afd2b1bdfee21",
+ "ordinary": [
+  {
+   "id": 1,
+   "task": "Сверить две таблицы по ключу Артикул и найти изменения количества",
+   "before": [
+    "operation",
+    "table.diff",
+    null,
+    null,
+    false
+   ],
+   "after": [
+    "operation",
+    "table.diff",
+    null,
+    null,
+    false
+   ]
+  },
+  {
+   "id": 2,
+   "task": "Сравнить две редакции документа PDF",
+   "before": [
+    "operation",
+    "document.diff",
+    null,
+    null,
+    false
+   ],
+   "after": [
+    "operation",
+    "document.diff",
+    null,
+    null,
+    false
+   ]
+  },
+  {
+   "id": 3,
+   "task": "Найти одинаковые строки в Excel файле без учёта различий количества",
+   "before": [
+    "library",
+    "openpyxl",
+    "python",
+    null,
+    false
+   ],
+   "after": [
+    "operation",
+    "table.check",
+    null,
+    null,
+    false
+   ]
+  },
+  {
+   "id": 4,
+   "task": "Найти кратчайший путь в графе",
+   "before": [
+    "library",
+    "networkx",
+    "python",
+    null,
+    false
+   ],
+   "after": [
+    "library",
+    "networkx",
+    "python",
+    null,
+    false
+   ]
+  },
+  {
+   "id": 5,
+   "task": "Сопоставить позиции с опечатками",
+   "before": [
+    "library",
+    "rapidfuzz",
+    "python",
+    null,
+    false
+   ],
+   "after": [
+    "library",
+    "rapidfuzz",
+    "python",
+    null,
+    false
+   ]
+  },
+  {
+   "id": 6,
+   "task": "Проверить совместимость версий пакетов по диапазону semver",
+   "before": [
+    "library",
+    "semver",
+    "node",
+    null,
+    false
+   ],
+   "after": [
+    "library",
+    "semver",
+    "node",
+    null,
+    false
+   ]
+  },
+  {
+   "id": 7,
+   "task": "Анализировать файл PowerShell на ошибки без исполнения",
+   "before": [
+    "runtime",
+    "powershell",
+    "powershell",
+    null,
+    false
+   ],
+   "after": [
+    "library",
+    "PSScriptAnalyzer",
+    "powershell",
+    null,
+    false
+   ]
+  },
+  {
+   "id": 8,
+   "task": "Выполнить готовый файл build.ts без правок",
+   "before": [
+    null,
+    "script_path",
+    null,
+    null,
+    false
+   ],
+   "after": [
+    "runtime",
+    "bun",
+    "bun",
+    null,
+    false
+   ]
+  },
+  {
+   "id": 9,
+   "task": "Запустить готовый расчет feed.jl без правок",
+   "before": [
+    "runtime",
+    "julia",
+    "julia",
+    null,
+    false
+   ],
+   "after": [
+    "runtime",
+    "julia",
+    "julia",
+    null,
+    false
+   ]
+  },
+  {
+   "id": 10,
+   "task": "Сгруппировать строки по отделу и посчитать сумму в SQL",
+   "before": [
+    "operation",
+    "query",
+    null,
+    null,
+    false
+   ],
+   "after": [
+    "operation",
+    "query",
+    null,
+    null,
+    false
+   ]
+  },
+  {
+   "id": 11,
+   "task": "Редактировать существующий файл исходника",
+   "before": [
+    null,
+    "apply_patch",
+    null,
+    null,
+    false
+   ],
+   "after": [
+    null,
+    "apply_patch",
+    null,
+    null,
+    false
+   ]
+  },
+  {
+   "id": 12,
+   "task": "Собрать сцену в уже открытом Blender через Blender MCP",
+   "before": [
+    null,
+    null,
+    null,
+    null,
+    false
+   ],
+   "after": [
+    null,
+    null,
+    null,
+    null,
+    false
+   ]
+  },
+  {
+   "id": 13,
+   "task": "Проверить единицы, количества и итоги в двух ведомостях",
+   "before": [
+    null,
+    null,
+    null,
+    null,
+    false
+   ],
+   "after": [
+    "operation",
+    "table.check",
+    null,
+    null,
+    false
+   ]
+  },
+  {
+   "id": 14,
+   "task": "Посчитать итог по позициям сметы",
+   "before": [
+    "operation",
+    "calc.total",
+    null,
+    null,
+    false
+   ],
+   "after": [
+    "operation",
+    "calc.total",
+    null,
+    null,
+    false
+   ]
+  },
+  {
+   "id": 15,
+   "task": "Пересчитать итог после изменения цены одной позиции",
+   "before": [
+    "operation",
+    "calc.update",
+    null,
+    null,
+    false
+   ],
+   "after": [
+    "operation",
+    "calc.update",
+    null,
+    null,
+    false
+   ]
+  },
+  {
+   "id": 16,
+   "task": "Показать из каких исходных строк получено число в расчёте",
+   "before": [
+    null,
+    null,
+    null,
+    null,
+    false
+   ],
+   "after": [
+    "operation",
+    "object.trace",
+    null,
+    null,
+    false
+   ]
+  },
+  {
+   "id": 17,
+   "task": "Найти в индексе проекта обозначение QF1",
+   "before": [
+    "operation",
+    "index.search",
+    null,
+    null,
+    false
+   ],
+   "after": [
+    "operation",
+    "index.search",
+    null,
+    null,
+    false
+   ]
+  },
+  {
+   "id": 18,
+   "task": "Показать, какие документы нужно обновить после изменения исходного файла в индексе проекта",
+   "before": [
+    "operation",
+    "index.source",
+    null,
+    null,
+    false
+   ],
+   "after": [
+    "operation",
+    "index.impact",
+    null,
+    null,
+    false
+   ]
+  },
+  {
+   "id": 19,
+   "task": "Найти сохранённый рецепт расчёта",
+   "before": [
+    "operation",
+    "recipe.search",
+    null,
+    null,
+    false
+   ],
+   "after": [
+    "operation",
+    "recipe.search",
+    null,
+    null,
+    false
+   ]
+  },
+  {
+   "id": 20,
+   "task": "Продолжить выполнение рецепта с контрольной точки",
+   "before": [
+    "operation",
+    "recipe.resume",
+    null,
+    null,
+    false
+   ],
+   "after": [
+    "operation",
+    "recipe.resume",
+    null,
+    null,
+    false
+   ]
+  },
+  {
+   "id": 21,
+   "task": "Сохранить снимок данных и использовать в следующем сеансе",
+   "before": [
+    "operation",
+    "snapshot.save",
+    null,
+    null,
+    false
+   ],
+   "after": [
+    "operation",
+    "snapshot.save",
+    null,
+    null,
+    false
+   ]
+  },
+  {
+   "id": 22,
+   "task": "Исправить строку в предыдущей ячейке и запустить ещё раз",
+   "before": [
+    null,
+    "edit",
+    null,
+    null,
+    false
+   ],
+   "after": [
+    null,
+    "edit",
+    null,
+    null,
+    false
+   ]
+  },
+  {
+   "id": 23,
+   "task": "Дождаться завершения фоновой задачи по идентификатору",
+   "before": [
+    null,
+    "job_id",
+    null,
+    null,
+    false
+   ],
+   "after": [
+    null,
+    "job_id",
+    null,
+    null,
+    false
+   ]
+  },
+  {
+   "id": 24,
+   "task": "Дочитать конец длинного вывода по байтам",
+   "before": [
+    null,
+    "job_id",
+    null,
+    null,
+    false
+   ],
+   "after": [
+    null,
+    "job_id",
+    null,
+    null,
+    false
+   ]
+  },
+  {
+   "id": 25,
+   "task": "Проверить скрипт PowerShell на опасные ошибки и использование устаревших алиасов",
+   "before": [
+    "library",
+    "PSScriptAnalyzer",
+    "powershell",
+    null,
+    false
+   ],
+   "after": [
+    "library",
+    "PSScriptAnalyzer",
+    "powershell",
+    null,
+    false
+   ]
+  },
+  {
+   "id": 26,
+   "task": "Найти кратчайший путь по длинам ветвей электрической сети",
+   "before": [
+    "library",
+    "networkx",
+    "python",
+    null,
+    false
+   ],
+   "after": [
+    "library",
+    "networkx",
+    "python",
+    null,
+    false
+   ]
+  },
+  {
+   "id": 27,
+   "task": "Проверить перевод единиц физических величин",
+   "before": [
+    "library",
+    "pint",
+    "python",
+    null,
+    false
+   ],
+   "after": [
+    "library",
+    "pint",
+    "python",
+    null,
+    false
+   ]
+  },
+  {
+   "id": 28,
+   "task": "Посчитать точную сумму денежных значений без ошибок двоичной арифметики",
+   "before": [
+    null,
+    null,
+    null,
+    null,
+    false
+   ],
+   "after": [
+    "library",
+    "decimal.js",
+    "node",
+    null,
+    false
+   ]
+  },
+  {
+   "id": 29,
+   "task": "Проверить, что JSON соответствует схеме JSON Schema",
+   "before": [
+    "library",
+    "ajv",
+    "node",
+    null,
+    false
+   ],
+   "after": [
+    "library",
+    "ajv",
+    "node",
+    null,
+    false
+   ]
+  },
+  {
+   "id": 30,
+   "task": "Выполнить готовый код fit <- lm(y ~ x)",
+   "before": [
+    "runtime",
+    "r",
+    "r",
+    null,
+    false
+   ],
+   "after": [
+    "runtime",
+    "r",
+    "r",
+    null,
+    false
+   ]
+  },
+  {
+   "id": 31,
+   "task": "Запустить файл расчета feed.jl",
+   "before": [
+    "runtime",
+    "julia",
+    "julia",
+    null,
+    false
+   ],
+   "after": [
+    "runtime",
+    "julia",
+    "julia",
+    null,
+    false
+   ]
+  },
+  {
+   "id": 32,
+   "task": "Запустить файл solver.rs",
+   "before": [
+    "runtime",
+    "rust",
+    "rust",
+    null,
+    false
+   ],
+   "after": [
+    "runtime",
+    "rust",
+    "rust",
+    null,
+    false
+   ]
+  },
+  {
+   "id": 33,
+   "task": "Выполнить готовый скрипт расчёта pricing.lua",
+   "before": [
+    "runtime",
+    "lua",
+    "lua",
+    null,
+    false
+   ],
+   "after": [
+    "runtime",
+    "lua",
+    "lua",
+    null,
+    false
+   ]
+  },
+  {
+   "id": 34,
+   "task": "Проверить документ PDF после изменений",
+   "before": [
+    "library",
+    "pymupdf",
+    "python",
+    null,
+    false
+   ],
+   "after": [
+    "library",
+    "pymupdf",
+    "python",
+    null,
+    false
+   ]
+  },
+  {
+   "id": 35,
+   "task": "Вычитать страницы таблицы по идентификатору результата",
+   "before": [
+    null,
+    null,
+    null,
+    null,
+    false
+   ],
+   "after": [
+    "operation",
+    "table.page",
+    null,
+    null,
+    false
+   ]
+  },
+  {
+   "id": 36,
+   "task": "Сопоставить одинаковые артикулы в двух таблицах Excel по столбцу Артикул",
+   "before": [
+    "operation",
+    "table.diff",
+    null,
+    null,
+    false
+   ],
+   "after": [
+    "operation",
+    "table.diff",
+    null,
+    null,
+    false
+   ]
+  },
+  {
+   "id": 37,
+   "task": "Создать сцену Blender для рендера в Cycles",
+   "before": [
+    "library",
+    "bpy",
+    "python",
+    null,
+    true
+   ],
+   "after": [
+    "library",
+    "bpy",
+    "python",
+    null,
+    true
+   ]
+  },
+  {
+   "id": 38,
+   "task": "Точный денежный расчёт в TypeScript",
+   "before": [
+    "runtime",
+    "bun",
+    "bun",
+    null,
+    false
+   ],
+   "after": [
+    "library",
+    "decimal.js",
+    "bun",
+    null,
+    false
+   ]
+  },
+  {
+   "id": 39,
+   "task": "Точные денежные расчёты",
+   "before": [
+    null,
+    null,
+    null,
+    null,
+    false
+   ],
+   "after": [
+    "library",
+    "decimal.js",
+    "node",
+    null,
+    false
+   ]
+  },
+  {
+   "id": 40,
+   "task": "Сложить десятичные суммы в рублях и копейках без потери точности",
+   "before": [
+    "library",
+    "decimal.js",
+    "node",
+    null,
+    false
+   ],
+   "after": [
+    "library",
+    "decimal.js",
+    "node",
+    null,
+    false
+   ]
+  },
+  {
+   "id": 41,
+   "task": "Вычислить точную сумму цен без округления с плавающей точкой",
+   "before": [
+    "library",
+    "decimal.js",
+    "node",
+    null,
+    false
+   ],
+   "after": [
+    "library",
+    "decimal.js",
+    "node",
+    null,
+    false
+   ]
+  },
+  {
+   "id": 42,
+   "task": "Суммировать цены точно десятичной арифметикой",
+   "before": [
+    "library",
+    "decimal.js",
+    "node",
+    null,
+    false
+   ],
+   "after": [
+    "library",
+    "decimal.js",
+    "node",
+    null,
+    false
+   ]
+  },
+  {
+   "id": 43,
+   "task": "Сложить суммы в копейках точно без погрешности IEEE 754",
+   "before": [
+    "library",
+    "decimal.js",
+    "node",
+    null,
+    false
+   ],
+   "after": [
+    "library",
+    "decimal.js",
+    "node",
+    null,
+    false
+   ]
+  },
+  {
+   "id": 44,
+   "task": "Анализ последствий изменения файла в индексе проекта",
+   "before": [
+    "operation",
+    "index.search",
+    null,
+    null,
+    false
+   ],
+   "after": [
+    "operation",
+    "index.impact",
+    null,
+    null,
+    false
+   ]
+  },
+  {
+   "id": 45,
+   "task": "Проверить влияние изменения файла на проект",
+   "before": [
+    null,
+    null,
+    null,
+    null,
+    false
+   ],
+   "after": [
+    "operation",
+    "index.impact",
+    null,
+    null,
+    false
+   ]
+  },
+  {
+   "id": 46,
+   "task": "Показать зависимости, затронутые изменением файла",
+   "before": [
+    null,
+    "catalog",
+    null,
+    null,
+    false
+   ],
+   "after": [
+    "operation",
+    "index.impact",
+    null,
+    null,
+    false
+   ]
+  },
+  {
+   "id": 47,
+   "task": "Какие файлы зависят от изменённого файла?",
+   "before": [
+    null,
+    null,
+    null,
+    null,
+    false
+   ],
+   "after": [
+    "operation",
+    "index.impact",
+    null,
+    null,
+    false
+   ]
+  },
+  {
+   "id": 48,
+   "task": "Какие документы в индексе затронуты изменением файла?",
+   "before": [
+    "operation",
+    "index.impact",
+    null,
+    null,
+    false
+   ],
+   "after": [
+    "operation",
+    "index.impact",
+    null,
+    null,
+    false
+   ]
+  },
+  {
+   "id": 49,
+   "task": "Определить влияние правки исходника в проекте по индексу",
+   "before": [
+    null,
+    "edit",
+    null,
+    null,
+    false
+   ],
+   "after": [
+    "operation",
+    "index.impact",
+    null,
+    null,
+    false
+   ]
+  },
+  {
+   "id": 50,
+   "task": "Посмотреть происхождение результата расчёта",
+   "before": [
+    "operation",
+    "object.trace",
+    null,
+    null,
+    false
+   ],
+   "after": [
+    "operation",
+    "object.trace",
+    null,
+    null,
+    false
+   ]
+  },
+  {
+   "id": 51,
+   "task": "Проследить происхождение числа до исходной строки в таблице",
+   "before": [
+    "operation",
+    "table.page",
+    null,
+    null,
+    false
+   ],
+   "after": [
+    "operation",
+    "object.trace",
+    null,
+    null,
+    false
+   ]
+  },
+  {
+   "id": 52,
+   "task": "Показать происхождение значения",
+   "before": [
+    "operation",
+    "object.trace",
+    null,
+    null,
+    false
+   ],
+   "after": [
+    "operation",
+    "object.trace",
+    null,
+    null,
+    false
+   ]
+  },
+  {
+   "id": 53,
+   "task": "Трассировка происхождения объекта",
+   "before": [
+    "operation",
+    "object.trace",
+    null,
+    null,
+    false
+   ],
+   "after": [
+    "operation",
+    "object.trace",
+    null,
+    null,
+    false
+   ]
+  },
+  {
+   "id": 54,
+   "task": "Точный денежный расчёт через decimal.js",
+   "before": [
+    "library",
+    "decimal.js",
+    "node",
+    null,
+    false
+   ],
+   "after": [
+    "library",
+    "decimal.js",
+    "node",
+    null,
+    false
+   ]
+  },
+  {
+   "id": 55,
+   "task": "Оценить влияние через index.impact",
+   "before": [
+    null,
+    null,
+    null,
+    null,
+    false
+   ],
+   "after": [
+    "operation",
+    "index.impact",
+    null,
+    null,
+    false
+   ]
+  },
+  {
+   "id": 56,
+   "task": "Узнать происхождение через object.trace",
+   "before": [
+    null,
+    null,
+    null,
+    null,
+    false
+   ],
+   "after": [
+    "operation",
+    "object.trace",
+    null,
+    null,
+    false
+   ]
+  },
+  {
+   "id": 57,
+   "task": "Проверить единицы и ведомость через engineering.check",
+   "before": [
+    null,
+    null,
+    null,
+    null,
+    false
+   ],
+   "after": [
+    "operation",
+    "engineering.check",
+    null,
+    null,
+    false
+   ]
+  }
+ ],
+ "preFix": {
+  "full": false,
+  "lines": 34,
+  "matched": 31,
+  "complete_body": false,
+  "body_bytes": 8124,
+  "missing": [
+   53,
+   54,
+   56
+  ]
+ },
+ "body": {
+  "full": true,
+  "lines": 21,
+  "matched": 21,
+  "complete_body": true,
+  "body_bytes": 6362,
+  "missing": []
+ },
+ "layers": {
+  "wait-previous": {
+   "case": "wait",
+   "data": [
+    true,
+    0,
+    "112",
+    [
+     "running",
+     "running",
+     "completed"
+    ]
+   ],
+   "calls": 3,
+   "ms": 29360.6,
+   "setup": 0,
+   "waitCalls": 2,
+   "ops": 0,
+   "maxWait": null
+  },
+  "project": {
+   "case": "project",
+   "data": [
+    [
+     true,
+     "5.3.1",
+     112,
+     "cost_probe"
+    ],
+    [
+     true,
+     "5.3.1",
+     128,
+     "src-59b380f1c4eab95fc028"
+    ]
+   ],
+   "calls": 2,
+   "ms": 1735.3,
+   "ops": 47,
+   "maxWait": 300000
+  },
+  "wait": {
+   "case": "wait",
+   "data": [
+    true,
+    0,
+    "112",
+    [
+     "completed"
+    ]
+   ],
+   "calls": 3,
+   "ms": 16948.1,
+   "setup": 1,
+   "waitCalls": 1,
+   "ops": 47,
+   "maxWait": 300000
+  },
+  "profile": {
+   "case": "profile",
+   "data": [
+    {
+     "active": {
+      "version": "1.0.50",
+      "engine": "native-65041eac22457d5c"
+     },
+     "installed": {
+      "engine": "native-01e275babd57dc5a",
+      "version": "1.0.49"
+     },
+     "status": "different"
+    },
+    {
+     "routes": {
+      "lookup": 13,
+      "script": 4,
+      "wait": 1
+     },
+     "operations": {},
+     "languages": {
+      "node": 1,
+      "bun": 1,
+      "powershell": 1,
+      "python": 1
+     },
+     "edits": {},
+     "lookups": {
+      "help": 12,
+      "kit": 1
+     },
+     "pending_waits": 0,
+     "extended_waits": 1
+    },
+    5,
+    1
+   ],
+   "calls": 1,
+   "ms": 285.9,
+   "ops": 47,
+   "maxWait": 300000
+  },
+  "report": {
+   "case": "report",
+   "data": [
+    [
+     "node",
+     false,
+     true,
+     false,
+     true,
+     true,
+     467
+    ],
+    [
+     "bun",
+     false,
+     true,
+     false,
+     true,
+     true,
+     380
+    ]
+   ],
+   "calls": 2,
+   "ms": 1869.9,
+   "ops": 47,
+   "maxWait": 300000
+  },
+  "scripts": {
+   "case": "scripts",
+   "data": [
+    [
+     "node",
+     "node",
+     0,
+     "\u001b[33m112\u001b[39m",
+     null
+    ],
+    [
+     "bun",
+     "bun",
+     0,
+     "\u001b[0m\u001b[33m112\u001b[0m",
+     null
+    ],
+    [
+     "powershell",
+     "powershell",
+     0,
+     "112",
+     null
+    ],
+    [
+     "python",
+     "python",
+     0,
+     "112",
+     null
+    ]
+   ],
+   "calls": 10,
+   "ms": 3400.8,
+   "ops": 47,
+   "maxWait": 300000
+  }
+ },
+ "actions": 47,
+ "lookupCalls": 8,
+ "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+ "host": "08a61c59cf04390c1c576073208f755f9cbf7c622716ebacd766cc8b2a460f01",
+ "inference": false,
+ "priorEngine": "224f136bd1f1c49d7f85db23069c1e6b81272920ac8305c832a4478ae5f3cbfd"
+}
