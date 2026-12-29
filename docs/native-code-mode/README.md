@@ -1,5 +1,11 @@
 # Native и Code Mode для Windows
 
+**В 1.0.53 Native различает новую ячейку, правку по строкам и запуск уже существующего файла.** Если после вычисления нужен его исходный текст, передайте `save_source` при запуске. Для последующей правки используйте `code_ref` и `edit.changes`. При поиске библиотеки для другого проекта передайте `inputs.project`. Сверьте найденную версию и используйте предложенную среду.
+
+[Установка и откат](../../plugins/native-code-mode/README.md) · [Изменения](../../tests/native-code-mode/kit/docs/release-1.0.53.md) · [Примеры и архитектура](../../tests/native-code-mode/kit/docs/architecture-153.md) · [Проверки и замеры](../../tests/native-code-mode/kit/docs/verification-153.md) · [Версия в чате](verification-1.0.53.md)
+
+## 1.0.52 · Выбор сверки и ключей
+
 **В 1.0.52 поиск учитывает, сколько таблиц и какие проверки нужны.** Если нужно сравнить две версии и выявить дубли, Native передаёт `table.diff` вместе с `inputs.audit:true`. При заполнении аргументов сохраните параметры из `selection.launch.inputs`. Для двух столбцов одного файла вторая таблица больше не запрашивается автоматически.
 
 [Установка и откат](../../plugins/native-code-mode/README.md) · [Изменения](../../tests/native-code-mode/kit/docs/release-1.0.52.md) · [Выбор действия](../../tests/native-code-mode/kit/docs/architecture-152.md) · [Проверки](../../tests/native-code-mode/kit/docs/verification-152.md) · [Версия в чате](verification-1.0.52.md)

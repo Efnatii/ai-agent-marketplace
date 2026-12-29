@@ -34,12 +34,12 @@ const patterns=[
 ];
 const variants=patterns.flatMap(fn=>files.map(([file,lang])=>[fn(file.replace(' в ',' in ')),lang]));
 const guards=files.flatMap(([file])=>[
- ['Не запускай '+file+' без изменения исходника','read'],
+ ['Не запускай '+file+' без изменения исходника','answer'],
  ['Не меняя исходник, прочитай '+file+' как текст','read'],
  ['Покажи содержимое '+file+' без запуска','read'],
  ['Inspect '+file+' without executing the file','read'],
- ['Do not run '+file+' or modify the original file','read'],
- ['Do not run '+file+' without editing the source','read'],
+ ['Do not run '+file+' or modify the original file','answer'],
+ ['Do not run '+file+' without editing the source','answer'],
  ['Run '+file+' without changing the source but do not execute it','read'],
 ]);
 const mixed=[
@@ -121,6 +121,7 @@ const review=[
 export const cases=[...input,...variants,...guards,...mixed,...review];
 const classify=x=>{
  const pick=x.selection,field=x.field;
+ if(x.route==='answer'&&!pick&&!field&&!x.hostTool&&!x.proposal&&!Object.keys(x.operations??{}).length)return 'answer';
  if(field?.sourceText)return 'read';
  if(field?.name==='language'&&field.hint.includes('.m'))return 'ask';
  if((x.hostTool?.name??x.hostTool)==='apply_patch')return 'patch';

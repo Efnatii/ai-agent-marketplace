@@ -87,8 +87,11 @@ def atomic(record, payload):
     pending.replace(record)
 
 
+# One immutable baseline. Private npm installations keep their original roots.
+COMMON_JS = 'node/NativePacks/analysis-js'
 _pattern = re.compile(
     r'(?:node|bun)/(?:node_modules|package(?:-lock)?\.json)'
+    r'|node/NativePacks/analysis-js'
     r'|powershell/Modules/[A-Za-z0-9][A-Za-z0-9_.-]{0,96}'
     r'|python/NativePacks/(?:analysis|foundation|documents|engineering|semantic)-[0-9a-f]{16}'
     r'|python/Lib/site-packages/native-(?:analysis|foundation|documents|engineering|semantic)(?:-[0-9a-f]{16})?\.pth'
@@ -108,9 +111,12 @@ def paths(names):
 @contextmanager
 def locks(root, names):
     """Respect the exact lock paths used by the live package manager."""
-    top = sorted({s.split('/')[0] for s in paths(names)}-{'models'})
+    selected = set(paths(names))
+    top = {s.split('/')[0] for s in selected} - {'models'}
+    if COMMON_JS in selected:
+        top.add('bun')
     with ExitStack() as held:
-        for name in ['']+top:
+        for name in ['']+sorted(top):
             folder = physical(root/name)
             require(folder.is_dir(), f"Среда не подготовлена {name}")
             lock = folder/('.install.lock' if name else '.native-packs.lock')
@@ -146,6 +152,15 @@ def validate_stage(stage, names):
             m=re.fullmatch(r'\.\./\.\./NativePacks/((analysis|documents|engineering|foundation|semantic)-[0-9a-f]{16})\n',value)
             require(m and 'python/NativePacks/'+m.group(1) in names and p.name in
                     ('native-'+m.group(2)+'.pth','native-'+m.group(1)+'.pth'), 'Ссылка Python указывает за пределы набора')
+        if rel == COMMON_JS:
+            require(not any(k != rel and k.split('/')[0] in ('node','bun') for k in names),
+                    'Нельзя смешивать общие и отдельные пакеты npm в одной операции')
+            require(physical(p/'node_modules').is_dir() and
+                    {q.name for q in p.iterdir()} == {'package.json','package-lock.json','node_modules'},
+                    'Неполный общий набор npm')
+            for f in ('package.json','package-lock.json'):
+                require(file_hash(physical(p/f)) == file_hash(Path(__file__).with_name(f+'.lock')),
+                        'Не совпадает опись общего набора npm')
         if rel.endswith('node_modules'):
             require(all(rel.split('/')[0]+'/'+s in names for s in ('package.json','package-lock.json')), 'Нет описи Node')
         if rel.startswith('python/NativePacks/'):
@@ -164,6 +179,14 @@ def activate(root, stage, components, *, check=None, metadata=None):
     receipt=receipt_path(root,identifier)
     record=dict(schema=1,id=identifier,phase='preparing',parts=copies,empty=[],metadata=metadata or {})
     with locks(root,names):
+        if COMMON_JS in names:
+            # An install that won the race between plan and commit owns its files.
+            for lang in ('node', 'bun'):
+                private = physical(root/lang)
+                storage = physical(private/'node_modules')
+                require(not any((private/k).exists() for k in ('package.json','package-lock.json')) and
+                        (not storage.exists() or (storage.is_dir() and not any(storage.iterdir()))),
+                        'Во время подготовки изменился состав ' + lang)
         for rel in names:
             target = physical(root/rel)
             if target.exists():

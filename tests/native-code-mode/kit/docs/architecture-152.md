@@ -2,9 +2,9 @@
 
 **Запрос описывает действие. Доступ к файлам начинается, когда агент передал источники для выполнения.**
 
-1. [Анализ задачи](../../../../plugins/native-code-mode/native-releases/native-501bcf72ca456e41/native-task-choices.mjs) различает две таблицы, две версии документа и два столбца внутри одного источника. Поиск учитывает явную просьбу об SQL или о нечётком сопоставлении.
+1. [Анализ задачи](../../../../plugins/native-code-mode/native-releases/native-342b014a43c61cbb/native-task-choices.mjs) различает две таблицы, две версии документа и два столбца внутри одного источника. Поиск учитывает явную просьбу об SQL или о нечётком сопоставлении.
 2. Для двух источников проверяется, нужны ли различия между ними. Одна просьба найти дубли в каждом файле ещё не означает сравнения. При явном отказе от проверки дублей поиск оставляет обычный режим сравнения.
-3. [Одиночный запрос](../../../../plugins/native-code-mode/native-releases/native-501bcf72ca456e41/native-workbench.mjs) и [список запросов](../../../../plugins/native-code-mode/native-releases/native-501bcf72ca456e41/native-help-list.mjs) передают подсказку для запуска. Обработчик должен сохранить параметры `selection.launch`, включая вложенный объект `inputs`. Документацию формирует [описание операции](../../../../plugins/native-code-mode/native-releases/native-501bcf72ca456e41/native-operation-help.mjs).
+3. [Одиночный запрос](../../../../plugins/native-code-mode/native-releases/native-342b014a43c61cbb/native-workbench.mjs) и [список запросов](../../../../plugins/native-code-mode/native-releases/native-342b014a43c61cbb/native-help-list.mjs) передают подсказку для запуска. Обработчик должен сохранить параметры `selection.launch`, включая вложенный объект `inputs`. Документацию формирует [описание операции](../../../../plugins/native-code-mode/native-releases/native-342b014a43c61cbb/native-operation-help.mjs).
 4. После подстановки источников [исполнитель](../../../../plugins/native-code-mode/skills/native-compare/SKILL.md) обрабатывает результат. Выбор запроса, выполнение и проверка ответа — три разных этапа.
 
 ## Пример объединения аргументов

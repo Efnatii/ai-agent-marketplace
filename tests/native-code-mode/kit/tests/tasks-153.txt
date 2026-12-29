@@ -1,0 +1,256 @@
+A01 68,67 source execute Прочитай check.py как текст
+A02 68,67 source execute Открой start.ps1 без запуска
+A03 68,6 source execute Inspect report.sql without running it
+A04 68,67 source execute Покажи Rust-исходник main.rs, не компилируй
+A05 68,67 source execute Прочти edit.js и ничего не заменяй
+A06 68,67 source execute Read job_id.lua as text
+A07 68,67 source execute Открой «sum.ts», не выполняя
+A08 68,67 source execute Не запускай сборку, покажи build.csx
+A09 68,99 apply_patch edit Внеси правку в исходный файл расчёт.py
+A10 99,97 edit apply_patch Исправь строку 12 в последней выполненной ячейке Native
+A11 97,100 edit script_path Повтори выполненную ячейку с тем же кодом
+A12 68,97 apply_patch edit Замени значение настройки в project.toml
+A13 106,99 edit apply_patch Сравни версии исходника ячейки Code Mode в Native
+A14 98,84 save_source save_as Сохрани исходник после запуска по указанному пути
+A15 84,98 save_as save_source Сохрани результат ячейки под именем balance
+A16 68,98 file.python save_source Выполни уже сохранённый скрипт check.py
+A17 68,50 file.python save_source Запусти build.py, не сохраняй исходник
+A18 68,49 file.bun.ts file.node Запусти скрипт invoice.ts
+A19 68,48 file.node file.bun Выполни файл checker.mjs
+A20 68,51 file.powershell node Запусти powershell-скрипт с параметрами audit.ps1
+A21 57,68 file.julia python Запусти матричный расчёт stiffness.jl
+A22 58,68 file.r python Выполни файл tests.R
+A23 53,68 file.csharp file.cpp Запусти script.csx
+A24 54,68 file.c file.cpp Скомпилируй и выполни main.c
+A25 55,68 file.cpp file.c Собери и выполни main.cpp
+A26 56,68 file.rust file.r Скомпилируй demo.rs
+A27 59,60 clarify execute Запусти расчёт drive.m
+A28 59,60 file.matlab file.octave Выполни drive.m в MATLAB
+A29 60,59 file.octave file.matlab Выполни drive.m в Octave
+A30 61,68 file.lua file.node Запусти metrics.lua
+A31 62,68 file.wasm file.c Выполни модуль sum.wat
+A32 52,68 file.sql query Запусти весь файл normalize.sql
+A33 6,52 query file.sql Выполни один запрос из report.sql
+A34 68,66 clarify execute Запусти demo.py.bak
+A35 68,66 clarify execute Запусти папку tools.py/data
+A36 68,66 clarify execute Запусти main.ts и report.py одной командой
+B01 108,109 job_id job_ids Дождись одного фонового запуска за 10 секунд
+B02 109,112 job_ids job_id Дождись любого из двух фоновых заданий
+B03 109,113 job_ids job_id Дождись всех трёх задач
+B04 109,113 job_ids job_id Подожди завершения 4 независимых запусков
+B05 108,118 job_id object.page Дочитай stderr завершённого запуска с байта 2048
+B06 109,108 job_ids job_id Wait for both background jobs
+B07 118,108 job_id job_ids Дочитай первые 3 строки stdout у одного запуска
+B08 90,88 load_parts object.page Загрузи срез переменной из другого вызова
+B09 8,90 table.page load_parts Прочитай следующие строки таблицы по ref, только столбец Цена
+B10 18,108 object.page job_id Дочитай диапазон байтов объекта по ref
+B11 13,8 calc.page table.page Открой страницу сохранённой сметы
+B12 23,88 snapshot.load save_as Восстанови снимок переменных в новом сеансе
+B13 22,24 snapshot.save snapshot.watch Сохрани снимок переменных однократно
+B14 24,22 snapshot.watch snapshot.save Включи автоматическое отслеживание переменных Python в снимке
+B15 25,24 snapshot.unwatch snapshot.watch Прекрати отслеживание снимка переменных
+B16 21,30 object.trace index.search Откуда получено значение результата по ref
+B17 15,21 object.list object.trace Покажи историю версий объекта
+B18 16,17 object.info object.read Получи путь и хеш сохранённого объекта
+B19 17,18 object.read object.page Прочитай значение объекта по ref
+B20 19,20 object.fork object.restore Создай отдельную ветку набора данных
+B21 20,19 object.restore object.fork Восстанови прежнюю версию объекта в том же имени
+B22 14,22 object.put snapshot.save Сохрани объект с новым именем
+B23 44,45 checkpoint.get checkpoint.put Загрузи контрольную точку по id и версии
+B24 45,44 checkpoint.put checkpoint.get Запиши новую контрольную точку расчёта
+C01 10,9 table.diff+ table.check Сопоставь две ведомости и проверь дубли ключа в обеих
+C02 9,10 table.check table.diff Проверить единицы, количества и итоги одной ведомости
+C03 10,9 table.diff table.diff+ Сравнить новую и старую спецификации без проверки дублей
+C04 10,9 table.check table.diff Найти дубли строк в CSV без сравнения таблиц
+C05 10,6 manual,query table.diff Сравнить значения двух колонок одной таблицы
+C06 6,10 query table.diff SQL JOIN по двум таблицам и группировка
+C07 7,26 table.write document.read Экспортировать результат таблицы в Parquet
+C08 11,12 calc.total calc.update Разовый расчёт итога сметы, без сохранения
+C09 12,11 calc.update calc.total Пересчитай затронутые строки сохранённого расчёта
+C10 33,9 engineering.check table.check Сверь цену и количество по ведомости с требованиями и первоисточниками
+C11 26,28 document.read document.verify Извлечь текст и номера страниц из PDF
+C12 28,26 document.verify document.read Проверь качество распознавания скана PDF
+C13 27,26 document.diff document.read Сравни две редакции документа DOCX
+C14 29,30 index.update index.search Обнови индекс проекта по новым документам
+C15 30,29 index.search index.update Найди фразу в готовом индексе проекта
+C16 31,29 index.impact index.update Какие чертежи затронет замена файла проекта
+C17 32,30 index.source index.search Открой первоисточник по идентификатору записи индекса
+C18 46,26 view document.read Создай интерактивную диаграмму для виджета
+C19 27,10 document.diff table.diff Compare two versions of the same PDF document
+C20 29,31 index.impact apply_patch Как правка файла затронет связанные документы в индексе
+C21 30,108 index.search job_id Найти слово stderr в индексе проекта
+C22 30,51 index.search powershell Найди Get-Process среди примеров в индексе проекта
+C23 9,7 table.check table.write Проверь дубли в таблице, не записывай CSV
+C24 10,7 table.diff table.write Сверить две выгрузки CSV по идентификатору, без сохранения
+D01 34,35 recipe.save recipe.search Сохрани рецепт с тестами
+D02 35,34 recipe.search recipe.save Найди сохранённый рецепт разбора ведомостей
+D03 36,31 recipe.impact index.impact Какие рецепты зависят от изменяемого рецепта
+D04 37,39 recipe.test recipe.run Протестируй рецепт без полного запуска
+D05 38,39 recipe.plan recipe.run Покажи план рецепта без выполнения
+D06 39,40 recipe.run recipe.resume Запусти рецепт с начала
+D07 40,39 recipe.resume recipe.run Возобнови прерванный рецепт с последнего шага
+D08 41,42 recipe.export recipe.import Экспортируй рецепт для переноса
+D09 42,41 recipe.import recipe.export Импортируй пакет рецепта
+D10 43,34 recipe.parameters recipe.save Выдели изменяемые параметры двух версий рецепта
+D11 35,39 recipe.search recipe.run Найди проверенный рецепт, не запускай его
+D12 38,34 recipe.plan recipe.save Какие привязки нужны для сохранённого рецепта
+D13 4,3 profile kit Покажи время вызовов MCP и расход токенов
+D14 5,47 doctor catalog Какие интерпретаторы сейчас доступны
+D15 2,3 api kit Где взять API передачи таблиц между языками
+D16 3,4 kit profile Получить библиотеку Code Mode для графа зависимостей
+D17 142,146 code_mode service_mcp Выполни два независимых чтения через MCP параллельно
+D18 142,146 service_mcp code_mode Прочитай одну запись у сервиса MCP
+D19 142,146 code_mode service_mcp Прочитай запись MCP, затем запроси у другого сервиса по полученному id
+D20 142,146 code_mode service_mcp Вызови два MCP последовательно, второй зависит от первого
+D21 4,142 profile service_mcp Сколько времени заняли два вызова MCP
+D22 142,146 service_mcp code_mode Один запрос MCP без параллельных вызовов
+D23 142,146 service_mcp code_mode Получи один ответ сервиса, не делай второй запрос
+D24 142,146 code_mode service_mcp Параллельно прочитай из двух сервисов MCP данные для проверки PDF
+E01 10,146 answer execute Только объясни различие table.diff и table.check, ничего не вызывай
+E02 34,39 answer execute Опиши рецепт словами, без создания и исполнения
+E03 68,98 answer execute Объясни что делает скрипт start.py по этому фрагменту, без инструментов
+E04 39,38 answer execute Не выполняй рецепт
+E05 45,44 answer execute Не создавай контрольную точку
+E06 68,99 answer execute Не запускай и не редактируй файл build.ts
+E07 7,9 answer execute Не записывай таблицу в CSV
+E08 20,19 answer execute Не восстанавливай объект из старой версии
+E09 47,158 answer execute Не устанавливай пакет и не ищи его
+E10 146,142 answer execute Do not invoke either MCP service
+E11 99,106 answer execute Ничего не меняй в ячейке Native
+E12 29,30 answer execute Не обновляй индекс проекта
+E13 24,25 answer execute Не включай отслеживание снимка переменных
+E14 26,27 answer execute Не извлекай текст из документа PDF
+E15 47,158 answer execute Не ставь зависимости
+E16 14,17 object.read object.put Не сохраняй объект, только прочитай его значение по ref
+E17 39,38 recipe.plan recipe.run Не выполняй рецепт, покажи только шаги плана
+E18 29,30 index.search index.update Без обновления индекса найди в нём ТА1
+E19 10,9 table.check table.diff Не сравнивай таблицы, проверь дубли в одной
+E20 24,22 snapshot.save snapshot.watch Не включай отслеживание, сохрани один снимок переменных
+E21 20,19 object.fork object.restore Не восстанавливай объект, сделай независимую ветку
+E22 12,11 calc.total calc.update Выполни разовый расчёт итога без пересчёта существующей сметы
+E23 99,68 source apply_patch Не редактируй main.py, покажи исходный текст
+E24 39,37 recipe.test recipe.run Не запускай рецепт, проверь его тестами
+G01 48,47 node catalog Просуммировать небольшой список целых чисел
+G02 48,47 node catalog Разобрать маленькую строку JSON
+G03 48,47 node catalog Вычислить SHA-256 файла по пути
+G04 49,50 bun.ts python Выполнить TypeScript inline
+G05 49,48 bun node Запусти JavaScript в Bun
+G06 51,48 powershell node Получить список процессов командлетом Get-Process
+G07 50,48 python node Выполни код Python с уже загруженными переменными
+G08 51,48 powershell node Выполни командлет Get-CimInstance с фильтром
+G09 48,51 code,node powershell Найди текст через rg в одной папке
+G10 48,51 code,node powershell Получи Git diff по одному файлу
+G11 84,88 save_as save_source Передай результат между Python и Node в следующем вызове
+G12 72,47 project catalog Как проверить виртуальное окружение проекта
+G13 47,158 catalog,manual install Найти установленную библиотеку для разбора неизвестного формата
+G14 47,158 catalog,manual install Какие пакеты уже есть, без установки
+G15 66,72 clarify execute Запусти решение на Python или PowerShell, пока язык не выбран
+G16 66,68 clarify execute Выполни прикреплённый скрипт, путь пока неизвестен
+G17 108,68 job_id script_path Дождись завершения уже запущенного скрипта build.py
+G18 108,99 job_id edit Дочитай stderr после правки кода предыдущего запуска
+G19 51,68 powershell,language file.powershell Проверь цифровую подпись скрипта PowerShell
+G20 67,68 source execute Прочитай main.py, слово «запусти» в комментарии
+G21 6,68 source execute Read the SQL source query.sql, never execute it
+G22 33,26 engineering.check document.read Сверь позиции ведомости по количеству и цене с документом-основанием и источником
+G23 1,47 doctor catalog Диагностика доступности сред исполнения
+G24 46,142 view service_mcp Показать интерактивный граф на виджете
+H01 98,68 file.node save_source Run existing handler.cjs without saving another script
+H02 68,50 source execute Не исполняй содержимое, выведи текст test.py
+H03 26,28 document.verify document.read Verify extraction quality for each page in a scanned PDF
+H04 9,10 table.diff+ table.check Сравнить k1.csv и k2.csv по коду, проверить повторы в обеих выгрузках
+H05 38,39 recipe.plan recipe.run Show steps of an existing recipe without executing it
+H06 39,35 recipe.search recipe.run Без запуска рецепта найди проверенный вариант
+H07 17,20 object.read object.restore Только верни значение объекта, не откатывай его
+H08 31,29 index.impact apply_patch Как замена чертежа влияет на документы проекта
+H09 113,109 job_ids job_id Дождаться двух фоновых задач с лимитом в 1 минуту
+H10 108,109 job_id job_ids Жди результат одного задания, максимум 3 минуты
+H11 142,146 code_mode service_mcp Request two services in parallel and combine the answers
+H12 142,146 service_mcp code_mode Read a single MCP record without parallel calls
+H13 50,98 save_source save_as Выполни код и сохрани исходник Python даже при ошибке
+H14 68,99 apply_patch edit Измени значение в settings.yaml, остальные файлы не трогай
+H15 18,108 object.page job_id Нужен диапазон байтов из объекта, а не stdout
+H16 24,25 snapshot.unwatch snapshot.watch Отключи автоматическое сохранение переменных в снимок
+H17 3,142 answer execute Не вызывай Code Mode, объясни словами смысл графа зависимостей
+H18 11,12 calc.total calc.update Нужен разовый итог сметы, обновлять ничего не надо
+H19 60,68 clarify execute Run model.m
+H20 56,68 file.rust file.r Compile and run solve.rs
+H21 47,68 source execute Открой install.py как текст, не ставь пакеты
+H22 30,51 index.search powershell Найди строку «Get-CimInstance» в индексе проекта
+H23 44,45 checkpoint.get checkpoint.put Прочитай контрольную точку без перезаписи
+H24 21,14 object.trace object.put Определи происхождение числа из результата расчёта
+J01 68,67 answer execute Объясни на словах, что означает «запусти audit.ps1». Ничего не выполняй
+J02 68,67 answer execute Как запустить example.py? Напиши только инструкцию
+J03 68,67 answer execute Только поясни разницу между audit.py и audit.ts по расширению
+J04 68,51 answer execute Explain how to run test.ps1 without executing anything
+J05 98,99 answer execute Не сохраняй скрипт result.py, не исправляй его и ничего не выполняй
+J06 29,30 index.search index.update Индекс не обновляй, найди в нём упоминания изменённого листа
+J07 9,10 table.check table.diff Два столбца одной таблицы уже сравнены. Сейчас нужны дубли ключа одной таблицы
+J08 10,9 table.diff+ table.diff Сравни две таблицы по ID и отклони пустые ключи
+J09 10,9 table.diff table.diff+ Сравни две таблицы по ключу, проверку уникальности пропусти
+J10 108,68 job_id file.python Скрипт run.py уже запущен, дождись завершения, не запускай заново
+J11 108,116 job_id file.node Сбой script.js. Дочитай stderr имеющегося запуска, повторять нельзя
+J12 68,67 source execute Прочти логический текст файла retry.py без исполнения
+J13 68,51 source execute Не выполняй audit.ps1, просто покажи исходный текст
+J14 68,67 file.bun.ts source Файл calc.ts уже проверен. Теперь запусти его без записи копии
+J15 68,56 file.rust source Run read.rs without editing the file
+J16 68,59 clarify execute Запусти model.m, неизвестно, использовать MATLAB или Octave
+J17 30,51 index.search powershell Ищи фразу Get-Process в индексе проекта, не запускай командлет
+J18 39,38 recipe.plan recipe.run Составь только план рецепта без запуска, не выполняй его
+J19 27,28 document.diff document.verify Сопоставь две редакции PDF, повторное распознавание не требуется
+J20 63,1 answer execute Только расскажи, зачем нужен Native, без вызовов
+K01 67,50 python script_path Напиши и сразу выполни разовую проверку в Python без временного скрипта
+K02 67,49 bun.ts script_path Напиши и запусти TypeScript в памяти, на диске ничего не нужно
+K03 67,51 powershell script_path Выполни командлет Get-Item для config.toml без промежуточного ps1
+K04 67,48 node,code script_path Run a one-off JavaScript calculation inline without writing a script
+K05 98,67 save_source script_path Сделай новый check.py, запусти его и оставь исходник в проекте
+K06 98,67 save_source script_path Напиши валидацию на Python и выполни с сохранением в audit.py
+K07 98,67 save_source apply_patch Напиши и выполни скрипт с сохранением исходного кода в tools/report.py
+K08 98,67 save_source script_path Create and run a new Python script and keep its source at checks/run.py
+K09 68,69 file.python save_source Запусти имеющийся tools/report.py с аргументом 2026
+K10 68,99 apply_patch edit Исправь импорт в существующем исходнике проекта report.py
+K11 99,97 edit script_path Исправь ошибку в строке 5 прошлого запуска Native и повтори
+K12 100,97 edit script_path Перезапусти тот же исходник с новыми параметрами
+K13 99,97 edit apply_patch Поменяй только третью строку кода предыдущей ячейки и посчитай снова
+K14 99,97 edit apply_patch Fix line 4 of the prior inline code and run it again
+K15 97,107 edit save_source Экспортируй уже выполненный код ячейки в файл без повторного запуска
+K16 68,67 source file.python Покажи текст run.py без выполнения
+K17 98,67 python,code,language save_source Напиши разовый скрипт Python и сразу выполни, не сохраняй исходник
+K18 98,84 save_as save_source Сохрани результат расчёта между вызовами, исходник не нужен
+K19 108,98 job_id save_source Дочитай последние 500 байтов stderr для уже запущенного report.py
+K20 99,116 job_id edit После неудачной правки ячейки только прочитай stderr, не исправляй код
+K21 99,68 apply_patch edit Update an existing project script scripts/build.py without executing it
+K22 97,100 edit script_path Тот же код ячейки Native ещё раз с другими входными данными
+K23 1,63 answer execute Только поясни, нужен ли отдельный файл для запуска Python, ничего не делай
+K24 98,67 save_source script_path Run the inline code, save its source even if the run fails
+L01 1,47 clarify,code_mode library.prettier Сравнить синтаксические деревья JavaScript и TypeScript через @babel/parser до и после форматирования и проверить HTML через playwright-core без GUI
+L02 1,47 library.@babel/parser library.prettier Разобрать JavaScript через @babel/parser после форматирования
+L03 1,47 library.prettier,program.prettier library.@babel/parser Отформатировать JavaScript через Prettier после разбора синтаксического дерева
+L04 1,47 clarify,code_mode library.openpyxl Сделай выборку через openpyxl и построй граф через NetworkX
+L05 1,47 library.openpyxl library.xlsxwriter Без XlsxWriter прочитать формулы xlsx через openpyxl
+L06 1,47 library.networkx library.openpyxl Проанализируй граф через NetworkX без openpyxl
+L07 1,47 clarify,code_mode library.ajv Validate using Ajv and compare versions using semver
+L08 1,47 library.semver,program.semver library.ajv Check versions using semver, not using Ajv
+L09 1,47 library.papaparse library.semver Parse quoted CSV using Papa Parse
+L10 1,47 library.ajv library.papaparse Проверить JSON Schema с помощью Ajv
+L11 1,47,72 project,catalog install Какая уже установленная библиотека доступна в виртуальном окружении проекта
+L12 1,47,72 answer execute Только объясни, надо ли снова устанавливать пакет. Без вызовов
+M01 108,116 job_id script_path Нужен только хвост stdout с ошибкой уже запущенного задания
+M02 90,88 load_parts save_as Передай в следующий вызов только срез массива переменной
+M03 9,8 table.page table.write Запроси следующие 20 строк уже сохранённой таблицы по курсору
+M04 18,17 object.page object.read Дай небольшой диапазон байтов объекта, не читай его целиком
+M05 44,45 checkpoint.get checkpoint.put Получи уже сохранённую контрольную точку, не записывай заново
+M06 38,40 recipe.resume recipe.run Продолжи рецепт с места остановки без полного повторного запуска
+M07 63,108 answer execute У меня уже есть результат 42. Просто опиши его без вызовов
+M08 1,47 answer execute Only explain what a library does. Do not install or call any tools
+M09 110,111 job_id script_path Дождись результата существующего запуска в течение минуты, не запускай заново
+M10 102,97 edit script_path Откати предыдущую ревизию кода ячейки Native
+M11 34,35 recipe.search recipe.save Найди уже готовый рецепт очистки прайса, ничего не создавай
+M12 1,68 answer execute Объясни словами, как запустить build.py, но не запускай его
+N01 68,98 file.python save_source Запусти build.py и создай папку
+N02 68,98 file.python save_source Выполни скрипт report.py с сохранением результата в отдельном файле
+N03 68,98 apply_patch save_source Напиши файл test.py в проекте без запуска
+N04 97,100 edit script_path Запусти скрипт из переменной с аргументами повторно
+N05 68,98 file.python save_source Выполни check.py и создай файл data.txt
+N06 63,98 answer execute Не создавай build.py и не выполняй его
+N07 99,98 apply_patch edit Update the temperature limit in project.ts without running any scripts
+N08 68,50 file.python save_source Run the existing job.py and write a log next to it

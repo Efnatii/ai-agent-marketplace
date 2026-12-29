@@ -153,18 +153,32 @@ def plan(root,lock,parts):
             else:
                 for name,row in m["files"].items():
                     require(file_hash(physical(data/"snapshots"/m["revision"]/name))==row["sha256"],"Другая копия модели поиска")
-    for lang in ("node","bun"):
-        if lang in parts:
-            check_npm(lock)
+    targets = [lang for lang in ("node","bun") if lang in parts]
+    if targets:
+        check_npm(lock)
+        shared = physical(root/layers.COMMON_JS)
+        for lang in ([layers.COMMON_JS] if shared.exists() else targets):
             path=physical(root/lang)
             store=physical(path/"node_modules")
-            if any(physical(path/k).exists()for k in lock["npm"]["sha256"])or (store.is_dir() and any(store.iterdir())):
-                require(all((path/f).is_file() and file_hash(path/f)==h for f,h in lock["npm"]["sha256"].items()),
+            if lang == layers.COMMON_JS or any(physical(path/k).exists() for k in lock["npm"]["sha256"]) or (store.is_dir() and any(store.iterdir())):
+                require(all(physical(path/f).is_file() and file_hash(path/f)==h for f,h in lock["npm"]["sha256"].items()),
                         f"В {lang} уже есть другие библиотеки. Содержимое сохранено")
                 for name,v in read(path/"package.json")["dependencies"].items():
-                    require(read(store/name/"package.json")["version"]==v,"Изменена версия "+name)
+                    require(read(physical(store/name/"package.json"))["version"]==v,"Изменена версия "+name)
+                    if lang == layers.COMMON_JS:
+                        for runtime in targets:
+                            own = physical(root/runtime/"node_modules"/name)
+                            if own.exists():
+                                require(read(physical(own/"package.json"))["version"] == v,
+                                        f"Отдельная версия {runtime}/{name} имеет приоритет. Установка не изменена")
             else:
                 todo["npm"].append(lang)
+        if set(todo["npm"]) == {"node","bun"}:
+            todo["npm"] = [layers.COMMON_JS]
+        if shared.exists() or layers.COMMON_JS in todo["npm"]:
+            todo["shared_js"] = layers.COMMON_JS
+        elif len(targets)==2 and not todo["npm"]:
+            todo["warnings"].append("Найдены два ранее установленных набора npm. Оба сохранены.")
     if "powershell" in parts:
         for name,row in lock["powershell"].items():
             parent=physical(root/"powershell/Modules"/name)
@@ -261,6 +275,8 @@ def prepare_node(cfg,stage,cache,lock,lang,fetch):
     deps=read(folder/"package.json")["dependencies"]
     for name,v in deps.items():
         require(read(folder/"node_modules"/name/"package.json")["version"]==v,"Расхождение после установки "+name)
+    if lang == layers.COMMON_JS:
+        return [lang]
     return [lang+"/"+name for name in ["node_modules","package.json","package-lock.json"]]
 
 
@@ -291,6 +307,8 @@ def postcheck(root,lock,parts):
     remaining=plan(root,lock,parts)
     require(not changes(remaining),"После подключения остались неустановленные компоненты")
     checks={"inventory":True}
+    if remaining.get("shared_js"):
+        checks["shared_js"] = remaining["shared_js"]
     if "python" in parts or set(parts).intersection(LIGHT):
         py=root/"python/Scripts/python.exe"
         communicate([py,"-I","-B","-m","pip","--isolated","--disable-pip-version-check","check"],root)

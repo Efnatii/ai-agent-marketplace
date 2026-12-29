@@ -36,9 +36,10 @@ test('help resolves every live section, exact op and field list using one source
       all[name]=fields;
     }
   }
-  assert.ok(Object.keys(all).length>=46);assert.equal(Object.hasOwn(all,'language'),false);
+  assert.equal(Object.keys(all).length,47);assert.equal(Object.hasOwn(all,'language'),false);
 });
 const phrases=[
+ ['catalog','показать каталог установленных программ'],
  ['help','открыть справку по операциям'],
  ['api','модули SDK для работы с таблицами'],
  ['kit','пакет зависимых вызовов в Code Mode'],

@@ -1,0 +1,2105 @@
+{
+ "inventory": "43b512a6aaa4af2722d9adecc72ec73f5173bee2cc3e453a5dd2d2b2921e3a31",
+ "flow": [
+  {
+   "id": "F01",
+   "refs": [
+    1,
+    47
+   ],
+   "label": "Справка по catalog должна открываться, как остальные операции",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F02",
+   "refs": [
+    10,
+    157,
+    159,
+    163
+   ],
+   "label": "Поиск с проверкой ключей сохраняет audit и порог ожидания при исполнении",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F03",
+   "refs": [
+    10,
+    157,
+    159
+   ],
+   "label": "Не разрешать незаметно отменить аудит ключей аргументом ветки",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F04",
+   "refs": [
+    10,
+    157,
+    159
+   ],
+   "label": "После подбора изменение копии launch не меняет сохранённый план",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F05",
+   "refs": [
+    10,
+    157,
+    159
+   ],
+   "label": "Если проверка ключей не запрошена, её не добавлять",
+   "ok": true,
+   "previous": true
+  },
+  {
+   "id": "F06",
+   "refs": [
+    159,
+    163
+   ],
+   "label": "Неверный тип inputs останавливает запуск до отправки",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F07",
+   "refs": [
+    108,
+    162
+   ],
+   "label": "Один running без job_id нельзя принять за успешное завершение",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F08",
+   "refs": [
+    108,
+    110,
+    111,
+    162
+   ],
+   "label": "Удержать тот же job_id и выполнить одно длинное ожидание при поддержке",
+   "ok": true,
+   "previous": true
+  },
+  {
+   "id": "F09",
+   "refs": [
+    108,
+    110,
+    162
+   ],
+   "label": "Неверное время ожидания не должно сначала запускать задачу",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F10",
+   "refs": [
+    108,
+    161,
+    162
+   ],
+   "label": "Ожидание с тем же ID, но без состояния не подтверждает успех",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F11",
+   "refs": [
+    160,
+    161,
+    162
+   ],
+   "label": "Ошибку и таймаут нельзя считать ответом с данными",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F12",
+   "refs": [
+    157,
+    159,
+    172
+   ],
+   "label": "Копия выбора и выбор после clear не исполняются",
+   "ok": true,
+   "previous": true
+  },
+  {
+   "id": "F13",
+   "refs": [
+    160,
+    171
+   ],
+   "label": "Две одновременные записи не должны склеиваться",
+   "ok": true,
+   "previous": true
+  },
+  {
+   "id": "F14",
+   "refs": [
+    160,
+    171
+   ],
+   "label": "Одинаковые чтения с заданной версией используют одну копию, смена версии требует новую",
+   "ok": true,
+   "previous": true
+  },
+  {
+   "id": "F15",
+   "refs": [
+    156,
+    160
+   ],
+   "label": "После явного обновления нет обращения к исчезнувшему инструменту по старой схеме",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F16",
+   "refs": [
+    164,
+    168
+   ],
+   "label": "Разрыв страницы останавливает зависимый шаг, соседняя ветка завершается",
+   "ok": true,
+   "previous": true
+  },
+  {
+   "id": "F17",
+   "refs": [
+    164
+   ],
+   "label": "Агрегирование без удержания страниц не теряет последний результат и нулевой курсор",
+   "ok": true,
+   "previous": true
+  },
+  {
+   "id": "F18",
+   "refs": [
+    164
+   ],
+   "label": "Обработчик страницы не меняет число строк, полученных от источника",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F19",
+   "refs": [
+    168,
+    170
+   ],
+   "label": "Некорректная привязка рецепта выявляется до запуска соседней записи",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F20",
+   "refs": [
+    92,
+    162,
+    165
+   ],
+   "label": "Дочитывание разных срезов не принимает оборванный поток за полный",
+   "ok": true,
+   "previous": true
+  },
+  {
+   "id": "F21",
+   "refs": [
+    156,
+    160,
+    171
+   ],
+   "label": "Повторная проверка схемы сбрасывает сохранённый ответ прежней реализации",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F22",
+   "refs": [
+    159,
+    162
+   ],
+   "label": "Название задачи с путём не попадает в автоматическую подпись поиска и выполнения",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F23",
+   "refs": [
+    157,
+    159,
+    62
+   ],
+   "label": "Проверка дополнительной среды прекращает подбор до запуска при её отсутствии",
+   "ok": true,
+   "previous": true
+  },
+  {
+   "id": "F24",
+   "refs": [
+    157,
+    158
+   ],
+   "label": "Без разрешения ensure ограничивается рекомендацией, установщик не вызван",
+   "ok": true,
+   "previous": true
+  },
+  {
+   "id": "F25",
+   "refs": [
+    108,
+    110,
+    162
+   ],
+   "label": "Явная проверка состояния с нулевым ожиданием не превращается в ожидание результата",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F26",
+   "refs": [
+    108,
+    110,
+    162
+   ],
+   "label": "Один ограниченный запрос состояния не продлевает срок по умолчанию",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F27",
+   "refs": [
+    111,
+    162
+   ],
+   "label": "Явное полное ожидание сохраняет старый режим и не запускает код повторно",
+   "ok": true,
+   "previous": true
+  },
+  {
+   "id": "F28",
+   "refs": [
+    14,
+    160
+   ],
+   "label": "Нельзя принять запись объекта за повторяемое чтение даже по ошибочному readOnly",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F29",
+   "refs": [
+    108,
+    160
+   ],
+   "label": "Нельзя вернуть сохранённый статус изменяемой задачи вместо свежего",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F30",
+   "refs": [
+    12,
+    168
+   ],
+   "label": "Ошибочный валидатор любого шага выявляется до первого действия графа",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F31",
+   "refs": [
+    109,
+    112,
+    162
+   ],
+   "label": "Ожидание группы с незавершённой веткой возвращает весь список, без опроса каждой задачи",
+   "ok": true,
+   "previous": true
+  },
+  {
+   "id": "F32",
+   "refs": [
+    164,
+    168
+   ],
+   "label": "Неверные параметры чтения страниц проверяются до обращения к источнику",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F33",
+   "refs": [
+    164,
+    168
+   ],
+   "label": "Неверный номер следующей страницы не должен запустить запись обработчика",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F34",
+   "refs": [
+    164,
+    168
+   ],
+   "label": "Лишняя страница при известном размере блокирует её обработку",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F35",
+   "refs": [
+    108,
+    162
+   ],
+   "label": "Нельзя принять результат постороннего задания на первом запросе по job_id",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F36",
+   "refs": [
+    157,
+    160,
+    171
+   ],
+   "label": "Изменяемые состояния и запись не кэшируются, явная версия справки допускает повторное чтение",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F37",
+   "refs": [
+    110,
+    111,
+    162
+   ],
+   "label": "Параметры ожидания вне допустимого диапазона запрещены до отправки",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F38",
+   "refs": [
+    160,
+    171
+   ],
+   "label": "Уточнение схемы одной службы сохраняет версионное чтение другой",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F39",
+   "refs": [
+    164,
+    168
+   ],
+   "label": "Курсор, возвращающий на тот же лист, блокирует обработчик этой страницы",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F40",
+   "refs": [
+    156,
+    157,
+    159
+   ],
+   "label": "После явного переподключения выбор предыдущей схемы не должен запускать операцию",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F41",
+   "refs": [
+    160,
+    67,
+    68
+   ],
+   "label": "Выполнение произвольного скрипта не может притвориться версионным чтением",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F42",
+   "refs": [
+    160,
+    79,
+    80,
+    82
+   ],
+   "label": "Сброс сеанса или изменение путей импорта нельзя объединять с чтениями",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F43",
+   "refs": [
+    165,
+    116,
+    118
+   ],
+   "label": "Ошибку обработчика потока обнаружить до запроса первого байта",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F44",
+   "refs": [
+    165,
+    116
+   ],
+   "label": "Повреждённая кодировка и отсутствие описи потока не могут выглядеть как пустой результат",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F45",
+   "refs": [
+    165,
+    116
+   ],
+   "label": "Пустой исходный поток с корректной описью читается одним действием",
+   "ok": true,
+   "previous": true
+  },
+  {
+   "id": "F46",
+   "refs": [
+    168,
+    169
+   ],
+   "label": "Несовместимое хранилище не даёт запустить запись соседней ветки",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F47",
+   "refs": [
+    168,
+    172
+   ],
+   "label": "Поздний результат старого графа не подменяет результат после clear",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F48",
+   "refs": [
+    157,
+    172
+   ],
+   "label": "Позднее решение из прошлой схемы не принимается после очистки",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F49",
+   "refs": [
+    110,
+    111,
+    162
+   ],
+   "label": "Срок опроса без номера задания не может быть частью нового запуска",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F50",
+   "refs": [
+    160,
+    168,
+    45
+   ],
+   "label": "Чистый шаг не делает запись через клиент, даже без отметки write",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F51",
+   "refs": [
+    164,
+    168
+   ],
+   "label": "Последний разрешённый лист с продолжением не передаётся как завершённый",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F52",
+   "refs": [
+    160,
+    163,
+    168
+   ],
+   "label": "Повторяемое чтение версии объекта в чистом шаге остаётся доступно",
+   "ok": true,
+   "previous": true
+  },
+  {
+   "id": "F53",
+   "refs": [
+    110,
+    115,
+    116,
+    121
+   ],
+   "label": "Отмена не тождественна ожиданию и повторно не учитывается как ожидание",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F54",
+   "refs": [
+    88,
+    89,
+    90,
+    114
+   ],
+   "label": "Разные срезы одного массива и разные версии данных не являются дублями",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F55",
+   "refs": [
+    71,
+    72,
+    73,
+    75,
+    97
+   ],
+   "label": "Детектор повторов учитывает область проекта, интерпретатор и режим",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F56",
+   "refs": [
+    1,
+    3,
+    4,
+    47,
+    117
+   ],
+   "label": "Отдельно измерить стоимость help и kit, не скрывать запросы чтения отчёта и сброса",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F57",
+   "refs": [
+    4,
+    78,
+    110,
+    111
+   ],
+   "label": "Оба варианта отмены и таймаута учитываются в числе отказов",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F58",
+   "refs": [
+    63,
+    68,
+    69,
+    117
+   ],
+   "label": "Чтение одной страницы разными способами доставки не означает повтор передачи",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F59",
+   "refs": [
+    4,
+    49,
+    63,
+    82
+   ],
+   "label": "Сброс сеанса начинает новый ряд использования исходника, сохраняет общую статистику",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F60",
+   "refs": [
+    163,
+    171
+   ],
+   "label": "Лимит диагностики не теряет число вызовов и объём первых ответов",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F61",
+   "refs": [
+    114,
+    162,
+    171,
+    172
+   ],
+   "label": "После очистки поздний ответ не должен заносить исходник в новую историю",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F62",
+   "refs": [
+    154,
+    160,
+    171
+   ],
+   "label": "Два разных языка и два разных сеанса с одинаковыми строками не считать копиями",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F63",
+   "refs": [
+    114,
+    160,
+    171
+   ],
+   "label": "Завершение фонового запуска после смены поколения не должно опрашивать новый сеанс",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F64",
+   "refs": [
+    148,
+    156,
+    160,
+    171
+   ],
+   "label": "Нулевая версия допустима, null и пустая строка не ключ версии источника",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F65",
+   "refs": [
+    155,
+    156,
+    171,
+    172
+   ],
+   "label": "Истёкшая схема не должна записать отказ в обновлённую карту",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F66",
+   "refs": [
+    44,
+    45,
+    164,
+    168
+   ],
+   "label": "Пустая версия вычисления отклоняется до побочного эффекта соседней ветки",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F67",
+   "refs": [
+    165,
+    171,
+    172
+   ],
+   "label": "Поток разрезанного UTF-8 не должен скапливаться в профиле при обработке на месте",
+   "ok": true,
+   "previous": true
+  },
+  {
+   "id": "F68",
+   "refs": [
+    155,
+    157,
+    158,
+    179
+   ],
+   "label": "Уже установленная совместимая библиотека не требует даже запроса менеджера",
+   "ok": true,
+   "previous": true
+  },
+  {
+   "id": "F69",
+   "refs": [
+    158,
+    175,
+    176
+   ],
+   "label": "Один одобренный пакет в двух одновременных ветках устанавливается ровно один раз",
+   "ok": true,
+   "previous": true
+  },
+  {
+   "id": "F70",
+   "refs": [
+    163,
+    165,
+    171
+   ],
+   "label": "Уже полученное полное тело с превышенным бюджетом не должно проникнуть в зависимый шаг",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F71",
+   "refs": [
+    171,
+    172,
+    185
+   ],
+   "label": "Фальшивые счётчики токенов и отрицательная стоимость не должны выглядеть как измерение модели",
+   "ok": true,
+   "previous": false
+  },
+  {
+   "id": "F72",
+   "refs": [
+    147,
+    161,
+    168,
+    172
+   ],
+   "label": "Параллельные чтения с одним ключом не дают соседу изменять чужой результат",
+   "ok": true,
+   "previous": false
+  }
+ ],
+ "reports": [
+  {
+   "id": "R01",
+   "refs": [
+    117,
+    122,
+    123,
+    149,
+    160
+   ],
+   "label": "Архив возвращает исходную ошибку, текст, медиа и нулевой идентификатор",
+   "ok": true
+  },
+  {
+   "id": "R02",
+   "refs": [
+    117,
+    122,
+    123,
+    149,
+    160
+   ],
+   "label": "Готовые текстовые блоки не требуют чтения страницы",
+   "ok": true
+  },
+  {
+   "id": "R03",
+   "refs": [
+    117,
+    122,
+    123,
+    149,
+    160
+   ],
+   "label": "В старом формате курсор относится к своему блоку",
+   "ok": true
+  },
+  {
+   "id": "R04",
+   "refs": [
+    117,
+    122,
+    123,
+    149,
+    160
+   ],
+   "label": "Малая квота проверяется до первого запроса",
+   "ok": true
+  },
+  {
+   "id": "R05",
+   "refs": [
+    117,
+    122,
+    123,
+    149,
+    160
+   ],
+   "label": "Нулевая квота страниц отклоняется заранее",
+   "ok": true
+  },
+  {
+   "id": "R06",
+   "refs": [
+    117,
+    122,
+    123,
+    149,
+    160
+   ],
+   "label": "Не использовать текст как ссылку на архив",
+   "ok": true
+  },
+  {
+   "id": "R07",
+   "refs": [
+    117,
+    122,
+    123,
+    149,
+    160
+   ],
+   "label": "Не открывать внешнюю ссылку",
+   "ok": true
+  },
+  {
+   "id": "R08",
+   "refs": [
+    117,
+    122,
+    123,
+    149,
+    160
+   ],
+   "label": "Не путать неполное описание архива со старым текстовым форматом",
+   "ok": true
+  },
+  {
+   "id": "R09",
+   "refs": [
+    117,
+    122,
+    123,
+    149,
+    160
+   ],
+   "label": "Отклонить ссылку на неизвестную версию",
+   "ok": true
+  },
+  {
+   "id": "R10",
+   "refs": [
+    117,
+    122,
+    123,
+    149,
+    160
+   ],
+   "label": "Обрыв до начала чтения",
+   "ok": true
+  },
+  {
+   "id": "R11",
+   "refs": [
+    117,
+    122,
+    123,
+    149,
+    160
+   ],
+   "label": "Отвергнуть подмену номера отчёта идентификатором процесса",
+   "ok": true
+  },
+  {
+   "id": "R12",
+   "refs": [
+    117,
+    122,
+    123,
+    149,
+    160
+   ],
+   "label": "Пропущен следующий курсор",
+   "ok": true
+  },
+  {
+   "id": "R13",
+   "refs": [
+    117,
+    122,
+    123,
+    149,
+    160
+   ],
+   "label": "Повтор курсора",
+   "ok": true
+  },
+  {
+   "id": "R14",
+   "refs": [
+    117,
+    122,
+    123,
+    149,
+    160
+   ],
+   "label": "Завершение до последнего байта",
+   "ok": true
+  },
+  {
+   "id": "R15",
+   "refs": [
+    117,
+    122,
+    123,
+    149,
+    160
+   ],
+   "label": "Пропущено начало",
+   "ok": true
+  },
+  {
+   "id": "R16",
+   "refs": [
+    117,
+    122,
+    123,
+    149,
+    160
+   ],
+   "label": "Подмена блока",
+   "ok": true
+  },
+  {
+   "id": "R17",
+   "refs": [
+    117,
+    122,
+    123,
+    149,
+    160
+   ],
+   "label": "Подмена числа частей",
+   "ok": true
+  },
+  {
+   "id": "R18",
+   "refs": [
+    117,
+    122,
+    123,
+    149,
+    160
+   ],
+   "label": "Изменён размер",
+   "ok": true
+  },
+  {
+   "id": "R19",
+   "refs": [
+    117,
+    122,
+    123,
+    149,
+    160
+   ],
+   "label": "Изменена контрольная сумма в описании страницы",
+   "ok": true
+  },
+  {
+   "id": "R20",
+   "refs": [
+    117,
+    122,
+    123,
+    149,
+    160
+   ],
+   "label": "Разрыв по границе UTF-8",
+   "ok": true
+  },
+  {
+   "id": "R21",
+   "refs": [
+    117,
+    122,
+    123,
+    149,
+    160
+   ],
+   "label": "Пустая промежуточная часть",
+   "ok": true
+  },
+  {
+   "id": "R22",
+   "refs": [
+    117,
+    122,
+    123,
+    149,
+    160
+   ],
+   "label": "Ошибка MCP не превращается в пустой текст",
+   "ok": true
+  },
+  {
+   "id": "R23",
+   "refs": [
+    117,
+    122,
+    123,
+    149,
+    160
+   ],
+   "label": "Ограничение числа вызовов не допускает скрытого продолжения",
+   "ok": true
+  }
+ ],
+ "scope": [
+  {
+   "id": "O1",
+   "label": "Сверить ссылку объекта с реальным содержимым",
+   "refs": [
+    14,
+    16
+   ],
+   "result": {
+    "version": 1,
+    "verified": true
+   },
+   "ok": true
+  },
+  {
+   "id": "O2",
+   "label": "Старая страница после частичного пересчёта отклонена",
+   "refs": [
+    12,
+    13
+   ],
+   "result": {
+    "first": "42",
+    "next": "56",
+    "staleRefused": true
+   },
+   "ok": true
+  },
+  {
+   "id": "W1",
+   "label": "Два хранилища, одно имя, остановка только первого наблюдения",
+   "refs": [
+    22,
+    24,
+    25
+   ],
+   "result": [
+    2,
+    3
+   ],
+   "ok": true
+  },
+  {
+   "id": "W2",
+   "label": "Одинаковые имена в разных областях, чужая остановка не проходит",
+   "refs": [
+    24,
+    25,
+    77
+   ],
+   "result": {
+    "isolated": 2
+   },
+   "ok": true
+  },
+  {
+   "id": "W3",
+   "label": "Сбой смены привязки сохраняет прежнее наблюдение и логическое значение",
+   "refs": [
+    23,
+    24,
+    25
+   ],
+   "result": {
+    "value": false,
+    "version": 2
+   },
+   "ok": true
+  },
+  {
+   "id": "V1",
+   "label": "Все форматы данных представления и четыре повреждённых входа",
+   "refs": [
+    46,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    199
+   ],
+   "result": {
+    "formats": {
+     "table": 84,
+     "sql": 77,
+     "json": 20,
+     "gallery": 1048,
+     "pdf": 9566,
+     "diff": 26,
+     "error": 29,
+     "timeline": 41,
+     "mesh": 82,
+     "trace": 19,
+     "source": 28
+    },
+    "rejected": 4,
+    "packages": {
+     "pymupdf": "2.3",
+     "Pillow": "13.0.0"
+    }
+   },
+   "ok": true
+  }
+ ],
+ "data": [
+  {
+   "id": "workbench.Data.test_01_scopes",
+   "status": "pass",
+   "ms": 179.38,
+   "ran": {
+    "object.put": 2,
+    "object.read": 2
+   },
+   "raised": {
+    "object.read": 4,
+    "object.list": 3
+   }
+  },
+  {
+   "id": "workbench.Data.test_02_version",
+   "status": "pass",
+   "ms": 84.96,
+   "ran": {
+    "object.put": 2,
+    "object.fork": 1,
+    "object.read": 1,
+    "object.restore": 1,
+    "object.trace": 1,
+    "object.list": 1
+   },
+   "raised": {
+    "object.put": 2
+   }
+  },
+  {
+   "id": "workbench.Data.test_03_conflict",
+   "status": "pass",
+   "ms": 83.56,
+   "ran": {
+    "object.put": 2
+   },
+   "raised": {
+    "object.put": 7
+   }
+  },
+  {
+   "id": "workbench.Data.test_04_paged_binary_and_integrity",
+   "status": "pass",
+   "ms": 242.57,
+   "ran": {
+    "object.put": 1,
+    "object.page": 35
+   },
+   "raised": {
+    "object.info": 1
+   }
+  },
+  {
+   "id": "workbench.Data.test_05_snapshots",
+   "status": "pass",
+   "ms": 62.46,
+   "ran": {
+    "snapshot.save": 1,
+    "snapshot.load": 1
+   },
+   "raised": {}
+  },
+  {
+   "id": "workbench.Data.test_06_tables",
+   "status": "pass",
+   "ms": 3839.03,
+   "ran": {
+    "table.write": 2,
+    "table.page": 4,
+    "query": 2
+   },
+   "raised": {}
+  },
+  {
+   "id": "workbench.Data.test_07_input_formats",
+   "status": "pass",
+   "ms": 836.83,
+   "ran": {
+    "query": 1
+   },
+   "raised": {}
+  },
+  {
+   "id": "workbench.Data.test_08_sql_permissions",
+   "status": "pass",
+   "ms": 192.59,
+   "ran": {},
+   "raised": {
+    "query": 5
+   }
+  },
+  {
+   "id": "workbench.Data.test_09_coverage",
+   "status": "pass",
+   "ms": 1.86,
+   "ran": {
+    "table.check": 2,
+    "table.diff": 1
+   },
+   "raised": {}
+  },
+  {
+   "id": "workbench.Data.test_10_incremental",
+   "status": "pass",
+   "ms": 63.52,
+   "ran": {
+    "calc.update": 3
+   },
+   "raised": {
+    "calc.update": 5
+   }
+  },
+  {
+   "id": "workbench.Data.test_11_envelope",
+   "status": "pass",
+   "ms": 41.77,
+   "ran": {},
+   "raised": {}
+  },
+  {
+   "id": "workbench.Data.test_12_private_scope",
+   "status": "pass",
+   "ms": 120.07,
+   "ran": {
+    "object.put": 3,
+    "object.read": 1
+   },
+   "raised": {
+    "object.info": 1
+   }
+  },
+  {
+   "id": "workbench.Data.test_bound_parameter_alias",
+   "status": "pass",
+   "ms": 82.3,
+   "ran": {
+    "query": 2
+   },
+   "raised": {
+    "query": 2
+   }
+  },
+  {
+   "id": "workbench.Data.test_plain_and_incremental_match",
+   "status": "pass",
+   "ms": 160.16,
+   "ran": {
+    "calc.total": 2,
+    "calc.update": 3
+   },
+   "raised": {
+    "calc.update": 2,
+    "calc.total": 1
+   }
+  },
+  {
+   "id": "workbench.Data.test_source_caption_is_not_a_database_read",
+   "status": "pass",
+   "ms": 19.9,
+   "ran": {
+    "view": 2
+   },
+   "raised": {
+    "view": 1
+   }
+  },
+  {
+   "id": "documents_121.Cases.test_excel_diff",
+   "status": "pass",
+   "ms": 224.27,
+   "ran": {
+    "document.read": 1,
+    "document.diff": 2
+   },
+   "raised": {}
+  },
+  {
+   "id": "documents_121.Cases.test_html",
+   "status": "pass",
+   "ms": 420.91,
+   "ran": {
+    "index.update": 1,
+    "index.search": 3
+   },
+   "raised": {}
+  },
+  {
+   "id": "documents_121.Cases.test_index",
+   "status": "pass",
+   "ms": 1950.93,
+   "ran": {
+    "index.update": 4,
+    "index.search": 2,
+    "index.source": 3,
+    "index.impact": 1
+   },
+   "raised": {
+    "index.source": 2,
+    "index.update": 1
+   }
+  },
+  {
+   "id": "documents_121.Cases.test_missing_on_drawing",
+   "status": "pass",
+   "ms": 2.75,
+   "ran": {
+    "engineering.check": 1
+   },
+   "raised": {
+    "engineering.check": 1
+   }
+  },
+  {
+   "id": "documents_121.Cases.test_office",
+   "status": "pass",
+   "ms": 254.24,
+   "ran": {},
+   "raised": {}
+  },
+  {
+   "id": "documents_121.Cases.test_pdf",
+   "status": "pass",
+   "ms": 711.91,
+   "ran": {
+    "document.verify": 1
+   },
+   "raised": {}
+  },
+  {
+   "id": "documents_121.Cases.test_reconcile",
+   "status": "pass",
+   "ms": 861.66,
+   "ran": {
+    "engineering.check": 3
+   },
+   "raised": {}
+  },
+  {
+   "id": "documents_121.Cases.test_scan",
+   "status": "pass",
+   "ms": 6839.95,
+   "ran": {
+    "document.verify": 1
+   },
+   "raised": {}
+  },
+  {
+   "id": "documents_121.Cases.test_text",
+   "status": "pass",
+   "ms": 192.03,
+   "ran": {
+    "document.diff": 1
+   },
+   "raised": {}
+  },
+  {
+   "id": "recipes_121.Tests.test_bindings",
+   "status": "pass",
+   "ms": 41.78,
+   "ran": {
+    "recipe.save": 1,
+    "recipe.plan": 1
+   },
+   "raised": {
+    "recipe.run": 1
+   }
+  },
+  {
+   "id": "recipes_121.Tests.test_checkpoint",
+   "status": "pass",
+   "ms": 52.5,
+   "ran": {
+    "checkpoint.put": 1,
+    "checkpoint.get": 3
+   },
+   "raised": {
+    "checkpoint.put": 1
+   }
+  },
+  {
+   "id": "recipes_121.Tests.test_dependencies",
+   "status": "pass",
+   "ms": 390.33,
+   "ran": {
+    "recipe.save": 3,
+    "recipe.impact": 1,
+    "recipe.test": 2,
+    "recipe.search": 1
+   },
+   "raised": {}
+  },
+  {
+   "id": "recipes_121.Tests.test_formula",
+   "status": "pass",
+   "ms": 266.17,
+   "ran": {
+    "recipe.save": 1,
+    "recipe.run": 1,
+    "recipe.search": 1,
+    "recipe.test": 1,
+    "recipe.plan": 1
+   },
+   "raised": {
+    "recipe.save": 2
+   }
+  },
+  {
+   "id": "recipes_121.Tests.test_guard",
+   "status": "pass",
+   "ms": 71.86,
+   "ran": {
+    "recipe.search": 1
+   },
+   "raised": {
+    "recipe.save": 3
+   }
+  },
+  {
+   "id": "recipes_121.Tests.test_package",
+   "status": "pass",
+   "ms": 658.51,
+   "ran": {
+    "recipe.save": 2,
+    "recipe.export": 1,
+    "recipe.search": 1,
+    "recipe.import": 3,
+    "recipe.test": 1
+   },
+   "raised": {
+    "recipe.import": 1
+   }
+  },
+  {
+   "id": "recipes_121.Tests.test_parameterize",
+   "status": "pass",
+   "ms": 51.4,
+   "ran": {
+    "recipe.parameters": 1,
+    "recipe.save": 1,
+    "recipe.run": 1
+   },
+   "raised": {}
+  },
+  {
+   "id": "recipes_121.Tests.test_resume_47",
+   "status": "pass",
+   "ms": 446.48,
+   "ran": {
+    "recipe.save": 1,
+    "recipe.run": 1,
+    "recipe.resume": 2
+   },
+   "raised": {}
+  },
+  {
+   "id": "table_audit_151.Audit.test_both_sides_without_unreliable_pairing",
+   "status": "pass",
+   "ms": 0.38,
+   "ran": {
+    "table.diff": 1
+   },
+   "raised": {
+    "table.diff": 5
+   }
+  },
+  {
+   "id": "table_audit_151.Audit.test_changed_added_empty_and_removed",
+   "status": "pass",
+   "ms": 20.7,
+   "ran": {
+    "table.diff": 72
+   },
+   "raised": {}
+  },
+  {
+   "id": "table_audit_151.Audit.test_default_and_opt_in",
+   "status": "pass",
+   "ms": 0.35,
+   "ran": {
+    "table.diff": 3
+   },
+   "raised": {
+    "table.diff": 6
+   }
+  },
+  {
+   "id": "table_audit_151.Audit.test_each_source_once_and_no_rewrites",
+   "status": "pass",
+   "ms": 0.1,
+   "ran": {
+    "table.diff": 1
+   },
+   "raised": {}
+  },
+  {
+   "id": "table_audit_151.Audit.test_full_counts_preserved_in_preview",
+   "status": "pass",
+   "ms": 3.61,
+   "ran": {
+    "table.diff": 1
+   },
+   "raised": {}
+  }
+ ],
+ "components": {
+  "calc.py": "9bd0d3f5f87e470669463d0bd3ae1201707711429cade2e17fd48c6c9abb150b",
+  "documents.py": "b59c9afbb0ff03e71e92cd819c165b5b43239cdd71f17342570cf7363c8d8b15",
+  "index.py": "f5a3ef6cd981be62915ba7cff8cec2fcb30a90f3ce02128c02d3cdf8cc8a27a2",
+  "languages.py": "9088903cf0c942f524cfcd9a7956f661d63901b081dfbf1bdf1c0f968552e717",
+  "objects.py": "ee4c6967b1a83359f3479688a851e758f3dbc6732716e902bfa5bc82e642d124",
+  "recipes.py": "4e3750a562b5d5b9f352df9d75031e306672205611a317682f4da1e66182154c",
+  "store.py": "42b900307bf165eadfc022615a24eacb143e39ada2b5d3ce04e4cb0a753a7a72",
+  "tables.py": "a04ec2124fe29e23ff1181db4cb4d8ab7b2dbe875b49b41c3c245ee183707521",
+  "views.py": "6e58461aaa9f73d4472c2464c5312c5af379c6d3b438dc603f5a95a757d345a6",
+  "__init__.py": "ecf04a322a60b638b7f0442c1559deab0daaf5b8936f93b8a1afd673e9903fe4"
+ },
+ "steps": [
+  {
+   "id": "S01",
+   "refs": [
+    14,
+    16,
+    22,
+    23,
+    24,
+    25,
+    50,
+    74,
+    77
+   ],
+   "label": "После остановки первого снимка сменится только второй",
+   "ok": true,
+   "got": [
+    true,
+    2,
+    3,
+    12,
+    17,
+    true
+   ],
+   "want": [
+    true,
+    2,
+    3,
+    12,
+    17,
+    true
+   ],
+   "ms": 2663.8,
+   "calls": 11
+  },
+  {
+   "id": "S02",
+   "refs": [
+    97,
+    98,
+    99,
+    104,
+    105,
+    107
+   ],
+   "label": "Сохранение после ошибки, выбор строки и экспорт без исполнения",
+   "ok": true,
+   "got": [
+    true,
+    true,
+    "21",
+    true,
+    1,
+    true,
+    true,
+    true
+   ],
+   "want": [
+    true,
+    true,
+    "21",
+    true,
+    1,
+    true,
+    true,
+    true
+   ],
+   "ms": 545.1,
+   "calls": 6
+  },
+  {
+   "id": "S03",
+   "refs": [
+    48,
+    49,
+    50,
+    51,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    92,
+    93,
+    95,
+    96
+   ],
+   "label": "Передать ноль, пустую строку и ложь без преобразования, затем удалить только нужную версию",
+   "ok": true,
+   "got": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "want": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "ms": 3219.0,
+   "calls": 9
+  },
+  {
+   "id": "S04",
+   "refs": [
+    94,
+    108,
+    114,
+    116,
+    118,
+    119,
+    120,
+    121,
+    122,
+    124
+   ],
+   "label": "Захват точных байтов и независимое чтение диапазона",
+   "ok": true,
+   "got": [
+    true,
+    8,
+    "ABCD1234",
+    "1234",
+    "BC"
+   ],
+   "want": [
+    true,
+    8,
+    "ABCD1234",
+    "1234",
+    "BC"
+   ],
+   "ms": 1238.7,
+   "calls": 6
+  },
+  {
+   "id": "S05",
+   "refs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    47,
+    63,
+    64,
+    144,
+    145,
+    149
+   ],
+   "label": "Пять видов справки и происхождение измерений",
+   "ok": true,
+   "got": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "want": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ms": 725.4,
+   "calls": 6
+  },
+  {
+   "id": "S06",
+   "refs": [
+    48,
+    50,
+    72,
+    74,
+    77,
+    80,
+    81,
+    82,
+    130
+   ],
+   "label": "Сброс Python сохраняет вторую ячейку и состояние Node, сброс Node удаляет переменную",
+   "ok": true,
+   "got": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "want": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ms": 2306.0,
+   "calls": 10
+  },
+  {
+   "id": "S07",
+   "refs": [
+    117,
+    122,
+    123,
+    130
+   ],
+   "label": "Несколько ссылок, полная строка с Unicode и конечный маркер, код исполнился один раз",
+   "ok": true,
+   "got": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "want": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ms": 578.6,
+   "calls": 6
+  },
+  {
+   "id": "S08",
+   "refs": [
+    76,
+    79,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    115,
+    146
+   ],
+   "label": "Два результата с разными ID, ожидание до первого и до обоих, отмена только своего процесса",
+   "ok": true,
+   "got": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "want": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ms": 2160.7,
+   "calls": 8
+  },
+  {
+   "id": "S09",
+   "refs": [
+    78,
+    108,
+    127,
+    130
+   ],
+   "label": "После ошибки остаётся один побочный эффект, ошибка и таймаут различимы",
+   "ok": true,
+   "got": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "want": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "ms": 1247.6,
+   "calls": 4
+  },
+  {
+   "id": "S10",
+   "refs": [
+    128,
+    129
+   ],
+   "label": "Обе панели доступны, читаются независимо, запись настроек не запрошена",
+   "ok": true,
+   "got": [
+    true,
+    true,
+    true
+   ],
+   "want": [
+    true,
+    true,
+    true
+   ],
+   "ms": 285.6,
+   "calls": 2
+  },
+  {
+   "id": "S11",
+   "refs": [
+    65,
+    66,
+    67,
+    68,
+    69,
+    75,
+    123,
+    124,
+    125,
+    126
+   ],
+   "label": "Сохранённый Python определяется по пути, пустой текст успешен, RAW View сохраняет байты",
+   "ok": true,
+   "got": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "want": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ms": 809.8,
+   "calls": 4
+  },
+  {
+   "id": "S12",
+   "refs": [
+    142,
+    143,
+    147,
+    148,
+    149,
+    152,
+    153,
+    154
+   ],
+   "label": "Явная передача управления, оповещение, сохранение значения и досрочный выход",
+   "ok": true,
+   "got": [
+    true,
+    42
+   ],
+   "want": [
+    true,
+    42
+   ],
+   "ms": 431.5,
+   "calls": 1
+  },
+  {
+   "id": "S13",
+   "refs": [
+    131,
+    150,
+    151
+   ],
+   "label": "Изображения не пропадают без текста, среда передаёт растровое изображение и беззвучный фрагмент",
+   "ok": true,
+   "got": [
+    2,
+    true,
+    true,
+    true
+   ],
+   "want": [
+    2,
+    true,
+    true,
+    true
+   ],
+   "ms": 546.5,
+   "calls": 1
+  },
+  {
+   "id": "S14",
+   "refs": [
+    5,
+    50,
+    71,
+    176,
+    183
+   ],
+   "label": "Найден только возможный конфликт, проверка не исполняет местные файлы",
+   "ok": true,
+   "got": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "want": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ms": 1574.7,
+   "calls": 3
+  },
+  {
+   "id": "S15",
+   "refs": [
+    48,
+    49,
+    50,
+    67,
+    68,
+    69,
+    70,
+    75,
+    98,
+    99
+   ],
+   "label": "После запуска, сохранения и исправления строки путь к файлу не должен подменить первый аргумент",
+   "ok": true,
+   "got": [
+    true,
+    true,
+    true
+   ],
+   "want": [
+    true,
+    true,
+    true
+   ],
+   "ms": 3673.0,
+   "calls": 8
+  }
+ ],
+ "app": {
+  "inventory": "4f4cb40437b4a0579abbd5237db03ce97d3b622d9a607c038ffa679b36804eed",
+  "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+  "audio_history_bytes": 1644,
+  "inference": false,
+  "engine": "native-55b50f88ed8e0a2c"
+ },
+ "projects": {
+  "checks": [
+   "separate error",
+   "row order",
+   "scope",
+   "two runtimes per root",
+   "local manifest changed",
+   "no stale match",
+   "limit accepted",
+   "over limit rejected"
+  ],
+  "results": [
+   [
+    "bun@7.0.3",
+    "unavailable",
+    "node@2.0.1",
+    "node@7.0.3",
+    "bun@2.0.1"
+   ],
+   [
+    "bun@7.0.3",
+    "unavailable",
+    "node@2.0.2",
+    "node@7.0.3",
+    "bun@2.0.2"
+   ]
+  ],
+  "versions": [
+   "2.0.1",
+   "2.0.2",
+   "7.0.3"
+  ],
+  "sources": {
+   "native-execution.mjs": "f761b40e40f64a479870052ad5024ebb9deb84c22cc673dd8935c50e3aa1dcab",
+   "native-project-probe.mjs": "b0cb71d7f6854eb2c51a9c9db2291b02167b82b3275dd17fc67eb318da9bd614",
+   "native-help-list.mjs": "e29cc26a76f9df81fc7069b6cc5ab57c537a4d4e91a4a7d4a9cc35590ff0cdbc"
+  }
+ },
+ "reader": {
+  "reused": true,
+  "renewed": true,
+  "idleSeconds": 7.995678499995847,
+  "ms": [
+   953.23,
+   27.85,
+   41.114,
+   691.645
+  ]
+ }
+}

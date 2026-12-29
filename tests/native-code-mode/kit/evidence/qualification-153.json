@@ -1,0 +1,5626 @@
+{
+ "inventory": "edd6f3e3ac1b4429eb6144cf6648078b7d464a31a9e967ef2f35f675b114bf8e",
+ "engine": "native-342b014a43c61cbb",
+ "preflight": "43b512a6aaa4af2722d9adecc72ec73f5173bee2cc3e453a5dd2d2b2921e3a31",
+ "previousFiles": {
+  "plugins/native-code-mode/agent.mjs": "3f5da71de842d276c45961a9d903abfb034963c13a46fdae95e77a144eb73970",
+  "plugins/native-code-mode/native-releases/native-55b50f88ed8e0a2c/native-operation-help.mjs": "e36f1b097f7ec9854f07d2f490f836cdd27c59416ea4295ec57fc3ed1b93f033",
+  "plugins/native-code-mode/native-releases/native-55b50f88ed8e0a2c/native-package-index.json": "edcb84d793aa234b200e8cc6a73b56ad54717033b884ff197de670ecfcb54195",
+  "plugins/native-code-mode/native-releases/native-55b50f88ed8e0a2c/native-task-choices.mjs": "5558990d40ed5b573bffb187dcdcaab52923f243146f8424a85a029cb0f7d9bb",
+  "plugins/native-code-mode/prepare.py": "d85cbe8829a4f38443c6a4a809df9601899482c36002ba74dc5fe5def13a01d3",
+  "plugins/native-code-mode/server.mjs": "0de945254b9ca5ff9da6d80eb5c370efa27183a4e7ffd6b018c9761ffc6034d2"
+ },
+ "market": {
+  "inventory": "edd6f3e3ac1b4429eb6144cf6648078b7d464a31a9e967ef2f35f675b114bf8e",
+  "marketplace": {
+   "test": "e5dfe79d2ee1224adf7393cf7a287b5577356658d68b1f4bb318e9406aefe609",
+   "source": "local marketplace",
+   "version": "1.0.53",
+   "inventory": "edd6f3e3ac1b4429eb6144cf6648078b7d464a31a9e967ef2f35f675b114bf8e",
+   "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+   "flight": [
+    {
+     "step": "catalog",
+     "ms": 407,
+     "exit": 0,
+     "stdout": "45cb1b2314947406554fce9c64eb55013b5bb5e3a8aae2b9846b686522be4c66",
+     "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "step": "preview",
+     "ms": 156,
+     "exit": 0,
+     "stdout": "325b9db49572eb8904a50d7b3d8bc2c0ec972461a9beccc38d884d20196ca3b2",
+     "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "step": "add",
+     "ms": 484,
+     "exit": 0,
+     "stdout": "84cfcf7c20a7241eadc8e67eaff971966d6faa32e0b77b05ca96b45bbf83f2f6",
+     "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "step": "prepare",
+     "ms": 32516,
+     "exit": 0,
+     "stdout": "73e1ed59474c19ae0b27014d13cdd17c96b9551179340d83dbdf7cfcdcef7eb0",
+     "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ],
+   "inference": false,
+   "accepted": true,
+   "files": 187,
+   "steps": [
+    {
+     "kind": "new",
+     "expected": "A1",
+     "values": [
+      "A1",
+      "A1",
+      "A1",
+      "A1"
+     ],
+     "ok": true
+    },
+    {
+     "kind": "in-place",
+     "expected": "A2",
+     "values": [
+      "A2",
+      "A2",
+      "A2",
+      "A2"
+     ],
+     "ok": true
+    },
+    {
+     "kind": "new",
+     "expected": "B1",
+     "values": [
+      "B1",
+      "B1",
+      "B1",
+      "B1"
+     ],
+     "ok": true
+    },
+    {
+     "kind": "resumed",
+     "expected": "A2",
+     "values": [
+      "A2",
+      "A2",
+      "A2",
+      "A2"
+     ],
+     "ok": true
+    },
+    {
+     "kind": "resumed",
+     "expected": "B2",
+     "values": [
+      "B2",
+      "B2",
+      "B2",
+      "B2"
+     ],
+     "ok": true
+    }
+   ],
+   "skills": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "calls": 26,
+   "sessions": 2,
+   "checkedAgain": 187,
+   "unchanged": true
+  },
+  "commands": {
+   "inventory": "edd6f3e3ac1b4429eb6144cf6648078b7d464a31a9e967ef2f35f675b114bf8e",
+   "app": "native_release_check/0.180.0-alpha.5.1",
+   "commands": [
+    {
+     "registered": "native-code-mode:native-compare",
+     "title": "Сравнить версии",
+     "command": "$native-compare",
+     "hash": "ff3612875b66d43c217b58607ca99f4be771a63d308208a3b8f0654962d25c44",
+     "policy": {},
+     "exclusive": false
+    },
+    {
+     "registered": "native-code-mode:native-cost",
+     "title": "Проверить расходы",
+     "command": "$native-cost",
+     "hash": "88c35a7a5f73fb5ac0789f29e02a4bf15268355b4d8b401d4cf5b645376dc0ef",
+     "policy": {},
+     "exclusive": true
+    },
+    {
+     "registered": "native-code-mode:native-doctor",
+     "title": "Диагностика Native",
+     "command": "$native-doctor",
+     "hash": "67e71a99f15f5c745d77b1d9f217fbd12891f45236dd8d1c75ff2dcc3a3f1f0e",
+     "policy": {},
+     "exclusive": true
+    },
+    {
+     "registered": "native-code-mode:native-edit",
+     "title": "Исправить ячейку",
+     "command": "$native-edit",
+     "hash": "814dbe4c1c860ed3d3fc487d75d118623e225ae6f6c9c8cd06b3365d05d0a5e0",
+     "policy": {},
+     "exclusive": false
+    },
+    {
+     "registered": "native-code-mode:native-env",
+     "title": "Выбрать среду",
+     "command": "$native-env",
+     "hash": "d47bcbcf8911a6919575fce314121e06341397e46cb9bafabeeec14e92f41cf6",
+     "policy": {},
+     "exclusive": false
+    },
+    {
+     "registered": "native-code-mode:native-execution",
+     "title": "Inline запуск кода",
+     "command": "$native-execution",
+     "hash": "05ac21e7fbfcb13edc86eb86119ee92b300ac15a484b081f6474969685b1b7dd",
+     "policy": {},
+     "exclusive": false
+    },
+    {
+     "registered": "native-code-mode:native-export",
+     "title": "Экспортировать рецепт",
+     "command": "$native-export",
+     "hash": "a01b3418736194955cd791f58b0c4889440963c15db7e64d505c4f9efd4b12fa",
+     "policy": {},
+     "exclusive": true
+    },
+    {
+     "registered": "native-code-mode:native-find",
+     "title": "Найти инструмент",
+     "command": "$native-find",
+     "hash": "873aa772aca1935867623efe9a60464fc4450bce320b364897f8c0078664df70",
+     "policy": {},
+     "exclusive": false
+    },
+    {
+     "registered": "native-code-mode:native-index",
+     "title": "Проиндексировать проект",
+     "command": "$native-index",
+     "hash": "a4fcd1260dd73314fdc4e0e2584a2fe037e3a1f09d4a884e664b64c02674a2a0",
+     "policy": {},
+     "exclusive": false
+    },
+    {
+     "registered": "native-code-mode:native-install",
+     "title": "Установить библиотеку",
+     "command": "$native-install",
+     "hash": "9c24942df1257f9e2b51d6ee1824256b425fe75b5fd1f729c6e174ffbeecaac1",
+     "policy": {},
+     "exclusive": true
+    },
+    {
+     "registered": "native-code-mode:native-jobs",
+     "title": "Проверить запуски",
+     "command": "$native-jobs",
+     "hash": "548294f3cd3f809ee587fe3a5405394e0f6a740282793505be9c310f628e9878",
+     "policy": {},
+     "exclusive": false
+    },
+    {
+     "registered": "native-code-mode:native-link",
+     "title": "Связать с плагином",
+     "command": "$native-link",
+     "hash": "3c06be7cce6a8bb96f125e44aa070f3e4160019e3d63f5c2ae5f99319729025c",
+     "policy": {},
+     "exclusive": true
+    },
+    {
+     "registered": "native-code-mode:native-mod",
+     "title": "Подключить модуль",
+     "command": "$native-mod",
+     "hash": "0d5fc2b1f7df9f2c0d289cb4bd2d5d6253e92587858f999c0c836fa4d2707696",
+     "policy": {},
+     "exclusive": true
+    },
+    {
+     "registered": "native-code-mode:native-optimize",
+     "title": "Оптимизировать вызовы",
+     "command": "$native-optimize",
+     "hash": "e54d9bcbc6d2d4beb99b2b5ecf3994b4d2ab0d6bcba299ab141f9af964450527",
+     "policy": {},
+     "exclusive": true
+    },
+    {
+     "registered": "native-code-mode:native-profile",
+     "title": "Измерить выполнение",
+     "command": "$native-profile",
+     "hash": "508c1a3c53d181bd5dc34489861cc68e3adbb00420a6752eccd8047d10d54329",
+     "policy": {},
+     "exclusive": true
+    },
+    {
+     "registered": "native-code-mode:native-query",
+     "title": "Запросить данные",
+     "command": "$native-query",
+     "hash": "25f19bf0068b2843c256a9414c2b843e08c27e1d0fa23649d09419bd7d37c30d",
+     "policy": {},
+     "exclusive": false
+    },
+    {
+     "registered": "native-code-mode:native-read",
+     "title": "Разобрать документ",
+     "command": "$native-read",
+     "hash": "c724e50ae451f1c1a992482cb09c421fa871a0f74f9673b651f7b3d3da08d86f",
+     "policy": {},
+     "exclusive": false
+    },
+    {
+     "registered": "native-code-mode:native-recipe",
+     "title": "Сохранить рецепт",
+     "command": "$native-recipe",
+     "hash": "798f4505d1bf2d67447c554ad3a6f7e74af8849091d1852a101255e1d5790057",
+     "policy": {},
+     "exclusive": false
+    },
+    {
+     "registered": "native-code-mode:native-resume",
+     "title": "Продолжить расчёт",
+     "command": "$native-resume",
+     "hash": "ca6e82f9cfd81706ab9833f2a2a4129652e75cb886a46d6c3a83180ef7273557",
+     "policy": {},
+     "exclusive": true
+    },
+    {
+     "registered": "native-code-mode:native-settings",
+     "title": "Открыть настройки",
+     "command": "$native-settings",
+     "hash": "4d972ab2bb1e2faf817417ac3b9a6de5ab66eefbc332aa62cd2c6bfe08855bf5",
+     "policy": {},
+     "exclusive": true
+    },
+    {
+     "registered": "native-code-mode:native-test",
+     "title": "Проверить Native",
+     "command": "$native-test",
+     "hash": "60b0c4778db237996a35d24429948920d03d6853bb0b68806a7f782832009bb6",
+     "policy": {},
+     "exclusive": true
+    },
+    {
+     "registered": "native-code-mode:native-trace",
+     "title": "Проверить происхождение",
+     "command": "$native-trace",
+     "hash": "6800ea8636743c0417fc7b54b417303d17a1a96eb09fcac09eaf95299b7d736f",
+     "policy": {},
+     "exclusive": true
+    }
+   ],
+   "unchanged": true,
+   "modelRequests": 0
+  },
+  "injection": {
+   "inventory": "edd6f3e3ac1b4429eb6144cf6648078b7d464a31a9e967ef2f35f675b114bf8e",
+   "model_requests": 0,
+   "rows": [
+    {
+     "key": "baseline",
+     "received": [],
+     "input_bytes": 20965,
+     "summary_names": 10,
+     "body": {},
+     "operations": [],
+     "selected": false,
+     "reply_count": 0
+    },
+    {
+     "key": "native-compare",
+     "received": [
+      "native-compare"
+     ],
+     "input_bytes": 25637,
+     "summary_names": 10,
+     "body": {
+      "native-compare": {
+       "full": true,
+       "lines": 15,
+       "matched": 15,
+       "complete_body": true,
+       "body_bytes": 3438,
+       "missing": []
+      }
+     },
+     "operations": [],
+     "selected": true,
+     "reply_count": 0
+    },
+    {
+     "key": "native-cost",
+     "received": [
+      "native-cost"
+     ],
+     "input_bytes": 23041,
+     "summary_names": 11,
+     "body": {
+      "native-cost": {
+       "full": true,
+       "lines": 3,
+       "matched": 3,
+       "complete_body": true,
+       "body_bytes": 1057,
+       "missing": []
+      }
+     },
+     "operations": [],
+     "selected": true,
+     "reply_count": 0
+    },
+    {
+     "key": "native-doctor",
+     "received": [
+      "native-doctor"
+     ],
+     "input_bytes": 23082,
+     "summary_names": 11,
+     "body": {
+      "native-doctor": {
+       "full": true,
+       "lines": 3,
+       "matched": 3,
+       "complete_body": true,
+       "body_bytes": 1111,
+       "missing": []
+      }
+     },
+     "operations": [],
+     "selected": true,
+     "reply_count": 0
+    },
+    {
+     "key": "native-edit",
+     "received": [
+      "native-edit"
+     ],
+     "input_bytes": 25885,
+     "summary_names": 10,
+     "body": {
+      "native-edit": {
+       "full": true,
+       "lines": 7,
+       "matched": 7,
+       "complete_body": true,
+       "body_bytes": 3800,
+       "missing": []
+      }
+     },
+     "operations": [],
+     "selected": true,
+     "reply_count": 0
+    },
+    {
+     "key": "native-env",
+     "received": [
+      "native-env"
+     ],
+     "input_bytes": 27854,
+     "summary_names": 10,
+     "body": {
+      "native-env": {
+       "full": true,
+       "lines": 10,
+       "matched": 10,
+       "complete_body": true,
+       "body_bytes": 5712,
+       "missing": []
+      }
+     },
+     "operations": [],
+     "selected": true,
+     "reply_count": 0
+    },
+    {
+     "key": "native-execution",
+     "received": [
+      "native-execution"
+     ],
+     "input_bytes": 29308,
+     "summary_names": 22,
+     "body": {
+      "native-execution": {
+       "full": true,
+       "lines": 19,
+       "matched": 19,
+       "complete_body": true,
+       "body_bytes": 6594,
+       "missing": []
+      }
+     },
+     "operations": [],
+     "selected": true,
+     "reply_count": 0
+    },
+    {
+     "key": "native-export",
+     "received": [
+      "native-export"
+     ],
+     "input_bytes": 23499,
+     "summary_names": 11,
+     "body": {
+      "native-export": {
+       "full": true,
+       "lines": 4,
+       "matched": 4,
+       "complete_body": true,
+       "body_bytes": 1478,
+       "missing": []
+      }
+     },
+     "operations": [],
+     "selected": true,
+     "reply_count": 0
+    },
+    {
+     "key": "native-find",
+     "received": [
+      "native-find"
+     ],
+     "input_bytes": 28925,
+     "summary_names": 11,
+     "body": {
+      "native-find": {
+       "full": true,
+       "lines": 16,
+       "matched": 16,
+       "complete_body": true,
+       "body_bytes": 6786,
+       "missing": []
+      }
+     },
+     "operations": [
+      {
+       "call": "js",
+       "status": "completed"
+      }
+     ],
+     "selected": true,
+     "reply_count": 1,
+     "response": "[[{\"type\":\"input_text\",\"text\":\"Script completed\\nWall time 0.3 seconds\\nOutput:\\n\"},{\"type\":\"input_text\",\"text\":\"{\\\"success\\\":true}\"}]]"
+    },
+    {
+     "key": "native-index",
+     "received": [
+      "native-index"
+     ],
+     "input_bytes": 23574,
+     "summary_names": 10,
+     "body": {
+      "native-index": {
+       "full": true,
+       "lines": 4,
+       "matched": 4,
+       "complete_body": true,
+       "body_bytes": 1554,
+       "missing": []
+      }
+     },
+     "operations": [],
+     "selected": true,
+     "reply_count": 0
+    },
+    {
+     "key": "native-install",
+     "received": [
+      "native-install"
+     ],
+     "input_bytes": 27898,
+     "summary_names": 11,
+     "body": {
+      "native-install": {
+       "full": true,
+       "lines": 9,
+       "matched": 9,
+       "complete_body": true,
+       "body_bytes": 5627,
+       "missing": []
+      }
+     },
+     "operations": [],
+     "selected": true,
+     "reply_count": 0
+    },
+    {
+     "key": "native-jobs",
+     "received": [
+      "native-jobs"
+     ],
+     "input_bytes": 25325,
+     "summary_names": 10,
+     "body": {
+      "native-jobs": {
+       "full": true,
+       "lines": 6,
+       "matched": 6,
+       "complete_body": true,
+       "body_bytes": 3287,
+       "missing": []
+      }
+     },
+     "operations": [],
+     "selected": true,
+     "reply_count": 0
+    },
+    {
+     "key": "native-link",
+     "received": [
+      "native-link"
+     ],
+     "input_bytes": 24746,
+     "summary_names": 11,
+     "body": {
+      "native-link": {
+       "full": true,
+       "lines": 5,
+       "matched": 5,
+       "complete_body": true,
+       "body_bytes": 2644,
+       "missing": []
+      }
+     },
+     "operations": [],
+     "selected": true,
+     "reply_count": 0
+    },
+    {
+     "key": "native-mod",
+     "received": [
+      "native-mod"
+     ],
+     "input_bytes": 25363,
+     "summary_names": 12,
+     "body": {
+      "native-mod": {
+       "full": true,
+       "lines": 6,
+       "matched": 6,
+       "complete_body": true,
+       "body_bytes": 3239,
+       "missing": []
+      }
+     },
+     "operations": [],
+     "selected": true,
+     "reply_count": 0
+    },
+    {
+     "key": "native-optimize",
+     "received": [
+      "native-optimize"
+     ],
+     "input_bytes": 24077,
+     "summary_names": 11,
+     "body": {
+      "native-optimize": {
+       "full": true,
+       "lines": 3,
+       "matched": 3,
+       "complete_body": true,
+       "body_bytes": 2114,
+       "missing": []
+      }
+     },
+     "operations": [],
+     "selected": true,
+     "reply_count": 0
+    },
+    {
+     "key": "native-profile",
+     "received": [
+      "native-profile"
+     ],
+     "input_bytes": 22977,
+     "summary_names": 11,
+     "body": {
+      "native-profile": {
+       "full": true,
+       "lines": 3,
+       "matched": 3,
+       "complete_body": true,
+       "body_bytes": 992,
+       "missing": []
+      }
+     },
+     "operations": [],
+     "selected": true,
+     "reply_count": 0
+    },
+    {
+     "key": "native-query",
+     "received": [
+      "native-query"
+     ],
+     "input_bytes": 23187,
+     "summary_names": 11,
+     "body": {
+      "native-query": {
+       "full": true,
+       "lines": 4,
+       "matched": 4,
+       "complete_body": true,
+       "body_bytes": 1228,
+       "missing": []
+      }
+     },
+     "operations": [],
+     "selected": true,
+     "reply_count": 0
+    },
+    {
+     "key": "native-read",
+     "received": [
+      "native-read"
+     ],
+     "input_bytes": 23855,
+     "summary_names": 10,
+     "body": {
+      "native-read": {
+       "full": true,
+       "lines": 7,
+       "matched": 7,
+       "complete_body": true,
+       "body_bytes": 1773,
+       "missing": []
+      }
+     },
+     "operations": [],
+     "selected": true,
+     "reply_count": 0
+    },
+    {
+     "key": "native-recipe",
+     "received": [
+      "native-recipe"
+     ],
+     "input_bytes": 23448,
+     "summary_names": 10,
+     "body": {
+      "native-recipe": {
+       "full": true,
+       "lines": 4,
+       "matched": 4,
+       "complete_body": true,
+       "body_bytes": 1370,
+       "missing": []
+      }
+     },
+     "operations": [],
+     "selected": true,
+     "reply_count": 0
+    },
+    {
+     "key": "native-resume",
+     "received": [
+      "native-resume"
+     ],
+     "input_bytes": 23678,
+     "summary_names": 11,
+     "body": {
+      "native-resume": {
+       "full": true,
+       "lines": 4,
+       "matched": 4,
+       "complete_body": true,
+       "body_bytes": 1697,
+       "missing": []
+      }
+     },
+     "operations": [],
+     "selected": true,
+     "reply_count": 0
+    },
+    {
+     "key": "native-settings",
+     "received": [
+      "native-settings"
+     ],
+     "input_bytes": 23227,
+     "summary_names": 11,
+     "body": {
+      "native-settings": {
+       "full": true,
+       "lines": 2,
+       "matched": 2,
+       "complete_body": true,
+       "body_bytes": 1105,
+       "missing": []
+      }
+     },
+     "operations": [
+      {
+       "call": "native_settings",
+       "status": "completed"
+      }
+     ],
+     "selected": true,
+     "reply_count": 1,
+     "response": "[[{\"type\":\"input_text\",\"text\":\"Script completed\\nWall time 0.1 seconds\\nOutput:\\n\"},{\"type\":\"input_text\",\"text\":\"{\\\"success\\\":true,\\\"blocks\\\":1}\"}]]"
+    },
+    {
+     "key": "native-test",
+     "received": [
+      "native-test"
+     ],
+     "input_bytes": 22932,
+     "summary_names": 11,
+     "body": {
+      "native-test": {
+       "full": true,
+       "lines": 3,
+       "matched": 3,
+       "complete_body": true,
+       "body_bytes": 965,
+       "missing": []
+      }
+     },
+     "operations": [],
+     "selected": true,
+     "reply_count": 0
+    },
+    {
+     "key": "native-trace",
+     "received": [
+      "native-trace"
+     ],
+     "input_bytes": 23100,
+     "summary_names": 11,
+     "body": {
+      "native-trace": {
+       "full": true,
+       "lines": 3,
+       "matched": 3,
+       "complete_body": true,
+       "body_bytes": 1074,
+       "missing": []
+      }
+     },
+     "operations": [],
+     "selected": true,
+     "reply_count": 0
+    }
+   ],
+   "engine": "Codex App Server",
+   "model": "local response fixture",
+   "app": "native_release_check/0.180.0-alpha.5.1",
+   "unchanged": true,
+   "calls": 25,
+   "failures": []
+  },
+  "routes": {
+   "inventory": "edd6f3e3ac1b4429eb6144cf6648078b7d464a31a9e967ef2f35f675b114bf8e",
+   "test": "1d5d5228f5e6a5979cf67ce579109448f656b5024a17400897520c26d73b69b7",
+   "model": "openrouter/openrouter-free",
+   "speed": "standard",
+   "inference": false,
+   "probes": [
+    {
+     "calls": [],
+     "status": []
+    },
+    {
+     "calls": [
+      "help",
+      "help",
+      "help",
+      "help"
+     ],
+     "status": [
+      "completed",
+      "completed",
+      "completed",
+      "completed"
+     ]
+    },
+    {
+     "calls": [
+      "help",
+      "help",
+      "help",
+      "help"
+     ],
+     "status": [
+      "completed",
+      "completed",
+      "completed",
+      "completed"
+     ]
+    },
+    {
+     "calls": [
+      "help",
+      "help",
+      "help",
+      "help"
+     ],
+     "status": [
+      "completed",
+      "completed",
+      "completed",
+      "completed"
+     ]
+    },
+    {
+     "calls": [
+      "help"
+     ],
+     "status": [
+      "completed"
+     ]
+    },
+    {
+     "calls": [
+      "help",
+      "help",
+      "help",
+      "help",
+      "help"
+     ],
+     "status": [
+      "completed",
+      "completed",
+      "completed",
+      "completed",
+      "completed"
+     ]
+    },
+    {
+     "calls": [
+      "help",
+      "help",
+      "help",
+      "help",
+      "help"
+     ],
+     "status": [
+      "completed",
+      "completed",
+      "completed",
+      "completed",
+      "completed"
+     ]
+    },
+    {
+     "calls": [
+      "help",
+      "help",
+      "help"
+     ],
+     "status": [
+      "completed",
+      "completed",
+      "completed"
+     ]
+    },
+    {
+     "calls": [
+      "help",
+      "help",
+      "help"
+     ],
+     "status": [
+      "completed",
+      "completed",
+      "completed"
+     ]
+    },
+    {
+     "calls": [
+      "help",
+      "help",
+      "help",
+      "python",
+      "powershell",
+      "edit",
+      "edit"
+     ],
+     "status": [
+      "completed",
+      "completed",
+      "completed",
+      "completed",
+      "completed",
+      "completed",
+      "completed"
+     ]
+    }
+   ],
+   "prompts": [
+    "сравнить две таблицы Excel изменения по ключу артикул",
+    "прочитать страницы pdf извлечь текст документа",
+    "проверить полноту ведомости сверить позиции и единицы",
+    "найти проверенный рецепт продолжить расчёт",
+    "сохранить данные передать из Python в Node.js",
+    "дочитать вывод фонового запуска",
+    "проверить установленные интерпретаторы",
+    "PowerShell Get-Content",
+    "выполнить TypeScript в Bun",
+    "сравнить изменения двух редакций документа",
+    "изменить строки кода ячейки",
+    "фоновая задача ожидание нескольких запусков",
+    "интерпретатор Python запустить скрипт"
+   ],
+   "ranks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "choices": [
+    {
+     "v": "1.0.53",
+     "field": null,
+     "actions": [
+      "table.diff"
+     ]
+    },
+    {
+     "v": "1.0.53",
+     "field": null,
+     "actions": [
+      "document.read"
+     ]
+    },
+    {
+     "v": "1.0.53",
+     "field": null,
+     "actions": [
+      "table.check"
+     ]
+    },
+    {
+     "v": "1.0.53",
+     "field": null,
+     "actions": [
+      "recipe.resume"
+     ]
+    },
+    {
+     "v": "1.0.53",
+     "field": "save_as",
+     "actions": []
+    },
+    {
+     "v": "1.0.53",
+     "field": "job_id",
+     "actions": []
+    },
+    {
+     "v": "1.0.53",
+     "field": null,
+     "actions": [
+      "doctor"
+     ]
+    },
+    {
+     "v": "1.0.53",
+     "field": "language",
+     "actions": []
+    },
+    {
+     "v": "1.0.53",
+     "field": "language",
+     "actions": []
+    },
+    {
+     "v": "1.0.53",
+     "field": null,
+     "actions": [
+      "document.diff"
+     ]
+    },
+    {
+     "v": "1.0.53",
+     "field": "edit",
+     "actions": []
+    },
+    {
+     "v": "1.0.53",
+     "field": "job_ids",
+     "actions": []
+    },
+    {
+     "v": "1.0.53",
+     "field": "script_path",
+     "actions": []
+    }
+   ],
+   "discovery": {
+    "count": 26,
+    "entry": 1,
+    "available": true,
+    "viaSearch": null
+   },
+   "boundary": [
+    {
+     "version": "1.0.53",
+     "choice": "script_path"
+    },
+    {
+     "version": "1.0.53",
+     "choice": "job_ids"
+    },
+    {
+     "version": "1.0.53",
+     "choice": "load_parts"
+    },
+    {
+     "version": "1.0.53",
+     "choice": "table.page"
+    },
+    {
+     "version": "1.0.53",
+     "choice": "service_mcp"
+    },
+    {
+     "version": "1.0.53",
+     "choice": "code_mode"
+    },
+    {
+     "version": "1.0.53",
+     "choice": "save_as"
+    },
+    {
+     "version": "1.0.53",
+     "choice": "object.page"
+    },
+    {
+     "version": "1.0.53",
+     "choice": "language"
+    },
+    {
+     "version": "1.0.53",
+     "choice": "apply_patch"
+    }
+   ],
+   "workbench": [
+    {
+     "v": "1.0.53",
+     "first": "document.read"
+    },
+    {
+     "v": "1.0.53",
+     "first": "table.diff"
+    },
+    {
+     "v": "1.0.53",
+     "first": "recipe.search"
+    },
+    {
+     "v": "1.0.53",
+     "first": "table.check"
+    },
+    {
+     "v": "1.0.53",
+     "first": "catalog"
+    },
+    {
+     "v": "1.0.53",
+     "first": "profile"
+    }
+   ],
+   "actions": {
+    "file": "apply_patch",
+    "read": "---\nname: native-execution",
+    "ref": [
+     "42",
+     "63",
+     "42"
+    ],
+    "powershell": "language",
+    "cell": "edit"
+   },
+   "calls": 36,
+   "verified": true,
+   "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330"
+  }
+ },
+ "suites": {
+  "architecture": {
+   "tests": 12,
+   "pass": 12,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0
+  },
+  "contract": {
+   "tests": 10,
+   "pass": 10,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0
+  },
+  "package-catalog": {
+   "tests": 8,
+   "pass": 8,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0
+  },
+  "catalog-batch": {
+   "tests": 7,
+   "pass": 7,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0
+  },
+  "flow": {
+   "tests": 8,
+   "pass": 8,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0
+  },
+  "intent_123": {
+   "tests": 78,
+   "pass": 78,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0
+  },
+  "intent_124": {
+   "tests": 76,
+   "pass": 76,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0
+  },
+  "intent_125": {
+   "tests": 101,
+   "pass": 101,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0
+  },
+  "intent_127": {
+   "tests": 48,
+   "pass": 48,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0
+  },
+  "future-130": {
+   "tests": 12,
+   "pass": 12,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0
+  },
+  "readiness-131": {
+   "tests": 23,
+   "pass": 23,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0
+  },
+  "methods-132": {
+   "tests": 25,
+   "pass": 25,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0
+  },
+  "method-agents-133": {
+   "tests": 13,
+   "pass": 13,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0
+  },
+  "selection-134": {
+   "tests": 12,
+   "pass": 12,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0
+  },
+  "intent_extra125": {
+   "tests": 1,
+   "pass": 1,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0
+  },
+  "runtime-selection-136": {
+   "tests": 28,
+   "pass": 28,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0
+  },
+  "help-list-137": {
+   "tests": 12,
+   "pass": 12,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0
+  },
+  "source-selection-138": {
+   "tests": 25,
+   "pass": 25,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0
+  },
+  "language-paths-142": {
+   "tests": 68,
+   "pass": 68,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0
+  },
+  "file-project-148": {
+   "tests": 13,
+   "pass": 13,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0
+  },
+  "source-intent-148": {
+   "tests": 332,
+   "pass": 332,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0
+  },
+  "project-env-149": {
+   "tests": 11,
+   "pass": 11,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0
+  },
+  "actions-150": {
+   "tests": 11,
+   "pass": 11,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0
+  },
+  "compare-152": {
+   "tests": 3,
+   "pass": 3,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0
+  },
+  "guidance-151": {
+   "tests": 3,
+   "pass": 3,
+   "fail": 0,
+   "cancelled": 0,
+   "skipped": 0,
+   "todo": 0
+  }
+ },
+ "decisions": [
+  256,
+  24,
+  24,
+  36,
+  72
+ ],
+ "specialty": {
+  "driver": "65c1444ea7bf5b1d0d852b0a6eeab9e795f8b2ca701d53bbe01f4d3b0121e6e3",
+  "before": [
+   {
+    "id": 1,
+    "query": "ortools",
+    "want": "ortools",
+    "got": "ortools",
+    "many": "ortools",
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 2,
+    "query": "tesserocr",
+    "want": "tesserocr",
+    "got": "tesserocr",
+    "many": "tesserocr",
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 3,
+    "query": "Решить через OR-Tools CP-SAT целочисленную задачу",
+    "want": "ortools",
+    "got": null,
+    "many": null,
+    "suggestion": null,
+    "ok": false,
+    "language": "python"
+   },
+   {
+    "id": 4,
+    "query": "Найти минимум стоимости с целочисленными переменными и линейными ограничениями",
+    "want": "ortools",
+    "got": null,
+    "many": null,
+    "suggestion": "scipy",
+    "ok": false,
+    "language": "python"
+   },
+   {
+    "id": 5,
+    "query": "Прочитать цифры через tesserocr",
+    "want": "tesserocr",
+    "got": "tesserocr",
+    "many": "tesserocr",
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 6,
+    "query": "Распознать скан через Tesseract",
+    "want": "tesserocr",
+    "got": null,
+    "many": null,
+    "suggestion": null,
+    "ok": false,
+    "language": "python"
+   },
+   {
+    "id": 7,
+    "query": "Google OR-Tools для решения задачи с ограничениями",
+    "want": "ortools",
+    "got": null,
+    "many": null,
+    "suggestion": null,
+    "ok": false,
+    "language": "python"
+   },
+   {
+    "id": 8,
+    "query": "Минимизировать стоимость c CP-SAT",
+    "want": "ortools",
+    "got": null,
+    "many": null,
+    "suggestion": null,
+    "ok": false,
+    "language": "python"
+   },
+   {
+    "id": 9,
+    "query": "Скан с цифрами для Tesseract OCR",
+    "want": "tesserocr",
+    "got": "tesserocr",
+    "many": "tesserocr",
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 10,
+    "query": "Use Google OR-Tools to minimize an integer objective",
+    "want": "ortools",
+    "got": null,
+    "many": null,
+    "suggestion": null,
+    "ok": false,
+    "language": "python"
+   },
+   {
+    "id": 11,
+    "query": "Extract scanned digits using Tesseract",
+    "want": "tesserocr",
+    "got": null,
+    "many": null,
+    "suggestion": null,
+    "ok": false,
+    "language": "python"
+   },
+   {
+    "id": 12,
+    "query": "MILP with integer variables and constraints",
+    "want": "ortools",
+    "got": null,
+    "many": null,
+    "suggestion": "scipy",
+    "ok": false,
+    "language": "python"
+   },
+   {
+    "id": 13,
+    "query": "Прочитать скан без Tesseract",
+    "want": null,
+    "got": null,
+    "many": null,
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 14,
+    "query": "Найти целочисленный минимум без OR-Tools",
+    "want": null,
+    "got": null,
+    "many": null,
+    "suggestion": "scipy",
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 15,
+    "query": "OCR without Tesseract",
+    "want": null,
+    "got": "tesserocr",
+    "many": "tesserocr",
+    "suggestion": null,
+    "ok": false,
+    "language": "python"
+   },
+   {
+    "id": 16,
+    "query": "CP-SAT without OR-Tools",
+    "want": null,
+    "got": null,
+    "many": null,
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 17,
+    "query": "Распознать скан без сторонних библиотек",
+    "want": null,
+    "got": null,
+    "many": null,
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 18,
+    "query": "Утилита CLI tesseract.exe, без обёрток",
+    "want": null,
+    "got": null,
+    "many": null,
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 19,
+    "query": "Проверить пакет tesseract.js",
+    "want": null,
+    "got": null,
+    "many": null,
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 20,
+    "query": "Решить через OR-Tools CP-SAT в Bun",
+    "want": null,
+    "got": null,
+    "many": null,
+    "suggestion": null,
+    "ok": true,
+    "language": "bun"
+   },
+   {
+    "id": 21,
+    "query": "Объясни, что такое OR-Tools без вызовов",
+    "want": null,
+    "got": null,
+    "many": null,
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 22,
+    "query": "Запросить паспорт установки у Tesseract.js",
+    "want": null,
+    "got": null,
+    "many": null,
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 23,
+    "query": "Найти целочисленный минимум функции на отрезке без программирования",
+    "want": null,
+    "got": null,
+    "many": null,
+    "suggestion": "scipy",
+    "ok": false,
+    "language": "python"
+   },
+   {
+    "id": 24,
+    "query": "Расшифровать текст журнала приёмки",
+    "want": null,
+    "got": null,
+    "many": null,
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   }
+  ],
+  "after": [
+   {
+    "id": 1,
+    "query": "ortools",
+    "want": "ortools",
+    "got": "ortools",
+    "many": "ortools",
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 2,
+    "query": "tesserocr",
+    "want": "tesserocr",
+    "got": "tesserocr",
+    "many": "tesserocr",
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 3,
+    "query": "Решить через OR-Tools CP-SAT целочисленную задачу",
+    "want": "ortools",
+    "got": "ortools",
+    "many": "ortools",
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 4,
+    "query": "Найти минимум стоимости с целочисленными переменными и линейными ограничениями",
+    "want": "ortools",
+    "got": "ortools",
+    "many": "ortools",
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 5,
+    "query": "Прочитать цифры через tesserocr",
+    "want": "tesserocr",
+    "got": "tesserocr",
+    "many": "tesserocr",
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 6,
+    "query": "Распознать скан через Tesseract",
+    "want": "tesserocr",
+    "got": "tesserocr",
+    "many": "tesserocr",
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 7,
+    "query": "Google OR-Tools для решения задачи с ограничениями",
+    "want": "ortools",
+    "got": "ortools",
+    "many": "ortools",
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 8,
+    "query": "Минимизировать стоимость c CP-SAT",
+    "want": "ortools",
+    "got": "ortools",
+    "many": "ortools",
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 9,
+    "query": "Скан с цифрами для Tesseract OCR",
+    "want": "tesserocr",
+    "got": "tesserocr",
+    "many": "tesserocr",
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 10,
+    "query": "Use Google OR-Tools to minimize an integer objective",
+    "want": "ortools",
+    "got": "ortools",
+    "many": "ortools",
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 11,
+    "query": "Extract scanned digits using Tesseract",
+    "want": "tesserocr",
+    "got": "tesserocr",
+    "many": "tesserocr",
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 12,
+    "query": "MILP with integer variables and constraints",
+    "want": "ortools",
+    "got": "ortools",
+    "many": "ortools",
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 13,
+    "query": "Прочитать скан без Tesseract",
+    "want": null,
+    "got": null,
+    "many": null,
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 14,
+    "query": "Найти целочисленный минимум без OR-Tools",
+    "want": null,
+    "got": null,
+    "many": null,
+    "suggestion": "scipy",
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 15,
+    "query": "OCR without Tesseract",
+    "want": null,
+    "got": null,
+    "many": null,
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 16,
+    "query": "CP-SAT without OR-Tools",
+    "want": null,
+    "got": null,
+    "many": null,
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 17,
+    "query": "Распознать скан без сторонних библиотек",
+    "want": null,
+    "got": null,
+    "many": null,
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 18,
+    "query": "Утилита CLI tesseract.exe, без обёрток",
+    "want": null,
+    "got": null,
+    "many": null,
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 19,
+    "query": "Проверить пакет tesseract.js",
+    "want": null,
+    "got": null,
+    "many": null,
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 20,
+    "query": "Решить через OR-Tools CP-SAT в Bun",
+    "want": null,
+    "got": null,
+    "many": null,
+    "suggestion": null,
+    "ok": true,
+    "language": "bun"
+   },
+   {
+    "id": 21,
+    "query": "Объясни, что такое OR-Tools без вызовов",
+    "want": null,
+    "got": null,
+    "many": null,
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 22,
+    "query": "Запросить паспорт установки у Tesseract.js",
+    "want": null,
+    "got": null,
+    "many": null,
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 23,
+    "query": "Найти целочисленный минимум функции на отрезке без программирования",
+    "want": null,
+    "got": null,
+    "many": null,
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   },
+   {
+    "id": 24,
+    "query": "Расшифровать текст журнала приёмки",
+    "want": null,
+    "got": null,
+    "many": null,
+    "suggestion": null,
+    "ok": true,
+    "language": "python"
+   }
+  ]
+ },
+ "executed": {
+  "samples": [
+   {
+    "id": 202,
+    "title": "Прочитать контрольную строку через Tesseract",
+    "backend": "tesseract 5.5.4",
+    "version": "2.13.0",
+    "observed": "47053",
+    "want": "47053",
+    "source": "8917ef67b04d2bc4d3450734e4bac8148fb5f00b5e17ef000d05dfe934feddda",
+    "waits": 1
+   },
+   {
+    "id": 215,
+    "title": "Определить точную целочисленную стоимость через CP-SAT",
+    "backend": "6.33.6",
+    "version": "9.15.6755",
+    "observed": [
+     8,
+     [
+      0,
+      4
+     ]
+    ],
+    "want": [
+     8,
+     [
+      0,
+      4
+     ]
+    ],
+    "source": "1ab33f48760c310d9c4c3b2aa0109b2c4cb87561b2d2b026dc89037c9bd6321f",
+    "waits": 1
+   }
+  ],
+  "ms": 15178.3,
+  "calls": 4,
+  "inventory": "edd6f3e3ac1b4429eb6144cf6648078b7d464a31a9e967ef2f35f675b114bf8e",
+  "engine": "native-342b014a43c61cbb",
+  "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+  "model": false,
+  "script": "726c4c5159e0f271b1af9dbb9868458e2147c91f55b127aedc60ff9f76bd0e88",
+  "tessdata": {
+   "ref": "87416418657359cb625c412a48b6e1d6d41c29bd",
+   "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/eng.traineddata",
+   "bytes": 4113088,
+   "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+  },
+  "wheels": [
+   {
+    "name": "absl-py",
+    "version": "2.3.1",
+    "sha256": "eeecf07f0c2a93ace0772c92e596ace6d3d3996c042b2128459aaae2a76de11d"
+   },
+   {
+    "name": "immutabledict",
+    "version": "4.2.2",
+    "sha256": "97c31d098a2c850e93a958badeef765e4736ed7942ec73e439facd764a3a7217"
+   },
+   {
+    "name": "ortools",
+    "version": "9.15.6755",
+    "sha256": "487796301fd9dad55f9cf21f9313c834697f74306d1a59f002e152862f8eb1b5"
+   },
+   {
+    "name": "protobuf",
+    "version": "6.33.6",
+    "sha256": "0cd27b587afca21b7cfa59a74dcbd48a50f0a6400cfb59391340ad729d91d326"
+   },
+   {
+    "name": "tesserocr",
+    "version": "2.13.0",
+    "sha256": "2659f0ebd5b203e976a738140e1f9ccb25bb22cb672aa6a6efb809ae348551fd"
+   }
+  ]
+ },
+ "transaction": [
+  {
+   "action": "start",
+   "version": "1.0.52",
+   "engine": "native-501bcf72ca456e41",
+   "config": "f7d3eef7bc601cb355ccf25f11601a0141046763ff61b77a6533ff4ce6735752",
+   "sourceHash": "a997dfa947dfe7dc7dc71db7bd2958e9548dbf0d0037e419921f20f0021c3f79",
+   "verified": 188,
+   "registered": 1
+  },
+  {
+   "action": "upgrade",
+   "version": "1.0.53",
+   "engine": "native-342b014a43c61cbb",
+   "config": "80c1052c3fd99e066a2bf458500faa1e5ec3598f8e06b416857dc6005edddaa0",
+   "sourceHash": "edd6f3e3ac1b4429eb6144cf6648078b7d464a31a9e967ef2f35f675b114bf8e",
+   "verified": 188,
+   "registered": 1
+  },
+  {
+   "action": "idempotence",
+   "version": "1.0.53",
+   "engine": "native-342b014a43c61cbb",
+   "config": "80c1052c3fd99e066a2bf458500faa1e5ec3598f8e06b416857dc6005edddaa0",
+   "sourceHash": "edd6f3e3ac1b4429eb6144cf6648078b7d464a31a9e967ef2f35f675b114bf8e",
+   "verified": 188,
+   "registered": 1
+  },
+  {
+   "action": "rollback",
+   "version": "1.0.52",
+   "engine": "native-501bcf72ca456e41",
+   "config": "f7d3eef7bc601cb355ccf25f11601a0141046763ff61b77a6533ff4ce6735752",
+   "sourceHash": "a997dfa947dfe7dc7dc71db7bd2958e9548dbf0d0037e419921f20f0021c3f79",
+   "verified": 188,
+   "registered": 1
+  },
+  {
+   "action": "candidate",
+   "version": "1.0.53",
+   "engine": "native-342b014a43c61cbb",
+   "config": "80c1052c3fd99e066a2bf458500faa1e5ec3598f8e06b416857dc6005edddaa0",
+   "sourceHash": "edd6f3e3ac1b4429eb6144cf6648078b7d464a31a9e967ef2f35f675b114bf8e",
+   "verified": 188,
+   "registered": 1
+  }
+ ],
+ "guide": {
+  "requests": [
+   {
+    "title": "Вычислить количество комплектов",
+    "language": "python",
+    "code_ref": "parts",
+    "code": "n = 0\nprint(42 // n)"
+   },
+   {
+    "title": "Пересчитать при двух деталях на комплект",
+    "edit": {
+     "ref": "parts",
+     "changes": [
+      {
+       "start": 1,
+       "end": 1,
+       "text": "n = 2"
+      }
+     ]
+    }
+   }
+  ],
+  "exception": "ZeroDivisionError",
+  "result": 21
+ },
+ "timing": {
+  "engines": [
+   "native-501bcf72ca456e41",
+   "native-342b014a43c61cbb"
+  ],
+  "versions": [
+   "1.0.52",
+   "1.0.53"
+  ],
+  "profile": "workspace-read-v1",
+  "model": false,
+  "pairs": 20,
+  "pilot": false,
+  "tasks": "840ecfb37be98b596bc9ad4f7919ee145b40348e87e5a09ded968c4b2906a10f",
+  "driver": "97373612942f402327203de2753fbc76e28d8b33c46e34455b18e8d41ecaf0d9",
+  "schema": 2,
+  "units": [
+   "ms",
+   "calls",
+   "request_bytes",
+   "response_bytes"
+  ],
+  "rows": [
+   {
+    "order": [
+     0,
+     1
+    ],
+    "measurements": {
+     "open": [
+      [
+       405.697,
+       1,
+       147,
+       1153
+      ],
+      [
+       399.152,
+       1,
+       147,
+       1153
+      ]
+     ],
+     "projects": [
+      [
+       572.121,
+       1,
+       870,
+       7195
+      ],
+      [
+       485.962,
+       1,
+       870,
+       7194
+      ]
+     ],
+     "common": [
+      [
+       10.389,
+       1,
+       342,
+       5338
+      ],
+      [
+       6.656,
+       1,
+       342,
+       5347
+      ]
+     ],
+     "python": [
+      [
+       26.386,
+       1,
+       145,
+       3899
+      ],
+      [
+       32.001,
+       1,
+       145,
+       3898
+      ]
+     ],
+     "node": [
+      [
+       13.552,
+       1,
+       152,
+       2815
+      ],
+      [
+       9.778,
+       1,
+       152,
+       2815
+      ]
+     ],
+     "powershell": [
+      [
+       30.634,
+       1,
+       165,
+       4034
+      ],
+      [
+       24.705,
+       1,
+       165,
+       4032
+      ]
+     ],
+     "bun": [
+      [
+       23.11,
+       1,
+       199,
+       5772
+      ],
+      [
+       16.297,
+       1,
+       199,
+       5774
+      ]
+     ],
+     "duplicates": [
+      [
+       24.85,
+       1,
+       2962,
+       6251
+      ],
+      [
+       26.791,
+       1,
+       2962,
+       6250
+      ]
+     ],
+     "diff": [
+      [
+       25.94,
+       1,
+       5725,
+       6343
+      ],
+      [
+       27.209,
+       1,
+       5725,
+       6342
+      ]
+     ],
+     "projects_first": [
+      [
+       1787.736,
+       1,
+       870,
+       5082
+      ],
+      [
+       784.375,
+       1,
+       870,
+       5083
+      ]
+     ]
+    }
+   },
+   {
+    "order": [
+     1,
+     0
+    ],
+    "measurements": {
+     "open": [
+      [
+       566.219,
+       1,
+       147,
+       1153
+      ],
+      [
+       652.506,
+       1,
+       147,
+       1153
+      ]
+     ],
+     "projects": [
+      [
+       621.707,
+       1,
+       870,
+       9027
+      ],
+      [
+       14.701,
+       1,
+       870,
+       9027
+      ]
+     ],
+     "common": [
+      [
+       3.194,
+       1,
+       342,
+       7170
+      ],
+      [
+       1.854,
+       1,
+       342,
+       7178
+      ]
+     ],
+     "python": [
+      [
+       18.656,
+       1,
+       145,
+       5731
+      ],
+      [
+       15.323,
+       1,
+       145,
+       5729
+      ]
+     ],
+     "node": [
+      [
+       8.647,
+       1,
+       152,
+       4647
+      ],
+      [
+       10.274,
+       1,
+       152,
+       4647
+      ]
+     ],
+     "powershell": [
+      [
+       26.097,
+       1,
+       165,
+       5866
+      ],
+      [
+       26.733,
+       1,
+       165,
+       5865
+      ]
+     ],
+     "bun": [
+      [
+       18.081,
+       1,
+       199,
+       7606
+      ],
+      [
+       18.011,
+       1,
+       199,
+       7606
+      ]
+     ],
+     "duplicates": [
+      [
+       12.839,
+       1,
+       2962,
+       8082
+      ],
+      [
+       17.496,
+       1,
+       2962,
+       8082
+      ]
+     ],
+     "diff": [
+      [
+       25.045,
+       1,
+       5725,
+       8174
+      ],
+      [
+       18.104,
+       1,
+       5725,
+       8172
+      ]
+     ],
+     "projects_first": [
+      [
+       1125.037,
+       1,
+       870,
+       5083
+      ],
+      [
+       1383.129,
+       1,
+       870,
+       5083
+      ]
+     ]
+    }
+   },
+   {
+    "order": [
+     0,
+     1
+    ],
+    "measurements": {
+     "open": [
+      [
+       379.227,
+       1,
+       147,
+       1152
+      ],
+      [
+       347.305,
+       1,
+       147,
+       1153
+      ]
+     ],
+     "projects": [
+      [
+       609.765,
+       1,
+       870,
+       10860
+      ],
+      [
+       11.745,
+       1,
+       870,
+       10859
+      ]
+     ],
+     "common": [
+      [
+       1.683,
+       1,
+       342,
+       9002
+      ],
+      [
+       1.364,
+       1,
+       342,
+       9010
+      ]
+     ],
+     "python": [
+      [
+       15.685,
+       1,
+       145,
+       7563
+      ],
+      [
+       16.358,
+       1,
+       145,
+       7561
+      ]
+     ],
+     "node": [
+      [
+       10.526,
+       1,
+       152,
+       6480
+      ],
+      [
+       10.046,
+       1,
+       152,
+       6479
+      ]
+     ],
+     "powershell": [
+      [
+       23.385,
+       1,
+       165,
+       7698
+      ],
+      [
+       19.794,
+       1,
+       165,
+       7696
+      ]
+     ],
+     "bun": [
+      [
+       22.324,
+       1,
+       199,
+       9438
+      ],
+      [
+       17.256,
+       1,
+       199,
+       9438
+      ]
+     ],
+     "duplicates": [
+      [
+       24.822,
+       1,
+       2962,
+       9914
+      ],
+      [
+       16.841,
+       1,
+       2962,
+       9912
+      ]
+     ],
+     "diff": [
+      [
+       23.715,
+       1,
+       5725,
+       10007
+      ],
+      [
+       21.859,
+       1,
+       5725,
+       10003
+      ]
+     ],
+     "projects_first": [
+      [
+       886.333,
+       1,
+       870,
+       5083
+      ],
+      [
+       624.692,
+       1,
+       870,
+       5082
+      ]
+     ]
+    }
+   },
+   {
+    "order": [
+     1,
+     0
+    ],
+    "measurements": {
+     "open": [
+      [
+       328.273,
+       1,
+       147,
+       1153
+      ],
+      [
+       305.208,
+       1,
+       147,
+       1153
+      ]
+     ],
+     "projects": [
+      [
+       633.472,
+       1,
+       870,
+       12692
+      ],
+      [
+       16.405,
+       1,
+       870,
+       12691
+      ]
+     ],
+     "common": [
+      [
+       1.858,
+       1,
+       342,
+       10834
+      ],
+      [
+       2.262,
+       1,
+       342,
+       10843
+      ]
+     ],
+     "python": [
+      [
+       18.216,
+       1,
+       145,
+       9395
+      ],
+      [
+       25.995,
+       1,
+       145,
+       9393
+      ]
+     ],
+     "node": [
+      [
+       9.437,
+       1,
+       152,
+       8311
+      ],
+      [
+       9.482,
+       1,
+       152,
+       8311
+      ]
+     ],
+     "powershell": [
+      [
+       33.16,
+       1,
+       165,
+       9530
+      ],
+      [
+       26.001,
+       1,
+       165,
+       9529
+      ]
+     ],
+     "bun": [
+      [
+       16.507,
+       1,
+       199,
+       11271
+      ],
+      [
+       16.978,
+       1,
+       199,
+       11269
+      ]
+     ],
+     "duplicates": [
+      [
+       15.246,
+       1,
+       2962,
+       11747
+      ],
+      [
+       17.951,
+       1,
+       2962,
+       11745
+      ]
+     ],
+     "diff": [
+      [
+       16.398,
+       1,
+       5725,
+       11838
+      ],
+      [
+       23.474,
+       1,
+       5725,
+       11837
+      ]
+     ],
+     "projects_first": [
+      [
+       919.84,
+       1,
+       870,
+       5083
+      ],
+      [
+       553.276,
+       1,
+       870,
+       5082
+      ]
+     ]
+    }
+   },
+   {
+    "order": [
+     0,
+     1
+    ],
+    "measurements": {
+     "open": [
+      [
+       359.574,
+       1,
+       147,
+       1153
+      ],
+      [
+       528.446,
+       1,
+       147,
+       1152
+      ]
+     ],
+     "projects": [
+      [
+       672.3,
+       1,
+       870,
+       14523
+      ],
+      [
+       19.212,
+       1,
+       870,
+       14523
+      ]
+     ],
+     "common": [
+      [
+       1.838,
+       1,
+       342,
+       12664
+      ],
+      [
+       1.651,
+       1,
+       342,
+       12675
+      ]
+     ],
+     "python": [
+      [
+       18.312,
+       1,
+       145,
+       11227
+      ],
+      [
+       25.115,
+       1,
+       145,
+       11226
+      ]
+     ],
+     "node": [
+      [
+       10.772,
+       1,
+       152,
+       10144
+      ],
+      [
+       13.405,
+       1,
+       152,
+       10143
+      ]
+     ],
+     "powershell": [
+      [
+       19.586,
+       1,
+       165,
+       11362
+      ],
+      [
+       29.651,
+       1,
+       165,
+       11361
+      ]
+     ],
+     "bun": [
+      [
+       16.007,
+       1,
+       199,
+       13103
+      ],
+      [
+       19.717,
+       1,
+       199,
+       13102
+      ]
+     ],
+     "duplicates": [
+      [
+       15.034,
+       1,
+       2962,
+       13578
+      ],
+      [
+       15.325,
+       1,
+       2962,
+       13578
+      ]
+     ],
+     "diff": [
+      [
+       16.482,
+       1,
+       5725,
+       13671
+      ],
+      [
+       17.721,
+       1,
+       5725,
+       13669
+      ]
+     ],
+     "projects_first": [
+      [
+       909.979,
+       1,
+       870,
+       5082
+      ],
+      [
+       749.803,
+       1,
+       870,
+       5083
+      ]
+     ]
+    }
+   },
+   {
+    "order": [
+     1,
+     0
+    ],
+    "measurements": {
+     "open": [
+      [
+       335.314,
+       1,
+       147,
+       1153
+      ],
+      [
+       438.856,
+       1,
+       147,
+       1153
+      ]
+     ],
+     "projects": [
+      [
+       677.894,
+       1,
+       870,
+       16356
+      ],
+      [
+       12.005,
+       1,
+       870,
+       16355
+      ]
+     ],
+     "common": [
+      [
+       2.535,
+       1,
+       342,
+       14498
+      ],
+      [
+       1.395,
+       1,
+       342,
+       14507
+      ]
+     ],
+     "python": [
+      [
+       17.556,
+       1,
+       145,
+       13059
+      ],
+      [
+       15.106,
+       1,
+       145,
+       13057
+      ]
+     ],
+     "node": [
+      [
+       10.351,
+       1,
+       152,
+       11975
+      ],
+      [
+       10.551,
+       1,
+       152,
+       11974
+      ]
+     ],
+     "powershell": [
+      [
+       26.573,
+       1,
+       165,
+       13194
+      ],
+      [
+       21.55,
+       1,
+       165,
+       13194
+      ]
+     ],
+     "bun": [
+      [
+       17.886,
+       1,
+       199,
+       14936
+      ],
+      [
+       16.709,
+       1,
+       199,
+       14934
+      ]
+     ],
+     "duplicates": [
+      [
+       19.206,
+       1,
+       2962,
+       15411
+      ],
+      [
+       14.656,
+       1,
+       2962,
+       15411
+      ]
+     ],
+     "diff": [
+      [
+       24.792,
+       1,
+       5725,
+       15504
+      ],
+      [
+       20.595,
+       1,
+       5725,
+       15503
+      ]
+     ],
+     "projects_first": [
+      [
+       1206.408,
+       1,
+       870,
+       5083
+      ],
+      [
+       774.901,
+       1,
+       870,
+       5082
+      ]
+     ]
+    }
+   },
+   {
+    "order": [
+     0,
+     1
+    ],
+    "measurements": {
+     "open": [
+      [
+       544.1,
+       1,
+       147,
+       1153
+      ],
+      [
+       624.774,
+       1,
+       147,
+       1153
+      ]
+     ],
+     "projects": [
+      [
+       758.387,
+       1,
+       870,
+       18189
+      ],
+      [
+       10.773,
+       1,
+       870,
+       18188
+      ]
+     ],
+     "common": [
+      [
+       2.367,
+       1,
+       342,
+       16331
+      ],
+      [
+       1.501,
+       1,
+       342,
+       16339
+      ]
+     ],
+     "python": [
+      [
+       14.947,
+       1,
+       145,
+       14892
+      ],
+      [
+       22.433,
+       1,
+       145,
+       14891
+      ]
+     ],
+     "node": [
+      [
+       10.96,
+       1,
+       152,
+       13809
+      ],
+      [
+       8.274,
+       1,
+       152,
+       13808
+      ]
+     ],
+     "powershell": [
+      [
+       26.026,
+       1,
+       165,
+       15027
+      ],
+      [
+       24.537,
+       1,
+       165,
+       15026
+      ]
+     ],
+     "bun": [
+      [
+       15.45,
+       1,
+       199,
+       16768
+      ],
+      [
+       17.991,
+       1,
+       199,
+       16767
+      ]
+     ],
+     "duplicates": [
+      [
+       17.385,
+       1,
+       2962,
+       17243
+      ],
+      [
+       14.41,
+       1,
+       2962,
+       17242
+      ]
+     ],
+     "diff": [
+      [
+       24.092,
+       1,
+       5725,
+       17333
+      ],
+      [
+       17.206,
+       1,
+       5725,
+       17335
+      ]
+     ],
+     "projects_first": [
+      [
+       1636.573,
+       1,
+       870,
+       5083
+      ],
+      [
+       732.922,
+       1,
+       870,
+       5082
+      ]
+     ]
+    }
+   },
+   {
+    "order": [
+     1,
+     0
+    ],
+    "measurements": {
+     "open": [
+      [
+       405.899,
+       1,
+       147,
+       1153
+      ],
+      [
+       364.559,
+       1,
+       147,
+       1153
+      ]
+     ],
+     "projects": [
+      [
+       642.474,
+       1,
+       870,
+       20020
+      ],
+      [
+       11.616,
+       1,
+       870,
+       20020
+      ]
+     ],
+     "common": [
+      [
+       1.754,
+       1,
+       342,
+       18163
+      ],
+      [
+       1.383,
+       1,
+       342,
+       18172
+      ]
+     ],
+     "python": [
+      [
+       15.166,
+       1,
+       145,
+       16724
+      ],
+      [
+       19.506,
+       1,
+       145,
+       16723
+      ]
+     ],
+     "node": [
+      [
+       9.974,
+       1,
+       152,
+       15639
+      ],
+      [
+       9.575,
+       1,
+       152,
+       15639
+      ]
+     ],
+     "powershell": [
+      [
+       31.532,
+       1,
+       165,
+       16859
+      ],
+      [
+       23.083,
+       1,
+       165,
+       16858
+      ]
+     ],
+     "bun": [
+      [
+       17.265,
+       1,
+       199,
+       18600
+      ],
+      [
+       17.878,
+       1,
+       199,
+       18599
+      ]
+     ],
+     "duplicates": [
+      [
+       14.623,
+       1,
+       2962,
+       19075
+      ],
+      [
+       15.179,
+       1,
+       2962,
+       19074
+      ]
+     ],
+     "diff": [
+      [
+       25.951,
+       1,
+       5725,
+       19167
+      ],
+      [
+       15.855,
+       1,
+       5725,
+       19167
+      ]
+     ],
+     "projects_first": [
+      [
+       1070.863,
+       1,
+       870,
+       5083
+      ],
+      [
+       662.786,
+       1,
+       870,
+       5083
+      ]
+     ]
+    }
+   },
+   {
+    "order": [
+     0,
+     1
+    ],
+    "measurements": {
+     "open": [
+      [
+       466.244,
+       1,
+       147,
+       1153
+      ],
+      [
+       615.123,
+       1,
+       147,
+       1153
+      ]
+     ],
+     "projects": [
+      [
+       725.087,
+       1,
+       870,
+       21853
+      ],
+      [
+       11.923,
+       1,
+       870,
+       21852
+      ]
+     ],
+     "common": [
+      [
+       2.385,
+       1,
+       342,
+       19994
+      ],
+      [
+       1.732,
+       1,
+       342,
+       20004
+      ]
+     ],
+     "python": [
+      [
+       16.822,
+       1,
+       145,
+       18556
+      ],
+      [
+       22.358,
+       1,
+       145,
+       18553
+      ]
+     ],
+     "node": [
+      [
+       10.312,
+       1,
+       152,
+       17472
+      ],
+      [
+       8.667,
+       1,
+       152,
+       17472
+      ]
+     ],
+     "powershell": [
+      [
+       22.36,
+       1,
+       165,
+       18691
+      ],
+      [
+       22.358,
+       1,
+       165,
+       18690
+      ]
+     ],
+     "bun": [
+      [
+       15.499,
+       1,
+       199,
+       20433
+      ],
+      [
+       14.904,
+       1,
+       199,
+       20432
+      ]
+     ],
+     "duplicates": [
+      [
+       15.508,
+       1,
+       2962,
+       20908
+      ],
+      [
+       16.817,
+       1,
+       2962,
+       20908
+      ]
+     ],
+     "diff": [
+      [
+       15.641,
+       1,
+       5725,
+       21000
+      ],
+      [
+       17.398,
+       1,
+       5725,
+       20999
+      ]
+     ],
+     "projects_first": [
+      [
+       2010.115,
+       1,
+       870,
+       5082
+      ],
+      [
+       1354.844,
+       1,
+       870,
+       5083
+      ]
+     ]
+    }
+   },
+   {
+    "order": [
+     1,
+     0
+    ],
+    "measurements": {
+     "open": [
+      [
+       783.577,
+       1,
+       147,
+       1152
+      ],
+      [
+       953.067,
+       1,
+       147,
+       1153
+      ]
+     ],
+     "projects": [
+      [
+       763.029,
+       1,
+       870,
+       23686
+      ],
+      [
+       10.902,
+       1,
+       870,
+       23685
+      ]
+     ],
+     "common": [
+      [
+       2.361,
+       1,
+       342,
+       21828
+      ],
+      [
+       1.781,
+       1,
+       342,
+       21837
+      ]
+     ],
+     "python": [
+      [
+       26.955,
+       1,
+       145,
+       20389
+      ],
+      [
+       22.878,
+       1,
+       145,
+       20387
+      ]
+     ],
+     "node": [
+      [
+       10.587,
+       1,
+       152,
+       19305
+      ],
+      [
+       9.011,
+       1,
+       152,
+       19305
+      ]
+     ],
+     "powershell": [
+      [
+       20.639,
+       1,
+       165,
+       20524
+      ],
+      [
+       24.726,
+       1,
+       165,
+       20522
+      ]
+     ],
+     "bun": [
+      [
+       17.955,
+       1,
+       199,
+       22266
+      ],
+      [
+       16.174,
+       1,
+       199,
+       22265
+      ]
+     ],
+     "duplicates": [
+      [
+       27.918,
+       1,
+       2962,
+       22741
+      ],
+      [
+       14.024,
+       1,
+       2962,
+       22740
+      ]
+     ],
+     "diff": [
+      [
+       26.395,
+       1,
+       5725,
+       22833
+      ],
+      [
+       25.21,
+       1,
+       5725,
+       22832
+      ]
+     ],
+     "projects_first": [
+      [
+       1140.586,
+       1,
+       870,
+       5082
+      ],
+      [
+       1911.801,
+       1,
+       870,
+       5083
+      ]
+     ]
+    }
+   },
+   {
+    "order": [
+     0,
+     1
+    ],
+    "measurements": {
+     "open": [
+      [
+       642.338,
+       1,
+       147,
+       1152
+      ],
+      [
+       471.533,
+       1,
+       147,
+       1153
+      ]
+     ],
+     "projects": [
+      [
+       686.845,
+       1,
+       870,
+       25518
+      ],
+      [
+       11.489,
+       1,
+       870,
+       25518
+      ]
+     ],
+     "common": [
+      [
+       3.097,
+       1,
+       342,
+       23661
+      ],
+      [
+       1.357,
+       1,
+       342,
+       23670
+      ]
+     ],
+     "python": [
+      [
+       19.769,
+       1,
+       145,
+       22222
+      ],
+      [
+       19.174,
+       1,
+       145,
+       22219
+      ]
+     ],
+     "node": [
+      [
+       10.157,
+       1,
+       152,
+       21137
+      ],
+      [
+       8.921,
+       1,
+       152,
+       21137
+      ]
+     ],
+     "powershell": [
+      [
+       19.829,
+       1,
+       165,
+       22357
+      ],
+      [
+       22.47,
+       1,
+       165,
+       22356
+      ]
+     ],
+     "bun": [
+      [
+       17.249,
+       1,
+       199,
+       24099
+      ],
+      [
+       15.868,
+       1,
+       199,
+       24098
+      ]
+     ],
+     "duplicates": [
+      [
+       12.939,
+       1,
+       2962,
+       24575
+      ],
+      [
+       15.818,
+       1,
+       2962,
+       24573
+      ]
+     ],
+     "diff": [
+      [
+       17.022,
+       1,
+       5725,
+       24666
+      ],
+      [
+       26.938,
+       1,
+       5725,
+       24665
+      ]
+     ],
+     "projects_first": [
+      [
+       1110.61,
+       1,
+       870,
+       5083
+      ],
+      [
+       1376.729,
+       1,
+       870,
+       5082
+      ]
+     ]
+    }
+   },
+   {
+    "order": [
+     1,
+     0
+    ],
+    "measurements": {
+     "open": [
+      [
+       1616.133,
+       1,
+       147,
+       1152
+      ],
+      [
+       1640.087,
+       1,
+       147,
+       1153
+      ]
+     ],
+     "projects": [
+      [
+       628.964,
+       1,
+       870,
+       27352
+      ],
+      [
+       13.09,
+       1,
+       870,
+       27351
+      ]
+     ],
+     "common": [
+      [
+       2.912,
+       1,
+       342,
+       25494
+      ],
+      [
+       2.796,
+       1,
+       342,
+       25503
+      ]
+     ],
+     "python": [
+      [
+       21.339,
+       1,
+       145,
+       24055
+      ],
+      [
+       17.572,
+       1,
+       145,
+       24054
+      ]
+     ],
+     "node": [
+      [
+       10.902,
+       1,
+       152,
+       22972
+      ],
+      [
+       10.965,
+       1,
+       152,
+       22971
+      ]
+     ],
+     "powershell": [
+      [
+       30.941,
+       1,
+       165,
+       24190
+      ],
+      [
+       25.147,
+       1,
+       165,
+       24189
+      ]
+     ],
+     "bun": [
+      [
+       19.226,
+       1,
+       199,
+       25931
+      ],
+      [
+       20.139,
+       1,
+       199,
+       25931
+      ]
+     ],
+     "duplicates": [
+      [
+       27.565,
+       1,
+       2962,
+       26408
+      ],
+      [
+       18.358,
+       1,
+       2962,
+       26407
+      ]
+     ],
+     "diff": [
+      [
+       24.484,
+       1,
+       5725,
+       26499
+      ],
+      [
+       16.492,
+       1,
+       5725,
+       26500
+      ]
+     ],
+     "projects_first": [
+      [
+       2294.392,
+       1,
+       870,
+       5083
+      ],
+      [
+       2992.722,
+       1,
+       870,
+       5083
+      ]
+     ]
+    }
+   },
+   {
+    "order": [
+     0,
+     1
+    ],
+    "measurements": {
+     "open": [
+      [
+       1979.772,
+       1,
+       147,
+       1152
+      ],
+      [
+       799.146,
+       1,
+       147,
+       1153
+      ]
+     ],
+     "projects": [
+      [
+       736.588,
+       1,
+       870,
+       29187
+      ],
+      [
+       14.014,
+       1,
+       870,
+       29186
+      ]
+     ],
+     "common": [
+      [
+       2.449,
+       1,
+       342,
+       27329
+      ],
+      [
+       1.807,
+       1,
+       342,
+       27338
+      ]
+     ],
+     "python": [
+      [
+       19.625,
+       1,
+       145,
+       25889
+      ],
+      [
+       26.446,
+       1,
+       145,
+       25889
+      ]
+     ],
+     "node": [
+      [
+       10.149,
+       1,
+       152,
+       24807
+      ],
+      [
+       11.575,
+       1,
+       152,
+       24806
+      ]
+     ],
+     "powershell": [
+      [
+       33.092,
+       1,
+       165,
+       26025
+      ],
+      [
+       23.425,
+       1,
+       165,
+       26024
+      ]
+     ],
+     "bun": [
+      [
+       20.778,
+       1,
+       199,
+       25969
+      ],
+      [
+       16.786,
+       1,
+       199,
+       25968
+      ]
+     ],
+     "duplicates": [
+      [
+       18.323,
+       1,
+       2962,
+       26445
+      ],
+      [
+       16.036,
+       1,
+       2962,
+       26444
+      ]
+     ],
+     "diff": [
+      [
+       24.528,
+       1,
+       5725,
+       26537
+      ],
+      [
+       17.239,
+       1,
+       5725,
+       26536
+      ]
+     ],
+     "projects_first": [
+      [
+       2024.628,
+       1,
+       870,
+       5083
+      ],
+      [
+       1660.562,
+       1,
+       870,
+       5082
+      ]
+     ]
+    }
+   },
+   {
+    "order": [
+     1,
+     0
+    ],
+    "measurements": {
+     "open": [
+      [
+       1120.629,
+       1,
+       147,
+       1153
+      ],
+      [
+       1029.844,
+       1,
+       147,
+       1153
+      ]
+     ],
+     "projects": [
+      [
+       724.716,
+       1,
+       870,
+       29221
+      ],
+      [
+       12.086,
+       1,
+       870,
+       29221
+      ]
+     ],
+     "common": [
+      [
+       2.519,
+       1,
+       342,
+       27364
+      ],
+      [
+       1.789,
+       1,
+       342,
+       27373
+      ]
+     ],
+     "python": [
+      [
+       18.926,
+       1,
+       145,
+       25925
+      ],
+      [
+       22.76,
+       1,
+       145,
+       25923
+      ]
+     ],
+     "node": [
+      [
+       11.219,
+       1,
+       152,
+       24841
+      ],
+      [
+       9.729,
+       1,
+       152,
+       24841
+      ]
+     ],
+     "powershell": [
+      [
+       30.678,
+       1,
+       165,
+       26059
+      ],
+      [
+       32.743,
+       1,
+       165,
+       26059
+      ]
+     ],
+     "bun": [
+      [
+       16.312,
+       1,
+       199,
+       27803
+      ],
+      [
+       16.287,
+       1,
+       199,
+       27803
+      ]
+     ],
+     "duplicates": [
+      [
+       24.117,
+       1,
+       2962,
+       28280
+      ],
+      [
+       16.925,
+       1,
+       2962,
+       28277
+      ]
+     ],
+     "diff": [
+      [
+       26.008,
+       1,
+       5725,
+       28371
+      ],
+      [
+       18.548,
+       1,
+       5725,
+       28370
+      ]
+     ],
+     "projects_first": [
+      [
+       1248.509,
+       1,
+       870,
+       5083
+      ],
+      [
+       3012.214,
+       1,
+       870,
+       5083
+      ]
+     ]
+    }
+   },
+   {
+    "order": [
+     0,
+     1
+    ],
+    "measurements": {
+     "open": [
+      [
+       366.219,
+       1,
+       147,
+       1152
+      ],
+      [
+       318.421,
+       1,
+       147,
+       1152
+      ]
+     ],
+     "projects": [
+      [
+       765.713,
+       1,
+       870,
+       31056
+      ],
+      [
+       42.868,
+       1,
+       870,
+       31056
+      ]
+     ],
+     "common": [
+      [
+       3.268,
+       1,
+       342,
+       29197
+      ],
+      [
+       3.405,
+       1,
+       342,
+       29208
+      ]
+     ],
+     "python": [
+      [
+       22.456,
+       1,
+       145,
+       27760
+      ],
+      [
+       28.986,
+       1,
+       145,
+       27759
+      ]
+     ],
+     "node": [
+      [
+       14.911,
+       1,
+       152,
+       26677
+      ],
+      [
+       15.293,
+       1,
+       152,
+       26676
+      ]
+     ],
+     "powershell": [
+      [
+       42.38,
+       1,
+       165,
+       27896
+      ],
+      [
+       30.203,
+       1,
+       165,
+       27894
+      ]
+     ],
+     "bun": [
+      [
+       23.092,
+       1,
+       199,
+       27862
+      ],
+      [
+       21.425,
+       1,
+       199,
+       27858
+      ]
+     ],
+     "duplicates": [
+      [
+       27.49,
+       1,
+       2962,
+       28339
+      ],
+      [
+       17.73,
+       1,
+       2962,
+       28335
+      ]
+     ],
+     "diff": [
+      [
+       33.405,
+       1,
+       5725,
+       28431
+      ],
+      [
+       25.122,
+       1,
+       5725,
+       28428
+      ]
+     ],
+     "projects_first": [
+      [
+       841.978,
+       1,
+       870,
+       5083
+      ],
+      [
+       655.897,
+       1,
+       870,
+       5082
+      ]
+     ]
+    }
+   },
+   {
+    "order": [
+     1,
+     0
+    ],
+    "measurements": {
+     "open": [
+      [
+       379.808,
+       1,
+       147,
+       1153
+      ],
+      [
+       336.736,
+       1,
+       147,
+       1153
+      ]
+     ],
+     "projects": [
+      [
+       748.918,
+       1,
+       870,
+       31114
+      ],
+      [
+       12.58,
+       1,
+       870,
+       31113
+      ]
+     ],
+     "common": [
+      [
+       1.933,
+       1,
+       342,
+       29258
+      ],
+      [
+       2.083,
+       1,
+       342,
+       29263
+      ]
+     ],
+     "python": [
+      [
+       16.844,
+       1,
+       145,
+       27819
+      ],
+      [
+       17.854,
+       1,
+       145,
+       27816
+      ]
+     ],
+     "node": [
+      [
+       10.449,
+       1,
+       152,
+       26736
+      ],
+      [
+       9.633,
+       1,
+       152,
+       26733
+      ]
+     ],
+     "powershell": [
+      [
+       36.911,
+       1,
+       165,
+       27954
+      ],
+      [
+       22.286,
+       1,
+       165,
+       27951
+      ]
+     ],
+     "bun": [
+      [
+       17.898,
+       1,
+       199,
+       27920
+      ],
+      [
+       18.015,
+       1,
+       199,
+       27916
+      ]
+     ],
+     "duplicates": [
+      [
+       23.086,
+       1,
+       2962,
+       28395
+      ],
+      [
+       24.222,
+       1,
+       2962,
+       28392
+      ]
+     ],
+     "diff": [
+      [
+       17.869,
+       1,
+       5725,
+       28487
+      ],
+      [
+       20.078,
+       1,
+       5725,
+       28484
+      ]
+     ],
+     "projects_first": [
+      [
+       1115.175,
+       1,
+       870,
+       5082
+      ],
+      [
+       619.862,
+       1,
+       870,
+       5083
+      ]
+     ]
+    }
+   },
+   {
+    "order": [
+     0,
+     1
+    ],
+    "measurements": {
+     "open": [
+      [
+       470.974,
+       1,
+       147,
+       1152
+      ],
+      [
+       929.823,
+       1,
+       147,
+       1152
+      ]
+     ],
+     "projects": [
+      [
+       871.648,
+       1,
+       870,
+       31173
+      ],
+      [
+       12.583,
+       1,
+       870,
+       31169
+      ]
+     ],
+     "common": [
+      [
+       2.729,
+       1,
+       342,
+       29315
+      ],
+      [
+       3.224,
+       1,
+       342,
+       29320
+      ]
+     ],
+     "python": [
+      [
+       28.94,
+       1,
+       145,
+       27876
+      ],
+      [
+       20.995,
+       1,
+       145,
+       27871
+      ]
+     ],
+     "node": [
+      [
+       11.255,
+       1,
+       152,
+       26793
+      ],
+      [
+       9.966,
+       1,
+       152,
+       26788
+      ]
+     ],
+     "powershell": [
+      [
+       25.07,
+       1,
+       165,
+       28011
+      ],
+      [
+       33.757,
+       1,
+       165,
+       28007
+      ]
+     ],
+     "bun": [
+      [
+       20.021,
+       1,
+       199,
+       27976
+      ],
+      [
+       18.808,
+       1,
+       199,
+       27972
+      ]
+     ],
+     "duplicates": [
+      [
+       24.907,
+       1,
+       2962,
+       28452
+      ],
+      [
+       19.922,
+       1,
+       2962,
+       28447
+      ]
+     ],
+     "diff": [
+      [
+       23.019,
+       1,
+       5725,
+       28544
+      ],
+      [
+       19.636,
+       1,
+       5725,
+       28540
+      ]
+     ],
+     "projects_first": [
+      [
+       1738.284,
+       1,
+       870,
+       5083
+      ],
+      [
+       2374.666,
+       1,
+       870,
+       5083
+      ]
+     ]
+    }
+   },
+   {
+    "order": [
+     1,
+     0
+    ],
+    "measurements": {
+     "open": [
+      [
+       324.555,
+       1,
+       147,
+       1152
+      ],
+      [
+       954.521,
+       1,
+       147,
+       1152
+      ]
+     ],
+     "projects": [
+      [
+       641.811,
+       1,
+       870,
+       31229
+      ],
+      [
+       14.012,
+       1,
+       870,
+       31225
+      ]
+     ],
+     "common": [
+      [
+       1.977,
+       1,
+       342,
+       29371
+      ],
+      [
+       2.284,
+       1,
+       342,
+       29377
+      ]
+     ],
+     "python": [
+      [
+       17.78,
+       1,
+       145,
+       27932
+      ],
+      [
+       18.406,
+       1,
+       145,
+       27928
+      ]
+     ],
+     "node": [
+      [
+       10.417,
+       1,
+       152,
+       26849
+      ],
+      [
+       15.556,
+       1,
+       152,
+       26845
+      ]
+     ],
+     "powershell": [
+      [
+       20.413,
+       1,
+       165,
+       28066
+      ],
+      [
+       21.815,
+       1,
+       165,
+       28063
+      ]
+     ],
+     "bun": [
+      [
+       17.258,
+       1,
+       199,
+       28032
+      ],
+      [
+       17.304,
+       1,
+       199,
+       28028
+      ]
+     ],
+     "duplicates": [
+      [
+       16.947,
+       1,
+       2962,
+       28508
+      ],
+      [
+       21.826,
+       1,
+       2962,
+       28503
+      ]
+     ],
+     "diff": [
+      [
+       26.555,
+       1,
+       5725,
+       28600
+      ],
+      [
+       16.198,
+       1,
+       5725,
+       28596
+      ]
+     ],
+     "projects_first": [
+      [
+       959.917,
+       1,
+       870,
+       5083
+      ],
+      [
+       708.404,
+       1,
+       870,
+       5083
+      ]
+     ]
+    }
+   },
+   {
+    "order": [
+     0,
+     1
+    ],
+    "measurements": {
+     "open": [
+      [
+       343.873,
+       1,
+       147,
+       1153
+      ],
+      [
+       351.773,
+       1,
+       147,
+       1153
+      ]
+     ],
+     "projects": [
+      [
+       710.332,
+       1,
+       870,
+       31285
+      ],
+      [
+       9.724,
+       1,
+       870,
+       31281
+      ]
+     ],
+     "common": [
+      [
+       1.928,
+       1,
+       342,
+       29427
+      ],
+      [
+       2.774,
+       1,
+       342,
+       29433
+      ]
+     ],
+     "python": [
+      [
+       19.68,
+       1,
+       145,
+       27988
+      ],
+      [
+       23.766,
+       1,
+       145,
+       27983
+      ]
+     ],
+     "node": [
+      [
+       8.751,
+       1,
+       152,
+       26905
+      ],
+      [
+       11.276,
+       1,
+       152,
+       26901
+      ]
+     ],
+     "powershell": [
+      [
+       21.325,
+       1,
+       165,
+       28123
+      ],
+      [
+       33.555,
+       1,
+       165,
+       28119
+      ]
+     ],
+     "bun": [
+      [
+       16.162,
+       1,
+       199,
+       28088
+      ],
+      [
+       16.05,
+       1,
+       199,
+       28084
+      ]
+     ],
+     "duplicates": [
+      [
+       16.583,
+       1,
+       2962,
+       28564
+      ],
+      [
+       13.385,
+       1,
+       2962,
+       28558
+      ]
+     ],
+     "diff": [
+      [
+       28.448,
+       1,
+       5725,
+       28656
+      ],
+      [
+       24.953,
+       1,
+       5725,
+       28652
+      ]
+     ],
+     "projects_first": [
+      [
+       814.629,
+       1,
+       870,
+       5083
+      ],
+      [
+       723.567,
+       1,
+       870,
+       5083
+      ]
+     ]
+    }
+   },
+   {
+    "order": [
+     1,
+     0
+    ],
+    "measurements": {
+     "open": [
+      [
+       359.75,
+       1,
+       147,
+       1153
+      ],
+      [
+       414.183,
+       1,
+       147,
+       1153
+      ]
+     ],
+     "projects": [
+      [
+       657.015,
+       1,
+       870,
+       31341
+      ],
+      [
+       10.872,
+       1,
+       870,
+       31336
+      ]
+     ],
+     "common": [
+      [
+       2.218,
+       1,
+       342,
+       29483
+      ],
+      [
+       1.64,
+       1,
+       342,
+       29489
+      ]
+     ],
+     "python": [
+      [
+       26.927,
+       1,
+       145,
+       28044
+      ],
+      [
+       22.455,
+       1,
+       145,
+       28039
+      ]
+     ],
+     "node": [
+      [
+       9.823,
+       1,
+       152,
+       26961
+      ],
+      [
+       9.42,
+       1,
+       152,
+       26957
+      ]
+     ],
+     "powershell": [
+      [
+       24.185,
+       1,
+       165,
+       28179
+      ],
+      [
+       20.112,
+       1,
+       165,
+       28175
+      ]
+     ],
+     "bun": [
+      [
+       18.522,
+       1,
+       199,
+       28144
+      ],
+      [
+       15.306,
+       1,
+       199,
+       28140
+      ]
+     ],
+     "duplicates": [
+      [
+       24.962,
+       1,
+       2962,
+       28618
+      ],
+      [
+       13.842,
+       1,
+       2962,
+       28615
+      ]
+     ],
+     "diff": [
+      [
+       24.969,
+       1,
+       5725,
+       28711
+      ],
+      [
+       16.139,
+       1,
+       5725,
+       28707
+      ]
+     ],
+     "projects_first": [
+      [
+       818.83,
+       1,
+       870,
+       5083
+      ],
+      [
+       718.364,
+       1,
+       870,
+       5083
+      ]
+     ]
+    }
+   }
+  ],
+  "statistics": {
+   "open": {
+    "median": [
+     405.798,
+     499.99
+    ],
+    "p90": [
+     1120.629,
+     954.521
+    ],
+    "improvement": -23.21,
+    "paired95": [
+     -63.23,
+     4.01
+    ],
+    "calls": [
+     1,
+     1
+    ],
+    "requestBytes": [
+     147,
+     147
+    ],
+    "responseBytes": [
+     1153,
+     1153
+    ],
+    "p90Change": -14.82,
+    "win": false
+   },
+   "projects": {
+    "median": [
+     682.37,
+     12.333
+    ],
+    "p90": [
+     763.029,
+     19.212
+    ],
+    "improvement": 98.19,
+    "paired95": [
+     97.89,
+     98.36
+    ],
+    "calls": [
+     1,
+     1
+    ],
+    "requestBytes": [
+     870,
+     870
+    ],
+    "responseBytes": [
+     24602,
+     24601
+    ],
+    "p90Change": -97.48,
+    "win": true
+   },
+   "common": {
+    "median": [
+     2.376,
+     1.798
+    ],
+    "p90": [
+     3.194,
+     3.224
+    ],
+    "improvement": 24.33,
+    "paired95": [
+     -2.91,
+     32.31
+    ],
+    "calls": [
+     1,
+     1
+    ],
+    "requestBytes": [
+     342,
+     342
+    ],
+    "responseBytes": [
+     22744,
+     22753
+    ],
+    "p90Change": 0.94,
+    "win": false
+   },
+   "python": {
+    "median": [
+     18.791,
+     22.395
+    ],
+    "p90": [
+     26.927,
+     26.446
+    ],
+    "improvement": -19.18,
+    "paired95": [
+     -26.55,
+     1.33
+    ],
+    "calls": [
+     1,
+     1
+    ],
+    "requestBytes": [
+     145,
+     145
+    ],
+    "responseBytes": [
+     21305,
+     21303
+    ],
+    "p90Change": -1.79,
+    "win": false
+   },
+   "node": {
+    "median": [
+     10.433,
+     9.872
+    ],
+    "p90": [
+     11.255,
+     13.405
+    ],
+    "improvement": 5.38,
+    "paired95": [
+     -3.27,
+     9.77
+    ],
+    "calls": [
+     1,
+     1
+    ],
+    "requestBytes": [
+     152,
+     152
+    ],
+    "responseBytes": [
+     20221,
+     20221
+    ],
+    "p90Change": 19.1,
+    "win": false
+   },
+   "powershell": {
+    "median": [
+     26.062,
+     24.621
+    ],
+    "p90": [
+     33.16,
+     32.743
+    ],
+    "improvement": 5.53,
+    "paired95": [
+     -8.1,
+     23.23
+    ],
+    "calls": [
+     1,
+     1
+    ],
+    "requestBytes": [
+     165,
+     165
+    ],
+    "responseBytes": [
+     21440,
+     21439
+    ],
+    "p90Change": -1.26,
+    "win": false
+   },
+   "bun": {
+    "median": [
+     17.892,
+     17.117
+    ],
+    "p90": [
+     22.324,
+     19.717
+    ],
+    "improvement": 4.33,
+    "paired95": [
+     -3.59,
+     10.05
+    ],
+    "calls": [
+     1,
+     1
+    ],
+    "requestBytes": [
+     199,
+     199
+    ],
+    "responseBytes": [
+     23182,
+     23181
+    ],
+    "p90Change": -11.68,
+    "win": false
+   },
+   "duplicates": {
+    "median": [
+     18.764,
+     16.829
+    ],
+    "p90": [
+     27.49,
+     21.826
+    ],
+    "improvement": 10.31,
+    "paired95": [
+     -4.58,
+     32.69
+    ],
+    "calls": [
+     1,
+     1
+    ],
+    "requestBytes": [
+     2962,
+     2962
+    ],
+    "responseBytes": [
+     23658,
+     23656
+    ],
+    "p90Change": -20.6,
+    "win": false
+   },
+   "diff": {
+    "median": [
+     24.66,
+     19.092
+    ],
+    "p90": [
+     26.555,
+     25.21
+    ],
+    "improvement": 22.58,
+    "paired95": [
+     7.55,
+     30.32
+    ],
+    "calls": [
+     1,
+     1
+    ],
+    "requestBytes": [
+     5725,
+     5725
+    ],
+    "responseBytes": [
+     23749,
+     23748
+    ],
+    "p90Change": -5.06,
+    "win": true
+   },
+   "projects_first": {
+    "median": [
+     1120.106,
+     762.352
+    ],
+    "p90": [
+     2010.115,
+     2374.666
+    ],
+    "improvement": 31.94,
+    "paired95": [
+     -22.37,
+     39.62
+    ],
+    "calls": [
+     1,
+     1
+    ],
+    "requestBytes": [
+     870,
+     870
+    ],
+    "responseBytes": [
+     5083,
+     5083
+    ],
+    "p90Change": 18.14,
+    "win": false
+   }
+  }
+ },
+ "phases": {
+  "engine": "native-342b014a43c61cbb",
+  "inventory": "edd6f3e3ac1b4429eb6144cf6648078b7d464a31a9e967ef2f35f675b114bf8e",
+  "profile": "workspace-read-v1",
+  "versions": [
+   "1.0.52",
+   "1.0.53"
+  ],
+  "model": false,
+  "library": "7.2.2",
+  "baseline": "a997dfa947dfe7dc7dc71db7bd2958e9548dbf0d0037e419921f20f0021c3f79",
+  "samples": [
+   [
+    {
+     "arm": 0,
+     "handshake": 430.062,
+     "lookup": 112.527,
+     "total": 542.589,
+     "cpu": 312.5,
+     "busy": 98.2,
+     "marks": {
+      "start_ms": 110.1,
+      "packages_ms": 65.44,
+      "desktop_ms": 72.45,
+      "assets_ms": 75.6,
+      "primary_ms": 89.35,
+      "bridge_ms": 175.53,
+      "connected_ms": 226.41
+     },
+     "node": {
+      "first": 916.731,
+      "warm": [
+       11.111,
+       11.646,
+       12.034
+      ],
+      "inside": [
+       10.43,
+       10.96,
+       11.41
+      ]
+     },
+     "python": {
+      "first": 766.46,
+      "warm": [
+       25.064,
+       21.762,
+       19.442
+      ],
+      "inside": [
+       24.19,
+       21.05,
+       18.53
+      ]
+     }
+    },
+    {
+     "arm": 1,
+     "handshake": 381.903,
+     "lookup": 49.447,
+     "total": 431.35,
+     "cpu": 265.625,
+     "busy": 98.2,
+     "marks": {
+      "start_ms": 74.48,
+      "packages_ms": 104.61,
+      "desktop_ms": 105.14,
+      "assets_ms": 107.27,
+      "primary_ms": 123.11,
+      "bridge_ms": 124.37,
+      "connected_ms": 228.44
+     },
+     "node": {
+      "first": 970.318,
+      "warm": [
+       17.804,
+       16.189,
+       11.616
+      ],
+      "inside": [
+       16.07,
+       15.34,
+       10.85
+      ]
+     },
+     "python": {
+      "first": 1025.303,
+      "warm": [
+       25.848,
+       21.152,
+       20.54
+      ],
+      "inside": [
+       25.16,
+       20.53,
+       19.44
+      ]
+     }
+    }
+   ],
+   [
+    {
+     "arm": 1,
+     "handshake": 302.648,
+     "lookup": 41.288,
+     "total": 343.937,
+     "cpu": 343.75,
+     "busy": 87.2,
+     "marks": {
+      "start_ms": 53.47,
+      "packages_ms": 89.58,
+      "desktop_ms": 90.16,
+      "assets_ms": 92.97,
+      "primary_ms": 105.51,
+      "bridge_ms": 107.6,
+      "connected_ms": 177.13
+     },
+     "node": {
+      "first": 760.313,
+      "warm": [
+       12.265,
+       12.387,
+       12.024
+      ],
+      "inside": [
+       11.58,
+       11.6,
+       11.41
+      ]
+     },
+     "python": {
+      "first": 959.931,
+      "warm": [
+       25.512,
+       24.575,
+       25.474
+      ],
+      "inside": [
+       24.02,
+       23.92,
+       24.3
+      ]
+     }
+    },
+    {
+     "arm": 0,
+     "handshake": 547.008,
+     "lookup": 109.006,
+     "total": 656.015,
+     "cpu": 343.75,
+     "busy": 100.0,
+     "marks": {
+      "start_ms": 95.44,
+      "packages_ms": 83.05,
+      "desktop_ms": 183.35,
+      "assets_ms": 189.11,
+      "primary_ms": 203.32,
+      "bridge_ms": 310.72,
+      "connected_ms": 354.15
+     },
+     "node": {
+      "first": 826.11,
+      "warm": [
+       13.433,
+       13.652,
+       12.53
+      ],
+      "inside": [
+       12.6,
+       12.93,
+       11.76
+      ]
+     },
+     "python": {
+      "first": 825.938,
+      "warm": [
+       22.7,
+       18.546,
+       17.712
+      ],
+      "inside": [
+       22.05,
+       17.91,
+       16.83
+      ]
+     }
+    }
+   ],
+   [
+    {
+     "arm": 0,
+     "handshake": 244.373,
+     "lookup": 53.12,
+     "total": 297.493,
+     "cpu": 281.25,
+     "busy": 76.7,
+     "marks": {
+      "start_ms": 52.37,
+      "packages_ms": 51.37,
+      "desktop_ms": 51.78,
+      "assets_ms": 53.79,
+      "primary_ms": 65.77,
+      "bridge_ms": 127.45,
+      "connected_ms": 134.88
+     },
+     "node": {
+      "first": 480.031,
+      "warm": [
+       13.107,
+       11.324,
+       11.994
+      ],
+      "inside": [
+       12.45,
+       10.61,
+       11.12
+      ]
+     },
+     "python": {
+      "first": 643.02,
+      "warm": [
+       21.873,
+       17.147,
+       17.231
+      ],
+      "inside": [
+       21.33,
+       16.45,
+       16.65
+      ]
+     }
+    },
+    {
+     "arm": 1,
+     "handshake": 849.784,
+     "lookup": 128.502,
+     "total": 978.286,
+     "cpu": 328.125,
+     "busy": 100.0,
+     "marks": {
+      "start_ms": 143.23,
+      "packages_ms": 222.18,
+      "desktop_ms": 222.36,
+      "assets_ms": 241.15,
+      "primary_ms": 274.1,
+      "bridge_ms": 275.26,
+      "connected_ms": 460.25
+     },
+     "node": {
+      "first": 1138.344,
+      "warm": [
+       20.354,
+       17.528,
+       25.598
+      ],
+      "inside": [
+       18.47,
+       16.74,
+       24.93
+      ]
+     },
+     "python": {
+      "first": 1071.877,
+      "warm": [
+       19.283,
+       18.395,
+       20.026
+      ],
+      "inside": [
+       18.65,
+       17.57,
+       18.98
+      ]
+     }
+    }
+   ],
+   [
+    {
+     "arm": 1,
+     "handshake": 371.213,
+     "lookup": 46.514,
+     "total": 417.727,
+     "cpu": 234.375,
+     "busy": 94.9,
+     "marks": {
+      "start_ms": 69.93,
+      "packages_ms": 105.82,
+      "desktop_ms": 106.24,
+      "assets_ms": 108.32,
+      "primary_ms": 121.32,
+      "bridge_ms": 122.37,
+      "connected_ms": 197.33
+     },
+     "node": {
+      "first": 609.45,
+      "warm": [
+       11.034,
+       11.294,
+       13.489
+      ],
+      "inside": [
+       10.35,
+       10.59,
+       12.41
+      ]
+     },
+     "python": {
+      "first": 722.629,
+      "warm": [
+       19.864,
+       18.649,
+       17.215
+      ],
+      "inside": [
+       19.19,
+       18.02,
+       16.56
+      ]
+     }
+    },
+    {
+     "arm": 0,
+     "handshake": 287.004,
+     "lookup": 54.703,
+     "total": 341.707,
+     "cpu": 265.625,
+     "busy": 87.2,
+     "marks": {
+      "start_ms": 70.68,
+      "packages_ms": 53.91,
+      "desktop_ms": 55.38,
+      "assets_ms": 59.07,
+      "primary_ms": 70.17,
+      "bridge_ms": 131.65,
+      "connected_ms": 140.48
+     },
+     "node": {
+      "first": 489.817,
+      "warm": [
+       11.431,
+       10.839,
+       11.912
+      ],
+      "inside": [
+       10.34,
+       9.9,
+       11.27
+      ]
+     },
+     "python": {
+      "first": 857.594,
+      "warm": [
+       18.328,
+       16.948,
+       18.153
+      ],
+      "inside": [
+       17.69,
+       16.37,
+       17.46
+      ]
+     }
+    }
+   ]
+  ]
+ }
+}

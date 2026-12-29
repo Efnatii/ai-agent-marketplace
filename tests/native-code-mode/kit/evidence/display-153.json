@@ -1,0 +1,1154 @@
+{
+ "inventory": "43b512a6aaa4af2722d9adecc72ec73f5173bee2cc3e453a5dd2d2b2921e3a31",
+ "samples": [
+  {
+   "id": "T01",
+   "language": "python",
+   "input": "items=85;pages=(items+41)//42;print(pages)",
+   "text": "items = 85;\npages = (items + 41) // 42;\nprint(pages)",
+   "checks": {
+    "chars": true,
+    "literal": true,
+    "report": true,
+    "lines": true,
+    "marker": true,
+    "width": true
+   },
+   "bad": [],
+   "previous": false,
+   "passed": true
+  },
+  {
+   "id": "T02",
+   "language": "python",
+   "input": "total=135;total//=7;print(total)",
+   "text": "total = 135;\ntotal //= 7;\nprint(total)",
+   "checks": {
+    "chars": true,
+    "literal": true,
+    "report": true,
+    "lines": true,
+    "marker": true,
+    "width": true
+   },
+   "bad": [],
+   "previous": true,
+   "passed": true
+  },
+  {
+   "id": "T03",
+   "language": "python",
+   "input": "scale=1.e-6;print(scale)",
+   "text": "scale = 1.e-6;\nprint(scale)",
+   "checks": {
+    "chars": true,
+    "literal": true,
+    "report": true,
+    "lines": true,
+    "marker": true,
+    "width": true
+   },
+   "bad": [],
+   "previous": false,
+   "passed": true
+  },
+  {
+   "id": "T04",
+   "language": "python",
+   "input": "dist=2.E+7j;print(dist)",
+   "text": "dist = 2.E+7j;\nprint(dist)",
+   "checks": {
+    "chars": true,
+    "literal": true,
+    "report": true,
+    "lines": true,
+    "marker": true,
+    "width": true
+   },
+   "bad": [],
+   "previous": false,
+   "passed": true
+  },
+  {
+   "id": "T05",
+   "language": "python",
+   "input": "def n(x):\n if x>0:return (x-1)//4\n return 0\nprint(n(3))",
+   "text": "def n(x):\n    if x > 0:\n        return (x - 1) // 4\n    return 0\nprint(n(3))",
+   "checks": {
+    "chars": true,
+    "literal": true,
+    "report": true,
+    "lines": true,
+    "marker": true,
+    "width": true
+   },
+   "bad": [],
+   "previous": false,
+   "passed": true
+  },
+  {
+   "id": "T06",
+   "language": "python",
+   "input": "import pathlib as p\nq=p.Path(\"C:/work/sources\")/\"run.py\";print(str(q))",
+   "text": "import pathlib as p\nq = p.Path(\"C:/work/sources\") / \"run.py\";\nprint(str(q))",
+   "checks": {
+    "chars": true,
+    "literal": true,
+    "report": true,
+    "lines": true,
+    "marker": true,
+    "width": true
+   },
+   "bad": [],
+   "previous": true,
+   "passed": true
+  },
+  {
+   "id": "T07",
+   "language": "python",
+   "input": "s=\"phase; //    tag\";t=f\"{5//2:03d}\";print(s,t) # keep //",
+   "text": "s = \"phase; //    tag\";\nt = f\"{5//2:03d}\";\nprint(s, t) # keep //",
+   "checks": {
+    "chars": true,
+    "literal": true,
+    "report": true,
+    "lines": true,
+    "marker": true,
+    "width": true
+   },
+   "bad": [],
+   "previous": true,
+   "passed": true
+  },
+  {
+   "id": "T08",
+   "language": "python",
+   "input": "values=[(number,number**2,number//4) for number in range(3,144) if number%3==0 and number**2>45 and (number+2)%7!=0 and number%12!=8]",
+   "text": "values = [\n    (number, number**2, number // 4)\n    for number in range(3, 144)\n    if number % 3 == 0\n    and number**2 > 45\n    and (number + 2) % 7 != 0\n    and number % 12 != 8\n]",
+   "checks": {
+    "chars": true,
+    "literal": true,
+    "report": true,
+    "lines": true,
+    "marker": true,
+    "width": true
+   },
+   "bad": [],
+   "previous": false,
+   "passed": true
+  },
+  {
+   "id": "T09",
+   "language": "python",
+   "input": "cost=882;fee=cost//2 if cost>150 else cost//3;print(fee)",
+   "text": "cost = 882;\nfee = cost // 2 if cost > 150 else cost // 3;\nprint(fee)",
+   "checks": {
+    "chars": true,
+    "literal": true,
+    "report": true,
+    "lines": true,
+    "marker": true,
+    "width": true
+   },
+   "bad": [],
+   "previous": false,
+   "passed": true
+  },
+  {
+   "id": "T10",
+   "language": "python",
+   "input": "def f(x):\r\n if x:\r\n  return x//2\r\n return 0\r\n",
+   "text": "def f(x):\r\n    if x:\r\n        return x // 2\r\n    return 0\r\n",
+   "checks": {
+    "chars": true,
+    "literal": true,
+    "report": true,
+    "lines": true,
+    "marker": true,
+    "width": true
+   },
+   "bad": [],
+   "previous": false,
+   "passed": true
+  },
+  {
+   "id": "T11",
+   "language": "python",
+   "input": "x=\"\"\"a  / /  b\n c,d\"\"\";print(x)",
+   "text": "x=\"\"\"a  / /  b\n c,d\"\"\";print(x)",
+   "checks": {
+    "chars": true,
+    "literal": true,
+    "report": true,
+    "lines": true,
+    "marker": true,
+    "width": true
+   },
+   "bad": [],
+   "previous": true,
+   "passed": true
+  },
+  {
+   "id": "T12",
+   "language": "python",
+   "input": "n=5;print([n//i for i in (1,2,4)])",
+   "text": "n = 5;\nprint([n // i for i in (1, 2, 4)])",
+   "checks": {
+    "chars": true,
+    "literal": true,
+    "report": true,
+    "lines": true,
+    "marker": true,
+    "width": true
+   },
+   "bad": [],
+   "previous": false,
+   "passed": true
+  },
+  {
+   "id": "T13",
+   "language": "python",
+   "input": "print(1.e-4 + 1E-2 + .4E+2)",
+   "text": "print(1.e-4 + 1E-2 + .4E+2)",
+   "checks": {
+    "chars": true,
+    "literal": true,
+    "report": true,
+    "lines": true,
+    "marker": true,
+    "width": true
+   },
+   "bad": [],
+   "previous": false,
+   "passed": true
+  },
+  {
+   "id": "T14",
+   "language": "python",
+   "input": "step=2;seq=list(range(5));print(seq[::step])",
+   "text": "step = 2;\nseq = list(range(5));\nprint(seq[::step])",
+   "checks": {
+    "chars": true,
+    "literal": true,
+    "report": true,
+    "lines": true,
+    "marker": true,
+    "width": true
+   },
+   "bad": [],
+   "previous": true,
+   "passed": true
+  },
+  {
+   "id": "T15",
+   "language": "python",
+   "input": "x=3;print(f\"{x=}\",f\"{x//2}\",x//2)",
+   "text": "x = 3;\nprint(f\"{x=}\", f\"{x//2}\", x // 2)",
+   "checks": {
+    "chars": true,
+    "literal": true,
+    "report": true,
+    "lines": true,
+    "marker": true,
+    "width": true
+   },
+   "bad": [],
+   "previous": false,
+   "passed": true
+  },
+  {
+   "id": "T16",
+   "language": "javascript",
+   "input": "const q=prices.reduce((a,b)=>a+b,0)/2;console.log(q);",
+   "text": "const q = prices.reduce((a, b) => a + b, 0) / 2;\nconsole.log(q);",
+   "checks": {
+    "chars": true,
+    "literal": true,
+    "report": true,
+    "lines": true,
+    "marker": true,
+    "width": true,
+    "ast": true
+   },
+   "bad": [],
+   "previous": false,
+   "passed": true
+  },
+  {
+   "id": "T17",
+   "language": "javascript",
+   "input": "const k=1.e-4;const a=.33e-7;console.log(k+a)",
+   "text": "const k = 1.e-4;\nconst a = .33e-7;\nconsole.log(k + a)",
+   "checks": {
+    "chars": true,
+    "literal": true,
+    "report": true,
+    "lines": true,
+    "marker": true,
+    "width": true,
+    "ast": true
+   },
+   "bad": [],
+   "previous": false,
+   "passed": true
+  },
+  {
+   "id": "T18",
+   "language": "javascript",
+   "input": "const rx=/[/;]{2,}/g;console.log(rx.test(\"//\"))",
+   "text": "const rx = /[/;]{2,}/g;\nconsole.log(rx.test(\"//\"))",
+   "checks": {
+    "chars": true,
+    "literal": true,
+    "report": true,
+    "lines": true,
+    "marker": true,
+    "width": true,
+    "ast": true
+   },
+   "bad": [],
+   "previous": true,
+   "passed": true
+  },
+  {
+   "id": "T19",
+   "language": "javascript",
+   "input": "const report={source:\"a,b;{ }\",value:Math.round(42),flags:[\"A\",\"B\"]};if(report.value>2){console.log(report)}",
+   "text": "const report = {source: \"a,b;{ }\", value: Math.round(42), flags: [\"A\", \"B\"]};\nif (report.value > 2) {\n  console.log(report)\n}",
+   "checks": {
+    "chars": true,
+    "literal": true,
+    "report": true,
+    "lines": true,
+    "marker": true,
+    "width": true,
+    "ast": true
+   },
+   "bad": [],
+   "previous": true,
+   "passed": true
+  },
+  {
+   "id": "T20",
+   "language": "javascript",
+   "input": "const d=new Date();const ratio=d.valueOf()/1000;console.log(ratio)",
+   "text": "const d = new Date();\nconst ratio = d.valueOf() / 1000;\nconsole.log(ratio)",
+   "checks": {
+    "chars": true,
+    "literal": true,
+    "report": true,
+    "lines": true,
+    "marker": true,
+    "width": true,
+    "ast": true
+   },
+   "bad": [],
+   "previous": false,
+   "passed": true
+  },
+  {
+   "id": "T21",
+   "language": "typescript",
+   "input": "const input:number[]=[1,2,3];const result=input.map((n:number)=>n/2);console.log(result)",
+   "text": "const input: number[] = [1, 2, 3];\nconst result = input.map((n: number) => n / 2);\nconsole.log(result)",
+   "checks": {
+    "chars": true,
+    "literal": true,
+    "report": true,
+    "lines": true,
+    "marker": true,
+    "width": true,
+    "ast": true
+   },
+   "bad": [],
+   "previous": true,
+   "passed": true
+  },
+  {
+   "id": "T22",
+   "language": "typescript",
+   "input": "const code:string=\"C:/shared/bin/x --help\";const n:number=1.E+3;console.log(code,n)",
+   "text": "const code: string = \"C:/shared/bin/x --help\";\nconst n: number = 1.E+3;\nconsole.log(code, n)",
+   "checks": {
+    "chars": true,
+    "literal": true,
+    "report": true,
+    "lines": true,
+    "marker": true,
+    "width": true,
+    "ast": true
+   },
+   "bad": [],
+   "previous": false,
+   "passed": true
+  },
+  {
+   "id": "T23",
+   "language": "powershell",
+   "input": "& 'C:/Program Files/Python/python.exe' -X utf8 -u 'C:/some/path.py' -Item x-2",
+   "text": "& 'C:/Program Files/Python/python.exe' -X utf8 -u 'C:/some/path.py' -Item x-2",
+   "checks": {
+    "chars": true,
+    "literal": true,
+    "report": true,
+    "lines": true,
+    "marker": true,
+    "width": true
+   },
+   "bad": [],
+   "previous": true,
+   "passed": true
+  },
+  {
+   "id": "T24",
+   "language": "powershell",
+   "input": "$i=4;$x=$i/2;Write-Output \"a; b $x\"",
+   "text": "$i = 4;\n$x = $i / 2;\nWrite-Output \"a; b $x\"",
+   "checks": {
+    "chars": true,
+    "literal": true,
+    "report": true,
+    "lines": true,
+    "marker": true,
+    "width": true
+   },
+   "bad": [],
+   "previous": true,
+   "passed": true
+  },
+  {
+   "id": "T25",
+   "language": "powershell",
+   "input": "$files=Get-ChildItem -LiteralPath \"D:\\lab\" | Where-Object {$_.Length -gt 4};$files.Count",
+   "text": "$files = Get-ChildItem -LiteralPath \"D:\\lab\" | Where-Object {$_.Length -gt 4};\n$files.Count",
+   "checks": {
+    "chars": true,
+    "literal": true,
+    "report": true,
+    "lines": true,
+    "marker": true,
+    "width": true
+   },
+   "bad": [],
+   "previous": true,
+   "passed": true
+  },
+  {
+   "id": "T26",
+   "language": "sql",
+   "input": "select count(*) as n from parts where name='Price; //  x' and total>=1.E-5 order by name;",
+   "text": "select count(*) as n\nfrom parts\nwhere name = 'Price; //  x' and total >= 1.E-5\norder by name;",
+   "checks": {
+    "chars": true,
+    "literal": true,
+    "report": true,
+    "lines": true,
+    "marker": true,
+    "width": true
+   },
+   "bad": [],
+   "previous": false,
+   "passed": true
+  },
+  {
+   "id": "T27",
+   "language": "javascript",
+   "input": "{ const map={\"key0\":\"C:/project/item number 0.json\",\"key1\":\"C:/project/item number 1.json\",\"key2\":\"C:/project/item number 2.json\",\"key3\":\"C:/project/item number 3.json\",\"key4\":\"C:/project/item number 4.json\",\"key5\":\"C:/project/item number 5.json\",\"key6\":\"C:/project/item number 6.json\",\"key7\":\"C:/project/item number 7.json\",\"key8\":\"C:/project/item number 8.json\",\"key9\":\"C:/project/item number 9.json\",\"key10\":\"C:/project/item number 10.json\",\"key11\":\"C:/project/item number 11.json\",\"key12\":\"C:/project/item number 12.json\",\"key13\":\"C:/project/item number 13.json\",\"key14\":\"C:/project/item number 14.json\",\"key15\":\"C:/project/item number 15.json\",\"key16\":\"C:/project/item number 16.json\",\"key17\":\"C:/project/item number 17.json\"};console.log(map.key1); }",
+   "text": "{\n  const map = {\n    \"key0\": \"C:/project/item number 0.json\",\n    \"key1\": \"C:/project/item number 1.json\",\n    \"key2\": \"C:/project/item number 2.json\",\n    \"key3\": \"C:/project/item number 3.json\",\n    \"key4\": \"C:/project/item number 4.json\",\n    \"key5\": \"C:/project/item number 5.json\",\n    \"key6\": \"C:/project/item number 6.json\",\n    \"key7\": \"C:/project/item number 7.json\",\n    \"key8\": \"C:/project/item number 8.json\",\n    \"key9\": \"C:/project/item number 9.json\",\n    \"key10\": \"C:/project/item number 10.json\",\n    \"key11\": \"C:/project/item number 11.json\",\n    \"key12\": \"C:/project/item number 12.json\",\n    \"key13\": \"C:/project/item number 13.json\",\n    \"key14\": \"C:/project/item number 14.json\",\n    \"key15\": \"C:/project/item number 15.json\",\n    \"key16\": \"C:/project/item number 16.json\",\n    \"key17\": \"C:/project/item number 17.json\"\n  };\n  console.log(map.key1);\n}",
+   "checks": {
+    "chars": true,
+    "literal": true,
+    "report": true,
+    "lines": true,
+    "marker": true,
+    "width": true,
+    "ast": true
+   },
+   "bad": [],
+   "previous": true,
+   "passed": true
+  },
+  {
+   "id": "T28",
+   "language": "python",
+   "input": "def summarize(batch):\n return dict(part_0=batch[0],part_1=batch[1],part_2=batch[2],part_3=batch[3],part_4=batch[4],part_5=batch[5],part_6=batch[6],part_7=batch[7])",
+   "text": "def summarize(batch):\n    return dict(\n        part_0=batch[0],\n        part_1=batch[1],\n        part_2=batch[2],\n        part_3=batch[3],\n        part_4=batch[4],\n        part_5=batch[5],\n        part_6=batch[6],\n        part_7=batch[7]\n    )",
+   "checks": {
+    "chars": true,
+    "literal": true,
+    "report": true,
+    "lines": true,
+    "marker": true,
+    "width": true
+   },
+   "bad": [],
+   "previous": true,
+   "passed": true
+  },
+  {
+   "id": "T29",
+   "language": "javascript",
+   "input": "const entries=rows.map(r=>[r.key,Number(r.cost),r.title,r.supplier,r.code,r.version,r.source,r.amount]);console.log(entries);",
+   "text": "const entries = rows.map(r => [\n  r.key,\n  Number(r.cost),\n  r.title,\n  r.supplier,\n  r.code,\n  r.version,\n  r.source,\n  r.amount\n]);\nconsole.log(entries);",
+   "checks": {
+    "chars": true,
+    "literal": true,
+    "report": true,
+    "lines": true,
+    "marker": true,
+    "width": true,
+    "ast": true
+   },
+   "bad": [],
+   "previous": false,
+   "passed": true
+  },
+  {
+   "id": "T30",
+   "language": "python",
+   "input": "x=1;print(x) # tag: //= and 1.e-55",
+   "text": "x = 1;\nprint(x) # tag: //= and 1.e-55",
+   "checks": {
+    "chars": true,
+    "literal": true,
+    "report": true,
+    "lines": true,
+    "marker": true,
+    "width": true
+   },
+   "bad": [],
+   "previous": true,
+   "passed": true
+  },
+  {
+   "id": "T31",
+   "language": "javascript",
+   "input": "const x=String(1);const flag=x===\"1\";if(flag){console.log(x)}else{throw Error(\"other\")}",
+   "text": "const x = String(1);\nconst flag = x === \"1\";\nif (flag) {\n  console.log(x)\n} else {\n  throw Error(\"other\")\n}",
+   "checks": {
+    "chars": true,
+    "literal": true,
+    "report": true,
+    "lines": true,
+    "marker": true,
+    "width": true,
+    "ast": true
+   },
+   "bad": [],
+   "previous": true,
+   "passed": true
+  },
+  {
+   "id": "T32",
+   "language": "python",
+   "input": "numbers=[24,42,52];print({n: n//6 for n in numbers})",
+   "text": "numbers = [24, 42, 52];\nprint({n: n // 6 for n in numbers})",
+   "checks": {
+    "chars": true,
+    "literal": true,
+    "report": true,
+    "lines": true,
+    "marker": true,
+    "width": true
+   },
+   "bad": [],
+   "previous": false,
+   "passed": true
+  }
+ ],
+ "widget": {
+  "bun": "1.4.4",
+  "node": "24.24.0",
+  "source": "0a695d12566b10dd7e7620feaeffa2d709a48f82a0dc92e095e469f058ff2d17",
+  "emitted": "native-widget-client-0a695d12566b10dd7e7620feaeffa2d709a48f82a0dc92e095e469f058ff2d17.js",
+  "sha256": "0b8ac88ab17557edbf5d544093515afd05c3e24552a3459a65a3811a0ecf7983",
+  "html": "ea6a300b0984f0817838d8fd2a5d95c03edd61ca0b14fb3ec6703f9d5dea6e63",
+  "sourceBytes": 336303,
+  "emittedBytes": 192162,
+  "standaloneBytes": 362965
+ },
+ "ui": {
+  "summary": {
+   "total": 21,
+   "pass": 21,
+   "groups": {
+    "structure": 21,
+    "theme": 21,
+    "stable": 21,
+    "exactCopy": 21,
+    "safe": 21,
+    "noOverflow": 21,
+    "formatted": 21,
+    "sameChars": 21,
+    "numbered": 21,
+    "syntax": 21,
+    "diff": 21,
+    "output": 21
+   },
+   "errors": 0
+  },
+  "cases": [
+   {
+    "name": "delta",
+    "width": 728,
+    "theme": "dark",
+    "height": 210,
+    "capture": "933d33fa0af6f0c5b5d9f7a5261cb552c1671ed461398724125165dc4970afe9",
+    "checks": {
+     "structure": true,
+     "theme": true,
+     "stable": true,
+     "exactCopy": true,
+     "safe": true,
+     "noOverflow": true,
+     "formatted": true,
+     "sameChars": true,
+     "numbered": true,
+     "syntax": true,
+     "diff": true,
+     "output": true
+    },
+    "ok": true
+   },
+   {
+    "name": "diff",
+    "width": 728,
+    "theme": "dark",
+    "height": 228,
+    "capture": "9a65972fd19d1dff6ffe043097ed90100091274b7d751714bb3a2b1adb29950e",
+    "checks": {
+     "structure": true,
+     "theme": true,
+     "stable": true,
+     "exactCopy": true,
+     "safe": true,
+     "noOverflow": true,
+     "formatted": true,
+     "sameChars": true,
+     "numbered": true,
+     "syntax": true,
+     "diff": true,
+     "output": true
+    },
+    "ok": true
+   },
+   {
+    "name": "div",
+    "width": 728,
+    "theme": "dark",
+    "height": 228,
+    "capture": "8a985356ba2ec6fb5d477b2b29ed4811d28a559881216b03d4fb77062c79e73e",
+    "checks": {
+     "structure": true,
+     "theme": true,
+     "stable": true,
+     "exactCopy": true,
+     "safe": true,
+     "noOverflow": true,
+     "formatted": true,
+     "sameChars": true,
+     "numbered": true,
+     "syntax": true,
+     "diff": true,
+     "output": true
+    },
+    "ok": true
+   },
+   {
+    "name": "exact",
+    "width": 728,
+    "theme": "dark",
+    "height": 228,
+    "capture": "b5606ca7f7b20d0e48f3d1f61dc55c65908ff5e4c41530b752a5bc46a2d3dbb1",
+    "checks": {
+     "structure": true,
+     "theme": true,
+     "stable": true,
+     "exactCopy": true,
+     "safe": true,
+     "noOverflow": true,
+     "formatted": true,
+     "sameChars": true,
+     "numbered": true,
+     "syntax": true,
+     "diff": true,
+     "output": true
+    },
+    "ok": true
+   },
+   {
+    "name": "fraction",
+    "width": 728,
+    "theme": "dark",
+    "height": 228,
+    "capture": "c88ef64d758de5341e7b4112a15abcc95648955e1fb4eb0d98f7a742aa2ee9d3",
+    "checks": {
+     "structure": true,
+     "theme": true,
+     "stable": true,
+     "exactCopy": true,
+     "safe": true,
+     "noOverflow": true,
+     "formatted": true,
+     "sameChars": true,
+     "numbered": true,
+     "syntax": true,
+     "diff": true,
+     "output": true
+    },
+    "ok": true
+   },
+   {
+    "name": "pipeline",
+    "width": 728,
+    "theme": "dark",
+    "height": 228,
+    "capture": "16d267dc0a9862341ff062405da548ddf76f70799bef8e149cadfb7b0eacdd5b",
+    "checks": {
+     "structure": true,
+     "theme": true,
+     "stable": true,
+     "exactCopy": true,
+     "safe": true,
+     "noOverflow": true,
+     "formatted": true,
+     "sameChars": true,
+     "numbered": true,
+     "syntax": true,
+     "diff": true,
+     "output": true
+    },
+    "ok": true
+   },
+   {
+    "name": "typescript",
+    "width": 728,
+    "theme": "dark",
+    "height": 228,
+    "capture": "fab15963b1fc7967d73b19905bc09ffef8a2595f7151fbf9ab24a9709896a5f1",
+    "checks": {
+     "structure": true,
+     "theme": true,
+     "stable": true,
+     "exactCopy": true,
+     "safe": true,
+     "noOverflow": true,
+     "formatted": true,
+     "sameChars": true,
+     "numbered": true,
+     "syntax": true,
+     "diff": true,
+     "output": true
+    },
+    "ok": true
+   },
+   {
+    "name": "delta",
+    "width": 342,
+    "theme": "light",
+    "height": 210,
+    "capture": "933d33fa0af6f0c5b5d9f7a5261cb552c1671ed461398724125165dc4970afe9",
+    "checks": {
+     "structure": true,
+     "theme": true,
+     "stable": true,
+     "exactCopy": true,
+     "safe": true,
+     "noOverflow": true,
+     "formatted": true,
+     "sameChars": true,
+     "numbered": true,
+     "syntax": true,
+     "diff": true,
+     "output": true
+    },
+    "ok": true
+   },
+   {
+    "name": "diff",
+    "width": 342,
+    "theme": "light",
+    "height": 228,
+    "capture": "9a65972fd19d1dff6ffe043097ed90100091274b7d751714bb3a2b1adb29950e",
+    "checks": {
+     "structure": true,
+     "theme": true,
+     "stable": true,
+     "exactCopy": true,
+     "safe": true,
+     "noOverflow": true,
+     "formatted": true,
+     "sameChars": true,
+     "numbered": true,
+     "syntax": true,
+     "diff": true,
+     "output": true
+    },
+    "ok": true
+   },
+   {
+    "name": "div",
+    "width": 342,
+    "theme": "light",
+    "height": 228,
+    "capture": "8a985356ba2ec6fb5d477b2b29ed4811d28a559881216b03d4fb77062c79e73e",
+    "checks": {
+     "structure": true,
+     "theme": true,
+     "stable": true,
+     "exactCopy": true,
+     "safe": true,
+     "noOverflow": true,
+     "formatted": true,
+     "sameChars": true,
+     "numbered": true,
+     "syntax": true,
+     "diff": true,
+     "output": true
+    },
+    "ok": true
+   },
+   {
+    "name": "exact",
+    "width": 342,
+    "theme": "light",
+    "height": 228,
+    "capture": "b5606ca7f7b20d0e48f3d1f61dc55c65908ff5e4c41530b752a5bc46a2d3dbb1",
+    "checks": {
+     "structure": true,
+     "theme": true,
+     "stable": true,
+     "exactCopy": true,
+     "safe": true,
+     "noOverflow": true,
+     "formatted": true,
+     "sameChars": true,
+     "numbered": true,
+     "syntax": true,
+     "diff": true,
+     "output": true
+    },
+    "ok": true
+   },
+   {
+    "name": "fraction",
+    "width": 342,
+    "theme": "light",
+    "height": 228,
+    "capture": "c88ef64d758de5341e7b4112a15abcc95648955e1fb4eb0d98f7a742aa2ee9d3",
+    "checks": {
+     "structure": true,
+     "theme": true,
+     "stable": true,
+     "exactCopy": true,
+     "safe": true,
+     "noOverflow": true,
+     "formatted": true,
+     "sameChars": true,
+     "numbered": true,
+     "syntax": true,
+     "diff": true,
+     "output": true
+    },
+    "ok": true
+   },
+   {
+    "name": "pipeline",
+    "width": 342,
+    "theme": "light",
+    "height": 228,
+    "capture": "16d267dc0a9862341ff062405da548ddf76f70799bef8e149cadfb7b0eacdd5b",
+    "checks": {
+     "structure": true,
+     "theme": true,
+     "stable": true,
+     "exactCopy": true,
+     "safe": true,
+     "noOverflow": true,
+     "formatted": true,
+     "sameChars": true,
+     "numbered": true,
+     "syntax": true,
+     "diff": true,
+     "output": true
+    },
+    "ok": true
+   },
+   {
+    "name": "typescript",
+    "width": 342,
+    "theme": "light",
+    "height": 228,
+    "capture": "fab15963b1fc7967d73b19905bc09ffef8a2595f7151fbf9ab24a9709896a5f1",
+    "checks": {
+     "structure": true,
+     "theme": true,
+     "stable": true,
+     "exactCopy": true,
+     "safe": true,
+     "noOverflow": true,
+     "formatted": true,
+     "sameChars": true,
+     "numbered": true,
+     "syntax": true,
+     "diff": true,
+     "output": true
+    },
+    "ok": true
+   },
+   {
+    "name": "delta",
+    "width": 976,
+    "theme": "dark",
+    "height": 210,
+    "capture": "933d33fa0af6f0c5b5d9f7a5261cb552c1671ed461398724125165dc4970afe9",
+    "checks": {
+     "structure": true,
+     "theme": true,
+     "stable": true,
+     "exactCopy": true,
+     "safe": true,
+     "noOverflow": true,
+     "formatted": true,
+     "sameChars": true,
+     "numbered": true,
+     "syntax": true,
+     "diff": true,
+     "output": true
+    },
+    "ok": true
+   },
+   {
+    "name": "diff",
+    "width": 976,
+    "theme": "dark",
+    "height": 228,
+    "capture": "9a65972fd19d1dff6ffe043097ed90100091274b7d751714bb3a2b1adb29950e",
+    "checks": {
+     "structure": true,
+     "theme": true,
+     "stable": true,
+     "exactCopy": true,
+     "safe": true,
+     "noOverflow": true,
+     "formatted": true,
+     "sameChars": true,
+     "numbered": true,
+     "syntax": true,
+     "diff": true,
+     "output": true
+    },
+    "ok": true
+   },
+   {
+    "name": "div",
+    "width": 976,
+    "theme": "dark",
+    "height": 228,
+    "capture": "8a985356ba2ec6fb5d477b2b29ed4811d28a559881216b03d4fb77062c79e73e",
+    "checks": {
+     "structure": true,
+     "theme": true,
+     "stable": true,
+     "exactCopy": true,
+     "safe": true,
+     "noOverflow": true,
+     "formatted": true,
+     "sameChars": true,
+     "numbered": true,
+     "syntax": true,
+     "diff": true,
+     "output": true
+    },
+    "ok": true
+   },
+   {
+    "name": "exact",
+    "width": 976,
+    "theme": "dark",
+    "height": 228,
+    "capture": "b5606ca7f7b20d0e48f3d1f61dc55c65908ff5e4c41530b752a5bc46a2d3dbb1",
+    "checks": {
+     "structure": true,
+     "theme": true,
+     "stable": true,
+     "exactCopy": true,
+     "safe": true,
+     "noOverflow": true,
+     "formatted": true,
+     "sameChars": true,
+     "numbered": true,
+     "syntax": true,
+     "diff": true,
+     "output": true
+    },
+    "ok": true
+   },
+   {
+    "name": "fraction",
+    "width": 976,
+    "theme": "dark",
+    "height": 228,
+    "capture": "c88ef64d758de5341e7b4112a15abcc95648955e1fb4eb0d98f7a742aa2ee9d3",
+    "checks": {
+     "structure": true,
+     "theme": true,
+     "stable": true,
+     "exactCopy": true,
+     "safe": true,
+     "noOverflow": true,
+     "formatted": true,
+     "sameChars": true,
+     "numbered": true,
+     "syntax": true,
+     "diff": true,
+     "output": true
+    },
+    "ok": true
+   },
+   {
+    "name": "pipeline",
+    "width": 976,
+    "theme": "dark",
+    "height": 228,
+    "capture": "16d267dc0a9862341ff062405da548ddf76f70799bef8e149cadfb7b0eacdd5b",
+    "checks": {
+     "structure": true,
+     "theme": true,
+     "stable": true,
+     "exactCopy": true,
+     "safe": true,
+     "noOverflow": true,
+     "formatted": true,
+     "sameChars": true,
+     "numbered": true,
+     "syntax": true,
+     "diff": true,
+     "output": true
+    },
+    "ok": true
+   },
+   {
+    "name": "typescript",
+    "width": 976,
+    "theme": "dark",
+    "height": 228,
+    "capture": "fab15963b1fc7967d73b19905bc09ffef8a2595f7151fbf9ab24a9709896a5f1",
+    "checks": {
+     "structure": true,
+     "theme": true,
+     "stable": true,
+     "exactCopy": true,
+     "safe": true,
+     "noOverflow": true,
+     "formatted": true,
+     "sameChars": true,
+     "numbered": true,
+     "syntax": true,
+     "diff": true,
+     "output": true
+    },
+    "ok": true
+   }
+  ]
+ },
+ "edge": {
+  "capture": "3a5b4eb436c0ce81f0f8ea9298d0444af66ff4c6bc5bf2021f9d41a57c4f7727",
+  "html": "46dca5cde6b27664b1db550265cf7ef09e08bad6746a839c7825c70c90706e2d",
+  "ended": true
+ },
+ "history": {
+  "versions": [
+   {
+    "all": 819,
+    "wide": 699,
+    "untouched": 31,
+    "stillDense": 182,
+    "edited": 778,
+    "narrow": 278,
+    "nonspace": 0,
+    "validJS": 281,
+    "jsASTdiff": 0,
+    "dense": {
+     "node": 68,
+     "python": 110,
+     "powershell": 4
+    },
+    "awkward": {},
+    "kinds": {
+     "regex": 37,
+     "block": 5,
+     "template": 4,
+     "sharp": 31,
+     "extreme": 3,
+     "triple": 4
+    },
+    "validPy": 508,
+    "pyASTdiff": 18
+   },
+   {
+    "all": 819,
+    "wide": 699,
+    "untouched": 12,
+    "stillDense": 109,
+    "edited": 797,
+    "narrow": 356,
+    "nonspace": 0,
+    "validJS": 281,
+    "jsASTdiff": 0,
+    "dense": {
+     "node": 46,
+     "python": 59,
+     "powershell": 4
+    },
+    "awkward": {},
+    "kinds": {
+     "regex": 20,
+     "block": 5,
+     "template": 4,
+     "sharp": 19,
+     "extreme": 3,
+     "triple": 4
+    },
+    "validPy": 508,
+    "pyASTdiff": 0
+   }
+  ],
+  "usage": {
+   "code": 819,
+   "writeSourcePattern": 1,
+   "installPattern": 0,
+   "callerRequestedSave": 0,
+   "wait": 182,
+   "samePollArgs": 94,
+   "file": 43,
+   "help": 11,
+   "repeatSameSource": 16,
+   "read": 51,
+   "repeatOver500": 6,
+   "doctor": 2,
+   "exec_job": 28,
+   "js_read_report": 1,
+   "edit.apply": 3
+  },
+  "sample": "44f57c8ac60a298cf827ff0c49352ae42ef1ce635ca4e1963127f1d5c14de9a5",
+  "codes": "4f02a2c29ef44a920ac505784f8040f51877514bf93337d454630c257e0dcf0c",
+  "languages": {
+   "python": 508,
+   "node": 273,
+   "powershell": 15,
+   "r": 3,
+   "bun": 10,
+   "sql": 1,
+   "octave": 1,
+   "lua": 1,
+   "julia": 1,
+   "matlab": 1,
+   "wasm": 1,
+   "csharp": 1,
+   "rust": 1,
+   "cpp": 1,
+   "c": 1
+  }
+ }
+}

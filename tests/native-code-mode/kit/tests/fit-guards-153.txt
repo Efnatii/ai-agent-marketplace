@@ -1,0 +1,24 @@
+P01 201,26 library.markitdown document.read Convert a PowerPoint presentation to Markdown without Office
+P02 201,26 library.markdown-it library.markitdown Разбери структуру Markdown и выведи токены заголовков
+P03 199,201 library.pymupdf,library.pymupdf4llm,library.markitdown library.markdown-it Преобразовать PDF в Markdown для модели
+P04 210,142 service_mcp catalog Read the objects in a live Blender scene through its connection
+P05 210,72 catalog,project,library.bpy service_mcp Подбери пакет для рендера Blender в отдельном Python проекта
+P06 210,1 answer execute Только объясни без вызовов, как прочитать сцену Blender через MCP
+P07 211,142 service_mcp profile Прочитай спецификацию из КОМПАС через профильный MCP
+P08 211,4 profile service_mcp Покажи расход токенов вызовов КОМПАС MCP
+P09 211,142 answer execute Не вызывай MCP КОМПАС
+P10 215,214 library.scipy,library.ortools snapshot.load Minimize total costs with mixed integer linear constraints
+P11 215,23 snapshot.load library.scipy Восстановить снимок значений переменных после перезапуска
+P12 214,215 library.scipy,library.ortools snapshot.load Решить задачу целочисленного линейного программирования
+P13 224,29 index.search node Поищи в индексе проекта строку использования rg
+P14 225,4 answer execute Объясни словами как показать Git diff без выполнения
+P15 224,48 node,code powershell Найти в дереве файлов все строки по регулярному выражению
+P16 226,51 language,powershell node Get-CimInstance Win32_Process
+P17 227,51 powershell,language node Проверить уже запущенный Word по COM
+P18 228,67 r python Run grouped totals in R without changing environments
+P19 228,68 source execute Покажи скрипт model.R текстом без запуска
+P20 228,66 clarify execute Запусти модель на Python или R
+P21 229,50 library.imageio-ffmpeg,library.av document.read Декодировать видео FFmpeg и извлечь кадры
+P22 229,50 library.av library.imageio-ffmpeg Извлечь видеокадры через av без FFmpeg
+P23 230,50 library.sympy library.scipy Упростить символьное математическое выражение
+P24 210,216 code_mode profile Прочитай из КОМПАС MCP список позиций, затем проверь каждую в другом сервисе

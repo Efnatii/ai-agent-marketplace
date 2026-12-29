@@ -10,39 +10,35 @@ description: >-
 
 # Inline запуск кода
 
-В Code Mode вызывай `tools.mcp__native_js__js` (`native_js.js`). Каждый `title` кратко описывает действие и объект на языке пользователя, до 80 знаков. У сервиса используй его MCP, при правке файла — `apply_patch`. Терминал — по просьбе или без Native.
+В Code Mode вызывай `tools.mcp__native_js__js`. В `title` укажи действие и объект на языке пользователя, до 80 знаков. Если данных достаточно для ответа, обойдись без инструментов. У сервиса выбери его MCP. Терминал используй по просьбе или без Native.
 
-## Сначала выбери способ
+## Выбор
 
-1. Две таблицы с проверкой ключей обеих → `op:"table.diff",inputs:{before,after,key:"Артикул",audit:true}`. Проверь `ok`, `key_audit` и `issues`. Одна таблица → `op:"table.check",inputs:{source,key:"Артикул",duplicate_columns:["Количество"]}`. [Сверка строк](../native-compare/SKILL.md).
-2. Для поиска пакета или [среды проекта](../native-find/SKILL.md) начни с `op:"help",inputs:{project:true,query:"задача"}` без кода. Вне рабочей папки укажи абсолютный путь вместо true. Для проверки импорта и версии передай `selection.launch` с собственным кодом, включая найденный `interpreter`. Python запускай напрямую, без обёртки JS.
-3. Для выбора метода и первого импорта вне проекта используй `op:"help",inputs:{query:"задача и формат"}`. До 12 вопросов → `inputs.queries`, проверь каждый `results[i]`. Проверь `selection`, `field`, `hostTool` и `route`. Укажи `script_path` при `selection.file`. Для дополнительных языков проверь `selection.preflight`. Нет пакета → проверь `proposal`, версию и разрешение на [установку](../native-install/SKILL.md) через `catalog.manager`. Метаданные не исполняй.
+1. Известное действие выполни сразу. Две таблицы с проверкой ключей → `op:"table.diff",inputs:{before,after,key:"Артикул",audit:true}`. Проверь `ok`, `key_audit` и `issues`. Для обычного сравнения опусти `audit`. Дубли одной таблицы → `op:"table.check",inputs:{source,key:"Артикул",duplicate_columns:["Количество"]}`. [Сверка](../native-compare/SKILL.md).
+2. Пакет или [среда проекта](../native-find/SKILL.md) → `op:"help",inputs:{project:true,query:"задача"}` без кода. Вне рабочей папки замени true полным путём. Дополни `selection.launch` кодом, сохрани `interpreter`, проверь импорт и версию. Запускай выбранный язык напрямую. До установки сверь проект и общую среду. Используй совместимую версию повторно.
+3. Выбор метода или первый импорт → `op:"help",inputs:{query:"цель и формат"}`. До 12 задач → `inputs.queries`, сверь каждый `results[i]`. Проверь `selection`, `field`, `hostTool`, `route`. При `answer` ответь, при `clarify` уточни неоднозначность. Для `selection.file` нужен `script_path`, для дополнительного языка проверь `selection.preflight`. Нет пакета → сверь `proposal`, версию и разрешение на [установку](../native-install/SKILL.md). Метаданные не исполняй.
 
-## Выполнение и обмен
+## Работа
 
-- Готовый файл → `script_path:"audit.py",args:["за май"]` без обёртки JS. Для `.m` укажи MATLAB или Octave. Разовый код передай в `code`, используй отступы и переносы строк.
-- Выполнить и сохранить → `code_ref:"calc",save_source:"tools/calc.py"`. Исправить и запустить → `edit:{ref:"calc",changes:[{start:2,text:"print(q * 8)"}]}` и тот же путь. Проверь `source_file.ok`. Для новых входов → `edit:{ref,action:"rerun"}`. При ошибке проверь эффекты и `structuredContent.source_revision.ref`. [Версии](references/edits.md).
-- Сохраняй чат, папку, профиль, язык и `session_id`. По умолчанию сеанс `main`. Параллельные ветки разделяй именами. Субагенты изолированы. После 300 с простоя или сбоя проверь состояние.
-- `inputs` → `nativeValues` в JS, `native_values` в Python, `$NativeValues` в PS. Для `save_as` отправь значение через `nativeSend` в Node и Bun, `native_send` в Python. Проверь `transfer.saved`, передай `load_values`. [Обмен и версии](../native-env/SKILL.md).
-- Фон → `yield_after_ms`, для Node REPL → `yield_time_ms` и `functions.wait`. При `running` жди тот же `job_id`. Для долгой работы используй `wait_total_ms` до 300000, если поле есть в схеме. Для короткого ожидания и старого подключения — `wait_ms` 0–15000. До 32 `job_ids` с `wait_for:"any"` или `"all"`. [Дочитывание](references/outputs-and-packages.md) → `job_id,stream,offset`.
+- Новый код запускай сразу через `code`. Для готового скрипта укажи `script_path` и `args`. Первый аргумент Python — `sys.argv[1]`. В изолированных Node и Bun для Inline это `process.argv[1]`, для файла — `process.argv[2]`. Чтение → `fs.readFile`. Правка файла → `apply_patch`. Для .m уточни MATLAB или Octave.
+- Выполнить и сохранить → `code_ref:"calc",save_source:"tools/calc.py"`. Исправить → `edit:{ref:"calc",changes:[{start:2,text:"print(q * 8)"}]}` и тот же путь. Проверь `source_file.ok`. Повтор → `edit:{ref,action:"rerun"}`. При сбое проверь эффекты и `structuredContent.source_revision.ref`. [Версии](references/edits.md).
+- Для продолжения сохрани чат, папку, профиль, язык и `session_id` (обычно `main`). У субагента отдельный сеанс. Параллельным веткам дай разные имена. После 300 с простоя или сбоя сверь состояние.
+- `inputs` → `nativeValues` (JS), `native_values` (Python), `$NativeValues` (PS). Для `save_as` нужны `nativeSend` в Node и Bun, `native_send` в Python. Проверь `transfer.saved`, передай `load_values`. [Обмен](../native-env/SKILL.md).
+- Фон → `yield_after_ms`, Node REPL → `yield_time_ms` и `functions.wait`. При `running` жди тот же `job_id`. Если есть в схеме, `wait_total_ms` до 300000, иначе или для короткого ожидания `wait_ms` 0–15000. До 32 `job_ids`, `wait_for:"any"` или `"all"`. [Дочитать](references/outputs-and-packages.md) → `job_id,stream,offset`.
 
-## Среды и операции
+## Применение
 
-| Задача | Что применить |
-| --- | --- |
-| Страница таблицы, SQL | `table.page` с `ref,start,limit`, `query` или `language:"sql"` с `inputs.tables` |
-| PDF, правки, проверка | `document.read`, `document.diff`, `document.verify` |
-| Ведомости, поиск и связи | `engineering.check`, `index.search`, `index.source`, `index.impact` |
-| Суммы, пересчёт, первоисточник | `calc.total`, `calc.update`, `object.trace` |
-| Повтор расчёта | `recipe.search`, `recipe.plan`, `recipe.resume` |
-| Версия и использование | `op:"profile"` без кода → `connection.active`, `connection.installed`, `usage` |
+- Таблица → `table.page` с ref,start,limit. SQL → `query`. PDF, Word → `document.read`, `document.diff`, `document.verify`.
+- Источники и связи → `engineering.check`, `index.search`, `index.source`, `index.impact`. Итог → `calc.total`, пересчёт → `calc.update`. Повтор → `recipe.search`, `recipe.plan`, `recipe.resume`.
+- Графы → Python и NetworkX. Денежные суммы → decimal.js со строками. Командлеты → PowerShell. TypeScript → `language:"bun",source_type:"typescript"`. Node REPL → `await import()`, `nodeRepl.write`. Git и rg → `execFile` с `shell:false`. Отдельный процесс → `mode:"isolated"` и `console.log`. [Другие языки](references/runtimes.md) → `op:"doctor"` и `inputs.languages`.
+- В Code Mode независимые чтения → `Promise.allSettled`, проверь каждую ветку до зависимого шага. В контекст верни итог, исключения и ссылки. Для повтора сохрани данные через `store`, `load` или [набор для пакетов](references/workbench.md) через `op:"kit"`. В Native нет `tools`.
+- Показ → Report, дословно → `raw_view`, обработка → `output_format:"raw"`. Проверяй `isError`, `structuredContent`, код выхода, stderr и медиа. Укажи `result_language` для известного формата. Сохрани оригинал. Ошибку всех веток покажи один раз через `show_error:true`.
+- `op:"profile"` → `connection.active`, `connection.installed`, `usage`.
 
-- Графы → `language:"python"` с NetworkX. Точные суммы → decimal.js со строковыми входами. Командлеты и PSScriptAnalyzer → `language:"powershell"`. TypeScript → `language:"bun",source_type:"typescript"`.
-- В Node REPL (`language:"node"`) используй `await import()` и `nodeRepl.write`. Для Git и rg — `execFile` с аргументами и `shell:false`. Для отдельного процесса — `mode:"isolated"` и `console.log`.
-- C, C++, C#, Rust, R, Julia, MATLAB, Octave, Lua и WAT → `op:"doctor"`, `inputs.languages`. [Среды и примеры](references/runtimes.md).
+## Явные команды
 
-В Code Mode группируй независимые действия через `Promise.allSettled`, проверяй ветки до зависимого шага. Повтор → `store`, `load` или [набор для пакетов](references/workbench.md) через `op:"kit"`. В Native нет `tools`.
-
-Для показа — Report, дословно — `raw_view`, для обработки — `output_format:"raw"`. Сверяй `isError`, `structuredContent`, код выхода, stderr и медиа. Для известного формата укажи `result_language`. Передай итог и ссылку на оригинал. Если все ветки упали, покажи ошибку один раз через `js` с `title` и `show_error:true`.
+- Зависимость — `$native-install`, расширение — `$native-mod`, связка — `$native-link`, панель — `$native-settings`.
+- Сбой — `$native-doctor`, проверка — `$native-test`, время — `$native-profile`, расход — `$native-cost`, лишние вызовы — `$native-optimize`.
+- Источник — `$native-trace`, продолжение — `$native-resume`, перенос рецепта — `$native-export`.
 
 [Параметры](references/parameters.md) · [Библиотеки](references/library.md) · [Страницы](references/pages.md) · [Виджет](references/presentation.md) · [Клиенты MCP](references/sdk.md) · [Руководство](references/guide.md)

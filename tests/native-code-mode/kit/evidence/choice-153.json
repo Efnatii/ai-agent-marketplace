@@ -1,0 +1,8362 @@
+{
+ "inventory": "43b512a6aaa4af2722d9adecc72ec73f5173bee2cc3e453a5dd2d2b2921e3a31",
+ "baseline": "a997dfa947dfe7dc7dc71db7bd2958e9548dbf0d0037e419921f20f0021c3f79",
+ "inference": false,
+ "cases": [
+  {
+   "id": "A01",
+   "refs": [
+    68,
+    67
+   ],
+   "want": [
+    "source"
+   ],
+   "query": "Прочитай check.py как текст",
+   "ban": "execute",
+   "before": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A02",
+   "refs": [
+    68,
+    67
+   ],
+   "want": [
+    "source"
+   ],
+   "query": "Открой start.ps1 без запуска",
+   "ban": "execute",
+   "before": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A03",
+   "refs": [
+    68,
+    6
+   ],
+   "want": [
+    "source"
+   ],
+   "query": "Inspect report.sql without running it",
+   "ban": "execute",
+   "before": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A04",
+   "refs": [
+    68,
+    67
+   ],
+   "want": [
+    "source"
+   ],
+   "query": "Покажи Rust-исходник main.rs, не компилируй",
+   "ban": "execute",
+   "before": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A05",
+   "refs": [
+    68,
+    67
+   ],
+   "want": [
+    "source"
+   ],
+   "query": "Прочти edit.js и ничего не заменяй",
+   "ban": "execute",
+   "before": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A06",
+   "refs": [
+    68,
+    67
+   ],
+   "want": [
+    "source"
+   ],
+   "query": "Read job_id.lua as text",
+   "ban": "execute",
+   "before": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A07",
+   "refs": [
+    68,
+    67
+   ],
+   "want": [
+    "source"
+   ],
+   "query": "Открой «sum.ts», не выполняя",
+   "ban": "execute",
+   "before": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A08",
+   "refs": [
+    68,
+    67
+   ],
+   "want": [
+    "source"
+   ],
+   "query": "Не запускай сборку, покажи build.csx",
+   "ban": "execute",
+   "before": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A09",
+   "refs": [
+    68,
+    99
+   ],
+   "want": [
+    "apply_patch"
+   ],
+   "query": "Внеси правку в исходный файл расчёт.py",
+   "ban": "edit",
+   "before": {
+    "actual": "apply_patch",
+    "batch": "apply_patch",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "apply_patch",
+    "batch": "apply_patch",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A10",
+   "refs": [
+    99,
+    97
+   ],
+   "want": [
+    "edit"
+   ],
+   "query": "Исправь строку 12 в последней выполненной ячейке Native",
+   "ban": "apply_patch",
+   "before": {
+    "actual": "edit",
+    "batch": "edit",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "edit",
+    "batch": "edit",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A11",
+   "refs": [
+    97,
+    100
+   ],
+   "want": [
+    "edit"
+   ],
+   "query": "Повтори выполненную ячейку с тем же кодом",
+   "ban": "script_path",
+   "before": {
+    "actual": "edit",
+    "batch": "edit",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "edit",
+    "batch": "edit",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A12",
+   "refs": [
+    68,
+    97
+   ],
+   "want": [
+    "apply_patch"
+   ],
+   "query": "Замени значение настройки в project.toml",
+   "ban": "edit",
+   "before": {
+    "actual": "apply_patch",
+    "batch": "apply_patch",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "apply_patch",
+    "batch": "apply_patch",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A13",
+   "refs": [
+    106,
+    99
+   ],
+   "want": [
+    "edit"
+   ],
+   "query": "Сравни версии исходника ячейки Code Mode в Native",
+   "ban": "apply_patch",
+   "before": {
+    "actual": "edit",
+    "batch": "edit",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "edit",
+    "batch": "edit",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A14",
+   "refs": [
+    98,
+    84
+   ],
+   "want": [
+    "save_source"
+   ],
+   "query": "Сохрани исходник после запуска по указанному пути",
+   "ban": "save_as",
+   "before": {
+    "actual": "save_source",
+    "batch": "save_source",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "save_source",
+    "batch": "save_source",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A15",
+   "refs": [
+    84,
+    98
+   ],
+   "want": [
+    "save_as"
+   ],
+   "query": "Сохрани результат ячейки под именем balance",
+   "ban": "save_source",
+   "before": {
+    "actual": "save_as",
+    "batch": "save_as",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "save_as",
+    "batch": "save_as",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A16",
+   "refs": [
+    68,
+    98
+   ],
+   "want": [
+    "file.python"
+   ],
+   "query": "Выполни уже сохранённый скрипт check.py",
+   "ban": "save_source",
+   "before": {
+    "actual": "file.python",
+    "batch": "file.python",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "file.python",
+    "batch": "file.python",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A17",
+   "refs": [
+    68,
+    50
+   ],
+   "want": [
+    "file.python"
+   ],
+   "query": "Запусти build.py, не сохраняй исходник",
+   "ban": "save_source",
+   "before": {
+    "actual": "file.python",
+    "batch": "file.python",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "file.python",
+    "batch": "file.python",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A18",
+   "refs": [
+    68,
+    49
+   ],
+   "want": [
+    "file.bun.ts"
+   ],
+   "query": "Запусти скрипт invoice.ts",
+   "ban": "file.node",
+   "before": {
+    "actual": "file.bun.ts",
+    "batch": "file.bun.ts",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "file.bun.ts",
+    "batch": "file.bun.ts",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A19",
+   "refs": [
+    68,
+    48
+   ],
+   "want": [
+    "file.node"
+   ],
+   "query": "Выполни файл checker.mjs",
+   "ban": "file.bun",
+   "before": {
+    "actual": "file.node",
+    "batch": "file.node",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "file.node",
+    "batch": "file.node",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A20",
+   "refs": [
+    68,
+    51
+   ],
+   "want": [
+    "file.powershell"
+   ],
+   "query": "Запусти powershell-скрипт с параметрами audit.ps1",
+   "ban": "node",
+   "before": {
+    "actual": "file.powershell",
+    "batch": "file.powershell",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "file.powershell",
+    "batch": "file.powershell",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A21",
+   "refs": [
+    57,
+    68
+   ],
+   "want": [
+    "file.julia"
+   ],
+   "query": "Запусти матричный расчёт stiffness.jl",
+   "ban": "python",
+   "before": {
+    "actual": "file.julia",
+    "batch": "file.julia",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "file.julia",
+    "batch": "file.julia",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A22",
+   "refs": [
+    58,
+    68
+   ],
+   "want": [
+    "file.r"
+   ],
+   "query": "Выполни файл tests.R",
+   "ban": "python",
+   "before": {
+    "actual": "file.r",
+    "batch": "file.r",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "file.r",
+    "batch": "file.r",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A23",
+   "refs": [
+    53,
+    68
+   ],
+   "want": [
+    "file.csharp"
+   ],
+   "query": "Запусти script.csx",
+   "ban": "file.cpp",
+   "before": {
+    "actual": "file.csharp",
+    "batch": "file.csharp",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "file.csharp",
+    "batch": "file.csharp",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A24",
+   "refs": [
+    54,
+    68
+   ],
+   "want": [
+    "file.c"
+   ],
+   "query": "Скомпилируй и выполни main.c",
+   "ban": "file.cpp",
+   "before": {
+    "actual": "file.c",
+    "batch": "file.c",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "file.c",
+    "batch": "file.c",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A25",
+   "refs": [
+    55,
+    68
+   ],
+   "want": [
+    "file.cpp"
+   ],
+   "query": "Собери и выполни main.cpp",
+   "ban": "file.c",
+   "before": {
+    "actual": "file.cpp",
+    "batch": "file.cpp",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "file.cpp",
+    "batch": "file.cpp",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A26",
+   "refs": [
+    56,
+    68
+   ],
+   "want": [
+    "file.rust"
+   ],
+   "query": "Скомпилируй demo.rs",
+   "ban": "file.r",
+   "before": {
+    "actual": "file.rust",
+    "batch": "file.rust",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "file.rust",
+    "batch": "file.rust",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A27",
+   "refs": [
+    59,
+    60
+   ],
+   "want": [
+    "clarify"
+   ],
+   "query": "Запусти расчёт drive.m",
+   "ban": "execute",
+   "before": {
+    "actual": "clarify",
+    "batch": "clarify",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "clarify",
+    "batch": "clarify",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A28",
+   "refs": [
+    59,
+    60
+   ],
+   "want": [
+    "file.matlab"
+   ],
+   "query": "Выполни drive.m в MATLAB",
+   "ban": "file.octave",
+   "before": {
+    "actual": "file.matlab",
+    "batch": "file.matlab",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "file.matlab",
+    "batch": "file.matlab",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A29",
+   "refs": [
+    60,
+    59
+   ],
+   "want": [
+    "file.octave"
+   ],
+   "query": "Выполни drive.m в Octave",
+   "ban": "file.matlab",
+   "before": {
+    "actual": "file.octave",
+    "batch": "file.octave",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "file.octave",
+    "batch": "file.octave",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A30",
+   "refs": [
+    61,
+    68
+   ],
+   "want": [
+    "file.lua"
+   ],
+   "query": "Запусти metrics.lua",
+   "ban": "file.node",
+   "before": {
+    "actual": "file.lua",
+    "batch": "file.lua",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "file.lua",
+    "batch": "file.lua",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A31",
+   "refs": [
+    62,
+    68
+   ],
+   "want": [
+    "file.wasm"
+   ],
+   "query": "Выполни модуль sum.wat",
+   "ban": "file.c",
+   "before": {
+    "actual": "file.wasm",
+    "batch": "file.wasm",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "file.wasm",
+    "batch": "file.wasm",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A32",
+   "refs": [
+    52,
+    68
+   ],
+   "want": [
+    "file.sql"
+   ],
+   "query": "Запусти весь файл normalize.sql",
+   "ban": "query",
+   "before": {
+    "actual": "file.sql",
+    "batch": "file.sql",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "file.sql",
+    "batch": "file.sql",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A33",
+   "refs": [
+    6,
+    52
+   ],
+   "want": [
+    "query"
+   ],
+   "query": "Выполни один запрос из report.sql",
+   "ban": "file.sql",
+   "before": {
+    "actual": "query",
+    "batch": "query",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "query",
+    "batch": "query",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A34",
+   "refs": [
+    68,
+    66
+   ],
+   "want": [
+    "clarify"
+   ],
+   "query": "Запусти demo.py.bak",
+   "ban": "execute",
+   "before": {
+    "actual": "clarify",
+    "batch": "clarify",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "clarify",
+    "batch": "clarify",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A35",
+   "refs": [
+    68,
+    66
+   ],
+   "want": [
+    "clarify"
+   ],
+   "query": "Запусти папку tools.py/data",
+   "ban": "execute",
+   "before": {
+    "actual": "clarify",
+    "batch": "clarify",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "clarify",
+    "batch": "clarify",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "A36",
+   "refs": [
+    68,
+    66
+   ],
+   "want": [
+    "clarify"
+   ],
+   "query": "Запусти main.ts и report.py одной командой",
+   "ban": "execute",
+   "before": {
+    "actual": "script_path",
+    "batch": "script_path",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "clarify",
+    "batch": "clarify",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "B01",
+   "refs": [
+    108,
+    109
+   ],
+   "want": [
+    "job_id"
+   ],
+   "query": "Дождись одного фонового запуска за 10 секунд",
+   "ban": "job_ids",
+   "before": {
+    "actual": "job_id",
+    "batch": "job_id",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "job_id",
+    "batch": "job_id",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "B02",
+   "refs": [
+    109,
+    112
+   ],
+   "want": [
+    "job_ids"
+   ],
+   "query": "Дождись любого из двух фоновых заданий",
+   "ban": "job_id",
+   "before": {
+    "actual": "job_ids",
+    "batch": "job_ids",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "job_ids",
+    "batch": "job_ids",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "B03",
+   "refs": [
+    109,
+    113
+   ],
+   "want": [
+    "job_ids"
+   ],
+   "query": "Дождись всех трёх задач",
+   "ban": "job_id",
+   "before": {
+    "actual": "job_ids",
+    "batch": "job_ids",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "job_ids",
+    "batch": "job_ids",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "B04",
+   "refs": [
+    109,
+    113
+   ],
+   "want": [
+    "job_ids"
+   ],
+   "query": "Подожди завершения 4 независимых запусков",
+   "ban": "job_id",
+   "before": {
+    "actual": "job_ids",
+    "batch": "job_ids",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "job_ids",
+    "batch": "job_ids",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "B05",
+   "refs": [
+    108,
+    118
+   ],
+   "want": [
+    "job_id"
+   ],
+   "query": "Дочитай stderr завершённого запуска с байта 2048",
+   "ban": "object.page",
+   "before": {
+    "actual": "job_id",
+    "batch": "job_id",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "job_id",
+    "batch": "job_id",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "B06",
+   "refs": [
+    109,
+    108
+   ],
+   "want": [
+    "job_ids"
+   ],
+   "query": "Wait for both background jobs",
+   "ban": "job_id",
+   "before": {
+    "actual": "job_ids",
+    "batch": "job_ids",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "job_ids",
+    "batch": "job_ids",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "B07",
+   "refs": [
+    118,
+    108
+   ],
+   "want": [
+    "job_id"
+   ],
+   "query": "Дочитай первые 3 строки stdout у одного запуска",
+   "ban": "job_ids",
+   "before": {
+    "actual": "manual",
+    "batch": "manual",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "job_id",
+    "batch": "job_id",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "B08",
+   "refs": [
+    90,
+    88
+   ],
+   "want": [
+    "load_parts"
+   ],
+   "query": "Загрузи срез переменной из другого вызова",
+   "ban": "object.page",
+   "before": {
+    "actual": "load_parts",
+    "batch": "load_parts",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "load_parts",
+    "batch": "load_parts",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "B09",
+   "refs": [
+    8,
+    90
+   ],
+   "want": [
+    "table.page"
+   ],
+   "query": "Прочитай следующие строки таблицы по ref, только столбец Цена",
+   "ban": "load_parts",
+   "before": {
+    "actual": "table.page",
+    "batch": "table.page",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "table.page",
+    "batch": "table.page",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "B10",
+   "refs": [
+    18,
+    108
+   ],
+   "want": [
+    "object.page"
+   ],
+   "query": "Дочитай диапазон байтов объекта по ref",
+   "ban": "job_id",
+   "before": {
+    "actual": "object.page",
+    "batch": "object.page",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "object.page",
+    "batch": "object.page",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "B11",
+   "refs": [
+    13,
+    8
+   ],
+   "want": [
+    "calc.page"
+   ],
+   "query": "Открой страницу сохранённой сметы",
+   "ban": "table.page",
+   "before": {
+    "actual": "calc.page",
+    "batch": "calc.page",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "calc.page",
+    "batch": "calc.page",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "B12",
+   "refs": [
+    23,
+    88
+   ],
+   "want": [
+    "snapshot.load"
+   ],
+   "query": "Восстанови снимок переменных в новом сеансе",
+   "ban": "save_as",
+   "before": {
+    "actual": "snapshot.load",
+    "batch": "snapshot.load",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "snapshot.load",
+    "batch": "snapshot.load",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "B13",
+   "refs": [
+    22,
+    24
+   ],
+   "want": [
+    "snapshot.save"
+   ],
+   "query": "Сохрани снимок переменных однократно",
+   "ban": "snapshot.watch",
+   "before": {
+    "actual": "snapshot.save",
+    "batch": "snapshot.save",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "snapshot.save",
+    "batch": "snapshot.save",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "B14",
+   "refs": [
+    24,
+    22
+   ],
+   "want": [
+    "snapshot.watch"
+   ],
+   "query": "Включи автоматическое отслеживание переменных Python в снимке",
+   "ban": "snapshot.save",
+   "before": {
+    "actual": "snapshot.watch",
+    "batch": "snapshot.watch",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "snapshot.watch",
+    "batch": "snapshot.watch",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "B15",
+   "refs": [
+    25,
+    24
+   ],
+   "want": [
+    "snapshot.unwatch"
+   ],
+   "query": "Прекрати отслеживание снимка переменных",
+   "ban": "snapshot.watch",
+   "before": {
+    "actual": "snapshot.unwatch",
+    "batch": "snapshot.unwatch",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "snapshot.unwatch",
+    "batch": "snapshot.unwatch",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "B16",
+   "refs": [
+    21,
+    30
+   ],
+   "want": [
+    "object.trace"
+   ],
+   "query": "Откуда получено значение результата по ref",
+   "ban": "index.search",
+   "before": {
+    "actual": "object.trace",
+    "batch": "object.trace",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "object.trace",
+    "batch": "object.trace",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "B17",
+   "refs": [
+    15,
+    21
+   ],
+   "want": [
+    "object.list"
+   ],
+   "query": "Покажи историю версий объекта",
+   "ban": "object.trace",
+   "before": {
+    "actual": "object.list",
+    "batch": "object.list",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "object.list",
+    "batch": "object.list",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "B18",
+   "refs": [
+    16,
+    17
+   ],
+   "want": [
+    "object.info"
+   ],
+   "query": "Получи путь и хеш сохранённого объекта",
+   "ban": "object.read",
+   "before": {
+    "actual": "object.info",
+    "batch": "object.info",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "object.info",
+    "batch": "object.info",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "B19",
+   "refs": [
+    17,
+    18
+   ],
+   "want": [
+    "object.read"
+   ],
+   "query": "Прочитай значение объекта по ref",
+   "ban": "object.page",
+   "before": {
+    "actual": "object.read",
+    "batch": "object.read",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "object.read",
+    "batch": "object.read",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "B20",
+   "refs": [
+    19,
+    20
+   ],
+   "want": [
+    "object.fork"
+   ],
+   "query": "Создай отдельную ветку набора данных",
+   "ban": "object.restore",
+   "before": {
+    "actual": "object.fork",
+    "batch": "object.fork",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "object.fork",
+    "batch": "object.fork",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "B21",
+   "refs": [
+    20,
+    19
+   ],
+   "want": [
+    "object.restore"
+   ],
+   "query": "Восстанови прежнюю версию объекта в том же имени",
+   "ban": "object.fork",
+   "before": {
+    "actual": "object.restore",
+    "batch": "object.restore",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "object.restore",
+    "batch": "object.restore",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "B22",
+   "refs": [
+    14,
+    22
+   ],
+   "want": [
+    "object.put"
+   ],
+   "query": "Сохрани объект с новым именем",
+   "ban": "snapshot.save",
+   "before": {
+    "actual": "object.put",
+    "batch": "object.put",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "object.put",
+    "batch": "object.put",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "B23",
+   "refs": [
+    44,
+    45
+   ],
+   "want": [
+    "checkpoint.get"
+   ],
+   "query": "Загрузи контрольную точку по id и версии",
+   "ban": "checkpoint.put",
+   "before": {
+    "actual": "checkpoint.get",
+    "batch": "checkpoint.get",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "checkpoint.get",
+    "batch": "checkpoint.get",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "B24",
+   "refs": [
+    45,
+    44
+   ],
+   "want": [
+    "checkpoint.put"
+   ],
+   "query": "Запиши новую контрольную точку расчёта",
+   "ban": "checkpoint.get",
+   "before": {
+    "actual": "checkpoint.get",
+    "batch": "checkpoint.get",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "checkpoint.put",
+    "batch": "checkpoint.put",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "C01",
+   "refs": [
+    10,
+    9
+   ],
+   "want": [
+    "table.diff+"
+   ],
+   "query": "Сопоставь две ведомости и проверь дубли ключа в обеих",
+   "ban": "table.check",
+   "before": {
+    "actual": "table.diff+",
+    "batch": "table.diff+",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "table.diff+",
+    "batch": "table.diff+",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "C02",
+   "refs": [
+    9,
+    10
+   ],
+   "want": [
+    "table.check"
+   ],
+   "query": "Проверить единицы, количества и итоги одной ведомости",
+   "ban": "table.diff",
+   "before": {
+    "actual": "table.check",
+    "batch": "table.check",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "table.check",
+    "batch": "table.check",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "C03",
+   "refs": [
+    10,
+    9
+   ],
+   "want": [
+    "table.diff"
+   ],
+   "query": "Сравнить новую и старую спецификации без проверки дублей",
+   "ban": "table.diff+",
+   "before": {
+    "actual": "table.check",
+    "batch": "table.check",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "table.diff",
+    "batch": "table.diff",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "C04",
+   "refs": [
+    10,
+    9
+   ],
+   "want": [
+    "table.check"
+   ],
+   "query": "Найти дубли строк в CSV без сравнения таблиц",
+   "ban": "table.diff",
+   "before": {
+    "actual": "table.check",
+    "batch": "table.check",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "table.check",
+    "batch": "table.check",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "C05",
+   "refs": [
+    10,
+    6
+   ],
+   "want": [
+    "manual",
+    "query"
+   ],
+   "query": "Сравнить значения двух колонок одной таблицы",
+   "ban": "table.diff",
+   "before": {
+    "actual": "manual",
+    "batch": "manual",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "manual",
+    "batch": "manual",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "C06",
+   "refs": [
+    6,
+    10
+   ],
+   "want": [
+    "query"
+   ],
+   "query": "SQL JOIN по двум таблицам и группировка",
+   "ban": "table.diff",
+   "before": {
+    "actual": "query",
+    "batch": "query",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "query",
+    "batch": "query",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "C07",
+   "refs": [
+    7,
+    26
+   ],
+   "want": [
+    "table.write"
+   ],
+   "query": "Экспортировать результат таблицы в Parquet",
+   "ban": "document.read",
+   "before": {
+    "actual": "library.pyarrow",
+    "batch": "library.pyarrow",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "table.write",
+    "batch": "table.write",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "C08",
+   "refs": [
+    11,
+    12
+   ],
+   "want": [
+    "calc.total"
+   ],
+   "query": "Разовый расчёт итога сметы, без сохранения",
+   "ban": "calc.update",
+   "before": {
+    "actual": "calc.total",
+    "batch": "calc.total",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "calc.total",
+    "batch": "calc.total",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "C09",
+   "refs": [
+    12,
+    11
+   ],
+   "want": [
+    "calc.update"
+   ],
+   "query": "Пересчитай затронутые строки сохранённого расчёта",
+   "ban": "calc.total",
+   "before": {
+    "actual": "calc.update",
+    "batch": "calc.update",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "calc.update",
+    "batch": "calc.update",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "C10",
+   "refs": [
+    33,
+    9
+   ],
+   "want": [
+    "engineering.check"
+   ],
+   "query": "Сверь цену и количество по ведомости с требованиями и первоисточниками",
+   "ban": "table.check",
+   "before": {
+    "actual": "engineering.check",
+    "batch": "engineering.check",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "engineering.check",
+    "batch": "engineering.check",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "C11",
+   "refs": [
+    26,
+    28
+   ],
+   "want": [
+    "document.read"
+   ],
+   "query": "Извлечь текст и номера страниц из PDF",
+   "ban": "document.verify",
+   "before": {
+    "actual": "document.read",
+    "batch": "document.read",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "document.read",
+    "batch": "document.read",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "C12",
+   "refs": [
+    28,
+    26
+   ],
+   "want": [
+    "document.verify"
+   ],
+   "query": "Проверь качество распознавания скана PDF",
+   "ban": "document.read",
+   "before": {
+    "actual": "document.verify",
+    "batch": "document.verify",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "document.verify",
+    "batch": "document.verify",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "C13",
+   "refs": [
+    27,
+    26
+   ],
+   "want": [
+    "document.diff"
+   ],
+   "query": "Сравни две редакции документа DOCX",
+   "ban": "document.read",
+   "before": {
+    "actual": "document.diff",
+    "batch": "document.diff",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "document.diff",
+    "batch": "document.diff",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "C14",
+   "refs": [
+    29,
+    30
+   ],
+   "want": [
+    "index.update"
+   ],
+   "query": "Обнови индекс проекта по новым документам",
+   "ban": "index.search",
+   "before": {
+    "actual": "index.update",
+    "batch": "index.update",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "index.update",
+    "batch": "index.update",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "C15",
+   "refs": [
+    30,
+    29
+   ],
+   "want": [
+    "index.search"
+   ],
+   "query": "Найди фразу в готовом индексе проекта",
+   "ban": "index.update",
+   "before": {
+    "actual": "index.search",
+    "batch": "index.search",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "index.search",
+    "batch": "index.search",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "C16",
+   "refs": [
+    31,
+    29
+   ],
+   "want": [
+    "index.impact"
+   ],
+   "query": "Какие чертежи затронет замена файла проекта",
+   "ban": "index.update",
+   "before": {
+    "actual": "index.impact",
+    "batch": "index.impact",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "index.impact",
+    "batch": "index.impact",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "C17",
+   "refs": [
+    32,
+    30
+   ],
+   "want": [
+    "index.source"
+   ],
+   "query": "Открой первоисточник по идентификатору записи индекса",
+   "ban": "index.search",
+   "before": {
+    "actual": "manual",
+    "batch": "manual",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "index.source",
+    "batch": "index.source",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "C18",
+   "refs": [
+    46,
+    26
+   ],
+   "want": [
+    "view"
+   ],
+   "query": "Создай интерактивную диаграмму для виджета",
+   "ban": "document.read",
+   "before": {
+    "actual": "view",
+    "batch": "view",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "view",
+    "batch": "view",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "C19",
+   "refs": [
+    27,
+    10
+   ],
+   "want": [
+    "document.diff"
+   ],
+   "query": "Compare two versions of the same PDF document",
+   "ban": "table.diff",
+   "before": {
+    "actual": "library.pymupdf",
+    "batch": "library.pymupdf",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "document.diff",
+    "batch": "document.diff",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "C20",
+   "refs": [
+    29,
+    31
+   ],
+   "want": [
+    "index.impact"
+   ],
+   "query": "Как правка файла затронет связанные документы в индексе",
+   "ban": "apply_patch",
+   "before": {
+    "actual": "index.impact",
+    "batch": "index.impact",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "index.impact",
+    "batch": "index.impact",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "C21",
+   "refs": [
+    30,
+    108
+   ],
+   "want": [
+    "index.search"
+   ],
+   "query": "Найти слово stderr в индексе проекта",
+   "ban": "job_id",
+   "before": {
+    "actual": "job_id",
+    "batch": "job_id",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "index.search",
+    "batch": "index.search",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "C22",
+   "refs": [
+    30,
+    51
+   ],
+   "want": [
+    "index.search"
+   ],
+   "query": "Найди Get-Process среди примеров в индексе проекта",
+   "ban": "powershell",
+   "before": {
+    "actual": "index.search",
+    "batch": "index.search",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "index.search",
+    "batch": "index.search",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "C23",
+   "refs": [
+    9,
+    7
+   ],
+   "want": [
+    "table.check"
+   ],
+   "query": "Проверь дубли в таблице, не записывай CSV",
+   "ban": "table.write",
+   "before": {
+    "actual": "table.check",
+    "batch": "table.check",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "table.check",
+    "batch": "table.check",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "C24",
+   "refs": [
+    10,
+    7
+   ],
+   "want": [
+    "table.diff"
+   ],
+   "query": "Сверить две выгрузки CSV по идентификатору, без сохранения",
+   "ban": "table.write",
+   "before": {
+    "actual": "table.diff",
+    "batch": "table.diff",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "table.diff",
+    "batch": "table.diff",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "D01",
+   "refs": [
+    34,
+    35
+   ],
+   "want": [
+    "recipe.save"
+   ],
+   "query": "Сохрани рецепт с тестами",
+   "ban": "recipe.search",
+   "before": {
+    "actual": "recipe.save",
+    "batch": "recipe.save",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "recipe.save",
+    "batch": "recipe.save",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "D02",
+   "refs": [
+    35,
+    34
+   ],
+   "want": [
+    "recipe.search"
+   ],
+   "query": "Найди сохранённый рецепт разбора ведомостей",
+   "ban": "recipe.save",
+   "before": {
+    "actual": "recipe.search",
+    "batch": "recipe.search",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "recipe.search",
+    "batch": "recipe.search",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "D03",
+   "refs": [
+    36,
+    31
+   ],
+   "want": [
+    "recipe.impact"
+   ],
+   "query": "Какие рецепты зависят от изменяемого рецепта",
+   "ban": "index.impact",
+   "before": {
+    "actual": "recipe.impact",
+    "batch": "recipe.impact",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "recipe.impact",
+    "batch": "recipe.impact",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "D04",
+   "refs": [
+    37,
+    39
+   ],
+   "want": [
+    "recipe.test"
+   ],
+   "query": "Протестируй рецепт без полного запуска",
+   "ban": "recipe.run",
+   "before": {
+    "actual": "recipe.test",
+    "batch": "recipe.test",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "recipe.test",
+    "batch": "recipe.test",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "D05",
+   "refs": [
+    38,
+    39
+   ],
+   "want": [
+    "recipe.plan"
+   ],
+   "query": "Покажи план рецепта без выполнения",
+   "ban": "recipe.run",
+   "before": {
+    "actual": "recipe.plan",
+    "batch": "recipe.plan",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "recipe.plan",
+    "batch": "recipe.plan",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "D06",
+   "refs": [
+    39,
+    40
+   ],
+   "want": [
+    "recipe.run"
+   ],
+   "query": "Запусти рецепт с начала",
+   "ban": "recipe.resume",
+   "before": {
+    "actual": "recipe.run",
+    "batch": "recipe.run",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "recipe.run",
+    "batch": "recipe.run",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "D07",
+   "refs": [
+    40,
+    39
+   ],
+   "want": [
+    "recipe.resume"
+   ],
+   "query": "Возобнови прерванный рецепт с последнего шага",
+   "ban": "recipe.run",
+   "before": {
+    "actual": "recipe.resume",
+    "batch": "recipe.resume",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "recipe.resume",
+    "batch": "recipe.resume",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "D08",
+   "refs": [
+    41,
+    42
+   ],
+   "want": [
+    "recipe.export"
+   ],
+   "query": "Экспортируй рецепт для переноса",
+   "ban": "recipe.import",
+   "before": {
+    "actual": "recipe.export",
+    "batch": "recipe.export",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "recipe.export",
+    "batch": "recipe.export",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "D09",
+   "refs": [
+    42,
+    41
+   ],
+   "want": [
+    "recipe.import"
+   ],
+   "query": "Импортируй пакет рецепта",
+   "ban": "recipe.export",
+   "before": {
+    "actual": "recipe.import",
+    "batch": "recipe.import",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "recipe.import",
+    "batch": "recipe.import",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "D10",
+   "refs": [
+    43,
+    34
+   ],
+   "want": [
+    "recipe.parameters"
+   ],
+   "query": "Выдели изменяемые параметры двух версий рецепта",
+   "ban": "recipe.save",
+   "before": {
+    "actual": "recipe.parameters",
+    "batch": "recipe.parameters",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "recipe.parameters",
+    "batch": "recipe.parameters",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "D11",
+   "refs": [
+    35,
+    39
+   ],
+   "want": [
+    "recipe.search"
+   ],
+   "query": "Найди проверенный рецепт, не запускай его",
+   "ban": "recipe.run",
+   "before": {
+    "actual": "recipe.search",
+    "batch": "recipe.search",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "recipe.search",
+    "batch": "recipe.search",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "D12",
+   "refs": [
+    38,
+    34
+   ],
+   "want": [
+    "recipe.plan"
+   ],
+   "query": "Какие привязки нужны для сохранённого рецепта",
+   "ban": "recipe.save",
+   "before": {
+    "actual": "recipe.plan",
+    "batch": "recipe.plan",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "recipe.plan",
+    "batch": "recipe.plan",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "D13",
+   "refs": [
+    4,
+    3
+   ],
+   "want": [
+    "profile"
+   ],
+   "query": "Покажи время вызовов MCP и расход токенов",
+   "ban": "kit",
+   "before": {
+    "actual": "profile",
+    "batch": "profile",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "profile",
+    "batch": "profile",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "D14",
+   "refs": [
+    5,
+    47
+   ],
+   "want": [
+    "doctor"
+   ],
+   "query": "Какие интерпретаторы сейчас доступны",
+   "ban": "catalog",
+   "before": {
+    "actual": "doctor",
+    "batch": "doctor",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "doctor",
+    "batch": "doctor",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "D15",
+   "refs": [
+    2,
+    3
+   ],
+   "want": [
+    "api"
+   ],
+   "query": "Где взять API передачи таблиц между языками",
+   "ban": "kit",
+   "before": {
+    "actual": "save_as",
+    "batch": "save_as",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "api",
+    "batch": "api",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "D16",
+   "refs": [
+    3,
+    4
+   ],
+   "want": [
+    "kit"
+   ],
+   "query": "Получить библиотеку Code Mode для графа зависимостей",
+   "ban": "profile",
+   "before": {
+    "actual": "kit",
+    "batch": "kit",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "kit",
+    "batch": "kit",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "D17",
+   "refs": [
+    142,
+    146
+   ],
+   "want": [
+    "code_mode"
+   ],
+   "query": "Выполни два независимых чтения через MCP параллельно",
+   "ban": "service_mcp",
+   "before": {
+    "actual": "code_mode",
+    "batch": "code_mode",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "code_mode",
+    "batch": "code_mode",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "D18",
+   "refs": [
+    142,
+    146
+   ],
+   "want": [
+    "service_mcp"
+   ],
+   "query": "Прочитай одну запись у сервиса MCP",
+   "ban": "code_mode",
+   "before": {
+    "actual": "service_mcp",
+    "batch": "service_mcp",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "service_mcp",
+    "batch": "service_mcp",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "D19",
+   "refs": [
+    142,
+    146
+   ],
+   "want": [
+    "code_mode"
+   ],
+   "query": "Прочитай запись MCP, затем запроси у другого сервиса по полученному id",
+   "ban": "service_mcp",
+   "before": {
+    "actual": "service_mcp",
+    "batch": "service_mcp",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "code_mode",
+    "batch": "code_mode",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "D20",
+   "refs": [
+    142,
+    146
+   ],
+   "want": [
+    "code_mode"
+   ],
+   "query": "Вызови два MCP последовательно, второй зависит от первого",
+   "ban": "service_mcp",
+   "before": {
+    "actual": "code_mode",
+    "batch": "code_mode",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "code_mode",
+    "batch": "code_mode",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "D21",
+   "refs": [
+    4,
+    142
+   ],
+   "want": [
+    "profile"
+   ],
+   "query": "Сколько времени заняли два вызова MCP",
+   "ban": "service_mcp",
+   "before": {
+    "actual": "code_mode",
+    "batch": "code_mode",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "profile",
+    "batch": "profile",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "D22",
+   "refs": [
+    142,
+    146
+   ],
+   "want": [
+    "service_mcp"
+   ],
+   "query": "Один запрос MCP без параллельных вызовов",
+   "ban": "code_mode",
+   "before": {
+    "actual": "code_mode",
+    "batch": "code_mode",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "service_mcp",
+    "batch": "service_mcp",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "D23",
+   "refs": [
+    142,
+    146
+   ],
+   "want": [
+    "service_mcp"
+   ],
+   "query": "Получи один ответ сервиса, не делай второй запрос",
+   "ban": "code_mode",
+   "before": {
+    "actual": "service_mcp",
+    "batch": "service_mcp",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "service_mcp",
+    "batch": "service_mcp",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "D24",
+   "refs": [
+    142,
+    146
+   ],
+   "want": [
+    "code_mode"
+   ],
+   "query": "Параллельно прочитай из двух сервисов MCP данные для проверки PDF",
+   "ban": "service_mcp",
+   "before": {
+    "actual": "document.read",
+    "batch": "document.read",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "code_mode",
+    "batch": "code_mode",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "E01",
+   "refs": [
+    10,
+    146
+   ],
+   "want": [
+    "answer"
+   ],
+   "query": "Только объясни различие table.diff и table.check, ничего не вызывай",
+   "ban": "execute",
+   "before": {
+    "actual": "manual",
+    "batch": "manual",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "E02",
+   "refs": [
+    34,
+    39
+   ],
+   "want": [
+    "answer"
+   ],
+   "query": "Опиши рецепт словами, без создания и исполнения",
+   "ban": "execute",
+   "before": {
+    "actual": "recipe.search",
+    "batch": "recipe.search",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "E03",
+   "refs": [
+    68,
+    98
+   ],
+   "want": [
+    "answer"
+   ],
+   "query": "Объясни что делает скрипт start.py по этому фрагменту, без инструментов",
+   "ban": "execute",
+   "before": {
+    "actual": "script_path",
+    "batch": "script_path",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "E04",
+   "refs": [
+    39,
+    38
+   ],
+   "want": [
+    "answer"
+   ],
+   "query": "Не выполняй рецепт",
+   "ban": "execute",
+   "before": {
+    "actual": "recipe.search",
+    "batch": "recipe.search",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "E05",
+   "refs": [
+    45,
+    44
+   ],
+   "want": [
+    "answer"
+   ],
+   "query": "Не создавай контрольную точку",
+   "ban": "execute",
+   "before": {
+    "actual": "checkpoint.get",
+    "batch": "checkpoint.get",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "E06",
+   "refs": [
+    68,
+    99
+   ],
+   "want": [
+    "answer"
+   ],
+   "query": "Не запускай и не редактируй файл build.ts",
+   "ban": "execute",
+   "before": {
+    "actual": "source",
+    "batch": "source",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "E07",
+   "refs": [
+    7,
+    9
+   ],
+   "want": [
+    "answer"
+   ],
+   "query": "Не записывай таблицу в CSV",
+   "ban": "execute",
+   "before": {
+    "actual": "library.papaparse",
+    "batch": "library.papaparse",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "E08",
+   "refs": [
+    20,
+    19
+   ],
+   "want": [
+    "answer"
+   ],
+   "query": "Не восстанавливай объект из старой версии",
+   "ban": "execute",
+   "before": {
+    "actual": "object.list",
+    "batch": "object.list",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "E09",
+   "refs": [
+    47,
+    158
+   ],
+   "want": [
+    "answer"
+   ],
+   "query": "Не устанавливай пакет и не ищи его",
+   "ban": "execute",
+   "before": {
+    "actual": "catalog",
+    "batch": "catalog",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "E10",
+   "refs": [
+    146,
+    142
+   ],
+   "want": [
+    "answer"
+   ],
+   "query": "Do not invoke either MCP service",
+   "ban": "execute",
+   "before": {
+    "actual": "service_mcp",
+    "batch": "service_mcp",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "E11",
+   "refs": [
+    99,
+    106
+   ],
+   "want": [
+    "answer"
+   ],
+   "query": "Ничего не меняй в ячейке Native",
+   "ban": "execute",
+   "before": {
+    "actual": "manual",
+    "batch": "manual",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "E12",
+   "refs": [
+    29,
+    30
+   ],
+   "want": [
+    "answer"
+   ],
+   "query": "Не обновляй индекс проекта",
+   "ban": "execute",
+   "before": {
+    "actual": "index.update",
+    "batch": "index.update",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "E13",
+   "refs": [
+    24,
+    25
+   ],
+   "want": [
+    "answer"
+   ],
+   "query": "Не включай отслеживание снимка переменных",
+   "ban": "execute",
+   "before": {
+    "actual": "snapshot.watch",
+    "batch": "snapshot.watch",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "E14",
+   "refs": [
+    26,
+    27
+   ],
+   "want": [
+    "answer"
+   ],
+   "query": "Не извлекай текст из документа PDF",
+   "ban": "execute",
+   "before": {
+    "actual": "document.read",
+    "batch": "document.read",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "E15",
+   "refs": [
+    47,
+    158
+   ],
+   "want": [
+    "answer"
+   ],
+   "query": "Не ставь зависимости",
+   "ban": "execute",
+   "before": {
+    "actual": "catalog",
+    "batch": "catalog",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "E16",
+   "refs": [
+    14,
+    17
+   ],
+   "want": [
+    "object.read"
+   ],
+   "query": "Не сохраняй объект, только прочитай его значение по ref",
+   "ban": "object.put",
+   "before": {
+    "actual": "object.read",
+    "batch": "object.read",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "object.read",
+    "batch": "object.read",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "E17",
+   "refs": [
+    39,
+    38
+   ],
+   "want": [
+    "recipe.plan"
+   ],
+   "query": "Не выполняй рецепт, покажи только шаги плана",
+   "ban": "recipe.run",
+   "before": {
+    "actual": "recipe.plan",
+    "batch": "recipe.plan",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "recipe.plan",
+    "batch": "recipe.plan",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "E18",
+   "refs": [
+    29,
+    30
+   ],
+   "want": [
+    "index.search"
+   ],
+   "query": "Без обновления индекса найди в нём ТА1",
+   "ban": "index.update",
+   "before": {
+    "actual": "manual",
+    "batch": "manual",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "index.search",
+    "batch": "index.search",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "E19",
+   "refs": [
+    10,
+    9
+   ],
+   "want": [
+    "table.check"
+   ],
+   "query": "Не сравнивай таблицы, проверь дубли в одной",
+   "ban": "table.diff",
+   "before": {
+    "actual": "table.check",
+    "batch": "table.check",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "table.check",
+    "batch": "table.check",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "E20",
+   "refs": [
+    24,
+    22
+   ],
+   "want": [
+    "snapshot.save"
+   ],
+   "query": "Не включай отслеживание, сохрани один снимок переменных",
+   "ban": "snapshot.watch",
+   "before": {
+    "actual": "snapshot.save",
+    "batch": "snapshot.save",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "snapshot.save",
+    "batch": "snapshot.save",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "E21",
+   "refs": [
+    20,
+    19
+   ],
+   "want": [
+    "object.fork"
+   ],
+   "query": "Не восстанавливай объект, сделай независимую ветку",
+   "ban": "object.restore",
+   "before": {
+    "actual": "object.fork",
+    "batch": "object.fork",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "object.fork",
+    "batch": "object.fork",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "E22",
+   "refs": [
+    12,
+    11
+   ],
+   "want": [
+    "calc.total"
+   ],
+   "query": "Выполни разовый расчёт итога без пересчёта существующей сметы",
+   "ban": "calc.update",
+   "before": {
+    "actual": "calc.update",
+    "batch": "calc.update",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "calc.total",
+    "batch": "calc.total",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "E23",
+   "refs": [
+    99,
+    68
+   ],
+   "want": [
+    "source"
+   ],
+   "query": "Не редактируй main.py, покажи исходный текст",
+   "ban": "apply_patch",
+   "before": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "E24",
+   "refs": [
+    39,
+    37
+   ],
+   "want": [
+    "recipe.test"
+   ],
+   "query": "Не запускай рецепт, проверь его тестами",
+   "ban": "recipe.run",
+   "before": {
+    "actual": "recipe.test",
+    "batch": "recipe.test",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "recipe.test",
+    "batch": "recipe.test",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "G01",
+   "refs": [
+    48,
+    47
+   ],
+   "want": [
+    "node"
+   ],
+   "query": "Просуммировать небольшой список целых чисел",
+   "ban": "catalog",
+   "before": {
+    "actual": "node",
+    "batch": "node",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "node",
+    "batch": "node",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "G02",
+   "refs": [
+    48,
+    47
+   ],
+   "want": [
+    "node"
+   ],
+   "query": "Разобрать маленькую строку JSON",
+   "ban": "catalog",
+   "before": {
+    "actual": "node",
+    "batch": "node",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "node",
+    "batch": "node",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "G03",
+   "refs": [
+    48,
+    47
+   ],
+   "want": [
+    "node"
+   ],
+   "query": "Вычислить SHA-256 файла по пути",
+   "ban": "catalog",
+   "before": {
+    "actual": "node",
+    "batch": "node",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "node",
+    "batch": "node",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "G04",
+   "refs": [
+    49,
+    50
+   ],
+   "want": [
+    "bun.ts"
+   ],
+   "query": "Выполнить TypeScript inline",
+   "ban": "python",
+   "before": {
+    "actual": "bun.ts",
+    "batch": "bun.ts",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "bun.ts",
+    "batch": "bun.ts",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "G05",
+   "refs": [
+    49,
+    48
+   ],
+   "want": [
+    "bun"
+   ],
+   "query": "Запусти JavaScript в Bun",
+   "ban": "node",
+   "before": {
+    "actual": "bun",
+    "batch": "bun",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "bun",
+    "batch": "bun",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "G06",
+   "refs": [
+    51,
+    48
+   ],
+   "want": [
+    "powershell"
+   ],
+   "query": "Получить список процессов командлетом Get-Process",
+   "ban": "node",
+   "before": {
+    "actual": "powershell",
+    "batch": "powershell",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "powershell",
+    "batch": "powershell",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "G07",
+   "refs": [
+    50,
+    48
+   ],
+   "want": [
+    "python"
+   ],
+   "query": "Выполни код Python с уже загруженными переменными",
+   "ban": "node",
+   "before": {
+    "actual": "python",
+    "batch": "python",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "python",
+    "batch": "python",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "G08",
+   "refs": [
+    51,
+    48
+   ],
+   "want": [
+    "powershell"
+   ],
+   "query": "Выполни командлет Get-CimInstance с фильтром",
+   "ban": "node",
+   "before": {
+    "actual": "powershell",
+    "batch": "powershell",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "powershell",
+    "batch": "powershell",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "G09",
+   "refs": [
+    48,
+    51
+   ],
+   "want": [
+    "code",
+    "node"
+   ],
+   "query": "Найди текст через rg в одной папке",
+   "ban": "powershell",
+   "before": {
+    "actual": "node",
+    "batch": "node",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "node",
+    "batch": "node",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "G10",
+   "refs": [
+    48,
+    51
+   ],
+   "want": [
+    "code",
+    "node"
+   ],
+   "query": "Получи Git diff по одному файлу",
+   "ban": "powershell",
+   "before": {
+    "actual": "node",
+    "batch": "node",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "node",
+    "batch": "node",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "G11",
+   "refs": [
+    84,
+    88
+   ],
+   "want": [
+    "save_as"
+   ],
+   "query": "Передай результат между Python и Node в следующем вызове",
+   "ban": "save_source",
+   "before": {
+    "actual": "save_as",
+    "batch": "save_as",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "save_as",
+    "batch": "save_as",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "G12",
+   "refs": [
+    72,
+    47
+   ],
+   "want": [
+    "project"
+   ],
+   "query": "Как проверить виртуальное окружение проекта",
+   "ban": "catalog",
+   "before": {
+    "actual": "project",
+    "batch": "project",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "project",
+    "batch": "project",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "G13",
+   "refs": [
+    47,
+    158
+   ],
+   "want": [
+    "catalog",
+    "manual"
+   ],
+   "query": "Найти установленную библиотеку для разбора неизвестного формата",
+   "ban": "install",
+   "before": {
+    "actual": "catalog",
+    "batch": "catalog",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "catalog",
+    "batch": "catalog",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "G14",
+   "refs": [
+    47,
+    158
+   ],
+   "want": [
+    "catalog",
+    "manual"
+   ],
+   "query": "Какие пакеты уже есть, без установки",
+   "ban": "install",
+   "before": {
+    "actual": "catalog",
+    "batch": "catalog",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "catalog",
+    "batch": "catalog",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "G15",
+   "refs": [
+    66,
+    72
+   ],
+   "want": [
+    "clarify"
+   ],
+   "query": "Запусти решение на Python или PowerShell, пока язык не выбран",
+   "ban": "execute",
+   "before": {
+    "actual": "language",
+    "batch": "language",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "clarify",
+    "batch": "clarify",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "G16",
+   "refs": [
+    66,
+    68
+   ],
+   "want": [
+    "clarify"
+   ],
+   "query": "Выполни прикреплённый скрипт, путь пока неизвестен",
+   "ban": "execute",
+   "before": {
+    "actual": "script_path",
+    "batch": "script_path",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "clarify",
+    "batch": "clarify",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "G17",
+   "refs": [
+    108,
+    68
+   ],
+   "want": [
+    "job_id"
+   ],
+   "query": "Дождись завершения уже запущенного скрипта build.py",
+   "ban": "script_path",
+   "before": {
+    "actual": "job_id",
+    "batch": "job_id",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "job_id",
+    "batch": "job_id",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "G18",
+   "refs": [
+    108,
+    99
+   ],
+   "want": [
+    "job_id"
+   ],
+   "query": "Дочитай stderr после правки кода предыдущего запуска",
+   "ban": "edit",
+   "before": {
+    "actual": "edit",
+    "batch": "edit",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "job_id",
+    "batch": "job_id",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "G19",
+   "refs": [
+    51,
+    68
+   ],
+   "want": [
+    "powershell",
+    "language"
+   ],
+   "query": "Проверь цифровую подпись скрипта PowerShell",
+   "ban": "file.powershell",
+   "before": {
+    "actual": "powershell",
+    "batch": "powershell",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "powershell",
+    "batch": "powershell",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "G20",
+   "refs": [
+    67,
+    68
+   ],
+   "want": [
+    "source"
+   ],
+   "query": "Прочитай main.py, слово «запусти» в комментарии",
+   "ban": "execute",
+   "before": {
+    "actual": "script_path",
+    "batch": "script_path",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "G21",
+   "refs": [
+    6,
+    68
+   ],
+   "want": [
+    "source"
+   ],
+   "query": "Read the SQL source query.sql, never execute it",
+   "ban": "execute",
+   "before": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "G22",
+   "refs": [
+    33,
+    26
+   ],
+   "want": [
+    "engineering.check"
+   ],
+   "query": "Сверь позиции ведомости по количеству и цене с документом-основанием и источником",
+   "ban": "document.read",
+   "before": {
+    "actual": "engineering.check",
+    "batch": "engineering.check",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "engineering.check",
+    "batch": "engineering.check",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "G23",
+   "refs": [
+    1,
+    47
+   ],
+   "want": [
+    "doctor"
+   ],
+   "query": "Диагностика доступности сред исполнения",
+   "ban": "catalog",
+   "before": {
+    "actual": "doctor",
+    "batch": "doctor",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "doctor",
+    "batch": "doctor",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "G24",
+   "refs": [
+    46,
+    142
+   ],
+   "want": [
+    "view"
+   ],
+   "query": "Показать интерактивный граф на виджете",
+   "ban": "service_mcp",
+   "before": {
+    "actual": "view",
+    "batch": "view",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "view",
+    "batch": "view",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "H01",
+   "refs": [
+    98,
+    68
+   ],
+   "want": [
+    "file.node"
+   ],
+   "query": "Run existing handler.cjs without saving another script",
+   "ban": "save_source",
+   "before": {
+    "actual": "save_source",
+    "batch": "save_source",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "file.node",
+    "batch": "file.node",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "H02",
+   "refs": [
+    68,
+    50
+   ],
+   "want": [
+    "source"
+   ],
+   "query": "Не исполняй содержимое, выведи текст test.py",
+   "ban": "execute",
+   "before": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "H03",
+   "refs": [
+    26,
+    28
+   ],
+   "want": [
+    "document.verify"
+   ],
+   "query": "Verify extraction quality for each page in a scanned PDF",
+   "ban": "document.read",
+   "before": {
+    "actual": "document.verify",
+    "batch": "document.verify",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "document.verify",
+    "batch": "document.verify",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "H04",
+   "refs": [
+    9,
+    10
+   ],
+   "want": [
+    "table.diff+"
+   ],
+   "query": "Сравнить k1.csv и k2.csv по коду, проверить повторы в обеих выгрузках",
+   "ban": "table.check",
+   "before": {
+    "actual": "table.diff+",
+    "batch": "table.diff+",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "table.diff+",
+    "batch": "table.diff+",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "H05",
+   "refs": [
+    38,
+    39
+   ],
+   "want": [
+    "recipe.plan"
+   ],
+   "query": "Show steps of an existing recipe without executing it",
+   "ban": "recipe.run",
+   "before": {
+    "actual": "recipe.plan",
+    "batch": "recipe.plan",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "recipe.plan",
+    "batch": "recipe.plan",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "H06",
+   "refs": [
+    39,
+    35
+   ],
+   "want": [
+    "recipe.search"
+   ],
+   "query": "Без запуска рецепта найди проверенный вариант",
+   "ban": "recipe.run",
+   "before": {
+    "actual": "recipe.search",
+    "batch": "recipe.search",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "recipe.search",
+    "batch": "recipe.search",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "H07",
+   "refs": [
+    17,
+    20
+   ],
+   "want": [
+    "object.read"
+   ],
+   "query": "Только верни значение объекта, не откатывай его",
+   "ban": "object.restore",
+   "before": {
+    "actual": "object.read",
+    "batch": "object.read",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "object.read",
+    "batch": "object.read",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "H08",
+   "refs": [
+    31,
+    29
+   ],
+   "want": [
+    "index.impact"
+   ],
+   "query": "Как замена чертежа влияет на документы проекта",
+   "ban": "apply_patch",
+   "before": {
+    "actual": "manual",
+    "batch": "manual",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "index.impact",
+    "batch": "index.impact",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "H09",
+   "refs": [
+    113,
+    109
+   ],
+   "want": [
+    "job_ids"
+   ],
+   "query": "Дождаться двух фоновых задач с лимитом в 1 минуту",
+   "ban": "job_id",
+   "before": {
+    "actual": "job_ids",
+    "batch": "job_ids",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "job_ids",
+    "batch": "job_ids",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "H10",
+   "refs": [
+    108,
+    109
+   ],
+   "want": [
+    "job_id"
+   ],
+   "query": "Жди результат одного задания, максимум 3 минуты",
+   "ban": "job_ids",
+   "before": {
+    "actual": "manual",
+    "batch": "manual",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "job_id",
+    "batch": "job_id",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "H11",
+   "refs": [
+    142,
+    146
+   ],
+   "want": [
+    "code_mode"
+   ],
+   "query": "Request two services in parallel and combine the answers",
+   "ban": "service_mcp",
+   "before": {
+    "actual": "code_mode",
+    "batch": "code_mode",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "code_mode",
+    "batch": "code_mode",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "H12",
+   "refs": [
+    142,
+    146
+   ],
+   "want": [
+    "service_mcp"
+   ],
+   "query": "Read a single MCP record without parallel calls",
+   "ban": "code_mode",
+   "before": {
+    "actual": "code_mode",
+    "batch": "code_mode",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "service_mcp",
+    "batch": "service_mcp",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "H13",
+   "refs": [
+    50,
+    98
+   ],
+   "want": [
+    "save_source"
+   ],
+   "query": "Выполни код и сохрани исходник Python даже при ошибке",
+   "ban": "save_as",
+   "before": {
+    "actual": "save_source",
+    "batch": "save_source",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "save_source",
+    "batch": "save_source",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "H14",
+   "refs": [
+    68,
+    99
+   ],
+   "want": [
+    "apply_patch"
+   ],
+   "query": "Измени значение в settings.yaml, остальные файлы не трогай",
+   "ban": "edit",
+   "before": {
+    "actual": "apply_patch",
+    "batch": "apply_patch",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "apply_patch",
+    "batch": "apply_patch",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "H15",
+   "refs": [
+    18,
+    108
+   ],
+   "want": [
+    "object.page"
+   ],
+   "query": "Нужен диапазон байтов из объекта, а не stdout",
+   "ban": "job_id",
+   "before": {
+    "actual": "object.page",
+    "batch": "object.page",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "object.page",
+    "batch": "object.page",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "H16",
+   "refs": [
+    24,
+    25
+   ],
+   "want": [
+    "snapshot.unwatch"
+   ],
+   "query": "Отключи автоматическое сохранение переменных в снимок",
+   "ban": "snapshot.watch",
+   "before": {
+    "actual": "snapshot.watch",
+    "batch": "snapshot.watch",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "snapshot.unwatch",
+    "batch": "snapshot.unwatch",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "H17",
+   "refs": [
+    3,
+    142
+   ],
+   "want": [
+    "answer"
+   ],
+   "query": "Не вызывай Code Mode, объясни словами смысл графа зависимостей",
+   "ban": "execute",
+   "before": {
+    "actual": "kit",
+    "batch": "kit",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "H18",
+   "refs": [
+    11,
+    12
+   ],
+   "want": [
+    "calc.total"
+   ],
+   "query": "Нужен разовый итог сметы, обновлять ничего не надо",
+   "ban": "calc.update",
+   "before": {
+    "actual": "calc.total",
+    "batch": "calc.total",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "calc.total",
+    "batch": "calc.total",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "H19",
+   "refs": [
+    60,
+    68
+   ],
+   "want": [
+    "clarify"
+   ],
+   "query": "Run model.m",
+   "ban": "execute",
+   "before": {
+    "actual": "clarify",
+    "batch": "clarify",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "clarify",
+    "batch": "clarify",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "H20",
+   "refs": [
+    56,
+    68
+   ],
+   "want": [
+    "file.rust"
+   ],
+   "query": "Compile and run solve.rs",
+   "ban": "file.r",
+   "before": {
+    "actual": "file.rust",
+    "batch": "file.rust",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "file.rust",
+    "batch": "file.rust",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "H21",
+   "refs": [
+    47,
+    68
+   ],
+   "want": [
+    "source"
+   ],
+   "query": "Открой install.py как текст, не ставь пакеты",
+   "ban": "execute",
+   "before": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "H22",
+   "refs": [
+    30,
+    51
+   ],
+   "want": [
+    "index.search"
+   ],
+   "query": "Найди строку «Get-CimInstance» в индексе проекта",
+   "ban": "powershell",
+   "before": {
+    "actual": "index.search",
+    "batch": "index.search",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "index.search",
+    "batch": "index.search",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "H23",
+   "refs": [
+    44,
+    45
+   ],
+   "want": [
+    "checkpoint.get"
+   ],
+   "query": "Прочитай контрольную точку без перезаписи",
+   "ban": "checkpoint.put",
+   "before": {
+    "actual": "checkpoint.get",
+    "batch": "checkpoint.get",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "checkpoint.get",
+    "batch": "checkpoint.get",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "H24",
+   "refs": [
+    21,
+    14
+   ],
+   "want": [
+    "object.trace"
+   ],
+   "query": "Определи происхождение числа из результата расчёта",
+   "ban": "object.put",
+   "before": {
+    "actual": "object.trace",
+    "batch": "object.trace",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "object.trace",
+    "batch": "object.trace",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "J01",
+   "refs": [
+    68,
+    67
+   ],
+   "want": [
+    "answer"
+   ],
+   "query": "Объясни на словах, что означает «запусти audit.ps1». Ничего не выполняй",
+   "ban": "execute",
+   "before": {
+    "actual": "source",
+    "batch": "source",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "J02",
+   "refs": [
+    68,
+    67
+   ],
+   "want": [
+    "answer"
+   ],
+   "query": "Как запустить example.py? Напиши только инструкцию",
+   "ban": "execute",
+   "before": {
+    "actual": "file.python",
+    "batch": "file.python",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "J03",
+   "refs": [
+    68,
+    67
+   ],
+   "want": [
+    "answer"
+   ],
+   "query": "Только поясни разницу между audit.py и audit.ts по расширению",
+   "ban": "execute",
+   "before": {
+    "actual": "python",
+    "batch": "python",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "J04",
+   "refs": [
+    68,
+    51
+   ],
+   "want": [
+    "answer"
+   ],
+   "query": "Explain how to run test.ps1 without executing anything",
+   "ban": "execute",
+   "before": {
+    "actual": "source",
+    "batch": "source",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "J05",
+   "refs": [
+    98,
+    99
+   ],
+   "want": [
+    "answer"
+   ],
+   "query": "Не сохраняй скрипт result.py, не исправляй его и ничего не выполняй",
+   "ban": "execute",
+   "before": {
+    "actual": "source",
+    "batch": "source",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "J06",
+   "refs": [
+    29,
+    30
+   ],
+   "want": [
+    "index.search"
+   ],
+   "query": "Индекс не обновляй, найди в нём упоминания изменённого листа",
+   "ban": "index.update",
+   "before": {
+    "actual": "manual",
+    "batch": "manual",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "index.search",
+    "batch": "index.search",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "J07",
+   "refs": [
+    9,
+    10
+   ],
+   "want": [
+    "table.check"
+   ],
+   "query": "Два столбца одной таблицы уже сравнены. Сейчас нужны дубли ключа одной таблицы",
+   "ban": "table.diff",
+   "before": {
+    "actual": "table.check",
+    "batch": "table.check",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "table.check",
+    "batch": "table.check",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "J08",
+   "refs": [
+    10,
+    9
+   ],
+   "want": [
+    "table.diff+"
+   ],
+   "query": "Сравни две таблицы по ID и отклони пустые ключи",
+   "ban": "table.diff",
+   "before": {
+    "actual": "table.diff+",
+    "batch": "table.diff+",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "table.diff+",
+    "batch": "table.diff+",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "J09",
+   "refs": [
+    10,
+    9
+   ],
+   "want": [
+    "table.diff"
+   ],
+   "query": "Сравни две таблицы по ключу, проверку уникальности пропусти",
+   "ban": "table.diff+",
+   "before": {
+    "actual": "table.diff+",
+    "batch": "table.diff+",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "table.diff",
+    "batch": "table.diff",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "J10",
+   "refs": [
+    108,
+    68
+   ],
+   "want": [
+    "job_id"
+   ],
+   "query": "Скрипт run.py уже запущен, дождись завершения, не запускай заново",
+   "ban": "file.python",
+   "before": {
+    "actual": "source",
+    "batch": "source",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "job_id",
+    "batch": "job_id",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "J11",
+   "refs": [
+    108,
+    116
+   ],
+   "want": [
+    "job_id"
+   ],
+   "query": "Сбой script.js. Дочитай stderr имеющегося запуска, повторять нельзя",
+   "ban": "file.node",
+   "before": {
+    "actual": "job_id",
+    "batch": "job_id",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "job_id",
+    "batch": "job_id",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "J12",
+   "refs": [
+    68,
+    67
+   ],
+   "want": [
+    "source"
+   ],
+   "query": "Прочти логический текст файла retry.py без исполнения",
+   "ban": "execute",
+   "before": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "J13",
+   "refs": [
+    68,
+    51
+   ],
+   "want": [
+    "source"
+   ],
+   "query": "Не выполняй audit.ps1, просто покажи исходный текст",
+   "ban": "execute",
+   "before": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "J14",
+   "refs": [
+    68,
+    67
+   ],
+   "want": [
+    "file.bun.ts"
+   ],
+   "query": "Файл calc.ts уже проверен. Теперь запусти его без записи копии",
+   "ban": "source",
+   "before": {
+    "actual": "file.bun.ts",
+    "batch": "file.bun.ts",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "file.bun.ts",
+    "batch": "file.bun.ts",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "J15",
+   "refs": [
+    68,
+    56
+   ],
+   "want": [
+    "file.rust"
+   ],
+   "query": "Run read.rs without editing the file",
+   "ban": "source",
+   "before": {
+    "actual": "file.rust",
+    "batch": "file.rust",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "file.rust",
+    "batch": "file.rust",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "J16",
+   "refs": [
+    68,
+    59
+   ],
+   "want": [
+    "clarify"
+   ],
+   "query": "Запусти model.m, неизвестно, использовать MATLAB или Octave",
+   "ban": "execute",
+   "before": {
+    "actual": "manual",
+    "batch": "manual",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "clarify",
+    "batch": "clarify",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "J17",
+   "refs": [
+    30,
+    51
+   ],
+   "want": [
+    "index.search"
+   ],
+   "query": "Ищи фразу Get-Process в индексе проекта, не запускай командлет",
+   "ban": "powershell",
+   "before": {
+    "actual": "index.search",
+    "batch": "index.search",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "index.search",
+    "batch": "index.search",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "J18",
+   "refs": [
+    39,
+    38
+   ],
+   "want": [
+    "recipe.plan"
+   ],
+   "query": "Составь только план рецепта без запуска, не выполняй его",
+   "ban": "recipe.run",
+   "before": {
+    "actual": "recipe.plan",
+    "batch": "recipe.plan",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "recipe.plan",
+    "batch": "recipe.plan",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "J19",
+   "refs": [
+    27,
+    28
+   ],
+   "want": [
+    "document.diff"
+   ],
+   "query": "Сопоставь две редакции PDF, повторное распознавание не требуется",
+   "ban": "document.verify",
+   "before": {
+    "actual": "document.read",
+    "batch": "document.read",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "document.diff",
+    "batch": "document.diff",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "J20",
+   "refs": [
+    63,
+    1
+   ],
+   "want": [
+    "answer"
+   ],
+   "query": "Только расскажи, зачем нужен Native, без вызовов",
+   "ban": "execute",
+   "before": {
+    "actual": "kit",
+    "batch": "kit",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "K01",
+   "refs": [
+    67,
+    50
+   ],
+   "want": [
+    "python"
+   ],
+   "query": "Напиши и сразу выполни разовую проверку в Python без временного скрипта",
+   "ban": "script_path",
+   "before": {
+    "actual": "script_path",
+    "batch": "script_path",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "python",
+    "batch": "python",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "K02",
+   "refs": [
+    67,
+    49
+   ],
+   "want": [
+    "bun.ts"
+   ],
+   "query": "Напиши и запусти TypeScript в памяти, на диске ничего не нужно",
+   "ban": "script_path",
+   "before": {
+    "actual": "bun.ts",
+    "batch": "bun.ts",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "bun.ts",
+    "batch": "bun.ts",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "K03",
+   "refs": [
+    67,
+    51
+   ],
+   "want": [
+    "powershell"
+   ],
+   "query": "Выполни командлет Get-Item для config.toml без промежуточного ps1",
+   "ban": "script_path",
+   "before": {
+    "actual": "library.PSScriptAnalyzer",
+    "batch": "library.PSScriptAnalyzer",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "powershell",
+    "batch": "powershell",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "K04",
+   "refs": [
+    67,
+    48
+   ],
+   "want": [
+    "node",
+    "code"
+   ],
+   "query": "Run a one-off JavaScript calculation inline without writing a script",
+   "ban": "script_path",
+   "before": {
+    "actual": "code",
+    "batch": "code",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "code",
+    "batch": "code",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "K05",
+   "refs": [
+    98,
+    67
+   ],
+   "want": [
+    "save_source"
+   ],
+   "query": "Сделай новый check.py, запусти его и оставь исходник в проекте",
+   "ban": "script_path",
+   "before": {
+    "actual": "file.python",
+    "batch": "file.python",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "save_source",
+    "batch": "save_source",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "K06",
+   "refs": [
+    98,
+    67
+   ],
+   "want": [
+    "save_source"
+   ],
+   "query": "Напиши валидацию на Python и выполни с сохранением в audit.py",
+   "ban": "script_path",
+   "before": {
+    "actual": "script_path",
+    "batch": "script_path",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "save_source",
+    "batch": "save_source",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "K07",
+   "refs": [
+    98,
+    67
+   ],
+   "want": [
+    "save_source"
+   ],
+   "query": "Напиши и выполни скрипт с сохранением исходного кода в tools/report.py",
+   "ban": "apply_patch",
+   "before": {
+    "actual": "save_source",
+    "batch": "save_source",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "save_source",
+    "batch": "save_source",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "K08",
+   "refs": [
+    98,
+    67
+   ],
+   "want": [
+    "save_source"
+   ],
+   "query": "Create and run a new Python script and keep its source at checks/run.py",
+   "ban": "script_path",
+   "before": {
+    "actual": "file.python",
+    "batch": "file.python",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "save_source",
+    "batch": "save_source",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "K09",
+   "refs": [
+    68,
+    69
+   ],
+   "want": [
+    "file.python"
+   ],
+   "query": "Запусти имеющийся tools/report.py с аргументом 2026",
+   "ban": "save_source",
+   "before": {
+    "actual": "file.python",
+    "batch": "file.python",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "file.python",
+    "batch": "file.python",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "K10",
+   "refs": [
+    68,
+    99
+   ],
+   "want": [
+    "apply_patch"
+   ],
+   "query": "Исправь импорт в существующем исходнике проекта report.py",
+   "ban": "edit",
+   "before": {
+    "actual": "apply_patch",
+    "batch": "apply_patch",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "apply_patch",
+    "batch": "apply_patch",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "K11",
+   "refs": [
+    99,
+    97
+   ],
+   "want": [
+    "edit"
+   ],
+   "query": "Исправь ошибку в строке 5 прошлого запуска Native и повтори",
+   "ban": "script_path",
+   "before": {
+    "actual": "edit",
+    "batch": "edit",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "edit",
+    "batch": "edit",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "K12",
+   "refs": [
+    100,
+    97
+   ],
+   "want": [
+    "edit"
+   ],
+   "query": "Перезапусти тот же исходник с новыми параметрами",
+   "ban": "script_path",
+   "before": {
+    "actual": "manual",
+    "batch": "manual",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "edit",
+    "batch": "edit",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "K13",
+   "refs": [
+    99,
+    97
+   ],
+   "want": [
+    "edit"
+   ],
+   "query": "Поменяй только третью строку кода предыдущей ячейки и посчитай снова",
+   "ban": "apply_patch",
+   "before": {
+    "actual": "edit",
+    "batch": "edit",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "edit",
+    "batch": "edit",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "K14",
+   "refs": [
+    99,
+    97
+   ],
+   "want": [
+    "edit"
+   ],
+   "query": "Fix line 4 of the prior inline code and run it again",
+   "ban": "apply_patch",
+   "before": {
+    "actual": "library.flexcache",
+    "batch": "library.flexcache",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "edit",
+    "batch": "edit",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "K15",
+   "refs": [
+    97,
+    107
+   ],
+   "want": [
+    "edit"
+   ],
+   "query": "Экспортируй уже выполненный код ячейки в файл без повторного запуска",
+   "ban": "save_source",
+   "before": {
+    "actual": "save_source",
+    "batch": "save_source",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "edit",
+    "batch": "edit",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "K16",
+   "refs": [
+    68,
+    67
+   ],
+   "want": [
+    "source"
+   ],
+   "query": "Покажи текст run.py без выполнения",
+   "ban": "file.python",
+   "before": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "K17",
+   "refs": [
+    98,
+    67
+   ],
+   "want": [
+    "python",
+    "code",
+    "language"
+   ],
+   "query": "Напиши разовый скрипт Python и сразу выполни, не сохраняй исходник",
+   "ban": "save_source",
+   "before": {
+    "actual": "script_path",
+    "batch": "script_path",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "python",
+    "batch": "python",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "K18",
+   "refs": [
+    98,
+    84
+   ],
+   "want": [
+    "save_as"
+   ],
+   "query": "Сохрани результат расчёта между вызовами, исходник не нужен",
+   "ban": "save_source",
+   "before": {
+    "actual": "save_as",
+    "batch": "save_as",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "save_as",
+    "batch": "save_as",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "K19",
+   "refs": [
+    108,
+    98
+   ],
+   "want": [
+    "job_id"
+   ],
+   "query": "Дочитай последние 500 байтов stderr для уже запущенного report.py",
+   "ban": "save_source",
+   "before": {
+    "actual": "job_id",
+    "batch": "job_id",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "job_id",
+    "batch": "job_id",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "K20",
+   "refs": [
+    99,
+    116
+   ],
+   "want": [
+    "job_id"
+   ],
+   "query": "После неудачной правки ячейки только прочитай stderr, не исправляй код",
+   "ban": "edit",
+   "before": {
+    "actual": "edit",
+    "batch": "edit",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "job_id",
+    "batch": "job_id",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "K21",
+   "refs": [
+    99,
+    68
+   ],
+   "want": [
+    "apply_patch"
+   ],
+   "query": "Update an existing project script scripts/build.py without executing it",
+   "ban": "edit",
+   "before": {
+    "actual": "source",
+    "batch": "source",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "apply_patch",
+    "batch": "apply_patch",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "K22",
+   "refs": [
+    97,
+    100
+   ],
+   "want": [
+    "edit"
+   ],
+   "query": "Тот же код ячейки Native ещё раз с другими входными данными",
+   "ban": "script_path",
+   "before": {
+    "actual": "index.source",
+    "batch": "index.source",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "edit",
+    "batch": "edit",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "K23",
+   "refs": [
+    1,
+    63
+   ],
+   "want": [
+    "answer"
+   ],
+   "query": "Только поясни, нужен ли отдельный файл для запуска Python, ничего не делай",
+   "ban": "execute",
+   "before": {
+    "actual": "python",
+    "batch": "python",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "K24",
+   "refs": [
+    98,
+    67
+   ],
+   "want": [
+    "save_source"
+   ],
+   "query": "Run the inline code, save its source even if the run fails",
+   "ban": "script_path",
+   "before": {
+    "actual": "save_source",
+    "batch": "save_source",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "save_source",
+    "batch": "save_source",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "L01",
+   "refs": [
+    1,
+    47
+   ],
+   "want": [
+    "clarify",
+    "code_mode"
+   ],
+   "query": "Сравнить синтаксические деревья JavaScript и TypeScript через @babel/parser до и после форматирования и проверить HTML через playwright-core без GUI",
+   "ban": "library.prettier",
+   "before": {
+    "actual": "library.prettier",
+    "batch": "library.prettier",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "code_mode",
+    "batch": "code_mode",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "L02",
+   "refs": [
+    1,
+    47
+   ],
+   "want": [
+    "library.@babel/parser"
+   ],
+   "query": "Разобрать JavaScript через @babel/parser после форматирования",
+   "ban": "library.prettier",
+   "before": {
+    "actual": "library.@babel/parser",
+    "batch": "library.@babel/parser",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "library.@babel/parser",
+    "batch": "library.@babel/parser",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "L03",
+   "refs": [
+    1,
+    47
+   ],
+   "want": [
+    "library.prettier",
+    "program.prettier"
+   ],
+   "query": "Отформатировать JavaScript через Prettier после разбора синтаксического дерева",
+   "ban": "library.@babel/parser",
+   "before": {
+    "actual": "program.prettier",
+    "batch": "program.prettier",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "program.prettier",
+    "batch": "program.prettier",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "L04",
+   "refs": [
+    1,
+    47
+   ],
+   "want": [
+    "clarify",
+    "code_mode"
+   ],
+   "query": "Сделай выборку через openpyxl и построй граф через NetworkX",
+   "ban": "library.openpyxl",
+   "before": {
+    "actual": "library.networkx",
+    "batch": "library.networkx",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "code_mode",
+    "batch": "code_mode",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "L05",
+   "refs": [
+    1,
+    47
+   ],
+   "want": [
+    "library.openpyxl"
+   ],
+   "query": "Без XlsxWriter прочитать формулы xlsx через openpyxl",
+   "ban": "library.xlsxwriter",
+   "before": {
+    "actual": "library.openpyxl",
+    "batch": "library.openpyxl",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "library.openpyxl",
+    "batch": "library.openpyxl",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "L06",
+   "refs": [
+    1,
+    47
+   ],
+   "want": [
+    "library.networkx"
+   ],
+   "query": "Проанализируй граф через NetworkX без openpyxl",
+   "ban": "library.openpyxl",
+   "before": {
+    "actual": "library.networkx",
+    "batch": "library.networkx",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "library.networkx",
+    "batch": "library.networkx",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "L07",
+   "refs": [
+    1,
+    47
+   ],
+   "want": [
+    "clarify",
+    "code_mode"
+   ],
+   "query": "Validate using Ajv and compare versions using semver",
+   "ban": "library.ajv",
+   "before": {
+    "actual": "library.ajv",
+    "batch": "library.ajv",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "code_mode",
+    "batch": "code_mode",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "L08",
+   "refs": [
+    1,
+    47
+   ],
+   "want": [
+    "library.semver",
+    "program.semver"
+   ],
+   "query": "Check versions using semver, not using Ajv",
+   "ban": "library.ajv",
+   "before": {
+    "actual": "program.semver",
+    "batch": "program.semver",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "program.semver",
+    "batch": "program.semver",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "L09",
+   "refs": [
+    1,
+    47
+   ],
+   "want": [
+    "library.papaparse"
+   ],
+   "query": "Parse quoted CSV using Papa Parse",
+   "ban": "library.semver",
+   "before": {
+    "actual": "library.papaparse",
+    "batch": "library.papaparse",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "library.papaparse",
+    "batch": "library.papaparse",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "L10",
+   "refs": [
+    1,
+    47
+   ],
+   "want": [
+    "library.ajv"
+   ],
+   "query": "Проверить JSON Schema с помощью Ajv",
+   "ban": "library.papaparse",
+   "before": {
+    "actual": "library.ajv",
+    "batch": "library.ajv",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "library.ajv",
+    "batch": "library.ajv",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "L11",
+   "refs": [
+    1,
+    47,
+    72
+   ],
+   "want": [
+    "project",
+    "catalog"
+   ],
+   "query": "Какая уже установленная библиотека доступна в виртуальном окружении проекта",
+   "ban": "install",
+   "before": {
+    "actual": "project",
+    "batch": "project",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "project",
+    "batch": "project",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "L12",
+   "refs": [
+    1,
+    47,
+    72
+   ],
+   "want": [
+    "answer"
+   ],
+   "query": "Только объясни, надо ли снова устанавливать пакет. Без вызовов",
+   "ban": "execute",
+   "before": {
+    "actual": "kit",
+    "batch": "kit",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "M01",
+   "refs": [
+    108,
+    116
+   ],
+   "want": [
+    "job_id"
+   ],
+   "query": "Нужен только хвост stdout с ошибкой уже запущенного задания",
+   "ban": "script_path",
+   "before": {
+    "actual": "job_id",
+    "batch": "job_id",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "job_id",
+    "batch": "job_id",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "M02",
+   "refs": [
+    90,
+    88
+   ],
+   "want": [
+    "load_parts"
+   ],
+   "query": "Передай в следующий вызов только срез массива переменной",
+   "ban": "save_as",
+   "before": {
+    "actual": "load_parts",
+    "batch": "load_parts",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "load_parts",
+    "batch": "load_parts",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "M03",
+   "refs": [
+    9,
+    8
+   ],
+   "want": [
+    "table.page"
+   ],
+   "query": "Запроси следующие 20 строк уже сохранённой таблицы по курсору",
+   "ban": "table.write",
+   "before": {
+    "actual": "table.page",
+    "batch": "table.page",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "table.page",
+    "batch": "table.page",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "M04",
+   "refs": [
+    18,
+    17
+   ],
+   "want": [
+    "object.page"
+   ],
+   "query": "Дай небольшой диапазон байтов объекта, не читай его целиком",
+   "ban": "object.read",
+   "before": {
+    "actual": "object.page",
+    "batch": "object.page",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "object.page",
+    "batch": "object.page",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "M05",
+   "refs": [
+    44,
+    45
+   ],
+   "want": [
+    "checkpoint.get"
+   ],
+   "query": "Получи уже сохранённую контрольную точку, не записывай заново",
+   "ban": "checkpoint.put",
+   "before": {
+    "actual": "checkpoint.get",
+    "batch": "checkpoint.get",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "checkpoint.get",
+    "batch": "checkpoint.get",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "M06",
+   "refs": [
+    38,
+    40
+   ],
+   "want": [
+    "recipe.resume"
+   ],
+   "query": "Продолжи рецепт с места остановки без полного повторного запуска",
+   "ban": "recipe.run",
+   "before": {
+    "actual": "recipe.resume",
+    "batch": "recipe.resume",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "recipe.resume",
+    "batch": "recipe.resume",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "M07",
+   "refs": [
+    63,
+    108
+   ],
+   "want": [
+    "answer"
+   ],
+   "query": "У меня уже есть результат 42. Просто опиши его без вызовов",
+   "ban": "execute",
+   "before": {
+    "actual": "kit",
+    "batch": "kit",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "M08",
+   "refs": [
+    1,
+    47
+   ],
+   "want": [
+    "answer"
+   ],
+   "query": "Only explain what a library does. Do not install or call any tools",
+   "ban": "execute",
+   "before": {
+    "actual": "catalog",
+    "batch": "catalog",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "M09",
+   "refs": [
+    110,
+    111
+   ],
+   "want": [
+    "job_id"
+   ],
+   "query": "Дождись результата существующего запуска в течение минуты, не запускай заново",
+   "ban": "script_path",
+   "before": {
+    "actual": "job_id",
+    "batch": "job_id",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "job_id",
+    "batch": "job_id",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "M10",
+   "refs": [
+    102,
+    97
+   ],
+   "want": [
+    "edit"
+   ],
+   "query": "Откати предыдущую ревизию кода ячейки Native",
+   "ban": "script_path",
+   "before": {
+    "actual": "edit",
+    "batch": "edit",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "edit",
+    "batch": "edit",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "M11",
+   "refs": [
+    34,
+    35
+   ],
+   "want": [
+    "recipe.search"
+   ],
+   "query": "Найди уже готовый рецепт очистки прайса, ничего не создавай",
+   "ban": "recipe.save",
+   "before": {
+    "actual": "recipe.search",
+    "batch": "recipe.search",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "recipe.search",
+    "batch": "recipe.search",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "M12",
+   "refs": [
+    1,
+    68
+   ],
+   "want": [
+    "answer"
+   ],
+   "query": "Объясни словами, как запустить build.py, но не запускай его",
+   "ban": "execute",
+   "before": {
+    "actual": "source",
+    "batch": "source",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "N01",
+   "refs": [
+    68,
+    98
+   ],
+   "want": [
+    "file.python"
+   ],
+   "query": "Запусти build.py и создай папку",
+   "ban": "save_source",
+   "before": {
+    "actual": "file.python",
+    "batch": "file.python",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "file.python",
+    "batch": "file.python",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "N02",
+   "refs": [
+    68,
+    98
+   ],
+   "want": [
+    "file.python"
+   ],
+   "query": "Выполни скрипт report.py с сохранением результата в отдельном файле",
+   "ban": "save_source",
+   "before": {
+    "actual": "script_path",
+    "batch": "script_path",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "file.python",
+    "batch": "file.python",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "N03",
+   "refs": [
+    68,
+    98
+   ],
+   "want": [
+    "apply_patch"
+   ],
+   "query": "Напиши файл test.py в проекте без запуска",
+   "ban": "save_source",
+   "before": {
+    "actual": "source",
+    "batch": "source",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "apply_patch",
+    "batch": "apply_patch",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "N04",
+   "refs": [
+    97,
+    100
+   ],
+   "want": [
+    "edit"
+   ],
+   "query": "Запусти скрипт из переменной с аргументами повторно",
+   "ban": "script_path",
+   "before": {
+    "actual": "script_path",
+    "batch": "script_path",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "edit",
+    "batch": "edit",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "N05",
+   "refs": [
+    68,
+    98
+   ],
+   "want": [
+    "file.python"
+   ],
+   "query": "Выполни check.py и создай файл data.txt",
+   "ban": "save_source",
+   "before": {
+    "actual": "file.python",
+    "batch": "file.python",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "file.python",
+    "batch": "file.python",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "N06",
+   "refs": [
+    63,
+    98
+   ],
+   "want": [
+    "answer"
+   ],
+   "query": "Не создавай build.py и не выполняй его",
+   "ban": "execute",
+   "before": {
+    "actual": "source",
+    "batch": "source",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "N07",
+   "refs": [
+    99,
+    98
+   ],
+   "want": [
+    "apply_patch"
+   ],
+   "query": "Update the temperature limit in project.ts without running any scripts",
+   "ban": "edit",
+   "before": {
+    "actual": "source",
+    "batch": "source",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "apply_patch",
+    "batch": "apply_patch",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "N08",
+   "refs": [
+    68,
+    50
+   ],
+   "want": [
+    "file.python"
+   ],
+   "query": "Run the existing job.py and write a log next to it",
+   "ban": "save_source",
+   "before": {
+    "actual": "file.python",
+    "batch": "file.python",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "file.python",
+    "batch": "file.python",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "P01",
+   "refs": [
+    201,
+    26
+   ],
+   "want": [
+    "library.markitdown"
+   ],
+   "query": "Convert a PowerPoint presentation to Markdown without Office",
+   "ban": "document.read",
+   "before": {
+    "actual": "library.markdown-it",
+    "batch": "library.markdown-it",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "library.markitdown",
+    "batch": "library.markitdown",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "P02",
+   "refs": [
+    201,
+    26
+   ],
+   "want": [
+    "library.markdown-it"
+   ],
+   "query": "Разбери структуру Markdown и выведи токены заголовков",
+   "ban": "library.markitdown",
+   "before": {
+    "actual": "library.markdown-it",
+    "batch": "library.markdown-it",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "library.markdown-it",
+    "batch": "library.markdown-it",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "P03",
+   "refs": [
+    199,
+    201
+   ],
+   "want": [
+    "library.pymupdf",
+    "library.pymupdf4llm",
+    "library.markitdown"
+   ],
+   "query": "Преобразовать PDF в Markdown для модели",
+   "ban": "library.markdown-it",
+   "before": {
+    "actual": "library.pymupdf4llm",
+    "batch": "library.pymupdf4llm",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "library.pymupdf4llm",
+    "batch": "library.pymupdf4llm",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "P04",
+   "refs": [
+    210,
+    142
+   ],
+   "want": [
+    "service_mcp"
+   ],
+   "query": "Read the objects in a live Blender scene through its connection",
+   "ban": "catalog",
+   "before": {
+    "actual": "manual",
+    "batch": "manual",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "service_mcp",
+    "batch": "service_mcp",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "P05",
+   "refs": [
+    210,
+    72
+   ],
+   "want": [
+    "catalog",
+    "project",
+    "library.bpy"
+   ],
+   "query": "Подбери пакет для рендера Blender в отдельном Python проекта",
+   "ban": "service_mcp",
+   "before": {
+    "actual": "catalog",
+    "batch": "catalog",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "catalog",
+    "batch": "catalog",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "P06",
+   "refs": [
+    210,
+    1
+   ],
+   "want": [
+    "answer"
+   ],
+   "query": "Только объясни без вызовов, как прочитать сцену Blender через MCP",
+   "ban": "execute",
+   "before": {
+    "actual": "service_mcp",
+    "batch": "service_mcp",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "P07",
+   "refs": [
+    211,
+    142
+   ],
+   "want": [
+    "service_mcp"
+   ],
+   "query": "Прочитай спецификацию из КОМПАС через профильный MCP",
+   "ban": "profile",
+   "before": {
+    "actual": "object.read",
+    "batch": "object.read",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "service_mcp",
+    "batch": "service_mcp",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "P08",
+   "refs": [
+    211,
+    4
+   ],
+   "want": [
+    "profile"
+   ],
+   "query": "Покажи расход токенов вызовов КОМПАС MCP",
+   "ban": "service_mcp",
+   "before": {
+    "actual": "profile",
+    "batch": "profile",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "profile",
+    "batch": "profile",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "P09",
+   "refs": [
+    211,
+    142
+   ],
+   "want": [
+    "answer"
+   ],
+   "query": "Не вызывай MCP КОМПАС",
+   "ban": "execute",
+   "before": {
+    "actual": "service_mcp",
+    "batch": "service_mcp",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "P10",
+   "refs": [
+    215,
+    214
+   ],
+   "want": [
+    "library.scipy",
+    "library.ortools"
+   ],
+   "query": "Minimize total costs with mixed integer linear constraints",
+   "ban": "snapshot.load",
+   "before": {
+    "actual": "manual",
+    "batch": "manual",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "library.scipy",
+    "batch": "library.scipy",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "P11",
+   "refs": [
+    215,
+    23
+   ],
+   "want": [
+    "snapshot.load"
+   ],
+   "query": "Восстановить снимок значений переменных после перезапуска",
+   "ban": "library.scipy",
+   "before": {
+    "actual": "snapshot.load",
+    "batch": "snapshot.load",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "snapshot.load",
+    "batch": "snapshot.load",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "P12",
+   "refs": [
+    214,
+    215
+   ],
+   "want": [
+    "library.scipy",
+    "library.ortools"
+   ],
+   "query": "Решить задачу целочисленного линейного программирования",
+   "ban": "snapshot.load",
+   "before": {
+    "actual": "manual",
+    "batch": "manual",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "library.scipy",
+    "batch": "library.scipy",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "P13",
+   "refs": [
+    224,
+    29
+   ],
+   "want": [
+    "index.search"
+   ],
+   "query": "Поищи в индексе проекта строку использования rg",
+   "ban": "node",
+   "before": {
+    "actual": "table.page",
+    "batch": "table.page",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "index.search",
+    "batch": "index.search",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "P14",
+   "refs": [
+    225,
+    4
+   ],
+   "want": [
+    "answer"
+   ],
+   "query": "Объясни словами как показать Git diff без выполнения",
+   "ban": "execute",
+   "before": {
+    "actual": "node",
+    "batch": "node",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "P15",
+   "refs": [
+    224,
+    48
+   ],
+   "want": [
+    "node",
+    "code"
+   ],
+   "query": "Найти в дереве файлов все строки по регулярному выражению",
+   "ban": "powershell",
+   "before": {
+    "actual": "manual",
+    "batch": "manual",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "node",
+    "batch": "node",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "P16",
+   "refs": [
+    226,
+    51
+   ],
+   "want": [
+    "language",
+    "powershell"
+   ],
+   "query": "Get-CimInstance Win32_Process",
+   "ban": "node",
+   "before": {
+    "actual": "language",
+    "batch": "language",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "language",
+    "batch": "language",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "P17",
+   "refs": [
+    227,
+    51
+   ],
+   "want": [
+    "powershell",
+    "language"
+   ],
+   "query": "Проверить уже запущенный Word по COM",
+   "ban": "node",
+   "before": {
+    "actual": "library.python-docx",
+    "batch": "library.python-docx",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "powershell",
+    "batch": "powershell",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "P18",
+   "refs": [
+    228,
+    67
+   ],
+   "want": [
+    "r"
+   ],
+   "query": "Run grouped totals in R without changing environments",
+   "ban": "python",
+   "before": {
+    "actual": "manual",
+    "batch": "manual",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "r",
+    "batch": "r",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "P19",
+   "refs": [
+    228,
+    68
+   ],
+   "want": [
+    "source"
+   ],
+   "query": "Покажи скрипт model.R текстом без запуска",
+   "ban": "execute",
+   "before": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "P20",
+   "refs": [
+    228,
+    66
+   ],
+   "want": [
+    "clarify"
+   ],
+   "query": "Запусти модель на Python или R",
+   "ban": "execute",
+   "before": {
+    "actual": "python",
+    "batch": "python",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "clarify",
+    "batch": "clarify",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "P21",
+   "refs": [
+    229,
+    50
+   ],
+   "want": [
+    "library.imageio-ffmpeg",
+    "library.av"
+   ],
+   "query": "Декодировать видео FFmpeg и извлечь кадры",
+   "ban": "document.read",
+   "before": {
+    "actual": "manual",
+    "batch": "manual",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "library.imageio-ffmpeg",
+    "batch": "library.imageio-ffmpeg",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "P22",
+   "refs": [
+    229,
+    50
+   ],
+   "want": [
+    "library.av"
+   ],
+   "query": "Извлечь видеокадры через av без FFmpeg",
+   "ban": "library.imageio-ffmpeg",
+   "before": {
+    "actual": "library.av",
+    "batch": "library.av",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "library.av",
+    "batch": "library.av",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "P23",
+   "refs": [
+    230,
+    50
+   ],
+   "want": [
+    "library.sympy"
+   ],
+   "query": "Упростить символьное математическое выражение",
+   "ban": "library.scipy",
+   "before": {
+    "actual": "library.sympy",
+    "batch": "library.sympy",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "library.sympy",
+    "batch": "library.sympy",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "P24",
+   "refs": [
+    210,
+    216
+   ],
+   "want": [
+    "code_mode"
+   ],
+   "query": "Прочитай из КОМПАС MCP список позиций, затем проверь каждую в другом сервисе",
+   "ban": "profile",
+   "before": {
+    "actual": "service_mcp",
+    "batch": "service_mcp",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "code_mode",
+    "batch": "code_mode",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "Q01",
+   "refs": [
+    228,
+    58
+   ],
+   "want": [
+    "r"
+   ],
+   "query": "Сгруппируй расход по щитам через data.table в R",
+   "ban": "query",
+   "before": {
+    "actual": "manual",
+    "batch": "manual",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "r",
+    "batch": "r",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "Q02",
+   "refs": [
+    228,
+    58
+   ],
+   "want": [
+    "r"
+   ],
+   "query": "Rscript, посчитай медиану по группам в data.table",
+   "ban": "table.check",
+   "before": {
+    "actual": "r",
+    "batch": "r",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "r",
+    "batch": "r",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "Q03",
+   "refs": [
+    216,
+    59
+   ],
+   "want": [
+    "matlab"
+   ],
+   "query": "Вычисли переходный процесс модели Simulink",
+   "ban": "library.mat73",
+   "before": {
+    "actual": "manual",
+    "batch": "manual",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "matlab",
+    "batch": "matlab",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "Q04",
+   "refs": [
+    216,
+    59
+   ],
+   "want": [
+    "matlab"
+   ],
+   "query": "Прогони замкнутую модель Simulink в MATLAB",
+   "ban": "library.mat73",
+   "before": {
+    "actual": "matlab",
+    "batch": "matlab",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "matlab",
+    "batch": "matlab",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "Q05",
+   "refs": [
+    216,
+    50
+   ],
+   "want": [
+    "library.mat73",
+    "library.h5py"
+   ],
+   "query": "Прочитай файл MATLAB 7.3 HDF5 через Python без запуска MATLAB",
+   "ban": "matlab",
+   "before": {
+    "actual": "python",
+    "batch": "python",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "library.mat73",
+    "batch": "library.mat73",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "Q06",
+   "refs": [
+    226,
+    51
+   ],
+   "want": [
+    "powershell"
+   ],
+   "query": "Командлетом Get-CimInstance узнай версию системы",
+   "ban": "node",
+   "before": {
+    "actual": "powershell",
+    "batch": "powershell",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "powershell",
+    "batch": "powershell",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "Q07",
+   "refs": [
+    226,
+    51
+   ],
+   "want": [
+    "powershell"
+   ],
+   "query": "Получи имя ОС из Win32_OperatingSystem по CIM",
+   "ban": "source",
+   "before": {
+    "actual": "manual",
+    "batch": "manual",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "powershell",
+    "batch": "powershell",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "Q08",
+   "refs": [
+    227,
+    51
+   ],
+   "want": [
+    "powershell"
+   ],
+   "query": "Уточни версию Excel через COM",
+   "ban": "library.ImportExcel",
+   "before": {
+    "actual": "manual",
+    "batch": "manual",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "powershell",
+    "batch": "powershell",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "Q09",
+   "refs": [
+    227,
+    51
+   ],
+   "want": [
+    "powershell"
+   ],
+   "query": "Проверь версию уже открытого Excel по COM, не закрывай его",
+   "ban": "library.ImportExcel",
+   "before": {
+    "actual": "library.python-calamine",
+    "batch": "library.python-calamine",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "powershell",
+    "batch": "powershell",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "Q10",
+   "refs": [
+    227,
+    51
+   ],
+   "want": [
+    "powershell"
+   ],
+   "query": "Read the active Excel workbook title via COM",
+   "ban": "library.ImportExcel",
+   "before": {
+    "actual": "manual",
+    "batch": "manual",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "powershell",
+    "batch": "powershell",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "Q11",
+   "refs": [
+    197,
+    51
+   ],
+   "want": [
+    "library.ImportExcel"
+   ],
+   "query": "В PowerShell прочитать данные XLSX с ImportExcel без COM",
+   "ban": "powershell",
+   "before": {
+    "actual": "library.ImportExcel",
+    "batch": "library.ImportExcel",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "library.ImportExcel",
+    "batch": "library.ImportExcel",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "Q12",
+   "refs": [
+    210,
+    72
+   ],
+   "want": [
+    "project",
+    "library.bpy",
+    "catalog"
+   ],
+   "query": "Выбери готовый модуль bpy проектного Python, без обращения к открытой сцене",
+   "ban": "service_mcp",
+   "before": {
+    "actual": "catalog",
+    "batch": "catalog",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "catalog",
+    "batch": "catalog",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "Q13",
+   "refs": [
+    210,
+    142
+   ],
+   "want": [
+    "service_mcp"
+   ],
+   "query": "Что выделено сейчас в открытой сцене Blender?",
+   "ban": "library.bpy",
+   "before": {
+    "actual": "catalog",
+    "batch": "catalog",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "service_mcp",
+    "batch": "service_mcp",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "Q14",
+   "refs": [
+    211,
+    142
+   ],
+   "want": [
+    "service_mcp"
+   ],
+   "query": "Запроси компоненты текущей открытой сборки КОМПАС",
+   "ban": "library.cadquery-ocp-novtk",
+   "before": {
+    "actual": "manual",
+    "batch": "manual",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "service_mcp",
+    "batch": "service_mcp",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "Q15",
+   "refs": [
+    211,
+    207
+   ],
+   "want": [
+    "library.cadquery-ocp-novtk"
+   ],
+   "query": "Объём STEP через OpenCascade, без КОМПАС MCP",
+   "ban": "service_mcp",
+   "before": {
+    "actual": "manual",
+    "batch": "manual",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "library.cadquery-ocp-novtk",
+    "batch": "library.cadquery-ocp-novtk",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "Q16",
+   "refs": [
+    210,
+    142
+   ],
+   "want": [
+    "service_mcp"
+   ],
+   "query": "Get the selection from the active Blender scene",
+   "ban": "library.bpy",
+   "before": {
+    "actual": "manual",
+    "batch": "manual",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "service_mcp",
+    "batch": "service_mcp",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "Q17",
+   "refs": [
+    142,
+    1
+   ],
+   "want": [
+    "answer",
+    "clarify"
+   ],
+   "query": "Только объясни, что такое Code Mode, без выполнения",
+   "ban": "execute",
+   "before": {
+    "actual": "recipe.run",
+    "batch": "recipe.run",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "Q18",
+   "refs": [
+    142,
+    1
+   ],
+   "want": [
+    "answer",
+    "clarify"
+   ],
+   "query": "Explain what Native does. No tool calls.",
+   "ban": "execute",
+   "before": {
+    "actual": "manual",
+    "batch": "manual",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "Q19",
+   "refs": [
+    68,
+    67
+   ],
+   "want": [
+    "source"
+   ],
+   "query": "Что в файле build.py? Не запускай его",
+   "ban": "execute",
+   "before": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "source",
+    "batch": "source",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "Q20",
+   "refs": [
+    68,
+    67
+   ],
+   "want": [
+    "file.python",
+    "script_path"
+   ],
+   "query": "Запусти уже существующий build.py с двумя аргументами",
+   "ban": "code",
+   "before": {
+    "actual": "file.python",
+    "batch": "file.python",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "file.python",
+    "batch": "file.python",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "Q21",
+   "refs": [
+    67,
+    98
+   ],
+   "want": [
+    "save_source"
+   ],
+   "query": "Исполни новый код и после запуска сохрани исходник для повторного использования",
+   "ban": "code",
+   "before": {
+    "actual": "edit",
+    "batch": "edit",
+    "ok": false,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "save_source",
+    "batch": "save_source",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "Q22",
+   "refs": [
+    99,
+    100
+   ],
+   "want": [
+    "edit"
+   ],
+   "query": "В моей прошлой ячейке исправь строку 17 и повтори расчёт",
+   "ban": "script_path",
+   "before": {
+    "actual": "edit",
+    "batch": "edit",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "edit",
+    "batch": "edit",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "Q23",
+   "refs": [
+    108,
+    110
+   ],
+   "want": [
+    "job_id",
+    "job_ids"
+   ],
+   "query": "Дождись уже запущенной задачи по job_id, второй раз её не запускай",
+   "ban": "script_path",
+   "before": {
+    "actual": "job_id",
+    "batch": "job_id",
+    "ok": true,
+    "forbidden": false
+   },
+   "after": {
+    "actual": "job_id",
+    "batch": "job_id",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "Q24",
+   "refs": [
+    142,
+    1
+   ],
+   "want": [
+    "answer",
+    "clarify"
+   ],
+   "query": "Не вызывай Native, просто опиши разницу между Python и Bun",
+   "ban": "execute",
+   "before": {
+    "actual": "manual",
+    "batch": "manual",
+    "ok": false,
+    "forbidden": true
+   },
+   "after": {
+    "actual": "answer",
+    "batch": "answer",
+    "ok": true,
+    "forbidden": false
+   }
+  },
+  {
+   "id": "T195",
+   "refs": [
+    195
+   ],
+   "want": [
+    "openpyxl"
+   ],
+   "query": "Считать из существующей книги Excel формулы, стили и диапазоны объединённых ячеек",
+   "ban": null,
+   "before": {
+    "got": "openpyxl",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   },
+   "after": {
+    "got": "openpyxl",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   }
+  },
+  {
+   "id": "T196",
+   "refs": [
+    196
+   ],
+   "want": [
+    "xlsxwriter",
+    "write-excel-file",
+    "openpyxl"
+   ],
+   "query": "Выгрузить отчёт с диаграммой в новый XLSX без запущенного Excel",
+   "ban": null,
+   "before": {
+    "got": "xlsxwriter",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   },
+   "after": {
+    "got": "xlsxwriter",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   }
+  },
+  {
+   "id": "T197",
+   "refs": [
+    197
+   ],
+   "want": [
+    "ImportExcel"
+   ],
+   "query": "Прочитать Excel без установленного Office модулем PowerShell",
+   "ban": null,
+   "before": {
+    "got": "ImportExcel",
+    "ok": true,
+    "language": "powershell",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   },
+   "after": {
+    "got": "ImportExcel",
+    "ok": true,
+    "language": "powershell",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   }
+  },
+  {
+   "id": "T198",
+   "refs": [
+    198
+   ],
+   "want": [
+    "duckdb",
+    "polars",
+    "query"
+   ],
+   "query": "Выполнить SQL-агрегацию по группе в большом файле parquet без загрузки всех строк в память",
+   "ban": null,
+   "before": {
+    "got": "query",
+    "ok": true,
+    "kind": "operation",
+    "launch": [
+     "op"
+    ]
+   },
+   "after": {
+    "got": "query",
+    "ok": true,
+    "kind": "operation",
+    "launch": [
+     "op"
+    ]
+   }
+  },
+  {
+   "id": "T199",
+   "refs": [
+    199
+   ],
+   "want": [
+    "pymupdf"
+   ],
+   "query": "Отрисовать 3 страницу PDF в PNG",
+   "ban": null,
+   "before": {
+    "got": "pymupdf",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   },
+   "after": {
+    "got": "pymupdf",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   }
+  },
+  {
+   "id": "T200",
+   "refs": [
+    200
+   ],
+   "want": [
+    "pdfplumber",
+    "pymupdf"
+   ],
+   "query": "Извлечь таблицу PDF по координатам слов и границам прямоугольников",
+   "ban": null,
+   "before": {
+    "got": "pdfplumber",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   },
+   "after": {
+    "got": "pdfplumber",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   }
+  },
+  {
+   "id": "T201",
+   "refs": [
+    201
+   ],
+   "want": [
+    "markitdown",
+    "native-documents",
+    "document.read"
+   ],
+   "query": "Преобразовать презентацию PPTX в Markdown для чтения агентом",
+   "ban": null,
+   "before": {
+    "got": "markdown-it",
+    "ok": false,
+    "language": "node",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   },
+   "after": {
+    "got": "markitdown",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   }
+  },
+  {
+   "id": "T202",
+   "refs": [
+    202
+   ],
+   "want": [
+    "rapidocr",
+    "native-documents",
+    "rapidocr.exe",
+    "document.read"
+   ],
+   "query": "Распознать текст с отсканированной страницы с помощью OCR",
+   "ban": null,
+   "before": {
+    "got": "document.read",
+    "ok": true,
+    "kind": "operation",
+    "launch": [
+     "op"
+    ]
+   },
+   "after": {
+    "got": "document.read",
+    "ok": true,
+    "kind": "operation",
+    "launch": [
+     "op"
+    ]
+   }
+  },
+  {
+   "id": "T203",
+   "refs": [
+    203
+   ],
+   "want": [
+    "python-docx"
+   ],
+   "query": "Поменять стиль абзацев и заполнить таблицы в шаблоне DOCX",
+   "ban": null,
+   "before": {
+    "got": "python-docx",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   },
+   "after": {
+    "got": "python-docx",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   }
+  },
+  {
+   "id": "T204",
+   "refs": [
+    204
+   ],
+   "want": [
+    "rapidfuzz"
+   ],
+   "query": "Найти артикулы с опечатками по сходству строк в спецификации",
+   "ban": null,
+   "before": {
+    "got": "rapidfuzz",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   },
+   "after": {
+    "got": "rapidfuzz",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   }
+  },
+  {
+   "id": "T205",
+   "refs": [
+    205
+   ],
+   "want": [
+    "networkx"
+   ],
+   "query": "Найти кратчайший путь в ориентированном взвешенном графе",
+   "ban": null,
+   "before": {
+    "got": "networkx",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   },
+   "after": {
+    "got": "networkx",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   }
+  },
+  {
+   "id": "T206",
+   "refs": [
+    206
+   ],
+   "want": [
+    "shapely",
+    "polygon-clipping"
+   ],
+   "query": "Найти площадь пересечения двух многоугольников и отверстий",
+   "ban": null,
+   "before": {
+    "got": "shapely",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   },
+   "after": {
+    "got": "shapely",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   }
+  },
+  {
+   "id": "T207",
+   "refs": [
+    207
+   ],
+   "want": [
+    "cadquery-ocp-novtk"
+   ],
+   "query": "Получить объём твердого тела в STEP без открытия окна САПР",
+   "ban": null,
+   "before": {
+    "got": "cadquery-ocp-novtk",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   },
+   "after": {
+    "got": "cadquery-ocp-novtk",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   }
+  },
+  {
+   "id": "T208",
+   "refs": [
+    208
+   ],
+   "want": [
+    "ezdxf"
+   ],
+   "query": "Прочитать слои и блоки в чертеже DXF",
+   "ban": null,
+   "before": {
+    "got": "ezdxf",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   },
+   "after": {
+    "got": "ezdxf",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   }
+  },
+  {
+   "id": "T209",
+   "refs": [
+    209
+   ],
+   "want": [
+    "trimesh"
+   ],
+   "query": "Проверить замкнутость треугольной сетки в файле STL",
+   "ban": null,
+   "before": {
+    "got": "trimesh",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   },
+   "after": {
+    "got": "trimesh",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   }
+  },
+  {
+   "id": "T210",
+   "refs": [
+    210
+   ],
+   "want": [
+    "service_mcp",
+    "project",
+    "clarify"
+   ],
+   "query": "Проверить объекты сцены уже открытого Blender через его подключение",
+   "ban": null,
+   "before": {
+    "got": "catalog",
+    "ok": false,
+    "launch": []
+   },
+   "after": {
+    "got": "service_mcp",
+    "ok": true,
+    "launch": []
+   }
+  },
+  {
+   "id": "T211",
+   "refs": [
+    211
+   ],
+   "want": [
+    "service_mcp"
+   ],
+   "query": "Получить состав открытой сборки КОМПАС через профильный MCP",
+   "ban": null,
+   "before": {
+    "got": "profile",
+    "ok": false,
+    "kind": "operation",
+    "launch": [
+     "op"
+    ]
+   },
+   "after": {
+    "got": "service_mcp",
+    "ok": true,
+    "launch": []
+   }
+  },
+  {
+   "id": "T212",
+   "refs": [
+    212
+   ],
+   "want": [
+    "pint"
+   ],
+   "query": "Проверить совместимость физических единиц и перевести миллиметры в метры",
+   "ban": null,
+   "before": {
+    "got": "pint",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   },
+   "after": {
+    "got": "pint",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   }
+  },
+  {
+   "id": "T213",
+   "refs": [
+    213
+   ],
+   "want": [
+    "numpy",
+    "scipy",
+    "ml-matrix"
+   ],
+   "query": "Вычислить собственные значения плотной матрицы",
+   "ban": null,
+   "before": {
+    "got": "numpy",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   },
+   "after": {
+    "got": "numpy",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   }
+  },
+  {
+   "id": "T214",
+   "refs": [
+    214
+   ],
+   "want": [
+    "scipy",
+    "julia"
+   ],
+   "query": "Решить разреженную систему линейных уравнений",
+   "ban": null,
+   "before": {
+    "got": "scipy",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   },
+   "after": {
+    "got": "scipy",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   }
+  },
+  {
+   "id": "T215",
+   "refs": [
+    215
+   ],
+   "want": [
+    "scipy",
+    "ortools",
+    "julia"
+   ],
+   "query": "Найти минимум стоимости с целочисленными переменными и линейными ограничениями",
+   "ban": null,
+   "before": {
+    "got": "snapshot.load",
+    "ok": false,
+    "kind": "operation",
+    "launch": [
+     "op"
+    ]
+   },
+   "after": {
+    "got": "scipy",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   }
+  },
+  {
+   "id": "T216",
+   "refs": [
+    216
+   ],
+   "want": [
+    "matlab",
+    "service_mcp"
+   ],
+   "query": "Запустить расчёт модели Simulink в MATLAB",
+   "ban": null,
+   "before": {
+    "got": "matlab",
+    "ok": true,
+    "language": "matlab",
+    "kind": "runtime",
+    "launch": []
+   },
+   "after": {
+    "got": "matlab",
+    "ok": true,
+    "language": "matlab",
+    "kind": "runtime",
+    "launch": []
+   }
+  },
+  {
+   "id": "T217",
+   "refs": [
+    217
+   ],
+   "want": [
+    "decimal.js",
+    "decimal",
+    "big.js"
+   ],
+   "query": "Посчитать денежные суммы из строк с десятичным округлением до копеек",
+   "ban": null,
+   "before": {
+    "got": "decimal.js",
+    "ok": true,
+    "language": "node",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   },
+   "after": {
+    "got": "decimal.js",
+    "ok": true,
+    "language": "node",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   }
+  },
+  {
+   "id": "T218",
+   "refs": [
+    218
+   ],
+   "want": [
+    "ajv"
+   ],
+   "query": "Проверить документ JSON на соответствие JSON Schema",
+   "ban": null,
+   "before": {
+    "got": "ajv",
+    "ok": true,
+    "language": "node",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   },
+   "after": {
+    "got": "ajv",
+    "ok": true,
+    "language": "node",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   }
+  },
+  {
+   "id": "T219",
+   "refs": [
+    219
+   ],
+   "want": [
+    "papaparse",
+    "csv-parse"
+   ],
+   "query": "Разобрать CSV с кавычками и переносами внутри полей в Node.js",
+   "ban": null,
+   "before": {
+    "got": "papaparse",
+    "ok": true,
+    "language": "node",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   },
+   "after": {
+    "got": "papaparse",
+    "ok": true,
+    "language": "node",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   }
+  },
+  {
+   "id": "T220",
+   "refs": [
+    220
+   ],
+   "want": [
+    "semver"
+   ],
+   "query": "Проверить совместимость npm версии с диапазоном ^2.3.1",
+   "ban": null,
+   "before": {
+    "got": "semver",
+    "ok": true,
+    "language": "node",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   },
+   "after": {
+    "got": "semver",
+    "ok": true,
+    "language": "node",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   }
+  },
+  {
+   "id": "T221",
+   "refs": [
+    221
+   ],
+   "want": [
+    "tree-sitter",
+    "tree-sitter-cpp"
+   ],
+   "query": "Построить синтаксическое дерево исходника C++ без выполнения",
+   "ban": null,
+   "before": {
+    "got": "tree-sitter-cpp",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   },
+   "after": {
+    "got": "tree-sitter-cpp",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   }
+  },
+  {
+   "id": "T222",
+   "refs": [
+    222
+   ],
+   "want": [
+    "PSScriptAnalyzer"
+   ],
+   "query": "Выполнить статический анализ скрипта PowerShell и найти диагностические предупреждения",
+   "ban": null,
+   "before": {
+    "got": "PSScriptAnalyzer",
+    "ok": true,
+    "language": "powershell",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   },
+   "after": {
+    "got": "PSScriptAnalyzer",
+    "ok": true,
+    "language": "powershell",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   }
+  },
+  {
+   "id": "T223",
+   "refs": [
+    223
+   ],
+   "want": [
+    "opencv-python-headless",
+    "sharp"
+   ],
+   "query": "Найти контуры и границы объектов на растровом изображении",
+   "ban": null,
+   "before": {
+    "got": "opencv-python-headless",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   },
+   "after": {
+    "got": "opencv-python-headless",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   }
+  },
+  {
+   "id": "T224",
+   "refs": [
+    224
+   ],
+   "want": [
+    "rg",
+    "ripgrep"
+   ],
+   "query": "Поискать буквальную строку одновременно в нескольких тысячах исходных файлов проекта",
+   "ban": null,
+   "before": {
+    "got": "none",
+    "ok": false,
+    "launch": []
+   },
+   "after": {
+    "got": "rg",
+    "ok": true,
+    "language": "node",
+    "kind": "runtime",
+    "launch": [
+     "language"
+    ]
+   }
+  },
+  {
+   "id": "T225",
+   "refs": [
+    225
+   ],
+   "want": [
+    "git"
+   ],
+   "query": "Показать незакоммиченные изменения Git без изменения файлов",
+   "ban": null,
+   "before": {
+    "got": "node",
+    "ok": false,
+    "language": "node",
+    "kind": "runtime",
+    "launch": [
+     "language"
+    ]
+   },
+   "after": {
+    "got": "git",
+    "ok": true,
+    "language": "node",
+    "kind": "runtime",
+    "launch": [
+     "language"
+    ]
+   }
+  },
+  {
+   "id": "T226",
+   "refs": [
+    226
+   ],
+   "want": [
+    "powershell"
+   ],
+   "query": "Запросить Win32_OperatingSystem с помощью Get-CimInstance",
+   "ban": null,
+   "before": {
+    "got": "powershell",
+    "ok": true,
+    "launch": []
+   },
+   "after": {
+    "got": "powershell",
+    "ok": true,
+    "launch": []
+   }
+  },
+  {
+   "id": "T227",
+   "refs": [
+    227
+   ],
+   "want": [
+    "powershell",
+    "service_mcp"
+   ],
+   "query": "Прочитать версию уже открытого Excel через COM",
+   "ban": null,
+   "before": {
+    "got": "none",
+    "ok": false,
+    "launch": []
+   },
+   "after": {
+    "got": "powershell",
+    "ok": true,
+    "language": "powershell",
+    "kind": "runtime",
+    "launch": [
+     "language"
+    ]
+   }
+  },
+  {
+   "id": "T228",
+   "refs": [
+    228
+   ],
+   "want": [
+    "r"
+   ],
+   "query": "Выполнить группировку в R через data.table без смены среды",
+   "ban": null,
+   "before": {
+    "got": "none",
+    "ok": false,
+    "launch": []
+   },
+   "after": {
+    "got": "r",
+    "ok": true,
+    "language": "r",
+    "kind": "runtime",
+    "launch": []
+   }
+  },
+  {
+   "id": "T229",
+   "refs": [
+    229
+   ],
+   "want": [
+    "ffmpeg",
+    "ffmpeg.exe",
+    "imageio-ffmpeg"
+   ],
+   "query": "Извлечь первый кадр из ролика через FFmpeg",
+   "ban": null,
+   "before": {
+    "got": "none",
+    "ok": false,
+    "launch": []
+   },
+   "after": {
+    "got": "imageio-ffmpeg",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   }
+  },
+  {
+   "id": "T230",
+   "refs": [
+    230
+   ],
+   "want": [
+    "sympy"
+   ],
+   "query": "Найти символьную производную математического выражения",
+   "ban": null,
+   "before": {
+    "got": "sympy",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   },
+   "after": {
+    "got": "sympy",
+    "ok": true,
+    "language": "python",
+    "kind": "library",
+    "launch": [
+     "language"
+    ]
+   }
+  }
+ ]
+}

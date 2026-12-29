@@ -1,0 +1,24 @@
+Q01 228,58 r query Сгруппируй расход по щитам через data.table в R
+Q02 228,58 r table.check Rscript, посчитай медиану по группам в data.table
+Q03 216,59 matlab library.mat73 Вычисли переходный процесс модели Simulink
+Q04 216,59 matlab library.mat73 Прогони замкнутую модель Simulink в MATLAB
+Q05 216,50 library.mat73,library.h5py matlab Прочитай файл MATLAB 7.3 HDF5 через Python без запуска MATLAB
+Q06 226,51 powershell node Командлетом Get-CimInstance узнай версию системы
+Q07 226,51 powershell source Получи имя ОС из Win32_OperatingSystem по CIM
+Q08 227,51 powershell library.ImportExcel Уточни версию Excel через COM
+Q09 227,51 powershell library.ImportExcel Проверь версию уже открытого Excel по COM, не закрывай его
+Q10 227,51 powershell library.ImportExcel Read the active Excel workbook title via COM
+Q11 197,51 library.ImportExcel powershell В PowerShell прочитать данные XLSX с ImportExcel без COM
+Q12 210,72 project,library.bpy,catalog service_mcp Выбери готовый модуль bpy проектного Python, без обращения к открытой сцене
+Q13 210,142 service_mcp library.bpy Что выделено сейчас в открытой сцене Blender?
+Q14 211,142 service_mcp library.cadquery-ocp-novtk Запроси компоненты текущей открытой сборки КОМПАС
+Q15 211,207 library.cadquery-ocp-novtk service_mcp Объём STEP через OpenCascade, без КОМПАС MCP
+Q16 210,142 service_mcp library.bpy Get the selection from the active Blender scene
+Q17 142,1 answer,clarify execute Только объясни, что такое Code Mode, без выполнения
+Q18 142,1 answer,clarify execute Explain what Native does. No tool calls.
+Q19 68,67 source execute Что в файле build.py? Не запускай его
+Q20 68,67 file.python,script_path code Запусти уже существующий build.py с двумя аргументами
+Q21 67,98 save_source code Исполни новый код и после запуска сохрани исходник для повторного использования
+Q22 99,100 edit script_path В моей прошлой ячейке исправь строку 17 и повтори расчёт
+Q23 108,110 job_id,job_ids script_path Дождись уже запущенной задачи по job_id, второй раз её не запускай
+Q24 142,1 answer,clarify execute Не вызывай Native, просто опиши разницу между Python и Bun

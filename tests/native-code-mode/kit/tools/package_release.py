@@ -14,16 +14,15 @@ def payload(root=ROOT):
     rel=install.REL
     catalog=install.load(root/'inventory.json')
     install.validate(root,catalog)
-    from check_152 import verify, TRACKED, RECEIPTS
-    from snapshot151 import previous, check
-    check(root)
-    verify(root)
+    from check_153 import verify, TRACKED, RECEIPTS
+    from snapshot152 import previous
+    verify(root)  # Validates history once, including the previous manifest.
     # Only files already shipped and individually pinned additions. Never scan work or profile.
     paths={n for n in previous(root) if not n.startswith('plugins/') and n!='SHA256SUMS.txt'}
     paths.update(catalog)
     paths.update(TRACKED)
     paths.update('evidence/'+n for n in RECEIPTS)
-    paths.add('evidence/release-152.json')
+    paths.add('evidence/release-153.json')
     require('docs/acceptance.md' in paths,'Нет таблицы приёмки')
     files={}
     for name in sorted(paths):
