@@ -1,0 +1,170 @@
+[
+ [
+  "Выполни «платы/сигнал.c»",
+  "c"
+ ],
+ [
+  "Собери «Ёмкость.cpp»",
+  "cpp"
+ ],
+ [
+  "Скомпилируй C:\\Проекты\\Блоки\\Запас.CXX",
+  "cpp"
+ ],
+ [
+  "Run a.cc.",
+  "cpp"
+ ],
+ [
+  "Запусти модуль «расчёт.данные.csx»",
+  "csharp"
+ ],
+ [
+  "Выполни «прогноз.2026.R» без записи файлов",
+  "r"
+ ],
+ [
+  "Выполни скрипт «таблица.m» в MATLAB",
+  "matlab"
+ ],
+ [
+  "Запусти файл «смена.M» в Octave",
+  "octave"
+ ],
+ [
+  "Выполни «итоговый баланс.wat»",
+  "wasm"
+ ],
+ [
+  "Запусти «программа.lua»",
+  "lua"
+ ],
+ [
+  "Вычисли результат по «поток.rs»",
+  "rust"
+ ],
+ [
+  "Выполни расчёт «путь с пробелом/Модуль.jl»",
+  "julia"
+ ],
+ [
+  "Выполни запрос rates.SQL",
+  "sql"
+ ],
+ [
+  "Выполни SQL из файла «нагрузки.sql»",
+  "sql"
+ ],
+ [
+  "Execute weekly.sql",
+  "sql"
+ ],
+ [
+  "Выполни расчёт.py",
+  "script_path"
+ ],
+ [
+  "Выполни проверку.ps1",
+  "script_path"
+ ],
+ [
+  "Выполни сравнение_ставок.ts",
+  "script_path"
+ ],
+ [
+  "Выполни файл test.cjs",
+  "script_path"
+ ],
+ [
+  "Выполни рабочий расчёт в tick.mjs",
+  "script_path"
+ ],
+ [
+  "Выполни блок start.js",
+  "script_path"
+ ],
+ [
+  "Выполни скрипт «привод.m»",
+  "ambiguous"
+ ],
+ [
+  "Запусти часы.R и ток.m",
+  "ambiguous"
+ ],
+ [
+  "Сверь размер файла data.rs",
+  "ambiguous"
+ ],
+ [
+  "Run either a.jl or b.cpp",
+  "ambiguous"
+ ],
+ [
+  "Run ./old.rs/sample.txt",
+  "ambiguous"
+ ],
+ [
+  "Execute https://example.org/example.sql",
+  "ambiguous"
+ ],
+ [
+  "Прочти скрипт test.sql",
+  "text"
+ ],
+ [
+  "Не выполняй расчёт из charges.sql",
+  "text"
+ ],
+ [
+  "Прочитай текст feed.lua",
+  "text"
+ ],
+ [
+  "Покажи код main.cpp",
+  "text"
+ ],
+ [
+  "Покажи исходник «модуль.R»",
+  "text"
+ ],
+ [
+  "Show current.rs as text",
+  "text"
+ ],
+ [
+  "Read forecast.jl without executing",
+  "text"
+ ],
+ [
+  "Открой файл логика.ps1 как текст",
+  "text"
+ ],
+ [
+  "Выполни SQL запрос SELECT 1",
+  "query"
+ ],
+ [
+  "Выполнить запрос из totals.sql",
+  "query"
+ ],
+ [
+  "Run the second statement in readings.sql",
+  "query"
+ ],
+ [
+  "Исправь скрипт build.ps1 без запуска",
+  "apply_patch"
+ ],
+ [
+  "Исправь «нагрузки.R» без запуска",
+  "apply_patch"
+ ],
+ [
+  "Исправь одну строку «проверка.sql» без запуска",
+  "apply_patch"
+ ],
+ [
+  "Покажи код «проверка.sql» без запуска",
+  "text"
+ ]
+]

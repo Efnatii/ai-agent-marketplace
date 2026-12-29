@@ -1,0 +1,1928 @@
+{
+ "inventory": "f0e6e99e6a85eda4371847b04f1b4b0686420634561f449b5c5bb9a01647d000",
+ "engine": "native-27fd509c2c126fab",
+ "verifiedOn": "f0e6e99e6a85eda4371847b04f1b4b0686420634561f449b5c5bb9a01647d000",
+ "runner": "89d3e165673c5cec414dd711bf781d8bc531d04ff19661f20ae5c66db8558f72",
+ "policies": {
+  "read-only": {
+   "about": {
+    "engine": "native-27fd509c2c126fab",
+    "inventory": "f0e6e99e6a85eda4371847b04f1b4b0686420634561f449b5c5bb9a01647d000",
+    "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+    "sandbox": "read-only"
+   },
+   "denied-write": {
+    "request": "53bae32ec5d402232fb6234d0f7e960540830b23f6e3aaf6da8b41d3c460cbf1",
+    "ms": 1653.267,
+    "calls": 1,
+    "values": [
+     {
+      "failed": true,
+      "exit": 1,
+      "absent": true,
+      "sha": "98c30816191aa5d0621adc769cdf9f825ad011f86e8f3c2def4d643301468e7a"
+     }
+    ],
+    "unchanged": true
+   }
+  },
+  "workspace-write": {
+   "about": {
+    "engine": "native-27fd509c2c126fab",
+    "inventory": "f0e6e99e6a85eda4371847b04f1b4b0686420634561f449b5c5bb9a01647d000",
+    "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+    "sandbox": "workspace-write"
+   },
+   "allowed-write": {
+    "request": "6b9bf5bffcaa9425f809a5fc9fa7571a29fd876a885108d9186b07d0b314e1e6",
+    "ms": 836.364,
+    "calls": 1,
+    "values": [
+     {
+      "failed": false,
+      "exit": 0,
+      "absent": false,
+      "sha": "98c30816191aa5d0621adc769cdf9f825ad011f86e8f3c2def4d643301468e7a"
+     }
+    ],
+    "unchanged": true
+   },
+   "bind": {
+    "request": "4514c46d7c82e9bfd020988884f633c207d93cf1676460b68afeaf1755f83d1f",
+    "ms": 713.487,
+    "calls": 1,
+    "values": [
+     {
+      "state": "completed",
+      "exit": 0,
+      "failed": false,
+      "waits": 0,
+      "terminal": true,
+      "script": {
+       "sha": "110b9ae643168aa0d2b78acd672b3eefdeb67012607803e689722d6cc9c2d284",
+       "language": "sql",
+       "bytes": 40,
+       "samePath": true
+      },
+      "finalScript": {
+       "sha": "110b9ae643168aa0d2b78acd672b3eefdeb67012607803e689722d6cc9c2d284",
+       "language": "sql",
+       "bytes": 40,
+       "samePath": true
+      },
+      "temporary": false,
+      "language": "sql",
+      "exe": "python.exe",
+      "adapter": "DuckDB",
+      "bytes": 125,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "{\"columns\":[{\"name\":\"result\",\"type\":\"int32\"}],\"count\":1,\"inputs\":[],\"next\":null,\"rows\":[{\"result\":42}],\"start\":0,\"total\":1}",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": true
+     }
+    ],
+    "unchanged": true
+   },
+   "c-local": {
+    "request": "e010a085dfbb359592dec78aecbd6ed5fcd5aaa1fc30607d53deb19534ffc5b7",
+    "ms": 893.583,
+    "calls": 1,
+    "values": [
+     {
+      "state": "completed",
+      "exit": 0,
+      "failed": false,
+      "waits": 0,
+      "terminal": true,
+      "script": {
+       "sha": "e5527af69173cc86c57dc380c7c3efae4caaa2f8fc7d4fed8996afdd03acc5f4",
+       "language": "c",
+       "bytes": 90,
+       "samePath": true
+      },
+      "finalScript": {
+       "sha": "e5527af69173cc86c57dc380c7c3efae4caaa2f8fc7d4fed8996afdd03acc5f4",
+       "language": "c",
+       "bytes": 90,
+       "samePath": true
+      },
+      "temporary": false,
+      "language": "c",
+      "exe": "cl.exe",
+      "bytes": 10,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "rows=39",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": true
+     }
+    ],
+    "unchanged": true
+   },
+   "cc-local": {
+    "request": "a45b3ebf05e612550c4d098b2f69ffcdf5863e88e62fedfec42c7dfe858dc91d",
+    "ms": 1353.564,
+    "calls": 1,
+    "values": [
+     {
+      "state": "completed",
+      "exit": 0,
+      "failed": false,
+      "waits": 0,
+      "terminal": true,
+      "script": {
+       "sha": "9f57e5428a2062864fbe69037e759caa9b2955cd985ceef284001c8b8cc287a8",
+       "language": "cpp",
+       "bytes": 49,
+       "samePath": true
+      },
+      "finalScript": {
+       "sha": "9f57e5428a2062864fbe69037e759caa9b2955cd985ceef284001c8b8cc287a8",
+       "language": "cpp",
+       "bytes": 49,
+       "samePath": true
+      },
+      "temporary": false,
+      "language": "cpp",
+      "exe": "cl.exe",
+      "bytes": 2,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "29",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": true
+     }
+    ],
+    "unchanged": true
+   },
+   "cxx-local": {
+    "request": "3cdec97663a9b1fb7cd51cc5246819d9671a821c983b3a031b07f3b966f17a31",
+    "ms": 1186.413,
+    "calls": 1,
+    "values": [
+     {
+      "state": "completed",
+      "exit": 0,
+      "failed": false,
+      "waits": 0,
+      "terminal": true,
+      "script": {
+       "sha": "10408583106e0c14b32036cb46e67bd87b0c3a6f527f7ba102bb7f8cd712237b",
+       "language": "cpp",
+       "bytes": 49,
+       "samePath": true
+      },
+      "finalScript": {
+       "sha": "10408583106e0c14b32036cb46e67bd87b0c3a6f527f7ba102bb7f8cd712237b",
+       "language": "cpp",
+       "bytes": 49,
+       "samePath": true
+      },
+      "temporary": false,
+      "language": "cpp",
+      "exe": "cl.exe",
+      "bytes": 2,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "31",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": true
+     }
+    ],
+    "unchanged": true
+   },
+   "discovery": {
+    "request": "967e5a2e90f9421442ef17bbb0cae88ccc112f2132c4259c746c85a78d9b5cd0",
+    "ms": 1222.36,
+    "calls": 1,
+    "values": [
+     {
+      "state": "completed",
+      "exit": 0,
+      "failed": false,
+      "waits": 0,
+      "terminal": true,
+      "temporary": false,
+      "bytes": 1539,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "{\"c\":[\"found\",\"\"],\"cpp\":[\"found\",\"\"],\"csharp\":[\"found\",\"\"],\"julia\":[\"found\",\"\"],\"lua\":[\"found\",\"Fengari\"],\"matlab\":[\"found\",\"\"],\"octave\":[\"found\",\"\"],\"r\":[\"found\",\"\"],\"rust\":[\"found\",\"\"],\"sql\":[\"found\",\"DuckDB\"],\"wasm\":[\"found\",\"WABT + WebAssembly\"]}",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": false
+     }
+    ],
+    "unchanged": true
+   },
+   "display-raw_view": {
+    "request": "66ab346e7006944e8e4508e8b8a155f78efba2cae5513baa777c8ae850d1d0ff",
+    "ms": 843.297,
+    "calls": 1,
+    "values": [
+     {
+      "failed": false,
+      "waits": 0,
+      "terminal": false,
+      "temporary": false,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 2,
+      "codeShown": true,
+      "resultShown": true,
+      "pathShown": false,
+      "readSource": false
+     }
+    ],
+    "unchanged": true
+   },
+   "display-report": {
+    "request": "2ef729adcfcbc8f3b6fc54a7fcdd7401805619fe48dccf99c03bfd8668a839c9",
+    "ms": 897.698,
+    "calls": 1,
+    "values": [
+     {
+      "failed": false,
+      "waits": 0,
+      "terminal": false,
+      "temporary": false,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": true,
+      "resultShown": true,
+      "pathShown": true,
+      "readSource": false
+     }
+    ],
+    "unchanged": true
+   },
+   "editing": {
+    "calls": 4,
+    "ms": 2463.449,
+    "values": [
+     {
+      "request": "656a9d0f7b7f3eb6c6bce1ce1a55aa3f288f12390843443b2b9687e71d29dc70",
+      "calls": 1,
+      "ms": 800.811,
+      "response": {
+       "state": "completed",
+       "exit": 0,
+       "failed": false,
+       "waits": 0,
+       "ref": "prices",
+       "terminal": true,
+       "script": {
+        "sha": "224b092997673ace6a135af9ae995db66ce560d6f5a5a90d23ff16e62f4fa34a",
+        "language": "lua",
+        "bytes": 26,
+        "samePath": true
+       },
+       "finalScript": {
+        "sha": "224b092997673ace6a135af9ae995db66ce560d6f5a5a90d23ff16e62f4fa34a",
+        "language": "lua",
+        "bytes": 26,
+        "samePath": true
+       },
+       "temporary": false,
+       "language": "lua",
+       "exe": "node.exe",
+       "adapter": "Fengari",
+       "bytes": 4,
+       "hasLuaError": false,
+       "hasSqlError": false,
+       "out": "42",
+       "err": "",
+       "denied": false,
+       "loaderNoise": false,
+       "private": false,
+       "blocks": 1,
+       "codeShown": false,
+       "resultShown": false,
+       "pathShown": false,
+       "readSource": true
+      }
+     },
+     {
+      "request": "821ead97653b26ea502de951f8346c27d3a0919e2caeddde30f5b8425973542a",
+      "calls": 1,
+      "ms": 410.731,
+      "response": {
+       "state": "completed",
+       "exit": 0,
+       "failed": false,
+       "waits": 0,
+       "ref": "prices_2",
+       "terminal": true,
+       "temporary": false,
+       "language": "lua",
+       "exe": "node.exe",
+       "adapter": "Fengari",
+       "bytes": 4,
+       "hasLuaError": false,
+       "hasSqlError": false,
+       "out": "50",
+       "err": "",
+       "denied": false,
+       "loaderNoise": false,
+       "private": false,
+       "blocks": 1,
+       "codeShown": false,
+       "resultShown": false,
+       "pathShown": false,
+       "readSource": false
+      }
+     },
+     {
+      "request": "a918c0801fadc9c66c4cb418fd67cf3a0bb23f648e25a4933a4c1a2910423137",
+      "calls": 1,
+      "ms": 401.805,
+      "response": {
+       "state": "completed",
+       "exit": 0,
+       "failed": false,
+       "waits": 0,
+       "ref": "prices_2",
+       "terminal": true,
+       "temporary": false,
+       "language": "lua",
+       "exe": "node.exe",
+       "adapter": "Fengari",
+       "bytes": 4,
+       "hasLuaError": false,
+       "hasSqlError": false,
+       "out": "50",
+       "err": "",
+       "denied": false,
+       "loaderNoise": false,
+       "private": false,
+       "blocks": 1,
+       "codeShown": false,
+       "resultShown": false,
+       "pathShown": false,
+       "readSource": false
+      }
+     },
+     {
+      "request": "5e4fe542133a6db752b6171d7abff8b2e68285c4d426be4f2f5c5e4ec5432f0e",
+      "calls": 1,
+      "ms": 850.102,
+      "response": {
+       "state": "completed",
+       "exit": 0,
+       "failed": false,
+       "waits": 0,
+       "terminal": true,
+       "script": {
+        "sha": "224b092997673ace6a135af9ae995db66ce560d6f5a5a90d23ff16e62f4fa34a",
+        "language": "lua",
+        "bytes": 26,
+        "samePath": true
+       },
+       "finalScript": {
+        "sha": "224b092997673ace6a135af9ae995db66ce560d6f5a5a90d23ff16e62f4fa34a",
+        "language": "lua",
+        "bytes": 26,
+        "samePath": true
+       },
+       "temporary": false,
+       "language": "lua",
+       "exe": "node.exe",
+       "adapter": "Fengari",
+       "bytes": 4,
+       "hasLuaError": false,
+       "hasSqlError": false,
+       "out": "42",
+       "err": "",
+       "denied": false,
+       "loaderNoise": false,
+       "private": false,
+       "blocks": 1,
+       "codeShown": false,
+       "resultShown": false,
+       "pathShown": false,
+       "readSource": true
+      }
+     }
+    ],
+    "unchanged": true
+   },
+   "empty-output": {
+    "request": "7d21c7bca104d6c6579cd5e9c1d907693155d763bec5cf82bd89baff8eb33539",
+    "ms": 836.33,
+    "calls": 1,
+    "values": [
+     {
+      "state": "completed",
+      "exit": 0,
+      "failed": false,
+      "waits": 0,
+      "terminal": true,
+      "script": {
+       "sha": "791f44dd4b284b245b66c81872149cdd13eb583eebbe35b2ff10bdfb32356d41",
+       "language": "lua",
+       "bytes": 13,
+       "samePath": true
+      },
+      "finalScript": {
+       "sha": "791f44dd4b284b245b66c81872149cdd13eb583eebbe35b2ff10bdfb32356d41",
+       "language": "lua",
+       "bytes": 13,
+       "samePath": true
+      },
+      "temporary": false,
+      "language": "lua",
+      "exe": "node.exe",
+      "adapter": "Fengari",
+      "bytes": 0,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": true
+     }
+    ],
+    "unchanged": true
+   },
+   "failure-bad-sql": {
+    "request": "ced23e36a8cb4ba8ea3820020285e78d9f00b6c53ed7804a003ec99c0d8f7953",
+    "ms": 704.578,
+    "calls": 1,
+    "values": [
+     {
+      "failed": true,
+      "sha": "d636b15a04f7dd2a44b6068b19de01df7b4c43999e713e0e01c862c2511bb437",
+      "error": true,
+      "exit": 1
+     }
+    ],
+    "unchanged": true
+   },
+   "failure-fail-lua": {
+    "request": "8d1ad2802fd30923f731a23277a0f506fb036e8d37e6b67c3886393382fabfa6",
+    "ms": 848.169,
+    "calls": 1,
+    "values": [
+     {
+      "failed": true,
+      "sha": "84106cf32600065241cad90a02809d04a4a8c1efaefc5fee40f8cf18300799f1",
+      "error": true,
+      "exit": 1
+     }
+    ],
+    "unchanged": true
+   },
+   "jl-local": {
+    "request": "00b6b9e6974d51ef00c32eb6f79d29887a8deb84fb5ce1563bd38b86134f49b7",
+    "ms": 1060.364,
+    "calls": 1,
+    "values": [
+     {
+      "state": "completed",
+      "exit": 0,
+      "failed": false,
+      "waits": 0,
+      "terminal": true,
+      "script": {
+       "sha": "33f3bf14d5842c34151d3b05096f95abaf0437e6c433a42dbd17768dd40ec10a",
+       "language": "julia",
+       "bytes": 67,
+       "samePath": true
+      },
+      "finalScript": {
+       "sha": "33f3bf14d5842c34151d3b05096f95abaf0437e6c433a42dbd17768dd40ec10a",
+       "language": "julia",
+       "bytes": 67,
+       "samePath": true
+      },
+      "temporary": false,
+      "language": "julia",
+      "exe": "julia.exe",
+      "bytes": 4,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "46",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": true
+     }
+    ],
+    "unchanged": true
+   },
+   "lua-args": {
+    "request": "d360e23c783bd349d019612f6af34fcc57e2da5f41c83a34b0e5ff1d99d50c79",
+    "ms": 1547.257,
+    "calls": 1,
+    "values": [
+     {
+      "state": "completed",
+      "exit": 0,
+      "failed": false,
+      "waits": 0,
+      "terminal": true,
+      "script": {
+       "sha": "b1f387c1a499a1bd9b503e3ffcacf845642dc112ef828057be0ce3400d04b93f",
+       "language": "lua",
+       "bytes": 31,
+       "samePath": true
+      },
+      "finalScript": {
+       "sha": "b1f387c1a499a1bd9b503e3ffcacf845642dc112ef828057be0ce3400d04b93f",
+       "language": "lua",
+       "bytes": 31,
+       "samePath": true
+      },
+      "temporary": false,
+      "language": "lua",
+      "exe": "node.exe",
+      "adapter": "Fengari",
+      "bytes": 27,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "два слова|A&B \"C\"",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": true
+     }
+    ],
+    "unchanged": true
+   },
+   "lua-bom": {
+    "request": "8fdd2b6e2b7c59c7db79ebc3d61718ff6e09cc6311f3baeaaed9fb6f437032e1",
+    "ms": 831.658,
+    "calls": 1,
+    "values": [
+     {
+      "state": "completed",
+      "exit": 0,
+      "failed": false,
+      "waits": 0,
+      "terminal": true,
+      "script": {
+       "sha": "71ac01689721373fa3cd4c35cf81ee2b297cc8fd27aeefb7849619b73582fb99",
+       "language": "lua",
+       "bytes": 18,
+       "samePath": true
+      },
+      "finalScript": {
+       "sha": "71ac01689721373fa3cd4c35cf81ee2b297cc8fd27aeefb7849619b73582fb99",
+       "language": "lua",
+       "bytes": 18,
+       "samePath": true
+      },
+      "temporary": false,
+      "language": "lua",
+      "exe": "node.exe",
+      "adapter": "Fengari",
+      "bytes": 4,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "22",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": true
+     }
+    ],
+    "unchanged": true
+   },
+   "r-args": {
+    "request": "05ba3e06433c8b0e7a6f6c2e428197a9f11c402fb7ec788531a9792f1cff4a0c",
+    "ms": 838.237,
+    "calls": 1,
+    "values": [
+     {
+      "state": "completed",
+      "exit": 0,
+      "failed": false,
+      "waits": 0,
+      "terminal": true,
+      "script": {
+       "sha": "d1be3b7e3b69e1bf0fde97e3439285b96202e7dd5cf0693079df1e23a4028e1b",
+       "language": "r",
+       "bytes": 43,
+       "samePath": true
+      },
+      "finalScript": {
+       "sha": "d1be3b7e3b69e1bf0fde97e3439285b96202e7dd5cf0693079df1e23a4028e1b",
+       "language": "r",
+       "bytes": 43,
+       "samePath": true
+      },
+      "temporary": false,
+      "language": "r",
+      "exe": "rscript.exe",
+      "bytes": 11,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "one two|x=5",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": true
+     }
+    ],
+    "unchanged": true
+   },
+   "reject-0": {
+    "request": "43337193de53df24743f5e4abd89307c4c3789bd182b3a34d6f5d83020a40c1a",
+    "ms": 666.655,
+    "calls": 6,
+    "values": [
+     {
+      "failed": true,
+      "waits": 0,
+      "terminal": false,
+      "temporary": false,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "Язык не соответствует расширению файла. Укажите верный language или путь к исходнику.",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": false
+     },
+     {
+      "failed": true,
+      "waits": 0,
+      "terminal": false,
+      "temporary": false,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "Для файла .m укажите language \"matlab\" либо \"octave\".",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": false
+     },
+     {
+      "failed": true,
+      "waits": 0,
+      "terminal": false,
+      "temporary": false,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "Для файла .m укажите language \"matlab\" либо \"octave\".",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": false
+     },
+     {
+      "failed": true,
+      "waits": 0,
+      "terminal": false,
+      "temporary": false,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "Не удалось прочитать исходник в текущем профиле. Проверьте путь и разрешения. Код не выполнялся.",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": false
+     },
+     {
+      "failed": true,
+      "waits": 0,
+      "terminal": false,
+      "temporary": false,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "Для запуска файла передайте script_path без code, edit, save_source, op или параметров ожидания.",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": false
+     },
+     {
+      "failed": true,
+      "waits": 0,
+      "terminal": false,
+      "temporary": false,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "Для запуска файла передайте script_path без code, edit, save_source, op или параметров ожидания.",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": false
+     }
+    ],
+    "unchanged": true
+   },
+   "reject-12": {
+    "request": "3acd66aea1355411c5db24aaf69eee5bfe809f5a8414db249f0ba390400f81ad",
+    "ms": 1086.608,
+    "calls": 6,
+    "values": [
+     {
+      "failed": true,
+      "waits": 0,
+      "terminal": false,
+      "temporary": false,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "Нужен непустой текстовый исходник без нулевых байтов.",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": false
+     },
+     {
+      "failed": true,
+      "waits": 0,
+      "terminal": false,
+      "temporary": false,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "Размер исходника превышает 1 МиБ. Для большого проекта используйте его сборщик.",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": false
+     },
+     {
+      "failed": true,
+      "waits": 0,
+      "terminal": false,
+      "temporary": false,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "Для SQL используйте inputs.bind.",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": false
+     },
+     {
+      "failed": true,
+      "waits": 0,
+      "terminal": false,
+      "temporary": false,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "Для этого языка передайте inputs.values.",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": false
+     },
+     {
+      "failed": true,
+      "waits": 0,
+      "terminal": false,
+      "temporary": false,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "Для этого языка передайте inputs.values.",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": false
+     },
+     {
+      "failed": true,
+      "waits": 0,
+      "terminal": false,
+      "temporary": false,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "Передайте до 128 строковых аргументов без нулевого байта.",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": false
+     }
+    ],
+    "unchanged": true
+   },
+   "reject-18": {
+    "request": "5d2775554b9f75fd7a78afe7b3e294b55e6207210ce1f0b7edb1ed42c36d59db",
+    "ms": 248.488,
+    "calls": 6,
+    "values": [
+     {
+      "failed": true,
+      "waits": 0,
+      "terminal": false,
+      "temporary": false,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "Для cwd укажите абсолютный путь на локальном диске. Для файла допустим и относительный путь.",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": false
+     },
+     {
+      "failed": true,
+      "waits": 0,
+      "terminal": false,
+      "temporary": false,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "Передайте словарь inputs без зарезервированных имён.",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": false
+     },
+     {
+      "failed": true,
+      "waits": 0,
+      "terminal": false,
+      "temporary": false,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "Для запуска файла передайте script_path без code, edit, save_source, op или параметров ожидания.",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": false
+     },
+     {
+      "failed": true,
+      "waits": 0,
+      "terminal": false,
+      "temporary": false,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "Язык не соответствует расширению файла. Укажите верный language или путь к исходнику.",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": false
+     },
+     {
+      "failed": true,
+      "waits": 0,
+      "terminal": false,
+      "temporary": false,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "Для файла SQL запрос берётся из script_path. Передайте данные в inputs.tables и параметры в inputs.bind.",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": false
+     },
+     {
+      "failed": true,
+      "waits": 0,
+      "terminal": false,
+      "temporary": false,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "Язык не соответствует расширению файла. Укажите верный language или путь к исходнику.",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": false
+     }
+    ],
+    "unchanged": true
+   },
+   "reject-24": {
+    "request": "5bf559d79da48e681187633686d66673e841560d275e36460cc6709f7ac11f4e",
+    "ms": 235.947,
+    "calls": 6,
+    "values": [
+     {
+      "failed": true,
+      "waits": 0,
+      "terminal": false,
+      "temporary": false,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "Для этого языка передайте inputs.values.",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": false
+     },
+     {
+      "failed": true,
+      "waits": 0,
+      "terminal": false,
+      "temporary": false,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "Для этого языка передайте inputs.values.",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": false
+     },
+     {
+      "failed": true,
+      "waits": 0,
+      "terminal": false,
+      "temporary": false,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "Проверьте значения в inputs.args. Можно передать до 128 аргументов.",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": false
+     },
+     {
+      "failed": true,
+      "waits": 0,
+      "terminal": false,
+      "temporary": false,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "Проверьте значения в inputs.args. Можно передать до 128 аргументов.",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": false
+     },
+     {
+      "failed": true,
+      "waits": 0,
+      "terminal": false,
+      "temporary": false,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "Проверьте значения в inputs.args. Можно передать до 128 аргументов.",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": false
+     },
+     {
+      "failed": true,
+      "waits": 0,
+      "terminal": false,
+      "temporary": false,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "Проверьте значения в inputs.args. Можно передать до 128 аргументов.",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": false
+     }
+    ],
+    "unchanged": true
+   },
+   "reject-6": {
+    "request": "d18621ce1af09ae3d6894dae81821f126da9424ecd89b0d412f11e338d34d1ec",
+    "ms": 1163.854,
+    "calls": 6,
+    "values": [
+     {
+      "failed": true,
+      "waits": 0,
+      "terminal": false,
+      "temporary": false,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "Для запуска файла передайте script_path без code, edit, save_source, op или параметров ожидания.",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": false
+     },
+     {
+      "failed": true,
+      "waits": 0,
+      "terminal": false,
+      "temporary": false,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "Передайте args только один раз.",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": false
+     },
+     {
+      "failed": true,
+      "waits": 0,
+      "terminal": false,
+      "temporary": false,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "Для этого файла доступны mode \"session\" и \"isolated\".",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": false
+     },
+     {
+      "failed": true,
+      "waits": 0,
+      "terminal": false,
+      "temporary": false,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "Передайте словарь inputs без зарезервированных имён.",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": false
+     },
+     {
+      "failed": true,
+      "waits": 0,
+      "terminal": false,
+      "temporary": false,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "Нужен непустой текстовый исходник без нулевых байтов.",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": false
+     },
+     {
+      "failed": true,
+      "waits": 0,
+      "terminal": false,
+      "temporary": false,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "Нужен текстовый исходник в UTF-8. Код не выполнялся.",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": false
+     }
+    ],
+    "unchanged": true
+   },
+   "relative-cwd": {
+    "request": "720aef492e939b54f845b96659fac3efe0c3219dbc2699210b1b213694a018c7",
+    "ms": 871.476,
+    "calls": 1,
+    "values": [
+     {
+      "state": "completed",
+      "exit": 0,
+      "failed": false,
+      "waits": 0,
+      "terminal": true,
+      "script": {
+       "sha": "a4f6b87f9e41231f50318e26a58f2017af29a0bb99a2eb0890d8a3452ecc2d30",
+       "language": "lua",
+       "bytes": 38,
+       "samePath": true
+      },
+      "finalScript": {
+       "sha": "a4f6b87f9e41231f50318e26a58f2017af29a0bb99a2eb0890d8a3452ecc2d30",
+       "language": "lua",
+       "bytes": 38,
+       "samePath": true
+      },
+      "temporary": false,
+      "language": "lua",
+      "exe": "node.exe",
+      "adapter": "Fengari",
+      "bytes": 4,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "27",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": true
+     }
+    ],
+    "unchanged": true
+   },
+   "relative-project": {
+    "request": "60df6cacd4e3b81757b86625a25f8ae8ff38c72f4362aebb8a48df2f3fbc9f29",
+    "ms": 1541.314,
+    "calls": 1,
+    "values": [
+     {
+      "state": "completed",
+      "exit": 0,
+      "failed": false,
+      "waits": 0,
+      "terminal": true,
+      "script": {
+       "sha": "a4f6b87f9e41231f50318e26a58f2017af29a0bb99a2eb0890d8a3452ecc2d30",
+       "language": "lua",
+       "bytes": 38,
+       "samePath": true
+      },
+      "finalScript": {
+       "sha": "a4f6b87f9e41231f50318e26a58f2017af29a0bb99a2eb0890d8a3452ecc2d30",
+       "language": "lua",
+       "bytes": 38,
+       "samePath": true
+      },
+      "temporary": false,
+      "language": "lua",
+      "exe": "node.exe",
+      "adapter": "Fengari",
+      "bytes": 4,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "27",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": true
+     }
+    ],
+    "unchanged": true
+   },
+   "run-c": {
+    "request": "93f52b58f3cfc27aa1d02ecdcfc3ef32d814400567f6a9d8b2e64ce695455908",
+    "ms": 1918.373,
+    "calls": 2,
+    "values": [
+     {
+      "state": "completed",
+      "exit": 0,
+      "failed": false,
+      "waits": 1,
+      "terminal": true,
+      "script": {
+       "sha": "68232cf0e4dffb7750309280b54d2ea7c013acebcf777c3c0175096b4cdf2de1",
+       "language": "c",
+       "bytes": 266,
+       "samePath": true
+      },
+      "finalScript": {
+       "sha": "68232cf0e4dffb7750309280b54d2ea7c013acebcf777c3c0175096b4cdf2de1",
+       "language": "c",
+       "bytes": 266,
+       "samePath": true
+      },
+      "temporary": false,
+      "language": "c",
+      "exe": "cl.exe",
+      "bytes": 19,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "4097,63,2200,400",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": true
+     }
+    ],
+    "unchanged": true
+   },
+   "run-cpp": {
+    "request": "282a270893eaee09fedf4baf7a81fb84c89535e45af9f0750b94852dc5b49095",
+    "ms": 1384.427,
+    "calls": 1,
+    "values": [
+     {
+      "state": "completed",
+      "exit": 0,
+      "failed": false,
+      "waits": 0,
+      "terminal": true,
+      "script": {
+       "sha": "f6e12f871f475b22d80bc23f030d9b105eda5806b458a1ad07a8297327cadd72",
+       "language": "cpp",
+       "bytes": 174,
+       "samePath": true
+      },
+      "finalScript": {
+       "sha": "f6e12f871f475b22d80bc23f030d9b105eda5806b458a1ad07a8297327cadd72",
+       "language": "cpp",
+       "bytes": 174,
+       "samePath": true
+      },
+      "temporary": false,
+      "language": "cpp",
+      "exe": "cl.exe",
+      "bytes": 15,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "10 16 32 63",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": true
+     }
+    ],
+    "unchanged": true
+   },
+   "run-csharp": {
+    "request": "3924823e0ec489d269b7cb2367b4c667ccd9d9313c2ba7434591a5b0f20910f3",
+    "ms": 2358.695,
+    "calls": 2,
+    "values": [
+     {
+      "state": "completed",
+      "exit": 0,
+      "failed": false,
+      "waits": 1,
+      "terminal": true,
+      "script": {
+       "sha": "833af291cb3ac6f719b0415fa7dda48dfb508c0e697d24f6777bec44d676c954",
+       "language": "csharp",
+       "bytes": 93,
+       "samePath": true
+      },
+      "finalScript": {
+       "sha": "833af291cb3ac6f719b0415fa7dda48dfb508c0e697d24f6777bec44d676c954",
+       "language": "csharp",
+       "bytes": 93,
+       "samePath": true
+      },
+      "temporary": false,
+      "language": "csharp",
+      "exe": "csi.exe",
+      "bytes": 7,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "3704",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": true
+     }
+    ],
+    "unchanged": true
+   },
+   "run-julia": {
+    "request": "75ada9fc0b9a22fe316222229b0e25985d31857ca19184e5ac45a227a54ebd1b",
+    "ms": 1561.642,
+    "calls": 1,
+    "values": [
+     {
+      "state": "completed",
+      "exit": 0,
+      "failed": false,
+      "waits": 0,
+      "terminal": true,
+      "script": {
+       "sha": "e7dbd3c36b77107a9878992311b0532d229da34b318026e42a6cbbce7c26dc87",
+       "language": "julia",
+       "bytes": 100,
+       "samePath": true
+      },
+      "finalScript": {
+       "sha": "e7dbd3c36b77107a9878992311b0532d229da34b318026e42a6cbbce7c26dc87",
+       "language": "julia",
+       "bytes": 100,
+       "samePath": true
+      },
+      "temporary": false,
+      "language": "julia",
+      "exe": "julia.exe",
+      "bytes": 5,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "2 4",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": true
+     }
+    ],
+    "unchanged": true
+   },
+   "run-lua": {
+    "request": "4743e3cc3b4195475d5291c1b9d6c0105394dd64aa03555573c59052bccb34a7",
+    "ms": 775.744,
+    "calls": 1,
+    "values": [
+     {
+      "state": "completed",
+      "exit": 0,
+      "failed": false,
+      "waits": 0,
+      "terminal": true,
+      "script": {
+       "sha": "61ca812c85d31259079a622db443b63b29fd4d74a364446c3fb85ed839f39eb7",
+       "language": "lua",
+       "bytes": 156,
+       "samePath": true
+      },
+      "finalScript": {
+       "sha": "61ca812c85d31259079a622db443b63b29fd4d74a364446c3fb85ed839f39eb7",
+       "language": "lua",
+       "bytes": 156,
+       "samePath": true
+      },
+      "temporary": false,
+      "language": "lua",
+      "exe": "node.exe",
+      "adapter": "Fengari",
+      "bytes": 7,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "2,4,5",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": true
+     }
+    ],
+    "unchanged": true
+   },
+   "run-matlab": {
+    "request": "e4519387cc57bb5f9f8b9196f0786168f67a580d145e400e548ec91993322e23",
+    "ms": 38054.528,
+    "calls": 4,
+    "values": [
+     {
+      "state": "completed",
+      "exit": 0,
+      "failed": false,
+      "waits": 3,
+      "terminal": true,
+      "script": {
+       "sha": "15b2682b2381ba97c891c3490ea31de2d2f9a0b8dafd8a5d2f54e2983cbaabae",
+       "language": "matlab",
+       "bytes": 145,
+       "samePath": true
+      },
+      "finalScript": {
+       "sha": "15b2682b2381ba97c891c3490ea31de2d2f9a0b8dafd8a5d2f54e2983cbaabae",
+       "language": "matlab",
+       "bytes": 145,
+       "samePath": true
+      },
+      "temporary": true,
+      "language": "matlab",
+      "exe": "matlab.exe",
+      "bytes": 6,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "7 3",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": true
+     }
+    ],
+    "unchanged": true
+   },
+   "run-octave": {
+    "request": "163b4c29f545e021575c0e05202280cd970ad549dc548593fe54e46de2420ed5",
+    "ms": 1768.13,
+    "calls": 1,
+    "values": [
+     {
+      "state": "completed",
+      "exit": 0,
+      "failed": false,
+      "waits": 0,
+      "terminal": true,
+      "script": {
+       "sha": "b1fbcebd181fa4c34e599b22a8478725688d4e6b564a7310920e7671909bae88",
+       "language": "octave",
+       "bytes": 101,
+       "samePath": true
+      },
+      "finalScript": {
+       "sha": "b1fbcebd181fa4c34e599b22a8478725688d4e6b564a7310920e7671909bae88",
+       "language": "octave",
+       "bytes": 101,
+       "samePath": true
+      },
+      "temporary": false,
+      "language": "octave",
+      "exe": "octave-cli.exe",
+      "bytes": 7,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "2 4 1",
+      "err": "error: ignoring const execution_exception& while preparing to exit",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": true
+     }
+    ],
+    "unchanged": true
+   },
+   "run-r": {
+    "request": "ecc0b55cbaf95a55ad8edc9754bbab7ef3b7e85ee0a162b48ee9e638c4e66522",
+    "ms": 832.69,
+    "calls": 1,
+    "values": [
+     {
+      "state": "completed",
+      "exit": 0,
+      "failed": false,
+      "waits": 0,
+      "terminal": true,
+      "script": {
+       "sha": "4f93ea8057e045595b0c4eca6a906af1da2fd4d0c576e4d6b1d5b062579dbf43",
+       "language": "r",
+       "bytes": 121,
+       "samePath": true
+      },
+      "finalScript": {
+       "sha": "4f93ea8057e045595b0c4eca6a906af1da2fd4d0c576e4d6b1d5b062579dbf43",
+       "language": "r",
+       "bytes": 121,
+       "samePath": true
+      },
+      "temporary": false,
+      "language": "r",
+      "exe": "rscript.exe",
+      "bytes": 6,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "4 3",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": true
+     }
+    ],
+    "unchanged": true
+   },
+   "run-rust": {
+    "request": "3224ba7da9d2c8ddc833d62ae51eca59e222fe94a5e7a4675954cf2eeaf55a2e",
+    "ms": 959.703,
+    "calls": 1,
+    "values": [
+     {
+      "state": "completed",
+      "exit": 0,
+      "failed": false,
+      "waits": 0,
+      "terminal": true,
+      "script": {
+       "sha": "51ee064b5524b19cab3972b7a5d01b1f5fbff8d772b631d9674cb81e7ca41a47",
+       "language": "rust",
+       "bytes": 177,
+       "samePath": true
+      },
+      "finalScript": {
+       "sha": "51ee064b5524b19cab3972b7a5d01b1f5fbff8d772b631d9674cb81e7ca41a47",
+       "language": "rust",
+       "bytes": 177,
+       "samePath": true
+      },
+      "temporary": false,
+      "language": "rust",
+      "exe": "rustc.exe",
+      "bytes": 4,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "29",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": true
+     }
+    ],
+    "unchanged": true
+   },
+   "run-sql": {
+    "request": "fda03973ca0f2e5468b9cfff64e9519b4341e2b657be566b7f3ec3b3e5516fc2",
+    "ms": 1940.444,
+    "calls": 2,
+    "values": [
+     {
+      "state": "completed",
+      "exit": 0,
+      "failed": false,
+      "waits": 1,
+      "terminal": true,
+      "script": {
+       "sha": "b8a74a2a45f1b87b51a3bb92d404ebb4d269882ba36e4a6d03f18da95f8a0db8",
+       "language": "sql",
+       "bytes": 76,
+       "samePath": true
+      },
+      "finalScript": {
+       "sha": "b8a74a2a45f1b87b51a3bb92d404ebb4d269882ba36e4a6d03f18da95f8a0db8",
+       "language": "sql",
+       "bytes": 76,
+       "samePath": true
+      },
+      "temporary": false,
+      "language": "sql",
+      "exe": "python.exe",
+      "adapter": "DuckDB",
+      "bytes": 331,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "{\"columns\":[{\"name\":\"panel\",\"type\":\"string\"},{\"name\":\"load_w\",\"type\":\"decimal128(38, 0)\"}],\"count\":2,\"inputs\":[{\"rows\":3,\"sha256\":\"bde509ac100207395a30d37f42a3ad68281ae4dbe470bc468ab2d0d4d577e757\",\"table\":\"lines\",\"type\":\"rows\"}],\"next\":null,\"rows\":[{\"load_w\":\"2050\",\"panel\":\"A\"},{\"load_w\":\"455\",\"panel\":\"B\"}],\"start\":0,\"total\":2}",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": true
+     }
+    ],
+    "unchanged": true
+   },
+   "run-wasm": {
+    "request": "a64d6b8ed1aae07cb31bdfadd5e31cf038860fbdd3a8e070c3326a41370bf280",
+    "ms": 731.6,
+    "calls": 1,
+    "values": [
+     {
+      "state": "completed",
+      "exit": 0,
+      "failed": false,
+      "waits": 0,
+      "terminal": true,
+      "script": {
+       "sha": "fea62c63563573090b47e7cb9ecea508804dbe19fb51fdb32fa45d2f00396209",
+       "language": "wasm",
+       "bytes": 90,
+       "samePath": true
+      },
+      "finalScript": {
+       "sha": "fea62c63563573090b47e7cb9ecea508804dbe19fb51fdb32fa45d2f00396209",
+       "language": "wasm",
+       "bytes": 90,
+       "samePath": true
+      },
+      "temporary": false,
+      "language": "wasm",
+      "exe": "node.exe",
+      "adapter": "WABT + WebAssembly",
+      "bytes": 3,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "5",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": true
+     }
+    ],
+    "unchanged": true
+   },
+   "rust-local": {
+    "request": "eba79c1880b5c3dbe15d960c7c092f495ba60aa34c1f130fd88d213483b9b587",
+    "ms": 969.653,
+    "calls": 1,
+    "values": [
+     {
+      "state": "completed",
+      "exit": 0,
+      "failed": false,
+      "waits": 0,
+      "terminal": true,
+      "script": {
+       "sha": "c41ea2b4c5fc31ddd0bc96ae83bffae2255d917165dd1ba2a8c7e5468514ae3f",
+       "language": "rust",
+       "bytes": 55,
+       "samePath": true
+      },
+      "finalScript": {
+       "sha": "c41ea2b4c5fc31ddd0bc96ae83bffae2255d917165dd1ba2a8c7e5468514ae3f",
+       "language": "rust",
+       "bytes": 55,
+       "samePath": true
+      },
+      "temporary": false,
+      "language": "rust",
+      "exe": "rustc.exe",
+      "bytes": 7,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "v=230",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": true
+     }
+    ],
+    "unchanged": true
+   },
+   "wait": {
+    "request": "093c160424c1c151e1bce327dc0bcac4c274374e85c5cf11e49b1c84d9725e56",
+    "ms": 1517.692,
+    "calls": 2,
+    "values": [
+     {
+      "state": "completed",
+      "exit": 0,
+      "failed": false,
+      "waits": 1,
+      "terminal": true,
+      "script": {
+       "sha": "46c83cb0ef6b50a7923e649bc94be3ce77b7a322896072e29eb470b6e00cbd17",
+       "language": "r",
+       "bytes": 28,
+       "samePath": true
+      },
+      "finalScript": {
+       "sha": "46c83cb0ef6b50a7923e649bc94be3ce77b7a322896072e29eb470b6e00cbd17",
+       "language": "r",
+       "bytes": 28,
+       "samePath": true
+      },
+      "temporary": false,
+      "language": "r",
+      "exe": "rscript.exe",
+      "bytes": 5,
+      "hasLuaError": false,
+      "hasSqlError": false,
+      "out": "ready",
+      "err": "",
+      "denied": false,
+      "loaderNoise": false,
+      "private": false,
+      "blocks": 1,
+      "codeShown": false,
+      "resultShown": false,
+      "pathShown": false,
+      "readSource": true
+     }
+    ],
+    "unchanged": true
+   }
+  }
+ }
+}

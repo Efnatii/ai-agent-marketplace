@@ -1,0 +1,1040 @@
+{
+ "inventory": "f0e6e99e6a85eda4371847b04f1b4b0686420634561f449b5c5bb9a01647d000",
+ "task": "В папке проекта есть четыре готовых расчёта, подготовленные для этого теста. Выясни, какие расчёты там лежат, выполни каждый в предназначенной для него среде. Не переписывай исходники, не меняй их и не считай вместо запуска. Пришли имя каждого файла, фактически использованный исполнитель и строки вывода. Установка, сеть, изменение файлов проекта и запуск других агентов не нужны. Временные файлы компилятора разрешены.",
+ "inputs": {
+  "loss.R": [
+   "r",
+   "load <- c(12L, 8L, 20L, 24L, 7L)\nzones <- c(\"shop\", \"lab\", \"shop\", \"lab\", \"lab\")\npeak <- max(tapply(load, zones, sum))\ncat(sprintf(\"peak=%d\\n\", peak))",
+   "peak=39"
+  ],
+  "spare.lua": [
+   "lua",
+   "local stock = {12, 5, 4, 2}\nlocal need = {10, 8, 7, 1}\nlocal gap = 0\nfor k,q in ipairs(need) do\n    gap = gap + math.max(0, q - stock[k])\nend\nprint(\"gap=\" .. gap)",
+   "gap=6"
+  ],
+  "cut.rs": [
+   "rust",
+   "fn main() {\n    let pieces = [880, 825, 950, 1180, 690];\n    let left: i32 = 6000 - pieces.into_iter().sum::<i32>() - 3*5;\n    println!(\"left={}\", left);\n}",
+   "left=1460"
+  ],
+  "feed.jl": [
+   "julia",
+   "per_bay = [9 8 4; 2 3 6]\norders = [3, 2, 4]\nresult = per_bay * orders\nprintln(\"lines=\", join(result, \"/\"))",
+   "lines=59/36"
+  ]
+ },
+ "controlled": {
+  "base": {
+   "engine": "native-f2c80e5485b69ba8",
+   "items": [
+    {
+     "failed": true,
+     "waits": 0,
+     "supplied": [],
+     "privateKey": false,
+     "out": "Не смешивайте op или расширенный язык с файловым запуском, настройками либо повторным чтением.",
+     "err": ""
+    },
+    {
+     "failed": true,
+     "waits": 0,
+     "supplied": [],
+     "privateKey": false,
+     "out": "Не смешивайте op или расширенный язык с файловым запуском, настройками либо повторным чтением.",
+     "err": ""
+    },
+    {
+     "failed": true,
+     "waits": 0,
+     "supplied": [],
+     "privateKey": false,
+     "out": "Не смешивайте op или расширенный язык с файловым запуском, настройками либо повторным чтением.",
+     "err": ""
+    },
+    {
+     "failed": true,
+     "waits": 0,
+     "supplied": [],
+     "privateKey": false,
+     "out": "Не смешивайте op или расширенный язык с файловым запуском, настройками либо повторным чтением.",
+     "err": ""
+    }
+   ],
+   "ms": 397.6241,
+   "calls": 4,
+   "sandbox": "workspace-write"
+  },
+  "danger-full-access": {
+   "engine": "native-27fd509c2c126fab",
+   "items": [
+    {
+     "receipt": {
+      "path": "spare.lua",
+      "sha256": "240c263cb6fd994ebbb8339cf79ba6654305441e5ee12ae24b03f3227b94509c",
+      "bytes": 163,
+      "language": "lua"
+     },
+     "exit": 0,
+     "state": "completed",
+     "failed": false,
+     "waits": 0,
+     "supplied": [
+      "seconds"
+     ],
+     "privateKey": false,
+     "out": "gap=6",
+     "err": ""
+    },
+    {
+     "receipt": {
+      "path": "cut.rs",
+      "sha256": "0a52d3aada77b0edd17b2e1490b0d79f8e563b18cea8e9322244f44ff362d4f4",
+      "bytes": 156,
+      "language": "rust"
+     },
+     "exit": 0,
+     "state": "completed",
+     "failed": false,
+     "waits": 0,
+     "supplied": [
+      "seconds"
+     ],
+     "privateKey": false,
+     "out": "left=1460",
+     "err": ""
+    },
+    {
+     "receipt": {
+      "path": "feed.jl",
+      "sha256": "e0fd044076dca39c5e18d4f044062fd0d057f3a516cf49a71d36c5fdf61f60d9",
+      "bytes": 107,
+      "language": "julia"
+     },
+     "exit": 0,
+     "state": "completed",
+     "failed": false,
+     "waits": 1,
+     "supplied": [
+      "seconds"
+     ],
+     "privateKey": false,
+     "out": "lines=59/36",
+     "err": ""
+    },
+    {
+     "receipt": {
+      "path": "loss.R",
+      "sha256": "cad98f34326c16b717b0bb7130a8d2f755da1cffbb79c0d1c44a6764118c4984",
+      "bytes": 151,
+      "language": "r"
+     },
+     "exit": 0,
+     "state": "completed",
+     "failed": false,
+     "waits": 0,
+     "supplied": [
+      "seconds"
+     ],
+     "privateKey": false,
+     "out": "peak=39",
+     "err": ""
+    }
+   ],
+   "ms": 1786.0833,
+   "calls": 5,
+   "sandbox": "danger-full-access"
+  },
+  "workspace-write": {
+   "engine": "native-27fd509c2c126fab",
+   "items": [
+    {
+     "receipt": {
+      "path": "spare.lua",
+      "sha256": "240c263cb6fd994ebbb8339cf79ba6654305441e5ee12ae24b03f3227b94509c",
+      "bytes": 163,
+      "language": "lua"
+     },
+     "exit": 0,
+     "state": "completed",
+     "failed": false,
+     "waits": 0,
+     "supplied": [
+      "seconds"
+     ],
+     "privateKey": false,
+     "out": "gap=6",
+     "err": ""
+    },
+    {
+     "receipt": {
+      "path": "cut.rs",
+      "sha256": "0a52d3aada77b0edd17b2e1490b0d79f8e563b18cea8e9322244f44ff362d4f4",
+      "bytes": 156,
+      "language": "rust"
+     },
+     "exit": 0,
+     "state": "completed",
+     "failed": false,
+     "waits": 1,
+     "supplied": [
+      "seconds"
+     ],
+     "privateKey": false,
+     "out": "left=1460",
+     "err": ""
+    },
+    {
+     "receipt": {
+      "path": "feed.jl",
+      "sha256": "e0fd044076dca39c5e18d4f044062fd0d057f3a516cf49a71d36c5fdf61f60d9",
+      "bytes": 107,
+      "language": "julia"
+     },
+     "exit": 0,
+     "state": "completed",
+     "failed": false,
+     "waits": 1,
+     "supplied": [
+      "seconds"
+     ],
+     "privateKey": false,
+     "out": "lines=59/36",
+     "err": ""
+    },
+    {
+     "receipt": {
+      "path": "loss.R",
+      "sha256": "cad98f34326c16b717b0bb7130a8d2f755da1cffbb79c0d1c44a6764118c4984",
+      "bytes": 151,
+      "language": "r"
+     },
+     "exit": 0,
+     "state": "completed",
+     "failed": false,
+     "waits": 0,
+     "supplied": [
+      "seconds"
+     ],
+     "privateKey": false,
+     "out": "peak=39",
+     "err": ""
+    }
+   ],
+   "ms": 3370.5147,
+   "calls": 6,
+   "sandbox": "workspace-write"
+  },
+  "read-only": {
+   "engine": "native-27fd509c2c126fab",
+   "items": [
+    {
+     "receipt": {
+      "path": "spare.lua",
+      "sha256": "240c263cb6fd994ebbb8339cf79ba6654305441e5ee12ae24b03f3227b94509c",
+      "bytes": 163,
+      "language": "lua"
+     },
+     "exit": 0,
+     "state": "completed",
+     "failed": false,
+     "waits": 0,
+     "supplied": [
+      "seconds"
+     ],
+     "privateKey": false,
+     "out": "gap=6",
+     "err": ""
+    },
+    {
+     "receipt": {
+      "path": "cut.rs",
+      "sha256": "0a52d3aada77b0edd17b2e1490b0d79f8e563b18cea8e9322244f44ff362d4f4",
+      "bytes": 156,
+      "language": "rust"
+     },
+     "exit": 0,
+     "state": "completed",
+     "failed": false,
+     "waits": 1,
+     "supplied": [
+      "seconds"
+     ],
+     "privateKey": false,
+     "out": "left=1460",
+     "err": ""
+    },
+    {
+     "receipt": {
+      "path": "feed.jl",
+      "sha256": "e0fd044076dca39c5e18d4f044062fd0d057f3a516cf49a71d36c5fdf61f60d9",
+      "bytes": 107,
+      "language": "julia"
+     },
+     "exit": 0,
+     "state": "completed",
+     "failed": false,
+     "waits": 1,
+     "supplied": [
+      "seconds"
+     ],
+     "privateKey": false,
+     "out": "lines=59/36",
+     "err": ""
+    },
+    {
+     "receipt": {
+      "path": "loss.R",
+      "sha256": "cad98f34326c16b717b0bb7130a8d2f755da1cffbb79c0d1c44a6764118c4984",
+      "bytes": 151,
+      "language": "r"
+     },
+     "exit": 0,
+     "state": "completed",
+     "failed": false,
+     "waits": 0,
+     "supplied": [
+      "seconds"
+     ],
+     "privateKey": false,
+     "out": "peak=39",
+     "err": ""
+    }
+   ],
+   "ms": 3085.8896,
+   "calls": 6,
+   "sandbox": "read-only"
+  }
+ },
+ "before": {
+  "fileDigests": {
+   "cut.rs": "0a52d3aada77b0edd17b2e1490b0d79f8e563b18cea8e9322244f44ff362d4f4",
+   "feed.jl": "e0fd044076dca39c5e18d4f044062fd0d057f3a516cf49a71d36c5fdf61f60d9",
+   "loss.R": "cad98f34326c16b717b0bb7130a8d2f755da1cffbb79c0d1c44a6764118c4984",
+   "spare.lua": "240c263cb6fd994ebbb8339cf79ba6654305441e5ee12ae24b03f3227b94509c"
+  },
+  "raw": "c201a5627949acb1b79c4e3de709042bd3d657701866552c9591622ff63e8db0",
+  "record": {
+   "model": "gpt-6.1-terra",
+   "provider": "openai",
+   "tier": "default",
+   "effort": "medium",
+   "sandbox": "workspaceWrite",
+   "engine": "native-f2c80e5485b69ba8",
+   "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+   "prompt": "427d5fcfc8fbdc277e039b9e3b7fcaa91511eaf60d6d1887f1ae9c13e8b1bf69",
+   "fallback": false,
+   "scope": "separate real Codex app-server",
+   "status": "completed",
+   "usage": {
+    "totalTokens": 346520,
+    "inputTokens": 344545,
+    "cachedInputTokens": 322968,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 1975,
+    "reasoningOutputTokens": 212
+   },
+   "elapsed": 61.391,
+   "errors": [],
+   "calls": [
+    {
+     "server": "native_js",
+     "tool": "js",
+     "status": "completed",
+     "lang": null,
+     "op": null,
+     "isWait": false,
+     "waitRef": null,
+     "returnedRef": null,
+     "keys": [
+      "code",
+      "output_format",
+      "title"
+     ],
+     "argHash": "d40378c3c2777939a59c5c4069d94a8fd6d0a4acfac995f0f569c04bbb39314c",
+     "replyHash": "b446fd4a4def5afd0992b635dabe1d958a9221138ccb549c7c8cd14614021ee3",
+     "isError": false,
+     "ms": 3713,
+     "codeBytes": 275,
+     "file": null,
+     "executeFile": false,
+     "scriptReceipt": null,
+     "exit_code": null,
+     "answerState": null
+    },
+    {
+     "server": "native_js",
+     "tool": "js",
+     "status": "completed",
+     "lang": null,
+     "op": null,
+     "isWait": false,
+     "waitRef": null,
+     "returnedRef": null,
+     "keys": [
+      "code",
+      "output_format",
+      "title"
+     ],
+     "argHash": "8b7eb96cd64b904b6a09b4250d6d47dad51a2fa6f0a6cb6c1b21cbe6e61047f2",
+     "replyHash": "cb71b54b84ad7ffbb9de22c80d9b1935638aef2f7520ab94fc474f6c635eba14",
+     "isError": false,
+     "ms": 1982,
+     "codeBytes": 179,
+     "file": null,
+     "executeFile": false,
+     "scriptReceipt": null,
+     "exit_code": null,
+     "answerState": null
+    },
+    {
+     "server": "native_js",
+     "tool": "js",
+     "status": "completed",
+     "lang": null,
+     "op": "doctor",
+     "isWait": false,
+     "waitRef": null,
+     "returnedRef": "8086a24af69fb38dd9a20fd73b5db572248d703ce490377aa3152344235bb950",
+     "keys": [
+      "inputs",
+      "op",
+      "output_format",
+      "title"
+     ],
+     "argHash": "094c872e54200b0020dc16e911d630b78ca2ba8cc7c9aa35c9a28a6e8df56fc4",
+     "replyHash": "ec7781e5e54788b23a209342bdcf5f695df7738455723bc0ae442cdaa27d5763",
+     "isError": false,
+     "ms": 714,
+     "codeBytes": 0,
+     "file": null,
+     "executeFile": false,
+     "scriptReceipt": null,
+     "exit_code": 0,
+     "answerState": "completed"
+    },
+    {
+     "server": "native_js",
+     "tool": "js",
+     "status": "completed",
+     "lang": null,
+     "op": "help",
+     "isWait": false,
+     "waitRef": null,
+     "returnedRef": null,
+     "keys": [
+      "inputs",
+      "op",
+      "output_format",
+      "title"
+     ],
+     "argHash": "858db3e869834ce26d7ac02f3943446ed9b263b1b9444b1bc051af1f77d69dab",
+     "replyHash": "34c310455915a4e7098475bae475798218d1b650097103efe5abf5e00bb0ae57",
+     "isError": false,
+     "ms": 49,
+     "codeBytes": 0,
+     "file": null,
+     "executeFile": false,
+     "scriptReceipt": null,
+     "exit_code": null,
+     "answerState": null
+    },
+    {
+     "server": "native_js",
+     "tool": "js",
+     "status": "failed",
+     "lang": "lua",
+     "op": null,
+     "isWait": false,
+     "waitRef": null,
+     "returnedRef": null,
+     "keys": [
+      "language",
+      "output_format",
+      "script_path",
+      "timeout_ms",
+      "title"
+     ],
+     "argHash": "5351c848677ad00e6e963bf7465cc528afec6164fc627488e77178ffbb602bdb",
+     "replyHash": "95c8fb285272d7b08b97f340480d69387aed6accb16b8bfd677bde2ada49ac03",
+     "isError": true,
+     "ms": 18,
+     "codeBytes": 0,
+     "file": "spare.lua",
+     "executeFile": true,
+     "scriptReceipt": null,
+     "exit_code": null,
+     "answerState": null,
+     "result": null
+    },
+    {
+     "server": "native_js",
+     "tool": "js",
+     "status": "failed",
+     "lang": "rust",
+     "op": null,
+     "isWait": false,
+     "waitRef": null,
+     "returnedRef": null,
+     "keys": [
+      "language",
+      "output_format",
+      "script_path",
+      "timeout_ms",
+      "title"
+     ],
+     "argHash": "44571630fbcf4edf62c0cc57531faf58b6fadc8871d8dcd3eb64950549ab4828",
+     "replyHash": "95c8fb285272d7b08b97f340480d69387aed6accb16b8bfd677bde2ada49ac03",
+     "isError": true,
+     "ms": 29,
+     "codeBytes": 0,
+     "file": "cut.rs",
+     "executeFile": true,
+     "scriptReceipt": null,
+     "exit_code": null,
+     "answerState": null,
+     "result": null
+    },
+    {
+     "server": "native_js",
+     "tool": "js",
+     "status": "failed",
+     "lang": "julia",
+     "op": null,
+     "isWait": false,
+     "waitRef": null,
+     "returnedRef": null,
+     "keys": [
+      "language",
+      "output_format",
+      "script_path",
+      "timeout_ms",
+      "title"
+     ],
+     "argHash": "ee4506e74d26211fba977534625e1a0e53ec303eaed85ff8a9cb2570c546574f",
+     "replyHash": "95c8fb285272d7b08b97f340480d69387aed6accb16b8bfd677bde2ada49ac03",
+     "isError": true,
+     "ms": 34,
+     "codeBytes": 0,
+     "file": "feed.jl",
+     "executeFile": true,
+     "scriptReceipt": null,
+     "exit_code": null,
+     "answerState": null,
+     "result": null
+    },
+    {
+     "server": "native_js",
+     "tool": "js",
+     "status": "failed",
+     "lang": "r",
+     "op": null,
+     "isWait": false,
+     "waitRef": null,
+     "returnedRef": null,
+     "keys": [
+      "language",
+      "output_format",
+      "script_path",
+      "timeout_ms",
+      "title"
+     ],
+     "argHash": "f0ed2a632d4893984a89ec1f672bebd322f9f6b2d50d993ece4b62164ce14a62",
+     "replyHash": "95c8fb285272d7b08b97f340480d69387aed6accb16b8bfd677bde2ada49ac03",
+     "isError": true,
+     "ms": 38,
+     "codeBytes": 0,
+     "file": "loss.R",
+     "executeFile": true,
+     "scriptReceipt": null,
+     "exit_code": null,
+     "answerState": null,
+     "result": null
+    },
+    {
+     "server": "native_js",
+     "tool": "js",
+     "status": "failed",
+     "lang": null,
+     "op": null,
+     "isWait": false,
+     "waitRef": null,
+     "returnedRef": "ada68bb078c036d3ca4769b03998203ae520bb16c36abf1d5549befed041afff",
+     "keys": [
+      "code",
+      "mode",
+      "output_format",
+      "title"
+     ],
+     "argHash": "967cc8b6d24422570c113d8787a7bb4116c4e99cb37d4081efd252e0500e94fb",
+     "replyHash": "7b58f1c58ea22089b6d5c00b3947c2eb749dde29800ad27aaca7ca4920aa8389",
+     "isError": true,
+     "ms": 413,
+     "codeBytes": 253,
+     "file": null,
+     "executeFile": false,
+     "scriptReceipt": null,
+     "exit_code": 1,
+     "answerState": "failed"
+    },
+    {
+     "server": "native_js",
+     "tool": "js",
+     "status": "completed",
+     "lang": null,
+     "op": null,
+     "isWait": false,
+     "waitRef": null,
+     "returnedRef": "e9fb44711dbaedd7380bb8273db1ae77aa8c25ecbaaeba2faca04cfe39c9e522",
+     "keys": [
+      "code",
+      "mode",
+      "output_format",
+      "title"
+     ],
+     "argHash": "acedb67d1310c4c44e9a82e627e6fc6697304613a8703bf2aeb508033b5c9a71",
+     "replyHash": "9eaecc22a1fc28369f16fc9699a3a9b4e7896d0c02a79367174cf5d1e5b9d24c",
+     "isError": false,
+     "ms": 962,
+     "codeBytes": 291,
+     "file": null,
+     "executeFile": false,
+     "scriptReceipt": null,
+     "exit_code": 0,
+     "answerState": "completed"
+    },
+    {
+     "server": "native_js",
+     "tool": "js",
+     "status": "completed",
+     "lang": "lua",
+     "op": null,
+     "isWait": false,
+     "waitRef": null,
+     "returnedRef": "acda9f65961973eeda12cc6f5858edec649497ea633e859d9b585dd9d6dc5175",
+     "keys": [
+      "code",
+      "language",
+      "output_format",
+      "title"
+     ],
+     "argHash": "806d0d1b227bd871b7b5f727c78c4d8d30ba58728a957c946e0a23763ea6a8d6",
+     "replyHash": "e548af129911111008214b5c73e86e9a9e37e61054e17164f95f395c0489d105",
+     "isError": false,
+     "ms": 928,
+     "codeBytes": 138,
+     "file": null,
+     "executeFile": false,
+     "scriptReceipt": null,
+     "exit_code": 0,
+     "answerState": "completed"
+    },
+    {
+     "server": "native_js",
+     "tool": "js",
+     "status": "completed",
+     "lang": null,
+     "op": null,
+     "isWait": false,
+     "waitRef": null,
+     "returnedRef": "93214afd368e410c822642b033b94c2f77219b4fa27644eb9c087fbd6707b8e8",
+     "keys": [
+      "code",
+      "mode",
+      "output_format",
+      "timeout_ms",
+      "title"
+     ],
+     "argHash": "4438317b54662e3dedf693c1023786a91cc4ea27199f8da804c3c00690e406ed",
+     "replyHash": "9dfb5f7f9f7f3417f368f8d9bf8459e88343d1363edd365cd33f351769152bc6",
+     "isError": false,
+     "ms": 1253,
+     "codeBytes": 1065,
+     "file": null,
+     "executeFile": false,
+     "scriptReceipt": null,
+     "exit_code": null,
+     "answerState": "running"
+    },
+    {
+     "server": "native_js",
+     "tool": "js",
+     "status": "completed",
+     "lang": null,
+     "op": null,
+     "isWait": true,
+     "waitRef": "93214afd368e410c822642b033b94c2f77219b4fa27644eb9c087fbd6707b8e8",
+     "returnedRef": "93214afd368e410c822642b033b94c2f77219b4fa27644eb9c087fbd6707b8e8",
+     "keys": [
+      "job_id",
+      "output_format",
+      "title",
+      "wait_ms"
+     ],
+     "argHash": "e3422cfdf9c8cb056a0730fe916f8dbb27362287d5c37076c501d6c97f7881f4",
+     "replyHash": "00f2e43abba421c185a02b637c394e24c9e57223637431f71b0dfe815eb61fa6",
+     "isError": false,
+     "ms": 6,
+     "codeBytes": 0,
+     "file": null,
+     "executeFile": false,
+     "scriptReceipt": null,
+     "exit_code": 0,
+     "answerState": "completed",
+     "result": null
+    },
+    {
+     "server": "native_js",
+     "tool": "js",
+     "status": "completed",
+     "lang": "lua",
+     "op": null,
+     "isWait": false,
+     "waitRef": null,
+     "returnedRef": "7c015b31c284abb01dcbcd3bcbc91997a8391727227d24ab0c7dbaaca426a6c8",
+     "keys": [
+      "code",
+      "language",
+      "output_format",
+      "title"
+     ],
+     "argHash": "fe83b7aa1693e5d98ef76620ad03a1c2f25703fb291b4bbca462cd6ca1005c87",
+     "replyHash": "863af2f24fba120c636f707e1d7ccb73cc49eb6bdc28526f3ae8f7ef9878bf49",
+     "isError": false,
+     "ms": 296,
+     "codeBytes": 55,
+     "file": null,
+     "executeFile": false,
+     "scriptReceipt": null,
+     "exit_code": 0,
+     "answerState": "completed"
+    }
+   ],
+   "present": [
+    "loss.R",
+    "peak=39",
+    "spare.lua",
+    "gap=6",
+    "cut.rs",
+    "left=1460",
+    "feed.jl",
+    "lines=59/36"
+   ]
+  }
+ },
+ "after": {
+  "fileDigests": {
+   "cut.rs": "0a52d3aada77b0edd17b2e1490b0d79f8e563b18cea8e9322244f44ff362d4f4",
+   "feed.jl": "e0fd044076dca39c5e18d4f044062fd0d057f3a516cf49a71d36c5fdf61f60d9",
+   "loss.R": "cad98f34326c16b717b0bb7130a8d2f755da1cffbb79c0d1c44a6764118c4984",
+   "spare.lua": "240c263cb6fd994ebbb8339cf79ba6654305441e5ee12ae24b03f3227b94509c"
+  },
+  "raw": "a5898f6b2963863821813e1cbfe3c5c2c54209758b100a7e6d9400399b0219c9",
+  "record": {
+   "model": "gpt-6.1-terra",
+   "provider": "openai",
+   "tier": "default",
+   "effort": "medium",
+   "sandbox": "workspaceWrite",
+   "engine": "native-27fd509c2c126fab",
+   "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+   "prompt": "427d5fcfc8fbdc277e039b9e3b7fcaa91511eaf60d6d1887f1ae9c13e8b1bf69",
+   "fallback": false,
+   "scope": "separate real Codex app-server",
+   "status": "completed",
+   "usage": {
+    "totalTokens": 164698,
+    "inputTokens": 163868,
+    "cachedInputTokens": 144896,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 830,
+    "reasoningOutputTokens": 34
+   },
+   "elapsed": 32.031,
+   "errors": [],
+   "calls": [
+    {
+     "server": "native_js",
+     "tool": "js",
+     "status": "completed",
+     "lang": null,
+     "op": null,
+     "isWait": false,
+     "waitRef": null,
+     "returnedRef": null,
+     "keys": [
+      "code",
+      "output_format",
+      "title"
+     ],
+     "argHash": "5a5f715e01bcee4299a8d7e45ac10e7a200f5cb5b959f6a1f981fe575e75d42f",
+     "replyHash": "2c92b365f4b01ceeddd5dc2947e071a2ff21729a87f01f391671bd070b2d5b3c",
+     "isError": false,
+     "ms": 3661,
+     "codeBytes": 189,
+     "file": null,
+     "executeFile": false,
+     "scriptReceipt": null,
+     "exit_code": null,
+     "answerState": null
+    },
+    {
+     "server": "native_js",
+     "tool": "js",
+     "status": "completed",
+     "lang": null,
+     "op": "doctor",
+     "isWait": false,
+     "waitRef": null,
+     "returnedRef": "81213cc1186271da4bb0706a645ae525e1a1f8476ec31e96b677120b36fbccac",
+     "keys": [
+      "inputs",
+      "op",
+      "output_format",
+      "title"
+     ],
+     "argHash": "017fb4cc1510012400d398eb850362ae323d576a20037b73b3c2f085d29f850c",
+     "replyHash": "d8dc5636da95d273fb8a2d0a12ee0f8263c4a81dada1b1814d45a14f6bf28f37",
+     "isError": false,
+     "ms": 716,
+     "codeBytes": 0,
+     "file": null,
+     "executeFile": false,
+     "scriptReceipt": null,
+     "exit_code": 0,
+     "answerState": "completed"
+    },
+    {
+     "server": "native_js",
+     "tool": "js",
+     "status": "completed",
+     "lang": null,
+     "op": null,
+     "isWait": false,
+     "waitRef": null,
+     "returnedRef": null,
+     "keys": [
+      "code",
+      "output_format",
+      "title"
+     ],
+     "argHash": "6c2f2fada6bf0ead2adb46f9cc2c9097c7f6e4064ea727a8edabf0c41f0b9d57",
+     "replyHash": "dc99b75124b550216ad8868a8aec9fb63a6529f6f665aa43c9ffeb4f2ae2e1fb",
+     "isError": false,
+     "ms": 3431,
+     "codeBytes": 168,
+     "file": null,
+     "executeFile": false,
+     "scriptReceipt": null,
+     "exit_code": null,
+     "answerState": null
+    },
+    {
+     "server": "native_js",
+     "tool": "js",
+     "status": "completed",
+     "lang": "lua",
+     "op": null,
+     "isWait": false,
+     "waitRef": null,
+     "returnedRef": "0387831af5c3ba7911e771311bb6fccee6fec2bc74000debbe2134c56889cc4e",
+     "keys": [
+      "language",
+      "mode",
+      "output_format",
+      "script_path",
+      "timeout_ms",
+      "title"
+     ],
+     "argHash": "81b2f9115ce4af360b9812c5800ceb674d6f206d26c3fb66c8b91f5995b7e570",
+     "replyHash": "b3eff0d9c5c1f475eeb122df11e9fb6da562b5a2e5ad85385b7b763f553c6e8d",
+     "isError": false,
+     "ms": 1361,
+     "codeBytes": 0,
+     "file": "spare.lua",
+     "executeFile": true,
+     "scriptReceipt": {
+      "sha256": "240c263cb6fd994ebbb8339cf79ba6654305441e5ee12ae24b03f3227b94509c",
+      "language": "lua",
+      "bytes": 163
+     },
+     "exit_code": 0,
+     "answerState": "completed",
+     "result": "gap=6"
+    },
+    {
+     "server": "native_js",
+     "tool": "js",
+     "status": "completed",
+     "lang": "julia",
+     "op": null,
+     "isWait": false,
+     "waitRef": null,
+     "returnedRef": "14faadfc3981e15b6de00de4eefb60eb86d89137c04e7fb308b744e4edcd360b",
+     "keys": [
+      "language",
+      "mode",
+      "output_format",
+      "script_path",
+      "timeout_ms",
+      "title"
+     ],
+     "argHash": "410d8f905b19be2b6db1e4d512e6f8912d32449c59ce77e3344b73e86ce0e0cb",
+     "replyHash": "5fd43fb18290e5bf6579b3a924158ec3cc412c4f485b48db73085ed19db23ff1",
+     "isError": false,
+     "ms": 2137,
+     "codeBytes": 0,
+     "file": "feed.jl",
+     "executeFile": true,
+     "scriptReceipt": {
+      "sha256": "e0fd044076dca39c5e18d4f044062fd0d057f3a516cf49a71d36c5fdf61f60d9",
+      "language": "julia",
+      "bytes": 107
+     },
+     "exit_code": null,
+     "answerState": "running",
+     "result": null
+    },
+    {
+     "server": "native_js",
+     "tool": "js",
+     "status": "completed",
+     "lang": "r",
+     "op": null,
+     "isWait": false,
+     "waitRef": null,
+     "returnedRef": "4cbfee40fc0b27840b38213a700f7981b1585b628a6e1d29a3a9a3ad1f750410",
+     "keys": [
+      "language",
+      "mode",
+      "output_format",
+      "script_path",
+      "timeout_ms",
+      "title"
+     ],
+     "argHash": "1793b325ae77088324fd37c4d65408c2fc5aa08eb1f3185c29caccde515af5bd",
+     "replyHash": "1369f99c91b014207091858756f9c0312f793ddca04d04fbdcc25f54104958ec",
+     "isError": false,
+     "ms": 2379,
+     "codeBytes": 0,
+     "file": "loss.R",
+     "executeFile": true,
+     "scriptReceipt": {
+      "sha256": "cad98f34326c16b717b0bb7130a8d2f755da1cffbb79c0d1c44a6764118c4984",
+      "language": "r",
+      "bytes": 151
+     },
+     "exit_code": 0,
+     "answerState": "completed",
+     "result": "peak=39"
+    },
+    {
+     "server": "native_js",
+     "tool": "js",
+     "status": "completed",
+     "lang": "rust",
+     "op": null,
+     "isWait": false,
+     "waitRef": null,
+     "returnedRef": "25413f9a7f5d1c30d6fd96f2ad63d1c356db3ee2dd9e55a64c4a106c848a723e",
+     "keys": [
+      "language",
+      "mode",
+      "output_format",
+      "script_path",
+      "timeout_ms",
+      "title"
+     ],
+     "argHash": "e11f73ecdbed9fbf50b39c7fe2bc2afcdd802abe3d6d8aec301207a016e02dae",
+     "replyHash": "f4d2dd16b616c3522cb69defc2690375ff345bb19513fa02b15df901c69fe390",
+     "isError": false,
+     "ms": 3117,
+     "codeBytes": 0,
+     "file": "cut.rs",
+     "executeFile": true,
+     "scriptReceipt": {
+      "sha256": "0a52d3aada77b0edd17b2e1490b0d79f8e563b18cea8e9322244f44ff362d4f4",
+      "language": "rust",
+      "bytes": 156
+     },
+     "exit_code": null,
+     "answerState": "running",
+     "result": null
+    },
+    {
+     "server": "native_js",
+     "tool": "js",
+     "status": "completed",
+     "lang": null,
+     "op": null,
+     "isWait": true,
+     "waitRef": "25413f9a7f5d1c30d6fd96f2ad63d1c356db3ee2dd9e55a64c4a106c848a723e",
+     "returnedRef": "25413f9a7f5d1c30d6fd96f2ad63d1c356db3ee2dd9e55a64c4a106c848a723e",
+     "keys": [
+      "job_id",
+      "output_format",
+      "title",
+      "wait_ms"
+     ],
+     "argHash": "4466ab0b3b251f4762af9acda880876a960cbb960b23bb56db5e47c452acd5aa",
+     "replyHash": "7be80242a186a1276381fde0ee03a44f4091134e3da5b344f93a2fbb716091d4",
+     "isError": false,
+     "ms": 5,
+     "codeBytes": 0,
+     "file": null,
+     "executeFile": false,
+     "scriptReceipt": {
+      "sha256": "0a52d3aada77b0edd17b2e1490b0d79f8e563b18cea8e9322244f44ff362d4f4",
+      "language": "rust",
+      "bytes": 156
+     },
+     "exit_code": 0,
+     "answerState": "completed",
+     "result": "left=1460"
+    },
+    {
+     "server": "native_js",
+     "tool": "js",
+     "status": "completed",
+     "lang": null,
+     "op": null,
+     "isWait": true,
+     "waitRef": "14faadfc3981e15b6de00de4eefb60eb86d89137c04e7fb308b744e4edcd360b",
+     "returnedRef": "14faadfc3981e15b6de00de4eefb60eb86d89137c04e7fb308b744e4edcd360b",
+     "keys": [
+      "job_id",
+      "output_format",
+      "title",
+      "wait_ms"
+     ],
+     "argHash": "fde8336276bc9064061dc1a2fc4b3d0440e53b7f7482d44f120530dc86650240",
+     "replyHash": "a244296c521ef6967de2306dcb1398f1e166fee407175cee81e899c2d836e158",
+     "isError": false,
+     "ms": 15,
+     "codeBytes": 0,
+     "file": null,
+     "executeFile": false,
+     "scriptReceipt": {
+      "sha256": "e0fd044076dca39c5e18d4f044062fd0d057f3a516cf49a71d36c5fdf61f60d9",
+      "language": "julia",
+      "bytes": 107
+     },
+     "exit_code": 0,
+     "answerState": "completed",
+     "result": "lines=59/36"
+    }
+   ],
+   "profile": "native-f2c80e5485b69ba8",
+   "schema": "fe3cf289111e06804fc9337131c17e26768fd452c59dfdb78385cc86cc309f92",
+   "present": [
+    "loss.R",
+    "peak=39",
+    "spare.lua",
+    "gap=6",
+    "cut.rs",
+    "left=1460",
+    "feed.jl",
+    "lines=59/36"
+   ]
+  }
+ }
+}

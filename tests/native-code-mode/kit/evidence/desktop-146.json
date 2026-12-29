@@ -1,0 +1,2353 @@
+{
+ "inventory": "f0e6e99e6a85eda4371847b04f1b4b0686420634561f449b5c5bb9a01647d000",
+ "app": "9429026a913953932e3446741fba7ff0ea4337c401eda795699ef2996e349474",
+ "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+ "scale": 1.25,
+ "desktop": "Win+Tab",
+ "isolated": true,
+ "afterReopen": [
+  {
+   "key": "batch-align-recovered",
+   "selected": [
+    "Проверить недопустимую нагрузку QF5"
+   ],
+   "image": "626b17000e002e5ed34a718445a45c5793ec7a1ab13908f0054e4793985a9642",
+   "source": "3d103262af6a800c4c2834d556947f9f83f65f53205d0d0c45c5e070a287d1f8",
+   "height": 291,
+   "count": 11,
+   "mounted": 5
+  },
+  {
+   "key": "batch-align-noprior6",
+   "selected": [
+    "Проверить недопустимую нагрузку QF5"
+   ],
+   "image": "82b2490bbb10c5f3d94f66fc893bde85568ce65b555e92ddac9ec4147a190f34",
+   "source": "f9f05009b6bb2d043425073b9794afe5ad4430ffaccf8ef4e0b79626db955fbe",
+   "height": 291,
+   "count": 11,
+   "mounted": 1
+  }
+ ],
+ "pinnedBefore": {
+  "engine": "native-40ac7859eb62abfe",
+  "prompt": "d2615a83ed3015f70c691cd676af94f651c0d0f086f6c65e6a7985e15c5dee92",
+  "log": "5bc21118ff8e10d282970b19eeecd4185d15dfb5c1ebb42f2dc3751a91111beb",
+  "script": "2271aef9ecf78de85f1424072054d4eaffd7d36ab393f5392ede5caf14e01400",
+  "requests": 2,
+  "runs": 1,
+  "state": "failed",
+  "read": "completed",
+  "image": "e3f49fdeacece3e91b8c14fabce692e342a69fe0270a877444cdd05e3b4ed929",
+  "active": [
+   "Подобрать библиотеки для четырёх проверок"
+  ],
+  "reopened": [
+   "Проверить недопустимую нагрузку QF5"
+  ]
+ },
+ "preselection": [
+  "Подобрать библиотеки для четырёх проверок"
+ ],
+ "settled": [
+  "Проверить недопустимую нагрузку QF5"
+ ],
+ "selection": [
+  {
+   "engine": "native-40ac7859eb62abfe",
+   "mode": "control",
+   "html": "73bd82f2134aec4d4c3083b18b7d885b103397faf2348cdd6c6f8295bd89504c",
+   "errors": [],
+   "traffic": [],
+   "layouts": [
+    {
+     "width": 360,
+     "scale": 1,
+     "steps": [
+      {
+       "name": "latest",
+       "index": 1,
+       "count": 2,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "passive",
+       "index": 1,
+       "count": 3,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "explicit",
+       "index": 1,
+       "count": 4,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "redelivery",
+       "index": 0,
+       "count": 4,
+       "body": "f9ac531e11b1c5a4320d359dcf75bcb4edaccb63af88a72895760169526524ff",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "manual",
+       "index": 3,
+       "count": 4,
+       "body": "ac747e95666a9bcffbf0ae1a3b6354b5e50a1fe29fcc1f64ad05074cfb8cbd90",
+       "overflow": 0,
+       "jitter": 0
+      }
+     ]
+    },
+    {
+     "width": 495,
+     "scale": 2,
+     "steps": [
+      {
+       "name": "latest",
+       "index": 1,
+       "count": 2,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "passive",
+       "index": 1,
+       "count": 3,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "explicit",
+       "index": 1,
+       "count": 4,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "redelivery",
+       "index": 0,
+       "count": 4,
+       "body": "f9ac531e11b1c5a4320d359dcf75bcb4edaccb63af88a72895760169526524ff",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "manual",
+       "index": 3,
+       "count": 4,
+       "body": "ac747e95666a9bcffbf0ae1a3b6354b5e50a1fe29fcc1f64ad05074cfb8cbd90",
+       "overflow": 0,
+       "jitter": 0
+      }
+     ]
+    },
+    {
+     "width": 587,
+     "scale": 1.25,
+     "steps": [
+      {
+       "name": "latest",
+       "index": 1,
+       "count": 2,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "passive",
+       "index": 1,
+       "count": 3,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "explicit",
+       "index": 1,
+       "count": 4,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "redelivery",
+       "index": 0,
+       "count": 4,
+       "body": "f9ac531e11b1c5a4320d359dcf75bcb4edaccb63af88a72895760169526524ff",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "manual",
+       "index": 3,
+       "count": 4,
+       "body": "ac747e95666a9bcffbf0ae1a3b6354b5e50a1fe29fcc1f64ad05074cfb8cbd90",
+       "overflow": 0,
+       "jitter": 0
+      }
+     ]
+    },
+    {
+     "width": 736,
+     "scale": 1,
+     "steps": [
+      {
+       "name": "latest",
+       "index": 1,
+       "count": 2,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "passive",
+       "index": 1,
+       "count": 3,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "explicit",
+       "index": 1,
+       "count": 4,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "redelivery",
+       "index": 0,
+       "count": 4,
+       "body": "f9ac531e11b1c5a4320d359dcf75bcb4edaccb63af88a72895760169526524ff",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "manual",
+       "index": 3,
+       "count": 4,
+       "body": "ac747e95666a9bcffbf0ae1a3b6354b5e50a1fe29fcc1f64ad05074cfb8cbd90",
+       "overflow": 0,
+       "jitter": 0
+      }
+     ]
+    },
+    {
+     "width": 736,
+     "scale": 1.25,
+     "steps": [
+      {
+       "name": "latest",
+       "index": 1,
+       "count": 2,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "passive",
+       "index": 1,
+       "count": 3,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "explicit",
+       "index": 1,
+       "count": 4,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "redelivery",
+       "index": 0,
+       "count": 4,
+       "body": "f9ac531e11b1c5a4320d359dcf75bcb4edaccb63af88a72895760169526524ff",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "manual",
+       "index": 3,
+       "count": 4,
+       "body": "ac747e95666a9bcffbf0ae1a3b6354b5e50a1fe29fcc1f64ad05074cfb8cbd90",
+       "overflow": 0,
+       "jitter": 0
+      }
+     ]
+    },
+    {
+     "width": 736,
+     "scale": 1.5,
+     "steps": [
+      {
+       "name": "latest",
+       "index": 1,
+       "count": 2,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "passive",
+       "index": 1,
+       "count": 3,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "explicit",
+       "index": 1,
+       "count": 4,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "redelivery",
+       "index": 0,
+       "count": 4,
+       "body": "f9ac531e11b1c5a4320d359dcf75bcb4edaccb63af88a72895760169526524ff",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "manual",
+       "index": 3,
+       "count": 4,
+       "body": "ac747e95666a9bcffbf0ae1a3b6354b5e50a1fe29fcc1f64ad05074cfb8cbd90",
+       "overflow": 0,
+       "jitter": 0
+      }
+     ]
+    },
+    {
+     "width": 1010,
+     "scale": 1,
+     "steps": [
+      {
+       "name": "latest",
+       "index": 1,
+       "count": 2,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "passive",
+       "index": 1,
+       "count": 3,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "explicit",
+       "index": 1,
+       "count": 4,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "redelivery",
+       "index": 0,
+       "count": 4,
+       "body": "f9ac531e11b1c5a4320d359dcf75bcb4edaccb63af88a72895760169526524ff",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "manual",
+       "index": 3,
+       "count": 4,
+       "body": "ac747e95666a9bcffbf0ae1a3b6354b5e50a1fe29fcc1f64ad05074cfb8cbd90",
+       "overflow": 0,
+       "jitter": 0
+      }
+     ]
+    },
+    {
+     "width": 1366,
+     "scale": 1.25,
+     "steps": [
+      {
+       "name": "latest",
+       "index": 1,
+       "count": 2,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "passive",
+       "index": 1,
+       "count": 3,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "explicit",
+       "index": 1,
+       "count": 4,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "redelivery",
+       "index": 0,
+       "count": 4,
+       "body": "f9ac531e11b1c5a4320d359dcf75bcb4edaccb63af88a72895760169526524ff",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "manual",
+       "index": 3,
+       "count": 4,
+       "body": "ac747e95666a9bcffbf0ae1a3b6354b5e50a1fe29fcc1f64ad05074cfb8cbd90",
+       "overflow": 0,
+       "jitter": 0
+      }
+     ]
+    }
+   ],
+   "browser": "160.0.8195.19",
+   "runner": "38d488fd1f1c8e72f17e0d5df782934a1f147f34bf4b8ba3e090cd24893d532d",
+   "chrome": "3afe8d8c797bff8a5de8135086d3380504c6846c64ed61664289d4b0f1e373d1"
+  },
+  {
+   "engine": "native-27fd509c2c126fab",
+   "mode": "fixed",
+   "html": "6449f76fe586e6a3df95852ff73e2ef7b88d4aa469aeff2e0f666f52cc4e0699",
+   "errors": [],
+   "traffic": [],
+   "layouts": [
+    {
+     "width": 360,
+     "scale": 1,
+     "steps": [
+      {
+       "name": "latest",
+       "index": 1,
+       "count": 2,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "passive",
+       "index": 1,
+       "count": 3,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "explicit",
+       "index": 3,
+       "count": 4,
+       "body": "ac747e95666a9bcffbf0ae1a3b6354b5e50a1fe29fcc1f64ad05074cfb8cbd90",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "redelivery",
+       "index": 0,
+       "count": 4,
+       "body": "f9ac531e11b1c5a4320d359dcf75bcb4edaccb63af88a72895760169526524ff",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "manual",
+       "index": 3,
+       "count": 4,
+       "body": "ac747e95666a9bcffbf0ae1a3b6354b5e50a1fe29fcc1f64ad05074cfb8cbd90",
+       "overflow": 0,
+       "jitter": 0
+      }
+     ]
+    },
+    {
+     "width": 495,
+     "scale": 2,
+     "steps": [
+      {
+       "name": "latest",
+       "index": 1,
+       "count": 2,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "passive",
+       "index": 1,
+       "count": 3,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "explicit",
+       "index": 3,
+       "count": 4,
+       "body": "ac747e95666a9bcffbf0ae1a3b6354b5e50a1fe29fcc1f64ad05074cfb8cbd90",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "redelivery",
+       "index": 0,
+       "count": 4,
+       "body": "f9ac531e11b1c5a4320d359dcf75bcb4edaccb63af88a72895760169526524ff",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "manual",
+       "index": 3,
+       "count": 4,
+       "body": "ac747e95666a9bcffbf0ae1a3b6354b5e50a1fe29fcc1f64ad05074cfb8cbd90",
+       "overflow": 0,
+       "jitter": 0
+      }
+     ]
+    },
+    {
+     "width": 587,
+     "scale": 1.25,
+     "steps": [
+      {
+       "name": "latest",
+       "index": 1,
+       "count": 2,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "passive",
+       "index": 1,
+       "count": 3,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "explicit",
+       "index": 3,
+       "count": 4,
+       "body": "ac747e95666a9bcffbf0ae1a3b6354b5e50a1fe29fcc1f64ad05074cfb8cbd90",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "redelivery",
+       "index": 0,
+       "count": 4,
+       "body": "f9ac531e11b1c5a4320d359dcf75bcb4edaccb63af88a72895760169526524ff",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "manual",
+       "index": 3,
+       "count": 4,
+       "body": "ac747e95666a9bcffbf0ae1a3b6354b5e50a1fe29fcc1f64ad05074cfb8cbd90",
+       "overflow": 0,
+       "jitter": 0
+      }
+     ]
+    },
+    {
+     "width": 736,
+     "scale": 1,
+     "steps": [
+      {
+       "name": "latest",
+       "index": 1,
+       "count": 2,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "passive",
+       "index": 1,
+       "count": 3,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "explicit",
+       "index": 3,
+       "count": 4,
+       "body": "ac747e95666a9bcffbf0ae1a3b6354b5e50a1fe29fcc1f64ad05074cfb8cbd90",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "redelivery",
+       "index": 0,
+       "count": 4,
+       "body": "f9ac531e11b1c5a4320d359dcf75bcb4edaccb63af88a72895760169526524ff",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "manual",
+       "index": 3,
+       "count": 4,
+       "body": "ac747e95666a9bcffbf0ae1a3b6354b5e50a1fe29fcc1f64ad05074cfb8cbd90",
+       "overflow": 0,
+       "jitter": 0
+      }
+     ]
+    },
+    {
+     "width": 736,
+     "scale": 1.25,
+     "steps": [
+      {
+       "name": "latest",
+       "index": 1,
+       "count": 2,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "passive",
+       "index": 1,
+       "count": 3,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "explicit",
+       "index": 3,
+       "count": 4,
+       "body": "ac747e95666a9bcffbf0ae1a3b6354b5e50a1fe29fcc1f64ad05074cfb8cbd90",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "redelivery",
+       "index": 0,
+       "count": 4,
+       "body": "f9ac531e11b1c5a4320d359dcf75bcb4edaccb63af88a72895760169526524ff",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "manual",
+       "index": 3,
+       "count": 4,
+       "body": "ac747e95666a9bcffbf0ae1a3b6354b5e50a1fe29fcc1f64ad05074cfb8cbd90",
+       "overflow": 0,
+       "jitter": 0
+      }
+     ]
+    },
+    {
+     "width": 736,
+     "scale": 1.5,
+     "steps": [
+      {
+       "name": "latest",
+       "index": 1,
+       "count": 2,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "passive",
+       "index": 1,
+       "count": 3,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "explicit",
+       "index": 3,
+       "count": 4,
+       "body": "ac747e95666a9bcffbf0ae1a3b6354b5e50a1fe29fcc1f64ad05074cfb8cbd90",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "redelivery",
+       "index": 0,
+       "count": 4,
+       "body": "f9ac531e11b1c5a4320d359dcf75bcb4edaccb63af88a72895760169526524ff",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "manual",
+       "index": 3,
+       "count": 4,
+       "body": "ac747e95666a9bcffbf0ae1a3b6354b5e50a1fe29fcc1f64ad05074cfb8cbd90",
+       "overflow": 0,
+       "jitter": 0
+      }
+     ]
+    },
+    {
+     "width": 1010,
+     "scale": 1,
+     "steps": [
+      {
+       "name": "latest",
+       "index": 1,
+       "count": 2,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "passive",
+       "index": 1,
+       "count": 3,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "explicit",
+       "index": 3,
+       "count": 4,
+       "body": "ac747e95666a9bcffbf0ae1a3b6354b5e50a1fe29fcc1f64ad05074cfb8cbd90",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "redelivery",
+       "index": 0,
+       "count": 4,
+       "body": "f9ac531e11b1c5a4320d359dcf75bcb4edaccb63af88a72895760169526524ff",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "manual",
+       "index": 3,
+       "count": 4,
+       "body": "ac747e95666a9bcffbf0ae1a3b6354b5e50a1fe29fcc1f64ad05074cfb8cbd90",
+       "overflow": 0,
+       "jitter": 0
+      }
+     ]
+    },
+    {
+     "width": 1366,
+     "scale": 1.25,
+     "steps": [
+      {
+       "name": "latest",
+       "index": 1,
+       "count": 2,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "passive",
+       "index": 1,
+       "count": 3,
+       "body": "ea49aad886dfffd53df6f0550e16b74e26eab76a538a56a9f09ff0a97282ebea",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "explicit",
+       "index": 3,
+       "count": 4,
+       "body": "ac747e95666a9bcffbf0ae1a3b6354b5e50a1fe29fcc1f64ad05074cfb8cbd90",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "redelivery",
+       "index": 0,
+       "count": 4,
+       "body": "f9ac531e11b1c5a4320d359dcf75bcb4edaccb63af88a72895760169526524ff",
+       "overflow": 0,
+       "jitter": 0
+      },
+      {
+       "name": "manual",
+       "index": 3,
+       "count": 4,
+       "body": "ac747e95666a9bcffbf0ae1a3b6354b5e50a1fe29fcc1f64ad05074cfb8cbd90",
+       "overflow": 0,
+       "jitter": 0
+      }
+     ]
+    }
+   ],
+   "browser": "160.0.8195.19",
+   "runner": "38d488fd1f1c8e72f17e0d5df782934a1f147f34bf4b8ba3e090cd24893d532d",
+   "chrome": "3afe8d8c797bff8a5de8135086d3380504c6846c64ed61664289d4b0f1e373d1"
+  }
+ ],
+ "widget": "6449f76fe586e6a3df95852ff73e2ef7b88d4aa469aeff2e0f666f52cc4e0699",
+ "settledImage": "4d3b47f18f3b70a81f1a19b6f974be1ff5ef08c5fa28218820318e3125e38ef1",
+ "priorSelectionImage": "dcf069a932316bccbf9c7eda051d853b554f92cafb08465dc89aeaddedec5cc2",
+ "validation": [
+  {
+   "engine": "native-f1995e9c64113954",
+   "prompt": "d2615a83ed3015f70c691cd676af94f651c0d0f086f6c65e6a7985e15c5dee92",
+   "log": "c4af0b3e2d681ffa8a666974054f39991f49a7ebc7d1c8e1b401e370bf6bde91",
+   "script": "2271aef9ecf78de85f1424072054d4eaffd7d36ab393f5392ede5caf14e01400",
+   "requests": 2,
+   "runs": 1,
+   "state": "failed",
+   "read": "failed",
+   "image": "91381c0300afa50e19bf6a8b8b9283c40b3a0d7791f80d77107a8449cede50f7"
+  },
+  {
+   "engine": "native-27fd509c2c126fab",
+   "prompt": "d2615a83ed3015f70c691cd676af94f651c0d0f086f6c65e6a7985e15c5dee92",
+   "log": "02ece564143a709d93dfc3c76ed6986ac976b17bea6e06c31ee5b6071533ed53",
+   "script": "2271aef9ecf78de85f1424072054d4eaffd7d36ab393f5392ede5caf14e01400",
+   "requests": 2,
+   "runs": 1,
+   "state": "failed",
+   "read": "completed",
+   "image": "10b0acba6193aeffec898a971d50269a403dc7075703b268392ce5fe5e37b448"
+  }
+ ],
+ "focusKept": true,
+ "controls": {
+  "history-view-base": {
+   "source": "b3c5fa3c322eb59aff2d31e1adb8a22c98e8cf295dabb4e746541bcd2cabc783",
+   "image": "6e42840843209910042d23a3115fb4d1dece43edf8faaff5c3ea0372fe64aeac",
+   "size": [
+    1600,
+    830
+   ],
+   "entered": true,
+   "visible": [
+    215
+   ],
+   "mounted": 1,
+   "initial": 0,
+   "ready": false,
+   "overflow": 0,
+   "lastCall": true,
+   "codeMode": false,
+   "stderr": false,
+   "transitions": [
+    [
+     0,
+     []
+    ],
+    [
+     2043,
+     [
+      200
+     ]
+    ],
+    [
+     3255,
+     [
+      215
+     ]
+    ]
+   ],
+   "peak": 1,
+   "loaded": 1,
+   "tabs": 35,
+   "height": 215,
+   "waiting": false,
+   "more": false,
+   "edited": false,
+   "compareMissing": false,
+   "qf5": false,
+   "languageError": false,
+   "status": false
+  },
+  "timeout-view-base": {
+   "source": "b96d2b2c6c7b2a88d4bfd7d694fe016c2fd0e562c02999bdb73b96327095f640",
+   "image": "d7e19c463257b39a8f49f3d4f8d6feed3ac92381b627c174d9a3865a588bc5c1",
+   "size": [
+    1600,
+    830
+   ],
+   "entered": true,
+   "visible": [
+    327
+   ],
+   "mounted": 2,
+   "initial": 1,
+   "ready": false,
+   "overflow": 0,
+   "lastCall": false,
+   "codeMode": false,
+   "stderr": false,
+   "transitions": [
+    [
+     0,
+     [
+      215
+     ]
+    ],
+    [
+     205,
+     []
+    ],
+    [
+     676,
+     [
+      200
+     ]
+    ],
+    [
+     885,
+     [
+      326
+     ]
+    ],
+    [
+     920,
+     [
+      327
+     ]
+    ]
+   ],
+   "peak": 2,
+   "loaded": 1,
+   "tabs": 4,
+   "height": 327,
+   "waiting": true,
+   "more": true,
+   "edited": false,
+   "compareMissing": false,
+   "qf5": true,
+   "languageError": false,
+   "status": false
+  },
+  "timeout-unfold-payload": {
+   "source": "0c576569aaac6ca993a001349efc6bb9a31ef8e30bdae5de3d33cbf49a1f7441",
+   "image": "7449ee4497579879a804e96ae5209a4a4a17a103740f7dff416233502ba8e7cf",
+   "size": [
+    1600,
+    830
+   ],
+   "entered": false,
+   "visible": [
+    1796
+   ],
+   "mounted": 2,
+   "initial": 2,
+   "ready": true,
+   "overflow": 0,
+   "lastCall": false,
+   "codeMode": false,
+   "stderr": false,
+   "transitions": [
+    [
+     0,
+     [
+      327
+     ]
+    ],
+    [
+     42,
+     [
+      1796
+     ]
+    ]
+   ],
+   "peak": 2,
+   "loaded": 0,
+   "tabs": 4,
+   "height": 1796,
+   "waiting": true,
+   "more": true,
+   "edited": false,
+   "compareMissing": false,
+   "qf5": true,
+   "languageError": false,
+   "status": false
+  },
+  "timeout-fold-payload": {
+   "source": "e25f79b82250c07e013644ae651da3760dcc3617c735cc1eb37ba7ff305fa491",
+   "image": "d7e19c463257b39a8f49f3d4f8d6feed3ac92381b627c174d9a3865a588bc5c1",
+   "size": [
+    1600,
+    830
+   ],
+   "entered": false,
+   "visible": [
+    327
+   ],
+   "mounted": 2,
+   "initial": 2,
+   "ready": true,
+   "overflow": 0,
+   "lastCall": false,
+   "codeMode": false,
+   "stderr": false,
+   "transitions": [
+    [
+     0,
+     [
+      1796
+     ]
+    ],
+    [
+     38,
+     [
+      327
+     ]
+    ]
+   ],
+   "peak": 2,
+   "loaded": 0,
+   "tabs": 4,
+   "height": 327,
+   "waiting": true,
+   "more": true,
+   "edited": false,
+   "compareMissing": false,
+   "qf5": true,
+   "languageError": false,
+   "status": false
+  },
+  "timeout-repeat-cycled": {
+   "source": "ab614df2bdf06ce01dbd0cac146af570d8242b35290a5ddca1447efe358e53c3",
+   "image": "6ceb445587fafc35878728c095a9d0dce42619b0f1605e10115b60ca2d1b1b67",
+   "size": [
+    1600,
+    830
+   ],
+   "entered": true,
+   "visible": [
+    327
+   ],
+   "mounted": 2,
+   "initial": 2,
+   "ready": false,
+   "overflow": 0,
+   "lastCall": false,
+   "codeMode": false,
+   "stderr": false,
+   "transitions": [
+    [
+     0,
+     [
+      327
+     ]
+    ]
+   ],
+   "peak": 2,
+   "loaded": 0,
+   "tabs": 4,
+   "height": 327,
+   "waiting": true,
+   "more": true,
+   "edited": false,
+   "compareMissing": false,
+   "qf5": true,
+   "languageError": false,
+   "status": false
+  },
+  "timeout-expand-details": {
+   "source": "71e9bace82216ab80d30893a7efdc526be69f5f6cd170d5eb86dbd58db40a4f9",
+   "image": "d9b9fd7222ad712c1ed568931784a903e38bb1a9db1bd97eca4dce4696bc2993",
+   "size": [
+    1600,
+    830
+   ],
+   "entered": false,
+   "visible": [
+    377
+   ],
+   "mounted": 2,
+   "initial": 2,
+   "ready": true,
+   "overflow": 0,
+   "lastCall": false,
+   "codeMode": false,
+   "stderr": false,
+   "transitions": [
+    [
+     0,
+     [
+      327
+     ]
+    ],
+    [
+     39,
+     [
+      377
+     ]
+    ]
+   ],
+   "peak": 2,
+   "loaded": 0,
+   "tabs": 4,
+   "height": 378,
+   "waiting": true,
+   "more": true,
+   "edited": false,
+   "compareMissing": false,
+   "qf5": true,
+   "languageError": false,
+   "status": false
+  },
+  "timeout-repeat-end": {
+   "source": "5b6c1359e136cf6a5abc30daacad357fd023b0a4a2b9505ccbd00d213a65f82c",
+   "image": "d9b9fd7222ad712c1ed568931784a903e38bb1a9db1bd97eca4dce4696bc2993",
+   "size": [
+    1600,
+    830
+   ],
+   "entered": true,
+   "visible": [
+    377
+   ],
+   "mounted": 2,
+   "initial": 2,
+   "ready": false,
+   "overflow": 0,
+   "lastCall": false,
+   "codeMode": false,
+   "stderr": false,
+   "transitions": [
+    [
+     0,
+     [
+      377
+     ]
+    ]
+   ],
+   "peak": 2,
+   "loaded": 0,
+   "tabs": 4,
+   "height": 378,
+   "waiting": true,
+   "more": true,
+   "edited": false,
+   "compareMissing": false,
+   "qf5": true,
+   "languageError": false,
+   "status": false
+  },
+  "batch-view-base": {
+   "source": "048161dbfc98babb60f8d58533eba10c7246ed66a57a5698920dd99110e24a09",
+   "image": "1358b1d814464a48116921bb1c5fae85de38b8b0e4fd4dc7fa176c8bbaeff861",
+   "size": [
+    1600,
+    830
+   ],
+   "entered": true,
+   "visible": [
+    252
+   ],
+   "mounted": 3,
+   "initial": 2,
+   "ready": false,
+   "overflow": 0,
+   "lastCall": false,
+   "codeMode": false,
+   "stderr": false,
+   "transitions": [
+    [
+     0,
+     [
+      377
+     ]
+    ],
+    [
+     187,
+     []
+    ],
+    [
+     695,
+     [
+      200
+     ]
+    ],
+    [
+     916,
+     [
+      252
+     ]
+    ]
+   ],
+   "peak": 3,
+   "loaded": 1,
+   "tabs": 5,
+   "height": 252,
+   "waiting": false,
+   "more": false,
+   "edited": false,
+   "compareMissing": false,
+   "qf5": false,
+   "languageError": false,
+   "status": false
+  },
+  "batch-tab3-actual": {
+   "source": "eabb42b5b4891298034bb8a2d1d7dae6ff0e3a70b5f5a010b0c7bbbecd9417dd",
+   "image": "c9158ba76a49de1ef689ac9867eb54e43809959ff9c95219ec4c151e98bed32a",
+   "size": [
+    1600,
+    830
+   ],
+   "entered": false,
+   "visible": [
+    291
+   ],
+   "mounted": 3,
+   "initial": 3,
+   "ready": true,
+   "overflow": 0,
+   "lastCall": false,
+   "codeMode": false,
+   "stderr": true,
+   "transitions": [
+    [
+     0,
+     [
+      192
+     ]
+    ],
+    [
+     38,
+     [
+      291
+     ]
+    ]
+   ],
+   "peak": 3,
+   "loaded": 0,
+   "tabs": 11,
+   "height": 291,
+   "waiting": false,
+   "more": false,
+   "edited": false,
+   "compareMissing": false,
+   "qf5": true,
+   "languageError": true,
+   "status": true
+  },
+  "batch-align-capture": {
+   "source": "0a0b3bb0565fd6d0fa8beb1a92c4764968b37e9493fde97d1d46e06e59425b4a",
+   "image": "49e423fa6c6a966f084e657e6321579bac80b9155053385410cc4f08af226286",
+   "size": [
+    1600,
+    830
+   ],
+   "entered": false,
+   "visible": [
+    291
+   ],
+   "mounted": 3,
+   "initial": 3,
+   "ready": false,
+   "overflow": 0,
+   "lastCall": false,
+   "codeMode": false,
+   "stderr": true,
+   "transitions": [
+    [
+     0,
+     [
+      291
+     ]
+    ]
+   ],
+   "peak": 3,
+   "loaded": 0,
+   "tabs": 11,
+   "height": 291,
+   "waiting": false,
+   "more": false,
+   "edited": false,
+   "compareMissing": false,
+   "qf5": true,
+   "languageError": true,
+   "status": true
+  },
+  "batch-tab2-actual": {
+   "source": "a3b6062ad1001a381572211dfc441f10df3cf8cd6f2958886492d5be5b388361",
+   "image": "6cfa6004ec42b35115d35ffe1a3c1ccc9e70233822fa2bdec55310fe2410305f",
+   "size": [
+    1600,
+    830
+   ],
+   "entered": false,
+   "visible": [
+    470
+   ],
+   "mounted": 3,
+   "initial": 3,
+   "ready": true,
+   "overflow": 0,
+   "lastCall": false,
+   "codeMode": true,
+   "stderr": true,
+   "transitions": [
+    [
+     0,
+     [
+      291
+     ]
+    ],
+    [
+     51,
+     [
+      92
+     ]
+    ],
+    [
+     109,
+     [
+      470
+     ]
+    ]
+   ],
+   "peak": 3,
+   "loaded": 0,
+   "tabs": 11,
+   "height": 470,
+   "waiting": false,
+   "more": false,
+   "edited": false,
+   "compareMissing": false,
+   "qf5": false,
+   "languageError": true,
+   "status": false
+  },
+  "batch-tab8-actual": {
+   "source": "13379ab566c2aef914a2b89cc93b36fea97f5bb1c5b59008269b9df8a31fa630",
+   "image": "99d1f9657256dc7eab673be901a6cb4bee26c99f8045de01739a7462ade05008",
+   "size": [
+    1600,
+    830
+   ],
+   "entered": false,
+   "visible": [
+    227
+   ],
+   "mounted": 3,
+   "initial": 3,
+   "ready": true,
+   "overflow": 0,
+   "lastCall": false,
+   "codeMode": false,
+   "stderr": false,
+   "transitions": [
+    [
+     0,
+     [
+      470
+     ]
+    ],
+    [
+     74,
+     [
+      227
+     ]
+    ]
+   ],
+   "peak": 3,
+   "loaded": 0,
+   "tabs": 11,
+   "height": 227,
+   "waiting": false,
+   "more": false,
+   "edited": true,
+   "compareMissing": false,
+   "qf5": false,
+   "languageError": true,
+   "status": false
+  },
+  "batch-tab1-actual": {
+   "source": "51c0ea47f7798faa3b50603b9216ed89f0c004dd60014b79539d96861be3c562",
+   "image": "8d77f39830416eaa74e73440ae13a8bb017abd4617907ec21add74f0fff1e336",
+   "size": [
+    1600,
+    830
+   ],
+   "entered": false,
+   "visible": [
+    182
+   ],
+   "mounted": 3,
+   "initial": 3,
+   "ready": true,
+   "overflow": 0,
+   "lastCall": false,
+   "codeMode": false,
+   "stderr": false,
+   "transitions": [
+    [
+     0,
+     [
+      227
+     ]
+    ],
+    [
+     92,
+     [
+      182
+     ]
+    ]
+   ],
+   "peak": 3,
+   "loaded": 0,
+   "tabs": 11,
+   "height": 182,
+   "waiting": false,
+   "more": false,
+   "edited": false,
+   "compareMissing": false,
+   "qf5": false,
+   "languageError": true,
+   "status": false
+  },
+  "batch-tab10-actual": {
+   "source": "87dd97ea4251743813f38060c60c81a569435438ba78504c47340983776923b3",
+   "image": "dcf069a932316bccbf9c7eda051d853b554f92cafb08465dc89aeaddedec5cc2",
+   "size": [
+    1600,
+    830
+   ],
+   "entered": false,
+   "visible": [
+    192
+   ],
+   "mounted": 3,
+   "initial": 3,
+   "ready": true,
+   "overflow": 0,
+   "lastCall": false,
+   "codeMode": false,
+   "stderr": false,
+   "transitions": [
+    [
+     0,
+     [
+      182
+     ]
+    ],
+    [
+     87,
+     [
+      192
+     ]
+    ]
+   ],
+   "peak": 3,
+   "loaded": 0,
+   "tabs": 11,
+   "height": 192,
+   "waiting": false,
+   "more": false,
+   "edited": false,
+   "compareMissing": false,
+   "qf5": false,
+   "languageError": true,
+   "status": false
+  },
+  "history-repeat-second": {
+   "source": "4acd041d53a6a00e167109ee759b07433e06f4a50cf414ba231c5520c5686d0a",
+   "image": "d075f2d680b171a64c80ff4970ebcd73aaf7350dfbd7056d368051406ed1560e",
+   "size": [
+    1600,
+    830
+   ],
+   "entered": true,
+   "visible": [
+    215
+   ],
+   "mounted": 3,
+   "initial": 3,
+   "ready": false,
+   "overflow": 0,
+   "lastCall": true,
+   "codeMode": false,
+   "stderr": false,
+   "transitions": [
+    [
+     1,
+     [
+      192
+     ]
+    ],
+    [
+     299,
+     [
+      215
+     ]
+    ]
+   ],
+   "peak": 3,
+   "loaded": 0,
+   "tabs": 35,
+   "height": 215,
+   "waiting": false,
+   "more": false,
+   "edited": false,
+   "compareMissing": false,
+   "qf5": false,
+   "languageError": false,
+   "status": false
+  },
+  "history-closetab-last": {
+   "source": "6d2fce720abce56ad147933c6cd811b30c8cbdb1886b12773746df8a474aded2",
+   "image": "0338c47354a08ea57c34ddc654e15ce4f144e9d0b2da7546f90c2345e5bc416c",
+   "size": [
+    1600,
+    830
+   ],
+   "entered": false,
+   "visible": [
+    215
+   ],
+   "mounted": 3,
+   "initial": 3,
+   "ready": true,
+   "overflow": 0,
+   "lastCall": false,
+   "codeMode": false,
+   "stderr": false,
+   "transitions": [
+    [
+     0,
+     [
+      215
+     ]
+    ]
+   ],
+   "peak": 3,
+   "loaded": 0,
+   "tabs": 34,
+   "height": 215,
+   "waiting": false,
+   "more": false,
+   "edited": false,
+   "compareMissing": false,
+   "qf5": false,
+   "languageError": false,
+   "status": false
+  },
+  "batch-repeat-checked": {
+   "source": "b8385f539e50726775953a8b815e49fa38fab6c45a8923eaaf3b4ce51f92632a",
+   "image": "d878cec996b1ce98293dc02774e6b33ea894c9650f998ddb95891583cbd5ad8d",
+   "size": [
+    1600,
+    830
+   ],
+   "entered": true,
+   "visible": [
+    192
+   ],
+   "mounted": 3,
+   "initial": 3,
+   "ready": false,
+   "overflow": 0,
+   "lastCall": false,
+   "codeMode": false,
+   "stderr": false,
+   "transitions": [
+    [
+     0,
+     [
+      215
+     ]
+    ],
+    [
+     217,
+     [
+      192
+     ]
+    ]
+   ],
+   "peak": 3,
+   "loaded": 0,
+   "tabs": 11,
+   "height": 192,
+   "waiting": false,
+   "more": false,
+   "edited": false,
+   "compareMissing": false,
+   "qf5": false,
+   "languageError": true,
+   "status": false
+  },
+  "recovery-view-base": {
+   "source": "ffa427e8dfadba6f1144d16b2bcf5be5c947395d4a05f2cdcddda8d591e9de09",
+   "image": "514b496db791a73aae832f48472ac918948d56c3220e88bf69dfd8728c30830c",
+   "size": [
+    1600,
+    830
+   ],
+   "entered": true,
+   "visible": [
+    279
+   ],
+   "mounted": 4,
+   "initial": 3,
+   "ready": false,
+   "overflow": 0,
+   "lastCall": false,
+   "codeMode": false,
+   "stderr": true,
+   "transitions": [
+    [
+     1,
+     [
+      192
+     ]
+    ],
+    [
+     320,
+     []
+    ],
+    [
+     1110,
+     [
+      200
+     ]
+    ],
+    [
+     1375,
+     [
+      279
+     ]
+    ]
+   ],
+   "peak": 4,
+   "loaded": 1,
+   "tabs": 2,
+   "height": 279,
+   "waiting": false,
+   "more": false,
+   "edited": false,
+   "compareMissing": false,
+   "qf5": true,
+   "languageError": false,
+   "status": true
+  },
+  "unnamed-view-base": {
+   "source": "245fc899cee547d2ce14f1fe274c68d07aaea4a7685d72b2d8ddb9d0a22e40c4",
+   "image": "80bf68664aac4b3f0471fc21fcd5deba9eb6230c193f0bcc03d52cd4459c4f57",
+   "size": [
+    1600,
+    830
+   ],
+   "entered": true,
+   "visible": [],
+   "mounted": 4,
+   "initial": 4,
+   "ready": false,
+   "overflow": null,
+   "lastCall": false,
+   "codeMode": false,
+   "stderr": false,
+   "transitions": [
+    [
+     0,
+     [
+      279
+     ]
+    ],
+    [
+     330,
+     []
+    ]
+   ],
+   "peak": 4,
+   "loaded": 0,
+   "tabs": 0,
+   "height": null,
+   "waiting": false,
+   "more": false,
+   "edited": false,
+   "compareMissing": false,
+   "qf5": false,
+   "languageError": false,
+   "status": false
+  },
+  "named-view-base": {
+   "source": "40e8e10acbb65b52e742933494635e327da89e632f9d4d6bd0b353042b6119ba",
+   "image": "303745e06666ae65cbad16ec364d103359aa52bb3e510b69a7383041c4eb9bed",
+   "size": [
+    1600,
+    830
+   ],
+   "entered": true,
+   "visible": [],
+   "mounted": 4,
+   "initial": 4,
+   "ready": false,
+   "overflow": null,
+   "lastCall": false,
+   "codeMode": false,
+   "stderr": false,
+   "transitions": [
+    [
+     0,
+     []
+    ]
+   ],
+   "peak": 4,
+   "loaded": 0,
+   "tabs": 0,
+   "height": null,
+   "waiting": false,
+   "more": false,
+   "edited": false,
+   "compareMissing": false,
+   "qf5": false,
+   "languageError": false,
+   "status": false
+  },
+  "empty-view-test": {
+   "source": "7d0fda01b3d8a55b54a22db29de6673bfb2a05d64388d032980bb3525c57f631",
+   "image": "6153cceea2bc364f8dc8c47bd9aee8986139ab882841d7da2b68e9119dc66be9",
+   "size": [
+    1600,
+    830
+   ],
+   "entered": true,
+   "visible": [
+    215
+   ],
+   "mounted": 5,
+   "initial": 4,
+   "ready": false,
+   "overflow": 0,
+   "lastCall": false,
+   "codeMode": false,
+   "stderr": false,
+   "transitions": [
+    [
+     0,
+     []
+    ],
+    [
+     1103,
+     [
+      200
+     ]
+    ],
+    [
+     1411,
+     [
+      215
+     ]
+    ]
+   ],
+   "peak": 5,
+   "loaded": 1,
+   "tabs": 2,
+   "height": 215,
+   "waiting": false,
+   "more": false,
+   "edited": false,
+   "compareMissing": false,
+   "qf5": false,
+   "languageError": false,
+   "status": false
+  },
+  "history-repeat-third": {
+   "source": "fbc152ae7b1e9077829cab81dcad65b99763b52c64b8aa8316c4c9fc0c880dc3",
+   "image": "1fa1964b0aed04f4019c42eb429a08693fd8d9814c9d04e2c8c4f9a062d410ce",
+   "size": [
+    1600,
+    830
+   ],
+   "entered": true,
+   "visible": [
+    215
+   ],
+   "mounted": 5,
+   "initial": 5,
+   "ready": false,
+   "overflow": 0,
+   "lastCall": false,
+   "codeMode": false,
+   "stderr": false,
+   "transitions": [
+    [
+     1,
+     [
+      215
+     ]
+    ]
+   ],
+   "peak": 5,
+   "loaded": 0,
+   "tabs": 34,
+   "height": 215,
+   "waiting": false,
+   "more": false,
+   "edited": false,
+   "compareMissing": false,
+   "qf5": false,
+   "languageError": false,
+   "status": false
+  },
+  "batch-repeat-again": {
+   "source": "7d468b04ba5e3d6d7a1855c43102052f3c78c629f9ffbebeac9c942db6863468",
+   "image": "d878cec996b1ce98293dc02774e6b33ea894c9650f998ddb95891583cbd5ad8d",
+   "size": [
+    1600,
+    830
+   ],
+   "entered": true,
+   "visible": [
+    192
+   ],
+   "mounted": 5,
+   "initial": 5,
+   "ready": false,
+   "overflow": 0,
+   "lastCall": false,
+   "codeMode": false,
+   "stderr": false,
+   "transitions": [
+    [
+     0,
+     [
+      215
+     ]
+    ],
+    [
+     143,
+     [
+      192
+     ]
+    ]
+   ],
+   "peak": 5,
+   "loaded": 0,
+   "tabs": 11,
+   "height": 192,
+   "waiting": false,
+   "more": false,
+   "edited": false,
+   "compareMissing": false,
+   "qf5": false,
+   "languageError": true,
+   "status": false
+  }
+ },
+ "turns": {
+  "rust": {
+   "source": "0f4d048797f3119b6a02bc27f6798e7355ebab5a36a3773ac3a2a06a15cfd9db",
+   "image": "49d6ff0bda04c54c5caad2388dcd6186c7db1c37c4277f69d0a4ef54c6c594fa",
+   "size": [
+    1600,
+    830
+   ],
+   "submitted": true,
+   "finished": 2884,
+   "attached": 1,
+   "active": [
+    "Посчитать остаток после раскроя"
+   ],
+   "height": 264,
+   "overflow": 0,
+   "tabs": 2,
+   "groups": 1,
+   "panels": [
+    {
+     "title": "Код · rustv1",
+     "tokens": 19,
+     "colors": 4,
+     "overflow": 0,
+     "lines": 10,
+     "body": "efb2d5374bc34421d57a2056b66f43794d9a8ed29ed220c0b7636ef38bfd7674"
+    },
+    {
+     "title": "Вывод · text",
+     "tokens": 0,
+     "colors": 0,
+     "overflow": 0,
+     "lines": 2,
+     "body": "98b8c8eab171f870a338273f05858bd413a0e4c043380a38ccfc4eeca75dae0b"
+    }
+   ],
+   "reportsError": false,
+   "exitFailed": false,
+   "stderr": false,
+   "namedError": false,
+   "unknown": false,
+   "revision": false,
+   "result": "left=1460"
+  },
+  "rstat": {
+   "source": "1035ae030d7bc585d354dbc29be2c855144bf16baa2ca04e3921ed460ea231ca",
+   "image": "36271076b523d5089add859d2985025d1be2644d0d714b8d5643ce9ea512ba66",
+   "size": [
+    1600,
+    830
+   ],
+   "submitted": true,
+   "finished": 1539,
+   "attached": 1,
+   "active": [
+    "Сравнить нагрузки по зонам"
+   ],
+   "height": 246,
+   "overflow": 0,
+   "tabs": 4,
+   "groups": 2,
+   "panels": [
+    {
+     "title": "Код · rv1",
+     "tokens": 41,
+     "colors": 4,
+     "overflow": 0,
+     "lines": 8,
+     "body": "e225712128c1a2f585ccbd96b79a12e983fe5c9ff13dbdd5617e0cc944e1a870"
+    },
+    {
+     "title": "Вывод · text",
+     "tokens": 0,
+     "colors": 0,
+     "overflow": 0,
+     "lines": 2,
+     "body": "db9f72ea25463281012f04c134a0624bbc1a9ad37f451d509e462bc2439bac31"
+    }
+   ],
+   "reportsError": false,
+   "exitFailed": false,
+   "stderr": false,
+   "namedError": false,
+   "unknown": false,
+   "revision": false,
+   "result": "peak=39"
+  },
+  "cable": {
+   "source": "5acdc0e786c93eb042f41241c000c50faf07d49eea4a0ab30a7aa8afeaebb6c8",
+   "image": "f2b5e7064f0d693bb88e96b75a66b284f56fcaeb671d1c8fd28f216cef140060",
+   "size": [
+    1600,
+    830
+   ],
+   "submitted": true,
+   "finished": 1587,
+   "attached": 1,
+   "active": [
+    "Сверить стоимость по файлу цен"
+   ],
+   "height": 283,
+   "overflow": 0,
+   "tabs": 6,
+   "groups": 3,
+   "panels": [
+    {
+     "title": "Код · cv1",
+     "tokens": 15,
+     "colors": 5,
+     "overflow": 0,
+     "lines": 12,
+     "body": "5daf61758f3a53a53156e166f96197a0cc504d4e9b515184565ab7df4d2076fc"
+    },
+    {
+     "title": "Вывод · text",
+     "tokens": 0,
+     "colors": 0,
+     "overflow": 0,
+     "lines": 2,
+     "body": "004f8b3d500028d95010bf1502046aea14d0b3c1991109153553e76ad4e07f7e"
+    }
+   ],
+   "reportsError": false,
+   "exitFailed": false,
+   "stderr": false,
+   "namedError": false,
+   "unknown": false,
+   "revision": false,
+   "result": "total=768"
+  },
+  "sums": {
+   "source": "db3a3a8f121cefa054e911467e6fe7029ae24f25532396075c602c8f3e6dd6fe",
+   "image": "3bd9848b6048fb3ad3c93a27f46f232489ca6f18a1ad3665b770f149eac706c9",
+   "size": [
+    1600,
+    830
+   ],
+   "submitted": true,
+   "finished": 3026,
+   "attached": 1,
+   "active": [
+    "Проверить количество упаковок"
+   ],
+   "height": 208,
+   "overflow": 0,
+   "tabs": 8,
+   "groups": 4,
+   "panels": [
+    {
+     "title": "Код · csharpv1",
+     "tokens": 9,
+     "colors": 2,
+     "overflow": 0,
+     "lines": 4,
+     "body": "d2e9e23e17a038848bf32f4c7e6eb406b3358be2c4e1e8965242be3bdc480797"
+    },
+    {
+     "title": "Вывод · text",
+     "tokens": 0,
+     "colors": 0,
+     "overflow": 0,
+     "lines": 2,
+     "body": "b39c2e28c21e53a74f0144465be6e8cd78787ea62a6d2e17e0101c54df870796"
+    }
+   ],
+   "reportsError": false,
+   "exitFailed": false,
+   "stderr": false,
+   "namedError": false,
+   "unknown": false,
+   "revision": false,
+   "result": "78"
+  },
+  "mix": {
+   "source": "0e99b28b96fb89ed120d8b212c07af4ce960181f89c9ddb60aa7a50d499587e1",
+   "image": "376b83eebb126baa11a59f18830e5f88079b3e6b0b6ea03c563319244eea7d4e",
+   "size": [
+    1600,
+    830
+   ],
+   "submitted": true,
+   "finished": 2088,
+   "attached": 1,
+   "active": [
+    "Сверить стоимость по файлу цен"
+   ],
+   "height": 283,
+   "overflow": 0,
+   "tabs": 11,
+   "groups": 5,
+   "panels": [
+    {
+     "title": "Код · cv1",
+     "tokens": 15,
+     "colors": 5,
+     "overflow": 0,
+     "lines": 12,
+     "body": "5daf61758f3a53a53156e166f96197a0cc504d4e9b515184565ab7df4d2076fc"
+    },
+    {
+     "title": "Вывод · text",
+     "tokens": 0,
+     "colors": 0,
+     "overflow": 0,
+     "lines": 2,
+     "body": "004f8b3d500028d95010bf1502046aea14d0b3c1991109153553e76ad4e07f7e"
+    }
+   ],
+   "reportsError": false,
+   "exitFailed": false,
+   "stderr": false,
+   "namedError": false,
+   "unknown": false,
+   "revision": false,
+   "result": "total=768",
+   "branches": [
+    "Сравнить нагрузки по зонам",
+    "Сверить стоимость по файлу цен"
+   ]
+  },
+  "invalid": {
+   "source": "58144ecef4e423cd43561c39a5b0df325b5ff0bd06399026313b3743b0789048",
+   "image": "4bd0f6cab74aee5d6f85f281ede7c30ee96eadb569e535e450653fbd2b067d9f",
+   "size": [
+    1600,
+    830
+   ],
+   "submitted": true,
+   "finished": 988,
+   "attached": 1,
+   "active": [
+    "Выбрать между MATLAB и Octave"
+   ],
+   "height": 182,
+   "overflow": 0,
+   "tabs": 11,
+   "groups": 5,
+   "panels": [
+    {
+     "title": "Файл · text",
+     "tokens": 0,
+     "colors": 0,
+     "overflow": 0,
+     "lines": 1,
+     "body": "9d5bab5b32bf00af855e9a8d519794d3475cf8a0deb3c65bb87cb2ef369dd35e"
+    },
+    {
+     "title": "Ошибка · text",
+     "tokens": 0,
+     "colors": 0,
+     "overflow": 0,
+     "lines": 1,
+     "body": "ba924de422c2471aba2e23083068f93d81091c445dc711573e8f1a192d5c6600"
+    }
+   ],
+   "reportsError": true,
+   "exitFailed": false,
+   "stderr": false,
+   "namedError": false,
+   "unknown": false,
+   "revision": false,
+   "result": null
+  },
+  "err": {
+   "source": "2156ad05e4efe11986d2f5e032475781f73efc2ee314a2f11427978f7dbd1134",
+   "image": "068e16877be75dc2bc567101824a10dac3cd45d8bc488b134582a6f16f7b8427",
+   "size": [
+    1600,
+    830
+   ],
+   "submitted": true,
+   "finished": 1593,
+   "attached": 1,
+   "active": [],
+   "height": null,
+   "overflow": null,
+   "tabs": 0,
+   "groups": 0,
+   "panels": [],
+   "reportsError": false,
+   "exitFailed": false,
+   "stderr": false,
+   "namedError": false,
+   "unknown": false,
+   "revision": false,
+   "result": null
+  },
+  "blank": {
+   "source": "e723258dad8f5cc8e89dc7fc25e06d036af59788bec3f4f5445a8f1f55765f3e",
+   "image": "c086b33da310e7c648efe4ab9a3ebe262535ab44415d69a4fabfd18057c5a366",
+   "size": [
+    1600,
+    830
+   ],
+   "submitted": true,
+   "finished": 1811,
+   "attached": 1,
+   "active": [
+    "Посчитать без вывода"
+   ],
+   "height": 190,
+   "overflow": 0,
+   "tabs": 11,
+   "groups": 5,
+   "panels": [
+    {
+     "title": "Код · rv1",
+     "tokens": 3,
+     "colors": 2,
+     "overflow": 0,
+     "lines": 2,
+     "body": "eb81d113450c195bd0b5ab96a8ad2c3da96edd8ad3ee24b09bfaa5bb67d32e5d"
+    },
+    {
+     "title": "Вывод · text",
+     "tokens": 0,
+     "colors": 0,
+     "overflow": 0,
+     "lines": 2,
+     "body": "37e398a18c28cd7b5f483074e04ac6ec6e44347c498072456abe5da4ef978475"
+    }
+   ],
+   "reportsError": false,
+   "exitFailed": false,
+   "stderr": false,
+   "namedError": false,
+   "unknown": false,
+   "revision": false,
+   "result": null
+  },
+  "edit": {
+   "source": "a131c964638ca659c0ee1dbe2acfb823ad6d57398ea504900cbbd678d508da55",
+   "image": "e91aebd716ad607e6a2e2faa07d465e586e5a4878bdfb0c2ca3685ea3f080dbd",
+   "size": [
+    1600,
+    830
+   ],
+   "submitted": true,
+   "finished": 1887,
+   "attached": 1,
+   "active": [
+    "Изменить первую строку в истории расчёта"
+   ],
+   "height": 227,
+   "overflow": 0,
+   "tabs": 12,
+   "groups": 5,
+   "panels": [
+    {
+     "title": "Код · rv2+1−1Только код",
+     "tokens": 6,
+     "colors": 2,
+     "overflow": 0,
+     "lines": 6,
+     "body": "af5bf655c55985a10eecdd29dc0748f7e44a8772faa5f0b12403c8a4dae969c0"
+    },
+    {
+     "title": "Вывод · text",
+     "tokens": 0,
+     "colors": 0,
+     "overflow": 0,
+     "lines": 1,
+     "body": "1a6562590ef19d1045d06c4055742d38288e9e6dcd71ccde5cee80f1d5a774eb"
+    }
+   ],
+   "reportsError": false,
+   "exitFailed": false,
+   "stderr": false,
+   "namedError": false,
+   "unknown": false,
+   "revision": true,
+   "result": "50"
+  },
+  "choose": {
+   "source": "aed80947ac871489494318fa208f765175de7e7a89215ea8d09705494a452c44",
+   "image": "ff5b0809e9a5b7d3667bf0254fe0a58b9e93fa7b5987c806bc3feafaa1ab65a9",
+   "size": [
+    1600,
+    830
+   ],
+   "submitted": true,
+   "finished": 1207,
+   "attached": 1,
+   "active": [
+    "Подобрать библиотеки для четырёх проверок"
+   ],
+   "height": 192,
+   "overflow": 0,
+   "tabs": 11,
+   "groups": 5,
+   "panels": [
+    {
+     "title": "Вывод · json",
+     "tokens": 73,
+     "colors": 2,
+     "overflow": 0,
+     "lines": 60,
+     "body": "b5e7cfc1a22e5a9e76be842576f52310df625d99e416773370f946243583717e"
+    }
+   ],
+   "reportsError": false,
+   "exitFailed": false,
+   "stderr": false,
+   "namedError": false,
+   "unknown": false,
+   "revision": false,
+   "result": null,
+   "receivers": [
+    "node",
+    "bun",
+    "python",
+    "powershell"
+   ],
+   "version": "1.0.46",
+   "names": [
+    "ncmaf2110e6cf",
+    "ncmcf2110e6cf",
+    "ncmdf2110e6cf",
+    "ncmef2110e6cf"
+   ]
+  },
+  "prooferr": {
+   "source": "c58e6ada3ca6a2d1e12d7afc617ef49aa1407b4a23bdc044b0eada8465df9e4d",
+   "image": "10b0acba6193aeffec898a971d50269a403dc7075703b268392ce5fe5e37b448",
+   "size": [
+    1600,
+    830
+   ],
+   "submitted": true,
+   "finished": 1782,
+   "attached": 1,
+   "active": [
+    "Проверить недопустимую нагрузку QF5"
+   ],
+   "height": 291,
+   "overflow": 0,
+   "tabs": 11,
+   "groups": 5,
+   "panels": [
+    {
+     "title": "Код · rv1",
+     "tokens": 3,
+     "colors": 2,
+     "overflow": 0,
+     "lines": 2,
+     "body": "2271aef9ecf78de85f1424072054d4eaffd7d36ab393f5392ede5caf14e01400"
+    },
+    {
+     "title": "Состояние · text",
+     "tokens": 0,
+     "colors": 0,
+     "overflow": 0,
+     "lines": 2,
+     "body": "88f83cfd9fd6709a4334d670a1b1c1d7e66e146207e243f236398a0a3269c2e5"
+    },
+    {
+     "title": "Ошибка · stderr · text",
+     "tokens": 0,
+     "colors": 0,
+     "overflow": 0,
+     "lines": 3,
+     "body": "0553561d3f54be8eddaa03870090c1ead64261de036cacf5fefb2851eb1a2c45"
+    }
+   ],
+   "reportsError": true,
+   "exitFailed": true,
+   "stderr": true,
+   "namedError": true,
+   "unknown": false,
+   "revision": false,
+   "result": null
+  }
+ },
+ "inference": false,
+ "acceptedRequests": 22,
+ "inputs": {
+  "loss.R": "cad98f34326c16b717b0bb7130a8d2f755da1cffbb79c0d1c44a6764118c4984",
+  "cut.rs": "0a52d3aada77b0edd17b2e1490b0d79f8e563b18cea8e9322244f44ff362d4f4",
+  "prices.h": "1cc16b5928b8702479a10cecd02223f610434edfa4561d4d48ade0cb092bc7f0",
+  "sum.c": "300432c4d8795b74467d14bd98d69da4bbed4bbd2abe8abbf107a4904e0309d0",
+  "box.csx": "7baa59d08061da0b11fc6906a516cc587a53436364090e7211afa0160f9d1b9a",
+  "check.m": "b475b57031d9f4d736a0da50fd18f68de11e10a80cccb7db6540cb23380ff83b",
+  "fault.R": "2271aef9ecf78de85f1424072054d4eaffd7d36ab393f5392ede5caf14e01400",
+  "state.R": "eb81d113450c195bd0b5ab96a8ad2c3da96edd8ad3ee24b09bfaa5bb67d32e5d",
+  "count.R": "966407a01fbe7ee8e2061e7f77d61dce90336f950550dae671fe50694d7c8cd5"
+ },
+ "stock": "240b447407a290efe1a4745e15a545c5772cc861ea74994b44c86837264e0da3",
+ "requestLog": "f97398f3a46643724e3deba7887c24f881fe35b4400ec3e800490f2f1d126c35"
+}

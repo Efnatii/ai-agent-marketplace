@@ -98,3 +98,62 @@ test('Первый отказ ожидания с неизвестным job_id 
   assert.equal(r._meta['native-execution/title'],'Дождаться замера');
   assert.deepEqual(r._meta['native-execution/latest-batch'].states,['error']);
 });
+
+test('Новая ячейка после успешной · открыть последний отказ один раз без повтора программы',async()=>{
+  const {start,read}=setup();
+  const first=start('Сводка')('готово','ok');
+  const next={itemId:'cell_B'};
+  start('Ошибка R',next,{language:'r'})('QF5');
+  assert((await read()).isError);
+  assert((await read({...next,owner:'other'})).isError);
+  const r=await read(next);
+  assert(!r.isError);
+  assert.equal(r._meta.ui.resourceUri,latestViewUri);
+  assert.equal(r._meta['openai/widgetSessionId'],first._meta['openai/widgetSessionId']);
+  assert.equal(r._meta['native-execution/is-error'],true);
+  assert.equal(r._meta['native-execution/live-preview'].content[0].text,'QF5');
+  const batch=r._meta['native-execution/latest-batch'];
+  assert.deepEqual(batch.states,['report','error']);
+  assert.equal(batch.current,1);
+  assert(!(await read(next))._meta);
+  const fresh={itemId:'cell_C'};
+  start('Ещё один отказ',fresh)('QF6');
+  const again=await read(fresh);
+  assert.equal(again._meta['native-execution/live-preview'].content[0].text,'QF6');
+  assert.equal(again._meta['native-execution/latest-batch'].current,2);
+});
+test('Смена прав между ячейками · не раскрывать журнал соседнего профиля',async()=>{
+  const {start,read}=setup();
+  start('Личный отчёт',{owner:'writer'})('Не передавать другому владельцу','ok');
+  const meta={itemId:'cell_B'};
+  start('Ошибка',meta)('не удалось');
+  const r=await read(meta);
+  assert(r.isError && !r._meta);
+  assert(!JSON.stringify(r).includes('Не передавать'));
+});
+test('Одна успешная ветка новой ячейки уже владеет карточкой',async()=>{
+  const {start,read}=setup();
+  start('Ранее')('ОК','ok');
+  const meta={itemId:'cell_B'};
+  const a=start('Готово',meta), b=start('Ошибка',meta);
+  assert(a('ОК','ok')._meta.ui);
+  b('Нет данных');
+  const r=await read(meta);
+  assert(!r.isError && !r._meta);
+});
+test('Параллельные ошибки после отчёта · оба отказа остаются в группе',async()=>{
+  const {start,read}=setup();
+  start('Успех')('ОК','ok');
+  const meta={itemId:'cell_B'};
+  const a=start('Резерв',meta), b=start('Нагрузка',meta);
+  b('Отказ 2');
+  assert((await read(meta)).isError);
+  a('Отказ 1');
+  const r=await read(meta);
+  assert(!r.isError && r._meta);
+  const batch=r._meta['native-execution/latest-batch'];
+  assert.deepEqual(batch.titles,['Успех','Резерв','Нагрузка']);
+  assert.deepEqual(batch.states,['report','error','error']);
+  assert.equal(batch.current,2);
+  assert.equal(batch.companions.find(c=>c.index===1).result.content[0].text,'Отказ 1');
+});

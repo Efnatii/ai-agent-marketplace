@@ -8,7 +8,7 @@ def is_catalog_session(label):
     if not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+',version):return False
     major,minor,patch=version.split('.')
     current=major+(minor if minor!='0' else '')+patch
-    return label in {'local'+current,'remote'+current,'field'+current,'clean'+current,'ship'+current} or label in (
+    return label in {'local'+current,'remote'+current,'field'+current,'clean'+current,'ship'+current,'ready'+current,'accept'+current,'stable'+current} or label in (
         'local121','remote121','local122','remote122','local123','remote123',
         'final123','ready123','local124','remote124','local125','remote125')
 def verify(profile,work,origin="native-local"):

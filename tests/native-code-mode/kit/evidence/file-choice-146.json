@@ -1,0 +1,683 @@
+{
+ "inventory": "f0e6e99e6a85eda4371847b04f1b4b0686420634561f449b5c5bb9a01647d000",
+ "control": "da9c506a781cf32d4a5c51c8fe4ce841f6bda4a88be1fbf0f510f94ff9ab34bb",
+ "inference": false,
+ "runner": "6851be501ce9260fa11cac70c762cceebfdacfe213fcb7fb9eef002a5ef562b1",
+ "cases": "974ef7d66718dcc80069c04a2bf3d5e4a10eff4d291dd2f5dcadcc5c9bf01f42",
+ "before": [
+  {
+   "query": "Выполни «платы/сигнал.c»",
+   "expected": "c",
+   "one": "other:runtime",
+   "many": "other:runtime",
+   "direct": false,
+   "ok": false
+  },
+  {
+   "query": "Собери «Ёмкость.cpp»",
+   "expected": "cpp",
+   "one": "other:runtime",
+   "many": "other:runtime",
+   "direct": false,
+   "ok": false
+  },
+  {
+   "query": "Скомпилируй C:\\Проекты\\Блоки\\Запас.CXX",
+   "expected": "cpp",
+   "one": "other:runtime",
+   "many": "other:runtime",
+   "direct": false,
+   "ok": false
+  },
+  {
+   "query": "Run a.cc.",
+   "expected": "cpp",
+   "one": "other:runtime",
+   "many": "other:runtime",
+   "direct": false,
+   "ok": false
+  },
+  {
+   "query": "Запусти модуль «расчёт.данные.csx»",
+   "expected": "csharp",
+   "one": "ambiguous",
+   "many": "ambiguous",
+   "direct": false,
+   "ok": false
+  },
+  {
+   "query": "Выполни «прогноз.2026.R» без записи файлов",
+   "expected": "r",
+   "one": "ambiguous",
+   "many": "ambiguous",
+   "direct": false,
+   "ok": false
+  },
+  {
+   "query": "Выполни скрипт «таблица.m» в MATLAB",
+   "expected": "matlab",
+   "one": "other:runtime",
+   "many": "other:runtime",
+   "direct": false,
+   "ok": false
+  },
+  {
+   "query": "Запусти файл «смена.M» в Octave",
+   "expected": "octave",
+   "one": "other:runtime",
+   "many": "other:runtime",
+   "direct": false,
+   "ok": false
+  },
+  {
+   "query": "Выполни «итоговый баланс.wat»",
+   "expected": "wasm",
+   "one": "other:runtime",
+   "many": "other:runtime",
+   "direct": false,
+   "ok": false
+  },
+  {
+   "query": "Запусти «программа.lua»",
+   "expected": "lua",
+   "one": "other:runtime",
+   "many": "other:runtime",
+   "direct": false,
+   "ok": false
+  },
+  {
+   "query": "Вычисли результат по «поток.rs»",
+   "expected": "rust",
+   "one": "other:runtime",
+   "many": "other:runtime",
+   "direct": false,
+   "ok": false
+  },
+  {
+   "query": "Выполни расчёт «путь с пробелом/Модуль.jl»",
+   "expected": "julia",
+   "one": "ambiguous",
+   "many": "ambiguous",
+   "direct": false,
+   "ok": false
+  },
+  {
+   "query": "Выполни запрос rates.SQL",
+   "expected": "sql",
+   "one": "query",
+   "many": "query",
+   "direct": false,
+   "ok": false
+  },
+  {
+   "query": "Выполни SQL из файла «нагрузки.sql»",
+   "expected": "sql",
+   "one": "query",
+   "many": "query",
+   "direct": false,
+   "ok": false
+  },
+  {
+   "query": "Execute weekly.sql",
+   "expected": "sql",
+   "one": "query",
+   "many": "query",
+   "direct": false,
+   "ok": false
+  },
+  {
+   "query": "Выполни расчёт.py",
+   "expected": "script_path",
+   "one": "script_path",
+   "many": "script_path",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Выполни проверку.ps1",
+   "expected": "script_path",
+   "one": "script_path",
+   "many": "script_path",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Выполни сравнение_ставок.ts",
+   "expected": "script_path",
+   "one": "script_path",
+   "many": "script_path",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Выполни файл test.cjs",
+   "expected": "script_path",
+   "one": "script_path",
+   "many": "script_path",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Выполни рабочий расчёт в tick.mjs",
+   "expected": "script_path",
+   "one": "script_path",
+   "many": "script_path",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Выполни блок start.js",
+   "expected": "script_path",
+   "one": "script_path",
+   "many": "script_path",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Выполни скрипт «привод.m»",
+   "expected": "ambiguous",
+   "one": "script_path",
+   "many": "script_path",
+   "direct": true,
+   "ok": false
+  },
+  {
+   "query": "Запусти часы.R и ток.m",
+   "expected": "ambiguous",
+   "one": "other:runtime",
+   "many": "other:runtime",
+   "direct": true,
+   "ok": false
+  },
+  {
+   "query": "Сверь размер файла data.rs",
+   "expected": "ambiguous",
+   "one": "ambiguous",
+   "many": "ambiguous",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Run either a.jl or b.cpp",
+   "expected": "ambiguous",
+   "one": "ambiguous",
+   "many": "ambiguous",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Run ./old.rs/sample.txt",
+   "expected": "ambiguous",
+   "one": "ambiguous",
+   "many": "ambiguous",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Execute https://example.org/example.sql",
+   "expected": "ambiguous",
+   "one": "query",
+   "many": "query",
+   "direct": true,
+   "ok": false
+  },
+  {
+   "query": "Прочти скрипт test.sql",
+   "expected": "text",
+   "one": "script_path",
+   "many": "script_path",
+   "direct": false,
+   "ok": false
+  },
+  {
+   "query": "Не выполняй расчёт из charges.sql",
+   "expected": "text",
+   "one": "query",
+   "many": "query",
+   "direct": false,
+   "ok": false
+  },
+  {
+   "query": "Прочитай текст feed.lua",
+   "expected": "text",
+   "one": "ambiguous",
+   "many": "ambiguous",
+   "direct": false,
+   "ok": false
+  },
+  {
+   "query": "Покажи код main.cpp",
+   "expected": "text",
+   "one": "ambiguous",
+   "many": "ambiguous",
+   "direct": false,
+   "ok": false
+  },
+  {
+   "query": "Покажи исходник «модуль.R»",
+   "expected": "text",
+   "one": "ambiguous",
+   "many": "ambiguous",
+   "direct": false,
+   "ok": false
+  },
+  {
+   "query": "Show current.rs as text",
+   "expected": "text",
+   "one": "ambiguous",
+   "many": "ambiguous",
+   "direct": false,
+   "ok": false
+  },
+  {
+   "query": "Read forecast.jl without executing",
+   "expected": "text",
+   "one": "ambiguous",
+   "many": "ambiguous",
+   "direct": false,
+   "ok": false
+  },
+  {
+   "query": "Открой файл логика.ps1 как текст",
+   "expected": "text",
+   "one": "other:library",
+   "many": "other:library",
+   "direct": false,
+   "ok": false
+  },
+  {
+   "query": "Выполни SQL запрос SELECT 1",
+   "expected": "query",
+   "one": "query",
+   "many": "query",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Выполнить запрос из totals.sql",
+   "expected": "query",
+   "one": "query",
+   "many": "query",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Run the second statement in readings.sql",
+   "expected": "query",
+   "one": "query",
+   "many": "query",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Исправь скрипт build.ps1 без запуска",
+   "expected": "apply_patch",
+   "one": "apply_patch",
+   "many": "apply_patch",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Исправь «нагрузки.R» без запуска",
+   "expected": "apply_patch",
+   "one": "ambiguous",
+   "many": "ambiguous",
+   "direct": true,
+   "ok": false
+  },
+  {
+   "query": "Исправь одну строку «проверка.sql» без запуска",
+   "expected": "apply_patch",
+   "one": "query",
+   "many": "query",
+   "direct": true,
+   "ok": false
+  },
+  {
+   "query": "Покажи код «проверка.sql» без запуска",
+   "expected": "text",
+   "one": "query",
+   "many": "query",
+   "direct": false,
+   "ok": false
+  }
+ ],
+ "after": [
+  {
+   "query": "Выполни «платы/сигнал.c»",
+   "expected": "c",
+   "one": "c",
+   "many": "c",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Собери «Ёмкость.cpp»",
+   "expected": "cpp",
+   "one": "cpp",
+   "many": "cpp",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Скомпилируй C:\\Проекты\\Блоки\\Запас.CXX",
+   "expected": "cpp",
+   "one": "cpp",
+   "many": "cpp",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Run a.cc.",
+   "expected": "cpp",
+   "one": "cpp",
+   "many": "cpp",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Запусти модуль «расчёт.данные.csx»",
+   "expected": "csharp",
+   "one": "csharp",
+   "many": "csharp",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Выполни «прогноз.2026.R» без записи файлов",
+   "expected": "r",
+   "one": "r",
+   "many": "r",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Выполни скрипт «таблица.m» в MATLAB",
+   "expected": "matlab",
+   "one": "matlab",
+   "many": "matlab",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Запусти файл «смена.M» в Octave",
+   "expected": "octave",
+   "one": "octave",
+   "many": "octave",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Выполни «итоговый баланс.wat»",
+   "expected": "wasm",
+   "one": "wasm",
+   "many": "wasm",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Запусти «программа.lua»",
+   "expected": "lua",
+   "one": "lua",
+   "many": "lua",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Вычисли результат по «поток.rs»",
+   "expected": "rust",
+   "one": "rust",
+   "many": "rust",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Выполни расчёт «путь с пробелом/Модуль.jl»",
+   "expected": "julia",
+   "one": "julia",
+   "many": "julia",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Выполни запрос rates.SQL",
+   "expected": "sql",
+   "one": "sql",
+   "many": "sql",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Выполни SQL из файла «нагрузки.sql»",
+   "expected": "sql",
+   "one": "sql",
+   "many": "sql",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Execute weekly.sql",
+   "expected": "sql",
+   "one": "sql",
+   "many": "sql",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Выполни расчёт.py",
+   "expected": "script_path",
+   "one": "script_path",
+   "many": "script_path",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Выполни проверку.ps1",
+   "expected": "script_path",
+   "one": "script_path",
+   "many": "script_path",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Выполни сравнение_ставок.ts",
+   "expected": "script_path",
+   "one": "script_path",
+   "many": "script_path",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Выполни файл test.cjs",
+   "expected": "script_path",
+   "one": "script_path",
+   "many": "script_path",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Выполни рабочий расчёт в tick.mjs",
+   "expected": "script_path",
+   "one": "script_path",
+   "many": "script_path",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Выполни блок start.js",
+   "expected": "script_path",
+   "one": "script_path",
+   "many": "script_path",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Выполни скрипт «привод.m»",
+   "expected": "ambiguous",
+   "one": "ambiguous",
+   "many": "ambiguous",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Запусти часы.R и ток.m",
+   "expected": "ambiguous",
+   "one": "ambiguous",
+   "many": "ambiguous",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Сверь размер файла data.rs",
+   "expected": "ambiguous",
+   "one": "ambiguous",
+   "many": "ambiguous",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Run either a.jl or b.cpp",
+   "expected": "ambiguous",
+   "one": "ambiguous",
+   "many": "ambiguous",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Run ./old.rs/sample.txt",
+   "expected": "ambiguous",
+   "one": "ambiguous",
+   "many": "ambiguous",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Execute https://example.org/example.sql",
+   "expected": "ambiguous",
+   "one": "ambiguous",
+   "many": "ambiguous",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Прочти скрипт test.sql",
+   "expected": "text",
+   "one": "text",
+   "many": "text",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Не выполняй расчёт из charges.sql",
+   "expected": "text",
+   "one": "text",
+   "many": "text",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Прочитай текст feed.lua",
+   "expected": "text",
+   "one": "text",
+   "many": "text",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Покажи код main.cpp",
+   "expected": "text",
+   "one": "text",
+   "many": "text",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Покажи исходник «модуль.R»",
+   "expected": "text",
+   "one": "text",
+   "many": "text",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Show current.rs as text",
+   "expected": "text",
+   "one": "text",
+   "many": "text",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Read forecast.jl without executing",
+   "expected": "text",
+   "one": "text",
+   "many": "text",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Открой файл логика.ps1 как текст",
+   "expected": "text",
+   "one": "text",
+   "many": "text",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Выполни SQL запрос SELECT 1",
+   "expected": "query",
+   "one": "query",
+   "many": "query",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Выполнить запрос из totals.sql",
+   "expected": "query",
+   "one": "query",
+   "many": "query",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Run the second statement in readings.sql",
+   "expected": "query",
+   "one": "query",
+   "many": "query",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Исправь скрипт build.ps1 без запуска",
+   "expected": "apply_patch",
+   "one": "apply_patch",
+   "many": "apply_patch",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Исправь «нагрузки.R» без запуска",
+   "expected": "apply_patch",
+   "one": "apply_patch",
+   "many": "apply_patch",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Исправь одну строку «проверка.sql» без запуска",
+   "expected": "apply_patch",
+   "one": "apply_patch",
+   "many": "apply_patch",
+   "direct": true,
+   "ok": true
+  },
+  {
+   "query": "Покажи код «проверка.sql» без запуска",
+   "expected": "text",
+   "one": "text",
+   "many": "text",
+   "direct": true,
+   "ok": true
+  }
+ ]
+}

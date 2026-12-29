@@ -63,7 +63,7 @@ test('a stale release callback cannot clear its successor',async()=>{
   assert(entered);
 });
 test('only the explicitly linked source of this RAW result can back a revision',()=>{
-  for(const language of ['javascript','typescript','python','powershell','bun']){
+  for(const language of ['javascript','typescript','python','powershell','bun','r','c','rust','sql']){
     for(const code of ['','print(42)','\uFEFFтекст\r\n','name="🚀"\n\n','\x60\x60\x60\x60\n1\n\x60\x60\x60\x60','a\r']){
       const raw={source:codeBlock(code,language)};
       const ref={language,from_raw:true,units:code.length};

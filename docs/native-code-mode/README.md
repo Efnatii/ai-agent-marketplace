@@ -1,12 +1,12 @@
 # Native и Code Mode для Windows
 
-**Native 1.0.45 подбирает среду по фрагменту кода и учитывает заданное время запуска MATLAB.** Пример «Что выведет `z <- c(3, 5); print(median(z))`?» приводит к R. При одиночном и групповом поиске совпали с эталоном 60 из 60 заданий против 28 у 1.0.44. [Состав примеров и ограничения](../../tests/native-code-mode/kit/docs/verification-145.md).
+**Native 1.0.46 запускает готовые программы проекта по пути и возвращает их код в историю.** Задайте `{"title":"Рассчитать остаток","script_path":"cut.rs"}` для Rust. Для `.m` выберите MATLAB или Octave. После отказа `show_error` открывает причину без повторного выполнения программы. В [комплекте](../../tests/native-code-mode/kit/docs/verification-146.md) опубликованы измерения, в том числе замедления.
 
-[Установка в Codex](../../plugins/native-code-mode/README.md) · [Архитектура](../../tests/native-code-mode/kit/docs/architecture-145.md) · [Испытания 1.0.45](../../tests/native-code-mode/kit/docs/release-1.0.45.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md) · [Воспроизведение](verification-1.0.45.md)
+[Установка в Codex](../../plugins/native-code-mode/README.md) · [Примеры вызовов](../../tests/native-code-mode/kit/docs/architecture-146.md) · [Изменения 1.0.46](../../tests/native-code-mode/kit/docs/release-1.0.46.md) · [Другие агенты](../../tests/native-code-mode/kit/docs/clients.md) · [Воспроизведение](verification-1.0.46.md)
 
 Для запуска с сохранением достаточно передать `code`, `code_ref` и `save_source`. При следующем вызове передайте `edit.ref`, номера исходных строк и тот же путь. Виджет показывает оформленный код с подсветкой, а на диск попадает выполненный текст.
 
-Для поиска по задаче выберите `$native-find`. Список `inputs.queries` принимает до 12 элементов, у каждого может быть свой `project`. Чтобы повторно использовать готовый выбор в Code Mode, передайте его в `flow.auto`. Проверка установки и рабочей версии описана в [руководстве](verification-1.0.45.md). [Результаты 1.0.44](verification-1.0.44.md) · [Результаты 1.0.43](verification-1.0.43.md) · [Результаты 1.0.42](verification-1.0.42.md) · [Результаты 1.0.41](verification-1.0.41.md) · [Результаты 1.0.40](verification-1.0.40.md) · [Результаты 1.0.39](verification-1.0.39.md) · [Сравнение 1.0.38 и 1.0.37](../../tests/native-code-mode/kit/docs/verification-138.md).
+Для поиска по задаче выберите `$native-find`. Список `inputs.queries` принимает до 12 элементов, у каждого может быть свой `project`. Чтобы повторно использовать готовый выбор в Code Mode, передайте его в `flow.auto`. Проверка установки и рабочей версии описана в [руководстве](verification-1.0.46.md). [Результаты 1.0.45](verification-1.0.45.md) · [Результаты 1.0.44](verification-1.0.44.md) · [Результаты 1.0.43](verification-1.0.43.md) · [Результаты 1.0.42](verification-1.0.42.md) · [Результаты 1.0.41](verification-1.0.41.md) · [Результаты 1.0.40](verification-1.0.40.md) · [Результаты 1.0.39](verification-1.0.39.md) · [Сравнение 1.0.38 и 1.0.37](../../tests/native-code-mode/kit/docs/verification-138.md).
 
 [Прежняя приёмка 1.0.37](verification-1.0.37.md)
 

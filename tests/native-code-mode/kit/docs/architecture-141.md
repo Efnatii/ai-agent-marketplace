@@ -32,4 +32,4 @@
 
 ## Где искать реализацию
 
-[Схема общего входа](../../../../plugins/native-code-mode/native-releases/native-f2c80e5485b69ba8/native-inline-routing.mjs) · [Выбор намерения](../../../../plugins/native-code-mode/native-releases/native-f2c80e5485b69ba8/native-task-choices.mjs) · [Обработка таблиц](../../../../plugins/native-code-mode/native-releases/native-f2c80e5485b69ba8/native_lab/tables.py) · [Набор проверок подбора](../tests/focus-141.mjs) · [Проверка значений](../tests/duplicates_141.py)
+[Схема общего входа](../../../../plugins/native-code-mode/native-releases/native-27fd509c2c126fab/native-inline-routing.mjs) · [Выбор намерения](../../../../plugins/native-code-mode/native-releases/native-27fd509c2c126fab/native-task-choices.mjs) · [Обработка таблиц](../../../../plugins/native-code-mode/native-releases/native-27fd509c2c126fab/native_lab/tables.py) · [Набор проверок подбора](../tests/focus-141.mjs) · [Проверка значений](../tests/duplicates_141.py)

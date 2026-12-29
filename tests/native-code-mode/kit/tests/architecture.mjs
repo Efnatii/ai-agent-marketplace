@@ -46,7 +46,9 @@ test('01 · all ESM imports resolve, no third-party runtime import or cycle',asy
     if(name!=='native-repl-bridge.mjs')assert(!deps.includes('native-repl-bridge.mjs'),name);
     if(name.startsWith('native-code-mode-'))assert(!deps.includes('native-execution.mjs'),name);
   }
-  for(const leaf of ['native-inline-routing','native-raw-view','native-package-layout','native-retained-output','agent-permissions'])
+  // Both the renderer and the journal use the same frozen language registry.
+  assert.deepEqual(graph['native-raw-view.mjs'],['native-inline-routing.mjs']);
+  for(const leaf of ['native-inline-routing','native-package-layout','native-retained-output','agent-permissions'])
     assert.deepEqual(graph[leaf+'.mjs'],[]);
   if(process.env.NATIVE_TEST_GRAPH)await writeFile(process.env.NATIVE_TEST_GRAPH,JSON.stringify(graph,null,2));
 });

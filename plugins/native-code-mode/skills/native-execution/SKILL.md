@@ -13,12 +13,12 @@ description: >-
 В Code Mode вызывай `tools.mcp__native_js__js` (`native_js.js`). `title` — действие и объект на языке пользователя до 80 знаков.
 
 - Сервис → его MCP. Обычные правки файлов → `apply_patch`. Терминал → по просьбе или без Native.
-- По действию на строку с отступами. Данные → `inputs`. Язык выбирай для каждой ветки.
-- Сначала готовый `op`. Для дублей и сверки массивов строк — [table.check и table.diff](../native-compare/SKILL.md). Простое действие или проверенный импорт → сразу. Подбор метода и первый импорт → `op:"help", inputs:{query:"задача"}`.
-- Проверь импорт и версию. `proposal` требует проверки. С разрешения [установи](../native-install/SKILL.md) через `catalog.manager`. Метаданные не исполняй.
+- Действие на строку, отступы. Данные → `inputs`. Язык по ветке.
+- Готовый `op` первым. Дубли и сверка строк → [table.check и table.diff](../native-compare/SKILL.md). Простой вызов сразу. Для метода и первого импорта → `op:"help", inputs:{query:"задача"}`.
+- Проверь импорт, версию и `proposal`. С разрешения [установи](../native-install/SKILL.md) через `catalog.manager`. Метаданные не исполняй.
 - Один поиск `inputs:{queries:["Проверить скрипт PowerShell",{query:"диапазон версий",language:"typescript",project:true}]}`. Сверь `results[i]`.
-- К `selection.launch` добавь `title` и `inputs` для операции или `code` для среды. `project` — путь или `true`. [Поиск](../native-find/SKILL.md).
-- Укажи имя файла или короткий признак кода (`fn main() { println!("ok"); }`). Для проверки пути добавь `title` к `selection.preflight`.
+- К `selection.launch` добавь `title` и `inputs` или `code`. `project` — путь или `true`. [Поиск](../native-find/SKILL.md).
+- Укажи файл или признак (`fn main() { println!("ok"); }`). Проверь путь через `selection.preflight` с `title`.
 
 ## Среды и повтор
 
@@ -28,16 +28,16 @@ description: >-
 - Python → `{"title":"Проверить граф","language":"python","code":"import networkx as nx\nprint(nx.__version__)"}`
 - TypeScript → `{"title":"Проверить цену","language":"bun","source_type":"typescript","code":"const p: number = 6;\nconsole.log(p * 2)"}`. JS в Bun — без `source_type`.
 - Node.js → `{"title":"Узнать папку","code":"nodeRepl.write(nodeRepl.cwd)"}`. В REPL нет `process` и `node:process`. Импорт из проекта → `project`. Отдельный процесс → `mode:"isolated"` и `console.log`.
-- Сохраняй язык исходника и зависимости проекта. Для новой задачи выбирай готовую операцию или библиотеку.
-- SQL → `language:"sql"` и `inputs.tables`. Для C, C++, C#, Rust, R, Julia, MATLAB, Octave, Lua и WAT проверь среды одним `op:"doctor"` с `inputs.languages`. Передай `language` и проверенный `code` в [выбранную среду](references/runtimes.md). Отдельный запуск → `mode:"isolated"`.
-- Готовый файл → `script_path:"audit.py", args:["за май"]` без `code`.
+- Сохраняй язык исходника и зависимости проекта. SQL → `language:"sql"`, `inputs.tables`.
+- C, C++, C#, Rust, R, Julia, MATLAB, Octave, Lua и WAT → `op:"doctor"`, `inputs.languages`. [Среды](references/runtimes.md).
+- Готовый файл любого языка → `script_path:"audit.py", args:["за май"]` без `code` и обёртки JS. Для `.m` укажи `language:"matlab"` или `"octave"`.
 - Исполни `code` с `code_ref:"calc", save_source:"tools/calc.py"`. Правка и запуск → `edit:{ref:"calc",changes:[{start:2,text:"print(q * 8)"}]}` и тот же путь. Проверь `source_file.ok`. [История](references/edits.md).
 
 - Ошибка RAW → `structuredContent.source_revision.ref`. Проверь эффекты до повтора. Новые данные → `edit:{ref,action:"rerun"}` с `inputs`. [Перенос](../native-env/SKILL.md).
 
 ## Выбор операции
 
-Передай `op` и словарь `inputs`. Поля `catalog`, `job_id`, `edit`, `script_path` относятся к верхнему уровню. Сверяй `field`, `hostTool`, `route`.
+Верхний уровень → `op`, `inputs`, `catalog`, `job_id`, `edit`, `script_path`. Сверяй `field`, `hostTool`, `route`.
 
 | Задача | Операции |
 |---|---|
@@ -53,7 +53,7 @@ description: >-
 
 Code Mode → `Promise.allSettled`, проверь ветки, передай результат дальше. Повтор → `store`, `load`. В Native нет `tools`. [Пакетный выбор](references/workbench.md#передать-выбор-в-запуск) → `op:"kit"`.
 
-Для показа Report, дословно `raw_view`, для обработки `output_format:"raw"`. Сверь `isError`, блоки, медиа, `structuredContent`, код выхода и stderr. JSON расчёта в `stdout.text`. Передай итог, ошибки и ссылку. Все ветки упали без карточки → один раз `title` и `show_error:true`.
+Для показа Report, дословно `raw_view`, для обработки `output_format:"raw"`. Сверь `isError`, блоки, медиа, `structuredContent`, код выхода и stderr. JSON расчёта в `stdout.text`. Передай итог, ошибки и ссылку. Все ветки упали → здесь же один `js` с `title` и `show_error:true`.
 - Для показа исходника укажи `result_language`, если известен. `edit` использует исходные номера строк.
 
 - Сохраняй чат, язык, профиль, папку и `session_id` (`main`). Параллельно — разные имена. Субагенты изолированы. После 300 с простоя или сбоя проверь сеанс.
