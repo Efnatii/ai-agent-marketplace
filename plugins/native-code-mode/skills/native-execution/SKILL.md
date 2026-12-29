@@ -28,7 +28,7 @@ description: >-
 - Python → `{"title":"Проверить граф","language":"python","code":"import networkx as nx\nprint(nx.__version__)"}`
 - TypeScript → `{"title":"Проверить цену","language":"bun","source_type":"typescript","code":"const p: number = 6;\nconsole.log(p * 2)"}`. JS в Bun — без `source_type`.
 - Node.js → `{"title":"Узнать папку","code":"nodeRepl.write(nodeRepl.cwd)"}`. В REPL нет `process` и `node:process`. Импорт из проекта → `project`. Отдельный процесс → `mode:"isolated"` и `console.log`.
-- Приоритет у языка и зависимостей проекта. Иначе выбирай готовую операцию или проверенную библиотеку.
+- Сохраняй язык исходника и зависимости проекта. Для новой задачи выбирай готовую операцию или библиотеку.
 - SQL → `language:"sql"` и `inputs.tables`. Для C, C++, C#, Rust, R, Julia, MATLAB, Octave, Lua и WAT проверь среды одним `op:"doctor"` с `inputs.languages`. Передай `language` и проверенный `code` в [выбранную среду](references/runtimes.md). Отдельный запуск → `mode:"isolated"`.
 - Готовый файл → `script_path:"audit.py", args:["за май"]` без `code`.
 - Исполни `code` с `code_ref:"calc", save_source:"tools/calc.py"`. Правка и запуск → `edit:{ref:"calc",changes:[{start:2,text:"print(q * 8)"}]}` и тот же путь. Проверь `source_file.ok`. [История](references/edits.md).
@@ -58,6 +58,6 @@ Code Mode → `Promise.allSettled`, проверь ветки, передай р
 
 - Сохраняй чат, язык, профиль, папку и `session_id` (`main`). Параллельно — разные имена. Субагенты изолированы. После 300 с простоя или сбоя проверь сеанс.
 - Разовые данные → `inputs` (`nativeValues` в JS, `native_values` в Python, `$NativeValues` в PS). Обмен → `save_as` и `load_values`. В JS и Bun используй `nativeSend`, в Python `native_send`. Проверь `transfer.saved`. `values:"read"` с `load_versions` или `load_parts`, запись → `values:"put"`. [Типы](references/runtimes.md) и [параметры](references/parameters.md).
-- Фон в Python, Bun, PowerShell → `yield_after_ms`. В Node REPL → `yield_time_ms` в Code Mode и `functions.wait`. При `running` жди тот же `job_id` с `wait_ms` 0–15000. До 32 `job_ids`, `wait_for:"any"` или `"all"`. Дочитай по `job_id`, `stream`, `offset`. [Архив](references/outputs-and-packages.md).
+- Фон в Python, Bun, PowerShell → `yield_after_ms`. В Node REPL → `yield_time_ms` в Code Mode и `functions.wait`. При `running` жди тот же `job_id` с `wait_ms` 0–15000 до итога. Не подменяй работающий MATLAB другим языком. До 32 `job_ids`, `wait_for:"any"` или `"all"`. Дочитай по `job_id`, `stream`, `offset`. [Архив](references/outputs-and-packages.md).
 
 [Примеры](references/workbench.md) · [Библиотеки](references/library.md) · [Страницы](references/pages.md) · [Виджет](references/presentation.md) · [Клиенты MCP](references/sdk.md) · [Руководство](references/guide.md)

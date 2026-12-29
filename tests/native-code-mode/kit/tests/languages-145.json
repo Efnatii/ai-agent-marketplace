@@ -1,0 +1,302 @@
+[
+ [
+  "base-r",
+  "r",
+  "Оцени наклон прямой fit <- lm(y ~ x); print(coef(fit))"
+ ],
+ [
+  "base-rust",
+  "rust",
+  "Что вернёт fn main() { let a = [3,9]; println!(\"{:?}\",a); }"
+ ],
+ [
+  "base-lua",
+  "lua",
+  "Что даст local a = {1,2,3}; print(table.concat(a, '-'))"
+ ],
+ [
+  "base-julia",
+  "julia",
+  "Посчитать using LinearAlgebra A = [2 7; 3 1] println(round(Int,det(A)))"
+ ],
+ [
+  "base-wasm",
+  "wasm",
+  "Проверить (module (func (export \"main\") (result i32) i32.const 8))"
+ ],
+ [
+  "new-r",
+  "r",
+  "Выполни rates <- c(8, 12, 17, 31) cat(sum(rates[rates > median(rates)]), \"\\n\")"
+ ],
+ [
+  "new-rust",
+  "rust",
+  "Выполни fn main() { let a = [17_i32, 23, 31, 43]; println!(\"{}\", a.iter().filter(|n| **n % 3 == 1).sum::<i32>()); }"
+ ],
+ [
+  "new-lua",
+  "lua",
+  "Выполни local a = {5,7,11,17}; print(table.concat(a, \":\", 2, 4))"
+ ],
+ [
+  "new-julia",
+  "julia",
+  "Выполни using LinearAlgebra A = [2 7; 3 1] println(round(Int,det(A)))"
+ ],
+ [
+  "new-c",
+  "c",
+  "Выполни #include <stdio.h> int main(void) { const int cards[] = {14, 4, 8, 3}; int total = 0; for (int i = 0; i < 4; ++i) total += (i + 1)*cards[i]; printf(\"cards=%d\\n\", total); return 0; }"
+ ],
+ [
+  "new-cpp",
+  "cpp",
+  "Выполни #include <iostream> #include <set> int main() { std::set<int> used {2, 9, 5, 5, 12, 9}; std::cout << \"distinct=\" << used.size() << \",max=\" << *used.rbegin() << std::endl; }"
+ ],
+ [
+  "new-csharp",
+  "csharp",
+  "Выполни var widths = new decimal[] { 2.50m, 3.125m, 0.25m }; decimal total = 0; foreach (var x in widths) total += x; System.Console.WriteLine($\"scale={(int)(total*1000m)}\");"
+ ],
+ [
+  "new-wasm",
+  "wasm",
+  "Выполни (module (func (export \"main\") (result i32) i32.const 173 i32.popcnt i32.const 11 i32.mul))"
+ ],
+ [
+  "new-octave",
+  "octave",
+  "Выполни v = [3 8 9 17]; if (numel(v) == 4) printf(\"even=%d\\n\", sum(v(mod(v,2)==0))); endif"
+ ],
+ [
+  "new-matlab",
+  "matlab",
+  "Выполни W = table([11; 13; 17], [4; 5; 2], 'VariableNames', {'loadA','q'}); fprintf('total=%d\\n', sum(W.loadA.*W.q));"
+ ],
+ [
+  "new-sql",
+  "query",
+  "Выполни WITH costs(bay, price, qty) AS (VALUES ('A', 7, 3), ('B', 19, 5), ('A', 4, 4)) SELECT bay, SUM(price*qty) AS total FROM costs GROUP BY bay ORDER BY bay"
+ ],
+ [
+  "new-powershell",
+  "powershell",
+  "Выполни $rates = @(12, 19, 32, 44) $sum = ($rates | Where-Object { $_ -gt 16 } | Measure-Object -Sum).Sum [Console]::WriteLine(\"sum=$sum\")"
+ ],
+ [
+  "new-node",
+  "node",
+  "Выполни const counts = new Map([[\"P\", 31], [\"Q\", 17]]); console.log(\"value=\" + [...counts.values()].reduce((x,y)=>x*y,1));"
+ ],
+ [
+  "new-python",
+  "python",
+  "Выполни from fractions import Fraction loads = [Fraction(3, 10), Fraction(4, 15)] print(f\"ratio={sum(loads)}\")"
+ ],
+ [
+  "new-bun",
+  "bun",
+  "Выполни type Point = { x: number; y: number }; const spread = (a: Point,b: Point): number => Math.abs(a.x-b.x)+Math.abs(a.y-b.y); console.log('distance='+spread({x:8,y:6},{x:-3,y:27}));"
+ ],
+ [
+  "extra-r",
+  "r",
+  "Выполни z <- seq(1, 20, 2)\r\n\tcat(median(z))"
+ ],
+ [
+  "extra-rust",
+  "rust",
+  "Что выведет fn main() { println!(\"{}\", 5); }"
+ ],
+ [
+  "extra-lua",
+  "lua",
+  "Что напечатает local t = {8,6}; print(table.concat(t))"
+ ],
+ [
+  "extra-matlab",
+  "matlab",
+  "Run W = array2table(A, 'VariableNames', {'a','b'}); disp(W.a)"
+ ],
+ [
+  "extra-octave",
+  "octave",
+  "Запусти for n = 1:3\n disp(n);\nendfor"
+ ],
+ [
+  "extra-python",
+  "python",
+  "Run def watts(u, i):\n\treturn u*i\nprint(watts(220,2))"
+ ],
+ [
+  "extra-powershell",
+  "powershell",
+  "Выполни $n = 1..5 | Measure-Object -Sum\nWrite-Output $n.Sum"
+ ],
+ [
+  "extra-node",
+  "node",
+  "Выполни let values = [2,3,7]; console.info(values.join(' '))"
+ ],
+ [
+  "extra-bun",
+  "bun",
+  "Выполни const vector: number[] = [2,3,4];\nconsole.log(vector.length)"
+ ],
+ [
+  "extra-query",
+  "query",
+  "Выполни SELECT k,SUM(n) FROM meters GROUP BY k"
+ ],
+ [
+  "extra-c",
+  "c",
+  "Скомпилируй #include <stdio.h>\nint main(void){printf(\"hi\");}"
+ ],
+ [
+  "extra-cpp",
+  "cpp",
+  "Собери #include <iostream>\nint main() {std::cout<<9;}"
+ ],
+ [
+  "extra-csharp",
+  "csharp",
+  "Выполни decimal z = 2.6m; Console.WriteLine(z);"
+ ],
+ [
+  "extra-julia",
+  "julia",
+  "Вычисли using Statistics\nprintln(mean([2,4]))"
+ ],
+ [
+  "extra-wasm",
+  "wasm",
+  "Что вернёт (module (func (export \"v\") (result i32) i32.const 17))"
+ ],
+ [
+  "guard-1",
+  null,
+  "Найди в логах local a={1}; table.concat(a)"
+ ],
+ [
+  "guard-2",
+  null,
+  "Выполни поиск текста from os import getenv; print(getenv('A'))"
+ ],
+ [
+  "guard-3",
+  null,
+  "Не запускай z <- seq(0, 2); cat(z)"
+ ],
+ [
+  "guard-4",
+  null,
+  "Поясни значение ! в fn main(){println!(\"0\")}"
+ ],
+ [
+  "guard-5",
+  null,
+  "Сравни формулы в коде printf(x); endif"
+ ],
+ [
+  "guard-6",
+  null,
+  "Прочитай таблицу. Что покажет table(x,'VariableNames',{'a'}) как текст?"
+ ],
+ [
+  "guard-7",
+  null,
+  "Вычисли f(x) = sin(x)"
+ ],
+ [
+  "guard-8",
+  null,
+  "Выполни оценку R = U / I"
+ ],
+ [
+  "guard-9",
+  null,
+  "Выполни пример с print(значение)"
+ ],
+ [
+  "guard-10",
+  null,
+  "Выполни total = sum(x); disp(total)"
+ ],
+ [
+  "guard-11",
+  null,
+  "Выполни проверку: table(1)"
+ ],
+ [
+  "guard-12",
+  null,
+  "Найди файлы с 'console.log'"
+ ],
+ [
+  "guard-13",
+  null,
+  "Выполни перевод с Python на JavaScript для from pathlib import Path;print(Path.cwd())"
+ ],
+ [
+  "guard-14",
+  null,
+  "Compile fn main(){println!(\"x\")} via PowerShell"
+ ],
+ [
+  "guard-15",
+  null,
+  "Выполни пример local t={3};table.concat(t);fn main() {println!(\"a\");}"
+ ],
+ [
+  "guard-16",
+  null,
+  "Выполни let k = 2; document.write(k); console.log(k)"
+ ],
+ [
+  "guard-17",
+  null,
+  "Что выведет local a={}; table.concat(a)? Не запускай."
+ ],
+ [
+  "guard-18",
+  null,
+  "Выполни поиск упоминаний const v = 2; console.log(v)"
+ ],
+ [
+  "guard-19",
+  null,
+  "Нужно проверить синтаксис $i=3; [Console]::WriteLine($i)"
+ ],
+ [
+  "guard-20",
+  null,
+  "Выполнить тесты из motor.m"
+ ],
+ [
+  "guard-21",
+  null,
+  "Сколько раз встречается WHERE в SELECT SUM(a) FROM b GROUP BY c?"
+ ],
+ [
+  "guard-22",
+  null,
+  "Выполни миграцию скрипта SQL на другую СУБД"
+ ],
+ [
+  "guard-23",
+  null,
+  "Run example without executing local t={};print(table.concat(t))"
+ ],
+ [
+  "guard-24",
+  null,
+  "Do not run using Statistics; println(mean([1]))"
+ ],
+ [
+  "guard-25",
+  null,
+  "Search code: const a = 7; console.log(a)"
+ ]
+]

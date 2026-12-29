@@ -1,0 +1,84 @@
+{
+ "rows": [
+  {
+   "failed": false,
+   "waits": 0,
+   "session": null,
+   "supplied": [],
+   "privateKey": false,
+   "out": "value=527",
+   "err": ""
+  },
+  {
+   "exit": 0,
+   "state": "completed",
+   "failed": false,
+   "waits": 2,
+   "session": "lab-guest-1",
+   "supplied": [
+    "seconds"
+   ],
+   "privateKey": false,
+   "out": "total=143",
+   "err": ""
+  }
+ ],
+ "hints": 2,
+ "callTypes": [
+  "mcpToolCall",
+  "mcpToolCall",
+  "mcpToolCall",
+  "mcpToolCall"
+ ],
+ "parameters": [
+  {
+   "language": "node"
+  },
+  {
+   "language": "matlab",
+   "timeout_ms": 295000,
+   "yield_after_ms": 1550
+  }
+ ],
+ "inventory": "da9c506a781cf32d4a5c51c8fe4ce841f6bda4a88be1fbf0f510f94ff9ab34bb",
+ "engine": "native-f2c80e5485b69ba8",
+ "inference": false,
+ "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+ "calls": 4,
+ "ms": 23667.5388,
+ "runner": "91bfc1119269d3287d480bb16bb6f846c819286fd93f923e3b3828e654739fcf",
+ "samples": [
+  {
+   "code": "tic; pause(63); elapsed=toc; fprintf('answer=%d ready=%d\\n',13*11,elapsed>60);",
+   "ms": 86445.7746,
+   "calls": 7,
+   "hints": 0,
+   "inventory": "ab6a7834a5483ffb6a6c82b13c574154d8b76aa64f0633a70ccd744539e192d5",
+   "engine": "native-1513fc3180b16f02",
+   "outerMs": 180000,
+   "source": "021c6b858a2824f4023fe574faeaee0d538810d24cc8a76436050d94ff7c3899",
+   "digest": "ed88bf5b112ae2a416bf0530a2d41dc94a3676fa9b6e15ab63ca90fdca3d3f52",
+   "status": "failed",
+   "exit": 1,
+   "waits": 6,
+   "timeout": "timed out after 60 seconds",
+   "stdout": ""
+  },
+  {
+   "code": "tic; pause(63); elapsed=toc; fprintf('answer=%d ready=%d\\n',13*11,elapsed>60);",
+   "ms": 72464.3056,
+   "calls": 6,
+   "hints": 5,
+   "inventory": "da9c506a781cf32d4a5c51c8fe4ce841f6bda4a88be1fbf0f510f94ff9ab34bb",
+   "engine": "native-f2c80e5485b69ba8",
+   "outerMs": 180000,
+   "source": "021c6b858a2824f4023fe574faeaee0d538810d24cc8a76436050d94ff7c3899",
+   "digest": "d212089f9be15dc024dc44190e5a54c5a1f0bea1243966aa69bd96ac6bd46780",
+   "status": "completed",
+   "exit": 0,
+   "waits": 5,
+   "timeout": "",
+   "stdout": "answer=143 ready=1"
+  }
+ ]
+}

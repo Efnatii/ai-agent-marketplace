@@ -4,13 +4,13 @@ from pathlib import Path
 import re
 class Audit(Previous):
     def __init__(self,label,name):
-        check(__debug__ and re.fullmatch(r'pilot[0-9]+|(?:ship|clean|field|remote|local)144',label) and re.fullmatch('[a-z0-9-]+',name),'Use a separate marketplace test home')
+        check(__debug__ and re.fullmatch(r'pilot[0-9]+|(?:ship|clean|field|remote|local)145',label) and re.fullmatch('[a-z0-9-]+',name),'Use a separate marketplace test home')
         self.folder=root/'work'/('mp-'+label)
         self.work=self.folder/'Задания'
         self.home=self.folder/'codex'
         self.packs=self.home/'packages/native'
         version=load(root/'plugins/native-code-mode/plugin.json')['version']
-        check(re.fullmatch(r'1\.0\.44(?:-rc\.\d+)?',version),'Use a verified 1.0.44 build')
+        check(re.fullmatch(r'1\.0\.45(?:-rc\.\d+)?',version),'Use a verified 1.0.45 build')
         self.installed=self.home/'plugins/cache/efnatii-ai-agent-marketplace/native-code-mode'/version
         for p in (self.home,self.work,self.packs,self.installed):
             check(p.resolve(strict=True)==p and p.is_relative_to(root/'work'),'Test home must be local and unlinked')
