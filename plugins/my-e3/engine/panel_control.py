@@ -1,0 +1,226 @@
+
+"""Relay compilation. Typed series/parallel synthesis and allocation are separate from the independent conductive proof."""
+from __future__ import annotations
+from collections import defaultdict, Counter
+from itertools import product
+from functools import lru_cache
+import z3
+import networkx as nx
+from . import formula as F, formal, library
+from .common import ensure,digest
+from .panel_power import pool,specs
+from .panel_rules import VOLTAGES
+@lru_cache(1024)
+def parse(s):return F.parse(s)
+def body(n,condition):
+    t=parse(condition['expr'])
+    if 'required' in condition:t=('&',t,parse(condition['required']))
+    if 'reset'in condition:t=('&',t,('!',parse(condition['reset'])))
+    if 'supply'in condition:t=('&',t,condition['supply'])
+    return t
+def width(t):
+    if t[0]in('no','nc'):return (1,1,1)
+    w=[width(i)for i in t[1:]]
+    return (sum(a for a,b,c in w),sum(b for a,b,c in w)if t[0]=='&'else max(b for a,b,c in w),
+            (len(w)-1 if t[0]=='|'else 0)+sum(c for a,b,c in w))
+def query(p,env,limit=2500):
+    s=z3.Solver()
+    s.set(timeout=limit,random_seed=0)
+    s.add(p)
+    ans=s.check()
+    if ans==z3.unknown:return 'unknown',{}
+    if ans==z3.unsat:return 'unsat',{}
+    # Canonical witnesses on free variables. Missing inputs are treated as false.
+    m=s.model()
+    return 'sat',{k:z3.is_true(m[v])for k,v in sorted(env.items())if m[v]is not None}
+def optimize(n,cond,opt):
+    raw=body(n,cond)
+    direct=F.normalize(raw)
+    options=[('direct',direct)]
+    if 'factor'in opt['passes']:options.append(('factor',F.simplify(direct)))
+    if 'absorb'in opt['passes']:
+        try:options.append(('absorb',F.simplify(F.expand(direct))))
+        except OverflowError:pass
+    names=sorted(F.names(raw)|F.names(parse(cond.get('intent',cond['expr']))))
+    env={k:z3.Bool(k)for k in names}
+    expected=body(n,dict(cond,expr=cond.get('intent',cond['expr'])))
+    seen=set();rows=[];valid=[]
+    for passname,t in options[:opt['budget']]:
+        key=digest(t)
+        if key in seen:continue
+        seen.add(key)
+        ok,ex=query(formal.expr(t,env)!=formal.expr(expected,env),env)
+        score=width(t)
+        rec=dict(function=n,step=passname,digest=key,contacts=score[0],max_series=score[1],splits=score[2],
+                 eligible=ok=='unsat',counterexample=ex,solver=ok,chosen=False)
+        if rec['eligible']:
+            order=opt['objectives']
+            minimize_delay='delay'in order and ('count'not in order or order.index('delay')<order.index('count'))
+            rank=(score[1],score[0],score[2])if minimize_delay else score
+            valid.append((rank,digest([key,opt['seed']]),t,rec))
+        rows.append(rec)
+    if not valid:
+        return direct,rows,False
+    _,_,winner,r=min(valid,key=lambda e:(e[0],e[1]))
+    r['chosen']=True
+    return winner,rows,True
+def stage(net,signal,start,end,t,paths,leg):
+    if t[0]in('no','nc'):
+        paths.append(dict(id=signal+'.'+leg+str(len(paths)+1),output=signal,branch=leg,drive=t[1],kind=t[0],left=start,right=end))
+        return
+    here=start
+    for j,k in enumerate(t[1:]):
+        if t[0]=='&':
+            count=net[signal];net[signal]+=1
+            right='P.'+signal+'.'+str(count)if j!=len(t)-2 else end
+            stage(net,signal,here,right,k,paths,leg);here=right
+        else:stage(net,signal,start,end,k,paths,leg)
+def traverses(closed,origin,end):
+    seen={origin}
+    while True:
+        tmp=seen|{b for a,b in closed if a in seen}|{a for a,b in closed if b in seen}
+        if end in tmp:return True
+        if tmp==seen:return False
+        seen=tmp
+def closed(q,x):
+    return [(e['left'],e['right'])for e in q if bool(x[e['drive']])==(e['kind']=='no')]
+def exhaustive(n,branch,items,start,end,expected):
+    names=sorted(F.names(expected)|{e['drive']for e in items})
+    ensure(len(names)<=14,'Разделите перегруженную независимыми условиями функцию '+n)
+    count=0;on=0;bad=0;sample=None;bitmap=bytearray()
+    for vals in product((False,True),repeat=len(names)):
+        ctx=dict(zip(names,vals));want=F.ref(expected,ctx)
+        got=traverses(closed(items,ctx),start,end);on+=int(got);count+=1
+        bitmap.append(int(got))
+        if want!=got:
+            bad+=1
+            if sample==None:sample=dict(inputs=ctx,expected=want,actual=got)
+    return dict(name=n,branch=branch,inputs=names,rows=count,active=on,failed=bad,counterexample=sample,
+                bitmap=bytes(bitmap).hex(),passed=not bad)
+def alloc_stock():
+    stock=[]
+    for p in library.DEFAULTS:
+        if p['code'] not in ('P1','P2','P4','G6'):continue
+        stock.append(dict(code=p['code'],article=p['article'],voltage=24,groups=p['groups'],coil=p['coil'],
+            mm=p['mm'],ma=p['ma_typ'],make=p['operate_typ_ms'],release=p['release_typ_ms'],basis='каталог MY E3 · проверка модели'))
+    for c in pool():
+        if c.get('kind')!='RELAY' or not c.get('groups'):continue
+        vals=specs(c)
+        if vals.get('nominal')==240 and vals.get('coil_i') and 'umin'in vals and 'umax'in vals:
+            stock.append(dict(code=c['id'],article=c['article'],voltage=240,groups=c['groups'],coil=None,
+                   mm=vals.get('width'),ma=vals.get('coil_i'),make=None,release=None,minimum=vals['umin'],
+                   maximum=vals['umax'],basis='карточка кандидата · паспортное подтверждение и динамика открыты'))
+    return stock
+def allocate(model,points,owners):
+    opt=model['settings'];catalog=alloc_stock()
+    uses=defaultdict(list);setup=[];decision=[]
+    for r in points:uses[r['drive']].append(r)
+    for name,all_rows in sorted(uses.items()):
+        source=owners[name]
+        dest=defaultdict(list)
+        for t in all_rows:
+            q=model['logic'][t['output']]
+            family=q.get('supply',q['domain'])
+            key=(family,q.get('group','normal'))if q.get('critical')else(family,'general')
+            dest[key].append(t)
+        for (domain,safe),rows in sorted(dest.items()):
+            v=source.get('domain','DRY')
+            volts=VOLTAGES[v];isolator=False
+            if v=='DRY':
+                v=model['logic'][rows[0]['output']]['domain']
+                volts=VOLTAGES[v];isolator=True
+            # Contact state and manufacturer logical pin labels are assigned once per physical group.
+            choices=[]
+            for cand in catalog:
+                if opt['catalog'] and cand['code'] not in opt['catalog']:continue
+                if volts==24 and cand['voltage']!=24:continue
+                if volts in (220,240)and not (cand.get('minimum',1e6)<=volts<=cand.get('maximum',-1)):continue
+                if volts not in (24,220,240):continue
+                if not all(g[1]and g[2] for g in cand['groups']):continue
+                if cand.get('minimum',0)>volts or cand.get('maximum',1000)<volts:continue
+                size=len(cand['groups'])
+                qty=-(-len(rows)//size)
+                use=qty*cand['ma'];wd=None if cand['mm']==None else qty*cand['mm']
+                scores={'count':qty,'power':use,'width':wd if wd else 1e5,'cost':0,'delay':cand['make']or 1e4,'verified':int(wd is None),'isolation':0}
+                score=tuple(scores[k]for k in opt['objectives'])
+                choices.append((score,cand['code'],cand,qty))
+            choice=min(choices,key=lambda a:(a[0],a[1])) if choices else None
+            if choice:
+                _,_,c,n=choice;cap=len(c['groups'])
+            else:
+                c=dict(code=None,article=None,groups=[],coil=None,ma=None,mm=None,make=None,release=None,basis='Функциональный контакт, исполнение не подтверждено')
+                cap=1;n=len(rows)
+            decision.append(dict(signal=name,area=domain,family=safe,choices=[dict(code=y[1],qty=y[3],chosen=y[1]==c['code'],score=list(y[0]))for y in choices],needed=len(rows),supply=v))
+            for j in range(n):
+                uid='K.'+name+'.'+str(len(setup)+1)
+                batch=rows[cap*j:cap*(j+1)]
+                for k,r in enumerate(batch):
+                    pair=[]
+                    if c['groups']:
+                        q=c['groups'][k]
+                        pair=[q[0],q[1]if r['kind']=='nc'else q[2]]
+                        ensure(None not in pair,'Группа не обеспечивает требуемую полярность')
+                    r.update(owner=uid,slot=k+1,pins=pair,article=c['article'])
+                setup.append(dict(id=uid,driver=name,source=source['title'],supply=v,target_domain=domain,
+                     category='interface'if isolator else 'relay',group=safe,article=c['article'],candidate=c['code'],coil=c['coil'],
+                     pins=[x['id']for x in batch],assigned=len(batch),capacity=cap if choice else None,ma=c['ma'],
+                     mm=c['mm'],make=c['make'],release=c['release'],basis=c['basis'],refs=source['refs']))
+    ensure(len(points)==len(set((e['owner'],e['slot'])for e in points)),'Контактная группа использована повторно')
+    return setup,decision
+def control(model):
+    items=[];loads=[];choices=[];proof=[];count=Counter();trans=[];origins=[]
+    for n in model['order']:
+        q=model['logic'][n];t,options,match=optimize(n,q,model['settings'])
+        choices.extend(options)
+        domain=q['domain']
+        positive=rail(q);end='A.'+n
+        origin=positive+'.L'
+        paths=[];stage(count,n,origin,end,t,paths,'SET')
+        proof.append(exhaustive(n,'set',paths,origin,end,body(n,dict(q,expr=q.get('intent',q['expr'])))))
+        items.extend(paths)
+        role=q.get('behavior','comb')
+        if role!='comb':
+            trans.append(dict(signal=n,kind=role,timeout=q.get('delay_ms'),reset=q.get('reset'),continuous=True,priority='сброс'))
+        if 'reset' in q:
+            r=parse(q['reset']);path=[];stage(count,n,origin,'RESET.'+n,F.normalize(r),path,'RESET')
+            items.extend(path);proof.append(exhaustive(n,'reset',path,origin,'RESET.'+n,r))
+        loads.append(dict(signal=n,title=q['title'],role=q['role'],behavior=role,domain=domain,supply=positive,
+                    first=origin,left=end,right=positive+'.N',load_ma=q.get('load_ma'),matched=match,
+                    target=q.get('target'),strategy=q.get('strategy'),refs=q['refs']))
+        if q.get('target'):
+            target=q['target']
+            ensure(target in model['duties'] or target in model['external'],'Не определён получатель '+target)
+            origins.append(dict(sender=n,receiver=target,role=q.get('strategy',q['role']),kind='functional',title=q['title']))
+    owners={**model['inputs'],**model['logic']}
+    setup,selection=allocate(model,items,owners)
+    return dict(choices=choices,contacts=items,receivers=loads,relays=setup,assignments=selection,local=proof,dynamics=trans,actions=origins)
+def rail(q):return 'CONTROL.'+q.get('supply',q['domain'])
+def constraints(model,ctrl):
+    # Timed/latching outputs are unconstrained state variables with immediate reset unless a stable-state property is requested.
+    results=[]
+    for mode in ('instant','steady'):
+        inputs={k:z3.Bool(k)for k in sorted(model['inputs'])}
+        values=dict(inputs)
+        for n in model['order']:
+            q=model['logic'][n]
+            y=formal.expr(body(n,q),values)
+            behavior=q.get('behavior','comb')
+            if behavior in ('latch','hold','edge','watchdog','qualify') or (mode=='instant'and behavior!='comb'):
+                state=z3.Bool('HISTORY_'+n);inputs['@'+n]=state
+                if behavior in ('ton','qualify'):y=z3.And(y,state)
+                elif behavior=='tof':y=z3.Or(y,state)
+                elif behavior=='edge':y=z3.And(y,state)
+                elif behavior=='watchdog':y=z3.And(y,state)
+                else:y=z3.Or(y,state)
+                if q.get('reset'):y=z3.And(y,z3.Not(formal.expr(parse(q['reset']),values)))
+                if q.get('supply'):y=z3.And(y,values[q['supply']])
+            values[n]=y
+        for pid,t in sorted(model['properties'].items()):
+            if t.get('mode','instant')!=mode:continue
+            a=formal.expr(parse(t['given']),values)
+            b=formal.expr(parse(t['must']),values)
+            ok,ex=query(z3.And(a,z3.Not(b)),inputs)
+            valid,_=query(a,inputs)
+            results.append(dict(id=pid,title=t['title'],refs=t['refs'],mode=mode,feasible=valid,broken=ok,
+                      counterexample=ex if ok!='unsat'else {},passed=ok=='unsat'and valid=='sat',scope=t.get('open')))
+    return results

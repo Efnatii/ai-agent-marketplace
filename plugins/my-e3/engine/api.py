@@ -93,6 +93,20 @@ add('report','Сохранить автономный HTML. revision откры�
     {**CIRCUIT,'revision':INT,'references':enum('common','local','off')},['name'],True)
 
 
+# P0 / modules / aggregate. There is intentionally no tool accepting a netlist.
+PIN=obj({'name':NAME,'revision':INT,'fingerprint':STR},('name','revision','fingerprint'))
+add('panel_register','Зарегистрировать неизменяемые основания P0 по одному листу. Без электрических соединений.',
+    dict(**BASE,source=MAP,records=LIST,criteria=dict(type='array',items=MAP,minItems=0)),('name','source','records','criteria'),True)
+add('panel_module','Сохранить функциональные условия модуля и формулы со ссылками на P0. Входы проверяются по белому списку.',
+    dict(**BASE,register=PIN,module=MAP),('name','register','module'),True)
+add('panel_assemble','Зафиксировать версии функциональных модулей и их общее основание. Выходная сеть здесь не передаётся.',
+    dict(**BASE,parents=dict(type='array',items=PIN,minItems=1,maxItems=128),settings=MAP),('name','parents','settings'),True)
+add('panel_propose','Новая редакция формул или политики поиска. Требуется указать предыдущее основание и подтверждение области.',
+    dict(**EXTRA,logic=MAP,settings=MAP,parents=dict(type='array',items=PIN,minItems=1,maxItems=128),impact=STR),('name','parent','note','impact'),True)
+add('panel_read','Результат сохранённой сборки с подписью и проверкой целостности по стадии.',
+    dict(**RUN,section=STR,**PAGE),('name','section'))
+add('panel_test','Изолированное моделирование последовательности внешних событий без изменения схемы.',
+    dict(**RUN,scenario=MAP),('name','scenario'))
 def validate(obj,s,depth=0):
     ensure(depth<=20,'Слишком много вложений')
     kind=s['type']
@@ -123,7 +137,7 @@ def diagnose():
     return dict(version=VERSION,references=atlas.catalog(),format=FORMAT,ready=setup_engine.ready(),runtime=str(setup_engine.target()),
                 packages=setup_engine.versions(),required=setup_engine.EXPECTED,python=sys.version.split()[0],
                 setup=str(ROOT/'setup_engine.py'),directory=str(home()),platform='Windows x64 · Python 3.12',
-                limits='24 В DC, 8 входов, 16 выходов. Дискретные контакты, гистерезис, таймеры. '
+                limits='Компактная модель 24 В DC до 8 входов. Многомодульный проект panel использует отдельный профиль. '
                        'Исследовательские расчёты, без допуска в производство.')
 
 
@@ -235,7 +249,9 @@ def call(tool,args):
         return dict(library.describe(),references=atlas.catalog(),interfaces=interface_catalog())
     ensure(setup_engine.ready(),'Нужна среда MY E3. Для установки выполните py -3.12 -I "'+
            str(ROOT/'setup_engine.py')+'" --install, затем вызовите doctor.')
-    from . import access,build,projects,legacy
+    from . import access,build,projects,legacy,panel
+    if key.startswith('panel_') or ('name' in args and key not in ('create','migrate') and panel.handles(args['name'])):
+        return panel.route(key,args)
     if key=='report':
         from .report import render
         return render(**args)

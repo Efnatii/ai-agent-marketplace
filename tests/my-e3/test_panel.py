@@ -1,0 +1,108 @@
+"""Synthetic mixed panel. Exercises the actual stdio server without private project data."""
+from hashlib import sha256
+from pathlib import Path
+import base64
+import gzip
+import json
+import re
+import test_mcp
+
+
+def source():
+    text = 'Два трёхфазных источника, раздельное и совместное питание секций.'
+    spec = dict(file='example.txt', sha256=sha256(text.encode()).hexdigest(),
+                edition='demo-1', sheet='Design', date='2026-01-01')
+    row = dict(row=2, id='R01', text=text, rest='', area='Electrical', lead='',
+               mode='input', source='example.txt', locator='1', scope='direct',
+               groups=['POWER'], reason='Граница ввода')
+    return dict(name='Specification', source=spec, records=[row], criteria=[])
+
+
+def function(key, zone, tie=False):
+    duty = {'id':key, 'class':'tie' if tie else 'entry', 'title':key,
+            'domain':'AC415', 'zone':zone, 'phase':'3L', 'poles':4,
+            'tag':'CB'+key, 'amps':63, 'trip':50, 'curve':'C', 'refs':['R01']}
+    if tie:
+        duty.update(fast=True, separate=True)
+    return dict(id=key, title=key, applies=['R01'], duties=[duty])
+
+
+class PanelProtocol(test_mcp.Protocol):
+    # Inherit transport helpers only. The parent tests are already collected.
+    test_mcp_guardrails_and_reoptimize = None
+    test_background_finishes_without_any_more_messages = None
+    test_background_search_and_timed_replay = None
+
+    def pin(self, name):
+        r = self.tool('inspect', name=name)
+        return {k:r[k] for k in ('name', 'revision', 'fingerprint')}
+
+    def register(self):
+        self.setup_check()
+        self.tool('panel_register', **source())
+        return self.pin('Specification')
+
+    def test_pin_and_graph_guard(self):
+        ref = self.register()
+        base = function('LEFT', 'A')
+        for wrong in [dict(graph=[]), dict(nets=[]), dict(contacts=[]),
+                      dict(applies=['ABSENT']), dict(duties=[dict(base['duties'][0], left='x')]),
+                      dict(duties=[dict(base['duties'][0], trip=64)])]:
+            self.tool('panel_module', err=True, name='Bad', register=ref, module={**base, **wrong})
+        self.tool('panel_module', err=True, name='Bad', register=dict(ref, fingerprint='0'*64), module=base)
+        self.tool('panel_module', name='Left', register=ref, module=base)
+        pin = self.pin('Left')
+        self.tool('panel_assemble', err=True, name='Twice', parents=[pin, pin], settings={})
+        self.tool('panel_assemble', err=True, name='Override', parents=[pin], settings={'network':[]})
+
+    def test_no_external_supply(self):
+        ref = self.register()
+        modules = [function('LEFT','A'), function('RIGHT','B'), function('JOIN','A',True)]
+        parents = []
+        for module in modules:
+            name = 'Feed '+module['id']
+            self.tool('panel_module', name=name, register=ref, module=module)
+            parents.append(self.pin(name))
+        self.project('panel_assemble', parents=parents, settings={})
+        build = self.project('compile')
+        self.assertTrue(build['summary']['passed'])
+        self.assertFalse(build['summary']['manufacturing'])
+        self.assertEqual(build['summary']['flow']['sources'], {'ok':12,'total':12})
+        net = self.project('panel_read', section='network', build_id=build['build'])['data']
+        arcs = [a for a in net['arcs'] if a['service']=='JOIN']
+        self.assertEqual(len(arcs),8)
+        self.assertEqual({x['kind'] for x in arcs}, {'breaker','contactor'})
+        self.assertEqual(len({x['id'] for x in arcs}),8)
+        for q in [a for a in arcs if a['kind']=='breaker']:
+            fast = [a for a in arcs if a['kind']=='contactor' and a['left']==q['right']]
+            self.assertEqual(len(fast),1)
+            self.assertEqual(q['pole'],fast[0]['pole'])
+        self.project('panel_propose', err=True, parent=1, note='forbidden', impact='x', graph={})
+        self.assertEqual(self.project('inspect')['revision'],1)
+        verified = self.project('verify', build_id=build['build'])
+        self.assertTrue(verified['current'] and verified['replay'])
+        self.assertFalse(verified['stage_diff'])
+        report = self.project('report', build_id=build['build'])
+        raw = Path(report['path']).read_bytes()
+        self.assertEqual(sha256(raw).hexdigest(), report['sha256'])
+        data = re.search(r'<script [^>]*id="model"[^>]*>([^<]+)</script>',raw.decode())
+        self.assertIsNotNone(data)
+        model = json.loads(gzip.decompress(base64.b64decode(data[1])))
+        self.assertEqual(model['identity'], build['identity'])
+        self.assertEqual(model['data']['network'], net)
+        self.assertEqual(len(model['parents']),len(parents))
+        self.assertFalse(model['summary']['release']['physical_approval'])
+
+
+class SupplyEnvelopes(test_mcp.LocalCase):
+    def test_interior_maximum_and_breakpoints(self):
+        import numpy as np
+        from engine.panel_electric import Power
+        model = object.__new__(Power)
+        # ||5 - u - 1/u|| peaks at u=1, so an endpoint-only check fails.
+        def sample(t):
+            return np.array([[5-t-1/t, 0., 0.],[3.-abs(t-.96), 0., 0.]])
+        peak, at, _ = model.envelopes(.89, 1.08, None, sample=sample, pivots=[.96,.96,1.025])
+        np.testing.assert_allclose(peak,[3.,3.],atol=1e-8)
+        np.testing.assert_allclose(at,[1.,.96],atol=1e-7)
+        self.assertGreater(peak[0],max(sample(.89)[0,0],sample(1.08)[0,0]))
