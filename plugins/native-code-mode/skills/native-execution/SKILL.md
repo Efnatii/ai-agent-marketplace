@@ -17,7 +17,7 @@ description: >-
 - Готовый `op` первым. Дубли и сверка строк → [table.check и table.diff](../native-compare/SKILL.md). Простой вызов сразу. Для метода и первого импорта → `op:"help", inputs:{query:"задача"}`.
 - Проверь импорт, версию и `proposal`. С разрешения [установи](../native-install/SKILL.md) через `catalog.manager`. Метаданные не исполняй.
 - Один поиск `inputs:{queries:["Проверить скрипт PowerShell",{query:"диапазон версий",language:"typescript",project:true}]}`. Сверь `results[i]`.
-- К `selection.launch` добавь `title` и `inputs` или `code`. `project` — путь или `true`. [Поиск](../native-find/SKILL.md).
+- К `selection.launch` добавь `title` и `inputs` или `code`. `project` — путь или `true`. Для Python сохрани `selection.launch.interpreter`, включая `.runtime/python`. [Поиск](../native-find/SKILL.md).
 - Укажи файл или признак (`fn main() { println!("ok"); }`). Проверь путь через `selection.preflight` с `title`.
 
 ## Среды и повтор

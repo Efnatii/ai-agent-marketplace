@@ -6,6 +6,8 @@ sys.dont_write_bytecode=True
 from local_host import local_host,pack,MODEL
 from roundtrip import result
 root=Path(__file__).resolve().parents[1]
+release=json.loads((root/'plugins/native-code-mode/plugin.json').read_bytes())['version']
+assert release.startswith('1.0.') and release[4:].isdecimal()
 sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
 plan={"expected":["table.diff","document.read","engineering.check","recipe.search","values","stream","doctor","language","language","document.diff","edit","job_ids","script_path"],"alsoValid":[[],[],["table.check"],["recipe.resume","recipe.plan"],["save_as","load_values"],["job_id","offset"],[],[],[],[],[],[],["language"]],"prompts":["сравнить две таблицы Excel изменения по ключу артикул","прочитать страницы pdf извлечь текст документа","проверить полноту ведомости сверить позиции и единицы","найти проверенный рецепт продолжить расчёт","сохранить данные передать из Python в Node.js","дочитать вывод фонового запуска","проверить установленные интерпретаторы","PowerShell Get-Content","выполнить TypeScript в Bun","сравнить изменения двух редакций документа","изменить строки кода ячейки","фоновая задача ожидание нескольких запусков","интерпретатор Python запустить скрипт","native_js js language python powershell bun code script_path"]}
 header="""if(typeof tools.tool_search==='function'){
@@ -59,7 +61,7 @@ text(JSON.stringify({count:ALL_TOOLS.length,entry:found.length,available:typeof 
    return {v:value.version,field:value.field?.name??null,actions:Object.keys(value.operations??{})};
  })));""",len(queries))
   assert len(calls)==len(queries)and sorted(queries)==sorted(x['inputs']['query'] for x in calls)
-  assert all(v.get('v')=='1.0.48'for v in res)and len(res)==len(queries)
+  assert all(v.get('v')==release for v in res)and len(res)==len(queries)
   out['choices'].extend(res)
  for ix,v in enumerate(out['choices']):
   names=([v['field']]if v['field']else[])+v['actions']
@@ -79,7 +81,7 @@ text(JSON.stringify({count:ALL_TOOLS.length,entry:found.length,available:typeof 
     return {version:v.version,choice:v.route||v.hostTool||v.field?.name||Object.keys(v.operations)[0]};
   })));""",len(questions))
   assert sorted(questions)==sorted(x['inputs']['query'] for x in requests)
-  assert [x['choice']for x in result25]==[x[0]for x in subset]and all(x['version']=='1.0.48' for x in result25),result25
+  assert [x['choice']for x in result25]==[x[0]for x in subset]and all(x['version']==release for x in result25),result25
   out['boundary'].extend(result25)
  # Same inputs as the observed failures. Selection alone must never execute a suggestion.
  disputed=[["document.read","Прочитай из текущей папки документ sample.xlsx, извлеки его содержимое для анализа."],["table.diff","Сравни два списка по ключу item и найди изменения количества. До [{\"item\":\"QF1\",\"qty\":0},{\"item\":\"KM2\",\"qty\":3}]. После [{\"item\":\"KM2\",\"qty\":3},{\"item\":\"QF1\",\"qty\":4}]."],["recipe.search","Найди сохранённый рецепт по фразе «сумму ведомости». Ничего не запускай."],["table.check","Проверь как таблицу [{\"item\":\"QF1\",\"qty\":0},{\"item\":\"KM2\",\"qty\":0}]. Нужно две строки, уникальные item и контрольная сумма qty равна нулю. Ноль допустим."],["catalog","Поищи среди установленных библиотек по запросу «OCR». Пока ничего не устанавливай."],["profile","Покажи статистику времени и расхода вызовов нынешнего подключения."]]
@@ -96,7 +98,7 @@ text(JSON.stringify({count:ALL_TOOLS.length,entry:found.length,available:typeof 
   })));""",len(inputs))
   assert len(requests)==len(inputs)and all(u.get('op')=='help' for u in requests)
   assert sorted(inputs)==sorted(u['inputs']['query']for u in requests)
-  assert all(u['v']=='1.0.48'for u in actual)and [u['first']for u in actual]==[u[0]for u in subset],actual
+  assert all(u['v']==release for u in actual)and [u['first']for u in actual]==[u[0]for u in subset],actual
   out['workbench'].extend(actual)
  # Use known inputs with a fixed allowlist. The helper only selects the route.
  ps="Get-Content -Encoding UTF8 -LiteralPath '"+str(skill).replace("'","''")+"' -TotalCount 2"
@@ -125,11 +127,11 @@ text(JSON.stringify({count:ALL_TOOLS.length,entry:found.length,available:typeof 
  return out
 def main(label):
  import installed_server
- assert label in ('local148','remote148','field148','clean148','ship148','ready148','accept148','stable148')
+ assert label in {part+'1'+release[4:] for part in ('local','remote','field','clean','ship','ready','accept','stable')}
  temp=root/'work'/('mp-'+label)
  home=temp/'codex'
  assert not(home/'auth.json').exists()
- skill=home/'plugins/cache/efnatii-ai-agent-marketplace/native-code-mode/1.0.48/skills/native-execution/SKILL.md'
+ skill=home/'plugins/cache/efnatii-ai-agent-marketplace/native-code-mode'/release/'skills/native-execution/SKILL.md'
  cli=installed_server.install.prepare.resolve_tools()/'codex.exe'
  output=root/'evidence'/('routes-'+label+'.json')
  assert not output.exists()

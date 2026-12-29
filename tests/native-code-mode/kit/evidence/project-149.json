@@ -1,0 +1,245 @@
+{
+ "inventory": "dc6da81dab61e370502686f8c0710f64bf8628c0626844b6c269f6d6e9710c43",
+ "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+ "test": "56393f313e6c3a110b81aafb11bf5e1a60c97b93a8a92b4e4d9172a9aaa398fa",
+ "log": "d635e3a4d9283277bd9d813491534ffd6b1a8cf3559121e2db88cee977518fbf",
+ "model": false,
+ "unchanged": true,
+ "choices": [
+  "bpy",
+  "bpy",
+  "bpy",
+  "bpy",
+  "bpy",
+  "bpy",
+  "powershell",
+  "table.diff",
+  "script_path",
+  null,
+  "node",
+  null
+ ],
+ "privatePython": "3.13.12",
+ "module": "5.3.1",
+ "underProject": true,
+ "states": [
+  [
+   [
+    "running",
+    false,
+    null
+   ],
+   [
+    "running",
+    false,
+    null
+   ],
+   [
+    "finished",
+    false,
+    null
+   ]
+  ],
+  [
+   [
+    "running",
+    false,
+    null
+   ],
+   [
+    "running",
+    false,
+    null
+   ],
+   [
+    "completed",
+    false,
+    0
+   ]
+  ],
+  [
+   [
+    "running",
+    false,
+    null
+   ],
+   [
+    "running",
+    false,
+    null
+   ],
+   [
+    "finished",
+    false,
+    null
+   ]
+  ],
+  [
+   [
+    "finished",
+    false,
+    null
+   ]
+  ],
+  [
+   [
+    "finished",
+    false,
+    null
+   ]
+  ],
+  [
+   [
+    "finished",
+    false,
+    null
+   ]
+  ]
+ ],
+ "views": [
+  {
+   "format": "report",
+   "phase": 0,
+   "waiting": false,
+   "title": "Собираю персонажа и проверяю портрет в Cycles",
+   "file": "build.py",
+   "runtime": "Python",
+   "arguments": 6,
+   "literal": false,
+   "sourceKind": "content",
+   "sourceBytes": 486
+  },
+  {
+   "format": "report",
+   "phase": 1,
+   "waiting": true,
+   "title": "Ожидание 1 · Собираю персонажа и проверяю портрет в Cycles",
+   "file": "build.py",
+   "runtime": "Python",
+   "arguments": 6,
+   "literal": false,
+   "sourceKind": "meta",
+   "sourceBytes": 175
+  },
+  {
+   "format": "report",
+   "phase": 2,
+   "waiting": true,
+   "title": "Итог · Собираю персонажа и проверяю портрет в Cycles",
+   "file": "build.py",
+   "runtime": "Python",
+   "arguments": 6,
+   "literal": false,
+   "sourceKind": "meta",
+   "sourceBytes": 175
+  },
+  {
+   "format": "raw",
+   "phase": 0,
+   "waiting": false,
+   "title": "Собираю персонажа и проверяю портрет в Cycles",
+   "file": "build.py",
+   "runtime": "Python",
+   "arguments": 6,
+   "literal": false,
+   "sourceKind": "raw",
+   "sourceBytes": 175
+  },
+  {
+   "format": "raw",
+   "phase": 1,
+   "waiting": true,
+   "title": "Ожидание 1 · Собираю персонажа и проверяю портрет в Cycles",
+   "file": "build.py",
+   "runtime": "Python",
+   "arguments": 6,
+   "literal": false,
+   "sourceKind": "raw",
+   "sourceBytes": 175
+  },
+  {
+   "format": "raw",
+   "phase": 2,
+   "waiting": true,
+   "title": "Итог · Собираю персонажа и проверяю портрет в Cycles",
+   "file": "build.py",
+   "runtime": "Python",
+   "arguments": 6,
+   "literal": false,
+   "sourceKind": "raw",
+   "sourceBytes": 175
+  },
+  {
+   "format": "raw_view",
+   "phase": 0,
+   "waiting": false,
+   "title": "Собираю персонажа и проверяю портрет в Cycles",
+   "file": "build.py",
+   "runtime": "Python",
+   "arguments": 6,
+   "literal": true,
+   "sourceKind": "content",
+   "sourceBytes": 208
+  },
+  {
+   "format": "raw_view",
+   "phase": 1,
+   "waiting": true,
+   "title": "Ожидание 1 · Собираю персонажа и проверяю портрет в Cycles",
+   "file": "build.py",
+   "runtime": "Python",
+   "arguments": 6,
+   "literal": false,
+   "sourceKind": "meta",
+   "sourceBytes": 175
+  },
+  {
+   "format": "raw_view",
+   "phase": 2,
+   "waiting": true,
+   "title": "Итог · Собираю персонажа и проверяю портрет в Cycles",
+   "file": "build.py",
+   "runtime": "Python",
+   "arguments": 6,
+   "literal": true,
+   "sourceKind": "content",
+   "sourceBytes": 208
+  },
+  {
+   "format": "report",
+   "phase": 0,
+   "waiting": false,
+   "title": "Собираю персонажа и проверяю портрет в Cycles",
+   "file": "sample.mjs",
+   "runtime": "Node.js",
+   "arguments": 6,
+   "literal": false,
+   "sourceKind": "content",
+   "sourceBytes": 523
+  },
+  {
+   "format": "report",
+   "phase": 0,
+   "waiting": false,
+   "title": "Собираю персонажа и проверяю портрет в Cycles",
+   "file": "sample.ts",
+   "runtime": "Bun",
+   "arguments": 6,
+   "literal": false,
+   "sourceKind": "content",
+   "sourceBytes": 435
+  },
+  {
+   "format": "report",
+   "phase": 0,
+   "waiting": false,
+   "title": "Собираю персонажа и проверяю портрет в Cycles",
+   "file": "sample.ps1",
+   "runtime": "PowerShell",
+   "arguments": 6,
+   "literal": false,
+   "sourceKind": "content",
+   "sourceBytes": 384
+  }
+ ]
+}

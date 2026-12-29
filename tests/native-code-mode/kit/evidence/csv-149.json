@@ -1,0 +1,1887 @@
+{
+  "inventory": "dc6da81dab61e370502686f8c0710f64bf8628c0626844b6c269f6d6e9710c43",
+  "prior": "ccb3a386d5577743ee05963b3b3adf009c65aa073c6f5847d99fb6b4d05e9da4",
+  "files": {
+    "check.csv": "3597ea5081221ee8fb24a4327dc120e13638c5f04a06e7a3beccb9b90ba18f40",
+    "v10.csv": "d06bb2ea985754d34f78317432031a1830f1e6ab3cd671183ed85473b595bcee",
+    "v11.csv": "32a86253550b90874ce8660dc0170735bc72125777ee524ba015b67c7302a788"
+  },
+  "counts": [
+    393,
+    391,
+    391
+  ],
+  "referenceResult": {
+    "duplicates": {
+      "K-11071": [
+        79,
+        651
+      ],
+      "K-14794": [
+        472,
+        200
+      ]
+    },
+    "added": {
+      "K-68204": 507
+    },
+    "removed": {
+      "K-16222": 180
+    },
+    "changes": {
+      "K-11003": [
+        3,
+        54
+      ],
+      "K-12754": [
+        344,
+        911
+      ],
+      "K-17259": [
+        127,
+        0
+      ]
+    }
+  },
+  "records": {
+    "reference": {
+      "source": "e4defd28b2c858a90dcccca43b27e060537b76c74391b5c276eacf7c6b677150",
+      "checked": {
+        "direct": 24,
+        "code": 24,
+        "native": 24,
+        "tables": 24
+      },
+      "stats": {
+        "direct": {
+          "median": 234.129,
+          "p90": 315.417,
+          "calls": 1.0,
+          "argBytes": 1830.0,
+          "outBytes": 205.0
+        },
+        "code": {
+          "median": 234.774,
+          "p90": 287.108,
+          "calls": 1.0,
+          "argBytes": 1939.0,
+          "outBytes": 219.0
+        },
+        "native": {
+          "median": 252.418,
+          "p90": 359.781,
+          "calls": 1.0,
+          "argBytes": 2014.0,
+          "outBytes": 219.0
+        },
+        "tables": {
+          "median": 247.892,
+          "p90": 320.845,
+          "calls": 2.0,
+          "argBytes": 1656.0,
+          "outBytes": 219.0
+        }
+      },
+      "comparisons": [
+        {
+          "base": "direct",
+          "target": "code",
+          "improvement": -0.28,
+          "ci95": [
+            -12.07,
+            7.67
+          ],
+          "p90Change": -8.98
+        },
+        {
+          "base": "direct",
+          "target": "native",
+          "improvement": -7.81,
+          "ci95": [
+            -26.38,
+            4.15
+          ],
+          "p90Change": 14.07
+        },
+        {
+          "base": "direct",
+          "target": "tables",
+          "improvement": -5.88,
+          "ci95": [
+            -19.29,
+            3.37
+          ],
+          "p90Change": 1.72
+        },
+        {
+          "base": "code",
+          "target": "native",
+          "improvement": -7.51,
+          "ci95": [
+            -23.8,
+            2.29
+          ],
+          "p90Change": 25.31
+        },
+        {
+          "base": "code",
+          "target": "tables",
+          "improvement": -5.59,
+          "ci95": [
+            -19.14,
+            4.19
+          ],
+          "p90Change": 11.75
+        },
+        {
+          "base": "native",
+          "target": "tables",
+          "improvement": 1.79,
+          "ci95": [
+            -12.67,
+            12.22
+          ],
+          "p90Change": -10.82
+        }
+      ],
+      "rows": [
+        {
+          "order": [
+            "direct",
+            "tables",
+            "code",
+            "native"
+          ],
+          "stats": {
+            "direct": {
+              "ms": 301.585,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "tables": {
+              "ms": 370.401,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "code": {
+              "ms": 270.043,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "native": {
+              "ms": 304.155,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "code",
+            "tables",
+            "native",
+            "direct"
+          ],
+          "stats": {
+            "code": {
+              "ms": 256.819,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "tables": {
+              "ms": 292.426,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "native": {
+              "ms": 324.353,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 292.775,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            }
+          }
+        },
+        {
+          "order": [
+            "tables",
+            "direct",
+            "code",
+            "native"
+          ],
+          "stats": {
+            "tables": {
+              "ms": 297.969,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 318.289,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "code": {
+              "ms": 257.856,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "native": {
+              "ms": 252.675,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "direct",
+            "tables",
+            "code"
+          ],
+          "stats": {
+            "native": {
+              "ms": 308.499,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 295.305,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "tables": {
+              "ms": 308.322,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "code": {
+              "ms": 272.29,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "native",
+            "code",
+            "tables"
+          ],
+          "stats": {
+            "direct": {
+              "ms": 264.575,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "native": {
+              "ms": 283.738,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "code": {
+              "ms": 265.938,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "tables": {
+              "ms": 309.194,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "tables",
+            "code",
+            "native",
+            "direct"
+          ],
+          "stats": {
+            "tables": {
+              "ms": 415.275,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "code": {
+              "ms": 267.257,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "native": {
+              "ms": 272.978,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 255.923,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            }
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "code",
+            "native",
+            "tables"
+          ],
+          "stats": {
+            "direct": {
+              "ms": 352.272,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "code": {
+              "ms": 317.536,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "native": {
+              "ms": 240.942,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "tables": {
+              "ms": 247.189,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "code",
+            "direct",
+            "native",
+            "tables"
+          ],
+          "stats": {
+            "code": {
+              "ms": 236.023,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 235.775,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "native": {
+              "ms": 237.032,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "tables": {
+              "ms": 300.84,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "code",
+            "tables",
+            "native"
+          ],
+          "stats": {
+            "direct": {
+              "ms": 196.548,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "code": {
+              "ms": 194.161,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "tables": {
+              "ms": 243.48,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "native": {
+              "ms": 241.835,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "tables",
+            "direct",
+            "code"
+          ],
+          "stats": {
+            "native": {
+              "ms": 225.813,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "tables": {
+              "ms": 227.884,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 232.483,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "code": {
+              "ms": 200.648,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "tables",
+            "native",
+            "code",
+            "direct"
+          ],
+          "stats": {
+            "tables": {
+              "ms": 218.142,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "native": {
+              "ms": 228.486,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "code": {
+              "ms": 227.729,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 209.197,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            }
+          }
+        },
+        {
+          "order": [
+            "code",
+            "native",
+            "direct",
+            "tables"
+          ],
+          "stats": {
+            "code": {
+              "ms": 208.098,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "native": {
+              "ms": 218.444,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 216.197,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "tables": {
+              "ms": 227.921,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "tables",
+            "code",
+            "direct",
+            "native"
+          ],
+          "stats": {
+            "tables": {
+              "ms": 205.44,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "code": {
+              "ms": 190.301,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 220.134,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "native": {
+              "ms": 359.781,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "code",
+            "tables",
+            "direct"
+          ],
+          "stats": {
+            "native": {
+              "ms": 190.5,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "code": {
+              "ms": 202.786,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "tables": {
+              "ms": 214.858,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 185.824,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            }
+          }
+        },
+        {
+          "order": [
+            "code",
+            "direct",
+            "tables",
+            "native"
+          ],
+          "stats": {
+            "code": {
+              "ms": 190.448,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 184.179,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "tables": {
+              "ms": 213.268,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "native": {
+              "ms": 240.687,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "code",
+            "native",
+            "tables",
+            "direct"
+          ],
+          "stats": {
+            "code": {
+              "ms": 287.108,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "native": {
+              "ms": 267.677,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "tables": {
+              "ms": 309.53,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 282.102,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            }
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "tables",
+            "native",
+            "code"
+          ],
+          "stats": {
+            "direct": {
+              "ms": 271.445,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "tables": {
+              "ms": 264.813,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "native": {
+              "ms": 283.48,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "code": {
+              "ms": 255.48,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "code",
+            "tables",
+            "direct",
+            "native"
+          ],
+          "stats": {
+            "code": {
+              "ms": 233.526,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "tables": {
+              "ms": 241.902,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 209.97,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "native": {
+              "ms": 366.862,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "tables",
+            "native",
+            "direct",
+            "code"
+          ],
+          "stats": {
+            "tables": {
+              "ms": 261.004,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "native": {
+              "ms": 336.887,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 190.676,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "code": {
+              "ms": 194.299,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "tables",
+            "direct",
+            "native",
+            "code"
+          ],
+          "stats": {
+            "tables": {
+              "ms": 223.034,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 209.844,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "native": {
+              "ms": 252.16,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "code": {
+              "ms": 259.312,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "direct",
+            "code",
+            "tables"
+          ],
+          "stats": {
+            "native": {
+              "ms": 251.046,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 247.455,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "code": {
+              "ms": 228.484,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "tables": {
+              "ms": 244.615,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "code",
+            "direct",
+            "tables"
+          ],
+          "stats": {
+            "native": {
+              "ms": 230.157,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "code": {
+              "ms": 196.33,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 211.003,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "tables": {
+              "ms": 248.595,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "native",
+            "tables",
+            "code"
+          ],
+          "stats": {
+            "direct": {
+              "ms": 213.476,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "native": {
+              "ms": 219.349,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "tables": {
+              "ms": 222.189,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "code": {
+              "ms": 213.931,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "tables",
+            "code",
+            "direct"
+          ],
+          "stats": {
+            "native": {
+              "ms": 392.497,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "tables": {
+              "ms": 320.845,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "code": {
+              "ms": 299.164,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 315.417,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            }
+          }
+        }
+      ]
+    },
+    "current": {
+      "source": "233dbc45c7fa0f88bd0fbb9dc8bf0d8f8c3cd6c50c56a4b8f59b400774da11f2",
+      "checked": {
+        "direct": 24,
+        "code": 24,
+        "native": 24,
+        "tables": 24
+      },
+      "stats": {
+        "direct": {
+          "median": 320.897,
+          "p90": 492.815,
+          "calls": 1.0,
+          "argBytes": 1830.0,
+          "outBytes": 205.0
+        },
+        "code": {
+          "median": 351.717,
+          "p90": 463.903,
+          "calls": 1.0,
+          "argBytes": 1939.0,
+          "outBytes": 219.0
+        },
+        "native": {
+          "median": 354.626,
+          "p90": 533.301,
+          "calls": 1.0,
+          "argBytes": 2014.0,
+          "outBytes": 219.0
+        },
+        "tables": {
+          "median": 381.829,
+          "p90": 494.237,
+          "calls": 2.0,
+          "argBytes": 1656.0,
+          "outBytes": 219.0
+        }
+      },
+      "comparisons": [
+        {
+          "base": "direct",
+          "target": "code",
+          "improvement": -9.6,
+          "ci95": [
+            -22.52,
+            6.99
+          ],
+          "p90Change": -5.87
+        },
+        {
+          "base": "direct",
+          "target": "native",
+          "improvement": -10.51,
+          "ci95": [
+            -26.58,
+            8.49
+          ],
+          "p90Change": 8.22
+        },
+        {
+          "base": "direct",
+          "target": "tables",
+          "improvement": -18.99,
+          "ci95": [
+            -37.5,
+            -1.94
+          ],
+          "p90Change": 0.29
+        },
+        {
+          "base": "code",
+          "target": "native",
+          "improvement": -0.83,
+          "ci95": [
+            -16.29,
+            14.41
+          ],
+          "p90Change": 14.96
+        },
+        {
+          "base": "code",
+          "target": "tables",
+          "improvement": -8.56,
+          "ci95": [
+            -25.93,
+            3.03
+          ],
+          "p90Change": 6.54
+        },
+        {
+          "base": "native",
+          "target": "tables",
+          "improvement": -7.67,
+          "ci95": [
+            -36.0,
+            7.93
+          ],
+          "p90Change": -7.32
+        }
+      ],
+      "rows": [
+        {
+          "order": [
+            "direct",
+            "tables",
+            "code",
+            "native"
+          ],
+          "stats": {
+            "direct": {
+              "ms": 492.815,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "tables": {
+              "ms": 329.434,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "code": {
+              "ms": 315.933,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "native": {
+              "ms": 813.095,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "code",
+            "tables",
+            "native",
+            "direct"
+          ],
+          "stats": {
+            "code": {
+              "ms": 542.471,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "tables": {
+              "ms": 591.702,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "native": {
+              "ms": 533.301,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 412.497,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            }
+          }
+        },
+        {
+          "order": [
+            "tables",
+            "direct",
+            "code",
+            "native"
+          ],
+          "stats": {
+            "tables": {
+              "ms": 389.361,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 296.085,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "code": {
+              "ms": 386.757,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "native": {
+              "ms": 351.231,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "direct",
+            "tables",
+            "code"
+          ],
+          "stats": {
+            "native": {
+              "ms": 364.577,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 394.256,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "tables": {
+              "ms": 279.86,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "code": {
+              "ms": 246.517,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "native",
+            "code",
+            "tables"
+          ],
+          "stats": {
+            "direct": {
+              "ms": 249.205,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "native": {
+              "ms": 430.841,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "code": {
+              "ms": 397.641,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "tables": {
+              "ms": 319.125,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "tables",
+            "code",
+            "native",
+            "direct"
+          ],
+          "stats": {
+            "tables": {
+              "ms": 441.685,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "code": {
+              "ms": 359.532,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "native": {
+              "ms": 309.525,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 261.851,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            }
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "code",
+            "native",
+            "tables"
+          ],
+          "stats": {
+            "direct": {
+              "ms": 289.888,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "code": {
+              "ms": 393.241,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "native": {
+              "ms": 492.976,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "tables": {
+              "ms": 488.125,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "code",
+            "direct",
+            "native",
+            "tables"
+          ],
+          "stats": {
+            "code": {
+              "ms": 333.073,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 312.017,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "native": {
+              "ms": 295.527,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "tables": {
+              "ms": 381.461,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "code",
+            "tables",
+            "native"
+          ],
+          "stats": {
+            "direct": {
+              "ms": 343.17,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "code": {
+              "ms": 377.39,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "tables": {
+              "ms": 359.683,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "native": {
+              "ms": 405.323,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "tables",
+            "direct",
+            "code"
+          ],
+          "stats": {
+            "native": {
+              "ms": 313.17,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "tables": {
+              "ms": 334.855,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 267.082,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "code": {
+              "ms": 357.96,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "tables",
+            "native",
+            "code",
+            "direct"
+          ],
+          "stats": {
+            "tables": {
+              "ms": 382.198,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "native": {
+              "ms": 735.011,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "code": {
+              "ms": 297.995,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 285.097,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            }
+          }
+        },
+        {
+          "order": [
+            "code",
+            "native",
+            "direct",
+            "tables"
+          ],
+          "stats": {
+            "code": {
+              "ms": 303.309,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "native": {
+              "ms": 304.73,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 581.933,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "tables": {
+              "ms": 486.307,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "tables",
+            "code",
+            "direct",
+            "native"
+          ],
+          "stats": {
+            "tables": {
+              "ms": 507.191,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "code": {
+              "ms": 479.905,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 274.787,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "native": {
+              "ms": 314.03,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "code",
+            "tables",
+            "direct"
+          ],
+          "stats": {
+            "native": {
+              "ms": 280.482,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "code": {
+              "ms": 339.159,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "tables": {
+              "ms": 460.059,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 404.682,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            }
+          }
+        },
+        {
+          "order": [
+            "code",
+            "direct",
+            "tables",
+            "native"
+          ],
+          "stats": {
+            "code": {
+              "ms": 336.385,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 342.113,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "tables": {
+              "ms": 297.199,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "native": {
+              "ms": 246.323,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "code",
+            "native",
+            "tables",
+            "direct"
+          ],
+          "stats": {
+            "code": {
+              "ms": 407.909,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "native": {
+              "ms": 420.832,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "tables": {
+              "ms": 494.237,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 377.006,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            }
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "tables",
+            "native",
+            "code"
+          ],
+          "stats": {
+            "direct": {
+              "ms": 315.672,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "tables": {
+              "ms": 304.182,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "native": {
+              "ms": 287.124,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "code": {
+              "ms": 408.367,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "code",
+            "tables",
+            "direct",
+            "native"
+          ],
+          "stats": {
+            "code": {
+              "ms": 356.411,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "tables": {
+              "ms": 390.181,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 308.929,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "native": {
+              "ms": 221.682,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "tables",
+            "native",
+            "direct",
+            "code"
+          ],
+          "stats": {
+            "tables": {
+              "ms": 266.154,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "native": {
+              "ms": 244.032,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 323.0,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "code": {
+              "ms": 347.024,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "tables",
+            "direct",
+            "native",
+            "code"
+          ],
+          "stats": {
+            "tables": {
+              "ms": 378.458,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 333.014,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "native": {
+              "ms": 358.022,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "code": {
+              "ms": 298.913,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "direct",
+            "code",
+            "tables"
+          ],
+          "stats": {
+            "native": {
+              "ms": 271.195,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 318.794,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "code": {
+              "ms": 326.182,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "tables": {
+              "ms": 489.458,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "code",
+            "direct",
+            "tables"
+          ],
+          "stats": {
+            "native": {
+              "ms": 387.294,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "code": {
+              "ms": 272.125,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 299.68,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "tables": {
+              "ms": 412.502,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "native",
+            "tables",
+            "code"
+          ],
+          "stats": {
+            "direct": {
+              "ms": 534.832,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            },
+            "native": {
+              "ms": 531.053,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "tables": {
+              "ms": 348.766,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "code": {
+              "ms": 463.903,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "tables",
+            "code",
+            "direct"
+          ],
+          "stats": {
+            "native": {
+              "ms": 383.106,
+              "calls": 1,
+              "argBytes": 2014,
+              "outBytes": 219
+            },
+            "tables": {
+              "ms": 367.891,
+              "calls": 2,
+              "argBytes": 1656,
+              "outBytes": 219
+            },
+            "code": {
+              "ms": 283.004,
+              "calls": 1,
+              "argBytes": 1939,
+              "outBytes": 219
+            },
+            "direct": {
+              "ms": 371.7,
+              "calls": 1,
+              "argBytes": 1830,
+              "outBytes": 205
+            }
+          }
+        }
+      ]
+    }
+  },
+  "app": "5b6e28f675a6c3bc0ac3b0a65b4869566370ff207a8b9924f0e8680fc490f893"
+}

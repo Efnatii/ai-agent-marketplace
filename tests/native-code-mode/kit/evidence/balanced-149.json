@@ -1,0 +1,1941 @@
+{
+  "inventory": "dc6da81dab61e370502686f8c0710f64bf8628c0626844b6c269f6d6e9710c43",
+  "prior": "ccb3a386d5577743ee05963b3b3adf009c65aa073c6f5847d99fb6b4d05e9da4",
+  "source": "0838181561512ccbf79db8c209ac7d2a4c3bda7eb764219bc5e54a127b08e628",
+  "model": false,
+  "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+  "log": [
+    "1e8617708fa2ed29ee3950522c816d43477f59bedaec963b7281e553d373f6da",
+    "9e0cab125ce778db2349349cae0797bb278bd71a382f4999f8cffdf862d95333",
+    "e2ea417aead0e07f4ad911461115e82d2ae6871ea0b78589a8573476d2617a86",
+    "eb71e5c9ddc7b59a6dae43e51a4445fb20d4c06f6c0cb8643199f436fadaa941",
+    "996ad32dfb86b3b981dbd7084d6265d69163d9ecfa6a0304406284cc648ec233",
+    "b0541e4776ec3bbecf5e335d98da38034c599446ba954f1597045b342875f77f",
+    "f2edc2cb011e77d8a6a9ed661cbcf91a63464e9edb97c1359092546299df60c6",
+    "f120de6ea37be88bcdda5ff79e392ace0379e5a85284689ff9a12ffecd1d876a",
+    "dc99a44c62e43d928825f17d001e8b61ed5eef92f3395628d8ba03d4efce0f32",
+    "3aa1ab45ed279a1298f59d35cf096d6b5cbd8198afd763f1110fac2b70614eac"
+  ],
+  "rows": [
+    {
+      "index": 0,
+      "order": "AB",
+      "A": {
+        "ms": 209.22,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 5.4157
+      },
+      "B": {
+        "ms": 191.644,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 4.2084
+      }
+    },
+    {
+      "index": 1,
+      "order": "BA",
+      "B": {
+        "ms": 201.568,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 4.2492
+      },
+      "A": {
+        "ms": 180.9,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.6347
+      }
+    },
+    {
+      "index": 2,
+      "order": "AB",
+      "A": {
+        "ms": 172.644,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 2.7148
+      },
+      "B": {
+        "ms": 179.508,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.8676
+      }
+    },
+    {
+      "index": 3,
+      "order": "BA",
+      "B": {
+        "ms": 188.097,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.7441
+      },
+      "A": {
+        "ms": 169.475,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 2.7514
+      }
+    },
+    {
+      "index": 4,
+      "order": "AB",
+      "A": {
+        "ms": 193.895,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.5377
+      },
+      "B": {
+        "ms": 188.792,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.2231
+      }
+    },
+    {
+      "index": 5,
+      "order": "BA",
+      "B": {
+        "ms": 193.038,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.2664
+      },
+      "A": {
+        "ms": 177.822,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 2.6624
+      }
+    },
+    {
+      "index": 6,
+      "order": "AB",
+      "A": {
+        "ms": 202.081,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 2.8497
+      },
+      "B": {
+        "ms": 228.376,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 7.2552
+      }
+    },
+    {
+      "index": 7,
+      "order": "BA",
+      "B": {
+        "ms": 168.3,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.3832
+      },
+      "A": {
+        "ms": 171.775,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.1919
+      }
+    },
+    {
+      "index": 8,
+      "order": "AB",
+      "A": {
+        "ms": 207.466,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 5.8557
+      },
+      "B": {
+        "ms": 200.747,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 4.6516
+      }
+    },
+    {
+      "index": 9,
+      "order": "BA",
+      "B": {
+        "ms": 182.245,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.4472
+      },
+      "A": {
+        "ms": 206.501,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 4.3066
+      }
+    },
+    {
+      "index": 10,
+      "order": "AB",
+      "A": {
+        "ms": 202.318,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.4048
+      },
+      "B": {
+        "ms": 207.087,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.2192
+      }
+    },
+    {
+      "index": 11,
+      "order": "BA",
+      "B": {
+        "ms": 185.395,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.1725
+      },
+      "A": {
+        "ms": 192.002,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.1186
+      }
+    },
+    {
+      "index": 12,
+      "order": "AB",
+      "A": {
+        "ms": 191.997,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.1038
+      },
+      "B": {
+        "ms": 192.165,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.4303
+      }
+    },
+    {
+      "index": 13,
+      "order": "BA",
+      "B": {
+        "ms": 205.995,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 4.3313
+      },
+      "A": {
+        "ms": 204.497,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.1051
+      }
+    },
+    {
+      "index": 14,
+      "order": "AB",
+      "A": {
+        "ms": 213.038,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.6769
+      },
+      "B": {
+        "ms": 213.601,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.5903
+      }
+    },
+    {
+      "index": 15,
+      "order": "BA",
+      "B": {
+        "ms": 220.764,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 4.1647
+      },
+      "A": {
+        "ms": 226.639,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.3028
+      }
+    },
+    {
+      "index": 16,
+      "order": "AB",
+      "A": {
+        "ms": 243.945,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 7.3139
+      },
+      "B": {
+        "ms": 200.135,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 5.637
+      }
+    },
+    {
+      "index": 17,
+      "order": "BA",
+      "B": {
+        "ms": 197.702,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 4.1705
+      },
+      "A": {
+        "ms": 201.238,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.9194
+      }
+    },
+    {
+      "index": 18,
+      "order": "AB",
+      "A": {
+        "ms": 197.735,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.4857
+      },
+      "B": {
+        "ms": 194.962,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.7953
+      }
+    },
+    {
+      "index": 19,
+      "order": "BA",
+      "B": {
+        "ms": 177.46,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 2.7657
+      },
+      "A": {
+        "ms": 168.616,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.0155
+      }
+    },
+    {
+      "index": 20,
+      "order": "AB",
+      "A": {
+        "ms": 176.708,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.1761
+      },
+      "B": {
+        "ms": 222.051,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 5.086
+      }
+    },
+    {
+      "index": 21,
+      "order": "BA",
+      "B": {
+        "ms": 198.879,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.3906
+      },
+      "A": {
+        "ms": 178.729,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 2.8702
+      }
+    },
+    {
+      "index": 22,
+      "order": "AB",
+      "A": {
+        "ms": 192.149,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.7657
+      },
+      "B": {
+        "ms": 201.319,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.3961
+      }
+    },
+    {
+      "index": 23,
+      "order": "BA",
+      "B": {
+        "ms": 238.613,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 4.4861
+      },
+      "A": {
+        "ms": 215.507,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.9501
+      }
+    },
+    {
+      "index": 24,
+      "order": "AB",
+      "A": {
+        "ms": 266.192,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 7.7046
+      },
+      "B": {
+        "ms": 263.226,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 7.0799
+      }
+    },
+    {
+      "index": 25,
+      "order": "BA",
+      "B": {
+        "ms": 243.0,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 4.6995
+      },
+      "A": {
+        "ms": 247.114,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 6.1791
+      }
+    },
+    {
+      "index": 26,
+      "order": "AB",
+      "A": {
+        "ms": 235.411,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.9205
+      },
+      "B": {
+        "ms": 211.389,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 2.9902
+      }
+    },
+    {
+      "index": 27,
+      "order": "BA",
+      "B": {
+        "ms": 236.85,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.5398
+      },
+      "A": {
+        "ms": 254.041,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 4.0681
+      }
+    },
+    {
+      "index": 28,
+      "order": "AB",
+      "A": {
+        "ms": 221.375,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 4.7164
+      },
+      "B": {
+        "ms": 218.95,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 4.6557
+      }
+    },
+    {
+      "index": 29,
+      "order": "BA",
+      "B": {
+        "ms": 220.081,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 4.0463
+      },
+      "A": {
+        "ms": 189.053,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.7343
+      }
+    },
+    {
+      "index": 30,
+      "order": "AB",
+      "A": {
+        "ms": 207.972,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.9279
+      },
+      "B": {
+        "ms": 248.066,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 4.3585
+      }
+    },
+    {
+      "index": 31,
+      "order": "BA",
+      "B": {
+        "ms": 202.321,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 2.847
+      },
+      "A": {
+        "ms": 201.855,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 2.78
+      }
+    },
+    {
+      "index": 32,
+      "order": "AB",
+      "A": {
+        "ms": 188.25,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 4.5282
+      },
+      "B": {
+        "ms": 192.749,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 5.9262
+      }
+    },
+    {
+      "index": 33,
+      "order": "BA",
+      "B": {
+        "ms": 208.964,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.8741
+      },
+      "A": {
+        "ms": 196.094,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 4.1005
+      }
+    },
+    {
+      "index": 34,
+      "order": "AB",
+      "A": {
+        "ms": 194.558,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.6177
+      },
+      "B": {
+        "ms": 179.271,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.6185
+      }
+    },
+    {
+      "index": 35,
+      "order": "BA",
+      "B": {
+        "ms": 189.881,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.7401
+      },
+      "A": {
+        "ms": 213.956,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 4.6337
+      }
+    },
+    {
+      "index": 36,
+      "order": "AB",
+      "A": {
+        "ms": 251.878,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 5.1271
+      },
+      "B": {
+        "ms": 244.913,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 5.0227
+      }
+    },
+    {
+      "index": 37,
+      "order": "BA",
+      "B": {
+        "ms": 255.847,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 4.0885
+      },
+      "A": {
+        "ms": 227.298,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 4.1145
+      }
+    },
+    {
+      "index": 38,
+      "order": "AB",
+      "A": {
+        "ms": 232.692,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.5443
+      },
+      "B": {
+        "ms": 282.137,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 4.3419
+      }
+    },
+    {
+      "index": 39,
+      "order": "BA",
+      "B": {
+        "ms": 247.811,
+        "calls": 1,
+        "version": "1.0.49",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 6.0946
+      },
+      "A": {
+        "ms": 211.303,
+        "calls": 1,
+        "version": "1.0.48",
+        "answers": [
+          "julia",
+          "r",
+          "rust",
+          "lua",
+          "c",
+          "cpp",
+          "csharp",
+          "wasm",
+          "sql"
+        ],
+        "matched": 9,
+        "argsBytes": 739,
+        "cellBytes": 1226,
+        "cellSha": "1a7467e3675946dc57851f2ed538d836ed8ae1ca46b38ae3b674c7f183a4acfe",
+        "queriesSha": "32de3d9254c31bdd41e1d0097fa8cdd3d57538add32385ab59fe4ceac7bd23a6",
+        "mcp": 3.0282
+      }
+    }
+  ]
+}

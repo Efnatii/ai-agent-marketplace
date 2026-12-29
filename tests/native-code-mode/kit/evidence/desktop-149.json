@@ -1,0 +1,1070 @@
+{
+  "inventory": "dc6da81dab61e370502686f8c0710f64bf8628c0626844b6c269f6d6e9710c43",
+  "engine": "native-01e275babd57dc5a",
+  "app": "9429026a913953932e3446741fba7ff0ea4337c401eda795699ef2996e349474",
+  "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+  "run": "6151b120722e1c35a5abe9f2053e168c10b09ea0903bf2975289e1c4d9f73e03",
+  "log": "a5d82a36ccd4537572fea54b4eb56010d5bcbfeadf2966c77aae94e8efc3a03c",
+  "model": false,
+  "stopped": 1798543386258770600,
+  "service": "61fa0a38dc71cf360fc5993986b0bd8aa5c3678c6c0853cc2099793a566536fd",
+  "requests": 8,
+  "scripts": 12,
+  "jobs": 3,
+  "history": 36,
+  "scale": 1.25,
+  "cases": {
+    "batch-repeat-reopen": {
+      "json": "5e69a76f17f8e792e0008c96d337331a93fbf15bd1830596201785f9ebc9c50d",
+      "png": "09b6b19596c7ddeda96b2c7ea3cb708c44ce2334d3b7b9b11fef1797203434c8",
+      "size": [
+        1600,
+        830
+      ],
+      "heading": "Python · build.py · скрыто аргументов 6",
+      "masked": true,
+      "peak": 2,
+      "width": 736,
+      "height": 264,
+      "tabs": 4,
+      "hasFile": true,
+      "output": true,
+      "waiting": false,
+      "denial": false,
+      "active": true
+    },
+    "batch-tab0-code": {
+      "json": "36d7d36cf85427850496b115d620f289a44f5ef4923082c46416189a7c6322f4",
+      "png": "7b9411c6f0487ec83e233794ef3108a9cc96cca4d4726eacc1440e709bf56045",
+      "size": [
+        1600,
+        830
+      ],
+      "heading": "Код ячейки · javascript",
+      "masked": false,
+      "peak": 2,
+      "width": 736,
+      "height": 542,
+      "tabs": 4,
+      "hasFile": true,
+      "output": false,
+      "waiting": true,
+      "denial": false,
+      "active": true
+    },
+    "batch-tab1-run": {
+      "json": "69a46ec067b65f964bb595684580ddb6dce1a35f79a8809e5aa5aa52b78af599",
+      "png": "29a96849dfc2702ded8ee189318f0d66fcb0fcce97de7309bc7737b894c16bbd",
+      "size": [
+        1600,
+        830
+      ],
+      "heading": "Python · build.py · скрыто аргументов 6",
+      "masked": true,
+      "peak": 2,
+      "width": 736,
+      "height": 264,
+      "tabs": 4,
+      "hasFile": true,
+      "output": true,
+      "waiting": false,
+      "denial": false,
+      "active": true
+    },
+    "batch-tab1-savedfirst": {
+      "json": "f454060b5f05007e8db36c3ec753a437c49b7f101a7ebdb29804ecaf869b8a89",
+      "png": "d8127a3a821f139948f854007ec7fdd85f594c1418afb059b11fa896de7d61c6",
+      "size": [
+        1600,
+        830
+      ],
+      "heading": "Python · build.py · скрыто аргументов 6",
+      "masked": true,
+      "peak": 2,
+      "width": 736,
+      "height": 260,
+      "tabs": 16,
+      "hasFile": true,
+      "output": true,
+      "waiting": false,
+      "denial": false,
+      "active": true
+    },
+    "batch-tab10-viewwait": {
+      "json": "aaf494baea188a985d4ef66cec90dd89a674d234a5b7849068958e6d1de08fdb",
+      "png": "58b29790617a0a9771c4fa1077ec0d24f17284a013847d6bb70c766857f4b852",
+      "size": [
+        1600,
+        830
+      ],
+      "heading": "Python · build.py · скрыто аргументов 6",
+      "masked": true,
+      "peak": 2,
+      "width": 736,
+      "height": 246,
+      "tabs": 16,
+      "hasFile": true,
+      "output": false,
+      "waiting": true,
+      "denial": false,
+      "active": true
+    },
+    "batch-tab11-viewdone": {
+      "json": "48799b12379601522bd1b55be966edb91873b926652b626c038efa67713a05d3",
+      "png": "fe6d9ef9f492aff6696e06f3d4fcf44226f98276fa27adf3998ba07e595e91bf",
+      "size": [
+        1600,
+        830
+      ],
+      "heading": "Python · build.py",
+      "masked": false,
+      "peak": 2,
+      "width": 736,
+      "height": 264,
+      "tabs": 16,
+      "hasFile": true,
+      "output": true,
+      "waiting": false,
+      "denial": false,
+      "active": true
+    },
+    "batch-tab13-node": {
+      "json": "e96c26fa274964701fd7701c351d02b99fc972c8acf0c1ede610039fdfa1e462",
+      "png": "fc3f30d96860ba10cf8710bf1d1093201517a814a0fbad0367aa14abf45f3351",
+      "size": [
+        1600,
+        830
+      ],
+      "heading": "Node.js · sample.mjs · скрыто аргументов 6",
+      "masked": true,
+      "peak": 2,
+      "width": 736,
+      "height": 246,
+      "tabs": 16,
+      "hasFile": false,
+      "output": false,
+      "waiting": false,
+      "denial": false,
+      "active": true
+    },
+    "batch-tab14-bun": {
+      "json": "2e2097244c3b4b6cef84b2ec5d0538498995747ec28128a001004b691009508d",
+      "png": "e0bdd9b7895895ce0b85409546f9678e27d910098dd011de5eb53d2451743604",
+      "size": [
+        1600,
+        830
+      ],
+      "heading": "Bun · sample.ts · скрыто аргументов 6",
+      "masked": true,
+      "peak": 2,
+      "width": 736,
+      "height": 246,
+      "tabs": 16,
+      "hasFile": false,
+      "output": false,
+      "waiting": false,
+      "denial": false,
+      "active": true
+    },
+    "batch-tab15-ps": {
+      "json": "d3d3348bee0fb0dfa73d4f309d2ce69a65521f6392eac461544423a2d8293877",
+      "png": "f50fe0e646690aab663e38b76782af750dcb6841fc271559141202b90db42272",
+      "size": [
+        1600,
+        830
+      ],
+      "heading": "PowerShell · sample.ps1 · скрыто аргументов 6",
+      "masked": true,
+      "peak": 2,
+      "width": 736,
+      "height": 310,
+      "tabs": 16,
+      "hasFile": false,
+      "output": false,
+      "waiting": false,
+      "denial": true,
+      "active": true
+    },
+    "batch-tab2-wait": {
+      "json": "e90277122c78a73d0b48488afdc2e23a161ac79681dd78f40bbef9b88a4f5594",
+      "png": "d93510730fbcd15209fcf705ddaf54db1cc758b3c3ee7243842ec4c8b484f7e0",
+      "size": [
+        1600,
+        830
+      ],
+      "heading": "Python · build.py · скрыто аргументов 6",
+      "masked": true,
+      "peak": 2,
+      "width": 736,
+      "height": 246,
+      "tabs": 4,
+      "hasFile": true,
+      "output": false,
+      "waiting": true,
+      "denial": false,
+      "active": true
+    },
+    "batch-tab3-done": {
+      "json": "5c0ffa272348e54f16f0b893f2c22a604e4e55c77fcef7ab14eba18934838434",
+      "png": "2aaab8c84a20cf969e9eccc307d8257457f567fba2954c2967ca307f459fce54",
+      "size": [
+        1600,
+        830
+      ],
+      "heading": "Python · build.py · скрыто аргументов 6",
+      "masked": true,
+      "peak": 2,
+      "width": 736,
+      "height": 264,
+      "tabs": 4,
+      "hasFile": true,
+      "output": true,
+      "waiting": false,
+      "denial": false,
+      "active": true
+    },
+    "batch-tab3-home": {
+      "json": "b9af992424b4426228bfa42fdf47b53317392911d50a664cf7f8a49af485b758",
+      "png": "023ebec00d19bf52c7c6f70df6705b9e8124c490389b87f7d717b6bb8bf04223",
+      "size": [
+        1600,
+        830
+      ],
+      "heading": "Python · build.py · скрыто аргументов 6",
+      "masked": true,
+      "peak": 2,
+      "width": 736,
+      "height": 260,
+      "tabs": 16,
+      "hasFile": true,
+      "output": true,
+      "waiting": false,
+      "denial": false,
+      "active": true
+    },
+    "batch-tab3-ret": {
+      "json": "88236c639d79628a8a690d48b3c091221ea3aeccec1415e37ef6a7ae3e268918",
+      "png": "94941dccd15b67aba2c3731633a54a91d74b1643698d7d7868ac52fd406b5ec2",
+      "size": [
+        1600,
+        830
+      ],
+      "heading": "Python · build.py · скрыто аргументов 6",
+      "masked": true,
+      "peak": 2,
+      "width": 736,
+      "height": 264,
+      "tabs": 4,
+      "hasFile": true,
+      "output": true,
+      "waiting": false,
+      "denial": false,
+      "active": true
+    },
+    "batch-tab5-reportstart": {
+      "json": "f60fba419beeccdc3f81076f37da29f998f5475428964cb3095e3afffb7ad56a",
+      "png": "095b77f163a54ac15c19c9cd2da201bd17c8b41c30c5ffe49d976f0118a8584b",
+      "size": [
+        1600,
+        830
+      ],
+      "heading": "Python · build.py · скрыто аргументов 6",
+      "masked": true,
+      "peak": 2,
+      "width": 736,
+      "height": 264,
+      "tabs": 16,
+      "hasFile": true,
+      "output": true,
+      "waiting": false,
+      "denial": false,
+      "active": true
+    },
+    "batch-tab6-reportwait": {
+      "json": "a3845ff86b1fc6e4f3ebb4ff1cf8c551e412c801dd2867ec2d8f25c5812cd8fa",
+      "png": "74b5941c77a5ba497c5570ea31bb7248c32290a79d74432bfffa64b7fd0e9636",
+      "size": [
+        1600,
+        830
+      ],
+      "heading": "Python · build.py · скрыто аргументов 6",
+      "masked": true,
+      "peak": 2,
+      "width": 736,
+      "height": 246,
+      "tabs": 16,
+      "hasFile": true,
+      "output": false,
+      "waiting": true,
+      "denial": false,
+      "active": true
+    },
+    "batch-tab7-reportend": {
+      "json": "f1394bedf99de7cddd8021a021718aa62cd40a3705947a78aecf6b448b1a3993",
+      "png": "96c44cf46e4001310ffb0c98a518cb915dd71293419eb805cdf477d7edb82fdc",
+      "size": [
+        1600,
+        830
+      ],
+      "heading": "Python · build.py · скрыто аргументов 6",
+      "masked": true,
+      "peak": 2,
+      "width": 736,
+      "height": 264,
+      "tabs": 16,
+      "hasFile": true,
+      "output": true,
+      "waiting": false,
+      "denial": false,
+      "active": true
+    },
+    "batch-view-plain": {
+      "json": "4c9924b09d3124a15b418065e498f00ded91a5bbb2952f5a22d71dfa071fb7ff",
+      "png": "6a05c532870dec0d8abeb4356199a3b1e30e01007a677916459cab69ec48362c",
+      "size": [
+        1600,
+        830
+      ],
+      "heading": "Код · javascript",
+      "masked": true,
+      "peak": 2,
+      "width": 736,
+      "height": 252,
+      "tabs": 5,
+      "hasFile": false,
+      "output": false,
+      "waiting": false,
+      "denial": false,
+      "active": true
+    },
+    "history-repeat-saved": {
+      "json": "1f943c05c2e287d7a130b827a5a3827a83d40debd31c95d6c9396309d972ec8e",
+      "png": "a9af6cca8ed186345874054b42e8770861ef0508751d73f344e914f4f98b2fff",
+      "size": [
+        1600,
+        830
+      ],
+      "heading": "Код · javascript",
+      "masked": true,
+      "peak": 2,
+      "width": 736,
+      "height": 215,
+      "tabs": 35,
+      "hasFile": false,
+      "output": false,
+      "waiting": false,
+      "denial": false,
+      "active": true
+    },
+    "history-view-first": {
+      "json": "16dffe2137bd8d8615102b8eb994539b10785f871a04f22b5bf3965e4f2682fa",
+      "png": "060437e6d0d5c26330e51bf5623d7852474628afd99d7f0c4a8ae07273b68dda",
+      "size": [
+        1600,
+        830
+      ],
+      "heading": "Код · javascript",
+      "masked": true,
+      "peak": 1,
+      "width": 736,
+      "height": 215,
+      "tabs": 35,
+      "hasFile": false,
+      "output": false,
+      "waiting": false,
+      "denial": false,
+      "active": true
+    },
+    "file": {
+      "json": "e1ac644afab971300edf92d4cbf5b2795ad13ded4e3e9ced45035b5d677e79ba",
+      "png": "2aaab8c84a20cf969e9eccc307d8257457f567fba2954c2967ca307f459fce54",
+      "size": [
+        1600,
+        830
+      ],
+      "heading": "Python · build.py · скрыто аргументов 6",
+      "masked": true,
+      "peak": 2,
+      "width": 736,
+      "height": 264,
+      "tabs": 4,
+      "hasFile": true,
+      "output": false,
+      "waiting": false,
+      "denial": false,
+      "active": true
+    },
+    "files": {
+      "json": "842b4a71ee1fcc6e0b522eb9603c4262835ecada4036965275721b2411a5bc34",
+      "png": "f50fe0e646690aab663e38b76782af750dcb6841fc271559141202b90db42272",
+      "size": [
+        1600,
+        830
+      ],
+      "heading": "PowerShell · sample.ps1 · скрыто аргументов 6",
+      "masked": true,
+      "peak": 2,
+      "width": 736,
+      "height": 310,
+      "tabs": 16,
+      "hasFile": false,
+      "output": false,
+      "waiting": false,
+      "denial": false,
+      "active": true
+    },
+    "literal": {
+      "json": "f8600881c14856b3013608b4cd43933bc38c9ccccb9a69014d828f9a044e43f9",
+      "png": "5fefa81ee55803759863f040b297046a07a944f916a5029fdddbd8a94da2279f",
+      "size": [
+        1600,
+        830
+      ],
+      "heading": "Python · build.py",
+      "masked": false,
+      "peak": 2,
+      "width": 736,
+      "height": 264,
+      "tabs": 12,
+      "hasFile": true,
+      "output": false,
+      "waiting": false,
+      "denial": false,
+      "active": true
+    },
+    "report": {
+      "json": "58be9c2af72541a1a64f1b54b5fc08c3a8571b5f39855e1d2ce31b935acf786d",
+      "png": "097191c04becc02d3d6d4d518afaee3beb03cd65772df8b2aa042d5225459b4b",
+      "size": [
+        1600,
+        830
+      ],
+      "heading": "Python · build.py · скрыто аргументов 6",
+      "masked": true,
+      "peak": 2,
+      "width": 736,
+      "height": 264,
+      "tabs": 8,
+      "hasFile": true,
+      "output": false,
+      "waiting": false,
+      "denial": false,
+      "active": true
+    }
+  },
+  "checks": {
+    "file": {
+      "tabs": 4,
+      "captions": [
+        "Python · build.py · скрыто аргументов 6",
+        "Вывод · text"
+      ],
+      "output": true,
+      "argsVisible": false,
+      "first": false,
+      "last": true
+    },
+    "restore": {
+      "tabs": 4,
+      "captions": [
+        "Python · build.py · скрыто аргументов 6",
+        "Вывод · text"
+      ],
+      "output": true,
+      "argsVisible": false,
+      "first": false,
+      "last": true
+    },
+    "report": {
+      "tabs": 8,
+      "captions": [
+        "Python · build.py · скрыто аргументов 6",
+        "Вывод · text"
+      ],
+      "output": true,
+      "argsVisible": false,
+      "first": false,
+      "last": true
+    },
+    "reportstart": {
+      "tabs": 16,
+      "captions": [
+        "Python · build.py · скрыто аргументов 6",
+        "Вывод · text"
+      ],
+      "output": true,
+      "argsVisible": false,
+      "first": true,
+      "last": false
+    },
+    "literal": {
+      "tabs": 12,
+      "captions": [
+        "Python · build.py",
+        "Вывод · text"
+      ],
+      "output": true,
+      "argsVisible": true,
+      "first": false,
+      "last": true
+    },
+    "files": {
+      "tabs": 16,
+      "captions": [
+        "PowerShell · sample.ps1 · скрыто аргументов 6",
+        "Состояние · text",
+        "Ошибка · stderr · text"
+      ],
+      "output": false,
+      "argsVisible": false,
+      "first": false,
+      "last": false
+    },
+    "home": {
+      "tabs": 16,
+      "captions": [
+        "Python · build.py · скрыто аргументов 6",
+        "Вывод · text"
+      ],
+      "output": true,
+      "argsVisible": false,
+      "first": false,
+      "last": true
+    }
+  },
+  "baseline": {
+    "inventory": "f218540103b32d51feea312474a6fd21884b6248897d5c98ad853deed4b965bb",
+    "engine": "native-78440774c907c731",
+    "app": "9429026a913953932e3446741fba7ff0ea4337c401eda795699ef2996e349474",
+    "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+    "run": "bbfc1a56f1ca4e3f4b3d3ac72d876f3a447645b2b254914ee78e045ca9991779",
+    "log": "b7418fc2c72420e338689639bbaabb91ebf3b4e4aa66ad698e4f185ab4ff7f37",
+    "model": false,
+    "stopped": 1798542163935374700,
+    "service": "c15e2a5ee37134ba7a5c559485af896eb0f0e05738caa1cc307adc48e62df537",
+    "requests": 8,
+    "scripts": 12,
+    "jobs": 3,
+    "history": 36,
+    "scale": 1.25,
+    "cases": {
+      "batch-repeat-reopen": {
+        "json": "27e25e8c296289c291f5bc391c3f067cccc73ab3bfd4092ef5c35ebfdf3e076d",
+        "png": "d49e9f1498ae0c4a0eb1bf9848d51bb481a829625ba942d69c3087d52a706724",
+        "size": [
+          1600,
+          830
+        ],
+        "heading": "Python · build.py · скрыто аргументов 6",
+        "masked": true,
+        "peak": 2,
+        "width": 736,
+        "height": 264,
+        "tabs": 4,
+        "hasFile": true,
+        "output": true,
+        "waiting": false,
+        "denial": false,
+        "active": true
+      },
+      "batch-tab0-code": {
+        "json": "bd0f20c7a1924b862e29744a28763d0969dd4c63c8b3c3f5f9bcadb0143ec9b1",
+        "png": "3e59dae827d53157b49dcb8ad3c9a2926a78e20d64ca9f0d51cfd1f542ac2c68",
+        "size": [
+          1600,
+          830
+        ],
+        "heading": "Код ячейки · javascript",
+        "masked": false,
+        "peak": 2,
+        "width": 736,
+        "height": 542,
+        "tabs": 4,
+        "hasFile": true,
+        "output": false,
+        "waiting": true,
+        "denial": false,
+        "active": true
+      },
+      "batch-tab1-run": {
+        "json": "b6de9c160d34466e04c74670e726a32fee3ad08e0369a731f25e0d62af170d41",
+        "png": "545d56af723d88cb2ab5d755d6a9847d84da1e9305f0e6721a4811dfa7a5b204",
+        "size": [
+          1600,
+          830
+        ],
+        "heading": "Python · build.py · скрыто аргументов 6",
+        "masked": true,
+        "peak": 2,
+        "width": 736,
+        "height": 264,
+        "tabs": 4,
+        "hasFile": true,
+        "output": true,
+        "waiting": false,
+        "denial": false,
+        "active": true
+      },
+      "batch-tab1-savedfirst": {
+        "json": "95c90b8533236d9cf90ac430d0631f8bad875b86a33b0e5e948a8f11204d332c",
+        "png": "b67d0e5f0d7d4fddee11ffe27e601cbbda1904b413e192b2f6f9cf1c531d600e",
+        "size": [
+          1600,
+          830
+        ],
+        "heading": "Код · text",
+        "masked": true,
+        "peak": 2,
+        "width": 736,
+        "height": 260,
+        "tabs": 16,
+        "hasFile": true,
+        "output": true,
+        "waiting": false,
+        "denial": false,
+        "active": true
+      },
+      "batch-tab10-viewwait": {
+        "json": "5b44e1d30b50c683922bca468aa3430b34b7d7c45e64b2dc8f1ae2f69830d942",
+        "png": "545adee16e1ecc04d2c1fefe7744f7111ee786159304582000ddf95ab9910643",
+        "size": [
+          1600,
+          830
+        ],
+        "heading": "Вывод · text",
+        "masked": true,
+        "peak": 2,
+        "width": 736,
+        "height": 126,
+        "tabs": 16,
+        "hasFile": false,
+        "output": false,
+        "waiting": true,
+        "denial": false,
+        "active": true
+      },
+      "batch-tab11-viewdone": {
+        "json": "280811742e0ab069339b6ed22e27997443dfeb07be6ea17c24c489164c72c0c5",
+        "png": "652e3e9c0cff2a9a96a38866d39c1ba79328bab86bfe3485e88acd9a3c3bc1dc",
+        "size": [
+          1600,
+          830
+        ],
+        "heading": "Python · build.py",
+        "masked": false,
+        "peak": 2,
+        "width": 736,
+        "height": 264,
+        "tabs": 16,
+        "hasFile": true,
+        "output": true,
+        "waiting": false,
+        "denial": false,
+        "active": true
+      },
+      "batch-tab13-node": {
+        "json": "e5b1c1eb7b0bfc56f8a0b6a48339b0abae99bd3ce7333d059b6d2f48a34d06d4",
+        "png": "b1bb1ce84b1148720e969e5b7cf5ddc6b15760f5a1044ad27b7fd0b9f1644a35",
+        "size": [
+          1600,
+          830
+        ],
+        "heading": "Node.js · sample.mjs · скрыто аргументов 6",
+        "masked": true,
+        "peak": 2,
+        "width": 736,
+        "height": 246,
+        "tabs": 16,
+        "hasFile": false,
+        "output": false,
+        "waiting": false,
+        "denial": false,
+        "active": true
+      },
+      "batch-tab14-ps": {
+        "json": "8a4b1834a158393eb4d37334e0fc35fd62fce1a63f6a85f7d1959472a4f3d79d",
+        "png": "888984eaac69f18d638be857a43c891699619b8ab95e2888436d1299c1690b09",
+        "size": [
+          1600,
+          830
+        ],
+        "heading": "PowerShell · sample.ps1 · скрыто аргументов 6",
+        "masked": true,
+        "peak": 2,
+        "width": 736,
+        "height": 310,
+        "tabs": 16,
+        "hasFile": false,
+        "output": false,
+        "waiting": false,
+        "denial": true,
+        "active": true
+      },
+      "batch-tab15-bun": {
+        "json": "4d1f8af827ce491b7076bd97c3a94ad4ab21d87a219b82e0950bfc929184dc69",
+        "png": "f5dba9006e81969e75a89dcb8e682f07d514e2e1f3d7b16c9251d1645eb2cc41",
+        "size": [
+          1600,
+          830
+        ],
+        "heading": "Bun · sample.ts · скрыто аргументов 6",
+        "masked": true,
+        "peak": 2,
+        "width": 736,
+        "height": 246,
+        "tabs": 16,
+        "hasFile": false,
+        "output": false,
+        "waiting": false,
+        "denial": false,
+        "active": true
+      },
+      "batch-tab2-wait": {
+        "json": "a1f05433fdab1dcfbe5a500e90ecdfc7f6cb8d74008f835c1d7b1255c038d8d5",
+        "png": "fa5eb4559635d0597c965e58c2b9460d7903f99328002c59be5137d298a25fdd",
+        "size": [
+          1600,
+          830
+        ],
+        "heading": "Python · build.py · скрыто аргументов 6",
+        "masked": true,
+        "peak": 2,
+        "width": 736,
+        "height": 246,
+        "tabs": 4,
+        "hasFile": true,
+        "output": false,
+        "waiting": true,
+        "denial": false,
+        "active": true
+      },
+      "batch-tab3-done": {
+        "json": "0930771386c4a62ea8b2052ae7d34305c437cda65c6ddaedfe21235e45e39bf8",
+        "png": "732483407de62349aeb14c022ea40abc24dea4904a96b1df37e4562b82a9ea70",
+        "size": [
+          1600,
+          830
+        ],
+        "heading": "Python · build.py · скрыто аргументов 6",
+        "masked": true,
+        "peak": 2,
+        "width": 736,
+        "height": 264,
+        "tabs": 4,
+        "hasFile": true,
+        "output": true,
+        "waiting": false,
+        "denial": false,
+        "active": true
+      },
+      "batch-tab3-home": {
+        "json": "7aca807f96aa23b988be72498a005496f0fa034f01be3dd6670aa65eba1e3c1a",
+        "png": "4b4723c3395602dfa0e1ea237031488caeb961bf46b6e72e40b0d2b1917d62af",
+        "size": [
+          1600,
+          830
+        ],
+        "heading": "Код · text",
+        "masked": true,
+        "peak": 2,
+        "width": 736,
+        "height": 260,
+        "tabs": 16,
+        "hasFile": true,
+        "output": true,
+        "waiting": false,
+        "denial": false,
+        "active": true
+      },
+      "batch-tab3-ret": {
+        "json": "6dc6a6d4930af88f7bfede36fc227124210b570237b4e62b123142b5d9a2598e",
+        "png": "732483407de62349aeb14c022ea40abc24dea4904a96b1df37e4562b82a9ea70",
+        "size": [
+          1600,
+          830
+        ],
+        "heading": "Python · build.py · скрыто аргументов 6",
+        "masked": true,
+        "peak": 2,
+        "width": 736,
+        "height": 264,
+        "tabs": 4,
+        "hasFile": true,
+        "output": true,
+        "waiting": false,
+        "denial": false,
+        "active": true
+      },
+      "batch-tab5-reportstart": {
+        "json": "2b54467cde8403a83b55c7dd09d0f23572a7dbedd50bfac94c8df721969890ad",
+        "png": "d5211d835be5127073c010353806ae1c9b7be5652b742938eccb453b36465e6e",
+        "size": [
+          1600,
+          830
+        ],
+        "heading": "Python · build.py · скрыто аргументов 6",
+        "masked": true,
+        "peak": 2,
+        "width": 736,
+        "height": 264,
+        "tabs": 16,
+        "hasFile": true,
+        "output": true,
+        "waiting": false,
+        "denial": false,
+        "active": true
+      },
+      "batch-tab6-reportwait": {
+        "json": "feffddf33b4b1798bfaf8b4801c6cdcd8fa37267e0ed0bfaadefee5b9440a9e7",
+        "png": "2a609ed236ed249a23185fe9671cca0f3b47514f3b342a0768d4827a413a1bfc",
+        "size": [
+          1600,
+          830
+        ],
+        "heading": "Вывод · text",
+        "masked": true,
+        "peak": 2,
+        "width": 736,
+        "height": 126,
+        "tabs": 16,
+        "hasFile": false,
+        "output": false,
+        "waiting": true,
+        "denial": false,
+        "active": true
+      },
+      "batch-tab7-reportend": {
+        "json": "71cf9f39f57fd302a6055cdd5027ec8a52a9641db572f753712afc40653ed905",
+        "png": "b3f7a9f45ffa793842be5e5e02de1ef26cb9859ba2782aecb54c889070808ee5",
+        "size": [
+          1600,
+          830
+        ],
+        "heading": "Python · build.py · скрыто аргументов 6",
+        "masked": true,
+        "peak": 2,
+        "width": 736,
+        "height": 264,
+        "tabs": 16,
+        "hasFile": true,
+        "output": true,
+        "waiting": false,
+        "denial": false,
+        "active": true
+      },
+      "batch-view-plain": {
+        "json": "7fe3767790458b57f3cb6066d2daf305cd7986868e49e65d4a5b649dbfbb5fc9",
+        "png": "e3c0dc3b551de3053e89d523ee1a0e8614121c6cede2904297a29f36820a9c0f",
+        "size": [
+          1600,
+          830
+        ],
+        "heading": "Код · typescript",
+        "masked": true,
+        "peak": 2,
+        "width": 736,
+        "height": 234,
+        "tabs": 5,
+        "hasFile": false,
+        "output": false,
+        "waiting": false,
+        "denial": false,
+        "active": true
+      },
+      "history-repeat-saved": {
+        "json": "18bcf9c0a0ba7d3a2c6baca30e01db3579ab82c54446fedd84f0ea29d9f81cb6",
+        "png": "1167772197c14509b9cd64a5b79488df841db57abf8703183c6b888e6f877ce1",
+        "size": [
+          1600,
+          830
+        ],
+        "heading": "Код · javascript",
+        "masked": true,
+        "peak": 2,
+        "width": 736,
+        "height": 215,
+        "tabs": 35,
+        "hasFile": false,
+        "output": false,
+        "waiting": false,
+        "denial": false,
+        "active": true
+      },
+      "history-view-first": {
+        "json": "cbb9d765b3e02a4709fe6f5425a0684b130d7db8f1d4cd010587090682d45467",
+        "png": "5a15aacfeaafb083338af523543b7be554a2fd47d5248ee2e0570631493b85b7",
+        "size": [
+          1600,
+          830
+        ],
+        "heading": "Код · javascript",
+        "masked": true,
+        "peak": 1,
+        "width": 736,
+        "height": 215,
+        "tabs": 35,
+        "hasFile": false,
+        "output": false,
+        "waiting": false,
+        "denial": false,
+        "active": true
+      },
+      "file": {
+        "json": "b2aa0305e9fdd104d5356cf681ead1383c621fac564c5d636375aeb8cf665492",
+        "png": "732483407de62349aeb14c022ea40abc24dea4904a96b1df37e4562b82a9ea70",
+        "size": [
+          1600,
+          830
+        ],
+        "heading": "Python · build.py · скрыто аргументов 6",
+        "masked": true,
+        "peak": 2,
+        "width": 736,
+        "height": 264,
+        "tabs": 4,
+        "hasFile": true,
+        "output": false,
+        "waiting": false,
+        "denial": false,
+        "active": true
+      },
+      "files": {
+        "json": "90bac23244788ada0c1b66d44375c29c800ec1ce876cbc4b90e3562e4a034a67",
+        "png": "888984eaac69f18d638be857a43c891699619b8ab95e2888436d1299c1690b09",
+        "size": [
+          1600,
+          830
+        ],
+        "heading": "PowerShell · sample.ps1 · скрыто аргументов 6",
+        "masked": true,
+        "peak": 2,
+        "width": 736,
+        "height": 310,
+        "tabs": 16,
+        "hasFile": false,
+        "output": false,
+        "waiting": false,
+        "denial": false,
+        "active": true
+      },
+      "literal": {
+        "json": "3fcbb1c41763990d1f32626d0457456f1fd066c94d31c816f8bbbb004cb4ef63",
+        "png": "4725af5f7a2486d7594602a57f52cd1c4435c87fe165716ae614d00554006926",
+        "size": [
+          1600,
+          830
+        ],
+        "heading": "Python · build.py",
+        "masked": false,
+        "peak": 2,
+        "width": 736,
+        "height": 264,
+        "tabs": 12,
+        "hasFile": true,
+        "output": false,
+        "waiting": false,
+        "denial": false,
+        "active": true
+      },
+      "report": {
+        "json": "2bd6befc2e1bc0df0d7ceac4882e8ea71a414691678428d7078555822f8dbc59",
+        "png": "0ec98187aec6626cff2ffaf59ceec8976f741a913f0f3fbede087f12b18db32d",
+        "size": [
+          1600,
+          830
+        ],
+        "heading": "Python · build.py · скрыто аргументов 6",
+        "masked": true,
+        "peak": 2,
+        "width": 736,
+        "height": 264,
+        "tabs": 8,
+        "hasFile": true,
+        "output": false,
+        "waiting": false,
+        "denial": false,
+        "active": true
+      }
+    },
+    "checks": {
+      "file": {
+        "tabs": 4,
+        "captions": [
+          "Python · build.py · скрыто аргументов 6",
+          "Вывод · text"
+        ],
+        "output": true,
+        "argsVisible": false,
+        "first": false,
+        "last": true
+      },
+      "restore": {
+        "tabs": 4,
+        "captions": [
+          "Python · build.py · скрыто аргументов 6",
+          "Вывод · text"
+        ],
+        "output": true,
+        "argsVisible": false,
+        "first": false,
+        "last": true
+      },
+      "report": {
+        "tabs": 8,
+        "captions": [
+          "Python · build.py · скрыто аргументов 6",
+          "Вывод · text"
+        ],
+        "output": true,
+        "argsVisible": false,
+        "first": false,
+        "last": true
+      },
+      "reportstart": {
+        "tabs": 16,
+        "captions": [
+          "Python · build.py · скрыто аргументов 6",
+          "Вывод · text"
+        ],
+        "output": true,
+        "argsVisible": false,
+        "first": true,
+        "last": false
+      },
+      "literal": {
+        "tabs": 12,
+        "captions": [
+          "Python · build.py",
+          "Вывод · text"
+        ],
+        "output": true,
+        "argsVisible": true,
+        "first": false,
+        "last": true
+      },
+      "files": {
+        "tabs": 16,
+        "captions": [
+          "PowerShell · sample.ps1 · скрыто аргументов 6",
+          "Состояние · text",
+          "Ошибка · stderr · text"
+        ],
+        "output": false,
+        "argsVisible": false,
+        "first": false,
+        "last": false
+      },
+      "home": {
+        "tabs": 16,
+        "captions": [
+          "Код · text",
+          "Вывод · text"
+        ],
+        "output": true,
+        "argsVisible": false,
+        "first": false,
+        "last": true
+      }
+    }
+  }
+}
