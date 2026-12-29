@@ -1,0 +1,440 @@
+{
+ "inventory": "a997dfa947dfe7dc7dc71db7bd2958e9548dbf0d0037e419921f20f0021c3f79",
+ "previous": "51a278652e008700bb23c263dc42f494eca3c1adf2cd2c5b8d386acfd6540470",
+ "test": "2cbed4f6874d2e03575f2f0045270fd299457f035a6cc287c2f8af6bfcbc8040",
+ "node": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+ "runs": [
+  {
+   "version": "1.0.51",
+   "engine": "native-c2ca4def2e231a26",
+   "rows": [
+    {
+     "query": "Проверить различия и дубли ключей в двух таблицах CSV",
+     "want": "diff+",
+     "seen": "check",
+     "grouped": "check",
+     "ok": false,
+     "same": true
+    },
+    {
+     "query": "Сравнить две таблицы и проверить уникальность ключей",
+     "want": "diff+",
+     "seen": "diff",
+     "grouped": "diff",
+     "ok": false,
+     "same": true
+    },
+    {
+     "query": "Изменения и дубли в старой и новой таблицах",
+     "want": "diff+",
+     "seen": "check",
+     "grouped": "check",
+     "ok": false,
+     "same": true
+    },
+    {
+     "query": "Разница двух CSV по ID",
+     "want": "diff",
+     "seen": "none",
+     "grouped": "none",
+     "ok": false,
+     "same": true
+    },
+    {
+     "query": "Сверь обе ведомости по ключу, проверь дубли",
+     "want": "diff+",
+     "seen": "diff",
+     "grouped": "diff",
+     "ok": false,
+     "same": true
+    },
+    {
+     "query": "Различия двух Excel-файлов",
+     "want": "diff",
+     "seen": "none",
+     "grouped": "none",
+     "ok": false,
+     "same": true
+    },
+    {
+     "query": "Сверить счета в двух ведомостях",
+     "want": "diff",
+     "seen": "none",
+     "grouped": "none",
+     "ok": false,
+     "same": true
+    },
+    {
+     "query": "Сверить ключи в одной таблице на уникальность",
+     "want": "check",
+     "seen": "diff",
+     "grouped": "diff",
+     "ok": false,
+     "same": true
+    },
+    {
+     "query": "Сравнить две колонки CSV",
+     "want": "within",
+     "seen": "diff",
+     "grouped": "diff",
+     "ok": false,
+     "same": true
+    },
+    {
+     "query": "Найти дубли в CSV по ключу",
+     "want": "check",
+     "seen": "check",
+     "grouped": "check",
+     "ok": true,
+     "same": true
+    },
+    {
+     "query": "Сравнить 2 таблицы, найти дубли",
+     "want": "diff+",
+     "seen": "check",
+     "grouped": "check",
+     "ok": false,
+     "same": true
+    },
+    {
+     "query": "Compare two CSV files and flag duplicate keys",
+     "want": "diff+",
+     "seen": "diff",
+     "grouped": "diff",
+     "ok": false,
+     "same": true
+    },
+    {
+     "query": "Find differences in two tables by key including duplicate IDs",
+     "want": "diff+",
+     "seen": "diff",
+     "grouped": "diff",
+     "ok": false,
+     "same": true
+    },
+    {
+     "query": "Сравнить заказ.csv и отгрузка.csv, проверить пустые ключи",
+     "want": "diff+",
+     "seen": "diff",
+     "grouped": "diff",
+     "ok": false,
+     "same": true
+    },
+    {
+     "query": "Сравнить две версии спецификации без проверки дублей",
+     "want": "diff",
+     "seen": "check",
+     "grouped": "check",
+     "ok": false,
+     "same": true
+    },
+    {
+     "query": "Проверить обе таблицы на дубли без сравнения",
+     "want": "check",
+     "seen": "check",
+     "grouped": "check",
+     "ok": true,
+     "same": true
+    },
+    {
+     "query": "Сверить две ведомости по обозначению, найти повторяющиеся позиции",
+     "want": "diff+",
+     "seen": "check",
+     "grouped": "check",
+     "ok": false,
+     "same": true
+    },
+    {
+     "query": "Сравнить старую и новую спецификации, проверить повторы артикулов",
+     "want": "diff+",
+     "seen": "diff",
+     "grouped": "diff",
+     "ok": false,
+     "same": true
+    },
+    {
+     "query": "Сравнить две строки в одной таблице по ключу",
+     "want": "within",
+     "seen": "diff",
+     "grouped": "diff",
+     "ok": false,
+     "same": true
+    },
+    {
+     "query": "Compare two columns of one table by key",
+     "want": "within",
+     "seen": "diff",
+     "grouped": "diff",
+     "ok": false,
+     "same": true
+    },
+    {
+     "query": "SQL по двум таблицам CSV, вычислить итоги",
+     "want": "query",
+     "seen": "query",
+     "grouped": "query",
+     "ok": true,
+     "same": true
+    },
+    {
+     "query": "Сверить две таблицы без дублей",
+     "want": "diff",
+     "seen": "check",
+     "grouped": "check",
+     "ok": false,
+     "same": true
+    },
+    {
+     "query": "Сравни две таблицы по ключу ID, найди изменения и дубли",
+     "want": "diff+",
+     "seen": "diff",
+     "grouped": "diff",
+     "ok": false,
+     "same": true
+    },
+    {
+     "query": "Find duplicates in two tables without comparing them",
+     "want": "check",
+     "seen": "check",
+     "grouped": "check",
+     "ok": true,
+     "same": true
+    },
+    {
+     "query": "Сопоставить две версии Excel и найти пустые ID",
+     "want": "diff+",
+     "seen": "diff",
+     "grouped": "diff",
+     "ok": false,
+     "same": true
+    },
+    {
+     "query": "Проверить дубли в таблице по коду",
+     "want": "check",
+     "seen": "check",
+     "grouped": "check",
+     "ok": true,
+     "same": true
+    }
+   ],
+   "passed": 5,
+   "equal": 26
+  },
+  {
+   "version": "1.0.52",
+   "engine": "native-501bcf72ca456e41",
+   "rows": [
+    {
+     "query": "Проверить различия и дубли ключей в двух таблицах CSV",
+     "want": "diff+",
+     "seen": "diff+",
+     "grouped": "diff+",
+     "ok": true,
+     "same": true
+    },
+    {
+     "query": "Сравнить две таблицы и проверить уникальность ключей",
+     "want": "diff+",
+     "seen": "diff+",
+     "grouped": "diff+",
+     "ok": true,
+     "same": true
+    },
+    {
+     "query": "Изменения и дубли в старой и новой таблицах",
+     "want": "diff+",
+     "seen": "diff+",
+     "grouped": "diff+",
+     "ok": true,
+     "same": true
+    },
+    {
+     "query": "Разница двух CSV по ID",
+     "want": "diff",
+     "seen": "diff",
+     "grouped": "diff",
+     "ok": true,
+     "same": true
+    },
+    {
+     "query": "Сверь обе ведомости по ключу, проверь дубли",
+     "want": "diff+",
+     "seen": "diff+",
+     "grouped": "diff+",
+     "ok": true,
+     "same": true
+    },
+    {
+     "query": "Различия двух Excel-файлов",
+     "want": "diff",
+     "seen": "diff",
+     "grouped": "diff",
+     "ok": true,
+     "same": true
+    },
+    {
+     "query": "Сверить счета в двух ведомостях",
+     "want": "diff",
+     "seen": "diff",
+     "grouped": "diff",
+     "ok": true,
+     "same": true
+    },
+    {
+     "query": "Сверить ключи в одной таблице на уникальность",
+     "want": "check",
+     "seen": "check",
+     "grouped": "check",
+     "ok": true,
+     "same": true
+    },
+    {
+     "query": "Сравнить две колонки CSV",
+     "want": "within",
+     "seen": "none",
+     "grouped": "none",
+     "ok": true,
+     "same": true
+    },
+    {
+     "query": "Найти дубли в CSV по ключу",
+     "want": "check",
+     "seen": "check",
+     "grouped": "check",
+     "ok": true,
+     "same": true
+    },
+    {
+     "query": "Сравнить 2 таблицы, найти дубли",
+     "want": "diff+",
+     "seen": "diff+",
+     "grouped": "diff+",
+     "ok": true,
+     "same": true
+    },
+    {
+     "query": "Compare two CSV files and flag duplicate keys",
+     "want": "diff+",
+     "seen": "diff+",
+     "grouped": "diff+",
+     "ok": true,
+     "same": true
+    },
+    {
+     "query": "Find differences in two tables by key including duplicate IDs",
+     "want": "diff+",
+     "seen": "diff+",
+     "grouped": "diff+",
+     "ok": true,
+     "same": true
+    },
+    {
+     "query": "Сравнить заказ.csv и отгрузка.csv, проверить пустые ключи",
+     "want": "diff+",
+     "seen": "diff+",
+     "grouped": "diff+",
+     "ok": true,
+     "same": true
+    },
+    {
+     "query": "Сравнить две версии спецификации без проверки дублей",
+     "want": "diff",
+     "seen": "diff",
+     "grouped": "diff",
+     "ok": true,
+     "same": true
+    },
+    {
+     "query": "Проверить обе таблицы на дубли без сравнения",
+     "want": "check",
+     "seen": "check",
+     "grouped": "check",
+     "ok": true,
+     "same": true
+    },
+    {
+     "query": "Сверить две ведомости по обозначению, найти повторяющиеся позиции",
+     "want": "diff+",
+     "seen": "diff+",
+     "grouped": "diff+",
+     "ok": true,
+     "same": true
+    },
+    {
+     "query": "Сравнить старую и новую спецификации, проверить повторы артикулов",
+     "want": "diff+",
+     "seen": "diff+",
+     "grouped": "diff+",
+     "ok": true,
+     "same": true
+    },
+    {
+     "query": "Сравнить две строки в одной таблице по ключу",
+     "want": "within",
+     "seen": "none",
+     "grouped": "none",
+     "ok": true,
+     "same": true
+    },
+    {
+     "query": "Compare two columns of one table by key",
+     "want": "within",
+     "seen": "none",
+     "grouped": "none",
+     "ok": true,
+     "same": true
+    },
+    {
+     "query": "SQL по двум таблицам CSV, вычислить итоги",
+     "want": "query",
+     "seen": "query",
+     "grouped": "query",
+     "ok": true,
+     "same": true
+    },
+    {
+     "query": "Сверить две таблицы без дублей",
+     "want": "diff",
+     "seen": "diff",
+     "grouped": "diff",
+     "ok": true,
+     "same": true
+    },
+    {
+     "query": "Сравни две таблицы по ключу ID, найди изменения и дубли",
+     "want": "diff+",
+     "seen": "diff+",
+     "grouped": "diff+",
+     "ok": true,
+     "same": true
+    },
+    {
+     "query": "Find duplicates in two tables without comparing them",
+     "want": "check",
+     "seen": "check",
+     "grouped": "check",
+     "ok": true,
+     "same": true
+    },
+    {
+     "query": "Сопоставить две версии Excel и найти пустые ID",
+     "want": "diff+",
+     "seen": "diff+",
+     "grouped": "diff+",
+     "ok": true,
+     "same": true
+    },
+    {
+     "query": "Проверить дубли в таблице по коду",
+     "want": "check",
+     "seen": "check",
+     "grouped": "check",
+     "ok": true,
+     "same": true
+    }
+   ],
+   "passed": 26,
+   "equal": 26
+  }
+ ]
+}

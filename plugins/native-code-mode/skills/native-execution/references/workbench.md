@@ -1,4 +1,4 @@
-# Данные, сценарии и представления Native 1.0.51
+# Данные, сценарии и представления Native 1.0.52
 
 Действуй в текущем профиле. Точка входа `native_js.js`. Укажи краткий `title` действия. Вызов принимает один `op` и параметры `inputs` либо один `language` и `code`. Список доступных операций выдаёт `op:"help"`. Поиск по задаче работает через `inputs.query`, список раздела через `inputs.topic`, точные поля действия через `inputs.action`. Поиск даёт до трёх операций или подсказывает поле общего входа, инструмент клиента либо маршрут к сервису. Он не исполняет найденный код и не читает файлы. Смотри исполняемые примеры в навыках `$native-query` и `$native-recipe`.
 
@@ -91,7 +91,7 @@ else text(id ? JSON.parse(data.stdout.text) : data);
 const expectedHash = "464110ba2e23e25c3e685872d952962bc2f90fb96959b3b8a96e3574e9be01ce"
 const packet = await tools.mcp__native_js__js({op:"kit", title:"Подготовить пакет", output_format:"raw"})
 const m = packet.structuredContent
-if (packet.isError || m?.sha256 !== expectedHash || m.version !== "1.0.51") throw Error("Проверьте выпуск Native")
+if (packet.isError || m?.sha256 !== expectedHash || m.version !== "1.0.52") throw Error("Проверьте выпуск Native")
 store("native-kit", m)
 ```
 

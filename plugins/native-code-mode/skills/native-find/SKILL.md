@@ -14,7 +14,7 @@ description: >-
 
 Без имени файла укажи действие и признак кода, например «Выполни калибровку fit <- lm(y ~ x)». Одно `print(x)` неоднозначно. При `selection.check:"doctor"` добавь `title` к `selection.preflight` или проверь сразу несколько сред одним `op:"doctor"` с `inputs.languages`. После `found` проверь сам расчёт через `language` и `code`.
 
-К `selection.launch` добавь `title`. Для операции нужны `inputs`, для ячейки — `code`, для файла — `script_path`. Метаданные пакета не исполняй. [Передать выбор в запуск](../native-execution/references/workbench.md#передать-выбор-в-запуск).
+К `selection.launch` добавь `title`. Для операции дополни `inputs` без потери найденных полей, например `inputs:{...launch.inputs,before,after,key}`. Для ячейки добавь `code`, для файла — `script_path`. Метаданные пакета не исполняй. [Передать выбор в запуск](../native-execution/references/workbench.md#передать-выбор-в-запуск).
 
 В `queries` задай `project` по каждой задаче. `false` означает общую среду. При `projectError` исправь путь. При `signal:"spelling"` сверь назначение. Не устанавливай по похожему имени.
 

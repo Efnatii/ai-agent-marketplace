@@ -10,6 +10,8 @@ description: >-
 
 Для сверки двух версий с одновременной проверкой ключей используй один вызов. Для CSV или Excel передай пути в `before` и `after`. Для уже полученных строк передай массивы объектов. Ключ — имя столбца или список имён.
 
+Если `op:"help"` уже вернул `selection.launch`, дополни его через `inputs:{...selection.launch.inputs,before,after,key}`. Так сохраняется `audit:true`. Для сравнения столбцов внутри одного файла сначала прочти его схему и выбери запрос по строкам.
+
 ```javascript
 const call = args => tools.mcp__native_js__js({...args, output_format: "raw"})
 let r = await call({
