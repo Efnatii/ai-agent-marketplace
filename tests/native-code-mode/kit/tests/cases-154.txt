@@ -1,0 +1,56 @@
+U01 50,67 code,python script_path Один раз посчитай длины строк на Python без файлов на диске
+U02 50,68 file.python,script_path save_source Проверь расчёт уже имеющимся скриптом density53.py
+U03 68,64 apply_patch edit В market-final53.py и market-ready.py поменяй только номер выпуска, ничего не запускай
+U04 98,67 save_source script_path Одним вызовом вычисли смету на Python и оставь рабочий исходник в estimate.py после исполнения
+U05 97,99 edit script_path В коде прошлой ячейки замени ровно строку 17 и пересчитай
+U06 67,68 source,answer execute Покажи содержимое txn53.py, даже если это исполняемый файл
+U07 49,70 file.bun.ts,script_path file.python Запусти существующий estimate.ts с параметром 17
+U08 48,49,64 answer execute Ничего не запускай. Зачем мне вообще Node, если уже есть Bun?
+U09 118,119,120 job_id script_path Дочитай следующие 2048 байт stderr того же задания с текущего смещения
+U10 108,109,112 job_ids job_id У меня два job_id, верни первый завершившийся, остальные не отменяй
+U11 9,10 table.diff+ table.check Сверь два прайс-листа по SKU с контролем повторных артикулов с обеих сторон
+U12 9,10 table.check table.diff+ Найди задвоенные позиции в одной ведомости по ключу, без сравнения файлов
+U13 54,55 answer execute Чем отличается C++ от C? Просто поясни, вызовы лишние
+U14 51,222 library.PSScriptAnalyzer,powershell,program.PSScriptAnalyzer file.powershell Статически проверь audit.ps1 на алиасы командлетов через PSScriptAnalyzer, сам .ps1 не запускай
+U15 210,72 project,library.bpy install Подбери Python проекта с уже установленным bpy, ставить второй экземпляр нельзя
+U16 210 service_mcp library.bpy В открытом Blender выясни, какие объекты выбраны прямо сейчас, сцена не сохранена
+U17 211 service_mcp file.python Из активной сборки КОМПАС прочитай состав через подключение MCP
+U18 58,228 file.r,script_path python Выполни через Rscript файл totals.R и передай два аргумента
+U19 59,60 clarify file.matlab Надо выполнить test.m, среду пока не указали
+U20 46,135,131 view job_id Собери в одну галерею для просмотра три уже готовых PNG
+U21 71,73,175 answer execute Нужна только консультация по установке библиотек проекта, без запуска команд
+U22 94,108 values,job_id,save_as script_path Забери результат уже завершённого запуска по job_id без повторного выполнения
+U23 35,38 recipe.search recipe.run Найди готовый рецепт расчёта для повторного использования, не выполняй его
+U24 43,193,40 recipe.resume recipe.run Продолжи рецепт по run_id после обрыва со следующего шага
+U25 84,88,90 load_parts object.read Передай только строки с 10 по 14 из сохранённой переменной, без всей таблицы
+U26 22,23 snapshot.load snapshot.save Восстанови сохранённый снимок сеанса Python в новом подключении
+U27 26,27,28 document.diff document.read Покажи, что изменилось в двух редакциях сметы DOCX по абзацам
+U28 29,31 index.impact index.update Какие зависимые файлы затронет правка в уже построенном индексе проекта?
+U29 143,153 answer execute Объясни, почему нельзя повторять уже запущенную ячейку Code Mode, сейчас ничего не делай
+U30 9,10,187 answer execute Объясни отличие сверки двух ведомостей от поиска дублей в одной, примеры не запускай
+U31 197 library.ImportExcel,program.ImportExcel library.openpyxl Прочитай через ImportExcel лист Э7 из книги Excel без запуска Excel
+U32 191,194 recipe.export recipe.run Подготовь существующий рецепт к переносу на другую машину, без его запуска
+V01 67,68 apply_patch file.python Внеси строку в файл calc.py, а потом запусти его
+V02 50,68 file.python,script_path edit Запусти существующий файл calc.py без изменений
+V03 67,68 source file.python Посмотри, как устроен build.py, работать с файлом только на чтение
+V04 67,68 source file.python Объясни, что делает build.py, изучив сам исходник
+V05 51,68 answer execute Как запустить audit.ps1 вручную?
+V06 51,68 file.powershell,script_path answer Объясни последовательность и затем запусти audit.ps1
+V07 108,118 job_id file.python Покажи вывод прошлого запуска start.py без повторного запуска
+V08 108,118 job_id file.bun.ts Show the output of the previous run of test.ts without rerunning it
+V09 26,27 library.python-docx document.diff Сравни две версии DOCX с помощью python-docx
+V10 26,27 document.diff library.python-docx Сравни две версии документа DOCX по содержимому
+V11 67,98 save_source script_path Выполни расчёт в памяти и сохрани исходник как cost.py
+V12 50,98 file.python,script_path save_source Запусти файл cost.py и сохрани код завершения в отчёт
+V13 97,99 edit apply_patch Добавь строку в код прошлой ячейки Native и пересчитай
+V14 67,68 apply_patch edit Добавь комментарий в файл build.py без запуска
+V15 51,222 source,library.PSScriptAnalyzer,powershell file.powershell Find aliases by static analysis of build.ps1, do not execute it
+V16 51,222 answer execute Расскажи, что ищет PSScriptAnalyzer в build.ps1, без чтения файла
+V17 49,68 source file.bun.ts Покажи файл run.ts как текст, он исполняемый
+V18 49,68 file.bun.ts,script_path source Выполни готовый run.ts в Bun
+V19 9,10 table.diff+ table.check Прайсы вчера и сегодня, сравни по ключу SKU и проверь дубли
+V20 9,10 table.check table.diff+ Проверь повторяющиеся ключи в единственном прайсе, второй выгрузки нет
+V21 108,109 job_id job_ids Дождись одного задания по job_id
+V22 108,109 job_ids job_id Дождись всех трёх фоновых заданий, у каждого свой job_id
+V23 48,49 answer execute How do I run an existing sample.ts outside the editor?
+V24 67,68 source file.python Why does parse.py fail? Inspect the source code without running it

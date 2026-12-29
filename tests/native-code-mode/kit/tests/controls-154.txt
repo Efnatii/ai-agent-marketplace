@@ -1,0 +1,64 @@
+Y01 108,118,121 job_id script_path Дай последние 256 байт stderr для job_id, заново не запускай
+Y02 103,105 edit.history index.search Найди в истории ячеек исходник расчёта по фразе «налог», не выполняй его
+Y03 104 edit.show execute Покажи исходник ранее выполненной ячейки без запуска
+Y04 101 edit.fork object.fork Сделай ответвление от исходника ячейки, старую не меняй
+Y05 127,149 answer execute Покажи ошибки из уже полученного ответа, команду не повторяй
+Y06 51,75 answer execute Кратко опиши как работает изолированный запуск PowerShell
+Y07 4,184 profile object.info Проверь активную версию Native в этом чате, ничего не меняй
+Y08 50,84,86 save_as script_path Запусти Python в памяти, сохрани переменную для следующего вызова
+Y09 77,82 exec_session_reset python Сбрось только сеанс Python, оставь данные JS
+Y10 145,148 answer execute Сопоставь готовые результаты двух MCP, без новых запросов
+Y11 142,168 code_mode service_mcp Два независимых запроса к разным сервисам MCP и один по их общему результату
+Y12 100 edit.rerun table.diff Выполни код из предыдущей ячейки ещё раз без изменений
+Y13 92 values.list object.put Перечисли сохранённые переменные подключения, без значений
+Y14 89,93 values.read object.put Выгрузи только сохранённое значение по имени и версии
+Y15 46,132 view table.page На основе готовых данных построй таблицу в карточке Native
+Y16 147,148 answer execute Уточни, как в Code Mode передать 0 в следующую ячейку. Дай только подсказку, ничего не выполняй
+Y17 71,176 project install Найди, какой пакет уже установлен в виртуальной среде проекта, не устанавливай копию
+Y18 5,71,183 doctor python Найди несовместимые имена Python в папке проекта, не импортируя их
+Y19 50,195 library.openpyxl install Не устанавливай библиотеки, подбери уже имеющуюся для чтения данных из .xlsx с формулами
+Y20 128,179 native_settings execute Покажи вкладки настроек Native
+Y21 67,149 answer execute Не записывай скрипт, посчитай 23 * 17 устно
+Y22 97,107,194 edit.export execute Сохрани только проверенную вторую версию уже выполненной ячейки в расчёт.py без повторного запуска
+Y23 99,104 edit.apply execute В исходнике предыдущей ячейки замени одну строку, пока не запускай
+Y24 104,105 edit.find execute Найди все строки с фразой «сталь» в исходнике прошлой ячейки
+Y25 102 edit.rollback execute Верни исходник ячейки к версии 2 без запуска
+Y26 106 edit.diff execute Покажи разницу между ревизиями кода ячейки без повторного выполнения
+Y27 97,103,107 edit.export execute Export the source of the previous cell to analysis.ts without executing it
+Y28 101 edit.fork execute Fork the saved cell without running its code
+Y29 104 edit.show execute Show the source of the last Native cell without executing anything
+Y30 100 edit.rerun script_path Rerun the previous code cell as is
+Y31 77,81 js_reset node Сбрось сеанс Node REPL, остальные не трогай
+Y32 78,81 answer execute Только расскажи, зачем менять timeout_ms, ядро не сбрасывай
+Y33 128,129 native_code_mode_view native_settings Открой панель Code Mode в Native
+Y34 4,184 profile object.info Which version of Native is active in the current connection?
+Y35 5,71,176 doctor install Проверь, какие модули Python перекрыты файлами с теми же именами в проекте без импорта
+Y36 92 values.list object.list List the names of stored variables in this connection
+Y37 89,93 values.read object.read Прочитай версию 3 сохранённой переменной по имени без пересчёта
+Y38 95,96 values.drop object.put Удали только версию 4 сохранённой переменной, не запускай код
+Y39 83,84,87 save_as script_path Вычисли число в PowerShell и передай результат в переменную Python следующего вызова
+Y40 77,82 answer execute Не сбрасывай сеанс Python, ответь только словами
+Y41 6,132 query view Выполни SQL-запрос по готовой таблице, графика не нужна
+Y42 8,92 table.page values.list Прочитай следующий диапазон строк по ref готовой таблицы
+Y43 30,105 index.search edit.find Найди в индексе проекта файлы, в которых упомянуты ячейки
+Y44 67,68 source execute Покажи экспортированный файл history.py без повторного запуска
+Y45 103,104 answer execute Что значит edit.action history? Без вызовов инструментов
+Y46 88,90 load_parts values.read Прочитай только элементы с 3 по 5 из сохранённой переменной
+Y47 67,97 apply_patch edit В исходном файле cells.py переименуй переменную, выполнение не требуется
+Y48 142,145 service_mcp code_mode Прочитай через MCP текущую версию открытого документа КОМПАС
+Y49 26,132 document.read view Извлеки текст из PDF по страницам с указанием источника
+Y50 107,149 answer execute Коротко поясни как сохранить проверенную ячейку в script.py, ничего не запускай
+Y51 67,98 save_source edit.export Выполни новый скрипт в памяти и сохрани код как first.py
+Y52 79,108 job_id script_path Дождись уже запущенного Python скрипта task.py по job_id, не запускай заново
+Y53 116,118 job_id edit Покажи stderr предыдущей ячейки. Исходник не трогай и не запускай
+Y54 98,99 edit.apply edit.export В исходнике прошлой ячейки замени цену, потом сохрани код в cost.py
+Y55 68,104 source execute В файле runner.py есть ячейка. Прочитай код, не исправляй файл
+Y56 106 edit.diff execute Покажи различия между двумя версиями исходника ячейки
+Y57 105 edit.find execute Найди 42 в текущем коде ячейки без создания файла
+Y58 4 profile object.info Не меняй версию Native. Уточни активное подключение
+Y59 89,90 load_parts object.put Две версии сохранённого значения, загрузи только срез со второй
+Y60 77,82 exec_session_reset bun Сбрось только сеанс Bun с именем lab
+Y61 116,118 job_id edit Print the stderr of the previous code cell without running it again
+Y62 103 edit.history execute List revisions of the previous cell without executing it
+Y63 107 edit.export execute Save the verified cell to profit.py, do not run it again
+Y64 149 answer execute Дай пример вызова со сложными числами. Никаких вызовов не делай

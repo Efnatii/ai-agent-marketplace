@@ -47,7 +47,7 @@ def run(cli, source, bun, label):
             raise RuntimeError(key+' failed, see private test folder')
         return p.stdout
     try:
-        call('catalog',cli,'plugin','marketplace','add',source,'--json')
+        call('catalog',cli,'plugin','marketplace','add',source,'--json',timeout=360 if remote else 135)
         available=call('preview',cli,'plugin','list','--available','--marketplace',NAME,'--json')
         assert PLUGIN in available.decode('utf8')
         call('add',cli,'plugin','add',FULL,'--json')

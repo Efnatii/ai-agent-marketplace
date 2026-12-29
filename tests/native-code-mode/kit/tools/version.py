@@ -31,6 +31,15 @@ def stamp(version):
             needle=pattern.format(v=old).encode()
             if after.count(needle)!=1:raise ValueError('Missing or stale version in '+f.name)
             after=after.replace(needle,pattern.format(v=version).encode())
+        if f.name=='workbench.md':
+            digest=src/'flow.sha256'
+            check(digest)
+            key=digest.read_bytes().strip()
+            if not re.fullmatch(rb'[a-f0-9]{64}',key):raise ValueError('Invalid flow.sha256')
+            # The installer example refuses a mismatching factory. Pin it in the
+            # same reversible transaction as the version, even for a same-version rebuild.
+            after,n=re.subn(rb'const expectedHash = "[a-f0-9]{64}"',b'const expectedHash = "'+key+b'"',after)
+            if n!=1:raise ValueError('Missing or duplicate Code Mode hash')
         edits[f]=before,after
     values={}
     for f in src.rglob('*'):

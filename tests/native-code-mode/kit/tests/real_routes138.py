@@ -127,7 +127,8 @@ text(JSON.stringify({count:ALL_TOOLS.length,entry:found.length,available:typeof 
  return out
 def main(label):
  import installed_server
- assert label in {part+'1'+release[4:] for part in ('local','remote','field','clean','ship','ready','accept','stable')}
+ from command_skills import is_current_catalog
+ assert is_current_catalog(label,'1'+release[4:])
  temp=root/'work'/('mp-'+label)
  home=temp/'codex'
  assert not(home/'auth.json').exists()

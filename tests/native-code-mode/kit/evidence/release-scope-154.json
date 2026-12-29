@@ -1,0 +1,808 @@
+{
+  "exercised": "ca23384226ecbb8d1ffbada3c76d08fdb78cf1d925d8c31534a99340a3e41ede",
+  "engine": "native-d17c4bac2a96c59a",
+  "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+  "ready": "ca23384226ecbb8d1ffbada3c76d08fdb78cf1d925d8c31534a99340a3e41ede",
+  "preflight": {
+    "transfer": {
+      "rows": [
+        {
+          "key": "four-language-versioned-slice",
+          "want": [
+            [
+              "30",
+              "30",
+              "30"
+            ],
+            30,
+            true
+          ],
+          "observed": [
+            [
+              "30",
+              "30",
+              "30"
+            ],
+            30,
+            true
+          ],
+          "ok": true
+        },
+        {
+          "key": "compare-and-set",
+          "want": [
+            true,
+            true,
+            72,
+            true
+          ],
+          "observed": [
+            true,
+            true,
+            72,
+            true
+          ],
+          "ok": true
+        },
+        {
+          "key": "reopen-saved-value",
+          "want": [
+            true,
+            true,
+            "72"
+          ],
+          "observed": [
+            true,
+            true,
+            "72"
+          ],
+          "ok": true
+        },
+        {
+          "key": "thread-isolation",
+          "want": [
+            true,
+            true
+          ],
+          "observed": [
+            true,
+            true
+          ],
+          "ok": true
+        }
+      ],
+      "calls": 14,
+      "test": "d83c80e6cd4bc8d460f876a44d31dd674aa79a491a74518d5312bc15e87cb345",
+      "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+      "connections": 3
+    },
+    "edits": {
+      "rows": [
+        {
+          "key": "failed-source-edit-fork-diff-rollback",
+          "want": [
+            true,
+            "21",
+            "14",
+            true,
+            true,
+            "21"
+          ],
+          "observed": [
+            true,
+            "21",
+            "14",
+            true,
+            true,
+            "21"
+          ],
+          "ok": true
+        }
+      ],
+      "calls": 8,
+      "test": "d83c80e6cd4bc8d460f876a44d31dd674aa79a491a74518d5312bc15e87cb345",
+      "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+      "connections": 1
+    }
+  },
+  "guest": {
+    "isolated-c": {
+      "output": "4097,63,2200,400",
+      "exit": 0,
+      "calls": 1,
+      "wire": "28084650f96427dcebb83d8d37a5dd2543a05478f23298975eeed507f18236b5",
+      "isolated": true
+    },
+    "isolated-cpp": {
+      "output": "10 16 32 63",
+      "exit": 0,
+      "calls": 2,
+      "wire": "83b83d91b2fd2018de298f641edb913d504d249dbfad18ba6223be0d8dd88ec3",
+      "isolated": true
+    },
+    "isolated-csharp": {
+      "output": "3704",
+      "exit": 0,
+      "calls": 2,
+      "wire": "7fa999312577bc46195f4e13eca20082257b3b328caa59c7ba2182b9ae67c280",
+      "isolated": true
+    },
+    "isolated-rust": {
+      "output": "29",
+      "exit": 0,
+      "calls": 2,
+      "wire": "368732ff227f6c35508a597b314640f5820066dd587e8fe3b3f6242f8558849b",
+      "isolated": true
+    },
+    "isolated-r": {
+      "output": "4 3",
+      "exit": 0,
+      "calls": 1,
+      "wire": "156389afb7d21b3db227893eaf7ffd577d077c392dc317a1c1c58bd3578e2d95",
+      "isolated": true
+    },
+    "isolated-julia": {
+      "output": "2 4",
+      "exit": 0,
+      "calls": 2,
+      "wire": "409c8a7c50158a0809f03d86ab91d261d736fbc6ba8b0008cd46d838f893793f",
+      "isolated": true
+    },
+    "isolated-octave": {
+      "output": "2 4 1",
+      "exit": 0,
+      "calls": 2,
+      "wire": "f1781fb4b8fe4917d1351e09cd6e50986a3f3461d0be8eb55ad9e7778b79f690",
+      "isolated": true
+    },
+    "isolated-lua": {
+      "output": "2,4,5",
+      "exit": 0,
+      "calls": 1,
+      "wire": "92905e9fae33f28375e7657e102b09c04905bc6f4162f9759792f72333c1ffb7",
+      "isolated": true
+    },
+    "isolated-wasm": {
+      "output": "5",
+      "exit": 0,
+      "calls": 1,
+      "wire": "8b638c2473ee3509e643f0a83d35adc0f32f155ac559c1bcfb6217db6e03dfe3",
+      "isolated": true
+    },
+    "isolated-matlab": {
+      "output": "7 3",
+      "exit": 0,
+      "calls": 2,
+      "wire": "8ae609e9cf1fc3192f645d62869025f0723ffa7ffa6b7e09a1feb4e374eb2936",
+      "isolated": true
+    },
+    "isolated-sql": {
+      "output": "A = 2050, B = 455",
+      "exit": 0,
+      "calls": 1,
+      "wire": "317123d59f87845637dad10e310d20ba1d38507e4a65a14588f0b3fe61daa9a1",
+      "isolated": true
+    }
+  },
+  "rejected": 5,
+  "packagesTest": {
+    "pin": "ca23384226ecbb8d1ffbada3c76d08fdb78cf1d925d8c31534a99340a3e41ede",
+    "engine": "native-d17c4bac2a96c59a",
+    "file": "a3373efc36551820602e19dbed98633ee88d3d94547963d1ddf0f5c13ad8fe5a",
+    "mode": "scripted",
+    "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330"
+  },
+  "libraries": {
+    "195": {
+      "name": "book",
+      "language": "python",
+      "title": "Записать книгу и сверить формулы, оформление и диаграмму",
+      "observed": [
+        "=B2+B3",
+        "D1:E1",
+        true
+      ],
+      "want": [
+        "=B2+B3",
+        "D1:E1",
+        true
+      ],
+      "code": "79fc7b1d2bc7d860cdd4bfd16b740e31f49716c3ec15391a1ceb4d7c24b5385d"
+    },
+    "196": {
+      "name": "book",
+      "language": "python",
+      "title": "Записать книгу и сверить формулы, оформление и диаграмму",
+      "observed": [
+        1,
+        42
+      ],
+      "want": [
+        1,
+        42
+      ],
+      "code": "79fc7b1d2bc7d860cdd4bfd16b740e31f49716c3ec15391a1ceb4d7c24b5385d"
+    },
+    "197": {
+      "name": "excel",
+      "language": "powershell",
+      "title": "Получить позиции Excel без запуска Office",
+      "observed": [
+        2,
+        42
+      ],
+      "want": [
+        2,
+        42
+      ],
+      "code": "50ac357d3de83dfcb029a458759d914b320f76b46f9d27145fa7764cfb1aaa5f"
+    },
+    "198": {
+      "name": "parquet",
+      "language": "python",
+      "title": "Сгруппировать 100 тысяч строк Parquet и сверить итоги двух движков",
+      "observed": [
+        [
+          0,
+          50000,
+          2499950000
+        ],
+        [
+          1,
+          50000,
+          2500000000
+        ],
+        true
+      ],
+      "want": [
+        [
+          0,
+          50000,
+          2499950000
+        ],
+        [
+          1,
+          50000,
+          2500000000
+        ],
+        true
+      ],
+      "code": "a8252f360ab94271e06304fe38bf14bdc3a4cc765d9213ee8deb190e8c3a541d"
+    },
+    "199": {
+      "name": "pdf",
+      "language": "python",
+      "title": "Получить PNG третьей страницы и восстановить таблицу по границам",
+      "observed": [
+        true,
+        300,
+        200
+      ],
+      "want": [
+        true,
+        300,
+        200
+      ],
+      "code": "83d39e51ad2c8c16995311dc28249b914f3336c01f72394faf9ccdd3d815ff80"
+    },
+    "200": {
+      "name": "pdf",
+      "language": "python",
+      "title": "Получить PNG третьей страницы и восстановить таблицу по границам",
+      "observed": [
+        [
+          "ID",
+          "Qty"
+        ],
+        [
+          "QF7",
+          "13"
+        ]
+      ],
+      "want": [
+        [
+          "ID",
+          "Qty"
+        ],
+        [
+          "QF7",
+          "13"
+        ]
+      ],
+      "code": "83d39e51ad2c8c16995311dc28249b914f3336c01f72394faf9ccdd3d815ff80"
+    },
+    "201": {
+      "name": "office",
+      "language": "python",
+      "title": "Преобразовать презентацию в Markdown, записать и проверить таблицу Word",
+      "observed": [
+        true,
+        true
+      ],
+      "want": [
+        true,
+        true
+      ],
+      "code": "c47afee37e39f8cb1fd1195f03423c525b62d5eee9dec9381f05b7ebca932586"
+    },
+    "203": {
+      "name": "office",
+      "language": "python",
+      "title": "Преобразовать презентацию в Markdown, записать и проверить таблицу Word",
+      "observed": [
+        "Heading 1",
+        "KNS",
+        2
+      ],
+      "want": [
+        "Heading 1",
+        "KNS",
+        2
+      ],
+      "code": "c47afee37e39f8cb1fd1195f03423c525b62d5eee9dec9381f05b7ebca932586"
+    },
+    "202": {
+      "name": "raster",
+      "language": "python",
+      "title": "Проверить OCR и найти два отдельных контура без обращения к сети",
+      "observed": "47053",
+      "want": "47053",
+      "code": "e8d363a547ba0b05591f8f6aa2d973ec8747758402ac213a9e31bd4ef66f6ef3"
+    },
+    "223": {
+      "name": "raster",
+      "language": "python",
+      "title": "Проверить OCR и найти два отдельных контура без обращения к сети",
+      "observed": [
+        100,
+        600
+      ],
+      "want": [
+        100,
+        600
+      ],
+      "code": "e8d363a547ba0b05591f8f6aa2d973ec8747758402ac213a9e31bd4ef66f6ef3"
+    },
+    "204": {
+      "name": "references",
+      "language": "python",
+      "title": "Разобрать опечатку в позиции и взвешенные связи схемы",
+      "observed": [
+        "5SP-4416",
+        true
+      ],
+      "want": [
+        "5SP-4416",
+        true
+      ],
+      "code": "0a62cd873dada74c8a2b74a5eaf0df299c3817dbfcf8042cf12cf3c9cecbba53"
+    },
+    "205": {
+      "name": "references",
+      "language": "python",
+      "title": "Разобрать опечатку в позиции и взвешенные связи схемы",
+      "observed": [
+        [
+          "A",
+          "B",
+          "D"
+        ],
+        5,
+        false
+      ],
+      "want": [
+        [
+          "A",
+          "B",
+          "D"
+        ],
+        5,
+        false
+      ],
+      "code": "0a62cd873dada74c8a2b74a5eaf0df299c3817dbfcf8042cf12cf3c9cecbba53"
+    },
+    "206": {
+      "name": "references",
+      "language": "python",
+      "title": "Разобрать опечатку в позиции и взвешенные связи схемы",
+      "observed": 5.0,
+      "want": 5,
+      "code": "0a62cd873dada74c8a2b74a5eaf0df299c3817dbfcf8042cf12cf3c9cecbba53"
+    },
+    "207": {
+      "name": "step",
+      "language": "python",
+      "title": "Сохранить и перечитать STEP, сверить объём прямоугольного тела",
+      "observed": [
+        1,
+        120.0
+      ],
+      "want": [
+        1,
+        120
+      ],
+      "code": "fde64b824568f76ba72970aa416c22197d3a78ef287b3abb1937b1b6517c5958"
+    },
+    "208": {
+      "name": "cad",
+      "language": "python",
+      "title": "Сверить слои DXF и найти незамкнутую сетку STL",
+      "observed": [
+        "SCH",
+        "Q7",
+        1
+      ],
+      "want": [
+        "SCH",
+        "Q7",
+        1
+      ],
+      "code": "295b70f23c94a055659f3e6629fa4f5a4de782bcfd3cc763d600af83d7de462f"
+    },
+    "209": {
+      "name": "cad",
+      "language": "python",
+      "title": "Сверить слои DXF и найти незамкнутую сетку STL",
+      "observed": [
+        true,
+        false,
+        24.0
+      ],
+      "want": [
+        true,
+        false,
+        24
+      ],
+      "code": "295b70f23c94a055659f3e6629fa4f5a4de782bcfd3cc763d600af83d7de462f"
+    },
+    "212": {
+      "name": "math",
+      "language": "python",
+      "title": "Сверить размерность, спектр, разреженную систему и целочисленный минимум",
+      "observed": [
+        1.25,
+        true
+      ],
+      "want": [
+        1.25,
+        true
+      ],
+      "code": "a14302804c8bc0dd37fb8deef82b5888d594bd673cdb748917802849ebf0db22"
+    },
+    "213": {
+      "name": "math",
+      "language": "python",
+      "title": "Сверить размерность, спектр, разреженную систему и целочисленный минимум",
+      "observed": [
+        1.0,
+        3.0
+      ],
+      "want": [
+        1,
+        3
+      ],
+      "code": "a14302804c8bc0dd37fb8deef82b5888d594bd673cdb748917802849ebf0db22"
+    },
+    "214": {
+      "name": "math",
+      "language": "python",
+      "title": "Сверить размерность, спектр, разреженную систему и целочисленный минимум",
+      "observed": [
+        2.0,
+        3.0
+      ],
+      "want": [
+        2,
+        3
+      ],
+      "code": "a14302804c8bc0dd37fb8deef82b5888d594bd673cdb748917802849ebf0db22"
+    },
+    "215": {
+      "name": "math",
+      "language": "python",
+      "title": "Сверить размерность, спектр, разреженную систему и целочисленный минимум",
+      "observed": [
+        8.0,
+        [
+          -0.0,
+          4.0
+        ]
+      ],
+      "want": [
+        8,
+        [
+          0,
+          4
+        ]
+      ],
+      "code": "a14302804c8bc0dd37fb8deef82b5888d594bd673cdb748917802849ebf0db22"
+    },
+    "230": {
+      "name": "math",
+      "language": "python",
+      "title": "Сверить размерность, спектр, разреженную систему и целочисленный минимум",
+      "observed": true,
+      "want": true,
+      "code": "a14302804c8bc0dd37fb8deef82b5888d594bd673cdb748917802849ebf0db22"
+    },
+    "221": {
+      "name": "parse",
+      "language": "python",
+      "title": "Отличить корректную функцию C++ от оборванного объявления без компиляции",
+      "observed": [
+        true,
+        true
+      ],
+      "want": [
+        true,
+        true
+      ],
+      "code": "58033c1acda26e026c37134d317168013af978c275f24595ffed9f8da69789ae"
+    },
+    "229": {
+      "name": "ffmpeg",
+      "language": "python",
+      "title": "Извлечь первый кадр двухцветного ролика и проверить его цвет",
+      "observed": [
+        64,
+        48,
+        true
+      ],
+      "want": [
+        64,
+        48,
+        true
+      ],
+      "code": "c7db7551bf4220dc39d39c011064c45b3f92400ee4ceed510210030c97885ee8"
+    },
+    "218": {
+      "name": "node",
+      "language": "node",
+      "title": "Проверить JSON Schema, данные CSV и границы диапазона npm",
+      "observed": [
+        true,
+        false,
+        false
+      ],
+      "want": [
+        true,
+        false,
+        false
+      ],
+      "code": "a7a96283d8223ca4c4bdc90a42ecb3a71d2fb0b4c1eea442b07251755fde8613"
+    },
+    "219": {
+      "name": "node",
+      "language": "node",
+      "title": "Проверить JSON Schema, данные CSV и границы диапазона npm",
+      "observed": [
+        1,
+        "a,b\nc",
+        "7",
+        0
+      ],
+      "want": [
+        1,
+        "a,b\nc",
+        "7",
+        0
+      ],
+      "code": "a7a96283d8223ca4c4bdc90a42ecb3a71d2fb0b4c1eea442b07251755fde8613"
+    },
+    "220": {
+      "name": "node",
+      "language": "node",
+      "title": "Проверить JSON Schema, данные CSV и границы диапазона npm",
+      "observed": [
+        true,
+        false,
+        false
+      ],
+      "want": [
+        true,
+        false,
+        false
+      ],
+      "code": "a7a96283d8223ca4c4bdc90a42ecb3a71d2fb0b4c1eea442b07251755fde8613"
+    },
+    "217": {
+      "name": "bun",
+      "language": "bun",
+      "title": "Посчитать стоимость в TypeScript без округления промежуточных сумм",
+      "observed": [
+        "70.40",
+        "1.01"
+      ],
+      "want": [
+        "70.40",
+        "1.01"
+      ],
+      "code": "75a69002b937bad90eb4bbc31b36745fc2d78a81ad546a5dd42419a1ae1dfa46"
+    },
+    "226": {
+      "name": "powershell",
+      "language": "powershell",
+      "title": "Проверить сценарий статически и прочитать сведения CIM",
+      "observed": true,
+      "want": true,
+      "code": "8055327da30c4d9e9a09270ad40a6d0c9ebc96a18d00de1ffaf193638069b92c"
+    },
+    "222": {
+      "name": "powershell",
+      "language": "powershell",
+      "title": "Проверить сценарий статически и прочитать сведения CIM",
+      "observed": [
+        true,
+        true
+      ],
+      "want": [
+        true,
+        true
+      ],
+      "code": "8055327da30c4d9e9a09270ad40a6d0c9ebc96a18d00de1ffaf193638069b92c"
+    },
+    "227": {
+      "name": "com",
+      "language": "powershell",
+      "title": "Проверить версию только уже открытого экземпляра Excel",
+      "observed": true,
+      "want": true,
+      "code": "3bc92af00fd197c3e8e161a871fd658ba4272939ce465185bc9cdbd88c932f93"
+    },
+    "228": {
+      "name": "r",
+      "language": "r",
+      "title": "Сгруппировать позиции в R с помощью data.table",
+      "observed": [
+        7,
+        9
+      ],
+      "want": [
+        7,
+        9
+      ],
+      "code": "5da8b20e38665fb8697974ff38a0238290e5056cbf94ef89a26be41e0132f402"
+    },
+    "216": {
+      "name": "matlab",
+      "language": "matlab",
+      "title": "Вычислить выход усилителя в несохранённой модели Simulink",
+      "observed": 42,
+      "want": 42,
+      "code": "373b7cb15f2ad0b7658b81f92fb41e26499072a552ec80a3a019c909ddc094be"
+    },
+    "224": {
+      "name": "files",
+      "language": "node",
+      "title": "Найти точную строку ripgrep и сверить изменения Git без записи",
+      "observed": [
+        true,
+        true
+      ],
+      "want": [
+        true,
+        true
+      ],
+      "code": "f311f829932f6d437e2c9b5d069dc3ac81e8866a9068ba442599899c087bb5f2"
+    },
+    "225": {
+      "name": "files",
+      "language": "node",
+      "title": "Найти точную строку ripgrep и сверить изменения Git без записи",
+      "observed": [
+        true,
+        true
+      ],
+      "want": [
+        true,
+        true
+      ],
+      "code": "f311f829932f6d437e2c9b5d069dc3ac81e8866a9068ba442599899c087bb5f2"
+    }
+  },
+  "runs": 19,
+  "revision": {
+    "before": {
+      "engine": "native-e04fac5a533efd94",
+      "driver": "54fe855c223bd84eabfc95971df71ec8c72669b8f0ea99722c556342b0701f1a",
+      "module": "9c79a813220564af953e7359213b770248f3a4f083aea27ec4e4f946811b8654",
+      "router": "f5ff5b9064ec3e7d94f2349112bb33dfe62aa717a514947e1a079094795a9c1c",
+      "cases": [
+        {
+          "name": "bun",
+          "version": 2,
+          "lines": 2,
+          "sameJob": true,
+          "running": true,
+          "stdout": "1513",
+          "match": false,
+          "reopen": null,
+          "ok": false
+        },
+        {
+          "name": "powershell",
+          "version": 2,
+          "lines": 2,
+          "sameJob": true,
+          "running": true,
+          "stdout": "1513",
+          "match": false,
+          "reopen": null,
+          "ok": false
+        },
+        {
+          "name": "python",
+          "version": 2,
+          "lines": 3,
+          "sameJob": true,
+          "running": true,
+          "stdout": "1513",
+          "match": false,
+          "reopen": null,
+          "ok": false
+        },
+        {
+          "name": "unnamed",
+          "exposed": false,
+          "ok": true
+        },
+        {
+          "name": "failed",
+          "exposed": false,
+          "ok": false
+        }
+      ]
+    },
+    "final": {
+      "engine": "native-d17c4bac2a96c59a",
+      "driver": "54fe855c223bd84eabfc95971df71ec8c72669b8f0ea99722c556342b0701f1a",
+      "module": "094d32ea5eb240074b4fb1adc994c367eb8066d956d1012dab3158446aca3d3f",
+      "router": "db8827bfbafa4386268d746517a0a17d9e0d936278635c34aa2c8ea85032a258",
+      "cases": [
+        {
+          "name": "bun",
+          "version": 2,
+          "lines": 2,
+          "sameJob": true,
+          "running": true,
+          "stdout": "1513",
+          "match": true,
+          "reopen": true,
+          "ok": true
+        },
+        {
+          "name": "powershell",
+          "version": 2,
+          "lines": 2,
+          "sameJob": true,
+          "running": true,
+          "stdout": "1513",
+          "match": true,
+          "reopen": true,
+          "ok": true
+        },
+        {
+          "name": "python",
+          "version": 2,
+          "lines": 3,
+          "sameJob": true,
+          "running": true,
+          "stdout": "1513",
+          "match": true,
+          "reopen": true,
+          "ok": true
+        },
+        {
+          "name": "unnamed",
+          "exposed": false,
+          "ok": true
+        },
+        {
+          "name": "failed",
+          "exposed": true,
+          "ok": true
+        }
+      ]
+    }
+  }
+}

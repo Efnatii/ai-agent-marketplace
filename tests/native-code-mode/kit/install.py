@@ -1,6 +1,6 @@
 """Local installation into a named Codex home. Zero profile copies. No network."""
 from __future__ import annotations
-import argparse, contextlib, copy, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time, tomllib
+import argparse, contextlib, copy, functools, hashlib, json, os, re, shutil, stat, subprocess, sys, tempfile, time, tomllib
 from pathlib import Path, PurePosixPath
 sys.dont_write_bytecode=True
 ROOT=Path(__file__).resolve().parent
@@ -31,6 +31,24 @@ def atomic(file,data,expected=None):
         os.replace(tmp,file)
     finally:
         if tmp.is_file():tmp.unlink()
+def check_member(root,path):
+    """Read-only verification of an existing package member, never permission to write."""
+    if os.name!='nt':
+        return prepare.assert_no_redirect(root,path)
+    # Check every component, including the leaf. Reject all reparse points and
+    # resolve the full path once, instead of reopening every ancestor repeatedly.
+    current=root
+    for bit in path.relative_to(root).parts:
+        if bit in ('..','.') or ':' in bit:raise ValueError('Путь за пределами пакета')
+        current=current/bit
+        try:info=current.lstat()
+        except FileNotFoundError:
+            # Repair must use the original policy for all missing destinations.
+            return prepare.assert_no_redirect(root,path)
+        if info.st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+            raise ValueError('Переадресация в пакете Native: '+str(current))
+    if current.resolve(strict=True)!=path:raise ValueError('Изменён путь файла Native: '+str(path))
+
 def validate(root,manifest):
     seen=set()
     for rel,expected in manifest.items():
@@ -40,20 +58,20 @@ def validate(root,manifest):
             not (rel.startswith(REL+'/') or rel=='.agents/plugins/marketplace.json') or rel.casefold() in seen):
             raise ValueError('Недопустимый путь в описи')
         f=root/rel
-        prepare.assert_no_redirect(root,f)
+        check_member(root,f)
         if not f.is_file() or digest(f)!=expected:raise ValueError('Повреждён файл '+rel)
         seen.add(rel.casefold())
     if not {REL+'/server.mjs',REL+'/plugin.json',REL+'/agent.mjs','.agents/plugins/marketplace.json'}<=set(manifest):
         raise ValueError('Неполная опись')
     for f in (root/REL).rglob('*'):
-        prepare.assert_no_redirect(root,f)
+        check_member(root,f)
         if f.is_file() and f.relative_to(root).as_posix() not in manifest:
             raise ValueError('Неучтённый файл в каталоге плагина: '+str(f.relative_to(root)))
 def validate_cache(folder,manifest):
     for rel,expected in manifest.items():
         if not rel.startswith(REL+'/'):continue
         f=folder/rel[len(REL)+1:]
-        prepare.assert_no_redirect(folder,f)
+        check_member(folder,f)
         if not f.is_file() or digest(f)!=expected:raise RuntimeError('Кэш плагина расходится с описью: '+rel)
 def stage(profile):
     manifest=load(ROOT/'inventory.json')
@@ -247,7 +265,7 @@ def registered_caches(profile,only=None,excluded=()):
         if source in excluded:continue
         yield folder,source,manifest
 
-def cache_contents(profile,folder,source,manifest):
+def cache_contents(profile,folder,source,manifest,*,hold=None):
     validate(source,manifest)
     if load(source/REL/'plugin.json')['version']!=folder.name:
         raise ValueError('Версия кэша расходится с источником')
@@ -255,12 +273,15 @@ def cache_contents(profile,folder,source,manifest):
     for rel,expected in manifest.items():
         if not rel.startswith(REL+'/'):continue
         path=folder/rel[len(REL)+1:]
-        prepare.assert_no_redirect(profile,path)
+        check_member(profile,path)
         if not path.exists():
             missing[path]=(source/rel,expected)
-        elif not path.is_file() or digest(path)!=expected:
+            continue
+        if not path.is_file():raise ValueError('Ожидался файл прежнего Native: '+rel)
+        if hold is not None:pin_sources(hold,path)
+        if digest(path)!=expected:
             raise ValueError('Изменён файл прежнего Native. Запись отменена. '+rel)
-        else:existing[path]=expected
+        existing[path]=expected
     return existing,missing
 
 def restore_missing(profile,filename,original,expected):
@@ -317,12 +338,8 @@ def repair_cache(profile,version):
             atomic(journal,encode(result))
         return result
 
-def pin_sources(stack,path):
-    # A path pinned by the Windows kernel cannot be removed during plugin add.
-    # Native handles avoid exhausting Python's CRT file descriptors after many upgrades.
-    if os.name!='nt':
-        stack.enter_context(path.open('rb'))
-        return
+@functools.cache
+def file_api():
     import ctypes as win
     from ctypes import wintypes as t
     kernel=win.WinDLL('kernel32',use_last_error=True)
@@ -331,9 +348,19 @@ def pin_sources(stack,path):
     create.restype=t.HANDLE
     close.argtypes=[t.HANDLE]
     close.restype=t.BOOL
+    return create,close,t.HANDLE(-1).value
+
+def pin_sources(stack,path):
+    # A path pinned by the Windows kernel cannot be removed during plugin add.
+    # Native handles avoid exhausting Python's CRT file descriptors after many upgrades.
+    if os.name!='nt':
+        stack.enter_context(path.open('rb'))
+        return
+    import ctypes as win
+    create,close,invalid=file_api()
     # GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, OPEN_EXISTING.
     handle=create(str(path),0x80000000,3,None,3,0x00200000,None)
-    if handle==t.HANDLE(-1).value:
+    if handle==invalid:
         raise win.WinError(win.get_last_error())
     stack.callback(close,handle)
 
@@ -343,12 +370,11 @@ def protect_other_releases(profile,*excluded_sources):
     with contextlib.ExitStack() as held:
         pinned={}
         for folder,source,manifest in registered_caches(profile,excluded=excluded_sources):
-            existing,_=cache_contents(profile,folder,source,manifest)
-            for path,expected in existing.items():
-                pin_sources(held,path)
-                if digest(path)!=expected:
-                    raise ValueError('Файл Native изменился при подготовке обновления')
-                pinned[path]=expected
+            # Acquire the kernel pin before the first digest. A second digest
+            # immediately before yield only reread the same file. Still verify
+            # every entry after the CLI has returned, while all pins are held.
+            existing,_=cache_contents(profile,folder,source,manifest,hold=held)
+            pinned.update(existing)
         yield
         if any(not path.is_file() or digest(path)!=expected for path,expected in pinned.items()):
             raise RuntimeError('Кэш предыдущего подключения изменился при установке')
@@ -382,7 +408,7 @@ def read_previous_release(profile,previous,source):
         for rel,expected in manifest.items():
             if not rel.startswith(REL+'/'):continue
             f=folder/rel[len(REL)+1:]
-            prepare.assert_no_redirect(profile,f)
+            check_member(profile,f)
             if not f.is_file():
                 raise ValueError('Прежняя установка неполна. Отсутствует '+rel)
             handle=readers.enter_context(f.open('rb'))

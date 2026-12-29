@@ -35,7 +35,7 @@ report.browser=br.version();
 try{
   const ctx=await br.newContext({locale:'ru-RU',viewport:{width:1088,height:900}});
   await ctx.route('**/*',r=>{report.errors.push('Unexpected network');return r.abort()});
-  for(const [width,theme]of(scale?[[736,'dark'],[736,'light']]:mode==='full'?[[736,'dark'],[362,'dark'],[1024,'light']]:[[736,'dark']])){
+  for(const [width,theme]of(scale?[[736,'dark'],[736,'light']]:mode==='full'||mode==='source-lines'?[[736,'dark'],[362,'dark'],[1024,'light']]:[[736,'dark']])){
     const page=await ctx.newPage();page.setDefaultTimeout(3800);
     await page.emulateMedia({colorScheme:theme});
     page.on('pageerror',e=>report.errors.push(e.message));
@@ -82,6 +82,11 @@ try{
     const click=sel=>q(sel).first().evaluate(el=>el.click());
     const summary=t=>ui.locator('summary').filter({hasText:t}).first().evaluate(el=>el.click());
     const snap=async name=>{await idle();return page.locator('iframe').screenshot({path:join(out,name+'-'+width+'.png'),animations:'disabled'})};
+    if(mode.startsWith('source-lines')){
+      const {checkLines}=await import('./source_cards_154.mjs');
+      await checkLines({show,q,report,snap,fixturesByKind,theme,width});
+      await page.close();continue;
+    }
     if(mode.startsWith('focus')){
       const {checkFocus}=await import('./focus_123.mjs');
       await checkFocus({ui,show,q,click,report,idle});

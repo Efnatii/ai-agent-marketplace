@@ -1,0 +1,1075 @@
+{
+  "source": "de5e72e0cc464757deea1f4949a6739481abfe988fc98d6eef0e6ee57e53c4e6",
+  "inputs": "7fafef1ff799476b8ae622127f572b1ef48696ad756671cf1f7b81538f9d93dc",
+  "inventory": [
+    "edd6f3e3ac1b4429eb6144cf6648078b7d464a31a9e967ef2f35f675b114bf8e",
+    "ca23384226ecbb8d1ffbada3c76d08fdb78cf1d925d8c31534a99340a3e41ede"
+  ],
+  "model": false,
+  "firstExcluded": true,
+  "tasks": [
+    "U01",
+    "U07",
+    "U08",
+    "V06",
+    "V10"
+  ],
+  "rows": [
+    {
+      "order": [
+        "0s",
+        "0b",
+        "1b",
+        "1s"
+      ],
+      "us": {
+        "0s": 17037,
+        "0b": 6974,
+        "1b": 4453,
+        "1s": 13494
+      },
+      "bytes": {
+        "0s": 6914,
+        "0b": 4397,
+        "1b": 4397,
+        "1s": 6912
+      },
+      "answers": {
+        "0s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "0b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "1b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "1s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ]
+      }
+    },
+    {
+      "order": [
+        "1b",
+        "1s",
+        "0s",
+        "0b"
+      ],
+      "us": {
+        "1b": 3195,
+        "1s": 11171,
+        "0s": 14327,
+        "0b": 5984
+      },
+      "bytes": {
+        "1b": 4396,
+        "1s": 6914,
+        "0s": 6915,
+        "0b": 4397
+      },
+      "answers": {
+        "1b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "1s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "0s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "0b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ]
+      }
+    },
+    {
+      "order": [
+        "0b",
+        "0s",
+        "1s",
+        "1b"
+      ],
+      "us": {
+        "0b": 5127,
+        "0s": 10476,
+        "1s": 9369,
+        "1b": 3634
+      },
+      "bytes": {
+        "0b": 4397,
+        "0s": 6913,
+        "1s": 6913,
+        "1b": 4396
+      },
+      "answers": {
+        "0b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "0s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "1s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "1b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ]
+      }
+    },
+    {
+      "order": [
+        "1s",
+        "1b",
+        "0b",
+        "0s"
+      ],
+      "us": {
+        "1s": 9940,
+        "1b": 4142,
+        "0b": 5086,
+        "0s": 12185
+      },
+      "bytes": {
+        "1s": 6913,
+        "1b": 4396,
+        "0b": 4397,
+        "0s": 6913
+      },
+      "answers": {
+        "1s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "1b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "0b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "0s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ]
+      }
+    },
+    {
+      "order": [
+        "0s",
+        "0b",
+        "1b",
+        "1s"
+      ],
+      "us": {
+        "0s": 10652,
+        "0b": 5506,
+        "1b": 3003,
+        "1s": 7746
+      },
+      "bytes": {
+        "0s": 6913,
+        "0b": 4396,
+        "1b": 4397,
+        "1s": 6915
+      },
+      "answers": {
+        "0s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "0b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "1b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "1s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ]
+      }
+    },
+    {
+      "order": [
+        "1b",
+        "1s",
+        "0s",
+        "0b"
+      ],
+      "us": {
+        "1b": 2742,
+        "1s": 10341,
+        "0s": 9036,
+        "0b": 4396
+      },
+      "bytes": {
+        "1b": 4396,
+        "1s": 6914,
+        "0s": 6911,
+        "0b": 4397
+      },
+      "answers": {
+        "1b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "1s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "0s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "0b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ]
+      }
+    },
+    {
+      "order": [
+        "0b",
+        "0s",
+        "1s",
+        "1b"
+      ],
+      "us": {
+        "0b": 4412,
+        "0s": 10366,
+        "1s": 7749,
+        "1b": 3076
+      },
+      "bytes": {
+        "0b": 4397,
+        "0s": 6915,
+        "1s": 6912,
+        "1b": 4397
+      },
+      "answers": {
+        "0b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "0s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "1s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "1b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ]
+      }
+    },
+    {
+      "order": [
+        "1s",
+        "1b",
+        "0b",
+        "0s"
+      ],
+      "us": {
+        "1s": 7687,
+        "1b": 1817,
+        "0b": 4576,
+        "0s": 10139
+      },
+      "bytes": {
+        "1s": 6914,
+        "1b": 4397,
+        "0b": 4397,
+        "0s": 6912
+      },
+      "answers": {
+        "1s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "1b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "0b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "0s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ]
+      }
+    },
+    {
+      "order": [
+        "0s",
+        "0b",
+        "1b",
+        "1s"
+      ],
+      "us": {
+        "0s": 10896,
+        "0b": 4158,
+        "1b": 3535,
+        "1s": 6542
+      },
+      "bytes": {
+        "0s": 6913,
+        "0b": 4397,
+        "1b": 4397,
+        "1s": 6913
+      },
+      "answers": {
+        "0s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "0b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "1b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "1s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ]
+      }
+    },
+    {
+      "order": [
+        "1b",
+        "1s",
+        "0s",
+        "0b"
+      ],
+      "us": {
+        "1b": 2703,
+        "1s": 5960,
+        "0s": 8615,
+        "0b": 3774
+      },
+      "bytes": {
+        "1b": 4397,
+        "1s": 6913,
+        "0s": 6914,
+        "0b": 4397
+      },
+      "answers": {
+        "1b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "1s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "0s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "0b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ]
+      }
+    },
+    {
+      "order": [
+        "0b",
+        "0s",
+        "1s",
+        "1b"
+      ],
+      "us": {
+        "0b": 4005,
+        "0s": 7949,
+        "1s": 7683,
+        "1b": 2650
+      },
+      "bytes": {
+        "0b": 4396,
+        "0s": 6914,
+        "1s": 6912,
+        "1b": 4397
+      },
+      "answers": {
+        "0b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "0s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "1s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "1b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ]
+      }
+    },
+    {
+      "order": [
+        "1s",
+        "1b",
+        "0b",
+        "0s"
+      ],
+      "us": {
+        "1s": 7333,
+        "1b": 2134,
+        "0b": 4130,
+        "0s": 8093
+      },
+      "bytes": {
+        "1s": 6913,
+        "1b": 4397,
+        "0b": 4397,
+        "0s": 6914
+      },
+      "answers": {
+        "1s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "1b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "0b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "0s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ]
+      }
+    },
+    {
+      "order": [
+        "0s",
+        "0b",
+        "1b",
+        "1s"
+      ],
+      "us": {
+        "0s": 7690,
+        "0b": 4330,
+        "1b": 2502,
+        "1s": 5415
+      },
+      "bytes": {
+        "0s": 6913,
+        "0b": 4397,
+        "1b": 4397,
+        "1s": 6914
+      },
+      "answers": {
+        "0s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "0b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "1b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "1s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ]
+      }
+    },
+    {
+      "order": [
+        "1b",
+        "1s",
+        "0s",
+        "0b"
+      ],
+      "us": {
+        "1b": 2126,
+        "1s": 8134,
+        "0s": 11550,
+        "0b": 3960
+      },
+      "bytes": {
+        "1b": 4396,
+        "1s": 6913,
+        "0s": 6915,
+        "0b": 4396
+      },
+      "answers": {
+        "1b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "1s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "0s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "0b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ]
+      }
+    },
+    {
+      "order": [
+        "0b",
+        "0s",
+        "1s",
+        "1b"
+      ],
+      "us": {
+        "0b": 3842,
+        "0s": 7785,
+        "1s": 7694,
+        "1b": 2832
+      },
+      "bytes": {
+        "0b": 4397,
+        "0s": 6915,
+        "1s": 6914,
+        "1b": 4396
+      },
+      "answers": {
+        "0b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "0s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "1s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "1b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ]
+      }
+    },
+    {
+      "order": [
+        "1s",
+        "1b",
+        "0b",
+        "0s"
+      ],
+      "us": {
+        "1s": 6717,
+        "1b": 2340,
+        "0b": 3842,
+        "0s": 7613
+      },
+      "bytes": {
+        "1s": 6913,
+        "1b": 4397,
+        "0b": 4397,
+        "0s": 6913
+      },
+      "answers": {
+        "1s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "1b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "0b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "0s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ]
+      }
+    },
+    {
+      "order": [
+        "0s",
+        "0b",
+        "1b",
+        "1s"
+      ],
+      "us": {
+        "0s": 7694,
+        "0b": 3967,
+        "1b": 2976,
+        "1s": 6246
+      },
+      "bytes": {
+        "0s": 6914,
+        "0b": 4397,
+        "1b": 4396,
+        "1s": 6911
+      },
+      "answers": {
+        "0s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "0b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "1b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "1s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ]
+      }
+    },
+    {
+      "order": [
+        "1b",
+        "1s",
+        "0s",
+        "0b"
+      ],
+      "us": {
+        "1b": 2751,
+        "1s": 6696,
+        "0s": 8581,
+        "0b": 3740
+      },
+      "bytes": {
+        "1b": 4396,
+        "1s": 6914,
+        "0s": 6914,
+        "0b": 4397
+      },
+      "answers": {
+        "1b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "1s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "0s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "0b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ]
+      }
+    },
+    {
+      "order": [
+        "0b",
+        "0s",
+        "1s",
+        "1b"
+      ],
+      "us": {
+        "0b": 4284,
+        "0s": 10106,
+        "1s": 10756,
+        "1b": 2872
+      },
+      "bytes": {
+        "0b": 4397,
+        "0s": 6915,
+        "1s": 6913,
+        "1b": 4397
+      },
+      "answers": {
+        "0b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "0s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "1s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "1b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ]
+      }
+    },
+    {
+      "order": [
+        "1s",
+        "1b",
+        "0b",
+        "0s"
+      ],
+      "us": {
+        "1s": 11248,
+        "1b": 3809,
+        "0b": 4153,
+        "0s": 11223
+      },
+      "bytes": {
+        "1s": 6914,
+        "1b": 4397,
+        "0b": 4397,
+        "0s": 6915
+      },
+      "answers": {
+        "1s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "1b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "0b": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ],
+        "0s": [
+          "python",
+          "file.bun.ts",
+          "answer",
+          "file.powershell",
+          "document.diff"
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "beforeAfterSingle": {
+      "median_us": [
+        10122.5,
+        7720.0
+      ],
+      "p90_us": [
+        12185,
+        11171
+      ],
+      "median_pair_percent": 19.81,
+      "ci95": [
+        9.98,
+        24.71
+      ],
+      "wins": 17
+    },
+    "beforeAfterBatch": {
+      "median_us": [
+        4221.0,
+        2852.0
+      ],
+      "p90_us": [
+        5506,
+        3809
+      ],
+      "median_pair_percent": 33.4,
+      "ci95": [
+        27.41,
+        40.66
+      ],
+      "wins": 20
+    },
+    "separateVsBatch": {
+      "median_us": [
+        7720.0,
+        2852.0
+      ],
+      "p90_us": [
+        11171,
+        3809
+      ],
+      "median_pair_percent": 64.18,
+      "ci95": [
+        59.61,
+        68.95
+      ],
+      "wins": 20
+    },
+    "bytes": {
+      "0s": 6914.0,
+      "0b": 4397.0,
+      "1s": 6913.0,
+      "1b": 4397.0
+    }
+  }
+}

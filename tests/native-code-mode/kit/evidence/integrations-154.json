@@ -1,0 +1,47 @@
+{
+  "compiler": "23e85f37a11f8bb4a4816595002fea81b1136595447138fad8d23d682208af0f",
+  "bpy": {
+    "inventory": "23e85f37a11f8bb4a4816595002fea81b1136595447138fad8d23d682208af0f",
+    "host": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+    "calls": 4,
+    "exe": "2d8d20ef6e119ce9f129aaa63f81d7249b0853576e186725d93ca78614cd5f19",
+    "result": {
+      "version": "1.0.54",
+      "kind": "library",
+      "package": "bpy",
+      "language": "python",
+      "fields": [
+        "language",
+        "project",
+        "interpreter"
+      ],
+      "a": "5.3.1 Probe54",
+      "b": [
+        "['Probe54']",
+        "0 False"
+      ],
+      "exact": true
+    },
+    "script": "945ef64c244bb934ae9445cf692f3706e26ea1a3808e73abd999ab2264f0e4da"
+  },
+  "kompas": {
+    "api": 7,
+    "sdk": 24,
+    "file": "Switch.a3d",
+    "calls": [
+      "IKompasDocument3D.TopPart",
+      "IPart7.Parts",
+      "IParts7.Part"
+    ],
+    "source": "c319df6c55f3f07fc553ad7efd003f9fcef35e512da88e6afb63bf4d7c4031cf",
+    "digest": "448e6e9f3d07e7fe820f5bd33daf46d64ddb3e8d2096a3a8253269bc0abec451",
+    "parts": 2,
+    "names": [
+      "Выключатель BNG-2000",
+      "Клавиша"
+    ],
+    "isolated": true,
+    "verified": true
+  },
+  "liveExternalBlender": false
+}

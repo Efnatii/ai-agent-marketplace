@@ -3,12 +3,14 @@ import sys
 sys.dont_write_bytecode=True
 from installed_server import Live,install,root,Path,hash_obj
 import hashlib,json,re,os
+def is_current_catalog(label,current):
+    return label in {prefix+current for prefix in ('local','remote','field','clean','ship','ready','accept','stable','done')}
 def is_catalog_session(label):
     version=install.load(root/'plugins/native-code-mode/plugin.json')['version']
     if not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+',version):return False
     major,minor,patch=version.split('.')
     current=major+(minor if minor!='0' else '')+patch
-    return label in {'local'+current,'remote'+current,'field'+current,'clean'+current,'ship'+current,'ready'+current,'accept'+current,'stable'+current} or label in (
+    return is_current_catalog(label,current) or label in (
         'local121','remote121','local122','remote122','local123','remote123',
         'final123','ready123','local124','remote124','local125','remote125')
 def verify(profile,work,origin="native-local"):

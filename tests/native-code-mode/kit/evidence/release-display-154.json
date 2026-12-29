@@ -1,0 +1,6926 @@
+{
+  "all": {
+    "version": "1.0.54",
+    "rel": "native-e04fac5a533efd94",
+    "html": "586e8fc275c9928cd3ba785a1662f80dfaf21c8ed22fe75121067e9f06252230",
+    "errors": [],
+    "results": [
+      {
+        "k": "table",
+        "width": 736,
+        "theme": "dark",
+        "h": 628,
+        "excess": 0,
+        "elements": 160,
+        "elapsed_ms": 1915
+      },
+      {
+        "k": "pdf",
+        "width": 736,
+        "theme": "dark",
+        "h": 1137,
+        "excess": 0,
+        "elements": 92,
+        "elapsed_ms": 845
+      },
+      {
+        "k": "gallery",
+        "width": 736,
+        "theme": "dark",
+        "h": 467,
+        "excess": 0,
+        "elements": 84,
+        "elapsed_ms": 737
+      },
+      {
+        "k": "timeline",
+        "width": 736,
+        "theme": "dark",
+        "h": 233,
+        "excess": 0,
+        "elements": 95,
+        "elapsed_ms": 740
+      },
+      {
+        "k": "mesh",
+        "width": 736,
+        "theme": "dark",
+        "h": 495,
+        "excess": 0,
+        "elements": 83,
+        "elapsed_ms": 1146
+      },
+      {
+        "k": "sql",
+        "width": 736,
+        "theme": "dark",
+        "h": 286,
+        "excess": 0,
+        "elements": 114,
+        "elapsed_ms": 652
+      },
+      {
+        "k": "diff",
+        "width": 736,
+        "theme": "dark",
+        "h": 145,
+        "excess": 0,
+        "elements": 73,
+        "elapsed_ms": 347
+      },
+      {
+        "k": "error",
+        "width": 736,
+        "theme": "dark",
+        "h": 187,
+        "excess": 0,
+        "elements": 85,
+        "elapsed_ms": 372
+      },
+      {
+        "k": "trace",
+        "width": 736,
+        "theme": "dark",
+        "h": 206,
+        "excess": 0,
+        "elements": 80,
+        "elapsed_ms": 366
+      },
+      {
+        "k": "source",
+        "width": 736,
+        "theme": "dark",
+        "h": 132,
+        "excess": 0,
+        "elements": 77,
+        "elapsed_ms": 350
+      },
+      {
+        "k": "json",
+        "width": 736,
+        "theme": "dark",
+        "h": 1147,
+        "excess": 0,
+        "elements": 215,
+        "elapsed_ms": 518
+      },
+      {
+        "k": "index.source",
+        "width": 736,
+        "theme": "dark",
+        "h": 515,
+        "excess": 0,
+        "elements": 170,
+        "elapsed_ms": 782
+      },
+      {
+        "k": "index.search",
+        "width": 736,
+        "theme": "dark",
+        "h": 549,
+        "excess": 0,
+        "elements": 162,
+        "elapsed_ms": 787
+      },
+      {
+        "k": "edit",
+        "width": 736,
+        "theme": "dark",
+        "h": 544,
+        "excess": 0,
+        "elements": 88,
+        "elapsed_ms": 397
+      },
+      {
+        "k": "query",
+        "width": 736,
+        "theme": "dark",
+        "h": 574,
+        "excess": 0,
+        "elements": 200,
+        "elapsed_ms": 655
+      },
+      {
+        "k": "table",
+        "width": 362,
+        "theme": "dark",
+        "h": 628,
+        "excess": 0,
+        "elements": 160,
+        "elapsed_ms": 1355
+      },
+      {
+        "k": "pdf",
+        "width": 362,
+        "theme": "dark",
+        "h": 645,
+        "excess": 0,
+        "elements": 92,
+        "elapsed_ms": 728
+      },
+      {
+        "k": "gallery",
+        "width": 362,
+        "theme": "dark",
+        "h": 316,
+        "excess": 0,
+        "elements": 84,
+        "elapsed_ms": 647
+      },
+      {
+        "k": "timeline",
+        "width": 362,
+        "theme": "dark",
+        "h": 250,
+        "excess": 0,
+        "elements": 95,
+        "elapsed_ms": 534
+      },
+      {
+        "k": "mesh",
+        "width": 362,
+        "theme": "dark",
+        "h": 293,
+        "excess": 0,
+        "elements": 83,
+        "elapsed_ms": 609
+      },
+      {
+        "k": "sql",
+        "width": 362,
+        "theme": "dark",
+        "h": 286,
+        "excess": 0,
+        "elements": 114,
+        "elapsed_ms": 632
+      },
+      {
+        "k": "diff",
+        "width": 362,
+        "theme": "dark",
+        "h": 145,
+        "excess": 0,
+        "elements": 73,
+        "elapsed_ms": 350
+      },
+      {
+        "k": "error",
+        "width": 362,
+        "theme": "dark",
+        "h": 187,
+        "excess": 0,
+        "elements": 85,
+        "elapsed_ms": 330
+      },
+      {
+        "k": "trace",
+        "width": 362,
+        "theme": "dark",
+        "h": 206,
+        "excess": 0,
+        "elements": 80,
+        "elapsed_ms": 339
+      },
+      {
+        "k": "source",
+        "width": 362,
+        "theme": "dark",
+        "h": 132,
+        "excess": 0,
+        "elements": 77,
+        "elapsed_ms": 324
+      },
+      {
+        "k": "json",
+        "width": 362,
+        "theme": "dark",
+        "h": 1147,
+        "excess": 0,
+        "elements": 215,
+        "elapsed_ms": 518
+      },
+      {
+        "k": "index.source",
+        "width": 362,
+        "theme": "dark",
+        "h": 533,
+        "excess": 0,
+        "elements": 170,
+        "elapsed_ms": 650
+      },
+      {
+        "k": "index.search",
+        "width": 362,
+        "theme": "dark",
+        "h": 549,
+        "excess": 0,
+        "elements": 162,
+        "elapsed_ms": 817
+      },
+      {
+        "k": "edit",
+        "width": 362,
+        "theme": "dark",
+        "h": 544,
+        "excess": 0,
+        "elements": 88,
+        "elapsed_ms": 406
+      },
+      {
+        "k": "query",
+        "width": 362,
+        "theme": "dark",
+        "h": 676,
+        "excess": 0,
+        "elements": 200,
+        "elapsed_ms": 640
+      },
+      {
+        "k": "table",
+        "width": 1024,
+        "theme": "light",
+        "h": 628,
+        "excess": 0,
+        "elements": 160,
+        "elapsed_ms": 1428
+      },
+      {
+        "k": "pdf",
+        "width": 1024,
+        "theme": "light",
+        "h": 1544,
+        "excess": 0,
+        "elements": 92,
+        "elapsed_ms": 711
+      },
+      {
+        "k": "gallery",
+        "width": 1024,
+        "theme": "light",
+        "h": 611,
+        "excess": 0,
+        "elements": 84,
+        "elapsed_ms": 660
+      },
+      {
+        "k": "timeline",
+        "width": 1024,
+        "theme": "light",
+        "h": 233,
+        "excess": 0,
+        "elements": 95,
+        "elapsed_ms": 535
+      },
+      {
+        "k": "mesh",
+        "width": 1024,
+        "theme": "light",
+        "h": 651,
+        "excess": 0,
+        "elements": 83,
+        "elapsed_ms": 663
+      },
+      {
+        "k": "sql",
+        "width": 1024,
+        "theme": "light",
+        "h": 286,
+        "excess": 0,
+        "elements": 114,
+        "elapsed_ms": 646
+      },
+      {
+        "k": "diff",
+        "width": 1024,
+        "theme": "light",
+        "h": 145,
+        "excess": 0,
+        "elements": 73,
+        "elapsed_ms": 346
+      },
+      {
+        "k": "error",
+        "width": 1024,
+        "theme": "light",
+        "h": 187,
+        "excess": 0,
+        "elements": 85,
+        "elapsed_ms": 336
+      },
+      {
+        "k": "trace",
+        "width": 1024,
+        "theme": "light",
+        "h": 206,
+        "excess": 0,
+        "elements": 80,
+        "elapsed_ms": 335
+      },
+      {
+        "k": "source",
+        "width": 1024,
+        "theme": "light",
+        "h": 132,
+        "excess": 0,
+        "elements": 77,
+        "elapsed_ms": 329
+      },
+      {
+        "k": "json",
+        "width": 1024,
+        "theme": "light",
+        "h": 1147,
+        "excess": 0,
+        "elements": 215,
+        "elapsed_ms": 512
+      },
+      {
+        "k": "index.source",
+        "width": 1024,
+        "theme": "light",
+        "h": 515,
+        "excess": 0,
+        "elements": 170,
+        "elapsed_ms": 684
+      },
+      {
+        "k": "index.search",
+        "width": 1024,
+        "theme": "light",
+        "h": 549,
+        "excess": 0,
+        "elements": 162,
+        "elapsed_ms": 768
+      },
+      {
+        "k": "edit",
+        "width": 1024,
+        "theme": "light",
+        "h": 544,
+        "excess": 0,
+        "elements": 88,
+        "elapsed_ms": 407
+      },
+      {
+        "k": "query",
+        "width": 1024,
+        "theme": "light",
+        "h": 533,
+        "excess": 0,
+        "elements": 200,
+        "elapsed_ms": 650
+      }
+    ],
+    "browser": "160.0.8195.19",
+    "png": {
+      "diff-1024.png": "c154151739debaac02b3c3120f0cccc40231745f6d43f18802b0541d9259bc52",
+      "diff-362.png": "fcbe75e9bb2b4c04e9b9b5cecb0bdba1b92d972353d3f2c1375288469f3390da",
+      "diff-736.png": "b4d377754263482ad3213524c7d02b6e77ce5ef5125f43a753efe6132860ee70",
+      "edit-1024.png": "56455864de95d5b39ec9e73f8d314e7d19bb4fe6a63b6e555ab7500087be9aff",
+      "edit-362.png": "f5b39e1a22c0d1bf3b4fd868faf26af1a3090240d91235434cb0c0ef761ab607",
+      "edit-736.png": "ec02ef4b01bcd73f791c7e3d96b3ea6ce15533d3aa34ab412852ca8596b1fe16",
+      "error-1024.png": "a39fe93e541b4f9fae15f3a4d22f20eccf64db67b61950738144e20635403487",
+      "error-362.png": "dd2ceb9a373b6108e83a711fe35ab69978baeb46f3de5f95b476fb8c51e209d9",
+      "error-736.png": "280f7a45fb33e7e65840d4319524a1eb368d48d22d96d02a6abb4930a77b1211",
+      "event-1024.png": "7292b953bfe7bd3dc42ef965df0010747f1eafeee6ea215bc38366dd7f049aa8",
+      "event-362.png": "2e002e21c5062617f4f58625a713ee021dbabdfcbebbcb910e33ee86fadc577a",
+      "event-736.png": "4e5e7a2e594312a17bc82844a8efabd1941aa1dc2babaca44a6d463f0088f2aa",
+      "gallery-1024.png": "4761b77935b7b02277e2170142994a7c6838e3bd3a57e63d35514e06c918ba55",
+      "gallery-362.png": "7dac480792ade3d4f6d3396dd0ff74e3ffb2dfd3e7212ac44b8942a4e1766f17",
+      "gallery-736.png": "7f1243061efcb5ebf2a6a2ac1ba6f9e1d5364c0177d2bdcb95fb9bf56fdfab75",
+      "gallery-next-1024.png": "bd4c9b47c75f6dcc33747af045dc06821ccfdcef60b975a7dcdab0af0155a42c",
+      "gallery-next-362.png": "2ff6cf04f9576b4ddf5ea4239fd9e9b80e06ba013a0783d87a3c758f0f58b5f0",
+      "gallery-next-736.png": "8b9210e175e85fbc3652a75b6e2c7b000cf9c58a1d51b245dcab2444b1366431",
+      "index.search-1024.png": "9802b3bc50f6059343e602e2cdfd97a26b912d9a6fc00922e82d312d4bfd725f",
+      "index.search-362.png": "1d52cd6f32b50f8bdf74df8065f2f4613656c78988d2a6636a7643850c773ac0",
+      "index.search-736.png": "41a97977a2d99c2843b2d16aa5e2e2c514e495b751be8b978dc1cc6daa39721c",
+      "index.search-focus-1024.png": "16f7d49d362a5ad98444228c22c1bee2e550547f4cbb0de97577ce26ce65a13c",
+      "index.search-focus-362.png": "5c372825f5931ae1a602849fc635804f46f9213443d4ecc66630fdaa07a15684",
+      "index.search-focus-736.png": "1b7d32149c024854e209b4f8f72b78886b1d743f669f368e5fb3e5d79189d21d",
+      "index.source-1024.png": "536cadf96bd3b1595c6ccb0d2be33c0f418e1816ecadc1ad72e01bf7d123711b",
+      "index.source-362.png": "6dc8f66a801ae9344f5fe85ad2549b5f84f7ae6b84e82f91d6a1d4939a040285",
+      "index.source-736.png": "aea7542c9a56ce2d11c8795f534be26078ed45452670ac5a974a65c0c7c3f7a1",
+      "index.source-focus-1024.png": "18f97f20b120ff5a50a88e7aa0f3bd9d00f5791c38de41710b6438075659400a",
+      "index.source-focus-362.png": "908c2b12b7006e6f473ecc96b36e54b69a0088676d180c1c6a5d897bee0430e8",
+      "index.source-focus-736.png": "9233beae6a3b8417da70969a3ac18c622beba74ac6aadf02f7b57c5ef60a0c35",
+      "json-1024.png": "31644cea4ff6a7f71f006f09819d27dabe08981c86d998c1708b0c435a4dbb13",
+      "json-362.png": "eebf30ed2385bec15260e47f0f87024bfa191e34f99a375937b4d83ba1ec7d15",
+      "json-736.png": "13c1ff1509ffb341b8db821db655811d74f1a9c4bb9199cb9c6d1680457306b1",
+      "mesh-1024.png": "53ac06169fe1a063b0e065fe0460998360424383a097bdda80b7a6de91b4bb42",
+      "mesh-362.png": "76e4a5ccdf9ae5642084f18088be9af14c1e293978b4fcae57dc5d558b78985a",
+      "mesh-736.png": "4bd1311a6b5af03bd5787dcb53f8c56ea1d4a243017dbeb94d749ad858d231da",
+      "mesh-spin-1024.png": "40083129e55be77f65638f90bc0f6dfe185cc7eb35c3fb9b762767bdf9c81220",
+      "mesh-spin-362.png": "ee5440b39bcafc8b6c20703ec8aa4e50273497ebc73bbbac0f0b368b94cf6a3b",
+      "mesh-spin-736.png": "7984f049c0baac8991f77b7ef3c3532cf48a76c9e94039020ea3f8be86b00145",
+      "metrics-1024.png": "ab27fb58b074cb36ded611a45d6d8469603020e11a3e7a2199ada2a311d6682d",
+      "metrics-362.png": "54fbf479e78bb346ca4528aab54dfc0e4c313ecb9267cc1e9f7189bdeee13a61",
+      "metrics-736.png": "d4fffdb3d3f8a0ef4a33fe26960fccbaf5d1552195460d1da56149014e28ad42",
+      "pdf-1024.png": "2b640955c0502a9bfc75fffeffda01e6cc245bebf2e25f13a7bd0a3931954730",
+      "pdf-362.png": "2dd9938e06e2fbf215d2eeafe05f3c6294f58334280b788a14248c7bc20614c1",
+      "pdf-736.png": "5ddc101bc3db4cc6dfe7d6a69a5025bd203042780bb91051679d71ca3d5ef7c8",
+      "pdf-next-1024.png": "b9d5f0dccd194a9927c220eb4c1858da8a5bf42edf155438014fa87c899d702c",
+      "pdf-next-362.png": "b1574e813675aae38559025fd48ac1762b2d0203d12c40671cef3e1fd639f52f",
+      "pdf-next-736.png": "4c10499483a2e90a113b7ca2b6ff2a1505652c9cf7b28392a225af8fcc528248",
+      "plan-1024.png": "39f6b4a73f6faa4ecf4a6e79c558ed49233180ebbef319445e649da7f8ec0f16",
+      "plan-362.png": "04144fe3f060a791639feda6a9c8c25f77b8675db849b1b875722bc2a21275f9",
+      "plan-736.png": "ad4e6dba1cb8681eb075b857067b804f9d1a71388caa240c4bc3b9d98a2612bf",
+      "query-1024.png": "2014a69a9f0faa686703ac71c43a95f8ca17a5bc97a510730ddb3a84b682776d",
+      "query-362.png": "50bfbbfbc16a7e34bb46a2bc52e2f891c7acff6f14cb76060a37766816e18bc5",
+      "query-736.png": "109321bf1de5854e68f26077f845869ae715b179e51a295d4b55433bc8dd4c9d",
+      "source-1024.png": "70286530eb6473619134fc5ea9255b536ee99d5b589da44f4b95ed2f625b9df3",
+      "source-362.png": "172cad560fcbb00b815f6b3b0ef9fb9fb46c2abe0153c257d0083c1d2d46f4c0",
+      "source-736.png": "cdb3889a8396a0dd60449f54692595e02ee6d51f6e244d7957a4ece7a7bb24ee",
+      "sql-1024.png": "a1b63a973b4e9ee40b5f8d19307e1eedb3add33e5b5000dff275e611f8202c77",
+      "sql-362.png": "9cb5e4ad4c538f3f417c55ceefdf8befe94ead3dea2169198238f3601bcf3164",
+      "sql-736.png": "2a6ba46a147147873b1fdc9256dcff02ff79eddbfd9eb0f956772085326b629b",
+      "table-1024.png": "c94324e120546e40eff0d0adbd43835965c9439baa6ebc1d7fbe2345a08d3793",
+      "table-362.png": "d88dc1b4726cddba56679a38fed9770fcfc7329c579dfd6abf20c8478840b3c7",
+      "table-736.png": "85a32e9cc85a3a112c5aae5575588f02b47c6846e87a3e7a0fbc71c7c48ef6db",
+      "table-last-1024.png": "3579a56e663b68343febeb5af4e6f59c81878cf6243f8d20d8c54ec0a73e1471",
+      "table-last-362.png": "8af06e3285a2022bd4538f286b3bc28648f7ca60abc0beb0d3592ec1f356a402",
+      "table-last-736.png": "16b6d4dfdd845fcf518596ee24a567b0ae101feaa65419348bc6cb008e30dda9",
+      "table-sorted-1024.png": "a2870283fc5a2b960dcf4cec6c7423abb3fc5a5640b2a29eeebf037d8f9dcc85",
+      "table-sorted-362.png": "64874908fe5ab74567da11871c2479b47c4f1bcaf1f55217c7b28c51df0f9f2c",
+      "table-sorted-736.png": "48d99742fe8303dc8eb7201129209429080c27d5cfd203621beb980cbcddf9e4",
+      "table-sorted-plan-1024.png": "a91c845529bfc6e5c4610bac199b5db88ef33f3a4dc8972708562ae1f623dc42",
+      "table-sorted-plan-362.png": "89bc436374bc1ff663336773e9c1d1ea8be8cea7bf5015f7382078211cc02ad7",
+      "table-sorted-plan-736.png": "f540b9a642c05e26741fa13b2b00d3f5fec437d40a8d8507777d577a1cc1fadf",
+      "timeline-1024.png": "07c123aa20b6229b6828eddd311ac2f7904803a5b74c5f3141cb3ffc57a6671d",
+      "timeline-362.png": "6b8212c578943cc36d9ececfece4d3fe9fe7fec66ab8a52c18ff0a9f42244ccb",
+      "timeline-736.png": "97dd995127d5da3cb7649ba4c0497cff4a62175c45f0b2e36c02d08216dbe6e7",
+      "trace-1024.png": "cbd6dc73beb33a6683f1eb55dc96b3c503a2d07d5bc4d0d4e2b2b4265af2b786",
+      "trace-362.png": "1d76b81db7c597e9abcba31c3ea62c0d1cfc9e819b185f5456708f2f013dfee0",
+      "trace-736.png": "5c6383e61f99f544aeeb47a42e1ae5b34dbcb131d62de77cc33473b594112759"
+    }
+  },
+  "lines": {
+    "version": "1.0.54",
+    "rel": "native-e04fac5a533efd94",
+    "html": "586e8fc275c9928cd3ba785a1662f80dfaf21c8ed22fe75121067e9f06252230",
+    "errors": [],
+    "results": [
+      {
+        "k": "fault-python",
+        "width": 736,
+        "theme": "dark",
+        "excess": 0,
+        "height": 117,
+        "failed": true,
+        "tokens": 5
+      },
+      {
+        "k": "fault-node",
+        "width": 736,
+        "theme": "dark",
+        "excess": 0,
+        "height": 96,
+        "failed": true,
+        "tokens": 6
+      },
+      {
+        "k": "fault-ts",
+        "width": 736,
+        "theme": "dark",
+        "excess": 0,
+        "height": 96,
+        "failed": true,
+        "tokens": 8
+      },
+      {
+        "k": "fault-ps",
+        "width": 736,
+        "theme": "dark",
+        "excess": 0,
+        "height": 117,
+        "failed": true,
+        "tokens": 6
+      },
+      {
+        "k": "fault-sql",
+        "width": 736,
+        "theme": "dark",
+        "excess": 0,
+        "height": 96,
+        "failed": true,
+        "tokens": 3
+      },
+      {
+        "k": "line-window",
+        "width": 736,
+        "theme": "dark",
+        "excess": 0,
+        "height": 199,
+        "failed": true
+      },
+      {
+        "k": "line-unknown",
+        "width": 736,
+        "theme": "dark",
+        "excess": 0,
+        "height": 136,
+        "failed": true
+      },
+      {
+        "k": "line-empty",
+        "width": 736,
+        "theme": "dark",
+        "excess": 0,
+        "height": 55,
+        "failed": true
+      },
+      {
+        "k": "line-diff",
+        "width": 736,
+        "theme": "dark",
+        "excess": 0,
+        "height": 75,
+        "failed": false
+      },
+      {
+        "k": "fault-python",
+        "width": 362,
+        "theme": "dark",
+        "excess": 0,
+        "height": 117,
+        "failed": true,
+        "tokens": 5
+      },
+      {
+        "k": "fault-node",
+        "width": 362,
+        "theme": "dark",
+        "excess": 0,
+        "height": 96,
+        "failed": true,
+        "tokens": 6
+      },
+      {
+        "k": "fault-ts",
+        "width": 362,
+        "theme": "dark",
+        "excess": 0,
+        "height": 96,
+        "failed": true,
+        "tokens": 8
+      },
+      {
+        "k": "fault-ps",
+        "width": 362,
+        "theme": "dark",
+        "excess": 0,
+        "height": 117,
+        "failed": true,
+        "tokens": 6
+      },
+      {
+        "k": "fault-sql",
+        "width": 362,
+        "theme": "dark",
+        "excess": 0,
+        "height": 96,
+        "failed": true,
+        "tokens": 3
+      },
+      {
+        "k": "line-window",
+        "width": 362,
+        "theme": "dark",
+        "excess": 0,
+        "height": 199,
+        "failed": true
+      },
+      {
+        "k": "line-unknown",
+        "width": 362,
+        "theme": "dark",
+        "excess": 0,
+        "height": 136,
+        "failed": true
+      },
+      {
+        "k": "line-empty",
+        "width": 362,
+        "theme": "dark",
+        "excess": 0,
+        "height": 55,
+        "failed": true
+      },
+      {
+        "k": "line-diff",
+        "width": 362,
+        "theme": "dark",
+        "excess": 0,
+        "height": 75,
+        "failed": false
+      },
+      {
+        "k": "fault-python",
+        "width": 1024,
+        "theme": "light",
+        "excess": 0,
+        "height": 117,
+        "failed": true,
+        "tokens": 5
+      },
+      {
+        "k": "fault-node",
+        "width": 1024,
+        "theme": "light",
+        "excess": 0,
+        "height": 96,
+        "failed": true,
+        "tokens": 6
+      },
+      {
+        "k": "fault-ts",
+        "width": 1024,
+        "theme": "light",
+        "excess": 0,
+        "height": 96,
+        "failed": true,
+        "tokens": 8
+      },
+      {
+        "k": "fault-ps",
+        "width": 1024,
+        "theme": "light",
+        "excess": 0,
+        "height": 117,
+        "failed": true,
+        "tokens": 6
+      },
+      {
+        "k": "fault-sql",
+        "width": 1024,
+        "theme": "light",
+        "excess": 0,
+        "height": 96,
+        "failed": true,
+        "tokens": 3
+      },
+      {
+        "k": "line-window",
+        "width": 1024,
+        "theme": "light",
+        "excess": 0,
+        "height": 199,
+        "failed": true
+      },
+      {
+        "k": "line-unknown",
+        "width": 1024,
+        "theme": "light",
+        "excess": 0,
+        "height": 136,
+        "failed": true
+      },
+      {
+        "k": "line-empty",
+        "width": 1024,
+        "theme": "light",
+        "excess": 0,
+        "height": 55,
+        "failed": true
+      },
+      {
+        "k": "line-diff",
+        "width": 1024,
+        "theme": "light",
+        "excess": 0,
+        "height": 75,
+        "failed": false
+      }
+    ],
+    "browser": "160.0.8195.19",
+    "png": {
+      "line-diff-1024.png": "e619592a0504f83a01a918b8ab9b3acd313dfdd6bb342069f9ed9d2f5d7effe4",
+      "line-diff-362.png": "c91f3241ffdc46f1139680d6e841c631f8996da898d37eb360e6bcbe8231b4e2",
+      "line-diff-736.png": "990e3d941711af6f085b009668c25685a7c6884e1e3ee298b05f0adf15a44184",
+      "line-node-1024.png": "4f1aaa5bd1a28f90b522a3530897772fc77159ef00899ff9333f2cda9a0ad1a9",
+      "line-node-362.png": "701d48117dd728e23d2eba80891ec1d17b6107caa4fd13f5c7bbf4bef836e5a9",
+      "line-node-736.png": "3c0e564b4da14f0c4c4625944c8d4e7a0587d627266acae19c7021ab55a765ab",
+      "line-python-1024.png": "a39fe93e541b4f9fae15f3a4d22f20eccf64db67b61950738144e20635403487",
+      "line-python-362.png": "dd2ceb9a373b6108e83a711fe35ab69978baeb46f3de5f95b476fb8c51e209d9",
+      "line-python-736.png": "280f7a45fb33e7e65840d4319524a1eb368d48d22d96d02a6abb4930a77b1211"
+    }
+  },
+  "motion": {
+    "version": "1.0.54",
+    "rel": "native-e04fac5a533efd94",
+    "html": "586e8fc275c9928cd3ba785a1662f80dfaf21c8ed22fe75121067e9f06252230",
+    "errors": [],
+    "results": [
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 588,
+        "ms": 271
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 736,
+        "ms": 266
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 588,
+        "ms": 266
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 200,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 368,
+        "ms": 267
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 80,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 533,
+        "width": 920,
+        "ms": 254
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 736,
+        "ms": 266
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 588,
+        "ms": 266
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 736,
+        "ms": 268
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 588,
+        "ms": 252
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 200,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 368,
+        "ms": 269
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 80,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 533,
+        "width": 920,
+        "ms": 267
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 736,
+        "ms": 253
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 125,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 588,
+        "ms": 320
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 100,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 736,
+        "ms": 297
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 125,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 588,
+        "ms": 381
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 200,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 368,
+        "ms": 294
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 80,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 533,
+        "width": 920,
+        "ms": 294
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 100,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 736,
+        "ms": 294
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 588,
+        "ms": 289
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 736,
+        "ms": 280
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 588,
+        "ms": 284
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 200,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 368,
+        "ms": 280
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 80,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 920,
+        "ms": 254
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 736,
+        "ms": 298
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 588,
+        "ms": 275
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 736,
+        "ms": 284
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 588,
+        "ms": 289
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 200,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 368,
+        "ms": 272
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 80,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 920,
+        "ms": 278
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 736,
+        "ms": 270
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 125,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 588,
+        "ms": 318
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 100,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 736,
+        "ms": 336
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 125,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 588,
+        "ms": 356
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 200,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 368,
+        "ms": 347
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 80,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 920,
+        "ms": 389
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 100,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 736,
+        "ms": 350
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 695,
+        "width": 307,
+        "ms": 257
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 384,
+        "ms": 268
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 695,
+        "width": 307,
+        "ms": 301
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 200,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 749,
+        "width": 192,
+        "ms": 271
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 80,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 480,
+        "ms": 275
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 384,
+        "ms": 248
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 695,
+        "width": 307,
+        "ms": 266
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 384,
+        "ms": 266
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 695,
+        "width": 307,
+        "ms": 254
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 200,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 749,
+        "width": 192,
+        "ms": 293
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 80,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 480,
+        "ms": 255
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 384,
+        "ms": 261
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 125,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 695,
+        "width": 307,
+        "ms": 313
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 100,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 384,
+        "ms": 297
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 125,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 695,
+        "width": 307,
+        "ms": 302
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 200,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 749,
+        "width": 192,
+        "ms": 332
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 80,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 480,
+        "ms": 295
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 100,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 384,
+        "ms": 309
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 435,
+        "width": 307,
+        "ms": 257
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 384,
+        "ms": 273
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 435,
+        "width": 307,
+        "ms": 259
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 200,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 446,
+        "width": 192,
+        "ms": 292
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 80,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 480,
+        "ms": 268
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 384,
+        "ms": 268
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 435,
+        "width": 307,
+        "ms": 288
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 384,
+        "ms": 270
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 435,
+        "width": 307,
+        "ms": 270
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 200,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 446,
+        "width": 192,
+        "ms": 280
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 80,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 480,
+        "ms": 266
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 384,
+        "ms": 291
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 125,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 435,
+        "width": 307,
+        "ms": 338
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 100,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 384,
+        "ms": 331
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 125,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 435,
+        "width": 307,
+        "ms": 303
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 200,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 446,
+        "width": 192,
+        "ms": 307
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 80,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 480,
+        "ms": 301
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 100,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 384,
+        "ms": 295
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 588,
+        "ms": 242
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 736,
+        "ms": 249
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 588,
+        "ms": 258
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 200,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 368,
+        "ms": 241
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 80,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 533,
+        "width": 920,
+        "ms": 252
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 736,
+        "ms": 253
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 588,
+        "ms": 241
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 736,
+        "ms": 253
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 588,
+        "ms": 253
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 200,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 368,
+        "ms": 240
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 80,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 533,
+        "width": 920,
+        "ms": 253
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 736,
+        "ms": 255
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 125,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 588,
+        "ms": 280
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 100,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 736,
+        "ms": 280
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 125,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 588,
+        "ms": 280
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 200,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 368,
+        "ms": 294
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 80,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 533,
+        "width": 920,
+        "ms": 293
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 100,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 736,
+        "ms": 280
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 588,
+        "ms": 261
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 736,
+        "ms": 269
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 588,
+        "ms": 264
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 200,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 368,
+        "ms": 254
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 80,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 920,
+        "ms": 252
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 736,
+        "ms": 266
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 588,
+        "ms": 256
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 736,
+        "ms": 265
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 588,
+        "ms": 266
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 200,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 368,
+        "ms": 270
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 80,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 920,
+        "ms": 256
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 736,
+        "ms": 278
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 125,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 588,
+        "ms": 300
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 100,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 736,
+        "ms": 286
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 125,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 588,
+        "ms": 291
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 200,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 368,
+        "ms": 292
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 80,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 920,
+        "ms": 285
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 100,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 736,
+        "ms": 275
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 695,
+        "width": 307,
+        "ms": 257
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 384,
+        "ms": 251
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 695,
+        "width": 307,
+        "ms": 244
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 200,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 749,
+        "width": 192,
+        "ms": 251
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 80,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 480,
+        "ms": 255
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 384,
+        "ms": 255
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 695,
+        "width": 307,
+        "ms": 267
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 384,
+        "ms": 249
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 695,
+        "width": 307,
+        "ms": 267
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 200,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 749,
+        "width": 192,
+        "ms": 255
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 80,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 480,
+        "ms": 241
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 384,
+        "ms": 250
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 125,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 695,
+        "width": 307,
+        "ms": 283
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 100,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 384,
+        "ms": 277
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 125,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 695,
+        "width": 307,
+        "ms": 282
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 200,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 749,
+        "width": 192,
+        "ms": 292
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 80,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 480,
+        "ms": 279
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 100,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 384,
+        "ms": 267
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 435,
+        "width": 307,
+        "ms": 260
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 384,
+        "ms": 255
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 435,
+        "width": 307,
+        "ms": 265
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 200,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 446,
+        "width": 192,
+        "ms": 256
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 80,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 480,
+        "ms": 265
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 384,
+        "ms": 253
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 435,
+        "width": 307,
+        "ms": 254
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 384,
+        "ms": 266
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 435,
+        "width": 307,
+        "ms": 254
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 200,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 446,
+        "width": 192,
+        "ms": 266
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 80,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 480,
+        "ms": 253
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 384,
+        "ms": 240
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 125,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 435,
+        "width": 307,
+        "ms": 301
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 100,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 384,
+        "ms": 321
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 125,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 435,
+        "width": 307,
+        "ms": 328
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 200,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 446,
+        "width": 192,
+        "ms": 313
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 80,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 480,
+        "ms": 294
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 100,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 384,
+        "ms": 317
+      }
+    ],
+    "browser": "160.0.8195.19",
+    "png": {}
+  },
+  "reopen": {
+    "version": "1.0.54",
+    "rel": "native-e04fac5a533efd94",
+    "sha256": "586e8fc275c9928cd3ba785a1662f80dfaf21c8ed22fe75121067e9f06252230",
+    "mode": "full",
+    "errors": [],
+    "observations": [
+      {
+        "key": "powershell",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              404,
+              168,
+              149,
+              130,
+              1,
+              1,
+              404
+            ]
+          }
+        ],
+        "sizes": []
+      },
+      {
+        "key": "trailing-5",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              367,
+              131,
+              93,
+              93,
+              0,
+              0,
+              404
+            ]
+          },
+          {
+            "i": 1,
+            "v": [
+              367,
+              131,
+              93,
+              93,
+              0,
+              0,
+              367
+            ]
+          }
+        ],
+        "sizes": [
+          367
+        ]
+      },
+      {
+        "key": "trailing-6",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              385,
+              149,
+              112,
+              112,
+              0,
+              0,
+              367
+            ]
+          },
+          {
+            "i": 1,
+            "v": [
+              385,
+              149,
+              112,
+              112,
+              0,
+              0,
+              385
+            ]
+          }
+        ],
+        "sizes": [
+          385
+        ]
+      },
+      {
+        "key": "trailing-7",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              404,
+              168,
+              130,
+              130,
+              0,
+              0,
+              385
+            ]
+          },
+          {
+            "i": 1,
+            "v": [
+              404,
+              168,
+              130,
+              130,
+              0,
+              0,
+              404
+            ]
+          }
+        ],
+        "sizes": [
+          404
+        ]
+      },
+      {
+        "key": "trailing-8",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              404,
+              168,
+              149,
+              130,
+              1,
+              1,
+              404
+            ]
+          }
+        ],
+        "sizes": []
+      },
+      {
+        "key": "trailing-9",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              404,
+              168,
+              167,
+              130,
+              1,
+              1,
+              404
+            ]
+          }
+        ],
+        "sizes": []
+      },
+      {
+        "key": "plain-lines",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              404,
+              168,
+              149,
+              130,
+              1,
+              1,
+              404
+            ]
+          }
+        ],
+        "sizes": []
+      },
+      {
+        "key": "short",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              292,
+              56,
+              19,
+              19,
+              0,
+              0,
+              404
+            ]
+          },
+          {
+            "i": 1,
+            "v": [
+              292,
+              56,
+              19,
+              19,
+              0,
+              0,
+              292
+            ]
+          }
+        ],
+        "sizes": [
+          292
+        ]
+      },
+      {
+        "key": "width-736",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              515,
+              168,
+              149,
+              130,
+              1,
+              1,
+              292
+            ]
+          },
+          {
+            "i": 1,
+            "v": [
+              515,
+              168,
+              149,
+              130,
+              1,
+              1,
+              515
+            ]
+          }
+        ],
+        "sizes": [
+          515
+        ]
+      },
+      {
+        "key": "width-340",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              515,
+              168,
+              149,
+              130,
+              1,
+              1,
+              515
+            ]
+          }
+        ],
+        "sizes": []
+      },
+      {
+        "key": "width-512",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              515,
+              168,
+              149,
+              130,
+              1,
+              1,
+              515
+            ]
+          }
+        ],
+        "sizes": []
+      },
+      {
+        "key": "width-940",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              515,
+              168,
+              149,
+              130,
+              1,
+              1,
+              515
+            ]
+          }
+        ],
+        "sizes": []
+      },
+      {
+        "key": "blank",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              404,
+              168,
+              223,
+              130,
+              1,
+              1,
+              515
+            ]
+          },
+          {
+            "i": 1,
+            "v": [
+              404,
+              168,
+              223,
+              130,
+              1,
+              1,
+              404
+            ]
+          }
+        ],
+        "sizes": [
+          404
+        ]
+      },
+      {
+        "key": "lf",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              404,
+              168,
+              205,
+              130,
+              1,
+              1,
+              404
+            ]
+          }
+        ],
+        "sizes": []
+      },
+      {
+        "key": "wrap",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              404,
+              168,
+              149,
+              130,
+              1,
+              1,
+              404
+            ]
+          }
+        ],
+        "sizes": []
+      },
+      {
+        "key": "tab",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              404,
+              168,
+              353,
+              130,
+              1,
+              1,
+              404
+            ]
+          }
+        ],
+        "sizes": []
+      },
+      {
+        "key": "wide",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              404,
+              168,
+              167,
+              130,
+              1,
+              1,
+              404
+            ]
+          }
+        ],
+        "sizes": []
+      }
+    ],
+    "browser": "160.0.8195.19",
+    "frameRace": {
+      "stale": [],
+      "parentDelta": 37,
+      "heightDelta": 0,
+      "contentDelta": 0,
+      "hostResize": []
+    },
+    "actions": [
+      {
+        "width": 736,
+        "Код": {
+          "open": {
+            "from": 298,
+            "to": 540,
+            "hostChanges": 1,
+            "textSha": "e3f46b14d2175ad1d9cef6c80de7eb6fcf264d91e5c76eaa4bc5423b787b830a"
+          },
+          "close": {
+            "from": 540,
+            "to": 298,
+            "hostChanges": 1,
+            "textSha": "e3f46b14d2175ad1d9cef6c80de7eb6fcf264d91e5c76eaa4bc5423b787b830a"
+          }
+        },
+        "Вывод": {
+          "open": {
+            "from": 168,
+            "to": 187,
+            "hostChanges": 1,
+            "textSha": "b58e0098bbf7a7b18fc4633776c56395897f139c16592c413f5dc26c432f390e"
+          },
+          "close": {
+            "from": 187,
+            "to": 168,
+            "hostChanges": 1,
+            "textSha": "b58e0098bbf7a7b18fc4633776c56395897f139c16592c413f5dc26c432f390e"
+          }
+        }
+      },
+      {
+        "width": 340,
+        "Код": {
+          "open": {
+            "from": 298,
+            "to": 577,
+            "hostChanges": 1,
+            "textSha": "e3f46b14d2175ad1d9cef6c80de7eb6fcf264d91e5c76eaa4bc5423b787b830a"
+          },
+          "close": {
+            "from": 577,
+            "to": 298,
+            "hostChanges": 1,
+            "textSha": "e3f46b14d2175ad1d9cef6c80de7eb6fcf264d91e5c76eaa4bc5423b787b830a"
+          }
+        },
+        "Вывод": {
+          "open": {
+            "from": 168,
+            "to": 187,
+            "hostChanges": 1,
+            "textSha": "969013930990e6a5ccae60fad1aca20b8e78cfd0b7dfd6648e4c01215b851917"
+          },
+          "close": {
+            "from": 187,
+            "to": 168,
+            "hostChanges": 1,
+            "textSha": "969013930990e6a5ccae60fad1aca20b8e78cfd0b7dfd6648e4c01215b851917"
+          }
+        }
+      },
+      {
+        "width": 512,
+        "Код": {
+          "open": {
+            "from": 298,
+            "to": 577,
+            "hostChanges": 1,
+            "textSha": "e3f46b14d2175ad1d9cef6c80de7eb6fcf264d91e5c76eaa4bc5423b787b830a"
+          },
+          "close": {
+            "from": 577,
+            "to": 298,
+            "hostChanges": 1,
+            "textSha": "e3f46b14d2175ad1d9cef6c80de7eb6fcf264d91e5c76eaa4bc5423b787b830a"
+          }
+        },
+        "Вывод": {
+          "open": {
+            "from": 168,
+            "to": 187,
+            "hostChanges": 1,
+            "textSha": "5785a1051ca6db192495165ed6a0cbce8e54b49381ce6a4b3a420488314fc54f"
+          },
+          "close": {
+            "from": 187,
+            "to": 168,
+            "hostChanges": 1,
+            "textSha": "5785a1051ca6db192495165ed6a0cbce8e54b49381ce6a4b3a420488314fc54f"
+          }
+        }
+      },
+      {
+        "width": 940,
+        "Код": {
+          "open": {
+            "from": 298,
+            "to": 540,
+            "hostChanges": 1,
+            "textSha": "e3f46b14d2175ad1d9cef6c80de7eb6fcf264d91e5c76eaa4bc5423b787b830a"
+          },
+          "close": {
+            "from": 540,
+            "to": 298,
+            "hostChanges": 1,
+            "textSha": "e3f46b14d2175ad1d9cef6c80de7eb6fcf264d91e5c76eaa4bc5423b787b830a"
+          }
+        },
+        "Вывод": {
+          "open": {
+            "from": 168,
+            "to": 187,
+            "hostChanges": 1,
+            "textSha": "5d55d236247270527a003f1fa5cd74bf3e12ce4dd27acf2eb78b563f61551ba8"
+          },
+          "close": {
+            "from": 187,
+            "to": 168,
+            "hostChanges": 1,
+            "textSha": "5d55d236247270527a003f1fa5cd74bf3e12ce4dd27acf2eb78b563f61551ba8"
+          }
+        }
+      }
+    ],
+    "parked": {
+      "initial": 2,
+      "after": 2,
+      "sizes": []
+    },
+    "idle": {
+      "frames": 60,
+      "sizeChanges": 0
+    }
+  },
+  "edge": {
+    "page": "aa988bbfe8fdb42d6f25295a1c8d8830363dd8cdf99ac4f3b256c3d17d57a100",
+    "capture": "0a33aa31d869e36bdf84d9313b04c39fcc23b683bcca17cdfd0513d896a06053",
+    "html": "586e8fc275c9928cd3ba785a1662f80dfaf21c8ed22fe75121067e9f06252230",
+    "focus": true,
+    "exited": true,
+    "dim": [
+      964,
+      636
+    ],
+    "log": "7a8fab55c42f418e9c7c8b11aff7980e68a43a9aeebad37cfec5559f4a4a384c",
+    "result": "ca23384226ecbb8d1ffbada3c76d08fdb78cf1d925d8c31534a99340a3e41ede"
+  },
+  "rendererSource": "8851ea0a8031fba89756cb159fab3d1e5576c8a26059474a6f479676c28572a6",
+  "live": {
+    "bun": "1.4.4",
+    "node": "24.24.0",
+    "source": "2dfa96243895ed6c3fa1265a42906cace5ab974f098c5d107b25242151e69c24",
+    "emitted": "native-widget-client-2dfa96243895ed6c3fa1265a42906cace5ab974f098c5d107b25242151e69c24.js",
+    "sha256": "e52caf0594c6273161a1e6de6d13eede2d05760f2a5647384af1387f06a89971",
+    "html": "586e8fc275c9928cd3ba785a1662f80dfaf21c8ed22fe75121067e9f06252230",
+    "sourceBytes": 338976,
+    "emittedBytes": 193379,
+    "standaloneBytes": 364360
+  },
+  "browser": {
+    "exact": true,
+    "signs": [
+      {
+        "value": "{ const paths={input:\"C:/work/project\",output:\"D:/tmp/out\"}; }",
+        "expected": "javascript",
+        "observed": "javascript"
+      },
+      {
+        "value": "[{'name': 'QF1', 'price': 42}, {'name': 'QF2', 'price': 17}]",
+        "expected": "python",
+        "observed": "python"
+      },
+      {
+        "value": "#!/usr/bin/octave-cli\nv=[2 3];disp(v);",
+        "expected": "octave",
+        "observed": "octave"
+      },
+      {
+        "value": "using LinearAlgebra\nv=[1,2];println(sum(v))",
+        "expected": "julia",
+        "observed": "julia"
+      },
+      {
+        "value": "local s=require(\"json\");print(s)",
+        "expected": "lua",
+        "observed": "lua"
+      },
+      {
+        "value": "x<-c(3,4);mean(x)",
+        "expected": "r",
+        "observed": "r"
+      },
+      {
+        "value": "{\"result\":\"using LinearAlgebra\\nprintln(123)\"}",
+        "expected": "json",
+        "observed": "json"
+      },
+      {
+        "value": "<p>x &lt;- c(1,2)</p>",
+        "expected": "xml",
+        "observed": "xml"
+      },
+      {
+        "value": "Сравнить размеры в R, Julia, MATLAB и Octave.",
+        "expected": "text",
+        "observed": "text"
+      },
+      {
+        "value": "exit status 42",
+        "expected": "text",
+        "observed": "text"
+      },
+      {
+        "value": "1.5.28",
+        "expected": "text",
+        "observed": "text"
+      },
+      {
+        "value": "C:\\Models\\Octave\\load.m",
+        "expected": "text",
+        "observed": "text"
+      },
+      {
+        "value": "package version ^2.0.4",
+        "expected": "text",
+        "observed": "text"
+      },
+      {
+        "value": "Ошибок нет. В строке указано Console.WriteLine(42)",
+        "expected": "text",
+        "observed": "text"
+      },
+      {
+        "value": "# Справка\n\n~~~julia\nusing LinearAlgebra\n~~~",
+        "expected": "markdown",
+        "observed": "markdown"
+      }
+    ],
+    "controls": 11,
+    "errors": [],
+    "ok": 15,
+    "rows": [
+      {
+        "language": "node",
+        "rule": {
+          "inferred": true,
+          "layout": true,
+          "stable": true,
+          "report": true,
+          "literal": true
+        },
+        "good": true,
+        "panes": {
+          "code": {
+            "matches": true,
+            "copy": true,
+            "tokens": 5,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-keyword",
+                "const"
+              ],
+              [
+                "hljs-number",
+                "6"
+              ]
+            ]
+          },
+          "cell": {
+            "matches": true,
+            "copy": true,
+            "tokens": 5,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-keyword",
+                "const"
+              ],
+              [
+                "hljs-number",
+                "6"
+              ]
+            ]
+          },
+          "archiveCode": {
+            "matches": true,
+            "copy": true,
+            "tokens": 5,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-keyword",
+                "const"
+              ],
+              [
+                "hljs-number",
+                "6"
+              ]
+            ]
+          },
+          "output": {
+            "matches": true,
+            "copy": true,
+            "tokens": 5,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-keyword",
+                "const"
+              ],
+              [
+                "hljs-number",
+                "6"
+              ]
+            ]
+          },
+          "extra": {
+            "matches": true,
+            "copy": true,
+            "tokens": 5,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-keyword",
+                "const"
+              ],
+              [
+                "hljs-number",
+                "6"
+              ]
+            ]
+          },
+          "archive": {
+            "matches": true,
+            "copy": true,
+            "tokens": 5,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-keyword",
+                "const"
+              ],
+              [
+                "hljs-number",
+                "6"
+              ]
+            ]
+          },
+          "automatic": {
+            "matches": true,
+            "copy": true,
+            "tokens": 5,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-keyword",
+                "const"
+              ],
+              [
+                "hljs-number",
+                "6"
+              ]
+            ]
+          },
+          "autoArchive": {
+            "matches": true,
+            "copy": true,
+            "tokens": 5,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-keyword",
+                "const"
+              ],
+              [
+                "hljs-number",
+                "6"
+              ]
+            ]
+          }
+        },
+        "overflow": [
+          0,
+          0
+        ],
+        "source": "const a=6,b=7;console.log(a*b);",
+        "text": "const a = 6, b = 7;\nconsole.log(a * b);",
+        "sha256": "c7064bd91d6b41603a8bfd2edc72b8bc82588f889fa9186c479b9ec09ee551e6"
+      },
+      {
+        "language": "typescript",
+        "rule": {
+          "inferred": true,
+          "layout": true,
+          "stable": true,
+          "report": true,
+          "literal": true
+        },
+        "good": true,
+        "panes": {
+          "code": {
+            "matches": true,
+            "copy": true,
+            "tokens": 9,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-keyword",
+                "const"
+              ],
+              [
+                "hljs-attr",
+                "a"
+              ]
+            ]
+          },
+          "cell": {
+            "matches": true,
+            "copy": true,
+            "tokens": 9,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-keyword",
+                "const"
+              ],
+              [
+                "hljs-attr",
+                "a"
+              ]
+            ]
+          },
+          "archiveCode": {
+            "matches": true,
+            "copy": true,
+            "tokens": 9,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-keyword",
+                "const"
+              ],
+              [
+                "hljs-attr",
+                "a"
+              ]
+            ]
+          },
+          "output": {
+            "matches": true,
+            "copy": true,
+            "tokens": 9,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-keyword",
+                "const"
+              ],
+              [
+                "hljs-attr",
+                "a"
+              ]
+            ]
+          },
+          "extra": {
+            "matches": true,
+            "copy": true,
+            "tokens": 9,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-keyword",
+                "const"
+              ],
+              [
+                "hljs-attr",
+                "a"
+              ]
+            ]
+          },
+          "archive": {
+            "matches": true,
+            "copy": true,
+            "tokens": 9,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-keyword",
+                "const"
+              ],
+              [
+                "hljs-attr",
+                "a"
+              ]
+            ]
+          },
+          "automatic": {
+            "matches": true,
+            "copy": true,
+            "tokens": 9,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-keyword",
+                "const"
+              ],
+              [
+                "hljs-attr",
+                "a"
+              ]
+            ]
+          },
+          "autoArchive": {
+            "matches": true,
+            "copy": true,
+            "tokens": 9,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-keyword",
+                "const"
+              ],
+              [
+                "hljs-attr",
+                "a"
+              ]
+            ]
+          }
+        },
+        "overflow": [
+          0,
+          0
+        ],
+        "source": "const a:number=6,b:number=7;console.log(a*b);",
+        "text": "const a: number = 6, b: number = 7;\nconsole.log(a * b);",
+        "sha256": "43aa2362212e86ddcd5dd5544a532bbec744d5a5840d8e2f54d2637ddeaa544e"
+      },
+      {
+        "language": "python",
+        "rule": {
+          "inferred": true,
+          "layout": true,
+          "stable": true,
+          "report": true,
+          "literal": true
+        },
+        "good": true,
+        "panes": {
+          "code": {
+            "matches": true,
+            "copy": true,
+            "tokens": 7,
+            "colors": 4,
+            "first": [
+              [
+                "hljs-keyword",
+                "def"
+              ],
+              [
+                "hljs-title function_",
+                "answer"
+              ]
+            ]
+          },
+          "cell": {
+            "matches": true,
+            "copy": true,
+            "tokens": 7,
+            "colors": 4,
+            "first": [
+              [
+                "hljs-keyword",
+                "def"
+              ],
+              [
+                "hljs-title function_",
+                "answer"
+              ]
+            ]
+          },
+          "archiveCode": {
+            "matches": true,
+            "copy": true,
+            "tokens": 7,
+            "colors": 4,
+            "first": [
+              [
+                "hljs-keyword",
+                "def"
+              ],
+              [
+                "hljs-title function_",
+                "answer"
+              ]
+            ]
+          },
+          "output": {
+            "matches": true,
+            "copy": true,
+            "tokens": 7,
+            "colors": 4,
+            "first": [
+              [
+                "hljs-keyword",
+                "def"
+              ],
+              [
+                "hljs-title function_",
+                "answer"
+              ]
+            ]
+          },
+          "extra": {
+            "matches": true,
+            "copy": true,
+            "tokens": 7,
+            "colors": 4,
+            "first": [
+              [
+                "hljs-keyword",
+                "def"
+              ],
+              [
+                "hljs-title function_",
+                "answer"
+              ]
+            ]
+          },
+          "archive": {
+            "matches": true,
+            "copy": true,
+            "tokens": 7,
+            "colors": 4,
+            "first": [
+              [
+                "hljs-keyword",
+                "def"
+              ],
+              [
+                "hljs-title function_",
+                "answer"
+              ]
+            ]
+          },
+          "automatic": {
+            "matches": true,
+            "copy": true,
+            "tokens": 7,
+            "colors": 4,
+            "first": [
+              [
+                "hljs-keyword",
+                "def"
+              ],
+              [
+                "hljs-title function_",
+                "answer"
+              ]
+            ]
+          },
+          "autoArchive": {
+            "matches": true,
+            "copy": true,
+            "tokens": 7,
+            "colors": 4,
+            "first": [
+              [
+                "hljs-keyword",
+                "def"
+              ],
+              [
+                "hljs-title function_",
+                "answer"
+              ]
+            ]
+          }
+        },
+        "overflow": [
+          0,
+          0
+        ],
+        "source": "def answer(a,b):return a*b\nprint(answer(6,7))",
+        "text": "def answer(a, b):\n    return a * b\nprint(answer(6, 7))",
+        "sha256": "c7bc0b7fd88e538c18b8c5c1f147d6d9110ae3bb3ecced35ce97876a1617f21c"
+      },
+      {
+        "language": "powershell",
+        "rule": {
+          "inferred": true,
+          "layout": true,
+          "stable": true,
+          "report": true,
+          "literal": true
+        },
+        "good": true,
+        "panes": {
+          "code": {
+            "matches": true,
+            "copy": true,
+            "tokens": 7,
+            "colors": 2,
+            "first": [
+              [
+                "hljs-variable",
+                "$count"
+              ],
+              [
+                "hljs-number",
+                "6"
+              ]
+            ]
+          },
+          "cell": {
+            "matches": true,
+            "copy": true,
+            "tokens": 7,
+            "colors": 2,
+            "first": [
+              [
+                "hljs-variable",
+                "$count"
+              ],
+              [
+                "hljs-number",
+                "6"
+              ]
+            ]
+          },
+          "archiveCode": {
+            "matches": true,
+            "copy": true,
+            "tokens": 7,
+            "colors": 2,
+            "first": [
+              [
+                "hljs-variable",
+                "$count"
+              ],
+              [
+                "hljs-number",
+                "6"
+              ]
+            ]
+          },
+          "output": {
+            "matches": true,
+            "copy": true,
+            "tokens": 7,
+            "colors": 2,
+            "first": [
+              [
+                "hljs-variable",
+                "$count"
+              ],
+              [
+                "hljs-number",
+                "6"
+              ]
+            ]
+          },
+          "extra": {
+            "matches": true,
+            "copy": true,
+            "tokens": 7,
+            "colors": 2,
+            "first": [
+              [
+                "hljs-variable",
+                "$count"
+              ],
+              [
+                "hljs-number",
+                "6"
+              ]
+            ]
+          },
+          "archive": {
+            "matches": true,
+            "copy": true,
+            "tokens": 7,
+            "colors": 2,
+            "first": [
+              [
+                "hljs-variable",
+                "$count"
+              ],
+              [
+                "hljs-number",
+                "6"
+              ]
+            ]
+          },
+          "automatic": {
+            "matches": true,
+            "copy": true,
+            "tokens": 7,
+            "colors": 2,
+            "first": [
+              [
+                "hljs-variable",
+                "$count"
+              ],
+              [
+                "hljs-number",
+                "6"
+              ]
+            ]
+          },
+          "autoArchive": {
+            "matches": true,
+            "copy": true,
+            "tokens": 7,
+            "colors": 2,
+            "first": [
+              [
+                "hljs-variable",
+                "$count"
+              ],
+              [
+                "hljs-number",
+                "6"
+              ]
+            ]
+          }
+        },
+        "overflow": [
+          0,
+          0
+        ],
+        "source": "$count=6;$factor=7;Write-Output ($count*$factor)",
+        "text": "$count = 6;\n$factor = 7;\nWrite-Output ($count * $factor)",
+        "sha256": "3b549ee609fa37b66686133a60fd76923d48d3d758ec86442ce69d2d4840f8a6"
+      },
+      {
+        "language": "sql",
+        "rule": {
+          "inferred": true,
+          "layout": true,
+          "stable": true,
+          "report": true,
+          "literal": true
+        },
+        "good": true,
+        "panes": {
+          "code": {
+            "matches": true,
+            "copy": true,
+            "tokens": 14,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-keyword",
+                "SELECT"
+              ],
+              [
+                "hljs-keyword",
+                "result"
+              ]
+            ]
+          },
+          "cell": {
+            "matches": true,
+            "copy": true,
+            "tokens": 14,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-keyword",
+                "SELECT"
+              ],
+              [
+                "hljs-keyword",
+                "result"
+              ]
+            ]
+          },
+          "archiveCode": {
+            "matches": true,
+            "copy": true,
+            "tokens": 14,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-keyword",
+                "SELECT"
+              ],
+              [
+                "hljs-keyword",
+                "result"
+              ]
+            ]
+          },
+          "output": {
+            "matches": true,
+            "copy": true,
+            "tokens": 14,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-keyword",
+                "SELECT"
+              ],
+              [
+                "hljs-keyword",
+                "result"
+              ]
+            ]
+          },
+          "extra": {
+            "matches": true,
+            "copy": true,
+            "tokens": 14,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-keyword",
+                "SELECT"
+              ],
+              [
+                "hljs-keyword",
+                "result"
+              ]
+            ]
+          },
+          "archive": {
+            "matches": true,
+            "copy": true,
+            "tokens": 14,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-keyword",
+                "SELECT"
+              ],
+              [
+                "hljs-keyword",
+                "result"
+              ]
+            ]
+          },
+          "automatic": {
+            "matches": true,
+            "copy": true,
+            "tokens": 14,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-keyword",
+                "SELECT"
+              ],
+              [
+                "hljs-keyword",
+                "result"
+              ]
+            ]
+          },
+          "autoArchive": {
+            "matches": true,
+            "copy": true,
+            "tokens": 14,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-keyword",
+                "SELECT"
+              ],
+              [
+                "hljs-keyword",
+                "result"
+              ]
+            ]
+          }
+        },
+        "overflow": [
+          0,
+          0
+        ],
+        "source": "SELECT result FROM (SELECT 6*7 AS result) AS t WHERE result=42;",
+        "text": "SELECT result\nFROM (SELECT 6 * 7 AS result) AS t\nWHERE result = 42;",
+        "sha256": "e287dc189d80e2f4d480e4266c4c0d2734aa4a65ec0175036570c32e43e6c55d"
+      },
+      {
+        "language": "c",
+        "rule": {
+          "inferred": true,
+          "layout": true,
+          "stable": true,
+          "report": true,
+          "literal": true
+        },
+        "good": true,
+        "panes": {
+          "code": {
+            "matches": true,
+            "copy": true,
+            "tokens": 14,
+            "colors": 5,
+            "first": [
+              [
+                "hljs-meta",
+                "#include <stdio.h>"
+              ],
+              [
+                "hljs-keyword",
+                "include"
+              ]
+            ]
+          },
+          "cell": {
+            "matches": true,
+            "copy": true,
+            "tokens": 14,
+            "colors": 5,
+            "first": [
+              [
+                "hljs-meta",
+                "#include <stdio.h>"
+              ],
+              [
+                "hljs-keyword",
+                "include"
+              ]
+            ]
+          },
+          "archiveCode": {
+            "matches": true,
+            "copy": true,
+            "tokens": 14,
+            "colors": 5,
+            "first": [
+              [
+                "hljs-meta",
+                "#include <stdio.h>"
+              ],
+              [
+                "hljs-keyword",
+                "include"
+              ]
+            ]
+          },
+          "output": {
+            "matches": true,
+            "copy": true,
+            "tokens": 14,
+            "colors": 5,
+            "first": [
+              [
+                "hljs-meta",
+                "#include <stdio.h>"
+              ],
+              [
+                "hljs-keyword",
+                "include"
+              ]
+            ]
+          },
+          "extra": {
+            "matches": true,
+            "copy": true,
+            "tokens": 14,
+            "colors": 5,
+            "first": [
+              [
+                "hljs-meta",
+                "#include <stdio.h>"
+              ],
+              [
+                "hljs-keyword",
+                "include"
+              ]
+            ]
+          },
+          "archive": {
+            "matches": true,
+            "copy": true,
+            "tokens": 14,
+            "colors": 5,
+            "first": [
+              [
+                "hljs-meta",
+                "#include <stdio.h>"
+              ],
+              [
+                "hljs-keyword",
+                "include"
+              ]
+            ]
+          },
+          "automatic": {
+            "matches": true,
+            "copy": true,
+            "tokens": 14,
+            "colors": 5,
+            "first": [
+              [
+                "hljs-meta",
+                "#include <stdio.h>"
+              ],
+              [
+                "hljs-keyword",
+                "include"
+              ]
+            ]
+          },
+          "autoArchive": {
+            "matches": true,
+            "copy": true,
+            "tokens": 14,
+            "colors": 5,
+            "first": [
+              [
+                "hljs-meta",
+                "#include <stdio.h>"
+              ],
+              [
+                "hljs-keyword",
+                "include"
+              ]
+            ]
+          }
+        },
+        "overflow": [
+          0,
+          0
+        ],
+        "source": "#include <stdio.h>\nint main(void){int x=6;printf(\"%d\\n\",x*7);return 0;}",
+        "text": "#include <stdio.h>\nint main(void) {\n    int x = 6;\n    printf(\"%d\\n\", x * 7);\n    return 0;\n}",
+        "sha256": "4981800678b650eb6a1986a64c063da733003bcddb8c7c439a88a73b66ffb31a"
+      },
+      {
+        "language": "cpp",
+        "rule": {
+          "inferred": true,
+          "layout": true,
+          "stable": true,
+          "report": true,
+          "literal": true
+        },
+        "good": true,
+        "panes": {
+          "code": {
+            "matches": true,
+            "copy": true,
+            "tokens": 12,
+            "colors": 5,
+            "first": [
+              [
+                "hljs-meta",
+                "#include <iostream>"
+              ],
+              [
+                "hljs-keyword",
+                "include"
+              ]
+            ]
+          },
+          "cell": {
+            "matches": true,
+            "copy": true,
+            "tokens": 12,
+            "colors": 5,
+            "first": [
+              [
+                "hljs-meta",
+                "#include <iostream>"
+              ],
+              [
+                "hljs-keyword",
+                "include"
+              ]
+            ]
+          },
+          "archiveCode": {
+            "matches": true,
+            "copy": true,
+            "tokens": 12,
+            "colors": 5,
+            "first": [
+              [
+                "hljs-meta",
+                "#include <iostream>"
+              ],
+              [
+                "hljs-keyword",
+                "include"
+              ]
+            ]
+          },
+          "output": {
+            "matches": true,
+            "copy": true,
+            "tokens": 12,
+            "colors": 5,
+            "first": [
+              [
+                "hljs-meta",
+                "#include <iostream>"
+              ],
+              [
+                "hljs-keyword",
+                "include"
+              ]
+            ]
+          },
+          "extra": {
+            "matches": true,
+            "copy": true,
+            "tokens": 12,
+            "colors": 5,
+            "first": [
+              [
+                "hljs-meta",
+                "#include <iostream>"
+              ],
+              [
+                "hljs-keyword",
+                "include"
+              ]
+            ]
+          },
+          "archive": {
+            "matches": true,
+            "copy": true,
+            "tokens": 12,
+            "colors": 5,
+            "first": [
+              [
+                "hljs-meta",
+                "#include <iostream>"
+              ],
+              [
+                "hljs-keyword",
+                "include"
+              ]
+            ]
+          },
+          "automatic": {
+            "matches": true,
+            "copy": true,
+            "tokens": 12,
+            "colors": 5,
+            "first": [
+              [
+                "hljs-meta",
+                "#include <iostream>"
+              ],
+              [
+                "hljs-keyword",
+                "include"
+              ]
+            ]
+          },
+          "autoArchive": {
+            "matches": true,
+            "copy": true,
+            "tokens": 12,
+            "colors": 5,
+            "first": [
+              [
+                "hljs-meta",
+                "#include <iostream>"
+              ],
+              [
+                "hljs-keyword",
+                "include"
+              ]
+            ]
+          }
+        },
+        "overflow": [
+          0,
+          0
+        ],
+        "source": "#include <iostream>\nint main(){int x=6;std::cout<<x*7<<std::endl;return 0;}",
+        "text": "#include <iostream>\nint main() {\n    int x = 6;\n    std::cout << x * 7 << std::endl;\n    return 0;\n}",
+        "sha256": "60b190e03e56fa65bcc94b5bceb5359737291a692c0e183c72dd66c3cdce7b3b"
+      },
+      {
+        "language": "rust",
+        "rule": {
+          "inferred": true,
+          "layout": true,
+          "stable": true,
+          "report": true,
+          "literal": true
+        },
+        "good": true,
+        "panes": {
+          "code": {
+            "matches": true,
+            "copy": true,
+            "tokens": 8,
+            "colors": 4,
+            "first": [
+              [
+                "hljs-keyword",
+                "fn"
+              ],
+              [
+                "hljs-title function_",
+                "main"
+              ]
+            ]
+          },
+          "cell": {
+            "matches": true,
+            "copy": true,
+            "tokens": 8,
+            "colors": 4,
+            "first": [
+              [
+                "hljs-keyword",
+                "fn"
+              ],
+              [
+                "hljs-title function_",
+                "main"
+              ]
+            ]
+          },
+          "archiveCode": {
+            "matches": true,
+            "copy": true,
+            "tokens": 8,
+            "colors": 4,
+            "first": [
+              [
+                "hljs-keyword",
+                "fn"
+              ],
+              [
+                "hljs-title function_",
+                "main"
+              ]
+            ]
+          },
+          "output": {
+            "matches": true,
+            "copy": true,
+            "tokens": 8,
+            "colors": 4,
+            "first": [
+              [
+                "hljs-keyword",
+                "fn"
+              ],
+              [
+                "hljs-title function_",
+                "main"
+              ]
+            ]
+          },
+          "extra": {
+            "matches": true,
+            "copy": true,
+            "tokens": 8,
+            "colors": 4,
+            "first": [
+              [
+                "hljs-keyword",
+                "fn"
+              ],
+              [
+                "hljs-title function_",
+                "main"
+              ]
+            ]
+          },
+          "archive": {
+            "matches": true,
+            "copy": true,
+            "tokens": 8,
+            "colors": 4,
+            "first": [
+              [
+                "hljs-keyword",
+                "fn"
+              ],
+              [
+                "hljs-title function_",
+                "main"
+              ]
+            ]
+          },
+          "automatic": {
+            "matches": true,
+            "copy": true,
+            "tokens": 8,
+            "colors": 4,
+            "first": [
+              [
+                "hljs-keyword",
+                "fn"
+              ],
+              [
+                "hljs-title function_",
+                "main"
+              ]
+            ]
+          },
+          "autoArchive": {
+            "matches": true,
+            "copy": true,
+            "tokens": 8,
+            "colors": 4,
+            "first": [
+              [
+                "hljs-keyword",
+                "fn"
+              ],
+              [
+                "hljs-title function_",
+                "main"
+              ]
+            ]
+          }
+        },
+        "overflow": [
+          0,
+          0
+        ],
+        "source": "fn main(){let n=6;println!(\"{}\",n*7);}",
+        "text": "fn main() {\n    let n = 6;\n    println!(\"{}\", n * 7);\n}",
+        "sha256": "336fb71156072275ee3604c8dc683631fa6f0acae120d9cbc8cfee17d01ce579"
+      },
+      {
+        "language": "csharp",
+        "rule": {
+          "inferred": true,
+          "layout": true,
+          "stable": true,
+          "report": true,
+          "literal": true
+        },
+        "good": true,
+        "panes": {
+          "code": {
+            "matches": true,
+            "copy": true,
+            "tokens": 3,
+            "colors": 2,
+            "first": [
+              [
+                "hljs-built_in",
+                "int"
+              ],
+              [
+                "hljs-number",
+                "6"
+              ]
+            ]
+          },
+          "cell": {
+            "matches": true,
+            "copy": true,
+            "tokens": 3,
+            "colors": 2,
+            "first": [
+              [
+                "hljs-built_in",
+                "int"
+              ],
+              [
+                "hljs-number",
+                "6"
+              ]
+            ]
+          },
+          "archiveCode": {
+            "matches": true,
+            "copy": true,
+            "tokens": 3,
+            "colors": 2,
+            "first": [
+              [
+                "hljs-built_in",
+                "int"
+              ],
+              [
+                "hljs-number",
+                "6"
+              ]
+            ]
+          },
+          "output": {
+            "matches": true,
+            "copy": true,
+            "tokens": 3,
+            "colors": 2,
+            "first": [
+              [
+                "hljs-built_in",
+                "int"
+              ],
+              [
+                "hljs-number",
+                "6"
+              ]
+            ]
+          },
+          "extra": {
+            "matches": true,
+            "copy": true,
+            "tokens": 3,
+            "colors": 2,
+            "first": [
+              [
+                "hljs-built_in",
+                "int"
+              ],
+              [
+                "hljs-number",
+                "6"
+              ]
+            ]
+          },
+          "archive": {
+            "matches": true,
+            "copy": true,
+            "tokens": 3,
+            "colors": 2,
+            "first": [
+              [
+                "hljs-built_in",
+                "int"
+              ],
+              [
+                "hljs-number",
+                "6"
+              ]
+            ]
+          },
+          "automatic": {
+            "matches": true,
+            "copy": true,
+            "tokens": 3,
+            "colors": 2,
+            "first": [
+              [
+                "hljs-built_in",
+                "int"
+              ],
+              [
+                "hljs-number",
+                "6"
+              ]
+            ]
+          },
+          "autoArchive": {
+            "matches": true,
+            "copy": true,
+            "tokens": 3,
+            "colors": 2,
+            "first": [
+              [
+                "hljs-built_in",
+                "int"
+              ],
+              [
+                "hljs-number",
+                "6"
+              ]
+            ]
+          }
+        },
+        "overflow": [
+          0,
+          0
+        ],
+        "source": "int baseV=6;Console.WriteLine(baseV*7);",
+        "text": "int baseV = 6;\nConsole.WriteLine(baseV * 7);",
+        "sha256": "06615f905fe4c636da468931d9bffaf85c8d7e9b0366153df4948361b68990e5"
+      },
+      {
+        "language": "r",
+        "rule": {
+          "inferred": true,
+          "layout": true,
+          "stable": true,
+          "report": true,
+          "literal": true
+        },
+        "good": true,
+        "panes": {
+          "code": {
+            "matches": true,
+            "copy": true,
+            "tokens": 16,
+            "colors": 5,
+            "first": [
+              [
+                "hljs-operator",
+                "<-"
+              ],
+              [
+                "hljs-built_in",
+                "c"
+              ]
+            ]
+          },
+          "cell": {
+            "matches": true,
+            "copy": true,
+            "tokens": 16,
+            "colors": 5,
+            "first": [
+              [
+                "hljs-operator",
+                "<-"
+              ],
+              [
+                "hljs-built_in",
+                "c"
+              ]
+            ]
+          },
+          "archiveCode": {
+            "matches": true,
+            "copy": true,
+            "tokens": 16,
+            "colors": 5,
+            "first": [
+              [
+                "hljs-operator",
+                "<-"
+              ],
+              [
+                "hljs-built_in",
+                "c"
+              ]
+            ]
+          },
+          "output": {
+            "matches": true,
+            "copy": true,
+            "tokens": 16,
+            "colors": 5,
+            "first": [
+              [
+                "hljs-operator",
+                "<-"
+              ],
+              [
+                "hljs-built_in",
+                "c"
+              ]
+            ]
+          },
+          "extra": {
+            "matches": true,
+            "copy": true,
+            "tokens": 16,
+            "colors": 5,
+            "first": [
+              [
+                "hljs-operator",
+                "<-"
+              ],
+              [
+                "hljs-built_in",
+                "c"
+              ]
+            ]
+          },
+          "archive": {
+            "matches": true,
+            "copy": true,
+            "tokens": 16,
+            "colors": 5,
+            "first": [
+              [
+                "hljs-operator",
+                "<-"
+              ],
+              [
+                "hljs-built_in",
+                "c"
+              ]
+            ]
+          },
+          "automatic": {
+            "matches": true,
+            "copy": true,
+            "tokens": 16,
+            "colors": 5,
+            "first": [
+              [
+                "hljs-operator",
+                "<-"
+              ],
+              [
+                "hljs-built_in",
+                "c"
+              ]
+            ]
+          },
+          "autoArchive": {
+            "matches": true,
+            "copy": true,
+            "tokens": 16,
+            "colors": 5,
+            "first": [
+              [
+                "hljs-operator",
+                "<-"
+              ],
+              [
+                "hljs-built_in",
+                "c"
+              ]
+            ]
+          }
+        },
+        "overflow": [
+          0,
+          0
+        ],
+        "source": "x<-c(6,7);answer<-prod(x);cat(answer,\"\\n\") # keep;  text",
+        "text": "x <- c(6, 7);\nanswer <- prod(x);\ncat(answer, \"\\n\") # keep;  text",
+        "sha256": "98205828b09a892628a79cf4a68c19c351697e44ee896faaea30ad67056eab37"
+      },
+      {
+        "language": "julia",
+        "rule": {
+          "inferred": true,
+          "layout": true,
+          "stable": true,
+          "report": true,
+          "literal": true
+        },
+        "good": true,
+        "panes": {
+          "code": {
+            "matches": true,
+            "copy": true,
+            "tokens": 3,
+            "colors": 2,
+            "first": [
+              [
+                "hljs-number",
+                "6"
+              ],
+              [
+                "hljs-number",
+                "7"
+              ]
+            ]
+          },
+          "cell": {
+            "matches": true,
+            "copy": true,
+            "tokens": 3,
+            "colors": 2,
+            "first": [
+              [
+                "hljs-number",
+                "6"
+              ],
+              [
+                "hljs-number",
+                "7"
+              ]
+            ]
+          },
+          "archiveCode": {
+            "matches": true,
+            "copy": true,
+            "tokens": 3,
+            "colors": 2,
+            "first": [
+              [
+                "hljs-number",
+                "6"
+              ],
+              [
+                "hljs-number",
+                "7"
+              ]
+            ]
+          },
+          "output": {
+            "matches": true,
+            "copy": true,
+            "tokens": 3,
+            "colors": 2,
+            "first": [
+              [
+                "hljs-number",
+                "6"
+              ],
+              [
+                "hljs-number",
+                "7"
+              ]
+            ]
+          },
+          "extra": {
+            "matches": true,
+            "copy": true,
+            "tokens": 3,
+            "colors": 2,
+            "first": [
+              [
+                "hljs-number",
+                "6"
+              ],
+              [
+                "hljs-number",
+                "7"
+              ]
+            ]
+          },
+          "archive": {
+            "matches": true,
+            "copy": true,
+            "tokens": 3,
+            "colors": 2,
+            "first": [
+              [
+                "hljs-number",
+                "6"
+              ],
+              [
+                "hljs-number",
+                "7"
+              ]
+            ]
+          },
+          "automatic": {
+            "matches": true,
+            "copy": true,
+            "tokens": 3,
+            "colors": 2,
+            "first": [
+              [
+                "hljs-number",
+                "6"
+              ],
+              [
+                "hljs-number",
+                "7"
+              ]
+            ]
+          },
+          "autoArchive": {
+            "matches": true,
+            "copy": true,
+            "tokens": 3,
+            "colors": 2,
+            "first": [
+              [
+                "hljs-number",
+                "6"
+              ],
+              [
+                "hljs-number",
+                "7"
+              ]
+            ]
+          }
+        },
+        "overflow": [
+          0,
+          0
+        ],
+        "source": "v=[6,7];answer=prod(v);println(answer) # keep;  text",
+        "text": "v = [6, 7];\nanswer = prod(v);\nprintln(answer) # keep;  text",
+        "sha256": "65103206e5e33028c6896f391218d3d5e92b6b0793eeeee19b772049cad04812"
+      },
+      {
+        "language": "lua",
+        "rule": {
+          "inferred": true,
+          "layout": true,
+          "stable": true,
+          "report": true,
+          "literal": true
+        },
+        "good": true,
+        "panes": {
+          "code": {
+            "matches": true,
+            "copy": true,
+            "tokens": 6,
+            "colors": 4,
+            "first": [
+              [
+                "hljs-keyword",
+                "local"
+              ],
+              [
+                "hljs-number",
+                "6"
+              ]
+            ]
+          },
+          "cell": {
+            "matches": true,
+            "copy": true,
+            "tokens": 6,
+            "colors": 4,
+            "first": [
+              [
+                "hljs-keyword",
+                "local"
+              ],
+              [
+                "hljs-number",
+                "6"
+              ]
+            ]
+          },
+          "archiveCode": {
+            "matches": true,
+            "copy": true,
+            "tokens": 6,
+            "colors": 4,
+            "first": [
+              [
+                "hljs-keyword",
+                "local"
+              ],
+              [
+                "hljs-number",
+                "6"
+              ]
+            ]
+          },
+          "output": {
+            "matches": true,
+            "copy": true,
+            "tokens": 6,
+            "colors": 4,
+            "first": [
+              [
+                "hljs-keyword",
+                "local"
+              ],
+              [
+                "hljs-number",
+                "6"
+              ]
+            ]
+          },
+          "extra": {
+            "matches": true,
+            "copy": true,
+            "tokens": 6,
+            "colors": 4,
+            "first": [
+              [
+                "hljs-keyword",
+                "local"
+              ],
+              [
+                "hljs-number",
+                "6"
+              ]
+            ]
+          },
+          "archive": {
+            "matches": true,
+            "copy": true,
+            "tokens": 6,
+            "colors": 4,
+            "first": [
+              [
+                "hljs-keyword",
+                "local"
+              ],
+              [
+                "hljs-number",
+                "6"
+              ]
+            ]
+          },
+          "automatic": {
+            "matches": true,
+            "copy": true,
+            "tokens": 6,
+            "colors": 4,
+            "first": [
+              [
+                "hljs-keyword",
+                "local"
+              ],
+              [
+                "hljs-number",
+                "6"
+              ]
+            ]
+          },
+          "autoArchive": {
+            "matches": true,
+            "copy": true,
+            "tokens": 6,
+            "colors": 4,
+            "first": [
+              [
+                "hljs-keyword",
+                "local"
+              ],
+              [
+                "hljs-number",
+                "6"
+              ]
+            ]
+          }
+        },
+        "overflow": [
+          0,
+          0
+        ],
+        "source": "local a,b=6,7;local answer=a*b;print(answer) -- keep;  text",
+        "text": "local a, b = 6, 7;\nlocal answer = a * b;\nprint(answer) -- keep;  text",
+        "sha256": "cda9e80e6058610a80144ee944e2521fa69ed17a944be900a408b29353b51d88"
+      },
+      {
+        "language": "matlab",
+        "rule": {
+          "inferred": true,
+          "layout": true,
+          "stable": true,
+          "report": true,
+          "literal": true
+        },
+        "good": true,
+        "panes": {
+          "code": {
+            "matches": true,
+            "copy": true,
+            "tokens": 4,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-number",
+                "6"
+              ],
+              [
+                "hljs-number",
+                "7"
+              ]
+            ]
+          },
+          "cell": {
+            "matches": true,
+            "copy": true,
+            "tokens": 4,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-number",
+                "6"
+              ],
+              [
+                "hljs-number",
+                "7"
+              ]
+            ]
+          },
+          "archiveCode": {
+            "matches": true,
+            "copy": true,
+            "tokens": 4,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-number",
+                "6"
+              ],
+              [
+                "hljs-number",
+                "7"
+              ]
+            ]
+          },
+          "output": {
+            "matches": true,
+            "copy": true,
+            "tokens": 4,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-number",
+                "6"
+              ],
+              [
+                "hljs-number",
+                "7"
+              ]
+            ]
+          },
+          "extra": {
+            "matches": true,
+            "copy": true,
+            "tokens": 4,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-number",
+                "6"
+              ],
+              [
+                "hljs-number",
+                "7"
+              ]
+            ]
+          },
+          "archive": {
+            "matches": true,
+            "copy": true,
+            "tokens": 4,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-number",
+                "6"
+              ],
+              [
+                "hljs-number",
+                "7"
+              ]
+            ]
+          },
+          "automatic": {
+            "matches": true,
+            "copy": true,
+            "tokens": 4,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-number",
+                "6"
+              ],
+              [
+                "hljs-number",
+                "7"
+              ]
+            ]
+          },
+          "autoArchive": {
+            "matches": true,
+            "copy": true,
+            "tokens": 4,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-number",
+                "6"
+              ],
+              [
+                "hljs-number",
+                "7"
+              ]
+            ]
+          }
+        },
+        "overflow": [
+          0,
+          0
+        ],
+        "source": "a=[6 7];n=prod(a);fprintf('%d\\n',n); % keep;  text",
+        "text": "a = [6 7];\nn = prod(a);\nfprintf('%d\\n', n); % keep;  text",
+        "sha256": "99b4e308d415136ecd51f48c265e8b0092d7a9d2ae48723618972f14d59d80d9"
+      },
+      {
+        "language": "octave",
+        "rule": {
+          "inferred": true,
+          "layout": true,
+          "stable": true,
+          "report": true,
+          "literal": true
+        },
+        "good": true,
+        "panes": {
+          "code": {
+            "matches": true,
+            "copy": true,
+            "tokens": 4,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-number",
+                "6"
+              ],
+              [
+                "hljs-number",
+                "7"
+              ]
+            ]
+          },
+          "cell": {
+            "matches": true,
+            "copy": true,
+            "tokens": 4,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-number",
+                "6"
+              ],
+              [
+                "hljs-number",
+                "7"
+              ]
+            ]
+          },
+          "archiveCode": {
+            "matches": true,
+            "copy": true,
+            "tokens": 4,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-number",
+                "6"
+              ],
+              [
+                "hljs-number",
+                "7"
+              ]
+            ]
+          },
+          "output": {
+            "matches": true,
+            "copy": true,
+            "tokens": 4,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-number",
+                "6"
+              ],
+              [
+                "hljs-number",
+                "7"
+              ]
+            ]
+          },
+          "extra": {
+            "matches": true,
+            "copy": true,
+            "tokens": 4,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-number",
+                "6"
+              ],
+              [
+                "hljs-number",
+                "7"
+              ]
+            ]
+          },
+          "archive": {
+            "matches": true,
+            "copy": true,
+            "tokens": 4,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-number",
+                "6"
+              ],
+              [
+                "hljs-number",
+                "7"
+              ]
+            ]
+          },
+          "automatic": {
+            "matches": true,
+            "copy": true,
+            "tokens": 4,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-number",
+                "6"
+              ],
+              [
+                "hljs-number",
+                "7"
+              ]
+            ]
+          },
+          "autoArchive": {
+            "matches": true,
+            "copy": true,
+            "tokens": 4,
+            "colors": 3,
+            "first": [
+              [
+                "hljs-number",
+                "6"
+              ],
+              [
+                "hljs-number",
+                "7"
+              ]
+            ]
+          }
+        },
+        "overflow": [
+          0,
+          0
+        ],
+        "source": "a=[6 7];n=prod(a);fprintf('%d\\n',n); % keep;  text",
+        "text": "a = [6 7];\nn = prod(a);\nfprintf('%d\\n', n); % keep;  text",
+        "sha256": "4a8bbc42aac52c37df76acf57d9c7e141926a9e3c088ced8f5dd23655728c347"
+      },
+      {
+        "language": "wasm",
+        "rule": {
+          "inferred": true,
+          "layout": true,
+          "stable": true,
+          "report": true,
+          "literal": true
+        },
+        "good": true,
+        "panes": {
+          "code": {
+            "matches": true,
+            "copy": true,
+            "tokens": 25,
+            "colors": 5,
+            "first": [
+              [
+                "hljs-punctuation",
+                "("
+              ],
+              [
+                "hljs-keyword",
+                "module"
+              ]
+            ]
+          },
+          "cell": {
+            "matches": true,
+            "copy": true,
+            "tokens": 25,
+            "colors": 5,
+            "first": [
+              [
+                "hljs-punctuation",
+                "("
+              ],
+              [
+                "hljs-keyword",
+                "module"
+              ]
+            ]
+          },
+          "archiveCode": {
+            "matches": true,
+            "copy": true,
+            "tokens": 25,
+            "colors": 5,
+            "first": [
+              [
+                "hljs-punctuation",
+                "("
+              ],
+              [
+                "hljs-keyword",
+                "module"
+              ]
+            ]
+          },
+          "output": {
+            "matches": true,
+            "copy": true,
+            "tokens": 25,
+            "colors": 5,
+            "first": [
+              [
+                "hljs-punctuation",
+                "("
+              ],
+              [
+                "hljs-keyword",
+                "module"
+              ]
+            ]
+          },
+          "extra": {
+            "matches": true,
+            "copy": true,
+            "tokens": 25,
+            "colors": 5,
+            "first": [
+              [
+                "hljs-punctuation",
+                "("
+              ],
+              [
+                "hljs-keyword",
+                "module"
+              ]
+            ]
+          },
+          "archive": {
+            "matches": true,
+            "copy": true,
+            "tokens": 25,
+            "colors": 5,
+            "first": [
+              [
+                "hljs-punctuation",
+                "("
+              ],
+              [
+                "hljs-keyword",
+                "module"
+              ]
+            ]
+          },
+          "automatic": {
+            "matches": true,
+            "copy": true,
+            "tokens": 25,
+            "colors": 5,
+            "first": [
+              [
+                "hljs-punctuation",
+                "("
+              ],
+              [
+                "hljs-keyword",
+                "module"
+              ]
+            ]
+          },
+          "autoArchive": {
+            "matches": true,
+            "copy": true,
+            "tokens": 25,
+            "colors": 5,
+            "first": [
+              [
+                "hljs-punctuation",
+                "("
+              ],
+              [
+                "hljs-keyword",
+                "module"
+              ]
+            ]
+          }
+        },
+        "overflow": [
+          0,
+          0
+        ],
+        "source": "(module (func (export \"main\") (result i32) (i32.mul (i32.const 6) (i32.const 7))))",
+        "text": "(module\n    (func (export \"main\") (result i32)\n        (i32.mul\n            (i32.const 6)\n            (i32.const 7)\n        )\n    )\n)",
+        "sha256": "b9ee1d5b7e1373bbb1130075a1cb2f3710299c1a02daafdcee1f050f021a8124"
+      }
+    ]
+  },
+  "examples": {
+    "source": "243a069f5b3e774e6cc18b11ee117d9f525e2d0b304aa543dc993facf3ee83cf",
+    "count": 32,
+    "cases": [
+      {
+        "id": "T01",
+        "language": "python",
+        "input": "items=85;pages=(items+41)//42;print(pages)",
+        "text": "items = 85;\npages = (items + 41) // 42;\nprint(pages)",
+        "checks": {
+          "chars": true,
+          "literal": true,
+          "report": true,
+          "lines": true,
+          "marker": true,
+          "width": true
+        },
+        "bad": []
+      },
+      {
+        "id": "T02",
+        "language": "python",
+        "input": "total=135;total//=7;print(total)",
+        "text": "total = 135;\ntotal //= 7;\nprint(total)",
+        "checks": {
+          "chars": true,
+          "literal": true,
+          "report": true,
+          "lines": true,
+          "marker": true,
+          "width": true
+        },
+        "bad": []
+      },
+      {
+        "id": "T03",
+        "language": "python",
+        "input": "scale=1.e-6;print(scale)",
+        "text": "scale = 1.e-6;\nprint(scale)",
+        "checks": {
+          "chars": true,
+          "literal": true,
+          "report": true,
+          "lines": true,
+          "marker": true,
+          "width": true
+        },
+        "bad": []
+      },
+      {
+        "id": "T04",
+        "language": "python",
+        "input": "dist=2.E+7j;print(dist)",
+        "text": "dist = 2.E+7j;\nprint(dist)",
+        "checks": {
+          "chars": true,
+          "literal": true,
+          "report": true,
+          "lines": true,
+          "marker": true,
+          "width": true
+        },
+        "bad": []
+      },
+      {
+        "id": "T05",
+        "language": "python",
+        "input": "def n(x):\n if x>0:return (x-1)//4\n return 0\nprint(n(3))",
+        "text": "def n(x):\n    if x > 0:\n        return (x - 1) // 4\n    return 0\nprint(n(3))",
+        "checks": {
+          "chars": true,
+          "literal": true,
+          "report": true,
+          "lines": true,
+          "marker": true,
+          "width": true
+        },
+        "bad": []
+      },
+      {
+        "id": "T06",
+        "language": "python",
+        "input": "import pathlib as p\nq=p.Path(\"C:/work/sources\")/\"run.py\";print(str(q))",
+        "text": "import pathlib as p\nq = p.Path(\"C:/work/sources\") / \"run.py\";\nprint(str(q))",
+        "checks": {
+          "chars": true,
+          "literal": true,
+          "report": true,
+          "lines": true,
+          "marker": true,
+          "width": true
+        },
+        "bad": []
+      },
+      {
+        "id": "T07",
+        "language": "python",
+        "input": "s=\"phase; //    tag\";t=f\"{5//2:03d}\";print(s,t) # keep //",
+        "text": "s = \"phase; //    tag\";\nt = f\"{5//2:03d}\";\nprint(s, t) # keep //",
+        "checks": {
+          "chars": true,
+          "literal": true,
+          "report": true,
+          "lines": true,
+          "marker": true,
+          "width": true
+        },
+        "bad": []
+      },
+      {
+        "id": "T08",
+        "language": "python",
+        "input": "values=[(number,number**2,number//4) for number in range(3,144) if number%3==0 and number**2>45 and (number+2)%7!=0 and number%12!=8]",
+        "text": "values = [\n    (number, number**2, number // 4)\n    for number in range(3, 144)\n    if number % 3 == 0\n    and number**2 > 45\n    and (number + 2) % 7 != 0\n    and number % 12 != 8\n]",
+        "checks": {
+          "chars": true,
+          "literal": true,
+          "report": true,
+          "lines": true,
+          "marker": true,
+          "width": true
+        },
+        "bad": []
+      },
+      {
+        "id": "T09",
+        "language": "python",
+        "input": "cost=882;fee=cost//2 if cost>150 else cost//3;print(fee)",
+        "text": "cost = 882;\nfee = cost // 2 if cost > 150 else cost // 3;\nprint(fee)",
+        "checks": {
+          "chars": true,
+          "literal": true,
+          "report": true,
+          "lines": true,
+          "marker": true,
+          "width": true
+        },
+        "bad": []
+      },
+      {
+        "id": "T10",
+        "language": "python",
+        "input": "def f(x):\r\n if x:\r\n  return x//2\r\n return 0\r\n",
+        "text": "def f(x):\r\n    if x:\r\n        return x // 2\r\n    return 0\r\n",
+        "checks": {
+          "chars": true,
+          "literal": true,
+          "report": true,
+          "lines": true,
+          "marker": true,
+          "width": true
+        },
+        "bad": []
+      },
+      {
+        "id": "T11",
+        "language": "python",
+        "input": "x=\"\"\"a  / /  b\n c,d\"\"\";print(x)",
+        "text": "x=\"\"\"a  / /  b\n c,d\"\"\";print(x)",
+        "checks": {
+          "chars": true,
+          "literal": true,
+          "report": true,
+          "lines": true,
+          "marker": true,
+          "width": true
+        },
+        "bad": []
+      },
+      {
+        "id": "T12",
+        "language": "python",
+        "input": "n=5;print([n//i for i in (1,2,4)])",
+        "text": "n = 5;\nprint([n // i for i in (1, 2, 4)])",
+        "checks": {
+          "chars": true,
+          "literal": true,
+          "report": true,
+          "lines": true,
+          "marker": true,
+          "width": true
+        },
+        "bad": []
+      },
+      {
+        "id": "T13",
+        "language": "python",
+        "input": "print(1.e-4 + 1E-2 + .4E+2)",
+        "text": "print(1.e-4 + 1E-2 + .4E+2)",
+        "checks": {
+          "chars": true,
+          "literal": true,
+          "report": true,
+          "lines": true,
+          "marker": true,
+          "width": true
+        },
+        "bad": []
+      },
+      {
+        "id": "T14",
+        "language": "python",
+        "input": "step=2;seq=list(range(5));print(seq[::step])",
+        "text": "step = 2;\nseq = list(range(5));\nprint(seq[::step])",
+        "checks": {
+          "chars": true,
+          "literal": true,
+          "report": true,
+          "lines": true,
+          "marker": true,
+          "width": true
+        },
+        "bad": []
+      },
+      {
+        "id": "T15",
+        "language": "python",
+        "input": "x=3;print(f\"{x=}\",f\"{x//2}\",x//2)",
+        "text": "x = 3;\nprint(f\"{x=}\", f\"{x//2}\", x // 2)",
+        "checks": {
+          "chars": true,
+          "literal": true,
+          "report": true,
+          "lines": true,
+          "marker": true,
+          "width": true
+        },
+        "bad": []
+      },
+      {
+        "id": "T16",
+        "language": "javascript",
+        "input": "const q=prices.reduce((a,b)=>a+b,0)/2;console.log(q);",
+        "text": "const q = prices.reduce((a, b) => a + b, 0) / 2;\nconsole.log(q);",
+        "checks": {
+          "chars": true,
+          "literal": true,
+          "report": true,
+          "lines": true,
+          "marker": true,
+          "width": true,
+          "ast": true
+        },
+        "bad": []
+      },
+      {
+        "id": "T17",
+        "language": "javascript",
+        "input": "const k=1.e-4;const a=.33e-7;console.log(k+a)",
+        "text": "const k = 1.e-4;\nconst a = .33e-7;\nconsole.log(k + a)",
+        "checks": {
+          "chars": true,
+          "literal": true,
+          "report": true,
+          "lines": true,
+          "marker": true,
+          "width": true,
+          "ast": true
+        },
+        "bad": []
+      },
+      {
+        "id": "T18",
+        "language": "javascript",
+        "input": "const rx=/[/;]{2,}/g;console.log(rx.test(\"//\"))",
+        "text": "const rx = /[/;]{2,}/g;\nconsole.log(rx.test(\"//\"))",
+        "checks": {
+          "chars": true,
+          "literal": true,
+          "report": true,
+          "lines": true,
+          "marker": true,
+          "width": true,
+          "ast": true
+        },
+        "bad": []
+      },
+      {
+        "id": "T19",
+        "language": "javascript",
+        "input": "const report={source:\"a,b;{ }\",value:Math.round(42),flags:[\"A\",\"B\"]};if(report.value>2){console.log(report)}",
+        "text": "const report = {source: \"a,b;{ }\", value: Math.round(42), flags: [\"A\", \"B\"]};\nif (report.value > 2) {\n    console.log(report)\n}",
+        "checks": {
+          "chars": true,
+          "literal": true,
+          "report": true,
+          "lines": true,
+          "marker": true,
+          "width": true,
+          "ast": true
+        },
+        "bad": []
+      },
+      {
+        "id": "T20",
+        "language": "javascript",
+        "input": "const d=new Date();const ratio=d.valueOf()/1000;console.log(ratio)",
+        "text": "const d = new Date();\nconst ratio = d.valueOf() / 1000;\nconsole.log(ratio)",
+        "checks": {
+          "chars": true,
+          "literal": true,
+          "report": true,
+          "lines": true,
+          "marker": true,
+          "width": true,
+          "ast": true
+        },
+        "bad": []
+      },
+      {
+        "id": "T21",
+        "language": "typescript",
+        "input": "const input:number[]=[1,2,3];const result=input.map((n:number)=>n/2);console.log(result)",
+        "text": "const input: number[] = [1, 2, 3];\nconst result = input.map((n: number) => n / 2);\nconsole.log(result)",
+        "checks": {
+          "chars": true,
+          "literal": true,
+          "report": true,
+          "lines": true,
+          "marker": true,
+          "width": true,
+          "ast": true
+        },
+        "bad": []
+      },
+      {
+        "id": "T22",
+        "language": "typescript",
+        "input": "const code:string=\"C:/shared/bin/x --help\";const n:number=1.E+3;console.log(code,n)",
+        "text": "const code: string = \"C:/shared/bin/x --help\";\nconst n: number = 1.E+3;\nconsole.log(code, n)",
+        "checks": {
+          "chars": true,
+          "literal": true,
+          "report": true,
+          "lines": true,
+          "marker": true,
+          "width": true,
+          "ast": true
+        },
+        "bad": []
+      },
+      {
+        "id": "T23",
+        "language": "powershell",
+        "input": "& 'C:/Program Files/Python/python.exe' -X utf8 -u 'C:/some/path.py' -Item x-2",
+        "text": "& 'C:/Program Files/Python/python.exe' -X utf8 -u 'C:/some/path.py' -Item x-2",
+        "checks": {
+          "chars": true,
+          "literal": true,
+          "report": true,
+          "lines": true,
+          "marker": true,
+          "width": true
+        },
+        "bad": []
+      },
+      {
+        "id": "T24",
+        "language": "powershell",
+        "input": "$i=4;$x=$i/2;Write-Output \"a; b $x\"",
+        "text": "$i = 4;\n$x = $i / 2;\nWrite-Output \"a; b $x\"",
+        "checks": {
+          "chars": true,
+          "literal": true,
+          "report": true,
+          "lines": true,
+          "marker": true,
+          "width": true
+        },
+        "bad": []
+      },
+      {
+        "id": "T25",
+        "language": "powershell",
+        "input": "$files=Get-ChildItem -LiteralPath \"D:\\lab\" | Where-Object {$_.Length -gt 4};$files.Count",
+        "text": "$files = Get-ChildItem -LiteralPath \"D:\\lab\" | Where-Object {$_.Length -gt 4};\n$files.Count",
+        "checks": {
+          "chars": true,
+          "literal": true,
+          "report": true,
+          "lines": true,
+          "marker": true,
+          "width": true
+        },
+        "bad": []
+      },
+      {
+        "id": "T26",
+        "language": "sql",
+        "input": "select count(*) as n from parts where name='Price; //  x' and total>=1.E-5 order by name;",
+        "text": "select count(*) as n\nfrom parts\nwhere name = 'Price; //  x' and total >= 1.E-5\norder by name;",
+        "checks": {
+          "chars": true,
+          "literal": true,
+          "report": true,
+          "lines": true,
+          "marker": true,
+          "width": true
+        },
+        "bad": []
+      },
+      {
+        "id": "T27",
+        "language": "javascript",
+        "input": "{ const map={\"key0\":\"C:/project/item number 0.json\",\"key1\":\"C:/project/item number 1.json\",\"key2\":\"C:/project/item number 2.json\",\"key3\":\"C:/project/item number 3.json\",\"key4\":\"C:/project/item number 4.json\",\"key5\":\"C:/project/item number 5.json\",\"key6\":\"C:/project/item number 6.json\",\"key7\":\"C:/project/item number 7.json\",\"key8\":\"C:/project/item number 8.json\",\"key9\":\"C:/project/item number 9.json\",\"key10\":\"C:/project/item number 10.json\",\"key11\":\"C:/project/item number 11.json\",\"key12\":\"C:/project/item number 12.json\",\"key13\":\"C:/project/item number 13.json\",\"key14\":\"C:/project/item number 14.json\",\"key15\":\"C:/project/item number 15.json\",\"key16\":\"C:/project/item number 16.json\",\"key17\":\"C:/project/item number 17.json\"};console.log(map.key1); }",
+        "text": "{\n    const map = {\n        \"key0\": \"C:/project/item number 0.json\",\n        \"key1\": \"C:/project/item number 1.json\",\n        \"key2\": \"C:/project/item number 2.json\",\n        \"key3\": \"C:/project/item number 3.json\",\n        \"key4\": \"C:/project/item number 4.json\",\n        \"key5\": \"C:/project/item number 5.json\",\n        \"key6\": \"C:/project/item number 6.json\",\n        \"key7\": \"C:/project/item number 7.json\",\n        \"key8\": \"C:/project/item number 8.json\",\n        \"key9\": \"C:/project/item number 9.json\",\n        \"key10\": \"C:/project/item number 10.json\",\n        \"key11\": \"C:/project/item number 11.json\",\n        \"key12\": \"C:/project/item number 12.json\",\n        \"key13\": \"C:/project/item number 13.json\",\n        \"key14\": \"C:/project/item number 14.json\",\n        \"key15\": \"C:/project/item number 15.json\",\n        \"key16\": \"C:/project/item number 16.json\",\n        \"key17\": \"C:/project/item number 17.json\"\n    };\n    console.log(map.key1);\n}",
+        "checks": {
+          "chars": true,
+          "literal": true,
+          "report": true,
+          "lines": true,
+          "marker": true,
+          "width": true,
+          "ast": true
+        },
+        "bad": []
+      },
+      {
+        "id": "T28",
+        "language": "python",
+        "input": "def summarize(batch):\n return dict(part_0=batch[0],part_1=batch[1],part_2=batch[2],part_3=batch[3],part_4=batch[4],part_5=batch[5],part_6=batch[6],part_7=batch[7])",
+        "text": "def summarize(batch):\n    return dict(\n        part_0=batch[0],\n        part_1=batch[1],\n        part_2=batch[2],\n        part_3=batch[3],\n        part_4=batch[4],\n        part_5=batch[5],\n        part_6=batch[6],\n        part_7=batch[7]\n    )",
+        "checks": {
+          "chars": true,
+          "literal": true,
+          "report": true,
+          "lines": true,
+          "marker": true,
+          "width": true
+        },
+        "bad": []
+      },
+      {
+        "id": "T29",
+        "language": "javascript",
+        "input": "const entries=rows.map(r=>[r.key,Number(r.cost),r.title,r.supplier,r.code,r.version,r.source,r.amount]);console.log(entries);",
+        "text": "const entries = rows.map(r => [\n    r.key,\n    Number(r.cost),\n    r.title,\n    r.supplier,\n    r.code,\n    r.version,\n    r.source,\n    r.amount\n]);\nconsole.log(entries);",
+        "checks": {
+          "chars": true,
+          "literal": true,
+          "report": true,
+          "lines": true,
+          "marker": true,
+          "width": true,
+          "ast": true
+        },
+        "bad": []
+      },
+      {
+        "id": "T30",
+        "language": "python",
+        "input": "x=1;print(x) # tag: //= and 1.e-55",
+        "text": "x = 1;\nprint(x) # tag: //= and 1.e-55",
+        "checks": {
+          "chars": true,
+          "literal": true,
+          "report": true,
+          "lines": true,
+          "marker": true,
+          "width": true
+        },
+        "bad": []
+      },
+      {
+        "id": "T31",
+        "language": "javascript",
+        "input": "const x=String(1);const flag=x===\"1\";if(flag){console.log(x)}else{throw Error(\"other\")}",
+        "text": "const x = String(1);\nconst flag = x === \"1\";\nif (flag) {\n    console.log(x)\n} else {\n    throw Error(\"other\")\n}",
+        "checks": {
+          "chars": true,
+          "literal": true,
+          "report": true,
+          "lines": true,
+          "marker": true,
+          "width": true,
+          "ast": true
+        },
+        "bad": []
+      },
+      {
+        "id": "T32",
+        "language": "python",
+        "input": "numbers=[24,42,52];print({n: n//6 for n in numbers})",
+        "text": "numbers = [24, 42, 52];\nprint({n: n // 6 for n in numbers})",
+        "checks": {
+          "chars": true,
+          "literal": true,
+          "report": true,
+          "lines": true,
+          "marker": true,
+          "width": true
+        },
+        "bad": []
+      }
+    ]
+  },
+  "indent": {
+    "Base": {
+      "engine": "native-30170398a7f1fadc",
+      "driver": "aeb69a2e38a04b859e42edf01547aae9803e11d67f1ea09f83fbfe1aa2b04119",
+      "layout": "55b47c6b7d7276ea1566f42c719ed75a5f5fc0db4401e60b1f378db8fb51f955",
+      "report": "2d4f563fdddd200e0a2e5e59ba9cc177ff951dc0bfe374d43dce3f658cf0d79d",
+      "rows": [
+        {
+          "id": 1,
+          "lang": "javascript",
+          "input": "if(ok){if(value){next();}done();}",
+          "want": [
+            0,
+            4,
+            8,
+            4,
+            4,
+            0
+          ],
+          "shown": "if (ok) {\n  if (value) {\n    next();\n  }\n  done();\n}",
+          "out": "if(ok){if(value){next();}done();}",
+          "checks": {
+            "indent": false,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": false,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": false
+        },
+        {
+          "id": 2,
+          "lang": "javascript",
+          "input": "if (ok) {\n  if (value) {\n    next();\n  }\n}",
+          "want": [
+            0,
+            4,
+            8,
+            4,
+            0
+          ],
+          "shown": "if (ok) {\n  if (value) {\n    next();\n  }\n}",
+          "out": "if (ok) {\n  if (value) {\n    next();\n  }\n}",
+          "checks": {
+            "indent": false,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": false
+        },
+        {
+          "id": 3,
+          "lang": "javascript",
+          "input": "function t() {\r\n\tconst name = \"T\\t A  A\";\r\n\treturn name;\r\n}",
+          "want": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "shown": "function t() {\r\n\tconst name = \"T\\t A  A\";\r\n\treturn name;\r\n}",
+          "out": "function t() {\n\tconst name = \"T\\t A  A\";\n\treturn name;\n}",
+          "checks": {
+            "indent": false,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true,
+            "string": true
+          },
+          "ok": false
+        },
+        {
+          "id": 4,
+          "lang": "typescript",
+          "input": "const check = (x: number) => {if(x){return x;}return 0;};",
+          "want": [
+            0,
+            4,
+            8,
+            4,
+            4,
+            0
+          ],
+          "shown": "const check = (x: number) => {\n  if (x) {\n    return x;\n  }\n  return 0;\n};",
+          "out": "const check = (x: number) => {\n  if (x) {\n    return x;\n  }\n  return 0;\n};",
+          "checks": {
+            "indent": false,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": false
+        },
+        {
+          "id": 5,
+          "lang": "javascript",
+          "input": "const prices = {\n  QF1: 27,\n  values: [\n    7,\n    8\n  ]\n};",
+          "want": [
+            0,
+            4,
+            4,
+            8,
+            8,
+            4,
+            0
+          ],
+          "shown": "const prices = {\n  QF1: 27,\n  values: [\n    7,\n    8\n  ]\n};",
+          "out": "const prices = {\n  QF1: 27,\n  values: [\n    7,\n    8\n  ]\n};",
+          "checks": {
+            "indent": false,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": false
+        },
+        {
+          "id": 6,
+          "lang": "python",
+          "input": "def f(x):\n  if x:\n    return x\n  return 0",
+          "want": [
+            0,
+            4,
+            8,
+            4
+          ],
+          "shown": "def f(x):\n    if x:\n        return x\n    return 0",
+          "out": "def f(x):\n  if x:\n    return x\n  return 0",
+          "checks": {
+            "indent": true,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": false,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": false
+        },
+        {
+          "id": 7,
+          "lang": "python",
+          "input": "def f():\n\tif True:\n\t\treturn \"  test  \"",
+          "want": [
+            0,
+            4,
+            8
+          ],
+          "shown": "def f():\n\tif True:\n\t\treturn \"  test  \"",
+          "out": "def f():\n\tif True:\n\t\treturn \"  test  \"",
+          "checks": {
+            "indent": false,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true,
+            "string": true
+          },
+          "ok": false
+        },
+        {
+          "id": 8,
+          "lang": "powershell",
+          "input": "if($ok){if($on){Write-Output 42}}",
+          "want": [
+            0,
+            4,
+            8,
+            4,
+            0
+          ],
+          "shown": "if ($ok) {\n  if ($on) {\n    Write-Output 42\n  }\n}",
+          "out": "if($ok){if($on){Write-Output 42}}",
+          "checks": {
+            "indent": false,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": false,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": false
+        },
+        {
+          "id": 9,
+          "lang": "powershell",
+          "input": "if ($n) {\n  $total = 17 * 89\n  Write-Output $total\n}",
+          "want": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "shown": "if ($n) {\n  $total = 17 * 89\n  Write-Output $total\n}",
+          "out": "if ($n) {\n  $total = 17 * 89\n  Write-Output $total\n}",
+          "checks": {
+            "indent": false,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": false
+        },
+        {
+          "id": 10,
+          "lang": "sql",
+          "input": "SELECT * FROM (\n  SELECT 7 AS n\n) AS t",
+          "want": [
+            0,
+            4,
+            0
+          ],
+          "shown": "SELECT * FROM (\n  SELECT 7 AS n\n) AS t",
+          "out": "SELECT * FROM (\n  SELECT 7 AS n\n) AS t",
+          "checks": {
+            "indent": false,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": false
+        },
+        {
+          "id": 11,
+          "lang": "c",
+          "input": "int main(){if(1){return 0;}}",
+          "want": [
+            0,
+            4,
+            8,
+            4,
+            0
+          ],
+          "shown": "int main() {\n  if (1) {\n    return 0;\n  }\n}",
+          "out": "int main(){if(1){return 0;}}",
+          "checks": {
+            "indent": false,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": false,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": false
+        },
+        {
+          "id": 12,
+          "lang": "cpp",
+          "input": "int main() {\n  return 0;\n}",
+          "want": [
+            0,
+            4,
+            0
+          ],
+          "shown": "int main() {\n  return 0;\n}",
+          "out": "int main() {\n  return 0;\n}",
+          "checks": {
+            "indent": false,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": false
+        },
+        {
+          "id": 13,
+          "lang": "csharp",
+          "input": "class Example {\n  void Run() {\n    Work();\n  }\n}",
+          "want": [
+            0,
+            4,
+            8,
+            4,
+            0
+          ],
+          "shown": "class Example {\n  void Run() {\n    Work();\n  }\n}",
+          "out": "class Example {\n  void Run() {\n    Work();\n  }\n}",
+          "checks": {
+            "indent": false,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": false
+        },
+        {
+          "id": 14,
+          "lang": "rust",
+          "input": "fn main() {\n  let a = 42;\n}",
+          "want": [
+            0,
+            4,
+            0
+          ],
+          "shown": "fn main() {\n  let a = 42;\n}",
+          "out": "fn main() {\n  let a = 42;\n}",
+          "checks": {
+            "indent": false,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": false
+        },
+        {
+          "id": 15,
+          "lang": "lua",
+          "input": "if x then\n  print(1)\nend",
+          "want": [
+            0,
+            4,
+            0
+          ],
+          "shown": "if x then\n  print(1)\nend",
+          "out": "if x then\n  print(1)\nend",
+          "checks": {
+            "indent": false,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": false
+        },
+        {
+          "id": 16,
+          "lang": "julia",
+          "input": "function f()\n  return 42\nend",
+          "want": [
+            0,
+            4,
+            0
+          ],
+          "shown": "function f()\n  return 42\nend",
+          "out": "function f()\n  return 42\nend",
+          "checks": {
+            "indent": false,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": false
+        },
+        {
+          "id": 17,
+          "lang": "matlab",
+          "input": "if a\n  b = [1 2; 3 4];\nend",
+          "want": [
+            0,
+            4,
+            0
+          ],
+          "shown": "if a\n  b = [1 2; 3 4];\nend",
+          "out": "if a\n  b = [1 2; 3 4];\nend",
+          "checks": {
+            "indent": false,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": false
+        },
+        {
+          "id": 18,
+          "lang": "octave",
+          "input": "if a\n  b=42;\nendif",
+          "want": [
+            0,
+            4,
+            0
+          ],
+          "shown": "if a\n  b = 42;\nendif",
+          "out": "if a\n  b=42;\nendif",
+          "checks": {
+            "indent": false,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": false,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": false
+        },
+        {
+          "id": 19,
+          "lang": "r",
+          "input": "if (ready) {\n  print(42)\n}",
+          "want": [
+            0,
+            4,
+            0
+          ],
+          "shown": "if (ready) {\n  print(42)\n}",
+          "out": "if (ready) {\n  print(42)\n}",
+          "checks": {
+            "indent": false,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": false
+        },
+        {
+          "id": 20,
+          "lang": "wasm",
+          "input": "(module (func (result i32) (i32.const 42)))",
+          "want": [
+            0,
+            4,
+            8,
+            4,
+            0
+          ],
+          "shown": "(module\n  (func (result i32)\n    (i32.const 42)\n  )\n)",
+          "out": "(module (func (result i32) (i32.const 42)))",
+          "checks": {
+            "indent": false,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": false,
+            "output": false,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": false
+        },
+        {
+          "id": 21,
+          "lang": "typescript",
+          "input": "if (a) {\n    const v = \"x  y\";\n}",
+          "want": [
+            0,
+            4,
+            0
+          ],
+          "shown": "if (a) {\n    const v = \"x  y\";\n}",
+          "out": "if (a) {\n    const v = \"x  y\";\n}",
+          "checks": {
+            "indent": true,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": true
+        }
+      ],
+      "safety": {
+        "json": false,
+        "saved": true,
+        "caret": true,
+        "tsv": true,
+        "quotedTab": false,
+        "raw": true,
+        "scalar": true,
+        "jsonInvalid": true,
+        "bound": true
+      }
+    },
+    "Issued": {
+      "engine": "native-e04fac5a533efd94",
+      "driver": "aeb69a2e38a04b859e42edf01547aae9803e11d67f1ea09f83fbfe1aa2b04119",
+      "layout": "243a069f5b3e774e6cc18b11ee117d9f525e2d0b304aa543dc993facf3ee83cf",
+      "report": "cf88f3e4c0d3792a220edb0446cb45ae59981db798befb8f5258961c2faa2ab6",
+      "rows": [
+        {
+          "id": 1,
+          "lang": "javascript",
+          "input": "if(ok){if(value){next();}done();}",
+          "want": [
+            0,
+            4,
+            8,
+            4,
+            4,
+            0
+          ],
+          "shown": "if (ok) {\n    if (value) {\n        next();\n    }\n    done();\n}",
+          "out": "if (ok) {\n    if (value) {\n        next();\n    }\n    done();\n}",
+          "checks": {
+            "indent": true,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": true
+        },
+        {
+          "id": 2,
+          "lang": "javascript",
+          "input": "if (ok) {\n  if (value) {\n    next();\n  }\n}",
+          "want": [
+            0,
+            4,
+            8,
+            4,
+            0
+          ],
+          "shown": "if (ok) {\n    if (value) {\n        next();\n    }\n}",
+          "out": "if (ok) {\n    if (value) {\n        next();\n    }\n}",
+          "checks": {
+            "indent": true,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": true
+        },
+        {
+          "id": 3,
+          "lang": "javascript",
+          "input": "function t() {\r\n\tconst name = \"T\\t A  A\";\r\n\treturn name;\r\n}",
+          "want": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "shown": "function t() {\r\n    const name = \"T\\t A  A\";\r\n    return name;\r\n}",
+          "out": "function t() {\n    const name = \"T\\t A  A\";\n    return name;\n}",
+          "checks": {
+            "indent": true,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true,
+            "string": true
+          },
+          "ok": true
+        },
+        {
+          "id": 4,
+          "lang": "typescript",
+          "input": "const check = (x: number) => {if(x){return x;}return 0;};",
+          "want": [
+            0,
+            4,
+            8,
+            4,
+            4,
+            0
+          ],
+          "shown": "const check = (x: number) => {\n    if (x) {\n        return x;\n    }\n    return 0;\n};",
+          "out": "const check = (x: number) => {\n    if (x) {\n        return x;\n    }\n    return 0;\n};",
+          "checks": {
+            "indent": true,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": true
+        },
+        {
+          "id": 5,
+          "lang": "javascript",
+          "input": "const prices = {\n  QF1: 27,\n  values: [\n    7,\n    8\n  ]\n};",
+          "want": [
+            0,
+            4,
+            4,
+            8,
+            8,
+            4,
+            0
+          ],
+          "shown": "const prices = {\n    QF1: 27,\n    values: [\n        7,\n        8\n    ]\n};",
+          "out": "const prices = {\n    QF1: 27,\n    values: [\n        7,\n        8\n    ]\n};",
+          "checks": {
+            "indent": true,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": true
+        },
+        {
+          "id": 6,
+          "lang": "python",
+          "input": "def f(x):\n  if x:\n    return x\n  return 0",
+          "want": [
+            0,
+            4,
+            8,
+            4
+          ],
+          "shown": "def f(x):\n    if x:\n        return x\n    return 0",
+          "out": "def f(x):\n    if x:\n        return x\n    return 0",
+          "checks": {
+            "indent": true,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": true
+        },
+        {
+          "id": 7,
+          "lang": "python",
+          "input": "def f():\n\tif True:\n\t\treturn \"  test  \"",
+          "want": [
+            0,
+            4,
+            8
+          ],
+          "shown": "def f():\n    if True:\n        return \"  test  \"",
+          "out": "def f():\n    if True:\n        return \"  test  \"",
+          "checks": {
+            "indent": true,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true,
+            "string": true
+          },
+          "ok": true
+        },
+        {
+          "id": 8,
+          "lang": "powershell",
+          "input": "if($ok){if($on){Write-Output 42}}",
+          "want": [
+            0,
+            4,
+            8,
+            4,
+            0
+          ],
+          "shown": "if ($ok) {\n    if ($on) {\n        Write-Output 42\n    }\n}",
+          "out": "if ($ok) {\n    if ($on) {\n        Write-Output 42\n    }\n}",
+          "checks": {
+            "indent": true,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": true
+        },
+        {
+          "id": 9,
+          "lang": "powershell",
+          "input": "if ($n) {\n  $total = 17 * 89\n  Write-Output $total\n}",
+          "want": [
+            0,
+            4,
+            4,
+            0
+          ],
+          "shown": "if ($n) {\n    $total = 17 * 89\n    Write-Output $total\n}",
+          "out": "if ($n) {\n    $total = 17 * 89\n    Write-Output $total\n}",
+          "checks": {
+            "indent": true,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": true
+        },
+        {
+          "id": 10,
+          "lang": "sql",
+          "input": "SELECT * FROM (\n  SELECT 7 AS n\n) AS t",
+          "want": [
+            0,
+            4,
+            0
+          ],
+          "shown": "SELECT * FROM (\n    SELECT 7 AS n\n) AS t",
+          "out": "SELECT * FROM (\n    SELECT 7 AS n\n) AS t",
+          "checks": {
+            "indent": true,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": true
+        },
+        {
+          "id": 11,
+          "lang": "c",
+          "input": "int main(){if(1){return 0;}}",
+          "want": [
+            0,
+            4,
+            8,
+            4,
+            0
+          ],
+          "shown": "int main() {\n    if (1) {\n        return 0;\n    }\n}",
+          "out": "int main() {\n    if (1) {\n        return 0;\n    }\n}",
+          "checks": {
+            "indent": true,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": true
+        },
+        {
+          "id": 12,
+          "lang": "cpp",
+          "input": "int main() {\n  return 0;\n}",
+          "want": [
+            0,
+            4,
+            0
+          ],
+          "shown": "int main() {\n    return 0;\n}",
+          "out": "int main() {\n    return 0;\n}",
+          "checks": {
+            "indent": true,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": true
+        },
+        {
+          "id": 13,
+          "lang": "csharp",
+          "input": "class Example {\n  void Run() {\n    Work();\n  }\n}",
+          "want": [
+            0,
+            4,
+            8,
+            4,
+            0
+          ],
+          "shown": "class Example {\n    void Run() {\n        Work();\n    }\n}",
+          "out": "class Example {\n    void Run() {\n        Work();\n    }\n}",
+          "checks": {
+            "indent": true,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": true
+        },
+        {
+          "id": 14,
+          "lang": "rust",
+          "input": "fn main() {\n  let a = 42;\n}",
+          "want": [
+            0,
+            4,
+            0
+          ],
+          "shown": "fn main() {\n    let a = 42;\n}",
+          "out": "fn main() {\n    let a = 42;\n}",
+          "checks": {
+            "indent": true,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": true
+        },
+        {
+          "id": 15,
+          "lang": "lua",
+          "input": "if x then\n  print(1)\nend",
+          "want": [
+            0,
+            4,
+            0
+          ],
+          "shown": "if x then\n    print(1)\nend",
+          "out": "if x then\n    print(1)\nend",
+          "checks": {
+            "indent": true,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": true
+        },
+        {
+          "id": 16,
+          "lang": "julia",
+          "input": "function f()\n  return 42\nend",
+          "want": [
+            0,
+            4,
+            0
+          ],
+          "shown": "function f()\n    return 42\nend",
+          "out": "function f()\n    return 42\nend",
+          "checks": {
+            "indent": true,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": true
+        },
+        {
+          "id": 17,
+          "lang": "matlab",
+          "input": "if a\n  b = [1 2; 3 4];\nend",
+          "want": [
+            0,
+            4,
+            0
+          ],
+          "shown": "if a\n    b = [1 2; 3 4];\nend",
+          "out": "if a\n    b = [1 2; 3 4];\nend",
+          "checks": {
+            "indent": true,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": true
+        },
+        {
+          "id": 18,
+          "lang": "octave",
+          "input": "if a\n  b=42;\nendif",
+          "want": [
+            0,
+            4,
+            0
+          ],
+          "shown": "if a\n    b = 42;\nendif",
+          "out": "if a\n    b = 42;\nendif",
+          "checks": {
+            "indent": true,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": true
+        },
+        {
+          "id": 19,
+          "lang": "r",
+          "input": "if (ready) {\n  print(42)\n}",
+          "want": [
+            0,
+            4,
+            0
+          ],
+          "shown": "if (ready) {\n    print(42)\n}",
+          "out": "if (ready) {\n    print(42)\n}",
+          "checks": {
+            "indent": true,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": true
+        },
+        {
+          "id": 20,
+          "lang": "wasm",
+          "input": "(module (func (result i32) (i32.const 42)))",
+          "want": [
+            0,
+            4,
+            8,
+            4,
+            0
+          ],
+          "shown": "(module\n    (func (result i32)\n        (i32.const 42)\n    )\n)",
+          "out": "(module\n    (func (result i32)\n        (i32.const 42)\n    )\n)",
+          "checks": {
+            "indent": true,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": true
+        },
+        {
+          "id": 21,
+          "lang": "typescript",
+          "input": "if (a) {\n    const v = \"x  y\";\n}",
+          "want": [
+            0,
+            4,
+            0
+          ],
+          "shown": "if (a) {\n    const v = \"x  y\";\n}",
+          "out": "if (a) {\n    const v = \"x  y\";\n}",
+          "checks": {
+            "indent": true,
+            "original": true,
+            "spelling": true,
+            "source": true,
+            "fence": true,
+            "output": true,
+            "lineEndings": true,
+            "mapping": true
+          },
+          "ok": true
+        }
+      ],
+      "safety": {
+        "json": true,
+        "saved": true,
+        "caret": true,
+        "tsv": true,
+        "quotedTab": true,
+        "raw": true,
+        "scalar": true,
+        "jsonInvalid": true,
+        "bound": true
+      }
+    }
+  }
+}

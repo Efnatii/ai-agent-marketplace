@@ -1,5 +1,11 @@
 # Native и Code Mode для Windows
 
+**В версии 1.0.54 Native сохраняет ссылку на редакцию кода после фонового запуска.** При повторной правке используйте ссылку из `source_revision`. Код в отчёте, результате и ячейке Code Mode отображается с отступом в четыре пробела. В архиве и при копировании сохраняется исходный текст. При подборе средства учитывается, просили ли исполнить код, отредактировать его или только прочитать.
+
+[Установка и откат](../../plugins/native-code-mode/README.md) · [Изменения](../../tests/native-code-mode/kit/docs/release-1.0.54.md) · [Примеры и архитектура](../../tests/native-code-mode/kit/docs/architecture-154.md) · [Сравнение](../../tests/native-code-mode/kit/docs/verification-154.md) · [230 применений](../../tests/native-code-mode/kit/docs/usage-154.json) · [Как проверить версию](verification-1.0.54.md)
+
+## 1.0.53 · Исходник, проект и ячейка
+
 **В 1.0.53 Native различает новую ячейку, правку по строкам и запуск уже существующего файла.** Если после вычисления нужен его исходный текст, передайте `save_source` при запуске. Для последующей правки используйте `code_ref` и `edit.changes`. При поиске библиотеки для другого проекта передайте `inputs.project`. Сверьте найденную версию и используйте предложенную среду.
 
 [Установка и откат](../../plugins/native-code-mode/README.md) · [Изменения](../../tests/native-code-mode/kit/docs/release-1.0.53.md) · [Примеры и архитектура](../../tests/native-code-mode/kit/docs/architecture-153.md) · [Проверки и замеры](../../tests/native-code-mode/kit/docs/verification-153.md) · [Версия в чате](verification-1.0.53.md)
