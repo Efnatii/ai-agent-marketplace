@@ -106,7 +106,8 @@ class PanelViewer(unittest.TestCase):
             digest = base64.b64encode(sha256(script.encode('utf8')).digest()).decode('ascii')
             self.assertIn("script-src 'sha256-" + digest + "'", page)
             self.assertIn("connect-src 'self'" if hosted else "connect-src 'none'", page)
-            for name in ('drafting.js', 'drafting-circuit.js', 'drafting.css', 'navigation.js', 'navigation.css'):
+            for name in ('drafting.js', 'drafting-circuit.js', 'drafting.css', 'navigation.js', 'navigation.css',
+                         'origin.js', 'origin.css'):
                 asset = (test_mcp.PLUGIN/'ui'/name).read_text(encoding='utf8')
                 self.assertEqual(page.count(asset), 1, name)
             self.assertEqual(page.count('id="work"'), 1)

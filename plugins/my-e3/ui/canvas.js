@@ -79,8 +79,9 @@ const Studio=(()=>{
   const find=s=>root.querySelector(s);
   const available=k=>Atlas.has(k)||Engineering.can(k)&&
     (!!net||['apparatus','symbols','overview','logic','ledger','review','comparison','trace','search','library','sensor','trade','replacement','reasons','outcomes','coverage','impact'].includes(k));
-  function tabItem(k){
-    return `<button role="tab" id="tab-${k}" aria-controls="panes" type="button" data-do="go" data-key="${k}" aria-selected="${k===tab}" class="tab ${k===tab?'on':''}" title="${H(titles[k])}">${icon(k)}<span>${H(titles[k])}</span></button>`
+  function tabItem(k,duplicate=false){
+    const o=TabOrigin.compact(k),id=duplicate?'':` id="tab-${k}"`;
+    return `<button role="tab"${id} aria-controls="panes" type="button" data-do="go" data-key="${k}" aria-selected="${k===tab}" class="tab ${k===tab?'on':''}" data-origin="${o.keys}" aria-description="${H(o.text)}" title="${H(titles[k]+' · '+o.text)}">${icon(k)}<span>${H(titles[k])}</span>${o.mark}</button>`
   }
   function top(){
     const groups=sections.map(([title,ids])=>[title,ids.filter(k=>keys.includes(k))]).filter(([,ids])=>ids.length);
@@ -88,8 +89,7 @@ const Studio=(()=>{
     recall.set(cur,tab);
     const activeKey=(title,list)=>list.includes(recall.get(title))?recall.get(title):list[0];
     const categories=groups.map(([title,list])=>`<button type="button" data-do="go" data-key="${activeKey(title,list)}" class="group-button ${cur===title?'on':''}" aria-pressed="${cur===title}">${H(title)}<small>${list.length}</small></button>`).join('');
-    const menuBody=groups.map(([title,list])=>`<section><b>${H(title)}</b><div role="tablist" aria-label="${H(title)}">${list.map(k=>visible.includes(k)?
-        `<button type="button" data-do="go" data-key="${k}" class="tab ${k===tab?'on':''}">${icon(k)}${H(titles[k])}</button>`:tabItem(k)).join('')}</div></section>`).join('');
+    const menuBody=groups.map(([title,list])=>`<section><b>${H(title)}</b><div role="tablist" aria-label="${H(title)}">${list.map(k=>tabItem(k,visible.includes(k))).join('')}</div></section>`).join('');
     const sel=Atlas.has(tab)&&tab!=='assigned'?'':C.length?choice('variant',C.map(c=>[c.id,short(c.id)+(c.id===S.leader?'   ✓':'')]),v,'Вариант'):'';
     const status=Atlas.has(tab)&&tab!=='assigned'?Atlas.status():D.draft?'Проект':D.partial?'В работе':!D.current?'Архив':q?names[q.state]||q.state:names[S.status]||'';
     const cls=Atlas.has(tab)&&tab!=='assigned'?'':!D.current||D.partial||D.draft?'warn':tint(q?.state||S.status);
@@ -98,12 +98,13 @@ const Studio=(()=>{
       <button type="button" class="c-logo" data-do="go" data-key="overview" title="${H(full)}" aria-label="Обзор проекта">${logo}<b>MY E3</b></button>
       <nav class="c-groups" aria-label="Группы вкладок">${categories}</nav>
       ${tool('more','overview','Все виды (Ctrl+K)','Все виды','aria-expanded="false" aria-controls="extra-tabs"')}
+      ${TabOrigin.legend()}
       <div class="c-user"><span class="c-state ${cls}" title="${H(status)}"><i></i><span>${H(status)}</span></span>${sel}
       ${tool('panel','panel','Свойства и расчёты (I)','','aria-pressed="'+opened+'"')}</div></div>
-      <div class="c-views" role="tablist" aria-label="${H(cur)}">${visible.map(tabItem).join('')}</div>
+      <div class="c-views" role="tablist" aria-label="${H(cur)}">${visible.map(k=>tabItem(k)).join('')}</div>
       <div id="extra-tabs" class="c-pop" aria-label="Все виды" hidden>
        <div class="c-finder">${icon('cross')}<input type="search" id="find-object" aria-label="Найти в проекте" placeholder="Вкладка, УГО, аппараты, контакты, условия…" autocomplete="off" spellcheck="false"><kbd>/</kbd></div>
-       <div id="found-items" hidden></div>${menuBody}</div>`
+       ${TabOrigin.legend()}<div id="found-items" hidden></div>${menuBody}</div>`
   }
   // Translate the entire scene about its true centre. The plane itself has no edge.
   function attach(id){

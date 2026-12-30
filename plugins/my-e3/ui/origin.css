@@ -1,0 +1,34 @@
+/* Ownership is independent of selection and pass/fail status. */
+:root{--o-input:#9a570c;--o-auto:#166e7b;--o-source:#75519a}
+html.dark,html:not(.paper) #studio{--o-input:#edb463;--o-auto:#63c3cf;--o-source:#c1a4e3}
+.originMark{display:inline-flex;align-items:center;gap:4px;flex:none;vertical-align:middle;pointer-events:none}
+.originMark>i{display:block;flex:none;width:6px;height:6px;box-sizing:border-box}
+.origin-input{background:var(--o-input);transform:rotate(45deg)}
+.origin-auto{background:var(--o-auto);border-radius:50%}
+.originMark>.origin-source{border:1.5px solid var(--o-source);width:7px;height:7px}
+.originKey,.originKey>span{display:flex;align-items:center;flex:none;white-space:nowrap}
+.originKey{gap:15px;font:12px "Segoe UI",sans-serif;color:var(--muted,var(--dim))}
+.originKey>span{gap:6px;cursor:help}
+#ribbon>.originKey,.c-header>.originKey{margin-inline:auto 16px;padding-left:12px}
+#ribbon>.originKey+#tools,.c-header>.originKey+.c-user{margin-left:0}
+#nav button[data-origin],.c-views button[data-origin]{padding-inline:10px}
+#nav .originMark,.c-views .originMark{margin-left:-1px;transform:translateY(-1px)}
+.locLine .originMark{margin-left:7px;vertical-align:2px}
+#extra-tabs .tab>.originMark{margin-left:auto}
+#directory>.originKey,#extra-tabs>.originKey{grid-column:1/-1;display:none}
+@media(min-width:1280px) and (max-width:1480px){
+ #sections button,.c-groups .group-button{padding-inline:clamp(6px,calc(5vw - 58px),14px);gap:6px}
+ #ribbon>.originKey,.c-header>.originKey{gap:11px;padding-left:6px;margin-right:10px}
+ #allviews kbd{display:none}
+}
+@media(max-width:1279px){
+ #ribbon>.originKey,.c-header>.originKey{display:none}
+ #ribbon>.originKey+#tools,.c-header>.originKey+.c-user{margin-left:auto}
+ #directory>.originKey,#extra-tabs>.originKey{display:flex;padding:7px 12px 4px}
+}
+@media(max-width:1440px){
+ #nav button[data-origin],.c-views button[data-origin]{padding-inline:8px}
+}
+@media(max-width:1110px){
+ #nav button[data-origin],.c-views button[data-origin]{padding-inline:7px;gap:5px}
+}

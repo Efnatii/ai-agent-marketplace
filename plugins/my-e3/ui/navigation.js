@@ -89,15 +89,25 @@ function workModes(id){
 function modeBar(items=workModes(tab)){
  const now=routeOwner(tab,sel[tab]),rows=items.filter(([m])=>routeOwner(tab,m)===now);
  if(rows.length<2)return '';
- return '<select id="workMode" aria-label="'+esc(workName(now))+'. Вид">'+rows.map(([k,title])=>
-   '<option value="'+esc(k)+'"'+(sel[tab]===k?' selected':'')+'>'+esc(title)+'</option>').join('')+'</select>'
+ return '<select id="workMode" aria-label="'+esc(workName(now))+'. Вид" title="'+esc(viewOrigin(now,sel[tab]).text)+'">'+rows.map(([k,title])=>
+   '<option value="'+esc(k)+'" title="'+esc(viewOrigin(now,k).text)+'"'+(sel[tab]===k?' selected':'')+'>'+esc(title)+'</option>').join('')+'</select>'
 }
 
+function viewOrigin(key,mode){
+ return TabOrigin.panel(key,mode??destinationMode(key),{reduced,draft:M.draft,contractResults:hasSection('contract_results')})
+}
+function originAttrs(name,o){
+ return ' data-origin="'+o.keys+'" title="'+esc(name+' · '+o.text)+'" aria-description="'+esc(o.text)+'"'
+}
 function drawNav(){
  const groups=groupRows(),current=routeOwner(tab,sel[tab]),active=groups.find(([,keys])=>keys.includes(current));
  if(!active)throw Error('Не найден раздел для '+tab);
  latestGroup.set(active[0],current);latestView.set(current,sel[tab]);
- const item=(action,k,html,selected)=>'<button '+a(action,k)+'class="'+(selected?'on':'')+'" aria-current="'+selected+'">'+html+'</button>';
+ const item=(action,k,html,selected)=>{
+  const o=action==='workTab'?viewOrigin(k):null;
+  return '<button '+a(action,k)+'class="'+(selected?'on':'')+'" aria-current="'+selected+'"'+
+    (o?originAttrs(workName(k),o):'')+'>'+html+(o?o.mark:'')+'</button>'
+ };
  const update=(n,html)=>{
   if(n.dataset.rendered===html)return;
   const pos=n.scrollLeft;
@@ -118,11 +128,15 @@ function workEntries(key){
  const entries=workModes(id).filter(([mode])=>routeOwner(id,mode)===key);
  return entries.length?entries:[['',workName(key)]]
 }
+function destinationMode(key,mode){
+ const id=key.split(':')[0];
+ const list=workEntries(key),last=mode??latestView.get(key)??(id==='control'&&!D.circuits?.length?'ALL':sel[id]);
+ return (list.find(([k])=>k===last)||list[0])[0]
+}
 function visitWork(key,mode){
  const id=key.split(':')[0];
  if(!existsTab(id))return;
- const list=workEntries(key),last=mode??latestView.get(key)??(id==='control'&&!D.circuits?.length?'ALL':sel[id]);
- const m=(list.find(([k])=>k===last)||list[0])[0];
+ const m=destinationMode(key,mode);
  leaveDirectory(false);
  if(id===tab&&(!m||m===sel[tab]))return;
  hide();
@@ -142,13 +156,15 @@ function directoryRows(){
   let rows='';
   for(const id of keys){
    const parent=workName(id),entries=workEntries(id);
+   const alone=entries.length===1&&entries[0][1]===parent;
    const links=entries.filter(([m,label])=>accepts([title,parent,label,id,m].join(' '))).map(([m,label])=>{
     count++;
-    return btn(label,'visit',id+'|'+m,id===selected&&(!m||m===sel[tab])?'on':'',parent+' · '+label)
+    const o=viewOrigin(id,m),active=id===selected&&(!m||m===sel[tab]);
+    return '<button '+a('visit',id+'|'+m)+'class="'+(active?'on':'')+'"'+originAttrs(alone?parent:parent+' · '+label,o)+'>'+esc(label)+(alone?o.mark:'')+'</button>'
    }).join('');
    if(links){
-    const alone=entries.length===1&&entries[0][1]===parent;
-    rows+=alone?'<div class="locLine single">'+links+'</div>':'<div class="locLine"><strong>'+esc(parent)+'</strong><div>'+links+'</div></div>'
+    const o=viewOrigin(id);
+    rows+=alone?'<div class="locLine single">'+links+'</div>':'<div class="locLine"><strong'+originAttrs(parent,o)+'>'+esc(parent)+o.mark+'</strong><div>'+links+'</div></div>'
    }
   }
   if(rows)html.push('<section>'+heading(title,2)+rows+'</section>')
@@ -247,6 +263,8 @@ function side(name,html){
  select(0)
 }
 function navigationSetup(){
+ $('allviews').insertAdjacentHTML('afterend',TabOrigin.legend());
+ $('destinations').insertAdjacentHTML('beforebegin',TabOrigin.legend());
  scrollTools($('sections'));new ResizeObserver(revealSection).observe($('sections'));
  $('leaveDirectory').onclick=()=>leaveDirectory();
  $('locate').oninput=directoryRows;
