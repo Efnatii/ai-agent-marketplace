@@ -753,6 +753,7 @@ function stockDetail(q){
 }
 function parts(){
  let p=sel.parts,b=D.allocation||{};
+ if(['matched','range','loads','stockroom'].includes(p))return apparatusLedger.board(p);
  if(p==='bodies'&&D.network.devices.length&&opts.bodySource!=='bodies')return networkParts();
  const hints={terminals:'Группа, владелец или вывод',bodies:'Корпус, функция или артикул',stock:'Изготовитель, артикул или тип',
    symbols:'Название или код УГО',resources:'Условие, назначение или артикул',power:'Шина питания'};

@@ -31,7 +31,10 @@ SHAPES={
     'open_feeder':(('service',),('allowed_poles',)),
     'inlet_breaker':(('service','amount'),()),
     'sections':(('amount',),()),
-    'mount_span':((),('rails_mm','gap_mm','bases')),
+    'mount_span':((),('rails_mm','gap_mm','bases','occupied','hardware','rails_source')),
+    'feed_load':(('signal',),()),
+    'input_terminals':(('signal',),()),
+    'common_source':(('drive','outputs','case','at_ms','at_check_ms','must','fault'),('until_ms',)),
     'galvanic':(('service',),()),
     'pe_route':(('service',),()),
     'supply_range':(('resource','profiles'),()),
@@ -101,12 +104,20 @@ def validate(q, records, current, model=None):
     if kind=='ownership':
         from .panel_arbitration import validate as validate_arbitration
         return validate_arbitration(q,model)
+    if kind=='common_source':
+        from .panel_common_source import validate as validate_group
+        return validate_group(q,model)
     if kind=='memory_cycle':
         if model is not None:
             ensure(model['logic'].get(q['output'],{}).get('behavior') in ('hold','latch','tof','edge'),
                    'Нужна функция удержания')
         integer(q.get('hold_ms',1),1,10**7)
     if kind=='supply_state':ensure(q['expected']in ('on','off'),'Для supply_state укажите expected как строку on или off')
+    if kind in ('feed_load','input_terminals'):
+        string(q['signal'],16)
+        if model is not None:
+            ensure(q['signal'] in model['inputs'],'Входная группа не найдена')
+        return
     if kind=='mount_span':
         from .panel_mount import validate as validate_mount
         validate_mount(q)
@@ -317,9 +328,15 @@ def measure(q,model,data):
     if kind=='ownership':
         from .panel_arbitration import evaluate as ownership
         return ownership(q,data)
+    if kind=='common_source':
+        from .panel_common_source import observe
+        return observe(q,model,data)
     if kind=='memory_cycle':
         from .panel_lifecycle import evaluate_cycle
         return evaluate_cycle(q,data)
+    if kind in ('feed_load','input_terminals'):
+        from .panel_contact_ledger import measure as feed
+        return feed(q,data)
     if kind=='mount_span':
         from .panel_mount import read
         return read(q,data)
@@ -470,6 +487,9 @@ def affected_outputs(q,obs,model):
             if not F.names(rule)<=set(state) or F.ref(rule,state):continue
             for signal in F.names(rule):
                 if F.ref(rule,{**state,signal:not state[signal]}):signals.add(signal)
+    elif kind=='common_source':
+        for branch in obs.get('experiments',()):
+            if branch.get('lost'):signals.update(set(branch.get('changed',())) & F.names(F.parse(q['must'])))
     elif kind=='ownership':signals.update(obs.get('failed_outputs',()))
     elif kind=='contrast':signals.update(obs.get('unexpected',()))
     elif kind in ('pulse','pulse_order','timer_input','history_pair','loss','future_conflict','function_trace','memory_cycle') and 'output'in q:

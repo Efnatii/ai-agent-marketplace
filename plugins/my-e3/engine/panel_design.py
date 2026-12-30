@@ -9,7 +9,7 @@ def revise(item, edits):
     fields(edits, (), ('supply', 'observe', 'indicator_phase', 'watch_supply', 'telemetry',
                        'drive', 'consumption', 'meter_phase', 'contacts', 'dry_status','feedback',
                        'observe_until_ms','protection','regulator','selector_range','local_residual',
-                       'contact_limit','parallel_store','basis','feedback_supply','output_package'))
+                       'contact_limit','contact_form','contact_rating','parallel_store','basis','feedback_supply','output_package'))
     mods = item['modules']
     inputs = {k:q for m in mods for k,q in m.get('inputs',{}).items()}
     logic = {k:q for m in mods for k,q in m.get('logic',{}).items()}
@@ -98,6 +98,12 @@ def revise(item, edits):
                 string(spec['source'],400)
                 q.update(url=spec['url'],source=spec['source'])
                 q['limits'].update(low_v=spec['low_v'],high_v=spec['high_v'])
+            elif group=='contact_form':
+                from .panel_contact_facts import add_form
+                add_form(mods,name,spec)
+            elif group=='contact_rating':
+                from .panel_contact_facts import add_rating
+                add_rating(resources,name,spec)
             elif group=='contact_limit':
                 # Catalogue-independent physical count. An NC protective loop
                 # is TRUE while healthy. Model polarity is relative to TRUE.
@@ -123,6 +129,7 @@ def revise(item, edits):
                     if not q:continue
                     evidence='Физические группы '+str(counts)+' · 1 при '+('отпускании' if spec['sense']=='released' else 'срабатывании')
                     q.update(contact_capacity=capacity,contact_policy=spec['policy'],
+                             contact_form={k:spec[k]for k in ('counts','sense','source')},
                              source=' · '.join(x for x in (q.get('source'),evidence,spec['source']) if x))
             elif group == 'supply':
                 q=logic.get(name)

@@ -22,7 +22,7 @@ function legacySections(view){
   trace:'bench scenarios timer_inputs timer_port_events',state:'bench scenarios frames frame_signals circuits',clock:'measured_windows pulse_boundary time_checks time_matrix timer_choices',
  current:'outlet_limits sized_cases sized_limits sized_meta sized_summary sized_electrical sized_recovery',
  decision:'allocation circuits sized_alternatives sized_phase_meta switches wire_choices wire_contacts frames frame_signals bodies coils',battery:'backup_traces battery battery_selection bench recharge reserve_options sized_dispatch_permit sized_dispatch_check',
-  parts:'allocation bodies coil_power observed_power wire_contacts supply_map coils frames frame_signals',physical:'ac_boundaries cables ct_budget earth grading insulated protections residual_test short_limit voltage_limits',
+  parts:'allocation bodies coil_power observed_power wire_contacts supply_map coils frames frame_signals apparatus_counts device_ledger selection_ledger source_ledger component_ledger power_components',physical:'ac_boundaries cables ct_budget earth grading insulated protections residual_test short_limit voltage_limits',
  inputs:'external',sources:'obligations audit_steps',alarms:'audit_steps battery_selection external grading known_hazards outlet_limits short_limit sized_cases sized_meta sized_recovery sized_summary voltage_limits'
  };
  const small=reduced?'sections sources paths feeders cuts local properties scenarios bench states wire_proof tree':'';
@@ -38,7 +38,7 @@ function installEvidence(){
  register('schedule',scheduleBoard,'command_limits','command_windows timing_couplings time_fit pulse_guards pulse_outputs timer_sets timer_inputs timer_limits timer_choices timer_port_events timer_screen contract_results interval_scope sample_intervals arbitration_cases actuation_links corner_disagreements timer_recovery command_rulings');
  register('branch',branchBoard,'search_tree','decision_limits physical_measures');
  if(hasSection('memory_paths')){
-   register('memory',memoryBoard,'memory_paths','memory_scope memory_lifecycle');
+   register('memory',memoryBoard,'memory_paths','memory_scope memory_lifecycle coil_motion');
    titles.memory=5;sel.memory='overview'
  }
  register('balance',acBoard,'ac_plan','ac_review ac_poles ac_trials ac_paths ac_loads');
@@ -46,7 +46,7 @@ function installEvidence(){
  if(D.operating_limits?.length)register('operation',operatingBoard,'operating_limits');
  register('progress',progressBoard,'functions','module_progress module_roles history_cost history_columns history_groups history_outputs history_clique interventions inline_terms circuits');
  register('joins',joinsBoard,'joins','signal_routes module_loops link_followup contrast_runs transfer_paths');
- register('ownership',failureBoard,'shared_owners','failure_cases failure_coverage input_demand control_summary operator_assemblies operator_parts mountings');
+ register('ownership',failureBoard,'shared_owners','failure_cases failure_coverage input_demand control_summary operator_assemblies operator_parts mountings contact_ledger apparatus_counts common_failures');
  register('catalogue',criteriaBoard,'','contract_results requirement_groups');
  register('journal',journalBoard);
  if(hasSection('interface_roles')){
@@ -566,6 +566,7 @@ async function joinDetail(i){
 function failureBoard(){
  const p=sel.ownership,report=D.failure_coverage||{},list=D.failure_cases||[],all=D.shared_owners||[],byPart=dict(list,'part');
  const bar=modeBar();
+ if(['feed','unbound','paired'].includes(p))return apparatusLedger.board(p);
  if(p==='cascade')return operatorCascade(bar);
  if(p==='mount')return mountingBoard(bar);
  if(['controls','components'].includes(p))return operatorBoard(p,bar);
@@ -603,6 +604,7 @@ function faultInfo(k){
  side(k,s+split('Основания',references(x.refs))+raw(x,'Принадлежность'))
 }
 function evidenceAction(t,k){
+ if(t==='equipmentTrace'){apparatusLedger.detail(k);return true}
  if(t==='timeProof'){chronology.detail(k);return true}
  if(t==='routeModule'){functionalRoutes.moduleDetail(k);return true}
  if(t==='signalPath'){functionalRoutes.signal(k).catch(fault);return true}

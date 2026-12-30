@@ -96,7 +96,7 @@ def measure(names,stock,policy):
     widths=[c.get('mm') for c in cards]
     prices=[policy.get('costs',{}).get(c['code'],c.get('price')) for c in cards]
     times=[c.get('make') for c in cards]
-    return dict(count=len(names),ma=round(sum(c['ma']for c in cards),6),
+    return dict(count=len(names),contact_slots=sum(len(c['groups']) for c in cards),ma=round(sum(c['ma']for c in cards),6),
                 mm=None if None in widths else round(sum(widths),4),
                 cost=None if None in prices else round(sum(prices),4),
                 make=None if None in times else max(times),
@@ -105,7 +105,7 @@ def measure(names,stock,policy):
 
 def rank(values,order):
     metrics=dict(verified=0 if values['verified'] else 1,count=values['count'],power=values['ma'],
-                 cost=values['cost'],width=values['mm'],delay=values['make'])
+                 cost=values['cost'],width=values['mm'],delay=values['make'],groups=values.get('contact_slots'))
     # Isolation is enforced as a compatibility constraint before packing. It
     # cannot be lost in a trade with a lower price or fewer occupied slots.
     return [[int(metrics[k]is None),metrics[k]] for k in order if k in metrics]
@@ -149,6 +149,7 @@ def mixed(codes,stock,want,policy,order):
             phases.append([k,candidate is not None])
             continue
         if k=='count':values=[1]*size
+        elif k=='groups':values=[len(c['groups'])for c in cards]
         elif k=='power':values=[round(c['ma']*1000)for c in cards]
         elif k=='delay':values=[c.get('make')for c in cards]
         elif k=='cost':values=[policy.get('costs',{}).get(a,stock[a].get('price'))for a in codes]
@@ -264,7 +265,7 @@ def coordinate(options,policy):
             elif k=='verified':
                 costs=[int(not q['verified']) for _,_,q in flat]
             else:
-                attribute={'power':'ma','width':'mm','delay':'make'}.get(k,k)
+                attribute={'power':'ma','width':'mm','delay':'make','groups':'contact_slots'}.get(k,k)
                 costs=[o[attribute]for _,_,o in flat]
             if any(x is None for x in costs):
                 recorded.append(dict(objective=k,applied=False,reason='missing'))

@@ -17,7 +17,7 @@ const workTitles={
 const latestView=new Map(),latestGroup=new Map();
 const routeOwner=(id,m)=>{
  if(id==='catalogue')return id+':'+({criteria:'matrix',scope:'basis',routes:'basis',roles:'matrix',experiments:'tests',other:'tests'}[m]||m||'matrix');
- return id==='parts'?id+':'+(m||'bodies'):id
+ return id==='parts'?id+':'+({matched:'bodies',range:'terminals',stockroom:'resources',loads:'power'}[m]||m||'bodies'):id
 };
 function groupRows(){
  return panelGroups.map(([title,list])=>[title,list.split(' ').filter(id=>existsTab(id.split(':')[0]))]).filter(([,ids])=>ids.length)
@@ -43,7 +43,8 @@ function workModes(id){
  case 'current':return [['control','Контрольные режимы'],['warnings','Превышения'],['admission','Остаток'],...(has('outlet_limits')?[['outlets','Розетки']]:[]),['matrix','Все сочетания'],['charge','Разрешение ЗУ'],['limits','Предел ИБП']];
  case 'decision':return [['logic','Выражения'],['allocation','Реле'],['phases','Фазы'],['options','Источники']];
  case 'battery':return [['reserve','Останов · 24 В'],['blackout','Потеря вводов'],['agm','АКБ ИБП'],['charge','Заряд'],['logic','Разрешения']];
- case 'parts':return ['bodies','terminals','stock','symbols','resources','power'].map(k=>[k,workName('parts:'+k)]);
+ case 'parts':return [...['bodies','terminals','stock','symbols','resources','power'].map(k=>[k,workName('parts:'+k)]),
+    ...(hasSection('device_ledger')?[['matched','Подобранные реле'],['range','Выбор групп'],['loads','Потребители'],['stockroom','Пределы']]:[])];
  case 'physical':return [['duties','Уставки'],['curves','Селективность'],['residual','Дифзащита'],['pe','PE и IT'],['feeders','Вводы и КЗ'],['ac','Напряжение']];
  case 'inputs':return hasSection('interface_roles')?
   [['all','Все'],['through','Транзит'],['tap','С отбором'],['in','Входы'],['out','Выходы'],['outside','Смежные'],['unknown','Без подтверждения'],['flags','Вопросы'],...(has('withdrawal')?[['withdrawal','Без чтения']]:[])]:
@@ -75,9 +76,10 @@ function workModes(id){
   ...(has('module_loops')?[['feedback','Взаимные зависимости']]:[]),...(has('link_followup')?[['followup','Что проверять']]:[]),
   ['gaps','Без отдельной пары'],['paired','Проверенные пары'],['coupled','Меняются вместе'],['candidate','Для проверки'],['history','С памятью']];
  case 'ownership':return [['common','Общие аппараты'],['loss','Потеря функций'],['inputs','Контакты входов'],
+  ...(has('common_failures')?[['paired','Отказ двух ветвей']]:[]),...(hasSection('contact_ledger')?[['feed','Нагрузка групп'],['unbound','Без выводов']]:[]),
   ...(hasSection('group_usage')?[['cascade','Повторители']]:[]),...(has('mountings')?[['mount','Место на рейке']]:[]),
   ...(has('operator_assemblies')?[['controls','Органы управления'],['components','Состав']]:[])];
- case 'memory':return [['overview','Узлы'],['path','По событиям'],...(has('memory_lifecycle')?[['lifecycle','Удержание и сброс']]:[])];
+ case 'memory':return [['overview','Узлы'],['path','По событиям'],...(has('memory_lifecycle')?[['lifecycle','Удержание и сброс']]:[]),...(has('coil_motion')?[['motion','Движение контактов']]:[])];
  case 'protect':return [['ladder','Пары защит','adjacent_protections'],['order','Без запаса','adjacent_protections'],['bands','Время и ток','time_bands'],
   ['limits','Токи КЗ','pair_limits'],['ct','Цепи ТТ','ct_circuits'],['inlets','Вводы и связь','inlet_paths'],
   ['cuts','Отключение','feeder_cuts'],['pe','Непрерывность PE','pe_routes'],['secondary','Разделение','isolated_outputs']].filter(x=>has(x[2]));

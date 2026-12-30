@@ -94,7 +94,7 @@ def solve_single(it,run=None,previous=None):
             pack.update(assign(m,b,pack,ctrl))
             from .panel_choices import separation
             pack['separation']=separation(m,pack)
-            totals['passed']=bool(totals['passed'] and not pack['allocation']['unconfirmed']
+            totals['passed']=bool(totals['passed'] and not pack['allocation']['unmatched']
                                   and all(a['passed'] is True for a in pack['rail_choices']+pack['separation']))
             from .panel_cells import catalog
             pack.update(catalog(m,pack))
@@ -292,8 +292,17 @@ def finish(it,m,results,totals,proof):
     from .panel_contracts import evaluate_all
     from .panel_trace import observations,coverage
     from .panel_transfer_chain import analyse as transfer_events
+    from .panel_contact_ledger import inspect as apparatus
+    results.update(apparatus(m,results))
+    if 'apparatus_counts' in results:totals['apparatus']=results['apparatus_counts']
     results['transfer_paths']=transfer_events(m,results)
     checks=results['contract_results']=evaluate_all(it,m,results)
+    if results.get('memory_episodes'):
+        from .panel_winding import analyse as check_motion
+        results['coil_motion']=check_motion(results)
+    pairs=[dict(x['result'],test=x['id'],ref=x['ref'],passed=x['passed'])
+           for x in checks if x['kind']=='common_source' and not x['retired']]
+    if pairs:results['common_failures']=pairs
     if results.get('coils'):
         from .panel_mount import read as footprint
         results['mountings']=[dict(id='current',title='По карточкам',**footprint({},results)[1])]+[

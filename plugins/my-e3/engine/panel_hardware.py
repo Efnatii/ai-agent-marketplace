@@ -22,6 +22,8 @@ def inventory(opts,m):
             stock[r['id']]=dict(base,code=r['id'],article=r['article'],minimum=val['low_v'],maximum=val['high_v'],
                 make=val.get('make_ms',base.get('make')),release=val.get('release_ms',base.get('release')),coil=base.get('coil')or ['A1','A2'],
                 voltage=val['rated'],ma=1000*val['current'],basis=r['source'],verified=bool(r.get('verified')))
+    from .panel_contact_facts import enrich
+    enrich(stock,opts)
     ensure(set(opts.get('catalog',[]))<=set(stock),'В ограничении каталога есть неизвестные коды')
     ensure(set(opts.get('costs',{}))<=set(stock),'В прайс-листе есть неизвестные коды')
     return stock
@@ -190,6 +192,8 @@ def assign(m,b,model,formal,*,_settled=None,_plans=None):
                 physical.append(dict(id=uid,driver=n,source=q['title'],supply=origin,domain=rail['domain'],category=kind,group=area,article=k.get('article'),candidate=k.get('code'),
                     coil=k.get('coil'),pins=pins,assigned=len(chosen),capacity=len(k['groups'])if cat else None,ma=k.get('ma'),mm=k.get('mm'),
                     make=k.get('make'),release=k.get('release'),basis=k.get('basis','Контактный повторитель требует выбора исполнения'),refs=q['refs']))
+                physical[-1].update(allocation_key=key,**{f:k[f] for f in ('device_mm','socket','catalogue_basis',
+                    'minimum','maximum','winding_va','source_version','assumed_nominal','limits_scope') if f in k})
                 coils.append(dict(id=uid,driver=n,start=coil_start,back=rail['pair'][1],supply=origin,domain=rail['domain'],invert=invert,
                   target=area,ma=k.get('ma'),mm=k.get('mm'),kind=kind,matched=bool(cat),verified=bool(k.get('verified')),timed=q.get('behavior','comb') not in ('comb','threshold')))
                 if kind=='interface':drives[-1]['assigned']+=1
@@ -225,7 +229,8 @@ def assign(m,b,model,formal,*,_settled=None,_plans=None):
                ma=current,VA=round(current*v/1000.,5),unknown=sum(y['ma']is None for y in items),
                ready=lines[key]['found'],basis='Сумма для всех возбуждённых катушек. Не учитывает прочие нагрузки и пуск, группы могут быть взаимоисключающими.'))
     status=dict(assigned=len(rows),groups=len(unique),bodies=len(physical),catalogue=sum(q['matched']for q in coils),repeaters=len(coils),
-        raw_contacts=len(physical)-len(coils),fanout=len(drives),memory=len(conditions),unconfirmed=len([e for e in coils if not e['matched']]),
+        raw_contacts=len(physical)-len(coils),fanout=len(drives),memory=len(conditions),unmatched=sum(not e['matched'] for e in coils),
+        unconfirmed=sum(not e['verified'] for e in coils),confirmed=sum(e['verified'] for e in coils),
         known_mm=round(sum(z.get('mm')or 0 for z in coils),2),legacy_estimate=len(formal['relays']))
     return dict(bodies=physical,switches=allocations,coils=coils,repeaters=drives,coil_power=ledger,
                 rail_choices=restrictions,memories=conditions,allocation=status,input_mechanisms=mechanisms)

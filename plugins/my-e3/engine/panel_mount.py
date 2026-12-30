@@ -29,10 +29,46 @@ def validate(q):
     if 'rails_mm'in q:
         rails=q['rails_mm']
         ensure(type(rails)is list and 0<len(rails)<=96 and all(units(x)>0 for x in rails),
-               'Передайте доступную длину каждого ряда без уже занятых участков')
+               'Передайте полную длину ряда. Отдельно укажите занятые участки')
+    if 'rails_source' in q:
+        string(q['rails_source'],640)
+        ensure('rails_mm'in q,'Источник без размеров реек')
+    for key in ('occupied','hardware'):
+        ensure(type(q.get(key,[]))is list and len(q.get(key,[]))<=1024,'Нужен список занятых мест')
+    names=set()
+    for part in q.get('hardware',[]):
+        fields(part,('id','pitch_mm','count','source'))
+        string(part['id'],80);string(part['source'],640)
+        ensure(type(part['count'])is int and 1<=part['count']<=8192 and units(part['pitch_mm'])>0,
+               'Укажите количество и шаг дополнительного оборудования')
+        ensure(part['id']not in names,'Повтор дополнительного оборудования')
+        names.add(part['id'])
+    if 'occupied'in q:
+        ensure('rails_mm'in q and q.get('rails_source'),'Укажите размеры и источник занятости рядов')
+        intervals(q)
     if 'gap_mm'in q:
         ensure('rails_mm'in q,'Зазор задаётся вместе с длинами рядов')
         units(q['gap_mm'])
+
+
+def intervals(q):
+    """Do not combine free fragments separated by an existing device."""
+    occupied=defaultdict(list)
+    rails=[units(w) for w in q.get('rails_mm',[])]
+    for p in q.get('occupied',[]):
+        fields(p,('row','from_mm','to_mm','reason','source'))
+        string(p['reason'],120);string(p['source'],640)
+        row=p['row'];a=units(p['from_mm']);b=units(p['to_mm'])
+        ensure(type(row)is int and 1<=row<=len(rails) and a<b<=rails[row-1],'Занятое место вне ряда')
+        occupied[row].append((a,b))
+    free=[]
+    for number,length in enumerate(rails,1):
+        start=0
+        for a,b in sorted(occupied[number])+[(length,length)]:
+            ensure(start<=a,'Перекрываются занятые места ряда')
+            if a>start:free.append((number,start,a))
+            start=b
+    return free
 
 
 def packing(widths,rails,gap):
@@ -41,6 +77,7 @@ def packing(widths,rails,gap):
     from scipy.optimize import milp,Bounds,LinearConstraint
     from scipy.sparse import eye,kron,vstack,csr_matrix
     if not widths:return dict(fit=None,reason='Нет известных размеров',rows=[])
+    if not rails:return dict(fit=False,reason='Нет свободной длины',rows=[])
     sizes=sorted(widths,reverse=True)
     total=sum(widths[s]*(s+gap)for s in sizes)
     capacity=sum(r+gap for r in rails)
@@ -97,29 +134,49 @@ def read(q,data):
         raw=part.get('mm')
         pitch=units(raw) if raw is not None else 0
         if base:
+            if part.get('socket') and base['socket']!=part['socket']:
+                # Two incompatible mounting options cannot both certify a pitch.
+                pitch=0
+            else:
+                pitch=max(pitch,units(base['pitch_mm']))
             used.add(sku)
-            pitch=max(pitch,units(base['pitch_mm']))
         if not c.get('verified'):unconfirmed.append(c['id'])
         if pitch:
             widths[pitch]+=1
-            if base:by_base+=pitch
+            if base or part.get('socket'):by_base+=pitch
             else:known+=pitch
         else:unknown.append(c['id'])
         groups[sku,pitch,raw].append(c['id'])
     items=[]
     for (sku,width,raw),members in sorted(groups.items(),key=lambda p:(-len(p[1]),str(p[0]))):
         base=bases.get(sku,{})
-        items.append(dict(article=sku,socket=base.get('socket'),count=len(members),pitch_mm=width/1000 if width else None,
-                  device_mm=raw,total_mm=width*len(members)/1000 if width else None,
-                  source=base.get('source')or bodies.get(members[0],{}).get('basis'),members=sorted(members)))
+        source=bodies.get(members[0],{})
+        items.append(dict(article=sku,socket=base.get('socket')or source.get('socket'),count=len(members),pitch_mm=width/1000 if width else None,
+                  device_mm=source.get('device_mm',raw),total_mm=width*len(members)/1000 if width else None,
+                  source=base.get('source')or source.get('catalogue_basis')or source.get('basis'),members=sorted(members)))
     missing=sorted(set(bases)-used)
     arrangement=None
+    fragments=intervals(q)
+    extra=0
+    known_count=sum(widths.values())
+    for item in q.get('hardware',[]):
+        ensure(item['id']not in bodies,'Дополнительное оборудование повторяет корпус')
+        width=units(item['pitch_mm'])
+        widths[width]+=item['count']
+        extra+=width*item['count']
     if q.get('rails_mm'):
-        arrangement=packing(widths,[units(x)for x in q['rails_mm']],units(q.get('gap_mm',0)))
-    result=dict(assigned=len(keys),known=sum(widths.values()),without_body=len(set(bodies)-keys),
+        arrangement=packing(widths,[hi-lo for _,lo,hi in fragments],units(q.get('gap_mm',0)))
+        for row,(parent,lo,hi) in zip(arrangement['rows'],fragments):
+            row.update(rail=parent,from_mm=lo/1000,to_mm=hi/1000)
+        arrangement.update(free_segments=len(fragments),available_mm=sum(hi-lo for _,lo,hi in fragments)/1000,
+                 source=q.get('rails_source'),fit_scope='provided' if q.get('rails_source') else 'example',
+                 only_known=bool(unknown),construction_approval=False)
+    result=dict(assigned=len(keys),known=known_count,without_body=len(set(bodies)-keys),
         devices_mm=known/1000,assemblies_mm=by_base/1000,minimum_mm=(known+by_base)/1000,
+        extras_mm=extra/1000,required_lower_mm=(known+by_base+extra)/1000,hardware=q.get('hardware',[]),
+        excluded_segments=q.get('occupied',[]),construction_approval=False,dimensions_complete=not unknown and not missing,
         unknown=unknown,provisional=len(unconfirmed),unused=missing,sets=items,packing=arrangement,
-        gap_mm=q.get('gap_mm'),scope='Только отдельные реле управления. Группы на других аппаратах не добавляют реле. Основания из опыта условны. Исключены силовые аппараты, короба, отвод тепла, крепёж и торцевые ограничители.')
+        gap_mm=q.get('gap_mm'),scope='Минимум для известных шагов. Аппараты, зазоры и занятые участки учтены в заданном составе. Проверка длины не подтверждает теплоотвод и доступ для монтажа.')
     if arrangement and arrangement['fit']is False:return False,result
     if not keys or missing or unknown or (arrangement and arrangement['fit'] is None):return None,result
     return True,result

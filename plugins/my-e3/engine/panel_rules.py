@@ -18,7 +18,7 @@ def tokens(q,n=500):
 def policy(settings):
     base=dict(seed=0,passes=PASSES,budget=24,objectives=['verified','isolation','count','delay'],
               margin=0,limits={},catalog=[],assumptions=[],roles={},separate=[],focus=[],
-              costs={},currency='',price_basis='',rail_ma={},timers={},controls={})
+              costs={},currency='',price_basis='',rail_ma={},timers={},controls={},relay_series=[])
     fields(settings,(),tuple(base)+('interventions','workers','balance_budget'))
     opt={**base,**settings}
     integer(opt['seed'],0);integer(opt['budget'],1,1000);number(opt['margin'],0,50)
@@ -26,7 +26,9 @@ def policy(settings):
     if 'workers'in opt:integer(opt['workers'],1,16)
     if 'balance_budget'in opt:integer(opt['balance_budget'],1,100000)
     for x in tokens(opt['passes']):ensure(x in PASSES,'Проход '+x)
-    for x in tokens(opt['objectives']):ensure(x in ('verified','isolation','count','delay','width','power','cost'),'Цель '+x)
+    for x in tokens(opt['objectives']):ensure(x in ('verified','isolation','count','delay','width','power','cost','groups'),'Цель '+x)
+    from .panel_contact_facts import DEFAULT_FAMILIES
+    for x in tokens(opt['relay_series']):ensure(x in DEFAULT_FAMILIES,'Неизвестный ряд реле '+x)
     for x in tokens(opt['catalog']):string(x,80)
     for x in tokens(opt['assumptions']):string(x,1024)
     from .panel_operators import validate as controls
@@ -62,7 +64,7 @@ def validate(m,reg):
         for s,q in data.items():
             sig(s)
             if section=='inputs':
-                fields(q,('title','kind','refs'),('source','unit','domain','default','state','sensing','observe','group','threshold','tolerance','contact_capacity','contact_resource','contact_policy','direction','inclusive','on_invalid','hysteresis','lower','upper','calibration','indicator_phase','meter_phase','feedback_supply'))
+                fields(q,('title','kind','refs'),('source','unit','domain','default','state','sensing','observe','group','threshold','tolerance','contact_capacity','contact_resource','contact_policy','contact_form','direction','inclusive','on_invalid','hysteresis','lower','upper','calibration','indicator_phase','meter_phase','feedback_supply'))
                 if 'feedback_supply' in q:
                     sig(q['feedback_supply'])
                     ensure(q['kind']=='feedback' and q.get('contact_resource') and
@@ -85,6 +87,9 @@ def validate(m,reg):
                     if k in q:number(q[k],0 if k=='tolerance' else -10000000,10000000)
                 from .panel_events import sensor_definition
                 sensor_definition(s,q)
+                if 'contact_form' in q:
+                    from .panel_contact_facts import validate as validate_form
+                    validate_form(q['contact_form'],q)
                 if 'contact_capacity' in q:
                     capacity=q['contact_capacity']
                     fields(capacity,(),('no','nc','co'))
@@ -191,7 +196,16 @@ def validate(m,reg):
         for k in tokens(x['check'],30):sig(k)
         if x['area']=='internal':ensure(x['check'],'Внутренняя функция без критерия')
     for x in m.get('resources',[]):
-        fields(x,('id','title','refs','category','require','source'),('limits','article','url','verified','behaviors','contact_sets','timing_interface','parallel'))
+        fields(x,('id','title','refs','category','require','source'),('limits','article','url','verified','behaviors','contact_sets','timing_interface','parallel','contact_ratings'))
+        if 'contact_ratings' in x:
+            from .panel_contact_facts import duty
+            ensure(x.get('article') and (x.get('contact_sets') or x['category']=='ac_contact'), 'Для пределов укажите контакт и артикул')
+            seen=set()
+            ensure(type(x['contact_ratings'])is list and 0<len(x['contact_ratings'])<=20,'Укажите пределы контактной группы')
+            for rate in x['contact_ratings']:
+                duty(rate)
+                ensure(rate['article']==x['article'] and rate['domain'] not in seen,'Исполнение или повтор категории нагрузки')
+                seen.add(rate['domain'])
         if 'parallel' in x:
             parallel=x['parallel']
             fields(parallel,('count','source','url','previous_a','charging_a'))

@@ -79,7 +79,7 @@ add('tree','Варианты, оценки и причины отказа. Дл�
 add('evidence','Проследить одно основание до решения, выхода, схемы и результата. Учитывает замену и отмену.',
     {**CIRCUIT,**PAGE,'req_id':STR},['name','req_id'])
 add('timing','Уставки и интервалы. В щите starts — пуск и пауза, triggers — наблюдения, ports — риски интерфейса, sets — подбор, memory — цепи памяти, episodes — события катушек. candidates — исполнения, ownership — порядок выдачи, replies — команды и ответы, deviations — расхождения по допускам, restore — готовность, lifecycle — память, decisions — применение поправок. key фильтрует сценарий либо ID.',
-    {**CIRCUIT,**PAGE,'output':STR,'key':STR,'mode':enum('normal','gap','stop','tie','fit','guards','edges','starts','ports','sets','triggers','bounds','memory','episodes','candidates','ownership','replies','deviations','restore','lifecycle','decisions')},['name'])
+    {**CIRCUIT,**PAGE,'output':STR,'key':STR,'mode':enum('normal','gap','stop','tie','fit','guards','edges','starts','ports','sets','triggers','bounds','memory','episodes','candidates','ownership','replies','deviations','restore','lifecycle','motion','decisions')},['name'])
 add('system','Открыть общие матрицы, таблицу истинности, момент пуска, отказы или параметры питания. '
     'electrical_observations связывает одну строку расчёта с её проверками. '
     'requests — команда и нагрузка. В view выберите working, failed или missing для рабочего состава. '
@@ -94,7 +94,7 @@ add('system','Открыть общие матрицы, таблицу исти�
                               'contrasts','state_columns','required_states','ac','ac_paths','phase_search',
                               'isolate','bonding','separate','inlets','mount')},['name'])
 add('progress','Достижимость, подтверждённые функции, межфункциональные связи, повторы и потерянные подтверждения.',
-    {**CIRCUIT,**PAGE,'section':enum('overview','feasibility','functions','links','retries','stops','delta','unit','variants','economy','criteria','register',
+    {**CIRCUIT,**PAGE,'section':enum('overview','feasibility','functions','links','retries','stops','delta','unit','variants','economy','sources','relays','actuators','contact_loads','allocation','pin_gaps','paired_failures','criteria','register',
          'structure','routes','feedback','followup','contrast','transfer'),
      'output':STR},['name'])
 add('experiment','Проверить гипотезу без изменения схемы. В adjust задайте для каждого реле [отпускание, включение] '
@@ -423,7 +423,7 @@ def _call(tool,args):
         return dict(access.catalog(**args),references=atlas.catalog(),interfaces=interface_catalog())
     if key in ('status','network','tree','system','evidence','timing','transition','compare','progress','experiment'):
         if key in ('tree','timing'):ensure('variant' not in args,'Параметр variant требует профиля щита')
-        if key=='timing':ensure(not {'offset','limit'}&args.keys() and args.get('mode')not in ('fit','guards','edges','starts','ports','sets','triggers','bounds','memory','episodes','candidates','ownership','replies','deviations','restore','lifecycle','decisions'),'Этот режим требует профиль щита')
+        if key=='timing':ensure(not {'offset','limit'}&args.keys() and args.get('mode')not in ('fit','guards','edges','starts','ports','sets','triggers','bounds','memory','episodes','candidates','ownership','replies','deviations','restore','lifecycle','motion','decisions'),'Этот режим требует профиль щита')
         if key=='system':ensure(args.get('mode')not in ('operators','operator_parts','groups','contrasts','state_columns','required_states','ac','ac_paths','phase_search','isolate','bonding','separate','inlets','mount'),'Этот режим требует профиль щита')
         if key=='progress':ensure(args.get('section')not in ('criteria','register'),'Этот режим требует профиль щита')
         return getattr(access,key)(**args)

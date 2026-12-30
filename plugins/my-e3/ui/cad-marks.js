@@ -66,7 +66,7 @@ const cadMarks=(()=>{
  const meterTitles={amp:'A',volt:'V',watt:'W',frequency:'Hz',resistance:'Ω'};
  const signs={
   control:'open',power:'breaker',flow:'model',progress:'trial',logic:'formula',parts:'panel',inputs:'link',
-  'parts:bodies':'panel','parts:terminals':'transferPair','parts:stock':'stack','parts:symbols':'switch','parts:resources':'list','parts:power':'coil',
+  'parts:bodies':'panel','parts:terminals':'transferPair','parts:stock':'stack','parts:symbols':'switch','parts:resources':'list','parts:power':'coil','parts:range':'switch','parts:matched':'relay','parts:loads':'amp','parts:stockroom':'bounds',
   state:'table',trace:'wave',schedule:'width',clock:'timer',memory:'memory',joins:'inputPair',ownership:'interlock',
   current:'amp',availability:'source',inrush:'limitInrush',operation:'axis',protect:'breaker',physical:'minimum',pickup:'feedback',
   battery:'storedPower',study:'diff',branch:'tree',decision:'pivot',balance:'phases',
@@ -75,6 +75,7 @@ const cadMarks=(()=>{
  const routes={
   control:{ALL:'open',BUS:'bus',NETS:'nets',SET:'trigger',RESET:'reset',TRIGGER:'pulse',ENABLE:'signal'},
   power:{main:'bus',part:'split',all:'table'},logic:{all:'formula',signals:'in',cross:'model',cells:'memory',proof:'proof'},
+  parts:{range:'switch',matched:'relay',loads:'amp',stockroom:'bounds'},
   progress:{all:'trial',modules:'model',gaps:'gap',support:'rail',response:'feedback',terms:'and',storage:'memory',pairs:'order'},
   state:{matrix:'table',timeline:'wave'},trace:{bench:'wave',local:'pulse'},
   clock:{matrix:'bounds',each:'width',catalog:'timer',pulse:'pulse'},
@@ -89,8 +90,8 @@ const cadMarks=(()=>{
   journal:{decisions:'edits',reviews:'note',modules:'model'},branch:{plot:'tree',list:'list',constraints:'bounds',equipment:'relay',admission:'storedPower'},
   schedule:{ownership:'interlock',deviations:'alarm',restore:'reset',replies:'feedback',decisions:'trial',diagram:'wave',bounds:'bounds',order:'order',fit:'width',devices:'onDelay',starts:'trigger',candidates:'timer',ports:'reset',guards:'low',pulses:'pulse',matrix:'table',windows:'width'},
   operation:{base:'base',all:'diff'},joins:{all:'link',routes:'through',crossing:'inputPair',internal:'input',transfer:'order',contrast:'diff',feedback:'feedback',followup:'trial',gaps:'gap',paired:'check',coupled:'order',candidate:'trial',history:'memory'},
-  ownership:{common:'inputPair',loss:'missingPath',inputs:'open',cascade:'relay',mount:'mounting',controls:'button',components:'stack'},
-  memory:{overview:'memory',path:'wave',lifecycle:'memory'},protect:{ladder:'pole',order:'alarm',bands:'axis',limits:'amp',ct:'current_sensor',inlets:'interlock',cuts:'open',pe:'protective',secondary:'isolation'},
+  ownership:{paired:'interlock',feed:'amp',unbound:'missingPath',common:'inputPair',loss:'missingPath',inputs:'open',cascade:'relay',mount:'mounting',controls:'button',components:'stack'},
+  memory:{overview:'memory',path:'wave',lifecycle:'memory',motion:'wave'},protect:{ladder:'pole',order:'alarm',bands:'axis',limits:'amp',ct:'current_sensor',inlets:'interlock',cuts:'open',pe:'protective',secondary:'isolation'},
   pickup:{wiring:'monitor',values:'analog',motion:'feedback'},availability:{levels:'dc',pairs:'table',lost:'missingPath',feeds:'source'},
   inrush:{summary:'limitInrush',members:'coil',cases:'wave'},
   study:{comparison:'diff',physical:'relay',checks:'trial',range:'bounds',table:'table',skipped:'gap'},

@@ -236,6 +236,12 @@ def formal_index(it,shared=None):
         node='contracts.'+contract['id']
         index[node]=digest(contract)
         sources[contract['ref']].add(node)
+        if contract['kind'] in ('feed_load','input_terminals'):
+            linked['inputs.'+contract['signal']].add(node)
+        if contract['kind']=='common_source':
+            from .panel_common_source import dependencies as pair_dependencies
+            for signal in pair_dependencies(contract):
+                for part in ('logic','inputs'):linked[part+'.'+signal].add(node)
         if contract['kind']in ('ownership','contrast'):
             if contract['kind']=='contrast':
                 from .panel_differential import dependencies
@@ -321,6 +327,10 @@ def revise_logic(old, item, logic, sensors=None):
         target.update({k:v for k,v in mod.items() if k!='stages'})
     if sensors:
         for key,cfg in sensors.items():
+            if 'input_buffer' in cfg:
+                from .panel_stages import insert_buffer
+                insert_buffer(item,key,cfg)
+                continue
             fields(cfg,('refs',),('threshold','direction','inclusive','on_invalid','hysteresis','tolerance','lower','upper'))
             matches=[b['inputs'][key]for b in item['modules']if key in b.get('inputs',{})]
             ensure(matches and all(a['kind']=='analog' and a.get('unit') for a in matches),'Нужен измерительный вход с единицей '+key)

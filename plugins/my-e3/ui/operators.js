@@ -2,14 +2,14 @@
 const mountMM=x=>x==null?'—':num(x,3)+' мм';
 function lengthBar(x,max){
  const scale=1000/Math.max(max,0.001);
- const left=scale*x.devices_mm,extra=scale*x.assemblies_mm;
- return '<svg role="img" aria-label="'+esc('Длина по известным размерам '+mountMM(x.minimum_mm))+'" class="mountLength" viewBox="0 0 1000 14" preserveAspectRatio="none">'+
+ const left=scale*x.devices_mm,extra=scale*x.assemblies_mm,others=scale*(x.extras_mm||0);
+ return '<svg role="img" aria-label="'+esc('Длина по известным размерам '+mountMM(x.required_lower_mm??x.minimum_mm))+'" class="mountLength" viewBox="0 0 1000 14" preserveAspectRatio="none">'+
   '<rect width="1000" height="14" fill="var(--head)"/><rect width="'+left+'" height="14" fill="var(--accent)"/>'+
-  '<rect x="'+left+'" width="'+extra+'" height="14" fill="var(--violet)"/></svg>'
+  '<rect x="'+left+'" width="'+extra+'" height="14" fill="var(--violet)"/><rect x="'+(left+extra)+'" width="'+others+'" height="14" fill="var(--ink)"/></svg>'
 }
 function mountSummary(r){
  return format({'Реле с катушками':r.assigned,'Учтено ширин':r.known,'По аппаратам':mountMM(r.devices_mm),
-    'С основаниями':mountMM(r.assemblies_mm),'Сумма известных':mountMM(r.minimum_mm),
+    'С основаниями':mountMM(r.assemblies_mm),'Дополнительные аппараты':mountMM(r.extras_mm),'Сумма известных':mountMM(r.required_lower_mm??r.minimum_mm),
     'Без размера':r.unknown.length,'Группы на других аппаратах':r.without_body,'Условных исполнений':r.provisional})+
     (r.unused?.length?note('Нет такого исполнения · '+r.unused.join(' · '),true):'')+
     (r.packing?note(r.packing.reason,r.packing.fit!==true):'')+note(r.scope)
@@ -18,21 +18,24 @@ function mountingBoard(bar){
  const all=D.mountings||[],r=all.find(t=>t.id===opts.mount)||all[0];
  if(!r){setbar(bar);return sheet(note('Нет назначений аппаратов.'))}
  setbar(bar+spacer+combo('mount',all.map(t=>[t.id,t.title]),r.id,'Условия размещения'));
- const max=Math.max(...all.map(t=>t.minimum_mm));
+ const max=Math.max(...all.map(t=>t.required_lower_mm??t.minimum_mm));
  const comparison=all.map(z=>tr([str(z.title),mono(z.known+' / '+z.assigned),lengthBar(z,max),
-        val(z.devices_mm,3),val(z.assemblies_mm,3),val(z.minimum_mm,3)],'mountPick',z.id));
+        val(z.devices_mm,3),val(z.assemblies_mm,3),val(z.extras_mm,3),val(z.required_lower_mm??z.minimum_mm,3)],'mountPick',z.id));
  const tableRows=r.sets.map((v,i)=>tr([v.article?readings.signed('coil',mono(v.article),'Реле с катушкой'):mono('Нет исполнения'),
       v.socket?readings.signed('socketBase',mono(v.socket),'Основание'):mono('—'),
       val(v.count),val(v.pitch_mm,3),val(v.total_mm,3)],'mountDetail',String(i)));
  const assignment=r.packing?.rows||[];
  return sheet(stats([['Реле',r.assigned],['Без размера',r.unknown.length],['Группы на аппаратах',r.without_body],
-    ['Условных исполнений',r.provisional],['Известная длина, мм',num(r.minimum_mm,3)]])+
-    table(['Расчёт','С размерами','Занятая длина','Аппараты, мм','С основанием, мм','Сумма, мм'],comparison)+
+    ['Условных исполнений',r.provisional],['Минимум, мм',num(r.required_lower_mm??r.minimum_mm,3)]])+
+    table(['Расчёт','С размерами','Занятая длина','Аппараты, мм','С основанием, мм','Другие, мм','Сумма, мм'],comparison)+
     heading(r.title,3)+table(['Исполнение','Основание','Количество','Шаг, мм','Длина, мм'],tableRows)+
     (r.unused.length?note('В варианте нет исполнения · '+r.unused.join(' · '),true):'')+
-    (r.packing?note(r.packing.reason,r.packing.fit!==true):'')+
-    (assignment.length?table(['Ряд','Доступно, мм','Занято, мм','Осталось, мм','Количество × ширина, мм'],
-      assignment.map(a=>tr([readings.signed('mounting',val(a.row),'Монтажный ряд'),val(a.limit_mm,3),val(a.used_mm,3),val(a.free_mm,3),
+    (r.hardware?.length?table(['Дополнительный аппарат','Шаг, мм','Количество','Основание'],r.hardware.map(x=>tr([mono(x.id),val(x.pitch_mm),val(x.count),str(x.source)]))):'')+
+    (r.excluded_segments?.length?table(['Ряд','От, мм','До, мм','Занято','Основание'],r.excluded_segments.map(x=>tr([val(x.row),val(x.from_mm),val(x.to_mm),str(x.reason),str(x.source)]))):'')+
+    (r.packing?note([r.packing.reason,r.packing.only_known?'Часть размеров отсутствует':'',
+        r.packing.fit_scope==='example'?'Условные длины рядов':r.packing.source,r.gap_mm!=null?'Зазор '+mountMM(r.gap_mm):'Зазор не задан'].filter(Boolean).join(' · '),r.packing.fit!==true||!r.dimensions_complete||r.packing.fit_scope==='example'):'')+
+    (assignment.length?table(['Ряд','Участок, мм','Доступно, мм','Занято, мм','Осталось, мм','Количество × ширина, мм'],
+      assignment.map(a=>tr([readings.signed('mounting',val(a.rail??a.row),'Монтажный ряд'),mono(a.from_mm==null?'—':num(a.from_mm,3)+' – '+num(a.to_mm,3)),val(a.limit_mm,3),val(a.used_mm,3),val(a.free_mm,3),
         mono(a.pieces.map(x=>x.count+' × '+num(x.mm,3)).join(' · ')||'—')]))):'')+
     note(r.scope),'Нажмите на исполнение для сверки корпусов. Учтены только известные размеры.')
 }

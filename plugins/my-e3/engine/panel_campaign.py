@@ -19,7 +19,7 @@ from .panel_search import configure
 from .panel_compare import diff, operation, confirmations
 
 BASE='BASE'
-KNOBS={'seed','budget','objectives','passes','focus','catalog','roles','separate','timers','controls'}
+KNOBS={'seed','budget','objectives','passes','focus','catalog','roles','separate','timers','controls','relay_series'}
 BATCH=128
 
 

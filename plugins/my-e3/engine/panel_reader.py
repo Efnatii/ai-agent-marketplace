@@ -109,6 +109,16 @@ def browse(key,args):
             table,count=assessment(b,'criterion'if view=='criteria'else 'register',o)
             return page(b,table,args,counts=count,section=view,
                 scope='Счёт по строкам, именным проверкам и разным условиям опыта. Совпадение относится к модели.')
+        equipment={'sources':'source_ledger','relays':'device_ledger','actuators':'component_ledger',
+                   'contact_loads':'contact_ledger','allocation':'selection_ledger','pin_gaps':'contact_ledger','paired_failures':'common_failures'}
+        if view in equipment:
+            token=equipment[view]
+            rows=(row for row in data.get(token,()) if (view!='pin_gaps' or not row['numbered']) and (
+               not o or o in (row.get('id'),row.get('owner'),row.get('signal'),row.get('card'),row.get('source'),
+                              row.get('role'),row.get('article'),row.get('target')) or
+               any(o in row.get(k,())for k in ('contacts','targets','feeds','ids','ports'))))
+            return page(b,list(rows),args,section=token,counts=data.get('apparatus_counts'),available=token in data,
+                        physical_approval=False)
         if view=='economy':
             return dict(**header(b),physical=data.get('physical_measures'),limits=data.get('decision_limits'))
         if view=='variants':
@@ -139,7 +149,7 @@ def browse(key,args):
     if key=='timing':
         mode=args.get('mode','normal')
         dynamic={'ownership':'arbitration_cases','replies':'actuation_links','deviations':'corner_disagreements',
-                 'restore':'timer_recovery','lifecycle':'memory_lifecycle','decisions':'command_rulings'}
+                 'restore':'timer_recovery','motion':'coil_motion','lifecycle':'memory_lifecycle','decisions':'command_rulings'}
         if mode in dynamic:
             stage=dynamic[mode]
             wanted=args.get('key')

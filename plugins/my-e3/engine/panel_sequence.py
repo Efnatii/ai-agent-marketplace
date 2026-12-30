@@ -71,6 +71,11 @@ class Runtime:
                 raw=(self.compiled.conduct(k,'TRIGGER',c) if cell['raw']!=cell['start'] else seton) if cell['edge'] else False
                 kept=self.hist.setdefault(k,{})
                 offset=getattr(self,'pulse_error',0) if k in self.pulse_targets else 0
+                failure=self.c.get('_lost_cell')
+                if failure and failure[0]==k and t>=failure[1]:
+                    # Test-only inhibition of one physical timer. The reference
+                    # interpreter and every other timer keep their own supply.
+                    powered=False
                 on,next_time=actuate(cell,kept,t,powered,seton,clear,raw,offset)
                 if next_time is not None and next_time>t:self.wakes.add(next_time)
             elif s not in ('comb','threshold'):

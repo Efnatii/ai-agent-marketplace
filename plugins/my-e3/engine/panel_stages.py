@@ -39,6 +39,50 @@ def insert(module, target, known, mod, stages):
         known.add(label)
 
 
+def insert_buffer(item,key,cfg):
+    """Emit two formal signal conditions. The compiler allocates the real contacts.
+
+    The first drives exactly one consumer. The second fans out. Neither
+    condition changes the observation, feedback mapping, tests, or power source.
+    """
+    import re
+    fields(cfg,('refs','input_buffer'))
+    stages=cfg['input_buffer']
+    fields(stages,('single','fanout'))
+    one,many=stages['single'],stages['fanout']
+    sig(one);sig(many)
+    modules=item['modules']
+    sources=[m for m in modules if key in m.get('inputs',{})]
+    ensure(len(sources)==1,'Укажите единственного владельца источника '+key)
+    owner=sources[0]
+    q=owner['inputs'][key]
+    ensure(q.get('kind')=='feedback' and q.get('contact_resource') and q.get('feedback_supply'),
+           'Нужны контакт обратной связи и объявленное питание')
+    ensure(type(cfg['refs'])is list and sorted(cfg['refs'])==sorted(q['refs']),'Нельзя менять основание входа')
+    supply=q['feedback_supply']
+    feeds=[m['inputs'][supply]for m in modules if supply in m.get('inputs',{})]
+    ensure(feeds and all(r['kind']=='supply' and r.get('domain')==feeds[0].get('domain') for r in feeds),
+           'Неоднозначное питание повторителя')
+    known={n for m in modules for kind in ('logic','inputs') for n in m.get(kind,{})}
+    ensure(one!=many and not ({one,many}&known),'Требуются два новых имени условий')
+    touched=[]
+    token=re.compile(r'\b'+re.escape(key)+r'\b')
+    for m in modules:
+        for name,rule in m.get('logic',{}).items():
+            if key not in uses(rule):continue
+            for field in ('expr','admit','reset'):
+                if field in rule:
+                    changed=token.sub(many,rule[field])
+                    parse(changed)
+                    rule[field]=changed
+            touched.append(name)
+    ensure(len(touched)>1,'Вход не разветвляется в формулах. Дополнительная ступень не обоснована')
+    for name,value,role in [(one,key,'Развязка входа'),(many,one,'Повтор состояния')]:
+        owner.setdefault('logic',{})[name]=dict(expr=value,behavior='comb',domain=feeds[0]['domain'],
+            role='monitor',supply=supply,critical=True,refs=list(q['refs']),title=role+' '+key)
+    return touched
+
+
 def assess(item,base,spec,change):
     """Reject an observed regression in a new predicate before electrical allocation.
 

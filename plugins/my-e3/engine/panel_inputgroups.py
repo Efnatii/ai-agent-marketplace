@@ -113,13 +113,17 @@ def description(m,signal,q,items):
         verified=False
         inferred=True
     elif not cap:return
-    if not resource:
+    form=q.get('contact_form',{})
+    if form.get('blocks'):
+        from .panel_contact_facts import slots
+        rows=slots(form)
+    elif not resource:
         rows=[dict(kind=kind,pins=None) for kind in ORDER for _ in range(cap.get(kind,0))]
         for i,row in enumerate(rows,1):row['number']=i
     return dict(signal=signal,card=source['id']if source else None,policy=mode,
                 actuator=actuator,inferred=inferred,available=cap,verified=verified,
                 refs=sorted(set(q['refs']+((source or {}).get('refs',[])))),
-                article=(source or {}).get('article'),source=(source or {}).get('source',q.get('source')),
+                article=(source or {}).get('article') or form.get('article'),source=(source or {}).get('source',q.get('source')),
                 slots=rows)
 
 
