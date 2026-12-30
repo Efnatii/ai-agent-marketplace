@@ -84,6 +84,24 @@ def choose(model, plans, catalogue):
     return rows
 
 
+def signal_limits(device,start,end,duration,low,switched,uncertain):
+    """Classify an actual SET window for the current or a proposed receiver."""
+    need=device['minimum']
+    rearm=device['reset_min']
+    short=duration<need
+    boundary=start==0 or end is None
+    if not switched:high='no_pickup'
+    elif short and boundary:high='partial'
+    elif short:high='too_short'
+    else:high='sufficient'
+    new=low is not None and switched
+    pause=('first'if low is None else 'no_pickup'if not switched else
+           'unspecified'if rearm is None else 'too_short'if low<rearm else 'sufficient')
+    status='violation' if 'too_short' in (high,pause) else (
+        'unobserved' if not switched else 'partial' if high=='partial' or new and rearm is None else 'inside')
+    return dict(required_ms=need,rearm_ms=rearm,high=high,low=pause,status='uncertain' if uncertain else status)
+
+
 def pulse_intervals(model,data):
     """Measure effective SET, including supply, blocking and the actual contacts.
 
@@ -121,22 +139,10 @@ def pulse_intervals(model,data):
                 # successfully started. With off-delay, that is the pickup.
                 duration=(case['duration']if end is None else end)-start
                 low=start-last if last is not None else None
-                need=device['minimum'];rearm=device['reset_min']
-                short=duration<need
-                boundary=start==0 or end is None
-                if not switched:high_state='no_pickup'
-                elif short and boundary:high_state='partial'
-                elif short:high_state='too_short'
-                else:high_state='sufficient'
-                new=low is not None and switched
-                low_state=('first'if low is None else 'no_pickup'if not switched else
-                           'unspecified'if rearm is None else 'too_short'if low<rearm else 'sufficient')
-                status='violation' if 'too_short' in (high_state,low_state) else (
-                    'unobserved' if not switched else 'partial' if high_state=='partial' or new and rearm is None else 'inside')
-                if case.get('uncertain')or not case.get('equivalents',False):status='uncertain'
+                states=signal_limits(device,start,end,duration,low,switched,
+                                     case.get('uncertain')or not case.get('equivalents',False))
                 result.append(dict(signal=name,case=case['id'],article=device['article'],begin=start,end=end,
-                  ms=duration,required_ms=need,low_ms=low,rearm_ms=rearm,high=high_state,low=low_state,
-                  picked_up=switched,confirmed=device['confirmed'],status=status,refs=cell['refs']))
+                  ms=duration,low_ms=low,picked_up=switched,confirmed=device['confirmed'],refs=cell['refs'],**states))
     return result
 
 

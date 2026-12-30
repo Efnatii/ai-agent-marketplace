@@ -9,7 +9,7 @@ import sys
 import time
 
 from test_projects import LocalCase, PLUGIN, e
-from engine import VERSION
+from engine import VERSION, PLUGIN_VERSION
 
 
 class Protocol(LocalCase):
@@ -63,7 +63,9 @@ class Protocol(LocalCase):
 
     def setup_check(self):
         res=self.rpc('initialize',{'protocolVersion':'2025-06-18'})
-        self.assertEqual(res['serverInfo']['version'],VERSION)
+        manifest=json.loads((PLUGIN/'.codex-plugin'/'plugin.json').read_text(encoding='utf-8'))
+        self.assertEqual(PLUGIN_VERSION,manifest['version'])
+        self.assertEqual(res['serverInfo']['version'],PLUGIN_VERSION)
         self.child.stdin.write('{"jsonrpc":"2.0","method":"notifications/initialized"}\n')
         self.child.stdin.flush()
         tools={t['name']:t for t in self.rpc('tools/list')['tools']}
@@ -73,7 +75,10 @@ class Protocol(LocalCase):
             self.assertTrue(tools[label]['annotations']['readOnlyHint'])
         for label in ('my_e3_create','my_e3_start','my_e3_propose'):
             self.assertFalse(tools[label]['annotations']['readOnlyHint'])
-        self.assertTrue(self.tool('doctor')['ready'])
+        doctor=self.tool('doctor')
+        self.assertTrue(doctor['ready'])
+        self.assertEqual(doctor['version'],PLUGIN_VERSION)
+        self.assertEqual(doctor['engine_version'],VERSION)
 
     def test_mcp_guardrails_and_reoptimize(self):
         self.setup_check()

@@ -301,6 +301,12 @@ def finish(it,m,results,totals,proof):
         pending=sum(not t['retired'] and t['passed'] is None for t in checks))
     totals['contracts']['blocking']=[q['id']for q in checks if q['use']=='condition' and not q['retired'] and q['passed'] is not True]
     totals['contracts']['observations']=len({q['experiment']for q in checks if q['experiment']})
+    if results.get('timer_choices'):
+        from .panel_timer_screen import compare_choices
+        from collections import Counter
+        screened=results['timer_screen']=compare_choices(it,results)
+        totals['timer_screen']=dict(signals=len({r['signal'] for r in screened}),options=len(screened),
+            states=dict(Counter(r['status']for r in screened)),physical_approval=False)
     totals['passed']=bool(totals['passed'] and not totals['contracts']['blocking'])
     baseline_proof=proof
     proof=observations(it,results,baseline_proof)

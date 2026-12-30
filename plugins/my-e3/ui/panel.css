@@ -74,6 +74,7 @@ aside .num{font-size:12px}
 table td{overflow-wrap:anywhere}
 td .mono{white-space:normal}
 [data-view=study] tr[data-a=studyDetail] td:first-child .mono{white-space:nowrap}
+[data-view=schedule] tr[data-a=showCandidate] td .mono,[data-view=schedule] tr[data-a=showCandidate] .chip{white-space:nowrap;max-width:none}
 .trial-exits{display:flex;gap:6px;padding:0 0 12px;flex-wrap:wrap}
 .study-cell{min-width:92px;width:100%;justify-content:center;text-align:center;white-space:nowrap;border:1px solid var(--edge);height:29px;font:600 12px var(--mono);color:var(--muted)}
 .study-cell.ok{color:var(--safe)}

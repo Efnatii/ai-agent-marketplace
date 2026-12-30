@@ -34,7 +34,7 @@ function installEvidence(){
   f.needs=uniq((required+' '+extra).split(' ').filter(Boolean));
   studioTabs.set(id,f);tabs.push([id,evidenceNames[id]]);
  };
- register('schedule',scheduleBoard,'command_limits','command_windows timing_couplings time_fit pulse_guards pulse_outputs timer_sets timer_inputs timer_limits timer_choices timer_port_events contract_results interval_scope sample_intervals');
+ register('schedule',scheduleBoard,'command_limits','command_windows timing_couplings time_fit pulse_guards pulse_outputs timer_sets timer_inputs timer_limits timer_choices timer_port_events timer_screen contract_results interval_scope sample_intervals');
  register('branch',branchBoard,'search_tree');
  if(hasSection('memory_paths')){
    register('memory',memoryBoard,'memory_paths','memory_scope');
@@ -152,16 +152,18 @@ function openBasis(k){
 function showContract(k){
  const t=(D.contract_results||[]).find(x=>x.id===k),x=M.contracts.find(c=>c.id===k)||t;
  if(!x)return;
+ rememberMeasurement(null);
  const q=src[x.ref];
  const result=t?.result||{};
- const problems=result.experiments||[];
+ const problems=t?.kind==='loss'?[]:result.experiments||[];
  side(k,heading(x.title,3)+chip(x.ref,'basis',x.ref)+div(emphasis(q?.text||x.quote,[x.quote]),'excerpt')+
      format({'Назначение':criterionUse[x.use],'Статус':t?.retired?'Отменён':t?.passed===true?'Выполнено в модели':t?.passed===false?'Расхождение':'Не проверено'})+
-     (t&&!t.retired?explainMeasurement(t)+(t.kind==='timer_input'?timingLinks(t):''):'')+
+     (t&&!t.retired?clauseMeasurement(t,x)+clauseSignals(x,t):'')+
      rows('Воспроизведение',problems,y=>div((y.observation?.case?chip(y.observation.case,'quickCase',y.observation.case):'')+mono(y.owner)+' '+test(y.passed)+raw(y,'Условия опыта'),'evrow'))+
      (result.worst&&existsTab('operation')?btn('Открыть режимы','tab','operation'):'')+
      raw(x,'Постановка проверки')+raw(t?.result,'Фактический результат'))
  rememberCriterion('tests',k)
+ $('detail').dataset.testId=k
 }
 function scopeBoard(){
  const r=M.source_receipt,b=r?.book,c=r?.criteria,mark=M.proof||{};
@@ -238,6 +240,13 @@ function journalBoard(){
 function branchColour(status){
  return ({current:'blue',selected:'g',missing:'warn',candidate:'blue',rejected:'caption'})[status]||'caption'
 }
+function branchOutcome(x) {
+ const base=branchName[x.status]||x.status;
+ const selected=x.status==='selected';
+ if(x.input_check==='conflict')return [selected?'Выбрано · × Вход':'× Вход','r','bad'];
+ if(x.input_check==='unknown'&&x.status!=='rejected')return [base+' · ?','warn','alert'];
+ return [base,branchColour(x.status),selected?'good':x.status==='missing'?'alert':'plain']
+}
 function branchBoard(){
  const tree=D.search_tree||[];
  if(!tree.length){setbar('');return sheet(note('Для этой сборки нет перебора.'))}
@@ -247,7 +256,7 @@ function branchBoard(){
   const rows=tree.filter(x=>(!opts.stageFilter||opts.stageFilter==='*'||x.stage===opts.stageFilter)&&match(x));
   return sheet(page(rows,['Проход','Участок','Ветвей','Результат','Исключено','Нет данных'],q=>{
     const picked=q.branches.filter(v=>['selected','current'].includes(v.status));
-    return tr([str(stageName[q.stage]||q.stage),mono(q.key),num(q.branches.length),picked.length?picked.map(x=>pill(x.name,x.status==='selected'?'good':'plain')).join(' '):sub(q.branches[0]?.reason||'Нет выбора'),num(q.branches.filter(b=>b.status==='rejected').length),num(q.missing)],'limb',q.id)
+    return tr([str(stageName[q.stage]||q.stage),mono(q.key),num(q.branches.length),picked.length?picked.map(x=>pill(x.name+(x.input_check==='conflict'?' · × Вход':x.input_check==='unknown'?' · ?':''),branchOutcome(x)[2])).join(' '):sub(q.branches[0]?.reason||'Нет выбора'),num(q.branches.filter(b=>b.status==='rejected').length),num(q.missing)],'limb',q.id)
   }),'Выберите участок. Ветви относятся к локальным решениям. Они не равны числу полных сборок.')
  }
  const candidates=uniq(tree.flatMap(t=>t.targets));
@@ -285,10 +294,11 @@ function branchBoard(){
     const yes=item.status==='selected'||item.status==='current';
     s+=path('M654 '+y+'H709V'+sy+'H764','stream'+(yes?' picked':''));
     const descr=branchDetail(item);
+    const [status,colour]=branchOutcome(item);
     const block=rect(764,sy-35,458,70,yes?'node chosen':'node')+
-      txt(778,sy-12,clipped(item.name,33),'tech','start')+txt(1206,sy-12,branchName[item.status]||item.status,branchColour(item.status),'end')+
+      txt(778,sy-12,clipped(item.name,item.input_check?27:33),'tech','start')+txt(1206,sy-12,status,colour,'end')+
       txt(778,sy+7,clipped(descr||titleReason(item.reason),57),yes?'blue':'caption','start')+
-      txt(778,sy+24,clipped(descr?titleReason(item.reason):stage.scope||'',60),'caption','start');
+      txt(778,sy+24,clipped(descr?titleReason(item.reason):stage.scope||'',60),item.input_check==='conflict'?'r':'caption','start');
     views+=group('branchInfo',block,item.i,item.name+' · '+item.reason)
   })
  });
@@ -307,8 +317,11 @@ function branchDetail(x){
 function branchInfo(index){
  const selected=D.search_tree.find(x=>x.id===opts.limb),q=selected.branches[index];
  const extra=q.formula?div(mono(word(q.formula)),'formula'):'';
- side(selected.key,heading(q.name,3)+pill(branchName[q.status]||q.status,q.status==='selected'?'good':q.status==='missing'?'alert':'plain')+
-   note(titleReason(q.reason))+extra+(!extra&&branchDetail(q)?note(branchDetail(q)):'')+
+ const [label,,tone]=branchOutcome(q);
+ side(selected.key,heading(q.name,3)+pill(label,tone)+
+   note(titleReason(q.reason),q.input_check==='conflict')+extra+(!extra&&branchDetail(q)?note(branchDetail(q)):'')+
+   (q.input_check&&existsTab('schedule')?div(btn('Сравнить исполнения','compareInputs',selected.key)+
+     (existsTab('catalogue')?(q.checks||[]).map(id=>chip(id,'openCriterion',id)).join(''):''),'evrow'):'')+
    (q.solver?format({'Поиск контрпримера':q.solver==='unsat'?'Противоречий нет в данной модели':q.solver==='sat'?'Есть контрпример':q.solver}):'')+
    (q.example&&Object.keys(q.example).length?raw(q.example,'Контрпример'):'')+split('Зависимые участки',linksFor(selected.targets))+
    (selected.detail?raw(selected.detail,'Задание'):'')+raw(q,'Ветвь')+raw(M.regions?.[opts.target]||M.settings,'Параметры'))
@@ -321,6 +334,7 @@ function scheduleBoard(){
  const links=D.timing_couplings||[],all=D.command_limits||[],items=D.command_windows||[];
  const switches=choices([...(D.interval_scope?[['bounds','Все команды']]:[]),...(links.length?[['order','Между аппаратами']]:[]),...(D.time_fit?.length?[['fit','Выбор выдержки']]:[]),
      ...(D.timer_sets?.length?[['devices','Комплекты']]:[]),...(D.timer_limits?.length?[['starts','Пуск и пауза']]:[]),
+     ...(D.timer_screen?.length?[['candidates','Исполнения']]:[]),
      ...(D.timer_port_events?.length?[['ports','Вход и сброс']]:[]),
      ...(D.pulse_guards?.length?[['guards','Точки испытаний']]:[]),...(D.pulse_outputs?.length?[['pulses','Импульсы']]:[]),
      ['matrix','Матрица Δt'],['windows','События']]);
@@ -329,6 +343,7 @@ function scheduleBoard(){
  if(mode==='fit'&&D.time_fit?.length)return fitBoard(switches);
  if(mode==='devices'&&D.timer_sets?.length)return coupledBoard(switches);
  if(mode==='starts'&&D.timer_limits?.length)return timerStarts(switches);
+ if(mode==='candidates'&&D.timer_screen?.length)return candidateBoard(switches);
  if(mode==='ports'&&D.timer_port_events?.length)return timerPortBoard(switches);
  if(mode==='guards'&&D.pulse_guards?.length)return anchorsBoard(switches);
  if(mode==='pulses'&&D.pulse_outputs?.length)return pulseBoard(switches);
@@ -553,6 +568,11 @@ function faultInfo(k){
  side(k,s+split('Основания',references(x.refs))+raw(x,'Принадлежность'))
 }
 function evidenceAction(t,k){
+ if(t==='clauseTime'){
+  const c=restoreMeasurement(k);
+  if(!c){$('status').textContent='Событие отсутствует в этом варианте.';return true}
+  rememberMeasurement(c.row);plotEvent(JSON.stringify(c.cursor));return true
+ }
  if(t==='memPoint'){memoryDetail(+k);return true}
  if(t==='memPath'){openMemory(k);return true}
  if(t==='memContact'){showOccurrence(k);return true}
@@ -565,6 +585,8 @@ function evidenceAction(t,k){
  if(t==='scopeSpan'){opts.span=k;render();return true}
  if(t==='portEvent'){portEventInfo(+k);return true}
  if(t==='inspectTrigger'){openTrigger(k).catch(fault);return true}
+ if(t==='compareInputs'){opts.candidateSignal=k;hide();jump('schedule','candidates');return true}
+ if(t==='showCandidate'){receiverCard(+k);return true}
  if(t==='atTime'){plotEvent(k);return true}
  if(t==='timerSet'){timerSetInfo(+k);return true}
  if(t==='triggerInfo'){triggerInfo(k);return true}

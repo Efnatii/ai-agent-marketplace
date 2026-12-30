@@ -158,6 +158,9 @@ def metrics(b):
 
 def unsuitable(hint,spec,change):
     if not hint:return None
+    if (hint.get('fixed_profiles') or hint.get('timer_screen',{}).get('locked')) and (
+            not spec.get('logic') and not spec.get('sensors')):
+        return hint['action']
     if hint.get('bounds'):
         # Changing a timer or a downstream expression cannot make the fixed
         # command window nonempty. A changed exemption can change applicability.

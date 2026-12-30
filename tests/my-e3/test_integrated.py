@@ -59,6 +59,34 @@ def pair_example():
 
 
 class WorkerBudget(test_mcp.LocalCase):
+    def test_retry_requires_an_observed_contradiction_for_every_profile(self):
+        from engine.panel_timer_screen import retry_screen
+        spec=dict(id='HIGH',kind='timer_input',output='STARTER',aspect='high')
+        observed=dict(failed=[dict(case='SHORT',ms=2,minimum=4)])
+        def row(name,selected,excluded,passed):
+            return dict(signal='STARTER',device=name,chosen=selected,excluded=excluded,
+                        permitted=selected,checks={'HIGH':dict(passed=passed)})
+        data=dict(timer_screen=[row('PULSE',True,[],False),row('AC',False,['voltage'],None),
+                                row('LEVEL',False,[],False)])
+        reason=retry_screen(spec,observed,data)
+        self.assertTrue(reason['locked'])
+        self.assertEqual(reason['excluded'],['AC'])
+        self.assertEqual(reason['conflict'],['PULSE','LEVEL'])
+        from engine.panel_timer_screen import shared_refusal
+        data['timer_inputs']=[dict(signal='STARTER',case='SHORT',article='PULSE',status='violation',
+            picked_up=True,begin=3,ms=2,low='first',high='too_short')]
+        observed['failed'][0].update(at=3,article='PULSE')
+        alias=shared_refusal('timer_trigger',{'HIGH':spec},{'HIGH':observed},data)
+        self.assertEqual(alias['causes'],['contract_results.HIGH'])
+        data['timer_inputs'][0]['begin']=4
+        self.assertIsNone(shared_refusal('timer_trigger',{'HIGH':spec},{'HIGH':observed},data))
+        self.assertIsNone(retry_screen(spec,dict(failed=[]),data))
+        for passed in (None,True):
+            data['timer_screen'][-1]=row('LEVEL',False,[],passed)
+            reason=retry_screen(spec,observed,data)
+            self.assertFalse(reason['locked'])
+            self.assertEqual(reason['review'],['LEVEL'])
+
     def test_explicit_charge_initial_state(self):
         from engine.panel_dispatch import preparation
         from types import SimpleNamespace
@@ -816,6 +844,20 @@ class Integrated(test_mcp.Protocol):
         self.assertEqual(pair['changed'],[dict(signal='SEEN',old='SLOW',new='FIT')])
         row=next(q for q in self.project('panel_read',section='timer_limits')['items'] if q['signal']=='CALL')
         self.assertEqual((row['shortest'],row['required'],row['failed']),(2,4,1))
+        comparison=self.project('timing',mode='candidates',output='CALL')
+        self.assertTrue(comparison['available'])
+        selected,=[q for q in comparison['items'] if q['chosen']]
+        self.assertEqual((selected['device'],selected['limits']['high_ms'],selected['status']),
+                         ('PULSE',2,'conflict'))
+        self.assertFalse(selected['physical_approval'])
+        def find_in_tree(scope):
+            branches=self.project('tree',output='CALL',scope=scope)['items']
+            return [q for group in branches if group['stage']=='time'
+                    for q in group['branches'] if q['name']=='PULSE']
+        choice,=find_in_tree('selected')
+        self.assertEqual(choice['input_check'],'conflict')
+        self.assertEqual(find_in_tree('fail'),[choice])
+        self.assertFalse(find_in_tree('pass'))
         self.assertNotEqual(result['release']['decision'],'model_only')
 
     def test_powered_timer_roles(self):

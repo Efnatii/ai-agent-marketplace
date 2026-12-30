@@ -31,6 +31,7 @@ function clearCriterion(){
    try{history.replaceState(null,'',home)}catch{}
  }
  delete d.dataset.criterion
+ delete d.dataset.testId
   if(d.dataset.trial&&location.hash===d.dataset.trial){
     try{history.replaceState(null,'','#study/'+sel.study)}catch{}
   }
@@ -385,6 +386,14 @@ const words={transfer:'Перенос и возврат',sync:'Нет синхр
 const tracksNames={A:'Секция I',B:'Секция II',K:'Контактор секции',Qa:'Ввод I замкнут',Qb:'Ввод II замкнут',Qc:'Секция замкнута',VEP:'Питание EPO',VDRV:'Питание приводов',VIT:'Питание АВР',V24:'Питание 24 В',LOAD:'Напряжение шины',Main:'Основной разрыв',Reserve:'Резервный разрыв',Qout:'Выходной автомат',PAR:'Параллель',CROSS:'Подпитка',M3_CLOSE:'Команда M3',M3_OPEN:'Отключение M3',FAST_RUN:'Команда KM3',STILL_LIVE:'Напряжение осталось',EM_STOP:'Аварийный останов',EPO_ARM:'Допуск EPO',YV_A:'Минимум I',YV_B:'Минимум II',YV_C:'Минимум секции'};
 const eventList=()=>(sel.trace==='bench'?D.bench:D.scenarios)||[];
 function trace(){
+  if(opts.measurementLink){
+    const v=restoreMeasurement(opts.measurementLink);delete opts.measurementLink;
+    if(!v||!D.scenarios?.some(s=>s.id===v.cursor.id)){
+      opts.cursor=null;rememberMeasurement(null);
+      return sheet(note('В этой сборке нет запрошенного измерения.',true)+btn('К проверкам','jump','catalogue|tests'))
+    }
+    opts.cursor=v.cursor;opts.ev=v.cursor.id;opts.span='event';rememberMeasurement(v.row);
+  }
   if(opts.eventLink){
     const r=(D.timer_port_events||[]).find(t=>eventRef(t)===opts.eventLink);
     opts.eventLink=null;
@@ -416,8 +425,11 @@ function trace(){
     lanes=uniq([...lead,...lanes]);
     if(narrow)lanes=uniq(lead).slice(0,12);
   }
+ const measurement=cursor?.measurement?restoreMeasurement(cursor.measurement):null;
+ if(measurement)y+=44;
  let step=34,h=y+step*lanes.length+57, danger=item.result==='выявлена потеря разрыва'||!item.passed;
  let s=txt(19,25,item.title,'title','start')+txt(19,51,item.id+'  /  '+(item.result||item.boundary||'').slice(0,93),danger?'r':'caption','start')+txt(wide-42,24,'Время · мс','tech','end');
+ if(measurement)s+=measurementCaption(measurement,changes);
  const margin=narrow?Math.max(20,(cursor.time-(cursor.begin??cursor.time))*1.5):0;
  const left=narrow?Math.max(0,(cursor.begin??cursor.time)-margin):0,right=narrow?Math.min(duration,cursor.time+margin):duration;
  const x0=t=>base+w*(Math.max(left,Math.min(right,t))-left)/Math.max(1,right-left);
@@ -429,7 +441,7 @@ function trace(){
     const x=x0(cursor.time),show=Math.max(base+15,Math.min(end-15,x));
     const a=cursor.begin==null?x:Math.max(base,x0(cursor.begin));
     if(a<x)s+='<rect x="'+a+'" y="'+(y-17)+'" width="'+(x-a)+'" height="'+(h-y-24)+'" fill="var(--hot)" opacity=".11"/>';
-    s+='<path d="M'+x+' '+(y-18)+'V'+(h-38)+'" stroke="var(--hot)" stroke-width="1.7" stroke-dasharray="5 3"/>'+txt(show,67,ms(cursor.time),'r',show<base+90?'start':show>end-90?'end':'middle');
+    s+='<path d="M'+x+' '+(y-18)+'V'+(h-38)+'" stroke="var(--hot)" stroke-width="1.7" stroke-dasharray="5 3"/>'+txt(show,y-44,ms(cursor.time),'r',show<base+90?'start':show>end-90?'end':'middle');
   }
   for(const k of lanes){
     let arr0=changes[k]||[],on=0,start=0,g='';
@@ -441,6 +453,7 @@ function trace(){
       on=v;start=time
     }
     let label=k==='@SET'?'Вход SET':tracksNames[k]||k;
+    if(measurement&&k===cursor.signal)label=(k.length>15?k.slice(0,14)+'…':k)+' · логика';
     let z=txt(19,y+5,label,'tech','start')+g+rect(5,y-15,wide-10,30,'hotzone');
     s+=k==='@SET'?group('inspectTrigger',z,cursor.signal,'Пуски '+cursor.signal):group('lane',z,item.id+'|'+k,k+' · '+arr0.map(a=>a[0]+' мс → '+a[1]).join(' · '));y+=step
  }
@@ -787,6 +800,10 @@ function profile(t,k){
 }
 function jump(t,k){if(k)sel[t]=k;if(t!==tab)hide();tab=t;query='';pg=0;render();$('work').scrollTop=0;let el=document.querySelector('#nav .on');el?.scrollIntoView({block:'nearest',inline:'nearest'})}
 function fire(t,k){
+ const prev=$('detail').dataset.testId;
+ if(prev&&['showFn','centerFn','quickCase','inspectTrigger','memPath','timeFn','joinFn','searchFn'].includes(t))
+   rememberMeasurement(D.contract_results?.find(row=>row.id===prev));
+ if(t==='tab'||t==='variant')rememberMeasurement(null);
  if(t==='axisRoute'){opts.pathAxis=k;return render()}
  if(workspaceAction(t,k))return;
  if(t==='limit'){limitDetail(+k).catch(fault);return}
@@ -871,6 +888,12 @@ async function init(){
    const [name,mode,encoded]=location.hash.slice(1).split('/');
    let zone='';if(encoded)try{zone=decodeURIComponent(encoded)}catch{}
    if(name==='trace'&&mode==='port'&&zone){sel.trace='local';opts.eventLink=zone}
+   if(name==='trace'&&mode==='check'&&zone){sel.trace='local';opts.measurementLink=zone}
+   if(name==='flow'&&mode==='output'&&Object.hasOwn(D.logic||{},zone))chosen=opts.center=zone;
+   if(name==='branch'&&['plot','list'].includes(mode)){
+    sel.branch=mode;opts.target=zone;opts.limb=null;opts.twig=0;
+    try{opts.limb=decodeURIComponent(location.hash.split('/')[3]||'')}catch{}
+   }
    if(name==='inputs'&&['all','through','tap','in','out','outside','unknown','flags','withdrawal'].includes(mode))sel.inputs=mode;
     if(name==='memory'&&['overview','path'].includes(mode)){
       const [signal,...shot]=zone.split('~');
@@ -892,7 +915,8 @@ async function init(){
       if(mode==='checks')opts.studyFilter=['relevant','delta','negative','unknown','all'].includes(zone)?zone:'relevant';
       if(zone&&['table','skipped'].includes(mode))opts.trialLink=zone
     }
-    if(name==='schedule'&&['matrix','windows','order','fit','guards','pulses','devices','starts','ports','bounds'].includes(mode)){
+    if(name==='schedule'&&['matrix','windows','order','fit','guards','pulses','devices','starts','ports','bounds','candidates'].includes(mode)){
+      if(mode==='candidates')opts.candidateSignal=zone||'*';
       sel.schedule=mode;if(mode==='bounds')opts.boundsFilter=zone||'all'
     }
     if(name==='protect'&&['ladder','order','bands','limits','ct','cuts','pe','secondary','inlets'].includes(mode))sel.protect=mode;

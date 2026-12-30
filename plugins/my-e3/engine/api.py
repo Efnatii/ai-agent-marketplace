@@ -5,7 +5,7 @@ from threading import Lock
 import sys
 
 import setup_engine
-from . import VERSION,FORMAT,examples,library,equipment,atlas
+from . import VERSION,PLUGIN_VERSION,FORMAT,examples,library,equipment,atlas
 from .common import ensure,fields,integer,number,string,projects as listing,home,ROOT
 
 NAME=dict(type='string',minLength=1,maxLength=78,description='Имя проекта без каталога, можно с .my_e3.')
@@ -72,8 +72,8 @@ add('tree','Варианты, оценки и причины отказа. Дл�
     'scope':enum('all','selected','pass','fail','in_scope','skipped','open'),'output':STR},['name'])
 add('evidence','Проследить одно основание до решения, выхода, схемы и результата. Учитывает замену и отмену.',
     {**CIRCUIT,**PAGE,'req_id':STR},['name','req_id'])
-add('timing','Уставки и интервалы. В щите starts — пуск и пауза, triggers — наблюдения, ports — риски интерфейса, sets — подбор, memory — цепи памяти, episodes — события катушек. key для фильтра сценария.',
-    {**CIRCUIT,**PAGE,'output':STR,'key':STR,'mode':enum('normal','gap','stop','tie','fit','guards','edges','starts','ports','sets','triggers','bounds','memory','episodes')},['name'])
+add('timing','Уставки и интервалы. В щите starts — пуск и пауза, triggers — наблюдения, ports — риски интерфейса, sets — подбор, memory — цепи памяти, episodes — события катушек. candidates — все исполнения на записанных импульсах. key для сценария, в candidates для ID проверки.',
+    {**CIRCUIT,**PAGE,'output':STR,'key':STR,'mode':enum('normal','gap','stop','tie','fit','guards','edges','starts','ports','sets','triggers','bounds','memory','episodes','candidates')},['name'])
 add('system','Открыть общие матрицы, таблицу истинности, момент пуска, отказы или параметры питания. '
     'electrical_observations связывает одну строку расчёта с её проверками. '
     'requests — команда и нагрузка. В view выберите working, failed или missing для рабочего состава. '
@@ -180,7 +180,7 @@ def validate(obj,s,depth=0):
 
 
 def diagnose():
-    return dict(version=VERSION,references=atlas.catalog(),format=FORMAT,ready=setup_engine.ready(),runtime=str(setup_engine.target()),
+    return dict(version=PLUGIN_VERSION,engine_version=VERSION,references=atlas.catalog(),format=FORMAT,ready=setup_engine.ready(),runtime=str(setup_engine.target()),
                 packages=setup_engine.versions(),required=setup_engine.EXPECTED,python=sys.version.split()[0],
                 setup=str(ROOT/'setup_engine.py'),directory=str(home()),platform='Windows x64 · Python 3.12',
                 limits='Компактная модель 24 В DC до 8 входов. Многомодульный проект panel использует отдельный профиль. '

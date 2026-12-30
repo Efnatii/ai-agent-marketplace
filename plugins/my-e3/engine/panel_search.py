@@ -90,11 +90,23 @@ def tree(data):
                                    s,count=p['contacts'],depth=p['depth'],solver=p['reason'],digest=p.get('digest')))
     for (n,branch),v in sorted(by.items()):add('conductors',n+'.'+branch,v,[n])
     by.clear()
+    observations={(q['signal'],q['device']):q for q in data.get('timer_screen',())}
     for p in data.get('timer_choices',[]):
         fail=[k for k,v in p['tests'].items()if not v]
         source='Уложился в индивидуальные границы'if p['eligible'] else ', '.join(fail)
+        measured=observations.get((p['signal'],p['device']))
+        actual={}
+        if measured:
+            tag=measured['status']
+            actual=dict(input_check=tag,allowed=measured['permitted'],issues=measured['risks'],
+                        observed=measured['limits'],checks=sorted(measured['checks']))
+            if tag=='conflict':
+                labels={'high':'короткий импульс','low':'малая пауза','maintained':'нет удержания'}
+                source='На входе · '+', '.join(t for k,t in labels.items()if measured['risks'].get(k))
+            elif tag=='unknown' and not fail:source='Вход или исполнение требуют проверки'
+            elif tag=='consider' and not fail:source='Вход допустим для следующего расчёта'
         by[p['signal']].append(item(p['device'],source,'selected'if p['chosen']else 'candidate'if p['eligible']else'rejected',
-                     article=p.get('article'),low=p['lower'],high=p['upper'],nominal=p['nominal']))
+                     article=p.get('article'),low=p['lower'],high=p['upper'],nominal=p['nominal'],**actual))
     for n,v in sorted(by.items()):add('time',n,v,[n])
     for p in data.get('switches',[]):
         target=p.get('consumers',[])

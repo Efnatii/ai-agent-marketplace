@@ -41,6 +41,8 @@ def witness(item, section):
         return first,digest([first,errors,bad])
     result=item.get('result') or {}
     first=result.get('worst') or result.get('first_failed') or result.get('counterexample')
+    if item.get('kind')=='timer_input' and result.get('failed'):
+        first=result['failed'][0]
     if item.get('kind')=='event_order':
         first=next(({k:v for k,v in r.items()if k in ('first','reading','changes','aligned')}
                     for r in result.get('orders',())if r['passed']is False),None)
@@ -94,6 +96,12 @@ def explain(topic,contract,observed,first,data):
     details={}
     kind=category(topic,contract)
     hint,eligible=ACTIONS[kind]
+    if contract and contract['kind']=='timer_input':
+        from .panel_timer_screen import retry_screen
+        screen=retry_screen(contract,observed,data)
+        if screen:
+            details['timer_screen']=screen
+            return kind,screen['action'],not screen['locked'],details
     if contract and contract['kind']=='future_conflict' and observed.get('fit')=='unsat':
         from . import formula as F
         start,delay,minimum=(observed[k] for k in ('at_ms','shift_ms','min_exclusive_ms'))
@@ -148,6 +156,15 @@ def plans(it,data,failed):
     observations={x['id']:x.get('result') or {} for x in data.get('contract_results',[])}
     found={x['id']:x for x in data.get('findings',[])}
     automatic=set(data.get('logic',{}))
+    from .panel_timer_screen import shared_refusal
+    from . import formula as F
+    immediate={}
+    for mod in it.get('modules',()):
+        for name,q in mod.get('logic',{}).items():
+            group={kind:sorted(F.names(F.parse(q[kind]))) for kind in
+                   ('expr','intent','required','reset','given','must','expression','unless') if q.get(kind)}
+            if q.get('supply'):group['supply']=[q['supply']]
+            immediate[name]=group
     # Only common *hardware* can justify an indirect local retry. Two
     # independent relays responding to a common signal are not one failure.
     assigned=defaultdict(set)
@@ -166,6 +183,14 @@ def plans(it,data,failed):
         contract=contracts.get(key) if family=='contract_results' else None
         topic=found.get(key,{}).get('section',family) if family=='diagnosis' else family
         kind,hint,eligible,details=explain(topic,contract,observations.get(key,{}),v.get('first'),data)
+        if family=='diagnosis':
+            related=shared_refusal(key,contracts,observations,data)
+            if related:
+                eligible=False
+                details.update(related)
+                hint=('Все наблюдаемые отклонения совпадают с именными проверками. '
+                      'Варианты при тех же входах и характеристиках уже исключены. '
+                      'Проверьте условия пуска либо другой класс исполнения.')
         fit=next((row for row in data.get('time_fit',[])if key=='delay.'+row['source']+'.'+row['sink']),None)
         if fit and fit['current'].get('sampled_fit')=='unsat':
             lo,hi=fit['sampled_bounds']
@@ -184,7 +209,10 @@ def plans(it,data,failed):
                 seeds.update('logic.'+n for n in by_input[contract['drive']])
             elif contract['kind']=='event_order' and found.get('criterion.'+key,{}).get('signals'):
                 seeds.update('logic.'+signal for signal in found['criterion.'+key]['signals'])
-            else:seeds.add('contracts.'+key)
+            elif contract['kind']!='timer_input' or contract.get('output') not in automatic:
+                # An input pulse belongs to its receiver. Other expectations
+                # in the same scenario are not causal dependencies.
+                seeds.add('contracts.'+key)
         if family in ('scenarios','properties'):seeds.add(target)
         seen=set(seeds)
         stack=list(seeds)
@@ -204,6 +232,7 @@ def plans(it,data,failed):
         groups={z for s in focus for z in assigned[s]}
         shared={n for z in groups for n in siblings[z]} - focus
         targets=sorted(s[6:] for s in seeds if s.startswith('logic.') and s[6:] in automatic)
+        details['immediate']={s:immediate[s] for s in targets if immediate.get(s)}
         out.append(dict(target=target,category=kind,policy_can_affect=eligible,action=hint,
                         refs=v['refs'],first=v.get('first'),witness=v.get('witness'),
                         time_fit=fit['current'] if fit else None,guards=fit['guards'] if fit else [],

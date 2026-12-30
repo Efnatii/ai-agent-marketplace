@@ -223,9 +223,19 @@ function retryEvidence(a){
 }
 function retryDetail(q){
  const a=retryFor(q);if(!a)return '';
+ const profiles=a.fixed_profiles||(a.timer_screen?[a.timer_screen.output]:[]);
+ const terms={expr:'Пуск или условие',required:'Допуск',supply:'Питание',reset:'Отмена',intent:'Цель'};
+ let direct='';
+ if(a.targets.length===1&&a.immediate?.[a.targets[0]]){
+   const key=a.targets[0],spec=D.logic?.[key]||{};
+   const values=Object.entries(a.immediate[key]).map(([k,list])=>[terms[k]||k,spec[k]||list.join(', ')]);
+   if(values.length)direct=split('Прямые условия · '+key,format(Object.fromEntries(values)))
+ }
  const worst=a.first?.line&&a.first?.pole?a.first:null;
  const cases=worst?format({'Режим': [worst.area,worst.mode,worst.profile].join(' · '),'Участок':worst.line+' · '+worst.pole,'Запас':num(worst.delta,4)+' А'}):'';
-  return split('Следующее действие',note(a.action)+cases)+retryEvidence(a)+
+  return split('Следующее действие',note(a.action)+cases)+
+    (profiles.length&&existsTab('schedule')?div(profiles.map(k=>btn('Исполнения · '+k,'compareInputs',k)).join(''),'evrow'):'')+
+    direct+retryEvidence(a)+
     (a.time_fit&&existsTab('schedule')?btn('Сравнить ограничения','jump','schedule|fit'):'')+
     (a.targets.length?split('Выходы',linksFor(a.targets.slice(0,12))):'')+
     (a.shared.length?split('Общий аппарат',linksFor(a.shared.slice(0,12))):'')+
@@ -357,13 +367,19 @@ async function render(){
      tab==='memory'&&mode==='path'&&$('sl_memShot')?opts.memPath+'~'+opts.memShot:
      tab==='ownership'&&mode==='mount'?$('sl_mount')?.value:
      tab==='schedule'&&mode==='bounds'&&opts.boundsFilter!=='all'?$('sl_boundsFilter')?.value:
+     tab==='schedule'&&mode==='candidates'&&opts.candidateSignal!=='*'?$('sl_candidateSignal')?.value:
      tab==='joins'&&opts.joinPick!=='*'?$('sl_joinPick')?.value:
      tab==='progress'&&mode==='response'?$('sl_probeCase')?.value:
      tab==='progress'&&mode==='terms'?$('sl_embeddedSignal')?.value:
      tab==='study'&&mode==='checks'&&opts.studyFilter!=='relevant'?opts.studyFilter:
      tab==='catalogue'&&mode==='scope'?opts.coverageArea:tab==='catalogue'&&mode==='matrix'&&opts.grade!=='all'?opts.grade:null;
-   const target=tab==='trace'&&sel.trace==='local'&&opts.span==='event'&&opts.ev===opts.cursor?.id&&opts.cursor?.port;
-   const hash=target?'#trace/port/'+encodeURIComponent(target):
+   const atEvent=tab==='trace'&&sel.trace==='local'&&opts.span==='event'&&opts.ev===opts.cursor?.id;
+   const target=atEvent&&opts.cursor?.port;
+   const hash=atEvent&&opts.cursor?.measurement?'#trace/check/'+encodeURIComponent(opts.cursor.measurement):
+     target?'#trace/port/'+encodeURIComponent(target):
+     tab==='branch'&&sel.branch==='list'?'#branch/list':
+     tab==='branch'&&opts.target?'#branch/plot/'+encodeURIComponent(opts.target)+(opts.limb?'/'+encodeURIComponent(opts.limb):''):
+     tab==='flow'&&Object.hasOwn(D.logic||{},chosen)?'#flow/output/'+encodeURIComponent(chosen):
      tab==='control'&&$('sl_signal')&&$('sl_seq')?'#control/'+sel.control+'/'+encodeURIComponent(opts.signal+'~'+opts.seq+(opts.occurrence?'~'+opts.occurrence.slug:'')):
     '#'+tab+(mode?'/'+mode:'')+(zone?'/'+encodeURIComponent(zone):'');
    if(location.hash!==hash){try{history.replaceState(null,'',hash)}catch{}}

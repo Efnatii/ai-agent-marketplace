@@ -79,7 +79,14 @@ def browse(key,args):
         if scope!='all':
             states=dict(selected={'selected'},open={'missing'},in_scope={'candidate','selected','current'},
                         skipped={'candidate'},fail={'rejected'},**{'pass':{'selected','candidate'}})[scope]
-            groups=[dict(g,branches=rows) for g in groups if (rows:=[s for s in g['branches']if s['status']in states])]
+            def matches(s):
+                # The compiler's selection and a later measured result are independent.
+                verdict=s.get('input_check')
+                if scope=='fail' and verdict=='conflict':return True
+                if scope=='pass' and verdict in ('conflict','unknown','excluded'):return False
+                if scope=='open' and verdict=='unknown' and s['status']!='rejected':return True
+                return s['status']in states
+            groups=[dict(g,branches=rows) for g in groups if (rows:=[s for s in g['branches']if matches(s)])]
         return page(b,groups,args,choices=sum(len(g['branches']) for g in groups),scope=scope)
     if key=='progress':
         view=args.get('section','overview')
@@ -129,6 +136,14 @@ def browse(key,args):
                   and (not args.get('key') or q['case']==args['key'])]
             return page(b,rows,args,units='ms',mode=mode,available='interval_scope'in data,
                         summary=data.get('interval_scope'))
+        if mode=='candidates':
+            from .panel_timer_screen import SCOPE
+            key_filter=args.get('key')
+            signals={c['output'] for c in b['editor']['intent'].get('contracts',())
+                     if c['kind']=='timer_input' and c['id']==key_filter}
+            rows=[q for q in data.get('timer_screen',[]) if (not o or q['signal']==o)
+                  and (not key_filter or q['signal'] in signals)]
+            return page(b,rows,args,units='ms',section='timer_screen',available='timer_screen' in data,scope=SCOPE)
         if mode in ('starts','ports','sets','triggers'):
             stage={'starts':'timer_limits','ports':'timer_port_events','sets':'timer_sets','triggers':'timer_inputs'}[mode]
             rows=[q for q in data.get(stage,[]) if (not o or o in [q.get('signal'),q.get('source'),*q.get('sinks',[])])

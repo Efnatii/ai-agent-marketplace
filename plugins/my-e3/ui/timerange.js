@@ -160,6 +160,73 @@ function timerSetInfo(i){
  }
  side('Совместный выбор',h+references(s.refs)+raw(s,'Расчёт пары'))
 }
+const rxExclusions={voltage:'Питание',precision:'Точность',duration:'Выдержка',mode:'Режим',capacity:'Вместимость',reset:'Сброс'};
+const rxEvents={high:'Импульс',low:'Пауза',maintained:'Удержание',power_reset:'Сброс питания',rearm:'Взвод',ready:'Готовность'};
+const rxModes={maintained:'По уровню',edge:'По фронту',on_delay:'Задержка',unknown:'Не установлен',off_delay:'При снятии'};
+function receiverStatus(x) {
+ const label={conflict:['× Конфликт','bad'],unknown:['? Проверить','alert'],consider:['К расчёту','good'],excluded:['Исключён','plain']};
+ return pill(...(label[x.status]||label.unknown))
+}
+function rxMargin(a,b){
+ if(a==null||b==null)return sub('—');
+ const d=a-b;
+ return val(a,4)+' / '+val(b,4)+' '+pill((d>0?'+':'')+num(d,4),d<0?'bad':'good')
+}
+function rxReason(x){
+ const reasons=x.excluded.map(k=>rxExclusions[k]||k);
+ for(const [k,n] of Object.entries(x.risks))if(n)reasons.push((rxEvents[k]||k)+' × '+n);
+ if(!x.permitted)reasons.push('Вне допуска подбора');
+ if(!reasons.length&&x.status==='unknown')reasons.push(!x.observations?'Нет пуска':!x.confirmed?'Без подтверждения':'Неполная проверка');
+ return reasons.join(' · ')||'Повторить расчёт'
+}
+function candidateBoard(menu){
+ const all=D.timer_screen,keys=uniq(all.map(x=>x.signal)).sort();
+ const name=keys.includes(opts.candidateSignal)?opts.candidateSignal:'*';
+ opts.candidateSignal=name;
+ const selected=all.filter(x=>name==='*'||x.signal===name);
+ const rows=selected.filter(x=>match(x)||match(rxReason(x)));
+ const count=s=>rows.filter(x=>x.status===s).length;
+ setbar(menu+spacer+combo('candidateSignal',[['*','Все функции'],...keys.map(n=>[n,n])],name,'Вход аппарата')+inp('Функция, аппарат, причина'));
+ let body=stats([['Функции',uniq(rows.map(x=>x.signal)).length],['Пар с аппаратами',rows.length],
+  ['Исключены',count('excluded')],['Конфликты',count('conflict')],['Уточнить',count('unknown')],['К расчёту',count('consider')]]);
+ if(name!=='*'){
+  const ids=uniq(selected.flatMap(x=>Object.keys(x.checks)));
+  const links=existsTab('catalogue')?ids.map(k=>chip(k,'openCriterion',k)).join(''):'';
+  body+=div(mono(name)+' '+links+btn('Пуски','inspectTrigger',name)+(existsTab('flow')?btn('Связи','centerFn',name):'')+
+    (existsTab('branch')?btn('Дерево','searchFn',name):''),'evrow');
+ }
+ body+=page(rows,[...(name==='*'?['Функция']:[]),'Исполнение','Режим','Вход, мс','Пауза, мс','Результат','Причина'],x=>tr([
+  ...(name==='*'?[chip(x.signal,'compareInputs',x.signal)]:[]),mono(x.article||x.device)+(x.chosen?' '+pill('В модели'):''),
+  str(rxModes[x.control]||x.control),rxMargin(x.limits.high_ms,x.minimum_ms),rxMargin(x.limits.low_ms,x.pause_ms),
+  receiverStatus(x),str(rxReason(x))],'showCandidate',all.indexOf(x)));
+ sheet(body,'Факт / минимум и запас, мс. Сравнение по сигналам текущей сборки. Замена требует повторного расчёта.')
+}
+function receiverCard(i){
+ const x=D.timer_screen?.[i];if(!x)return;
+ let h=div(receiverStatus(x)+(x.chosen?' '+pill('В модели'):'')+' '+chip(x.signal,'compareInputs',x.signal),'evrow');
+ h+=format({'Исполнение':x.article,'Режим':rxModes[x.control]||x.control,'Функция прибора':x.function,
+  'Минимум SET':ms(x.minimum_ms),'Повторный пуск':ms(x.pause_ms),'Пуски в модели':x.excluded.length?'Не оценивались':x.observations,
+  'Допуск к подбору':x.permitted?'Есть':'Исключено настройкой','Исполнение подтверждено':x.confirmed?'Да':'Нет','Источник':x.documentation});
+ h+=note(rxReason(x),x.status==='conflict');
+ const checks=Object.entries(x.checks);
+ if(checks.length)h+=table(['Условие','Что проверено','Отклонения'],checks.map(([k,c])=>tr([
+    existsTab('catalogue')?chip(k,'openCriterion',k):mono(k),str(rxEvents[c.aspect]||c.aspect),
+    c.count?pill('× '+c.count,'bad'):c.passed===true?pill('0','good'):pill('Неясно','alert')])));
+ for(const [k,c] of checks){
+  const f=c.first;if(!f||c.passed!==false)continue;
+  const at=f.time??f.at;
+  h+=split(k+' · '+f.case+' · '+ms(at),f.consequence?note(f.consequence,true):div(rxMargin(f.ms,f.minimum)+' '+sub('мс'),'evrow'));
+  if(at!=null&&hasSection('scenarios')){
+   const check=(D.contract_results||[]).find(v=>v.id===k&&!v.retired);
+   const index=x.chosen&&check?orderedTimerChecks(check.result).findIndex(([v])=>
+      v.case===f.case&&(v.time??v.at)===at&&v.ms===f.ms&&v.observed===f.observed):-1;
+   h+=index>=0?btn('Показать событие','clauseTime',k+'~'+index):
+    btn('Показать событие','atTime',timeAnchor(f.case,x.signal,at-(f.observed||0),at+(f.ms||0)))
+  }
+ }
+ h+=note('Проверены заданные характеристики при сохранении входных сигналов. Для замены требуется пересчёт схемы.');
+ side(x.device,h)
+}
 function timerStarts(menu){
  const all=D.timer_limits||[];
  setbar(menu+spacer+inp('Сигнал или прибор'));
@@ -182,6 +249,7 @@ function triggerInfo(k){
   h+=table(['Опыт','Вход, мс','Пауза, мс','Наблюдение'],items.map(q=>tr([mono(q.case),str((q.end==null||q.begin===0?'≥ ':'')+num(q.ms,4)),
        q.power_cycle?pill('Питание '+num(q.power_gap,4),'alert'):val(q.low_ms,4),
        pill(labels[q.status]||'—',q.status==='violation'?'bad':'plain')],'atTime',timeAnchor(q.case,k,q.begin,q.end??q.begin))));
+ if(D.timer_screen?.some(x=>x.signal===k))h+=div(btn('Сравнить исполнения','compareInputs',k),'evrow');
  side(k,h+references(row.refs)+raw(items,'Условия и время событий'))
 }
 
@@ -197,13 +265,6 @@ function plotEvent(anchor){
 async function openTrigger(k){
   await dataStage('timer_limits','timer_inputs');
   triggerInfo(k);
-}
-function timingLinks(t){
- const x=t.result||{},rows=[...(x.failed||[]),...(x.pending||[]),...(x.conforms||[])];
- const visits=rows.map(q=>q.time!=null?
-     chip(q.case+'  '+ms(q.time),'atTime',portAnchor({...q,signal:x.output})):
-     chip(q.case+'  '+ms(q.at),'atTime',timeAnchor(q.case,x.output,x.aspect==='low'?q.at-q.ms:q.at,x.aspect==='low'?q.at:q.at+q.ms)));
- return split('Моменты в симуляции',visits.join('')+btn('Все пуски','inspectTrigger',x.output))
 }
 function timerPortBoard(menu){
  const all=D.timer_port_events||[];

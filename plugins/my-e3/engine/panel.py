@@ -169,10 +169,15 @@ def inspect(name,rev=None,section='overview',offset=0,limit=20):
             d.update(frozen=it.get('frozen'),review=[a['id'] for a in it.get('reviews',[])],
                      decisions=[a['id'] for a in it.get('decisions',[]) if a['state']=='pending'])
         if it['kind']=='assembly':
+            d.update(sources_current=not dif,head_revision=read(name)[1]['revision'],
+                     engine_match=None,build_current=False)
             try:
                 with st.opened(name) as db:
                     b=st.build(db,rev=row['id'],metadata_only=True)
-                d.update(build=b['build'],summary=b['summary'],identity=b['identity'])
+                same=b['engine']==engine_hash()
+                active=not dif and same and d['head_revision']==row['id']
+                d.update(build=b['build'],summary=b['summary'],identity=b['identity'],
+                         engine_match=same,build_current=active,current=active)
             except ValueError as exc:
                 if 'Нет завершённой'not in str(exc):raise
     elif section=='requirements':
