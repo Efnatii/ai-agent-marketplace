@@ -3,7 +3,8 @@ from .common import ensure
 
 OBSERVATIONS={
     'terminal_voltage','supply_quality','synchronism_feed','bus_voltage','low_voltage','undervoltage_coil',
-    'closed','open','fast_closed','fast_open','full_gap',
+    'closed','open','fast_closed','fast_open','full_gap','fast_gap','tripped',
+    'main_open','reserve_open','position_I','position_Z','position_II','work_separated','cold_separated',
 }
 DOMAINS={'CONTROL':'DC24','COMM':'DC24','AUX':'DC24','EPO':'DC24','WORK':'DC24','START':'DC24',
          'DRIVES':'AC240','U':'AC240','IND':'AC220IT','WATCH':'AC220IT','IT':'AC220IT',
@@ -11,10 +12,18 @@ DOMAINS={'CONTROL':'DC24','COMM':'DC24','AUX':'DC24','EPO':'DC24','WORK':'DC24',
 
 
 def validate(q,k):
+    for attr in ('indicator_phase','meter_phase'):
+        if attr in q:
+            ensure(q[attr] in ('L1','L2','L3') and q.get('domain')=='AC240' and
+                   ((attr=='indicator_phase' and q.get('observe')=='bus_voltage') or
+                    (attr=='meter_phase' and q['kind']=='supply' and q.get('source'))),
+                   'Фаза допустима только у защищённого канала индикации '+k)
     if 'observe' not in q:return
     role=q['observe']
     ensure(role in OBSERVATIONS and q.get('sensing'),'Назовите объект и роль наблюдения '+k)
-    kind='feedback' if role in ('open','closed','fast_closed','fast_open','full_gap') else 'monitor'
+    kind='feedback' if role in ('open','closed','fast_closed','fast_open','full_gap','fast_gap','tripped',
+                              'main_open','reserve_open','position_I','position_Z','position_II',
+                              'work_separated','cold_separated') else 'monitor'
     ensure(q['kind']==kind,'Вид входа не соответствует роли '+k)
 
 
@@ -43,9 +52,20 @@ def catalog(m,net):
             if role is None:continue
         device=None
         service=key
-        if role in ('open','closed','fast_open','fast_closed','full_gap'):
-            device=key+('_FAST' if role.startswith('fast_') else '_CB')
+        group=[]
+        if role in ('open','closed','fast_open','fast_closed','full_gap','fast_gap','tripped','main_open','reserve_open'):
+            suffix='_FAST' if role.startswith('fast_') else {'main_open':'_MAIN','reserve_open':'_RESERVE'}.get(role,'_CB')
+            device=key+suffix
             ensure(device in net['default'] and type(net['default'][device])is bool,'Нет механизма обратной связи '+name)
+        elif role.startswith('position_'):
+            device=key+'_SELECT'
+            ensure(d['class'] in ('ups_in','ups_out') and device in net['default'],'Нет механизма перевода '+name)
+        elif role in ('work_separated','cold_separated'):
+            kinds=('cold',) if role=='cold_separated' else ('aux','isolated')
+            group=sorted(k+'_PATH' for k,v in duties.items() if v['class'] in kinds)
+            ensure(d['class'] in kinds and group and all(g in net['default'] for g in group),
+                   'Нет подтверждения разрыва по группе питания '+name)
+            device=key+'_PATH'
         elif role!='terminal_voltage':
             ensure(d['class']=='entry','Измерение должно относиться к вводу '+name)
             def valid(s):
@@ -66,16 +86,21 @@ def catalog(m,net):
             ensure(device in net['default'],'Нет контроля исправности измерительной цепи '+name)
         ans[name]=dict(signal=name,duty=key,role=role,service=service,device=device,pins=pins,
                        inferred='observe' not in q,domain=point.get('domain'),refs=q['refs'])
+        if group:ans[name]['members']=group
     return ans
 
 
-def readings(picks,state,status,broken=()):
+def readings(picks,state,status,broken=(),tripped=()):
     """Voltage-presence proxy. No inferred frequency, residual volts or real contact health."""
     values={}
     for k,d in picks.items():
         role=d['role']
         if role=='full_gap':
             values[k]=not state[d['device']] and d['duty'] not in broken
+        elif role in ('fast_gap','main_open','reserve_open'):values[k]=not state[d['device']]
+        elif role=='tripped':values[k]=d['duty'] in tripped
+        elif role.startswith('position_'):values[k]=state[d['device']]==role[9:]
+        elif role in ('work_separated','cold_separated'):values[k]=not any(state[g] for g in d['members'])
         elif role in ('closed','open','fast_open','fast_closed'):
             values[k]=state[d['device']]==role.endswith('closed')
         elif role=='low_voltage':

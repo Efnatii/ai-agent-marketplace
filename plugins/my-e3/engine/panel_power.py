@@ -91,14 +91,41 @@ def power(model,capacity_choice=None,banks=None):
             if gate is not None:default.setdefault(gate,bool(pos))
             arcs.append(dict(id=dev+'.'+str(i+1),device=dev,service=d['id'],pole=i+1,left=before,right=after,gate=gate,when=when,kind=kind))
         return dest
+    def residual_path(d,origin):
+        from .panel_breaker import selected
+        _,device=selected(d,model['resources'])
+        ensure(len(origin)==d['poles'],'Каждый рабочий проводник должен проходить через УДТ')
+        return path(d,'RCD','rcd','УДТ · '+d.get('tag',d['id']),origin,control=d['id']+'_RCD',pos=True,
+                    params=dict(poles=d['poles'],amps=device['limits']['rated_amps'],rcd=d['rcd'],
+                                candidate=device['article'],resource=device['id'],reference=device['source']))
     def auto(d,origin,dest=None):
+        from .panel_breaker import selected
         n=d['poles']
         ensure(n<=len(origin),'Слишком много полюсов '+d['id'])
         if d['class']in ('tie','entry'):ensure(n==len(origin) and n in (2,4),'Не прерывается один из полюсов')
         pk=candidates(d['id'],d);choices.append(pk)
         pr={k:d[k] for k in ('poles','amps','trip','neutral','curve','rcd','protection','reference','delay','reserve') if k in d}
+        if 'breaker_resource' in d:
+            offer,separate=selected(d,model['resources'])
+            compatible=[x for x in pk['matched'] if x['article']==offer['article']]
+            # An order code can have several representation records. A rejected
+            # cut-down symbol is not the selected four-pole catalogue variant.
+            rejected=[x for x in pk['denied'] if x['article']==offer['article']]
+            ensure(len(compatible)<=1,'Несколько подходящих исполнений '+offer['article'])
+            ensure(compatible or not rejected,'Каталог противоречит выбранному исполнению '+offer['article'])
+            pk['conflicting_profiles']=[x['key'] for x in rejected]
+            named=compatible[0] if compatible else dict(article=offer['article'],key=offer['id'],title=offer['title'],groups=[])
+            pk.update(chosen=named,matched=[named],source=offer['source'],url=offer['url'],
+                      setting=d['breaker_setup'],confirmed=False)
+            pk['unknown']=[x for x in pk['unknown']if x!=offer['article']]
+            pr.update(settings=offer['limits'],resource=offer['id'],reference=offer['source'])
+        separate=bool(d.get('residual_resource'))
+        if separate:
+            ensure(dest is None and n==len(origin),'Нельзя обойти УДТ прямым присоединением')
+            pr.pop('rcd',None)
         pr.update(candidate=pk['chosen']['article']if pk['chosen']else None,assignment=pk['chosen']['groups']if pk['chosen']else [])
         r=path(d,'CB','breaker',d.get('tag',d['id']),origin[:n],dest[:n] if dest else None,d['id']+'_CB',pos=(d['class'] not in ('spare','tie')),params=pr)
+        if separate:r=residual_path(d,r)
         if n<len(origin):
             tail=origin[n:]
             if dest is not None:tail=path(d,'THROUGH','solid','Непрерывный проводник',tail,dest[n:])
@@ -208,8 +235,19 @@ def power(model,capacity_choice=None,banks=None):
             else:r=auto(d,u)
             x=push(d,'MAIN',r,None,'Рабочий разрыв',True)
             push(d,'RESERVE',x,poles(bar('U'),LP),'Резервный разрыв',True)
+            if d.get('pair_resource'):
+                pair=model['resources'][d['pair_resource']]
+                limits=pair['limits']
+                for role in ('MAIN','RESERVE'):
+                    owners[code+'.'+role].update(candidate=pair['article'],resource=pair['id'],
+                      poles=limits['poles'],live_poles=len(u),amps=limits['rated_amps'],coil_v=limits['coil_v'],
+                      holding_w=limits['watts'],pickup_w=limits['pull_va'],confirmed=False)
             fu=path(d,'TRIPFUSE','fuse','Защита расцепителя',u[:1],control=code+'_FUSE',pos=True)
             action(d,'mechanical',code+'.SHUNT',code+'.CB','Независимый расцепитель')
+            if 'release_resource'in d:
+                card=model['resources'][d['release_resource']]
+                owners[code+'.CB'].update(release=card['article'],release_resource=card['id'])
+                actions[-1].update(candidate=card['article'],resource=card['id'])
             ports.append(dict(id=code+'.TRIP',kind='coil',title='Цепь независимого отключения',zone='RETURN',phase='L',domain='AC240',service=code,address=code+'.SHUNT',conductors=list(fu)+[u[1]]))
             vv=path(d,'VOLT','fuse','Защита контроля напряжения',(bar('U')+'.L',),control=code+'_DETECT',pos=True,params=dict(amps=1))
             ports.append(dict(id=code+'.DETECT',kind='monitor',title='Напряжение после отключения',zone='U',phase='L',domain='AC240',service=code,address='MON.U',conductors=[vv[0],bar('U')+'.N']))
@@ -230,7 +268,8 @@ def power(model,capacity_choice=None,banks=None):
             if kind=='isolated':
                 r=path(d,'ISOLATOR','switch','Разъединитель',src,control=code+'_SW',pos=True)
                 r=path(d,'FU','fuse','Защита фазы',r[:1],control=code+'_FU',pos=True)+r[1:]
-                r=path(d,'RCD','rcd','Дифференциальная защита',r,control=code+'_RCD',pos=True)
+                if d.get('residual_resource'):r=residual_path(d,r)
+                else:r=path(d,'RCD','rcd','Дифференциальная защита',r,control=code+'_RCD',pos=True)
             else:r=auto(d,src)
             if regulated:
                 out=conv(d,'BOOT','acdc','Источник выбора режима',r,'SELECT.'+q,DC)
@@ -241,11 +280,21 @@ def power(model,capacity_choice=None,banks=None):
             if not backup:
                 end=conv(d,'STAGE','stabilizer'if regulated else'isolation',d['title'],bus,bar(dest),LP)
                 endpoint(d,bar(dest),end,'drive' if regulated else 'isolated')
-                if regulated:owners[code+'.STAGE']['out_domain']='AC240'
+                if regulated:
+                    owners[code+'.STAGE']['out_domain']='AC240'
+                    if d.get('regulator_resource'):
+                        from .panel_condition import regulator
+                        card=regulator(d,model['resources'])
+                        owners[code+'.STAGE'].update(candidate=card['article'],resource=card['id'],
+                            rating=card['title'],idle_w=card['limits']['watts'])
                 else:owners[code+'.STAGE']['out_domain']='AC220IT'
         elif kind=='emergency':
             xx=auto(d,src)
             sec=conv(d,'PS','acdc',d['title'],xx,'ENERGY.'+q,DC)
+            if d.get('source_option'):
+                card=model['resources'][d['source_option']]
+                owners[code+'.PS'].update(candidate=card['article'],resource=card['id'],
+                        output_a=card['limits']['ampacity'],watts=card['limits']['watts'],confirmed=False)
             path(d,'OR','diode','Развязка',sec[:1],('BUFFER.+',),params={'directed':True})
             path(d,'RETURN','return','Общий полюс накопителя',sec[1:],('BUFFER.0',))
         elif kind in ('converter','transform','charger'):
@@ -279,10 +328,12 @@ def power(model,capacity_choice=None,banks=None):
         path(d,'ZERO','return','Обратный полюс',y[1:],poles(bar('EPO'),DC)[1:])
     for d in duties.values():
         if not d.get('rcd') or d['rcd']=='NONE':continue
-        k=d['id']+'.CB' if d['id']+'.CB'in owners else d['id']+'.RCD'
+        k=d['id']+'.RCD' if d['id']+'.RCD'in owners else d['id']+'.CB'
         ensure(k in owners,'Не назначена местная дифференциальная защита '+d['id'])
         sensor=equipment(d,'DIFF','rcd_sensor','Контроль суммы рабочих токов',source=k,rcd=d['rcd'],integrated=k.endswith('.CB'),poles=d['poles'])
         action(d,'monitor',sensor,k,'Местное отключение '+str(d['rcd']))
+    from .panel_inputgroups import auxiliaries
+    auxiliaries(model,owners)
     return dict(devices=devices,arcs=arcs,actions=actions,ports=ports,choices=choices,default=default,gatechecks=[],banks=banks)
 def live_network(b,command=None,forced=None):
     state={**b['default'],**(command or {})}

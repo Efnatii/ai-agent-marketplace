@@ -13,7 +13,8 @@ def schema(case):
     from .panel_rules import tokens,sig
     last=-1
     for row in rows:
-        fields(row,('t','live'),('store','mode','welded','jammed','trip','start_open'))
+        fields(row,('t','live'),('store','mode','welded','jammed','trip','start_open','close_manual',
+                                  'open_manual','stuck_on','stuck_off'))
         t=row['t']
         integer(t,0,10**7)
         ensure(t>last and (last!=-1 or t==0),'Первое состояние в 0 мс. Совпадающие события объедините.')
@@ -21,7 +22,7 @@ def schema(case):
         ensure('start_open'not in row or t==0,'Начальное положение задаётся один раз')
         if 'store' in row:ensure(type(row['store'])is bool,'Состояние накопителя')
         ensure(row.get('mode','line')in ('line','battery','static','service','off'),'Режим внешнего источника')
-        for key in ('live','welded','jammed','trip','start_open'):
+        for key in ('live','welded','jammed','trip','start_open','close_manual','open_manual','stuck_on','stuck_off'):
             for name in tokens(row.get(key,[])):sig(name)
     if 'duration'in case:ensure(last<=case['duration'],'Событие за пределами опыта')
 
@@ -31,6 +32,8 @@ def generated(m):
 
 
 def conditions(m,case,declared):
+    from .panel_motion import validate_field
+    validate_field(m,case,declared)
     for step in case['steps']:
         forbidden=set(step['set']) & generated(m)
         ensure(not forbidden,'Запрещено задавать состояние, вычисляемое по схеме · '+', '.join(sorted(forbidden)))
@@ -41,7 +44,7 @@ def conditions(m,case,declared):
             for name in names&m['duties'].keys():
                 d=m['duties'][name]
                 ensure((d['class']=='entry')if key=='live' else
-                       (d['class'] in ('entry','feeder','tie','spare','bus_meter','residual')),
+                       (d['class'] in ('entry','feeder','tie','spare','bus_meter','residual','ups_in','ups_out','watch','test_light','aux','cold','transform')),
                        'Условие опыта несовместимо с типом устройства '+name)
                 if key=='jammed':ensure('drive_resource'in d,'Нет привода для заклинивания '+name)
 
@@ -70,8 +73,17 @@ def drives(m):
             key=q.get('strategy')
             if key not in ('open','close','undervoltage_hold'):continue
             ensure(key not in signals,'Две команды одной роли требуют явного арбитража '+name)
-            ensure('supply'in q and VOLTAGES[q['domain']]==cfg['coil_v'] and
-                   q['domain'].startswith('DC')==cfg['dc'],'Неверное питание привода '+k)
+            if key=='undervoltage_hold':
+                # Separate device, possibly fed by an isolated source. Its
+                # supply must match that release, not the motor nameplate.
+                releases=[v for v in m['duties'].values() if v['class']=='release' and v.get('service')==name]
+                same=VOLTAGES[q['domain']]==cfg['coil_v'] and q['domain'].startswith('DC')==cfg['dc']
+                ensure(q.get('supply') and ((not releases and same) or
+                       (len(releases)==1 and releases[0]['domain']==q['domain'])),
+                       'Сверьте отдельное питание минимального расцепителя '+k)
+            else:
+                ensure('supply'in q and VOLTAGES[q['domain']]==cfg['coil_v'] and
+                       q['domain'].startswith('DC')==cfg['dc'],'Неверное питание привода '+k)
             signals[key]=k
         ensure({'open','close'}<=signals.keys(),'Нужны обе команды привода '+name)
         result[name]=dict(duty=name,commands=signals,card=card['id'],refs=d['refs'],kind=card['require']['kind'],
@@ -97,6 +109,9 @@ class Loop:
         self.actual={}
         self.levels={}
         self.jams=set()
+        self.tripped=set()
+        from .panel_motion import Motion
+        self.motion=Motion(self)
         for k,x in feeds(m,self.net).items():
             if m['inputs'][k]['kind']!='supply':continue
             ensure(x['found'],'Замкнутому опыту нужен физический источник '+k)
@@ -117,6 +132,8 @@ class Loop:
             self.stuck=set(item.get('jammed',[]))
             self.jams.intersection_update(self.stuck)
             self.trips=set(item.get('trip',[]))
+            self.tripped.update(self.trips)
+            self.motion.field(item)
             self.overrides={arc['id']:True for arc in self.net['arcs']
                              if arc['service']in self.faults and arc['gate']==arc['service']+'_CB'}
             for d in item.get('start_open',()):
@@ -135,7 +152,11 @@ class Loop:
         from .panel_flow import propagate
         status,_=propagate(self.net,self.state,self.live,self.env.get('mode','line'),self.env.get('store',False),
                            self.overrides,observe=self.actual)
-        levels={**status['observed'],**readings(self.picks,self.state,status,self.faults)}
+        levels={**status['observed'],**readings(self.picks,self.state,status,self.faults,self.tripped)}
+        parallel=bool(status['multiple'])
+        if getattr(self,'parallel',False)!=parallel:
+            self.note(t,'','parallel',active=parallel,rails=sorted(status['multiple']))
+        self.parallel=parallel
         changed={k:v for k,v in levels.items() if self.levels.get(k)!=v}
         if changed:self.note(t,'','reading',levels=changed)
         self.levels=levels
@@ -147,18 +168,18 @@ class Loop:
             self.note(t,d,'cancel',reason=reason,close=step['close'],duration=t-step['start'])
 
     def update(self,t,signals):
-        changed=False
+        changed=self.motion.update(t,signals)
         for d,info in self.plan.items():
             links=info['commands'];timing=info['timings']
             name=d+'_CB'
             close=signals[links['close']]
             stop=(signals[links['open']] or d in self.trips or
                   ('undervoltage_hold'in links and not signals[links['undervoltage_hold']]))
-            if not close:self.locked.discard(d)
+            if not close and d not in self.tripped:self.locked.discard(d)
             if stop and close and d not in self.locked:
                 self.locked.add(d)
                 self.note(t,d,'suppressed',signal=links['close'])
-            req=False if stop else True if close and d not in self.locked else None
+            req=False if stop or d in self.tripped else True if close and d not in self.locked else None
             prev=self.pending.get(d)
             if prev and prev['close'] and not stop and info['kind']=='pulse' and signals[info['feed']]:
                 if t-prev['start']>timing['min_ms']:req=True
@@ -186,4 +207,4 @@ class Loop:
             changed=True
         return changed
 
-    def wakes(self):return {s['due']for s in self.pending.values()}
+    def wakes(self):return {s['due']for s in self.pending.values()} | self.motion.wakes()

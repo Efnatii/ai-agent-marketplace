@@ -30,10 +30,35 @@ def feeds(m,b):
             got=volts.get(src,rails.get(src,DOMAINS.get(src)))
             ensure(got is not None and got==q.get('domain','DC24'),'Напряжение реального источника не совпадает с '+n+' · '+src)
         refs[n]=dict(signal=n,domain=q.get('domain','DC24'),pair=list(pair),source=src,found=ok,limit=note)
+    def measurement(name, service, phase, kind):
+        duty=m['duties'].get(service,{})
+        ensure(duty.get('class')==kind and duty.get('voltage_ref') and duty.get('phase')=='3L'
+               and duty.get('domain')=='AC415' and len(pins.get(service,()))==4 and
+               (kind!='premeasure' or duty.get('mode')=='line'),
+               'Требуется защищённая измерительная цепь 3L и N для '+name)
+        terminals=pins[service]
+        idx=('L1','L2','L3').index(phase)
+        # The circuit recipe chooses the physical conductors after protection.
+        # Do not expose graph pin IDs in the project API or take a dry result as power.
+        ensure(any(a['right']==terminals[idx] and a['service']==service and a.get('gate') and a['kind'] in ('breaker','fuse')
+                   for a in b['arcs']),'Не найдена защита канала индикации '+name)
+        add(name,dict(domain='AC240'),[terminals[idx],terminals[3]],service,
+            note='Измерительная цепь '+phase+'–N. Проверить нагрузку и защиту.')
+        refs[name]['measurement']=True
+    if any('indicator_phase' in q for q in m['inputs'].values()):
+        from .panel_pickup import catalog
+        detected=catalog(m,b)
     for n,q in sorted(m['inputs'].items()):
+        if 'indicator_phase' in q:
+            ensure(n in detected and detected[n]['role']=='bus_voltage' and not detected[n]['inferred'],
+                   'Нужен собственный измеритель напряжения шин '+n)
+            measurement(n,detected[n]['service'],q['indicator_phase'],'bus_meter')
+            continue
         z=q.get('source')
         if q['kind']=='supply':
-            if not z or not m['duties']:
+            if 'meter_phase' in q:
+                measurement(n,z,q['meter_phase'],'premeasure')
+            elif not z or not m['duties']:
                 add(n,dict(domain=q.get('domain','DC24')),['PORT.'+n+'.+','PORT.'+n+'.0'],z or 'Отдельный источник',False,'Открыт физический источник и контроль его независимости')
             elif z in pins and z in m['duties']:
                 add(n,q,pins[z],z)

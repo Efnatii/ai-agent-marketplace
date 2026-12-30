@@ -114,7 +114,9 @@ class Runtime:
 
 def simulate(m,ctrl,case,extra=()):
     validate_sequence(case)
-    if '_watch'in ctrl:ctrl['_watch'].label=case['id']
+    if '_watch'in ctrl:
+        ctrl['_watch'].label=case['id']
+        ctrl['_watch'].outage=None
     from .panel_events import prepare
     scheduled,analog=prepare(m,case['steps'])
     uncertain=[a for a in analog if a['uncertain']]
@@ -175,7 +177,7 @@ def simulate(m,ctrl,case,extra=()):
     env.process(run());env.run()
     bad=[x for x in checks if not x['passed']]
     return dict(id=case['id'],title=case['title'],refs=case['refs'],duration=finish,trace=recorded,
-         **(dict(plant_events=loop.records,pending=loop.pending)if loop else {}),
+         **(dict(plant_events=loop.records,pending={**loop.pending,**loop.motion.outstanding()})if loop else {}),
          analog=analog,uncertain=uncertain,observed=not uncertain or bool(bad or mistakes),
          checked=sorted(tested),switched=sorted(seen),events=effects,checks=checks,errors=bad+mistakes[:5],
          equivalents=not mistakes,passed=bool(checks and not bad and not mistakes and not uncertain),boundary=case.get('objective','Стимулы на входах, контакты и фактические команды модели'))

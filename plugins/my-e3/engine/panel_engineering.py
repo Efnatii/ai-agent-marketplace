@@ -36,8 +36,8 @@ def autonomy(x,seen):
     _,_,_,power=x.buffer()
     stop=seen.get('consumption',[])
     st=[s for s in stop if not s['grid_a']and not s['grid_b']and s['allow']]
-    peak=max((s['ma'].get('VEP',0.)for s in st),default=None)
-    all_max=max((r['maximum_ma']for r in seen.get('observed_power',[])if r['source']=='VEP'),default=None)
+    peak=max((sum(s['ma'].get(k,0.)for k in seen.get('reserve_rails',['VEP'])) for s in st),default=None)
+    all_max=seen.get('reserve_peak',max((r['maximum_ma']for r in seen.get('observed_power',[])if r['source']=='VEP'),default=None))
     ep=[]
     def calc(lbl,w,basis):
         for fraction in (1.,.95,.9,.85,.8,.75,.70,.60):
@@ -91,7 +91,9 @@ def return_induction(m):
              witness=neg,passed=safe=='unsat'and mutants=='sat'and tests==['sat','sat']))
     return pairs
 
-def tolerances(m,x):
+def tolerances(m,x,b=None):
+    from .panel_condition import bindings,assess
+    selected=bindings(m,b) if b is not None else {}
     v=x.data['AC_ENVELOPE'];ups=x.data['UPS_LIMIT'];inst=x.data['METER_RANGE']
     cases=[];supply=[]
     for src,volts,lo,hi,duration in [('Нормальный выход ИБП',ups.V,1-ups.U_TOL,1+ups.U_TOL,None),
@@ -109,6 +111,9 @@ def tolerances(m,x):
             note='Только проверка номинала'if lo==hi else 'Без стабилизации, при прямом питании'
             cases.append(dict(id=i,title=k['title'],source=src,lo=minimum,hi=maximum,catalog_min=low,catalog_max=high,ms=duration,
                  passes_range=ok,basis=note,source_document=k['source'],need_stabilizer=bool(ok is False and k['category']=='drive')))
+            freq=([ups.F*(1-ups.F_TOL),ups.F*(1+ups.F_TOL)] if src.startswith('Норм') else
+                  [v.F*v.TRANS_MIN,v.F*v.TRANS_MAX] if duration else [v.F*v.FMIN,v.F*v.FMAX])
+            assess(cases[-1],selected.get(i),[round(hz,6)for hz in freq])
     for name,l,h,dur in [('Длительно',v.LO,v.HI,None),('Переход',v.SHORT_LO,v.SHORT_HI,v.LENGTH)]:
         vmin=round(v.CONTROL*l,3);vmax=round(v.CONTROL*h,3)
         fmin=v.F*(v.TRANS_MIN if dur else v.FMIN);fmax=v.F*(v.TRANS_MAX if dur else v.FMAX)
@@ -150,10 +155,12 @@ def safety(m,b,x,seen):
     for k,q in sorted(tags.items()):
         d=x.d[k];need=d.get('rcd');need=need if need!='NONE'else None
         actual=[w for w in b['devices'] if w['kind']=='rcd'and w['service']==k]
+        sensed=actual[0]['id'] if len(actual)==1 else q['id']
         sensor=next((v for v in b['devices'] if v['kind']=='rcd_sensor' and v['service']==k),None)
         local.append(dict(id=k,label=q['label'],area=d['zone'],phase=d['phase'],rating=q['amps'],limit=q.get('trip',q['amps']),poles=q['poles'],
           need=need,integral=need if not actual else None,distinct=[a['id']for a in actual],candidate=q.get('candidate'),
-          passed=(not need and not sensor) or bool(need and sensor and sensor['source']==q['id']and sensor['rcd']==need)))
+          passed=(not need and not sensor and not actual) or bool(need and sensor and len(actual)<=1 and
+              sensor['source']==sensed and sensor['rcd']==need and sensor['integrated']==(not actual))))
     # In/Ir separation and short-time/instantaneous setting comparisons cannot prove selectivity.
     pairs=[]
     for idx,upstream,downstream in [('I',line.A_IN,line.TIE),('II',line.B_IN,line.TIE),('Связь',line.TIE,line.SERVICE),('II напрямую',line.B_IN,line.SERVICE)]:
@@ -181,4 +188,4 @@ def evaluate_constraints(m,b,seen):
     if 'loading'not in seen or not {'AC_LINE','AC_ENVELOPE','UPS_LIMIT','SAFETY_PULSE','INRUSH','METER_RANGE','INSULATE'}<=m['measures'].keys():return {}
     if not {'LIMIT','CHG'}<=m['measures']['SAFETY_PULSE']['values'].keys():return {}
     x=Power(m,b)
-    return {**autonomy(x,seen),**tolerances(m,x),**safety(m,b,x,seen),'induction':return_induction(m)}
+    return {**autonomy(x,seen),**tolerances(m,x,b),**safety(m,b,x,seen),'induction':return_induction(m)}

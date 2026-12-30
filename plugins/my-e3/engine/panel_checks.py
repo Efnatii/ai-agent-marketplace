@@ -150,9 +150,10 @@ def check(test,it,m,d):
         b=d.get('ct_budget',{})
         if d.get('ct_circuits'):
             cases=[dict(x,name=x['device']+' · '+x['phase'])for x in d['ct_circuits']]
-            ok,items=split(cases,lambda t:t['passed'],'name')
+            ok,items=split(cases,lambda t:None if t.get('estimated') and t['passed'] else t['passed'],'name')
             return ok,dict(**items,loop_limit_ohm=b.get('max_loop_ohm'),reserve_va=b.get('reserve_va'),
-                           scope='Потребление приборов и потери в двух проводах вторичной цепи')
+                           estimated=sum(bool(x.get('estimated')) for x in cases),
+                           scope='Потребление прибора и потери петли. Расчётные пределы требуют измерения после монтажа.')
         ok=None if not b.get('actual_wiring') else b.get('passed')
         return ok,dict(loop_limit_ohm=b.get('max_loop_ohm'),installed=b.get('actual_wiring'),reserve_va=b.get('reserve_va'))
     if method=='pe':

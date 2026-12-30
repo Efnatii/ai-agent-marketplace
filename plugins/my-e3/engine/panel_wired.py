@@ -101,6 +101,13 @@ def conductor_check(m,pack,watch,compiled):
     evaluated=set()
     for c in coils.values():
         src=power[c['supply']]
+        if c['kind']=='timer_buffer':
+            stage=time_outputs.get(c['driver'],{}).get('buffer') or {}
+            ok=(stage.get('pair')==src and stage.get('id')==c['id']
+                and c['start']==src[0] and stage.get('drain')==c['back'] and c['back']!=src[1])
+            if not ok:mismatch('timer_buffer',id=c['id'],error='Выходная ступень таймера')
+            returns+=1
+            continue
         if c['kind']=='interface':
             p=pickup[c['start']]
             ok=p['supply']==src[0] and p['return_path']==src[1]and p['signal']==c['driver']and (p['gate']=='nc')==c['invert']
@@ -133,6 +140,12 @@ def conductor_check(m,pack,watch,compiled):
         # correctness is measured separately using independent event histories.
         for n,cell in time_outputs.items():
             if signal[n] and signal[cell['supply']]:
+                if cell.get('buffer'):
+                    bridge=cell['buffer']
+                    add(bridge['drain'],bridge['pair'][1])
+                    if not signal[bridge['rail']]:
+                        mismatch('buffer_supply',id=n,frame=ix)
+                        continue
                 add(cell['pair'][0],cell['output'])
         driven=defaultdict(set)
         for k,pos in anchors.items():
@@ -164,6 +177,8 @@ def conductor_check(m,pack,watch,compiled):
                 if c['driver'] not in time_outputs:continue
                 timed[k]+=1
             val=get(c['start'])==get(anchors[c['supply']])and bool(signal[c['supply']])
+            if c['kind']=='timer_buffer':
+                val=val and get(c['back'])==get(power[c['supply']][1])
             if val and k in relay_cells:energized[c['driver']].append(k)
             if val!=on[k]:mismatch('coil',id=k,frame=ix,own=int(on[k]),common=int(val))
             raw[k]+=1

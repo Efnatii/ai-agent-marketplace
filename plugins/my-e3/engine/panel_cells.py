@@ -59,6 +59,7 @@ def actuate(p,state,t,powered,demand,cancel,trigger,offset=0):
 
 def catalog(m,pack):
     from .panel_timerports import profile
+    from .panel_timerbuffer import select,attach
     resources=[q for q in m['resources'].values() if q['category']=='time_unit']
     items=[];plans=[];checks=[]
     limit=m['measures'].get('SAFETY_PULSE',{}).get('values',{})
@@ -90,16 +91,20 @@ def catalog(m,pack):
                 ensure(a['ms']>0 and a['min_ms']>=0 and a['tolerance']>=0,'Параметры реле времени '+q['id'])
                 step=Decimal(str(timing))%Decimal(str(a['ms']))==0 and timing>=a['ms']and timing<=a.get('capacity',1e12)
                 tol=round((a.get('capacity',timing)*a['tolerance'])+a.get('open_ms',0)+timing*a.get('range',0.),6)
-                least=round(timing-tol-lag,6);upper=round(timing+tol+lag,6)
+                stage=select(q,pack['supply_map'],c)
+                least=round(timing-tol-lag-(stage['make_ms'] if stage else 0),6)
+                upper=round(timing+tol+lag+(stage['open_ms'] if stage else 0),6)
                 allowed=m['settings'].get('timers',{}).get(k)
                 cond=dict(voltage=env,mode=fn,precision=step,duration=least>release,
                           permitted=not allowed or q['id'] in allowed)
+                if stage:cond['output_stage']=stage['eligible']
                 v=dict(signal=k,device=q['id'],article=q['article'],origin=q.get('url'),nominal=timing,step=a['ms'],tolerance=tol,
                        additional=lag,lower=least,upper=upper,minimum=max(a['min_ms'],ports.get('input_min',0)),tests=cond,eligible=all(cond.values()),chosen=False,
                        mode=c,explicit=explicit is not None,confirmed=q.get('verified') is True and explicit is not None
                             and not (ports['mismatch']or ports['guard']) and ports.get('setting_known',True),
                        reset_min=max(a.get('release_ms',0),ports['reset_min']) if 'reset_min'in ports else a.get('release_ms'),
                        interface=ports,supply=domain)
+                if stage:v.update(buffer=stage,confirmed=False)
                 items.append(v)
                 if v['eligible']:available.append(v)
         picked=min(available,key=lambda x:(x['interface']['mismatch'],not x['confirmed'],not x['explicit'],
@@ -157,6 +162,7 @@ def catalog(m,pack):
     unresolved=sorted({x['signal'] for x in pack['memories']}-{x['signal'] for x in plans})
     from .panel_timers import choose
     compatible=choose(m,plans,items)
+    attach(pack,plans)
     mapped={p['signal']for p in plans if p['device']}
     unmet=sorted(set(m['settings'].get('timers',{}))-mapped)
     return dict(cell_plan=plans,timer_choices=items,cell_proof=checks,timer_sets=compatible,

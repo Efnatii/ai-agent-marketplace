@@ -55,6 +55,12 @@ def assign(m,b,model,formal,*,_settled=None,_plans=None):
         if n in circuit and circuit[n]['supply']!='DRY':return circuit[n]['supply'],'output'
         # A voltage/frequency/residual monitor is a typed sensing port, not a follower coil on the measured circuit.
         if n in lines and m['inputs'][n]['kind']=='supply':return n,'supervision'
+        if q.get('feedback_supply'):
+            origin=q['feedback_supply']
+            ensure(m['inputs'].get(origin,{}).get('kind')=='supply' and
+                   lines.get(origin,{}).get('found') and lines[origin]['domain'] in ('DC24','AC220IT','AC240'),
+                   'Нет указанного питания повторителей '+n)
+            return origin,'interface'
         sinks=Counter(t['supply']for t in inputsets[n]if t['supply'] in lines and lines[t['supply']]['found'])
         if not sinks:return None,'dry'
         # Interface must not mix two sources. Each domain is counted separately below.

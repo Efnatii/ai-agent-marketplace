@@ -73,7 +73,7 @@ def routes(b,g,conditions,base,points):
 
 
 def evaluate(m,b,feeds):
-    scope={k:item for k,item in sorted(feeds.items())if m['inputs'][k]['kind']=='supply'}
+    scope={k:item for k,item in sorted(feeds.items())if m['inputs'][k]['kind']=='supply' or item.get('measurement')}
     points={n:q['pair']for n,q in scope.items() if q['found']}
     pending=sorted(set(scope)-points.keys())
     states=[]

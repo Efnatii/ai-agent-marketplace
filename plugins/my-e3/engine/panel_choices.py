@@ -123,13 +123,18 @@ def mixed(codes,stock,want,policy,order):
     phases=[]
     def solve(cost,bounds):
         if not np.any(bounds):return None
-        r=milp(cost,integrality=np.ones(size),bounds=Bounds(np.zeros(size),bounds),constraints=constraints,
-               options={'mip_rel_gap':0.})
-        if r.status==2:return None
-        ensure(r.success,'Подбор не завершился. Проверьте ограничения контактных групп.')
-        a=np.rint(r.x).astype(int)
-        ensure(np.all(a>=0) and np.all(a<=bounds) and np.all(cap@a>=want),'Невыполнимый ответ решателя')
-        return a
+        # A rounded incumbent must retain every fixed earlier objective. Some
+        # HiGHS builds lose a row in presolve with fixed columns and scaled mA.
+        for presolve in (True,False):
+            r=milp(cost,integrality=np.ones(size),bounds=Bounds(np.zeros(size),bounds),constraints=constraints,
+                   options={'mip_rel_gap':0.,'presolve':presolve})
+            if r.status==2:return None
+            if r.success and np.isfinite(r.x).all():
+                a=np.rint(r.x).astype(int)
+                if (np.all(a>=0) and np.all(a<=bounds)
+                    and all(np.all(row.A@a>=row.lb) and np.all(row.A@a<=row.ub) for row in constraints)):
+                    return a
+        raise ValueError('Подбор не прошёл повторную проверку границ и предыдущих целей')
     one=np.ones(size)
     result=solve(one,limits)
     if result is None:return (),[]

@@ -73,14 +73,41 @@ def experiments(m,net,ctrl,run=None,supplies=None,pickups=None):
     sim['instruments']=pickups or {}
     snapshot=snapshots(net,sim)
     from .panel_jobs import evaluate_batch
-    result=evaluate_batch(run,'rig',m,ctrl,
-        [(x.id+'_'+t.id,[vars(x),vars(t),sim],(x,t)) for x,t in product(cases,timing)],
-        lambda arg:experiment(m,net,ctrl,sim,snapshot,*arg),plant=sim)
+    # Establish onset on the undisturbed transfer before choosing exposure
+    # points. No failed trial may choose its own pass criterion.
+    def execute(records):
+        return evaluate_batch(run,'rig',m,ctrl,records,
+            lambda arg:experiment(m,net,ctrl,sim,snapshot,*arg),plant=sim)
+    baseline=[(x,t) for x,t in product(cases,timing) if x.TEST=='transfer']
+    base=execute([(x.id+'_'+t.id,[vars(x),vars(t),sim],(x,t)) for x,t in baseline]) if baseline else []
+    starts={(x.LOST,t.id):r['pulse'][0]['begin'] for (x,t),r in zip(baseline,base)
+            if hasattr(x,'LOST') and r['passed'] and len(r['pulse'])==1}
+    tasks=[]
+    for x,t in product(cases,timing):
+        if x.TEST=='transfer':continue
+        stamp=starts.get((getattr(x,'LOST','A'),t.id))
+        cause=2920 if x.TEST=='stop' else 2910
+        early=x.TEST in ('stop','fire','drive_loss') and stamp is not None and cause<=stamp
+        name=x.id+'_'+t.id
+        if early:
+            tasks.append((name,[vars(x),vars(t),sim,'before',stamp],(x,t,None,stamp)))
+            tasks.append((name+'_ACTIVE',[vars(x),vars(t),sim,'active',stamp],(x,t,stamp)))
+        else:
+            tasks.append((name,[vars(x),vars(t),sim],(x,t)))
+    rows=base+(execute(tasks) if tasks else [])
+    table={q['id']:q for q in rows}
+    ensure(len(table)==len(rows),'Неоднозначная метка стенда')
+    result=[table[x.id+'_'+t.id] for x,t in product(cases,timing)]
+    result.extend(row for row in rows if row.get('trigger')=='inside')
+    ensure(len(result)==len(rows),'Не все моменты подачи отказа проверены')
     freq=Counter(x['result']for x in result)
     return dict(plant=sim,bench=result,bench_stats=dict(total=len(result),passed=sum(x['passed']for x in result),status=dict(freq),
                   causal='Агрегатные датчики, задержки по заданным точкам, без непрерывной дуги, дребезга и расчёта мощности КЗ'))
-def experiment(m,net,ctrl,plant,snapshot,case,cfg):
-    if '_watch'in ctrl:ctrl['_watch'].label=case.id+'_'+cfg.id
+def experiment(m,net,ctrl,plant,snapshot,case,cfg,reference=None,early=None):
+    suffix='_ACTIVE' if reference is not None else ''
+    if '_watch'in ctrl:
+        ctrl['_watch'].label=case.id+'_'+cfg.id+suffix
+        ctrl['_watch'].outage=case.TEST if case.TEST.startswith('blackout') else None
     g=plant['entry'];a,b=g['A'],g['B'];sec=plant['tie'];out=plant['out'];send=plant['send']
     act=plant['moves'];mot=plant['breakers'];selectors=plant['selectors']
     state=net['default'].copy();pending={};cmd_since={};traces=[];stim=defaultdict(dict)
@@ -141,9 +168,10 @@ def experiment(m,net,ctrl,plant,snapshot,case,cfg):
             add(2210,res_ok=False)
             if test=='measure_back':add(2710,res_ok=True)
         if test=='sync_path':add(4100,sync_ok=False)
-        if test=='fire':add(2910,BF_COMMON=True)
-        if test=='stop':push(2920,'STOP_C',60)
-        if test=='drive_loss':add(2910,drive_loss=True);add(3150,drive_loss=False)
+        onset=reference+60 if reference is not None else 2920 if test=='stop' else 2910
+        if test=='fire':add(onset,BF_COMMON=True)
+        if test=='stop':push(onset,'STOP_C',60)
+        if test=='drive_loss':add(onset,drive_loss=True);add(onset+240,drive_loss=False)
         if test in ('fast_stuck','both_stuck','lost_watch'):locks.add(fast)
         if test in ('cb_stuck','both_stuck','lost_watch'):locks.add(tie)
         if test=='lost_watch':add(4550,WD_FEED=False)
@@ -239,7 +267,12 @@ def experiment(m,net,ctrl,plant,snapshot,case,cfg):
             if 'SYNC'in stimset:
                 stimset['SYNC']=stimset['SYNC'] and all(status['ports'][d['sync']]for d in plant['measurement'].values())
             diff=runtime.sample(now,stimset);_shadow=shadow.sample(now,stimset)
-            ensure(diff==_shadow,'Функции и контакты разошлись в замкнутом контуре')
+            if diff!=_shadow:
+                different=[k for k in sorted(m['logic']) if runtime.context.get(k)!=shadow.context.get(k)]
+                detail=', '.join(f'{k}={int(bool(runtime.context.get(k)))}/{int(bool(shadow.context.get(k)))}'
+                                 for k in different[:14])
+                raise ValueError(f'Функции и контакты разошлись в замкнутом контуре, '
+                                 f'{case.id}, {cfg.id}, {now} мс. Контакты/логика {detail or "фронты различаются"}')
             x=runtime.context
             for k,v in act.items():
                 delay=cfg.MAKE_MS if x[v]else cfg.OPEN_MS
@@ -277,8 +310,23 @@ def experiment(m,net,ctrl,plant,snapshot,case,cfg):
             timeline.intersection_update({t for t in timeline if now<t<=end})
             ensure(len(traces)<800,'Зацикливание на приводе временной модели')
     env.process(task());env.run()
-    return judge(case,cfg,traces,plant)
-def judge(case,cfg,traces,plant):
+    report=judge(case,cfg,traces,plant,early)
+    if early is not None:
+        report.update(trigger='before_start',reference_start=early,intervention=onset,
+                      counterpart=report['id']+'_ACTIVE')
+    if reference is not None:
+        exposure=report['pulse']
+        live=bool(len(exposure)==1 and exposure[0]['begin']==reference and
+                  exposure[0]['end'] is not None and exposure[0]['end']>=onset)
+        report.update(id=report['id']+suffix,title=report['title']+' · после начала',trigger='inside',
+                      reference_start=reference,intervention=onset)
+        gate='Отказ подан после начала непрерывной команды'
+        report['checkpoints'].append(dict(criterion=gate,passed=live))
+        if not live:
+            report['errors'].append(gate)
+            report['passed']=False
+    return report
+def judge(case,cfg,traces,plant,early=None):
     tests=[];test=case.TEST
     def add(criterion,truth):tests.append(dict(criterion=criterion,passed=bool(truth)))
     def at(t):return max((x for x in traces if x['t']<=t),key=lambda q:q['t'])
@@ -339,7 +387,9 @@ def judge(case,cfg,traces,plant):
             add('Начавшийся ход не считать доказательством длительности команды',not some('K') or bool(pulse) and pulse[0]['ms']>cfg.ACCEPT_MS)
             add('Запрет повторной команды',len(pulse)<=1 and not some('M3_CLOSE',3200))
             if test in ('neutral','feedback','measure_open','measure_back'):add('Нет команды M3 при недостоверном разрыве',not pulse)
-            if test in ('stop','fire','drive_loss'):add('Отмена начатого включения',bool(pulse) and pulse[0]['ms']<=cfg.ACCEPT_MS)
+            if test in ('stop','fire','drive_loss'):
+                if early is not None:add('Запрет до начала включения',not pulse)
+                else:add('Отмена начатого включения',bool(pulse) and pulse[0]['ms']<=cfg.ACCEPT_MS)
             result='предотвращено'
         else:
             add('Восстановлено питание по связи',at(3870)['K']and at(3870)['Qc']and at(3870)['A']and at(3870)['B'])

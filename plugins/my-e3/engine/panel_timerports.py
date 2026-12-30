@@ -37,12 +37,13 @@ def profile(q,style):
                        power_off_ms=max(500,ref['power_off_ms'] or 0),recovery='upper_bound',
                        input_min=40,reset_min=40,reference=FINDER+'#page=3',diagram=FINDER+'#page=6',
                        source='Finder 84.02 · V-2026 · с. 3, 6')
-    elif art=='H5CC-A' and code=='E':
+    elif art in ('H5CC-A','H5CC-AD','H5CC-AS','H5CC-ASD') and code in ('E','A-1'):
         w=q['limits'].get('min_ms')
-        ref.update(control='edge',on_restore='high',on_reset='high',recovery='minimum',
+        ref.update(control='edge' if code=='E' else 'on_delay',on_restore='high',on_reset='high',recovery='minimum',
             power_off_ms=max(500,ref['power_off_ms'] or 0),ready_ms=max(250,ref['ready_ms'] or 0),
             input_min=1 if w==1 else 20,setting_known=w in (1,20),reference=OMRON+'#page=5',
-            diagram=OMRON+'#page=22',source='Omron H5CC-A · L220-E1-3-4 · с. 5, 7, 22')
+            reset_min=1 if w==1 else 20,diagram=OMRON+('#page=22' if code=='E' else '#page=20'),
+            source='Omron '+art+' · L220-E1-3-4 · с. 5–7, 20, 22')
     ref['mismatch']=bool(ref['control']=='maintained' and style in ('hold','edge'))
     ref['guard']=bool(style in ('hold','edge') and 'high' in (ref['on_restore'],ref['on_reset']))
     return ref

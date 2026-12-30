@@ -177,11 +177,22 @@ def formal_index(it):
                 if kind=='inputs' and q.get('contact_resource'):
                     linked['resources.'+q['contact_resource']].add(target)
                 if kind=='inputs':
+                    if q.get('feedback_supply'):signals.add(q['feedback_supply'])
                     for origin in ('sensing','source'):
                         if q.get(origin):linked['duties.'+q[origin]].add(target)
+                if kind=='external':
+                    signals.update(q.get('receives',[]))
+                    for incoming in q.get('receives',[]):
+                        linked[target].add('inputs.'+incoming)
                 if kind=='duties':
+                    for key in ('breaker_resource','residual_resource','release_resource','regulator_resource','pair_resource','source_option'):
+                        if q.get(key):linked['resources.'+q[key]].add(target)
+                    if q.get('pair_resource') or q.get('source_option'):
+                        linked[target].update(('measures.BUFFER','measures.STORE_DESIGN'))
                     if q.get('drive_resource'):linked['resources.'+q['drive_resource']].add(target)
                     if q.get('service'):linked['duties.'+q['service']].add(target)
+                if kind=='resources' and q['category']=='switch_response':
+                    linked[target].add('duties.'+q['require']['duty'])
                 if kind=='measures'and q['category']in ('time_band','grading_case','ct_loop','pair_limit','fault_level'):
                     for role in ('SERVICE','UP','DOWN','DEVICE'):
                         if role in q['values']:
@@ -193,8 +204,13 @@ def formal_index(it):
                         linked[target].add(family+'.'+q['target'])
                 if kind == 'scenarios':
                     for field in q.get('field',[]):
-                        for f in ('live','jammed','welded','trip','start_open'):
+                        for f in ('live','jammed','welded','trip','start_open','open_manual','close_manual'):
                             for duty in field.get(f,[]):linked['duties.'+duty].add(target)
+                        for f in ('stuck_on','stuck_off'):
+                            signals.update(field.get(f,[]))
+                        for mod in it['modules']:
+                            for dep in mod.get('duties',[]):linked['duties.'+dep['id']].add(target)
+                            signals.update(mod.get('logic',{}))
                     for c in q['expect']:
                         signals.update(F.names(F.parse(c['expr'])))
                     for s in q['steps']:

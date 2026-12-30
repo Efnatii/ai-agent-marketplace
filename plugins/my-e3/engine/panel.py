@@ -100,7 +100,7 @@ def state(name,rev=None):
     ensure(it.get('profile')==PROFILE,'Проект не относится к профилю panel')
     dif=drift(it)
     return row,t,it,dif,digest([t,dif])
-def propose(name,parent,note,impact,logic=None,settings=None,parents=None,sensors=None):
+def propose(name,parent,note,impact,logic=None,settings=None,parents=None,sensors=None,design=None,preview=False):
     from .panel_rules import validate,policy
     _,_,it,dif,expected=state(name,parent)
     check=read(name)[1]
@@ -108,15 +108,22 @@ def propose(name,parent,note,impact,logic=None,settings=None,parents=None,sensor
     string(note,1400)
     if it.get('embedded'):
         from .panel_project import record_impact,revise_logic,write
-        ensure(parents is None and (logic or settings or sensors),'Выберите условия функции, входа или политику поиска')
+        ensure(parents is None and (logic or settings or sensors or design),'Выберите условия функции, входа или политику поиска')
         new=deepcopy(it)
+        if design is not None:
+            from .panel_design import revise
+            revise(new,design)
         if settings is not None:
             from .panel_search import configure
             configure(new,settings)
         revise_logic(it,new,logic or {},sensors)
         diff=record_impact(it,new,parent,note)
         ensure(it['settings']!=new['settings'] or it['modules']!=new['modules'] or it.get('regions')!=new.get('regions'),'Исходные условия не изменились')
+        if preview:
+            return dict(name=name,preview=True,parent=parent,impact=expected,affected=diff,
+                        review=[p['id'] for p in new.get('reviews',[])])
         return write(name,parent,new,note,affected=diff,review=[p['id'] for p in new.get('reviews',[])])
+    ensure(not preview and design is None,'Условия исполнения и проверка влияния доступны в автономном проекте')
     ensure(sensors is None,'Входную функцию уточняют в автономном файле')
     if it['kind']=='assembly':
         ensure(logic is None,'Измените формулу в модуле и повторно закрепите родителей')

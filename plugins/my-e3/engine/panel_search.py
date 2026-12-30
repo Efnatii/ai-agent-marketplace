@@ -21,6 +21,14 @@ def configure(it,settings):
     base=policy(it['settings'])
     focus=sorted(set(settings.get('focus',[])))
     if not focus:
+        if 'controls' in settings and type(settings['controls']) is dict:
+            # A list copied from an older revision can silently strip a
+            # required pickup relay. A different policy must be explicit.
+            for name,prior in base.get('controls',{}).items():
+                if prior.get('policy') not in (None,'direct'):
+                    replacement=settings['controls'].get(name)
+                    ensure(type(replacement) is dict and 'policy' in replacement,
+                           'Задайте явно политику контактных групп '+name+' · действует '+prior['policy'])
         candidate=policy({**base,**settings,'focus':[]})
         it['settings']=candidate
         if 'focus' in settings:

@@ -36,6 +36,13 @@ def validate(x):
         else:number(t,0 if k in ('GAP_MS','METER_VA','LOOP_OHM') else 1e-7,1e9)
     if role=='grading_case':
         ensure(v['MIN_A']<v['MAX_A'] and v['UP']!=v['DOWN'],'Задайте ненулевой интервал тока и два разных аппарата')
+    if role=='ct_loop' and 'ESTIMATE' in x.get('limits',{}):
+        lim=x['limits']
+        fields(lim,('ESTIMATE','MIN_VA','OBS_LOW_VA'),('STRESS_VA',))
+        ensure(lim['ESTIMATE'] is True,'Для расчётной петли укажите ESTIMATE=true')
+        number(lim['MIN_VA'],0,v['RATED_VA'])
+        number(lim['OBS_LOW_VA'],0,v['METER_VA']+v['SECONDARY_A']**2*v['LOOP_OHM'])
+        if 'STRESS_VA' in lim:number(lim['STRESS_VA'],0,1e9)
     if role!='time_band':return
     ensure(2<=len(x['band'])<=5000,'Укажите минимум две точки характеристики')
     last=0
@@ -164,11 +171,12 @@ def adjacent(m,net):
                 pairs[k].setdefault((profile,root),(witness,radial))
     rows=[]
     for (first,last),traces in sorted(pairs.items()):
+        from .panel_breaker import gaps
         a,z=parts[first],parts[last]
         ia=a.get('trip',a.get('amps'));iz=z.get('trip',z.get('amps'))
         delta=round(ia-iz,8) if None not in (ia,iz) else None
         rows.append(dict(upstream=a['label'],downstream=z['label'],first=first,last=last,
-                    source=a['service'],receiver=z['service'],i_up=ia,i_down=iz,delta=delta,
+                    source=a['service'],receiver=z['service'],i_up=ia,i_down=iz,delta=delta,settings_screen=gaps(a,z),
                     long_time_reserve=None if delta is None else delta>0,tests=[],accepted=None,
                     paths=[dict(profile=p,root=r,arcs=keys,radial=radial)for(p,r),(keys,radial) in traces.items()],
                     refs=sorted(set(a['refs']+z['refs']))))
@@ -203,6 +211,17 @@ def channels(m,net,tests,budget):
                 refs=sorted(set(row['refs']+sample['refs'])),
                 reason='Нет точного коэффициента ТТ' if match is None else 'Расхождение коэффициента ТТ' if not match
                     else 'Перегрузка вторичной цепи' if round(margin,9)<0 else 'Нагрузка в пределах заданной мощности')
+        lim=sample.get('limits',{})
+        if lim.get('ESTIMATE'):
+            within=lim['OBS_LOW_VA']>=lim['MIN_VA']
+            row.update(estimated=True,low_va=lim['OBS_LOW_VA'],minimum_va=lim['MIN_VA'],
+                       low_reserve_va=round(lim['OBS_LOW_VA']-lim['MIN_VA'],9),
+                       total_max_va=round(line_va+x['METER_VA'],9),physical_approval=False)
+            if not within:
+                row.update(passed=False,reason='Ниже заданной нижней границы нагрузки')
+            if 'STRESS_VA' in lim:
+                row.update(stress_va=lim['STRESS_VA'],stress_margin_va=round(x['RATED_VA']-lim['STRESS_VA'],9))
+            row['reason']='Расчёт при указанных условиях. '+row['reason']+'. Монтаж не измерен.'
     return list(chans.values())
 
 
@@ -272,6 +291,8 @@ def reading(q,data):
         attr='passed';extras=[]
         if not rows:missing=[q['service']+' · '+str(q['channel'])+' · '+q['expected']]
         scope='Нагрузка вторичной обмотки выбранного ТТ с учётом обоих проводников петли.'
+        if any(r.get('estimated') for r in rows):
+            scope+=' Расчётная граница. Требуется измерение действительной петли.'
     flags=[r.get(attr)for r in rows]
     result=False if False in flags else None if missing or not flags or None in flags else True
     return result,dict(rows=rows,field=attr,missing=missing,tests=extras,scope=scope)

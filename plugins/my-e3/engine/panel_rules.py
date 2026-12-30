@@ -62,7 +62,11 @@ def validate(m,reg):
         for s,q in data.items():
             sig(s)
             if section=='inputs':
-                fields(q,('title','kind','refs'),('source','unit','domain','default','state','sensing','observe','group','threshold','tolerance','contact_capacity','contact_resource','contact_policy','direction','inclusive','on_invalid','hysteresis','lower','upper','calibration'))
+                fields(q,('title','kind','refs'),('source','unit','domain','default','state','sensing','observe','group','threshold','tolerance','contact_capacity','contact_resource','contact_policy','direction','inclusive','on_invalid','hysteresis','lower','upper','calibration','indicator_phase','meter_phase','feedback_supply'))
+                if 'feedback_supply' in q:
+                    sig(q['feedback_supply'])
+                    ensure(q['kind']=='feedback' and q.get('contact_resource') and
+                           q.get('domain')=='DRY','Нужны отдельные сухие контакты обратной связи')
                 from .panel_pickup import validate as validate_pickup
                 validate_pickup(q,s)
                 if 'contact_resource' in q:
@@ -119,7 +123,8 @@ def validate(m,reg):
             string(q['title'],180);origin(q)
     for d in m.get('duties',[]):
         fields(d,('id','title','class','domain','zone','phase','refs'),
-            ('tag','poles','amps','trip','neutral','curve','rcd','rating','protection','reference','max_a','cos','factor','kw','va','speed','capacity','sizing','mode','load','demand','separate','fast','automatic','output','open','family','alarm','current_ratio','delay','earth','safety','cutoff','pickup','dropout','range','frequency','available','group','state','supply_v','conditional','role','auxiliary','service','demand_kind','kva','limits','selectivity','neutral_pct','voltage_ref','reserve','loss_w','efficiency','phases','reserve_ms','continuity','drive_resource','allowed_phases','thd_i','breaker_model','breaker_setup'))
+            ('tag','poles','amps','trip','neutral','curve','rcd','rating','protection','reference','max_a','cos','factor','kw','va','speed','capacity','sizing','mode','load','demand','separate','fast','automatic','output','open','family','alarm','current_ratio','delay','earth','safety','cutoff','pickup','dropout','range','frequency','available','group','state','supply_v','conditional','role','auxiliary','service','demand_kind','kva','limits','selectivity','neutral_pct','voltage_ref','reserve','loss_w','efficiency','phases','reserve_ms','continuity','drive_resource','allowed_phases','thd_i','breaker_model','breaker_setup',
+             'breaker_resource','residual_resource','release_resource','regulator_resource','pair_resource','source_option'))
         sig(d['id']);origin(d);string(d['title'],200)
         if 'breaker_model'in d or 'breaker_setup'in d:
             for key in ('breaker_model','breaker_setup'):
@@ -156,15 +161,20 @@ def validate(m,reg):
         validate_time(x)
         if 'open'in x:string(x['open'],450)
     for x in m.get('external',[]):
-        fields(x,('id','title','refs','direction','owner','medium','purpose','confirmed'),('expression','remote','exclusion','line','read_basis'))
+        fields(x,('id','title','refs','direction','owner','medium','purpose','confirmed'),('expression','remote','exclusion','line','read_basis','receives'))
         sig(x['id']);origin(x)
         ensure(x['direction'] in ('in','out','through','both','outside'),'Направление')
         ensure(type(x['confirmed'])is bool,'Статус стыка')
         if 'read_basis' in x:
             ensure(x['direction']=='through' and x.get('expression') and x['read_basis'] in x['refs'],
                    'Для чтения транзита укажите ссылку на основание местного канала')
+        if 'receives' in x:
+            data=tokens(x['receives'])
+            ensure(x['direction'] in ('in','both') and x.get('expression') and data and
+                   not x['confirmed'] and len(data)==len(set(data)),'Проверьте роль и состав сообщений')
+            for signal in data:sig(signal)
         for k,v in x.items():
-            if k not in ('refs','confirmed'):string(v,360)
+            if k not in ('refs','confirmed','receives'):string(v,360)
         if 'expression'in x:F.parse(x['expression'])
     for x in m.get('scenarios',[]):
         fields(x,('id','title','refs','steps','expect'),('duration','objective','field'))
@@ -178,7 +188,17 @@ def validate(m,reg):
         for k in tokens(x['check'],30):sig(k)
         if x['area']=='internal':ensure(x['check'],'Внутренняя функция без критерия')
     for x in m.get('resources',[]):
-        fields(x,('id','title','refs','category','require','source'),('limits','article','url','verified','behaviors','contact_sets','timing_interface'))
+        fields(x,('id','title','refs','category','require','source'),('limits','article','url','verified','behaviors','contact_sets','timing_interface','parallel'))
+        if 'parallel' in x:
+            parallel=x['parallel']
+            fields(parallel,('count','source','url','previous_a','charging_a'))
+            ensure(x['category']=='buffer_bank' and x.get('article') and
+                   type(parallel['count']) is int and 2<=parallel['count']<=8 and
+                   abs(parallel['count']*x['limits']['current']-parallel['charging_a'])<1e-8 and
+                   0<parallel['previous_a']<=parallel['charging_a'],'Ток или состав группы накопителей')
+            string(parallel['url'],520)
+            string(parallel['source'],360)
+            ensure(parallel['url'].startswith('https://'),'Укажите источник параллельной работы')
         from .panel_timerports import validate as interface
         interface(x)
         if 'contact_sets'in x:
@@ -191,8 +211,24 @@ def validate(m,reg):
         for k in ('article','url'):
             if k in x:string(x[k],520)
         if 'verified'in x:ensure(type(x['verified'])is bool,'Статус доказательства')
+        if x['category'] in ('breaker_setting','residual_switch'):
+            from .panel_breaker import validate
+            validate(x)
+            continue
+        if 'mount' in x['require']:
+            ensure(x['category']=='feedback' and x.get('contact_sets') and x.get('article') and x.get('url'),
+                   'Нужна карточка принадлежности выключателя')
+        if x['category']=='ac_conditioner':
+            fields(x['require'],('duty','ac','model'))
+            fields(x.get('limits',{}),('VA','watts','low_v','high_v','rated','tolerance','low_hz','high_hz'),
+                   ('bypass_min','bypass_max'))
+            for v in x['limits'].values():number(v,0,1e7)
+            continue
         for k in ('require','limits'):
             for f,v in x.get(k,{}).items():
+                if k=='require' and f=='mount':
+                    string(v,30)
+                    continue
                 ensure(f in ('nominal','rated','mv','ac','poles','min_poles','rated_amps','coil_v','low_v','high_v','make_ms','open_ms','continuous','frequency','min_ms','VA','pull_va','release_ms','groups','kind','dc','width','capacity','efficiency','watts','ms','ampacity','range','model','phase','duty','current','contacts','tolerance','peak_a','peak_ms','input_v','loss_v','blocking'),'Ограничение оборудования '+f)
                 if type(v)==str:string(v,170)
                 elif type(v)!=bool:number(v,-1000000,10000000)
@@ -278,7 +314,15 @@ def join(it, *, draft=False):
     g.add_nodes_from(sorted(names))
     from .panel_protection import coverage
     coverage(d,declared)
+    from .panel_output import configured
+    configured(d)
     for k,x in d['duties'].items():
+        if {'breaker_resource','residual_resource','release_resource'} & x.keys():
+            from .panel_breaker import selected
+            selected(x,d['resources'])
+        if 'regulator_resource'in x:
+            from .panel_condition import regulator
+            regulator(x,d['resources'])
         if 'drive_resource'in x:
             declared('drive_resource',k,{x['drive_resource']},set(d['resources']))
     for k,q in d['inputs'].items():
@@ -337,6 +381,14 @@ def join(it, *, draft=False):
                 used.update(F.names(F.parse(q['unless'])))
             if k=='properties' and 'cases' in q:
                 declared('cases',label,set(q['cases']),set(d['scenarios']))
+            if k=='external' and 'receives' in q:
+                members=set(q['receives'])
+                ensure(not members&used,'Вход связи не должен совпадать с получаемым сообщением')
+                for s in members|used:
+                    if s in d['inputs']:
+                        ensure(d['inputs'][s]['kind']=='telemetry','Укажите передаваемый статус '+s)
+                declared('telemetry',label,members|used,set(d['inputs']))
+                used.update(members)
             declared(k,label,used,names)
             if k=='external':
                 if q['direction'] in ('in','through','outside'):
@@ -363,6 +415,8 @@ def join(it, *, draft=False):
     if not draft:
         from .panel_acload import validate as check_ac
         check_ac(d)
+        from .panel_motion import plan as check_responses
+        check_responses(d)
         from .panel_operators import validate as controls
         controls(settings['controls'],d)
         for signal,allowed in settings['timers'].items():

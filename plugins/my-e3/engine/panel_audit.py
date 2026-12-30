@@ -191,8 +191,8 @@ def diagnostics(m,g):
        extra=all(z in d and d[z].get('rcd','NONE')=='NONE'for z in exclusions) and all(d.get(z,{}).get('rcd')=='B30'for z in ('SOCKET_I','SOCKET_II')),
        risk='Испытан идеальный порог нулевой последовательности. Исполнение и время отключения аппаратов не проверены.')
     keep('INSULATION','Контроль IT и вторичной цепи 12 В','insulated',g['insulated']+cases('ACK_LOW|ALARM_FAIL|ALARM_RETURN'),risk='Проверяются два независимых участка. Уставки и чувствительность требуют паспортов.')
-    keep('SUPPLY_RANGE','Прямое питание в заданных диапазонах','voltage_limits',[z['passes_range'] for z in g['voltage_limits']],
-         risk='Не все аппараты допускают крайние точки прямого питания. Необходима стабилизация. Устойчивость при искажениях отдельно.')
+    keep('SUPPLY_RANGE','Напряжение на входах аппаратов','voltage_limits',[z['passes_range'] for z in g['voltage_limits']],
+         risk='Нужны проверка аварийного обхода, потери питания и устойчивости при искажениях.')
     keep('BACKUP_ENERGY','Повторный подбор EPO по фактическим нагрузкам','backup_traces',
          [(v['lost']!=v['sufficient'])for v in g['backup_traces']],extra=g['battery_selection']['passed'],risk='Требуется испытать доступную энергию в конце срока службы и пуск после полного разряда.')
     keep('AGM_ENERGY','Выход внешнего ИБП и автономия по току одного канала','battery',1,extra=g['battery']['fits'],risk='Внешние блоки АКБ, реальная кривая, температура и время восстановления заряда открыты.')
@@ -210,7 +210,7 @@ def diagnostics(m,g):
     keep('NO_EXTRAS','Граница управления климатом и внешним ИБП','external',
          [q['kind'] not in ('plc','external_control','ups_internal') and q['service']in d for q in dev],extra=not any(q['receiver']in('DIRECT_HVAC','AIR_DENY','DIRECT_FIRE')for q in g['actions']))
     keep('CLIMATE_BOUND','Защита и условия подключения климата','sized_peaks',
-        [t['limit']==d['CLIMATE']['amps']for t in g['sized_peaks']if t['branch']==d['CLIMATE']['tag']],
+        [t['limit']==d['CLIMATE'].get('trip',d['CLIMATE']['amps'])for t in g['sized_peaks']if t['branch']==d['CLIMATE']['tag']],
         extra=em['DIRECT_HVAC']['direction']=='outside'and em['AIR_DENY']['direction']=='outside',risk='ГЧ и чувствительность к предельным токам показаны раздельно. Паспортные токи наружных и внутренних блоков нужны.')
     keep('FIRE_SCOPE','Независимые функции СПС, газа и диагностики','properties',
        [k in signals for k in ('BF_COMMON','BF_FAULT','BF_FIRE','BF_GAS','BF_LINE')]+bench('fire'),

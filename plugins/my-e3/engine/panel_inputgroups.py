@@ -16,8 +16,17 @@ def slots_from(card):
             string(pin,40)
             ensure(pin==pin.strip()and pin not in seen,'Повтор или пробел в выводе '+pin)
             seen.add(pin)
-        rows.append(dict(kind='co'if 'nc'in z and 'no'in z else 'nc' if 'nc'in z else 'no',
-                         number=i,pins=[z['common'],z.get('nc'),z.get('no')]))
+        nc,no=z.get('nc'),z.get('no')
+        # A position auxiliary follows the main switch. The logical OPEN
+        # observation is active on its NC side, with unchanged factory labels.
+        requirement=card.get('require',{})
+        if (card['category']=='feedback' and (
+                ('mount' in requirement and requirement.get('kind')=='open') or
+                (requirement.get('kind') in ('main_open','reserve_open') and
+                 requirement.get('model')==card.get('article') and 'model' in requirement))):
+            nc,no=no,nc
+        rows.append(dict(kind='co'if nc and no else 'nc' if nc else 'no',
+                         number=i,pins=[z['common'],nc,no]))
     return rows
 
 
@@ -29,6 +38,37 @@ def check_card(card):
         q=card.get(table,{})
         if 'groups'in q:ensure(q['groups']==len(mapped),'Количество групп в карточке '+card['id'])
     if card.get('verified'):ensure(card.get('article') and card.get('source'),'Нет исполнения контактной группы')
+
+
+def auxiliaries(model,owners):
+    """Recheck the *selected* parent plus the mechanical position of every kit.
+    Two isolated groups in one accessory may share its part number, never a pin.
+    """
+    fitted={}
+    for name,q in model['inputs'].items():
+        card=model['resources'].get(q.get('contact_resource'),{})
+        r=card.get('require',{})
+        if 'mount' not in r:continue
+        fields(r,('mount','model','kind','duty','groups'))
+        ensure(card['category']=='feedback' and q['kind']=='feedback' and card.get('article') and card.get('url')
+               and q.get('observe')==r['kind'] and r['kind'] in ('closed','open','tripped')
+               and r['duty']==q.get('sensing') and type(r['groups'])is int
+               and r['groups']==len(card['contact_sets']), 'Роль обратной связи не соответствует аппарату '+name)
+        d=owners.get(r['duty']+'.CB')
+        ensure(d and d.get('candidate')==r['model'],'Изменился выключатель для '+name)
+        pos=r['mount']
+        string(pos,30)
+        ensure(pos.strip()==pos,'Уточните место принадлежности '+name)
+        key=(d['id'],pos)
+        pins={s for item in card['contact_sets']for s in item.values()}
+        part=fitted.setdefault(key,dict(mount=pos,article=card['article'],pins=[],signals=[],roles=[]))
+        ensure(part['article']==card['article'] and not set(part['pins']) & pins and
+               r['kind'] not in part['roles'],'Конфликт принадлежности или повтор вывода '+name)
+        part['pins'].extend(sorted(pins))
+        part['signals'].append(name)
+        part['roles'].append(r['kind'])
+    for (key,mount),group in sorted(fitted.items()):
+        owners[key].setdefault('auxiliaries',[]).append(group)
 
 
 def drive_boundary(model,items):
@@ -86,13 +126,23 @@ def description(m,signal,q,items):
 def allocate(m,spec,items,origin):
     free=list(spec['slots'])
     target=spec['actuator']
+    source=m.get('inputs',{}).get(spec.get('signal'),{})
+    def upstream(leg,q):
+        # The lamp showing a live incomer must already work before any
+        # control relay has picked up. Reserve a direct contact on its own
+        # measured feeder, never on a neighboring or unprotected circuit.
+        if source.get('observe')!='supply_quality' or q.get('role')!='indicator':return False
+        feed=m['inputs'].get(leg['supply'],{})
+        tap=m.get('duties',{}).get(feed.get('source'),{})
+        return (tap.get('class')=='premeasure' and tap.get('service') and
+                tap['service']==source.get('sensing'))
     def priority(leg):
         q=m['logic'].get(leg['load'],{})
         direct=bool(target) and q.get('target')==target and (
             (q['role'],leg['kind']) in (('trip','no'),('permit','nc')))
         # Preserve the common movable part, and prefer the local release over
         # remote indication. Break ties using stable function and group IDs.
-        return (not direct,leg['kind']!='co',q.get('role')!='interlock',
+        return (not direct,not upstream(leg,q),leg['kind']!='co',q.get('role')!='interlock',
                 leg['supply']!=origin,leg['load'],leg['pack'])
     def take(kind):
         z=min((x for x in free if x['kind'] in (kind,'co')),

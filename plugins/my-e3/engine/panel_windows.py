@@ -104,6 +104,8 @@ def event_windows(model,data):
 def _sample(cell,limit,include_lag):
     d=cell['device']
     ms=d['nominal']+limit*(d['tolerance']+(d['additional'] if include_lag else 0))
+    if d.get('buffer'):
+        ms+=limit*d['buffer']['make_ms' if limit<0 else 'open_ms']
     ensure(ms>0,'Отрицательное время срабатывания за пределом модели')
     return round(ms,6)
 

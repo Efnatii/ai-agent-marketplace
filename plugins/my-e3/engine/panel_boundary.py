@@ -24,6 +24,8 @@ def inspect(model,data):
             observations[event['receiver'] if 'receiver' in event else event['target']].add(case['id'])
     indications=defaultdict(list)
     for ref,x in model['external'].items():
+        for s in x.get('receives',[]):
+            indications[s].append(ref)
         if x.get('expression'):
             for s in F.names(parse(x['expression'])):
                 indications[s].append(ref)
@@ -32,6 +34,7 @@ def inspect(model,data):
     for name,q in sorted(model['external'].items()):
         direction=q['direction']
         names=set(F.names(parse(q['expression']))) if q.get('expression') else set()
+        names.update(q.get('receives',[]))
         incoming=sorted(names & model['inputs'].keys())
         local=sorted(names & model['logic'].keys())
         drivers=sorted(calls[name])

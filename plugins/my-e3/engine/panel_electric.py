@@ -45,6 +45,7 @@ class Power:
         self.m=m;data=inputs(m)
         self.p=data['AC_LINE'];self.air=data['AIR_LOAD'];self.e=data['BUFFER'];self.u=data['UPS_UNIT']
         self.keys=data['LOAD_NAMES'];self.data=data
+        self.conditioner_idle_w=sum(d.get('idle_w',0) for d in b['devices'] if d['kind']=='stabilizer')
         self.d=m['duties'];self.hvac=[(f,z)for f,z in product(values(m,'duty'),values(m,'climate'))]
         self.grids=values(m,'grid');self.profiles=values(m,'panel');self.rate=values(m,'charge')
         self.spec=list(product(self.grids,self.profiles,self.rate))
@@ -94,6 +95,7 @@ class Power:
             d=self.load(name)
             x.add('L1',r.IT_W if name=='UPC'else 1000*d['kw'],d['factor'],h)
         x.add('L1',self.u.SENSE_W,.7,.3)
+        if self.conditioner_idle_w:x.add('L1',self.conditioner_idle_w,.9,.2)
         return x
     def distributive(self,t,c,r,amps,portion,extra=None):
         extra=extra or {}
