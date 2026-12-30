@@ -67,8 +67,11 @@ function installEvidence(){
  for(const x of tabs){
    if(x[0]==='logic')x[1]='Формулы';
    if(x[0]==='decision')x[1]='Подбор';
-   if(x[0]==='inputs')x[1]='Граница';
-   if(x[0]==='clock')x[1]='Времена';
+   if(x[0]==='inputs')x[1]='Внешние сигналы';
+   if(x[0]==='physical')x[1]='Уставки';
+   if(x[0]==='protect')x[1]='Проверка защит';
+   if(x[0]==='findings')x[1]='Отклонения';
+   if(x[0]==='clock')x[1]='Выдержки';
  }
  tabs.sort((a,b)=>order.indexOf(a[0])-order.indexOf(b[0]));
  Object.assign(sel,{schedule:'order',progress:'modules',operation:'base',ownership:'common',joins:'all',catalogue:M.criteria.length&&hasSection('contract_results')?'matrix':M.criteria.length?'criteria':'basis',branch:'plot',journal:'decisions'});
@@ -78,10 +81,9 @@ function installEvidence(){
 function drawNav(){
  const n=$('nav'),s=n.scrollLeft;
  n.innerHTML='<button id="allviews" '+a('views','')+'title="Все виды" aria-label="Все виды"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 2h5v5H1zM10 2h5v5h-5zM1 10h5v5H1zM10 10h5v5h-5z"/></svg></button>'+
- tabs.map(([k,name])=>'<button '+a('tab',k)+'class="'+(k===tab?'on':'')+'" aria-current="'+(k===tab?'true':'false')+'">'+(nativeTabs.has(k)?ic(nativeTabs.get(k)):k in titles?ic(titles[k]):edgeIcon)+esc(name)+'</button>').join('');
+ tabs.map(([k,name])=>'<button '+a('tab',k)+'class="'+(k===tab?'on':'')+'" aria-current="'+(k===tab?'true':'false')+'">'+viewIcon(k)+esc(name)+'</button>').join('');
  n.scrollLeft=s;
- const on=n.querySelector('button.on');
- if(on){const x=on.offsetLeft;if(x<s+42)n.scrollLeft=x-50;else if(x+on.offsetWidth>s+n.clientWidth)n.scrollLeft=x+on.offsetWidth-n.clientWidth+6}
+ revealView()
 }
 function allBoards(){
  const sections=[['Схема',['flow','power','control','parts','inputs']],['Выбор и расчёт',['branch','decision','balance','operation','current','protect','physical','battery','inrush']],['Поведение',['schedule','memory','availability','pickup','state','trace','clock','joins','ownership']],['Подтверждение',['progress','findings','catalogue','logic','sources','journal','alarms']]];
@@ -118,7 +120,7 @@ const criterionUse={condition:'Требуется',diagnostic:'Диагност�
 function rememberCriterion(mode,k){
  if(tab!=='catalogue')return;
  const path='#catalogue/'+mode+'/'+encodeURIComponent(k);
- const selected=[...$('work').querySelectorAll('tr[data-k]')].find(x=>x.dataset.k===k);
+ const selected=[...$('work').querySelectorAll('tr[data-k],.resultCell[data-k]')].find(x=>x.dataset.k===k);
  if(selected){selected.setAttribute('aria-current','true');selected.scrollIntoView({block:'nearest',inline:'nearest'})}
  $('detail').dataset.criterion=path;
  if(location.hash!==path)try{history.replaceState(null,'',path)}catch{}
@@ -128,24 +130,28 @@ function openBasis(k){
  const related=(D.contract_results||[]).filter(x=>x.kind==='function_trace'&&x.ref!==k&&x.result?.origin===k&&!x.retired);
  const staged=uniq([...M.decisions,...M.reviews].filter(x=>x.target===k||x.refs?.includes(k)));
  const form=(p.links?.logic||[]).filter(x=>D.logic?.[x]);
- const td=tests.map(x=>{
+ const order=t=>t.retired?3:t.passed===false?0:t.passed==null?1:2;
+ const td=[...tests].sort((a,b)=>order(a)-order(b)).map(x=>{
   const spec=M.contracts.find(c=>c.id===x.id);
   const detail=tests.some(t=>t.title===x.title&&t.id!==x.id)?(spec?.case||spec?.cases?.join(' · ')||x.id):'';
-  return tr([str(x.title)+(detail?'<br>'+sub(detail):''),x.retired?pill('История'):test(x.passed),str(x.use==='diagnostic'?'Опыт':'Условие')],'named',x.id)
+  const kind=x.use==='diagnostic'?'Диагностика':'Условие';
+  return tr([str(x.title)+'<br>'+sub([kind,detail].filter(Boolean).join(' · ')),modelGrade(x.passed,x.retired)],'named',x.id)
  });
- side(k,div(emphasis(q?.text||q?.title||k,tests.map(x=>x.quote)),'excerpt')+sub([q?.source||M.source.edition,q?.row?'Строка '+q.row:null,q?.locator].filter(Boolean).join(' · '))+
-   statusNote(k)+(p.stage?sub('Связь с моделью · '+p.stage):'')+
-   (p.source_checked?pill('Подлинник сверен при импорте','info'):pill('По записи проекта'))+
+ const quotation=div(emphasis(q?.text||q?.title||k,tests.map(x=>x.quote)),'excerpt');
+ const origin=sub([q?.source||M.source.edition,q?.row?'Строка '+q.row:null,q?.locator].filter(Boolean).join(' · '));
+ side(k,quotation+statusNote(k)+firstCheck(tests)+
+   (td.length?split('Проверки',table(['Проверка','Итог'],td,'criterionEvidence')):'')+
+   split('Источник',origin)+(p.stage?div(sub('Связь с моделью · '+p.stage),'evrow'):'')+
+   (p.source_checked?pill('Источник сверен при импорте','info'):pill('Запись проекта'))+
    (p.amendment?.text?split('Текущая редакция',div(emphasis(p.amendment.text,tests.map(x=>x.quote)),'excerpt')):'')+
    (p.amendment?.notes||[]).map(z=>split(z.scope,div(esc(z.text),'excerpt'))).join('')+
    (p.lead?split('Ведущее основание',chip(p.lead,'basis',p.lead)+sub('  Проверяется отдельно')):'')+
    (tests.length===1&&!tests[0].retired?explainMeasurement(tests[0]):'')+
-   (td.length?split('Именные проверки',table(['Условие','Итог','Роль'],td)):'')+
-   (related.length?split('Сверки функций',sub('Дополнительная диагностика. В число прямых проверок пункта не входит.')+
-     table(['Функция и наблюдение','Итог'],related.map(t=>tr([str(t.title),test(t.passed)],'named',t.id)))):'')+
+   (related.length?split('Сверки функций',sub('Эти результаты не входят в итог по пункту.')+
+     table(['Функция и наблюдение','Итог'],related.map(t=>tr([str(t.title),modelGrade(t.passed)],'named',t.id)))):'')+
    rows('Решения',staged,x=>raw(x,x.title||x.id))+
    (form.length?split('Формальные функции',linksFor(form)):'')+
-   rows('Связанные наблюдения',p.direct||[],z=>div((z.section==='scenarios'?chip(z.id,'quickCase',z.id):mono(z.id))+' '+test(z.passed),'evrow'))+
+   (p.direct?.length?'<details><summary>Связанные наблюдения · '+p.direct.length+'</summary>'+p.direct.map(z=>div((z.section==='scenarios'?chip(z.id,'quickCase',z.id):mono(z.id))+' '+modelGrade(z.passed),'evrow')).join('')+'</details>':'')+
    rows('Остаётся',p.remaining||[],x=>div(esc(x),'evrow'))+raw(q,'Запись источника')+raw(p,'Все привязки'))
  if(q)rememberCriterion(M.criteria.some(a=>a.id===k)?'criteria':'basis',k)
 }
@@ -156,12 +162,14 @@ function showContract(k){
  const q=src[x.ref];
  const result=t?.result||{};
  const problems=t?.kind==='loss'?[]:result.experiments||[];
- side(k,heading(x.title,3)+chip(x.ref,'basis',x.ref)+div(emphasis(q?.text||x.quote,[x.quote]),'excerpt')+
-     format({'Назначение':criterionUse[x.use],'Статус':t?.retired?'Отменён':t?.passed===true?'Выполнено в модели':t?.passed===false?'Расхождение':'Не проверено'})+
+ side(k,heading(x.title,3)+div(chip(x.ref,'basis',x.ref)+modelGrade(t?.passed,t?.retired),'measureCard')+
+     (t&&!t.retired&&t.passed===false?div(esc(mismatchCaption(t)),'observed failReason'):'')+
      (t&&!t.retired?clauseMeasurement(t,x)+clauseSignals(x,t):'')+
-     rows('Воспроизведение',problems,y=>div((y.observation?.case?chip(y.observation.case,'quickCase',y.observation.case):'')+mono(y.owner)+' '+test(y.passed)+raw(y,'Условия опыта'),'evrow'))+
+     split('Основание',div(emphasis(q?.text||x.quote,[x.quote]),'excerpt'))+
+     format({'Вид проверки':criterionUse[x.use]})+
+     rows('Сценарии',problems,y=>div((y.observation?.case?chip(y.observation.case,'quickCase',y.observation.case):'')+mono(y.owner)+' '+modelGrade(y.passed)+raw(y,'Условия сценария'),'evrow'))+
      (result.worst&&existsTab('operation')?btn('Открыть режимы','tab','operation'):'')+
-     raw(x,'Постановка проверки')+raw(t?.result,'Фактический результат'))
+     raw(x,'Условия проверки')+raw(t?.result,'Результат модели'))
  rememberCriterion('tests',k)
  $('detail').dataset.testId=k
 }
@@ -200,21 +208,23 @@ function scopeBoard(){
 }
 function criteriaBoard(){
  const mode=sel.catalogue,applied=D.contract_results||M.contracts||[];
- setbar(choices([...(M.criteria.length&&hasSection('contract_results')?[['matrix','Обзор']]:[]),['criteria','Критерии · '+M.criteria.length],['basis',M.source.edition||'Основания'],['scope','Сверка'],['tests','Именные · '+applied.length]])+spacer+inp('Основание, цитата, ID'));
+ const criterionIDs=new Set(M.criteria.map(c=>c.id));
+ const other=M.criteria.length?applied.filter(x=>!criterionIDs.has(x.ref)):[],tests=mode==='other'?other:applied;
+ setbar(choices([...(M.criteria.length&&hasSection('contract_results')?[['matrix','Результаты']]:[]),['criteria','Исходный текст · '+M.criteria.length],['basis',M.source.edition||'Основания'],['scope','Сверка'],['tests','Все проверки · '+applied.length],...(other.length?[['other','По другим основаниям · '+other.length]]:[])])+spacer+inp('Основание, цитата, ID'));
  if(mode==='scope')return scopeBoard();
  if(mode==='matrix')return matrixBoard(applied);
  if(opts.criterionLink){
-   const list=mode==='tests'?applied:mode==='criteria'?M.criteria:M.records;
+   const list=(mode==='tests'||mode==='other')?tests:mode==='criteria'?M.criteria:M.records;
    const position=list.findIndex(x=>x.id===opts.criterionLink.key);
-   if(position>=0)pg=Math.floor(position/(mode==='tests'?90:55))
+   if(position>=0)pg=Math.floor(position/(mode==='tests'||mode==='other'?90:55))
  }
- if(mode==='tests')return sheet(page(applied.filter(x=>match(x)),['Основание','Цитата','Проверка','Роль','Итог'],x=>tr([mono(x.ref),str(x.quote),str(x.title),div(str(criterionUse[x.use]),'roleLabel'),x.retired?pill('История'):test(x.passed)],'named',x.id)),'Откройте результат для перехода к дословной цитате');
+ if(mode==='tests'||mode==='other')return sheet(page(tests.filter(x=>match(x)),['Основание','Цитата','Проверка','Роль','Итог'],x=>tr([mono(x.ref),str(x.quote),str(x.title),div(str(criterionUse[x.use]),'roleLabel'),modelGrade(x.passed,x.retired)],'named',x.id)),'Выберите проверку. Справа откроются результат модели и исходный текст.');
  const data=mode==='criteria'?M.criteria:M.records;
  const sourceRow=q=>M.proof?.[q.id]||{};
  const active=data.filter(x=>sourceRow(x).active!==false);
  const named=active.filter(x=>applied.some(t=>t.ref===x.id&&!t.retired));
  const seen=active.filter(x=>sourceRow(x).direct?.some(t=>t.observed));
- const summary=stats([['Всего',data.length],['Связаны с опытом',seen.length],['С именной проверкой',named.length],['Отменено',data.length-active.length]]);
+ const summary=stats([['Всего',data.length],['Есть наблюдение',seen.length],['Есть проверка',named.length],['Отменено',data.length-active.length]]);
  sheet(summary+page(data.filter(x=>match(x)),['ID','Требование','Основание оценки','Функций','Критерии проверки'],x=>{
   const p=sourceRow(x),cl=applied.filter(t=>t.ref===x.id&&!t.retired);
   return tr([mono(x.id)+(x.row?'<br>'+sub('№ '+x.row):''),str(clipped(x.text.replace(/\\/g,'').split('\n')[0],150)),pill(p.stage||'Без расчёта',p.level==='contract'?'info':p.level==='linked'?'plain':'alert'),num(p.links?.logic?.length||0),cl.length?cl.map(t=>pill(t.id,t.passed===true?'good':t.passed===false?'bad':'alert')).join(' '):sub('Не задан')],'basis',x.id)
@@ -243,8 +253,8 @@ function branchColour(status){
 function branchOutcome(x) {
  const base=branchName[x.status]||x.status;
  const selected=x.status==='selected';
- if(x.input_check==='conflict')return [selected?'Выбрано · × Вход':'× Вход','r','bad'];
- if(x.input_check==='unknown'&&x.status!=='rejected')return [base+' · ?','warn','alert'];
+ if(x.input_check==='conflict')return [selected?'Выбран · вход несовместим':'Вход несовместим','r','bad'];
+ if(x.input_check==='unknown'&&x.status!=='rejected')return [base+' · вход не проверен','warn','alert'];
  return [base,branchColour(x.status),selected?'good':x.status==='missing'?'alert':'plain']
 }
 function branchBoard(){
@@ -256,11 +266,11 @@ function branchBoard(){
   const rows=tree.filter(x=>(!opts.stageFilter||opts.stageFilter==='*'||x.stage===opts.stageFilter)&&match(x));
   return sheet(page(rows,['Проход','Участок','Ветвей','Результат','Исключено','Нет данных'],q=>{
     const picked=q.branches.filter(v=>['selected','current'].includes(v.status));
-    return tr([str(stageName[q.stage]||q.stage),mono(q.key),num(q.branches.length),picked.length?picked.map(x=>pill(x.name+(x.input_check==='conflict'?' · × Вход':x.input_check==='unknown'?' · ?':''),branchOutcome(x)[2])).join(' '):sub(q.branches[0]?.reason||'Нет выбора'),num(q.branches.filter(b=>b.status==='rejected').length),num(q.missing)],'limb',q.id)
-  }),'Выберите участок. Ветви относятся к локальным решениям. Они не равны числу полных сборок.')
+    return tr([str(stageName[q.stage]||q.stage),mono(q.key),num(q.branches.length),picked.length?picked.map(x=>pill(x.name+(x.input_check==='conflict'?' · вход несовместим':x.input_check==='unknown'?' · вход не проверен':''),branchOutcome(x)[2])).join(' '):sub(q.branches[0]?.reason||'Нет выбора'),num(q.branches.filter(b=>b.status==='rejected').length),num(q.missing)],'limb',q.id)
+  }),'Каждая ветвь описывает вариант для одного участка. Выберите участок.')
  }
  const candidates=uniq(tree.flatMap(t=>t.targets));
- const pick=candidates.includes(opts.target)?opts.target:candidates.includes(chosen)?chosen:candidates[0]||'';
+ const pick=candidates.includes(opts.target)?opts.target:candidates.includes(opts.signal)?opts.signal:candidates.includes(chosen)?chosen:candidates[0]||'';
  opts.target=pick;
  const connected=tree.filter(x=>x.targets.includes(pick)||!x.targets.length&&x.id===opts.limb);
  const current=connected.find(v=>v.id===opts.limb)||connected.find(x=>x.stage==='time')||connected[0]||tree[0];
@@ -275,38 +285,52 @@ function branchBoard(){
     (peers.length>1?combo('limb',peers.map(q=>[q.id,q.key]),current.id,'Конкретное решение'):'')+spacer+
     (pages>1?btn('‹','twig',Math.max(0,opts.twig-1))+sub((opts.twig+1)+' / '+pages)+btn('›','twig',Math.min(pages-1,opts.twig+1)):'')+
     (D.logic[pick]?btn('Функция','centerFn',pick):''));
- const H=Math.max(490,shown.length*85+84,groupNames.length*102+96),cy=H/2+14;
- let s=txt(16,29,'ОБЪЕКТ','zone','start')+txt(362,29,'УЗЛЫ ВЫБОРА   '+connected.length,'zone','start')+
-   txt(764,29,clipped(stageName[current.stage]||current.stage,18).toUpperCase()+'   /   '+clipped(current.key,36),'zone','start')+
-   txt(1222,29,list.length+' ветв.','caption','end');
- let views='';
+ const H=Math.max(460,shown.length*86+88,groupNames.length*96+98),cy=H/2+20;
+ const rootX=24,bar=303,stepX=352,stepEnd=629,trunk=684,leaf=738,end=1250;
+ let wires='',highlight='',views='';
+ const trunkPath=(d,active)=>{
+   wires+=path(d,'stream pale');
+   if(active)highlight+=path(d,'stream picked')
+ };
+ let s=txt(rootX,31,D.logic[pick]?'ФУНКЦИЯ':'ОБЪЕКТ','zone','start')+txt(stepX,31,'ЭТАПЫ ВЫБОРА','zone','start')+
+   txt(leaf,31,(stageName[current.stage]||current.stage).toUpperCase(),'zone','start')+
+   txt(end,31,'Ветвей  '+list.length,'small','end')+ln(rootX,48,end,48,'thin');
+ const stepAt=i=>cy+(i-(groupNames.length-1)/2)*96;
+ const leafAt=j=>cy+(j-(shown.length-1)/2)*86;
+ const tip=(x,y,hot)=>dot(x,y,hot?3.8:2.7,hot?'var(--accent)':'var(--snap)');
  groupNames.forEach((kind,i)=>{
-  const y=cy+(i-(groupNames.length-1)/2)*102;
-  const related=connected.filter(x=>x.stage===kind),active=kind===current.stage;
-  s+=path('M268 '+cy+'H310V'+y+'H362','stream'+(active?' picked':''));
-  const stage=active?current:related[0],selected=stage.branches.find(x=>['selected','current'].includes(x.status));
-  const subline=related.length>1&&!active?related.length+' узлов · '+related.reduce((n,q)=>n+q.branches.length,0)+' ветвей':clipped(stage.key,34);
-  views+=group('limb',rect(362,y-38,292,76,active?'node act chosen':'node')+txt(378,y-14,stageName[kind]||kind,'title','start')+txt(378,y+5,subline,'tech','start')+
-    txt(378,y+24,related.length>1&&!active?'Выбрать узел':selected?clipped(selected.name,34):'Нет выбора',active?'blue':'caption','start'),stage.id,stage.key);
-  if(!active)return;
-  shown.forEach((item,j)=>{
-    const sy=cy+(j-(shown.length-1)/2)*85;
-    const yes=item.status==='selected'||item.status==='current';
-    s+=path('M654 '+y+'H709V'+sy+'H764','stream'+(yes?' picked':''));
-    const descr=branchDetail(item);
-    const [status,colour]=branchOutcome(item);
-    const block=rect(764,sy-35,458,70,yes?'node chosen':'node')+
-      txt(778,sy-12,clipped(item.name,item.input_check?27:33),'tech','start')+txt(1206,sy-12,status,colour,'end')+
-      txt(778,sy+7,clipped(descr||titleReason(item.reason),57),yes?'blue':'caption','start')+
-      txt(778,sy+24,clipped(descr?titleReason(item.reason):stage.scope||'',60),item.input_check==='conflict'?'r':'caption','start');
-    views+=group('branchInfo',block,item.i,item.name+' · '+item.reason)
-  })
+   const y=stepAt(i);
+   const related=connected.filter(x=>x.stage===kind),active=kind===current.stage;
+   trunkPath('M255 '+cy+'H'+bar+'V'+y+'H'+stepX,active);
+   const stage=active?current:related[0],selected=stage.branches.find(x=>['selected','current'].includes(x.status));
+   const many=related.length>1&&!active,explain=many?'Решений  '+related.length+'   ·   Ветвей  '+related.reduce((n,q)=>n+q.branches.length,0):stage.key;
+   const subtitle=many?'Выбрать решение':selected?selected.name:'Вариант не выбран';
+   const box=rect(stepX-3,y-36,stepEnd-stepX+6,72,'hotzone',0)+
+     (active?rect(stepX,y-34,stepEnd-stepX,68,'selectedStep',0):'');
+   views+=group('limb',box+tip(stepX,y,active)+txt(stepX+15,y-13,stageName[kind]||kind,active?'title blue':'title','start')+
+    txt(stepX+15,y+7,clipped(explain,30),'tech','start')+txt(stepX+15,y+25,clipped(subtitle,33),'caption','start'),stage.id,stage.key+' · '+subtitle);
+   if(!active)return;
+   shown.forEach((item,j)=>{
+     const sy=leafAt(j),yes=item.status==='selected'||item.status==='current';
+     trunkPath('M'+stepEnd+' '+y+'H'+trunk+'V'+sy+'H'+leaf,yes);
+     const descr=branchDetail(item),[status,colour]=branchOutcome(item);
+     const title=clipped(item.name,Math.max(18,Math.floor((end-leaf-52-draftTextWidth(status,'13px',false))/8.3)));
+     const second=descr||titleReason(item.reason),third=descr?titleReason(item.reason):stage.scope||'';
+     const block=rect(leaf,sy-35,end-leaf+4,71,'hotzone',0)+tip(leaf,sy,yes)+
+       txt(leaf+15,sy-13,title,yes?'tech blue':'tech','start')+txt(end,sy-13,status,colour,'end')+
+       txt(leaf+15,sy+7,clipped(second,62),yes?'blue':'caption','start')+
+       txt(leaf+15,sy+25,clipped(third,64),item.input_check==='conflict'?'r':'caption','start')+
+       (j+1<shown.length?ln(leaf+15,sy+40,end,sy+40,'thin'):'');
+     views+=group('branchInfo',block,item.i,item.name+' · '+item.reason)
+   })
  });
  const baseName=names[pick]?.title||DUTY[pick]?.title||M.name;
- s+=views+group(D.logic[pick]?'showFn':DUTY[pick]?'duty':'branchRoot',rect(16,cy-50,252,100,'node act')+
-   txt(32,cy-23,clipped(pick||current.key,26),'tech','start')+txt(32,cy+2,clipped(baseName,31),'caption','start')+
-   txt(32,cy+29,'Этапов '+groupNames.length+'   ·   Ветвей '+connected.reduce((a,b)=>a+b.branches.length,0),'blue','start'),pick,baseName);
- draw(1240,H,s,'Выберите проход, затем ветвь для причины выбора. Общие аппараты могут участвовать в нескольких функциях.')
+ const source=rect(rootX-2,cy-49,234,98,'hotzone',0)+txt(rootX,cy-23,clipped(pick||current.key,26),'tech blue','start')+
+   txt(rootX,cy+1,clipped(baseName,31),'caption','start')+
+   txt(rootX,cy+26,'Решений  '+connected.length+'   ·   Ветвей  '+connected.reduce((a,b)=>a+b.branches.length,0),'small','start')+tip(255,cy,true);
+ s+=wires+highlight+views+group(D.logic[pick]?'showFn':DUTY[pick]?'duty':'branchRoot',source,pick,baseName);
+ draw(end+24,H,s,'Выберите этап. Затем выберите ветвь, чтобы увидеть причину решения.');
+ viewLegend([['selected','Выбранный путь'],['inactive','Другие ветви']])
 }
 function branchDetail(x){
  if(x.formula)return word(x.formula);
@@ -458,14 +482,25 @@ function progressBoard(){
  setbar(controls+
    (p==='modules'||showMemory?'':combo('focusModule',[['*','Все модули'],...summary.map(x=>[x.module,x.module])],byModule,'Модуль'))+spacer+inp('Функция, причина, ID'));
  if(showMemory)return memoryTable(p);
- const top=stats([['Всего функций',all.length],['Различающий опыт',all.filter(x=>Object.keys(x.checks).length).length],['Оба уровня',all.filter(x=>Object.keys(x.checks).length===2).length],['Действие и связи',all.filter(x=>x.model_observed).length],['Принято',all.filter(x=>x.approved).length]]);
- if(p==='modules')return sheet(top+page(summary.filter(x=>match(x)),['Модуль','Назначение','Всего','Различающий опыт','Оба уровня','Со стыками¹','Действие и связи'],x=>tr([mono(x.module),str(x.title),num(x.total),num(x.direct),num(x.both),x.has_joins?mono(pctx(x.joins,x.has_joins)):sub('—'),pill(pctx(x.model_observed,x.total),x.total&&x.model_observed===x.total?'good':'plain')],'filterModule',x.module)),'¹ Функции со всеми наблюдёнными стыками / функции со стыками. Приёмка оборудования учитывается отдельно.');
- const list=all.filter(x=>(p==='all'||!x.model_observed)&&(byModule==='*'||x.module===byModule)&&match([x.signal,x.title,x.module,x.refs,x.reasons.map(n=>problemLabels[n]||n)]));
- sheet(top+page(list,['Функция','Действие','Уровни','Стыки','Чего не хватает в модели','Исполнение'],x=>tr([mono(x.signal)+'<br>'+sub(x.module),str(x.title),['0','1'].map(n=>pill(n,x.checks[n]?'good':'plain')).join(' '),x.joins.length?pctx(x.demonstrated.length,x.joins.length):sub('—'),x.model_observed?pill('Наблюдено','good'):str(x.reasons.map(n=>problemLabels[n]||n).join(' · ')),str(x.execution_open.map(n=>problemLabels[n]||n).join(' · ')||'—')],'showFn',x.signal)),'Выберите функцию для просмотра условия, отмены, сценария и основания.')
+ const top=stats([['Всего функций',all.length],['Проверка выхода',all.filter(x=>Object.keys(x.checks).length).length],['Уровни 0 и 1',all.filter(x=>Object.keys(x.checks).length===2).length],['Действие и стыки',all.filter(x=>x.model_observed).length],['Принято',all.filter(x=>x.approved).length]]);
+ if(p==='modules')return sheet(top+page(summary.filter(x=>match(x)),['Модуль','Назначение','Всего','Проверка выхода','Уровни 0 и 1','Стыки¹','Действие и стыки'],x=>tr([mono(x.module),str(x.title),num(x.total),num(x.direct),num(x.both),x.has_joins?mono(pctx(x.joins,x.has_joins)):sub('—'),pill(pctx(x.model_observed,x.total),x.total&&x.model_observed===x.total?'good':'plain')],'filterModule',x.module)),'¹ Показано, у скольких функций проверены все стыки. В знаменателе учтены только функции со стыками. Приёмка оборудования учитывается отдельно.');
+ const list=all.filter(x=>(p==='all'||!x.model_observed)&&(byModule==='*'||x.module===byModule)&&match([x.signal,x.title,x.module,D.logic?.[x.signal]?.expr,x.refs,uniq([...x.reasons,...x.execution_open]).map(n=>problemLabels[n]||n)]));
+ function functionStatusRow(x){
+   const signal='<span class="mono fnName">'+esc(x.signal)+'</span><br>'+sub(x.module);
+   const expr=D.logic?.[x.signal]?.expr;
+   const rule=div(str(x.title)+(expr!=null?'<span class="fnExpr">'+esc(expr)+'</span>':''),'fnRule');
+   const levels=['0','1'].map(n=>pill(n,x.checks[n]?'good':'plain')).join(' ');
+   const execution=uniq(x.execution_open);
+   const pending=uniq(x.reasons).filter(n=>!execution.includes(n));
+   const issues=list=>str(list.map(n=>problemLabels[n]||n).join(' · ')||'—');
+   const note=x.model_observed?pill('Проверено','good')+(pending.length?'<br>'+issues(pending):''):issues(pending);
+   return tr([signal,rule,levels,x.joins.length?pctx(x.demonstrated.length,x.joins.length):sub('—'),note,issues(execution)],'showFn',x.signal)
+ }
+ sheet(top+page(list,['Функция','Назначение и условие','Уровни','Стыки','В модели','Проверить исполнение'],functionStatusRow),'Выберите функцию. В карточке показаны разрешение, отмена и основания.')
 }
 function joinsBoard(){
  const all=D.joins||[],current=opts.joinPick||'*';
- const options=[['all','Все'],['gaps','Без опыта'],['paired','Со свидетельством'],['coupled','Меняются вместе'],['candidate','Цель опыта'],['history','С памятью']];
+ const options=[['all','Все'],['gaps','Без проверки'],['paired','Проверенные пары'],['coupled','Меняются вместе'],['candidate','Для проверки'],['history','С памятью']];
  setbar(choices(options)+combo('joinPick',[['*','Весь проект'],...uniq(all.flatMap(x=>[x.source,x.sink])).sort().map(x=>[x,x])],current,'Функция')+spacer+inp('Функция, модуль'));
  const take=x=>sel.joins==='all'||(sel.joins==='paired'?x.demonstrated:sel.joins==='gaps'?!x.demonstrated:x.status===sel.joins);
  const filtered=all.map((q,i)=>({...q,i})).filter(x=>(current==='*'||current===x.source||current===x.sink)&&take(x)&&match([x.first,x.second,x.source,x.sink,...(x.isolation?.must_change||[])]));

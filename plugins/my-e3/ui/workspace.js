@@ -26,7 +26,7 @@ function verdict(){
 function linkTable(q){
  return rows('Прямые проверки',Object.values(q?.checks||{}),x=>div(mono(x.case)+' · '+num(x.t)+' мс '+chip('↦ '+x.value,'quickCase',x.case)+div(mono(x.check),'cond'),'evrow'))
 }
-const problemLabels={local:'Локальная проверка',basis:'Изменено основание',failed:'Расхождение',no_direct_check:'Нет различающего ожидания',single_state:'Проверен один уровень',no_edge:'Нет смены уровня',interface:'Нужен разбор стыка',state_cell:'Не проверена ячейка',timing:'Неизвестна выдержка',delivery:'Нет команды получателю',external:'Открыта граница',logical_only:'Только логическое представление',physical_path:'Путь питания',terminals_unknown:'Группы аппарата не подтверждены',input_capacity:'Входные группы не подтверждены',findings:'Есть замечание',evidence:'Условие исполнения'};
+const problemLabels={local:'Локальная проверка',basis:'Изменено основание',failed:'Расхождение',no_direct_check:'Нет проверки выхода',single_state:'Проверен один уровень',no_edge:'Нет смены уровня',interface:'Проверить стык',state_cell:'Не проверена ячейка',timing:'Неизвестна выдержка',delivery:'Нет команды получателю',external:'Проверить внешнюю связь',logical_only:'Задана только формула',physical_path:'Проверить путь питания',terminals_unknown:'Группы аппарата не подтверждены',input_capacity:'Проверить входные контакты',findings:'Есть замечание',evidence:'Уточнить условия исполнения'};
 function showFunction(k){
  const r=rowsByKey[k],q=D.logic?.[k]||names[k];if(!q)return;
  let detail=split('Условие',div(mono(q.expr||q.title),'formula'));
@@ -116,6 +116,7 @@ async function workspace(){
  }
  devices=dict(D.network.devices);events={};A=[];G=[];syms={};
  if(logic.length){
+   flowView.needs=['circuits'];
    studioTabs.set('flow',flowView);
    tabs.unshift(['flow','Действие']);
    chosen=D.timing_couplings?.find(x=>x.status!=='positive')?.source||D.functions?.find(q=>q.critical)?.signal||logic[0];
@@ -126,6 +127,14 @@ async function workspace(){
  tabs.splice(logic.length?1:0,0,['findings','Проверки']);
  installEvidence();
  if(exists('study'))installTrials();
+ if(!M.draft&&D.function_map?.length&&existsTab('control')&&exists('wire_contacts','frames','frame_signals')){
+   const preferred=['control','power','flow','branch','state','trace','schedule','catalogue','progress'];
+   const priority=x=>preferred.includes(x)?preferred.indexOf(x):preferred.length;
+   tabs.sort((a,b)=>priority(a[0])-priority(b[0]));
+   tabs.find(q=>q[0]==='control')[1]='Схема';
+   if(existsTab('flow'))tabs.find(q=>q[0]==='flow')[1]='Связи';
+   sel.control='ALL'
+ }
  Object.assign(problemLabels,{initial_assumption:'Уточнить начальные условия',ambiguous_expectation:'Не выделены оба обязательных уровня',
    timer_mode:'Уточнить паспортное исполнение реле времени'});
  tab=tabs[0][0];
@@ -152,52 +161,69 @@ async function materials(view){
 function flowView(){
  chosen=opts.center;
  const q=D.logic[chosen],r=rowsByKey[chosen],edges=D.dependencies||[];
- const incoming=r?.inputs||edges.filter(y=>y[1]===chosen).map(y=>y[0]);
- const outgoing=r?.outputs||edges.filter(y=>y[0]===chosen).map(y=>y[1]);
+ const incoming=r?.inputs||edges.filter(e=>e[1]===chosen).map(e=>e[0]);
+ const outgoing=r?.outputs||edges.filter(e=>e[0]===chosen).map(e=>e[1]);
  const own=M.modules.find(m=>m.id===r?.module||m.logic?.[chosen]);
- const targets=[...outgoing,...(q.target?[q.target]:[])];
+ const targets=uniq([...outgoing,...(q.target?[q.target]:[])]);
  const head=Object.entries(D.logic).map(([n,v])=>[n,n+' · '+v.title]);
- setbar(combo('center',head,chosen,'Функция')+sub(own?.title||'')+spacer+fnLinks(chosen)+btn('Основания · '+q.refs.length,'showFn',chosen));
- const block=[['Команда',q.expr],['Разрешение',q.required],['Отмена',q.reset]].filter(z=>z[1]);
- const texts=block.map(([k,w])=>[k,splitLines(word(w),43)]);
- const h=126+texts.reduce((n,[k,v])=>n+37+18*v.length,0);
- const height=Math.max(480,h+108,Math.max(incoming.length,targets.length)*72+96),y=height/2,top=y-h/2;
- let s='';
- function column(items,left){
-   if(!items.length)return;
-   const x=left?12:896,core=left?365:815,pin=left?284:896,count=items.length;
-   const middle=left?323:855;
-   s+=txt(x,30,(left?'ВХОДЫ':'ПОЛУЧАТЕЛИ')+'   '+count,'zone','start');
-   for(let i=0;i<count;i++){
-     let item=items[i],cy=y+(i-(count-1)/2)*72;
-     const ey=y+(i-(count-1)/2)*Math.min(72,(h-42)/Math.max(1,count-1));
-     const shift=middle+(Math.min(i,count-1-i)-count/4)*Math.min(11,108/count)*(left?-1:1);
-     const v=names[item]||DUTY[item]||M.modules.flatMap(x=>x.external||[]).find(z=>z.id===item);
-     const owner=D.logic[item],lamp=(q.supply===item)?'power':'sig';
-     s+=path('M'+pin+' '+cy+'H'+shift+'V'+ey+'H'+core,'stream '+lamp);
-     s+=tri(left?core:pin,left?ey:cy,0,left?'var(--muted)':'var(--accent)');
-     const lines=splitLines(v?.title||item,36);
-     const name=lines.length>2?lines[1].slice(0,32)+'…':lines[1];
-     let b=rect(x,cy-29,272,58,owner?'node act':'node',1)+txt(x+13,cy-9,item,'tech','start')+
-       txt(x+13,cy+8,lines[0],'caption','start')+(name?txt(x+13,cy+22,name,'caption','start'):'');
-     s+=group(owner?'centerFn':names[item]?'showFn':null,b,item,v?.title);
+ const canDraw=existsTab('control')&&D.circuits?.some(z=>z.signal===chosen);
+ setbar(combo('center',head,chosen,'Функция')+
+   (canDraw?btn('К цепям','gotoPath',chosen+'|ALL'):'')+sub(own?.title||'')+
+   spacer+fnLinks(chosen)+btn('Основания · '+q.refs.length,'showFn',chosen));
+ const parts=[['Команда',q.expr],['Разрешение',q.required],['Отмена',q.reset]].filter(z=>z[1]);
+ const logicLines=parts.map(([k,w])=>[k,splitLines(word(w),43)]);
+ const lookup=k=>names[k]||DUTY[k]||M.modules.flatMap(m=>m.external||[]).find(u=>u.id===k);
+ const meta=k=>{
+   const v=lookup(k);
+   const lines=v?.title&&v.title!==k?splitLines(v.title,36):[];
+   return {key:k,title:v?.title||k,lines,h:Math.max(53,34+lines.length*16)}
+ };
+ const left=incoming.map(meta),right=targets.map(meta);
+ const extent=items=>items.reduce((n,z)=>n+z.h,0);
+ const textHeight=logicLines.reduce((n,[,v])=>n+46+19*v.length,0);
+ const midWidth=Math.max(410,draftTextWidth(q.title,'600 16px',false)+52,...logicLines.flatMap(([,v])=>v.map(line=>draftTextWidth(line)+54)));
+ const mainH=Math.max(308,textHeight+134,extent(left)-26,extent(right)-26);
+ const sideW=Math.max(273,...[...left,...right].flatMap(t=>[draftTextWidth(t.key)+32,...t.lines.map(l=>draftTextWidth(l,'12px',false)+22)]));
+ const start=sideW+95,end=start+midWidth,w=end+start,h=mainH+151,y=h/2+5,top=y-mainH/2;
+ let art=txt(20,31,'ВХОДЫ  '+left.length,'zone','start')+
+   txt(w-20,31,'ПОЛУЧАТЕЛИ  '+right.length,'zone','end')+
+   ln(20,47,w-20,47,'thin');
+ function ports(items,input){
+   let cursor=y-extent(items)/2;
+   const port=input?start:end,edge=input?sideW+23:w-sideW-23;
+   for(const item of items){
+     const {key,title,lines}=item;
+     const cy=cursor+item.h/2,power=input&&key===q.supply;
+     const x=input?edge-12:edge+12,align=input?'end':'start';
+     const labelY=cy+5-lines.length*8;
+     const line=input?ln(edge,cy,port,cy,power?'wire':'stream sig'):ln(port,cy,edge,cy,'stream sig');
+     const tip=tri(input?port:edge,cy,0,power?'var(--ink)':'var(--muted)');
+     const action=D.logic[key]?'centerFn':names[key]?'showFn':DUTY[key]?'duty':null;
+     const display=rect(input?14:edge+5,cursor+1,sideW+4,item.h-2,'hotzone',0)+
+       txt(x,labelY,key,power?'tech g':action?'tech blue':'tech',align)+
+       lines.map((v,i)=>txt(x,labelY+17+i*16,v,'caption',align)).join('');
+     art+=group(action,line+tip+display,key,title);
+     cursor+=item.h
    }
  }
- column(incoming,true);column(targets,false);
- let center=rect(365,top,450,h,'unit focusbox',1)+rect(365,top,450,57,'topline',1);
- center+=txt(385,top+24,chosen,'zone','start')+txt(385,top+44,q.title.slice(0,51),'title','start');
- let y0=top+68;
- for(const [label,list]of texts){
-   center+=txt(385,y0+16,label,label==='Отмена'?'warn':'caption','start');
-   y0+=37;
-   for(const line of list){center+=txt(385,y0,line,'tech','start');y0+=18}
+ ports(left,true);ports(right,false);
+ const tx=start+23;
+ let center=rect(start,top,midWidth,mainH,'logicShell',0)+
+   txt(tx,top+26,chosen,'zone','start')+txt(tx,top+51,q.title,'title','start')+
+   ln(start,top+69,end,top+69,'thin');
+ let py=top+72+(mainH-116-textHeight)/2;
+ for(const [label,lines]of logicLines){
+  center+=txt(tx,py+14,label,label==='Отмена'?'caption warn':'caption','start');
+  py+=38;
+  for(const line of lines){center+=txt(tx,py,line,'tech','start');py+=19}
+  py+=8
  }
- const detail=[q.supply,q.delay_ms!=null?'Задержка '+num(q.delay_ms)+' мс':'',q.release_ms!=null?'Удержание '+num(q.release_ms)+' мс':''].filter(Boolean).join('    ·    ');
- center+=txt(385,top+h-19,detail,'blue','start');
- s+=group('showFn',center,chosen,q.title);
- let k=Object.values(r?.checks||{}),m=k.length;
- if(r)s+=txt(590,top+h+29,'Проверенные уровни   '+m+' / 2     ·     Стыки   '+r.demonstrated.length+' / '+r.joins.length,'caption');
- draw(1180,height,s,'Функциональные зависимости   ·   Выберите вход или получателя')
+ const at=[q.supply,q.delay_ms!=null?'Задержка '+num(q.delay_ms)+' мс':'',q.release_ms!=null?'Удержание '+num(q.release_ms)+' мс':''].filter(Boolean).join('   ·   ');
+ if(at)center+=ln(start,top+mainH-41,end,top+mainH-41,'thin')+txt(tx,top+mainH-16,at,'small','start');
+ art+=group('showFn',center,chosen,q.title);
+ if(r)art+=txt(w/2,top+mainH+30,'Проверенные уровни  '+Object.keys(r.checks||{}).length+' / 2     ·     Стыки  '+r.demonstrated.length+' / '+r.joins.length,'small');
+ draw(w,h,art,'Выберите вход или получателя. В центре показаны условия команды.');
+ viewLegend([...(incoming.includes(q.supply)?[['solid','Питание']]:[]),['dashed','Зависимость']])
 }
 const retryLabels={logic:'Логика',supply:'Питание',protection:'Защита',load:'Нагрузка',boundary:'Стык',basis:'Основание',paths:'Группы',hardware:'Оборудование',time:'Время',conflict:'Несовместимость',trace:'Вся функция',unresolved:'Уточнить'};
 function retryFor(q){
@@ -300,6 +326,16 @@ function openPoint(key){
  if(location.hash!==hash)try{history.replaceState(null,'',hash)}catch{}
  const el=findRow();if(el){el.setAttribute('aria-current','true');el.scrollIntoView({block:'center',inline:'nearest'})}
 }
+const findingSections={
+ contract_results:'Проверки по требованиям',interface_roles:'Назначение сигналов',circuits:'Цепи',
+ timer_port_events:'Входы реле времени',operating_limits:'Условия работы',measurement_quality:'Точность измерений',
+ withdrawal_pairs:'Различимость команд',adjacent_protections:'Смежные защиты',voltage_limits:'Пределы напряжения',
+ sized_electrical:'Рабочие режимы',short_limit:'Короткое замыкание',timer_choices:'Подбор реле времени',
+ timer_inputs:'Подключение реле времени',timer_sets:'Наборы выдержек',timing_couplings:'Время между командами',
+ failure_cases:'Отказы',input_demand:'Входные контакты',load_envelope:'Нагрузка',
+ instrument_channels:'Измерительные каналы',external:'Внешние условия',resources:'Оборудование',
+ proof:'Основания',command_limits:'Длительность команд'
+};
 function risksView(){
  let list=D.findings||[];
  const heads={counterexample:'Расхождение',conditional:'Допущение',diagnostic:'Диагностика',constraint:'Нарушение',missing:'Нет данных',pending:'Проверить'};
@@ -318,7 +354,7 @@ function risksView(){
  }
  setbar(choices(filters.map(([k,t,f])=>[k,t+' · '+(k==='points'?points.length:data.filter(f).length)]))+spacer+inp(pick[0]==='points'?'Режим или аппарат':'Найти проверку'));
  if(pick[0]==='points')return pointsTable(points);
- sheet(page(data.filter(pick[2]).filter(x=>match(x)),['Тип','Наблюдение','Случаев','Причина','Раздел'],x=>tr([pill(heads[x.level]||x.level,['counterexample','constraint'].includes(x.level)?'bad':'alert'),esc(x.label),num(x.count),str(retryLabels[x.a?.category]),mono(x.section)],'openRisk',x.i))+
+ sheet(page(data.filter(pick[2]).filter(x=>match(x)||match(findingSections[x.section])),['Тип','Наблюдение','Случаев','Причина','Раздел'],x=>tr([pill(heads[x.level]||x.level,['counterexample','constraint'].includes(x.level)?'bad':'alert'),esc(x.label),num(x.count),str(retryLabels[x.a?.category]),'<span title="'+esc(x.section)+'">'+str(findingSections[x.section]||x.section)+'</span>'],'openRisk',x.i))+
        (M.draft?note('Исходные условия. Сборка ещё не выполнена.'):note(M.summary.release?.scope||M.summary.scope)),'Области могут пересекаться. Нажмите на строку для проверки основания.')
 }
 async function render(){
@@ -341,7 +377,7 @@ async function render(){
      if(tab==='control'&&opts.pathLink){
        const p=opts.pathLink;delete opts.pathLink;
        const circuit=D.circuits.find(x=>x.signal===p.signal);
-       if(!circuit||!Object.hasOwn(circuit.branches||{SET:1},p.branch)||!D.frames.some(f=>f.seq===p.seq)){
+       if(!circuit||(p.branch!=='ALL'&&!Object.hasOwn(circuit.branches||{SET:1},p.branch))||!D.frames.some(f=>f.seq===p.seq)){
          document.body.dataset.view=tab;
          setbar('');return sheet(note('Вариант не содержит указанную ветвь или кадр.',true))
        }

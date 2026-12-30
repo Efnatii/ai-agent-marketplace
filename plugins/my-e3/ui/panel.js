@@ -22,10 +22,13 @@ function page(all,heads,fn,lim=90){
 function combo(id,list,key,ttl='Выбор'){return '<select aria-label="'+esc(ttl)+'" data-select="'+id+'" id="sl_'+id+'">'+list.map(([k,n])=>'<option value="'+esc(k)+'"'+(String(k)===String(key)?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select>'}
 const inp=label=>'<input type="search" id="query" value="'+esc(query)+'" placeholder="'+esc(label||'Найти')+'" aria-label="Поиск">',spacer='<div class="grow"></div>';
 function choices(x){return x.map(([k,n])=>btn(n,'switch',k,sel[tab]===k?'on':'')).join('')}
-function setbar(s){$('bar').innerHTML=s}
+function setbar(s){
+ const b=$('bar'),left=b.dataset.source===tab?b.scrollLeft:0;
+ b.innerHTML=s;b.dataset.source=tab;b.scrollLeft=left;toolbarPosition()
+}
 function clearCriterion(){
  const d=$('detail');
- if(d.dataset.criterion)$('work').querySelectorAll('tr[aria-current]').forEach(v=>v.removeAttribute('aria-current'));
+ if(d.dataset.criterion)$('work').querySelectorAll('tr[aria-current],.resultCell[aria-current]').forEach(v=>v.removeAttribute('aria-current'));
  if(d.dataset.criterion&&d.dataset.criterion===location.hash&&tab==='catalogue'){
    const home='#catalogue/'+sel.catalogue+(sel.catalogue==='matrix'&&opts.grade&&opts.grade!=='all'?'/'+encodeURIComponent(opts.grade):'');
    try{history.replaceState(null,'',home)}catch{}
@@ -58,22 +61,27 @@ function updateCam(){
  if(!cam||!$('field'))return;let v=cam;let g=$('field');
  g.setAttribute('transform','translate('+v.x+' '+v.y+')scale('+v.scale+')');
  let grid=20*v.scale;while(grid<11)grid*=2;while(grid>35)grid/=2;
- $('canvas').style.backgroundSize=grid+'px '+grid+'px';$('canvas').style.backgroundPosition=(v.x-grid/2)+'px '+(v.y-grid/2)+'px';$('mag').textContent=Math.round(v.scale*100)+' %'
+ const el=$('canvas');
+ v.viewW=el.clientWidth;v.viewH=el.clientHeight;
+ el.style.setProperty('--step',grid+'px');el.style.setProperty('--major-step',grid*5+'px');
+ el.style.backgroundPosition=v.x+'px '+v.y+'px';$('mag').textContent=Math.round(v.scale*100)+'%'
 }
 function fit(){if(!cam||!$('canvas'))return;const e=$('canvas').getBoundingClientRect();if(!e.width||!e.height)return;
- cam.scale=Math.max(.035,Math.min(2.5,(e.width-34)/cam.w,(e.height-24)/cam.h));cam.x=(e.width-cam.w*cam.scale)*.5;cam.y=(e.height-cam.h*cam.scale)*.5;updateCam()}
-function zoom(z,x,y){if(!cam||!$('canvas'))return;const r=$('canvas').getBoundingClientRect();x??=r.width/2;y??=r.height/2;let s=Math.max(.02,Math.min(12,cam.scale*z));cam.x=x-(x-cam.x)*s/cam.scale;cam.y=y-(y-cam.y)*s/cam.scale;cam.scale=s;updateCam()}
+ cam.adjusted=false;cam.scale=Math.max(.035,Math.min(2.5,(e.width-34)/cam.w,(e.height-24)/cam.h));cam.x=(e.width-cam.w*cam.scale)*.5;cam.y=(e.height-cam.h*cam.scale)*.5;updateCam()}
+function zoom(z,x,y){if(!cam||!$('canvas'))return;const r=$('canvas').getBoundingClientRect();x??=r.width/2;y??=r.height/2;let s=Math.max(.02,Math.min(12,cam.scale*z));cam.x=x-(x-cam.x)*s/cam.scale;cam.y=y-(y-cam.y)*s/cam.scale;cam.adjusted=true;cam.scale=s;updateCam()}
 function draw(w,h,body,status){
+ viewLegend();$('grid').hidden=false;
  $('work').className='drawing';$('work').innerHTML='<div id="canvas" class="canvas"><svg aria-label="'+esc(status)+'" xmlns="http://www.w3.org/2000/svg"><g id="field">'+body+'</g></svg></div>';cam={w,h};
- $('zoom').innerHTML=btn('−','zoom','0.8')+'<span id="mag"></span>'+btn('+','zoom','1.25')+btn('Вписать','fit','');
+ $('zoom').innerHTML=btn('−','zoom','0.8','','Отдалить')+'<button id="mag" data-a="actual" title="Масштаб 100%"></button>'+btn('+','zoom','1.25','','Приблизить')+'<button data-a="fit" aria-label="Вписать" title="Вписать · 0">'+toolIcon('fit')+'</button>';
  $('status').textContent=status;
  const b=$('canvas'); b.addEventListener('wheel',e=>{e.preventDefault();let r=b.getBoundingClientRect();zoom(Math.exp(-Math.sign(e.deltaY)*.17),e.clientX-r.left,e.clientY-r.top)},{passive:false});
  b.addEventListener('pointerdown',e=>{if(e.button>1)return;suppress=false;drag=[e.clientX,e.clientY,cam.x,cam.y,e.pointerId]});
  b.addEventListener('pointermove',e=>{if(!drag||drag[4]!==e.pointerId)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];
- if(Math.abs(dx)+Math.abs(dy)>4||suppress){b.setPointerCapture(e.pointerId);suppress=true;cam.x=drag[2]+dx;cam.y=drag[3]+dy;updateCam()}});
+ if(Math.abs(dx)+Math.abs(dy)>4||suppress){b.setPointerCapture(e.pointerId);suppress=true;cam.adjusted=true;cam.x=drag[2]+dx;cam.y=drag[3]+dy;updateCam()}});
  window.onpointerup=window.onpointercancel=()=>{drag=null;setTimeout(()=>{suppress=false},0)};b.ondblclick=fit;fit()
 }
 function sheet(html,status='Строка открывает исходные данные и результаты проверки'){
+ viewLegend();$('grid').hidden=true;
  $('work').className='';$('work').innerHTML=div(html);$('status').textContent=status; $('zoom').innerHTML='';cam=null
 }
 async function unpack(id){
@@ -251,7 +259,8 @@ function conductingBranches(tree,state,powered){
 function control(){
  if(!D.circuits?.length||!D.frames?.length)return sheet(note('Для показа цепи нужен вычисленный кадр испытания и назначенные контакты.'));
  let q=circuit[opts.signal]||D.circuits[0];opts.signal=q.signal;
- let br=Object.keys(q.branches||{SET:1});if(!br.includes(sel.control))sel.control=br[0];
+ const br=Object.keys(pathLabels).filter(k=>Object.hasOwn(q.branches||{SET:1},k));
+ if(sel.control!=='ALL'&&!br.includes(sel.control))sel.control='ALL';
  let kind=sel.control,items=D.frames,frame=items.find(x=>x.seq==opts.seq)||items[0],state=codeState(frame);
  if(opts.occurrence){
    const o=opts.occurrence;
@@ -272,15 +281,27 @@ function control(){
    const x=item.seq===frame.seq?frame:item;
    return [x.seq,'#'+x.seq+'   '+x.scenario+'   '+num(x.t)+' мс']
  });
- setbar(combo('signal',opts1,q.signal,'Функция')+choices(br.map(k=>[k,{SET:'Включить',RESET:'Снять',TRIGGER:'Взвод'}[k]||k]))+combo('seq',list,frame.seq,'Состояние')+btn('Формула','function',q.signal)+
-   (v.witness?.on?btn('Найти 1','witness',q.signal+'|on'):sub('Нет 1'))+(v.witness?.off?btn('Найти 0','witness',q.signal+'|off'):sub('Нет 0'))+
+ const buttons=br.length>1?choices([['ALL','Все ветви'],...br.map(k=>[k,pathLabels[k]])]):'';
+ setbar(combo('signal',opts1,q.signal,'Функция')+buttons+combo('seq',list,frame.seq,'Состояние')+
+   btn(opts.showPins?'Скрыть выводы':'Показать выводы','pins','',opts.showPins?'on':'')+
+   btn('Формула','function',q.signal)+(existsTab('flow')&&D.logic?.[q.signal]?btn('Связи','centerFn',q.signal):'')+
+   (v.witness?.on?btn('Выход 1','witness',q.signal+'|on','','Показать кадр с выходом 1'):sub('Нет кадра с 1'))+
+   (v.witness?.off?btn('Выход 0','witness',q.signal+'|off','','Показать кадр с выходом 0'):sub('Нет кадра с 0'))+
    (opts.occurrence?btn('К событию','memReturn',''):existsTab('memory')&&D.memory_paths?.some(x=>x.signal===q.signal)?btn('Память','memPath',q.signal):'')+
    (q.supply_unassigned&&hasSection('feed_options')?btn('Источники','feedMatrix',q.signal):''));
- const target=kind==='SET'?q.request:kind==='RESET'?q.reset:q.trigger;
- let edges=(q.group?q.points:q.branches?.[kind]||[]).map(k=>contacts[k]),all;
- try{all=routeTree(edges,q.source,target)}catch(e){
- return sheet(heading(q.signal+' · '+v.title)+table(['От','Группа','До','Состояние'],edges.map(f=>tr([mono(f.left),mono(f.owner),mono(f.right),test(drawContact(f,state).closed,'Замкнут','Разомкнут')],'contact',f.id))),'Разветвлённый граф · электрические концы')}
- renderContacts(q,all,kind,state,frame,v)
+ const source=!q.supply_unassigned&&(q.supply==='DRY'||!!state[q.supply]);
+ let routes;
+ try{routes=linkedRoutes(q,kind,state,source)}catch(e){
+   const keys=kind==='ALL'?br:[kind];
+   const ids=uniq(keys.flatMap(k=>q.group?q.points:q.branches?.[k]||[]));
+   const cells=ids.map(id=>{const f=contacts[id];return f?tr([mono(f.left),mono(f.owner),mono(f.right),test(drawContact(f,state).closed,'Замкнут','Разомкнут')],'contact',f.id):tr(['—',mono(id),'—',pill('Нет данных','alert')])});
+   return sheet(heading(q.signal+' · '+v.title)+note(e.message,true)+table(['От','Группа','До','Состояние'],cells),'Разветвлённый граф · электрические концы')
+ }
+ if(!routes.length)return sheet(note('Нет назначенных ветвей для этого сигнала.',true));
+ const one=routes.length===1?routes[0]:null;
+ if(one&&opts.pathAxis==='down')return renderContacts(q,one.all,one.key,state,frame,v);
+ draftCommand(q,routes,state,frame,v,source);
+ if(one&&one.all.arr.length>1)$('zoom').insertAdjacentHTML('beforeend',btn('↕','axisRoute','down','','Показать вертикально'))
 }
 // Test both layouts at the display's existing letter size. Contacts keep
 // their original identifier, state and circuit order in either orientation.
@@ -364,7 +385,7 @@ function renderContacts(q,all,kind,state,frame,v){
     (vertical?txt(mx+14,back+5,q.back,'small','start'):txt(width-26,mx+50,q.back,'small','end'));
  else s+=txt(bx+bodyWidth/2,by+80,q.supply_unassigned?'Источник не задан':'Сухой выход','caption');
  s+=txt(30,height-47,'Функция '+q.signal+' = '+state[q.signal]+(mark?'   /   '+mark.implementation:''),'title','start')+
-    txt(30,height-21,'Зелёный · сквозной путь     /     Серый · вне пути     /     НО и НЗ определяют нормальное положение','caption','start');
+    txt(30,height-21,'НО и НЗ обозначают нормальное положение контакта.','caption','start');
  draw(width,height,s,q.supply_unassigned?'Показано условие срабатывания. Источник и обратный путь не назначены.':
     'Состояние контактов · '+all.arr.length+' элементов пути · результат команды учитывает питание, выдержку и сброс');
  if(all.arr.length>1)$('zoom').insertAdjacentHTML('beforeend',btn(vertical?'↔':'↕','axisRoute',vertical?'right':'down','','Изменить направление цепи')+
@@ -611,7 +632,7 @@ function tree(){
  if(!grps.length)fg+=txt(345,yy,'Прямое питание или единая группа · отдельного отбора нет','caption','start');
  pick.forEach((z,j)=>{let cy=yy-(pick.length-1)*56+j*112;bg+=path('M1017 '+yy+'V'+cy+'H1055','wire');fg+=group('alloc',node(1055,cy,215,z.target+' · '+z.copies+' шт.',(z.chosen||'Не выбран').slice(0,27),'here'),D.switches.indexOf(z))});
  if(!pick.length)fg+=txt(1095,yy,'Исполнитель','tech','start');
- draw(wall,ht,bg+fg,'Сохранённые альтернативы · зелёный путь выбран · щелчок открывает критерий')
+ draw(wall,ht,bg+fg,'Выберите ветвь. Справа откроется причина выбора.')
 }
 function bankTable(){return table(['Вариант','Номинал, кДж','Доступно, кДж','Нужно, кДж','Запас, кДж','Секунд','Итог'],D.reserve_options.map(v=>tr([str(v.label),val(v.nominal/1000),val(v.available/1000),val(v.need/1000),val(v.margin/1000),val(v.seconds,1),pill(v.chosen?'Расчётный':v.eligible?'Подходит':'Недостаточно',v.chosen?'info':v.eligible?'good':'bad')],'bank',v.id)))}
 function battery(){
@@ -805,6 +826,7 @@ function fire(t,k){
    rememberMeasurement(D.contract_results?.find(row=>row.id===prev));
  if(t==='tab'||t==='variant')rememberMeasurement(null);
  if(t==='axisRoute'){opts.pathAxis=k;return render()}
+ if(t==='pins'){opts.showPins=!opts.showPins;opts.pathAxis='';return render()}
  if(workspaceAction(t,k))return;
  if(t==='limit'){limitDetail(+k).catch(fault);return}
  if(t==='square'||t==='frame'){
@@ -812,7 +834,17 @@ function fire(t,k){
    return materials('state').then(()=>{if(cycle===mark)profile(t,k)}).catch(fault)
  }
  if(t==='inspectRow'){const [key,n]=k.split('|');return side(key+' · '+n,raw(D[key][n],'Данные проверки'))}
- if(t==='tab')return jump(k);
+ if(t==='tab'){
+   const signal=tab==='control'?opts.signal:tab==='flow'?opts.center:tab==='branch'&&sel.branch!=='list'?opts.target:null;
+   if(signal&&k!==tab){
+     if(k==='flow'&&Object.hasOwn(D.logic||{},signal))chosen=opts.center=signal;
+     if(k==='control'&&Object.hasOwn(circuit||{},signal)&&opts.signal!==signal){
+       opts.signal=signal;sel.control='ALL';delete opts.occurrence;opts.pathAxis=''
+     }
+     if(k==='branch'&&opts.target!==signal){opts.target=signal;opts.limb=null;opts.twig=0}
+   }
+   return jump(k)
+ }
  if(t==='switch')return jump(tab,k);
  if(t==='jump'){let [a,b]=k.split('|');return jump(a,b)}
  if(t==='close')return hide();
@@ -830,6 +862,7 @@ function fire(t,k){
  if(t==='step'){let l=eventList();opts.ev=l[(l.findIndex(e=>e.id===opts.ev)+l.length+(+k))%l.length].id;return render()}
  if(t==='next'||t==='prev'){pg+=t==='next'?1:-1;return render()}
  if(t==='zoom')return zoom(+k);if(t==='fit')return fit();
+ if(t==='actual'&&cam)return zoom(1/cam.scale);
  profile(t,k)
 }
 let reduced=false;
@@ -880,10 +913,13 @@ async function init(){
  document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();if(e.target.matches('input,select,textarea'))return;
  if(e.key==='Enter'&&e.target.matches('g[data-a]'))fire(e.target.dataset.a,e.target.dataset.k);
  if(e.key==='0')fit();if(e.key==='+')zoom(1.25);if(e.key==='-')zoom(.8)});
- $('nav').addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX))$('nav').scrollLeft+=e.deltaY},{passive:true});
- $('theme').onclick=()=>document.documentElement.classList.toggle('dark');
- $('help').onclick=()=>side('Как читать',heading(M.name)+'<p>Колесо меняет масштаб. Перетаскивание перемещает полотно. Двойной щелчок или 0 вписывает весь вид.</p><p>Выберите аппарат, контакт или строку. Справа откроется источник, условие или фактическое измерение. Временная диаграмма раскрывает моменты смены сигнала.</p><p>Зелёный — состояние или выполненный критерий. Янтарный — условие и граница применимости. Красный — превышение или опасное состояние.</p>'+note('Пройденный тест отказа подтверждает, что проверка его обнаружила. Это не подтверждает безопасность шкафа.',true)+btn('Сборка и версии','jump','alarms|meta'));
- new ResizeObserver(()=>{if(cam)fit()}).observe($('work'));
+ draftingSetup();
+ $('help').onclick=()=>side('Как читать схему',
+   split('Управление',format({'Масштаб':'Поверните колесо мыши.','Перемещение':'Перетащите полотно.','Вписать':'Нажмите 0.','Вкладки':'Наведите указатель на вкладки. Поверните колесо мыши.','Свойства':'Выберите обозначение или строку.','Закрыть панель':'Нажмите Esc.'}))+
+   split('Состояние цепи','<p>Зелёная линия показывает замкнутый путь. Серая линия находится вне этого пути.</p><p>Положение контакта показано для выбранного кадра. НО и НЗ указывают нормальное положение.</p><p>Цифра справа от ветви показывает результат проверки пути. Выход функции учитывает выдержку и сброс.</p>')+
+   split('Результат проверки',format({'✓ Совпало':'Модель выполнила условие проверки.','× Расхождение':'Результат модели отличается от ожидаемого.','? Нет данных':'Для вывода не хватает данных.'}))+
+   note('Расчёт и моделирование не подтверждают работу изготовленного щита.',true)+
+   (existsTab('alarms')?btn('Сведения о сборке','jump','alarms|meta'):''));
  const readLink=first=>{
    const [name,mode,encoded]=location.hash.slice(1).split('/');
    let zone='';if(encoded)try{zone=decodeURIComponent(encoded)}catch{}
@@ -930,11 +966,11 @@ async function init(){
      if(!first)hide();
      sel.findings=mode;opts.issueLink=zone
    }
-   if(name==='control'&&['SET','RESET','TRIGGER'].includes(mode)&&zone){
+   if(name==='control'&&['ALL','SET','RESET','TRIGGER'].includes(mode)&&zone){
      const [signal,seq,...source]=zone.split('~');
      if(signal&&/^\d+$/.test(seq))opts.pathLink={signal,seq:+seq,branch:mode,source:source.join('~')}
    }
-   if(name==='catalogue'&&['criteria','basis','scope','tests','matrix'].includes(mode)){
+   if(name==='catalogue'&&['criteria','basis','scope','tests','matrix','other'].includes(mode)){
      if(!first)hide();
      if(['criteria','basis','tests'].includes(mode)&&zone)opts.criterionLink={mode,key:zone};
      if(mode==='matrix')opts.grade=Object.keys(statusKey).concat(['concurrent','audit_only']).includes(zone)?zone:'all';

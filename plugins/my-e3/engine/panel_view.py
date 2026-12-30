@@ -56,8 +56,8 @@ def context(name,b):
 def template(model,parts,glyphs,hosted=False):
     ui=ROOT/'ui'
     tpl=(ui/'panel.html').read_text('utf8')
-    code='\n'.join((ui/f).read_text('utf8')for f in ('panel.js','evidence.js','diagnostics.js','criterion-trace.js','supplies.js','protection.js','trials.js','timerange.js','operators.js','statecost.js','acload.js','lineage.js','memory.js','workspace.js'))
-    style='\n'.join((ui/f).read_text('utf8')for f in ('panel.css','workspace.css','diagnostics.css'))
+    code='\n'.join((ui/f).read_text('utf8')for f in ('panel.js','evidence.js','diagnostics.js','criterion-trace.js','supplies.js','protection.js','trials.js','timerange.js','operators.js','statecost.js','acload.js','lineage.js','memory.js','drafting.js','drafting-circuit.js','workspace.js'))
+    style='\n'.join((ui/f).read_text('utf8')for f in ('panel.css','workspace.css','diagnostics.css','drafting.css'))
     csp="'sha256-"+b64(sha256(code.encode('utf8')).digest())+"'"
     tpl=tpl.replace("script-src 'unsafe-inline'","script-src "+csp)
     if hosted:tpl=tpl.replace("connect-src 'none'","connect-src 'self'")

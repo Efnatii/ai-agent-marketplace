@@ -20,7 +20,7 @@ function variantSelector(){
   menu.disabled=!hosted||choices.length<2;
   menu.title=hosted?'Изменить вариант просмотра':'Автономная выгрузка одной ветви';
   menu.onchange=()=>switchTrial(menu.value);
-  $('valid').before(menu);
+  $('valid').after(menu);
 }
 function switchTrial(id){
   const row=M.variants.find(v=>v.id===id);if(!row||!hosted)return;
@@ -138,6 +138,10 @@ function trialMatrix(s,block){
     str(r.item.title)+'<br>'+sub(r.item.id),...view.map(q=>tag(q,r))]));
   sheet(head+list,'Выберите ячейку для открытия этой проверки в нужном варианте. Длительность указана для самого короткого измеренного импульса.')
 }
+function trialSubject(s){
+  const check=D.contract_results?.find(x=>'contract_results.'+x.id===s.target);
+  return check?[check.ref,check.title||check.id].filter(Boolean).join(' · '):s.target
+}
 function trialBoard(){
   const s=D.study,control={id:'BASE',metrics:s.base,title:'Исходная редакция'};
   let rows=s.choices,skipped=rows.filter(r=>r.state!=='computed'),all=[control,...rows.filter(r=>r.state==='computed')];
@@ -151,7 +155,7 @@ function trialBoard(){
       (mode==='checks'?combo('studyFilter',[['relevant','Цель и изменения'],['delta','Изменился итог'],['negative','С расхождением'],['unknown','Нет данных'],['all','Все проверки']],opts.studyFilter||'relevant','Показывать'):'')+
       (mode==='range'&&ranges.length>1?combo('studyPair',ranges.map(r=>[r,r]),opts.studyPair||ranges[0],'Пара команд'):'')+
       spacer+(paged?combo('studyBlock',Array.from({length:pages},(_,i)=>[i,(i*pageSize+1)+'–'+Math.min((i+1)*pageSize,all.length-1)]),no,'Группа вариантов'):
-      sub(s.target?clipped(s.target,45):'Условия приёмки сохранены')));
+      sub(s.target?clipped(trialSubject(s),45):'Условия приёмки сохранены')));
   const list=[control,...all.slice(1+no*pageSize,1+(no+1)*pageSize)];
   if(mode==='checks'&&s.observations?.ids)return trialMatrix(s,no);
   if(mode==='range'&&ranges.length)return trialRange(list,opts.studyPair||ranges[0]);
@@ -163,9 +167,9 @@ function trialBoard(){
        str(q.reason||(q.same_as?'Совпадение · '+q.same_as:q.blocked_by?.map(k=>trialBlock[k]).join(' · ')||'Открыть'))],'studyDetail',q.id)
     }),'Нажмите строку, чтобы увидеть основание решения.');return
   }
-  const cols=[['Функции','qualified',1],...(s.base.chain!=null?[['До выхода','chain',1]]:[]),['Стыки','links',1],['Записей ×','failed',-1],['Открыто','pending',-1],['Корпуса','bodies',-1]];
+  const cols=[['Функции','qualified',1],...(s.base.chain!=null?[['До выхода','chain',1]]:[]),['Стыки','links',1],['Расхождения','failed',-1],['Открыто','pending',-1],['Корпуса','bodies',-1]];
   let body=txt(26,30,'СРАВНЕНИЕ     /     '+(M.build??'—'),'zone','start');
-  body+=txt(26,57,clipped(s.target||'Основной вариант сохранён',59),'tech','start');
+  body+=txt(26,57,clipped(trialSubject(s)||'Основной вариант сохранён',59),'tech','start');
   cols.forEach(([label],j)=>body+=txt(480+j*95,58,label,'caption'));
   body+=txt(1085,58,'Решение','caption');
   const bottom=112+(list.length-1)*75;

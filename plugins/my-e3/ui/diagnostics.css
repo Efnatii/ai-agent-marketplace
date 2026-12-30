@@ -1,16 +1,38 @@
-.resultGrid{display:grid;gap:8px 16px;grid-template-columns:repeat(auto-fit,minmax(min(335px,100%),1fr));margin:4px 0}
-.gradeBar{display:flex;flex-wrap:wrap;gap:8px;padding:6px 0 16px;align-items:baseline}
-.resultGrid button.resultCell{display:grid;grid-template-columns:max-content minmax(0,1fr) auto 20px;align-items:center;gap:8px;text-align:left;min-height:37px;overflow:hidden;white-space:nowrap;background:var(--surface);border:1px solid var(--edge);border-left:3px solid var(--tone);padding:6px 9px;color:var(--ink);width:100%}
-.resultGrid .resultCell:hover,.resultGrid .resultCell:focus-visible{background:var(--soft);border-color:var(--accent)}
-.resultCell>span:nth-child(2){overflow:hidden;text-overflow:ellipsis}
-.resultCell>b,.resultCell .mono{color:var(--tone)}
-.resultCell small{text-align:right}
+.pad:has(.resultGrid),.pad:has(.gradeBar){padding:0 14px 10px;container-type:inline-size}
+.resultGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,630px),1fr));gap:0 20px;align-items:start}
+.gradeBar{display:flex;gap:2px 0;padding:7px 0;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--edge)}
+.gradeBar button{font-size:12px;padding:5px 10px;background:none;border-color:transparent}
+.gradeBar button.on{color:var(--ink);border-color:var(--edge);box-shadow:inset 0 -2px var(--accent);background:var(--surface)}
+.gradeBar button:hover{background:var(--head)}
+.criterionColumn{min-width:0}
+.resultCell,.resultHeader{display:grid;grid-template-columns:40px 22px minmax(0,1fr) repeat(4,34px);align-items:center;text-align:left;width:100%;padding:3px 5px;line-height:1.3;font-size:13px;gap:0}
+.resultHeader{font-size:12px;position:sticky;top:0;background:var(--head);height:27px;color:var(--muted);z-index:2;border-bottom:1px solid var(--snap)}
+.resultHeader>span:nth-child(n+4){text-align:center;font:600 14px var(--mono)}
+button.resultCell{color:var(--ink);white-space:normal;min-height:27px;border:0;border-bottom:1px solid var(--edge);background:none;scroll-margin-top:28px;border-radius:0;cursor:pointer}
+.resultCell:nth-child(odd){background:color-mix(in srgb,var(--surface) 75%,var(--bg))}
+.resultGrid .resultCell:is(:hover,:focus-visible,[aria-current=true]){color:var(--ink);background:var(--soft);box-shadow:inset 3px 0 var(--accent)}
+.resultCell .mono{font-size:12px;font-weight:600;text-align:left}
+.resultCell .gradeMark{color:var(--tone);font:600 15px/1.1 var(--mono)}
+.resultCell .criterionName{overflow-wrap:anywhere;padding:0 5px 0 0;line-height:1.25}
+.resultGrid button.resultCell{min-height:26px;padding-top:2px;padding-bottom:2px}
+.resultCell .extraGrade{margin-left:5px;color:var(--hot);font:700 14px var(--mono)}
+.resultCell .score{font:600 12px var(--mono);text-align:center;line-height:19px;min-height:19px}
+.resultCell .empty{color:var(--snap);font-weight:400}
+.resultCell .total{color:var(--muted);font-weight:400}
 .resultCell.wrong,.gradeBar button.wrong{--tone:var(--danger)}
 .resultCell.right,.gradeBar button.right{--tone:var(--safe)}
 .resultCell.open,.gradeBar button.open{--tone:var(--hot)}
-.resultCell.absent,.resultCell.past{--tone:var(--muted)}
+.resultCell.absent,.resultCell.past,.resultCell.review{--tone:var(--muted)}
+.resultCell .miss{background:var(--fail);color:var(--danger)}
+.resultCell .need{color:var(--hot)}
+.resultCell .hit{color:var(--safe)}
 .gradeBar button:not(.on){color:var(--tone,var(--ink))}
-.checkTotal{margin-top:14px}
+.checkTotal{padding:6px 5px 0;color:var(--muted);font-variant-numeric:tabular-nums}
+.checkTotal small{font-size:12px}
+@container (max-width:600px){
+ .resultHeader,.resultCell{grid-template-columns:32px 18px minmax(0,1fr) repeat(4,24px);font-size:12px}
+ .resultCell .score{font-size:11px}
+}
 .availability{max-height:calc(100dvh - 225px)}
 .availability th:not(:first-child),.availability td:not(:first-child){text-align:center;padding:3px 5px;min-width:57px}
 .availability td:first-child,.availability th:first-child{position:sticky;left:0;white-space:nowrap}

@@ -11,14 +11,7 @@ svg g[data-a]:hover .node,svg g[data-a]:focus .node{fill:var(--soft);stroke:var(
 .formula,.cond{padding:7px 10px;background:var(--bg);overflow-wrap:anywhere;white-space:normal}
 .evrow{padding:6px 0;border-bottom:1px solid var(--edge)}
 #sl_center{min-width:160px;max-width:min(50vw,520px)}
-#nav{min-width:0;max-width:100vw}
-#nav button,#bar button,#detail button{flex:0 0 auto}
-#bar{min-width:0}
-#bar small{min-width:0;max-width:min(32vw,560px)}
 #detail button.chip{white-space:normal;text-align:left;max-width:100%;overflow-wrap:anywhere}
-#bar small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#nav #allviews{position:sticky;left:-8px;z-index:4;background:var(--head);border-right:1px solid var(--edge);align-self:stretch}
-#nav #allviews:hover{background:var(--surface)}
 #sl_limb,#sl_target,#sl_joinPick,#sl_timerFilter,#sl_focusModule{max-width:min(30vw,360px)}
 #detail dl,#detail .cond,#detail .excerpt{overflow-wrap:anywhere}
 #detail .excerpt{padding:10px;background:var(--bg);font-size:14px;white-space:pre-wrap;line-height:1.5;margin:8px 0 4px;border-left:3px solid var(--accent)}

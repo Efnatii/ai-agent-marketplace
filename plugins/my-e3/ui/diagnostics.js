@@ -120,13 +120,77 @@ function explainMeasurement(t){
  if(t.kind==='supply_state')return format({'Вход':r.input,'Режим':r.profile,'Состояние':r.actual==null?'Не определено':r.actual?'Есть питание':'Нет питания'});
  return ''
 }
-const statusKey={wrong:['×','Расхождение'],open:['?','Не хватает данных'],right:['✓','Наблюдения совпали'],absent:['–','Нет именной проверки'],review:['↺','Пересмотр'],past:['·','История']};
+// Every caption comes from the stored result, never from a criterion number.
+// Keep the supplied quotation, the result of a check and the item status separate.
+function modelGrade(v,history=false){
+ return history?pill('История'):v===true?pill('✓ Совпало','good'):v===false?pill('× Расхождение','bad'):pill('? Нет данных','alert')
+}
+function mismatchCaption(t){
+ const r=t.result||{};
+ if(t.passed!==false)return '';
+ const first=Array.isArray(r.failed)?r.failed[0]:null;
+ if(t.kind==='timer_input'&&first){
+   if(r.aspect==='maintained'&&first.channel)return 'Для удержания '+r.output+' нужен активный вход '+first.channel+'. Сценарий снимает сигнал с этого входа.';
+   const n=first.ms??first.observed;
+   const moment={high:'Длительность SET',low:'Пауза перед SET',power_reset:'Перерыв питания',ready:'Время до пуска'}[r.aspect];
+   if(moment&&Number.isFinite(n)&&Number.isFinite(first.minimum))return moment+' у '+r.output+' составляет '+ms(n)+'. Минимум '+ms(first.minimum)+'.';
+ }
+ if(t.kind==='current'&&r.worst?.delta!=null&&r.worst.delta<0)
+   return r.worst.line+' · '+r.worst.pole+'. Ток превышает предел на '+num(-r.worst.delta,3)+' А.';
+ if(t.kind==='usage'&&r.expected&&r.role)
+   return r.id+'. Требование — '+(usageRole[r.expected]||r.expected).toLowerCase()+'. В модели — '+(usageRole[r.role]||r.role).toLowerCase()+'.';
+ if(t.kind==='independent'&&r.common?.length)
+   return r.first+' и '+r.second+' зависят от общих элементов. Первый из них — '+r.common[0]+'.';
+ if(t.kind==='event_order'&&r.orders){
+   const item=r.orders.find(o=>o.passed===false);
+   if(item)return r.case+'. '+(item.first?'Первым поступает сигнал '+item.first+'.':'Команды поступают одновременно.')+(item.reading?.t!=null?' Расхождение на '+ms(item.reading.t)+'.':'');
+ }
+ if(t.kind==='audit'&&r.first_failed?.length)return 'Проверка выявила расхождение в '+r.first_failed[0]+'.';
+ if(t.kind==='supply_range'&&r.field==='passes_range'){
+   const v=r.rows?.find(p=>p.passes_range===false);
+   if(v&&[v.lo,v.hi,v.catalog_min,v.catalog_max].every(Number.isFinite))return v.id+'. В модели '+num(v.lo)+'…'+num(v.hi)+' В. По каталогу '+num(v.catalog_min)+'…'+num(v.catalog_max)+' В.';
+ }
+ if(t.kind==='protection_pair'&&r.field==='long_time_reserve'){
+   const v=r.rows?.find(p=>p.long_time_reserve===false);
+   if(v&&[v.i_up,v.i_down].every(Number.isFinite))return 'Нет запаса между уставками. '+v.upstream+' — '+num(v.i_up)+' А. '+v.downstream+' — '+num(v.i_down)+' А.';
+ }
+ if(t.kind==='loss'){
+  const m=r.experiments?.find(v=>v.passed===false);
+  if(m?.observation?.case)return 'Сценарий '+m.observation.case+'. Условие нарушено при потере '+m.owner+'.'
+ }
+ if(t.kind==='future_conflict'&&r.case&&r.output&&r.earliest_conflict!=null)
+    return r.case+' · '+r.output+'. Первый конфликт на '+ms(r.earliest_conflict)+'.';
+ if(t.kind==='function_trace'&&r.signal&&r.active_findings?.length)
+    return 'Не все проверки функции '+r.signal+' прошли. Открытых замечаний по функции — '+r.active_findings.length+'.';
+ return t.title||t.id
+}
+function firstCheck(rows){
+ const active=rows.filter(x=>!x.retired);
+ const t=active.find(v=>v.passed===false)||active.find(v=>v.passed==null);
+ if(!t)return '';
+ const r=t.result||{},failed=t.passed===false;
+ let moments='';
+ if(t.kind==='timer_input'&&Array.isArray(r.failed)&&hasSection('scenarios')){
+   moments=orderedTimerChecks(r).slice(0,3).map(([entry,pass],index)=>{
+     if(pass!==false)return '';
+     const key=t.id+'~'+index,point=restoreMeasurement(key);
+     if(!point)return '';
+     return chip(entry.case+' · '+ms(point.cursor.time),'clauseTime',key)
+   }).join('')
+ }
+ const label=failed?mismatchCaption(t):t.title;
+ const more=btn('Открыть проверку','named',t.id,'','Показать условия и результаты '+t.id);
+ const sig=r.output||r.signal;
+ const link=sig&&D.logic?.[sig]?chip(sig,'showFn',sig):'';
+ return div('<div class="reason">'+esc(label)+'</div>'+(moments?div(moments,'measureTimes'):'')+
+    div(more+link,'measureCard'),failed?'observed failReason':'observed')
+}
+const statusKey={wrong:['×','Расхождение'],open:['?','Не хватает данных'],right:['✓','Совпало'],absent:['–','Нет проверки'],review:['↺','Пересмотр'],past:['·','История']};
 function statusNote(k){
  const r=M.assessment?.[k];if(!r)return '';
- const tone=r.status==='wrong'?'bad':r.status==='right'?'plain':'alert';
- const more=[r.audit_only?'Только общая процедура':'',r.required?'Обязательных '+r.required:'',r.diagnostic?'Диагностика '+r.diagnostic:''].filter(Boolean);
- return div(pill(statusKey[r.status][1],tone)+' '+sub(more.join(' · ')),'evrow')+
-  (r.concurrent?note('Связанный опыт успешен. Есть отдельные замечания диагностики.',true)+r.alerts.map(id=>chip(id,'named',id)).join(''):'')
+ const tone=r.status==='wrong'?'bad':r.status==='right'?'good':'alert';
+ const more=[r.matched?.length?'Совпало '+r.matched.length:'',r.failed?.length?'Расхождений '+r.failed.length:'',r.open?.length?'Нет данных '+r.open.length:'',r.audit_only?'Только общая проверка':''].filter(Boolean);
+ return div(pill(statusKey[r.status][1],tone)+' '+sub(more.join(' · ')),'evrow')
 }
 function matrixBoard(applied){
  const groups=new Map();
@@ -139,23 +203,38 @@ function matrixBoard(applied){
   const info=M.assessment?.[q.id]||{};
   const kind=info.status||(M.proof?.[q.id]?.active===false?'past':failed.length?'wrong':pending.length?'open':list.length?'right':'absent');
   const title=q.text.replace(/\\/g,'').split('\n')[0].replace(/^\s*\d+[.)]\s*/,'').trim();
-  return {q,kind,list,title,failed,pending,info}
+  const names=uniq(list.map(t=>t.title).filter(Boolean));
+  const label=q.title||(title.length>120&&names.length&&names.join(' · ').length<title.length
+    ?(names.length>1?'Проверки · ':'Проверка · ')+names.join(' · '):title);
+  return {q,kind,list,title,label,failed,pending,info}
  });
  const count=k=>rows.filter(r=>r.kind===k).length;
- const foot=rows.flatMap(r=>r.kind==='past'?[]:r.list);
  const pick=opts.grade||'all',choose=(k,n)=>btn(n,'focusGrade',k,(pick===k?'on ':'')+k);
- const supplementary=[['concurrent','Опыт прошёл, есть замечания'],['audit_only','Только общая процедура']];
+ const supplementary=[['concurrent','* Замечания диагностики'],['audit_only','○ Только общая проверка']];
  const controls=choose('all','Все · '+rows.length)+Object.entries(statusKey).filter(([k])=>count(k)).map(([k,v])=>choose(k,v.join(' ')+' · '+count(k))).join('')+
    supplementary.map(([key,label])=>{const n=rows.filter(o=>o.kind!=='past'&&o.info[key]).length;return n?choose(key,label+' · '+n):''}).join('');
  const active=rows.filter(r=>(pick==='all'||r.kind===pick||r.kind!=='past'&&supplementary.some(([k])=>pick===k&&r.info[k]))&&(!query||match(r.q)||match(r.list)));
- const cells=active.map(({q,kind,list,title,failed,pending})=>{
-  const n=list.length;
-  const marks=(failed.length?'× '+failed.length:'')+(pending.length?' ? '+pending.length:'')||statusKey[kind][0];
-  return '<button '+a('basis',q.id)+'class="resultCell '+kind+'" title="'+esc(q.id+' · '+title+' · '+statusKey[kind][1])+'">'+mono(q.id)+'<span>'+str(title)+'</span><b>'+esc(marks)+'</b>'+sub(n||'')+'</button>'
- }).join('');
- const footer='Проверок по этим пунктам '+foot.length+'   ·   совпали '+foot.filter(x=>x.passed===true).length+'   ·   расходятся '+foot.filter(x=>x.passed===false).length+'   ·   нет данных '+foot.filter(x=>x.passed==null).length;
- const keyed=foot.filter(t=>t.experiment);
- const experiments=keyed.length===foot.length?' · разных опытов '+uniq(keyed.map(v=>v.experiment)).length:'';
- sheet(div(controls,'gradeBar')+(active.length?div(cells,'resultGrid'):note('Нет подходящих пунктов'))+div(sub(footer+experiments),'checkTotal'),
-  'Цвет относится к заданным проверкам модели. Откройте пункт, чтобы увидеть независимые условия и диагностику.')
+ const counter=(n,cls)=>'<span class="score '+(n?cls:'empty')+'">'+(n||'·')+'</span>';
+ const summary=(q,kind,title)=>q.id+' · '+title+' · '+statusKey[kind][1];
+ const cells=active.map(({q,kind,list,title,label,failed,pending,info})=>{
+   const ok=list.filter(t=>t.passed===true).length;
+   const note=info.concurrent?'Есть отдельные замечания диагностики':info.audit_only?'Только общая проверка':'';
+   const hint=summary(q,kind,title)+' · Совпали '+ok+' · Расхождений '+failed.length+' · Нет данных '+pending.length+(note?' · '+note:'');
+   const marker='<span class="gradeMark">'+esc(statusKey[kind][0])+'</span>';
+   const more=note?'<span class="extraGrade" title="'+esc(note)+'">'+(info.concurrent?'*':'○')+'</span>':'';
+   return '<button '+a('basis',q.id)+'class="resultCell '+kind+'" title="'+esc(hint)+'" aria-label="'+esc(hint)+'">'+
+      mono(q.id)+marker+'<span class="criterionName">'+esc(label||q.id)+more+'</span>'+
+      counter(ok,'hit')+counter(failed.length,'miss')+counter(pending.length,'need')+counter(list.length,'total')+'</button>'
+ });
+ const header='<div class="resultHeader"><span>ID</span><span></span><span>Критерий</span><span title="Совпали">✓</span><span title="Расхождение">×</span><span title="Нет данных">?</span><span title="Всего проверок">Σ</span></div>';
+ const half=active.length>20?Math.ceil(active.length/2):active.length;
+ const columns=[cells.slice(0,half),cells.slice(half)].filter(group=>group.length)
+    .map(group=>div(header+group.join(''),'criterionColumn')).join('');
+ const keys=active.flatMap(r=>r.kind==='past'?[]:r.list);
+ const keyed=keys.filter(t=>t.experiment);
+ const experiments=keys.length&&keyed.length===keys.length?'  ·  Опытов '+uniq(keyed.map(t=>t.experiment)).length:'';
+ const total=active.length===rows.length?'Проверок по критериям ':'Проверок по выборке ';
+ const footText=total+keys.length+'  ·  Совпали '+keys.filter(x=>x.passed===true).length+'  ·  Расхождения '+keys.filter(x=>x.passed===false).length+'  ·  Не хватает данных '+keys.filter(x=>x.passed==null).length;
+ sheet(div(controls,'gradeBar')+(active.length?div(columns,'resultGrid'):note('Нет подходящих пунктов'))+
+   div(sub(footText+experiments),'checkTotal'),'Знак у ID показывает итог по критерию. В числовых графах указано количество проверок.')
 }

@@ -5,11 +5,14 @@
 <title>MY E3 · Проект</title>
 <style>@@STYLE@@</style></head>
 <body>
-<header><div id="brand"><img alt="" src="data:image/svg+xml;base64,@@ICON@@"><b>MY E3</b></div>
-<div id="proj"></div><div class="grow"></div><span id="valid"></span><button id="theme" title="Сменить тему" aria-label="Сменить тему">◐</button><button id="help" title="Справка">?</button></header>
-<nav id="nav"></nav><section id="bar"></section>
+<header id="ribbon"><div id="brand"><img alt="" src="data:image/svg+xml;base64,@@ICON@@"><b>MY E3</b></div>
+<nav id="nav" aria-label="Виды проекта"></nav>
+<div id="tools"><span id="valid"></span><button id="dock" aria-label="Свойства" title="Свойства" aria-controls="detail" aria-expanded="false"></button></div></header>
+<section id="bar" aria-label="Инструменты вида"></section>
 <main><article id="work" tabindex="0"><div class="waiting">Открываю расчётную модель…</div></article><aside hidden id="detail"></aside></main>
-<footer><button id="fromCheck" data-a="openCriterion" hidden></button><div id="status"></div><div class="grow"></div><div id="zoom"></div><span id="identity"></span></footer>
+<footer><div id="origin"><button id="fromCheck" data-a="openCriterion" hidden></button><button id="proj" title="Сведения о сборке"></button></div>
+<div id="camera"><button id="grid" title="Сетка" aria-label="Сетка" aria-pressed="true"></button><button id="theme" title="Сменить тему" aria-label="Сменить тему"></button><div id="zoom"></div></div>
+<div id="readout"><span id="status" role="status"></span><span id="legend" hidden></span><span id="identity" hidden></span><button id="help" aria-label="Справка" title="Справка"></button></div></footer>
 <script type="application/octet-stream" id="model">@@MODEL@@</script>
 <script type="application/octet-stream" id="parts">@@PARTS@@</script>
 <script type="application/octet-stream" id="glyphs">@@GLYPHS@@</script>

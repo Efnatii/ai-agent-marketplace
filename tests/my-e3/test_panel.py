@@ -5,6 +5,7 @@ import base64
 import gzip
 import json
 import re
+import unittest
 import test_mcp
 
 
@@ -92,6 +93,25 @@ class PanelProtocol(test_mcp.Protocol):
         self.assertEqual(model['data']['network'], net)
         self.assertEqual(len(model['parents']),len(parents))
         self.assertFalse(model['summary']['release']['physical_approval'])
+
+
+class PanelViewer(unittest.TestCase):
+    def test_identical_board_in_server_and_export(self):
+        from engine.panel_view import template
+        code = []
+        for hosted in (False, True):
+            page = template('model', 'parts', 'glyphs', hosted).decode('utf8')
+            # Check the rendered document, including the exact bytes allowed to run.
+            script, = re.findall(r'<script>(.*?)</script>', page, re.S)
+            digest = base64.b64encode(sha256(script.encode('utf8')).digest()).decode('ascii')
+            self.assertIn("script-src 'sha256-" + digest + "'", page)
+            self.assertIn("connect-src 'self'" if hosted else "connect-src 'none'", page)
+            for name in ('drafting.js', 'drafting-circuit.js', 'drafting.css'):
+                asset = (test_mcp.PLUGIN/'ui'/name).read_text(encoding='utf8')
+                self.assertEqual(page.count(asset), 1, name)
+            self.assertEqual(page.count('id="work"'), 1)
+            code.append(script)
+        self.assertEqual(*code)
 
 
 class SupplyEnvelopes(test_mcp.LocalCase):

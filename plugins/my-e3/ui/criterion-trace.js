@@ -131,8 +131,8 @@ function measurementCaption(m,changes){
  let msg;
  if(kind==='maintained'){
    const set=state('@SET'),out=state(k);
-   msg=(set==null?'SET снят':'SET = '+set)+(out==null?'':'   ·   по логике '+n+' = '+out)+
-       '   ·   Выбранному режиму для удержания нужен активный вход';
+   msg=(set==null?'Нет данных SET':'SET = '+set)+(out==null?'':'   ·   По формуле '+n+' = '+out)+
+       '   ·   Для удержания нужен активный вход';
  }else if(Number.isFinite(min)&&Number.isFinite(d)){
    const delta=d-min;
    msg=ms(d)+'   ·   минимум '+ms(min)+'   ·   Δ '+(delta>0?'+':'')+ms(delta)+(passed==null?'   ·   Требуется подтверждение':'');
@@ -156,8 +156,8 @@ function timerObservation(t) {
  const bar=uniq(list.map(([v])=>v.article).filter(Boolean)).join(', ');
  const reasons=uniq(list.map(([v])=>v.consequence).filter(Boolean));
  let body=split(name[r.aspect]||'Вход аппарата',bar?sub('Исполнение в модели · '+bar):'');
- if(reasons.length)body+=reasons.map(k=>note(k,true)).join('');
- if(list.length)body+=table(numeric?['Опыт','Факт, мс','Мин., мс','Δ, мс']:['Опыт','Вход','Момент, мс','Итог'],
+ if(reasons.length&&!(t.passed===false&&r.aspect==='maintained'))body+=reasons.map(k=>note(k,true)).join('');
+ if(list.length)body+=table(numeric?['Сценарий','В модели, мс','Мин., мс','Δ, мс']:['Сценарий','Вход','Момент, мс','Итог'],
   list.map(([v,status],index)=>{
    const valMs=v.ms??v.observed,canOpen=v.time!=null||v.at!=null&&v.ms!=null;
    const moment=canOpen&&hasSection('scenarios')?chip(v.case,'clauseTime',t.id+'~'+index):mono(v.case);
@@ -165,10 +165,10 @@ function timerObservation(t) {
    const delta=valMs!=null&&v.minimum!=null?valMs-v.minimum:null;
    return tr(numeric?[moment,val(valMs,4),val(v.minimum,4),
      pill((status==null?'? ':status?'✓ ':'× ')+(delta==null?'—':(delta>0?'+':'')+num(delta,4)),grade)]:
-     [moment,mono(v.channel||'—'),val(v.time,4),pill(status===false?'Конфликт':status==null?'Проверить':'Да',grade)])
+     [moment,mono(v.channel||'—'),val(v.time,4),pill(status===false?'Расхождение':status==null?'Нет данных':'Совпало',grade)])
   }));
  if(r.missing?.length)body+=note('Событие не наблюдалось · '+r.missing.join(', '),true);
- if(numeric)body+=sub('Δ = факт − минимум. Нажмите на опыт для перехода к событию.');
+ if(numeric)body+=sub('Δ = время в модели − минимум. Выберите сценарий, чтобы открыть событие.');
  if(!list.length&&!r.missing?.length)body+=note('Нет наблюдений этого входа.',true);
  if(r.output&&existsTab('schedule')&&hasSection('timer_inputs')){
   const options=(D.timer_screen||[]).filter(x=>x.signal===r.output);
