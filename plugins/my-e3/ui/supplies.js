@@ -21,7 +21,8 @@ function feedMatrix(){
  if(targets.includes(opts.feedSignal))targets.unshift(...targets.splice(targets.indexOf(opts.feedSignal),1));
  const group=rails.filter(k=>match(k)||match(names[k]?.title)||targets.some(t=>match(t)||match(names[t]?.title)));
  const cells=group.map(k=>{
-    const row=[mono(k)+' '+sub(names[k]?.title||''),mono(D.supply_map?.[k]?.domain||'')];
+    const source=D.supply_map?.[k]?.domain||list.find(t=>t.rail===k)?.rail_domain;
+    const row=[mono(k)+' '+sub(names[k]?.title||''),schemaInk.supply(k,source)+mono(source)];
     for(const key of targets){
        const i=index.get(k+'|'+key),v=list[i];
        if(!v){row.push('—');continue}
@@ -66,7 +67,7 @@ function availabilityBoard(){
  setbar(modeBar(modes)+
     (all?'':combo('supplyProfile',profiles,opts.supplyProfile,'Исходный режим'))+spacer+inp('Питание или аппарат'));
  if(!state)return sheet(note('В этой сборке нет наблюдаемых адресов питания.'));
- const powerLabel=s=>chip(s,'showFn',s)+' '+sub(clipped(names[s]?.title,32));
+ const powerLabel=s=>schemaInk.supply(s)+chip(s,'showFn',s)+' '+sub(clipped(names[s]?.title,32));
  const has=x=>!query||match(x)||match(names[x]?.title);
  if(all){
    const counters=[['Контрольные точки',power.length],['Режимы',point.length],['Аппараты',summary.devices]];
@@ -83,7 +84,7 @@ function availabilityBoard(){
  if(selMode==='lost'){
    const filtered=focus.filter(q=>match(q)||match(deviceLabel(q.device)));
    return sheet(stats([['Аппаратов с изменениями',focus.length],['Всего разрывов',state.tested??'—'],['Появлений питания',focus.filter(q=>q.unexpected.length).length]])+
-    page(filtered,['Аппарат','Ветвь','Цепи без питания','Появилось питание'],q=>tr([mono(q.device),str(DUTY[q.duty]?.title||q.duty),
+    page(filtered,['Аппарат','Ветвь','Цепи без питания','Появилось питание'],q=>tr([schemaInk.unit(q.device)+mono(q.device),str(DUTY[q.duty]?.title||q.duty),
      q.lost.map(t=>pill(t,'alert')).join(' '),q.unexpected.map(t=>pill(t,'bad')).join(' ')],'lossDetail',D.source_losses.indexOf(q))),
     'Изменения относительно выбранного режима при отключении одного аппарата. Штатное групповое отключение тоже учитывается.')
  }
@@ -190,7 +191,7 @@ function boundariesBoard(){
  const link=v=>v.length?mono(v.slice(0,2).join(', '))+(v.length>2?sub(' +'+(v.length-2)):''):sub('—');
  sheet(stats([['Стыки',all.length],['Транзит',all.filter(x=>x.direction==='through').length],['С местным чтением',all.filter(x=>x.role==='tap').length],
   ['Без местного отбора',all.filter(x=>x.role==='passive').length],['Не описано чтение',all.filter(x=>x.flags.includes('undeclared_read')).length,'badtext']])+
-  page(list,['Сигнал','Смежник','Назначение','Участие','Вход или источник','Кто читает','Зависимые команды','Статус'],q=>tr([mono(q.id),str(q.owner),str(q.title),str(usageRole[q.role]||q.role),
+  page(list,['Сигнал','Смежник','Назначение','Участие','Вход или источник','Кто читает','Зависимые команды','Статус'],q=>tr([mono(q.id),str(q.owner),str(q.title),schemaInk.boundary(q),
     link(uniq([...q.inputs,...q.local,...q.senders])),link(q.targets),link(q.affected),portFlags(q)],'borderPoint',q.id)),
   'Откройте сигнал для перехода к логике шкафа. Зависимость по формуле отдельно от факта исполнения команды.')
 }
@@ -203,7 +204,7 @@ function portDetail(id){
  const target=uniq(affected.map(k=>D.logic?.[k]?.target).filter(Boolean));
  const addr=target.map(k=>D.interface_roles.some(x=>x.id===k)?chip(k,'borderPoint',k):mono(k)).join(' ');
  const tests=D.contract_results?.filter(t=>t.kind==='usage'&&t.result?.id===id&&!t.retired)||[];
- side(q.id,heading(q.title,3)+sub(q.owner)+div(portFlags(q),'measureCard')+
+ side(q.id,heading(q.title,3)+sub(q.owner)+div(schemaInk.boundary(q)+portFlags(q),'portStatus')+
   (sel?note(sel,q.flags.includes('undeclared_read')):'')+
   format({'Роль в модели':usageRole[q.role],'Среда':v?.medium||'—','Источник':q.source||'—','Статус в исходнике':q.confirmed?'Подтверждено':'Нет подтверждения'})+
   (v?.purpose?note(v.purpose):'')+

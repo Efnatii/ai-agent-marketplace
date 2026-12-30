@@ -19,7 +19,7 @@ function protectView(){
    return sheet(stats([['Сравнений',limits.length],['Есть запас',limits.filter(x=>x.passed===true).length],
      ['За пределом или нет пути',limits.filter(x=>x.passed===false).length],['Не хватает данных',limits.filter(x=>x.passed==null).length]])+
      page(limits.filter(x=>match(x)),['Пара','Режим','Источник','Макс. КЗ, А','Предел, А','Запас, А','Сравнение'],x=>tr([
-       mono(deviceTag(x.first)+' → '+deviceTag(x.last)),str(x.profile?pathMode(x.profile):'—'),mono(x.root||'—'),
+       schemaInk.unit(x.first)+mono(deviceTag(x.first))+' → '+schemaInk.unit(x.last)+mono(deviceTag(x.last)),str(x.profile?pathMode(x.profile):'—'),mono(x.root||'—'),
        asNumber(x.maximum_a),asNumber(x.limit_a),mono(signUnits(x.margin_a,'А')),
        pill(x.reason,x.passed===false?'bad':x.passed===true?'good':'alert')],'limitPair',limits.indexOf(x))),
        'Запас по строке изготовителя для выбранного пути. Полная селективность проверяется отдельно.')
@@ -28,7 +28,7 @@ function protectView(){
    const rows=loops.filter(x=>match(x)||match(DUTY[x.service]?.tag));
    return sheet(stats([['Измерительных цепей',loops.length],['Проверено',loops.filter(x=>x.passed!=null).length],['Перегрузка или несоответствие',loops.filter(x=>x.passed===false).length]])+
     page(rows,['Ввод','Комплект','Фаза','Коэффициент','Предел, Ом','Петля, Ом','Приборы, ВА','Провода, ВА','Запас, ВА','Проверка'],q=>tr([
-     mono(DUTY[q.service]?.tag||q.service),mono(q.device),mono(q.phase),str(q.ratio||'—'),
+     mono(DUTY[q.service]?.tag||q.service),schemaInk.swatch('current_sensor',q.device)+mono(q.device),mono(q.phase),str(q.ratio||'—'),
      ...['limit_ohm','loop_ohm','instrument_va','line_va','reserve_va'].map(s=>asNumber(q[s],5)),
      q.passed==null?pill(q.reason,'alert'):test(q.passed)],'ctCheck',loops.indexOf(q))),
      'Нагрузка приборов и потери в обоих проводах при номинальном вторичном токе')
@@ -39,7 +39,7 @@ function protectView(){
    note('Для сравнения нужны нижняя и верхняя границы времени обоих аппаратов и диапазон токов в месте повреждения.'),
    'Нет расчёта по огибающим');
   return sheet(page(rows,['Опыт','Верхний','Нижний','Интервал, А','Требуется, мс','Худшая точка, А','Запас, мс','Условие'],q=>tr([
-   mono(q.id),mono(DUTY[q.source]?.tag||q.source),mono(DUTY[q.receiver]?.tag||q.receiver),mono(num(q.minimum)+' – '+num(q.maximum)),
+   mono(q.id),schemaInk.swatch(schemaInk.duty(q.source))+mono(DUTY[q.source]?.tag||q.source),schemaInk.swatch(schemaInk.duty(q.receiver))+mono(DUTY[q.receiver]?.tag||q.receiver),mono(num(q.minimum)+' – '+num(q.maximum)),
    val(q.gap_ms,4),asNumber(q.worst?.a,4),asNumber(q.worst?.margin_ms,4),test(q.passed)],'bandPlot',cases.indexOf(q))),
    'Сравниваются огибающие в заданном диапазоне. Откройте строку для графика.')
  }
@@ -52,7 +52,7 @@ function protectView(){
  const lookup=new Map(filtered.map(x=>[x.first+'|'+x.last,x]));
  const tableRows=targets.map(z=>{
   const r=filtered.find(x=>x.last===z);
-  return tr([mono(deviceTag(z)),str(DUTY[r.receiver]?.title||r.receiver),asNumber(r.i_down),...cols.map(s=>{
+  return tr([schemaInk.unit(z)+mono(deviceTag(z)),str(DUTY[r.receiver]?.title||r.receiver),asNumber(r.i_down),...cols.map(s=>{
    const q=lookup.get(s+'|'+z);
    if(!q)return sub('·');
    const v=q.delta,tip=q.upstream+' → '+q.downstream+' · '+signUnits(v,'А');

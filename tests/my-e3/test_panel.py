@@ -104,6 +104,36 @@ class PanelProtocol(test_mcp.Protocol):
 
 
 class PanelViewer(unittest.TestCase):
+    def test_compare_exposes_observed_width_and_no_command_separately(self):
+        from engine.view_facts import observation
+        def sample(parts):
+            return observation(dict(kind='pulse_order',result=dict(orders=parts)))
+        self.assertEqual(sample([]),{})
+        muted=dict(seen=False,passed=True,segments=[])
+        absent=sample([muted])
+        self.assertEqual(absent['mode'],'inhibited')
+        self.assertNotIn('unit',absent)
+        self.assertNotIn('reading',sample([dict(first='X',segments=[])]))
+        y=sample([muted,dict(first='B',seen=True,passed=False,
+                            segments=[dict(width_ms=25),dict(width_ms=0,passed=False)])])
+        self.assertEqual((y['mode'],y['reading'],y['unit']),('pulse',0,'мс'))
+        self.assertEqual(y['orders'][1]['first'],'B')
+        self.assertEqual(len(y['orders'][1]['segments']),2)
+
+    def test_contact_projection_distinguishes_allocations_and_numbering(self):
+        from engine.view_facts import components
+        def device(owner, pin):
+            return components(dict(bodies=[dict(id=owner,driver='X',article='type')],
+                wire_contacts=[dict(id='arm',group_no=1,kind='no',pins=['11',pin],
+                                    owner=owner,left='S',right='N',drive='X',output='Y')],
+                group_usage=[dict(contacts=['arm'],targets=['Y','Z'],assigned=True),
+                             dict(contacts=['input'],group=2,owner='B',targets=['Y'],feeds=[owner])]))
+        x,y,z=device('A.1','14'),device('A.2','14'),device('A.2','24')
+        self.assertEqual(x['bodies']['A.1']['occupancy'],y['bodies']['A.2']['occupancy'])
+        self.assertNotEqual(y['bodies']['A.2']['occupancy'],z['bodies']['A.2']['occupancy'])
+        self.assertEqual(x['contacts']['arm']['targets'],['Y','Z'])
+        self.assertEqual(x['pickups']['input']['feeds'],['A.1'])
+
     def test_view_preserves_gate_structure_and_ports(self):
         from engine.panel_view import drawing_terms, drawing_stencils
         logic = {'CMD': {'expr': 'ARM & (AUTO | LOCAL)', 'required': '~LOCK',
@@ -147,7 +177,7 @@ class PanelViewer(unittest.TestCase):
             for name in ('drafting.js', 'drafting-circuit.js', 'drafting.css', 'navigation.js', 'navigation.css',
                          'origin.js', 'origin.css', 'cad-details.css', 'cad-tools.js','junctions.js',
                          'role-signs.js', 'logic-field.js', 'bus-field.js',
-                         'power-graph.js', 'pole-view.js', 'interval-plot.js', 'compare.js'):
+                         'power-graph.js', 'pole-view.js', 'interval-plot.js', 'compare-data.js', 'compare.js','compare.css'):
                 asset = (test_mcp.PLUGIN/'ui'/name).read_text(encoding='utf8')
                 self.assertEqual(page.count(asset), 1, name)
             self.assertEqual(page.count('id="work"'), 1)

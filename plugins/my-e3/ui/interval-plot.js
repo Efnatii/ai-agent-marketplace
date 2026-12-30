@@ -28,13 +28,13 @@ function intervalPlot(menu){
  setbar(menu+select+cadButton('Контрольные точки и входные события','boundDetail',q.i,'state')+
    (existsTab('trace')?cadButton('Весь опыт · '+q.case,'atTime',timeAnchor(q.case,q.signal,q.start??q.end,q.end),'trace'):'')+crossLinks(signal));
  const begin=q.start??q.end,end=q.end,one=begin===end,span=end-begin;
- const x0=242,x1=1088,at=t=>one?(x0+x1)/2:x0+(x1-x0)*(t-begin)/span;
+ const x0=294,x1=1140,at=t=>one?(x0+x1)/2:x0+(x1-x0)*(t-begin)/span;
  const inputs=(q.inputs||[]).filter(x=>begin<=x.t&&x.t<=end);
  const inGroups=by(inputs,'input');
  const marks=uniq([begin,...inputs.map(v=>v.t),...q.changes.map(x=>x[0]),end]).filter(t=>t>=begin&&t<=end).sort((a,b)=>a-b);
  const lanes=[{label:q.signal,initial:q.seen[0],changes:q.changes,output:true},
    ...inGroups.map(([k,a])=>({label:k,initial:null,changes:a.map(v=>[v.t,v.level])}))];
- const y0=206,step=88,last=y0+(lanes.length-1)*step,h=last+142,width=1236;
+ const y0=206,step=88,last=y0+(lanes.length-1)*step,h=last+142,width=1288;
  const current=(opts.cursorFor===q.i&&opts.cursorMs!=null)?opts.cursorMs:(q.changes[0]?.[0]??end);
  const t=Math.min(end,Math.max(begin,current)),bad=['miss','other_failure'].includes(q.status);
  const name=names[signal]?.title||fn[signal]?.title;
@@ -61,7 +61,8 @@ function intervalPlot(menu){
  lanes.forEach((lane,j)=>{
    const y=y0+j*step,sy=v=>y+(v? -19:19);
    lane.y=y;lane.changes=lane.changes.filter(c=>c[0]>=begin&&c[0]<=end).slice().sort((a,b)=>a[0]-b[0]);
-   s+=txt(28,y-4,clipped(lane.label,24),'tech','start')+txt(28,y+18,j?'Вход':'Выход',j?'caption cadViolet':'caption cadBlue','start');
+   s+=schemaInk.figure(schemaInk.signal(lane.label),44,y+2,1.16,j?'var(--ink)':'var(--accent)')+
+     txt(78,y-4,clipped(lane.label,23),'tech','start')+txt(78,y+18,j?'Вход':'Выход',j?'caption cadViolet':'caption cadBlue','start');
    s+=txt(x0-17,y-14,'1','small')+txt(x0-17,y+23,'0','small')+
       ln(x0,sy(1),x1,sy(1),'thin')+ln(x0,sy(0),x1,sy(0),'thin');
    let before=lane.initial,prev=begin;

@@ -113,6 +113,7 @@ function changeCircuit(key,mode){
  hide();jump('control',mode)
 }
 function cadSelection(el){
+ if(el.dataset.compare!=null)return comparisonBoard.choose(el);
  const k=el.dataset.select,v=el.value;
  if(k==='level'){
    const i=D.frame_signals.indexOf(opts.signal);
@@ -134,7 +135,6 @@ function cadSelection(el){
  else if(k==='timeSignal'){opts.intervalSignal=v;delete opts.intervalIndex;delete opts.cursorMs}
  else if(k==='sample'){opts.intervalIndex=Number(v);delete opts.cursorMs}
  else if(k==='timeClass'){opts.timeClass=v;delete opts.intervalIndex;delete opts.intervalSignal;delete opts.cursorMs}
- else if(k==='studyPick'){opts.studyPick=v}
  else return false;
  pg=0;hide();render();return true
 }
@@ -156,7 +156,7 @@ function cadAction(t,k){
  case 'cadPrev':stepMoment(-1);break;
  case 'cadNext':stepMoment(1);break;
  case 'cadPosition':opts.normalSigns=!opts.normalSigns;opts.pathAxis='';render();break;
- case 'trialCompare':opts.studyPick=k;hide();jump('study','comparison');break;
+ case 'trialCompare':comparisonBoard.read(k);hide();jump('study','comparison');break;
  default:return false
  }
  return true

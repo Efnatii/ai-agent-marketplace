@@ -1,4 +1,4 @@
-"""A single offline drawing board for a pinned compilation. Contains only data from the selected build."""
+"""One pinned drawing board. Comparison data is restricted to explicitly selected builds."""
 import base64,gzip,json
 from hashlib import sha256
 from .common import ROOT,home,stem,export_file,ensure
@@ -93,6 +93,7 @@ def context(name,b):
     from . import PLUGIN_VERSION
     return dict(name=name,revision=b['revision'],build=b.get('build'),identity=b['identity'],engine=b.get('engine'),
         viewer_version=PLUGIN_VERSION,view_rules=b.get('_view_rules',{}),
+        can_compare=bool(variants or b.get('_view_rules',{}).get('compare_builds')),
         sample_index=sample_index(b['results']),drawing_terms=drawing_terms(b['results']),
         stencils=drawing_stencils(),
         indications=[v['signal'] for v in b['results'].get('circuits',[]) if v.get('kind')=='indicator'],
@@ -127,8 +128,8 @@ def _study_views(study):
 def template(model,parts,glyphs,hosted=False):
     ui=ROOT/'ui'
     tpl=(ui/'panel.html').read_text('utf8')
-    code='\n'.join((ui/f).read_text('utf8')for f in ('panel.js','evidence.js','diagnostics.js','criterion-trace.js','supplies.js','protection.js','trials.js','timerange.js','operators.js','statecost.js','acload.js','lineage.js','memory.js','drafting.js','junctions.js','role-signs.js','logic-field.js','bus-field.js','drafting-circuit.js','power-graph.js','pole-view.js','cad-tools.js','interval-plot.js','compare.js','origin.js','navigation.js','workspace.js'))
-    style='\n'.join((ui/f).read_text('utf8')for f in ('panel.css','workspace.css','diagnostics.css','drafting.css','navigation.css','origin.css','cad-details.css'))
+    code='\n'.join((ui/f).read_text('utf8')for f in ('panel.js','evidence.js','diagnostics.js','criterion-trace.js','supplies.js','protection.js','trials.js','timerange.js','operators.js','statecost.js','acload.js','lineage.js','memory.js','drafting.js','junctions.js','role-signs.js','logic-field.js','bus-field.js','drafting-circuit.js','power-graph.js','pole-view.js','cad-tools.js','interval-plot.js','compare-data.js','compare.js','origin.js','navigation.js','workspace.js'))
+    style='\n'.join((ui/f).read_text('utf8')for f in ('panel.css','workspace.css','diagnostics.css','drafting.css','navigation.css','origin.css','cad-details.css','compare.css'))
     csp="'sha256-"+b64(sha256(code.encode('utf8')).digest())+"'"
     tpl=tpl.replace("script-src 'unsafe-inline'","script-src "+csp)
     if hosted:tpl=tpl.replace("connect-src 'none'","connect-src 'self'")
@@ -150,6 +151,9 @@ def view(name,b,references='common'):
     """The offline export is an explicit request. The hosted path never calls export_file."""
     model=context(name,b)
     model['data']=dict(b['results'])
+    if model['can_compare']:
+        from .view_facts import comparison
+        model['comparison']=comparison(name,b)
     resources=assets(references)
     equipment=resources['parts']()
     glyphs=resources['glyphs']()
@@ -168,6 +172,14 @@ def resolve(name,build_id=None,revision=None,token=None,variant=None,view_rules=
         return b
     from .api import VIEW_RULES,validate
     validate(view_rules,VIEW_RULES)
+    history=view_rules.get('compare_builds',[])
+    if history:
+        ensure(b.get('build') and b['editor']['intent'].get('kind')=='assembly',
+               'Выберите рассчитанную сборку щита')
+        ensure(len(set(history))==len(history) and b['build'] not in history,
+               'В compare_builds укажите другие сборки без повторов')
+        from .view_facts import pinned
+        b=dict(b,_peers=pinned(name,history))
     modes=view_rules.get('power_order',['main','part','all'])
     ensure(len(set(modes))==3,'Укажите три разных вида щита — main, part, all')
     priorities=view_rules.get('first',[])
@@ -225,12 +237,18 @@ def prepare_view(name,references='common',**selector):
           'function_map','module_progress','dependencies','contract_results','hardware_status','memory_paths','timer_screen')
     from functools import lru_cache
     from .panel_campaign import project
+    if info['can_compare']:
+        from .view_facts import comparison
+        @lru_cache(maxsize=1)
+        def compare():
+            return comparison(name,b)
+        parts['comparison']=compare
     @lru_cache(maxsize=3)
     def branch(variant):
         return b if b.get('variant')==variant else project(b,variant)
     def register(prefix,variant,keys):
         def get():return branch(variant)['results']
-        parts[prefix+'model']=lambda:info if variant==b.get('variant') else dict(context(name,branch(variant)),hosted=True,data={},view_rules=info['view_rules'])
+        parts[prefix+'model']=lambda:info if variant==b.get('variant') else dict(context(name,branch(variant)),hosted=True,data={},view_rules=info['view_rules'],can_compare=info['can_compare'])
         parts[prefix+'core']=lambda:{k:get()[k]for k in core if k in keys}
         parts[prefix+'details']=lambda:{k:get()[k]for k in keys if k not in core and k!='search_tree'}
         for k in keys:parts[prefix+'stage.'+k]=lambda k=k:get()[k]

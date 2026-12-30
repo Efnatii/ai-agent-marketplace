@@ -24,7 +24,8 @@ function variantSelector(){
 }
 function switchTrial(id){
   const row=M.variants.find(v=>v.id===id);if(!row||!hosted)return;
-  const key=location.hash.startsWith('#'+tab+'/')?location.hash.slice(1):tab;
+  const key=tab==='study'&&sel.study==='comparison'?'study/comparison/'+encodeURIComponent(id):
+     location.hash.startsWith('#'+tab+'/')?location.hash.slice(1):tab;
   location.assign('?v='+row.n+'#'+key)
 }
 function trialBadge(x){
@@ -98,12 +99,14 @@ function trialMatrix(s,block){
   const rows=grid.ids.map((id,i)=>{
     const item=named.get(id)||{id,title:id};
     const states=all.map(a=>a.result[i]);
-    const diff=states.some(x=>x!==states[0]);
+    const changed=states.some(x=>x!==states[0]);
+    const observed=all.some(x=>x.labels[id]!==all[0].labels[id]);
+    const diff=changed||observed;
     const measured=all.some(x=>x.labels[id]!=null);
     const adverse=states.includes('-');
     const pending=states.includes('?');
     const target=s.target==='contract_results.'+id;
-    return {item,i,diff,states,adverse,pending,measured,target}
+    return {item,i,diff,changed,observed,states,adverse,pending,measured,target}
   });
   const sample=opts.studyFilter||'relevant';
   let visible=rows.filter(x=>match(x.item)&&({relevant:x.diff||x.measured||x.target,delta:x.diff,
@@ -114,12 +117,15 @@ function trialMatrix(s,block){
     const icon={'+':'✓','-':'×','?':'?',x:'—'}[c];
     const caption={'+':'Совпало','-':'Расхождение','?':'Нет данных',x:'История'}[c];
     const code={'+':'ok','-':'fail','?':'pending',x:'old'}[c];
-    const name=icon+' '+(label||caption);
+    const noStart=c==='+'&&/нет пуска|пуска нет/i.test(label||'');
+    const name=(noStart?'○':icon)+' '+(label||caption);
+    if(noStart)return !hosted&&q.id!==M.variant?pill(name,'alert'):
+         btn(name,'studyTest',q.n+'~'+r.i,'study-cell pending',q.id+' · Команда не появилась. Длительность не установлена.');
     return !hosted&&q.id!==M.variant?pill(name,c==='+'?'good':c==='-'?'bad':'plain'):
         btn(name,'studyTest',q.n+'~'+r.i,'study-cell '+code,q.id+' · '+r.item.title+' · '+caption)
   };
   const skipped=s.choices.filter(q=>q.state!=='computed');
-  let head=stats([['С изменением',rows.filter(x=>x.diff).length],['С расхождением',rows.filter(x=>x.adverse).length],
+  let head=stats([['Изменился итог',rows.filter(x=>x.changed).length],['Только наблюдение',rows.filter(x=>!x.changed&&x.observed).length],['С расхождением',rows.filter(x=>x.adverse).length],
       ['Ветвей с расчётом',all.length-1],['До расчёта исключено',skipped.length]]);
   if(skipped.length)head+=div(skipped.slice(0,12).map(q=>chip(q.id+' · '+trialReason[q.state],'studyDetail',q.id)).join(''),'trial-exits');
   const list=page(visible,['Пункт','Проверка',...view.map(r=>r.n?r.id:'Основа')],r=>tr([chip(r.item.ref,'basis',r.item.ref),
@@ -131,17 +137,17 @@ function trialSubject(s){
   return check?[check.ref,check.title||check.id].filter(Boolean).join(' · '):s.target
 }
 function trialBoard(){
+  if(sel.study==='comparison')return comparisonBoard.show();
   const s=D.study,control={id:'BASE',metrics:s.base,title:'Исходная редакция'};
   let rows=s.choices,skipped=rows.filter(r=>r.state!=='computed'),all=[control,...rows.filter(r=>r.state==='computed')];
   const mode=sel.study;
-  if(mode==='comparison')return compareDesigns(s,control);
   const pageSize=7;
   const paged=['comparison','range','checks'].includes(mode)&&all.length>pageSize+1;
   const pages=Math.max(1,Math.ceil((all.length-1)/pageSize));
   const no=Math.min(pages-1,Math.max(0,Number(opts.studyBlock)||0));
   const ranges=uniq(all.flatMap(r=>(r.metrics.timing||[]).map(t=>t.source+' → '+t.sink)));
   setbar(modeBar()+
-      (mode==='checks'?combo('studyFilter',[['relevant','Цель и изменения'],['delta','Изменился итог'],['negative','С расхождением'],['unknown','Нет данных'],['all','Все проверки']],opts.studyFilter||'relevant','Показывать'):'')+
+      (mode==='checks'?combo('studyFilter',[['relevant','Цель и изменения'],['delta','Изменился итог или наблюдение'],['negative','С расхождением'],['unknown','Нет данных'],['all','Все проверки']],opts.studyFilter||'relevant','Показывать'):'')+
       (mode==='range'&&ranges.length>1?combo('studyPair',ranges.map(r=>[r,r]),opts.studyPair||ranges[0],'Пара команд'):'')+
       spacer+(paged?combo('studyBlock',Array.from({length:pages},(_,i)=>[i,(i*pageSize+1)+'–'+Math.min((i+1)*pageSize,all.length-1)]),no,'Группа вариантов'):
       sub(s.target?clipped(trialSubject(s),45):'Условия приёмки сохранены')));

@@ -102,8 +102,9 @@ add('verify','Холодное открытие и повтор без кэша.
 VIEW_RULES=obj(dict(power_order=dict(type='array',items=enum('main','part','all'),minItems=3,maxItems=3),
                     power_start=enum('main','part','all'),sort=enum('tag','module','zone'),
                     first=dict(type='array',items=STR,maxItems=32),duty=STR,
-                    control=enum('ALL','BUS','NETS'),signal=STR))
-VIEW_RULES['description']='Щит. Порядок видов main, part, all. Первые назначения по ID, ветвь, функция и вид схемы. Без изменения соединений.'
+                    control=enum('ALL','BUS','NETS'),signal=STR,
+                    compare_builds=dict(type='array',items=INT,maxItems=8)))
+VIEW_RULES['description']='Щит. Порядок видов main, part, all, назначения, ветвь, функция и вид схемы. В compare_builds можно явно выбрать другие сборки этого проекта для таблицы сравнения.'
 add('view','Открыть приватную локальную страницу без записи HTML. Вернуть ссылку, session и идентичность сборки.',
     {**CIRCUIT,'revision':INT,'references':enum('common','local','off'),'idle_minutes':INT,'view_rules':VIEW_RULES},['name'],True)
 add('close_view','Закрыть сеанс локального просмотра по его квитанции.',dict(session=STR),['session'],True)

@@ -41,6 +41,16 @@ const schemaInk=(()=>{
    else if(k==='alarm')z=trace('M0 -12L13 10H-13ZM0 -5V3M0 5V7',c);
    else if(k==='neutral'||k==='return')z=trace('M-18 0H18',c);
    else if(k==='dry')z=art('g755_no',2.3);
+   else if(k==='mergePower')z=trace('M-19 -9H-3L5 0H19M-19 9H-3L5 0',c)+tri(19,0,0,c);
+   else if(k==='limitInrush')z=trace('M-17 10H-10V-5H-3L7 6H17M-17 -10H17',c);
+   else if(k==='interlock')z=trace('M-17 -7H-8L2 -13M5 -7H17M-17 7H-8L2 1M5 7H17',c)+
+        '<path d="M-4 -9V5" stroke="'+c+'" stroke-dasharray="3 2" stroke-width="1.3"/>';
+   else if(k==='transferPair')z=art('g755_co',2);
+   else if(k==='ssr')z=trace('M-18 0H-12M12 0H18M-12 -12H12V12H-12ZM-7 6H-2V-6H7M-2 6L4 0',c);
+   else if(k==='ecb')z=trace('M-18 0H-12M12 0H18M-12 -11H12V11H-12ZM-4 -6V6M0 -5L7 0L0 5',c);
+   else if(k==='storedPower')z=trace('M-19 0H-9M9 0H19M-9 -10H9V10H-9ZM-5 -4H0M-2.5 -6.5V-1.5M2 4H7',c);
+   else if(k==='phaseCheck')z=trace('M-20 -8H-6M-20 0H-6M-20 8H-6M-6 -13H17V13H-6ZM-1 2L3 6L12 -6',c);
+   else if(k==='dcBackup')z=art('g721_sign_dc_alt',1.7,true,0,0)+trace('M-19 0H-10M10 0H19M-10 -10H10V10H-10ZM0 10V14M-6 14H6',c);
    else if(k==='external'||k==='out'||k==='signal'||k==='feedback'){
      z=trace(k==='feedback'?'M-14 6H10V-6H-14M-8 -12L-14 -6L-8 0':'M-16 0H13M-14 -6V6',c)+
        (k==='feedback'?'':tri(17,0,0,c))
@@ -120,6 +130,37 @@ const schemaInk=(()=>{
    return '<g transform="translate('+x+' '+y+') scale(-1 1)" data-throw="'+(ref?'rest':selected?'no':'nc')+'">'+
      glyph(k,0,0,scale,false,live?hot:pen,draw)+'</g>'
  }
+ // A dashed line is the system boundary. The tap is the only junction here.
+ function boundary(r){
+    const tip=usageRole[r.role]||r.role;
+    const ink=r.role==='outside'?'var(--muted)':r.role==='send'?'var(--safe)':'var(--accent)';
+    const dash=x=>'<path d="M'+x+' 1V31" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="4 3"/>';
+    const dot=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="2.45" fill="'+ink+'"/>';
+    const path=d=>trace(d,ink,1.65);
+    let z='';
+    switch(r.role){
+      case 'read':z=dash(21)+path('M3 16H41')+tri(44,16,0,ink);break;
+      case 'send':z=dash(21)+path('M44 16H7')+tri(3,16,180,ink);break;
+      case 'duplex':z=dash(21)+path('M3 10H42M44 22H5')+tri(44,10,0,ink)+tri(3,22,180,ink);break;
+      case 'outside':z=dash(39)+path('M1 16H29')+tri(31,16,0,ink);break;
+      case 'passive':case 'tap':
+        z=dash(13)+dash(37)+path('M1 12H48');
+        if(r.role==='tap')z+=path('M25 12V26')+dot(25,12)+tri(25,30,90,ink);
+        break;
+      default:return esc(tip)
+    }
+    return '<span class="boundaryRole" title="'+esc(tip)+'" data-boundary="'+esc(r.role)+'">'+
+      '<svg aria-hidden="true" width="49" height="32" viewBox="0 0 49 32">'+z+'</svg>'+esc(tip)+'</span>'
+ }
+ function supply(id,domainName){
+   const t=domain(domainName||D.supply_map?.[id]?.domain||names[id]?.domain);
+   return t==='signal'?'':swatch(t,id)
+ }
+ function unit(id){
+   const d=devices?.[id],kind=d?.kind;
+   if(!kind)return '';
+   return swatch(kind,d.label||id)
+ }
  function operator(c){
    const k=names?.[c.drive]?.kind;
    return !coil?.[c.owner]&&['selector','button'].includes(k)?k:null
@@ -127,7 +168,7 @@ const schemaInk=(()=>{
  function port(key){
    return key==='TRIGGER'?'trigger':key==='RESET'?'reset':'signal'
  }
- return {figure,branch,signal,duty,domain,swatch,contact,changeover,stencil,operator,port}
+ return {figure,branch,signal,duty,domain,swatch,contact,changeover,stencil,operator,port,boundary,supply,unit}
 })();
 
 function contactSample(c,actual){

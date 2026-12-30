@@ -77,6 +77,7 @@ function workModes(id){
  case 'availability':return [['levels','Наличие'],['pairs','Общие отказы'],['lost','По аппаратам'],...(has('feed_review')?[['feeds','Выбор питания']]:[])];
  case 'inrush':return [['summary','По питанию'],['members','Потребители'],['cases','По сценариям']];
  case 'study':{
+    if(!hasSection('study'))return [['comparison','Сравнение']];
   const s=D.study,checks=s?!!s.observations?.ids:M.study_views?.checks;
   const ranges=s?s.base?.timing?.length||s.choices.some(q=>q.state==='computed'&&q.metrics?.timing?.length):M.study_views?.ranges;
   return [['comparison','Сравнение'],...(checks?[['checks','По условиям']]:[]),...(ranges?[['range','Запас времени']]:[]),

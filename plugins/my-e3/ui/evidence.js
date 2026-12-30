@@ -298,7 +298,8 @@ function branchBoard(){
    const timing=({hold:'pulse',ton:'onDelay',tof:'offDelay',edge:'trigger',latch:'memory',qualify:'memory'})[names[pick]?.behavior]||'pulse';
    const root=M.drawing_terms?.[pick]?.expr,op=Array.isArray(root)?({'&':'and','|':'or','!':'not'})[root[0]]:'signal';
    const stageSign=({formula:op,conductors:'open',time:timing,power:schemaInk.duty(pick),
-     hardware:'coil',supply:schemaInk.domain(names[pick]?.domain),phase:'ac',topology:'signal'})[kind];
+     hardware:schemaInk.duty(pick)||schemaInk.branch(names[pick])||schemaInk.signal(pick),
+     supply:schemaInk.domain(names[pick]?.domain),phase:'ac',topology:'signal'})[kind];
    const box=rect(stepX-3,y-36,stepEnd-stepX+6,72,'hotzone',0)+
      schemaInk.figure(stageSign||'signal',stepX+32,y,1.1,active?'var(--accent)':'var(--ink)')+
      (active?ln(stepEnd-2,y-30,stepEnd-2,y+30,'inkFocus'):'');

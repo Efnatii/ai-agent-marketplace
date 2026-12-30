@@ -9,7 +9,7 @@ const word=(v)=>String(v??'').replaceAll('|',' ∨ ').replaceAll('&',' ∧ ').re
 const splitLines=(s,n)=>{let a=[''];for(let t of String(s).split(' ')){let k=a.length-1;if(a[k]&&a[k].length+t.length+1>n){a.push('');k++}a[k]+=(a[k]?' ':'')+t}return a};
 function fetchPiece(k){
  const v=new URLSearchParams(location.search).get('v');
- if(v!==null&&/^\d{1,3}$/.test(v)&&!['parts','glyphs'].includes(k))k='v.'+v+'.'+k;
+ if(v!==null&&/^\d{1,3}$/.test(v)&&!['parts','glyphs','comparison'].includes(k))k='v.'+v+'.'+k;
  if(!requests.has(k)) requests.set(k,fetch('data/'+encodeURIComponent(k),{cache:'no-store'}).then(r=>{
     if(!r.ok)throw Error('Данные не получены. Откройте новую ссылку MY E3.');return r.json()
  }).catch(e=>{requests.delete(k);throw e}));
@@ -135,7 +135,7 @@ async function workspace(){
  studioTabs.set('findings',risksView);
  tabs.splice(logic.length?1:0,0,['findings','Проверки']);
  installEvidence();
- if(exists('study'))installTrials();
+ if(exists('study')||M.can_compare)installTrials();
  if(!M.draft&&D.function_map?.length&&existsTab('control')&&exists('wire_contacts','frames','frame_signals')){
    const preferred=['control','power','flow','branch','state','trace','schedule','catalogue','progress'];
    const priority=x=>preferred.includes(x)?preferred.indexOf(x):preferred.length;
@@ -322,6 +322,9 @@ async function render(){
    drawNav();
    if(studioTabs.has(tab)){
      const f=studioTabs.get(tab);if(f.needs?.length)await dataStage(...f.needs);
+    if(tab==='study'&&sel.study==='comparison'&&hosted&&!M.comparison){
+      M.comparison=await fetchPiece('comparison')
+    }
      if(tab==='memory'&&sel.memory==='path')await dataStage('memory_episodes');
      if(tab==='ownership'&&sel.ownership==='cascade')await dataStage('group_usage','coils','bodies','wire_contacts');
      if(tab==='ownership'&&['controls','cascade'].includes(sel.ownership)&&!readiness){
@@ -372,7 +375,7 @@ async function render(){
      tab==='joins'&&opts.joinPick!=='*'?$('sl_joinPick')?.value:
      tab==='progress'&&mode==='response'?$('sl_probeCase')?.value:
      tab==='progress'&&mode==='terms'?$('sl_embeddedSignal')?.value:
-     tab==='study'&&mode==='comparison'&&opts.studyPick?opts.studyPick:
+     tab==='study'&&mode==='comparison'?comparisonBoard.address():
      tab==='study'&&mode==='checks'&&opts.studyFilter!=='relevant'?opts.studyFilter:
      tab==='catalogue'&&mode==='scope'?opts.coverageArea:tab==='catalogue'&&mode==='matrix'&&opts.grade!=='all'?opts.grade:null;
    const atEvent=tab==='trace'&&sel.trace==='local'&&opts.span==='event'&&opts.ev===opts.cursor?.id;

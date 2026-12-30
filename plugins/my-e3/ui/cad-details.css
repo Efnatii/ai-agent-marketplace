@@ -34,6 +34,16 @@ nav#nav::-webkit-scrollbar,#bar::-webkit-scrollbar,#viewList::-webkit-scrollbar,
 .contactSample text{font:600 12px var(--mono);fill:var(--ink)}
 .stockSign{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;min-width:85px}
 .stockSign svg.sample{height:39px}
+.boundaryRole,.portStatus{display:inline-flex;align-items:center;gap:7px;vertical-align:middle}
+.boundaryRole svg{flex:none;margin:-3px 0}
+.portStatus{display:flex;flex-wrap:wrap;margin:9px 0}
+.origin-yes{color:var(--ink)}
+.origin-pins,.origin-role,.stockRole{color:var(--accent)}
+.origin-peer{color:var(--hot)}
+.origin-no{color:var(--muted)}
+.stockRole{display:flex;align-items:center;margin:12px 0;gap:12px}
+.stockRole .roleSwatch{width:98px;height:64px}
+.stockSign[data-sign-source=role]{padding-left:6px}
 .stockSketch{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:9px;margin:6px 0 18px}
 .stockSketch button{border:0;border-bottom:1px solid var(--snap);border-radius:0;display:block;min-width:0;height:auto;line-height:1.3;white-space:normal;overflow-wrap:anywhere;padding:5px 4px 8px;background:transparent;font-size:12px}
 .stockSketch button:hover,.stockSketch button:focus-visible{background:var(--soft);color:var(--accent)}
