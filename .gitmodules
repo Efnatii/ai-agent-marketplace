@@ -1,0 +1,44 @@
+[submodule "upstream/memory-atlas/basic-memory"]
+	path = upstream/memory-atlas/basic-memory
+	url = https://github.com/basicmachines-co/basic-memory.git
+	shallow = true
+[submodule "upstream/memory-atlas/tiddlywiki"]
+	path = upstream/memory-atlas/tiddlywiki
+	url = https://github.com/TiddlyWiki/TiddlyWiki5.git
+	shallow = true
+[submodule "upstream/memory-atlas/organize"]
+	path = upstream/memory-atlas/organize
+	url = https://github.com/tfeldmann/organize.git
+	shallow = true
+[submodule "upstream/memory-atlas/restic"]
+	path = upstream/memory-atlas/restic
+	url = https://github.com/restic/restic.git
+	shallow = true
+[submodule "upstream/memory-atlas/ripgrep"]
+	path = upstream/memory-atlas/ripgrep
+	url = https://github.com/BurntSushi/ripgrep.git
+	shallow = true
+[submodule "upstream/memory-atlas/markitdown"]
+	path = upstream/memory-atlas/markitdown
+	url = https://github.com/microsoft/markitdown.git
+	shallow = true
+[submodule "upstream/memory-atlas/uv"]
+	path = upstream/memory-atlas/uv
+	url = https://github.com/astral-sh/uv.git
+	shallow = true
+[submodule "upstream/memory-atlas/fastembed"]
+	path = upstream/memory-atlas/fastembed
+	url = https://github.com/qdrant/fastembed.git
+	shallow = true
+[submodule "upstream/memory-atlas/watchexec"]
+	path = upstream/memory-atlas/watchexec
+	url = https://github.com/watchexec/watchexec.git
+	shallow = true
+[submodule "upstream/memory-atlas/sqlite-vec"]
+	path = upstream/memory-atlas/sqlite-vec
+	url = https://github.com/asg017/sqlite-vec.git
+	shallow = true
+[submodule "upstream/memory-atlas/onnxruntime"]
+	path = upstream/memory-atlas/onnxruntime
+	url = https://github.com/microsoft/onnxruntime.git
+	shallow = true

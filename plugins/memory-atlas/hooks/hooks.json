@@ -1,0 +1,18 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^startup$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[Console]::OutputEncoding = [Text.Encoding]::UTF8; Get-Content -LiteralPath \"$env:USERPROFILE\\.memory-atlas\\context.md\" -Raw -Encoding UTF8",
+            "timeout": 5,
+            "additionalContextLimit": 1200,
+            "statusMessage": "Загружаю проверенный профиль и список коллекций"
+          }
+        ]
+      }
+    ]
+  }
+}

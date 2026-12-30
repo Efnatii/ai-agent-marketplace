@@ -31,6 +31,14 @@ codex plugin add my-e3@efnatii-ai-agent-marketplace
 
 Для расчётов нужны Windows x64, CPython 3.12 и [установка библиотек](plugins/my-e3/README.md#install). Попросите `@MY E3` собрать [пример щита](plugins/my-e3/PANEL.md#первый-проект) и открыть локальную страницу. Моделирование не даёт допуска к изготовлению.
 
+## Атлас памяти
+
+[Атлас памяти](plugins/memory-atlas/README.md) подключает локальную библиотеку через Basic Memory. Поиск работает по смыслу, обозначениям и ссылкам между карточками. Данные и профиль Windows хранятся отдельно. Перед первым подключением [настройте личный каталог](plugins/memory-atlas/README.md#setup).
+
+```sh
+codex plugin add memory-atlas@efnatii-ai-agent-marketplace
+```
+
 ## Native и Code Mode
 
 Native запускает JavaScript в Node.js, Python, PowerShell и JavaScript или TypeScript в Bun. Штатный Code Mode объединяет инструменты в один этап. Виджет показывает код, результат, состояния фоновых задач и связанные вызовы. Плагин рассчитан на Windows x64 с установленным Codex Desktop.

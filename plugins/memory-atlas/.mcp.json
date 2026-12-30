@@ -1,0 +1,49 @@
+{
+  "mcpServers": {
+    "atlas": {
+      "command": "uvx",
+      "args": [
+        "--no-config",
+        "--env-file",
+        "settings/atlas.env",
+        "--python",
+        "3.12",
+        "--with",
+        "fastembed==0.10.1",
+        "--with",
+        "sqlite-vec==0.1.9",
+        "--with",
+        "onnxruntime==1.32.0",
+        "--from",
+        "basic-memory==1.1.0",
+        "basic-memory",
+        "mcp",
+        "--project",
+        "memory-atlas"
+      ],
+      "cwd": ".",
+      "env_vars": [
+        "USERPROFILE",
+        "LOCALAPPDATA",
+        "APPDATA",
+        "SystemRoot",
+        "TEMP",
+        "TMP",
+        "UV_CACHE_DIR"
+      ],
+      "env": {
+        "BASIC_MEMORY_READ_ONLY": "true",
+        "BASIC_MEMORY_AUTO_UPDATE": "false",
+        "BASIC_MEMORY_ENSURE_FRONTMATTER_ON_SYNC": "false",
+        "BASIC_MEMORY_LOGFIRE_ENABLED": "false",
+        "BASIC_MEMORY_INDEX_CHANGES": "true",
+        "HF_HUB_DISABLE_TELEMETRY": "1",
+        "HF_HUB_DISABLE_XET": "1",
+        "PYTHONUTF8": "1",
+        "FASTMCP_SHOW_SERVER_BANNER": "false"
+      },
+      "startup_timeout_sec": 180,
+      "tool_timeout_sec": 120
+    }
+  }
+}

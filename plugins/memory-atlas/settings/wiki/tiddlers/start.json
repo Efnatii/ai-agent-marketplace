@@ -1,0 +1,74 @@
+[
+  {
+    "title": "$:/SiteTitle",
+    "text": "Моя память"
+  },
+  {
+    "title": "$:/SiteSubtitle",
+    "text": "Открытая библиотека · локальная копия"
+  },
+  {
+    "title": "$:/language",
+    "text": "$:/languages/ru-RU"
+  },
+  {
+    "title": "$:/palette",
+    "text": "$:/palettes/FlexokiLight"
+  },
+  {
+    "title": "$:/theme",
+    "text": "$:/themes/tiddlywiki/readonly"
+  },
+  {
+    "title": "$:/DefaultTiddlers",
+    "text": "[[Библиотека памяти]]"
+  },
+  {
+    "title": "$:/config/Navigation/openLinkFromInsideRiver",
+    "text": "above"
+  },
+  {
+    "title": "$:/config/Navigation/openLinkFromOutsideRiver",
+    "text": "top"
+  },
+  {
+    "title": "$:/config/AnimationDuration",
+    "text": "0"
+  },
+  {
+    "title": "$:/config/DefaultSidebarTab",
+    "text": "$:/core/ui/SideBar/Open"
+  },
+  {
+    "title": "$:/config/AutoSave",
+    "text": "no"
+  },
+  {
+    "title": "$:/config/markdown/renderWikiText",
+    "text": "true"
+  },
+  {
+    "title": "$:/config/markdown/renderWikiTextPragma",
+    "text": "\\rules only html prettylink prettyextlink entity"
+  },
+  {
+    "title": "$:/language/Tiddler/DateFormat",
+    "text": "0DD.0MM.YYYY · 0hh:0mm"
+  },
+  {
+    "title": "$:/config/PageControlButtons/Visibility/$:/core/ui/Buttons/save-wiki",
+    "text": "hide"
+  },
+  {
+    "title": "Библиотека памяти",
+    "text": "''Что нужно найти?''  Введите слово, фразу или код в поле поиска. Для проверки точного выражения откройте [[расширенный поиск|$:/AdvancedSearch]].\n\n!! Знания и навыки\n\n<<list-links \"[tag[Знания]sort[title]]\" emptyMessage:\"Здесь появятся проверенные карточки из корня библиотеки.\">>\n\n!! Последние поступления\n\n<<list-links \"[tag[Заметки]!sort[modified]limit[6]]\" emptyMessage:\"Новых заметок пока нет.\">>\n\n[[Материалы и источники]]  ·  [[Как устроен просмотр]]"
+  },
+  {
+    "title": "Материалы и источники",
+    "text": "!! Новые записи\n\n<<list-links \"[tag[Реестр]!sort[modified]limit[25]]\" emptyMessage:\"Реестр пока пуст.\">>\n\n!! Рабочие материалы\n\n<<list-links \"[tag[Ветки]!sort[modified]limit[20]]\" emptyMessage:\"Открытых веток пока нет.\">>\n\n!! Извлечённый текст\n\n<<list-links \"[tag[Вложения]!sort[modified]limit[20]]\" emptyMessage:\"Вложений пока нет.\">>\n\n!! Исходные тексты\n\n<<list-links \"[tag[Тексты]!sort[modified]limit[20]]\" emptyMessage:\"Исходных текстов пока нет.\">>\n\n[[Библиотека памяти]]"
+  },
+  {
+    "title": "Как устроен просмотр",
+    "text": "Это автономная копия открытых материалов для чтения. После изменения файлов пересоберите HTML и обновите страницу. При проверке версии откройте исходный файл и сверьте дату и хеш.\n\nВ корне библиотеки находятся проверенные заметки со ссылками. Тексты из очереди отображаются как обычный текст. Для большого вложения, закрытого раздела или редкого формата в обзоре может не быть содержимого.\n\nВ [[расширенном поиске|$:/AdvancedSearch]] выберите «Фильтр». Для поиска по всему тексту введите:\n\n```\n[!is[system]search:text[редакция]]\n```\n\n[[Библиотека памяти]]"
+  }
+]

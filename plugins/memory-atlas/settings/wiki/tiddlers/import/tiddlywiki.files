@@ -1,0 +1,111 @@
+{
+  "directories": [
+    {
+      "path": "D:/Память/Библиотека",
+      "filesRegExp": "^[^.$~].*\\.[mM][dD]$",
+      "isTiddlerFile": false,
+      "isEditableFile": false,
+      "searchSubdirectories": false,
+      "fields": {
+        "type": "text/markdown",
+        "title": {
+          "source": "basename"
+        },
+        "tags": "Знания",
+        "modified": {
+          "source": "modified"
+        }
+      }
+    },
+    {
+      "path": "D:/Память/Библиотека/Заметки",
+      "filesRegExp": "^[^.$~].*\\.[mM][dD]$",
+      "isTiddlerFile": false,
+      "isEditableFile": false,
+      "searchSubdirectories": false,
+      "fields": {
+        "type": "text/plain",
+        "title": {
+          "source": "basename",
+          "prefix": "Заметки · "
+        },
+        "tags": "Заметки",
+        "modified": {
+          "source": "modified"
+        }
+      }
+    },
+    {
+      "path": "D:/Память/Библиотека/Реестр",
+      "filesRegExp": "^[^.$~].*\\.[mM][dD]$",
+      "isTiddlerFile": false,
+      "isEditableFile": false,
+      "searchSubdirectories": false,
+      "fields": {
+        "type": "text/plain",
+        "title": {
+          "source": "basename",
+          "prefix": "Реестр · "
+        },
+        "tags": "Реестр",
+        "modified": {
+          "source": "modified"
+        }
+      }
+    },
+    {
+      "path": "D:/Память/Библиотека/Тексты",
+      "filesRegExp": "^[^.$~].*\\.[mM][dD]$",
+      "isTiddlerFile": false,
+      "isEditableFile": false,
+      "searchSubdirectories": false,
+      "fields": {
+        "type": "text/plain",
+        "title": {
+          "source": "basename",
+          "prefix": "Тексты · "
+        },
+        "tags": "Тексты",
+        "modified": {
+          "source": "modified"
+        }
+      }
+    },
+    {
+      "path": "D:/Память/Библиотека/Вложения",
+      "filesRegExp": "^[^.$~].*\\.[mM][dD]$",
+      "isTiddlerFile": false,
+      "isEditableFile": false,
+      "searchSubdirectories": false,
+      "fields": {
+        "type": "text/plain",
+        "title": {
+          "source": "basename",
+          "prefix": "Вложения · "
+        },
+        "tags": "Вложения",
+        "modified": {
+          "source": "modified"
+        }
+      }
+    },
+    {
+      "path": "D:/Память/Библиотека/Ветки",
+      "filesRegExp": "^[^.$~].*\\.[mM][dD]$",
+      "isTiddlerFile": false,
+      "isEditableFile": false,
+      "searchSubdirectories": false,
+      "fields": {
+        "type": "text/plain",
+        "title": {
+          "source": "basename",
+          "prefix": "Ветки · "
+        },
+        "tags": "Ветки",
+        "modified": {
+          "source": "modified"
+        }
+      }
+    }
+  ]
+}
