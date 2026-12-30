@@ -1,0 +1,611 @@
+{
+  "inventory": "6291f35790bf2548f3fd1ba7fd4d8ee4f892f45ebd3b6bc306226c8dc492b18d",
+  "driver": "337862764b5c1a32ce9bfc8b704b03bfc00472193c3083ed618302b4873640dc",
+  "versions": [
+    "1.0.57",
+    "1.0.58"
+  ],
+  "warmups": 2,
+  "rows": [
+    {
+      "query": "playwright",
+      "number": 1,
+      "order": "AB",
+      "A": {
+        "ms": 2.6471,
+        "version": "1.62.1",
+        "launch": "isolated"
+      },
+      "B": {
+        "ms": 3.1633,
+        "version": "1.62.1",
+        "launch": "isolated"
+      }
+    },
+    {
+      "query": "playwright",
+      "number": 2,
+      "order": "BA",
+      "B": {
+        "ms": 2.9968,
+        "version": "1.62.1",
+        "launch": "isolated"
+      },
+      "A": {
+        "ms": 1.7444,
+        "version": "1.62.1",
+        "launch": "isolated"
+      }
+    },
+    {
+      "query": "playwright",
+      "number": 3,
+      "order": "AB",
+      "A": {
+        "ms": 2.9911,
+        "version": "1.62.1",
+        "launch": "isolated"
+      },
+      "B": {
+        "ms": 2.5144,
+        "version": "1.62.1",
+        "launch": "isolated"
+      }
+    },
+    {
+      "query": "playwright",
+      "number": 4,
+      "order": "BA",
+      "B": {
+        "ms": 3.6922,
+        "version": "1.62.1",
+        "launch": "isolated"
+      },
+      "A": {
+        "ms": 2.1007,
+        "version": "1.62.1",
+        "launch": "isolated"
+      }
+    },
+    {
+      "query": "playwright",
+      "number": 5,
+      "order": "AB",
+      "A": {
+        "ms": 1.6947,
+        "version": "1.62.1",
+        "launch": "isolated"
+      },
+      "B": {
+        "ms": 2.159,
+        "version": "1.62.1",
+        "launch": "isolated"
+      }
+    },
+    {
+      "query": "playwright",
+      "number": 6,
+      "order": "BA",
+      "B": {
+        "ms": 2.0913,
+        "version": "1.62.1",
+        "launch": "isolated"
+      },
+      "A": {
+        "ms": 2.4209,
+        "version": "1.62.1",
+        "launch": "isolated"
+      }
+    },
+    {
+      "query": "playwright",
+      "number": 7,
+      "order": "AB",
+      "A": {
+        "ms": 2.3302,
+        "version": "1.62.1",
+        "launch": "isolated"
+      },
+      "B": {
+        "ms": 3.0349,
+        "version": "1.62.1",
+        "launch": "isolated"
+      }
+    },
+    {
+      "query": "playwright",
+      "number": 8,
+      "order": "BA",
+      "B": {
+        "ms": 3.0969,
+        "version": "1.62.1",
+        "launch": "isolated"
+      },
+      "A": {
+        "ms": 2.4395,
+        "version": "1.62.1",
+        "launch": "isolated"
+      }
+    },
+    {
+      "query": "playwright",
+      "number": 9,
+      "order": "AB",
+      "A": {
+        "ms": 2.4597,
+        "version": "1.62.1",
+        "launch": "isolated"
+      },
+      "B": {
+        "ms": 3.0259,
+        "version": "1.62.1",
+        "launch": "isolated"
+      }
+    },
+    {
+      "query": "playwright",
+      "number": 10,
+      "order": "BA",
+      "B": {
+        "ms": 3.0272,
+        "version": "1.62.1",
+        "launch": "isolated"
+      },
+      "A": {
+        "ms": 1.7125,
+        "version": "1.62.1",
+        "launch": "isolated"
+      }
+    },
+    {
+      "query": "playwright",
+      "number": 11,
+      "order": "AB",
+      "A": {
+        "ms": 2.0463,
+        "version": "1.62.1",
+        "launch": "isolated"
+      },
+      "B": {
+        "ms": 2.0955,
+        "version": "1.62.1",
+        "launch": "isolated"
+      }
+    },
+    {
+      "query": "playwright",
+      "number": 12,
+      "order": "BA",
+      "B": {
+        "ms": 2.7446,
+        "version": "1.62.1",
+        "launch": "isolated"
+      },
+      "A": {
+        "ms": 2.029,
+        "version": "1.62.1",
+        "launch": "isolated"
+      }
+    },
+    {
+      "query": "playwright",
+      "number": 13,
+      "order": "AB",
+      "A": {
+        "ms": 2.1724,
+        "version": "1.62.1",
+        "launch": "isolated"
+      },
+      "B": {
+        "ms": 2.3115,
+        "version": "1.62.1",
+        "launch": "isolated"
+      }
+    },
+    {
+      "query": "playwright",
+      "number": 14,
+      "order": "BA",
+      "B": {
+        "ms": 2.3806,
+        "version": "1.62.1",
+        "launch": "isolated"
+      },
+      "A": {
+        "ms": 2.3894,
+        "version": "1.62.1",
+        "launch": "isolated"
+      }
+    },
+    {
+      "query": "playwright",
+      "number": 15,
+      "order": "AB",
+      "A": {
+        "ms": 2.189,
+        "version": "1.62.1",
+        "launch": "isolated"
+      },
+      "B": {
+        "ms": 2.9988,
+        "version": "1.62.1",
+        "launch": "isolated"
+      }
+    },
+    {
+      "query": "playwright",
+      "number": 16,
+      "order": "BA",
+      "B": {
+        "ms": 2.262,
+        "version": "1.62.1",
+        "launch": "isolated"
+      },
+      "A": {
+        "ms": 2.5221,
+        "version": "1.62.1",
+        "launch": "isolated"
+      }
+    },
+    {
+      "query": "playwright",
+      "number": 17,
+      "order": "AB",
+      "A": {
+        "ms": 2.1037,
+        "version": "1.62.1",
+        "launch": "isolated"
+      },
+      "B": {
+        "ms": 2.5195,
+        "version": "1.62.1",
+        "launch": "isolated"
+      }
+    },
+    {
+      "query": "playwright",
+      "number": 18,
+      "order": "BA",
+      "B": {
+        "ms": 2.1625,
+        "version": "1.62.1",
+        "launch": "isolated"
+      },
+      "A": {
+        "ms": 2.6191,
+        "version": "1.62.1",
+        "launch": "isolated"
+      }
+    },
+    {
+      "query": "playwright",
+      "number": 19,
+      "order": "AB",
+      "A": {
+        "ms": 2.2096,
+        "version": "1.62.1",
+        "launch": "isolated"
+      },
+      "B": {
+        "ms": 2.3445,
+        "version": "1.62.1",
+        "launch": "isolated"
+      }
+    },
+    {
+      "query": "playwright",
+      "number": 20,
+      "order": "BA",
+      "B": {
+        "ms": 1.9823,
+        "version": "1.62.1",
+        "launch": "isolated"
+      },
+      "A": {
+        "ms": 2.9054,
+        "version": "1.62.1",
+        "launch": "isolated"
+      }
+    },
+    {
+      "query": "docx",
+      "number": 1,
+      "order": "AB",
+      "A": {
+        "ms": 10.8588,
+        "version": "9.6.1",
+        "launch": null
+      },
+      "B": {
+        "ms": 7.9113,
+        "version": "9.6.1",
+        "launch": null
+      }
+    },
+    {
+      "query": "docx",
+      "number": 2,
+      "order": "BA",
+      "B": {
+        "ms": 7.5732,
+        "version": "9.6.1",
+        "launch": null
+      },
+      "A": {
+        "ms": 7.2057,
+        "version": "9.6.1",
+        "launch": null
+      }
+    },
+    {
+      "query": "docx",
+      "number": 3,
+      "order": "AB",
+      "A": {
+        "ms": 7.5145,
+        "version": "9.6.1",
+        "launch": null
+      },
+      "B": {
+        "ms": 8.0335,
+        "version": "9.6.1",
+        "launch": null
+      }
+    },
+    {
+      "query": "docx",
+      "number": 4,
+      "order": "BA",
+      "B": {
+        "ms": 7.6032,
+        "version": "9.6.1",
+        "launch": null
+      },
+      "A": {
+        "ms": 7.7681,
+        "version": "9.6.1",
+        "launch": null
+      }
+    },
+    {
+      "query": "docx",
+      "number": 5,
+      "order": "AB",
+      "A": {
+        "ms": 7.9601,
+        "version": "9.6.1",
+        "launch": null
+      },
+      "B": {
+        "ms": 8.8071,
+        "version": "9.6.1",
+        "launch": null
+      }
+    },
+    {
+      "query": "docx",
+      "number": 6,
+      "order": "BA",
+      "B": {
+        "ms": 7.8123,
+        "version": "9.6.1",
+        "launch": null
+      },
+      "A": {
+        "ms": 7.7642,
+        "version": "9.6.1",
+        "launch": null
+      }
+    },
+    {
+      "query": "docx",
+      "number": 7,
+      "order": "AB",
+      "A": {
+        "ms": 8.1259,
+        "version": "9.6.1",
+        "launch": null
+      },
+      "B": {
+        "ms": 7.5659,
+        "version": "9.6.1",
+        "launch": null
+      }
+    },
+    {
+      "query": "docx",
+      "number": 8,
+      "order": "BA",
+      "B": {
+        "ms": 7.9614,
+        "version": "9.6.1",
+        "launch": null
+      },
+      "A": {
+        "ms": 9.231,
+        "version": "9.6.1",
+        "launch": null
+      }
+    },
+    {
+      "query": "docx",
+      "number": 9,
+      "order": "AB",
+      "A": {
+        "ms": 8.1759,
+        "version": "9.6.1",
+        "launch": null
+      },
+      "B": {
+        "ms": 7.8252,
+        "version": "9.6.1",
+        "launch": null
+      }
+    },
+    {
+      "query": "docx",
+      "number": 10,
+      "order": "BA",
+      "B": {
+        "ms": 7.8207,
+        "version": "9.6.1",
+        "launch": null
+      },
+      "A": {
+        "ms": 9.0743,
+        "version": "9.6.1",
+        "launch": null
+      }
+    },
+    {
+      "query": "docx",
+      "number": 11,
+      "order": "AB",
+      "A": {
+        "ms": 7.5798,
+        "version": "9.6.1",
+        "launch": null
+      },
+      "B": {
+        "ms": 6.9545,
+        "version": "9.6.1",
+        "launch": null
+      }
+    },
+    {
+      "query": "docx",
+      "number": 12,
+      "order": "BA",
+      "B": {
+        "ms": 7.0263,
+        "version": "9.6.1",
+        "launch": null
+      },
+      "A": {
+        "ms": 7.7308,
+        "version": "9.6.1",
+        "launch": null
+      }
+    },
+    {
+      "query": "docx",
+      "number": 13,
+      "order": "AB",
+      "A": {
+        "ms": 8.3317,
+        "version": "9.6.1",
+        "launch": null
+      },
+      "B": {
+        "ms": 8.5039,
+        "version": "9.6.1",
+        "launch": null
+      }
+    },
+    {
+      "query": "docx",
+      "number": 14,
+      "order": "BA",
+      "B": {
+        "ms": 7.6436,
+        "version": "9.6.1",
+        "launch": null
+      },
+      "A": {
+        "ms": 7.1451,
+        "version": "9.6.1",
+        "launch": null
+      }
+    },
+    {
+      "query": "docx",
+      "number": 15,
+      "order": "AB",
+      "A": {
+        "ms": 8.8872,
+        "version": "9.6.1",
+        "launch": null
+      },
+      "B": {
+        "ms": 8.2387,
+        "version": "9.6.1",
+        "launch": null
+      }
+    },
+    {
+      "query": "docx",
+      "number": 16,
+      "order": "BA",
+      "B": {
+        "ms": 9.0087,
+        "version": "9.6.1",
+        "launch": null
+      },
+      "A": {
+        "ms": 7.1355,
+        "version": "9.6.1",
+        "launch": null
+      }
+    },
+    {
+      "query": "docx",
+      "number": 17,
+      "order": "AB",
+      "A": {
+        "ms": 7.8752,
+        "version": "9.6.1",
+        "launch": null
+      },
+      "B": {
+        "ms": 9.8149,
+        "version": "9.6.1",
+        "launch": null
+      }
+    },
+    {
+      "query": "docx",
+      "number": 18,
+      "order": "BA",
+      "B": {
+        "ms": 8.2447,
+        "version": "9.6.1",
+        "launch": null
+      },
+      "A": {
+        "ms": 7.3239,
+        "version": "9.6.1",
+        "launch": null
+      }
+    },
+    {
+      "query": "docx",
+      "number": 19,
+      "order": "AB",
+      "A": {
+        "ms": 10.7445,
+        "version": "9.6.1",
+        "launch": null
+      },
+      "B": {
+        "ms": 9.0537,
+        "version": "9.6.1",
+        "launch": null
+      }
+    },
+    {
+      "query": "docx",
+      "number": 20,
+      "order": "BA",
+      "B": {
+        "ms": 9.1814,
+        "version": "9.6.1",
+        "launch": null
+      },
+      "A": {
+        "ms": 6.5848,
+        "version": "9.6.1",
+        "launch": null
+      }
+    }
+  ]
+}

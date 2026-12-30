@@ -1,0 +1,216 @@
+{
+  "inventory": "6291f35790bf2548f3fd1ba7fd4d8ee4f892f45ebd3b6bc306226c8dc492b18d",
+  "versions": [
+    "1.0.57",
+    "1.0.58"
+  ],
+  "driver": "d9e4d0802b30132c341ffa92f2a66a3cf990a4c7ae9b48991a26d1a920c8b7af",
+  "rows": [
+    {
+      "query": "playwright",
+      "pass": 1,
+      "order": [
+        0,
+        1
+      ],
+      "version": "1.62.1",
+      "equal": false,
+      "relativeEqual": false,
+      "versionPaths": [
+        18,
+        18
+      ],
+      "calls": [
+        {
+          "fs.openSync": 7,
+          "fs.readFileSync": 7,
+          "fs.realpathSync": 18,
+          "promise.lstat": 13,
+          "promise.open": 2,
+          "promise.readFile": 5,
+          "promise.readdir": 2,
+          "promise.realpath": 4
+        },
+        {
+          "fs.openSync": 7,
+          "fs.readFileSync": 7,
+          "fs.realpathSync": 18,
+          "promise.lstat": 13,
+          "promise.open": 2,
+          "promise.readFile": 4,
+          "promise.readdir": 2,
+          "promise.realpath": 4
+        }
+      ],
+      "totals": [
+        58,
+        57
+      ]
+    },
+    {
+      "query": "playwright",
+      "pass": 2,
+      "order": [
+        1,
+        0
+      ],
+      "version": "1.62.1",
+      "equal": true,
+      "relativeEqual": true,
+      "versionPaths": [
+        0,
+        0
+      ],
+      "calls": [
+        {
+          "promise.lstat": 13,
+          "promise.open": 1,
+          "promise.readdir": 2,
+          "promise.realpath": 4
+        },
+        {
+          "promise.lstat": 13,
+          "promise.open": 1,
+          "promise.readdir": 2,
+          "promise.realpath": 4
+        }
+      ],
+      "totals": [
+        20,
+        20
+      ]
+    },
+    {
+      "query": "playwright",
+      "pass": 3,
+      "order": [
+        0,
+        1
+      ],
+      "version": "1.62.1",
+      "equal": true,
+      "relativeEqual": true,
+      "versionPaths": [
+        0,
+        0
+      ],
+      "calls": [
+        {
+          "promise.lstat": 13,
+          "promise.open": 1,
+          "promise.readdir": 2,
+          "promise.realpath": 4
+        },
+        {
+          "promise.lstat": 13,
+          "promise.open": 1,
+          "promise.readdir": 2,
+          "promise.realpath": 4
+        }
+      ],
+      "totals": [
+        20,
+        20
+      ]
+    },
+    {
+      "query": "docx",
+      "pass": 1,
+      "order": [
+        0,
+        1
+      ],
+      "version": "9.6.1",
+      "equal": true,
+      "relativeEqual": true,
+      "versionPaths": [
+        0,
+        0
+      ],
+      "calls": [
+        {
+          "promise.lstat": 39,
+          "promise.open": 4,
+          "promise.readdir": 26,
+          "promise.realpath": 28
+        },
+        {
+          "promise.lstat": 39,
+          "promise.open": 4,
+          "promise.readdir": 26,
+          "promise.realpath": 28
+        }
+      ],
+      "totals": [
+        97,
+        97
+      ]
+    },
+    {
+      "query": "docx",
+      "pass": 2,
+      "order": [
+        1,
+        0
+      ],
+      "version": "9.6.1",
+      "equal": true,
+      "relativeEqual": true,
+      "versionPaths": [
+        0,
+        0
+      ],
+      "calls": [
+        {
+          "promise.lstat": 39,
+          "promise.open": 1,
+          "promise.readdir": 26,
+          "promise.realpath": 28
+        },
+        {
+          "promise.lstat": 39,
+          "promise.open": 1,
+          "promise.readdir": 26,
+          "promise.realpath": 28
+        }
+      ],
+      "totals": [
+        94,
+        94
+      ]
+    },
+    {
+      "query": "docx",
+      "pass": 3,
+      "order": [
+        0,
+        1
+      ],
+      "version": "9.6.1",
+      "equal": true,
+      "relativeEqual": true,
+      "versionPaths": [
+        0,
+        0
+      ],
+      "calls": [
+        {
+          "promise.lstat": 39,
+          "promise.open": 1,
+          "promise.readdir": 26,
+          "promise.realpath": 28
+        },
+        {
+          "promise.lstat": 39,
+          "promise.open": 1,
+          "promise.readdir": 26,
+          "promise.realpath": 28
+        }
+      ],
+      "totals": [
+        94,
+        94
+      ]
+    }
+  ]
+}

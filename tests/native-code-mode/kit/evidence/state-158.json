@@ -1,0 +1,238 @@
+{
+  "version": "1.0.58",
+  "inventory": "6291f35790bf2548f3fd1ba7fd4d8ee4f892f45ebd3b6bc306226c8dc492b18d",
+  "engine": "native-eb837785afa96c2f",
+  "host": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+  "driver": "4b874133314d2ef60fad339975be7c77dd9918e8f415970c28ae7560b9c8aacc",
+  "fixture": true,
+  "inference": false,
+  "programs": [
+    "67c3ed63c0504c48cb0a9742f63c6d814c2a30efb7d2235572a514563b256aca",
+    "55c1e9735ce3faee4dfda77da075df87458667998c0853412f811828a6eafbb0",
+    "c7ae46a6e391663e7464523eb4c6d604149ce5bd0acb482cc14e0ce94a05e21e",
+    "39805d63373f685a4fb0f0fc078c50b9d49a184b3655c65965cf314466735ec8"
+  ],
+  "actions": [
+    {
+      "action": "kit",
+      "status": "completed",
+      "keys": [
+        "op",
+        "output_format",
+        "title"
+      ],
+      "request": "8bdaf381ad0b68eabf2423f1ab400f0344770c07b715fc89a0e263443341f348",
+      "ms": 72
+    },
+    {
+      "action": "inline",
+      "status": "completed",
+      "keys": [
+        "code",
+        "code_ref",
+        "language",
+        "output_format",
+        "title"
+      ],
+      "request": "83c57d58ff698971c8b97d515465a1063a1d24ee397d8522a1e88e8395d2c90f",
+      "ms": 453
+    },
+    {
+      "action": "inline",
+      "status": "failed",
+      "keys": [
+        "code",
+        "code_ref",
+        "language",
+        "output_format",
+        "title"
+      ],
+      "request": "0ea4006f6e9171368b48148f5ace7fe58ff9831c9dfc8fbc2726d4b0589cb59a",
+      "ms": 6
+    },
+    {
+      "action": "rerun",
+      "status": "completed",
+      "keys": [
+        "edit",
+        "output_format",
+        "title"
+      ],
+      "request": "6873ef0d6d1ab87c4dc6b90d7da5276aa44762d23ac558a9e0140c288500cdac",
+      "ms": 19
+    },
+    {
+      "action": "inline",
+      "status": "completed",
+      "keys": [
+        "code",
+        "language",
+        "output_format",
+        "title"
+      ],
+      "request": "0d75ed57aec310d98b58c0403ddd404a2b845a1a18d54156689648b924b1f76f",
+      "ms": 19
+    },
+    {
+      "action": "inline",
+      "status": "failed",
+      "keys": [
+        "code",
+        "language",
+        "output_format",
+        "title"
+      ],
+      "request": "85c031912999e738681e8c82f72a965ca5f5031e98447e456cedea9122331878",
+      "ms": 19
+    },
+    {
+      "action": "inline",
+      "status": "completed",
+      "keys": [
+        "code",
+        "language",
+        "output_format",
+        "title"
+      ],
+      "request": "bcc1b2bac9515ff3c3ad8dca8b0efea12dd4cac77a890bb675fd2cb15c230252",
+      "ms": 16
+    },
+    {
+      "action": "inline",
+      "status": "completed",
+      "keys": [
+        "code",
+        "language",
+        "mode",
+        "output_format",
+        "title"
+      ],
+      "request": "9edbde925dc10ce18986e7057893feb2466e272af82aeb143e6bef866d37de6f",
+      "ms": 401
+    },
+    {
+      "action": "inline",
+      "status": "failed",
+      "keys": [
+        "code",
+        "language",
+        "output_format",
+        "save_as",
+        "title"
+      ],
+      "request": "5cac3745df17cf017ef9781dfdb639b5677371f60686f3d100ee8786219ef431",
+      "ms": 15
+    },
+    {
+      "action": "inline",
+      "status": "completed",
+      "keys": [
+        "code",
+        "language",
+        "output_format",
+        "save_as",
+        "title"
+      ],
+      "request": "7a6ff867f3067f071be33bf2858c54aa277ba6cb4cf395faf480a658aa77996d",
+      "ms": 17
+    },
+    {
+      "action": "inline",
+      "status": "failed",
+      "keys": [
+        "code",
+        "language",
+        "load_values",
+        "mode",
+        "output_format",
+        "title"
+      ],
+      "request": "32d08ebb1100c284e365167be92a9a9c22ef4198e23b231e19756727f8f28121",
+      "ms": 11
+    },
+    {
+      "action": "inline",
+      "status": "completed",
+      "keys": [
+        "code",
+        "language",
+        "load_values",
+        "mode",
+        "output_format",
+        "title"
+      ],
+      "request": "0622d75956657afc12411134210b00970bf4a2787562a5355abbd215148a1bb4",
+      "ms": 341
+    },
+    {
+      "action": "inline",
+      "status": "completed",
+      "keys": [
+        "args",
+        "code",
+        "language",
+        "mode",
+        "output_format",
+        "title"
+      ],
+      "request": "b554f262a03584b3e7d168aa01ab8efbc962a81e797a6273679da788d93be270",
+      "ms": 405
+    },
+    {
+      "action": "inline",
+      "status": "completed",
+      "keys": [
+        "args",
+        "code",
+        "language",
+        "mode",
+        "output_format",
+        "title"
+      ],
+      "request": "2f9e9f56f96dfa7383743228228df94f102fa093201b19ee03d8dc03803dceb2",
+      "ms": 394
+    }
+  ],
+  "cells": 4,
+  "executed": [
+    {
+      "id": 9,
+      "refused": true,
+      "value": "91"
+    },
+    {
+      "id": 13,
+      "failed": true,
+      "persisted": "42",
+      "fresh": "False"
+    },
+    {
+      "id": 33,
+      "modeDenied": true,
+      "printOnly": {
+        "saved": false,
+        "refused": true
+      },
+      "sent": {
+        "saved": true,
+        "printed": "81"
+      },
+      "received": {
+        "n": 81,
+        "zero": 0,
+        "available": false
+      }
+    },
+    {
+      "id": 49,
+      "node": [
+        "first.csv",
+        "second.csv"
+      ],
+      "bun": [
+        "first.csv",
+        "second.csv"
+      ]
+    }
+  ]
+}

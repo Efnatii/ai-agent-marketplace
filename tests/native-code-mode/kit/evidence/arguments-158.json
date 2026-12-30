@@ -1,0 +1,674 @@
+{
+  "driver": "38064f4b4e395d23638c3855a2eb2fc2d4e3576025a3be2dc11718c05f66d0cb",
+  "transport": "f68f12d735e9fb19e7a6a1f410da9de93c2a84f2ed1d6844d25cd2c061d7bf7f",
+  "sameRevision": true,
+  "cases": [
+    {
+      "name": "initial",
+      "arguments": 2,
+      "version": 1,
+      "stdout": "2",
+      "error": false,
+      "sha": "5b285890d05061da7868c94c40149c5f919d640ac89404d9a8e4e121384eef40"
+    },
+    {
+      "name": "edit",
+      "arguments": 2,
+      "version": 2,
+      "stdout": "37",
+      "error": false,
+      "sha": "093e645617bba24dd34e304c1ff06343540c8164ee369a07b23f1587eb6910ae"
+    },
+    {
+      "name": "rerun",
+      "arguments": 3,
+      "version": 2,
+      "stdout": "59",
+      "error": false,
+      "sha": "9f6f93aa654d11ed1654268415ba2085c47f022b91b9c4c0c1e9b22a57d67092"
+    },
+    {
+      "name": "repeat",
+      "arguments": 2,
+      "version": 2,
+      "stdout": "50",
+      "error": false,
+      "sha": "bb1283c5493b7df677e37803bed5acf5afa59fc614bac6f6b33908d2f026623f"
+    },
+    {
+      "name": "named",
+      "arguments": 3,
+      "version": 1,
+      "stdout": "7",
+      "error": false,
+      "sha": "1d8f5856e096ddffbb288b1abccf1ecbf2c12d8aad14e167de87ae3d4718051d"
+    },
+    {
+      "name": "empty",
+      "arguments": 0,
+      "version": 1,
+      "stdout": "17",
+      "error": false,
+      "sha": "d91406339eb05798ac83b295a728d49faa378b57401b7f32fb693f4e51ebdfad"
+    },
+    {
+      "name": "large",
+      "arguments": 22,
+      "version": 1,
+      "stdout": "22",
+      "error": false,
+      "sha": "b79d0a76d11dd7d194a20ed1e38c2ec178a32ab8cd64e612d68a9c424f599a49"
+    },
+    {
+      "name": "failed",
+      "arguments": 1,
+      "version": 2,
+      "stdout": "",
+      "error": true,
+      "sha": "7c9ae41940b52eb159a0587df36a8216b19f740ecc1bcdbdbe622e0ec96a12eb"
+    },
+    {
+      "name": "background",
+      "arguments": 3,
+      "version": 1,
+      "stdout": "",
+      "error": false,
+      "sha": "078d81e44e60ac45e67cb8865bec08047e4b5a8d2d3ff891768073d8e58cfbed"
+    },
+    {
+      "name": "wait",
+      "arguments": 3,
+      "version": null,
+      "stdout": "3",
+      "error": false,
+      "sha": "90aadff5314d6dca35b99b47855a5eefc0433d9379460682fafc2c259ba4c16c"
+    },
+    {
+      "name": "report",
+      "arguments": 2,
+      "version": 1,
+      "stdout": "",
+      "error": false,
+      "sha": "e5f01770c9e17d979b36281e0898012d6eeb17164b79a6a8d13461d83d2feaf8"
+    },
+    {
+      "name": "literal",
+      "arguments": 1,
+      "version": 1,
+      "stdout": "",
+      "error": false,
+      "sha": "a3d7424d9d2b9159a7a9409a79dd404b0b60887bd46f965559b97122c840fc4e"
+    },
+    {
+      "name": "file",
+      "arguments": 4,
+      "version": null,
+      "stdout": "",
+      "error": false,
+      "sha": "9b25903be5f7c370fc8c0d79da367131237e896679a391868a0283e267b35e6f"
+    }
+  ],
+  "render": {
+    "engine": "native-eb837785afa96c2f",
+    "driver": "c6a15fa2d7c2145da04f103bf5555d69c918a54bbb26ca2a75b6fad03272df96",
+    "widget": "b0a7fb4a7c6804f5f9dad834da7231ba2a89c768b76e0f9663dda77592439419",
+    "standalone": "7224b7ce3c6fb838a46e1a6f62bc4de249b94b8c8300fb3da1ab3e31218ca0dd",
+    "transport": "2b3e81c13e31266a52c8788b3ee67bb398fa975beb04686bb3fcddd17cd86ec3",
+    "cases": [
+      {
+        "width": 760,
+        "theme": "dark",
+        "name": "rerun",
+        "panels": 1,
+        "rows": 3,
+        "stable": true
+      },
+      {
+        "width": 760,
+        "theme": "dark",
+        "name": "edit",
+        "panels": 1,
+        "rows": 2,
+        "stable": true
+      },
+      {
+        "width": 760,
+        "theme": "dark",
+        "name": "repeat",
+        "panels": 1,
+        "rows": 2,
+        "stable": true
+      },
+      {
+        "width": 760,
+        "theme": "dark",
+        "name": "rerun",
+        "panels": 1,
+        "rows": 3,
+        "stable": true
+      },
+      {
+        "width": 760,
+        "theme": "dark",
+        "name": "named",
+        "panels": 1,
+        "rows": 3,
+        "stable": true
+      },
+      {
+        "width": 760,
+        "theme": "dark",
+        "name": "large",
+        "panels": 1,
+        "rows": 22,
+        "expansion": [
+          112,
+          447,
+          112
+        ],
+        "stable": true
+      },
+      {
+        "width": 760,
+        "theme": "dark",
+        "name": "wait",
+        "panels": 1,
+        "rows": 3,
+        "stable": true
+      },
+      {
+        "width": 760,
+        "theme": "dark",
+        "name": "empty",
+        "panels": 0,
+        "rows": 0,
+        "stable": true
+      },
+      {
+        "width": 760,
+        "theme": "dark",
+        "name": "rerun",
+        "panels": 1,
+        "rows": 3,
+        "stable": true
+      },
+      {
+        "width": 760,
+        "theme": "dark",
+        "name": "initial",
+        "panels": 1,
+        "rows": 2,
+        "stable": true
+      },
+      {
+        "width": 760,
+        "theme": "dark",
+        "name": "failed",
+        "panels": 1,
+        "rows": 1,
+        "stable": true
+      },
+      {
+        "width": 760,
+        "theme": "dark",
+        "name": "background",
+        "panels": 1,
+        "rows": 3,
+        "stable": true
+      },
+      {
+        "width": 760,
+        "theme": "dark",
+        "name": "report",
+        "panels": 1,
+        "rows": 2,
+        "stable": true
+      },
+      {
+        "width": 760,
+        "theme": "dark",
+        "name": "literal",
+        "panels": 1,
+        "rows": 1,
+        "stable": true
+      },
+      {
+        "width": 760,
+        "theme": "dark",
+        "name": "file",
+        "panels": 1,
+        "rows": 4,
+        "stable": true
+      },
+      {
+        "width": 340,
+        "theme": "dark",
+        "name": "rerun",
+        "panels": 1,
+        "rows": 3,
+        "stable": true
+      },
+      {
+        "width": 340,
+        "theme": "dark",
+        "name": "edit",
+        "panels": 1,
+        "rows": 2,
+        "stable": true
+      },
+      {
+        "width": 340,
+        "theme": "dark",
+        "name": "repeat",
+        "panels": 1,
+        "rows": 2,
+        "stable": true
+      },
+      {
+        "width": 340,
+        "theme": "dark",
+        "name": "rerun",
+        "panels": 1,
+        "rows": 3,
+        "stable": true
+      },
+      {
+        "width": 340,
+        "theme": "dark",
+        "name": "named",
+        "panels": 1,
+        "rows": 3,
+        "stable": true
+      },
+      {
+        "width": 340,
+        "theme": "dark",
+        "name": "large",
+        "panels": 1,
+        "rows": 22,
+        "expansion": [
+          112,
+          447,
+          112
+        ],
+        "stable": true
+      },
+      {
+        "width": 340,
+        "theme": "dark",
+        "name": "wait",
+        "panels": 1,
+        "rows": 3,
+        "stable": true
+      },
+      {
+        "width": 340,
+        "theme": "dark",
+        "name": "empty",
+        "panels": 0,
+        "rows": 0,
+        "stable": true
+      },
+      {
+        "width": 340,
+        "theme": "dark",
+        "name": "rerun",
+        "panels": 1,
+        "rows": 3,
+        "stable": true
+      },
+      {
+        "width": 340,
+        "theme": "dark",
+        "name": "initial",
+        "panels": 1,
+        "rows": 2,
+        "stable": true
+      },
+      {
+        "width": 340,
+        "theme": "dark",
+        "name": "failed",
+        "panels": 1,
+        "rows": 1,
+        "stable": true
+      },
+      {
+        "width": 340,
+        "theme": "dark",
+        "name": "background",
+        "panels": 1,
+        "rows": 3,
+        "stable": true
+      },
+      {
+        "width": 340,
+        "theme": "dark",
+        "name": "report",
+        "panels": 1,
+        "rows": 2,
+        "stable": true
+      },
+      {
+        "width": 340,
+        "theme": "dark",
+        "name": "literal",
+        "panels": 1,
+        "rows": 1,
+        "stable": true
+      },
+      {
+        "width": 340,
+        "theme": "dark",
+        "name": "file",
+        "panels": 1,
+        "rows": 4,
+        "stable": true
+      },
+      {
+        "width": 540,
+        "theme": "light",
+        "name": "rerun",
+        "panels": 1,
+        "rows": 3,
+        "stable": true
+      },
+      {
+        "width": 540,
+        "theme": "light",
+        "name": "edit",
+        "panels": 1,
+        "rows": 2,
+        "stable": true
+      },
+      {
+        "width": 540,
+        "theme": "light",
+        "name": "repeat",
+        "panels": 1,
+        "rows": 2,
+        "stable": true
+      },
+      {
+        "width": 540,
+        "theme": "light",
+        "name": "rerun",
+        "panels": 1,
+        "rows": 3,
+        "stable": true
+      },
+      {
+        "width": 540,
+        "theme": "light",
+        "name": "named",
+        "panels": 1,
+        "rows": 3,
+        "stable": true
+      },
+      {
+        "width": 540,
+        "theme": "light",
+        "name": "large",
+        "panels": 1,
+        "rows": 22,
+        "expansion": [
+          112,
+          447,
+          112
+        ],
+        "stable": true
+      },
+      {
+        "width": 540,
+        "theme": "light",
+        "name": "wait",
+        "panels": 1,
+        "rows": 3,
+        "stable": true
+      },
+      {
+        "width": 540,
+        "theme": "light",
+        "name": "empty",
+        "panels": 0,
+        "rows": 0,
+        "stable": true
+      },
+      {
+        "width": 540,
+        "theme": "light",
+        "name": "rerun",
+        "panels": 1,
+        "rows": 3,
+        "stable": true
+      },
+      {
+        "width": 540,
+        "theme": "light",
+        "name": "initial",
+        "panels": 1,
+        "rows": 2,
+        "stable": true
+      },
+      {
+        "width": 540,
+        "theme": "light",
+        "name": "failed",
+        "panels": 1,
+        "rows": 1,
+        "stable": true
+      },
+      {
+        "width": 540,
+        "theme": "light",
+        "name": "background",
+        "panels": 1,
+        "rows": 3,
+        "stable": true
+      },
+      {
+        "width": 540,
+        "theme": "light",
+        "name": "report",
+        "panels": 1,
+        "rows": 2,
+        "stable": true
+      },
+      {
+        "width": 540,
+        "theme": "light",
+        "name": "literal",
+        "panels": 1,
+        "rows": 1,
+        "stable": true
+      },
+      {
+        "width": 540,
+        "theme": "light",
+        "name": "file",
+        "panels": 1,
+        "rows": 4,
+        "stable": true
+      }
+    ],
+    "heights": [
+      [
+        328,
+        309,
+        328,
+        291,
+        309,
+        282,
+        189,
+        328
+      ],
+      [
+        309,
+        392,
+        309,
+        272,
+        253,
+        320
+      ],
+      [
+        402,
+        384,
+        402,
+        309,
+        328,
+        320,
+        189,
+        402
+      ],
+      [
+        346,
+        467,
+        365,
+        291,
+        272,
+        394
+      ],
+      [
+        365,
+        346,
+        365,
+        291,
+        309,
+        282,
+        189,
+        365
+      ],
+      [
+        328,
+        429,
+        309,
+        272,
+        253,
+        357
+      ]
+    ],
+    "requests": [],
+    "errors": [],
+    "screens": [
+      {
+        "name": "rerun",
+        "width": 760,
+        "sha256": "50e519d010d39422e50be42c33bd43369f1c99b708864c815d27ae78c789963b"
+      },
+      {
+        "name": "edit",
+        "width": 760,
+        "sha256": "1c3ee277901c1b70781aa7a1727fed284859b169f5f8de02b8f12d0b1930e1d9"
+      },
+      {
+        "name": "named",
+        "width": 760,
+        "sha256": "592660085e32d29ae51c6f0dc69f3a608cf48f781f578b27fe0af6278c082589"
+      },
+      {
+        "name": "large",
+        "width": 760,
+        "sha256": "08d3618ccdfa29f80a072d34ba23a4655f2d82bafffeaba1c045a461675f5c98"
+      },
+      {
+        "name": "wait",
+        "width": 760,
+        "sha256": "d1fa336ee72707e2b68fd86377b6dc5a3f2eb675891e3963e6b98360bcdf8446"
+      },
+      {
+        "name": "rerun",
+        "width": 340,
+        "sha256": "d13e47c8850b63649bda963ed4463fe9832a7afee33fdb9cb87b4ef89204b4b9"
+      },
+      {
+        "name": "edit",
+        "width": 340,
+        "sha256": "b1b1ad99f7e35b3077dbeff9ae5d21bb5e10b15fd82bf827fa3aa6d5ff9cc8ec"
+      },
+      {
+        "name": "named",
+        "width": 340,
+        "sha256": "e6ce7677c6ac331745b4326ee0cc5dea4c6d944d283ec3074704a13a6d18a26f"
+      },
+      {
+        "name": "large",
+        "width": 340,
+        "sha256": "95cca9f2ddf412d0ef0437d435d9e32412d196a43fda68c93f5274a2c5d57f5b"
+      },
+      {
+        "name": "wait",
+        "width": 340,
+        "sha256": "d25c98c72ed1ce5ecc118336c9b43dcd437c051c390fd6532adf4206cdeee84c"
+      },
+      {
+        "name": "rerun",
+        "width": 540,
+        "sha256": "7dcda1305cbb385766a5cae08fc4ce6609231dcbda6c2339ec60d4c250ab5e86"
+      },
+      {
+        "name": "edit",
+        "width": 540,
+        "sha256": "3a7d2c210014011ffd81d11c7066b9ee87489927095162ae12a165d6ae7d25e2"
+      },
+      {
+        "name": "named",
+        "width": 540,
+        "sha256": "a2f90776d4f3daef4f8ac645d9eaf4385b89e748d8e5623ec4218735f9e805d9"
+      },
+      {
+        "name": "large",
+        "width": 540,
+        "sha256": "1341a5477d98ba1f3a00a61fe3e253b9c20db1ff34012055c2aa45a09496fa27"
+      },
+      {
+        "name": "wait",
+        "width": 540,
+        "sha256": "05798f1c2c5884bc6fbc8b5c1fc4d7de4973371f94ac223d7ead95aac61d3ce3"
+      }
+    ]
+  },
+  "host": {
+    "fixture": true,
+    "inference": false,
+    "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+    "orders": [
+      [
+        21,
+        1,
+        "23",
+        "completed"
+      ],
+      [
+        21,
+        2,
+        "42",
+        "completed"
+      ],
+      [
+        26,
+        2,
+        "52",
+        "completed"
+      ],
+      [
+        23,
+        null,
+        "",
+        "failed"
+      ],
+      [
+        7,
+        2,
+        "14",
+        "completed"
+      ]
+    ],
+    "sameRevision": true,
+    "runtimes": [
+      "bun",
+      "node"
+    ],
+    "paired": 2
+  },
+  "inventory": "6291f35790bf2548f3fd1ba7fd4d8ee4f892f45ebd3b6bc306226c8dc492b18d"
+}

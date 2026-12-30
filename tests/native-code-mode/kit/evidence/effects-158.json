@@ -1,0 +1,483 @@
+{
+  "engine": "native-eb837785afa96c2f",
+  "inventory": "6291f35790bf2548f3fd1ba7fd4d8ee4f892f45ebd3b6bc306226c8dc492b18d",
+  "driver": "72773dfb8920f5e9b54a4eb5472ffbd982d5ead2007d9324a05b3c4c804d7d8c",
+  "dependencies": {
+    "acorn": "8.19.2",
+    "papaparse": "5.7.2"
+  },
+  "counts": {
+    "api": 27,
+    "data": 25,
+    "simulation": 6
+  },
+  "rows": [
+    {
+      "id": 1,
+      "kind": "api",
+      "question": "Передана связь с родительской версией",
+      "before": null,
+      "after": "cost1"
+    },
+    {
+      "id": 2,
+      "kind": "data",
+      "question": "Сколько программ нужно для двух значений",
+      "before": 2,
+      "after": 1
+    },
+    {
+      "id": 3,
+      "kind": "api",
+      "question": "Число обращений до первого результата",
+      "before": 2,
+      "after": 1
+    },
+    {
+      "id": 4,
+      "kind": "api",
+      "question": "Допустимая правка достигла транспорта",
+      "before": false,
+      "after": true
+    },
+    {
+      "id": 5,
+      "kind": "api",
+      "question": "Выбрана версия источника",
+      "before": "1c256350-e33d-460d-82d4-bb7f8428ac3a",
+      "after": "cost1"
+    },
+    {
+      "id": 6,
+      "kind": "api",
+      "question": "Сколько раз исполнилась одна правка",
+      "before": 2,
+      "after": 1
+    },
+    {
+      "id": 7,
+      "kind": "api",
+      "question": "Осталась ли чужая строка после конфликта",
+      "before": "a = 2",
+      "after": "a = 3"
+    },
+    {
+      "id": 8,
+      "kind": "api",
+      "question": "Сохранилась первая строка при замене второй",
+      "before": "b = 9",
+      "after": "a = 1"
+    },
+    {
+      "id": 9,
+      "kind": "simulation",
+      "question": "Доступна ли исходная ветка по первому имени",
+      "before": "after",
+      "after": "before"
+    },
+    {
+      "id": 10,
+      "kind": "api",
+      "question": "Получил ли Python-код непосредственно исполнитель Python",
+      "before": false,
+      "after": true
+    },
+    {
+      "id": 11,
+      "kind": "data",
+      "question": "Число исходных аргументов после разбиения по пробелам",
+      "before": 3,
+      "after": 2
+    },
+    {
+      "id": 12,
+      "kind": "data",
+      "question": "Синтаксис принят выбранным парсером JS",
+      "before": false,
+      "after": true
+    },
+    {
+      "id": 13,
+      "kind": "simulation",
+      "question": "Видна переменная из предыдущего вызова",
+      "before": false,
+      "after": true
+    },
+    {
+      "id": 14,
+      "kind": "api",
+      "question": "Повтор принимает входы без подмены среды",
+      "before": false,
+      "after": true
+    },
+    {
+      "id": 15,
+      "kind": "api",
+      "question": "Переданы оба условия загрузки модуля",
+      "before": false,
+      "after": true
+    },
+    {
+      "id": 16,
+      "kind": "api",
+      "question": "Попало ли описание пакета в исполняемый код",
+      "before": true,
+      "after": false
+    },
+    {
+      "id": 17,
+      "kind": "api",
+      "question": "Разрешён ли импорт только по наличию рекомендации",
+      "before": true,
+      "after": false
+    },
+    {
+      "id": 18,
+      "kind": "api",
+      "question": "Сколько установок запрошено при совпадении версии",
+      "before": 1,
+      "after": 0
+    },
+    {
+      "id": 19,
+      "kind": "api",
+      "question": "Валидный запрос ожидания допущен к исполнению",
+      "before": 0,
+      "after": 1
+    },
+    {
+      "id": 20,
+      "kind": "api",
+      "question": "Число обращений до готовности при одинаковом времени",
+      "before": 8,
+      "after": 1
+    },
+    {
+      "id": 21,
+      "kind": "api",
+      "question": "Значение получено из завершающего ответа",
+      "before": null,
+      "after": "41"
+    },
+    {
+      "id": 22,
+      "kind": "data",
+      "question": "Результат готов к моменту возврата ячейки",
+      "before": null,
+      "after": "42"
+    },
+    {
+      "id": 23,
+      "kind": "simulation",
+      "question": "Уцелевшие задания второго владельца",
+      "before": [],
+      "after": [
+        102
+      ]
+    },
+    {
+      "id": 24,
+      "kind": "simulation",
+      "question": "Сохранился коэффициент после ошибки входных данных",
+      "before": null,
+      "after": 12
+    },
+    {
+      "id": 25,
+      "kind": "data",
+      "question": "Получен и успешный результат соседней ветки",
+      "before": [],
+      "after": [
+        42
+      ]
+    },
+    {
+      "id": 26,
+      "kind": "data",
+      "question": "Максимум одновременных обработчиков",
+      "before": 32,
+      "after": 4
+    },
+    {
+      "id": 27,
+      "kind": "data",
+      "question": "Число сохранённых приращений",
+      "before": 1,
+      "after": 2
+    },
+    {
+      "id": 28,
+      "kind": "api",
+      "question": "Запись без ошибочной пометки readOnly",
+      "before": 0,
+      "after": 1
+    },
+    {
+      "id": 29,
+      "kind": "api",
+      "question": "Значение, прочитанное после смены версии",
+      "before": 6,
+      "after": 7
+    },
+    {
+      "id": 30,
+      "kind": "api",
+      "question": "Выполнившиеся шаги ациклического графа",
+      "before": [],
+      "after": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": 31,
+      "kind": "api",
+      "question": "Обращения за одним неизменным ответом",
+      "before": 2,
+      "after": 1
+    },
+    {
+      "id": 32,
+      "kind": "api",
+      "question": "Очередь при продолжении с сохранённого шага",
+      "before": [
+        "fetch",
+        "join",
+        "emit"
+      ],
+      "after": [
+        "emit"
+      ]
+    },
+    {
+      "id": 33,
+      "kind": "simulation",
+      "question": "Что пришло в канал обмена при том же тексте на экране",
+      "before": null,
+      "after": {
+        "total": 0,
+        "approved": false
+      }
+    },
+    {
+      "id": 34,
+      "kind": "data",
+      "question": "Состав двух срезов при удалении первой позиции между чтениями",
+      "before": [
+        "A",
+        "B",
+        "D"
+      ],
+      "after": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": 35,
+      "kind": "data",
+      "question": "Номер документа после сериализации",
+      "before": "9007199254740992",
+      "after": "9007199254740993"
+    },
+    {
+      "id": 36,
+      "kind": "data",
+      "question": "Поля после исключения отсутствующих данных",
+      "before": [
+        6
+      ],
+      "after": [
+        false,
+        0,
+        6
+      ]
+    },
+    {
+      "id": 37,
+      "kind": "data",
+      "question": "Колонки ведомости с запятой внутри поля",
+      "before": [
+        "1",
+        "\"Клемма",
+        " 4 мм\"",
+        "2"
+      ],
+      "after": [
+        "1",
+        "Клемма, 4 мм",
+        "2"
+      ]
+    },
+    {
+      "id": 38,
+      "kind": "data",
+      "question": "Стоимость после перестановки строк справочника",
+      "before": 26,
+      "after": 34
+    },
+    {
+      "id": 39,
+      "kind": "data",
+      "question": "Байты JSON для ответа об одной позиции",
+      "before": 2581,
+      "after": 8
+    },
+    {
+      "id": 40,
+      "kind": "data",
+      "question": "Число из файла результата, который затем прочёл расчёт",
+      "before": null,
+      "after": 4
+    },
+    {
+      "id": 41,
+      "kind": "data",
+      "question": "Данные, дошедшие до объединения составного ответа",
+      "before": [
+        "head"
+      ],
+      "after": [
+        "head",
+        "body",
+        "tail"
+      ]
+    },
+    {
+      "id": 42,
+      "kind": "data",
+      "question": "Результат при добавлении номера страницы в отчёт",
+      "before": 3,
+      "after": 17
+    },
+    {
+      "id": 43,
+      "kind": "api",
+      "question": "Принят ли ответ с кодом завершения 1",
+      "before": true,
+      "after": false
+    },
+    {
+      "id": 44,
+      "kind": "data",
+      "question": "Что получит следующий шаг при отсутствии данных",
+      "before": 0,
+      "after": {
+        "issue": "absent"
+      }
+    },
+    {
+      "id": 45,
+      "kind": "data",
+      "question": "Принят ли отменённый тариф, если решение находится в конце",
+      "before": true,
+      "after": false
+    },
+    {
+      "id": 46,
+      "kind": "data",
+      "question": "Следующая порция после кириллицы и эмодзи",
+      "before": "���42",
+      "after": "42"
+    },
+    {
+      "id": 47,
+      "kind": "data",
+      "question": "Сохранена ли сигнатура изображения при передаче",
+      "before": false,
+      "after": true
+    },
+    {
+      "id": 48,
+      "kind": "api",
+      "question": "Поток дошёл до конечного курсора",
+      "before": false,
+      "after": true
+    },
+    {
+      "id": 49,
+      "kind": "simulation",
+      "question": "Первый файл, фактически попавший в обработку Inline",
+      "before": "second.csv",
+      "after": "first.csv"
+    },
+    {
+      "id": 50,
+      "kind": "data",
+      "question": "Незавершённые операции на момент выхода",
+      "before": 1,
+      "after": 0
+    },
+    {
+      "id": 51,
+      "kind": "data",
+      "question": "Числа после асинхронной проверки на чётность",
+      "before": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "after": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": 52,
+      "kind": "data",
+      "question": "Медиана длительности из тех же пяти чисел",
+      "before": 34,
+      "after": 12
+    },
+    {
+      "id": 53,
+      "kind": "data",
+      "question": "Успела ли операция длительностью 520 мс за 0,8 с",
+      "before": false,
+      "after": true
+    },
+    {
+      "id": 54,
+      "kind": "data",
+      "question": "Названия переданных полей при проверке языка",
+      "before": [
+        "LANG",
+        "TEMP",
+        "UNRELATED"
+      ],
+      "after": [
+        "LANG"
+      ]
+    },
+    {
+      "id": 55,
+      "kind": "api",
+      "question": "Сумма при чтении без хранения страниц",
+      "before": 0,
+      "after": 17
+    },
+    {
+      "id": 56,
+      "kind": "api",
+      "question": "Общий объём токенов с учётом включённого кэша",
+      "before": 182,
+      "after": 110
+    },
+    {
+      "id": 57,
+      "kind": "api",
+      "question": "Различимые названия двух разных действий",
+      "before": 1,
+      "after": 2
+    },
+    {
+      "id": 58,
+      "kind": "api",
+      "question": "Подтверждено ли сохранение при отрицательной квитанции",
+      "before": true,
+      "after": false
+    }
+  ]
+}

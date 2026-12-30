@@ -1,0 +1,156 @@
+[
+  {
+    "inventory": "6291f35790bf2548f3fd1ba7fd4d8ee4f892f45ebd3b6bc306226c8dc492b18d",
+    "engine": "native-eb837785afa96c2f",
+    "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+    "version": "1.0.58",
+    "driver": "2ef5017e2d19fbf9f84b26e365b5e41ee45183d0107c43add516b6e51517e0b8",
+    "scope": "workspaceWrite",
+    "query": "Измерить размеры main в пикселях после отрисовки локальной страницы",
+    "inference": false,
+    "fixture": true,
+    "results": {
+      "key": "node/playwright",
+      "lib": "1.62.1",
+      "mode": "isolated",
+      "exit": 0,
+      "version": "160.0.8195.19",
+      "sizes": [
+        [
+          220,
+          120,
+          "42"
+        ],
+        [
+          320,
+          80,
+          "42"
+        ]
+      ]
+    },
+    "calls": [
+      {
+        "action": "kit",
+        "keys": [
+          "op",
+          "output_format",
+          "title"
+        ],
+        "status": "completed"
+      },
+      {
+        "action": "help",
+        "keys": [
+          "inputs",
+          "op",
+          "output_format",
+          "title"
+        ],
+        "status": "completed"
+      },
+      {
+        "action": "node",
+        "keys": [
+          "args",
+          "code",
+          "language",
+          "mode",
+          "output_format",
+          "project",
+          "timeout_ms",
+          "title"
+        ],
+        "status": "completed"
+      },
+      {
+        "action": "wait",
+        "keys": [
+          "job_id",
+          "output_format",
+          "title",
+          "wait_total_ms"
+        ],
+        "status": "completed"
+      }
+    ],
+    "executable": "chrome.exe",
+    "browserSha": "3afe8d8c797bff8a5de8135086d3380504c6846c64ed61664289d4b0f1e373d1"
+  },
+  {
+    "inventory": "6291f35790bf2548f3fd1ba7fd4d8ee4f892f45ebd3b6bc306226c8dc492b18d",
+    "engine": "native-eb837785afa96c2f",
+    "cli": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+    "version": "1.0.58",
+    "driver": "2ef5017e2d19fbf9f84b26e365b5e41ee45183d0107c43add516b6e51517e0b8",
+    "scope": "dangerFullAccess",
+    "query": "Измерить размеры main в пикселях после отрисовки локальной страницы",
+    "inference": false,
+    "fixture": true,
+    "results": {
+      "key": "node/playwright",
+      "lib": "1.62.1",
+      "mode": "isolated",
+      "exit": 0,
+      "version": "159.0.4402.78",
+      "sizes": [
+        [
+          220,
+          120,
+          "42"
+        ],
+        [
+          320,
+          80,
+          "42"
+        ]
+      ]
+    },
+    "calls": [
+      {
+        "action": "kit",
+        "keys": [
+          "op",
+          "output_format",
+          "title"
+        ],
+        "status": "completed"
+      },
+      {
+        "action": "help",
+        "keys": [
+          "inputs",
+          "op",
+          "output_format",
+          "title"
+        ],
+        "status": "completed"
+      },
+      {
+        "action": "node",
+        "keys": [
+          "args",
+          "code",
+          "language",
+          "mode",
+          "output_format",
+          "project",
+          "timeout_ms",
+          "title"
+        ],
+        "status": "completed"
+      },
+      {
+        "action": "wait",
+        "keys": [
+          "job_id",
+          "output_format",
+          "title",
+          "wait_total_ms"
+        ],
+        "status": "completed"
+      }
+    ],
+    "executable": "msedge.exe",
+    "browserSha": "1a7fa2bbad9290770f9dd025122066455ebb41bc960ae8951168d0db9082de33"
+  }
+]

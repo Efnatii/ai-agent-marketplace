@@ -54,7 +54,7 @@ function tree(root){
     return {nodes:nodes.sort((a,b)=>a.start-b.start||b.end-a.end),parent:x=>parents.get(x)};
 }
 const syntax={ecmaVersion:'latest',sourceType:'module',allowAwaitOutsideFunction:true,allowReturnOutsideFunction:true,locations:true,allowHashBang:true};
-export function audit(source,{wrappers={},nativeAvailable=true}={}){
+export function audit(source,{wrappers={},nativeAvailable=true}={},trail){
     if(typeof source!=='string'||source.length>384*1024)return {skipped:'size',signals:[]};
     let ast;
     try{ast=tree(parse(source,syntax));}catch{return {skipped:'syntax',signals:[]}}
@@ -93,6 +93,34 @@ export function audit(source,{wrappers={},nativeAvailable=true}={}){
     // variable or a report never constitutes evidence of a source rewrite.
     const T={stored:1,changed:2,reply:4,unsafe:8,inserted:16};
     const memo=new WeakMap(),sentCode=new WeakSet(),memory=new Map(),replies=new Map();
+    // Resolve only local aliases and statically named properties. Respect the
+    // last write, so an earlier replaced source cannot taint a later override.
+    const updates=new WeakMap();
+    function request(x,depth=0,budget={left:512}){
+        const obj=resolve(x);
+        if(!is(obj,'ObjectExpression')||depth>8)return;
+        if(!updates.has(obj)&&!obj.properties.some(p=>is(p,'SpreadElement')))return obj;
+        let parts=[];
+        for(const p of obj.properties){
+            if(--budget.left<0)return;
+            if(!is(p,'SpreadElement')){parts.push(p);continue;}
+            const origin=request(p.argument,depth+1,budget);
+            if(budget.left<0)return;
+            if(origin){
+                budget.left-=origin.properties.length;
+                if(budget.left<0)return;
+                parts.push(...origin.properties);
+            }else parts=[p]; // an unknown spread can replace earlier values
+        }
+        if(updates.has(obj))for(const [field,value]of updates.get(obj)){
+            if(--budget.left<0)return;
+            parts.push({type:'Property',key:{type:'Identifier',name:field},value});
+        }
+        return {...obj,properties:parts};
+    }
+    function isNativeAlias(x){
+        return id(x?.callee)&&[native,'flow.native'].includes(name(resolve(x.callee)));
+    }
     function provenance(x,n=0){
         if(!x||n>24)return 0;
         if(sentCode.has(x))return (memo.get(x)??0)|T.stored;
@@ -102,7 +130,9 @@ export function audit(source,{wrappers={},nativeAvailable=true}={}){
         let f=0;
         if(id(x))f=from(get(x));
         else if(member(x)){
-            f=from(x.object);
+            const fields=request(x.object);
+            const field=typeof key(x)==='string'&&fields?prop(fields,key(x)):undefined;
+            f=field?from(field):from(x.object);
             if(f&T.reply&&key(x)==='code'&&key(x.object)==='structuredContent'){
                 const source=awaited(resolve(x.object.object));
                 if(nativeCall(source)&&val(prop(resolve(nativeArg(source)),'edit'),'action')==='show')f|=T.stored;
@@ -111,8 +141,12 @@ export function audit(source,{wrappers={},nativeAvailable=true}={}){
             if(f&T.reply&&['usage','description','instructions','keywords','metadata'].includes(key(x)))f|=T.unsafe;
         }else if(call(x)){
             const method=callee(x);
-            if(method==='load')f=(memory.get(simple(arg(x)))??0)|T.stored;
-            else if(tool(x)||flow(x))f=T.reply;
+            if(method==='load'){
+                const k=simple(arg(x));
+                const earlier=typeof k==='string'&&trail?.has(hash(k));
+                f=(memory.get(k)??(earlier?T.changed:0))|T.stored;
+            }
+            else if(tool(x)||flow(x)||isNativeAlias(x))f=T.reply;
             else if(['replace','replaceAll','slice','splice','split','join','concat','substring','substr','toSpliced'].includes(key(x.callee))){
                 f=from(x.callee.object);
                 if(f&T.stored)f|=T.changed;
@@ -130,8 +164,11 @@ export function audit(source,{wrappers={},nativeAvailable=true}={}){
             f=frame>0?((t&~(T.stored|T.changed))|(t&T.stored?T.inserted:0)):t;
         }
         else if(is(x,'BinaryExpression')&&x.operator==='+'){
-            f=from(x.left)|from(x.right);
-            if(f&T.stored)f|=T.changed;
+            const left=from(x.left),right=from(x.right);
+            f=left|right;
+            if(typeof simple(x.left)==='string'&&simple(x.left).trim()&&(right&T.stored)&&!(right&T.changed))
+                f=(f&~T.stored)|T.inserted;
+            else if(f&T.stored)f|=T.changed;
         }
         memo.set(x,f);
         return f;
@@ -242,7 +279,7 @@ export function audit(source,{wrappers={},nativeAvailable=true}={}){
             if(!groups.has(grp))groups.set(grp,new Set());
             const group=groups.get(grp);
             const once=(k,rule)=>{if(group.has(k))flag(rule,x);group.add(k)};
-            if(code&&known.has(language)&&!mode&&read('session_id')!=='auto')once('session:'+language+'/'+(read('session_id')??'main'),'FLOW04');
+            if(code&&known.has(language)&&(!mode||mode==='session')&&read('session_id')!=='auto')once('session:'+language+'/'+(read('session_id')??'main'),'FLOW04');
             const dest=read('save_source')||read('save_as')||val(inputs,'save');
             if(typeof dest==='string')once('write:'+dest,'FLOW05');
             if(['object.read','object.info','table.page','index.source','calc.page'].includes(op)&&val(inputs,'ref'))once(signature,'FLOW11');
@@ -336,9 +373,13 @@ export function audit(source,{wrappers={},nativeAvailable=true}={}){
         if(['some','every','filter','find','findIndex'].includes(key(x.callee))&&a?.async&&hasTool(a))flag('FLOW15',x);
         if(parallel(x)&&key(a?.callee)==='map'&&hasTool(arg(a))){
             const collection=resolve(a.callee.object);
-            const limit=key(collection?.callee)==='slice'?inputKey(arg(collection,1)):undefined;
+            const sliced=key(collection?.callee)==='slice';
+            const start=sliced?arg(collection):undefined,end=sliced?arg(collection,1):undefined;
+            const width=is(end,'BinaryExpression')&&end.operator==='+'&&id(start)&&id(start)===id(end.left)?inputKey(end.right):undefined;
+            const from=inputKey(start),until=inputKey(end);
+            const small=v=>Number.isSafeInteger(v)&&v>=0&&v<=128;
             const bounded=is(collection,'ArrayExpression')&&!list(collection).some(y=>is(y,'SpreadElement'))||
-                Number.isSafeInteger(limit)&&limit>=0&&limit<=128;
+                small(width)||small(until)||end===undefined&&from<0&&small(-from);
             if(!bounded)flag('FLOW03',x);
         }
         if(n==='Promise.allSettled'&&is(parent(parent(x)),'VariableDeclarator')){
@@ -399,6 +440,24 @@ export function audit(source,{wrappers={},nativeAvailable=true}={}){
             const r=awaited(x.init);
             if(nativeCall(r))replies.set(id(x.id),val(nativeArg(r),'op'));
         }
+        if(is(x,'VariableDeclarator')&&is(x.id,'ObjectPattern')&&x.init){
+            // Bind each named field separately. Never guess a computed key
+            // and never execute an imported helper to find its destination.
+            for(const item of x.id.properties){
+                if(!id(item.value)||typeof key(item)!=='string')continue;
+                const value={type:'MemberExpression',object:x.init,property:item.key,computed:item.computed};
+                provenance(value);
+                assign(id(item.value),value,x);
+            }
+        }
+        if(is(x,'AssignmentExpression')&&member(x.left)&&typeof key(x.left)==='string'){
+            const obj=resolve(x.left.object);
+            if(is(obj,'ObjectExpression')){
+                if(!updates.has(obj))updates.set(obj,new Map());
+                provenance(x.right);
+                updates.get(obj).set(key(x.left),x.operator==='='?x.right:undefined);
+            }
+        }
         if(is(x,'AssignmentExpression')&&id(x.left)){
             provenance(x.right);
             assign(id(x.left),x.right,x,false);
@@ -422,13 +481,27 @@ export function audit(source,{wrappers={},nativeAvailable=true}={}){
            /\.length$/u.test(name(x.right))&&/(?:\.text|decoded|chunkText)\.length$/u.test(name(x.right)))flag('OUT07',x);
         if(!call(x))continue;
         const n=callee(x),a=arg(x);
-        if(n==='store'&&typeof simple(a)==='string')memory.set(simple(a),provenance(arg(x,1))); // values are flags only
+        if(n==='store'&&typeof simple(a)==='string'){
+            const k=simple(a),bits=provenance(arg(x,1));
+            memory.set(k,bits);
+            if(trail){
+                const keyHash=hash(k);
+                trail.delete(keyHash);
+                // Cross-cell evidence is limited to direct, unconditional stores.
+                // Retain only the key digest and age. No arguments or code.
+                if(is(parent(x),'ExpressionStatement')&&is(parent(parent(x)),'Program')&&
+                   (bits&T.stored)&&(bits&T.changed)){
+                    if(trail.size>=64)trail.delete(trail.keys().next().value);
+                    trail.set(keyHash,16);
+                }
+            }
+        }
         if(n==='tools.exec_command'&&nativeAvailable&&typeof val(a,'cmd')==='string'&&
            /^\s*(?:python\d*|node|bun|pwsh|powershell)(?:\.exe)?\s+(?:-c|-e|-command|--eval)\s/i.test(val(a,'cmd')))flag('ENV11',x);
-        if(nativeCall(x))analyzeNative(x,resolve(nativeArg(x)));
+        if(nativeCall(x)||isNativeAlias(x))analyzeNative(x,request(nativeArg(x)));
         if(n==='flow.edit'&&name(a).endsWith('.job_id'))flag('SRC06',x);
         if(n==='flow.auto')for(const branch of items(resolve(arg(x,1)))){
-            const code=prop(resolve(branch.value),'code');
+            const code=prop(request(branch.value),'code');
             if(code)codeCheck(code,x,'unknown');
         }
         if(n==='flow.run')graph(x);
@@ -440,7 +513,7 @@ export function audit(source,{wrappers={},nativeAvailable=true}={}){
             if(typeof k==='string'&&own(wrappers,k)){
                 const spec=wrappers[k];
                 const v=arg(x,spec);
-                if(spec==='request')analyzeNative(x,resolve(a));
+                if(spec==='request')analyzeNative(x,request(a));
                 else if(Number.isInteger(spec)&&spec>=0&&spec<=8&&v)codeCheck(v,x,'unknown');
             }
         }
@@ -476,16 +549,25 @@ export async function auditFile(path,{mode='log',maxMiB=32,end,examples=3,wrappe
             await file.read(chunk,0,1,first-1);
             if(chunk[0]!==10){skip=true;report.partial++;}
         }
+        const trail=new Map();
         const analyzeLine=()=>{
             const line=Buffer.concat(parts,length);
-            if(!line.includes('"custom_tool_call"')||!line.includes('"exec"'))return;
+            if(!line.includes('"custom_tool_call"')||!line.includes('"exec"')){
+                if(trail.size&&(line.includes('"session_meta"')||line.includes('"compacted"')||
+                   line.includes('"context_compacted"')||line.includes('"turn_aborted"')))trail.clear();
+                return;
+            }
             let r;
-            try{r=JSON.parse(line.toString('utf8'));}catch{report.invalid++;return;}
+            try{r=JSON.parse(line.toString('utf8'));}catch{trail.clear();report.invalid++;return;}
             if(r.type!=='response_item'||r.payload?.type!=='custom_tool_call'||r.payload.name!=='exec')return;
             const s=r.payload.input;
             report.cells++;
-            const result=audit(s,{wrappers,nativeAvailable});
+            for(const [digest,ttl]of trail){
+                if(ttl===0)trail.delete(digest);else trail.set(digest,ttl-1);
+            }
+            const result=audit(s,{wrappers,nativeAvailable},trail);
             if(result.skipped){
+                trail.clear();
                 report[result.skipped==='syntax'?'invalid':'oversize']++;
                 return;
             }
@@ -511,7 +593,7 @@ export async function auditFile(path,{mode='log',maxMiB=32,end,examples=3,wrappe
                 if(i!==bytesRead&&chunk[i]!==10)continue;
                 if(!skip){
                     length+=i-begin;
-                    if(length>2*1024*1024){parts=[];skip=true;report.oversize++;}
+                    if(length>2*1024*1024){parts=[];skip=true;trail.clear();report.oversize++;}
                     else if(i>begin)parts.push(Buffer.from(chunk.subarray(begin,i)));
                 }
                 if(i!==bytesRead){
