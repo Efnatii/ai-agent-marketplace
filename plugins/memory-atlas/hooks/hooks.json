@@ -6,9 +6,9 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[Console]::OutputEncoding = [Text.Encoding]::UTF8; Get-Content -LiteralPath \"$env:USERPROFILE\\.memory-atlas\\context.md\" -Raw -Encoding UTF8",
+            "command": "[Console]::OutputEncoding = [Text.Encoding]::UTF8; Get-Content -LiteralPath \"$env:USERPROFILE\\.memory-atlas\\context.md\" -Raw -Encoding UTF8; Get-ChildItem -LiteralPath \"$env:USERPROFILE\\.memory-atlas\" -Filter \"approved-project-*.md\" -File -Attributes \"!ReparsePoint\" | Where-Object { $_.Name -cmatch '^approved-project-[0-9]{2}\\.md$' -and $_.Length -le 4096 } | Sort-Object Name | Get-Content -Raw -Encoding UTF8",
             "timeout": 5,
-            "additionalContextLimit": 1200,
+            "additionalContextLimit": 2400,
             "statusMessage": "Загружаю проверенный профиль и список коллекций"
           }
         ]

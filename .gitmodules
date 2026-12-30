@@ -42,3 +42,23 @@
 	path = upstream/memory-atlas/onnxruntime
 	url = https://github.com/microsoft/onnxruntime.git
 	shallow = true
+[submodule "upstream/memory-atlas/tesseract"]
+	path = upstream/memory-atlas/tesseract
+	url = https://github.com/tesseract-ocr/tesseract.git
+	shallow = true
+[submodule "upstream/memory-atlas/tessdata-fast"]
+	path = upstream/memory-atlas/tessdata-fast
+	url = https://github.com/tesseract-ocr/tessdata_fast.git
+	shallow = true
+[submodule "upstream/memory-atlas/ocrmypdf"]
+	path = upstream/memory-atlas/ocrmypdf
+	url = https://github.com/ocrmypdf/OCRmyPDF.git
+	shallow = true
+[submodule "upstream/memory-atlas/pypdfium2"]
+	path = upstream/memory-atlas/pypdfium2
+	url = https://github.com/pypdfium2-team/pypdfium2.git
+	shallow = true
+[submodule "upstream/memory-atlas/7zip"]
+	path = upstream/memory-atlas/7zip
+	url = https://github.com/ip7z/7zip.git
+	shallow = true

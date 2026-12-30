@@ -15,6 +15,13 @@
 | [watchexec v2.10.0](https://github.com/watchexec/watchexec/tree/6290473573505e06159aa3016bb9673deb51b345) | [`629047357350`](../../upstream/memory-atlas/watchexec) | События файлов в открытой очереди |
 | [sqlite-vec v0.1.9](https://github.com/asg017/sqlite-vec/tree/e9f598abfa0c06b328d8fe5da9c3760cce74be10) | [`e9f598abfa0c`](../../upstream/memory-atlas/sqlite-vec) | Векторный поиск в SQLite |
 | [onnxruntime v1.32.0](https://github.com/microsoft/onnxruntime/tree/fab30a46491a40f5e4c968b80e8a59acbbb91b53) | [`fab30a46491a`](../../upstream/memory-atlas/onnxruntime) | Выполнение локальной модели |
+| [tesseract 5.5.6](https://github.com/tesseract-ocr/tesseract/tree/fd17c671c51d6f752f5497345b8cd789297042a6) | [`fd17c671c51d`](../../upstream/memory-atlas/tesseract) | Распознавание изображений |
+| [tessdata-fast rus и eng](https://github.com/tesseract-ocr/tessdata_fast/tree/88169441a5a6de8aa40939d709b3db1ab4270774) | [`88169441a5a6`](../../upstream/memory-atlas/tessdata-fast) | Данные русского и английского языков |
+| [ocrmypdf 17.16.1](https://github.com/ocrmypdf/OCRmyPDF/tree/7d9cd94ffdf02f31551555a0e2387f8fdcd534eb) | [`7d9cd94ffdf0`](../../upstream/memory-atlas/ocrmypdf) | Текст с растровых страниц PDF |
+| [pypdfium2 5.16.1](https://github.com/pypdfium2-team/pypdfium2/tree/5aba4da57e2688567af69aaa626841b1ef8246af) | [`5aba4da57e26`](../../upstream/memory-atlas/pypdfium2) | Растеризация страниц для OCR |
+| [7zip 26.07](https://github.com/ip7z/7zip/tree/c1cca6e5e2f62b5db537c5ab7c2d918e6718cc9b) | [`c1cca6e5e2f6`](../../upstream/memory-atlas/7zip) | Распаковка поставки Windows без запуска установщика |
+
+Последние пять позиций нужны только для [расширенной очереди](OCR.md). Подмодуль языковых данных содержит и другие языки. Для обычной установки достаточно двух указанных файлов. Сборка приложения из исходников не требуется.
 
 Для проверки исходников из корня обычной Git-копии выполните команды ниже. Длинные пути существенны для отдельных примеров TiddlyWiki на Windows. Локальный параметр `-c` действует только в рамках вызова.
 
