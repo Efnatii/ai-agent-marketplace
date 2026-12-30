@@ -17,9 +17,15 @@ from .panel_events import evaluate,validate_time
 SHAPES={
     'ownership':(('channels','stop','cases'),('tie','latency_ms','observe','decision')),
     'memory_cycle':(('output','cases'),('hold_ms',)),
+    'contrast':(('case','changes','observations'),('same_inputs_at','pair')),
     'function_trace':(('output','origin','aspect'),('case','at_ms','input','receiver','origin_stamp')),
     'future_conflict':(('case','input','second','at_ms','shift_ms','output','min_exclusive_ms'),('unless',)),
     'no_passives':((),()),
+    'transfer_order':(('service',),()),
+    'transfer_sync':(('service',),()),
+    'transfer_backup':(('service',),()),
+    'parallel_time':(('service',),('maximum_ms',)),
+    'tie_settings':(('service','rated_a','phase_a','neutral_a'),()),
     'phase':(('service','expected'),()),
     'ac_reserve':(('service','profiles'),('min_reserve_a',)),
     'open_feeder':(('service',),('allowed_poles',)),
@@ -86,6 +92,12 @@ def validate(q, records, current, model=None):
     if kind=='function_trace':
         from .panel_casefile import validate as check_trace
         return check_trace(q,records,current,model)
+    if kind in ('transfer_order','transfer_sync','transfer_backup','parallel_time','tie_settings'):
+        from .panel_transfer_chain import validate as validate_transfer
+        return validate_transfer(q,model)
+    if kind=='contrast':
+        from .panel_differential import validate as validate_contrast
+        return validate_contrast(q,model)
     if kind=='ownership':
         from .panel_arbitration import validate as validate_arbitration
         return validate_arbitration(q,model)
@@ -299,6 +311,9 @@ def current(q,data,*,failed_indices=None,working_only=False):
 
 def measure(q,model,data):
     kind=q['kind']
+    if kind in ('transfer_order','transfer_sync','transfer_backup','parallel_time','tie_settings'):
+        from .panel_transfer_chain import measure as transfer
+        return transfer(q,model,data)
     if kind=='ownership':
         from .panel_arbitration import evaluate as ownership
         return ownership(q,data)
@@ -456,6 +471,7 @@ def affected_outputs(q,obs,model):
             for signal in F.names(rule):
                 if F.ref(rule,{**state,signal:not state[signal]}):signals.add(signal)
     elif kind=='ownership':signals.update(obs.get('failed_outputs',()))
+    elif kind=='contrast':signals.update(obs.get('unexpected',()))
     elif kind in ('pulse','pulse_order','timer_input','history_pair','loss','future_conflict','function_trace','memory_cycle') and 'output'in q:
         signals.add(q['output'])
     return sorted(signals & model['logic'].keys())
@@ -487,6 +503,9 @@ def evaluate_all(it,model,data):
             if experiment in cache:
                 status,obs=cache[experiment]
                 reused=True
+            elif q['kind']=='contrast':
+                from .panel_differential import observe
+                status,obs=observe(q,model,data,experiments)
             elif q['kind']in ('event_order','pulse_order'):
                 from .panel_order import observe
                 status,obs=observe(q,model,data,experiments)

@@ -29,7 +29,8 @@ function linkTable(q){
 const problemLabels={timer_mode:'Не подтверждён режим реле времени',local:'Локальная проверка',basis:'Изменено основание',failed:'Расхождение',no_direct_check:'Нет проверки выхода',single_state:'Проверен один уровень',no_edge:'Нет смены уровня',interface:'Проверить стык',state_cell:'Не проверена ячейка',timing:'Неизвестна выдержка',delivery:'Нет команды получателю',external:'Проверить внешнюю связь',logical_only:'Задана только формула',physical_path:'Проверить путь питания',terminals_unknown:'Группы аппарата не подтверждены',input_capacity:'Проверить входные контакты',findings:'Есть замечание',evidence:'Уточнить условия исполнения'};
 function showFunction(k){
  const r=rowsByKey[k],q=D.logic?.[k]||names[k];if(!q)return;
- let detail=split('Условие',div(mono(q.expr||q.title),'formula'));
+ let detail=(hasSection('signal_routes')?chip('Путь сигнала','signalPath',k):'')+
+     split('Условие',div(mono(q.expr||q.title),'formula'));
  if(q.required)detail+=split('Разрешение',div(mono(q.required),'formula'));
  if(q.reset)detail+=split('Отмена',div(mono(q.reset),'formula'));
  if(q.supply)detail+=format({'Питание':q.supply});

@@ -88,7 +88,7 @@ const cadMarks=(()=>{
   catalogue:{matrix:'proof',routes:'list',roles:'proof',experiments:'trial',criteria:'sheet',basis:'sheet',scope:'diff',tests:'trial',other:'list'},
   journal:{decisions:'edits',reviews:'note',modules:'model'},branch:{plot:'tree',list:'list'},
   schedule:{ownership:'interlock',deviations:'alarm',restore:'reset',replies:'feedback',decisions:'trial',diagram:'wave',bounds:'bounds',order:'order',fit:'width',devices:'onDelay',starts:'trigger',candidates:'timer',ports:'reset',guards:'low',pulses:'pulse',matrix:'table',windows:'width'},
-  operation:{base:'base',all:'diff'},joins:{all:'link',gaps:'gap',paired:'check',coupled:'order',candidate:'trial',history:'memory'},
+  operation:{base:'base',all:'diff'},joins:{all:'link',routes:'through',crossing:'inputPair',internal:'input',transfer:'order',contrast:'diff',feedback:'feedback',followup:'trial',gaps:'gap',paired:'check',coupled:'order',candidate:'trial',history:'memory'},
   ownership:{common:'inputPair',loss:'missingPath',inputs:'open',cascade:'relay',mount:'mounting',controls:'button',components:'stack'},
   memory:{overview:'memory',path:'wave',lifecycle:'memory'},protect:{ladder:'pole',order:'alarm',bands:'axis',limits:'amp',ct:'current_sensor',inlets:'interlock',cuts:'open',pe:'protective',secondary:'isolation'},
   pickup:{wiring:'monitor',values:'analog',motion:'feedback'},availability:{levels:'dc',pairs:'table',lost:'missingPath',feeds:'source'},

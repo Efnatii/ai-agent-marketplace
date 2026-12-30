@@ -92,6 +92,18 @@ def browse(key,args):
         view=args.get('section','overview')
         if view=='overview':
             return dict(**header(b),summary=b['summary'])
+        route_stages={'structure':'module_roles','routes':'signal_routes','feedback':'module_loops',
+                      'followup':'link_followup','contrast':'contrast_runs','transfer':'transfer_paths'}
+        if view in route_stages:
+            k=route_stages[view]
+            def selected(row):
+                return (not o or o in (row.get('module'),row.get('id'),row.get('source'),row.get('sink'),
+                                        row.get('signal'),row.get('target'),row.get('original'),row.get('service'),
+                                        row.get('case'),row.get('task'),row.get('kind')) or
+                        any(o in row.get(s,())for s in ('signals','modules','owners')) or
+                        any(o in names for names in row.get('elements',{}).values()))
+            return page(b,[x for x in data.get(k,())if selected(x)],args,section=k,available=k in data,
+                        structure=b['summary'].get('structure'),physical_approval=False)
         if view in ('criteria','register'):
             from .panel_trace import assessment
             table,count=assessment(b,'criterion'if view=='criteria'else 'register',o)

@@ -35,6 +35,7 @@ def plan(model,results):
     waiting=defaultdict(list)
     for index,row in enumerate(results['joins']):
         if row['status'] not in ('candidate','history') or not row['local_influence']:continue
+        if row.get('coherent',{}).get('result')=='unsat':continue
         waiting[row['source']].append((index,row['sink']))
     formulas={}
     for items in waiting.values():
@@ -48,7 +49,7 @@ def plan(model,results):
     # A real edge is eligible once, even if many joins could be explained by it.
     pool=defaultdict(set)
     for base in results['scenarios']:
-        if not base['passed'] or base.get('uncertain'):continue
+        if not base['passed'] or base.get('uncertain') or not base.get('equivalents',True):continue
         case=model['scenarios'][base['id']]
         schedule={s['t']:s['set'] for s in case['steps']}
         history={n:False for n in model['order']+list(model['inputs'])}

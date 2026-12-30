@@ -290,6 +290,8 @@ def solve_single(it,run=None,previous=None):
 def finish(it,m,results,totals,proof):
     from .panel_contracts import evaluate_all
     from .panel_trace import observations,coverage
+    from .panel_transfer_chain import analyse as transfer_events
+    results['transfer_paths']=transfer_events(m,results)
     checks=results['contract_results']=evaluate_all(it,m,results)
     if results.get('coils'):
         from .panel_mount import read as footprint
@@ -332,6 +334,8 @@ def finish(it,m,results,totals,proof):
         if totals['release']['decision']=='model_only':totals['release']['decision']='open'
     from .panel_chronology import enrich as enrich_timing
     enrich_timing(it,m,results)
+    from .panel_topology import build as trace_routes
+    trace_routes(m,results,totals)
     from .panel_scope import evaluate as evaluate_scope
     observed=results['requirement_groups']=evaluate_scope(it,m,results,proof)
     totals['contracts'].update(distinct=len(observed['experiments']),

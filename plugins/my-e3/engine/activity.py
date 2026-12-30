@@ -80,8 +80,34 @@ def cursor(name,since_build=None,known_fingerprint=None):
             delta=dict(base=since_build,added=sorted(b.keys()-a.keys()),removed=sorted(a.keys()-b.keys()),
                        changed=sorted(k for k in a.keys()&b.keys() if a[k]!=b[k]),
                        same=sum(a[k]==b[k] for k in a.keys()&b.keys()))
-        return dict(project=passport['uid'],version=PLUGIN_VERSION,revision=head[0],fingerprint=head[1],
+        last=db.execute('SELECT id,rev FROM build ORDER BY id DESC LIMIT 1').fetchone()
+        from .panel import engine_hash
+        match=bool(latest and latest[3]==engine_hash()) if latest else None
+        return dict(project=passport['uid'],title=passport['title'],version=PLUGIN_VERSION,
+                    state='unbuilt' if not latest else 'candidate' if match else 'archive_engine',
+                    engine_match=match,last_build=last[0] if last else None,last_compiled_revision=last[1] if last else None,
+                    revision=head[0],fingerprint=head[1],
                     same_revision=known_fingerprint==head[1] if known_fingerprint else None,
                     build=latest[0] if latest else None,identity=latest[2] if latest else None,
                     engine=latest[3] if latest else None,keys=delta,metadata_only=True,verified=False,
-                    next='inspect' if known_fingerprint!=head[1] or not latest else 'read_changed_stages')
+                    next='inspect' if known_fingerprint!=head[1] or not latest or not match else 'read_changed_stages')
+
+
+def directory(records,offset=0,limit=20):
+    """Report unknown or duplicate origins. Never guess the owner by mtime."""
+    import sqlite3
+    entries=[]
+    files=records['projects']
+    limit=min(limit,100)
+    for name in files[offset:offset+limit]:
+        try:
+            state=cursor(name)
+        except (OSError,ValueError,TypeError,sqlite3.Error):
+            state=dict(state='unavailable',verified=False)
+        entries.append(dict(file=name,**state))
+    repeating=Counter(x.get('project')for x in entries)
+    for item in entries:
+        item['duplicate_in_page']=bool(item.get('project') and repeating[item['project']]>1)
+    return dict(directory=records['directory'],total=len(files),entries=entries,offset=offset,
+                next_offset=offset+limit if len(files)>offset+limit else None,
+                scope='В рабочей папке. Открывайте по имени и идентификатору проекта. Метаданные не подтверждают результат.')

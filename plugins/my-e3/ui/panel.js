@@ -1043,6 +1043,8 @@ async function init(){
  document.title=M.name+' · MY E3';
  $('proj').innerHTML=esc(M.name)+' '+sub('Ред. '+M.revision+(M.draft?'  ·  Черновик':'  ·  Сборка '+M.build));
  $('identity').textContent=M.identity.slice(0,14);$('identity').title=M.identity;
+ if(M.project)$('proj').title='Проект '+M.project+' · последняя редакция '+M.latest_revision+
+   (M.latest_build?' · сборка '+M.latest_build:' · нет сборки');
  $('valid').innerHTML=verdict();
  if(M.variants?.length)variantSelector();
  document.addEventListener('click',e=>{let el=e.target.closest('[data-a]');if(el&&!suppress){try{fire(el.dataset.a,el.dataset.k)}catch(ex){fault(ex)}}});
@@ -1109,7 +1111,7 @@ async function init(){
       sel.memory=mode;opts.memDirect=!!signal;opts.memPath=signal;opts.memShot=shot.join('~')
     }
    if(name==='availability'&&['levels','pairs','lost','feeds'].includes(mode))sel.availability=mode;
-   if(name==='joins'&&['all','gaps','paired','coupled','candidate','history'].includes(mode)){
+   if(name==='joins'&&['all','gaps','paired','coupled','candidate','history','internal','crossing','routes','feedback','followup','transfer','contrast'].includes(mode)){
      sel.joins=mode;opts.joinPick=zone||'*'
    }
    if(name==='balance'&&['phase','options','paths','loads'].includes(mode)){

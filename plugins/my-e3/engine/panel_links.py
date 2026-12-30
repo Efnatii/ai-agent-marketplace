@@ -134,7 +134,9 @@ def indexes(model,data):
     for u,v in model['arcs']:
         first=model['owners'][('logic.' if u in model['logic'] else 'inputs.')+u]
         second=model['owners']['logic.'+v][0]
-        if second in first:continue
+        # Ownership is metadata. Moving an unchanged rule must never hide
+        # a dependency, change the evidence denominator or create a witness.
+        internal=second in first
         predecessors=[x for x in gates[v] if x!=u]
         critical=bool(model['logic'][v].get('critical'))
         pair,counts=pair_test(values,col,u,v,predecessors)
@@ -159,7 +161,7 @@ def indexes(model,data):
             status={'sat':'candidate','unsat':'coupled','unknown':'undecided'}[check]
         witness=[obs[i]['seq'] for i in pair] if pair else None
         joins.append(dict(source=u,sink=v,first=first[0],producers=first,second=second,observed=counts,
-                          both=toggled,critical=critical,status=status,solver=check,
+                          internal=internal,both=toggled,critical=critical,status=status,solver=check,
                           context=predecessors,local_influence=depends,witness=witness,
                           demonstrated=bool(status=='paired'),requires_history=dynamic))
     from .panel_joint import explain
@@ -169,8 +171,12 @@ def indexes(model,data):
         context=explain(solver,row['source'],row['sink'],row['context'],row['status'],values,col,obs)
         row['isolation']=context
         classified[context['reason']]+=1
+    from .panel_association import distinguish
+    split=distinguish(model,joins,solver)
     memory=paired_memory(model,obs,values,col)
-    summary=dict(total=len(joins),qualified_frames=len(obs),classes=dict(sorted(Counter(t['status'] for t in joins).items())),
+    summary=dict(total=len(joins),internal=sum(row['internal'] for row in joins),
+                 crossing=sum(not row['internal'] for row in joins),conditioning=split,
+                 qualified_frames=len(obs),classes=dict(sorted(Counter(t['status'] for t in joins).items())),
                  critical=dict(sorted(Counter(t['status'] for t in joins if t['critical']).items())),
                  activated=sum(t['both']for t in joins),paired=sum(t['demonstrated'] for t in joins),
                  memory=len(memory),distinguished=sum(t['has_pair'] for t in memory),

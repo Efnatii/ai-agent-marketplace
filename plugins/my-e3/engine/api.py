@@ -39,7 +39,8 @@ def add(name,description,arguments=None,required=(),writes=False):
         annotations=dict(readOnlyHint=not writes,destructiveHint=False,idempotentHint=not writes,openWorldHint=False))
 
 add('doctor','Проверить версию MY E3, расчётные библиотеки и папку проектов. Установщик не запускается.')
-add('list','Найти локальные проекты в MY_E3_HOME.')
+add('list','Показать рабочую папку. details=true возвращает паспорт, редакцию, сборку и признак архивного движка.',
+    dict(details=BOOL,**PAGE))
 add('cursor','Сравнить номер редакции и ключи этапов с прошлой сборкой без чтения расчётов. '
     'Это указатель изменений. Для записи требуется inspect, для выдачи — verify.',
     {**BASE,'since_build':INT,'known_fingerprint':STR},['name'])
@@ -93,7 +94,8 @@ add('system','Открыть общие матрицы, таблицу исти�
                               'contrasts','state_columns','required_states','ac','ac_paths','phase_search',
                               'isolate','bonding','separate','inlets','mount')},['name'])
 add('progress','Достижимость, подтверждённые функции, межфункциональные связи, повторы и потерянные подтверждения.',
-    {**CIRCUIT,**PAGE,'section':enum('overview','feasibility','functions','links','retries','stops','delta','unit','variants','criteria','register'),
+    {**CIRCUIT,**PAGE,'section':enum('overview','feasibility','functions','links','retries','stops','delta','unit','variants','criteria','register',
+         'structure','routes','feedback','followup','contrast','transfer'),
      'output':STR},['name'])
 add('experiment','Проверить гипотезу без изменения схемы. В adjust задайте для каждого реле [отпускание, включение] '
     'как поправки к паспортным или модельным значениям в мкс. В skews задайте задержки входов в мкс. '
@@ -357,6 +359,9 @@ def _call(tool,args):
     if key=='doctor':
         return diagnose()
     if key=='list':
+        if args.get('details'):
+            from .activity import directory
+            return directory(listing(),args.get('offset',0),args.get('limit',20))
         return listing()
     if key=='status':
         # This is a small read of the attempt row even when an assembly

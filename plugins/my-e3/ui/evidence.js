@@ -44,8 +44,8 @@ function installEvidence(){
  register('balance',acBoard,'ac_plan','ac_review ac_poles ac_trials ac_paths ac_loads');
  titles.balance=6;sel.balance='phase';
  if(D.operating_limits?.length)register('operation',operatingBoard,'operating_limits');
- register('progress',progressBoard,'functions','module_progress history_cost history_columns history_groups history_outputs history_clique interventions inline_terms circuits');
- register('joins',joinsBoard,'joins');
+ register('progress',progressBoard,'functions','module_progress module_roles history_cost history_columns history_groups history_outputs history_clique interventions inline_terms circuits');
+ register('joins',joinsBoard,'joins','signal_routes module_loops link_followup contrast_runs transfer_paths');
  register('ownership',failureBoard,'shared_owners','failure_cases failure_coverage input_demand control_summary operator_assemblies operator_parts mountings');
  register('catalogue',criteriaBoard,'','contract_results requirement_groups');
  register('journal',journalBoard);
@@ -479,6 +479,7 @@ function progressBoard(){
    (p==='modules'||showMemory?'':combo('focusModule',[['*','Все модули'],...summary.map(x=>[x.module,x.module])],byModule,'Модуль'))+spacer+inp('Функция, причина, ID'));
  if(showMemory)return memoryTable(p);
  const top=stats([['Всего функций',all.length],['Проверка выхода',all.filter(x=>Object.keys(x.checks).length).length],['Уровни 0 и 1',all.filter(x=>Object.keys(x.checks).length===2).length],['Расчёт совпал',all.filter(x=>x.calculated??x.model_observed).length],['Из них с актуальными основаниями',all.filter(x=>x.model_observed).length],['Исполнение открыто',all.filter(x=>x.execution_open?.length).length]]);
+ if(p==='modules'&&functionalRoutes.modules(controls,summary,top))return;
  if(p==='modules')return sheet(top+page(summary.filter(x=>match(x)),['Модуль','Назначение','Всего','Проверка выхода','Уровни 0 и 1','Стыки¹','Действие и стыки'],x=>tr([readings.moduleLabel(x.module),str(x.title),num(x.total),readings.count(x.direct,x.total),readings.count(x.both,x.total),x.has_joins?mono(pctx(x.joins,x.has_joins)):sub('—'),pill(pctx(x.model_observed,x.total),x.total&&x.model_observed===x.total?'good':'plain')],'filterModule',x.module)),'¹ Показано, у скольких функций проверены все стыки. В знаменателе учтены только функции со стыками. Приёмка оборудования учитывается отдельно.');
  const list=all.filter(x=>(p==='all'||!x.model_observed||x.execution_open?.length||x.counterexamples?.length)&&(byModule==='*'||x.module===byModule)&&match([x.signal,x.title,x.module,D.logic?.[x.signal]?.expr,x.refs,uniq([...x.reasons,...x.execution_open]).map(n=>problemLabels[n]||n)]));
  if(opts.functionLink){
@@ -499,10 +500,11 @@ function progressBoard(){
  sheet(top+page(list,['Функция','Назначение и условие','Уровни','Стыки','В модели','Проверить исполнение'],functionStatusRow),'Строка открывает формулу, основания и протоколы. Совпадение расчёта не подтверждает исполнение.')
 }
 function joinsBoard(){
+ if(Object.hasOwn(functionalRoutes.stages,sel.joins))return functionalRoutes.board(sel.joins,modeBar());
  const all=D.joins||[],current=opts.joinPick||'*';
  const options=workModes(tab);
  setbar(modeBar(options)+combo('joinPick',[['*','Весь проект'],...uniq(all.flatMap(x=>[x.source,x.sink])).sort().map(x=>[x,x])],current,'Функция')+spacer+inp('Функция, модуль'));
- const take=x=>sel.joins==='all'||(sel.joins==='paired'?x.demonstrated:sel.joins==='gaps'?!x.demonstrated:x.status===sel.joins);
+ const take=x=>sel.joins==='all'||(sel.joins==='internal'?x.internal:sel.joins==='crossing'?!x.internal:sel.joins==='paired'?x.demonstrated:sel.joins==='gaps'?!x.demonstrated:x.status===sel.joins);
  const filtered=all.map((q,i)=>({...q,i})).filter(x=>(current==='*'||current===x.source||current===x.sink)&&take(x)&&match([x.first,x.second,x.source,x.sink,...(x.isolation?.must_change||[])]));
  const summary=by(filtered,'status').map(([k,v])=>[reasonName[k]||k,v.length]);
  const row=x=>{
@@ -556,7 +558,7 @@ async function joinDetail(i){
   }
  }
  if(!proof&&x.isolation)proof=await isolationDetail(x);
- side(x.source+' → '+x.sink,note(reasonName[x.status]||x.status,!x.demonstrated)+linksFor([x.source,x.sink])+proof+
+ side(x.source+' → '+x.sink,functionalRoutes.join(x)+note(reasonName[x.status]||x.status,!x.demonstrated)+linksFor([x.source,x.sink])+proof+
   split('Наблюдения по уровням',table(['Вход ∖ выход','0','1'],[tr(['0',num(x.observed[0]),num(x.observed[1])]),tr(['1',num(x.observed[2]),num(x.observed[3])])]))+
   (!proof?split('Остальные входы',linksFor(x.context)):'')+raw(x,'Условия и свидетельство'))
 }
@@ -601,6 +603,9 @@ function faultInfo(k){
 }
 function evidenceAction(t,k){
  if(t==='timeProof'){chronology.detail(k);return true}
+ if(t==='routeModule'){functionalRoutes.moduleDetail(k);return true}
+ if(t==='signalPath'){functionalRoutes.signal(k).catch(fault);return true}
+ if(t==='routeDetail'){functionalRoutes.detail(k);return true}
  if(t==='scopeDetail'){requirementMap.detail(k);return true}
  if(t==='policyDetail'){requirementMap.policy(k);return true}
  if(t==='clauseTime'){
