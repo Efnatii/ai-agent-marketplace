@@ -86,6 +86,11 @@ def event_windows(model,data):
                 margin=min(delta-p['low'],p['high']-delta) if status in ('inside','outside')else None
                 item=dict(signal=n,case=case['id'],begin=a,end=t,kind=mode,ms=delta,low=p['low'],high=p['high'],
                           margin=round(margin,6) if margin is not None else None,status=status)
+                if status=='cancelled':
+                    reason=q['supply'] if mode=='supply_loss' else q['reset']
+                    item['cancel']=dict(condition=reason,values={k:bool(state[k])for k in sorted(F.names(F.parse(reason)))},
+                                        affected=sorted(k for k in F.names(F.parse(reason)) if k in diff))
+                item['physical_approval']=False
                 index[n].append(len(rows))
                 rows.append(item)
         for n,t in active.items():
@@ -131,7 +136,11 @@ def _test_pair(m,data,ctrl,case,sender,receiver,width,delay,starts):
     return dict(case=case['id'],producer_ms=width,receiver_ms=delay,
                 reserve_ms=round(width-delay,6),producer_edges=observed[sender],receiver_edges=observed[receiver],
                 responded=response,baseline=case['passed'],failed=len(missed),alignment=aligned,
-                first=next(iter(missed),None),accepted=bool(width>delay and response and not missed))
+                first=next(iter(missed),None),missed=missed,
+                transitions=[dict(t=p['t'],delta={k:v for k,v in p['delta'].items() if k in test['checked']})
+                             for p in test['trace'] if not p['delta'].keys().isdisjoint(test['checked'])],
+                equivalents=test.get('equivalents'),uncertain=bool(test.get('uncertain')),
+                accepted=bool(width>delay and response and not missed and test['passed']))
 
 
 def tandem(model,data,ctrl):

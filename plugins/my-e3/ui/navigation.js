@@ -62,6 +62,8 @@ function workModes(id){
  case 'branch':return [['plot','Дерево'],['list','Все решения']];
  case 'schedule':return [['diagram','По времени','sample_intervals'],['bounds','Все наблюдения','interval_scope'],['order','Между аппаратами','timing_couplings'],['fit','Выбор выдержки','time_fit'],
   ['devices','Комплекты','timer_sets'],['starts','Пуск и пауза','timer_limits'],['candidates','Исполнения','timer_screen'],['ports','Вход и сброс','timer_port_events'],
+  ['ownership','Приоритет команд','arbitration_cases'],['replies','Обратная связь','actuation_links'],
+  ['deviations','Разброс времени','corner_disagreements'],['restore','Возврат питания','timer_recovery'],['decisions','Условия решений','command_rulings'],
   ['guards','Точки испытаний','pulse_guards'],['pulses','Импульсы','pulse_outputs'],['matrix','Матрица Δt'],['windows','События']].filter(x=>!x[2]||has(x[2]));
  case 'operation':return [['base','Основной состав'],['all','Сравнить составы']];
  case 'progress':return [['all','Функции'],['modules','Модули'],['gaps','Неподтверждённые'],
@@ -71,7 +73,7 @@ function workModes(id){
  case 'ownership':return [['common','Общие аппараты'],['loss','Потеря функций'],['inputs','Контакты входов'],
   ...(hasSection('group_usage')?[['cascade','Повторители']]:[]),...(has('mountings')?[['mount','Место на рейке']]:[]),
   ...(has('operator_assemblies')?[['controls','Органы управления'],['components','Состав']]:[])];
- case 'memory':return [['overview','Узлы'],['path','По событиям']];
+ case 'memory':return [['overview','Узлы'],['path','По событиям'],...(has('memory_lifecycle')?[['lifecycle','Удержание и сброс']]:[])];
  case 'protect':return [['ladder','Пары защит','adjacent_protections'],['order','Без запаса','adjacent_protections'],['bands','Время и ток','time_bands'],
   ['limits','Токи КЗ','pair_limits'],['ct','Цепи ТТ','ct_circuits'],['inlets','Вводы и связь','inlet_paths'],
   ['cuts','Отключение','feeder_cuts'],['pe','Непрерывность PE','pe_routes'],['secondary','Разделение','isolated_outputs']].filter(x=>has(x[2]));

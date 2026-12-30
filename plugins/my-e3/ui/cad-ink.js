@@ -58,7 +58,7 @@ const cadInk=(stencil,esc,label)=>{
      const id=k==='button'?'g721_move_manual5_dashed':'g721_move_manual8_dashed';
      z=art(id,1.3,false,0,-13);
    }else if(k==='release')z=art('g721_move_manual13_dashed',1.55,true,-15,0);
-   else if(k==='rcd')z=art('g755_switch',2.25)+art('g767_q_diff',3.6,true,8,8);
+   else if(k==='rcd')z=art('g755_switch',2.25)+art('g767_q_diff',5.0,true,9,10);
    else if(k==='stabilizer')z=art('g737_converter',4/3,true)+art('g721_sign_ac',.9,true,-3.5,-3.5)+art('g721_sign_ac',.9,true,3.5,3.5);
    else if(k==='storage')z=art('g721_sign_dc_alt',2.55,true,0,0)+trace('M-12 0a12 12 0 1 0 24 0a12 12 0 1 0 -24 0M-16 0h4M12 0h4',c);
    else if(k==='pulse'||k==='memory'){

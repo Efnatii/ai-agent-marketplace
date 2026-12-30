@@ -15,6 +15,8 @@ from .panel_events import evaluate,validate_time
 # The public contract carries an observation and its unit. No generic code,
 # callable, SQL, file path, net object or pre-computed verdict is accepted.
 SHAPES={
+    'ownership':(('channels','stop','cases'),('tie','latency_ms','observe','decision')),
+    'memory_cycle':(('output','cases'),('hold_ms',)),
     'function_trace':(('output','origin','aspect'),('case','at_ms','input','receiver','origin_stamp')),
     'future_conflict':(('case','input','second','at_ms','shift_ms','output','min_exclusive_ms'),('unless',)),
     'no_passives':((),()),
@@ -84,6 +86,14 @@ def validate(q, records, current, model=None):
     if kind=='function_trace':
         from .panel_casefile import validate as check_trace
         return check_trace(q,records,current,model)
+    if kind=='ownership':
+        from .panel_arbitration import validate as validate_arbitration
+        return validate_arbitration(q,model)
+    if kind=='memory_cycle':
+        if model is not None:
+            ensure(model['logic'].get(q['output'],{}).get('behavior') in ('hold','latch','tof','edge'),
+                   'Нужна функция удержания')
+        integer(q.get('hold_ms',1),1,10**7)
     if kind=='supply_state':ensure(q['expected']in ('on','off'),'Для supply_state укажите expected как строку on или off')
     if kind=='mount_span':
         from .panel_mount import validate as validate_mount
@@ -216,6 +226,9 @@ def attach(name,parent,note,impact,contracts):
     overlay=effective(item)
     for q in contracts:
         validate(q,records,overlay,model)
+        if q['kind']=='ownership' and 'decision' in q:
+            ensure(any(v['id']==q['decision'] and v['target']==q['ref']for v in item.get('decisions',())),
+                   'Указанное решение не относится к основанию критерия')
         if q['kind']=='function_trace':
             from .panel_casefile import validate as check_trace,stamp
             ensure('origin_stamp' not in q,'Отпечаток первичного основания назначает компилятор')
@@ -286,6 +299,12 @@ def current(q,data,*,failed_indices=None,working_only=False):
 
 def measure(q,model,data):
     kind=q['kind']
+    if kind=='ownership':
+        from .panel_arbitration import evaluate as ownership
+        return ownership(q,data)
+    if kind=='memory_cycle':
+        from .panel_lifecycle import evaluate_cycle
+        return evaluate_cycle(q,data)
     if kind=='mount_span':
         from .panel_mount import read
         return read(q,data)
@@ -436,7 +455,8 @@ def affected_outputs(q,obs,model):
             if not F.names(rule)<=set(state) or F.ref(rule,state):continue
             for signal in F.names(rule):
                 if F.ref(rule,{**state,signal:not state[signal]}):signals.add(signal)
-    elif kind in ('pulse','pulse_order','timer_input','history_pair','loss','future_conflict','function_trace') and 'output'in q:
+    elif kind=='ownership':signals.update(obs.get('failed_outputs',()))
+    elif kind in ('pulse','pulse_order','timer_input','history_pair','loss','future_conflict','function_trace','memory_cycle') and 'output'in q:
         signals.add(q['output'])
     return sorted(signals & model['logic'].keys())
 

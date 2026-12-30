@@ -330,6 +330,8 @@ def finish(it,m,results,totals,proof):
         totals['evidence']=coverage(proof)
         outcome(m,results,totals,proof)
         if totals['release']['decision']=='model_only':totals['release']['decision']='open'
+    from .panel_chronology import enrich as enrich_timing
+    enrich_timing(it,m,results)
     from .panel_scope import evaluate as evaluate_scope
     observed=results['requirement_groups']=evaluate_scope(it,m,results,proof)
     totals['contracts'].update(distinct=len(observed['experiments']),

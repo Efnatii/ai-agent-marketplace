@@ -236,6 +236,10 @@ def formal_index(it,shared=None):
         node='contracts.'+contract['id']
         index[node]=digest(contract)
         sources[contract['ref']].add(node)
+        if contract['kind']=='ownership':
+            from .panel_arbitration import dependencies
+            for signal in dependencies(contract):
+                for part in ('logic','inputs'):linked[part+'.'+signal].add(node)
         if contract['kind']=='function_trace':
             sources[contract['origin']].add(node)
             if 'receiver' in contract:linked['logic.'+contract['receiver']].add(node)

@@ -35,10 +35,10 @@ function installEvidence(){
   f.needs=uniq((required+' '+extra).split(' ').filter(Boolean));
   studioTabs.set(id,f);tabs.push([id,evidenceNames[id]]);
  };
- register('schedule',scheduleBoard,'command_limits','command_windows timing_couplings time_fit pulse_guards pulse_outputs timer_sets timer_inputs timer_limits timer_choices timer_port_events timer_screen contract_results interval_scope sample_intervals');
+ register('schedule',scheduleBoard,'command_limits','command_windows timing_couplings time_fit pulse_guards pulse_outputs timer_sets timer_inputs timer_limits timer_choices timer_port_events timer_screen contract_results interval_scope sample_intervals arbitration_cases actuation_links corner_disagreements timer_recovery command_rulings');
  register('branch',branchBoard,'search_tree');
  if(hasSection('memory_paths')){
-   register('memory',memoryBoard,'memory_paths','memory_scope');
+   register('memory',memoryBoard,'memory_paths','memory_scope memory_lifecycle');
    titles.memory=5;sel.memory='overview'
  }
  register('balance',acBoard,'ac_plan','ac_review ac_poles ac_trials ac_paths ac_loads');
@@ -360,6 +360,7 @@ function scheduleBoard(){
  const links=D.timing_couplings||[],all=D.command_limits||[],items=D.command_windows||[];
  const switches=modeBar();
  const mode=sel.schedule;
+ if(['ownership','deviations','replies','restore','decisions'].includes(mode))return chronology.board(mode,switches);
  if(mode==='diagram'&&D.sample_intervals?.length)return intervalPlot(switches);
  if(mode==='bounds'&&D.interval_scope)return boundsBoard(switches);
  if(mode==='fit'&&D.time_fit?.length)return fitBoard(switches);
@@ -371,7 +372,7 @@ function scheduleBoard(){
  if(mode==='pulses'&&D.pulse_outputs?.length)return pulseBoard(switches);
  if(mode==='order'&&links.length){
   const key=Math.min(Number(opts.order)||0,links.length-1),x=links[key];
-  setbar(switches+(links.length>1?combo('order',links.map((x,i)=>[i,x.source+' → '+x.sink]),key,'Связь'):'')+spacer+
+  setbar(switches+((D.corner_disagreements||[]).length?btn('Расхождения','jump','schedule|deviations'):'')+(links.length>1?combo('order',links.map((x,i)=>[i,x.source+' → '+x.sink]),key,'Связь'):'')+spacer+
      btn('Источник','centerFn',x.source)+btn('Получатель','centerFn',x.sink)+btn('Основания','delay',key));
   const runs=x.trials||[];
   const H=238+Math.max(2,runs.length)*151;
@@ -416,6 +417,7 @@ function scheduleBoard(){
 function displayTrial(key){
  const [i,j]=key.split('|'),q=D.timing_couplings[i],run=q.trials?.[j];
  let body=heading(q.source+' → '+q.sink,3)+note(q.scope);
+ if(D.corner_disagreements?.length)body+=chip('Нарушенные условия','jump','schedule|deviations');
  if(run?.samples)body+=split('Эпизоды при этом допущении',table(['Сценарий','Отклик','Нарушения'],run.samples.map(r=>tr([chip(r.case,'quickCase',r.case),test(r.responded),val(r.failed)]))));
  if(run?.case){
    body+=chip(run.case,'quickCase',run.case)+format({'Команда':ms(run.producer_ms),'До срабатывания':ms(run.receiver_ms),'Запас':ms(run.reserve_ms),'Отклик':run.responded?'Есть':'Отсутствует','Нарушено проверок':run.failed})+
@@ -598,6 +600,7 @@ function faultInfo(k){
  side(k,s+split('Основания',references(x.refs))+raw(x,'Принадлежность'))
 }
 function evidenceAction(t,k){
+ if(t==='timeProof'){chronology.detail(k);return true}
  if(t==='scopeDetail'){requirementMap.detail(k);return true}
  if(t==='policyDetail'){requirementMap.policy(k);return true}
  if(t==='clauseTime'){

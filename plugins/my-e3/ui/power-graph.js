@@ -166,7 +166,7 @@ function networkOverview(list){
      const series=row.route[0]===startArc?row.route.slice(1):[];
      const room=Math.max(9,Math.floor((Math.abs(tip-cx)-63-70*series.length)/8.5));
      const title=clipped(d.title,Math.min(room,two?32:82));
-     const profile=deviceKind[q?.kind]||q?.kind;
+     const profile=deviceKind[q?.kind]||q?.kind||tag;
      if(conversions.has(d.id)){
        const {effect,route}=conversions.get(d.id),cv=devices[effect.start],m=cx+118*(spans-1)+166;
        let detail=txt(cx+118*(spans-1),y-32,tag,'tech'),tail=x;
@@ -223,7 +223,7 @@ function networkOverview(list){
        const unit=devices[edge.device],xx=cx+side*(j+1)*70;
        const sign=powerSymbol(unit,xx,y,west);
        chain+=ln(exit,y,xx-side*16,y)+'<g><title>'+esc([unit.label,unit.rcd].filter(Boolean).join(' · '))+'</title>'+
-        (sign||rect(xx-16,y-10,32,20,'unit'))+txt(xx,y-16,unit.rcd||clipped(deviceKind[unit.kind]||unit.kind,8),'caption')+'</g>';
+        (sign||rect(xx-16,y-10,32,20,'unit'))+txt(xx,y-16,unit.rcd||({contactor:'КМ',switch:'ВН',fuse:'FU',current_sensor:'ТТ'}[unit.kind])||clipped(deviceKind[unit.kind]||unit.kind,8),'caption')+'</g>';
        exit=xx+side*16
      }
      art+=mark(row,rect(Math.min(x,tip),y-28,Math.abs(tip-x),56,'hotzone')+
@@ -269,6 +269,11 @@ function showNetworkDevice(k){
  const article=d.candidate||d.selection?.article;
  if(article)info['Исполнение']=article;
  let h='<svg width="100%" height="62" viewBox="-54 -26 108 52" aria-hidden="true">'+powerSymbol(d,0,0,false,true)+'</svg>'+format(info);
+ const graphicRules=(M.screening?.policies||[]).filter(r=>r.target==='symbol:*'||r.target==='symbol:'+d.kind);
+ const usedSigns=uniq([...h.matchAll(/data-glyph="([a-z0-9_]+)"/gi)].map(v=>v[1])).filter(k=>syms?.[k]);
+ if(graphicRules.length||usedSigns.length)h+=split('Условное обозначение',
+   div(graphicRules.map(r=>chip(r.ref,'scopeDetail',r.ref)).join(''),'row')+
+   div(usedSigns.map(k=>chip(syms[k].title||k,'glyph',k)).join(''),'row'));
  if(target)h+=div((existsTab('power')?cadButton('Открыть ветвь · '+target.title,'route',d.service,'power'):'')+chip(target.tag||target.id,'duty',d.service),'row');
  if(poles.length)h+=split('Полюса',table(['Вход','Выход','Условие'],poles.map(p=>tr([
     mono(p.left),mono(p.right),str(p.gate?p.gate+' = '+(typeof p.when==='boolean'?+p.when:p.when):'—')]))));

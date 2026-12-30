@@ -73,7 +73,7 @@ const schemaInk=(()=>{
      draw=draw.slice();draw[1]=['L',1,[[0,-7],[0,-2],[0,3]]]
    }
    return '<g transform="translate('+x+' '+y+') scale(-1 1)" data-throw="'+(ref?'rest':selected?'no':'nc')+'">'+
-     glyph(k,0,0,scale,false,live?hot:pen,draw)+'</g>'
+     validate('changeover',glyph(k,0,0,scale,false,live?hot:pen,draw))+'</g>'
  }
  // A dashed line is the system boundary. The tap is the only junction here.
  function boundary(r){

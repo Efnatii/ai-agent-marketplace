@@ -9,6 +9,7 @@ function openMemory(name){
 function memoryBoard(){
   const scope=D.memory_scope,list=D.memory_paths||[];
  let bar=modeBar();
+  if(sel.memory==='lifecycle')return chronology.board('lifecycle',bar);
   if(sel.memory!=='path'||!list.length){
     setbar(bar+spacer+inp('Функция или катушка'));
     const head=stats([['Узлы',scope.cells],['Катушки',scope.coils],['Оба уровня',scope.changed],

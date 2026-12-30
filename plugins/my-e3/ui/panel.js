@@ -1104,7 +1104,7 @@ async function init(){
     try{opts.limb=decodeURIComponent(location.hash.split('/')[3]||'')}catch{}
    }
    if(name==='inputs'&&['all','through','tap','in','out','outside','unknown','flags','withdrawal'].includes(mode))sel.inputs=mode;
-    if(name==='memory'&&['overview','path'].includes(mode)){
+    if(name==='memory'&&['overview','path','lifecycle'].includes(mode)){
       const [signal,...shot]=zone.split('~');
       sel.memory=mode;opts.memDirect=!!signal;opts.memPath=signal;opts.memShot=shot.join('~')
     }
@@ -1130,7 +1130,7 @@ async function init(){
       if(mode==='checks')opts.studyFilter=['relevant','delta','negative','unknown','all'].includes(zone)?zone:'relevant';
       if(zone&&['table','skipped'].includes(mode))opts.trialLink=zone
     }
-    if(name==='schedule'&&['diagram','matrix','windows','order','fit','guards','pulses','devices','starts','ports','bounds','candidates'].includes(mode)){
+    if(name==='schedule'&&['diagram','matrix','windows','order','fit','guards','pulses','devices','starts','ports','bounds','candidates','ownership','deviations','replies','restore','decisions'].includes(mode)){
       if(mode==='diagram'){
         const [id,time]=zone.split('~');
         opts.intervalIndex=/^\d+$/.test(id)?Number(id):null;
@@ -1155,7 +1155,7 @@ async function init(){
      const [signal,seq,...source]=zone.split('~');
      if(signal&&/^\d+$/.test(seq))opts.pathLink={signal,seq:+seq,branch:mode,source:source.join('~')}
    }
-   if(name==='catalogue'&&['criteria','basis','scope','tests','matrix','other'].includes(mode)){
+   if(name==='catalogue'&&['criteria','basis','scope','tests','matrix','other','roles','routes','experiments'].includes(mode)){
      if(!first)hide();
      if(['criteria','basis','tests'].includes(mode)&&zone)opts.criterionLink={mode,key:zone};
      if(mode==='matrix'){

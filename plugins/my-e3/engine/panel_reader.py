@@ -123,6 +123,25 @@ def browse(key,args):
         return page(b,source,args,section=stage)
     if key=='timing':
         mode=args.get('mode','normal')
+        dynamic={'ownership':'arbitration_cases','replies':'actuation_links','deviations':'corner_disagreements',
+                 'restore':'timer_recovery','lifecycle':'memory_lifecycle','decisions':'command_rulings'}
+        if mode in dynamic:
+            stage=dynamic[mode]
+            wanted=args.get('key')
+            chosen=[]
+            for item in data.get(stage,()):
+                if o and o not in [item.get(x) for x in ('signal','source','sink','target','ref')] and (
+                      o not in item.get('signals',()) and
+                      not any(y.get('command')==o or y.get('holder')==o for y in item.get('events',()))):continue
+                if wanted and wanted not in (item.get('case'),item.get('id'),item.get('test')):
+                    if mode=='replies':
+                        found=[x for x in item.get('observations',()) if x['case']==wanted]
+                        if not found:continue
+                        item=dict(item,observations=found,counts_scope='all_cases')
+                    elif mode!='decisions' or wanted not in item['scenarios']:continue
+                chosen.append(item)
+            return page(b,chosen,args,units='ms',mode=mode,available=stage in data,
+                        physical_approval=False,section=stage)
         if mode in ('memory','episodes'):
             stage='memory_paths' if mode=='memory' else 'memory_episodes'
             wanted=args.get('key')
