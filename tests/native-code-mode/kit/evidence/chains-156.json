@@ -1,0 +1,1428 @@
+{
+  "inventory": "ead59d8cfd5fdc846deae92da95f93b60c5b903fa5e6fc2ce6901b1b7328f58b",
+  "host": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+  "groups": {
+    "tab": {
+      "cards": {},
+      "name": "tab",
+      "version": "1.0.56",
+      "inventory": "ead59d8cfd5fdc846deae92da95f93b60c5b903fa5e6fc2ce6901b1b7328f58b",
+      "engine": "native-5ac7c451f441ab85",
+      "host": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+      "fixture": true,
+      "inference": false,
+      "cells": 1,
+      "sandbox": "workspace-write",
+      "sample": {},
+      "filesStable": true,
+      "settingsStable": true,
+      "libraries": "Existing Native site-packages and analysis layer shared in one isolated interpreter",
+      "script": "26f743f7c9aeb11051c90a7f6a9ac83718e288ce5a172304389b0028e02adaa2",
+      "calls": [
+        {
+          "action": "kit",
+          "status": "completed",
+          "durationMs": 200,
+          "title": "Проверить выпуск библиотеки Code Mode",
+          "keys": [
+            "op",
+            "output_format",
+            "title"
+          ],
+          "request": "147e3a6ee3ec7b04b7d6c4393c48d090e0cd64917e918ecca5782d79649cedde"
+        },
+        {
+          "action": "python",
+          "status": "completed",
+          "durationMs": 1259,
+          "title": "Подключить существующие библиотеки в памяти тестового Python",
+          "keys": [
+            "code",
+            "language",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "65518abff9201c56e2523c86f428c9dfb7c69da85a05372dacf2afd3927aee6a"
+        },
+        {
+          "action": "table.write",
+          "status": "completed",
+          "durationMs": 4049,
+          "title": "Сохранить три позиции с нулём и пустым значением",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "5bec35e305c79e633ab3726e219814772313b85b86646882f70f92b5fa213a97"
+        },
+        {
+          "action": "table.page",
+          "status": "completed",
+          "durationMs": 76,
+          "title": "Дочитать последние две строки ведомости",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "a6d9cd15786f9b01215837ef17d7918025c45bffbb3161d847d3a0387db9542d"
+        },
+        {
+          "action": "query",
+          "status": "completed",
+          "durationMs": 828,
+          "title": "Найти в таблице нулевое количество параметром SQL",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "58b81f6a81c0020ce37e39601597c01f18e8f612463674ec2350db5e0f619abb"
+        },
+        {
+          "action": "table.check",
+          "status": "completed",
+          "durationMs": 40,
+          "title": "Проверить сумму количеств и обязательные поля",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "1aded379ee9494343f0ec5197c555e3a39992b66a452e5ed28f54651b7ec1b6d"
+        },
+        {
+          "action": "table.check",
+          "status": "completed",
+          "durationMs": 33,
+          "title": "Убедиться, что повтор индекса и лишняя строка отклоняются",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "95a3a423efc6078aba24aaf3975a4e874a5128ce705b5cf1e5f82656cfa82d20"
+        },
+        {
+          "action": "calc.total",
+          "status": "completed",
+          "durationMs": 41,
+          "title": "Проверить точную стоимость без сохранения результата",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "9cfd0d90155795f89adde1964a72df223575587bab0ffaacfb229840b2ac33f7"
+        },
+        {
+          "action": "object.put",
+          "status": "completed",
+          "durationMs": 52,
+          "title": "Записать исходный тариф",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "6fa780dc2b2c7f309859d874034ae981d8a7bbb8dd08866121bf772667c708f3"
+        },
+        {
+          "action": "object.put",
+          "status": "completed",
+          "durationMs": 62,
+          "title": "Создать вторую редакцию тарифа",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "2ba33ac391f3a76a9c775f335c6d19abce38103d3e0f60a5195ffba8da0840c6"
+        },
+        {
+          "action": "object.fork",
+          "status": "completed",
+          "durationMs": 57,
+          "title": "Отделить версию для повторного расчёта",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "025170227bc2e600648616e47c4a925e07191b772c55a744d9adf36596d3b814"
+        },
+        {
+          "action": "object.read",
+          "status": "completed",
+          "durationMs": 48,
+          "title": "Прочитать исходную сумму по независимой ссылке",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "a83833746ef8f3b07e62f10ddaebf6c1a450b3843ead7eb183bcc69f126f08f6"
+        },
+        {
+          "action": "object.restore",
+          "status": "completed",
+          "durationMs": 54,
+          "title": "Восстановить тариф с проверкой номера версии",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "8f6be8b7e4a2aa5826b02b8b49538c5147d3c79ea926f52192b7f6895c788540"
+        },
+        {
+          "action": "object.trace",
+          "status": "completed",
+          "durationMs": 39,
+          "title": "Проверить источники восстановленного значения",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "af5f3a508e20f78f33bac01ef1e5a72ac06c71606df9d9d14d848ab2e5c6bb68"
+        },
+        {
+          "action": "object.list",
+          "status": "completed",
+          "durationMs": 37,
+          "title": "Получить все три редакции тарифа",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "bde4de12dd1ae7372baa7396e2d0716625db561175a5692fb46dc02334d3403d"
+        },
+        {
+          "action": "object.page",
+          "status": "completed",
+          "durationMs": 37,
+          "title": "Сопоставить исходные байты с восстановленным значением",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "a0e8cce3d43b068dd65d14aa9d935fcbed37ea81d6c727c84b0fc6684dfd3cb3"
+        }
+      ],
+      "result": {
+        "passed": [
+          "libraries",
+          "table",
+          "total",
+          "objects"
+        ],
+        "fail": [],
+        "results": {
+          "libraries": [
+            "3.1.5",
+            "2.0.1",
+            "27.0.0",
+            "2.3"
+          ],
+          "table": {
+            "end": null,
+            "match": {
+              "delta": 0,
+              "id": "KM2"
+            },
+            "valid": true,
+            "issues": [
+              "duplicate",
+              "count"
+            ]
+          },
+          "total": {
+            "sum": "9.08",
+            "persisted": false
+          },
+          "objects": {
+            "fork": 17,
+            "versions": 3,
+            "bytes": "MTc=",
+            "verified": true
+          }
+        }
+      }
+    },
+    "docs": {
+      "cards": {},
+      "name": "docs",
+      "version": "1.0.56",
+      "inventory": "ead59d8cfd5fdc846deae92da95f93b60c5b903fa5e6fc2ce6901b1b7328f58b",
+      "engine": "native-5ac7c451f441ab85",
+      "host": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+      "fixture": true,
+      "inference": false,
+      "cells": 1,
+      "sandbox": "workspace-write",
+      "sample": {
+        "Спецификация.xlsx": "a148fa332ee57ba5a19fe378f1b0e31d0733424a850ae005a12b4f31c4aebe64",
+        "Схема.pdf": "7235f30a0fbbfb02aa700d36ebbc72551455099eeee96a9ae3bd956b29dc6246"
+      },
+      "filesStable": true,
+      "settingsStable": true,
+      "libraries": "Existing Native site-packages and analysis layer shared in one isolated interpreter",
+      "script": "5c391dc684a4340e3e51f17261126efc32bcd6f3a003eb72d50d0c9e0c543490",
+      "calls": [
+        {
+          "action": "kit",
+          "status": "completed",
+          "durationMs": 92,
+          "title": "Проверить выпуск библиотеки Code Mode",
+          "keys": [
+            "op",
+            "output_format",
+            "title"
+          ],
+          "request": "147e3a6ee3ec7b04b7d6c4393c48d090e0cd64917e918ecca5782d79649cedde"
+        },
+        {
+          "action": "python",
+          "status": "completed",
+          "durationMs": 922,
+          "title": "Подключить существующие библиотеки в памяти тестового Python",
+          "keys": [
+            "code",
+            "language",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "29884ddc349d46b32f5bf223b3c5108741eaaf1b27fa45cc8831fe63a98488cb"
+        },
+        {
+          "action": "document.read",
+          "status": "completed",
+          "durationMs": 956,
+          "title": "Прочитать скрытый в конце второго листа расчёт и проверить формулу",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "0716d4f5c4c7104d7d9f1f53ca0e93536d515904bc8d65df847ad95414047e84"
+        },
+        {
+          "action": "document.diff",
+          "status": "completed",
+          "durationMs": 62,
+          "title": "Сверить цены и артикулы по позициям после перестановки строк",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "217d56ea3fc98955e92e1fb6058f9ed616c7937573295daac661ef1cda366bcb"
+        },
+        {
+          "action": "document.verify",
+          "status": "completed",
+          "durationMs": 2230,
+          "title": "Проверить вторую страницу PDF и не принять её за весь документ",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "882ea81545fcfead3dbdeeb58963a845d1e808dc402a40e9efdf5629612ade4d"
+        },
+        {
+          "action": "index.update",
+          "status": "completed",
+          "durationMs": 449,
+          "title": "Индексировать ведомость и двухстраничную схему",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "180cdbdd5f4d3edcd934af9e43ed29eab81cccdc0c421bc129275694d977eb3a"
+        },
+        {
+          "action": "index.update",
+          "status": "completed",
+          "durationMs": 35,
+          "title": "Проверить повторное использование обеих записей без изменений",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "5ce4a1fbe1a3083208802926127e7f9b0d9726af16c3d745a302a66453243bb9"
+        },
+        {
+          "action": "index.search",
+          "status": "completed",
+          "durationMs": 30,
+          "title": "Найти QF1 на схеме и в спецификации",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "1360e29511b1acb0552451e4d9817954b8e11dd86811e8bcd84255d44b03884a"
+        },
+        {
+          "action": "index.source",
+          "status": "completed",
+          "durationMs": 33,
+          "title": "Вернуться к количеству в ячейке C3",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "bbf6c9d86786d224108570f2fe54fb0053c05549c8fcf53fbbac15dbb010aca1"
+        },
+        {
+          "action": "index.source",
+          "status": "completed",
+          "durationMs": 31,
+          "title": "Вернуться к обозначению на второй странице PDF",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "b4ba9f54f0520578d5702b072bdfdaea662f12dec6fed0d18a8d842a7f7d5e06"
+        },
+        {
+          "action": "index.impact",
+          "status": "completed",
+          "durationMs": 28,
+          "title": "Оценить состав документов при замене QF1",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "28ae0ae9071d3bbe0a1e6bc4c380f248fdb4b9ae725c3a096fe07f938fd34550"
+        },
+        {
+          "action": "engineering.check",
+          "status": "completed",
+          "durationMs": 396,
+          "title": "Сопоставить обе позиции с чертежом и ведомостью",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "c0eb5b53029163ee2141e8295e6f245c1f70b1c0fe3f82b1572da5dc88595bdd"
+        },
+        {
+          "action": "engineering.check",
+          "status": "completed",
+          "durationMs": 390,
+          "title": "Выявить расхождение количества на одну единицу",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "b0fdb9dd78746ed9cd8ead4ff86465dfcc4fb45db45fa1d7459d5508f6085e4e"
+        },
+        {
+          "action": "engineering.check",
+          "status": "completed",
+          "durationMs": 293,
+          "title": "Не выдавать итог при пропуске позиции с нулём",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "93029d00f4aa97707ebd1d6cde5ed96e255fba864c7fce1a63696e26c668ff86"
+        }
+      ],
+      "result": {
+        "passed": [
+          "libraries",
+          "documents",
+          "pdf",
+          "index",
+          "engineering"
+        ],
+        "fail": [],
+        "results": {
+          "libraries": [
+            "3.1.5",
+            "2.0.1",
+            "27.0.0",
+            "2.3"
+          ],
+          "documents": {
+            "formula": "=2*21",
+            "cached": false,
+            "id": "qf1",
+            "fields": [
+              "article",
+              "price",
+              "quantity"
+            ],
+            "unchanged": 1
+          },
+          "pdf": {
+            "pages": 2,
+            "complete": false,
+            "agreement": 1,
+            "tags": [
+              "KM2",
+              "QF1"
+            ]
+          },
+          "index": {
+            "hits": 2,
+            "affected": 2,
+            "cell": "C3",
+            "page": 2,
+            "reused": 2,
+            "generation": 1
+          },
+          "engineering": {
+            "valid": "3.08",
+            "mismatchOk": false,
+            "incomplete": null
+          }
+        }
+      }
+    },
+    "recipe": {
+      "cards": {},
+      "name": "recipe",
+      "version": "1.0.56",
+      "inventory": "ead59d8cfd5fdc846deae92da95f93b60c5b903fa5e6fc2ce6901b1b7328f58b",
+      "engine": "native-5ac7c451f441ab85",
+      "host": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+      "fixture": true,
+      "inference": false,
+      "cells": 1,
+      "sandbox": "workspace-write",
+      "sample": {},
+      "filesStable": true,
+      "settingsStable": true,
+      "libraries": "Existing Native site-packages and analysis layer shared in one isolated interpreter",
+      "script": "6923c7a7c5d436730fdba94b4d02d033b605b3899e84d711cf60a5dc9bddd5bf",
+      "calls": [
+        {
+          "action": "kit",
+          "status": "completed",
+          "durationMs": 88,
+          "title": "Проверить выпуск библиотеки Code Mode",
+          "keys": [
+            "op",
+            "output_format",
+            "title"
+          ],
+          "request": "147e3a6ee3ec7b04b7d6c4393c48d090e0cd64917e918ecca5782d79649cedde"
+        },
+        {
+          "action": "python",
+          "status": "completed",
+          "durationMs": 841,
+          "title": "Подключить существующие библиотеки в памяти тестового Python",
+          "keys": [
+            "code",
+            "language",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "95a24b1ea6d8c0d3f094307a0a28e7a0d0d0a8b4edb66a74cc5c6450f56097e8"
+        },
+        {
+          "action": "recipe.save",
+          "status": "completed",
+          "durationMs": 1517,
+          "title": "Создать проверяемый расчёт суммы по ведомости",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "0b1e277421b2fa5500c9ee21fdfd489aa9f493d78258bbb0efc4345ad7f8180a"
+        },
+        {
+          "action": "recipe.save",
+          "status": "completed",
+          "durationMs": 96,
+          "title": "Связать расчёт с точной версией ведомости",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "ef8064559c3b0265739566c94a90cf9eb2d2dcb9f9dbb804e3394352bf43293b"
+        },
+        {
+          "action": "recipe.search",
+          "status": "completed",
+          "durationMs": 23,
+          "title": "Найти ранее сохранённый расчёт по назначению",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "e7767be744ff9764552f79f68f6c3f5db47392ecaf0247875ec9860699b936d7"
+        },
+        {
+          "action": "recipe.impact",
+          "status": "completed",
+          "durationMs": 20,
+          "title": "Определить зависимый расчёт предложения",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "f5954f5b4826c2c8c60c93e5672f98d1815ae07a045962577da2d3bcc5a258ce"
+        },
+        {
+          "action": "recipe.test",
+          "status": "completed",
+          "durationMs": 124,
+          "title": "Подтвердить оба расчёта на контрольных входах",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "6b1f0b4ac142d24c03ac9bee3c346bb5cef992c58cb283a29120ca03bdb5d010"
+        },
+        {
+          "action": "recipe.export",
+          "status": "completed",
+          "durationMs": 45,
+          "title": "Передать расчёт вместе с закреплённой зависимостью",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "205f09433f2a8d7acb15a9fd4d27b54376abe70da9acbe920612ec77fcc307c7"
+        },
+        {
+          "action": "recipe.search",
+          "status": "completed",
+          "durationMs": 48,
+          "title": "Проверить изоляцию второго хранилища",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "bb54b84e1e919a789fe88406598938332d4d3b9f5c2ed20da2377156d96f1679"
+        },
+        {
+          "action": "recipe.import",
+          "status": "completed",
+          "durationMs": 136,
+          "title": "Проверить состав пакета до записи",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "57283a46fe326c34a48c195470c6983bfa280126d7bb980c13823ff772c6fcac"
+        },
+        {
+          "action": "recipe.import",
+          "status": "completed",
+          "durationMs": 273,
+          "title": "Восстановить расчёт в другом хранилище с проверкой суммы",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "0b1f48ba51e1f24a1dfb171a239b7f5243a2470c650f5f8c0cbcb362592eaa6b"
+        },
+        {
+          "action": "recipe.import",
+          "status": "completed",
+          "durationMs": 156,
+          "title": "Исключить вторую копию при повторном импорте",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "9d9a020019987e08fbbee17ab0489568fb2e3b7caff89be7274cc1ae39218e14"
+        },
+        {
+          "action": "recipe.test",
+          "status": "completed",
+          "durationMs": 98,
+          "title": "Проверить восстановленную связанную формулу",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "30d8b5f212acd6f261f97ae2ce41586d518148e00a591e9348992ead017eef3a"
+        },
+        {
+          "action": "recipe.run",
+          "status": "completed",
+          "durationMs": 89,
+          "title": "Проверить другое количество после переноса",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "08df089a34715a9cd4aeaa421f7841b5ff5ebeb1da386f7d3604d79a431e7eb5"
+        },
+        {
+          "action": "recipe.parameters",
+          "status": "completed",
+          "durationMs": 27,
+          "title": "Выделить пять переменных на двух редакциях входа",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "7bb8269727e9558e428284323fbdab0af311d3d528a350651adccdaba4a5b411"
+        },
+        {
+          "action": "recipe.save",
+          "status": "completed",
+          "durationMs": 41,
+          "title": "Сохранить шаблон со сверкой первой редакции",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "282e314d6b41a70bac403a043443f2b42e27cff7fc91a4ecb36da650d722881d"
+        },
+        {
+          "action": "recipe.run",
+          "status": "completed",
+          "durationMs": 43,
+          "title": "Пересобрать вторую редакцию из выделенных параметров",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "554e34f4788c73a47f5b1edf92a950d6debbdc2d5f8235666188ee8423eea274"
+        },
+        {
+          "action": "recipe.save",
+          "status": "completed",
+          "durationMs": 38,
+          "title": "Закрепить промежуточный результат с проверкой допуска",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "f14bdf3c01c320a95ecaca35e2896b3c6036c64c319e55d623f38cda99e2e7fb"
+        },
+        {
+          "action": "recipe.run",
+          "status": "completed",
+          "durationMs": 45,
+          "title": "Проверить контролируемый отказ на втором шаге",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "9a9df0104f5e5c1abfc3e45898e1503d5e665a495b9f1551d6dedfd68f2137f3"
+        },
+        {
+          "action": "recipe.resume",
+          "status": "completed",
+          "durationMs": 37,
+          "title": "Продолжить с последнего успешного шага",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "e651eb81e4e3dd2cf162b4d41ffbb2bbf093b092245fcb1e47c433d0c522e165"
+        },
+        {
+          "action": "recipe.resume",
+          "status": "completed",
+          "durationMs": 135,
+          "title": "Исключить устаревшее значение при изменении входа",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "44108b60870ed371dc10ba9891e31584b611eb4cf557dcc6b149f57f2270e3ea"
+        }
+      ],
+      "result": {
+        "passed": [
+          "libraries",
+          "recipes",
+          "params",
+          "resume"
+        ],
+        "fail": [],
+        "results": {
+          "libraries": [
+            "3.1.5",
+            "2.0.1",
+            "27.0.0",
+            "2.3"
+          ],
+          "recipes": {
+            "dependencies": [
+              "quote"
+            ],
+            "checked": 2,
+            "validated": 2,
+            "imported": 2,
+            "duplicate": 0,
+            "newTotal": "54"
+          },
+          "params": {
+            "changes": 5,
+            "paths": [
+              [
+                "q",
+                0
+              ],
+              [
+                "q",
+                1
+              ],
+              [
+                "q",
+                2
+              ],
+              [
+                "first",
+                "f"
+              ],
+              [
+                "last",
+                "f"
+              ]
+            ],
+            "newValue": {
+              "first": {
+                "f": "b"
+              },
+              "last": {
+                "f": "c"
+              },
+              "q": [
+                2,
+                3,
+                4
+              ]
+            }
+          },
+          "resume": {
+            "stopped": "gate",
+            "used": 1,
+            "initial": 42,
+            "updated": 41,
+            "stale": false
+          }
+        }
+      }
+    },
+    "views": {
+      "cards": {
+        "table": {
+          "kind": "table",
+          "metadata": 6,
+          "result": [
+            "content",
+            "structuredContent",
+            "_meta"
+          ],
+          "keys": [
+            "op",
+            "view",
+            "compute_ms",
+            "serialize_ms",
+            "prepare_view_ms",
+            "model_bytes"
+          ]
+        },
+        "sql": {
+          "kind": "sql",
+          "metadata": 6,
+          "result": [
+            "content",
+            "structuredContent",
+            "_meta"
+          ],
+          "keys": [
+            "op",
+            "view",
+            "compute_ms",
+            "serialize_ms",
+            "prepare_view_ms",
+            "model_bytes"
+          ]
+        },
+        "json": {
+          "kind": "json",
+          "metadata": 6,
+          "result": [
+            "content",
+            "structuredContent",
+            "_meta"
+          ],
+          "keys": [
+            "op",
+            "view",
+            "compute_ms",
+            "serialize_ms",
+            "prepare_view_ms",
+            "model_bytes"
+          ]
+        },
+        "gallery": {
+          "kind": "gallery",
+          "metadata": 6,
+          "result": [
+            "content",
+            "structuredContent",
+            "_meta"
+          ],
+          "keys": [
+            "op",
+            "view",
+            "compute_ms",
+            "serialize_ms",
+            "prepare_view_ms",
+            "model_bytes"
+          ]
+        },
+        "pdf": {
+          "kind": "pdf",
+          "metadata": 6,
+          "result": [
+            "content",
+            "structuredContent",
+            "_meta"
+          ],
+          "keys": [
+            "op",
+            "view",
+            "compute_ms",
+            "serialize_ms",
+            "prepare_view_ms",
+            "model_bytes"
+          ]
+        },
+        "diff": {
+          "kind": "diff",
+          "metadata": 6,
+          "result": [
+            "content",
+            "structuredContent",
+            "_meta"
+          ],
+          "keys": [
+            "op",
+            "view",
+            "compute_ms",
+            "serialize_ms",
+            "prepare_view_ms",
+            "model_bytes"
+          ]
+        },
+        "error": {
+          "kind": "error",
+          "metadata": 6,
+          "result": [
+            "content",
+            "structuredContent",
+            "_meta"
+          ],
+          "keys": [
+            "op",
+            "view",
+            "compute_ms",
+            "serialize_ms",
+            "prepare_view_ms",
+            "model_bytes"
+          ]
+        },
+        "timeline": {
+          "kind": "timeline",
+          "metadata": 6,
+          "result": [
+            "content",
+            "structuredContent",
+            "_meta"
+          ],
+          "keys": [
+            "op",
+            "view",
+            "compute_ms",
+            "serialize_ms",
+            "prepare_view_ms",
+            "model_bytes"
+          ]
+        },
+        "mesh": {
+          "kind": "mesh",
+          "metadata": 6,
+          "result": [
+            "content",
+            "structuredContent",
+            "_meta"
+          ],
+          "keys": [
+            "op",
+            "view",
+            "compute_ms",
+            "serialize_ms",
+            "prepare_view_ms",
+            "model_bytes"
+          ]
+        },
+        "trace": {
+          "kind": "trace",
+          "metadata": 6,
+          "result": [
+            "content",
+            "structuredContent",
+            "_meta"
+          ],
+          "keys": [
+            "op",
+            "view",
+            "compute_ms",
+            "serialize_ms",
+            "prepare_view_ms",
+            "model_bytes"
+          ]
+        }
+      },
+      "name": "views",
+      "version": "1.0.56",
+      "inventory": "ead59d8cfd5fdc846deae92da95f93b60c5b903fa5e6fc2ce6901b1b7328f58b",
+      "engine": "native-5ac7c451f441ab85",
+      "host": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+      "fixture": true,
+      "inference": false,
+      "cells": 1,
+      "sandbox": "workspace-write",
+      "sample": {
+        "Спецификация.xlsx": "1a867568d916430e1da7695749d310f6afe95bc8c5463d5c70d134884f13402f",
+        "Схема.pdf": "7b226e63939c483db2dbb55260285e3eba7554513211cc2b65b11332f83e2aa5"
+      },
+      "filesStable": true,
+      "settingsStable": true,
+      "libraries": "Existing Native site-packages and analysis layer shared in one isolated interpreter",
+      "script": "9a649779013e4ecc960b269baecfb49225e91b519dee2e4a3d2bb32347581476",
+      "calls": [
+        {
+          "action": "kit",
+          "status": "completed",
+          "durationMs": 89,
+          "title": "Проверить выпуск библиотеки Code Mode",
+          "keys": [
+            "op",
+            "output_format",
+            "title"
+          ],
+          "request": "147e3a6ee3ec7b04b7d6c4393c48d090e0cd64917e918ecca5782d79649cedde"
+        },
+        {
+          "action": "python",
+          "status": "completed",
+          "durationMs": 905,
+          "title": "Подключить существующие библиотеки в памяти тестового Python",
+          "keys": [
+            "code",
+            "language",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "511971b8a01469ea707bc4d3115fd46303fe38f59d9376178f05e6b1ec53b246"
+        },
+        {
+          "action": "view",
+          "status": "completed",
+          "durationMs": 108,
+          "title": "Открыть ведомость с нулевым количеством",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "3a79d5c865666ef8e4633073f5b520303ab8d7b3ffd8737026ffdb4bee013f16"
+        },
+        {
+          "action": "view",
+          "status": "completed",
+          "durationMs": 26,
+          "title": "Показать результат и план выборки",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "9e9c0544458afea28170d5c9ef3d6224cbe44ec58f28b80b75aa8bbe475e0c83"
+        },
+        {
+          "action": "view",
+          "status": "completed",
+          "durationMs": 25,
+          "title": "Отличить нулевое количество от пустого значения",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "ca102ceb4399961a8bceb59d418516dca690f3c2bdd78297ae40fa4e87015b72"
+        },
+        {
+          "action": "view",
+          "status": "completed",
+          "durationMs": 89,
+          "title": "Собрать галерею из двух изображений",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "fa6376a4f9dcb554260ff167d8b9a6a4441c6393318b501addff17b3a9240043"
+        },
+        {
+          "action": "view",
+          "status": "completed",
+          "durationMs": 220,
+          "title": "Подсветить QF1 на второй странице",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "3706bcb207d16d0e875954b02acb4b8d319ba20158fcf0c06ca3adad12714c15"
+        },
+        {
+          "action": "view",
+          "status": "completed",
+          "durationMs": 16,
+          "title": "Показать изменённую строку Python",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "4f46d29d110f0a7430f845a9d98e9f0ba855f9863d3c7a30d1f463d538c419e0"
+        },
+        {
+          "action": "view",
+          "status": "completed",
+          "durationMs": 18,
+          "title": "Выделить точную строку ошибки Python",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "60d12c81e83def7d5aa00b651f6a8b23360cbd082c38c620a73c84b70e578e2b"
+        },
+        {
+          "action": "view",
+          "status": "completed",
+          "durationMs": 19,
+          "title": "Показать ошибку второй ветки по времени",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "d9737a7d9ced7ae3fabaa37983aef8882d79e8c7d66cf71cab82380b94d03d58"
+        },
+        {
+          "action": "view",
+          "status": "completed",
+          "durationMs": 20,
+          "title": "Показать одну грань и три точки",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "50c6ba963adbdd60dd94890793f15757a7b9a64cc4bd89b76d844f62a1509478"
+        },
+        {
+          "action": "view",
+          "status": "completed",
+          "durationMs": 19,
+          "title": "Показать исходную ячейку C12",
+          "keys": [
+            "inputs",
+            "op",
+            "output_format",
+            "session_id",
+            "title",
+            "yield_after_ms"
+          ],
+          "request": "eb0c872c6e794714cd6a4546fe589964389c1e53c67867bf683c1cb56c10037e"
+        }
+      ],
+      "result": {
+        "passed": [
+          "libraries",
+          "table",
+          "sql",
+          "json",
+          "gallery",
+          "pdf",
+          "diff",
+          "error",
+          "timeline",
+          "mesh",
+          "trace"
+        ],
+        "fail": [],
+        "results": {
+          "libraries": [
+            "3.1.5",
+            "2.0.1",
+            "27.0.0",
+            "2.3"
+          ],
+          "table": {
+            "kind": "table",
+            "bytes": 105,
+            "received": true
+          },
+          "sql": {
+            "kind": "sql",
+            "bytes": 140,
+            "received": true
+          },
+          "json": {
+            "kind": "json",
+            "bytes": 76,
+            "received": true
+          },
+          "gallery": {
+            "kind": "gallery",
+            "bytes": 20434,
+            "received": true
+          },
+          "pdf": {
+            "kind": "pdf",
+            "bytes": 12880,
+            "received": true
+          },
+          "diff": {
+            "kind": "diff",
+            "bytes": 84,
+            "received": true
+          },
+          "error": {
+            "kind": "error",
+            "bytes": 139,
+            "received": true
+          },
+          "timeline": {
+            "kind": "timeline",
+            "bytes": 150,
+            "received": true
+          },
+          "mesh": {
+            "kind": "mesh",
+            "bytes": 82,
+            "received": true
+          },
+          "trace": {
+            "kind": "trace",
+            "bytes": 94,
+            "received": true
+          }
+        }
+      }
+    }
+  }
+}

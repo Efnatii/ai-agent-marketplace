@@ -1,0 +1,6404 @@
+{
+  "inventory": "ead59d8cfd5fdc846deae92da95f93b60c5b903fa5e6fc2ce6901b1b7328f58b",
+  "version": "1.0.56",
+  "engine": "native-5ac7c451f441ab85",
+  "edge": {
+    "sha256": "0e5f304484b942a2915144dbd029d98b032fe5a7565791c3ec71aed851a8f9e8",
+    "focus": true,
+    "exited": true,
+    "sameWindow": true,
+    "width": 964,
+    "height": 636,
+    "frames": [
+      "05af3a4852fee740b1d71db1bb91b61b45285baa12553dc2a7c6fc5c9be70850",
+      "7cf27df05269116ee30bd92732a219893ff25ac9823fc3e1d0d1a2bb0ad22524"
+    ]
+  },
+  "base": {
+    "tag": "ref",
+    "engine": "native-af35c62890dd2983",
+    "checks": [],
+    "driver": "c865e25f0fd4912b1fbf68d7b5fef3a189ed331d306450c7e15e61087f35875a",
+    "html": "586e8fc275c9928cd3ba785a1662f80dfaf21c8ed22fe75121067e9f06252230",
+    "reports": [
+      {
+        "measured": [],
+        "kind": "table",
+        "chars": 43,
+        "width": 736,
+        "text": "Вывод · таблица\n1–2 из 2\nid\tqty\nQF1\t2\nKM2\t0",
+        "images": 0,
+        "rowText": [],
+        "tabs": [],
+        "st": [],
+        "error": false,
+        "payload": "f0cb0d6466f401714def147ba7042706e82e06d2176c626ea5aee06c026b4e91"
+      },
+      {
+        "measured": [],
+        "kind": "sql",
+        "chars": 55,
+        "width": 736,
+        "text": "Вывод · таблица\n1–2 из 2\nid\tqty\nQF1\t2\nKM2\t0\nПлан DuckDB",
+        "images": 0,
+        "rowText": [],
+        "tabs": [],
+        "st": [],
+        "error": false,
+        "payload": "6fb747bcc3c17ff6f9dfc8ad27ca6bf717eec5cf562a54bd8ee3dd43e0ef941d"
+      },
+      {
+        "measured": [],
+        "kind": "json",
+        "chars": 57,
+        "width": 736,
+        "text": "Вывод · данные\n{ 3 }\nzero · 0\nreused · false\nrows · [ 2 ]",
+        "images": 0,
+        "rowText": [],
+        "tabs": [],
+        "st": [],
+        "error": false,
+        "payload": "d4ffaeb2e07199519a305ec41055f1c4eee309ab40558a52341448af8e7bb73c"
+      },
+      {
+        "measured": [],
+        "kind": "gallery",
+        "chars": 50,
+        "width": 736,
+        "text": "Вывод · изображения\ndiff-736.png · 1 из 2\nОригинал",
+        "images": 1,
+        "rowText": [],
+        "tabs": [],
+        "st": [],
+        "error": false,
+        "payload": "04898efa88d6e17f21f58764ae46c561475347c221942bd842e0af9b2e0586de"
+      },
+      {
+        "measured": [],
+        "kind": "pdf",
+        "chars": 53,
+        "width": 736,
+        "text": "Вывод · документ\nСтраница 2 из 2 · найдено 1\nОригинал",
+        "images": 1,
+        "rowText": [],
+        "tabs": [],
+        "st": [],
+        "error": false,
+        "payload": "705a20401299405ee6dabff4048a3d3252f15644563257dababa1b24954076e4"
+      },
+      {
+        "measured": [],
+        "kind": "timeline",
+        "chars": 93,
+        "width": 736,
+        "text": "Вывод · время вызовов\nПолучить данные\n7 мс\nСверить позицию\n3 мс\nПолучить данные · 0 мс → 7 мс",
+        "images": 0,
+        "rowText": [],
+        "tabs": [],
+        "st": [],
+        "error": false,
+        "payload": "8ae6947f28f15032e121d4267d583142eb6fc877dd547ff056653cc33aa5ee13"
+      },
+      {
+        "measured": [],
+        "kind": "mesh",
+        "chars": 39,
+        "width": 736,
+        "text": "Вывод · геометрия\n1 граней\n−\n+\nСбросить",
+        "images": 0,
+        "rowText": [],
+        "tabs": [],
+        "st": [],
+        "error": false,
+        "payload": "37dcd72872db2cdeb4174e7fb283c4f42bf3e9a9504ed93a1e988c4d7f9293c3"
+      },
+      {
+        "measured": [],
+        "kind": "trace",
+        "chars": 59,
+        "width": 736,
+        "text": "Вывод · источники\nВедомость.xlsx · Позиции · C12\nПоля { 2 }",
+        "images": 0,
+        "rowText": [],
+        "tabs": [],
+        "st": [],
+        "error": false,
+        "payload": "ca39db8d7f12949f836dfbf0ec372782d175afee9b4cdb29122d13b4d733df19"
+      },
+      {
+        "measured": [
+          2,
+          2
+        ],
+        "kind": "diff",
+        "chars": 41,
+        "width": 736,
+        "text": "Вывод · изменения\n−   qty = 1\n+   qty = 2",
+        "images": 0,
+        "rowText": [
+          "−   qty = 1",
+          "+   qty = 2"
+        ],
+        "tabs": [
+          "4",
+          "4"
+        ],
+        "st": [
+          1,
+          1
+        ],
+        "error": false,
+        "payload": "aa49e07eee89c496fe9619f66fa2615fc96b722e5bbf7f3d008cba26cbdcb3db"
+      },
+      {
+        "measured": [
+          0,
+          2,
+          2
+        ],
+        "kind": "error",
+        "chars": 83,
+        "width": 736,
+        "text": "Ошибка\nНе задана переменная missing\n1  if ready:\n2    qty = missing\n3    print(qty)",
+        "images": 0,
+        "rowText": [
+          "1  if ready:",
+          "2    qty = missing",
+          "3    print(qty)"
+        ],
+        "tabs": [
+          "4",
+          "4",
+          "4"
+        ],
+        "st": [
+          1,
+          0,
+          1
+        ],
+        "error": false,
+        "payload": "270d5fc929fd9a1c73d08289d94d3f7695d31098bd028cb1e29d4090c0f42981"
+      }
+    ],
+    "errors": [],
+    "host": [
+      186,
+      211,
+      191,
+      245,
+      399,
+      185,
+      496,
+      151,
+      145,
+      187
+    ]
+  },
+  "replay": {
+    "tag": "final",
+    "engine": "native-fac67d1a29a68e77",
+    "checks": [
+      {
+        "kind": "error",
+        "ix": 0,
+        "lang": "python",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  print(1)"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  print(1)"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 1,
+        "lang": "javascript",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  show(1);"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  show(1);"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 2,
+        "lang": "typescript",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  let n: number = 1;"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  let n: number = 1;"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 3,
+        "lang": "powershell",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  Write-Output 1"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  Write-Output 1"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 4,
+        "lang": "sql",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  SELECT 1 AS n"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  SELECT 1 AS n"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 5,
+        "lang": "c",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  return 1;"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  return 1;"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 6,
+        "lang": "cpp",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  return 1;"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  return 1;"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 7,
+        "lang": "csharp",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  int n = 1;"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  int n = 1;"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 8,
+        "lang": "rust",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  let x = 1;"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  let x = 1;"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 9,
+        "lang": "lua",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  print(1)"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  print(1)"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 10,
+        "lang": "julia",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  return 1"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  return 1"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 11,
+        "lang": "matlab",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  v = 1;"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  v = 1;"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 12,
+        "lang": "octave",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  v = 1;"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  v = 1;"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 13,
+        "lang": "r",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  print(1)"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  print(1)"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 14,
+        "lang": "wasm",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "\t(func (result i32) (i32.const 1))"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "\t(func (result i32) (i32.const 1))"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 15,
+        "lang": "python",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "    print(1)"
+          ],
+          "num": 3,
+          "columns": [
+            8
+          ]
+        },
+        "expected": {
+          "texts": [
+            "    print(1)"
+          ],
+          "num": 3,
+          "columns": [
+            8
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 16,
+        "lang": "python",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "\t\tprint(1)"
+          ],
+          "num": 3,
+          "columns": [
+            8
+          ]
+        },
+        "expected": {
+          "texts": [
+            "\t\tprint(1)"
+          ],
+          "num": 3,
+          "columns": [
+            8
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 17,
+        "lang": "javascript",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "\tf(\"A\tB\");"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "\tf(\"A\tB\");"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 18,
+        "lang": "python",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  literal"
+          ],
+          "num": 2,
+          "columns": [
+            2
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  literal"
+          ],
+          "num": 2,
+          "columns": [
+            2
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 19,
+        "lang": "python",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  print(1)"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  print(1)"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 0,
+        "lang": "python",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  print(1)",
+            "  print(2)"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  print(1)",
+            "  print(2)"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 1,
+        "lang": "javascript",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  show(1);",
+            "  show(2);"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  show(1);",
+            "  show(2);"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 2,
+        "lang": "typescript",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  let n: number = 1;",
+            "  let n: number = 2;"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  let n: number = 1;",
+            "  let n: number = 2;"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 3,
+        "lang": "powershell",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  Write-Output 1",
+            "  Write-Output 2"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  Write-Output 1",
+            "  Write-Output 2"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 4,
+        "lang": "sql",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  SELECT 1 AS n",
+            "  SELECT 2 AS n"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  SELECT 1 AS n",
+            "  SELECT 2 AS n"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 5,
+        "lang": "c",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  return 1;",
+            "  return 2;"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  return 1;",
+            "  return 2;"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 6,
+        "lang": "cpp",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  return 1;",
+            "  return 2;"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  return 1;",
+            "  return 2;"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 7,
+        "lang": "csharp",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  int n = 1;",
+            "  int n = 2;"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  int n = 1;",
+            "  int n = 2;"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 8,
+        "lang": "rust",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  let x = 1;",
+            "  let x = 2;"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  let x = 1;",
+            "  let x = 2;"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 9,
+        "lang": "lua",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  print(1)",
+            "  print(2)"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  print(1)",
+            "  print(2)"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 10,
+        "lang": "julia",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  return 1",
+            "  return 2"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  return 1",
+            "  return 2"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 11,
+        "lang": "matlab",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  v = 1;",
+            "  v = 2;"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  v = 1;",
+            "  v = 2;"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 12,
+        "lang": "octave",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  v = 1;",
+            "  v = 2;"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  v = 1;",
+            "  v = 2;"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 13,
+        "lang": "r",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  print(1)",
+            "  print(2)"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  print(1)",
+            "  print(2)"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 14,
+        "lang": "wasm",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "\t(func (result i32) (i32.const 1))",
+            "\t(func (result i32) (i32.const 2))"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "\t(func (result i32) (i32.const 1))",
+            "\t(func (result i32) (i32.const 2))"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 15,
+        "lang": "python",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "    print(1)",
+            "    print(2)"
+          ],
+          "num": null,
+          "columns": [
+            8,
+            8
+          ]
+        },
+        "expected": {
+          "texts": [
+            "    print(1)",
+            "    print(2)"
+          ],
+          "num": null,
+          "columns": [
+            8,
+            8
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 16,
+        "lang": "python",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "\t\tprint(1)",
+            "\t\tprint(2)"
+          ],
+          "num": null,
+          "columns": [
+            8,
+            8
+          ]
+        },
+        "expected": {
+          "texts": [
+            "\t\tprint(1)",
+            "\t\tprint(2)"
+          ],
+          "num": null,
+          "columns": [
+            8,
+            8
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 17,
+        "lang": "javascript",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "\tf(\"A\tB\");",
+            "\tf(\"C  D\");"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "\tf(\"A\tB\");",
+            "\tf(\"C  D\");"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 18,
+        "lang": "python",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  literal",
+            "  changed"
+          ],
+          "num": null,
+          "columns": [
+            2,
+            2
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  literal",
+            "  changed"
+          ],
+          "num": null,
+          "columns": [
+            2,
+            2
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 19,
+        "lang": "python",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  print(1)",
+            "    print(1)"
+          ],
+          "num": null,
+          "columns": [
+            2,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  print(1)",
+            "    print(1)"
+          ],
+          "num": null,
+          "columns": [
+            2,
+            4
+          ]
+        }
+      }
+    ],
+    "driver": "c865e25f0fd4912b1fbf68d7b5fef3a189ed331d306450c7e15e61087f35875a",
+    "html": "33910b1e33ffbe83243fa44f8e6404a57e4aef05ee4433587ffeb9ee961cc741",
+    "reports": [
+      {
+        "measured": [],
+        "kind": "table",
+        "chars": 43,
+        "width": 736,
+        "text": "Вывод · таблица\n1–2 из 2\nid\tqty\nQF1\t2\nKM2\t0",
+        "images": 0,
+        "rowText": [],
+        "tabs": [],
+        "st": [],
+        "error": false,
+        "payload": "f0cb0d6466f401714def147ba7042706e82e06d2176c626ea5aee06c026b4e91"
+      },
+      {
+        "measured": [],
+        "kind": "sql",
+        "chars": 55,
+        "width": 736,
+        "text": "Вывод · таблица\n1–2 из 2\nid\tqty\nQF1\t2\nKM2\t0\nПлан DuckDB",
+        "images": 0,
+        "rowText": [],
+        "tabs": [],
+        "st": [],
+        "error": false,
+        "payload": "6fb747bcc3c17ff6f9dfc8ad27ca6bf717eec5cf562a54bd8ee3dd43e0ef941d"
+      },
+      {
+        "measured": [],
+        "kind": "json",
+        "chars": 57,
+        "width": 736,
+        "text": "Вывод · данные\n{ 3 }\nzero · 0\nreused · false\nrows · [ 2 ]",
+        "images": 0,
+        "rowText": [],
+        "tabs": [],
+        "st": [],
+        "error": false,
+        "payload": "d4ffaeb2e07199519a305ec41055f1c4eee309ab40558a52341448af8e7bb73c"
+      },
+      {
+        "measured": [],
+        "kind": "gallery",
+        "chars": 50,
+        "width": 736,
+        "text": "Вывод · изображения\ndiff-736.png · 1 из 2\nОригинал",
+        "images": 1,
+        "rowText": [],
+        "tabs": [],
+        "st": [],
+        "error": false,
+        "payload": "04898efa88d6e17f21f58764ae46c561475347c221942bd842e0af9b2e0586de"
+      },
+      {
+        "measured": [],
+        "kind": "pdf",
+        "chars": 53,
+        "width": 736,
+        "text": "Вывод · документ\nСтраница 2 из 2 · найдено 1\nОригинал",
+        "images": 1,
+        "rowText": [],
+        "tabs": [],
+        "st": [],
+        "error": false,
+        "payload": "705a20401299405ee6dabff4048a3d3252f15644563257dababa1b24954076e4"
+      },
+      {
+        "measured": [],
+        "kind": "timeline",
+        "chars": 93,
+        "width": 736,
+        "text": "Вывод · время вызовов\nПолучить данные\n7 мс\nСверить позицию\n3 мс\nПолучить данные · 0 мс → 7 мс",
+        "images": 0,
+        "rowText": [],
+        "tabs": [],
+        "st": [],
+        "error": false,
+        "payload": "8ae6947f28f15032e121d4267d583142eb6fc877dd547ff056653cc33aa5ee13"
+      },
+      {
+        "measured": [],
+        "kind": "mesh",
+        "chars": 39,
+        "width": 736,
+        "text": "Вывод · геометрия\n1 граней\n−\n+\nСбросить",
+        "images": 0,
+        "rowText": [],
+        "tabs": [],
+        "st": [],
+        "error": false,
+        "payload": "37dcd72872db2cdeb4174e7fb283c4f42bf3e9a9504ed93a1e988c4d7f9293c3"
+      },
+      {
+        "measured": [],
+        "kind": "trace",
+        "chars": 59,
+        "width": 736,
+        "text": "Вывод · источники\nВедомость.xlsx · Позиции · C12\nПоля { 2 }",
+        "images": 0,
+        "rowText": [],
+        "tabs": [],
+        "st": [],
+        "error": false,
+        "payload": "ca39db8d7f12949f836dfbf0ec372782d175afee9b4cdb29122d13b4d733df19"
+      },
+      {
+        "measured": [
+          4,
+          4
+        ],
+        "kind": "diff",
+        "chars": 41,
+        "width": 736,
+        "text": "Вывод · изменения\n−   qty = 1\n+   qty = 2",
+        "images": 0,
+        "rowText": [
+          "−   qty = 1",
+          "+   qty = 2"
+        ],
+        "tabs": [
+          "4",
+          "4"
+        ],
+        "st": [
+          1,
+          1
+        ],
+        "error": false,
+        "payload": "aa49e07eee89c496fe9619f66fa2615fc96b722e5bbf7f3d008cba26cbdcb3db"
+      },
+      {
+        "measured": [
+          0,
+          4,
+          4
+        ],
+        "kind": "error",
+        "chars": 83,
+        "width": 736,
+        "text": "Ошибка\nНе задана переменная missing\n1  if ready:\n2    qty = missing\n3    print(qty)",
+        "images": 0,
+        "rowText": [
+          "1  if ready:",
+          "2    qty = missing",
+          "3    print(qty)"
+        ],
+        "tabs": [
+          "4",
+          "4",
+          "4"
+        ],
+        "st": [
+          1,
+          0,
+          1
+        ],
+        "error": false,
+        "payload": "270d5fc929fd9a1c73d08289d94d3f7695d31098bd028cb1e29d4090c0f42981"
+      }
+    ],
+    "errors": [],
+    "host": [
+      186,
+      211,
+      191,
+      245,
+      399,
+      185,
+      496,
+      151,
+      145,
+      187,
+      167,
+      187,
+      167,
+      145
+    ]
+  },
+  "issued": {
+    "tag": "target",
+    "engine": "native-5ac7c451f441ab85",
+    "checks": [
+      {
+        "kind": "error",
+        "ix": 0,
+        "lang": "python",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  print(1)"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  print(1)"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 1,
+        "lang": "javascript",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  show(1);"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  show(1);"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 2,
+        "lang": "typescript",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  let n: number = 1;"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  let n: number = 1;"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 3,
+        "lang": "powershell",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  Write-Output 1"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  Write-Output 1"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 4,
+        "lang": "sql",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  SELECT 1 AS n"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  SELECT 1 AS n"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 5,
+        "lang": "c",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  return 1;"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  return 1;"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 6,
+        "lang": "cpp",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  return 1;"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  return 1;"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 7,
+        "lang": "csharp",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  int n = 1;"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  int n = 1;"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 8,
+        "lang": "rust",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  let x = 1;"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  let x = 1;"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 9,
+        "lang": "lua",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  print(1)"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  print(1)"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 10,
+        "lang": "julia",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  return 1"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  return 1"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 11,
+        "lang": "matlab",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  v = 1;"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  v = 1;"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 12,
+        "lang": "octave",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  v = 1;"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  v = 1;"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 13,
+        "lang": "r",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  print(1)"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  print(1)"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 14,
+        "lang": "wasm",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "\t(func (result i32) (i32.const 1))"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "\t(func (result i32) (i32.const 1))"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 15,
+        "lang": "python",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "    print(1)"
+          ],
+          "num": 3,
+          "columns": [
+            8
+          ]
+        },
+        "expected": {
+          "texts": [
+            "    print(1)"
+          ],
+          "num": 3,
+          "columns": [
+            8
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 16,
+        "lang": "python",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "\t\tprint(1)"
+          ],
+          "num": 3,
+          "columns": [
+            8
+          ]
+        },
+        "expected": {
+          "texts": [
+            "\t\tprint(1)"
+          ],
+          "num": 3,
+          "columns": [
+            8
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 17,
+        "lang": "javascript",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "\tf(\"A\tB\");"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "\tf(\"A\tB\");"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 18,
+        "lang": "python",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  literal"
+          ],
+          "num": 2,
+          "columns": [
+            2
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  literal"
+          ],
+          "num": 2,
+          "columns": [
+            2
+          ]
+        }
+      },
+      {
+        "kind": "error",
+        "ix": 19,
+        "lang": "python",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  print(1)"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  print(1)"
+          ],
+          "num": 2,
+          "columns": [
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 0,
+        "lang": "python",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  print(1)",
+            "  print(2)"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  print(1)",
+            "  print(2)"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 1,
+        "lang": "javascript",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  show(1);",
+            "  show(2);"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  show(1);",
+            "  show(2);"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 2,
+        "lang": "typescript",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  let n: number = 1;",
+            "  let n: number = 2;"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  let n: number = 1;",
+            "  let n: number = 2;"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 3,
+        "lang": "powershell",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  Write-Output 1",
+            "  Write-Output 2"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  Write-Output 1",
+            "  Write-Output 2"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 4,
+        "lang": "sql",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  SELECT 1 AS n",
+            "  SELECT 2 AS n"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  SELECT 1 AS n",
+            "  SELECT 2 AS n"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 5,
+        "lang": "c",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  return 1;",
+            "  return 2;"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  return 1;",
+            "  return 2;"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 6,
+        "lang": "cpp",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  return 1;",
+            "  return 2;"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  return 1;",
+            "  return 2;"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 7,
+        "lang": "csharp",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  int n = 1;",
+            "  int n = 2;"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  int n = 1;",
+            "  int n = 2;"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 8,
+        "lang": "rust",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  let x = 1;",
+            "  let x = 2;"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  let x = 1;",
+            "  let x = 2;"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 9,
+        "lang": "lua",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  print(1)",
+            "  print(2)"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  print(1)",
+            "  print(2)"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 10,
+        "lang": "julia",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  return 1",
+            "  return 2"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  return 1",
+            "  return 2"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 11,
+        "lang": "matlab",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  v = 1;",
+            "  v = 2;"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  v = 1;",
+            "  v = 2;"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 12,
+        "lang": "octave",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  v = 1;",
+            "  v = 2;"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  v = 1;",
+            "  v = 2;"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 13,
+        "lang": "r",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  print(1)",
+            "  print(2)"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  print(1)",
+            "  print(2)"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 14,
+        "lang": "wasm",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "\t(func (result i32) (i32.const 1))",
+            "\t(func (result i32) (i32.const 2))"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "\t(func (result i32) (i32.const 1))",
+            "\t(func (result i32) (i32.const 2))"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 15,
+        "lang": "python",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "    print(1)",
+            "    print(2)"
+          ],
+          "num": null,
+          "columns": [
+            8,
+            8
+          ]
+        },
+        "expected": {
+          "texts": [
+            "    print(1)",
+            "    print(2)"
+          ],
+          "num": null,
+          "columns": [
+            8,
+            8
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 16,
+        "lang": "python",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "\t\tprint(1)",
+            "\t\tprint(2)"
+          ],
+          "num": null,
+          "columns": [
+            8,
+            8
+          ]
+        },
+        "expected": {
+          "texts": [
+            "\t\tprint(1)",
+            "\t\tprint(2)"
+          ],
+          "num": null,
+          "columns": [
+            8,
+            8
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 17,
+        "lang": "javascript",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "\tf(\"A\tB\");",
+            "\tf(\"C  D\");"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "\tf(\"A\tB\");",
+            "\tf(\"C  D\");"
+          ],
+          "num": null,
+          "columns": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 18,
+        "lang": "python",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  literal",
+            "  changed"
+          ],
+          "num": null,
+          "columns": [
+            2,
+            2
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  literal",
+            "  changed"
+          ],
+          "num": null,
+          "columns": [
+            2,
+            2
+          ]
+        }
+      },
+      {
+        "kind": "diff",
+        "ix": 19,
+        "lang": "python",
+        "passed": true,
+        "sample": {
+          "texts": [
+            "  print(1)",
+            "    print(1)"
+          ],
+          "num": null,
+          "columns": [
+            2,
+            4
+          ]
+        },
+        "expected": {
+          "texts": [
+            "  print(1)",
+            "    print(1)"
+          ],
+          "num": null,
+          "columns": [
+            2,
+            4
+          ]
+        }
+      }
+    ],
+    "driver": "c865e25f0fd4912b1fbf68d7b5fef3a189ed331d306450c7e15e61087f35875a",
+    "html": "33910b1e33ffbe83243fa44f8e6404a57e4aef05ee4433587ffeb9ee961cc741",
+    "reports": [
+      {
+        "measured": [],
+        "kind": "table",
+        "chars": 43,
+        "width": 736,
+        "text": "Вывод · таблица\n1–2 из 2\nid\tqty\nQF1\t2\nKM2\t0",
+        "images": 0,
+        "rowText": [],
+        "tabs": [],
+        "st": [],
+        "error": false,
+        "payload": "f0cb0d6466f401714def147ba7042706e82e06d2176c626ea5aee06c026b4e91"
+      },
+      {
+        "measured": [],
+        "kind": "sql",
+        "chars": 55,
+        "width": 736,
+        "text": "Вывод · таблица\n1–2 из 2\nid\tqty\nQF1\t2\nKM2\t0\nПлан DuckDB",
+        "images": 0,
+        "rowText": [],
+        "tabs": [],
+        "st": [],
+        "error": false,
+        "payload": "6fb747bcc3c17ff6f9dfc8ad27ca6bf717eec5cf562a54bd8ee3dd43e0ef941d"
+      },
+      {
+        "measured": [],
+        "kind": "json",
+        "chars": 57,
+        "width": 736,
+        "text": "Вывод · данные\n{ 3 }\nzero · 0\nreused · false\nrows · [ 2 ]",
+        "images": 0,
+        "rowText": [],
+        "tabs": [],
+        "st": [],
+        "error": false,
+        "payload": "d4ffaeb2e07199519a305ec41055f1c4eee309ab40558a52341448af8e7bb73c"
+      },
+      {
+        "measured": [],
+        "kind": "gallery",
+        "chars": 50,
+        "width": 736,
+        "text": "Вывод · изображения\ndiff-736.png · 1 из 2\nОригинал",
+        "images": 1,
+        "rowText": [],
+        "tabs": [],
+        "st": [],
+        "error": false,
+        "payload": "04898efa88d6e17f21f58764ae46c561475347c221942bd842e0af9b2e0586de"
+      },
+      {
+        "measured": [],
+        "kind": "pdf",
+        "chars": 53,
+        "width": 736,
+        "text": "Вывод · документ\nСтраница 2 из 2 · найдено 1\nОригинал",
+        "images": 1,
+        "rowText": [],
+        "tabs": [],
+        "st": [],
+        "error": false,
+        "payload": "45cb5a0148de28fb39b0d5590c23d8ce79b6568bd7dfbb0eea488ba3eddf9894"
+      },
+      {
+        "measured": [],
+        "kind": "timeline",
+        "chars": 93,
+        "width": 736,
+        "text": "Вывод · время вызовов\nПолучить данные\n7 мс\nСверить позицию\n3 мс\nПолучить данные · 0 мс → 7 мс",
+        "images": 0,
+        "rowText": [],
+        "tabs": [],
+        "st": [],
+        "error": false,
+        "payload": "8ae6947f28f15032e121d4267d583142eb6fc877dd547ff056653cc33aa5ee13"
+      },
+      {
+        "measured": [],
+        "kind": "mesh",
+        "chars": 39,
+        "width": 736,
+        "text": "Вывод · геометрия\n1 граней\n−\n+\nСбросить",
+        "images": 0,
+        "rowText": [],
+        "tabs": [],
+        "st": [],
+        "error": false,
+        "payload": "37dcd72872db2cdeb4174e7fb283c4f42bf3e9a9504ed93a1e988c4d7f9293c3"
+      },
+      {
+        "measured": [],
+        "kind": "trace",
+        "chars": 59,
+        "width": 736,
+        "text": "Вывод · источники\nВедомость.xlsx · Позиции · C12\nПоля { 2 }",
+        "images": 0,
+        "rowText": [],
+        "tabs": [],
+        "st": [],
+        "error": false,
+        "payload": "ca39db8d7f12949f836dfbf0ec372782d175afee9b4cdb29122d13b4d733df19"
+      },
+      {
+        "measured": [
+          4,
+          4
+        ],
+        "kind": "diff",
+        "chars": 41,
+        "width": 736,
+        "text": "Вывод · изменения\n−   qty = 1\n+   qty = 2",
+        "images": 0,
+        "rowText": [
+          "−   qty = 1",
+          "+   qty = 2"
+        ],
+        "tabs": [
+          "4",
+          "4"
+        ],
+        "st": [
+          1,
+          1
+        ],
+        "error": false,
+        "payload": "aa49e07eee89c496fe9619f66fa2615fc96b722e5bbf7f3d008cba26cbdcb3db"
+      },
+      {
+        "measured": [
+          0,
+          4,
+          4
+        ],
+        "kind": "error",
+        "chars": 83,
+        "width": 736,
+        "text": "Ошибка\nНе задана переменная missing\n1  if ready:\n2    qty = missing\n3    print(qty)",
+        "images": 0,
+        "rowText": [
+          "1  if ready:",
+          "2    qty = missing",
+          "3    print(qty)"
+        ],
+        "tabs": [
+          "4",
+          "4",
+          "4"
+        ],
+        "st": [
+          1,
+          0,
+          1
+        ],
+        "error": false,
+        "payload": "270d5fc929fd9a1c73d08289d94d3f7695d31098bd028cb1e29d4090c0f42981"
+      }
+    ],
+    "errors": [],
+    "host": [
+      186,
+      211,
+      191,
+      245,
+      399,
+      185,
+      496,
+      151,
+      145,
+      187,
+      167,
+      187,
+      167,
+      145
+    ]
+  },
+  "indent": {
+    "engine": "native-5ac7c451f441ab85",
+    "driver": "aeb69a2e38a04b859e42edf01547aae9803e11d67f1ea09f83fbfe1aa2b04119",
+    "layout": "243a069f5b3e774e6cc18b11ee117d9f525e2d0b304aa543dc993facf3ee83cf",
+    "report": "cf88f3e4c0d3792a220edb0446cb45ae59981db798befb8f5258961c2faa2ab6",
+    "rows": [
+      {
+        "id": 1,
+        "lang": "javascript",
+        "input": "if(ok){if(value){next();}done();}",
+        "want": [
+          0,
+          4,
+          8,
+          4,
+          4,
+          0
+        ],
+        "shown": "if (ok) {\n    if (value) {\n        next();\n    }\n    done();\n}",
+        "out": "if (ok) {\n    if (value) {\n        next();\n    }\n    done();\n}",
+        "checks": {
+          "indent": true,
+          "original": true,
+          "spelling": true,
+          "source": true,
+          "fence": true,
+          "output": true,
+          "lineEndings": true,
+          "mapping": true
+        },
+        "ok": true
+      },
+      {
+        "id": 2,
+        "lang": "javascript",
+        "input": "if (ok) {\n  if (value) {\n    next();\n  }\n}",
+        "want": [
+          0,
+          4,
+          8,
+          4,
+          0
+        ],
+        "shown": "if (ok) {\n    if (value) {\n        next();\n    }\n}",
+        "out": "if (ok) {\n    if (value) {\n        next();\n    }\n}",
+        "checks": {
+          "indent": true,
+          "original": true,
+          "spelling": true,
+          "source": true,
+          "fence": true,
+          "output": true,
+          "lineEndings": true,
+          "mapping": true
+        },
+        "ok": true
+      },
+      {
+        "id": 3,
+        "lang": "javascript",
+        "input": "function t() {\r\n\tconst name = \"T\\t A  A\";\r\n\treturn name;\r\n}",
+        "want": [
+          0,
+          4,
+          4,
+          0
+        ],
+        "shown": "function t() {\r\n    const name = \"T\\t A  A\";\r\n    return name;\r\n}",
+        "out": "function t() {\n    const name = \"T\\t A  A\";\n    return name;\n}",
+        "checks": {
+          "indent": true,
+          "original": true,
+          "spelling": true,
+          "source": true,
+          "fence": true,
+          "output": true,
+          "lineEndings": true,
+          "mapping": true,
+          "string": true
+        },
+        "ok": true
+      },
+      {
+        "id": 4,
+        "lang": "typescript",
+        "input": "const check = (x: number) => {if(x){return x;}return 0;};",
+        "want": [
+          0,
+          4,
+          8,
+          4,
+          4,
+          0
+        ],
+        "shown": "const check = (x: number) => {\n    if (x) {\n        return x;\n    }\n    return 0;\n};",
+        "out": "const check = (x: number) => {\n    if (x) {\n        return x;\n    }\n    return 0;\n};",
+        "checks": {
+          "indent": true,
+          "original": true,
+          "spelling": true,
+          "source": true,
+          "fence": true,
+          "output": true,
+          "lineEndings": true,
+          "mapping": true
+        },
+        "ok": true
+      },
+      {
+        "id": 5,
+        "lang": "javascript",
+        "input": "const prices = {\n  QF1: 27,\n  values: [\n    7,\n    8\n  ]\n};",
+        "want": [
+          0,
+          4,
+          4,
+          8,
+          8,
+          4,
+          0
+        ],
+        "shown": "const prices = {\n    QF1: 27,\n    values: [\n        7,\n        8\n    ]\n};",
+        "out": "const prices = {\n    QF1: 27,\n    values: [\n        7,\n        8\n    ]\n};",
+        "checks": {
+          "indent": true,
+          "original": true,
+          "spelling": true,
+          "source": true,
+          "fence": true,
+          "output": true,
+          "lineEndings": true,
+          "mapping": true
+        },
+        "ok": true
+      },
+      {
+        "id": 6,
+        "lang": "python",
+        "input": "def f(x):\n  if x:\n    return x\n  return 0",
+        "want": [
+          0,
+          4,
+          8,
+          4
+        ],
+        "shown": "def f(x):\n    if x:\n        return x\n    return 0",
+        "out": "def f(x):\n    if x:\n        return x\n    return 0",
+        "checks": {
+          "indent": true,
+          "original": true,
+          "spelling": true,
+          "source": true,
+          "fence": true,
+          "output": true,
+          "lineEndings": true,
+          "mapping": true
+        },
+        "ok": true
+      },
+      {
+        "id": 7,
+        "lang": "python",
+        "input": "def f():\n\tif True:\n\t\treturn \"  test  \"",
+        "want": [
+          0,
+          4,
+          8
+        ],
+        "shown": "def f():\n    if True:\n        return \"  test  \"",
+        "out": "def f():\n    if True:\n        return \"  test  \"",
+        "checks": {
+          "indent": true,
+          "original": true,
+          "spelling": true,
+          "source": true,
+          "fence": true,
+          "output": true,
+          "lineEndings": true,
+          "mapping": true,
+          "string": true
+        },
+        "ok": true
+      },
+      {
+        "id": 8,
+        "lang": "powershell",
+        "input": "if($ok){if($on){Write-Output 42}}",
+        "want": [
+          0,
+          4,
+          8,
+          4,
+          0
+        ],
+        "shown": "if ($ok) {\n    if ($on) {\n        Write-Output 42\n    }\n}",
+        "out": "if ($ok) {\n    if ($on) {\n        Write-Output 42\n    }\n}",
+        "checks": {
+          "indent": true,
+          "original": true,
+          "spelling": true,
+          "source": true,
+          "fence": true,
+          "output": true,
+          "lineEndings": true,
+          "mapping": true
+        },
+        "ok": true
+      },
+      {
+        "id": 9,
+        "lang": "powershell",
+        "input": "if ($n) {\n  $total = 17 * 89\n  Write-Output $total\n}",
+        "want": [
+          0,
+          4,
+          4,
+          0
+        ],
+        "shown": "if ($n) {\n    $total = 17 * 89\n    Write-Output $total\n}",
+        "out": "if ($n) {\n    $total = 17 * 89\n    Write-Output $total\n}",
+        "checks": {
+          "indent": true,
+          "original": true,
+          "spelling": true,
+          "source": true,
+          "fence": true,
+          "output": true,
+          "lineEndings": true,
+          "mapping": true
+        },
+        "ok": true
+      },
+      {
+        "id": 10,
+        "lang": "sql",
+        "input": "SELECT * FROM (\n  SELECT 7 AS n\n) AS t",
+        "want": [
+          0,
+          4,
+          0
+        ],
+        "shown": "SELECT * FROM (\n    SELECT 7 AS n\n) AS t",
+        "out": "SELECT * FROM (\n    SELECT 7 AS n\n) AS t",
+        "checks": {
+          "indent": true,
+          "original": true,
+          "spelling": true,
+          "source": true,
+          "fence": true,
+          "output": true,
+          "lineEndings": true,
+          "mapping": true
+        },
+        "ok": true
+      },
+      {
+        "id": 11,
+        "lang": "c",
+        "input": "int main(){if(1){return 0;}}",
+        "want": [
+          0,
+          4,
+          8,
+          4,
+          0
+        ],
+        "shown": "int main() {\n    if (1) {\n        return 0;\n    }\n}",
+        "out": "int main() {\n    if (1) {\n        return 0;\n    }\n}",
+        "checks": {
+          "indent": true,
+          "original": true,
+          "spelling": true,
+          "source": true,
+          "fence": true,
+          "output": true,
+          "lineEndings": true,
+          "mapping": true
+        },
+        "ok": true
+      },
+      {
+        "id": 12,
+        "lang": "cpp",
+        "input": "int main() {\n  return 0;\n}",
+        "want": [
+          0,
+          4,
+          0
+        ],
+        "shown": "int main() {\n    return 0;\n}",
+        "out": "int main() {\n    return 0;\n}",
+        "checks": {
+          "indent": true,
+          "original": true,
+          "spelling": true,
+          "source": true,
+          "fence": true,
+          "output": true,
+          "lineEndings": true,
+          "mapping": true
+        },
+        "ok": true
+      },
+      {
+        "id": 13,
+        "lang": "csharp",
+        "input": "class Example {\n  void Run() {\n    Work();\n  }\n}",
+        "want": [
+          0,
+          4,
+          8,
+          4,
+          0
+        ],
+        "shown": "class Example {\n    void Run() {\n        Work();\n    }\n}",
+        "out": "class Example {\n    void Run() {\n        Work();\n    }\n}",
+        "checks": {
+          "indent": true,
+          "original": true,
+          "spelling": true,
+          "source": true,
+          "fence": true,
+          "output": true,
+          "lineEndings": true,
+          "mapping": true
+        },
+        "ok": true
+      },
+      {
+        "id": 14,
+        "lang": "rust",
+        "input": "fn main() {\n  let a = 42;\n}",
+        "want": [
+          0,
+          4,
+          0
+        ],
+        "shown": "fn main() {\n    let a = 42;\n}",
+        "out": "fn main() {\n    let a = 42;\n}",
+        "checks": {
+          "indent": true,
+          "original": true,
+          "spelling": true,
+          "source": true,
+          "fence": true,
+          "output": true,
+          "lineEndings": true,
+          "mapping": true
+        },
+        "ok": true
+      },
+      {
+        "id": 15,
+        "lang": "lua",
+        "input": "if x then\n  print(1)\nend",
+        "want": [
+          0,
+          4,
+          0
+        ],
+        "shown": "if x then\n    print(1)\nend",
+        "out": "if x then\n    print(1)\nend",
+        "checks": {
+          "indent": true,
+          "original": true,
+          "spelling": true,
+          "source": true,
+          "fence": true,
+          "output": true,
+          "lineEndings": true,
+          "mapping": true
+        },
+        "ok": true
+      },
+      {
+        "id": 16,
+        "lang": "julia",
+        "input": "function f()\n  return 42\nend",
+        "want": [
+          0,
+          4,
+          0
+        ],
+        "shown": "function f()\n    return 42\nend",
+        "out": "function f()\n    return 42\nend",
+        "checks": {
+          "indent": true,
+          "original": true,
+          "spelling": true,
+          "source": true,
+          "fence": true,
+          "output": true,
+          "lineEndings": true,
+          "mapping": true
+        },
+        "ok": true
+      },
+      {
+        "id": 17,
+        "lang": "matlab",
+        "input": "if a\n  b = [1 2; 3 4];\nend",
+        "want": [
+          0,
+          4,
+          0
+        ],
+        "shown": "if a\n    b = [1 2; 3 4];\nend",
+        "out": "if a\n    b = [1 2; 3 4];\nend",
+        "checks": {
+          "indent": true,
+          "original": true,
+          "spelling": true,
+          "source": true,
+          "fence": true,
+          "output": true,
+          "lineEndings": true,
+          "mapping": true
+        },
+        "ok": true
+      },
+      {
+        "id": 18,
+        "lang": "octave",
+        "input": "if a\n  b=42;\nendif",
+        "want": [
+          0,
+          4,
+          0
+        ],
+        "shown": "if a\n    b = 42;\nendif",
+        "out": "if a\n    b = 42;\nendif",
+        "checks": {
+          "indent": true,
+          "original": true,
+          "spelling": true,
+          "source": true,
+          "fence": true,
+          "output": true,
+          "lineEndings": true,
+          "mapping": true
+        },
+        "ok": true
+      },
+      {
+        "id": 19,
+        "lang": "r",
+        "input": "if (ready) {\n  print(42)\n}",
+        "want": [
+          0,
+          4,
+          0
+        ],
+        "shown": "if (ready) {\n    print(42)\n}",
+        "out": "if (ready) {\n    print(42)\n}",
+        "checks": {
+          "indent": true,
+          "original": true,
+          "spelling": true,
+          "source": true,
+          "fence": true,
+          "output": true,
+          "lineEndings": true,
+          "mapping": true
+        },
+        "ok": true
+      },
+      {
+        "id": 20,
+        "lang": "wasm",
+        "input": "(module (func (result i32) (i32.const 42)))",
+        "want": [
+          0,
+          4,
+          8,
+          4,
+          0
+        ],
+        "shown": "(module\n    (func (result i32)\n        (i32.const 42)\n    )\n)",
+        "out": "(module\n    (func (result i32)\n        (i32.const 42)\n    )\n)",
+        "checks": {
+          "indent": true,
+          "original": true,
+          "spelling": true,
+          "source": true,
+          "fence": true,
+          "output": true,
+          "lineEndings": true,
+          "mapping": true
+        },
+        "ok": true
+      },
+      {
+        "id": 21,
+        "lang": "typescript",
+        "input": "if (a) {\n    const v = \"x  y\";\n}",
+        "want": [
+          0,
+          4,
+          0
+        ],
+        "shown": "if (a) {\n    const v = \"x  y\";\n}",
+        "out": "if (a) {\n    const v = \"x  y\";\n}",
+        "checks": {
+          "indent": true,
+          "original": true,
+          "spelling": true,
+          "source": true,
+          "fence": true,
+          "output": true,
+          "lineEndings": true,
+          "mapping": true
+        },
+        "ok": true
+      }
+    ],
+    "safety": {
+      "json": true,
+      "saved": true,
+      "caret": true,
+      "tsv": true,
+      "quotedTab": true,
+      "raw": true,
+      "scalar": true,
+      "jsonInvalid": true,
+      "bound": true
+    }
+  },
+  "reports": {
+    "results": [
+      {
+        "id": "R01",
+        "refs": [
+          117,
+          122,
+          123,
+          149,
+          160
+        ],
+        "label": "Архив возвращает исходную ошибку, текст, медиа и нулевой идентификатор",
+        "ok": true
+      },
+      {
+        "id": "R02",
+        "refs": [
+          117,
+          122,
+          123,
+          149,
+          160
+        ],
+        "label": "Готовые текстовые блоки не требуют чтения страницы",
+        "ok": true
+      },
+      {
+        "id": "R03",
+        "refs": [
+          117,
+          122,
+          123,
+          149,
+          160
+        ],
+        "label": "В старом формате курсор относится к своему блоку",
+        "ok": true
+      },
+      {
+        "id": "R04",
+        "refs": [
+          117,
+          122,
+          123,
+          149,
+          160
+        ],
+        "label": "Малая квота проверяется до первого запроса",
+        "ok": true
+      },
+      {
+        "id": "R05",
+        "refs": [
+          117,
+          122,
+          123,
+          149,
+          160
+        ],
+        "label": "Нулевая квота страниц отклоняется заранее",
+        "ok": true
+      },
+      {
+        "id": "R06",
+        "refs": [
+          117,
+          122,
+          123,
+          149,
+          160
+        ],
+        "label": "Не использовать текст как ссылку на архив",
+        "ok": true
+      },
+      {
+        "id": "R07",
+        "refs": [
+          117,
+          122,
+          123,
+          149,
+          160
+        ],
+        "label": "Не открывать внешнюю ссылку",
+        "ok": true
+      },
+      {
+        "id": "R08",
+        "refs": [
+          117,
+          122,
+          123,
+          149,
+          160
+        ],
+        "label": "Не путать неполное описание архива со старым текстовым форматом",
+        "ok": true
+      },
+      {
+        "id": "R09",
+        "refs": [
+          117,
+          122,
+          123,
+          149,
+          160
+        ],
+        "label": "Отклонить ссылку на неизвестную версию",
+        "ok": true
+      },
+      {
+        "id": "R10",
+        "refs": [
+          117,
+          122,
+          123,
+          149,
+          160
+        ],
+        "label": "Обрыв до начала чтения",
+        "ok": true
+      },
+      {
+        "id": "R11",
+        "refs": [
+          117,
+          122,
+          123,
+          149,
+          160
+        ],
+        "label": "Отвергнуть подмену номера отчёта идентификатором процесса",
+        "ok": true
+      },
+      {
+        "id": "R12",
+        "refs": [
+          117,
+          122,
+          123,
+          149,
+          160
+        ],
+        "label": "Пропущен следующий курсор",
+        "ok": true
+      },
+      {
+        "id": "R13",
+        "refs": [
+          117,
+          122,
+          123,
+          149,
+          160
+        ],
+        "label": "Повтор курсора",
+        "ok": true
+      },
+      {
+        "id": "R14",
+        "refs": [
+          117,
+          122,
+          123,
+          149,
+          160
+        ],
+        "label": "Завершение до последнего байта",
+        "ok": true
+      },
+      {
+        "id": "R15",
+        "refs": [
+          117,
+          122,
+          123,
+          149,
+          160
+        ],
+        "label": "Пропущено начало",
+        "ok": true
+      },
+      {
+        "id": "R16",
+        "refs": [
+          117,
+          122,
+          123,
+          149,
+          160
+        ],
+        "label": "Подмена блока",
+        "ok": true
+      },
+      {
+        "id": "R17",
+        "refs": [
+          117,
+          122,
+          123,
+          149,
+          160
+        ],
+        "label": "Подмена числа частей",
+        "ok": true
+      },
+      {
+        "id": "R18",
+        "refs": [
+          117,
+          122,
+          123,
+          149,
+          160
+        ],
+        "label": "Изменён размер",
+        "ok": true
+      },
+      {
+        "id": "R19",
+        "refs": [
+          117,
+          122,
+          123,
+          149,
+          160
+        ],
+        "label": "Изменена контрольная сумма в описании страницы",
+        "ok": true
+      },
+      {
+        "id": "R20",
+        "refs": [
+          117,
+          122,
+          123,
+          149,
+          160
+        ],
+        "label": "Разрыв по границе UTF-8",
+        "ok": true
+      },
+      {
+        "id": "R21",
+        "refs": [
+          117,
+          122,
+          123,
+          149,
+          160
+        ],
+        "label": "Пустая промежуточная часть",
+        "ok": true
+      },
+      {
+        "id": "R22",
+        "refs": [
+          117,
+          122,
+          123,
+          149,
+          160
+        ],
+        "label": "Ошибка MCP не превращается в пустой текст",
+        "ok": true
+      },
+      {
+        "id": "R23",
+        "refs": [
+          117,
+          122,
+          123,
+          149,
+          160
+        ],
+        "label": "Ограничение числа вызовов не допускает скрытого продолжения",
+        "ok": true
+      }
+    ]
+  },
+  "all": {
+    "version": "1.0.56",
+    "rel": "native-5ac7c451f441ab85",
+    "html": "33910b1e33ffbe83243fa44f8e6404a57e4aef05ee4433587ffeb9ee961cc741",
+    "errors": [],
+    "results": [
+      {
+        "k": "table",
+        "width": 736,
+        "theme": "dark",
+        "h": 628,
+        "excess": 0,
+        "elements": 160,
+        "elapsed_ms": 1461
+      },
+      {
+        "k": "pdf",
+        "width": 736,
+        "theme": "dark",
+        "h": 1137,
+        "excess": 0,
+        "elements": 92,
+        "elapsed_ms": 747
+      },
+      {
+        "k": "gallery",
+        "width": 736,
+        "theme": "dark",
+        "h": 467,
+        "excess": 0,
+        "elements": 84,
+        "elapsed_ms": 655
+      },
+      {
+        "k": "timeline",
+        "width": 736,
+        "theme": "dark",
+        "h": 233,
+        "excess": 0,
+        "elements": 95,
+        "elapsed_ms": 656
+      },
+      {
+        "k": "mesh",
+        "width": 736,
+        "theme": "dark",
+        "h": 495,
+        "excess": 0,
+        "elements": 83,
+        "elapsed_ms": 723
+      },
+      {
+        "k": "sql",
+        "width": 736,
+        "theme": "dark",
+        "h": 286,
+        "excess": 0,
+        "elements": 114,
+        "elapsed_ms": 622
+      },
+      {
+        "k": "diff",
+        "width": 736,
+        "theme": "dark",
+        "h": 145,
+        "excess": 0,
+        "elements": 73,
+        "elapsed_ms": 341
+      },
+      {
+        "k": "error",
+        "width": 736,
+        "theme": "dark",
+        "h": 187,
+        "excess": 0,
+        "elements": 85,
+        "elapsed_ms": 329
+      },
+      {
+        "k": "trace",
+        "width": 736,
+        "theme": "dark",
+        "h": 206,
+        "excess": 0,
+        "elements": 80,
+        "elapsed_ms": 336
+      },
+      {
+        "k": "source",
+        "width": 736,
+        "theme": "dark",
+        "h": 132,
+        "excess": 0,
+        "elements": 77,
+        "elapsed_ms": 330
+      },
+      {
+        "k": "json",
+        "width": 736,
+        "theme": "dark",
+        "h": 1147,
+        "excess": 0,
+        "elements": 215,
+        "elapsed_ms": 549
+      },
+      {
+        "k": "index.source",
+        "width": 736,
+        "theme": "dark",
+        "h": 515,
+        "excess": 0,
+        "elements": 170,
+        "elapsed_ms": 741
+      },
+      {
+        "k": "index.search",
+        "width": 736,
+        "theme": "dark",
+        "h": 549,
+        "excess": 0,
+        "elements": 162,
+        "elapsed_ms": 763
+      },
+      {
+        "k": "edit",
+        "width": 736,
+        "theme": "dark",
+        "h": 544,
+        "excess": 0,
+        "elements": 88,
+        "elapsed_ms": 373
+      },
+      {
+        "k": "query",
+        "width": 736,
+        "theme": "dark",
+        "h": 574,
+        "excess": 0,
+        "elements": 200,
+        "elapsed_ms": 624
+      },
+      {
+        "k": "table",
+        "width": 362,
+        "theme": "dark",
+        "h": 628,
+        "excess": 0,
+        "elements": 160,
+        "elapsed_ms": 1352
+      },
+      {
+        "k": "pdf",
+        "width": 362,
+        "theme": "dark",
+        "h": 645,
+        "excess": 0,
+        "elements": 92,
+        "elapsed_ms": 685
+      },
+      {
+        "k": "gallery",
+        "width": 362,
+        "theme": "dark",
+        "h": 316,
+        "excess": 0,
+        "elements": 84,
+        "elapsed_ms": 659
+      },
+      {
+        "k": "timeline",
+        "width": 362,
+        "theme": "dark",
+        "h": 250,
+        "excess": 0,
+        "elements": 95,
+        "elapsed_ms": 518
+      },
+      {
+        "k": "mesh",
+        "width": 362,
+        "theme": "dark",
+        "h": 293,
+        "excess": 0,
+        "elements": 83,
+        "elapsed_ms": 603
+      },
+      {
+        "k": "sql",
+        "width": 362,
+        "theme": "dark",
+        "h": 286,
+        "excess": 0,
+        "elements": 114,
+        "elapsed_ms": 635
+      },
+      {
+        "k": "diff",
+        "width": 362,
+        "theme": "dark",
+        "h": 145,
+        "excess": 0,
+        "elements": 73,
+        "elapsed_ms": 345
+      },
+      {
+        "k": "error",
+        "width": 362,
+        "theme": "dark",
+        "h": 187,
+        "excess": 0,
+        "elements": 85,
+        "elapsed_ms": 336
+      },
+      {
+        "k": "trace",
+        "width": 362,
+        "theme": "dark",
+        "h": 206,
+        "excess": 0,
+        "elements": 80,
+        "elapsed_ms": 354
+      },
+      {
+        "k": "source",
+        "width": 362,
+        "theme": "dark",
+        "h": 132,
+        "excess": 0,
+        "elements": 77,
+        "elapsed_ms": 336
+      },
+      {
+        "k": "json",
+        "width": 362,
+        "theme": "dark",
+        "h": 1147,
+        "excess": 0,
+        "elements": 215,
+        "elapsed_ms": 519
+      },
+      {
+        "k": "index.source",
+        "width": 362,
+        "theme": "dark",
+        "h": 533,
+        "excess": 0,
+        "elements": 170,
+        "elapsed_ms": 599
+      },
+      {
+        "k": "index.search",
+        "width": 362,
+        "theme": "dark",
+        "h": 549,
+        "excess": 0,
+        "elements": 162,
+        "elapsed_ms": 781
+      },
+      {
+        "k": "edit",
+        "width": 362,
+        "theme": "dark",
+        "h": 544,
+        "excess": 0,
+        "elements": 88,
+        "elapsed_ms": 408
+      },
+      {
+        "k": "query",
+        "width": 362,
+        "theme": "dark",
+        "h": 676,
+        "excess": 0,
+        "elements": 200,
+        "elapsed_ms": 649
+      },
+      {
+        "k": "table",
+        "width": 1024,
+        "theme": "light",
+        "h": 628,
+        "excess": 0,
+        "elements": 160,
+        "elapsed_ms": 1365
+      },
+      {
+        "k": "pdf",
+        "width": 1024,
+        "theme": "light",
+        "h": 1544,
+        "excess": 0,
+        "elements": 92,
+        "elapsed_ms": 633
+      },
+      {
+        "k": "gallery",
+        "width": 1024,
+        "theme": "light",
+        "h": 611,
+        "excess": 0,
+        "elements": 84,
+        "elapsed_ms": 634
+      },
+      {
+        "k": "timeline",
+        "width": 1024,
+        "theme": "light",
+        "h": 233,
+        "excess": 0,
+        "elements": 95,
+        "elapsed_ms": 512
+      },
+      {
+        "k": "mesh",
+        "width": 1024,
+        "theme": "light",
+        "h": 651,
+        "excess": 0,
+        "elements": 83,
+        "elapsed_ms": 613
+      },
+      {
+        "k": "sql",
+        "width": 1024,
+        "theme": "light",
+        "h": 286,
+        "excess": 0,
+        "elements": 114,
+        "elapsed_ms": 562
+      },
+      {
+        "k": "diff",
+        "width": 1024,
+        "theme": "light",
+        "h": 145,
+        "excess": 0,
+        "elements": 73,
+        "elapsed_ms": 346
+      },
+      {
+        "k": "error",
+        "width": 1024,
+        "theme": "light",
+        "h": 187,
+        "excess": 0,
+        "elements": 85,
+        "elapsed_ms": 335
+      },
+      {
+        "k": "trace",
+        "width": 1024,
+        "theme": "light",
+        "h": 206,
+        "excess": 0,
+        "elements": 80,
+        "elapsed_ms": 333
+      },
+      {
+        "k": "source",
+        "width": 1024,
+        "theme": "light",
+        "h": 132,
+        "excess": 0,
+        "elements": 77,
+        "elapsed_ms": 320
+      },
+      {
+        "k": "json",
+        "width": 1024,
+        "theme": "light",
+        "h": 1147,
+        "excess": 0,
+        "elements": 215,
+        "elapsed_ms": 512
+      },
+      {
+        "k": "index.source",
+        "width": 1024,
+        "theme": "light",
+        "h": 515,
+        "excess": 0,
+        "elements": 170,
+        "elapsed_ms": 614
+      },
+      {
+        "k": "index.search",
+        "width": 1024,
+        "theme": "light",
+        "h": 549,
+        "excess": 0,
+        "elements": 162,
+        "elapsed_ms": 760
+      },
+      {
+        "k": "edit",
+        "width": 1024,
+        "theme": "light",
+        "h": 544,
+        "excess": 0,
+        "elements": 88,
+        "elapsed_ms": 414
+      },
+      {
+        "k": "query",
+        "width": 1024,
+        "theme": "light",
+        "h": 533,
+        "excess": 0,
+        "elements": 200,
+        "elapsed_ms": 655
+      }
+    ],
+    "browser": "160.0.8195.19"
+  },
+  "lines": {
+    "version": "1.0.56",
+    "rel": "native-5ac7c451f441ab85",
+    "html": "33910b1e33ffbe83243fa44f8e6404a57e4aef05ee4433587ffeb9ee961cc741",
+    "errors": [],
+    "results": [
+      {
+        "k": "fault-python",
+        "width": 736,
+        "theme": "dark",
+        "excess": 0,
+        "height": 117,
+        "failed": true,
+        "tokens": 5
+      },
+      {
+        "k": "fault-node",
+        "width": 736,
+        "theme": "dark",
+        "excess": 0,
+        "height": 96,
+        "failed": true,
+        "tokens": 6
+      },
+      {
+        "k": "fault-ts",
+        "width": 736,
+        "theme": "dark",
+        "excess": 0,
+        "height": 96,
+        "failed": true,
+        "tokens": 8
+      },
+      {
+        "k": "fault-ps",
+        "width": 736,
+        "theme": "dark",
+        "excess": 0,
+        "height": 117,
+        "failed": true,
+        "tokens": 6
+      },
+      {
+        "k": "fault-sql",
+        "width": 736,
+        "theme": "dark",
+        "excess": 0,
+        "height": 96,
+        "failed": true,
+        "tokens": 3
+      },
+      {
+        "k": "line-window",
+        "width": 736,
+        "theme": "dark",
+        "excess": 0,
+        "height": 199,
+        "failed": true
+      },
+      {
+        "k": "line-unknown",
+        "width": 736,
+        "theme": "dark",
+        "excess": 0,
+        "height": 136,
+        "failed": true
+      },
+      {
+        "k": "line-empty",
+        "width": 736,
+        "theme": "dark",
+        "excess": 0,
+        "height": 55,
+        "failed": true
+      },
+      {
+        "k": "line-diff",
+        "width": 736,
+        "theme": "dark",
+        "excess": 0,
+        "height": 75,
+        "failed": false
+      },
+      {
+        "k": "fault-python",
+        "width": 362,
+        "theme": "dark",
+        "excess": 0,
+        "height": 117,
+        "failed": true,
+        "tokens": 5
+      },
+      {
+        "k": "fault-node",
+        "width": 362,
+        "theme": "dark",
+        "excess": 0,
+        "height": 96,
+        "failed": true,
+        "tokens": 6
+      },
+      {
+        "k": "fault-ts",
+        "width": 362,
+        "theme": "dark",
+        "excess": 0,
+        "height": 96,
+        "failed": true,
+        "tokens": 8
+      },
+      {
+        "k": "fault-ps",
+        "width": 362,
+        "theme": "dark",
+        "excess": 0,
+        "height": 117,
+        "failed": true,
+        "tokens": 6
+      },
+      {
+        "k": "fault-sql",
+        "width": 362,
+        "theme": "dark",
+        "excess": 0,
+        "height": 96,
+        "failed": true,
+        "tokens": 3
+      },
+      {
+        "k": "line-window",
+        "width": 362,
+        "theme": "dark",
+        "excess": 0,
+        "height": 199,
+        "failed": true
+      },
+      {
+        "k": "line-unknown",
+        "width": 362,
+        "theme": "dark",
+        "excess": 0,
+        "height": 136,
+        "failed": true
+      },
+      {
+        "k": "line-empty",
+        "width": 362,
+        "theme": "dark",
+        "excess": 0,
+        "height": 55,
+        "failed": true
+      },
+      {
+        "k": "line-diff",
+        "width": 362,
+        "theme": "dark",
+        "excess": 0,
+        "height": 75,
+        "failed": false
+      },
+      {
+        "k": "fault-python",
+        "width": 1024,
+        "theme": "light",
+        "excess": 0,
+        "height": 117,
+        "failed": true,
+        "tokens": 5
+      },
+      {
+        "k": "fault-node",
+        "width": 1024,
+        "theme": "light",
+        "excess": 0,
+        "height": 96,
+        "failed": true,
+        "tokens": 6
+      },
+      {
+        "k": "fault-ts",
+        "width": 1024,
+        "theme": "light",
+        "excess": 0,
+        "height": 96,
+        "failed": true,
+        "tokens": 8
+      },
+      {
+        "k": "fault-ps",
+        "width": 1024,
+        "theme": "light",
+        "excess": 0,
+        "height": 117,
+        "failed": true,
+        "tokens": 6
+      },
+      {
+        "k": "fault-sql",
+        "width": 1024,
+        "theme": "light",
+        "excess": 0,
+        "height": 96,
+        "failed": true,
+        "tokens": 3
+      },
+      {
+        "k": "line-window",
+        "width": 1024,
+        "theme": "light",
+        "excess": 0,
+        "height": 199,
+        "failed": true
+      },
+      {
+        "k": "line-unknown",
+        "width": 1024,
+        "theme": "light",
+        "excess": 0,
+        "height": 136,
+        "failed": true
+      },
+      {
+        "k": "line-empty",
+        "width": 1024,
+        "theme": "light",
+        "excess": 0,
+        "height": 55,
+        "failed": true
+      },
+      {
+        "k": "line-diff",
+        "width": 1024,
+        "theme": "light",
+        "excess": 0,
+        "height": 75,
+        "failed": false
+      }
+    ],
+    "browser": "160.0.8195.19"
+  },
+  "motion": {
+    "version": "1.0.56",
+    "rel": "native-5ac7c451f441ab85",
+    "html": "33910b1e33ffbe83243fa44f8e6404a57e4aef05ee4433587ffeb9ee961cc741",
+    "errors": [],
+    "results": [
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 588,
+        "ms": 243
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 736,
+        "ms": 239
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 588,
+        "ms": 252
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 200,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 368,
+        "ms": 259
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 80,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 533,
+        "width": 920,
+        "ms": 264
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 736,
+        "ms": 253
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 588,
+        "ms": 253
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 736,
+        "ms": 254
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 588,
+        "ms": 253
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 200,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 368,
+        "ms": 240
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 80,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 533,
+        "width": 920,
+        "ms": 255
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 736,
+        "ms": 253
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 125,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 588,
+        "ms": 293
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 100,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 736,
+        "ms": 267
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 125,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 588,
+        "ms": 266
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 200,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 368,
+        "ms": 280
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 80,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 533,
+        "width": 920,
+        "ms": 280
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "query",
+        "z": 100,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 736,
+        "ms": 280
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 588,
+        "ms": 268
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 736,
+        "ms": 262
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 588,
+        "ms": 266
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 200,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 368,
+        "ms": 269
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 80,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 920,
+        "ms": 269
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 736,
+        "ms": 260
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 588,
+        "ms": 269
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 736,
+        "ms": 277
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 588,
+        "ms": 258
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 200,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 368,
+        "ms": 284
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 80,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 920,
+        "ms": 429
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 736,
+        "ms": 270
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 125,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 588,
+        "ms": 304
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 100,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 736,
+        "ms": 298
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 125,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 588,
+        "ms": 320
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 200,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 368,
+        "ms": 316
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 80,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 920,
+        "ms": 352
+      },
+      {
+        "theme": "dark",
+        "base": 736,
+        "k": "edit",
+        "z": 100,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 736,
+        "ms": 321
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 695,
+        "width": 307,
+        "ms": 271
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 384,
+        "ms": 237
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 695,
+        "width": 307,
+        "ms": 252
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 200,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 749,
+        "width": 192,
+        "ms": 254
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 80,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 480,
+        "ms": 239
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 384,
+        "ms": 255
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 695,
+        "width": 307,
+        "ms": 253
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 384,
+        "ms": 240
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 695,
+        "width": 307,
+        "ms": 254
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 200,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 749,
+        "width": 192,
+        "ms": 254
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 80,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 480,
+        "ms": 252
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 384,
+        "ms": 254
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 125,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 695,
+        "width": 307,
+        "ms": 293
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 100,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 384,
+        "ms": 281
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 125,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 695,
+        "width": 307,
+        "ms": 279
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 200,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 749,
+        "width": 192,
+        "ms": 279
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 80,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 480,
+        "ms": 281
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "query",
+        "z": 100,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 384,
+        "ms": 280
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 435,
+        "width": 307,
+        "ms": 262
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 384,
+        "ms": 266
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 435,
+        "width": 307,
+        "ms": 267
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 200,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 446,
+        "width": 192,
+        "ms": 251
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 80,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 480,
+        "ms": 253
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 384,
+        "ms": 267
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 435,
+        "width": 307,
+        "ms": 267
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 384,
+        "ms": 257
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 435,
+        "width": 307,
+        "ms": 265
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 200,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 446,
+        "width": 192,
+        "ms": 267
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 80,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 480,
+        "ms": 305
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 384,
+        "ms": 270
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 125,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 435,
+        "width": 307,
+        "ms": 306
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 100,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 384,
+        "ms": 298
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 125,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 435,
+        "width": 307,
+        "ms": 302
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 200,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 446,
+        "width": 192,
+        "ms": 297
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 80,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 480,
+        "ms": 289
+      },
+      {
+        "theme": "dark",
+        "base": 384,
+        "k": "edit",
+        "z": 100,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 384,
+        "ms": 279
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 588,
+        "ms": 256
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 736,
+        "ms": 254
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 588,
+        "ms": 254
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 200,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 368,
+        "ms": 240
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 80,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 533,
+        "width": 920,
+        "ms": 256
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 736,
+        "ms": 263
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 588,
+        "ms": 267
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 736,
+        "ms": 268
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 588,
+        "ms": 259
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 200,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 368,
+        "ms": 261
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 80,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 533,
+        "width": 920,
+        "ms": 239
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 736,
+        "ms": 254
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 125,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 588,
+        "ms": 293
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 100,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 736,
+        "ms": 294
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 125,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 588,
+        "ms": 293
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 200,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 368,
+        "ms": 294
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 80,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 533,
+        "width": 920,
+        "ms": 279
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "query",
+        "z": 100,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 574,
+        "width": 736,
+        "ms": 281
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 588,
+        "ms": 267
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 736,
+        "ms": 250
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 588,
+        "ms": 266
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 200,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 368,
+        "ms": 266
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 80,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 920,
+        "ms": 253
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 736,
+        "ms": 277
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 588,
+        "ms": 242
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 736,
+        "ms": 268
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 588,
+        "ms": 268
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 200,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 368,
+        "ms": 265
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 80,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 920,
+        "ms": 266
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 736,
+        "ms": 267
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 125,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 588,
+        "ms": 282
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 100,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 736,
+        "ms": 280
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 125,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 588,
+        "ms": 295
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 200,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 368,
+        "ms": 278
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 80,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 920,
+        "ms": 292
+      },
+      {
+        "theme": "light",
+        "base": 736,
+        "k": "edit",
+        "z": 100,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 736,
+        "ms": 282
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 695,
+        "width": 307,
+        "ms": 257
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 384,
+        "ms": 253
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 695,
+        "width": 307,
+        "ms": 240
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 200,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 749,
+        "width": 192,
+        "ms": 254
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 80,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 480,
+        "ms": 253
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 384,
+        "ms": 240
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 695,
+        "width": 307,
+        "ms": 253
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 384,
+        "ms": 255
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 695,
+        "width": 307,
+        "ms": 255
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 200,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 749,
+        "width": 192,
+        "ms": 251
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 80,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 480,
+        "ms": 253
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 384,
+        "ms": 256
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 125,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 695,
+        "width": 307,
+        "ms": 296
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 100,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 384,
+        "ms": 275
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 125,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 695,
+        "width": 307,
+        "ms": 281
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 200,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 749,
+        "width": 192,
+        "ms": 279
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 80,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 480,
+        "ms": 285
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "query",
+        "z": 100,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 676,
+        "width": 384,
+        "ms": 276
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 435,
+        "width": 307,
+        "ms": 248
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 384,
+        "ms": 272
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 435,
+        "width": 307,
+        "ms": 260
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 200,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 446,
+        "width": 192,
+        "ms": 253
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 80,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 480,
+        "ms": 254
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 384,
+        "ms": 254
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 435,
+        "width": 307,
+        "ms": 266
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 384,
+        "ms": 253
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 125,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 435,
+        "width": 307,
+        "ms": 241
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 200,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 446,
+        "width": 192,
+        "ms": 254
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 80,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 480,
+        "ms": 267
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 100,
+        "burst": false,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 384,
+        "ms": 254
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 125,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 435,
+        "width": 307,
+        "ms": 292
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 100,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 384,
+        "ms": 268
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 125,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 435,
+        "width": 307,
+        "ms": 292
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 200,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 446,
+        "width": 192,
+        "ms": 282
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 80,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 480,
+        "ms": 293
+      },
+      {
+        "theme": "light",
+        "base": 384,
+        "k": "edit",
+        "z": 100,
+        "burst": true,
+        "focus": true,
+        "ok": true,
+        "height": 407,
+        "width": 384,
+        "ms": 280
+      }
+    ],
+    "browser": "160.0.8195.19"
+  },
+  "reopen": {
+    "version": "1.0.56",
+    "rel": "native-5ac7c451f441ab85",
+    "sha256": "33910b1e33ffbe83243fa44f8e6404a57e4aef05ee4433587ffeb9ee961cc741",
+    "mode": "full",
+    "errors": [],
+    "observations": [
+      {
+        "key": "powershell",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              404,
+              168,
+              149,
+              130,
+              1,
+              1,
+              404
+            ]
+          }
+        ],
+        "sizes": []
+      },
+      {
+        "key": "trailing-5",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              367,
+              131,
+              93,
+              93,
+              0,
+              0,
+              404
+            ]
+          },
+          {
+            "i": 1,
+            "v": [
+              367,
+              131,
+              93,
+              93,
+              0,
+              0,
+              367
+            ]
+          }
+        ],
+        "sizes": [
+          367
+        ]
+      },
+      {
+        "key": "trailing-6",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              385,
+              149,
+              112,
+              112,
+              0,
+              0,
+              367
+            ]
+          },
+          {
+            "i": 1,
+            "v": [
+              385,
+              149,
+              112,
+              112,
+              0,
+              0,
+              385
+            ]
+          }
+        ],
+        "sizes": [
+          385
+        ]
+      },
+      {
+        "key": "trailing-7",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              404,
+              168,
+              130,
+              130,
+              0,
+              0,
+              385
+            ]
+          },
+          {
+            "i": 1,
+            "v": [
+              404,
+              168,
+              130,
+              130,
+              0,
+              0,
+              404
+            ]
+          }
+        ],
+        "sizes": [
+          404
+        ]
+      },
+      {
+        "key": "trailing-8",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              404,
+              168,
+              149,
+              130,
+              1,
+              1,
+              404
+            ]
+          }
+        ],
+        "sizes": []
+      },
+      {
+        "key": "trailing-9",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              404,
+              168,
+              167,
+              130,
+              1,
+              1,
+              404
+            ]
+          }
+        ],
+        "sizes": []
+      },
+      {
+        "key": "plain-lines",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              404,
+              168,
+              149,
+              130,
+              1,
+              1,
+              404
+            ]
+          }
+        ],
+        "sizes": []
+      },
+      {
+        "key": "short",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              292,
+              56,
+              19,
+              19,
+              0,
+              0,
+              404
+            ]
+          },
+          {
+            "i": 1,
+            "v": [
+              292,
+              56,
+              19,
+              19,
+              0,
+              0,
+              292
+            ]
+          }
+        ],
+        "sizes": [
+          292
+        ]
+      },
+      {
+        "key": "width-736",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              515,
+              168,
+              149,
+              130,
+              1,
+              1,
+              292
+            ]
+          },
+          {
+            "i": 1,
+            "v": [
+              515,
+              168,
+              149,
+              130,
+              1,
+              1,
+              515
+            ]
+          }
+        ],
+        "sizes": [
+          515
+        ]
+      },
+      {
+        "key": "width-340",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              515,
+              168,
+              149,
+              130,
+              1,
+              1,
+              515
+            ]
+          }
+        ],
+        "sizes": []
+      },
+      {
+        "key": "width-512",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              515,
+              168,
+              149,
+              130,
+              1,
+              1,
+              515
+            ]
+          }
+        ],
+        "sizes": []
+      },
+      {
+        "key": "width-940",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              515,
+              168,
+              149,
+              130,
+              1,
+              1,
+              515
+            ]
+          }
+        ],
+        "sizes": []
+      },
+      {
+        "key": "blank",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              404,
+              168,
+              223,
+              130,
+              1,
+              1,
+              515
+            ]
+          },
+          {
+            "i": 1,
+            "v": [
+              404,
+              168,
+              223,
+              130,
+              1,
+              1,
+              404
+            ]
+          }
+        ],
+        "sizes": [
+          404
+        ]
+      },
+      {
+        "key": "lf",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              404,
+              168,
+              205,
+              130,
+              1,
+              1,
+              404
+            ]
+          }
+        ],
+        "sizes": []
+      },
+      {
+        "key": "wrap",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              404,
+              168,
+              149,
+              130,
+              1,
+              1,
+              404
+            ]
+          }
+        ],
+        "sizes": []
+      },
+      {
+        "key": "tab",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              404,
+              168,
+              353,
+              130,
+              1,
+              1,
+              404
+            ]
+          }
+        ],
+        "sizes": []
+      },
+      {
+        "key": "wide",
+        "stable": true,
+        "rows": [
+          {
+            "i": 0,
+            "v": [
+              404,
+              168,
+              167,
+              130,
+              1,
+              1,
+              404
+            ]
+          }
+        ],
+        "sizes": []
+      }
+    ],
+    "browser": "160.0.8195.19",
+    "frameRace": {
+      "stale": [],
+      "parentDelta": 37,
+      "heightDelta": 0,
+      "contentDelta": 0,
+      "hostResize": []
+    },
+    "actions": [
+      {
+        "width": 736,
+        "Код": {
+          "open": {
+            "from": 298,
+            "to": 540,
+            "hostChanges": 1,
+            "textSha": "e3f46b14d2175ad1d9cef6c80de7eb6fcf264d91e5c76eaa4bc5423b787b830a"
+          },
+          "close": {
+            "from": 540,
+            "to": 298,
+            "hostChanges": 1,
+            "textSha": "e3f46b14d2175ad1d9cef6c80de7eb6fcf264d91e5c76eaa4bc5423b787b830a"
+          }
+        },
+        "Вывод": {
+          "open": {
+            "from": 168,
+            "to": 187,
+            "hostChanges": 1,
+            "textSha": "b58e0098bbf7a7b18fc4633776c56395897f139c16592c413f5dc26c432f390e"
+          },
+          "close": {
+            "from": 187,
+            "to": 168,
+            "hostChanges": 1,
+            "textSha": "b58e0098bbf7a7b18fc4633776c56395897f139c16592c413f5dc26c432f390e"
+          }
+        }
+      },
+      {
+        "width": 340,
+        "Код": {
+          "open": {
+            "from": 298,
+            "to": 577,
+            "hostChanges": 1,
+            "textSha": "e3f46b14d2175ad1d9cef6c80de7eb6fcf264d91e5c76eaa4bc5423b787b830a"
+          },
+          "close": {
+            "from": 577,
+            "to": 298,
+            "hostChanges": 1,
+            "textSha": "e3f46b14d2175ad1d9cef6c80de7eb6fcf264d91e5c76eaa4bc5423b787b830a"
+          }
+        },
+        "Вывод": {
+          "open": {
+            "from": 168,
+            "to": 187,
+            "hostChanges": 1,
+            "textSha": "969013930990e6a5ccae60fad1aca20b8e78cfd0b7dfd6648e4c01215b851917"
+          },
+          "close": {
+            "from": 187,
+            "to": 168,
+            "hostChanges": 1,
+            "textSha": "969013930990e6a5ccae60fad1aca20b8e78cfd0b7dfd6648e4c01215b851917"
+          }
+        }
+      },
+      {
+        "width": 512,
+        "Код": {
+          "open": {
+            "from": 298,
+            "to": 577,
+            "hostChanges": 1,
+            "textSha": "e3f46b14d2175ad1d9cef6c80de7eb6fcf264d91e5c76eaa4bc5423b787b830a"
+          },
+          "close": {
+            "from": 577,
+            "to": 298,
+            "hostChanges": 1,
+            "textSha": "e3f46b14d2175ad1d9cef6c80de7eb6fcf264d91e5c76eaa4bc5423b787b830a"
+          }
+        },
+        "Вывод": {
+          "open": {
+            "from": 168,
+            "to": 187,
+            "hostChanges": 1,
+            "textSha": "5785a1051ca6db192495165ed6a0cbce8e54b49381ce6a4b3a420488314fc54f"
+          },
+          "close": {
+            "from": 187,
+            "to": 168,
+            "hostChanges": 1,
+            "textSha": "5785a1051ca6db192495165ed6a0cbce8e54b49381ce6a4b3a420488314fc54f"
+          }
+        }
+      },
+      {
+        "width": 940,
+        "Код": {
+          "open": {
+            "from": 298,
+            "to": 540,
+            "hostChanges": 1,
+            "textSha": "e3f46b14d2175ad1d9cef6c80de7eb6fcf264d91e5c76eaa4bc5423b787b830a"
+          },
+          "close": {
+            "from": 540,
+            "to": 298,
+            "hostChanges": 1,
+            "textSha": "e3f46b14d2175ad1d9cef6c80de7eb6fcf264d91e5c76eaa4bc5423b787b830a"
+          }
+        },
+        "Вывод": {
+          "open": {
+            "from": 168,
+            "to": 187,
+            "hostChanges": 1,
+            "textSha": "5d55d236247270527a003f1fa5cd74bf3e12ce4dd27acf2eb78b563f61551ba8"
+          },
+          "close": {
+            "from": 187,
+            "to": 168,
+            "hostChanges": 1,
+            "textSha": "5d55d236247270527a003f1fa5cd74bf3e12ce4dd27acf2eb78b563f61551ba8"
+          }
+        }
+      }
+    ],
+    "parked": {
+      "initial": 2,
+      "after": 2,
+      "sizes": []
+    },
+    "idle": {
+      "frames": 60,
+      "sizeChanges": 0
+    }
+  }
+}
