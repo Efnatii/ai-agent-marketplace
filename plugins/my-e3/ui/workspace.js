@@ -41,8 +41,17 @@ function showFunction(k){
  if(r?.requires_history)detail+=btn('Почему нужна история','historyProof',k);
  if(r?.implicit_initial?.length)detail+=note('Недостающие начальные условия · '+r.implicit_initial.join(', '),true);
  if(r)detail+=linkTable(r)+rows('Что проверить',uniq([...r.reasons,...r.execution_open]),n=>div(esc(problemLabels[n]||n),'evrow'));
- side(k,heading(q.title,3)+detail+split('Основания',(q.refs||[]).map(x=>chip(x,'basis',x)).join(''))+
-      (D.logic?.[k]?btn('По центру','centerFn',k,'on')+fnLinks(k):'')+raw(q,'Исходная запись'))
+ const ref=(q.refs||[]).map(x=>chip(x,'basis',x)).join('');
+ const actions=D.logic?.[k]?(existsTab('flow')?btn('Связи','centerFn',k):'')+fnLinks(k):'';
+ side(k,div(esc(q.title||r?.title||k),'objectName')+(actions?div(actions,'actionLinks'):'')+detail+split('Основания',ref)+raw(q,'Исходная запись'));
+ if(tab==='progress'&&['all','gaps'].includes(sel.progress)){
+  const hit=$s('#work tr[data-a=showFn]').find(n=>n.dataset.k===k);
+  if(!hit)return;
+  const dest='#progress/'+sel.progress+'/'+encodeURIComponent(k);
+  $('detail').dataset.functionAddress=dest;
+  hit.setAttribute('aria-current','true');hit.scrollIntoView({block:'nearest',inline:'nearest'});
+  try{history.replaceState(null,'',dest)}catch{}
+ }
 }
 function workspaceAction(t,k){
  if(t==='boundDetail'){boundDetail(+k);return true}
@@ -419,7 +428,11 @@ async function render(){
      tab==='control'&&$('sl_signal')&&$('sl_seq')?'#control/'+sel.control+'/'+encodeURIComponent(opts.signal+'~'+opts.seq+(opts.occurrence?'~'+opts.occurrence.slug:'')):
     '#'+tab+(mode?'/'+mode:'')+(zone?'/'+encodeURIComponent(zone):'');
    if(location.hash!==hash){try{history.replaceState(null,'',hash)}catch{}}
-   if(tab==='findings'&&opts.issueLink){
+   if(tab==='progress'&&opts.functionLink){
+     const k=opts.functionLink;delete opts.functionLink;
+     if($s('#work tr[data-a=showFn]').some(n=>n.dataset.k===k))showFunction(k);
+     else $('status').textContent='Функции нет в этой выборке.'
+   }else if(tab==='findings'&&opts.issueLink){
      const id=opts.issueLink;delete opts.issueLink;
      const i=D.findings.findIndex(x=>x.id===id);
       if(sel.findings==='points'&&D.electrical_observations?.some(x=>pointKey(x)===id))openPoint(id);

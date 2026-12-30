@@ -108,7 +108,9 @@ function emphasis(text,words){
 const criterionUse={condition:'Требуется',diagnostic:'Диагностика'};
 function rememberCriterion(mode,k){
  if(tab!=='catalogue')return;
- const path='#catalogue/'+mode+'/'+encodeURIComponent(k);
+ const path=mode==='criteria'&&sel.catalogue==='matrix'?
+  '#catalogue/matrix/'+encodeURIComponent(opts.grade||'all')+'/'+encodeURIComponent(k):
+  '#catalogue/'+mode+'/'+encodeURIComponent(k);
  const selected=[...$('work').querySelectorAll('tr[data-k],.resultCell[data-k]')].find(x=>x.dataset.k===k);
  if(selected){selected.setAttribute('aria-current','true');selected.scrollIntoView({block:'nearest',inline:'nearest'})}
  $('detail').dataset.criterion=path;
@@ -465,6 +467,10 @@ function progressBoard(){
  const top=stats([['Всего функций',all.length],['Проверка выхода',all.filter(x=>Object.keys(x.checks).length).length],['Уровни 0 и 1',all.filter(x=>Object.keys(x.checks).length===2).length],['Действие и стыки',all.filter(x=>x.model_observed).length],['Принято',all.filter(x=>x.approved).length]]);
  if(p==='modules')return sheet(top+page(summary.filter(x=>match(x)),['Модуль','Назначение','Всего','Проверка выхода','Уровни 0 и 1','Стыки¹','Действие и стыки'],x=>tr([mono(x.module),str(x.title),num(x.total),num(x.direct),num(x.both),x.has_joins?mono(pctx(x.joins,x.has_joins)):sub('—'),pill(pctx(x.model_observed,x.total),x.total&&x.model_observed===x.total?'good':'plain')],'filterModule',x.module)),'¹ Показано, у скольких функций проверены все стыки. В знаменателе учтены только функции со стыками. Приёмка оборудования учитывается отдельно.');
  const list=all.filter(x=>(p==='all'||!x.model_observed)&&(byModule==='*'||x.module===byModule)&&match([x.signal,x.title,x.module,D.logic?.[x.signal]?.expr,x.refs,uniq([...x.reasons,...x.execution_open]).map(n=>problemLabels[n]||n)]));
+ if(opts.functionLink){
+  const index=list.findIndex(x=>x.signal===opts.functionLink);
+  if(index>=0)pg=Math.floor(index/90)
+ }
  function functionStatusRow(x){
    const signal='<span class="mono fnName">'+esc(x.signal)+'</span><br>'+sub(x.module);
    const expr=D.logic?.[x.signal]?.expr;
@@ -476,7 +482,7 @@ function progressBoard(){
    const note=x.model_observed?pill('Проверено','good')+(pending.length?'<br>'+issues(pending):''):issues(pending);
    return tr([signal,rule,levels,x.joins.length?pctx(x.demonstrated.length,x.joins.length):sub('—'),note,issues(execution)],'showFn',x.signal)
  }
- sheet(top+page(list,['Функция','Назначение и условие','Уровни','Стыки','В модели','Проверить исполнение'],functionStatusRow),'Выберите функцию. В карточке показаны разрешение, отмена и основания.')
+ sheet(top+page(list,['Функция','Назначение и условие','Уровни','Стыки','В модели','Проверить исполнение'],functionStatusRow),'Выберите функцию. Справа откроются условия команды и основания.')
 }
 function joinsBoard(){
  const all=D.joins||[],current=opts.joinPick||'*';

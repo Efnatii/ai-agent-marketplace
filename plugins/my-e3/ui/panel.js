@@ -11,7 +11,7 @@ const ic=i=>'<svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="n
 const a=(type,key)=>' data-a="'+esc(type)+'" data-k="'+esc(key)+'" ',btn=(label,t,k,c='',title='')=>'<button '+a(t,k)+'class="'+c+'" title="'+esc(title||label)+'">'+esc(label)+'</button>',chip=(label,t,k=label)=>btn(label,t,k,'chip');
 const pill=(x,c='plain')=>'<span class="pill '+c+'">'+esc(x)+'</span>',test=(b,x='Да',y='Нет')=>b==null?pill('Нет данных'):b?pill('✓ '+x,'good'):pill('× '+y,'bad');
 const div=(str,c='pad')=>'<div class="'+c+'">'+str+'</div>',heading=(t,k=2)=>'<h'+k+'>'+esc(t)+'</h'+k+'>',mono=x=>'<span class="mono">'+esc(x)+'</span>',sub=x=>'<small>'+esc(x)+'</small>',note=(x,warn=false)=>div(esc(x),'note'+(warn?' warn':''));
-const format=(o)=>'<dl>'+Object.entries(o).map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>',split=(t,h)=>heading(t,3)+h,stats=items=>div(items.map(([t,v,c])=>'<div>'+sub(t)+'<b class="'+(c||'')+'">'+esc(v)+'</b></div>').join(''),'bigvals');
+const format=(o)=>'<dl>'+Object.entries(o).map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>',split=(t,h)=>h?heading(t,3)+h:'',stats=items=>div(items.map(([t,v,c])=>'<div>'+sub(t)+'<b class="'+(c||'')+'">'+esc(v)+'</b></div>').join(''),'bigvals');
 const table=(hd,rs,cls='')=>div('<table><thead><tr>'+hd.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+(rs.length?rs.join(''):'<tr><td colspan="'+hd.length+'">Нет строк по этому условию</td></tr>')+'</tbody></table>','wide '+cls);
 const tr=(cells,t,k)=>'<tr '+(t?a(t,k):'')+'>'+cells.map(z=>'<td>'+z+'</td>').join('')+'</tr>', val=(x,n=2)=>'<span class="num">'+num(x,n)+'</span>',str=x=>esc(x??'—'),sep=' <span class="muted">·</span> ';
 function page(all,heads,fn,lim=90){
@@ -27,6 +27,13 @@ function setbar(s){
 }
 function clearCriterion(){
  const d=$('detail');
+ if(d.dataset.functionAddress){
+  $('work').querySelectorAll('tr[aria-current]').forEach(n=>n.removeAttribute('aria-current'));
+  if(d.dataset.functionAddress===location.hash){
+   try{history.replaceState(null,'','#progress/'+sel.progress)}catch{}
+  }
+  delete d.dataset.functionAddress
+ }
  if(d.dataset.criterion)$('work').querySelectorAll('tr[aria-current],.resultCell[aria-current]').forEach(v=>v.removeAttribute('aria-current'));
  if(d.dataset.criterion&&d.dataset.criterion===location.hash&&tab==='catalogue'){
    const home='#catalogue/'+sel.catalogue+(sel.catalogue==='matrix'&&opts.grade&&opts.grade!=='all'?'/'+encodeURIComponent(opts.grade):'');
@@ -947,6 +954,10 @@ async function init(){
      sel.balance=mode;opts.acCase=zone||'all'
    }
    if(name==='progress'&&['modules','all','gaps','storage','pairs','support','response','terms'].includes(mode)){
+     if(!first)hide();
+     if(['all','gaps'].includes(mode)&&zone&&Object.hasOwn(rowsByKey,zone)){
+      opts.focusModule='*';opts.functionLink=zone
+     }else delete opts.functionLink;
      sel.progress=mode;if(mode==='response')opts.probeCase=zone
      if(mode==='terms')opts.embeddedSignal=zone||'*'
    }
@@ -977,7 +988,14 @@ async function init(){
    if(name==='catalogue'&&['criteria','basis','scope','tests','matrix','other'].includes(mode)){
      if(!first)hide();
      if(['criteria','basis','tests'].includes(mode)&&zone)opts.criterionLink={mode,key:zone};
-     if(mode==='matrix')opts.grade=Object.keys(statusKey).concat(['concurrent','audit_only']).includes(zone)?zone:'all';
+     if(mode==='matrix'){
+      const allowed=['all',...Object.keys(statusKey),'concurrent','audit_only'];
+      opts.grade=allowed.includes(zone)?zone:'all';
+      if(encoded&&location.hash.split('/')[3]){
+       let id='';try{id=decodeURIComponent(location.hash.split('/')[3])}catch{}
+       if(M.criteria.some(c=>c.id===id))opts.criterionLink={mode:'criteria',key:id}
+      }
+     }
      if(mode!=='matrix'||M.criteria.length&&hasSection('contract_results'))sel.catalogue=mode;
      if(mode==='scope'){
        opts.scopeFilter='gap';

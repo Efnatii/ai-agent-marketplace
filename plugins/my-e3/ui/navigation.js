@@ -179,9 +179,14 @@ function directoryRows(){
 function openLocated(where,key){
  leaveDirectory(false);hide();rememberMeasurement(null);
  if(where==='function'&&Object.hasOwn(D.logic||{},key)){
+  if(existsTab('progress')&&Object.hasOwn(rowsByKey,key)){
+   opts.functionLink=key;opts.focusModule='*';return jump('progress','all')
+  }
   chosen=opts.center=key;return jump('flow')
  }
- opts.criterionLink={mode:where,key};jump('catalogue',where)
+ opts.criterionLink={mode:where,key};
+ if(where==='criteria'&&M.criteria.length&&hasSection('contract_results')){opts.grade='all';return jump('catalogue','matrix')}
+ jump('catalogue',where)
 }
 function allBoards(){
  if(!$('directory').hidden)return leaveDirectory();
@@ -223,7 +228,7 @@ function side(name,html){
   node.remove()
  }
  for(const h of $s('h3',body)){
-  if(!h.nextSibling||h.nextSibling.nodeName==='H3'||h.textContent==='')h.remove()
+  if(!h.textContent.trim())h.remove()
  }
  if(body.textContent.trim()||body.querySelector('svg,canvas,img'))sheets.unshift(['Свойства',body.innerHTML]);
  if(sources.length)sheets.push(['Данные',sources.join('')]);
