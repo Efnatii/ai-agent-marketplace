@@ -1,5 +1,11 @@
 # Native и Code Mode для Windows
 
+**В 1.0.57 выполненную программу можно править по ссылке из Code Mode.** Для изменённой строки укажите ожидаемый старый текст. Если изменилась только цена, передайте новое значение в `rerun`. Для проверки страницы Native ищет установленный Playwright и передаёт параметры среды запуска.
+
+[Установка и откат](../../plugins/native-code-mode/README.md) · [Примеры правок](../../plugins/native-code-mode/skills/native-execution/references/edits.md) · [58 типов ошибок](../../plugins/native-code-mode/skills/native-optimize/references/techniques.md) · [Проверки 1.0.57](verification-1.0.57.md) · [Изменения](../../tests/native-code-mode/kit/docs/release-1.0.57.md)
+
+## 1.0.56 · Отступы в коде
+
 **В 1.0.56 отступ в диагностике и сравнении кода занимает четыре колонки.** Номер строки и знак изменения отделены от содержимого. Для правки, которая затрагивает только отступы, остаётся видна сама разница. Исполняемый и сохранённый исходники не переписываются.
 
 [Установка и откат](../../plugins/native-code-mode/README.md) · [Что изменилось](../../tests/native-code-mode/kit/docs/release-1.0.56.md) · [Проверки 1.0.56](verification-1.0.56.md) · [Команды](../../tests/native-code-mode/kit/docs/commands.md)

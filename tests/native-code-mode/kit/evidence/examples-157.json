@@ -1,0 +1,412 @@
+[
+  {
+    "id": "SRC01",
+    "bad": "const s=load(\"program\").replace(\"a\",\"b\");await tools.mcp__native_js__js({code:s})",
+    "good": "const t=load(\"description\").replace(\"a\",\"b\");await tools.mcp__native_js__js({title:t,edit:{ref:\"a\",changes:[{start:1,text:\"b\"}]}})"
+  },
+  {
+    "id": "SRC02",
+    "bad": "const r=await tools.mcp__native_js__js({op:\"object.read\",inputs:{ref:\"fixed\"}});await tools.mcp__native_js__js({code:\"print(\"+r.structuredContent.value+\")\"})",
+    "good": "const r=await tools.mcp__native_js__js({op:\"object.read\",inputs:{ref:\"fixed\"}});if(r.isError)throw Error(\"MCP\");await tools.mcp__native_js__js({code:\"print(native_values)\",inputs:{x:r.structuredContent.value}})"
+  },
+  {
+    "id": "SRC03",
+    "bad": "await tools.mcp__native_js__js({language:\"python\",code:\"print(\\\"A\\\")\\n# long source without user data\\n# long source without user data\\n# long source without user data\\n# long source without user data\\n\"});await tools.mcp__native_js__js({language:\"python\",code:\"print(\\\"A\\\")\\n# long source without user data\\n# long source without user data\\n# long source without user data\\n# long source without user data\\n\"})",
+    "good": "await tools.mcp__native_js__js({language:\"python\",code:\"print(\\\"A\\\")\\n# long source without user data\\n# long source without user data\\n# long source without user data\\n# long source without user data\\n\",code_ref:\"v1\"});await tools.mcp__native_js__js({edit:{ref:\"v1\",action:\"rerun\"}})"
+  },
+  {
+    "id": "SRC04",
+    "bad": "await tools.mcp__native_js__js({code:'await fs.writeFile(\"test.py\",script)'});await tools.mcp__native_js__js({script_path:\"test.py\"})",
+    "good": "await tools.mcp__native_js__js({code:\"print(7)\",language:\"python\",save_source:\"test.py\"})"
+  },
+  {
+    "id": "SRC05",
+    "bad": "await tools.mcp__native_js__js({code:\"x\",edit:{ref:\"r\"}})",
+    "good": "await tools.mcp__native_js__js({edit:{ref:\"r\",changes:[{start:1,text:\"x\"}]}})"
+  },
+  {
+    "id": "SRC06",
+    "bad": "await tools.mcp__native_js__js({edit:{ref:r.structuredContent.job_id,action:\"show\"}})",
+    "good": "await tools.mcp__native_js__js({edit:{ref:r.structuredContent.source_revision.ref,action:\"show\"}})"
+  },
+  {
+    "id": "SRC07",
+    "bad": "await tools.mcp__native_js__js({code_ref:\"b\",edit:{ref:\"a\",changes:z}});await tools.mcp__native_js__js({edit:{ref:\"b\",action:\"rerun\"}})",
+    "good": "await tools.mcp__native_js__js({code_ref:\"b\",edit:{ref:\"a\",changes:z,run:false}});await tools.mcp__native_js__js({edit:{ref:\"b\",action:\"rerun\"}})"
+  },
+  {
+    "id": "SRC08",
+    "bad": "await tools.mcp__native_js__js({edit:{ref:\"a\",changes:z}});await tools.mcp__native_js__js({edit:{ref:\"a\",changes:t}})",
+    "good": "await tools.mcp__native_js__js({edit:{ref:\"a\",changes:z}});await tools.mcp__native_js__js({edit:{ref:\"a\",action:\"fork\",changes:t}})"
+  },
+  {
+    "id": "SRC09",
+    "bad": "await tools.mcp__native_js__js({language:\"python\",code:\"print(\\\"A\\\")\\n# long source without user data\\n# long source without user data\\n# long source without user data\\n# long source without user data\\n\"});await tools.mcp__native_js__js({language:\"python\",code:\"print(\\\"A\\\")\\n# long source without user data\\n# long source without user data\\n# long source without user data\\n# long source without user data\\n\",save_source:true})",
+    "good": "await tools.mcp__native_js__js({language:\"python\",code:\"print(\\\"A\\\")\\n# long source without user data\\n# long source without user data\\n# long source without user data\\n# long source without user data\\n\"});await tools.mcp__native_js__js({edit:{ref:\"v\",action:\"export\"},save_source:true})"
+  },
+  {
+    "id": "SRC10",
+    "bad": "await tools.mcp__native_js__js({edit:{ref:x,changes:[{start:0,text:\"x\"}]}})",
+    "good": "await tools.mcp__native_js__js({edit:{ref:x,changes:[{start:1,end:0,text:\"x\"}]}})"
+  },
+  {
+    "id": "SRC11",
+    "bad": "await tools.mcp__native_js__js({edit:{ref:x,changes:[{start:2,end:5,text:null},{start:4,text:\"x\"}]}})",
+    "good": "await tools.mcp__native_js__js({edit:{ref:x,changes:[{start:2,end:3,text:null},{start:4,text:\"x\"}]}})"
+  },
+  {
+    "id": "SRC12",
+    "bad": "await tools.mcp__native_js__js({code:\"x\",code_ref:\"alpha\"});await tools.mcp__native_js__js({code:\"y\",code_ref:\"alpha\"})",
+    "good": "await tools.mcp__native_js__js({code:\"x\",code_ref:\"alpha\"});await tools.mcp__native_js__js({code:\"y\",code_ref:\"beta\"})"
+  },
+  {
+    "id": "ENV01",
+    "bad": "await tools.mcp__native_js__js({code:'spawn(\"python\",[\"-c\",src])'})",
+    "good": "await tools.mcp__native_js__js({code:'spawn(\"git\",[\"status\"],{shell:false})'})"
+  },
+  {
+    "id": "ENV02",
+    "bad": "await tools.mcp__native_js__js({code:'exec(\"git show \"+path)'})",
+    "good": "await tools.mcp__native_js__js({code:'execFile(\"git\",[\"show\",path])'})"
+  },
+  {
+    "id": "ENV03",
+    "bad": "await tools.mcp__native_js__js({language:\"bun\",code:\"const n: number = 3\"})",
+    "good": "await tools.mcp__native_js__js({language:\"bun\",source_type:\"typescript\",code:\"const n: number = 3\"})"
+  },
+  {
+    "id": "ENV04",
+    "bad": "await tools.mcp__native_js__js({language:\"node\",script_path:\"a.ps1\"})",
+    "good": "await tools.mcp__native_js__js({language:\"powershell\",script_path:\"a.ps1\"})"
+  },
+  {
+    "id": "ENV05",
+    "bad": "await tools.mcp__native_js__js({language:\"node\",code:\"console.log(process.argv)\"})",
+    "good": "await tools.mcp__native_js__js({language:\"node\",mode:\"isolated\",code:\"console.log(process.argv)\"})"
+  },
+  {
+    "id": "ENV06",
+    "bad": "await tools.mcp__native_js__js({mode:\"isolated\",inputs:{x:1},code:\"x\"})",
+    "good": "await tools.mcp__native_js__js({mode:\"isolated\",args:[\"x\"],code:\"console.log(process.argv[1])\"})"
+  },
+  {
+    "id": "ENV07",
+    "bad": "await tools.mcp__native_js__js({project:true,edit:{ref:x,action:\"rerun\"}})",
+    "good": "await tools.mcp__native_js__js({edit:{ref:x,action:\"rerun\"}})"
+  },
+  {
+    "id": "ENV08",
+    "bad": "const a=await flow.choose(\"analyze\");await tools.mcp__native_js__js({language:a.selection.language,code:\"x\"})",
+    "good": "const a=await flow.choose(\"analyze\");await tools.mcp__native_js__js({...a.selection.launch,code:\"x\"})"
+  },
+  {
+    "id": "ENV09",
+    "bad": "const r=await tools.mcp__native_js__js({op:\"object.read\",inputs:{ref:\"fixed\"}});eval(r.structuredContent.selection.usage)",
+    "good": "const r=await tools.mcp__native_js__js({op:\"object.read\",inputs:{ref:\"fixed\"}});if(r.isError)throw Error(\"MCP\");text(r.structuredContent.selection.usage)"
+  },
+  {
+    "id": "ENV10",
+    "bad": "const a=await flow.choose(\"analyze\");await tools.mcp__native_js__js({...a.proposal,code:\"x\"})",
+    "good": "const a=await flow.choose(\"analyze\");await tools.mcp__native_js__js({...a.selection.launch,code:\"x\"})"
+  },
+  {
+    "id": "ENV11",
+    "bad": "await tools.exec_command({cmd:\"python -c pass\"})",
+    "good": "await tools.mcp__native_js__js({language:\"python\",code:\"pass\"})"
+  },
+  {
+    "id": "ENV12",
+    "bad": "await tools.mcp__native_js__js({script_path:\"install.py\",args:[\"--force-reinstall\",\"foo\"]})",
+    "good": "await tools.mcp__native_js__js({script_path:\"manager.py\",args:[\"status\",\"foo\"]})"
+  },
+  {
+    "id": "ENV13",
+    "bad": "await tools.mcp__native_js__js({op:\"catalog\",inputs:{manager:true},args:[\"add\",\"foo\"]})",
+    "good": "await tools.mcp__native_js__js({op:\"catalog\",inputs:{manager:true,query:\"foo\"}})"
+  },
+  {
+    "id": "JOB01",
+    "bad": "await tools.mcp__native_js__js({code:\"x\",wait_ms:15000})",
+    "good": "await tools.mcp__native_js__js({code:\"x\",yield_after_ms:15000})"
+  },
+  {
+    "id": "JOB02",
+    "bad": "await tools.mcp__native_js__js({job_id:k,wait_ms:18000})",
+    "good": "await tools.mcp__native_js__js({job_id:k,wait_total_ms:18000})"
+  },
+  {
+    "id": "JOB03",
+    "bad": "while(active){await tools.mcp__native_js__js({job_id:k,wait_ms:0})}",
+    "good": "await tools.mcp__native_js__js({job_id:k,wait_ms:0})"
+  },
+  {
+    "id": "JOB04",
+    "bad": "const r=await tools.mcp__native_js__js({job_ids:group});text(r.structuredContent.stdout)",
+    "good": "const r=await tools.mcp__native_js__js({job_id:k});if(r.isError)throw Error();text(r.structuredContent.stdout)"
+  },
+  {
+    "id": "JOB05",
+    "bad": "try{await tools.mcp__native_js__js({code:\"save()\"})}catch(e){await tools.mcp__native_js__js({code:\"save()\"})}",
+    "good": "try{await tools.mcp__native_js__js({code:\"save()\"})}catch(e){text(e.message)}"
+  },
+  {
+    "id": "JOB06",
+    "bad": "tools.mcp__native_js__js({op:\"table.page\",inputs:{ref:\"r1\",start:0}})",
+    "good": "await tools.mcp__native_js__js({op:\"table.page\",inputs:{ref:\"r1\",start:0}})"
+  },
+  {
+    "id": "JOB07",
+    "bad": "await Promise.all(ids.map(job_id=>tools.mcp__native_js__exec_job({job_id,action:\"cancel\"})))",
+    "good": "await tools.mcp__native_js__exec_job({job_id:k,action:\"cancel\"})"
+  },
+  {
+    "id": "JOB08",
+    "bad": "try{await tools.mcp__native_js__js({op:\"table.page\",inputs:{ref:\"r1\",start:0}})}catch(e){await tools.mcp__native_js__js_reset({})}",
+    "good": "if(approved)await tools.mcp__native_js__js_reset({})"
+  },
+  {
+    "id": "FLOW01",
+    "bad": "await Promise.all([tools.mcp__native_js__js({op:\"table.page\",inputs:{ref:\"r1\",start:0}}),tools.mcp__native_js__js({op:\"table.page\",inputs:{ref:\"r1\",start:10}})])",
+    "good": "await Promise.allSettled([tools.mcp__native_js__js({op:\"table.page\",inputs:{ref:\"r1\",start:0}}),tools.mcp__native_js__js({op:\"table.page\",inputs:{ref:\"r1\",start:10}})]);"
+  },
+  {
+    "id": "FLOW02",
+    "bad": "const rs=await Promise.allSettled([tools.mcp__native_js__js({op:\"table.page\",inputs:{ref:\"r1\",start:0}}),tools.mcp__native_js__js({op:\"table.page\",inputs:{ref:\"r1\",start:10}})]);text(rs.filter(x=>x.status===\"fulfilled\"));",
+    "good": "const rs=await Promise.allSettled([tools.mcp__native_js__js({op:\"table.page\",inputs:{ref:\"r1\",start:0}}),tools.mcp__native_js__js({op:\"table.page\",inputs:{ref:\"r1\",start:10}})]);for(const r of rs)text(r.status===\"rejected\"?r.reason:r.value)"
+  },
+  {
+    "id": "FLOW03",
+    "bad": "await Promise.allSettled(rows.map(x=>tools.mcp__native_js__js(x)))",
+    "good": "await Promise.allSettled(rows.slice(0,4).map(x=>tools.mcp__native_js__js(x)))"
+  },
+  {
+    "id": "FLOW04",
+    "bad": "await Promise.allSettled([tools.mcp__native_js__js({language:\"bun\",code:\"a()\"}),tools.mcp__native_js__js({language:\"bun\",code:\"b()\"})]);",
+    "good": "await Promise.allSettled([tools.mcp__native_js__js({language:\"bun\",code:\"a()\",session_id:\"a\"}),tools.mcp__native_js__js({language:\"bun\",code:\"b()\",session_id:\"b\"})]);"
+  },
+  {
+    "id": "FLOW05",
+    "bad": "await Promise.allSettled([tools.mcp__native_js__js({code:\"a()\",session_id:\"a\",save_source:\"run.js\"}),tools.mcp__native_js__js({code:\"b()\",session_id:\"b\",save_source:\"run.js\"})]);",
+    "good": "await Promise.allSettled([tools.mcp__native_js__js({code:\"a()\",session_id:\"a\",save_source:\"a.js\"}),tools.mcp__native_js__js({code:\"b()\",session_id:\"b\",save_source:\"b.js\"})]);"
+  },
+  {
+    "id": "FLOW06",
+    "bad": "await flow.run({s:{pure:true,version:1,write:true,run:f}},{})",
+    "good": "await flow.run({s:{write:true,run:f}},{})"
+  },
+  {
+    "id": "FLOW07",
+    "bad": "await flow.run({s:{pure:true,run:f}},{})",
+    "good": "await flow.run({s:{pure:true,version:1,run:f}},{})"
+  },
+  {
+    "id": "FLOW08",
+    "bad": "await flow.run({a:{deps:[\"b\"],run:f},b:{deps:[\"a\"],run:g}},{})",
+    "good": "await flow.run({a:{deps:[\"b\"],run:f},b:{run:g}},{})"
+  },
+  {
+    "id": "FLOW09",
+    "bad": "await flow.run({a:{deps:[\"b\"],run:f}},{})",
+    "good": "await flow.run({b:g,a:{deps:[\"b\"],run:f}},{})"
+  },
+  {
+    "id": "FLOW10",
+    "bad": "await tools.mcp__native_js__js({op:\"help\",inputs:{query:\"abc\"}});await tools.mcp__native_js__js({op:\"help\",inputs:{query:\"abc\"}})",
+    "good": "await tools.mcp__native_js__js({op:\"help\",inputs:{query:\"abc\"}});await tools.mcp__native_js__js({op:\"help\",inputs:{query:\"xyz\"}})"
+  },
+  {
+    "id": "FLOW11",
+    "bad": "await Promise.allSettled([tools.mcp__native_js__js({op:\"table.page\",inputs:{ref:\"r1\",start:0}}),tools.mcp__native_js__js({op:\"table.page\",inputs:{ref:\"r1\",start:0}})]);",
+    "good": "await Promise.allSettled([tools.mcp__native_js__js({op:\"table.page\",inputs:{ref:\"r1\",start:0}}),tools.mcp__native_js__js({op:\"table.page\",inputs:{ref:\"r1\",start:10}})]);"
+  },
+  {
+    "id": "FLOW12",
+    "bad": "await tools.mcp__native_js__js({op:\"recipe.run\",inputs:{run_id:\"r\"}});await tools.mcp__native_js__js({op:\"recipe.run\",inputs:{run_id:\"r\"}})",
+    "good": "await tools.mcp__native_js__js({op:\"recipe.run\",inputs:{run_id:\"r\"}});await tools.mcp__native_js__js({op:\"recipe.resume\",inputs:{run_id:\"r\"}})"
+  },
+  {
+    "id": "FLOW13",
+    "bad": "await flow.run({a:f},{checkpoint:c})",
+    "good": "await flow.run({a:f},{checkpoint:c,scope:\"s\",environment:\"v\"})"
+  },
+  {
+    "id": "VAL01",
+    "bad": "await tools.mcp__native_js__js({language:\"python\",save_as:\"rows\",code:\"print(2)\"})",
+    "good": "await tools.mcp__native_js__js({language:\"python\",save_as:\"rows\",code:\"native_send(2)\"})"
+  },
+  {
+    "id": "VAL02",
+    "bad": "await tools.mcp__native_js__js({save_as:\"n\",values:\"capture\",job_id:q,stream:\"stdout\"});await tools.mcp__native_js__js({save_as:\"n\",values:\"capture\",job_id:q,stream:\"stderr\"})",
+    "good": "await tools.mcp__native_js__js({save_as:\"n\",values:\"capture\",job_id:q,stream:\"stdout\"});await tools.mcp__native_js__js({save_as:\"n\",if_version:1,values:\"capture\",job_id:q,stream:\"stderr\"})"
+  },
+  {
+    "id": "VAL03",
+    "bad": "await tools.mcp__native_js__js({load_parts:{row:{name:\"a\",start:0,count:1}},code:\"x\"})",
+    "good": "await tools.mcp__native_js__js({load_parts:{row:{name:\"a\",version:1,start:0,count:1}},code:\"x\"})"
+  },
+  {
+    "id": "VAL04",
+    "bad": "await tools.mcp__native_js__js({values:\"list\",code:\"x\"})",
+    "good": "await tools.mcp__native_js__js({values:\"list\"})"
+  },
+  {
+    "id": "VAL05",
+    "bad": "await tools.mcp__native_js__js({inputs:{id:9007199254740993},code:\"x\"})",
+    "good": "await tools.mcp__native_js__js({inputs:{id:\"9007199254740993\"},code:\"x\"})"
+  },
+  {
+    "id": "VAL06",
+    "bad": "text([false,0,1].filter(Boolean))",
+    "good": "text([false,0,1].filter(v=>v!=null))"
+  },
+  {
+    "id": "VAL07",
+    "bad": "text(csvRow.split(\",\"))",
+    "good": "text(Papa.parse(csvRow).data)"
+  },
+  {
+    "id": "VAL08",
+    "bad": "await tools.mcp__native_js__js({op:\"table.diff\",inputs:{before,after}})",
+    "good": "await tools.mcp__native_js__js({op:\"table.diff\",inputs:{before,after,key:\"sku\"}})"
+  },
+  {
+    "id": "VAL09",
+    "bad": "const r=await tools.mcp__native_js__js({op:\"object.read\",inputs:{ref:\"fixed\"}});text(r.structuredContent.value.slice(0,4))",
+    "good": "const r=await tools.mcp__native_js__js({op:\"object.page\",inputs:{ref,start:0,count:4}});if(r.isError)throw Error();text(r.structuredContent.value)"
+  },
+  {
+    "id": "VAL10",
+    "bad": "await tools.mcp__native_js__js({language:\"python\",code:\"print(1)\",save_source:\"x.xlsx\"})",
+    "good": "await tools.mcp__native_js__js({language:\"python\",code:\"print(1)\",save_source:\"x.py\"})"
+  },
+  {
+    "id": "OUT01",
+    "bad": "const r=await tools.mcp__native_js__js({op:\"object.read\",inputs:{ref:\"fixed\"}});text(r)",
+    "good": "const r=await tools.mcp__native_js__js({op:\"object.read\",inputs:{ref:\"fixed\"}});text(r.isError)"
+  },
+  {
+    "id": "OUT02",
+    "bad": "const r=await tools.mcp__native_js__js({op:\"object.read\",inputs:{ref:\"fixed\"}});text(r.content[0].text)",
+    "good": "const r=await tools.mcp__native_js__js({op:\"object.read\",inputs:{ref:\"fixed\"}});for(const p of r.content)if(p.type===\"text\")text(p.text)"
+  },
+  {
+    "id": "OUT03",
+    "bad": "const r=await tools.mcp__native_js__js({op:\"object.read\",inputs:{ref:\"fixed\"}});JSON.parse(r.content[0].text)",
+    "good": "const r=await tools.mcp__native_js__js({op:\"object.read\",inputs:{ref:\"fixed\"}});if(r.isError)throw Error(\"MCP\");text(r.structuredContent.value)"
+  },
+  {
+    "id": "OUT04",
+    "bad": "const r=await tools.mcp__native_js__js({op:\"object.read\",inputs:{ref:\"fixed\"}});text(r.structuredContent.value)",
+    "good": "const r=await tools.mcp__native_js__js({op:\"object.read\",inputs:{ref:\"fixed\"}});if(r.isError)throw Error();text(r.structuredContent.value)"
+  },
+  {
+    "id": "OUT05",
+    "bad": "try{await tools.mcp__native_js__js({op:\"table.page\",inputs:{ref:\"r1\",start:0}})}catch(e){}",
+    "good": "try{await tools.mcp__native_js__js({op:\"table.page\",inputs:{ref:\"r1\",start:0}})}catch(e){text(e.message)}"
+  },
+  {
+    "id": "OUT06",
+    "bad": "const r=await tools.mcp__native_js__js({op:\"object.read\",inputs:{ref:\"fixed\"}});text(r.structuredContent.preview.includes(\"finished\"))",
+    "good": "const r=await tools.mcp__native_js__js({op:\"object.read\",inputs:{ref:\"fixed\"}});if(r.isError)throw Error(\"MCP\");text(r.structuredContent.value.includes(\"finished\"))"
+  },
+  {
+    "id": "OUT07",
+    "bad": "offset+=chunk.text.length",
+    "good": "offset+=chunk.bytes"
+  },
+  {
+    "id": "OUT08",
+    "bad": "const r=await tools.mcp__native_js__js({op:\"object.read\",inputs:{ref:\"fixed\"}});text(r.content[0].data)",
+    "good": "const r=await tools.mcp__native_js__js({op:\"object.read\",inputs:{ref:\"fixed\"}});if(r.isError)throw Error(\"MCP\");for(const block of r.content)if(block.type===\"image\")image(block)"
+  },
+  {
+    "id": "OUT09",
+    "bad": "await flow.pages(get,{next:()=>0})",
+    "good": "await flow.pages(get,{next:r=>r.next_cursor})"
+  },
+  {
+    "id": "OUT10",
+    "bad": "const r=await tools.mcp__native_js__js({code:\"x\",output_format:\"raw_view\"});text(r.structuredContent.value)",
+    "good": "const r=await tools.mcp__native_js__js({code:\"x\",output_format:\"raw\"});if(r.isError)throw Error();text(r.structuredContent.value)"
+  },
+  {
+    "id": "OUT11",
+    "bad": "const r=await tools.mcp__native_js__js({op:\"object.read\",inputs:{ref:\"fixed\"}});text(Boolean(r.structuredContent.stdout.text))",
+    "good": "const r=await tools.mcp__native_js__js({op:\"object.read\",inputs:{ref:\"fixed\"}});if(r.isError)throw Error(\"MCP\");text(r.structuredContent.exit_code===0)"
+  },
+  {
+    "id": "OUT12",
+    "bad": "async function price(){try{await tools.mcp__native_js__js({op:\"table.page\",inputs:{ref:\"r1\",start:0}})}catch(e){return 0}}",
+    "good": "async function price(){try{await tools.mcp__native_js__js({op:\"table.page\",inputs:{ref:\"r1\",start:0}})}catch(e){throw e}}"
+  },
+  {
+    "id": "ENV14",
+    "bad": "await tools.mcp__native_js__js({language:\"node\",mode:\"isolated\",args:[\"42\"],code:\"console.log(process.argv[2])\"})",
+    "good": "await tools.mcp__native_js__js({language:\"node\",mode:\"isolated\",args:[\"42\"],code:\"console.log(process.argv[1])\"})"
+  },
+  {
+    "id": "FLOW14",
+    "bad": "await Promise.race([tools.mcp__native_js__js({op:\"table.page\",inputs:{ref:\"r1\",start:0}}),tools.mcp__native_js__js({op:\"table.page\",inputs:{ref:\"r1\",start:10}})])",
+    "good": "await Promise.allSettled([tools.mcp__native_js__js({op:\"table.page\",inputs:{ref:\"r1\",start:0}}),tools.mcp__native_js__js({op:\"table.page\",inputs:{ref:\"r1\",start:10}})]);"
+  },
+  {
+    "id": "FLOW15",
+    "bad": "const valid=keys.filter(async k=>!!(await tools.mcp__native_js__js({op:\"table.page\",inputs:{ref:\"r1\",start:0}})))",
+    "good": "const valid=items.filter(k=>k.ok)"
+  },
+  {
+    "id": "VAL11",
+    "bad": "await tools.mcp__native_js__js({inputs:{id:91827364501234567890n},code:\"print(5)\"})",
+    "good": "await tools.mcp__native_js__js({inputs:{id:\"91827364501234567890\"},code:\"print(5)\"})"
+  },
+  {
+    "id": "VAL12",
+    "bad": "const r=await tools.mcp__native_js__js({op:\"object.read\",inputs:{ref:\"fixed\"}});if(r.isError)throw Error();text(r.structuredContent.prices.sort()[0])",
+    "good": "const r=await tools.mcp__native_js__js({op:\"object.read\",inputs:{ref:\"fixed\"}});if(r.isError)throw Error();text(r.structuredContent.prices.sort((a,b)=>a-b)[0])"
+  },
+  {
+    "id": "VAL13",
+    "bad": "const t=Date.now();await tools.mcp__native_js__js({op:\"table.page\",inputs:{ref:\"r1\",start:0}});const elapsed_ms=(Date.now()-t)/1000",
+    "good": "const t=Date.now();await tools.mcp__native_js__js({op:\"table.page\",inputs:{ref:\"r1\",start:0}});const elapsed_ms=Date.now()-t"
+  },
+  {
+    "id": "OUT13",
+    "bad": "await tools.mcp__native_js__js({mode:\"isolated\",code:\"console.log(JSON.stringify(process.env))\"})",
+    "good": "await tools.mcp__native_js__js({mode:\"isolated\",code:\"console.log(process.version)\"})"
+  },
+  {
+    "id": "OUT14",
+    "bad": "async function f(){const r=await tools.mcp__native_js__js({op:\"table.page\",inputs:{ref:\"r1\",start:0}});if(r.structuredContent.state===\"running\")return r.structuredContent.stdout}",
+    "good": "async function f(){const r=await tools.mcp__native_js__js({op:\"table.page\",inputs:{ref:\"r1\",start:0}});if(r.structuredContent.state===\"running\")return r.structuredContent.job_id}"
+  },
+  {
+    "id": "OUT15",
+    "bad": "const all=await flow.pages(get,{keep:false,onPage:sum});text(all.rows)",
+    "good": "const all=await flow.pages(get,{keep:false,onPage:sum});text(all.count)"
+  },
+  {
+    "id": "OUT16",
+    "bad": "flow.profile({input_tokens:65,cached_tokens:190})",
+    "good": "flow.profile({input_tokens:190,cached_tokens:65})"
+  },
+  {
+    "id": "OUT17",
+    "bad": "const t=performance.now();await tools.mcp__native_js__js({op:\"table.page\",inputs:{ref:\"r1\",start:0}});text(Date.now()-t)",
+    "good": "const t=performance.now();await tools.mcp__native_js__js({op:\"table.page\",inputs:{ref:\"r1\",start:0}});text(performance.now()-t)"
+  },
+  {
+    "id": "OUT18",
+    "bad": "await tools.mcp__native_js__js({title:\"Native\",op:\"doctor\"})",
+    "good": "await tools.mcp__native_js__js({title:\"Проверить доступность сред\",op:\"doctor\"})"
+  },
+  {
+    "id": "OUT19",
+    "bad": "const r=await tools.mcp__native_js__js({save_source:true,code:\"console.log(42)\"});if(r.isError)throw Error();const saved=Boolean(r.structuredContent.stdout.text)",
+    "good": "const r=await tools.mcp__native_js__js({save_source:true,code:\"console.log(42)\"});if(r.isError)throw Error();const saved=Boolean(r.structuredContent.source_file)"
+  },
+  {
+    "id": "JOB09",
+    "bad": "const task={code:\"persist()\"};const r=await flow.native(task,{wait:false});if(r.structuredContent.state===\"running\")await flow.native(task)",
+    "good": "const task={code:\"persist()\"};const r=await flow.native(task,{wait:false});if(r.structuredContent.state===\"running\")await flow.native({job_id:r.structuredContent.job_id})"
+  }
+]

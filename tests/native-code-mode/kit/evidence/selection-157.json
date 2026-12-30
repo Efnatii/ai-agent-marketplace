@@ -1,0 +1,2863 @@
+{
+  "inventory": "d518a6831868e83842889b7b8c2c9416027bc1acac73ad78c8474fff9ca29fc9",
+  "driver": "dcc332a6c08fdd35107c88d8a2a6bc285f6f2ab18db5b3ce589e3c8d29fbc4dc",
+  "baseline": {
+    "single": {
+      "tag": "native-5ac7c451f441ab85",
+      "mode": "single",
+      "digest": "49ff4a06763c4c7eb7e83f9d85ab73a67a625de8e2860186f630343b6ea83af0",
+      "rows": [
+        {
+          "id": "E01",
+          "actual": "edit",
+          "ok": false,
+          "generic": "edit",
+          "suggestions": [],
+          "groupMs": 155.513
+        },
+        {
+          "id": "E02",
+          "actual": "edit",
+          "ok": false,
+          "generic": "edit",
+          "suggestions": [],
+          "groupMs": 27.186
+        },
+        {
+          "id": "E03",
+          "actual": "edit",
+          "ok": false,
+          "generic": "edit",
+          "suggestions": [],
+          "groupMs": 14.908
+        },
+        {
+          "id": "E04",
+          "actual": "edit",
+          "ok": false,
+          "generic": "edit",
+          "suggestions": [],
+          "groupMs": 6.518
+        },
+        {
+          "id": "E05",
+          "actual": "edit",
+          "ok": false,
+          "generic": "edit",
+          "suggestions": [],
+          "groupMs": 1.177
+        },
+        {
+          "id": "E06",
+          "actual": "edit",
+          "ok": false,
+          "generic": "edit",
+          "suggestions": [],
+          "groupMs": 1.099
+        },
+        {
+          "id": "E07",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "object.put"
+          ],
+          "groupMs": 255.275
+        },
+        {
+          "id": "E08",
+          "actual": "edit.rerun:yes",
+          "ok": true,
+          "groupMs": 2.138
+        },
+        {
+          "id": "E09",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [],
+          "groupMs": 60.033
+        },
+        {
+          "id": "E10",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "table.page"
+          ],
+          "groupMs": 39.316
+        },
+        {
+          "id": "E11",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "table.page",
+            "index.source"
+          ],
+          "groupMs": 39.045
+        },
+        {
+          "id": "E12",
+          "actual": "edit.show:no",
+          "ok": false,
+          "generic": "edit",
+          "suggestions": [],
+          "groupMs": 0.47
+        },
+        {
+          "id": "E13",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "object.fork",
+            "index.source"
+          ],
+          "groupMs": 52.043
+        },
+        {
+          "id": "E14",
+          "actual": "edit",
+          "ok": false,
+          "generic": "edit",
+          "suggestions": [],
+          "groupMs": 0.817
+        },
+        {
+          "id": "E15",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "table.write",
+            "object.put"
+          ],
+          "groupMs": 57.095
+        },
+        {
+          "id": "E16",
+          "actual": "edit.export:no",
+          "ok": true,
+          "groupMs": 3.218
+        },
+        {
+          "id": "E17",
+          "actual": "save_source",
+          "ok": true,
+          "groupMs": 3.941
+        },
+        {
+          "id": "E18",
+          "actual": "save_source",
+          "ok": true,
+          "groupMs": 4.823
+        },
+        {
+          "id": "E19",
+          "actual": "python",
+          "ok": false,
+          "generic": "runtime",
+          "suggestions": [
+            "table.page",
+            "document.read"
+          ],
+          "groupMs": 42.904
+        },
+        {
+          "id": "E20",
+          "actual": "apply_patch",
+          "ok": true,
+          "groupMs": 0.986
+        },
+        {
+          "id": "E21",
+          "actual": "script_path",
+          "ok": true,
+          "groupMs": 8.899
+        },
+        {
+          "id": "E22",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "table.check",
+            "calc.total"
+          ],
+          "groupMs": 44.312
+        },
+        {
+          "id": "E23",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "recipe.run"
+          ],
+          "groupMs": 33.065
+        },
+        {
+          "id": "E24",
+          "actual": "snapshot.load",
+          "ok": false,
+          "generic": "operation",
+          "suggestions": [
+            "snapshot.load",
+            "index.source"
+          ],
+          "groupMs": 2.946
+        },
+        {
+          "id": "J01",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "object.read",
+            "checkpoint.get"
+          ],
+          "groupMs": 52.12
+        },
+        {
+          "id": "J02",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [],
+          "groupMs": 194.045
+        },
+        {
+          "id": "J03",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [],
+          "groupMs": 131.343
+        },
+        {
+          "id": "J04",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [],
+          "groupMs": 74.205
+        },
+        {
+          "id": "J05",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [],
+          "groupMs": 44.322
+        },
+        {
+          "id": "J06",
+          "actual": "job_id",
+          "ok": true,
+          "groupMs": 2.149
+        },
+        {
+          "id": "J07",
+          "actual": "job_id",
+          "ok": true,
+          "groupMs": 0.935
+        },
+        {
+          "id": "J08",
+          "actual": "job_id",
+          "ok": true,
+          "groupMs": 0.918
+        },
+        {
+          "id": "J09",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "object.page",
+            "recipe.resume"
+          ],
+          "groupMs": 83.074
+        },
+        {
+          "id": "J10",
+          "actual": "job_id",
+          "ok": false,
+          "generic": "job_id",
+          "suggestions": [],
+          "groupMs": 0.749
+        },
+        {
+          "id": "J11",
+          "actual": "job_id",
+          "ok": false,
+          "generic": "job_id",
+          "suggestions": [],
+          "groupMs": 0.373
+        },
+        {
+          "id": "J12",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [],
+          "groupMs": 26.433
+        },
+        {
+          "id": "V01",
+          "actual": "values.list",
+          "ok": true,
+          "groupMs": 0.464
+        },
+        {
+          "id": "V02",
+          "actual": "save_source",
+          "ok": false,
+          "generic": "save_source",
+          "suggestions": [],
+          "groupMs": 0.929
+        },
+        {
+          "id": "V03",
+          "actual": "values.read",
+          "ok": true,
+          "groupMs": 0.194
+        },
+        {
+          "id": "V04",
+          "actual": "values.drop",
+          "ok": true,
+          "groupMs": 0.211
+        },
+        {
+          "id": "V05",
+          "actual": "load_parts",
+          "ok": true,
+          "groupMs": 0.846
+        },
+        {
+          "id": "V06",
+          "actual": "snapshot.unwatch",
+          "ok": false,
+          "generic": "operation",
+          "suggestions": [
+            "snapshot.unwatch"
+          ],
+          "groupMs": 1.236
+        },
+        {
+          "id": "V07",
+          "actual": "snapshot.save",
+          "ok": false,
+          "generic": "operation",
+          "suggestions": [
+            "snapshot.save"
+          ],
+          "groupMs": 0.786
+        },
+        {
+          "id": "V08",
+          "actual": "save_as",
+          "ok": true,
+          "groupMs": 0.183
+        },
+        {
+          "id": "V09",
+          "actual": "profile",
+          "ok": false,
+          "generic": "operation",
+          "suggestions": [
+            "profile"
+          ],
+          "groupMs": 0.317
+        },
+        {
+          "id": "V10",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "recipe.resume"
+          ],
+          "groupMs": 39.668
+        },
+        {
+          "id": "V11",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "snapshot.save",
+            "object.put"
+          ],
+          "groupMs": 61.615
+        },
+        {
+          "id": "V12",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "snapshot.load"
+          ],
+          "groupMs": 84.523
+        },
+        {
+          "id": "V13",
+          "actual": "snapshot.save",
+          "ok": false,
+          "generic": "operation",
+          "suggestions": [
+            "snapshot.save"
+          ],
+          "groupMs": 1.373
+        },
+        {
+          "id": "V14",
+          "actual": "snapshot.unwatch",
+          "ok": true,
+          "groupMs": 0.981
+        },
+        {
+          "id": "D01",
+          "actual": "object.put",
+          "ok": false,
+          "generic": "operation",
+          "suggestions": [
+            "object.put",
+            "object.info"
+          ],
+          "groupMs": 12.393
+        },
+        {
+          "id": "D02",
+          "actual": "object.list",
+          "ok": true,
+          "groupMs": 2.976
+        },
+        {
+          "id": "D03",
+          "actual": "object.page",
+          "ok": true,
+          "groupMs": 1.573
+        },
+        {
+          "id": "D04",
+          "actual": "object.trace",
+          "ok": true,
+          "groupMs": 0.77
+        },
+        {
+          "id": "D05",
+          "actual": "object.fork",
+          "ok": true,
+          "groupMs": 0.657
+        },
+        {
+          "id": "D06",
+          "actual": "object.put",
+          "ok": false,
+          "generic": "operation",
+          "suggestions": [
+            "object.put",
+            "object.info"
+          ],
+          "groupMs": 0.854
+        },
+        {
+          "id": "D07",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "table.page"
+          ],
+          "groupMs": 64.068
+        },
+        {
+          "id": "D08",
+          "actual": "table.diff",
+          "ok": true,
+          "groupMs": 14.263
+        },
+        {
+          "id": "D09",
+          "actual": "table.check",
+          "ok": true,
+          "groupMs": 2.71
+        },
+        {
+          "id": "D10",
+          "actual": "query",
+          "ok": true,
+          "groupMs": 2.998
+        },
+        {
+          "id": "D11",
+          "actual": "calc.total",
+          "ok": true,
+          "groupMs": 1.062
+        },
+        {
+          "id": "D12",
+          "actual": "calc.update",
+          "ok": true,
+          "groupMs": 2.58
+        },
+        {
+          "id": "D13",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "calc.update",
+            "calc.page"
+          ],
+          "groupMs": 147.346
+        },
+        {
+          "id": "D14",
+          "actual": "engineering.check",
+          "ok": true,
+          "groupMs": 2.143
+        },
+        {
+          "id": "R01",
+          "actual": "recipe.search",
+          "ok": true,
+          "groupMs": 6.242
+        },
+        {
+          "id": "R02",
+          "actual": "recipe.plan",
+          "ok": true,
+          "groupMs": 1.707
+        },
+        {
+          "id": "R03",
+          "actual": "recipe.parameters",
+          "ok": true,
+          "groupMs": 0.989
+        },
+        {
+          "id": "R04",
+          "actual": "recipe.impact",
+          "ok": true,
+          "groupMs": 0.387
+        },
+        {
+          "id": "R05",
+          "actual": "recipe.impact",
+          "ok": false,
+          "generic": "operation",
+          "suggestions": [
+            "recipe.impact"
+          ],
+          "groupMs": 0.399
+        },
+        {
+          "id": "R06",
+          "actual": "recipe.resume",
+          "ok": true,
+          "groupMs": 0.363
+        },
+        {
+          "id": "R07",
+          "actual": "recipe.export",
+          "ok": true,
+          "groupMs": 0.482
+        },
+        {
+          "id": "R08",
+          "actual": "recipe.import",
+          "ok": true,
+          "groupMs": 2.235
+        },
+        {
+          "id": "R09",
+          "actual": "checkpoint.get",
+          "ok": true,
+          "groupMs": 0.679
+        },
+        {
+          "id": "R10",
+          "actual": "object.list",
+          "ok": false,
+          "generic": "operation",
+          "suggestions": [
+            "object.list",
+            "object.info"
+          ],
+          "groupMs": 52.05
+        },
+        {
+          "id": "I01",
+          "actual": "document.read",
+          "ok": true,
+          "groupMs": 2.573
+        },
+        {
+          "id": "I02",
+          "actual": "document.verify",
+          "ok": true,
+          "groupMs": 0.925
+        },
+        {
+          "id": "I03",
+          "actual": "document.diff",
+          "ok": true,
+          "groupMs": 0.475
+        },
+        {
+          "id": "I04",
+          "actual": "index.search",
+          "ok": true,
+          "groupMs": 0.302
+        },
+        {
+          "id": "I05",
+          "actual": "index.source",
+          "ok": true,
+          "groupMs": 0.323
+        },
+        {
+          "id": "I06",
+          "actual": "index.impact",
+          "ok": true,
+          "groupMs": 0.426
+        },
+        {
+          "id": "I07",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "document.diff",
+            "index.search"
+          ],
+          "groupMs": 34.682
+        },
+        {
+          "id": "B01",
+          "actual": "python/beautifulsoup4",
+          "ok": false,
+          "generic": "library",
+          "suggestions": [],
+          "groupMs": 7.051
+        },
+        {
+          "id": "B02",
+          "actual": "document.read",
+          "ok": false,
+          "generic": "operation",
+          "suggestions": [
+            "document.read"
+          ],
+          "groupMs": 2.12
+        },
+        {
+          "id": "B03",
+          "actual": "python/beautifulsoup4",
+          "ok": false,
+          "generic": "library",
+          "suggestions": [],
+          "groupMs": 6.351
+        },
+        {
+          "id": "B04",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "index.search",
+            "recipe.search"
+          ],
+          "groupMs": 47.551
+        },
+        {
+          "id": "B05",
+          "actual": "snapshot.load",
+          "ok": false,
+          "generic": "operation",
+          "suggestions": [
+            "snapshot.load",
+            "kit"
+          ],
+          "groupMs": 1.744
+        },
+        {
+          "id": "B06",
+          "actual": "python/beautifulsoup4",
+          "ok": false,
+          "generic": "library",
+          "suggestions": [],
+          "groupMs": 6.967
+        },
+        {
+          "id": "B07",
+          "actual": "answer",
+          "ok": true,
+          "groupMs": 0.681
+        },
+        {
+          "id": "B08",
+          "actual": "table.check",
+          "ok": false,
+          "generic": "operation",
+          "suggestions": [
+            "table.check",
+            "object.info"
+          ],
+          "groupMs": 33.207
+        },
+        {
+          "id": "B09",
+          "actual": "service_mcp",
+          "ok": true,
+          "groupMs": 1.762
+        },
+        {
+          "id": "B10",
+          "actual": "clarify",
+          "ok": true,
+          "groupMs": 7.876
+        },
+        {
+          "id": "B11",
+          "actual": "doctor",
+          "ok": true,
+          "groupMs": 1.801
+        },
+        {
+          "id": "B12",
+          "actual": "profile",
+          "ok": true,
+          "groupMs": 0.327
+        },
+        {
+          "id": "B13",
+          "actual": "edit",
+          "ok": false,
+          "generic": "edit",
+          "suggestions": [],
+          "groupMs": 2.008
+        },
+        {
+          "id": "B14",
+          "actual": "exec_session_reset",
+          "ok": true,
+          "groupMs": 2.3
+        },
+        {
+          "id": "B15",
+          "actual": "view",
+          "ok": true,
+          "groupMs": 0.413
+        },
+        {
+          "id": "B16",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "table.diff",
+            "calc.update"
+          ],
+          "groupMs": 37.503
+        }
+      ],
+      "passed": 46
+    },
+    "batch": {
+      "tag": "native-5ac7c451f441ab85",
+      "mode": "batch",
+      "digest": "49ff4a06763c4c7eb7e83f9d85ab73a67a625de8e2860186f630343b6ea83af0",
+      "rows": [
+        {
+          "id": "E01",
+          "actual": "edit",
+          "ok": false,
+          "generic": "edit",
+          "suggestions": [],
+          "groupMs": 464.116
+        },
+        {
+          "id": "E02",
+          "actual": "edit",
+          "ok": false,
+          "generic": "edit",
+          "suggestions": []
+        },
+        {
+          "id": "E03",
+          "actual": "edit",
+          "ok": false,
+          "generic": "edit",
+          "suggestions": []
+        },
+        {
+          "id": "E04",
+          "actual": "edit",
+          "ok": false,
+          "generic": "edit",
+          "suggestions": []
+        },
+        {
+          "id": "E05",
+          "actual": "edit",
+          "ok": false,
+          "generic": "edit",
+          "suggestions": []
+        },
+        {
+          "id": "E06",
+          "actual": "edit",
+          "ok": false,
+          "generic": "edit",
+          "suggestions": []
+        },
+        {
+          "id": "E07",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "object.put"
+          ]
+        },
+        {
+          "id": "E08",
+          "actual": "edit.rerun:yes",
+          "ok": true
+        },
+        {
+          "id": "E09",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": []
+        },
+        {
+          "id": "E10",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "table.page"
+          ]
+        },
+        {
+          "id": "E11",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "table.page",
+            "index.source"
+          ]
+        },
+        {
+          "id": "E12",
+          "actual": "edit.show:no",
+          "ok": false,
+          "generic": "edit",
+          "suggestions": []
+        },
+        {
+          "id": "E13",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "object.fork",
+            "index.source"
+          ],
+          "groupMs": 106.856
+        },
+        {
+          "id": "E14",
+          "actual": "edit",
+          "ok": false,
+          "generic": "edit",
+          "suggestions": []
+        },
+        {
+          "id": "E15",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "table.write",
+            "object.put"
+          ]
+        },
+        {
+          "id": "E16",
+          "actual": "edit.export:no",
+          "ok": true
+        },
+        {
+          "id": "E17",
+          "actual": "save_source",
+          "ok": true
+        },
+        {
+          "id": "E18",
+          "actual": "save_source",
+          "ok": true
+        },
+        {
+          "id": "E19",
+          "actual": "python",
+          "ok": false,
+          "generic": "runtime",
+          "suggestions": []
+        },
+        {
+          "id": "E20",
+          "actual": "apply_patch",
+          "ok": true
+        },
+        {
+          "id": "E21",
+          "actual": "script_path",
+          "ok": true
+        },
+        {
+          "id": "E22",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "table.check",
+            "calc.total"
+          ]
+        },
+        {
+          "id": "E23",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "recipe.run"
+          ]
+        },
+        {
+          "id": "E24",
+          "actual": "snapshot.load",
+          "ok": false,
+          "generic": "operation",
+          "suggestions": []
+        },
+        {
+          "id": "J01",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "object.read",
+            "checkpoint.get"
+          ],
+          "groupMs": 72.821
+        },
+        {
+          "id": "J02",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": []
+        },
+        {
+          "id": "J03",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": []
+        },
+        {
+          "id": "J04",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": []
+        },
+        {
+          "id": "J05",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": []
+        },
+        {
+          "id": "J06",
+          "actual": "job_id",
+          "ok": true
+        },
+        {
+          "id": "J07",
+          "actual": "job_id",
+          "ok": true
+        },
+        {
+          "id": "J08",
+          "actual": "job_id",
+          "ok": true
+        },
+        {
+          "id": "J09",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "object.page",
+            "recipe.resume"
+          ]
+        },
+        {
+          "id": "J10",
+          "actual": "job_id",
+          "ok": false,
+          "generic": "job_id",
+          "suggestions": []
+        },
+        {
+          "id": "J11",
+          "actual": "job_id",
+          "ok": false,
+          "generic": "job_id",
+          "suggestions": []
+        },
+        {
+          "id": "J12",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": []
+        },
+        {
+          "id": "V01",
+          "actual": "values.list",
+          "ok": true,
+          "groupMs": 44.13
+        },
+        {
+          "id": "V02",
+          "actual": "save_source",
+          "ok": false,
+          "generic": "save_source",
+          "suggestions": []
+        },
+        {
+          "id": "V03",
+          "actual": "values.read",
+          "ok": true
+        },
+        {
+          "id": "V04",
+          "actual": "values.drop",
+          "ok": true
+        },
+        {
+          "id": "V05",
+          "actual": "load_parts",
+          "ok": true
+        },
+        {
+          "id": "V06",
+          "actual": "snapshot.unwatch",
+          "ok": false,
+          "generic": "operation",
+          "suggestions": []
+        },
+        {
+          "id": "V07",
+          "actual": "snapshot.save",
+          "ok": false,
+          "generic": "operation",
+          "suggestions": []
+        },
+        {
+          "id": "V08",
+          "actual": "save_as",
+          "ok": true
+        },
+        {
+          "id": "V09",
+          "actual": "profile",
+          "ok": false,
+          "generic": "operation",
+          "suggestions": []
+        },
+        {
+          "id": "V10",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "recipe.resume"
+          ]
+        },
+        {
+          "id": "V11",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "snapshot.save",
+            "object.put"
+          ]
+        },
+        {
+          "id": "V12",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "snapshot.load"
+          ]
+        },
+        {
+          "id": "V13",
+          "actual": "snapshot.save",
+          "ok": false,
+          "generic": "operation",
+          "suggestions": [],
+          "groupMs": 76.74
+        },
+        {
+          "id": "V14",
+          "actual": "snapshot.unwatch",
+          "ok": true
+        },
+        {
+          "id": "D01",
+          "actual": "object.put",
+          "ok": false,
+          "generic": "operation",
+          "suggestions": []
+        },
+        {
+          "id": "D02",
+          "actual": "object.list",
+          "ok": true
+        },
+        {
+          "id": "D03",
+          "actual": "object.page",
+          "ok": true
+        },
+        {
+          "id": "D04",
+          "actual": "object.trace",
+          "ok": true
+        },
+        {
+          "id": "D05",
+          "actual": "object.fork",
+          "ok": true
+        },
+        {
+          "id": "D06",
+          "actual": "object.put",
+          "ok": false,
+          "generic": "operation",
+          "suggestions": []
+        },
+        {
+          "id": "D07",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "table.page"
+          ]
+        },
+        {
+          "id": "D08",
+          "actual": "table.diff",
+          "ok": true
+        },
+        {
+          "id": "D09",
+          "actual": "table.check",
+          "ok": true
+        },
+        {
+          "id": "D10",
+          "actual": "query",
+          "ok": true
+        },
+        {
+          "id": "D11",
+          "actual": "calc.total",
+          "ok": true,
+          "groupMs": 53.197
+        },
+        {
+          "id": "D12",
+          "actual": "calc.update",
+          "ok": true
+        },
+        {
+          "id": "D13",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "calc.update",
+            "calc.page"
+          ]
+        },
+        {
+          "id": "D14",
+          "actual": "engineering.check",
+          "ok": true
+        },
+        {
+          "id": "R01",
+          "actual": "recipe.search",
+          "ok": true
+        },
+        {
+          "id": "R02",
+          "actual": "recipe.plan",
+          "ok": true
+        },
+        {
+          "id": "R03",
+          "actual": "recipe.parameters",
+          "ok": true
+        },
+        {
+          "id": "R04",
+          "actual": "recipe.impact",
+          "ok": true
+        },
+        {
+          "id": "R05",
+          "actual": "recipe.impact",
+          "ok": false,
+          "generic": "operation",
+          "suggestions": []
+        },
+        {
+          "id": "R06",
+          "actual": "recipe.resume",
+          "ok": true
+        },
+        {
+          "id": "R07",
+          "actual": "recipe.export",
+          "ok": true
+        },
+        {
+          "id": "R08",
+          "actual": "recipe.import",
+          "ok": true
+        },
+        {
+          "id": "R09",
+          "actual": "checkpoint.get",
+          "ok": true,
+          "groupMs": 44.262
+        },
+        {
+          "id": "R10",
+          "actual": "object.list",
+          "ok": false,
+          "generic": "operation",
+          "suggestions": []
+        },
+        {
+          "id": "I01",
+          "actual": "document.read",
+          "ok": true
+        },
+        {
+          "id": "I02",
+          "actual": "document.verify",
+          "ok": true
+        },
+        {
+          "id": "I03",
+          "actual": "document.diff",
+          "ok": true
+        },
+        {
+          "id": "I04",
+          "actual": "index.search",
+          "ok": true
+        },
+        {
+          "id": "I05",
+          "actual": "index.source",
+          "ok": true
+        },
+        {
+          "id": "I06",
+          "actual": "index.impact",
+          "ok": true
+        },
+        {
+          "id": "I07",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "document.diff",
+            "index.search"
+          ]
+        },
+        {
+          "id": "B01",
+          "actual": "python/beautifulsoup4",
+          "ok": false,
+          "generic": "library",
+          "suggestions": []
+        },
+        {
+          "id": "B02",
+          "actual": "document.read",
+          "ok": false,
+          "generic": "operation",
+          "suggestions": []
+        },
+        {
+          "id": "B03",
+          "actual": "python/beautifulsoup4",
+          "ok": false,
+          "generic": "library",
+          "suggestions": []
+        },
+        {
+          "id": "B04",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "index.search",
+            "recipe.search"
+          ],
+          "groupMs": 55.66
+        },
+        {
+          "id": "B05",
+          "actual": "snapshot.load",
+          "ok": false,
+          "generic": "operation",
+          "suggestions": []
+        },
+        {
+          "id": "B06",
+          "actual": "python/beautifulsoup4",
+          "ok": false,
+          "generic": "library",
+          "suggestions": []
+        },
+        {
+          "id": "B07",
+          "actual": "answer",
+          "ok": true
+        },
+        {
+          "id": "B08",
+          "actual": "table.check",
+          "ok": false,
+          "generic": "operation",
+          "suggestions": []
+        },
+        {
+          "id": "B09",
+          "actual": "service_mcp",
+          "ok": true
+        },
+        {
+          "id": "B10",
+          "actual": "clarify",
+          "ok": true
+        },
+        {
+          "id": "B11",
+          "actual": "doctor",
+          "ok": true
+        },
+        {
+          "id": "B12",
+          "actual": "profile",
+          "ok": true
+        },
+        {
+          "id": "B13",
+          "actual": "edit",
+          "ok": false,
+          "generic": "edit",
+          "suggestions": []
+        },
+        {
+          "id": "B14",
+          "actual": "exec_session_reset",
+          "ok": true
+        },
+        {
+          "id": "B15",
+          "actual": "view",
+          "ok": true
+        },
+        {
+          "id": "B16",
+          "actual": "-",
+          "ok": false,
+          "generic": "none",
+          "suggestions": [
+            "table.diff",
+            "calc.update"
+          ],
+          "groupMs": 51.048
+        }
+      ],
+      "passed": 46
+    }
+  },
+  "issued": {
+    "single": {
+      "tag": "native-920dfa1108d1030f",
+      "mode": "single",
+      "digest": "49ff4a06763c4c7eb7e83f9d85ab73a67a625de8e2860186f630343b6ea83af0",
+      "rows": [
+        {
+          "id": "E01",
+          "actual": "edit.apply:yes",
+          "ok": true,
+          "groupMs": 60.247
+        },
+        {
+          "id": "E02",
+          "actual": "edit.apply:yes",
+          "ok": true,
+          "groupMs": 4.187
+        },
+        {
+          "id": "E03",
+          "actual": "edit.apply:no",
+          "ok": true,
+          "groupMs": 0.6
+        },
+        {
+          "id": "E04",
+          "actual": "edit.apply:no",
+          "ok": true,
+          "groupMs": 0.937
+        },
+        {
+          "id": "E05",
+          "actual": "edit.apply:no",
+          "ok": true,
+          "groupMs": 0.565
+        },
+        {
+          "id": "E06",
+          "actual": "edit.apply:yes",
+          "ok": true,
+          "groupMs": 0.696
+        },
+        {
+          "id": "E07",
+          "actual": "edit.rerun:yes",
+          "ok": true,
+          "groupMs": 1.291
+        },
+        {
+          "id": "E08",
+          "actual": "edit.rerun:yes",
+          "ok": true,
+          "groupMs": 0.611
+        },
+        {
+          "id": "E09",
+          "actual": "edit.history:no",
+          "ok": true,
+          "groupMs": 0.563
+        },
+        {
+          "id": "E10",
+          "actual": "edit.find:no",
+          "ok": true,
+          "groupMs": 0.371
+        },
+        {
+          "id": "E11",
+          "actual": "edit.show:no",
+          "ok": true,
+          "groupMs": 0.678
+        },
+        {
+          "id": "E12",
+          "actual": "edit.diff:no",
+          "ok": true,
+          "groupMs": 0.47
+        },
+        {
+          "id": "E13",
+          "actual": "edit.fork:no",
+          "ok": true,
+          "groupMs": 0.503
+        },
+        {
+          "id": "E14",
+          "actual": "edit.rollback:no",
+          "ok": true,
+          "groupMs": 0.335
+        },
+        {
+          "id": "E15",
+          "actual": "edit.export:no",
+          "ok": true,
+          "groupMs": 0.639
+        },
+        {
+          "id": "E16",
+          "actual": "edit.export:no",
+          "ok": true,
+          "groupMs": 2.095
+        },
+        {
+          "id": "E17",
+          "actual": "save_source",
+          "ok": true,
+          "groupMs": 59.159
+        },
+        {
+          "id": "E18",
+          "actual": "save_source",
+          "ok": true,
+          "groupMs": 17.608
+        },
+        {
+          "id": "E19",
+          "actual": "sourceText",
+          "ok": true,
+          "groupMs": 4.978
+        },
+        {
+          "id": "E20",
+          "actual": "apply_patch",
+          "ok": true,
+          "groupMs": 1.471
+        },
+        {
+          "id": "E21",
+          "actual": "script_path",
+          "ok": true,
+          "groupMs": 9.477
+        },
+        {
+          "id": "E22",
+          "actual": "mode.isolated",
+          "ok": true,
+          "groupMs": 0.992
+        },
+        {
+          "id": "E23",
+          "actual": "mode.detached",
+          "ok": true,
+          "groupMs": 0.464
+        },
+        {
+          "id": "E24",
+          "actual": "session_id",
+          "ok": true,
+          "groupMs": 0.216
+        },
+        {
+          "id": "J01",
+          "actual": "job_id",
+          "ok": true,
+          "groupMs": 0.954
+        },
+        {
+          "id": "J02",
+          "actual": "job_ids",
+          "ok": true,
+          "groupMs": 0.315
+        },
+        {
+          "id": "J03",
+          "actual": "job_ids",
+          "ok": true,
+          "groupMs": 0.118
+        },
+        {
+          "id": "J04",
+          "actual": "exec_job",
+          "ok": true,
+          "groupMs": 0.493
+        },
+        {
+          "id": "J05",
+          "actual": "exec_wait",
+          "ok": true,
+          "groupMs": 0.172
+        },
+        {
+          "id": "J06",
+          "actual": "job_id",
+          "ok": true,
+          "groupMs": 0.146
+        },
+        {
+          "id": "J07",
+          "actual": "job_id",
+          "ok": true,
+          "groupMs": 0.142
+        },
+        {
+          "id": "J08",
+          "actual": "job_id",
+          "ok": true,
+          "groupMs": 0.146
+        },
+        {
+          "id": "J09",
+          "actual": "job_id",
+          "ok": true,
+          "groupMs": 0.127
+        },
+        {
+          "id": "J10",
+          "actual": "values.capture",
+          "ok": true,
+          "groupMs": 0.224
+        },
+        {
+          "id": "J11",
+          "actual": "values.capture",
+          "ok": true,
+          "groupMs": 0.204
+        },
+        {
+          "id": "J12",
+          "actual": "clarify",
+          "ok": true,
+          "groupMs": 0.317
+        },
+        {
+          "id": "V01",
+          "actual": "values.list",
+          "ok": true,
+          "groupMs": 0.394
+        },
+        {
+          "id": "V02",
+          "actual": "values.put",
+          "ok": true,
+          "groupMs": 0.31
+        },
+        {
+          "id": "V03",
+          "actual": "values.read",
+          "ok": true,
+          "groupMs": 0.204
+        },
+        {
+          "id": "V04",
+          "actual": "values.drop",
+          "ok": true,
+          "groupMs": 0.298
+        },
+        {
+          "id": "V05",
+          "actual": "load_parts",
+          "ok": true,
+          "groupMs": 1.898
+        },
+        {
+          "id": "V06",
+          "actual": "load_versions",
+          "ok": true,
+          "groupMs": 0.399
+        },
+        {
+          "id": "V07",
+          "actual": "load_values",
+          "ok": true,
+          "groupMs": 0.152
+        },
+        {
+          "id": "V08",
+          "actual": "save_as",
+          "ok": true,
+          "groupMs": 0.194
+        },
+        {
+          "id": "V09",
+          "actual": "if_version",
+          "ok": true,
+          "groupMs": 0.171
+        },
+        {
+          "id": "V10",
+          "actual": "session_id",
+          "ok": true,
+          "groupMs": 0.126
+        },
+        {
+          "id": "V11",
+          "actual": "snapshot.save",
+          "ok": true,
+          "groupMs": 9.884
+        },
+        {
+          "id": "V12",
+          "actual": "snapshot.load",
+          "ok": true,
+          "groupMs": 6.348
+        },
+        {
+          "id": "V13",
+          "actual": "snapshot.watch",
+          "ok": true,
+          "groupMs": 0.449
+        },
+        {
+          "id": "V14",
+          "actual": "snapshot.unwatch",
+          "ok": true,
+          "groupMs": 0.53
+        },
+        {
+          "id": "D01",
+          "actual": "object.info",
+          "ok": true,
+          "groupMs": 0.32
+        },
+        {
+          "id": "D02",
+          "actual": "object.list",
+          "ok": true,
+          "groupMs": 12.558
+        },
+        {
+          "id": "D03",
+          "actual": "object.page",
+          "ok": true,
+          "groupMs": 3.141
+        },
+        {
+          "id": "D04",
+          "actual": "object.trace",
+          "ok": true,
+          "groupMs": 1.262
+        },
+        {
+          "id": "D05",
+          "actual": "object.fork",
+          "ok": true,
+          "groupMs": 0.746
+        },
+        {
+          "id": "D06",
+          "actual": "object.restore",
+          "ok": true,
+          "groupMs": 0.261
+        },
+        {
+          "id": "D07",
+          "actual": "table.page",
+          "ok": true,
+          "groupMs": 0.212
+        },
+        {
+          "id": "D08",
+          "actual": "table.diff",
+          "ok": true,
+          "groupMs": 8.649
+        },
+        {
+          "id": "D09",
+          "actual": "table.check",
+          "ok": true,
+          "groupMs": 2.645
+        },
+        {
+          "id": "D10",
+          "actual": "query",
+          "ok": true,
+          "groupMs": 4.197
+        },
+        {
+          "id": "D11",
+          "actual": "calc.total",
+          "ok": true,
+          "groupMs": 5.521
+        },
+        {
+          "id": "D12",
+          "actual": "calc.update",
+          "ok": true,
+          "groupMs": 1.357
+        },
+        {
+          "id": "D13",
+          "actual": "calc.page",
+          "ok": true,
+          "groupMs": 0.311
+        },
+        {
+          "id": "D14",
+          "actual": "engineering.check",
+          "ok": true,
+          "groupMs": 0.791
+        },
+        {
+          "id": "R01",
+          "actual": "recipe.search",
+          "ok": true,
+          "groupMs": 2.99
+        },
+        {
+          "id": "R02",
+          "actual": "recipe.plan",
+          "ok": true,
+          "groupMs": 1.568
+        },
+        {
+          "id": "R03",
+          "actual": "recipe.parameters",
+          "ok": true,
+          "groupMs": 1.001
+        },
+        {
+          "id": "R04",
+          "actual": "recipe.impact",
+          "ok": true,
+          "groupMs": 0.472
+        },
+        {
+          "id": "R05",
+          "actual": "recipe.test",
+          "ok": true,
+          "groupMs": 0.191
+        },
+        {
+          "id": "R06",
+          "actual": "recipe.resume",
+          "ok": true,
+          "groupMs": 0.403
+        },
+        {
+          "id": "R07",
+          "actual": "recipe.export",
+          "ok": true,
+          "groupMs": 0.607
+        },
+        {
+          "id": "R08",
+          "actual": "recipe.import",
+          "ok": true,
+          "groupMs": 2.217
+        },
+        {
+          "id": "R09",
+          "actual": "checkpoint.get",
+          "ok": true,
+          "groupMs": 0.705
+        },
+        {
+          "id": "R10",
+          "actual": "checkpoint.put",
+          "ok": true,
+          "groupMs": 0.304
+        },
+        {
+          "id": "I01",
+          "actual": "document.read",
+          "ok": true,
+          "groupMs": 2.224
+        },
+        {
+          "id": "I02",
+          "actual": "document.verify",
+          "ok": true,
+          "groupMs": 0.845
+        },
+        {
+          "id": "I03",
+          "actual": "document.diff",
+          "ok": true,
+          "groupMs": 0.482
+        },
+        {
+          "id": "I04",
+          "actual": "index.search",
+          "ok": true,
+          "groupMs": 0.301
+        },
+        {
+          "id": "I05",
+          "actual": "index.source",
+          "ok": true,
+          "groupMs": 0.296
+        },
+        {
+          "id": "I06",
+          "actual": "index.impact",
+          "ok": true,
+          "groupMs": 1.058
+        },
+        {
+          "id": "I07",
+          "actual": "index.update",
+          "ok": true,
+          "groupMs": 0.416
+        },
+        {
+          "id": "B01",
+          "actual": "node/playwright/isolated",
+          "ok": true,
+          "groupMs": 42.008
+        },
+        {
+          "id": "B02",
+          "actual": "node/playwright/isolated",
+          "ok": true,
+          "groupMs": 43.204
+        },
+        {
+          "id": "B03",
+          "actual": "node/playwright/isolated",
+          "ok": true,
+          "groupMs": 32.929
+        },
+        {
+          "id": "B04",
+          "actual": "node/playwright/isolated",
+          "ok": true,
+          "groupMs": 43.167
+        },
+        {
+          "id": "B05",
+          "actual": "node/acorn",
+          "ok": true,
+          "groupMs": 14.372
+        },
+        {
+          "id": "B06",
+          "actual": "sourceText",
+          "ok": true,
+          "groupMs": 2.033
+        },
+        {
+          "id": "B07",
+          "actual": "answer",
+          "ok": true,
+          "groupMs": 1.19
+        },
+        {
+          "id": "B08",
+          "actual": "code_mode",
+          "ok": true,
+          "groupMs": 1.817
+        },
+        {
+          "id": "B09",
+          "actual": "service_mcp",
+          "ok": true,
+          "groupMs": 7.81
+        },
+        {
+          "id": "B10",
+          "actual": "clarify",
+          "ok": true,
+          "groupMs": 7.724
+        },
+        {
+          "id": "B11",
+          "actual": "doctor",
+          "ok": true,
+          "groupMs": 2.992
+        },
+        {
+          "id": "B12",
+          "actual": "profile",
+          "ok": true,
+          "groupMs": 1.57
+        },
+        {
+          "id": "B13",
+          "actual": "js_reset",
+          "ok": true,
+          "groupMs": 0.86
+        },
+        {
+          "id": "B14",
+          "actual": "exec_session_reset",
+          "ok": true,
+          "groupMs": 0.878
+        },
+        {
+          "id": "B15",
+          "actual": "view",
+          "ok": true,
+          "groupMs": 0.546
+        },
+        {
+          "id": "B16",
+          "actual": "native_settings",
+          "ok": true,
+          "groupMs": 0.321
+        }
+      ],
+      "passed": 97
+    },
+    "batch": {
+      "tag": "native-920dfa1108d1030f",
+      "mode": "batch",
+      "digest": "49ff4a06763c4c7eb7e83f9d85ab73a67a625de8e2860186f630343b6ea83af0",
+      "rows": [
+        {
+          "id": "E01",
+          "actual": "edit.apply:yes",
+          "ok": true,
+          "groupMs": 82.577
+        },
+        {
+          "id": "E02",
+          "actual": "edit.apply:yes",
+          "ok": true
+        },
+        {
+          "id": "E03",
+          "actual": "edit.apply:no",
+          "ok": true
+        },
+        {
+          "id": "E04",
+          "actual": "edit.apply:no",
+          "ok": true
+        },
+        {
+          "id": "E05",
+          "actual": "edit.apply:no",
+          "ok": true
+        },
+        {
+          "id": "E06",
+          "actual": "edit.apply:yes",
+          "ok": true
+        },
+        {
+          "id": "E07",
+          "actual": "edit.rerun:yes",
+          "ok": true
+        },
+        {
+          "id": "E08",
+          "actual": "edit.rerun:yes",
+          "ok": true
+        },
+        {
+          "id": "E09",
+          "actual": "edit.history:no",
+          "ok": true
+        },
+        {
+          "id": "E10",
+          "actual": "edit.find:no",
+          "ok": true
+        },
+        {
+          "id": "E11",
+          "actual": "edit.show:no",
+          "ok": true
+        },
+        {
+          "id": "E12",
+          "actual": "edit.diff:no",
+          "ok": true
+        },
+        {
+          "id": "E13",
+          "actual": "edit.fork:no",
+          "ok": true,
+          "groupMs": 226.625
+        },
+        {
+          "id": "E14",
+          "actual": "edit.rollback:no",
+          "ok": true
+        },
+        {
+          "id": "E15",
+          "actual": "edit.export:no",
+          "ok": true
+        },
+        {
+          "id": "E16",
+          "actual": "edit.export:no",
+          "ok": true
+        },
+        {
+          "id": "E17",
+          "actual": "save_source",
+          "ok": true
+        },
+        {
+          "id": "E18",
+          "actual": "save_source",
+          "ok": true
+        },
+        {
+          "id": "E19",
+          "actual": "sourceText",
+          "ok": true
+        },
+        {
+          "id": "E20",
+          "actual": "apply_patch",
+          "ok": true
+        },
+        {
+          "id": "E21",
+          "actual": "script_path",
+          "ok": true
+        },
+        {
+          "id": "E22",
+          "actual": "mode.isolated",
+          "ok": true
+        },
+        {
+          "id": "E23",
+          "actual": "mode.detached",
+          "ok": true
+        },
+        {
+          "id": "E24",
+          "actual": "session_id",
+          "ok": true
+        },
+        {
+          "id": "J01",
+          "actual": "job_id",
+          "ok": true,
+          "groupMs": 4.24
+        },
+        {
+          "id": "J02",
+          "actual": "job_ids",
+          "ok": true
+        },
+        {
+          "id": "J03",
+          "actual": "job_ids",
+          "ok": true
+        },
+        {
+          "id": "J04",
+          "actual": "exec_job",
+          "ok": true
+        },
+        {
+          "id": "J05",
+          "actual": "exec_wait",
+          "ok": true
+        },
+        {
+          "id": "J06",
+          "actual": "job_id",
+          "ok": true
+        },
+        {
+          "id": "J07",
+          "actual": "job_id",
+          "ok": true
+        },
+        {
+          "id": "J08",
+          "actual": "job_id",
+          "ok": true
+        },
+        {
+          "id": "J09",
+          "actual": "job_id",
+          "ok": true
+        },
+        {
+          "id": "J10",
+          "actual": "values.capture",
+          "ok": true
+        },
+        {
+          "id": "J11",
+          "actual": "values.capture",
+          "ok": true
+        },
+        {
+          "id": "J12",
+          "actual": "clarify",
+          "ok": true
+        },
+        {
+          "id": "V01",
+          "actual": "values.list",
+          "ok": true,
+          "groupMs": 53.434
+        },
+        {
+          "id": "V02",
+          "actual": "values.put",
+          "ok": true
+        },
+        {
+          "id": "V03",
+          "actual": "values.read",
+          "ok": true
+        },
+        {
+          "id": "V04",
+          "actual": "values.drop",
+          "ok": true
+        },
+        {
+          "id": "V05",
+          "actual": "load_parts",
+          "ok": true
+        },
+        {
+          "id": "V06",
+          "actual": "load_versions",
+          "ok": true
+        },
+        {
+          "id": "V07",
+          "actual": "load_values",
+          "ok": true
+        },
+        {
+          "id": "V08",
+          "actual": "save_as",
+          "ok": true
+        },
+        {
+          "id": "V09",
+          "actual": "if_version",
+          "ok": true
+        },
+        {
+          "id": "V10",
+          "actual": "session_id",
+          "ok": true
+        },
+        {
+          "id": "V11",
+          "actual": "snapshot.save",
+          "ok": true
+        },
+        {
+          "id": "V12",
+          "actual": "snapshot.load",
+          "ok": true
+        },
+        {
+          "id": "V13",
+          "actual": "snapshot.watch",
+          "ok": true,
+          "groupMs": 79.08
+        },
+        {
+          "id": "V14",
+          "actual": "snapshot.unwatch",
+          "ok": true
+        },
+        {
+          "id": "D01",
+          "actual": "object.info",
+          "ok": true
+        },
+        {
+          "id": "D02",
+          "actual": "object.list",
+          "ok": true
+        },
+        {
+          "id": "D03",
+          "actual": "object.page",
+          "ok": true
+        },
+        {
+          "id": "D04",
+          "actual": "object.trace",
+          "ok": true
+        },
+        {
+          "id": "D05",
+          "actual": "object.fork",
+          "ok": true
+        },
+        {
+          "id": "D06",
+          "actual": "object.restore",
+          "ok": true
+        },
+        {
+          "id": "D07",
+          "actual": "table.page",
+          "ok": true
+        },
+        {
+          "id": "D08",
+          "actual": "table.diff",
+          "ok": true
+        },
+        {
+          "id": "D09",
+          "actual": "table.check",
+          "ok": true
+        },
+        {
+          "id": "D10",
+          "actual": "query",
+          "ok": true
+        },
+        {
+          "id": "D11",
+          "actual": "calc.total",
+          "ok": true,
+          "groupMs": 43.713
+        },
+        {
+          "id": "D12",
+          "actual": "calc.update",
+          "ok": true
+        },
+        {
+          "id": "D13",
+          "actual": "calc.page",
+          "ok": true
+        },
+        {
+          "id": "D14",
+          "actual": "engineering.check",
+          "ok": true
+        },
+        {
+          "id": "R01",
+          "actual": "recipe.search",
+          "ok": true
+        },
+        {
+          "id": "R02",
+          "actual": "recipe.plan",
+          "ok": true
+        },
+        {
+          "id": "R03",
+          "actual": "recipe.parameters",
+          "ok": true
+        },
+        {
+          "id": "R04",
+          "actual": "recipe.impact",
+          "ok": true
+        },
+        {
+          "id": "R05",
+          "actual": "recipe.test",
+          "ok": true
+        },
+        {
+          "id": "R06",
+          "actual": "recipe.resume",
+          "ok": true
+        },
+        {
+          "id": "R07",
+          "actual": "recipe.export",
+          "ok": true
+        },
+        {
+          "id": "R08",
+          "actual": "recipe.import",
+          "ok": true
+        },
+        {
+          "id": "R09",
+          "actual": "checkpoint.get",
+          "ok": true,
+          "groupMs": 219.634
+        },
+        {
+          "id": "R10",
+          "actual": "checkpoint.put",
+          "ok": true
+        },
+        {
+          "id": "I01",
+          "actual": "document.read",
+          "ok": true
+        },
+        {
+          "id": "I02",
+          "actual": "document.verify",
+          "ok": true
+        },
+        {
+          "id": "I03",
+          "actual": "document.diff",
+          "ok": true
+        },
+        {
+          "id": "I04",
+          "actual": "index.search",
+          "ok": true
+        },
+        {
+          "id": "I05",
+          "actual": "index.source",
+          "ok": true
+        },
+        {
+          "id": "I06",
+          "actual": "index.impact",
+          "ok": true
+        },
+        {
+          "id": "I07",
+          "actual": "index.update",
+          "ok": true
+        },
+        {
+          "id": "B01",
+          "actual": "node/playwright/isolated",
+          "ok": true
+        },
+        {
+          "id": "B02",
+          "actual": "node/playwright/isolated",
+          "ok": true
+        },
+        {
+          "id": "B03",
+          "actual": "node/playwright/isolated",
+          "ok": true
+        },
+        {
+          "id": "B04",
+          "actual": "node/playwright/isolated",
+          "ok": true,
+          "groupMs": 46.741
+        },
+        {
+          "id": "B05",
+          "actual": "node/acorn",
+          "ok": true
+        },
+        {
+          "id": "B06",
+          "actual": "sourceText",
+          "ok": true
+        },
+        {
+          "id": "B07",
+          "actual": "answer",
+          "ok": true
+        },
+        {
+          "id": "B08",
+          "actual": "code_mode",
+          "ok": true
+        },
+        {
+          "id": "B09",
+          "actual": "service_mcp",
+          "ok": true
+        },
+        {
+          "id": "B10",
+          "actual": "clarify",
+          "ok": true
+        },
+        {
+          "id": "B11",
+          "actual": "doctor",
+          "ok": true
+        },
+        {
+          "id": "B12",
+          "actual": "profile",
+          "ok": true
+        },
+        {
+          "id": "B13",
+          "actual": "js_reset",
+          "ok": true
+        },
+        {
+          "id": "B14",
+          "actual": "exec_session_reset",
+          "ok": true
+        },
+        {
+          "id": "B15",
+          "actual": "view",
+          "ok": true
+        },
+        {
+          "id": "B16",
+          "actual": "native_settings",
+          "ok": true,
+          "groupMs": 1.585
+        }
+      ],
+      "passed": 97
+    }
+  },
+  "field": {
+    "before": [
+      [
+        "pint",
+        "pint",
+        "python",
+        "1.0.56",
+        false
+      ],
+      [
+        "networkx",
+        "networkx",
+        "python",
+        "1.0.56",
+        false
+      ],
+      [
+        "shapely",
+        "shapely",
+        "python",
+        "1.0.56",
+        false
+      ],
+      [
+        "rapidfuzz",
+        "rapidfuzz",
+        "python",
+        "1.0.56",
+        false
+      ],
+      [
+        "scipy",
+        "scipy",
+        "python",
+        "1.0.56",
+        false
+      ],
+      [
+        "lxml",
+        null,
+        "-",
+        "1.0.56",
+        false
+      ],
+      [
+        "openpyxl",
+        "openpyxl",
+        "python",
+        "1.0.56",
+        false
+      ],
+      [
+        "polars",
+        "polars",
+        "python",
+        "1.0.56",
+        false
+      ],
+      [
+        "ezdxf",
+        "ezdxf",
+        "python",
+        "1.0.56",
+        false
+      ],
+      [
+        "pdfplumber",
+        "pdfplumber",
+        "python",
+        "1.0.56",
+        false
+      ],
+      [
+        "yaml",
+        "yaml",
+        "node",
+        "1.0.56",
+        false
+      ],
+      [
+        "papaparse",
+        "papaparse",
+        "node",
+        "1.0.56",
+        false
+      ],
+      [
+        "ajv",
+        "ajv",
+        "node",
+        "1.0.56",
+        false
+      ],
+      [
+        "iconv-lite",
+        "iconv-lite",
+        "node",
+        "1.0.56",
+        false
+      ],
+      [
+        "svg-path-parser",
+        "svg-path-parser",
+        "node",
+        "1.0.56",
+        false
+      ],
+      [
+        "jmespath",
+        "jmespath",
+        "node",
+        "1.0.56",
+        false
+      ],
+      [
+        "decimal.js",
+        "decimal.js",
+        "bun",
+        "1.0.56",
+        false
+      ],
+      [
+        "fflate",
+        "fflate",
+        "bun",
+        "1.0.56",
+        false
+      ],
+      [
+        "semver",
+        "semver",
+        "bun",
+        "1.0.56",
+        false
+      ],
+      [
+        "fast-xml-parser",
+        "fast-xml-parser",
+        "bun",
+        "1.0.56",
+        false
+      ],
+      [
+        "ImportExcel",
+        "ImportExcel",
+        "powershell",
+        "1.0.56",
+        false
+      ],
+      [
+        "powershell-yaml",
+        "powershell-yaml",
+        "powershell",
+        "1.0.56",
+        false
+      ],
+      [
+        "PSScriptAnalyzer",
+        "PSScriptAnalyzer",
+        "powershell",
+        "1.0.56",
+        false
+      ],
+      [
+        "PowerHTML",
+        "PowerHTML",
+        "powershell",
+        "1.0.56",
+        false
+      ]
+    ],
+    "after": [
+      [
+        "pint",
+        "pint",
+        "python",
+        "1.0.57",
+        false
+      ],
+      [
+        "networkx",
+        "networkx",
+        "python",
+        "1.0.57",
+        false
+      ],
+      [
+        "shapely",
+        "shapely",
+        "python",
+        "1.0.57",
+        false
+      ],
+      [
+        "rapidfuzz",
+        "rapidfuzz",
+        "python",
+        "1.0.57",
+        false
+      ],
+      [
+        "scipy",
+        "scipy",
+        "python",
+        "1.0.57",
+        false
+      ],
+      [
+        "lxml",
+        "lxml",
+        "python",
+        "1.0.57",
+        false
+      ],
+      [
+        "openpyxl",
+        "openpyxl",
+        "python",
+        "1.0.57",
+        false
+      ],
+      [
+        "polars",
+        "polars",
+        "python",
+        "1.0.57",
+        false
+      ],
+      [
+        "ezdxf",
+        "ezdxf",
+        "python",
+        "1.0.57",
+        false
+      ],
+      [
+        "pdfplumber",
+        "pdfplumber",
+        "python",
+        "1.0.57",
+        false
+      ],
+      [
+        "yaml",
+        "yaml",
+        "node",
+        "1.0.57",
+        false
+      ],
+      [
+        "papaparse",
+        "papaparse",
+        "node",
+        "1.0.57",
+        false
+      ],
+      [
+        "ajv",
+        "ajv",
+        "node",
+        "1.0.57",
+        false
+      ],
+      [
+        "iconv-lite",
+        "iconv-lite",
+        "node",
+        "1.0.57",
+        false
+      ],
+      [
+        "svg-path-parser",
+        "svg-path-parser",
+        "node",
+        "1.0.57",
+        false
+      ],
+      [
+        "jmespath",
+        "jmespath",
+        "node",
+        "1.0.57",
+        false
+      ],
+      [
+        "decimal.js",
+        "decimal.js",
+        "bun",
+        "1.0.57",
+        false
+      ],
+      [
+        "fflate",
+        "fflate",
+        "bun",
+        "1.0.57",
+        false
+      ],
+      [
+        "semver",
+        "semver",
+        "bun",
+        "1.0.57",
+        false
+      ],
+      [
+        "fast-xml-parser",
+        "fast-xml-parser",
+        "bun",
+        "1.0.57",
+        false
+      ],
+      [
+        "ImportExcel",
+        "ImportExcel",
+        "powershell",
+        "1.0.57",
+        false
+      ],
+      [
+        "powershell-yaml",
+        "powershell-yaml",
+        "powershell",
+        "1.0.57",
+        false
+      ],
+      [
+        "PSScriptAnalyzer",
+        "PSScriptAnalyzer",
+        "powershell",
+        "1.0.57",
+        false
+      ],
+      [
+        "PowerHTML",
+        "PowerHTML",
+        "powershell",
+        "1.0.57",
+        false
+      ]
+    ]
+  },
+  "fieldCases": "29d16f937f52e8067ae9773a8ff966bc8646f5bb7902a7b11b5beb74e41f0dc0",
+  "fieldDriver": "899b2d39397876f0b944cbf77fff7456c7b9f2602af5f0838f84f45b0f0ce7ec"
+}

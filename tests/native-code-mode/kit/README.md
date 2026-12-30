@@ -1,6 +1,10 @@
 # Native и Code Mode
 
-**Версия 1.0.56 для Windows x64.** [Установка](../../../plugins/native-code-mode/README.md) · [Что изменилось](docs/release-1.0.56.md) · [Как принимается решение](docs/architecture-154.md) · [Проверки 1.0.56](docs/verification-156.md) · [Карта 230 применений](docs/usage-154.json) · [22 команды](docs/commands.md) · [Поиск в проектах, 1.0.55](docs/verification-155.md)
+**Версия 1.0.57 для Windows x64.** [Установка](../../../plugins/native-code-mode/README.md) · [Что изменилось](docs/release-1.0.57.md) · [58 типов ошибок](../../../plugins/native-code-mode/skills/native-optimize/references/techniques.md) · [Проверки](docs/verification-157.md) · [Архитектура](docs/architecture-154.md) · [230 применений](docs/usage-154.json) · [22 команды](docs/commands.md)
+
+**Правка ячейки.** Сохраните ссылку `structuredContent.source_revision.ref` после первого запуска. Передайте `edit.ref` и `changes` с номерами исходных строк. Если в `expected` указан старый текст и он расходится с сохранённым, Native отклонит правку до запуска. Для других входных данных используйте `rerun`, для сохранения выполненного кода в файл — `export`. В Code Mode ссылки поддерживают `flow.ref` и `flow.edit`. [Примеры](../../../plugins/native-code-mode/skills/native-execution/references/edits.md)
+
+**Подбор среды.** Проверьте `selection.launch` вместе с именем библиотеки. В одном проекте Node.js код запускается в REPL, в другом пакету может требоваться отдельный процесс. [Подбор инструмента](../../../plugins/native-code-mode/skills/native-execution/references/workbench.md) · [Изменения 1.0.56](docs/release-1.0.56.md) · [Проверки 1.0.56](docs/verification-156.md)
 
 **Четыре пробела на уровень.** В диагностике и сравнении кода номер строки и знак правки занимают отдельное место. Копирование сохраняет исходные пробелы, табуляцию и строковые литералы. Если исправлен только отступ, сравнение показывает разницу.
 

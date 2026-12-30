@@ -1,0 +1,79 @@
+{
+  "version": "1.0.57",
+  "engine": "native-920dfa1108d1030f",
+  "inventory": "d518a6831868e83842889b7b8c2c9416027bc1acac73ad78c8474fff9ca29fc9",
+  "driver": "46c30874cc9ed1061e86b69ad177ebd2c4c1249c6b08a6524bb75e2fe62f5ee4",
+  "fixture": true,
+  "inference": false,
+  "host": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+  "calls": [
+    {
+      "keys": [
+        "op",
+        "output_format",
+        "title"
+      ],
+      "action": "kit",
+      "ms": 181,
+      "status": "completed"
+    },
+    {
+      "keys": [
+        "inputs",
+        "op",
+        "output_format",
+        "title"
+      ],
+      "action": "help",
+      "ms": 253,
+      "status": "completed"
+    },
+    {
+      "keys": [
+        "args",
+        "code",
+        "language",
+        "mode",
+        "output_format",
+        "project",
+        "timeout_ms",
+        "title"
+      ],
+      "action": "node",
+      "ms": 1486,
+      "status": "completed"
+    },
+    {
+      "keys": [
+        "job_id",
+        "output_format",
+        "title",
+        "wait_total_ms"
+      ],
+      "action": "wait",
+      "ms": 1813,
+      "status": "completed"
+    }
+  ],
+  "result": {
+    "key": "node/playwright",
+    "lib": "1.62.1",
+    "mode": "isolated",
+    "launch": "isolated",
+    "exit": 0,
+    "bundled": false,
+    "version": "159.0.4402.78",
+    "sizes": [
+      [
+        220,
+        120,
+        "42"
+      ],
+      [
+        320,
+        80,
+        "42"
+      ]
+    ]
+  }
+}
