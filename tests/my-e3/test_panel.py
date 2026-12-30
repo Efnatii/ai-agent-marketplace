@@ -194,6 +194,40 @@ class PanelViewer(unittest.TestCase):
         subprocess.run([shutil.which('node'), '-'], input=(viewer+'\n'+fixture).encode('utf8'),
                        check=True, timeout=15)
 
+    @unittest.skipUnless(shutil.which('node'), 'Requires Node.js to exercise the viewer')
+    def test_contacts_in_the_picker_are_specific_to_the_card(self):
+        viewer = '\n'.join((test_mcp.PLUGIN/'ui'/name).read_text(encoding='utf8')
+                           for name in ('cad-picker.js', 'cad-products.js', 'cad-library.js'))
+        fixture = r"""
+        const assert = require('node:assert/strict');
+        const syms = Object.fromEntries(['g755_co','g755_co_neutral','g755_no','g755_nc','g756_coil']
+          .map(key=>[key,{box:[0,0,10,10],draw:[1],title:key}]));
+        const aux = {kind:'B_ITEM',title:'Socomec ATyS d M',article:'13091001'};
+        const switcher = {...aux,article:'93232010'};
+        const relay = {kind:'GUIDED',related:['g756_coil','g755_no','g755_nc','g755_co'],
+          groups:[['11','12',null],['33',null,'34']]};
+        const counts = {...relay,groups:[],data:{ports:{contact_groups:[{kind:'2NO+1NC'},{kind:'SEMICONDUCTOR'}]}}};
+        const keaz = {kind:'AUX_CONTACT',article:'309091',maker:'КЭАЗ',title:'OptiDin BM63-МССК 2-ОМ4',
+          data:{pins:[['11'],['12'],['14']]},related:['g755_co','g755_no','g755_nc']};
+        const inputs=[aux,switcher,relay,counts,keaz],before=JSON.stringify(inputs);
+        const view=cadLibrary.lookup(inputs,syms,{}),idx=cadLibrary.shapeIndex(inputs,view,syms,{},String);
+        assert.deepEqual(view(aux).signs,['g755_co','g755_co','g755_co']);
+        assert.deepEqual(view(switcher).signs,['g755_co_neutral']);
+        assert.equal(cadProducts.get({...aux,maker:'Other'}),undefined);
+        assert.equal(cadProducts.get({...aux,title:'Other'}),undefined);
+        assert.equal(cadProducts.get({...aux,kind:'COIL'}),undefined);
+        assert.equal(cadProducts.get({...aux,article:'13091001-A'}),undefined);
+        assert.deepEqual(view(relay).signs,['g756_coil','g755_no','g755_nc']);
+        assert.deepEqual(view(counts).signs,view(relay).signs);
+        assert.ok(view(keaz).caution);
+        assert.deepEqual(cadLibrary.terminals(keaz),['11','12','14']);
+        assert.deepEqual(inputs.filter(x=>idx.includes(x,'g:g755_co')),[aux,keaz]);
+        assert.match(idx.list.find(([k])=>k==='g:g755_co')[1],/ · 2$/);
+        assert.equal(JSON.stringify(inputs),before);
+        """
+        subprocess.run([shutil.which('node'), '-'], input=(viewer+'\n'+fixture).encode('utf8'),
+                       check=True, timeout=15)
+
     def test_identical_board_in_server_and_export(self):
         from engine.panel_view import template
         code = []
@@ -209,6 +243,7 @@ class PanelViewer(unittest.TestCase):
                          'role-signs.js', 'logic-field.js', 'bus-field.js',
                          'power-graph.js', 'pole-view.js', 'interval-plot.js', 'compare-data.js', 'compare.js','compare.css',
                          'cad-picker.js', 'cad-marks.js', 'cad-controls.js', 'cad-sheets.js', 'cad-library.js',
+                         'cad-ink.js', 'cad-products.js',
                          'cad-readings.js', 'cad-permits.js', 'cad-picker.css', 'cad-surface.css'):
                 asset = (test_mcp.PLUGIN/'ui'/name).read_text(encoding='utf8')
                 self.assertEqual(page.count(asset), 1, name)

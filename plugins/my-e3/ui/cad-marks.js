@@ -56,6 +56,8 @@ const cadMarks=(()=>{
    busPart:'M-16 -8H6V-3H-16ZM-6 3H16V8H-6ZM-2 -3V3M2 -3V3',
    sleeve:'M-17 -9H-8L-3 -5H16V5H-3L-8 9H-17ZM-3 -5V5M-8 -9V9',
    cover:'M-15 -12H15V12H-15ZM-10 -7H10V7H-10Z',
+   isolatedInput:'M-18 0H-12V-12H12V12H-12V0M12 0H18M-2 -10V10M2 -10V10M-10 4L-5 -4M5 4V-4H10',
+   annunciator:'M-18 -12H18V12H-18ZM-6 -12V12M6 -12V12M-18 0H18M-15 -6H-9M9 6H15',
    rotate:'M14 2A14 14 0 1 0 -2 14M6 -2L14 3L18 -6',
    note:'M-12 -11H12V6H-3L-9 12V6H-12ZM-6 -5H6M-6 0H2'
  };
@@ -122,7 +124,7 @@ const cadMarks=(()=>{
  const defaults={seq:'wave',op:'relay',signal:'signal',memPath:'memory',boardPlane:'bus',boardRoute:'split',timeClass:'width',timeSignal:'timer',level:'mixed',duty:'split',start:'wave',ev:'trial',focusModule:'model',chainKind:'rail',probeCase:'feedback',embeddedSignal:'and',bodySource:'panel',netService:'split',netClass:'stack',hideView:'tap',linkedSigns:'switch',sample:'wave',boundsFilter:'bounds',candidateSignal:'timer',timerFilter:'timer',memShot:'wave',joinPick:'inputPair',mount:'mounting',family:'phases',supplyProfile:'source',rail:'bus',studyFilter:'diff',stageFilter:'tree',busKey:'bus',target:'tree',tree:'formula',limb:'split',center:'model'};
  const windows={all:'table',edges:'mixed',edge:'mixed',tight:'width',review:'flags',intermediate:'bounds',stable:'one',single:'crosshair'};
  const byKind={
-   level:{0:'zero',1:'one','*':'mixed'},linkedSigns:{all:'stack',yes:'switch',pins:'terminal',peer:'diff',role:'model',no:'gap'},
+   level:{0:'zero',1:'one','*':'mixed'},linkedSigns:{all:'stack',yes:'switch',pins:'terminal',peer:'diff',catalog:'sheet',groups:'pole',review:'flags',role:'model',no:'gap'},
    chainKind:{all:'rail',target:'motor',open:'gap',up:'missingPath',risk:'flags',effect:'feedback'},
    studyFilter:{all:'table',relevant:'crosshair',delta:'diff',negative:'fail',unknown:'gap'},
    timeClass:windows,boundsFilter:windows,bodySource:{network:'breaker',bodies:'coil'},hideView:{grid:'table',list:'inputPair'},

@@ -11,6 +11,13 @@ const Atlas=(()=>{
  const cards=book.cards,sets=book.configs,geo=signs.symbols,byId=new Map(cards.map(c=>[c.id,c])),
    byKey=new Map(geo.map(g=>[g.id,g])),setKey=new Map(sets.map(c=>[c.id,c])),
    family=cadFamilies,classes=cadClasses;
+ const counts=new Map();
+ for(const c of cards)if(c.article)counts.set(c.article,(counts.get(c.article)||0)+1);
+ const ink=cadInk(key=>byKey.get(key),H,(x,y,t)=>txt(x,y,t,12,dark,'middle'));
+ const geometry=Object.fromEntries(byKey),visual=cadLibrary.lookup(cards,geometry,ink);
+ let filters;
+ const maker=c=>c.maker||visual(c).product?.maker||'';
+ const partLabel=c=>visual(c).product?.role||visual(c).role&&visual(c).reason||getLabel(c);
  const getLabel=c=>classes[c?.kind]||c?.kind||'Без типа',has=k=>Object.hasOwn(titles,k),keys=Object.keys(titles);
  const refs={V4:'Каталог',A:'Архив A',B:'Архив B',R:'Модели реле',G7:'Исполнения',T7:'Датчики',C2:'Дополнения',CAT:'Компоненты'};
  const profiles=Object.keys(book.profiles||{}).reverse().sort((a,b)=>b.split('/')[0].localeCompare(a.split('/')[0])||a.localeCompare(b));
@@ -104,7 +111,7 @@ const Atlas=(()=>{
  const pinsInfo=g=>Object.entries(g.pins||{}).map(([k,p])=>kv(k,p.map(i18n).join('  ·  ')+' мм')).join('');
  function glyphDetails(g){
    if(!g)return pad('Выберите знак');
-   const related=cards.filter(c=>c.related.includes(g.id)),approx=Object.values(g.adjust||{}).length;
+   const related=cards.filter(c=>visual(c).signs.includes(g.id)),approx=Object.values(g.adjust||{}).length;
    return pad('<h2>'+H(g.title)+'</h2>'+kv('ID',g.id)+kv('Семейство',family[g.family]||g.family)+
     kv('Источник',sourceLine(g))+(g.representation?kv('Исполнение',g.representation):'')+
     (g.ref_status==='Поиск'?'<p>В указателе нужна сверка страницы.</p>':'')+
@@ -132,7 +139,7 @@ const Atlas=(()=>{
    let art='';
    if(!s.solo&&(s.q||s.group||s.second))tools+=button('atClear','','Сбросить');
    if(g&&s.solo){
-     tools=button('atBack','','← К знакам')+button('atDots','',dotsOn?'● Выводы':'○ Выводы',dotsOn?'active':'')+
+     tools=(s.card?button('atReturnCard',s.card,'К карточке'):'')+button('atBack','','← К знакам')+button('atDots','',dotsOn?'● Выводы':'○ Выводы',dotsOn?'active':'')+
        sum('Знак',g.id)+sum('Поворот вида',turn+'°')+button('atTurn','','↻ 90°');
      art=header(0,10,sourceLine(g),g.title,g.representation||'')+hr(0,82,900)+
        glyph(g,450,310,625,347,{pins:dotsOn,names:Object.keys(g.pins||{}).length<=9,rot:turn})+
@@ -180,7 +187,12 @@ const Atlas=(()=>{
  function dataDetails(c){
    if(!c)return pad('Выберите карточку');
    const src=c.data||{},numbers=paramList(c),kits=kitRows(c),related=cards.filter(o=>o.id!==c.id&&c.article&&c.article===o.article);
-   let body='<h2>'+H(c.title)+'</h2>'+kv('Артикул',c.article)+kv('Карточка',c.id)+kv('Производитель',c.maker)+kv('Тип',c.kind)+kv('Источник',refs[c.scope]);
+   let body='<h2>'+H(c.title)+'</h2>'+kv('Артикул',c.article)+kv('Карточка',c.id)+kv('Производитель',maker(c))+kv('Тип',partLabel(c))+kv('Источник',refs[c.scope]);
+   const v=visual(c);
+   body+=kv('Знак',cadLibrary.stockOrigin[v.mode])+cadProducts.links(v.product,H);
+   if(v.caution)body+='<p class="atlas-warn">'+H(v.caution)+'</p>';
+   if(v.product?.extra)body+='<p>'+H(v.product.extra)+'</p>';
+   if(v.peer)body+=sub('atCard',v.peer,v.reason);
    if(kits.length)body+=label('Комплекты')+kits.map(k=>sub('atKit',k.id,k.role)).join('');
    if(local){
      const used=profiles.flatMap(pr=>cardHits(c,pr).map(z=>[pr,z.tag]));
@@ -188,10 +200,11 @@ const Atlas=(()=>{
    }
    if(numbers.length)body+=label('Характеристики')+numbers.map(([k,v,t,f])=>'<div title="'+H(joiner([f,t]))+'">'+kv(k,v)+'</div>').join('');
    if(src.term||src.terminals||src.coil)body+=label('Подключение')+'<p>'+H(brief(src.term||src.terminals||src.coil))+'</p>';
-   if(c.terminals.length)body+=label('Выводы · '+c.terminals.length)+'<div class="atlas-chips">'+c.terminals.map(t=>badge(t)).join('')+'</div>';
+   const pins=c.terminals.length?c.terminals:cadLibrary.terminals(c);
+   if(pins.length)body+=label('Выводы · '+pins.length)+'<div class="atlas-chips">'+pins.map(t=>badge(t)).join('')+'</div>';
    if(src.ports?.contact_groups?.length)body+=label('Состав групп')+src.ports.contact_groups.map(g=>kv(g.kind,g.common_pin?joiner([g.common_pin,g.nc?'НЗ '+g.nc:'',g.no?'НО '+g.no:'']):g.count?g.count+' шт.':'Без распиновки')).join('');
    if(src.ports?.pins?.length)body+=label('Обозначения')+src.ports.pins.map(z=>kv(z.id,joiner([z.domain,z.role]))).join('');
-   if(c.related.length)body+=label('Знаки по функции')+c.related.map(k=>sub('atSign',k,byKey.get(k)?.title||k)).join('');
+   if(v.signs.length)body+=label('УГО')+v.signs.map((k,i)=>sub('atSign',k,v.captions?.[i]||byKey.get(k)?.title||k)).join('');
    if(related.length)body+=label('Другие записи артикула')+related.map(o=>sub('atCard',o.id,refs[o.scope]+' · '+getLabel(o))).join('');
    for(const [k,title]of [['mount','Монтаж'],['limits','Пределы'],['missing','Не подтверждено'],['restriction','Ограничения'],['scope','Область'],['note','Условия'],['characteristics','Характеристики'],['locator','Раздел источника']]){
      if(src[k]&&Object.keys(src[k]).length&&(k!=='characteristics'||typeof src[k]==='string'))body+=label(title)+'<p>'+H(brief(src[k]))+'</p>'
@@ -199,22 +212,40 @@ const Atlas=(()=>{
    if(src.source||src.evidence)body+=label('Основание')+sourceButtons(src.source||src.evidence);
    return pad(body+'<p class="atlas-warn">Карточка для подбора. Назначение и пригодность проверяются для конкретной цепи.</p>')
  }
+ function mark(v,x,y,scale){
+   const art=v.role?ink.figure(v.role,0,0,1,'currentColor'):cadMarks.art(v.symbol||'gap');
+   return '<g data-sign-source="'+H(v.mode)+'" color="'+live+'" transform="translate('+x+' '+y+') scale('+scale+')">'+art+'</g>'
+ }
+ function preview(c,x,y){
+   const v=visual(c),g=byKey.get(pState.parts.shape?.startsWith('g:')?pState.parts.shape.slice(2):v.signs[0]);
+   const shape=g?glyph(g,0,0,36,27,{color:dark}):mark(v,0,0,.9);
+   return '<g data-preview="'+H(c.id)+'" data-origin="'+H(v.mode)+'" transform="translate('+x+' '+y+')">'+
+     '<title>'+H(v.reason)+'</title>'+shape+'</g>'
+ }
  function cardScene(c,x,y){
    if(!c)return '';
-   const show=(c.related||[]).slice(0,3).map(k=>byKey.get(k)).filter(Boolean);
-   const rows=paramList(c),t=c.terminals,spec=c.data?.ports?.contact_groups||[];
-   let z=lcd(x,y,take(joiner([c.maker||getLabel(c),c.article||c.key]),56),live,13)+
-     field(x,y+30,c.title,46,dark,17)+lead(x,y+54,joiner([getLabel(c),refs[c.scope],c.groups.length?'Группы · '+c.groups.length:'',t.length?'Выводы · '+t.length:'']),62)+hr(x,y+76,476);
+   const v=visual(c),selected=pState.parts.shape||'',slots=v.signs.map((k,i)=>({k,i}));
+   const contacts=c.kind!=='TERMINAL'&&c.groups.length>0;
+   const target=slots.findIndex(p=>'g:'+p.k===selected);
+   if(target>=3)slots.unshift(...slots.splice(target,1));
+   const shownSlots=slots.slice(0,3),show=shownSlots.map(s=>byKey.get(s.k)).filter(Boolean);
+   const rows=paramList(c),t=c.terminals.length?c.terminals:cadLibrary.terminals(c),spec=c.data?.ports?.contact_groups||[];
+   let z=lcd(x,y,take(joiner([maker(c)||getLabel(c),c.article||c.key]),56),live,13)+
+     field(x,y+30,c.title,46,dark,17)+lead(x,y+54,joiner([partLabel(c),refs[c.scope],contacts?'Группы · '+c.groups.length:'',t.length?'Выводы · '+t.length:'']),62)+hr(x,y+76,476);
    const n=show.length;
    if(n)for(const [j,g]of show.entries()){
      const a=x+(j+.5)*476/n,b=y+152;
-     z+=clickable('atSign',g.id,glyph(g,a,b,Math.min(128,434/n),82,{pins:true})+txt(a,y+221,take(g.title,Math.floor(68/n)),12,muted),g.title+' · '+sourceLine(g))
+     z+=clickable('atSign',g.id,glyph(g,a,b,Math.min(128,434/n),82,{pins:v.mode==='yes'})+txt(a,y+221,take(v.captions?.[shownSlots[j].i]||g.title,Math.floor(68/n)),12,muted),g.title+' · '+sourceLine(g))
    }
-   if(n)z+=lead(x,y+96,'Знаки по функции',25,live);
-   let y2=y+(n?254:112);
-   if(c.groups.length){z+=contactArt(c,x,y2);y2+=35+Math.ceil(c.groups.length/2)*48}
+   const marked=!n&&v.mode!=='no'&&v.mode!=='layout';
+   if(n||marked)z+=lead(x,y+96,cadLibrary.stockOrigin[v.mode],35,live);
+   if(v.caution)z+=txt(x+475,y+96,'Проверьте выводы',12,em,'end');
+   if(marked)z+=mark(v,x+238,y+151,2.1)+txt(x+238,y+215,take(v.reason,58),12,muted);
+   let y2=y+(n||marked?254:112);
+   if(contacts){z+=contactArt(c,x,y2);y2+=35+Math.ceil(c.groups.length/2)*48}
    else if(spec.length){z+=field(x,y2,joiner(spec.map(g=>(g.count||'')+' '+g.kind)),50,live)+lead(x,y2+21,'Распиновка групп требуется отдельно',50);y2+=56}
-   if(!c.groups.length&&t.length){
+   if(v.product?.extra){z+=lead(x,y2,v.product.extra,55,muted);y2+=27}
+   if(!contacts&&t.length){
      z+=lead(x,y2,'Выводы · '+t.length,30,live);
      const colN=t.some(v=>v.length>7)?4:8,max=colN*3;
      for(const [i,key] of t.slice(0,max).entries()){
@@ -227,7 +258,7 @@ const Atlas=(()=>{
    for(const [k,v] of rows.slice(0,Math.max(0,Math.floor((y+575-y2)/30)))){
      const b=y2+30*shown++;z+=field(x,b,k,29,muted,13)+lcd(x+475,b,take(v,25),dark,13,'end')+hr(x,b+10,475)
    }
-   if(!c.groups.length&&!n&&!t.length&&!rows.length){
+   if(!c.groups.length&&!n&&!marked&&!t.length&&!rows.length){
      z+=wrap(x,y2,'Нет подтверждённой геометрии или набора выводов.',43,15,em);
      if(c.data?.term)z+=wrap(x,y2+68,brief(c.data.term),46,14,dark,6)
    }
@@ -236,22 +267,28 @@ const Atlas=(()=>{
  function parts(){
    const s=pState.parts,kinds=unique(cards.map(c=>c.kind)).sort((x,y)=>order(classes[x],classes[y]));
    const sources=unique(cards.map(c=>c.scope)),featured=[now,...['BREAKER','SUPPLY','MOTOR','BATTERY_MODULE','CT','SELECTOR','FUSE','DISCONNECTOR','INDICATOR','INSULATION_MONITOR','UVR','TERMINAL','CONVERTER','PRIMARY','GUIDED','RCD'].map(k=>cards.find(c=>c.kind===k)?.id)];
-   const rows=[...new Set([...featured.map(k=>byId.get(k)).filter(Boolean),...cards])].filter(c=>(!s.group||c.kind===s.group)&&(!s.second||c.scope===s.second)&&match(s.q,c.id,c.article,c.title,c.maker,c.kind,getLabel(c),c.terminals.join(' '),c.key));
-   const {list,nav}=listPage(rows,s,12),c=current(list,s);
+   const byKind=[...new Set([...featured.map(k=>byId.get(k)).filter(Boolean),...cards])].filter(c=>
+     (!s.group||c.kind===s.group)&&(!s.second||c.scope===s.second));
+   filters=cadLibrary.shapeIndex(byKind,visual,geometry,ink,H);
+   if(!filters.has(s.shape))s.shape='';
+   const rows=byKind.filter(c=>filters.includes(c,s.shape)&&match(s.q,c.id,c.article,c.title,maker(c),c.kind,
+     getLabel(c),partLabel(c),visual(c).reason,cadLibrary.terminals(c).join(' '),c.key));
+   const {list,nav}=listPage(rows,s,12),c=current(list,s);s.activeCard=c?.id||'';
    const tools=searchBox(s)+pickList('atGroup',kinds.map(k=>[k,(classes[k]||k)+' · '+k]),s.group,'Все типы')+
-     (local?pickList('atSecondary',sources.map(k=>[k,refs[k]]),s.second,'Все источники'):'')+nav+
-     (c?.groups.length?button('atFlip','','Положение групп',flip?'active':''):'')+
-     (c?button('atInspect',c.id,'Свойства'):'')+(s.group||s.q||s.second?button('atClear','','Сбросить'):'');
-   let art=lead(10,9,'Класс')+lead(236,9,'Артикул')+lead(475,9,'Производитель');
+     (local?pickList('atSecondary',sources.map(k=>[k,refs[k]]),s.second,'Все источники'):'')+pickList('atShape',filters.list,s.shape,'Все знаки · '+byKind.length)+nav+
+     (c?.kind!=='TERMINAL'&&c?.groups.length?button('atFlip','','Положение групп',flip?'active':''):'')+
+     (c?button('atInspect',c.id,'Свойства'):'')+(s.group||s.q||s.second||s.shape?button('atClear','','Сбросить'):'');
+   let art=lead(8,9,'Знак')+lead(56,9,'Назначение')+lead(257,9,'Артикул')+lead(475,9,'Производитель');
    for(const [i,row] of list.entries()){
      const y=24+i*47;
-     art+=clickable('atRow',row.id,outline(0,y,647,43,c===row)+field(11,y+17,getLabel(row),27,c===row?live:dark,13)+
-      lead(11,y+34,joiner([local?refs[row.scope]:'№ '+row.id.slice(-6),row.kind]),29)+lcd(236,y+18,take(row.article||row.key,27),c===row?live:dark,13)+
-      lead(236,y+35,row.title,52)+field(475,y+18,row.maker||'—',20,muted,12),joiner([row.title,row.article,row.key]))
+     art+=clickable('atRow',row.id,outline(0,y,647,43,c===row)+preview(row,26,y+21)+field(56,y+17,partLabel(row),26,c===row?live:dark,13)+
+      lead(56,y+34,cadLibrary.stockOrigin[visual(row).mode],24)+lcd(257,y+18,take(row.article||row.key,25),c===row?live:dark,13)+
+       lead(257,y+35,row.title,30)+field(475,y+18,maker(row)||'—',20,muted,12)+
+       (counts.get(row.article)>1?lcd(475,y+35,take(row.id,20),muted,11):''),joiner([row.title,partLabel(row),row.article,row.key]))
    }
    if(c)art+=vr(676,0,587)+cardScene(c,706,11);
    else art=empty();
-   return {...record('parts',[s.page,s.q,s.group,s.second]),art,tools,title:c?.article||titles.parts,
+   return {...record('parts',[s.page,s.q,s.group,s.second,s.shape]),art,tools,title:c?.article||titles.parts,
       note:sum('Карточек',cards.length)+sum('Артикулов',unique(cards.map(r=>r.article).filter(Boolean)).length),
       details:()=>dataDetails(c)}
  }
@@ -596,7 +633,7 @@ const Atlas=(()=>{
  function page(){return ({assigned,parts,glyphs:gallery,kits,pick:compareCards,wiring,feeders,screening,checks:limits,audit})[tab]()}
  function focus(k,id,field='id'){
    const s=pState[k];
-   Object.assign(s,{id,q:'',page:0,group:'',second:'',solo:false});
+   Object.assign(s,{id,q:'',page:0,group:'',second:'',shape:'',card:'',solo:false});
    tab=k;
    if(k==='kits')s.page=Math.max(0,Math.floor(sets.findIndex(z=>z.id===id)/10));
    if(k==='parts')s.q=byId.get(id)?.article||id;
@@ -605,7 +642,12 @@ const Atlas=(()=>{
  }
  function action(a,x){
    const s=pState[tab];
-   if(a==='atSign'||a==='atGlyph'){turn=0;const g=pState.glyphs;if(a==='atSign'){focus('glyphs',x);g.q=x}else{g.solo=true;g.id=x}}
+   if(a==='atSign'||a==='atGlyph'){
+     turn=0;const g=pState.glyphs;
+     if(a==='atSign'){const from=tab==='parts'?pState.parts.activeCard:'';focus('glyphs',x);g.q=x;g.card=from}
+     else{g.solo=true;g.id=x;g.card=''}
+   }
+   else if(a==='atReturnCard'&&byId.has(x)){pState.parts.id=x;tab='parts';s.card=''}
    else if(a==='atTurn')turn=(turn+90)%360;
    else if(a==='atBack'){s.solo=false;if(s.q===s.id)s.q='';turn=0}
    else if(a==='atAssign'){tab='assigned';Object.assign(pState.assigned,{id:x,page:Math.max(0,Math.floor(assignRefs.indexOf(x)/3)),offset:0})}
@@ -616,7 +658,7 @@ const Atlas=(()=>{
    else if(a==='atCard'){flip=false;focus('parts',x)}
    else if(a==='atKit')focus('kits',x);
    else if(a==='atLink'){const key=mapRole[x];if(key&&byKey.has(key)){focus('glyphs',key);pState.glyphs.q=key}}
-   else if(a==='atClear'){Object.assign(s,{q:'',page:0,second:'',group:'',solo:false});pickOnly=false}
+   else if(a==='atClear'){Object.assign(s,{q:'',page:0,second:'',group:'',shape:'',solo:false});pickOnly=false}
    else if(a==='atProfile'){profile=x;s.page=0;s.group='';lastPick=s.id;selectedPin=selectedNet='';pinOffset=0}
    else if(a==='atPos'||a==='atNeighbor'){
      if(a==='atPos'){const [pr,t]=x.split('|');profile=pr;focus('wiring',t);selectedPin=selectedNet='';pinOffset=0}
@@ -629,8 +671,8 @@ const Atlas=(()=>{
      if(a==='atPins')pinOffset=Math.max(0,Math.min(all.length-11,pinOffset+11*Number(x)));
      const p=all[a==='atPin'?+x:pinOffset];selectedPin=p?.[1]||'';selectedNet=p?.[2]||''
    }else if(a==='atInspect')return;
-   else if(a==='atGroup'||a==='atSecondary'||a==='atCompare'){
-     if(a==='atGroup')s.group=x;else s.second=x;
+   else if(a==='atShape'||a==='atGroup'||a==='atSecondary'||a==='atCompare'){
+     if(a==='atShape')s.shape=x;else if(a==='atGroup')s.group=x;else s.second=x;
      if(a==='atCompare')s.group=x==='groups'?'GUIDED':'BREAKER';
      s.page=0;s.solo=false;flip=false;pinOffset=0;pickOnly=false;pickField='';pickValue=''
    }else if(a==='atMove'){s.page+=Number(x);if(tab==='assigned'){s.id=assignRefs[3*Math.max(0,Math.min(s.page,Math.ceil(assignRefs.length/3)-1))];s.offset=0}s.solo=false;flip=false;pinOffset=0;selectedPin=selectedNet=''}
@@ -659,7 +701,7 @@ const Atlas=(()=>{
  });
  function find(add){
    for(const g of geo)add('УГО','atSign',g.id,g.title,g.id+' · '+sourceLine(g));
-   for(const c of cards)add('Прибор','atCard',c.id,c.article||c.key,joiner([c.maker,c.title,getLabel(c)]));
+   for(const c of cards)add('Прибор','atCard',c.id,c.article||c.key,joiner([maker(c),c.title,partLabel(c)]));
    for(const k of sets)add('Комплект','atKit',k.id,k.role,k.parts.map(c=>cardBy(c).article||c).join(' + '));
    if(local)for(const r of book.profiles[profile].items)add(profileName(profile),'atPos',profile+'|'+r.tag,r.tag,joiner([r.role,r.title,r.article]))
  }
@@ -667,6 +709,7 @@ const Atlas=(()=>{
       id==='parts'?button('go','parts','Карточки · '+cards.length):
       button('go','glyphs','Фонд · '+signs.counts.glyphs);
  function optionSign(k,kind){
+   if(kind==='shape')return filters?.picture(k)||'';
    const g=kind==='family'?geo.find(s=>s.family===k&&s.draw?.length&&s.box):null;
    if(!g)return '';
    return '<svg class="cadMark" viewBox="-22 -18 44 36" data-mark="atlas" aria-hidden="true">'+

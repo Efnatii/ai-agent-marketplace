@@ -41,6 +41,11 @@ function setbar(s){
 }
 function clearCriterion(){
  const d=$('detail');
+ if(d.dataset.stock){
+   $s('#work tr[data-a=stock][aria-current]').forEach(n=>n.removeAttribute('aria-current'));
+   if(location.hash===d.dataset.stock)try{history.replaceState(null,'',d.dataset.stockBase)}catch{}
+   delete d.dataset.stock;delete d.dataset.stockBase
+ }
  if(d.dataset.functionAddress){
   $('work').querySelectorAll('tr[aria-current]').forEach(n=>n.removeAttribute('aria-current'));
   if(d.dataset.functionAddress===location.hash){
@@ -79,7 +84,7 @@ function caption(x,y,s,count=27,c='caption',anchor='middle',step=16){
  let lines=[''];for(const v of String(s).split(' ')){let t=lines.length-1;if(lines[t]&&lines[t].length+v.length>count)lines.push(v);else lines[t]+= (lines[t]?' ':'')+v}
  return lines.map((v,i)=>txt(x,y+(i-(lines.length-1)/2)*step,v,c,anchor)).join('')
 }
-function tri(x,y,ang=0,c='var(--ink)'){return '<path d="M0 0L-9 -4V4Z" transform="translate('+x+' '+y+')rotate('+ang+')" fill="'+c+'"/>'}
+function tri(...args){return schemaInk.tri(...args)}
 const edge=(x,y,z,w,ty='wire',col='var(--ink)')=>ln(x,y,z,w,ty)+tri(z,w,Math.atan2(w-y,z-x)*180/Math.PI,col);
 function updateCam(){
  if(!cam||!$('field'))return;let v=cam;let g=$('field');
@@ -114,24 +119,7 @@ async function unpack(id){
 }
 function fault(e){console.error(e);$('work').innerHTML=div(heading('Не удалось отобразить данные')+note(String(e.message||e),true));$('status').textContent='Ошибка отображения'}
 
-function glyph(k,x,y,scale=2,vertical=false,col='var(--ink)',strokes=null){
- const g=syms[k]||M.stencils?.[k]; if(!g?.draw?.length)return '';
- const xy=(x,y)=>x.join?x.join(','):[x,y].join(' ');
- let yy='<g data-glyph="'+esc(k)+'" transform="translate('+x+' '+y+') scale('+scale+') '+(vertical?'scale(1 -1)':'matrix(0 1 -1 0 0 0)')+'" fill="none" stroke="'+col+'" stroke-width="'+1.65/scale+'" stroke-linecap="round" stroke-linejoin="round">';
- for(const [op,...z] of strokes||g.draw){
-   if(op==='L')yy+='<polyline stroke-width="'+(z[0]===2?1.03:1.65)/scale+'" points="'+z[1].map(v=>xy(v)).join(' ')+'"/>';
-   else if(op==='F')yy+='<path stroke="none" fill-rule="evenodd" fill="'+col+'" d="'+z.map(p=>'M'+p.map(v=>xy(v)).join('L')+'Z').join('')+'"/>';
-   else if(op==='T')yy+='<text transform="translate('+xy(z[0],z[1])+') rotate('+z[3]+') scale(1 -1)" stroke="none" style="font-size:'+(z[2]*1.17)+'px;fill:'+col+'">'+esc(z[4])+'</text>';
-   else if(['W','D','C'].includes(op)){
-     const [cx,cy,r,inner]=z;
-     if(inner>0){
-       const ring=d=>'M'+(cx-d)+' '+cy+'a'+d+' '+d+' 0 1 1 '+(2*d)+' 0a'+d+' '+d+' 0 1 1 '+(-2*d)+' 0Z';
-       yy+='<path fill="'+col+'" stroke="none" fill-rule="evenodd" d="'+ring(r)+ring(inner)+'"/>';
-     }else yy+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'"'+(op==='C'?'':' stroke="none" fill="'+(op==='W'?'var(--paper)':col)+'"')+'/>';
-   }
- }
- return yy+'</g>'
-}
+function glyph(...args){return schemaInk.glyph(...args)}
 function arcTable(id,service=true){
  let rows=D.network.arcs.filter(x=>service?x.service===id:x.device===id);
  return table(['От','До','Условие'],rows.map(x=>tr([mono(x.left),mono(x.right),esc(x.gate?x.gate+' = '+x.when:x.kind)],'device',x.device)))
@@ -680,90 +668,69 @@ function glyphSample(k,width=160,height=88){
  let [x,y,a,b]=g.box,s=Math.min((width-14)/Math.max(.01,a-x),(height-12)/Math.max(.01,b-y),9);
  return '<svg class="sample" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'">'+glyph(k,width/2-(x+a)*s/2,height/2+(y+b)*s/2,s,true)+'</svg>'
 }
-function linkedSigns(item){
- return uniq((item.related||[]).filter(k=>syms[k]?.draw?.length&&syms[k]?.box))
-}
-// A native atlas link, matching article and functional pictogram have different provenance.
+const stockOrigin=cadLibrary.stockOrigin;
+let indexStock,stockCards,stockSymbols,stockShapes;
+function stockZone(){return (opts.linkedSigns||'all')+(opts.stockShape?'~'+opts.stockShape:'')}
 function stockVisual(q){
- const local=linkedSigns(q);
- if(local.length)return {mode:'yes',signs:local,reason:'Прямая привязка в библиотеке'};
- const groups=q.groups||[];
- const legs=groups.map(([common,nc,no])=>common&&(nc&&no?'g755_co':nc?'g755_nc':no?'g755_no':null));
- if(legs.length&&legs.every(x=>x&&syms[x]?.draw?.length))return {mode:'pins',signs:legs,reason:'Группы по конфигурации выводов'};
- const norm=x=>String(x||'').trim().toUpperCase().replace(/\s+/g,' ');
- const code=norm(q.article),maker=norm(q.maker);
- // Do not infer a device from a part number shared by multiple incompatible models.
- const found=code?A.filter(p=>p!==q&&norm(p.article)===code&&linkedSigns(p).length&&
-    ((maker&&maker===norm(p.maker))||(!maker&&norm(q.title)&&norm(q.title)===norm(p.title)))):[];
- if(found.length&&new Set(found.map(t=>JSON.stringify(linkedSigns(t).slice().sort()))).size===1){
-   const other=found[0];
-   return {mode:'peer',signs:linkedSigns(other),peer:other.id,reason:'По карточке '+(other.maker||'')+' '+other.article}
+ if(A!==stockCards||syms!==stockSymbols||!indexStock){
+   indexStock=cadLibrary.lookup(A,syms,schemaInk);stockCards=A;stockSymbols=syms
  }
- const type={ORING:['mergePower','Объединение источников'],BUFFER:['storedPower','Буфер питания'],DC_UPS:['dcBackup','Резерв постоянного тока'],
-    PHASE_MONITOR:['phaseCheck','Контроль фаз'],MONITOR:['monitor','Контроль'],MEASURE:['monitor','Измерение'],
-    TRANSDUCER:['analog','Измерительное преобразование'],INRUSH:['limitInrush','Ограничение пускового тока']};
- let role=type[q.kind];
- const p=q.data?.params||{},has=(...ks)=>ks.every(k=>p[k]!=null);
- // A schematic role may follow explicitly stored characteristics. Do not
- // assign terminals, infer ratings or change the compiler's parts catalogue.
- if(!role){
-   if(has('cutover','storage','idle_buffer'))role=['storedPower','Буфер питания'];
-   else if(has('curve','poles')&&(has('rated_A')||has('In_A')))role=['breaker','Защита от сверхтока'];
-   else if(has('rated_A','poles','magnetic_A'))role=['breaker','Электромагнитное отключение'];
-   else if(has('rated_A','poles','delta'))role=['rcd_sensor','Дифференциальный контроль'];
-   else if(has('CO')&&Number(p.CO)>0)role=['transferPair','Переключающий контакт'];
-   else if(has('NO')&&Number(p.NO)>0&&Object.keys(p).length===1)role=['open','Замыкающий контакт'];
-   else if(has('NC')&&Number(p.NC)>0&&Object.keys(p).length===1)role=['closed','Размыкающий контакт'];
-   else if(has('contact','operate_typ_ms','release_typ_ms'))role=['coil','Электромагнитное реле'];
-   else if(has('AC1_60_A','close_ms','open_ms')||has('coil_voltage','main_poles_NO','closing_time'))role=['contactor','Силовая коммутация'];
-   else if(has('I1_A','I2_A','VA'))role=['current_sensor','Трансформатор тока'];
-   else if((has('Iin_A','Iout_A')&&/DIODE/i.test(q.title))||p['диод'])role=['diode','Диод'];
-   else if(has('battery_V','output_V','VA'))role=['storedPower','Резервное питание'];
-   else if(has('input_V','loss0_W','loss_k_W','Hz')&&/разделител/i.test(q.title))role=['isolation','Разделительный трансформатор'];
-   else if(has('U_VDC','Q','SY'))role=['feedback','Состояние аппарата'];
-   else if(has('V','VA_max','RH35')&&/\d+\s*В\s+\d+\s*Гц/i.test(q.article))role=['monitor','Измерение напряжения'];
-   else if(has('вход_A','VA_max'))role=['monitor','Измерение тока'];
-   else if(has('interrupt','capacitance','undervoltage'))role=['ecb','Электронная защита'];
-   else if(has('AC_kA','In_A')&&/\bgG\b|Class CC/i.test(q.title))role=['fuse','Плавкая вставка'];
-   else if(has('количество положений','Ith_A'))role=['selector','Переключение'];
-   else if(has('paired')&&/блокировк/i.test(q.title))role=['interlock','Блокировка пары'];
-   else if(has('reserve','continuous')&&/ORING/i.test(q.title))role=['mergePower','Объединение источников']
- }
- if(q.kind==='SUPPRESSION_MODULE'&&/\bdiode\b|диод/i.test(q.title))role=['diode','Диод'];
- if(q.kind==='TIMER_ACCESSORY'&&/on.delay/i.test(q.title))role=['onDelay','Задержка включения'];
- if(q.kind==='TIMER_ACCESSORY'&&/impulse/i.test(q.title))role=['pulse','Импульс'];
- if(q.kind==='MEASURE'&&['L1','L2','L3'].every(k=>q.data?.pins?.some(t=>t[0]===k&&t[1]==='SENSE')))role=['phaseCheck','Контроль фаз'];
- if(q.kind==='SSR')role=['ssr','Бесконтактная коммутация'];
- if(q.kind==='ECB')role=['ecb','Электронная защита'];
- if(role&&schemaInk.figure(role[0],0,0))return {mode:'role',role:role[0],reason:role[1],signs:[]};
- return cadLibrary.extra(q)
+ return indexStock(q)
 }
-const stockOrigin={yes:'УГО из фонда',pins:'По выводам',peer:'По артикулу',role:'Знак функции',accessory:'Принадлежность',layout:'Только выводы',no:'Нет знака'};
 function equipmentLibrary(hint){
  const rows=A.map(q=>({q,...stockVisual(q)}));
- const mode=opts.linkedSigns||'all',count=m=>rows.filter(t=>t.mode===m).length;
+ const inMode=(v,m)=>m==='review'?Boolean(v.caution):m==='all'||v.mode===m;
+ const count=m=>rows.filter(t=>inMode(t,m)).length;
+ const mode=Object.hasOwn(stockOrigin,opts.linkedSigns)&&count(opts.linkedSigns)?opts.linkedSigns:'all';
+ opts.linkedSigns=mode;
+ const repeated=new Map();
+ for(const {q} of rows)if(q.article)repeated.set(q.article,(repeated.get(q.article)||0)+1);
  const choices=[['all','Все · '+rows.length],...Object.entries(stockOrigin).filter(([k])=>count(k)).map(([k,title])=>[k,title+' · '+count(k)])];
- setbar(modeBar()+combo('linkedSigns',choices,mode,'Связь с УГО')+spacer+inp(hint));
- const items=rows.filter(({q,signs,mode:m,reason})=>(mode==='all'||m===mode)&&
-   match([q.id,q.article,q.kind,q.maker,q.title,reason,...signs,...signs.map(k=>syms[k].title)]));
+ const available=rows.filter(v=>inMode(v,mode)).map(v=>v.q);
+ stockShapes=cadLibrary.shapeIndex(available,stockVisual,syms,schemaInk,esc);
+ if(!stockShapes.has(opts.stockShape))opts.stockShape='';
+ const shapes=[['','Все знаки · '+available.length],...stockShapes.list];
+ setbar(modeBar()+combo('linkedSigns',choices,mode,'Связь с УГО')+combo('stockShape',shapes,opts.stockShape,'Знак в карточке')+spacer+inp(hint));
+ const items=rows.filter(({q,signs,mode:m,reason,product,caution})=>inMode({mode:m,caution},mode)&&
+   stockShapes.includes(q,opts.stockShape)&&match([q.id,q.article,q.kind,q.maker,product?.maker,q.title,reason,caution,...signs,...signs.map(k=>syms[k].title)]));
+ const here=opts.cardLink?items.findIndex(v=>v.q.id===opts.cardLink):-1;
+ if(here>=0)pg=Math.floor(here/90);
  return sheet(page(items,['Знак','Основание','Изготовитель','Артикул','Название','Тип'],v=>{
    const {q,mode:m,reason}=v;
-   const sample=cadLibrary.row(q,v);
-   const shot='<span class="stockSign" data-sign-source="'+m+'" title="'+esc(reason)+'">'+sample+'</span>';
-   return tr([shot,'<span class="origin-'+m+'">'+esc(stockOrigin[m])+'</span>',str(q.maker),mono(q.article),esc(q.title),'<span title="'+esc(q.kind)+'">'+str(Object.hasOwn(cadClasses,q.kind)?cadClasses[q.kind]:q.kind)+'</span>'],'stock',q.id)
- }),items.length+' из '+rows.length+' · '+(mode==='all'?'УГО из фонда '+count('yes')+' · По выводам '+count('pins')+' · По артикулу '+count('peer')+' · Без знака '+count('no'):stockOrigin[mode]))
+   const sample=cadLibrary.row(q,v,opts.stockShape);
+   const shot='<span class="stockSign" data-sign-source="'+m+'" title="'+esc(v.caution||reason)+'">'+sample+(v.caution?cadMarks.icon('flags',v.caution,'stockWarning'):'')+'</span>';
+   return tr([shot,'<span class="origin-'+m+'">'+esc(stockOrigin[m])+'</span>',str(q.maker||v.product?.maker),mono(q.article)+(repeated.get(q.article)>1?'<small class="stockKey">'+esc(q.id)+'</small>':''),esc(q.title),'<span title="'+esc(q.kind)+'">'+str(v.product?.role||v.role&&reason||(Object.hasOwn(cadClasses,q.kind)?cadClasses[q.kind]:q.kind))+'</span>'],'stock',q.id)
+ }),items.length+' из '+rows.length+' · '+(mode==='all'?'Артикулов '+new Set(items.map(v=>v.q.article).filter(Boolean)).size+
+   ' · Проверить выводы '+items.filter(v=>v.caution).length+' · Без знака '+items.filter(v=>v.mode==='no').length:stockOrigin[mode]))
+}
+function cardGroups(v){
+ if(!v.lines?.length)return '';
+ const pin=k=>k==null?'':mono(k);
+ return table(['Группа','Общий','НЗ','НО'],v.lines.map(([c,nc,no])=>
+   tr([cadMarks.icon(nc&&no?'transferPair':nc?'closed':'open'),pin(c),pin(nc),pin(no)])),'stockGroups')
 }
 function stockDetail(q){
  const v=stockVisual(q),{signs,mode,role,reason,peer,symbol}=v,groups=v.groups||q.groups||[];
- const art=signs.length?'<div class="stockSketch">'+signs.map((k,i)=>{
+ const art=signs.length?'<div class="stockSketch'+(v.product?' catalogGroup':'')+'">'+signs.map((k,i)=>{
    const g=mode==='pins'||v.groups?groups[i]:null;
    const suffix=g?' · '+g.filter(x=>x!=null).join('–'):'';
-   return '<button '+a('glyph',k)+' title="'+esc(syms[k].title||k)+'">'+
-     glyphSample(k,114,68)+esc((syms[k].title||k)+suffix)+'</button>'
- }).join('')+'</div>':role||mode==='accessory'?div((role?schemaInk.swatch(role):cadMarks.icon(symbol))+esc(reason),'stockRole'):'';
- return side(q.title,heading(stockOrigin[mode],3)+art+(peer?btn(reason,'stock',peer):'')+
-   format({'Изготовитель':q.maker,'Артикул':q.article,'Тип':q.kind})+cadLibrary.pins(q)+
-   raw(q.specs,'Характеристики')+raw(q,'Данные библиотеки'))
+   return '<button '+a('glyph',k)+' data-stock="'+esc(q.id)+'" data-hit="'+(opts.stockShape==='g:'+k)+'" title="'+esc(syms[k].title||k)+'">'+
+     glyphSample(k,114,68)+esc((v.captions?.[i]||syms[k].title||k)+suffix)+'</button>'
+ }).join('')+'</div>':role||mode==='accessory'||mode==='catalog'?div((role?schemaInk.swatch(role):cadMarks.icon(symbol))+(v.product?'':esc(reason)),'stockRole'):'';
+ const message=v.caution?div(cadMarks.icon('flags')+esc(v.caution),'contactLimit'):'';
+ const extra=v.product?.extra||((q.data?.ports?.contact_groups||[]).some(g=>['SEMICONDUCTOR','1SC'].includes(g.kind))?'Полупроводниковый выход':'');
+ side(q.title,heading(v.product?.role||stockOrigin[mode],3)+art+(extra?div(esc(extra),'stockRole'):'')+
+   message+cadProducts.links(v.product,esc)+cardGroups(v)+(peer?btn(reason,'stock',peer):'')+
+   format({'Изготовитель':q.maker||v.product?.maker,'Артикул':q.article,'Карточка':q.id,'Тип':Object.hasOwn(cadClasses,q.kind)?cadClasses[q.kind]:q.kind})+cadLibrary.pins(q)+
+   raw(q.specs,'Характеристики')+raw(q,'Данные библиотеки'));
+ if(tab!=='parts'||sel.parts!=='stock')return;
+ const row=$s('#work tr[data-a=stock]').find(n=>n.dataset.k===q.id);
+ if(!row)return;
+ row.setAttribute('aria-current','true');row.scrollIntoView({block:'nearest',inline:'nearest'});
+ const pane=$('detail'),origin=encodeURIComponent(stockZone());
+ pane.dataset.stockBase='#parts/stock'+(origin==='all'?'':'/'+origin);
+ pane.dataset.stock='#parts/stock/'+origin+'/'+encodeURIComponent(q.id);
+ try{history.replaceState(null,'',pane.dataset.stock)}catch{}
 }
 function parts(){
  let p=sel.parts,b=D.allocation||{};
@@ -935,9 +902,11 @@ function profile(t,k){
   return side(x.article,format({'Задание':x.nominal+' мс','Собственная оценка':num(x.tolerance,4)+' мс','Цепь':x.additional+' мс','Минимум':num(x.lower,4)+' мс','Максимум':num(x.upper,4)+' мс','Шаг':x.step+' мс'})+chip(sig,'function')+chip('Основание','resource',d)+raw(x))
  }
  if(t==='glyph'){
-  let v=syms[k];return side(v.title,glyphSample(k,264,145)+format({'Имя':k,'Код':v.code,'Документ':v.source,'Страница':v.page,'Статус':v.ref_status})+raw(v.pins,'Точки присоединения'))
+  const q=$('detail').querySelector('.stockSketch button[data-stock]')?.dataset.stock;
+  const back=q?btn('К карточке','stockBack',q):'';
+  let v=syms[k];return side(v.title,back+glyphSample(k,264,145)+format({'Имя':k,'Код':v.code,'Документ':v.source,'Страница':v.page,'Статус':v.ref_status})+raw(v.pins,'Точки присоединения'))
  }
- if(t==='stock'){const q=A.find(z=>z.id===k);return q&&stockDetail(q)}
+ if(t==='stock'||t==='stockBack'){const q=A.find(z=>z.id===k);return q&&stockDetail(q)}
  if(t==='audit'){let x=D.audit_steps.find(z=>z.id===k);return side(x.label,format({'Просмотрено':x.checked,'Ошибки':x.wrong,'Пробелы':x.unknown,'Протокол':x.stage,'Пояснение':x.text})+
     (x.mixed?note('Совмещение источников · '+num(x.mixed),true):'')+(x.partial_outputs?.length?split('Не задан источник',x.partial_outputs.map(s=>chip(s,'feedMatrix',s)).join('')):'')+(x.risk?note(x.risk,true):'')+raw(x))}
  if(t==='obligation'){let x=D.obligations.find(r=>r.id===k);return side(x.title,note(x.needs)+sub(x.owner)+rows('Проверки',x.check,id=>chip(id,'audit'))+split('Основания',cites(x.refs)))}
@@ -1008,7 +977,7 @@ function fire(t,k,preferred){
  if(t==='roll'){opts.start=Math.max(0,Math.min(D.frames.length-20,opts.start+(+k)*20));return render()}
  if(t==='sigStep'){opts.startK=Math.max(0,Math.min(D.frame_signals.length-25,opts.startK+(+k)*25));return render()}
  if(t==='step'){let l=eventList();opts.ev=l[(l.findIndex(e=>e.id===opts.ev)+l.length+(+k))%l.length].id;return render()}
- if(t==='next'||t==='prev'){pg+=t==='next'?1:-1;return render()}
+ if(t==='next'||t==='prev'){if(tab==='parts'&&sel.parts==='stock')hide();pg+=t==='next'?1:-1;return render()}
  if(t==='zoom')return zoom(+k);if(t==='fit')return fit();
  if(t==='actual'&&cam)return zoom(1/cam.scale);
  profile(t,k)
@@ -1062,6 +1031,7 @@ async function init(){
  let deb=null;
  document.addEventListener('input',e=>{
    if(e.target.id!=='query')return;
+   if(tab==='parts'&&sel.parts==='stock')hide();
    query=e.target.value;pg=0;opts.startK=0;clearTimeout(deb);deb=setTimeout(render,120)
  });
  document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();if(e.target.matches('input,select,textarea'))return;
@@ -1080,6 +1050,14 @@ async function init(){
    if(name==='power'&&mode==='part'&&Object.hasOwn(DUTY,zone))opts.duty=zone;
    if(name==='power'&&mode==='main')opts.boardPlane=zone;
    if(name==='parts'&&mode==='bodies'&&zone){opts.bodySource=zone==='bodies'?'bodies':'network';opts.netService=zone==='network'?'':zone;opts.netClass=''}
+   if(name==='parts'&&mode==='stock'){
+     const [origin,shape]=zone.split('~');
+     opts.linkedSigns=Object.hasOwn(stockOrigin,origin)?origin:'all';
+     opts.stockShape=shape||'';
+     if(!first)hide();
+     delete opts.cardLink;query='';pg=0;
+     const key=location.hash.split('/')[3];if(key)try{opts.cardLink=decodeURIComponent(key)}catch{}
+   }
    if(name==='trace'&&mode==='port'&&zone){sel.trace='local';opts.eventLink=zone}
    if(name==='trace'&&mode==='check'&&zone){sel.trace='local';opts.measurementLink=zone}
    if(name==='flow'&&mode==='output'&&Object.hasOwn(D.logic||{},zone))chosen=opts.center=zone;

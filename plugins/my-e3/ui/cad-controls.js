@@ -3,9 +3,10 @@ const cadControls=(()=>{
  function picker(menu){
    if(!menu)return;
    const mode=menu.dataset.select||menu.dataset.compare||menu.id;
+   if(mode==='stockShape')return cadPicker(menu,k=>k,k=>stockShapes.picture(k));
    cadPicker(menu,code=>choice(mode,code),(k,code)=>k?.startsWith('atlas:')?cadLibrary.familyMark(code):icon(k))
  }
- const actions={prev:'prev',next:'next',close:'cross',buildInfo:'sheet',plot:'wave',event:'trial',states:'table',
+ const actions={stockBack:'prev',prev:'prev',next:'next',close:'cross',buildInfo:'sheet',plot:'wave',event:'trial',states:'table',
     quickCase:'trial',inspectTrigger:'trigger',centerFn:'model',searchFn:'tree',gotoTree:'formula',cadLine:'open',
     property:'proof',obligation:'flags',device:'panel',gotoPath:'rail',permitPath:'rail',duty:'bus',external:'ext',body:'coil',witness:'monitor',
     showFn:'trial',function:'formula',railTrace:'bus',lossPair:'missingPath',joinFn:'inputPair',studyOpen:'right',

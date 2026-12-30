@@ -376,6 +376,7 @@ async function render(){
      tab==='ownership'&&mode==='mount'?$('sl_mount')?.value:
      tab==='power'&&mode==='part'?opts.duty:tab==='power'&&mode==='main'?opts.boardPlane:
      tab==='parts'&&mode==='bodies'&&$('sl_bodySource')?(opts.bodySource==='bodies'?'bodies':opts.netService||'network'):
+     tab==='parts'&&mode==='stock'&&stockZone()!=='all'?stockZone():
      tab==='schedule'&&mode==='diagram'?intervalAddress():
      tab==='schedule'&&mode==='bounds'&&opts.boundsFilter!=='all'?$('sl_boundsFilter')?.value:
      tab==='schedule'&&mode==='candidates'&&opts.candidateSignal!=='*'?$('sl_candidateSignal')?.value:
@@ -395,7 +396,12 @@ async function render(){
      tab==='control'&&$('sl_signal')&&$('sl_seq')?'#control/'+sel.control+'/'+encodeURIComponent(opts.signal+'~'+opts.seq+(opts.occurrence?'~'+opts.occurrence.slug:'')):
     '#'+tab+(mode?'/'+mode:'')+(zone?'/'+encodeURIComponent(zone):'');
    if(location.hash!==hash){try{history.replaceState(null,'',hash)}catch{}}
-   if(tab==='progress'&&opts.functionLink){
+   if(tab==='parts'&&mode==='stock'&&opts.cardLink){
+     const key=opts.cardLink;delete opts.cardLink;
+     const item=A.find(q=>q.id===key);
+     if(item&&$s('#work tr[data-a=stock]').some(el=>el.dataset.k===key))stockDetail(item);
+     else $('status').textContent='Карточки нет в выбранной группе.'
+   }else if(tab==='progress'&&opts.functionLink){
      const k=opts.functionLink;delete opts.functionLink;
      if($s('#work tr[data-a=showFn]').some(n=>n.dataset.k===k))showFunction(k);
      else $('status').textContent='Функции нет в этой выборке.'

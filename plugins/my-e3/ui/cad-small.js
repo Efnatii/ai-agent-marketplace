@@ -13,10 +13,10 @@ const cadSmall=(()=>{
  const units={'А':'amp','мА':'amp','В':'volt','В DC':'volt','Вт':'watt','Гц':'frequency','мс':'width','Ом':'resistance'};
  const selectSigns={variant:'diff',row:'table',shot:'wave',endPoint:'high',startPoint:'low',anchor:'crosshair',
     from:'low',to:'high',cursor:'timer',axis:'axis',tradeFilter:'list',band:'axis',profile:'source',stampAt:'timer',stamp:'timer',
-    old:'base',new:'diff',left:'base',right:'diff',peer:'diff',histL:'base',histR:'diff',corner:'bounds',atGroup:'stack',
+    old:'base',new:'diff',left:'base',right:'diff',peer:'diff',histL:'base',histR:'diff',corner:'bounds',atGroup:'stack',atShape:'stack',
     atSecondary:'list',atOp:'bounds',atProperty:'axis',point:'crosshair',dcRow:'table',dcKey:'crosshair',
     example:'inputPair',pairA:'low',pairB:'high',timer:'timer',symFamily:'model',unit:'panel',src:'formula',atProfile:'list'};
- const actionSigns={atDots:'terminal',atClear:'cross',atTurn:'rotate',atFlip:'transferPair',atInspect:'sheet',atOnly:'check',atBack:'prev',
+ const actionSigns={atDots:'terminal',atClear:'cross',atTurn:'rotate',atFlip:'transferPair',atInspect:'sheet',atOnly:'check',atBack:'prev',atReturnCard:'prev',
     atSolo:'zoom',atDetail:'sheet',atPin:'terminal',atOpen:'right',atReset:'cross',atClearPick:'cross',atItem:'panel',
     func:'formula',req:'sheet',el:'open',jump:'tree',frame:'open',deviceUnit:'panel',dcScheme:'open',rowDiagram:'open',matrix:'table',
     electrical:'amp',electric:'amp',timer:'timer',ui:'volt',events:'wave',startup:'source',transition:'mixed',peakPower:'high',
@@ -38,6 +38,7 @@ const cadSmall=(()=>{
      let value;try{value=JSON.parse(k)}catch{return 'mixed'}
      return value[1]===1?'one':value[1]===0?'zero':'mixed'
    }
+   if(t==='atShape')return 'sample:'+k;
    if(t==='atGroup')return tab==='glyphs'?'atlas:'+k:get(kind,k)||'stack';
    if(t==='atOp')return get({le:'low',lt:'low',ge:'high',gt:'high',eq:'bounds'},k)||'bounds';
    if(t==='atSecondary')return get({ports:'terminal',lookup:'sheet',adapt:'edits',point:'crosshair',pins:'terminal',open:'gap'},k)||'list';
@@ -63,7 +64,7 @@ const cadSmall=(()=>{
    b.title=hint;b.setAttribute('aria-label',hint);
    if(group||act==='atDots'||b.classList.contains('active'))b.setAttribute('aria-pressed',String(b.classList.contains('active')));
    // Keep comparisons, disambiguating labels and object names in the action row.
-   const named=group||b.closest('#details')||['req','func','atCompare','atOnly','returnLeader','here','backTime','filter','order'].includes(act)||
+   const named=group||b.closest('#details')||['req','func','atReturnCard','atCompare','atOnly','returnLeader','here','backTime','filter','order'].includes(act)||
       (act==='go'&&/\d/.test(caption));
    b.classList.add(named?'cadNamed':'cadTool');
    if(!named)b.innerHTML=markup;
@@ -73,7 +74,7 @@ const cadSmall=(()=>{
    for(const el of root.querySelectorAll('select')){
      const t=el.dataset.set||el.dataset.control;
      cadPicker(el,(code,label)=>resolve(t,code,label),(k,code)=>
-       k.startsWith('atlas:')?Atlas.optionSign?.(code,'family'):cadMarks.icon(k))
+       k.startsWith('sample:')?Atlas.optionSign?.(code,'shape'):k.startsWith('atlas:')?Atlas.optionSign?.(code,'family'):cadMarks.icon(k))
    }
    for(const b of root.querySelectorAll('.c-tools button, .c-detail button'))decorate(b);
    for(const b of root.querySelectorAll('.c-props button')){
