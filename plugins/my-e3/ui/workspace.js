@@ -155,7 +155,9 @@ async function workspace(){
  opts={center:chosen,duty:r.duty||r.first?.[0]||dutyList()[0]?.id,start:0,startK:0};
 }
 async function materials(view){
- const load=legacySections(view);
+ const load=[...legacySections(view)];
+ if(view==='control')load.push('instrument_channels','drive_models','embedded','inline_terms');
+ if(view==='parts')load.push('input_mechanisms','battery_selection','reserve_options');
  const asset=k=>hosted?fetchPiece(k):unpack(k);
  await Promise.all([dataStage(...load),
    ...(!readiness&&view==='parts'?[asset('glyphs').then(v=>{G=v;readiness=true})]:[]),
@@ -360,13 +362,19 @@ async function render(){
          document.body.dataset.view=tab;
          setbar('');return sheet(note('Вариант не содержит указанную ветвь или кадр.',true))
        }
-       delete opts.occurrence;
+       delete opts.occurrence;delete opts.observation;
        if(p.source){
          const sampled=/^(sample|moment)~/.test(p.source);
          if(sampled)await dataStage('sample_intervals');
          else if(hasSection('memory_episodes'))await dataStage('memory_episodes');
          if(cycle!==mark)return;
-         const from=sampled?sampleOccurrence(p.signal,p.seq,p.source):locateOccurrence(p.signal,p.seq,p.source);
+         let from;
+         if(p.source.startsWith('linked~')){
+           const [,owner,...parts]=p.source.split('~');
+           const value=locateOccurrence(owner,p.seq,parts.join('~'));
+           if(value)from={...value,owner,signal:p.signal,slug:p.source,base:value.slug}
+         }else if(p.source.startsWith('run~'))from=cadObservation.tracePoint(p.signal,p.seq,p.source);
+         else from=sampled?sampleOccurrence(p.signal,p.seq,p.source):locateOccurrence(p.signal,p.seq,p.source);
          if(!from){
            document.body.dataset.view=tab;setbar('');
            return sheet(note('В указанном опыте нет этого кадра в выбранный момент.',true))

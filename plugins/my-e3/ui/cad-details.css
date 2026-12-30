@@ -96,3 +96,22 @@ nav#nav::-webkit-scrollbar,#bar::-webkit-scrollbar,#viewList::-webkit-scrollbar,
  #bar #sl_timeSignal,#bar #sl_sample{max-width:21vw}
 }
 @media(max-width:900px){#bar:has(#sl_seq) #sl_signal{width:188px}#bar>select{margin-inline:2px}}
+
+.resourceGlyph,.resourceGlyph>span{display:inline-flex;align-items:center;gap:2px;flex-shrink:0}
+.resourceGlyph .cadMark{width:36px;height:28px;color:var(--ink)}
+.resourceGlyph+.mono,.wide tr[data-a="resource"] td:nth-child(4) .mono{white-space:nowrap;overflow-wrap:normal}
+#detail .resourceGlyph .cadMark{width:56px;height:42px}
+#detail .resourceGlyph .cadMark g[data-glyph] :is(polyline,line,path,rect,circle){stroke-width:1.55}
+.resourceGlyph[data-origin=card] .cadMark,.resourceGlyph[data-origin=group] .cadMark{color:var(--accent)}
+.resourceGlyph[data-origin=missing] .cadMark{color:var(--hot)}
+
+#bar .signalStatus{white-space:nowrap;color:var(--blue);font-family:inherit;min-width:max-content;border:0;border-bottom:1px dotted currentColor}
+#bar .signalStatus[data-observed="1"]{color:var(--safe)}
+#bar .noLevel{color:var(--hot);white-space:nowrap}
+#bar #sl_traceCase{max-width:145px}
+#bar #sl_level{max-width:245px}
+#bar #sl_seq{max-width:165px}
+#detail .observedTerms table{table-layout:fixed;width:100%;min-width:0}
+#detail .observedTerms :is(th,td):first-child{width:64px;white-space:nowrap}
+#detail .observedTerms :is(th,td):nth-child(2){width:53px;text-align:center}
+#detail .observedTerms :is(th,td):last-child,#detail .observedTerms td .mono{white-space:normal;overflow-wrap:anywhere}

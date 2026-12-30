@@ -23,6 +23,11 @@ const cadControls=(()=>{
      const signal=viewSignal(),i=D.frame_signals?.indexOf(signal)??-1;
      if(i>=0&&D.frames?.length){
        const levels=new Map(D.frames.map(f=>[String(f.seq),outputValue(f,i)]));
+       if(tab==='control'&&circuit?.[signal]){
+         const frame=cadObservation.point(circuit[signal]);
+         levels.set('here',outputValue(frame,i));
+         for(const f of cadObservation.source().runs.get(frame.scenario)||[])if(f.pos!=null)levels.set('r'+f.pos,outputValue(f,i))
+       }
        return cadPicker(menu,code=>levels.get(code)==null?'gap':'level'+levels.get(code),
          k=>icon(k),code=>signal+' = '+(levels.get(code)??'?'))
      }

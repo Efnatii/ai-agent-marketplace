@@ -105,37 +105,25 @@ function selectTrial(id){
  hide();render()
 }
 function commandTools(q,frame){
- const i=D.frame_signals.indexOf(q.signal);
- const levels=uniq(D.frames.map(x=>outputValue(x,i)).filter(x=>x!=null)).sort();
- if(opts.levelSignal!==q.signal||opts.level!=null&&outputValue(frame,i)!==opts.level)opts.level=null;
- opts.levelSignal=q.signal;
- const rows=D.frames.filter(f=>opts.level==null||outputValue(f,i)===opts.level);
- const levelsMenu=levels.length?combo('level',[['*','Оба уровня'],...levels.map(x=>[x,'Выход '+x])].slice(levels.length===1?1:0),opts.level??'*','Уровень выхода'):'';
+ const observation=cadObservation.controls(q,frame);
  const groups=lineGroups(),current=groups.find(x=>x.items.includes(q));
  const choices=sel.control==='BUS'&&current?current.items:D.circuits;
- const signalMenu=combo('signal',choices.map(x=>[x.signal,x.signal+' · '+(fn[x.signal]?.title||names[x.signal]?.title||'')]),q.signal,'Функция');
+ const list=choices.map(x=>[x.signal,x.signal+' · '+(fn[x.signal]?.title||names[x.signal]?.title||'')]);
+ if(sel.control!=='BUS')for(const e of D.embedded||[])if(!circuit[e.signal])list.push([e.signal,e.signal+' · Встроено · '+(names[e.signal]?.title||'')]);
+ const signalMenu=combo('signal',list,q.signal,'Функция');
  const groupMenu=sel.control==='BUS'?combo('busKey',groups.map(g=>[g.key,g.label+' · '+g.items.length]),current?.key,'Общая линия'):'';
- const list=rows.map(item=>{
-   const x=item.seq===frame.seq?frame:item;
-   return [x.seq,'#'+x.seq+'   '+x.scenario+'   '+num(x.t)+' мс']
- });
  const pins=sel.control!=='BUS'&&sel.control!=='NETS'?cadButton(opts.showPins?'Скрыть выводы':'Показать выводы','pins','','parts',!!opts.showPins):'';
  const original=pins&&syms.g755_no&&syms.g755_nc?cadButton(opts.normalSigns?'Положение в выбранном кадре':'Исходные УГО контактов','cadPosition','','position',!!opts.normalSigns):'';
- return modeBar()+groupMenu+signalMenu+(groupMenu?busTools(current,q):'')+levelsMenu+combo('seq',list,frame.seq,'Кадр расчёта')+
+ return modeBar()+groupMenu+signalMenu+(groupMenu?busTools(current,q):'')+observation+
   '<i class="rule"></i>'+pins+original+(fn[q.signal]||names[q.signal]?cadButton('Формула · '+q.signal,'function',q.signal,'logic'):'')+
-  crossLinks(q.signal)+(opts.occurrence&&!['sample','moment'].includes(opts.occurrence.group)?cadButton('Вернуться к событию','memReturn','','memory'):'')+
+  crossLinks(q.signal)+(opts.occurrence&&!['sample','moment','run'].includes(opts.occurrence.group)?cadButton('Вернуться к событию','memReturn','','memory'):'')+
   (q.supply_unassigned&&hasSection('feed_options')?cadButton('Допустимые источники','feedMatrix',q.signal,'availability'):'')
 }
 function changeCircuit(key,mode){
  if(!Object.hasOwn(M.branch_keys||{},key))return;
  if(key!==opts.signal){
-    const o=opts.occurrence;
-    delete opts.occurrence;delete opts.level;opts.pathAxis='';
-    if(o&&['moment','sample'].includes(o.group)&&o.id===opts.seq){
-      const kind=D.sample_intervals?.[o.index]?.signal===key?'sample':'moment';
-      const next=sampleOccurrence(key,opts.seq,kind+'~'+o.index+'~'+o.at);
-      if(next)opts.occurrence=next
-    }
+    opts.occurrence=cadObservation.sameTime(opts.occurrence,key);
+    delete opts.observation;opts.pathAxis='';
  }
  opts.signal=key;sel.control=mode;
  hide();jump('control',mode)
@@ -143,23 +131,17 @@ function changeCircuit(key,mode){
 function cadSelection(el){
  if(el.dataset.compare!=null)return comparisonBoard.choose(el);
  const k=el.dataset.select,v=el.value;
- if(k==='level'){
-   const i=D.frame_signals.indexOf(opts.signal);
-   opts.level=v==='*'?null:Number(v);
-   if(opts.level!=null){
-      const f=D.frames.find(x=>x.seq===opts.seq);
-      if(outputValue(f,i)!==opts.level){
-        const candidate=D.frames.find(x=>x.scenario===f?.scenario&&outputValue(x,i)===opts.level)||D.frames.find(x=>outputValue(x,i)===opts.level);
-        if(candidate){opts.seq=candidate.seq;delete opts.occurrence}
-      }
-   }
- }else if(k==='busKey'){
+ if(tab==='control'&&['seq','traceCase','level'].includes(k))return cadObservation.choose(k,v);
+ if(k==='busKey'){
    const b=lineGroups().find(g=>g.key===v);if(b)changeCircuit(b.items[0].signal,'BUS');return true
  }else if(k==='seq'&&tab==='decision'){
    opts.seq=+v;delete opts.occurrence
  }else if(k==='ev'){
    selectTrial(v);return true
- }else if(k==='signal'&&tab==='control'){changeCircuit(v,sel.control);return true}
+ }else if(k==='signal'&&tab==='control'){
+    if(!circuit[v]){el.value=opts.signal;cadObservation.embedded(v);return true}
+    changeCircuit(v,sel.control);return true
+ }
  else if(k==='boardRoute'){if(v)fire('route',v);return true}
  else if(k==='netService'){opts.netService=v;opts.netClass=''}
  else if(k==='timeSignal'){opts.intervalSignal=v;delete opts.intervalIndex;delete opts.cursorMs}
@@ -170,6 +152,10 @@ function cadSelection(el){
 }
 function cadAction(t,k){
  switch(t){
+ case 'obsStep':cadObservation.step(+k);break;
+ case 'obsPeer':changeCircuit(k,tab==='control'?sel.control:'ALL');break;
+ case 'obsReset':cadObservation.restore();hide();render();break;
+ case 'obsExplain':cadObservation.explain(circuit[k]);break;
  case 'trialMate':if(eventList().some(e=>e.id===k))selectTrial(k);break;
  case 'buildInfo':buildInfo();break;
  case 'boardBack':delete opts.boardPlane;opts.duty=k;hide();jump('power','main');break;

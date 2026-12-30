@@ -56,11 +56,7 @@ const readings=(()=>{
  function timeMode(k){
    return {ton:'onDelay',tof:'offDelay',hold:'pulse',latch:'memory',pulse:'pulse',edge:'trigger',qualify:'memory'}[k]||'timer'
  }
- function resource(x){
-   const k={drive:'motor',selector:'selector',time_unit:'timer',watchdog:'timer',button:'button',case:'panel',shunt:'release',
-     buffer_bank:'charge',reserve_source:'dcBackup',reserve_regulator:'regulated',fast:'contactor',cut:'pole',ac_contact:'ac'};
-   return signed(k[x.category]||'model',mono(x.id),x.title)
- }
+ function resource(x){return cadResources.mark(x)}
  function bits(list){
    return '<span class="binaryStrip">'+list.map(q=>'<span class="stateBit '+(q==null?'unknown':q?'set':'resetBit')+'">'+(q==null?'?':Number(q))+'</span>').join(' ')+'</span>'
  }

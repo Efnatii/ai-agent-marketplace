@@ -30,17 +30,14 @@ def processing(name,b):
 
 def sample_index(data):
     """An observed state may occur in several experiments under one frame id."""
-    if not data.get('sample_intervals'):
-        return {}
     lookup={r['flags']:r['seq'] for r in data.get('frames',())}
     names=data.get('frame_signals',())
     if not names or not lookup:
         return {}
-    cases={r['case'] for r in data['sample_intervals']}
     out={}
     for run in data.get('scenarios',()):
         code=run['id']
-        if code not in cases or not run.get('trace') or run['trace'][0]['t']!=0:
+        if not run.get('trace') or run['trace'][0]['t']!=0:
             continue
         if not run.get('equivalents',True) or run.get('uncertain'):
             continue
@@ -51,6 +48,49 @@ def sample_index(data):
             key=bytes(int(values[k]) for k in names).hex()
             links.append([item['t'],lookup.get(key)])
         out[code]=dict(end=run['duration'],steps=links)
+    return out
+
+
+def frame_terms(data):
+    """Observe the formal terms at a saved state, independently of the output latch.
+    Do not infer the voltage, a command edge or mechanical completion from one bit.
+    """
+    from . import formula as F
+    frames=data.get('frames') or ()
+    names=data.get('frame_signals') or ()
+    logic=data.get('logic') or {}
+    if not frames or not isinstance(logic,dict) or not names:return {}
+    index={name:i for i,name in enumerate(names)}
+    # Packed columns also support repeated frame IDs in different scenarios.
+    states=[bytes.fromhex(f['flags']) for f in frames]
+    mask=(1<<len(states))-1
+    columns={}
+    def bits(key):
+        if key not in columns:
+            j=index[key]
+            if any(j>=len(f) or f[j]not in (0,1) for f in states):raise KeyError(key)
+            columns[key]=int(''.join('1' if f[j] else '0' for f in states),2)
+        return columns[key]
+    def vector(t):
+        if isinstance(t,str):return bits(t)
+        if t[0]=='!':return vector(t[1])^mask
+        value=mask if t[0]=='&' else 0
+        for child in t[1:]:
+            b=vector(child)
+            value=value&b if t[0]=='&' else value|b
+        return value
+    out={}
+    for name,q in logic.items():
+        terms={}
+        for part in ('expr','required','reset','intent'):
+            if not q.get(part):continue
+            try:
+                tree=F.parse(q[part])
+                value=vector(tree)
+            except (ValueError,KeyError):
+                continue
+            terms[part]=dict(ids=sorted(F.names(tree)),levels=format(value,'0%db'%len(frames)))
+        if terms:out[name]=terms
     return out
 
 
@@ -74,7 +114,7 @@ def drawing_stencils():
               'g721_move_manual13_dashed g721_sign_ac g721_sign_dc_alt g723_ct_i g723_fig1 '
               'g728_c g730_diode g737_converter g737_convert_dc g737_convert_rectifier '
               'g755_no g755_nc g755_switch g755_isolator g755_contactor_no g755_co g755_co_neutral '
-              'g756_coil g756_u_low g756_slow_on g756_slow_off g767_diff g767_q_delta').split())
+              'g756_coil g756_u_low g756_slow_on g756_slow_off g767_diff g767_q_delta g767_q_diff').split())
     return {s['id']:{k:s[k] for k in ('title','box','draw','pins') if k in s}
             for s in atlas.pack('symbols')['symbols'] if s['id'] in keys}
 
@@ -94,7 +134,7 @@ def context(name,b):
     return dict(name=name,revision=b['revision'],build=b.get('build'),identity=b['identity'],engine=b.get('engine'),
         viewer_version=PLUGIN_VERSION,view_rules=b.get('_view_rules',{}),
         can_compare=bool(variants or b.get('_view_rules',{}).get('compare_builds')),
-        sample_index=sample_index(b['results']),drawing_terms=drawing_terms(b['results']),
+        sample_index=sample_index(b['results']),frame_terms=frame_terms(b['results']),drawing_terms=drawing_terms(b['results']),
         stencils=drawing_stencils(),
         indications=[v['signal'] for v in b['results'].get('circuits',[]) if v.get('kind')=='indicator'],
         destinations=dict(samples=sorted({q['signal'] for q in b['results'].get('sample_intervals',[])}),
@@ -128,7 +168,7 @@ def _study_views(study):
 def template(model,parts,glyphs,hosted=False):
     ui=ROOT/'ui'
     tpl=(ui/'panel.html').read_text('utf8')
-    code='\n'.join((ui/f).read_text('utf8')for f in ('cad-ink.js','cad-products.js','cad-picker.js','cad-library.js','panel.js','evidence.js','diagnostics.js','criterion-trace.js','supplies.js','protection.js','trials.js','timerange.js','operators.js','statecost.js','acload.js','lineage.js','memory.js','drafting.js','junctions.js','role-signs.js','logic-field.js','bus-field.js','drafting-circuit.js','power-graph.js','pole-view.js','cad-tools.js','cad-marks.js','cad-controls.js','cad-readings.js','cad-permits.js','cad-sheets.js','interval-plot.js','compare-data.js','compare.js','origin.js','navigation.js','workspace.js'))
+    code='\n'.join((ui/f).read_text('utf8')for f in ('cad-ink.js','cad-products.js','cad-picker.js','cad-library.js','panel.js','evidence.js','diagnostics.js','criterion-trace.js','supplies.js','protection.js','trials.js','timerange.js','operators.js','statecost.js','acload.js','lineage.js','memory.js','drafting.js','junctions.js','role-signs.js','logic-field.js','bus-field.js','drafting-circuit.js','power-graph.js','pole-view.js','cad-observation.js','cad-tools.js','cad-marks.js','cad-controls.js','cad-resources.js','cad-readings.js','cad-permits.js','cad-sheets.js','interval-plot.js','compare-data.js','compare.js','origin.js','navigation.js','workspace.js'))
     style='\n'.join((ui/f).read_text('utf8')for f in ('panel.css','workspace.css','diagnostics.css','drafting.css','navigation.css','origin.css','cad-details.css','compare.css','cad-picker.css','cad-surface.css'))
     csp="'sha256-"+b64(sha256(code.encode('utf8')).digest())+"'"
     tpl=tpl.replace("script-src 'unsafe-inline'","script-src "+csp)
