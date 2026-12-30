@@ -110,8 +110,12 @@ class PanelViewer(unittest.TestCase):
                 asset = (test_mcp.PLUGIN/'ui'/name).read_text(encoding='utf8')
                 self.assertEqual(page.count(asset), 1, name)
             self.assertEqual(page.count('id="work"'), 1)
-            for item in ('sections', 'nav', 'allviews', 'directory', 'locate', 'destinations'):
+            for item in ('sections', 'viewStrip', 'nav', 'viewSearch', 'allviews', 'directory', 'locate', 'destinations'):
                 self.assertEqual(page.count('id="' + item + '"'), 1, item)
+            # Search stays beside the scrolling tabs, even when the toolbar has no controls.
+            strip = page.split('id="viewStrip"', 1)[1].split('</div>', 1)[0]
+            self.assertLess(strip.index('</nav>'), strip.index('id="viewSearch"'))
+            self.assertNotIn('id="bar"', strip)
             self.assertNotIn('<details', page)
             for group in ('Устройство', 'Библиотека', 'Симуляция', 'Электрика', 'Оптимизация', 'Проект'):
                 self.assertIn("['" + group + "',", script)

@@ -20,10 +20,23 @@ function page(all,heads,fn,lim=90){
  return top+table(heads,all.slice(offset,offset+lim).map((x,i)=>fn(x,i+offset)),'scroll');
 }
 function combo(id,list,key,ttl='Выбор'){return '<select aria-label="'+esc(ttl)+'" data-select="'+id+'" id="sl_'+id+'">'+list.map(([k,n])=>'<option value="'+esc(k)+'"'+(String(k)===String(key)?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select>'}
-const inp=label=>'<input type="search" id="query" value="'+esc(query)+'" placeholder="'+esc(label||'Найти')+'" aria-label="Поиск">',spacer='<div class="grow"></div>';
+const inp=label=>'<input type="search" placeholder="'+esc(label||'Найти')+'" autocomplete="off" spellcheck="false">',spacer='<div class="grow"></div>';
 function setbar(s){
- const b=$('bar'),left=b.dataset.source===tab?b.scrollLeft:0;
- b.innerHTML=s;b.dataset.source=tab;b.scrollLeft=left;toolbarPosition()
+ const b=$('bar'),left=b.dataset.source===tab?b.scrollLeft:0,host=$('viewSearch');
+ b.innerHTML=s;
+ // Keep one live input outside the scrolling tabs. Updating results must preserve the caret.
+ const field=b.querySelector('input[type=search]'),old=$('query');
+ host.hidden=!field;
+ if(field){
+   const q=old||field;
+   if(old){old.placeholder=field.placeholder;field.remove()}
+   else{q.id='query';host.append(q)}
+   if(q.value!==query)q.value=query;
+   q.title=q.placeholder;
+   q.setAttribute('aria-label','Поиск · '+q.placeholder)
+ }else old?.remove();
+ if(b.lastElementChild?.classList.contains('grow'))b.lastElementChild.remove();
+ b.dataset.source=tab;b.scrollLeft=left;toolbarPosition()
 }
 function clearCriterion(){
  const d=$('detail');
@@ -658,7 +671,9 @@ function glyphSample(k,width=160,height=88){
 }
 function parts(){
  let p=sel.parts,b=D.allocation;
- setbar(modeBar()+spacer+inp('Позиция, артикул или УГО'));
+ const hints={terminals:'Группа, владелец или вывод',bodies:'Корпус, функция или артикул',stock:'Изготовитель, артикул или тип',
+   symbols:'Название или код УГО',resources:'Условие, назначение или артикул',power:'Шина питания'};
+ setbar(modeBar()+inp(hints[p]));
  let z=stats([['Силовые элементы',D.network.devices.length],['Катушки повторителей',b.repeaters],['Прямые группы · источники',b.raw_contacts],['Функции времени и памяти',b.memory]]);
  if(p==='symbols'){
   let all=G.filter(x=>match([x.id,x.code,x.title,x.family,x.source]));
@@ -890,7 +905,7 @@ function reducedView(){
   return sheet(page(Object.entries(D.logic||{}).filter(z=>match(z)),['Функция','Смысл','Формула','Ответ','Основания'],([k,q])=>tr([mono(k),str(q.title),mono(q.expr),str(q.behavior||'комбинация'),cites(q.refs)],'inspectRow','logic|'+k)))
  }
  if(tab==='trace'){
-  setbar(inp('Отбор по проверке или строке результата'));
+  setbar(inp('Проверка или результат'));
   return sheet(stats([['Проверки',rows.length],['Успешные',rows.filter(q=>q.record.passed===true).length],['Расхождения',rows.filter(q=>q.record.passed===false).length]])+page(rows.filter(q=>match(q)),['Тип','Запись','Критерий'],v=>tr([str(v.label),mono(v.record.id??v.record.signal??v.record.service??v.slot),v.record.passed==null?str('Измерение'):test(v.record.passed,'Выполнен','Отказ')],'inspectRow',v.key)))
  }
  if(tab==='decision'){
@@ -920,7 +935,10 @@ async function init(){
   if(e.target.id==='workMode'){hide();return jump(tab,e.target.value)}
   const k=e.target.dataset.select;if(!k)return;opts[k]=['start','seq'].includes(k)?+e.target.value:e.target.value;if(k==='target'||k==='limb')opts.twig=0;pg=0;hide();render()});
  let deb=null;
- document.addEventListener('input',e=>{if(e.target.id!=='query')return;query=e.target.value;pg=0;opts.startK=0;clearTimeout(deb);deb=setTimeout(()=>{let v=$('query')===document.activeElement;render();if(v&&$('query')){$('query').focus();$('query').setSelectionRange(query.length,query.length)}},120)});
+ document.addEventListener('input',e=>{
+   if(e.target.id!=='query')return;
+   query=e.target.value;pg=0;opts.startK=0;clearTimeout(deb);deb=setTimeout(render,120)
+ });
  document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();if(e.target.matches('input,select,textarea'))return;
  if(e.key==='Enter'&&e.target.matches('g[data-a]'))fire(e.target.dataset.a,e.target.dataset.k);
  if(e.key==='0')fit();if(e.key==='+')zoom(1.25);if(e.key==='-')zoom(.8)});

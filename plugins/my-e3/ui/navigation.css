@@ -15,9 +15,24 @@ body>footer{grid-area:5/1}
 #allviews[aria-expanded=true]{background:var(--soft);color:var(--accent)}
 #ribbon kbd,.lookup kbd{color:var(--muted);font:11px var(--mono);border:1px solid var(--edge);padding:1px 4px}
 #tools{margin-left:auto}
-nav#nav{grid-area:2/1;align-self:stretch;background:var(--panel);padding:0 6px;scroll-padding-inline:6px;border-bottom:1px solid var(--edge)}
+#viewStrip{grid-area:2/1;display:flex;align-items:center;min-width:0;background:var(--panel);border-bottom:1px solid var(--edge)}
+nav#nav{padding:0 6px;scroll-padding-inline:6px}
 #nav button{font-size:12.5px;padding-inline:15px}
 #nav button.on{color:var(--accent);background:var(--soft);font-weight:500}
+#viewSearch{position:relative;display:flex;align-items:center;flex:none;margin:0 12px 0 6px;color:var(--muted)}
+#viewSearch svg{position:absolute;left:8px;pointer-events:none}
+#viewSearch:focus-within{color:var(--accent)}
+#query{width:clamp(208px,20vw,248px);height:25px;padding:2px 6px 2px 29px;font:12px var(--font);background:var(--surface)}
+#query::placeholder{color:var(--muted);opacity:1}
+#query:focus{border-color:var(--accent);outline:1px solid var(--accent);outline-offset:-1px}
+body:has(#directory:not([hidden])) #viewSearch{visibility:hidden}
+@media(max-width:700px){
+ #viewSearch{margin-inline:4px 6px}
+ #query{width:min(48vw,208px)}
+ #viewSearch:not(:focus-within) #query:placeholder-shown{width:31px;padding:0;cursor:pointer;border-color:transparent;background:transparent}
+ #viewSearch:not(:focus-within) #query:placeholder-shown::placeholder{color:transparent}
+ #viewSearch:not(:focus-within) #query:placeholder-shown:hover{background:var(--soft);border-color:var(--edge)}
+}
 #bar{grid-area:3/1}
 #bar:empty{border:0}
 #bar select#workMode{width:auto;max-width:min(48vw,245px);font-family:var(--font);font-weight:500;color:var(--ink);background:var(--surface);border-color:var(--snap)}
