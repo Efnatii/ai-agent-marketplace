@@ -35,6 +35,7 @@ const schemaInk=(()=>{
      z=trace(k==='pulse'?'M-17 6H-10V-7H10V6H17M-10 9V14M10 9V14M-10 12H10':'M-16 6H-9V-6H17M-12 -10V10M9 -10V10',c)
    }else if(k==='trigger')z=trace('M-15 7H0V-7H15M-5 -1L0 -7L5 -1',c);
    else if(k==='reset')z=trace('M-15 -7H0V7H15M-5 1L0 7L5 1',c);
+   else if(k==='thermalCut')z=trace('M-15 4H-9V-10A3 3 0 0 1 -3 -10V4A5 5 0 1 1 -9 4M-6 -4V9M2 6H5L13 -3M12 6H18',c);
    else if(k==='monitor'||k==='analog'){
      z=trace(k==='monitor'?'M-11 0a11 11 0 1 0 22 0a11 11 0 1 0 -22 0M-5 5L6 -6M0 -6H6V0':'M-16 7H5V-7H16M-16 3H-5V-7H5',c)
    }else if(k==='data'||k==='telemetry')z=trace('M-15 5H-8V-6H-1V5H7V-6H15',c);

@@ -20,7 +20,7 @@ function lineageView(controls,all){
  sheet(top+page(list,['Выход','Действие','Участки','Пропуск в модели','Отклик','Исполнение открыто'],r=>{
   const c=r.chain,probes=c.probes.map(i=>chip(i+1,'atProbe',i)).join('');
   const gap=c.own.length?r.signal:c.gaps[0];
-  return tr([mono(r.signal)+'<br>'+sub(r.module),str(r.title),
+  return tr([readings.signal(r.signal)+'<br>'+sub(r.module),str(r.title),
    pill((c.count-c.gaps.length)+' / '+c.count,c.complete?'good':'plain'),
    !gap?sub('—'):mono(gap)+(c.gaps.length>1?' '+sub('+'+(c.gaps.length-1)):''),
    probes||sub('—'),c.execution.length?num(c.execution.length):sub('—')],'chainDetail',r.signal)
@@ -113,7 +113,7 @@ function embeddedView(controls){
   ['Пара различает',seen.filter(x=>x.matched).length],['Связанные входы',seen.filter(x=>x.status==='coupled').length],
   ['Расхождения',seen.filter(x=>x.status==='mismatch').length]]);
  sheet(top+page(seen,['Условие','Потребитель','Назначение','Ветвь','Контакты','Проводимость','Сверка'],x=>tr([
- mono(x.signal),mono(x.output),str(names[x.output]?.title||''),str(embeddedLeg[x.branch]||x.branch),
+ readings.signal(x.signal),readings.signal(x.output),str(names[x.output]?.title||''),str(embeddedLeg[x.branch]||x.branch),
  num(x.contacts.length),x.actual?mono(x.actual.join(' → ')):sub('—'),
  pill(embeddedLabel[x.status],x.matched?'good':x.status==='mismatch'?'bad':'plain')],'embeddedDetail',x.i)),
  'Прибор не добавляется. Проверены два набора значений на входах контактов. Достижимость во времени требует отдельного опыта.')

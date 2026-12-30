@@ -15,9 +15,9 @@ function boundsBoard(menu){
  const number=t=>t==null?sub('—'):val(t);
  return sheet(stats([['Функции с точками',x.anchored+' / '+x.outputs],['Контрольные точки',num(x.points)],['Смены уровня',x.edges],
     ['Один такт',x.one_tick],['Между точками',x.statuses.intermediate||0],['Расхождения',x.violations]])+
-   page(chosen,['Опыт','Функция','Уровни','Мин, мс','Макс, мс','Факт, мс','До границы, мс','Проверка'],q=>
-     tr([mono(q.case),mono(q.signal),mono(q.levels.join(' → ')),number(q.low),number(q.high),
-         q.changes.length>1?chip('Фронтов · '+q.changes.length,'boundDetail',q.i):number(q.instant),number(q.late_ms),
+   page(chosen,['Опыт','Функция','Уровни','Мин, мс','Макс, мс','Факт, мс','Окно, мс','До границы, мс','Проверка'],q=>
+     tr([mono(q.case),readings.signal(q.signal),mono(q.levels.join(' → ')),number(q.low),number(q.high),
+         q.changes.length>1?chip('Фронтов · '+q.changes.length,'boundDetail',q.i):number(q.instant),readings.span(q.low,q.high,q.changes.length>1?null:q.instant),number(q.late_ms),
          pill(boundLabels[q.status],q.status==='miss'?'bad':q.status==='edge'?'good':rank.indexOf(q.status)<4?'alert':'plain')],'cadSample',q.i)),
    'Время от начала опыта. Мин и макс задают окно смены уровня с шагом 1 мс. Строка открывает фронты и входные события.')
 }
@@ -69,7 +69,7 @@ function anchorsBoard(switches){
  setbar(switches+spacer+inp('Сигнал или опыт'));
  const list=D.pulse_guards.map((q,i)=>({...q,i})).filter(q=>match(q));
  sheet(page(list,['Функция','Сценарий','Фронт, мс','Спад, мс','Один импульс','Номинал','Оценка'],
-     q=>tr([mono(q.signal),mono(q.case),mono(fitBracket(q.start_interval)),mono(fitBracket(q.end_interval)),str(fitInterval(q.ticks)),
+     q=>tr([readings.signal(q.signal),mono(q.case),mono(fitBracket(q.start_interval)),mono(fitBracket(q.end_interval)),str(fitInterval(q.ticks)),
            str(ms(q.nominal)),q.cancelled?pill('Отменено'):test(q.aligned,'В интервале','Вне интервала')],'edgeGuard',q.i))+
      note('Круглая скобка исключает момент. Квадратная его включает. Учитываются только однозначно заданные уровни.'),
      'Выберите строку для просмотра исходных выражений и наблюдаемого сигнала.')
@@ -83,12 +83,12 @@ function pulseBoard(switches){
  const title={supply_loss:'Потеря питания',reset:'Отмена',width:'Завершён'};
  const ratio=n=>n==null?'—':ms(n);
  const intro=table(['Команда','Строго больше','Завершено','Отменено','Без вывода','Кратчайший','Нарушений','Наблюдения'],[
-  tr([mono(p.signal),mono(ms(p.limit_ms)),val(p.complete),val(p.cancelled),val(p.unknown),mono(ratio(p.shortest_ms)),
+  tr([readings.signal(p.signal),mono(ms(p.limit_ms)),val(p.complete),val(p.cancelled),val(p.unknown),mono(ratio(p.shortest_ms)),
      val(p.failed),test(p.passed,'Совпали','Нарушение')])]);
- const out=page(segments,['Сценарий','Фронт, мс','Спад, мс','Длительность','Причина окончания','Критерий'],q=>{
+ const out=page(segments,['Сценарий','Фронт, мс','Спад, мс','Длительность','Импульс / порог','Причина окончания','Критерий'],q=>{
     const ready=q.end!=null&&q.ms!=null&&complete.has(q.case)&&q.kind==='width';
     const state=q.status==='cancelled'?pill('Отдельно','plain'):test(ready?q.ms>p.limit_ms:null,'Дольше порога','Короткий импульс');
-    return tr([mono(q.case),val(q.begin),val(q.end),mono(ratio(q.ms)),str(q.status==='open'?'Не завершён':title[q.kind]||'Нет данных'),state],'quickCase',q.case);
+    return tr([mono(q.case),val(q.begin),val(q.end),mono(ratio(q.ms)),readings.ratio(q.ms,p.limit_ms,'мс','strict',ready?'':'inkSoft'),str(q.status==='open'?'Не завершён':title[q.kind]||'Нет данных'),state],'quickCase',q.case);
  });
  sheet(intro+note((p.binding==='declared'?'Задано функцией':'Унаследовано по назначению')+' · '+p.basis+' · '+p.scope)+out,
        'Выберите эпизод, чтобы проследить команду с начала опыта.');
@@ -142,7 +142,7 @@ function coupledBoard(menu){
     ['Совместимы со всеми получателями',all.filter(q=>q.compatible).length],
     ['Нет решения',all.filter(q=>q.compatible===false).length],['Недостаточно данных',all.filter(q=>q.compatible==null).length]])+
    page(lines.filter(x=>match(x)),['Цепь','Выдаёт','Принимает','Импульс от, мс','Ожидание до, мс','Вход от, мс','Запас, мс','Совместимость','Выбран'],x=>
-    tr([mono(x.source+' → '+x.sink),mono(x.sender||'—'),mono(x.receiver||'—'),val(x.minimum_ms,6),val(x.maximum_ms,6),val(x.trigger_min_ms,6),
+    tr([readings.signal(x.source)+' → '+readings.signal(x.sink),mono(x.sender||'—'),mono(x.receiver||'—'),val(x.minimum_ms,6),val(x.maximum_ms,6),val(x.trigger_min_ms,6),
         div(val(x.margin_ms,6),x.fits?'curveUp':'curveDown'),test(x.fits),x.chosen?pill('✓','plain'):''],'timerSet',x.i)),
    'Уставки фиксированы. Проверяется один источник сразу для всех получателей. Нажмите на пару для просмотра ограничений.')
 }
@@ -196,7 +196,7 @@ function candidateBoard(menu){
     (existsTab('branch')?btn('Дерево','searchFn',name):''),'evrow');
  }
  body+=page(rows,[...(name==='*'?['Функция']:[]),'Исполнение','Режим','Вход, мс','Пауза, мс','Результат','Причина'],x=>tr([
-  ...(name==='*'?[chip(x.signal,'compareInputs',x.signal)]:[]),mono(x.article||x.device)+(x.chosen?' '+pill('В модели'):''),
+  ...(name==='*'?[readings.signal(x.signal,chip(x.signal,'compareInputs',x.signal))]:[]),mono(x.article||x.device)+(x.chosen?' '+pill('В модели'):''),
   str(rxModes[x.control]||x.control),rxMargin(x.limits.high_ms,x.minimum_ms),rxMargin(x.limits.low_ms,x.pause_ms),
   receiverStatus(x),str(rxReason(x))],'showCandidate',all.indexOf(x)));
  sheet(body,'Факт / минимум и запас, мс. Сравнение по сигналам текущей сборки. Замена требует повторного расчёта.')
@@ -234,7 +234,7 @@ function timerStarts(menu){
  sheet(stats([['Есть пуск',pctx(n,all.length)],['Повторный пуск',all.filter(q=>q.repeated).length],
      ['Нарушения',all.reduce((s,q)=>s+q.failed,0)],['Без привязки',all.filter(q=>!q.article).length]])+
   page(all.filter(x=>match(x)),['Функция','Исполнение','Пуски','Полные входы','Мин. вход, мс','Нужно, мс','Мин. пауза, мс','Нужно, мс','Результат'],x=>
-    tr([mono(x.signal),mono(x.article||'—'),val(x.starts),val(x.complete),val(x.shortest,5),val(x.required,5),val(x.low,5),val(x.rearm,5),
+    tr([readings.signal(x.signal),mono(x.article||'—'),val(x.starts),val(x.complete),val(x.shortest,5),val(x.required,5),val(x.low,5),val(x.rearm,5),
          x.failed?pill('Отклонений '+x.failed,'bad'):!x.starts?pill('Нет пуска'):!x.repeated?pill('Нет повтора','alert'):
          x.status.partial||x.status.uncertain?pill('Частично','alert'):pill('В пределах','good')],'triggerInfo',x.signal)),
    'Учитывается эффективный вход на собранной цепи. Короткий импульс без срабатывания показан отдельно. Нажмите на строку для просмотра событий.')
@@ -273,7 +273,7 @@ function timerPortBoard(menu){
  const rows=all.map((x,i)=>({...x,i})).filter(x=>match([x,portLabels[x.kind]])).sort((a,b)=>(b.kind==='maintained')-(a.kind==='maintained')||a.case.localeCompare(b.case)||a.time-b.time);
  sheet(stats([['Функции',uniq(all.map(x=>x.signal)).length],['Удержание',seen('maintained')],['Питание',seen('power_reset')],['Готовность',seen('ready')],['Повторный пуск',seen('rearm')]])+
    page(rows,['Функция','Исполнение','Сценарий','Канал','Момент, мс','Воздействие','Интервал, мс','Предел, мс','Проверка'],x=>
-    tr([mono(x.signal),mono(x.article),mono(x.case),str(x.channel),val(x.time,4),str(portLabels[x.kind]||x.kind),val(x.kind==='rearm'?null:x.observed,4),val(x.minimum,4),
+    tr([readings.signal(x.signal),mono(x.article),mono(x.case),readings.signed(schemaInk.port(x.channel),str(x.channel)),val(x.time,4),str(portLabels[x.kind]||x.kind),val(x.kind==='rearm'?null:x.observed,4),val(x.minimum,4),
       x.kind==='maintained'?pill('Режим расходится','bad'):x.kind==='rearm'?pill('Проверить запрет','alert'):pill('Не подтверждено','alert')],'portEvent',x.i)),
    'Условия для выбранных приборов. Строка открывает момент, проверку и основание. Исходы без измеренного подтверждения остаются открытыми.')
 }

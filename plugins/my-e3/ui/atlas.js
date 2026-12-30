@@ -10,36 +10,7 @@ const Atlas=(()=>{
  Object.assign(areaNames,titles);
  const cards=book.cards,sets=book.configs,geo=signs.symbols,byId=new Map(cards.map(c=>[c.id,c])),
    byKey=new Map(geo.map(g=>[g.id,g])),setKey=new Map(sets.map(c=>[c.id,c])),
-   family={
-    electrical:'Электрические',switching:'Коммутация',protection:'Защита',relays:'Реле защиты',lighting:'Светотехника',
-    sources:'Источники',instruments:'Измерение',conductors:'Проводники',semiconductors:'Полупроводники',
-    transformers:'Трансформаторы',machines:'Электромашины',passive:'Пассивные элементы',coils:'Обмотки',
-    frequency:'Преобразование',motion:'Механика',analog:'Аналоговые',digital:'Цифровые',acoustics:'Акустика',
-    annunciation:'Сигнализация',antennas:'Антенны',collectors:'Токосъём',communication:'Связь',delay:'Задержка',
-    detectors:'Детекторы',dimensions:'Размеры',displays:'Индикация',exchange:'Коммутация связи',fields:'Поля',
-    heating:'Нагрев',optics:'Оптика',pcm:'ИКМ',phones:'Аппараты связи',pipeline:'Трубопроводы',printing:'Печать',
-    quantum:'Квантовые',railway:'Железная дорога',signals:'Сигналы',storage:'Память',tdm:'Разделение каналов',
-    telegraph:'Телеграф',telemetry:'Телеметрия',telephone:'Телефония',vacuum:'Вакуумные',valves:'Арматура',waveguide:'Волноводы'
-   },
-   classes={
-    ALARM:'Оповещатель',APPLICATION:'Исполнение',ARCHIVE:'Доп. карточка',AUX:'Принадлежность',AUX_CONTACT:'Блок-контакт',
-    BASE:'Основание',BATTERY_MODULE:'Модуль АКБ',BREAKER:'Автомат',BUFFER:'Буфер питания',BUS_CONNECTOR_SET:'Комплект шин',
-    BUZZER:'Зуммер',B_ITEM:'Изделие',B_INTERFACE:'Граница',CLAMP:'Зажим',CONNECTOR:'Соединитель',CONTACTOR:'Контактор',
-    CONVERTER:'Преобразователь',COUPLER:'Переходник',CT:'Трансформатор тока',DC_UPS:'ИБП постоянного тока',
-    DIODE:'Диод',DISCONNECTOR:'Разъединитель',DISTRIBUTION:'Распределение',DISTRIBUTOR:'Распределительный блок',
-    ECB:'Электронная защита',FERRULE:'Наконечник',FUSE:'Предохранитель',FUSE_HOLDER:'Держатель вставки',FUSE_KIT:'Комплект защиты',
-    GUIDED:'Реле с принудит. связью',GUIDED_RELAY:'Реле с принудит. связью',IMD:'Контроль изоляции',INDICATOR:'Индикатор',
-    INRUSH:'Ограничитель тока',INSERT:'Плавкая вставка',INSULATION_MONITOR:'Контроль изоляции',INTERFACE_RELAY:'Интерфейсное реле',
-    LAMP:'Лампа',LED:'Светодиод',MCB:'Модульный автомат',MCCB:'Автомат в литом корпусе',MEASURE:'Контроль сети',
-    MECH:'Механизм',METER:'Измеритель',MONITOR:'Реле контроля',MOTOR:'Электропривод',OPERATOR:'Орган управления',
-    ORING:'Развязка питания',PHASE_MONITOR:'Контроль фаз',PSU:'Блок питания',RCCB:'ВДТ',RCD:'Диф. защита',REDUNDANCY:'Резервирование',
-    RELAY:'Реле',RELAY_KIT:'Комплект реле',RELAY_SOCKET:'Колодка реле',RESIDUAL_BLOCK:'Дифференциальный блок',
-    RESISTOR:'Резистор',RETAINER:'Фиксатор',SAFETY:'Безопасность',SAFETY_RELAY:'Реле безопасности',SELECTOR:'Переключатель',
-    SOCKET:'Розетка',SSR:'Твердотельное реле',SUPPLY:'Источник питания',SUPPRESSION_MODULE:'Подавление выбросов',
-    SYNC:'Синхронизм',SYNCHRONISM_MONITOR:'Контроль синхронизма',TEMP:'Датчик температуры',TERMINAL:'Клемма',
-    TIMER:'Реле времени',TIMER_ACCESSORY:'Модуль времени',TRANSDUCER:'Преобразователь',TRANSFER:'Переключение питания',
-    TRANSFORMER:'Трансформатор',TRIP:'Расцепитель',UVR:'Минимальное напряжение',VOLTAGE:'Контроль напряжения'
-   };
+   family=cadFamilies,classes=cadClasses;
  const getLabel=c=>classes[c?.kind]||c?.kind||'Без типа',has=k=>Object.hasOwn(titles,k),keys=Object.keys(titles);
  const refs={V4:'Каталог',A:'Архив A',B:'Архив B',R:'Модели реле',G7:'Исполнения',T7:'Датчики',C2:'Дополнения',CAT:'Компоненты'};
  const profiles=Object.keys(book.profiles||{}).reverse().sort((a,b)=>b.split('/')[0].localeCompare(a.split('/')[0])||a.localeCompare(b));
@@ -695,5 +666,11 @@ const Atlas=(()=>{
  const links=(id,k)=>id==='glyphs'&&mapRole[k]?button('atLink',k,'Родственный знак →','link'):
       id==='parts'?button('go','parts','Карточки · '+cards.length):
       button('go','glyphs','Фонд · '+signs.counts.glyphs);
- return {has,keys,find,action,page,links,status:()=>local?'Локальный фонд':'Библиотека',glyph}
+ function optionSign(k,kind){
+   const g=kind==='family'?geo.find(s=>s.family===k&&s.draw?.length&&s.box):null;
+   if(!g)return '';
+   return '<svg class="cadMark" viewBox="-22 -18 44 36" data-mark="atlas" aria-hidden="true">'+
+     glyph(g,0,0,36,28,{color:'currentColor'})+'</svg>'
+ }
+ return {has,keys,find,action,page,links,status:()=>local?'Локальный фонд':'Библиотека',glyph,optionSign}
 })();

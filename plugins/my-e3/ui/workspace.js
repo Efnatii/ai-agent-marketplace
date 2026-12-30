@@ -26,7 +26,7 @@ function verdict(){
 function linkTable(q){
  return rows('Прямые проверки',Object.values(q?.checks||{}),x=>div(mono(x.case)+' · '+num(x.t)+' мс '+chip('↦ '+x.value,'quickCase',x.case)+div(mono(x.check),'cond'),'evrow'))
 }
-const problemLabels={local:'Локальная проверка',basis:'Изменено основание',failed:'Расхождение',no_direct_check:'Нет проверки выхода',single_state:'Проверен один уровень',no_edge:'Нет смены уровня',interface:'Проверить стык',state_cell:'Не проверена ячейка',timing:'Неизвестна выдержка',delivery:'Нет команды получателю',external:'Проверить внешнюю связь',logical_only:'Задана только формула',physical_path:'Проверить путь питания',terminals_unknown:'Группы аппарата не подтверждены',input_capacity:'Проверить входные контакты',findings:'Есть замечание',evidence:'Уточнить условия исполнения'};
+const problemLabels={timer_mode:'Не подтверждён режим реле времени',local:'Локальная проверка',basis:'Изменено основание',failed:'Расхождение',no_direct_check:'Нет проверки выхода',single_state:'Проверен один уровень',no_edge:'Нет смены уровня',interface:'Проверить стык',state_cell:'Не проверена ячейка',timing:'Неизвестна выдержка',delivery:'Нет команды получателю',external:'Проверить внешнюю связь',logical_only:'Задана только формула',physical_path:'Проверить путь питания',terminals_unknown:'Группы аппарата не подтверждены',input_capacity:'Проверить входные контакты',findings:'Есть замечание',evidence:'Уточнить условия исполнения'};
 function showFunction(k){
  const r=rowsByKey[k],q=D.logic?.[k]||names[k];if(!q)return;
  let detail=split('Условие',div(mono(q.expr||q.title),'formula'));
@@ -313,11 +313,12 @@ function risksView(){
  }
  setbar(modeBar(filters.map(([k,t,f])=>[k,t+' · '+(k==='points'?points.length:data.filter(f).length)]))+spacer+inp(pick[0]==='points'?'Режим или аппарат':'Найти проверку'));
  if(pick[0]==='points')return pointsTable(points);
- sheet(page(data.filter(pick[2]).filter(x=>match(x)||match(findingSections[x.section])),['Тип','Наблюдение','Случаев','Причина','Раздел'],x=>tr([pill(heads[x.level]||x.level,['counterexample','constraint'].includes(x.level)?'bad':'alert'),esc(x.label),num(x.count),str(retryLabels[x.a?.category]),'<span title="'+esc(x.section)+'">'+str(findingSections[x.section]||x.section)+'</span>'],'openRisk',x.i))+
+ sheet(page(data.filter(pick[2]).filter(x=>match(x)||match(findingSections[x.section])),['Тип','Наблюдение','Случаев','Причина','Раздел'],x=>tr([pill(heads[x.level]||x.level,['counterexample','constraint'].includes(x.level)?'bad':'alert'),esc(x.label),num(x.count),str(retryLabels[x.a?.category]),readings.domain(x.section,str(findingSections[x.section]||x.section),x.section)],'openRisk',x.i))+
        (M.draft?note('Исходные условия. Сборка ещё не выполнена.'):note(M.summary.release?.scope||M.summary.scope)),'Области могут пересекаться. Нажмите на строку для проверки основания.')
 }
 async function render(){
  const mark=++cycle;
+ const focused=document.activeElement?.closest('#bar select, #work select');
  try{
    drawNav();
    if(studioTabs.has(tab)){
@@ -362,6 +363,12 @@ async function render(){
    }
   if(cycle!==mark)return;
   document.body.dataset.view=tab;
+   cadControls.page();
+   if(focused&&!focused.isConnected&&document.activeElement===document.body){
+     const renewed=focused.id?$(focused.id):focused.dataset.compare?
+       $s('#work select[data-compare]').find(x=>x.dataset.compare===focused.dataset.compare):null;
+     if(renewed?.tagName==='SELECT'&&!renewed.disabled)renewed.focus({preventScroll:true})
+   }
    const mode=workModes(tab).some(([k])=>k===sel[tab])?sel[tab]:null;
     const zone=tab==='balance'&&$('sl_acCase')?.value&&opts.acCase!=='all'?opts.acCase:tab==='ownership'&&['cascade','controls'].includes(mode)?$('sl_op')?.value:
      tab==='memory'&&mode==='path'&&$('sl_memShot')?opts.memPath+'~'+opts.memShot:

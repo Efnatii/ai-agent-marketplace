@@ -158,7 +158,8 @@ function trialBoard(){
     const visible=mode==='skipped'?skipped:rows;
     sheet(page(visible,['ID','Вариант','Результат','Записей с расхождением','Стыки','Корпуса','Подробности'],q=>{
       let [name,c]=trialBadge(q);
-      return tr([mono(q.id),str(q.title),pill(name,c==='g'?'good':c==='r'?'bad':'plain'),num(q.metrics?.failed),num(q.metrics?.links),num(q.metrics?.bodies),
+      const icon=q.id==='BASE'?'base':({duplicate:'stack',unrelated:'missingPath',stalled:'rotate',budget:'bounds',unknown_target:'gap',infeasible:'fail',formal_conflict:'formula'})[q.state]||'diff';
+      return tr([readings.signed(icon,mono(q.id),name),str(q.title),pill(name,c==='g'?'good':c==='r'?'bad':'plain'),num(q.metrics?.failed),num(q.metrics?.links),num(q.metrics?.bodies),
        str(q.reason||(q.same_as?'Совпадение · '+q.same_as:q.blocked_by?.map(k=>trialBlock[k]).join(' · ')||'Открыть'))],'studyDetail',q.id)
     }),'Нажмите строку, чтобы увидеть основание решения.');return
   }

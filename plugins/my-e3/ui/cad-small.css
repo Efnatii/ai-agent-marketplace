@@ -1,0 +1,28 @@
+/* Match panel spacing while retaining the compact viewer's paper and ink. */
+:root{--surface:var(--panel);--head:var(--strip);--soft:var(--lit);--edge:var(--line);--snap:var(--lead);--muted:var(--dim);--shadow:0 4px 10px #121a201c;--font:"Segoe UI",Arial,sans-serif}
+#studio *{scrollbar-width:thin;scrollbar-color:var(--lead) transparent}
+#studio :is(.c-groups,.c-views,.c-props,.c-tools){scrollbar-width:none}
+#studio :is(.c-groups,.c-views,.c-props,.c-tools)::-webkit-scrollbar{display:none}
+#studio .c-tools{gap:6px;padding:5px 11px}
+#studio .c-tools .switch{gap:0}
+#studio .c-tools :is(.cadTool,.cadNamed),#details .cadNamed{display:inline-flex;align-items:center;justify-content:center;gap:4px;border-radius:1px;vertical-align:middle;min-width:28px;min-height:26px;padding:1px 6px;line-height:1.2}
+#studio .c-tools .cadTool{border:1px solid transparent;color:var(--dim);padding:1px 3px;background:transparent}
+#studio .c-tools :is(.cadTool,.cadNamed):is(:hover,:focus-visible,.active),#details .cadNamed:hover{background:var(--lit);color:var(--current);border-color:var(--current)}
+#studio .c-tools :is(.cadNamed,.cadTool) svg.cadMark,#details :is(button,th) svg.cadMark{width:21px;height:18px;color:var(--current)}
+#studio .c-tools .cadTool svg.cadMark{width:23px;height:19px;color:inherit}
+#studio .c-user select.cadPick{min-width:80px;width:108px;max-width:125px;font:12px var(--mono)}
+#studio select.cadPick>button{margin:0;min-height:0;padding:0;cursor:inherit;overflow:hidden;background:none;border:none;min-width:0}
+#studio select.cadPick :is(option,selectedcontent) svg.cadMark{color:var(--current)}
+#studio .c-user .cadPick option{font-family:var(--mono)}
+#studio .c-props button svg.cadMark{margin-right:4px}
+#studio .c-tools select{max-width:min(355px,55vw)}
+#studio .c-tools select.cadPick{border:1px solid var(--lead);font-family:var(--font);min-width:68px;padding:2px 6px}
+#studio .c-tools select.cadPick:is(:hover,:focus-visible,:open){border-color:var(--accent)}
+#details .scroll :is(td,th){font:12px/1.34 var(--font);padding:5px 7px;border-bottom:1px solid var(--line)}
+#details .scroll th{background:var(--strip);font-weight:600}
+#details .scroll tr:nth-child(even){background:color-mix(in srgb,var(--panel) 80%,var(--canvas))}
+#details .scroll td.numberField,#details .scroll th.numberField{text-align:right;font-variant-numeric:tabular-nums}
+#details .scroll td.numberField{font-family:var(--mono)}
+#studio [data-mark=atlas]{width:31px;height:23px}
+#studio .cadNamed svg.cadMark{pointer-events:none}
+@media(max-width:990px){#studio .c-tools{gap:4px}#studio .c-tools select.cadPick{max-width:min(275px,55vw)}}

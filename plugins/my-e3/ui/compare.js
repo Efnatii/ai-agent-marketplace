@@ -92,13 +92,13 @@ const comparisonBoard=(()=>{
  function metrics(){
    const field=(key,name,sign,read)=>({id:key,name,sign,values:selected.map(read)});
    bands=[field('errors','Расхождения','alarm',(_,i)=>statsBy[i].bad),
-    field('pending','Нет данных',null,(_,i)=>statsBy[i].missing),
+    field('pending','Нет данных','gap',(_,i)=>statsBy[i].missing),
     field('qual','Функции в модели','signal',c=>c.summary.qualified),
-    field('bodies','Корпуса','relay',c=>c.scopes.bodies?c.summary.bodies:null),
-    field('contacts','Группы в цепях','open',c=>c.summary.physical_groups)];
+    field('bodies','Корпуса','panel',c=>c.scopes.bodies?c.summary.bodies:null),
+    field('contacts','Группы в цепях','pole',c=>c.summary.physical_groups)];
    if(selected.some(c=>c.scopes.group_usage)){
-     bands.push(field('usage','Все группы, включая входы','transfer',c=>c.summary.group_total),
-       field('pendingPins','Группы без выводов','closed',c=>c.summary.group_open))
+     bands.push(field('usage','Все группы, включая входы','nets',c=>c.summary.group_total),
+       field('pendingPins','Группы без выводов','terminal',c=>c.summary.group_open))
    }
    return bands.map((q,r)=>'<div role="row" class="cmpRow cmpMetric" data-metric="'+q.id+'"><div class="cmpMeta">'+symbol(q.sign)+esc(q.name)+'</div>'+
      q.values.map((v,i)=>{
@@ -118,20 +118,23 @@ const comparisonBoard=(()=>{
  function symbol(kind){
    if(!kind)return '<span class="cmpIcon"></span>';
    const path=schemaInk.figure(kind,22,16,.91,'currentColor');
+   if(!path)return cadMarks.icon(kind,'','cmpIcon')||'<span class="cmpIcon"></span>';
    return '<svg viewBox="0 0 44 32" class="cmpIcon" aria-hidden="true">'+path+'</svg>'
  }
  function sign(row,q){
    if(!q)return null;
    switch(row.zone){
-    case 'results':return q.mode==='pulse'||q.kind==='pulse_order'?'pulse':q.mode==='orders'?'trigger':q.mode==='hold'?'memory':null;
+    case 'results':return q.mode==='pulse'||q.kind==='pulse_order'?'pulse':q.mode==='orders'?'trigger':q.mode==='hold'?'memory':q.status==='?'?'gap':'trial';
     case 'contacts':case 'pickups':return ({no:'open',nc:'closed'})[q.mechanical||q.kind];
     case 'coils':return 'coil';
-    case 'functions':return schemaInk.branch(q)||(q.expr?.includes('&')?'and':q.expr?.includes('|')?'or':null);
+    case 'functions':return schemaInk.branch(q)||(q.expr?.includes('&')?'and':q.expr?.includes('|')?'or':'formula');
     case 'apparatus':case 'paths':return q.kind;
     case 'feeds':return schemaInk.domain(q.domain);
     case 'links':return 'signal';
     case 'timing':return 'pulse';
-    case 'limits':return 'monitor'
+    case 'bodies':return 'panel';
+    case 'operating':return 'axis';
+    case 'limits':return ({'А':'amp','В':'volt','Вт':'watt','мс':'width'})[q.unit]||'monitor'
    }
    return null
  }
@@ -188,14 +191,14 @@ const comparisonBoard=(()=>{
    const caption=r.zone==='functions'?r.id+' · '+(labels[r.field]||r.field||label):label;
    const desc=r.zone==='results'&&r.ref.mode==='pulse'&&r.ref.min_exclusive_ms!=null?' > '+num(r.ref.min_exclusive_ms)+' мс':'';
    return '<div class="cmpRow cmpLineItem" role="row" data-zone="'+r.zone+'" data-row="'+esc(r.id)+'"><button class="cmpMeta" title="'+esc(r.id+' · '+label)+
-     '" '+a('cmp:detail',i+',0')+'>'+symbol(r.zone==='contacts'?null:sign(r,r.ref))+(mark?'<b>'+esc(mark)+'</b>':'')+
+     '" '+a('cmp:detail',i+',0')+'>'+symbol(r.zone==='contacts'?'pole':sign(r,r.ref)||cadMarks.choice('zone',r.zone))+(mark?'<b>'+esc(mark)+'</b>':'')+
      '<span>'+esc(caption)+'</span>'+(desc?'<small>'+esc(desc)+'</small>':'')+'</button>'+selected.map((c,j)=>cell(r,j,i)).join('')+'</div>'
  }
  function skipped(){
    const skipped=(M.comparison.skipped||[]).filter(v=>selected.some(q=>q.build===v.build));
    if(!skipped.length)return '';
    return '<div class="cmpStop">'+skipped.map(q=>{
-     const text='<b>'+esc('Сб. '+q.build+' · '+q.id)+'</b><span>'+esc(trialReason[q.state]||q.state)+'</span><span>'+esc(q.reason||(q.same_as?'Совпадает с '+q.same_as:q.title))+'</span>';
+     const text=cadMarks.icon(q.same_as?'diff':'flags')+'<b>'+esc('Сб. '+q.build+' · '+q.id)+'</b><span>'+esc(trialReason[q.state]||q.state)+'</span><span>'+esc(q.reason||(q.same_as?'Совпадает с '+q.same_as:q.title))+'</span>';
      return q.live&&D.study?.choices.some(v=>v.id===q.id)?'<button '+a('studyDetail',q.id)+'>'+text+'</button>':'<div>'+text+'</div>'
    }).join('')+'</div>'
  }

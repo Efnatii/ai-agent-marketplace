@@ -83,7 +83,7 @@ function availabilityBoard(){
  const focus=D.source_losses.filter(x=>x.profile===state.id);
  if(selMode==='lost'){
    const filtered=focus.filter(q=>match(q)||match(deviceLabel(q.device)));
-   return sheet(stats([['Аппаратов с изменениями',focus.length],['Всего разрывов',state.tested??'—'],['Появлений питания',focus.filter(q=>q.unexpected.length).length]])+
+   return sheet(stats([['Аппаратов с изменениями',focus.length],['Проверено отключений',state.tested??'—'],['Появлений питания',focus.filter(q=>q.unexpected.length).length]])+
     page(filtered,['Аппарат','Ветвь','Цепи без питания','Появилось питание'],q=>tr([schemaInk.unit(q.device)+mono(q.device),str(DUTY[q.duty]?.title||q.duty),
      q.lost.map(t=>pill(t,'alert')).join(' '),q.unexpected.map(t=>pill(t,'bad')).join(' ')],'lossDetail',D.source_losses.indexOf(q))),
     'Изменения относительно выбранного режима при отключении одного аппарата. Штатное групповое отключение тоже учитывается.')
@@ -226,7 +226,7 @@ function withdrawalView(options){
     const top=stats([['Скрыто входов',Object.keys(x.hidden).length],['Проверены пары',x.compared],['Неразличимы',x.incompatible],
       ['Разных наборов',items.length],['Нижняя оценка',x.minimum??'—']]);
     return sheet(top+page(items,['Различает','Первый опыт','Второй опыт','Время','Команды','Пар'],p=>tr([
-      mono(p.inputs.join(' / ')),mono(p.case_a),mono(p.case_b),str(ms(p.t)),mono(Object.keys(p.demands).join(' · ')),num(p.count)
+      readings.signals(p.inputs),mono(p.case_a),mono(p.case_b),str(ms(p.t)),readings.signals(Object.keys(p.demands)),num(p.count)
     ],'borderPair',p.i)),x.scope)
  }
  const [rows,cols]=x.axes,w=154,l=222,wide=l+cols.length*w+66,bottom=176+rows.length*76;
@@ -300,25 +300,26 @@ function inrushBoard(){
  if(!rows.length)return sheet(note('В сборке не заданы потребители с привязкой к питанию.'));
  if(mode==='members'){
   const items=D.power_components.filter(x=>x.supply===filter&&match(x));
-  return sheet(page(items,['Обозначение','Узел','Сигнал','Рабочий, мА','Пуск, мА','Длительность, мс','Основание'],q=>tr([mono(q.id),str(loadType[q.kind]),mono(q.signal),val(q.ma,3),val(q.pickup_ma,3),val(q.pickup_ms,3),q.verified?pill('Карточка','info'):pill('Проверить','alert')],'deviceDemand',D.power_components.indexOf(q))),
+  return sheet(page(items,['Обозначение','Узел','Сигнал','Рабочий, мА','Пуск, мА','Длительность, мс','Основание'],q=>tr([mono(q.id),readings.signed(q.kind==='coil'?'coil':q.kind==='timer'?'timer':'out',str(loadType[q.kind])),readings.signal(q.signal),val(q.ma,3),val(q.pickup_ma,3),val(q.pickup_ms,3),q.verified?pill('Карточка','info'):pill('Проверить','alert')],'deviceDemand',D.power_components.indexOf(q))),
     'Прочерк означает, что для данного параметра нет исходных данных.')
  }
  if(mode==='cases'){
   const mark=cycle;
   return dataStage('power_cases').then(()=>{
    if(mark!==cycle)return;
-   const local=D.power_cases.filter(x=>x.supply===filter&&match(x));
+   const cases=D.power_cases.filter(x=>x.supply===filter),local=cases.filter(x=>match(x));
+   const scale=readings.maxAbs(cases.flatMap(x=>[x.steady?.steady_ma,x.peak?.envelope_ma]));
    const calc=(row,x)=>row.first?pill('Превышение','bad'):row.missing||row.missing_pickup?pill('Неполные данные','alert'):x.maximum_ma==null?pill('Нет предела'):pill('В пределах','good');
    const q=rows.find(x=>x.supply===filter);
-   sheet(page(local,['Сценарий','Рабочий, мА','С учётом пуска, мА','Начало, мс','Конец, мс','Включено','Свыше Iдл, мс','Результат'],v=>tr([mono(v.case),val(v.steady?.steady_ma,3),
-       val(v.peak?.envelope_ma,3),val(v.peak?.t,3),val(v.peak?.end,3),val(v.peak?.active),q.maximum_ma==null?'—':val(v.over_ms,3),calc(v,q)],'quickCase',v.case)),
-    'Токи суммируются в один момент. Интервал относится к расчётному максимуму с учётом известных пусков.')
+   sheet(page(local,['Сценарий','Рабочий, мА','С пуском, мА','Начало, мс','Конец, мс','Включено','Пик / Iдл','Свыше Iдл, мс','Результат'],v=>tr([mono(v.case),readings.current(v.steady?.steady_ma,scale,v.missing),
+       readings.current(v.peak?.envelope_ma,scale,v.missing||v.missing_pickup),val(v.peak?.t,3),val(v.peak?.end,3),val(v.peak?.active),readings.ratio(v.peak?.envelope_ma,q.maximum_ma,'мА','max','inkSoft'),q.maximum_ma==null?'—':val(v.over_ms,3),calc(v,q)],'quickCase',v.case)),
+    'Одна шкала для токов этой шины. Знак ? означает неполную сумму. Интервал относится к пику с учётом пуска.')
   })
  }
  const sum=n=>rows.reduce((a,b)=>a+b[n].length,0);
  const brief=[['Цепи',rows.length],['Потребители',D.power_components.length],['Нет рабочего тока',sum('no_ma')],['Нет пусковых данных',sum('no_peak')],['Не включались',sum('unseen')]];
- sheet(stats(brief)+table(['Питание','Напряжение, В','Участвовало','Рабочий, мА','С пуском, мА','Предел, мА','Нет пуска','Максимум в сценарии','Статус'],
-   rows.filter(x=>match(x)).map(q=>tr([mono(q.supply),val(q.volts),pctx(q.seen,q.items),val(q.steady?.steady_ma,3),val(q.peak?.envelope_ma,3),val(q.maximum_ma),
+ sheet(stats(brief)+table(['Питание','Напряжение, В','Участвовало','Рабочий, мА','С пуском, мА','Предел, мА','Пик / Iдл','Нет пуска','Максимум в сценарии','Статус'],
+   rows.filter(x=>match(x)).map(q=>tr([readings.supply(q.supply),val(q.volts),pctx(q.seen,q.items),val(q.steady?.steady_ma,3),val(q.peak?.envelope_ma,3),val(q.maximum_ma),readings.ratio(q.peak?.envelope_ma,q.maximum_ma,'мА','max','inkSoft'),
      q.no_peak.length?pill(q.no_peak.length,'alert'):num(0),mono(q.peak?.case),q.first?pill('Превышение','bad'):q.passed?pill('В модели','good'):pill('Открыто','alert')],'railDemand',q.supply)),'availability'),
    'Суммы — только по известным параметрам. Отсутствующие пусковые данные оставляют результат открытым.')
 }

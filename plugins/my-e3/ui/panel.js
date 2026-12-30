@@ -16,7 +16,7 @@ const table=(hd,rs,cls='')=>div('<table><thead><tr>'+hd.map(h=>'<th>'+esc(h)+'</
 const tr=(cells,t,k)=>'<tr '+(t?a(t,k):'')+'>'+cells.map(z=>'<td>'+z+'</td>').join('')+'</tr>', val=(x,n=2)=>'<span class="num">'+num(x,n)+'</span>',str=x=>esc(x??'—'),sep=' <span class="muted">·</span> ';
 function page(all,heads,fn,lim=90){
  const pages=Math.max(1,Math.ceil(all.length/lim));pg=Math.max(0,Math.min(pages-1,pg));const offset=pg*lim;
- let top=div('<span>'+num(Math.min(offset+1,all.length))+'–'+num(Math.min(offset+lim,all.length))+' из '+num(all.length)+'</span>'+(pages>1?btn('‹','prev','')+mono((pg+1)+' / '+pages)+btn('›','next',''):'') ,'pager');
+ let top=all.length?div('<span>'+num(Math.min(offset+1,all.length))+'–'+num(Math.min(offset+lim,all.length))+' из '+num(all.length)+'</span>'+(pages>1?btn('‹','prev','')+mono((pg+1)+' / '+pages)+btn('›','next',''):'') ,'pager'):'';
  return top+table(heads,all.slice(offset,offset+lim).map((x,i)=>fn(x,i+offset)),'scroll');
 }
 function combo(id,list,key,ttl='Выбор'){return '<select aria-label="'+esc(ttl)+'" data-select="'+id+'" id="sl_'+id+'">'+list.map(([k,n])=>'<option value="'+esc(k)+'"'+(String(k)===String(key)?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select>'}
@@ -344,8 +344,8 @@ function logic(){
  let res='';
  if(p==='all')res=page(D.function_map.filter(x=>match([x.signal,x.module,x.title,x.expr,x.refs,x.pre])),['Модуль','Сигнал','Назначение','Формула','0 и 1','Цепь','Условия'],x=>tr([mono(x.module),schemaInk.swatch(schemaInk.signal(x.signal),x.title)+mono(x.signal),str(x.title),mono(x.expr),test(x.on_off),test(x.wire),val(x.direct.length+x.conditions.length,0)],'function',x.signal));
  if(p==='signals')res=page(D.input_map.filter(x=>match(x)),['Сигнал','Что измеряет','Роль','Цепь','Состояния','Зависимостей'],x=>tr([schemaInk.swatch(schemaInk.signal(x.signal),x.title)+mono(x.signal),str(x.title),str(x.kind),mono(x.domain),test(x.exercised,'0 и 1','Один уровень'),num(x.uses.length)],'function',x.signal));
- if(p==='cross')res=page(D.joins.filter(x=>match(x)),['Откуда','Передатчик','Куда','Получатель','00','01','10','11'],x=>tr([mono(x.first),chip(x.source,'function'),mono(x.second),chip(x.sink,'function'),...x.observed.map(n=>val(n,0))]));
- if(p==='proof')res=page(D.properties.filter(x=>match(x)),['Код','Что проверено','Итог'],x=>tr([mono(x.id),str(x.title),test(x.passed,'Подтверждено','Конфликт')],'property',x.id));
+ if(p==='cross')res=page(D.joins.filter(x=>match(x)),['Откуда','Передатчик','Куда','Получатель','00','01','10','11'],x=>tr([mono(x.first),readings.signal(x.source,chip(x.source,'function')),mono(x.second),readings.signal(x.sink,chip(x.sink,'function')),...x.observed.map(n=>val(n,0))]));
+ if(p==='proof')res=page(D.properties.filter(x=>match(x)),['Код','Что проверено','Итог'],x=>tr([readings.condition(x),str(x.title),test(x.passed,'Подтверждено','Конфликт')],'property',x.id));
  if(p==='cells')res=page(D.cell_plan.filter(x=>match(x)),['Сигнал','Реализация','Источник','Выдержка','Кандидат','Независимый тест'],x=>tr([schemaInk.swatch(schemaInk.signal(x.signal))+mono(x.signal),str(x.implementation),mono(x.supply),x.ms?num(x.ms)+' мс':'—',mono(x.device?.article||'Релейный узел'),test(D.cell_proof.find(v=>v.signal===x.signal)?.passed,'Пройден','Сбой')],'function',x.signal));
  sheet(top+res,'Выберите сигнал для перехода к его условию, проверкам и электрической цепи')
 }
@@ -374,9 +374,6 @@ function trace(){
  const select=combo('ev',arr.map(x=>[x.id,x.title+(x.profile?' · '+x.profile:'')]),opts.ev,'Сценарий');
  const cursor=sel.trace==='local'&&opts.cursor?.id===item.id?opts.cursor:null;
  const narrow=cursor&&opts.span!=='full';
- setbar(modeBar()+btn('‹','step','-1')+select+btn('›','step','1')+btn('Критерии','event',item.id)+
-  (cursor?btn(narrow?'Весь опыт':'К событию','scopeSpan',narrow?'full':'event')+
-   btn(cursor.signal,D.timer_inputs?.some(r=>r.signal===cursor.signal)?'inspectTrigger':'showFn',cursor.signal):'')+spacer+btn('Состояния','states',item.id));
  let trace=item.trace,changes={},sample=sel.trace==='bench',wide=1280,base=235,end=wide-66,w=end-base,y=111,duration=Math.max(1,item.duration);
  for(let e of trace)for(const [k,r]of Object.entries(e.delta))(changes[k]??=[]).push([e.t,r]);
  let lanes=uniq([...(sample?item.kind==='epo'?['EM_STOP','EPO_ARM','MAIN_OUT','Main','Reserve','Qout','LOAD','STILL_LIVE','REPO_CH1','REPO_CH2','VDRV','VIT']:['A','Qa','B','Qb','ARMED','M3_CLOSE','Qc','FAST_RUN','K','M1_CLOSE','M2_CLOSE','PAR','FAST_STOP','M3_OPEN','YV_C','LOAD']:item.checked||[]),...Object.keys(changes)]).filter(i=>changes[i]||i in (item.terminal||{}));
@@ -395,7 +392,28 @@ function trace(){
   }
  const measurement=cursor?.measurement?restoreMeasurement(cursor.measurement):null;
  if(measurement)y+=44;
- let step=34,h=y+step*lanes.length+57, danger=item.result==='выявлена потеря разрыва'||!item.passed;
+ // Keep the time scale common to every slice. The full overview is always available.
+ const rows=lanes.length,room=Math.max(300,$('work').clientHeight-24);
+ const capacity=Math.max(12,Math.min(32,Math.floor((room/.91-y-57)/25)));
+ const anchor=JSON.stringify([sel.trace,item.id,!!narrow,cursor?.signal]);
+ if(opts.trackAnchor!==anchor){opts.trackAnchor=anchor;opts.trackWindow='0'}
+ let tracks='';
+ if(rows>capacity){
+   const windows=Array.from({length:Math.ceil(rows/capacity)},(_,i)=>[String(i*capacity),
+     'Дорожки '+(i*capacity+1)+'–'+Math.min(rows,(i+1)*capacity)+' из '+rows]);
+   windows.push(['all','Все дорожки · '+rows]);
+   if(!windows.some(([v])=>v===opts.trackWindow))opts.trackWindow='0';
+   tracks=combo('trackWindow',windows,opts.trackWindow,'Дорожки осциллограммы');
+   if(opts.trackWindow!=='all')lanes=lanes.slice(+opts.trackWindow,+opts.trackWindow+capacity)
+ }
+ setbar(modeBar()+btn('‹','step','-1')+select+btn('›','step','1')+tracks+btn('Критерии','event',item.id)+
+  (cursor?btn(narrow?'Весь опыт':'К событию','scopeSpan',narrow?'full':'event')+
+   btn(cursor.signal,D.timer_inputs?.some(r=>r.signal===cursor.signal)?'inspectTrigger':'showFn',cursor.signal):'')+spacer+btn('Состояния','states',item.id));
+ const laneLabel=k=>measurement&&k===cursor.signal?k+' · логика':k==='@SET'?'Вход SET':tracksNames[k]||k;
+ base=Math.max(base,...lanes.map(k=>70+draftTextWidth(laneLabel(k),'13px')));
+ wide=Math.max(wide,base+1045);end=wide-66;w=end-base;
+ const step=Math.max(25,Math.min(34,Math.floor((room/.95-y-57)/Math.max(1,lanes.length))));
+ let h=y+step*lanes.length+57,danger=item.result==='выявлена потеря разрыва'||!item.passed;
  let s=txt(19,25,item.title,'title','start')+txt(19,51,item.id+'  /  '+(item.result||item.boundary||'').slice(0,93),danger?'r':'caption','start')+txt(wide-42,24,'Время · мс','tech','end');
  if(measurement)s+=measurementCaption(measurement,changes);
  const margin=narrow?Math.max(20,(cursor.time-(cursor.begin??cursor.time))*1.5):0;
@@ -420,9 +438,7 @@ function trace(){
       if(v!=null&&v!=on&&time>=left&&time<=right)g+=ln(xb,y+8,xb,y-9,'wire');
       on=v;start=time
     }
-    let label=k==='@SET'?'Вход SET':tracksNames[k]||k;
-    if(measurement&&k===cursor.signal)label=(k.length>15?k.slice(0,14)+'…':k)+' · логика';
-    let z=txt(19,y+5,label,'tech','start')+g+rect(5,y-15,wide-10,30,'hotzone');
+    let z=readings.lane(k,29,y)+txt(56,y+5,laneLabel(k),'tech','start')+g+rect(5,y-step/2+1,wide-10,step-2,'hotzone');
     s+=k==='@SET'?group('inspectTrigger',z,cursor.signal,'Пуски '+cursor.signal):group('lane',z,item.id+'|'+k,k+' · '+arr0.map(a=>a[0]+' мс → '+a[1]).join(' · '));y+=step
  }
  draw(wide,h,s,item.id+' · '+(narrow?'Фрагмент '+ms(left)+' – '+ms(right)+(changes['@SET']?' · Вход SET по контактам модели':''):'Проверок '+(item.checkpoints||item.checks).length)+' · выберите дорожку для точных моментов')
@@ -435,31 +451,32 @@ function stateTab(){
   const trials=[...(D.bench||[]),...(D.scenarios||[])],e=events[opts.ev]||trials[0];
   if(!e){sel.state='matrix';return stateTab()}
   setbar(modeBar()+combo('ev',trials.map(x=>[x.id,x.id+' · '+x.title]),e.id,'Опыт')+btn('Осциллограмма','plot',e.id));
-  return sheet(heading(e.title)+page(e.trace,['Время, мс','Появились','Сняты'],r=>tr([val(r.t,0),...[1,0].map(v=>Object.entries(r.delta).filter(([a,b])=>Number(b)===v).map(([k])=>chip(k,'lane',e.id+'|'+k)).join(' '))])),'Фронты и спады по расчётной шкале')
+  return sheet(heading(e.title)+page(e.trace,['Время, мс','Появились','Сняты'],r=>tr([val(r.t,0),...[1,0].map(v=>Object.entries(r.delta).filter(([a,b])=>Number(b)===v).map(([k])=>readings.signal(k,chip(k,'lane',e.id+'|'+k))).join(' '))])),'Фронты и спады по расчётной шкале')
  }
  let span=25,win=Math.min(20,D.frames.length),limit=Math.max(0,kk.length-span),id=Math.min(limit,opts.startK||0);
  setbar(modeBar()+btn('↑','sigStep','-1')+btn('↓','sigStep','1')+inp('Поиск сигнала')+spacer+btn('‹','roll','-1')+combo('start',D.frames.map((r,i)=>[i,'#'+r.seq+' · '+r.scenario]),opts.start,'Первый кадр')+btn('›','roll','1'));
  const strip=D.frames.slice(opts.start,opts.start+win);
  if(!kk.length){sheet(note('Совпадений нет'));return}
- let list=kk.slice(id,id+span),h=119+29*list.length,width=Math.max(555,316+win*47),s=txt(15,29,'Сигнал  /  Кадр модели','zone','start')+txt(width-32,29,'1 · активен        0 · снят','caption','end');
- strip.forEach((f,i)=>{let x=275+47*i,c=codeState(f);
+ const list=kk.slice(id,id+span),xStart=Math.max(276,...list.map(k=>74+draftTextWidth(k,'13px')));let h=119+29*list.length,width=Math.max(555,xStart+41+win*47),s=txt(15,29,'Сигнал  /  Кадр модели','zone','start')+txt(width-32,29,'1 · активен        0 · снят','caption','end');
+ strip.forEach((f,i)=>{let x=xStart+47*i,c=codeState(f);
    s+=group('frame',txt(x+21,69,'#'+f.seq,'tech'),f.seq,f.scenario+' · '+f.t+' мс');
    list.forEach((k,j)=>{let y=83+j*29; s+=group('square',rect(x,y,43,26,c[k]?'block':'unit',2)+txt(x+21,y+18,c[k]?'1':'0',c[k]?'tech g':'caption'),f.seq+'|'+k,f.scenario+' · '+f.t+' мс · '+k)})
  });
- list.forEach((k,i)=>s+=group('function',txt(17,101+i*29,k,'tech','start')+rect(10,83+i*29,255,26,'hotzone'),k,names[k]?.title));
+ list.forEach((k,i)=>s+=group('function',readings.lane(k,27,96+i*29)+txt(54,101+i*29,k,'tech','start')+rect(10,83+i*29,xStart-19,26,'hotzone'),k,names[k]?.title));
  draw(width,h,s,'Сигналы '+(id+1)+'–'+(id+list.length)+' из '+kk.length+'  ·  '+D.frames.length+' различных состояний. Кадры могут принадлежать разным опытам.')
 }
 function timers(){
  const p=sel.clock,z=D.measured_windows||{};
  setbar(modeBar()+spacer+inp('Событие или сценарий'));
  const top=stats([['Профили аппаратов',z.profiles],['Измеренные интервалы',z.samples],['Вне окна',z.deviations,z.deviations?'badtext':'goodtext'],['Разрыв потерян',z.failures,'badtext']]);
- if(p==='matrix')return sheet(top+page(D.time_matrix.filter(a=>match([a,words[a.kind]])),['Опыт','Событие','Мин, мс','Макс, мс','Получено','Перейти к опыту'],t=>tr([str(words[t.kind]||t.kind),str(t.title),val(t.min),val(t.max),t.measured===t.samples?pill(pctx(t.measured,t.samples),'good'):pill(pctx(t.measured,t.samples),'bad'),(t.first?chip('Мин','plot',t.first):'')+(t.last?chip('Макс','plot',t.last):'')], 'window',t.kind+'|'+t.title)),z.criterion);
- if(p==='each')return sheet(top+page(D.time_checks.filter(q=>match(q)),['Сценарий','Событие','Начало','Конец','Δ, мс','От','До','Запас','Итог'],q=>tr([mono(q.id),str(q.title),val(q.begin),val(q.end),val(q.ms),val(q.minimum),val(q.maximum),val(q.margin),pill(q.state,q.state==='проверено'?'good':q.state==='измерено'?'plain':'bad')],'plot',q.id)));
- if(p==='catalog')return sheet(top+page((D.timer_choices||[]).filter(q=>match(q)),['Узел','Тип','Режим','Задание','Шаг','Нижняя','Верхняя','Статус'],q=>tr([mono(q.signal),mono(q.article),str(q.mode),val(q.nominal),val(q.step),val(q.lower,3),val(q.upper,3),pill(q.chosen?'Кандидат':q.eligible?'Запасной':'Отсеян',q.chosen?'info':q.eligible?'plain':'alert')],'timer',q.signal+'|'+q.device)),'Границы учитывают заданную добавку на контактную цепь. Требуется проверка реальных аппаратов.')
- return sheet(heading('Привод · непрерывный импульс')+note('Пауза прекращает отсчёт. Интервалы по разные стороны разрыва не складываются.')+table(['Интервалы, мс','Сумма','Непрерывно','Строго больше','Допуск','Тест'],D.pulse_boundary.map(q=>tr([mono(q.pattern.join(' + ')),val(q.total),val(q.longest),val(q.limit),test(q.qualifies,'Да','Нет'),test(q.passed,'Пройден','Ошибка')]))))
+ const timeRange=p==='matrix'?[0,Math.max(1,...D.time_matrix.map(t=>t.max||0))]:null;
+ if(p==='matrix')return sheet(top+page(D.time_matrix.filter(a=>match([a,words[a.kind]])),['Опыт','Событие','Мин, мс','Макс, мс','Разброс, мс','Получено','Перейти к опыту'],t=>tr([str(words[t.kind]||t.kind),str(t.title),val(t.min),val(t.max),readings.span(null,null,t.min,t.max,'мс',false,timeRange),t.measured===t.samples?pill(pctx(t.measured,t.samples),'good'):pill(pctx(t.measured,t.samples),'bad'),(t.first?chip('Мин','plot',t.first):'')+(t.last?chip('Макс','plot',t.last):'')], 'window',t.kind+'|'+t.title)),z.criterion);
+ if(p==='each')return sheet(top+page(D.time_checks.filter(q=>match(q)),['Сценарий','Событие','Начало','Конец','Δ, мс','От','До','Допуск и факт','Запас','Итог'],q=>tr([mono(q.id),str(q.title),val(q.begin),val(q.end),val(q.ms),val(q.minimum),val(q.maximum),readings.span(q.minimum,q.maximum,q.ms),val(q.margin),pill(q.state,q.state==='проверено'?'good':q.state==='измерено'?'plain':'bad')],'plot',q.id)));
+ if(p==='catalog')return sheet(top+page((D.timer_choices||[]).filter(q=>match(q)),['Узел','Тип','Режим','Задание','Шаг','Нижняя','Верхняя','Уставка','Статус'],q=>tr([readings.signal(q.signal),mono(q.article),readings.signed(readings.timeMode(q.mode),str(timerName[q.mode]||q.mode)),val(q.nominal),val(q.step),val(q.lower,3),val(q.upper,3),readings.span(q.lower,q.upper,q.nominal,q.nominal,'мс',false),pill(q.chosen?'Кандидат':q.eligible?'Запасной':'Отсеян',q.chosen?'info':q.eligible?'plain':'alert')],'timer',q.signal+'|'+q.device)),'Границы учитывают заданную добавку на контактную цепь. Требуется проверка реальных аппаратов.')
+ return sheet(heading('Привод · непрерывный импульс')+note('Пауза прекращает отсчёт. Интервалы по разные стороны разрыва не складываются.')+table(['Интервалы, мс','Импульсы','Сумма','Непрерывно','Строго больше','Допуск','Тест'],D.pulse_boundary.map(q=>tr([mono(q.pattern.join(' + ')),readings.pulseTrain(q.pattern,q.limit),val(q.total),val(q.longest),val(q.limit),test(q.qualifies,'Да','Нет'),test(q.passed,'Пройден','Ошибка')]))))
 }
 
-function heat(x,t){return '<span class="pill mono '+(x>t?'bad':x>.95*t?'alert':x===0?'plain':'good')+'">'+num(x)+'</span>'}
+function heat(x,t){return readings.load(x,t)}
 async function limitDetail(index){
  const mark=cycle,v=D.sized_limits[index];
  await dataStage('sized_dispatch','electrical_observations');
@@ -507,6 +524,7 @@ function current(){
    groups.get(id).push(x)
   }
   const tasks=D.sized_limits.filter(v=>v.family===base.family&&groups.has(groupKey(v.mode,v.grid,v.load)));
+  const baseScale=readings.maxAbs(tasks.map(t=>t.base_margin));
   let count=0,errors=0,initial=0,overCount=0,zero=0;
   const rows=tasks.flatMap(v=>{
    const group=groups.get(groupKey(v.mode,v.grid,v.load)),over=group.filter(x=>!x.passed);
@@ -515,7 +533,7 @@ function current(){
    initial+=group.length;overCount+=over.length;count+=live.length;errors+=left.length;if(atZero)zero++;
    if(!over.length&&v.safe)return [];
    const residue=atZero?'Остаётся при 0 А':left.length?'Превышение':'Заряд ограничен';
-   return [tr([str(v.grid),mono(v.mode),mono(v.load),str(v.key),val(v.base_margin,3),mono(over.map(x=>num(x.unit*2)).join(' · ')),v.total===null?pill('Нет запаса','bad'):val(v.total),pill(residue,atZero||left.length?'bad':'alert')],'limit',D.sized_limits.indexOf(v))]
+   return [tr([str(v.grid),mono(v.mode),mono(v.load),str(v.key),readings.headroom(v.base_margin,baseScale,3),mono(over.map(x=>num(x.unit*2)).join(' · ')),v.total===null?pill('Нет запаса','bad'):val(v.total),pill(residue,atZero||left.length?'bad':'alert')],'limit',D.sized_limits.indexOf(v))]
   });
   const view=regime=>D.operating_limits?.find(x=>x.family===base.family&&x.regime===regime);
   const after=view('regulated'),before=view('permitted');
@@ -542,7 +560,10 @@ function current(){
     (zero&&zero.grid>(zero.limit??zones.limits[4])?note('При '+num(rated)+' Вт ток превышает предел даже при отключённом заряде.',true):''));
  }
  const filter=x=>(opts.family==='*'||x.family===opts.family)&&match([x.mode,x.profile,x.line,x.load,x.area,x.grid,x.key]);
- if(k==='charge')return sheet(top+page(D.sized_limits.filter(filter),['Состав','Режим','Сеть','Профиль','Ограничивает','При 0 А','Задание, А','Запас, А'],x=>tr([str(x.family),mono(x.mode),str(x.grid),mono(x.load),str(x.key),val(x.base_margin),x.total==null?pill('Нет запаса','bad'):val(x.total),val(x.margin)],'limit',D.sized_limits.indexOf(x))),'Заряд общий на два ЗУ. Условие вентиляции для каждой батареи проверяется отдельно.');
+ if(k==='charge'){
+  const items=D.sized_limits.filter(filter),scale=readings.maxAbs(items.flatMap(x=>[x.base_margin,x.margin]));
+  return sheet(top+page(items,['Состав','Режим','Сеть','Профиль','Ограничивает','При 0 А','Задание, А','Запас, А'],x=>tr([str(x.family),mono(x.mode),str(x.grid),mono(x.load),str(x.key),readings.headroom(x.base_margin,scale),x.total==null?pill('Нет запаса','bad'):val(x.total),readings.headroom(x.margin,scale)],'limit',D.sized_limits.indexOf(x))),'Заряд общий на два ЗУ. Условие вентиляции для каждой батареи проверяется отдельно.');
+ }
  let list=D.sized_electrical.filter(x=>filter(x)&&(k==='matrix'||x.allowed&&!x.spare&&!x.passed));
  return sheet(top+page(list,['Состав','Режим','Сеть','Нагрузка','ЗУ, А',...zones.refs,'Запас, А'],v=>tr([str(v.family),mono(v.mode),str(v.area),mono(v.profile),str(2*v.unit),...v.peak.map((z,i)=>heat(z,zones.limits[i])),val(v.delta)],'electric',D.sized_electrical.indexOf(v)),80),'Максимум каждого полюса рассчитывается отдельно. Выберите режим для просмотра фаз и нейтрали.')
 }
@@ -562,10 +583,11 @@ function tree(){
  }
  if(k==='phases'){
   let x=D.sized_phase_meta;
-  return sheet(stats([['Перебрано',num(D.sized_alternatives.length)+' / '+(x.total??x.candidates)],['Без превышений',x.fit],['С сохранением фаз',x.exact_only],['Число режимов',x.labels.length]])+note(x.text,true)+page(D.sized_alternatives.filter(o=>match(o)),['№','Переносы · оценка',...x.labels,'Нарушения'],q=>tr([mono(q.index),q.permitted?pill('Исходное','info'):str(Object.entries(q.changes).map(([k,x])=>k+' '+x.fixed+' → '+x.sensitivity).join(', ')),...q.margin.map(v=>pill(num(v),v<0?'bad':'good')),val(q.violations)],'alt',q.index),70),'Запас в амперах. Выберите строку для просмотра ограничивающего режима.')
+  const phaseScale=readings.maxAbs(D.sized_alternatives.flatMap(t=>t.margin));
+  return sheet(stats([['Перебрано',num(D.sized_alternatives.length)+' / '+(x.total??x.candidates)],['Без превышений',x.fit],['С сохранением фаз',x.exact_only],['Число режимов',x.labels.length]])+note(x.text,true)+page(D.sized_alternatives.filter(o=>match(o)),['№','Переносы · оценка',...x.labels,'Нарушения'],q=>tr([mono(q.index),q.permitted?pill('Исходное','info'):str(Object.entries(q.changes).map(([k,x])=>k+' '+x.fixed+' → '+x.sensitivity).join(', ')),...q.margin.map(v=>readings.headroom(v,phaseScale)),val(q.violations)],'alt',q.index),70),'Середина шкалы — 0 А. Слева дефицит, справа запас. Выберите строку для просмотра ограничения.')
  }
  if(k==='allocation')return sheet(stats([['Катушки',D.allocation.repeaters],['Группы',D.allocation.groups],['Разводка · плечи',D.allocation.assigned],['Экономия на EPO',num(D.switches.reduce((s,y)=>s+(y.saving_ma||0),0))+' мА']])+
- page(D.switches.filter(v=>match([v.signal,v.chosen,v.supply,v.target])),['Функция','Цепь','Куда','Группы','Варианты','Выбрано','Корпуса'],q=>tr([mono(q.signal),mono(q.supply),mono(q.target),val(q.number),val(q.options.length),mono(q.chosen),val(q.copies)],'alloc',D.switches.indexOf(q))));
+ page(D.switches.filter(v=>match([v.signal,v.chosen,v.supply,v.target])),['Функция','Цепь','Куда','Группы','Варианты','Выбрано','Корпуса'],q=>tr([readings.signal(q.signal),readings.supply(q.supply),mono(q.target),val(q.number),val(q.options.length),mono(q.chosen),val(q.copies)],'alloc',D.switches.indexOf(q))));
  if(k==='options')return sheet(heading('Резерв аварийного останова')+bankTable()+note('Условия одновременно проверяют энергию, напряжение, ток, источник и регулятор.'));
  let key=opts.tree,x=fn[key],choices0=D.wire_choices.filter(q=>q.function===key),grps=by(choices0,'branch'),pick=D.switches.filter(o=>o.signal===key);
  const selected=D.circuits.find(c=>c.signal===key);
@@ -641,16 +663,16 @@ function tree(){
  draw(wall,ht+36,s+bg+fg+txt(20,ht+12,summary,'tech cadBlue','start'),'Построение цепей · глубина показывает число последовательных контактов');
  viewLegend([['energised','Выбранный путь'],['inactive','Другой вариант']])
 }
-function bankTable(){return table(['Вариант','Номинал, кДж','Доступно, кДж','Нужно, кДж','Запас, кДж','Секунд','Итог'],D.reserve_options.map(v=>tr([str(v.label),val(v.nominal/1000),val(v.available/1000),val(v.need/1000),val(v.margin/1000),val(v.seconds,1),pill(v.chosen?'Расчётный':v.eligible?'Подходит':'Недостаточно',v.chosen?'info':v.eligible?'good':'bad')],'bank',v.id)))}
+function bankTable(){return table(['Вариант','Номинал, кДж','Доступно, кДж','Нужно, кДж','Доступно / нужно','Запас, кДж','Секунд','Итог'],D.reserve_options.map(v=>tr([readings.signed('charge',str(v.label)),val(v.nominal/1000),val(v.available/1000),val(v.need/1000),readings.ratio(v.available,v.need,'Дж','min'),val(v.margin/1000),val(v.seconds,1),pill(v.chosen?'Расчётный':v.eligible?'Подходит':'Недостаточно',v.chosen?'info':v.eligible?'good':'bad')],'bank',v.id)))}
 function battery(){
  let k=sel.battery,b=D.battery_selection,t=D.battery;
  setbar(modeBar()+spacer+(['blackout','charge'].includes(k)?inp():''));
  let top=stats([['Накопитель · расчёт',b.article],['Требуется',num(b.kj)+' кДж'],['Доступно',num(b.actual_min)+' кДж'],['Запас при '+pct(b.fraction),num(b.actual_min-b.kj)+' кДж',b.actual_min>b.kj?'goodtext':'badtext']]);
  if(k==='reserve')return sheet(top+bankTable()+heading('Питание цепей отключения')+format({'Расчётная точка':num(b.V_DC)+' В','После развязки':num(b.ps_min)+'…'+num(b.ps_max)+' В','Ток катушек, верхняя оценка':num(b.all_ma)+' мА','Наибольший наблюдённый':num(b.peak_ma)+' мА','Расчётная мощность':num(b.max_w)+' Вт','Необходимая доля энергии':pct(b.limit_fraction)})+note(b.evidence,true)+btn('Проверить отключение','plot',D.bench.find(o=>o.kind==='epo').id));
- if(k==='blackout')return sheet(top+page(D.backup_traces.filter(x=>match(x.id)),['Опыт','Под напряжением, с','Расход, кДж','Пик, Вт','Запас, кДж','600 с'],x=>tr([mono(x.id),val(x.active),val(x.kj),val(x.peak),val(x.margin),x.lost?pill('Отказ накопителя','alert'):test(x.sufficient)],'plot',x.id)));
- if(k==='agm')return sheet(stats([['Расчётный ток',num(t.current)+' А'],['15 мин',num(t.discharge_15)+' А'],['30 мин',num(t.discharge_30)+' А'],['Напряжение',num(t.U)+' В']])+heading('Внешний ИБП · AGM')+note('Доступность энергии батареи принята по расчётной характеристике. Состояние ячеек и фактическая автономия требуют проверки изготовителем.',true)+format({'Потребление DC':num(t.Pdc)+' Вт','Полная мощность':num(t.kva)+' кВА','Требуемый средний заряд после 30 мин':num(t.recharge_worst)+' А'})+raw(t,'Расчёт батареи')+btn('Перейти к восстановлению','switch','charge'));
- if(k==='charge')return sheet(heading('Восстановление до 90 % · расчёт за 8 часов')+page(D.recharge.filter(v=>match(v)),['Сеть','ЗУ','Ёмкость','Разряд, мин','Коэф.','Остаток, А·ч','Требуется, А','За 8 ч, А·ч','Цель, А·ч','Итог'],v=>tr([num(v.grids),num(v.units),pct(v.capacity),num(v.minutes),num(v.factor),val(v.after),val(v.need),val(v.ending),val(v.target),test(v.passed)],'recharge',D.recharge.indexOf(v))));
- return sheet(heading('Раздельное разрешение двух групп')+note('Каждая группа использует свой сигнал вентиляции. Общий запрет снимает оба разрешения. Исполнение сигналов на границе отдельно от логики.')+table(['Связь','Стоп','Запас','Первая','Вторая','Ожидается','Результат','Тест'],D.sized_dispatch_permit.map(t=>tr([t.comm,t.stop,t.headroom,t.first,t.second].map(v=>mono(+v)).concat([mono(t.expected.map(Number).join('  ')),mono(t.actual.map(Number).join('  ')),test(t.passed)]))),'scroll'),'Выходы · разрешение I / разрешение II / запрет ускоренного заряда')
+ if(k==='blackout')return sheet(top+page(D.backup_traces.filter(x=>match(x.id)),['Опыт','Под напряжением, с','Расход, кДж','Пик, Вт','Запас, кДж','Время / 600 с','600 с'],x=>tr([mono(x.id),val(x.active),val(x.kj),val(x.peak),val(x.margin),readings.ratio(x.active,600,'с','min',x.lost?'inkSoft':''),x.lost?pill('Отказ накопителя','alert'):test(x.sufficient)],'plot',x.id)));
+ if(k==='agm')return sheet(stats([['Расчётный ток',num(t.current)+' А'],['15 мин',num(t.discharge_15)+' А'],['30 мин',num(t.discharge_30)+' А'],['Напряжение',num(t.U)+' В']])+heading('Внешний ИБП · AGM')+readings.agm(t)+note('Доступность энергии батареи принята по расчётной характеристике. Состояние ячеек и фактическая автономия требуют проверки изготовителем.',true)+format({'Потребление DC':num(t.Pdc)+' Вт','Полная мощность':num(t.kva)+' кВА','Требуемый средний заряд после 30 мин':num(t.recharge_worst)+' А'})+raw(t,'Расчёт батареи')+btn('Перейти к восстановлению','switch','charge'));
+ if(k==='charge')return sheet(heading('Восстановление до 90 % · расчёт за 8 часов')+page(D.recharge.filter(v=>match(v)),['Сеть','ЗУ','Ёмкость','Разряд, мин','Коэф.','Остаток, А·ч','Требуется, А','За 8 ч, А·ч','Цель, А·ч','Заряд / цель','Итог'],v=>tr([num(v.grids),num(v.units),pct(v.capacity),num(v.minutes),num(v.factor),val(v.after),val(v.need),val(v.ending),val(v.target),readings.ratio(v.ending,v.target,'А·ч','min'),test(v.passed)],'recharge',D.recharge.indexOf(v))));
+ return permitView.render()
 }
 
 function glyphSample(k,width=160,height=88){
@@ -714,9 +736,9 @@ function stockVisual(q){
  if(q.kind==='SSR')role=['ssr','Бесконтактная коммутация'];
  if(q.kind==='ECB')role=['ecb','Электронная защита'];
  if(role&&schemaInk.figure(role[0],0,0))return {mode:'role',role:role[0],reason:role[1],signs:[]};
- return {mode:'no',signs:[],reason:'Нет привязки к чертежу или функции'}
+ return cadLibrary.extra(q)
 }
-const stockOrigin={yes:'УГО из фонда',pins:'По выводам',peer:'По артикулу',role:'Знак функции',no:'Нет знака'};
+const stockOrigin={yes:'УГО из фонда',pins:'По выводам',peer:'По артикулу',role:'Знак функции',accessory:'Принадлежность',layout:'Только выводы',no:'Нет знака'};
 function equipmentLibrary(hint){
  const rows=A.map(q=>({q,...stockVisual(q)}));
  const mode=opts.linkedSigns||'all',count=m=>rows.filter(t=>t.mode===m).length;
@@ -724,22 +746,23 @@ function equipmentLibrary(hint){
  setbar(modeBar()+combo('linkedSigns',choices,mode,'Связь с УГО')+spacer+inp(hint));
  const items=rows.filter(({q,signs,mode:m,reason})=>(mode==='all'||m===mode)&&
    match([q.id,q.article,q.kind,q.maker,q.title,reason,...signs,...signs.map(k=>syms[k].title)]));
- return sheet(page(items,['УГО','Основание','Изготовитель','Артикул','Название','Тип'],({q,signs,mode:m,role,reason})=>{
-   const sample=signs.length?glyphSample(signs[0],58,39)+(signs.length>1?sub('+'+(signs.length-1)):''):role?schemaInk.swatch(role,reason):sub('—');
+ return sheet(page(items,['Знак','Основание','Изготовитель','Артикул','Название','Тип'],v=>{
+   const {q,mode:m,reason}=v;
+   const sample=cadLibrary.row(q,v);
    const shot='<span class="stockSign" data-sign-source="'+m+'" title="'+esc(reason)+'">'+sample+'</span>';
-   return tr([shot,'<span class="origin-'+m+'">'+esc(stockOrigin[m])+'</span>',str(q.maker),mono(q.article),esc(q.title),str(q.kind)],'stock',q.id)
- }),items.length+' из '+rows.length+' · УГО из фонда '+count('yes')+' · По выводам '+count('pins')+' · По артикулу '+count('peer')+' · Знаки функций '+count('role'))
+   return tr([shot,'<span class="origin-'+m+'">'+esc(stockOrigin[m])+'</span>',str(q.maker),mono(q.article),esc(q.title),'<span title="'+esc(q.kind)+'">'+str(Object.hasOwn(cadClasses,q.kind)?cadClasses[q.kind]:q.kind)+'</span>'],'stock',q.id)
+ }),items.length+' из '+rows.length+' · '+(mode==='all'?'УГО из фонда '+count('yes')+' · По выводам '+count('pins')+' · По артикулу '+count('peer')+' · Без знака '+count('no'):stockOrigin[mode]))
 }
 function stockDetail(q){
- const {signs,mode,role,reason,peer}=stockVisual(q),groups=q.groups||[];
+ const v=stockVisual(q),{signs,mode,role,reason,peer,symbol}=v,groups=v.groups||q.groups||[];
  const art=signs.length?'<div class="stockSketch">'+signs.map((k,i)=>{
-   const g=mode==='pins'?groups[i]:null;
+   const g=mode==='pins'||v.groups?groups[i]:null;
    const suffix=g?' · '+g.filter(x=>x!=null).join('–'):'';
    return '<button '+a('glyph',k)+' title="'+esc(syms[k].title||k)+'">'+
      glyphSample(k,114,68)+esc((syms[k].title||k)+suffix)+'</button>'
- }).join('')+'</div>':role?div(schemaInk.swatch(role)+esc(reason),'stockRole'):'';
+ }).join('')+'</div>':role||mode==='accessory'?div((role?schemaInk.swatch(role):cadMarks.icon(symbol))+esc(reason),'stockRole'):'';
  return side(q.title,heading(stockOrigin[mode],3)+art+(peer?btn(reason,'stock',peer):'')+
-   format({'Изготовитель':q.maker,'Артикул':q.article,'Тип':q.kind})+
+   format({'Изготовитель':q.maker,'Артикул':q.article,'Тип':q.kind})+cadLibrary.pins(q)+
    raw(q.specs,'Характеристики')+raw(q,'Данные библиотеки'))
 }
 function parts(){
@@ -748,14 +771,14 @@ function parts(){
  const hints={terminals:'Группа, владелец или вывод',bodies:'Корпус, функция или артикул',stock:'Изготовитель, артикул или тип',
    symbols:'Название или код УГО',resources:'Условие, назначение или артикул',power:'Шина питания'};
  if(p==='stock')return equipmentLibrary(hints[p]);
- setbar(modeBar()+(p==='bodies'&&D.network.devices.length?combo('bodySource',[['network','Силовые аппараты'],['bodies','Релейные группы']],'bodies','Состав'):'')+inp(hints[p]));
+ setbar(modeBar()+(p==='symbols'?cadLibrary.familyPicker():'')+(p==='bodies'&&D.network.devices.length?combo('bodySource',[['network','Силовые аппараты'],['bodies','Релейные группы']],'bodies','Состав'):'')+inp(hints[p]));
  let z=stats([['Силовые элементы',D.network.devices.length],['Катушки повторителей',b.repeaters],['Прямые группы · источники',b.raw_contacts],['Функции времени и памяти',b.memory]]);
  if(p==='symbols'){
-  let all=G.filter(x=>match([x.id,x.code,x.title,x.family,x.source]));
+  let all=G.filter(cadLibrary.visible);
   const n=28,max=Math.max(1,Math.ceil(all.length/n));pg=Math.min(pg,max-1);
-  return sheet(div(num(all.length)+' УГО'+spacer+btn('‹','prev','')+mono((pg+1)+' / '+max)+btn('›','next',''),'row')+div(all.slice(pg*n,pg*n+n).map(r=>'<button '+a('glyph',r.id)+'>'+glyphSample(r.id)+heading(r.title||r.id,3)+sub([r.code,r.family].filter(Boolean).join(' · '))+'</button>').join(''),'boxes'),'Готовые векторные образцы · принадлежность и статус указаны в карточке')
+  return sheet(div(num(all.length)+' УГО'+spacer+btn('‹','prev','')+mono((pg+1)+' / '+max)+btn('›','next',''),'row')+div(all.slice(pg*n,pg*n+n).map(r=>'<button '+a('glyph',r.id)+'>'+glyphSample(r.id)+heading(r.title||r.id,3)+sub([r.code,cadLibrary.familyName(r.family)].filter(Boolean).join(' · '))+'</button>').join(''),'boxes'),'Готовые векторные образцы · принадлежность и статус указаны в карточке')
  }
- if(p==='resources')return sheet(heading('Кандидаты из технических условий проекта')+page(extra.filter(v=>match(v)),['Условие','Назначение','Исполнение','Источник и ограничение'],v=>tr([mono(v.id),esc(v.title),mono(v.article),esc(v.source)],'resource',v.id)));
+ if(p==='resources')return sheet(heading('Кандидаты из технических условий проекта')+page(extra.filter(v=>match(v)),['Условие','Назначение','Исполнение','Источник и ограничение'],v=>tr([readings.resource(v),esc(v.title),mono(v.article),esc(v.source)],'resource',v.id)));
  if(p==='power')return sheet(z+table(['Шина','Катушки','В','Верхняя граница, мА','ВА','Наблюдалось, мА'],D.coil_power.filter(v=>match(v)).map(v=>tr([schemaInk.supply(v.source,v.domain)+mono(v.source),val(v.bodies),val(v.volt),val(v.ma),val(v.VA),val(D.observed_power.find(x=>x.source===v.source)?.maximum_ma)],'rail',v.source)))+note('Сумма относится только к выбранным катушкам. Дежурное питание приборов, преобразователи и пусковые режимы проверяются отдельно.'));
  if(p==='terminals')return sheet(z+page(D.wire_contacts.filter(x=>match(x)),['Группа','Владелец','Номер','Выводы','Норма','От','До'],v=>tr([schemaInk.swatch((v.mechanical||v.kind)==='no'?'open':'closed')+mono(v.id),mono(v.owner),str(v.group_no),mono(v.pins?.join('–')||'Проверить'),str((v.mechanical||v.kind)==='no'?'НО':'НЗ'),mono(v.left),mono(v.right)],'contact',v.id)));
  return sheet(z+page(D.bodies.filter(x=>match(x)),['Корпус или источник','Функция','Подбор','Цепь','Группы','Ток, мА','Статус'],v=>tr([schemaInk.swatch(coil[v.id]?'coil':schemaInk.signal(v.source))+mono(v.id),esc(v.source),mono(v.article),mono(v.supply),pctx(v.assigned,v.capacity),v.article?val(v.ma):'—',pill(v.article?'Кандидат':'Входная группа',v.article?'info':'plain')],'body',v.id)),'Учётная строка источника сигнала не равна отдельному реле в закупке')
@@ -764,18 +787,20 @@ function physical(){
  const k=sel.physical;
  setbar(modeBar()+spacer+inp());
  if(k==='duties')return sheet(heading('Номинал, уставка и местная защита')+page(D.protections.filter(z=>match(z)),['Обозначение','Зона','Фаза','Полюса','In, А','Граница, А','ΔI','Кандидат','Состав'],x=>tr([schemaInk.swatch(schemaInk.duty(x.id))+mono(x.label),str(x.area),mono(x.phase),val(x.poles),val(x.rating),val(x.limit),str(x.need==='NONE'?'—':x.need),mono(x.candidate),test(x.passed,'По модели','Проверить')],'duty',x.id)));
- if(k==='curves')return sheet(heading('Ступени защиты')+note('Даже при наличии зазора по Ir селективность требует проверки кривых аппаратов и фактических токов КЗ.',true)+table(['Путь','Сверху','Снизу','Ir верх','Ir низ','Запас, А','Согласование'],D.grading.map((q,i)=>tr([str(q.route),mono(q.upstream),mono(q.downstream),val(q.i_up),val(q.i_down),val(q.delta),pill(q.accepted?'Подтверждено':'Открыто',q.accepted?'good':'alert')],'grading',i)))+D.grading.map(q=>div(mono(q.downstream)+sep+esc(q.reason),'roww')).join(''));
+ if(k==='curves')return sheet(heading('Ступени защиты')+note('Даже при наличии зазора по Ir селективность требует проверки кривых аппаратов и фактических токов КЗ.',true)+table(['Путь','Сверху','Снизу','Ir верх','Ir низ','Запас, А','Согласование'],D.grading.map((q,i)=>tr([str(q.route),readings.byTag(q.upstream),readings.byTag(q.downstream),val(q.i_up),val(q.i_down),val(q.delta),pill(q.accepted?'Подтверждено':'Открыто',q.accepted?'good':'alert')],'grading',i)))+D.grading.map(q=>div(mono(q.downstream)+sep+esc(q.reason),'roww')).join(''));
  if(k==='residual')return sheet(heading('Местная защита · проверка разрыва своей ветви')+note('Испытаны заданные уровни тока в модели. Срабатывание конкретного устройства, форма тока и время размыкания требуют подтверждения.')+page(D.residual_test.filter(q=>match(q)),['Аппарат','Ветка','Порог, мА','Испытательный ток, мА','Оценка'],x=>tr([schemaInk.swatch('rcd_sensor')+mono(x.label||x.tag||x.id),str(x.service||x.branch),str(x.limit??x.rated),str(x.ma??x.current??x.applied),test(x.passed)],'rcd',D.residual_test.indexOf(x))));
  if(k==='pe')return sheet(heading('Раздельные изолированные контуры')+table(['Область','Напряжение, В','Порог, кОм','Связь с PE','Проверка'],D.insulated.map(t=>tr([mono(t.area),num(t.voltage),num(t.limit/1000),t.ground?'Есть':'Нет',test(t.passed)])))+heading('Защитные проводники')+table(['Назначение','Путь','Проверка'],D.earth.map((t,i)=>tr([schemaInk.swatch('protective')+mono(t.id||t.name||t.service),str(t.from_pin&&t.to_pin?t.from_pin+' → '+t.to_pin:t.title||t.role||t.target),test(t.passed)],'earth',i)))+raw(D.ct_budget,'Измерительные трансформаторы'));
  if(k==='feeders'){
   let t=D.short_limit;
-  return sheet(stats([['Требуемый ток КЗ',num(t.required_ka)+' кА'],['Проверяемое время',num(t.seconds)+' с'],['Тепловая граница',num(t.thermal_ka)+' кА'],['Предел времени',num(t.max_seconds,4)+' с',t.limit_exceeded?'badtext':'goodtext']])+heading('Проверка питающего кабеля')+table(['Условия','Допустимо, А','Запас к 100 А','Запас к 200 А'],D.cables.map(q=>tr([str(q.title),num(q.ampacity),num(q.load),pill(num(q.thermal),q.thermal>=0?'good':'bad')])))+note(t.criterion,true)+raw(D.voltage_limits,'Допуски выбранного оборудования'))
+  return sheet(stats([['Требуемый ток КЗ',num(t.required_ka)+' кА'],['Проверяемое время',num(t.seconds)+' с'],['Тепловая граница',num(t.thermal_ka)+' кА'],['Предел времени',num(t.max_seconds,4)+' с',t.limit_exceeded?'badtext':'goodtext']])+heading('Проверка питающего кабеля')+table(['Условия','Допустимо, А','Запас к 100 А','Запас к 200 А'],D.cables.map(q=>tr([str(q.title),num(q.ampacity),...[q.load,q.thermal].map(v=>readings.headroom(v,readings.maxAbs(D.cables.flatMap(r=>[r.load,r.thermal]))))])))+note(t.criterion,true)+raw(D.voltage_limits,'Допуски выбранного оборудования'))
  }
  if(k==='ac'){
   const windows=D.voltage_limits;
+  const levels=windows.flatMap(x=>[x.lo,x.hi,x.catalog_min,x.catalog_max]).filter(Number.isFinite);
+  const vScale=levels.length?[Math.min(...levels),Math.max(...levels)]:null;
   const range=(a,b)=>a==null||b==null?'—':num(a)+'…'+num(b);
-  const tests=windows.filter(x=>match(x)).map(x=>tr([str(x.source),mono(x.id),str(x.title),str(range(x.lo,x.hi)),str(range(x.catalog_min,x.catalog_max)),str(x.ms==null?'Длительно':num(x.ms)+' мс'),x.passes_range===null?pill('Нет данных','alert'):test(x.passes_range,'В пределах','За пределами')],'inspectRow','voltage_limits|'+windows.indexOf(x)));
-  return sheet(heading('Питание аппаратов · проверка диапазона')+table(['Режим','Профиль','Назначение','Расчёт, В','По паспорту, В','Длительность','Итог'],tests)+note('Для наличия превышения достаточно выхода за любую границу. Отсутствие паспортного диапазона оставляет результат открытым.',true)+heading('Входные условия')+table(['Режим','Фаза, В','Линейное, В','Частота, Гц','Время, мс','U','f'],D.ac_boundaries.map(t=>tr([str(t.source),t.phase.map(n=>num(n)).join('…'),t.line.map(n=>num(n)).join('…'),t.hz.map(n=>num(n)).join('…'),val(t.ms),test(t.u_pass,'В окне','Вне'),test(t.f_pass,'В окне','Вне')]))))
+  const tests=windows.filter(x=>match(x)).map(x=>tr([str(x.source),mono(x.id),str(x.title),str(range(x.lo,x.hi)),str(range(x.catalog_min,x.catalog_max)),readings.span(x.catalog_min,x.catalog_max,x.lo,x.hi,'В',x.passes_range!=null,vScale),str(x.ms==null?'Длительно':num(x.ms)+' мс'),x.passes_range===null?pill('Нет данных','alert'):test(x.passes_range,'В пределах','За пределами')],'inspectRow','voltage_limits|'+windows.indexOf(x)));
+  return sheet(heading('Питание аппаратов · проверка диапазона')+table(['Режим','Профиль','Назначение','Расчёт, В','По паспорту, В','Диапазон','Длительность','Итог'],tests)+note('Штрихи показывают паспортные границы. Точки показывают расчётный диапазон. Масштаб един для всех строк.')+heading('Входные условия')+table(['Режим','Фаза, В','Линейное, В','Частота, Гц','Время, мс','U','f'],D.ac_boundaries.map(t=>tr([str(t.source),t.phase.map(n=>num(n)).join('…'),t.line.map(n=>num(n)).join('…'),t.hz.map(n=>num(n)).join('…'),val(t.ms),test(t.u_pass,'В окне','Вне'),test(t.f_pass,'В окне','Вне')]))))
  }
 }
 function inputs(){
@@ -787,19 +812,19 @@ function sources(){
  const p=sel.sources;
  setbar(modeBar()+spacer+inp('Строка, текст или ID'));
  if(p==='parents')return modulesBoard();
- if(p==='evidence')return sheet(heading('Проверки по направлениям')+page(D.audit_steps.filter(x=>match(x)),['Код','Критерий','Наблюдений','Ошибок','Открыто','Результат','Ограничение'],v=>tr([mono(v.id),esc(v.label),num(v.checked),num(v.wrong),num(v.unknown||0),v.assessment==='procedure'?pill('Сверка'):v.assessment==='ordering_only'?pill('Только уставки','alert'):test(v.passed),str(v.risk)],'audit',v.id)));
+ if(p==='evidence')return sheet(heading('Проверки по направлениям')+page(D.audit_steps.filter(x=>match(x)),['Код','Критерий','Наблюдений','Ошибок','Открыто','Результат','Ограничение'],v=>tr([readings.domain(v.id,mono(v.id),v.label),esc(v.label),num(v.checked),num(v.wrong),num(v.unknown||0),v.assessment==='procedure'?pill('Сверка'):v.assessment==='ordering_only'?pill('Только уставки','alert'):test(v.passed),str(v.risk)],'audit',v.id)));
  if(p==='tasks')return sheet(heading('Условия приёмки')+page(D.obligations.filter(v=>match(v)),['Код','Результат','Ответственный','Остаток'],x=>tr([mono(x.id),str(x.title),str(x.owner),str(x.needs)],'obligation',x.id)));
  let all=(p==='registry'?M.records:M.criteria),n=all.filter(e=>M.proof[e.id]?.scope==='предметно').length;
  sheet(stats([['Записи',all.length],['Прямая привязка',n],['Групповая',all.length-n],['Тест с наблюдением',all.filter(e=>M.proof[e.id]?.tested).length]])+
  page(all.filter(x=>match([x.id,x.row,x.text,x.area,x.locator,x.reason])),['Лист / ID','Содержание','Привязка','Этап','Проверка'],x=>{
- let q=M.proof[x.id]||{};return tr([mono(x.row?'№ '+x.row:x.id)+(x.row?'<br>'+sub(x.id):''),esc(x.text.replace(/\\/g,'').slice(0,p==='registry'?198:285)+(x.text.length>(p==='registry'?198:285)?'…':'')),pill(q.scope,q.scope==='предметно'?'info':'plain'),str(q.stage),q.tested?test(q.test_ok,'Модель','Отказ'):pill('Нет опыта','alert')],'source',x.id)
+ let q=M.proof[x.id]||{};return tr([mono(x.row?'№ '+x.row:x.id)+(x.row?'<br>'+sub(x.id):''),esc(x.text.replace(/\\/g,'').slice(0,p==='registry'?198:285)+(x.text.length>(p==='registry'?198:285)?'…':'')),readings.signed(q.scope==='предметно'?'crosshair':'stack',pill(q.scope,q.scope==='предметно'?'info':'plain')),str(q.stage),q.tested?test(q.test_ok,'Модель','Отказ'):pill('Нет опыта','alert')],'source',x.id)
  },65),p==='registry'?M.source.sheet+' · '+M.source.edition+' · прямые и смежные основания':'Оригиналы комментариев доступны в карточках')
 }
 function alarms(){
  setbar(modeBar()+spacer+inp());
  let top=note('Результат расчёта для технической проверки. Физическое исполнение и готовность к изготовлению не подтверждены.',true);
- if(sel.alarms==='danger')return sheet(top+page(D.known_hazards.filter(z=>match(z)),['Испытание','Путь','Отказ','Обнаружен','Напряжение'],q=>tr([mono(q.id),str(q.source),str(q.event),test(q.detected),pill(q.live?'Осталось':'Снято',q.live?'bad':'good')],'plot',q.id)));
- if(sel.alarms==='audit')return sheet(top+page(D.audit_steps.filter(q=>q.risk&&match(q)),['Код','Функция','Что проверить'],q=>tr([mono(q.id),str(q.label),esc(q.risk)],'audit',q.id)));
+ if(sel.alarms==='danger')return sheet(top+page(D.known_hazards.filter(z=>match(z)),['Испытание','Путь','Отказ','Обнаружен','Напряжение'],q=>tr([mono(q.id),str(q.source),str(q.event),test(q.detected),q.live==null?pill('Нет данных','alert'):readings.signed(q.live?'one':'zero',pill(q.live?'Осталось':'Снято',q.live?'bad':'good'))],'plot',q.id)));
+ if(sel.alarms==='audit')return sheet(top+page(D.audit_steps.filter(q=>q.risk&&match(q)),['Код','Функция','Что проверить'],q=>tr([readings.domain(q.id,mono(q.id),q.label),str(q.label),esc(q.risk)],'audit',q.id)));
  const rows=[];
  const add=(title,fact,tab,mode)=>{if(existsTab(tab)&&workModes(tab).some(([k])=>k===mode))rows.push([title,fact,tab,mode])};
  const zero=(D.sized_recovery||[]).find(x=>x.current===0);
@@ -855,7 +880,7 @@ function profile(t,k){
    if(!e)return side(k,note(tracksNames[k]||'Положение аппарата в опыте'));
    let result=heading(e.title)+format({'ID':k,'Модуль':f?.module||x?.kind,'Питание':e.supply||e.domain,'Основание':e.evidence||e.state||x?.role})+
     (f?'<pre>'+esc(e.expr)+'</pre>'+((e.required||e.reset)?format({'Условие':e.required,'Сброс':e.reset}):'')+
-    (circuit[k]?btn('Открыть цепь','gotoPath',k+'|SET')+' '+btn('Отбор',reduced?'searchFn':'gotoTree',k):note('Условие развёрнуто в цепи получателя.')):'')+
+    (circuit[k]?(tab==='battery'&&sel.battery==='logic'?permitView.pathButton(k):btn('Открыть цепь','gotoPath',k+'|SET'))+' '+btn('Отбор',reduced?'searchFn':'gotoTree',k):note('Условие развёрнуто в цепи получателя.')):'')+
     (c?split('Узел памяти',format({'Режим':c.implementation,'Задание, мс':c.ms,'Кандидат':c.device?.article,'Цепь входа':c.start,'Выход':c.output})+sub(c.limit)+raw(c,'Условия реализации')):'')+
     rows('Получает',x?.pre||[],i=>chip(i,'function'))+rows('Передаёт',x?.successors||x?.uses||[],i=>chip(i,'function'))+
     rows('Внешние стыки',x?.external||[],i=>chip(i,'external'))+
@@ -927,6 +952,8 @@ function profile(t,k){
 }
 function jump(t,k){if(k)sel[t]=k;if(t!==tab)hide();tab=t;query='';pg=0;render();$('work').scrollTop=0;let el=document.querySelector('#nav .on');el?.scrollIntoView({block:'nearest',inline:'nearest'})}
 function fire(t,k,preferred){
+ if(t==='permitRow')return permitView.select(+k);
+ if(t==='permitPath')return permitView.follow(k);
  if(t.startsWith('cmp:'))return comparisonBoard.action(t.slice(4),k);
  if(cadAction(t,k))return;
  if(t==='section')return visitSection(k);

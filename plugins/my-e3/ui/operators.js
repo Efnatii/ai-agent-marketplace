@@ -21,7 +21,8 @@ function mountingBoard(bar){
  const max=Math.max(...all.map(t=>t.minimum_mm));
  const comparison=all.map(z=>tr([str(z.title),mono(z.known+' / '+z.assigned),lengthBar(z,max),
         val(z.devices_mm,3),val(z.assemblies_mm,3),val(z.minimum_mm,3)],'mountPick',z.id));
- const tableRows=r.sets.map((v,i)=>tr([mono(v.article||'Нет исполнения'),mono(v.socket||'—'),
+ const tableRows=r.sets.map((v,i)=>tr([v.article?readings.signed('coil',mono(v.article),'Реле с катушкой'):mono('Нет исполнения'),
+      v.socket?readings.signed('socketBase',mono(v.socket),'Основание'):mono('—'),
       val(v.count),val(v.pitch_mm,3),val(v.total_mm,3)],'mountDetail',String(i)));
  const assignment=r.packing?.rows||[];
  return sheet(stats([['Реле',r.assigned],['Без размера',r.unknown.length],['Группы на аппаратах',r.without_body],
@@ -31,7 +32,7 @@ function mountingBoard(bar){
     (r.unused.length?note('В варианте нет исполнения · '+r.unused.join(' · '),true):'')+
     (r.packing?note(r.packing.reason,r.packing.fit!==true):'')+
     (assignment.length?table(['Ряд','Доступно, мм','Занято, мм','Осталось, мм','Количество × ширина, мм'],
-      assignment.map(a=>tr([val(a.row),val(a.limit_mm,3),val(a.used_mm,3),val(a.free_mm,3),
+      assignment.map(a=>tr([readings.signed('mounting',val(a.row),'Монтажный ряд'),val(a.limit_mm,3),val(a.used_mm,3),val(a.free_mm,3),
         mono(a.pieces.map(x=>x.count+' × '+num(x.mm,3)).join(' · ')||'—')]))):'')+
     note(r.scope),'Нажмите на исполнение для сверки корпусов. Учтены только известные размеры.')
 }

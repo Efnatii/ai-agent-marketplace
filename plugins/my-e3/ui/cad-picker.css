@@ -1,0 +1,21 @@
+svg.cadMark{width:25px;height:21px;display:inline-block;vertical-align:middle;flex:none;color:var(--blue);pointer-events:none;overflow:visible}
+svg.cadMark [data-glyph]{stroke-width:1.75}
+select.cadPick,select.cadPick::picker(select){appearance:base-select}
+select.cadPick{display:inline-flex;align-items:center;gap:4px;background:var(--surface);line-height:1.25;padding:2px 6px;border:1px solid var(--edge);border-radius:1px;font-family:var(--font);font-size:12px;min-height:26px;cursor:pointer}
+select.cadPick:disabled{cursor:default}
+select.cadPick::picker(select){font:13px/1.3 var(--font);margin-block:3px;min-width:anchor-size(width);max-width:min(580px,94vw);max-height:min(62dvh,540px);padding:0;background:var(--surface);color:var(--ink);border:1px solid var(--snap);border-radius:1px;box-shadow:var(--shadow);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:var(--snap) var(--surface)}
+select.cadPick::picker-icon{color:var(--muted);font-size:10px;padding-left:3px}
+select.cadPick:open::picker-icon{rotate:180deg}
+select.cadPick:not(:disabled):is(:hover,:focus-visible,:open){border-color:var(--accent);color:var(--accent)}
+select.cadPick>button{display:flex;flex:1 1 auto;align-items:center;padding:0;background:none;border:0;box-shadow:none;font:inherit;min-height:0;overflow:hidden;min-width:0}
+select.cadPick selectedcontent{display:flex;align-items:center;gap:5px;max-width:100%;min-width:0;overflow:hidden;line-height:19px}
+select.cadPick selectedcontent .cadCaption{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+select.cadPick option{display:flex;gap:8px;align-items:center;min-height:30px;padding:3px 10px 3px 7px;color:var(--ink);background:var(--surface);border-bottom:1px solid var(--line);text-align:left;cursor:pointer}
+select.cadPick option:last-child{border-bottom:0}
+select.cadPick option:checked{color:var(--accent);background:var(--soft);box-shadow:inset 3px 0 var(--accent);font-weight:600}
+select.cadPick option:is(:hover,:focus-visible){background:var(--head);color:var(--accent)}
+select.cadPick option:disabled{color:var(--muted);cursor:default}
+select.cadPick option::checkmark{order:3;margin-left:auto;font-weight:700;color:var(--accent)}
+select.cadPick option .cadCaption{min-width:0;white-space:normal;overflow-wrap:anywhere}
+select.cadPick :is(option,selectedcontent) svg.cadMark{color:var(--blue);height:19px;width:23px}
+select.cadPick option svg.cadMark{width:26px;height:22px}

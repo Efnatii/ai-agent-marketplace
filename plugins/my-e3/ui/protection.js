@@ -147,12 +147,12 @@ function pickupBoard(){
  }
  if(v==='values'){
    return sheet(page(records.filter(x=>match(x)),['Канал','Величина','Граница','Измерений','Двоичных','Недостоверных','Неопределённых','Не проверено'],x=>tr([
-    mono(x.signal),str(names[x.signal]?.title),mono((x.threshold??(x.lower!=null?x.lower+' … '+x.upper:'—'))+' '+x.unit),
+    readings.signal(x.signal),str(names[x.signal]?.title),mono((x.threshold??(x.lower!=null?x.lower+' … '+x.upper:'—'))+' '+x.unit),
     val(x.samples),val(x.bits),val(x.invalid),val(x.uncertain),x.open.map(t=>pill(lacks[t]||t,'alert')).join(' ')||sub('—')],'senseData',x.signal)),
     'Двоичный сигнал проверяет реакцию автоматики. Для проверки порога нужна измеренная величина.')
  }
  sheet(page(physical.filter(x=>match(x)||match(names[x.signal]?.title)),['Вход','Назначение','Объект','Измерительный канал','Принцип','Основание'],x=>tr([
-   mono(x.signal),str(names[x.signal]?.title),mono(DUTY[x.duty]?.tag||x.duty),mono(DUTY[x.service]?.tag||x.service),
+   readings.signal(x.signal),str(names[x.signal]?.title),readings.apparatus(x.duty,mono(DUTY[x.duty]?.tag||x.duty)),readings.apparatus(x.service,mono(DUTY[x.service]?.tag||x.service)),
    str(measureRole[x.role]||x.role),x.inferred?pill('Архивный шаблон','alert'):pill('Задано правилом','info')],'channel',x.signal)),
    'Откройте канал, чтобы увидеть точку контроля и функции, которые используют сигнал')
 }
@@ -188,7 +188,7 @@ const cutKinds={cuts:'feeder_cuts',inlets:'inlet_paths',pe:'pe_routes',secondary
 const cutMode=k=>k==='return'?'От ИБП':k?.startsWith('bypass_')?'Обход · '+(acName[k.slice(7)]||k.slice(7)):acName[k]||k;
 function cutTable(mode){
  const dataset=D[cutKinds[mode]],items=dataset.map((x,i)=>({...x,i})).filter(x=>match(x)||match(DUTY[x.service]?.tag));
- const tag=x=>mono(x.tag||DUTY[x.service]?.tag||x.service);
+ const tag=x=>readings.signed(mode==='pe'?'protective':mode==='secondary'?'isolation':schemaInk.duty(x.service)||'pole',mono(x.tag||DUTY[x.service]?.tag||x.service));
  const states=x=>test(x.passed,'Да','Разрыв');
  const top=stats([['Назначений',uniq(dataset.map(x=>x.service)).length],['Случаев',dataset.length],
     ['Совпало',dataset.filter(x=>x.passed).length],['Нарушений',dataset.filter(x=>x.passed===false).length]]);

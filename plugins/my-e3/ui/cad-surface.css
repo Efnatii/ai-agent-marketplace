@@ -1,0 +1,160 @@
+/* Shared drafting surface. The header, grid and inspector use the same line pitch. */
+:root{--line:color-mix(in srgb,var(--edge) 78%,var(--surface));--stripe:color-mix(in srgb,var(--surface) 73%,var(--bg));--guide:color-mix(in srgb,var(--snap) 65%,var(--head))}
+#nav svg.cadMark,.locLine svg.cadMark{width:21px;height:19px;color:inherit}
+#nav button{gap:5px;padding-inline:12px}
+#nav button.on{box-shadow:inset 0 -2px var(--accent)}
+#nav button.on svg.cadMark{color:var(--accent)}
+#nav,#sections,#bar,#zoom,.propertyTabs{scrollbar-width:none}
+#nav::-webkit-scrollbar,#sections::-webkit-scrollbar,#bar::-webkit-scrollbar,#zoom::-webkit-scrollbar,.propertyTabs::-webkit-scrollbar{display:none}
+*{scrollbar-width:thin;scrollbar-color:var(--snap) transparent}
+#bar>select.cadPick{font-family:var(--font);padding:2px 7px 2px 5px;margin-inline:0 7px;background:var(--surface)}
+#bar>select.cadPick:not(:first-child){margin-left:3px}
+#bar>select.cadPick#workMode{font-weight:600;border-color:var(--guide)}
+#bar select:is(#sl_seq,#sl_level,#sl_signal,#sl_ev,#sl_target,#sl_center,#sl_tree,#sl_duty) .cadCaption{font-family:var(--mono)}
+#bar>select.cadPick#sl_seq{width:clamp(210px,20vw,285px)}
+#bar>select.cadPick:is(#sl_signal,#sl_center){min-width:160px;max-width:min(31vw,390px)}
+#bar>select.cadPick:is(#sl_level,#sl_limb){min-width:102px}
+#bar>#workMode+.rule{display:none}
+#bar .cadAction,button.cadOnly,#detail button.cadOnly,.pager button.cadOnly{display:inline-flex;align-items:center;justify-content:center;min-width:29px;min-height:25px;width:auto;height:25px;vertical-align:middle;border-radius:1px;line-height:1;padding:1px 3px;background:none;border:1px solid transparent;margin:0 1px;color:var(--muted)}
+#bar button.cadAction+button.cadAction{margin-left:0}
+#bar .cadAction:is(:hover,:focus-visible,.on),button.cadOnly:is(:hover,:focus-visible,.on),#detail button.cadOnly:hover{border-color:var(--guide);color:var(--accent);background:var(--soft)}
+button.cadOnly svg.cadMark,button.cadLink svg.cadMark{color:inherit}
+button.cadLink{display:inline-flex;vertical-align:middle;align-items:center;gap:4px;min-height:21px;height:auto;border:none;border-bottom:1px solid transparent;padding:1px 4px;color:var(--accent);font:12px/1.23 var(--font);background:none;white-space:normal}
+button.cadLink svg.cadMark{width:21px;height:18px}
+button.cadLink:is(:hover,:focus-visible){background:var(--soft);border-color:var(--accent)}
+#destinations .locLine button{display:inline-flex;align-items:center;gap:4px}
+#work>.pad{max-width:none;padding:0 14px 10px}
+#work>.pad>.wide,#detail .wide{background:transparent;border:none;border-radius:0;margin:0 0 10px}
+#work>.pad>.wide:first-child{margin-top:8px}
+#work>.pad>.wide.scroll{min-height:0;max-height:var(--table-room,calc(100dvh - 255px))}
+#work>.pad>.pager{min-height:27px;margin:0;gap:6px;font:12px/1.3 var(--mono)}
+#work>.pad>.pager .cadOnly{height:23px;min-width:24px;min-height:23px}
+#work>.pad>.pager .cadOnly svg{width:19px;height:17px}
+#work>.pad>.bigvals{padding:6px 0;margin:0;border-bottom:1px solid var(--edge);gap:4px 0;align-items:center}
+#work>.pad>.bigvals>div{min-width:max-content;display:flex;align-items:baseline;padding:2px 15px;gap:8px;flex:0 1 auto}
+#work>.pad>.bigvals>div:first-child{padding-left:4px}
+#work>.pad>.bigvals b{font:600 13px/1.4 var(--mono)}
+#work>.pad>.bigvals small{font:12px/1.3 var(--font)}
+#work .wide>table,#detail .wide>table{border-collapse:separate;border-spacing:0;font-size:13px;line-height:1.26;font-variant-numeric:tabular-nums}
+#work .wide>table>thead>tr>th,#detail .wide>table>thead>tr>th{padding:3px 7px;height:27px;font:500 12px/1.2 var(--font);vertical-align:middle;color:var(--muted);background:var(--head);border:0;border-bottom:1px solid var(--snap);z-index:3}
+#work .wide>table>tbody>tr>td,#detail .wide>table>tbody>tr>td{border:0;border-bottom:1px solid var(--line);height:27px;padding:2px 7px;line-height:1.27;vertical-align:middle}
+#work .wide>table>tbody>tr:nth-child(odd),#detail tbody>tr:nth-child(odd){background:var(--stripe)}
+#work .wide>table>tbody>tr[data-a]:is(:hover,:focus-visible,[aria-current=true])>td,#detail tr[data-a]:hover>td{background:var(--soft);color:var(--ink)}
+#work .wide>table>tbody>tr[data-a]:is(:hover,:focus-visible,[aria-current=true])>td:first-child{box-shadow:inset 3px 0 var(--accent)}
+.wide td :is(.mono,.num){font-size:12px;line-height:1.27}
+#work .wide td>.num:only-child{display:block;min-width:3ch;text-align:right}
+#work .wide :is(th,td).numberField{text-align:right;white-space:nowrap}
+#work .wide th.numberField{padding-right:8px}
+#work .wide th .cadMark,#detail .wide th .cadMark{margin-right:4px;width:21px;height:18px;color:var(--muted)}
+#work .wide td .roleSwatch,#detail .wide td .roleSwatch{width:32px;height:24px;vertical-align:middle;margin:0 5px 0 0}
+#work .wide .pill,#detail .wide .pill{font-size:12px;font-weight:500;min-height:19px;line-height:1.28;padding:1px 5px;border-radius:0}
+#work>.pad>.note,#detail .reading>.note{font-size:12px;background:none;border:0;padding:5px 0;line-height:1.35;color:var(--muted);margin:2px 0 6px}
+#work>.pad>.note.warn,#detail .reading>.note.warn{color:var(--hot);border-left:2px solid var(--hot);padding-left:8px}
+#work>.pad>h2,#work>.pad>h3{font:600 13px/1.35 var(--font);margin:9px 0 6px 1px;padding:0;color:var(--ink)}
+#work>.pad>dl{margin:0 0 8px;font-size:13px}
+#work>.pad>dl :is(dt,dd){padding-block:4px}
+#detail .wide>table>tbody>tr>td{font-size:12px;padding:3px 5px}
+#detail header{background:var(--bg)}
+#detail .reading{padding-top:2px}
+@media(max-width:1199px){
+ #nav button{padding-inline:9px}#bar>select.cadPick:is(#sl_signal,#sl_center){max-width:25vw}
+ #work>.pad{padding-inline:8px}#work>.pad>.bigvals>div{padding-inline:9px}
+ #work .wide>table>thead>tr>th,#work .wide>table>tbody>tr>td{padding-inline:5px}
+}
+#work .wide th.numberField,#work .wide td.numberField,#detail .wide th.numberField,#detail .wide td.numberField{text-align:right;padding-inline:10px}
+#work .wide th.meterField,#work .wide td.meterField,#detail .wide th.meterField,#detail .wide td.meterField{text-align:center;white-space:nowrap}
+#work .wide td.numberField{font:12px var(--mono);white-space:nowrap}
+#work .wide td.numberField+td.numberField{border-left:1px solid color-mix(in srgb,var(--line) 40%,transparent)}
+#work .wide .ampCell svg{width:60px;height:7px}
+#work .wide tr[data-a]{scroll-margin-top:28px}
+#work .wide tr[data-a]:focus-visible{outline:1px solid var(--accent);outline-offset:-1px}
+#work .wide th .cadMark,.propertyTabs button .cadMark{vertical-align:middle}
+#detail .propertyTabs button{display:inline-flex;align-items:center;gap:2px;padding:0 5px}
+#detail .propertyTabs button .cadMark{color:inherit;width:19px;height:17px}
+#detail .propertyTabs button[aria-current=true]{background:var(--soft);color:var(--accent)}
+#detail .propertyTabs{gap:0 3px}
+#detail .reading button.cadOnly{display:inline-flex}
+#work .wide th svg.cadMark{color:var(--muted)}
+#work .wide td .chip.cadLink{margin:0;display:inline-flex;vertical-align:middle}
+#work .wide td .namedMark span .chip.cadLink{padding:0}
+#work .wide td .namedMark span .chip.cadLink svg.cadMark{display:none}
+@media (max-width:1199px){
+ #work .wide th.numberField,#work .wide td.numberField{padding-inline:6px}
+ #work .wide th svg.cadMark{width:18px}
+ #work .wide th:not([aria-label]):has(svg.cadMark){white-space:normal}
+}
+
+@media(max-width:750px){
+ #bar>select.cadPick:is(#sl_signal,#sl_center){max-width:65vw}
+ #work>.pad>.bigvals>div{min-width:0;flex-wrap:wrap;padding-inline:6px}
+}
+#pickTrial.cadPick{width:145px;max-width:16vw;min-width:101px;padding-inline:5px}
+#pickTrial.cadPick selectedcontent svg.cadMark{display:none}
+#pickTrial.cadPick selectedcontent .cadCaption{white-space:nowrap}
+svg.cadMark g[data-glyph] :is(polyline,line,path,rect,circle){vector-effect:non-scaling-stroke;stroke-width:1.3}
+svg.cadMark text.signText{fill:currentColor;font:600 14px var(--mono);text-anchor:middle}
+svg.cadMark [data-role-sign=motor] text{font-size:5px;text-anchor:middle;fill:currentColor}
+#nav svg.cadMark{height:21px;width:23px}
+.namedMark,.reasonStrip,.cadReason,.binaryStrip{display:inline-flex;align-items:center;vertical-align:middle;gap:6px}
+.namedMark>svg.cadMark{width:29px;height:24px}
+.namedMark>span{min-width:0}
+.namedMark>span>.mono{white-space:nowrap}
+.reasonStrip{gap:1px 10px;flex-wrap:wrap}
+.reasonStrip .cadReason{font:12px/1.3 var(--font);gap:3px;white-space:nowrap}
+.inkAsk{color:var(--hot)}.inkBad{color:var(--danger)}.inkOk{color:var(--safe)}.inkSoft{color:var(--blue)}
+.cadReason svg.cadMark{color:inherit;width:21px;height:20px}
+.cadReason[title],.namedMark[title],.ampCell,.readMeter,.stateBit[title],.noReading{cursor:help}
+.cadReason:hover,.namedMark:hover{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+.binaryStrip{gap:3px}
+.stateBit{display:inline-flex;align-items:center;justify-content:center;background:var(--head);color:var(--muted);font:600 12px/1 var(--mono);width:19px;height:19px}
+.stateBit.found{color:var(--safe);background:var(--pass);border-bottom:2px solid var(--safe)}
+.stateBit.set{background:var(--soft);color:var(--accent);border-top:2px solid var(--accent)}
+.stateBit.resetBit{border-bottom:2px solid var(--muted)}
+.stateBit.unknown{background:transparent;outline:1px dashed var(--guide);outline-offset:-1px}
+.readMeter,.ampCell{display:inline-flex;vertical-align:middle;align-items:center}
+.readMeter svg{width:clamp(68px,8vw,112px);height:19px;flex:none}
+.ampCell{display:flex;flex-direction:column;align-items:stretch;min-width:51px;text-align:right;gap:1px;line-height:13px}
+.ampCell b{font:500 12px/1.12 var(--mono)}
+.ampCell.inkBad b{font-weight:700}
+.ampCell svg{align-self:flex-end;width:100%;height:6px}
+.ampCell.inkBad{background-color:var(--fail);box-shadow:0 0 0 2px var(--fail)}
+.noReading{color:var(--muted)}
+.batteryPlot{display:grid;grid-template-columns:1fr;gap:6px;max-width:760px;padding:10px 0;margin-bottom:8px;border-block:1px solid var(--edge)}
+.batRow{display:grid;align-items:center;grid-template-columns:93px minmax(120px,1fr) 92px;font:13px var(--mono)}
+.batRow>svg{height:32px;width:100%}
+.batRow b{text-align:right}
+.batRef{display:flex;align-items:center;gap:7px;justify-content:center;color:var(--muted)}
+.batRef b{color:var(--ink)}
+.batRow svg.cadMark{margin-right:5px}
+#permitPorts{display:grid;grid-template-columns:minmax(0,5fr) 33px minmax(0,3fr);align-items:stretch;margin:0 0 12px;border-block:1px solid var(--edge);background:var(--stripe)}
+.pInputs,.pOutputs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.pOutputs{grid-template-columns:repeat(3,minmax(0,1fr))}
+#permitPorts :is(.pInputs,.pOutputs)>*{display:flex;flex-direction:column;gap:5px;padding:7px 9px;align-items:stretch;justify-content:flex-start;border:0;border-inline-start:1px solid var(--line);height:auto;min-width:0;white-space:normal;background:none;color:var(--ink);text-align:left}
+#permitPorts :is(.pInputs,.pOutputs)>button:is(:hover,:focus-visible){background:var(--soft)}
+#permitPorts .pKey{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font:12px/1.25 var(--mono)}
+#permitPorts .pKey b{font-weight:600;overflow-wrap:anywhere}
+#permitPorts .binaryStrip{margin-left:auto}
+#permitPorts .pName{font:12px/1.28 var(--font);color:var(--muted);overflow-wrap:anywhere}
+#permitPorts .pArrow{display:grid;place-content:center;background:var(--head)}
+#permitPorts .pArrow svg,#permitPorts .pKey svg{color:var(--accent)}
+#work>.pad:has(>#permitPorts){display:grid;grid-template-rows:auto auto minmax(174px,1fr);height:100%;box-sizing:border-box;container-type:inline-size}
+#work>.pad>#permitPorts+.wide.scroll{max-height:none;min-height:0;min-width:0;scroll-padding-block:30px 8px}
+@container(max-width:1140px){
+ #permitPorts{grid-template-columns:1fr}
+ #permitPorts .pArrow{display:none}
+ #permitPorts .pOutputs{border-top:1px solid var(--edge)}
+}
+@container(max-width:690px){.pInputs,.pOutputs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#work .wide td:has(>.namedMark>.fnRule){vertical-align:top}
+.stockSign svg.cadMark,.stockRole svg.cadMark{width:36px;height:28px;vertical-align:middle;color:var(--blue)}
+.stockSign[data-sign-source=no] svg.cadMark{color:var(--muted);width:23px}
+.origin-layout,.origin-accessory{color:var(--muted)}
+.stockRole svg+span,.stockRole svg.cadMark{margin-right:7px}
+.knownPins{display:flex;flex-wrap:wrap;gap:3px 12px;padding:8px 0;color:var(--ink)}
+.knownPins span{min-width:56px;display:inline-flex;align-items:center;gap:4px;font:12px var(--mono)}
+.knownPins svg.cadMark{width:19px;height:16px;color:var(--blue)}
+#bar #sl_glyphFamily.cadPick{max-width:min(54vw,325px)}
+#sl_glyphFamily .cadMark[data-mark=atlas]{width:31px;height:23px}
+#sl_glyphFamily option .cadMark[data-mark=atlas]{width:35px;height:26px}
+@media (max-width:830px){#pickTrial.cadPick{min-width:74px;max-width:25vw}
+}

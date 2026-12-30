@@ -5,6 +5,8 @@ import base64
 import gzip
 import json
 import re
+import shutil
+import subprocess
 import unittest
 import test_mcp
 
@@ -164,6 +166,34 @@ class PanelViewer(unittest.TestCase):
         self.assertEqual(links['ALARM']['steps'], [[0,9],[12,8],[13,None]])
         self.assertNotIn('UNKNOWN',links)
 
+    @unittest.skipUnless(shutil.which('node'), 'Requires Node.js to exercise the viewer')
+    def test_permit_link_needs_a_matching_fault_free_frame(self):
+        viewer = (test_mcp.PLUGIN/'ui'/'cad-permits.js').read_text(encoding='utf8')
+        # Only supply the API visible to the renderer. Do not infer state from a label.
+        fixture = r"""
+        const assert = require('node:assert/strict');
+        const opts={permitRow:0,seq:5}, circuit={OUT:{}};
+        const M={modules:[{measures:[{id:'BALANCER', values:{
+            HEALTH:'H',STOP_OK:'OK',SENSOR:'S',BLOCK:'A',BLOCK2:'B',PERMIT1:'X',PERMIT2:'Y',CUT:'OUT'
+        }}]}]};
+        const row={comm:true,stop:false,headroom:true,first:true,second:false,actual:[true,false,false]};
+        const D={sized_dispatch_permit:[row],frame_signals:['OUT','H','OK','X','Y','S','A','B'],frames:[]};
+        function jump(t,m){assert.equal(t,'control');assert.equal(m,'ALL')}
+        const record=(seq,bits,faults=[])=>({seq,faults,flags:bits.split('').map(v=>'0'+v).join('')});
+        D.frames=[record(5,'11110110'),record(6,'01010110'),record(7,'01110110',['fault'])];
+        permitView.follow('OUT');
+        assert.equal(opts.pathLink,undefined);
+        D.frames.push(record(8,'01110110'));
+        permitView.follow('OUT');
+        assert.deepEqual(opts.pathLink,{signal:'OUT',seq:8,branch:'ALL'});
+        delete opts.pathLink;
+        D.frame_signals[6]='Z';
+        permitView.follow('OUT');
+        assert.equal(opts.pathLink,undefined);
+        """
+        subprocess.run([shutil.which('node'), '-'], input=(viewer+'\n'+fixture).encode('utf8'),
+                       check=True, timeout=15)
+
     def test_identical_board_in_server_and_export(self):
         from engine.panel_view import template
         code = []
@@ -177,7 +207,9 @@ class PanelViewer(unittest.TestCase):
             for name in ('drafting.js', 'drafting-circuit.js', 'drafting.css', 'navigation.js', 'navigation.css',
                          'origin.js', 'origin.css', 'cad-details.css', 'cad-tools.js','junctions.js',
                          'role-signs.js', 'logic-field.js', 'bus-field.js',
-                         'power-graph.js', 'pole-view.js', 'interval-plot.js', 'compare-data.js', 'compare.js','compare.css'):
+                         'power-graph.js', 'pole-view.js', 'interval-plot.js', 'compare-data.js', 'compare.js','compare.css',
+                         'cad-picker.js', 'cad-marks.js', 'cad-controls.js', 'cad-sheets.js', 'cad-library.js',
+                         'cad-readings.js', 'cad-permits.js', 'cad-picker.css', 'cad-surface.css'):
                 asset = (test_mcp.PLUGIN/'ui'/name).read_text(encoding='utf8')
                 self.assertEqual(page.count(asset), 1, name)
             self.assertEqual(page.count('id="work"'), 1)

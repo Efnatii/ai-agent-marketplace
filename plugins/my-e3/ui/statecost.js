@@ -9,16 +9,16 @@ function memoryTable(mode){
   ['Признаки состояния',p.discrete_cells],['Единственное различие',p.fixed.length],['В наборе для этих пар',num(p.minimum)]]);
  const foot=p.scope;
  if(mode==='pairs')return sheet(top+page(rows.filter(x=>match(x)),['Первый опыт','мс','Второй опыт','мс','Разный ответ','Чем различаются состояния','Пар'],
-   x=>tr([mono(x.first.case),num(x.first.t),mono(x.second.case),num(x.second.t),mono(x.outputs.join(' · ')),x.different.length?mono(x.different.join(' · ')):pill('Нет различий','bad'),num(x.occurrences)],'equalInputs',x.id)),
+   x=>tr([mono(x.first.case),num(x.first.t),mono(x.second.case),num(x.second.t),readings.signals(x.outputs),x.different.length?readings.signals(x.different):pill('Нет различий','bad'),num(x.occurrences)],'equalInputs',x.id)),
    'Один пример из каждой группы с одинаковым набором различий. Число пар учитывает все исходные наблюдения.')
  sheet(top+(p.limited?note('Достигнуто ограничение числа пар. Приведена часть сравнений.',true):'')+
   page(cols.filter(x=>match([x,D.logic[x.signal]?.title,stateRole[x.role][0]])),['Состояние','Функция','Режим','Различает пар','Самостоятельность','В наборе'],x=>
-   tr([mono(x.signal),str(D.logic[x.signal]?.title),str(D.logic[x.signal]?.behavior),num(x.pairs),pill(...stateRole[x.role]),x.selected==null?'—':x.selected?'✓':'·'],'showColumn',x.signal)),foot)
+   tr([readings.signal(x.signal),str(D.logic[x.signal]?.title),str(timerName[D.logic[x.signal]?.behavior]||({latch:'Память',comb:'По входам'})[D.logic[x.signal]?.behavior]||D.logic[x.signal]?.behavior),num(x.pairs),pill(...stateRole[x.role]),x.selected==null?'—':x.selected?'✓':'·'],'showColumn',x.signal)),foot)
 }
 function timePair(q,signal){
  const select=x=>chip(x.case+'  ·  '+ms(x.t),'atTime',timeAnchor(x.case,signal,x.t,x.t));
- return table(['При равных входах','А','Б'],q.outputs.map(k=>tr([mono(k),num(+q.first_high.includes(k)),num(+!q.first_high.includes(k))])))+
-   split('Что различается в памяти',table(['Признак','А','Б'],q.different.map(k=>tr([mono(k),num(+q.first.high.includes(k)),num(+q.second.high.includes(k))],'showFn',k))))+
+ return table(['При равных входах','А','Б'],q.outputs.map(k=>tr([readings.signal(k),num(+q.first_high.includes(k)),num(+!q.first_high.includes(k))])))+
+   split('Что различается в памяти',table(['Признак','А','Б'],q.different.map(k=>tr([readings.signal(k),num(+q.first.high.includes(k)),num(+q.second.high.includes(k))],'showFn',k))))+
    split('А · Б',select(q.first)+select(q.second))+raw(q,'Обе истории')
 }
 function historyWitness(r){

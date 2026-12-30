@@ -219,7 +219,7 @@ const Studio=(()=>{
      view.innerHTML=pages[i][1];
      view.querySelectorAll('.card,.pad,.split').forEach(el=>{el.classList.remove('card','pad','split');el.classList.add('c-reading')});
      [...menu.children].forEach((el,n)=>el.setAttribute('aria-current',String(n===i)));
-     view.scrollTop=0
+     cadSmall.apply(details);view.scrollTop=0
     };
     menu.hidden=pages.length<2;
     if(!menu.hidden)for(const [i,[name]] of pages.entries()){
@@ -245,6 +245,7 @@ const Studio=(()=>{
     }
   }
   function paint(all,notice){
+    const focused=document.activeElement?.closest('#studio select');
     resetTip();frame=null;
     keys=all.filter(available);
     if(!keys.includes(tab))tab='overview';
@@ -264,8 +265,9 @@ const Studio=(()=>{
           <svg id="paper" xmlns="http://www.w3.org/2000/svg" aria-label="${H(titles[tab])}"><g id="world">${model.art}</g></svg>
         </div>${footer}
       </div><aside id="details" aria-label="Свойства" hidden></aside></div>`;
-    schematicTools();applyView();
+    schematicTools();cadSmall.apply(root);applyView();
     if(opened)panel(true);
+    cadSmall.restore(root,focused);
     frame=attach(model.id||dest);find('.c-views .on')?.scrollIntoView({block:'nearest',inline:'nearest'});
     if(closing){closing=false;find('#viewport')?.focus({preventScroll:true})}
   }

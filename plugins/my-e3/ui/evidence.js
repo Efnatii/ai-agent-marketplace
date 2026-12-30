@@ -21,12 +21,13 @@ function legacySections(view){
  power:'actions ac_plan ac_poles ac_paths ac_review',control:'wire_contacts bodies coils circuits frames frame_signals cell_plan input_map',logic:'coverage joins properties cell_proof',
   trace:'bench scenarios timer_inputs timer_port_events',state:'bench scenarios frames frame_signals circuits',clock:'measured_windows pulse_boundary time_checks time_matrix timer_choices',
  current:'outlet_limits sized_cases sized_limits sized_meta sized_summary sized_electrical sized_recovery',
- decision:'allocation circuits sized_alternatives sized_phase_meta switches wire_choices wire_contacts frames frame_signals bodies coils',battery:'backup_traces battery battery_selection bench recharge reserve_options sized_dispatch_permit',
+ decision:'allocation circuits sized_alternatives sized_phase_meta switches wire_choices wire_contacts frames frame_signals bodies coils',battery:'backup_traces battery battery_selection bench recharge reserve_options sized_dispatch_permit sized_dispatch_check',
   parts:'allocation bodies coil_power observed_power wire_contacts supply_map coils frames frame_signals',physical:'ac_boundaries cables ct_budget earth grading insulated protections residual_test short_limit voltage_limits',
  inputs:'external',sources:'obligations audit_steps',alarms:'audit_steps battery_selection external grading known_hazards outlet_limits short_limit sized_cases sized_meta sized_recovery sized_summary voltage_limits'
  };
  const small=reduced?'sections sources paths feeders cuts local properties scenarios bench states wire_proof tree':'';
- return uniq(((load[view]||'')+' '+small+' input_map cell_plan actions').trim().split(' '));
+ const permit=view==='battery'&&sel.battery==='logic'?' circuits frames frame_signals':'';
+ return uniq(((load[view]||'')+' '+small+permit+' input_map cell_plan actions').trim().split(' '));
 }
 function installEvidence(){
  const register=(id,f,required='',extra='')=>{
@@ -225,7 +226,7 @@ function modulesBoard(){
  const data=M.modules,progress=dict(D.module_progress,'module');
  const parents=M.parents||[];
  let content=heading('Модули · '+data.length);
- content+=page(data.filter(x=>match(x)),['Модуль','Назначение','Функций','Цепей','Оснований'],x=>tr([mono(x.id),str(x.title),num(progress[x.id]?.total??Object.keys(x.logic||{}).length),num(x.duties?.length||0),num(x.applies?.length||0)],'modInfo',x.id));
+ content+=page(data.filter(x=>match(x)),['Модуль','Назначение','Функций','Цепей','Оснований'],x=>tr([readings.moduleLabel(x.id),str(x.title),num(progress[x.id]?.total??Object.keys(x.logic||{}).length),num(x.duties?.length||0),num(x.applies?.length||0)],'modInfo',x.id));
  if(parents.length)content+=split('Подключённые редакции',table(['Проект','Редакция','Отпечаток'],parents.map(x=>tr([esc(x.name),str(x.revision),mono(x.fingerprint?.slice(0,22))],'parent',x.name))));
  sheet(content+raw(M.settings,'Параметры поиска')+raw(M.source,'Исходный документ')+(M.frozen?raw(M.frozen,'Происхождение снимка'):''))
 }
@@ -256,7 +257,7 @@ function branchBoard(){
   const rows=tree.filter(x=>(!opts.stageFilter||opts.stageFilter==='*'||x.stage===opts.stageFilter)&&match(x));
   return sheet(page(rows,['Проход','Участок','Ветвей','Результат','Исключено','Нет данных'],q=>{
     const picked=q.branches.filter(v=>['selected','current'].includes(v.status));
-    return tr([str(stageName[q.stage]||q.stage),mono(q.key),num(q.branches.length),picked.length?picked.map(x=>pill(x.name+(x.input_check==='conflict'?' · вход несовместим':x.input_check==='unknown'?' · вход не проверен':''),branchOutcome(x)[2])).join(' '):sub(q.branches[0]?.reason||'Нет выбора'),num(q.branches.filter(b=>b.status==='rejected').length),num(q.missing)],'limb',q.id)
+    return tr([readings.signed(cadMarks.choice('stageFilter',q.stage),str(stageName[q.stage]||q.stage)),Object.hasOwn(names,q.key)?readings.signal(q.key):mono(q.key),num(q.branches.length),picked.length?picked.map(x=>pill(x.name+(x.input_check==='conflict'?' · вход несовместим':x.input_check==='unknown'?' · вход не проверен':''),branchOutcome(x)[2])).join(' '):sub(q.branches[0]?.reason||'Нет выбора'),num(q.branches.filter(b=>b.status==='rejected').length),num(q.missing)],'limb',q.id)
   }),'Каждая ветвь описывает вариант для одного участка. Выберите участок.')
  }
  const candidates=uniq(tree.flatMap(t=>t.targets));
@@ -401,12 +402,12 @@ function scheduleBoard(){
  if(mode==='windows'){
   const selection=opts.timerFilter||'*';
   setbar(switches+combo('timerFilter',[['*','Все функции'],...uniq(items.map(q=>q.signal)).map(k=>[k,k])],selection,'Команда')+spacer+inp('Сценарий'));
-  return sheet(page(items.map((x,i)=>({...x,i})).filter(x=>(selection==='*'||selection===x.signal)&&match(x)),['Сценарий','Команда','От, мс','До, мс','Мин','Факт','Макс','Запас, мс','Результат'],x=>tr([mono(x.case),mono(x.signal),num(x.begin,4),num(x.end,4),num(x.low,4),num(x.ms,4),num(x.high,4),val(x.margin,4),pill(windowName[x.status]||x.status,windowStyle(x))],'eventWindow',x.i)),'Миллисекунды. Отменённый импульс отличаем от выдержанного интервала.')
+  return sheet(page(items.map((x,i)=>({...x,i})).filter(x=>(selection==='*'||selection===x.signal)&&match(x)),['Сценарий','Команда','От, мс','До, мс','Мин','Допуск и факт','Факт','Макс','Запас, мс','Результат'],x=>tr([mono(x.case),readings.signal(x.signal),num(x.begin,4),num(x.end,4),num(x.low,4),readings.span(x.low,x.high,x.ms,x.ms,'мс',x.status!=='cancelled'),num(x.ms,4),num(x.high,4),val(x.margin,4),pill(windowName[x.status]||x.status,windowStyle(x))],'eventWindow',x.i)),'Миллисекунды. Отменённый импульс отличаем от выдержанного интервала.')
  }
  setbar(switches+spacer+inp('Команда, аппарат'));
- sheet(page(all.filter(x=>match(x)),['Функция','Поведение','Таймер','Мин, мс','Номинал','Макс, мс','Факт от','Факт до','Замеров','Отмен','Вне окна'],x=>{
+ sheet(page(all.filter(x=>match(x)),['Функция','Поведение','Таймер','Мин, мс','Номинал','Макс, мс','Допуск и факт','Факт от','Факт до','Замеров','Отмен','Вне окна'],x=>{
   const failures=Object.entries(x.results).reduce((n,[t,v])=>n+(['inside','cancelled'].includes(t)?0:v),0);
-  return tr([mono(x.signal),str(timerName[x.kind]||x.kind),str(x.article),val(x.low,4),val(x.nominal,4),val(x.high,4),val(x.minimum,4),val(x.maximum,4),num(x.complete),num(x.results.cancelled||0),failures?pill(failures,'bad'):x.complete?pill('0','good'):pill('Нет опыта','alert')],'timerInfo',x.signal)
+  return tr([readings.signal(x.signal),str(timerName[x.kind]||x.kind),str(x.article),val(x.low,4),val(x.nominal,4),val(x.high,4),readings.span(x.low,x.high,x.minimum,x.maximum),val(x.minimum,4),val(x.maximum,4),num(x.complete),num(x.results.cancelled||0),failures?pill(failures,'bad'):x.complete?pill('0','good'):pill('Нет опыта','alert')],'timerInfo',x.signal)
  }),'Выберите функцию для просмотра принятых допусков и измерений. Значения в миллисекундах.')
 }
 function displayTrial(key){
@@ -473,21 +474,21 @@ function progressBoard(){
    (p==='modules'||showMemory?'':combo('focusModule',[['*','Все модули'],...summary.map(x=>[x.module,x.module])],byModule,'Модуль'))+spacer+inp('Функция, причина, ID'));
  if(showMemory)return memoryTable(p);
  const top=stats([['Всего функций',all.length],['Проверка выхода',all.filter(x=>Object.keys(x.checks).length).length],['Уровни 0 и 1',all.filter(x=>Object.keys(x.checks).length===2).length],['Действие и стыки',all.filter(x=>x.model_observed).length],['Принято',all.filter(x=>x.approved).length]]);
- if(p==='modules')return sheet(top+page(summary.filter(x=>match(x)),['Модуль','Назначение','Всего','Проверка выхода','Уровни 0 и 1','Стыки¹','Действие и стыки'],x=>tr([mono(x.module),str(x.title),num(x.total),num(x.direct),num(x.both),x.has_joins?mono(pctx(x.joins,x.has_joins)):sub('—'),pill(pctx(x.model_observed,x.total),x.total&&x.model_observed===x.total?'good':'plain')],'filterModule',x.module)),'¹ Показано, у скольких функций проверены все стыки. В знаменателе учтены только функции со стыками. Приёмка оборудования учитывается отдельно.');
+ if(p==='modules')return sheet(top+page(summary.filter(x=>match(x)),['Модуль','Назначение','Всего','Проверка выхода','Уровни 0 и 1','Стыки¹','Действие и стыки'],x=>tr([readings.moduleLabel(x.module),str(x.title),num(x.total),readings.count(x.direct,x.total),readings.count(x.both,x.total),x.has_joins?mono(pctx(x.joins,x.has_joins)):sub('—'),pill(pctx(x.model_observed,x.total),x.total&&x.model_observed===x.total?'good':'plain')],'filterModule',x.module)),'¹ Показано, у скольких функций проверены все стыки. В знаменателе учтены только функции со стыками. Приёмка оборудования учитывается отдельно.');
  const list=all.filter(x=>(p==='all'||!x.model_observed)&&(byModule==='*'||x.module===byModule)&&match([x.signal,x.title,x.module,D.logic?.[x.signal]?.expr,x.refs,uniq([...x.reasons,...x.execution_open]).map(n=>problemLabels[n]||n)]));
  if(opts.functionLink){
   const index=list.findIndex(x=>x.signal===opts.functionLink);
   if(index>=0)pg=Math.floor(index/90)
  }
  function functionStatusRow(x){
-   const signal='<span class="mono fnName">'+esc(x.signal)+'</span><br>'+sub(x.module);
+   const signal=readings.signal(x.signal,'<span class="mono fnName">'+esc(x.signal)+'</span><br>'+sub(x.module));
    const expr=D.logic?.[x.signal]?.expr;
    const rule=div(str(x.title)+(expr!=null?'<span class="fnExpr">'+esc(expr)+'</span>':''),'fnRule');
-   const levels=['0','1'].map(n=>pill(n,x.checks[n]?'good':'plain')).join(' ');
+   const levels=['0','1'].map(n=>readings.proof(n,x.checks)).join(' ');
    const execution=uniq(x.execution_open);
    const pending=uniq(x.reasons).filter(n=>!execution.includes(n));
-   const issues=list=>str(list.map(n=>problemLabels[n]||n).join(' · ')||'—');
-   const note=x.model_observed?pill('Проверено','good')+(pending.length?'<br>'+issues(pending):''):issues(pending);
+   const issues=readings.issues;
+   const note=issues(pending,x.model_observed);
    return tr([signal,rule,levels,x.joins.length?pctx(x.demonstrated.length,x.joins.length):sub('—'),note,issues(execution)],'showFn',x.signal)
  }
  sheet(top+page(list,['Функция','Назначение и условие','Уровни','Стыки','В модели','Проверить исполнение'],functionStatusRow),'Выберите функцию. Справа откроются условия команды и основания.')
@@ -502,10 +503,10 @@ function joinsBoard(){
  const row=x=>{
    const q=x.isolation,s=q?.must_change||[];
    const companion=s.length?mono(s.join(' или ')):q?.reason==='static_only'?sub('Нужна пара'):sub('—');
-   return tr([sub(x.first),mono(x.source),mono(x.sink),sub(x.second),num(x.observed.reduce((a,b)=>a+b,0)),companion,
+   return tr([sub(x.first),readings.signal(x.source),readings.signal(x.sink),sub(x.second),readings.channels(x.observed),num(x.observed.reduce((a,b)=>a+b,0)),companion,
         pill(reasonName[x.status]||x.status,x.demonstrated?'good':'alert')],'pair',x.i)
  };
- sheet(stats(summary)+page(filtered,['Откуда','Вход','Получатель','Куда','Состояний','Что ещё меняется','Результат'],row),'Для одиночной проверки остальные входы получателя должны совпасть. Выберите строку, чтобы сравнить состояния.')
+ sheet(stats(summary)+page(filtered,['Откуда','Вход','Получатель','Куда','00 · 01 · 10 · 11','Состояний','Что ещё меняется','Результат'],row),'Для одиночной проверки остальные входы получателя должны совпасть. Выберите строку, чтобы сравнить состояния.')
 }
 async function isolationDetail(x){
  const q=x.isolation,m=q.observed,other=q.must_change;
@@ -564,13 +565,13 @@ function failureBoard(){
  if(p==='inputs'){
   const inputs=D.input_demand||[];
   return sheet(stats([['Входов',inputs.length],['Нужно более одной группы',inputs.filter(q=>q.groups>1).length],['Неизвестная ёмкость',inputs.filter(q=>q.fits==null).length]])+
-   page(inputs.filter(x=>match(x)),['Вход','Назначение','Нужны группы','З','Р','Перекл.','Достаточно'],x=>tr([mono(x.signal),str(x.title),val(x.groups),val(x.demand.no||0),val(x.demand.nc||0),val(x.demand.changeover??x.demand.co??0),test(x.fits)],'capacity',x.signal)),'Одна перекидная группа имеет общий вывод. Её плечи нельзя назначить двум независимым цепям.')
+   page(inputs.filter(x=>match(x)),['Вход','Назначение','Нужны группы','З','Р','Перекл.','Достаточно'],x=>tr([readings.signal(x.signal),str(x.title),val(x.groups),val(x.demand.no||0),val(x.demand.nc||0),val(x.demand.changeover??x.demand.co??0),test(x.fits)],'capacity',x.signal)),'Одна перекидная группа имеет общий вывод. Её плечи нельзя назначить двум независимым цепям.')
  }
  const items=all.filter(x=>(p==='common'||byPart[x.part]?.lost)&&match([x.part,x.outputs,x.signal,byPart[x.part]?.case]));
  sheet(stats([['Общих аппаратов',report.common],['Опытов',report.simulated],['С потерями',report.with_loss],['Без опыта',report.remaining],
    ...(report.unchanged!=null?[['Ответ с задержкой',report.attempted_by_reason?.delayed||0],['Без различий',report.unchanged]]:[])])+
   page(items,['Аппарат','Управление','Зависимые ветви','Опыт','Отказ, мс','Следствие'],x=>{
-   const q=byPart[x.part];return tr([mono(x.part),mono(x.signal),str(x.outputs.join(' · ')),mono(q?.case),num(q?.at_ms),!q?pill('Нет опыта','alert'):q.lost?pill('Потеряно '+q.lost,'bad'):q.first?pill('Состояние изменилось','alert'):pill('Без различий')],'faultInfo',x.part)
+   const q=byPart[x.part];return tr([readings.signed(coil?.[x.part]?'coil':'inputPair',mono(x.part)),readings.signal(x.signal),str(x.outputs.join(' · ')),mono(q?.case),num(q?.at_ms),!q?pill('Нет опыта','alert'):q.lost?pill('Потеряно '+q.lost,'bad'):q.first?pill('Состояние изменилось','alert'):pill('Без различий')],'faultInfo',x.part)
   })+note(report.scope),'Один опыт на аппарат. Отсутствие различий в выбранном эпизоде не подтверждает устойчивость во всех режимах.')
 }
 function faultInfo(k){

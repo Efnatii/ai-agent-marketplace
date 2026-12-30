@@ -116,7 +116,7 @@ function drawNav(){
   n.innerHTML=html;n.dataset.rendered=html;n.scrollLeft=pos
  };
  update($('sections'),groups.map(([name,keys])=>item('section',name,esc(name)+'<small>'+keys.length+'</small>',name===active[0])).join(''));
- update($('nav'),active[1].map(key=>item('workTab',key,viewIcon(key.split(':')[0])+esc(workName(key)),key===current)).join(''));
+ update($('nav'),active[1].map(key=>item('workTab',key,cadMarks.icon(cadMarks.key(key))+esc(workName(key)),key===current)).join(''));
  $('nav').setAttribute('aria-label',active[0]);
  revealView();revealSection()
 }
@@ -162,7 +162,7 @@ function directoryRows(){
    const links=entries.filter(([m,label])=>accepts([title,parent,label,id,m].join(' '))).map(([m,label])=>{
     count++;
     const o=viewOrigin(id,m),active=id===selected&&(!m||m===sel[tab]);
-    return '<button '+a('visit',id+'|'+m)+'class="'+(active?'on':'')+'"'+originAttrs(alone?parent:parent+' · '+label,o)+'>'+esc(label)+(alone?o.mark:'')+'</button>'
+    return '<button '+a('visit',id+'|'+m)+'class="'+(active?'on':'')+'"'+originAttrs(alone?parent:parent+' · '+label,o)+'>'+cadMarks.icon(cadMarks.key(id,m))+esc(label)+(alone?o.mark:'')+'</button>'
    }).join('');
    if(links){
     const o=viewOrigin(id);
@@ -257,7 +257,7 @@ function side(name,html){
  pane.innerHTML='<header><div class="propertyTitle">'+heading(name)+spacer+btn('×','close','','','Закрыть')+'</div>'+menu+'</header>';
  pane.append(body);
  function select(i){
-  body.innerHTML=sheets[i][1];
+  body.innerHTML=sheets[i][1];cadControls.finish(pane)
   $s('[data-pane]',pane).forEach(el=>el.setAttribute('aria-current',String(Number(el.dataset.pane)===i)));
   pane.scrollTop=0
  }
@@ -274,7 +274,7 @@ function navigationSetup(){
   const x=event.target.closest('button');
   if(x?.classList.contains('sourceRef')){
    const data=x.nextElementSibling;
-   if(data?.classList.contains('rawSource')){e.stopPropagation();side(data.dataset.label,data.innerHTML)}
+   if(data?.classList.contains('rawSource')){event.stopPropagation();side(data.dataset.label,data.innerHTML)}
    return
   }
   if(x?.dataset.a==='located')openLocated(x.dataset.where,x.dataset.k);
