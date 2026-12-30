@@ -127,25 +127,40 @@ def coverage(model, data, summary):
         if any(c['use']=='condition' for c in item['counterexamples']):
             gaps.add('condition')
         issues[k] = sorted(gaps)
-    for k, item in items.items():
-        predecessors = nx.ancestors(graph,k).intersection(items)
-        keys = predecessors | {k}
-        # Macro predicates have no separate coil. Only count a predicate as
-        # mapped on this route when every occurrence towards this output has
-        # an equivalent conductor path and a distinguishing assignment.
+    for k,item in items.items():
+        predecessors=nx.ancestors(graph,k).intersection(items)
+        keys=predecessors|{k}
+        # A matched occurrence remains visible while its basis is in review.
+        # Only the actual paths, never missing conditions, can be absorbed.
         absorbed=[]
+        embedded_paths=[]
         for n in sorted(predecessors):
-            if issues[n]!=['logical_only']:continue
+            if 'logical_only' not in issues[n]:continue
             instances=[r for r in uses[n] if r['output'] in keys]
-            if instances and all(r['matched'] for r in instances):absorbed.append(n)
+            if instances and all(r['matched'] for r in instances):
+                embedded_paths.append(n)
+                if issues[n]==['logical_only']:absorbed.append(n)
         pending = sorted(s for s in keys if issues[s] and s not in absorbed)
         unknown = sorted(s for s in keys if items[s]['execution_open'])
         negative = sorted(s for s in keys if items[s]['counterexamples'])
+        basis=sorted(s for s in keys if 'basis' in issues[s])
+        numerical=sorted(s for s in keys if set(issues[s])-{'basis'}-({'logical_only'} if s in embedded_paths else set()))
         item['chain'] = dict(count=len(keys), own=issues[k], gaps=pending,embedded=absorbed,
+                             mapped=embedded_paths,calculation_gaps=numerical,basis=basis,calculated=not numerical,
                              incoming=missing[k], execution=unknown, probes=probes[k],
-                             diagnostic=negative, complete=not pending, approved=False)
+                             diagnostic=negative, complete=not pending,
+                             ready_for_review=not (pending or unknown or negative), approved=False)
     counts = summary['function_progress']
-    counts.update(chain_complete=sum(x['chain']['complete'] for x in items.values()),
+    counts.update(chain_calculated=sum(x['chain']['calculated'] for x in items.values()),
+                  chain_no_execution_gaps=sum(not x['chain']['execution'] for x in items.values()),
+                  chain_review_ready=sum(x['chain']['ready_for_review'] for x in items.values()),
+                  joint_required=sum(x['chain']['count']>1 for x in items.values()),
+                  independent_calculated=sum(x['chain']['calculated'] and x['chain']['count']==1 for x in items.values()),
+                  joint_calculated=sum(x['chain']['calculated'] and x['chain']['count']>1 for x in items.values()),
+                  critical_calculated=sum(x['chain']['calculated'] and x['critical'] for x in items.values()),
+                  critical_review_ready=sum(x['chain']['ready_for_review'] and x['critical'] for x in items.values()),
+                  critical_total=sum(x['critical'] for x in items.values()),
+                  chain_complete=sum(x['chain']['complete'] for x in items.values()),
                   chain_upstream=sum(not x['chain']['complete'] and not x['chain']['own'] for x in items.values()),
                   sensitivity=sum(bool(x['chain']['probes']) for x in items.values()),
                   chain_with_exception=sum(bool(x['chain']['diagnostic']) for x in items.values()))

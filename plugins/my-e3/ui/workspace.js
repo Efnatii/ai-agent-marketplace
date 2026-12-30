@@ -37,6 +37,15 @@ function showFunction(k){
   if(r?.counterexamples?.length)detail+=rows('Отклонения на этом выходе',r.counterexamples,
    x=>div(chip(x.ref,'openCriterion',x.id)+' '+esc(x.title),'evrow'));
  if(r?.chain)detail+=lineageLinks(r);
+ if(r?.calculated!=null){
+   detail+=format({'Проверки модели':r.calculated?'Совпали':'Открыты','Актуальные основания':r.current_refs.length+' / '+r.refs.length,
+    'Исполнение':r.execution_open?.length?'Проверить '+r.execution_open.length:'Нет замечаний модели'});
+   if(r.stale_refs?.length)detail+=split('Пересмотреть',r.stale_refs.map(n=>chip(n,'basis',n)).join(''));
+   if(r.context_refs?.length)detail+=split('Общее упоминание',r.context_refs.map(n=>chip(n,'basis',n)).join(''));
+ }
+ const receipts=(M.witnesses||[]).filter(v=>v.signal===k);
+ if(receipts.length)detail+=rows('Испытания владельца',receipts,v=>div(mono(v.evidence)+' '+sub('Сб. '+v.build+' · '+(v.design_matches?'тот же состав':'прежний состав'))+
+     div(esc(({observed:'Наблюдалось',disproved:'Расхождение',inconclusive:'Недостаточно данных'})[v.outcome])+' · '+esc(v.note),'cond'),'evrow'));
  if(r?.demanded)detail+=format({'Требуемые уровни':r.demanded.join(' и ')||'Не установлены'});
  if(r?.requires_history)detail+=btn('Почему нужна история','historyProof',k);
  if(r?.implicit_initial?.length)detail+=note('Недостающие начальные условия · '+r.implicit_initial.join(', '),true);

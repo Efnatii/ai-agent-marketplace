@@ -120,7 +120,9 @@ def propose(name,parent,note,impact,logic=None,settings=None,parents=None,sensor
         diff=record_impact(it,new,parent,note)
         ensure(it['settings']!=new['settings'] or it['modules']!=new['modules'] or it.get('regions')!=new.get('regions'),'Исходные условия не изменились')
         if preview:
+            from .panel_delta import risk
             return dict(name=name,preview=True,parent=parent,impact=expected,affected=diff,
+                        at_risk=risk(name,parent,diff),
                         review=[p['id'] for p in new.get('reviews',[])])
         return write(name,parent,new,note,affected=diff,review=[p['id'] for p in new.get('reviews',[])])
     ensure(not preview and design is None,'Условия исполнения и проверка влияния доступны в автономном проекте')
@@ -305,6 +307,13 @@ def panel_read(name,section,build_id=None,offset=0,limit=100,field=None,paged=Fa
     if type(x)==list:return dict(out,total=len(x),items=x[offset:offset+min(limit,1000)])
     return dict(out,data=x)
 def route(key,args):
+    if key=='panel_qualification':
+        from .panel_qualification import qualify
+        from .panel_reader import select
+        return qualify(select(args),**{k:v for k,v in args.items() if k not in ('name','build_id')})
+    if key=='panel_changes':
+        from .panel_delta import backlog
+        return backlog(**args)
     if key in ('panel_explore','panel_adopt'):
         from .panel_campaign import explore,adopt
         return (explore if key=='panel_explore' else adopt)(**args)

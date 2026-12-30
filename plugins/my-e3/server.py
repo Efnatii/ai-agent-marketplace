@@ -47,7 +47,9 @@ def dispatch(item):
             message=str(exc)[:1400] or type(exc).__name__
             if isinstance(exc,MemoryError):
                 message='Недостаточно памяти для ответа. Состояние расчёта проверьте через status с тем же token.'
-            result=dict(content=[dict(type='text',text=message)],isError=True)
+            category='protocol' if isinstance(exc,api.RequestError) else 'request' if isinstance(exc,ValueError) else 'runtime'
+            result=dict(content=[dict(type='text',text=message)],isError=True,
+                        _meta={'my_e3/category':category,'my_e3/field':getattr(exc,'path',None)})
     elif method in ('resources/list','resources/templates/list','prompts/list'):
         result={{'resources/list':'resources','resources/templates/list':'resourceTemplates','prompts/list':'prompts'}[method]:[]}
     else:

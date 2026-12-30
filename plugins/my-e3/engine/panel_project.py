@@ -153,7 +153,7 @@ def decide(name, parent, note, impact, changes):
     return write(name, parent, item, note, pending=[d['id'] for d in changes])
 
 
-def formal_index(it):
+def formal_index(it,shared=None):
     index = {}
     linked = defaultdict(set)
     sources = defaultdict(set)
@@ -208,9 +208,13 @@ def formal_index(it):
                             for duty in field.get(f,[]):linked['duties.'+duty].add(target)
                         for f in ('stuck_on','stuck_off'):
                             signals.update(field.get(f,[]))
-                        for mod in it['modules']:
-                            for dep in mod.get('duties',[]):linked['duties.'+dep['id']].add(target)
-                            signals.update(mod.get('logic',{}))
+                        # All actuators matter to a system run. Keep this wider replay
+                        # requirement separate from the direct field and command path.
+                        if shared is None:
+                            for mod in it['modules']:
+                                for dep in mod.get('duties',[]):linked['duties.'+dep['id']].add(target)
+                                signals.update(mod.get('logic',{}))
+                        else:shared[target].add('plant')
                     for c in q['expect']:
                         signals.update(F.names(F.parse(c['expr'])))
                     for s in q['steps']:
@@ -250,7 +254,9 @@ def formal_index(it):
                 classes+=('ups_in','ups_out')
             for m in it.get('modules',[]):
                 for q in m.get('duties',[]):
-                    if q['class'] in classes:linked['duties.'+q['id']].add(node)
+                    if q['class'] in classes:
+                        if shared is None:linked['duties.'+q['id']].add(node)
+                        else:shared[node].add(q['class'])
         if contract['kind']=='ac_reserve':
             for profile in contract['profiles']:linked['modes.'+profile].add(node)
         if contract['kind'] in ('protection_pair','transformer_burden'):
@@ -268,32 +274,8 @@ def formal_index(it):
 
 
 def affected(before, after, targets=()):
-    old, first, left = formal_index(before)
-    new, second, right = formal_index(after)
-    modified = {k for k in set(old) | set(new) if old.get(k) != new.get(k)}
-    seed = set(modified)
-    regs=set(before.get('regions',{}))|set(after.get('regions',{}))
-    zone=sorted(n for n in regs if before.get('regions',{}).get(n)!=after.get('regions',{}).get(n))
-    seed.update('logic.'+n for n in zone)
-    for r in targets:
-        seed |= left[r] | right[r]
-    queue = deque(sorted(seed))
-    found = set(queue)
-    while queue:
-        x = queue.popleft()
-        for y in first[x] | second[x]:
-            if y not in found:
-                found.add(y)
-                queue.append(y)
-    # A power service/resource can change the total demand of other branches.
-    global_power = any(x.startswith(('duties.', 'resources.', 'modes.', 'measures.')) for x in found)
-    from .panel_rules import policy
-    old_policy,new_policy=(policy(x.get('settings',{})) for x in (before,after))
-    settings = [k for k in sorted(set(old_policy)|set(new_policy)) if old_policy.get(k)!=new_policy.get(k)]
-    refs = {r for r in set(left) | set(right) if found & (left[r] | right[r])}
-    return dict(changed=sorted(modified), dependent=sorted((found-modified)&(set(old)|set(new)|{k for k in found if k.startswith('contracts.')})),
-                requirements=sorted(refs | set(targets)), policy=settings, region=zone,
-                recheck_power=global_power or bool(found) or bool(settings))
+    from .panel_delta import compare
+    return compare(before,after,targets)
 
 
 def record_impact(old, item, parent, note, targets=()):
@@ -301,7 +283,7 @@ def record_impact(old, item, parent, note, targets=()):
     # Changes are never silently "confirmed" by identical names or by fresh tests.
     # A review records an engineer's decision. A new compilation is still mandatory.
     still = [x for x in old.get('reviews', []) if x.get('state') == 'pending']
-    if (diff['dependent'] or targets or diff['policy']) and old['kind'] != 'registry':
+    if (diff['changed'] or diff['dependent'] or targets or diff['policy'] or diff['region']) and old['kind'] != 'registry':
         key = digest([parent, note, diff])[:20]
         still.append(dict(id=key, state='pending', parent=parent, reason=note, **diff))
     if still:

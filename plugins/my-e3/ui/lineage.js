@@ -1,7 +1,8 @@
 /* A function may have a usable direct witness while its upstream chain is open. */
 function lineageLinks(r){
  const c=r.chain;
- let bar=btn('До выхода · '+(c.count-c.gaps.length)+' / '+c.count,'chainDetail',r.signal);
+ let bar=btn('Расчёт · '+(c.count-(c.calculation_gaps||c.gaps).length)+' / '+c.count,'chainDetail',r.signal);
+ if(c.basis?.length)bar+=' '+pill('↺ '+c.basis.length,'alert');
  for(const i of c.probes)bar+=btn('Отклик '+(i+1),'atProbe',i);
  if(r.reasons.includes('logical_only')&&hasSection('inline_terms'))bar+=btn('Условие в цепях','embeddedSignal',r.signal);
  return split('Участки цепи',bar)
@@ -9,29 +10,31 @@ function lineageLinks(r){
 function lineageView(controls,all){
  const rows=all.filter(x=>x.chain),selected=opts.chainKind||'all';
  const who=x=>({all:true,effect:x.chain.probes.length,open:x.chain.gaps.length,up:x.chain.gaps.length&&!x.chain.own.length,
-  target:x.target,risk:x.chain.diagnostic.length}[selected]);
+  target:x.target,risk:x.chain.diagnostic.length,system:x.chain.count>1,physical:x.chain.execution.length,basis:x.chain.basis?.length}[selected]);
  const list=rows.filter(x=>who(x)&&match([x.signal,x.module,x.title,x.target,x.chain.gaps,x.chain.diagnostic]));
  setbar(controls+combo('chainKind',[['all','Все выходы'],['target','С исполнителем'],['open','Есть пробелы'],
-   ['up','Пробел выше по цепи'],['risk','Встречный пример'],['effect','Есть отклик']],selected,'Отбор')+spacer+inp('Функция или звено'));
- const top=stats([['В выборке',list.length],['Участки проверены',list.filter(r=>r.chain.complete).length],
-  ['Пробел выше по цепи',list.filter(r=>r.chain.gaps.length&&!r.chain.own.length).length],
-  ['Встречный пример',list.filter(r=>r.chain.diagnostic.length).length],
-  ['Реакция на сдвиг',list.filter(r=>r.chain.probes.length).length]]);
- sheet(top+page(list,['Выход','Действие','Участки','Пропуск в модели','Отклик','Исполнение открыто'],r=>{
+   ['system','Составные пути'],['physical','Проверить исполнение'],['basis','Проверить основание'],['up','Пробел выше по цепи'],['risk','Встречный пример'],['effect','Есть отклик']],selected,'Отбор')+spacer+inp('Функция или звено'));
+ const top=stats([['В выборке',list.length],['Одно звено',pctx(list.filter(r=>r.chain.count===1&&(r.chain.calculated??r.chain.complete)).length,list.filter(r=>r.chain.count===1).length)],
+  ['Все звенья по отдельности',pctx(list.filter(r=>r.chain.count>1&&(r.chain.calculated??r.chain.complete)).length,list.filter(r=>r.chain.count>1).length)],
+  ['Есть замечания',list.filter(r=>r.chain.diagnostic.length).length],
+  ['Открыто исполнение',list.filter(r=>r.chain.execution.length).length]]);
+ sheet(top+page(list,['Выход','Действие','Расчёт звеньев','Основания','Пропуск в модели','Отклик','Исполнение открыто'],r=>{
   const c=r.chain,probes=c.probes.map(i=>chip(i+1,'atProbe',i)).join('');
-  const gap=c.own.length?r.signal:c.gaps[0];
+  const gap=c.calculation_gaps?.[0]??(c.calculation_gaps?null:(c.own.length?r.signal:c.gaps[0]));
+   const n=(c.calculation_gaps||c.gaps).length;
   return tr([readings.signal(r.signal)+'<br>'+sub(r.module),str(r.title),
-   pill((c.count-c.gaps.length)+' / '+c.count,c.complete?'good':'plain'),
-   !gap?sub('—'):mono(gap)+(c.gaps.length>1?' '+sub('+'+(c.gaps.length-1)):''),
+   pill((c.count-n)+' / '+c.count,(c.calculated??c.complete)?'good':'plain'),c.basis?.length?pill('↺ '+c.basis.length,'alert'):sub(c.basis?'Актуальны':'—'),
+   !gap?sub('—'):mono(gap)+(n>1?' '+sub('+'+(n-1)):''),
    probes||sub('—'),c.execution.length?num(c.execution.length):sub('—')],'chainDetail',r.signal)
  }),'Каждое звено учитывается один раз. Строка открывает пропуски. Номер опыта показывает отклик на сдвиг одного входа.')
 }
 function showDependencies(k){
  const x=rowsByKey[k];if(!x?.chain)return;
  const c=x.chain;
- let h=heading(x.title,3)+btn('Условие и источник','showFn',k)+format({'Проверено звеньев модели':(c.count-c.gaps.length)+' / '+c.count});
+ let h=heading(x.title,3)+btn('Условие и источник','showFn',k)+format({'Расчёт звеньев':(c.count-(c.calculation_gaps||c.gaps).length)+' / '+c.count,'С учётом оснований':(c.count-c.gaps.length)+' / '+c.count});
  if(c.probes.length)h+=split('Отклик на сдвиг входа',c.probes.map(i=>chip('Опыт '+(i+1),'atProbe',i)).join(''));
- if(c.embedded?.length)h+=split('Встроено в ветви',c.embedded.map(s=>chip(s,'embeddedSignal',s)).join(''));
+ if(c.basis?.length)h+=split('Основания на пересмотре',c.basis.map(s=>chip(s,'showFn',s)).join(''));
+ if((c.mapped||c.embedded)?.length)h+=split('Совпало в ветвях',(c.mapped||c.embedded).map(s=>chip(s,'embeddedSignal',s)).join(''));
  const sources=x.driving_inputs||[];
  h+=rows('Пробелы по пути к выходу',c.gaps,s=>{
   const a=rowsByKey[s]?.chain;

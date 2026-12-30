@@ -473,9 +473,9 @@ function progressBoard(){
  setbar(controls+
    (p==='modules'||showMemory?'':combo('focusModule',[['*','Все модули'],...summary.map(x=>[x.module,x.module])],byModule,'Модуль'))+spacer+inp('Функция, причина, ID'));
  if(showMemory)return memoryTable(p);
- const top=stats([['Всего функций',all.length],['Проверка выхода',all.filter(x=>Object.keys(x.checks).length).length],['Уровни 0 и 1',all.filter(x=>Object.keys(x.checks).length===2).length],['Действие и стыки',all.filter(x=>x.model_observed).length],['Принято',all.filter(x=>x.approved).length]]);
+ const top=stats([['Всего функций',all.length],['Проверка выхода',all.filter(x=>Object.keys(x.checks).length).length],['Уровни 0 и 1',all.filter(x=>Object.keys(x.checks).length===2).length],['Расчёт совпал',all.filter(x=>x.calculated??x.model_observed).length],['Из них с актуальными основаниями',all.filter(x=>x.model_observed).length],['Исполнение открыто',all.filter(x=>x.execution_open?.length).length]]);
  if(p==='modules')return sheet(top+page(summary.filter(x=>match(x)),['Модуль','Назначение','Всего','Проверка выхода','Уровни 0 и 1','Стыки¹','Действие и стыки'],x=>tr([readings.moduleLabel(x.module),str(x.title),num(x.total),readings.count(x.direct,x.total),readings.count(x.both,x.total),x.has_joins?mono(pctx(x.joins,x.has_joins)):sub('—'),pill(pctx(x.model_observed,x.total),x.total&&x.model_observed===x.total?'good':'plain')],'filterModule',x.module)),'¹ Показано, у скольких функций проверены все стыки. В знаменателе учтены только функции со стыками. Приёмка оборудования учитывается отдельно.');
- const list=all.filter(x=>(p==='all'||!x.model_observed)&&(byModule==='*'||x.module===byModule)&&match([x.signal,x.title,x.module,D.logic?.[x.signal]?.expr,x.refs,uniq([...x.reasons,...x.execution_open]).map(n=>problemLabels[n]||n)]));
+ const list=all.filter(x=>(p==='all'||!x.model_observed||x.execution_open?.length||x.counterexamples?.length)&&(byModule==='*'||x.module===byModule)&&match([x.signal,x.title,x.module,D.logic?.[x.signal]?.expr,x.refs,uniq([...x.reasons,...x.execution_open]).map(n=>problemLabels[n]||n)]));
  if(opts.functionLink){
   const index=list.findIndex(x=>x.signal===opts.functionLink);
   if(index>=0)pg=Math.floor(index/90)
@@ -488,10 +488,10 @@ function progressBoard(){
    const execution=uniq(x.execution_open);
    const pending=uniq(x.reasons).filter(n=>!execution.includes(n));
    const issues=readings.issues;
-   const note=issues(pending,x.model_observed);
-   return tr([signal,rule,levels,x.joins.length?pctx(x.demonstrated.length,x.joins.length):sub('—'),note,issues(execution)],'showFn',x.signal)
+   const note=(x.calculated===true&&!x.model_observed?pill('Расчёт совпал','plain')+' ':'')+issues(pending,x.model_observed);
+   return tr([signal,rule,levels,x.joins.length?pctx(x.demonstrated.length,x.joins.length):sub('—'),note,(execution.length?issues(execution):sub('Нет замечаний'))],'showFn',x.signal)
  }
- sheet(top+page(list,['Функция','Назначение и условие','Уровни','Стыки','В модели','Проверить исполнение'],functionStatusRow),'Выберите функцию. Справа откроются условия команды и основания.')
+ sheet(top+page(list,['Функция','Назначение и условие','Уровни','Стыки','В модели','Проверить исполнение'],functionStatusRow),'Строка открывает формулу, основания и протоколы. Совпадение расчёта не подтверждает исполнение.')
 }
 function joinsBoard(){
  const all=D.joins||[],current=opts.joinPick||'*';

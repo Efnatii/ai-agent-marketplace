@@ -5,6 +5,8 @@ A hash detects inconsistent local edits. It is not an electronic signature.
 """
 from __future__ import annotations
 from contextlib import contextmanager
+from contextvars import ContextVar
+from copy import deepcopy
 from collections.abc import Mapping
 import base64
 import sqlite3
@@ -84,9 +86,32 @@ def schema_check(db,write=False):
     return v
 
 
+_snapshot=ContextVar('my_e3_snapshot',default=None)
+
+
+@contextmanager
+def snapshot(name):
+    """Reuse only while the same read transaction is pinned to one request.
+
+    No open transaction or trust in a filename, clock or size survives the
+    request. Writes and cold verification deliberately use fresh connections.
+    """
+    with opened(name) as conn:
+        token=_snapshot.set(dict(path=pathof(name),db=conn,checked=False,rows={}))
+        try:
+            yield conn
+        finally:
+            _snapshot.reset(token)
+
+
 @contextmanager
 def opened(name,write=False):
     file=pathof(name)
+    current=_snapshot.get()
+    if current and current['path']==file:
+        ensure(not write,'Нельзя изменять проект внутри операции чтения')
+        yield current['db']
+        return
     ensure(file.is_file(),'Проект не найден. Проверьте имя в списке проектов.')
     db=_open(file,write)
     try:
@@ -100,9 +125,13 @@ def opened(name,write=False):
 
 
 def integrity(db):
+    scoped=_snapshot.get()
+    pinned=scoped is not None and scoped['db'] is db
+    if pinned and scoped['checked']:return
     ensure([r[0] for r in db.execute('PRAGMA integrity_check')]==['ok']
            and db.execute('PRAGMA foreign_key_check').fetchone() is None,
            'Не пройдена проверка SQLite и внешних ключей')
+    if pinned:scoped['checked']=True
 
 
 def meta(db):
@@ -122,6 +151,9 @@ def revision(db,rev=None):
     if rev is None:
         rev=latest(db)
     integer(rev)
+    scoped=_snapshot.get()
+    cache=scoped['rows'] if scoped and scoped['db'] is db else None
+    if cache is not None and rev in cache:return deepcopy(cache[rev])
     row=None
     cursor=rev
     chain=[]
@@ -139,6 +171,7 @@ def revision(db,rev=None):
         prev=check
         row=dict(q)
     row['intent']=loads(row['intent'])
+    if cache is not None:cache[rev]=deepcopy(row)
     return row
 
 

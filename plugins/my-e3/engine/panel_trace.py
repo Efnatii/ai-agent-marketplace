@@ -71,9 +71,17 @@ def observations(it, data, old, *, archived=False):
     refs, obj, modules = anchors(it)
     decisions = effective(it)
     reviews=defaultdict(list)
+    review_targets=defaultdict(set)
+    full=set()
     for change in it.get('reviews',[]):
+        previous=change.get('changed',[])+change.get('dependent',[])
+        names=set(change.get('affected_logic',[k[6:]for k in previous if k.startswith('logic.')]))
         for r in change.get('requirements',[]):
             reviews[r].append(change['id'])
+            if r in change.get('explicit_requirements',[]) or not names and not previous:
+                full.add(r)
+            else:
+                review_targets[r].update(names.intersection(refs.get(r,{}).get('logic',())))
     executed={k:{q['id']:q for q in data.get(k,[])} for k in ('properties','scenarios')}
     procedures={q['id']:q for q in data.get('audit_steps',[])}
     contracts=defaultdict(list)
@@ -147,6 +155,8 @@ def observations(it, data, old, *, archived=False):
                  links=links,modules=sorted(modules[key]),parts=sorted(parts[key]),
                  scope='по группе' if level=='group' else 'предметно' if direct or bound else labels[level],
                  active=active,archive=archived,amendment=change,review=reviews[key],outdated=stale,
+                 review_all=bool(key in full or stale or change.get('proposals')),
+                 review_signals=sorted(review_targets[key]),observed_count=len(observed)+sum(q.get('passed')is not None for q in bound),
                  tested=has,test_ok=passed,observations=len(observed)+sum(x.get('passed') is not None for x in bound) if has else 0,
                  direct=direct,contracts=[q['id'] for q in bound],diagnostics=[q['id'] for q in diagnostic],
                  warnings=[q['id'] for q in diagnostic if q['passed'] is not True],check=groups,
@@ -203,10 +213,13 @@ def assessment_index(proof, observations):
         unknown=[t['id'] for t in entry.get('direct',[]) if not t.get('observed') or t.get('passed') is None]
         linked=entry.get('test_ok') if live and not review else None
         # Never turn linked experiments or a diagnostic-only check into acceptance.
-        status=('past' if not live else 'review' if review else 'wrong' if failed or direct or linked is False else
+        # A pending owner review cannot hide a measured failure.
+        status=('past' if not live else 'wrong' if failed or direct or linked is False else 'review' if review else
                 'open' if pending or unknown else 'right' if cases else 'absent')
         warning=any(t.get('passed') is not True for t in diagnostic)
-        index[key]=dict(status=status,linked=linked,measured=entry.get('tested',False),
+        index[key]=dict(status=status,in_review=bool(review),review_ids=list(entry.get('review') or []),
+            observed=bool(entry.get('observed_count') or any(t.get('passed')is not None for t in cases)),
+            linked=linked,measured=entry.get('tested',False),
             named=len(cases),required=len(condition),diagnostic=len(diagnostic),
             audit_only=bool(cases and all(t['kind']=='audit'for t in cases)),
             alerts=[t['id']for t in diagnostic if t.get('passed')is not True],
@@ -231,7 +244,10 @@ def assessment(build,family,signal=None):
         named_rows=sum(bool(t['named'])and t['id']in active for t in items),
         audit_only=sum(t['audit_only'] and t['id']in active for t in items),
         required_rows=sum(bool(t['required'])and t['id']in active for t in items),
-        simultaneous_alerts=sum(t['concurrent']for t in items),accepted=0)
+        simultaneous_alerts=sum(t['concurrent']for t in items),
+        in_review=sum(t['in_review'] for t in items),conflicting_reviews=sum(t['in_review'] and t['status']=='wrong' for t in items),
+        distinct_conditions=len({t['experiment'] for t in named if t.get('experiment') and t['use']=='condition'}),
+        accepted=0)
     return items,count
 
 

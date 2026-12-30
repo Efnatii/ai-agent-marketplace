@@ -185,7 +185,7 @@ const statusKey={wrong:['×','Расхождение'],open:['?','Не хват�
 function statusNote(k){
  const r=M.assessment?.[k];if(!r)return '';
  const tone=r.status==='wrong'?'bad':r.status==='right'?'good':'alert';
- const more=[r.matched?.length?'Совпало '+r.matched.length:'',r.failed?.length?'Расхождений '+r.failed.length:'',r.open?.length?'Нет данных '+r.open.length:'',r.audit_only?'Только общая проверка':''].filter(Boolean);
+ const more=[r.in_review&&r.status!=='review'?'На пересмотре':'',r.matched?.length?'Совпало '+r.matched.length:'',r.failed?.length?'Расхождений '+r.failed.length:'',r.open?.length?'Нет данных '+r.open.length:'',r.audit_only?'Только общая проверка':''].filter(Boolean);
  return div(pill(statusKey[r.status][1],tone)+' '+sub(more.join(' · ')),'evrow')
 }
 function matrixBoard(applied){
@@ -206,7 +206,7 @@ function matrixBoard(applied){
  });
  const count=k=>rows.filter(r=>r.kind===k).length;
  const pick=opts.grade||'all',choose=(k,n)=>btn(n,'focusGrade',k,(pick===k?'on ':'')+k);
- const supplementary=[['concurrent','* Замечания диагностики'],['audit_only','○ Только общая проверка']];
+ const supplementary=[['in_review','↺ В очереди'],['concurrent','* Замечания диагностики'],['audit_only','○ Только общая проверка']];
  const controls=choose('all','Все · '+rows.length)+Object.entries(statusKey).filter(([k])=>count(k)).map(([k,v])=>choose(k,v.join(' ')+' · '+count(k))).join('')+
    supplementary.map(([key,label])=>{const n=rows.filter(o=>o.kind!=='past'&&o.info[key]).length;return n?choose(key,label+' · '+n):''}).join('');
  const active=rows.filter(r=>(pick==='all'||r.kind===pick||r.kind!=='past'&&supplementary.some(([k])=>pick===k&&r.info[k]))&&(!query||match(r.q)||match(r.list)));
@@ -214,10 +214,10 @@ function matrixBoard(applied){
  const summary=(q,kind,title)=>q.id+' · '+title+' · '+statusKey[kind][1];
  const cells=active.map(({q,kind,list,title,label,failed,pending,info})=>{
    const ok=list.filter(t=>t.passed===true).length;
-   const note=info.concurrent?'Есть отдельные замечания диагностики':info.audit_only?'Только общая проверка':'';
+   const note=[info.in_review&&kind!=='review'?'Основание пересматривается':'',info.concurrent?'Есть отдельные замечания диагностики':info.audit_only?'Только общая проверка':''].filter(Boolean).join(' · ');
    const hint=summary(q,kind,title)+' · Совпали '+ok+' · Расхождений '+failed.length+' · Нет данных '+pending.length+(note?' · '+note:'');
    const marker='<span class="gradeMark">'+esc(statusKey[kind][0])+'</span>';
-   const more=note?'<span class="extraGrade" title="'+esc(note)+'">'+(info.concurrent?'*':'○')+'</span>':'';
+   const more=note?'<span class="extraGrade" title="'+esc(note)+'">'+(info.in_review&&kind!=='review'?'↺':info.concurrent?'*':'○')+'</span>':'';
    return '<button '+a('basis',q.id)+'class="resultCell '+kind+'" title="'+esc(hint)+'" aria-label="'+esc(hint)+'">'+
       mono(q.id)+marker+'<span class="criterionName">'+esc(label||q.id)+more+'</span>'+
       counter(ok,'hit')+counter(failed.length,'miss')+counter(pending.length,'need')+counter(list.length,'total')+'</button>'

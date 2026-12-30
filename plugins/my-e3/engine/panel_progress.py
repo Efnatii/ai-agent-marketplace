@@ -137,7 +137,9 @@ def function_evidence(model,data,proof):
         fw=sorted(predecessors[n])
         deps=joins[n]
         seen=[i for i in deps if data['joins'][i]['demonstrated']]
-        referenced=[k for k in q['refs'] if proof[k]['active'] and proof[k]['level']!='review']
+        pending=[k for k in q['refs'] if proof[k]['level']=='review']
+        contextual=[k for k in pending if not proof[k].get('review_all',True) and n not in proof[k].get('review_signals',[])]
+        referenced=[k for k in q['refs'] if proof[k]['active'] and (k not in pending or k in contextual)]
         hidden=[k for k in q['refs'] if k not in referenced]
         reasons=[]
         if not local:reasons.append('local')
@@ -171,7 +173,9 @@ def function_evidence(model,data,proof):
         state='failed' if failures[n] or not local else 'observed' if model_ok else 'partial' if direct[n] else 'unobserved'
         address=model['owners']['logic.'+n][0]
         facts.append(dict(signal=n,module=address,title=q['title'],role=q['role'],kind=rule,critical=q.get('critical',False),
-             refs=q['refs'],stale_refs=hidden,inputs=fw,driving_inputs=sorted(roots[n]),outputs=successors[n],target=actuator,
+             refs=q['refs'],stale_refs=hidden,context_refs=contextual,current_refs=referenced,
+             basis_current=bool(referenced and not hidden),calculated=not set(reasons)-limits-{'basis'},
+             inputs=fw,driving_inputs=sorted(roots[n]),outputs=successors[n],target=actuator,
              local=local,truth_rows=sum(x['rows']for x in truth),state_proof=seq.get(n,{}).get('passed'),
              memory=memory.get(n,{}).get('has_pair'),requires_history=n in history,
              demanded=sorted(expected.get(n,{})),implicit_initial=initial,hardware=owners,path=bool(branch and branch['proof']),
@@ -187,7 +191,10 @@ def tally(items):
     return dict(total=len(items),local=sum(x['local']for x in items),direct=sum(bool(x['checks'])for x in items),
                 both=sum(len(x['checks'])==2 for x in items),
                 joins=sum(bool(x['joins']) and len(x['joins'])==len(x['demonstrated']) for x in items),
-                has_joins=sum(bool(x['joins'])for x in items),model_observed=sum(x['model_observed']for x in items),
+                has_joins=sum(bool(x['joins'])for x in items),calculated=sum(x['calculated']for x in items),
+                basis_current=sum(x['basis_current']for x in items),
+                execution_gaps=sum(bool(x['execution_open']) for x in items),
+                model_observed=sum(x['model_observed']for x in items),
                 conflicts=sum(x['state']=='failed' for x in items),approved=sum(x['approved']for x in items),
                 open=dict(sorted(Counter(s for x in items for s in x['reasons']).items())))
 

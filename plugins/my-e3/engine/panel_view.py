@@ -122,6 +122,7 @@ def drawing_stencils():
 def context(name,b):
     from .panel import engine_hash,state
     from .panel_trace import proof_for,assessment_index
+    from .panel_qualification import proof_status
     it=b['editor']['intent']
     _,ref,_,drift,_=state(name,b['revision'])
     registry=it.get('registry',it)
@@ -148,7 +149,7 @@ def context(name,b):
         source=registry['source'],source_receipt=registry.get('source_receipt'),
         modules=it.get('modules',[]),parents=it.get('parents',[]),
         settings=it.get('settings',{}),frozen=it.get('frozen'),embedded=it.get('embedded',False),
-        decisions=it.get('decisions',[]),reviews=it.get('reviews',[]),review_log=it.get('review_log',[]),
+        witnesses=proof_status(b),decisions=it.get('decisions',[]),reviews=it.get('reviews',[]),review_log=it.get('review_log',[]),
         contracts=it.get('contracts',[]),regions=it.get('regions',{}),stages=sorted(b['results']),
         view_sizes={k:len(v) if isinstance(v,(dict,list)) else int(bool(v)) for k,v in b['results'].items()},
         branch_keys={v['signal']:list(v.get('branches') or ['SET']) for v in b['results'].get('circuits',[])},

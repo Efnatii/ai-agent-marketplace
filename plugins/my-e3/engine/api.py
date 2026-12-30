@@ -40,6 +40,11 @@ def add(name,description,arguments=None,required=(),writes=False):
 
 add('doctor','Проверить версию MY E3, расчётные библиотеки и папку проектов. Установщик не запускается.')
 add('list','Найти локальные проекты в MY_E3_HOME.')
+add('cursor','Сравнить номер редакции и ключи этапов с прошлой сборкой без чтения расчётов. '
+    'Это указатель изменений. Для записи требуется inspect, для выдачи — verify.',
+    {**BASE,'since_build':INT,'known_fingerprint':STR},['name'])
+add('activity','Время операций текущего сеанса и причины отказов. Данные проектов и ответы не сохраняются.',
+    {**PAGE,'scope':enum('all','errors')})
 add('example','Пример входных данных. case=panel возвращает P0, модули, проверки и варианты одного щита.',
     {'case':enum(*EXAMPLES,'panel')})
 add('catalog','Модели питания, входов, нагрузок, датчиков, функций времени и карточки реле. С проектом доступны его назначения.',
@@ -115,6 +120,12 @@ add('report','Сохранить автономный HTML. revision откры�
 
 # P0 / modules / aggregate. There is intentionally no tool accepting a netlist.
 PIN=obj({'name':NAME,'revision':INT,'fingerprint':STR},('name','revision','fingerprint'))
+add('panel_qualification','Разделить проверку функции, цепочки, состояния оснований и исполнения. '
+    'verify_sources заново сверяет отпечатки отдельных протоколов владельца.',
+    {**BASE,'build_id':INT,'signal':STR,'verify_sources':BOOL,**PAGE},['name'])
+add('panel_changes','Показать суммарные отличия от редакции до первого открытого пересмотра. '
+    'ref выбирает основание, node — точный путь до потребителя. Подтверждение выполняет владелец отдельно.',
+    {**BASE,'revision':INT,'base_revision':INT,'ref':STR,'node':STR,**PAGE},['name'])
 add('panel_register','Зарегистрировать неизменяемые основания P0. Для .xlsx обязательна сверка листа в sources по layout (header, columns, titles).',
     dict(**BASE,source=MAP,records=LIST,criteria=dict(type='array',items=MAP,minItems=0),layout=MAP),('name','source','records','criteria'),True)
 PANEL_EDIT=dict(**EXTRA,impact=STR)
@@ -159,19 +170,39 @@ add('panel_fault','На исходной трассе сравнить отка�
     dict(**RUN,variant=STR,case=STR,at_ms=INDEX,part=STR,scope=enum('device','group','input'),
          fault=enum('hold','active','inactive'),signals=NAMES,**PAGE),
     ('name','case','at_ms','part','scope'))
-def validate(obj,s,depth=0):
+class RequestError(ValueError):
+    def __init__(self,path,reason):
+        self.path=path
+        super().__init__(path+' · '+str(reason))
+
+
+def validate(obj,s,depth=0,path='$'):
+    try:
+        _validate(obj,s,depth,path)
+    except RequestError:
+        raise
+    except (ValueError,TypeError) as exc:
+        raise RequestError(path,exc) from exc
+
+
+def _validate(obj,s,depth,path):
     ensure(depth<=20,'Слишком много вложений')
     kind=s['type']
     if kind=='object':
         ensure(type(obj)is dict,'Требуется объект')
         if 'properties' in s:
-            fields(obj,s.get('required',[]),s['properties'])
+            invalid=set(obj)-set(s['properties'])
+            missing=set(s.get('required',()))-set(obj)
+            if invalid or missing:
+                key=sorted(invalid or missing)[0]
+                raise RequestError(path+'.'+str(key)[:90],('Недопустимые поля ' if invalid else 'Обязательные поля ')+
+                                   ', '.join(sorted(invalid or missing))[:180])
             for k,v in obj.items():
-                validate(v,s['properties'][k],depth+1)
+                validate(v,s['properties'][k],depth+1,path+'.'+k)
     elif kind=='array':
         ensure(type(obj)is list and s.get('minItems',0)<=len(obj)<=s.get('maxItems',2000),'Неверное количество строк')
-        for v in obj:
-            validate(v,s['items'],depth+1)
+        for i,v in enumerate(obj):
+            validate(v,s['items'],depth+1,path+'['+str(i)+']')
     elif kind=='boolean':
         ensure(type(obj)is bool,'Укажите true или false')
     elif kind=='integer':
@@ -296,8 +327,22 @@ def interface_catalog():
 
 
 def call(tool,args):
-    ensure(isinstance(tool,str) and tool in TOOLS,'Нет такого инструмента MY E3')
-    validate(args,TOOLS[tool]['inputSchema'])
+    from .activity import track, overview, cursor
+    with track(tool if isinstance(tool,str) and tool in TOOLS else 'unknown',RequestError):
+        if not isinstance(tool,str) or tool not in TOOLS:raise RequestError('name','Нет такого инструмента MY E3')
+        validate(args,TOOLS[tool]['inputSchema'])
+        key=tool[6:]
+        if key=='activity':return overview(**args)
+        if key=='cursor':return cursor(**args)
+        if ('name' in args and (TOOLS[tool]['annotations']['readOnlyHint'] or key=='report')
+            and key not in ('status','verify')):
+            from .storage import snapshot
+            with snapshot(args['name']):
+                return _call(tool,args)
+        return _call(tool,args)
+
+
+def _call(tool,args):
     key=tool[6:]
     if key=='doctor':
         return diagnose()
