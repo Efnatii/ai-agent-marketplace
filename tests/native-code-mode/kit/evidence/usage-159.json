@@ -1,0 +1,95 @@
+{
+  "tool": "playwright",
+  "version": "1.62.1",
+  "expected": "1234",
+  "revision": "1259",
+  "exact": false,
+  "sizes": [
+    [
+      220,
+      120,
+      "42"
+    ],
+    [
+      320,
+      80,
+      "42"
+    ]
+  ],
+  "values": [
+    [
+      2
+    ],
+    [
+      "9",
+      "18"
+    ],
+    [
+      "18",
+      "9",
+      "18"
+    ]
+  ],
+  "same": true,
+  "versions": [
+    1,
+    2,
+    2
+  ],
+  "driver": "1b8bc7e5b30afbb9d1dd2918728c3244e6e3e762e5b376807e9cbda5060aa29d",
+  "host": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+  "inventory": "78cce2fb1c332a24860b5002876b133c21831b552ab3667d32a08264501607c8",
+  "engine": "native-fbd9b07d5eccd1a8",
+  "browserSha256": "3afe8d8c797bff8a5de8135086d3380504c6846c64ed61664289d4b0f1e373d1",
+  "views": [
+    {
+      "count": 2,
+      "rows": [
+        [
+          1,
+          "one.txt"
+        ],
+        [
+          2,
+          "two words.txt"
+        ]
+      ]
+    },
+    {
+      "count": 2,
+      "rows": [
+        [
+          1,
+          "one.txt"
+        ],
+        [
+          2,
+          "two words.txt"
+        ]
+      ]
+    },
+    {
+      "count": 3,
+      "rows": [
+        [
+          1,
+          "two words.txt"
+        ],
+        [
+          2,
+          "one.txt"
+        ],
+        [
+          3,
+          "two words.txt"
+        ]
+      ]
+    }
+  ],
+  "unchanged": true,
+  "fixture": true,
+  "inference": false,
+  "directShell": false,
+  "calls": 5,
+  "sandbox": "workspaceWrite"
+}
