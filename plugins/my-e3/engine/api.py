@@ -120,6 +120,16 @@ add('report','Сохранить автономный HTML. revision откры�
 
 # P0 / modules / aggregate. There is intentionally no tool accepting a netlist.
 PIN=obj({'name':NAME,'revision':INT,'fingerprint':STR},('name','revision','fingerprint'))
+add('panel_reconcile','Сопоставить строки независимой таблицы токов TSV и модели по режиму, семейству, сети, '
+    'профилю и току одного устройства. Обязательны SHA-256 и явное сопоставление колонок в A.',
+    {**RUN,'file':STR,'sha256':STR,'mapping':MAP,'limit':INT,'base_build':INT},('name','file','sha256','mapping'))
+add('panel_scope','Проверить все строки книги, включая не попавшие в выборку. plan проводит отбор без записи, '
+    'verify повторно читает исходники. ref включает дочерние пункты ведущего основания.',
+    {**BASE,'revision':INT,'scope':enum('all','selected','outside','transfer','check','omit','screen','mapped','unread'),
+     'plan':MAP,'query':STR,'ref':STR,'owner':STR,'verify':BOOL,**PAGE},['name'])
+add('panel_screen','Задать маршруты и роли требований, проверить приложение и привязать цитаты. '
+    'plan содержит extra, routing и policies. Перед записью просмотрите влияние через preview.',
+    {**EXTRA,'plan':MAP,'preview':BOOL,'impact':STR},('name','parent','impact','note','plan'),True)
 add('panel_qualification','Разделить проверку функции, цепочки, состояния оснований и исполнения. '
     'verify_sources заново сверяет отпечатки отдельных протоколов владельца.',
     {**BASE,'build_id':INT,'signal':STR,'verify_sources':BOOL,**PAGE},['name'])

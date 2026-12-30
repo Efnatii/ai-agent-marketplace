@@ -66,7 +66,28 @@ def _literal(cell, i, name):
     return '' if cell.value is None else str(cell.value)
 
 
-def _book(reg, layout):
+def _extra_literal(cell,i,name):
+    """Read the fixed caption of a computed internal link. Never run or follow it."""
+    if cell.data_type!='f':return _literal(cell,i,name)
+    from openpyxl.formula import Tokenizer
+    from openpyxl.formula.tokenizer import TokenizerError
+    try:items=[t for t in Tokenizer(cell.value).items if t.type!='WHITE-SPACE']
+    except TokenizerError:items=[]
+    if (len(items)>=5 and items[0].value.upper()=='HYPERLINK(' and items[-1].value==')'
+            and (items[-2].type,items[-2].subtype)==('OPERAND','TEXT')
+            and (items[-3].type,items[-3].subtype)==('SEP','ARG')):
+        depth=0
+        for t in items[1:-3]:
+            if t.subtype=='OPEN':depth+=1
+            if t.subtype=='CLOSE':depth-=1
+            if depth<0 or (depth==0 and t.type=='SEP'):break
+        else:
+            if depth==0:
+                return items[-2].value[1:-1].replace('""','"')
+    return _literal(cell,i,name)
+
+
+def _book(reg, layout, *, observe=None, extra=None):
     fields(layout, ('header', 'columns', 'titles'), ('criteria',))
     n = integer(layout['header'], 1, 10000)
     cols, titles = layout['columns'], layout['titles']
@@ -77,6 +98,16 @@ def _book(reg, layout):
         string(titles[k], 1000)
     ensure(len(set(cols.values())) == len(cols), 'Нельзя совмещать столбцы источника')
     ensure(layout.get('criteria','unverified') in ('unverified','verbatim'), 'Неизвестный способ проверки критериев')
+    extra=extra or {}
+    ensure(isinstance(extra,dict) and len(extra)<=32,'Слишком много дополнительных полей')
+    seen=set(cols.values())
+    for key,spec in extra.items():
+        string(key,60)
+        fields(spec,('column','title'))
+        number=integer(spec['column'],1,256)
+        string(spec['title'],400)
+        ensure(number not in seen and key not in set(cols)|{'row','id','reason','scope','groups'},'Поле повторяется')
+        seen.add(number)
     meta = reg['source']
     raw = _file(meta['file'], meta['sha256'], {'.xlsx'}, LIMIT)
     from openpyxl import load_workbook
@@ -92,10 +123,12 @@ def _book(reg, layout):
         sheet = book[meta['sheet']]
         # A stale dimension (common on third-party exporters) must not hide rows.
         sheet.reset_dimensions()
-        rows = sheet.iter_rows(min_row=n, max_row=100001, max_col=max(cols.values()))
+        rows = sheet.iter_rows(min_row=n, max_row=100001, max_col=max(seen))
         header = next(rows, ())
         ensure(header and all(header[j-1].value == titles[k] for k,j in cols.items()),
                'Заголовки или порядок столбцов книги изменены')
+        ensure(all(header[spec['column']-1].value==spec['title'] for spec in extra.values()),
+               'Заголовок дополнительного поля изменился')
         by_number = {r['row']:r for r in reg['records']}
         ensure(len(by_number) == len(reg['records']) and by_number and min(by_number) > n,
                'Проверьте номера исходных строк')
@@ -111,6 +144,16 @@ def _book(reg, layout):
             ensure(key, 'Пустой ID · строка '+str(i))
             ensure(key not in source_ids, 'Повтор ID в книге · строки '+str(source_ids.get(key))+' и '+str(i))
             source_ids[key] = i
+            if observe is not None:
+                obj={'row':i,'id':key}
+                unsupported=[]
+                for name,j in list(cols.items())+[(k,s['column']) for k,s in extra.items()]:
+                    if name=='id':continue
+                    try:obj[name]=(_extra_literal if name in extra else _literal)(row[j-1],i,name)
+                    except ValueError:
+                        # Keep an explicit gap. Do not execute formulas in unselected fields.
+                        unsupported.append(name)
+                observe(obj,by_number.get(i),unsupported)
             if i not in by_number:
                 continue
             item = by_number[i]
@@ -185,7 +228,11 @@ def recheck(name, revision=None, layout=None):
     ensure(layout, 'Нужны номера и заголовки исходных столбцов')
     result = check(reg, layout)
     ensure(not saved or result == saved, 'Источник и сохранённая проверка расходятся')
-    return dict(**tag, compared=True, pinned=bool(saved), receipt=digest(result), details=result)
+    from .panel_scope import references
+    attached=references(reg)
+    return dict(**tag, compared=True, pinned=bool(saved), receipt=digest(result), details=result,
+                reference_checks=attached,attachments_match=all(x['verified'] for x in attached) if attached else None,
+                transfer_verified=False)
 
 
 def attest(name, parent, note, impact, layout):

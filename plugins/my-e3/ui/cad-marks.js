@@ -85,7 +85,7 @@ const cadMarks=(()=>{
   inputs:{all:'link',through:'through',tap:'tap',in:'in',out:'out',outside:'ext',unknown:'gap',flags:'flags',withdrawal:'missingPath',rest:'list'},
   sources:{registry:'sheet',risks:'proof',tasks:'list',evidence:'trial',parents:'tree'},
   alarms:{issues:'flags',danger:'alarm',audit:'list'},balance:{phase:'pole',paths:'bus',loads:'watt',options:'phases'},
-  catalogue:{matrix:'proof',criteria:'sheet',basis:'sheet',scope:'diff',tests:'trial',other:'list'},
+  catalogue:{matrix:'proof',routes:'list',roles:'proof',experiments:'trial',criteria:'sheet',basis:'sheet',scope:'diff',tests:'trial',other:'list'},
   journal:{decisions:'edits',reviews:'note',modules:'model'},branch:{plot:'tree',list:'list'},
   schedule:{diagram:'wave',bounds:'bounds',order:'order',fit:'width',devices:'onDelay',starts:'trigger',candidates:'timer',ports:'reset',guards:'low',pulses:'pulse',matrix:'table',windows:'width'},
   operation:{base:'base',all:'diff'},joins:{all:'link',gaps:'gap',paired:'check',coupled:'order',candidate:'trial',history:'memory'},

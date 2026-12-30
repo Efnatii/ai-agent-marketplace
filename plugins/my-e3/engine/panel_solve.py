@@ -330,6 +330,24 @@ def finish(it,m,results,totals,proof):
         totals['evidence']=coverage(proof)
         outcome(m,results,totals,proof)
         if totals['release']['decision']=='model_only':totals['release']['decision']='open'
+    from .panel_scope import evaluate as evaluate_scope
+    observed=results['requirement_groups']=evaluate_scope(it,m,results,proof)
+    totals['contracts'].update(distinct=len(observed['experiments']),
+                               distinct_required=sum(x['required'] for x in observed['experiments']))
+    if 'screening' in it:
+        from .common import digest,ensure
+        ensure(it['screening']['receipt']==digest(it['registry'].get('source_receipt')),
+               'Изменились поля источника. Повторите отбор')
+        block=[q['id']for q in observed['policies'] if q['blocking']]
+        totals['screening']=dict(it['screening']['summary'],blocked=block,families=len(observed['families']))
+        if block:
+            totals['passed']=False
+            totals['release'].update(model_tests_passed=False,decision='failed' if any(
+                q['blocking'] and q['passed'] is False for q in observed['policies']) or
+                totals['release']['decision']=='failed' else 'open')
+        elif totals['release']['decision']=='model_only' and any(not r['selected'] and r['action']!='omit'
+                  for r in it['screening']['rows']):
+            totals['release']['decision']='open'
     from .panel_compare import operation,measured
     from .panel_retries import plans
     totals['measurements']=measured(dict(results=results))

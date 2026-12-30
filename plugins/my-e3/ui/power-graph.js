@@ -27,11 +27,14 @@ function powerSymbol(d,x,y,flip=false,preview=false){
    transfer:preview?['g755_co_neutral',7]:null}[k];
  const [sign,span,flat]=item||[];
  let s='';
- if(sign&&syms[sign]?.draw?.length)s=glyph(sign,0,0,16/span,flat,'var(--ink)');
+ if(sign&&(syms?.[sign]||M.stencils?.[sign])?.draw?.length)s=glyph(sign,0,0,16/span,flat,'var(--ink)');
  else if(preview&&k==='protective')s=schemaInk.figure('protective',0,0,.8);
  else if(['neutral','protective','return'].includes(k))s=ln(-16,0,16,0,k==='protective'?'wire earthLine':'wire');
  else if(['rcd','stabilizer','storage'].includes(k))s=schemaInk.figure(k,0,0);
- return s?'<g data-sign="'+esc(sign||k)+'" transform="translate('+x+' '+y+') scale('+(flip?-1:1)+' 1)">'+s+'</g>':''
+ if(k==='breaker'||k==='contactor'||k==='rcd')schemaInk.validate(k,s);
+ const probe=k==='rcd'?(D.network?.devices||[]).find(t=>t.kind==='rcd_sensor'&&!t.integrated&&t.source===d.id):null;
+ const attrs=k==='rcd'?' data-rcd="'+esc(d.id)+'" data-sensor="'+esc(probe?.id||'')+'"':'';
+ return s?'<g data-sign="'+esc(sign||k)+'" data-device="'+esc(d.id||'')+'"'+attrs+' transform="translate('+x+' '+y+') scale('+(flip?-1:1)+' 1)">'+s+'</g>':''
 }
 function powerRoutes(list=dutyList()){
  const map=new Map(by(D.network.arcs||[],'service'));
@@ -109,7 +112,9 @@ function networkOverview(list){
    (existsTab('parts')?cadButton('Силовые аппараты','powerParts','','parts'):''));
  if(target.detached)return sheet(table(['Назначение','Связанный узел','Основание'],target.detached.map(({d})=>
     tr([str(d.title),str(DUTY[d.service]?.title||d.service),str(d.reference)],'route',d.id))),'Отдельного пути между полюсами нет.');
- const {left,right,bridge}=target,two=!!right,mid=664,w=mid*2;
+ const {left,right,bridge}=target,two=!!right;
+ const longest=Math.max(1,...target.refs.filter(x=>x!==bridge).map(x=>x.route.length));
+ const mid=664+(two?70*Math.max(0,longest-2):35*Math.max(0,longest-6)),w=mid*2;
  const maxRows=Math.max(left.items.length,right?.items.length||0);
  function stage(row){
    const route=[],seen=new Set(),effects=(D.network.actions||[]).filter(e=>e.service===row.d.id&&e.kind==='conversion');
@@ -150,7 +155,7 @@ function networkOverview(list){
    const joints=new Set(junctionYs(ids,bridge?yTop:null,[railStart]));
    if(joints.has(yTop))art+=dot(x,yTop,3.4,'var(--accent)');
    b.items.forEach((row,i)=>{
-     const y=ids[i],tip=x+side*(two?397:929),cx=x+side*68,d=row.d;
+     const y=ids[i],tip=x+side*(two?mid-267:w-399),cx=x+side*68,d=row.d;
      const startArc=row.route[0]||row.forks.find(e=>e.kind==='breaker')||row.first;
      const q=devices[startArc.device],symbol=powerSymbol(q,cx,y,west);
      const u=tip-side*10;
@@ -158,7 +163,9 @@ function networkOverview(list){
      const rating=[d.phase,d.amps!=null?d.amps+' А':'',d.trip!=null&&d.trip!==d.amps?'Ir '+d.trip+' А':''].filter(Boolean).join('   ');
      const sensor=D.network.devices.find(t=>t.kind==='rcd_sensor'&&t.integrated&&t.source===q?.id);
      const block=symbol||rect(cx-23,y-12,46,24,'unit',1)+txt(cx,y+4,clipped(q?.role||q?.kind||tag,5),'caption');
-     const title=clipped(d.title,two?34:86);
+     const series=row.route[0]===startArc?row.route.slice(1):[];
+     const room=Math.max(9,Math.floor((Math.abs(tip-cx)-63-70*series.length)/8.5));
+     const title=clipped(d.title,Math.min(room,two?32:82));
      const profile=deviceKind[q?.kind]||q?.kind;
      if(conversions.has(d.id)){
        const {effect,route}=conversions.get(d.id),cv=devices[effect.start],m=cx+118*(spans-1)+166;
@@ -211,8 +218,16 @@ function networkOverview(list){
          return
        }
      }
+     let exit=cx+side*(symbol?16:23),chain='';
+     for(const [j,edge]of series.entries()){
+       const unit=devices[edge.device],xx=cx+side*(j+1)*70;
+       const sign=powerSymbol(unit,xx,y,west);
+       chain+=ln(exit,y,xx-side*16,y)+'<g><title>'+esc([unit.label,unit.rcd].filter(Boolean).join(' · '))+'</title>'+
+        (sign||rect(xx-16,y-10,32,20,'unit'))+txt(xx,y-16,unit.rcd||clipped(deviceKind[unit.kind]||unit.kind,8),'caption')+'</g>';
+       exit=xx+side*16
+     }
      art+=mark(row,rect(Math.min(x,tip),y-28,Math.abs(tip-x),56,'hotzone')+
-       (joints.has(y)?dot(x,y,3.4,'var(--accent)'):'')+ln(x,y,cx-side*(symbol?16:23),y)+block+ln(cx+side*(symbol?16:23),y,tip,y)+
+       (joints.has(y)?dot(x,y,3.4,'var(--accent)'):'')+ln(x,y,cx-side*(symbol?16:23),y)+block+chain+ln(exit,y,tip,y)+
        tri(tip,y,west?180:0)+txt(cx,y-16,tag,'tech')+
        (sensor?'<g data-sensor="'+esc(sensor.id)+'"><title>'+esc(sensor.label+' · '+sensor.rcd)+'</title>'+
         ln(cx,y+1,cx,y+8,'cadMech')+schemaInk.figure('rcd_sensor',cx,y+16,.86)+'</g>':'')+

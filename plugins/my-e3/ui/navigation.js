@@ -16,7 +16,7 @@ const workTitles={
 };
 const latestView=new Map(),latestGroup=new Map();
 const routeOwner=(id,m)=>{
- if(id==='catalogue')return id+':'+({criteria:'matrix',scope:'basis',other:'tests'}[m]||m||'matrix');
+ if(id==='catalogue')return id+':'+({criteria:'matrix',scope:'basis',routes:'basis',roles:'matrix',experiments:'tests',other:'tests'}[m]||m||'matrix');
  return id==='parts'?id+':'+(m||'bodies'):id
 };
 function groupRows(){
@@ -54,7 +54,9 @@ function workModes(id){
  case 'catalogue':{
   const applied=D.contract_results||M.contracts||[],refs=new Set(M.criteria.map(c=>c.id));
   const n=refs.size?applied.filter(x=>!refs.has(x.ref)).length:0;
-  return [...(refs.size&&hasSection('contract_results')?[['matrix','Результаты']]:[]),['criteria','Исходный текст · '+M.criteria.length],['basis',M.source.edition||'Основания'],['scope','Сверка'],['tests','Все проверки · '+applied.length],...(n?[['other','По другим основаниям · '+n]]:[])]
+  return [...(refs.size&&hasSection('contract_results')?[['matrix','Результаты']]:[]),['criteria','Исходный текст · '+M.criteria.length],['basis',M.source.edition||'Основания'],['scope','Сверка'],
+    ...(M.screening?[['routes','Вся книга'],['roles','Роли требований']]:[]),
+    ['tests','Все проверки · '+applied.length],...(hasSection('requirement_groups')?[['experiments','Без повторов']]:[]),...(n?[['other','По другим основаниям · '+n]]:[])]
  }
  case 'journal':return [['decisions','Решения · '+M.decisions.length],['reviews','Согласования'],['modules','Состав']];
  case 'branch':return [['plot','Дерево'],['list','Все решения']];

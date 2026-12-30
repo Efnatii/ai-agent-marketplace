@@ -47,7 +47,7 @@ function installEvidence(){
  register('progress',progressBoard,'functions','module_progress history_cost history_columns history_groups history_outputs history_clique interventions inline_terms circuits');
  register('joins',joinsBoard,'joins');
  register('ownership',failureBoard,'shared_owners','failure_cases failure_coverage input_demand control_summary operator_assemblies operator_parts mountings');
- register('catalogue',criteriaBoard,'','contract_results');
+ register('catalogue',criteriaBoard,'','contract_results requirement_groups');
  register('journal',journalBoard);
  if(hasSection('interface_roles')){
    const prev=tabs.findIndex(x=>x[0]==='inputs');
@@ -133,7 +133,7 @@ function openBasis(k){
  const origin=sub([q?.source||M.source.edition,q?.row?'Строка '+q.row:null,q?.locator].filter(Boolean).join(' · '));
  side(k,quotation+statusNote(k)+firstCheck(tests)+
    (td.length?table(['Проверка','Итог'],td,'criterionEvidence'):'')+
-   split('Источник',origin)+(p.stage?div(sub('Связь с моделью · '+p.stage),'evrow'):'')+
+   split('Источник',origin)+requirementMap.supplements(k)+(p.stage?div(sub('Связь с моделью · '+p.stage),'evrow'):'')+
    (p.source_checked?pill('Источник сверен при импорте','info'):pill('Запись проекта'))+
    (p.amendment?.text?split('Текущая редакция',div(emphasis(p.amendment.text,tests.map(x=>x.quote)),'excerpt')):'')+
    (p.amendment?.notes||[]).map(z=>split(z.scope,div(esc(z.text),'excerpt'))).join('')+
@@ -204,6 +204,9 @@ function criteriaBoard(){
  const other=M.criteria.length?applied.filter(x=>!criterionIDs.has(x.ref)):[],tests=mode==='other'?other:applied;
  setbar(modeBar()+spacer+inp('Основание, цитата, ID'));
  if(mode==='scope')return scopeBoard();
+ if(mode==='routes')return requirementMap.routes();
+ if(mode==='roles')return requirementMap.conditions();
+ if(mode==='experiments')return requirementMap.experiments();
  if(mode==='matrix')return matrixBoard(applied);
  if(opts.criterionLink){
    const list=(mode==='tests'||mode==='other')?tests:mode==='criteria'?M.criteria:M.records;
@@ -595,6 +598,8 @@ function faultInfo(k){
  side(k,s+split('Основания',references(x.refs))+raw(x,'Принадлежность'))
 }
 function evidenceAction(t,k){
+ if(t==='scopeDetail'){requirementMap.detail(k);return true}
+ if(t==='policyDetail'){requirementMap.policy(k);return true}
  if(t==='clauseTime'){
   const c=restoreMeasurement(k);
   if(!c){$('status').textContent='Событие отсутствует в этом варианте.';return true}

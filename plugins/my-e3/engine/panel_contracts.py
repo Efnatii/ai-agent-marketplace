@@ -328,12 +328,8 @@ def measure(q,model,data):
         from .panel_branch import feed,differential
         return (feed if kind=='feed_origin' else differential)(q,model,data)
     if kind=='no_passives':
-        # The compiler represents branching by connectivity. Nodes are not extra physical devices.
-        members=data['network']['devices']+data.get('repeaters',[])+data.get('receivers',[])
-        unwanted={'terminal','terminal_block','junction','distribution_box','connector','junction_box','splice'}
-        bad=[r.get('id',r.get('signal')) for r in members if any(r.get(k) in unwanted for k in ('kind','class','role'))]
-        return (not bad if members else None),dict(unwanted=bad,devices=len(data['network']['devices']),
-                                                 control=len(members)-len(data['network']['devices']))
+        from .panel_functional import verify
+        return verify(data)
     if kind=='usage':
         from .panel_boundary import criterion
         return criterion(q,data)

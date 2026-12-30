@@ -3,7 +3,7 @@
 const schemaInk=(()=>{
  const pen='var(--ink)',accent='var(--accent)',muted='var(--muted)',hot='var(--safe)';
  const stencil=k=>syms?.[k]||M?.stencils?.[k];
- const {figure,glyph,tri,trace}=cadInk(stencil,esc,txt);
+ const {figure,glyph,tri,trace,validate}=cadInk(stencil,esc,txt);
  function branch(q){
    if(!q)return null;
    const d=q.kind||q.strategy||q.role;
@@ -52,6 +52,8 @@ const schemaInk=(()=>{
    const act=operator(c);
    const col=live?hot:pen,tag=reference?'rest':on?'closed':'open';
    let body=glyph(k,x,y,half/7,false,col,draw);
+   const idle=c.mechanical||c.kind;
+   validate(idle==='nc'?'closed':'open',body);
    if(!reference&&on&&!nc){
      // The straight blade would otherwise disappear into a live conductor.
      body+='<path d="M'+(x-3*half/7)+' '+y+'h'+(5*half/7)+'" fill="none" stroke="'+col+
@@ -111,7 +113,7 @@ const schemaInk=(()=>{
  function port(key){
    return key==='TRIGGER'?'trigger':key==='RESET'?'reset':'signal'
  }
- return {glyph,tri,figure,branch,signal,duty,domain,swatch,contact,changeover,stencil,operator,port,boundary,supply,unit}
+ return {glyph,tri,figure,validate,branch,signal,duty,domain,swatch,contact,changeover,stencil,operator,port,boundary,supply,unit}
 })();
 
 function contactSample(c,actual){

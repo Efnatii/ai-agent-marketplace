@@ -307,6 +307,12 @@ def panel_read(name,section,build_id=None,offset=0,limit=100,field=None,paged=Fa
     if type(x)==list:return dict(out,total=len(x),items=x[offset:offset+min(limit,1000)])
     return dict(out,data=x)
 def route(key,args):
+    if key=='panel_reconcile':
+        from .panel_material import compare as compare_rows
+        return compare_rows(**args)
+    if key in ('panel_scope','panel_screen'):
+        from .panel_scope import table,pin as pin_scope
+        return (table if key=='panel_scope' else pin_scope)(**args)
     if key=='panel_qualification':
         from .panel_qualification import qualify
         from .panel_reader import select

@@ -26,6 +26,17 @@ const cadInk=(stencil,esc,label)=>{
  function trace(d,c=pen,w=1.7){
    return '<path fill="none" stroke="'+c+'" stroke-width="'+w+'" d="'+d+'"/>';
  }
+ // Check the emitted glyph family, independently of article resolution or energized state.
+ function validate(role,svg){
+   const keys={open:['g755_no'],closed:['g755_nc'],changeover:['g755_co'],
+     onDelay:['g756_slow_on'],offDelay:['g756_slow_off'],rcd:['g755_switch','g767_q_diff'],
+     breaker:['breaker'],rcd_sensor:['g767_diff'],contactor:['g755_contactor_no']};
+   if(!Object.hasOwn(keys,role))return svg;
+   const got=[...svg.matchAll(/data-glyph="([^"]+)"/g)].map(v=>v[1]);
+   if(!keys[role].every(k=>got.includes(k))||got.some(k=>!keys[role].includes(k)))
+     throw Error('УГО · '+role+' · ожидается '+keys[role].join(' + ')+', получено '+(got.join(' + ')||'—'));
+   return svg
+ }
  function figure(k,x,y,s=1,c=pen){
    if(!k)return '';
    let z='';
@@ -47,7 +58,7 @@ const cadInk=(stencil,esc,label)=>{
      const id=k==='button'?'g721_move_manual5_dashed':'g721_move_manual8_dashed';
      z=art(id,1.3,false,0,-13);
    }else if(k==='release')z=art('g721_move_manual13_dashed',1.55,true,-15,0);
-   else if(k==='rcd')z=art('g755_switch',2.25)+art('g767_q_delta',3.6,true,8,8);
+   else if(k==='rcd')z=art('g755_switch',2.25)+art('g767_q_diff',3.6,true,8,8);
    else if(k==='stabilizer')z=art('g737_converter',4/3,true)+art('g721_sign_ac',.9,true,-3.5,-3.5)+art('g721_sign_ac',.9,true,3.5,3.5);
    else if(k==='storage')z=art('g721_sign_dc_alt',2.55,true,0,0)+trace('M-12 0a12 12 0 1 0 24 0a12 12 0 1 0 -24 0M-16 0h4M12 0h4',c);
    else if(k==='pulse'||k==='memory'){
@@ -79,7 +90,8 @@ const cadInk=(stencil,esc,label)=>{
         label(0,4,k==='and'?'&':k==='or'?'≥1':'1','signText')+
         (k==='not'?'<circle cx="13" cy="0" r="3" stroke="'+c+'" stroke-width="1.5" fill="var(--paper, var(--canvas))"/>':'')
    }
+   validate(k,z);
    return z?at(x,y,s,z,'data-role-sign="'+esc(k)+'"'):''
  }
- return {figure,glyph,tri,trace}
+ return {figure,glyph,tri,trace,validate}
 };

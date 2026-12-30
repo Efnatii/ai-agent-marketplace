@@ -20,6 +20,17 @@ test('A matching article may name several roles and forms',()=>{
   assert.deepEqual([...spec({category:'drive'},{},[],{}).marks],[...spec({category:'motor_drive'},{},[],{}).marks]);
   assert.equal(spec({category:'unknown'},{},[],{}).origin,'missing');
 });
+
+test('Switch, protection and timer polarity are checked against the rendered stencil',()=>{
+  const make=vm.runInContext(src('cad-ink')+'\ncadInk',env);
+  const ink=make(()=>({draw:[['C',0,0,1]]}),v=>v);
+  const validate=(role,actual)=>ink.validate(role,ink.figure(actual,10,20));
+  for(const [role,inverse] of [['onDelay','offDelay'],['open','closed'],['rcd','breaker']]){
+    assert.ok(validate(role,role));
+    assert.throws(()=>validate(role,inverse),/УГО/);
+  }
+  assert.throws(()=>ink.validate('rcd','<g data-glyph="g755_switch"/>'),/УГО/);
+});
 test('Two signals may be off or on simultaneously. A filter cannot command either',()=>{
   assert.equal(cad.matches('opposite',{level:0,opposite:0}),false);
   assert.equal(cad.matches('idle',{level:0,opposite:0}),true);

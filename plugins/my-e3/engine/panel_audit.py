@@ -205,8 +205,11 @@ def diagnostics(m,g):
     keep('LOAD_BANK','Рабочие режимы при ограничении задания по источнику','sized_electrical',
         [r for r in g['sized_electrical'] if r['family'] in base and r['allowed'] and not r.get('spare',False)],
         'Сравнение с неизменными уставками',risk='Есть режимы выше допустимого тока. Непрерывная работа в них не подтверждена.')
+    from .panel_functional import verify as functional_scope
+    state,scope=functional_scope(g)
     keep('NO_TERMINALS','Граница электрического графа без монтажных посредников','network',
-         [v['kind']not in ('terminal','junction','terminal_block','distribution_box') for v in dev])
+         [state],risk='Неизвестный тип остаётся на разборе. Размыкатели и датчики сохранены.')
+    results['NO_TERMINALS']['examined']=scope
     keep('NO_EXTRAS','Граница управления климатом и внешним ИБП','external',
          [q['kind'] not in ('plc','external_control','ups_internal') and q['service']in d for q in dev],extra=not any(q['receiver']in('DIRECT_HVAC','AIR_DENY','DIRECT_FIRE')for q in g['actions']))
     keep('CLIMATE_BOUND','Защита и условия подключения климата','sized_peaks',
