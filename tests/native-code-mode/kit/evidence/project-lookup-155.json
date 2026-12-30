@@ -1,0 +1,189 @@
+{
+  "inventory": "42812ac72889d54d94020b0deeb8a2bbbda0e57e990699161f15271f3bce8420",
+  "baseline": "ca23384226ecbb8d1ffbada3c76d08fdb78cf1d925d8c31534a99340a3e41ede",
+  "package": "bpy",
+  "version": "5.3.1",
+  "metadata": "4a87bcb45f0f647eb13e277cf458a4efb3fbc6f87970f430eabbd38bd7235a91",
+  "python": "2d8d20ef6e119ce9f129aaa63f81d7249b0853576e186725d93ca78614cd5f19",
+  "queries": [
+    "Найти установленный Python пакет bpy для headless Blender Cycles, версию пакета и интерпретатор проекта",
+    "Найти установленный Python пакет bpy, версию пакета и интерпретатор проекта",
+    "Найти установленный Python пакет bpy для фонового рендеринга Blender Cycles, версию пакета и интерпретатор проекта",
+    "Подбери Python проекта с уже установленным bpy, ставить второй экземпляр нельзя",
+    "Установлен ли bpy в окружении проекта",
+    "Покажи версию интерпретатора проекта",
+    "Как передать проект и среду Python?"
+  ],
+  "before": {
+    "answers": [
+      {
+        "name": null,
+        "version": null,
+        "language": null,
+        "field": "project",
+        "action": null,
+        "project": false,
+        "proposal": false,
+        "same": false
+      },
+      {
+        "name": null,
+        "version": null,
+        "language": null,
+        "field": "project",
+        "action": null,
+        "project": false,
+        "proposal": false,
+        "same": false
+      },
+      {
+        "name": null,
+        "version": null,
+        "language": null,
+        "field": "project",
+        "action": null,
+        "project": false,
+        "proposal": false,
+        "same": false
+      },
+      {
+        "name": null,
+        "version": null,
+        "language": null,
+        "field": "project",
+        "action": null,
+        "project": false,
+        "proposal": false,
+        "same": false
+      },
+      {
+        "name": null,
+        "version": null,
+        "language": null,
+        "field": "project",
+        "action": null,
+        "project": false,
+        "proposal": false,
+        "same": false
+      },
+      {
+        "name": null,
+        "version": null,
+        "language": null,
+        "field": "project",
+        "action": null,
+        "project": false,
+        "proposal": false,
+        "same": false
+      },
+      {
+        "name": null,
+        "version": null,
+        "language": null,
+        "field": "project",
+        "action": null,
+        "project": false,
+        "proposal": false,
+        "same": false
+      },
+      {
+        "name": null,
+        "version": null,
+        "language": null,
+        "field": "project",
+        "action": null,
+        "project": false,
+        "proposal": false,
+        "same": false
+      }
+    ],
+    "release": "1.0.54",
+    "launcher": "fa9d686fadc039c67fef3c6960c096630cbf70f9fa849a888b910260fae06af6"
+  },
+  "after": {
+    "answers": [
+      {
+        "name": "bpy",
+        "version": "5.3.1",
+        "language": "python",
+        "field": null,
+        "action": "library",
+        "project": true,
+        "proposal": false,
+        "same": true
+      },
+      {
+        "name": "bpy",
+        "version": "5.3.1",
+        "language": "python",
+        "field": null,
+        "action": "library",
+        "project": true,
+        "proposal": false,
+        "same": true
+      },
+      {
+        "name": "bpy",
+        "version": "5.3.1",
+        "language": "python",
+        "field": null,
+        "action": "library",
+        "project": true,
+        "proposal": false,
+        "same": true
+      },
+      {
+        "name": "bpy",
+        "version": "5.3.1",
+        "language": "python",
+        "field": null,
+        "action": "library",
+        "project": true,
+        "proposal": false,
+        "same": true
+      },
+      {
+        "name": "bpy",
+        "version": "5.3.1",
+        "language": "python",
+        "field": null,
+        "action": "library",
+        "project": true,
+        "proposal": false,
+        "same": true
+      },
+      {
+        "name": null,
+        "version": null,
+        "language": null,
+        "field": "project",
+        "action": null,
+        "project": false,
+        "proposal": false,
+        "same": false
+      },
+      {
+        "name": null,
+        "version": null,
+        "language": null,
+        "field": "project",
+        "action": null,
+        "project": false,
+        "proposal": false,
+        "same": false
+      },
+      {
+        "name": "bpy",
+        "version": "5.3.1",
+        "language": "python",
+        "field": null,
+        "action": "library",
+        "project": true,
+        "proposal": false,
+        "same": true
+      }
+    ],
+    "release": "1.0.55",
+    "launcher": "255488b651ddd80b27c4570220b34e6f4c8253c7e29deb42c1fadccbe0e14252"
+  }
+}

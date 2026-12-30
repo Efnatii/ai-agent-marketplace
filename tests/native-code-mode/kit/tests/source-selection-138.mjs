@@ -55,10 +55,14 @@ test('Смешанный пакет сначала проверяет библи
 });
 test('Явный запрос среды сохраняется для встроенного действия',async()=>{
  let n=0;
- const v=await ask({query:builtin,project:true},'raw',async a=>{
-    n++;return {root:a.cwd,environments:[],matches:[null]};
+ const v=await ask({query:builtin,project:true},'raw',async(a,request)=>{
+    n++;
+    assert.equal(request.root,a.cwd);
+    assert.deepEqual(request.queries,[],'a built-in action requires the environment only');
+    return {root:a.cwd,environments:[],matches:request.queries.map(()=>null)};
  });
  assert.equal(n,1);
+ assert.equal(v.structuredContent.selection.op,'table.check');
  assert.equal(v.structuredContent.project.root,context.auth.cwd);
 });
 test('В управляемом профиле нет автоматического просмотра',async()=>{
