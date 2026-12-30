@@ -88,8 +88,9 @@ function responseView(controls){
  for(const row of seq){
    const names0=row.parents,labels=names0.length?names0:[row.signal===q.input?'Сдвинуто событие':'Источник не выделен'];
    const level=Math.max(60,labels.length*19+16),mid=y+level/2;
-   let part=rect(24,y+1,1110,level-2,'node',1)+txt(40,mid-3,clipped(row.signal,29),'tech','start')+
-     txt(40,mid+15,clipped(names[row.signal]?.title||'',33),'caption','start');
+   let part=rect(24,y+1,1110,level-2,'hotzone',0)+ln(24,y+level-1,1134,y+level-1,'thin')+
+     schemaInk.figure(schemaInk.signal(row.signal),43,mid,.95)+txt(70,mid-3,clipped(row.signal,26),'tech','start')+
+     txt(70,mid+15,clipped(names[row.signal]?.title||'',30),'caption','start');
    for(let n=0;n<labels.length;n++)part+=txt(301,mid+4+(n-(labels.length-1)/2)*19,clipped(labels[n],36),row.single?'tech':'warn','start',13);
    part+=txt(655,mid+4,ms(row.ms),'small')+txt(761,mid+5,row.base,row.base?'blue':'tech')+
      txt(842,mid+5,row.trial,row.trial?'blue':'tech')+txt(934,mid+(row.wave?-4:4),row.event||row.wave?clipped(row.target,22):'—',row.event||row.wave?'tech':'caption','start');

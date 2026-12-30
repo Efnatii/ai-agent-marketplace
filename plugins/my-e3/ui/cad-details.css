@@ -30,6 +30,26 @@ nav#nav::-webkit-scrollbar,#bar::-webkit-scrollbar,#viewList::-webkit-scrollbar,
 #bar .cadAction[data-a="states"]{color:var(--safe)}
 #field .cadBus{stroke:var(--accent)}
 #field .cadReturn{stroke:var(--muted)}
+.roleSwatch{display:inline-block;vertical-align:middle;flex:none;margin:-6px 6px -6px 0;overflow:visible}
+.contactSample text{font:600 12px var(--mono);fill:var(--ink)}
+.stockSign{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;min-width:85px}
+.stockSign svg.sample{height:39px}
+.stockSketch{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:9px;margin:6px 0 18px}
+.stockSketch button{border:0;border-bottom:1px solid var(--snap);border-radius:0;display:block;min-width:0;height:auto;line-height:1.3;white-space:normal;overflow-wrap:anywhere;padding:5px 4px 8px;background:transparent;font-size:12px}
+.stockSketch button:hover,.stockSketch button:focus-visible{background:var(--soft);color:var(--accent)}
+.stockSketch svg.sample{height:68px;max-width:100%}
+.roleSwatch text,#field .signText{font:600 13px var(--mono);text-anchor:middle;fill:var(--ink)}
+#field text.netID{font:600 12px var(--mono);fill:var(--accent)}
+#field text.copper{font:600 12px var(--mono);fill:var(--safe)}
+#field .inkLink{fill:none;stroke:var(--muted);stroke-width:1.3;stroke-dasharray:5 4}
+#field .inkLink.on{stroke:var(--safe)}
+#field .inkPort{stroke:var(--accent);stroke-width:2.3;fill:none}
+#field .inkOp{fill:var(--paper);stroke:var(--ink);stroke-width:1.55}
+#field .inkRelay{stroke:var(--muted);stroke-width:1.3;stroke-dasharray:9 4 2 4;fill:none}
+#field .inkFocus{stroke:var(--accent);stroke-width:3;fill:none}
+#field .inkFault{stroke:var(--hot);fill:none;stroke-width:1.6}
+#field text.inkTag{font:600 11px var(--mono);fill:var(--muted)}
+#field text.inkCode{font:600 12px var(--mono)}
 #field .cadOrange{fill:var(--hot)}
 #field .cadViolet{fill:var(--violet)}
 #field .cadMech{stroke:var(--violet);fill:none;stroke-width:1.55;stroke-dasharray:10 5}

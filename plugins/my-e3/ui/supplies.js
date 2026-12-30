@@ -233,7 +233,8 @@ function withdrawalView(options){
  s+=txt(38,64,'Одинаковая история      ·      разные команды','title','start')+
     txt(wide-35,34,'Неразличимы    '+x.incompatible+' пар','tech','end')+
     txt(wide-35,64,'Наборов входов    '+x.sets+(x.distinct!=null?'    ·    Ситуаций    '+x.distinct:''),'caption','end');
- const label=(v,a,b)=>txt(a,b,clipped(v,17),'tech')+txt(a,b+19,clipped(x.hidden[v].join(' · '),19),'caption');
+ const label=(v,a,b)=>schemaInk.figure(schemaInk.signal(v),a,b-22,.8,'var(--accent)')+
+     txt(a,b+2,clipped(v,17),'tech')+txt(a,b+19,clipped(x.hidden[v].join(' · '),19),'caption');
  cols.forEach((v,j)=>s+=label(v,l+w*(j+.5),128));
  for(const [i,first] of rows.entries()){
     let y=157+i*76;

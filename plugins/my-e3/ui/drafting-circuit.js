@@ -14,7 +14,7 @@ function draftCircuitSize(tree,pins){
  if(tree.type==='a'){
   const c=tree.wire;
   const w=Math.max(72,draftTextWidth(c.drive)+22,pins?contactWidth(c):0);
-  return {...tree,w,h:pins?76:49}
+  return {...tree,w,h:(pins?76:49)+(schemaInk.operator(c)?24:0)}
  }
  const children=tree.children.map(x=>draftCircuitSize(x,pins)),series=tree.type==='s';
  const sum=k=>children.reduce((a,t)=>a+t[k],0);
@@ -50,17 +50,14 @@ function draftBranch(t,x,y,state,pins){
  }
  const c=t.wire,mid=x+t.w/2,contactState=drawContact(c,state),closed=contactState.closed;
  const nc=(c.mechanical||c.kind)==='nc';
- const sign=nc?'g755_nc':'g755_no';
- const original=opts.normalSigns&&syms[sign]?.draw?.length;
- const line=original?glyph(sign,mid,y,18/7,false,t.live?'var(--safe)':'var(--ink)'):
-     closed?pathWire(mid-18,y,mid+18,y,t.live):ln(mid-18,y,mid+17,y-12,'wire dead');
- const pointPair=original?'':displayPivot(mid-18,y,t.live)+displayPivot(mid+18,y,t.live);
- const caption=txt(mid,y-17,c.drive,'tech'+(t.live?' hotText':''));
+ const line=schemaInk.contact(c,mid,y,18,closed,t.live,sel.control!=='BUS'&&opts.normalSigns);
+ const lift=schemaInk.operator(c)?32:15;
+ const caption=txt(mid,y-lift,c.drive,'tech'+(t.live?' hotText':''));
  const pinText=pins?txt(mid,y+21,contactLabel(c),c.pins?.length===2?'small':'small warn')+txt(mid,y+37,c.owner,'small'):'';
  const under=pathWire(x,y,mid-18,y,t.live)+pathWire(mid+18,y,x+t.w,y,t.live);
  const exact=c.pins?.length===2?'':' · Выводы не назначены';
  const hint=[c.owner,c.drive,contactLabel(c),nc?'НЗ':'НО',closed?'В кадре замкнут':'В кадре разомкнут',c.left+' → '+c.right].join(' · ')+exact;
- return group('contact',rect(x+2,y-30,t.w-4,pins?73:51,'hotzone',0)+under+line+pointPair+caption+pinText,c.id,hint)
+ return group('contact',rect(x+2,y-lift-14,t.w-4,lift+(pins?57:34),'hotzone',0)+under+line+caption+pinText,c.id,hint)
 }
 function bankLayout(ids,width){
  const columns=Math.max(1,Math.floor((width-40)/Math.max(132,...ids.map(id=>draftTextWidth(id,'12px')+68))));
@@ -101,7 +98,7 @@ function draftCommand(q,routes,state,frame,v,source){
  const single=routes.length===1,memory=mem[q.signal],rec=names[q.signal]||{};
  const withCoils=drivers.length&&syms?.coil;
  const labelOf=key=>single&&Object.keys(q.branches||{SET:1}).length===1?q.signal:pathLabels[key];
- const blockW=Math.max(154,...routes.map(r=>draftTextWidth(labelOf(r.key))+61));
+ const blockW=Math.max(178,...routes.map(r=>Math.max(draftTextWidth(labelOf(r.key))+98,draftTextWidth(r.target,'12px')+53)));
  const margin=Math.max(40,Math.ceil(draftTextWidth(q.source,'12px')/2)+18);
  const width=Math.max(1080,...routes.map(r=>r.shape.w+margin+blockW+139),draftTextWidth(q.signal)+draftTextWidth(v.title,'600 16px',false)+450);
  const bank=bankLayout(drivers,width);
@@ -110,7 +107,8 @@ function draftCommand(q,routes,state,frame,v,source){
  const trail=memory?.ms!=null?(memory.kind==='hold'?'Удержание ':'Задержка ')+num(memory.ms)+' мс':'';
  const title=String(v.title||rec.title||q.signal);
  const serial=draftTextWidth(q.signal)+55;
- let s=group('function',txt(21,26,q.signal,'zone','start')+txt(serial,26,title,'title','start'),q.signal,title);
+ let s=group('function',schemaInk.figure(schemaInk.signal(q.signal),37,21,1.1,'var(--accent)')+
+    txt(67,26,q.signal,'zone','start')+txt(serial+46,26,title,'title','start'),q.signal,title);
  const value=state[q.signal];
  s+=txt(width-20,26,'Выход = '+(value??'—'),'zone '+(value===1?'g':''),'end');
  const frameLabel=(opts.normalSigns?'Исходные УГО   ·   ':'')+'Кадр '+frame.seq+'  ·  '+frame.scenario+'  ·  '+num(frame.t)+' мс';
@@ -134,11 +132,12 @@ function draftCommand(q,routes,state,frame,v,source){
    s+=pathWire(margin,y,first,y,active)+draftBranch(shape,first,y,state,opts.showPins)+pathWire(last,y,output,y,active);
    const stateText=q.supply_unassigned?'?':active?'1':'0';
    const note=q.supply_unassigned?'Только логическое условие':!source?'Нет питания':active?'Путь замкнут':'Путь разомкнут';
-   const inner=rect(output,y-20,blockW,40,active?'receiver lit':'receiver',0)+
-      ln(width-68,y-20,width-68,y+20,'portLine')+
-      txt(output+10,y+5,labelOf(key),'tech','start')+
-      txt(width-48,y+5,stateText,'tech '+(active?'g':''))+
-      txt(width-28,y+39,target,'small','end');
+   const sign=Object.keys(q.branches||{SET:1}).length===1?schemaInk.signal(q.signal):schemaInk.port(key);
+   const inner=rect(output,y-25,blockW,55,'hotzone',0)+
+      schemaInk.figure(sign,output+16,y,1,active?'var(--safe)':'var(--ink)')+
+      txt(output+48,y-2,labelOf(key),'tech '+(active?'g':''),'start')+
+      txt(width-32,y-2,stateText,'tech '+(active?'g':''),'end')+
+      txt(output+48,y+17,target,'small','start');
    s+=group(single?'function':'switch',inner,single?q.signal:key,note+' · '+target+(single?'':' · Открыть ветвь'));
    cursor+=h+gap
  }
@@ -158,7 +157,7 @@ function draftCommand(q,routes,state,frame,v,source){
  const lower=m&&draftTextWidth(m,'12px',false)<width-reserve-60?m:'';
  s+=txt(22,foot+24,lower,'caption','start');
  if(warn)s+=txt(width-22,foot+24,warn,'small warn','end');
- const status='Контактов '+contactsInView.length+' · '+(q.supply_unassigned?'Питание не назначено.':'Цифра у ветви показывает сквозной путь. Выход команды учитывает выдержку и сброс.');
+ const status='Контактов '+contactsInView.length+' · '+(q.supply_unassigned?'Питание не назначено.':memory?'У ветви — состояние пути. Вверху — выход с учётом времени и сброса.':q.signal+' = '+(value??'—'));
  draw(width,foot+40,s,status);
  linkSchematicParts();
  viewLegend([['energised','Путь замкнут'],['inactive','Вне пути'],...(q.supply_unassigned?[['incomplete','Нет источника']]:[])])

@@ -58,7 +58,7 @@ function operatorBoard(kind,bar){
    'Полный состав выбранных кнопок. Перед заказом сверить с ранее учтёнными позициями.')
  }
  const x=list.find(x=>x.signal===opts.op)||list[0],kit=x.kit,slots=x.slots||[],sel=x.selection||{},id=x.signal;
- setbar(bar+spacer+combo('op',list.map(v=>[v.signal,v.signal+' · '+v.title]),id,'Орган управления')+btn('Подбор','operatorDetail',id));
+ setbar(bar+spacer+combo('op',list.map(v=>[v.signal,v.signal+' · '+v.title]),id,'Орган управления')+cadButton('Подбор','operatorDetail',id,'decision'));
  if(!x.matched){
   return sheet(heading(x.title)+note(x.reason,true)+format({'Вход':id,'Нужно':capText(sel.need),'Проверено':num(sel.considered),'Подходит':num(sel.feasible)})+
     references(x.refs),'Состав не назначен. Нажмите «Подбор» для разбора причин.')
@@ -78,7 +78,8 @@ function operatorBoard(kind,bar){
  for(const g of grp){
   const center=y+(g.positions.length-1)*h/2;
   bb.push(center);
-  body+=group('operatorDetail',rect(326,y-30,blockW,h*g.positions.length-14,'unit')+
+  body+=group('operatorDetail',rect(326,y-30,blockW,h*g.positions.length-14,'hotzone')+
+    ln(326,y-24,326,y+h*g.positions.length-48,'inkPort')+
     txt(344,center-5,first?'Место '+g.slot+'   ·   '+(g.positions.length>1?'Две группы':g.positions[0]>3?'Второй ряд':'Первый ряд'):'Группа '+g.slot,'caption','start')+
     txt(344,center+16,lim(g.article||kit.code,30),'tech','start'),id,g.article);
   g.positions.forEach(num=>{
@@ -86,20 +87,22 @@ function operatorBoard(kind,bar){
       marks=z.pins?.filter(Boolean),kind=z.kind,type=contactType(kind),key='contact_'+kind,
       name=pickup?'Повторитель':use?.targets?.join(' · ')||'Свободен',
       secondary=pickup?(use.feeds?.length||0)+' кат.  ·  '+(use.source||''):use?.source||'',
-      sign=syms[key]?glyph(key,719,y,2.75):kind==='co'&&syms.g2749_t2_neutral_changeover?glyph('g2749_t2_neutral_changeover',728,y,2.1,true):'';
+      sign=kind==='co'?schemaInk.changeover(727,y+5,3.2,false,true,false):
+        ['no','nc'].includes(kind)?glyph(kind==='no'?'g755_no':'g755_nc',727,y,3.2):syms[key]?glyph(key,727,y,2.75):'';
    const pins=marks?.join(' – ')||'Выводы уточнить';
    let s=rect(632,y-34,471,68,'hotzone')+txt(650,y+3,type,'tech','start')+sign+
     txt(719,y+25,pins,marks?'small':'small warn')+
     txt(852,y-3,lim(name,28),use?'tech':'caption','start')+txt(852,y+18,lim(secondary,30),'caption','start');
-   if(use)s+=edge(790,y,837,y,'wire','var(--ink)');
+   if(use)s+=edge(761,y,837,y,'inkLink','var(--muted)');
    body+=group(pickup?'chooseCascade':'operatorDetail',s,id,[type,pins,name,secondary].join(' · '));y+=h
   })
  }
- body+=ln(257,mid,287,mid)+ln(287,bb[0],287,bb.at(-1));
- for(const c of bb)body+=ln(287,c,326,c);
- let left=rect(21,mid-58,236,116,'unit here')+txt(139,mid-23,lim(head.article||kit.code,26),'tech');
- if(first)left+=txt(139,mid+1,'+','caption')+txt(139,mid+27,kit.bom[1]?.article,'tech');
- else left+=caption(139,mid+13,lim(head.title,47),23);
+ body+=ln(257,mid,287,mid,'inkRelay')+ln(287,Math.min(mid,bb[0]),287,Math.max(mid,bb.at(-1)),'inkRelay');
+ for(const c of bb)body+=ln(287,c,326,c,'inkRelay');
+ let left=rect(21,mid-65,236,137,'hotzone')+schemaInk.figure(schemaInk.signal(id),139,mid-24,1.9,'var(--accent)')+
+    txt(139,mid+15,lim(head.article||kit.code,26),'tech');
+ if(first)left+=txt(139,mid+37,kit.bom[1]?.article,'small');
+ else left+=caption(139,mid+42,lim(head.title,47),23);
  body+=group('operatorDetail',left,id,head.title)+ln(21,hh-53,w-21,hh-53,'thin')+
   txt(21,hh-21,x.terminals?'Номера по компоновке':'Номера требуют уточнения','warn','start')+
   txt(w-21,hh-21,'Исполнение и нагрузка контактов требуют проверки','caption','end');
@@ -134,7 +137,7 @@ function operatorCascade(bar){
  const x=candidates.find(v=>v.signal===opts.op)||candidates[0],mechanism=D.operator_assemblies?.find(v=>v.signal===x.signal);
  const coilsBy=dict(D.coils),b=dict(D.bodies),targets=new Map();
  setbar(bar+spacer+combo('op',candidates.map(v=>[v.signal,v.signal+' · '+v.title]),x.signal,'Исходный сигнал')+
-    (mechanism?btn('Кнопка','chooseOperator',x.signal):''));
+    (mechanism?cadButton('Орган управления','chooseOperator',x.signal,'ownership'):''));
  const uses=x.uses,feeds=uses.flatMap(v=>v.feeds||[]),direct=uses.filter(q=>!q.feeds?.length).length;
  for(const item of D.group_usage){
   if(!feeds.includes(item.owner))continue;
@@ -153,12 +156,15 @@ function operatorCascade(bar){
  for(const [x0,title]of [[23,'ПЕРВИЧНЫЙ КОНТАКТ'],[371,'ПОВТОРИТЕЛЬ'],[738,'ГРУППА'],[953,'ПОЛУЧАТЕЛЬ']])s+=txt(x0,112,title,'zone','start');
  const mark=(v,x,y)=>{
   const key='contact_'+v.kind,marks=v.assigned?uniq(v.pins.flat().filter(Boolean)).join(' / '):'—';
-  return txt(x,y-4,contactType(v.kind),'tech','start')+(syms[key]?glyph(key,x+64,y-6,2.4):'')+
+  const ugo=v.kind==='co'?schemaInk.changeover(x+64,y,2.5,false,true,false):
+    ['no','nc'].includes(v.kind)?glyph(v.kind==='no'?'g755_no':'g755_nc',x+64,y-5,2.7):syms[key]?glyph(key,x+64,y-6,2.4):'';
+  return txt(x,y-4,contactType(v.kind),'tech','start')+ugo+
    txt(x+64,y+17,short(marks,21),'small')
  };
  const dest=(v,at)=>{
-  const body=rect(929,at-26,338,52,'hotzone')+txt(950,at-3,short(v.targets.join(' · '),35),'tech','start')+
-      txt(950,at+16,short(v.source,36),'caption','start');
+  const body=rect(929,at-26,338,52,'hotzone')+schemaInk.figure(v.targets.length===1?schemaInk.signal(v.targets[0]):'signal',954,at,.97)+
+      txt(984,at-3,short(v.targets.join(' · '),32),'tech','start')+
+      txt(984,at+16,short(v.source,33),'caption','start');
   return group(v.targets.length===1?'showFn':'cascadeDetail',body,v.targets.length===1?v.targets[0]:v.owner,v.targets.join(' · '))
  };
  for(const u of uses.slice().sort((a,b)=>Number(!!b.feeds)-Number(!!a.feeds)||a.group-b.group)){
@@ -166,17 +172,16 @@ function operatorCascade(bar){
    if(u.feeds?.length){
     for(const id of u.feeds){
      const c=coilsBy[id],g=targets.get(id)||[],center=y+(g.length-1)*stride/2;
-     const box=rect(352,center-35,278,70,'unit here')+glyph('coil',393,center,2.6)+
-       txt(432,center-15,short(id,20),'tech','start')+
-       txt(432,center+4,short((c?.invert?'Инверсия · ':'')+(c?.supply||''),26),'caption','start')+
-       txt(432,center+22,pctx(g.length,b[id]?.capacity)+' гр.','small','start');
+     const box=rect(352,center-36,278,72,'hotzone')+glyph('g756_coil',393,center,2.6)+
+       txt(431,center-11,short(id,25),'tech','start')+
+       txt(431,center+19,short((c?.invert?'Инверсия · ':'')+(c?.supply||'')+' · '+pctx(g.length,b[id]?.capacity)+' гр.',31),'caption','start');
      s+=group('cascadeDetail',box,id,b[id]?.article||id);
      locations.push(center);
-     s+=line(630,center,689,center)+line(689,y,689,y+Math.max(g.length-1,0)*stride);
+     s+=ln(414,center,689,center,'inkRelay')+ln(689,Math.min(center,y-8),689,Math.max(center,y+Math.max(g.length-1,0)*stride-8),'inkRelay');
      for(const row of g){
-      s+=line(689,y,725,y)+tri(725,y,0,'var(--violet)')+
+      s+=ln(689,y-8,735,y-8,'inkRelay')+
        group('cascadeDetail',rect(729,y-26,160,52,'hotzone')+mark(row,746,y),id,row.contacts.join(' · '))+
-       edge(871,y,927,y)+dest(row,y);y+=stride
+       edge(841,y-4,927,y-4,'inkLink','var(--muted)')+dest(row,y);y+=stride
      }
      y+=g.length<2?37:13
     }
@@ -189,7 +194,7 @@ function operatorCascade(bar){
     s+=line(242,focus,295,focus)+line(295,locations[0],295,locations.at(-1));
     for(const c of locations)s+=line(295,c,352,c)+tri(352,c,0,'var(--violet)')
    }
-   const head=rect(20,focus-32,222,64)+mark(u,36,focus)+txt(228,focus+2,short(u.source,9),'small','end');
+   const head=rect(20,focus-32,222,64,'hotzone')+mark(u,36,focus)+txt(228,focus+2,short(u.source,9),'small','end');
    s+=group(mechanism?'operatorDetail':'capacity',head,x.signal,u.owner);
    s+=ln(border,y-39,w-border,y-39,'thin');
  }

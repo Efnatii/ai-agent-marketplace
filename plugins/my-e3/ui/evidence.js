@@ -21,7 +21,7 @@ function legacySections(view){
  power:'actions ac_plan ac_poles ac_paths ac_review',control:'wire_contacts bodies coils circuits frames frame_signals cell_plan input_map',logic:'coverage joins properties cell_proof',
   trace:'bench scenarios timer_inputs timer_port_events',state:'bench scenarios frames frame_signals circuits',clock:'measured_windows pulse_boundary time_checks time_matrix timer_choices',
  current:'outlet_limits sized_cases sized_limits sized_meta sized_summary sized_electrical sized_recovery',
- decision:'allocation circuits sized_alternatives sized_phase_meta switches wire_choices',battery:'backup_traces battery battery_selection bench recharge reserve_options sized_dispatch_permit',
+ decision:'allocation circuits sized_alternatives sized_phase_meta switches wire_choices wire_contacts frames frame_signals bodies coils',battery:'backup_traces battery battery_selection bench recharge reserve_options sized_dispatch_permit',
   parts:'allocation bodies coil_power observed_power wire_contacts supply_map coils frames frame_signals',physical:'ac_boundaries cables ct_budget earth grading insulated protections residual_test short_limit voltage_limits',
  inputs:'external',sources:'obligations audit_steps',alarms:'audit_steps battery_selection external grading known_hazards outlet_limits short_limit sized_cases sized_meta sized_recovery sized_summary voltage_limits'
  };
@@ -293,31 +293,38 @@ function branchBoard(){
    const related=connected.filter(x=>x.stage===kind),active=kind===current.stage;
    trunkPath('M255 '+cy+'H'+bar+'V'+y+'H'+stepX,active);
    const stage=active?current:related[0],selected=stage.branches.find(x=>['selected','current'].includes(x.status));
-   const many=related.length>1&&!active,explain=many?'Решений  '+related.length+'   ·   Ветвей  '+related.reduce((n,q)=>n+q.branches.length,0):stage.key;
+   const many=related.length>1&&!active,explain=many?related.length+' реш. · '+related.reduce((n,q)=>n+q.branches.length,0)+' ветв.':stage.key;
    const subtitle=many?'Выбрать решение':selected?selected.name:'Вариант не выбран';
+   const timing=({hold:'pulse',ton:'onDelay',tof:'offDelay',edge:'trigger',latch:'memory',qualify:'memory'})[names[pick]?.behavior]||'pulse';
+   const root=M.drawing_terms?.[pick]?.expr,op=Array.isArray(root)?({'&':'and','|':'or','!':'not'})[root[0]]:'signal';
+   const stageSign=({formula:op,conductors:'open',time:timing,power:schemaInk.duty(pick),
+     hardware:'coil',supply:schemaInk.domain(names[pick]?.domain),phase:'ac',topology:'signal'})[kind];
    const box=rect(stepX-3,y-36,stepEnd-stepX+6,72,'hotzone',0)+
-     (active?rect(stepX,y-34,stepEnd-stepX,68,'selectedStep',0):'');
-   views+=group('limb',box+tip(stepX,y,active)+txt(stepX+15,y-13,stageName[kind]||kind,active?'title blue':'title','start')+
-    txt(stepX+15,y+7,clipped(explain,30),'tech','start')+txt(stepX+15,y+25,clipped(subtitle,33),'caption','start'),stage.id,stage.key+' · '+subtitle);
+     schemaInk.figure(stageSign||'signal',stepX+32,y,1.1,active?'var(--accent)':'var(--ink)')+
+     (active?ln(stepEnd-2,y-30,stepEnd-2,y+30,'inkFocus'):'');
+   views+=group('limb',box+tip(stepX,y,active)+txt(stepX+63,y-13,stageName[kind]||kind,active?'title blue':'title','start')+
+    txt(stepX+63,y+7,clipped(explain,24),'tech','start')+txt(stepX+63,y+25,clipped(subtitle,30),'caption','start'),stage.id,stage.key+' · '+subtitle);
    if(!active)return;
    shown.forEach((item,j)=>{
      const sy=leafAt(j),yes=item.status==='selected'||item.status==='current';
      trunkPath('M'+stepEnd+' '+y+'H'+trunk+'V'+sy+'H'+leaf,yes);
      const descr=branchDetail(item),[status,colour]=branchOutcome(item);
-     const title=clipped(item.name,Math.max(18,Math.floor((end-leaf-52-draftTextWidth(status,'13px',false))/8.3)));
+     const title=clipped(item.name,Math.max(12,Math.floor((end-leaf-88-draftTextWidth(status,'13px',false))/8.3)));
      const second=descr||titleReason(item.reason),third=descr?titleReason(item.reason):stage.scope||'';
      const block=rect(leaf,sy-35,end-leaf+4,71,'hotzone',0)+tip(leaf,sy,yes)+
-       txt(leaf+15,sy-13,title,yes?'tech blue':'tech','start')+txt(end,sy-13,status,colour,'end')+
-       txt(leaf+15,sy+7,clipped(second,62),yes?'blue':'caption','start')+
-       txt(leaf+15,sy+25,clipped(third,64),item.input_check==='conflict'?'r':'caption','start')+
+       schemaInk.figure(stageSign||'signal',leaf+31,sy,1,yes?'var(--accent)':'var(--muted)')+
+       txt(leaf+60,sy-13,title,yes?'tech blue':'tech','start')+txt(end,sy-13,status,colour,'end')+
+       txt(leaf+60,sy+7,clipped(second,56),yes?'blue':'caption','start')+
+       txt(leaf+60,sy+25,clipped(third,57),item.input_check==='conflict'?'r':'caption','start')+
        (j+1<shown.length?ln(leaf+15,sy+40,end,sy+40,'thin'):'');
      views+=group('branchInfo',block,item.i,item.name+' · '+item.reason)
    })
  });
  const baseName=names[pick]?.title||DUTY[pick]?.title||M.name;
- const source=rect(rootX-2,cy-49,234,98,'hotzone',0)+txt(rootX,cy-23,clipped(pick||current.key,26),'tech blue','start')+
-   txt(rootX,cy+1,clipped(baseName,31),'caption','start')+
-   txt(rootX,cy+26,'Решений  '+connected.length+'   ·   Ветвей  '+connected.reduce((a,b)=>a+b.branches.length,0),'small','start')+tip(255,cy,true);
+ const source=rect(rootX-2,cy-68,234,132,'hotzone',0)+schemaInk.figure(schemaInk.signal(pick),rootX+24,cy-37,1.32,'var(--accent)')+
+   txt(rootX+55,cy-33,clipped(pick||current.key,19),'tech blue','start')+
+   txt(rootX,cy+5,clipped(baseName,31),'caption','start')+
+   txt(rootX,cy+28,'Решений  '+connected.length+'   ·   Ветвей  '+connected.reduce((a,b)=>a+b.branches.length,0),'small','start')+tip(255,cy,true);
  s+=wires+highlight+views+group(D.logic[pick]?'showFn':DUTY[pick]?'duty':'branchRoot',source,pick,baseName);
  draw(end+24,H,s,'Выберите этап. Затем выберите ветвь, чтобы увидеть причину решения.');
  viewLegend([['selected','Выбранный путь'],['inactive','Другие ветви']])

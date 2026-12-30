@@ -15,7 +15,7 @@ function memoryBoard(){
       ['Опыты',scope.cases],['Расхождения',scope.errors]]);
     return sheet(head+page(list.filter(x=>match([x.signal,x.coils,x.supply,names[x.signal]?.title])),
       ['Функция','Действие','Питание','Уставка','Катушки','Вкл.','Выкл.','Сверка'],
-      a=>tr([mono(a.signal),str(names[a.signal]?.title),mono(a.supply),a.ms?ms(a.ms):str('—'),num(a.coils.length),
+      a=>tr([schemaInk.swatch(schemaInk.signal(a.signal))+mono(a.signal),str(names[a.signal]?.title),mono(a.supply),a.ms?ms(a.ms):str('—'),num(a.coils.length),
         num((a.edges.pickup||0)+(a.edges.delayed||0)),num((a.edges.cancel||0)+(a.edges.expired||0)+(a.edges.loss||0)+(a.edges.release||0)),
         a.passed===false?pill(num(a.errors),'bad'):a.passed==null?pill('Нет опыта','alert'):
           a.levels.length===2?pill('Совпало','good'):pill('Один уровень','alert')],'memPath',a.signal))+note(scope.scope),
@@ -46,7 +46,7 @@ function memoryBoard(){
   if(q.trigger)labels.push(['Вход взвода',q.trigger,5]);
   labels.push(['По истории',memoryMode[q.kind]||q.kind,6],['В модели',q.output,7]);
   if(q.coils.length)labels.push(['Катушки',q.coils.length===1?q.coils[0]:'В работе / '+q.coils.length,8]);
-  const col=Math.max(113,Math.min(181,720/changes.length)),left=245,right=left+col*changes.length;
+  const col=Math.max(113,Math.min(181,720/changes.length)),left=290,right=left+col*changes.length;
   const w=Math.max(840,right+32),y=i=>146+i*51+(labels[i][2]>=6?20:0);
   const h=y(labels.length-1)+101;
   let s=txt(20,28,q.signal,'zone','start')+txt(20,53,clipped(names[q.signal]?.title,50),'title','start')+
@@ -56,7 +56,10 @@ function memoryBoard(){
   labels.forEach(([label,name,key],i)=>{
     const at=y(i);
     if(key===6)s+=ln(20,at-37,w-20,at-37,'thin');
-    s+=txt(20,at-4,label,key===6?'zone':'','start')+txt(20,at+14,clipped(name,29),'small','start')
+    const tag=({2:schemaInk.signal(q.supply),3:'signal',4:'reset',5:'trigger',6:({ton:'onDelay',tof:'offDelay',hold:'pulse',edge:'trigger'})[q.kind]||'memory',
+       7:schemaInk.signal(q.signal),8:'coil'})[key];
+    s+=schemaInk.figure(tag,39,at,.95,key===6?'var(--accent)':'var(--ink)')+
+       txt(69,at-4,label,key===6?'zone':'','start')+txt(69,at+14,clipped(name,27),'small','start')
   });
   changes.forEach((r,j)=>{
     const [t,frame,pwr,set,rst,trg,calc,actual,active,why]=r,mis=calc!==actual||active!==q.coils.length*calc;
@@ -64,13 +67,18 @@ function memoryBoard(){
     let p=rect(x+1,80,col-2,h-121,'hotzone')+txt(mid,99,num(t),'tech');
     labels.forEach(([, ,key],i)=>{
       const at=y(i),on=!!r[key],bad=key>=6&&mis;
-      p+=rect(x+4,at-20,col-8,40,bad?'failure':on?(key>=6?'block':'here'):'unit',2);
-      p+=txt(mid,at+5,key===8?r[key]+' / '+q.coils.length:r[key],bad?'tech r':on?'tech':'small');
+      const coord=y=>at+(y?-12:12);
+      if(bad)p+=rect(x+3,at-22,col-6,44,'failure',1);
+      if(key!==8){
+        const prev=j?!!changes[j-1][key]:on;
+        p+=path('M'+x+' '+coord(prev)+'V'+coord(on)+'H'+(x+col),'wire '+(on?'live':'dead'));
+      }else p+=schemaInk.figure('coil',mid-32,at,.84,on?'var(--safe)':'var(--muted)');
+      p+=txt(key===8?mid+7:mid,at+(key===8?5:on?8:-1),key===8?r[key]+' / '+q.coils.length:r[key],bad?'tech r':on?'tech g':'small');
     });
     p+=txt(mid,h-46,memoryReasons[why]||('№ '+frame),mis?'small r':'caption');
     s+=group('memPoint',p,String(j),event.case+' · '+ms(t)+' · кадр '+frame)
   });
-  s+=txt(20,h-10,'Шаги событий  ·  время в заголовках','caption','start')+
+  s+=txt(20,h-10,'Шаг по событиям. Время указано над столбцом.','caption','start')+
     txt(w-20,h-10,event.failed?'Расхождений  '+event.failed:'Состояния совпали',event.failed?'tech r':'tech g','end');
   draw(w,h,s,'По истории питания и контактов · столбец открывает момент, ветви и катушки');
   if(opts.memFocus!=null){

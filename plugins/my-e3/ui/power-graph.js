@@ -19,16 +19,18 @@ function dutyList(){
    key(a).localeCompare(key(b),'ru',{numeric:true})||a.id.localeCompare(b.id))
 }
 function powerSymbol(d,x,y,flip=false,preview=false){
- const k=d?.kind;
- let item={breaker:['breaker',8],fuse:['fuse',8],contactor:['g755_contactor_no',7],switch:['g755_switch',7],
+ const k=d?.role==='ISOLATOR'?'isolator':d?.kind;
+ let item={breaker:['breaker',8],fuse:['fuse',8],contactor:['g755_contactor_no',7],switch:['g755_switch',7],isolator:['g755_isolator',7],
    diode:['g730_diode',8,true],acdc:['g737_convert_rectifier',12,true],isolation:['g723_fig1',17],
    current_sensor:['g723_ct_i',12],limiter:d?.ohm!=null?['resistor',8,true]:null,
-   shunt:['g755_no',7],regulated:['g737_convert_dc',12,true],
+   shunt:['g755_no',7],rcd_sensor:['g767_diff',5,true],regulated:['g737_convert_dc',12,true],
    transfer:preview?['g755_co_neutral',7]:null}[k];
  const [sign,span,flat]=item||[];
  let s='';
  if(sign&&syms[sign]?.draw?.length)s=glyph(sign,0,0,16/span,flat,'var(--ink)');
+ else if(preview&&k==='protective')s=schemaInk.figure('protective',0,0,.8);
  else if(['neutral','protective','return'].includes(k))s=ln(-16,0,16,0,k==='protective'?'wire earthLine':'wire');
+ else if(['rcd','stabilizer','storage'].includes(k))s=schemaInk.figure(k,0,0);
  return s?'<g data-sign="'+esc(sign||k)+'" transform="translate('+x+' '+y+') scale('+(flip?-1:1)+' 1)">'+s+'</g>':''
 }
 function powerRoutes(list=dutyList()){
@@ -63,7 +65,7 @@ function power(){
  if(sel.power==='part')return routeView();
  const count=new Map(by(D.network.arcs||[],'service').map(([k,rows])=>[k,rows.length]));
  return sheet(page(list.filter(x=>match(x)),['Марка','Назначение','Узел','Фаза','Напряжение','Полюса','In / Ir, А','Участки'],q=>
-   tr([mono(q.tag||q.id),str(q.title),str(q.zone),str(q.phase),str(q.domain),str(q.poles),str(q.amps)+(q.trip!=null?' / '+q.trip:''),val(count.get(q.id)||0,0)],'route',q.id)),list.length+' назначений · '+D.network.devices.length+' элементов · '+D.network.arcs.length+' участков')
+   tr([schemaInk.swatch(schemaInk.duty(q.id))+mono(q.tag||q.id),str(q.title),str(q.zone),str(q.phase),str(q.domain),str(q.poles),str(q.amps)+(q.trip!=null?' / '+q.trip:''),val(count.get(q.id)||0,0)],'route',q.id)),list.length+' назначений · '+D.network.devices.length+' элементов · '+D.network.arcs.length+' участков')
 }
 function boardPlanes(rows){
  const entries=rows.filter(x=>x.d.class==='entry'&&x.end&&x.end!==x.root&&x.route.length);
@@ -154,6 +156,7 @@ function networkOverview(list){
      const u=tip-side*10;
      const tag=d.tag||d.id;
      const rating=[d.phase,d.amps!=null?d.amps+' А':'',d.trip!=null&&d.trip!==d.amps?'Ir '+d.trip+' А':''].filter(Boolean).join('   ');
+     const sensor=D.network.devices.find(t=>t.kind==='rcd_sensor'&&t.integrated&&t.source===q?.id);
      const block=symbol||rect(cx-23,y-12,46,24,'unit',1)+txt(cx,y+4,clipped(q?.role||q?.kind||tag,5),'caption');
      const title=clipped(d.title,two?34:86);
      const profile=deviceKind[q?.kind]||q?.kind;
@@ -211,6 +214,8 @@ function networkOverview(list){
      art+=mark(row,rect(Math.min(x,tip),y-28,Math.abs(tip-x),56,'hotzone')+
        (joints.has(y)?dot(x,y,3.4,'var(--accent)'):'')+ln(x,y,cx-side*(symbol?16:23),y)+block+ln(cx+side*(symbol?16:23),y,tip,y)+
        tri(tip,y,west?180:0)+txt(cx,y-16,tag,'tech')+
+       (sensor?'<g data-sensor="'+esc(sensor.id)+'"><title>'+esc(sensor.label+' · '+sensor.rcd)+'</title>'+
+        ln(cx,y+1,cx,y+8,'cadMech')+schemaInk.figure('rcd_sensor',cx,y+16,.86)+'</g>':'')+
        txt(u,y-9,title,'cadLabel',other)+txt(u,y+19,rating,'caption',other)+
        (!symbol&&profile?txt(cx,y+24,profile,'small cadOrange'):''))
    })
@@ -248,7 +253,7 @@ function showNetworkDevice(k){
  const info={'Тип':deviceKind[d.kind]||d.kind,'Позиция':d.id,'Назначение':target?.title||d.service,...networkDeviceFacts(d)};
  const article=d.candidate||d.selection?.article;
  if(article)info['Исполнение']=article;
- let h=format(info);
+ let h='<svg width="100%" height="62" viewBox="-54 -26 108 52" aria-hidden="true">'+powerSymbol(d,0,0,false,true)+'</svg>'+format(info);
  if(target)h+=div((existsTab('power')?cadButton('Открыть ветвь · '+target.title,'route',d.service,'power'):'')+chip(target.tag||target.id,'duty',d.service),'row');
  if(poles.length)h+=split('Полюса',table(['Вход','Выход','Условие'],poles.map(p=>tr([
     mono(p.left),mono(p.right),str(p.gate?p.gate+' = '+(typeof p.when==='boolean'?+p.when:p.when):'—')]))));
@@ -274,8 +279,8 @@ function networkParts(){
    const params=[d.poles?d.poles+'P':'',d.amps!=null?d.amps+' А':'',d.trip!=null?'Ir '+d.trip+' А':'',d.domain,
      d.ratio,d.rating,d.ohm!=null?num(d.ohm)+' Ом':'',d.capacity!=null?num(d.capacity/1000,3)+' кДж':'',d.rcd,
      d.integrated?d.source:''].filter(Boolean).join(' · ');
-   const s=powerSymbol(d,24,14,false,true);
-   return tr([(s?'<svg class="signSwatch" width="48" height="28" aria-hidden="true">'+s+'</svg>':'')+mono(d.label||d.id),
+   const s=powerSymbol(d,24,d.kind==='current_sensor'?10:18,false,true);
+   return tr([(s?'<svg class="signSwatch" width="48" height="35" aria-hidden="true">'+s+'</svg>':'')+mono(d.label||d.id),
      str(deviceKind[d.kind]||d.kind),str(DUTY[d.service]?.title||d.service),str(d.candidate||d.selection?.article),str(params||d.output||d.role),
      cadButton('Открыть ветвь · '+d.service,'route',d.service,'power')+sub([network.length?network.length+' уч.':'',
       ...uniq(effects.map(actionKind))].filter(Boolean).join(' · ')||'Нет связи')],'device',d.id)

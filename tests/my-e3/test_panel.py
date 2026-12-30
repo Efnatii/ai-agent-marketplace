@@ -104,6 +104,23 @@ class PanelProtocol(test_mcp.Protocol):
 
 
 class PanelViewer(unittest.TestCase):
+    def test_view_preserves_gate_structure_and_ports(self):
+        from engine.panel_view import drawing_terms, drawing_stencils
+        logic = {'CMD': {'expr': 'ARM & (AUTO | LOCAL)', 'required': '~LOCK',
+                         'reset': 'STOP | (~VOLT & RUN)'}, 'DRAFT': {'expr': 'X +'}}
+        terms = drawing_terms({'logic': logic})
+        self.assertEqual(terms['CMD'], {'expr': ('&','ARM',('|','AUTO','LOCAL')),
+                         'required': ('!','LOCK'), 'reset': ('|','STOP',('&',('!','VOLT'),'RUN'))})
+        self.assertEqual(terms['DRAFT'], {})
+        self.assertEqual(logic['CMD']['required'], '~LOCK')
+        signs = drawing_stencils()
+        for key in ('g755_co', 'g755_no', 'g755_nc', 'g755_co_neutral', 'g756_coil',
+                    'g756_slow_on', 'g756_slow_off', 'g721_move_motor_dashed', 'g755_contactor_no',
+                    'breaker', 'lamp', 'g767_diff', 'g767_q_delta'):
+            self.assertTrue(signs[key]['draw'], key)
+        self.assertEqual(len(signs['g755_co']['pins']), 3)
+        self.assertNotEqual(signs['g755_no']['draw'], signs['g755_nc']['draw'])
+
     def test_moment_uses_all_signals_instead_of_first_occurrence(self):
         from engine.panel_view import sample_index
         data = dict(sample_intervals=[{'case':'START'}, {'case':'ALARM'}, {'case':'UNKNOWN'}],
@@ -129,6 +146,7 @@ class PanelViewer(unittest.TestCase):
             self.assertIn("connect-src 'self'" if hosted else "connect-src 'none'", page)
             for name in ('drafting.js', 'drafting-circuit.js', 'drafting.css', 'navigation.js', 'navigation.css',
                          'origin.js', 'origin.css', 'cad-details.css', 'cad-tools.js','junctions.js',
+                         'role-signs.js', 'logic-field.js', 'bus-field.js',
                          'power-graph.js', 'pole-view.js', 'interval-plot.js', 'compare.js'):
                 asset = (test_mcp.PLUGIN/'ui'/name).read_text(encoding='utf8')
                 self.assertEqual(page.count(asset), 1, name)

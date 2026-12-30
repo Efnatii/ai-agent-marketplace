@@ -54,6 +54,31 @@ def sample_index(data):
     return out
 
 
+def drawing_terms(data):
+    """Read the compiler grammar. Keep command, permissive and reset distinct."""
+    from .formula import parse
+    result={}
+    for name,q in data.get('logic',{}).items():
+        try:
+            result[name]={k:parse(q[k]) for k in ('expr','required','reset') if q.get(k)}
+        except ValueError:
+            # An incomplete draft is still readable. Never synthesize a missing input.
+            result[name]={}
+    return result
+
+
+def drawing_stencils():
+    # Drawing dependencies only, also available with the optional catalogue switched off.
+    keys=set(('breaker fuse coil contact_no contact_nc contact_co lamp earth_pe resistor '
+              'g721_move_motor_dashed g721_move_manual5_dashed g721_move_manual8_dashed '
+              'g721_move_manual13_dashed g721_sign_ac g721_sign_dc_alt g723_ct_i g723_fig1 '
+              'g728_c g730_diode g737_converter g737_convert_dc g737_convert_rectifier '
+              'g755_no g755_nc g755_switch g755_isolator g755_contactor_no g755_co g755_co_neutral '
+              'g756_coil g756_u_low g756_slow_on g756_slow_off g767_diff g767_q_delta').split())
+    return {s['id']:{k:s[k] for k in ('title','box','draw','pins') if k in s}
+            for s in atlas.pack('symbols')['symbols'] if s['id'] in keys}
+
+
 def context(name,b):
     from .panel import engine_hash,state
     from .panel_trace import proof_for,assessment_index
@@ -68,7 +93,9 @@ def context(name,b):
     from . import PLUGIN_VERSION
     return dict(name=name,revision=b['revision'],build=b.get('build'),identity=b['identity'],engine=b.get('engine'),
         viewer_version=PLUGIN_VERSION,view_rules=b.get('_view_rules',{}),
-        sample_index=sample_index(b['results']),
+        sample_index=sample_index(b['results']),drawing_terms=drawing_terms(b['results']),
+        stencils=drawing_stencils(),
+        indications=[v['signal'] for v in b['results'].get('circuits',[]) if v.get('kind')=='indicator'],
         destinations=dict(samples=sorted({q['signal'] for q in b['results'].get('sample_intervals',[])}),
                           choices=sorted({key for q in b['results'].get('search_tree',[]) for key in q.get('targets',[])}),
                           memory=sorted({q['signal'] for q in b['results'].get('memory_paths',[]) if q.get('signal')})),
@@ -100,7 +127,7 @@ def _study_views(study):
 def template(model,parts,glyphs,hosted=False):
     ui=ROOT/'ui'
     tpl=(ui/'panel.html').read_text('utf8')
-    code='\n'.join((ui/f).read_text('utf8')for f in ('panel.js','evidence.js','diagnostics.js','criterion-trace.js','supplies.js','protection.js','trials.js','timerange.js','operators.js','statecost.js','acload.js','lineage.js','memory.js','drafting.js','junctions.js','drafting-circuit.js','power-graph.js','pole-view.js','cad-tools.js','interval-plot.js','compare.js','origin.js','navigation.js','workspace.js'))
+    code='\n'.join((ui/f).read_text('utf8')for f in ('panel.js','evidence.js','diagnostics.js','criterion-trace.js','supplies.js','protection.js','trials.js','timerange.js','operators.js','statecost.js','acload.js','lineage.js','memory.js','drafting.js','junctions.js','role-signs.js','logic-field.js','bus-field.js','drafting-circuit.js','power-graph.js','pole-view.js','cad-tools.js','interval-plot.js','compare.js','origin.js','navigation.js','workspace.js'))
     style='\n'.join((ui/f).read_text('utf8')for f in ('panel.css','workspace.css','diagnostics.css','drafting.css','navigation.css','origin.css','cad-details.css'))
     csp="'sha256-"+b64(sha256(code.encode('utf8')).digest())+"'"
     tpl=tpl.replace("script-src 'unsafe-inline'","script-src "+csp)

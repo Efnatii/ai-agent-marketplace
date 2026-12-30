@@ -123,7 +123,7 @@ async function workspace(){
    if(d?.phase==='AUTO'&&port.phase&&port.phase!=='AUTO')
      DUTY[port.service]={...d,phase:port.phase,policy:'AUTO'};
  }
- devices=dict(D.network.devices);events={};A=[];G=[];syms={};
+ devices=dict(D.network.devices);events={};A=[];G=[];syms=M.stencils||{};
  if(logic.length){
    flowView.needs=['circuits'];
    studioTabs.set('flow',flowView);
@@ -158,9 +158,9 @@ async function materials(view){
  const load=legacySections(view);
  const asset=k=>hosted?fetchPiece(k):unpack(k);
  await Promise.all([dataStage(...load),
-   ...(!readiness&&['parts','power','control'].includes(view)?[asset('glyphs').then(v=>{G=v;readiness=true})]:[]),
+   ...(!readiness&&view==='parts'?[asset('glyphs').then(v=>{G=v;readiness=true})]:[]),
    ...(view==='parts'&&!A.length?[asset('parts').then(v=>A=v)]:[])]);
- syms=dict(G);contacts=dict(D.wire_contacts);bodies=dict(D.bodies);coil=dict(D.coils);sign=dict(D.input_map,'signal');circuit=dict(D.circuits,'signal');events=dict([...(D.bench||[]),...(D.scenarios||[])]);mem=dict(D.cell_plan,'signal');
+ syms={...M.stencils,...dict(G)};contacts=dict(D.wire_contacts);bodies=dict(D.bodies);coil=dict(D.coils);sign=dict(D.input_map,'signal');circuit=dict(D.circuits,'signal');events=dict([...(D.bench||[]),...(D.scenarios||[])]);mem=dict(D.cell_plan,'signal');
  if(reduced&&D.frames?.length){
    for(const k of Object.keys(D.logic||{})){
      if(!fn[k])fn[k]={...D.logic[k],module:rowsByKey[k]?.module};
@@ -182,60 +182,7 @@ function flowView(){
  const head=Object.entries(D.logic).map(([n,v])=>[n,n+' · '+v.title]);
  setbar(combo('center',head,chosen,'Функция')+crossLinks(chosen)+
    cadButton('Основания · '+q.refs.length,'showFn',chosen,'catalogue')+spacer+sub(own?.title||''));
- const parts=[['Команда',q.expr],['Разрешение',q.required],['Отмена',q.reset]].filter(z=>z[1]);
- const logicLines=parts.map(([k,w])=>[k,splitLines(word(w),43)]);
- const lookup=k=>names[k]||DUTY[k]||M.modules.flatMap(m=>m.external||[]).find(u=>u.id===k);
- const meta=k=>{
-   const v=lookup(k);
-   const lines=v?.title&&v.title!==k?splitLines(v.title,36):[];
-   return {key:k,title:v?.title||k,lines,h:Math.max(53,34+lines.length*16)}
- };
- const left=incoming.map(meta),right=targets.map(meta);
- const extent=items=>items.reduce((n,z)=>n+z.h,0);
- const textHeight=logicLines.reduce((n,[,v])=>n+46+19*v.length,0);
- const midWidth=Math.max(410,draftTextWidth(q.title,'600 16px',false)+52,...logicLines.flatMap(([,v])=>v.map(line=>draftTextWidth(line)+54)));
- const mainH=Math.max(308,textHeight+134,extent(left)-26,extent(right)-26);
- const sideW=Math.max(273,...[...left,...right].flatMap(t=>[draftTextWidth(t.key)+32,...t.lines.map(l=>draftTextWidth(l,'12px',false)+22)]));
- const start=sideW+95,end=start+midWidth,w=end+start,h=mainH+151,y=h/2+5,top=y-mainH/2;
- let art=txt(20,31,'ВХОДЫ  '+left.length,'zone','start')+
-   txt(w-20,31,'ПОЛУЧАТЕЛИ  '+right.length,'zone','end')+
-   ln(20,47,w-20,47,'thin');
- function ports(items,input){
-   let cursor=y-extent(items)/2;
-   const port=input?start:end,edge=input?sideW+23:w-sideW-23;
-   for(const item of items){
-     const {key,title,lines}=item;
-     const cy=cursor+item.h/2,power=input&&key===q.supply;
-     const x=input?edge-12:edge+12,align=input?'end':'start';
-     const labelY=cy+5-lines.length*8;
-     const line=input?ln(edge,cy,port,cy,power?'wire':'stream sig'):ln(port,cy,edge,cy,'stream sig');
-     const tip=tri(input?port:edge,cy,0,power?'var(--ink)':'var(--muted)');
-     const action=D.logic[key]?'centerFn':names[key]?'showFn':DUTY[key]?'duty':null;
-     const display=rect(input?14:edge+5,cursor+1,sideW+4,item.h-2,'hotzone',0)+
-       txt(x,labelY,key,power?'tech g':action?'tech blue':'tech',align)+
-       lines.map((v,i)=>txt(x,labelY+17+i*16,v,'caption',align)).join('');
-     art+=group(action,line+tip+display,key,title);
-     cursor+=item.h
-   }
- }
- ports(left,true);ports(right,false);
- const tx=start+23;
- let center=rect(start,top,midWidth,mainH,'logicShell',0)+
-   txt(tx,top+26,chosen,'zone','start')+txt(tx,top+51,q.title,'title','start')+
-   ln(start,top+69,end,top+69,'thin');
- let py=top+72+(mainH-116-textHeight)/2;
- for(const [label,lines]of logicLines){
-  center+=txt(tx,py+14,label,label==='Отмена'?'caption warn':'caption','start');
-  py+=38;
-  for(const line of lines){center+=txt(tx,py,line,'tech','start');py+=19}
-  py+=8
- }
- const at=[q.supply,q.delay_ms!=null?'Задержка '+num(q.delay_ms)+' мс':'',q.release_ms!=null?'Удержание '+num(q.release_ms)+' мс':''].filter(Boolean).join('   ·   ');
- if(at)center+=ln(start,top+mainH-41,end,top+mainH-41,'thin')+txt(tx,top+mainH-16,at,'small','start');
- art+=group('showFn',center,chosen,q.title);
- if(r)art+=txt(w/2,top+mainH+30,'Проверенные уровни  '+Object.keys(r.checks||{}).length+' / 2     ·     Стыки  '+r.demonstrated.length+' / '+r.joins.length,'small');
- draw(w,h,art,'Выберите вход или получателя. В центре показаны условия команды.');
- viewLegend([...(incoming.includes(q.supply)?[['solid','Питание']]:[]),['dashed','Зависимость']])
+ logicField(chosen,q,r,incoming,targets);
 }
 const retryLabels={logic:'Логика',supply:'Питание',protection:'Защита',load:'Нагрузка',boundary:'Стык',basis:'Основание',paths:'Группы',hardware:'Оборудование',time:'Время',conflict:'Несовместимость',trace:'Вся функция',unresolved:'Уточнить'};
 function retryFor(q){
@@ -380,7 +327,7 @@ async function render(){
      if(tab==='ownership'&&['controls','cascade'].includes(sel.ownership)&&!readiness){
        const v=await (hosted?fetchPiece('glyphs'):unpack('glyphs'));
        if(cycle!==mark)return;
-       G=v;syms=dict(G);readiness=true;
+       G=v;syms={...M.stencils,...dict(G)};readiness=true;
      }
    if(cycle!==mark)return;await f()
    }else{
@@ -415,6 +362,7 @@ async function render(){
    const mode=workModes(tab).some(([k])=>k===sel[tab])?sel[tab]:null;
     const zone=tab==='balance'&&$('sl_acCase')?.value&&opts.acCase!=='all'?opts.acCase:tab==='ownership'&&['cascade','controls'].includes(mode)?$('sl_op')?.value:
      tab==='memory'&&mode==='path'&&$('sl_memShot')?opts.memPath+'~'+opts.memShot:
+     tab==='decision'&&mode==='logic'&&$('sl_tree')?opts.tree+($('sl_seq')?'~'+opts.seq:''):
      tab==='ownership'&&mode==='mount'?$('sl_mount')?.value:
      tab==='power'&&mode==='part'?opts.duty:tab==='power'&&mode==='main'?opts.boardPlane:
      tab==='parts'&&mode==='bodies'&&$('sl_bodySource')?(opts.bodySource==='bodies'?'bodies':opts.netService||'network'):
