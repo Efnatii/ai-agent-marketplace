@@ -5,10 +5,11 @@ const panelGroups=[
  ['Библиотека','parts:stock parts:symbols parts:resources'],
  ['Симуляция','state trace schedule clock memory joins ownership'],
  ['Электрика','current availability inrush operation protect physical pickup battery parts:power'],
- ['Оптимизация','branch study decision balance'],
+ ['Оптимизация','study branch decision balance'],
  ['Проект','catalogue:matrix catalogue:basis catalogue:tests sources findings journal alarms']
 ];
 const workTitles={
+  study:'Сравнение вариантов',branch:'Дерево выбора',decision:'Подбор схемы',balance:'Распределение фаз',
  'parts:bodies':'Аппараты','parts:terminals':'Контакты','parts:stock':'Карточки',
  'parts:symbols':'УГО','parts:resources':'Оборудование проекта','parts:power':'Катушки',
  'catalogue:matrix':'Критерии','catalogue:basis':'Требования','catalogue:tests':'Проверки'
@@ -32,9 +33,9 @@ function workModes(id){
   const q=circuit?.[opts.signal]||D.circuits?.find(x=>x.signal===(opts.signal||chosen))||D.circuits?.[0];
   const defaults=M.branch_keys?.[opts.signal||chosen]||Object.values(M.branch_keys||{})[0]||['SET'];
   const br=Object.keys(pathLabels).filter(k=>q?Object.hasOwn(q.branches||{SET:1},k):defaults.includes(k));
-  return br.length>1?[['ALL','Все ветви'],...br.map(k=>[k,pathLabels[k]])]:[]
+  return [['ALL','Вся команда'],['BUS','Общая линия'],['NETS','Шины и источники'],...(br.length>1?br.map(k=>[k,pathLabels[k]]):[])]
  }
- case 'power':return [['main','Однолинейная'],['part','Ветвь'],['all','Все назначения']].filter(([k])=>k!=='main'||!reduced||has('ac_plan'));
+ case 'power':return powerModes();
  case 'logic':return [['all','Функции'],['signals','Входы'],['cross','Зависимости'],['cells','Память и время'],['proof','Свойства']];
  case 'state':return [['matrix','Матрица'],['timeline','Изменения']];
  case 'trace':return [['bench','Общий стенд'],['local','Логика']].filter(([k])=>has(k==='bench'?'bench':'scenarios'));
@@ -48,16 +49,16 @@ function workModes(id){
   [['all','Все'],['through','Транзит'],['tap','С отбором'],['in','Входы'],['out','Выходы'],['outside','Смежные'],['unknown','Без подтверждения'],['flags','Вопросы'],...(has('withdrawal')?[['withdrawal','Без чтения']]:[])]:
   [['all','Все'],['unknown','Не подтверждены'],['in','Входы'],['out','Выходы'],['rest','Другие']];
  case 'sources':return [['registry',M.source.edition||'Реестр'],['risks','Критерии · '+M.criteria.length],['tasks','Группы'],['evidence','Проверки'],['parents','Наследование']];
- case 'alarms':return [['issues','Ограничения'],['danger','Отказы разрыва'],['audit','Остатки проверок'],['meta','Сборка']];
+ case 'alarms':return [['issues','Ограничения'],['danger','Отказы разрыва'],['audit','Открытые условия']];
  case 'balance':return [['phase','По полюсам'],['paths','Пути питания'],['loads','Нагрузки'],['options','Перебор']];
  case 'catalogue':{
   const applied=D.contract_results||M.contracts||[],refs=new Set(M.criteria.map(c=>c.id));
   const n=refs.size?applied.filter(x=>!refs.has(x.ref)).length:0;
   return [...(refs.size&&hasSection('contract_results')?[['matrix','Результаты']]:[]),['criteria','Исходный текст · '+M.criteria.length],['basis',M.source.edition||'Основания'],['scope','Сверка'],['tests','Все проверки · '+applied.length],...(n?[['other','По другим основаниям · '+n]]:[])]
  }
- case 'journal':return [['decisions','Решения · '+M.decisions.length],['reviews','Согласования'],['modules','Состав'],['identity','Версия']];
+ case 'journal':return [['decisions','Решения · '+M.decisions.length],['reviews','Согласования'],['modules','Состав']];
  case 'branch':return [['plot','Дерево'],['list','Все решения']];
- case 'schedule':return [['bounds','Все команды','interval_scope'],['order','Между аппаратами','timing_couplings'],['fit','Выбор выдержки','time_fit'],
+ case 'schedule':return [['diagram','По времени','sample_intervals'],['bounds','Все наблюдения','interval_scope'],['order','Между аппаратами','timing_couplings'],['fit','Выбор выдержки','time_fit'],
   ['devices','Комплекты','timer_sets'],['starts','Пуск и пауза','timer_limits'],['candidates','Исполнения','timer_screen'],['ports','Вход и сброс','timer_port_events'],
   ['guards','Точки испытаний','pulse_guards'],['pulses','Импульсы','pulse_outputs'],['matrix','Матрица Δt'],['windows','События']].filter(x=>!x[2]||has(x[2]));
  case 'operation':return [['base','Основной состав'],['all','Сравнить составы']];
@@ -130,7 +131,7 @@ function workEntries(key){
 }
 function destinationMode(key,mode){
  const id=key.split(':')[0];
- const list=workEntries(key),last=mode??latestView.get(key)??(id==='control'&&!D.circuits?.length?'ALL':sel[id]);
+ const list=workEntries(key),last=mode??latestView.get(key)??sel[id];
  return (list.find(([k])=>k===last)||list[0])[0]
 }
 function visitWork(key,mode){

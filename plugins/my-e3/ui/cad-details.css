@@ -1,0 +1,68 @@
+/* Calm drafting colours; status and values also use labels or symbols. */
+:root{--scroll-face:var(--snap,#879399);--scroll-track:var(--panel,#e9edeb)}
+*{scrollbar-color:var(--scroll-face) var(--scroll-track);scrollbar-width:thin}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-thumb{background:var(--scroll-face);border:2px solid var(--scroll-track);border-radius:3px}
+*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:var(--scroll-track)}
+nav#nav,#bar,#viewList,#viewNav,.c-views{scrollbar-width:none}
+nav#nav::-webkit-scrollbar,#bar::-webkit-scrollbar,#viewList::-webkit-scrollbar,#viewNav::-webkit-scrollbar,.c-views::-webkit-scrollbar{display:none}
+.cadAction,#bar>button.cadAction{display:inline-flex;align-items:center;justify-content:center;width:32px;height:26px;padding:2px;background:transparent;border:1px solid transparent;color:var(--accent)}
+.cadAction:hover,.cadAction.on,#bar>button.cadAction.on{background:var(--soft);border-color:var(--snap)}
+#bar>.cadAction[data-a="memPath"],#bar>.cadAction[data-a="atTime"]{color:var(--violet)}
+#bar>.cadAction[data-a="searchFn"]{color:var(--hot)}
+#bar>.cadAction[data-a="feedMatrix"]{color:var(--danger)}
+#bar>.cadAction[data-a="pins"]{color:var(--ink)}
+#bar #sl_level,#bar #sl_timeClass{color:var(--accent);font-weight:600}
+#bar #sl_timeSignal,#bar #sl_boardRoute,#bar #sl_netService,#bar #sl_sample{max-width:min(24vw,306px)}
+#bar #sl_busKey{max-width:156px}
+#bar #sl_seq{max-width:min(19vw,238px)}
+#bar #sl_signal{max-width:min(30vw,390px)}
+#bar:has(#sl_seq) #sl_signal{width:clamp(218px,24vw,385px)}
+#bar:has(#sl_busKey) #sl_signal{width:clamp(196px,21vw,326px)}
+#bar>select{margin-inline:4px}
+#bar .rule{margin:0 6px}
+#field text.cadBlue{fill:var(--accent)}
+#field text.tech.g{fill:var(--safe)}
+#field text.tech.r{fill:var(--danger)}
+#field text.tech.warn{fill:var(--hot)}
+#bar .cadAction:focus-visible,.cadAction:focus-visible{outline:1px solid var(--accent);outline-offset:-2px}
+#bar .cadAction[data-a="event"],#bar .cadAction[data-a="delay"]{color:var(--violet)}
+#bar .cadAction[data-a="states"]{color:var(--safe)}
+#field .cadBus{stroke:var(--accent)}
+#field .cadReturn{stroke:var(--muted)}
+#field .cadOrange{fill:var(--hot)}
+#field .cadViolet{fill:var(--violet)}
+#field .cadMech{stroke:var(--violet);fill:none;stroke-width:1.55;stroke-dasharray:10 5}
+#field .cadLabel{font-family:var(--font);font-weight:500;font-size:14px}
+#field .cadCell{fill:var(--surface);stroke:var(--snap);stroke-width:1.3}
+#field .cadOn{font:600 13px var(--font);fill:var(--safe)}
+#field .cadSelect{fill:var(--soft);stroke:var(--accent);stroke-width:1.25}
+#field .earthLine{stroke:var(--safe)}
+#field .wire.live{stroke-width:2.45;stroke:var(--safe)}
+#field .wire.dead{stroke:var(--ghost);stroke-width:1.45}
+#field .receiver.lit~text:last-of-type{fill:var(--safe)}
+#field .cadWindow{fill:var(--soft);opacity:.72}
+#field .cadTestPass{fill:var(--pass);stroke:var(--safe)}
+#field .cadTestFail{fill:var(--fail);stroke:var(--danger)}
+#field .intervalPointer{stroke:var(--hot);stroke-width:1.5;stroke-dasharray:5 3}
+#field .cadTimeTag{stroke:var(--hot);fill:var(--warn)}
+#field .intervalOut,#field .intervalIn,#field .intervalFail{fill:none;stroke-width:2.8;stroke-linecap:butt}
+#field .intervalOut{stroke:var(--accent)}
+#field .intervalIn{stroke:var(--violet)}
+#field .intervalFail{stroke:var(--danger)}
+#field .observed{fill:var(--surface);stroke-width:2.4}
+#legend .eventInput{background:var(--violet)}
+#legend .powerInk{background:var(--ink)}
+#cadScrub{display:flex;flex:none;align-items:center;gap:1px;margin:0 6px}
+#cadScrub input{width:clamp(74px,14vw,255px);accent-color:var(--hot);margin:0 4px}
+#cadScrub button:disabled{opacity:.4}
+.signSwatch{vertical-align:middle;margin-right:8px;stroke:var(--ink);overflow:visible}
+.c-tools button.signButton{display:inline-flex;align-items:center;justify-content:center;width:33px;height:26px;padding:0;color:var(--blue);border:1px solid transparent;background:transparent}
+.c-tools button.signButton:hover,.c-tools button.signButton:focus-visible{color:var(--ink);border-color:var(--lead);background:var(--panel)}
+.c-tools button.signButton.active{color:var(--current);border-color:var(--current);background:var(--lit)}
+.c-tools select[data-set="outputGroup"]{color:var(--blue);font-weight:600}
+@media(max-width:1200px){
+ #bar>.cadAction{max-width:29px}#bar #sl_seq{max-width:180px}
+ #bar #sl_timeSignal,#bar #sl_sample{max-width:21vw}
+}
+@media(max-width:900px){#bar:has(#sl_seq) #sl_signal{width:188px}#bar>select{margin-inline:2px}}

@@ -1,5 +1,9 @@
 /* Only presentation state lives here. The immutable build supplies all values. */
 const draftIcon={
+ prevEvent:'M6 5v14m12-13-9 6 9 6z',
+ nextEvent:'M18 5v14M6 6l9 6-9 6z',
+ terminal:'M4 5h16v14H4zM4 12h16M12 5v14M7 8h2m6 0h2M7 16h2m6 0h2',
+ position:'M3 16h4l9-7m1 7h4M7 4h10M12 4v4',
  grid:'M3 4h18v16H3zM9 4v16m6 0V4M3 12h18',
  theme:'M12 3a9 9 0 1 1-.001 0M12 3v18M15 5v14M18 7v10',
  fit:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6m5-7h8v8H8z',
@@ -25,9 +29,13 @@ function viewIcon(key){
  return Object.hasOwn(draftIcon,key)?toolIcon(key):nativeTabs.has(key)?ic(nativeTabs.get(key)):key in titles?ic(titles[key]):edgeIcon
 }
 function buildInfo(){
- side('Сборка',heading(M.name,3)+format({'Редакция':M.revision,'Сборка':M.build??'Черновик','Вариант':$('pickTrial')?.selectedOptions[0]?.textContent||'Основной','Отпечаток':M.identity,'Вычислитель':M.engine})+
-  (M.summary?.release?.scope?note(M.summary.release.scope,true):'')+
-  div(['catalogue','progress','findings','journal'].filter(existsTab).map(k=>btn(tabs.find(t=>t[0]===k)[1],'tab',k)).join(''),'roww'))
+ const rules=M.view_rules||{}, chosen=$('pickTrial')?.selectedOptions[0]?.textContent||M.variant||'Основной';
+ const h=format({'Проект':M.name,'Редакция':M.revision,'Сборка':M.build??'Черновик','Вариант':chosen,'Дата':M.at,
+    'Состояние':M.draft?'Черновик':M.current?'Текущая редакция':'Архив','Плагин MY E3':M.viewer_version,'Отпечаток результата':M.identity,'Вычислитель':M.engine});
+ const brief=M.summary?.release?.scope?note(M.summary.release.scope,true):'';
+ const details=(value,title)=>value&&Object.keys(value).length?raw(value,title):'';
+ side('Сведения о сборке',h+brief+details(rules,'Правила просмотра')+details(M.processing?.[M.variant],'Пересчёт')+
+   details(M.summary,'Результаты расчёта')+details(M.drift,'Изменения зависимостей'))
 }
 function viewLegend(items=[]){
  const leg=$('legend');

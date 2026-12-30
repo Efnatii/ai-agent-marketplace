@@ -71,7 +71,7 @@ function acDetail(key){
 function acDiagram(){
  const cases=D.ac_plan.cases,values=M.modules.flatMap(b=>b.modes||[]).filter(q=>q.category==='ac_case');
  const mode=(values.find(q=>q.id===opts.acCase)||values.find(q=>q.values.grid==='split')||values[0]);
- const list=Object.values(DUTY), entries=list.filter(v=>v.class==='entry').sort((a,b)=>a.zone.localeCompare(b.zone));
+ const list=dutyList(), entries=list.filter(v=>v.class==='entry').sort((a,b)=>a.zone.localeCompare(b.zone));
  const tie=list.find(v=>v.class==='tie'),grid=mode.values.grid,both=entries.length===2;
  opts.acCase=mode.id;
  const c=690,gap=265,top=184,width=c*2, poles=D.ac_poles.filter(v=>v.case===mode.id);
@@ -93,7 +93,9 @@ function acDiagram(){
  const banks=(D.network.banks||[]).filter(z=>z.selected);
  const h=lower+banks.length*100+55;
  setbar(modeBar()+
-  combo('acCase',values.map(q=>[q.id,q.title]),mode.id,'Режим')+spacer+btn('Запас по полюсам','acMode',mode.id));
+  combo('acCase',values.map(q=>[q.id,q.title]),mode.id,'Режим')+
+  combo('boardRoute',[['','Перейти к ветви…'],...list.map(x=>[x.id,(x.tag||x.id)+' · '+x.title])],'','Открыть ветвь')+
+  cadButton('Запас по полюсам','acMode',mode.id,'balance'));
  let s=txt(22,27,clipped(mode.title,39),'zone','start')+
    txt(width-22,27,num(mode.values.v_ll)+' / '+num(mode.values.v_ln)+' В','tech','end');
  const feedYs=(side)=>banks.map((b,i)=>b.selected.feeds.includes(side)?lower+100*i:null).filter(x=>x!==null);
@@ -132,10 +134,11 @@ function acDiagram(){
  banks.forEach((b,i)=>{
   const y=lower+100*i,v=DUTY[b.id];if(!v)return;
   const middle=both?c:c+317;
-  let branch='';
+  let branch='',connected=0;
   for(const side of b.selected.feeds){
    const x=axis(side),direction=x<middle?1:-1;
    if(!entries.some(e=>e.zone===side))continue;
+   connected++;
    const pathRow=paths.find(p=>p.branch===b.id+'.'+side);
    const q=x+direction*44,j=x+direction*115,di=x+direction*183;
    const mirror=(center,h)=>direction>0?h:'<g transform="translate('+(2*center)+' 0) scale(-1 1)">'+h+'</g>';
@@ -147,7 +150,7 @@ function acDiagram(){
       (syms.g730_diode?mirror(di,glyph('g730_diode',di,y,2,true)):rect(di-16,y-10,32,20)+txt(di,y+4,'OR','caption'))+
       ln(di+direction*16,y,middle,y):ln(j+direction*24,y,middle,y))
   }
-  s+=group('duty',branch+dot(middle,y)+edge(middle,y,middle,y+32)+txt(middle,y+53,clipped(v.title,31)+' · 24 В','title'),v.id,v.title)
+  if(connected)s+=group('duty',branch+(connected>1?dot(middle,y):'')+edge(middle,y,middle,y+32)+txt(middle,y+53,clipped(v.title,31)+' · 24 В','title'),v.id,v.title)
  });
  const open=D.ac_review.invalid_paths||D.ac_review.missing.length;
  draw(width,h,s,'Схема по назначениям · УГО в исходном положении. '+(open?'Есть непроверенные нагрузки. ':'')+'Выберите аппарат для просмотра полюсов и оснований.')

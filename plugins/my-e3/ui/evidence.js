@@ -224,7 +224,7 @@ function criteriaBoard(){
 function modulesBoard(){
  const data=M.modules,progress=dict(D.module_progress,'module');
  const parents=M.parents||[];
- let content=heading('Модули · '+data.length)+note(M.embedded?'Состав и исходные условия закреплены внутри проекта.':'Состав сборки и привязки к редакциям.');
+ let content=heading('Модули · '+data.length);
  content+=page(data.filter(x=>match(x)),['Модуль','Назначение','Функций','Цепей','Оснований'],x=>tr([mono(x.id),str(x.title),num(progress[x.id]?.total??Object.keys(x.logic||{}).length),num(x.duties?.length||0),num(x.applies?.length||0)],'modInfo',x.id));
  if(parents.length)content+=split('Подключённые редакции',table(['Проект','Редакция','Отпечаток'],parents.map(x=>tr([esc(x.name),str(x.revision),mono(x.fingerprint?.slice(0,22))],'parent',x.name))));
  sheet(content+raw(M.settings,'Параметры поиска')+raw(M.source,'Исходный документ')+(M.frozen?raw(M.frozen,'Происхождение снимка'):''))
@@ -233,7 +233,6 @@ function journalBoard(){
  const p=sel.journal;
  setbar(modeBar()+spacer+inp('Поиск'));
  if(p==='modules')return modulesBoard();
- if(p==='identity')return sheet(heading(M.name)+format({'Редакция':M.revision,'Сборка':M.build,'Сформировано':M.at,'Состояние на момент открытия':M.draft?'Черновик':M.current?'Актуально':'Архив','Содержимое':M.identity,'Решатель':M.engine,'Проект':M.fingerprint})+raw(M.settings,'Параметры')+raw(M.regions,'Участки')+raw(M.drift,'Изменение источников'));
  const data=p==='reviews'?[...M.reviews,...M.review_log]:M.decisions;
  const list=data.filter(x=>match(x));
  sheet((list.length?list.map(x=>raw(x,[x.id,x.status,x.title||x.note].filter(Boolean).join(' · ')||'Запись')).join(''):note(data.length?'Ничего не найдено':'В этой редакции ещё нет таких записей.')),'Доступна история решения в выбранной редакции')
@@ -275,7 +274,7 @@ function branchBoard(){
  setbar(modeBar()+combo('target',candidates.map(y=>[y,y+' · '+clipped(names[y]?.title||DUTY[y]?.title||'Подбор',37)]),pick,'Участок')+
     (peers.length>1?combo('limb',peers.map(q=>[q.id,q.key]),current.id,'Конкретное решение'):'')+spacer+
     (pages>1?btn('‹','twig',Math.max(0,opts.twig-1))+sub((opts.twig+1)+' / '+pages)+btn('›','twig',Math.min(pages-1,opts.twig+1)):'')+
-    (D.logic[pick]?btn('Функция','centerFn',pick):''));
+    (D.logic[pick]?crossLinks(pick):DUTY[pick]&&existsTab('power')?cadButton('Ветвь · '+pick,'route',pick,'power'):''));
  const H=Math.max(460,shown.length*86+88,groupNames.length*96+98),cy=H/2+20;
  const rootX=24,bar=303,stepX=352,stepEnd=629,trunk=684,leaf=738,end=1250;
  let wires='',highlight='',views='';
@@ -349,6 +348,7 @@ function scheduleBoard(){
  const links=D.timing_couplings||[],all=D.command_limits||[],items=D.command_windows||[];
  const switches=modeBar();
  const mode=sel.schedule;
+ if(mode==='diagram'&&D.sample_intervals?.length)return intervalPlot(switches);
  if(mode==='bounds'&&D.interval_scope)return boundsBoard(switches);
  if(mode==='fit'&&D.time_fit?.length)return fitBoard(switches);
  if(mode==='devices'&&D.timer_sets?.length)return coupledBoard(switches);

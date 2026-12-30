@@ -40,13 +40,37 @@ const CanvasViews=(()=>{
       return tr([H(n),Number(b),a==null?'—':badge(Number(a),a===b?'good':'danger')])
     }).join(''))+button('rowDiagram',row,'Показать на схеме','primary'))
  }
- let labelsVisible=false;
+ let labelsVisible=false,outputFilter='';
+ function outputGroups(){
+   const groups=new Map();
+   for(const [key,frame] of Object.entries(d?.continuity?.normal||{})){
+     const i=Number(key);
+     if(!F.rows[i])continue;
+     for(const id of D.order){
+       const value=frame?.outputs?.[id];
+       if(![0,1,false,true].includes(value))continue;
+       const key=JSON.stringify([id,Number(value)]);
+       if(!groups.has(key))groups.set(key,{label:id+' = '+Number(value),indices:[]});
+       groups.get(key).indices.push(i)
+     }
+   }
+   return groups
+ }
+ function selectOutput(key){
+   const group=outputGroups().get(key);
+   outputFilter=group?key:'';
+   if(group&&!group.indices.includes(row))row=pos=group.indices[0];
+   element='';Devices.stopTest()
+ }
  function schematic(){
    const src=view==='rack'?rack():drawCircuit(!labelsVisible);
    const dims=group(src,'svg').getAttribute('viewBox').split(' ').map(Number);
    const art=inner(src,'#plane')+(motion?recordedStrip(dims[2],dims[3]):'');
    let toggle=tabs('view',{line:'Цепи',rack:'Корпуса'},view);
-   let tools=toggle+gap+(restSigns&&view==='line'?'':field('Входы',stateChoice()));
+   const groups=motion||restSigns||view!=='line'?new Map():outputGroups();
+   if(groups.size&&!groups.get(outputFilter)?.indices.includes(row))outputFilter='';
+   const filter=groups.size?choice('outputGroup',[['','Все выходы'],...[...groups].map(([k,g])=>[k,g.label+' · '+g.indices.length])],outputFilter,'Состояние выхода'):'';
+   let tools=toggle+gap+(restSigns&&view==='line'?'':filter+field('Входы',stateChoice(groups.get(outputFilter)?.indices)));
    if(motion){
      const m=motion;
      const f=m.powerTrace?.find(x=>x[0]===Math.round(m.frame.ms*1000));
@@ -689,5 +713,5 @@ const CanvasViews=(()=>{
      comparison:compareScene,faults:failureScene,reserve:reserves,sensor:sensorScene};
    return scenes[tab]()
  }
- return {page};
+ return {page,selectOutput};
 })();

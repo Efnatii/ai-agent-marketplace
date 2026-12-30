@@ -83,9 +83,9 @@ def payload(name,r,variant=None):
 def html(obj,references='common'):
     ui=ROOT/'ui'
     js='\n'.join((ui/k).read_text(encoding='utf8') for k in
-                 ('core.js','symbols.js','equipment.js','circuit.js','tree.js','analysis.js','records.js','project.js','motion.js',
+                 ('core.js','symbols.js','equipment.js','junctions.js','circuit.js','tree.js','analysis.js','records.js','project.js','motion.js',
                   'review.js','reserve.js','engineering.js','atlas.js','canvas-views.js','origin.js','canvas.js','app.js'))
-    css='\n'.join((ui/k).read_text(encoding='utf8') for k in ('theme.css','canvas.css','atlas.css','origin.css'))
+    css='\n'.join((ui/k).read_text(encoding='utf8') for k in ('theme.css','canvas.css','atlas.css','origin.css','cad-details.css'))
     icon=(ROOT/'assets'/'icon.svg').read_text(encoding='utf8')
     code=b64encode(sha256(js.encode()).digest()).decode()
     raw=canonical(obj).replace('<',r'\u003c').replace('>',r'\u003e').replace('&',r'\u0026')

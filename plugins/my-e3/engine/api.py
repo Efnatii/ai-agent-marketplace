@@ -99,12 +99,17 @@ add('transition','Повторить точный переход между дв
 add('compare','Разница между двумя сборками. Для двух вариантов одной сборки укажите left=right, first и second.',
     {**BASE,'left':INT,'right':INT,'first':STR,'second':STR},['name','left','right'])
 add('verify','Холодное открытие и повтор без кэша. Различает воспроизведение, актуальность и выполнение требований.',RUN,['name'])
+VIEW_RULES=obj(dict(power_order=dict(type='array',items=enum('main','part','all'),minItems=3,maxItems=3),
+                    power_start=enum('main','part','all'),sort=enum('tag','module','zone'),
+                    first=dict(type='array',items=STR,maxItems=32),duty=STR,
+                    control=enum('ALL','BUS','NETS'),signal=STR))
+VIEW_RULES['description']='Щит. Порядок видов main, part, all. Первые назначения по ID, ветвь, функция и вид схемы. Без изменения соединений.'
 add('view','Открыть приватную локальную страницу без записи HTML. Вернуть ссылку, session и идентичность сборки.',
-    {**CIRCUIT,'revision':INT,'references':enum('common','local','off'),'idle_minutes':INT},['name'],True)
+    {**CIRCUIT,'revision':INT,'references':enum('common','local','off'),'idle_minutes':INT,'view_rules':VIEW_RULES},['name'],True)
 add('close_view','Закрыть сеанс локального просмотра по его квитанции.',dict(session=STR),['session'],True)
 add('report','Сохранить автономный HTML. revision открывает также исходные данные до расчёта. '
     'Вместо revision можно указать build_id или token, для выбранной ветви передайте variant. references=local включает частную библиотеку только по запросу.',
-    {**CIRCUIT,'revision':INT,'references':enum('common','local','off')},['name'],True)
+    {**CIRCUIT,'revision':INT,'references':enum('common','local','off'),'view_rules':VIEW_RULES},['name'],True)
 
 
 # P0 / modules / aggregate. There is intentionally no tool accepting a netlist.
@@ -319,6 +324,8 @@ def call(tool,args):
     ensure(setup_engine.ready(),'Нужна среда MY E3. Для установки выполните py -3.12 -I "'+
            str(ROOT/'setup_engine.py')+'" --install, затем вызовите doctor.')
     from . import access,build,projects,legacy,panel
+    if key in ('view','report') and 'view_rules' in args:
+        ensure(panel.handles(args['name']),'Правила вида применяются к многомодульному щиту')
     if key=='view':
         from .viewer import view
         return view(**args)

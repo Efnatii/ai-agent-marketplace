@@ -1,5 +1,9 @@
-function stateChoice(){
-  return choice('row',F.rows.map((u,i)=>[i,'№ '+i+'   '+(Object.keys(u.inputs).filter(k=>u.inputs[k]).join(' · ')||'все 0')]),row,'Входы')
+function stateChoice(indices){
+  const ids=indices||F.rows.map((_,i)=>i);
+  return choice('row',ids.map(i=>{
+    const u=F.rows[i];
+    return [i,'№ '+i+'   '+(Object.keys(u.inputs).filter(k=>u.inputs[k]).join(' · ')||'все 0')]
+  }),row,'Входы')
 }
 function formulaLinks(out){
   const item=D.logic[out];if(!item)return '';
@@ -242,14 +246,14 @@ function drawCircuit(compact=false){
      for(const t of node.slice(1)){const s=measure(t);g+=draw(t,xp,y+(len.h-s.h)/2);xp+=s.w}
    }else{
      const middle=y+len.h/2;
-     let a,b;
+     let a,b;const taps=[];
      for(const t of node.slice(1)){
        const s=measure(t),cy=yp+s.h/2,cx=x+(len.w-s.w)/2;if(a==null)a=cy;b=cy;
        g+=track(x+7,cy,cx,current(t))+draw(t,cx,yp)+track(cx+s.w,cy,x+len.w-7,current(t));
-       if(cy!==middle)g+=dot(x+7,cy,2,wire)+dot(x+len.w-7,cy,2,wire);
+       taps.push(cy);
        yp+=s.h
      }
-     for(const px of [x+7,x+len.w-7])g+=line(px,a,px,b,wire,1.35)+dot(px,middle,2.7,wire);
+     for(const px of [x+7,x+len.w-7])g+=line(px,a,px,b,wire,1.35)+junctionYs(taps,middle).map(y=>dot(px,y,2.7,wire)).join('');
      if(current(node)){
        let yy=y;
        for(const part of node.slice(1)){
@@ -291,7 +295,7 @@ function drawCircuit(compact=false){
      result+=line(tx,Math.min(...ys),tx,Math.max(...ys),wire,1.35);
      if(kids.some(k=>current(net.shapes[k])))result+=track(x0,mid,tx,true);
      for(const [i,k] of kids.entries())if(current(net.shapes[k]))result+=line(tx,mid,tx,ys[i+1],live,2);
-     if(kids.length>1)result+=dot(tx,mid,3.1,c)
+     result+=junctionYs(ys.slice(1),mid).map(y=>dot(tx,y,3.1,c)).join('');
    }
    return result
  };

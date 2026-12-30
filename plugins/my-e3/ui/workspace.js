@@ -113,7 +113,7 @@ async function workspace(){
  if(exists('frames','frame_signals'))allow.push('state');
  if(exists('allocation','bodies','coil_power','observed_power','wire_contacts','coils'))allow.push('parts');
  if(reduced)tabs.splice(0,tabs.length,...tabs.filter(([k])=>allow.includes(k)&&(!M.draft||k==='sources')&&(k!=='power'||D.network?.devices?.length)));
- if(reduced&&!exists('ac_plan'))sel.power='part';
+ if(reduced&&!D.network?.arcs?.length&&!exists('ac_plan'))sel.power='part';
  if(!exists('bench'))sel.trace='local';
  names={...D.logic,...D.signals};src=dict([...M.records,...M.criteria]);
  rowsByKey=dict(D.functions,'signal');fn=dict(D.function_map,'signal');
@@ -147,7 +147,12 @@ async function workspace(){
  Object.assign(problemLabels,{initial_assumption:'Уточнить начальные условия',ambiguous_expectation:'Не выделены оба обязательных уровня',
    timer_mode:'Уточнить паспортное исполнение реле времени'});
  tab=tabs[0][0];
- opts={center:chosen,duty:Object.keys(DUTY)[0],start:0,startK:0};
+ const r=M.view_rules||{};
+ if(r.signal&&Object.hasOwn(M.branch_keys||{},r.signal))chosen=r.signal;
+ if(r.control)sel.control=r.control;
+ if(r.power_start)sel.power=r.power_start;
+ if(exists('sample_intervals')&&M.view_sizes.sample_intervals)sel.schedule='diagram';
+ opts={center:chosen,duty:r.duty||r.first?.[0]||dutyList()[0]?.id,start:0,startK:0};
 }
 async function materials(view){
  const load=legacySections(view);
@@ -175,10 +180,8 @@ function flowView(){
  const own=M.modules.find(m=>m.id===r?.module||m.logic?.[chosen]);
  const targets=uniq([...outgoing,...(q.target?[q.target]:[])]);
  const head=Object.entries(D.logic).map(([n,v])=>[n,n+' · '+v.title]);
- const canDraw=existsTab('control')&&D.circuits?.some(z=>z.signal===chosen);
- setbar(combo('center',head,chosen,'Функция')+
-   (canDraw?btn('К цепям','gotoPath',chosen+'|ALL'):'')+sub(own?.title||'')+
-   spacer+fnLinks(chosen)+btn('Основания · '+q.refs.length,'showFn',chosen));
+ setbar(combo('center',head,chosen,'Функция')+crossLinks(chosen)+
+   cadButton('Основания · '+q.refs.length,'showFn',chosen,'catalogue')+spacer+sub(own?.title||''));
  const parts=[['Команда',q.expr],['Разрешение',q.required],['Отмена',q.reset]].filter(z=>z[1]);
  const logicLines=parts.map(([k,w])=>[k,splitLines(word(w),43)]);
  const lookup=k=>names[k]||DUTY[k]||M.modules.flatMap(m=>m.external||[]).find(u=>u.id===k);
@@ -386,15 +389,17 @@ async function render(){
      if(tab==='control'&&opts.pathLink){
        const p=opts.pathLink;delete opts.pathLink;
        const circuit=D.circuits.find(x=>x.signal===p.signal);
-       if(!circuit||(p.branch!=='ALL'&&!Object.hasOwn(circuit.branches||{SET:1},p.branch))||!D.frames.some(f=>f.seq===p.seq)){
+       if(!circuit||(!['ALL','BUS','NETS'].includes(p.branch)&&!Object.hasOwn(circuit.branches||{SET:1},p.branch))||!D.frames.some(f=>f.seq===p.seq)){
          document.body.dataset.view=tab;
          setbar('');return sheet(note('Вариант не содержит указанную ветвь или кадр.',true))
        }
        delete opts.occurrence;
        if(p.source){
-         if(hasSection('memory_episodes'))await dataStage('memory_episodes');
+         const sampled=/^(sample|moment)~/.test(p.source);
+         if(sampled)await dataStage('sample_intervals');
+         else if(hasSection('memory_episodes'))await dataStage('memory_episodes');
          if(cycle!==mark)return;
-         const from=locateOccurrence(p.signal,p.seq,p.source);
+         const from=sampled?sampleOccurrence(p.signal,p.seq,p.source):locateOccurrence(p.signal,p.seq,p.source);
          if(!from){
            document.body.dataset.view=tab;setbar('');
            return sheet(note('В указанном опыте нет этого кадра в выбранный момент.',true))
@@ -411,11 +416,15 @@ async function render(){
     const zone=tab==='balance'&&$('sl_acCase')?.value&&opts.acCase!=='all'?opts.acCase:tab==='ownership'&&['cascade','controls'].includes(mode)?$('sl_op')?.value:
      tab==='memory'&&mode==='path'&&$('sl_memShot')?opts.memPath+'~'+opts.memShot:
      tab==='ownership'&&mode==='mount'?$('sl_mount')?.value:
+     tab==='power'&&mode==='part'?opts.duty:tab==='power'&&mode==='main'?opts.boardPlane:
+     tab==='parts'&&mode==='bodies'&&$('sl_bodySource')?(opts.bodySource==='bodies'?'bodies':opts.netService||'network'):
+     tab==='schedule'&&mode==='diagram'?intervalAddress():
      tab==='schedule'&&mode==='bounds'&&opts.boundsFilter!=='all'?$('sl_boundsFilter')?.value:
      tab==='schedule'&&mode==='candidates'&&opts.candidateSignal!=='*'?$('sl_candidateSignal')?.value:
      tab==='joins'&&opts.joinPick!=='*'?$('sl_joinPick')?.value:
      tab==='progress'&&mode==='response'?$('sl_probeCase')?.value:
      tab==='progress'&&mode==='terms'?$('sl_embeddedSignal')?.value:
+     tab==='study'&&mode==='comparison'&&opts.studyPick?opts.studyPick:
      tab==='study'&&mode==='checks'&&opts.studyFilter!=='relevant'?opts.studyFilter:
      tab==='catalogue'&&mode==='scope'?opts.coverageArea:tab==='catalogue'&&mode==='matrix'&&opts.grade!=='all'?opts.grade:null;
    const atEvent=tab==='trace'&&sel.trace==='local'&&opts.span==='event'&&opts.ev===opts.cursor?.id;

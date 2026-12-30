@@ -45,17 +45,21 @@ function draftBranch(t,x,y,state,pins){
    body+=pathWire(a,cy,left,cy,piece.live)+draftBranch(piece,left,cy,state,pins)+pathWire(left+piece.w,cy,b,cy,piece.live)
   }
   const bus=u=>pathWire(u,taps[0],u,taps.at(-1),false)+(low>high?pathWire(u,high,u,low,true):'')+
-    [...new Set([y,...taps.slice(1,-1)])].map(yy=>dot(u,yy,3,t.live&&yy>=high&&yy<=low?'var(--safe)':'var(--ghost)')).join('');
+    junctionYs(taps,y).map(yy=>dot(u,yy,3,t.live&&yy>=high&&yy<=low?'var(--safe)':'var(--ghost)')).join('');
   return body+pathWire(x,y,a,y,t.live)+bus(a)+bus(b)+pathWire(b,y,x+t.w,y,t.live)
  }
  const c=t.wire,mid=x+t.w/2,contactState=drawContact(c,state),closed=contactState.closed;
- const line=closed?pathWire(mid-18,y,mid+18,y,t.live):ln(mid-18,y,mid+17,y-12,'wire dead');
- const pointPair=displayPivot(mid-18,y,t.live)+displayPivot(mid+18,y,t.live);
+ const nc=(c.mechanical||c.kind)==='nc';
+ const sign=nc?'g755_nc':'g755_no';
+ const original=opts.normalSigns&&syms[sign]?.draw?.length;
+ const line=original?glyph(sign,mid,y,18/7,false,t.live?'var(--safe)':'var(--ink)'):
+     closed?pathWire(mid-18,y,mid+18,y,t.live):ln(mid-18,y,mid+17,y-12,'wire dead');
+ const pointPair=original?'':displayPivot(mid-18,y,t.live)+displayPivot(mid+18,y,t.live);
  const caption=txt(mid,y-17,c.drive,'tech'+(t.live?' hotText':''));
  const pinText=pins?txt(mid,y+21,contactLabel(c),c.pins?.length===2?'small':'small warn')+txt(mid,y+37,c.owner,'small'):'';
  const under=pathWire(x,y,mid-18,y,t.live)+pathWire(mid+18,y,x+t.w,y,t.live);
  const exact=c.pins?.length===2?'':' · Выводы не назначены';
- const hint=[c.owner,c.drive,contactLabel(c),closed?'Замкнут':'Разомкнут',c.left+' → '+c.right].join(' · ')+exact;
+ const hint=[c.owner,c.drive,contactLabel(c),nc?'НЗ':'НО',closed?'В кадре замкнут':'В кадре разомкнут',c.left+' → '+c.right].join(' · ')+exact;
  return group('contact',rect(x+2,y-30,t.w-4,pins?73:51,'hotzone',0)+under+line+pointPair+caption+pinText,c.id,hint)
 }
 function bankLayout(ids,width){
@@ -109,7 +113,7 @@ function draftCommand(q,routes,state,frame,v,source){
  let s=group('function',txt(21,26,q.signal,'zone','start')+txt(serial,26,title,'title','start'),q.signal,title);
  const value=state[q.signal];
  s+=txt(width-20,26,'Выход = '+(value??'—'),'zone '+(value===1?'g':''),'end');
- const frameLabel='Кадр '+frame.seq+'  ·  '+frame.scenario+'  ·  '+num(frame.t)+' мс';
+ const frameLabel=(opts.normalSigns?'Исходные УГО   ·   ':'')+'Кадр '+frame.seq+'  ·  '+frame.scenario+'  ·  '+num(frame.t)+' мс';
  s+=txt(21,47,frameLabel,'small','start');
  if(trail)s+=txt(width-20,47,trail,'small','end');
  s+=ln(20,58,width-20,58,'thin');
@@ -138,9 +142,13 @@ function draftCommand(q,routes,state,frame,v,source){
    s+=group(single?'function':'switch',inner,single?q.signal:key,note+' · '+target+(single?'':' · Открыть ветвь'));
    cursor+=h+gap
  }
- const railTop=axes[0]-34,railBottom=axes.at(-1)+34;
- s+=ln(margin,railTop,margin,railBottom,'wire bus '+(source?'':'dead'))+
-    axes.map(y=>dot(margin,y,3.5,source?'var(--ink)':'var(--ghost)')).join('');
+ const railTop=axes[0]-25,railBottom=axes.at(-1);
+ if(!q.supply_unassigned&&q.supply!=='DRY'){
+   s+=ln(margin,railTop,margin,railBottom,'wire bus '+(source?'':'dead'))+
+      junctionYs(axes,null,[railTop]).map(y=>dot(margin,y,3.5,source?'var(--ink)':'var(--ghost)')).join('');
+ }else{
+   s+=axes.map(y=>displayPivot(margin,y,false)).join('');
+ }
  const foot=cursor-gap+14;
  s+=ln(20,foot,width-20,foot,'thin');
  const m=memory?.implementation||rec.evidence||'';

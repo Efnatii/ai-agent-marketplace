@@ -48,6 +48,7 @@ function runUI(a,x){
   else if(a==='diagram'){useVariant(x);tab='circuit'}
   else if(a==='view')view=x;
   else if(a==='row'){row=+x;pos=+x}
+  else if(a==='outputGroup')CanvasViews.selectOutput(x);
   else if(a==='rowDiagram'){row=+x;view='line';tab='circuit';element=''}
   else if(a==='el'){element=x;if(tab!=='circuit'){tab='circuit';view='line'}}
   else if(a==='filter')filter=x;

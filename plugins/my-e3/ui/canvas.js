@@ -230,6 +230,20 @@ const Studio=(()=>{
     details.hidden=false;find('.c-stage').classList.add('open');
     find('[data-cmd="panel"]').setAttribute('aria-pressed','true');frame?.update()
   }
+  function schematicTools(){
+    const map={rest:'no',labels:'terminal',exercise:'push_no',startCase:'scope',undoInput:'back',normal:'no'};
+    for(const b of root.querySelectorAll('.c-tools button[data-cmd]')){
+      const key=b.dataset.cmd,sign=map[key];if(!sign)continue;
+      const title=b.textContent;b.title=title;b.setAttribute('aria-label',title);
+      b.classList.add('signButton');
+      if(key==='rest'||key==='labels'||key==='normal'){
+        const active=key==='labels'?title.startsWith('Скрыть'):title.startsWith('Вернуть');
+        b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))
+      }
+      b.innerHTML=sign==='scope'||sign==='back'?icon(sign):
+        '<svg aria-hidden="true" width="24" height="20" viewBox="-12 -10 24 20">'+UGO.make(sign,0,0,1.13,'currentColor',{w:1.5})+'</svg>'
+    }
+  }
   function paint(all,notice){
     resetTip();frame=null;
     keys=all.filter(available);
@@ -250,7 +264,7 @@ const Studio=(()=>{
           <svg id="paper" xmlns="http://www.w3.org/2000/svg" aria-label="${H(titles[tab])}"><g id="world">${model.art}</g></svg>
         </div>${footer}
       </div><aside id="details" aria-label="Свойства" hidden></aside></div>`;
-    applyView();
+    schematicTools();applyView();
     if(opened)panel(true);
     frame=attach(model.id||dest);find('.c-views .on')?.scrollIntoView({block:'nearest',inline:'nearest'});
     if(closing){closing=false;find('#viewport')?.focus({preventScroll:true})}

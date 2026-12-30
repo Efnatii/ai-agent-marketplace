@@ -18,7 +18,7 @@ function boundsBoard(menu){
    page(chosen,['Опыт','Функция','Уровни','Мин, мс','Макс, мс','Факт, мс','До границы, мс','Проверка'],q=>
      tr([mono(q.case),mono(q.signal),mono(q.levels.join(' → ')),number(q.low),number(q.high),
          q.changes.length>1?chip('Фронтов · '+q.changes.length,'boundDetail',q.i):number(q.instant),number(q.late_ms),
-         pill(boundLabels[q.status],q.status==='miss'?'bad':q.status==='edge'?'good':rank.indexOf(q.status)<4?'alert':'plain')],'boundDetail',q.i)),
+         pill(boundLabels[q.status],q.status==='miss'?'bad':q.status==='edge'?'good':rank.indexOf(q.status)<4?'alert':'plain')],'cadSample',q.i)),
    'Время от начала опыта. Мин и макс задают окно смены уровня с шагом 1 мс. Строка открывает фронты и входные события.')
 }
 function boundDetail(i){

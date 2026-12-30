@@ -28,6 +28,32 @@ def processing(name,b):
     return report
 
 
+def sample_index(data):
+    """An observed state may occur in several experiments under one frame id."""
+    if not data.get('sample_intervals'):
+        return {}
+    lookup={r['flags']:r['seq'] for r in data.get('frames',())}
+    names=data.get('frame_signals',())
+    if not names or not lookup:
+        return {}
+    cases={r['case'] for r in data['sample_intervals']}
+    out={}
+    for run in data.get('scenarios',()):
+        code=run['id']
+        if code not in cases or not run.get('trace') or run['trace'][0]['t']!=0:
+            continue
+        if not run.get('equivalents',True) or run.get('uncertain'):
+            continue
+        values=dict.fromkeys(names,0)
+        links=[]
+        for item in run['trace']:
+            values.update(item['delta'])
+            key=bytes(int(values[k]) for k in names).hex()
+            links.append([item['t'],lookup.get(key)])
+        out[code]=dict(end=run['duration'],steps=links)
+    return out
+
+
 def context(name,b):
     from .panel import engine_hash,state
     from .panel_trace import proof_for,assessment_index
@@ -39,7 +65,13 @@ def context(name,b):
     if 'study' in b['results']:
         variants=[dict(id='BASE',title='Исходный вариант',n=0)]
         variants.extend({k:x[k] for k in ('id','title','n')}for x in b['results']['study']['choices']if x['state']=='computed')
+    from . import PLUGIN_VERSION
     return dict(name=name,revision=b['revision'],build=b.get('build'),identity=b['identity'],engine=b.get('engine'),
+        viewer_version=PLUGIN_VERSION,view_rules=b.get('_view_rules',{}),
+        sample_index=sample_index(b['results']),
+        destinations=dict(samples=sorted({q['signal'] for q in b['results'].get('sample_intervals',[])}),
+                          choices=sorted({key for q in b['results'].get('search_tree',[]) for key in q.get('targets',[])}),
+                          memory=sorted({q['signal'] for q in b['results'].get('memory_paths',[]) if q.get('signal')})),
         variant=b.get('variant'),variants=variants,processing=processing(name,b),
         at=b['at'],current=not drift and b.get('engine')==engine_hash() and state(name)[1]==ref,
         drift=drift,fingerprint=ref['fingerprint'],summary=b['summary'],
@@ -68,8 +100,8 @@ def _study_views(study):
 def template(model,parts,glyphs,hosted=False):
     ui=ROOT/'ui'
     tpl=(ui/'panel.html').read_text('utf8')
-    code='\n'.join((ui/f).read_text('utf8')for f in ('panel.js','evidence.js','diagnostics.js','criterion-trace.js','supplies.js','protection.js','trials.js','timerange.js','operators.js','statecost.js','acload.js','lineage.js','memory.js','drafting.js','drafting-circuit.js','origin.js','navigation.js','workspace.js'))
-    style='\n'.join((ui/f).read_text('utf8')for f in ('panel.css','workspace.css','diagnostics.css','drafting.css','navigation.css','origin.css'))
+    code='\n'.join((ui/f).read_text('utf8')for f in ('panel.js','evidence.js','diagnostics.js','criterion-trace.js','supplies.js','protection.js','trials.js','timerange.js','operators.js','statecost.js','acload.js','lineage.js','memory.js','drafting.js','junctions.js','drafting-circuit.js','power-graph.js','pole-view.js','cad-tools.js','interval-plot.js','compare.js','origin.js','navigation.js','workspace.js'))
+    style='\n'.join((ui/f).read_text('utf8')for f in ('panel.css','workspace.css','diagnostics.css','drafting.css','navigation.css','origin.css','cad-details.css'))
     csp="'sha256-"+b64(sha256(code.encode('utf8')).digest())+"'"
     tpl=tpl.replace("script-src 'unsafe-inline'","script-src "+csp)
     if hosted:tpl=tpl.replace("connect-src 'none'","connect-src 'self'")
@@ -99,10 +131,36 @@ def view(name,b,references='common'):
     filename=stem(name)+' · '+result[:10]+'.html'
     path=export_file(home()/filename,blob)
     return dict(path=path,sha256=result,identity=b['identity'],current=model['current'],revision=b['revision'],
-                build=b['build'],size=len(blob),sections=len(model['data']),symbols=len(glyphs),cards=len(equipment),manufacturing=False)
+                build=b['build'],size=len(blob),sections=len(model['data']),symbols=len(glyphs),cards=len(equipment),manufacturing=False,
+                viewer_version=model['viewer_version'],view_rules=model['view_rules'])
 
 
-def resolve(name,build_id=None,revision=None,token=None,variant=None,**unused):
+def resolve(name,build_id=None,revision=None,token=None,variant=None,view_rules=None,**unused):
+    b=_resolve(name,build_id,revision,token,variant)
+    if view_rules is None:
+        return b
+    from .api import VIEW_RULES,validate
+    validate(view_rules,VIEW_RULES)
+    modes=view_rules.get('power_order',['main','part','all'])
+    ensure(len(set(modes))==3,'Укажите три разных вида щита — main, part, all')
+    priorities=view_rules.get('first',[])
+    ensure(len(set(priorities))==len(priorities),'Повтор назначения в first')
+    duties={x['id'] for m in b['editor']['intent'].get('modules',[]) for x in m.get('duties',[])}
+    refs=priorities+([view_rules['duty']] if 'duty' in view_rules else [])
+    unknown=[x for x in refs if x not in duties]
+    ensure(not unknown,'Нет назначения в выбранной редакции — '+', '.join(unknown))
+    if 'signal' in view_rules:
+        ensure(any(q['signal']==view_rules['signal'] for q in b['results'].get('circuits',[])),
+               'Сохранённой цепи для этого сигнала нет')
+    if 'control' in view_rules:
+        ensure(b['results'].get('circuits') and b['results'].get('frames'),'Для вида схемы нужны цепи и кадры')
+    if {'power_order','power_start','duty','first','sort'}.intersection(view_rules):
+        ensure(duties and b['results'].get('network',{}).get('devices'),'В сборке нет силовой сети')
+    # Only the projection is annotated. No change to signed inputs, results or cache keys.
+    return dict(b,_view_rules=dict(view_rules))
+
+
+def _resolve(name,build_id=None,revision=None,token=None,variant=None):
     from . import storage as st
     from .panel_reader import select
     from .panel import read
@@ -145,7 +203,7 @@ def prepare_view(name,references='common',**selector):
         return b if b.get('variant')==variant else project(b,variant)
     def register(prefix,variant,keys):
         def get():return branch(variant)['results']
-        parts[prefix+'model']=lambda:info if variant==b.get('variant') else dict(context(name,branch(variant)),hosted=True,data={})
+        parts[prefix+'model']=lambda:info if variant==b.get('variant') else dict(context(name,branch(variant)),hosted=True,data={},view_rules=info['view_rules'])
         parts[prefix+'core']=lambda:{k:get()[k]for k in core if k in keys}
         parts[prefix+'details']=lambda:{k:get()[k]for k in keys if k not in core and k!='search_tree'}
         for k in keys:parts[prefix+'stage.'+k]=lambda k=k:get()[k]
@@ -155,5 +213,5 @@ def prepare_view(name,references='common',**selector):
         raw=b['origin']['results']
         keys=['study',*raw[f'trial.{i}']['stages']] if i else [s for s in raw if not s.startswith('trial.')]
         register(f'v.{i}.',choice['id'],keys)
-    meta={k:info[k] for k in ('identity','revision','build','current','draft')}
+    meta={k:info[k] for k in ('identity','revision','build','current','draft','view_rules','viewer_version')}
     return dict(**meta,profile='panel',stages=len(b['results']),variant=b.get('variant')),template('served','served','served',True),parts

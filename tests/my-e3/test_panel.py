@@ -83,7 +83,12 @@ class PanelProtocol(test_mcp.Protocol):
         verified = self.project('verify', build_id=build['build'])
         self.assertTrue(verified['current'] and verified['replay'])
         self.assertFalse(verified['stage_diff'])
-        report = self.project('report', build_id=build['build'])
+        for invalid in ({'duty':'MISSING'}, {'first':['LEFT','LEFT']},
+                        {'power_order':['part','part','all']}, {'wires':[]}, {'actions':[]}):
+            self.project('report', err=True, build_id=build['build'], view_rules=invalid)
+        layout = dict(power_start='part', first=['JOIN'], duty='JOIN', sort='module',
+                      power_order=['part','main','all'])
+        report = self.project('report', build_id=build['build'], view_rules=layout)
         raw = Path(report['path']).read_bytes()
         self.assertEqual(sha256(raw).hexdigest(), report['sha256'])
         data = re.search(r'<script [^>]*id="model"[^>]*>([^<]+)</script>',raw.decode())
@@ -91,11 +96,27 @@ class PanelProtocol(test_mcp.Protocol):
         model = json.loads(gzip.decompress(base64.b64decode(data[1])))
         self.assertEqual(model['identity'], build['identity'])
         self.assertEqual(model['data']['network'], net)
+        self.assertEqual(model['view_rules'], layout)
+        self.assertEqual(report['view_rules'], layout)
+        self.assertEqual(model['viewer_version'], report['viewer_version'])
         self.assertEqual(len(model['parents']),len(parents))
         self.assertFalse(model['summary']['release']['physical_approval'])
 
 
 class PanelViewer(unittest.TestCase):
+    def test_moment_uses_all_signals_instead_of_first_occurrence(self):
+        from engine.panel_view import sample_index
+        data = dict(sample_intervals=[{'case':'START'}, {'case':'ALARM'}, {'case':'UNKNOWN'}],
+                    frame_signals=['A','B'], frames=[dict(seq=8, flags='0100'),dict(seq=9,flags='0101')],
+                    scenarios=[dict(id='START',duration=8,trace=[dict(t=0,delta={'A':1})]),
+                               dict(id='ALARM',duration=30,trace=[dict(t=0,delta={'A':1,'B':1}),
+                                    dict(t=12,delta={'B':0}),dict(t=13,delta={'A':0})]),
+                               dict(id='UNKNOWN',duration=8,uncertain=True,trace=[dict(t=0,delta={'A':1})])])
+        links = sample_index(data)
+        self.assertEqual(links['START']['steps'], [[0,8]])
+        self.assertEqual(links['ALARM']['steps'], [[0,9],[12,8],[13,None]])
+        self.assertNotIn('UNKNOWN',links)
+
     def test_identical_board_in_server_and_export(self):
         from engine.panel_view import template
         code = []
@@ -107,7 +128,8 @@ class PanelViewer(unittest.TestCase):
             self.assertIn("script-src 'sha256-" + digest + "'", page)
             self.assertIn("connect-src 'self'" if hosted else "connect-src 'none'", page)
             for name in ('drafting.js', 'drafting-circuit.js', 'drafting.css', 'navigation.js', 'navigation.css',
-                         'origin.js', 'origin.css'):
+                         'origin.js', 'origin.css', 'cad-details.css', 'cad-tools.js','junctions.js',
+                         'power-graph.js', 'pole-view.js', 'interval-plot.js', 'compare.js'):
                 asset = (test_mcp.PLUGIN/'ui'/name).read_text(encoding='utf8')
                 self.assertEqual(page.count(asset), 1, name)
             self.assertEqual(page.count('id="work"'), 1)

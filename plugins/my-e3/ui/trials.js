@@ -8,7 +8,7 @@ function installTrials(){
   evidenceNames.study='Варианты';
   titles.study=7;
   sel.study='comparison';
-  trialBoard.needs=['study'];
+  trialBoard.needs=['study','contract_results'].filter(hasSection);
   studioTabs.set('study',trialBoard);
   tabs.splice(1,0,['study','Варианты']);
 }
@@ -35,16 +35,6 @@ function trialBadge(x){
   if(x.new?.length)return ['Новый отказ','r'];
   if(x.recovered?.length)return ['Частично','warn'];
   return [x.metrics?.passed?'Ограничения':'Расхождение','warn']
-}
-function computedWork(id){
-  const effort=M.processing?.[id];
-  if(!effort)return '';
-  const rows=Object.entries(effort).map(([kind,v])=>tr([
-    str(kind==='rig'?'Стенд':'Сценарии'),num(v.computed),num(v.reused),
-    num((v.revalidated||0)+(v.unaffected_clocks||0))]));
-  if(!rows.length)return '';
-  return split('Расчёт варианта',table(['Опыт','Заново','Повторно','Из них со сверкой'],rows)+
-    sub('Сверка охватывает изменённые входы или невостребованные выдержки. Число опытов не определяет готовность.'));
 }
 function trialDetail(id){
   const data=D.study;
@@ -85,8 +75,6 @@ function trialDetail(id){
     if(!set)continue;
     for(const [k,v]of Object.entries(set))h+=split(caption+' · '+trialKinds[k],['local','qualified','both'].includes(k)?linksFor(v):div(mono(v.join(' · ')),'evrow'))
   }
-  h+=computedWork(id);
-  if(row.stages)h+=note('Совпадают с исходной сборкой '+row.shared+' этапов из '+row.stages+'.');
   if(data.guidance)h+=split('Причина пересмотра',note(data.guidance.action)+references(data.guidance.refs))+retryEvidence(data.guidance);
   side(id,h);
   if(tab==='study'&&['table','skipped'].includes(sel.study)){
@@ -146,6 +134,7 @@ function trialBoard(){
   const s=D.study,control={id:'BASE',metrics:s.base,title:'Исходная редакция'};
   let rows=s.choices,skipped=rows.filter(r=>r.state!=='computed'),all=[control,...rows.filter(r=>r.state==='computed')];
   const mode=sel.study;
+  if(mode==='comparison')return compareDesigns(s,control);
   const pageSize=7;
   const paged=['comparison','range','checks'].includes(mode)&&all.length>pageSize+1;
   const pages=Math.max(1,Math.ceil((all.length-1)/pageSize));
@@ -167,30 +156,6 @@ function trialBoard(){
        str(q.reason||(q.same_as?'Совпадение · '+q.same_as:q.blocked_by?.map(k=>trialBlock[k]).join(' · ')||'Открыть'))],'studyDetail',q.id)
     }),'Нажмите строку, чтобы увидеть основание решения.');return
   }
-  const cols=[['Функции','qualified',1],...(s.base.chain!=null?[['До выхода','chain',1]]:[]),['Стыки','links',1],['Расхождения','failed',-1],['Открыто','pending',-1],['Корпуса','bodies',-1]];
-  let body=txt(26,30,'СРАВНЕНИЕ     /     '+(M.build??'—'),'zone','start');
-  body+=txt(26,57,clipped(trialSubject(s)||'Основной вариант сохранён',59),'tech','start');
-  cols.forEach(([label],j)=>body+=txt(480+j*95,58,label,'caption'));
-  body+=txt(1085,58,'Решение','caption');
-  const bottom=112+(list.length-1)*75;
-  if(list.length>1)body+=path('M25 112V'+bottom,'stream');
-  for(const [i,row]of list.entries()){
-    const y=112+75*i;
-    if(list.length>1)body+=ln(25,y,49,y,'stream')+dot(25,y,2.8);
-    const [label,c]=trialBadge(row),v=row.metrics;
-    let tile=rect(49,y-30,1112,60,'node'+(M.variant===row.id?' chosen':''),1)+
-        txt(67,y-6,clipped(row.id,35)+(M.variant===row.id?'   •':' '),'zone','start')+
-        txt(67,y+15,clipped(row.title,46),'caption','start')+txt(1085,y+5,label,c);
-    for(const [j,[,k,sign]]of cols.entries()){
-      const base=s.base[k],value=v[k],dx=base==null||value==null?null:value-base;
-      const cls=dx===null||dx===0||!i?'caption':dx*sign>0?'g':'r';
-      const x=480+95*j;
-      tile+=txt(x,y-(i?3:-5),num(value),'tech');
-      if(i)tile+=txt(x,y+16,dx==null?'—':dx===0?'=':(dx>0?'+':'')+num(dx),cls,'middle',12)
-    }
-    body+=group('studyDetail',tile,row.id,row.title);
-  }
-  draw(1186,bottom+70,body,'Δ к основе   ·   До выхода — проверены предшествующие звенья   ·   × — записи с расхождением, включая повторные привязки')
 }
 function trialRange(list,pair){
   const rows=list.map(v=>[v,(v.metrics.timing||[]).find(q=>q.source+' → '+q.sink===pair)]);
