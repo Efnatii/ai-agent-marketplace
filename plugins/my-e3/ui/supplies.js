@@ -56,15 +56,14 @@ function availabilityBoard(){
  if(!point.some(x=>x.id===opts.supplyProfile))opts.supplyProfile=point[0]?.id;
  const state=point.find(x=>x.id===opts.supplyProfile);
  const all=selMode==='levels';
- const modes=[['levels','Наличие'],['pairs','Общие отказы'],['lost','По аппаратам']];
+ const modes=workModes(tab);
  if(D.feed_review){
-   modes.push(['feeds','Выбор питания']);
    if(selMode==='feeds'){
-     setbar(choices(modes)+spacer+inp('Источник или функция'));
+     setbar(modeBar(modes)+spacer+inp('Источник или функция'));
      return feedMatrix()
    }
  }
- setbar(choices(modes)+
+ setbar(modeBar(modes)+
     (all?'':combo('supplyProfile',profiles,opts.supplyProfile,'Исходный режим'))+spacer+inp('Питание или аппарат'));
  if(!state)return sheet(note('В этой сборке нет наблюдаемых адресов питания.'));
  const powerLabel=s=>chip(s,'showFn',s)+' '+sub(clipped(names[s]?.title,32));
@@ -183,10 +182,9 @@ function portFlags(q){
 }
 function boundariesBoard(){
  const all=D.interface_roles||[],mode=sel.inputs;
- const options=[['all','Все'],['through','Транзит'],['tap','С отбором'],['in','Входы'],['out','Выходы'],['outside','Смежные'],['unknown','Без подтверждения'],['flags','Вопросы']];
- if(D.withdrawal)options.push(['withdrawal','Без чтения']);
+ const options=workModes(tab);
  if(D.withdrawal&&mode==='withdrawal')return withdrawalView(options);
- setbar(choices(options)+spacer+inp('Стык, имя, функция'));
+ setbar(modeBar(options)+spacer+inp('Стык, имя, функция'));
  const show=x=>mode==='all'||mode==='unknown'&&!x.confirmed||mode==='flags'&&x.flags.length||x.role===mode||x.direction===mode;
  const list=all.filter(q=>show(q)&&match(q)).sort((x,y)=>+y.flags.includes('undeclared_read')-+x.flags.includes('undeclared_read'));
  const link=v=>v.length?mono(v.slice(0,2).join(', '))+(v.length>2?sub(' +'+(v.length-2)):''):sub('—');
@@ -221,7 +219,7 @@ function portDetail(id){
 function withdrawalView(options){
  const x=D.withdrawal,items=D.withdrawal_pairs.map((p,i)=>({...p,i})),grid=!!x.axes&&x.axes.every(a=>a.length<=12);
  const useGrid=grid&&opts.hideView!=='list';
- setbar(choices(options)+spacer+(grid?combo('hideView',[['grid','Матрица'],['list','Пары опытов']],useGrid?'grid':'list','Вид'):'')+
+ setbar(modeBar(options)+spacer+(grid?combo('hideView',[['grid','Матрица'],['list','Пары опытов']],useGrid?'grid':'list','Вид'):'')+
      btn('Расчёт','withdrawalInfo',''));
  if(!useGrid){
     const top=stats([['Скрыто входов',Object.keys(x.hidden).length],['Проверены пары',x.compared],['Неразличимы',x.incompatible],
@@ -295,7 +293,7 @@ function inrushBoard(){
  const rows=D.load_envelope,mode=sel.inrush,rails=rows.map(x=>[x.supply,x.supply+' · '+(names[x.supply]?.title||x.source)]);
  if(!rows.some(x=>x.supply===opts.rail))opts.rail=rows[0]?.supply;
  const filter=opts.rail;
- const menu=choices([['summary','По питанию'],['members','Потребители'],['cases','По сценариям']]);
+ const menu=modeBar();
  setbar(menu+(mode==='summary'?'':combo('rail',rails,filter,'Цепь питания'))+spacer+inp('Поиск по расчёту'));
  if(!rows.length)return sheet(note('В сборке не заданы потребители с привязкой к питанию.'));
  if(mode==='members'){

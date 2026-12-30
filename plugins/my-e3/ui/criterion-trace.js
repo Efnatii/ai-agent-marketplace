@@ -191,5 +191,5 @@ function clauseSignals(x,t) {
  const others=(D.contract_results||[]).filter(a=>!a.retired&&a.id!==t.id&&
    (a.result?.output===k||a.outputs?.includes(k))).map(a=>chip(a.ref+' · '+a.id,'openCriterion',a.id));
  return split('Функция',div(head,'evrow')+(terms.length?format(Object.fromEntries(terms)):'')+fnLinks(k))+
-   (others.length?'<details><summary>Другие проверки этого выхода · '+others.length+'</summary>'+others.join(' ')+'</details>':'');
+   (others.length?inspectorList('Проверки · '+others.length,others.map(z=>div(z,'evrow')).join('')):'');
 }

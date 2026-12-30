@@ -97,11 +97,11 @@ const Studio=(()=>{
     return `<div class="c-header">
       <button type="button" class="c-logo" data-do="go" data-key="overview" title="${H(full)}" aria-label="Обзор проекта">${logo}<b>MY E3</b></button>
       <nav class="c-groups" aria-label="Группы вкладок">${categories}</nav>
-      ${tool('more','overview','Все вкладки','Все '+keys.length,'aria-expanded="false" aria-controls="extra-tabs"')}
+      ${tool('more','overview','Все виды (Ctrl+K)','Все виды','aria-expanded="false" aria-controls="extra-tabs"')}
       <div class="c-user"><span class="c-state ${cls}" title="${H(status)}"><i></i><span>${H(status)}</span></span>${sel}
       ${tool('panel','panel','Свойства и расчёты (I)','','aria-pressed="'+opened+'"')}</div></div>
       <div class="c-views" role="tablist" aria-label="${H(cur)}">${visible.map(tabItem).join('')}</div>
-      <div id="extra-tabs" class="c-pop" aria-label="Все вкладки" hidden>
+      <div id="extra-tabs" class="c-pop" aria-label="Все виды" hidden>
        <div class="c-finder">${icon('cross')}<input type="search" id="find-object" aria-label="Найти в проекте" placeholder="Вкладка, УГО, аппараты, контакты, условия…" autocomplete="off" spellcheck="false"><kbd>/</kbd></div>
        <div id="found-items" hidden></div>${menuBody}</div>`
   }
@@ -205,7 +205,27 @@ const Studio=(()=>{
     const details=find('#details');
     const detail=model.details?.()||pad(model.title||titles[tab]);
     details.innerHTML=`<div class="c-cap"><b>${H(model.title||titles[tab])}</b>${tool('close','close','Закрыть свойства (Esc)')}</div>
-        <div class="c-detail">${detail}</div>`;
+        <nav class="c-props" aria-label="Сведения об объекте"></nav><div class="c-detail"></div>`;
+    const view=details.querySelector('.c-detail'),menu=details.querySelector('.c-props');
+    const body=document.createElement('div');body.innerHTML=detail;
+    const pages=[];
+    for(const el of [...body.querySelectorAll('[data-reading]')].reverse()){
+      pages.unshift([el.dataset.reading,el.innerHTML]);el.remove()
+    }
+    if(body.textContent.trim()||body.querySelector('svg,img,input'))pages.unshift(['Свойства',body.innerHTML]);
+    if(!pages.length)pages.push(['Свойства',detail]);
+    const select=i=>{
+     view.innerHTML=pages[i][1];
+     view.querySelectorAll('.card,.pad,.split').forEach(el=>{el.classList.remove('card','pad','split');el.classList.add('c-reading')});
+     [...menu.children].forEach((el,n)=>el.setAttribute('aria-current',String(n===i)));
+     view.scrollTop=0
+    };
+    menu.hidden=pages.length<2;
+    if(!menu.hidden)for(const [i,[name]] of pages.entries()){
+     const button=document.createElement('button');button.type='button';button.textContent=name;
+     button.onclick=()=>select(i);menu.append(button)
+    }
+    select(0);
     details.hidden=false;find('.c-stage').classList.add('open');
     find('[data-cmd="panel"]').setAttribute('aria-pressed','true');frame?.update()
   }
@@ -310,6 +330,11 @@ const Studio=(()=>{
     }else if(popup.contains(document.activeElement))btn.focus({preventScroll:true})
   }
   function inspect(){opened=true;display()}
+  root.addEventListener('wheel',e=>{
+    const n=e.target.closest('.c-views,.c-groups');
+    if(!n||e.ctrlKey||e.metaKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY)||n.scrollWidth<=n.clientWidth)return;
+    e.preventDefault();n.scrollLeft+=e.deltaY*(e.deltaMode===1?16:1)
+  },{passive:false});
   root.addEventListener('click',e=>{
     if(e.target.closest('.c-finder'))return;
     const action=e.target.closest('[data-cmd]');if(!action){menu(false);return}
@@ -331,7 +356,7 @@ const Studio=(()=>{
     pauseReplay();opened=false;element='';motion=null;tab=k;display()
   });
   document.addEventListener('keydown',e=>{
-    if((e.key==='/'||e.key==='?')&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.target.closest('input,select,textarea,[contenteditable]')){
+    if(((e.ctrlKey||e.metaKey)&&e.code==='KeyK')||(e.key==='/'||e.key==='?')&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.target.closest('input,select,textarea,[contenteditable]')){
       e.preventDefault();menu(true);find('#find-object').focus({preventScroll:true});return
     }
     if(e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey)return;

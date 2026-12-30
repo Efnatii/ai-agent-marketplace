@@ -352,7 +352,7 @@ function risksView(){
    if(goal&&!pick[2](goal)){pick=filters[0];sel.findings='all'}
    if(goal)pg=Math.floor(data.filter(pick[2]).indexOf(goal)/90)
  }
- setbar(choices(filters.map(([k,t,f])=>[k,t+' · '+(k==='points'?points.length:data.filter(f).length)]))+spacer+inp(pick[0]==='points'?'Режим или аппарат':'Найти проверку'));
+ setbar(modeBar(filters.map(([k,t,f])=>[k,t+' · '+(k==='points'?points.length:data.filter(f).length)]))+spacer+inp(pick[0]==='points'?'Режим или аппарат':'Найти проверку'));
  if(pick[0]==='points')return pointsTable(points);
  sheet(page(data.filter(pick[2]).filter(x=>match(x)||match(findingSections[x.section])),['Тип','Наблюдение','Случаев','Причина','Раздел'],x=>tr([pill(heads[x.level]||x.level,['counterexample','constraint'].includes(x.level)?'bad':'alert'),esc(x.label),num(x.count),str(retryLabels[x.a?.category]),'<span title="'+esc(x.section)+'">'+str(findingSections[x.section]||x.section)+'</span>'],'openRisk',x.i))+
        (M.draft?note('Исходные условия. Сборка ещё не выполнена.'):note(M.summary.release?.scope||M.summary.scope)),'Области могут пересекаться. Нажмите на строку для проверки основания.')
@@ -398,7 +398,7 @@ async function render(){
    }
   if(cycle!==mark)return;
   document.body.dataset.view=tab;
-   const mode=['ownership','schedule','memory','study','catalogue','findings','progress','balance','protect','inputs','availability','joins','current'].includes(tab)?sel[tab]:null;
+   const mode=workModes(tab).some(([k])=>k===sel[tab])?sel[tab]:null;
     const zone=tab==='balance'&&$('sl_acCase')?.value&&opts.acCase!=='all'?opts.acCase:tab==='ownership'&&['cascade','controls'].includes(mode)?$('sl_op')?.value:
      tab==='memory'&&mode==='path'&&$('sl_memShot')?opts.memPath+'~'+opts.memShot:
      tab==='ownership'&&mode==='mount'?$('sl_mount')?.value:
@@ -429,7 +429,7 @@ async function render(){
      if(D.study?.choices.some(q=>q.id===id))trialDetail(id)
    }else if(tab==='catalogue'&&opts.criterionLink){
      const {mode:kind,key}=opts.criterionLink;delete opts.criterionLink;
-     if(kind==='tests'&&M.contracts.some(x=>x.id===key))showContract(key);
+     if(kind==='tests'&&(M.contracts.some(x=>x.id===key)||D.contract_results?.some(x=>x.id===key)))showContract(key);
      else if(kind!=='tests'&&Object.hasOwn(src,key))openBasis(key);
      else $('status').textContent='В этой сборке указанная запись отсутствует.'
    }else if(tab==='catalogue'&&$('detail').dataset.criterion){

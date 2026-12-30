@@ -51,7 +51,7 @@ function registry(){
  }).join('');
  if(e.contacts?.length)explain+='<hr>'+label('Группы схемы')+`<div class="pills">${e.contacts.map(k=>button('el',k,k,'compact')).join('')}</div>`;
  if(check.rules)explain+=`<hr>${check.rules.map(k=>button('req',k,k,'link')).join(' · ')}`;
- explain+=`<hr><details><summary>Точный критерий и запись проверки</summary><div class="code">${H(JSON.stringify({check,evidence:e},null,1))}</div></details>`;
+ explain+=`<div data-reading="Запись проверки"><div class="code">${H(JSON.stringify({check,evidence:e},null,1))}</div></div>`;
  return split(cols(ledgerStats,`<section class="card" id="requirements">${table(['ID','Условие','Итог'],rows)}</section>`),pad(`<div class="break">${attrs+explain}</div>`),true)
 }
 function catalog(){
@@ -89,7 +89,7 @@ function trace(){
  kv('Предел ветвей',opt.budget)+kv('Предел переходов',fmt(opt.transition_limit))+
  kv('Аппараты',opt.catalog.join(' · '))+kv('Приоритеты',opt.objectives.map(k=>objective[k]).join(' → '))+
  `<p class="note">${H(D.note)}</p>${D.pins.map(x=>kv(x.name,'Ред. '+x.revision+' · '+x.fingerprint.slice(0,10))).join('')}
- <details><summary>Все настройки запуска</summary><div class="code" style="white-space:pre-wrap">${H(JSON.stringify(opt,null,2))}</div></details>`;
+ <div data-reading="Настройки запуска"><div class="code" style="white-space:pre-wrap">${H(JSON.stringify(opt,null,2))}</div></div>`;
  const stages=table(['Этап','В этой сборке'],saved.map(([k,z])=>tr([`<code>${H(k)}</code>`,badge(z?'Из кэша':'Пересчитано',z?'blue':'good')])).join(''),'table-tight');
  let right=pad(`<h2>Граница результата</h2><p>Применимость ограничена заданной моделью. Нет подтверждения для изготовления, монтажа и эксплуатации.</p>
  <p>Файл содержит расчётные данные этой сборки. Текущее состояние проекта проверяется командой verify.</p>

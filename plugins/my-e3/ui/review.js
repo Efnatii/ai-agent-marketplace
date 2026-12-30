@@ -156,7 +156,7 @@ function changedBasis(x){
     detail.push('<b>'+H(d.relay)+'</b> · '+cards+(items.length?'<br>'+items.join(' · '):''))
  }
  if(!detail.length&&u.topology)detail.push('Другой путь через контакты');
- return detail.length?`<details><summary>Что меняется · ${detail.length}</summary><div class="sub">${detail.map(y=>'<p>'+y+'</p>').join('')}</div></details>`:''
+ return detail.length?`<div class="changes"><b>Изменения · ${detail.length}</b><div class="sub">${detail.map(y=>'<p>'+y+'</p>').join('')}</div></div>`:''
 }
 function attemptsView(){
  const p=S.policy||{observations:[],stopped:[]};

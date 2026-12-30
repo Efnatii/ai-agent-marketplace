@@ -7,15 +7,12 @@ const asNumber=(v,prec=3)=>v==null?sub('—'):val(v,prec);
 const signUnits=(v,unit)=>v==null?'—':(v>0?'+':'')+num(v,4)+' '+unit;
 function protectView(){
  const p=D.adjacent_protections||[],cases=D.time_bands||[],loops=D.ct_circuits||[];
- const menu=[['ladder','Пары защит',p.length],['order','Без запаса',p.length],['bands','Время и ток',cases.length],
-     ['limits','Токи КЗ',D.pair_limits?.length],['ct','Цепи ТТ',loops.length],['inlets','Вводы и связь',D.inlet_paths?.length],
-     ['cuts','Отключение',D.feeder_cuts?.length],['pe','Непрерывность PE',D.pe_routes?.length],
-     ['secondary','Разделение',D.isolated_outputs?.length]].filter(x=>x[2]);
+ const menu=workModes(tab);
  if(!menu.length){setbar('');return sheet(note('Нет результатов по защитам.'))}
  if(!menu.some(x=>x[0]===sel.protect))sel.protect=menu[0][0];
  const mode=sel.protect;
  const open=p.filter(x=>x.band_ok==null),red=p.filter(x=>x.long_time_reserve===false);
- setbar(choices(menu)+spacer+inp('Аппарат или ветвь'));
+ setbar(modeBar(menu)+spacer+inp('Аппарат или ветвь'));
  if(Object.hasOwn(cutKinds,mode))return cutTable(mode);
  if(mode==='limits'){
    const limits=D.pair_limits;
@@ -138,10 +135,10 @@ const motionEvent={motion:'Срабатывание',suppressed:'Запрет п
  cancel:'Отмена',environment:'Условия',reading:'Показания'};
 function pickupBoard(){
  const physical=D.instrument_channels||[],records=D.measurement_quality||[],events=D.plant_events||[],v=sel.pickup;
- const views=[['wiring','Место измерения',physical.length],['values','Пороги',records.length],['motion','Исполнение',events.length]].filter(x=>x[2]);
+ const views=workModes(tab);
  const cases=uniq(events.map(x=>x.case));
  if(!cases.includes(opts.fieldCase))opts.fieldCase=cases[0];
- setbar(choices(views)+(v==='motion'?combo('fieldCase',cases.map(k=>[k,k]),opts.fieldCase,'Опыт'):'')+spacer+inp('Сигнал или источник'));
+ setbar(modeBar(views)+(v==='motion'?combo('fieldCase',cases.map(k=>[k,k]),opts.fieldCase,'Опыт'):'')+spacer+inp('Сигнал или источник'));
  if(v==='motion'){
    const list=events.filter(x=>x.case===opts.fieldCase&&match(x));
    return sheet(page(list,['мс','Действие','Аппарат','Подробности','Удержание, мс'],x=>tr([val(x.t),pill(motionEvent[x.event]||x.event,['cancel','suppressed','jam'].includes(x.event)?'alert':'info'),
@@ -238,6 +235,6 @@ function protectionReading(t,r){
     'Вниз, А':x.i_down,'Разность, А':num(x.delta),'Различных путей':x.paths.length,'Диапазонов':x.tests.length})+
     x.paths.slice(0,3).map(v=>div(mono(v.arcs.join(' → ')),'cond')).join(''))).join('');
  else h+=(r.required?format(t.kind==='sections'?{'Нужно секций':r.required,'Найдено':r.sections.join(', '),'Вводы':r.ports.join(', ')}:
-     {'Полюсов задано':r.required,'Найдено':first.poles.length}):'')+r.rows.map(x=>'<details><summary>'+esc([x.tag,cutMode(x.profile)||x.service].filter(Boolean).join(' · '))+' '+test(x.passed)+'</summary>'+cutBody(x)+'</details>').join('');
+     {'Полюсов задано':r.required,'Найдено':first.poles.length}):'')+r.rows.map(x=>split([x.tag,cutMode(x.profile)||x.service].filter(Boolean).join(' · '),test(x.passed)+cutBody(x))).join('');
  return h+note(r.scope)
 }

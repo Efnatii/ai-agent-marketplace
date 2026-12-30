@@ -98,8 +98,7 @@ function draftingSetup(){
 function revealView(){
  const n=$('nav'),on=n.querySelector('button.on');
  if(!on)return;
- const left=n.querySelector('#allviews')?.offsetWidth||0;
  const delta=on.offsetLeft-n.scrollLeft;
- if(delta<left)n.scrollLeft=on.offsetLeft-left;
+ if(delta<0)n.scrollLeft=on.offsetLeft;
  else if(delta+on.offsetWidth>n.clientWidth)n.scrollLeft=on.offsetLeft+on.offsetWidth-n.clientWidth
 }

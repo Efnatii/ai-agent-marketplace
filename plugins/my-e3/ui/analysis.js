@@ -121,7 +121,7 @@ function transferView(){
  if(state===2)summary+=flag('Есть нарушение управляющей функции. Проверьте моменты отпускания и включения.','danger');
  if(state===1)summary+=flag('Есть кратковременная индикация или наложение. Условия устойчивого режима проверены отдельно.');
  const w=profile?{events:profile.records}:warn.find(z=>z.events?.length);
- if(w)summary+=`<details><summary>Контактные группы во времени</summary>${table(['мс','Событие'],w.events.map(([x,k,z])=>tr([fmt(x),profile?moment('transfer',x,k,k+' → '+z):H(k)+' → '+z])).join(''),'table-tight')}</details>`;
+ if(w)summary+=`<div data-reading="События контактов">${table(['мс','Событие'],w.events.map(([x,k,z])=>tr([fmt(x),profile?moment('transfer',x,k,k+' → '+z):H(k)+' → '+z])).join(''),'table-tight')}</div>`;
  summary+=`<hr><div class="items">${button('rowDiagram',a,'До · '+a)}${button('rowDiagram',b,'После · '+b)}</div>`;
  const side=pad(summary);
  const chart=card(strip(`<h2>От строки к столбцу</h2>${choice('corner',Array.from({length:Math.ceil(scope.length/(n*(n-1)))},(_,i)=>[i,'Границы '+(i+1)]),corner,'Набор задержек')}`)+

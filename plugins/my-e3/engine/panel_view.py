@@ -50,14 +50,26 @@ def context(name,b):
         settings=it.get('settings',{}),frozen=it.get('frozen'),embedded=it.get('embedded',False),
         decisions=it.get('decisions',[]),reviews=it.get('reviews',[]),review_log=it.get('review_log',[]),
         contracts=it.get('contracts',[]),regions=it.get('regions',{}),stages=sorted(b['results']),
+        view_sizes={k:len(v) if isinstance(v,(dict,list)) else int(bool(v)) for k,v in b['results'].items()},
+        branch_keys={v['signal']:list(v.get('branches') or ['SET']) for v in b['results'].get('circuits',[])},
+        responses=any(x.get('response') for x in b['results'].get('interventions',[])),
+        study_views=_study_views(b['results'].get('study')),
         kind=it['kind'],draft=not b.get('build'))
+
+
+def _study_views(study):
+    if not study:
+        return {}
+    computed=[study.get('base')]+[q.get('metrics') for q in study.get('choices',[]) if q.get('state')=='computed']
+    return dict(checks='ids' in (study.get('observations') or {}),
+                ranges=any(m and m.get('timing') for m in computed))
 
 
 def template(model,parts,glyphs,hosted=False):
     ui=ROOT/'ui'
     tpl=(ui/'panel.html').read_text('utf8')
-    code='\n'.join((ui/f).read_text('utf8')for f in ('panel.js','evidence.js','diagnostics.js','criterion-trace.js','supplies.js','protection.js','trials.js','timerange.js','operators.js','statecost.js','acload.js','lineage.js','memory.js','drafting.js','drafting-circuit.js','workspace.js'))
-    style='\n'.join((ui/f).read_text('utf8')for f in ('panel.css','workspace.css','diagnostics.css','drafting.css'))
+    code='\n'.join((ui/f).read_text('utf8')for f in ('panel.js','evidence.js','diagnostics.js','criterion-trace.js','supplies.js','protection.js','trials.js','timerange.js','operators.js','statecost.js','acload.js','lineage.js','memory.js','drafting.js','drafting-circuit.js','navigation.js','workspace.js'))
+    style='\n'.join((ui/f).read_text('utf8')for f in ('panel.css','workspace.css','diagnostics.css','drafting.css','navigation.css'))
     csp="'sha256-"+b64(sha256(code.encode('utf8')).digest())+"'"
     tpl=tpl.replace("script-src 'unsafe-inline'","script-src "+csp)
     if hosted:tpl=tpl.replace("connect-src 'none'","connect-src 'self'")

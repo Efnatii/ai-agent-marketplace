@@ -1,0 +1,137 @@
+/* Sections follow the original drawing viewer. The two strips share no overflow menu. */
+body{grid-template-rows:44px 34px 36px minmax(0,1fr) 31px}
+body:has(#bar:empty){grid-template-rows:44px 34px 0 minmax(0,1fr) 31px}
+body>main{grid-area:4/1;min-width:0}
+body>footer{grid-area:5/1}
+#ribbon{grid-area:1/1}
+#sections{position:relative;display:flex;align-items:center;flex:0 1 auto;height:100%;min-width:0;margin:0 5px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
+#sections::-webkit-scrollbar{display:none}
+#sections button,#allviews{display:inline-flex;align-items:center;gap:10px;height:100%;padding:0 16px;flex:none;font-size:13px;border:0;background:transparent;color:var(--muted);font-weight:500;outline-offset:-3px}
+#sections button small{font:11px var(--mono);color:var(--muted)}
+#sections button:hover,#allviews:hover{background:var(--head);color:var(--ink)}
+#sections button.on{box-shadow:inset 0 2px var(--accent);background:var(--head);color:var(--ink)}
+#sections button.on small{color:var(--accent)}
+#allviews{padding:0 10px;gap:6px;font-size:12px}
+#allviews[aria-expanded=true]{background:var(--soft);color:var(--accent)}
+#ribbon kbd,.lookup kbd{color:var(--muted);font:11px var(--mono);border:1px solid var(--edge);padding:1px 4px}
+#tools{margin-left:auto}
+nav#nav{grid-area:2/1;align-self:stretch;background:var(--panel);padding:0 6px;scroll-padding-inline:6px;border-bottom:1px solid var(--edge)}
+#nav button{font-size:12.5px;padding-inline:15px}
+#nav button.on{color:var(--accent);background:var(--soft);font-weight:500}
+#bar{grid-area:3/1}
+#bar:empty{border:0}
+#bar select#workMode{width:auto;max-width:min(48vw,245px);font-family:var(--font);font-weight:500;color:var(--ink);background:var(--surface);border-color:var(--snap)}
+#bar select#workMode+#sl_seq{margin-left:0}
+#bar:has(#workMode) .rule{display:none}
+#directory{grid-row:3/5;grid-column:1;min-width:0;min-height:0;display:flex;flex-direction:column;z-index:30;background:var(--surface)}
+.lookup{display:flex;align-items:center;gap:14px;padding:8px 16px;flex:none;background:var(--head);border-bottom:1px solid var(--edge)}
+#locate{font-size:14px;flex:auto;max-width:none;min-width:0;height:30px;margin:0}
+#matches{font:12px var(--mono);color:var(--muted)}
+#leaveDirectory{border:0;background:transparent;display:flex;align-items:center;gap:8px}
+#destinations{overflow-y:auto;overflow-x:hidden;padding:10px 20px 16px;display:grid;align-content:start;align-items:start;grid-template-columns:minmax(0,1fr);gap:16px}
+#destinations h2{font:600 14px var(--font);color:var(--accent);padding:5px 0 6px;border-bottom:1px solid var(--snap);margin:0}
+.locLine,.locRecords button{display:grid;grid-template-columns:140px minmax(0,1fr);gap:8px;align-items:baseline;padding:2px 0;border-bottom:1px solid var(--edge)}
+.locLine strong{font-size:12.5px;font-weight:600;overflow-wrap:anywhere}
+.locLine>div{display:flex;flex-wrap:wrap;align-items:center}
+#destinations button{border:0;background:none;color:var(--ink);border-radius:0;min-height:24px;white-space:normal;overflow-wrap:anywhere;text-align:left}
+#destinations .locLine button{font-size:12.5px;line-height:1.35;padding:2px 9px;min-height:22px}
+#destinations .locLine button+button{border-left:1px solid var(--edge)}
+#destinations button:hover,#destinations button:focus-visible,#destinations button.on{background:var(--soft);color:var(--accent)}
+#destinations button:focus-visible{outline-offset:-2px}
+.locRecords{grid-column:1/-1}
+#destinations .locRecords button{width:100%;grid-template-columns:96px minmax(100px,22%) minmax(0,1fr);padding:7px 0;border-bottom:1px solid var(--edge)}
+.locRecords .mono{color:var(--accent)}
+.locRecords span:last-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+@media(min-width:1280px){
+ #destinations{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:30px}
+}
+@media(max-width:1340px){
+ #sections button{padding-inline:11px;gap:7px}
+ #nav button{padding-inline:12px}
+ #allviews kbd{display:none}
+}
+@media(max-width:1110px){
+ #sections button{padding-inline:10px}
+ #sections small{display:none}
+ #nav button{padding-inline:10px}
+}
+@media(max-width:1000px){
+ #allviews span{display:none}
+ #sections button{padding-inline:8px;font-size:12px}
+}
+@media(max-width:700px){
+ #nav button{padding-inline:9px;font-size:12px}
+ #destinations{padding-inline:10px}
+ .locLine{grid-template-columns:1fr;gap:0}
+ .locLine>strong{padding:3px 0}
+ #destinations .locRecords button{grid-template-columns:84px minmax(0,1fr)}
+ .locRecords span:last-child{grid-column:1/-1}
+ #matches,.lookup kbd{display:none}
+ .lookup{padding:6px}
+ #allviews{padding-inline:8px}
+}
+@media(max-width:590px){
+ body{grid-template-rows:39px 33px 36px minmax(0,1fr) 30px}
+ body:has(#bar:empty){grid-template-rows:39px 33px 0 minmax(0,1fr) 30px}
+}
+
+/* The selected item has one edge and one scroll position. */
+#detail header{display:block;padding:0 0 3px;margin:0 0 8px}
+#detail .propertyTitle{display:flex;align-items:center;gap:6px;min-height:38px}
+#detail .propertyTabs{display:flex;flex-wrap:wrap;gap:0 10px}
+#detail .propertyTabs button{font:12px/1.32 var(--font);min-height:28px;padding:1px 3px;color:var(--muted);border:0}
+#detail .propertyTabs button[aria-current=true]{color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+#detail .reading{width:100%;min-width:0}
+#detail .reading .wide{border:0;box-shadow:none;margin:8px 0 12px;max-height:none;min-height:0}
+#detail .reading :is(.cond,.formula,.note,.observed,.excerpt,pre){border:none;background:none;border-radius:0;box-shadow:none;padding:3px 0;margin:4px 0;max-height:none;white-space:pre-wrap;overflow-wrap:anywhere}
+#detail .reading :is(.cond,.formula){font:13px/1.55 var(--mono)}
+#detail .reading pre{font:12px/1.5 var(--mono);overflow:visible}
+#detail .reading h3{font-weight:600;margin:13px 0 4px;color:var(--muted)}
+#detail .reading h3:first-child{margin:0 0 5px;color:var(--ink)}
+#detail .observed .reason,#detail .reading .note.warn{color:var(--hot);font-weight:500}
+#detail .failReason .reason{color:var(--danger)}
+#detail .measureTimes{display:flex;flex-wrap:wrap;column-gap:14px}
+#detail .reading .pill{border:0;background:none;padding:1px;white-space:normal;font-size:12px}
+#detail .reading th,#detail .reading td{background:transparent;font-size:12px;padding:6px 4px;line-height:1.4}
+#detail .reading th{color:var(--muted)}
+#detail .reading th:first-child,#detail .reading td:first-child{padding-left:0}
+#detail .reading :is(.roww,.evrow){border-radius:0;background:transparent;box-shadow:none;padding-block:4px}
+#detail .reading button:not(.study-cell),.sourceRef,.testTitle{display:inline-block;max-width:100%;height:auto;min-height:23px;white-space:normal;overflow-wrap:anywhere;text-align:left;line-height:1.45;border:0;border-radius:0;color:var(--accent);background:transparent;padding:1px 0;margin:0 9px 0 0}
+#detail .reading td button.testTitle{margin:0;font-size:12px;font-weight:500}
+#detail .reading button:hover,button.sourceRef:hover,button.testTitle:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+#detail .reading :is(th,td):last-child:not(:first-child){padding-right:1px}
+#detail .reading table button{margin:0}
+#detail .reading .criterionEvidence td:last-child .pill{white-space:nowrap}
+#work button.sourceRef{display:block;padding:5px 1px;border-bottom:1px solid var(--edge);width:100%}
+body[data-view=catalogue] #work tr[data-a=basis] td:first-child .mono{white-space:nowrap}
+body[data-view=catalogue] #work tr[data-a=basis] td:nth-child(2){width:39%;min-width:180px}
+body[data-view=catalogue] #work tr[data-a=basis] td:last-child{width:32%;overflow-wrap:anywhere}
+body[data-view=catalogue] #work tr[data-a=basis] td:nth-child(3) .pill{white-space:normal}
+#work .recordLink{font:12px/1.4 var(--mono);background:transparent;border:0;padding:1px;margin:1px 6px 1px 0;white-space:normal;text-align:left;overflow-wrap:anywhere;min-height:21px}
+#work .recordLink:hover{text-decoration:underline;text-underline-offset:3px}
+body[data-view=catalogue] #work tr[data-a=named] td:first-child .mono{display:inline-block;width:max-content;max-width:16em;white-space:normal;overflow-wrap:anywhere}
+#work .recordLink.good:before{content:"✓ "}
+#work .recordLink.bad:before{content:"× "}
+#work .recordLink.alert:before{content:"? "}
+#destinations .locLine.single button{grid-column:1/-1;padding-left:0;font-weight:600}
+@media(min-width:1280px){
+ #destinations{gap:10px 28px}
+ #destinations:not(:has(.locRecords)):has(>section:nth-child(6)){display:block;columns:2;column-fill:balance}
+ #destinations>section{break-inside:avoid-column;padding-bottom:10px}
+}
+#allviews svg{flex:none}
+@media(min-width:701px) and (max-width:869px){
+ #brand b{display:none}
+ #tools .pill{font-size:0;width:20px;padding:0 5px}
+}
+#detail .reading .recordLink{margin-inline-end:10px}
+#detail .reading .formula{font-size:13px}
+#detail .reading .measureTimes button{margin:0 4px 0 0}
+#detail .reading .measureTimes{column-gap:12px}
+@media(max-width:920px){
+ #detail .reading td .pill{font-size:11px}
+ #detail .reading th{white-space:normal}
+}
+@media(max-width:700px){
+ #detail{width:100%;min-width:0;position:absolute;inset:0;z-index:8}
+}

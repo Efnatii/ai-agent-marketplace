@@ -179,11 +179,7 @@ function firstCheck(rows){
    }).join('')
  }
  const label=failed?mismatchCaption(t):t.title;
- const more=btn('Открыть проверку','named',t.id,'','Показать условия и результаты '+t.id);
- const sig=r.output||r.signal;
- const link=sig&&D.logic?.[sig]?chip(sig,'showFn',sig):'';
- return div('<div class="reason">'+esc(label)+'</div>'+(moments?div(moments,'measureTimes'):'')+
-    div(more+link,'measureCard'),failed?'observed failReason':'observed')
+  return div('<div class="reason">'+esc(label)+'</div>'+(moments?div(moments,'measureTimes'):''),failed?'observed failReason':'observed')
 }
 const statusKey={wrong:['×','Расхождение'],open:['?','Не хватает данных'],right:['✓','Совпало'],absent:['–','Нет проверки'],review:['↺','Пересмотр'],past:['·','История']};
 function statusNote(k){

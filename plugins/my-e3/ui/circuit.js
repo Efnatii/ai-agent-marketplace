@@ -21,7 +21,7 @@ function overviewPanel(){
   if(q.warnings)lead+=button('go','transfer',fmt(q.warnings)+' предупреждений по времени','link');
   const devices=Object.values(net.devices).map(t=>tr([button('el',t.id,t.id,'link'),H(t.code),t.uses.length+' / '+D.cards[t.code].groups.length],'el',t.id)).join('');
   return pad(lead)+pad(button('go','search','Выбор варианта')+' '+button('go','ledger','Требования'))+
-    `<details class="more-data"><summary>Аппараты и занятые группы</summary>${table(['Аппарат','Тип','Группы'],devices)}</details>`
+    `<div data-reading="Аппараты и группы">${table(['Аппарат','Тип','Группы'],devices)}</div>`
 }
 // A shortest path demonstrates continuity. The drawing needs every closed parallel arm.
 // A complete arm is shown only when its upstream feed and its own load are connected.

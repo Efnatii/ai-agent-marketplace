@@ -151,7 +151,7 @@ function trialBoard(){
   const pages=Math.max(1,Math.ceil((all.length-1)/pageSize));
   const no=Math.min(pages-1,Math.max(0,Number(opts.studyBlock)||0));
   const ranges=uniq(all.flatMap(r=>(r.metrics.timing||[]).map(t=>t.source+' → '+t.sink)));
-  setbar(choices([['comparison','Сравнение'],...(s.observations?.ids?[['checks','По условиям']]:[]),...(ranges.length?[['range','Запас времени']]:[]),['table','Все варианты · '+rows.length],['skipped','Без расчёта · '+skipped.length]])+
+  setbar(modeBar()+
       (mode==='checks'?combo('studyFilter',[['relevant','Цель и изменения'],['delta','Изменился итог'],['negative','С расхождением'],['unknown','Нет данных'],['all','Все проверки']],opts.studyFilter||'relevant','Показывать'):'')+
       (mode==='range'&&ranges.length>1?combo('studyPair',ranges.map(r=>[r,r]),opts.studyPair||ranges[0],'Пара команд'):'')+
       spacer+(paged?combo('studyBlock',Array.from({length:pages},(_,i)=>[i,(i*pageSize+1)+'–'+Math.min((i+1)*pageSize,all.length-1)]),no,'Группа вариантов'):

@@ -25,7 +25,7 @@ function acBoard(){
  const filter=['paths','phase'].includes(mode);
  if(!p.cases.includes(opts.acCase))opts.acCase='all';
  const show=x=>(!filter||opts.acCase==='all'||opts.acCase===x.case)&&match(x);
- setbar(choices([['phase','По полюсам'],['paths','Пути питания'],['loads','Нагрузки'],['options','Перебор']])+
+ setbar(modeBar()+
   (filter?combo('acCase',[['all','Все режимы'],...p.cases.map(k=>[k,k])],opts.acCase,'Режим'):'')+spacer+inp('Ветвь, режим, полюс'));
  const top=stats([['Задано режимов',num(r.cases)],['Рассмотрено',num(r.tried)+' / '+r.total],['Максимум на вводах и связи секций',pct(r.maximum)],
   ['Пути',pctx(r.paths-r.invalid_paths,r.paths)],['Превышений',num(r.failed)],['Полюса без оценки',num(r.unknown)]])+
@@ -92,7 +92,7 @@ function acDiagram(){
  const y0=top+97,itemHeight=70,lower=y0+itemHeight*lowest;
  const banks=(D.network.banks||[]).filter(z=>z.selected);
  const h=lower+banks.length*100+55;
- setbar(choices([['main','Однолинейная'],['part','Ветвь'],['all','Все назначения']])+
+ setbar(modeBar()+
   combo('acCase',values.map(q=>[q.id,q.title]),mode.id,'Режим')+spacer+btn('Запас по полюсам','acMode',mode.id));
  let s=txt(22,27,clipped(mode.title,39),'zone','start')+
    txt(width-22,27,num(mode.values.v_ll)+' / '+num(mode.values.v_ln)+' В','tech','end');

@@ -14,7 +14,7 @@ const CanvasViews=(()=>{
  const numState=(i,act,l)=>choice(act,F.rows.map((u,k)=>[k,'№ '+k]),i,l);
  const group=(html,sel)=>{const t=document.createElement('template');t.innerHTML=html;return t.content.querySelector(sel)};
  const inner=(html,sel)=>group(html,sel)?.innerHTML||'';
- const fold=(caption,body)=>body?`<details class="more-data"><summary>${H(caption)}</summary>${body}</details>`:'';
+ const readingPage=(caption,body)=>body?`<div data-reading="${H(caption)}">${body}</div>`:'';
  const groups={overview:'Область и ограничения',review:'Статистика и связи',logic:'Состав функций',trace:'Параметры и история сборок',
    time:'Критерии выдержки',power:'Точки сети и расчёт',transfer:'Условия испытаний',library:'Способы реализации',
    reserve:'Границы и допуски',ledger:'Все требования',faults:'Все испытания'};
@@ -27,7 +27,7 @@ const CanvasViews=(()=>{
    data.querySelectorAll('.cards,.viz,.switch,.overview-flow').forEach(el=>el.remove());
    let more=data.innerHTML;
    if(tab==='sensor')more='';
-   return context+notes.join('')+fold(groups[tab]||'Дополнительные данные',more)
+   return context+notes.join('')+readingPage(groups[tab]||'Дополнительные данные',more)
  }
  const inspector=fn=>()=>side(fn());
  const tone=status=>({passed:mint,failed:red,rejected:red,open:amber,skipped:slate})[status]||slate;
@@ -117,7 +117,7 @@ const CanvasViews=(()=>{
      tools:chip('Ветвей',C.length)+chip('Испытано',S.unique||0)+chip('Прошли',S.passed||0,'good-text')+gap+cmd('here','К ветви '+short(v))+
       (net?button('go','circuit','Схема →'):S.leader?cmd('returnLeader','К '+short(S.leader)):''),
      note:klegend([mint,'Прошёл'],[red,'Отклонён'],[amber,'Проверить'],[slate,'Пропуск']),
-     details:()=>q?branchBody(q)+fold('Условия поиска',searchBasis()):pad('Вариант не выбран')}
+     details:()=>q?branchBody(q)+readingPage('Условия поиска',searchBasis()):pad('Вариант не выбран')}
  }
  function states(){
    const count=F.rows.length,n=D.inputs.length,outs=D.order,total=n+outs.length;
