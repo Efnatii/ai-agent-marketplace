@@ -167,7 +167,7 @@ def formal_index(it,shared=None):
                 for r in q['refs']:
                     sources[r].add(target)
                 signals = set()
-                for k in ('expr', 'intent', 'reset', 'required', 'given', 'must', 'expression', 'unless'):
+                for k in ('expr', 'intent', 'reset', 'required', 'admit', 'given', 'must', 'expression', 'unless'):
                     if k in q and kind in ('logic', 'properties', 'external'):
                         signals.update(F.names(F.parse(q[k])))
                 if kind == 'logic' and 'supply' in q:
@@ -304,7 +304,7 @@ def revise_logic(old, item, logic, sensors=None):
     known=set(current)|{x for m in item['modules'] for x in m.get('inputs',{})}
     owners={k:m for m in item['modules'] for k in m.get('logic',{})}
     for key, mod in logic.items():
-        fields(mod, ('expr','refs'), ('reset','delay_ms','release_ms','stages'))
+        fields(mod, ('expr','refs'), ('reset','delay_ms','release_ms','stages','admit'))
         ensure(key in current, 'Функция не найдена '+key)
         target = current[key]
         ensure(isinstance(mod['refs'], list) and set(mod['refs']) == set(target['refs']),

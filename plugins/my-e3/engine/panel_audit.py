@@ -102,7 +102,7 @@ def structural(m,pack):
         obligations=sorted({h for t in related for h in direct[t]})
         mappings=sorted({h for t in related for h in conditions[t]})
         bench=sorted({o for t in terms for o in actions[t]})
-        mapping.append(dict(signal=k,title=q['title'],module=m['owners']['logic.'+k][0],role=q['role'],behavior=q['behavior'],refs=q['refs'],
+        mapping.append(dict(signal=k,title=q['title'],module=m['owners']['logic.'+k][0],role=q['role'],behavior=q.get('behavior','comb'),refs=q['refs'],
           expr=q['expr'],pre=keys_in,successors=keys_out,through=routes,direct=sorted(direct[k]),conditions=sorted(conditions[k]),toggled=sorted(toggled[k]),
           consumers=bench,external=ext,rows=rows,local=local,wire=graph,on_off=tested,witness=flags,
           downstream_tests=obligations,downstream_properties=mappings,ready=bool(local and tested and graph),separate=bool(direct[k]or conditions[k])))
@@ -156,7 +156,8 @@ def diagnostics(m,g):
         results[key]=dict(id=key,label=title,stage=place,checked=size,wrong=errors,unknown=pending,
                           passed=None if assessment=='pending' else ok,text=comment,risk=risk,assessment=assessment)
     keep('CLAIMS','Формальные ограничения без пустых предпосылок','properties',g['properties'])
-    keep('LOCAL','Таблицы истинности всех местных условий','local',g['local'],str(sum(x['rows']for x in g['local']))+' наборов')
+    keep('LOCAL','Проводимость местных условий','local',g['local'],str(sum(x['rows']for x in g['local']))+' наборов · '+
+         str(sum(x.get('method')=='symbolic_conduction' for x in g['local']))+' символьных проверок')
     keep('CHECKPOINTS','Проверка действий на временных интервалах','states',g['states'])
     keep('PATHS','Путь от источника до потребителя','paths',g['paths'])
     keep('PE_PATH','Проверка непрерывности PE и отделения от N','earth',g['earth'],extra=not g['pe_issues'],risk='Сопротивление и фактические точки проверить при монтаже.')

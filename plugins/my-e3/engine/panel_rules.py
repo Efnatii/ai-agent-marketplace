@@ -92,12 +92,15 @@ def validate(m,reg):
                     for count in capacity.values():
                         integer(count,0,10000)
             else:
-                fields(q,('title','role','domain','expr','refs'),('behavior','evidence','delay_ms','release_ms','reset','strategy','critical','load_ma','pickup_ma','pickup_ms','intent','group','unit','target','required','supply','pulse_ref'))
+                fields(q,('title','role','domain','expr','refs'),('behavior','evidence','delay_ms','release_ms','reset','strategy','critical','load_ma','pickup_ma','pickup_ms','intent','group','unit','target','required','admit','supply','pulse_ref'))
                 ensure(q['role']in ROLES,'Неизвестная роль '+s)
                 style=q.get('behavior','comb')
                 ensure(style in STYLES,'Тип функции '+s)
                 F.parse(q['expr'])
-                for k in ('intent','reset','required'):
+                if 'admit' in q:
+                    ensure(style in ('hold','edge','latch'),'Условие приёма только для функций с фиксацией '+s)
+                    string(q['admit'],500)
+                for k in ('intent','reset','required','admit'):
                     if k in q:F.parse(q[k])
                 if style in ('latch','hold','edge','qualify','watchdog'):ensure('reset'in q,'Нет условия отмены '+s)
                 if style in ('ton','tof','qualify','watchdog'):ensure('delay_ms'in q,'Нет выдержки '+s)
@@ -302,6 +305,13 @@ def join(it, *, draft=False):
         for kind,sink in d.items():
             for n,q in (m.get(kind,{}).items()if kind in ('inputs','logic')else ((j['id'],j) for j in m.get(kind,[]))):
                 ensure(n not in sink or (kind=='inputs'and sink[n]==q),'Коллизия назначения '+n)
+                # Compile the optional pickup gate into the mandatory guard, never
+                # into the edge detector or the release path. The source stays intact.
+                if kind=='logic' and 'admit' in q:
+                    gate=q['admit']
+                    combined='('+q['required']+') & ('+gate+')' if q.get('required') else gate
+                    F.parse(combined)
+                    q=dict(q,required=combined)
                 sink[n]=q
                 owners.setdefault(kind+'.'+n,[]).append(code)
     ensure(not set(d['logic']).intersection(d['inputs']),'Функция не может быть своим входом')

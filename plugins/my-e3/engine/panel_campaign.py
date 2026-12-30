@@ -149,6 +149,7 @@ def metrics(b):
                  violations=sum(t.get('violations',0)for t in x['trials'])if x.get('observed')else None)
             for x in b['results'].get('timing_couplings',[])]
     return dict(bodies=a.get('bodies'),known_mm=a.get('known_mm'),timing=timing,
+                physical=b['results'].get('physical_measures'),
                 local=len(stats['local']),qualified=len(stats['qualified']),links=len(stats['links']),
                 chain=len(stats['chain']),experiments=measured(b),
                 confirmations=len(ok),failed=len(fail),pending=len(pending),
@@ -160,6 +161,9 @@ def unsuitable(hint,spec,change):
     if not hint:return None
     if (hint.get('fixed_profiles') or hint.get('timer_screen',{}).get('locked')) and (
             not spec.get('logic') and not spec.get('sensors')):
+        return hint['action']
+    if ((hint.get('time_fit') or {}).get('including_spread')=='unsat' and
+        not change['changed'] and not (set(spec.get('settings',{}))-{'budget','seed','focus','workers'})):
         return hint['action']
     if hint.get('bounds'):
         # Changing a timer or a downstream expression cannot make the fixed
@@ -291,7 +295,7 @@ def compile_study(it,run,previous):
             row.update(state='stalled',reason='Повтор той же причины. Измените способ решения.');continue
         if count>=request['max_trials']:
             row.update(state='budget',reason='За пределами бюджета серии');continue
-        if any(rule.get('stages') for rule in spec.get('logic',{}).values()):
+        if any(rule.get('stages') or rule.get('admit') for rule in spec.get('logic',{}).values()):
             from .panel_stages import assess
             screen=assess(item,raw,spec,change)
             row['screen']=screen
@@ -340,10 +344,17 @@ def compile_study(it,run,previous):
             remove=sorted(set(proof)-set(computed[1])))
         row['shared']=sum(v==k for k,v in lookup.items())
         row['stages']=len(lookup)
+        measures=row['metrics'].get('physical') or {}
+        initial=index['base'].get('physical') or {}
+        row['physical_delta']={k:measures[k]-initial[k]for k in ('installed_contacts','cases','spare','common_owners','observed_faults')
+                              if k in measures and k in initial}
+        row['wiring_changed']=bool(measures.get('wiring') and initial.get('wiring') and measures['wiring']!=initial['wiring'])
     if run:run.branch=None
     totals=dict(Counter(q['state']for q in index['choices']))
     info=dict(total=len(index['choices']),outcomes=totals,target=target,eligible=[x['id'] for x in index['choices'] if x['eligible']],
               active=BASE,manufacturing=False)
+    compared=[r['id']for r in index['choices'] if r.get('wiring_changed')]
+    info.update(compared_wiring=compared,reason=None if compared else 'Для указанного отказа альтернативная физическая схема не проверена.')
     full['study']=dict(index,**info,observations=observation_grid(full,index))
     return dict(summary,study=info),proof,full
 

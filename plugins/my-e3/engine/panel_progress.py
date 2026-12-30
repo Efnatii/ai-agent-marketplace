@@ -176,7 +176,7 @@ def function_evidence(model,data,proof):
              refs=q['refs'],stale_refs=hidden,context_refs=contextual,current_refs=referenced,
              basis_current=bool(referenced and not hidden),calculated=not set(reasons)-limits-{'basis'},
              inputs=fw,driving_inputs=sorted(roots[n]),outputs=successors[n],target=actuator,
-             local=local,truth_rows=sum(x['rows']for x in truth),state_proof=seq.get(n,{}).get('passed'),
+             local=local,truth_rows=sum(x['rows']for x in truth),symbolic=[x['branch']for x in truth if x.get('method')=='symbolic_conduction'],state_proof=seq.get(n,{}).get('passed'),
              memory=memory.get(n,{}).get('has_pair'),requires_history=n in history,
              demanded=sorted(expected.get(n,{})),implicit_initial=initial,hardware=owners,path=bool(branch and branch['proof']),
              command_seen=sorted(observed[n]),switched=sorted(changed[n]),properties=sorted(checked_properties[n]),

@@ -206,6 +206,14 @@ function retryEvidence(a){
  let text=limits?split('Окно снятия команды',format({'Пуск':ms(limits.start),'По длительности':'строго позже '+ms(limits.after),
     'По запрету':'не позднее '+ms(limits.latest),'При шаге 1 мс':'с '+ms(limits.earliest_tick),'Исключение':limits.exception||'Нет'})+
     note('Пустое окно при данных условиях опыта. Проверка диагностическая.',true)):'';
+ if(a.connections?.length)text+=split('Первое место проверки',table(['Аппарат','Группа','Канал','Выход'],
+    a.connections.map(q=>tr([mono(q.owner),mono(q.pair?.join(' – ')||'—'),readings.signal(q.source),readings.signal(q.output)]))))+
+    sub('Зависимых функций для повтора · '+num(a.regression_count));
+ if(a.window){
+    text+=split('Одна цепь',mono(a.clock.replace(/^diagnosis\.delay\./,''))+
+        (a.first_corner?div(chip(a.first_corner.case,'quickCase',a.first_corner.case)+' · '+ms(a.first_corner.t)+' · '+mono(a.first_corner.expr)):'')+
+        div(a.window.strict.map(n=>chip(n,'quickCase',n)).join(''))+references(a.window.refs))
+ }
  if(a.causes?.length){
    const buttons=a.causes.map(c=>{
       const tag=c.replace(/^contract_results\./,'criterion.').replace(/^diagnosis\./,'');
@@ -221,10 +229,11 @@ function retryEvidence(a){
 function retryDetail(q){
  const a=retryFor(q);if(!a)return '';
  const profiles=a.fixed_profiles||(a.timer_screen?[a.timer_screen.output]:[]);
- const terms={expr:'Пуск или условие',required:'Допуск',supply:'Питание',reset:'Отмена',intent:'Цель'};
+ const terms={expr:'Пуск или условие',admit:'Допуск захвата',required:'Допуск',supply:'Питание',reset:'Отмена',intent:'Цель'};
  let direct='';
- if(a.targets.length===1&&a.immediate?.[a.targets[0]]){
-   const key=a.targets[0],spec=D.logic?.[key]||{};
+ const inspect=a.inspection||a.targets;
+ if(inspect.length===1&&a.immediate?.[inspect[0]]){
+   const key=inspect[0],spec=D.logic?.[key]||{};
    const values=Object.entries(a.immediate[key]).map(([k,list])=>[terms[k]||k,spec[k]||list.join(', ')]);
    if(values.length)direct=split('Прямые условия · '+key,format(Object.fromEntries(values)))
  }
@@ -234,7 +243,7 @@ function retryDetail(q){
     (profiles.length&&existsTab('schedule')?div(profiles.map(k=>btn('Исполнения · '+k,'compareInputs',k)).join(''),'evrow'):'')+
     direct+retryEvidence(a)+
     (a.time_fit&&existsTab('schedule')?btn('Сравнить ограничения','jump','schedule|fit'):'')+
-    (a.targets.length?split('Выходы',linksFor(a.targets.slice(0,12))):'')+
+    (inspect.length?split('Выходы',linksFor(inspect.slice(0,12))):'')+
     (a.shared.length?split('Общий аппарат',linksFor(a.shared.slice(0,12))):'')+
     raw(a,'Основание выбора и зависимости')
 }

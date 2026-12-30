@@ -281,8 +281,9 @@ def evidence(build, req_id, offset=0, limit=20):
                 record['first']=next((q for q in saved.get('checks',[])if not q['passed']),
                                      next(iter(saved.get('checks',[])),None))
         elif kind=='logic':
-            record.update({k:obj[k] for k in ('expr','intent','reset','required','delay_ms','release_ms','behavior','supply','domain') if k in obj})
-            record['local']=[dict(branch=d['branch'],passed=d['passed'],rows=d['rows'])
+            record.update({k:obj[k] for k in ('expr','intent','reset','required','admit','delay_ms','release_ms','behavior','supply','domain') if k in obj})
+            record['local']=[dict(branch=d['branch'],passed=d['passed'],rows=d['rows'],
+                             method=d.get('method','table'),solver=d.get('solver'),space=d.get('nominal_space'))
                              for d in data.get('local',[]) if d['name']==key]
             record['actuator']=next((r for r in data.get('receivers',[]) if r['signal']==key),None)
         elif kind=='duties':

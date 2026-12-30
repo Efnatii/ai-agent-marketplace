@@ -81,6 +81,7 @@ def solve_single(it,run=None,previous=None):
         complete=totals['passed'] and all(x['passed'] for x in ctrl['local']+properties)and all(x['matched']for x in ctrl['receivers'])
         totals.update(passed=bool(complete),scope='Проводимость и логические условия · модель',relays=len(ctrl['relays']),
                       contacts=len(ctrl['contacts']),local=sum(x['rows']for x in ctrl['local']),properties=len(properties),
+                      symbolic=sum(x.get('method')=='symbolic_conduction'for x in ctrl['local']),
                       invalid=sum(not x['passed']for x in properties),interfaces=len(m['external']))
         results.update(**ctrl,properties=properties,logic=m['logic'],signals=m['inputs'],external=list(m['external'].values()),dependencies=m['arcs'])
         pack={}
@@ -320,6 +321,9 @@ def finish(it,m,results,totals,proof):
     from .panel_search import tree
     results['search_tree']=tree(results)
     results['search_settings']=dict(global_policy=m['settings'],regions=m['regions'])
+    from .panel_economy import economics,constraints as decision_limits
+    results['decision_limits']=decision_limits(results)
+    results['physical_measures']=economics(results,m['settings'])
     from .panel_progress import progress
     progress(m,results,proof,totals)
     from .panel_casefile import reconcile

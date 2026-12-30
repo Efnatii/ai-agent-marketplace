@@ -86,14 +86,14 @@ const cadMarks=(()=>{
   sources:{registry:'sheet',risks:'proof',tasks:'list',evidence:'trial',parents:'tree'},
   alarms:{issues:'flags',danger:'alarm',audit:'list'},balance:{phase:'pole',paths:'bus',loads:'watt',options:'phases'},
   catalogue:{matrix:'proof',routes:'list',roles:'proof',experiments:'trial',criteria:'sheet',basis:'sheet',scope:'diff',tests:'trial',other:'list'},
-  journal:{decisions:'edits',reviews:'note',modules:'model'},branch:{plot:'tree',list:'list'},
+  journal:{decisions:'edits',reviews:'note',modules:'model'},branch:{plot:'tree',list:'list',constraints:'bounds',equipment:'relay',admission:'storedPower'},
   schedule:{ownership:'interlock',deviations:'alarm',restore:'reset',replies:'feedback',decisions:'trial',diagram:'wave',bounds:'bounds',order:'order',fit:'width',devices:'onDelay',starts:'trigger',candidates:'timer',ports:'reset',guards:'low',pulses:'pulse',matrix:'table',windows:'width'},
   operation:{base:'base',all:'diff'},joins:{all:'link',routes:'through',crossing:'inputPair',internal:'input',transfer:'order',contrast:'diff',feedback:'feedback',followup:'trial',gaps:'gap',paired:'check',coupled:'order',candidate:'trial',history:'memory'},
   ownership:{common:'inputPair',loss:'missingPath',inputs:'open',cascade:'relay',mount:'mounting',controls:'button',components:'stack'},
   memory:{overview:'memory',path:'wave',lifecycle:'memory'},protect:{ladder:'pole',order:'alarm',bands:'axis',limits:'amp',ct:'current_sensor',inlets:'interlock',cuts:'open',pe:'protective',secondary:'isolation'},
   pickup:{wiring:'monitor',values:'analog',motion:'feedback'},availability:{levels:'dc',pairs:'table',lost:'missingPath',feeds:'source'},
   inrush:{summary:'limitInrush',members:'coil',cases:'wave'},
-  study:{comparison:'diff',checks:'trial',range:'bounds',table:'table',skipped:'gap'},
+  study:{comparison:'diff',physical:'relay',checks:'trial',range:'bounds',table:'table',skipped:'gap'},
   findings:{all:'list',failed:'fail',points:'crosshair',fixed:'base',retry:'pivot',missing:'gap'}
  };
  const zones={results:'trial',functions:'formula',links:'model',contacts:'open',apparatus:'breaker',bodies:'panel',coils:'coil',pickups:'in',paths:'bus',feeds:'source',timing:'timer',operating:'wave',limits:'bounds'};

@@ -36,7 +36,7 @@ function installEvidence(){
   studioTabs.set(id,f);tabs.push([id,evidenceNames[id]]);
  };
  register('schedule',scheduleBoard,'command_limits','command_windows timing_couplings time_fit pulse_guards pulse_outputs timer_sets timer_inputs timer_limits timer_choices timer_port_events timer_screen contract_results interval_scope sample_intervals arbitration_cases actuation_links corner_disagreements timer_recovery command_rulings');
- register('branch',branchBoard,'search_tree');
+ register('branch',branchBoard,'search_tree','decision_limits physical_measures');
  if(hasSection('memory_paths')){
    register('memory',memoryBoard,'memory_paths','memory_scope memory_lifecycle');
    titles.memory=5;sel.memory='overview'
@@ -252,6 +252,7 @@ function branchOutcome(x) {
  return [base,branchColour(x.status),selected?'good':x.status==='missing'?'alert':'plain']
 }
 function branchBoard(){
+ if(['equipment','admission','constraints'].includes(sel.branch))return decisionEvidence.branch(sel.branch);
  const tree=D.search_tree||[];
  if(!tree.length){setbar('');return sheet(note('Для этой сборки нет перебора.'))}
  if(sel.branch==='list'){

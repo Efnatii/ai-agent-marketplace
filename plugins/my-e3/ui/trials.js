@@ -60,6 +60,7 @@ function trialDetail(id){
   if(row.blocked_by?.length)h+=note(row.blocked_by.map(q=>trialBlock[q]).join(' · '),true);
   if(row.metrics){
     let z=row.metrics;
+    h+=decisionEvidence.changes(row);
     if(z.timing?.length)h+=split('Связанные команды',table(['Связь','Мин, мс','Макс, мс','Отклик и условия'],z.timing.map(q=>
       tr([mono(q.source+' → '+q.sink),val(q.low,4),val(q.high,4),test(q.verified)]))));
     let e=z.experiments;
@@ -152,6 +153,7 @@ function trialBoard(){
       spacer+(paged?combo('studyBlock',Array.from({length:pages},(_,i)=>[i,(i*pageSize+1)+'–'+Math.min((i+1)*pageSize,all.length-1)]),no,'Группа вариантов'):
       sub(s.target?clipped(trialSubject(s),45):'Условия приёмки сохранены')));
   const list=[control,...all.slice(1+no*pageSize,1+(no+1)*pageSize)];
+  if(mode==='physical')return decisionEvidence.variants(all,s);
   if(mode==='checks'&&s.observations?.ids)return trialMatrix(s,no);
   if(mode==='range'&&ranges.length)return trialRange(list,opts.studyPair||ranges[0]);
   if(mode!=='comparison'){

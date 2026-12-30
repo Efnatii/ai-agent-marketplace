@@ -59,7 +59,8 @@ function workModes(id){
     ['tests','Все проверки · '+applied.length],...(hasSection('requirement_groups')?[['experiments','Без повторов']]:[]),...(n?[['other','По другим основаниям · '+n]]:[])]
  }
  case 'journal':return [['decisions','Решения · '+M.decisions.length],['reviews','Согласования'],['modules','Состав']];
- case 'branch':return [['plot','Дерево'],['list','Все решения']];
+ case 'branch':return [['plot','Дерево'],['list','Все решения'],...(hasSection('decision_limits')?
+   [['constraints','Границы подбора'],['equipment','Исполнения'],['admission','Питание']]:[])];
  case 'schedule':return [['diagram','По времени','sample_intervals'],['bounds','Все наблюдения','interval_scope'],['order','Между аппаратами','timing_couplings'],['fit','Выбор выдержки','time_fit'],
   ['devices','Комплекты','timer_sets'],['starts','Пуск и пауза','timer_limits'],['candidates','Исполнения','timer_screen'],['ports','Вход и сброс','timer_port_events'],
   ['ownership','Приоритет команд','arbitration_cases'],['replies','Обратная связь','actuation_links'],
@@ -87,7 +88,7 @@ function workModes(id){
     if(!hasSection('study'))return [['comparison','Сравнение']];
   const s=D.study,checks=s?!!s.observations?.ids:M.study_views?.checks;
   const ranges=s?s.base?.timing?.length||s.choices.some(q=>q.state==='computed'&&q.metrics?.timing?.length):M.study_views?.ranges;
-  return [['comparison','Сравнение'],...(checks?[['checks','По условиям']]:[]),...(ranges?[['range','Запас времени']]:[]),
+  return [['comparison','Сравнение'],...(s?.base?.physical||hasSection('physical_measures')?[['physical','Схема и затраты']]:[]),...(checks?[['checks','По условиям']]:[]),...(ranges?[['range','Запас времени']]:[]),
    ['table','Все варианты'+(s?' · '+s.choices.length:'')],['skipped','Без расчёта'+(s?' · '+s.choices.filter(q=>q.state!=='computed').length:'')]]
  }
  case 'findings':return [['all','Все'],['failed','Расхождения'],...(has('electrical_observations')?[['points','Расчётные точки']]:[]),

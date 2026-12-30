@@ -177,7 +177,7 @@ def inspect_search(name,base,next_item,objective=None):
     if objective and not changed-set(PASSIVE):
         return dict(blocked=True,reason='unrelated_options',action=suggestion,
                     message='Изменены только параметры выполнения или описания. Причина отказа сохранится.')
-    if objective and (suggestion.get('time_fit')or{}).get('sampled_fit')=='unsat'and not (changed-{'seed','budget','focus'}-set(PASSIVE)):
+    if objective and any((suggestion.get('time_fit')or{}).get(k)=='unsat'for k in ('sampled_fit','including_spread')) and not (changed-{'seed','budget','focus'}-set(PASSIVE)):
         return dict(blocked=True,reason='interval',action=suggestion,message=suggestion['action'])
     if objective and suggestion['policy_can_affect'] is False:
         return dict(blocked=True,reason='unchanged_logic' if suggestion['category']=='logic' else 'fixed_inputs',
@@ -209,7 +209,8 @@ def optimize(name,parent,note,impact,settings,target=None,preview=False):
     if check['blocked']:return check
     estimate=feasibility(m)
     if estimate['blocked'] or preview:return dict(policy_check=check,feasibility=estimate,blocked=estimate['blocked'],preview=True)
-    update=propose(name,parent,note,impact,settings=settings)
+    update=propose(name,parent,note,impact,settings=settings,target=target)
+    if update.get('blocked'):return update
     run=compile_project(name,revision=update['revision'])
     answer=dict(revision=update,run=run,policy_check=check,blocked=False)
     if 'previous'in check:answer['delta']=diff(compiled(name,build_id=check['previous']),compiled(name,build_id=run['build']))

@@ -41,6 +41,8 @@ def witness(item, section):
         return first,digest([first,errors,bad])
     result=item.get('result') or {}
     first=result.get('worst') or result.get('first_failed') or result.get('counterexample')
+    if item.get('kind')=='contrast':
+        first=next((r for r in result.get('points',[]) if not r['passed']),first)
     if item.get('kind')=='timer_input' and result.get('failed'):
         first=result['failed'][0]
     if item.get('kind')=='event_order':
@@ -76,7 +78,7 @@ def category(section,contract=None):
     if kind in ('protection_pair','transformer_burden'):return 'protection'
     if kind=='timer_input':return 'time'
     if kind=='function_trace':return 'trace'
-    if kind=='future_conflict':return 'logic'
+    if kind in ('future_conflict','contrast','ownership'):return 'logic'
     if kind in FORMAL or method in ('event_response','state_reset'):return 'logic'
     if kind in POWER or kind=='supply_state':return 'supply'
     if kind in INTERFACE:return 'boundary'
@@ -162,7 +164,7 @@ def plans(it,data,failed):
     for mod in it.get('modules',()):
         for name,q in mod.get('logic',{}).items():
             group={kind:sorted(F.names(F.parse(q[kind]))) for kind in
-                   ('expr','intent','required','reset','given','must','expression','unless') if q.get(kind)}
+                   ('expr','intent','required','admit','reset','given','must','expression','unless') if q.get(kind)}
             if q.get('supply'):group['supply']=[q['supply']]
             immediate[name]=group
     # Only common *hardware* can justify an indirect local retry. Two
@@ -191,7 +193,21 @@ def plans(it,data,failed):
                 hint=('Все наблюдаемые отклонения совпадают с именными проверками. '
                       'Варианты при тех же входах и характеристиках уже исключены. '
                       'Проверьте условия пуска либо другой класс исполнения.')
-        fit=next((row for row in data.get('time_fit',[])if key=='delay.'+row['source']+'.'+row['sink']),None)
+        observed=observations.get(key,{}) if contract else {}
+        timing_event=bool(contract and contract.get('method')=='event_response')
+        affected_sources=observed.get('first_failed',[]) if timing_event else ()
+        fit=next((row for row in data.get('time_fit',[])if key=='delay.'+row['source']+'.'+row['sink']
+                  or row['source'] in affected_sources),None)
+        if fit:
+            kind='time'
+            details['clock']='diagnosis.delay.'+fit['source']+'.'+fit['sink']
+            details['window']=dict(bounds=fit.get('sampled_bounds'),strict=fit.get('tight',[]),refs=fit.get('refs',[]))
+            details['first_corner']=next((r for r in data.get('corner_disagreements',())
+                if (r['source'],r['sink'])==(fit['source'],fit['sink'])),None)
+            if fit['current'].get('including_spread')=='unsat':
+                hint='С допуском уставки нет. Проверьте другой класс приёмника или обоснование границ. Seed не изменит допуск.'
+                eligible=True
+            elif timing_event:hint,eligible=ACTIONS['time']
         if fit and fit['current'].get('sampled_fit')=='unsat':
             lo,hi=fit['sampled_bounds']
             hint=('Для текущей пары минимальная расчётная уставка '+str(fit['current']['minimum_ms'])+
@@ -202,11 +218,19 @@ def plans(it,data,failed):
         # never proves a dependency. Use source IDs as hints only if unresolved.
         seeds={'logic.'+s for s in v['signals'] if s in automatic}
         seeds.update('logic.'+s for s in details.get('unpowered',[]) if s in automatic)
+        if fit:
+            seeds.update('logic.'+k for k in (fit['source'],fit['sink']) if k in automatic)
         if contract:
             if contract.get('output') in automatic:seeds.add('logic.'+contract['output'])
-            if contract['kind']=='loss':
+            if contract['kind']=='contrast':
+                unexpected=observed.get('unexpected') or [p['signal']for p in contract['observations']]
+                seeds.update('logic.'+p for p in unexpected if p in automatic)
+                details['intervention']=sorted({p['input']for p in contract['changes']})
+            elif contract['kind']=='loss':
                 seeds.add('logic.'+contract['output'])
                 seeds.update('logic.'+n for n in by_input[contract['drive']])
+            elif timing_event:
+                seeds.update('logic.'+n for n in affected_sources if n in automatic)
             elif contract['kind']=='event_order' and found.get('criterion.'+key,{}).get('signals'):
                 seeds.update('logic.'+signal for signal in found['criterion.'+key]['signals'])
             elif contract['kind']!='timer_input' or contract.get('output') not in automatic:
@@ -232,7 +256,21 @@ def plans(it,data,failed):
         groups={z for s in focus for z in assigned[s]}
         shared={n for z in groups for n in siblings[z]} - focus
         targets=sorted(s[6:] for s in seeds if s.startswith('logic.') and s[6:] in automatic)
-        details['immediate']={s:immediate[s] for s in targets if immediate.get(s)}
+        # The part of the circuit to inspect is deliberately smaller than the
+        # replay set. A shared input alone does not identify a failed device.
+        owners_lost=sorted({p.get('owner') for p in observed.get('experiments',[]) if isinstance(p,dict)
+                            and p.get('owner') and p.get('passed') is False}) if contract and contract['kind']=='loss' else []
+        if key=='common' and family=='diagnosis' and v.get('first') in siblings:
+            owners_lost=[v['first']]
+        if owners_lost:
+            details['failed_owners']=owners_lost
+            details['inspection']=sorted({x for owner in owners_lost for x in siblings[owner]})
+            details['connections']=[dict(owner=p['owner'],source=p['drive'],output=p['output'],contact=p.get('id'),
+                                         pair=p.get('pins')) for p in data.get('wire_contacts',[]) if p.get('owner') in owners_lost]
+        else:
+            details['inspection']=targets
+        details['regression_count']=len(focus|shared)
+        details['immediate']={s:immediate[s] for s in details['inspection'] if immediate.get(s)}
         out.append(dict(target=target,category=kind,policy_can_affect=eligible,action=hint,
                         refs=v['refs'],first=v.get('first'),witness=v.get('witness'),
                         time_fit=fit['current'] if fit else None,guards=fit['guards'] if fit else [],

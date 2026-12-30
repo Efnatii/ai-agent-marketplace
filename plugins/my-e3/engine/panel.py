@@ -100,7 +100,7 @@ def state(name,rev=None):
     ensure(it.get('profile')==PROFILE,'Проект не относится к профилю panel')
     dif=drift(it)
     return row,t,it,dif,digest([t,dif])
-def propose(name,parent,note,impact,logic=None,settings=None,parents=None,sensors=None,design=None,preview=False):
+def propose(name,parent,note,impact,logic=None,settings=None,parents=None,sensors=None,design=None,preview=False,target=None):
     from .panel_rules import validate,policy
     _,_,it,dif,expected=state(name,parent)
     check=read(name)[1]
@@ -119,12 +119,16 @@ def propose(name,parent,note,impact,logic=None,settings=None,parents=None,sensor
         revise_logic(it,new,logic or {},sensors)
         diff=record_impact(it,new,parent,note)
         ensure(it['settings']!=new['settings'] or it['modules']!=new['modules'] or it.get('regions')!=new.get('regions'),'Исходные условия не изменились')
+        from .panel_intent_gate import check as retry_check
+        gate=retry_check(name,parent,it,new,diff,target)
+        if gate['blocked']:return dict(gate,preview=preview,parent=parent,written=False)
         if preview:
             from .panel_delta import risk
             return dict(name=name,preview=True,parent=parent,impact=expected,affected=diff,
-                        at_risk=risk(name,parent,diff),
+                        at_risk=risk(name,parent,diff),retry_decision=gate,
                         review=[p['id'] for p in new.get('reviews',[])])
-        return write(name,parent,new,note,affected=diff,review=[p['id'] for p in new.get('reviews',[])])
+        return write(name,parent,new,note,affected=diff,retry_decision=gate,review=[p['id'] for p in new.get('reviews',[])])
+    ensure(target is None,'Для выбора цели нужна единая сборка')
     ensure(not preview and design is None,'Условия исполнения и проверка влияния доступны в автономном проекте')
     ensure(sensors is None,'Входную функцию уточняют в автономном файле')
     if it['kind']=='assembly':

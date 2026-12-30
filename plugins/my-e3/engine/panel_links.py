@@ -88,6 +88,7 @@ def pair_test(values, columns, left, right, others):
 def local_influence(row,source):
     if not row or source not in row['inputs']:
         return False
+    if 'influence' in row:return row['influence'].get(source)
     table=bytes.fromhex(row['bitmap'])
     bit=1<<(len(row['inputs'])-row['inputs'].index(source)-1)
     pairs=np.frombuffer(table,dtype=np.uint8).reshape(-1,2,bit)
@@ -142,10 +143,13 @@ def indexes(model,data):
         pair,counts=pair_test(values,col,u,v,predecessors)
         dynamic=model['logic'][v].get('behavior','comb') not in ('comb','threshold')
         toggled=bool(sum(counts[:2]) and sum(counts[2:]))
-        depends=any(local_influence(unit.get((v,k)),u)for k in ('set','reset'))
+        test=[local_influence(unit.get((v,k)),u)for k in ('set','reset')]
+        depends=True if any(test) else None if None in test else False
         check=None
         if not unit.get((v,'set'),{}).get('passed'):
             status='local_conflict'
+        elif depends is None:
+            status='undecided'
         elif dynamic:
             status='history'
         elif pair:

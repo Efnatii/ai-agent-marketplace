@@ -109,10 +109,13 @@ def browse(key,args):
             table,count=assessment(b,'criterion'if view=='criteria'else 'register',o)
             return page(b,table,args,counts=count,section=view,
                 scope='Счёт по строкам, именным проверкам и разным условиям опыта. Совпадение относится к модели.')
+        if view=='economy':
+            return dict(**header(b),physical=data.get('physical_measures'),limits=data.get('decision_limits'))
         if view=='variants':
             study=data.get('study',{})
             return page(b,study.get('choices',[]),args,base=study.get('base'),target=study.get('target'),
-                        eligible=study.get('eligible',[]),active=study.get('active'))
+                        eligible=study.get('eligible',[]),active=study.get('active'),
+                        compared_wiring=study.get('compared_wiring',[]),reason=study.get('reason'))
         if view=='retries':
             from .panel_retries import plans
             x=cmp.operation(b)[1]

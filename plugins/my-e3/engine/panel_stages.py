@@ -6,7 +6,7 @@ from .panel_rules import sig
 
 def uses(rule):
     out=set()
-    for name in ('expr','reset'):
+    for name in ('expr','reset','admit'):
         if name in rule:
             out.update(names(parse(rule[name])))
     return out
@@ -20,11 +20,13 @@ def insert(module, target, known, mod, stages):
         ensure(label not in known,'Имя промежуточного условия уже используется '+label)
         fields(spec,('title','expr'),('behavior','delay_ms','reset'))
         behavior=spec.get('behavior','comb')
-        ensure(behavior in ('comb','ton','tof','qualify'),'Задайте условие или проверку его длительности')
+        ensure(behavior in ('comb','ton','tof','qualify','hold'),'Задайте условие, удержание или проверку длительности')
         if behavior!='comb':
             ensure(target.get('supply') and target['domain']!='DRY','Для выдержки нужен определённый источник питания')
-        if behavior!='qualify':
-            ensure('reset' not in spec,'Условие сброса доступно для qualify')
+        if behavior in ('qualify','hold'):
+            ensure(spec.get('reset'),'Для удержания требуется явная отмена')
+        else:
+            ensure('reset' not in spec,'Сброс допустим только при удержании или контроле длительности')
     # Keep only an explicit, fully reachable DAG. join rejects any cycle.
     while pending:
         label=pending.pop()
@@ -33,7 +35,7 @@ def insert(module, target, known, mod, stages):
     ensure(required==set(stages),'Неиспользуемые промежуточные условия '+', '.join(sorted(set(stages)-required)))
     for label,spec in stages.items():
         attrs={k:target[k]for k in ('domain','supply','critical')if k in target}
-        module['logic'][label]=dict(spec,**attrs,role='permit',refs=list(target['refs']))
+        module['logic'][label]=dict({'behavior':'comb'},**spec,**attrs,role='permit',refs=list(target['refs']))
         known.add(label)
 
 

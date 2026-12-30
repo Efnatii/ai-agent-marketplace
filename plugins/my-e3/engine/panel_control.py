@@ -136,7 +136,9 @@ def parallel_truth(n,branch,names,items,start,end,expected):
 
 def exhaustive(n,branch,items,start,end,expected):
     names=sorted(F.names(expected)|{e['drive']for e in items})
-    ensure(len(names)<=18,'Для '+n+' нужна таблица более 262144 локальных состояний. Выделите общее условие.')
+    if len(names)>18:
+        from .panel_symbolic import prove
+        return prove(n,branch,names,items,start,end,expected)
     if len(names)>8:
         return parallel_truth(n,branch,names,items,start,end,expected)
     count=0;on=0;bad=0;sample=None;bitmap=bytearray()

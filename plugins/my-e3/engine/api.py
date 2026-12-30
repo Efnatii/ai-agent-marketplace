@@ -94,7 +94,7 @@ add('system','Открыть общие матрицы, таблицу исти�
                               'contrasts','state_columns','required_states','ac','ac_paths','phase_search',
                               'isolate','bonding','separate','inlets','mount')},['name'])
 add('progress','Достижимость, подтверждённые функции, межфункциональные связи, повторы и потерянные подтверждения.',
-    {**CIRCUIT,**PAGE,'section':enum('overview','feasibility','functions','links','retries','stops','delta','unit','variants','criteria','register',
+    {**CIRCUIT,**PAGE,'section':enum('overview','feasibility','functions','links','retries','stops','delta','unit','variants','economy','criteria','register',
          'structure','routes','feedback','followup','contrast','transfer'),
      'output':STR},['name'])
 add('experiment','Проверить гипотезу без изменения схемы. В adjust задайте для каждого реле [отпускание, включение] '
@@ -164,8 +164,8 @@ add('panel_module','Сохранить функциональные услови
     dict(**BASE,register=PIN,module=MAP),('name','register','module'),True)
 add('panel_assemble','Зафиксировать версии функциональных модулей и их общее основание. Выходная сеть здесь не передаётся.',
     dict(**BASE,parents=dict(type='array',items=PIN,minItems=1,maxItems=128),settings=MAP),('name','parents','settings'),True)
-add('panel_propose','Редакция формул, порогов sensors, условий исполнения design или настроек поиска. preview=true проверяет влияние без записи. Сети и результаты испытаний не принимаются.',
-    dict(**EXTRA,logic=MAP,sensors=MAP,settings=MAP,design=MAP,preview=BOOL,parents=dict(type='array',items=PIN,minItems=1,maxItems=128),impact=STR),('name','parent','note','impact'),True)
+add('panel_propose','Редакция формул, порогов sensors, условий исполнения design или настроек поиска. target задаёт проверяемый отказ. admit ограничивает приём, сохраняя исходные условия и фронт. preview=true проверяет влияние без записи. Сети и результаты не принимаются.',
+    dict(**EXTRA,logic=MAP,sensors=MAP,settings=MAP,design=MAP,preview=BOOL,target=STR,parents=dict(type='array',items=PIN,minItems=1,maxItems=128),impact=STR),('name','parent','note','impact'),True)
 add('panel_read','Результат сохранённой сборки с подписью и проверкой целостности по стадии.',
     dict(**RUN,variant=STR,section=STR,field=STR,paged=BOOL,**PAGE),('name','section'))
 add('panel_function','Показать одну функцию от формулы до физических групп, оснований и различающих ожиданий.',

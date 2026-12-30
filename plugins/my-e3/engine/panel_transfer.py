@@ -12,7 +12,7 @@ from .common import digest
 from .panel_control import body,parse
 from .panel_wired import path_level
 
-PREDICATES=('expr','required','intent','reset')
+PREDICATES=('expr','required','intent','reset','admit')
 
 
 def describe(m,ctrl):

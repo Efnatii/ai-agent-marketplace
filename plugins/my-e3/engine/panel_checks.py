@@ -194,8 +194,11 @@ def check(test,it,m,d):
         chosen=Counter(q['function']for q in options if q['chosen'])
         multiple=[n for n in sorted(seen)if seen[n]>1]
         missing=[k for k in sorted(m['logic'])if chosen[k]!=1]
-        return status(len(seen),missing,not multiple),dict(with_choices=len(multiple),missing=missing,
-             scope='Выбор эквивалентных формул. Смена физического принципа требует отдельного обоснования.')
+        # A local rewrite is not a tested change of principle for a fault.
+        # The separate campaign comparison is keyed by the target and a wire digest.
+        return status(len(seen),missing,True),dict(with_choices=len(multiple),missing=missing,
+             formulas_complete=bool(seen and not missing),physical_comparison=None,
+             scope='Сравнение формул. Физические варианты одного отказа показаны отдельно в поисковой серии.')
     if method=='physical_status':
         total=len(m['logic'])
         open_signals=sorted(k for k,x in m['logic'].items()if x.get('evidence'))

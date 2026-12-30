@@ -84,7 +84,11 @@ def execute(ticket):
         with st.opened(name,True) as db:
             last=st.status(db,ticket['token'])
             if last['state']=='running':
+                import traceback
+                from pathlib import Path
+                site=traceback.extract_tb(exc.__traceback__)[-1]
                 st.update(db,ticket['token'],dict(last['progress'],phase='error',
+                    location=dict(file=Path(site.filename).name,line=site.lineno,operation=site.name),
                     failed_stage=last['progress'].get('phase'),failure_type=type(exc).__name__,
                     error=str(exc)[:900] or type(exc).__name__),'error')
         raise
