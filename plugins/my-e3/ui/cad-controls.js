@@ -1,9 +1,32 @@
 const cadControls=(()=>{
  const {icon,key,choice}=cadMarks;
+ function matrixPicker(menu,levels,rows){
+   if(!rows.length)return;
+   const status=value=>levels[Number(value)];
+   const resolve=v=>status(v)==null?'gap':rows.length===1?'level'+status(v):'active:'+status(v);
+   const describe=v=>rows.length===1?rows[0]+' = '+(status(v)??'?'):
+     status(v)==null?'Не все уровни известны':'Активны '+status(v)+' из '+rows.length+' видимых сигналов';
+   const paint=(k,v)=>{
+     if(!k.startsWith('active:'))return icon(k);
+     const n=32*status(v)/rows.length;
+     return '<svg class="cadMark" data-mark="'+k+'" aria-hidden="true" viewBox="-22 -18 44 36">'+
+       '<rect x="-19" y="-10" width="38" height="20" stroke-width="2" stroke="currentColor" fill="none"/>'+
+       '<rect x="-16" y="-7" width="'+n+'" height="14" fill="currentColor"/></svg>'
+   };
+   cadPicker(menu,resolve,paint,describe)
+ }
  function picker(menu){
    if(!menu)return;
    const mode=menu.dataset.select||menu.dataset.compare||menu.id;
    if(mode==='stockShape')return cadPicker(menu,k=>k,k=>stockShapes.picture(k));
+   if(mode==='seq'){
+     const signal=viewSignal(),i=D.frame_signals?.indexOf(signal)??-1;
+     if(i>=0&&D.frames?.length){
+       const levels=new Map(D.frames.map(f=>[String(f.seq),outputValue(f,i)]));
+       return cadPicker(menu,code=>levels.get(code)==null?'gap':'level'+levels.get(code),
+         k=>icon(k),code=>signal+' = '+(levels.get(code)??'?'))
+     }
+   }
    cadPicker(menu,code=>choice(mode,code),(k,code)=>k?.startsWith('atlas:')?cadLibrary.familyMark(code):icon(k))
  }
  const actions={stockBack:'prev',prev:'prev',next:'next',close:'cross',buildInfo:'sheet',plot:'wave',event:'trial',states:'table',
@@ -52,5 +75,5 @@ const cadControls=(()=>{
    picker($('pickTrial'));finish($('bar'));finish($('work'));
    const p=$('detail');if(p&&!p.hidden)finish(p)
  }
- return {finish,page,picker,markFor}
+ return {finish,page,picker,markFor,matrixPicker}
 })();

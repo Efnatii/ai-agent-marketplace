@@ -25,6 +25,8 @@ const cadMarks=(()=>{
    bounds:'M-16 -10V10M16 -10V10M-16 0H16M-8 -6H5V6H-8Z',
    order:'M-15 -2H-10V-10H2V-2H15M-15 10H-1V2H10V10H15',
    mixed:'M-15 7H0V-7H15M-15 -7H-8M8 7H15',zero:'M-15 7H15',one:'M-15 -7H15',
+   level0:'M-15 -15H15V15H-15ZM0 -9C-8 -9 -8 9 0 9S8 -9 0 -9Z',
+   level1:'M-15 -15H15V15H-15ZM-5 -4L1 -9V9M-5 9H7',
    wave:'M-16 -2H-9V-11H5V-2H16M-16 11H1V2H13V11H16M-4 -14V14',
    axis:'M-14 -13V12H15M-10 7L-4 -4L3 1L11 -11M6 -11H11V-6',
    timer:'M-12 2A12 12 0 1 0 12 2A12 12 0 1 0 -12 2M-4 -14H4M0 -14V-10M0 -4V2L6 5',
@@ -133,6 +135,14 @@ const cadMarks=(()=>{
     backed:'dcBackup',start_locked:'interlock',start_key:'selector'},
    mount:{current:'panel'},family:{'*':'stack'}
  };
+ // These marks describe what a test operates on. A successful trip test
+ // can explicitly require a fault, so its symbol is not a pass indicator.
+ const testObject={transfer:'transferPair',sync:'phaseCheck',fast_stuck:'contactor',
+   cb_stuck:'breaker',both_stuck:'interlock',lost_watch:'timer',neutral:'nets',
+   stop:'button',fire:'alarm',drive_loss:'motor',feedback:'feedback',measure_open:'monitor',
+   measure_back:'monitor',sync_path:'phaseCheck',epo:'release',cold:'source',start:'button',
+   off:'open',auto:'transferPair',blackout:'missingPath',blackout_stop:'button',
+   blackout_cap:'charge',blackout_ups:'dcBackup'};
  function choice(type,value){
    if(type==='glyphFamily')return value==='*'?'stack':'atlas:'+value;
    if(type==='linkedSigns'&&['accessory','layout'].includes(value))return value==='layout'?'terminal':'mounting';
@@ -155,8 +165,16 @@ const cadMarks=(()=>{
    if(type==='target'&&own(DUTY,value))return schemaInk.duty(value)||'model';
    if(type==='ev'||type==='memShot'){
      const item=own(events,type==='ev'?value:value.split('~').slice(1).join('~'));
-     return item?.passed===false?'flags':item?.kind==='epo'?'release':item?.checkpoints?'wave':'trial'
+      if(item?.passed===false)return 'flags';
+      if(own(testObject,item?.kind))return testObject[item.kind];
+      const marks=new Set((item?.checked||[]).map(id=>schemaInk.signal(id)));
+      if(marks.size===1)return [...marks][0]||'trial';
+      return item?.checkpoints?'wave':'trial'
    }
+    if(type==='probeCase'){
+      const r=D.interventions?.[Number(value)];
+      return r?.response?.valid===false?'flags':r?.input&&own(names,r.input)?schemaInk.signal(r.input):'feedback'
+    }
    if(type==='pickTrial'||type.startsWith('col-'))return 'diff';
    if(type==='netClass'&&Object.hasOwn(defaults,type)&&value&&art(value))return value;
    if(['signal','op','tree','timeSignal','embeddedSignal','candidateSignal','timerFilter','joinPick','target','center','memPath'].includes(type)&&own(names,value))return schemaInk.signal(value);

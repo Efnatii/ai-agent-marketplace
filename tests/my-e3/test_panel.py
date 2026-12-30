@@ -228,6 +228,32 @@ class PanelViewer(unittest.TestCase):
         subprocess.run([shutil.which('node'), '-'], input=(viewer+'\n'+fixture).encode('utf8'),
                        check=True, timeout=15)
 
+    @unittest.skipUnless(shutil.which('node'), 'Requires Node.js to exercise the viewer')
+    def test_selection_preserves_channel_and_signal(self):
+        viewer = '\n'.join((test_mcp.PLUGIN/'ui'/name).read_text(encoding='utf8')
+                           for name in ('cad-picker.js', 'cad-library.js', 'cad-tools.js'))
+        fixture = r"""
+        const assert = require('node:assert/strict');
+        const caseRow=(id,profile)=>({id,title:'Transfer',profile});
+        const a=caseRow('TEST_A'),b=caseRow('TEST_B');
+        assert.deepEqual(trialChoices([b,a]),[['TEST_B','B · Transfer','TEST_A'],['TEST_A','A · Transfer','TEST_B']]);
+        for (const r of [[a],[a,caseRow('ALT_B')],[a,caseRow('TEST_B','SLOW')],[a,b,caseRow('OTHER')]]){
+          const items=trialChoices(r);
+          assert.ok(items.every(x=>!x[2]));
+          assert.equal(new Set(items.map(x=>x[1])).size,r.length);
+        }
+        const frame={flags:'0001FF'};
+        assert.deepEqual([0,1,2,3,-1].map(i=>outputValue(frame,i)),[0,1,null,null,null]);
+        const syms={a:{title:'F',family:'dimensions'},b:{title:'F',family:'electrical'},c:{title:'D'}};
+        const src=[{signs:['a','b']},{signs:['c']},{signs:[],role:'diode',reason:'D'}];
+        const f=cadLibrary.shapeIndex(src,x=>x,syms,{},String);
+        assert.equal(new Set(f.list.map(x=>x[1])).size,4);
+        assert.equal(f.includes(src[1],'f:diode'),false);
+        assert.equal(f.includes(src[2],'g:c'),false);
+        """
+        subprocess.run([shutil.which('node'), '-'], input=(viewer+'\n'+fixture).encode('utf8'),
+                       check=True, timeout=15)
+
     def test_identical_board_in_server_and_export(self):
         from engine.panel_view import template
         code = []

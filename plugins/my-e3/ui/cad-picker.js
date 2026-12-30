@@ -35,7 +35,7 @@ const cadClasses={
 
 /* The browser owns keyboard navigation, the selected value and change events.
    Older engines keep a plain select with exactly the same values. */
-function cadPicker(menu,resolve,paint){
+function cadPicker(menu,resolve,paint,describe=null){
  if(!menu||menu.multiple||menu.size>1||!window.CSS?.supports('appearance','base-select')||
      !('HTMLSelectedContentElement' in window))return;
  const opts=Array.from(menu.options);
@@ -56,8 +56,10 @@ function cadPicker(menu,resolve,paint){
      cache.set(sign,el.firstElementChild)
    }
    const label=document.createElement('span');label.className='cadCaption';label.textContent=caption;
-   if(!opt.title)opt.title=caption;
-   opt.setAttribute('aria-label',caption);opt.removeAttribute('label');
+   const extra=describe?.(code);
+   const full=extra?caption+' · '+extra:caption;
+   if(!opt.title||extra)opt.title=full;
+   opt.setAttribute('aria-label',full);opt.removeAttribute('label');
    opt.replaceChildren(cache.get(sign).cloneNode(true),label)
  }
  if(!button.parentNode)menu.prepend(button);

@@ -76,6 +76,34 @@ function outputValue(frame,offset){
  const byte=frame.flags?.slice(offset*2,offset*2+2);
  return byte==='00'?0:byte==='01'?1:null
 }
+// Two recorded experiments can have the same caption. Only name a pair
+// when both IDs and the captions (including the profile) actually match.
+function trialChoices(rows){
+ const counts=new Map(),titles=new Map();
+ for(const r of rows){
+   const label=(r.title||r.id)+(r.profile?' · '+r.profile:'');
+   titles.set(r.id,label);counts.set(label,(counts.get(label)||0)+1)
+ }
+ return rows.map(({id})=>{
+   const label=titles.get(id);
+   if(counts.get(label)===1)return [id,label];
+   if(counts.get(label)===2&&/_[AB]$/.test(id)){
+     const channel=id.slice(-1),other=id.slice(0,-1)+(channel==='A'?'B':'A');
+     if(titles.get(other)===label)return [id,channel+' · '+label,other]
+   }
+   return [id,id+' · '+label]
+ })
+}
+function trialSelect(rows,key){
+ const options=trialChoices(rows),pair=options.find(([k])=>k===key)?.[2];
+ const swap=pair?'<button type="button" class="cadAction" '+a('trialMate',pair)+' aria-label="'+esc('Сменить канал · '+pair)+'" title="'+esc('Сменить канал · '+pair)+'">'+cadMarks.icon('link')+'</button>':'';
+ return [combo('ev',options,key,'Сценарий'),swap]
+}
+function selectTrial(id){
+ opts.ev=id;opts.span='full';opts.cursor=null;pg=0;
+ delete opts.measurementLink;delete opts.eventLink;delete opts.trialAddress;
+ hide();render()
+}
 function commandTools(q,frame){
  const i=D.frame_signals.indexOf(q.signal);
  const levels=uniq(D.frames.map(x=>outputValue(x,i)).filter(x=>x!=null)).sort();
@@ -129,6 +157,8 @@ function cadSelection(el){
    const b=lineGroups().find(g=>g.key===v);if(b)changeCircuit(b.items[0].signal,'BUS');return true
  }else if(k==='seq'&&tab==='decision'){
    opts.seq=+v;delete opts.occurrence
+ }else if(k==='ev'){
+   selectTrial(v);return true
  }else if(k==='signal'&&tab==='control'){changeCircuit(v,sel.control);return true}
  else if(k==='boardRoute'){if(v)fire('route',v);return true}
  else if(k==='netService'){opts.netService=v;opts.netClass=''}
@@ -140,6 +170,7 @@ function cadSelection(el){
 }
 function cadAction(t,k){
  switch(t){
+ case 'trialMate':if(eventList().some(e=>e.id===k))selectTrial(k);break;
  case 'buildInfo':buildInfo();break;
  case 'boardBack':delete opts.boardPlane;opts.duty=k;hide();jump('power','main');break;
  case 'powerParts':opts.bodySource='network';opts.netService=k;opts.netClass='';hide();jump('parts','bodies');break;

@@ -337,6 +337,22 @@ async function render(){
    }else{
      $('status').textContent='Открываю подробные расчёты…';await materials(tab);
      if(cycle!==mark)return;
+     if(opts.trialAddress?.view===tab){
+       const {mode,id}=opts.trialAddress;delete opts.trialAddress;
+       const grid=tab==='state'&&mode==='matrix';
+       const idx=grid?D.frames?.findIndex(f=>String(f.seq)===id):-1;
+       const exists=grid?idx>=0:mode==='timeline'?Object.hasOwn(events,id):
+          (mode==='bench'?D.bench:D.scenarios)?.some(e=>e.id===id);
+       if(!exists){
+         delete opts.linkedTrack;
+         document.body.dataset.view=tab;setbar(modeBar());
+         const caption=grid?'Кадра':'Опыта';
+         sheet(note(caption+' '+id+' нет в этой сборке.',true)+btn('К списку','jump',tab+'|'+mode));
+         cadControls.page();return
+       }
+       if(grid)opts.start=idx;
+       else opts.ev=id
+     }
      if(tab==='control'&&opts.pathLink){
        const p=opts.pathLink;delete opts.pathLink;
        const circuit=D.circuits.find(x=>x.signal===p.signal);
@@ -377,6 +393,8 @@ async function render(){
      tab==='power'&&mode==='part'?opts.duty:tab==='power'&&mode==='main'?opts.boardPlane:
      tab==='parts'&&mode==='bodies'&&$('sl_bodySource')?(opts.bodySource==='bodies'?'bodies':opts.netService||'network'):
      tab==='parts'&&mode==='stock'&&stockZone()!=='all'?stockZone():
+     (tab==='trace'||tab==='state'&&mode==='timeline')&&$('sl_ev')?$('sl_ev').value:
+     tab==='state'&&mode==='matrix'&&$('sl_start')?String(D.frames[+$('sl_start').value]?.seq??''):
      tab==='schedule'&&mode==='diagram'?intervalAddress():
      tab==='schedule'&&mode==='bounds'&&opts.boundsFilter!=='all'?$('sl_boundsFilter')?.value:
      tab==='schedule'&&mode==='candidates'&&opts.candidateSignal!=='*'?$('sl_candidateSignal')?.value:
@@ -388,13 +406,14 @@ async function render(){
      tab==='catalogue'&&mode==='scope'?opts.coverageArea:tab==='catalogue'&&mode==='matrix'&&opts.grade!=='all'?opts.grade:null;
    const atEvent=tab==='trace'&&sel.trace==='local'&&opts.span==='event'&&opts.ev===opts.cursor?.id;
    const target=atEvent&&opts.cursor?.port;
+   const track=tab==='trace'&&$('sl_trackWindow')&&opts.trackWindow!=='0'&&opts.firstLane;
    const hash=atEvent&&opts.cursor?.measurement?'#trace/check/'+encodeURIComponent(opts.cursor.measurement):
      target?'#trace/port/'+encodeURIComponent(target):
      tab==='branch'&&sel.branch==='list'?'#branch/list':
      tab==='branch'&&opts.target?'#branch/plot/'+encodeURIComponent(opts.target)+(opts.limb?'/'+encodeURIComponent(opts.limb):''):
      tab==='flow'&&Object.hasOwn(D.logic||{},chosen)?'#flow/output/'+encodeURIComponent(chosen):
      tab==='control'&&$('sl_signal')&&$('sl_seq')?'#control/'+sel.control+'/'+encodeURIComponent(opts.signal+'~'+opts.seq+(opts.occurrence?'~'+opts.occurrence.slug:'')):
-    '#'+tab+(mode?'/'+mode:'')+(zone?'/'+encodeURIComponent(zone):'');
+    '#'+tab+(mode?'/'+mode:'')+(zone?'/'+encodeURIComponent(zone):'')+(track?'/'+encodeURIComponent(track):'');
    if(location.hash!==hash){try{history.replaceState(null,'',hash)}catch{}}
    if(tab==='parts'&&mode==='stock'&&opts.cardLink){
      const key=opts.cardLink;delete opts.cardLink;

@@ -19,6 +19,10 @@ select.cadPick option::checkmark{order:3;margin-left:auto;font-weight:700;color:
 select.cadPick option .cadCaption{min-width:0;white-space:normal;overflow-wrap:anywhere}
 select.cadPick :is(option,selectedcontent) svg.cadMark{color:var(--blue);height:19px;width:23px}
 select.cadPick option svg.cadMark{width:26px;height:22px}
+select.cadPick :is(option,selectedcontent) svg[data-mark="level1"]{color:var(--safe)}
+select.cadPick svg[data-mark="level1"] path{fill:color-mix(in srgb,currentColor 12%,transparent);stroke-width:3}
+select.cadPick :is(option,selectedcontent) svg[data-mark="level0"]{color:var(--muted)}
+select.cadPick :is(option,selectedcontent) svg[data-mark="flags"]{color:var(--hot)}
 .catalogRefs{display:flex;align-items:center;flex-wrap:wrap;gap:5px 14px;padding:7px 0 10px}
 .catalogRefs a,.origin-catalog{color:var(--accent,var(--blue))}
 .catalogRefs a{font-size:12px;text-decoration:underline;text-underline-offset:3px}

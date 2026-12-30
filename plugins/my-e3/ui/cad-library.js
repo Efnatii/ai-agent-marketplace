@@ -215,7 +215,25 @@ const cadLibrary=(()=>{
        map.get(key).n++;
      }
    }
-   const list=Array.from(map,([code,v])=>[code,v.title+' · '+v.n]).sort((a,b)=>a[1].localeCompare(b[1],'ru',{numeric:true}));
+   // The same caption can mean a functional illustration, a product icon,
+   // or a specific drawing in the atlas. Never merge their counts or links.
+   const titles=new Map();
+   for(const [code,v] of map){
+     if(!titles.has(v.title))titles.set(v.title,[]);
+     titles.get(v.title).push(code)
+   }
+   const tag=key=>key.startsWith('g:')?'УГО':key.startsWith('f:')?'функция':'значок';
+   const source=key=>key.startsWith('g:')?familyName(syms[key.slice(2)]?.family):tag(key);
+   const suffix=(key,all)=>{
+     if(all.length===1)return '';
+     for(const which of [tag,source]){
+       const part=which(key);
+       if(all.every(other=>other===key||which(other)!==part))return ' · '+part
+     }
+     return ' · '+key.slice(2)
+   };
+   const list=Array.from(map,([code,v])=>[code,v.title+suffix(code,titles.get(v.title))+' · '+v.n])
+     .sort((a,b)=>a[1].localeCompare(b[1],'ru',{numeric:true}));
    function picture(key){
      if(!map.has(key))return cadMarks.icon('stack');
      const {id}=map.get(key);

@@ -359,7 +359,7 @@ function trace(){
  if(!eventList().length)sel.trace=D.bench?.length?'bench':'local';
  const arr=eventList();if(!arr.length)return sheet(note('В этой сборке нет рассчитанных сценариев.'));
  let item=arr.find(x=>x.id===opts.ev)||arr[0]; opts.ev=item.id;
- const select=combo('ev',arr.map(x=>[x.id,x.title+(x.profile?' · '+x.profile:'')]),opts.ev,'Сценарий');
+ const [select,mate]=trialSelect(arr,opts.ev);
  const cursor=sel.trace==='local'&&opts.cursor?.id===item.id?opts.cursor:null;
  const narrow=cursor&&opts.span!=='full';
  let trace=item.trace,changes={},sample=sel.trace==='bench',wide=1280,base=235,end=wide-66,w=end-base,y=111,duration=Math.max(1,item.duration);
@@ -385,6 +385,11 @@ function trace(){
  const capacity=Math.max(12,Math.min(32,Math.floor((room/.91-y-57)/25)));
  const anchor=JSON.stringify([sel.trace,item.id,!!narrow,cursor?.signal]);
  if(opts.trackAnchor!==anchor){opts.trackAnchor=anchor;opts.trackWindow='0'}
+ if(opts.linkedTrack){
+   const index=lanes.indexOf(opts.linkedTrack);
+   opts.trackWindow=opts.linkedTrack==='*'?'all':String(index<0?0:Math.floor(index/capacity)*capacity);
+   delete opts.linkedTrack
+ }
  let tracks='';
  if(rows>capacity){
    const windows=Array.from({length:Math.ceil(rows/capacity)},(_,i)=>[String(i*capacity),
@@ -392,9 +397,10 @@ function trace(){
    windows.push(['all','Все дорожки · '+rows]);
    if(!windows.some(([v])=>v===opts.trackWindow))opts.trackWindow='0';
    tracks=combo('trackWindow',windows,opts.trackWindow,'Дорожки осциллограммы');
+   opts.firstLane=opts.trackWindow==='all'?'*':lanes[+opts.trackWindow];
    if(opts.trackWindow!=='all')lanes=lanes.slice(+opts.trackWindow,+opts.trackWindow+capacity)
  }
- setbar(modeBar()+btn('‹','step','-1')+select+btn('›','step','1')+tracks+btn('Критерии','event',item.id)+
+ setbar(modeBar()+btn('‹','step','-1')+select+btn('›','step','1')+mate+tracks+btn('Критерии','event',item.id)+
   (cursor?btn(narrow?'Весь опыт':'К событию','scopeSpan',narrow?'full':'event')+
    btn(cursor.signal,D.timer_inputs?.some(r=>r.signal===cursor.signal)?'inspectTrigger':'showFn',cursor.signal):'')+spacer+btn('Состояния','states',item.id));
  const laneLabel=k=>measurement&&k===cursor.signal?k+' · логика':k==='@SET'?'Вход SET':tracksNames[k]||k;
@@ -433,7 +439,7 @@ function trace(){
 }
 function stateTab(){
  if(!D.frames?.length)return sheet(note('Не получены состояния для матрицы.'));
- let ss=sel.state,ff=opts.filt||'',sources=D.frame_signals,frame=D.frames[opts.start||0]||D.frames[0];
+ const ss=sel.state,sources=D.frame_signals;
  let kk=ss==='matrix'?sources.filter(x=>qstr(x+' '+(names[x]?.title||'')).includes(qstr(query))):[];
  if(ss==='timeline'){
   const trials=[...(D.bench||[]),...(D.scenarios||[])],e=events[opts.ev]||trials[0];
@@ -442,13 +448,26 @@ function stateTab(){
   return sheet(heading(e.title)+page(e.trace,['Время, мс','Появились','Сняты'],r=>tr([val(r.t,0),...[1,0].map(v=>Object.entries(r.delta).filter(([a,b])=>Number(b)===v).map(([k])=>readings.signal(k,chip(k,'lane',e.id+'|'+k))).join(' '))])),'Фронты и спады по расчётной шкале')
  }
  let span=25,win=Math.min(20,D.frames.length),limit=Math.max(0,kk.length-span),id=Math.min(limit,opts.startK||0);
- setbar(modeBar()+btn('↑','sigStep','-1')+btn('↓','sigStep','1')+inp('Поиск сигнала')+spacer+btn('‹','roll','-1')+combo('start',D.frames.map((r,i)=>[i,'#'+r.seq+' · '+r.scenario]),opts.start,'Первый кадр')+btn('›','roll','1'));
+ opts.startK=id;
+ const list=kk.slice(id,id+span),offsets=list.map(k=>sources.indexOf(k));
+ const levels=D.frames.map(f=>{
+   let live=0;
+   for(const j of offsets){const v=outputValue(f,j);if(v==null)return null;live+=v}
+   return live
+ });
+ const entries=D.frames.map((r,i)=>[i,'#'+r.seq+' · '+r.scenario+' · '+ms(r.t)+
+   (list.length>1?' · '+(levels[i]??'?')+'/'+list.length:'')]);
+ setbar(modeBar()+btn('↑','sigStep','-1')+btn('↓','sigStep','1')+inp('Поиск сигнала')+spacer+btn('‹','roll','-1')+combo('start',entries,opts.start,'Первый кадр')+btn('›','roll','1'));
+ cadControls.matrixPicker($('sl_start'),levels,list);
  const strip=D.frames.slice(opts.start,opts.start+win);
  if(!kk.length){sheet(note('Совпадений нет'));return}
- const list=kk.slice(id,id+span),xStart=Math.max(276,...list.map(k=>74+draftTextWidth(k,'13px')));let h=119+29*list.length,width=Math.max(555,xStart+41+win*47),s=txt(15,29,'Сигнал  /  Кадр модели','zone','start')+txt(width-32,29,'1 · активен        0 · снят','caption','end');
- strip.forEach((f,i)=>{let x=xStart+47*i,c=codeState(f);
+ const xStart=Math.max(276,...list.map(k=>74+draftTextWidth(k,'13px')));let h=119+29*list.length,width=Math.max(555,xStart+41+win*47),s=txt(15,29,'Сигнал  /  Кадр модели','zone','start')+txt(width-32,29,'1 · активен        0 · снят','caption','end');
+ strip.forEach((f,i)=>{const x=xStart+47*i;
    s+=group('frame',txt(x+21,69,'#'+f.seq,'tech'),f.seq,f.scenario+' · '+f.t+' мс');
-   list.forEach((k,j)=>{let y=83+j*29; s+=group('square',rect(x,y,43,26,c[k]?'block':'unit',2)+txt(x+21,y+18,c[k]?'1':'0',c[k]?'tech g':'caption'),f.seq+'|'+k,f.scenario+' · '+f.t+' мс · '+k)})
+   list.forEach((k,j)=>{
+     const y=83+j*29,v=outputValue(f,offsets[j]);
+     s+=group('square',rect(x,y,43,26,v===1?'block':'unit',2)+txt(x+21,y+18,String(v??'?'),v==null?'warn':v?'tech g':'caption'),f.seq+'|'+k,f.scenario+' · '+f.t+' мс · '+k)
+   })
  });
  list.forEach((k,i)=>s+=group('function',readings.lane(k,27,96+i*29)+txt(54,101+i*29,k,'tech','start')+rect(10,83+i*29,xStart-19,26,'hotzone'),k,names[k]?.title));
  draw(width,h,s,'Сигналы '+(id+1)+'–'+(id+list.length)+' из '+kk.length+'  ·  '+D.frames.length+' различных состояний. Кадры могут принадлежать разным опытам.')
@@ -976,7 +995,7 @@ function fire(t,k,preferred){
  }
  if(t==='roll'){opts.start=Math.max(0,Math.min(D.frames.length-20,opts.start+(+k)*20));return render()}
  if(t==='sigStep'){opts.startK=Math.max(0,Math.min(D.frame_signals.length-25,opts.startK+(+k)*25));return render()}
- if(t==='step'){let l=eventList();opts.ev=l[(l.findIndex(e=>e.id===opts.ev)+l.length+(+k))%l.length].id;return render()}
+ if(t==='step'){let l=eventList();return selectTrial(l[(l.findIndex(e=>e.id===opts.ev)+l.length+(+k))%l.length].id)}
  if(t==='next'||t==='prev'){if(tab==='parts'&&sel.parts==='stock')hide();pg+=t==='next'?1:-1;return render()}
  if(t==='zoom')return zoom(+k);if(t==='fit')return fit();
  if(t==='actual'&&cam)return zoom(1/cam.scale);
@@ -1057,6 +1076,15 @@ async function init(){
      if(!first)hide();
      delete opts.cardLink;query='';pg=0;
      const key=location.hash.split('/')[3];if(key)try{opts.cardLink=decodeURIComponent(key)}catch{}
+   }
+   if((name==='trace'&&['bench','local'].includes(mode))||(name==='state'&&['timeline','matrix'].includes(mode))){
+     delete opts.eventLink;delete opts.measurementLink;delete opts.trialAddress;delete opts.linkedTrack;
+     const track=location.hash.split('/')[3];
+     if(name==='trace'&&zone&&track)try{opts.linkedTrack=decodeURIComponent(track)}catch{}
+     opts.trackWindow='0';
+     opts.span='full';opts.cursor=null;
+     if(zone)opts.trialAddress={view:name,mode,id:zone};
+     if(!first)hide()
    }
    if(name==='trace'&&mode==='port'&&zone){sel.trace='local';opts.eventLink=zone}
    if(name==='trace'&&mode==='check'&&zone){sel.trace='local';opts.measurementLink=zone}
