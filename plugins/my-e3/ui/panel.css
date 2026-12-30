@@ -10,7 +10,12 @@ button,select,input{color:var(--ink);font:inherit;line-height:1.2;padding:6px 10
 select,input{height:31px;max-width:min(60vw,420px);font-size:13px}input{width:245px}button{white-space:nowrap;cursor:pointer;min-height:28px;transition:color .13s,background .13s}
 button:hover,.chip:hover,button.on,button[aria-current=true],tr[data-a]:hover td{color:var(--accent);background:var(--soft);border-color:var(--accent)}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[data-a]:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 button[disabled]{opacity:.35;cursor:default}#theme,#help{font-size:16px;width:31px;padding:4px}
-nav#nav{gap:0;overflow-x:auto;scrollbar-width:thin;background:var(--head);padding:0 8px}
+nav#nav{gap:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;background:var(--head);padding:0 8px}
+nav#nav::-webkit-scrollbar{display:none}
+.roleLabel{white-space:nowrap}
+.mountLength{width:100%;min-width:130px;height:14px;display:block}
+tr[aria-current="true"] td{background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+tr[aria-current="true"] td:first-child{box-shadow:inset 3px 0 var(--accent)}
 #nav button{padding:10px 11px 9px;font-weight:500;display:flex;align-items:center;gap:6px;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--muted);font-size:13px}
 #nav button:hover,#nav button.on{color:var(--accent);background:var(--surface);border-color:var(--accent)}
 #nav button.on{font-weight:650}.ico{vertical-align:middle;display:inline-block;flex:none}
@@ -58,6 +63,7 @@ svg g[data-a]:hover>rect,svg g[data-a]:focus>rect{stroke:var(--accent);stroke-wi
 .pager{display:flex;align-items:center;gap:6px;justify-content:flex-end;font-size:12px}
 .led{display:inline-flex;gap:5px;align-items:center}.led:before{content:"";height:8px;width:8px;border-radius:50%;background:currentColor}
 .sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+#pickTrial{min-width:90px;max-width:min(30vw,275px);font-weight:600;color:var(--accent)}
 @media(max-width:1050px){#proj small,#identity{display:none}.pad{padding:13px}.bigvals>div{padding:0 10px}#bar select{max-width:300px}.sheet{display:block}}
 @media(max-width:720px){#proj{display:none}aside{position:absolute;z-index:6;right:0;top:0;bottom:0;width:90%;box-shadow:var(--shadow)}.bigvals b{font-size:19px}#bar input,#bar select{max-width:70vw}header{gap:6px;padding:0 9px}#valid{max-width:50vw;overflow:hidden}#nav button{font-size:12px}.pad{padding:10px}.row{flex-wrap:wrap}.sheet{display:block}}
 svg .hotzone{fill:transparent;stroke:none;pointer-events:all}
@@ -67,4 +73,11 @@ aside table .mono{font-size:10.9px}
 aside .num{font-size:12px}
 table td{overflow-wrap:anywhere}
 td .mono{white-space:normal}
+[data-view=study] tr[data-a=studyDetail] td:first-child .mono{white-space:nowrap}
+.trial-exits{display:flex;gap:6px;padding:0 0 12px;flex-wrap:wrap}
+.study-cell{min-width:92px;width:100%;justify-content:center;text-align:center;white-space:nowrap;border:1px solid var(--edge);height:29px;font:600 12px var(--mono);color:var(--muted)}
+.study-cell.ok{color:var(--safe)}
+.study-cell.fail{color:var(--danger)}
+.study-cell.ok,.study-cell.fail{border-color:color-mix(in srgb,currentColor 33%,var(--edge));background:color-mix(in srgb,currentColor 6%,var(--surface))}
+.study-cell:hover,.study-cell:focus-visible{outline:1px solid currentColor;outline-offset:1px}
 svg g{outline:none}

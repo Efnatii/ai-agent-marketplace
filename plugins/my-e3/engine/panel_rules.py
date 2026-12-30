@@ -5,7 +5,7 @@ import networkx as nx
 from .common import ensure,fields,integer,number,string,symbol,rid,canonical,digest
 from . import formula as F
 VOLTAGES={'AC415':415,'AC240':240,'AC220IT':220,'AC12':12,'DC24':24,'DRY':0}
-DUTIES={'entry','tie','feeder','spare','meter','residual','ups_in','ups_out','aux','isolated','cold','indicator','emergency','converter','test_light','watch','transform','alarm','release','pe','bus_meter','operator','thermal','premeasure','charger'}
+DUTIES={'entry','tie','feeder','spare','meter','residual','ups_in','ups_out','aux','isolated','cold','indicator','emergency','converter','test_light','watch','transform','alarm','release','pe','bus_meter','operator','thermal','premeasure','charger','dc_bank'}
 ZONES={'A','B','U','IT','AUX','CONTROL','EPO','REPAIR','MEASURE_A','MEASURE_B','EXT','EARTH','RETURN','RELAY','COMM','IND','DRIVES','WATCH'}
 ROLES={'contact','indicator','permit','command','trip','monitor','alarm','state','transfer','interlock','dry','data','limit'}
 STYLES={'comb','ton','tof','latch','edge','hold','qualify','threshold','watchdog'}
@@ -16,15 +16,34 @@ def tokens(q,n=500):
     ensure(type(q)==list and len(q)<=n and len(q)==len(set(q)),'Некорректный перечень')
     return q
 def policy(settings):
-    base=dict(seed=0,passes=PASSES,budget=24,objectives=['verified','isolation','count','delay'],margin=0,limits={},catalog=[],assumptions=[])
-    fields(settings,(),tuple(base))
+    base=dict(seed=0,passes=PASSES,budget=24,objectives=['verified','isolation','count','delay'],
+              margin=0,limits={},catalog=[],assumptions=[],roles={},separate=[],focus=[],
+              costs={},currency='',price_basis='',rail_ma={},timers={},controls={})
+    fields(settings,(),tuple(base)+('interventions','workers','balance_budget'))
     opt={**base,**settings}
     integer(opt['seed'],0);integer(opt['budget'],1,1000);number(opt['margin'],0,50)
+    if 'interventions'in opt:integer(opt['interventions'],0,1000)
+    if 'workers'in opt:integer(opt['workers'],1,16)
+    if 'balance_budget'in opt:integer(opt['balance_budget'],1,100000)
     for x in tokens(opt['passes']):ensure(x in PASSES,'Проход '+x)
     for x in tokens(opt['objectives']):ensure(x in ('verified','isolation','count','delay','width','power','cost'),'Цель '+x)
     for x in tokens(opt['catalog']):string(x,80)
     for x in tokens(opt['assumptions']):string(x,1024)
-    for k,v in opt['limits'].items():sig(k);number(v,0,10**9)
+    from .panel_operators import validate as controls
+    controls(opt['controls'])
+    ensure(isinstance(opt['timers'],dict),'Для реле времени задайте перечни исполнений по сигналам')
+    for signal,devices in opt['timers'].items():
+        sig(signal)
+        ensure(tokens(devices) and len(set(devices))==len(devices),'Нужен непустой перечень различных исполнений')
+        for item in devices:sig(item)
+    from .panel_outcome import LIMITS
+    ensure(type(opt['limits']) is dict,'Ограничения задаются по именам величин')
+    for k,v in opt['limits'].items():
+        sig(k);number(v,0,10**9)
+        ensure(k in LIMITS,'Неизвестное ограничение '+k+'. Поддержаны '+', '.join(sorted(LIMITS)))
+        if k in ('PE_SWITCHES','MAX_BODIES'):integer(v,0,10**9)
+    from .panel_choices import check_settings
+    check_settings(opt)
     return opt
 def validate(m,reg):
     fields(m,('id','title','applies'),('inputs','logic','duties','properties','scenarios','modes','measures','resources','external','obligations'))
@@ -43,16 +62,33 @@ def validate(m,reg):
         for s,q in data.items():
             sig(s)
             if section=='inputs':
-                fields(q,('title','kind','refs'),('source','unit','domain','default','state','sensing','group','threshold','tolerance'))
+                fields(q,('title','kind','refs'),('source','unit','domain','default','state','sensing','observe','group','threshold','tolerance','contact_capacity','contact_resource','contact_policy','direction','inclusive','on_invalid','hysteresis','lower','upper','calibration'))
+                from .panel_pickup import validate as validate_pickup
+                validate_pickup(q,s)
+                if 'contact_resource' in q:
+                    sig(q['contact_resource'])
+                    ensure('contact_capacity'not in q,'Количество групп уже задано карточкой '+s)
+                if 'contact_resource'in q or 'contact_capacity'in q or 'contact_policy'in q:
+                    ensure(q['kind']!='supply'and ('contact_capacity'in q or 'contact_resource'in q)
+                           and q.get('contact_policy','auto')in ('auto','direct','closed_repeater','open_repeater'),
+                           'Назначение физических групп '+s)
                 ensure(q['kind']in KINDS,'Тип сигнала '+s)
                 if 'default'in q:ensure(type(q['default'])is bool,'Ожидается логическое значение')
                 if 'state'in q:ensure(q['state']in('verified','pending','hypothesis','model','required'),'Статус')
                 for k in ('unit','source','sensing','group'):
                     if k in q:string(q[k],300)
                 for k in ('threshold','tolerance'):
-                    if k in q:number(q[k],-10000000,10000000)
+                    if k in q:number(q[k],0 if k=='tolerance' else -10000000,10000000)
+                from .panel_events import sensor_definition
+                sensor_definition(s,q)
+                if 'contact_capacity' in q:
+                    capacity=q['contact_capacity']
+                    fields(capacity,(),('no','nc','co'))
+                    ensure(capacity and q.get('source'),'Нужен источник сведений о физических группах '+s)
+                    for count in capacity.values():
+                        integer(count,0,10000)
             else:
-                fields(q,('title','role','domain','expr','refs'),('behavior','evidence','delay_ms','release_ms','reset','lower','upper','strategy','critical','load_ma','intent','group','unit','target','required','supply'))
+                fields(q,('title','role','domain','expr','refs'),('behavior','evidence','delay_ms','release_ms','reset','strategy','critical','load_ma','pickup_ma','pickup_ms','intent','group','unit','target','required','supply','pulse_ref'))
                 ensure(q['role']in ROLES,'Неизвестная роль '+s)
                 style=q.get('behavior','comb')
                 ensure(style in STYLES,'Тип функции '+s)
@@ -61,10 +97,20 @@ def validate(m,reg):
                     if k in q:F.parse(q[k])
                 if style in ('latch','hold','edge','qualify','watchdog'):ensure('reset'in q,'Нет условия отмены '+s)
                 if style in ('ton','tof','qualify','watchdog'):ensure('delay_ms'in q,'Нет выдержки '+s)
+                else:ensure('delay_ms' not in q,'Выдержка включения или отключения неприменима к '+s)
+                ensure('release_ms' not in q or style in ('hold','edge','latch'),'Длительность импульса неприменима к '+s)
                 for k in ('delay_ms','release_ms'):
-                    if k in q:integer(q[k],0,10**7)
-                for k in ('upper','lower','load_ma'):
-                    if k in q:number(q[k],0,1e9)
+                    if k in q:integer(q[k],1,10**7)
+                if 'load_ma' in q:number(q['load_ma'],0,1e9)
+                if 'pulse_ref'in q:
+                    sig(q['pulse_ref'])
+                    ensure(style=='hold' and 'release_ms'in q,'Нужен импульс с заданной длительностью '+s)
+                if 'load_ma' in q:ensure(q.get('supply'),'Укажите питание нагрузки '+s)
+                if 'pickup_ms'in q or 'pickup_ma'in q:
+                    ensure({'load_ma','pickup_ma','pickup_ms'}<=q.keys(),'Укажите ток, пуск и его длительность '+s)
+                    number(q['pickup_ma'],q['load_ma'],1e9)
+                    integer(q['pickup_ms'],0,10**7)
+                    ensure(q['pickup_ma']==q['load_ma']or q['pickup_ms']>0,'Нет длительности пуска '+s)
                 if 'critical' in q:ensure(type(q['critical'])==bool,'Критичность функции')
                 for k in ('evidence','strategy','group','unit','required','target','supply'):
                     if k in q:string(q[k],500)
@@ -73,12 +119,22 @@ def validate(m,reg):
             string(q['title'],180);origin(q)
     for d in m.get('duties',[]):
         fields(d,('id','title','class','domain','zone','phase','refs'),
-            ('tag','poles','amps','trip','neutral','curve','rcd','rating','protection','reference','max_a','cos','factor','kw','va','speed','capacity','sizing','mode','load','demand','separate','fast','automatic','output','open','family','alarm','current_ratio','delay','earth','safety','cutoff','pickup','dropout','range','frequency','available','group','state','supply_v','conditional','role','auxiliary','service','demand_kind','kva','limits','selectivity','neutral_pct','voltage_ref','reserve','loss_w','efficiency','phases','reserve_ms'))
+            ('tag','poles','amps','trip','neutral','curve','rcd','rating','protection','reference','max_a','cos','factor','kw','va','speed','capacity','sizing','mode','load','demand','separate','fast','automatic','output','open','family','alarm','current_ratio','delay','earth','safety','cutoff','pickup','dropout','range','frequency','available','group','state','supply_v','conditional','role','auxiliary','service','demand_kind','kva','limits','selectivity','neutral_pct','voltage_ref','reserve','loss_w','efficiency','phases','reserve_ms','continuity','drive_resource','allowed_phases','thd_i','breaker_model','breaker_setup'))
         sig(d['id']);origin(d);string(d['title'],200)
+        if 'breaker_model'in d or 'breaker_setup'in d:
+            for key in ('breaker_model','breaker_setup'):
+                ensure(key in d,'Укажите исполнение и конфигурацию защитного аппарата')
+                string(d[key],220)
         ensure(d['class']in DUTIES and d['domain']in VOLTAGES and d['zone']in ZONES,'Служба или напряжение '+d['id'])
         ensure(d['phase'] in ('L1','L2','L3','3L','L','DC','PE','ALL','AUTO','X'),'Фаза '+d['id'])
+        ensure(('continuity' in d)==(d['class']=='dc_bank'),'Для резервированной шины требуется continuity')
+        if 'continuity'in d:
+            from .panel_banks import validate_duty
+            validate_duty(d)
+        from .panel_acload import definition
+        definition(d)
         for k,v in d.items():
-            if k in ('refs','title'):continue
+            if k in ('refs','title','continuity','allowed_phases'):continue
             if type(v)in (float,int):number(v,0,10**9)
             elif type(v)==bool:continue
             else:string(v,400)
@@ -86,25 +142,32 @@ def validate(m,reg):
         if 'trip'in d and 'amps'in d:ensure(d['trip']<=d['amps'],'Уставка превышает номинал')
         if 'neutral'in d and 'amps'in d:ensure(d['neutral']<=d['amps'],'Уставка N')
         if 'tag'in d:rid(d['tag'])
+        if 'drive_resource'in d:
+            sig(d['drive_resource'])
+            ensure(d['class']in ('entry','tie','feeder','spare') and 'amps' in d,
+                   'Ресурс привода применим к автоматическому выключателю')
         for k in ('cos','factor','efficiency'):
             if k in d:number(d[k],0.001,1)
     for x in m.get('properties',[]):
-        fields(x,('id','title','refs','given','must'),('mode','within_ms','open'))
+        fields(x,('id','title','refs','given','must'),('mode','within_ms','open','response','after_ms','hold_ms','unless','cases'))
         sig(x['id']);string(x['title'],190);origin(x)
         F.parse(x['given']);F.parse(x['must'])
-        if 'mode'in x:ensure(x['mode']in('instant','event','steady','transition'),'Режим')
-        if 'within_ms'in x:integer(x['within_ms'],0,1000000)
+        from .panel_events import validate_time
+        validate_time(x)
         if 'open'in x:string(x['open'],450)
     for x in m.get('external',[]):
-        fields(x,('id','title','refs','direction','owner','medium','purpose','confirmed'),('expression','remote','exclusion','line'))
+        fields(x,('id','title','refs','direction','owner','medium','purpose','confirmed'),('expression','remote','exclusion','line','read_basis'))
         sig(x['id']);origin(x)
         ensure(x['direction'] in ('in','out','through','both','outside'),'Направление')
         ensure(type(x['confirmed'])is bool,'Статус стыка')
+        if 'read_basis' in x:
+            ensure(x['direction']=='through' and x.get('expression') and x['read_basis'] in x['refs'],
+                   'Для чтения транзита укажите ссылку на основание местного канала')
         for k,v in x.items():
             if k not in ('refs','confirmed'):string(v,360)
         if 'expression'in x:F.parse(x['expression'])
     for x in m.get('scenarios',[]):
-        fields(x,('id','title','refs','steps','expect'),('duration','objective'))
+        fields(x,('id','title','refs','steps','expect'),('duration','objective','field'))
         sig(x['id']);string(x['title'],200);origin(x)
         validate_sequence(x)
     for x in m.get('obligations',[]):
@@ -115,28 +178,66 @@ def validate(m,reg):
         for k in tokens(x['check'],30):sig(k)
         if x['area']=='internal':ensure(x['check'],'Внутренняя функция без критерия')
     for x in m.get('resources',[]):
-        fields(x,('id','title','refs','category','require','source'),('limits','article','url','verified'))
+        fields(x,('id','title','refs','category','require','source'),('limits','article','url','verified','behaviors','contact_sets','timing_interface'))
+        from .panel_timerports import validate as interface
+        interface(x)
+        if 'contact_sets'in x:
+            from .panel_inputgroups import check_card
+            check_card(x)
+        if 'behaviors' in x:
+            ensure(x['category']=='time_unit' and tokens(x['behaviors']) and
+                   set(x['behaviors'])<=STYLES-{'threshold','comb'},'Укажите применимые функции реле времени')
         sig(x['id']);origin(x);string(x['title'],200);string(x['source'],400);string(x['category'],50)
         for k in ('article','url'):
             if k in x:string(x[k],520)
         if 'verified'in x:ensure(type(x['verified'])is bool,'Статус доказательства')
         for k in ('require','limits'):
             for f,v in x.get(k,{}).items():
-                ensure(f in ('nominal','rated','mv','ac','poles','min_poles','rated_amps','coil_v','low_v','high_v','make_ms','open_ms','continuous','frequency','min_ms','VA','pull_va','release_ms','groups','kind','dc','width','capacity','efficiency','watts','ms','ampacity','range','model','phase','duty','current','contacts','tolerance'),'Ограничение оборудования '+f)
+                ensure(f in ('nominal','rated','mv','ac','poles','min_poles','rated_amps','coil_v','low_v','high_v','make_ms','open_ms','continuous','frequency','min_ms','VA','pull_va','release_ms','groups','kind','dc','width','capacity','efficiency','watts','ms','ampacity','range','model','phase','duty','current','contacts','tolerance','peak_a','peak_ms','input_v','loss_v','blocking'),'Ограничение оборудования '+f)
                 if type(v)==str:string(v,170)
                 elif type(v)!=bool:number(v,-1000000,10000000)
+        if x['category']in ('dc_source','dc_block'):
+            from .panel_banks import validate_card
+            validate_card(x)
+        elif x['category']=='motor_drive':
+            from .panel_loop import drive_card
+            drive_card(x)
+        elif x['category']in ('ac_contact','time_unit'):
+            cfg=x.get('limits',{})
+            if x['category']=='time_unit':
+                for param in ('ms','low_v','high_v','min_ms','capacity','open_ms','tolerance','range','release_ms'):
+                    if param in cfg:number(cfg[param],1e-6 if param in ('ms','capacity') else 0,10**7)
+                if 'low_v' in cfg and 'high_v' in cfg:
+                    ensure(cfg['low_v']<=cfg['high_v'],'Перепутаны пределы питания '+x['id'])
+            if 'peak_a'in cfg or 'peak_ms'in cfg:
+                ensure('peak_a'in cfg and 'peak_ms'in cfg,'Параметры пуска '+x['id'])
+                number(cfg['peak_a'],cfg.get('current',0),1e6)
+                number(cfg['peak_ms'],0,10**7)
     for sec in ('modes','measures'):
         for x in m.get(sec,[]):
-            fields(x,('id','title','refs','category','values'),('source','limits'))
+            fields(x,('id','title','refs','category','values'),('source','limits','band'))
             sig(x['id']);origin(x);string(x['title'],200);string(x['category'],60)
+            if x['category']=='ac_case':
+                from .panel_acload import case_mode
+                ensure(sec=='modes','Укажите режим ac_case в modes')
+                case_mode(x)
+            from .panel_protection import validate as protective,MEASURES
+            ensure(sec=='measures' or x['category']not in MEASURES,'Укажите характеристику в measures')
+            protective(x)
             if 'source'in x:string(x['source'],500)
+            if x['id']=='SAFETY_PULSE':
+                for j in ('LIMIT','CHG','RELAY_LAG'):
+                    if j in x['values']:number(x['values'][j],0,10**7)
             for k in ('values','limits'):
                 for nm,z in x.get(k,{}).items():
-                    sig(nm)
+                    if k!='values' or x['category']!='ac_case':sig(nm)
                     if type(z)==str:string(z,240)
                     elif type(z)!=bool:number(z,-10**10,10**10)
     ensure(any(m.get(k)for k in ('duties','logic','external','properties','modes','measures','scenarios','resources','obligations')),'Пустой модуль')
 def validate_sequence(x):
+    if 'field'in x:
+        from .panel_loop import schema
+        schema(x)
     ensure(type(x['steps'])==list and 0<len(x['steps'])<=1500,'События')
     prev=-1
     for step in x['steps']:
@@ -146,7 +247,8 @@ def validate_sequence(x):
         prev=step['t']
         ensure(type(step['set'])is dict,'Условия сценария')
         for k,v in step['set'].items():
-            sig(k);ensure(type(v)is bool,'Событие должно быть дискретным')
+            from .panel_events import sample_shape
+            sig(k);sample_shape(v)
     ensure(type(x['expect']) is list and 0<len(x['expect'])<=2000,'Ожидаемые результаты обязательны')
     for e in x.get('expect',[]):
         fields(e,('t','expr'),('until',))
@@ -154,7 +256,7 @@ def validate_sequence(x):
         if 'until'in e:integer(e['until'],e['t'],10**7)
     if 'duration'in x:integer(x['duration'],max([prev]+[e.get('until',e['t']) for e in x['expect']]),10**7)
     if 'objective'in x:string(x['objective'],400)
-def join(it):
+def join(it, *, draft=False):
     reg=it['registry']
     d={k:{}for k in ('inputs','logic','duties','properties','scenarios','modes','measures','resources','external','obligations')}
     modules={};owners={}
@@ -167,25 +269,109 @@ def join(it):
                 sink[n]=q
                 owners.setdefault(kind+'.'+n,[]).append(code)
     ensure(not set(d['logic']).intersection(d['inputs']),'Функция не может быть своим входом')
-    names=set(d['inputs'])|set(d['logic']);g=nx.DiGraph()
+    names=set(d['inputs'])|set(d['logic']);g=nx.DiGraph();unresolved={}
+    def declared(kind,label,used,allowed):
+        unknown=sorted(used-allowed)
+        if unknown:
+            ensure(draft,'Необъявленные сигналы для '+label+' '+str(unknown))
+            unresolved[kind+'.'+label]=unknown
     g.add_nodes_from(sorted(names))
+    from .panel_protection import coverage
+    coverage(d,declared)
+    for k,x in d['duties'].items():
+        if 'drive_resource'in x:
+            declared('drive_resource',k,{x['drive_resource']},set(d['resources']))
+    for k,q in d['inputs'].items():
+        if 'observe' in q:declared('pickup',k,{q['sensing']},set(d['duties']))
+        if 'contact_resource' in q:
+            ref=q['contact_resource']
+            declared('contacts',k,{ref},set(d['resources']))
+            if ref in d['resources']:
+                card=d['resources'][ref]
+                ensure(card.get('contact_sets') and card['category']in (q['kind'],'contact_set','switch'),
+                       'Несовместимая карточка контактных групп '+k)
     for label,q in d['logic'].items():
         uses=set()
+        if 'pulse_ref'in q:
+            ref=q['pulse_ref']
+            declared('pulse',label,{ref},set(d['measures']))
+            if ref in d['measures']:
+                pulse=d['measures'][ref]['values']
+                ensure('LIMIT'in pulse,'Не задан нижний предел длительности '+label)
+                number(pulse['LIMIT'],0,10**7)
+                if 'RELAY_LAG'in pulse:number(pulse['RELAY_LAG'],0,10**7)
+        if q.get('behavior')=='threshold':
+            signals=F.names(F.parse(q['expr']))
+            ensure(len(signals)==1,'Укажите один измерительный вход порогового звена '+label)
+            ref=next(iter(signals))
+            declared('threshold',label,{ref},set(d['inputs']))
+            if ref in d['inputs']:
+                ensure(d['inputs'][ref]['kind']=='analog' and 'direction'in d['inputs'][ref],
+                       'Задайте передаточную характеристику на аналоговом входе '+ref)
         for k in ('expr','reset','intent','required'):
             if k in q:uses.update(F.names(F.parse(q[k])))
-        if 'supply'in q:uses.add(q['supply'])
-        ensure(uses<=names,'Необъявленный вход '+label+' '+str(sorted(uses-names)))
+        if 'supply'in q:
+            supply=q['supply']
+            declared('supply',label,{supply},set(d['inputs']))
+            if supply in d['inputs']:
+                origin=d['inputs'][supply]
+                ensure(origin['kind']=='supply','Указано логическое условие вместо питания '+label)
+                ensure(origin.get('domain','DC24')==q['domain'] and q['domain']!='DRY',
+                       'Напряжение питания не соответствует исполнительному элементу '+label)
+            uses.add(supply)
+        target=q.get('target')
+        if target:
+            declared('target',label,{target},set(d['duties'])|set(d['external']))
+            if target in d['external']:
+                ensure(target not in d['duties'],'Неоднозначная граница '+target)
+                ensure(d['external'][target]['direction'] in ('out','both'),
+                       'Запрещено управлять входом, транзитом или чужой цепью '+label+' → '+target)
+        declared('logic',label,uses,names)
         for k in sorted(uses):g.add_edge(k,label)
     for k in ('properties','scenarios','external'):
         for label,q in d[k].items():
             used=set()
             for e in ([q['given'],q['must']] if k=='properties' else [u['expr'] for u in q.get('expect',[])] if k=='scenarios' else [q['expression']]if 'expression'in q else []):
                 used.update(F.names(F.parse(e)))
-            ensure(used<=names,'Необъявленные сигналы для '+label+' '+str(sorted(used-names)))
+            if k=='properties' and 'unless' in q:
+                used.update(F.names(F.parse(q['unless'])))
+            if k=='properties' and 'cases' in q:
+                declared('cases',label,set(q['cases']),set(d['scenarios']))
+            declared(k,label,used,names)
+            if k=='external':
+                if q['direction'] in ('in','through','outside'):
+                    ensure(not used.intersection(d['logic']),'Собственная команда на внешнем входе или транзите '+label)
+                if q['direction']=='outside':
+                    ensure(not used,'Внешняя цепь не входит в функцию шкафа '+label)
             if k=='scenarios':
-                for u in q['steps']:ensure(set(u['set'])<=set(d['inputs']),'Сценарий не может изменять внутреннюю функцию '+label)
+                if 'field'in q:
+                    from .panel_loop import conditions
+                    conditions(d,q,declared)
+                writes=set().union(*(set(u['set']) for u in q['steps']))
+                ensure(not writes.intersection(d['logic']),'Сценарий не может изменять внутреннюю функцию '+label)
+                declared('steps',label,writes,set(d['inputs']))
     aliases=[q['tag']for q in d['duties'].values()if 'tag'in q]
     ensure(len(aliases)==len(set(aliases)),'Повторное назначение одного аппарата')
     ensure(nx.is_directed_acyclic_graph(g),'Неявная обратная связь. Состояние задаётся только формальным правилом удержания и отмены')
     order=[s for s in nx.lexicographical_topological_sort(g)if s in d['logic']]
-    return dict(**d,order=order,arcs=[list(x)for x in sorted(g.edges)],owners=owners,modules=modules,settings=it['settings'],sources={x['id']:x for x in reg['records']+reg['criteria']})
+    settings=policy(it['settings'])
+    regions=it.get('regions',{})
+    ensure(set(regions)<=set(d['logic']),'Неизвестная область оптимизации')
+    for values in regions.values():
+        fields(values,(),('passes','objectives','budget','seed'))
+        policy({**settings,**values})
+    if not draft:
+        from .panel_acload import validate as check_ac
+        check_ac(d)
+        from .panel_operators import validate as controls
+        controls(settings['controls'],d)
+        for signal,allowed in settings['timers'].items():
+            rule=d['logic'].get(signal,{})
+            ensure(rule.get('behavior') in ('hold','edge','ton','tof','qualify','watchdog') and
+                   ('release_ms'in rule or 'delay_ms'in rule or rule.get('behavior')=='edge'),
+                   'Нужно действующее условие времени '+signal)
+            for z in allowed:ensure(d['resources'].get(z,{}).get('category')=='time_unit','Неизвестное исполнение реле времени '+z)
+        referenced=set(settings['focus']) | {n for a in settings['separate'] for n in a}
+        ensure(referenced<=set(d['logic']),'Фокус и разделение применимы только к формальным функциям')
+        ensure(set(settings['roles']) <= ROLES,'Неизвестная роль оборудования')
+    return dict(**d,order=order,arcs=[list(x)for x in sorted(g.edges)],owners=owners,modules=modules,settings=settings,regions=regions,sources={x['id']:x for x in reg['records']+reg['criteria']},unresolved=unresolved)

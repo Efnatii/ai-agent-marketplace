@@ -118,7 +118,9 @@ def tolerances(m,x):
              timing_only=(inst.F_MS>v.TRANS_MS if dur else None)))
     pulses=[]
     limit=x.data['SAFETY_PULSE'].LIMIT
-    for series in ([149],[150],[151],[250],[100,100],[80,80,40],[70,151]):
+    command=x.data['SAFETY_PULSE'].CHG
+    for series in ([max(0,limit-1)],[limit],[limit+1],[command],[.7*limit,.7*limit],
+                   [.5*limit,.5*limit,.25*limit],[.5*limit,limit+1]):
         # A discontinuity ends a physical command. No summing of fragments.
         t=0;ed=[]
         for span in series:
@@ -135,7 +137,7 @@ def tolerances(m,x):
 
 def safety(m,b,x,seen):
     h=x.data['INRUSH'];i=x.data['INSULATE'];r=x.data['METER_RANGE'];line=x.p
-    tags={d['service']:d for d in b['devices']if d['kind']=='breaker'}
+    tags={d['service']:d for d in b['devices']if d['kind']=='breaker'and d['role']=='CB'}
     cb={v['label']:v for v in tags.values()}
     wires=[d for d in b['arcs']if d['kind']=='protective']
     g=live_network(b)
@@ -176,6 +178,7 @@ def safety(m,b,x,seen):
     return dict(earth=cases,pe_issues=earth_bad,protections=local,grading=pairs,cables=cab,short_limit=short,insulated=isolated,ct_budget=ct)
 
 def evaluate_constraints(m,b,seen):
-    if not {'AC_LINE','AC_ENVELOPE','UPS_LIMIT','SAFETY_PULSE','INRUSH','METER_RANGE'}<=m['measures'].keys():return {}
+    if 'loading'not in seen or not {'AC_LINE','AC_ENVELOPE','UPS_LIMIT','SAFETY_PULSE','INRUSH','METER_RANGE','INSULATE'}<=m['measures'].keys():return {}
+    if not {'LIMIT','CHG'}<=m['measures']['SAFETY_PULSE']['values'].keys():return {}
     x=Power(m,b)
     return {**autonomy(x,seen),**tolerances(m,x),**safety(m,b,x,seen),'induction':return_induction(m)}

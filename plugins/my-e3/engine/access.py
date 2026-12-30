@@ -1,5 +1,6 @@
 """Bounded read-only projections over builds, including completed branches of live builds."""
 from __future__ import annotations
+import sqlite3
 
 from . import build,ledger,projects,library,storage as st,timer,acceptance
 from . import equipment,device_checks
@@ -48,8 +49,14 @@ def segments(items,offset,limit):
 
 
 def status(name,token=None):
-    with st.opened(name) as db:
-        state=st.status(db,token)
+    try:
+        with st.opened(name) as db:
+            state=st.status(db,token)
+    except sqlite3.OperationalError as error:
+        if (getattr(error,'sqlite_errorcode',0)&255) not in (sqlite3.SQLITE_BUSY,sqlite3.SQLITE_LOCKED):
+            raise
+        return dict(token=token,state='busy',retryable=True,retry_after_ms=1500,
+                    message='Файл занят. Состояние запуска неизвестно. Повторите status с тем же номером.')
     p=state.pop('progress')
     state.update({k:v for k,v in p.items() if k not in ('summary','deps','proof')})
     state['choices']=[dict(id=q['id'],state=q['state'])for q in p.get('summary',{}).get('candidates',[])]

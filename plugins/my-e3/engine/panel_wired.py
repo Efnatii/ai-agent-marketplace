@@ -4,12 +4,36 @@ Carry a separate all-contact conductor check because a per-branch check alone ca
 from collections import Counter,defaultdict
 from .common import digest,ensure
 from .panel_control import traverses
+
+
+def path_level(term,group,c,ids=None,positions=None,drivers=None):
+    """Evaluate one emitted path. Only an explicit fault run overrides contacts."""
+    start,end,source,_=term
+    if source!='DRY' and not c[source]:return False
+    if start==end:return True
+    edges=[]
+    for i,(x,y,driver,rail,invert,no) in enumerate(group):
+        on=(drivers.get(ids[i],bool(c[driver])) if drivers else bool(c[driver]))!=invert
+        if rail:on=on and c[rail]
+        if positions:on=positions.get(ids[i],on)
+        if on==no:edges.append((x,y))
+    return traverses(edges,start,end)
+
+
 class Compiled:
     def __init__(self,m,compiled):
         pack=compiled
         self.conditions={};self.seen=Counter();self.memo={}
         self.lines=pack['supply_map']
         self.legs={}
+        self.contact_ids={}
+        self.positions={}
+        self.drivers={}
+        # Only level-driven physical circuits can reuse a prior result. A
+        # source is a dependency even when there is no matching logical input
+        # in the consumer (e.g. a coil powered by an intermediate converter).
+        self.depends=defaultdict(set)
+        for u,v in m.get('arcs',[]):self.depends[v].add(u)
         self.cells={v['signal']:v for v in pack.get('cell_plan',[])}
         self.rows={q['signal']:q for q in pack['circuits']}
         self.coils={r['id']:r for r in pack['coils']}
@@ -31,26 +55,24 @@ class Compiled:
                 rail=q['supply']
                 if rail!='DRY':names.add(rail)
                 self.legs[n,kind]=tuple(edges)
+                self.contact_ids[n,kind]=tuple(ids)
                 self.conditions[n,kind]=(q['source'],end,rail,tuple(sorted(names)))
+                self.depends[n].update(names)
+    def observe_failure(self, positions, drivers=None):
+        """An experiment can hold a mechanism in a state. Topology is immutable."""
+        self.positions=positions
+        self.drivers=drivers or {}
+        self.memo.clear()
     def conduct(self,k,which,c):
         if k not in self.rows:return None
         slot=k,which
         if slot not in self.legs:return False
-        group=self.legs[slot]
-        start,end,source,names=self.conditions[slot]
+        names=self.conditions[slot][3]
         vec=bytes(c[i]for i in names);ref=k,which,vec
         self.seen[k]+=1
         if ref not in self.memo:
-            if source!='DRY'and not c[source]:answer=False
-            elif start==end:answer=True
-            else:
-                edges=[]
-                for x,y,driver,rail,invert,no in group:
-                    on=bool(c[driver])!=invert
-                    if rail:on=on and c[rail]
-                    if on==no:edges.append((x,y))
-                answer=traverses(edges,start,end)
-            self.memo[ref]=bool(answer)
+            self.memo[ref]=bool(path_level(self.conditions[slot],self.legs[slot],c,
+                                           self.contact_ids[slot],self.positions,self.drivers))
         return self.memo[ref]
 
 def conductor_check(m,pack,watch,compiled):
@@ -59,9 +81,24 @@ def conductor_check(m,pack,watch,compiled):
     contacts=[(p['left'],p['right'],p['owner'],p['drive'],p.get('mechanical',p['kind'])=='no')for p in pack_edges]
     pickup={d['after']:d for d in pack['repeaters']}
     ends={q['signal']:q for q in pack['circuits']}
+    # An open load may still be tested as a contact predicate. It is never
+    # an injection point, even when its local dry-run predicate is true.
+    unpowered={k for k,q in ends.items() if q.get('supply_unassigned')}
+    conditional=Counter()
     anchors={k:d['pair'][0] for k,d in pack['supply_map'].items()}
     power={k:d['pair']for k,d in pack['supply_map'].items()}
     errors=[];paths=0;returns=0;mix=Counter();comparisons=0;gates=Counter();raw=Counter()
+    faults=Counter()
+    def mismatch(kind,**detail):
+        faults[kind]+=1
+        if len(errors)<50:errors.append(dict(kind=kind,**detail))
+    time_outputs={k:v for k,v in compiled.cells.items()
+                  if v.get('output')=='MEM.'+k and v['pair']==power.get(v['supply']) and v['start']==ends[k]['request']}
+    relay_cells={k:c for k,c in coils.items() if c['kind']=='output'and c['timed']}
+    unresolved=sorted(k for k,c in relay_cells.items() if c['driver'] not in time_outputs)
+    timed=Counter()
+    terminal_frames={}
+    evaluated=set()
     for c in coils.values():
         src=power[c['supply']]
         if c['kind']=='interface':
@@ -71,7 +108,8 @@ def conductor_check(m,pack,watch,compiled):
             q=ends[c['driver']]
             ok=q['source']==src[0] and c['start']==('MEM.'+q['signal'] if c['timed']else q['request'])
         else:ok=c['start']==src[0]and c['supply']==c['driver']
-        if not ok or c['back']!=src[1]or c['start']==c['back']:errors.append(dict(id=c['id'],error='Цепь питания или возврат'))
+        if not ok or c['back']!=src[1]or c['start']==c['back']:
+            mismatch('return',id=c['id'],error='Цепь питания или возврат')
         returns+=1
     for ix,key in enumerate(watch.reports,1):
         signal=dict(zip(watch.keys,key))
@@ -90,31 +128,60 @@ def conductor_check(m,pack,watch,compiled):
                 add(a,b);paths+=1
         for p in pickup.values():
             if bool(signal[p['signal']])==p['active']:add(p['supply'],p['after'])
+        # Connect the observed memory output through its own declared contacts.
+        # This checks all routes and backfeeds *given* its observed state. Time
+        # correctness is measured separately using independent event histories.
+        for n,cell in time_outputs.items():
+            if signal[n] and signal[cell['supply']]:
+                add(cell['pair'][0],cell['output'])
         driven=defaultdict(set)
         for k,pos in anchors.items():
             if signal[k]:driven[get(pos)].add(pos)
         for q in ends.values():
-            if q['supply']=='DRY':driven[get(q['source'])].add(q['source'])
+            if q['supply']=='DRY' and not q.get('supply_unassigned'):
+                driven[get(q['source'])].add(q['source'])
         for root,origins in driven.items():
             if len(origins)>1:mix[' + '.join(sorted(origins))]+=1
+        terminals=defaultdict(dict)
+        energized=defaultdict(list)
         for n,q in ends.items():
             enabled=q['supply']=='DRY'or bool(signal[q['supply']])
             for kind,end in [('SET',q['request']),('RESET',q['reset']),('TRIGGER',q.get('trigger')if q.get('trigger')!=q['request']else None)]:
                 if not end:continue
                 was=compiled.conduct(n,kind,signal)
+                evaluated.add((n,kind,bytes(signal[k]for k in compiled.conditions[n,kind][3])))
                 # Independent check on the whole active conductor set, including return paths through shared branches.
                 actual=enabled and get(q['source'])==get(end)
+                if n in time_outputs:terminals[n][kind]=bool(actual)
                 other=driven.get(get(end),set())-{q['source']}
                 comparisons+=1
                 if was!=actual or other:
-                    if len(errors)<50:errors.append(dict(id=n,branch=kind,frame=ix,own=was,common=actual,other=sorted(other)))
-                gates[n]+=int(actual)
+                    mismatch('contact',id=n,branch=kind,frame=ix,own=was,common=actual,other=sorted(other))
+                if n in unpowered:conditional[n]+=int(actual)
+                else:gates[n]+=int(actual)
         for k,c in coils.items():
-            if c['kind']=='output'and c['timed']:continue
+            if k in relay_cells:
+                if c['driver'] not in time_outputs:continue
+                timed[k]+=1
             val=get(c['start'])==get(anchors[c['supply']])and bool(signal[c['supply']])
-            if val!=on[k]and len(errors)<50:errors.append(dict(id=k,frame=ix,own=int(on[k]),common=int(val)))
+            if val and k in relay_cells:energized[c['driver']].append(k)
+            if val!=on[k]:mismatch('coil',id=k,frame=ix,own=int(on[k]),common=int(val))
             raw[k]+=1
-    return dict(global_contacts=dict(samples=len(watch.reports),tests=comparisons,joins=paths,coil_returns=returns,actuation=sum(raw.values()),
-       mixed=dict(mix),errors=errors,passed=not errors and not mix,distinct_states=len(compiled.memo),
-       scope='Взаимные подпитки между силовыми полюсами контактов модели и путь каждой катушки. Коммутационная дуга, паразитные токи и пробой изоляции отдельно.'),
-       conduct_counts=[dict(signal=k,reached=v,steps=compiled.seen[k])for k,v in sorted(gates.items())])
+        ports={}
+        for n,cell in time_outputs.items():
+            levels=terminals[n]
+            edge=levels.get('TRIGGER',levels['SET']) if cell.get('edge') else False
+            ports[n]=(bool(signal[cell['supply']]),levels['SET'],levels.get('RESET',False),edge,
+                      bool(signal[n]),energized[n])
+        terminal_frames[key]=(ix,ports)
+    from .panel_memory import check
+    detail=check(m,time_outputs,relay_cells,watch,terminal_frames) if time_outputs or relay_cells else {}
+    return dict(**detail,global_contacts=dict(samples=len(watch.reports),tests=comparisons,joins=paths,coil_returns=returns,actuation=sum(raw.values()),
+       mixed=dict(mix),errors=errors,error_counts=dict(faults),passed=bool(comparisons and not errors and not mix and not unpowered and not unresolved),distinct_states=len(evaluated),
+       paths_consistent=not errors and not mix,unpowered=sorted(unpowered),
+       memory_coils=len(relay_cells),conditional_coils=len(timed),conditional_tests=sum(timed.values()),
+       unresolved=unresolved,observed_coils=len(raw),total_coils=len(coils),
+       scope='Цепи катушек и встречные подпитки. У выходов памяти наблюдаемое состояние задано. Время их действия оценивается отдельно. Дуга, утечки и пробой изоляции не моделируются.'),
+       conduct_counts=[dict(signal=k,reached=None if k in unpowered else gates[k],steps=compiled.seen[k],
+                           conditional_closures=conditional[k] if k in unpowered else None)
+                       for k in sorted(gates.keys()|unpowered)])

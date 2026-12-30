@@ -111,18 +111,27 @@ def structural(m,pack):
         outside=[t['id']for t in m['external'].values()if t.get('expression')==k]
         coverage.append(dict(signal=k,title=s['title'],kind=s['kind'],domain=s['domain'],state=s.get('state',''),witness=flags,
             uses=children,external=outside,refs=s['refs'],exercised=bool(flags['on']and flags['off']),applied=bool(children or outside)))
-    join=[]
-    for u,v in m['arcs']:
-        one=m['owners'][('logic.'if u in m['logic']else'inputs.')+u][0];other=m['owners']['logic.'+v][0]
-        if one==other:continue
-        i,j=keys.index(u),keys.index(v);mask=Counter((y[i],y[j])for y in states)
-        join.append(dict(source=u,sink=v,first=one,second=other,observed=[mask[(a,b)]for a,b in product([0,1],repeat=2)],
-                    both=bool(sum(mask[0,b]for b in (0,1))and sum(mask[1,b]for b in (0,1)))))
-    return dict(function_map=mapping,input_map=coverage,joins=join,
+    join=pack['joins']
+    return dict(function_map=mapping,input_map=coverage,
         coverage=dict(total=len(mapping),formal=sum(y['ready']for y in mapping),separate=sum(y['separate']for y in mapping),
           controlled=sum(y['on_off']for y in mapping),reached=sum(y['wire']for y in mapping),interfaces=len(join),
           seen=sum(y['both']for y in join),input_exercised=sum(y['exercised']for y in coverage),inputs=len(coverage),
           unused_inputs=[y['signal']for y in coverage if not y['applied']],source_scope=len(m['sources'])))
+
+def conductor_status(wiring):
+    """Missing assignments leave observations open. Do not invent a backfeed."""
+    open_feeds=wiring.get('unpowered',[])
+    open_coils=wiring.get('unresolved',[])
+    gaps=len(open_feeds)+len(open_coils)
+    wrong=sum(wiring.get('error_counts',{}).values()) or len(wiring.get('errors',()))
+    mixed=sum(wiring.get('mixed',{}).values())
+    failed=bool(wrong or mixed or not wiring.get('paths_consistent',wiring.get('passed')))
+    pending=bool(gaps or not wiring.get('tests'))
+    return dict(assessment='failed' if failed else 'pending' if pending else 'procedure',
+        wrong=wrong,unknown=gaps,mixed=mixed,partial_outputs=open_feeds,partial_coils=open_coils,
+        passed=False if failed else None if pending else True,
+        risk='Для части цепей не определено питание или исполнение катушки.' if gaps else '',
+        text='Сравнения ветвей, цепи катушек и совмещение источников проверены отдельно.')
 
 def diagnostics(m,g):
     results={}
@@ -136,16 +145,23 @@ def diagnostics(m,g):
     def bench(*keys):return [q for q in benches if q['kind']in keys]
     def cases(reg):return [s for s in scen if re.search(reg,s['id'])]
     def keep(key,title,place,tests,comment='',extra=True,risk=''):
-        if isinstance(tests,int):size=tests;errors=0
+        numerical=type(tests) is int
+        if numerical:size=tests;errors=0;pending=0
         else:
-            size=len(tests);errors=sum(not (z['passed']if isinstance(z,dict)else z) for z in tests)
-        results[key]=dict(id=key,label=title,stage=place,checked=size,wrong=errors,passed=bool(size and errors==0 and extra),text=comment,risk=risk)
+            values=[z['passed'] if isinstance(z,dict) else z for z in tests]
+            size=len(values);errors=sum(t is not None and not t for t in values);pending=values.count(None)
+        ok=bool(size and errors==0 and not pending and extra)
+        assessment=('failed' if errors or not extra else 'pending' if pending or not size else
+                    'procedure' if numerical else 'met')
+        results[key]=dict(id=key,label=title,stage=place,checked=size,wrong=errors,unknown=pending,
+                          passed=None if assessment=='pending' else ok,text=comment,risk=risk,assessment=assessment)
     keep('CLAIMS','Формальные ограничения без пустых предпосылок','properties',g['properties'])
     keep('LOCAL','Таблицы истинности всех местных условий','local',g['local'],str(sum(x['rows']for x in g['local']))+' наборов')
     keep('CHECKPOINTS','Проверка действий на временных интервалах','states',g['states'])
     keep('PATHS','Путь от источника до потребителя','paths',g['paths'])
     keep('PE_PATH','Проверка непрерывности PE и отделения от N','earth',g['earth'],extra=not g['pe_issues'],risk='Сопротивление и фактические точки проверить при монтаже.')
-    keep('RETURNS','Единый граф управления и возвраты катушек','global_contacts',g['global_contacts']['tests'],extra=g['global_contacts']['passed'])
+    keep('RETURNS','Единый граф управления и возвраты катушек','global_contacts',g['global_contacts']['tests'])
+    results['RETURNS'].update(conductor_status(g['global_contacts']))
     keep('START_RIG','Первый пуск, отсутствие сети и исчезновение обоих вводов','bench',bench('cold','start','off','auto','blackout','blackout_stop','blackout_cap','blackout_ups'))
     keep('START_BLOCK','Пуск от II без повторного подхвата','sources',g['sources'],extra=all(t['passed']for t in cases('KEY|PICKUP|TIMEOUT')))
     keep('MEMORY','Установка, подтверждение, отмена и повторный взвод','induction',g['induction']+cases('CANCEL|ACK_|KEY|PICKUP|REARM|BP_TO_|CONFLICT'),risk='Тип каждого прибора памяти и фактическая задержка не подтверждены.')
@@ -156,20 +172,26 @@ def diagnostics(m,g):
     keep('TIE_GUARD','Четыре рабочих полюса секции и быстрого разрыва','sections',g['sections'])
     keep('ATS_COMMAND','Потеря, ввод резерва и приоритет останова','bench',bench('transfer','fire','stop','drive_loss')+cases('INT_|HAND_|SECT_MAN|CONFLICT'))
     keep('RETURN_DYN','Возврат с синхронизмом и резерв разрыва','bench',bench('transfer','sync','sync_path','fast_stuck','cb_stuck','both_stuck','lost_watch'),risk='Время механики при заданных сочетаниях. Предельное время параллели согласовать с источниками.')
-    keep('DRIVE_TIME','Непрерывный импульс и граничные фрагменты','pulse_boundary',g['pulse_boundary']+
-        [t['ms']>150 for x in bench('transfer') for t in x['pulse']+x['return_command']],risk='Время на S1–S2 у реального привода проверить под нагрузкой.')
+    # The reference checker for split pulses is independent of the measured
+    # command. No time on a different actuator may satisfy this condition.
+    rule=next((p for p in g.get('cell_plan',[]) if p['signal']=='M3_CLOSE' and p.get('pulse_ref')),None)
+    dur=[bool(x['pulse']) and all(t['ms']>rule['strict_min_ms'] for t in x['pulse'])
+         for x in bench('transfer')] if rule else []
+    keep('DRIVE_TIME','Непрерывный импульс секционного привода в опыте перевода','bench',dur or [None],
+         risk='Команда возврата проверяется отдельно. Длительность на клеммах под нагрузкой не измерена.')
     keep('DUAL_IN','Свой ввод и только контроль перед его автоматом','before_entry',g['before_entry'])
     keep('SENSING','Цепи U, f и синхронизма, контроль измерительной ветви','before_entry',g['before_entry']+bench('sync_path','measure_open'),
         risk='Чувствительность, погрешность и обрыв после защиты не доказаны. Бюджет ТТ рассчитан для принятой нагрузки.')
     keep('PROTECTION','Состав аппаратов и разрыв каждого фидера','feeders',g['feeders']+g['protections'],extra=switches_ok,risk='Подтверждена коммутация в модели. Селективность и каталожное исполнение отдельно.')
-    keep('COORD','Сопоставление уставок смежных аппаратов','grading',[q['i_up']>=q['i_down']for q in g['grading']],
+    grading=g.get('adjacent_protections',g['grading'])
+    keep('COORD','Сопоставление уставок смежных аппаратов','adjacent_protections',[q['long_time_reserve'] for q in grading],
        'Сравнение уставок',risk='Для всех пар необходимы кривые и предельные токи КЗ. Совпадение уставок требует отдельного обоснования.')
     exclusions=['IN1','IN2','BUSLINK','SPZ_BACKUP','IO_BACKUP','SPZ_MAIN','IO_MAIN']
     keep('DIFF_SCOPE','Местные УДТ без общего отключения','residual_test',g['residual_test'],
        extra=all(z in d and d[z].get('rcd','NONE')=='NONE'for z in exclusions) and all(d.get(z,{}).get('rcd')=='B30'for z in ('SOCKET_I','SOCKET_II')),
        risk='Испытан идеальный порог нулевой последовательности. Исполнение и время отключения аппаратов не проверены.')
     keep('INSULATION','Контроль IT и вторичной цепи 12 В','insulated',g['insulated']+cases('ACK_LOW|ALARM_FAIL|ALARM_RETURN'),risk='Проверяются два независимых участка. Уставки и чувствительность требуют паспортов.')
-    keep('SUPPLY_RANGE','Длительные и кратковременные границы напряжения','voltage_limits',len(g['voltage_limits']),
+    keep('SUPPLY_RANGE','Прямое питание в заданных диапазонах','voltage_limits',[z['passes_range'] for z in g['voltage_limits']],
          risk='Не все аппараты допускают крайние точки прямого питания. Необходима стабилизация. Устойчивость при искажениях отдельно.')
     keep('BACKUP_ENERGY','Повторный подбор EPO по фактическим нагрузкам','backup_traces',
          [(v['lost']!=v['sufficient'])for v in g['backup_traces']],extra=g['battery_selection']['passed'],risk='Требуется испытать доступную энергию в конце срока службы и пуск после полного разряда.')
@@ -179,7 +201,9 @@ def diagnostics(m,g):
     keep('PHASE_SEARCH','Сопоставление альтернатив на одинаковых режимах','sized_alternatives',len(g['sized_alternatives']),
         'Диагностика без переноса фаз',extra=g['sized_phase_meta']['candidates']==3**len(g['sized_phase_meta']['roles']),
         risk='Выбор по пяти испытаниям не доказывает соответствие всего изделия.')
-    keep('LOAD_BANK','Режимы, фазные токи и нейтраль после подбора','sized_electrical',len(g['sized_electrical']),
+    base={r['family'] for r in g['sized_summary'] if r['base']}
+    keep('LOAD_BANK','Рабочие режимы при ограничении задания по источнику','sized_electrical',
+        [r for r in g['sized_electrical'] if r['family'] in base and r['allowed'] and not r.get('spare',False)],
         'Сравнение с неизменными уставками',risk='Есть режимы выше допустимого тока. Непрерывная работа в них не подтверждена.')
     keep('NO_TERMINALS','Граница электрического графа без монтажных посредников','network',
          [v['kind']not in ('terminal','junction','terminal_block','distribution_box') for v in dev])
@@ -202,6 +226,9 @@ def diagnostics(m,g):
     keep('SPZ','Основной и резервный фидеры пожарной защиты','feeders',feeder('SPZ_BACKUP','SPZ_MAIN'),
         extra={q['source']for q in feeder('SPZ_BACKUP','SPZ_MAIN')}=={'A','B'},risk='Внешний АВР и селективность его выходов не доказаны.')
     keep('LIGHTING','Рабочий свет и ремонтное освещение 12 В','feeders',feeder('LIGHT','REPAIR'),extra=len(feeder('LIGHT','REPAIR'))==2)
+    results['COORD']['open_pairs']=[dict(source=r['upstream'],receiver=r['downstream'])for r in grading if not r.get('accepted')]
+    if results['COORD']['open_pairs'] and results['COORD']['passed']:
+        results['COORD']['assessment']='ordering_only'
     return results
 
 def trace(m,pack):
@@ -230,7 +257,8 @@ def trace(m,pack):
         if not residual and any(t in addr for t in ('resources','modes','measures')):
             residual.append('Числовые границы заданы в модели. Фактические характеристики источника и аппаратов требуют отдельного подтверждения.')
         if not addr:state='без привязки'
-        elif called and not all(called):state='расхождение проверки'
+        elif False in called:state='расхождение проверки'
+        elif None in called:state='не хватает данных'
         elif called:state='модель с условием'if residual else'модель'
         elif any(q['area']=='retired'for q in jobs):state='исключено'
         elif jobs:state='граница'
@@ -238,7 +266,8 @@ def trace(m,pack):
         group='реестр'if 'row'in v else'задача'
         level='предметно'if set(addr)-{'obligations'}else 'по группе'if jobs else'пропуск'
         checklist[k]=dict(section=group,origin=v.get('row'),links=addr,check=wants,scope=level,stage=state,owner=sorted({q['owner']for q in jobs}),
-              tested=bool(called),observations=len(called),test_ok=all(called) if called else None,remaining=list(dict.fromkeys(residual)),
+              tested=any(x is not None for x in called),observations=sum(x is not None for x in called),
+              test_ok=False if False in called else True if called and all(called) else None,remaining=list(dict.fromkeys(residual)),
               accepted=False)
         classes[group+' · '+state]+=1;match[group+' · '+level]+=1
     raw=pack['coverage']

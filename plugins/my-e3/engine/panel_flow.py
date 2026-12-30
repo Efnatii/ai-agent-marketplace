@@ -6,25 +6,26 @@ import networkx as nx
 from .common import ensure
 from .panel_power import live_network,linked,bar,domain,poles,AC,LP,DC
 
-def propagate(b,cmd=None,grids=('A','B'),mode='line',store=False,forced=None):
+def propagate(b,cmd=None,grids=('A','B'),mode='line',store=False,forced=None,*,disabled=(),observe=None):
     """Outputs do not energize their converter inputs. DC OR is direction-sensitive."""
     g=live_network(b,cmd,forced)
     marks=defaultdict(set);active=set()
     def excite(pin,code):
         if pin not in g:g.add_node(pin)
         for k in {pin}|nx.descendants(g,pin):marks[k].add(code)
+    inputs={p['zone']:tuple(x.rsplit('.',1)[1]for x in p['conductors'])for p in b['ports']if p['kind']=='entry'}
     for z in grids:
-        for i,k in enumerate(poles('GRID.'+z,AC)):excite(k,z+':'+AC[i])
+        for pin in inputs.get(z,()):excite('GRID.'+z+'.'+pin,z+':'+pin)
     def live(v):
         if not v or not all(marks.get(pin)for pin in v):return False
         return all(not marks[x].intersection(marks[y])for j,x in enumerate(v)for y in v[:j])
     if store:
         for v in b['actions']:
-            if v['kind']=='source':
+            if v['kind']=='source' and v['start'] not in disabled:
                 for i,y in enumerate(v['output']):excite(y,'HOLD:'+str(i))
     if mode=='battery' or (mode in ('line','static','service') and live(poles('EXT.FEED',LP))):
         for i,y in enumerate(poles('EXT.RETURN',LP)):excite(y,'EXTERNAL:'+LP[i])
-    still=[x for x in b['actions']if x['kind']=='conversion']
+    still=[x for x in b['actions']if x['kind']=='conversion' and x['start'] not in disabled]
     for _ in range(len(still)+1):
         newly=[v for v in still if live(v['input'])]
         if not newly:break
@@ -35,12 +36,19 @@ def propagate(b,cmd=None,grids=('A','B'),mode='line',store=False,forced=None):
            ('CONTROL',DC),('COMM',DC),('AUX',DC),('WATCH',LP),('IND',LP),('RELAY',LP),('DRIVES',LP),('EPO',DC)]}
     for zone,rail,conductors in [('WORK','MODE.U',DC),('START','MODE.B',DC),('RETURN','RETURN.SELECTED',LP)]:
         rails[zone]=live(poles(rail,conductors))
+    for zone,conductors in inputs.items():rails[zone]=live(poles(bar(zone),conductors))
     ports={t['id']:live(t['conductors'])for t in b['ports']if t['kind']!='protective'}
+    # A lost phase must never stand for complete absence of voltage.
+    dead={t['id']:not any(marks.get(pin)for pin in t['conductors'])for t in b['ports']if t['kind']!='protective'}
     for t in b['ports']:
         if t['kind']=='drive' and t['id'].endswith('.ACT'):rails['BYPASS_ACT']=ports[t['id']]
-    fault=sorted(n for n,v in marks.items() if n.startswith('BUS.')and len(v)>1 and not n.startswith('BUS.EPO.'))
-    return dict(rails=rails,ports=ports,external_in=live(poles('EXT.FEED',LP)),external_out=live(poles('EXT.RETURN',LP)),
-        active=sorted(active),multiple=fault,any_line=bool(marks.get(bar('U')+'.L')),any_return=bool(marks.get(bar('U')+'.N'))),g
+    accepted={pin for x in b.get('banks',())for pin in poles(bar(x['bus']),DC)}
+    fault=sorted(n for n,v in marks.items() if n.startswith('BUS.')and len(v)>1 and not n.startswith('BUS.EPO.') and n not in accepted)
+    state=dict(rails=rails,ports=ports,dead=dead,external_in=live(poles('EXT.FEED',LP)),external_out=live(poles('EXT.RETURN',LP)),
+        active=sorted(active),multiple=fault,any_line=bool(marks.get(bar('U')+'.L')),any_return=bool(marks.get(bar('U')+'.N')))
+    if observe is not None:
+        state['observed']={k:live(pair) for k,pair in observe.items()}
+    return state,g
 def audit(model,b):
     duties=model['duties'];duty=list(duties.values())
     if not b['devices']:return dict(paths=[],feeders=[],cuts=[],sources=[],paths_open=[],summary={})
@@ -49,7 +57,7 @@ def audit(model,b):
     def single(k):
         a=bykind[k];ensure(len(a)==1,'Служба '+k);return a[0]['id']
     def targets(name):return {d['zone']:d['id']for d in bykind[name]}
-    entry=targets('entry');tie=single('tie')
+    entry=targets('entry');tie=single('tie') if bykind['tie'] else None
     paths=[];cuts=[];feeders=[];sources=[];missing=[]
     p0,g=propagate(b)
     ports={x['id']:x for x in b['ports']}
@@ -63,12 +71,12 @@ def audit(model,b):
             ps=get_path(g,'PE',j['conductors'][0])
             paths.append(dict(id=k,origin='PE',goal=j['conductors'][0],role=j['kind'],sequence=ps,passed=bool(ps)))
             continue
-        if j['kind'] in ('entry','external_return'):continue
+        if j['kind'] in ('entry','external_return','dc_bank'):continue
         pinset=j['conductors']
         if j['kind']=='spare':g1=live_network(b,{owner['id']+'_CB':True})
         else:g1=g
         # The alternative case is only a trace; the spare remains disconnected by default.
-        origins=[*poles('GRID.A',AC),*poles('GRID.B',AC),*poles('EXT.RETURN',LP)]
+        origins=[p for x in b['ports']if x['kind']=='entry'for p in x['conductors']]+list(poles('EXT.RETURN',LP))
         for t in b['actions']:
             if t['kind']=='conversion':origins+=t['output']
         for k0,goal in enumerate(pinset):
@@ -105,15 +113,21 @@ def audit(model,b):
             closes=paths_ok,breaks=opens,galvanic=isol,no_short=not_short,separate_PE=exclusive,default=feeds_zero)
         row['passed']=all((paths_ok,opens,isol,not_short,exclusive,feeds_zero))
         feeders.append(row)
-    for a in (True,False):
-        for z in (True,False):
-            for grid in ('normal','backup','off'):
-                cond={entry['A']+'_CB':a,entry['B']+'_CB':z,tie+'_CB':grid!='off',tie+'_FAST':grid=='backup'}
-                f,g=propagate(b,cond)
-                parallel=a and z and grid=='backup'
-                ok=f['rails']['A']==bool(a or z and grid=='backup') and f['rails']['B']==bool(z or a and grid=='backup')
-                sources.append(dict(type='dual',inputA=a,inputB=z,mode=grid,sectionA=f['rails']['A'],sectionB=f['rails']['B'],
-                  parallel=parallel,detected=bool(f['multiple']),passed=ok and parallel==bool(f['multiple'])))
+    if tie:
+        for a,z,grid in product((True,False),(True,False),('normal','backup','off')):
+            cond={entry['A']+'_CB':a,entry['B']+'_CB':z,tie+'_CB':grid!='off',tie+'_FAST':grid=='backup'}
+            f,g=propagate(b,cond)
+            parallel=a and z and grid=='backup'
+            ok=f['rails']['A']==bool(a or z and grid=='backup') and f['rails']['B']==bool(z or a and grid=='backup')
+            sources.append(dict(type='dual',inputA=a,inputB=z,mode=grid,sectionA=f['rails']['A'],sectionB=f['rails']['B'],
+              parallel=parallel,detected=bool(f['multiple']),passed=ok and parallel==bool(f['multiple'])))
+    else:
+        for active in product((False,True),repeat=len(entry)):
+            present=dict(zip(sorted(entry),active))
+            allowed=tuple(z for z in present if present[z])
+            f,g=propagate(b,grids=allowed)
+            actual={z:f['rails'][z]for z in present}
+            sources.append(dict(type='independent',expected=present,actual=actual,passed=actual==present))
     ensure(bool(bykind['ups_in'])==bool(bykind['ups_out']),'Внешний канал должен иметь подачу и возврат')
     if not bykind['ups_in']:
         return dict(paths=paths,feeders=feeders,cuts=cuts,sources=sources,paths_open=missing,

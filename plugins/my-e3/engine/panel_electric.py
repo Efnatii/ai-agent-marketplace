@@ -210,16 +210,17 @@ class Power:
                 row=val[k,i];v=row.max(axis=1)
                 addr=np.unravel_index((row-limits).argmax(),row.shape)
                 diff=float(limits[addr]-row[addr])
-                scenarios.append(dict(family=f.label,mode=z.CODE,area=c.label,profile=r.CODE,unit=h.ONE,
+                scenarios.append(dict(family=f.label,mode=z.CODE,area=c.label,profile=r.CODE,unit=h.ONE,spare=bool(r.SPARE),
                     peak=np.round(v,6).tolist(),line=self.refs[addr[0]],pole=self.cnames[addr[1]],ratio=round(float(at[k,i][addr]),7),
-                    delta=round(diff,6),exceeded=[self.refs[x]for x in np.flatnonzero(over[k,i].any(axis=1))],
+                    delta=round(diff,6),current_a=round(float(row[addr]),6),limit_a=float(limits[addr]),
+                    exceeded=[self.refs[x]for x in np.flatnonzero(over[k,i].any(axis=1))],
                     allowed=h.ONE*2<=(self.u.MAX_SINGLE if c.TRANSFER else self.u.MAX_NORMAL),
                     phases=np.round(row,4).tolist(),passed=not over[k,i].any().item()))
         for f in values(self.m,'duty'):
             rows=[s for s in scenarios if s['family']==f.label]
             bad=[s for s in rows if not s['passed']]
             summaries.append(dict(family=f.label,base=f.BASE,total=len(rows),over=len(bad),no_charge=sum(s['unit']==0 for s in bad),
-                             not_spare=sum(s['profile']!='ЗП'for s in bad),with_policy=sum(s['allowed'] and s['profile']!='ЗП'for s in bad)))
+                             not_spare=sum(not s['spare'] for s in bad),with_policy=sum(s['allowed'] and not s['spare'] for s in bad)))
             for g,d in product(self.grids,self.profiles):
                 for _,z in self.hvac:
                     if _!=f:continue
@@ -244,23 +245,48 @@ class Power:
         return dict(electrical=scenarios,electric_limits=bank,electric_peaks=peak,loading=summaries,electric_meta=dict(
             refs=self.refs,limits=self.limits,neutral=self.nlim,roots=extra,share_tests=2,u_min=self.p.ULOW,u_max=self.p.UHIGH,
             label='Наибольший RMS по каждой фазе и N независимо, непрерывное U, крайние доли источников EPO'))
+    def reference(self):
+        """Select by role. Reordering modes must not select another contingency."""
+        k=self.data.get('SEARCH_LIMIT')
+        if not k:return None
+        def one(items,title):
+            matches=list(items)
+            ensure(len(matches)==1,'Неоднозначный режим проверки · '+title)
+            return matches[0]
+        side=getattr(k,'SOURCE','A')
+        ensure(side in ('A','B'),'Для SEARCH_LIMIT.SOURCE укажите A или B')
+        f=one((a for a in values(self.m,'duty')if a.BASE),'основное исполнение')
+        z=one((a for a in values(self.m,'climate')if a.CODE==k.BLOCK),k.BLOCK)
+        c=one((a for a in self.grids if a.TRANSFER and bool(a.A)==(side=='A') and bool(a.B)==(side=='B')),'работает '+side)
+        d=one((r for r in self.profiles if r.CODE==k.PROFILE),k.PROFILE)
+        return f,z,c,d,4 if side=='A'else 5
     def checks(self):
-        f=next(a for a in values(self.m,'duty')if a.BASE)
-        g=self.grids[-1];d=self.profiles[0];winter=next(z for fam,z in self.hvac if z.CODE=='З2Т'and fam==f)
+        ref=self.reference()
+        if not ref:return []
+        f,z,g,d,index=ref
+        # Hold the same service mix through each comparison. The last row adds the two outlets.
+        base=SimpleNamespace(**{**vars(d),'SOCKET':False})
+        u=self.u
+        work=self.protected(g,base).p+u.SHUNT_W
         out=[]
-        for vals in [(3285,4,0),(3285,12,0),(5000,0,0),(5000,4,0),(3285,0,0),(3285,0,16)]:
-            power,current,socket=vals
-            service=SimpleNamespace(**{**vars(d),'SOCKET':bool(socket)})
-            results=[]
-            for t,share in product([self.p.ULOW,3680/3840,1.0,self.p.UHIGH],[0.,1.]):
-                q=self.single(t,f,winter,g,service,current,share,{'real_w':power})
-                results.append(np.linalg.norm(q,axis=-1))
-            a=np.max(np.stack(results),axis=0)
-            out.append(dict(w=power,charge=current,socket=socket,source=round(float(a[4].max()),5),pole=self.cnames[a[4].argmax()],
-                             tie=round(float(a[2].max()),5),line=np.round(a[4],5).tolist(),load=round(float(a[3].max()),5)))
+        for power,current,socket in [(work,u.MAX_SINGLE,0),(work,u.MAX_NORMAL,0),
+              (u.RATED_W,0,0),(u.RATED_W,u.MAX_SINGLE,0),(work,0,0),(work,0,self.p.SOCKET_A)]:
+            service=SimpleNamespace(**{**vars(base),'SOCKET':bool(socket)})
+            def sample(t):
+                return np.stack([self.single(t,f,z,g,service,current,share,{'real_w':power}) for share in (0.,1.)])
+            values0,at,_=self.envelopes(self.p.ULOW,self.p.UHIGH,[],sample=sample)
+            a=values0.max(axis=0)
+            pole=int(a[index].argmax())
+            share=int(values0[:,index,pole].argmax())
+            out.append(dict(w=power,charge=current,socket=socket,source=round(float(a[index].max()),5),
+                  pole=self.cnames[pole],tie=round(float(a[2].max()),5),line=np.round(a[index],5).tolist(),
+                  grid=g.id,branch=self.refs[index],source_index=index,family=f.id,climate=z.id,profile=d.id,
+                  ratio=round(float(at[share,index,pole]),8),share=share,
+                  load=round(float(a[3].max()),5)))
         return out
 def electric(m,b):
-    if 'AC_LINE' not in m['measures']:return {}
+    if not {'AC_LINE','AIR_LOAD','BUFFER','UPS_UNIT','LOAD_NAMES'}<=m['measures'].keys():return {}
+    if not {'duty','climate','grid','panel','charge'}<={x['category'] for x in m['modes'].values()}:return {}
     x=Power(m,b)
     from .panel_extremes import Limits
     return dict(**x.summary(),reference_cases=x.checks(),extremes=Limits(x).run())

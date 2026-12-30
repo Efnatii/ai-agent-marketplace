@@ -44,7 +44,10 @@ def dispatch(item):
             payload=api.call(params.get('name'),params.get('arguments',{}))
             result=dict(content=[dict(type='text',text=canonical(payload))],isError=False)
         except Exception as exc:
-            result=dict(content=[dict(type='text',text=str(exc)[:1400] or 'Ошибка обработки')],isError=True)
+            message=str(exc)[:1400] or type(exc).__name__
+            if isinstance(exc,MemoryError):
+                message='Недостаточно памяти для ответа. Состояние расчёта проверьте через status с тем же token.'
+            result=dict(content=[dict(type='text',text=message)],isError=True)
     elif method in ('resources/list','resources/templates/list','prompts/list'):
         result={{'resources/list':'resources','resources/templates/list':'resourceTemplates','prompts/list':'prompts'}[method]:[]}
     else:
@@ -72,6 +75,9 @@ def run_pending():
         row=st.revision(db,state['revision'])
         ensure(request['fingerprint']==row['fingerprint'],'Редакция не соответствует заданию')
         st.update(db,token,dict(state['progress'],phase='loading'))
+    from engine.panel import PROFILE
+    if row['intent'].get('profile')==PROFILE:
+        from engine import panel_jobs as build
     build.execute(dict(name=name,token=token,revision=row['id'],fingerprint=row['fingerprint']))
 
 
@@ -88,6 +94,10 @@ def launch():
         if run:
             raise SystemExit(subprocess.call([*run,*args],env=setup_engine.child_env()))
     if args:
+        if inside and args==['--viewer']:
+            from engine.viewer import worker
+            worker()
+            return
         if inside and args==['--background']:
             run_pending()
             return

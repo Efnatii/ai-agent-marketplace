@@ -40,7 +40,8 @@ def add(name,description,arguments=None,required=(),writes=False):
 
 add('doctor','Проверить версию MY E3, расчётные библиотеки и папку проектов. Установщик не запускается.')
 add('list','Найти локальные проекты в MY_E3_HOME.')
-add('example','Пример P0, логики, параметров и поправки. Для форматирования новых данных.',{'case':enum(*EXAMPLES)})
+add('example','Пример входных данных. case=panel возвращает P0, модули, проверки и варианты одного щита.',
+    {'case':enum(*EXAMPLES,'panel')})
 add('catalog','Модели питания, входов, нагрузок, датчиков, функций времени и карточки реле. С проектом доступны его назначения.',
     {**BASE,'revision':INT})
 add('reference','УГО, оборудование и конфигурации. Фильтр category по классу или семейству. key раскрывает карточку или геометрию. Локальные позиции доступны при local=true.',
@@ -54,30 +55,40 @@ add('create','Создать новый проект. Передайте spec с
 add('migrate','Перенести проект формата 1 в новый файл формата 2. Нужна проверка новой модели.',
     {**BASE,'destination':NAME,'revision':INT},['name','destination'],True)
 add('inspect','Проверить актуальность, реестр, изменения, унаследованные связи и историю. Для зависимостей выберите impact.',
-    {**BASE,'rev':INT,**PAGE,'section':enum('overview','history','logic','impact','builds','requirements','audit','library')},['name'])
+    {**BASE,'rev':INT,**PAGE,'section':enum('overview','history','logic','impact','builds','requirements','audit','library','decisions','reviews','modules','contracts')},['name'])
 add('propose','Создать редакцию. logic задаёт функции с expr, title и refs. changes предлагает P1/P2 без принятия. '
     'settings меняет политику поиска. Для изменения источника укажите parents.',{**EXTRA,'changes':LIST,
     'logic':MAP,'settings':SETTINGS,'drop_logic':NAMES,'parents':PARENTS,'branch':BOOL},['name','parent','note'],True)
 add('compile','Рассчитать проект и сохранить воспроизводимую сборку. Для длинных задач используйте start.',
     {**BASE,'revision':INT},['name'],True)
-add('start','Запустить расчёт и сразу получить token для status, tree и промежуточного report.',
-    {**BASE,'revision':INT},['name'],True)
-add('status','Показать состояние запуска и уже испытанные варианты.',{**BASE,'token':STR},['name'])
+add('start','Начать расчёт и получить token для status. Для фонового воспроизведения щита '
+    'задайте verify_build вместо revision. Оно не создаёт новую сборку.',
+    {**BASE,'revision':INT,'verify_build':INT},['name'],True)
+add('status','Показать состояние запуска и уже испытанные варианты. При busy повторите status с тем же token.',{**BASE,'token':STR},['name'])
 add('optimize','Создать дочернюю редакцию с другим поиском и собрать. Для локального прохода задайте settings.focus.',
-    {**EXTRA,'settings':SETTINGS},['name','parent','note','settings'],True)
-add('network','Показать схему, источник, органы управления, датчики, нагрузки, реле, функции времени и выводы. Только чтение.',CIRCUIT,['name'])
-add('tree','Варианты, оценки и причины отказа. Для дерева уставок укажите output.',{**READ,**PAGE,
+    {**EXTRA,'settings':MAP,'impact':STR,'target':STR,'preview':BOOL},['name','parent','note','settings'],True)
+add('network','Показать схему. Для панели output возвращает цепь и доказательства одной функции.',{**CIRCUIT,'output':STR},['name'])
+add('tree','Варианты, оценки и причины отказа. Для дерева уставок укажите output.',{**CIRCUIT,**PAGE,
     'scope':enum('all','selected','pass','fail','in_scope','skipped','open'),'output':STR},['name'])
 add('evidence','Проследить одно основание до решения, выхода, схемы и результата. Учитывает замену и отмену.',
-    {**CIRCUIT,'req_id':STR},['name','req_id'])
-add('timing','Раскрыть настройку таймера и режим, расчётные интервалы и события. key из дерева уставок.',
-    {**READ,'output':STR,'key':STR,'mode':enum('normal','gap','stop','tie')},['name'])
+    {**CIRCUIT,**PAGE,'req_id':STR},['name','req_id'])
+add('timing','Уставки и интервалы. В щите starts — пуск и пауза, triggers — наблюдения, ports — риски интерфейса, sets — подбор, memory — цепи памяти, episodes — события катушек. key для фильтра сценария.',
+    {**CIRCUIT,**PAGE,'output':STR,'key':STR,'mode':enum('normal','gap','stop','tie','fit','guards','edges','starts','ports','sets','triggers','bounds','memory','episodes')},['name'])
 add('system','Открыть общие матрицы, таблицу истинности, момент пуска, отказы или параметры питания. '
+    'electrical_observations связывает одну строку расчёта с её проверками. '
+    'requests — команда и нагрузка. В view выберите working, failed или missing для рабочего состава. '
     'Для dc без index выдать границы, c index измерения строки. Индексы с нуля.',{**CIRCUIT,**PAGE,
-    'index':INDEX,'mode':enum('normal','gap','transfer','dc','starts','faults','truth','diagnosis','analog',
-                              'separation','witness','probes','switching','limits')},['name'])
+    'index':INDEX,'view':enum('all','working','failed','missing'),
+    'mode':enum('normal','gap','transfer','dc','starts','faults','truth','diagnosis','analog',
+                              'separation','witness','probes','switching','limits','intervention','memory','boundary',
+                              'withdrawal','withdrawal_cases','inline','feed_options',
+                              'supply','outage','independence','feed_path','inrush','burden','components','sensors','necessity','history',
+                              'motion','feedback','actuators','adjacent','bands','ct','pair_limits','electrical_observations',
+                              'requests','operators','operator_parts','groups',
+                              'contrasts','state_columns','required_states','ac','ac_paths','phase_search',
+                              'isolate','bonding','separate','inlets','mount')},['name'])
 add('progress','Достижимость, подтверждённые функции, межфункциональные связи, повторы и потерянные подтверждения.',
-    {**CIRCUIT,**PAGE,'section':enum('overview','feasibility','functions','links','retries','stops','delta','unit'),
+    {**CIRCUIT,**PAGE,'section':enum('overview','feasibility','functions','links','retries','stops','delta','unit','variants','criteria','register'),
      'output':STR},['name'])
 add('experiment','Проверить гипотезу без изменения схемы. В adjust задайте для каждого реле [отпускание, включение] '
     'как поправки к паспортным или модельным значениям в мкс. В skews задайте задержки входов в мкс. '
@@ -88,6 +99,9 @@ add('transition','Повторить точный переход между дв
 add('compare','Разница между двумя сборками. Для двух вариантов одной сборки укажите left=right, first и second.',
     {**BASE,'left':INT,'right':INT,'first':STR,'second':STR},['name','left','right'])
 add('verify','Холодное открытие и повтор без кэша. Различает воспроизведение, актуальность и выполнение требований.',RUN,['name'])
+add('view','Открыть приватную локальную страницу без записи HTML. Вернуть ссылку, session и идентичность сборки.',
+    {**CIRCUIT,'revision':INT,'references':enum('common','local','off'),'idle_minutes':INT},['name'],True)
+add('close_view','Закрыть сеанс локального просмотра по его квитанции.',dict(session=STR),['session'],True)
 add('report','Сохранить автономный HTML. revision открывает также исходные данные до расчёта. '
     'Вместо revision можно указать build_id или token, для выбранной ветви передайте variant. references=local включает частную библиотеку только по запросу.',
     {**CIRCUIT,'revision':INT,'references':enum('common','local','off')},['name'],True)
@@ -95,18 +109,50 @@ add('report','Сохранить автономный HTML. revision откры�
 
 # P0 / modules / aggregate. There is intentionally no tool accepting a netlist.
 PIN=obj({'name':NAME,'revision':INT,'fingerprint':STR},('name','revision','fingerprint'))
-add('panel_register','Зарегистрировать неизменяемые основания P0 по одному листу. Без электрических соединений.',
-    dict(**BASE,source=MAP,records=LIST,criteria=dict(type='array',items=MAP,minItems=0)),('name','source','records','criteria'),True)
+add('panel_register','Зарегистрировать неизменяемые основания P0. Для .xlsx обязательна сверка листа в sources по layout (header, columns, titles).',
+    dict(**BASE,source=MAP,records=LIST,criteria=dict(type='array',items=MAP,minItems=0),layout=MAP),('name','source','records','criteria'),True)
+PANEL_EDIT=dict(**EXTRA,impact=STR)
+add('panel_explore','Спланировать серию в одной редакции, затем вызвать start. В options задайте id, title и logic, sensors или settings. '
+    'logic.<функция>.stages задаёт дополнительные внутренние условия этой ветви. grid перебирает параметры поиска. target берётся из progress.retries. preview исключает запись.',
+    dict(**PANEL_EDIT,options=LIST,grid=MAP,max_trials=INT,target=STR,preview=BOOL),tuple(PANEL_EDIT),True)
+add('panel_adopt','Перенести условия выбранной ветви в следующую редакцию для проверки. identity берётся из progress выбранного варианта. '
+    'Ветка с отказом требует явного diagnostic=true. Схема и подтверждения не переносятся.',
+    dict(**PANEL_EDIT,build_id=INT,variant=STR,identity=STR,diagnostic=BOOL),(*PANEL_EDIT,'build_id','variant','identity'),True)
+add('panel_source','Сверить SHA-256, заголовки, номера, ID и буквальные поля выбранного листа. При criteria=verbatim сверить цитаты с файлами автора.',
+    dict(**BASE,revision=INT,layout=MAP),('name',))
+add('panel_attest','Проверить и закрепить происхождение P0 в редакции единого проекта. Строки и логику не меняет.',
+    dict(**PANEL_EDIT,layout=MAP),(*PANEL_EDIT,'layout'),True)
+add('panel_compose','Собрать модули в самом файле P0. Для поэтапного ввода задайте draft=true, для завершения черновика — modules=[] и draft=false.',
+    dict(**PANEL_EDIT,modules=dict(type='array',items=MAP,minItems=0,maxItems=512),settings=MAP,draft=BOOL),
+    (*PANEL_EDIT,'modules'),True)
+add('panel_pack','Закрепить уже встроенные модули и P0 связанной сборки в новой автономной редакции того же файла. Требуется отпечаток сборки.',
+    dict(**PANEL_EDIT,fingerprint=STR),(*PANEL_EDIT,'fingerprint'),True)
+add('panel_decide','Предложить P1/P2 с точным основанием, областью действия и источником. Утверждение выполняет владелец отдельно.',
+    dict(**PANEL_EDIT,changes=LIST),(*PANEL_EDIT,'changes'),True)
+add('panel_bind','Закрепить новые независимые критерии с точным ID и дословной цитатой. Существующие критерии сохраняются.',
+    dict(**PANEL_EDIT,contracts=LIST),(*PANEL_EDIT,'contracts'),True)
 add('panel_module','Сохранить функциональные условия модуля и формулы со ссылками на P0. Входы проверяются по белому списку.',
     dict(**BASE,register=PIN,module=MAP),('name','register','module'),True)
 add('panel_assemble','Зафиксировать версии функциональных модулей и их общее основание. Выходная сеть здесь не передаётся.',
     dict(**BASE,parents=dict(type='array',items=PIN,minItems=1,maxItems=128),settings=MAP),('name','parents','settings'),True)
-add('panel_propose','Новая редакция формул или политики поиска. Требуется указать предыдущее основание и подтверждение области.',
-    dict(**EXTRA,logic=MAP,settings=MAP,parents=dict(type='array',items=PIN,minItems=1,maxItems=128),impact=STR),('name','parent','note','impact'),True)
+add('panel_propose','Новая редакция формул, порогов аналоговых входов (sensors) или политики поиска. Для нового внутреннего условия используйте logic.<функция>.stages. Укажите редакцию и контроль влияния.',
+    dict(**EXTRA,logic=MAP,sensors=MAP,settings=MAP,parents=dict(type='array',items=PIN,minItems=1,maxItems=128),impact=STR),('name','parent','note','impact'),True)
 add('panel_read','Результат сохранённой сборки с подписью и проверкой целостности по стадии.',
-    dict(**RUN,section=STR,**PAGE),('name','section'))
+    dict(**RUN,variant=STR,section=STR,field=STR,paged=BOOL,**PAGE),('name','section'))
+add('panel_function','Показать одну функцию от формулы до физических групп, оснований и различающих ожиданий.',
+    dict(**RUN,variant=STR,output=STR),('name','output'))
+add('panel_preflight','Проверить совместимость одновременных ожиданий с заданными входами до поиска вариантов.',
+    dict(**BASE,revision=INT),('name',))
 add('panel_test','Изолированное моделирование последовательности внешних событий без изменения схемы.',
-    dict(**RUN,scenario=MAP),('name','scenario'))
+    dict(**RUN,variant=STR,scenario=MAP),('name','scenario'))
+add('panel_shift','Сдвинуть одно внешнее событие в пределах сценария. Сравнить независимое влияние на функцию без изменения проекта.',
+    dict(**RUN,variant=STR,case=STR,input=STR,at_ms=INDEX,delay_ms=INT,output=STR,include_trace=BOOL),
+    ('name','case','input','at_ms','delay_ms','output'))
+add('panel_fault','На исходной трассе сравнить отказ одного аппарата со всеми группами или одной группы. '
+    'Для device укажите ID корпуса, для group — плечо группы, для input — сигнал первичного механизма. Сборка не меняется.',
+    dict(**RUN,variant=STR,case=STR,at_ms=INDEX,part=STR,scope=enum('device','group','input'),
+         fault=enum('hold','active','inactive'),signals=NAMES,**PAGE),
+    ('name','case','at_ms','part','scope'))
 def validate(obj,s,depth=0):
     ensure(depth<=20,'Слишком много вложений')
     kind=s['type']
@@ -177,7 +223,7 @@ def _acquire():
 
 
 _queue=ThreadPoolExecutor(max_workers=1,thread_name_prefix='my-e3')
-def _launch(**params):
+def _launch(_panel=False,**params):
     global _active_task
     # Keep stdin and the native extension loader of the calculation isolated
     # from the MCP reader. On Windows a blocking read can delay DLL loading
@@ -185,6 +231,8 @@ def _launch(**params):
     import subprocess
     from . import build,storage as st
     from .common import canonical
+    if _panel:
+        from . import panel_jobs as build
     ticket=build.incoming(**{('rev' if k=='revision' else k):v for k,v in params.items()})
 
     def fail(reason):
@@ -222,7 +270,17 @@ def _launch(**params):
 
 def interface_catalog():
     """Describe the existing model and its scope, independently of the drawings."""
+    from .panel_rules import VOLTAGES,DUTIES,KINDS,STYLES,PASSES,ROLES
+    from .panel_contracts import SHAPES
+    panel=dict(profile='mixed-panel/1',example='panel',domains=VOLTAGES,services=sorted(DUTIES),
+               sensors=sorted(KINDS),roles=sorted(ROLES),behaviours=sorted(STYLES),passes=PASSES,
+               observations={q:dict(required=a,optional=b)for q,(a,b)in SHAPES.items()},
+               tools=['panel_register','panel_compose','panel_bind','panel_preflight','panel_explore',
+                      'start','status','view','progress','verify'],
+               scope='Силовое распределение и логика управления. Входы и выходы смежных устройств задаются на границе. '
+                     'Успешная симуляция охватывает только заданные данные и сценарии.')
     return dict(inputs=list(equipment.INPUTS),receivers=list(equipment.LOADS),
+                panel=panel,profile='compact',
                 rules=dict(supply='24 В DC, сопротивление линии и общий предел тока',
                            selector='Ровно одно активное положение в установившемся режиме',
                            analog='Гистерезис, шум, погрешность и заданные пределы',
@@ -239,19 +297,55 @@ def call(tool,args):
         return diagnose()
     if key=='list':
         return listing()
+    if key=='status':
+        # This is a small read of the attempt row even when an assembly
+        # contains several hundred MB of sources and calculated data.
+        from .access import status
+        return status(**args)
     if key=='example':
+        if args.get('case')=='panel':
+            from .demo_panel import panel as panel_example
+            return panel_example()
         return examples.example(**args)
     if key=='reference':
         return atlas.lookup(**args)
     if key=='select':
         return atlas.select(**args)
+    if key=='close_view':
+        from .viewer import close
+        return close(**args)
     if key=='catalog' and not args:
         return dict(library.describe(),references=atlas.catalog(),interfaces=interface_catalog())
     ensure(setup_engine.ready(),'Нужна среда MY E3. Для установки выполните py -3.12 -I "'+
            str(ROOT/'setup_engine.py')+'" --install, затем вызовите doctor.')
     from . import access,build,projects,legacy,panel
+    if key=='view':
+        from .viewer import view
+        return view(**args)
     if key.startswith('panel_') or ('name' in args and key not in ('create','migrate') and panel.handles(args['name'])):
-        return panel.route(key,args)
+        if key=='optimize':ensure(args.get('impact'),'Приложите impact из inspect(section=impact)')
+        if key not in ('start','compile','verify','optimize'):
+            return panel.route(key,args)
+        ensure(_acquire(),'Процесс занят расчётом. Запросите status.')
+        dispatched=False
+        try:
+            if key=='start':
+                ticket=_launch(_panel=True,**args)
+                dispatched=True
+                return ticket
+            return panel.route(key,args)
+        finally:
+            if not dispatched:
+                _busy.release()
+    if key=='optimize':
+        ensure(not set(args).intersection({'target','impact','preview'}),'Это настройки профиля щита')
+        validate(args['settings'],SETTINGS)
+    if key=='start':ensure('verify_build' not in args,'Фоновая проверка доступна для щита. Используйте verify')
+    if key=='system':ensure('view' not in args and args.get('mode')not in
+                           ('pair_limits','electrical_observations','requests'),'Этот режим требует профиль щита')
+    if key=='network':ensure('output' not in args,'Выбор цепи по output доступен для панели')
+    if key=='evidence':
+        ensure('limit' not in args and 'offset' not in args,'Страницы доступны для профиля panel')
     if key=='report':
         from .report import render
         return render(**args)
@@ -260,6 +354,10 @@ def call(tool,args):
     if key=='catalog':
         return dict(access.catalog(**args),references=atlas.catalog(),interfaces=interface_catalog())
     if key in ('status','network','tree','system','evidence','timing','transition','compare','progress','experiment'):
+        if key in ('tree','timing'):ensure('variant' not in args,'Параметр variant требует профиля щита')
+        if key=='timing':ensure(not {'offset','limit'}&args.keys() and args.get('mode')not in ('fit','guards','edges','starts','ports','sets','triggers','bounds','memory','episodes'),'Этот режим требует профиль щита')
+        if key=='system':ensure(args.get('mode')not in ('operators','operator_parts','groups','contrasts','state_columns','required_states','ac','ac_paths','phase_search','isolate','bonding','separate','inlets','mount'),'Этот режим требует профиль щита')
+        if key=='progress':ensure(args.get('section')not in ('criteria','register'),'Этот режим требует профиль щита')
         return getattr(access,key)(**args)
     if key in ('start','compile','optimize','verify'):
         ensure(_acquire(),'Процесс занят расчётом. Запросите status или откройте рассчитанную ветвь.')

@@ -1,4 +1,4 @@
-"""Synthesis of TN-S two-bus distributions from functional service specifications.
+"""Synthesis of separately fed distributions and four-pole section transfer.
 Every conducting arc is emitted by a device recipe. Isolation and information paths never conduct.
 """
 from __future__ import annotations
@@ -65,9 +65,9 @@ def break_choices(d):
             if not actual and x and y:bad.append('нет выдачи в рабочем режиме')
         choices.append(dict(service=d['id'],category='topology',variant=name,eligible=not bad,reason=', '.join(dict.fromkeys(bad))or 'Независимые последовательные органы разрыва'))
     return choices
-def power(model,capacity_choice=None):
+def power(model,capacity_choice=None,banks=None):
     duties=model['duties']
-    if not duties:return dict(devices=[],arcs=[],actions=[],ports=[],choices=[],gatechecks=[])
+    if not duties:return dict(devices=[],arcs=[],actions=[],ports=[],choices=[],default={},gatechecks=[],banks=[])
     devices=[];arcs=[];actions=[];ports=[];choices=[];groups=defaultdict(list);owners={};default={}
     def equipment(d,role,kind,label,**params):
         k=d['id']+'.'+role
@@ -94,7 +94,7 @@ def power(model,capacity_choice=None):
     def auto(d,origin,dest=None):
         n=d['poles']
         ensure(n<=len(origin),'Слишком много полюсов '+d['id'])
-        if d['class']in ('tie','entry'):ensure(n==4 and len(origin)==4,'Не прерывается один из полюсов')
+        if d['class']in ('tie','entry'):ensure(n==len(origin) and n in (2,4),'Не прерывается один из полюсов')
         pk=candidates(d['id'],d);choices.append(pk)
         pr={k:d[k] for k in ('poles','amps','trip','neutral','curve','rcd','protection','reference','delay','reserve') if k in d}
         pr.update(candidate=pk['chosen']['article']if pk['chosen']else None,assignment=pk['chosen']['groups']if pk['chosen']else [])
@@ -107,7 +107,9 @@ def power(model,capacity_choice=None):
     def pe(d,label):
         return path(d,'PE','protective',label,('PE',),('CASE.'+d['id'],))
     def endpoint(d,address,conductors,role='load'):
-        ports.append(dict(id=d['id'],kind=role,title=d['title'],zone=d['zone'],phase=d['phase'],domain=d['domain'],service=d['id'],address=address,conductors=list(conductors)))
+        from .panel_pickup import domain_out
+        ports.append(dict(id=d['id'],kind=role,title=d['title'],zone=d['zone'],phase=d['phase'],domain=domain_out(d),
+                          service=d['id'],address=address,conductors=list(conductors)))
     def conv(d,role,kind,label,src,rail,conductors):
         dst=poles(rail,conductors)
         dev=equipment(d,role,kind,label,output=rail,rating=d.get('rating',''))
@@ -118,28 +120,39 @@ def power(model,capacity_choice=None):
         action(d,'mechanical',d['id']+'.'+role,d['id']+'.'+role+'.poles','Общий механизм',count=len(result))
         return result
     for d in duties.values():groups[d['class']].append(d)
+    from .panel_banks import plans,emit
+    if banks is None:banks=plans(model)
     entry=groups['entry'];ties=groups['tie']
-    ensure(len(entry)==2 and {d['zone']for d in entry}=={'A','B'} and len(ties)==1,'Профиль требует два независимых ввода и одну секционную службу')
+    sections={d['zone']:domain(d)for d in entry}
+    ensure(1<=len(sections)==len(entry)<=2 and sections.keys()<={'A','B'},'Укажите один ввод на каждую используемую секцию A или B')
+    ensure(not ties or len(ties)==1 and len(entry)==2 and all(x==AC for x in sections.values()),
+           'Секционная связь требует двух четырёхполюсных вводов')
     for d in sorted(entry,key=lambda d:d['zone']):
-        q=d['zone'];ensure(d['domain']=='AC415' and d['phase']=='3L','Источник должен быть трёхфазным')
-        x=poles('GRID.'+q,AC);endpoint(d,'GRID.'+q,x,'entry')
-        r=auto(d,x)
-        for k in range(2 if d.get('separate') else 1):
-            dest=poles(bar(q),AC)[:3] if k==(1 if d.get('separate') else 0) else None
-            phase=path(d,'CT'+str(k+1),'current_sensor','Измерение '+str(k+1),r[:3],dest,params={'ratio':d.get('current_ratio','')})
-            r=tuple(phase)+(r[3],)
-        path(d,'N','neutral','N после аппарата',(r[3],),(bar(q)+'.N',))
+        q=d['zone']
+        ensure((d['domain'],d['phase']) in (('AC415','3L'),('AC240','L')),'Источник должен быть 415 В 3L + N или 240 В L + N')
+        conductors=sections[q]
+        x=poles('GRID.'+q,conductors);endpoint(d,'GRID.'+q,x,'entry')
+        if d.get('current_ratio') or d.get('separate'):
+            r=auto(d,x)
+            for k in range(2 if d.get('separate') else 1):
+                dest=poles(bar(q),conductors)[:-1] if k==(1 if d.get('separate') else 0) else None
+                phase=path(d,'CT'+str(k+1),'current_sensor','Измерение '+str(k+1),r[:-1],dest,params={'ratio':d.get('current_ratio','')})
+                r=tuple(phase)+(r[-1],)
+            path(d,'N','neutral','N после аппарата',(r[-1],),(bar(q)+'.N',))
+        else:
+            auto(d,x,poles(bar(q),conductors))
         path(d,'PE','protective','PE '+q,('GRID.'+q+'.PE',),('PE',))
-        action(d,'mechanical',d['id']+'.ACT',d['id']+'.CB','Привод и четыре полюса',count=4)
-    d=ties[0]
-    ensure(d['domain']=='AC415' and d['phase']=='3L','У секционной связи неверна система проводников')
-    ensure(d.get('fast')and d.get('separate'),'Быстрое отключение и независимый резерв обязательны')
-    assessed=break_choices(d)
-    choices.extend(assessed)
-    ensure([x['variant'] for x in assessed if x['eligible']]==['series'],'Нет однозначной реализации независимого разрыва')
-    r=auto(d,poles(bar('A'),AC));push(d,'FAST',r,poles(bar('B'),AC),'Быстрый разрыв')
-    action(d,'mechanical',d['id']+'.ACT',d['id']+'.CB','Привод и расцепитель',count=4)
-    action(d,'monitor',d['id']+'.CB',d['id']+'.FAST','Разрешение после подтверждения всех полюсов')
+        action(d,'mechanical',d['id']+'.ACT',d['id']+'.CB','Общий механизм полюсов',count=len(x))
+    if ties:
+        d=ties[0]
+        ensure(d['domain']=='AC415' and d['phase']=='3L','У секционной связи неверна система проводников')
+        ensure(d.get('fast')and d.get('separate'),'Для двух независимых органов разрыва нужны оба условия')
+        assessed=break_choices(d)
+        choices.extend(assessed)
+        ensure([x['variant'] for x in assessed if x['eligible']]==['series'],'Нет однозначной реализации независимого разрыва')
+        r=auto(d,poles(bar('A'),AC));push(d,'FAST',r,poles(bar('B'),AC),'Быстрый разрыв')
+        action(d,'mechanical',d['id']+'.ACT',d['id']+'.CB','Привод и расцепитель',count=4)
+        action(d,'monitor',d['id']+'.CB',d['id']+'.FAST','Разрешение после подтверждения всех полюсов')
     def transfer(d,group,common,one,two):
         ensure(len(common)==len(one)==len(two)==2,'Селектор должен разрывать L и N')
         dev=equipment(d,group,'transfer','I–0–II',poles=2)
@@ -152,6 +165,13 @@ def power(model,capacity_choice=None):
     for code,d in sorted(duties.items()):
         kind=d['class'];q=d['zone'];tag=d.get('tag',code)
         if kind in ('entry','tie'):continue
+        if kind=='dc_bank':
+            plan=next(x for x in banks if x['id']==code)
+            emit(model,d,plan,path,equipment,action,endpoint)
+            continue
+        if q in ('A','B') and kind!='pe':
+            ensure(q in sections and set(domain(d))<=set(sections[q]),'Ответвление вне секции или неверная фаза '+code)
+            ensure(d['domain']==('AC415' if d['phase']=='3L' else 'AC240'),'Напряжение ответвления '+code)
         if kind=='pe':
             pe(d,tag);endpoint(d,'CASE.'+code,['CASE.'+code],'protective');continue
         if kind in ('release','premeasure'):
@@ -263,7 +283,7 @@ def power(model,capacity_choice=None):
         ensure(k in owners,'Не назначена местная дифференциальная защита '+d['id'])
         sensor=equipment(d,'DIFF','rcd_sensor','Контроль суммы рабочих токов',source=k,rcd=d['rcd'],integrated=k.endswith('.CB'),poles=d['poles'])
         action(d,'monitor',sensor,k,'Местное отключение '+str(d['rcd']))
-    return dict(devices=devices,arcs=arcs,actions=actions,ports=ports,choices=choices,default=default,gatechecks=[])
+    return dict(devices=devices,arcs=arcs,actions=actions,ports=ports,choices=choices,default=default,gatechecks=[],banks=banks)
 def live_network(b,command=None,forced=None):
     state={**b['default'],**(command or {})}
     forced=forced or {}
@@ -278,7 +298,24 @@ def live_network(b,command=None,forced=None):
 def linked(g,a,b):return a in g and b in g and nx.has_path(g,a,b)
 def check_buses(model,b):
     if not b['devices']:return []
-    code=next(q['id']for q in model['duties'].values()if q['class']=='tie')
+    code=next((q['id']for q in model['duties'].values()if q['class']=='tie'),None)
+    if code is None:
+        entries=sorted((q for q in model['duties'].values()if q['class']=='entry'),key=lambda x:x['zone'])
+        rows=[]
+        # The absence of a section link is an electrical requirement, including N.
+        for bits in product((False,True),repeat=len(entries)):
+            state={x['id']+'_CB':bit for bit,x in zip(bits,entries)}
+            g=live_network(b,state)
+            for item,closed in zip(entries,bits):
+                z=item['zone'];pins=domain(item)
+                src=poles('GRID.'+z,pins);dst=poles(bar(z),pins)
+                got=[linked(g,s,t)for s,t in zip(src,dst)]
+                pe=linked(g,'PE','GRID.'+z+'.PE') and not any(linked(g,'PE',s)for s in src+dst)
+                foreign=[t for other in entries if other!=item for t in poles(bar(other['zone']),domain(other))]
+                mixed=any(linked(g,p,t) for p in dst for t in [*foreign,*dst] if p!=t)
+                rows.append(dict(entry=item['id'],state=state,expected=closed,actual=got,PE=pe,
+                                 cross=mixed,passed=got==[closed]*len(pins)and pe and not mixed))
+        return rows
     cb=[a for a in b['arcs']if a['service']==code and a['kind']=='breaker']
     km=[a for a in b['arcs']if a['service']==code and a['kind']=='contactor']
     ensure(len(cb)==len(km)==4,'Проверка фактического количества полюсов')

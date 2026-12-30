@@ -5,14 +5,17 @@ from . import formula as F
 from .panel_control import traverses,parse,body
 from .common import digest,ensure
 class Watch:
-    def __init__(self,m):
+    def __init__(self,m,chronology=False):
         self.keys=sorted(set(m['inputs'])|set(m['logic']))
         self.reports={};self.histories=defaultdict(list)
+        self.ordered=[] if chronology else None
+        self.episodes=[]
         self.label='Общая проверка';self.samples=0
-    def save(self,t,c):
+    def save(self,t,c,offset=0):
         self.samples+=1
         key=bytes(c[k]for k in self.keys)
         if key not in self.reports:self.reports[key]=(self.label,t)
+        if self.ordered is not None:self.ordered.append((t,key,offset))
         if self.label.startswith('DARK_'):self.histories[self.label].append((t,key))
 def observed(m,pack,watch):
     owners={r['id']:r for r in pack['coils']}
@@ -27,6 +30,7 @@ def observed(m,pack,watch):
     formulas={k:body(k,dict(s,expr=s.get('intent',s['expr']))) for k,s in raw.items()}
     active=Counter();loss=Counter();fault={};checked=Counter();power={};voltages=pack['supply_map']
     load_cases=[];failstates=0;good=0;sim_cases=[];missing=set();currents={}
+    open_tests=Counter()
     for seq,(key,(name,t))in enumerate(watch.reports.items(),1):
         inputs=dict(zip(watch.keys,key))
         on={};amps=Counter();nof=Counter();parts=defaultdict(list)
@@ -56,6 +60,7 @@ def observed(m,pack,watch):
                 steps=trees[case['group']]if case['group']else paths[(k,action)]
                 got=supplied and (case['source']==endpoint or traverses(paths_of(steps),case['source'],endpoint))
                 checked[k]+=1
+                if case.get('supply_unassigned'):open_tests[k]+=1
                 if got!=want:
                     key2=(k,action)
                     if key2 not in fault:
@@ -66,13 +71,14 @@ def observed(m,pack,watch):
                     breaks.append(k)
                 else:good+=1
         if breaks:failstates+=1
-        if name.startswith(('CUT_','INIT_','RUN_','DARK_')):
+        if name.startswith(('CUT_','INIT_','RUN_','DARK_')) and {'PRE_A','PRE_B','EPO_ARM'}<=inputs.keys():
             load_cases.append(dict(scenario=name,t=t,seq=seq,active=len([x for x in on if on[x]]),
                 ma={k:round(v,5)for k,v in sorted(amps.items())},grid_a=bool(inputs['PRE_A']),grid_b=bool(inputs['PRE_B']),allow=bool(inputs['EPO_ARM'])))
         sim_cases.append(dict(seq=seq,scenario=name,t=t,flags=key.hex(),faults=sorted(set(breaks))))
     blackout=[dict(name=label,events=[dict(t=t,seq=currents[key][0],ma=currents[key][1],present=currents[key][2]) for t,key in entries])for label,entries in sorted(watch.histories.items())]
     return dict(blackout_current=blackout,observed_power=[power[n]for n in sorted(power)],observed_failures=[fault[k]for k in sorted(fault)],
-        observed_checks=[dict(signal=k,checks=v,failed=sum(x['hits'] for key,x in fault.items()if key[0]==k))for k,v in sorted(checked.items())],
+        observed_checks=[dict(signal=k,checks=v,conditional=open_tests[k],failed=sum(x['hits'] for key,x in fault.items()if key[0]==k))for k,v in sorted(checked.items())],
         measured_coils=[dict(id=k,energized=active[k],lost=loss[k],measured=owners[k]['ma']is not None)for k in sorted(owners)],
         frame_signals=watch.keys,frames=sim_cases,consumption=load_cases,conduction=dict(checked=sum(checked.values()),agree=good,
-           frames=len(watch.reports),events=watch.samples,violations=sum(checked.values())-good,failed_states=failstates,open_coils=len(missing)))
+           frames=len(watch.reports),events=watch.samples,violations=sum(checked.values())-good,failed_states=failstates,open_coils=len(missing),
+           without_supply=sum(open_tests.values()),conditional_signals=sorted(open_tests)))

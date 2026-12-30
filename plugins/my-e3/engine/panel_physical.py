@@ -13,8 +13,12 @@ from .panel_power import bar,poles,LP,DC,AC
 from .panel_rules import VOLTAGES
 
 def feeds(m,b):
-    # All endpoints are taken from the generated converters, measurement branches or protected outputs.
+    # Only declared supplies can energise an output. Sensing has a separate
+    # path in panel_pickup, including for a measurement on a live conductor.
+    from .panel_pickup import DOMAINS
     pins={t['id']:t['conductors']for t in b['ports']}
+    volts={t['id']:t['domain'] for t in b['ports']}
+    rails={v['zone']:v['domain']for v in m['duties'].values()if v['class']=='entry'}
     refs={}
     def match(kind,zone=None,mode=None):
         items=[k for k,q in m['duties'].items()if q['class']==kind and (zone is None or q['zone']==zone) and(mode is None or q.get('mode')==mode)]
@@ -22,12 +26,15 @@ def feeds(m,b):
         return items[0]
     def add(n,q,pair,src,ok=True,note=''):
         ensure(len(pair)==len(set(pair))==2,'Отсутствует рабочая пара для '+n)
-        refs[n]=dict(signal=n,domain=q['domain'],pair=list(pair),source=src,found=ok,limit=note)
+        if ok and q.get('kind')=='supply':
+            got=volts.get(src,rails.get(src,DOMAINS.get(src)))
+            ensure(got is not None and got==q.get('domain','DC24'),'Напряжение реального источника не совпадает с '+n+' · '+src)
+        refs[n]=dict(signal=n,domain=q.get('domain','DC24'),pair=list(pair),source=src,found=ok,limit=note)
     for n,q in sorted(m['inputs'].items()):
         z=q.get('source')
         if q['kind']=='supply':
-            if not z:
-                add(n,dict(domain='DC24'),['PORT.'+n+'.+','PORT.'+n+'.0'],'Отдельный источник',False,'Открыт физический источник и контроль его независимости')
+            if not z or not m['duties']:
+                add(n,dict(domain=q.get('domain','DC24')),['PORT.'+n+'.+','PORT.'+n+'.0'],z or 'Отдельный источник',False,'Открыт физический источник и контроль его независимости')
             elif z in pins and z in m['duties']:
                 add(n,q,pins[z],z)
             elif z.startswith('MEASURE_'):
@@ -39,25 +46,31 @@ def feeds(m,b):
             elif z=='BYPASS_ACT':
                 k=match('ups_in')+'.ACT';add(n,q,pins[k],k)
             else:
-                add(n,q,poles(bar(z),DC if q['domain']=='DC24'else LP),z)
-        elif q['kind']=='monitor'and q.get('sensing')in m['duties']and m['duties'][q['sensing']]['class']=='entry':
-            z=m['duties'][q['sensing']]['zone']
-            if n.startswith('BUS_'):k=match('bus_meter',z)
-            elif n.startswith('LOW_'):k=match('residual',z)
-            elif n.startswith('YOK_'):k=match('release','MEASURE_'+z)
-            else:k=match('premeasure','MEASURE_'+z,'line')
-            add(n,q,(pins[k][0],pins[k][-1]),k)
+                add(n,q,poles(bar(z),DC if q.get('domain','DC24')=='DC24'else LP),z)
     points={t for arc in b['arcs']for t in (arc['left'],arc['right'])}
     for t in b['actions']:points.update(t.get('output',[]))
     for k,v in refs.items():
         if v['found']:ensure(set(v['pair'])<=points,'Привязка питания вне источника '+k)
     return refs
 
+def source_for(q,feeds):
+    if q.get('supply'):return q['supply']
+    if q['role']!='indicator' or q.get('behavior','comb')!='comb':return None
+    # A direct presence lamp can be fed by the very rail it displays. An
+    # inverted condition or frequency/phase detector cannot power the lamp.
+    raw=parse(q['expr'])
+    if (isinstance(raw,str) and raw in feeds and q.get('domain')==feeds[raw]['domain']
+            and not q.get('reset') and not q.get('required')):
+        return raw
+    return None
+
+
 def exclusive(m):
     # Search for a one-hot switch tree among same-service indications sharing a supply.
     families=defaultdict(list);out=[]
     for n,q in sorted(m['logic'].items()):
-        if q['role']not in ('indicator','alarm')or q['behavior']!='comb'or not q.get('supply'):continue
+        if q['role']not in ('indicator','alarm')or q.get('behavior','comb')!='comb'or not q.get('supply'):continue
+        if q.get('required') or q.get('reset') or any(n in g for g in m['settings'].get('separate',[])):continue
         leaves=F.names(parse(q['expr']))
         if not leaves<=m['inputs'].keys():continue
         if not all(m['inputs'][k]['kind']=='feedback'and m['inputs'][k].get('sensing') for k in leaves):continue
@@ -89,7 +102,8 @@ def exclusive(m):
             tried=[dict(order=list(t[1]),size=t[0])for t in candidates],table=[dict(inputs=dict(zip(keys,bb)),output=v[0])for bb,v in sorted(table.items())]))
     return out
 
-def lower(m,b,ctrl):
+def lower(m,b,ctrl,run=None):
+    from .panel_jobs import stage as step
     feed=feeds(m,b);batch=[]
     points=[];rows=[];valid=[];choices=[];count=Counter();share='share'in m['settings']['passes']
     groups=exclusive(m)if share else []
@@ -121,12 +135,14 @@ def lower(m,b,ctrl):
     used={u for u,v in m['arcs']}
     @lru_cache(None)
     def replace(node):
-        if isinstance(node,str):return replace(parse(m['logic'][node]['expr']))if node in passive else node
+        if isinstance(node,str):return replace(body(node,m['logic'][node]))if node in passive else node
         return (node[0],*(replace(x)for x in node[1:]))
     def select(n,branch,tree):
+        from .panel_search import for_functions
+        settings,_=for_functions(m,n)
         direct=F.normalize(tree);opts=[('Прямой',direct)]
-        if 'factor'in m['settings']['passes']:opts.append(('Факторизация',F.simplify(direct)))
-        if 'absorb'in m['settings']['passes']:
+        if 'factor'in settings['passes']:opts.append(('Факторизация',F.simplify(direct)))
+        if 'absorb'in settings['passes']:
             try:opts.append(('Поглощение',F.simplify(F.expand(direct))))
             except OverflowError:pass
         names=sorted(F.names(tree));env={k:z3.Bool(k)for k in names}
@@ -135,13 +151,17 @@ def lower(m,b,ctrl):
             if t[0]in('no','nc'):return (1,1)
             vals=[cost(x)for x in t[1:]]
             return sum(x[0]for x in vals),(sum if t[0]=='&'else max)(x[1]for x in vals)
-        for label,t in opts:
+        for label,t in opts[:settings['budget']]:
             if any(z[1]==t for z in quality):continue
             state,example=query(formal.expr(t,env)!=formal.expr(tree,env),env)
             sz,w=cost(t)
-            q=dict(function=n,branch=branch,method=label,contacts=sz,depth=w,eligible=state=='unsat',reason=state,selected=False)
+            q=dict(function=n,branch=branch,method=label,contacts=sz,depth=w,eligible=state=='unsat',reason=state,selected=False,digest=digest(t))
             choices.append(q)
-            if q['eligible']:quality.append(((sz,w,digest(t)),t,q))
+            if q['eligible']:
+                order=settings['objectives']
+                faster='delay'in order and ('count'not in order or order.index('delay')<order.index('count'))
+                cost_key=(w,sz) if faster else (sz,w)
+                quality.append(((*cost_key,digest([settings['seed'],digest(t)])),t,q))
         ensure(quality,'Нет эквивалентного варианта '+n)
         _,selected,win=min(quality,key=lambda z:z[0]);win['selected']=True
         return selected
@@ -162,38 +182,33 @@ def lower(m,b,ctrl):
         if n in shared:continue
         q=m['logic'][n]
         if n in passive and n not in sinks and n in used:continue
-        line=q.get('supply')
-        if not line and q['role']=='indicator':
-            test=tuple(sorted(F.names(parse(q['expr']))))
-            if len(test)==1 and test[0]in feed:line=test[0]
-            elif len(test)==1 and test[0]in passive:
-                leaves=sorted(F.names(replace(test[0])))
-                line=next((k for k in leaves if k in feed and feed[k]['source']in m['duties']and m['duties'][feed[k]['source']]['class']=='premeasure'),None)
+        line=source_for(q,feed)
+        missing=not line and q.get('domain','DRY')!='DRY' and q['role'] not in ('dry','contact')
         powered=bool(line)
         if powered:
             ensure(line in feed,'Источник не объявлен '+line)
             positive,negative=feed[line]['pair']
         else:
-            positive,negative='DRY.'+n+'.in',None
+            positive,negative=('OPEN.' if missing else 'DRY.')+n+'.in',None
         raw=body(n,{k:v for k,v in q.items()if k!='supply'})
         final=replace(raw)
         legs=[('SET',final,'A.'+n)]
-        raw_edge=replace(parse(q['expr'])) if q['behavior']in ('hold','edge') else None
+        raw_edge=replace(parse(q['expr'])) if q.get('behavior','comb')in ('hold','edge') else None
         separate_edge=raw_edge is not None and raw_edge!=final
         if separate_edge:legs.append(('TRIGGER',raw_edge,'EDGE.'+n))
         if 'reset'in q:legs.append(('RESET',replace(parse(q['reset'])),'RESET.'+n))
         ok=True;start=len(points)
         for branch,tree,z in legs:
-            if tree==line:
-                ensure(branch=='SET','Не определён сброс')
+            if tree==line and branch=='SET':
                 continue
             t=select(n,branch,tree)
             batch.append(dict(signal=n,supply=line or 'DRY',branch=branch,origin=positive,end=z,
                       parts=list(t[1:]) if t[0]=='&'else[t],expected=tree))
-        kind='dry'if not powered else q['strategy']if q.get('strategy')else q['role']
+        kind='condition' if missing else 'dry'if not powered else q['strategy']if q.get('strategy')else q['role']
         rows.append(dict(signal=n,supply=line or 'DRY',source=positive,back=negative,request=positive if final==line else'A.'+n,reset='RESET.'+n if 'reset'in q else None,
-            trigger=('EDGE.'+n if separate_edge else 'A.'+n if raw_edge is not None else None),
-            role=q['role'],kind=kind,group=None,points=[x['id']for x in points[start:]],behavior=q['behavior'],closed_supply=not powered or feed[line]['found'],
+            trigger=('EDGE.'+n if separate_edge else (positive if final==line else 'A.'+n) if raw_edge is not None else None),
+            role=q['role'],kind=kind,group=None,points=[x['id']for x in points[start:]],behavior=q.get('behavior','comb'),
+            supply_unassigned=missing,closed_supply=not missing and (not powered or feed[line]['found']),
             proof=ok,refs=q['refs']))
     # Reuse a complete series prefix only on the same positive rail.
     # A branch can only fork outwards. No merging of two outputs, no reuse of safety/actuator groups.
@@ -203,7 +218,7 @@ def lower(m,b,ctrl):
         q=m['logic'][record['signal']]
         rail=record['supply']
         allowed=rail!='DRY' and 'prefix'in m['settings']['passes'] and not (q.get('critical') or q.get('target')or
-                 q.get('group') or q.get('role')in ('command','trip','interlock','dry'))
+                 q.get('group') or any(record['signal'] in x for x in m['settings'].get('separate',[])) or q.get('role')in ('command','trip','interlock','dry'))
         key=(rail,record['branch'],module_lookup.get(record['signal'],record['signal']) if allowed else record['signal'])
         if allowed:key=key+(q['role'],)
         bundles[key].append(record)
@@ -234,7 +249,9 @@ def lower(m,b,ctrl):
             own=[];stage(count,n,origin,r['end'],tail,own,branch)
             for s in own:s.update(supply=rail)
             path=prev+own
-            v=prove_network(n,r['origin'],r['end'],path,r['expected']);v['branch']=branch
+            v=step(run,'conductive',[n,r['origin'],r['end'],path,r['expected']],
+                   lambda:prove_network(n,r['origin'],r['end'],path,r['expected']),n+'.'+branch)
+            v['branch']=branch
             valid.append(v);points.extend(own)
             row=byname[n];row['proof']=row['proof']and v['passed']
             row['points']+=[s['id'] for s in path]

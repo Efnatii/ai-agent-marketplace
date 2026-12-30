@@ -1,0 +1,630 @@
+/* Evidence views only read solver output. No equations or circuit patches in the browser. */
+const evidenceNames={
+ flow:'Действие',findings:'Проверки',branch:'Дерево',schedule:'Интервалы',memory:'Память',operation:'Режимы',balance:'Баланс фаз',
+ catalogue:'Критерии',progress:'Функции',ownership:'Отказы',joins:'Взаимодействия',journal:'Изменения',
+ availability:'Питание',inrush:'Пусковые токи',inputs:'Граница',protect:'Защиты',pickup:'Обратная связь'
+};
+const stageName={formula:'Выражение',conductors:'Контакты',time:'Выдержка',power:'Аппарат',topology:'Структура',hardware:'Исполнение',phase:'Фазы',supply:'Питание'};
+const branchName={current:'Исходный',selected:'Выбрано',rejected:'Отклонено',missing:'Нет данных',candidate:'Кандидат'};
+const titleReason=v=>String(v||'').replace(/\b(?:power|voltage|range|make_ms|count|duration|precision|isolation|delay|verified|cost|width|delay_ms|contacts|capacity|current)\b/g,
+ k=>({power:'потребление',voltage:'напряжение',range:'диапазон',make_ms:'время срабатывания',count:'количество',duration:'длительность',precision:'точность',isolation:'разделение',delay:'задержка',verified:'подтверждение',cost:'цена',width:'ширина',delay_ms:'задержка',contacts:'контакты',capacity:'ёмкость',current:'ток'})[k]);
+const regimeName={all:'Заданные режимы',permitted:'Допустимые команды',regulated:'С регулированием',no_charge:'Заряд отключён'};
+const reasonName={paired:'Есть пара состояний',history:'Нужна история',candidate:'Нужен опыт',coupled:'Связанные входы',temporal:'Есть пара траекторий',controlled:'Влияние проверено',local_redundant:'Нет местного влияния',local_conflict:'Ошибка реализации',unexpected:'Непредвиденная зависимость',undecided:'Не установлено',blocked:'Нет подтверждения'};
+const titles={branch:7,progress:2,ownership:10,joins:11,operation:6,findings:13,schedule:5,catalogue:12,journal:4};
+const clipped=(v,n=35)=>String(v??'—').length>n?String(v).slice(0,n-1)+'…':String(v??'—');
+const references=ids=>uniq(ids||[]).map(x=>chip(x,'basis',x)).join('');
+const existsTab=k=>tabs.some(x=>x[0]===k);
+const hasSection=k=>M.stages.includes(k);
+const linksFor=xs=>uniq(xs||[]).map(k=>chip(k,D.logic?.[k]?'centerFn':DUTY[k]?'duty':'showFn',k)).join('');
+function legacySections(view){
+ const load={
+ power:'actions ac_plan ac_poles ac_paths ac_review',control:'wire_contacts bodies coils circuits frames frame_signals cell_plan input_map',logic:'coverage joins properties cell_proof',
+  trace:'bench scenarios timer_inputs timer_port_events',state:'bench scenarios frames frame_signals circuits',clock:'measured_windows pulse_boundary time_checks time_matrix timer_choices',
+ current:'outlet_limits sized_cases sized_limits sized_meta sized_summary sized_electrical sized_recovery',
+ decision:'allocation circuits sized_alternatives sized_phase_meta switches wire_choices',battery:'backup_traces battery battery_selection bench recharge reserve_options sized_dispatch_permit',
+  parts:'allocation bodies coil_power observed_power wire_contacts supply_map coils frames frame_signals',physical:'ac_boundaries cables ct_budget earth grading insulated protections residual_test short_limit voltage_limits',
+ inputs:'external',sources:'obligations audit_steps',alarms:'audit_steps battery_selection external grading known_hazards outlet_limits short_limit sized_cases sized_meta sized_recovery sized_summary voltage_limits'
+ };
+ const small=reduced?'sections sources paths feeders cuts local properties scenarios bench states wire_proof tree':'';
+ return uniq(((load[view]||'')+' '+small+' input_map cell_plan actions').trim().split(' '));
+}
+function installEvidence(){
+ const register=(id,f,required='',extra='')=>{
+  if(required&&!hasSection(required))return;
+  f.needs=uniq((required+' '+extra).split(' ').filter(Boolean));
+  studioTabs.set(id,f);tabs.push([id,evidenceNames[id]]);
+ };
+ register('schedule',scheduleBoard,'command_limits','command_windows timing_couplings time_fit pulse_guards pulse_outputs timer_sets timer_inputs timer_limits timer_choices timer_port_events contract_results interval_scope sample_intervals');
+ register('branch',branchBoard,'search_tree');
+ if(hasSection('memory_paths')){
+   register('memory',memoryBoard,'memory_paths','memory_scope');
+   titles.memory=5;sel.memory='overview'
+ }
+ register('balance',acBoard,'ac_plan','ac_review ac_poles ac_trials ac_paths ac_loads');
+ titles.balance=6;sel.balance='phase';
+ if(D.operating_limits?.length)register('operation',operatingBoard,'operating_limits');
+ register('progress',progressBoard,'functions','module_progress history_cost history_columns history_groups history_outputs history_clique interventions inline_terms circuits');
+ register('joins',joinsBoard,'joins');
+ register('ownership',failureBoard,'shared_owners','failure_cases failure_coverage input_demand control_summary operator_assemblies operator_parts mountings');
+ register('catalogue',criteriaBoard,'','contract_results');
+ register('journal',journalBoard);
+ if(hasSection('interface_roles')){
+   const prev=tabs.findIndex(x=>x[0]==='inputs');
+   if(prev>=0)tabs.splice(prev,1);
+   register('inputs',boundariesBoard,'interface_roles','external boundary_status withdrawal withdrawal_pairs withdrawal_cases contract_results')
+ }
+ if(M.summary?.supply?.monitored!==0||hasSection('feed_review'))register('availability',availabilityBoard,hasSection('feed_review')?'feed_review':'source_states','source_states source_losses source_pairs supply_map source_analysis feed_review feed_options');
+ if(M.summary?.demand?.rails!==0)register('inrush',inrushBoard,'load_envelope','power_components');
+ const p=M.summary?.protection;
+ if(p&&(p.pairs||p.ct||p.cases)||M.summary?.disconnect)
+    register('protect',protectView,'','adjacent_protections time_bands ct_circuits pair_limits protection_scope feeder_cuts pe_routes isolated_outputs disconnect_scope inlet_paths');
+ if(M.summary?.instruments?.assigned||M.summary?.coupled_cases||D.measurement_quality?.length||M.summary?.analog_uncertain>0||M.modules.some(b=>Object.values(b.inputs||{}).some(q=>q.kind==='analog')))
+  register('pickup',pickupBoard,'measurement_quality','instrument_channels drive_models plant_events measurements');
+ Object.assign(titles,{availability:0,inrush:6,inputs:11,protect:9,pickup:3});
+ Object.assign(sel,{availability:'levels',inrush:'summary',inputs:'all',protect:p?.pairs?'ladder':p?.ct?'ct':p?.cases?'bands':'cuts',
+     pickup:M.summary?.coupled_cases?'motion':M.summary?.instruments?.assigned?'wiring':'values'});
+ const order=['flow','power','control','branch','schedule','memory','availability','balance','operation','protect','pickup','progress','joins','ownership','findings','catalogue','inputs','inrush','state','trace','clock','current','physical','battery','logic','parts','decision','sources','journal','alarms'];
+ for(const x of tabs){
+   if(x[0]==='logic')x[1]='Формулы';
+   if(x[0]==='decision')x[1]='Подбор';
+   if(x[0]==='inputs')x[1]='Граница';
+   if(x[0]==='clock')x[1]='Времена';
+ }
+ tabs.sort((a,b)=>order.indexOf(a[0])-order.indexOf(b[0]));
+ Object.assign(sel,{schedule:'order',progress:'modules',operation:'base',ownership:'common',joins:'all',catalogue:M.criteria.length&&hasSection('contract_results')?'matrix':M.criteria.length?'criteria':'basis',branch:'plot',journal:'decisions'});
+ if(!D.timing_couplings?.length)sel.schedule='matrix';
+ if(M.draft){const i=tabs.findIndex(t=>t[0]==='catalogue');tabs.unshift(...tabs.splice(i,1))}
+}
+function drawNav(){
+ const n=$('nav'),s=n.scrollLeft;
+ n.innerHTML='<button id="allviews" '+a('views','')+'title="Все виды" aria-label="Все виды"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 2h5v5H1zM10 2h5v5h-5zM1 10h5v5H1zM10 10h5v5h-5z"/></svg></button>'+
+ tabs.map(([k,name])=>'<button '+a('tab',k)+'class="'+(k===tab?'on':'')+'" aria-current="'+(k===tab?'true':'false')+'">'+(nativeTabs.has(k)?ic(nativeTabs.get(k)):k in titles?ic(titles[k]):edgeIcon)+esc(name)+'</button>').join('');
+ n.scrollLeft=s;
+ const on=n.querySelector('button.on');
+ if(on){const x=on.offsetLeft;if(x<s+42)n.scrollLeft=x-50;else if(x+on.offsetWidth>s+n.clientWidth)n.scrollLeft=x+on.offsetWidth-n.clientWidth+6}
+}
+function allBoards(){
+ const sections=[['Схема',['flow','power','control','parts','inputs']],['Выбор и расчёт',['branch','decision','balance','operation','current','protect','physical','battery','inrush']],['Поведение',['schedule','memory','availability','pickup','state','trace','clock','joins','ownership']],['Подтверждение',['progress','findings','catalogue','logic','sources','journal','alarms']]];
+ side('Все виды',sections.map(([title,items])=>{const visible=items.filter(existsTab);return visible.length?split(title,div(visible.map(k=>btn(tabs.find(x=>x[0]===k)[1],'tab',k,tab===k?'on':'')).join(''),'roww')):''}).join(''))
+}
+function fnLinks(k){
+ return (existsTab('branch')?btn('Выбор','searchFn',k):'')+(existsTab('joins')&&rowsByKey[k]?.joins.length?btn('Стыки','joinFn',k):'')+(existsTab('schedule')&&D.command_limits.some(q=>q.signal===k)?btn('Время','timeFn',k):'')+
+   (existsTab('memory')&&D.memory_paths?.some(q=>q.signal===k)?btn('Память','memPath',k):'')
+}
+function riskLinks(q){
+ if(q.section==='sized_dispatch'&&existsTab('current'))return btn('Выдача задания','jump','current|admission');
+ if(existsTab('memory')&&q.section==='memory_paths')return btn('Память','jump','memory|overview');
+ if(existsTab('schedule')&&q.section==='timer_port_events')return btn('Вход и сброс','jump','schedule|ports');
+ if(existsTab('schedule')&&q.section==='timer_sets')return btn('Комплекты','jump','schedule|devices');
+ if(existsTab('schedule')&&q.section==='timer_inputs')return btn('Пуск и пауза','jump','schedule|starts');
+ if(existsTab('ownership')&&q.section==='operator_assemblies')return btn('Подбор','jump','ownership|controls');
+ const where={operating_limits:'operation',timing_couplings:'schedule',failure_cases:'ownership',input_demand:'ownership',external:'inputs',interface_roles:'inputs',source_pairs:'availability',load_envelope:'inrush',contract_results:'catalogue',grading:'physical',short_limit:'physical',voltage_limits:'physical',sized_electrical:'operation',command_limits:'schedule',proof:'catalogue',resources:'parts'};
+ Object.assign(where,{time_bands:'protect',adjacent_protections:'protect',ct_circuits:'protect',pair_limits:'protect',instrument_channels:'pickup',measurement_quality:'pickup',plant_events:'pickup'});
+ const id=where[q.section];
+ const target={time_bands:'bands',ct_circuits:'ct',pair_limits:'limits',adjacent_protections:'order',measurement_quality:'values',instrument_channels:'wiring',plant_events:'motion'}[q.section];
+ if(target&&existsTab(id))return btn('Открыть раздел','jump',id+'|'+target);
+ if(q.section==='contract_results')return btn('К критерию','named',String(q.example));
+ if(id&&existsTab(id))return btn('Открыть раздел','jump',id+'|'+({input_demand:'inputs',command_limits:'matrix',timing_couplings:'order',failure_cases:'common'}[q.section]||''));
+ return ''
+}
+function emphasis(text,words){
+ let s=String(text??'');const hits=[];
+ for(const word of uniq(words.filter(Boolean))){let p=0;while(p<s.length){p=s.indexOf(word,p);if(p<0)break;hits.push([p,p+word.length]);p+=word.length}}
+ let b='',i=0;
+ for(const [l,r]of hits.sort((a,b)=>a[0]-b[0]||b[1]-a[1])){if(l<i)continue;b+=esc(s.slice(i,l))+'<mark>'+esc(s.slice(l,r))+'</mark>';i=r}
+ return (b+esc(s.slice(i))).replace(/^(\d+)\\\./,'$1.').replace(/\\(?=\r?\n|$)/g,'').replace(/^\\\* /gm,'• ')
+}
+const criterionUse={condition:'Требуется',diagnostic:'Диагностика'};
+function rememberCriterion(mode,k){
+ if(tab!=='catalogue')return;
+ const path='#catalogue/'+mode+'/'+encodeURIComponent(k);
+ const selected=[...$('work').querySelectorAll('tr[data-k]')].find(x=>x.dataset.k===k);
+ if(selected){selected.setAttribute('aria-current','true');selected.scrollIntoView({block:'nearest',inline:'nearest'})}
+ $('detail').dataset.criterion=path;
+ if(location.hash!==path)try{history.replaceState(null,'',path)}catch{}
+}
+function openBasis(k){
+ const q=src[k],p=M.proof?.[k]||{},tests=(D.contract_results||M.contracts||[]).filter(x=>x.ref===k);
+ const related=(D.contract_results||[]).filter(x=>x.kind==='function_trace'&&x.ref!==k&&x.result?.origin===k&&!x.retired);
+ const staged=uniq([...M.decisions,...M.reviews].filter(x=>x.target===k||x.refs?.includes(k)));
+ const form=(p.links?.logic||[]).filter(x=>D.logic?.[x]);
+ const td=tests.map(x=>{
+  const spec=M.contracts.find(c=>c.id===x.id);
+  const detail=tests.some(t=>t.title===x.title&&t.id!==x.id)?(spec?.case||spec?.cases?.join(' · ')||x.id):'';
+  return tr([str(x.title)+(detail?'<br>'+sub(detail):''),x.retired?pill('История'):test(x.passed),str(x.use==='diagnostic'?'Опыт':'Условие')],'named',x.id)
+ });
+ side(k,div(emphasis(q?.text||q?.title||k,tests.map(x=>x.quote)),'excerpt')+sub([q?.source||M.source.edition,q?.row?'Строка '+q.row:null,q?.locator].filter(Boolean).join(' · '))+
+   statusNote(k)+(p.stage?sub('Связь с моделью · '+p.stage):'')+
+   (p.source_checked?pill('Подлинник сверен при импорте','info'):pill('По записи проекта'))+
+   (p.amendment?.text?split('Текущая редакция',div(emphasis(p.amendment.text,tests.map(x=>x.quote)),'excerpt')):'')+
+   (p.amendment?.notes||[]).map(z=>split(z.scope,div(esc(z.text),'excerpt'))).join('')+
+   (p.lead?split('Ведущее основание',chip(p.lead,'basis',p.lead)+sub('  Проверяется отдельно')):'')+
+   (tests.length===1&&!tests[0].retired?explainMeasurement(tests[0]):'')+
+   (td.length?split('Именные проверки',table(['Условие','Итог','Роль'],td)):'')+
+   (related.length?split('Сверки функций',sub('Дополнительная диагностика. В число прямых проверок пункта не входит.')+
+     table(['Функция и наблюдение','Итог'],related.map(t=>tr([str(t.title),test(t.passed)],'named',t.id)))):'')+
+   rows('Решения',staged,x=>raw(x,x.title||x.id))+
+   (form.length?split('Формальные функции',linksFor(form)):'')+
+   rows('Связанные наблюдения',p.direct||[],z=>div((z.section==='scenarios'?chip(z.id,'quickCase',z.id):mono(z.id))+' '+test(z.passed),'evrow'))+
+   rows('Остаётся',p.remaining||[],x=>div(esc(x),'evrow'))+raw(q,'Запись источника')+raw(p,'Все привязки'))
+ if(q)rememberCriterion(M.criteria.some(a=>a.id===k)?'criteria':'basis',k)
+}
+function showContract(k){
+ const t=(D.contract_results||[]).find(x=>x.id===k),x=M.contracts.find(c=>c.id===k)||t;
+ if(!x)return;
+ const q=src[x.ref];
+ const result=t?.result||{};
+ const problems=result.experiments||[];
+ side(k,heading(x.title,3)+chip(x.ref,'basis',x.ref)+div(emphasis(q?.text||x.quote,[x.quote]),'excerpt')+
+     format({'Назначение':criterionUse[x.use],'Статус':t?.retired?'Отменён':t?.passed===true?'Выполнено в модели':t?.passed===false?'Расхождение':'Не проверено'})+
+     (t&&!t.retired?explainMeasurement(t)+(t.kind==='timer_input'?timingLinks(t):''):'')+
+     rows('Воспроизведение',problems,y=>div((y.observation?.case?chip(y.observation.case,'quickCase',y.observation.case):'')+mono(y.owner)+' '+test(y.passed)+raw(y,'Условия опыта'),'evrow'))+
+     (result.worst&&existsTab('operation')?btn('Открыть режимы','tab','operation'):'')+
+     raw(x,'Постановка проверки')+raw(t?.result,'Фактический результат'))
+ rememberCriterion('tests',k)
+}
+function scopeBoard(){
+ const r=M.source_receipt,b=r?.book,c=r?.criteria,mark=M.proof||{};
+ const labels={model:'В модели',test_only:'Только проверка',context:'По группе',none:'Без привязки'};
+ const data=[...M.records,...M.criteria],checked=data.filter(x=>mark[x.id]?.active);
+ const gap=x=>mark[x.id]?.assignment!=='model';
+ const filters=[['gap','Вне модели',gap],['test','Только в тесте',x=>mark[x.id]?.assignment==='test_only'],
+   ['model','В модели',x=>!gap(x)],['unseen','Без прямого наблюдения',x=>!mark[x.id]?.tested],['all','Все действующие',()=>true]];
+ const pick=filters.find(x=>x[0]===opts.scopeFilter)||filters[0];
+ const areaTitles={internal:'Внутри',interface:'Стык',external:'Смежник',construction:'Конструкция',document:'Документы',acceptance:'Приёмка',mixed:'Несколько областей',unspecified:'Без границы'};
+ const areaMap=new Map();
+ for(const mod of M.modules)for(const ob of (mod.obligations||[]))for(const id of ob.refs){
+   const z=areaMap.get(id);
+   areaMap.set(id,z&&z!==ob.area?'mixed':ob.area);
+ }
+ const area=x=>areaMap.get(x.id)||'unspecified',base=checked.filter(pick[2]);
+ const areaChoices=[['all','Все области · '+base.length],...Object.entries(areaTitles).filter(([k])=>checked.some(x=>area(x)===k))
+    .map(([k,v])=>[k,v+' · '+base.filter(x=>area(x)===k).length])];
+ const zone=areaChoices.some(([k])=>k===opts.coverageArea)?opts.coverageArea:'all';
+ const filtered=base.filter(x=>zone==='all'||zone===area(x));
+ const summary=stats([['Строки книги',b?pctx(b.matched,b.source_rows):'Нет сверки'],
+    ['Сверено полей',b?num(b.cells):'—'],['Цитаты автора',c?pctx(c.matched,M.criteria.length):'Нет сверки'],
+    ['Вне выборки',b?num(b.outside):'—']]);
+ const details=b?raw(r,'Сверенные поля и отпечатки'):note('Проверьте исходники через panel_source. Для сохранения результата используйте panel_attest.');
+ if(!checked.some(x=>mark[x.id]?.assignment))return sheet(summary+details+note('Эта редакция не содержит новой проверки привязок.'));
+ const bar=div(combo('coverageArea',areaChoices,zone,'Область выбранных пунктов')+spacer+filters.map(([key,title,f])=>btn(title+' · '+checked.filter(f).length,'scopeFilter',key,key===pick[0]?'on':'')).join(' '),'pager');
+ const parts=page(filtered.filter(x=>match(x)),['Источник','Область','Действующий пункт','Содержание','Ведущий ID','Назначение'],x=>{
+   const p=mark[x.id],s=p.amendment?.text||x.text;
+   return tr([x.row?sub(M.source.edition+' · '+x.row):sub('Автор'),str(areaTitles[area(x)]||x.scope||'Критерий'),mono(x.id),
+      str(clipped(s,148)),p.lead?mono(p.lead):'—',pill(labels[p.assignment]||'Не указано',gap(x)?'alert':'info')+
+      (p.contracts?.length||p.diagnostics?.length?'<br>'+sub(p.contracts?.length?'Условие':'Диагностика'):'')],'basis',x.id)
+ },50);
+ sheet(summary+details+bar+parts,'Вне модели — нет прямой привязки к элементам или режимам. В эту подборку могут входить требования к документам и испытаниям.')
+}
+function criteriaBoard(){
+ const mode=sel.catalogue,applied=D.contract_results||M.contracts||[];
+ setbar(choices([...(M.criteria.length&&hasSection('contract_results')?[['matrix','Обзор']]:[]),['criteria','Критерии · '+M.criteria.length],['basis',M.source.edition||'Основания'],['scope','Сверка'],['tests','Именные · '+applied.length]])+spacer+inp('Основание, цитата, ID'));
+ if(mode==='scope')return scopeBoard();
+ if(mode==='matrix')return matrixBoard(applied);
+ if(opts.criterionLink){
+   const list=mode==='tests'?applied:mode==='criteria'?M.criteria:M.records;
+   const position=list.findIndex(x=>x.id===opts.criterionLink.key);
+   if(position>=0)pg=Math.floor(position/(mode==='tests'?90:55))
+ }
+ if(mode==='tests')return sheet(page(applied.filter(x=>match(x)),['Основание','Цитата','Проверка','Роль','Итог'],x=>tr([mono(x.ref),str(x.quote),str(x.title),div(str(criterionUse[x.use]),'roleLabel'),x.retired?pill('История'):test(x.passed)],'named',x.id)),'Откройте результат для перехода к дословной цитате');
+ const data=mode==='criteria'?M.criteria:M.records;
+ const sourceRow=q=>M.proof?.[q.id]||{};
+ const active=data.filter(x=>sourceRow(x).active!==false);
+ const named=active.filter(x=>applied.some(t=>t.ref===x.id&&!t.retired));
+ const seen=active.filter(x=>sourceRow(x).direct?.some(t=>t.observed));
+ const summary=stats([['Всего',data.length],['Связаны с опытом',seen.length],['С именной проверкой',named.length],['Отменено',data.length-active.length]]);
+ sheet(summary+page(data.filter(x=>match(x)),['ID','Требование','Основание оценки','Функций','Критерии проверки'],x=>{
+  const p=sourceRow(x),cl=applied.filter(t=>t.ref===x.id&&!t.retired);
+  return tr([mono(x.id)+(x.row?'<br>'+sub('№ '+x.row):''),str(clipped(x.text.replace(/\\/g,'').split('\n')[0],150)),pill(p.stage||'Без расчёта',p.level==='contract'?'info':p.level==='linked'?'plain':'alert'),num(p.links?.logic?.length||0),cl.length?cl.map(t=>pill(t.id,t.passed===true?'good':t.passed===false?'bad':'alert')).join(' '):sub('Не задан')],'basis',x.id)
+ },55),'Связь с опытом и проверка точной цитаты учитываются отдельно. Строка открывает полный текст.')
+}
+function modulesBoard(){
+ const data=M.modules,progress=dict(D.module_progress,'module');
+ const parents=M.parents||[];
+ let content=heading('Модули · '+data.length)+note(M.embedded?'Состав и исходные условия закреплены внутри проекта.':'Состав сборки и привязки к редакциям.');
+ content+=page(data.filter(x=>match(x)),['Модуль','Назначение','Функций','Цепей','Оснований'],x=>tr([mono(x.id),str(x.title),num(progress[x.id]?.total??Object.keys(x.logic||{}).length),num(x.duties?.length||0),num(x.applies?.length||0)],'modInfo',x.id));
+ if(parents.length)content+=split('Подключённые редакции',table(['Проект','Редакция','Отпечаток'],parents.map(x=>tr([esc(x.name),str(x.revision),mono(x.fingerprint?.slice(0,22))],'parent',x.name))));
+ sheet(content+raw(M.settings,'Параметры поиска')+raw(M.source,'Исходный документ')+(M.frozen?raw(M.frozen,'Происхождение снимка'):''))
+}
+function journalBoard(){
+ const p=sel.journal;
+ setbar(choices([['decisions','Решения · '+M.decisions.length],['reviews','Согласования'],['modules','Состав'],['identity','Версия']])+spacer+inp('Поиск'));
+ if(p==='modules')return modulesBoard();
+ if(p==='identity')return sheet(heading(M.name)+format({'Редакция':M.revision,'Сборка':M.build,'Сформировано':M.at,'Состояние на момент открытия':M.draft?'Черновик':M.current?'Актуально':'Архив','Содержимое':M.identity,'Решатель':M.engine,'Проект':M.fingerprint})+raw(M.settings,'Параметры')+raw(M.regions,'Участки')+raw(M.drift,'Изменение источников'));
+ const data=p==='reviews'?[...M.reviews,...M.review_log]:M.decisions;
+ const list=data.filter(x=>match(x));
+ sheet((list.length?list.map(x=>raw(x,[x.id,x.status,x.title||x.note].filter(Boolean).join(' · ')||'Запись')).join(''):note(data.length?'Ничего не найдено':'В этой редакции ещё нет таких записей.')),'Доступна история решения в выбранной редакции')
+}
+function branchColour(status){
+ return ({current:'blue',selected:'g',missing:'warn',candidate:'blue',rejected:'caption'})[status]||'caption'
+}
+function branchBoard(){
+ const tree=D.search_tree||[];
+ if(!tree.length){setbar('');return sheet(note('Для этой сборки нет перебора.'))}
+ if(sel.branch==='list'){
+  const types=uniq(tree.map(x=>x.stage));
+  setbar(choices([['plot','Дерево'],['list','Все решения']])+combo('stageFilter',[['*','Все проходы'],...types.map(k=>[k,stageName[k]||k])],opts.stageFilter||'*','Проход')+spacer+inp('Участок, артикул, причина'));
+  const rows=tree.filter(x=>(!opts.stageFilter||opts.stageFilter==='*'||x.stage===opts.stageFilter)&&match(x));
+  return sheet(page(rows,['Проход','Участок','Ветвей','Результат','Исключено','Нет данных'],q=>{
+    const picked=q.branches.filter(v=>['selected','current'].includes(v.status));
+    return tr([str(stageName[q.stage]||q.stage),mono(q.key),num(q.branches.length),picked.length?picked.map(x=>pill(x.name,x.status==='selected'?'good':'plain')).join(' '):sub(q.branches[0]?.reason||'Нет выбора'),num(q.branches.filter(b=>b.status==='rejected').length),num(q.missing)],'limb',q.id)
+  }),'Выберите участок. Ветви относятся к локальным решениям. Они не равны числу полных сборок.')
+ }
+ const candidates=uniq(tree.flatMap(t=>t.targets));
+ const pick=candidates.includes(opts.target)?opts.target:candidates.includes(chosen)?chosen:candidates[0]||'';
+ opts.target=pick;
+ const connected=tree.filter(x=>x.targets.includes(pick)||!x.targets.length&&x.id===opts.limb);
+ const current=connected.find(v=>v.id===opts.limb)||connected.find(x=>x.stage==='time')||connected[0]||tree[0];
+ opts.limb=current.id;
+ const groupNames=uniq(connected.map(q=>q.stage));
+ const peers=connected.filter(q=>q.stage===current.stage);
+ const list=current.branches.map((v,i)=>({...v,i})).sort((a,b)=>['selected','current','candidate','missing','rejected'].indexOf(a.status)-['selected','current','candidate','missing','rejected'].indexOf(b.status));
+ const pages=Math.max(1,Math.ceil(list.length/7));
+ opts.twig=Math.min(opts.twig||0,pages-1);
+ const shown=list.slice(7*opts.twig,7*opts.twig+7);
+ setbar(choices([['plot','Дерево'],['list','Все решения']])+combo('target',candidates.map(y=>[y,y+' · '+clipped(names[y]?.title||DUTY[y]?.title||'Подбор',37)]),pick,'Участок')+
+    (peers.length>1?combo('limb',peers.map(q=>[q.id,q.key]),current.id,'Конкретное решение'):'')+spacer+
+    (pages>1?btn('‹','twig',Math.max(0,opts.twig-1))+sub((opts.twig+1)+' / '+pages)+btn('›','twig',Math.min(pages-1,opts.twig+1)):'')+
+    (D.logic[pick]?btn('Функция','centerFn',pick):''));
+ const H=Math.max(490,shown.length*85+84,groupNames.length*102+96),cy=H/2+14;
+ let s=txt(16,29,'ОБЪЕКТ','zone','start')+txt(362,29,'УЗЛЫ ВЫБОРА   '+connected.length,'zone','start')+
+   txt(764,29,clipped(stageName[current.stage]||current.stage,18).toUpperCase()+'   /   '+clipped(current.key,36),'zone','start')+
+   txt(1222,29,list.length+' ветв.','caption','end');
+ let views='';
+ groupNames.forEach((kind,i)=>{
+  const y=cy+(i-(groupNames.length-1)/2)*102;
+  const related=connected.filter(x=>x.stage===kind),active=kind===current.stage;
+  s+=path('M268 '+cy+'H310V'+y+'H362','stream'+(active?' picked':''));
+  const stage=active?current:related[0],selected=stage.branches.find(x=>['selected','current'].includes(x.status));
+  const subline=related.length>1&&!active?related.length+' узлов · '+related.reduce((n,q)=>n+q.branches.length,0)+' ветвей':clipped(stage.key,34);
+  views+=group('limb',rect(362,y-38,292,76,active?'node act chosen':'node')+txt(378,y-14,stageName[kind]||kind,'title','start')+txt(378,y+5,subline,'tech','start')+
+    txt(378,y+24,related.length>1&&!active?'Выбрать узел':selected?clipped(selected.name,34):'Нет выбора',active?'blue':'caption','start'),stage.id,stage.key);
+  if(!active)return;
+  shown.forEach((item,j)=>{
+    const sy=cy+(j-(shown.length-1)/2)*85;
+    const yes=item.status==='selected'||item.status==='current';
+    s+=path('M654 '+y+'H709V'+sy+'H764','stream'+(yes?' picked':''));
+    const descr=branchDetail(item);
+    const block=rect(764,sy-35,458,70,yes?'node chosen':'node')+
+      txt(778,sy-12,clipped(item.name,33),'tech','start')+txt(1206,sy-12,branchName[item.status]||item.status,branchColour(item.status),'end')+
+      txt(778,sy+7,clipped(descr||titleReason(item.reason),57),yes?'blue':'caption','start')+
+      txt(778,sy+24,clipped(descr?titleReason(item.reason):stage.scope||'',60),'caption','start');
+    views+=group('branchInfo',block,item.i,item.name+' · '+item.reason)
+  })
+ });
+ const baseName=names[pick]?.title||DUTY[pick]?.title||M.name;
+ s+=views+group(D.logic[pick]?'showFn':DUTY[pick]?'duty':'branchRoot',rect(16,cy-50,252,100,'node act')+
+   txt(32,cy-23,clipped(pick||current.key,26),'tech','start')+txt(32,cy+2,clipped(baseName,31),'caption','start')+
+   txt(32,cy+29,'Этапов '+groupNames.length+'   ·   Ветвей '+connected.reduce((a,b)=>a+b.branches.length,0),'blue','start'),pick,baseName);
+ draw(1240,H,s,'Выберите проход, затем ветвь для причины выбора. Общие аппараты могут участвовать в нескольких функциях.')
+}
+function branchDetail(x){
+ if(x.formula)return word(x.formula);
+ if(x.nominal!=null)return num(x.nominal,4)+' мс    ·    '+num(x.low,4)+' … '+num(x.high,4)+' мс';
+ if(x.violations!=null)return 'Нарушений '+x.violations+'   ·   Δ '+num(x.max_excess,3)+' А';
+ return [x.count!=null?x.count+' шт.':'',x.depth!=null?'Глубина '+x.depth:'',x.ma!=null?num(x.ma)+' мА':'',x.mm!=null?num(x.mm)+' мм':'',x.cost!=null?num(x.cost):''].filter(Boolean).join('    ·    ')
+}
+function branchInfo(index){
+ const selected=D.search_tree.find(x=>x.id===opts.limb),q=selected.branches[index];
+ const extra=q.formula?div(mono(word(q.formula)),'formula'):'';
+ side(selected.key,heading(q.name,3)+pill(branchName[q.status]||q.status,q.status==='selected'?'good':q.status==='missing'?'alert':'plain')+
+   note(titleReason(q.reason))+extra+(!extra&&branchDetail(q)?note(branchDetail(q)):'')+
+   (q.solver?format({'Поиск контрпримера':q.solver==='unsat'?'Противоречий нет в данной модели':q.solver==='sat'?'Есть контрпример':q.solver}):'')+
+   (q.example&&Object.keys(q.example).length?raw(q.example,'Контрпример'):'')+split('Зависимые участки',linksFor(selected.targets))+
+   (selected.detail?raw(selected.detail,'Задание'):'')+raw(q,'Ветвь')+raw(M.regions?.[opts.target]||M.settings,'Параметры'))
+}
+function windowStyle(q){return q.status==='inside'?'good':q.status==='cancelled'?'plain':q.status==='unresolved'?'alert':'bad'}
+const windowName={inside:'В окне',cancelled:'Отмена',open:'Не завершено',unresolved:'Нет данных',early:'Раньше',late:'Позже',outside:'Вне окна'};
+const timerName={ton:'Задержка',hold:'Импульс',tof:'Задержка возврата',pickup:'Включение',release:'Отключение'};
+const ms=v=>v==null?'—':num(v,4)+' мс';
+function scheduleBoard(){
+ const links=D.timing_couplings||[],all=D.command_limits||[],items=D.command_windows||[];
+ const switches=choices([...(D.interval_scope?[['bounds','Все команды']]:[]),...(links.length?[['order','Между аппаратами']]:[]),...(D.time_fit?.length?[['fit','Выбор выдержки']]:[]),
+     ...(D.timer_sets?.length?[['devices','Комплекты']]:[]),...(D.timer_limits?.length?[['starts','Пуск и пауза']]:[]),
+     ...(D.timer_port_events?.length?[['ports','Вход и сброс']]:[]),
+     ...(D.pulse_guards?.length?[['guards','Точки испытаний']]:[]),...(D.pulse_outputs?.length?[['pulses','Импульсы']]:[]),
+     ['matrix','Матрица Δt'],['windows','События']]);
+ const mode=sel.schedule;
+ if(mode==='bounds'&&D.interval_scope)return boundsBoard(switches);
+ if(mode==='fit'&&D.time_fit?.length)return fitBoard(switches);
+ if(mode==='devices'&&D.timer_sets?.length)return coupledBoard(switches);
+ if(mode==='starts'&&D.timer_limits?.length)return timerStarts(switches);
+ if(mode==='ports'&&D.timer_port_events?.length)return timerPortBoard(switches);
+ if(mode==='guards'&&D.pulse_guards?.length)return anchorsBoard(switches);
+ if(mode==='pulses'&&D.pulse_outputs?.length)return pulseBoard(switches);
+ if(mode==='order'&&links.length){
+  const key=Math.min(Number(opts.order)||0,links.length-1),x=links[key];
+  setbar(switches+(links.length>1?combo('order',links.map((x,i)=>[i,x.source+' → '+x.sink]),key,'Связь'):'')+spacer+
+     btn('Источник','centerFn',x.source)+btn('Получатель','centerFn',x.sink)+btn('Основания','delay',key));
+  const runs=x.trials||[];
+  const H=238+Math.max(2,runs.length)*151;
+  const mx=1.08*Math.max(...runs.flatMap(q=>[q.producer_ms,q.receiver_ms]),1),pos=v=>302+v/mx*783;
+  let s=txt(15,36,'ПЕРЕДАЧА КОМАНДЫ','zone','start')+txt(15,76,x.source,'title','start')+edge(268,71,336,71,'stream picked','var(--accent)')+txt(354,76,x.sink,'title','start')+
+     txt(669,40,'Номинальный запас','caption','start')+txt(669,76,ms(x.nominal),'title','start')+
+     txt(877,40,'Расчёт с разбросом','caption','start')+txt(877,76,x.minimum==null?'Нет данных':num(x.minimum,4)+' … '+ms(x.maximum),x.minimum==null?'title warn':x.minimum<=0?'title r':'title g','start');
+  s+=ln(15,104,1201,104,'stream pale');
+  const step=10**Math.floor(Math.log10(mx/5))*([1,2,5,10].find(z=>10**Math.floor(Math.log10(mx/5))*z>=mx/7)||10);
+  for(let t=0;t<=mx+1e-8;t+=step){
+    s+=ln(pos(t),152,pos(t),H-67,'stream pale')+txt(pos(t),139,num(t,4),'small');
+  }
+  s+=txt(1200,139,'Δt, мс','caption','end');
+  runs.forEach((q,i)=>{
+   const y=184+i*151,negative=q.reserve_ms<=0;
+   const isSeparate=q.basis==='separate_edges';
+   const contact=pos(q.producer_ms),receiver=pos(q.receiver_ms);
+   let z=txt(15,y-4,({device_only:'Только аппараты',separate_edges:'Разброс двух фронтов'})[q.basis]||q.basis,'title','start')+
+     txt(15,y+21,q.case||'Только расчёт','tech','start')+txt(15,y+43,!q.case?'Нет опыта':q.responded?'Отклик есть':'Отклика нет',!q.case?'warn':q.responded?'g':'r','start')+
+     txt(15,y+66,!q.case?'':q.samples?'Нарушения    '+q.violations+' / '+q.samples.length:q.accepted?'Критерии выполнены':'Нарушено проверок   '+q.failed,q.accepted?'g':'r','start')+
+     txt(278,y+2,'Импульс','caption','end')+txt(278,y+43,'Ожидание','caption','end')+
+     rect(pos(0),y-16,Math.max(1,contact-pos(0)),25,'timebar',1)+rect(pos(0),y+25,Math.max(1,receiver-pos(0)),25,negative?'timebar missed':'timebar delay',1)+
+     txt(Math.max(pos(0)+105,contact-8),y+2,ms(q.producer_ms),'tech','end')+txt(Math.max(pos(0)+105,Math.min(receiver,contact)-8),y+43,ms(q.receiver_ms),'tech','end')+
+     ln(contact,y+9,contact,y+75,'stream')+ln(receiver,y+50,receiver,y+75,'stream')+ln(contact,y+68,receiver,y+68,negative?'stream missed':'stream picked')+
+     txt(1200,y+2,'Запас','caption','end')+txt(1200,y+27,ms(q.reserve_ms),negative?'title r':'title g','end');
+   s+=group('trial',z,key+'|'+i,q.first?.expr||q.case)
+  });
+  s+=txt(15,H-22,clipped(x.scope,141),'caption','start');
+  return draw(1220,H,s,'Нажмите на расчётный случай для точного момента проверки и фактических фронтов.')
+ }
+ if(mode==='windows'){
+  const selection=opts.timerFilter||'*';
+  setbar(switches+combo('timerFilter',[['*','Все функции'],...uniq(items.map(q=>q.signal)).map(k=>[k,k])],selection,'Команда')+spacer+inp('Сценарий'));
+  return sheet(page(items.map((x,i)=>({...x,i})).filter(x=>(selection==='*'||selection===x.signal)&&match(x)),['Сценарий','Команда','От, мс','До, мс','Мин','Факт','Макс','Запас, мс','Результат'],x=>tr([mono(x.case),mono(x.signal),num(x.begin,4),num(x.end,4),num(x.low,4),num(x.ms,4),num(x.high,4),val(x.margin,4),pill(windowName[x.status]||x.status,windowStyle(x))],'eventWindow',x.i)),'Миллисекунды. Отменённый импульс отличаем от выдержанного интервала.')
+ }
+ setbar(switches+spacer+inp('Команда, аппарат'));
+ sheet(page(all.filter(x=>match(x)),['Функция','Поведение','Таймер','Мин, мс','Номинал','Макс, мс','Факт от','Факт до','Замеров','Отмен','Вне окна'],x=>{
+  const failures=Object.entries(x.results).reduce((n,[t,v])=>n+(['inside','cancelled'].includes(t)?0:v),0);
+  return tr([mono(x.signal),str(timerName[x.kind]||x.kind),str(x.article),val(x.low,4),val(x.nominal,4),val(x.high,4),val(x.minimum,4),val(x.maximum,4),num(x.complete),num(x.results.cancelled||0),failures?pill(failures,'bad'):x.complete?pill('0','good'):pill('Нет опыта','alert')],'timerInfo',x.signal)
+ }),'Выберите функцию для просмотра принятых допусков и измерений. Значения в миллисекундах.')
+}
+function displayTrial(key){
+ const [i,j]=key.split('|'),q=D.timing_couplings[i],run=q.trials?.[j];
+ let body=heading(q.source+' → '+q.sink,3)+note(q.scope);
+ if(run?.samples)body+=split('Эпизоды при этом допущении',table(['Сценарий','Отклик','Нарушения'],run.samples.map(r=>tr([chip(r.case,'quickCase',r.case),test(r.responded),val(r.failed)]))));
+ if(run?.case){
+   body+=chip(run.case,'quickCase',run.case)+format({'Команда':ms(run.producer_ms),'До срабатывания':ms(run.receiver_ms),'Запас':ms(run.reserve_ms),'Отклик':run.responded?'Есть':'Отсутствует','Нарушено проверок':run.failed})+
+   (run.first?split('Первое нарушение · '+ms(run.first.t),div(mono(word(run.first.expr)),'cond')+format(run.first.state||{})):'')+
+   split('Фронты в модели, мс',table(['Функция','Начало','Конец'],[[q.source,run.producer_edges],[q.sink,run.receiver_edges]].flatMap(([name,a])=>a.map(z=>tr([mono(name),val(z[0],4),val(z[1],4)])))))+raw(run,'Крайний случай')
+ }
+ side('Интервал',body+split('Основания',references(q.refs))+raw(q,'Все случаи'))
+}
+function operatingBoard(){
+ const p=sel.operation,all=D.operating_limits||[],list=all.map((v,i)=>({...v,i})).filter(v=>p==='all'||v.base);
+ setbar(choices([['base','Основной состав'],['all','Сравнить составы']])+spacer+(existsTab('current')?btn('Расчёт токов','jump','current|admission'):''));
+ if(!list.length)return sheet(note('Ограничения режимов в этой модели не рассчитывались.'));
+ let body='';
+ for(const [family,items]of by(list,'family')){
+  const base=items[0].base;
+  const summary=heading(family+(base?' · основной состав':' · чувствительность'),3);
+  const data=items.map(x=>{
+   const w=x.worst||{};
+   return tr([str(regimeName[x.regime]||x.regime),mono(pctx(x.used,x.all_rows)),val(x.excluded),
+      x.failed?pill(num(x.failed)+' из '+num(x.used),'bad'):x.passed===true?pill('0 из '+num(x.used),'good'):pill('Неполные данные','alert'),
+      mono([w.area,w.mode,w.profile].filter(Boolean).join(' · ')),str([w.line,w.pole].filter(Boolean).join(' · ')),
+      val(w.unit==null?null:w.unit*2),pill(num(w.delta,4),w.delta<0?'bad':w.delta==null?'alert':'good')],'scenarioPeak',x.i)
+  });
+  body+=summary+table(['Условие','Учтено / всего','Исключено','Нарушений','Худший режим','Участок','Заряд, А','Запас, А'],data)
+ }
+ const cur=list.filter(x=>x.base&&x.regime==='regulated')[0];
+ if(p==='base'&&cur){
+  body+=heading('Запас в худшем режиме',3);
+  const mx=Math.max(...list.map(x=>Math.abs(x.worst?.delta||0)),1);
+  body+=div(list.map(x=>{
+   const v=x.worst?.delta;
+   return '<button class="meter" '+a('scenarioPeak',x.i)+'><span>'+esc(regimeName[x.regime]||x.regime)+'</span><svg viewBox="0 0 680 31"><path d="M340 0V31" class="stream"/>'+
+      (v==null?'':rect(v<0?340-325*-v/mx:340,7,325*Math.abs(v)/mx,17,v<0?'barbad':'barok',0))+'</svg><strong class="'+(v<0?'badtext':'')+'">'+esc(num(v,4))+' А</strong></button>'
+  }).join(''),'bars');
+ }
+ sheet(body+note('Один режим может входить в несколько строк. Отрицательный запас означает перегрузку. При невозможности заряда сохраняется проверка при 0 А.'),'Выберите строку, чтобы увидеть токи по фазам и нейтрали в худшей точке.')
+}
+async function showPeak(i){
+ const row=D.operating_limits[i],w=row.worst;
+ await dataStage(row.basis,'sized_meta','electric_meta');
+ const x=w?D[row.basis]?.find(z=>z.family===row.family&&Object.entries(w).every(([k,v])=>z[k]===v)):null;
+ const info=row.basis==='sized_electrical'?D.sized_meta:D.electric_meta;
+ const phases=x?.phases?.map((a,i)=>tr([str(info?.refs?.[i]??i+1),...a.map(n=>val(n,3))]))||[];
+ side(row.family+' · '+(regimeName[row.regime]||row.regime),
+  format({'Проверено':pctx(row.used,row.all_rows),'Нарушения':row.failed,'Не хватает режимов':row.missing_modes})+
+   (w?split('Минимальный запас',format({'Режим':[w.area,w.mode,w.profile].join(' · '),'Участок':[w.line,w.pole].join(' · '),'Задание зарядных устройств':num(2*w.unit)+' А','ΔI':num(w.delta,4)+' А'})):'')+
+   (phases.length?split('Расчёт RMS, А',table(['Линия','L1','L2','L3','N'],phases)):'')+
+   (x?raw(x,'Расчётная точка'):'')+raw(row,'Выборка'))
+}
+function progressBoard(){
+ const all=D.functions||[],summary=D.module_progress||[],p=sel.progress;
+ const byModule=opts.focusModule||'*';
+ const stateTabs=D.history_columns?.length?[['storage','Память'],['pairs','Равные входы']]:[];
+ const showMemory=stateTabs.some(x=>x[0]===p);
+ const chainTabs=all.some(x=>x.chain)?[['support','До выхода']]:[];
+ if(D.interventions?.some(x=>x.response))chainTabs.push(['response','Отклик']);
+ if(D.inline_terms?.length)chainTabs.push(['terms','Условия в цепях']);
+ const controls=choices([['modules','Модули'],['all','Функции'],['gaps','Неподтверждённые'],...chainTabs,...stateTabs]);
+ if(p==='support'&&chainTabs.length)return lineageView(controls,all);
+ if(p==='response'&&D.interventions?.some(x=>x.response))return responseView(controls);
+ if(p==='terms'&&D.inline_terms?.length)return embeddedView(controls);
+ setbar(controls+
+   (p==='modules'||showMemory?'':combo('focusModule',[['*','Все модули'],...summary.map(x=>[x.module,x.module])],byModule,'Модуль'))+spacer+inp('Функция, причина, ID'));
+ if(showMemory)return memoryTable(p);
+ const top=stats([['Всего функций',all.length],['Различающий опыт',all.filter(x=>Object.keys(x.checks).length).length],['Оба уровня',all.filter(x=>Object.keys(x.checks).length===2).length],['Действие и связи',all.filter(x=>x.model_observed).length],['Принято',all.filter(x=>x.approved).length]]);
+ if(p==='modules')return sheet(top+page(summary.filter(x=>match(x)),['Модуль','Назначение','Всего','Различающий опыт','Оба уровня','Со стыками¹','Действие и связи'],x=>tr([mono(x.module),str(x.title),num(x.total),num(x.direct),num(x.both),x.has_joins?mono(pctx(x.joins,x.has_joins)):sub('—'),pill(pctx(x.model_observed,x.total),x.total&&x.model_observed===x.total?'good':'plain')],'filterModule',x.module)),'¹ Функции со всеми наблюдёнными стыками / функции со стыками. Приёмка оборудования учитывается отдельно.');
+ const list=all.filter(x=>(p==='all'||!x.model_observed)&&(byModule==='*'||x.module===byModule)&&match([x.signal,x.title,x.module,x.refs,x.reasons.map(n=>problemLabels[n]||n)]));
+ sheet(top+page(list,['Функция','Действие','Уровни','Стыки','Чего не хватает в модели','Исполнение'],x=>tr([mono(x.signal)+'<br>'+sub(x.module),str(x.title),['0','1'].map(n=>pill(n,x.checks[n]?'good':'plain')).join(' '),x.joins.length?pctx(x.demonstrated.length,x.joins.length):sub('—'),x.model_observed?pill('Наблюдено','good'):str(x.reasons.map(n=>problemLabels[n]||n).join(' · ')),str(x.execution_open.map(n=>problemLabels[n]||n).join(' · ')||'—')],'showFn',x.signal)),'Выберите функцию для просмотра условия, отмены, сценария и основания.')
+}
+function joinsBoard(){
+ const all=D.joins||[],current=opts.joinPick||'*';
+ const options=[['all','Все'],['gaps','Без опыта'],['paired','Со свидетельством'],['coupled','Меняются вместе'],['candidate','Цель опыта'],['history','С памятью']];
+ setbar(choices(options)+combo('joinPick',[['*','Весь проект'],...uniq(all.flatMap(x=>[x.source,x.sink])).sort().map(x=>[x,x])],current,'Функция')+spacer+inp('Функция, модуль'));
+ const take=x=>sel.joins==='all'||(sel.joins==='paired'?x.demonstrated:sel.joins==='gaps'?!x.demonstrated:x.status===sel.joins);
+ const filtered=all.map((q,i)=>({...q,i})).filter(x=>(current==='*'||current===x.source||current===x.sink)&&take(x)&&match([x.first,x.second,x.source,x.sink,...(x.isolation?.must_change||[])]));
+ const summary=by(filtered,'status').map(([k,v])=>[reasonName[k]||k,v.length]);
+ const row=x=>{
+   const q=x.isolation,s=q?.must_change||[];
+   const companion=s.length?mono(s.join(' или ')):q?.reason==='static_only'?sub('Нужна пара'):sub('—');
+   return tr([sub(x.first),mono(x.source),mono(x.sink),sub(x.second),num(x.observed.reduce((a,b)=>a+b,0)),companion,
+        pill(reasonName[x.status]||x.status,x.demonstrated?'good':'alert')],'pair',x.i)
+ };
+ sheet(stats(summary)+page(filtered,['Откуда','Вход','Получатель','Куда','Состояний','Что ещё меняется','Результат'],row),'Для одиночной проверки остальные входы получателя должны совпасть. Выберите строку, чтобы сравнить состояния.')
+}
+async function isolationDetail(x){
+ const q=x.isolation,m=q.observed,other=q.must_change;
+ const notices={
+   required:'Когда меняются вход и результат, вместе с ними обязательно меняется ещё один вход.',
+   one_of:'При смене входа и результата обязательно меняется хотя бы один из указанных сигналов.',
+   static_only:'Расчёт допускает такую пару. Получение этих состояний во времени ещё не подтверждено.',
+   no_joint_change:'В статической модели эти два сигнала не могут оба изменить уровень.',
+   model_conflict:'Наблюдаемые состояния противоречат статической модели.',
+   unknown:'Причину пока выделить не удалось.'
+ };
+ let view=note(notices[q.reason],q.reason==='model_conflict');
+ if(other.length)view+=linksFor(other);
+ if(!m&&!q.target)return view;
+ if(m){
+   await dataStage('frames','frame_signals');
+   const list=m.frames.map(i=>D.frames?.find(f=>f.seq===i)).filter(Boolean);
+   view+=split('Ближайшие состояния',list.map(f=>chip('№ '+f.seq+' · '+f.scenario+' · '+ms(f.t),'frame',f.seq+'|'+x.sink)).join(' '));
+ }
+ const show=(states,k)=>{const t=states?.[k];return !t?sub('—'):t[0]===t[1]?mono(t[0]):pill(t.join(' → '),other.includes(k)?'alert':'plain')};
+ view+=table(['Сигнал','В модели',...(q.target?['Цель опыта']:[])],[x.source,x.sink,...x.context].map(k=>
+   tr([mono(k),show(m?.levels,k),...(q.target?[show(q.target,k)]:[])],'showFn',k)));
+ if(m)view+=sub('Других изменившихся входов · '+m.count);
+ return view
+}
+async function joinDetail(i){
+ const x=D.joins[i],pair=Array.isArray(x.witness)?x.witness:[];
+ let proof='';
+ if(x.intervention){
+   const z=x.intervention;
+   proof=split('Две истории одного события',chip(z.case,'quickCase',z.case)+
+     format({'Сдвинут вход':z.input,'Было':ms(z.at_ms),'Стало':ms(z.shifted_ms),'Изменился источник':ms(z.source_at),'Изменился получатель':ms(z.observed_at)})+
+     table(['Сигнал','Исходный','Сдвиг'],Object.entries(z.state).map(([n,v])=>tr([mono(n),val(v[0]),val(v[1])])) )+
+     note(z.scope)+(z.original_check?note('При сдвиге изменился ответ в '+ms(z.original_check.t)+' · '+z.original_check.expr,true):''))
+ }else if(pair.length){
+  await dataStage('frames','frame_signals');
+  const f=pair.map(k=>D.frames.find(q=>q.seq===k)).filter(Boolean);
+  if(f.length===pair.length){
+   const bits=f.map(codeState);
+   proof=split('Наблюдаемые кадры',f.map(r=>chip(r.scenario+' · '+ms(r.t),'quickCase',r.scenario)).join('')+
+     table(['Функция',...f.map(q=>'№ '+q.seq)],[x.source,x.sink,...x.context].map(k=>tr([mono(k),...bits.map(b=>mono(b[k]))]))))
+  }
+ }
+ if(!proof&&x.isolation)proof=await isolationDetail(x);
+ side(x.source+' → '+x.sink,note(reasonName[x.status]||x.status,!x.demonstrated)+linksFor([x.source,x.sink])+proof+
+  split('Наблюдения по уровням',table(['Вход ∖ выход','0','1'],[tr(['0',num(x.observed[0]),num(x.observed[1])]),tr(['1',num(x.observed[2]),num(x.observed[3])])]))+
+  (!proof?split('Остальные входы',linksFor(x.context)):'')+raw(x,'Условия и свидетельство'))
+}
+function failureBoard(){
+ const p=sel.ownership,report=D.failure_coverage||{},list=D.failure_cases||[],all=D.shared_owners||[],byPart=dict(list,'part');
+ const bar=choices([['common','Общие аппараты'],['loss','Потеря функций'],['inputs','Контакты входов'],
+  ...(hasSection('group_usage')?[['cascade','Повторители']]:[]),
+  ...(D.mountings?.length?[['mount','Место на рейке']]:[]),
+  ...(D.operator_assemblies?.length?[['controls','Органы управления'],['components','Состав']]:[])]);
+ if(p==='cascade')return operatorCascade(bar);
+ if(p==='mount')return mountingBoard(bar);
+ if(['controls','components'].includes(p))return operatorBoard(p,bar);
+ setbar(bar+spacer+inp('Аппарат, цепь, сигнал'));
+ if(p==='inputs'){
+  const inputs=D.input_demand||[];
+  return sheet(stats([['Входов',inputs.length],['Нужно более одной группы',inputs.filter(q=>q.groups>1).length],['Неизвестная ёмкость',inputs.filter(q=>q.fits==null).length]])+
+   page(inputs.filter(x=>match(x)),['Вход','Назначение','Нужны группы','З','Р','Перекл.','Достаточно'],x=>tr([mono(x.signal),str(x.title),val(x.groups),val(x.demand.no||0),val(x.demand.nc||0),val(x.demand.changeover??x.demand.co??0),test(x.fits)],'capacity',x.signal)),'Одна перекидная группа имеет общий вывод. Её плечи нельзя назначить двум независимым цепям.')
+ }
+ const items=all.filter(x=>(p==='common'||byPart[x.part]?.lost)&&match([x.part,x.outputs,x.signal,byPart[x.part]?.case]));
+ sheet(stats([['Общих аппаратов',report.common],['Опытов',report.simulated],['С потерями',report.with_loss],['Без опыта',report.remaining],
+   ...(report.unchanged!=null?[['Ответ с задержкой',report.attempted_by_reason?.delayed||0],['Без различий',report.unchanged]]:[])])+
+  page(items,['Аппарат','Управление','Зависимые ветви','Опыт','Отказ, мс','Следствие'],x=>{
+   const q=byPart[x.part];return tr([mono(x.part),mono(x.signal),str(x.outputs.join(' · ')),mono(q?.case),num(q?.at_ms),!q?pill('Нет опыта','alert'):q.lost?pill('Потеряно '+q.lost,'bad'):q.first?pill('Состояние изменилось','alert'):pill('Без различий')],'faultInfo',x.part)
+  })+note(report.scope),'Один опыт на аппарат. Отсутствие различий в выбранном эпизоде не подтверждает устойчивость во всех режимах.')
+}
+function faultInfo(k){
+ const x=D.shared_owners.find(v=>v.part===k),q=D.failure_cases.find(v=>v.part===k);
+ const changes=Object.entries(q?.first?.changes||{});
+ let s=heading(x.signal,3)+linksFor(x.outputs);
+ if(q){
+  if(q.selection){
+   const a=q.selection;
+   const cause={same_instant:'Одновременный переход',delayed:'Реакция позже команды',
+      stable_checked:'Проверка удержания',movement_only:'Перемещение без наблюдаемого ответа'};
+   s+=split('Выбор эпизода',format({'Основание':cause[a.reason]||a.reason,
+     'Положение в исходном опыте':a.before+' → '+a.after,
+     'Первый переход выхода':a.first_target_ms==null?'—':ms(a.first_target_ms),
+     'Изменились в исходном опыте':a.observed.join(' · ')||'—','Есть критерий':a.checked.join(' · ')||'—'}));
+  }
+  s+=split('Удержание контактов',chip(q.case,'quickCase',q.case)+format({'С момента':ms(q.at_ms),'Первое изменение':ms(q.first?.t),'Потеряно условий':q.lost}));
+  if(changes.length)s+=table(['Функция','Норма','Отказ'],changes.map(([n,v])=>tr([mono(n),val(v[0]),val(v[1])],'showFn',n)));
+  s+=rows('Не выполнено',q.failed,y=>div(sub(ms(y.t))+div(mono(word(y.expr)),'cond'),'evrow'))+raw(q,'Сценарий отказа')
+ }else s+=note('Для этого общего аппарата подтверждённого опыта ещё нет.',true);
+ side(k,s+split('Основания',references(x.refs))+raw(x,'Принадлежность'))
+}
+function evidenceAction(t,k){
+ if(t==='memPoint'){memoryDetail(+k);return true}
+ if(t==='memPath'){openMemory(k);return true}
+ if(t==='memContact'){showOccurrence(k);return true}
+ if(t==='memReturn'){backToOccurrence();return true}
+ if(t==='cutDetail'){showCut(k);return true}
+ if(t==='acDetail'){acDetail(k);return true}
+ if(t==='acMode'){opts.acCase=k;hide();jump('balance','phase');return true}
+ if(t==='showColumn'){showColumn(k);return true}
+ if(t==='equalInputs'){showEqual(+k);return true}
+ if(t==='scopeSpan'){opts.span=k;render();return true}
+ if(t==='portEvent'){portEventInfo(+k);return true}
+ if(t==='inspectTrigger'){openTrigger(k).catch(fault);return true}
+ if(t==='atTime'){plotEvent(k);return true}
+ if(t==='timerSet'){timerSetInfo(+k);return true}
+ if(t==='triggerInfo'){triggerInfo(k);return true}
+ if(t==='edgeGuard'){edgeGuard(+k);return true}
+ if(t==='fitDevices'){fitDevices(+k);return true}
+ if(t==='studyDetail'){trialDetail(k);return true}
+ if(t==='studyTest'){studyTest(k);return true}
+ if(t==='studyOpen'){switchTrial(k);return true}
+ if(diagnosticsAction(t,k))return true;
+ switch(t){
+  case 'operatorDetail':operatorDetail(k);break;
+  case 'mountPick':opts.mount=k;hide();jump('ownership','mount');break;
+  case 'mountDetail':mountDetail(k);break;
+  case 'chooseOperator':opts.op=k;hide();jump('ownership','controls');break;
+  case 'chooseCascade':opts.op=k;hide();jump('ownership','cascade');break;
+  case 'cascadeDetail':cascadeDetail(k);break;
+  case 'focusGrade':opts.grade=k;hide();render();break;
+  case 'scopeFilter':opts.scopeFilter=k;opts.coverageArea='all';pg=0;hide();render();break;
+  case 'historyProof':openPast(k).catch(fault);break;
+  case 'views':allBoards();break;
+  case 'named':showContract(k);break;
+  case 'openCriterion':opts.criterionLink={mode:'tests',key:k};hide();jump('catalogue','tests');break;
+  case 'modInfo':{
+    const m=M.modules.find(x=>x.id===k);side(k,heading(m.title,3)+
+       (existsTab('progress')?btn('Все функции','filterModule',k):'')+split('Условия',references(m.applies))+raw(m,'Состав'));break}
+  case 'searchFn':opts.target=k;opts.limb=null;opts.twig=0;hide();jump('branch','plot');break;
+  case 'joinFn':opts.joinPick=k;hide();jump('joins','all');break;
+  case 'timeFn':opts.timerFilter=k;hide();jump('schedule','windows');break;
+  case 'filterModule':opts.focusModule=k;jump('progress','all');break;
+  case 'limb':{
+    const q=D.search_tree.find(x=>x.id===k);opts.limb=k;opts.twig=0;
+    if(!q.targets.includes(opts.target))opts.target=q.targets[0]||'';
+    hide();jump('branch','plot');break}
+  case 'twig':opts.twig=+k;hide();render();break;
+  case 'branchInfo':branchInfo(+k);break;
+  case 'branchRoot':side(k,raw(M.settings,'Приоритеты'));break;
+  case 'delay':case 'trial':displayTrial(k);break;
+  case 'timerInfo':{
+    const q=D.command_limits.find(z=>z.signal===k);
+    side(k,heading(q.article||q.device,3)+format({'Мин.':ms(q.low),'Номинал':ms(q.nominal),'Макс.':ms(q.high),'Допуск':ms(q.tolerance),'Дополнительный разброс':ms(q.additional)})+btn('События','timeFn',k)+btn('Выбор','searchFn',k)+split('Основания',references(q.refs))+raw(q,'Исходные величины'));break}
+  case 'eventWindow':{
+    const q=D.command_windows[k];side(q.signal,chip(q.case,'quickCase',q.case)+note(windowName[q.status]||q.status)+format({'Начало':ms(q.begin),'Конец':ms(q.end),'Допустимо':ms(q.low)+' … '+ms(q.high),'Получено':ms(q.ms),'Запас':ms(q.margin)})+btn('К функции','centerFn',q.signal)+raw(q));break}
+  case 'scenarioPeak':{const where=cycle;showPeak(k,where).catch(fault);break}
+  case 'pair':joinDetail(k).catch(fault);break;
+  case 'faultInfo':faultInfo(k);break;
+  case 'capacity':{
+   const v=D.input_demand.find(q=>q.signal===k);
+    side(k,heading(v.title,3)+format({'Требуется групп':v.groups,'Достаточность':v.fits==null?'Не проверена':v.fits?'Хватает в модели':'Не хватает',
+         'Исполнение':v.verified?'Подтверждено по источнику':v.inferred?'Выбрано по роли · проверить':'Требует подтверждения','Карточка':v.mechanism||'—'})+
+        rows('Назначения',v.uses,q=>div(mono(q.owner)+' · '+esc(q.kind)+'<br>'+linksFor(q.targets),'evrow'))+references(v.refs)+raw(v,'Все группы'));break}
+  case 'function':if(!fn[k]||!D.circuits||!D.frames||!D.wire_contacts){showFunction(k);break}return false;
+  default:return false
+ }
+ return true
+}
+async function openPast(k){
+ await dataStage('preflight');
+ const pair=D.preflight.memory.find(x=>x.signal===k);
+ if(!pair)return;
+ side(k,note(pair.scope)+table(['Сценарий','Момент','Требуется'],[pair.first,pair.second].map(s=>tr([mono(s.case),ms(s.t),mono(+s.required)],'quickCase',s.case)))+
+       [pair.first,pair.second].map(s=>split(s.case+' · '+ms(s.t),div(mono(s.expected.join(' ∧ ')),'formula')+references(s.refs))).join('')+
+       raw(pair.inputs_high,'Активные входы в обоих случаях')+btn('Назад к функции','showFn',k))
+}

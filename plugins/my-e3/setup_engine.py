@@ -59,6 +59,10 @@ def check():
     from scipy.optimize import milp, Bounds, LinearConstraint
     import simpy
     import z3
+    from openpyxl import load_workbook
+    from openpyxl.xml import DEFUSEDXML
+    if not DEFUSEDXML:
+        raise SystemExit('Для чтения книг включите defusedxml в openpyxl')
     res = milp([1.,1.], integrality=[1,1], bounds=Bounds(0,1),
                constraints=LinearConstraint([1.,1.],2,2))
     solver = z3.Solver()

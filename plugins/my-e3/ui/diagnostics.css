@@ -1,0 +1,58 @@
+.resultGrid{display:grid;gap:8px 16px;grid-template-columns:repeat(auto-fit,minmax(min(335px,100%),1fr));margin:4px 0}
+.gradeBar{display:flex;flex-wrap:wrap;gap:8px;padding:6px 0 16px;align-items:baseline}
+.resultGrid button.resultCell{display:grid;grid-template-columns:max-content minmax(0,1fr) auto 20px;align-items:center;gap:8px;text-align:left;min-height:37px;overflow:hidden;white-space:nowrap;background:var(--surface);border:1px solid var(--edge);border-left:3px solid var(--tone);padding:6px 9px;color:var(--ink);width:100%}
+.resultGrid .resultCell:hover,.resultGrid .resultCell:focus-visible{background:var(--soft);border-color:var(--accent)}
+.resultCell>span:nth-child(2){overflow:hidden;text-overflow:ellipsis}
+.resultCell>b,.resultCell .mono{color:var(--tone)}
+.resultCell small{text-align:right}
+.resultCell.wrong,.gradeBar button.wrong{--tone:var(--danger)}
+.resultCell.right,.gradeBar button.right{--tone:var(--safe)}
+.resultCell.open,.gradeBar button.open{--tone:var(--hot)}
+.resultCell.absent,.resultCell.past{--tone:var(--muted)}
+.gradeBar button:not(.on){color:var(--tone,var(--ink))}
+.checkTotal{margin-top:14px}
+.availability{max-height:calc(100dvh - 225px)}
+.availability th:not(:first-child),.availability td:not(:first-child){text-align:center;padding:3px 5px;min-width:57px}
+.availability td:first-child,.availability th:first-child{position:sticky;left:0;white-space:nowrap}
+.availability td:first-child{background:var(--surface);z-index:1;padding:1px 9px}
+.availability th:first-child{z-index:3}
+.availability td:first-child button{min-width:0;text-align:left}
+.availability td{padding:2px 9px}
+.availability th:first-child{min-width:88px;white-space:nowrap}
+.availability td:first-child small{margin-left:5px}
+.availability td:not(:first-child) .mono{white-space:nowrap}
+.availability thead tr th:not(:first-child){padding:5px 4px}
+.availability tbody td:not(:first-child){padding:2px 3px}
+.availability tbody tr:hover td{background:var(--soft)}
+.availability tbody td button.cell{min-height:24px}
+.wide table td .mono{word-break:normal}
+aside .wide table td .mono{overflow-wrap:normal;white-space:nowrap}
+.availability td button.cell{width:100%;padding:3px 6px;height:auto;min-height:26px;font:600 13px var(--mono);border:1px solid transparent}
+.availability td button.cell:hover{border-color:var(--accent);color:var(--accent);background:var(--surface)}
+.availability .absent{background:var(--bg);color:var(--muted)}
+.availability .same{background:var(--head);color:var(--muted)}
+.track{border-left:2px solid var(--accent);padding:2px 6px;margin:4px 0 7px}
+.track .mono{font-size:12px;overflow-wrap:anywhere;white-space:normal}
+.track em{color:var(--muted);font-style:normal}
+.feedTrace{line-height:1.7;margin:5px 0;font-size:12px}
+.feedTrace b{color:var(--accent)}
+#sl_supplyProfile,#sl_rail{max-width:245px}
+.areaGrid button[class*=chip]{white-space:normal;text-align:left;height:auto}
+.areaGrid td:first-child{min-width:100px;white-space:nowrap}
+.measureCard{margin:8px 0;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.gradeMatrix td .pairCell{width:100%;border:1px solid var(--edge);padding:2px 9px;font:600 13px var(--mono);height:26px;color:var(--accent);background:var(--soft)}
+.gradeMatrix td .pairCell.bad{border-color:var(--danger);color:var(--danger);background:var(--fail)}
+.gradeMatrix td .pairCell:hover{border-color:var(--accent);background:var(--surface)}
+.gradeMatrix td:nth-child(n+4){text-align:center;min-width:87px;padding:3px 6px}
+.gradeMatrix td:nth-child(2){max-width:320px;white-space:normal}
+.gradeRoute{line-height:1.85;font:13px/1.85 var(--mono);overflow-wrap:anywhere}
+.gradeRoute .chosen{color:var(--accent);background:var(--soft);padding:2px 4px}
+.curvePlot{width:100%;min-height:135px}
+.curvePlot .guide{stroke:var(--edge)}
+.curvePlot .bandLine,.curvePlot .bandGap{stroke-width:2.2;fill:none}
+.curvePlot .up{stroke:var(--accent)}
+.curvePlot .down{stroke:var(--hot)}
+.curvePlot .bandGap{stroke:var(--ink);stroke-dasharray:3 2}
+.curveUp{color:var(--accent)}.curveDown{color:var(--hot)}
+svg .cascade .tech,svg .cascade .zone{font-size:15px}
+svg .cascade .small,svg .cascade .caption{font-size:14px}

@@ -17,19 +17,36 @@ class Runtime:
     def __init__(self,m,ctrl,physical=True):
         self.m=m;self.c=ctrl;self.physical=physical
         self.inputs=samples(m);self.state={};self.hist={};self.wakes=set();self.now=-1
-        self.paths=defaultdict(list);self.rows={q['signal']:q for q in ctrl['receivers']}
-        for q in ctrl['contacts']: self.paths[(q['output'],q['branch'])].append(q)
-        self.rules={k:body(k,dict(q,expr=q.get('intent',q['expr']))) for k,q in m['logic'].items()}
+        template=ctrl.get('_runtime_template')
+        if template is None or template[0] is not m:
+            paths=defaultdict(list)
+            for q in ctrl['contacts']:paths[(q['output'],q['branch'])].append(q)
+            rules={k:body(k,dict(q,expr=q.get('intent',q['expr']))) for k,q in m['logic'].items()}
+            from .panel_cells import pulse_spec
+            template=(m,paths,{q['signal']:q for q in ctrl['receivers']},rules,
+                      {k for k,q in m['logic'].items()if pulse_spec(m,q)})
+            ctrl['_runtime_template']=template
+        _,self.paths,self.rows,self.rules,self.pulse_targets=template
         self.context={}
         self.watch=ctrl.get('_watch')if physical else None
         self.compiled=ctrl.get('_compiled')if physical else None
+        self.timer_reads=ctrl.get('_timer_reads')
     def sample(self,t,update):
         ensure(t>=self.now,'Время убывает')
         ensure(set(update)<=set(self.inputs),'Только входные сигналы разрешены в эксперименте')
+        hook=self.c.get('_experiment') if self.physical else None
+        if hook is not None:
+            hook(t,self.context,self.compiled)
+        incremental=self.compiled is not None and hook is None and bool(self.context) and not (self.compiled.positions or self.compiled.drivers)
+        prev=self.context
         self.inputs.update(update);self.wakes=set()
         c=self.inputs.copy()
+        dirty={n for n,v in c.items()if prev.get(n,False)!=v} if incremental else None
         for k in self.m['order']:
-            q=self.m['logic'][k];a=self.rows[k];s=q.get('behavior','comb')
+            q=self.m['logic'][k];a=self.rows[k] if self.physical else None;s=q.get('behavior','comb')
+            if incremental and s in ('comb','threshold') and k in self.compiled.rows and self.compiled.depends[k].isdisjoint(dirty):
+                c[k]=prev[k]
+                continue
             if self.compiled is not None and k in self.compiled.rows:
                 seton=self.compiled.conduct(k,'SET',c)
                 clear=self.compiled.conduct(k,'RESET',c)if 'reset'in q else False
@@ -41,16 +58,24 @@ class Runtime:
                 clear='reset'in q and val(q['reset'],c)
             powered='supply'not in q or c[q['supply']]
             on=bool(seton)
+            # Record in the network AND in the independent intent runtime.
+            # No timed state can exist before its first demand. Record even a
+            # demand cancelled by a lack of power, not just a successful edge.
+            if self.timer_reads is not None and s not in ('comb','threshold') and on:
+                self.timer_reads.add(k)
             if self.compiled is not None and k in self.compiled.cells:
                 from .panel_cells import actuate
                 cell=self.compiled.cells[k]
+                if k in self.c.get('_hardware_time',{}):
+                    cell=dict(cell,ms=self.c['_hardware_time'][k])
                 raw=(self.compiled.conduct(k,'TRIGGER',c) if cell['raw']!=cell['start'] else seton) if cell['edge'] else False
                 kept=self.hist.setdefault(k,{})
-                on,next_time=actuate(cell,kept,t,powered,seton,clear,raw,getattr(self,'pulse_error',0))
+                offset=getattr(self,'pulse_error',0) if k in self.pulse_targets else 0
+                on,next_time=actuate(cell,kept,t,powered,seton,clear,raw,offset)
                 if next_time is not None and next_time>t:self.wakes.add(next_time)
             elif s not in ('comb','threshold'):
                 mem=self.hist.setdefault(k,dict(last=True,on=False,since=None,until=None))
-                raw=val(q['expr'],c)
+                raw=val(q['expr'] if self.physical else q.get('intent',q['expr']),c)
                 edge=raw and not mem['last']
                 mem['last']=raw or not powered
                 if clear or not powered:
@@ -60,7 +85,10 @@ class Runtime:
                     if seton and (s=='latch' or edge):
                         mem.update(on=True,since=t)
                         width=q.get('release_ms',1 if s=='edge'else None)
-                        if width:mem['until']=t+width+(getattr(self,'pulse_error',0) if width==250 else 0)
+                        if width:
+                            duration=width+(getattr(self,'pulse_error',0) if k in self.pulse_targets else 0)
+                            ensure(duration>0,'Неверная длительность команды '+k)
+                            mem['until']=t+duration
                 elif s in ('ton','qualify','watchdog'):
                     if not seton:mem.update(on=False,since=None,until=None)
                     else:
@@ -76,16 +104,20 @@ class Runtime:
                 if mem['until']!=None and mem['until']>t:self.wakes.add(mem['until'])
                 on=mem['on']
             c[k]=bool(on)
-        changed={k:int(c[k])for k in sorted(c) if c[k]!=self.context.get(k,False)}
+            if incremental and c[k]!=prev[k]:dirty.add(k)
+        # The reference interpreter above intentionally executes every rule.
+        changed={k:int(c[k])for k in sorted(dirty)} if incremental else {k:int(v) for k,v in c.items() if v!=prev.get(k,False)}
         self.context=c
-        if self.watch is not None:self.watch.save(t,c)
+        if self.watch is not None:self.watch.save(t,c,getattr(self,'pulse_error',0))
         self.now=t
         return changed
 
 def simulate(m,ctrl,case,extra=()):
     validate_sequence(case)
     if '_watch'in ctrl:ctrl['_watch'].label=case['id']
-    scheduled={s['t']:s['set']for s in case['steps']}
+    from .panel_events import prepare
+    scheduled,analog=prepare(m,case['steps'])
+    uncertain=[a for a in analog if a['uncertain']]
     wanted=defaultdict(list)
     intervals=[]
     for check in case['expect']:
@@ -93,7 +125,14 @@ def simulate(m,ctrl,case,extra=()):
             intervals.append(check);wanted[check['t']];wanted[check['until']]
         else:wanted[check['t']].append(check['expr'])
     ensure(wanted,'Для испытания требуется независимый критерий')
-    probes={0,*scheduled,*wanted};finish=max(*probes,case.get('duration',0))
+    from .panel_loop import Loop
+    loop=Loop(m,ctrl,case) if 'field'in case else None
+    probes={0,*scheduled,*wanted}
+    if loop:probes.update(loop.schedule)
+    finish=max(*probes,case.get('duration',0))
+    for moment in ctrl.get('_probes',()):
+        ensure(0<=moment<=finish,'Диагностика вне исходного сценария')
+        probes.add(moment)
     recorded=[];mistakes=[];checks=[];seen=set();effects=[];tested=set(extra)
     ia=Runtime(m,ctrl);ib=Runtime(m,ctrl,False)
     env=simpy.Environment()
@@ -102,11 +141,22 @@ def simulate(m,ctrl,case,extra=()):
             t=min(probes);probes.remove(t)
             yield env.timeout(t-env.now)
             phase=scheduled.get(t,{})
-            da=ia.sample(t,phase);db=ib.sample(t,phase)
-            if da!=db:
-                for k in sorted(da.keys()|db.keys()):
-                    if ia.context[k]!=ib.context[k]:
-                        mistakes.append(dict(t=t,signal=k,contacts=ia.context[k],intent=ib.context[k]))
+            if loop:phase={**phase,**loop.field(t)}
+            before=ia.context
+            # An external stop at the mechanical deadline wins. All simultaneous
+            # motions then commit together. Only a changed indication causes a second sample.
+            for sweep in range(2 if loop else 1):
+                da=ia.sample(t,phase);db=ib.sample(t,phase)
+                if da!=db:
+                    for k in sorted(da.keys()|db.keys()):
+                        if ia.context[k]!=ib.context[k]:
+                            mistakes.append(dict(t=t,signal=k,contacts=ia.context[k],intent=ib.context[k]))
+                if not loop or not loop.update(t,ia.context):break
+                ensure(sweep==0,'Нулевая длительность второго движения')
+                phase=loop.measure(t)
+            if loop:
+                probes.update(x for x in loop.wakes()if t<x<=finish)
+                da={k:int(v)for k,v in ia.context.items() if v!=before.get(k,False)}
             for k in ia.wakes|ib.wakes:
                 if t<k<=finish:probes.add(k)
             if da or t==0 or t in wanted:
@@ -125,10 +175,14 @@ def simulate(m,ctrl,case,extra=()):
     env.process(run());env.run()
     bad=[x for x in checks if not x['passed']]
     return dict(id=case['id'],title=case['title'],refs=case['refs'],duration=finish,trace=recorded,
+         **(dict(plant_events=loop.records,pending=loop.pending)if loop else {}),
+         analog=analog,uncertain=uncertain,observed=not uncertain or bool(bad or mistakes),
          checked=sorted(tested),switched=sorted(seen),events=effects,checks=checks,errors=bad+mistakes[:5],
-         equivalents=not mistakes,passed=bool(checks and not bad and not mistakes),boundary=case.get('objective','Стимулы на входах, контакты и фактические команды модели'))
-def run_all(m,ctrl):
-    records=[simulate(m,ctrl,x)for name,x in sorted(m['scenarios'].items())]
+         equivalents=not mistakes,passed=bool(checks and not bad and not mistakes and not uncertain),boundary=case.get('objective','Стимулы на входах, контакты и фактические команды модели'))
+def run_all(m,ctrl,run=None):
+    from .panel_jobs import evaluate_batch
+    records=evaluate_batch(run,'scenario',m,ctrl,
+                           [(name,x,x) for name,x in sorted(m['scenarios'].items())],lambda x:simulate(m,ctrl,x))
     states=[];timing=[]
     for n,r in enumerate(records):
         for item in r['checks']:
@@ -142,4 +196,6 @@ def run_all(m,ctrl):
                 timing.append(dict(scenario=r['id'],signal=f,begin=start,end=item['t'],ms=item['t']-start,held=False))
         for f,t in active.items():
             timing.append(dict(scenario=r['id'],signal=f,begin=t,end=None,ms=r['duration']-t,held=True))
-    return dict(scenarios=records,states=states,times=timing)
+    return dict(scenarios=records,states=states,times=timing,
+                plant_events=[dict(case=q['id'],**row)for q in records for row in q.get('plant_events',())],
+                measurements=[dict(case=q['id'],**m) for q in records for m in q['analog']])

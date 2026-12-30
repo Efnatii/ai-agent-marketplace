@@ -1,11 +1,12 @@
 
 """Relay compilation. Typed series/parallel synthesis and allocation are separate from the independent conductive proof."""
 from __future__ import annotations
-from collections import defaultdict, Counter
+from collections import defaultdict, Counter, deque
 from itertools import product
 from functools import lru_cache
 import z3
 import networkx as nx
+import numpy as np
 from . import formula as F, formal, library
 from .common import ensure,digest
 from .panel_power import pool,specs
@@ -44,6 +45,7 @@ def optimize(n,cond,opt):
     names=sorted(F.names(raw)|F.names(parse(cond.get('intent',cond['expr']))))
     env={k:z3.Bool(k)for k in names}
     expected=body(n,dict(cond,expr=cond.get('intent',cond['expr'])))
+    from .panel_search import expression
     seen=set();rows=[];valid=[]
     for passname,t in options[:opt['budget']]:
         key=digest(t)
@@ -52,7 +54,7 @@ def optimize(n,cond,opt):
         ok,ex=query(formal.expr(t,env)!=formal.expr(expected,env),env)
         score=width(t)
         rec=dict(function=n,step=passname,digest=key,contacts=score[0],max_series=score[1],splits=score[2],
-                 eligible=ok=='unsat',counterexample=ex,solver=ok,chosen=False)
+                 eligible=ok=='unsat',counterexample=ex,solver=ok,chosen=False,expression=expression(t))
         if rec['eligible']:
             order=opt['objectives']
             minimize_delay='delay'in order and ('count'not in order or order.index('delay')<order.index('count'))
@@ -84,9 +86,59 @@ def traverses(closed,origin,end):
         seen=tmp
 def closed(q,x):
     return [(e['left'],e['right'])for e in q if bool(x[e['drive']])==(e['kind']=='no')]
+def parallel_truth(n,branch,names,items,start,end,expected):
+    """All local assignments in lexicographic order. No series/parallel assumption on the wires."""
+    size=1<<len(names)
+    order=np.arange(size,dtype=np.uint32)
+    inputs={key:(order & (1<<(len(names)-i-1)))!=0 for i,key in enumerate(names)}
+    def evaluate(tree):
+        if isinstance(tree,str):return inputs[tree]
+        if tree[0]=='!':return ~evaluate(tree[1])
+        result=evaluate(tree[1])
+        for child in tree[2:]:
+            term=evaluate(child)
+            result=(result & term) if tree[0]=='&' else (result | term)
+        return result
+    want=evaluate(expected)
+    neighbours=defaultdict(list)
+    enables={}
+    for edge in items:
+        a,b,key,kind=(edge[f] for f in ('left','right','drive','kind'))
+        if (key,kind) not in enables:
+            enables[key,kind]=inputs[key] if kind=='no' else ~inputs[key]
+        mask=enables[key,kind]
+        neighbours[a].append((b,mask))
+        neighbours[b].append((a,mask))
+    # Propagate the source in both directions, including converging paths and feedback.
+    live=defaultdict(lambda:np.zeros(size,dtype=bool))
+    live[start][:]=True
+    queue=deque([start])
+    waiting={start}
+    while queue:
+        a=queue.popleft()
+        waiting.discard(a)
+        for b,mask in neighbours[a]:
+            extra=live[a] & mask & ~live[b]
+            if extra.any():
+                live[b]|=extra
+                if b not in waiting:
+                    waiting.add(b)
+                    queue.append(b)
+    got=live[end]
+    errors=want!=got
+    bad=int(np.count_nonzero(errors))
+    sample=None
+    if bad:
+        i=int(np.argmax(errors))
+        sample=dict(inputs={k:bool(v[i]) for k,v in inputs.items()},expected=bool(want[i]),actual=bool(got[i]))
+    return dict(name=n,branch=branch,inputs=names,rows=size,active=int(np.count_nonzero(got)),failed=bad,
+                counterexample=sample,bitmap=np.where(got,np.uint8(1),np.uint8(0)).tobytes().hex(),passed=not bad)
+
 def exhaustive(n,branch,items,start,end,expected):
     names=sorted(F.names(expected)|{e['drive']for e in items})
-    ensure(len(names)<=14,'Разделите перегруженную независимыми условиями функцию '+n)
+    ensure(len(names)<=18,'Для '+n+' нужна таблица более 262144 локальных состояний. Выделите общее условие.')
+    if len(names)>8:
+        return parallel_truth(n,branch,names,items,start,end,expected)
     count=0;on=0;bad=0;sample=None;bitmap=bytearray()
     for vals in product((False,True),repeat=len(names)):
         ctx=dict(zip(names,vals));want=F.ref(expected,ctx)
@@ -112,7 +164,11 @@ def alloc_stock():
                    maximum=vals['umax'],basis='карточка кандидата · паспортное подтверждение и динамика открыты'))
     return stock
 def allocate(model,points,owners):
-    opt=model['settings'];catalog=alloc_stock()
+    from .panel_hardware import inventory
+    from .panel_choices import reasons,rank,measure
+    from .panel_search import for_functions
+    stock=inventory(model['settings'],model)
+    catalog=list(stock.values())
     uses=defaultdict(list);setup=[];decision=[]
     for r in points:uses[r['drive']].append(r)
     for name,all_rows in sorted(uses.items()):
@@ -131,20 +187,17 @@ def allocate(model,points,owners):
                 volts=VOLTAGES[v];isolator=True
             # Contact state and manufacturer logical pin labels are assigned once per physical group.
             choices=[]
+            opt,_=for_functions(model,name,*(r['output'] for r in rows))
+            roles={model['logic'][r['output']]['role']for r in rows}
             for cand in catalog:
-                if opt['catalog'] and cand['code'] not in opt['catalog']:continue
-                if volts==24 and cand['voltage']!=24:continue
-                if volts in (220,240)and not (cand.get('minimum',1e6)<=volts<=cand.get('maximum',-1)):continue
+                if reasons(cand,volts,roles,opt,None):continue
                 if volts not in (24,220,240):continue
                 if not all(g[1]and g[2] for g in cand['groups']):continue
-                if cand.get('minimum',0)>volts or cand.get('maximum',1000)<volts:continue
                 size=len(cand['groups'])
                 qty=-(-len(rows)//size)
-                use=qty*cand['ma'];wd=None if cand['mm']==None else qty*cand['mm']
-                scores={'count':qty,'power':use,'width':wd if wd else 1e5,'cost':0,'delay':cand['make']or 1e4,'verified':int(wd is None),'isolation':0}
-                score=tuple(scores[k]for k in opt['objectives'])
+                score=rank(measure([cand['code']]*qty,stock,opt),opt['objectives'])
                 choices.append((score,cand['code'],cand,qty))
-            choice=min(choices,key=lambda a:(a[0],a[1])) if choices else None
+            choice=min(choices,key=lambda a:(a[0],digest([opt['seed'],a[1]]))) if choices else None
             if choice:
                 _,_,c,n=choice;cap=len(c['groups'])
             else:
@@ -167,23 +220,30 @@ def allocate(model,points,owners):
                      mm=c['mm'],make=c['make'],release=c['release'],basis=c['basis'],refs=source['refs']))
     ensure(len(points)==len(set((e['owner'],e['slot'])for e in points)),'Контактная группа использована повторно')
     return setup,decision
-def control(model):
+def control(model,run=None):
+    from .panel_jobs import stage as step
     items=[];loads=[];choices=[];proof=[];count=Counter();trans=[];origins=[]
     for n in model['order']:
-        q=model['logic'][n];t,options,match=optimize(n,q,model['settings'])
+        q=model['logic'][n]
+        from .panel_search import for_functions
+        opt,_=for_functions(model,n)
+        arg={k:opt[k] for k in ('seed','budget','passes','objectives')}
+        t,options,match=step(run,'synthesis',[n,q,arg],lambda:optimize(n,q,opt),n)
         choices.extend(options)
         domain=q['domain']
         positive=rail(q);end='A.'+n
         origin=positive+'.L'
         paths=[];stage(count,n,origin,end,t,paths,'SET')
-        proof.append(exhaustive(n,'set',paths,origin,end,body(n,dict(q,expr=q.get('intent',q['expr'])))))
+        expected=body(n,dict(q,expr=q.get('intent',q['expr'])))
+        proof.append(step(run,'truth',[n,paths,origin,end,expected],lambda:exhaustive(n,'set',paths,origin,end,expected),n))
         items.extend(paths)
         role=q.get('behavior','comb')
-        if role!='comb':
-            trans.append(dict(signal=n,kind=role,timeout=q.get('delay_ms'),reset=q.get('reset'),continuous=True,priority='сброс'))
+        if role not in ('comb','threshold'):
+            trans.append(dict(signal=n,kind=role,timeout=q.get('delay_ms',q.get('release_ms',1 if role=='edge' else None)),reset=q.get('reset'),continuous=True,priority='сброс'))
         if 'reset' in q:
             r=parse(q['reset']);path=[];stage(count,n,origin,'RESET.'+n,F.normalize(r),path,'RESET')
-            items.extend(path);proof.append(exhaustive(n,'reset',path,origin,'RESET.'+n,r))
+            items.extend(path)
+            proof.append(step(run,'truth',[n,path,origin,'RESET.'+n,r],lambda:exhaustive(n,'reset',path,origin,'RESET.'+n,r),n+'.reset'))
         loads.append(dict(signal=n,title=q['title'],role=q['role'],behavior=role,domain=domain,supply=positive,
                     first=origin,left=end,right=positive+'.N',load_ma=q.get('load_ma'),matched=match,
                     target=q.get('target'),strategy=q.get('strategy'),refs=q['refs']))
@@ -205,12 +265,15 @@ def constraints(model,ctrl):
             q=model['logic'][n]
             y=formal.expr(body(n,q),values)
             behavior=q.get('behavior','comb')
-            if behavior in ('latch','hold','edge','watchdog','qualify') or (mode=='instant'and behavior!='comb'):
+            if behavior in ('latch','hold','edge') or (mode=='instant' and behavior not in ('comb','threshold')):
                 state=z3.Bool('HISTORY_'+n);inputs['@'+n]=state
-                if behavior in ('ton','qualify'):y=z3.And(y,state)
+                # A high request cannot prove that a rising front was accepted.
+                # The edge may predate power restoration, or have been consumed.
+                if behavior in ('hold','edge'):
+                    steady_off=mode=='steady' and (behavior=='edge' or q.get('release_ms'))
+                    y=z3.BoolVal(False) if steady_off else state
+                elif behavior in ('ton','qualify','watchdog'):y=z3.And(y,state)
                 elif behavior=='tof':y=z3.Or(y,state)
-                elif behavior=='edge':y=z3.And(y,state)
-                elif behavior=='watchdog':y=z3.And(y,state)
                 else:y=z3.Or(y,state)
                 if q.get('reset'):y=z3.And(y,z3.Not(formal.expr(parse(q['reset']),values)))
                 if q.get('supply'):y=z3.And(y,values[q['supply']])

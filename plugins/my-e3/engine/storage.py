@@ -207,15 +207,41 @@ def _decode(raw):
     return loads(raw)
 
 
-def cache_put(db,key,stage,obj):
+def _encode(obj):
     raw=canonical(obj)
     if len(raw)>8192:
         raw='z:'+base64.b64encode(zlib.compress(raw.encode(),level=3)).decode('ascii')
+    return raw
+
+
+def cache_put(db,key,stage,obj):
+    raw=_encode(obj)
     expected=digest([key,stage,raw])
     db.execute('INSERT OR IGNORE INTO memo VALUES(?,?,?,?)',(key,stage,raw,expected))
     ensure(db.execute('SELECT checksum FROM memo WHERE key=?',(key,)).fetchone()[0]==expected,
            'Ключ совпал при разных результатах этапа '+stage)
     ensure(canonical(cache_get(db,key,stage))==canonical(obj),'Ошибка чтения сохранённых данных')
+
+
+def prepared_memo(key,stage,raw):
+    """Finish compression, size checks and content validation before the write lock."""
+    _decode(raw)
+    return key,stage,raw,digest([key,stage,raw])
+
+
+def save_memo(db,prepared):
+    """A byte-identical record was already decoded outside the transaction."""
+    key,stage,raw,stamp=prepared
+    inserted=db.execute('INSERT OR IGNORE INTO memo VALUES(?,?,?,?)',prepared).rowcount
+    saved=db.execute('SELECT role,value,checksum FROM memo WHERE key=?',(key,)).fetchone()
+    ensure(saved and saved[0]==stage,'Подмена этапа расчёта '+stage)
+    if saved[1]==raw:
+        ensure(saved[2]==stamp,'Повреждён результат '+stage)
+    else:
+        # The same JSON can be compressed differently on other platforms.
+        ensure(not inserted and canonical(cache_get(db,key,stage))==canonical(_decode(raw)),
+               'Ключ совпал при разных результатах этапа '+stage)
+    return not inserted
 
 
 def _identity(rev_stamp,engine,summary,proof,deps):

@@ -25,7 +25,7 @@ def pin(q,kind):
     ensure(it.get('profile')==PROFILE and it.get('kind')==kind,'Недопустимый вид родителя')
     ensure(read(q['name'])[1]['fingerprint']==t['fingerprint'],'Новая редакция родителя требует пересмотра')
     return t,it
-def register(name,source,records,criteria):
+def register(name,source,records,criteria,layout=None):
     fields(source,('file','sha256','edition','sheet','date'),('references',))
     for k in ('file','edition','sheet','date'):string(source[k],280)
     def sig(v):return isinstance(v,str)and len(v)==64 and all(t in '0123456789abcdef'for t in v)
@@ -52,7 +52,12 @@ def register(name,source,records,criteria):
     check=sorted(r['lead'] for r in records if r['lead'] and r['lead'] not in ids)
     ensure(not check,'Отсутствуют ведущие записи '+str(check[:12]))
     intent=dict(profile=PROFILE,kind='registry',source=source,records=records,criteria=criteria)
-    return dict(st.create(name,intent,note='P0 · закреплённый реестр и критерии автора'),count=len(records),criteria=len(criteria))
+    from .panel_source import check as compare_source, source_status
+    if layout is not None or source['file'].casefold().endswith('.xlsx'):
+        ensure(layout,'Для книги нужны header, columns и titles в layout')
+        intent['source_receipt']=compare_source(intent,layout)
+    return dict(st.create(name,intent,note='P0 · закреплённый реестр и критерии автора'),
+                count=len(records),criteria=len(criteria),source=source_status(intent))
 def module(name,register,module):
     import_marker=pin(register,'registry')
     t,r=import_marker
@@ -82,7 +87,7 @@ def assemble(name,parents,settings):
                 modules=[m['id']for m in it['modules']],register=it['register']['fingerprint'])
 def drift(it):
     obs=[]
-    for t in (([it['register']] if 'register' in it else [])+it.get('parents',[])):
+    for t in (([it['register']] if it.get('register') else [])+it.get('parents',[])):
         try:
             _,v=read(t['name'])
             if v!=t:obs.append(dict(project=t['name'],status='changed',pinned=t['revision'],latest=v['revision']))
@@ -95,12 +100,24 @@ def state(name,rev=None):
     ensure(it.get('profile')==PROFILE,'Проект не относится к профилю panel')
     dif=drift(it)
     return row,t,it,dif,digest([t,dif])
-def propose(name,parent,note,impact,logic=None,settings=None,parents=None):
+def propose(name,parent,note,impact,logic=None,settings=None,parents=None,sensors=None):
     from .panel_rules import validate,policy
     _,_,it,dif,expected=state(name,parent)
     check=read(name)[1]
     ensure(parent==check['revision'] and impact==expected,'Перечитайте актуальное влияние')
     string(note,1400)
+    if it.get('embedded'):
+        from .panel_project import record_impact,revise_logic,write
+        ensure(parents is None and (logic or settings or sensors),'Выберите условия функции, входа или политику поиска')
+        new=deepcopy(it)
+        if settings is not None:
+            from .panel_search import configure
+            configure(new,settings)
+        revise_logic(it,new,logic or {},sensors)
+        diff=record_impact(it,new,parent,note)
+        ensure(it['settings']!=new['settings'] or it['modules']!=new['modules'] or it.get('regions')!=new.get('regions'),'Исходные условия не изменились')
+        return write(name,parent,new,note,affected=diff,review=[p['id'] for p in new.get('reviews',[])])
+    ensure(sensors is None,'Входную функцию уточняют в автономном файле')
     if it['kind']=='assembly':
         ensure(logic is None,'Измените формулу в модуле и повторно закрепите родителей')
         new=source_set(parents or [{k:v for k,v in p.items()if k!='uid'}for p in it['parents']],settings or it['settings'])
@@ -109,7 +126,7 @@ def propose(name,parent,note,impact,logic=None,settings=None,parents=None):
         ensure(not dif and type(logic)==dict and logic and settings is None and parents is None,'Правке подлежит только P3 действующего модуля')
         new=deepcopy(it)
         for out,body in logic.items():
-            fields(body,('expr','refs'),('required','reset','delay_ms','release_ms'))
+            fields(body,('expr','refs'),('reset','delay_ms','release_ms'))
             ensure(out in new['module']['logic'],'Добавление выхода требует исходного условия')
             rule=new['module']['logic'][out]
             ensure(set(body['refs'])==set(rule['refs']),'Нельзя отменять основания')
@@ -121,9 +138,36 @@ def inspect(name,rev=None,section='overview',offset=0,limit=20):
     row,t,it,dif,impact=state(name,rev)
     d=dict(t,profile=PROFILE,kind=it['kind'],impact=impact,drift=dif,current=not dif,
            parents=it.get('parents',[]),register=it.get('register'),note=row['note'])
-    if section in ('overview','impact','builds','history'):
+    from .panel_source import source_status
+    if it.get('study'):
+        d['study']=dict(options=[x['id']for x in it['study']['options']],target=it['study']['target'],
+                        max_trials=it['study']['max_trials'],active='BASE')
+    d.update(single_file=bool(it.get('embedded') or it['kind']=='registry'),source_check=source_status(it),
+             pending_decisions=sum(x['state']=='pending' for x in it.get('decisions',[])),
+             pending_review=len(it.get('reviews',[])))
+    def part(items):
+        d.update(total=len(items),items=items[offset:offset+min(200,limit)])
+    if section in ('decisions','reviews','modules','contracts'):
+        a=it.get(section,[])
+        if section=='modules':
+            a=[dict(id=m['id'],title=m['title'],applies=m['applies'],
+                    logic=len(m.get('logic',{})),duties=len(m.get('duties',[]))) for m in a]
+        if section=='reviews':a=a+it.get('review_log',[])
+        part(a)
+    elif section in ('builds','history'):
+        with st.opened(name) as db:
+            table,cols=('build','id,rev,engine,at,identity') if section=='builds' else ('revision','id,parent,note,at,fingerprint')
+            part([dict(r) for r in db.execute('SELECT '+cols+' FROM '+table+' ORDER BY id DESC')])
+    elif section in ('overview','impact'):
         d['modules']=[x['id']for x in it.get('modules',[it['module']] if 'module'in it else [])]
         if it['kind']=='registry':d.update(count=len(it['records']),criteria=len(it['criteria']),sheet=it['source']['sheet'])
+        if it['kind']=='draft':
+            from .panel_rules import join
+            d['unresolved']=join(it,draft=True)['unresolved']
+        if section=='impact':
+            d.update(settings=it.get('settings'),regions=it.get('regions',{}))
+            d.update(frozen=it.get('frozen'),review=[a['id'] for a in it.get('reviews',[])],
+                     decisions=[a['id'] for a in it.get('decisions',[]) if a['state']=='pending'])
         if it['kind']=='assembly':
             try:
                 with st.opened(name) as db:
@@ -142,75 +186,167 @@ def inspect(name,rev=None,section='overview',offset=0,limit=20):
     return d
 def engine_hash():
     from .build import engine_info
-    code=sorted((ROOT/'engine').glob('panel*.py'))
+    # Rendering a signed build is read-only. A palette or toolbar change
+    # cannot alter the calculation and should not invalidate its witnesses.
+    code=sorted(p for p in (ROOT/'engine').glob('panel*.py') if p.name!='panel_view.py')
+    code.extend([ROOT/'engine'/'atlas.py',ROOT/'resources'/'index.json'])
     return digest([engine_info(),[(p.name,sha256(p.read_bytes().replace(b'\r\n',b'\n')).hexdigest())for p in code]])
 def compiled(name,revision=None,build_id=None):
     with st.opened(name) as db:
         st.integrity(db)
         return st.build(db,build_id=build_id,rev=revision,selective=True)
-def compile_project(name,revision=None):
+def confirm_cold_read(snapshot,summary,proof,stages):
+    """Compare the logical JSON of each stage without serializing a lazy Mapping.
+
+    A tuple is a JSON array on disk. Python equality is also too permissive for
+    integers and booleans. Use the original content addresses on both sides.
+    """
+    ensure(digest(snapshot['proof'])==digest(proof) and digest(snapshot['summary'])==digest(summary),
+           'Изменился итог или основание после открытия')
+    stored=snapshot['results']
+    ensure(stored.keys()==stages.keys()==snapshot['deps'].keys(),'Изменился состав этапов после открытия')
+    for key,source in stages.items():
+        expected=snapshot['deps'][key][0]
+        ensure(digest([PROFILE,key,source])==expected and digest([PROFILE,key,stored[key]])==expected,
+               'Изменён результат этапа после открытия '+key)
+def compile_project(name,revision=None,_token=None):
     from .panel_solve import solve
+    from .panel_jobs import Run
     r,t,it,dif,impact=state(name,revision)
     ensure(it['kind']=='assembly','Соберите проект из модулей. Один модуль допустим.')
     ensure(not dif,'Требуется перепроверить зависимости '+str(dif[:2]))
     ensure(t==read(name)[1],'Компиляция возможна для актуальной редакции')
     ver=engine_hash()
-    summary,proof,res=solve(it)
+    run=Run(name,ver,r['id'],_token)
+    prior_build=run.previous(it)
+    def done(b,existing):
+        answer=dict(project=name,revision=t['revision'],build=b['build'],summary=b['summary'],
+                    identity=b['identity'],stages=sorted(k for k in b['results'] if not k.startswith('trial.')),engine=ver,
+                    reused_build=existing,reuse=run.stats())
+        if _token:
+            with st.opened(name,True) as db:
+                st.update(db,_token,dict(phase='finished',outcome=answer),'complete',b['build'])
+        return answer
+    if prior_build and prior_build['revision']==t['revision']:
+        run.hits['complete']=1
+        ensure(read(name)[1]==t and not drift(it) and engine_hash()==ver,'Изменились источники расчёта')
+        return done(prior_build,True)
+    try:
+        summary,proof,res=solve(it,run,prior_build)
+    finally:
+        run.close()
+    run.progress('pack')
+    ready=list(run.prepared())
+    stages=[st.prepared_memo(digest([PROFILE,s,v]),s,st._encode(v))for s,v in res.items()]
     ensure(ver==engine_hash() and not drift(it),'Источники изменены во время компиляции')
+    run.progress('save')
     with st.opened(name,True) as db:
         ensure(st.latest(db)==r['id'] and st.revision(db,r['id'])['fingerprint']==t['fingerprint'],'Редакция изменилась')
+        for item in ready:st.save_memo(db,item)
         deps={}
-        for stage,body in res.items():
-            key=digest([ver,stage,body])
-            prior=st.cache_get(db,key,stage)
-            if prior is None:st.cache_put(db,key,stage,body)
-            else:ensure(prior==body,'Ошибка повторного применения')
-            deps[stage]=[key,prior is not None]
+        for item in stages:
+            key,stage=item[:2]
+            reused=st.save_memo(db,item)
+            deps[stage]=[key,bool(prior_build and reused and stage not in ('contract_results',))]
         num=st.store_build(db,t['revision'],ver,summary,proof,deps)
+    del ready,stages
+    run.progress('reopen')
     b=compiled(name,build_id=num)
-    ensure(b['results']==res and b['proof']==proof,'Результаты изменены после открытия')
-    return dict(project=name,revision=t['revision'],build=num,summary=summary,identity=b['identity'],stages=sorted(res),engine=ver)
-def verify(name,build_id=None):
+    confirm_cold_read(b,summary,proof,res)
+    run.progress('checked')
+    return done(b,False)
+def verify(name,build_id=None,*,expected=None):
     from .panel_solve import solve
+    from .panel_jobs import mark
     b=compiled(name,build_id=build_id)
+    if expected is not None:ensure(b['identity']==expected,'Изменилась проверяемая сборка')
     rev,t,it,dif,_=state(name,b['revision'])
     ver=engine_hash()
     summary,proof,res=solve(it)
+    mark(None,'compare')
     changes=sorted(k for k in sorted(set(res)|set(b['results'])) if k not in res or k not in b['results']or digest(res[k])!=digest(b['results'][k]))
-    replay=not changes and digest(summary)==digest(b['summary']) and digest(proof)==digest(b['proof'])
-    current=read(name)[1]==t and not dif and ver==b['engine']
+    summary_match=digest(summary)==digest(b['summary'])
+    proof_match=digest(proof)==digest(b['proof'])
+    replay=not changes and summary_match and proof_match
+    dif=dif or drift(it)
+    current=read(name)[1]==t and not dif and ver==b['engine']==engine_hash()
     return dict(project=name,revision=t['revision'],build=b['build'],identity=b['identity'],engine=ver,engine_match=ver==b['engine'],
         fresh=True,current=current,drift=dif,replay=replay,stage_diff=changes,stages=len(res),
+        summary_match=summary_match,proof_match=proof_match,
         passed=bool(current and replay and summary.get('passed')),summary=summary,manufacturing=False)
-def panel_read(name,section,build_id=None,offset=0,limit=100,**kwargs):
-    b=compiled(name,build_id=build_id)
+def panel_read(name,section,build_id=None,offset=0,limit=100,field=None,paged=False,variant=None):
+    from .panel_reader import select
+    b=select(dict(name=name,build_id=build_id,variant=variant))
     if section=='proof':x=[dict(record=k,**v)for k,v in b['proof'].items()]
     elif section=='summary':x=b['summary']
     else:
         ensure(section in b['results'],'Разделы '+', '.join(b['results']))
         x=b['results'][section]
-    out=dict(build=b['build'],identity=b['identity'],revision=b['revision'],section=section)
+    out=dict(build=b['build'],identity=b['identity'],revision=b['revision'],section=section,variant=b.get('variant'))
+    if field is not None:
+        ensure(isinstance(x,dict) and field in x,'Выберите существующий ключ раздела')
+        x=x[field]
+        out['field']=field
+    if isinstance(x,dict) and (paged or offset):
+        from .panel_reader import page
+        return page(b,[dict(key=k,value=x[k])for k in sorted(x)],dict(offset=offset,limit=limit),section=section)
     if type(x)==list:return dict(out,total=len(x),items=x[offset:offset+min(limit,1000)])
     return dict(out,data=x)
 def route(key,args):
+    if key in ('panel_explore','panel_adopt'):
+        from .panel_campaign import explore,adopt
+        return (explore if key=='panel_explore' else adopt)(**args)
+    if key in ('panel_source','panel_attest'):
+        from .panel_source import recheck,attest
+        return (recheck if key=='panel_source' else attest)(**args)
+    if key=='panel_preflight':
+        from .panel_preflight import inspect as check_feasibility
+        return check_feasibility(**args)
+    if key=='optimize':
+        from .panel_compare import optimize
+        return optimize(**args)
+    if key in ('network','progress','tree','timing','system','compare','panel_function'):
+        from .panel_reader import browse
+        return browse(key,args)
+    if key=='panel_bind':
+        from .panel_contracts import attach
+        return attach(**args)
+    if key in ('panel_compose','panel_pack','panel_decide'):
+        from .panel_project import compose,pack,decide
+        return {'panel_compose':compose,'panel_pack':pack,'panel_decide':decide}[key](**args)
     if key=='panel_register':return register(**args)
     if key=='panel_module':return module(**args)
     if key=='panel_assemble':return assemble(**args)
     if key=='panel_propose':return propose(**args)
     if key=='panel_read':return panel_read(**args)
+    if key=='panel_fault':
+        from .panel_faults import probe
+        return probe(**args)
+    if key=='panel_shift':
+        from .panel_links import shifted
+        from .panel_rules import join
+        from .panel_reader import select
+        b=select(args)
+        ensure(b['engine']==engine_hash(),'Для эксперимента требуется актуальная версия решателя')
+        result=shifted(join(b['editor']['intent']),b['results'],
+            **{k:v for k,v in args.items() if k not in ('name','build_id','variant')})
+        return dict(result,build=b['build'],identity=b['identity'])
     if key=='panel_test':
         from .panel_solve import test
-        b=compiled(args['name'],build_id=args.get('build_id'))
+        from .panel_reader import select
+        b=select(args)
         ensure(b['engine']==engine_hash(),'Обновлён решатель. Требуется повторная компиляция.')
         return test(dict(b,project=args['name']),args['scenario'])
     if key=='inspect':return inspect(**args)
     if key=='compile':return compile_project(**args)
     if key=='verify':return verify(**args)
     if key=='report':
-        from .panel_view import view
-        b=compiled(args['name'],build_id=args.get('build_id'))
-        return view(args['name'],b)
-    if key in ('network','progress','tree','timing','evidence','system'):
-        section={'network':'network','progress':'summary','tree':'tree','timing':'times','evidence':'proof','system':'states'}[key]
-        return panel_read(args['name'],section,args.get('build_id'),args.get('offset',0),args.get('limit',100))
+        from .panel_view import view,resolve
+        b=resolve(**args)
+        return view(args['name'],b,args.get('references','common'))
+    if key=='evidence':
+        from .panel_trace import evidence
+        from .panel_reader import select
+        b=select(args)
+        return evidence(b,args['req_id'],args.get('offset',0),args.get('limit',20))
     raise ValueError('Прямое изменение схемы не поддерживается. Используйте panel_propose для формальной логики.')

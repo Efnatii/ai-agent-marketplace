@@ -1,0 +1,209 @@
+// Parts of one operator, from the same contact schedule as the simulation.
+const mountMM=x=>x==null?'—':num(x,3)+' мм';
+function lengthBar(x,max){
+ const scale=1000/Math.max(max,0.001);
+ const left=scale*x.devices_mm,extra=scale*x.assemblies_mm;
+ return '<svg role="img" aria-label="'+esc('Длина по известным размерам '+mountMM(x.minimum_mm))+'" class="mountLength" viewBox="0 0 1000 14" preserveAspectRatio="none">'+
+  '<rect width="1000" height="14" fill="var(--head)"/><rect width="'+left+'" height="14" fill="var(--accent)"/>'+
+  '<rect x="'+left+'" width="'+extra+'" height="14" fill="var(--violet)"/></svg>'
+}
+function mountSummary(r){
+ return format({'Реле с катушками':r.assigned,'Учтено ширин':r.known,'По аппаратам':mountMM(r.devices_mm),
+    'С основаниями':mountMM(r.assemblies_mm),'Сумма известных':mountMM(r.minimum_mm),
+    'Без размера':r.unknown.length,'Группы на других аппаратах':r.without_body,'Условных исполнений':r.provisional})+
+    (r.unused?.length?note('Нет такого исполнения · '+r.unused.join(' · '),true):'')+
+    (r.packing?note(r.packing.reason,r.packing.fit!==true):'')+note(r.scope)
+}
+function mountingBoard(bar){
+ const all=D.mountings||[],r=all.find(t=>t.id===opts.mount)||all[0];
+ if(!r){setbar(bar);return sheet(note('Нет назначений аппаратов.'))}
+ setbar(bar+spacer+combo('mount',all.map(t=>[t.id,t.title]),r.id,'Условия размещения'));
+ const max=Math.max(...all.map(t=>t.minimum_mm));
+ const comparison=all.map(z=>tr([str(z.title),mono(z.known+' / '+z.assigned),lengthBar(z,max),
+        val(z.devices_mm,3),val(z.assemblies_mm,3),val(z.minimum_mm,3)],'mountPick',z.id));
+ const tableRows=r.sets.map((v,i)=>tr([mono(v.article||'Нет исполнения'),mono(v.socket||'—'),
+      val(v.count),val(v.pitch_mm,3),val(v.total_mm,3)],'mountDetail',String(i)));
+ const assignment=r.packing?.rows||[];
+ return sheet(stats([['Реле',r.assigned],['Без размера',r.unknown.length],['Группы на аппаратах',r.without_body],
+    ['Условных исполнений',r.provisional],['Известная длина, мм',num(r.minimum_mm,3)]])+
+    table(['Расчёт','С размерами','Занятая длина','Аппараты, мм','С основанием, мм','Сумма, мм'],comparison)+
+    heading(r.title,3)+table(['Исполнение','Основание','Количество','Шаг, мм','Длина, мм'],tableRows)+
+    (r.unused.length?note('В варианте нет исполнения · '+r.unused.join(' · '),true):'')+
+    (r.packing?note(r.packing.reason,r.packing.fit!==true):'')+
+    (assignment.length?table(['Ряд','Доступно, мм','Занято, мм','Осталось, мм','Количество × ширина, мм'],
+      assignment.map(a=>tr([val(a.row),val(a.limit_mm,3),val(a.used_mm,3),val(a.free_mm,3),
+        mono(a.pieces.map(x=>x.count+' × '+num(x.mm,3)).join(' · ')||'—')]))):'')+
+    note(r.scope),'Нажмите на исполнение для сверки корпусов. Учтены только известные размеры.')
+}
+function mountDetail(i){
+ const p=(D.mountings.find(x=>x.id===opts.mount)||D.mountings[0]).sets[+i];
+ side(p.article||'Без артикула',format({'Основание':p.socket||'—','Ширина корпуса':mountMM(p.device_mm),
+    'Шаг для расчёта':mountMM(p.pitch_mm),'Корпусов':p.count,'Длина':mountMM(p.total_mm)})+
+    note(p.source||'Размер не подтверждён.')+split('Назначенные корпуса',p.members.map(mono).join(' ')))
+}
+const contactType=v=>v==='co'?'Перекидной':v==='no'?'НО':v==='nc'?'НЗ':'—';
+const capText=x=>Object.entries(x||{}).filter(([k,n])=>n>0).map(([k,n])=>n+' '+contactType(k)).join(' · ')||'—';
+function operatorBoard(kind,bar){
+ const list=D.operator_assemblies||[],parts=D.operator_parts||[],info=D.control_summary||{};
+ if(!list.length){
+  setbar(bar);
+  return sheet(note('Серия кнопок не задана. Для входов доступен фактический расход групп.'),'Задайте серию или перечень разрешённых исполнений в настройках поиска.')
+ }
+ if(kind==='components'){
+  setbar(bar+spacer+inp('Артикул или вход'));
+  return sheet(stats([['Устройств',pctx(info.matched,info.requested)],['Разных позиций',info.articles],['Деталей',info.pieces],['Физическая приёмка','Открыта']])+
+    page(parts.filter(v=>match(v)),['Исполнение','Наименование','Шт.','Органы управления'],v=>
+     tr([mono(v.article||v.card),str(v.title),val(v.quantity),v.signals.map(k=>chip(k,'chooseOperator',k)).join('')]))+
+    (info.missing?.length?note('Без комплекта • '+info.missing.join(', '),true):''),
+   'Полный состав выбранных кнопок. Перед заказом сверить с ранее учтёнными позициями.')
+ }
+ const x=list.find(x=>x.signal===opts.op)||list[0],kit=x.kit,slots=x.slots||[],sel=x.selection||{},id=x.signal;
+ setbar(bar+spacer+combo('op',list.map(v=>[v.signal,v.signal+' · '+v.title]),id,'Орган управления')+btn('Подбор','operatorDetail',id));
+ if(!x.matched){
+  return sheet(heading(x.title)+note(x.reason,true)+format({'Вход':id,'Нужно':capText(sel.need),'Проверено':num(sel.considered),'Подходит':num(sel.feasible)})+
+    references(x.refs),'Состав не назначен. Нажмите «Подбор» для разбора причин.')
+ }
+ const first=x.family==='3SU1',head=kit.bom[0],count=slots.length,h=76,blockW=298,
+   w=1114,y0=173,hh=y0+h*count+58,lim=(s,n=23)=>String(s||'').length<=n?s:String(s).slice(0,n-1)+'…';
+ let body=txt(22,32,id,'zone','start')+txt(22,59,lim(x.title,36),'title','start')+
+  txt(393,32,'НА УСТРОЙСТВЕ','caption','start')+txt(393,58,capText(x.demand),'tech','start')+
+  txt(633,32,'ПОДОБРАНО','caption','start')+txt(633,58,capText(x.available),'tech','start')+
+  txt(w-22,32,'ОТБОР','caption','end')+txt(w-22,58,num(sel.feasible)+' из '+num(sel.considered),'title','end')+
+  ln(21,82,w-21,82,'thin')+txt(22,116,first?'ГОЛОВКА И ДЕРЖАТЕЛЬ':'УСТРОЙСТВО','zone','start')+
+  txt(327,116,first?'БЛОКИ':'ГРУППЫ','zone','start')+txt(641,116,'КОНТАКТ','zone','start')+
+  txt(849,116,'НАЗНАЧЕНИЕ','zone','start');
+ const bb=[],grp=kit.blocks.length?kit.blocks:slots.map(v=>({positions:[v.number],slot:v.number,article:head.article})),
+       mid=y0+(count-1)*h/2;
+ let y=y0;
+ for(const g of grp){
+  const center=y+(g.positions.length-1)*h/2;
+  bb.push(center);
+  body+=group('operatorDetail',rect(326,y-30,blockW,h*g.positions.length-14,'unit')+
+    txt(344,center-5,first?'Место '+g.slot+'   ·   '+(g.positions.length>1?'Две группы':g.positions[0]>3?'Второй ряд':'Первый ряд'):'Группа '+g.slot,'caption','start')+
+    txt(344,center+16,lim(g.article||kit.code,30),'tech','start'),id,g.article);
+  g.positions.forEach(num=>{
+   const z=slots.find(v=>v.number===num),use=x.actual.find(v=>v.group===num),pickup=use?.assignment==='pickup',
+      marks=z.pins?.filter(Boolean),kind=z.kind,type=contactType(kind),key='contact_'+kind,
+      name=pickup?'Повторитель':use?.targets?.join(' · ')||'Свободен',
+      secondary=pickup?(use.feeds?.length||0)+' кат.  ·  '+(use.source||''):use?.source||'',
+      sign=syms[key]?glyph(key,719,y,2.75):kind==='co'&&syms.g2749_t2_neutral_changeover?glyph('g2749_t2_neutral_changeover',728,y,2.1,true):'';
+   const pins=marks?.join(' – ')||'Выводы уточнить';
+   let s=rect(632,y-34,471,68,'hotzone')+txt(650,y+3,type,'tech','start')+sign+
+    txt(719,y+25,pins,marks?'small':'small warn')+
+    txt(852,y-3,lim(name,28),use?'tech':'caption','start')+txt(852,y+18,lim(secondary,30),'caption','start');
+   if(use)s+=edge(790,y,837,y,'wire','var(--ink)');
+   body+=group(pickup?'chooseCascade':'operatorDetail',s,id,[type,pins,name,secondary].join(' · '));y+=h
+  })
+ }
+ body+=ln(257,mid,287,mid)+ln(287,bb[0],287,bb.at(-1));
+ for(const c of bb)body+=ln(287,c,326,c);
+ let left=rect(21,mid-58,236,116,'unit here')+txt(139,mid-23,lim(head.article||kit.code,26),'tech');
+ if(first)left+=txt(139,mid+1,'+','caption')+txt(139,mid+27,kit.bom[1]?.article,'tech');
+ else left+=caption(139,mid+13,lim(head.title,47),23);
+ body+=group('operatorDetail',left,id,head.title)+ln(21,hh-53,w-21,hh-53,'thin')+
+  txt(21,hh-21,x.terminals?'Номера по компоновке':'Номера требуют уточнения','warn','start')+
+  txt(w-21,hh-21,'Исполнение и нагрузка контактов требуют проверки','caption','end');
+ draw(w,hh,body,'Состав одного аппарата. Линии показывают принадлежность групп. Выберите блок для просмотра назначения.')
+}
+function operatorDetail(id){
+ const x=D.operator_assemblies.find(v=>v.signal===id);
+ if(!x)return;
+ const kit=x.kit,p=x.selection||{},why={contact_type:'Не хватает групп нужного вида',fixed_capacity:'Другой состав групп'};
+ const first=x.family==='3SU1',items=x.actual||[],pos=x.slots||[];
+ let data=heading(x.title,3)+format({'Серия':first?'SIRIUS ACT 3SU1':'Карточки проекта',
+   'Вариант':kit?.code||'—','Допустимо':pctx(p.feasible||0,p.considered||0),
+   'Использование сигнала':capText(p.need),'На устройстве':capText(x.demand),'В комплекте':capText(x.available),
+   'Свободно':pos.length-items.length,'Сборка':x.matched?'Состав подобран':'Нет подходящего комплекта'})+
+   note(kit?.scope||x.reason,true);
+ if(items.some(u=>u.feeds?.length))data+=btn('Как распределён сигнал','chooseCascade',id);
+ if(kit)data+=split('Назначение групп',table(['Гр.','Вид','Выводы','Нагрузка'],pos.map(z=>{
+   const use=items.find(v=>v.group===z.number);
+   return tr([num(z.number),str(contactType(z.kind)),mono(z.pins?.filter(Boolean).join(' / ')||'—'),
+    !use?sub('Свободна'):use.assignment==='pickup'?str(use.feeds.join(' · ')):linksFor(use.targets||[])])
+ })))+split('Состав',table(['Исполнение','Шт.'],kit.bom.map(z=>tr([mono(z.article||z.card),num(z.quantity)]))));
+ const alt=p.best||[];
+ if(alt.length)data+=split('Первые варианты',table(['Сборка','Повторитель','Своб.','Детали'],alt.map(a=>
+   tr([mono(a.choice),a.pickup?'Да':'—',num(a.unused),num(a.parts)]))));
+ if(Object.keys(p.rejected||{}).length)data+=split('Причины исключения',format(Object.fromEntries(Object.entries(p.rejected).map(([k,n])=>[why[k]||k,num(n)]))));
+ data+=split('Основания',references(x.refs))+raw(x,'Все сведения и источники');
+ side(id,data)
+}
+function operatorCascade(bar){
+ const candidates=(D.input_demand||[]).filter(x=>x.uses.some(z=>z.feeds?.length));
+ if(!candidates.length){setbar(bar);return sheet(note('Для входов не назначены повторители.'),'Контакты подключаются напрямую.')}
+ const x=candidates.find(v=>v.signal===opts.op)||candidates[0],mechanism=D.operator_assemblies?.find(v=>v.signal===x.signal);
+ const coilsBy=dict(D.coils),b=dict(D.bodies),targets=new Map();
+ setbar(bar+spacer+combo('op',candidates.map(v=>[v.signal,v.signal+' · '+v.title]),x.signal,'Исходный сигнал')+
+    (mechanism?btn('Кнопка','chooseOperator',x.signal):''));
+ const uses=x.uses,feeds=uses.flatMap(v=>v.feeds||[]),direct=uses.filter(q=>!q.feeds?.length).length;
+ for(const item of D.group_usage){
+  if(!feeds.includes(item.owner))continue;
+  if(!targets.has(item.owner))targets.set(item.owner,[]);
+  targets.get(item.owner).push(item)
+ }
+ const short=(word,max=20)=>word?.length>max?word.slice(0,max-1)+'…':word;
+ const w=1280,stride=44,border=18;let y=164;
+ const line=(a,b,c,d)=>ln(a,b,c,d,'control');
+ let s=txt(22,32,x.signal,'zone','start')+txt(22,60,short(x.title,38),'title','start')+
+    txt(423,36,'ГРУППЫ ВХОДА','caption','start')+txt(423,58,capText(x.demand),'tech','start')+
+    txt(653,36,'НАПРЯМУЮ','caption','start')+txt(653,58,direct+' гр.','tech','start')+
+    txt(839,36,'ЧЕРЕЗ КАТУШКИ','caption','start')+txt(839,58,feeds.length+' кат. · '+[...targets.values()].flat().length+' гр.','tech','start')+
+    txt(w-border,48,x.verified?'Вход подтверждён':'Проверить вход',x.verified?'g':'warn','end')+
+    ln(border,83,w-border,83,'thin');
+ for(const [x0,title]of [[23,'ПЕРВИЧНЫЙ КОНТАКТ'],[371,'ПОВТОРИТЕЛЬ'],[738,'ГРУППА'],[953,'ПОЛУЧАТЕЛЬ']])s+=txt(x0,112,title,'zone','start');
+ const mark=(v,x,y)=>{
+  const key='contact_'+v.kind,marks=v.assigned?uniq(v.pins.flat().filter(Boolean)).join(' / '):'—';
+  return txt(x,y-4,contactType(v.kind),'tech','start')+(syms[key]?glyph(key,x+64,y-6,2.4):'')+
+   txt(x+64,y+17,short(marks,21),'small')
+ };
+ const dest=(v,at)=>{
+  const body=rect(929,at-26,338,52,'hotzone')+txt(950,at-3,short(v.targets.join(' · '),35),'tech','start')+
+      txt(950,at+16,short(v.source,36),'caption','start');
+  return group(v.targets.length===1?'showFn':'cascadeDetail',body,v.targets.length===1?v.targets[0]:v.owner,v.targets.join(' · '))
+ };
+ for(const u of uses.slice().sort((a,b)=>Number(!!b.feeds)-Number(!!a.feeds)||a.group-b.group)){
+   const locations=[];
+   if(u.feeds?.length){
+    for(const id of u.feeds){
+     const c=coilsBy[id],g=targets.get(id)||[],center=y+(g.length-1)*stride/2;
+     const box=rect(352,center-35,278,70,'unit here')+glyph('coil',393,center,2.6)+
+       txt(432,center-15,short(id,20),'tech','start')+
+       txt(432,center+4,short((c?.invert?'Инверсия · ':'')+(c?.supply||''),26),'caption','start')+
+       txt(432,center+22,pctx(g.length,b[id]?.capacity)+' гр.','small','start');
+     s+=group('cascadeDetail',box,id,b[id]?.article||id);
+     locations.push(center);
+     s+=line(630,center,689,center)+line(689,y,689,y+Math.max(g.length-1,0)*stride);
+     for(const row of g){
+      s+=line(689,y,725,y)+tri(725,y,0,'var(--violet)')+
+       group('cascadeDetail',rect(729,y-26,160,52,'hotzone')+mark(row,746,y),id,row.contacts.join(' · '))+
+       edge(871,y,927,y)+dest(row,y);y+=stride
+     }
+     y+=g.length<2?37:13
+    }
+    y+=21
+   }else{
+      locations.push(y);s+=edge(242,y,927,y)+dest(u,y);y+=stride+35
+   }
+   const focus=(locations[0]+locations.at(-1))/2;
+   if(u.feeds?.length){
+    s+=line(242,focus,295,focus)+line(295,locations[0],295,locations.at(-1));
+    for(const c of locations)s+=line(295,c,352,c)+tri(352,c,0,'var(--violet)')
+   }
+   const head=rect(20,focus-32,222,64)+mark(u,36,focus)+txt(228,focus+2,short(u.source,9),'small','end');
+   s+=group(mechanism?'operatorDetail':'capacity',head,x.signal,u.owner);
+   s+=ln(border,y-39,w-border,y-39,'thin');
+ }
+ draw(w,y-14,'<g class="cascade">'+s+'</g>','Распределение сигнала. Пунктир показывает управление. Нажмите на повторитель или получателя.')
+}
+function cascadeDetail(id){
+ const c=D.coils.find(t=>t.id===id),b=D.bodies.find(t=>t.id===id);
+ const groups=D.group_usage.filter(q=>q.owner===id);
+ let h=heading(b?.article||id,3)+format({'Сигнал':b?.driver||c?.driver,'Групп занято':pctx(groups.length,b?.capacity),
+  'Источник':c?.supply||'—','Передача':c?(c.invert?'Инверсия':'Прямая'):'Контакт входа','Ток катушки':c?.ma==null?'—':num(c.ma)+' мА'});
+ if(c)h+=split('Питание катушки',format({'От':c.start,'Возврат':c.back,'Система':c.domain}));
+ h+=split('Физические контакты',table(['№','Контакт','Выводы','Назначение'],groups.filter(v=>!v.feeds).map(z=>tr([num(z.group),str(contactType(z.kind)),
+   mono(z.assigned?uniq(z.pins.flat()).join(' / '):'—'),linksFor(z.targets)]))));
+ if(b?.basis)h+=note(b.basis);
+ if(D.failure_cases?.some(t=>t.part===id))h+=btn('Последствия отказа','faultInfo',id);
+ side(id,h+references(b?.refs)+raw({groups,coil:c,body:b},'Первичные данные'))
+}

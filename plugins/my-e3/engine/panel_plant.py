@@ -54,19 +54,28 @@ def build_plant(m,net,c):
         measurement[z]=dict(feed=meter,sync=next(k for k in instruments if k!=meter),residual=role('residual',z),bus=role('bus_meter',z))
     return dict(entry=entry,tie=sec,out=out,send=send,moves=moves,breakers=drives,selectors=moves_real,inputs=sense,senders=sorted(used),measurement=measurement)
 
-def experiments(m,net,ctrl):
+def snapshots(net,sim):
+    @lru_cache(maxsize=4096)
+    def snapshot(keys,grids,mode,cap,weld):
+        cmd=dict(keys)
+        live,g=propagate(net,cmd,grids,mode,cap,dict(weld),observe=sim['actual_feeds'])
+        live['backfeed']=linked(g,'BUS.U.L','BUS.B.L2')or linked(g,'BUS.U.N','BUS.B.N')
+        live['parallel']=all(linked(g,'BUS.A.'+p,'BUS.B.'+p)for p in ('L1','L2','L3','N')) and all(cmd[x+'_CB']for x in sim['entry'].values()) and len(grids)>1
+        return live
+    return snapshot
+
+def experiments(m,net,ctrl,run=None,supplies=None,pickups=None):
     cases=values(m,'rig')
     if not cases:return {}
     timing=values(m,'apparatus');ensure(timing,'Нет временных параметров')
     sim=build_plant(m,net,ctrl)
-    @lru_cache(maxsize=4096)
-    def snapshot(keys,grids,mode,cap,weld):
-        cmd=dict(keys)
-        live,g=propagate(net,cmd,grids,mode,cap,dict(weld))
-        live['backfeed']=linked(g,'BUS.U.L','BUS.B.L2')or linked(g,'BUS.U.N','BUS.B.N')
-        live['parallel']=all(linked(g,'BUS.A.'+p,'BUS.B.'+p)for p in ('L1','L2','L3','N')) and all(cmd[x+'_CB']for x in sim['entry'].values()) and len(grids)>1
-        return live
-    result=[experiment(m,net,ctrl,sim,snapshot,x,t)for x,t in product(cases,timing)]
+    sim['actual_feeds']={k:s['pair']for k,s in (supplies or {}).items()if s['found'] and k in sim['inputs']}
+    sim['instruments']=pickups or {}
+    snapshot=snapshots(net,sim)
+    from .panel_jobs import evaluate_batch
+    result=evaluate_batch(run,'rig',m,ctrl,
+        [(x.id+'_'+t.id,[vars(x),vars(t),sim],(x,t)) for x,t in product(cases,timing)],
+        lambda arg:experiment(m,net,ctrl,sim,snapshot,*arg),plant=sim)
     freq=Counter(x['result']for x in result)
     return dict(plant=sim,bench=result,bench_stats=dict(total=len(result),passed=sum(x['passed']for x in result),status=dict(freq),
                   causal='Агрегатные датчики, задержки по заданным точкам, без непрерывной дуги, дребезга и расчёта мощности КЗ'))
@@ -153,7 +162,8 @@ def experiment(m,net,ctrl,plant,snapshot,case,cfg):
         rails=s['rails'];ports=s['ports']
         f={}
         for label,source in plant['inputs'].items():
-            if source.startswith('MEASURE_'):f[label]=source[-1]in grids
+            if label in s.get('observed',{}):f[label]=s['observed'][label]
+            elif source.startswith('MEASURE_'):f[label]=source[-1]in grids
             elif source in ports and source in m['duties']:f[label]=bool(ports[source])
             else:
                 ensure(source in rails,'Отсутствует источник '+source)
@@ -167,13 +177,8 @@ def experiment(m,net,ctrl,plant,snapshot,case,cfg):
             f.update({'Q'+z+'_ON':closed,'Q'+z+'_OFF':not closed,'GAP_'+z:not closed and not (z==loss and bool(weld))})
             if z!='C':
                 lines=plant['measurement'][z]
-                for prop in ['U','F','SEQ']:f[prop+'_'+z]=bool(ports[lines['feed']])
-                f['YOK_'+z]=bool(ports.get(next(d['id']for d in m['duties'].values()if d['class']=='release'and d.get('service')==service),False))
-                f['BUS_'+z]=rails[z]
                 paths_ok=bool(state[lines['residual']+'_CB'])
-                f['LOW_'+z]=not rails[z]and paths_ok
                 if 'R_OK_'+z in m['inputs']:f['R_OK_'+z]=paths_ok
-        if stuck_sensor:f['Q'+loss+'_ON']=True;f['Q'+loss+'_OFF']=True
         f.update(FAST_ON=state[fast],FAST_OFF=not state[fast],FAST_GAP=not state[fast])
         for i,k in enumerate((send+'_SELECT',out+'_SELECT'),1):
             for q in ('I','Z','II'):f['B'+str(i)+'_'+q]=state[k]==q
@@ -181,6 +186,9 @@ def experiment(m,net,ctrl,plant,snapshot,case,cfg):
             if q['kind']=='feedback'and q.get('sensing')in m['duties']and label.startswith('QF')and label.endswith(('_ON','_OFF')):
                 op=state.get(q['sensing']+'_CB',False)
                 f[label]=op if label.endswith('_ON')else not op
+        from .panel_pickup import readings
+        f.update(readings(plant.get('instruments',{}),state,s,[g[loss]] if loss in g and weld else ()))
+        if stuck_sensor:f['Q'+loss+'_ON']=True;f['Q'+loss+'_OFF']=True
         return f
     env=simpy.Environment()
     def task():
@@ -342,7 +350,7 @@ def judge(case,cfg,traces,plant):
                 result='предотвращено'
             else:
                 add('Реальный кратковременный параллельный путь сформирован',bool(pa))
-                add('Действительная команда возврата привода >150 мс',len(reclose)==1 and reclose[0]['ms']>cfg.ACCEPT_MS)
+                add('Команда возврата привода дольше '+str(cfg.ACCEPT_MS)+' мс',len(reclose)==1 and reclose[0]['ms']>cfg.ACCEPT_MS)
                 add('Параллель прервана',len(pa)==1 and pa[0]['end']!=None and not end['PAR'])
                 if test=='transfer':
                     add('Автомат и контактор отключены, вводы восстановлены',end['A']and end['B']and end['Qa']and end['Qb']and not end['Qc']and not end['K'])

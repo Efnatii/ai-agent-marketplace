@@ -20,7 +20,9 @@ def parse(text):
             return ('&' if isinstance(x.op,ast.BitAnd)else '|',walk(x.left),walk(x.right))
         raise ValueError('Разрешены только A…Z, & | ~, and or not и скобки. Вычисляемый код запрещён.')
     tree=walk(node)
-    if len(names(tree))>8:raise ValueError('Более восьми независимых входов')
+    # The compact profile has its own eight-input project gate in ledger.
+    # A cabinet's truth table is local to the synthesized branch.
+    if len(names(tree))>18:raise ValueError('В одной формуле более 18 аргументов. Выделите общее условие.')
     return tree
 def names(t):return {t} if isinstance(t,str)else set().union(*(names(x)for x in t[1:]))
 def ref(t,b):
