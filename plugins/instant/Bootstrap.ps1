@@ -58,6 +58,15 @@ function Get-InstantBinding([ref]$Reason) {
     [pscustomobject]@{Python=$python; Launcher=(Join-Path $base 'service/launch.py'); Binding='--registered'}
 }
 
+function Get-InstantInstallMutexName([string]$Root) {
+    # Two versions can share the same Python directory. Independent installations
+    # never publish files to one another, even when their archives are identical.
+    $path = [IO.Path]::GetFullPath($Root).TrimEnd('\').ToUpperInvariant()
+    $bytes = [Text.Encoding]::UTF8.GetBytes($path)
+    $key = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes))
+    return "Local\Instant.Install.$key"
+}
+
 function Initialize-InstantFiles([string]$Root, [switch]$LaunchingMcp) {
     $asset = $InstantManifest.archive
     if ($asset -notmatch '^Instant-AI-agentic-KOMPAS-3D-MCP-[0-9]+\.[0-9]+\.[0-9]+-win-x64\.zip$') {
@@ -69,7 +78,7 @@ function Initialize-InstantFiles([string]$Root, [switch]$LaunchingMcp) {
     $cache = Join-Path $Root 'local/cache/kompas-instant'
     $id = $hash.Substring(0,16)
     $destination = Join-Path $cache $id
-    $mutex = [Threading.Mutex]::new($false,"Local\Instant.Pack.$id")
+    $mutex = [Threading.Mutex]::new($false,(Get-InstantInstallMutexName $Root))
     $held = $false
     try {
         try { $held = $mutex.WaitOne(120000) } catch [Threading.AbandonedMutexException] { $held=$true }
@@ -99,6 +108,18 @@ function Initialize-InstantFiles([string]$Root, [switch]$LaunchingMcp) {
         Assert-InstantHash (Join-Path $destination 'manifest.json') $InstantManifest.content
         $setup = Join-Path $destination 'Setup-Instant.ps1'
         Assert-InstantHash $setup $InstantManifest.setup
+        # Directories appear by atomic rename after staging. Only the first
+        # installer has to hold the lock while Setup publishes Python. Warm
+        # readers still verify every file before launching the interpreter.
+        $contents = Get-Content -LiteralPath (Join-Path $destination 'manifest.json') -Raw -Encoding utf8 |
+            ConvertFrom-Json -AsHashtable
+        $pythonHash = $contents.files['python.zip']
+        if ($pythonHash -notmatch '^[0-9a-f]{64}$') { throw 'Не указан проверяемый архив Python.' }
+        $runtime = Join-Path $Root ('local/runtime/kompas-instant/python/' + $pythonHash.Substring(0,16))
+        if ([IO.Directory]::Exists($runtime)) {
+            $mutex.ReleaseMutex()
+            $held = $false
+        }
         $verified = & $setup -VerifyOnly -Client Stdio -RuntimeHome $Root -LaunchingMcp:$LaunchingMcp
         if ($verified.Version -ne $InstantManifest.version -or -not $verified.Python) { throw 'Установка не прошла проверку.' }
         [pscustomobject]@{Root=$Root; Bundle=$destination; Version=$verified.Version; Python=$verified.Python
