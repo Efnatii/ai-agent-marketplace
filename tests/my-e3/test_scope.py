@@ -12,7 +12,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'plugins/my-e3'))
 from engine.panel_source import _literal,_extra_literal
 from engine.panel_scope import _validate,references,route,evaluate,check_policies
 from engine.panel_material import reconcile,changed_settings
-from engine.panel_functional import classify,verify
+from engine.panel_functional import classify,verify,check_emission
 
 
 class SourceScope(unittest.TestCase):
@@ -80,6 +80,24 @@ class SourceScope(unittest.TestCase):
         p['tests']=['A2']
         self.assertTrue(read()['policies'][0]['blocking'])
         self.assertTrue(read()['policies'][0]['diagnostic_only'])
+
+    def test_joint_is_not_a_break_or_a_cross_connection(self):
+        from engine.panel_power import live_network,linked
+        item=dict(id='JOIN',kind='custom',owner='vendor',wiring_only=True)
+        arcs=[dict(id='J'+str(i),device='JOIN',pole=i,kind='custom',gate=None,when=True,
+                   left='L'+str(i),right='R'+str(i)) for i in [1,2]]
+        net=dict(devices=[item],arcs=arcs,default={})
+        with self.assertRaisesRegex(ValueError,'JOIN'):check_emission(net)
+        # With actual disconnection the same housing has a function. Do not remove it.
+        for a in arcs:a.update(gate='ISOLATE',when=False)
+        graph=check_emission(net)
+        for opened in (False,True):
+            g=live_network(graph,{'ISOLATE':opened})
+            self.assertEqual(linked(g,'L1','R1'),not opened)
+            self.assertEqual(linked(g,'L2','R2'),not opened)
+            self.assertFalse(linked(g,'L1','R2'))
+        self.assertEqual(classify(item,[dict(kind='diode')]),'functional')
+        self.assertEqual(classify(item,[dict(directional=True)]),'functional')
 
     def test_semantics_of_disconnect_and_passive_poles(self):
         passive={'id':'X','kind':'custom','identity_transport':True}

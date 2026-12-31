@@ -334,7 +334,9 @@ def power(model,capacity_choice=None,banks=None):
         action(d,'monitor',sensor,k,'Местное отключение '+str(d['rcd']))
     from .panel_inputgroups import auxiliaries
     auxiliaries(model,owners)
-    return dict(devices=devices,arcs=arcs,actions=actions,ports=ports,choices=choices,default=default,gatechecks=[],banks=banks)
+    from .panel_functional import check_emission
+    return check_emission(dict(devices=devices,arcs=arcs,actions=actions,ports=ports,choices=choices,
+                               default=default,gatechecks=[],banks=banks))
 def live_network(b,command=None,forced=None):
     state={**b['default'],**(command or {})}
     forced=forced or {}

@@ -1,5 +1,6 @@
 """Functional graph boundary. Keep opens, protection, metering and mode changes."""
 from collections import Counter,defaultdict
+from .common import ensure
 
 PASS_THROUGH={'terminal','terminal_block','junction','junction_box','distribution_box',
               'connector','splice','wire_joint','feed_through','feedthrough','pass_through',
@@ -18,11 +19,13 @@ def classify(item,poles=(),used=False):
     """
     attributes={str(item.get(key,'')).strip().casefold().replace('-','_').replace(' ','_')
                 for key in ('kind','class','role','function','behavior','connection','category')}
-    signal=bool(item.get('drive') or item.get('target') or item.get('owner') or used or
+    # An owner identifies a party, not an electrical action by itself.
+    signal=bool(item.get('drive') or item.get('target') or used or
                 item.get('coil') or item.get('sensor') or item.get('gate') or item.get('disconnect') or
                 item.get('protection') or item.get('fuse') or item.get('sensing') or item.get('switching'))
     if (signal or attributes&BEHAVIOUR or
-            any(q.get('gate') is not None or q.get('when',True) is not True for q in poles)):
+            any(q.get('gate') is not None or q.get('when',True) is not True or
+                q.get('kind') in BEHAVIOUR or q.get('directional') for q in poles)):
         return 'functional'
     if (attributes&PASS_THROUGH or item.get('continuity')=='permanent'
             or item.get('identity_transport') is True or item.get('wiring_only') is True):
@@ -57,3 +60,12 @@ def verify(data):
     passed=False if excluded else None if not n or unknown else True
     return passed,dict(unwanted=excluded,unclassified=unknown,individual_conductors=permanent,
                        devices=count['network'],control=n-count['network'],scope=dict(count))
+
+
+def check_emission(network):
+    """Stop a bad recipe before a passive joint could appear as a switchable device."""
+    _,scope=verify({'network':network})
+    ensure(not scope['unwanted'],'В электрическую модель попал монтажный посредник. '
+           'Оставьте непрерывную сеть каждого полюса в правиле синтеза. '
+           +', '.join(map(str,scope['unwanted'][:8])))
+    return network
