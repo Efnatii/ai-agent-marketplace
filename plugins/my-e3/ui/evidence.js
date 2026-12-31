@@ -604,6 +604,7 @@ function faultInfo(k){
  side(k,s+split('Основания',references(x.refs))+raw(x,'Принадлежность'))
 }
 function evidenceAction(t,k){
+ if(t==='gridTrace'){gridReview.detail(k);return true}
  if(t==='equipmentTrace'){apparatusLedger.detail(k);return true}
  if(t==='timeProof'){chronology.detail(k);return true}
  if(t==='routeModule'){functionalRoutes.moduleDetail(k);return true}

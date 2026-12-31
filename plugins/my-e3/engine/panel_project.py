@@ -238,6 +238,26 @@ def formal_index(it,shared=None):
         sources[contract['ref']].add(node)
         if contract['kind'] in ('feed_load','input_terminals'):
             linked['inputs.'+contract['signal']].add(node)
+        if contract['kind'] in ('store_cycle','startup_scope','external_hold','current_basis','loop_route',
+                                'bond_test','cable_stress','operating_voltage'):
+            for mod in it.get('modules',[]):
+                for part in ('duties','measures','resources','modes'):
+                    for obj in mod.get(part,()):
+                        if shared is None:linked[part+'.'+obj['id']].add(node)
+                        else:shared[node].add(part)
+            if contract['kind']=='current_basis':
+                for key in ('signal','line'):
+                    for part in ('inputs','logic'):linked[part+'.'+contract[key]].add(node)
+        if contract['kind']in ('grid_assignment','charge_exchange'):
+            for mod in it.get('modules',[]):
+                for part in ('duties','measures','modes'):
+                    for obj in mod.get(part,()):linked[part+'.'+obj['id']].add(node)
+                if contract['kind']=='charge_exchange':
+                    for x in mod.get('measures',()):
+                        if x['id']=='BALANCER':
+                            for k in ('PERMIT1','PERMIT2','CUT'):linked['logic.'+x['values'][k]].add(node)
+            if contract['kind']=='charge_exchange':
+                for v in [contract['feedback'],*contract['sensors']]:linked['inputs.'+v].add(node)
         if contract['kind']=='common_source':
             from .panel_common_source import dependencies as pair_dependencies
             for signal in pair_dependencies(contract):

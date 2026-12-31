@@ -184,6 +184,10 @@ def solve_single(it,run=None,previous=None):
         if 'dispatch_check'in results:
             totals['dispatch']=results['dispatch_check']
             totals['passed']=bool(totals['passed'] and not totals['dispatch']['failed']and all(t['passed']for t in results['dispatch_permit']))
+    if energy and 'STORE_DESIGN' not in m['measures']:
+        from .panel_electric import Power
+        from .panel_grid_review import spot_checks
+        results['scalar_checks']=spot_checks(Power(m,b),energy,results.get('dispatch'))
     if m['logic'] and '_watch'in ctrl:
         results.update(observed(m,pack,ctrl['_watch']))
         totals['conduction']=results['conduction']
@@ -297,6 +301,12 @@ def finish(it,m,results,totals,proof):
     if 'apparatus_counts' in results:totals['apparatus']=results['apparatus_counts']
     results['transfer_paths']=transfer_events(m,results)
     checks=results['contract_results']=evaluate_all(it,m,results)
+    from .panel_field_evidence import review as examine_installation
+    results.update(examine_installation(m,results,checks))
+    totals['field_evidence']=results['field_counts']
+    from .panel_resilience import review as examine_power
+    results.update(examine_power(m,results,checks))
+    totals['power_envelope']=results['power_envelope']
     if results.get('memory_episodes'):
         from .panel_winding import analyse as check_motion
         results['coil_motion']=check_motion(results)
@@ -327,6 +337,13 @@ def finish(it,m,results,totals,proof):
     totals['source_check']=source_status(it)
     from .panel_outcome import outcome
     outcome(m,results,totals,proof)
+    from .panel_grid_review import analyse as check_dispatch
+    results.update(check_dispatch(m,results,checks))
+    if 'grid_response'in results:
+        totals['grid_response']=grid=results['grid_response']
+        if results['power_envelope']['different'] or grid['scalar_errors'] or (grid['commands'] and (grid['primary']!=1 or grid['incomplete'] or grid['invalid_commands'])):
+            totals['passed']=False
+            totals['release'].update(model_tests_passed=False,decision='failed')
     from .panel_search import tree
     results['search_tree']=tree(results)
     results['search_settings']=dict(global_policy=m['settings'],regions=m['regions'])

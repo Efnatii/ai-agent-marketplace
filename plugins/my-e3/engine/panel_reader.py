@@ -211,7 +211,8 @@ def browse(key,args):
         ensure('view'not in args or which=='requests','Фильтр view применяется только к requests')
         stage=dict(normal='states',gap='timing_couplings',transfer='bench',dc='coil_power',starts='sources',
                 faults='failure_cases',truth='local',diagnosis='findings',analog='measurements',
-                electrical_observations='electrical_observations',
+                electrical_observations='electrical_observations',relief='dispatch_effects',
+                families='operating_families',exchange='charge_interfaces',
                 requests='sized_dispatch' if 'sized_dispatch' in data else 'dispatch',
                 separation='separation',witness='frames',probes='contract_results',switching='command_windows',limits='operating_limits',
                 intervention='interventions',memory='memory_evidence',boundary='interface_roles',
@@ -224,8 +225,18 @@ def browse(key,args):
                 isolate='feeder_cuts',bonding='pe_routes',separate='isolated_outputs',inlets='inlet_paths',
                 motion='plant_events',feedback='instrument_channels',actuators='drive_models',
                 operators='operator_assemblies',operator_parts='operator_parts',groups='group_usage',mount='mountings',
+                contributions='contributors',peaks='simultaneous',reserves='energy_options',
+                survival='reserve_sources',continuity='resilience_tests',
+                coordination='protection_evidence',thermal='thermal_paths',meters='loop_evidence',
+                bonds='bond_evidence',voltages='voltage_duties',field_data='field_records',
                 adjacent='adjacent_protections',bands='time_bands',ct='ct_circuits',pair_limits='pair_limits')[which]
         rows=data.get(stage,[])
+        if which in ('contributions','peaks','reserves','survival','continuity'):
+            return page(b,rows,args,section=stage,available=stage in data,summary=data.get('power_envelope'))
+        if which in ('coordination','thermal','meters','bonds','voltages','field_data'):
+            return page(b,rows,args,section=stage,available=stage in data,summary=data.get('field_counts'))
+        if which in ('relief','families','exchange'):
+            return page(b,rows,args,section=stage,available=stage in data,summary=data.get('grid_response'))
         if which=='requests':
             basis='sized_electrical' if stage=='sized_dispatch' else 'electrical'
             view=args.get('view','all')

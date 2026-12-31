@@ -174,7 +174,7 @@ def safety(m,b,x,seen):
     for title,v in [('40 °C',h.E40_A),('45 °C',h.E45_A),('Группа · 40 °C',h.BUNDLE40_A)]:
         cab.append(dict(title=title,ampacity=v,thermal=round(v-h.BASE_A,3),load=round(v-line.I_GRID,3),section_ok=v>=h.BASE_A,input_ok=v>=line.I_GRID))
     short=dict(thermal_ka=h.IK_1_S,required_ka=line.FAULT_KA,seconds=line.FAULT_S,
-          max_seconds=round((h.IK_1_S/line.FAULT_KA)**2,7),limit_exceeded=h.IK_1_S<line.FAULT_KA*sqrt(line.FAULT_S),criterion='Верхняя граница времени для адиабатической оценки 5×95. Фактический пропускаемый интеграл не подтверждён.')
+          sizing=getattr(h,'IK_FOR',None),max_seconds=round((h.IK_1_S/line.FAULT_KA)**2,7),limit_exceeded=h.IK_1_S<line.FAULT_KA*sqrt(line.FAULT_S),criterion='Адиабатическая оценка при заданном токе за 1 с. Проверьте сечение и полный пропускаемый интеграл.')
     isolated=[]
     for key,volts,bound in [('IT',i.AC_IT,i.LIMIT_IT),('REPAIR',i.T1_V,i.LIMIT_T1)]:
         source=[d['start']for d in b['actions']if d['kind']=='conversion'and d['end']=='BUS.'+key]

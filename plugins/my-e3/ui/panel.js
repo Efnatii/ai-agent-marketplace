@@ -508,6 +508,7 @@ async function limitDetail(index){
 }
 function current(){
  let k=sel.current;
+ if(gridReview.supports(k))return gridReview.board(k);
  const zones=D.sized_meta,subs=D.sized_summary;
  setbar(modeBar()+spacer+(['matrix','warnings','charge'].includes(k)?combo('family',[['*','Все варианты'],...subs.map(q=>[q.family,q.family])],opts.family,'Расчётный состав')+inp('Режим, линия'):''));
  const base=subs.find(q=>q.base),rows=D.sized_cases;
@@ -673,6 +674,7 @@ function tree(){
 function bankTable(){return table(['Вариант','Номинал, кДж','Доступно, кДж','Нужно, кДж','Доступно / нужно','Запас, кДж','Секунд','Итог'],D.reserve_options.map(v=>tr([readings.signed('charge',str(v.label)),val(v.nominal/1000),val(v.available/1000),val(v.need/1000),readings.ratio(v.available,v.need,'Дж','min'),val(v.margin/1000),val(v.seconds,1),pill(v.chosen?'Расчётный':v.eligible?'Подходит':'Недостаточно',v.chosen?'info':v.eligible?'good':'bad')],'bank',v.id)))}
 function battery(){
  let k=sel.battery,b=D.battery_selection,t=D.battery;
+ if(gridReview.supports(k))return gridReview.board(k);
  setbar(modeBar()+spacer+(['blackout','charge'].includes(k)?inp():''));
  let top=stats([['Накопитель · расчёт',b.article],['Требуется',num(b.kj)+' кДж'],['Доступно',num(b.actual_min)+' кДж'],['Запас при '+pct(b.fraction),num(b.actual_min-b.kj)+' кДж',b.actual_min>b.kj?'goodtext':'badtext']]);
  if(k==='reserve')return sheet(top+bankTable()+heading('Питание цепей отключения')+format({'Расчётная точка':num(b.V_DC)+' В','После развязки':num(b.ps_min)+'…'+num(b.ps_max)+' В','Ток катушек, верхняя оценка':num(b.all_ma)+' мА','Наибольший наблюдённый':num(b.peak_ma)+' мА','Расчётная мощность':num(b.max_w)+' Вт','Необходимая доля энергии':pct(b.limit_fraction)})+note(b.evidence,true)+btn('Проверить отключение','plot',D.bench.find(o=>o.kind==='epo').id));

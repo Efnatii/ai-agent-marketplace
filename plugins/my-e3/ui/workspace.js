@@ -342,6 +342,10 @@ async function render(){
  const focused=document.activeElement?.closest('#bar select, #work select');
  try{
    drawNav();
+   if(gridReview.supports(sel[tab])){
+     await dataStage(...gridReview.requires(sel[tab]));
+     if(cycle!==mark)return;
+   }
    if(studioTabs.has(tab)){
      const f=studioTabs.get(tab);if(f.needs?.length)await dataStage(...f.needs);
     if(tab==='study'&&sel.study==='comparison'&&hosted&&!M.comparison){

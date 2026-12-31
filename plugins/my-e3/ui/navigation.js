@@ -40,9 +40,9 @@ function workModes(id){
  case 'state':return [['matrix','Матрица'],['timeline','Изменения']];
  case 'trace':return [['bench','Общий стенд'],['local','Логика']].filter(([k])=>has(k==='bench'?'bench':'scenarios'));
  case 'clock':return [['matrix','Диапазоны'],['each','Все интервалы'],['catalog','Выбор выдержек'],['pulse','Граница импульса']];
- case 'current':return [['control','Контрольные режимы'],['warnings','Превышения'],['admission','Остаток'],...(has('outlet_limits')?[['outlets','Розетки']]:[]),['matrix','Все сочетания'],['charge','Разрешение ЗУ'],['limits','Предел ИБП']];
+ case 'current':return [['control','Контрольные режимы'],...(has('operating_families')?[['families','Составы нагрузки']]:[]),...(has('dispatch_effects')?[['relief','До и после ограничения']]:[]),...(has('charge_interfaces')?[['exchange','Ответ на команду']]:[]),['warnings','Превышения'],['admission','Остаток'],...(has('outlet_limits')?[['outlets','Розетки']]:[]),['matrix','Все сочетания'],['charge','Разрешение ЗУ'],['limits','Предел ИБП']];
  case 'decision':return [['logic','Выражения'],['allocation','Реле'],['phases','Фазы'],['options','Источники']];
- case 'battery':return [['reserve','Останов · 24 В'],['blackout','Потеря вводов'],['agm','АКБ ИБП'],['charge','Заряд'],['logic','Разрешения']];
+ case 'battery':return [['reserve','Останов · 24 В'],...(has('energy_options')?[['energy','Энергия и потери']]:[]),...(has('resilience_tests')?[['cycles','Повторный цикл']]:[]),['blackout','Потеря вводов'],['agm','АКБ ИБП'],['charge','Заряд'],['logic','Разрешения']];
  case 'parts':return [...['bodies','terminals','stock','symbols','resources','power'].map(k=>[k,workName('parts:'+k)]),
     ...(hasSection('device_ledger')?[['matched','Подобранные реле'],['range','Выбор групп'],['loads','Потребители'],['stockroom','Пределы']]:[])];
  case 'physical':return [['duties','Уставки'],['curves','Селективность'],['residual','Дифзащита'],['pe','PE и IT'],['feeders','Вводы и КЗ'],['ac','Напряжение']];
@@ -82,10 +82,10 @@ function workModes(id){
  case 'memory':return [['overview','Узлы'],['path','По событиям'],...(has('memory_lifecycle')?[['lifecycle','Удержание и сброс']]:[]),...(has('coil_motion')?[['motion','Движение контактов']]:[])];
  case 'protect':return [['ladder','Пары защит','adjacent_protections'],['order','Без запаса','adjacent_protections'],['bands','Время и ток','time_bands'],
   ['limits','Токи КЗ','pair_limits'],['ct','Цепи ТТ','ct_circuits'],['inlets','Вводы и связь','inlet_paths'],
-  ['cuts','Отключение','feeder_cuts'],['pe','Непрерывность PE','pe_routes'],['secondary','Разделение','isolated_outputs']].filter(x=>has(x[2]));
+  ['coordination','Характеристики защит','protection_evidence'],['thermal','Тепловой предел','thermal_paths'],['meters','Петли ТТ','loop_evidence'],['bonds','Измерения PE','bond_evidence'],['voltages','Длительность и U','voltage_duties'],['cuts','Отключение','feeder_cuts'],['pe','Непрерывность PE','pe_routes'],['secondary','Разделение','isolated_outputs']].filter(x=>has(x[2]));
  case 'pickup':return [['wiring','Место измерения','instrument_channels'],['values','Пороги','measurement_quality'],['motion','Исполнение','plant_events']].filter(x=>has(x[2]));
- case 'availability':return [['levels','Наличие'],['pairs','Общие отказы'],['lost','По аппаратам'],...(has('feed_review')?[['feeds','Выбор питания']]:[])];
- case 'inrush':return [['summary','По питанию'],['members','Потребители'],['cases','По сценариям']];
+ case 'availability':return [['levels','Наличие'],...(has('reserve_sources')?[['survival','Питание при отказе']]:[]),['pairs','Общие отказы'],['lost','По аппаратам'],...(has('feed_review')?[['feeds','Выбор питания']]:[])];
+ case 'inrush':return [['summary','По питанию'],...(has('simultaneous')?[['peaks','Одновременный максимум']]:[]),['members','Потребители'],['cases','По сценариям']];
  case 'study':{
     if(!hasSection('study'))return [['comparison','Сравнение']];
   const s=D.study,checks=s?!!s.observations?.ids:M.study_views?.checks;

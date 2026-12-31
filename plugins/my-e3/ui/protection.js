@@ -11,6 +11,7 @@ function protectView(){
  if(!menu.length){setbar('');return sheet(note('Нет результатов по защитам.'))}
  if(!menu.some(x=>x[0]===sel.protect))sel.protect=menu[0][0];
  const mode=sel.protect;
+ if(gridReview.supports(mode))return gridReview.board(mode);
  const open=p.filter(x=>x.band_ok==null),red=p.filter(x=>x.long_time_reserve===false);
  setbar(modeBar(menu)+spacer+inp('Аппарат или ветвь'));
  if(Object.hasOwn(cutKinds,mode))return cutTable(mode);

@@ -120,7 +120,8 @@ def reserve(m,net,result,ctrl):
             active+=dt*int(a['present'])
             samples.append(dict(t=max(t0,a['t']),end=min(t1,b['t']),current=a['ma'],seq=a['seq'],rate=round(w,6),energy=round(used,5)))
         threshold=selected['available']
-        series.append(dict(id=row['name'],active=round(active,6),kj=round(used/1000,6),peak=round(peak,6),old_ok=used<=e.CAP_J,
+        series.append(dict(id=row['name'],active=round(active,6),kj=round(used/1000,6),peak=round(peak,6),old_ok=used<=e.CAP_J*spec.EOL,
+           old_nameplate_ok=used<=e.CAP_J,old_available_j=e.CAP_J*spec.EOL,
            new_ok=used<=threshold,sufficient=abs(active-spec.RESERVE)<1e-5 and used<=threshold,lost=row['lost'],
            margin=round((threshold-used)/1000,5),samples=samples))
     # Keep the original continuous envelope for comparison. Add the separate measured-equipment sizing bound.
@@ -143,6 +144,8 @@ def reserve(m,net,result,ctrl):
         from .panel_outlets import outlet_limits
         tuned['outlet_limits']=outlet_limits(xx,tuned['sized_electrical'])
         tuned.update({'sized_'+k:v for k,v in alternate(xx,xx.data['SEARCH_LIMIT']).items()})
+    from .panel_grid_review import spot_checks
+    tuned['sized_scalar_checks']=spot_checks(xx,sized,tuned.get('sized_dispatch'))
     lower_bound=needs/selected['nominal']
     sizing=dict(selected=True,article=selected['article'],title=selected['label'],rails=rails,all_ma=installed,peak_ma=top,calc_ma=load,
           max_w=round(watts(load),6),wh=round(needs/3600,6),kj=round(needs/1000,6),fraction=spec.EOL,limit_fraction=round(lower_bound,6),

@@ -14,7 +14,12 @@ from .panel_events import evaluate,validate_time
 
 # The public contract carries an observation and its unit. No generic code,
 # callable, SQL, file path, net object or pre-computed verdict is accepted.
+from . import panel_grid_review as grid_review, panel_field_evidence as field_evidence
+from . import panel_resilience as resilience
 SHAPES={
+    **resilience.SHAPES,
+    **grid_review.SHAPES,
+    **field_evidence.SHAPES,
     'ownership':(('channels','stop','cases'),('tie','latency_ms','observe','decision')),
     'memory_cycle':(('output','cases'),('hold_ms',)),
     'contrast':(('case','changes','observations'),('same_inputs_at','pair')),
@@ -92,6 +97,9 @@ def validate(q, records, current, model=None):
     texts=[overlay.get('text',records[ref]['text'])]+[x['text']for x in overlay.get('notes',[])]
     ensure(len(q['quote'].strip())>=4 and any(q['quote'] in s for s in texts),
            'Нужна точная выдержка из пункта '+ref)
+    if kind in resilience.SHAPES:return resilience.validate(q,model)
+    if kind in grid_review.SHAPES:return grid_review.validate(q,model)
+    if kind in field_evidence.SHAPES:return field_evidence.validate(q,model)
     if kind=='function_trace':
         from .panel_casefile import validate as check_trace
         return check_trace(q,records,current,model)
@@ -249,7 +257,7 @@ def attach(name,parent,note,impact,contracts):
     overlay=effective(item)
     for q in contracts:
         validate(q,records,overlay,model)
-        if q['kind']=='ownership' and 'decision' in q:
+        if q['kind']in ('ownership','grid_assignment') and 'decision' in q:
             ensure(any(v['id']==q['decision'] and v['target']==q['ref']for v in item.get('decisions',())),
                    'Указанное решение не относится к основанию критерия')
         if q['kind']=='function_trace':
@@ -322,6 +330,8 @@ def current(q,data,*,failed_indices=None,working_only=False):
 
 def measure(q,model,data):
     kind=q['kind']
+    if kind in resilience.SHAPES:return resilience.measure(q,model,data)
+    if kind in field_evidence.SHAPES:return field_evidence.measure(q,model,data)
     if kind in ('transfer_order','transfer_sync','transfer_backup','parallel_time','tie_settings'):
         from .panel_transfer_chain import measure as transfer
         return transfer(q,model,data)
@@ -490,6 +500,7 @@ def affected_outputs(q,obs,model):
     elif kind=='common_source':
         for branch in obs.get('experiments',()):
             if branch.get('lost'):signals.update(set(branch.get('changed',())) & F.names(F.parse(q['must'])))
+    elif kind=='charge_exchange':signals.update(obs.get('violations',()))
     elif kind=='ownership':signals.update(obs.get('failed_outputs',()))
     elif kind=='contrast':signals.update(obs.get('unexpected',()))
     elif kind in ('pulse','pulse_order','timer_input','history_pair','loss','future_conflict','function_trace','memory_cycle') and 'output'in q:
@@ -523,6 +534,10 @@ def evaluate_all(it,model,data):
             if experiment in cache:
                 status,obs=cache[experiment]
                 reused=True
+            elif q['kind']=='grid_assignment':
+                status,obs=grid_review.resolve_assignment(q,it,data)
+            elif q['kind']=='charge_exchange':
+                status,obs=grid_review.exchange(q,model,data)
             elif q['kind']=='contrast':
                 from .panel_differential import observe
                 status,obs=observe(q,model,data,experiments)

@@ -52,6 +52,7 @@ function feedDetail(i){
   split('Основания',cites(uniq([...q.refs,...q.rail_refs])))+note(D.feed_review.scope))
 }
 function availabilityBoard(){
+ if(gridReview.supports(sel.availability))return gridReview.board(sel.availability);
  const point=D.source_states||[],power=allPowers(),summary=D.source_analysis||{},selMode=sel.availability;
  const profiles=point.map(q=>[q.id,supplyLabel[q.id]||q.id]);
  if(!point.some(x=>x.id===opts.supplyProfile))opts.supplyProfile=point[0]?.id;
@@ -292,6 +293,7 @@ function borderPair(i,n=0){
 const niceMa=x=>x==null?'—':num(x,3)+' мА';
 const loadType={timer:'Выдержка',coil:'Катушка',load:'Потребитель'};
 function inrushBoard(){
+ if(gridReview.supports(sel.inrush))return gridReview.board(sel.inrush);
  const rows=D.load_envelope,mode=sel.inrush,rails=rows.map(x=>[x.supply,x.supply+' · '+(names[x.supply]?.title||x.source)]);
  if(!rows.some(x=>x.supply===opts.rail))opts.rail=rows[0]?.supply;
  const filter=opts.rail;

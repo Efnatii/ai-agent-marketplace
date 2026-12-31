@@ -82,6 +82,9 @@ add('timing','Уставки и интервалы. В щите starts — пу�
     {**CIRCUIT,**PAGE,'output':STR,'key':STR,'mode':enum('normal','gap','stop','tie','fit','guards','edges','starts','ports','sets','triggers','bounds','memory','episodes','candidates','ownership','replies','deviations','restore','lifecycle','motion','decisions')},['name'])
 add('system','Открыть общие матрицы, таблицу истинности, момент пуска, отказы или параметры питания. '
     'electrical_observations связывает одну строку расчёта с её проверками. '
+    'peaks — одновременные нагрузки, contributions — состав, reserves — запас энергии, survival — общие разрывы, continuity — повторное отключение. '
+    'coordination — аппараты и пути защиты, thermal — сечение и интеграл, meters — цепи ТТ, bonds — PE, voltages — режимы, field_data — внешние показания. '
+    'relief — эффект ограничения заряда по линиям, families — отдельные составы, exchange — квитанция получателя. '
     'requests — команда и нагрузка. В view выберите working, failed или missing для рабочего состава. '
     'Для dc без index выдать границы, c index измерения строки. Индексы с нуля.',{**CIRCUIT,**PAGE,
     'index':INDEX,'view':enum('all','working','failed','missing'),
@@ -90,7 +93,9 @@ add('system','Открыть общие матрицы, таблицу исти�
                               'withdrawal','withdrawal_cases','inline','feed_options',
                               'supply','outage','independence','feed_path','inrush','burden','components','sensors','necessity','history',
                               'motion','feedback','actuators','adjacent','bands','ct','pair_limits','electrical_observations',
-                              'requests','operators','operator_parts','groups',
+                              'contributions','peaks','reserves','survival','continuity',
+                              'coordination','thermal','meters','bonds','voltages','field_data',
+                              'relief','families','exchange','requests','operators','operator_parts','groups',
                               'contrasts','state_columns','required_states','ac','ac_paths','phase_search',
                               'isolate','bonding','separate','inlets','mount')},['name'])
 add('progress','Достижимость, подтверждённые функции, межфункциональные связи, повторы и потерянные подтверждения.',
@@ -410,7 +415,7 @@ def _call(tool,args):
         validate(args['settings'],SETTINGS)
     if key=='start':ensure('verify_build' not in args,'Фоновая проверка доступна для щита. Используйте verify')
     if key=='system':ensure('view' not in args and args.get('mode')not in
-                           ('pair_limits','electrical_observations','requests'),'Этот режим требует профиль щита')
+                           ('pair_limits','electrical_observations','requests','relief','families','exchange','coordination','thermal','meters','bonds','voltages','field_data','contributions','peaks','reserves','survival','continuity'),'Этот режим требует профиль щита')
     if key=='network':ensure('output' not in args,'Выбор цепи по output доступен для панели')
     if key=='evidence':
         ensure('limit' not in args and 'offset' not in args,'Страницы доступны для профиля panel')
