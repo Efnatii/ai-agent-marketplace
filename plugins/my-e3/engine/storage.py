@@ -59,7 +59,7 @@ V1 = frozenset(['base','revision','memo','build','dependency','binding'])
 
 def _open(file,write):
     db = sqlite3.connect(file.as_uri()+('?mode=rw' if write else '?mode=ro'),
-                         uri=True, timeout=8, isolation_level=None)
+                         uri=True, timeout=60 if write else 8, isolation_level=None)
     db.row_factory = sqlite3.Row
     db.execute('PRAGMA trusted_schema=OFF')
     db.execute('PRAGMA foreign_keys=ON')
@@ -104,12 +104,26 @@ def snapshot(name):
             _snapshot.reset(token)
 
 
+def release_read(name):
+    """The immutable bytes have been fetched. Do not retain a lock during export.
+
+    A read past this point is an error. Reacquiring in the same request could
+    silently combine two generations when a publisher commits a new build.
+    """
+    s=_snapshot.get()
+    if s and s['path']==pathof(name) and not s.get('released'):
+        s['db'].rollback()
+        s['released']=True
+        s['rows'].clear()
+
+
 @contextmanager
 def opened(name,write=False):
     file=pathof(name)
     current=_snapshot.get()
     if current and current['path']==file:
         ensure(not write,'Нельзя изменять проект внутри операции чтения')
+        ensure(not current.get('released'),'Чтение проекта завершено. Откройте новую операцию.')
         yield current['db']
         return
     ensure(file.is_file(),'Проект не найден. Проверьте имя в списке проектов.')
@@ -341,6 +355,21 @@ def build(db,build_id=None,rev=None,*,metadata_only=False,selective=False):
         ensure(all(v is not None for v in blobs.values()),'Отсутствуют результаты одного из этапов')
     return dict(build=i,revision=row['rev'],editor=r,identity=expected,engine=row['engine'],
                 summary=summary,proof=req,deps=deps,results=blobs,at=row['at'])
+
+
+def cold_status(db,build,revision):
+    """Diagnostic only. A receipt cannot authenticate a calculation by itself."""
+    if build is None:return None
+    for s,linked,raw in db.execute(
+            'SELECT state,build,progress FROM attempt WHERE revision=? AND (build IS NULL OR build=?) ORDER BY rowid DESC',
+            (revision,build)):
+        p=loads(raw)
+        if p.get('operation')=='verify':
+            if s=='complete' and linked==build and p.get('outcome',{}).get('replay') is True:return True
+            continue
+        if s=='complete' and linked==build:return True
+        if p.get('saved_build')==build:return False
+    return None
 
 
 def start(db,rev,progress):

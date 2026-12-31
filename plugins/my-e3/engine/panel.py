@@ -241,11 +241,23 @@ def compile_project(name,revision=None,_token=None):
         answer=dict(project=name,revision=t['revision'],build=b['build'],summary=b['summary'],
                     identity=b['identity'],stages=sorted(k for k in b['results'] if not k.startswith('trial.')),engine=ver,
                     reused_build=existing,reuse=run.stats())
+        from . import VERSION,PLUGIN_VERSION
+        answer.update(cold_read=True,plugin_version=PLUGIN_VERSION)
         if _token:
             with st.opened(name,True) as db:
-                st.update(db,_token,dict(phase='finished',outcome=answer),'complete',b['build'])
+                ensure(st.latest(db)==t['revision'] and
+                       st.revision(db,r['id'])['fingerprint']==t['fingerprint'] and ver==engine_hash(),
+                       'После записи изменилась редакция или версия движка')
+                st.update(db,_token,dict(phase='finished',version=VERSION,plugin_version=PLUGIN_VERSION,
+                          engine=ver,cold_read=True,outcome=answer),'complete',b['build'])
         return answer
     if prior_build and prior_build['revision']==t['revision']:
+        # A previous process may have stopped between the durable write and
+        # verification. Check *all* stored stages on a fresh connection.
+        run.progress('reopen',candidate=prior_build['build'])
+        reopened=compiled(name,build_id=prior_build['build'])
+        ensure(reopened['identity']==prior_build['identity'],'Во время проверки изменился результат')
+        confirm_cold_read(reopened,prior_build['summary'],prior_build['proof'],prior_build['results'])
         run.hits['complete']=1
         ensure(read(name)[1]==t and not drift(it) and engine_hash()==ver,'Изменились источники расчёта')
         return done(prior_build,True)
@@ -267,11 +279,13 @@ def compile_project(name,revision=None,_token=None):
             reused=st.save_memo(db,item)
             deps[stage]=[key,bool(prior_build and reused and stage not in ('contract_results',))]
         num=st.store_build(db,t['revision'],ver,summary,proof,deps)
+        # Expose an address for recovery in the same transaction. An attempt
+        # never claims success before comparison with the reopened result.
+        run.progress('reopen',publishing=db,candidate=num)
     del ready,stages
-    run.progress('reopen')
     b=compiled(name,build_id=num)
     confirm_cold_read(b,summary,proof,res)
-    run.progress('checked')
+    run.progress('checked',notify=False)
     return done(b,False)
 def verify(name,build_id=None,*,expected=None):
     from .panel_solve import solve

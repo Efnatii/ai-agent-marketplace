@@ -127,6 +127,9 @@ def context(name,b):
     _,ref,_,drift,_=state(name,b['revision'])
     from .activity import cursor
     active=cursor(name)
+    from . import storage as st
+    with st.opened(name) as conn:
+        cold=st.cold_status(conn,b.get('build'),b['revision'])
     registry=it.get('registry',it)
     proof=proof_for(b) if b.get('build')else {}
     variants=[]
@@ -145,7 +148,7 @@ def context(name,b):
                           memory=sorted({q['signal'] for q in b['results'].get('memory_paths',[]) if q.get('signal')})),
         variant=b.get('variant'),variants=variants,processing=processing(name,b),
         at=b['at'],project=active['project'],latest_build=active['build'],latest_revision=active['revision'],
-        current=not drift and b.get('engine')==engine_hash() and state(name)[1]==ref and b.get('build')==active['build'],
+        cold_read=cold,current=cold is not False and not drift and b.get('engine')==engine_hash() and state(name)[1]==ref and b.get('build')==active['build'],
         drift=drift,fingerprint=ref['fingerprint'],summary=b['summary'],
         proof=proof,assessment=assessment_index(proof,b['results'].get('contract_results',[])),
         records=registry['records'],criteria=registry['criteria'],screening=it.get('screening'),
@@ -194,10 +197,14 @@ def assets(references):
 def view(name,b,references='common'):
     """The offline export is an explicit request. The hosted path never calls export_file."""
     model=context(name,b)
-    model['data']=dict(b['results'])
     if model['can_compare']:
         from .view_facts import comparison
         model['comparison']=comparison(name,b)
+    # VerifiedResults holds independent, immutable payloads. Release SQLite
+    # before unpacking all stages, compressing the UI and writing the file.
+    from .storage import release_read
+    release_read(name)
+    model['data']=dict(b['results'])
     resources=assets(references)
     equipment=resources['parts']()
     glyphs=resources['glyphs']()
@@ -205,7 +212,7 @@ def view(name,b,references='common'):
     result=sha256(blob).hexdigest()
     filename=stem(name)+' · '+result[:10]+'.html'
     path=export_file(home()/filename,blob)
-    return dict(path=path,sha256=result,identity=b['identity'],current=model['current'],revision=b['revision'],
+    return dict(path=path,sha256=result,identity=b['identity'],current=model['current'],cold_read=model['cold_read'],revision=b['revision'],
                 build=b['build'],size=len(blob),sections=len(model['data']),symbols=len(glyphs),cards=len(equipment),manufacturing=False,
                 viewer_version=model['viewer_version'],view_rules=model['view_rules'])
 

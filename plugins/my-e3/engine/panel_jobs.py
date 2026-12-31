@@ -11,7 +11,7 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from time import perf_counter
 
-from . import VERSION,storage as st
+from . import VERSION,PLUGIN_VERSION,storage as st
 from .common import digest,ensure,now,loads,canonical
 
 
@@ -27,7 +27,7 @@ def incoming(name,rev=None,verify_build=None):
             saved=st.build(db,build_id=verify_build,metadata_only=True)
             ensure(ver==saved['engine'],'Изменилось ядро. Пересоберите проект перед холодным воспроизведением')
             ticket=dict(operation='verify',verify_build=verify_build,identity=saved['identity'],
-                        revision=saved['revision'],engine=ver,version=VERSION)
+                        revision=saved['revision'],engine=ver,version=VERSION,plugin_version=PLUGIN_VERSION)
             token=st.start(db,saved['revision'],dict(ticket,phase='queued'))
         return dict(ticket,name=name,token=token,started=now(),fingerprint=saved['editor']['fingerprint'])
     row,t,it,dif,_=state(name,rev)
@@ -37,7 +37,7 @@ def incoming(name,rev=None,verify_build=None):
     ver=engine_hash()
     with st.opened(name,True) as db:
         ensure(st.revision(db)['fingerprint']==t['fingerprint'],'При запуске изменена редакция')
-        token=st.start(db,t['revision'],dict(phase='queued',revision=t['revision'],version=VERSION,engine=ver))
+        token=st.start(db,t['revision'],dict(phase='queued',revision=t['revision'],version=VERSION,plugin_version=PLUGIN_VERSION,engine=ver))
     return dict(name=name,token=token,revision=t['revision'],started=now(),fingerprint=t['fingerprint'])
 
 
@@ -122,16 +122,20 @@ class Run:
         self.series={}
         self.progress('input')
 
-    def progress(self,stage):
+    def progress(self,stage,*,publishing=None,candidate=None,notify=True):
         if self.branch:stage=self.branch+'.'+stage
         if self.phase:
             self.timings[self.phase]=round(perf_counter()-self.mark,3)
         self.phase=stage
         self.mark=perf_counter()
-        if self.token:
-            with st.opened(self.name,True) as db:
-                st.update(db,self.token,dict(phase=stage,version=VERSION,engine=self.ver,revision=self.rev,
-                                              reuse=self.stats()))
+        if self.token and notify:
+            p=dict(phase=stage,version=VERSION,plugin_version=PLUGIN_VERSION,engine=self.ver,
+                   revision=self.rev,reuse=self.stats())
+            if candidate is not None:p.update(saved_build=candidate,cold_read=False)
+            if publishing is not None:
+                st.update(publishing,self.token,p)
+            else:
+                with st.opened(self.name,True) as db:st.update(db,self.token,p)
     def stats(self):
         return dict(avoided=dict(self.hits),computed=dict(self.misses),
                     changed={k:list(v)for k,v in self.changes.items()},

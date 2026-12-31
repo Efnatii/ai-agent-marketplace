@@ -20,7 +20,7 @@ async function dataStage(...keys){
  if(pending.length)await Promise.all(pending.map(async k=>D[k]=await fetchPiece('stage.'+k)))
 }
 function verdict(){
- const status=M.draft?'Черновик':!M.current?'Архив':M.summary.release?.decision==='failed'||!M.summary.passed?'Есть расхождения':M.summary.release?.decision==='open'?'Есть ограничения':'Проверки модели';
+ const status=M.draft?'Черновик':M.cold_read===false?'Проверить чтение':!M.current?'Архив':M.summary.release?.decision==='failed'||!M.summary.passed?'Есть расхождения':M.summary.release?.decision==='open'?'Есть ограничения':'Проверки модели';
  return btn(status,'tab','findings','pill '+(status==='Есть расхождения'?'bad':'alert'))
 }
 function linkTable(q){
