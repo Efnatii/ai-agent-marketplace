@@ -566,6 +566,7 @@ async function joinDetail(i){
 function failureBoard(){
  const p=sel.ownership,report=D.failure_coverage||{},list=D.failure_cases||[],all=D.shared_owners||[],byPart=dict(list,'part');
  const bar=modeBar();
+ if(portMap.supports(tab,p))return portMap.board(p);
  if(['feed','unbound','paired'].includes(p))return apparatusLedger.board(p);
  if(p==='cascade')return operatorCascade(bar);
  if(p==='mount')return mountingBoard(bar);
@@ -574,7 +575,7 @@ function failureBoard(){
  if(p==='inputs'){
   const inputs=D.input_demand||[];
   return sheet(stats([['Входов',inputs.length],['Нужно более одной группы',inputs.filter(q=>q.groups>1).length],['Неизвестная ёмкость',inputs.filter(q=>q.fits==null).length]])+
-   page(inputs.filter(x=>match(x)),['Вход','Назначение','Нужны группы','З','Р','Перекл.','Достаточно'],x=>tr([readings.signal(x.signal),str(x.title),val(x.groups),val(x.demand.no||0),val(x.demand.nc||0),val(x.demand.changeover??x.demand.co??0),test(x.fits)],'capacity',x.signal)),'Одна перекидная группа имеет общий вывод. Её плечи нельзя назначить двум независимым цепям.')
+   page(inputs.filter(x=>match(x)),['Вход','Назначение','Нужны группы','З','Р','Перекл.','Достаточно'],x=>tr([readings.signal(x.signal),str(x.title),...(x.transport==='protocol'?[readings.signed('link',str('Данные')),sub('—'),sub('—'),sub('—'),x.verified?test(x.fits):pill('Проверить','alert')]:[val(x.groups),val(x.demand.no||0),val(x.demand.nc||0),val(x.demand.changeover??x.demand.co??0),test(x.fits)])],'capacity',x.signal)),'Одна перекидная группа имеет общий вывод. Её плечи нельзя назначить двум независимым цепям.')
  }
  const items=all.filter(x=>(p==='common'||byPart[x.part]?.lost)&&match([x.part,x.outputs,x.signal,byPart[x.part]?.case]));
  sheet(stats([['Общих аппаратов',report.common],['Опытов',report.simulated],['С потерями',report.with_loss],['Без опыта',report.remaining],
@@ -604,6 +605,8 @@ function faultInfo(k){
  side(k,s+split('Основания',references(x.refs))+raw(x,'Принадлежность'))
 }
 function evidenceAction(t,k){
+ if(t==='portTrace'){portMap.detail(k);return true}
+ if(t==='portJump'){const [view,id]=k.split('|');opts.portType=opts.portAction='*';opts.portSelection=id;hide();jump('inputs',view);return true}
  if(t==='gridTrace'){gridReview.detail(k);return true}
  if(t==='equipmentTrace'){apparatusLedger.detail(k);return true}
  if(t==='timeProof'){chronology.detail(k);return true}

@@ -813,6 +813,7 @@ function sources(){
  },65),p==='registry'?M.source.sheet+' · '+M.source.edition+' · прямые и смежные основания':'Оригиналы комментариев доступны в карточках')
 }
 function alarms(){
+ if(portMap.supports(tab,sel.alarms))return portMap.board(sel.alarms);
  setbar(modeBar()+spacer+inp());
  let top=note('Результат расчёта для технической проверки. Физическое исполнение и готовность к изготовлению не подтверждены.',true);
  if(sel.alarms==='danger')return sheet(top+page(D.known_hazards.filter(z=>match(z)),['Испытание','Путь','Отказ','Обнаружен','Напряжение'],q=>tr([mono(q.id),str(q.source),str(q.event),test(q.detected),q.live==null?pill('Нет данных','alert'):readings.signed(q.live?'one':'zero',pill(q.live?'Осталось':'Снято',q.live?'bad':'good'))],'plot',q.id)));

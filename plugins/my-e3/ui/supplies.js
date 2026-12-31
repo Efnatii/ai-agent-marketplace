@@ -1,7 +1,7 @@
 /* Availability, domain boundaries and measured envelopes share the solver's identifiers. */
 const supplyLabel={normal:'Сеть',only_A:'Только I',only_B:'Только II',dark:'Нет сети',stored:'Накопитель',battery:'АКБ',return_off:'Нет возврата',backed:'С резервом',start_locked:'Без ключа',start_key:'С ключом'};
 const supplyMode={line:'От сети',battery:'Независимый возврат',off:'Нет возврата'};
-const explainFlags={unconfirmed:'Не подтверждено',read_channel_open:'Нет ресурса чтения',undeclared_read:'Не указан отбор',different_command:'Другой источник команды',input_without_receiver:'Нет получателя',role_only:'Только назначение'};
+const explainFlags={protocol_mapping:'Проверить преобразование',unconfirmed:'Не подтверждено',read_channel_open:'Нет ресурса чтения',undeclared_read:'Не указан отбор',different_command:'Другой источник команды',input_without_receiver:'Нет получателя',role_only:'Только назначение'};
 const typeLabel={entry:'Ввод',stored:'Накопитель',conversion:'Преобразование',external:'Внешняя граница'};
 const deviceLabel=k=>devices[k]?.label||k;
 const indexed=(a,b)=>a+':'+b;
@@ -184,6 +184,7 @@ function portFlags(q){
 }
 function boundariesBoard(){
  const all=D.interface_roles||[],mode=sel.inputs;
+ if(portMap.supports(tab,mode))return portMap.board(mode);
  const options=workModes(tab);
  if(D.withdrawal&&mode==='withdrawal')return withdrawalView(options);
  setbar(modeBar(options)+spacer+inp('Стык, имя, функция'));
@@ -207,11 +208,13 @@ function portDetail(id){
  const tests=D.contract_results?.filter(t=>t.kind==='usage'&&t.result?.id===id&&!t.retired)||[];
  side(q.id,heading(q.title,3)+sub(q.owner)+div(schemaInk.boundary(q)+portFlags(q),'portStatus')+
   (sel?note(sel,q.flags.includes('undeclared_read')):'')+
-  format({'Роль в модели':usageRole[q.role],'Среда':v?.medium||'—','Источник':q.source||'—','Статус в исходнике':q.confirmed?'Подтверждено':'Нет подтверждения'})+
+  format({'Роль в модели':usageRole[q.role],'Среда':v?.medium||'—','Источник':q.source||'—','Назначение по исходнику':q.confirmed?'Подтверждено':'Нет подтверждения'})+
   (v?.purpose?note(v.purpose):'')+
+  (hasSection('port_points')&&q.role!=='outside'?chip('Состав сигнала','portJump','points|'+q.id):'')+
+  (hasSection('port_inputs')&&q.inputs?.length?chip('Действие','portJump','terminals|'+q.id):'')+
   rows('Если убрать чтение',(D.withdrawal_pairs||[]).map((x,i)=>({...x,i})).filter(x=>x.ports.includes(q.id)),
     p=>div(chip(p.case_a+' ↔ '+p.case_b,'borderPair',p.i)+' '+esc(ms(p.t)),'evrow'))+
-  box('Что поступает',q.inputs)+box('Получатели в шкафу',q.targets)+box('Зависимые команды',q.affected)+box('Формируют выход',out)+
+  box('Что поступает',q.inputs)+box('Получатели в шкафу',q.targets)+box('Индикация',q.observed_indicators)+box('Зависимые команды',q.affected)+box('Формируют выход',out)+
   (target.length?split('Назначение команд',addr):'')+
   (q.read_basis?split('Основание отбора',references([q.read_basis])):'')+
   rows('Проверки',tests,x=>div(chip(x.ref,'named',x.id)+' '+test(x.passed),'evrow'))+

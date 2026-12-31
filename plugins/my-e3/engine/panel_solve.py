@@ -157,7 +157,8 @@ def solve_single(it,run=None,previous=None):
             from .panel_faults import exposed
             mark(run,'shared_failures')
             results.update(stage(run,'shared_failures',[ctrl.get('_basis'),pack['wire_contacts'],pack['repeaters'],
-                                 pack['shared_owners'],m['scenarios'],m['settings']['passes'],m['settings']['budget']],
+                                 pack['shared_owners'],m['scenarios'],m['settings']['passes'],
+                                 m['settings'].get('fault_budget',m['settings']['budget'])],
                                  lambda:exposed(m,results)))
             totals['failure_probe']={k:t for k,t in results['failure_coverage'].items() if k not in ('deferred','no_witness')}
         totals.update(scenarios=len(results['scenarios']),checks=len(results['states']),invalid_scenarios=sum(not d['passed']for d in results['scenarios']))
@@ -301,6 +302,10 @@ def finish(it,m,results,totals,proof):
     if 'apparatus_counts' in results:totals['apparatus']=results['apparatus_counts']
     results['transfer_paths']=transfer_events(m,results)
     checks=results['contract_results']=evaluate_all(it,m,results)
+    from .panel_ports import collect as port_status
+    results.update(port_status(m,results,checks))
+    totals['ports']=results['port_counts']
+    if totals['ports']['collisions']:totals['passed']=False
     from .panel_field_evidence import review as examine_installation
     results.update(examine_installation(m,results,checks))
     totals['field_evidence']=results['field_counts']
@@ -310,7 +315,10 @@ def finish(it,m,results,totals,proof):
     if results.get('memory_episodes'):
         from .panel_winding import analyse as check_motion
         results['coil_motion']=check_motion(results)
-    pairs=[dict(x['result'],test=x['id'],ref=x['ref'],passed=x['passed'])
+    from .panel_safety import review as examine_loss
+    results.update(examine_loss(results,checks))
+    totals['operational_safety']={k:t for k,t in results['safety_counts'].items() if k!='exposure'}
+    pairs=[dict(x['result'],test=x['id'],ref=x['ref'],use=x['use'],passed=x['passed'])
            for x in checks if x['kind']=='common_source' and not x['retired']]
     if pairs:results['common_failures']=pairs
     if results.get('coils'):

@@ -41,12 +41,16 @@ def inspect(model,data):
         direct=sorted(set().union(*(set(graph.successors(k))for k in incoming)))
         targets=set().union(*(nx.descendants(graph,k)for k in incoming))
         effects=sorted(t for t in targets if model['logic'][t].get('target'))
-        needed={k:uses.get(k,{}).get('groups')for k in incoming}
+        messages={k:uses.get(k,{}).get('groups')for k in incoming if model['inputs'][k].get('kind')=='telemetry'}
+        needed={k:uses.get(k,{}).get('groups')for k in incoming if k not in messages}
+        local_terms=sorted(set(local)|{z for x in incoming for z in graph.successors(x)})
         # An input that shadows a forwarded signal may affect a command even
         # if its branch has been folded away during combinational synthesis.
         tap=direction=='through' and bool(direct)
         read=q.get('read_basis')
         flags=[]
+        if any(not uses.get(k,{}).get('verified') and graph.out_degree(k) for k in messages):
+            flags.append('protocol_mapping')
         if tap and not read:flags.append('undeclared_read')
         if tap and not all(uses.get(k,{}).get('verified') for k in incoming):
             flags.append('read_channel_open')
@@ -66,11 +70,15 @@ def inspect(model,data):
         rows.append(dict(id=name,direction=direction,owner=q['owner'],title=q['title'],role=role,
                          inputs=incoming,local=local,senders=drivers,targets=direct,
                          affected=effects,downstream=len(targets),contact_demand=needed,
+                         protocol_inputs=messages,local_terms=local_terms,medium=q.get('medium'),purpose=q.get('purpose'),
+                         observed_indicators=sorted(v for v in targets if model['logic'][v]['role']in ('indicator','alarm')),
+                         physical_approval=False,
                          command_cases=sorted(observations[name]),flags=flags,confirmed=q['confirmed'],
                          read_basis=read,refs=q['refs'],source=q.get('line') or q.get('remote')))
     missing=[n for n,v in model['inputs'].items() if v['kind']=='external' and not indications[n]]
     stats=dict(total=len(rows),roles=dict(Counter(x['role']for x in rows)),
                flags=dict(Counter(flag for x in rows for flag in x['flags'])),
+               unconfirmed_inbound=sorted(x['id']for x in rows if x['direction']=='in' and not x['confirmed']),
                unbound_inputs=sorted(missing),open=sum(bool(x['flags'])for x in rows))
     return dict(interface_roles=rows,boundary_status=stats)
 

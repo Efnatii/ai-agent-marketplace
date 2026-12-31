@@ -236,6 +236,15 @@ def formal_index(it,shared=None):
         node='contracts.'+contract['id']
         index[node]=digest(contract)
         sources[contract['ref']].add(node)
+        if contract['kind']=='pair_bank':
+            for port in contract['members']:linked['external.'+port['interface']].add(node)
+        if contract['kind']=='port_profile':
+            for item in contract['points']:
+                for k,section in (('quality','inputs'),('signal','inputs'),('signal','logic'),('line','duties'),('convert','resources')):
+                    if k in item:linked[section+'.'+item[k]].add(node)
+        if contract['kind']=='reply_path':
+            for k,section in (('signal','logic'),('feedback','inputs'),('ack','external')):
+                linked[section+'.'+contract[k]].add(node)
         if contract['kind'] in ('feed_load','input_terminals'):
             linked['inputs.'+contract['signal']].add(node)
         if contract['kind'] in ('store_cycle','startup_scope','external_hold','current_basis','loop_route',

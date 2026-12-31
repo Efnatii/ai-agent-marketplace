@@ -281,8 +281,9 @@ def plans(it,data,failed):
 
 def different_options(before,after,signals):
     from .panel_search import LOCAL
-    keys={k for k in set(before['settings'])|set(after['settings'])
-          if before['settings'].get(k)!=after['settings'].get(k)}
+    from .panel_rules import policy
+    old,new=(policy(t['settings']) for t in (before,after))
+    keys={k for k in set(old)|set(new) if old.get(k)!=new.get(k)}
     for name in signals:
         prev=before.get('regions',{}).get(name,{})
         next_=after.get('regions',{}).get(name,{})

@@ -5,7 +5,7 @@ from .formula import parse,names
 
 
 def dependencies(q):
-    return {q['drive'],*q['outputs'],*names(parse(q['must']))}
+    return {q['drive'],*q['outputs'],*names(parse(q['must'])),*q.get('watch',()),*q.get('responses',{}).values()}
 
 
 def validate(q,model):
@@ -17,11 +17,21 @@ def validate(q,model):
     integer(q['at_ms'],int(q['fault']=='hold'),10**8)
     integer(q['at_check_ms'],q['at_ms'],10**8)
     end=integer(q.get('until_ms',q['at_check_ms']),q['at_check_ms'],10**8)
+    if 'watch' in q:
+        from .common import unique
+        unique(q['watch'],48)
+    if 'responses'in q:
+        returns=q['responses']
+        ensure(type(returns)is dict and set(returns)==set(q['outputs']),'Укажите ответы каждого канала')
+        for k in returns.values():string(k,16)
+        ensure(len(set(returns.values()))==2,'Два независимых возврата не могут опираться на один вход')
     deps=dependencies(q)
     if not model:return
     ensure(q['drive'] in model['inputs'] and all(s in model['logic'] for s in q['outputs']),
            'Укажите исходный вход и две функции его потребителей')
     ensure(deps<=set(model['logic'])|set(model['inputs']),'Неизвестный сигнал в ожидаемом исходе')
+    if 'responses'in q:
+        ensure(set(q['responses'].values())<=model['inputs'].keys(),'Для ответа нужен отдельный первичный вход')
     case=model['scenarios'].get(q['case'])
     ensure(case,'Неизвестный сценарий')
     bound=max([case.get('duration',0)]+[s['t']for s in case['steps']]+[s.get('until',s['t']) for s in case['expect']])
@@ -119,6 +129,11 @@ def observe(q,model,d):
         results.append(dict(kind=mode,id=part,shared=part in common,through=impacted,
             fault=fault,passed=ok,at_check=current,changed=changes,observation=proof,
             lost=regular is True and ok is False,
+            replies=[dict(output=k,signal=v,command=current[k],reply=current[v],
+                         state=('reply_without_request' if current[v] else 'no_request') if not current[k]
+                         else 'high' if current[v] else 'waiting',physical_approval=False)
+                      for k,v in sorted(q.get('responses',{}).items())],
+            lost_commands=[k for k in q['outputs'] if original[k]and not current[k]],
             groups=len({p['group_no'] for p in target.pins}) if mode=='part' else None,
             failures=sum(not x['passed'] for x in trial['checks'])))
     healthy=regular is True

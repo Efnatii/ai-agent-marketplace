@@ -77,7 +77,8 @@ def compare(before,after,targets=(),*,paths=False):
             va,vb=pa[group][k],pb[group][k]
             if isinstance(va,dict) and isinstance(vb,dict):
                 removed.extend('settings.'+group+'.'+k+'.'+p for p in sorted(va.keys()-vb.keys()))
-    if set(settings)-{'timers','controls','focus'}:
+    computation=[k for k in settings if k not in ('workers','fault_budget','interventions')]
+    if set(computation)-{'timers','controls','focus'}:
         # A global search may change every implementation, not every P0 quotation.
         shared['settings.policy'].add('implementation')
     previous=crawl(edges,roots)
@@ -86,7 +87,7 @@ def compare(before,after,targets=(),*,paths=False):
     ref_links={r:keys&exact for r,keys in sources.items() if keys&exact}
     duty_classes={q['class'] for k in exact if k.startswith('duties.') for q in (a.get(k),b.get(k)) if q}
     if any(k.startswith(('logic.','duties.','inputs.')) for k in exact):duty_classes.add('plant')
-    if set(settings)-{'timers','controls','focus'}:duty_classes.add('implementation')
+    if set(computation)-{'timers','controls','focus'}:duty_classes.add('implementation')
     replay={k:sorted(classes&duty_classes) for k,classes in shared.items() if classes&duty_classes and k not in exact}
     indirect={r for r,keys in sources.items() if keys&replay.keys() and r not in ref_links}
     power=defaultdict(list)
@@ -94,7 +95,7 @@ def compare(before,after,targets=(),*,paths=False):
         family=k.partition('.')[0]
         if family in ('duties','modes','measures','resources'):power['service_or_load'].append(k)
         if family in ('logic','inputs','settings'):power['control_load'].append(k)
-    if settings:power['selection']=settings
+    if computation:power['selection']=computation
     related_modules=defaultdict(set)
     for node,_,mod in entries(after):
         if node in exact:related_modules[mod].add(node)

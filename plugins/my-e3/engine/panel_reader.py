@@ -227,10 +227,18 @@ def browse(key,args):
                 operators='operator_assemblies',operator_parts='operator_parts',groups='group_usage',mount='mountings',
                 contributions='contributors',peaks='simultaneous',reserves='energy_options',
                 survival='reserve_sources',continuity='resilience_tests',
+                ports='port_profiles',fields='port_points',terminals='port_inputs',channels='port_banks',
+                replies='port_answers',collisions='port_conflicts',
+                outages='trip_voltage',unassigned='open_contacts',held='failed_pairs',
+                deferred='fault_gaps',losses='fault_conditions',
                 coordination='protection_evidence',thermal='thermal_paths',meters='loop_evidence',
                 bonds='bond_evidence',voltages='voltage_duties',field_data='field_records',
                 adjacent='adjacent_protections',bands='time_bands',ct='ct_circuits',pair_limits='pair_limits')[which]
         rows=data.get(stage,[])
+        if which in ('outages','unassigned','held','deferred','losses'):
+            return page(b,rows,args,section=stage,available=stage in data,summary=data.get('safety_counts'))
+        if which in ('ports','fields','terminals','channels','replies','collisions'):
+            return page(b,rows,args,section=stage,available=stage in data,summary=data.get('port_counts'))
         if which in ('contributions','peaks','reserves','survival','continuity'):
             return page(b,rows,args,section=stage,available=stage in data,summary=data.get('power_envelope'))
         if which in ('coordination','thermal','meters','bonds','voltages','field_data'):

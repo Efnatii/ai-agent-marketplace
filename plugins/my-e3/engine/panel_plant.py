@@ -352,7 +352,7 @@ def judge(case,cfg,traces,plant,early=None):
             result='выявлена потеря разрыва'
             add('Видно оставшееся опасное напряжение',end['LOAD']and end['STILL_LIVE'])
         else:
-            add('Фактическое снятие напряжения',not some('LOAD',2600))
+            add('Фактическое снятие напряжения',not at(2600)['LOAD'] and not some('LOAD',2600))
             add('Не восстановить снятый допуск',not some('EPO_ARM',2350))
         add('Снято питание механизма и IT',not end['VDRV']and not end['VIT'])
     elif test.startswith('blackout'):
@@ -417,5 +417,9 @@ def judge(case,cfg,traces,plant,early=None):
         changes={k:int(v)for k,v in r.items()if k!='t'and prev.get(k,False)!=v}
         if changes or not small:small.append(dict(t=r['t'],delta=changes))
         prev=r
-    return dict(id=case.id+'_'+cfg.id,title=case.label,case=case.id,profile=cfg.id,kind=test,result=result,checkpoints=tests,errors=failed,passed=not failed,
+    safety={}
+    if test=='epo':
+        from .panel_safety import stop_result
+        safety=dict(stop_result=stop_result(traces,2350,2600,case.MODE,case.FAULT))
+    return dict(id=case.id+'_'+cfg.id,title=case.label,case=case.id,profile=cfg.id,kind=test,result=result,checkpoints=tests,errors=failed,passed=not failed,**safety,
        pulse=pulse,return_command=reclose,parallel=pa,power=duration('LOAD'),trace=small,duration=end['t'],terminal={k:int(v)for k,v in end.items()if k!='t'})

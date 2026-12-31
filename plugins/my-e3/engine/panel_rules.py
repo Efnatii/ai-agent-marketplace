@@ -19,12 +19,13 @@ def policy(settings):
     base=dict(seed=0,passes=PASSES,budget=24,objectives=['verified','isolation','count','delay'],
               margin=0,limits={},catalog=[],assumptions=[],roles={},separate=[],focus=[],
               costs={},currency='',price_basis='',rail_ma={},timers={},controls={},relay_series=[])
-    fields(settings,(),tuple(base)+('interventions','workers','balance_budget'))
+    fields(settings,(),tuple(base)+('interventions','workers','balance_budget','fault_budget'))
     opt={**base,**settings}
     integer(opt['seed'],0);integer(opt['budget'],1,1000);number(opt['margin'],0,50)
     if 'interventions'in opt:integer(opt['interventions'],0,1000)
     if 'workers'in opt:integer(opt['workers'],1,16)
     if 'balance_budget'in opt:integer(opt['balance_budget'],1,100000)
+    if 'fault_budget'in opt:integer(opt['fault_budget'],1,4096)
     for x in tokens(opt['passes']):ensure(x in PASSES,'Проход '+x)
     for x in tokens(opt['objectives']):ensure(x in ('verified','isolation','count','delay','width','power','cost','groups'),'Цель '+x)
     from .panel_contact_facts import DEFAULT_FAMILIES

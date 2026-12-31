@@ -61,8 +61,9 @@ def accounting(model, pack):
                 shared[pick['id']].update(outputs)
     ports = defaultdict(list)
     for x in model['external'].values():
-        if x['direction'] in ('in','both') and x.get('expression'):
-            ports[x['expression']].append(x['id'])
+        if x['direction'] in ('in','both','through'):
+            from .panel_ports import members
+            for key in members(x):ports[key].append(x['id'])
     needs = []
     for name, uses_of_source in sorted(demanded.items()):
         inp = model['inputs'][name]
@@ -75,8 +76,15 @@ def accounting(model, pack):
             spare = capacity.get('co',0) - used['co']
             fits = sum(max(0, used[k] - capacity.get(k,0)) for k in ('no','nc')) <= spare
         if spec.get('unassigned'):fits=False
+        telemetry=inp['kind']=='telemetry'
+        if telemetry and not (spec.get('card') and spec.get('verified')):
+            # An electrical implementation of a received bit requires a decoder.
+            # Keep its internal demand, but do not grant any external contact.
+            capacity=None
+            fits=None
         needs.append(dict(signal=name, title=inp['title'], type=inp['kind'], ports=sorted(ports[name]),
             groups=len(uses_of_source), demand=dict(used), available=capacity, fits=fits,
+            transport='protocol' if telemetry else 'contact',physical_demand=None if telemetry else dict(used),
             mechanism=spec.get('card'),inferred=spec.get('inferred',False),
             verified=bool(fits and spec.get('verified',inp.get('state')=='verified')),
             uses=uses_of_source, refs=spec.get('refs',inp['refs'])))
@@ -196,7 +204,7 @@ def reference_checks(baseline, stimulus, broken):
         else:q.update(baseline_passed=None,comparison='unobserved')
 
 
-def run(model, pack, case, at, part, scope, fault='hold', signals=None, baseline=None):
+def run(model, pack, case, at, part, scope, fault='hold', signals=None, baseline=None, *, include_all=False):
     ensure('wire_contacts' in pack and 'cell_plan' in pack,'Нет распределённых групп этой сборки')
     ensure(case in model['scenarios'], 'Неизвестный локальный сценарий '+case)
     stimulus = model['scenarios'][case]
@@ -217,7 +225,7 @@ def run(model, pack, case, at, part, scope, fault='hold', signals=None, baseline
     return dict(case=case, at_ms=at, scope=scope, part=part, mechanism=failure.owner, fault=fault,
         affected_contacts=[p['id'] for p in failure.pins], follower_contacts=failure.indirect,held_active=failure.active,
         baseline=baseline['passed'], changed=different, first=next((x for x in rows if x['changes']),None),
-        baseline_failed=sorted(ref), failed=broken[:20], failures=len(broken),
+        baseline_failed=sorted(ref), failed=broken if include_all else broken[:20], failures=len(broken),
         changed_expectations=sum(t['baseline_passed'] is True for t in broken),
         matched_intent=obs['equivalents'], samples=rows, observed_outputs=len(watched),
         diagnostic=True, approved=False, scope_note=SCOPE, refs=stimulus['refs'])
@@ -305,7 +313,7 @@ def exposed(model,pack):
     """One selected observation per shared mechanism, no Cartesian product."""
     owners=pack['shared_owners']
     choices=opportunities(pack)
-    budget=model['settings']['budget'] if 'faults' in model['settings']['passes'] else 0
+    budget=model['settings'].get('fault_budget',model['settings']['budget']) if 'faults' in model['settings']['passes'] else 0
     selected=sorted(choices,key=lambda p:(choices[p][0],p),reverse=True)[:budget]
     verdicts=[]
     by_part={row['part']:row for row in owners}
@@ -314,15 +322,21 @@ def exposed(model,pack):
         _,baseline,t,selection=choices[part]
         row=by_part[part]
         scenario=baseline['id']
-        diag=run(model,pack,scenario,t,part,'device',signals=critical,baseline=baseline)
+        diag=run(model,pack,scenario,t,part,'device',signals=critical,baseline=baseline,include_all=True)
         lost=diag['changed_expectations']
         status='failed_condition' if lost else 'changed' if diag['changed'] else 'no_difference_observed'
         verdicts.append(dict(part=part, signal=row['signal'], outputs=row['outputs'], case=scenario,selection=selection,
             at_ms=t, affected=diag['changed'], first=diag['first'], failed=diag['failed'][:3],
-            lost=lost, status=status, refs=sorted(set(diag['refs']) | set(row['refs']))))
+            lost=lost, status=status,failed_count=diag['failures'],all_losses=
+                [v for v in diag['failed'] if v.get('baseline_passed') is True],
+            baseline=diag['baseline'],unchanged_sample_only=not diag['changed'] and not lost,
+            complete_log=diag['failures']==len(diag['failed']),refs=sorted(set(diag['refs']) | set(row['refs']))))
     missing=[row['part'] for row in owners if row['part'] not in choices]
     return dict(failure_cases=verdicts, failure_coverage=dict(common=len(owners),
         simulated=len(verdicts), lost_conditions=sum(r['lost'] for r in verdicts),
+        budget=budget,scenarios=len({v['case']for v in verdicts}),
+        trigger_times=len({(v['case'],v['at_ms'])for v in verdicts}),
+        complete_witnesses=len(owners)==len(verdicts),exhaustive=False,
         attempted_by_reason=dict(Counter(r['selection']['reason']for r in verdicts)),
         unchanged=sum(r['status']=='no_difference_observed'for r in verdicts),
         implicated=sum(r['status']=='changed'for r in verdicts),

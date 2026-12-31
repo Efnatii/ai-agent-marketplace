@@ -47,10 +47,11 @@ function workModes(id){
     ...(hasSection('device_ledger')?[['matched','Подобранные реле'],['range','Выбор групп'],['loads','Потребители'],['stockroom','Пределы']]:[])];
  case 'physical':return [['duties','Уставки'],['curves','Селективность'],['residual','Дифзащита'],['pe','PE и IT'],['feeders','Вводы и КЗ'],['ac','Напряжение']];
  case 'inputs':return hasSection('interface_roles')?
-  [['all','Все'],['through','Транзит'],['tap','С отбором'],['in','Входы'],['out','Выходы'],['outside','Смежные'],['unknown','Без подтверждения'],['flags','Вопросы'],...(has('withdrawal')?[['withdrawal','Без чтения']]:[])]:
+  [['all','Все'],...(has('port_points')?[['points','Величины']]:[]),...(has('port_inputs')?[['terminals','Реакция на вход']]:[]),
+   ...(has('port_banks')?[['channels','Пары']]:[]),...(has('port_answers')?[['returns','Ответы']]:[]),['through','Транзит'],['tap','С отбором'],['in','Входы'],['out','Выходы'],['outside','Смежные'],['unknown','Без подтверждения'],['flags','Вопросы'],...(has('withdrawal')?[['withdrawal','Без чтения']]:[])]:
   [['all','Все'],['unknown','Не подтверждены'],['in','Входы'],['out','Выходы'],['rest','Другие']];
  case 'sources':return [['registry',M.source.edition||'Реестр'],['risks','Критерии · '+M.criteria.length],['tasks','Группы'],['evidence','Проверки'],['parents','Наследование']];
- case 'alarms':return [['issues','Ограничения'],['danger','Отказы разрыва'],['audit','Открытые условия']];
+ case 'alarms':return [['issues','Ограничения'],...(has('trip_voltage')?[['outages','Останов и U']]:[]),['danger','Отказы разрыва'],['audit','Открытые условия']];
  case 'balance':return [['phase','По полюсам'],['paths','Пути питания'],['loads','Нагрузки'],['options','Перебор']];
  case 'catalogue':{
   const applied=D.contract_results||M.contracts||[],refs=new Set(M.criteria.map(c=>c.id));
@@ -76,6 +77,8 @@ function workModes(id){
   ...(has('module_loops')?[['feedback','Взаимные зависимости']]:[]),...(has('link_followup')?[['followup','Что проверять']]:[]),
   ['gaps','Без отдельной пары'],['paired','Проверенные пары'],['coupled','Меняются вместе'],['candidate','Для проверки'],['history','С памятью']];
  case 'ownership':return [['common','Общие аппараты'],['loss','Потеря функций'],['inputs','Контакты входов'],
+  ...(has('failed_pairs')?[['held','До и после']]:[]),...(has('fault_conditions')?[['losses','Потерянные условия']]:[]),
+  ...(hasSection('fault_gaps')?[['deferred','Охват']]:[]),...(has('open_contacts')?[['unassigned','Группы без выводов']]:[]),
   ...(has('common_failures')?[['paired','Отказ двух ветвей']]:[]),...(hasSection('contact_ledger')?[['feed','Нагрузка групп'],['unbound','Без выводов']]:[]),
   ...(hasSection('group_usage')?[['cascade','Повторители']]:[]),...(has('mountings')?[['mount','Место на рейке']]:[]),
   ...(has('operator_assemblies')?[['controls','Органы управления'],['components','Состав']]:[])];

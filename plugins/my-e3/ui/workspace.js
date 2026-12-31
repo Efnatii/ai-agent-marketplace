@@ -342,6 +342,10 @@ async function render(){
  const focused=document.activeElement?.closest('#bar select, #work select');
  try{
    drawNav();
+   if(portMap.supports(tab,sel[tab])){
+     await dataStage(...portMap.requires(sel[tab]));
+     if(cycle!==mark)return;
+   }
    if(gridReview.supports(sel[tab])){
      await dataStage(...gridReview.requires(sel[tab]));
      if(cycle!==mark)return;

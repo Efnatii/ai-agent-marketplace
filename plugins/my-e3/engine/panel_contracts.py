@@ -15,9 +15,10 @@ from .panel_events import evaluate,validate_time
 # The public contract carries an observation and its unit. No generic code,
 # callable, SQL, file path, net object or pre-computed verdict is accepted.
 from . import panel_grid_review as grid_review, panel_field_evidence as field_evidence
-from . import panel_resilience as resilience
+from . import panel_resilience as resilience, panel_ports as ports
 SHAPES={
     **resilience.SHAPES,
+    **ports.SHAPES,
     **grid_review.SHAPES,
     **field_evidence.SHAPES,
     'ownership':(('channels','stop','cases'),('tie','latency_ms','observe','decision')),
@@ -39,7 +40,7 @@ SHAPES={
     'mount_span':((),('rails_mm','gap_mm','bases','occupied','hardware','rails_source')),
     'feed_load':(('signal',),()),
     'input_terminals':(('signal',),()),
-    'common_source':(('drive','outputs','case','at_ms','at_check_ms','must','fault'),('until_ms',)),
+    'common_source':(('drive','outputs','case','at_ms','at_check_ms','must','fault'),('until_ms','watch','responses')),
     'galvanic':(('service',),()),
     'pe_route':(('service',),()),
     'supply_range':(('resource','profiles'),()),
@@ -97,6 +98,7 @@ def validate(q, records, current, model=None):
     texts=[overlay.get('text',records[ref]['text'])]+[x['text']for x in overlay.get('notes',[])]
     ensure(len(q['quote'].strip())>=4 and any(q['quote'] in s for s in texts),
            'Нужна точная выдержка из пункта '+ref)
+    if kind in ports.SHAPES:return ports.validate(q,model)
     if kind in resilience.SHAPES:return resilience.validate(q,model)
     if kind in grid_review.SHAPES:return grid_review.validate(q,model)
     if kind in field_evidence.SHAPES:return field_evidence.validate(q,model)
@@ -330,6 +332,7 @@ def current(q,data,*,failed_indices=None,working_only=False):
 
 def measure(q,model,data):
     kind=q['kind']
+    if kind in ports.SHAPES:return ports.measure(q,model,data)
     if kind in resilience.SHAPES:return resilience.measure(q,model,data)
     if kind in field_evidence.SHAPES:return field_evidence.measure(q,model,data)
     if kind in ('transfer_order','transfer_sync','transfer_backup','parallel_time','tie_settings'):
