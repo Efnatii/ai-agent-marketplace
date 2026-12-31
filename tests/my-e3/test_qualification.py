@@ -23,6 +23,17 @@ def intent():
 
 
 class Review(unittest.TestCase):
+    def test_experiment_count_does_not_invalidate_physical_paths(self):
+        old=intent()
+        items=[dict(signal='X',refs=['R'],chain=dict(complete=True),model_observed=True)]
+        for field in ('workers','fault_budget','interventions','seed'):
+            new={**old,'settings':{field:2}}
+            d=delta.compare(old,new,paths=True)
+            out=delta.exposed(d,items)
+            self.assertEqual(d['recheck_power'],field=='seed')
+            self.assertEqual(out['chains'],['X'] if field=='seed' else [])
+            self.assertEqual(out['diagnostic_settings'],[] if field=='seed' else [field])
+
     def test_dependency_is_not_an_editorial_reference(self):
         old=intent()
         new=deepcopy(old)

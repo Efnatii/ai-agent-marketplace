@@ -123,7 +123,8 @@ def compare(before,after,targets=(),*,paths=False):
 def exposed(diff,items):
     """Estimate possible evidence loss. Never claim loss as a measured result."""
     affected=set(diff['affected_logic'])
-    policy=bool(set(diff['policy'])-{'controls','timers','focus'})
+    # Worker count and the number of diagnostic interventions do not rewire a tested path.
+    policy=bool(set(diff['policy'])-{'controls','timers','focus','workers','fault_budget','interventions'})
     current={x['signal'] for x in items if x.get('chain',{}).get('complete')}
     old={x['signal'] for x in items if x.get('model_observed')}
     reason={n:'changed' if 'logic.'+n in diff['changed'] else 'dependency' if n in affected else 'policy'
@@ -132,6 +133,7 @@ def exposed(diff,items):
     by_refs={q['signal'] for q in items if records.intersection(q.get('refs',()))}
     known={q['signal'] for q in items if q.get('calculated',q.get('model_observed'))}
     return dict(preview=True,completed_before=len(current),chains=sorted(current&reason.keys()),
+                diagnostic_settings=sorted(set(diff['policy'])&{'workers','fault_budget','interventions'}),
                 observed=sorted(old&reason.keys()),why=reason,
                 calculations_to_revisit=sorted(n for n in known if n in affected or policy),
                 shared_reference_only=sorted((current&by_refs)-reason.keys()),
