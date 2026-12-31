@@ -1,0 +1,97 @@
+{
+  "maxExtractionBytes": 67108864,
+  "maxUnpackedBytes": 134217728,
+  "text": [
+    "txt",
+    "md",
+    "markdown",
+    "rst",
+    "adoc",
+    "csv",
+    "tsv",
+    "json",
+    "jsonl",
+    "ndjson",
+    "yml",
+    "yaml",
+    "xml",
+    "toml",
+    "svg",
+    "sql",
+    "py",
+    "js",
+    "ts",
+    "tsx",
+    "jsx",
+    "java",
+    "cs",
+    "c",
+    "cpp",
+    "h",
+    "hpp",
+    "rs",
+    "go",
+    "kt",
+    "rb",
+    "php",
+    "ps1",
+    "sh",
+    "css",
+    "less",
+    "scss",
+    "tex",
+    "log",
+    "ini",
+    "conf",
+    "asc",
+    "vbs",
+    "bas",
+    "lua",
+    "vue",
+    "srt",
+    "vtt",
+    "diff",
+    "patch",
+    "bsl",
+    "dxf"
+  ],
+  "office": [
+    "docx",
+    "pptx",
+    "xlsx"
+  ],
+  "pdf": [
+    "pdf"
+  ],
+  "images": [
+    "png",
+    "jpg",
+    "jpeg",
+    "bmp",
+    "tif",
+    "tiff",
+    "webp"
+  ],
+  "ai": {
+    "enabled": true,
+    "vision": true,
+    "maxSections": 12,
+    "exclude": [
+      "метка",
+      "связь"
+    ],
+    "minTextChars": 10
+  },
+  "mutableBranches": [],
+  "semantic": {
+    "enabled": true,
+    "minSimilarity": 0.64,
+    "maxNeighbors": 3
+  },
+  "snapshot": {
+    "enabled": false
+  },
+  "view": {
+    "enabled": false
+  }
+}

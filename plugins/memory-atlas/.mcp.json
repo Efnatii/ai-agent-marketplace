@@ -4,6 +4,7 @@
       "command": "uvx",
       "args": [
         "--no-config",
+        "--offline",
         "--env-file",
         "settings/atlas.env",
         "--python",
@@ -40,10 +41,52 @@
         "HF_HUB_DISABLE_TELEMETRY": "1",
         "HF_HUB_DISABLE_XET": "1",
         "PYTHONUTF8": "1",
-        "FASTMCP_SHOW_SERVER_BANNER": "false"
+        "FASTMCP_SHOW_SERVER_BANNER": "false",
+        "HF_HUB_OFFLINE": "1"
       },
       "startup_timeout_sec": 180,
-      "tool_timeout_sec": 120
+      "tool_timeout_sec": 120,
+      "enabled_tools": [
+        "bm_project_list",
+        "bm_list",
+        "bm_find",
+        "bm_search",
+        "bm_read",
+        "bm_context",
+        "bm_recent",
+        "bm_man",
+        "bm_schema_diff",
+        "bm_schema_infer",
+        "bm_schema_validate"
+      ]
+    },
+    "atlas-inbox": {
+      "command": "powershell.exe",
+      "args": [
+        "-NoLogo",
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "& node.exe --permission '--allow-fs-read=*' ('--allow-fs-write=' + $env:USERPROFILE + '\\.memory-atlas\\Очередь') ($env:USERPROFILE + '\\.memory-atlas\\client\\pc-filebridge\\mcp\\server.mjs')"
+      ],
+      "cwd": ".",
+      "env_vars": [
+        "USERPROFILE",
+        "LOCALAPPDATA",
+        "APPDATA",
+        "SystemRoot",
+        "TEMP",
+        "TMP"
+      ],
+      "env": {
+        "NoDefaultCurrentDirectoryInExePath": "1"
+      },
+      "enabled_tools": [
+        "create_text_file",
+        "create_file"
+      ],
+      "startup_timeout_sec": 25,
+      "tool_timeout_sec": 40
     }
   }
 }

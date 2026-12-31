@@ -101,6 +101,18 @@
       "category": "Productivity"
     },
     {
+      "name": "memory-atlas-server",
+      "source": {
+        "source": "local",
+        "path": "./plugins/memory-atlas-server"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
       "name": "native-code-mode",
       "source": {
         "source": "local",

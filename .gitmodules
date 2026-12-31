@@ -74,3 +74,23 @@
 	path = upstream/memory-atlas/sqlite
 	url = https://github.com/sqlite/sqlite.git
 	shallow = true
+[submodule "upstream/memory-atlas/pc-filebridge"]
+	path = upstream/memory-atlas/pc-filebridge
+	url = https://github.com/gexiro-global/pc-filebridge.git
+	shallow = true
+[submodule "upstream/memory-atlas/llama.cpp"]
+	path = upstream/memory-atlas/llama.cpp
+	url = https://github.com/ggml-org/llama.cpp.git
+	shallow = true
+[submodule "upstream/memory-atlas/task"]
+	path = upstream/memory-atlas/task
+	url = https://github.com/go-task/task.git
+	shallow = true
+[submodule "upstream/memory-atlas/age"]
+	path = upstream/memory-atlas/age
+	url = https://github.com/FiloSottile/age.git
+	shallow = true
+[submodule "upstream/memory-atlas/md-chunk-lite"]
+	path = upstream/memory-atlas/md-chunk-lite
+	url = https://github.com/tidybytetools/md-chunk-lite.git
+	shallow = true

@@ -1,0 +1,146 @@
+{
+  "folders": [
+    {
+      "name": "Запросы",
+      "path": "Запросы"
+    }
+  ],
+  "settings": {
+    "files.autoSave": "off",
+    "files.encoding": "utf8",
+    "files.eol": "\n",
+    "editor.wordWrap": "on",
+    "editor.minimap.enabled": false,
+    "search.followSymlinks": false,
+    "task.allowAutomaticTasks": "off"
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "inputs": [
+      {
+        "id": "id",
+        "type": "promptString",
+        "description": "Имя новой подпапки с input.md. Латиница, цифры, дефисы, подчёркивания."
+      }
+    ],
+    "tasks": [
+      {
+        "label": "Атлас · Найти по всем частям и подготовить ответ",
+        "type": "process",
+        "command": "${env:USERPROFILE}/.memory-atlas/bin/task.exe",
+        "args": [
+          "--taskfile",
+          "${env:USERPROFILE}/.memory-atlas/client/query/Taskfile.yml",
+          "ask",
+          "ID=${input:id}"
+        ],
+        "options": {
+          "cwd": "${env:USERPROFILE}/.memory-atlas/"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "echo": false,
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "focus": false,
+          "showReuseMessage": false
+        },
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        }
+      },
+      {
+        "label": "Атлас · Поиск без модели",
+        "type": "process",
+        "command": "${env:USERPROFILE}/.memory-atlas/bin/task.exe",
+        "args": [
+          "--taskfile",
+          "${env:USERPROFILE}/.memory-atlas/client/query/Taskfile.yml",
+          "search",
+          "ID=${input:id}"
+        ],
+        "options": {
+          "cwd": "${env:USERPROFILE}/.memory-atlas/"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "echo": false,
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "focus": false,
+          "showReuseMessage": false
+        }
+      },
+      {
+        "label": "Атлас · Свести уже выполненный поиск",
+        "type": "process",
+        "command": "${env:USERPROFILE}/.memory-atlas/bin/task.exe",
+        "args": [
+          "--taskfile",
+          "${env:USERPROFILE}/.memory-atlas/client/query/Taskfile.yml",
+          "summarize",
+          "ID=${input:id}"
+        ],
+        "options": {
+          "cwd": "${env:USERPROFILE}/.memory-atlas/"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "echo": false,
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "focus": false,
+          "showReuseMessage": false
+        }
+      },
+      {
+        "label": "Атлас · Обновить рабочий каталог",
+        "type": "process",
+        "command": "${env:USERPROFILE}/.memory-atlas/bin/task.exe",
+        "args": [
+          "--taskfile",
+          "${env:USERPROFILE}/.memory-atlas/client/query/Taskfile.yml",
+          "catalog"
+        ],
+        "options": {
+          "cwd": "${env:USERPROFILE}/.memory-atlas/"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "echo": false,
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "focus": false,
+          "showReuseMessage": false
+        }
+      },
+      {
+        "label": "Атлас · Отсеять проверенные и запрещённые адреса",
+        "type": "process",
+        "command": "${env:USERPROFILE}/.memory-atlas/bin/task.exe",
+        "args": [
+          "--taskfile",
+          "${env:USERPROFILE}/.memory-atlas/client/web/Taskfile.yml",
+          "filter"
+        ],
+        "options": {
+          "cwd": "${env:USERPROFILE}/.memory-atlas/"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "echo": false,
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "focus": false,
+          "showReuseMessage": false
+        }
+      }
+    ]
+  }
+}

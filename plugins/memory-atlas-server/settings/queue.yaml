@@ -1,0 +1,40 @@
+# Рабочая папка — единственная папка входящих копий.
+# Новая версия получает время UTC и SHA-256, даже при совпадении имён.
+rules:
+  - name: "Защищённые поступления"
+    locations: "."
+    subfolders: false
+    filters:
+      - regex: '^[^.~].*\.(?i:age)$'
+      - hash: sha256
+    actions:
+      - move:
+          dest: '{env.ATLAS_DESTINATION}/Файлы/Закрыто/{hash}.age'
+          on_conflict: rename_new
+      - shell:
+          cmd: 'attrib +R "{path}"'
+          run_in_simulation: false
+          ignore_errors: false
+  - name: "Именованные поступления и пометки"
+    locations: "."
+    subfolders: false
+    filters:
+      - regex: '^(?!.*\.(?i:age|tmp|part|crdownload)$)(?P<kind>данные|проект|набор|образец|правило|метка|связь|ветка|навык|источник)__(?P<family>[A-Za-zА-Яа-яЁё0-9-]{1,24})__(?P<item>[A-Za-zА-Яа-яЁё0-9-]{1,36})__(?P<tag>[A-Za-zА-Яа-яЁё0-9+-]{1,36})\.(?P<ext>[A-Za-zА-Яа-яЁё0-9]{1,16})$'
+      - hash: sha256
+    actions:
+      - move:
+          dest: '{env.ATLAS_DESTINATION}/Файлы/Версии/{utcnow().strftime("%Y%m%dT%H%M%S%fZ")}__{hash}__{regex.kind}__{regex.family}__{regex.item}__{regex.tag}.{regex.ext | lower}'
+          on_conflict: rename_new
+      - shell:
+          cmd: 'attrib +R "{path}"'
+          run_in_simulation: false
+          ignore_errors: false
+  - name: "Неразмеченные копии для ручной проверки"
+    locations: "."
+    subfolders: false
+    filters:
+      - regex: '^(?![.~])(?!.*\.(?i:age|tmp|part|crdownload)$)(?!(?P<kind>данные|проект|набор|образец|правило|метка|связь|ветка|навык|источник)__(?P<family>[A-Za-zА-Яа-яЁё0-9-]{1,24})__(?P<item>[A-Za-zА-Яа-яЁё0-9-]{1,36})__(?P<tag>[A-Za-zА-Яа-яЁё0-9+-]{1,36})\.(?P<ext>[A-Za-zА-Яа-яЁё0-9]{1,16})$)[^\\/]+$'
+    actions:
+      - move:
+          dest: '{env.ATLAS_DESTINATION}/Файлы/На проверку/'
+          on_conflict: rename_new

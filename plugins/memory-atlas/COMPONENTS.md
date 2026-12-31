@@ -23,8 +23,15 @@
 | [Magika python-v1.0.3](https://github.com/google/magika/tree/9f225aa480e675af44343b9160f077073ed1b752) | [`9f225aa480e6`](../../upstream/memory-atlas/magika) | Локальный прогноз типа по содержимому |
 | [Siegfried v1.11.9](https://github.com/richardlehane/siegfried/tree/7fb430be27d2284b2cf9390831707ae53d87a4c2) | [`7fb430be27d2`](../../upstream/memory-atlas/siegfried) | Сопоставление с сигнатурами PRONOM и проверка SHA-256 |
 | [SQLite version-3.55.0](https://github.com/sqlite/sqlite/tree/65ceee7c97b1ec3db2c2e76a78f3c254abc1d473) | [`65ceee7c97b1`](../../upstream/memory-atlas/sqlite) | Набор проверенных адресов и локальный отбор выдачи |
+| [PC FileBridge 0.2.5 · ревизия после тега](https://github.com/gexiro-global/pc-filebridge/tree/94ef84f15cafe475f5d742c3b6ec73b088421d69) | [`94ef84f15caf`](../../upstream/memory-atlas/pc-filebridge) | Создание копий в одной папке |
+| [llama.cpp b13368](https://github.com/ggml-org/llama.cpp/tree/7b923e60af99239b876f33c192b736623ab573cf) | [`7b923e60af99`](../../upstream/memory-atlas/llama.cpp) | Чтение изображений и обобщение текста на CPU |
+| [Task 3.55.0](https://github.com/go-task/task/tree/19bf8757e1f557c36fe074eb947b44d443af3016) | [`19bf8757e1f5`](../../upstream/memory-atlas/task) | Очередность готовых программ, проверки и повтор |
+| [age 1.4.0](https://github.com/FiloSottile/age/tree/27282b6f4feedd127d810e21e119d1ca61fcbadb) | [`27282b6f4fee`](../../upstream/memory-atlas/age) | Шифрование до передачи |
+| [md-chunk-lite 1.2.2](https://github.com/tidybytetools/md-chunk-lite/tree/4edd04b84173473d1f7171c331fd3694466d949d) | [`4edd04b84173`](../../upstream/memory-atlas/md-chunk-lite) | Разделение Markdown и обычного текста |
 
-Tesseract, tessdata-fast, OCRmyPDF, pypdfium2 и 7-Zip нужны для [расширенной очереди](OCR.md). Три последних компонента используются в [дополнительных рабочих областях](WORKSPACES.md). Подмодуль языковых данных содержит и другие языки. Для обычной установки достаточно двух указанных файлов. Сборка приложения из исходников не требуется.
+Готовые программы берут из выпусков поставщиков. Закреплены 24 ссылки на исходники. Для PC FileBridge используется точный коммит, сверяйте его вместо одного только номера версии. Отдельные [адреса дистрибутивов и SHA-256](settings/distributions.json) приведены для Windows x64. Для SQLite и модуля vec0 в конце файла указана проверка распакованных программ. Остальные сведения о подготовке приведены в [установке](README.md#setup).
+
+Модель [Qwen3.5-2B в GGUF](https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/tree/f6d5376be1edb4d416d56da11e5397a961aca8ae) поставляется отдельно. Используются `Qwen3.5-2B-Q5_K_M.gguf` и для изображений `mmproj-F16.gguf` той же ревизии. Команды llama.cpp работают локально через CLI без HTTP-сервера. [Веса исходной модели](https://huggingface.co/Qwen/Qwen3.5-2B) и условия их использования опубликованы поставщиком.
 
 Для проверки исходников из корня обычной Git-копии выполните команды ниже. Длинные пути существенны для отдельных примеров TiddlyWiki на Windows. Локальный параметр `-c` действует только в рамках вызова.
 

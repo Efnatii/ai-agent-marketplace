@@ -1,0 +1,165 @@
+version: '3'
+silent: true
+vars:
+  USER: '{{.USERPROFILE | replace "\\" "/"}}'
+  BASE: '{{.USER}}/.memory-atlas'
+  INBOX: '{{.ATLAS_QUEUE | default (printf "%s/Очередь" .BASE) | replace "\\" "/" | trimSuffix "/"}}'
+  CONFIG: '{{.ROOT_DIR | replace "\\" "/"}}'
+  LIB: '{{.ATLAS_LIBRARY | default "D:/Память/Библиотека" | replace "\\" "/" | trimSuffix "/"}}'
+  MODEL: Qwen3.5-2B-Q5_K_M.gguf
+  DB: '"{{.BASE}}/bin/sqlite3.exe" -batch -bail -init NUL'
+env:
+  ATLAS_READ_PATH: '{{.LIB}}'
+  ATLAS_CATALOG: '{{.BASE}}/client/catalog'
+  PYTHONUTF8: '1'
+  PYTHONIOENCODING: utf-8
+  NoDefaultCurrentDirectoryInExePath: '1'
+tasks:
+  search:
+    desc: Поиск по всем разделам input.md с таблицей совпадений
+    requires:
+      vars: [ID]
+    vars:
+      CODE: '{{if regexMatch "^[A-Za-z0-9][A-Za-z0-9_-]{0,62}$" (.ID | default "")}}{{.ID}}{{else}}_invalid{{end}}'
+      WORK: '{{.BASE}}/Запросы/{{.CODE}}'
+    dir: '{{.WORK}}'
+    preconditions:
+      - sh: 'test "{{.CODE}}" != "_invalid" && test -s input.md && test ! -e query.db'
+        msg: Нужна новая личная папка запроса с непустым файлом input.md и коротким идентификатором.
+    cmds:
+      - >-
+        "{{.USER}}/.local/bin/uvx.exe" --no-config --offline --python 3.12 --from md-chunk-lite==1.2.2
+        md-chunk-lite input.md --max-chars 1200 --overlap-chars 120 -o parts.jsonl
+      - >-
+        {{.DB}} -cmd "CREATE TEMP TABLE library AS SELECT '{{.LIB | replace "'" "''"}}' path, '{{.CONFIG | replace "'" "''"}}/hints.json' prefs;"
+        query.db < "{{.CONFIG}}/search.sql"
+      - '{{.DB}} query.db < "{{.CONFIG}}/rank.sql"'
+  semantic:
+    desc: Дополнить поиск векторами из локального каталога
+    requires:
+      vars: [ID]
+    vars:
+      CODE: '{{if regexMatch "^[A-Za-z0-9][A-Za-z0-9_-]{0,62}$" (.ID | default "")}}{{.ID}}{{else}}_invalid{{end}}'
+      WORK: '{{.BASE}}/Запросы/{{.CODE}}'
+      PREPARE: >-
+        {{.DB}} -cmd "CREATE TEMP TABLE runtime AS SELECT '{{.WORK | replace "'" "''"}}' work,
+        'file:{{.BASE | replace "'" "''"}}/client/index/memory.db?mode=ro' catalog;"
+    dir: '{{.WORK}}'
+    preconditions:
+      - sh: 'test "{{.CODE}}" != "_invalid" && test -s query.db && test -s "{{.BASE}}/client/index/memory.db"'
+    env:
+      BASIC_MEMORY_CONFIG_DIR: '{{.WORK}}/intent'
+      BASIC_MEMORY_HOME: '{{.WORK}}/unassigned'
+      BASIC_MEMORY_INDEX_CHANGES: 'false'
+      BASIC_MEMORY_READ_ONLY: 'true'
+      BASIC_MEMORY_AUTO_UPDATE: 'false'
+      BASIC_MEMORY_ENSURE_FRONTMATTER_ON_SYNC: 'false'
+      BASIC_MEMORY_LOGFIRE_ENABLED: 'false'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_OFFLINE: '1'
+      FASTEMBED_CACHE_PATH: '{{.BASE}}/models'
+    cmds:
+      - 'mkdir -p questions intent'
+      - '{{.PREPARE}} query.db < "{{.CONFIG}}/intent.sql"'
+      - >-
+        "{{.USER}}/.local/bin/uvx.exe" --no-config --offline --python 3.12
+        --with fastembed==0.10.1 --with sqlite-vec==0.1.9 --with onnxruntime==1.32.0
+        --from basic-memory==1.1.0 basic-memory reindex --project atlas-questions > embeddings.log 2>&1
+      - >-
+        {{.PREPARE}} -cmd ".load '{{.BASE | replace "'" "''"}}/bin/vec0.dll'"
+        query.db < "{{.CONFIG}}/semantic.sql"
+      - '{{.DB}} query.db < "{{.CONFIG}}/rank.sql"'
+  ask:
+    desc: Разрезать, найти, свести частичные ответы и выдать Ответ.md
+    cmds:
+      - task: search
+      - task: semantic
+      - task: summarize
+  summarize:
+    desc: Получить итог для подготовленного поиска
+    dir: '{{.WORK}}'
+    requires:
+      vars: [ID]
+    vars:
+      CODE: '{{if regexMatch "^[A-Za-z0-9][A-Za-z0-9_-]{0,62}$" (.ID | default "")}}{{.ID}}{{else}}_invalid{{end}}'
+      WORK: '{{.BASE}}/Запросы/{{.CODE}}'
+      LEVELS:
+        sh: '{{.DB}} -readonly "{{.WORK}}/query.db" "SELECT DISTINCT level FROM plan ORDER BY level"'
+    cmds:
+      - for: {var: LEVELS}
+        task: level
+        vars: {DEPTH: '{{.ITEM}}'}
+      - '{{.DB}} query.db < "{{.CONFIG}}/answer.sql"'
+  level:
+    internal: true
+    dir: '{{.WORK}}'
+    vars:
+      CODE: '{{if regexMatch "^[A-Za-z0-9][A-Za-z0-9_-]{0,62}$" (.ID | default "")}}{{.ID}}{{else}}_invalid{{end}}'
+      WORK: '{{.BASE}}/Запросы/{{.CODE}}'
+      GROUPS:
+        sh: '{{.DB}} -readonly "{{.WORK}}/query.db" "SELECT job FROM plan WHERE level={{.DEPTH}} ORDER BY job"'
+      STAGE: '{{.DB}} -cmd "CREATE TEMP TABLE stage AS SELECT {{.DEPTH}} n;" query.db'
+    cmds:
+      - '{{.STAGE}} < "{{.CONFIG}}/prompt.sql"'
+      - for: {var: GROUPS}
+        cmd: >-
+            "{{.BASE}}/bin/llama/llama-completion.exe" -m "{{.BASE}}/models/{{.MODEL}}" --offline
+            --no-display-prompt --no-escape --no-conversation --no-warmup --no-context-shift
+            -ngl 0 -c 8192 -t 5 -tb 6 --temp 0.1 --seed 41 -n 768
+            -f "prompt-{{.DEPTH}}-{{.ITEM}}.txt"
+            > "result-{{.DEPTH}}-{{.ITEM}}.txt" 2> "model-{{.DEPTH}}-{{.ITEM}}.log"
+      - '{{.STAGE}} < "{{.CONFIG}}/gather.sql"'
+  send:
+    desc: Поместить новую размеченную копию payload в очередь
+    requires:
+      vars: [ID, NAME]
+    vars:
+      CODE: '{{if regexMatch "^[A-Za-z0-9][A-Za-z0-9_-]{0,62}$" (.ID | default "")}}{{.ID}}{{else}}_invalid{{end}}'
+      LABEL: '{{if regexMatch "^(данные|проект|набор|образец|правило|метка|связь|ветка|навык|источник)__[A-Za-zА-Яа-яЁё0-9-]{1,24}__[A-Za-zА-Яа-яЁё0-9-]{1,36}__[A-Za-zА-Яа-яЁё0-9+-]{1,36}[.][A-Za-zА-Яа-яЁё0-9]{1,16}$" (.NAME | default "")}}{{.NAME}}{{else}}_invalid{{end}}'
+      WORK: '{{.BASE}}/Запросы/{{.CODE}}'
+    dir: '{{.WORK}}'
+    preconditions:
+      - sh: >-
+          test "{{.CODE}}" != "_invalid" && test "{{.LABEL}}" != "_invalid"
+          && test "{{regexMatch "(?i)[.](age|tmp|part|crdownload)$" .LABEL}}" = "false"
+          && test -f payload && test -d "{{.INBOX}}" && test ! -e "{{.INBOX}}/{{.LABEL}}"
+    cmds:
+      - >-
+        powershell.exe -NoProfile -NonInteractive -Command
+        "[IO.File]::Copy('payload','{{.INBOX | replace "'" "''"}}/.{{.CODE}}.part',0)"
+      - >-
+        powershell.exe -NoProfile -NonInteractive -Command
+        "Move-Item -LiteralPath '{{.INBOX | replace "'" "''"}}/.{{.CODE}}.part'
+        -Destination '{{.INBOX | replace "'" "''"}}/{{.LABEL}}' -ErrorAction Stop"
+  seal:
+    desc: Зашифровать локальный payload и передать только закрытый пакет
+    requires:
+      vars: [ID]
+    vars:
+      CODE: '{{if regexMatch "^[A-Za-z0-9][A-Za-z0-9_-]{0,62}$" (.ID | default "")}}{{.ID}}{{else}}_invalid{{end}}'
+      WORK: '{{.BASE}}/Запросы/{{.CODE}}'
+    dir: '{{.WORK}}'
+    preconditions:
+      - sh: >-
+          test "{{.CODE}}" != "_invalid" && test -s payload && test -s "{{.BASE}}/client/recipient.txt"
+          && test -d "{{.INBOX}}" && test ! -e "{{.INBOX}}/закрыто__{{.CODE}}.age"
+          && test ! -e "{{.INBOX}}/.{{.CODE}}.part"
+    cmds:
+      - >-
+        "{{.BASE}}/bin/age.exe" -R "{{.BASE}}/client/recipient.txt"
+        -o "{{.INBOX}}/.{{.CODE}}.part" payload
+      - >-
+        powershell.exe -NoProfile -NonInteractive -Command
+        "Move-Item -LiteralPath '{{.INBOX | replace "'" "''"}}/.{{.CODE}}.part'
+        -Destination '{{.INBOX | replace "'" "''"}}/закрыто__{{.CODE}}.age' -ErrorAction Stop"
+  catalog:
+    desc: Прочитать опубликованные карточки в локальную копию без удаления исходников
+    dir: '{{.BASE}}/client'
+    preconditions:
+      - sh: 'test -d "{{.LIB}}"'
+        msg: Путь публикации недоступен. Проверьте подключение хранилища и свежесть локальной копии.
+    cmds:
+      - >-
+        powershell.exe -NoProfile -NonInteractive -Command
+        'robocopy.exe $env:ATLAS_READ_PATH $env:ATLAS_CATALOG *.md /E /XO /COPY:DT /DCOPY:T /XJ /R:1 /W:1 /NP /NFL /NDL /NJH /NJS /XD Черновики;
+        if ($LASTEXITCODE -ge 8) {exit $LASTEXITCODE}; exit 0'

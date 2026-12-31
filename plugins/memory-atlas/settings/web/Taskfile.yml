@@ -1,0 +1,34 @@
+version: '3'
+silent: true
+vars:
+  BASE: '{{.USERPROFILE | replace "\\" "/"}}/.memory-atlas'
+  CONFIG: '{{.ROOT_DIR | replace "\\" "/"}}'
+  LIB: '{{.ATLAS_LIBRARY | default "D:/Память/Библиотека" | replace "\\" "/" | trimSuffix "/"}}'
+  AREA: '{{.ATLAS_WEB | default (printf "%s/private" .BASE) | replace "\\" "/"}}'
+  DB: >-
+    "{{.BASE}}/bin/sqlite3.exe" -batch -bail -init NUL -readonly
+    -cmd "CREATE TEMP TABLE library AS SELECT '{{.LIB | replace "'" "''"}}' root;"
+    "{{.AREA}}/Карта веб-поиска.sqlite" ".read '{{.CONFIG}}/prepare.sql'"
+tasks:
+  filter:
+    desc: Показать только новые адреса из Проверить.txt без передачи в сеть
+    dir: '{{.AREA}}/Веб-поиск'
+    cmds:
+      - '{{.DB}}'
+  verify:
+    desc: Сверить два разрешения без отправки запроса
+    dir: '{{.AREA}}/Веб-поиск'
+    cmds:
+      - '{{.DB}} ".read ''{{.CONFIG}}/strict.sql''"'
+  brave:
+    desc: Выполнить разрешённый поиск с заранее согласованными исключениями
+    dir: '{{.AREA}}/Веб-поиск'
+    cmds:
+      - task: verify
+      - 'curl.exe --disable --config "{{.CONFIG}}/provider.conf"'
+      - task: check-results
+  check-results:
+    desc: Проверить сохранённый ответ и оставить новые адреса
+    dir: '{{.AREA}}/Веб-поиск'
+    cmds:
+      - '{{.DB}} ".read ''{{.CONFIG}}/result.sql''"'

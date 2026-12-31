@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "roots": [
+    {
+      "id": "inbox",
+      "label": "Очередь Атласа",
+      "path": "%USERPROFILE%/.memory-atlas/Очередь",
+      "read": false,
+      "create": true
+    }
+  ],
+  "limits": {
+    "maxWriteBytes": 4194304
+  }
+}

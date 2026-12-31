@@ -42,10 +42,10 @@
       "isEditableFile": false,
       "searchSubdirectories": false,
       "fields": {
-        "type": "text/plain",
+        "type": "text/markdown",
         "title": {
           "source": "basename",
-          "prefix": "Реестр · "
+          "prefix": "Реестр/"
         },
         "tags": "Реестр",
         "modified": {
@@ -81,7 +81,7 @@
         "type": "text/plain",
         "title": {
           "source": "basename",
-          "prefix": "Вложения · "
+          "prefix": "Вложения/"
         },
         "tags": "Вложения",
         "modified": {
@@ -102,6 +102,78 @@
           "prefix": "Ветки · "
         },
         "tags": "Ветки",
+        "modified": {
+          "source": "modified"
+        }
+      }
+    },
+    {
+      "path": "D:/Память/Библиотека/Связи",
+      "filesRegExp": "^[^.$~].*\\.[mM][dD]$",
+      "isTiddlerFile": false,
+      "isEditableFile": false,
+      "searchSubdirectories": false,
+      "fields": {
+        "type": "text/markdown",
+        "title": {
+          "source": "basename",
+          "prefix": "Связи/"
+        },
+        "tags": "Связи",
+        "modified": {
+          "source": "modified"
+        }
+      }
+    },
+    {
+      "path": "D:/Память/Библиотека/Наборы",
+      "filesRegExp": "^[^.$~].*\\.[mM][dD]$",
+      "isTiddlerFile": false,
+      "isEditableFile": false,
+      "searchSubdirectories": false,
+      "fields": {
+        "type": "text/markdown",
+        "title": {
+          "source": "basename",
+          "prefix": "Наборы/"
+        },
+        "tags": "Наборы",
+        "modified": {
+          "source": "modified"
+        }
+      }
+    },
+    {
+      "path": "D:/Память/Библиотека/Разметка",
+      "filesRegExp": "^[^.$~].*\\.[mM][dD]$",
+      "isTiddlerFile": false,
+      "isEditableFile": false,
+      "searchSubdirectories": false,
+      "fields": {
+        "type": "text/markdown",
+        "title": {
+          "source": "basename",
+          "prefix": "Разметка/"
+        },
+        "tags": "Разметка",
+        "modified": {
+          "source": "modified"
+        }
+      }
+    },
+    {
+      "path": "D:/Память/Библиотека/Черновики",
+      "filesRegExp": "^[^.$~].*\\.[mM][dD]$",
+      "isTiddlerFile": false,
+      "isEditableFile": false,
+      "searchSubdirectories": false,
+      "fields": {
+        "type": "text/plain",
+        "title": {
+          "source": "basename",
+          "prefix": "Черновики/"
+        },
+        "tags": "Черновики",
         "modified": {
           "source": "modified"
         }

@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "properties": {
+    "facts": {
+      "type": "string"
+    },
+    "structure": {
+      "type": "string"
+    },
+    "review": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "facts",
+    "structure",
+    "review"
+  ],
+  "additionalProperties": false
+}

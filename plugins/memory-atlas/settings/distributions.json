@@ -1,0 +1,83 @@
+{
+  "platform": "windows-x64",
+  "archives_and_data": [
+    {
+      "url": "https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-windows-amd64.zip",
+      "sha256": "127128b0b996b289f83515cf623665c720260cbfbb3546fbf5954e5f50b7b45f",
+      "bytes": 20272849
+    },
+    {
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-win-cpu-x64.zip",
+      "sha256": "6ddc1b22f4d41c191097cb1474e6ccc64d76f006c2b178cb04c61e64cddc103f",
+      "bytes": 27446602
+    },
+    {
+      "url": "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/f6d5376be1edb4d416d56da11e5397a961aca8ae/mmproj-F16.gguf",
+      "sha256": "7035e9cb8d7c6a9681d07eef9a364783e86ea4cd73faab2eabb4f43a101830c7",
+      "bytes": 668227264
+    },
+    {
+      "url": "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/f6d5376be1edb4d416d56da11e5397a961aca8ae/Qwen3.5-2B-Q5_K_M.gguf",
+      "sha256": "1885b3a9195f8cc09da9a7a7a75afdc1e8d5cbf9fc4a499c3961dddea37098ac",
+      "bytes": 1435238656
+    },
+    {
+      "url": "https://github.com/go-task/task/releases/download/v3.55.0/task_windows_amd64.zip",
+      "sha256": "f2f584bb9707daddd351c60e95f18ccee0d9215e95153364a09d78a08a9e5a4c",
+      "bytes": 18861146
+    },
+    {
+      "bytes": 1662272,
+      "url": "https://github.com/ip7z/7zip/releases/download/26.07/7z2607-x64.exe",
+      "sha256": "8e060d5a418d7f546bfe731676c8eccf7955f529f17b15a33bf4059200c37e49"
+    },
+    {
+      "bytes": 601600,
+      "url": "https://github.com/ip7z/7zip/releases/download/26.07/7zr.exe",
+      "sha256": "62eaefc9b69b9e9946438f552ba465521988c10611ed5e703e6bbb15747f2beb"
+    },
+    {
+      "bytes": 20531742,
+      "url": "https://github.com/tesseract-ocr/tesseract/releases/download/5.5.6/tesseract-ocr-w64-setup-5.5.6.20261219.exe",
+      "sha256": "094084a2c183be3b2d834ae5e15a942ebb85695ea164b1364e50d650c931d7e8"
+    },
+    {
+      "bytes": 4113088,
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/88169441a5a6de8aa40939d709b3db1ab4270774/eng.traineddata",
+      "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+    },
+    {
+      "bytes": 3861738,
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/88169441a5a6de8aa40939d709b3db1ab4270774/rus.traineddata",
+      "sha256": "e16e5e036cce1d9ec2b00063cf8b54472625b9e14d893a169e2b0dedeb4df225"
+    },
+    {
+      "url": "https://github.com/richardlehane/siegfried/releases/download/v1.11.9/siegfried_1-11-9_win64_static.zip",
+      "sha256": "9b30d4e6ab9517e2e20f3d0b952e3f816899ecfe264c8bb3a7c9dab56b2d8b75",
+      "bytes": 7407994
+    },
+    {
+      "url": "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-x86_64-pc-windows-msvc.zip",
+      "sha256": "f418ae83e63046a94a7b5f3a44bf3a169f66e689164856ecee02547131c73931",
+      "bytes": 1782487
+    },
+    {
+      "url": "https://github.com/watchexec/watchexec/releases/download/v2.10.0/watchexec-2.10.0-x86_64-pc-windows-msvc.zip",
+      "sha256": "a76a5823c06197e0703d4f72e912e20e77ddff8968b9a9cb26c16dff4679c3aa",
+      "bytes": 3986150
+    }
+  ],
+  "verified_executables": [
+    {
+      "source": "https://www.sqlite.org/2026/sqlite-tools-win-x64-3550000.zip",
+      "archive_sha3_256": "44f171f4e6a60b71f07863c30047862cf0a0d0dc980e9db2c11bb14ed447d890",
+      "name": "sqlite3.exe",
+      "sha256": "12fcfacba589ec810d824688074c7b5065e0f117378fc5a50a3816a9dc158b18"
+    },
+    {
+      "source": "sqlite-vec==0.1.9",
+      "name": "vec0.dll",
+      "sha256": "fcf98662a7ad9dce394b96a88f91032047823831b951c76636787c312a6476e6"
+    }
+  ]
+}

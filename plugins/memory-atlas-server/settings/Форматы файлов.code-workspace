@@ -6,7 +6,7 @@
     },
     {
       "name": "Очередь",
-      "path": "D:/Память/Очередь"
+      "path": "Очередь"
     }
   ],
   "settings": {
@@ -172,7 +172,7 @@
           "-utc",
           "-nr",
           "--",
-          "D:/Память/Очередь"
+          "${env:USERPROFILE}/.memory-atlas/Очередь"
         ],
         "options": {
           "cwd": "${env:USERPROFILE}/.memory-atlas"

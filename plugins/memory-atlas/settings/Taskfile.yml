@@ -1,0 +1,56 @@
+version: '3'
+silent: true
+vars:
+  USER: '{{.USERPROFILE | replace "\\" "/"}}'
+  BASE: '{{.ATLAS_PROFILE | default (printf "%s/.memory-atlas" .USER) | replace "\\" "/" | trimSuffix "/"}}'
+  BIN: '{{.ATLAS_BIN | default (printf "%s/bin" .BASE) | replace "\\" "/" | trimSuffix "/"}}'
+  CONFIG: '{{.ROOT_DIR | replace "\\" "/"}}'
+  UP: '{{.ATLAS_UPSTREAM | default (printf "%s/../../../upstream/memory-atlas" .CONFIG) | replace "\\" "/" | trimSuffix "/"}}'
+env:
+  NoDefaultCurrentDirectoryInExePath: '1'
+tasks:
+  setup:
+    desc: Подготовить новый клиентский профиль из проверенных компонентов
+    dir: '{{.BASE}}'
+    preconditions:
+      - sh: >-
+          test -s "{{.BIN}}/sqlite3.exe" && test ! -e client && test ! -e "private/Карта веб-поиска.sqlite"
+          && test ! -e "Ответ по памяти.code-workspace" && test ! -e "Открыть.code-workspace" && test ! -e "Карта веб-поиска.code-workspace"
+        msg: Требуется подготовленная консоль SQLite и новый профиль. Обновление действующих настроек выполняется отдельно.
+      - sh: >-
+          test "$(git -C "{{.UP}}/pc-filebridge" rev-parse HEAD)" = 94ef84f15cafe475f5d742c3b6ec73b088421d69
+        msg: Нужен закреплённый подмодуль PC FileBridge. Укажите каталог ATLAS_UPSTREAM.
+    cmds:
+      - 'mkdir -p client/query client/web client/index client/catalog client/devices client/sessions client/pc-filebridge "Очередь" "Запросы" "private/Веб-поиск"'
+      - >-
+        git -C "{{.UP}}/pc-filebridge" archive --format=tar HEAD | tar.exe -xf - -C client/pc-filebridge
+      - 'npm.cmd ci --prefix "{{.BASE}}/client/pc-filebridge" --ignore-scripts --omit=dev --no-audit --no-fund --prefer-offline'
+      - >-
+        "{{.BIN}}/sqlite3.exe" -batch -bail -init NUL -cmd
+        "CREATE TEMP TABLE runtime AS SELECT '{{.CONFIG | replace "'" "''"}}' configs,
+        '{{.BASE | replace "'" "''"}}' base;"
+        :memory: < "{{.CONFIG}}/profile.sql"
+      - >-
+        "{{.BIN}}/sqlite3.exe" -batch -bail -init NUL "private/Карта веб-поиска.sqlite" < "{{.CONFIG}}/web-schema.sql"
+      - task: doctor
+  doctor:
+    desc: Сверить способ доступа, каталог, движок поиска и установку клиента
+    dir: '{{.BASE}}'
+    preconditions:
+      - sh: >-
+          test -s "{{.BIN}}/task.exe" && test -s "{{.BIN}}/sqlite3.exe" && test -s "{{.BIN}}/vec0.dll"
+          && test -s "client/pc-filebridge/mcp/server.mjs" && test -d "client/pc-filebridge/node_modules"
+          && test -s "client/query/Taskfile.yml" && test -s "client/web/Taskfile.yml"
+          && test -s "client/index/config.json" && test -s "client/pc-filebridge/config/roots.local.json"
+          && test -d "Очередь" && test -d "client/catalog"
+    cmds:
+      - >-
+        "{{.BIN}}/sqlite3.exe" -batch -bail -init NUL -cmd ".load '{{.BIN | replace "'" "''"}}/vec0.dll'"
+        :memory: "CREATE TEMP TABLE checks(ok INTEGER NOT NULL CHECK(ok=1));
+        INSERT INTO checks SELECT json_array_length(x,'$.roots')=1 AND x->>'$.roots[0].id'='inbox'
+        AND (x->>'$.roots[0].read')=0 AND (x->>'$.roots[0].create')=1
+        AND replace(x->>'$.roots[0].path',char(92),'/')='{{.BASE | replace "'" "''"}}/Очередь'
+        FROM (SELECT cast(readfile('client/pc-filebridge/config/roots.local.json') AS TEXT) x);
+        INSERT INTO checks SELECT replace(json_extract(cast(readfile('client/index/config.json') AS TEXT),'$.projects.memory-atlas.path'),char(92),'/')='{{.BASE | replace "'" "''"}}/client/catalog';
+        SELECT 'OK client, SQLite '||sqlite_version()||', sqlite-vec '||vec_version();"
+      - 'node.exe --permission --version'

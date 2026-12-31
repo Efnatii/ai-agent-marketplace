@@ -33,10 +33,16 @@ codex plugin add my-e3@efnatii-ai-agent-marketplace
 
 ## Атлас памяти
 
-[Атлас памяти](plugins/memory-atlas/README.md) подключает локальную библиотеку через Basic Memory. Поиск работает по смыслу, обозначениям и ссылкам между карточками. Данные и профиль Windows хранятся отдельно. Перед первым подключением [настройте личный каталог](plugins/memory-atlas/README.md#setup).
+В [Атласе памяти](plugins/memory-atlas/README.md) клиент ищет по открытым данным, принимает длинные задания и передаёт копии или пометки в одну папку. [Узел хранения](plugins/memory-atlas-server/README.md) самостоятельно разбирает поступления и ведёт снимки. Перед подключением [подготовьте окружение](plugins/memory-atlas/README.md#setup). Плагины устанавливают в разных профилях.
 
 ```sh
 codex plugin add memory-atlas@efnatii-ai-agent-marketplace
+```
+
+Для оператора хранилища в его отдельном профиле выполните
+
+```sh
+codex plugin add memory-atlas-server@efnatii-ai-agent-marketplace
 ```
 
 ## Native и Code Mode
