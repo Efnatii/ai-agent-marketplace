@@ -1,0 +1,199 @@
+{
+  "folders": [
+    {
+      "name": "Файлы",
+      "path": "D:/Память/Файлы"
+    },
+    {
+      "name": "Очередь",
+      "path": "D:/Память/Очередь"
+    }
+  ],
+  "settings": {
+    "files.autoSave": "off",
+    "files.encoding": "utf8",
+    "files.eol": "\n",
+    "search.followSymlinks": false,
+    "editor.wordWrap": "on",
+    "task.allowAutomaticTasks": "off",
+    "editor.minimap.enabled": false,
+    "files.readonlyInclude": {
+      "**/*": true
+    },
+    "files.restoreUndoStack": false,
+    "search.useIgnoreFiles": false
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Тип · Обе проверки открытого файла",
+        "dependsOrder": "sequence",
+        "dependsOn": [
+          "Тип · Сигнатура и SHA-256 открытого файла",
+          "Тип · Прогноз модели для открытого файла"
+        ],
+        "problemMatcher": [],
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        }
+      },
+      {
+        "label": "Тип · Сигнатура и SHA-256 открытого файла",
+        "type": "process",
+        "command": "${env:USERPROFILE}/.memory-atlas/bin/siegfried/sf.exe",
+        "args": [
+          "-home",
+          "${env:USERPROFILE}/.memory-atlas/bin/siegfried",
+          "-csv",
+          "-hash",
+          "sha256",
+          "-utc",
+          "-nr",
+          "--",
+          "${file}"
+        ],
+        "options": {
+          "cwd": "${env:USERPROFILE}/.memory-atlas"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "echo": false,
+          "reveal": "always",
+          "panel": "shared",
+          "clear": false,
+          "focus": false,
+          "showReuseMessage": false
+        }
+      },
+      {
+        "label": "Тип · Прогноз модели для открытого файла",
+        "type": "process",
+        "command": "uvx.exe",
+        "args": [
+          "--no-config",
+          "--offline",
+          "--python",
+          "3.12",
+          "--from",
+          "magika==1.0.3",
+          "magika",
+          "--no-colors",
+          "--no-dereference",
+          "--format",
+          "%l | %m | %d | %S | %p",
+          "--",
+          "${file}"
+        ],
+        "options": {
+          "cwd": "${env:USERPROFILE}/.memory-atlas"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "echo": false,
+          "reveal": "always",
+          "panel": "shared",
+          "clear": false,
+          "focus": false,
+          "showReuseMessage": false
+        }
+      },
+      {
+        "label": "Тип · Сигнатура и SHA-256 по пути",
+        "type": "process",
+        "command": "${env:USERPROFILE}/.memory-atlas/bin/siegfried/sf.exe",
+        "args": [
+          "-home",
+          "${env:USERPROFILE}/.memory-atlas/bin/siegfried",
+          "-csv",
+          "-hash",
+          "sha256",
+          "-utc",
+          "-nr",
+          "--",
+          "${input:source}"
+        ],
+        "options": {
+          "cwd": "${env:USERPROFILE}/.memory-atlas"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "echo": false,
+          "reveal": "always",
+          "panel": "shared",
+          "clear": false,
+          "focus": false,
+          "showReuseMessage": false
+        }
+      },
+      {
+        "label": "Тип · Прогноз модели по пути",
+        "type": "process",
+        "command": "uvx.exe",
+        "args": [
+          "--no-config",
+          "--offline",
+          "--python",
+          "3.12",
+          "--from",
+          "magika==1.0.3",
+          "magika",
+          "--no-colors",
+          "--no-dereference",
+          "--format",
+          "%l | %m | %d | %S | %p",
+          "--",
+          "${input:source}"
+        ],
+        "options": {
+          "cwd": "${env:USERPROFILE}/.memory-atlas"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "echo": false,
+          "reveal": "always",
+          "panel": "shared",
+          "clear": false,
+          "focus": false,
+          "showReuseMessage": false
+        }
+      },
+      {
+        "label": "Тип · Сигнатуры верхнего уровня очереди",
+        "type": "process",
+        "command": "${env:USERPROFILE}/.memory-atlas/bin/siegfried/sf.exe",
+        "args": [
+          "-home",
+          "${env:USERPROFILE}/.memory-atlas/bin/siegfried",
+          "-csv",
+          "-hash",
+          "sha256",
+          "-utc",
+          "-nr",
+          "--",
+          "D:/Память/Очередь"
+        ],
+        "options": {
+          "cwd": "${env:USERPROFILE}/.memory-atlas"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "echo": false,
+          "reveal": "always",
+          "panel": "shared",
+          "clear": false,
+          "focus": false,
+          "showReuseMessage": false
+        }
+      }
+    ],
+    "inputs": [
+      {
+        "id": "source",
+        "type": "promptString",
+        "description": "Полный локальный путь к одной завершённой копии файла без кавычек"
+      }
+    ]
+  }
+}

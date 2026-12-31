@@ -20,8 +20,11 @@
 | [ocrmypdf 17.16.1](https://github.com/ocrmypdf/OCRmyPDF/tree/7d9cd94ffdf02f31551555a0e2387f8fdcd534eb) | [`7d9cd94ffdf0`](../../upstream/memory-atlas/ocrmypdf) | Текст с растровых страниц PDF |
 | [pypdfium2 5.16.1](https://github.com/pypdfium2-team/pypdfium2/tree/5aba4da57e2688567af69aaa626841b1ef8246af) | [`5aba4da57e26`](../../upstream/memory-atlas/pypdfium2) | Растеризация страниц для OCR |
 | [7zip 26.07](https://github.com/ip7z/7zip/tree/c1cca6e5e2f62b5db537c5ab7c2d918e6718cc9b) | [`c1cca6e5e2f6`](../../upstream/memory-atlas/7zip) | Распаковка поставки Windows без запуска установщика |
+| [Magika python-v1.0.3](https://github.com/google/magika/tree/9f225aa480e675af44343b9160f077073ed1b752) | [`9f225aa480e6`](../../upstream/memory-atlas/magika) | Локальный прогноз типа по содержимому |
+| [Siegfried v1.11.9](https://github.com/richardlehane/siegfried/tree/7fb430be27d2284b2cf9390831707ae53d87a4c2) | [`7fb430be27d2`](../../upstream/memory-atlas/siegfried) | Сопоставление с сигнатурами PRONOM и проверка SHA-256 |
+| [SQLite version-3.55.0](https://github.com/sqlite/sqlite/tree/65ceee7c97b1ec3db2c2e76a78f3c254abc1d473) | [`65ceee7c97b1`](../../upstream/memory-atlas/sqlite) | Набор проверенных адресов и локальный отбор выдачи |
 
-Последние пять позиций нужны только для [расширенной очереди](OCR.md). Подмодуль языковых данных содержит и другие языки. Для обычной установки достаточно двух указанных файлов. Сборка приложения из исходников не требуется.
+Tesseract, tessdata-fast, OCRmyPDF, pypdfium2 и 7-Zip нужны для [расширенной очереди](OCR.md). Три последних компонента используются в [дополнительных рабочих областях](WORKSPACES.md). Подмодуль языковых данных содержит и другие языки. Для обычной установки достаточно двух указанных файлов. Сборка приложения из исходников не требуется.
 
 Для проверки исходников из корня обычной Git-копии выполните команды ниже. Длинные пути существенны для отдельных примеров TiddlyWiki на Windows. Локальный параметр `-c` действует только в рамках вызова.
 

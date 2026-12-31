@@ -62,3 +62,15 @@
 	path = upstream/memory-atlas/7zip
 	url = https://github.com/ip7z/7zip.git
 	shallow = true
+[submodule "upstream/memory-atlas/magika"]
+	path = upstream/memory-atlas/magika
+	url = https://github.com/google/magika.git
+	shallow = true
+[submodule "upstream/memory-atlas/siegfried"]
+	path = upstream/memory-atlas/siegfried
+	url = https://github.com/richardlehane/siegfried.git
+	shallow = true
+[submodule "upstream/memory-atlas/sqlite"]
+	path = upstream/memory-atlas/sqlite
+	url = https://github.com/sqlite/sqlite.git
+	shallow = true
