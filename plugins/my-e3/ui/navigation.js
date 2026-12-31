@@ -71,7 +71,7 @@ function workModes(id){
    [['constraints','Границы подбора'],['equipment','Исполнения'],['admission','Питание']]:[])];
  case 'schedule':return [['diagram','По времени','sample_intervals'],['bounds','Все наблюдения','interval_scope'],['order','Между аппаратами','timing_couplings'],['fit','Выбор выдержки','time_fit'],
   ['devices','Комплекты','timer_sets'],['starts','Пуск и пауза','timer_limits'],['candidates','Исполнения','timer_screen'],['ports','Вход и сброс','timer_port_events'],
-  ['ownership','Приоритет команд','arbitration_cases'],['replies','Обратная связь','actuation_links'],
+  ['ownership','Приоритет команд','arbitration_cases'],['replies','Обратная связь','actuation_links'],['strokes','Ход привода','drive_times'],['missed','Пропущенные точки','missed_snapshots'],
   ['deviations','Разброс времени','corner_disagreements'],['restore','Возврат питания','timer_recovery'],['decisions','Условия решений','command_rulings'],
   ['guards','Точки испытаний','pulse_guards'],['pulses','Импульсы','pulse_outputs'],['matrix','Матрица Δt'],['windows','События']].filter(x=>!x[2]||has(x[2]));
  case 'operation':return [['base','Основной состав'],['all','Сравнить составы']];

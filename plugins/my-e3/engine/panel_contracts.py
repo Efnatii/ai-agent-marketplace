@@ -55,6 +55,7 @@ SHAPES={
     'pickup':(('input',),()),
     'sensor':(('input','unit','samples'),()),
     'audit':(('method',),()),
+    'relative_order':(('given','must','cases'),()),
     'window':(('mode','given','must','within_ms'),('after_ms','hold_ms','unless','response','cases')),
     'pulse':(('output','cases','min_exclusive_ms'),('max_ms','unless')),
     'timer_input':(('output','cases','aspect'),()),
@@ -209,6 +210,9 @@ def validate(q, records, current, model=None):
                 if field in q:ensure(model['inputs'].get(q[field],{}).get('kind')=='supply','Нужен вход питания')
     if kind=='current':
         ensure(q['regime'] in ('all','permitted','no_charge','regulated'),'Режим ограничения тока')
+    if kind=='relative_order':
+        ensure(q.get('use','diagnostic')=='diagnostic','Порядок без заданного срока служит диагностике')
+        ensure(F.parse(q['given'])!=F.parse(q['must']),'Пуск и результат должны различаться')
     if kind=='window':
         ensure(q['mode'] in ('event','transition'),'Режим временного условия')
         validate_time(q)
@@ -426,9 +430,12 @@ def measure(q,model,data):
         r=model['external'][q['interface']]
         matched=r['direction']==q['direction'] and r['owner']==q.get('owner',r['owner'])
         return matched,dict(direction=r['direction'],owner=r['owner'],confirmed=r['confirmed'])
+    if kind=='relative_order':
+        from .panel_events import relative_order
+        return relative_order(q,data.get('scenarios',[]))
     if kind=='window':
         t=evaluate(dict(q,refs=[q['ref']]),data.get('scenarios',[]))
-        return (t['passed'] if t['observed'] else None),{k:v for k,v in t.items() if k not in ('observations','title','refs')}
+        return (t['passed'] if t['observed'] else None),{k:v for k,v in t.items() if k not in ('id','title','refs')}
     if kind=='pulse':
         from .panel_timefit import measure
         return measure(q,model,data)
@@ -530,8 +537,7 @@ def evaluate_all(it,model,data):
     for q in sorted(it.get('contracts',[]),key=lambda c:c['kind']=='function_trace'):
         # Several clauses can require the same observation. Run it once and
         # leave separate, individually revocable references to the result.
-        experiment=digest(q if q['kind']=='window' else
-                          {k:v for k,v in q.items()if k not in ('id','ref','quote','title','basis','use')})
+        experiment=digest({k:v for k,v in q.items()if k not in ('id','ref','quote','title','basis','use')})
         reused=False
         target=amend.get(q['ref'],{})
         stale=q.get('basis')!=next(iter(target.get('amendments',[])[-1:]),None) or not target.get('active',True)

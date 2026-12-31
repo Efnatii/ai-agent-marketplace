@@ -35,7 +35,7 @@ function installEvidence(){
   f.needs=uniq((required+' '+extra).split(' ').filter(Boolean));
   studioTabs.set(id,f);tabs.push([id,evidenceNames[id]]);
  };
- register('schedule',scheduleBoard,'command_limits','command_windows timing_couplings time_fit pulse_guards pulse_outputs timer_sets timer_inputs timer_limits timer_choices timer_port_events timer_screen contract_results interval_scope sample_intervals arbitration_cases actuation_links corner_disagreements timer_recovery command_rulings');
+ register('schedule',scheduleBoard,'command_limits','command_windows timing_couplings time_fit pulse_guards pulse_outputs timer_sets timer_inputs timer_limits timer_choices timer_port_events timer_screen contract_results interval_scope sample_intervals arbitration_cases actuation_links corner_disagreements timer_recovery command_rulings missed_snapshots drive_times');
  register('branch',branchBoard,'search_tree','decision_limits physical_measures');
  if(hasSection('memory_paths')){
    register('memory',memoryBoard,'memory_paths','memory_scope memory_lifecycle coil_motion');
@@ -361,7 +361,7 @@ function scheduleBoard(){
  const links=D.timing_couplings||[],all=D.command_limits||[],items=D.command_windows||[];
  const switches=modeBar();
  const mode=sel.schedule;
- if(['ownership','deviations','replies','restore','decisions'].includes(mode))return chronology.board(mode,switches);
+ if(['ownership','deviations','replies','strokes','missed','restore','decisions'].includes(mode))return chronology.board(mode,switches);
  if(mode==='diagram'&&D.sample_intervals?.length)return intervalPlot(switches);
  if(mode==='bounds'&&D.interval_scope)return boundsBoard(switches);
  if(mode==='fit'&&D.time_fit?.length)return fitBoard(switches);
@@ -677,7 +677,7 @@ function evidenceAction(t,k){
     const q=D.command_limits.find(z=>z.signal===k);
     side(k,heading(q.article||q.device,3)+format({'Мин.':ms(q.low),'Номинал':ms(q.nominal),'Макс.':ms(q.high),'Допуск':ms(q.tolerance),'Дополнительный разброс':ms(q.additional)})+btn('События','timeFn',k)+btn('Выбор','searchFn',k)+split('Основания',references(q.refs))+raw(q,'Исходные величины'));break}
   case 'eventWindow':{
-    const q=D.command_windows[k];side(q.signal,chip(q.case,'quickCase',q.case)+note(windowName[q.status]||q.status)+format({'Начало':ms(q.begin),'Конец':ms(q.end),'Допустимо':ms(q.low)+' … '+ms(q.high),'Получено':ms(q.ms),'Запас':ms(q.margin)})+btn('К функции','centerFn',q.signal)+raw(q));break}
+    const q=D.command_windows[k];side(q.signal,chip(q.case,'quickCase',q.case)+note(windowName[q.status]||q.status)+format({'Начало':ms(q.begin),'Конец':ms(q.end),'Допустимо':ms(q.low)+' … '+ms(q.high),'Получено':ms(q.ms),'Запас':ms(q.margin)})+chronology.cutoff(q.cancel)+btn('К функции','centerFn',q.signal)+raw(q));break}
   case 'scenarioPeak':{const where=cycle;showPeak(k,where).catch(fault);break}
   case 'pair':joinDetail(k).catch(fault);break;
   case 'faultInfo':faultInfo(k);break;

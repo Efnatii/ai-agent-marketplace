@@ -197,7 +197,10 @@ def validate(m,reg):
         for k in tokens(x['check'],30):sig(k)
         if x['area']=='internal':ensure(x['check'],'Внутренняя функция без критерия')
     for x in m.get('resources',[]):
-        fields(x,('id','title','refs','category','require','source'),('limits','article','url','verified','behaviors','contact_sets','timing_interface','parallel','contact_ratings'))
+        fields(x,('id','title','refs','category','require','source'),('limits','article','url','verified','behaviors','contact_sets','timing_interface','parallel','contact_ratings','motion_basis'))
+        if 'motion_basis' in x:
+            from .panel_drive_time import check_basis
+            check_basis(x)
         if 'contact_ratings' in x:
             from .panel_contact_facts import duty
             ensure(x.get('article') and (x.get('contact_sets') or x['category']=='ac_contact'), 'Для пределов укажите контакт и артикул')

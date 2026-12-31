@@ -170,8 +170,27 @@ def criterion(check,data):
             seen.add(q['case'])
             dest=failures if aspect=='maintained' else pending
             dest.append({k:v for k,v in q.items()if k!='profile'})
+    # The model can demonstrate holding after the SET drops even when the
+    # candidate is edge triggered. A missing mismatch record does not verify it.
+    extra={}
+    if aspect=='maintained':
+        from .panel_lifecycle import evaluate_cycle
+        fit,model=evaluate_cycle(check,data)
+        risks=defaultdict(list)
+        for q in data.get('timer_port_events',[]):
+            if q['signal']==name and q['case'] in cases and q['kind'] in ('power_reset','rearm','ready'):
+                risks[q['case']].append({k:q.get(k) for k in ('kind','time','observed','minimum','consequence')})
+        kind=next((x.get('device') or {} for x in data.get('cell_plan',[]) if x['signal']==name),{})
+        control=(kind.get('interface') or {}).get('control','unknown')
+        for p in model['cycles']:
+            if not p['pickup'] or p['removed'] is None:continue
+            key=p['case']
+            seen.add(key)
+            pending.append(dict(case=key,control=control,start=p['start'],removed=p['removed'],
+                                end=p['end'],held_ms=p['held_ms'],model_only=True,risks=risks[key]))
+        extra=dict(held_in_model=fit,model_cycles=model['cycles'],control=control,risks=dict(risks))
     missing=sorted(cases-seen)
     status=False if failures else None if missing or pending or not values else True
     return status,dict(output=name,aspect=aspect,observed=sorted(seen),missing=missing,conforms=values,
-                       failed=failures,pending=pending,physical_approval=False,
+                       failed=failures,pending=pending,physical_approval=False,**extra,
                        scope='Проверка совместимости модели с выбранным режимом. Измерения на изделии не выполнялись.')

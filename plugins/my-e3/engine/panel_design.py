@@ -9,7 +9,7 @@ def revise(item, edits):
     fields(edits, (), ('supply', 'observe', 'indicator_phase', 'watch_supply', 'telemetry',
                        'drive', 'consumption', 'meter_phase', 'contacts', 'dry_status','feedback',
                        'observe_until_ms','protection','regulator','selector_range','local_residual',
-                       'contact_limit','contact_form','contact_rating','parallel_store','basis','feedback_supply','output_package'))
+                       'drive_time','contact_limit','contact_form','contact_rating','parallel_store','basis','feedback_supply','output_package'))
     mods = item['modules']
     inputs = {k:q for m in mods for k,q in m.get('inputs',{}).items()}
     logic = {k:q for m in mods for k,q in m.get('logic',{}).items()}
@@ -98,6 +98,9 @@ def revise(item, edits):
                 string(spec['source'],400)
                 q.update(url=spec['url'],source=spec['source'])
                 q['limits'].update(low_v=spec['low_v'],high_v=spec['high_v'])
+            elif group=='drive_time':
+                from .panel_drive_time import configure
+                configure(resources.get(name),spec)
             elif group=='contact_form':
                 from .panel_contact_facts import add_form
                 add_form(mods,name,spec)

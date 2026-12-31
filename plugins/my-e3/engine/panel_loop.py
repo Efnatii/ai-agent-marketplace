@@ -88,6 +88,8 @@ def drives(m):
         ensure({'open','close'}<=signals.keys(),'Нужны обе команды привода '+name)
         result[name]=dict(duty=name,commands=signals,card=card['id'],refs=d['refs'],kind=card['require']['kind'],
                          feed=m['logic'][signals['close']]['supply'],
+                         release_feed=m['logic'][signals['open']]['supply'],
+                         open_min_ms=card.get('motion_basis',{}).get('open_min_ms'),
                          timings={k:cfg.get(k,0) for k in ('make_ms','open_ms','min_ms')},
                          source=card['source'],verified=card.get('verified',False))
     return result
@@ -183,14 +185,22 @@ class Loop:
             prev=self.pending.get(d)
             if prev and prev['close'] and not stop and info['kind']=='pulse' and signals[info['feed']]:
                 if t-prev['start']>timing['min_ms']:req=True
+            if (prev and not prev['close'] and prev.get('open_command') and info['kind']=='pulse'
+                    and info.get('open_min_ms') is not None):
+                # A release path through undervoltage is not a continuous motor command.
+                if not signals[info['release_feed']]:prev['open_command']=False
+                elif t-prev['start']>info['open_min_ms']:req=False
+                elif not signals[links['open']]:prev['open_command']=False
             if req==self.state[name]:req=None
             if d in self.pending and req!=self.pending[d]['close']:
                 self.cancel(t,d,'priority' if stop else 'withdrawn')
             if req is None or d in self.jams:continue
             if d not in self.pending:
-                # The minimum is strict for a make command and applies to this model at 1 ms resolution.
-                duration=max(timing['make_ms'],timing['min_ms']+1) if req else timing['open_ms']
-                self.pending[d]=dict(start=t,due=t+duration,close=req)
+                # The spring can move before the guaranteed command duration.
+                # Pulse qualification is independently assessed on the output trace.
+                duration=timing['make_ms'] if req else timing['open_ms']
+                self.pending[d]=dict(start=t,due=t+duration,close=req,
+                    open_command=bool(not req and signals[links['open']]))
                 self.note(t,d,'request',**self.pending[d])
             step=self.pending[d]
             if step['due']>t:continue

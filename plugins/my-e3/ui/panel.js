@@ -1136,7 +1136,7 @@ async function init(){
       if(mode==='checks')opts.studyFilter=['relevant','delta','negative','unknown','all'].includes(zone)?zone:'relevant';
       if(zone&&['table','skipped'].includes(mode))opts.trialLink=zone
     }
-    if(name==='schedule'&&['diagram','matrix','windows','order','fit','guards','pulses','devices','starts','ports','bounds','candidates','ownership','deviations','replies','restore','decisions'].includes(mode)){
+    if(name==='schedule'&&['diagram','matrix','windows','order','fit','guards','pulses','devices','starts','ports','bounds','candidates','ownership','deviations','replies','strokes','missed','restore','decisions'].includes(mode)){
       if(mode==='diagram'){
         const [id,time]=zone.split('~');
         opts.intervalIndex=/^\d+$/.test(id)?Number(id):null;

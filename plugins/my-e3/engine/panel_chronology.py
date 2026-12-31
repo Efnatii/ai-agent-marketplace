@@ -52,6 +52,7 @@ def _pairs(model,actions):
                            sink=signal,aspect=aspect,expected=goal,alternatives=len(inputs),
                            supply=model['inputs'][signal].get('feedback_supply') if signal else None,
                            resource=card,rating_ms=device.get('limits',{}).get(parameter),
+                           upper_exclusive_ms=device.get('motion_basis',{}).get('make_lt_ms' if parameter=='make_ms' else 'open_lt_ms') if parameter else None,
                            verified_card=bool(device.get('verified')),observations=[])
 
 
@@ -95,7 +96,9 @@ def relationships(model,data):
                                 'after_release' if end is not None and receipt>=end else 'during')
                             if actual!=goal:status='wrong_direction'
                     ms=receipt-start if receipt is not None else None
+                    generated='plant_events' in case and bool(model.get('inputs',{}).get(sink,{}).get('observe'))
                     out['observations'].append(dict(case=case['id'],start=start,end=end,receipt=receipt,
+                        basis='computed' if generated else 'external',
                         elapsed_ms=ms,status=status,feedback_power=valid,
                         difference_ms=round(ms-out['rating_ms'],6) if ms is not None and out['rating_ms'] is not None else None,
                         uncertain=bool(case.get('uncertain') or not case.get('equivalents',True))))
@@ -104,7 +107,12 @@ def relationships(model,data):
         observed=[r['elapsed_ms']for r in rows if r['status'] in ('during','after_release')and not r['uncertain']]
         g.update(low_ms=min(observed,default=None),high_ms=max(observed,default=None),
                  sample_count=len(observed),totals=dict(Counter(x['status']for x in rows)),physical_approval=False,
-                 proof='scenario_input',deadline_ms=None)
+                 proof='separate_origins',deadline_ms=None,origins=dict(Counter(x['basis'] for x in rows)))
+        g['bands']={}
+        for key in ('computed','external'):
+            values=[r['elapsed_ms']for r in rows if r['basis']==key and r['status'] in
+                    ('during','after_release')and not r['uncertain']]
+            g['bands'][key]=dict(count=len(values),low=min(values,default=None),high=max(values,default=None))
     return groups
 
 
@@ -143,6 +151,32 @@ def discrepancies(model,data):
     return list(results.values())
 
 
+def snapshots(data):
+    """Preserve the failed point. A neighbouring interval is diagnostic only."""
+    from .panel_events import evaluated
+    ordered=defaultdict(list)
+    for check in data.get('contract_results',()):
+        if check.get('kind')!='relative_order' or check.get('retired'):continue
+        for record in check['result'].get('rows',()):
+            ordered[record['case']].append(dict(record,id=check['id'],ref=check['ref']))
+    out=[]
+    for run in data.get('scenarios',()):
+        for item in run.get('checks',()):
+            if item.get('passed') is not False:continue
+            rule=F.parse(item['expr'])
+            t=item['t']
+            ticks,values=evaluated(run,[rule])
+            valid=[dict(begin=stamp,until=ticks[i+1] if i+1<len(ticks) else None)
+                   for i,stamp in enumerate(ticks) if values[i][0]]
+            prev=next((x for x in reversed(valid) if x['until'] is not None and x['until']<=t),None)
+            nxt=next((x for x in valid if x['begin']>t),None)
+            out.append(dict(case=run['id'],t=t,expr=item['expr'],signals=sorted(F.names(rule)),
+                 observed=item['state'],before=prev,after=nxt,elapsed_after_end=t-prev['until'] if prev else None,
+                 wait_until_start=nxt['begin']-t if nxt else None,
+                 refs=run.get('refs',[]),additional=ordered[run['id']],passed=False,accepted=False))
+    return out
+
+
 def adjudication(it,data):
     """Keep proposals apart from effective registry entries, regardless of simulations."""
     rows=data.get('contract_results',[])
@@ -152,7 +186,7 @@ def adjudication(it,data):
     for v in rows:
         if v['retired']:continue
         k=v['ref']
-        if v['use']=='condition' or v['kind']=='ownership':
+        if v['use']=='condition' or v['kind']=='ownership' or controls.get(v['id'],{}).get('decision'):
             active[k].append(v)
         elif v['kind'] in ('event_order','future_conflict','pulse_order'):contrasts[k].append(v)
     output=[]
@@ -160,7 +194,7 @@ def adjudication(it,data):
     exposed={t['case'] for q in data.get('timing_couplings',())for z in q.get('trials',())for t in z.get('samples',())}
     for item in it.get('decisions',()):
         ref=item['target']
-        constraints=active[ref]
+        constraints=[q for q in active[ref] if controls.get(q['id'],{}).get('decision') in (None,item['id'])]
         contrasts0=contrasts[ref]
         tied=set()
         actual=[]
@@ -176,7 +210,12 @@ def adjudication(it,data):
             comparisons.append(dict(id=t['id'],kind=t['kind'],passed=t['passed'],fit=obs.get('fit'),
                  failed_first=[a['first'] for a in obs.get('orders',[]) if a.get('passed') is False and 'first'in a],
                  impossible=obs.get('fit')=='unsat',gap=obs.get('shift_ms'),strict_minimum=obs.get('min_exclusive_ms')))
+        same=[x['id'] for x in it.get('decisions',()) if x.get('id')!=item['id'] and
+              all(item.get(k) and item.get(k)==x.get(k) for k in ('text','edition','locator','scope'))]
         output.append(dict(id=item['id'],ref=ref,state=item['state'],text=item['text'],locator=item.get('locator'),
+                    same_response=sorted(same),explicit_tests=[v['id'] for v in actual if v['explicit']],
+                    order_and_spread=False if tied&deviated or any(q['passed'] is False for q in actual) else (
+                       True if tied and tied<=exposed and all(q['passed'] is True for q in actual) else None),
                     edition=item.get('edition'),scope=item['scope'],effective=item['state']=='accepted',
                     formal_probes=actual,comparisons=comparisons,scenarios=sorted(tied),
                     checked_corners=sorted(tied&exposed),other_experiments=sorted(tied-exposed),
@@ -186,6 +225,7 @@ def adjudication(it,data):
 
 def enrich(it,model,data):
     from .panel_lifecycle import analyse,restorations
+    data['missed_snapshots']=snapshots(data)
     data['actuation_links']=relationships(model,data)
     data['corner_disagreements']=discrepancies(model,data)
     data['command_rulings']=adjudication(it,data)
@@ -194,3 +234,5 @@ def enrich(it,model,data):
     data['arbitration_cases']=[dict(test=t['id'],ref=t['ref'],**r)
         for t in data.get('contract_results',[]) if t['kind']=='ownership' and not t.get('retired')
         for r in t['result'].get('rows',[])]
+    from .panel_request_path import attach
+    attach(it,model,data)

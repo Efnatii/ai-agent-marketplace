@@ -149,7 +149,7 @@ def browse(key,args):
     if key=='timing':
         mode=args.get('mode','normal')
         dynamic={'ownership':'arbitration_cases','replies':'actuation_links','deviations':'corner_disagreements',
-                 'restore':'timer_recovery','motion':'coil_motion','lifecycle':'memory_lifecycle','decisions':'command_rulings'}
+                 'restore':'timer_recovery','motion':'coil_motion','lifecycle':'memory_lifecycle','decisions':'command_rulings','strokes':'drive_times','missed':'missed_snapshots'}
         if mode in dynamic:
             stage=dynamic[mode]
             wanted=args.get('key')

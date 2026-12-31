@@ -50,11 +50,31 @@ def bound(graph):
     return chosen
 
 
+def frontiers(model,cells):
+    """Stop at a memory output. Its current input cannot replace a stored value."""
+    incoming=defaultdict(set)
+    for u,v in model.get('arcs',()):incoming[v].add(u)
+    state=set(cells)
+    sources={x:set() for x in model.get('inputs',{})}
+    for k in model.get('order',()):
+        rule=model.get('logic',{}).get(k,{})
+        if k in state or rule.get('behavior','comb') not in ('comb','threshold'):
+            sources[k]={k}
+        else:
+            sources[k]=set().union(*(sources.get(x,{x}) for x in incoming[k]))
+    return sources
+
+
 def analyse(model,data,*,budget=250000):
     expected=data['preflight'].get('history_points',[])
     traces={x['id']:x for x in data.get('scenarios',())}
     keys=sorted(model['inputs'])
     cells=sorted(r['signal']for r in data.get('memory_evidence',()))
+    sources=frontiers(model,cells)
+    recorded_cells=set(cells)
+    conditioned=defaultdict(Counter)
+    examples_by_target={}
+    overall=defaultdict(set)
     profiles=defaultdict(list);skips=Counter()
     failed=[]
     for row in expected:
@@ -93,7 +113,19 @@ def analyse(model,data,*,budget=250000):
                 return dict(first=dict(left,high=sorted(u)),second=dict(right,high=sorted(v)),inputs=stamp,
                             outputs=outputs,first_high=[name for name in outputs if a[name]],different=sorted(cut))
             if cut not in witnesses:witnesses[cut]=example()
+            overall[cut].update(outputs)
             for name in outputs:
+                # The first example of a cut is not representative of all its receivers.
+                cone=sources.get(name,{name})
+                if cone and cone<=recorded_cells and len(cone&cut)==1:
+                    cell=next(iter(cone & cut))
+                    if cell!=name:
+                        conditioned[cell][name]+=1
+                        prev=examples_by_target.get((cell,name))
+                        if prev is None or len(cut)<len(prev['different']):
+                            examples_by_target[cell,name]=dict(example(),target=name,frontier=sorted(cone),
+                                    first_value=bool(a[name]),second_value=bool(b[name]),
+                                    first_state=cell in u,second_state=cell in v)
                 entry=examples[name]
                 if not entry or len(cut)<len(entry[0]['different']):
                     entry[:]=[example()]
@@ -105,16 +137,22 @@ def analyse(model,data,*,budget=250000):
     chosen=cover(cuts)
     count=len(clique['points'])if clique else 0
     forced={next(iter(c))for c in cuts if len(c)==1}
-    witness_rows=[dict(witnesses[c],id=i,occurrences=edges[c]) for i,c in enumerate(cuts)]
+    witness_rows=[dict(witnesses[c],id=i,occurrences=edges[c],all_outputs=sorted(overall[c])) for i,c in enumerate(cuts)]
     columns=[]
     for name in cells:
         role=('exclusive'if name in forced else 'chosen' if chosen and name in chosen
               else 'shared'if any(name in c for c in cuts) else 'unseen')
         columns.append(dict(signal=name,role=role,selected=None if chosen is None else name in chosen,
                     pairs=sum(edges[c]for c in cuts if name in c),
+                    affected=[dict(examples_by_target[name,target],occurrences=occ)
+                              for target,occ in sorted(conditioned[name].items())],
+                    singleton_outputs=sorted(overall.get(frozenset([name]),set())),
                     first=next((i for i,c in enumerate(cuts) if name in c),None)))
     points=sum(len(v)for v in profiles.values())
     info=dict(points=points,requested=len(expected),excluded=dict(skips),different_outputs=len(failed),
+              outside_history=data['preflight'].get('outside_history',{}),
+              conditioned_cells=sum(bool(c['affected']) for c in columns),
+              conditioned_pairs=sum(len(c['affected']) for c in columns),
               comparable=total,examined=examined,limited=examined<total,contrasts=sum(edges.values()),
               uncovered=edges.get(frozenset(),0),groups=len(cuts),discrete_cells=len(cells),
               required_labels=count,required_bits=max(0,count-1).bit_length(),

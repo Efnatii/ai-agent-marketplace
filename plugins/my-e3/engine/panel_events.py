@@ -257,16 +257,50 @@ def evaluate(spec, scenarios):
     missed=[e for e in events if e['result']=='late_or_missing']
     seen=[e['elapsed_ms'] for e in events if e['result']=='met']
     pending=sum(e['result']=='incomplete' for e in events)
-    uncertain=sorted(s['id'] for s in selected if s.get('uncertain'))
-    observed=bool(missed) or bool(seen and not pending and not uncertain)
+    uncertain=sorted(s['id'] for s in selected if s.get('uncertain') or not s.get('equivalents',True))
+    no_trigger=sorted(chosen-{e['case'] for e in events})
+    no_response=sorted(chosen-{e['case'] for e in events if e['result']!='cancelled'}-set(no_trigger))
+    observed=bool(missed) or bool(seen and not pending and not uncertain and not no_trigger and not no_response)
     return dict(id=spec['id'],title=spec['title'],refs=spec['refs'],mode=spec['mode'],
                 within_ms=spec.get('within_ms',0),after_ms=spec.get('after_ms',0),
                 triggers=len(events),matched=len(seen),incomplete=pending,observed=observed,
+                without_trigger=no_trigger,cancelled_only=no_response,
                 cancelled=sum(e['result']=='cancelled' for e in events),failed=len(missed),
                 uncertain_sources=uncertain,passed=bool(observed and not missed),
                 minimum=min(seen,default=None),maximum=max(seen,default=None),
                 counterexample=next(iter(missed),{}),scope='Только наблюдавшиеся истории и заданное окно',
                 observations=events)
+
+
+def relative_order(spec,scenarios):
+    """Match fresh, separate response edges before the next request, without inventing a deadline."""
+    chosen=set(spec['cases'])
+    terms=[F.parse(spec[n]) for n in ('given','must')]
+    matches=[]
+    indeterminate=set()
+    missing=set(chosen)
+    for case in scenarios:
+        key=case['id']
+        if key not in chosen:continue
+        ticks,values=evaluated(case,terms)
+        starts=[t for i,t in enumerate(ticks) if i and values[i][0] and not values[i-1][0]]
+        rises=[t for i,t in enumerate(ticks) if i and values[i][1] and not values[i-1][1]]
+        if case.get('uncertain') or not case.get('equivalents',True):indeterminate.add(key)
+        for i,start in enumerate(starts):
+            missing.discard(key)
+            nxt=starts[i+1] if i+1<len(starts) else None
+            j=bisect_left(rises,start)
+            reply=rises[j] if j<len(rises) and (nxt is None or rises[j]<nxt) else None
+            high_before=values[bisect_left(ticks,start)-1][1]
+            status=('preexisting' if high_before else 'same_instant' if reply==start else
+                    'responded' if reply is not None else 'overrun' if nxt is not None else 'open')
+            matches.append(dict(case=key,start=start,response=reply,next_start=nxt,status=status,
+                    observed_until=case['duration'],elapsed_ms=reply-start if reply is not None else None))
+    failed=[x for x in matches if x['status'] in ('preexisting','same_instant','overrun')]
+    incomplete=bool(missing or indeterminate or any(x['status']=='open' for x in matches))
+    return (False if failed else None if incomplete or not matches else True),dict(
+        without_trigger=sorted(missing),uncertain=sorted(indeterminate),rows=matches,
+        failed=[x['case'] for x in failed],deadline_ms=None,physical_approval=False)
 
 
 def timed_properties(model, results):

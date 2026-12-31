@@ -25,6 +25,7 @@ def derive(model):
     required=defaultdict(dict)
     necessary={}
     sampled=[]
+    not_projected=defaultdict(int)
     temporal=[]
     unconfirmed=0
     snapshots=0
@@ -87,6 +88,10 @@ def derive(model):
             keys=set().union(*(depends[e]for e in terms)) & external.keys()
             fixed=tuple((n,external[n])for n in sorted(keys-dynamic)if not masks.get(n))
             status,bits=check(terms,fixed)
+            reason=('inconsistent' if status=='unsat' else 'unknown' if status!='sat' else
+                    'uncertain_earlier' if unstable else 'field_response' if dynamic else
+                    'incomplete_initial' if missing else 'no_forced_output' if not bits else None)
+            if reason:not_projected[reason]+=1
             if status=='unsat':
                 conflicts.append(dict(case=code,t=t,refs=case['refs'],expected=list(terms),fixed=dict(fixed),
                     kind='within_case',reason='Ожидания несовместимы даже при свободном выборе внутренних выходов.'))
@@ -136,5 +141,6 @@ def derive(model):
     return dict(checked=len(mandatory),points=snapshots,conflicts=conflicts,unknown=unconfirmed,
         blocked=bool(conflicts),forced=dict(required),memory=[necessary[k]for k in sorted(necessary)],
         implicit_initial=sorted(unknown_initial),sampled_edges=temporal,history_points=sampled,
+        outside_history=dict(not_projected),
         scope='Проверка совместности ожиданий во времени и по общему входному прошлому. '
               'Для незаданных начальных битов использован нулевой уровень модели. Достижимость проверяется отдельно.')

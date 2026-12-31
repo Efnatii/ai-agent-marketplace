@@ -378,6 +378,13 @@ def finish(it,m,results,totals,proof):
         if totals['release']['decision']=='model_only':totals['release']['decision']='open'
     from .panel_chronology import enrich as enrich_timing
     enrich_timing(it,m,results)
+    from .panel_drive_time import events as strokes,statistics as drive_counts
+    drive_events=results['drive_times']=strokes(m,results)
+    if drive_events:
+        times=totals['drive_times']=drive_counts(drive_events)
+        if (times['early_cut'] or times['short'] or times['incomplete'] or times['review_gaps']) and (
+               totals['release']['decision']=='model_only'):
+            totals['release']['decision']='open'
     from .panel_topology import build as trace_routes
     trace_routes(m,results,totals)
     from .panel_scope import evaluate as evaluate_scope
