@@ -1,0 +1,113 @@
+const A=global.get('atlas'), {fs,path,crypto}=A;
+const {join,basename,extname,relative}=path;
+const utf=f=>fs.readFileSync(f,'utf8').replace(/^\uFEFF/,'');
+const read=f=>JSON.parse(utf(f));
+const exists=f=>fs.existsSync(f);
+const now=()=>new Date().toISOString();
+const uid=()=>crypto.randomUUID().replace(/-/g,'');
+const good=id=>typeof id==='string' && /^[a-f0-9]{32}$/.test(id);
+function fail(reason,status=400){const e=new Error(reason);e.public=reason;e.status=status;throw e;}
+function expect(cond,reason,status){if(!cond)fail(reason,status);}
+function safeDir(root,id,must=true){
+  expect(good(id),'Требуется идентификатор Атласа.');
+  const dir=join(root,id);
+  if(must)expect(exists(dir)&&fs.lstatSync(dir).isDirectory(),'Нет такого объекта на устройстве.',404);
+  return dir;
+}
+function save(f,data){
+  const t=f+'.'+uid()+'.tmp';
+  fs.writeFileSync(t,typeof data==='string'?data:JSON.stringify(data),{flag:'wx',mode:0o600});
+  fs.renameSync(t,f);
+}
+function getJob(id){
+  const dir=safeDir(A.requests,id), f=join(dir,'status.json');
+  expect(exists(f),'Запрос не найден.',404);
+  const x=read(f);
+  if(!x.done && !A.jobs.has(id)) Object.assign(x,{stage:'interrupted',note:'Служба перезапущена. Можно повторить запрос.',done:true});
+  return x;
+}
+function getUpload(id,ready=true){
+  const dir=safeDir(A.staging,id),info=read(join(dir,'meta.json'));
+  expect(!ready||info.complete,'Передача файла ещё идёт.',409);
+  return {...info,dir,file:join(dir,'data')};
+}
+function readyDB(dir){
+  expect(exists(join(dir,'query.db')),'Карточки ещё подбираются.',409);
+  return new A.DatabaseSync(join(dir,'query.db'),{readOnly:true,enableDoubleQuotedStringLiterals:false,timeout:4000});
+}
+function envLocal(){
+  const env={};
+  for(const [k,v] of Object.entries(A.env)) if(/^(PATH|SYSTEMROOT|USERPROFILE|LOCALAPPDATA|APPDATA|PROGRAMFILES(?:\(X86\))?|PROGRAMDATA|HOMEDRIVE|HOMEPATH|WINDIR|COMSPEC|PATHEXT|TEMP|TMP|NUMBER_OF_PROCESSORS|PROCESSOR_ARCHITECTURE|UV_CACHE_DIR|CUDA_VISIBLE_DEVICES|CODEX_HOME)$/i.test(k)) env[k]=v;
+  return {...env,ATLAS_PROFILE:A.home,ATLAS_BIN:A.bin,ATLAS_MODELS:A.models,ATLAS_QUEUE:A.inbox,ATLAS_LIBRARY:A.catalog,
+    PYTHONUTF8:'1',PYTHONIOENCODING:'utf-8',UV_OFFLINE:'1',HF_HUB_OFFLINE:'1',HF_HUB_DISABLE_TELEMETRY:'1',NO_COLOR:'1'};
+}
+function run(file,args,cwd,options={}){
+  return new Promise((resolve,reject)=>{
+    const child=A.execFile(file,args,{cwd,env:envLocal(),encoding:'utf8',shell:false,windowsHide:true,
+      timeout:options.timeout||0,maxBuffer:options.buffer||16777216},(error,stdout,stderr)=>{
+        if(options.log)fs.writeFileSync(join(cwd,options.log),String(stderr||'')+'\n'+String(stdout||'').slice(-4000));
+        if(error && !options.allow?.includes(error.code)){
+          const e=new Error('CLI '+basename(file)); e.cliCode=error.code; e.cliError=String(stderr||'').slice(-512);
+          reject(e);
+        } else resolve({stdout,stderr,code:error?.code||0});
+      });
+    if(options.handle)options.handle.child=child;
+  });
+}
+function task(dir,name,args=[],options={}){
+  const id=basename(dir);
+  expect(good(id)&&['search','semantic','summarize','send','seal'].includes(name),'Недопустимая операция.');
+  return run(join(A.bin,'task.exe'),['--taskfile',join(A.client,'query','Taskfile.yml'),name,'ID='+id,
+    'READ_FROM='+A.catalog,...args],dir,{log:name+'.log',...options});
+}
+const compact=t=>String(t||'').replace(/[\s\u200B]+/gu,' ').trim();
+const tidy=t=>compact(t).replace(/[\u0000-\u001f<>]/g,'');
+const cap=(s,n)=>s.length>n?s.slice(0,n-1).trimEnd()+'…':s;
+const integer=(n,d=0)=>Number.isSafeInteger(n)&&n>=0?n:d;
+const IDLINK=/^atlas:(file|query)\/([a-f0-9]{32})$/;
+function parseLink(text){
+  const items=[];
+  if(!/(?:web|atlas|exact|rx|https?):/i.test(text))return items;
+  for(const t of A.markdown.parse(text,{})) {
+    if(t.type!=='inline')continue;
+    const c=t.children||[];
+    for(let i=0;i<c.length;i++){
+      const n=c[i];if(n.type!=='image'&&n.type!=='link_open')continue;
+      const to=n.attrGet(n.type==='image'?'src':'href')||'';
+      if(!/^(?:web|atlas|exact|rx|https?):/.test(to))continue;
+      let value=n.content;
+      for(let j=i+1;n.type==='link_open'&&j<c.length&&c[j].type!=='link_close';j++) value+=c[j].content;
+      const ref=IDLINK.exec(to);
+      items.push({to,value:value.trim(),file:ref?.[2],role:ref?.[1]});
+    }
+  }
+  return items;
+}
+function readPage(f,start,n){
+  expect(exists(f)&&fs.lstatSync(f).isFile(),'Материал ещё не подготовлен.',404);
+  const size=fs.statSync(f).size;
+  expect(start<=size,'Смещение выходит за конец файла.');
+  const file=fs.openSync(f,'r');
+  try{
+    const b=Buffer.alloc(Math.min(size-start,n));
+    let end=fs.readSync(file,b,0,b.length,start);
+    if(start+end<size&&end){
+      let head=end-1;
+      while(head>0&&(b[head]&0xc0)===0x80)head--;
+      const need=b[head]>=0xf0?4:b[head]>=0xe0?3:b[head]>=0xc0?2:1;
+      if(head+need>end)end=head;
+    }
+    return {text:b.subarray(0,end).toString('utf8'),offset:start,next:start+end<size?start+end:null,size};
+  }finally{fs.closeSync(file);}
+}
+function published(){
+  const base=join(A.client,'index','memory.db');
+  if(!exists(base))return {cards:0,vectors:0};
+  let db;
+  try{
+    db=new A.DatabaseSync(base,{readOnly:true,timeout:3000});
+    return db.prepare("SELECT (SELECT count(*) FROM entity) cards,(SELECT count(*) FROM search_vector_chunks WHERE embedding_status='ready') vectors").get();
+  }catch{return {cards:null,vectors:null};}finally{db?.close();}
+}
+const kinds=/^(данные|проект|набор|образец|правило|метка|связь|ветка|навык|источник)$/;
+const validTag=(t,max)=>typeof t==='string'&&t.length<=max&&/^[а-яёa-z0-9+-]+$/i.test(t);

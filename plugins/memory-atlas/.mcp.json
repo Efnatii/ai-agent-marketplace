@@ -1,5 +1,62 @@
 {
   "mcpServers": {
+    "atlas-canvas": {
+      "command": "uvx",
+      "args": [
+        "--no-config",
+        "--offline",
+        "--python",
+        "3.12",
+        "--with",
+        "fastembed==0.10.1",
+        "--with",
+        "sqlite-vec==0.1.9",
+        "--with",
+        "onnxruntime==1.32.0",
+        "--from",
+        "basic-memory==1.1.0",
+        "python",
+        "-c",
+        "import json,os,pathlib,httpx2,subprocess;from fastmcp import FastMCP;port=int(os.getenv('ATLAS_PORT','18764'));desk=pathlib.Path.home()/'.memory-atlas'/'client'/'canvas';control=desk/'client.ps1';port==18764 and os.name=='nt' and control.is_file() and subprocess.run([os.path.join(os.environ['SystemRoot'],'System32','WindowsPowerShell','v1.0','powershell.exe'),'-NoLogo','-NoProfile','-NonInteractive','-File',str(control),'Ensure'],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,creationflags=subprocess.CREATE_NO_WINDOW,timeout=45,check=True);spec=json.loads(pathlib.Path('settings/canvas/openapi.json').read_text(encoding='utf-8-sig'));api=httpx2.AsyncClient(base_url='http://127.0.0.1:'+str(port),headers={'X-Atlas-Client':'1','X-Atlas-Output':'agent'},trust_env=False,timeout=100);FastMCP.from_openapi(openapi_spec=spec,client=api,name='memory-atlas-client',forward_client_headers=False,validate_output=False).run()"
+      ],
+      "cwd": ".",
+      "env_vars": [
+        "USERPROFILE",
+        "LOCALAPPDATA",
+        "APPDATA",
+        "SystemRoot",
+        "TEMP",
+        "TMP",
+        "UV_CACHE_DIR",
+        "ATLAS_PORT"
+      ],
+      "env": {
+        "FASTMCP_SHOW_SERVER_BANNER": "false",
+        "PYTHONUTF8": "1",
+        "HF_HUB_OFFLINE": "1"
+      },
+      "enabled_tools": [
+        "atlas_info",
+        "atlas_board",
+        "atlas_projects",
+        "atlas_ask",
+        "atlas_status",
+        "atlas_history",
+        "atlas_library",
+        "atlas_source",
+        "atlas_material",
+        "atlas_begin",
+        "atlas_upload",
+        "atlas_erase",
+        "atlas_queue",
+        "atlas_targets",
+        "atlas_change",
+        "atlas_receipt",
+        "atlas_stop"
+      ],
+      "startup_timeout_sec": 60,
+      "tool_timeout_sec": 120
+    },
     "atlas": {
       "command": "uvx",
       "args": [

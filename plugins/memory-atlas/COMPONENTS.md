@@ -28,8 +28,22 @@
 | [Task 3.55.0](https://github.com/go-task/task/tree/19bf8757e1f557c36fe074eb947b44d443af3016) | [`19bf8757e1f5`](../../upstream/memory-atlas/task) | Очередность готовых программ, проверки и повтор |
 | [age 1.4.0](https://github.com/FiloSottile/age/tree/27282b6f4feedd127d810e21e119d1ca61fcbadb) | [`27282b6f4fee`](../../upstream/memory-atlas/age) | Шифрование до передачи |
 | [md-chunk-lite 1.2.2](https://github.com/tidybytetools/md-chunk-lite/tree/4edd04b84173473d1f7171c331fd3694466d949d) | [`4edd04b84173`](../../upstream/memory-atlas/md-chunk-lite) | Разделение Markdown и обычного текста |
+| [Node-RED 5.0.12](https://github.com/node-red/node-red/tree/4e380586844b14fd78e88e50beebae2ab20f4ee4) | [`4e380586844b`](../../upstream/memory-atlas/node-red) | Локальный HTTP-узел и потоки клиента |
+| [Cytoscape.js 3.35.1](https://github.com/cytoscape/cytoscape.js/tree/d954c71a97d9104a04145a0060fbe36d85d24a78) | [`d954c71a97d9`](../../upstream/memory-atlas/cytoscape) | Модель графа, панорамирование, масштаб и выбор |
+| [Markdown-it 15.3.0](https://github.com/markdown-it/markdown-it/tree/7963b5fbc017ae56a0439675433b39581fd83619) | [`7963b5fbc017`](../../upstream/memory-atlas/markdown-it) | Ссылки, команды запроса и чтение сводки |
+| [imghash 2.0.1](https://github.com/pwlmc/imghash/tree/0ca714e88d0cf108464383c328b7d0d56d0d13ce) | [`0ca714e88d0c`](../../upstream/memory-atlas/imghash) | Поиск похожих иллюстраций по блочному отпечатку |
+| [MCP TypeScript SDK 1.32.3](https://github.com/modelcontextprotocol/typescript-sdk/tree/430ae35504035ccc309a7d199c74a12c20dd2962) | [`430ae3550403`](../../upstream/memory-atlas/typescript-sdk) | Адаптер локальных поисковых плагинов |
+| [FastMCP 4.2.6](https://github.com/PrefectHQ/fastmcp/tree/f7d9a20a9b4ec554cf710f5280ed44d739e089c2) | [`f7d9a20a9b4e`](../../upstream/memory-atlas/fastmcp) | Команды агента из описания OpenAPI |
+| [HTTPX2 2.18.4](https://github.com/pydantic/httpx2/tree/f670ab0a5c6bf4a1485294497704d03d8cb6f8d6) | [`f670ab0a5c6b`](../../upstream/memory-atlas/httpx2) | Обращение адаптера к локальному клиенту |
+| [htmlparser2 10.1.0](https://github.com/fb55/htmlparser2/tree/57ace50bf6eb3bfab0468deafe10d0a8a2f233aa) | [`57ace50bf6eb`](../../upstream/memory-atlas/htmlparser2) | Извлечение ссылок и подписей из поисковой выдачи |
 
-Готовые программы берут из выпусков поставщиков. Закреплены 24 ссылки на исходники. Для PC FileBridge используется точный коммит, сверяйте его вместо одного только номера версии. Отдельные [адреса дистрибутивов и SHA-256](settings/distributions.json) приведены для Windows x64. Для SQLite и модуля vec0 в конце файла указана проверка распакованных программ. Остальные сведения о подготовке приведены в [установке](README.md#setup).
+Готовые программы берут из выпусков поставщиков. Закреплены 32 ссылки на исходники. Для PC FileBridge используется точный коммит, сверяйте его вместо одного только номера версии. Отдельные [адреса дистрибутивов и SHA-256](settings/distributions.json) приведены для Windows x64. Для SQLite и модуля vec0 в конце файла указана проверка распакованных программ. Остальные сведения о подготовке приведены в [установке](README.md#setup).
+
+### Локальный клиент и его зависимости
+
+В [пакете клиента](settings/canvas/package.json) и [пакете оператора](../memory-atlas-server/package.json) прямые зависимости зафиксированы по версиям. Полные деревья npm сохранены в отдельных файлах `package-lock.json`. Git-подмодули указывают на исходные ревизии непосредственно выбранных технологий. Транзитивные пакеты устанавливаются по lock-файлам. FastMCP и HTTPX2 работают в том же окружении uv, что Basic Memory. При подготовке нового кэша проверьте фактические версии и доступность `FastMCP.from_openapi`.
+
+Хост привязан к loopback. Установка расширений, административный интерфейс Node-RED и внешняя загрузка модулей во время работы отключены [настройками](settings/canvas/settings.js). Пакет `@node-red/registry` подтягивает собственную копию npm. Проверяйте и её зависимости при аудите. Отключение функций редактора не устраняет записи аудита самого lock-файла. Для рабочей копии без менеджера палитры проверяйте запуск и состав файлов отдельно.
 
 Модель [Qwen3.5-2B в GGUF](https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/tree/f6d5376be1edb4d416d56da11e5397a961aca8ae) поставляется отдельно. Используются `Qwen3.5-2B-Q5_K_M.gguf` и для изображений `mmproj-F16.gguf` той же ревизии. Команды llama.cpp работают локально через CLI без HTTP-сервера. [Веса исходной модели](https://huggingface.co/Qwen/Qwen3.5-2B) и условия их использования опубликованы поставщиком.
 

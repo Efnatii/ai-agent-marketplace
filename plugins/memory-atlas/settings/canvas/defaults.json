@@ -1,0 +1,13 @@
+{
+  "memoryUrl": "",
+  "mode": "sky",
+  "semantic": true,
+  "assistant": true,
+  "vision": true,
+  "web": ["bing","duckduckgo","google-search","yandex-search","wikipedia","brave"],
+  "defaultProvider": "bing",
+  "visibility": "direct",
+  "webPluginVersion": "1.13.0",
+  "autoCleanHours": 24,
+  "parallel": 2
+}

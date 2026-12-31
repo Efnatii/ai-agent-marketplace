@@ -32,7 +32,54 @@ tasks:
         :memory: < "{{.CONFIG}}/profile.sql"
       - >-
         "{{.BIN}}/sqlite3.exe" -batch -bail -init NUL "private/Карта веб-поиска.sqlite" < "{{.CONFIG}}/web-schema.sql"
+      - task: canvas
       - task: doctor
+  canvas-config:
+    desc: Добавить конфигурацию полотна в подготовленный профиль без перезаписи
+    dir: '{{.BASE}}'
+    preconditions:
+      - sh: >-
+          test -s "client/query/Taskfile.yml" && test -s "{{.CONFIG}}/canvas/package-lock.json"
+          && test ! -e "client/canvas"
+        msg: Нужен клиент с локальной папкой query без прежнего canvas. Сохраните старый пакет перед обновлением.
+    cmds:
+      - 'mkdir -p client/canvas/nodes client/canvas/ui client/desk'
+      - >-
+        "{{.BIN}}/sqlite3.exe" -batch -bail -init NUL :memory:
+        "CREATE TEMP TABLE copies(dst TEXT PRIMARY KEY,content BLOB NOT NULL);
+        WITH roots(root) AS (SELECT '{{.CONFIG | replace "'" "''"}}/canvas'),
+        source(rel,name) AS (SELECT substr(name,length(root)+2),name FROM roots,fsdir(root) WHERE (mode&61440)=32768)
+        INSERT INTO copies SELECT 'client/canvas/'||rel,readfile(name) FROM source
+        WHERE rel IN ('client.ps1','defaults.json','nodes.json','openapi.json','package-lock.json','package.json','provider.mjs','settings.js')
+        OR rel GLOB 'nodes/*.fn' OR rel GLOB 'ui/*.css' OR rel GLOB 'ui/*.js' OR rel='ui/index.html';
+        CREATE TEMP TABLE check_copy(ok INTEGER NOT NULL CHECK(ok=1));
+        INSERT INTO check_copy SELECT NOT EXISTS(SELECT 1 FROM copies WHERE readfile(dst) IS NOT NULL);
+        INSERT INTO check_copy SELECT writefile(dst,content)=length(content) FROM copies;
+        SELECT 'Atlas client files '||count(*) FROM copies;"
+  canvas:
+    desc: Первичная установка локального клиента Node-RED по закреплённому lock-файлу
+    dir: '{{.BASE}}'
+    cmds:
+      - task: canvas-config
+      - >-
+        npm.cmd ci --prefix "{{.BASE}}/client/canvas" --ignore-scripts --omit=dev
+        --no-audit --no-fund --prefer-offline
+      - task: canvas-doctor
+  canvas-doctor:
+    desc: Проверить версии компонентов без старта сервиса или изменения данных
+    dir: '{{.BASE}}/client/canvas'
+    preconditions:
+      - sh: >-
+          test -s client.ps1 && test -s settings.js && test -s ui/index.html && test -s openapi.json
+          && test -s nodes/projects.fn && test -s node_modules/node-red/red.js
+    cmds:
+      - >-
+        node.exe --permission --allow-fs-read=* -e "const fs=require('node:fs');
+        const read=x=>JSON.parse(fs.readFileSync(x,'utf8').replace(/^\\uFEFF/,''));
+        const pkg=read('package.json'),api=read('openapi.json');
+        if(api.info.version!==pkg.version || !process.versions.node.startsWith('24.') || Number(process.versions.node.split('.')[1])<14) throw Error('Atlas version');
+        for(const [name,v] of Object.entries(pkg.dependencies)){if(read('node_modules/'+name+'/package.json').version!==v)throw Error(name)}
+        console.log('Atlas '+pkg.version+' / '+Object.keys(api.paths).length+' operations')"
   doctor:
     desc: Сверить способ доступа, каталог, движок поиска и установку клиента
     dir: '{{.BASE}}'
@@ -54,3 +101,4 @@ tasks:
         INSERT INTO checks SELECT replace(json_extract(cast(readfile('client/index/config.json') AS TEXT),'$.projects.memory-atlas.path'),char(92),'/')='{{.BASE | replace "'" "''"}}/client/catalog';
         SELECT 'OK client, SQLite '||sqlite_version()||', sqlite-vec '||vec_version();"
       - 'node.exe --permission --version'
+      - task: canvas-doctor

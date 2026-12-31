@@ -1,0 +1,139 @@
+// Список URL применяется до перехода по ссылке. Текст документа в запрос провайдеру не добавляется.
+function normalizeUrl(value){
+  try{
+    const u=new A.URL(String(value).trim());
+    if(!/^https?:$/.test(u.protocol)||u.username||u.password)return '';
+    u.hash='';
+    for(const k of [...u.searchParams.keys()])if(/^(?:utm_\w+|gclid|fbclid|yclid|_openstat)$/i.test(k))u.searchParams.delete(k);
+    u.searchParams.sort();
+    return u.href;
+  }catch{return '';}
+}
+function localMap(){
+  const rules=new Map(), aliases=new Map();
+  const base=join(A.home,'private'), area=join(base,'Веб-поиск');
+  let invalid=0;
+  function put(url,rule){
+    if(!String(url).trim())return;
+    const k=normalizeUrl(url);
+    if(!k){invalid++;return;}
+    const r=rules.get(k);
+    if(!r||rule==='block'||(rule==='revisit'&&r!=='block'))rules.set(k,rule);
+  }
+  for(const [list,kind] of [['Просмотрено','skip'],['Запретить','block'],['Обновить','revisit']]){
+    const f=join(area,list+'.txt');if(exists(f))for(const s of utf(f).split(/\r?\n/))put(s,kind);
+  }
+  const pub=join(A.catalog,'Карта.tsv');
+  if(exists(pub))for(const s of utf(pub).split(/\r?\n/)){const [k,u]=s.split('\t');if(u)put(u,k);}
+  const old=join(base,'Карта веб-поиска.sqlite');
+  if(exists(old)){
+    const db=new A.DatabaseSync(old,{readOnly:true,timeout:3000});
+    try{
+      for(const row of db.prepare('SELECT url,canonical,disposition FROM visited').iterate()){
+        const a=normalizeUrl(row.url),b=normalizeUrl(row.canonical)||a;
+        put(a,row.disposition);put(b,row.disposition);if(a&&b)aliases.set(a,b);
+      }
+    }finally{db.close();}
+  }
+  const personal=join(A.userDir,'web.log');
+  if(exists(personal))for(const s of utf(personal).split('\n'))if(s)put(s,'skip');
+  for(const [a,b] of aliases){put(a,rules.get(b));put(b,rules.get(a));}
+  return {rules,aliases,invalid,area,personal};
+}
+async function providerRows(target,q,source,dir){
+  const {parseFeed,parseDocument,DomUtils}=A.html;
+  const plainHtml=raw=>DomUtils.textContent(parseDocument(raw||''));
+  const byClass=(root,cls)=>DomUtils.findAll(el=>(el.attribs?.class||'').split(/\s+/).includes(cls),root.children||[]);
+  const get=async(url,headers={})=>{
+    const r=await A.fetch(url,{headers,signal:A.AbortSignal.timeout(22000),redirect:'error'});
+    if(!r.ok)fail('Провайдер ответил HTTP '+r.status+'.',502);
+    return r;
+  };
+  if(target==='bing'){
+    const r=await get('https://www.bing.com/search?format=rss&q='+encodeURIComponent(q));
+    const feed=parseFeed(await r.text());
+    expect(feed?.items,'Bing не предоставил ленту результатов.',503);
+    return feed.items.map(i=>({title:i.title,url:i.link,snippet:plainHtml(i.description)}));
+  }
+  if(target==='duckduckgo'){
+    const url='https://html.duckduckgo.com/html/?q='+encodeURIComponent(q);
+    const r=await get(url),doc=parseDocument(await r.text());
+    if(r.status===202||DomUtils.getElementById('challenge-form',doc.children))fail('DuckDuckGo запросил проверку. Поиск остановлен.',503);
+    const rows=[];
+    for(const item of byClass(doc,'result')){
+      const a=byClass(item,'result__a')[0],href=a?.attribs?.href;
+      if(!href||item.attribs.class.includes('result--ad'))continue;
+      const link=new A.URL(href,url);
+      const addr=link.hostname.endsWith('duckduckgo.com')?link.searchParams.get('uddg'):link.href;
+      if(addr)rows.push({url:addr,title:DomUtils.textContent(a),snippet:DomUtils.textContent(byClass(item,'result__snippet'))});
+    }
+    if(!rows.length&&!byClass(doc,'no-results').length)fail('DuckDuckGo не передал читаемую выдачу.',503);
+    return rows;
+  }
+  if(target==='wikipedia'){
+    const host=/[а-яё]/i.test(q)?'ru':'en';
+    const u='https://'+host+'.wikipedia.org/w/api.php?action=query&list=search&format=json&srlimit=10&srsearch='+encodeURIComponent(q);
+    const r=await get(u,{'User-Agent':'MemoryAtlas/0.5 (https://github.com/Efnatii/ai-agent-marketplace)'}),v=await r.json();
+    return v.query.search.map(x=>({url:'https://'+host+'.wikipedia.org/?curid='+x.pageid,title:x.title,snippet:plainHtml(x.snippet)}));
+  }
+  if(target==='brave'){
+    expect(A.env.BRAVE_API_KEY,'Строгий поиск остановлен. Нужен ключ Brave Search API.',503);
+    const urls=[...source.rules].filter(x=>x[1]!=='revisit').map(x=>x[0]).sort();
+    expect(!source.invalid&&urls.every(v=>v.length<=488&&!/[$|*^]/.test(v)),'Список исключений нельзя передать целиком. Запрос не отправлен.');
+    const goggles=urls.map(v=>'|'+v+'|$discard').join('\n');
+    expect(Buffer.byteLength(goggles)<=3000&&q.length<=360,'Весь список или запрос не помещается у провайдера. Запрос не отправлен.');
+    const approved=join(source.area,'Разрешено-передать.goggles');
+    if(goggles)expect(exists(approved)&&utf(approved).replace(/\r\n/g,'\n').trim()===goggles,'Список исключений ещё не согласован для передачи провайдеру.');
+    const u=new A.URL('https://api.search.brave.com/res/v1/web/search');
+    u.searchParams.set('q',q);u.searchParams.set('count','20');if(goggles)u.searchParams.set('goggles',goggles);
+    const v=await (await get(u,{'X-Subscription-Token':A.env.BRAVE_API_KEY,Accept:'application/json'})).json();
+    return (v.web?.results||[]).map(x=>({url:x.url,title:x.title,snippet:plainHtml(x.description)}));
+  }
+  expect(['google-search','yandex-search'].includes(target),'Провайдер недоступен.');
+  const folder=join(A.env.CODEX_HOME||join(A.os.homedir(),'.codex'),'plugins','cache','efnatii-search-preview',target,A.prefs.webPluginVersion);
+  expect(exists(join(folder,'server.mjs')),'Установите соответствующий поисковый плагин.');
+  const file=join(dir,'web-request.json');
+  save(file,{query:q,mode:'web',visibility:A.prefs.visibility==='hidden'?'hidden':'direct',limit:10,verify_content:false,
+    report_title:'Запрос к памяти',comment:'Только отмеченный фрагмент.'});
+  try{
+    const raw=await run(A.node,[join(A.root,'provider.mjs'),folder,file],dir,{timeout:75000});
+    const result=JSON.parse(raw.stdout);
+    const rows=[];
+    for(const item of result.content||[]){
+      if(item.type!=='text')continue;
+      for(const match of item.text.matchAll(/^\d+\.\s+\[(.+?)\]\((https?:\/\/.+?)\)\s*$(?:\n   ([^\n]+))?/gm)){
+        rows.push({title:match[1],url:match[2],snippet:match[3]||''});
+      }
+      if(!rows.length&&/(?:требует проверки|требует JavaScript|мост|войти в аккаунт|не передал)/i.test(item.text))fail('Поисковик требует проверки или подключения браузера. Подтверждённых карточек нет.',503);
+    }
+    return rows;
+  }finally{if(exists(file))fs.unlinkSync(file);}
+}
+async function lookup(links,dir){
+  const groups=[];
+  for(const l of links.filter(t=>t.to.startsWith('web:'))){
+    const provider=l.to==='web:strict'?'brave':l.to==='web:selection'?A.prefs.defaultProvider:l.to.slice(4);
+    const item={provider,query:l.value,rows:[],excluded:0,strict:provider==='brave'};
+    try{
+      expect(A.prefs.web.includes(provider),'Этот провайдер отключён.');
+      const source=localMap(),rows=await providerRows(provider,l.value,source,dir);
+      const current=localMap(),seen=new Set();
+      for(const row of rows){
+        const url=normalizeUrl(row.url);if(!url)continue;
+        const id=current.aliases.get(url)||url,rule=current.rules.get(id)||current.rules.get(url);
+        if(seen.has(id)||['skip','block'].includes(rule)){item.excluded++;continue;}
+        seen.add(id);
+        item.rows.push({url,title:cap(tidy(row.title),260),snippet:cap(tidy(row.snippet),550),revisit:rule==='revisit'});
+      }
+      for(const row of item.rows)fs.appendFileSync(current.personal,row.url+'\n',{mode:0o600});
+      item.total=rows.length;
+    }catch(e){
+      item.error=e.public||'Провайдер недоступен. Проверьте соединение и настройки.';
+      if(!e.public)save(join(dir,'web-error.json'),{provider,code:e.code||e.cause?.code||e.name,
+        message:cap(String(e.message).split('http')[0],160),at:String(e.stack).split('\n').slice(1,4)});
+    }
+    groups.push(item);
+  }
+  save(join(dir,'web.json'),groups);
+  return groups;
+}

@@ -1,0 +1,172 @@
+let nextJob;
+try{
+  const verb=msg.req.params.verb;
+  const p=msg.req.headers['x-atlas-output']==='agent'&&!msg.payload?{}:msg.payload;
+  expect(p&&typeof p==='object'&&!Array.isArray(p),'Ожидается объект JSON.');
+  let out;
+  if(verb==='info'){
+    const url=String(A.prefs.memoryUrl||'');
+    out={version:'0.5.0',...published(),mode:A.prefs.mode,web:A.prefs.web,projects:projects({}),
+      semantic:!!A.prefs.semantic,assistant:!!A.prefs.assistant,retention:A.prefs.autoCleanHours,
+      memoryUrl:/^https?:\/\/[^\/\s@]+(?:\/\S*)?$/i.test(url)?url:null,canSeal:exists(join(A.client,'recipient.txt')),
+      inbox:exists(A.inbox),running:A.active.size,waiting:A.pending.length};
+  }else if(verb==='projects'){
+    out=projects(p);
+  }else if(verb==='board'){
+    out=getBoard(p);
+  }else if(verb==='library'){
+    out=libraryPage(p,msg.req.headers['x-atlas-output']==='agent');
+  }else if(verb==='targets'){
+    const records=targets();
+    if(p.token){
+      const rec=records.find(t=>t.token===p.token);
+      expect(rec,'Карточка уже изменилась или недоступна.',409);
+      out={...rec,markdown:rec.managed?branchText(rec):''};
+    }else out={items:records};
+  }else if(verb==='change'){
+    out=p.op?await change(p):await sketch(p);
+  }else if(verb==='receipt'){
+    out=issue(p.id,manifest());
+  }else if(verb==='begin'){
+    const name=String(p.name||'').normalize('NFC');
+    expect(name.length>0&&name.length<=255&&!/[\\/:*?"<>|\x00-\x1f]/.test(name)&&!/[. ]$/.test(name),'Укажите только имя с расширением.');
+    const id=uid(),dir=safeDir(A.staging,id,false);
+    fs.mkdirSync(dir,{mode:0o700});
+    fs.writeFileSync(join(dir,'data'),'',{flag:'wx',mode:0o600});
+    out={id,name,offset:0,complete:false,created:now()};
+    save(join(dir,'meta.json'),out);
+  }else if(verb==='upload'){
+    const f=getUpload(p.id,false);
+    expect(!f.complete,'Файл уже завершён.',409);
+    const pos=fs.statSync(f.file).size;
+    expect(integer(p.offset,-1)===pos,'Ожидается байт '+pos+'.',409);
+    const data=p.text??p.base64;
+    expect(typeof data==='string' && !(p.text!=null&&p.base64!=null),'Передайте текст или base64.');
+    if(p.base64!=null)expect(/^[A-Za-z0-9+/]*={0,2}$/.test(data)&&data.length%4===0,'Недопустимый base64.');
+    const chunk=Buffer.from(data,p.text!=null?'utf8':'base64');
+    expect(chunk.length<=3145728,'Разделите этот фрагмент на части до 3 МиБ.',413);
+    expect(!p.final||pos+chunk.length>0,'Пустой файл.');
+    fs.appendFileSync(f.file,chunk);
+    const info={id:f.id,name:f.name,offset:pos+chunk.length,created:f.created,complete:p.final===true};
+    if(info.complete){
+      const hash=crypto.createHash('sha256');
+      const fd=fs.openSync(f.file,'r'),buf=Buffer.alloc(1024*1024);
+      try{let n;while((n=fs.readSync(fd,buf,0,buf.length,null))>0)hash.update(buf.subarray(0,n));}
+      finally{fs.closeSync(fd);}
+      info.sha256=hash.digest('hex');
+      if(p.sha256&&p.sha256!==info.sha256){fs.truncateSync(f.file,pos);fail('Контрольная сумма не совпала.');}
+    }
+    save(join(f.dir,'meta.json'),info);out=info;
+  }else if(verb==='erase'){
+    const f=getUpload(p.id,false);
+    expect(![...A.jobs.values()].some(t=>t.files?.includes(f.id)),'Файл используется в запросе.',409);
+    for(const k of ['data','meta.json'])fs.unlinkSync(join(f.dir,k));
+    fs.rmdirSync(f.dir);out={removed:f.id};
+  }else if(verb==='ask'){
+    const inline=typeof p.markdown==='string'?p.markdown.trim():'';
+    let md=inline;
+    expect(md||good(p.input),'Напишите запрос или укажите загруженный Markdown.');
+    const project=getProject(p.project);
+    if(p.parent)expect(good(p.parent)&&activities(project.id).some(t=>t.id===p.parent),'Источник продолжения находится в другом проекте.');
+    if(p.input){
+      const upload=getUpload(p.input);
+      let raw;
+      try{raw=new A.TextDecoder('utf-8',{fatal:true}).decode(fs.readFileSync(upload.file));}
+      catch{fail('Для длинного запроса используйте Markdown в UTF-8.');}
+      expect(raw.trim()&&!raw.includes('\0'),'Нет читаемого текста запроса.');
+      md=inline?inline+'\n\n'+raw:raw;
+    }
+    const links=parseLink(md);
+    const files=[...new Set(links.map(t=>t.file).filter(Boolean))];
+    for(const id of files)getUpload(id);
+    const remote=links.filter(l=>l.to.startsWith('web:'));
+    for(const l of remote){
+      expect(l.value&&['web:selection','web:strict','web:google-search','web:yandex-search','web:duckduckgo','web:wikipedia','web:bing'].includes(l.to),'Укажите выделенный текст для поиска.');
+      expect(p.external===true,'Подтвердите отправку только выделенного текста в интернет.',403);
+      expect(l.value.length<=1800,'Для веб-провайдера разбейте выделение на небольшие вопросы.');
+    }
+    expect(A.jobs.size<32,'Локальные обработчики заняты. Повторите после завершения одного запроса.',429);
+    const id=uid(),dir=safeDir(A.requests,id,false),created=now();
+    fs.mkdirSync(dir,{mode:0o700});
+    save(join(dir,'request.md'),md);
+    const opts={parent:p.parent||null,project:project.id,projectScope:project.scope,projectTitle:project.title,input:p.input||null,files,links,created,
+      semantic:!!A.prefs.semantic&&p.semantic!==false,assistant:!!A.prefs.assistant&&p.assistant!==false};
+    save(join(dir,'options.json'),opts);
+    out={id,created,project:project.id,parent:opts.parent,title:cap(tidy(md.slice(0,512).replace(/!?\[([^\]]*)\]\([^\n)]*\)/g,'$1').split('\n')[0].replace(/^#*\s*/,''))||'Запрос из файла',108),
+      stage:'waiting',note:'В очереди на этом устройстве',progress:2,revision:0,done:false,url:A.origin+'/#'+id};
+    save(join(dir,'status.json'),out);
+    A.jobs.set(id,{files:[...files,opts.input].filter(Boolean),cancelled:false});
+    nextJob={id};msg.statusCode=202;
+  }else if(verb==='status'){
+    out=getJob(p.id);
+    const dir=safeDir(A.requests,p.id);
+    if(p.revision!==out.revision&&exists(join(dir,'result.json')))out.result=read(join(dir,'result.json'));
+    if(!out.done)out.position=A.pending.findIndex(t=>t.id===p.id)+1;
+    if((p.compact||msg.req.headers['x-atlas-output']==='agent')&&out.result){
+      const r=out.result;
+      out.result={lead:r.lead,coverage:r.summary,gaps:r.gaps,notes:r.notes,files:r.files,
+        sources:r.sources.slice(0,8).map(x=>({card:x.card,name:x.name,line:x.line,through:x.through,role:x.role})),
+        filesHint:'Для сводки используйте material, key=answer. Продолжайте с байта next до null.'};
+    }
+  }else if(verb==='stop'){
+    const job=A.jobs.get(p.id);
+    expect(job,'Запрос уже завершён.',409);
+    job.cancelled=true;
+    out={id:p.id,stopping:true};
+  }else if(verb==='history'){
+    const events=manifest();
+    const rows=activities(getProject(p.project).id).filter(x=>!p.parent||x.parent===p.parent)
+      .map(x=>x.type==='query'?x:{...x,...issue(x.id,events)});
+    rows.sort((a,b)=>b.created.localeCompare(a.created));
+    const offset=integer(p.offset),end=offset+Math.min(100,integer(p.limit,40)||40);
+    out={items:rows.slice(offset,end),total:rows.length,next:end<rows.length?end:null};
+  }else if(verb==='source'){
+    const dir=safeDir(A.requests,p.id),db=readyDB(dir);
+    try{
+      const card=integer(p.card),offset=integer(p.offset);
+      const row=db.prepare('SELECT rowid card,name,body FROM cards WHERE rowid=?').get(card);
+      expect(row,'В этом запросе нет такой карточки.',404);
+      out=sourceLines(row,card,offset,Math.min(500,integer(p.limit,120)||120),integer(p.chars),msg.req.headers['x-atlas-output']==='agent');
+    }finally{db.close();}
+  }else if(verb==='material'){
+    const names={answer:'subAGENTS.md',summary:'Ответ.md',basis:'Опоры.md',parts:'Вопросы.md',trace:'trace.jsonl',request:'request.md',
+      input:'input.md',details:'Подробности.md',sources:'sources.md',graph:'graph.json',matches:'matches.md',web:'web.json'};
+    expect(Object.hasOwn(names,p.key),'Неизвестный материал.');
+    const dir=safeDir(A.requests,p.id);
+    const agent=msg.req.headers['x-atlas-output']==='agent';
+    out={name:names[p.key],...readPage(join(dir,names[p.key]),integer(p.offset),Math.min(agent?32000:800000,Math.max(1024,integer(p.limit,agent?16000:64000))))};
+  }else if(verb==='queue'){
+    expect(p.confirm===true,'Для передачи нужна отдельная команда.',403);
+    expect(exists(A.inbox),'Папка очереди недоступна.',503);
+    expect((!!p.file)!=(typeof p.note==='string'&&!!p.note.trim()),'Приложите один файл или напишите пометку.');
+    const f=p.file?getUpload(p.file):null;
+    const ext=f?extname(f.name).slice(1).toLowerCase()||'bin':'md';
+    const id=uid(),sealed=p.sealed===true;
+    let label='закрыто__'+id+'.age';
+    if(!sealed){
+      expect(kinds.test(p.kind)&&validTag(p.scope,24)&&validTag(p.object,36)&&validTag(p.tag,36)&&
+        !/[+]/.test(p.scope+p.object),'Проверьте тип, область, объект и метку. Для пробелов используйте дефис.');
+      expect(/^[a-zа-яё0-9]{1,16}$/i.test(ext)&&!['age','tmp','part','crdownload'].includes(ext),'Выберите постоянный файл с допустимым расширением.');
+      expect(p.kind!=='ветка'||ext!=='atlas','Передайте изменение через предварительный просмотр.');
+      label=[p.kind,p.scope,p.object,p.tag].join('__')+'.'+ext;
+    }else expect(exists(join(A.client,'recipient.txt')),'Получатель шифрования не настроен.',409);
+    expect(!exists(join(A.inbox,label)),'Передача с такой меткой уже ожидает обработки.',409);
+    const dir=safeDir(A.requests,id,false);
+    fs.mkdirSync(dir,{mode:0o700});
+    try{
+      const dest=join(dir,'payload');
+      if(f)fs.copyFileSync(f.file,dest,fs.constants.COPYFILE_EXCL);else fs.writeFileSync(dest,p.note,{flag:'wx',mode:0o600});
+      await task(dir,sealed?'seal':'send',sealed?[]:['NAME='+label]);
+      out={id,received:now(),label,sealed,state:'queued'};
+      save(join(dir,'receipt.json'),out);
+    }catch{fail('Не удалось передать в очередь. Проверьте получателя, метку и доступ к папке.',409);}
+    finally{if(exists(join(dir,'payload')))fs.unlinkSync(join(dir,'payload'));}
+  }else fail('Такой операции нет.',404);
+  msg.payload=out;
+}catch(e){
+  msg.statusCode=e.status||500;
+  msg.payload={error:e.public||'Локальная операция не выполнена. Проверьте установку и свободное место.'};
+  if(!e.public)node.warn('Операция '+msg.req.params.verb+' / '+(e.code||e.name));
+}
+msg.headers={'Content-Type':'application/json; charset=utf-8'};
+return [msg,nextJob];

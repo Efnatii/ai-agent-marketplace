@@ -1,0 +1,280 @@
+function plain(md){
+  return md.replace(/!?\[((?:\\.|[^\]\\])*)\]\(((?:atlas|web|exact|rx):[^)\s]+)\)/g,(_,s,to)=>
+    /^(?:atlas:|rx:|exact:)/.test(to)?'':s.replace(/\\([\[\]\\])/g,'$1')).trim();
+}
+function plainHeading(body,name){
+  const first=body.match(/^#\s+(.+?)\s*$/m)?.[1];
+  return cap(tidy(first||name.split('/').pop().replace(/\.md$/i,'')),140);
+}
+function pickLines(body,hint,anchor,question=''){
+  const lines=body.split(/\r?\n/);
+  const front=lines[0]?.trim()==='---'?Math.max(0,lines.indexOf('---',1)+1):0;
+  let at=Number.isInteger(anchor)&&anchor>0?anchor-1:-1;
+  const tokens=new Set(Array.from(String(hint||'').matchAll(/‹([^›]+)›/g),m=>m[1].toLowerCase()));
+  for(const term of String(question||'').toLowerCase().match(/[\p{L}\d]+/gu)||[]){
+    if((term.length>=4||/\d/.test(term))&&!/^(?:нужн|пожал|котор|можно|чтобы|хочу|также)/u.test(term))tokens.add(term);
+  }
+  const exact=String(hint||'').replace(/[‹›]/g,'').split(/\s+\u2026\s+|\r?\n/).map(x=>x.trim()).filter(x=>x.length>16);
+  const keys=[...tokens].slice(0,40).map(t=>[t,/\d/.test(t)?1:0,t.length>5?t.slice(0,5):t]);
+  const rows=[];
+  let header='';
+  const direct=at>=0;
+  for(let i=front;i<lines.length;i++){
+    const line=lines[i].trim();if(!line)continue;
+    if(/^#{1,6}\s/.test(line)){header=line.replace(/^#+\s*/,'');continue;}
+    if(/^(?:---|permalink:|type:|status:|scope:|object_id:|version:|\x60{3}|~{3})/.test(line)||line.length<2)continue;
+    const lower=line.toLowerCase();
+    const marked=/\[\[/.test(line),bare=line.replace(/\[\[[^\]]+\]\]/g,'').trim();
+    const action=/(?:[а-яё]{3,}(?:ите|йте|ьте)|следует|долж[не]|требуется|необходимо|нужно|запрещ|допуск|нельзя|обязан|только при|must |shall |required)/iu.test(bare);
+    const verification=/провер|свер|при[её]м|подтвер|повторно откр|контрол|сравн/iu.test(header+' '+bare);
+    const limit=/запре|недопуст|нельзя|огранич|не (?:допуска|разреш|долж|перенос|меня|изменя)|только при|исключен/iu.test(header+' '+bare);
+    const navigation=marked&&(!bare||bare.length<20||/^(?:см\.|связи с |ранее |позже |автоматическ|оригинал )/i.test(lower));
+    let rank=(bare.length>55?2:0)+(action?4:0)-(marked?7:0)-(navigation?20:0)-
+      (/^(?:- (?:SHA-256|Оригинал|Предположение|Формат)|Автоматическое извлечение|\[поступление\])/.test(line)?6:0);
+    for(const [word,numeric,stem] of keys){
+      if(lower.includes(word))rank+=numeric?75:4;
+      else if(!numeric&&lower.includes(stem))rank+=2;
+    }
+    if(!marked&&exact.some(k=>line.includes(k)||line.length>25&&k.includes(line)))rank+=3;
+    rows.push({i,rank,action,verification,limit,navigation,header});
+  }
+  if(!direct)at=rows.reduce((best,row)=>!best||row.rank>best.rank?row:best,null)?.i??Math.min(front,lines.length-1);
+  let end=at;
+  let size=lines[at]?.length||0;
+  while(end+1<lines.length&&end-at<5&&size<370){
+    const next=lines[end+1].trim();
+    if(!next||/^#|^\[\[|^См\. /.test(next)||size+next.length>850)break;
+    end++;size+=next.length+1;
+  }
+  let exactText=lines.slice(at,end+1).join('\n');
+  if(exactText.length>900){
+    const lower=exactText.toLowerCase();
+    const target=[...keys].sort((a,b)=>b[1]-a[1]||b[0].length-a[0].length).find(([s])=>lower.includes(s));
+    if(target&&lower.indexOf(target[0])>620)exactText='… '+exactText.slice(Math.max(0,lower.indexOf(target[0])-260));
+  }
+  const result={line:at+1,through:end+1,excerpt:cap(compact(exactText),900),lines:lines.length};
+  if(!direct&&rows.length&&rows.length<400&&body.length<55000){
+    const selected=[rows.find(r=>r.i===at)].filter(Boolean);
+    const best=key=>rows.filter(r=>!r.navigation&&r[key]&&r.rank>=1&&!selected.includes(r)).sort((a,b)=>b.rank-a.rank||a.i-b.i)[0];
+    for(const key of ['action','verification','limit']){const r=best(key);if(r)selected.push(r);}
+    result.guidance=selected.filter(r=>!r.navigation).sort((a,b)=>a.i-b.i).map(r=>({
+      line:r.i+1,text:cap(compact(lines[r.i]),640),topic:r.header,
+      kind:r.limit?'границы':r.verification?'проверка':r.action?'действие':'сведения'
+    }));
+  }
+  return result;
+}
+async function literalHits(dir,patterns){
+  const found=new Map(),db=new A.DatabaseSync(join(dir,'query.db'));
+  try{
+    const names=new Map(db.prepare('SELECT rowid AS card,name FROM cards').all().map(row=>[row.name,row.card]));
+    for(const [i,p] of patterns.entries()){
+      expect(p.value.length>0,'Пустая строка поиска.');
+      if(p.to==='atlas:all'){
+        for(const card of names.values())found.set(card,{line:0,match:'',via:'каталог'});
+      }else if(p.to.startsWith('exact:')){
+        const rows=db.prepare('SELECT rowid AS card,body,instr(body,?) pos FROM cards WHERE instr(body,?)>0');
+        for(const row of rows.iterate(p.value,p.value)){
+          const start=row.body.indexOf(p.value);
+          found.set(row.card,{line:row.body.slice(0,start).split('\n').length,match:p.value,via:'точная строка'});
+        }
+      }else{
+        expect(!/[\r\n\x00]/.test(p.value),'В регулярном выражении используйте \\n для перевода строки.');
+        const file=join(dir,'pattern-'+i+'.txt');
+        save(file,p.value+'\n');
+        let response;
+        try{
+          response=await run(join(A.bin,'rg.exe'),['--no-config','--no-ignore','--json','--multiline','--glob','*.md','--glob','*.snapshot','-f',file,'--',A.catalog],
+            dir,{allow:[1],timeout:90000,buffer:134217728});
+        }catch{fail('Проверьте синтаксис регулярного выражения ripgrep и размер выдачи.');}
+        for(const line of response.stdout.split('\n')){
+          if(!line)continue;
+          const item=JSON.parse(line);
+          if(item.type!=='match'||!item.data.path.text)continue;
+          const name=relative(A.catalog,item.data.path.text).split(path.sep).join('/'),card=names.get(name);
+          if(!card||found.has(card))continue;
+          const match=item.data.submatches?.[0]?.match?.text??'';
+          const body=db.prepare('SELECT body FROM cards WHERE rowid=?').get(card).body;
+          if(body.includes(match))found.set(card,{line:item.data.line_number,match,via:'регулярное выражение'});
+        }
+      }
+    }
+    db.exec('BEGIN; CREATE TABLE direct(card INTEGER PRIMARY KEY,start INTEGER,method TEXT); DELETE FROM hits; DELETE FROM identifiers;');
+    const add=db.prepare('INSERT INTO hits(id,card,score,evidence) VALUES(?,?,?,?)');
+    const insert=db.prepare('INSERT OR REPLACE INTO direct(card,start,method) VALUES(?,?,?)');
+    function record(card,info){
+      const body=db.prepare('SELECT body FROM cards WHERE rowid=?').get(card).body;
+      const evidence=pickLines(body,'',info.line);
+      insert.run(card,info.line,info.via);
+      for(const row of db.prepare('SELECT id FROM unique_questions WHERE id=leader').all())add.run(row.id,card,-10,evidence.excerpt);
+    }
+    for(const [card,info] of found)record(card,info);
+    db.exec('COMMIT;');
+  }finally{db.close();}
+  await rank(dir);
+}
+async function rank(dir){
+  await run(join(A.bin,'sqlite3.exe'),['-batch','-bail','-init','NUL','query.db',
+    '.read "'+join(A.client,'query','rank.sql').split(path.sep).join('/')+'"'],dir,{log:'rank.log'});
+}
+function boost(dir,opts,attachments){
+  const prev=opts.parent&&join(A.requests,opts.parent,'result.json');
+  const db=new A.DatabaseSync(join(dir,'query.db'));
+  let touched=false;
+  try{
+    const previous=prev&&exists(prev)?read(prev).sources.filter(s=>s.role==='hit').slice(0,6):[];
+    const first=db.prepare('SELECT id,body FROM questions ORDER BY id LIMIT 1').get();
+    const update=db.prepare('UPDATE hits SET score=score*? WHERE card=?');
+    const add=db.prepare('INSERT INTO hits(id,card,score,evidence) SELECT ?,?,?,? WHERE NOT EXISTS(SELECT 1 FROM hits WHERE id=? AND card=?)');
+    db.exec('BEGIN;CREATE TABLE signals(card INTEGER,kind TEXT,weight REAL);');
+    const signal=db.prepare('INSERT INTO signals VALUES(?,?,?)');
+    const norm=s=>compact(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+    const subjects=new Map(db.prepare('SELECT id,body FROM questions WHERE id IN (SELECT leader FROM unique_questions)').all().map(row=>[norm(row.body),row.id]));
+    const priority=db.prepare('UPDATE hits SET score=score*? WHERE card=? AND id IN (SELECT id FROM unique_questions WHERE leader=?)');
+    for(const row of db.prepare('SELECT rowid card,name,body FROM cards').iterate()){
+      const name=norm(row.name.split('/').pop().replace(/\.md$/i,''));
+      if(name&&subjects.has(name)){priority.run(12,row.card,subjects.get(name));touched=true;}
+      if(opts.projectScope&&row.body.includes('scope: "'+opts.projectScope+'"')){update.run(1.25,row.card);touched=true;}
+      for(const link of opts.links.filter(t=>/^https?:\/\//i.test(t.to))){
+        if(!row.body.includes(link.to))continue;
+        signal.run(row.card,'упоминание адреса',1);
+        const line=row.body.slice(0,row.body.indexOf(link.to)).split('\n').length;
+        add.run(first.id,row.card,-90,pickLines(row.body,'',line).excerpt,first.id,row.card);
+        db.prepare('UPDATE hits SET score=min(score,-90) WHERE id=? AND card=?').run(first.id,row.card);
+        touched=true;
+      }
+      if(previous.some(x=>x.name===row.name)){
+        signal.run(row.card,'предыдущий запрос',1.8);
+        update.run(1.8,row.card);touched=true;
+        if(first&&first.body.length<150&&/(?:подробнее|об этом|об этом же|еще|ещё|продолж|уточни|этот|него|этого|по ним|почему)/i.test(first.body)){
+          const quote=previous.find(x=>x.name===row.name).excerpt;
+          add.run(first.id,row.card,-1.05,quote,first.id,row.card);
+        }
+      }
+      if(row.name.startsWith('Вложения/')){update.run(1.65,row.card);touched=true;}
+      if(/^(?:Реестр|Наборы|Связи)\//.test(row.name)){update.run(0.55,row.card);touched=true;}
+      for(const file of attachments){
+        const ph=file.imageHash&&row.body.match(/^[-\s]*Blockhash(?: 8)?\s+([0-9a-f]{16})\b/im)?.[1];
+        const same=row.body.includes(file.sha256);
+        let distance=65;
+        if(ph)distance=(BigInt('0x'+ph)^BigInt('0x'+file.imageHash)).toString(2).replace(/0/g,'').length;
+        if(!same&&distance>8)continue;
+        signal.run(row.card,same?'одинаковый SHA-256':'Blockhash · различий '+distance,1);
+        for(const q of db.prepare('SELECT id FROM questions ORDER BY id LIMIT 1').all()){
+          add.run(q.id,row.card,same?-500:-8,pickLines(row.body,'').excerpt,q.id,row.card);
+          db.prepare('UPDATE hits SET score=min(score,?) WHERE id=? AND card=?').run(same?-500:-8,q.id,row.card);
+        }
+        touched=true;
+      }
+    }
+    db.exec('COMMIT;');
+  }finally{db.close();}
+  return touched;
+}
+function collect(dir,scope,exact){
+  const db=readyDB(dir);
+  const summary=read(join(dir,'coverage.json'));
+  try{
+    const refs=new Map(),ranked=new Map(),suggestions=new Map(),data=new Map(),facts=new Map();
+    const parts=new Map(db.prepare('SELECT q.id,q.subject,q.start_line a,q.end_line b,q.body,u.leader FROM questions q JOIN unique_questions u ON q.id=u.id AND q.id=u.leader ORDER BY q.id').all().map(row=>[row.id,row]));
+    const cardBodies=db.prepare('SELECT name,body FROM cards WHERE rowid=?');
+    const positions=new Map(exact?db.prepare('SELECT * FROM direct').all().map(r=>[r.card,r]):[]);
+    const flags=new Map(!exact?db.prepare('SELECT card,group_concat(kind) AS kind FROM signals GROUP BY card').all().map(s=>[s.card,s.kind]):[]);
+    const all=db.prepare('SELECT rowid AS card,name FROM cards ORDER BY rowid').all();
+    const nodes=new Map(),edges=new Map(),primary=new Set();
+    const link=(from,to,kind)=>{
+      if(from!==to)edges.set(from+'|'+to+'|'+kind,{from,to,kind});
+    };
+    for(const row of all){
+      const key=row.name.replace(/\.md$/i,'');
+      refs.set(key,row.card);
+      const short=key.split('/').pop();
+      if(short!==key)refs.set(short,refs.has(short)?null:row.card);
+    }
+    function loadCard(card,role,hint,cosine,question=''){
+      if(data.has(card))return data.get(card);
+      const row=cardBodies.get(card);
+      const title=plainHeading(row.body,row.name),ref=row.name.match(/(\d{6}-\d{6}-[a-f0-9]+)(?:-\d+)?\.(?:md|snapshot)$/)?.[1]||row.body.match(/^version: (\d{6}-\d{6}-[a-f0-9]{8})$/m)?.[1];
+      const version=scope.byVersion.get(ref);
+      const kind=row.body.match(/^type:\s*(\S+)/m)?.[1]||'note';
+      const x={card,name:row.name,title,kind,role,...pickLines(row.body,hint,positions.get(card)?.start||undefined,question),cosine,
+        via:positions.get(card)?.method||flags.get(card)||(role==='related'?'связь':role==='possible'?'по смыслу':cosine?'текст и смысл':'по тексту'),
+        when:version?.when,ref,original:version?.original,sha:version?.sha,parts:[],links:[]};
+      const links=new Set();
+      for(const m of row.body.matchAll(/\[\[([^\]|#\n]+)(?:[|#][^\]\n]*)?\]\]/gu)){
+        const id=refs.get(m[1].trim().replace(/\.md$/i,''));if(id&&id!==card)links.add(id);
+      }
+      for(const m of row.body.matchAll(/\]\(([^)]+\.md)(?:#[^)]*)?\)/gi)){
+        try{
+          const key=path.posix.normalize(path.posix.join(path.posix.dirname(row.name),decodeURIComponent(m[1]))).replace(/\.md$/i,'');
+          if(refs.get(key))links.add(refs.get(key));
+        }catch{}
+      }
+      x.links=[...links];data.set(card,x);
+      nodes.set('s'+card,{id:'s'+card,card,title,role,kind,name:row.name,ref:kind==='knowledge'?ref:null,
+        version:ref,when:version?.when,excerpt:cap(x.excerpt,166),line:x.line,through:x.through,
+        hash:crypto.createHash('sha256').update(row.name).update('\0').update(row.body).digest('hex')});
+      return x;
+    }
+    const top=db.prepare('SELECT * FROM ranked WHERE id IN (SELECT id FROM unique_questions WHERE id=leader) ORDER BY id,position');
+    for(const hit of top.iterate()){
+      const q=parts.get(hit.id),question=q?q.subject+' '+q.body:'';
+      const reuse=data.has(hit.card);
+      const x=loadCard(hit.card,'hit',hit.evidence,hit.similarity,question);
+      const chosen=reuse&&!exact?pickLines(cardBodies.get(hit.card).body,hit.evidence,undefined,question):x;
+      if(!facts.has(hit.id))facts.set(hit.id,[]);
+      facts.get(hit.id).push({card:hit.card,line:chosen.line,through:chosen.through,excerpt:chosen.excerpt});
+      primary.add(x.card);
+      if(!ranked.has(hit.id))ranked.set(hit.id,[]);
+      ranked.get(hit.id).push(x.card);x.parts.push(hit.id);
+    }
+    if(exact)for(const d of positions.values()){
+      const x=loadCard(d.card,'hit','',null);primary.add(x.card);if(!x.parts.length)x.parts.push(1);
+    }
+    for(const hit of db.prepare('SELECT * FROM nearby WHERE id IN (SELECT id FROM unique_questions WHERE id=leader) ORDER BY id,position').iterate()){
+      const x=loadCard(hit.card,'possible',hit.evidence,hit.similarity);
+      if(!suggestions.has(hit.id))suggestions.set(hit.id,[]);
+      suggestions.get(hit.id).push(x.card);
+    }
+    for(const x of [...data.values()]){
+      for(const target of x.links){loadCard(target,'related','',null);link('s'+x.card,'s'+target,'ссылается');}
+    }
+    // Входящие ссылки учитываются и для карточки без собственных переходов.
+    if(primary.size){
+      for(const row of db.prepare("SELECT rowid card,body FROM cards WHERE instr(body,'[[')>0").iterate()){
+        if(data.has(row.card)&&data.get(row.card).role!=='related')continue;
+        for(const m of row.body.matchAll(/\[\[([^\]|#\n]+)(?:[|#][^\]\n]*)?\]\]/gu)){
+          const target=refs.get(m[1].trim().replace(/\.md$/i,''));if(!primary.has(target))continue;
+          loadCard(row.card,'related','',null);link('s'+row.card,'s'+target,'ссылается');
+        }
+      }
+    }
+    const questions=[],missing=new Map();
+    for(const rec of db.prepare('SELECT id,term FROM identifiers WHERE NOT present').iterate()){
+      if(!missing.has(rec.id))missing.set(rec.id,[]);
+      missing.get(rec.id).push(rec.term);
+    }
+    for(const row of parts.values()){
+      const q={id:row.id,title:cap(compact(row.body),260),head:row.subject,a:row.a,b:row.b,missing:missing.get(row.id)||[],
+        hits:ranked.get(row.id)||[],similar:suggestions.get(row.id)||[],facts:facts.get(row.id)||[]};
+      questions.push(q);
+    }
+    nodes.set('query',{id:'query',role:'query',title:'Запрос'});
+    const separate=questions.length>1&&questions.length<=64;
+    for(const q of questions){
+      const id=separate?'q'+q.id:'query';
+      if(separate){nodes.set(id,{id,role:q.hits.length?'part':'gap',title:cap(q.title,100)});link('query',id,'часть');}
+      for(const h of q.hits)link(id,'s'+h,'совпадение');
+      for(const h of q.similar)link(id,'s'+h,'сходство');
+    }
+    if(exact)for(const x of primary)link('query','s'+x,'совпадение');
+    if([...positions.values()].some(p=>p.method==='каталог')){
+      nodes.delete('query');
+      for(const [k,e] of edges)if(e.from==='query')edges.delete(k);
+    }
+    const graph={nodes:[...nodes.values()],edges:[...edges.values()]};
+    save(join(dir,'graph.json'),graph);
+    if(exact){summary.mode=[...new Set([...positions.values()].map(v=>v.method))].join(', ')||'точное условие';summary.documents=positions.size;}
+    return {summary,graph,questions,sources:[...data.values()],scope:{filters:scope.filters,begin:scope.begin,end:scope.end,diff:scope.diff,all:scope.all}};
+  }finally{db.close();}
+}

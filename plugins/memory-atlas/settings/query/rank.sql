@@ -23,9 +23,10 @@ CREATE UNIQUE INDEX nearby_rank ON nearby(id,position);
 CREATE TABLE ranked AS
  WITH joined AS (
  SELECT h.id,h.card,h.score*(1+max(0,coalesce(s.similarity,0)-0.42)*1.6) score,h.evidence,s.similarity
- FROM hits h LEFT JOIN semantic s USING(id,card))
- SELECT * FROM (SELECT *,row_number() OVER (PARTITION BY id ORDER BY score,card) position FROM joined j
- WHERE NOT EXISTS(SELECT 1 FROM identifiers i WHERE i.id=j.id) OR EXISTS(SELECT 1 FROM anchored a WHERE a.id=j.id AND a.card=j.card)) WHERE position<=3;
+ FROM hits h LEFT JOIN semantic s USING(id,card)),
+ chosen AS (SELECT *,row_number() OVER (PARTITION BY id ORDER BY score,card) position FROM joined j
+ WHERE NOT EXISTS(SELECT 1 FROM identifiers i WHERE i.id=j.id) OR EXISTS(SELECT 1 FROM anchored a WHERE a.id=j.id AND a.card=j.card))
+ SELECT u.id,c.card,c.score,c.evidence,c.similarity,c.position FROM chosen c JOIN unique_questions u ON u.leader=c.id WHERE c.position<=3;
 CREATE UNIQUE INDEX by_part ON ranked(id,position);
 CREATE TABLE sources AS
  SELECT c.rowid card,c.name,min(r.id) first_part,count(distinct r.id) parts
@@ -52,7 +53,7 @@ SELECT '- ['||src.card||'] '||src.name||' · совпало частей '||src.
 SELECT '### Части без опоры в библиотеке'||char(10)||'Номера находятся в trace.jsonl. Для них нужна отдельная проверка.'||char(10)
  WHERE (SELECT missed FROM coverage)>0;
 SELECT '- № '||q.id||' · строки '||start_line||'–'||end_line||' · '||subject FROM questions q WHERE NOT EXISTS (SELECT 1 FROM ranked WHERE id=q.id);
-SELECT char(10)||'### Не найдены точные обозначения из пяти и более знаков с цифрами'||char(10)
+SELECT char(10)||'### Не найдены точные обозначения с цифрами'||char(10)
  WHERE EXISTS(SELECT 1 FROM identifiers WHERE NOT present);
 SELECT '- '||term||' · в частях '||group_concat(id,', ' ORDER BY id) FROM identifiers WHERE NOT present GROUP BY term ORDER BY term;
 SELECT char(10)||'### Отдельно проверить по смыслу'||char(10)||char(10)||

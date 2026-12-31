@@ -18,6 +18,9 @@ UPDATE receipts SET
  FROM fragments WHERE receipt=receipts.id AND proposal IS NOT NULL),
  detected=CASE WHEN route='other' THEN json_set(detected,'$.prediction',trim(substr(CAST(readfile('guess.txt') AS TEXT),1,256),char(10)||char(13)||' ')) ELSE detected END
  WHERE id=(SELECT n FROM job);
+UPDATE receipts SET detected=json_set(coalesce(detected,'{}'),'$.blockhash',lower(trim(CAST(readfile('blockhash.txt') AS TEXT),char(10)||char(13)||' ')))
+ WHERE id=(SELECT n FROM job) AND route='image'
+ AND trim(CAST(readfile('blockhash.txt') AS TEXT),char(10)||char(13)||' ') REGEXP '^[A-Fa-f0-9]{16}$';
 UPDATE receipts SET summary=trim(replace(replace(substr(CAST(readfile('vision.txt') AS TEXT),1,2600),'<think>',''),'</think>',''),char(13)||char(10)||' ')||char(10)||char(10)||coalesce(summary,'')
  WHERE id=(SELECT n FROM job) AND route='image' AND length(readfile('vision.txt'))>0;
 UPDATE receipts SET status=CASE

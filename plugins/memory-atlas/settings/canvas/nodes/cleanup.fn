@@ -1,0 +1,13 @@
+const hours=Number(A.prefs.autoCleanHours);
+if(hours>0&&Number.isFinite(hours)){
+  for(const entry of fs.readdirSync(A.staging,{withFileTypes:true})){
+    if(!entry.isDirectory()||!good(entry.name))continue;
+    try{
+      const f=getUpload(entry.name,false);
+      if(Date.now()-fs.statSync(f.file).mtimeMs<hours*3600000||[...A.jobs.values()].some(x=>x.files.includes(f.id)))continue;
+      for(const k of ['data','meta.json'])fs.unlinkSync(join(f.dir,k));
+      fs.rmdirSync(f.dir);
+    }catch{node.warn('Временная копия осталась до следующей проверки.');}
+  }
+}
+return null;

@@ -1,0 +1,88 @@
+async function execute(id){
+  const dir=safeDir(A.requests,id),job=A.jobs.get(id),opts=read(join(dir,'options.json'));
+  let state=getJob(id);
+  const started=A.now(),timeline=[];
+  const notes=[],assets=[];
+  let web=[],answer=null,ai=null;
+  function set(stage,note,progress,done=false){
+    if(job.cancelled&&!done)fail('Запрос остановлен. Уже найденные материалы остаются доступны.',409);
+    const ms=Math.round(A.now()-started);
+    state={...state,stage,note,progress,done,ms};
+    timeline.push({stage,ms,note});
+    save(join(dir,'progress.json'),timeline);
+    save(join(dir,'status.json'),state);
+  }
+  function preview(){
+    if(!answer)return;
+    const result=compose(answer,dir,opts,assets,web,notes,ai);
+    save(join(dir,'result.json'),result);
+    state.revision++;
+    save(join(dir,'status.json'),state);
+  }
+  try{
+    set('prepare','Проверяю область и разбираю Markdown',5);
+    const md=utf(join(dir,'request.md')),patterns=opts.links.filter(t=>['exact:match','rx:match','atlas:all'].includes(t.to));
+    const segments=[plain(md)];
+    let serial=0;
+    const files=new Map(opts.links.filter(t=>t.file).map(t=>[t.file,t]));
+    for(const ref of files.values()){
+      const x=await inspectFile(ref,dir,++serial,msg=>set('read',msg,9));
+      if(x.text.trim())segments.push(x.text.trim());
+      else segments.push(x.name+' '+x.sha256);
+      for(const note of x.notes)notes.push(x.name+' · '+note);
+      delete x.text;
+      if(x.ocr)x.ocr=cap(x.ocr,1800);
+      assets.push(x);
+    }
+    const scope=inventory(opts.links,dir);
+    const exact=patterns.length>0;
+    const input=segments.filter(Boolean).join('\n\n').trim()||patterns.map(x=>x.value).join('\n')||scope.filters.join(' ');
+    expect(input,'Добавьте текст вопроса или файл с данными.');
+    save(join(dir,'input.md'),input+'\n');
+    const parts=await planSections(input,dir);
+    set('search',parts.length>1?'Сопоставляю фрагменты · '+parts.length:'Сопоставляю материалы',18);
+    await task(dir,'search',[],{handle:job});
+    if(exact)await literalHits(dir,patterns);
+    else if(boost(dir,opts,assets))await rank(dir);
+    answer=collect(dir,scope,exact);
+    if(!scope.paths.length)notes.push('В выбранном срезе нет публикаций. Снимите ограничение по дате или области.');
+    preview();
+    if(opts.links.some(x=>x.to.startsWith('web:'))){
+      set('web','Проверяю отмеченные внешние запросы',39);
+      web=await lookup(opts.links,dir);
+      for(const g of web)if(g.error)notes.push(g.provider+' · '+g.error);
+      preview();
+    }
+    if(opts.semantic&&!exact&&scope.paths.length){
+      set('semantic','Сопоставляю смысл и проверяю фрагменты',54);
+      try{
+        await task(dir,'semantic',[],{handle:job});
+        answer=collect(dir,scope,false);
+      }catch{notes.push('Семантический индекс не дал проверяемого результата. Сохранены текстовые совпадения.');}
+      preview();
+    }
+    if(!exact&&answer.summary.matched&&opts.assistant&&
+       !opts.links.some(x=>x.to==='atlas:extract')){
+      set('summary','Локальная модель сопоставляет основания',78);
+      try{
+        await task(dir,'summarize',[],{handle:job});
+        ai=modelDraft(dir,answer);
+        if(!ai.valid)notes.push('Черновик модели исключён из сводки. Сверьте полный отчёт по группам вопросов.');
+      }catch{notes.push('Модель не завершила ответ. Собрана проверяемая сводка из фрагментов.');}
+    }
+    if(job.cancelled)fail('Запрос остановлен. Уже найденные материалы остаются доступны.',409);
+    preview();
+    set('ready',notes.length?'Готово с замечаниями':'Готово',100,true);
+  }catch(e){
+    const reason=e.public||'Локальный обработчик прервал запрос. Подробности сохранены в журнале этого запроса.';
+    save(join(dir,'error.json'),{stage:state.stage,error:e.message,stack:String(e.stack).split('\n').slice(0,6),cli:e.cliError||null});
+    set(job.cancelled?'stopped':'error',reason,state.progress,true);
+  }finally{A.jobs.delete(id);A.active.delete(id);}
+}
+A.pending.push({id:msg.id});
+while(A.active.size<Math.max(1,Math.min(3,Number(A.prefs.parallel)||1))&&A.pending.length){
+  const next=A.pending.shift();
+  A.active.add(next.id);
+  await execute(next.id);
+}
+return null;

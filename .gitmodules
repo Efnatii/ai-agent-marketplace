@@ -94,3 +94,35 @@
 	path = upstream/memory-atlas/md-chunk-lite
 	url = https://github.com/tidybytetools/md-chunk-lite.git
 	shallow = true
+[submodule "upstream/memory-atlas/node-red"]
+	path = upstream/memory-atlas/node-red
+	url = https://github.com/node-red/node-red.git
+	shallow = true
+[submodule "upstream/memory-atlas/cytoscape"]
+	path = upstream/memory-atlas/cytoscape
+	url = https://github.com/cytoscape/cytoscape.js.git
+	shallow = true
+[submodule "upstream/memory-atlas/markdown-it"]
+	path = upstream/memory-atlas/markdown-it
+	url = https://github.com/markdown-it/markdown-it.git
+	shallow = true
+[submodule "upstream/memory-atlas/imghash"]
+	path = upstream/memory-atlas/imghash
+	url = https://github.com/pwlmc/imghash.git
+	shallow = true
+[submodule "upstream/memory-atlas/typescript-sdk"]
+	path = upstream/memory-atlas/typescript-sdk
+	url = https://github.com/modelcontextprotocol/typescript-sdk.git
+	shallow = true
+[submodule "upstream/memory-atlas/fastmcp"]
+	path = upstream/memory-atlas/fastmcp
+	url = https://github.com/PrefectHQ/fastmcp.git
+	shallow = true
+[submodule "upstream/memory-atlas/httpx2"]
+	path = upstream/memory-atlas/httpx2
+	url = https://github.com/pydantic/httpx2.git
+	shallow = true
+[submodule "upstream/memory-atlas/htmlparser2"]
+	path = upstream/memory-atlas/htmlparser2
+	url = https://github.com/fb55/htmlparser2.git
+	shallow = true

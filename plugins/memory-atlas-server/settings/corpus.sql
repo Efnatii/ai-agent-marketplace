@@ -18,6 +18,7 @@ INSERT INTO checks SELECT writefile('graph/config.json',json_object(
  'semantic_embedding_cache_dir',models,'semantic_embedding_dimensions',384,'semantic_embedding_threads',4,'semantic_min_similarity',0.18))>0 FROM runtime;
 CREATE TEMP TABLE pending AS SELECT e.id,sha256,topic,tag,kind FROM entries e
  WHERE policy->>'$.semantic.enabled'=1 AND status IN ('indexed','ai-error') AND kind NOT IN ('метка','связь')
+ AND (ext<>'atlas' OR EXISTS(SELECT 1 FROM branch_heads h WHERE h.id=e.id AND h.op<>'delete'))
  AND NOT EXISTS (SELECT 1 FROM corpus c WHERE c.id=e.id AND digest=sha256);
 INSERT INTO checks SELECT writefile('corpus/'||id||'.md',topic||' · '||tag||char(10)||char(10)||
  replace(replace(CAST(readfile('work/'||id||'/article.md') AS TEXT),'[[','［［'),']]','］］'))>0 FROM pending;

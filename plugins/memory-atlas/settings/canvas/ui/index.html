@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light"><title>Атлас · Память</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310162b'/%3E%3Cpath d='M32 5 40 24 59 32 40 40 32 59 24 40 5 32 24 24Z' fill='%23c9d9ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/canvas.css">
+<link rel="stylesheet" href="/assets/screen.css">
+<link rel="stylesheet" href="/assets/work.css">
+<script defer src="/assets/board.js"></script>
+<script defer src="/assets/markdown.js"></script><script defer src="/assets/graph.js"></script>
+<script defer src="/assets/motion.js"></script><script defer src="/assets/canvas.js"></script>
+</head><body>
+<div id="atlas" lang="ru" aria-label="Запрос к памяти">
+  <div class="sv sky" aria-label="Полотно и результаты запроса"></div>
+  <template id="atlas-window">
+    <div class="surface">
+      <header class="head">
+        <button class="project" data-key="project" aria-label="Выбрать проект"><i data-icon="file"></i><span>Личная память</span><i data-icon="chevron"></i></button>
+        <button class="history" data-key="history" title="Путь запросов" aria-label="История запросов"><i data-icon="clock"></i></button>
+        <button class="ask" data-key="home" aria-label="Новый запрос"><span class="return"><i data-icon="left"></i></span><span class="question"></span></button>
+        <div class="modes" role="group" aria-label="Вид полотна">
+          <span class="indicator" aria-hidden="true"></span>
+          <button type="button" data-mode="0" aria-pressed="true" aria-label="Созвездие" aria-keyshortcuts="1" data-tooltip="Созвездие · 1" data-tooltip-placement="bottom">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 7 5 5m2 0 5-6M6 17l5-3m3 0 4 3"/><circle cx="4.5" cy="5.5" r="2"/><circle cx="19" cy="4.5" r="2"/><circle cx="12" cy="13" r="2.6"/><circle cx="4.5" cy="18" r="2"/><circle cx="19.3" cy="18" r="2"/></svg><span>Созвездие</span>
+          </button>
+          <button type="button" data-mode="1" aria-pressed="false" aria-label="На полях" aria-keyshortcuts="2" data-tooltip="На полях · 2" data-tooltip-placement="bottom">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5h10M3 10h10M3 14.5h10M3 19h6M17 4v16M20 6h1.7M20 10.5h1.7"/></svg><span>На полях</span>
+          </button>
+          <button type="button" data-mode="2" aria-pressed="false" aria-label="Рабочий стол" aria-keyshortcuts="3" data-tooltip="Рабочий стол · 3" data-tooltip-placement="bottom">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="12" height="10" rx="1.9"/><path d="M9 17v1.5c0 1 .8 1.5 1.8 1.5h8.4c1 0 1.8-.6 1.8-1.6v-7c0-1-.8-1.7-1.8-1.7H18M5.5 11 8 8.5 10 10.5l1-1 1.5 1.5"/></svg><span>Рабочий стол</span>
+          </button>
+        </div>
+        <button class="memory" data-key="memory" aria-label="Memory и устройство" aria-expanded="false">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><ellipse cx="16" cy="16" rx="6.9" ry="14.4" transform="rotate(32 16 16)"/><ellipse cx="16" cy="16" rx="6.9" ry="14.4" transform="rotate(92 16 16)"/><ellipse cx="16" cy="16" rx="6.9" ry="14.4" transform="rotate(152 16 16)"/></svg>
+          <span>Memory</span><i data-icon="out"></i>
+        </button>
+        <div class="hostInfo" hidden>
+          <button data-key="library"><i data-icon="layers"></i>Разделы памяти<i data-icon="forward"></i></button>
+          <button data-key="device"><i data-icon="tune"></i>Контекст устройства<i data-icon="forward"></i></button>
+          <span>Ссылка на интерфейс хранилища ещё не задана.</span>
+        </div>
+      </header>
+      <div class="results">
+        <div class="graph" aria-label="Связанные материалы">
+          <div class="scene">
+            <canvas class="nebula" aria-hidden="true"></canvas>
+            <svg class="threads" aria-hidden="true"></svg>
+            <button class="nucleus" data-key="map" aria-label="Открыть граф"><i data-icon="axis"></i></button>
+            <button class="object master" data-node="1" hidden>
+              <span class="mini art" aria-hidden="true"><span class="folio"></span><b></b><small></small></span>
+              <span class="name"><b></b><span></span></span><span class="vertex"></span>
+            </button>
+            <button class="object guide" data-node="2" hidden>
+              <span class="mini manual" aria-hidden="true"><span class="folio"></span><b></b><small></small></span>
+              <span class="name"><b></b><span></span></span><span class="vertex"></span>
+            </button>
+            <button class="object old" data-node="3" hidden>
+              <span class="mini past" aria-hidden="true"><span class="folio"></span><b></b><small></small></span>
+              <span class="name"><b></b><span></span></span><span class="vertex"></span>
+            </button>
+          </div>
+        </div>
+        <article class="result" aria-live="polite">
+          <div class="answer">
+            <div class="rubric"><span class="dot"></span><span class="rubricText"></span></div>
+            <h2></h2>
+            <div class="prose"></div>
+            <div class="actions">
+              <button class="more" data-key="open"><i data-icon="document"></i><span>subAGENTS.md</span><i data-icon="out"></i></button>
+              <button class="expand" data-key="proof" aria-label="Источники"><i data-icon="layers"></i></button>
+              <button class="expand" data-key="map" aria-label="Граф проекта"><i data-icon="network"></i></button>
+            </div>
+          </div>
+          <span class="joint" aria-hidden="true"></span>
+        </article>
+        <svg class="bridges" aria-hidden="true"></svg>
+      </div>
+      <div class="atlasMap" hidden>
+        <canvas class="dust" aria-hidden="true"></canvas>
+        <div class="viewport" aria-label="Граф поиска. Для перемещения тяните полотно, для масштаба используйте колесо."></div>
+        <canvas class="pulse" aria-hidden="true"></canvas>
+        <div class="captions"></div>
+        <div class="mapbar" role="group" aria-label="Вид графа">
+          <button data-key="unmap" aria-label="К ответу"><i data-icon="left"></i></button>
+          <button data-key="fit" aria-label="Весь проект"><i data-icon="fit"></i></button>
+          <button data-key="zoomOut" aria-label="Отдалить"><i data-icon="minus"></i></button>
+          <button data-key="zoomReset" aria-label="Вернуть 100 процентов">100%</button>
+          <button data-key="zoomIn" aria-label="Приблизить"><i data-icon="plus"></i></button>
+        </div>
+        <aside class="inspector" hidden></aside>
+      </div>
+      <div class="compose" aria-label="Запрос к памяти">
+        <button class="shift" data-key="shift" title="Изменить память · Alt+→" aria-label="Перейти к изменениям" aria-pressed="false"><i data-icon="forward"></i></button>
+        <div class="step" hidden><span></span><progress max="100"></progress><button data-key="stop" aria-label="Остановить"><i data-icon="stop"></i></button></div>
+        <textarea rows="1" spellcheck="false" aria-label="Запрос в Markdown" placeholder="Что найти в памяти?"></textarea>
+        <textarea class="changeText" rows="1" spellcheck="false" aria-label="Изменение памяти в Markdown" placeholder="Что запомнить или изменить?" hidden></textarea>
+        <button class="binding" data-key="binding" hidden></button>
+        <button class="projectMap" data-key="projectMap" title="Полотно проекта" aria-label="Полотно проекта" hidden><i data-icon="network"></i></button>
+        <button class="add" data-key="menu" aria-label="Добавить в запрос" aria-expanded="false"><i data-icon="plus"></i></button>
+        <button class="edit" data-key="editor" title="Раскрыть редактор" aria-label="Раскрыть редактор"><i data-icon="enlarge"></i></button>
+        <button class="search" data-key="search" aria-label="Выполнить запрос" title="Выполнить · Ctrl + Enter"><i data-icon="search"></i></button>
+        <div class="panel" hidden>
+          <button data-add="file"><i data-icon="photo"></i>Файл или фото</button>
+          <button data-add="url"><i data-icon="link"></i>Ссылка</button>
+          <button data-add="query"><i data-icon="document"></i>Длинное задание</button>
+          <button data-add="scope"><i data-icon="file"></i>Область поиска</button>
+          <button data-add="date"><i data-icon="clock"></i>Срез по дате</button>
+          <button data-add="exact"><i data-icon="exact"></i>Строка или RegExp</button>
+          <button data-add="web"><i data-icon="world"></i>Интернет</button>
+          <button data-add="engine"><i data-icon="tune"></i>Сборка ответа</button>
+          <button data-add="follow"><i data-icon="branch"></i>Продолжить ветку</button>
+          <button data-add="all"><i data-icon="network"></i>Вся память</button>
+          <button data-add="target"><i data-icon="pencil"></i>Указать запись</button>
+          <button data-add="link"><i data-icon="network"></i>Связать с записью</button>
+          <button data-add="queue"><i data-icon="tray"></i>В очередь на разбор<i data-icon="forward"></i></button>
+        </div>
+      </div>
+      <input class="files" type="file" multiple hidden>
+      <div class="drop" hidden>Добавить файлы к запросу</div>
+      <div class="toast" role="status" hidden></div>
+      <div class="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+        <section class="paper">
+          <header class="sheetHead"><button data-key="back" aria-label="Назад" hidden><i data-icon="left"></i></button><span id="sheetTitle"></span>
+          <button data-key="close" aria-label="Закрыть"><i data-icon="close"></i></button></header>
+          <div class="sheetBody"></div>
+        </section>
+      </div>
+    </div>
+      <div class="tip" role="tooltip" hidden></div>
+  </template>
+</div>
+<noscript>Для работы с графом включите JavaScript на этом устройстве.</noscript>
+</body></html>

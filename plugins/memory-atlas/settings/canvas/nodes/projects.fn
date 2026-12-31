@@ -1,0 +1,254 @@
+// Проекты и расположение узлов принадлежат конкретному клиенту.
+const projectsFile=join(A.userDir,'projects.json'),changesDir=join(A.userDir,'changes');
+const fallback={id:'personal',title:'Личная память',scope:'Личное'};
+if(!exists(projectsFile))save(projectsFile,{current:fallback.id,items:[fallback]});
+fs.mkdirSync(changesDir,{recursive:true,mode:0o700});
+function getProject(project){
+  const registry=read(projectsFile);
+  const x=registry.items.find(t=>t.id===(project||registry.current));
+  expect(!!x,'Проект не найден.',404);return x;
+}
+function projects(p){
+  const registry=read(projectsFile);
+  if(p.action==='create'||p.action==='rename'){
+    const title=tidy(p.title);
+    expect(title.length>0&&title.length<=92&&!/[\[\]\x60#]/.test(title),'Укажите краткое имя проекта.');
+    expect(!registry.items.some(x=>x.title.toLowerCase()===title.toLowerCase()&&x.id!==p.id),'Имя уже используется.',409);
+    if(p.action==='create'){
+      const id=uid();
+      let scope=title.replace(/[^а-яёa-z0-9-]+/ig,'-').replace(/^-|-$/g,'').slice(0,24)||'Проект-'+id.slice(0,8);
+      if(registry.items.some(x=>x.scope===scope))scope=scope.slice(0,15)+'-'+id.slice(0,8);
+      registry.items.push({id,title,scope,created:now()});registry.current=id;
+    }else{
+      const x=registry.items.find(t=>t.id===p.id);expect(x,'Проект не найден.');x.title=title;
+    }
+  }else if(p.action==='select')registry.current=getProject(p.id).id;
+  else if(p.action&&p.action!=='list')fail('Неизвестная операция с проектом.');
+  if(p.action&&p.action!=='list')save(projectsFile,registry);
+  return registry;
+}
+function activities(project){
+  const items=[];
+  for(const entry of fs.readdirSync(A.requests,{withFileTypes:true})){
+    if(!entry.isDirectory()||!good(entry.name)||!exists(join(A.requests,entry.name,'status.json')))continue;
+    const job=getJob(entry.name);
+    if((job.project||fallback.id)===project)items.push({...job,type:'query'});
+  }
+  for(const entry of fs.readdirSync(changesDir,{withFileTypes:true})){
+    if(!entry.isFile()||!/^[a-f0-9]{32}\.json$/.test(entry.name))continue;
+    const event=read(join(changesDir,entry.name));
+    if(event.project===project)items.push({...event,type:'change'});
+  }
+  return items.sort((a,b)=>a.created.localeCompare(b.created)||a.id.localeCompare(b.id));
+}
+function manifest(){
+  const f=join(A.catalog,'Операции.json');
+  if(!exists(f))return [];
+  try{
+    const m=read(f);
+    if(m.v!==1||!Array.isArray(m.events))return [];
+    return m.events.filter(x=>good(x.id)&&validTag(x.scope,24)&&validTag(x.object,36)&&/^\d{6}-\d{6}-[a-f0-9]{8}$/.test(x.token));
+  }catch{fail('Обновляется публикация. Повторите чтение через несколько секунд.',503);}
+}
+function issue(id,events){
+  expect(good(id)&&exists(join(changesDir,id+'.json')),'Заявка на этом устройстве не найдена.',404);
+  const c=read(join(changesDir,id+'.json'));
+  const r=events.find(t=>t.id===id&&t.decision!=='duplicate'&&t.scope===c.scope&&t.object===c.object);
+  let publication=null;
+  if(r){
+    const labels=new Map((c.files||[]).map(f=>[f.sha.slice(0,18),f.name]));
+    const edges=(r.edges||[]).filter(e=>!/^общий тег [0-9a-f]{32}$/i.test(e.reason)).map(e=>{
+      const short=e.key.replace(/ · [a-f0-9]{8}$/,'');
+      const code=short.match(/ · файл-([a-f0-9]{18})$/)?.[1];
+      const other=events.find(t=>t.current&&t.scope+' · '+t.object===short);
+      return {...e,title:other?.title||labels.get(code)||(code?'Вложение · '+code.slice(0,6):short)};
+    });
+    publication={...r,edges};
+  }
+  return {...c,stage:r?.decision||'waiting',done:!!r,publication};
+}
+function targets(){
+  const result=[],dir=join(A.catalog,'Реестр');
+  const current=manifest().filter(c=>c.current);
+  const entries=new Set(current.map(c=>c.scope+'/'+c.object));
+  for(const c of current)if(c.op!=='delete')result.push({token:c.token,title:c.title,scope:c.scope,object:c.object,editable:!!c.editable,managed:true});
+  if(exists(dir))for(const f of fs.readdirSync(dir,{withFileTypes:true})){
+    const ref=f.name.match(/^Версия (\d{6}-\d{6}-[a-f0-9]{8})\.md$/);
+    if(!ref||!f.isFile())continue;
+    const title=utf(join(dir,f.name)).match(/^# (.+)$/m)?.[1];
+    if(!title)continue;
+    const [scope,object]=title.split(' · ');
+    if(!entries.has(scope+'/'+object)&&validTag(scope,24)&&validTag(object,36))result.push({token:ref[1],title,scope,object,editable:false,managed:false});
+  }
+  return result;
+}
+function branchText(t){
+  expect(t.managed,'У этой версии нет активного текста для правки.');
+  const file=join(A.catalog,'Знания',t.scope+' · '+t.object+'.md');
+  expect(exists(file)&&fs.lstatSync(file).isFile(),'Дождитесь обновления каталога.',409);
+  const doc=utf(file).replace(/\r\n/g,'\n');
+  expect(doc.includes('version: '+t.token+'\n'),'Базовая версия уже изменилась. Выберите запись заново.',409);
+  const start=doc.indexOf('\n\n',doc.indexOf('\n# '));
+  const end=doc.lastIndexOf('\n\n[[Реестр/Версия ');
+  return start>=0&&end>start?doc.slice(start+2,end):'';
+}
+async function postCopy(label,value,isFile=false){
+  const job=uid(),work=safeDir(A.requests,job,false),dest=join(work,'payload');
+  fs.mkdirSync(work,{mode:0o700});
+  try{
+    if(isFile)fs.copyFileSync(value,dest,fs.constants.COPYFILE_EXCL);
+    else fs.writeFileSync(dest,value,{flag:'wx',mode:0o600});
+    await task(work,'send',['NAME='+label]);
+    save(join(work,'receipt.json'),{label,received:now(),state:'queued'});
+  }finally{if(exists(dest))fs.unlinkSync(dest);}
+}
+async function change(p){
+  const project=getProject(p.project),op=p.op;
+  expect(['add','edit','delete'].includes(op),'Не удалось определить действие.');
+  const id=Date.now().toString(16).padStart(12,'0')+uid().slice(12),old=op==='add'?null:targets().find(t=>t.token===p.base);
+  expect(op==='add'||old,'Базовая запись недоступна. Обновите список.',409);
+  const scope=old?.scope||p.scope||project.scope,object=old?.object||p.object||'запись-'+id.slice(-12);
+  expect(validTag(scope,24)&&validTag(object,36)&&!/[+]/.test(scope+object),'Допустимы буквы, цифры и дефис в идентификаторах.');
+  let markdown=String(p.markdown||'').trim();
+  expect(op==='delete'||markdown,'Добавьте текст или вложение.');
+  const title=cap(tidy(p.title||old?.title||markdown.split(/\r?\n/)[0].replace(/^#*\s*/,'')),160);
+  expect(title,'Укажите название знания.');
+  const parent=p.parent||null;
+  if(parent)expect(good(parent)&&activities(project.id).some(t=>t.id===parent),'Выберите родителя в этом проекте.');
+  const prior=op==='edit'?manifest().find(r=>r.current&&r.token===old.token):null;
+  const retained=Array.isArray(prior?.refs)&&p.replaceLinks!==true?prior.refs:[];
+  const links=[...new Set([...retained,...(Array.isArray(p.links)?p.links:[])])];
+  const known=new Set(targets().map(t=>t.token));
+  expect(links.every(t=>known.has(t)||retained.includes(t)),'Связанная версия не найдена в публикации.');
+  const uploads=op==='delete'?[]:[...new Set(parseLink(markdown).map(t=>t.file).filter(Boolean))].map(id=>getUpload(id));
+  const assets=[...new Set([...uploads.map(f=>f.sha256),...(prior?.assets||[]).filter(s=>markdown.includes('sha256:'+s))])];
+  const label='ветка__'+scope+'__'+object+'__'+id+'.atlas';
+  const fresh=uploads.map(f=>({sha:f.sha256,name:f.name}));
+  const kept=prior&&exists(join(changesDir,prior.id+'.json'))?read(join(changesDir,prior.id+'.json')).files||[]:[];
+  const files=[...new Map([...kept,...fresh].filter(f=>assets.includes(f.sha)).map(f=>[f.sha,f])).values()];
+  const event={id,project:project.id,op,base:old?.token||null,scope,object,title,created:now(),parent,links,assets,files,
+    editable:old?old.editable:p.editable===true,url:A.origin+'/#edit-'+id};
+  if(!p.confirm)return {...event,preview:true,protected:!!old&&!old.editable,previous:old?.managed?branchText(old):null,attachments:uploads.map(f=>f.name)};
+  expect(p.confirm===true,'Подтвердите изменение.');
+  if(op==='delete')expect(p.confirmToken===old.token,'Для снятия с публикации подтвердите точную версию.');
+  expect(exists(A.inbox)&&fs.lstatSync(A.inbox).isDirectory(),'Очередь недоступна.',503);
+  const sent=[];
+  try{
+    for(const f of uploads){
+      const ext=extname(f.name).slice(1).toLowerCase();
+      const safe=/^[a-zа-яё0-9]{1,16}$/i.test(ext)&&!['age','tmp','part','crdownload','atlas'].includes(ext)?ext:'bin';
+      const name='данные__'+scope+'__файл-'+f.sha256.slice(0,18)+'__'+id+'.'+safe;
+      if(!sent.includes(name)){await postCopy(name,f.file,true);sent.push(name);}
+      markdown=markdown.replaceAll('atlas:file/'+f.id,'sha256:'+f.sha256).replaceAll('atlas:query/'+f.id,'sha256:'+f.sha256);
+    }
+    const packet=JSON.stringify({v:1,id,op,scope,object,title,base:event.base,markdown,editable:event.editable,links,assets});
+    await postCopy(label,packet);
+    save(join(changesDir,id+'.json'),event);
+  }catch{fail('Сбой передачи. В очередь передано вложений — '+sent.length+'. Сверьте историю перед повтором.',409);}
+  return {...event,stage:'waiting',done:false};
+}
+function getBoard(p){
+  const project=getProject(p.project);
+  const history=activities(project.id);
+  const events=manifest(),nodes=new Map(),edges=new Map();
+  const add=(a,b,k)=>{
+    if(a&&b&&a!==b)edges.set(a+'|'+b+'|'+k,{from:a,to:b,kind:k});
+  };
+  const pageSize=Math.min(100,integer(p.limit,60)||60),start=integer(p.offset);
+  const subset=history.slice(start,start+pageSize);
+  const branchIds=new Map();
+  for(const c of events)if(c.current)branchIds.set(c.scope+' · '+c.object,c);
+  const shortHash=s=>crypto.createHash('sha256').update(s).digest('hex').slice(0,22);
+  for(const t of subset){
+    const query=t.type==='query',id='a'+t.id;
+    const x=query?t:issue(t.id,events);
+    const title=t.title;
+    nodes.set(id,{id,activity:t.id,role:t.type,op:t.op,title,created:t.created,stage:x.stage,parent:t.parent,done:x.done,
+      token:x.stage==='accepted'&&x.publication.current&&t.op!=='delete'?x.publication.token:null,
+      excerpt:query?x.lead||'':x.publication?.title||'',when:x.publication?.received||t.created});
+    if(t.parent)add('a'+t.parent,id,'продолжение');
+    if(query){
+      const file=join(A.requests,t.id,'graph.json');
+      if(!exists(file))continue;
+      const g=read(file),aliases=new Map([['query',id]]);
+      for(const s of g.nodes){
+        if(s.id==='query')continue;
+        const key=s.card?'s'+shortHash(s.ref||s.hash||s.name+'|'+(s.version||s.excerpt||t.id)):id+'-'+s.id;
+        aliases.set(s.id,key);
+        const old=nodes.get(key);
+        const uses=[...new Set([...(old?.uses||[]),t.id])];
+        const positions=old?.positions||{};
+        if(s.card)positions[t.id]={card:s.card,line:s.line,through:s.through};
+        if(!old||s.role==='hit'||!old.request)nodes.set(key,{...old,...s,id:key,request:t.id,uses,positions});
+        else Object.assign(old,{uses,positions});
+      }
+      for(const e of g.edges)add(aliases.get(e.from),aliases.get(e.to),e.kind);
+    }else{
+      const r=x.publication;
+      if(r?.base){
+        const prev=events.find(v=>v.token===r.base&&v.decision==='accepted');
+        if(prev&&history.some(h=>h.id===prev.id))add('a'+prev.id,id,r.decision==='accepted'?'редакция':'предложение');
+      }
+      if(!r||r.decision!=='accepted')continue;
+      const key='s'+shortHash(r.token);
+      const prior=nodes.get(key);
+      nodes.set(key,{id:key,role:t.op==='delete'?'archived':'knowledge',title:t.title,token:r.token,change:t.id,
+        when:r.received,...(prior?.request?prior:{}),current:!!r.current});
+      add(id,key,t.op==='delete'?'снято с публикации':r.current?'опубликовано':'предыдущая версия');
+      for(const e of r.edges||[]){
+        const short=e.key.replace(/ · [a-f0-9]{8}$/,'');
+        const branch=branchIds.get(short);
+        const name='Связи/'+e.key+'.md',other='s'+shortHash(branch?.token||name);
+        if(!nodes.has(other))nodes.set(other,{id:other,title:e.title||branch?.title||short,role:'related',token:branch?.token,name,relation:e.reason});
+        add(key,other,e.reason);
+      }
+    }
+  }
+  return {project,total:history.length,offset:start,next:start+subset.length<history.length?start+subset.length:null,nodes:[...nodes.values()],edges:[...edges.values()]};
+}
+// Просмотр опубликованных записей Basic Memory. Работает с БД только для чтения.
+// Файловые пути от браузера не принимаются, двоичные объекты и служебные сущности не извлекаются.
+function sourceLines(row,card,offset,limit,chars,agent){
+  const lines=row.body.split(/\r?\n/),text=lines.slice(offset,offset+limit).join('\n');
+  expect(chars<=text.length&&!(chars>0&&/[\uDC00-\uDFFF]/u.test(text[chars]||'')),'Неверное продолжение фрагмента.');
+  let end=chars+(agent?12000:65000);if(end<text.length&&/[\uDC00-\uDFFF]/u.test(text[end]))end--;
+  const slice=text.slice(chars,end),more=chars+slice.length<text.length;
+  return {card,name:row.name,offset,total:lines.length,text:slice,sha256:crypto.createHash('sha256').update(row.body).digest('hex'),
+    next:more?offset:offset+limit<lines.length?offset+limit:null,chars:more?chars+slice.length:0};
+}
+function libraryPage(p,agent=false){
+  const filename=join(A.client,'index','memory.db');
+  expect(exists(filename),'Снимок памяти ещё не опубликован.',409);
+  const db=new A.DatabaseSync(filename,{readOnly:true,enableDoubleQuotedStringLiterals:false,timeout:3000});
+  try{
+    db.exec('BEGIN');
+    const base=" FROM entity e JOIN note_content n ON n.entity_id=e.id AND n.project_id=e.project_id "+
+      "WHERE e.project_id IN (SELECT id FROM project WHERE name='memory-atlas') "+
+      "AND lower(e.file_path) GLOB '*.md' AND '/'||e.file_path NOT GLOB '*/.*' AND '/'||e.file_path NOT GLOB '*/~*' "+
+      "AND '/'||e.file_path NOT LIKE '%/Черновики/%' AND '/'||e.file_path NOT LIKE '%/На проверку/%' "+
+      "AND (e.file_path NOT GLOB 'Знания/*' OR instr(replace(n.markdown_content,char(13),''),'status: archived'||char(10))=0)";
+    const cols="SELECT e.id card,e.file_path name,e.title,e.note_type kind,n.db_checksum revision,e.updated_at updated,";
+    const clean=(line)=>String(line||'').replace(/\[\[([^\]|#]+)(?:[^|\]]*\|([^\]]+))?\]\]/gu,(_,a,b)=>b||a)
+      .replace(/!\[([^\]]*)\]\(sha256:[a-f0-9]{64}\)/ig,'$1').replace(/^[-*#>\s]+/,'').trim();
+    const format=({sample,...r})=>{
+      const lines=sample.split(/\r?\n/);
+      const end=lines[0]==='---'?lines.indexOf('---',1):-1;
+      const title=lines.find((l,i)=>i>end&&/^#\s+\S/.test(l));
+      const version=sample.match(/^version:\s*(\d{6}-\d{6}-[a-f0-9]{8})\s*$/m)?.[1]||r.name.match(/(\d{6}-\d{6}-[a-f0-9]{8})(?:-\d+)?\.md$/)?.[1];
+      let line=lines.findIndex((l,i)=>i>end&&l.trim().length>=8&&!/^(#|---|\[\[)/.test(l));
+      if(line<0)line=lines.findIndex((l,i)=>i>end&&!!l.trim());
+      return {...r,title:clean(title||r.title)||r.name,ref:version,role:'catalog',line:line+1||1,through:line+1||1,excerpt:clean(lines[line]||'').slice(0,480)};
+    };
+    if(p.card!=null){
+      const card=integer(p.card),offset=integer(p.offset),limit=Math.min(250,integer(p.limit,72)||72);
+      const row=db.prepare(cols+"n.markdown_content body"+base+" AND e.id=?").get(card);
+      expect(row&&typeof p.revision==='string'&&p.revision===row.revision,'Документ уже обновлён. Откройте свежий список.',409);
+      const entries=db.prepare("SELECT e.id card"+base+" AND e.id IN (SELECT CASE WHEN from_id=? THEN to_id ELSE from_id END FROM relation WHERE (from_id=? OR to_id=?) AND to_id IS NOT NULL AND from_id<>to_id) ORDER BY e.id").all(card,card,card);
+      return {...sourceLines(row,card,offset,limit,integer(p.chars),agent),links:entries.map(x=>x.card)};
+    }
+    const limit=Math.min(integer(p.limit,agent?12:180)||(agent?12:180),agent?24:250),after=integer(p.after);
+    const rows=db.prepare(cols+"substr(n.markdown_content,1,3072) sample"+base+" AND e.id>? ORDER BY e.id LIMIT ?").all(after,limit+1);
+    const more=rows.length>limit;if(more)rows.pop();
+    return {items:rows.map(format),next:more?rows.at(-1).card:null};
+  }finally{db.close();}
+}

@@ -17,7 +17,13 @@ CREATE TABLE IF NOT EXISTS receipts(
 );
 CREATE INDEX IF NOT EXISTS by_object ON receipts(family,item,received,id);
 CREATE INDEX IF NOT EXISTS by_digest ON receipts(sha256);
+CREATE TABLE IF NOT EXISTS retried(receipt INTEGER PRIMARY KEY REFERENCES receipts(id),attempts INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS projections(key TEXT PRIMARY KEY, revision TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS changes(
+ receipt INTEGER PRIMARY KEY REFERENCES receipts(id), request TEXT NOT NULL, op TEXT NOT NULL,
+ base TEXT, decision TEXT NOT NULL, title TEXT NOT NULL, body TEXT NOT NULL,
+ writable INTEGER NOT NULL, refs TEXT NOT NULL CHECK(json_valid(refs)), assets TEXT NOT NULL CHECK(json_valid(assets)));
+CREATE INDEX IF NOT EXISTS change_request ON changes(request);
 CREATE TEMP TABLE incoming AS
  SELECT substr(name,length(root)+length('/Файлы/Версии/')+1) alias,-1 bytes
  FROM options,fsdir(root||'/Файлы/Версии') WHERE (mode & 61440)=32768;
@@ -48,6 +54,13 @@ CREATE VIEW IF NOT EXISTS entries AS
  family||' · '||item topic,substr(file,3,6)||'-'||substr(file,10,6)||'-'||lower(substr(hex(sha3(file,256)),1,8)) token,
  CASE WHEN kind='ветка' AND family IN (SELECT value FROM json_each(policy,'$.mutableBranches')) THEN 1 ELSE 0 END editable
  FROM receipts r CROSS JOIN options;
+CREATE VIEW IF NOT EXISTS accepted_edits AS
+ SELECT e.*,c.request,c.op,c.base,c.decision,c.title,c.body,c.writable,c.refs,c.assets,
+ 'Знания/'||e.family||' · '||e.item||'.md' current_path
+ FROM changes c JOIN entries e ON e.id=c.receipt WHERE decision='accepted';
+CREATE VIEW IF NOT EXISTS branch_heads AS
+ SELECT a.* FROM accepted_edits a WHERE a.id=(
+   SELECT b.id FROM accepted_edits b WHERE a.family=b.family AND a.item=b.item ORDER BY b.received DESC,b.id DESC LIMIT 1);
 CREATE VIEW IF NOT EXISTS history AS
  SELECT family,item,received,kind,tag,sha256,original,status,state,
  lag(sha256) OVER (PARTITION BY family,item,kind ORDER BY received,id) previous_digest

@@ -1,0 +1,19 @@
+const A=global.get('atlas');
+const keys=new Map([
+  ['index',['ui/index.html','text/html']],
+  ['canvas.css',['ui/canvas.css','text/css']],
+  ['screen.css',['ui/screen.css','text/css']],
+  ['work.css',['ui/work.css','text/css']],
+  ['board.js',['ui/board.js','text/javascript']],
+  ['canvas.js',['ui/canvas.js','text/javascript']],
+  ['motion.js',['ui/motion.js','text/javascript']],
+  ['markdown.js',['node_modules/markdown-it/dist/browser/markdown-it.umd.min.js','text/javascript']],
+  ['graph.js',['node_modules/cytoscape/dist/cytoscape.min.js','text/javascript']]
+]);
+const pair=keys.get(msg.req.params.key || 'index');
+if(!pair){msg.statusCode=404;msg.payload='';return msg;}
+try {
+  msg.headers={'Content-Type':pair[1]+'; charset=utf-8'};
+  msg.payload=A.raw(pair[0]);
+} catch {msg.statusCode=503;msg.payload='Ресурс рабочего места не установлен.';}
+return msg;

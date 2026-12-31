@@ -1,0 +1,12 @@
+[
+  {"id":"atlas","type":"tab","label":"Атлас · локальный клиент","disabled":false,"info":"Только чтение опубликованного каталога. Единственный исходящий поток в хранилище — задача send либо seal."},
+  {"id":"home","z":"atlas","type":"http in","name":"Рабочее место","url":"/","method":"get","upload":false,"x":120,"y":70,"wires":[["ui"]]},
+  {"id":"assets","z":"atlas","type":"http in","name":"Оформление","url":"/assets/:key","method":"get","upload":false,"x":120,"y":115,"wires":[["ui"]]},
+  {"id":"ui","z":"atlas","type":"function","name":"Опубликованные ресурсы","parts":["static"],"outputs":1,"x":375,"y":80,"wires":[["reply"]]},
+  {"id":"api","z":"atlas","type":"http in","name":"Браузер и агент","url":"/api/:verb","method":"post","upload":false,"x":120,"y":185,"wires":[["dispatch"]]},
+  {"id":"dispatch","z":"atlas","type":"function","name":"Запрос, карточка или передача","parts":["common","projects","intent","api"],"outputs":2,"x":390,"y":185,"wires":[["reply"],["process"]]},
+  {"id":"reply","z":"atlas","type":"http response","name":"Ответ","statusCode":"","headers":{},"x":685,"y":105,"wires":[]},
+  {"id":"process","z":"atlas","type":"function","name":"План, извлечение и поиск","parts":["common","attachments","web","collect","synthesis","process"],"outputs":0,"x":690,"y":230,"wires":[]},
+  {"id":"sweep","z":"atlas","type":"inject","name":"Срок временных файлов","props":[{"p":"payload"}],"repeat":"3600","crontab":"","once":true,"onceDelay":2,"payload":"","payloadType":"date","x":170,"y":310,"wires":[["clean"]]},
+  {"id":"clean","z":"atlas","type":"function","name":"Очистить только временные копии","parts":["common","cleanup"],"outputs":0,"x":515,"y":310,"wires":[]}
+]

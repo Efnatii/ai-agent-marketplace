@@ -76,6 +76,7 @@
     "enabled": true,
     "vision": true,
     "maxSections": 12,
+    "retryFailures": 1,
     "exclude": [
       "метка",
       "связь"
@@ -83,6 +84,12 @@
     "minTextChars": 10
   },
   "mutableBranches": [],
+  "changes": {
+    "create": true,
+    "update": true,
+    "archive": true,
+    "maxBytes": 16777216
+  },
   "semantic": {
     "enabled": true,
     "minSimilarity": 0.64,

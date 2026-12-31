@@ -19,16 +19,22 @@ CREATE VIRTUAL TABLE q USING fts5(body,tokenize='unicode61 remove_diacritics 2')
 INSERT INTO q(rowid,body) SELECT id,subject||' '||body FROM questions;
 CREATE VIRTUAL TABLE tokens USING fts5vocab(q,instance);
 CREATE VIRTUAL TABLE cards USING fts5(name,body,tokenize='unicode61 remove_diacritics 2');
+-- Необязательная зафиксированная область клиента. Отбор всегда предшествует ранжированию.
+CREATE TEMP TABLE requested AS SELECT CAST(readfile('scope.json') AS TEXT) spec;
+CREATE TEMP TABLE allowed(name TEXT PRIMARY KEY);
+INSERT INTO allowed SELECT value FROM requested,json_each(spec,'$.paths') WHERE spec IS NOT NULL;
 -- Скрытые имена исключаем внутри каталога. Сам путь пользователя может содержать .memory-atlas.
 WITH listed AS (
  SELECT name,substr(name,length((SELECT path FROM library))+1) rel FROM fsdir((SELECT path FROM library))
- WHERE (mode & 61440)=32768 AND lower(name) GLOB '*.md')
+ WHERE (mode & 61440)=32768 AND (lower(name) GLOB '*.md' OR (lower(name) GLOB '*.snapshot' AND (SELECT spec FROM requested) IS NOT NULL)))
 INSERT INTO cards(name,body)
  SELECT substr(rel,2),cast(readfile(name) AS TEXT) FROM listed
  WHERE rel NOT GLOB '*/.*' AND rel NOT GLOB '*/~*'
  AND rel NOT LIKE '%/Черновики/%' AND rel NOT LIKE '%/На проверку/%'
+ AND (rel NOT GLOB '/Знания/*' OR instr(CAST(readfile(name) AS TEXT),'status: archived'||char(10))=0)
+ AND ((SELECT spec FROM requested) IS NULL OR substr(rel,2) IN (SELECT name FROM allowed))
  ORDER BY name;
-INSERT INTO checks SELECT count(*)>0 FROM cards;
+INSERT INTO checks SELECT count(*)>0 OR (SELECT spec FROM requested) IS NOT NULL FROM cards;
 CREATE VIRTUAL TABLE words USING fts5vocab(cards,row);
 CREATE TABLE terms AS SELECT term,doc FROM words;
 CREATE UNIQUE INDEX lookup ON terms(term);
@@ -42,7 +48,8 @@ CREATE TABLE wanted AS
 -- Не подменяем отсутствующий артикул сходством с заголовком. Список сохраняется также при частичном совпадении.
 CREATE TABLE identifiers AS SELECT DISTINCT w.id,w.term,t.doc IS NOT NULL present
  FROM wanted w LEFT JOIN terms t USING(term)
- WHERE length(w.term) BETWEEN 5 AND 100 AND w.term GLOB '*[0-9]*';
+ WHERE w.term GLOB '*[0-9]*' AND (length(w.term) BETWEEN 5 AND 100 OR
+ (length(w.term) BETWEEN 2 AND 4 AND w.term GLOB '*[^0-9]*'));
 CREATE INDEX identifiers_lookup ON identifiers(id);
 CREATE VIRTUAL TABLE positions USING fts5vocab(cards,instance);
 CREATE TABLE anchored AS SELECT DISTINCT i.id,p.doc card
@@ -60,14 +67,16 @@ CREATE TABLE expressions AS
  UNION ALL SELECT w.id,w.term,h.extra,0,10 FROM wanted w JOIN hints h ON w.term GLOB h.root||'*'),
  ordered AS (SELECT *,row_number() OVER (PARTITION BY id ORDER BY freq,weight DESC,length(term) DESC,term) n FROM expanded)
  SELECT id,group_concat(token,' OR ' ORDER BY n) expr FROM ordered WHERE n<=16 GROUP BY id;
-CREATE TABLE hits AS
- SELECT e.id,cards.rowid card,round(bm25(cards,4.0,1.0),7) score,snippet(cards,1,'‹','›',' … ',64) evidence
- FROM expressions e CROSS JOIN cards WHERE cards MATCH e.expr;
-CREATE INDEX candidates_for_part ON hits(id,card);
-CREATE TABLE semantic(id INTEGER,card INTEGER,similarity REAL,evidence TEXT,PRIMARY KEY(id,card));
 CREATE TABLE unique_questions AS
  SELECT id,min(id) OVER (PARTITION BY subject,body) leader FROM questions;
 CREATE UNIQUE INDEX by_question ON unique_questions(id);
 CREATE INDEX by_leader ON unique_questions(leader);
+CREATE TEMP TABLE first_hits AS
+ SELECT e.id,cards.rowid card,round(bm25(cards,4.0,1.0),7) score,snippet(cards,1,'‹','›',' … ',64) evidence
+ FROM expressions e CROSS JOIN cards WHERE cards MATCH e.expr AND e.id IN (SELECT id FROM unique_questions WHERE id=leader);
+-- Одинаковые части используют одни основания. Разворачиваем только выбранные результаты.
+CREATE TABLE hits AS SELECT id,card,score,evidence FROM first_hits;
+CREATE INDEX candidates_for_part ON hits(id,card);
+CREATE TABLE semantic(id INTEGER,card INTEGER,similarity REAL,evidence TEXT,PRIMARY KEY(id,card));
 CREATE TABLE methods(mode TEXT NOT NULL);
 INSERT INTO methods VALUES('по тексту');
