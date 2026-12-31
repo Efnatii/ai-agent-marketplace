@@ -15,7 +15,7 @@ INSERT INTO checks SELECT writefile('graph/config.json',json_object(
  'default_project','atlas-graph','auto_update',json('false'),'ensure_frontmatter_on_sync',json('false'),
  'index_changes',json('false'),'logfire_enabled',json('false'),'semantic_embedding_provider','fastembed',
  'semantic_embedding_model','sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2',
- 'semantic_embedding_dimensions',384,'semantic_embedding_threads',4,'semantic_min_similarity',0.18))>0 FROM runtime;
+ 'semantic_embedding_cache_dir',models,'semantic_embedding_dimensions',384,'semantic_embedding_threads',4,'semantic_min_similarity',0.18))>0 FROM runtime;
 CREATE TEMP TABLE pending AS SELECT e.id,sha256,topic,tag,kind FROM entries e
  WHERE policy->>'$.semantic.enabled'=1 AND status IN ('indexed','ai-error') AND kind NOT IN ('метка','связь')
  AND NOT EXISTS (SELECT 1 FROM corpus c WHERE c.id=e.id AND digest=sha256);

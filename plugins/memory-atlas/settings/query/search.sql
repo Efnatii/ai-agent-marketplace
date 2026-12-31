@@ -19,11 +19,14 @@ CREATE VIRTUAL TABLE q USING fts5(body,tokenize='unicode61 remove_diacritics 2')
 INSERT INTO q(rowid,body) SELECT id,subject||' '||body FROM questions;
 CREATE VIRTUAL TABLE tokens USING fts5vocab(q,instance);
 CREATE VIRTUAL TABLE cards USING fts5(name,body,tokenize='unicode61 remove_diacritics 2');
+-- Скрытые имена исключаем внутри каталога. Сам путь пользователя может содержать .memory-atlas.
+WITH listed AS (
+ SELECT name,substr(name,length((SELECT path FROM library))+1) rel FROM fsdir((SELECT path FROM library))
+ WHERE (mode & 61440)=32768 AND lower(name) GLOB '*.md')
 INSERT INTO cards(name,body)
- SELECT substr(name,length((SELECT path FROM library))+2), cast(readfile(name) AS TEXT) FROM fsdir((SELECT path FROM library))
- WHERE (mode & 61440)=32768 AND lower(name) GLOB '*.md'
- AND name NOT GLOB '*/.*' AND name NOT GLOB '*/~*'
- AND name NOT LIKE '%/Черновики/%' AND name NOT LIKE '%/На проверку/%'
+ SELECT substr(rel,2),cast(readfile(name) AS TEXT) FROM listed
+ WHERE rel NOT GLOB '*/.*' AND rel NOT GLOB '*/~*'
+ AND rel NOT LIKE '%/Черновики/%' AND rel NOT LIKE '%/На проверку/%'
  ORDER BY name;
 INSERT INTO checks SELECT count(*)>0 FROM cards;
 CREATE VIRTUAL TABLE words USING fts5vocab(cards,row);

@@ -7,7 +7,7 @@ SELECT '## Уровень '||level||' · группа '||ordinal||char(10)||char
 .output stdout
 .once Ответ.md
 SELECT '# Ответ Атласа'||char(10)||char(10)||
- CASE WHEN matched=0 THEN 'В библиотеке нет опоры для ответа по этим словам. Уточните обозначения или проверьте запрос по смыслу.'
+ CASE WHEN matched=0 THEN 'Текстовых оснований для ответа не найдено. Проверьте обозначения и раздел возможных совпадений по смыслу, если он есть.'
  ELSE '## Краткая сводка'||char(10)||char(10)||'Черновик локальной модели. Сверьте выводы по выдержкам. [Основания каждого вопроса](Опоры.md) · [Ответы по группам вопросов](Подробности.md) · [Вопросы и фрагменты](Вопросы.md) · [Все совпадения](trace.jsonl)'||char(10)||char(10)||
  CASE WHEN EXISTS(SELECT 1 FROM warnings) THEN '**Есть незавершённая генерация. Проверьте группы '||(SELECT group_concat(level||'/'||ordinal,', ') FROM warnings)||' по файлу Вопросы.md.**'||char(10)||char(10) ELSE '' END||
  (SELECT replace(replace(body,'<','‹'),'>','›') FROM blocks ORDER BY level DESC,ordinal LIMIT 1) END||char(10)||char(10)||

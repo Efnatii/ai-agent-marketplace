@@ -239,9 +239,18 @@ tasks:
         task: local-dir
         vars: {SUB: '{{.ITEM}}'}
       - >-
-        {{.DB}} -cmd "CREATE TEMP TABLE runtime AS SELECT '{{.STATE | replace "'" "''"}}' base;"
+        {{.DB}} -cmd "CREATE TEMP TABLE runtime AS SELECT '{{.STATE | replace "'" "''"}}' base,
+        '{{.BASE | replace "'" "''"}}/models' models;"
         "{{.LEDGER}}" < "{{.CONFIG}}/corpus.sql"
+      - task: reconcile
       - task: embedding
+  reconcile:
+    internal: true
+    dir: '{{.STATE}}'
+    status:
+      - 'test ! -s graph/memory.db'
+    cmds:
+      - '{{.DB}} "{{.LEDGER}}" < "{{.CONFIG}}/reconcile.sql"'
   local-dir:
     internal: true
     dir: '{{.STATE}}/{{.SUB}}'
@@ -273,6 +282,7 @@ tasks:
       FASTEMBED_CACHE_PATH: '{{.BASE}}/models'
     cmds:
       - >-
+        FASTEMBED_CACHE_PATH="{{.BASE}}/models" BASIC_MEMORY_SEMANTIC_EMBEDDING_CACHE_DIR="{{.BASE}}/models"
         {{.UV}} --with fastembed==0.10.1 --with sqlite-vec==0.1.9 --with onnxruntime==1.32.0
         --from basic-memory==1.1.0 basic-memory reindex --project atlas-graph > embeddings.log 2>&1
       - >-

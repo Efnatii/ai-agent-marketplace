@@ -10,14 +10,20 @@ CREATE TEMP TABLE qv AS SELECT u.leader,v.id vector,v.embedding_model model
  WHERE u.id=u.leader;
 INSERT INTO checks SELECT count(distinct leader)=(SELECT count(distinct leader) FROM unique_questions) FROM qv;
 CREATE TEMP TABLE passages AS
- SELECT v.id vector,c.rowid card,v.embedding_model model,
-  CASE WHEN instr(c.body,trim(v.chunk_text))>0 THEN trim(v.chunk_text)
-  WHEN instr(c.body,substr(v.chunk_text,instr(v.chunk_text,char(10)||char(10))+2))>0
-  THEN substr(v.chunk_text,instr(v.chunk_text,char(10)||char(10))+2)
-  ELSE NULL END citation
+ WITH raw AS (
+ SELECT v.id vector,c.rowid card,v.embedding_model model,replace(c.body,char(13,10),char(10)) body,
+        v.chunk_text fragment,e.title||char(10,10) title,e.permalink||char(10,10) link
  FROM lib.entity e JOIN lib.search_vector_chunks v ON e.id=v.entity_id
  JOIN cards c ON c.name=e.file_path
- WHERE v.source_type='entity' AND v.embedding_status='ready';
+ WHERE v.source_type='entity' AND v.embedding_status='ready'),
+ stripped AS (
+ SELECT *,CASE WHEN instr(fragment,title||link)=1 THEN substr(fragment,length(title||link)+1)
+               WHEN instr(fragment,title)=1 THEN substr(fragment,length(title)+1)
+               ELSE fragment END excerpt FROM raw)
+ SELECT vector,card,model,
+  CASE WHEN length(trim(excerpt))>0 AND instr(body,trim(excerpt))>0 THEN trim(excerpt)
+       WHEN length(trim(fragment))>0 AND instr(body,trim(fragment))>0 THEN trim(fragment) END citation
+ FROM stripped;
 CREATE INDEX passages_lookup ON passages(vector);
 INSERT INTO checks SELECT EXISTS(SELECT 1 FROM passages p JOIN qv ON qv.model=p.model WHERE p.citation IS NOT NULL);
 CREATE TEMP TABLE sims AS

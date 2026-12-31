@@ -6,7 +6,9 @@ BEGIN IMMEDIATE;
 CREATE TEMP TABLE indexed AS
  SELECT c.id receipt,v.id vector,v.project_id project,c.ready FROM corpus c
  JOIN emb.entity e ON e.file_path=cast(c.id AS TEXT)||'.md'
- JOIN emb.search_vector_chunks v ON v.entity_id=e.id AND v.chunk_key LIKE 'entity:%';
+ JOIN emb.search_vector_chunks v ON v.entity_id=e.id AND v.source_type='entity'
+ WHERE v.embedding_status='ready' AND NOT EXISTS(
+  SELECT 1 FROM emb.search_vector_chunks missing WHERE missing.entity_id=e.id AND missing.embedding_status IS NOT 'ready');
 CREATE INDEX vector_lookup ON indexed(vector);
 CREATE TEMP TABLE suggestions AS
  SELECT q.receipt src,m.receipt dst,max(round(1.0-vec_distance_cosine(a.embedding,b.embedding),5)) score

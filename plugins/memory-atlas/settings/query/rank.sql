@@ -7,13 +7,23 @@ DROP TABLE IF EXISTS coverage;
 DROP TABLE IF EXISTS blocks;
 DROP TABLE IF EXISTS warnings;
 DROP TABLE IF EXISTS plan;
+DROP TABLE IF EXISTS nearby;
+-- Заголовок и список переходов не служат основанием для вывода по сходству.
+-- Варианты без текстового совпадения доступны отдельно для ручной проверки.
+CREATE TABLE nearby AS
+ SELECT * FROM (
+  SELECT s.id,s.card,c.name,s.similarity,s.evidence,
+    row_number() OVER (PARTITION BY s.id ORDER BY s.similarity DESC,s.card) position
+  FROM semantic s JOIN cards c ON c.rowid=s.card
+  WHERE s.similarity>=0.57 AND NOT EXISTS(SELECT 1 FROM hits h WHERE h.id=s.id AND h.card=s.card)
+    AND NOT EXISTS(SELECT 1 FROM identifiers i WHERE i.id=s.id)
+    AND c.name NOT GLOB 'Связи/*' AND c.name NOT GLOB 'Наборы/*' AND c.name NOT GLOB 'Реестр/*')
+ WHERE position<=3;
+CREATE UNIQUE INDEX nearby_rank ON nearby(id,position);
 CREATE TABLE ranked AS
  WITH joined AS (
  SELECT h.id,h.card,h.score*(1+max(0,coalesce(s.similarity,0)-0.42)*1.6) score,h.evidence,s.similarity
- FROM hits h LEFT JOIN semantic s USING(id,card)
- UNION ALL
- SELECT s.id,s.card,coalesce((SELECT min(h.score) FROM hits h WHERE h.id=s.id),-1.0)*s.similarity*1.12,s.evidence,s.similarity
- FROM semantic s WHERE s.similarity>=0.57 AND NOT EXISTS (SELECT 1 FROM hits h WHERE h.id=s.id AND h.card=s.card))
+ FROM hits h LEFT JOIN semantic s USING(id,card))
  SELECT * FROM (SELECT *,row_number() OVER (PARTITION BY id ORDER BY score,card) position FROM joined j
  WHERE NOT EXISTS(SELECT 1 FROM identifiers i WHERE i.id=j.id) OR EXISTS(SELECT 1 FROM anchored a WHERE a.id=j.id AND a.card=j.card)) WHERE position<=3;
 CREATE UNIQUE INDEX by_part ON ranked(id,position);
@@ -24,10 +34,12 @@ CREATE TABLE coverage AS
  SELECT count(*) segments,count(distinct r.id) matched,count(*)-count(distinct r.id) missed,
  (SELECT count(*) FROM sources) documents,(SELECT count(*) FROM cards) library FROM questions s LEFT JOIN ranked r ON r.id=s.id AND r.position=1;
 .once coverage.json
-SELECT json_object('segments',segments,'matched',matched,'missed',missed,'documents',documents,'library',library,'missing_ids',(SELECT count(distinct term) FROM identifiers WHERE NOT present),'mode',(SELECT mode FROM methods),'semantic_parts',(SELECT count(distinct id) FROM ranked WHERE similarity IS NOT NULL),'distinct_texts',(SELECT count(distinct leader) FROM unique_questions)) FROM coverage;
+SELECT json_object('segments',segments,'matched',matched,'missed',missed,'documents',documents,'library',library,'missing_ids',(SELECT count(distinct term) FROM identifiers WHERE NOT present),'mode',(SELECT mode FROM methods),'suggested_parts',(SELECT count(distinct id) FROM nearby),'semantic_parts',(SELECT count(distinct id) FROM ranked WHERE similarity IS NOT NULL),'distinct_texts',(SELECT count(distinct leader) FROM unique_questions)) FROM coverage;
 .once trace.jsonl
 SELECT json_object('part',s.id,'block',s.part,'lines',json_array(s.start_line,s.end_line),'offset',s.offset_chars,'heading',s.subject,
- 'missing_ids',json((SELECT json_group_array(term) FROM identifiers i WHERE i.id=s.id AND NOT present)),'terms',e.expr,'hits',json(coalesce((SELECT json_group_array(json_object('id',r.card,'source',src.name,'score',round(r.score,7),'cosine',r.similarity,'fragment',r.evidence) ORDER BY position)
+ 'missing_ids',json((SELECT json_group_array(term) FROM identifiers i WHERE i.id=s.id AND NOT present)),'terms',e.expr,
+ 'suggestions',json((SELECT json_group_array(json_object('source',name,'cosine',similarity) ORDER BY position) FROM nearby n WHERE n.id=s.id)),
+ 'hits',json(coalesce((SELECT json_group_array(json_object('id',r.card,'source',src.name,'score',round(r.score,7),'cosine',r.similarity,'fragment',r.evidence) ORDER BY position)
  FROM ranked r JOIN sources src ON src.card=r.card WHERE r.id=s.id),'[]'))) FROM questions s LEFT JOIN expressions e ON s.id=e.id ORDER BY s.id;
 .once sources.md
 SELECT '## Что проверено'||char(10)||char(10)||'Способ поиска — '||(SELECT mode FROM methods)||'. Частей запроса — '||segments||'. С совпадениями — '||matched||'. Без совпадений — '||missed||
@@ -43,6 +55,12 @@ SELECT '- № '||q.id||' · строки '||start_line||'–'||end_line||' · '|
 SELECT char(10)||'### Не найдены точные обозначения из пяти и более знаков с цифрами'||char(10)
  WHERE EXISTS(SELECT 1 FROM identifiers WHERE NOT present);
 SELECT '- '||term||' · в частях '||group_concat(id,', ' ORDER BY id) FROM identifiers WHERE NOT present GROUP BY term ORDER BY term;
+SELECT char(10)||'### Отдельно проверить по смыслу'||char(10)||char(10)||
+ 'У этих карточек нет текстового совпадения по данному вопросу. В число найденных оснований и в сводку они не включены.'||char(10)
+ WHERE EXISTS(SELECT 1 FROM nearby);
+SELECT '- № '||n.id||' · '||n.name||' · сходство '||n.similarity||char(10)||
+ '  > '||replace(replace(substr(n.evidence,1,380),char(10),' '),char(13),' ')||char(10)
+ FROM nearby n JOIN unique_questions u ON u.id=n.id AND u.id=u.leader ORDER BY n.id,n.position;
 .output Опоры.md
 SELECT '## Основания по каждому вопросу'||char(10)||char(10)||'По одному фрагменту с наилучшим совпадением для каждой различающейся части. Номер в квадратных скобках связывает выдержку с источником ниже. Знаки ‹ › выделяют слова поиска.'||char(10);
 SELECT '### № '||q.id||' · '||replace(replace(coalesce(nullif(q.subject,''),'строки '||q.start_line||'–'||q.end_line),'<','‹'),'>','›')||char(10)||char(10)||

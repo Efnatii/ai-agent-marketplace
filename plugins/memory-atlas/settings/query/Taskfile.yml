@@ -22,6 +22,7 @@ tasks:
     requires:
       vars: [ID]
     vars:
+      READ_ROOT: '{{.READ_FROM | default .LIB | replace "\\" "/" | trimSuffix "/"}}'
       CODE: '{{if regexMatch "^[A-Za-z0-9][A-Za-z0-9_-]{0,62}$" (.ID | default "")}}{{.ID}}{{else}}_invalid{{end}}'
       WORK: '{{.BASE}}/Запросы/{{.CODE}}'
     dir: '{{.WORK}}'
@@ -33,7 +34,7 @@ tasks:
         "{{.USER}}/.local/bin/uvx.exe" --no-config --offline --python 3.12 --from md-chunk-lite==1.2.2
         md-chunk-lite input.md --max-chars 1200 --overlap-chars 120 -o parts.jsonl
       - >-
-        {{.DB}} -cmd "CREATE TEMP TABLE library AS SELECT '{{.LIB | replace "'" "''"}}' path, '{{.CONFIG | replace "'" "''"}}/hints.json' prefs;"
+        {{.DB}} -cmd "CREATE TEMP TABLE library AS SELECT '{{.READ_ROOT | replace "'" "''"}}' path, '{{.CONFIG | replace "'" "''"}}/hints.json' prefs;"
         query.db < "{{.CONFIG}}/search.sql"
       - '{{.DB}} query.db < "{{.CONFIG}}/rank.sql"'
   semantic:
@@ -45,6 +46,7 @@ tasks:
       WORK: '{{.BASE}}/Запросы/{{.CODE}}'
       PREPARE: >-
         {{.DB}} -cmd "CREATE TEMP TABLE runtime AS SELECT '{{.WORK | replace "'" "''"}}' work,
+        '{{.MODEL_ROOT | replace "'" "''"}}' models,
         'file:{{.BASE | replace "'" "''"}}/client/index/memory.db?mode=ro' catalog;"
     dir: '{{.WORK}}'
     preconditions:
@@ -64,6 +66,7 @@ tasks:
       - 'mkdir -p questions intent'
       - '{{.PREPARE}} query.db < "{{.CONFIG}}/intent.sql"'
       - >-
+        FASTEMBED_CACHE_PATH="{{.MODEL_ROOT}}" BASIC_MEMORY_SEMANTIC_EMBEDDING_CACHE_DIR="{{.MODEL_ROOT}}"
         "{{.USER}}/.local/bin/uvx.exe" --no-config --offline --python 3.12
         --with fastembed==0.10.1 --with sqlite-vec==0.1.9 --with onnxruntime==1.32.0
         --from basic-memory==1.1.0 basic-memory reindex --project atlas-questions > embeddings.log 2>&1
@@ -177,6 +180,7 @@ tasks:
       FASTEMBED_CACHE_PATH: '{{.MODEL_ROOT}}'
     cmds:
       - >-
+        FASTEMBED_CACHE_PATH="{{.MODEL_ROOT}}" BASIC_MEMORY_SEMANTIC_EMBEDDING_CACHE_DIR="{{.MODEL_ROOT}}"
         "{{.USER}}/.local/bin/uvx.exe" --no-config --offline --python 3.12
         --with fastembed==0.10.1 --with sqlite-vec==0.1.9 --with onnxruntime==1.32.0
         --from basic-memory==1.1.0 basic-memory reindex --project memory-atlas > index-refresh.log 2>&1
@@ -184,7 +188,11 @@ tasks:
         {{.DB}} -readonly index/memory.db -cmd ".timeout 15000"
         ".once index-status.json"
         "SELECT json_object('checked',strftime('%Y-%m-%dT%H:%M:%fZ','now'),'cards',(SELECT count(*) FROM entity),
-        'vectors',count(*),'waiting',count(*) FILTER(WHERE embedding_status<>'ready')) FROM search_vector_chunks;"
+        'vectors',count(*),'waiting',count(*) FILTER(WHERE embedding_status IS NOT 'ready')) FROM search_vector_chunks;"
+      - >-
+        {{.DB}} -readonly index/memory.db -cmd ".timeout 15000"
+        "CREATE TEMP TABLE quality(ok INT NOT NULL CHECK(ok=1));
+        INSERT INTO quality SELECT NOT EXISTS(SELECT 1 FROM search_vector_chunks WHERE embedding_status IS NOT 'ready');"
   mirror:
     desc: Прочитать опубликованные карточки в локальную копию без удаления исходников
     dir: '{{.BASE}}/client'
