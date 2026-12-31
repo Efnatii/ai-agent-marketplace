@@ -61,7 +61,9 @@ function workModes(id){
     ...(M.screening?[['routes','Вся книга'],['roles','Роли требований']]:[]),
     ['tests','Все проверки · '+applied.length],...(hasSection('requirement_groups')?[['experiments','Без повторов']]:[]),...(n?[['other','По другим основаниям · '+n]]:[])]
  }
- case 'journal':return [['decisions','Решения · '+M.decisions.length],['reviews','Согласования'],['modules','Состав'],
+ case 'journal':return [['decisions','Решения · '+M.decisions.length],['reviews','Согласования'],
+  ...(M.change_window?[['grounds','Основания'],['fields','Правки'],['paths','Зависимости']]:[]),
+  ...(M.witnesses?.length?[['receipts','Испытания владельца']]:[]),['modules','Состав'],
   ...(has('test_origins')?[['objectives','Зачем проверять']]:[]),...(M.delivery?[['effort','Время сборки']]:[])];
  case 'branch':return [['plot','Дерево'],['list','Все решения'],...(hasSection('decision_limits')?
    [['constraints','Границы подбора'],['equipment','Исполнения'],['admission','Питание']]:[])];

@@ -117,6 +117,8 @@ def compare(before,after,targets=(),*,paths=False):
                 reuse_condition='same_inputs_code_and_criteria')
     if paths:
         result.update(parents=previous,source_edges={r:sorted(keys)for r,keys in ref_links.items()})
+    else:
+        result['causes']={n:trail(previous,'logic.'+n) for n in bindings}
     return result
 
 
@@ -132,7 +134,11 @@ def exposed(diff,items):
     records=set(diff['requirements'])
     by_refs={q['signal'] for q in items if records.intersection(q.get('refs',()))}
     known={q['signal'] for q in items if q.get('calculated',q.get('model_observed'))}
-    return dict(preview=True,completed_before=len(current),chains=sorted(current&reason.keys()),
+    explanations={n:diff.get('causes',{}).get(n) or
+        (trail(diff['parents'],'logic.'+n) if 'logic.'+n in diff.get('parents',{}) else
+         ['settings.'+k for k in diff['policy'] if k not in ('workers','fault_budget','interventions')])
+        for n in sorted(current&reason.keys())}
+    return dict(preview=True,completed_before=len(current),chains=sorted(current&reason.keys()),paths=explanations,
                 diagnostic_settings=sorted(set(diff['policy'])&{'workers','fault_budget','interventions'}),
                 observed=sorted(old&reason.keys()),why=reason,
                 calculations_to_revisit=sorted(n for n in known if n in affected or policy),
@@ -149,7 +155,7 @@ def risk(name,parent,diff):
         return dict(build=b['build'],identity=b['identity'],**exposed(diff,b['results'].get('functions',[])))
 
 
-def backlog(name,revision=None,base_revision=None,ref=None,node=None,offset=0,limit=40):
+def backlog(name,revision=None,base_revision=None,ref=None,node=None,offset=0,limit=40,view='history'):
     """One view of cumulative pending changes, including edits that were undone."""
     from .panel import state,read
     from .panel_project import effective
@@ -164,6 +170,15 @@ def backlog(name,revision=None,base_revision=None,ref=None,node=None,offset=0,li
     old,base=read(name,baseline)
     initial=old['intent']
     ensure(initial.get('kind') in ('draft','assembly'),'Исходное сравнение требует сборку или черновик')
+    if view=='timeline':
+        from .panel_review import timeline
+        return dict(**tag,baseline=base,drift=dif,pending_total=total_queue,
+                    **timeline(name,base,tag,ref,node,offset,limit))
+    if view!='history':
+        from .panel_review import packet,select
+        result=packet(initial,item,reviews,baseline,tag['revision'])
+        return dict(**tag,baseline=base,drift=dif,pending_total=total_queue,
+                    **select(result,view,ref,node,offset,limit))
     left,right=effective(initial),effective(item)
     accepted=[k for k in sorted(left.keys()|right.keys())
               if left.get(k,{}).get('amendments',[])!=right.get(k,{}).get('amendments',[])]

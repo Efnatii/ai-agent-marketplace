@@ -18,6 +18,11 @@ def main():
     cli.add_argument('name')
     cli.add_argument('record',nargs='?')
     cli.add_argument('--summary',action='store_true',help='Показать изменения от первой открытой правки')
+    cli.add_argument('--view',choices=['history','owner','sources','fields','paths','requests'],default='owner')
+    cli.add_argument('--base-revision',type=int)
+    cli.add_argument('--ref')
+    cli.add_argument('--node')
+    cli.add_argument('--offset',type=int,default=0)
     cli.add_argument('--build',type=int)
     cli.add_argument('--sha256')
     cli.add_argument('--outcome',choices=['observed','disproved','inconclusive'])
@@ -27,12 +32,16 @@ def main():
     cli.add_argument('--evidence')
     cli.add_argument('--note')
     args = cli.parse_args()
-    _, tag, item, _, impact = state(args.name)
     if args.summary:
         from engine.panel_delta import backlog
-        ensure(not args.action,'Сводка доступна только для чтения')
-        print(json.dumps(backlog(args.name),ensure_ascii=False,indent=2))
+        from engine.storage import snapshot
+        ensure(not args.action and args.offset>=0,'Сводка доступна только для чтения. Проверьте смещение.')
+        with snapshot(args.name):
+            report=backlog(args.name,revision=args.revision,base_revision=args.base_revision,view=args.view,
+                           ref=args.ref,node=args.node,offset=args.offset,limit=100)
+        print(json.dumps(report,ensure_ascii=False,indent=2))
         return
+    _, tag, item, _, impact = state(args.name)
     if args.action=='witness':
         from engine.panel_qualification import measurement
         ensure(args.record and args.build and args.sha256 and args.evidence and args.revision==tag['revision'],

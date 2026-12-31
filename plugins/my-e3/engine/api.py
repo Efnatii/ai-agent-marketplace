@@ -149,8 +149,9 @@ add('panel_checkpoint','Решение о выпуске, потерянные �
     'Укажите since_build для сравнения, target для точного отбора. review_s задаёт время осмотра HTML отдельно от генерации.',
     dict(**RUN,section=enum(*CHECKPOINT_SECTIONS),since_build=INT,remaining_s=INDEX,review_s=INT,target=STR,**PAGE),('name',))
 add('panel_changes','Показать суммарные отличия от редакции до первого открытого пересмотра. '
-    'ref выбирает основание, node — точный путь до потребителя. Подтверждение выполняет владелец отдельно.',
-    {**BASE,'revision':INT,'base_revision':INT,'ref':STR,'node':STR,**PAGE},['name'])
+    'ref выбирает основание, node — точный путь до потребителя. timeline показывает фактические правки по родительским редакциям. Подтверждение выполняет владелец отдельно.',
+    {**BASE,'revision':INT,'base_revision':INT,'ref':STR,'node':STR,
+     'view':enum('history','owner','paths','sources','fields','requests','timeline'),**PAGE},['name'])
 add('panel_register','Зарегистрировать неизменяемые основания P0. Для .xlsx обязательна сверка листа в sources по layout (header, columns, titles).',
     dict(**BASE,source=MAP,records=LIST,criteria=dict(type='array',items=MAP,minItems=0),layout=MAP),('name','source','records','criteria'),True)
 PANEL_EDIT=dict(**EXTRA,impact=STR)

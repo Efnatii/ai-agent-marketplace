@@ -87,7 +87,7 @@ const cadMarks=(()=>{
   sources:{registry:'sheet',risks:'proof',tasks:'list',evidence:'trial',parents:'tree'},
   alarms:{outages:'volt',issues:'flags',danger:'alarm',audit:'list'},balance:{phase:'pole',paths:'bus',loads:'watt',options:'phases'},
   catalogue:{matrix:'proof',routes:'list',roles:'proof',experiments:'trial',criteria:'sheet',basis:'sheet',scope:'diff',tests:'trial',other:'list'},
-  journal:{objectives:'trial',effort:'wave',decisions:'edits',reviews:'note',modules:'model'},branch:{plot:'tree',list:'list',constraints:'bounds',equipment:'relay',admission:'storedPower'},
+  journal:{objectives:'trial',effort:'wave',decisions:'edits',reviews:'note',paths:'tree',grounds:'proof',fields:'diff',receipts:'trial',modules:'model'},branch:{plot:'tree',list:'list',constraints:'bounds',equipment:'relay',admission:'storedPower'},
   schedule:{ownership:'interlock',deviations:'alarm',restore:'reset',replies:'feedback',decisions:'trial',diagram:'wave',bounds:'bounds',order:'order',fit:'width',devices:'onDelay',starts:'trigger',candidates:'timer',ports:'reset',guards:'low',pulses:'pulse',matrix:'table',windows:'width'},
   operation:{base:'base',all:'diff'},joins:{all:'link',routes:'through',crossing:'inputPair',internal:'input',transfer:'order',contrast:'diff',feedback:'feedback',followup:'trial',gaps:'gap',paired:'check',coupled:'order',candidate:'trial',history:'memory'},
   ownership:{groupDelta:'diff',held:'diff',deferred:'gap',losses:'flags',unassigned:'open',paired:'interlock',feed:'amp',unbound:'missingPath',common:'inputPair',loss:'missingPath',inputs:'open',cascade:'relay',mount:'mounting',controls:'button',components:'stack'},

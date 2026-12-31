@@ -70,7 +70,7 @@ function showFunction(k){
  }
 }
 function workspaceAction(t,k){
- if(checkpointBoard.action(t,k))return true;
+ if(checkpointBoard.action(t,k)||reviewWindow.action(t,k))return true;
  if(t==='boundDetail'){boundDetail(+k);return true}
  if(t==='feedMatrix'){opts.feedSignal=k;hide();jump('availability','feeds');return true}
  if(t==='feedRow'){feedDetail(+k);return true}

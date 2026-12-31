@@ -326,8 +326,10 @@ def record_impact(old, item, parent, note, targets=()):
     # A review records an engineer's decision. A new compilation is still mandatory.
     still = [x for x in old.get('reviews', []) if x.get('state') == 'pending']
     if (diff['changed'] or diff['dependent'] or targets or diff['policy'] or diff['region']) and old['kind'] != 'registry':
-        key = digest([parent, note, diff])[:20]
-        still.append(dict(id=key, state='pending', parent=parent, reason=note, **diff))
+        # Paths are reconstructible from the two immutable revisions. Keep the queue compact.
+        record={k:v for k,v in diff.items() if k!='causes'}
+        key = digest([parent, note, record])[:20]
+        still.append(dict(id=key, state='pending', parent=parent, reason=note, **record))
     if still:
         item['reviews'] = still
     return diff

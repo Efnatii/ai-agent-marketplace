@@ -163,6 +163,7 @@ def context(name,b):
     from .panel import engine_hash,state
     from .panel_trace import proof_for,assessment_index
     from .panel_qualification import proof_status
+    from .panel_review import display as review_packet
     it=b['editor']['intent']
     _,ref,_,drift,_=state(name,b['revision'])
     from .activity import cursor
@@ -195,7 +196,7 @@ def context(name,b):
         source=registry['source'],source_receipt=registry.get('source_receipt'),
         modules=it.get('modules',[]),parents=it.get('parents',[]),
         settings=it.get('settings',{}),frozen=it.get('frozen'),embedded=it.get('embedded',False),
-        witnesses=proof_status(b),decisions=it.get('decisions',[]),reviews=it.get('reviews',[]),review_log=it.get('review_log',[]),
+        change_window=review_packet(name,b),witnesses=proof_status(b),decisions=it.get('decisions',[]),reviews=it.get('reviews',[]),review_log=it.get('review_log',[]),
         contracts=it.get('contracts',[]),regions=it.get('regions',{}),stages=sorted(b['results']),
         view_sizes={k:len(v) if isinstance(v,(dict,list)) else int(bool(v)) for k,v in b['results'].items()},
         branch_keys={v['signal']:list(v.get('branches') or ['SET']) for v in b['results'].get('circuits',[])},
@@ -215,7 +216,7 @@ def _study_views(study):
 def template(model,parts,glyphs,hosted=False):
     ui=ROOT/'ui'
     tpl=(ui/'panel.html').read_text('utf8')
-    code='\n'.join((ui/f).read_text('utf8')for f in ('cad-ink.js','cad-products.js','cad-picker.js','cad-library.js','panel.js','evidence.js','requirement-map.js','diagnostics.js','criterion-trace.js','supplies.js','protection.js','trials.js','decision-evidence.js','contact-ledger.js','grid-review.js','port-map.js','checkpoint.js','functional-routes.js','chronology.js','timerange.js','operators.js','statecost.js','acload.js','lineage.js','memory.js','drafting.js','junctions.js','role-signs.js','logic-field.js','bus-field.js','drafting-circuit.js','power-graph.js','pole-view.js','cad-observation.js','cad-tools.js','cad-marks.js','cad-controls.js','cad-resources.js','cad-readings.js','cad-permits.js','cad-sheets.js','interval-plot.js','compare-data.js','compare.js','origin.js','navigation.js','workspace.js'))
+    code='\n'.join((ui/f).read_text('utf8')for f in ('cad-ink.js','cad-products.js','cad-picker.js','cad-library.js','panel.js','evidence.js','requirement-map.js','diagnostics.js','criterion-trace.js','supplies.js','protection.js','trials.js','decision-evidence.js','contact-ledger.js','grid-review.js','port-map.js','checkpoint.js','review-window.js','functional-routes.js','chronology.js','timerange.js','operators.js','statecost.js','acload.js','lineage.js','memory.js','drafting.js','junctions.js','role-signs.js','logic-field.js','bus-field.js','drafting-circuit.js','power-graph.js','pole-view.js','cad-observation.js','cad-tools.js','cad-marks.js','cad-controls.js','cad-resources.js','cad-readings.js','cad-permits.js','cad-sheets.js','interval-plot.js','compare-data.js','compare.js','origin.js','navigation.js','workspace.js'))
     style='\n'.join((ui/f).read_text('utf8')for f in ('panel.css','workspace.css','diagnostics.css','drafting.css','navigation.css','origin.css','cad-details.css','compare.css','cad-picker.css','cad-surface.css'))
     csp="'sha256-"+b64(sha256(code.encode('utf8')).digest())+"'"
     tpl=tpl.replace("script-src 'unsafe-inline'","script-src "+csp)

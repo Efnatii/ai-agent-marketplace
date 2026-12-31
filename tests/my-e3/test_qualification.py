@@ -119,6 +119,62 @@ class Review(unittest.TestCase):
             self.assertNotIn('my_e3_approve',api.TOOLS)
             self.assertTrue(api.TOOLS['my_e3_panel_qualification']['annotations']['readOnlyHint'])
 
+    def test_one_queue_shows_changed_downstream_and_replayed_separately(self):
+        from engine.panel_review import packet,select
+        old=intent()
+        old['registry']={'records':[],'criteria':[]}
+        new=deepcopy(old)
+        new['modules'][0]['logic']['X']['expr']='~IN'
+        events=[dict(id=str(n),parent=n,changed=['logic.X','logic.OTHER'],dependent=['logic.Y'],requirements=['R','S'])
+                for n in (1,2,3)]
+        data=packet(old,new,events,1,4)
+        counts=data['counts']
+        self.assertEqual((counts['reference_mentions'],counts['distinct_references']), (6,2))
+        self.assertEqual((counts['unchanged_after_edits'],counts['dependency_mentions']), (1,3))
+        # The input IN, duty Q and other function OTHER share R but did not change.
+        row=select(data,'sources','R',None,0,10)['items'][0]
+        self.assertEqual((row['changed'],row['unchanged']),(['logic.X'],3))
+        self.assertEqual(select(data,'paths','S','logic.Y',0,1)['items'][0]['path'],['logic.X','logic.Y'])
+        self.assertEqual(select(data,'paths','C',None,0,1)['items'][0]['role'],'replay')
+        self.assertEqual(select(data,'requests','R',None,0,2)['next_offset'],2)
+        self.assertFalse(select(data,'owner',None,None,0,10)['counts']['confirmation_by_agent'])
+        self.assertEqual(select(data,'fields','R',None,0,1)['items'][0]['old'],'IN')
+        self.assertEqual(select(data,'paths','B','logic.OTHER',0,1)['items'],[])
+
+    def test_timeline_respects_ancestry_and_recovers_additions_without_requests(self):
+        from engine import storage as st
+        from engine.panel_review import timeline,packet
+        a=intent()
+        a['registry']={'records':[],'criteria':[]}
+        b=deepcopy(a)
+        b['modules'][0]['logic']['X']['expr']='~IN'
+        c=deepcopy(a)
+        c['modules'][0]['logic']['LED']=dict(expr='IN',refs=['R'])
+        c['screening']=dict(policies=[dict(id='J',ref='R',role='assess')])
+        c['settings']={'fault_budget':8,'relay_series':[]}
+        with tempfile.TemporaryDirectory() as folder,patch.dict('os.environ',{'MY_E3_HOME':folder}):
+            root=st.create('Branches',a)
+            with st.opened('Branches',True) as db:
+                side=st.append(db,1,b,'Other branch')
+                head=st.append(db,1,c,'Added indicator',branch=True)
+            ctx=timeline('Branches',root,head,'R',None,0,1)
+            self.assertEqual((ctx['total'],ctx['next_offset'],ctx['counts']['transitions']),(2,1,1))
+            self.assertEqual(ctx['items'][0]['node'],'logic.LED')
+            self.assertIsNone(ctx['items'][0]['request'])
+            self.assertEqual(timeline('Branches',root,head,'R',None,1,1)['items'][0]['node'],'screening.J')
+            self.assertEqual(timeline('Branches',root,head,None,'logic.X',0,1)['total'],0)
+            with self.assertRaises(ValueError):timeline('Branches',side,head,None,None,0,2)
+            result=packet(a,c,[],1,3)
+            self.assertEqual(result['counts']['outside_open_edits'],{'added':1})
+            self.assertEqual([x['field'] for x in result['fields'] if x.get('unchanged_policy')],['relay_series'])
+
+    def test_absence_zero_false_and_null_are_distinct(self):
+        from engine.panel_review import changed_fields
+        rows=changed_fields('S',{'S':{'foo':0,'v':None,'n':False}},{'S':{'foo':False,'v':0,'q':None}})
+        self.assertEqual([(x['field'],x['op'])for x in rows],[('foo','changed'),('n','removed'),('q','added'),('v','changed')])
+        self.assertNotIn('old',rows[2])
+        self.assertIsNone(rows[2]['new'])
+
     def test_concurrent_calls_are_not_wall_clock(self):
         r=activity.spans([dict(start=a,end=b) for a,b in [(1,5),(2,3),(4,9),(12,17)]])
         self.assertEqual(r,dict(sum_s=15,observed_s=16,union_s=13,overlap_s=2,between_s=3))

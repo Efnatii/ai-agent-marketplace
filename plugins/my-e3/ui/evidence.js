@@ -120,7 +120,7 @@ function rememberCriterion(mode,k){
 function openBasis(k){
  const q=src[k],p=M.proof?.[k]||{},tests=(D.contract_results||M.contracts||[]).filter(x=>x.ref===k);
  const related=(D.contract_results||[]).filter(x=>x.kind==='function_trace'&&x.ref!==k&&x.result?.origin===k&&!x.retired);
- const staged=uniq([...M.decisions,...M.reviews].filter(x=>x.target===k||x.refs?.includes(k)));
+ const staged=uniq([...M.decisions,...M.reviews].filter(x=>x.target===k||x.refs?.includes(k)||x.requirements?.includes(k)));
  const form=(p.links?.logic||[]).filter(x=>D.logic?.[x]);
  const order=t=>t.retired?3:t.passed===false?0:t.passed==null?1:2;
  const td=[...tests].sort((a,b)=>order(a)-order(b)).map(x=>{
@@ -141,7 +141,7 @@ function openBasis(k){
    (tests.length===1&&!tests[0].retired?explainMeasurement(tests[0]):'')+
    (related.length?split('Сверки функций',sub('Эти результаты не входят в итог по пункту.')+
      table(['Функция и наблюдение','Итог'],related.map(t=>tr([str(t.title),modelGrade(t.passed)],'named',t.id)))):'')+
-   (staged.length?inspectorList('Решения',staged.map(x=>heading(x.title||x.id,3)+'<pre>'+esc(json(x))+'</pre>').join('')):'' )+
+   (staged.length?split('Решения и согласования',reviewWindow.sourceLinks(k,staged)):'')+
    (form.length?split('Формальные функции',linksFor(form)):'')+
    (p.direct?.length?inspectorList('Наблюдения · '+p.direct.length,table(['Наблюдение','Итог'],p.direct.map(z=>tr([z.section==='scenarios'?chip(z.id,'quickCase',z.id):mono(z.id),modelGrade(z.passed)])))):'')+
    rows('Остаётся',p.remaining||[],x=>div(esc(x),'evrow'))+raw(q,'Запись источника')+raw(p,'Все привязки'))
@@ -235,11 +235,9 @@ function modulesBoard(){
 }
 function journalBoard(){
  const p=sel.journal;
+ if(p!=='modules')return reviewWindow.board(p);
  setbar(modeBar()+spacer+inp('Поиск'));
- if(p==='modules')return modulesBoard();
- const data=p==='reviews'?[...M.reviews,...M.review_log]:M.decisions;
- const list=data.filter(x=>match(x));
- sheet((list.length?list.map(x=>raw(x,[x.id,x.status,x.title||x.note].filter(Boolean).join(' · ')||'Запись')).join(''):note(data.length?'Ничего не найдено':'В этой редакции ещё нет таких записей.')),'Доступна история решения в выбранной редакции')
+ return modulesBoard()
 }
 function branchColour(status){
  return ({current:'blue',selected:'g',missing:'warn',candidate:'blue',rejected:'caption'})[status]||'caption'
