@@ -1,4 +1,4 @@
-# Атлас памяти · клиент 0.4.0
+# Атлас памяти · клиент 0.4.1
 
 **Клиент ищет по открытой библиотеке и передаёт новые файлы или пометки в одну папку.** Хранилищем управляет [отдельный сервер](../memory-atlas-server/README.md). У них нет общего процесса, вызовов друг друга или прямого сетевого соединения. Файлы остаются в очереди, пока узел хранения выключен. Поиск по локальной копии возможен и без него.
 
@@ -38,11 +38,11 @@ codex plugin list
 $A = Join-Path $env:USERPROFILE '.memory-atlas'
 uvx --no-config --python 3.12 --from md-chunk-lite==1.2.2 md-chunk-lite --help
 uvx --no-config --python 3.12 --with fastembed==0.10.1 --with sqlite-vec==0.1.9 --with onnxruntime==1.32.0 --from basic-memory==1.1.0 basic-memory --version
-& "$A\bin\task.exe" --taskfile "$A\client\query\Taskfile.yml" catalog
+& "$A\bin\task.exe" --taskfile "$A\client\query\Taskfile.yml" mirror
 uvx --no-config --env-file settings/atlas.env --python 3.12 --with fastembed==0.10.1 --with sqlite-vec==0.1.9 --with onnxruntime==1.32.0 --from basic-memory==1.1.0 basic-memory reindex --project memory-atlas
 ~~~
 
-Проверьте поиск после отключения сети и выдачу инструментов. Для постоянного обновления каталога запустите один наблюдатель в сеансе пользователя.
+Проверьте поиск после отключения сети и выдачу инструментов. Начиная с клиента 0.4.1 действие `catalog` копирует открытые карточки и обновляет индекс даже при закрытом чате. Состояние последнего завершённого обновления находится в `client\index-status.json`, подробности в `client\index-refresh.log`. Для исходного заполнения до получения весов используйте `mirror`. Версия сервера 0.4.0 совместима. Для постоянного обновления каталога запустите один наблюдатель в сеансе пользователя.
 
 ~~~powershell
 & "$A\bin\watchexec.exe" --shell=none --watch 'D:\Память\Библиотека' --fs-events create,modify,rename,remove --debounce 3s --on-busy-update queue --no-discover-ignore --emit-events-to=stdio -- "$A\bin\task.exe" --taskfile "$A\client\query\Taskfile.yml" catalog

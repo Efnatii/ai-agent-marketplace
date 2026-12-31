@@ -2,12 +2,14 @@ version: '3'
 silent: true
 vars:
   USER: '{{.USERPROFILE | replace "\\" "/"}}'
-  BASE: '{{.USER}}/.memory-atlas'
+  BASE: '{{.ATLAS_PROFILE | default (printf "%s/.memory-atlas" .USER) | replace "\\" "/" | trimSuffix "/"}}'
+  MODEL_ROOT: '{{.ATLAS_MODELS | default (printf "%s/models" .BASE) | replace "\\" "/" | trimSuffix "/"}}'
+  BIN: '{{.ATLAS_BIN | default (printf "%s/bin" .BASE) | replace "\\" "/" | trimSuffix "/"}}'
   INBOX: '{{.ATLAS_QUEUE | default (printf "%s/Очередь" .BASE) | replace "\\" "/" | trimSuffix "/"}}'
   CONFIG: '{{.ROOT_DIR | replace "\\" "/"}}'
   LIB: '{{.ATLAS_LIBRARY | default "D:/Память/Библиотека" | replace "\\" "/" | trimSuffix "/"}}'
   MODEL: Qwen3.5-2B-Q5_K_M.gguf
-  DB: '"{{.BASE}}/bin/sqlite3.exe" -batch -bail -init NUL'
+  DB: '"{{.BIN}}/sqlite3.exe" -batch -bail -init NUL'
 env:
   ATLAS_READ_PATH: '{{.LIB}}'
   ATLAS_CATALOG: '{{.BASE}}/client/catalog'
@@ -57,7 +59,7 @@ tasks:
       BASIC_MEMORY_LOGFIRE_ENABLED: 'false'
       HF_HUB_DISABLE_TELEMETRY: '1'
       HF_HUB_OFFLINE: '1'
-      FASTEMBED_CACHE_PATH: '{{.BASE}}/models'
+      FASTEMBED_CACHE_PATH: '{{.MODEL_ROOT}}'
     cmds:
       - 'mkdir -p questions intent'
       - '{{.PREPARE}} query.db < "{{.CONFIG}}/intent.sql"'
@@ -66,7 +68,7 @@ tasks:
         --with fastembed==0.10.1 --with sqlite-vec==0.1.9 --with onnxruntime==1.32.0
         --from basic-memory==1.1.0 basic-memory reindex --project atlas-questions > embeddings.log 2>&1
       - >-
-        {{.PREPARE}} -cmd ".load '{{.BASE | replace "'" "''"}}/bin/vec0.dll'"
+        {{.PREPARE}} -cmd ".load '{{.BIN | replace "'" "''"}}/vec0.dll'"
         query.db < "{{.CONFIG}}/semantic.sql"
       - '{{.DB}} query.db < "{{.CONFIG}}/rank.sql"'
   ask:
@@ -103,7 +105,7 @@ tasks:
       - '{{.STAGE}} < "{{.CONFIG}}/prompt.sql"'
       - for: {var: GROUPS}
         cmd: >-
-            "{{.BASE}}/bin/llama/llama-completion.exe" -m "{{.BASE}}/models/{{.MODEL}}" --offline
+            "{{.BIN}}/llama/llama-completion.exe" -m "{{.MODEL_ROOT}}/{{.MODEL}}" --offline
             --no-display-prompt --no-escape --no-conversation --no-warmup --no-context-shift
             -ngl 0 -c 8192 -t 5 -tb 6 --temp 0.1 --seed 41 -n 768
             -f "prompt-{{.DEPTH}}-{{.ITEM}}.txt"
@@ -146,13 +148,44 @@ tasks:
           && test ! -e "{{.INBOX}}/.{{.CODE}}.part"
     cmds:
       - >-
-        "{{.BASE}}/bin/age.exe" -R "{{.BASE}}/client/recipient.txt"
+        "{{.BIN}}/age.exe" -R "{{.BASE}}/client/recipient.txt"
         -o "{{.INBOX}}/.{{.CODE}}.part" payload
       - >-
         powershell.exe -NoProfile -NonInteractive -Command
         "Move-Item -LiteralPath '{{.INBOX | replace "'" "''"}}/.{{.CODE}}.part'
         -Destination '{{.INBOX | replace "'" "''"}}/закрыто__{{.CODE}}.age' -ErrorAction Stop"
   catalog:
+    desc: Обновить рабочую копию и индекс независимо от открытого чата
+    cmds:
+      - task: mirror
+      - task: index
+  index:
+    desc: Обновить локальный поиск и эмбеддинги по уже скопированным публикациям
+    dir: '{{.BASE}}/client'
+    preconditions:
+      - sh: 'test -s index/config.json && test -d catalog'
+    env:
+      BASIC_MEMORY_CONFIG_DIR: '{{.BASE}}/client/index'
+      BASIC_MEMORY_HOME: '{{.BASE}}/client/unassigned'
+      BASIC_MEMORY_INDEX_CHANGES: 'false'
+      BASIC_MEMORY_READ_ONLY: 'true'
+      BASIC_MEMORY_AUTO_UPDATE: 'false'
+      BASIC_MEMORY_ENSURE_FRONTMATTER_ON_SYNC: 'false'
+      BASIC_MEMORY_LOGFIRE_ENABLED: 'false'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_OFFLINE: '1'
+      FASTEMBED_CACHE_PATH: '{{.MODEL_ROOT}}'
+    cmds:
+      - >-
+        "{{.USER}}/.local/bin/uvx.exe" --no-config --offline --python 3.12
+        --with fastembed==0.10.1 --with sqlite-vec==0.1.9 --with onnxruntime==1.32.0
+        --from basic-memory==1.1.0 basic-memory reindex --project memory-atlas > index-refresh.log 2>&1
+      - >-
+        {{.DB}} -readonly index/memory.db -cmd ".timeout 15000"
+        ".once index-status.json"
+        "SELECT json_object('checked',strftime('%Y-%m-%dT%H:%M:%fZ','now'),'cards',(SELECT count(*) FROM entity),
+        'vectors',count(*),'waiting',count(*) FILTER(WHERE embedding_status<>'ready')) FROM search_vector_chunks;"
+  mirror:
     desc: Прочитать опубликованные карточки в локальную копию без удаления исходников
     dir: '{{.BASE}}/client'
     preconditions:
