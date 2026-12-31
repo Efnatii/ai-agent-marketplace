@@ -1,0 +1,242 @@
+# Рабочая папка содержит Очередь, Библиотека и Файлы.
+# Перемещаются только переданные в Очередь копии. Внешние оригиналы сюда не входят.
+rules:
+  - name: "PDF с раздельным чтением текстового слоя и сканов"
+    locations: "Очередь"
+    subfolders: false
+    filters:
+      - regex: '^(?![.~]).+\.(?i:pdf)$'
+      - extension: [pdf]
+      - hash: sha256
+    actions:
+      - copy:
+          dest: "Очередь/.Обработка/{hash}/{hash}.pdf"
+          continue_with: original
+          on_conflict: overwrite
+      - shell:
+          cmd: 'markitdown "Очередь/.Обработка/{hash}/{hash}.pdf" -o "Очередь/.Обработка/{hash}/{hash}-pdf.md"'
+          run_in_simulation: false
+          ignore_errors: false
+      - shell:
+          cmd: 'set "PATH=%USERPROFILE%\.memory-atlas\bin\tesseract;%PATH%" && uvx --no-config --offline --python 3.12 --with pypdfium2==5.16.1 --from ocrmypdf==17.16.1 ocrmypdf --rasterizer pypdfium --output-type none --mode skip --jobs 2 --quiet -l rus+eng --sidecar "Очередь/.Обработка/{hash}/{hash}-скан.md" "Очередь/.Обработка/{hash}/{hash}.pdf" -'
+          run_in_simulation: false
+          ignore_errors: false
+      - write:
+          outfile: "Очередь/.Обработка/{hash}/{hash}-pdf.md"
+          mode: prepend
+          text: |
+            Текстовый слой PDF. Страницы без текста ищите в [[Вложения/{hash}-скан]].
+
+      - write:
+          outfile: "Очередь/.Обработка/{hash}/{hash}-скан.md"
+          mode: prepend
+          text: |
+            Автоматическое распознавание PDF. Страницы с готовым текстом пропускаются. Сверяйте с исходником.
+
+      - shell:
+          cmd: 'organize run "%USERPROFILE%\.memory-atlas\ready-layers.yaml" --working-dir "Очередь/.Обработка/{hash}"'
+          run_in_simulation: false
+          ignore_errors: false
+      # Штатная команда Windows без /S принимает только пустой временный каталог.
+      # Если представление осталось в нём, исходная копия должна остаться в очереди.
+      - shell:
+          cmd: 'rmdir "Очередь\.Обработка\{hash}"'
+          run_in_simulation: false
+          ignore_errors: false
+      - move:
+          dest: "Файлы/"
+          on_conflict: rename_new
+      - write:
+          outfile: "Библиотека/Реестр/Источник {hash}.md"
+          mode: append
+          text: |
+            ## {path.name | replace('%','％') | replace('$','＄')}
+
+            Оригинал в папке Файлы. Текст [[Вложения/{hash}-pdf]]. Распознавание [[Вложения/{hash}-скан]].
+            SHA-256 {hash}
+
+  - name: "Изображения с локальным распознаванием на русском и английском"
+    locations: "Очередь"
+    subfolders: false
+    filters:
+      - regex: '^(?![.~]).+\.(?i:png|jpg|jpeg|tif|tiff|bmp|webp)$'
+      - extension: [png, jpg, jpeg, tif, tiff, bmp, webp]
+      - hash: sha256
+    actions:
+      - copy:
+          dest: "Очередь/.Обработка/{hash}/{hash}.{extension.lower()}"
+          continue_with: original
+          on_conflict: overwrite
+      - shell:
+          cmd: '"%USERPROFILE%\.memory-atlas\bin\tesseract\tesseract.exe" "Очередь/.Обработка/{hash}/{hash}.{extension.lower()}" "Очередь/.Обработка/{hash}/{hash}-изображение" --tessdata-dir "%USERPROFILE%\.memory-atlas\bin\tesseract\tessdata" -l rus+eng --psm 11 --dpi 300'
+          run_in_simulation: false
+          ignore_errors: false
+      - write:
+          outfile: "Очередь/.Обработка/{hash}/{hash}-изображение.txt"
+          mode: prepend
+          text: |
+            Автоматическое распознавание изображения. Текст и порядок чтения требуют сверки.
+
+      - shell:
+          cmd: 'organize run "%USERPROFILE%\.memory-atlas\ready-layers.yaml" --working-dir "Очередь/.Обработка/{hash}"'
+          run_in_simulation: false
+          ignore_errors: false
+      # Штатная команда Windows без /S принимает только пустой временный каталог.
+      # Если представление осталось в нём, исходная копия должна остаться в очереди.
+      - shell:
+          cmd: 'rmdir "Очередь\.Обработка\{hash}"'
+          run_in_simulation: false
+          ignore_errors: false
+      - move:
+          dest: "Файлы/"
+          on_conflict: rename_new
+      - write:
+          outfile: "Библиотека/Реестр/Источник {hash}.md"
+          mode: append
+          text: |
+            ## {path.name | replace('%','％') | replace('$','＄')}
+
+            Оригинал в папке Файлы. Распознавание [[Вложения/{hash}-изображение]].
+            SHA-256 {hash}
+
+  - name: "Открытые документы с извлечением текста"
+    locations: "Очередь"
+    subfolders: false
+    filters:
+      - regex: '^(?![.~]).+\.(?i:docx|pptx|csv)$'
+      - extension: [docx, pptx, csv]
+      - hash: sha256
+    actions:
+      - copy:
+          dest: "Очередь/.Обработка/{hash}/{hash}.{extension.lower()}"
+          continue_with: original
+          on_conflict: overwrite
+      - shell:
+          cmd: 'markitdown "Очередь/.Обработка/{hash}/{hash}.{extension.lower()}" -o "Очередь/.Обработка/{hash}/{hash}-{extension.lower()}.md"'
+          run_in_simulation: false
+          ignore_errors: false
+      - shell:
+          cmd: 'organize run "%USERPROFILE%\.memory-atlas\ready-layers.yaml" --working-dir "Очередь/.Обработка/{hash}"'
+          run_in_simulation: false
+          ignore_errors: false
+      # Штатная команда Windows без /S принимает только пустой временный каталог.
+      # Если представление осталось в нём, исходная копия должна остаться в очереди.
+      - shell:
+          cmd: 'rmdir "Очередь\.Обработка\{hash}"'
+          run_in_simulation: false
+          ignore_errors: false
+      - move:
+          dest: "Файлы/"
+          on_conflict: rename_new
+      - write:
+          outfile: "Библиотека/Реестр/Источник {hash}.md"
+          mode: append
+          text: |
+            ## {path.name | replace('%','％') | replace('$','＄')}
+
+            Документ в папке Файлы. Текст [[Вложения/{hash}-{extension.lower()}]]. Полноту и страницы сверять с исходным файлом.
+            SHA-256 {hash}
+
+  - name: "Таблицы Office"
+    locations: "Очередь"
+    subfolders: false
+    filters:
+      - regex: '^(?![.~]).+\.(?i:xlsx|xls)$'
+      - extension: [xlsx, xls]
+      - hash: sha256
+    actions:
+      - copy:
+          dest: "Очередь/.Обработка/{hash}/{hash}.{extension.lower()}"
+          continue_with: original
+          on_conflict: overwrite
+      - shell:
+          cmd: 'markitdown "Очередь/.Обработка/{hash}/{hash}.{extension.lower()}" -o "Очередь/.Обработка/{hash}/{hash}-{extension.lower()}.md"'
+          run_in_simulation: false
+          ignore_errors: false
+      - shell:
+          cmd: 'organize run "%USERPROFILE%\.memory-atlas\ready-layers.yaml" --working-dir "Очередь/.Обработка/{hash}"'
+          run_in_simulation: false
+          ignore_errors: false
+      # Штатная команда Windows без /S принимает только пустой временный каталог.
+      # Если представление осталось в нём, исходная копия должна остаться в очереди.
+      - shell:
+          cmd: 'rmdir "Очередь\.Обработка\{hash}"'
+          run_in_simulation: false
+          ignore_errors: false
+      - move:
+          dest: "Файлы/"
+          on_conflict: rename_new
+      - write:
+          outfile: "Библиотека/Реестр/Источник {hash}.md"
+          mode: append
+          text: |
+            ## {path.name | replace('%','％') | replace('$','＄')}
+
+            Таблица в папке Файлы. Текст [[Вложения/{hash}-{extension.lower()}]]. Формулы, оформление и скрытые области сверять с исходным файлом.
+            SHA-256 {hash}
+
+  - name: "Открытые заметки Markdown"
+    locations: "Очередь"
+    subfolders: false
+    filters:
+      - regex: '^(?![.~]).+\.(?i:md|markdown)$'
+      - hash: sha256
+    actions:
+      - copy:
+          dest: "Библиотека/Заметки/{path.stem | replace('%','％') | replace('$','＄')}.md"
+          continue_with: original
+          on_conflict: rename_new
+      - move:
+          dest: "Файлы/"
+          on_conflict: rename_new
+      - write:
+          outfile: "Библиотека/Реестр/Источник {hash}.md"
+          mode: append
+          text: |
+            ## {path.name | replace('%','％') | replace('$','＄')}
+
+            Заметка в папке Файлы. Проверить идентичность заголовка и уникальность постоянного адреса после индексации.
+            SHA-256 {hash}
+
+  - name: "Исходный текст в UTF-8 без исполнения"
+    locations: "Очередь"
+    subfolders: false
+    filters:
+      - regex: '^(?![.~]).+\.(?i:txt|rst|py|js|ts|jsx|tsx|css|cs|java|cpp|hpp|c|h|rs|go|kt|sql|bas|st|ps1|toml|xml|json|yaml|yml|ini|log|tex|svg)$'
+      - hash: sha256
+    actions:
+      - copy:
+          dest: "Библиотека/Тексты/{hash}.md"
+          continue_with: original
+          on_conflict: skip
+      - move:
+          dest: "Файлы/"
+          on_conflict: rename_new
+      - write:
+          outfile: "Библиотека/Реестр/Источник {hash}.md"
+          mode: append
+          text: |
+            ## {path.name | replace('%','％') | replace('$','＄')}
+
+            Исходный текст в папке Файлы. Представление [[Тексты/{hash}]]. Для буквального поиска использовать оригинал.
+            SHA-256 {hash}
+
+  - name: "Остальные форматы с указателем без имитации разбора"
+    locations: "Очередь"
+    subfolders: false
+    filters:
+      - regex: '^(?![.~]).+'
+      - not extension: [part, tmp, partial, crdownload, pdf, png, jpg, jpeg, tif, tiff, bmp, webp, docx, pptx, csv, xlsx, xls, md, markdown, txt, rst, py, js, ts, jsx, tsx, css, cs, java, cpp, hpp, c, h, rs, go, kt, sql, bas, st, ps1, toml, xml, json, yaml, yml, ini, log, tex, svg]
+      - hash: sha256
+    actions:
+      - move:
+          dest: "Файлы/"
+          on_conflict: rename_new
+      - write:
+          outfile: "Библиотека/Реестр/Источник {hash}.md"
+          mode: append
+          text: |
+            ## {path.name | replace('%','％') | replace('$','＄')}
+
+            Файл в папке Файлы. Известны имя и контрольная сумма. Нужен профильный обработчик.
+            SHA-256 {hash}

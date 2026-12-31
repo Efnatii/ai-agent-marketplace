@@ -1,0 +1,64 @@
+[submodule "upstream/memory-atlas/basic-memory"]
+	path = upstream/memory-atlas/basic-memory
+	url = https://github.com/basicmachines-co/basic-memory.git
+	shallow = true
+[submodule "upstream/memory-atlas/tiddlywiki"]
+	path = upstream/memory-atlas/tiddlywiki
+	url = https://github.com/TiddlyWiki/TiddlyWiki5.git
+	shallow = true
+[submodule "upstream/memory-atlas/organize"]
+	path = upstream/memory-atlas/organize
+	url = https://github.com/tfeldmann/organize.git
+	shallow = true
+[submodule "upstream/memory-atlas/restic"]
+	path = upstream/memory-atlas/restic
+	url = https://github.com/restic/restic.git
+	shallow = true
+[submodule "upstream/memory-atlas/ripgrep"]
+	path = upstream/memory-atlas/ripgrep
+	url = https://github.com/BurntSushi/ripgrep.git
+	shallow = true
+[submodule "upstream/memory-atlas/markitdown"]
+	path = upstream/memory-atlas/markitdown
+	url = https://github.com/microsoft/markitdown.git
+	shallow = true
+[submodule "upstream/memory-atlas/uv"]
+	path = upstream/memory-atlas/uv
+	url = https://github.com/astral-sh/uv.git
+	shallow = true
+[submodule "upstream/memory-atlas/fastembed"]
+	path = upstream/memory-atlas/fastembed
+	url = https://github.com/qdrant/fastembed.git
+	shallow = true
+[submodule "upstream/memory-atlas/watchexec"]
+	path = upstream/memory-atlas/watchexec
+	url = https://github.com/watchexec/watchexec.git
+	shallow = true
+[submodule "upstream/memory-atlas/sqlite-vec"]
+	path = upstream/memory-atlas/sqlite-vec
+	url = https://github.com/asg017/sqlite-vec.git
+	shallow = true
+[submodule "upstream/memory-atlas/onnxruntime"]
+	path = upstream/memory-atlas/onnxruntime
+	url = https://github.com/microsoft/onnxruntime.git
+	shallow = true
+[submodule "upstream/memory-atlas/tesseract"]
+	path = upstream/memory-atlas/tesseract
+	url = https://github.com/tesseract-ocr/tesseract.git
+	shallow = true
+[submodule "upstream/memory-atlas/tessdata-fast"]
+	path = upstream/memory-atlas/tessdata-fast
+	url = https://github.com/tesseract-ocr/tessdata_fast.git
+	shallow = true
+[submodule "upstream/memory-atlas/ocrmypdf"]
+	path = upstream/memory-atlas/ocrmypdf
+	url = https://github.com/ocrmypdf/OCRmyPDF.git
+	shallow = true
+[submodule "upstream/memory-atlas/pypdfium2"]
+	path = upstream/memory-atlas/pypdfium2
+	url = https://github.com/pypdfium2-team/pypdfium2.git
+	shallow = true
+[submodule "upstream/memory-atlas/7zip"]
+	path = upstream/memory-atlas/7zip
+	url = https://github.com/ip7z/7zip.git
+	shallow = true

@@ -1,0 +1,46 @@
+# Состав поставки
+
+Каталог содержит готовые конфигурации, справочные карточки и шаблоны. Исходные репозитории поставщиков подключены отдельными [подмодулями Git](../../.gitmodules). Лицензии, условия и ограничения каждого компонента определяются его собственной редакцией.
+
+| Компонент | Закреплённая ревизия | Роль |
+|---|---|---|
+| [basic-memory v1.1.0](https://github.com/basicmachines-co/basic-memory/tree/51036fbadc850dc1686dcb9c22df76885d153201) | [`51036fbadc85`](../../upstream/memory-atlas/basic-memory) | MCP, граф, полнотекстовый и векторный индексы |
+| [tiddlywiki v5.4.1](https://github.com/TiddlyWiki/TiddlyWiki5/tree/d391595836e2aead565480763f9bf9eb52e29e75) | [`d391595836e2`](../../upstream/memory-atlas/tiddlywiki) | Автономный просмотр с поиском |
+| [organize v3.4.0](https://github.com/tfeldmann/organize/tree/2651c4601fd4900e4db4bcbea4da028f97a5d396) | [`2651c4601fd4`](../../upstream/memory-atlas/organize) | Обработка завершённых копий |
+| [restic v0.20.0](https://github.com/restic/restic/tree/9c88ff768f10c192dc6a87619a65a16374080e33) | [`9c88ff768f10`](../../upstream/memory-atlas/restic) | Датированные зашифрованные снимки и восстановление |
+| [ripgrep 16.0.0](https://github.com/BurntSushi/ripgrep/tree/669cb4c755db20b26c3af3d923c042ae224c7496) | [`669cb4c755db`](../../upstream/memory-atlas/ripgrep) | Подстроки и регулярные выражения |
+| [markitdown v0.1.10](https://github.com/microsoft/markitdown/tree/06dd724d5ea980f03a25de87a02f5d25c68addd3) | [`06dd724d5ea9`](../../upstream/memory-atlas/markitdown) | Извлечение текста из поддерживаемых форматов |
+| [uv 0.11.3](https://github.com/astral-sh/uv/tree/45da18ac317f9abdf9313066907511b5aebc476b) | [`45da18ac317f`](../../upstream/memory-atlas/uv) | Изолированный запуск публикаций Python через uvx |
+| [fastembed v0.10.1](https://github.com/qdrant/fastembed/tree/d2f90e513ecb52ed85fe8ef653ec1753f3445788) | [`d2f90e513ecb`](../../upstream/memory-atlas/fastembed) | Локальные векторы для текстовых фрагментов |
+| [watchexec v2.10.0](https://github.com/watchexec/watchexec/tree/6290473573505e06159aa3016bb9673deb51b345) | [`629047357350`](../../upstream/memory-atlas/watchexec) | События файлов в открытой очереди |
+| [sqlite-vec v0.1.9](https://github.com/asg017/sqlite-vec/tree/e9f598abfa0c06b328d8fe5da9c3760cce74be10) | [`e9f598abfa0c`](../../upstream/memory-atlas/sqlite-vec) | Векторный поиск в SQLite |
+| [onnxruntime v1.32.0](https://github.com/microsoft/onnxruntime/tree/fab30a46491a40f5e4c968b80e8a59acbbb91b53) | [`fab30a46491a`](../../upstream/memory-atlas/onnxruntime) | Выполнение локальной модели |
+| [tesseract 5.5.6](https://github.com/tesseract-ocr/tesseract/tree/fd17c671c51d6f752f5497345b8cd789297042a6) | [`fd17c671c51d`](../../upstream/memory-atlas/tesseract) | Распознавание изображений |
+| [tessdata-fast rus и eng](https://github.com/tesseract-ocr/tessdata_fast/tree/88169441a5a6de8aa40939d709b3db1ab4270774) | [`88169441a5a6`](../../upstream/memory-atlas/tessdata-fast) | Данные русского и английского языков |
+| [ocrmypdf 17.16.1](https://github.com/ocrmypdf/OCRmyPDF/tree/7d9cd94ffdf02f31551555a0e2387f8fdcd534eb) | [`7d9cd94ffdf0`](../../upstream/memory-atlas/ocrmypdf) | Текст с растровых страниц PDF |
+| [pypdfium2 5.16.1](https://github.com/pypdfium2-team/pypdfium2/tree/5aba4da57e2688567af69aaa626841b1ef8246af) | [`5aba4da57e26`](../../upstream/memory-atlas/pypdfium2) | Растеризация страниц для OCR |
+| [7zip 26.07](https://github.com/ip7z/7zip/tree/c1cca6e5e2f62b5db537c5ab7c2d918e6718cc9b) | [`c1cca6e5e2f6`](../../upstream/memory-atlas/7zip) | Распаковка поставки Windows без запуска установщика |
+
+Последние пять позиций нужны только для [расширенной очереди](OCR.md). Подмодуль языковых данных содержит и другие языки. Для обычной установки достаточно двух указанных файлов. Сборка приложения из исходников не требуется.
+
+Для проверки исходников из корня обычной Git-копии выполните команды ниже. Длинные пути существенны для отдельных примеров TiddlyWiki на Windows. Локальный параметр `-c` действует только в рамках вызова.
+
+~~~powershell
+git -c core.longpaths=true submodule update --init --depth 1 -- upstream/memory-atlas
+git -c core.longpaths=true submodule status -- upstream/memory-atlas
+~~~
+
+Проверить версию установленного двоичного файла нужно отдельно. Клиент Codex получает пакет плагина. Каталог с исходниками соседних подмодулей внутри кэша установки не требуется. Для локальной сборки HTML понадобится TiddlyWiki из полной Git-копии и установленный Node.js. Для приёма потребуются uvx, а при наблюдении ещё и Watchexec. Для снимков нужен исполняемый файл restic. Оболочка по умолчанию в проверенном окружении — Windows PowerShell.
+
+## Индекс
+
+- В [конфигурации MCP](.mcp.json) закреплены Basic Memory 1.1.0, FastEmbed 0.10.1, [sqlite-vec 0.1.9](https://github.com/asg017/sqlite-vec) и [ONNX Runtime 1.32.0](https://onnxruntime.ai/). Остальные зависимости разрешает uv. Это не полный зафиксированный набор всех транзитивных зависимостей.
+- [Настройки путей](settings/atlas.env) загружаются относительно корня плагина. Каталог индекса и моделей привязан к профилю Windows. [Параметры библиотеки](settings/config.json) задают один локальный проект, четыре потока, размерность 384 и начальный порог 0,18. При замене модели переиндексируйте в отдельной среде и перепроверьте качество.
+- В [FastEmbed](https://qdrant.github.io/fastembed/) выбрана многоязычная модель [paraphrase-multilingual-MiniLM-L12-v2](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2). Проверялась [сборка ONNX Qdrant](https://huggingface.co/Qdrant/paraphrase-multilingual-MiniLM-L12-v2-onnx-Q/tree/faf4aa4225822f3bc6376869cb1164e8e3feedd0). Первая загрузка по имени может разрешиться в другую ревизию. Для воспроизведения сохраните ревизию и хеши реально загруженных файлов. Модель вычисляет сходство локально. Фрагменты, возвращённые агенту, попадают в контекст его модели.
+- [Описание поиска](https://docs.basicmemory.com/concepts/semantic-search) и [параметры Basic Memory](https://docs.basicmemory.com/reference/configuration) полезны для подбора порога. Фактические названия инструментов проверяйте после запуска.
+
+## Публикация
+
+[Документация плагинов Codex](https://developers.openai.com/plugins/build/plugins#bundled-mcp-servers-and-lifecycle-hooks) различает частные каталоги с ручной установкой и подачу в официальный каталог. Здесь используется маркетплейс GitHub. Доверие к хуку, состояние профиля и загрузка MCP проверяются независимо.
+
+В публичный пакет входят только общие настройки и пустые формы. Базы, файлы секретов, история пользователя, журналы, результаты поиска и локальные индексы в эту директорию помещать нельзя.
