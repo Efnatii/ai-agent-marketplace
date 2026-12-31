@@ -10,29 +10,39 @@ rules:
       - hash: sha256
     actions:
       - copy:
-          dest: "Библиотека/Вложения/{hash}.pdf"
+          dest: "Очередь/.Обработка/{hash}/{hash}.pdf"
           continue_with: original
-          on_conflict: skip
+          on_conflict: overwrite
       - shell:
-          cmd: 'markitdown "Библиотека/Вложения/{hash}.pdf" -o "Библиотека/Вложения/{hash}-pdf.md"'
+          cmd: 'markitdown "Очередь/.Обработка/{hash}/{hash}.pdf" -o "Очередь/.Обработка/{hash}/{hash}-pdf.md"'
           run_in_simulation: false
           ignore_errors: false
       - shell:
-          cmd: 'set "PATH=%USERPROFILE%\.memory-atlas\bin\tesseract;%PATH%" && uvx --no-config --offline --python 3.12 --with pypdfium2==5.16.1 --from ocrmypdf==17.16.1 ocrmypdf --rasterizer pypdfium --output-type none --mode skip --jobs 2 --quiet -l rus+eng --sidecar "Библиотека/Вложения/{hash}-скан.md" "Библиотека/Вложения/{hash}.pdf" -'
+          cmd: 'set "PATH=%USERPROFILE%\.memory-atlas\bin\tesseract;%PATH%" && uvx --no-config --offline --python 3.12 --with pypdfium2==5.16.1 --from ocrmypdf==17.16.1 ocrmypdf --rasterizer pypdfium --output-type none --mode skip --jobs 2 --quiet -l rus+eng --sidecar "Очередь/.Обработка/{hash}/{hash}-скан.md" "Очередь/.Обработка/{hash}/{hash}.pdf" -'
           run_in_simulation: false
           ignore_errors: false
       - write:
-          outfile: "Библиотека/Вложения/{hash}-pdf.md"
+          outfile: "Очередь/.Обработка/{hash}/{hash}-pdf.md"
           mode: prepend
           text: |
             Текстовый слой PDF. Страницы без текста ищите в [[Вложения/{hash}-скан]].
 
       - write:
-          outfile: "Библиотека/Вложения/{hash}-скан.md"
+          outfile: "Очередь/.Обработка/{hash}/{hash}-скан.md"
           mode: prepend
           text: |
             Автоматическое распознавание PDF. Страницы с готовым текстом пропускаются. Сверяйте с исходником.
 
+      - shell:
+          cmd: 'organize run "%USERPROFILE%\.memory-atlas\ready-layers.yaml" --working-dir "Очередь/.Обработка/{hash}"'
+          run_in_simulation: false
+          ignore_errors: false
+      # Штатная команда Windows без /S принимает только пустой временный каталог.
+      # Если представление осталось в нём, исходная копия должна остаться в очереди.
+      - shell:
+          cmd: 'rmdir "Очередь\.Обработка\{hash}"'
+          run_in_simulation: false
+          ignore_errors: false
       - move:
           dest: "Файлы/"
           on_conflict: rename_new
@@ -40,7 +50,7 @@ rules:
           outfile: "Библиотека/Реестр/Источник {hash}.md"
           mode: append
           text: |
-            ## {path.name}
+            ## {path.name | replace('%','％') | replace('$','＄')}
 
             Оригинал в папке Файлы. Текст [[Вложения/{hash}-pdf]]. Распознавание [[Вложения/{hash}-скан]].
             SHA-256 {hash}
@@ -54,20 +64,29 @@ rules:
       - hash: sha256
     actions:
       - copy:
-          dest: "Библиотека/Вложения/{hash}.{extension.lower()}"
+          dest: "Очередь/.Обработка/{hash}/{hash}.{extension.lower()}"
           continue_with: original
-          on_conflict: skip
+          on_conflict: overwrite
       - shell:
-          cmd: '"%USERPROFILE%\.memory-atlas\bin\tesseract\tesseract.exe" "Библиотека/Вложения/{hash}.{extension.lower()}" stdout --tessdata-dir "%USERPROFILE%\.memory-atlas\bin\tesseract\tessdata" -l rus+eng --psm 11 --dpi 300'
+          cmd: '"%USERPROFILE%\.memory-atlas\bin\tesseract\tesseract.exe" "Очередь/.Обработка/{hash}/{hash}.{extension.lower()}" "Очередь/.Обработка/{hash}/{hash}-изображение" --tessdata-dir "%USERPROFILE%\.memory-atlas\bin\tesseract\tessdata" -l rus+eng --psm 11 --dpi 300'
           run_in_simulation: false
           ignore_errors: false
       - write:
-          outfile: "Библиотека/Вложения/{hash}-изображение.md"
-          mode: overwrite
+          outfile: "Очередь/.Обработка/{hash}/{hash}-изображение.txt"
+          mode: prepend
           text: |
             Автоматическое распознавание изображения. Текст и порядок чтения требуют сверки.
 
-            {shell.output}
+      - shell:
+          cmd: 'organize run "%USERPROFILE%\.memory-atlas\ready-layers.yaml" --working-dir "Очередь/.Обработка/{hash}"'
+          run_in_simulation: false
+          ignore_errors: false
+      # Штатная команда Windows без /S принимает только пустой временный каталог.
+      # Если представление осталось в нём, исходная копия должна остаться в очереди.
+      - shell:
+          cmd: 'rmdir "Очередь\.Обработка\{hash}"'
+          run_in_simulation: false
+          ignore_errors: false
       - move:
           dest: "Файлы/"
           on_conflict: rename_new
@@ -75,7 +94,7 @@ rules:
           outfile: "Библиотека/Реестр/Источник {hash}.md"
           mode: append
           text: |
-            ## {path.name}
+            ## {path.name | replace('%','％') | replace('$','＄')}
 
             Оригинал в папке Файлы. Распознавание [[Вложения/{hash}-изображение]].
             SHA-256 {hash}
@@ -89,11 +108,21 @@ rules:
       - hash: sha256
     actions:
       - copy:
-          dest: "Библиотека/Вложения/{hash}.{extension.lower()}"
+          dest: "Очередь/.Обработка/{hash}/{hash}.{extension.lower()}"
           continue_with: original
-          on_conflict: skip
+          on_conflict: overwrite
       - shell:
-          cmd: 'markitdown "Библиотека/Вложения/{hash}.{extension.lower()}" -o "Библиотека/Вложения/{hash}-{extension.lower()}.md"'
+          cmd: 'markitdown "Очередь/.Обработка/{hash}/{hash}.{extension.lower()}" -o "Очередь/.Обработка/{hash}/{hash}-{extension.lower()}.md"'
+          run_in_simulation: false
+          ignore_errors: false
+      - shell:
+          cmd: 'organize run "%USERPROFILE%\.memory-atlas\ready-layers.yaml" --working-dir "Очередь/.Обработка/{hash}"'
+          run_in_simulation: false
+          ignore_errors: false
+      # Штатная команда Windows без /S принимает только пустой временный каталог.
+      # Если представление осталось в нём, исходная копия должна остаться в очереди.
+      - shell:
+          cmd: 'rmdir "Очередь\.Обработка\{hash}"'
           run_in_simulation: false
           ignore_errors: false
       - move:
@@ -103,7 +132,7 @@ rules:
           outfile: "Библиотека/Реестр/Источник {hash}.md"
           mode: append
           text: |
-            ## {path.name}
+            ## {path.name | replace('%','％') | replace('$','＄')}
 
             Документ в папке Файлы. Текст [[Вложения/{hash}-{extension.lower()}]]. Полноту и страницы сверять с исходным файлом.
             SHA-256 {hash}
@@ -117,11 +146,21 @@ rules:
       - hash: sha256
     actions:
       - copy:
-          dest: "Библиотека/Вложения/{hash}.{extension.lower()}"
+          dest: "Очередь/.Обработка/{hash}/{hash}.{extension.lower()}"
           continue_with: original
-          on_conflict: skip
+          on_conflict: overwrite
       - shell:
-          cmd: 'markitdown "Библиотека/Вложения/{hash}.{extension.lower()}" -o "Библиотека/Вложения/{hash}-{extension.lower()}.md"'
+          cmd: 'markitdown "Очередь/.Обработка/{hash}/{hash}.{extension.lower()}" -o "Очередь/.Обработка/{hash}/{hash}-{extension.lower()}.md"'
+          run_in_simulation: false
+          ignore_errors: false
+      - shell:
+          cmd: 'organize run "%USERPROFILE%\.memory-atlas\ready-layers.yaml" --working-dir "Очередь/.Обработка/{hash}"'
+          run_in_simulation: false
+          ignore_errors: false
+      # Штатная команда Windows без /S принимает только пустой временный каталог.
+      # Если представление осталось в нём, исходная копия должна остаться в очереди.
+      - shell:
+          cmd: 'rmdir "Очередь\.Обработка\{hash}"'
           run_in_simulation: false
           ignore_errors: false
       - move:
@@ -131,7 +170,7 @@ rules:
           outfile: "Библиотека/Реестр/Источник {hash}.md"
           mode: append
           text: |
-            ## {path.name}
+            ## {path.name | replace('%','％') | replace('$','＄')}
 
             Таблица в папке Файлы. Текст [[Вложения/{hash}-{extension.lower()}]]. Формулы, оформление и скрытые области сверять с исходным файлом.
             SHA-256 {hash}
@@ -144,7 +183,7 @@ rules:
       - hash: sha256
     actions:
       - copy:
-          dest: "Библиотека/Заметки/{path.stem}.md"
+          dest: "Библиотека/Заметки/{path.stem | replace('%','％') | replace('$','＄')}.md"
           continue_with: original
           on_conflict: rename_new
       - move:
@@ -154,7 +193,7 @@ rules:
           outfile: "Библиотека/Реестр/Источник {hash}.md"
           mode: append
           text: |
-            ## {path.name}
+            ## {path.name | replace('%','％') | replace('$','＄')}
 
             Заметка в папке Файлы. Проверить идентичность заголовка и уникальность постоянного адреса после индексации.
             SHA-256 {hash}
@@ -177,7 +216,7 @@ rules:
           outfile: "Библиотека/Реестр/Источник {hash}.md"
           mode: append
           text: |
-            ## {path.name}
+            ## {path.name | replace('%','％') | replace('$','＄')}
 
             Исходный текст в папке Файлы. Представление [[Тексты/{hash}]]. Для буквального поиска использовать оригинал.
             SHA-256 {hash}
@@ -197,7 +236,7 @@ rules:
           outfile: "Библиотека/Реестр/Источник {hash}.md"
           mode: append
           text: |
-            ## {path.name}
+            ## {path.name | replace('%','％') | replace('$','＄')}
 
             Файл в папке Файлы. Известны имя и контрольная сумма. Нужен профильный обработчик.
             SHA-256 {hash}
