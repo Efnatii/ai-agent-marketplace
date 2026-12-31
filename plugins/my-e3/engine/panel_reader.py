@@ -132,7 +132,8 @@ def browse(key,args):
             study=data.get('study',{})
             return page(b,study.get('choices',[]),args,base=study.get('base'),target=study.get('target'),
                         eligible=study.get('eligible',[]),active=study.get('active'),
-                        compared_wiring=study.get('compared_wiring',[]),reason=study.get('reason'))
+                        compared_wiring=study.get('compared_wiring',[]),reason=study.get('reason'),
+                        principles=study.get('principles'))
         if view=='retries':
             from .panel_retries import plans
             x=cmp.operation(b)[1]

@@ -68,7 +68,8 @@ def constraints(d):
         timing.append(dict(source=row['source'],sink=row['sink'],article=q.get('article'),step=q.get('step'),
           guard=row.get('tight',[]),refs=row.get('refs',[]),bounds=row.get('sampled_bounds'),
           nominal=q.get('nominal_with_samples'),possible=q.get('sampled_fit'),robust=q.get('including_spread'),
-          selected_robust=q.get('with_samples_and_spread'),confirmed=q.get('including_spread')=='sat' and q.get('with_samples_and_spread') is not None))
+          selected_robust=q.get('with_samples_and_spread'),configured=row.get('nominal'),
+          configured_status=q.get('configured_robust'),confirmed=q.get('configured_robust')=='sat' and q.get('including_spread')=='sat'))
     hardware={r['service']:r for r in d.get('tree',[]) if r.get('category')!='topology'}
     supplies=[]
     for item in d.get('search_tree',[]):
@@ -88,10 +89,13 @@ def constraints(d):
     fixed=[dict(signal=k,source=p.get('source'),domain=p.get('domain'),found=p.get('found'),
                 reason=p.get('limit') or 'Источник закреплён в исходной модели. Параметры поиска не меняют питание.')
            for k,p in sorted(d.get('supply_map',{}).items())]
+    authority=[dict(p,test=v['id'],ref=v['ref'],quote=v.get('quote'),status=v.get('passed'),
+                    use=v.get('use')) for v in d.get('contract_results',()) if
+                 v.get('kind')=='startup_scope' and not v.get('retired') for p in (v.get('result') or {}).get('policies',())]
     mem=d.get('history_cost') or {}
     return dict(phases=dict(total=len(phases),allowed=len(allowed),current_ok=len(valid),
             both=sum(x['permitted']for x in valid),permitted_best=best(allowed),sensitivity_best=best(phases)),
-            timing=timing,equipment=supplies,feed_options=paths,declared_feeds=fixed,
+            timing=timing,equipment=supplies,feed_options=paths,declared_feeds=fixed,source_policies=authority,
             memory=dict(observed_bits=mem.get('minimum'),cells=mem.get('discrete_cells'),
                  complete=mem.get('complete'),proven_savings=None,
                  scope='Различимость наблюдений. Экономию ячеек подтверждает только испытание другого исполнения.'))

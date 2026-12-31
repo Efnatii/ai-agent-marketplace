@@ -1,7 +1,7 @@
 /* Alternative assemblies. Data only comes from the signed build. */
 const trialReason={duplicate:'Совпадение',unrelated:'Не влияет',stalled:'Повтор отказа',budget:'Вне бюджета',
   unknown_target:'Нет исходного отказа',infeasible:'Недостижимо',formal_conflict:'Отказ в логике'};
-const trialBlock={criteria:'Не выполнены условия',lost:'Потеря подтверждения',new_failure:'Новый отказ',
+const trialBlock={diagnostic_memory:'Проверка памяти без допуска к переносу',criteria:'Не выполнены условия',lost:'Потеря подтверждения',new_failure:'Новый отказ',
   target:'Нет подтверждения исправления',coverage:'Изменился охват испытаний',unobserved:'Нет повторного наблюдения'};
 const trialKinds={local:'Проверки функций',qualified:'Функции в модели',chain:'Проверенные участки до выхода',links:'Стыки',both:'Оба уровня',requirements:'Основания',checks:'Записи проверок'};
 function installTrials(){
@@ -37,6 +37,43 @@ function trialBadge(x){
   if(x.recovered?.length)return ['Частично','warn'];
   return [x.metrics?.passed?'Ограничения':'Расхождение','warn']
 }
+const mechanisms={storage:'Удержание',device:'Исполнение',source:'Питание',contact:'Контакты',time:'Время'};
+function principleBoard(index){
+  const items=index.choices.filter(q=>q.principle);
+  sheet(page(items,['Вариант','Отличия по цели','Узлы','Другая реализация','Отказ снят','Новые отказы','Можно передать','Ограничение'],q=>{
+    const f=q.principle,m=q.mechanism,k=m?.causal_candidates?.length;
+    return tr([readings.signed('pivot',mono(q.id),q.title),str(f.observations.map(s=>mechanisms[s]).join(', ')||'—'),
+      k?num(k):'—',test(f.attempted),test(f.recovered),q.state==='computed'?num(f.remaining):'—',test(f.can_review),
+      str(f.reason||(q.blocked_by||[]).map(s=>trialBlock[s]||s).join(' · ')||'—')],'studyDetail',q.id);
+  }),index.principles.target+' · Смена состава аппаратов и связей оценивается отдельно от устранения причины.')
+}
+function retentionBoard(rows){
+  const tests=rows.filter(q=>q.screen?.memory);
+  sheet(page(tests,['Вариант','Состояние','Сценарии','Переключения','Потери питания','Сбросы','Изменился выход','Потери проверок','Первое отличие у получателя'],q=>{
+    const a=q.screen,m=a.memory,e=m.events,p=m.witnesses.find(w=>w.role==='receiver');
+    const changed=m.divergent.receiver.length;
+    return tr([readings.signed('memory',mono(q.id),q.title),mono(m.replaced.join(' · ')),
+      num(a.checked)+' / '+num(a.checked+a.open),num(e.prior_edges||0)+' → '+num(e.candidate_edges||0),
+      num(e.supply_loss||0),num(e.cancel_edges||0),changed?pill(String(changed),'bad'):num(0),
+      a.lost?pill(String(a.lost),'bad'):num(0),p?mono(p.case+' · '+p.t+' мс · '+p.signals[0]):'—'],'studyDetail',q.id);
+  }),'Переключения указаны для исходной модели и для опыта без удержания. Красным выделено число сценариев. Выберите строку для разбора.')
+}
+function retentionDetail(m){
+  const e=m.events,ex={closed_loop:'С обратной связью привода',non_equivalent:'Расхождение сети и логики',
+    undefined:'Не задан старт',uncertain:'Пограничное измерение',replay_differs:'Основа не воспроизвелась'};
+  let h=split('Без удержания',linksFor(m.replaced)+format({'Моментов сравнения':e.instants||0,
+     'Переключения в основе':e.prior_edges||0,'В опыте':e.candidate_edges||0,
+     'Переключения при отмене':e.cancel_edges||0,'Потери питания':e.supply_loss||0,
+     'Изменилось состояние':m.divergent.state.length,'Изменился получатель':m.divergent.receiver.length}));
+  if(Object.keys(m.exclusions).length)h+=split('Вне предварительной оценки',
+    format(Object.fromEntries(Object.entries(m.exclusions).map(([k,v])=>[ex[k]||k,v]))));
+  const witnesses=m.witnesses.filter(x=>x.role==='receiver');
+  for(const w of (witnesses.length?witnesses:m.witnesses).slice(0,3)){
+    h+=split(w.case+' · '+num(w.t)+' мс',table(['Сигнал','Основа','Без удержания'],w.signals.map(k=>
+       tr([mono(k),num(w.before[k]),num(w.after[k])]))))
+  }
+  return h+note(m.full_trial?'Аппараты рассчитаны. Эквивалентность требует отдельной проверки.':'Экономия аппаратуры не доказана.');
+}
 function trialDetail(id){
   const data=D.study;
   const row=data.choices.find(x=>x.id===id)||{id:'BASE',metrics:data.base,title:'Исходная редакция'};
@@ -44,10 +81,20 @@ function trialDetail(id){
   const action=hosted&&selectable&&id!==M.variant?btn('Открыть этот вариант','studyOpen',id,'on'):'';
   let h=heading(row.title,3)+action;
   if(row.reason)h+=note(row.reason,true);
+  if(row.principle?.target){
+    const p=row.principle;
+    h+=split('Изменение решения',mono(p.target)+table(['Сравнили','Отказ снят','К проверке'],
+          [tr([test(p.attempted),test(p.recovered),test(p.can_review)])]));
+    if(p.reason)h+=note(p.reason,true);
+    for(const [type,signals] of Object.entries(row.mechanism?.affected||{})){
+      h+=split(mechanisms[type]||type,linksFor(signals.slice(0,25))+(signals.length>25?sub('Всего '+signals.length):''));
+    }
+  }
   if(row.screen){
     const a=row.screen;
     h+=split('До подбора аппаратов',note(a.scope)+
       table(['Сценариев','Без оценки','Потеряно'],[tr([num(a.checked),num(a.open),num(a.lost)])]));
+    if(a.memory)h+=retentionDetail(a.memory);
     for(const r of a.examples){
       h+=split(r.case+' · '+num(r.t)+' мс',mono(r.expr)+
         table(['Сигнал','Было','Стало'],Object.keys(r.after).map(k=>tr([mono(k),num(+r.before[k]),num(+r.after[k])]))));
@@ -79,7 +126,7 @@ function trialDetail(id){
   }
   if(data.guidance)h+=split('Причина пересмотра',note(data.guidance.action)+references(data.guidance.refs))+retryEvidence(data.guidance);
   side(id,h);
-  if(tab==='study'&&['table','skipped'].includes(sel.study)){
+  if(tab==='study'&&['table','skipped','retention','principles'].includes(sel.study)){
     const hash='#study/'+sel.study+'/'+encodeURIComponent(id);
     $('detail').dataset.trial=hash;
     if(location.hash!==hash)try{history.replaceState(null,'',hash)}catch{}
@@ -153,6 +200,8 @@ function trialBoard(){
       spacer+(paged?combo('studyBlock',Array.from({length:pages},(_,i)=>[i,(i*pageSize+1)+'–'+Math.min((i+1)*pageSize,all.length-1)]),no,'Группа вариантов'):
       sub(s.target?clipped(trialSubject(s),45):'Условия приёмки сохранены')));
   const list=[control,...all.slice(1+no*pageSize,1+(no+1)*pageSize)];
+  if(mode==='principles')return principleBoard(s);
+  if(mode==='retention')return retentionBoard(rows);
   if(mode==='physical')return decisionEvidence.variants(all,s);
   if(mode==='checks'&&s.observations?.ids)return trialMatrix(s,no);
   if(mode==='range'&&ranges.length)return trialRange(list,opts.studyPair||ranges[0]);

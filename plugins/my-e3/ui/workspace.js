@@ -248,9 +248,12 @@ function retryDetail(q){
  const cases=worst?format({'Режим': [worst.area,worst.mode,worst.profile].join(' · '),'Участок':worst.line+' · '+worst.pole,'Запас':num(worst.delta,4)+' А'}):'';
   return split('Следующее действие',note(a.action)+cases)+
     (profiles.length&&existsTab('schedule')?div(profiles.map(k=>btn('Исполнения · '+k,'compareInputs',k)).join(''),'evrow'):'')+
+    (a.pickup||[]).map(r=>split('Общий вход · '+r.input,mono(r.owner+' · '+r.rail)+
+       table(['Повторитель','Контакт','Выход'],(a.connections||[]).filter(p=>p.pickup===r.owner).map(p=>tr([
+         mono(p.owner),mono(p.contact),linksFor([p.output])]))))).join('')+
     direct+retryEvidence(a)+
     (a.time_fit&&existsTab('schedule')?btn('Сравнить ограничения','jump','schedule|fit'):'')+
-    (inspect.length?split('Выходы',linksFor(inspect.slice(0,12))):'')+
+    (inspect.length?split('Выходы',linksFor(inspect)):'')+
     (a.shared.length?split('Общий аппарат',linksFor(a.shared.slice(0,12))):'')+
     raw(a,'Основание выбора и зависимости')
 }
@@ -458,7 +461,7 @@ async function render(){
    const hash=atEvent&&opts.cursor?.measurement?'#trace/check/'+encodeURIComponent(opts.cursor.measurement):
      target?'#trace/port/'+encodeURIComponent(target):
      tab==='branch'&&sel.branch==='list'?'#branch/list':
-     tab==='branch'&&opts.target?'#branch/plot/'+encodeURIComponent(opts.target)+(opts.limb?'/'+encodeURIComponent(opts.limb):''):
+     tab==='branch'&&sel.branch==='plot'&&opts.target?'#branch/plot/'+encodeURIComponent(opts.target)+(opts.limb?'/'+encodeURIComponent(opts.limb):''):
      tab==='flow'&&Object.hasOwn(D.logic||{},chosen)?'#flow/output/'+encodeURIComponent(chosen):
      tab==='control'&&$('sl_signal')&&$('sl_seq')?'#control/'+sel.control+'/'+encodeURIComponent(opts.signal+'~'+opts.seq+(opts.occurrence?'~'+opts.occurrence.slug:'')):
     '#'+tab+(mode?'/'+mode:'')+(zone?'/'+encodeURIComponent(zone):'')+(track?'/'+encodeURIComponent(track):'');

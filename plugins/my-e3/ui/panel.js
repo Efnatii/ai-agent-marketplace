@@ -1129,12 +1129,12 @@ async function init(){
      sel.progress=mode;if(mode==='response')opts.probeCase=zone
      if(mode==='terms')opts.embeddedSignal=zone||'*'
    }
-    if(name==='study'&&['comparison','table','skipped','range','checks'].includes(mode)){
+    if(name==='study'&&['comparison','table','skipped','range','checks','retention','principles','physical'].includes(mode)){
       if(!first)hide();
       sel.study=mode;
       if(mode==='comparison')comparisonBoard.read(zone);
       if(mode==='checks')opts.studyFilter=['relevant','delta','negative','unknown','all'].includes(zone)?zone:'relevant';
-      if(zone&&['table','skipped'].includes(mode))opts.trialLink=zone
+      if(zone&&['table','skipped','retention','principles'].includes(mode))opts.trialLink=zone
     }
     if(name==='schedule'&&['diagram','matrix','windows','order','fit','guards','pulses','devices','starts','ports','bounds','candidates','ownership','deviations','replies','strokes','missed','restore','decisions'].includes(mode)){
       if(mode==='diagram'){

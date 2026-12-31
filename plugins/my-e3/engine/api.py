@@ -158,7 +158,7 @@ add('panel_register','Зарегистрировать неизменяемые 
     dict(**BASE,source=MAP,records=LIST,criteria=dict(type='array',items=MAP,minItems=0),layout=MAP),('name','source','records','criteria'),True)
 PANEL_EDIT=dict(**EXTRA,impact=STR)
 add('panel_explore','Спланировать серию в одной редакции, затем вызвать start. В options задайте id, title и logic, sensors или settings. '
-    'logic.<функция>.stages задаёт дополнительные внутренние условия этой ветви. grid перебирает параметры поиска. target берётся из progress.retries. preview исключает запись.',
+    'logic.<функция>.stages задаёт дополнительные внутренние условия этой ветви. recompute.<состояние> с expr и refs отдельно проверяет вариант без удержания. grid перебирает параметры поиска. target берётся из progress.retries. preview исключает запись.',
     dict(**PANEL_EDIT,options=LIST,grid=MAP,max_trials=INT,target=STR,preview=BOOL),tuple(PANEL_EDIT),True)
 add('panel_adopt','Перенести условия выбранной ветви в следующую редакцию для проверки. identity берётся из progress выбранного варианта. '
     'Ветка с отказом требует явного diagnostic=true. Схема и подтверждения не переносятся.',

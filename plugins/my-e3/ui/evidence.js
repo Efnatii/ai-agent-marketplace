@@ -252,7 +252,7 @@ function branchOutcome(x) {
  return [base,branchColour(x.status),selected?'good':x.status==='missing'?'alert':'plain']
 }
 function branchBoard(){
- if(['equipment','admission','constraints'].includes(sel.branch))return decisionEvidence.branch(sel.branch);
+ if(['equipment','admission','constraints','policies'].includes(sel.branch))return decisionEvidence.branch(sel.branch);
  const tree=D.search_tree||[];
  if(!tree.length){setbar('');return sheet(note('Для этой сборки нет перебора.'))}
  if(sel.branch==='list'){
@@ -642,6 +642,7 @@ function evidenceAction(t,k){
  if(t==='triggerInfo'){triggerInfo(k);return true}
  if(t==='edgeGuard'){edgeGuard(+k);return true}
  if(t==='fitDevices'){fitDevices(+k);return true}
+ if(t==='sourcePolicy'){decisionEvidence.policy(Number(k));return true}
  if(t==='studyDetail'){trialDetail(k);return true}
  if(t==='studyTest'){studyTest(k);return true}
  if(t==='studyOpen'){switchTrial(k);return true}

@@ -179,6 +179,18 @@ def plans(it,data,failed):
         assigned[signal].add(owner)
         siblings[owner].add(signal)
         by_input[contact['drive']].add(signal)
+    # A primary contact may only supply the coils of several repeaters.
+    # Trace the actual pickup lead to their contacts instead of stopping at a
+    # source with no row in wire_contacts.
+    first_stage=defaultdict(list)
+    for r in data.get('group_usage',()):
+        if not r.get('feeds'):continue
+        origin=r['owner']
+        first_stage[origin].append(r)
+        for coil in r['feeds']:
+            for signal in list(siblings.get(coil,())):
+                siblings[origin].add(signal)
+                assigned[signal].add(origin)
     out=[]
     for target,v in sorted(failed.items()):
         family,_,key=target.partition('.')
@@ -262,11 +274,34 @@ def plans(it,data,failed):
                             and p.get('owner') and p.get('passed') is False}) if contract and contract['kind']=='loss' else []
         if key=='common' and family=='diagnosis' and v.get('first') in siblings:
             owners_lost=[v['first']]
+        if kind=='supply' and contract and 'second' in contract:
+            # One familiar designation can hide different branches or profiles.
+            # Match both endpoints and the exact start condition.
+            pair={contract['input'],contract['second']} if 'input' in contract else set()
+            policies=[p for p in (data.get('decision_limits') or {}).get('source_policies',())
+                      if p['rail'] in pair and p['source_cases'][0]==contract.get('profile')
+                      and v.get('first') in p['start_shared'] and p['network_matches'] and any(
+                        {row['first'],row['second']}==pair and row['profile']==contract['profile']
+                        and v['first'] in row['shared'] for row in observations.get(p['test'],{}).get('channels',()))]
+            if policies:
+                details['source_policies']=policies
+                blocked=[p for p in policies if p['matches'] is False]
+                if blocked:
+                    details['excluded']=[dict(method=p['method'],ref=p['ref'],conditions=p['conflict']) for p in blocked]
+                    excluded=', '.join(sorted({k for p in blocked for k in p['conflict']}))
+                    hint=('Общий аппарат '+str(v['first'])+' при пуске. Исключённые способы нарушают '+excluded+
+                          ' по '+policies[0]['ref']+'. Проверьте другой независимый путь с сохранением разрешения пуска.')
         if owners_lost:
             details['failed_owners']=owners_lost
             details['inspection']=sorted({x for owner in owners_lost for x in siblings[owner]})
+            steps=[r for owner in owners_lost for r in first_stage.get(owner,())]
+            feed={k:r['owner'] for r in steps for k in r['feeds']}
+            if steps:
+                details['pickup']=[dict(owner=p['owner'],input=p['drive'],rail=p.get('source'),group=p.get('group'),
+                     leads=p.get('contacts',[]),coils=p['feeds'],assigned=p.get('assigned')) for p in steps]
             details['connections']=[dict(owner=p['owner'],source=p['drive'],output=p['output'],contact=p.get('id'),
-                                         pair=p.get('pins')) for p in data.get('wire_contacts',[]) if p.get('owner') in owners_lost]
+                                         pair=p.get('pins'),**({'pickup':feed[p['owner']]} if p['owner'] in feed else {}))
+                                   for p in data.get('wire_contacts',[]) if p.get('owner') in owners_lost or p.get('owner') in feed]
         else:
             details['inspection']=targets
         details['regression_count']=len(focus|shared)

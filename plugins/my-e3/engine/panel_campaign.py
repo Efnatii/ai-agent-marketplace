@@ -28,7 +28,7 @@ def original(it):
 
 
 def prepare(old,spec):
-    fields(spec,('id','title'),('settings','logic','sensors'))
+    fields(spec,('id','title'),('settings','logic','sensors','recompute'))
     rid(spec['id'])
     ensure(spec['id']!=BASE,'BASE зарезервирован за исходным решением')
     string(spec['title'],140)
@@ -37,7 +37,9 @@ def prepare(old,spec):
     logic=spec.get('logic',{})
     sensors=spec.get('sensors',{})
     ensure(isinstance(logic,dict) and isinstance(sensors,dict),'Передайте именованные поправки')
-    ensure(settings or logic or sensors,'Не заданы отличия варианта '+spec['id'])
+    if 'recompute' in spec:
+        ensure(not settings and not logic and not sensors,'Меняйте только способ хранения состояния в этом опыте')
+    ensure(settings or logic or sensors or 'recompute' in spec,'Не заданы отличия варианта '+spec['id'])
     item=deepcopy(original(old))
     if settings:configure(item,settings)
     # A narrower list of admissible equipment is OK. A study may not silently
@@ -55,6 +57,9 @@ def prepare(old,spec):
     preserve(a.get('controls',{}),b.get('controls',{}))
     for pair in a.get('separate',[]):
         ensure(any(set(pair)<=set(x)for x in b.get('separate',[])),'Нельзя отменять обязательное разделение')
+    if 'recompute' in spec:
+        from .panel_memory_trial import substitute
+        substitute(item,spec['recompute'])
     revise_logic(old,item,logic,sensors)
     return item
 
@@ -119,6 +124,7 @@ def adopt(name,parent,note,impact,build_id,variant,identity,diagnostic=False):
     ensure(diagnostic or chosen['trial']['eligible'],
            'Ветка потеряла подтверждение либо не выполнила условия. Для отдельной доработки укажите diagnostic=true.')
     policy=next(r for r in old['study']['options'] if r['id']==variant)
+    ensure('recompute' not in policy,'Опыт без удержания доступен только для сравнения')
     it=prepare(old,policy)
     ensure(stamp(it)==chosen['trial']['stamp'],'Изменился состав условий варианта')
     change=record_impact(old,it,parent,note)
@@ -160,7 +166,7 @@ def metrics(b):
 def unsuitable(hint,spec,change):
     if not hint:return None
     if (hint.get('fixed_profiles') or hint.get('timer_screen',{}).get('locked')) and (
-            not spec.get('logic') and not spec.get('sensors')):
+            not spec.get('logic') and not spec.get('sensors') and not spec.get('recompute')):
         return hint['action']
     if ((hint.get('time_fit') or {}).get('including_spread')=='unsat' and
         not change['changed'] and not (set(spec.get('settings',{}))-{'budget','seed','focus','workers'})):
@@ -258,6 +264,10 @@ def compile_study(it,run,previous):
     result=solve_single(base_item,run,previous)
     summary,proof,raw=result
     reference=profile(base_item,result,stamp(base_item))
+    from .panel_jobs import stage as reusable_stage
+    from .panel_principle import inventory,change as scope_change,collect
+    prior_inventory=inventory(raw)
+    formal_basis=digest([reference['identity'],base_item['registry'],raw.get('scenarios',[])])
     target=request['target']
     hint=next((p for p in raw['retry_options']if p['target']==target),None)
     index=dict(target=target,base=metrics(reference),choices=[],guidance=hint)
@@ -295,9 +305,22 @@ def compile_study(it,run,previous):
             row.update(state='stalled',reason='Повтор той же причины. Измените способ решения.');continue
         if count>=request['max_trials']:
             row.update(state='budget',reason='За пределами бюджета серии');continue
+        if 'recompute' in spec:
+            from .panel_memory_trial import assess
+            screen=reusable_stage(run,'memory_screen',[formal_basis,key,spec['recompute']],
+                lambda:assess(base_item,item,raw,spec['recompute']),label=spec['id'])
+            row['screen']=screen
+            if screen['lost'] or screen['memory']['divergent']['receiver']:
+                witness=screen['examples'][0] if screen['lost'] else next(
+                    w for w in screen['memory']['witnesses'] if w['role']=='receiver')
+                detail='Нарушена проверка' if screen['lost'] else 'Изменилось поведение получателя'
+                row.update(state='formal_conflict',reason=f"{detail} в {witness['case']} при {witness['t']} мс. "
+                           "Аппараты не подбирались.")
+                continue
         if any(rule.get('stages') or rule.get('admit') for rule in spec.get('logic',{}).values()):
             from .panel_stages import assess
-            screen=assess(item,raw,spec,change)
+            screen=reusable_stage(run,'functional_screen',[formal_basis,key,spec['logic']],
+                lambda:assess(item,raw,spec,change),label=spec['id'])
             row['screen']=screen
             if screen['lost']:
                 witness=screen['examples'][0]
@@ -321,6 +344,7 @@ def compile_study(it,run,previous):
         other=profile(item,computed,key)
         delta=diff(reference,other)
         row.update(state='computed',metrics=metrics(other),**merits(delta,computed[0],request))
+        row['mechanism']=scope_change(prior_inventory,inventory(computed[2]),hint,change['changed'])
         if target:
             fail=operation(other)[1].get(target)
             if fail is not None:outcomes[family,fail['witness']]+=1
@@ -349,10 +373,14 @@ def compile_study(it,run,previous):
         row['physical_delta']={k:measures[k]-initial[k]for k in ('installed_contacts','cases','spare','common_owners','observed_faults')
                               if k in measures and k in initial}
         row['wiring_changed']=bool(measures.get('wiring') and initial.get('wiring') and measures['wiring']!=initial['wiring'])
+        if 'recompute' in spec:
+            from .panel_memory_trial import finish
+            finish(row)
     if run:run.branch=None
     totals=dict(Counter(q['state']for q in index['choices']))
     info=dict(total=len(index['choices']),outcomes=totals,target=target,eligible=[x['id'] for x in index['choices'] if x['eligible']],
               active=BASE,manufacturing=False)
+    info['principles']=collect(index)
     compared=[r['id']for r in index['choices'] if r.get('wiring_changed')]
     info.update(compared_wiring=compared,reason=None if compared else 'Для указанного отказа альтернативная физическая схема не проверена.')
     full['study']=dict(index,**info,observations=observation_grid(full,index))

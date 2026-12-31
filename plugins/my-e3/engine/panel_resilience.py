@@ -152,10 +152,36 @@ def startup(q,data):
     # Profiles must actually represent the same network with and without authorisation.
     on,off=states.get(q['keyed'],{}),states.get(q['locked'],{})
     same=bool(on and off and all(on.get(k)==off.get(k)for k in ('grid','mode','stored')))
-    changed=[k for k,v in on.get('commands',{}).items()if v and off.get('commands',{}).get(k)is False]
-    if not same or not changed:missing.append(dict(reason='Нет пары с одинаковой сетью и изменённым разрешением'))
+    on_commands=on.get('commands',{})
+    off_commands=off.get('commands',{})
+    changed=sorted(k for k,v in on_commands.items() if k.endswith('_AUTHORIZE') and v is True and off_commands.get(k) is False)
+    other=sorted(k for k in set(on_commands)|set(off_commands) if k not in changed and (
+                 k not in on_commands or k not in off_commands or on_commands[k]!=off_commands[k]))
+    same=same and not other
+    if not same or not changed:missing.append(dict(reason='Нет пары с одинаковой сетью и изменённым разрешением',other=other))
+    # Compare only the two actual states. A different power-source architecture
+    # requires a separate formal declaration and another network calculation.
+    policies=[]
+    for rail in controlled:
+        enabled=on.get('state',{}).get(rail);disabled=off.get('state',{}).get(rail)
+        valid=bool(same and changed and type(enabled)is bool and type(disabled)is bool and
+                   not any(rail in s.get('unresolved',()) for s in (on,off)))
+        groups=[p for p in channels if p['first']==rail]
+        start_loss=sorted({k for p in groups if p['profile']==q['keyed'] for k in p['shared']})
+        run_loss=sorted({k for p in groups if p['profile'] in q['operating'] for k in p['shared']})
+        modes={p:states.get(p,{}).get('state',{}).get(rail) for p in q['operating']}
+        for method,requested,blocked in (('key',enabled,disabled),('never',disabled,disabled),('always',enabled,enabled)):
+            violated=[]
+            if valid:
+                if not requested:violated.append(q['keyed'])
+                if blocked:violated.append(q['locked'])
+            policies.append(dict(rail=rail,method=method,commands=changed,network_matches=valid,
+                requested=requested,without_permission=blocked,source_cases=[q['keyed'],q['locked']],
+                conflict=violated,matches=not violated if valid else None,operating=modes,
+                start_shared=start_loss,operating_shared=run_loss,device=q['device'],
+                implemented=method=='key',physical_approval=False))
     return False if failures else None if missing else True,dict(observed=probes,channels=channels,
-        initial_separation=q.get('require_start_independence'),changed=changed,network_matches=same,
+        initial_separation=q.get('require_start_independence'),changed=changed,network_matches=same,policies=policies,
         violations=failures,unknown=missing,control_only=all(r['matches']is True for r in probes),
         scope='Состояние при пуске проверяется отдельно от резервирования во время работы.')
 

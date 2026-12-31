@@ -120,7 +120,7 @@ def real(number):
     return z3.RealVal(str(Decimal(str(number))))
 
 
-def limit_settings(res,receiver,lag,threshold,bounds,trigger_min=0):
+def limit_settings(res,receiver,lag,threshold,bounds,trigger_min=0,*,configured=None):
     """Solve on integer milliseconds and the actual device pitch.
 
     Compare using exact decimal inputs. Treat a result within the rounding
@@ -155,7 +155,11 @@ def limit_settings(res,receiver,lag,threshold,bounds,trigger_min=0):
         low,high=bounds
         include=[t>low,t<high]
         common,nominal=first(include)
-        robust,guaranteed=first(include+[width>low*1_000_000,longest<high*1_000_000])
+        robust_rules=include+[width>low*1_000_000,longest<high*1_000_000]
+        robust,guaranteed=first(robust_rules)
+        if configured is not None:
+            marker,_=first(robust_rules+[t==real(configured)])
+            out.update(configured_ms=configured,configured_robust=marker)
         out.update(sampled_fit=common,nominal_with_samples=nominal,including_spread=robust,with_samples_and_spread=guaranteed)
     return out
 
@@ -217,7 +221,8 @@ def study(m,data):
             form=dict(device=row['device'],article=row['article'],explicit=row['explicit'],step=row['step'],
                       current=row['chosen'],excluded=deny)
             if deny:form.update(status='excluded')
-            else:form.update(limit_settings(spec,receiver,lag,threshold,bounds,rec.get('minimum',0)))
+            else:form.update(limit_settings(spec,receiver,lag,threshold,bounds,rec.get('minimum',0),
+                                                  configured=src['ms'] if row['chosen'] else None))
             details.append(form)
         current=next(q for q in details if q['current'])
         binding=[g['case'] for g in guards_a if g['min_exclusive']==lower or g['max_exclusive']==upper]

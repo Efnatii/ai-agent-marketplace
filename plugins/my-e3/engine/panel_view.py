@@ -202,6 +202,7 @@ def context(name,b):
         view_sizes={k:len(v) if isinstance(v,(dict,list)) else int(bool(v)) for k,v in b['results'].items()},
         branch_keys={v['signal']:list(v.get('branches') or ['SET']) for v in b['results'].get('circuits',[])},
         responses=any(x.get('response') for x in b['results'].get('interventions',[])),
+        has_source_policy=bool((b['results'].get('decision_limits') or {}).get('source_policies')),
         study_views=_study_views(b['results'].get('study')),
         kind=it['kind'],draft=not b.get('build'))
 
@@ -211,6 +212,8 @@ def _study_views(study):
         return {}
     computed=[study.get('base')]+[q.get('metrics') for q in study.get('choices',[]) if q.get('state')=='computed']
     return dict(checks='ids' in (study.get('observations') or {}),
+                principles=bool(study.get('principles',{}).get('target')),
+                retention=any((q.get('screen') or {}).get('memory') for q in study.get('choices',[])),
                 ranges=any(m and m.get('timing') for m in computed))
 
 

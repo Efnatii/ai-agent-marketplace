@@ -2,9 +2,37 @@
 const decisionEvidence=(()=>{
   const status=(q)=>q==='confirmed'?pill('Подтверждено','good'):q==='candidate'?pill('Кандидат','alert'):pill('Без выбора','bad');
   const icon=(k,s)=>readings.signed(k,str(s));
+  const method={key:'По разрешению',never:'Пуск запрещён',always:'Автоподхват'};
+  const level=v=>v==null?sub('Нет данных'):mono(v?'1':'0');
+  function policy(i){
+    const row=D.decision_limits.source_policies[i];if(!row)return;
+    const desc=row.implemented?'Результат действующего режима':'Сравнение двух режимов. Другая проводка не строилась.';
+    const pair=row.source_cases;
+    const tableRows=[[pair[0],true,row.requested],[pair[1],false,row.without_permission]];
+    const comparisons=tableRows.map(([name,expected,observed])=>tr([mono(name),level(expected),
+        row.network_matches?level(observed):sub('—'),row.network_matches?test(expected===observed):sub('—')]));
+    const work=Object.entries(row.operating).map(([name,value])=>tr([mono(name),level(value)]));
+    side(row.rail,heading(method[row.method],3)+note(desc)+
+      split('Разрешение пуска',table(['Режим','Нужно','Получено','Итог'],comparisons))+
+      split('Рабочее питание',table(['Режим','Питание'],work))+
+      split('Общий отказ',format({'При пуске':row.start_shared.join(', ')||'Не выявлен',
+          'В работе':row.operating_shared.join(', ')||'Не выявлен'}))+
+      split('Условие',mono(row.test)+note(row.quote||'')+references([row.ref]))+
+      split('Проверено целиком',test(row.status))+linksFor([row.rail]));
+  }
   function branch(mode){
     const c=D.decision_limits||{},p=D.physical_measures||{};
     setbar(modeBar()+spacer+inp('Узел, исполнение, ограничение'));
+    if(mode==='policies'){
+      const rows=(c.source_policies||[]).map((r,i)=>({...r,i}));
+      return sheet(page(rows.filter(r=>match(r)||match(method[r.method])),
+        ['Цепь','Способ пуска','Разрешён','Запрещён','Пуск','Общий отказ при пуске','В работе','Основание'],r=>
+          tr([readings.signal(r.rail),str(method[r.method]),r.network_matches?level(r.requested):sub('—'),
+              r.network_matches?level(r.without_permission):sub('—'),r.matches==null?pill('Уточнить'):
+              r.matches?pill('Совпало','good'):pill('Конфликт','bad'),mono(r.start_shared.join(', ')||'—'),
+              mono(r.operating_shared.join(', ')||'—'),mono(r.ref)],'sourcePolicy',String(r.i))),
+        'Сравниваем питание при разрешении и запрете. Общие отказы относятся к исходной сети. Нажмите строку для разбора.')
+    }
     if(mode==='equipment'){
       return sheet(page((c.equipment||[]).filter(x=>match(x)),
         ['Участок','Состояние','Исполнение','Неполных карточек','Проверить'],r=>
@@ -35,8 +63,9 @@ const decisionEvidence=(()=>{
       for(const q of c.timing||[]){
         const lo=q.bounds?.[0],hi=q.bounds?.[1];
         rows.push(tr([icon('bounds',q.source+' → '+q.sink),num(q.guard.length),mono(q.article||'—'),
-          lo==null||hi==null?'—':num(lo)+' < t < '+num(hi)+' мс',q.nominal==null?'—':num(q.nominal)+' мс',
-          q.robust==='unsat'?pill('С допуском решения нет','bad'):q.confirmed?pill('В пределах','good'):pill('Открыто','alert')],'jump','schedule|fit'))
+          lo==null||hi==null?'—':num(lo)+' < t < '+num(hi)+' мс',(q.configured??q.nominal)==null?'—':num(q.configured??q.nominal)+' мс',
+          q.robust==='unsat'?pill('С допуском решения нет','bad'):q.confirmed&&q.configured_status==='sat'?pill('В пределах','good'):
+            q.configured_status==='unsat'&&q.selected_robust!=null?pill('Возможна другая ступень · '+q.selected_robust+' мс','alert'):pill('Открыто','alert')],'jump','schedule|fit'))
       }
       if(mem.cells!=null)rows.push(tr([icon('memory','Память'),num(mem.cells),sub('Ячейки'),
           sub('По наблюдениям'),num(mem.observed_bits),pill(mem.complete?'Нужна проверка':'Неполная оценка','alert')],'jump','memory|lifecycle'));
@@ -70,5 +99,5 @@ const decisionEvidence=(()=>{
            split('Токи катушек',table(['Цепь','Сумма, мА','Не измерено, шт.'],p.nominal_coils_ma.map(t=>
              tr([mono(t.supply||'—'),t.total>t.missing?num(t.known,3):'—',num(t.missing)]))))
   }
-  return {branch,variants,changes}
+  return {branch,variants,changes,policy}
 })();
