@@ -115,7 +115,8 @@ def drawing_stencils():
               'g728_c g730_diode g737_converter g737_convert_dc g737_convert_rectifier '
               'g755_no g755_nc g755_switch g755_isolator g755_contactor_no g755_co g755_co_neutral '
               'g756_coil g756_u_low g756_slow_on g756_slow_off g767_diff g767_q_delta g767_q_diff').split())
-    return {s['id']:{k:s[k] for k in ('title','box','draw','pins') if k in s}
+    return {s['id']:{k:s[k] for k in ('id','title','box','draw','pins','code','source','table',
+                                    'designation','page','ref_page','ref_status') if k in s}
             for s in atlas.pack('symbols')['symbols'] if s['id'] in keys}
 
 

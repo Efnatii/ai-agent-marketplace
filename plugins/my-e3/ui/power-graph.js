@@ -34,7 +34,10 @@ function powerSymbol(d,x,y,flip=false,preview=false){
  if(k==='breaker'||k==='contactor'||k==='rcd')schemaInk.validate(k,s);
  const probe=k==='rcd'?(D.network?.devices||[]).find(t=>t.kind==='rcd_sensor'&&!t.integrated&&t.source===d.id):null;
  const attrs=k==='rcd'?' data-rcd="'+esc(d.id)+'" data-sensor="'+esc(probe?.id||'')+'"':'';
- return s?'<g data-sign="'+esc(sign||k)+'" data-device="'+esc(d.id||'')+'"'+attrs+' transform="translate('+x+' '+y+') scale('+(flip?-1:1)+' 1)">'+s+'</g>':''
+ const pick=!preview&&d?.id&&s&&!['neutral','protective','return'].includes(k)
+   ?a('device',d.id)+'tabindex="0" role="button" aria-label="'+esc(d.label||d.id)+'"':'';
+ const hit=pick?'<title>'+esc(d.label||d.id)+'</title><rect x="-16" y="-10" width="32" height="20" fill="transparent" stroke="none"/>':'';
+ return s?'<g '+pick+' data-sign="'+esc(sign||k)+'" data-device="'+esc(d.id||'')+'"'+attrs+' transform="translate('+x+' '+y+') scale('+(flip?-1:1)+' 1)">'+hit+s+'</g>':''
 }
 function powerRoutes(list=dutyList()){
  const map=new Map(by(D.network.arcs||[],'service'));
@@ -274,6 +277,9 @@ function showNetworkDevice(k){
  if(graphicRules.length||usedSigns.length)h+=split('Условное обозначение',
    div(graphicRules.map(r=>chip(r.ref,'scopeDetail',r.ref)).join(''),'row')+
    div(usedSigns.map(k=>chip(syms[k].title||k,'glyph',k)).join(''),'row'));
+ const sensor=d.kind==='rcd'?(D.network.devices||[]).find(x=>x.kind==='rcd_sensor'&&!x.integrated&&x.source===d.id):null;
+ if(sensor)h+=split('Измерительный элемент',chip(sensor.label||sensor.id,'device',sensor.id));
+ if(d.kind==='rcd_sensor'&&devices[d.source])h+=split('Аппарат',chip(devices[d.source].label||d.source,'device',d.source));
  if(target)h+=div((existsTab('power')?cadButton('Открыть ветвь · '+target.title,'route',d.service,'power'):'')+chip(target.tag||target.id,'duty',d.service),'row');
  if(poles.length)h+=split('Полюса',table(['Вход','Выход','Условие'],poles.map(p=>tr([
     mono(p.left),mono(p.right),str(p.gate?p.gate+' = '+(typeof p.when==='boolean'?+p.when:p.when):'—')]))));

@@ -930,7 +930,7 @@ function profile(t,k){
  if(t==='glyph'){
   const q=$('detail').querySelector('.stockSketch button[data-stock]')?.dataset.stock;
   const back=q?btn('К карточке','stockBack',q):'';
-  let v=syms[k];return side(v.title,back+glyphSample(k,264,145)+format({'Имя':k,'Код':v.code,'Документ':v.source,'Страница':v.page,'Статус':v.ref_status})+raw(v.pins,'Точки присоединения'))
+  let v=syms[k];return side(v.title,back+glyphSample(k,264,145)+format({'Имя':k,'Код':v.code,'Документ':v.source,'Страница':v.page||v.ref_page,'Таблица':v.table,'Пункт':v.designation,'Статус':v.ref_status})+raw(v.pins,'Точки присоединения'))
  }
  if(t==='stock'||t==='stockBack'){const q=A.find(z=>z.id===k);return q&&stockDetail(q)}
  if(t==='audit'){let x=D.audit_steps.find(z=>z.id===k);return side(x.label,format({'Просмотрено':x.checked,'Ошибки':x.wrong,'Пробелы':x.unknown,'Протокол':x.stage,'Пояснение':x.text})+
@@ -1161,7 +1161,7 @@ async function init(){
      const [signal,seq,...source]=zone.split('~');
      if(signal&&/^\d+$/.test(seq))opts.pathLink={signal,seq:+seq,branch:mode,source:source.join('~')}
    }
-   if(name==='catalogue'&&['criteria','basis','scope','tests','matrix','other','roles','routes','experiments'].includes(mode)){
+   if(name==='catalogue'&&['criteria','basis','scope','tests','matrix','other','roles','routes','experiments','comparisons','sourcePorts'].includes(mode)){
      if(!first)hide();
      if(['criteria','basis','tests'].includes(mode)&&zone)opts.criterionLink={mode,key:zone};
      if(mode==='matrix'){

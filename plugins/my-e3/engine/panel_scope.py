@@ -26,7 +26,9 @@ def references(reg,strict=False):
 
 
 def _validate(plan):
-    fields(plan,(),('extra','routing','policies','default_owner'))
+    fields(plan,(),('extra','routing','policies','default_owner','comparisons','boundary_scopes'))
+    if 'boundary_scopes'in plan:
+        for label in sequence(plan['boundary_scopes'],32):string(label,120)
     if 'default_owner' in plan:string(plan['default_owner'],120)
     used=set()
     for r in sequence(plan.get('routing',[]),512,True):
@@ -127,6 +129,8 @@ def screen(reg,plan):
     if saved.get('criteria',{}).get('matched'):
         ensure(_criteria(reg)==saved['criteria'],'Изменились цитаты автора')
     policies=check_policies(plan,source)
+    from .panel_scope_checks import conditions
+    comparisons=conditions(plan,source)
     keys={r['id'] for r in rows}
     for r in plan.get('routing',[]):
         ensure(not set(r['match'].get('ids',[]))-keys,'В маршруте есть неизвестные исходные ID · '+r['id'])
@@ -142,7 +146,11 @@ def screen(reg,plan):
                extra_cells={k:sum(bool(r.get('extra',{}).get(k)) for r in rows if r['selected'])for k in plan.get('extra',{})},
                checked_files=sum(r['verified'] for r in refs),unavailable=sum(not r['verified']for r in refs),
                confirmed_by_owner=False,engineering_accepted=False)
-    return dict(receipt=digest(saved),plan=plan,summary=stats,rows=rows,policies=policies,references=refs)
+    result=dict(receipt=digest(saved),plan=plan,summary=stats,rows=rows,policies=policies,references=refs)
+    if comparisons:
+        result['comparisons']=comparisons
+        stats['comparisons']=len(comparisons)
+    return result
 
 
 def table(name,revision=None,plan=None,scope='all',ref=None,owner=None,query=None,offset=0,limit=40,verify=False):
@@ -167,6 +175,7 @@ def table(name,revision=None,plan=None,scope='all',ref=None,owner=None,query=Non
                 summary=active['summary'],references=active['references'],total=len(rows),offset=offset,
                 next_offset=end if len(rows)>end else None,items=rows[offset:end],
                 reasons={q['id']:q['reason'] for q in active['plan'].get('routing',[])},
+                comparisons=[v for v in active.get('comparisons',[]) if not ref or ref in {r['ref']for r in v['basis']}],
                 policies=[p for p in active['policies'] if ref==p['ref']])
 
 
@@ -179,6 +188,10 @@ def pin(name,parent,note,impact,plan,preview=False):
     existing={x['id']:x for x in prior.get('policies',[]) if x['role'] in ('require','exclude_resource')}
     active={x['id']:x for x in data['policies']}
     ensure(all(active.get(k)==v for k,v in existing.items()),'Ослабление обязательного условия запрещено')
+    tests={x['id']:x for x in data.get('comparisons',[])}
+    for x in prior.get('comparisons',[]):
+        if x['use']=='condition':
+            ensure(tests.get(x['id'])==x,'Нельзя снять обязательное сопоставление через повторный отбор')
     result=dict(screening=data['summary'],references=data['references'],scope_digest=digest(data))
     if preview:return dict(parent=parent,preview=True,**result)
     ensure(not data['summary']['unavailable'],'Перед закреплением проверьте приложения')
@@ -220,13 +233,14 @@ def evaluate(it,model,data,proof):
         changed=bool(basis.get('outdated') or basis.get('amendment',{}).get('amendments') or
                      key in proof and not basis.get('active'))
         if p['role']=='exclude_resource':
-            kinds=set(t.casefold()for t in p['categories'])
+            from .panel_scope_checks import designation
+            kinds=set(designation(t) for t in p['categories'])
             keys=p.get('fields') or ('category','class','kind','type','role','article')
             for family,items in (('resources',list(model.get('resources',{}).values())),
                                  ('devices',data.get('network',{}).get('devices',[])),
                                  ('bodies',data.get('bodies',[])),('operators',data.get('input_mechanisms',[]))):
                 for v in items:
-                    matches=[k for k in keys if str(v.get(k,'')).casefold()in kinds]
+                    matches=[k for k in keys if designation(v.get(k,'')) in kinds]
                     if matches:conflict.append(dict(group=family,id=v.get('id',v.get('signal')),fields=matches))
             result=False if conflict else True if data.get('network',{}).get('devices') or data.get('bodies') else None
         elif p['role'] in ('require','assess'):

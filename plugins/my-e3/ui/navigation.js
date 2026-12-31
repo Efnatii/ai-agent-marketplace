@@ -16,7 +16,7 @@ const workTitles={
 };
 const latestView=new Map(),latestGroup=new Map();
 const routeOwner=(id,m)=>{
- if(id==='catalogue')return id+':'+({criteria:'matrix',scope:'basis',routes:'basis',roles:'matrix',experiments:'tests',other:'tests'}[m]||m||'matrix');
+ if(id==='catalogue')return id+':'+({criteria:'matrix',scope:'basis',routes:'basis',comparisons:'basis',sourcePorts:'basis',roles:'matrix',experiments:'tests',other:'tests'}[m]||m||'matrix');
  return id==='parts'?id+':'+({matched:'bodies',range:'terminals',stockroom:'resources',loads:'power'}[m]||m||'bodies'):id
 };
 function groupRows(){
@@ -59,6 +59,8 @@ function workModes(id){
   const n=refs.size?applied.filter(x=>!refs.has(x.ref)).length:0;
   return [...(refs.size&&hasSection('contract_results')?[['matrix','Результаты']]:[]),['criteria','Исходный текст · '+M.criteria.length],['basis',M.source.edition||'Основания'],['scope','Сверка'],
     ...(M.screening?[['routes','Вся книга'],['roles','Роли требований']]:[]),
+    ...(hasSection('scope_tests')?[['comparisons','Сопоставления']]:[]),
+    ...(hasSection('source_interfaces')?[['sourcePorts','Стыки по пунктам']]:[]),
     ['tests','Все проверки · '+applied.length],...(hasSection('requirement_groups')?[['experiments','Без повторов']]:[]),...(n?[['other','По другим основаниям · '+n]]:[])]
  }
  case 'journal':return [['decisions','Решения · '+M.decisions.length],['reviews','Согласования'],

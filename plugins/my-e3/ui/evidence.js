@@ -47,7 +47,7 @@ function installEvidence(){
  register('progress',progressBoard,'functions','module_progress module_roles history_cost history_columns history_groups history_outputs history_clique interventions inline_terms circuits');
  register('joins',joinsBoard,'joins','signal_routes module_loops link_followup contrast_runs transfer_paths');
  register('ownership',failureBoard,'shared_owners','failure_cases failure_coverage input_demand control_summary operator_assemblies operator_parts mountings contact_ledger apparatus_counts common_failures');
- register('catalogue',criteriaBoard,'','contract_results requirement_groups');
+ register('catalogue',criteriaBoard,'','contract_results requirement_groups source_interfaces scope_tests port_points port_profiles port_conflicts');
  register('journal',journalBoard);
  if(hasSection('interface_roles')){
    const prev=tabs.findIndex(x=>x[0]==='inputs');
@@ -206,6 +206,8 @@ function criteriaBoard(){
  if(mode==='scope')return scopeBoard();
  if(mode==='routes')return requirementMap.routes();
  if(mode==='roles')return requirementMap.conditions();
+ if(mode==='comparisons')return requirementMap.comparisons();
+ if(mode==='sourcePorts')return requirementMap.sourcePorts();
  if(mode==='experiments')return requirementMap.experiments();
  if(mode==='matrix')return matrixBoard(applied);
  if(opts.criterionLink){
@@ -613,6 +615,8 @@ function evidenceAction(t,k){
  if(t==='routeDetail'){functionalRoutes.detail(k);return true}
  if(t==='scopeDetail'){requirementMap.detail(k);return true}
  if(t==='policyDetail'){requirementMap.policy(k);return true}
+ if(t==='scopePort'){requirementMap.boundary(k);return true}
+ if(t==='scopeCompare'){requirementMap.compare(k);return true}
  if(t==='clauseTime'){
   const c=restoreMeasurement(k);
   if(!c){$('status').textContent='Событие отсутствует в этом варианте.';return true}

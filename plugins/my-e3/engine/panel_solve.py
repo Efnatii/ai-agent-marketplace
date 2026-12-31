@@ -388,12 +388,19 @@ def finish(it,m,results,totals,proof):
         from .common import digest,ensure
         ensure(it['screening']['receipt']==digest(it['registry'].get('source_receipt')),
                'Изменились поля источника. Повторите отбор')
-        block=[q['id']for q in observed['policies'] if q['blocking']]
+        from .panel_scope_checks import evaluate as check_basis,boundaries
+        others=results['scope_tests']=check_basis(it,m,results,proof)
+        sides=results['source_interfaces']=boundaries(it,results)
+        results['scope_counts']=dict(comparisons=len(others),sources=len(sides),
+            with_points=sum(bool(s['points'])for s in sides),
+            with_tests=sum(bool(s['checks'])for s in sides),accepted=0)
+        governed=observed['policies']+others
+        block=[q['id']for q in governed if q['blocking']]
         totals['screening']=dict(it['screening']['summary'],blocked=block,families=len(observed['families']))
         if block:
             totals['passed']=False
             totals['release'].update(model_tests_passed=False,decision='failed' if any(
-                q['blocking'] and q['passed'] is False for q in observed['policies']) or
+                q['blocking'] and q['passed'] is False for q in governed) or
                 totals['release']['decision']=='failed' else 'open')
         elif totals['release']['decision']=='model_only' and any(not r['selected'] and r['action']!='omit'
                   for r in it['screening']['rows']):

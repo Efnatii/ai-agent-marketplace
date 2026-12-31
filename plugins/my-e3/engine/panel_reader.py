@@ -208,11 +208,13 @@ def browse(key,args):
         return page(b,rows,args,units='ms',bounds=[q for q in data.get('command_limits',[])if not o or q['signal']==o],mode=mode)
     if key=='system':
         which=args.get('mode','normal')
+        ensure('ref'not in args or which in ('comparisons','source_ports'),'Для отбора по основанию выберите comparisons или source_ports')
         ensure('view'not in args or which=='requests','Фильтр view применяется только к requests')
         stage=dict(normal='states',gap='timing_couplings',transfer='bench',dc='coil_power',starts='sources',
                 faults='failure_cases',truth='local',diagnosis='findings',analog='measurements',
                 electrical_observations='electrical_observations',relief='dispatch_effects',
                 families='operating_families',exchange='charge_interfaces',
+                comparisons='scope_tests',source_ports='source_interfaces',
                 requests='sized_dispatch' if 'sized_dispatch' in data else 'dispatch',
                 separation='separation',witness='frames',probes='contract_results',switching='command_windows',limits='operating_limits',
                 intervention='interventions',memory='memory_evidence',boundary='interface_roles',
@@ -235,6 +237,10 @@ def browse(key,args):
                 bonds='bond_evidence',voltages='voltage_duties',field_data='field_records',
                 adjacent='adjacent_protections',bands='time_bands',ct='ct_circuits',pair_limits='pair_limits')[which]
         rows=data.get(stage,[])
+        if which in ('comparisons','source_ports'):
+            if args.get('ref'):
+                rows=[r for r in rows if args['ref']in ([r['id']] if which=='source_ports' else r['refs'])]
+            return page(b,rows,args,section=stage,available=stage in data,summary=data.get('scope_counts'))
         if which in ('outages','unassigned','held','deferred','losses'):
             return page(b,rows,args,section=stage,available=stage in data,summary=data.get('safety_counts'))
         if which in ('ports','fields','terminals','channels','replies','collisions'):

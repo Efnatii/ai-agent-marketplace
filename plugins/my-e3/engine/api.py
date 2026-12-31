@@ -87,9 +87,10 @@ add('system','Открыть общие матрицы, таблицу исти�
     'peaks — одновременные нагрузки, contributions — состав, reserves — запас энергии, survival — общие разрывы, continuity — повторное отключение. '
     'coordination — аппараты и пути защиты, thermal — сечение и интеграл, meters — цепи ТТ, bonds — PE, voltages — режимы, field_data — внешние показания. '
     'relief — эффект ограничения заряда по линиям, families — отдельные составы, exchange — квитанция получателя. '
+    'comparisons — проверка допущений по цитатам, source_ports — связи строк со смежными системами. Можно отобрать по ref. '
     'requests — команда и нагрузка. В view выберите working, failed или missing для рабочего состава. '
     'Для dc без index выдать границы, c index измерения строки. Индексы с нуля.',{**CIRCUIT,**PAGE,
-    'index':INDEX,'view':enum('all','working','failed','missing'),
+    'index':INDEX,'ref':STR,'view':enum('all','working','failed','missing'),
     'mode':enum('normal','gap','transfer','dc','starts','faults','truth','diagnosis','analog',
                               'separation','witness','probes','switching','limits','intervention','memory','boundary',
                               'withdrawal','withdrawal_cases','inline','feed_options',
@@ -99,7 +100,7 @@ add('system','Открыть общие матрицы, таблицу исти�
                               'ports','fields','terminals','channels','replies','collisions',
                               'outages','held','deferred','losses','unassigned',
                               'coordination','thermal','meters','bonds','voltages','field_data',
-                              'relief','families','exchange','requests','operators','operator_parts','groups',
+                              'relief','families','exchange','requests','operators','operator_parts','groups','comparisons','source_ports',
                               'contrasts','state_columns','required_states','ac','ac_paths','phase_search',
                               'isolate','bonding','separate','inlets','mount')},['name'])
 add('progress','Достижимость, подтверждённые функции, межфункциональные связи, повторы и потерянные подтверждения.',
@@ -139,7 +140,7 @@ add('panel_scope','Проверить все строки книги, включ
     {**BASE,'revision':INT,'scope':enum('all','selected','outside','transfer','check','omit','screen','mapped','unread'),
      'plan':MAP,'query':STR,'ref':STR,'owner':STR,'verify':BOOL,**PAGE},['name'])
 add('panel_screen','Задать маршруты и роли требований, проверить приложение и привязать цитаты. '
-    'plan содержит extra, routing и policies. Перед записью просмотрите влияние через preview.',
+    'plan содержит extra, routing, policies и comparisons. Перед записью просмотрите влияние через preview.',
     {**EXTRA,'plan':MAP,'preview':BOOL,'impact':STR},('name','parent','impact','note','plan'),True)
 add('panel_qualification','Разделить проверку функции, цепочки, состояния оснований и исполнения. '
     'verify_sources заново сверяет отпечатки отдельных протоколов владельца.',
@@ -428,8 +429,8 @@ def _call(tool,args):
         ensure(not set(args).intersection({'target','impact','preview'}),'Это настройки профиля щита')
         validate(args['settings'],SETTINGS)
     if key=='start':ensure('verify_build' not in args,'Фоновая проверка доступна для щита. Используйте verify')
-    if key=='system':ensure('view' not in args and args.get('mode')not in
-                           ('pair_limits','electrical_observations','requests','relief','families','exchange','coordination','thermal','meters','bonds','voltages','field_data','contributions','peaks','reserves','survival','continuity',
+    if key=='system':ensure('view'not in args and 'ref'not in args and args.get('mode')not in
+                           ('pair_limits','electrical_observations','comparisons','source_ports','requests','relief','families','exchange','coordination','thermal','meters','bonds','voltages','field_data','contributions','peaks','reserves','survival','continuity',
                             'ports','fields','terminals','channels','replies','collisions','outages','held','deferred','losses','unassigned'),'Этот режим требует профиль щита')
     if key=='network':ensure('output' not in args,'Выбор цепи по output доступен для панели')
     if key=='evidence':

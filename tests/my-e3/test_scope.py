@@ -94,6 +94,70 @@ class SourceScope(unittest.TestCase):
         self.assertEqual([x['right'] for x in details['individual_conductors']],['R0','R1'])
         self.assertIsNone(verify({'network':dict(devices=[dict(kind='unknown',id='U')])})[0])
 
+    def test_numeric_claims_and_uncertain_boundary(self):
+        from engine.panel_scope_checks import conditions,evaluate as study
+        source={'A':{'text':'Height 1700 mm'},'B':{'text':'120 + 1600,25 + 80 = 1800,25 mm'}}
+        b=[dict(ref=k,quote=v['text'])for k,v in source.items()]
+        parts=[dict(value=n,role=r)for n,r in [('120','support'),('1600,25','enclosure'),('80','unknown')]]
+        q=dict(kind='stack_mm',limit='1700',total='1800,25',parts=parts,basis=b,
+               id='DIM',owner='Cabinet',use='diagnostic',interpretation='check the envelope')
+        def check(**kw):
+            inputs=conditions({'comparisons':[dict(q,**kw)]},source)
+            return study({'screening':{'comparisons':inputs}},{},{},{})[0]
+        self.assertIsNone(check()['passed'])
+        self.assertTrue(check()['values']['matches_total'])
+        self.assertTrue(check()['values']['stack_minus_limit_mm']>0)
+        parts[-1]['role']='clearance'
+        self.assertTrue(check()['passed'])
+        parts[0]['role']='enclosure'
+        self.assertFalse(check()['passed'])
+        self.assertTrue(check(use='condition')['blocking'])
+        with self.assertRaises(ValueError):check(limit='700')
+        with self.assertRaises(ValueError):check(total='1800')
+        with self.assertRaises(ValueError):check(parts=[*parts,parts[-1]])
+
+    def test_offered_bodies_are_not_independent_channels(self):
+        from engine.panel_scope_checks import conditions,evaluate as study
+        src={'A':{'text':'Redundancy n+1'},'B':{'text':'Cabinet and battery'}}
+        q=dict(kind='capacity_n_plus',basis=[dict(ref=k,quote=v['text'])for k,v in src.items()],
+               id='UNIT',owner='Supply',interpretation='One module in the offered package',use='condition',
+               reserve=1,offered=1,measure='PS',channels='N',unit_va='UNIT',demand_va='REQUIRED')
+        limits=conditions({'comparisons':[q]},src)
+        m={'measures':{'PS':{'values':{'N':3,'UNIT':100,'REQUIRED':101}}}}
+        def check(meta={}):
+            return study({'screening':{'comparisons':limits}},m,{},meta)[0]
+        self.assertEqual(check()['values']['required'],3)
+        self.assertTrue(check()['values']['model_case']['enough'])
+        self.assertTrue(check()['blocking'])
+        self.assertFalse(check()['accepted'])
+        self.assertIsNone(check({'A':{'outdated':True}})['passed'])
+        with self.assertRaises(ValueError):conditions({'comparisons':[dict(q,reserve=2)]},src)
+        m['measures']['PS']['values'].pop('UNIT')
+        self.assertIsNone(check()['passed'])
+
+    def test_lookup_reads_canonical_scope_even_when_absent_from_projection(self):
+        from engine.panel_scope_checks import boundaries,designation
+        self.assertEqual(designation(' AA – 1 / B '),designation('aa-1/b'))
+        self.assertNotEqual(designation('G12'),designation('G1'))
+        src=[dict(id=k,scope='Cross')for k in 'AB']
+        row=dict(row=4,area='S',owners=['C'],selected=True,lead='A')
+        item=dict(registry=dict(records=src),modules=[dict(id='Q',inputs={'R':dict(refs=['A'])})],
+                  screening=dict(rows=[dict(row,id=k)for k in 'AB'],plan=dict(boundary_scopes=['Cross'])))
+        d=dict(port_inputs=[dict(signal='R',sources=['IN'],reactions=[{'id':'TEST'}])],
+               port_points=[dict(signal=k,interface='IN',carrier='level',role='signal')for k in ('R','T')])
+        a,b=boundaries(item,d)
+        self.assertEqual([x['signal']for x in a['points']],['R'])
+        self.assertFalse(a['loss_verified'])
+        self.assertIn('no_clause_test',a['reasons'])
+        self.assertEqual(b['points'],[])
+
+    def test_apparent_coil_power_is_not_enclosure_loss(self):
+        from engine.panel_scope_checks import _heat
+        ok,result=_heat({}, {},dict(coil_power=[dict(source='V',VA=720)]))
+        self.assertEqual(result['rails'][0]['all_energised_va'],720)
+        self.assertIsNone(result['loss_w'])
+        self.assertIsNone(ok)
+
     def test_measured_keys_and_altered_table(self):
         spec=dict(keys={k:k for k in ('mode','area','family','unit','profile')},
                   values=['measured'],unit='A',tolerance_a=.01)

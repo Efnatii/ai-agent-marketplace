@@ -164,6 +164,7 @@ def timeline(name,base,tag,ref,node,offset,limit):
             if k not in ('controls','timers'):data['settings.'+k]=v
         for n,v in it.get('regions',{}).items():data['regions.'+n]=v
         for q in it.get('screening',{}).get('policies',[]):data['screening.'+q['id']]=q
+        for q in it.get('screening',{}).get('comparisons',[]):data['comparisons.'+q['id']]=q
         for q in it.get('decisions',()):data['decisions.'+q['id']]=q
         return data
     def references(key,obj):
@@ -172,6 +173,7 @@ def timeline(name,base,tag,ref,node,offset,limit):
         for field in ('ref','target') if key.startswith(('contracts.','decisions.')) else ():
             if field in obj:keys.add(obj[field])
         if key.startswith('screening.'):keys.add(obj['ref'])
+        if key.startswith('comparisons.'):keys.update(x['ref']for x in obj['basis'])
         return keys
     with st.opened(name) as conn:
         # state() and read() have verified the transitive fingerprints.
