@@ -150,6 +150,15 @@ def delivery(name,b):
         return view
 
 
+def contact_projection(modules,results):
+    """Explain old input tables without asserting that their solver tested physical polarity."""
+    from .panel_contact_facts import form_for
+    m={'inputs':{k:v for t in modules for k,v in t.get('inputs',{}).items()},
+       'resources':{q['id']:q for t in modules for q in t.get('resources',[])}}
+    return {q['owner']:q['signal'] for q in results.get('input_mechanisms',())
+            if q.get('owner') and 'sense' not in q and form_for(m,q['signal']).get('sense')=='released'}
+
+
 def context(name,b):
     from .panel import engine_hash,state
     from .panel_trace import proof_for,assessment_index
@@ -172,7 +181,7 @@ def context(name,b):
         viewer_version=PLUGIN_VERSION,view_rules=b.get('_view_rules',{}),delivery=delivery(name,b),
         can_compare=bool(variants or b.get('_view_rules',{}).get('compare_builds')),
         sample_index=sample_index(b['results']),frame_terms=frame_terms(b['results']),drawing_terms=drawing_terms(b['results']),
-        stencils=drawing_stencils(),
+        stencils=drawing_stencils(),historic_release=contact_projection(it.get('modules',()),b['results']),
         indications=[v['signal'] for v in b['results'].get('circuits',[]) if v.get('kind')=='indicator'],
         destinations=dict(samples=sorted({q['signal'] for q in b['results'].get('sample_intervals',[])}),
                           choices=sorted({key for q in b['results'].get('search_tree',[]) for key in q.get('targets',[])}),

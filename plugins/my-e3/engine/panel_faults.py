@@ -37,8 +37,10 @@ def accounting(model, pack):
         for pin in legs:
             targets.update(tags[pin['id']] or [pin['output']])
         shared[owner].update(targets)
-        mode = 'co' if len(legs) == 2 else legs[0].get('mechanical', legs[0]['kind'])
-        row = dict(owner=owner, group=number, drive=obj['driver'], kind=mode,
+        physical = 'co' if len(legs) == 2 else legs[0].get('mechanical', legs[0]['kind'])
+        # Input capacity is expressed in signal order. Compare like with like.
+        mode = legs[0]['kind'] if len(legs)==1 and legs[0].get('released_input') else physical
+        row = dict(owner=owner, group=number, drive=obj['driver'], kind=mode, mechanical=physical,
                    contacts=[p['id'] for p in legs], targets=sorted(targets),
                    source=legs[0]['supply'], pins=[p['pins'] for p in legs],
                    assigned=all(len(p['pins']) == 2 for p in legs))
@@ -51,7 +53,7 @@ def accounting(model, pack):
             outputs=sorted(set().union(*(shared[k] for k in coils)))
             pins=pick.get('pins',[])
             row=dict(owner=pick['id'],group=pick.get('group_no',1),kind=pick['gate'],
-                     drive=pick['signal'],source=pick['origin'],contacts=[pick['id']+'.IN'],
+                     mechanical=pick.get('mechanical',pick['gate']),drive=pick['signal'],source=pick['origin'],contacts=[pick['id']+'.IN'],
                      pins=[pins],targets=outputs,assigned=len(pins)==2,feeds=coils)
             ensure((row['owner'],row['group'])not in groups,'Повторно занята группа питания повторителя')
             uses.append(row)
@@ -114,7 +116,7 @@ def _group(pack, scope, part):
     # A physical input may move direct contacts and switch a repeater.
     # Its frozen pickup still depends on the actual coil supply.
     inputs=[dict(id=q['id']+'.IN',owner=q['id'],group_no=q.get('group_no',1),drive=q['signal'],
-                 after=q['after']) for q in pack.get('repeaters',())]
+                 after=q['after'],released_input=q.get('released_input',False)) for q in pack.get('repeaters',())]
     points = list(pack['wire_contacts']) + inputs
     if scope == 'device':
         pins = [q for q in points if q['owner'] == part]
@@ -136,6 +138,7 @@ class Failure:
     def __init__(self, pack, at, part, scope, fault):
         self.pins = _group(pack, scope, part)
         self.at = at
+        self.scope = scope
         self.fault = fault
         self.owner = self.pins[0]['owner'] if scope!='input'else part
         followers={p['after'] for p in self.pins if 'after'in p}
@@ -157,11 +160,13 @@ class Failure:
             value = bool(before[pin['drive']])
             if c:
                 value = (value != c['invert']) and bool(before[c['supply']])
-            self.active = value
+            self.active = value!=pin.get('released_input',False)
         else:
-            self.active = self.fault == 'active'
+            # At an input, “active” is the observation. On a device it is the actuator.
+            self.active = (self.fault=='active') != (self.scope=='input' and pin.get('released_input',False))
+        observed=self.active!=pin.get('released_input',False)
         backend.observe_failure({p['id']:self.active for p in self.pins if 'after'not in p},
-                                {contact:self.active for contact in self.indirect})
+                                {contact:observed for contact in self.indirect})
 
 
 def _compare(reference, experiment, signals, point):
@@ -262,10 +267,11 @@ def opportunities(pack):
         c=coils.get(row['part'])
         if c and c['supply']!=row['signal']:grouped[c['supply']].append(row)
     choices={}
+    released={m['owner']:m.get('sense')=='released' for m in pack.get('input_mechanisms',())}
     def position(row,state):
         raw=bool(state.get(row['signal'],0))
         c=coils.get(row['part'])
-        return raw if c is None else bool(state.get(c['supply'],0))and (raw!=c['invert'])
+        return (raw!=released.get(row['part'],False)) if c is None else bool(state.get(c['supply'],0))and (raw!=c['invert'])
     for baseline in pack['scenarios']:
         if not baseline['passed']:
             continue

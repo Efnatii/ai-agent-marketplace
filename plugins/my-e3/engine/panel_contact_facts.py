@@ -90,6 +90,13 @@ def slots(form):
     return result
 
 
+def released(card):
+    """Factory terminals are relative to the mechanism. OPEN can observe release."""
+    r=card.get('require',{})
+    return card.get('category')=='feedback' and (('mount' in r and r.get('kind')=='open') or
+        (r.get('kind') in ('main_open','reserve_open') and r.get('model')==card.get('article') and 'model' in r))
+
+
 def form_for(m,signal):
     q=m['inputs'].get(signal,{})
     declared=q.get('contact_form')
@@ -99,11 +106,39 @@ def form_for(m,signal):
     from collections import Counter
     types=Counter(('co' if a.get('no') and a.get('nc') else 'no' if a.get('no') else 'nc')
                   for a in card['contact_sets'])
-    r=card.get('require',{})
-    reverse=card['category']=='feedback' and (('mount' in r and r.get('kind')=='open') or
-        (r.get('kind') in ('main_open','reserve_open') and r.get('model')==card.get('article') and 'model' in r))
+    reverse=released(card)
     return dict(counts=dict(types),sense='released' if reverse else 'actuated',
                 source=card['source'],article=card.get('article'),card=card['id'])
+
+
+def primary_faces(model,mechanisms,wires,pickups):
+    """Retain the factory throw on every emitted leg, independently of signal polarity.
+
+    Slot pins are arranged for allocation in signal order. Never propagate the
+    primary inversion through a repeater, whose coil already follows the signal.
+    """
+    primary={}
+    for v in mechanisms:
+        form=form_for(model,v['signal'])
+        if not form:continue
+        reverse=form['sense']=='released'
+        primary[v['owner']]=reverse
+        v['sense']=form['sense']
+        v['factory_capacity']=form['counts']
+        for slot in v['slots']:
+            p=slot.get('pins')
+            slot['factory_kind']=MIRROR[slot['kind']] if reverse else slot['kind']
+            slot['factory_pins']=[p[0],p[2],p[1]] if p and reverse else p
+    for leg in wires:
+        if leg['owner'] in primary:
+            reverse=primary[leg['owner']]
+            leg['released_input']=reverse
+            leg['mechanical']=MIRROR[leg['kind']] if reverse else leg['kind']
+    for leg in pickups:
+        if leg['id'] in primary:
+            reverse=primary[leg['id']]
+            leg['released_input']=reverse
+            leg['mechanical']=MIRROR[leg['gate']] if reverse else leg['gate']
 
 
 def duty(spec):

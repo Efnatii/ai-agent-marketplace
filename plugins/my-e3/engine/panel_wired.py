@@ -51,7 +51,8 @@ class Compiled:
                     power=c['supply']if c else None
                     names.add(s)
                     if power:names.add(power)
-                    edges.append((f['left'],f['right'],s,power,bool(c and c['invert']),f.get('mechanical',f['kind'])=='no'))
+                    inverse=c['invert'] if c else f.get('released_input',False)
+                    edges.append((f['left'],f['right'],s,power,inverse,f.get('mechanical',f['kind'])=='no'))
                 rail=q['supply']
                 if rail!='DRY':names.add(rail)
                 self.legs[n,kind]=tuple(edges)
@@ -78,7 +79,8 @@ class Compiled:
 def conductor_check(m,pack,watch,compiled):
     coils=compiled.coils
     pack_edges=pack['wire_contacts']
-    contacts=[(p['left'],p['right'],p['owner'],p['drive'],p.get('mechanical',p['kind'])=='no')for p in pack_edges]
+    contacts=[(p['left'],p['right'],p['owner'],p['drive'],p.get('released_input',False),
+              p.get('mechanical',p['kind'])=='no')for p in pack_edges]
     pickup={d['after']:d for d in pack['repeaters']}
     ends={q['signal']:q for q in pack['circuits']}
     # An open load may still be tested as a contact predicate. It is never
@@ -130,11 +132,12 @@ def conductor_check(m,pack,watch,compiled):
         def add(a,b):
             x=get(a);y=get(b)
             if x!=y:parent[x]=y
-        for a,b,who,x,no in contacts:
-            if bool(on.get(who,signal[x]))==no:
+        for a,b,who,x,reverse,no in contacts:
+            if on.get(who,bool(signal[x])!=reverse)==no:
                 add(a,b);paths+=1
         for p in pickup.values():
-            if bool(signal[p['signal']])==p['active']:add(p['supply'],p['after'])
+            lever=bool(signal[p['signal']])!=p.get('released_input',False)
+            if lever==(p.get('mechanical',p['gate'])=='no'):add(p['supply'],p['after'])
         # Connect the observed memory output through its own declared contacts.
         # This checks all routes and backfeeds *given* its observed state. Time
         # correctness is measured separately using independent event histories.

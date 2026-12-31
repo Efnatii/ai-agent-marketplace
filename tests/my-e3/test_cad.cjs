@@ -21,6 +21,17 @@ test('A matching article may name several roles and forms',()=>{
   assert.equal(spec({category:'unknown'},{},[],{}).origin,'missing');
 });
 
+test('A mirror contact can assert an active-high input at rest',()=>{
+ const h=spec({id:'cut',category:'feedback',require:{kind:'main_open'},contact_sets:[{common:'21',nc:'22'}]},
+   {input_mechanisms:[{card:'cut',slots:[{number:1,kind:'no',pins:['21',null,'22']}],
+    pickup:{number:1,gate:'no',pins:['21',null,'22']}}]},[],syms);
+ assert.equal(h.glyph,'g755_nc');
+ assert.equal(h.status,'НЗ · 21–22');
+ assert.equal(h.group[0].released,true);
+ assert.deepEqual([...h.group[0].taps],['21','22']);
+ const pair=spec({id:'xy',category:'output_pair'},{network:{devices:[{id:'p',resource:'xy'},{id:'r',resource:'xy'}]}},[],syms);
+ assert.deepEqual([...pair.destinations].map(x=>x.id),['p','r']);
+});
 test('Switch, protection and timer polarity are checked against the rendered stencil',()=>{
   const make=vm.runInContext(src('cad-ink')+'\ncadInk',env);
   const ink=make(()=>({draw:[['C',0,0,1]]}),v=>v);

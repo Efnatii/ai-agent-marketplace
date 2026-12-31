@@ -14,6 +14,36 @@ class Catalogue(unittest.TestCase):
         o=policy({'objectives':['count','width','groups','delay'],'relay_series':['finder55'],**kwargs})
         return inventory(o,{'resources':{}}),o
 
+    def test_released_input_keeps_factory_throw(self):
+        from engine.panel_contact_facts import primary_faces
+        from engine.panel_inputgroups import slots_from
+        from engine.panel_wired import Compiled
+        from engine.panel_faults import Failure
+        src=dict(id='a',article='d',source='maker',category='feedback',require=dict(kind='main_open',model='d'),
+                 contact_sets=[dict(common='21',nc='22'),dict(common='11',nc='12',no='14')])
+        m=dict(inputs={'X':dict(contact_resource='a')},resources={'a':src})
+        spec=dict(owner='D',signal='X',slots=slots_from(src))
+        wire=dict(id='p',owner='D',drive='X',group_no=1,left='bus',right='end',kind='no',pins=['21','22'])
+        rep=dict(id='D',signal='X',gate='no',group_no=2,after='feed')
+        other=dict(owner='helper',drive='X',kind='no')
+        primary_faces(m,[spec],[wire,other],[rep])
+        self.assertNotIn('released_input',other)
+        self.assertEqual((wire['kind'],wire['mechanical'],rep['mechanical']),('no','nc','nc'))
+        self.assertEqual(spec['slots'][1]['factory_pins'],['11','12','14'])
+        self.assertEqual(spec['slots'][1]['pins'],['11','14','12'])
+        pack=dict(coils=[],supply_map={},wire_contacts=[wire],repeaters=[rep],input_demand=[dict(signal='X')],
+            circuits=[dict(signal='Y',supply='DRY',source='bus',request='end',reset=None,branches={'SET':['p']})])
+        ex=Compiled(m,pack)
+        for level in (0,1):
+            self.assertEqual(ex.conduct('Y','SET',{'X':level}),bool(level))
+        for scope,name,mode,closed in [('device','D','active',False),('input','X','active',True),
+                                      ('device','D','hold',True),('group','p','inactive',True)]:
+            f=Failure(pack,50,name,scope,mode)
+            f(50,{'X':True},ex)
+            self.assertEqual(ex.conduct('Y','SET',{'X':0}),closed)
+        wire['mechanical']='no'
+        self.assertFalse(Compiled(m,pack).conduct('Y','SET',{'X':1}))
+
     def test_primary_pair_and_common_terminal(self):
         relay,third,four=list(finder55())
         self.assertEqual(relay['groups'],[['11','12','14'],['41','42','44']])

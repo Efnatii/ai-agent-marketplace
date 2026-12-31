@@ -38,6 +38,29 @@ const cadResources=(()=>{
    const selected=norm(b.source_article)===norm(x.article);
    return {selected,other:b.source_article,reason:selected?'Выбран в расчёте':reasons.length?reasons.join(' · '):'Выбран другой источник · '+b.source_article}
  }
+ function physicalGroup(x,v,t){
+   const f=x.contact_sets?.[t.number-1],physical=f?.common?[f.common,f.nc??null,f.no??null]:null;
+   const pins=t.factory_pins||physical||t.pins;
+   const form=t.factory_kind||(physical?(f.nc&&f.no?'co':f.no?'no':'nc'):t.kind);
+   const paired=v.assigned?.find(a=>a.group===t.number);
+   const tapped=t.number!=null&&v.pickup?.number===t.number;
+   return {signal:v.signal,owner:v.owner,form,pins,index:t.number,inferred:v.inferred,
+     position:x.require?.mount,logical:t.kind,released:v.sense==='released'||(physical&&t.pins&&
+         (physical[1]??null)===(t.pins[2]??null)&&(physical[2]??null)===(t.pins[1]??null)),
+     taps:tapped?[(t.pins?.[0]),t.pins?.[v.pickup.gate==='no'?2:1]].filter(Boolean):[],use:paired?.points||[]}
+ }
+ const labels=g=>g.pins?.filter(Boolean).join('–')||'?';
+ function destinations(x,data){
+   const n=data.network||{},r=x.require||{},rows=n.devices||[];
+   const refs=rows.filter(v=>v.resource===x.id);
+   if(refs.length)return refs;
+   if(x.category==='switch_response'&&r.duty){
+     const wanted={fast:'FAST',main:'MAIN',reserve:'RESERVE',transfer:'SELECT',shunt:'CB'}[r.kind];
+     const hit=rows.filter(v=>v.service===r.duty&&v.role===wanted);
+     if(wanted&&hit.length===1)return hit
+   }
+   return []
+ }
  function spec(x,data,cards,symbols){
    const c=x.category,r=x.require||{},role=r.kind;
    let [mark,caption,kind,preferred]=own(kinds,c)||['gap','Роль не определена'];
@@ -52,10 +75,10 @@ const cadResources=(()=>{
    if(c==='feedback'){
      q.caption=own(states,role)||caption;
      const used=(data.input_mechanisms||[]).filter(z=>z.card===x.id);
-     q.group=used.flatMap(v=>(v.slots||[]).map(t=>({signal:v.signal,owner:v.owner,form:t.kind,pins:t.pins,index:t.number,inferred:v.inferred})));
+     q.group=used.flatMap(v=>(v.slots||[]).map(t=>physicalGroup(x,v,t)));
      const forms=unique(q.group.map(z=>z.form));
      if(forms.length===1&&own(shapes,forms[0])&&!q.group.some(t=>t.inferred))preferred=shapes[forms[0]];
-     q.status=q.group.length?unique(q.group.map(t=>(own(normal,t.form)||'?')+' · '+(t.pins?.join('–')||'?')+(t.inferred?' · расчёт':''))).join(', '):'Группа не назначена'
+     q.status=q.group.length?unique(q.group.map(t=>(own(normal,t.form)||'?')+' · '+labels(t)+(t.inferred?' · расчёт':''))).join(', '):'Группа не назначена'
    }
    const article=norm(x.article);
    const peers=article?cards.filter(p=>norm(p.article)===article&&(!kind||p.kind===kind)&&
@@ -87,6 +110,11 @@ const cadResources=(()=>{
      const options=(data.reserve_options||[]).filter(o=>o.id===x.id);
      if(options.length)q.status=options.some(o=>o.chosen)?'Выбран в расчёте':options.some(o=>o.eligible)?'Допустимый вариант':'Вне пределов'
    }
+   q.destinations=destinations(x,data);
+   if(c==='output_pair'){
+     q.status=q.destinations.length===2?q.destinations.map(v=>v.label||v.id).join(' · '):'Проверить два места отключения';
+     if(q.destinations.length!==2)q.pairOpen=true
+   }
    q.marks.push(mark);
    if(c==='output_pair')q.marks.push(mark);
    if(c==='switch_response'&&mark!=='width')q.marks.push('width');
@@ -115,7 +143,11 @@ const cadResources=(()=>{
    return mark(x,q)+'<h3>'+meaning(q)+'</h3>'+format({'Вид':badge[q.origin],'Назначение':q.duty,
      'Исполнение':x.article||'Артикул не задан','Подтверждение':q.verified?'Отмечено в исходных данных':'Проверить исполнение'})+
      (q.unresolved?note('Тип группы не определён. Состояние сигнала не задаёт нормальное положение контакта.',true):'')+
-     (q.group.length?table(['Сигнал','Владелец','Группа','Выводы'],q.group.map(t=>tr([mono(t.signal),mono(t.owner),esc((own(normal,t.form)||'?')+' '+t.index),mono(t.pins?.join('–')||'?')]))):'')+
+     q.destinations.map(v=>chip([v.label,v.id].filter(Boolean).join(' · '),'device',v.id)).join('')+
+     (q.group.length?table(['Сигнал','Владелец','Группа','Выводы'],q.group.map(t=>tr([mono(t.signal),mono(t.owner),esc((own(normal,t.form)||'?')+' '+t.index),mono(labels(t))]))):'')+
+     q.group.map(t=>(t.position?sub('Место · '+t.position):'')+(t.released?note('Сигнал равен 1 при отпущенном механизме.'):'')+
+         (t.taps?.length===2?sub('На катушку · '+t.taps.join('–')):'')+
+         (t.use||[]).map(k=>chip(k,'contact',k)).join('')).join('')+
      (q.glyph?chip('УГО · '+q.glyph,'glyph',q.glyph):'')+q.candidates.map(id=>chip(id,'stock',id)).join('')
  }
  return {spec,describe,mark,meaning,detail}

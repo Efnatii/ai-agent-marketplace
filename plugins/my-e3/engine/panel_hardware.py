@@ -208,6 +208,8 @@ def assign(m,b,model,formal,*,_settled=None,_plans=None):
     else:
         restrictions=[]
     owned={x['id'] for x in physical};rows=model['wire_contacts']
+    from .panel_contact_facts import primary_faces
+    primary_faces(m,mechanisms,rows,drives)
     ensure(all(t['owner']in owned for t in rows),'Хозяин контакта не определён')
     unique=Counter((y[0]['owner'],y[0]['group_no'])for y in switch.values())
     ensure(all(v==1 for v in unique.values()),'Двойное использование группы')

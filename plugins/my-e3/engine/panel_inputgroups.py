@@ -19,11 +19,8 @@ def slots_from(card):
         nc,no=z.get('nc'),z.get('no')
         # A position auxiliary follows the main switch. The logical OPEN
         # observation is active on its NC side, with unchanged factory labels.
-        requirement=card.get('require',{})
-        if (card['category']=='feedback' and (
-                ('mount' in requirement and requirement.get('kind')=='open') or
-                (requirement.get('kind') in ('main_open','reserve_open') and
-                 requirement.get('model')==card.get('article') and 'model' in requirement))):
+        from .panel_contact_facts import released
+        if released(card):
             nc,no=no,nc
         rows.append(dict(kind='co'if nc and no else 'nc' if nc else 'no',
                          number=i,pins=[z['common'],nc,no]))

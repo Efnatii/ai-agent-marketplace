@@ -127,7 +127,7 @@ function arcTable(id,service=true){
 
 const codeState=f=>Object.fromEntries(D.frame_signals.map((s,i)=>[s,parseInt(f.flags.slice(2*i,2*i+2),16)]));
 function drawContact(q,st){
- const a=coil[q.owner],enabled=!!st[q.drive],engaged=a?!!st[a.supply]&&enabled!==!!a.invert:enabled;
+ const a=coil[q.owner],enabled=!!st[q.drive],engaged=a?!!st[a.supply]&&enabled!==!!a.invert:enabled!==!!q.released_input;
  return {closed:engaged===((q.mechanical||q.kind)==='no'),engaged}
 }
 const contactLabel=q=>((q.mechanical||q.kind)==='nc'?'НЗ':'НО')+
@@ -882,7 +882,7 @@ function profile(t,k){
  }
  if(t==='contact'){
   let x=contacts[k],b=bodies[x.owner],f=D.frames.find(y=>y.seq==opts.seq)||D.frames[0],actual=drawContact(x,codeState(f));
-  return side(x.id,contactSample(x,actual)+cadObservation.coilDetail(x.owner,f)+format({'Условие в формуле':x.kind==='nc'?'Отрицание':'Прямое','Корпус':b?.id||x.owner,'Группа':x.group_no,'Выводы':x.pins?.join('–')||'Уточнить','Физический тип':(x.mechanical||x.kind)==='nc'?'Размыкающий':'Замыкающий','От':x.left,'До':x.right,'Кадр':f.seq,'Состояние':actual.closed?'Замкнут':'Разомкнут'})+chip('Корпус','body',x.owner)+chip(x.drive,'function')+raw(x))
+  return side(x.id,contactSample(x,actual)+cadObservation.coilDetail(x.owner,f)+(x.released_input?note(x.projected?'Архив. Показано исходное положение по карточке. Проверка механики требует новой сборки.':'Сигнал равен 1 при отпущенном механизме.'):'')+format({'Условие в формуле':x.kind==='nc'?'Отрицание':'Прямое','Корпус':b?.id||x.owner,'Группа':x.group_no,'Выводы':x.pins?.join('–')||'Уточнить','Физический тип':(x.mechanical||x.kind)==='nc'?'Размыкающий':'Замыкающий','От':x.left,'До':x.right,'Кадр':f.seq,'Состояние':actual.closed?'Замкнут':'Разомкнут'})+chip('Корпус','body',x.owner)+chip(x.drive,'function')+raw(x))
  }
  if(t==='body'){let x=bodies[k];return side(k,schemaInk.swatch(coil[x.id]?'coil':schemaInk.signal(x.source))+heading(x.source)+cadObservation.coilDetail(x.id,D.frames?.find(f=>f.seq===opts.seq)||D.frames?.[0])+format({'Исполнение':x.article,'Питание':x.supply,'Цепь':x.domain,'Занято':pctx(x.assigned,x.capacity),'Включение, мс':x.make,'Возврат, мс':x.release,'Ток, мА':x.ma})+chip(x.driver,'function')+split('Плечи',x.pins.map(p=>contacts[p]?chip(p,'contact'):mono(p)).join(''))+note(x.basis)+raw(x))}
  if(t==='source'){

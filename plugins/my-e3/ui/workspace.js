@@ -15,9 +15,15 @@ function fetchPiece(k){
  }).catch(e=>{requests.delete(k);throw e}));
  return requests.get(k)
 }
+let projectedWires;
 async function dataStage(...keys){
  const pending=keys.filter(k=>M.stages.includes(k)&&D[k]===undefined);
- if(pending.length)await Promise.all(pending.map(async k=>D[k]=await fetchPiece('stage.'+k)))
+ if(pending.length)await Promise.all(pending.map(async k=>D[k]=await fetchPiece('stage.'+k)));
+ if(D.wire_contacts&&D.wire_contacts!==projectedWires&&M.historic_release){
+   D.wire_contacts=D.wire_contacts.map(w=>M.historic_release[w.owner]===w.drive&&w.mechanical==null?
+      {...w,released_input:true,projected:true,mechanical:w.kind==='nc'?'no':'nc'}:w);
+   projectedWires=D.wire_contacts
+ }
 }
 function verdict(){
  const status=M.draft?'Черновик':M.cold_read===false?'Проверить чтение':!M.current?'Архив':M.summary.release?.decision==='failed'||!M.summary.passed?'Есть расхождения':M.summary.release?.decision==='open'?'Есть ограничения':'Проверки модели';
@@ -168,7 +174,7 @@ async function workspace(){
 async function materials(view){
  const load=[...legacySections(view)];
  if(view==='control')load.push('instrument_channels','drive_models','embedded','inline_terms');
- if(view==='parts')load.push('input_mechanisms','battery_selection','reserve_options');
+ if(view==='parts')load.push('input_mechanisms','battery_selection','reserve_options','network');
  const asset=k=>hosted?fetchPiece(k):unpack(k);
  await Promise.all([dataStage(...load),
    ...(!readiness&&view==='parts'?[asset('glyphs').then(v=>{G=v;readiness=true})]:[]),

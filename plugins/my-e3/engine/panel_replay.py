@@ -53,7 +53,7 @@ def observed(m,pack,watch):
             if rr['maximum_ma']<ma:
                 rr.update(maximum_ma=round(ma,5),maximum_va=round(ma*{'DC24':24,'AC12':12,'AC240':240,'AC220IT':220}[voltages[rail]['domain']]/1000,5),scenario=name,t=t,seq=seq,unknown=nof[rail],coils=parts[rail])
         def paths_of(edges):
-            return [(p['left'],p['right'])for p in edges if on.get(p['owner'],bool(inputs[p['drive']]))==(p.get('mechanical',p['kind'])=='no')]
+            return [(p['left'],p['right'])for p in edges if on.get(p['owner'],bool(inputs[p['drive']])!=p.get('released_input',False))==(p.get('mechanical',p['kind'])=='no')]
         combined=round(sum(amps[k] for k in reserve_rails),5)
         reserve_peak=max(reserve_peak,combined)
         currents[key]=(seq,combined,bool(inputs.get('VEP')))
