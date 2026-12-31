@@ -97,14 +97,17 @@ def cursor(name,since_build=None,known_fingerprint=None):
         last=db.execute('SELECT id,rev FROM build ORDER BY id DESC LIMIT 1').fetchone()
         from .panel import engine_hash
         match=bool(latest and latest[3]==engine_hash()) if latest else None
+        cold=st.cold_status(db,latest[0],head[0]) if latest else None
+        state='unbuilt' if not latest else 'archive_engine' if not match else 'readback_pending' if cold is False else 'candidate'
         return dict(project=passport['uid'],title=passport['title'],version=PLUGIN_VERSION,
-                    state='unbuilt' if not latest else 'candidate' if match else 'archive_engine',
+                    state=state,cold_read=cold,
                     engine_match=match,last_build=last[0] if last else None,last_compiled_revision=last[1] if last else None,
                     revision=head[0],fingerprint=head[1],
                     same_revision=known_fingerprint==head[1] if known_fingerprint else None,
                     build=latest[0] if latest else None,identity=latest[2] if latest else None,
                     engine=latest[3] if latest else None,keys=delta,metadata_only=True,verified=False,
-                    next='inspect' if known_fingerprint!=head[1] or not latest or not match else 'read_changed_stages')
+                    next='status' if state=='readback_pending' else 'inspect' if (
+                         known_fingerprint!=head[1] or not latest or not match or cold is not True) else 'read_changed_stages')
 
 
 def directory(records,offset=0,limit=20):

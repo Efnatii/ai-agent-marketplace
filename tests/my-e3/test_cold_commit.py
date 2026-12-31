@@ -26,12 +26,17 @@ class Commit(test_projects.LocalCase):
             self.assertFalse(failed['progress']['cold_read'])
             n=failed['progress']['saved_build']
             self.assertIs(st.cold_status(db,n,2),False)
+        from engine.activity import cursor
+        q=cursor(self.name)
+        self.assertEqual((q['state'],q['verified'],q['next'],q['cold_read']),('readback_pending',False,'status',False))
         b=panel_view.resolve(self.name)
         with st.snapshot(self.name):
             self.assertFalse(panel_view.context(self.name,b)['current'])
         restored=panel_jobs.execute(panel_jobs.incoming(self.name))
         self.assertEqual(restored['build'],n)
         self.assertTrue(restored['cold_read'])
+        q=cursor(self.name,known_fingerprint=q['fingerprint'])
+        self.assertEqual((q['state'],q['verified'],q['next'],q['cold_read']),('candidate',False,'read_changed_stages',True))
         with st.opened(self.name) as db:
             self.assertIs(st.cold_status(db,n,2),True)
             self.assertEqual(db.execute('SELECT count(*) FROM build').fetchone()[0],1)

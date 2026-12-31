@@ -59,7 +59,7 @@ V1 = frozenset(['base','revision','memo','build','dependency','binding'])
 
 def _open(file,write):
     db = sqlite3.connect(file.as_uri()+('?mode=rw' if write else '?mode=ro'),
-                         uri=True, timeout=60 if write else 8, isolation_level=None)
+                         uri=True, timeout=60 if write else 30, isolation_level=None)
     db.row_factory = sqlite3.Row
     db.execute('PRAGMA trusted_schema=OFF')
     db.execute('PRAGMA foreign_keys=ON')
