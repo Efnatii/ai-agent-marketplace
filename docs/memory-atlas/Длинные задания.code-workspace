@@ -1,0 +1,296 @@
+{
+  "folders": [
+    {
+      "name": "Запросы",
+      "path": "Запросы"
+    }
+  ],
+  "settings": {
+    "files.eol": "\n",
+    "files.encoding": "utf8",
+    "files.autoSave": "off",
+    "files.restoreUndoStack": false,
+    "task.allowAutomaticTasks": "off",
+    "search.useIgnoreFiles": false,
+    "search.followSymlinks": false,
+    "editor.wordWrap": "on",
+    "editor.minimap.enabled": false,
+    "terminal.integrated.scrollback": 10000
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Пакет · Проверить размер и SHA-256",
+        "dependsOrder": "sequence",
+        "dependsOn": [
+          "Пакет · Размер в байтах и число переводов строк",
+          "Пакет · Контрольная сумма SHA-256"
+        ],
+        "problemMatcher": [],
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        }
+      },
+      {
+        "label": "Пакет · Размер в байтах и число переводов строк",
+        "type": "process",
+        "problemMatcher": [],
+        "presentation": {
+          "echo": false,
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "focus": false,
+          "showReuseMessage": false
+        },
+        "options": {
+          "cwd": "${env:USERPROFILE}/.memory-atlas"
+        },
+        "command": "C:/Program Files/Git/usr/bin/wc.exe",
+        "args": [
+          "--lines",
+          "--bytes",
+          "--",
+          "${file}"
+        ]
+      },
+      {
+        "label": "Пакет · Контрольная сумма SHA-256",
+        "type": "process",
+        "problemMatcher": [],
+        "presentation": {
+          "echo": false,
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "focus": false,
+          "showReuseMessage": false
+        },
+        "options": {
+          "cwd": "${env:USERPROFILE}/.memory-atlas"
+        },
+        "command": "C:/Program Files/Git/usr/bin/sha256sum.exe",
+        "args": [
+          "--binary",
+          "--",
+          "${file}"
+        ]
+      },
+      {
+        "label": "Пакет · Заголовки Markdown",
+        "type": "process",
+        "problemMatcher": [],
+        "presentation": {
+          "echo": false,
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "focus": false,
+          "showReuseMessage": false
+        },
+        "options": {
+          "cwd": "${env:USERPROFILE}/.memory-atlas"
+        },
+        "command": "${env:USERPROFILE}/.memory-atlas/bin/rg.exe",
+        "args": [
+          "--no-config",
+          "--color",
+          "never",
+          "--crlf",
+          "--no-follow",
+          "--line-number",
+          "--max-columns",
+          "280",
+          "--max-columns-preview",
+          "--no-heading",
+          "-e",
+          "^#{1,6}[\\t ]+\\S",
+          "--",
+          "${file}"
+        ]
+      },
+      {
+        "label": "Пакет · Найти пустые строки или строки длиннее 4 000 символов",
+        "type": "process",
+        "problemMatcher": [],
+        "presentation": {
+          "echo": false,
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "focus": false,
+          "showReuseMessage": false
+        },
+        "options": {
+          "cwd": "${env:USERPROFILE}/.memory-atlas"
+        },
+        "command": "${env:USERPROFILE}/.memory-atlas/bin/rg.exe",
+        "args": [
+          "--no-config",
+          "--color",
+          "never",
+          "--crlf",
+          "--no-follow",
+          "--line-number",
+          "--max-columns",
+          "280",
+          "--max-columns-preview",
+          "--replace",
+          "[!]",
+          "-e",
+          "^\\s*$|^.{4001}.*$",
+          "--",
+          "${file}"
+        ]
+      },
+      {
+        "label": "Пакет · Точные строки из файла",
+        "type": "process",
+        "problemMatcher": [],
+        "presentation": {
+          "echo": false,
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "focus": false,
+          "showReuseMessage": false
+        },
+        "options": {
+          "cwd": "${env:USERPROFILE}/.memory-atlas"
+        },
+        "command": "${env:USERPROFILE}/.memory-atlas/bin/rg.exe",
+        "args": [
+          "--no-config",
+          "--no-ignore",
+          "--no-follow",
+          "--threads",
+          "2",
+          "--color",
+          "never",
+          "--crlf",
+          "--line-number",
+          "--with-filename",
+          "--no-heading",
+          "--max-columns",
+          "280",
+          "--max-columns-preview",
+          "--glob",
+          "*.md",
+          "--fixed-strings",
+          "--file",
+          "${file}",
+          "--",
+          "D:/Память/Библиотека"
+        ]
+      },
+      {
+        "label": "Пакет · Регулярные выражения из файла",
+        "type": "process",
+        "problemMatcher": [],
+        "presentation": {
+          "echo": false,
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "focus": false,
+          "showReuseMessage": false
+        },
+        "options": {
+          "cwd": "${env:USERPROFILE}/.memory-atlas"
+        },
+        "command": "${env:USERPROFILE}/.memory-atlas/bin/rg.exe",
+        "args": [
+          "--no-config",
+          "--no-ignore",
+          "--no-follow",
+          "--threads",
+          "2",
+          "--color",
+          "never",
+          "--crlf",
+          "--line-number",
+          "--with-filename",
+          "--no-heading",
+          "--max-columns",
+          "280",
+          "--max-columns-preview",
+          "--glob",
+          "*.md",
+          "--file",
+          "${file}",
+          "--",
+          "D:/Память/Библиотека"
+        ]
+      },
+      {
+        "label": "Пакет · По смыслу по одному вопросу на строку",
+        "type": "process",
+        "problemMatcher": [],
+        "presentation": {
+          "echo": false,
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "focus": false,
+          "showReuseMessage": false
+        },
+        "options": {
+          "cwd": "${env:USERPROFILE}/.memory-atlas",
+          "env": {
+            "BASIC_MEMORY_READ_ONLY": "true",
+            "BASIC_MEMORY_AUTO_UPDATE": "false",
+            "BASIC_MEMORY_ENSURE_FRONTMATTER_ON_SYNC": "false",
+            "BASIC_MEMORY_LOGFIRE_ENABLED": "false",
+            "BASIC_MEMORY_INDEX_CHANGES": "false",
+            "HF_HUB_DISABLE_TELEMETRY": "1",
+            "HF_HUB_DISABLE_XET": "1",
+            "PYTHONUTF8": "1",
+            "FASTMCP_SHOW_SERVER_BANNER": "false",
+            "HF_HUB_OFFLINE": "1",
+            "TRANSFORMERS_OFFLINE": "1",
+            "MSYS2_ARG_CONV_EXCL": "*",
+            "UV_OFFLINE": "1"
+          }
+        },
+        "command": "C:/Program Files/Git/usr/bin/xargs.exe",
+        "args": [
+          "--arg-file",
+          "${file}",
+          "--delimiter=\\n",
+          "--max-args=1",
+          "--max-procs=1",
+          "--no-run-if-empty",
+          "--",
+          "${env:USERPROFILE}/.local/bin/uvx.exe",
+          "--no-config",
+          "--offline",
+          "--env-file",
+          "${env:USERPROFILE}/.memory-atlas/atlas.env",
+          "--python",
+          "3.12",
+          "--with",
+          "fastembed==0.10.1",
+          "--with",
+          "sqlite-vec==0.1.9",
+          "--with",
+          "onnxruntime==1.32.0",
+          "--from",
+          "basic-memory==1.1.0",
+          "basic-memory",
+          "tool",
+          "search",
+          "--project",
+          "memory-atlas",
+          "--local",
+          "--page-size",
+          "2",
+          "--mode",
+          "semantic",
+          "--"
+        ]
+      }
+    ]
+  }
+}

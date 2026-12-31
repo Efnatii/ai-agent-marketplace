@@ -1,0 +1,327 @@
+{
+  "folders": [
+    {
+      "name": "Состав наборов",
+      "path": "Наборы"
+    }
+  ],
+  "settings": {
+    "files.autoSave": "off",
+    "files.encoding": "utf8",
+    "files.eol": "\n",
+    "search.followSymlinks": false,
+    "editor.wordWrap": "on",
+    "task.allowAutomaticTasks": "off",
+    "editor.minimap.enabled": false
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "inputs": [
+      {
+        "id": "previous",
+        "type": "promptString",
+        "description": "Идентификатор выбранного снимка restic (для сравнения укажите ранний)"
+      },
+      {
+        "id": "current",
+        "type": "promptString",
+        "description": "Идентификатор более позднего снимка restic"
+      }
+    ],
+    "tasks": [
+      {
+        "label": "Срез · Предпросмотр · проект",
+        "type": "process",
+        "command": "${env:USERPROFILE}/.memory-atlas/bin/restic.exe",
+        "args": [
+          "--no-cache",
+          "-r",
+          "D:/Память/Снимки/Личные",
+          "--password-file",
+          "${env:USERPROFILE}/.memory-atlas/keys/protected.key",
+          "backup",
+          "--force",
+          "--tag",
+          "project",
+          "--iexclude",
+          "D:/Память/Снимки",
+          "--iexclude",
+          "${env:USERPROFILE}/.memory-atlas/keys",
+          "--iexclude",
+          "${env:USERPROFILE}/.memory-atlas/Резерв",
+          "--files-from-verbatim",
+          "Проект.txt",
+          "--dry-run",
+          "-vv"
+        ],
+        "options": {
+          "cwd": "${env:USERPROFILE}/.memory-atlas/Наборы"
+        },
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "echo": false,
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "focus": false,
+          "showReuseMessage": false
+        }
+      },
+      {
+        "label": "Срез · Сохранить · проект",
+        "type": "process",
+        "command": "${env:USERPROFILE}/.memory-atlas/bin/restic.exe",
+        "args": [
+          "--no-cache",
+          "-r",
+          "D:/Память/Снимки/Личные",
+          "--password-file",
+          "${env:USERPROFILE}/.memory-atlas/keys/protected.key",
+          "backup",
+          "--force",
+          "--tag",
+          "project",
+          "--iexclude",
+          "D:/Память/Снимки",
+          "--iexclude",
+          "${env:USERPROFILE}/.memory-atlas/keys",
+          "--iexclude",
+          "${env:USERPROFILE}/.memory-atlas/Резерв",
+          "--files-from-verbatim",
+          "Проект.txt",
+          "-v"
+        ],
+        "options": {
+          "cwd": "${env:USERPROFILE}/.memory-atlas/Наборы"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "echo": false,
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "focus": false,
+          "showReuseMessage": false
+        }
+      },
+      {
+        "label": "Срез · Версии · проект",
+        "type": "process",
+        "command": "${env:USERPROFILE}/.memory-atlas/bin/restic.exe",
+        "args": [
+          "--no-cache",
+          "-r",
+          "D:/Память/Снимки/Личные",
+          "--password-file",
+          "${env:USERPROFILE}/.memory-atlas/keys/protected.key",
+          "snapshots",
+          "--tag",
+          "project",
+          "--group-by",
+          "paths,tags"
+        ],
+        "options": {
+          "cwd": "${env:USERPROFILE}/.memory-atlas/Наборы"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "echo": false,
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "focus": false,
+          "showReuseMessage": false
+        }
+      },
+      {
+        "label": "Срез · Предпросмотр · общий набор",
+        "type": "process",
+        "command": "${env:USERPROFILE}/.memory-atlas/bin/restic.exe",
+        "args": [
+          "--no-cache",
+          "-r",
+          "D:/Память/Снимки/Личные",
+          "--password-file",
+          "${env:USERPROFILE}/.memory-atlas/keys/protected.key",
+          "backup",
+          "--force",
+          "--tag",
+          "collection",
+          "--iexclude",
+          "D:/Память/Снимки",
+          "--iexclude",
+          "${env:USERPROFILE}/.memory-atlas/keys",
+          "--iexclude",
+          "${env:USERPROFILE}/.memory-atlas/Резерв",
+          "--files-from-verbatim",
+          "Общее.txt",
+          "--dry-run",
+          "-vv"
+        ],
+        "options": {
+          "cwd": "${env:USERPROFILE}/.memory-atlas/Наборы"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "echo": false,
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "focus": false,
+          "showReuseMessage": false
+        }
+      },
+      {
+        "label": "Срез · Сохранить · общий набор",
+        "type": "process",
+        "command": "${env:USERPROFILE}/.memory-atlas/bin/restic.exe",
+        "args": [
+          "--no-cache",
+          "-r",
+          "D:/Память/Снимки/Личные",
+          "--password-file",
+          "${env:USERPROFILE}/.memory-atlas/keys/protected.key",
+          "backup",
+          "--force",
+          "--tag",
+          "collection",
+          "--iexclude",
+          "D:/Память/Снимки",
+          "--iexclude",
+          "${env:USERPROFILE}/.memory-atlas/keys",
+          "--iexclude",
+          "${env:USERPROFILE}/.memory-atlas/Резерв",
+          "--files-from-verbatim",
+          "Общее.txt",
+          "-v"
+        ],
+        "options": {
+          "cwd": "${env:USERPROFILE}/.memory-atlas/Наборы"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "echo": false,
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "focus": false,
+          "showReuseMessage": false
+        }
+      },
+      {
+        "label": "Срез · Версии · общий набор",
+        "type": "process",
+        "command": "${env:USERPROFILE}/.memory-atlas/bin/restic.exe",
+        "args": [
+          "--no-cache",
+          "-r",
+          "D:/Память/Снимки/Личные",
+          "--password-file",
+          "${env:USERPROFILE}/.memory-atlas/keys/protected.key",
+          "snapshots",
+          "--tag",
+          "collection",
+          "--group-by",
+          "paths,tags"
+        ],
+        "options": {
+          "cwd": "${env:USERPROFILE}/.memory-atlas/Наборы"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "echo": false,
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "focus": false,
+          "showReuseMessage": false
+        }
+      },
+      {
+        "label": "Срез · Состав выбранной версии",
+        "type": "process",
+        "command": "${env:USERPROFILE}/.memory-atlas/bin/restic.exe",
+        "args": [
+          "--no-cache",
+          "-r",
+          "D:/Память/Снимки/Личные",
+          "--password-file",
+          "${env:USERPROFILE}/.memory-atlas/keys/protected.key",
+          "ls",
+          "--long",
+          "--",
+          "${input:previous}"
+        ],
+        "options": {
+          "cwd": "${env:USERPROFILE}/.memory-atlas/Наборы"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "echo": false,
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "focus": false,
+          "showReuseMessage": false
+        }
+      },
+      {
+        "label": "Срез · Изменения файлов между версиями",
+        "type": "process",
+        "command": "${env:USERPROFILE}/.memory-atlas/bin/restic.exe",
+        "args": [
+          "--no-cache",
+          "-r",
+          "D:/Память/Снимки/Личные",
+          "--password-file",
+          "${env:USERPROFILE}/.memory-atlas/keys/protected.key",
+          "diff",
+          "--",
+          "${input:previous}",
+          "${input:current}"
+        ],
+        "options": {
+          "cwd": "${env:USERPROFILE}/.memory-atlas/Наборы"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "echo": false,
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "focus": false,
+          "showReuseMessage": false
+        }
+      },
+      {
+        "label": "Срез · Целостность личного репозитория",
+        "type": "process",
+        "command": "${env:USERPROFILE}/.memory-atlas/bin/restic.exe",
+        "args": [
+          "--no-cache",
+          "-r",
+          "D:/Память/Снимки/Личные",
+          "--password-file",
+          "${env:USERPROFILE}/.memory-atlas/keys/protected.key",
+          "check"
+        ],
+        "options": {
+          "cwd": "${env:USERPROFILE}/.memory-atlas/Наборы"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "echo": false,
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "focus": false,
+          "showReuseMessage": false
+        }
+      }
+    ]
+  }
+}

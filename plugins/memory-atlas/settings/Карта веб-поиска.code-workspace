@@ -1,0 +1,129 @@
+{
+  "folders": [
+    {
+      "name": "Веб-адреса",
+      "path": "private/Веб-поиск"
+    }
+  ],
+  "settings": {
+    "files.autoSave": "off",
+    "files.encoding": "utf8",
+    "files.eol": "\n",
+    "search.followSymlinks": false,
+    "editor.wordWrap": "on",
+    "task.allowAutomaticTasks": "off",
+    "editor.minimap.enabled": false
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Атлас · Только новые и разрешённые к пересмотру",
+        "type": "process",
+        "command": "${env:USERPROFILE}/.memory-atlas/bin/sqlite3.exe",
+        "args": [
+          "-batch",
+          "-bail",
+          "-init",
+          "NUL",
+          "-readonly",
+          "${env:USERPROFILE}/.memory-atlas/private/Карта веб-поиска.sqlite",
+          "PRAGMA trusted_schema = OFF; PRAGMA temp_store = MEMORY;",
+          "CREATE TEMP TABLE requests(raw TEXT); CREATE TEMP TABLE checked(raw TEXT); CREATE TEMP TABLE denied(raw TEXT); CREATE TEMP TABLE repeat(raw TEXT);",
+          ".mode tabs",
+          ".import --schema temp Проверить.txt requests",
+          ".import --schema temp Просмотрено.txt checked",
+          ".import --schema temp Запретить.txt denied",
+          ".import --schema temp Обновить.txt repeat",
+          ".mode list",
+          "WITH lists(txt,kind) AS  (SELECT raw,'request' FROM temp.requests UNION ALL SELECT raw,'skip' FROM temp.checked  UNION ALL SELECT raw,'block' FROM temp.denied UNION ALL SELECT raw,'revisit' FROM temp.repeat),  cleaned AS (SELECT trim(txt,char(65279)||char(13)||char(9)||' ') AS val,kind FROM lists),  addresses AS (SELECT DISTINCT substr(val,1,instr(val||'#','#')-1) AS url,kind FROM cleaned),  split_url AS (SELECT lower(substr(url,1,instr(url,':'))) AS scheme,substr(url,instr(url,':')+3) AS tail,kind FROM addresses WHERE lower(url) REGEXP '^https?://[^/@ ?#]+([/?].*)?$' AND url NOT GLOB ('*[ '||char(9)||char(13)||char(27)||']*') AND instr(url,char(92))=0), parts AS (SELECT scheme,tail,kind,min(instr(tail||'/', '/'),instr(tail||'?', '?')) AS n FROM split_url), normalized AS (SELECT DISTINCT scheme||'//'||lower(substr(tail,1,n-1))||CASE WHEN substr(tail,n,1)='/' THEN '' ELSE '/' END||substr(tail,n) AS url,kind FROM parts WHERE n>1), linked AS (SELECT a.url,coalesce(v.canonical,a.url) AS canonical,a.kind FROM normalized a LEFT JOIN main.visited v ON v.url=a.url), history AS (SELECT canonical,kind FROM linked WHERE kind<>'request' UNION ALL SELECT canonical,disposition FROM main.visited),  results AS (SELECT min(q.url) AS url,q.canonical,CASE  WHEN max(h.kind='block') THEN 'Запрещено'  WHEN max(h.kind='revisit') THEN 'Перепроверить'  WHEN max(h.kind='skip') THEN 'Уже проверено'  ELSE 'Новое' END AS reason FROM linked q LEFT JOIN history h ON h.canonical=q.canonical WHERE q.kind='request' GROUP BY q.canonical) SELECT url FROM results WHERE reason IN ('Новое','Перепроверить') ORDER BY url;"
+        ],
+        "options": {
+          "cwd": "${env:USERPROFILE}/.memory-atlas/private/Веб-поиск"
+        },
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "echo": false,
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "focus": false,
+          "showReuseMessage": false
+        }
+      },
+      {
+        "label": "Атлас · Показать причины отсева",
+        "type": "process",
+        "command": "${env:USERPROFILE}/.memory-atlas/bin/sqlite3.exe",
+        "args": [
+          "-batch",
+          "-bail",
+          "-init",
+          "NUL",
+          "-readonly",
+          "${env:USERPROFILE}/.memory-atlas/private/Карта веб-поиска.sqlite",
+          "PRAGMA trusted_schema = OFF; PRAGMA temp_store = MEMORY;",
+          "CREATE TEMP TABLE requests(raw TEXT); CREATE TEMP TABLE checked(raw TEXT); CREATE TEMP TABLE denied(raw TEXT); CREATE TEMP TABLE repeat(raw TEXT);",
+          ".mode tabs",
+          ".import --schema temp Проверить.txt requests",
+          ".import --schema temp Просмотрено.txt checked",
+          ".import --schema temp Запретить.txt denied",
+          ".import --schema temp Обновить.txt repeat",
+          ".mode list",
+          "WITH lists(txt,kind) AS  (SELECT raw,'request' FROM temp.requests UNION ALL SELECT raw,'skip' FROM temp.checked  UNION ALL SELECT raw,'block' FROM temp.denied UNION ALL SELECT raw,'revisit' FROM temp.repeat),  cleaned AS (SELECT trim(txt,char(65279)||char(13)||char(9)||' ') AS val,kind FROM lists),  addresses AS (SELECT DISTINCT substr(val,1,instr(val||'#','#')-1) AS url,kind FROM cleaned),  split_url AS (SELECT lower(substr(url,1,instr(url,':'))) AS scheme,substr(url,instr(url,':')+3) AS tail,kind FROM addresses WHERE lower(url) REGEXP '^https?://[^/@ ?#]+([/?].*)?$' AND url NOT GLOB ('*[ '||char(9)||char(13)||char(27)||']*') AND instr(url,char(92))=0), parts AS (SELECT scheme,tail,kind,min(instr(tail||'/', '/'),instr(tail||'?', '?')) AS n FROM split_url), normalized AS (SELECT DISTINCT scheme||'//'||lower(substr(tail,1,n-1))||CASE WHEN substr(tail,n,1)='/' THEN '' ELSE '/' END||substr(tail,n) AS url,kind FROM parts WHERE n>1), linked AS (SELECT a.url,coalesce(v.canonical,a.url) AS canonical,a.kind FROM normalized a LEFT JOIN main.visited v ON v.url=a.url), history AS (SELECT canonical,kind FROM linked WHERE kind<>'request' UNION ALL SELECT canonical,disposition FROM main.visited),  results AS (SELECT min(q.url) AS url,q.canonical,CASE  WHEN max(h.kind='block') THEN 'Запрещено'  WHEN max(h.kind='revisit') THEN 'Перепроверить'  WHEN max(h.kind='skip') THEN 'Уже проверено'  ELSE 'Новое' END AS reason FROM linked q LEFT JOIN history h ON h.canonical=q.canonical WHERE q.kind='request' GROUP BY q.canonical) SELECT reason,url,canonical FROM results ORDER BY reason,url;"
+        ],
+        "options": {
+          "cwd": "${env:USERPROFILE}/.memory-atlas/private/Веб-поиск"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "echo": false,
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "focus": false,
+          "showReuseMessage": false
+        }
+      },
+      {
+        "label": "Атлас · Посчитать по причинам",
+        "type": "process",
+        "command": "${env:USERPROFILE}/.memory-atlas/bin/sqlite3.exe",
+        "args": [
+          "-batch",
+          "-bail",
+          "-init",
+          "NUL",
+          "-readonly",
+          "${env:USERPROFILE}/.memory-atlas/private/Карта веб-поиска.sqlite",
+          "PRAGMA trusted_schema = OFF; PRAGMA temp_store = MEMORY;",
+          "CREATE TEMP TABLE requests(raw TEXT); CREATE TEMP TABLE checked(raw TEXT); CREATE TEMP TABLE denied(raw TEXT); CREATE TEMP TABLE repeat(raw TEXT);",
+          ".mode tabs",
+          ".import --schema temp Проверить.txt requests",
+          ".import --schema temp Просмотрено.txt checked",
+          ".import --schema temp Запретить.txt denied",
+          ".import --schema temp Обновить.txt repeat",
+          ".mode list",
+          "WITH input AS (SELECT trim(raw,char(65279)||char(13)||char(9)||' ') AS address FROM temp.requests) SELECT 'Строк в списке',count(*) FROM input WHERE address<>'';",
+          "WITH lists(txt,kind) AS  (SELECT raw,'request' FROM temp.requests UNION ALL SELECT raw,'skip' FROM temp.checked  UNION ALL SELECT raw,'block' FROM temp.denied UNION ALL SELECT raw,'revisit' FROM temp.repeat),  cleaned AS (SELECT trim(txt,char(65279)||char(13)||char(9)||' ') AS val,kind FROM lists),  addresses AS (SELECT DISTINCT substr(val,1,instr(val||'#','#')-1) AS url,kind FROM cleaned),  split_url AS (SELECT lower(substr(url,1,instr(url,':'))) AS scheme,substr(url,instr(url,':')+3) AS tail,kind FROM addresses WHERE lower(url) REGEXP '^https?://[^/@ ?#]+([/?].*)?$' AND url NOT GLOB ('*[ '||char(9)||char(13)||char(27)||']*') AND instr(url,char(92))=0), parts AS (SELECT scheme,tail,kind,min(instr(tail||'/', '/'),instr(tail||'?', '?')) AS n FROM split_url), normalized AS (SELECT DISTINCT scheme||'//'||lower(substr(tail,1,n-1))||CASE WHEN substr(tail,n,1)='/' THEN '' ELSE '/' END||substr(tail,n) AS url,kind FROM parts WHERE n>1), linked AS (SELECT a.url,coalesce(v.canonical,a.url) AS canonical,a.kind FROM normalized a LEFT JOIN main.visited v ON v.url=a.url), history AS (SELECT canonical,kind FROM linked WHERE kind<>'request' UNION ALL SELECT canonical,disposition FROM main.visited),  results AS (SELECT min(q.url) AS url,q.canonical,CASE  WHEN max(h.kind='block') THEN 'Запрещено'  WHEN max(h.kind='revisit') THEN 'Перепроверить'  WHEN max(h.kind='skip') THEN 'Уже проверено'  ELSE 'Новое' END AS reason FROM linked q LEFT JOIN history h ON h.canonical=q.canonical WHERE q.kind='request' GROUP BY q.canonical) SELECT reason,count(*) FROM results GROUP BY reason ORDER BY reason;"
+        ],
+        "options": {
+          "cwd": "${env:USERPROFILE}/.memory-atlas/private/Веб-поиск"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "echo": false,
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "focus": false,
+          "showReuseMessage": false
+        }
+      }
+    ]
+  }
+}
