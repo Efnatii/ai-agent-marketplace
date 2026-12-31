@@ -56,6 +56,20 @@ def fields_changed(a,b,prefix=''):
     return out
 
 
+def lost_fields(old,new,path='settings'):
+    """Identify dropped named options, including nested control policies and local overrides."""
+    lost=[]
+    if isinstance(old,dict):
+        remaining=new if isinstance(new,dict) else {}
+        for k in sorted(old):
+            key=path+'.'+k
+            if k not in remaining:lost.append(key)
+            elif old[k]!=remaining[k]:lost.extend(lost_fields(old[k],remaining[k],key))
+    elif isinstance(old,list) and isinstance(new,list) and all(isinstance(x,str) for x in old):
+        lost.extend(path+'['+v+']' for v in old if v not in new)
+    return lost
+
+
 def compare(before,after,targets=(),*,paths=False):
     from .panel_rules import policy
     old,new,edges,sources,shared=graph_pair(before,after)
@@ -71,12 +85,7 @@ def compare(before,after,targets=(),*,paths=False):
     pa,pb=(policy(x.get('settings',{})) for x in (before,after))
     settings=[k for k in sorted(pa.keys()|pb.keys()) if pa.get(k)!=pb.get(k)]
     effects=fields_changed(pa,pb)
-    removed=[k for k in sorted(a.keys()-b.keys()) if k.startswith('settings.')]
-    for group in ('controls','timers'):
-        for k in sorted(set(pa.get(group,{}))&set(pb.get(group,{}))):
-            va,vb=pa[group][k],pb[group][k]
-            if isinstance(va,dict) and isinstance(vb,dict):
-                removed.extend('settings.'+group+'.'+k+'.'+p for p in sorted(va.keys()-vb.keys()))
+    removed=lost_fields(pa,pb,'settings')+lost_fields(before.get('regions',{}),after.get('regions',{}),'regions')
     computation=[k for k in settings if k not in ('workers','fault_budget','interventions')]
     if set(computation)-{'timers','controls','focus'}:
         # A global search may change every implementation, not every P0 quotation.

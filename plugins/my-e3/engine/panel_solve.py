@@ -9,7 +9,7 @@ def solve(it,run=None,previous=None):
         from .panel_campaign import compile_study
         return compile_study(it,run,previous)
     return solve_single(it,run,previous)
-def solve_single(it,run=None,previous=None):
+def solve_single(it,run=None,previous=None,*,screen=None):
     m=join(it)
     from .panel_acload import choose as balance,resolved,verify as verify_ac
     if previous is not None:
@@ -72,6 +72,9 @@ def solve_single(it,run=None,previous=None):
     results['drive_models']=list(drives(m).values())
     proof={s:dict(method='section_poles',scope='Только связь 4P',tested=all(t['passed']for t in poles))
            for a in m['duties'].values()if a['class']=='tie' for s in a['refs']}
+    if screen and not m['logic']:
+        from .panel_diagnosis import screening
+        return screening(m,{},b,{},pickups,totals,screen)
     if m['logic']:
         from .panel_control import control,constraints
         mark(run,'formulas')
@@ -123,6 +126,9 @@ def solve_single(it,run=None,previous=None):
             totals['physical']={'paths':len(pack['circuits']),'contacts':len(pack['wire_contacts']),'checks':len(pack['wire_proof']),
                 'bad':sum(not t['passed']for t in pack['wire_proof']),'shared':len(pack['shared_lamps'])}
             totals['passed']=bool(totals['passed']and not totals['physical']['bad']and all(q['passed']for q in pack['shared_lamps']))
+        if screen:
+            from .panel_diagnosis import screening
+            return screening(m,ctrl,b,pack,pickups,totals,screen)
         from .panel_sequence import run_all
         ctrl['_network']=b
         mark(run,'scenarios')
@@ -402,6 +408,10 @@ def finish(it,m,results,totals,proof):
         search=sum(x['policy_can_affect'] is True for x in results['retry_options']))
     if 'interface_summary' in results:
         totals['interfaces_tested']=results['interface_summary']
+    from .panel_records import summarize
+    results.update(summarize(it,m,results))
+    totals['evidence']=results['evidence_counts']
+    totals['current_sets']=results['limit_totals']
     return totals,proof,results
 def test(b,scenario):
     from .panel_sequence import simulate

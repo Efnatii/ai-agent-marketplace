@@ -37,7 +37,7 @@ class Compiled:
         self.cells={v['signal']:v for v in pack.get('cell_plan',[])}
         self.rows={q['signal']:q for q in pack['circuits']}
         self.coils={r['id']:r for r in pack['coils']}
-        contacts={q['id']:q for q in pack['wire_contacts']}
+        self.parts=contacts={q['id']:q for q in pack['wire_contacts']}
         for n,q in self.rows.items():
             for kind,end in [('SET',q['request']),('RESET',q['reset']),('TRIGGER',q.get('trigger')if q.get('trigger')!=q['request']else None)]:
                 if not end:continue

@@ -51,7 +51,8 @@ def overview(data):
     return limited
 
 
-def inspect(name,revision=None):
+def inspect(name,revision=None,scope='expectations'):
+    ensure(scope in ('expectations','hardware','initial','all'),'Область предварительной проверки')
     from .panel import state
     from .panel_rules import join
     _,tag,it,dif,_=state(name,revision)
@@ -59,4 +60,31 @@ def inspect(name,revision=None):
     m=join(it,draft=True)
     if m['unresolved']:
         return dict(**tag,blocked=True,unresolved=m['unresolved'],drift=dif)
-    return dict(**tag,drift=dif,**overview(feasibility(m)))
+    from .panel import engine_hash
+    from . import PLUGIN_VERSION
+    from .panel_jobs import Run
+    ver=engine_hash()
+    run=Run(name,ver,tag['revision'],None) if scope!='expectations' else None
+    out=dict(**tag,drift=dif,**overview(feasibility(m,run)),engine=ver,plugin_version=PLUGIN_VERSION)
+    out.update(scope=scope,complete=False,reviewed=['expectations','pulse_limits','dc_bank'],
+               missing=['hardware','initial','dynamics','balance','external_evidence','faults','replay'],
+               manufacturing=False)
+    if scope!='expectations' and not out['blocked']:
+        from .panel_solve import solve_single
+        out['branch']='base'
+        try:
+            checks=solve_single(it,run=run,screen=scope)
+        except (ValueError, KeyError) as exc:
+            out.update(blocked=True,stopped=['compiler'],failure_type=type(exc).__name__,
+                       first_conflict=getattr(exc,'detail',None),reason=str(exc)[:900])
+            return out
+        finally:
+            run.close()
+            run.progress('finished')
+            out['timings_s']=run.stats()['timings_s']
+        checks['reviewed']=out['reviewed']+checks['reviewed']
+        if checks['initial'] and checks['initial']['observed']:checks['reviewed'].append('initial')
+        else:checks['missing'].insert(0,'initial')
+        if not checks['hardware']:checks['missing'].insert(0,'hardware')
+        out.update(**checks,blocked=not checks['eligible'])
+    return out

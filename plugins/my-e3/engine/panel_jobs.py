@@ -90,6 +90,7 @@ def execute(ticket):
                 st.update(db,ticket['token'],dict(last['progress'],phase='error',
                     location=dict(file=Path(site.filename).name,line=site.lineno,operation=site.name),
                     failed_stage=last['progress'].get('phase'),failure_type=type(exc).__name__,
+                    first_conflict=getattr(exc,'detail',None),
                     error=str(exc)[:900] or type(exc).__name__),'error')
         raise
 

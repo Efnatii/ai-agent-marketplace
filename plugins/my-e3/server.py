@@ -16,6 +16,15 @@ from engine.common import canonical,loads,ensure
 VERSIONS=('2024-11-05','2025-03-26','2025-06-18','2025-11-25')
 
 
+def response_text(payload):
+    """Keep JSON interoperable and show the issue address before long calculations."""
+    if type(payload) is not dict or not payload.get('headline'):return canonical(payload)
+    first=('headline','address','decision','manufacturing','model_passed','current','counters')
+    parts=[canonical(key)+':'+canonical(payload[key])for key in first if key in payload]
+    parts.extend(canonical(key)+':'+canonical(payload[key]) for key in sorted(payload) if key not in first)
+    return '{'+',\n'.join(parts)+'}'
+
+
 def dispatch(item):
     def err(number,reason):
         return {'jsonrpc':'2.0','id':item.get('id') if type(item)is dict else None,
@@ -42,7 +51,7 @@ def dispatch(item):
     elif method=='tools/call':
         try:
             payload=api.call(params.get('name'),params.get('arguments',{}))
-            result=dict(content=[dict(type='text',text=canonical(payload))],isError=False)
+            result=dict(content=[dict(type='text',text=response_text(payload))],isError=False)
         except Exception as exc:
             message=str(exc)[:1400] or type(exc).__name__
             if isinstance(exc,MemoryError):

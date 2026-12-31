@@ -121,7 +121,12 @@ def propose(name,parent,note,impact,logic=None,settings=None,parents=None,sensor
         ensure(it['settings']!=new['settings'] or it['modules']!=new['modules'] or it.get('regions')!=new.get('regions'),'Исходные условия не изменились')
         from .panel_intent_gate import check as retry_check
         gate=retry_check(name,parent,it,new,diff,target)
-        if gate['blocked']:return dict(gate,preview=preview,parent=parent,written=False)
+        if gate['blocked']:return dict(gate,preview=preview,parent=parent,written=False,
+                                        removed_settings=diff['removed_settings'])
+        if new.get('reviews') and new['reviews'][-1].get('parent')==parent:
+            new['reviews'][-1]['intervention']=dict(target=target,base=gate.get('base'),
+                change=diff['field_changes'],policy_fields=diff['policy_fields'],kind=gate.get('reason'),
+                hypothesis=note)
         if preview:
             from .panel_delta import risk
             return dict(name=name,preview=True,parent=parent,impact=expected,affected=diff,
@@ -238,7 +243,11 @@ def compile_project(name,revision=None,_token=None):
     run=Run(name,ver,r['id'],_token)
     prior_build=run.previous(it)
     def done(b,existing):
-        answer=dict(project=name,revision=t['revision'],build=b['build'],summary=b['summary'],
+        from .panel_release import issue,counts,alert
+        measured=counts(b)
+        warning=alert(name,b)
+        answer=dict(issue(b,measured),counters=measured,change=warning,
+                    project=name,revision=t['revision'],build=b['build'],summary=b['summary'],
                     identity=b['identity'],stages=sorted(k for k in b['results'] if not k.startswith('trial.')),engine=ver,
                     reused_build=existing,reuse=run.stats())
         from . import VERSION,PLUGIN_VERSION
@@ -302,7 +311,16 @@ def verify(name,build_id=None,*,expected=None):
     replay=not changes and summary_match and proof_match
     dif=dif or drift(it)
     current=read(name)[1]==t and not dif and ver==b['engine']==engine_hash()
-    return dict(project=name,revision=t['revision'],build=b['build'],identity=b['identity'],engine=ver,engine_match=ver==b['engine'],
+    from .panel_release import issue,counts
+    from . import PLUGIN_VERSION
+    measured=counts(b)
+    result=issue(b,measured)
+    result.pop('manufacturing')
+    if not replay or not current:
+        result.update(headline='Выпуск запрещён · '+('stage_diff' if not replay else 'current'),
+                      decision='unverified',model_passed=False)
+    return dict(result,counters=measured,plugin_version=PLUGIN_VERSION,
+        project=name,revision=t['revision'],build=b['build'],identity=b['identity'],engine=ver,engine_match=ver==b['engine'],
         fresh=True,current=current,drift=dif,replay=replay,stage_diff=changes,stages=len(res),
         summary_match=summary_match,proof_match=proof_match,
         passed=bool(current and replay and summary.get('passed')),summary=summary,manufacturing=False)
@@ -325,6 +343,9 @@ def panel_read(name,section,build_id=None,offset=0,limit=100,field=None,paged=Fa
     if type(x)==list:return dict(out,total=len(x),items=x[offset:offset+min(limit,1000)])
     return dict(out,data=x)
 def route(key,args):
+    if key=='panel_checkpoint':
+        from .panel_checkpoint import inspect as checkpoint
+        return checkpoint(**args)
     if key=='panel_reconcile':
         from .panel_material import compare as compare_rows
         return compare_rows(**args)

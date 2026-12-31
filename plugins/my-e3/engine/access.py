@@ -60,6 +60,13 @@ def status(name,token=None):
     p=state.pop('progress')
     state.update({k:v for k,v in p.items() if k not in ('summary','deps','proof')})
     state['choices']=[dict(id=q['id'],state=q['state'])for q in p.get('summary',{}).get('candidates',[])]
+    if isinstance(p.get('outcome'),dict) and p['outcome'].get('headline'):
+        state.update({k:p['outcome'][k] for k in ('headline','address','decision','manufacturing',
+                      'model_passed','counters','change') if k in p['outcome']})
+    elif state.get('state')=='error' and p.get('failure_type'):
+        detail=p.get('first_conflict') or {}
+        link=detail.get('signal') or p.get('failed_stage') or p['failure_type']
+        state.update(headline='Сборка остановлена · '+link,manufacturing=False,address=link)
     return state
 
 

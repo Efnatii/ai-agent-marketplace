@@ -64,6 +64,7 @@ function showFunction(k){
  }
 }
 function workspaceAction(t,k){
+ if(checkpointBoard.action(t,k))return true;
  if(t==='boundDetail'){boundDetail(+k);return true}
  if(t==='feedMatrix'){opts.feedSignal=k;hide();jump('availability','feeds');return true}
  if(t==='feedRow'){feedDetail(+k);return true}
@@ -350,7 +351,12 @@ async function render(){
      await dataStage(...gridReview.requires(sel[tab]));
      if(cycle!==mark)return;
    }
-   if(studioTabs.has(tab)){
+   if(checkpointBoard.has(tab,sel[tab])){
+     const key=sel[tab],parts=checkpointBoard.requires(key);
+     if(parts.length)await dataStage(...parts);
+     if(cycle!==mark)return;
+     checkpointBoard.board(key)
+   }else if(studioTabs.has(tab)){
      const f=studioTabs.get(tab);if(f.needs?.length)await dataStage(...f.needs);
     if(tab==='study'&&sel.study==='comparison'&&hosted&&!M.comparison){
       M.comparison=await fetchPiece('comparison')

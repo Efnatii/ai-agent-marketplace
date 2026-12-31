@@ -3,7 +3,7 @@ from collections import defaultdict
 from .common import digest
 
 # 'fixed' means fixed for the *current search policy*, not infeasible in general.
-FORMAL={'scenario','property','observation','priority','window','sensor','event_order','history_pair'}
+FORMAL={'trace_equivalence','scenario','property','observation','priority','window','sensor','event_order','history_pair'}
 POWER={'feed_origin','local_residual','phase','routes','current','supply_range','open_feeder',
        'inlet_breaker','sections','galvanic','pe_route'}
 INTERFACE={'area','usage','boundary','origin'}

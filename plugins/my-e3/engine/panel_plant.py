@@ -103,7 +103,7 @@ def experiments(m,net,ctrl,run=None,supplies=None,pickups=None):
     freq=Counter(x['result']for x in result)
     return dict(plant=sim,bench=result,bench_stats=dict(total=len(result),passed=sum(x['passed']for x in result),status=dict(freq),
                   causal='Агрегатные датчики, задержки по заданным точкам, без непрерывной дуги, дребезга и расчёта мощности КЗ'))
-def experiment(m,net,ctrl,plant,snapshot,case,cfg,reference=None,early=None):
+def experiment(m,net,ctrl,plant,snapshot,case,cfg,reference=None,early=None,*,initial=False):
     suffix='_ACTIVE' if reference is not None else ''
     if '_watch'in ctrl:
         ctrl['_watch'].label=case.id+'_'+cfg.id+suffix
@@ -180,6 +180,7 @@ def experiment(m,net,ctrl,plant,snapshot,case,cfg,reference=None,early=None):
     timeline={t for t in timeline if t<=end}
     cap=False;last={};lagged=None;sensor_due=None;held={};changed_at={};timers={}
     sensor_dirty=False;stuck_sensor=False;drive_loss=False
+    from_model=set();from_request=set();overridden=set();mixed=set()
     def schedule(k,pos,when):
         if state[k]==pos:
             pending.pop(k,None);return
@@ -263,16 +264,22 @@ def experiment(m,net,ctrl,plant,snapshot,case,cfg,reference=None,early=None):
             elif levels!=lagged and sensor_due is None:sensor_due=now+cfg.READ_MS
             if sensor_due!=None and now>=sensor_due:
                 lagged=levels;sensor_due=None
+            from_model.update(lagged)
+            from_request.update(ext)
+            overridden.update(lagged.keys() & ext.keys())
             stimset={**lagged,**ext}
             if 'SYNC'in stimset:
+                mixed.add('SYNC')
                 stimset['SYNC']=stimset['SYNC'] and all(status['ports'][d['sync']]for d in plant['measurement'].values())
             diff=runtime.sample(now,stimset);_shadow=shadow.sample(now,stimset)
             if diff!=_shadow:
-                different=[k for k in sorted(m['logic']) if runtime.context.get(k)!=shadow.context.get(k)]
-                detail=', '.join(f'{k}={int(bool(runtime.context.get(k)))}/{int(bool(shadow.context.get(k)))}'
-                                 for k in different[:14])
-                raise ValueError(f'Функции и контакты разошлись в замкнутом контуре, '
-                                 f'{case.id}, {cfg.id}, {now} мс. Контакты/логика {detail or "фронты различаются"}')
+                from .panel_diagnosis import witness,ContactConflict,initial_row
+                detail=witness(m,runtime,shadow,case.id,now,profile=cfg.id)
+                if initial:return initial_row(case.id,runtime,cfg.id,[detail])
+                raise ContactConflict(detail)
+            if initial:
+                from .panel_diagnosis import initial_row
+                return initial_row(case.id,runtime,cfg.id)
             x=runtime.context
             for k,v in act.items():
                 delay=cfg.MAKE_MS if x[v]else cfg.OPEN_MS
@@ -309,8 +316,12 @@ def experiment(m,net,ctrl,plant,snapshot,case,cfg,reference=None,early=None):
             timeline.update(runtime.wakes)
             timeline.intersection_update({t for t in timeline if now<t<=end})
             ensure(len(traces)<800,'Зацикливание на приводе временной модели')
+    if initial:return env.run(until=env.process(task()))
     env.process(task());env.run()
     report=judge(case,cfg,traces,plant,early)
+    report['origin']=dict(calculated=sorted(from_model-from_request-mixed),
+        supplied=sorted(from_request-mixed),combined=sorted(mixed),overrides=sorted(overridden),
+        stimulus=sorted({k for delta in stim.values() for k in delta}))
     if early is not None:
         report.update(trigger='before_start',reference_start=early,intervention=onset,
                       counterpart=report['id']+'_ACTIVE')

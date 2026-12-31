@@ -119,6 +119,37 @@ def drawing_stencils():
             for s in atlas.pack('symbols')['symbols'] if s['id'] in keys}
 
 
+def delivery(name,b):
+    # Read historical context only for persisted base branches. Branches
+    # have a different decision identity and must not inherit these counts.
+    if not b.get('build') or b.get('variant') not in (None,'BASE') or 'trial_sources'not in b.get('results',{}):
+        return None
+    from . import storage as st
+    from .panel_release import prior,counts,difference,contracts,equipment,issue
+    from .panel_clock import report as time_report
+    from .panel import engine_hash
+    with st.opened(name) as conn:
+        old=prior(conn,b)
+        metrics=counts(b)
+        jobs,estimate=time_report(conn,name,engine_hash())
+        def receipt(r):
+            return {k:r.get(k) for k in ('revision','build','kind','state','stage','seconds','checked',
+                                         'replay','passed','failure','plugin','began','engine')}
+        view=dict(counters=metrics,decision=issue(b,metrics),before=None,changes=None,engine=b.get('engine'),
+                  costs=estimate,recent=[receipt(r) for r in jobs[:60]],
+                  replay=next((receipt(r)for r in jobs if r.get('build')==b['build'] and
+                           r['kind']=='verify' and r['state']=='complete'),None))
+        if old is not None:
+            compare=contracts(old,b)
+            rows=compare.pop('items')
+            changed=[{k:v for k,v in row.items()if k not in ('old_key','key')} for row in rows
+                     if row['state']not in ('stable','open')]
+            compare['items']=changed
+            view.update(before=old['build'],earlier=counts(old),old_engine=old['engine'],checks=compare,
+                        changes=difference(old,b),groups=[r for r in equipment(old,b) if r['changed']])
+        return view
+
+
 def context(name,b):
     from .panel import engine_hash,state
     from .panel_trace import proof_for,assessment_index
@@ -138,7 +169,7 @@ def context(name,b):
         variants.extend({k:x[k] for k in ('id','title','n')}for x in b['results']['study']['choices']if x['state']=='computed')
     from . import PLUGIN_VERSION
     return dict(name=name,revision=b['revision'],build=b.get('build'),identity=b['identity'],engine=b.get('engine'),
-        viewer_version=PLUGIN_VERSION,view_rules=b.get('_view_rules',{}),
+        viewer_version=PLUGIN_VERSION,view_rules=b.get('_view_rules',{}),delivery=delivery(name,b),
         can_compare=bool(variants or b.get('_view_rules',{}).get('compare_builds')),
         sample_index=sample_index(b['results']),frame_terms=frame_terms(b['results']),drawing_terms=drawing_terms(b['results']),
         stencils=drawing_stencils(),
@@ -175,7 +206,7 @@ def _study_views(study):
 def template(model,parts,glyphs,hosted=False):
     ui=ROOT/'ui'
     tpl=(ui/'panel.html').read_text('utf8')
-    code='\n'.join((ui/f).read_text('utf8')for f in ('cad-ink.js','cad-products.js','cad-picker.js','cad-library.js','panel.js','evidence.js','requirement-map.js','diagnostics.js','criterion-trace.js','supplies.js','protection.js','trials.js','decision-evidence.js','contact-ledger.js','grid-review.js','port-map.js','functional-routes.js','chronology.js','timerange.js','operators.js','statecost.js','acload.js','lineage.js','memory.js','drafting.js','junctions.js','role-signs.js','logic-field.js','bus-field.js','drafting-circuit.js','power-graph.js','pole-view.js','cad-observation.js','cad-tools.js','cad-marks.js','cad-controls.js','cad-resources.js','cad-readings.js','cad-permits.js','cad-sheets.js','interval-plot.js','compare-data.js','compare.js','origin.js','navigation.js','workspace.js'))
+    code='\n'.join((ui/f).read_text('utf8')for f in ('cad-ink.js','cad-products.js','cad-picker.js','cad-library.js','panel.js','evidence.js','requirement-map.js','diagnostics.js','criterion-trace.js','supplies.js','protection.js','trials.js','decision-evidence.js','contact-ledger.js','grid-review.js','port-map.js','checkpoint.js','functional-routes.js','chronology.js','timerange.js','operators.js','statecost.js','acload.js','lineage.js','memory.js','drafting.js','junctions.js','role-signs.js','logic-field.js','bus-field.js','drafting-circuit.js','power-graph.js','pole-view.js','cad-observation.js','cad-tools.js','cad-marks.js','cad-controls.js','cad-resources.js','cad-readings.js','cad-permits.js','cad-sheets.js','interval-plot.js','compare-data.js','compare.js','origin.js','navigation.js','workspace.js'))
     style='\n'.join((ui/f).read_text('utf8')for f in ('panel.css','workspace.css','diagnostics.css','drafting.css','navigation.css','origin.css','cad-details.css','compare.css','cad-picker.css','cad-surface.css'))
     csp="'sha256-"+b64(sha256(code.encode('utf8')).digest())+"'"
     tpl=tpl.replace("script-src 'unsafe-inline'","script-src "+csp)
@@ -212,7 +243,8 @@ def view(name,b,references='common'):
     result=sha256(blob).hexdigest()
     filename=stem(name)+' · '+result[:10]+'.html'
     path=export_file(home()/filename,blob)
-    return dict(path=path,sha256=result,identity=b['identity'],current=model['current'],cold_read=model['cold_read'],revision=b['revision'],
+    issue=(model.get('delivery') or {}).get('decision',{})
+    return dict({k:v for k,v in issue.items()if k!='manufacturing'},path=path,sha256=result,identity=b['identity'],current=model['current'],cold_read=model['cold_read'],revision=b['revision'],
                 build=b['build'],size=len(blob),sections=len(model['data']),symbols=len(glyphs),cards=len(equipment),manufacturing=False,
                 viewer_version=model['viewer_version'],view_rules=model['view_rules'])
 
@@ -310,4 +342,5 @@ def prepare_view(name,references='common',**selector):
         keys=['study',*raw[f'trial.{i}']['stages']] if i else [s for s in raw if not s.startswith('trial.')]
         register(f'v.{i}.',choice['id'],keys)
     meta={k:info[k] for k in ('identity','revision','build','current','draft','view_rules','viewer_version')}
+    meta.update((info.get('delivery') or {}).get('decision',{}))
     return dict(**meta,profile='panel',stages=len(b['results']),variant=b.get('variant')),template('served','served','served',True),parts

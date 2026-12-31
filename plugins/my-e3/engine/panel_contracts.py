@@ -65,6 +65,7 @@ SHAPES={
     'pulse_order':(('case','input','second','at_ms','shift_ms','output','min_exclusive_ms'),('max_ms','unless')),
     'property':(('property',),()),
     'scenario':(('case',),()),
+    'trace_equivalence':(('case',),()),
     'loss':(('case','drive','output','at_ms','at_check_ms','must'),('fault','until_ms')),
     'capacity':(('input',),()),
     'current':(('family','profiles','regime'),('grid','season')),
@@ -247,7 +248,7 @@ def validate(q, records, current, model=None):
             split(model,q)
 
 
-def attach(name,parent,note,impact,contracts):
+def attach(name,parent,note,impact,contracts,objectives=None):
     old,_,_=base(name,parent,note,impact)
     ensure(old['kind']=='registry' or old.get('embedded'),'Критерии задают в автономном проекте')
     from .panel_rules import join
@@ -270,7 +271,12 @@ def attach(name,parent,note,impact,contracts):
         ensure(q['id'] not in used,'Уже задан критерий '+q['id'])
         tests.append(q)
         used.add(q['id'])
-    return write(name,parent,item,note,added=len(contracts),total=len(tests),save_study=bool(item.get('study')))
+    from .panel_records import pin_tests
+    anchors=pin_tests(name,old,contracts,{} if objectives is None else objectives)
+    item.setdefault('test_objectives',{}).update(anchors)
+    return write(name,parent,item,note,added=len(contracts),total=len(tests),save_study=bool(item.get('study')),
+                 prior_failures=sum(q['kind']=='prior_failure'for q in anchors.values()),
+                 separate_risks=sum(q['kind']=='separate_risk'for q in anchors.values()))
 
 
 def reading(case,expression,begin,end,condition=None):
@@ -426,6 +432,9 @@ def measure(q,model,data):
     if kind=='pulse':
         from .panel_timefit import measure
         return measure(q,model,data)
+    if kind=='trace_equivalence':
+        from .panel_records import agreement
+        return agreement(q,data)
     if kind=='observation':
         case=next((x for x in data.get('scenarios',[]) if x['id']==q['case']),None)
         if case is None:return None,dict(missing=q['case'])
@@ -503,6 +512,7 @@ def affected_outputs(q,obs,model):
     elif kind=='common_source':
         for branch in obs.get('experiments',()):
             if branch.get('lost'):signals.update(set(branch.get('changed',())) & F.names(F.parse(q['must'])))
+    elif kind=='trace_equivalence':signals.update(obs.get('signals',()))
     elif kind=='charge_exchange':signals.update(obs.get('violations',()))
     elif kind=='ownership':signals.update(obs.get('failed_outputs',()))
     elif kind=='contrast':signals.update(obs.get('unexpected',()))

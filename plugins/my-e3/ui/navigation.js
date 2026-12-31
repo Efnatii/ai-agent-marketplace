@@ -38,9 +38,10 @@ function workModes(id){
  case 'power':return powerModes();
  case 'logic':return [['all','Функции'],['signals','Входы'],['cross','Зависимости'],['cells','Память и время'],['proof','Свойства']];
  case 'state':return [['matrix','Матрица'],['timeline','Изменения']];
- case 'trace':return [['bench','Общий стенд'],['local','Логика']].filter(([k])=>has(k==='bench'?'bench':'scenarios'));
+ case 'trace':return [...[['bench','Общий стенд'],['local','Логика']].filter(([k])=>has(k==='bench'?'bench':'scenarios')),
+   ...(has('trial_sources')?[['protocol','Что задано в опыте']]:[])];
  case 'clock':return [['matrix','Диапазоны'],['each','Все интервалы'],['catalog','Выбор выдержек'],['pulse','Граница импульса']];
- case 'current':return [['control','Контрольные режимы'],...(has('operating_families')?[['families','Составы нагрузки']]:[]),...(has('dispatch_effects')?[['relief','До и после ограничения']]:[]),...(has('charge_interfaces')?[['exchange','Ответ на команду']]:[]),['warnings','Превышения'],['admission','Остаток'],...(has('outlet_limits')?[['outlets','Розетки']]:[]),['matrix','Все сочетания'],['charge','Разрешение ЗУ'],['limits','Предел ИБП']];
+ case 'current':return [['control','Контрольные режимы'],...(has('limit_membership')?[['overlap','Общие режимы']]:[]),...(has('operating_families')?[['families','Составы нагрузки']]:[]),...(has('dispatch_effects')?[['relief','До и после ограничения']]:[]),...(has('charge_interfaces')?[['exchange','Ответ на команду']]:[]),['warnings','Превышения'],['admission','Остаток'],...(has('outlet_limits')?[['outlets','Розетки']]:[]),['matrix','Все сочетания'],['charge','Разрешение ЗУ'],['limits','Предел ИБП']];
  case 'decision':return [['logic','Выражения'],['allocation','Реле'],['phases','Фазы'],['options','Источники']];
  case 'battery':return [['reserve','Останов · 24 В'],...(has('energy_options')?[['energy','Энергия и потери']]:[]),...(has('resilience_tests')?[['cycles','Повторный цикл']]:[]),['blackout','Потеря вводов'],['agm','АКБ ИБП'],['charge','Заряд'],['logic','Разрешения']];
  case 'parts':return [...['bodies','terminals','stock','symbols','resources','power'].map(k=>[k,workName('parts:'+k)]),
@@ -60,7 +61,8 @@ function workModes(id){
     ...(M.screening?[['routes','Вся книга'],['roles','Роли требований']]:[]),
     ['tests','Все проверки · '+applied.length],...(hasSection('requirement_groups')?[['experiments','Без повторов']]:[]),...(n?[['other','По другим основаниям · '+n]]:[])]
  }
- case 'journal':return [['decisions','Решения · '+M.decisions.length],['reviews','Согласования'],['modules','Состав']];
+ case 'journal':return [['decisions','Решения · '+M.decisions.length],['reviews','Согласования'],['modules','Состав'],
+  ...(has('test_origins')?[['objectives','Зачем проверять']]:[]),...(M.delivery?[['effort','Время сборки']]:[])];
  case 'branch':return [['plot','Дерево'],['list','Все решения'],...(hasSection('decision_limits')?
    [['constraints','Границы подбора'],['equipment','Исполнения'],['admission','Питание']]:[])];
  case 'schedule':return [['diagram','По времени','sample_intervals'],['bounds','Все наблюдения','interval_scope'],['order','Между аппаратами','timing_couplings'],['fit','Выбор выдержки','time_fit'],
@@ -69,14 +71,15 @@ function workModes(id){
   ['deviations','Разброс времени','corner_disagreements'],['restore','Возврат питания','timer_recovery'],['decisions','Условия решений','command_rulings'],
   ['guards','Точки испытаний','pulse_guards'],['pulses','Импульсы','pulse_outputs'],['matrix','Матрица Δt'],['windows','События']].filter(x=>!x[2]||has(x[2]));
  case 'operation':return [['base','Основной состав'],['all','Сравнить составы']];
- case 'progress':return [['all','Функции'],['modules','Модули'],['gaps','Неподтверждённые'],
+ case 'progress':return [['all','Функции'],...(M.delivery?[['release','Готовность'],...(M.delivery.before?[['chainDelta','Изменения цепей']]:[])]:[]),
+  ...(has('blocking_dependencies')?[['priority','Зависимые функции']]:[]),['modules','Модули'],['gaps','Неподтверждённые'],
   ...(D.functions?.some(x=>x.chain)?[['support','До выхода']]:[]),...((D.interventions?.some(x=>x.response)??M.responses)?[['response','Отклик']]:[]),
   ...(has('inline_terms')?[['terms','Условия в цепях']]:[]),...(has('history_columns')?[['storage','Память'],['pairs','Равные входы']]:[])];
  case 'joins':return [['all','Все'],...(has('signal_routes')?[['routes','Путь сигнала'],['crossing','Между модулями'],['internal','Внутри модуля']]:[]),
   ...(has('transfer_paths')?[['transfer','Перенос и возврат']]:[]),...(has('contrast_runs')?[['contrast','Две истории']]:[]),
   ...(has('module_loops')?[['feedback','Взаимные зависимости']]:[]),...(has('link_followup')?[['followup','Что проверять']]:[]),
   ['gaps','Без отдельной пары'],['paired','Проверенные пары'],['coupled','Меняются вместе'],['candidate','Для проверки'],['history','С памятью']];
- case 'ownership':return [['common','Общие аппараты'],['loss','Потеря функций'],['inputs','Контакты входов'],
+ case 'ownership':return [['common','Общие аппараты'],...(M.delivery?.before?[['groupDelta','Изменения групп']]:[]),['loss','Потеря функций'],['inputs','Контакты входов'],
   ...(has('failed_pairs')?[['held','До и после']]:[]),...(has('fault_conditions')?[['losses','Потерянные условия']]:[]),
   ...(hasSection('fault_gaps')?[['deferred','Охват']]:[]),...(has('open_contacts')?[['unassigned','Группы без выводов']]:[]),
   ...(has('common_failures')?[['paired','Отказ двух ветвей']]:[]),...(hasSection('contact_ledger')?[['feed','Нагрузка групп'],['unbound','Без выводов']]:[]),

@@ -49,13 +49,22 @@ const gridReview=(()=>{
       'Сравнивайте строки раздельно. Один режим может входить в несколько колонок.');
    if(key==='relief'){
       const active=rows.filter(r=>r.base).length>0;
+      const link=opts.pendingRelief;delete opts.pendingRelief;
+      const pos=link==null?-1:rows.findIndex(x=>x.index===link);
+      if(pos>=0)pg=Math.floor(pos/90);
       const top=active?stats([['Рабочие команды',grid.working??'—'],['Ошибки задания',grid.invalid_commands??'—'],
          ['Точек до ограничения',grid.permitted??'—'],['Точек с превышением после',grid.after??'—',grid.after?'badtext':'']]):'';
-      return sheet(top+page(rows,['Точка','Питание','Режим','Ток до, А','Задание, А','Команда','Пересчёт','Ток после, А','Запас, А','Осталось','Приём ЗУ'],r=>
+      sheet(top+page(rows,['Индекс','Питание','Режим','Ток до, А','Задание, А','Команда','Пересчёт','Ток после, А','Запас, А','Осталось','Приём ЗУ'],r=>
           show(r,[mono(r.index),str(r.grid),str(r.mode)+sep+str(r.profile),
               readings.load(r.original?.current_a,r.original?.limit_a),mono(pairs(r.issued?.requested)),grade(r.issued?.command_ok),
               mono(r.actual?.index??'—'),r.actual?readings.load(r.actual.current_a,r.actual.limit_a):'—',shortage(r.actual?.delta),
               list(r.remaining),grade(r.issued?.physical_ack)])),'Строки с одинаковым номером в графе «Пересчёт» ведут к одной точке. Выберите строку для токов по фазам.')
+      if(pos>=0){
+        const id='relief|'+rows[pos]._index;
+        const el=$s('#work tr[data-a="gridTrace"]').find(x=>x.dataset.k===id);
+        if(el){el.setAttribute('aria-current','true');el.scrollIntoView({block:'center'});detail(id)}
+      }
+      return
    }
    if(key==='exchange')return sheet(page(rows,['Подтверждение','Опыт','Расчёт, мс','Ответ, мс','Команды','Потеря входа','Замечания','Принятие получателем'],r=>
       show(r,[readings.signal(r.feedback),mono(r.case),f(r.first_budget_ms),f(r.first_assertion_ms),

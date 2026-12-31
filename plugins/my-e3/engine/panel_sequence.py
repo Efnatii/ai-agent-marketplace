@@ -117,7 +117,7 @@ class Runtime:
         self.now=t
         return changed
 
-def simulate(m,ctrl,case,extra=()):
+def simulate(m,ctrl,case,extra=(),*,initial=False):
     validate_sequence(case)
     if '_watch'in ctrl:
         ctrl['_watch'].label=case['id']
@@ -157,7 +157,10 @@ def simulate(m,ctrl,case,extra=()):
                 if da!=db:
                     for k in sorted(da.keys()|db.keys()):
                         if ia.context[k]!=ib.context[k]:
-                            mistakes.append(dict(t=t,signal=k,contacts=ia.context[k],intent=ib.context[k]))
+                            if not mistakes and not ctrl.get('_experiment'):
+                                from .panel_diagnosis import witness
+                                mistakes.append(witness(m,ia,ib,case['id'],t,k))
+                            else:mistakes.append(dict(t=t,signal=k,contacts=ia.context[k],intent=ib.context[k]))
                 if not loop or not loop.update(t,ia.context):break
                 ensure(sweep==0,'Нулевая длительность второго движения')
                 phase=loop.measure(t)
@@ -175,10 +178,15 @@ def simulate(m,ctrl,case,extra=()):
                 tested.update(names)
                 observed={k:ia.context[k]for k in names}
                 checks.append(dict(t=t,expr=expr,state=observed,passed=passed))
+            if initial:
+                from .panel_diagnosis import initial_row
+                errors=mistakes+[c for c in checks if not c['passed']]
+                return initial_row(case['id'],ia,errors=errors)
             for q in ctrl['actions']:
                 k=q['sender']
                 if k in da:effects.append(dict(t=t,signal=k,command=da[k],target=q['receiver'],role=q['role']))
             seen.update(k for k in da if k in m['logic'])
+    if initial:return env.run(until=env.process(run()))
     env.process(run());env.run()
     bad=[x for x in checks if not x['passed']]
     return dict(id=case['id'],title=case['title'],refs=case['refs'],duration=finish,trace=recorded,

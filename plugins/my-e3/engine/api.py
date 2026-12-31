@@ -144,6 +144,10 @@ add('panel_screen','Задать маршруты и роли требовани
 add('panel_qualification','Разделить проверку функции, цепочки, состояния оснований и исполнения. '
     'verify_sources заново сверяет отпечатки отдельных протоколов владельца.',
     {**BASE,'build_id':INT,'signal':STR,'verify_sources':BOOL,**PAGE},['name'])
+from .panel_checkpoint import SECTIONS as CHECKPOINT_SECTIONS
+add('panel_checkpoint','Решение о выпуске, потерянные функции и опыты, режимы, изоляция дефектов и резерв в секундах. '
+    'Укажите since_build для сравнения, target для точного отбора. review_s задаёт время осмотра HTML отдельно от генерации.',
+    dict(**RUN,section=enum(*CHECKPOINT_SECTIONS),since_build=INT,remaining_s=INDEX,review_s=INT,target=STR,**PAGE),('name',))
 add('panel_changes','Показать суммарные отличия от редакции до первого открытого пересмотра. '
     'ref выбирает основание, node — точный путь до потребителя. Подтверждение выполняет владелец отдельно.',
     {**BASE,'revision':INT,'base_revision':INT,'ref':STR,'node':STR,**PAGE},['name'])
@@ -167,8 +171,8 @@ add('panel_pack','Закрепить уже встроенные модули и
     dict(**PANEL_EDIT,fingerprint=STR),(*PANEL_EDIT,'fingerprint'),True)
 add('panel_decide','Предложить P1/P2 с точным основанием, областью действия и источником. Утверждение выполняет владелец отдельно.',
     dict(**PANEL_EDIT,changes=LIST),(*PANEL_EDIT,'changes'),True)
-add('panel_bind','Закрепить новые независимые критерии с точным ID и дословной цитатой. Существующие критерии сохраняются.',
-    dict(**PANEL_EDIT,contracts=LIST),(*PANEL_EDIT,'contracts'),True)
+add('panel_bind','Закрепить новые независимые критерии с точным ID и дословной цитатой. Для привязки отрицательного опыта укажите objectives по новому ID с risk, build и prior_test. Существующие критерии сохраняются.',
+    dict(**PANEL_EDIT,contracts=LIST,objectives=MAP),(*PANEL_EDIT,'contracts'),True)
 add('panel_module','Сохранить функциональные условия модуля и формулы со ссылками на P0. Входы проверяются по белому списку.',
     dict(**BASE,register=PIN,module=MAP),('name','register','module'),True)
 add('panel_assemble','Зафиксировать версии функциональных модулей и их общее основание. Выходная сеть здесь не передаётся.',
@@ -179,8 +183,8 @@ add('panel_read','Результат сохранённой сборки с по
     dict(**RUN,variant=STR,section=STR,field=STR,paged=BOOL,**PAGE),('name','section'))
 add('panel_function','Показать одну функцию от формулы до физических групп, оснований и различающих ожиданий.',
     dict(**RUN,variant=STR,output=STR),('name','output'))
-add('panel_preflight','Проверить совместимость одновременных ожиданий с заданными входами до поиска вариантов.',
-    dict(**BASE,revision=INT),('name',))
+add('panel_preflight','Проверить ожидания, по запросу также подбор аппаратов и начальное состояние в 0 мс. Только базовый вариант. Динамика и приёмка отдельно.',
+    dict(**BASE,revision=INT,scope=enum('expectations','hardware','initial','all')),('name',))
 add('panel_test','Изолированное моделирование последовательности внешних событий без изменения схемы.',
     dict(**RUN,variant=STR,scenario=MAP),('name','scenario'))
 add('panel_shift','Сдвинуть одно внешнее событие в пределах сценария. Сравнить независимое влияние на функцию без изменения проекта.',
@@ -194,7 +198,12 @@ add('panel_fault','На исходной трассе сравнить отка�
 class RequestError(ValueError):
     def __init__(self,path,reason):
         self.path=path
-        super().__init__(path+' · '+str(reason))
+        # The activity history contains field paths and classes, never supplied values.
+        hint=str(reason)
+        self.reason=next((k for k in ('Обязательные поля','Недопустимые поля','Требуется объект',
+            'Укажите true или false','Неверное количество строк','Слишком много вложений','Нет такого инструмента',
+            'Проверьте значение','Нужен текст','Целое число','Число') if hint.startswith(k)),'Проверьте тип или границы')
+        super().__init__(path+' · '+hint)
 
 
 def validate(obj,s,depth=0,path='$'):
@@ -349,7 +358,7 @@ def interface_catalog():
 
 def call(tool,args):
     from .activity import track, overview, cursor
-    with track(tool if isinstance(tool,str) and tool in TOOLS else 'unknown',RequestError):
+    with track(tool if isinstance(tool,str) and tool in TOOLS else 'unknown',RequestError,args):
         if not isinstance(tool,str) or tool not in TOOLS:raise RequestError('name','Нет такого инструмента MY E3')
         validate(args,TOOLS[tool]['inputSchema'])
         key=tool[6:]

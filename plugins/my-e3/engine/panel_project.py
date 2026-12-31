@@ -75,11 +75,11 @@ def compose(name, parent, note, impact, modules, settings=None, draft=False):
     ensure(old['kind'] == 'registry' or old.get('embedded'),
            'Для связанного проекта сначала закрепите встроенный состав через panel_pack.')
     if old['kind'] == 'registry':
-        original = {k: v for k, v in old.items() if k not in ('decisions', 'reviews', 'review_log','contracts')}
+        original = {k: v for k, v in old.items() if k not in ('decisions', 'reviews', 'review_log','contracts','test_objectives')}
         item = dict(profile=PROFILE, kind='assembly', register=None, parents=[],
                     embedded=True, frozen=dict(registry=tag, modules=[]),
                     registry=original, modules=[], settings=policy({}))
-        for key in ('decisions', 'reviews', 'review_log','contracts'):
+        for key in ('decisions', 'reviews', 'review_log','contracts','test_objectives'):
             if key in old:
                 item[key] = old[key]
     else:

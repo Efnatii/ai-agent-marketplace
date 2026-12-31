@@ -2,27 +2,32 @@
 from collections import Counter, defaultdict, deque
 from contextlib import contextmanager
 from threading import Lock
-from time import perf_counter
+from time import perf_counter, time
 from .common import ensure
 from . import PLUGIN_VERSION
 
 _clock=perf_counter()
+_origin=time()
 _recent=deque(maxlen=4096)
 _lock=Lock()
 _seq=0
 
 
 @contextmanager
-def track(tool,protocol_error):
+def track(tool,protocol_error,args=None):
     global _seq
     start=perf_counter()
     category='ok'
-    field=None
+    field=reason=None
+    project=args.get('name') if type(args)is dict and type(args.get('name'))is str else None
     try:
         yield
     except Exception as e:
         category='protocol' if isinstance(e,protocol_error) else 'request' if isinstance(e,ValueError) else 'runtime'
         field=getattr(e,'path',None)
+        if category=='protocol':
+            reason=getattr(e,'reason','invalid_request')
+        else:reason=type(e).__name__
         raise
     finally:
         end=perf_counter()
@@ -30,6 +35,7 @@ def track(tool,protocol_error):
             with _lock:
                 _seq+=1
                 _recent.append(dict(sequence=_seq,tool=tool,category=category,field=field,
+                                    reason=reason,_scope=hash(project) if project else None,
                                     start=round(start-_clock,6),end=round(end-_clock,6)))
 
 
@@ -54,11 +60,19 @@ def overview(scope='all',offset=0,limit=20):
         count=_seq
     by=defaultdict(list)
     for r in rows:by[r['tool']].append(r)
-    items=[x for x in reversed(rows) if scope=='all' or x['category']!='ok']
+    items=[{k:v for k,v in x.items()if k!='_scope'} for x in reversed(rows) if scope=='all' or x['category']!='ok']
     return dict(version=PLUGIN_VERSION,scope='server_process',window=len(rows),discarded=count-len(rows),
                 includes_background_workers=False,summary=spans(rows),outcomes=dict(Counter(x['category'] for x in rows)),
                 by_tool={k:dict(calls=len(v),**spans(v)) for k,v in sorted(by.items())},
                 total=len(items),items=items[offset:offset+min(200,limit)])
+
+
+def running_cost(name):
+    """Align the monotonic request clock to the interval of local worker jobs."""
+    with _lock:
+        rows=[dict(start=_origin+r['start'],end=_origin+r['end'],tool=r['tool'],category=r['category'])
+              for r in _recent if r['_scope']==hash(name)]
+    return rows
 
 
 def cursor(name,since_build=None,known_fingerprint=None):
