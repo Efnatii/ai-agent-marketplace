@@ -78,7 +78,12 @@ def changed(case,changes):
 
 
 def analyse(q,model,left,right):
-    by_time=[{p['t']:p['delta']for p in case['trace']} for case in (left,right)]
+    from .panel_differential_events import inspect
+    by_time=[]
+    for case in (left,right):
+        steps={}
+        for p in case['trace']:steps.setdefault(p['t'],{}).update(p['delta'])
+        by_time.append(steps)
     pre=defaultdict(set)
     for u,v in model['arcs']:pre[v].add(u)
     checkpoints=defaultdict(list)
@@ -136,7 +141,7 @@ def analyse(q,model,left,right):
         if comparable and not ok:outcome=False
     changed_expectations=[dict(t=r['t'],expr=r['expr'])for r in right.get('checks',())if not r['passed']]
     return outcome,dict(case=q['case'],changes=q['changes'],points=samples,events=events,pair=pair_check,
-        signals=sorted(watching),comparable=comparable,inputs_changed=influenced,
+        signals=sorted(watching),divergences=inspect(q,model,by_time),comparable=comparable,inputs_changed=influenced,
         other_inputs=sorted(extra),same_inputs_at=q.get('same_inputs_at'),same_inputs=same,
         unequal_at_checkpoint=equal,initial_passed=left['passed'],
         trial_original_failed=changed_expectations,unexpected=sorted({p['signal']for p in samples if not p['passed']}),

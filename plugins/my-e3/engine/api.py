@@ -39,7 +39,7 @@ def add(name,description,arguments=None,required=(),writes=False):
         annotations=dict(readOnlyHint=not writes,destructiveHint=False,idempotentHint=not writes,openWorldHint=False))
 
 add('doctor','Проверить версию MY E3, расчётные библиотеки и папку проектов. Установщик не запускается.')
-add('list','Показать рабочую папку. details=true возвращает паспорт, редакцию, сборку и признак архивного движка.',
+add('list','Показать рабочую папку. details=true проверяет совпадения паспортов во всей папке. Возвращает редакцию, сборку, ограничения и признак архивного движка.',
     dict(details=BOOL,**PAGE))
 add('cursor','Сравнить номер редакции и ключи этапов с прошлой сборкой без чтения расчётов. '
     'Это указатель изменений. Для записи требуется inspect, для выдачи — verify.',
@@ -103,10 +103,11 @@ add('system','Открыть общие матрицы, таблицу исти�
                               'relief','families','exchange','requests','operators','operator_parts','groups','comparisons','source_ports',
                               'contrasts','state_columns','required_states','ac','ac_paths','phase_search',
                               'isolate','bonding','separate','inlets','mount')},['name'])
-add('progress','Достижимость, подтверждённые функции, межфункциональные связи, повторы и потерянные подтверждения.',
+add('progress','Достижимость, подтверждённые функции, межфункциональные связи, повторы и потерянные подтверждения. '
+    'Для section=effects укажите источник output и требуемый выход receiver.',
     {**CIRCUIT,**PAGE,'section':enum('overview','feasibility','functions','links','retries','stops','delta','unit','variants','economy','sources','relays','actuators','contact_loads','allocation','pin_gaps','paired_failures','criteria','register',
-         'structure','routes','feedback','followup','contrast','transfer'),
-     'output':STR},['name'])
+         'structure','routes','feedback','followup','contrast','transfer','effects'),
+     'output':STR,'receiver':STR},['name'])
 add('experiment','Проверить гипотезу без изменения схемы. В adjust задайте для каждого реле [отпускание, включение] '
     'как поправки к паспортным или модельным значениям в мкс. В skews задайте задержки входов в мкс. '
     'Результат служит диагностике, не засчитывается как приёмка.',

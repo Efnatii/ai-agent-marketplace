@@ -80,6 +80,7 @@ function workModes(id){
   ...(D.functions?.some(x=>x.chain)?[['support','До выхода']]:[]),...((D.interventions?.some(x=>x.response)??M.responses)?[['response','Отклик']]:[]),
   ...(has('inline_terms')?[['terms','Условия в цепях']]:[]),...(has('history_columns')?[['storage','Память'],['pairs','Равные входы']]:[])];
  case 'joins':return [['all','Все'],...(has('signal_routes')?[['routes','Путь сигнала'],['crossing','Между модулями'],['internal','Внутри модуля']]:[]),
+  ...(has('effect_paths')?[['effects','От входа до действия']]:[]),
   ...(has('transfer_paths')?[['transfer','Перенос и возврат']]:[]),...(has('contrast_runs')?[['contrast','Две истории']]:[]),
   ...(has('module_loops')?[['feedback','Взаимные зависимости']]:[]),...(has('link_followup')?[['followup','Что проверять']]:[]),
   ['gaps','Без отдельной пары'],['paired','Проверенные пары'],['coupled','Меняются вместе'],['candidate','Для проверки'],['history','С памятью']];

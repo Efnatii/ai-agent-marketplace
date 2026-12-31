@@ -1044,10 +1044,10 @@ function originalView(){
 }
 async function init(){
  await workspace();
- document.title=M.name+' · MY E3';
- $('proj').innerHTML=esc(M.name)+' '+sub('Ред. '+M.revision+(M.draft?'  ·  Черновик':'  ·  Сборка '+M.build));
+ document.title=M.name+' · '+(M.draft?'Черновик':(M.current?'':'Архив · ')+(hosted?'':'Снимок · ')+'№ '+M.build)+' · MY E3';
+ $('proj').innerHTML=esc(M.name)+' '+sub('Ред. '+M.revision+(M.draft?'  ·  Черновик':(hosted?'  ·  Сборка ':'  ·  Снимок ')+M.build));
  $('identity').textContent=M.identity.slice(0,14);$('identity').title=M.identity;
- if(M.project)$('proj').title='Проект '+M.project+' · последняя редакция '+M.latest_revision+
+ if(M.project)$('proj').title='Проект '+M.project+' · на момент открытия, редакция '+M.latest_revision+
    (M.latest_build?' · сборка '+M.latest_build:' · нет сборки');
  $('valid').innerHTML=verdict();
  if(M.variants?.length)variantSelector();

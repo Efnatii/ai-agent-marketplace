@@ -612,6 +612,7 @@ function evidenceAction(t,k){
  if(t==='timeProof'){chronology.detail(k);return true}
  if(t==='routeModule'){functionalRoutes.moduleDetail(k);return true}
  if(t==='signalPath'){functionalRoutes.signal(k).catch(fault);return true}
+ if(t==='effectFrom'){opts.effectFrom=k;opts.effectTo='*';hide();jump('joins','effects');return true}
  if(t==='routeDetail'){functionalRoutes.detail(k);return true}
  if(t==='scopeDetail'){requirementMap.detail(k);return true}
  if(t==='policyDetail'){requirementMap.policy(k);return true}

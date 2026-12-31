@@ -90,9 +90,11 @@ def browse(key,args):
         return page(b,groups,args,choices=sum(len(g['branches']) for g in groups),scope=scope)
     if key=='progress':
         view=args.get('section','overview')
+        if args.get('receiver') is not None:
+            ensure(view=='effects','Параметр receiver допустим для effects')
         if view=='overview':
             return dict(**header(b),summary=b['summary'])
-        route_stages={'structure':'module_roles','routes':'signal_routes','feedback':'module_loops',
+        route_stages={'structure':'module_roles','routes':'signal_routes','feedback':'module_loops','effects':'effect_paths',
                       'followup':'link_followup','contrast':'contrast_runs','transfer':'transfer_paths'}
         if view in route_stages:
             k=route_stages[view]
@@ -102,6 +104,11 @@ def browse(key,args):
                                         row.get('case'),row.get('task'),row.get('kind')) or
                         any(o in row.get(s,())for s in ('signals','modules','owners')) or
                         any(o in names for names in row.get('elements',{}).values()))
+            if view=='effects':
+                return page(b,[x for x in data.get(k,()) if (not o or o==x['source']) and
+                            (not args.get('receiver') or args['receiver']==x['sink'])],args,section=k,available=k in data,
+                            physical_approval=False,scope='Кратчайшая функциональная зависимость. '
+                            'Уровень, вход, допуск, сброс и питание учитываются по роли. Полный токовый путь проверяют отдельно.')
             return page(b,[x for x in data.get(k,())if selected(x)],args,section=k,available=k in data,
                         structure=b['summary'].get('structure'),physical_approval=False)
         if view in ('criteria','register'):

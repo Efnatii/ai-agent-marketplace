@@ -149,3 +149,5 @@ def build(model,data,summary):
     summary['structure']=dict(total=len(group),by_role=dict(count),signals=len(signals),
        arcs=g.number_of_edges(),loops=len(data['module_loops']),complete=sizes,results=_numbers(joins),
        instructions=dict(Counter(x['task']for x in joins)),physical_approval=False)
+    from .panel_function_path import decorate
+    decorate(model,data,g,signals,summary['structure'])

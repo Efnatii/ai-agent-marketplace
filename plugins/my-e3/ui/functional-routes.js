@@ -1,6 +1,6 @@
 /* Functional routes and test evidence. Values refer only to the selected build. */
 const functionalRoutes=(()=>{
- const stages={routes:'signal_routes',feedback:'module_loops',followup:'link_followup',
+ const stages={routes:'signal_routes',effects:'effect_paths',feedback:'module_loops',followup:'link_followup',
                contrast:'contrast_runs',transfer:'transfer_paths'};
  const tasks={covered:'Отдельно',joint_observed:'Вместе',fault_feedback:'Отказ датчика',
               joint:'Совместный опыт',history:'Две истории',trajectory:'Нужен сценарий',
@@ -21,6 +21,35 @@ const functionalRoutes=(()=>{
  const name=(key,values)=>values[key]||key;
  const n=v=>v?.length?num(v.length):'—';
  const cases=v=>v.map(k=>chip(k,'quickCase',k)).join(' ');
+ const meaning={supply:'Питание',expr:'Условие',required:'Допуск',reset:'Сброс',derived:'Влияние',unresolved:'Нет связи'};
+ const sourceName={feed:'Источник питания',station:'Пост управления',auxiliary:'Контакт аппарата',external:'Внешний вход',sensor:'Контроль',
+      card:'Оборудование',text:'Назначение',unmapped:'Источник не указан'};
+ const label=r=>r.origin?.feed||r.origin?.station||r.origin?.mounts?.[0]?.device||r.origin?.interfaces?.join(' · ')||
+       r.origin?.article||r.original||r.resource||(r.primary?'Нет назначения':r.owners.join(' · '));
+ const endpoint=x=>x.interfaces.length?mono(x.interfaces.join(' · ')):x.target?mono(x.target):sub('Внутри');
+ const sourceReview=r=>{
+   const o=r.origin;
+   let h='';
+   if(o){
+     h+=format({'Роль':name(o.kind,sourceName),'Питание':o.feed,'Цепь':o.supply_nodes?.join(' · '),'Пост':o.station,'Серия':o.station_family,'Исполнение':o.article,
+         'Сигнал':o.sensing,'Описание':o.source});
+     if(o.mounts.length)h+=split('Привязка контакта',table(['Аппарат','Место','Исполнение'],
+         o.mounts.map(x=>tr([mono(x.device),mono(x.mount),mono(x.article)]))));
+     if(o.conflicts.length)h+=note('Проверить принадлежность или функцию контакта на '+o.conflicts.map(x=>x.device).join(', ')+'.',true);
+     if(!o.connected)h+=note('В модели нет назначенного аппарата или внешнего подключения.',true)
+   }
+   if(r.outlets?.length)h+=split('Граница системы',table(['Сигнал','Сторона','Передача','Статус'],r.outlets.map(x=>tr([
+        mono(x.id),str(x.owner),str(x.medium),x.confirmed?sub('Заявлен'):pill('Уточнить','alert')]))));
+   if(r.command_paths?.length)h+=split('От запроса до привода',r.command_paths.map(p=>
+      div(p.forward.length?p.forward.map(n=>chip(n,'signalPath',n)).join(' → '):mono(p.command),'row')+
+      format({'Допуск':word(p.conditions),'Занят':p.claim,'Исполнитель':p.target,'Завершение':word(p.response)})+
+      (p.claim&&D.logic?.[p.claim]?.reset?format({'Сброс':word(D.logic[p.claim].reset)}):'')+
+      div(p.checks.map(id=>chip(id,'named',id)).join(' '),'row')+
+      (p.shadow.length?split('Внутренняя заявка',cases(p.shadow)):'')).join(''));
+   if(r.responses?.length)h+=split('При изменении входа',table(['Выход','мс','Основа → опыт','Условие'],
+       r.responses.map(x=>tr([mono(x.target),val(x.t),mono(x.values.join(' → ')),grade(x.passed)],'named',x.test))));
+   return h
+ };
  const links=v=>v.map(k=>chip(k,'signalPath',k)).join(' ');
  const cov=v=>v?.total?readings.count(v.isolated,v.total):'—';
  const grade=x=>x==null?pill('Нет данных','alert'):test(x,'Совпало','Расхождение');
@@ -59,15 +88,27 @@ const functionalRoutes=(()=>{
    const list=items.filter(({r})=>match(r));
    if(mode==='routes'){
       const kind=opts.originType||'*';
-      control=combo('originType',[['*','Все сигналы'],['primary','Первичные'],['derived','Вычисляемые'],['device','С аппаратами']],kind);
-      const q=items.filter(({r})=>(kind==='*'||(kind==='device'?(r.target||r.original):r.primary===(kind==='primary')))&&
-          match([r.signal,r.title,r.owners,r.original,r.target,r.aspect,r.refs,r.incoming,r.outgoing]));
+      control=combo('originType',[['*','Все сигналы'],['primary','Первичные'],['derived','Вычисляемые'],['device','С аппаратами'],['missing','Без назначения']],kind);
+      const q=items.filter(({r})=>(kind==='*'||(kind==='device'?(r.target||r.origin?.connected||r.resource):
+          kind==='missing'?r.origin&&!r.origin.connected:r.primary===(kind==='primary')))&&
+          match([r.signal,r.title,r.owners,r.original,r.origin,r.target,r.aspect,r.refs,r.incoming,r.outgoing]));
       body=page(q,['Сигнал','Назначение','Источник','Входы','Выходы','Исполнитель','Опыты'],({r})=>{
          const x=rowsByKey[r.signal];
-         return tr([graph(r.signal),str(r.title),mono(r.original||r.owners.join(' · ')),
+         return tr([graph(r.signal),str(r.title),mono(label(r)),
               r.primary?sub('Первичный'):cov(x?.connections?.in),x?cov(x.connections?.out):n(r.outgoing),
               mono(r.target||'—'),n(r.checks)],'signalPath',r.signal)});
       hint='Входы и выходы показывают отдельно проверенные связи. По строке доступны источник, потребители и опыты.'
+   }else if(mode==='effects'){
+      const from=opts.effectFrom||'*',to=opts.effectTo||'*';
+      const options=(k,title)=>[[ '*',title],...uniq(all.map(x=>x[k])).sort().map(v=>[v,v])];
+      control=combo('effectFrom',options('source','Все источники'),from,'Источник')+
+              combo('effectTo',options('sink','Все получатели'),to,'Получатель');
+      const use=list.filter(({r})=>(from==='*'||from===r.source)&&(to==='*'||to===r.sink));
+      body=stats([['Связей до результата',use.length],['С отдельными проверками всех звеньев',use.filter(({r})=>r.isolated).length]])+
+         page(use,['Откуда','Куда','Действие','Назначение','Связей','Отдельно','Совместно','Открыто'],({r,i})=>
+           tr([graph(r.source),graph(r.sink),str(names[r.sink]?.title),endpoint(r),num(r.legs.length),num(r.tasks.covered||0),
+             num(r.tasks.joint_observed||0),num(r.legs.length-(r.tasks.covered||0)-(r.tasks.joint_observed||0))],'routeDetail',key(mode,i)));
+      hint='Показан один короткий маршрут влияния до каждого выхода. Выберите строку, затем нужное звено для перехода к опыту.'
    }else if(mode==='feedback'){
       body=page(list,['Связанные модули','Переходы','Состояния','Без сброса в опытах','Цикл формул'],({r,i})=>
         tr([mono(r.modules.join(' ↔ ')),n(r.crossings),n(r.history),compact(r.missing),r.acyclic?pill('Нет'):pill('Есть','bad')],
@@ -106,9 +147,10 @@ const functionalRoutes=(()=>{
    const proof=rowsByKey[k];
    const content=heading(r.title,3)+chip('Условие','showFn',k)+' '+((r.incoming.length||r.outgoing.length)?chip('Связи','joinFn',k):'')+
        (r.target&&D.logic?.[k]?chip('На схеме','centerFn',k):'')+
-       format({'Модуль':r.owners.join(' · '),'Источник':r.original||(r.primary?'Не указан':'Формула'),
+       (hasSection('effect_paths')&&r.destinations.some(n=>n!==r.signal)?chip('До действия','effectFrom',k):'')+
+       format({'Модуль':r.owners.join(' · '),'Источник':label(r),
                'Что наблюдаем':r.aspect,'Аппарат':r.resource,'Питание датчика':r.feedback_supply,'Получатель':r.target})+
-       split('Подают команду',links(r.drives))+split('Входы',links(r.incoming))+split('Далее',links(r.outgoing))+
+       sourceReview(r)+split('Подают команду',links(r.drives))+split('Входы',links(r.incoming))+split('Далее',links(r.outgoing))+
        split('Обратная связь',links(r.feedback))+split('До исполнительных функций',links(r.destinations))+
        split('Первичные причины',links(r.boundary.filter(v=>v!==k)))+
        split('Проверки на выходе',cases(r.checks))+split('Внешнее воздействие',cases(r.stimuli))+
@@ -119,12 +161,27 @@ const functionalRoutes=(()=>{
  function detail(v){
    const [mode,i]=v.split('|'),r=D[stages[mode]]?.[+i];if(!r)return;
    let h='',title=r.id;
-   if(mode==='contrast'){
+   if(mode==='effects'){
+      title=r.source+' → '+r.sink;
+      h=heading(names[r.sink]?.title||r.sink,3)+div(links([r.source,r.sink]),'row')+
+        format({'Получатель':r.target,'Граница':r.interfaces.join(' · ')||'Внутри системы'})+
+        split('Влияние',table(['Сигнал','Роль','На что влияет','Проверка'],r.legs.map((j,m)=>{
+           const pair=j==null?null:D.joins?.[j];
+           const cells=[mono(r.nodes[m]),str(r.roles[m].map(v=>name(v,meaning)).join(' · ')),mono(r.nodes[m+1]),
+                pair?pill(name(pair.task,tasks),pair.demonstrated?'plain':'alert'):pill('Нет данных','bad')];
+           return pair?tr(cells,'pair',j):tr(cells)
+        })))+note('Это зависимости функций. Для подтверждения сквозной реакции нужен опыт на всём маршруте.')
+   }else if(mode==='contrast'){
       h=heading(r.title,3)+chip(r.case,'quickCase',r.case)+' '+references([r.ref]);
       if(r.points){
        h+=split('Входы',table(['мс','Вход','Уровень'],r.changes.map(x=>tr([val(x.t),mono(x.input),num(Number(x.level))]))))+
           split('Исходный / опыт',table(['мс','Сигнал','Ожидание','В модели'],r.points.map(s=>tr([val(s.t),mono(s.signal),
              mono(s.expected.join(' / ')),pill(s.observed.join(' / '),s.passed?'plain':'bad')],'signalPath',s.signal))));
+       if(r.divergences?.length)h+=split('Первое различие состояния',r.divergences.map(x=>
+           div(chip(x.signal,'signalPath',x.signal)+' · '+num(x.t)+' мс · '+mono(x.levels.join(' / ')),'evrow')+
+           (x.roles.length?table(['Роль','Основа / опыт','Изменились'],x.roles.map(p=>tr([
+             str(name(p.role,meaning)),mono(p.levels.join(' / ')),links(p.changed)]))):note('Прямые условия в этот момент совпадают. Сравните предыдущие состояния.'))+
+           (x.joined_at==null?note('Уровни различались до конца наблюдения.'):format({'Совпали снова, мс':x.joined_at}))).join(''));
        if(r.pair)h+=split('Пара при изменённой обратной связи',format({'Источник':r.pair.source,'Получатель':r.pair.sink,
          'Моменты, мс':[r.pair.from_ms,r.pair.to_ms].join(' · '),'Другие изменения':r.pair.disturbed.join(' · ')||'Нет'}));
        h+=split('Условия исходного опыта',format({'Расхождений в исходном опыте':r.trial_original_failed.length,

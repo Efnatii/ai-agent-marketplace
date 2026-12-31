@@ -368,6 +368,7 @@ async function render(){
       M.comparison=await fetchPiece('comparison')
     }
      if(tab==='memory'&&sel.memory==='path')await dataStage('memory_episodes');
+     if(tab==='joins'&&sel.joins==='effects')await dataStage('effect_paths');
      if(tab==='ownership'&&sel.ownership==='cascade')await dataStage('group_usage','coils','bodies','wire_contacts');
      if(tab==='ownership'&&['controls','cascade'].includes(sel.ownership)&&!readiness){
        const v=await (hosted?fetchPiece('glyphs'):unpack('glyphs'));
