@@ -59,7 +59,8 @@ const checkpointBoard=(()=>{
                    val(prior,0),val(valNow,0),diff])
      });
      const focus=d.decision||{};
-     const issue=(D.findings||[]).find(q=>'findings.'+q.id===focus.address);
+     const issue=(D.findings||[]).find(q=>('findings.'+q.id===focus.address||q.id===focus.address||
+       'contract_results.'+q.id.replace(/^criterion\./,'')===focus.address&&q.section==='contract_results'));
      const address=issue&&existsTab('findings')?chip(issue.label,'receiptIssue',issue.id):mono(focus.address);
      return sheet(stats([['Функции с цепями',pctx(c.complete,c.functions)],['Сценарии',pctx(c.passed_scenarios,c.scenarios)],
        ['Расхождения проводимости',count(c.conduction?.violations)],['Потеряно цепей',count(z.lost?.length),z.lost?.length?'badtext':''],

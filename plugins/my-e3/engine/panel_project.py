@@ -87,6 +87,8 @@ def compose(name, parent, note, impact, modules, settings=None, draft=False):
     names = {m['id'] for m in item['modules']}
     for m in modules:
         validate(m, item['registry'])
+        from .panel_ratings import supplied
+        supplied(m)
         ensure(m['id'] not in names, 'Модуль уже добавлен. Формулу меняют через panel_propose.')
         names.add(m['id'])
         item['modules'].append(m)

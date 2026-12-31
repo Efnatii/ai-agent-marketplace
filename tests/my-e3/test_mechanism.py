@@ -43,6 +43,15 @@ class Policies(unittest.TestCase):
         self.assertEqual(opts['always']['conflict'],['blocked'])
         self.assertFalse(opts['always']['implemented'])
 
+    def test_arbitrary_signal_cannot_act_as_a_manual_permission(self):
+        chk,data=profiles()
+        chk['require_start_independence']=False
+        for state in data['source_states']:
+            state['commands']={'OK':state['commands']['START_AUTHORIZE']}
+        self.assertIsNone(startup(chk,data)[0])
+        self.assertTrue(startup(dict(chk,permissions=['OK']),data)[0])
+        self.assertIsNone(startup(dict(chk,permissions=['OK','MISSING']),data)[0])
+
     def test_spurious_parallel_changes_disallow_a_counterfactual(self):
         chk,data=profiles()
         data['source_states'][1]['commands']['REMOTE']=True

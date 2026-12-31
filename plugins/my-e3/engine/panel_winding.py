@@ -98,7 +98,7 @@ def analyse(data):
         probes=[]
         for ep in episodes[signal]:
             seq=replay(plan,ep['changes'],ep.get('offset_ms',0))
-            if seq:probes.append((ep['case'],seq,ep['changes'][-1][0]))
+            if seq:probes.append((ep['case'],seq,ep.get('end_ms',ep['changes'][-1][0])))
         buffer=plan.get('buffer')
         for coil in data.get('coils',()):
             if coil['driver']!=signal or not coil.get('timed') or coil['kind']=='timer_buffer':continue
@@ -115,6 +115,13 @@ def analyse(data):
                 result.append(row)
                 continue
             row['bench']=bench(plan,lag,back,prec)
+            if not plan.get('ms') and not prec and plan['kind'] in ('latch','hold'):
+                from .panel_latch_trial import assessment
+                trial=row['latch_trial']=assessment(plan,episodes[signal],lag,back)
+                groups=part.get('groups') or []
+                used={g['group'] for g in data.get('group_usage',()) if g['owner']==part['id']}
+                trial['unassigned_no']=sum(bool(g[2]) and k not in used for k,g in enumerate(groups,1)) if groups else None
+                trial['terms_recorded']=all('end_ms' in ep for ep in episodes[signal])
             counts=Counter()
             sample=None
             for case,wave,end in probes:

@@ -86,7 +86,10 @@ def accounting(model, pack):
             fits=None
         needs.append(dict(signal=name, title=inp['title'], type=inp['kind'], ports=sorted(ports[name]),
             groups=len(uses_of_source), demand=dict(used), available=capacity, fits=fits,
-            transport='protocol' if telemetry else 'contact',physical_demand=None if telemetry else dict(used),
+            transport='protocol' if telemetry else 'contact',
+            physical_demand=None if telemetry else dict(Counter(r['mechanical'] for r in uses_of_source)),
+            factory_capacity=None if telemetry else spec.get('factory_capacity',capacity),
+            signal_one=spec.get('sense'),
             mechanism=spec.get('card'),inferred=spec.get('inferred',False),
             verified=bool(fits and spec.get('verified',inp.get('state')=='verified')),
             uses=uses_of_source, refs=spec.get('refs',inp['refs'])))

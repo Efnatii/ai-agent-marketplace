@@ -11,7 +11,17 @@ def count_value(items,key):
 
 
 def economics(d, settings):
-    parts=d.get('bodies',[])
+    records=d.get('bodies',[])
+    active={q.get('id') for q in d.get('coils',()) if q.get('id')}
+    # A primary switch or a sensor describes the origin. It is not a
+    # purchased coil. Never count multiple contact arms as extra devices.
+    scoped='coils' in d and (not d['coils'] or all(q.get('id') for q in d['coils']))
+    parts=list({r['id']:r for r in records if not scoped or r['id'] in active}.values())
+    unresolved=sorted(active-{r['id'] for r in parts})
+    primary={r['id'] for r in records if scoped and r['id'] not in active}
+    wired={r['owner'] for r in d.get('group_usage',())}
+    buffers={t['buffer']['id'] for t in d.get('cell_plan',()) if t.get('buffer')}
+    added=len((buffers & active)-wired)
     points=d.get('wire_contacts',[])
     actual=defaultdict(set)
     for row in points:
@@ -37,21 +47,25 @@ def economics(d, settings):
     saved={k:q['initial']-q['selected'] for k,q in paired.items() if q['initial']!=q['selected']}
     rates=settings.get('costs',{})
     known_money=[rates[p['candidate']] for p in parts if p.get('candidate') in rates]
-    money_defined=bool(parts and len(known_money)==len(parts) and settings.get('price_basis') and settings.get('currency'))
+    money_defined=bool(parts and not unresolved and len(known_money)==len(parts) and settings.get('price_basis') and settings.get('currency'))
     incident=[p for p in d.get('failure_cases',[])if p.get('status')=='failed_condition']
     identities=sorted({p['part']for p in incident if p.get('part')})
-    wire=digest([sorted((n['id'],n.get('driver'),n.get('candidate'),n.get('capacity'))for n in parts),
+    wire=digest([sorted((n['id'],n.get('driver'),n.get('candidate'),n.get('capacity'))for n in records),
                  sorted((p['id'],p.get('left'),p.get('right'),p.get('owner'),p.get('group_no'),p.get('kind'),
                          p.get('drive'),p.get('output'),p.get('pins')) for p in points),
                  d.get('network',{}).get('arcs',[])])
     return dict(wiring=wire,expressions=len(trace),comparable=len(paired),reduction=sum(saved.values()),
                 changed=saved,installed_contacts=len(points),cases=len(parts),spare=used['free'],
+                case_basis='coil_id' if scoped else 'records',source_records=len(records),primary_records=len(primary),
+                unlocated=unresolved,contact_groups=len(d['group_usage']) if 'group_usage' in d else None,
+                buffer_groups=added,
+                installed_groups=added+sum(q.get('owner') in active for q in d.get('group_usage',())) if scoped else None,
                 overdrawn=used['overdrawn'],unrated=used['unknown'],nominal_coils_ma=currents,
                 common_owners=sum(len(q)>1 for q in actual.values()),observed_faults=len(incident),
                 failed_owners=identities,case_cost=round(sum(known_money),4) if money_defined else None,
                 known_prices=len(known_money),currency=settings.get('currency'),price_basis=settings.get('price_basis'),
                 objectives=settings.get('objectives',[]),width_mm=count_value(parts,'mm'),
-                scope='Корпуса управления. Номинальные токи катушек по цепям без учёта одновременности. Цена не включает силовую часть.')
+                scope='Корпуса управления. Токи катушек по цепям без учёта одновременности. В цену входят только выбранные аппараты управления.')
 
 
 def constraints(d):

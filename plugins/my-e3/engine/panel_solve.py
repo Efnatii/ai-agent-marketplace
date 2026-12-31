@@ -305,6 +305,9 @@ def finish(it,m,results,totals,proof):
     from .panel_transfer_chain import analyse as transfer_events
     from .panel_contact_ledger import inspect as apparatus
     results.update(apparatus(m,results))
+    from .panel_ratings import attach
+    ratings=attach(it,m,results) if 'apparatus_counts' in results else {}
+    if ratings.get('conflict') or ratings.get('disproved'):totals['passed']=False
     if 'apparatus_counts' in results:totals['apparatus']=results['apparatus_counts']
     results['transfer_paths']=transfer_events(m,results)
     checks=results['contract_results']=evaluate_all(it,m,results)
@@ -417,13 +420,15 @@ def finish(it,m,results,totals,proof):
     totals['measurements']=measured(dict(results=results))
     failures=operation(dict(results=results))[1]
     results['retry_options']=plans(it,results,failures)
+
+    if 'interface_summary' in results:
+        totals['interfaces_tested']=results['interface_summary']
+    from .panel_records import summarize,load_actions
+    results.update(summarize(it,m,results))
+    load_actions(results)
     totals['retry_options']=dict(targets=len(failures),
         fixed=sum(x['policy_can_affect'] is False for x in results['retry_options']),
         search=sum(x['policy_can_affect'] is True for x in results['retry_options']))
-    if 'interface_summary' in results:
-        totals['interfaces_tested']=results['interface_summary']
-    from .panel_records import summarize
-    results.update(summarize(it,m,results))
     totals['evidence']=results['evidence_counts']
     totals['current_sets']=results['limit_totals']
     return totals,proof,results

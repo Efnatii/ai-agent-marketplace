@@ -88,7 +88,15 @@ def equipment(before,after):
     def group(b):
         demand=b['results'].get('input_demand',[])
         def short(t):
-            return {k:t.get(k)for k in ('demand','fits','groups','physical_demand','mechanism','verified')}
+            row={k:t.get(k)for k in ('demand','fits','groups','physical_demand','mechanism','verified')}
+            # Earlier snapshots stored signal order here. Use the individual
+            # contact forms only when the complete original evidence is present.
+            uses=t.get('uses',[])
+            if t.get('transport')=='protocol':
+                row['physical_demand']=None
+            elif uses and len(uses)==t.get('groups') and all(u.get('mechanical') for u in uses):
+                row['physical_demand']=dict(Counter(u['mechanical'] for u in uses))
+            return row
         return {r['signal']:short(r)for r in demand}
     a,b=group(before),group(after)
     return [dict(signal=k,before=a.get(k),after=b.get(k),changed=a.get(k)!=b.get(k),

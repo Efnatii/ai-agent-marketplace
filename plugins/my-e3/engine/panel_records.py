@@ -3,6 +3,47 @@ from collections import defaultdict
 from .common import digest
 
 
+def scope_of(row):
+    """Retain the calculated excess even after one point has an assigned owner."""
+    scope=row.get('scope',[])
+    return dict(assigned=len(scope)==1 and scope[0].get('assigned') is True and not row.get('decision_conflict'),
+                conflict=len(scope)>1 or bool(row.get('decision_conflict')),
+                decisions=[dict(owner=t.get('owner'),id=t.get('decision'),state=t.get('state')) for t in scope],
+                changes_limit=False,physical_approval=False)
+
+
+def load_actions(data):
+    """One action per actual failure. A scope decision never exempts a family."""
+    checks=defaultdict(list)
+    for row in data.get('limit_points',()):
+        for key in row['tests']:checks['contract_results.'+key].append(row)
+    for item in data.get('dispatch_effects',()):
+        if not item.get('base'):continue
+        for key in item.get('checks',()):
+            row=dict(point=item['index'],charge_remains=item.get('further_limiting_possible'))
+            if item.get('scope'):row.update(responsibility=scope_of(item))
+            checks['diagnosis.'+key].append(row)
+    for plan in data.get('retry_options',()):
+        items=checks.get(plan['target'])
+        if not items:continue
+        owned=[x for x in items if x.get('responsibility',{}).get('assigned')]
+        pending=[x for x in items if x.get('responsibility') and x not in owned]
+        named=owned+pending
+        if not named:continue
+        plan['load_scope']=dict(owned=sorted({x['point'] for x in owned}),pending=sorted({x['point'] for x in pending}),
+          other=sorted({x['point'] for x in items if x not in named}),
+          details=[dict(point=r['point'],**r['responsibility']) for r in named])
+        plan['policy_can_affect']=False
+        if len(owned)==len(items):
+            plan['assigned_outside']=True
+            plan['action']='Все превышения в этой проверке переданы владельцу. Сохраните ток и предел. Возврат при изменении границы или исходного режима.'
+        elif len(items)==1 and len(pending)==1:
+            plan['action']=('Подтвердите владельца этого режима. '+('Задание заряда уже нулевое. ' if pending[0].get('charge_remains') is False else '')+
+                           'Сохраните ток и предел до решения.')
+        else:
+            plan['action']+=' Зона ответственности задана отдельно для каждой точки. Переданные точки не отменяют остальные.'
+
+
 def current_sets(it,data):
     """Use the interpreter's actual selector. Never intersect display strings or minima."""
     from .panel_contracts import current
@@ -27,6 +68,11 @@ def current_sets(it,data):
         r=bank[index]
         marks.append(dict(point=index,tests=sorted(ids),common=len(ids)==len(keys),exclusive=len(ids)==1,
                           **{k:r.get(k)for k in ('family','mode','profile','area','unit','line','pole','current_a','limit_a','delta','spare')}))
+    boundary={v['index']:v for v in data.get('dispatch_effects',()) if v.get('base') and v.get('scope')}
+    for detail in marks:
+        row=boundary.get(detail['point'])
+        if row:
+            detail.update(responsibility=scope_of(row),charge_remains=row.get('further_limiting_possible'))
     for k in keys:
         k['unique']=sum(x['exclusive']and k['id']in x['tests']for x in marks)if k['matched']else None
     return dict(limit_points=marks,limit_membership=keys,limit_totals=dict(

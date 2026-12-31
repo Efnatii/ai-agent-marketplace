@@ -154,7 +154,7 @@ def load_rows(m,d):
         result.append(dict(signal=name,owner=owner,group=bank['group'],mode=join,logic=bank['kind'],
             mechanical=mechanical,sense=form.get('sense'),card=code,article=device.get('article') or form.get('article'),
             contacts=bank['contacts'],pins=bank['pins'],numbered=bank['assigned'],ports=spec.get('ports',[]),
-            targets=bank['targets'],source=bank['source'],domain=domain,feeds=feeds,load=check,
+            targets=bank['targets'],source=bank['source'],domain=domain,feeds=feeds,load=check,rating=rating,
             printed=form.get('source') or device.get('basis') or inp.get('source'),refs=device.get('refs') or inp.get('refs',[]),
             primary=bool(inp and not device.get('candidate')),capacity_ok=spec.get('fits') if inp else None))
     return result
@@ -177,10 +177,14 @@ def selection(d):
 
 
 def inspect(m,d):
-    if not d.get('bodies'):return {}
+    if not d.get('bodies') and not m.get('resources'):return {}
     loads=load_rows(m,d)
+    from .panel_contact_paths import inspect as map_paths
+    paths=map_paths(d,loads)
     receipts=consumers(m,d)
     allocated=parts(m,d)
+    from .panel_contact_options import expand
+    substitution=expand(d,allocated)
     pickup=[r for r in loads if r['mode']=='pickup']
     gaps=[r for r in loads if not r['numbered']]
     stock=m.get('resources',{})
@@ -188,8 +192,8 @@ def inspect(m,d):
         requires=r.get('require',{}),references=r['refs'],origin=r['source'],url=r.get('url'),
         verified=r.get('verified') is True,contacts=r.get('contact_sets',[]),
         contact_ratings=r.get('contact_ratings',[]))for k,r in sorted(stock.items())]
-    metrics=dict(estimated=d.get('allocation',{}).get('legacy_estimate'),
-        distinct=len({r['id'] for r in allocated}),primary=len(d['bodies'])-len(allocated),
+    metrics=dict(estimated=d.get('allocation',{}).get('legacy_estimate'),substitution=substitution,paths=paths,
+        distinct=len({r['id'] for r in allocated}),primary=len(d.get('bodies',()))-len(allocated),
         slots=sum(r['available']or 0 for r in allocated),used=sum(r['used'] for r in allocated),
         spare=sum(r['spare']or 0 for r in allocated),catalogue=sum(r['selected']for r in allocated),
         voltage_ok=sum(r['within'] is True for r in allocated),confirmed=sum(r['confirmed']for r in allocated),
@@ -198,6 +202,8 @@ def inspect(m,d):
         unnumbered=len(gaps),unassigned_arms=sum(not p.get('pins') for p in d.get('wire_contacts',())),
         unnumbered_pickups=sum(r['mode']=='pickup'for r in gaps),without_card=sum(not r['card'] for r in gaps),
         receiver_rows=sum(r['receiver']for r in receipts),loads=sum(len(r['ids'])for r in receipts),
+        inspected=sum(bool(r.get('load')) for r in loads),
+        missing_ratings=sum(r.get('load') is None or r['load']['within'] is None for r in loads),
         ratings=dict(Counter('open' if r['load']['within']is None else 'within' if r['load']['within'] else 'over'
                              for r in pickup)),resources=len(evidence),verified=sum(r['verified'] for r in evidence),
         meaning='Отдельные катушки по ID. Вспомогательные группы и оценка до назначения в число корпусов не входят.')

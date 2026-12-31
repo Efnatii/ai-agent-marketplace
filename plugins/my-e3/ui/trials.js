@@ -114,7 +114,7 @@ function trialDetail(id){
     if(e)h+=split('Именные условия',format({'Всего записей':e.records,'Снято':e.retired,'Итог по функции':e.derived,'Дополнительные привязки':e.shared,
        'Разные условия':e.distinct,'Из них совпало':e.matched,'Есть расхождение':e.failed,'Не хватает данных':e.open}));
     h+=split('Все записи модели и диагностики',format({'Совпало':z.confirmations,'Расхождения':z.failed,'Открытые вопросы':z.pending,
-       'Функции модели':z.qualified,'Стыки':z.links,'Корпуса реле':num(z.bodies),'Известная ширина, мм':num(z.known_mm)}));
+       'Функции модели':z.qualified,'Стыки':z.links,[z.records!=null?'Корпуса с катушкой':'Учётные записи']:num(z.bodies),'Известная ширина, мм':num(z.known_mm)}));
   }
   const section=(ids,caption)=>ids?.length?split(caption,ids.map(i=>div(mono(i),'evrow')).join('')):'';
   h+=section(row.recovered,'Подтверждено исправление')+section(row.new,'Новые расхождения')+

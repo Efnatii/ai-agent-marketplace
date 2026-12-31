@@ -98,6 +98,16 @@ def explain(topic,contract,observed,first,data):
     details={}
     kind=category(topic,contract)
     hint,eligible=ACTIONS[kind]
+    if contract and contract['kind']=='mount_span':
+        pack=observed.get('packing')or {}
+        bound=pack.get('fixed_banks')or {}
+        if bound.get('ruled_out'):
+            details['fixed_banks']=dict(required_mm=bound['lower_mm'],available_mm=pack['available_mm'],
+                                        deficit_mm=bound['deficit_mm'])
+            hint=('При той же разбивке контактов нижняя граница '+str(bound['lower_mm'])+
+                  ' мм. Доступно '+str(pack['available_mm'])+
+                  ' мм. Одна замена реле не поможет. Проверьте другой способ реализации или размещение.')
+            return kind,hint,None,details
     if contract and contract['kind']=='timer_input':
         from .panel_timer_screen import retry_screen
         screen=retry_screen(contract,observed,data)

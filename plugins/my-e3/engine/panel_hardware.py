@@ -192,7 +192,7 @@ def assign(m,b,model,formal,*,_settled=None,_plans=None):
                 physical.append(dict(id=uid,driver=n,source=q['title'],supply=origin,domain=rail['domain'],category=kind,group=area,article=k.get('article'),candidate=k.get('code'),
                     coil=k.get('coil'),pins=pins,assigned=len(chosen),capacity=len(k['groups'])if cat else None,ma=k.get('ma'),mm=k.get('mm'),
                     make=k.get('make'),release=k.get('release'),basis=k.get('basis','Контактный повторитель требует выбора исполнения'),refs=q['refs']))
-                physical[-1].update(allocation_key=key,**{f:k[f] for f in ('device_mm','socket','catalogue_basis',
+                physical[-1].update(allocation_key=key,groups=k.get('groups'),**{f:k[f] for f in ('device_mm','socket','catalogue_basis',
                     'minimum','maximum','winding_va','source_version','assumed_nominal','limits_scope') if f in k})
                 coils.append(dict(id=uid,driver=n,start=coil_start,back=rail['pair'][1],supply=origin,domain=rail['domain'],invert=invert,
                   target=area,ma=k.get('ma'),mm=k.get('mm'),kind=kind,matched=bool(cat),verified=bool(k.get('verified')),timed=q.get('behavior','comb') not in ('comb','threshold')))

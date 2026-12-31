@@ -246,7 +246,8 @@ def collect(model,data,checks):
             reactions[k].append(dict(id=t['id'],case=r.get('case'),passed=t['passed'],points=r.get('points',[])))
     signals=set()
     lead=[]
-    by_key={(p['interface'],p['signal']):p for p in points}
+    by_key=defaultdict(list)
+    for p in points:by_key[p['interface'],p['signal']].append(p)
     for v in data.get('interface_roles',()):
         k=v['id']
         port=model['external'][k]
@@ -266,7 +267,7 @@ def collect(model,data,checks):
         src=model['inputs'][key]
         if key not in signals and src['kind'] not in ('telemetry','external'):continue
         sides=[v for v in lead if key in v['receives']]
-        linked=[by_key[(v['id'],key)]for v in sides if (v['id'],key)in by_key]
+        linked=[p for v in sides for p in by_key.get((v['id'],key),())]
         demand=next((x for x in data.get('input_demand',()) if x['signal']==key),{})
         inputs.append(dict(signal=key,title=src['title'],kind=src['kind'],sources=[x['id']for x in sides],
             designation=src.get('source'),initial=src.get('default'),inputs_mapped=bool(sides),state=src.get('state'),
@@ -282,11 +283,28 @@ def collect(model,data,checks):
             owners[(v['sender'],v['endpoint'],v['register'])].append(v['interface']+'.'+v['signal'])
     for (sender,node,register),keys in sorted(owners.items()):
         if len(keys)>1:conflicts.append(dict(sender=sender,address=node,register=register,keys=keys))
+    clashes={k for group in conflicts for k in group['keys']}
+    duplicates={v['interface'] for bank in banks for v in bank['items'] if v['duplicate']}
+    for p in points:
+        reasons=[]
+        if p['interface']+'.'+p['signal'] in clashes:reasons.append('register_conflict')
+        if p['interface'] in duplicates:reasons.append('pair_conflict')
+        if len(profiles[p['interface']])>1:reasons.append('multiple_profiles')
+        if reasons:
+            p.update(missing=sorted(set(p['missing'])|set(reasons)),complete=False)
+    for row in lead:
+        reasons={v for p in points if p['interface']==row['id'] for v in p['missing']}
+        if row['id'] in duplicates:reasons.add('pair_conflict')
+        row['missing']=sorted(set(row['missing'])|reasons)
     stats=dict(interfaces=len(lead),scope_confirmed=sum(r['scope_confirmed']for r in lead),
         declared=sum(bool(v['profiles'])for v in lead),points=len(points),unresolved=sum(bool(p['missing'])for p in points),
         physical_approval=False,unlinked=[x['signal']for x in inputs if not x['inputs_mapped']],
         inputs=sum(v['direction']=='in'for v in lead),role_only=sum('role_only'in v['missing']for v in lead),
         buses=sum(x['kind']=='telemetry' for x in inputs),collisions=len(conflicts),
+        bus_points=sum(p['carrier']=='bus' for p in points),
+        comparable_registers=sum(len(v) for v in owners.values()),
+        shared_slots=sum(len(x['conflicts']) for x in banks),affected_interfaces=sorted(duplicates),
+        missing_pairs=sum(x['excess']for x in banks),
         events=dict(Counter(t['status'] for v in answers for t in v['events'])))
     return dict(port_profiles=lead,port_points=points,port_inputs=inputs,port_conflicts=conflicts,port_banks=banks,
                 port_answers=answers,port_counts=stats)

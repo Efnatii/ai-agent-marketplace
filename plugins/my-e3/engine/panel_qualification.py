@@ -8,7 +8,7 @@ FILES=('.pdf','.csv','.json','.txt','.md','.xlsx')
 
 def design(intent):
     # A test receipt is not a change to the tested design.
-    return digest({k:v for k,v in intent.items() if k!='witness_log'})
+    return digest({k:v for k,v in intent.items() if k not in ('witness_log','card_log')})
 
 
 def measurement(name,parent,impact,signal,build_id,result,owner,evidence,checksum,note):

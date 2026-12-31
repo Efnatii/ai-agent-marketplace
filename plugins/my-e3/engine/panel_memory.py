@@ -90,7 +90,7 @@ def check(model,cells,relays,watch,frames):
             # Keep frames within their own experiment. Equal timestamps alone
             # do not imply equal states at a mechanical transition.
             tracks.append(dict(signal=name,case=case,group=group,steps=len(steps),
-                           failed=differences,offset_ms=steps[0][2] if pulse else 0,changes=timeline))
+                           failed=differences,offset_ms=steps[0][2] if pulse else 0,changes=timeline,end_ms=steps[-1][0]))
         row=dict(signal=name,kind=cell['kind'],ms=cell['ms'],supply=cell['supply'],
                  pair=cell['pair'],start=cell['start'],reset=cell.get('stop'),trigger=cell.get('raw'),
                  output=cell['output'],coils=coils,cases=len(cases),points=checked,

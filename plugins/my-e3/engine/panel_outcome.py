@@ -24,9 +24,13 @@ def evaluate_limits(model,data):
     allocation=data.get('allocation',{})
     n=sum(x.get('gate') is not None and (x.get('kind')=='protective' or
           any(p.split('.')[-1]=='PE' for p in (x['left'],x['right'])))for x in arcs)
-    counts=dict(PE_SWITCHES=n if data['network']['devices']else None,MAX_BODIES=allocation.get('bodies'))
-    bodies=data.get('bodies',[])
-    times=[x.get('make') for x in data.get('coils',[])]
+    # The limits below are selection limits on the control actuators.
+    # A primary signal record is not a second purchased switching body.
+    coil_ids={t['id'] for t in data.get('coils',()) if t.get('id')}
+    bodies=[v for v in data.get('bodies',[]) if v.get('id') in coil_ids] if 'coils' in data else data.get('bodies',[])
+    counts=dict(PE_SWITCHES=n if data['network']['devices']else None,
+                MAX_BODIES=len(coil_ids) if 'coils' in data else allocation.get('bodies'))
+    times=[x.get('make') for x in bodies] if len(bodies)==counts['MAX_BODIES'] else []
     if times and None not in times:counts['MAX_MAKE_MS']=max(times)
     if bodies and len(bodies)==counts['MAX_BODIES'] and all(t.get('mm') for t in bodies):
         counts['MAX_WIDTH_MM']=round(sum(x['mm']for x in bodies),6)
@@ -41,7 +45,7 @@ def evaluate_limits(model,data):
             match=(val>=goal if how=='min' else val<=goal if how=='max' else isclose(val,goal,abs_tol=1e-7))
         rows.append(dict(id=key,unit=unit,rule=how,goal=goal,actual=val,passed=match,
                          source='AC_LINE.'+attribute if attribute else 'network' if key=='PE_SWITCHES'else 'bodies',
-                         scope='Согласованность расчётных условий' if attribute else 'Состав построенного варианта',
+                         scope='Согласованность расчётных условий' if attribute else 'Путь PE' if key=='PE_SWITCHES' else 'Выбранные аппараты управления с катушкой. Без запаса под компоновку.',
                          refs=line.get('refs',[]) if attribute else []))
     return rows
 
@@ -71,6 +75,11 @@ def issues(model,data,proof):
         if n:
             out.append(dict(id=key,label=label,level=level,section=place,count=n,
                             signals=sorted(set(signals)),refs=sorted(set(refs)),example=example))
+    for r in data.get('source_ledger',()):
+        conflicts=[t['field'] for t in r.get('properties',()) if t['review'] in ('conflict','disproved')]
+        if conflicts:
+            alert('rating.'+r['id'],'Характеристика не подтверждена источником','counterexample',
+                  'source_ledger',len(conflicts),refs=r.get('references',()),example=conflicts[0])
     memory=data.get('memory_scope',{})
     if memory.get('errors'):
         alert('memory_trace','Восстановленная команда или питание катушки расходится с кадром',

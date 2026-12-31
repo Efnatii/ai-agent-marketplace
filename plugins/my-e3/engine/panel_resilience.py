@@ -5,7 +5,7 @@ from .common import ensure,number,integer,string
 
 SHAPES={
  'startup_scope':(('keyed','locked','absent','operating','controlled','support','device'),
-                  ('require_start_independence',)),
+                  ('require_start_independence','permissions')),
  'store_cycle':(('bank','units','lost_units','initial','bus_intact','duration_s','recovery_s','source'),
                 ('recovery_w','power_basis')),
  'external_hold':(('minimum_s','owner'),('extra_drop_v',)),
@@ -24,6 +24,11 @@ def validate(q,m):
         profiles=[q[k]for k in ('keyed','locked','absent')]+q['operating']
         ensure(len(set(profiles))==len(profiles),'Разделите режимы начала и работы')
         ensure(not set(q['controlled'])&set(q['support']),'Разделите цепи с ключом и цепи резерва')
+        if 'permissions' in q:
+            keys=q['permissions']
+            ensure(isinstance(keys,list) and 1<=len(keys)<=64,'Нужен список сигналов разрешения')
+            for k in keys:string(k,120)
+            ensure(len(keys)==len(set(keys)),'Повтор разрешения')
         if 'require_start_independence'in q:
             ensure(type(q['require_start_independence'])is bool,'Явно укажите условие независимости')
         return
@@ -154,10 +159,16 @@ def startup(q,data):
     same=bool(on and off and all(on.get(k)==off.get(k)for k in ('grid','mode','stored')))
     on_commands=on.get('commands',{})
     off_commands=off.get('commands',{})
-    changed=sorted(k for k,v in on_commands.items() if k.endswith('_AUTHORIZE') and v is True and off_commands.get(k) is False)
+    # The compact legacy profile had one field named manual. Multi-key
+    # profiles use explicit permissions or the exported *_AUTHORIZE fields.
+    keys=set(q.get('permissions',()))
+    if not keys:
+        keys={k for k in on_commands if k.endswith('_AUTHORIZE')}
+        if set(on_commands)==set(off_commands)=={'manual'}:keys={'manual'}
+    changed=sorted(k for k in keys if on_commands.get(k) is True and off_commands.get(k) is False)
     other=sorted(k for k in set(on_commands)|set(off_commands) if k not in changed and (
                  k not in on_commands or k not in off_commands or on_commands[k]!=off_commands[k]))
-    same=same and not other
+    same=same and not other and (not q.get('permissions') or set(changed)==keys)
     if not same or not changed:missing.append(dict(reason='Нет пары с одинаковой сетью и изменённым разрешением',other=other))
     # Compare only the two actual states. A different power-source architecture
     # requires a separate formal declaration and another network calculation.

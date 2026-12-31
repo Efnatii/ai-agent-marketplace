@@ -99,6 +99,26 @@ def decorate(model,data,graph,signals,summary):
     claims=_commands(data)
     links={r['signal']:r for r in signals}
     issues,samples=_direct_evidence(data,links)
+    for row in data.get('input_demand',()):
+        name=row['signal']
+        origin=source.get(name,{})
+        row['origin']=origin
+        row['modules']=links.get(name,{}).get('owners',[])
+        tasks=[]
+        if not origin.get('connected'):tasks.append('identify')
+        if row.get('transport')=='protocol':tasks.append('decoder')
+        else:
+            if row.get('fits') is None:tasks.append('capacity')
+            if row.get('fits') is False:tasks.append('add_groups')
+            if any(not q.get('assigned') for q in row.get('uses',())):tasks.append('pins')
+        if row.get('ports'):tasks.append('external')
+        if not row.get('verified'):tasks.append('source')
+        row['needs_review']=tasks
+    for bank in data.get('contact_ledger',()):
+        if not bank.get('primary'):continue
+        sig=bank['signal']
+        bank['origin']=source.get(sig,{})
+        bank['modules']=links.get(sig,{}).get('owners',[])
     for r in signals:
         signal=r['signal']
         r.update(origin=source.get(signal),command_paths=claims[signal],outlets=ports[signal],

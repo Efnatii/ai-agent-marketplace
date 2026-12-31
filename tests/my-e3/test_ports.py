@@ -54,6 +54,14 @@ class PanelPorts(unittest.TestCase):
         self.assertEqual(ports.bank(q)[1]['conflicts'],{'1':['A','B']})
         q['size']=1
         self.assertEqual(ports.bank(q)[1]['excess'],1)
+        passed,report=ports.bank(q)
+        d=ports.collect(self.model,self.data,[dict(kind='pair_bank',result=report,
+                   id='P',ref='R1',use='diagnostic',passed=passed,retired=False)])
+        self.assertEqual(d['port_counts']['shared_slots'],1)
+        self.assertEqual(d['port_counts']['missing_pairs'],1)
+        self.assertEqual(d['port_counts']['collisions'],0)
+        self.assertEqual(d['port_counts']['affected_interfaces'],['A','B'])
+        self.assertEqual([x['id']for x in d['port_profiles'] if 'pair_conflict'in x['missing']],['A','B'])
         self.assertFalse(ports.bank(q)[1]['physical_approval'])
         q['members'][-1]=dict(interface='B',same_as='A')
         self.invalid(q)
@@ -90,6 +98,9 @@ class PanelPorts(unittest.TestCase):
         records=ports.collect(self.model,self.data,[
             dict(kind='port_profile',result=r,id='Q',ref='R1',use='diagnostic',passed=False,retired=False)])
         self.assertEqual(records['port_counts']['collisions'],1)
+        self.assertEqual(records['port_counts']['comparable_registers'],2)
+        self.assertTrue(all('register_conflict'in x['missing'] and not x['complete'] for x in records['port_points']))
+        self.assertFalse(any('register_conflict'in x['missing'] for x in r['points']))
         self.assertEqual(records['port_conflicts'][0]['keys'],['BUS.QUALITY','BUS.VALUE'])
 
     def test_response_edge_after_request(self):

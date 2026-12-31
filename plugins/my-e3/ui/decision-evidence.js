@@ -70,7 +70,9 @@ const decisionEvidence=(()=>{
       if(mem.cells!=null)rows.push(tr([icon('memory','Память'),num(mem.cells),sub('Ячейки'),
           sub('По наблюдениям'),num(mem.observed_bits),pill(mem.complete?'Нужна проверка':'Неполная оценка','alert')],'jump','memory|lifecycle'));
       const prices=p.case_cost==null?pill('Нет сопоставимой суммы','alert'):num(p.case_cost,2)+' '+esc(p.currency);
-      rows.push(tr([icon('relay','Управление'),num(p.cases),sub('Корпуса'),sub('С ценой'),num(p.known_prices),prices],'jump','decision|allocation'));
+      rows.push(tr([icon('relay','Управление'),num(p.cases),sub(p.case_basis==='coil_id'?'С катушкой':'Записи'),sub('С ценой'),num(p.known_prices),prices],'jump','decision|allocation'));
+      if(p.source_records!=null)rows.push(tr([icon('relay','Учётная запись'),num(p.source_records),sub('Всего'),sub('Источники'),num(p.primary_records),sub('Отдельно от катушек')],'jump','parts|matched'));
+      if(p.installed_groups!=null)rows.push(tr([icon('relay','Группы'),num(p.contact_groups+(p.buffer_groups||0)),sub('Включая выходы таймеров'),sub('На катушках'),num(p.installed_groups),sub('Плеч в схеме · '+num(p.installed_contacts))],'jump','ownership|feed'));
       const details=table(['Условие','Количество','Объект','Отклонение или граница','Значение','Вывод'],rows);
       setbar(modeBar()+spacer+sub('Разрешено и в пределах · '+num(phases.both)+' из '+num(phases.total)));
       return sheet(details+table(['Цепь','Домен','Катушек','Известно, мА','Неизвестны, шт.'],(p.nominal_coils_ma||[]).map(r=>
@@ -79,7 +81,7 @@ const decisionEvidence=(()=>{
     }
   }
   function variants(rows,s){
-    return sheet(page(rows,['Вариант','Аппараты','Вхождений снято','Контакты','Групп свободно','Корпуса','Общие отказы','Цель','Потери'],v=>{
+    return sheet(page(rows,['Вариант','Аппараты','Вхождений снято','Плечи','Групп свободно',rows.some(v=>v.metrics?.physical?.case_basis!=='coil_id')?'Записи':'Корпуса','Общие отказы','Цель','Потери'],v=>{
       const p=v.metrics.physical;
       const loss=Object.values(v.lost||{}).reduce((a,r)=>a+r.length,0);
       return tr([readings.signed(v.id==='BASE'?'base':'diff',mono(v.id)),
@@ -93,7 +95,7 @@ const decisionEvidence=(()=>{
     const p=row.metrics?.physical;if(!p)return '';
     const q=row.physical_delta||{};
     const delta=n=>n==null?'—':(n>0?'+':'')+String(n);
-    return split('Отличия от основы',format({'Контакты':delta(q.installed_contacts),'Корпуса':delta(q.cases),
+    return split('Отличия от основы',format({'Плечи':delta(q.installed_contacts),[p.case_basis==='coil_id'?'Корпуса':'Записи']:delta(q.cases),
            'Свободные группы':delta(q.spare),'Аппараты с несколькими выходами':delta(q.common_owners),
            'Опыты с общим отказом':delta(q.observed_faults),'Цена корпусов':p.case_cost==null?'Неполные данные':p.case_cost+' '+p.currency}))+
            split('Токи катушек',table(['Цепь','Сумма, мА','Не измерено, шт.'],p.nominal_coils_ma.map(t=>

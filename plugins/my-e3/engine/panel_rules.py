@@ -330,6 +330,9 @@ def join(it, *, draft=False):
                     combined='('+q['required']+') & ('+gate+')' if q.get('required') else gate
                     F.parse(combined)
                     q=dict(q,required=combined)
+                if kind=='resources' and q.get('verified'):
+                    # Preserve a legacy self-description in the source only.
+                    q=dict(q,verified=False,declared_verified=True)
                 sink[n]=q
                 owners.setdefault(kind+'.'+n,[]).append(code)
     ensure(not set(d['logic']).intersection(d['inputs']),'Функция не может быть своим входом')

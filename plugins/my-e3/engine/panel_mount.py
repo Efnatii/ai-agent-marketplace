@@ -30,6 +30,12 @@ def validate(q):
         rails=q['rails_mm']
         ensure(type(rails)is list and 0<len(rails)<=96 and all(units(x)>0 for x in rails),
                'Передайте полную длину ряда. Отдельно укажите занятые участки')
+    if 'rail_labels' in q:
+        labels=q['rail_labels']
+        ensure(type(labels)is list and labels and len(labels)==len(q.get('rails_mm',[])),
+               'Для каждой длины укажите обозначение ряда')
+        for label in labels:string(label,96)
+        ensure(len(set(x.strip().casefold() for x in labels))==len(labels),'Дублируется обозначение ряда')
     if 'rails_source' in q:
         string(q['rails_source'],640)
         ensure('rails_mm'in q,'Источник без размеров реек')
@@ -69,6 +75,28 @@ def intervals(q):
             if a>start:free.append((number,start,a))
             start=b
     return free
+
+
+def envelope(q,fragments,widths):
+    """Report available positions even when no placement is possible."""
+    labels=q.get('rail_labels')
+    rows=[]
+    for i,mm in enumerate(q.get('rails_mm',[]),1):
+        spans=[(a,b)for row,a,b in fragments if row==i]
+        free=sum(b-a for a,b in spans)
+        rows.append(dict(row=i,label=labels[i-1] if labels else str(i),gross_mm=mm,
+                     available_mm=free/1000,blocked_mm=(units(mm)-free)/1000,
+                     free=[dict(from_mm=a/1000,to_mm=b/1000)for a,b in spans]))
+    space=sum(b-a for _,a,b in fragments)
+    gross=sum(units(x)for x in q['rails_mm'])
+    # At most one first part with no gap per contiguous free interval.
+    # This bound may be optimistic if some intervals are too short.
+    gaps=max(0,sum(widths.values())-len(fragments))*units(q.get('gap_mm',0))
+    need=sum(w*n for w,n in widths.items())+gaps
+    return dict(rails=rows,gross_mm=gross/1000,blocked_mm=(gross-space)/1000,
+                available_mm=space/1000,gap_lower_mm=gaps/1000,need_lower_mm=need/1000,
+                shortage_lower_mm=max(0,need-space)/1000,
+                longest_free_mm=max((b-a for _,a,b in fragments),default=0)/1000)
 
 
 def packing(widths,rails,gap):
@@ -168,7 +196,7 @@ def read(q,data):
         arrangement=packing(widths,[hi-lo for _,lo,hi in fragments],units(q.get('gap_mm',0)))
         for row,(parent,lo,hi) in zip(arrangement['rows'],fragments):
             row.update(rail=parent,from_mm=lo/1000,to_mm=hi/1000)
-        arrangement.update(free_segments=len(fragments),available_mm=sum(hi-lo for _,lo,hi in fragments)/1000,
+        arrangement.update(free_segments=len(fragments),**envelope(q,fragments,widths),
                  source=q.get('rails_source'),fit_scope='provided' if q.get('rails_source') else 'example',
                  only_known=bool(unknown),construction_approval=False)
     result=dict(assigned=len(keys),known=known_count,without_body=len(set(bodies)-keys),

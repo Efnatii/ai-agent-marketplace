@@ -216,7 +216,7 @@ def browse(key,args):
         return page(b,rows,args,units='ms',bounds=[q for q in data.get('command_limits',[])if not o or q['signal']==o],mode=mode)
     if key=='system':
         which=args.get('mode','normal')
-        ensure('ref'not in args or which in ('comparisons','source_ports'),'Для отбора по основанию выберите comparisons или source_ports')
+        ensure('ref'not in args or which in ('comparisons','source_ports','mount'),'Фильтр ref применяется к comparisons, source_ports и mount')
         ensure('view'not in args or which=='requests','Фильтр view применяется только к requests')
         stage=dict(normal='states',gap='timing_couplings',transfer='bench',dc='coil_power',starts='sources',
                 faults='failure_cases',truth='local',diagnosis='findings',analog='measurements',
@@ -245,6 +245,9 @@ def browse(key,args):
                 bonds='bond_evidence',voltages='voltage_duties',field_data='field_records',
                 adjacent='adjacent_protections',bands='time_bands',ct='ct_circuits',pair_limits='pair_limits')[which]
         rows=data.get(stage,[])
+        if which=='mount':
+            if args.get('ref'):rows=[r for r in rows if r.get('id')==args['ref']]
+            return page(b,rows,args,section=stage,available=stage in data,construction_approval=False)
         if which in ('comparisons','source_ports'):
             if args.get('ref'):
                 rows=[r for r in rows if args['ref']in ([r['id']] if which=='source_ports' else r['refs'])]

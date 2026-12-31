@@ -26,7 +26,9 @@ def main():
     cli.add_argument('--build',type=int)
     cli.add_argument('--sha256')
     cli.add_argument('--outcome',choices=['observed','disproved','inconclusive'])
-    cli.add_argument('--action', choices=['accept','reject','confirm','witness'])
+    cli.add_argument('--field',help='Полный ключ характеристики в карточке')
+    cli.add_argument('--locator',help='Страница и строка таблицы в источнике')
+    cli.add_argument('--action', choices=['accept','reject','confirm','witness','card'])
     cli.add_argument('--revision', type=int)
     cli.add_argument('--owner')
     cli.add_argument('--evidence')
@@ -42,6 +44,21 @@ def main():
         print(json.dumps(report,ensure_ascii=False,indent=2))
         return
     _, tag, item, _, impact = state(args.name)
+    if args.action=='card':
+        from engine.panel_ratings import review,properties
+        ensure(args.record and args.field and args.locator and args.evidence and args.sha256 and args.revision==tag['revision'],
+               'Укажите карточку, поле, страницу, файл, SHA-256 и редакцию.')
+        ensure(sys.stdin.isatty() and sys.stdout.isatty(),'Нужна интерактивная консоль владельца')
+        card=[c for m in item.get('modules',()) for c in m.get('resources',()) if c['id']==args.record]
+        ensure(len(card)==1,'Неизвестная карточка')
+        fields=[v for k,v,_,_ in properties(card[0]) if k==args.field]
+        ensure(len(fields)==1,'Неизвестное поле')
+        print(json.dumps(dict(article=card[0].get('article'),field=args.field,value=fields[0],outcome=args.outcome,
+                              file=args.evidence,locator=args.locator),ensure_ascii=True))
+        ensure(input('Введите ключ поля повторно: ')==args.field,'Ввод отменён')
+        print(json.dumps(review(args.name,args.revision,impact,args.record,args.field,args.outcome,
+                                args.owner,args.locator,args.evidence,args.sha256,args.note),ensure_ascii=False))
+        return
     if args.action=='witness':
         from engine.panel_qualification import measurement
         ensure(args.record and args.build and args.sha256 and args.evidence and args.revision==tag['revision'],

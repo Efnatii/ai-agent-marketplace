@@ -49,7 +49,9 @@ def attach(pack,plans):
             pins=[],assigned=1,capacity=1,make=stage['make_ms'],release=stage['open_ms'],refs=cell['refs']))
         pack['coils'].append(dict(**common,start=pos,back=sink,kind='timer_buffer',target='output',
             invert=False,matched=True,verified=False,timed=True))
-        for k in ('bodies','catalogue','repeaters'):pack['allocation'][k]+=1
+        a=pack['allocation']
+        for k in ('bodies','catalogue','repeaters'):a[k]+=1
+        a['unconfirmed']=a.get('unconfirmed',0)+1
         ledger=next((c for c in pack['coil_power'] if c['source']==supply),None)
         if ledger is None:
             ledger=dict(source=supply,domain='DC24',volt=24,bodies=0,known=0,ma=0,unknown=0,ready=True,

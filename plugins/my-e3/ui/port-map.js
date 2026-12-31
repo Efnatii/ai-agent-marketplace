@@ -16,6 +16,7 @@ const portMap=(()=>{
  const flags={origin:'Источник',address:'Адрес',watchdog_ms:'Время ожидания',normal:'Норма',
    register:'Регистр',quality:'Достоверность',on_stale:'Потеря связи',on_break:'Обрыв',
    value:'Измеренное значение',numeric_transmission:'Передача числа',source:'Откуда поступает',
+   register_conflict:'Повтор регистра',pair_conflict:'Повтор пары',multiple_profiles:'Несколько описаний',
    conversion:'Преобразователь',profile:'Нет описания',mapping_review:'Проверка преобразования'};
  const stateName={unknown:'Не определено',hold:'Последнее',zero:'Задание 0',high:'1',low:'0',invalid:'Недостоверно'};
  const fact=x=>stateName[x]||'—';
@@ -62,7 +63,9 @@ const portMap=(()=>{
    }
    setbar(bar+spacer+inp('Сигнал, аппарат, опыт'));
    const show=(r,cells)=>tr(cells,'portTrace',k+'|'+r._index);
-   if(k==='points')return sheet(stats([['Описано направлений',summary.declared],['Величин',summary.points],['Требуют уточнения',summary.unresolved],['Повторов адреса',summary.collisions]])+
+   if(k==='points')return sheet(stats([['Описано направлений',summary.declared],['Величин',summary.points],['Требуют уточнения',summary.unresolved],['Адрес и регистр',summary.bus_points!=null?summary.comparable_registers+' / '+summary.bus_points:'—'],
+      ['Повторов регистра',summary.comparable_registers||summary.collisions?summary.collisions:'—'],
+      ['Повторов пары',summary.shared_slots??'—']])+
      page(view,['Сигнал','Функция','Источник','Получатель','Величина','Адрес','Регистр','Не хватает'],r=>
        show(r,[mark(({bus:'link',measurement:'analog',transit:'through',loop:'open'})[r.carrier]||'out',mono(r.signal)),
          str(role[r.role]),str(r.sender),str(r.receiver),str(r.meaning)+(r.unit?' '+sub(r.unit):''),mono(r.endpoint),mono(r.register),lab(r.missing)])),

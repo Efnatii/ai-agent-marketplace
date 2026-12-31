@@ -78,7 +78,7 @@ add('tree','Варианты, оценки и причины отказа. Дл�
     'scope':enum('all','selected','pass','fail','in_scope','skipped','open'),'output':STR},['name'])
 add('evidence','Проследить одно основание до решения, выхода, схемы и результата. Учитывает замену и отмену.',
     {**CIRCUIT,**PAGE,'req_id':STR},['name','req_id'])
-add('timing','Уставки и интервалы. В щите starts — пуск и пауза, triggers — наблюдения, ports — риски интерфейса, sets — подбор, memory — цепи памяти, episodes — события катушек. candidates — исполнения, ownership — порядок выдачи, replies — команды и ответы, deviations — расхождения по допускам, restore — готовность, lifecycle — память, decisions — применение поправок, strokes — длительность команды и ход привода, missed — соседи пропущенной контрольной точки. key фильтрует сценарий либо ID.',
+add('timing','Уставки и интервалы. В щите starts — пуск и пауза, triggers — наблюдения, ports — риски интерфейса, sets — подбор, memory — цепи памяти, episodes — события катушек. candidates — исполнения, ownership — порядок выдачи, replies — команды и ответы, deviations — расхождения по допускам, restore — готовность, lifecycle — память, motion — срабатывание и удержание катушек, decisions — применение поправок, strokes — длительность команды и ход привода, missed — соседи пропущенной контрольной точки. key фильтрует сценарий либо ID.',
     {**CIRCUIT,**PAGE,'output':STR,'key':STR,'mode':enum('normal','gap','stop','tie','fit','guards','edges','starts','ports','sets','triggers','bounds','memory','episodes','candidates','ownership','replies','deviations','restore','lifecycle','motion','decisions','strokes','missed')},['name'])
 add('system','Открыть общие матрицы, таблицу истинности, момент пуска, отказы или параметры питания. '
     'electrical_observations связывает одну строку расчёта с её проверками. '
@@ -87,6 +87,7 @@ add('system','Открыть общие матрицы, таблицу исти�
     'peaks — одновременные нагрузки, contributions — состав, reserves — запас энергии, survival — общие разрывы, continuity — повторное отключение. '
     'coordination — аппараты и пути защиты, thermal — сечение и интеграл, meters — цепи ТТ, bonds — PE, voltages — режимы, field_data — внешние показания. '
     'relief — эффект ограничения заряда по линиям, families — отдельные составы, exchange — квитанция получателя. '
+    'mount — доступная длина по рядам и основаниям, ref задаёт расчёт. '
     'comparisons — проверка допущений по цитатам, source_ports — связи строк со смежными системами. Можно отобрать по ref. '
     'requests — команда и нагрузка. В view выберите working, failed или missing для рабочего состава. '
     'Для dc без index выдать границы, c index измерения строки. Индексы с нуля.',{**CIRCUIT,**PAGE,

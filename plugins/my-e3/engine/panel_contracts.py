@@ -37,7 +37,7 @@ SHAPES={
     'open_feeder':(('service',),('allowed_poles',)),
     'inlet_breaker':(('service','amount'),()),
     'sections':(('amount',),()),
-    'mount_span':((),('rails_mm','gap_mm','bases','occupied','hardware','rails_source')),
+    'mount_span':((),('rails_mm','gap_mm','bases','occupied','hardware','rails_source','rail_labels')),
     'feed_load':(('signal',),()),
     'input_terminals':(('signal',),()),
     'common_source':(('drive','outputs','case','at_ms','at_check_ms','must','fault'),('until_ms','watch','responses')),
@@ -362,7 +362,10 @@ def measure(q,model,data):
         return feed(q,data)
     if kind=='mount_span':
         from .panel_mount import read
-        return read(q,data)
+        from .panel_rail_bound import enrich
+        ok,report=read(q,data)
+        enrich(q,data,model,report)
+        return ok,report
     if kind in ('event_order','pulse_order'):
         from .panel_order import observe
         return observe(q,model,data)

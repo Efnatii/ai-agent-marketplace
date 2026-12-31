@@ -563,6 +563,9 @@ async function joinDetail(i){
   split('Наблюдения по уровням',table(['Вход ∖ выход','0','1'],[tr(['0',num(x.observed[0]),num(x.observed[1])]),tr(['1',num(x.observed[2]),num(x.observed[3])])]))+
   (!proof?split('Остальные входы',linksFor(x.context)):'')+raw(x,'Условия и свидетельство'))
 }
+const inputTask={identify:'Установить источник',decoder:'Подтвердить декодер',capacity:'Сверить состав групп',
+   add_groups:'Устранить дефицит',pins:'Назначить выводы',external:'Сверить с внешней системой',source:'Сверить исполнение'};
+const sourceName=v=>[v.origin?.station,v.mechanism,v.origin?.sensing,v.origin?.article,v.origin?.feed,...(v.ports||[])].filter(Boolean).join(' · ')||'—';
 function failureBoard(){
  const p=sel.ownership,report=D.failure_coverage||{},list=D.failure_cases||[],all=D.shared_owners||[],byPart=dict(list,'part');
  const bar=modeBar();
@@ -575,7 +578,11 @@ function failureBoard(){
  if(p==='inputs'){
   const inputs=D.input_demand||[];
   return sheet(stats([['Входов',inputs.length],['Нужно более одной группы',inputs.filter(q=>q.groups>1).length],['Неизвестная ёмкость',inputs.filter(q=>q.fits==null).length]])+
-   page(inputs.filter(x=>match(x)),['Вход','Назначение','Нужны группы','З','Р','Перекл.','Достаточно'],x=>tr([readings.signal(x.signal),str(x.title),...(x.transport==='protocol'?[readings.signed('link',str('Данные')),sub('—'),sub('—'),sub('—'),x.verified?test(x.fits):pill('Проверить','alert')]:[val(x.groups),val(x.demand.no||0),val(x.demand.nc||0),val(x.demand.changeover??x.demand.co??0),test(x.fits)])],'capacity',x.signal)),'Одна перекидная группа имеет общий вывод. Её плечи нельзя назначить двум независимым цепям.')
+   page(inputs.filter(x=>match(x)),['Вход','Назначение','Источник','Аппарат','По сигналу','Всего','Достаточно','Проверить'],x=>
+      tr([readings.signal(x.signal),str(x.title),mono(sourceName(x)),x.transport==='protocol'?readings.signed('link',str('Данные')):str(capText(x.physical_demand||x.demand)),
+        str(capText(x.demand)),val(x.groups),x.transport==='protocol'&&!x.verified?pill('Проверить','alert'):test(x.fits),
+        sub(inputTask[x.needs_review?.[0]]||'—')],'capacity',x.signal)),
+    'Контакт на аппарате показан в исходном положении. При единице на отпущенной кнопке нормально замкнутый контакт проводит.')
  }
  const items=all.filter(x=>(p==='common'||byPart[x.part]?.lost)&&match([x.part,x.outputs,x.signal,byPart[x.part]?.case]));
  sheet(stats([['Общих аппаратов',report.common],['Опытов',report.simulated],['С потерями',report.with_loss],['Без опыта',report.remaining],
@@ -685,9 +692,17 @@ function evidenceAction(t,k){
   case 'faultInfo':faultInfo(k);break;
   case 'capacity':{
    const v=D.input_demand.find(q=>q.signal===k);
-    side(k,heading(v.title,3)+format({'Требуется групп':v.groups,'Достаточность':v.fits==null?'Не проверена':v.fits?'Хватает в модели':'Не хватает',
-         'Исполнение':v.verified?'Подтверждено по источнику':v.inferred?'Выбрано по роли · проверить':'Требует подтверждения','Карточка':v.mechanism||'—'})+
-        rows('Назначения',v.uses,q=>div(mono(q.owner)+' · '+esc(q.kind)+'<br>'+linksFor(q.targets),'evrow'))+references(v.refs)+raw(v,'Все группы'));break}
+    side(k,heading(v.title,3)+format({'За вход отвечает':(v.modules||[]).join(' · ')||'—','Источник':sourceName(v),
+         'Действие при единице':v.signal_one==='released'?'Отпущен':v.signal_one==='actuated'?'Сработал':'—',
+         'Нужно на аппарате':v.transport==='protocol'?'Канал данных':capText(v.physical_demand||v.demand),
+         'Доступно на аппарате':capText(v.factory_capacity||v.available),'По сигналу':capText(v.demand),
+         'Достаточность':v.fits==null?'Не проверена':v.fits?'Хватает в модели':'Не хватает',
+         'Исполнение':v.verified?'Сверить основание':v.inferred?'Выбрано по роли · проверить':'Требует подтверждения',
+         'Сверка':(v.needs_review||[]).map(t=>inputTask[t]).join(' · ')||'—'})+
+        rows('Назначения',v.uses,q=>div(mono(q.owner)+' · '+esc(contactType(q.mechanical||q.kind))+' · '+
+         esc(q.assigned?q.pins.map(p=>p.join('–')).join(' / '):'выводы не заданы')+
+         (q.contacts?.length?'<br>'+q.contacts.map(c=>mono(c)).join(' · '):'')+
+         '<br>'+linksFor(q.targets),'evrow'))+references(v.refs)+raw(v,'Все группы'));break}
   case 'function':if(!fn[k]||!D.circuits||!D.frames||!D.wire_contacts){showFunction(k);break}return false;
   default:return false
  }

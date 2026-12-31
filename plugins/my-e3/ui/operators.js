@@ -14,6 +14,26 @@ function mountSummary(r){
     (r.unused?.length?note('Нет такого исполнения · '+r.unused.join(' · '),true):'')+
     (r.packing?note(r.packing.reason,r.packing.fit!==true):'')+note(r.scope)
 }
+function railSelection(c){
+ if(!c)return '';
+ return heading('Замена реле при прежних связях',3)+
+   stats([['Раздельных цепей',c.banks],['Нижняя граница, мм',num(c.lower_mm,3)],
+     ['Дефицит от, мм',num(c.deficit_mm,3)],['Без размера',c.unknown_codes.length],
+     ['Без подбора',c.uncovered.length]])+
+   (c.ruled_out?note('Одной замены реле недостаточно. Проверьте другой способ реализации или размещение.',true):'')+
+   table(['Питание','Цепей','Групп','От, мм'],c.by_supply.map(x=>tr([mono(x.supply),val(x.banks),val(x.groups),val(x.lower_mm,3)])))+
+   note(c.scope);
+}
+function railBudget(p){
+ if(!p?.rails?.length)return '';
+ return stats([['Ряды, мм',num(p.gross_mm,3)],['Занято, мм',num(p.blocked_mm,3)],
+     ['Доступно, мм',num(p.available_mm,3)],['Зазоры от, мм',num(p.gap_lower_mm,3)],
+     ['Требуется от, мм',num(p.need_lower_mm,3)],['Дефицит от, мм',num(p.shortage_lower_mm,3)]])+
+     table(['Ряд','Полная длина, мм','Занято, мм','Доступно, мм','Свободные участки, мм'],
+        p.rails.map(a=>tr([readings.signed('mounting',mono(a.label),'Монтажный ряд'),
+           val(a.gross_mm,3),val(a.blocked_mm,3),val(a.available_mm,3),
+           mono(a.free.map(x=>num(x.from_mm,3)+' – '+num(x.to_mm,3)).join(' · ')||'—')])));
+}
 function mountingBoard(bar){
  const all=D.mountings||[],r=all.find(t=>t.id===opts.mount)||all[0];
  if(!r){setbar(bar);return sheet(note('Нет назначений аппаратов.'))}
@@ -34,8 +54,9 @@ function mountingBoard(bar){
     (r.excluded_segments?.length?table(['Ряд','От, мм','До, мм','Занято','Основание'],r.excluded_segments.map(x=>tr([val(x.row),val(x.from_mm),val(x.to_mm),str(x.reason),str(x.source)]))):'')+
     (r.packing?note([r.packing.reason,r.packing.only_known?'Часть размеров отсутствует':'',
         r.packing.fit_scope==='example'?'Условные длины рядов':r.packing.source,r.gap_mm!=null?'Зазор '+mountMM(r.gap_mm):'Зазор не задан'].filter(Boolean).join(' · '),r.packing.fit!==true||!r.dimensions_complete||r.packing.fit_scope==='example'):'')+
+    railSelection(r.packing?.fixed_banks)+railBudget(r.packing)+
     (assignment.length?table(['Ряд','Участок, мм','Доступно, мм','Занято, мм','Осталось, мм','Количество × ширина, мм'],
-      assignment.map(a=>tr([readings.signed('mounting',val(a.rail??a.row),'Монтажный ряд'),mono(a.from_mm==null?'—':num(a.from_mm,3)+' – '+num(a.to_mm,3)),val(a.limit_mm,3),val(a.used_mm,3),val(a.free_mm,3),
+      assignment.map(a=>tr([readings.signed('mounting',mono(r.packing.rails?.[(a.rail??a.row)-1]?.label??(a.rail??a.row)),'Монтажный ряд'),mono(a.from_mm==null?'—':num(a.from_mm,3)+' – '+num(a.to_mm,3)),val(a.limit_mm,3),val(a.used_mm,3),val(a.free_mm,3),
         mono(a.pieces.map(x=>x.count+' × '+num(x.mm,3)).join(' · ')||'—')]))):'')+
     note(r.scope),'Нажмите на исполнение для сверки корпусов. Учтены только известные размеры.')
 }
@@ -70,8 +91,8 @@ function operatorBoard(kind,bar){
  const first=x.family==='3SU1',head=kit.bom[0],count=slots.length,h=76,blockW=298,
    w=1114,y0=173,hh=y0+h*count+58,lim=(s,n=23)=>String(s||'').length<=n?s:String(s).slice(0,n-1)+'…';
  let body=txt(22,32,id,'zone','start')+txt(22,59,lim(x.title,36),'title','start')+
-  txt(393,32,'НА УСТРОЙСТВЕ','caption','start')+txt(393,58,capText(x.demand),'tech','start')+
-  txt(633,32,'ПОДОБРАНО','caption','start')+txt(633,58,capText(x.available),'tech','start')+
+  txt(393,32,'НА УСТРОЙСТВЕ','caption','start')+txt(393,58,capText(x.physical_demand||x.demand),'tech','start')+
+  txt(633,32,'ПОДОБРАНО','caption','start')+txt(633,58,capText(x.factory_capacity||x.available),'tech','start')+
   txt(w-22,32,'ОТБОР','caption','end')+txt(w-22,58,num(sel.feasible)+' из '+num(sel.considered),'title','end')+
   ln(21,82,w-21,82,'thin')+txt(22,116,first?'ГОЛОВКА И ДЕРЖАТЕЛЬ':'УСТРОЙСТВО','zone','start')+
   txt(327,116,first?'БЛОКИ':'ГРУППЫ','zone','start')+txt(641,116,'КОНТАКТ','zone','start')+
@@ -88,7 +109,7 @@ function operatorBoard(kind,bar){
     txt(344,center+16,lim(g.article||kit.code,30),'tech','start'),id,g.article);
   g.positions.forEach(num=>{
    const z=slots.find(v=>v.number===num),use=x.actual.find(v=>v.group===num),pickup=use?.assignment==='pickup',
-      marks=z.pins?.filter(Boolean),kind=z.kind,type=contactType(kind),key='contact_'+kind,
+      marks=(z.factory_pins||z.pins)?.filter(Boolean),kind=z.factory_kind||z.kind,type=contactType(kind),key='contact_'+kind,
       name=pickup?'Повторитель':use?.targets?.join(' · ')||'Свободен',
       secondary=pickup?(use.feeds?.length||0)+' кат.  ·  '+(use.source||''):use?.source||'',
       sign=kind==='co'?schemaInk.changeover(727,y+5,3.2,false,true,false):
@@ -119,7 +140,7 @@ function operatorDetail(id){
  const first=x.family==='3SU1',items=x.actual||[],pos=x.slots||[];
  let data=heading(x.title,3)+format({'Серия':first?'SIRIUS ACT 3SU1':'Карточки проекта',
    'Вариант':kit?.code||'—','Допустимо':pctx(p.feasible||0,p.considered||0),
-   'Использование сигнала':capText(p.need),'На устройстве':capText(x.demand),'В комплекте':capText(x.available),
+   'Использование сигнала':capText(p.need),'На устройстве':capText(x.physical_demand||x.demand),'В комплекте':capText(x.factory_capacity||x.available),
    'Свободно':pos.length-items.length,'Сборка':x.matched?'Состав подобран':'Нет подходящего комплекта'})+
    note(kit?.scope||x.reason,true);
  if(items.some(u=>u.feeds?.length))data+=btn('Как распределён сигнал','chooseCascade',id);
@@ -152,17 +173,17 @@ function operatorCascade(bar){
  const w=1280,stride=44,border=18;let y=164;
  const line=(a,b,c,d)=>ln(a,b,c,d,'control');
  let s=txt(22,32,x.signal,'zone','start')+txt(22,60,short(x.title,38),'title','start')+
-    txt(423,36,'ГРУППЫ ВХОДА','caption','start')+txt(423,58,capText(x.demand),'tech','start')+
+    txt(423,36,'ГРУППЫ ВХОДА','caption','start')+txt(423,58,capText(x.physical_demand||x.demand),'tech','start')+
     txt(653,36,'НАПРЯМУЮ','caption','start')+txt(653,58,direct+' гр.','tech','start')+
     txt(839,36,'ЧЕРЕЗ КАТУШКИ','caption','start')+txt(839,58,feeds.length+' кат. · '+[...targets.values()].flat().length+' гр.','tech','start')+
     txt(w-border,48,x.verified?'Вход подтверждён':'Проверить вход',x.verified?'g':'warn','end')+
     ln(border,83,w-border,83,'thin');
  for(const [x0,title]of [[23,'ПЕРВИЧНЫЙ КОНТАКТ'],[371,'ПОВТОРИТЕЛЬ'],[738,'ГРУППА'],[953,'ПОЛУЧАТЕЛЬ']])s+=txt(x0,112,title,'zone','start');
  const mark=(v,x,y)=>{
-  const key='contact_'+v.kind,marks=v.assigned?uniq(v.pins.flat().filter(Boolean)).join(' / '):'—';
-  const ugo=v.kind==='co'?schemaInk.changeover(x+64,y,2.5,false,true,false):
-    ['no','nc'].includes(v.kind)?glyph(v.kind==='no'?'g755_no':'g755_nc',x+64,y-5,2.7):syms[key]?glyph(key,x+64,y-6,2.4):'';
-  return txt(x,y-4,contactType(v.kind),'tech','start')+ugo+
+  const face=v.mechanical||v.kind,key='contact_'+face,marks=v.assigned?uniq(v.pins.flat().filter(Boolean)).join(' / '):'—';
+  const ugo=face==='co'?schemaInk.changeover(x+64,y,2.5,false,true,false):
+    ['no','nc'].includes(face)?glyph(face==='no'?'g755_no':'g755_nc',x+64,y-5,2.7):syms[key]?glyph(key,x+64,y-6,2.4):'';
+  return txt(x,y-4,contactType(face),'tech','start')+ugo+
    txt(x+64,y+17,short(marks,21),'small')
  };
  const dest=(v,at)=>{

@@ -235,6 +235,7 @@ def report(model,pack):
                 catalogue_rows[key]=piece
         selected.append(dict(signal=name,family=cfg['family'],title=model['inputs'][name]['title'],owner=q.get('owner'),
                     demand=r.get('demand',{}),available=q.get('available'),slots=q.get('slots',[]),
+                    physical_demand=r.get('physical_demand'),factory_capacity=q.get('factory_capacity',q.get('available')),
                     assigned=assigned,actual=used,matched=possible,selection=q.get('selection'),kit=kit,
                     reason=None if possible else 'Нет потребителей входа' if not q else 'Не хватает разрешённых контактов',
                     refs=q.get('refs',cfg['refs']),terminals=bool(possible and all(t['assigned'] for t in used)),

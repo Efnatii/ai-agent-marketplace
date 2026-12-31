@@ -146,6 +146,7 @@ def profile(item,result,identity):
 
 def metrics(b):
     from .panel_compare import measured
+    from .panel_rail_bound import assessments
     s=b['summary']
     a=s.get('allocation') or {}
     ok,fail,pending=operation(b)
@@ -154,8 +155,9 @@ def metrics(b):
                  verified=x.get('verified'),cases=len(x.get('cases',[])),
                  violations=sum(t.get('violations',0)for t in x['trials'])if x.get('observed')else None)
             for x in b['results'].get('timing_couplings',[])]
-    return dict(bodies=a.get('bodies'),known_mm=a.get('known_mm'),timing=timing,
+    return dict(bodies=a.get('repeaters',a.get('bodies')),records=a.get('bodies'),known_mm=a.get('known_mm'),timing=timing,
                 physical=b['results'].get('physical_measures'),
+                mountings=list(assessments(b['results'].get('mountings',()))),
                 local=len(stats['local']),qualified=len(stats['qualified']),links=len(stats['links']),
                 chain=len(stats['chain']),experiments=measured(b),
                 confirmations=len(ok),failed=len(fail),pending=len(pending),
@@ -165,6 +167,10 @@ def metrics(b):
 
 def unsuitable(hint,spec,change):
     if not hint:return None
+    if hint.get('assigned_outside'):return hint['action']
+    if (hint.get('fixed_banks') and not (spec.get('logic') or spec.get('sensors') or spec.get('recompute'))
+        and not set(spec.get('settings',{}))-{'seed','budget','roles','catalog','timers','focus','workers'}):
+        return hint['action']
     if (hint.get('fixed_profiles') or hint.get('timer_screen',{}).get('locked')) and (
             not spec.get('logic') and not spec.get('sensors') and not spec.get('recompute')):
         return hint['action']

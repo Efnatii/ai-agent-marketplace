@@ -63,6 +63,8 @@ def module(name,register,module):
     t,r=import_marker
     from .panel_rules import validate
     validate(module,r)
+    from .panel_ratings import supplied
+    supplied(module)
     intent=dict(profile=PROFILE,kind='module',register=t,module=module)
     return dict(st.create(name,intent,note='P3 · функциональные условия от закреплённого P0'),module=module['id'])
 def source_set(parents,settings):

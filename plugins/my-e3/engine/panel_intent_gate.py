@@ -37,6 +37,10 @@ def assess(change,settings,hints,stops,target=None):
         result['inspect']=h.get('inspection',h.get('targets',[]))
         result['next_action']=h.get('action')
         fit=h.get('time_fit') or {}
+        if h.get('assigned_outside') and not any(k.startswith(('duties.','resources.','measures.','modes.')) for k in sources):
+            return stop('external_scope',h['action'])
+        if h.get('fixed_banks') and not sources and settings<=NUMERIC:
+            return stop('fixed_banks',h['action'])
         if sources:
             hit=sorted(sources&nodes)
             # Power, layout and load conditions are distinct from control paths.
