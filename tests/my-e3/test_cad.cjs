@@ -21,6 +21,24 @@ test('A matching article may name several roles and forms',()=>{
   assert.equal(spec({category:'unknown'},{},[],{}).origin,'missing');
 });
 
+test('Electrical captions coexist with decision labels in the assembled viewer',()=>{
+  const code=['panel','evidence','power-graph','pole-view','operating'].map(src).join('\n');
+  assert.doesNotThrow(()=>new vm.Script(code));
+});
+test('A verified converter label never replaces the limiter or an unrelated device',()=>{
+  const mod={M:{dc_names:[{duty:'POWER',device:'POWER.REG',converter_tag:'G1',limiter_tag:'R1',limiter_device:'POWER.LIMIT'}]}};
+  const display=vm.runInNewContext(src('power-graph')+'\n;({powerName,powerDutyCaption})',mod);
+  const converter={id:'POWER.REG',label:'Power supply'};
+  const branch={id:'POWER',tag:'R1'};
+  assert.equal(display.powerName(converter),'G1');
+  assert.equal(display.powerName({id:'POWER.LIMIT',label:'R1'}),'R1');
+  assert.equal(display.powerDutyCaption(branch),'R1 → G1');
+  assert.equal(display.powerName({id:'A',label:'Some device'}),'Some device');
+  mod.M={};
+  assert.equal(display.powerName(converter),'Power supply');
+  assert.equal(display.powerDutyCaption(branch),'R1');
+});
+
 test('A mirror contact can assert an active-high input at rest',()=>{
  const h=spec({id:'cut',category:'feedback',require:{kind:'main_open'},contact_sets:[{common:'21',nc:'22'}]},
    {input_mechanisms:[{card:'cut',slots:[{number:1,kind:'no',pins:['21',null,'22']}],

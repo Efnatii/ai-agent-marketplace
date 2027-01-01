@@ -196,6 +196,10 @@ def context(name,b):
         proof=proof,assessment=assessment_index(proof,b['results'].get('contract_results',[])),
         records=registry['records'],criteria=registry['criteria']+extra(it),screening=it.get('screening'),
         operating=b['results'].get('operating_scope'),scope_source=(it.get('regime_log')or [None])[-1],
+        # Project only verified names from the selected result, even before
+        # the full current table has been loaded in the browser.
+        dc_names=[{k:row[k] for k in ('device','converter_tag','tag_reference','duty','rating','limiter_tag','limiter_device')}
+                  for row in (b['results'].get('service_currents') or {}).get('ratings',()) if row.get('converter_tag')],
         source=registry['source'],source_receipt=registry.get('source_receipt'),
         modules=it.get('modules',[]),parents=it.get('parents',[]),
         settings=it.get('settings',{}),frozen=it.get('frozen'),embedded=it.get('embedded',False),

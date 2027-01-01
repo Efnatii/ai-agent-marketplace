@@ -864,7 +864,7 @@ function profile(t,k){
  if(t==='duty'){
   let q=DUTY[k];if(!q)return;
   let rows=D.network.devices.filter(e=>e.service===k),links=(D.actions||[]).filter(a=>rows.some(d=>d.id===a.receiver)||a.receiver===k);
-  return side((q.tag||q.id)+' · '+q.title,format({'Принадлежность':q.zone,'Питание':q.domain,'Фаза':q.phase,'Полюса':q.poles,'Номинал, А':q.amps,'Уставка, А':q.trip,'Защита':q.protection||q.rcd})+split('Аппараты и роли',rows.map(t=>chip(t.label,'device',t.id)).join(''))+div(btn('Ветвь и полюса','route',k),'row')+
+  return side(powerDutyCaption(q)+' · '+q.title,format({'Принадлежность':q.zone,'Питание':q.domain,'Фаза':q.phase,'Полюса':q.poles,'Номинал, А':q.amps,'Уставка, А':q.trip,'Защита':q.protection||q.rcd})+split('Аппараты и роли',rows.map(t=>chip(powerName(t),'device',t.id)).join(''))+div(btn('Ветвь и полюса','route',k),'row')+
    (links.length?split('Воздействия',links.map(l=>chip(l.sender,'function')).join('')):'')+split('Основания',cites(q.refs))+raw(q))
  }
  if(t==='device')return showNetworkDevice(k);

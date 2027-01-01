@@ -33,7 +33,7 @@ function routeView(){
  const {paired,rows}=orderedPoles(arcs);
  const longest=Math.max(1,...rows.map(r=>r.length)),w=Math.max(1150,longest*382+296),cx=w/2;
  const start=148,end=w-148;
- let s=group('duty',txt(31,33,(d.tag||k)+'   ·   '+d.title,'title','start'),k,d.title)+
+ let s=group('duty',txt(31,33,powerDutyCaption(d)+'   ·   '+d.title,'title','start'),k,d.title)+
     txt(31,59,[d.domain,d.phase,d.amps!=null?'In '+d.amps+' А':null,d.trip!=null?'Ir '+d.trip+' А':null].filter(Boolean).join('    '),'tech cadBlue','start')+
     txt(w-31,59,arcs.length+' уч.   ·   '+effects.length+' воздействий','caption','end')+ln(30,75,w-30,75,'thin');
  let y=100;
@@ -119,7 +119,7 @@ function routeView(){
      const dev=devices[q.start],sym=powerSymbol(dev,cx,y+52),input=(q.input||[]).join('   '),output=(q.output||[]).join('   ');
      const title=deviceKind[dev?.kind]||dev?.label||q.start;
      s+=effectTag(q)+group(dev?'device':null,
-       rect(30,y+5,w-60,98,'hotzone')+txt(cx,y+28,q.start+' · '+title,'tech cadBlue')+
+       rect(30,y+5,w-60,98,'hotzone')+txt(cx,y+28,(signedDC(q.start)?.converter_tag||q.start)+' · '+title,'tech cadBlue')+
        (sym||schemaInk.figure('out',cx,y+52))+
        txt(cx,y+87,dev?.rating||(dev?.capacity!=null?num(dev.capacity/1000,3)+' кДж':q.text),'caption')+
        (input?txt(cx-220,y+57,input,'tech','end')+edge(cx-198,y+53,cx-54,y+53,'stream sig','var(--accent)'):'')+
