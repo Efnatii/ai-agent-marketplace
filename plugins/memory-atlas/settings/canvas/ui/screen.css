@@ -61,7 +61,12 @@ body{overscroll-behavior:none}
 #atlas .sv .answer .prose b{white-space:normal}
 #atlas .sv .answer .prose button.readRest{font-size:1em;vertical-align:baseline}
 #atlas .sv .head .project span{overflow:hidden;text-overflow:ellipsis}
-#atlas .sv .atlasMap{position:absolute;inset:0;z-index:3;isolation:isolate;background:radial-gradient(var(--faint) .85px,transparent 1px) 50% 50% / 25px 25px;animation:fadeIn .33s ease-out}
+#atlas .sv .atlasMap{position:absolute;inset:0;z-index:3;isolation:isolate;background:radial-gradient(var(--faint) .85px,transparent 1px) 50% 50% / 25px 25px}
+#atlas .sv .atlasMap.preparingMap{opacity:0;pointer-events:none}
+#atlas .sv .mapWait{position:absolute;top:clamp(68px,10.4vh,102px);left:50%;translate:-50% 0;width:68px;height:2px;border-radius:3px;background:var(--faint);overflow:hidden;z-index:7;pointer-events:none}
+#atlas .sv .mapWait::after{content:"";position:absolute;inset:0 57% 0 0;border-radius:inherit;background:var(--spot);animation:atlasLoadingMap .82s ease-in-out infinite alternate}
+@keyframes atlasLoadingMap{from{transform:translateX(-35%)}to{transform:translateX(168%)}}
+@media(prefers-reduced-motion:reduce){#atlas .sv .mapWait::after{animation:none;transform:translateX(65%)}}
 #atlas .sv .viewport{position:absolute;inset:0;touch-action:none}
 #atlas .sv .mapbar{position:absolute;left:4%;bottom:clamp(145px,19%,196px);display:flex;align-items:center;border:1px solid var(--faint);border-radius:14px;box-shadow:0 5px 25px var(--shade);padding:4px;background:var(--pop)}
 #atlas .sv .mapbar button{font-size:13px;height:34px;padding:0 10px;gap:6px;border-radius:10px}

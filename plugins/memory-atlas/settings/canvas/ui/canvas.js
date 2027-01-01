@@ -192,11 +192,13 @@ const view=root.querySelector(".sv");let id=0;
  function showTip(b,delay){
    if(b===overTip)return;hideTip();
    if(!b||b.disabled)return;
+   if(b.classList.contains('edition')&&(graphView?.nextZoom!=null||graphView?.branch||graphView?.settling||graphView?.placement))return;
    const label=b.dataset.hint||b.dataset.tooltip||(b.classList.contains('memory')?'Memory · интерфейс хранилища':b.textContent.trim()?'':b.getAttribute('aria-label'));
    if(!label||b.classList.contains('caption')||b.classList.contains('pageSample')||b.classList.contains('shelfTile')&&b.querySelector('strong')?.scrollHeight<=b.querySelector('strong')?.clientHeight)return;
    overTip=b;
    tipTimer=setTimeout(()=>{
      if(!b.isConnected||!b.getClientRects().length)return;
+     if(b.classList.contains('edition')&&!b.matches(':hover,:focus-visible'))return;
      const r=b.getBoundingClientRect();tip.textContent=label;tip.hidden=false;
      const x=clamp(r.left+r.width/2-tip.offsetWidth/2,9,innerWidth-tip.offsetWidth-9);
      const y=clamp(r.top>=tip.offsetHeight+12?r.top-tip.offsetHeight-9:r.bottom+9,8,Math.max(8,innerHeight-tip.offsetHeight-8));
@@ -239,6 +241,30 @@ const view=root.querySelector(".sv");let id=0;
      if(session&&!session.done&&events.some(s=>s.id===session.id&&(s.done||s.revision!==session.revision)))loadStatus?.();
    }});
  let loadStatus=null,boardLoading=false,boardAgain=false,showing=0;
+ let mapRequest=null,mapFrame=0,leavingAnswer=null;
+ const mapWait=node('span',null,'mapWait');
+ mapWait.setAttribute('role','status');mapWait.setAttribute('aria-label','Открываю карту проекта');
+ mapWait.hidden=true;surface.append(mapWait);
+ function finishOpening(){
+   mapWait.hidden=true;
+   cancelAnimationFrame(mapFrame);mapFrame=0;
+   leavingAnswer?.cancel();leavingAnswer=null;
+   $('.atlasMap').classList.remove('preparingMap');
+ }
+ function revealMap(owner,results){
+   if(graphView!==owner)return;
+   const map=$('.atlasMap');
+   map.classList.remove('preparingMap');mapWait.hidden=true;mapFrame=0;
+   if(reduce.matches||results.hidden||document.hidden){results.hidden=true;return;}
+   // Предыдущий ответ остаётся на экране, пока не нарисован первый кадр графа.
+   const timing={duration:195,easing:'cubic-bezier(.25,.66,.29,1)'};
+   map.animate([{opacity:0},{opacity:1}],timing);
+   const old=leavingAnswer=results.animate([{opacity:1},{opacity:0}],timing);
+   old.onfinish=()=>{
+     if(old!==leavingAnswer||owner!==graphView)return;
+     results.hidden=true;leavingAnswer=null;
+   };
+ }
  function boardSoon(ms=95){
    if(!graphView)return;
    if(boardLoading){boardAgain=true;return;}
@@ -384,8 +410,8 @@ const view=root.querySelector(".sv");let id=0;
    el.textContent=message;el.hidden=false;toastTimer=setTimeout(()=>el.hidden=true,time);
  }
  async function safe(f){try{return await f()}catch(e){notice(e.message||'Не удалось выполнить операцию.',6000);}}
- async function api(op,p={}){
-   const response=await fetch('/api/'+op,{method:'POST',headers:{'Content-Type':'application/json','X-Atlas-Client':'1'},body:JSON.stringify(p),cache:'no-store'});
+ async function api(op,p={},signal){
+   const response=await fetch('/api/'+op,{method:'POST',headers:{'Content-Type':'application/json','X-Atlas-Client':'1'},body:JSON.stringify(p),cache:'no-store',signal});
    let r;try{r=await response.json()}catch{throw Error('Клиент не вернул данные. Проверьте локальную службу.')}
    if(!response.ok||r.error&&op!=='preview')throw Error(r.error||'Запрос не выполнен.');
    return r;
@@ -2023,9 +2049,10 @@ const view=root.querySelector(".sv");let id=0;
  const byId=x=>registry?.items?.find(k=>k.id===x);
  function unmap(){
    boardReady++;clearTimeout(boardPoll);
+   mapRequest?.controller.abort();mapRequest=null;finishOpening();
    excerptSize.disconnect();
    graphView?.destroy();graphView=null;boardFocus=null;mapContent=null;
-   ins.hidden=true;$('.atlasMap').hidden=true;$('.results').hidden=false;
+   ins.hidden=true;$('.atlasMap').hidden=true;$('.results').hidden=false;$('.results').inert=blank;
    surface.classList.remove('onBoard');mediaState();requestAnimationFrame(()=>lines());
  }
  async function adoptProject(id){
@@ -2112,11 +2139,11 @@ const view=root.querySelector(".sv");let id=0;
    const plus=btn('Новый проект',()=>edit(),'addProject');plus.prepend(spanIcon('plus'));body.append(plus);
    if(!filter.parentElement.hidden)filter.focus();
  }
- async function boardData(projectId){
+ async function boardData(projectId,signal){
    const allNodes=new Map(),edges=new Map();
    let offset=0,r;
    do{
-     r=await api('board',{project:projectId,offset});
+     r=await api('board',{project:projectId,offset},signal);
      for(const x of r.nodes){
        const old=allNodes.get(x.id);
        if(!old)allNodes.set(x.id,x);
@@ -2133,23 +2160,46 @@ const view=root.querySelector(".sv");let id=0;
  async function showGraph(focus=null){
    close();closeMenus();
    if(!project)return;
+   hideTip();
    const key=++boardReady,pr=project.id;
-   const g=await boardData(pr);
-   if(key!==boardReady||project?.id!==pr)return;
-   projectCards=g.total;
-   if(!g.total){unmap();empty(true);action('projectMap').hidden=true;return;}
-   empty(false);
-   surface.classList.add('onBoard');$('.results').hidden=true;$('.atlasMap').hidden=false;
-   orb.visible(false);action('projectMap').hidden=true;
-   if(!graphView){
-     graphView=new AtlasBoard(view,g,x=>safe(()=>inspectNode(x)));
-   }else graphView.reconcile(g,true);
-   action('unmap').hidden=!session&&!g.nodes.some(x=>x.role==='query');
-   if(focus){
-     const key='a'+focus;graphView.choose(graphView.cy.getElementById(key+'-answer').length?key+'-answer':key);
-   }else if(!ins.hidden&&boardFocus)graphView.choose(boardFocus);
-   bindSource();
-   scheduleBoard(g);
+   let request=mapRequest;
+   if(!request||request.project!==pr){
+     request?.controller.abort();
+     const controller=new AbortController();
+     request=mapRequest={project:pr,controller,data:boardData(pr,controller.signal)};
+   }
+   const results=$('.results'),map=$('.atlasMap');
+   if(!graphView)mapWait.hidden=false;
+   try{
+     const g=await request.data;
+     if(key!==boardReady||project?.id!==pr)return;
+     projectCards=g.total;
+     if(!g.total){unmap();empty(true);action('projectMap').hidden=true;return;}
+     const opening=!graphView;
+     if(blank||!session)results.hidden=true;
+     empty(false);results.inert=true;
+     surface.classList.add('onBoard');
+     if(opening)map.classList.add('preparingMap');
+     map.hidden=false;orb.visible(false);action('projectMap').hidden=true;
+     if(opening){
+       graphView=new AtlasBoard(view,g,x=>safe(()=>inspectNode(x)));
+       const owner=graphView;
+       mapFrame=requestAnimationFrame(()=>revealMap(owner,results));
+     }else graphView.reconcile(g,true);
+     action('unmap').hidden=!session&&!g.nodes.some(x=>x.role==='query');
+     if(focus){
+       const nodeId='a'+focus;
+       graphView.choose(graphView.cy.getElementById(nodeId+'-answer').length?nodeId+'-answer':nodeId);
+     }else if(!ins.hidden&&boardFocus)graphView.choose(boardFocus);
+     bindSource();
+     scheduleBoard(g);
+   }catch(error){
+     if(request.controller.signal.aborted||key!==boardReady)return;
+     if(!graphView&&!map.hidden)unmap();
+     throw error;
+   }finally{
+     if(mapRequest===request&&key===boardReady){mapRequest=null;if(!mapFrame)mapWait.hidden=true;}
+   }
  }
  function scheduleBoard(g){
    clearTimeout(boardPoll);
@@ -2355,7 +2405,13 @@ const view=root.querySelector(".sv");let id=0;
    if(edges?.some(e=>e.from===x.id||e.to===x.id)){
      const list=node('div',null,'peerLinks'),visited=new Set();
      const nearby=edges.filter(e=>e.from===x.id||e.to===x.id).sort((a,b)=>Number(b.from===x.id)-Number(a.from===x.id));
-     for(const edge of nearby){
+     const passes=x.role==='query'?nearby.filter(e=>e.from===x.id&&e.kind==='ответ'):[];
+     const series=passes.length>1;
+     if(series){
+       passes.sort((a,b)=>Number(graph.cy.getElementById(a.to).data('pass'))-Number(graph.cy.getElementById(b.to).data('pass')));
+       list.classList.add('passLinks');
+     }
+     for(const edge of series?passes:nearby){
        const targetId=edge.from===x.id?edge.to:edge.from;
        if(visited.has(targetId))continue;
        visited.add(targetId);
@@ -2364,7 +2420,12 @@ const view=root.querySelector(".sv");let id=0;
        const item=btn('',()=>{if(graphView===graph)graph.choose(targetId);});
        item.append(node('span',displayText(n.title)),spanIcon('out'));
        item.dataset.hint=edge.kind+' · '+n.title;item.setAttribute('aria-label',item.dataset.hint);
-       list.append(item);if(list.childElementCount===2)break;
+       list.append(item);if(list.childElementCount===(series?(passes.length>3?2:3):2))break;
+     }
+     if(series&&passes.length>3){
+       const more=btn('+'+(passes.length-2),()=>passBook(x.activity||x.request));
+       more.dataset.hint='Все ответы · '+passes.length;more.setAttribute('aria-label',more.dataset.hint);
+       list.append(more);
      }
      if(list.childElementCount&&!ins.querySelector('.evidenceLinks'))ins.insertBefore(list,footer);
      footer.append(act('network','Все связи',()=>inspectRelations(x)));
@@ -3125,6 +3186,7 @@ const view=root.querySelector(".sv");let id=0;
      if(activity.open){activity.hide();return;}
      if(!layer.hidden&&paper.classList.contains('folioFull')){paper.querySelector('.folioTray [aria-label="Вернуть разворот"]')?.click();return;}
      if(!layer.hidden){if(trail.length)safe(trail.pop());else close();}
+     else if(mapRequest&&session&&!graphView){mapRequest.controller.abort();mapRequest=null;boardReady++;finishOpening();}
      else if(!menu.hidden||!host.hidden){closeMenus();text.focus();}
      else if(graphView&&!ins.hidden){boardFocus=null;ins.hidden=true;graphView.clear();}
      else if(graphView)openActivity();

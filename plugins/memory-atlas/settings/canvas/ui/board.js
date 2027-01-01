@@ -67,13 +67,15 @@ class AtlasBoard{
     });
     this.cy.on('mousemove','node',e=>{this.pointAt(e.target.id(),e.originalEvent);if(this.hover)this.el.style.cursor='pointer';});
     this.cy.on('mouseout','node',e=>{if(this.hover===e.target.id())this.releaseHover();});
-    this.cy.on('zoom',()=>this.level());
+    this.cy.on('zoom',()=>{if(!this.starting)this.level();});
     this.cy.on('pan zoom drag dragfree',()=>{clearTimeout(this.saveTimer);this.saveTimer=setTimeout(()=>this.remember(),240);this.labelsDirty=true;this.drawOnce();});
     this.ro=new ResizeObserver(()=>this.resize());this.ro.observe(this.el);
     this.ro.observe(this.view.querySelector('.compose'));this.ro.observe(this.view.querySelector('.inspector'));
+    this.starting=true;
     this.update(model,true);
     if(Number.isFinite(this.saved.zoom)&&this.saved.zoom>0&&this.saved.pan)this.cy.viewport({zoom:this.saved.zoom,pan:this.saved.pan});
     else this.fit(false);
+    this.starting=false;
     this.restyle();this.resize();
     this.begin=performance.now();this.drawOnce();
   }
@@ -531,7 +533,10 @@ class AtlasBoard{
       }
     });
     this.routeLinks();
-    this.scaleLevel=-1;this.level(true);this.highlight();this.newAt=performance.now();
+    this.newAt=performance.now();
+    // При открытии сначала задаём камеру. Размеры и подписи нужны только для её масштаба.
+    if(initial)return;
+    this.scaleLevel=-1;this.level(true);this.highlight();
     if(!initial&&this.active){
       const n=cy.getElementById(this.active);
       if(!n.length)this.clear();
@@ -593,8 +598,8 @@ class AtlasBoard{
       const index=this.atlas?.repeated.get(x.id);
       const text=String(x.title||'').trim()+(index?' · '+index:'');
       const cut=s=>s.length>70?s.slice(0,66).replace(/\s+\S*$/,'')+'…':s;
-      const date=x.when?new Date(x.when):null;
-      const when=date&&!isNaN(date)?date.toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric'}):'';
+      const date=v===3&&x.when&&(!x.excerpt||x.excerpt===text)?new Date(x.when):null;
+      const when=date&&!isNaN(date)?(this.dateLabel??=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'short',year:'numeric'})).format(date):'';
       const meta=v===3?(x.excerpt&&x.excerpt!==text?this.excerpt(x.excerpt):when):'';
       let b=this.labels.get(x.id);
       if(!b){
@@ -935,6 +940,8 @@ class AtlasBoard{
     }
     const map=this.el.closest('.atlasMap'),form=this.view.querySelector('.compose').getBoundingClientRect();
     const nav=this.view.querySelector('.head').getBoundingClientRect();
+    if(!this.inspector.hidden&&this.inspector.offsetLeft>0)
+      map.style.setProperty('--panel-edge',this.inspector.offsetLeft+'px');
     map.style.setProperty('--nav-edge',Math.ceil(nav.bottom)+'px');
     map.style.setProperty('--form-edge',Math.max(45,this.el.clientHeight-form.top)+'px');
     this.lastWidth=this.el.clientWidth;this.lastHeight=this.el.clientHeight;

@@ -629,7 +629,7 @@
  #atlas .sv .atlasMap .inspector{max-height:clamp(205px,33dvh,310px)}
 }
 @media (max-height:645px){
- #atlas .sv .atlasMap .inspector .peerLinks button+button{display:none}
+ #atlas .sv .atlasMap .inspector .peerLinks:not(.passLinks) button+button{display:none}
  #atlas .sv .atlasMap .inspector .row{margin-top:13px}
  #atlas .sv .atlasMap .inspector h3{-webkit-line-clamp:2;margin-block:8px}
 }
@@ -725,7 +725,18 @@
 #atlas .sv .surface.onBoard .atlasMap :is(.pulse,.captions,.viewport){
   --north:var(--nav-edge,70px);--south:var(--form-edge,135px);
   mask-image:linear-gradient(to bottom,transparent 0,transparent var(--north),#000 calc(var(--north) + 24px),#000 calc(100% - var(--south) - 25px),transparent calc(100% - var(--south) - 3px),transparent)}
-#atlas .sv .atlasMap:has(.inspector:not([hidden])):after{inset:0 0 0 55%;background:linear-gradient(90deg,transparent 0,var(--bg) 15%,var(--bg))}
+#atlas .sv .atlasMap:has(.inspector:not([hidden])):after{inset:0 0 0 calc(var(--panel-edge,59%) - 112px);background:linear-gradient(90deg,transparent 0,var(--bg) 96px,var(--bg))}
+@container atlas (min-width:741px){
+ #atlas .sv .atlasMap:has(.inspector:not([hidden])) :is(.captions,.viewport){clip-path:inset(0 calc(100% - var(--panel-edge,59%) + 14px) 0 0)}
+ #atlas .sv .atlasMap .inspector .peerLinks.passLinks{display:flex;align-items:center;gap:clamp(9px,1.45cqw,18px);min-width:0}
+ #atlas .sv .atlasMap .inspector .passLinks button{display:inline-flex;gap:4px;min-width:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+ #atlas .sv .atlasMap .inspector .passLinks button span{min-width:0}
+}
+@container atlas (min-width:741px) and (max-width:1020px){
+ #atlas .sv .atlasMap .inspector .passLinks button{font-size:13px}
+ #atlas .sv .atlasMap .inspector .passLinks button svg{display:none}
+}
+@media (max-height:522px){#atlas .sv .atlasMap .inspector .peerLinks.passLinks{display:none}}
 #atlas .sv .atlasMap .captions .caption:not(.quiet) span{text-shadow:0 1px 5px #0f1730,0 0 8px #0f1730}
 /* Указатель с полями и стол. Отдельные расстояния чтения и ритм. */
 #atlas .print .captions .edition :is(.editionName,.editionNo){background:none;box-shadow:none}
