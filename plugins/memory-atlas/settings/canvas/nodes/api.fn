@@ -6,11 +6,37 @@ try{
   let out;
   if(verb==='info'){
     const url=String(A.prefs.memoryUrl||'');
-    out={version:'0.6.1',...published(),mode:A.prefs.mode,web:A.prefs.web,projects:projects({}),
-      semantic:!!A.prefs.semantic,assistant:!!A.prefs.assistant,retention:A.prefs.autoCleanHours,
+    out={version:'0.6.2',...published(),mode:A.prefs.mode,web:A.prefs.web,projects:projects({}),
+      vision:!!A.prefs.vision,semantic:!!A.prefs.semantic,assistant:!!A.prefs.assistant,retention:A.prefs.autoCleanHours,
+      defaultProvider:A.prefs.defaultProvider,parallel:A.prefs.parallel,
       strictProvider:!!A.env.BRAVE_API_KEY,
       memoryUrl:/^https?:\/\/[^\/\s@]+(?:\/\S*)?$/i.test(url)?url:null,canSeal:exists(join(A.client,'recipient.txt')),
       inbox:exists(A.inbox),running:A.active.size,waiting:A.pending.length};
+  }else if(verb==='models'){
+    expect(msg.req.headers['x-atlas-output']!=='agent','Список относится к текущему устройству.',403);
+    out={items:await A.runner.modelsForAccount(p.refresh===true)};
+  }else if(verb==='account'){
+    out=await A.runner.account(!!p.refresh);
+  }else if(verb==='activity'){
+    const project=getProject(p.project);
+    const requested=new Set((Array.isArray(p.ids)?p.ids:[]).filter(good).slice(0,240));
+    for(const id of A.jobs.keys())requested.add(id);
+    const jobs=[];
+    for(const id of requested){
+      const row=A.index.rows.get(id);
+      if(!row||(row.project||fallback.id)!==project.id)continue;
+      const state=getJob(id);
+      jobs.push({...state,position:state.done?0:jobPosition(id)});
+    }
+    out={jobs,project:project.id};
+  }else if(verb==='packet'){
+    expect(msg.req.headers['x-atlas-output']!=='agent','Подтверждение доступно в браузере этого устройства.',403);
+    const job=A.jobs.get(p.id),offer=job?.offer;
+    expect(offer&&getJob(p.id).stage==='consent'&&!job.cancelled,'Этот проход уже не ожидает подтверждения.',409);
+    if(p.action==='accept'||p.action==='decline'){
+      expect(p.digest===offer.digest,'Набор фрагментов изменился. Проверьте его ещё раз.',409);
+      offer.finish(p.action==='accept');out={accepted:p.action==='accept'};
+    }else out={id:p.id,choice:offer.choice,purpose:offer.purpose,image:offer.image,prompt:offer.prompt,digest:offer.digest,count:offer.count,omitted:offer.omitted};
   }else if(verb==='projects'){
     out=projects(p);
   }else if(verb==='webmap'){
@@ -31,6 +57,7 @@ try{
       out={...rec,markdown:rec.managed?branchText(rec):''};
     }else out={items:records};
   }else if(verb==='change'){
+    if(!p.op)p.edits=clientRoute(p.edits,!!A.prefs.assistant);
     out=p.op?await change(p):await sketch(p);
   }else if(verb==='receipt'){
     const events=manifest();
@@ -84,9 +111,11 @@ try{
     fs.rmdirSync(f.dir);out={removed:f.id};
   }else if(verb==='ask'&&p.passOf!=null){
     const count=seriesSize(p),base=getJob(p.passOf);
+    expect(p.engine!=='chatgpt'||msg.req.headers['x-atlas-output']!=='agent','Выбор ChatGPT доступен в локальном интерфейсе.',403);
     expect(base.stage==='ready'&&base.done,'Для повторного прохода выберите завершённый ответ.',409);
     expect(!p.input&&!p.markdown&&!p.parent&&!p.external&&(!p.project||p.project===(base.project||'personal')),
       'Повторный проход использует тот же вопрос и те же источники. Для другого вопроса создайте продолжение.');
+    p.gpt=p.engine==='chatgpt'?{engine:await A.runner.resolveModel(p.gpt?.engine,'engine')}:{};
     const scheduled=queuePasses(base,p,count);
     out={...scheduled[0],scheduled:scheduled.map(answerSummary)};
     msg.statusCode=202;nextJob={id:out.id};
@@ -96,7 +125,11 @@ try{
     let md=inline;
     expect(md||good(p.input),'Напишите запрос или укажите загруженный Markdown.');
     const project=getProject(p.project);
-    if(p.parent)expect(good(p.parent)&&activities(project.id).some(t=>t.id===p.parent),'Источник продолжения находится в другом проекте.');
+    const {parentTitle,parentKind,parentPass}=branchOrigin(project,p);
+    const engine=selectedEngine(p);
+    expect(engine!=='chatgpt'||msg.req.headers['x-atlas-output']!=='agent','Выбор ChatGPT доступен в локальном интерфейсе.',403);
+    const retrieval=clientRoute(p.retrieval??(p.semantic===false?'off':undefined),!!A.prefs.semantic);
+    const vision=clientRoute(p.vision,!!A.prefs.vision);
     if(p.input){
       const upload=getUpload(p.input);
       let raw;
@@ -109,21 +142,33 @@ try{
     const files=[...new Set(links.map(t=>t.file).filter(Boolean))];
     for(const id of files)getUpload(id);
     const remote=links.filter(l=>l.to.startsWith('web:'));
+    for(const l of remote)if(l.to==='web:selection')l.to='web:'+A.prefs.defaultProvider.replace(/^brave$/,'strict');
     for(const l of remote){
-      expect(l.value&&['web:selection','web:strict','web:google-search','web:yandex-search','web:duckduckgo','web:wikipedia','web:bing'].includes(l.to),'Укажите выделенный текст для поиска.');
+      expect(l.value&&['web:news','web:chatgpt','web:selection','web:strict','web:google-search','web:yandex-search','web:duckduckgo','web:wikipedia','web:bing'].includes(l.to),'Укажите выделенный текст для поиска.');
+      expect(l.to!=='web:chatgpt'||msg.req.headers['x-atlas-output']!=='agent','Веб-поиск ChatGPT запускается из браузера этого устройства.',403);
       expect(p.external===true,'Подтвердите отправку только выделенного текста в интернет.',403);
       expect(l.value.length<=1800,'Для веб-провайдера разбейте выделение на небольшие вопросы.');
     }
+    const webOnly=!!remote.length&&justWeb(md);
+    const wanted=[];
+    if(engine==='chatgpt'&&(!webOnly||count>1))wanted.push('engine');
+    if(!webOnly&&retrieval==='chatgpt'&&!links.some(l=>['exact:match','rx:match'].includes(l.to)))wanted.push('retrieval');
+    if(vision==='chatgpt'&&files.some(id=>/\.(?:png|jpe?g|webp|bmp|tiff?|gif)$/i.test(getUpload(id).name)))wanted.push('vision');
+    if(remote.some(l=>l.to==='web:chatgpt'))wanted.push('webRoute');
+    const gpt={};
+    for(const key of wanted)gpt[key]=await A.runner.resolveModel(p.gpt?.[key],key);
+    if(gpt.webRoute)expect(p.gpt?.webRoute?.model&&p.gpt.webRoute.effort===gpt.webRoute.effort,'Перед веб-поиском подтвердите выбранную GPT и уровень в интерфейсе.',409);
+    p.gpt=gpt;
     const id=uid(),dir=safeDir(A.requests,id,false),created=now();
     fs.mkdirSync(dir,{mode:0o700});
     save(join(dir,'request.md'),md);
-    const opts={parent:p.parent||null,project:project.id,projectScope:project.scope,projectTitle:project.title,input:p.input||null,files,links,created,
-      seed:generatorSeed(p.seed),semantic:!!A.prefs.semantic&&p.semantic!==false,assistant:!!A.prefs.assistant&&p.assistant!==false};
+    const opts={webOnly,parent:p.parent||null,parentKind,parentTitle,parentPass,engine,gpt,project:project.id,projectScope:project.scope,projectTitle:project.title,input:p.input||null,files,links,created,
+      seed:generatorSeed(p.seed),retrieval,vision,semantic:retrieval!=='off',assistant:engine!=='extract'};
     save(join(dir,'options.json'),opts);
-    out={id,created,project:project.id,parent:opts.parent,title:cap(tidy(md.slice(0,512).replace(/!?\[([^\]]*)\]\([^\n)]*\)/g,'$1').split('\n')[0].replace(/^#*\s*/,''))||'Запрос из файла',108),
-      pass:1,seed:opts.seed,model:opts.assistant,stage:'waiting',note:'В очереди на этом устройстве',progress:2,revision:0,done:false,url:A.origin+'/#'+id};
+    out={id,created,project:project.id,parent:opts.parent,parentKind,parentTitle:opts.parentTitle,parentPass:opts.parentPass,engine,title:cap(tidy(md.slice(0,512).replace(/!?\[([^\]]*)\]\([^\n)]*\)/g,'$1').split('\n')[0].replace(/^#*\s*/,''))||'Запрос из файла',108),
+      pass:1,gpt,retrieval,vision,webOnly:opts.webOnly,seed:opts.seed,model:opts.assistant,stage:'waiting',note:'В очереди на этом устройстве',progress:2,revision:0,done:false,url:A.origin+'/#'+id};
     save(join(dir,'status.json'),out);
-    A.jobs.set(id,{files:[...files,opts.input].filter(Boolean),cancelled:false});
+    A.jobs.set(id,{gpt,files:[...files,opts.input].filter(Boolean),cancelled:false});
     if(count>1){
       const tail=queuePasses(out,p,count-1,true);
       out={...out,scheduled:[out,...tail].map(answerSummary)};
@@ -134,10 +179,11 @@ try{
     if(p.series)out.series=answerSeries(p.id);
     const dir=safeDir(A.requests,p.id);
     if(p.revision!==out.revision&&exists(join(dir,'result.json')))out.result=projectAnswer(dir,read(join(dir,'result.json')));
-    if(!out.done)out.position=A.pending.findIndex(t=>t.id===p.id)+1;
+    if(!out.done)out.position=jobPosition(p.id);
     if((p.compact||msg.req.headers['x-atlas-output']==='agent')&&out.result){
       const r=out.result;
       out.result={lead:r.lead,coverage:r.summary,gaps:r.gaps,notes:r.notes,files:r.files,
+        ...(r.web?.length?{web:r.web.map(g=>({provider:g.provider,excluded:g.excluded,error:g.error,links:g.rows.length,rows:g.rows.slice(0,6).map(x=>({title:x.title,url:x.url,opened:x.opened}))}))}:{}),
         ...(r.iteration?{iteration:r.iteration}:{}),...(r.ai?.valid?{draft:r.ai.text,draftCitations:r.ai.evidence?.slice(0,24).map((u,i)=>({paragraph:i+1,refs:u.refs}))}:{}),
         sources:r.sources.slice(0,8).map(x=>({card:x.card,name:x.name,line:x.line,through:x.through,role:x.role})),
         filesHint:'Для сводки используйте material, key=answer. Продолжайте с байта next до null.'};
@@ -145,8 +191,15 @@ try{
   }else if(verb==='stop'){
     const job=A.jobs.get(p.id);
     expect(job,'Запрос уже завершён.',409);
-    job.cancelled=true;
-    if(job.batch)for(const item of A.jobs.values())if(item.batch===job.batch)item.cancelled=true;
+    for(const [id,item] of [...A.jobs])if(item===job||job.batch&&item.batch===job.batch){
+      cancelJob(item);
+      if(!A.active.has(id)){
+        const at=A.pending.findIndex(t=>t.id===id);
+        if(at!==-1)A.pending.splice(at,1);
+        save(join(A.requests,id,'status.json'),{...getJob(id),stage:'stopped',note:'Запрос остановлен до начала обработки.',done:true});
+        A.jobs.delete(id);
+      }
+    }
     out={id:p.id,stopping:true};
   }else if(verb==='history'){
     const events=manifest();
@@ -163,20 +216,23 @@ try{
   }else if(verb==='source'&&p.rows===true){
     out=rowEvidence(questionDir(p.id),{card:p.card,offset:p.offset,limit:msg.req.headers['x-atlas-output']==='agent'?Math.min(integer(p.limit,6),6):p.limit});
   }else if(verb==='source'){
-    const dir=questionDir(p.id),db=readyDB(dir);
+    const dir=questionDir(p.id),web=legacyWeb(dir),card=integer(p.card),offset=integer(p.offset);
+    const db=web?null:readyDB(dir);
     try{
-      const card=integer(p.card),offset=integer(p.offset);
-      const row=db.prepare('SELECT rowid card,name,body FROM cards WHERE rowid=?').get(card);
+      const link=web?.sources.find(x=>x.card===card);
+      const row=link?{card,name:link.url,body:link.excerpt}:db?.prepare('SELECT rowid card,name,body FROM cards WHERE rowid=?').get(card);
       expect(row,'В этом запросе нет такой карточки.',404);
       out=sourceLines(row,card,offset,Math.min(500,integer(p.limit,120)||120),integer(p.chars),msg.req.headers['x-atlas-output']==='agent');
-    }finally{db.close();}
+    }finally{db?.close();}
   }else if(verb==='material'){
     const names={answer:'subAGENTS.md',summary:'Ответ.md',basis:'Опоры.md',parts:'Вопросы.md',trace:'trace.jsonl',request:'request.md',
       input:'input.md',details:'Подробности.md',sources:'sources.md',graph:'graph.json',matches:'matches.md',web:'web.json'};
     expect(Object.hasOwn(names,p.key),'Неизвестный материал.');
     const dir=['input','request','trace','matches','web','sources','parts','basis'].includes(p.key)?questionDir(p.id):safeDir(A.requests,p.id);
     const agent=msg.req.headers['x-atlas-output']==='agent';
-    out={name:names[p.key],...readPage(join(dir,names[p.key]),integer(p.offset),Math.min(agent?32000:800000,Math.max(1024,integer(p.limit,agent?16000:64000))))};
+    const web=['answer','graph'].includes(p.key)&&!getJob(p.id).webOnly?legacyWeb(dir):null;
+    const substitute=web?p.key==='answer'?webMemo(web):JSON.stringify(web.graph):null;
+    out={name:names[p.key],...readPage(join(dir,names[p.key]),integer(p.offset),Math.min(agent?32000:800000,Math.max(1024,integer(p.limit,agent?16000:64000))),substitute)};
   }else if(verb==='queue'){
     expect(p.confirm===true,'Для передачи нужна отдельная команда.',403);
     expect(exists(A.inbox),'Папка очереди недоступна.',503);
@@ -185,7 +241,7 @@ try{
     const ext=f?extname(f.name).slice(1).toLowerCase()||'bin':'md';
     const id=uid(),sealed=p.sealed===true;
     const project=getProject(p.project),created=now();
-    if(p.parent)expect(good(p.parent)&&activities(project.id).some(t=>t.id===p.parent),'Укажите исходную запись проекта.');
+    const origin=branchOrigin(project,p);
     let label='закрыто__'+id+'.age';
     if(!sealed){
       expect(kinds.test(p.kind)&&validTag(p.scope,24)&&validTag(p.object,36)&&validTag(p.tag,36)&&
@@ -212,7 +268,7 @@ try{
       await task(dir,sealed?'seal':'send',sealed?[]:['NAME='+transport]);
       out={id,received:now(),label,...(stamp?{stamp}:{}),sealed,state:'queued',url:A.origin+'/#edit-'+id};
       save(join(dir,'receipt.json'),out);
-      const event={...out,op:'submit',created,project:project.id,editable:false,parent:p.parent||null,
+      const event={...out,op:'submit',created,project:project.id,editable:false,...origin,
         title:sealed?'Закрытый пакет':cap(tidy(p.title||f?.name||p.object),160)};
       if(!sealed)Object.assign(event,{scope:p.scope,object:p.object,tags:p.tag.split('+'),kind:p.kind,
         sha:f?.sha256||crypto.createHash('sha256').update(p.note).digest('hex')});

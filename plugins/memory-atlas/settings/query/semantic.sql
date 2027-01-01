@@ -1,7 +1,9 @@
 -- Из обеих баз разрешено только чтение. Для найденного источника проверяется текущий текст.
 .bail on
 .timeout 15000
-ATTACH 'file:intent/memory.db?mode=ro' AS q;
+-- Долгоживущий FastEmbed даёт тот же набор входных колонок. CLI остаётся резервным путём.
+ATTACH CASE WHEN EXISTS(SELECT 1 FROM fsdir('intent') WHERE name='intent/vectors.db')
+            THEN 'file:intent/vectors.db?mode=ro' ELSE 'file:intent/memory.db?mode=ro' END AS q;
 ATTACH (SELECT catalog FROM runtime) AS lib;
 BEGIN;
 CREATE TEMP TABLE qv AS SELECT u.leader,v.id vector,v.embedding_model model

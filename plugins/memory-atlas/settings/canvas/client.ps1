@@ -73,6 +73,8 @@ try {
         if (($existing.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) {throw 'Unexpected link in workspace path.'}
     }
     $vars=@("ATLAS_PORT=$Port","ATLAS_PROFILE=$root","ATLAS_BIN=$Resources\bin","ATLAS_MODELS=$Resources\models","USERPROFILE=$env:USERPROFILE","LOCALAPPDATA=$env:LOCALAPPDATA","APPDATA=$env:APPDATA")
+    $codex=Get-Command codex.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($codex -and (Test-Path -LiteralPath $codex.Source -PathType Leaf)) { $vars+="ATLAS_CODEX_EXE=$($codex.Source)" }
     if ($vars -match "[\r\n]") {throw 'Unexpected characters in home path.'}
     [IO.File]::WriteAllLines($envFile,[string[]]$vars,$utf8)
     $arguments='"'+$node+'" --env-file="'+$envFile+'" --permission --allow-child-process --allow-fs-read=* "--allow-fs-write='+$desk+'" "--allow-fs-write='+$requests+'" "'+$red+'" --userDir "'+$desk+'" --settings "'+$config+'"'

@@ -1,13 +1,26 @@
+async function textIndex(dir,job){
+  // План уже разбит на фрагменты. Единственное ранжирование выполняем после проверки фильтров.
+  const db=join(dir,'query.db'),sql=join(A.client,'query');
+  expect(!exists(db)&&exists(join(dir,'sections.jsonl')),'Для подбора нужна новая папка запроса и список фрагментов.');
+  fs.copyFileSync(join(dir,'sections.jsonl'),join(dir,'parts.jsonl'),fs.constants.COPYFILE_EXCL);
+  const arg=f=>f.split(path.sep).join('/').replace(/'/g,"''");
+  const context="CREATE TEMP TABLE library AS SELECT '"+arg(A.catalog)+"' path,'"+arg(join(sql,'hints.json'))+"' prefs; BEGIN;";
+  const opts=['-batch','-bail','-init','NUL','-cmd',context,'query.db'];
+  await run(join(A.bin,'sqlite3.exe'),opts,dir,{log:'search.log',handle:job,stdin:utf(join(sql,'search.sql'))+'\nCOMMIT;\n'});
+}
 async function execute(id){
   const dir=safeDir(A.requests,id),job=A.jobs.get(id),opts=read(join(dir,'options.json'));
   let state=getJob(id);
   const started=A.now(),timeline=[];
+  job.controller=new A.AbortController();
+  state.queueMs=Math.max(0,Date.now()-Date.parse(state.created));
+  let packet=null;
   const notes=[],assets=[];
   let web=[],answer=null,ai=null;
   function set(stage,note,progress,done=false){
     if(job.cancelled&&!done)fail('Запрос остановлен. Уже найденные материалы остаются доступны.',409);
     const ms=Math.round(A.now()-started);
-    state={...state,stage,note,progress,done,ms};
+    state={...state,stage,note,progress:Math.max(state.progress||0,progress||0),done,ms,stageAt:now()};
     timeline.push({stage,ms,note});
     save(join(dir,'progress.json'),timeline);
     save(join(dir,'status.json'),state);
@@ -15,12 +28,18 @@ async function execute(id){
   function preview(){
     if(!answer)return;
     const result=compose(answer,dir,opts,assets,web,notes,ai);
+    packet=result;
+    state.firstMs??=Math.round(A.now()-started);
+    state.found=result.summary.documents;
+    state.links=web.reduce((total,g)=>total+g.rows.length,0);
+    state.webIssue=web.find(g=>g.error)?.error||null;
     save(join(dir,'result.json'),result);
     state.revision++;
     save(join(dir,'status.json'),state);
   }
   try{
     if(opts.root){
+      release(id);
       const pass=await nextAnswer(dir,opts,job,set,state);
       state.generated=pass.generated;
       state.revision++;
@@ -29,12 +48,30 @@ async function execute(id){
     }
     set('prepare','Проверяю область и разбираю Markdown',5);
     const md=utf(join(dir,'request.md')),patterns=opts.links.filter(t=>['exact:match','rx:match'].includes(t.to));
+    if(opts.webOnly){
+      release(id);
+      set('web','Открываю отмеченные источники',25);
+      web=await lookup(opts.links,dir,job,note=>set('web',note,40));
+      if(job.cancelled)throw Error('cancelled');
+      const packet=fromNet(web,opts);
+      state.links=packet.summary.links;state.webIssue=web.find(g=>g.error)?.error||null;
+      state.firstMs=Math.round(A.now()-started);
+      save(join(dir,'input.md'),web.map(g=>g.query).join('\n'));
+      save(join(dir,'result.json'),packet);save(join(dir,'graph.json'),packet.graph);
+      save(join(dir,'subAGENTS.md'),webMemo(packet));
+      state.revision++;
+      set('ready',state.links?'Найдено в интернете · '+state.links:state.webIssue||'Нет новых ссылок',100,true);
+      return;
+    }
     // Вложения-задания участвуют в запросе на месте ссылки. Текст файла — только данные.
     const chunks=new Map(),files=new Map();
     for(const t of opts.links)if(t.file&&(t.role==='query'||!files.has(t.file)))files.set(t.file,t);
     let serial=0;
     for(const ref of files.values()){
-      const x=await inspectFile(ref,dir,++serial,msg=>set('read',msg,9));
+      const x=await inspectFile(ref,dir,++serial,msg=>set('read',msg,9),opts.vision,(src,u)=>{
+        release(id);return describePicture(src,u,job,set);
+      });
+      if(job.cancelled)throw Error('cancelled');
       chunks.set(ref.file,{name:x.name,role:ref.role,text:x.text.trim()?x.text:x.name+' '+x.sha256});
       for(const note of x.notes)notes.push(x.name+' · '+note);
       delete x.text;
@@ -65,45 +102,62 @@ async function execute(id){
     const input=segments.filter(Boolean).join('\n\n').trim()||patterns.map(x=>x.value).join('\n')||scope.filters.join(' ');
     expect(input,'Добавьте текст вопроса или файл с данными.');
     save(join(dir,'input.md'),input+'\n');
+    if(input.length>12000)set('parts','Разбираю текст · '+Math.ceil(input.length/1024)+' тыс. знаков',13);
     const parts=await planSections(input,dir,origins);
+    state.parts=parts.length;
     set('search',parts.length>1?'Сопоставляю фрагменты · '+parts.length:'Сопоставляю материалы',18);
-    await task(dir,'search',[],{handle:job});
+    await textIndex(dir,job);
     if(exact)await literalHits(dir,patterns);
-    else if(boost(dir,opts,assets))await rank(dir);
+    else {boost(dir,opts,assets);await rank(dir);}
     answer=collect(dir,scope,exact);
     if(!scope.paths.length)notes.push('В выбранном срезе нет публикаций. Снимите ограничение по дате или области.');
     preview();
-    if(opts.links.some(x=>x.to.startsWith('web:'))){
-      set('web','Проверяю отмеченные внешние запросы',39);
-      web=await lookup(opts.links,dir);
+    // После первой выборки оставляем обе полосы поиска свободными для следующих вопросов.
+    release(id);
+    const remote=opts.links.filter(x=>x.to.startsWith('web:'));
+    const localQuestion=plain(md.replace(/!?\[(?:\\.|[^\]\\])*\]\(web:[^)]+\)/gu,'')).trim()||assets.length;
+    if(remote.length){
+      set('web','Проверяю интернет-источники',35);
+      web=await lookup(opts.links,dir,job,note=>set('web',note,38));
       for(const g of web)if(g.error)notes.push(g.provider+' · '+g.error);
       preview();
     }
-    if(opts.semantic&&!exact&&scope.paths.length){
-      set('semantic','Сопоставляю смысл и проверяю фрагменты',54);
+    if(opts.semantic&&!exact&&scope.paths.length&&(!remote.length||localQuestion)){
       try{
-        await task(dir,'semantic',[],{handle:job});
+        if(opts.retrieval==='chatgpt')await assistSearch(dir,job,set,notes);
+        else await meaning(id,dir,job,set);
         answer=collect(dir,scope,false);
-      }catch{notes.push('Семантический индекс не дал проверяемого результата. Сохранены текстовые совпадения.');}
+      }catch(e){
+        if(job.cancelled)throw e;
+        save(join(dir,'semantic-error.json'),{message:e.message,cli:e.cliError||'',code:e.code||e.cliCode});
+        notes.push(e.public||'Поиск по смыслу недоступен. Сохранены текстовые совпадения.');
+      }
       preview();
     }
-    if(!exact&&answer.summary.matched&&opts.assistant&&
-       !opts.links.some(x=>x.to==='atlas:extract')){
-      set('summary','Локальная модель сопоставляет основания',78);
+    if((!exact||opts.engine==='chatgpt'&&answer.summary.mode!=='каталог')&&answer.summary.matched&&opts.assistant&&
+       (!remote.length||localQuestion)&&!opts.links.some(x=>x.to==='atlas:extract')){
       try{
-        const packet=read(join(dir,'result.json'));
-        prepareFacts(dir,packet);
-        await task(dir,'summarize',['SEED='+opts.seed],{handle:job});
-        state.generated=true;
-        ai=checkDraft(modelDraft(dir,answer),packet);
-        if(!ai.valid)notes.push(draftWarning(ai));
-      }catch{notes.push('Модель не завершила ответ. Собрана проверяемая сводка из фрагментов.');}
+        if(opts.engine==='chatgpt'){
+          ai=await gptDraft(dir,dir,packet,'',job,set);
+          if(!ai)notes.push('Передача в ChatGPT отменена. Сохранены выдержки.');
+        }else{
+          prepareFacts(dir,packet);
+          await localDraft(dir,opts,job,set);
+          ai=checkDraft(modelDraft(dir,answer),packet);
+        }
+        state.generated=!!ai;
+        if(ai&&!ai.valid)notes.push(draftWarning(ai));
+      }catch(e){
+        if(job.cancelled)throw e;
+        notes.push(e.public||'Модель не завершила ответ. Сохранены проверяемые фрагменты.');
+      }
+      if(!job.cancelled)preview();
     }
     if(job.cancelled)fail('Запрос остановлен. Уже найденные материалы остаются доступны.',409);
-    preview();
-    set('ready',notes.length?'Готово с замечаниями':'Готово',100,true);
+    const hint=state.links?'Найдено в интернете · '+state.links:remote.length?state.webIssue||'Нет новых ссылок':null;
+    set('ready',hint||(notes.length?'Готово с замечаниями':'Готово'),100,true);
   }catch(e){
-    const reason=e.public||'Локальный обработчик прервал запрос. Подробности сохранены в журнале этого запроса.';
+    const reason=job.cancelled?'Запрос остановлен. Уже найденные материалы остаются доступны.':e.public||'Локальный обработчик прервал запрос. Подробности сохранены в журнале этого запроса.';
     save(join(dir,'error.json'),{stage:state.stage,error:e.message,stack:String(e.stack).split('\n').slice(0,6),cli:e.cliError||null});
     set(job.cancelled?'stopped':'error',reason,state.progress,true);
   }finally{
@@ -112,12 +166,20 @@ async function execute(id){
       if(state.stage==='ready'&&!job.cancelled)A.pending.push({id:job.next});
       else stopChain(job.next);
     }
+    release(id);
   }
 }
-A.pending.push({id:msg.id});
-while(A.active.size<Math.max(1,Math.min(3,Number(A.prefs.parallel)||1))&&A.pending.length){
-  const next=A.pending.shift();
-  A.active.add(next.id);
-  await execute(next.id);
+function release(id){
+  A.reading.delete(id);
+  while(A.reading.size<Math.max(1,Math.min(6,Number(A.prefs.parallel)||1))&&A.pending.length){
+    const next=A.pending.shift();
+    if(!A.jobs.has(next.id)||A.active.has(next.id))continue;
+    A.active.add(next.id);A.reading.add(next.id);
+    execute(next.id).catch(e=>{
+      A.active.delete(next.id);A.jobs.delete(next.id);release(next.id);
+      node.warn('Обработка прервана · '+(e.code||e.name));
+    });
+  }
 }
+if(A.jobs.has(msg.id)){A.pending.push({id:msg.id});release(null);}
 return null;

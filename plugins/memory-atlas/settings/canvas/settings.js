@@ -48,7 +48,9 @@ const runtime = Object.freeze({
   acorn:require('acorn'),stripTypes:require('node:module').stripTypeScriptTypes,
   markdown:require('markdown-it')({html:false,linkify:false}),
   node:process.execPath, env:process.env,
-  jobs:new Map(), active:new Set(), pending:[], now:()=>performance.now()
+  jobs:new Map(), active:new Set(), reading:new Set(), pending:[], now:()=>performance.now(),
+  index:{loaded:false,rows:new Map(),graphs:new Map(),bytes:0},AbortController,
+  runner:require('./adapters.cjs')({userDir,models,prefs})
 });
 const hosts = new Set(['127.0.0.1:'+port, 'localhost:'+port]);
 const policy = [

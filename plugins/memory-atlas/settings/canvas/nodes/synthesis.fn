@@ -33,6 +33,11 @@ function compose(answer,dir,opts,assets,web,notes,ai){
     const missing=gaps.flatMap(q=>q.missing).slice(0,4).map(x=>x.replace(/^[^ ·]+/u,k=>k.toUpperCase()));
     lead='Нет совпадений для «'+missing.join('», «')+'».';
   }
+  if(!hits.length&&web.length){
+    const headline=web.find(g=>g.rows.length&&g.summary)?.summary;
+    lead=headline||links[0]?.snippet||links[0]?.title||web.find(g=>g.error)?.error||
+      (web.some(g=>g.excluded)?'Все подходящие ссылки уже есть на карте веб-поиска.':'Поисковик не вернул подходящих страниц.');
+  }
   // В заголовок попадают только адресные фрагменты. Собственную ссылку получает каждый из них.
   const leadParts=[],snippets=new Set();
   if(summary.mode!=='каталог'&&hits.length){
@@ -114,7 +119,8 @@ function compose(answer,dir,opts,assets,web,notes,ai){
     if(summary.tableRows>leadParts.length)write('- В полную подборку вошло строк — '+summary.tableRows+'. См. раздел «Строки таблиц».');
     write('');
   }
-  if(opts.parent)write('Продолжение запроса '+opts.parent+'.','');
+  if(opts.parent)write('Продолжение ['+(opts.parentKind==='answer'?'ответа '+opts.parentPass:opts.parentKind==='change'?'правки':'запроса')+' · '+
+    title(opts.parentTitle||opts.parent)+']('+A.origin+'/#'+(opts.parentKind==='change'?'edit-':'')+opts.parent+').','');
   // Черновик доступен отдельно в личном отчёте. Даже валидный номер ссылки не доказывает пересказ.
   if(summary.mode==='каталог')write('## Разделы памяти','',lead,'');
   if(steps.length&&summary.mode!=='каталог'){
@@ -209,12 +215,12 @@ function compose(answer,dir,opts,assets,web,notes,ai){
   write('[Открыть зафиксированный запрос на этом устройстве]('+A.origin+'/#'+basename(dir)+')','');
   const exported=file.join('\n').replace(/\n{3,}/g,'\n\n');
   save(join(dir,'subAGENTS.md'),exported);
-  return {lead,leadParts,summary,audit,scope,notes:[...notes],attachments:assets,web,ai,
+  return {engine:opts.engine,lead,leadParts,summary,audit,scope,notes:[...notes],attachments:assets,web,ai,
     questions:questions.slice(0,80).map(({facts,...q})=>({...q,hits:q.hits.slice(0,180)})),gaps:gaps.length,missing:gaps.slice(0,16).map(({facts,...q})=>q),cards:cards.slice(0,30),
     sources:sources.slice(0,180).map(({guidance,columns,sentence,focus,...x})=>({...x,parts:x.parts.slice(0,20)})),sourceCount:sources.length,
     graph:graph.nodes.length<=220?graph:null,graphCount:graph.nodes.length,
     files:['answer','parts','trace','basis','input','matches','request','graph','sources',
-      ...(exists(join(dir,'Ответ.md'))?['summary','details']:[]),...(web.length?['web']:[])]};
+      ...(exists(join(dir,'Ответ.md'))?opts.engine==='chatgpt'?['summary']:['summary','details']:[]),...(web.length?['web']:[])]};
 }
 function modelDraft(dir,answer){
   const db=readyDB(dir);

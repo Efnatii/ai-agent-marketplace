@@ -232,14 +232,15 @@ window.AtlasTools=function({show,body,close,api,insert,escapeLabel,icon,notice,p
   function web(value,state={}){
     const box=begin('Поиск в интернете','mmWeb'),prefs=flags();
     const available=prefs.web?.length?prefs.web:['wikipedia'];
-    let source=state.source||available[0];
+    let source=state.source&&available.includes(state.source)?state.source:settings().webRoute==='chatgpt'&&available.includes('chatgpt')?'chatgpt':available.includes(prefs.defaultProvider)?prefs.defaultProvider:available[0],account=null;
     const query=field('Только этот текст получит поисковик',state.text??value,'textarea','mmPublic');
     query.maxLength=1800;query.rows=3;
     const listed=make('mmProviders');
     const map=button('Карта веб-поиска',()=>ledger(()=>web(value,{source,text:query.value})),'mmMap','route',true);
     const counter=text('','mmNumber');map.append(counter,mark('forward'));
     const note=text('','mmHelp');
-    box.append(make('mmExactShare',mark('world'),query),listed,map);
+    const webModel=modelField('webRoute',settings().gpt?.webRoute,c=>saveSettings({...settings(),gpt:{...settings().gpt,webRoute:c}}));
+    box.append(make('mmExactShare',mark('world'),query),listed,webModel,map);
     const apply=commit(box,'Добавить в Markdown',()=>{
       const q=query.value.trim();
       if(!q||q.length>1800)throw Error('Для внешнего поиска выберите фрагмент до 1 800 знаков.');
@@ -248,11 +249,14 @@ window.AtlasTools=function({show,body,close,api,insert,escapeLabel,icon,notice,p
     const buttons=[];
     const choose=k=>{
       source=k;
+      webModel.hidden=k!=='chatgpt';if(!webModel.hidden)webModel.activate();
       for(const b of buttons)b.setAttribute('aria-pressed',String(k===b.dataset.provider));
       const strict=k==='brave';
-      note.textContent=strict?(prefs.strictProvider?'Передача только с согласованным списком запретов':'Строгий поиск требует ключ Brave'):
-        'Повторы исключаются на устройстве';
-      apply.disabled=!query.value.trim()||strict&&!prefs.strictProvider||query.value.length>1800;
+      note.textContent=k==='chatgpt'?(account?.ok?'Через ваш аккаунт · расход лимита Codex':account?.note||'Проверяю вход в ChatGPT…'):
+        strict?(prefs.strictProvider?'Передача только с согласованным списком запретов':'Строгий поиск требует ключ Brave'):
+        k==='google-search'||k==='yandex-search'?'Прямой запрос · сайт может потребовать проверку':
+        k==='news'?'Материалы из новостной ленты':'Повторы исключаются на устройстве';
+      apply.disabled=!query.value.trim()||strict&&!prefs.strictProvider||k==='chatgpt'&&!account?.ok||query.value.length>1800;
     };
     for(const k of available){
       const name=k==='brave'?'Brave':providers[k]||k;
@@ -261,6 +265,13 @@ window.AtlasTools=function({show,body,close,api,insert,escapeLabel,icon,notice,p
       listed.append(b);buttons.push(b);
     }
     safe(async()=>{const r=await api('webmap',{limit:1});counter.textContent=String(r.total);})();
+    if(available.includes('chatgpt'))safe(async()=>{
+      account=await api('account');
+      if(!box.isConnected)return;
+      const g=buttons.find(x=>x.dataset.provider==='chatgpt');
+      if(g){g.dataset.hint=account.note;g.classList.toggle('notReady',!account.ok);}
+      choose(source);
+    })();
     query.addEventListener('input',()=>choose(source));enter(query,apply,true);choose(source);toFocus(query);
   }
   async function ledger(back=null){
@@ -390,9 +401,146 @@ window.AtlasTools=function({show,body,close,api,insert,escapeLabel,icon,notice,p
     }
     return {seedName,amountName};
   }
+  const taskNames={engine:'Сводка',retrieval:'Поиск по смыслу',vision:'Изображения',edits:'Правки',webRoute:'Интернет'};
+  const effortName={none:'Без рассуждения',minimal:'Минимум',low:'Низкий',medium:'Средний',high:'Высокий',xhigh:'Очень высокий',max:'Максимум',ultra:'Ультра',persistent:'Длительный'};
+  const modelName=c=>c?.name||c?.model||'ChatGPT';
+  const modelLine=c=>modelName(c)+(c?.effort?' · '+(effortName[c.effort]||c.effort):'');
+  let catalog=null,expires=0;
+  async function modelsFor(task,refresh=false){
+    if(refresh||!catalog||Date.now()>expires){
+      expires=Date.now()+60000;
+      catalog=api('models',{refresh}).then(v=>v.items).catch(e=>{catalog=null;throw e;});
+    }
+    const list=(await catalog).filter(x=>task!=='vision'||x.images);
+    if(!list.length)throw Error('Нет доступных моделей для этой задачи.');
+    return list;
+  }
+  async function ensureGPT(task,selected){
+    const list=await modelsFor(task);
+    const row=selected?.model?list.find(x=>x.model===selected.model):list.find(x=>x.primary)||list[0];
+    if(!row||selected?.effort&&!row.efforts.includes(selected.effort))throw Error('Обновите выбор модели · '+taskNames[task]);
+    return {model:row.model,name:row.name,effort:selected?.effort||row.normal};
+  }
+  function modelField(task,choice,change){
+    const label=taskNames[task];
+    let current=choice,pending;
+    const chip=button('Выбрать GPT · '+label,open,'profileGPT');
+    chip.dataset.gpt=task;
+    function paint(c,missing=false){
+      chip.replaceChildren(text(c?modelName(c):'Выбрать модель','profileName'),text(missing?'Недоступно':effortName[c?.effort]||c?.effort||'','profileLevel'),mark('forward'));
+      chip.setAttribute('aria-label',label+' · '+(missing?'Недоступно · ':'')+modelLine(c)+' · Выбрать модель и рассуждение');
+      chip.classList.toggle('missing',missing);
+    }
+    paint(choice);
+    chip.activate=()=>{
+      if(pending||current?.model)return;
+      pending=ensureGPT(task,current).then(v=>{if(!current?.model){current=v;paint(v);}}).catch(()=>paint(null,true)).finally(()=>pending=null);
+    };
+    async function open(){
+      const pane=node('dialog','modelPicker');
+      pane.setAttribute('aria-label',label+' · Модель и рассуждение');
+      const title=text(label,'pickerTask'),note=text('','pickerHint');
+      const back=button('Назад',()=>pane.close(),'modelBack','left');
+      const reload=button('Обновить перечень моделей',()=>load(true),'modelReload','repeat');
+      const first=make('modelStrip',back,title,reload);
+      const models=make('modelList'),efforts=make('effortList');
+      const modelBlock=make('modelGroup',text('Модель','pickerCaption'),models);
+      const effortBlock=make('modelGroup',text('Рассуждение','pickerCaption'),efforts);
+      let rows=[],selected=null,difficulty;
+      const use=button('Выбрать модель',()=>{
+        if(!selected)return;
+        current={model:selected.model,name:selected.name,effort:difficulty};
+        change(current);paint(current);pane.close();
+      },'useModel','check');
+      use.disabled=true;
+      pane.append(first,make('modelGrid',modelBlock,effortBlock),make('pickerFoot',note,use));
+      pane.addEventListener('close',()=>{pane.remove();chip.focus({preventScroll:true});},{once:true});
+      pane.addEventListener('keydown',e=>{
+        e.stopPropagation();
+        if(!['ArrowUp','ArrowDown','Home','End'].includes(e.key)||!e.target.closest('.modelList,.effortList'))return;
+        e.preventDefault();const all=[...e.target.parentElement.children],offset=e.key==='ArrowUp'?-1:1;
+        all[e.key==='Home'?0:e.key==='End'?all.length-1:(all.indexOf(e.target)+offset+all.length)%all.length].focus();
+      });
+      pane.addEventListener('click',e=>{
+        if(e.target!==pane)return;
+        const r=pane.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)pane.close();
+      });
+      body.append(pane);pane.showModal();
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches)pane.animate([{opacity:0,transform:'translateY(6px) scale(.985)'},{opacity:1,transform:'none'}],{duration:180});
+      function pickLevel(key){
+        difficulty=key;
+        for(const a of efforts.children)a.setAttribute('aria-pressed',String(key===a.dataset.effort));
+        note.textContent=selected.model+(key?' · '+key:'');
+        use.disabled=false;
+      }
+      function pickModel(x,value){
+        selected=x;
+        for(const a of models.children)a.setAttribute('aria-pressed',String(x.model===a.dataset.modelId));
+        efforts.replaceChildren();
+        for(const f of x.efforts){
+          const option=button(effortName[f]||f,()=>pickLevel(f),'selectEffort');
+          option.dataset.effort=f;
+          if(f===x.normal)option.classList.add('standard');
+          efforts.append(option);
+        }
+        if(!x.efforts.length)efforts.append(text('Задаёт модель','mmHelp'));
+        pickLevel(x.efforts.includes(value)?value:x.normal);
+      }
+      async function load(refresh=false){
+        reload.disabled=true;use.disabled=true;
+        const preserve=selected?{model:selected.model,effort:difficulty}:current;
+        for(const b of pane.querySelectorAll('.selectModel,.selectEffort'))b.disabled=true;
+        note.textContent='Читаю список из Codex…';
+        try{
+          rows=await modelsFor(task,refresh);
+          if(!pane.open)return;
+          models.replaceChildren();
+          for(const x of rows){
+            const a=button(x.name,()=>pickModel(x,selected?.model===x.model?difficulty:current?.model===x.model?current.effort:undefined),'selectModel');
+            a.dataset.modelId=x.model;
+            if(x.primary)a.classList.add('standard');
+            models.append(a);
+          }
+          const old=rows.find(r=>r.model===preserve?.model);
+          pickModel(old||rows.find(r=>r.primary)||rows[0],old&&preserve.effort);
+          if(!old&&preserve?.model){note.textContent='Прежняя модель недоступна. Выберите другую.';use.disabled=true;}
+          models.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+        }catch(e){note.textContent=e.message;models.replaceChildren();efforts.replaceChildren();}
+        finally{reload.disabled=false;}
+      }
+      await load();
+    }
+    return chip;
+  }
+  function engineOptions(current,select,help){
+    const wrap=make('engineChoice'),controls=[],values=[['extract','Выдержки'],['local','Локально'],['chatgpt','ChatGPT']];
+    wrap.setAttribute('role','group');wrap.setAttribute('aria-label','Источник сводки');
+    let account=null;
+    const draw=()=>{
+      for(const b of controls)b.setAttribute('aria-pressed',String(b.dataset.engine===current));
+      if(help)help.textContent=current==='chatgpt'?(account?.ok?'Перед отправкой покажу фрагменты':account?.note||'Проверяю вход…'):
+        current==='local'?'На устройстве · черновик со ссылками':'Быстро · только выдержки';
+    };
+    for(const [k,name] of values){
+      const b=button(name,async()=>{
+        if(k==='chatgpt'&&!account?.ok)throw Error(account?.note||'Проверяю вход в ChatGPT.');
+        if(current!==k){current=k;draw();await select(k);}
+      },'modelPick');
+      b.dataset.engine=k;
+      b.disabled=k==='local'&&!flags().assistant||k==='chatgpt';
+      controls.push(b);wrap.append(b);
+    }
+    draw();
+    safe(async()=>{
+      account=await api('account');if(!wrap.isConnected)return;
+      const g=controls[2];g.disabled=false;g.dataset.hint=account.note;
+      g.classList.toggle('notReady',!account.ok);draw();
+    })();
+    return wrap;
+  }
   function engine(){
-    const box=begin('Сборка ответа','mmEngine'),s=settings(),opts=flags();
-    const result={...s},device=text('На устройстве','mmHelp');
+    const box=begin('Модели клиента','mmEngine'),s=settings(),opts=flags();
+    const result={...s,gpt:{...s.gpt}},device=text('На устройстве','mmHelp');
     const more=button('Проходы',()=>{extra.hidden=!extra.hidden;more.setAttribute('aria-expanded',String(!extra.hidden));if(!extra.hidden)pulse(extra);},'mmPassMore','repeat',true);
     const extra=make('mmPassOptions'),seed=field('Seed',s.seed??'','text'),times=field('Проходы',s.passes||1,'number');
     const dice=button('Новый случайный seed',()=>{seed.value=String(crypto.getRandomValues(new Uint32Array(1))[0]%4294967295);pulse(seed);},'mmDice','dice');
@@ -400,18 +548,71 @@ window.AtlasTools=function({show,body,close,api,insert,escapeLabel,icon,notice,p
     const reuse=toggle('Учесть предыдущий ответ','',s.usePrevious!==false,v=>result.usePrevious=v);
     extra.append(line,reuse);
     extra.hidden=!s.passes&&s.seed==null;more.setAttribute('aria-expanded',String(!extra.hidden));
-    const area=make('passOptions',more,extra);area.hidden=!s.assistant;
-    box.append(toggle('По смыслу','Сопоставить фрагменты с вопросом',s.semantic,v=>result.semantic=v,!opts.semantic),
-      toggle('Локальная модель','Черновик с проверкой ссылок',s.assistant,v=>{result.assistant=v;area.hidden=!v;},!opts.assistant));
-    if(opts.assistant)box.append(area);
-    commit(box,'Применить',()=>{
+    const area=make('passOptions',more,extra);
+    const select=k=>{
+      result.engine=k;result.assistant=k!=='extract';area.hidden=!result.assistant;
+      seedName.hidden=k!=='local';line.classList.toggle('onlyAmount',k==='chatgpt');
+    };
+    select(s.engine||(s.assistant?'local':'extract'));
+    const roles=make('taskRoutes'),clouds=[];
+    const hint=text('','mmHelp roleHelp');
+    const tasks=[
+      ['retrieval','Поиск по смыслу',s.semantic&&opts.semantic,'Текст','Локально','GPT подбирает синонимы и сортирует выдержки.'],
+      ['vision','Изображения',opts.vision,'OCR','Локально','GPT увидит изображение целиком, включая метаданные.'],
+      ['edits','Правки',opts.assistant,'Правила','Локально','GPT предлагает замену, если правило не распознало правку.'],
+      ['webRoute','Интернет',false,'Поисковик',null,'Только запросы, отмеченные для интернета.']
+    ];
+    const picks=new Map(['engine',...tasks.map(t=>t[0])].map(k=>[k,modelField(k,result.gpt[k],v=>result.gpt[k]=v)]));
+    const describe=()=>{
+      const cloud=['engine',...tasks.map(a=>a[0])].some(k=>result[k]==='chatgpt');
+      hint.hidden=!cloud;device.hidden=cloud;
+      for(const [k,f] of picks){f.hidden=result[k]!=='chatgpt';if(!f.hidden)f.activate();}
+      hint.textContent='Перед отправкой покажу данные. Расходуется лимит Codex.';
+    };
+    for(const [key,label,on,off,local,description] of tasks){
+      const line=make('taskRoute'),options=make('engineChoice');
+      const available=key==='retrieval'?opts.semantic:key==='edits'?opts.assistant:key==='vision'?opts.vision:false;
+      let mode=s[key]||(on?'local':'off');
+      if(mode==='local'&&!available)mode='off';
+      result[key]=mode;
+      options.setAttribute('role','group');options.setAttribute('aria-label',label);
+      const choose=v=>{
+        result[key]=v;
+        for(const item of options.children)item.setAttribute('aria-pressed',String(item.dataset.value===v));
+        describe();
+      };
+      for(const [v,name] of [['off',off],['local',local],['chatgpt','GPT']]){
+        if(!name)continue;
+        const control=button(name,()=>choose(v),'modelPick');
+        control.dataset.task=key;control.dataset.value=v;
+        control.setAttribute('aria-label',label+' · '+name);
+        control.disabled=v==='local'&&!available||v==='chatgpt';
+        if(v==='chatgpt'){clouds.push(control);control.dataset.hint=description;}
+        options.append(control);
+      }
+      line.append(text(label,'taskName'),options,picks.get(key));roles.append(line);choose(mode);
+    }
+    safe(async()=>{
+      const account=await api('account');if(!box.isConnected)return;
+      for(const control of clouds){
+        control.disabled=!account.ok||control.dataset.task==='webRoute'&&!opts.web?.includes('chatgpt');
+        if(!account.ok)control.dataset.hint=account.note;
+      }
+    })();
+    const group=engineOptions(result.engine,k=>{select(k);describe();},device);
+    group.setAttribute('aria-label','Сводка и повторные ответы');
+    const top=make('summaryChoice',text('Сводка','taskName'),group,picks.get('engine'));
+    box.append(top,roles,area);
+    describe();
+    commit(box,'Применить',async()=>{
+      for(const [k,control] of picks)if(!control.hidden)result.gpt[k]=await ensureGPT(k,result.gpt[k]);
       if(!extra.hidden&&result.assistant){
-        if(seed.value&&(!/^\d{1,10}$/u.test(seed.value)||Number(seed.value)>4294967294))throw Error('Seed от 0 до 4294967294.');
+        if(result.engine==='local'&&seed.value&&(!/^\d{1,10}$/u.test(seed.value)||Number(seed.value)>4294967294))throw Error('Seed от 0 до 4294967294.');
         if(!times.value||!times.checkValidity())throw Error('За один раз можно запросить от 1 до 32 проходов.');
-        result.passes=Number(times.value);result.seed=seed.value?Number(seed.value):undefined;
+        result.passes=Number(times.value);result.seed=result.engine==='local'&&seed.value?Number(seed.value):undefined;
       }else{delete result.passes;delete result.seed;delete result.usePrevious;}
-      saveSettings(result);close();
-    },device);
+      result.semantic=result.retrieval!=='off';saveSettings(result);close();
+    },make('deviceHelp',device,hint));
   }
   async function area(value){
     const box=begin('Область поиска','mmScope'),f=field('Проект, метка, объект или раздел',value,'search');
@@ -433,13 +634,14 @@ window.AtlasTools=function({show,body,close,api,insert,escapeLabel,icon,notice,p
     const r=await api('targets');if(!box.isConnected)return;
     names.push(...r.items.map(t=>t.scope),...r.items.flatMap(t=>t.tags||[]),...r.items.map(t=>t.object));draw();
   }
-  function consent(lines,perform){
+  function consent(lines,perform,model=null){
     const box=begin('Внешний запрос','mmConsent');
+    if(model)box.append(text(modelLine(model),'packetModel'));
     for(const line of lines){
       const split=line.indexOf(' · ');
       box.append(make('mmDisclosure',mark('world'),make('mmWords',text(line.slice(0,split),'mmHelp'),text(line.slice(split+3)))));
     }
-    commit(box,'Выполнить поиск',async()=>{close();await perform();},'Отправить только эти фрагменты','out');
+    commit(box,'Выполнить поиск',async()=>{close();await perform();},lines.some(v=>v.startsWith('ChatGPT ·'))?'ChatGPT · расход лимита Codex. Только выделенный текст.':'Отправить только эти фрагменты','out');
   }
   function storage(value,preset,save,back=null){
     const box=begin('Интерфейс хранилища','mmStorage',back);
@@ -473,5 +675,5 @@ window.AtlasTools=function({show,body,close,api,insert,escapeLabel,icon,notice,p
     fieldUrl.addEventListener('input',update);enter(fieldUrl,ok);
     update();toFocus(fieldUrl);
   }
-  return {inlineNumbers,storage,link,dates,exact,web,ledger,tags,access,engine,area,consent,chips,toggle,commit,begin,button,make,text,field,mark,pulse,enter};
+  return {modelField,modelLine,modelName,ensureGPT,taskNames,engineOptions,inlineNumbers,storage,link,dates,exact,web,ledger,tags,access,engine,area,consent,chips,toggle,commit,begin,button,make,text,field,mark,pulse,enter};
 };

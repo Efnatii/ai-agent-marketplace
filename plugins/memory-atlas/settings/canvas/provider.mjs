@@ -3,7 +3,7 @@ import {Client} from '@modelcontextprotocol/sdk/client/index.js';
 import {StdioClientTransport} from '@modelcontextprotocol/sdk/client/stdio.js';
 import {readFileSync} from 'node:fs';
 const [cwd,file]=process.argv.slice(2);
-const client=new Client({name:'memory-atlas',version:'0.6.1'},{capabilities:{}});
+const client=new Client({name:'memory-atlas',version:'0.6.2'},{capabilities:{}});
 try{
   const args=JSON.parse(readFileSync(file,'utf8'));
   const transport=new StdioClientTransport({command:process.execPath,args:['./server.mjs'],cwd,stderr:'ignore'});

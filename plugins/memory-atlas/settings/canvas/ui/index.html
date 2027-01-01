@@ -10,9 +10,11 @@
 <link rel="stylesheet" href="/assets/readers.css">
 <link rel="stylesheet" href="/assets/writing.css">
 <link rel="stylesheet" href="/assets/paper.css">
+<link rel="stylesheet" href="/assets/activity.css">
+<script defer src="/assets/activity.js"></script>
 <script defer src="/assets/writer.js"></script>
 <script defer src="/assets/readers.js"></script>
-<script defer src="/assets/controls.js"></script><script defer src="/assets/board.js"></script>
+<script defer src="/assets/controls.js"></script><script defer src="/assets/placement.js"></script><script defer src="/assets/board.js"></script>
 <script defer src="/assets/markdown.js"></script><script defer src="/assets/graph.js"></script>
 <script defer src="/assets/motion.js"></script><script defer src="/assets/canvas.js"></script>
 </head><body>
@@ -70,9 +72,11 @@
         </div>
         <article class="result" aria-live="polite">
           <div class="answer">
+            <div class="fromAnswer" hidden></div>
             <div class="rubric"><span class="dot"></span><span class="rubricText"></span><span class="passNav" hidden></span></div>
             <h2></h2>
             <div class="prose"></div>
+            <div class="webRibbon" hidden></div>
             <div class="actions">
               <button class="more" data-key="open"><i data-icon="document"></i><span>subAGENTS.md</span><i data-icon="out"></i></button>
               <button class="expand" data-key="proof" aria-label="Источники"><i data-icon="layers"></i></button>
@@ -93,6 +97,7 @@
         <div class="mapbar" role="group" aria-label="Вид графа">
           <button data-key="unmap" aria-label="К ответу"><i data-icon="left"></i></button>
           <button data-key="fit" aria-label="Весь проект"><i data-icon="fit"></i></button>
+          <button data-key="organize" aria-label="Автораскладка" data-hint="Автораскладка"><i data-icon="organize"></i></button>
           <button data-key="zoomOut" aria-label="Отдалить"><i data-icon="minus"></i></button>
           <button data-key="zoomReset" aria-label="Вернуть 100 процентов">100%</button>
           <button data-key="zoomIn" aria-label="Приблизить"><i data-icon="plus"></i></button>
@@ -101,9 +106,9 @@
       </div>
       <div class="compose" aria-label="Запрос к памяти">
         <button class="shift" data-key="shift" title="Изменить память · Alt+→" aria-label="Перейти к изменениям" aria-pressed="false"><i data-icon="forward"></i></button>
-        <div class="step" hidden><span></span><progress max="100"></progress><button data-key="stop" aria-label="Остановить"><i data-icon="stop"></i></button></div>
         <textarea rows="1" spellcheck="false" aria-label="Запрос в Markdown" placeholder="Что найти в памяти?"></textarea>
         <textarea class="changeText" rows="1" spellcheck="false" aria-label="Изменение памяти в Markdown" placeholder="Что запомнить или изменить?" hidden></textarea>
+        <button class="cloudChoice" data-key="assembly" aria-haspopup="dialog" aria-label="Модели клиента" data-hint="Модели клиента"><i data-icon="tune"></i></button>
         <button class="binding" data-key="binding" hidden></button>
         <button class="projectMap" data-key="projectMap" title="Полотно проекта" aria-label="Полотно проекта" hidden><i data-icon="network"></i></button>
         <button class="add" data-key="menu" aria-label="Добавить в запрос" aria-expanded="false"><i data-icon="plus"></i></button>
@@ -119,8 +124,8 @@
           <button data-add="scope"><i data-icon="file"></i>Область</button>
           <button data-add="date"><i data-icon="calendar"></i>Срез по дате</button>
           <button data-add="exact"><i data-icon="exact"></i>Строка или .*</button>
-          <button data-add="engine"><i data-icon="tune"></i>Сборка ответа</button>
-          <button data-add="follow"><i data-icon="branch"></i>Продолжить ветку</button>
+          <button data-add="engine"><i data-icon="tune"></i>Модели клиента</button>
+          <button data-add="follow"><i data-icon="branch"></i>Уточнить вопрос</button>
           <button data-add="target"><i data-icon="pencil"></i>Указать запись</button>
           <button data-add="link"><i data-icon="network"></i>Связи</button>
           <button data-add="queue"><i data-icon="tray"></i>В очередь на разбор<i data-icon="forward"></i></button>

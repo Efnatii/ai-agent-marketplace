@@ -8,7 +8,7 @@ function seriesSize(p){
   generatorSeed(p.seed);
   const count=p.passes??1;
   expect(Number.isInteger(count)&&count>=1&&count<=32,'За одну отправку можно поставить в очередь от 1 до 32 проходов.');
-  expect(A.jobs.size+count<=32,'В очереди недостаточно свободных мест для серии. Дождитесь завершения текущих запросов.',429);
+  expect(A.jobs.size+count<=Math.max(32,Math.min(512,Number(A.prefs.queueLimit)||128)),'Очередь заполнена. Текст остался в поле ввода.',429);
   expect(p.usePrevious==null||typeof p.usePrevious==='boolean','Укажите, нужен ли предыдущий ответ.');
   return count;
 }
@@ -22,7 +22,7 @@ function questionDir(id){
 }
 function answerSummary(s){
   return {id:s.id,root:s.root||s.id,pass:s.pass||1,seed:s.seed??41,stage:s.stage,created:s.created,previous:s.previous||null,
-    usePrevious:!!s.usePrevious,model:!!s.model,generated:!!s.generated,done:!!s.done,nextPass:s.nextPass||null,project:s.project||'personal',
+    usePrevious:!!s.usePrevious,engine:s.engine,gpt:s.gpt,model:!!s.model,generated:!!s.generated,done:!!s.done,nextPass:s.nextPass||null,project:s.project||'personal',
     url:A.origin+'/#'+s.id};
 }
 function answerSeries(id){
@@ -38,7 +38,7 @@ function queuePasses(base,p,count,isNew=false){
   const seeds=new Set(history.map(x=>x.seed));
   const projectName=getProject(project).title;
   const chain=Array.from({length:count},()=>uid()),scheduled=[],batch=isNew?base.id:chain[0];
-  const model=!!A.prefs.assistant&&p.assistant!==false;
+  const engine=selectedEngine(p),model=engine!=='extract';
   let previous=base.id;
   for(const [i,id] of chain.entries()){
     const dir=safeDir(A.requests,id,false),created=now();
@@ -47,8 +47,8 @@ function queuePasses(base,p,count,isNew=false){
     if(p.seed!=null)seed=(p.seed+i+(isNew?1:0))%4294967295;
     else while(seeds.has(seed))seed=generate();
     seeds.add(seed);
-    const link={root:first,pass:++number,previous,usePrevious:p.usePrevious!==false,seed,model,batch,nextPass:chain[i+1]||null};
-    const status={id,created,project,parent:base.parent||null,title:base.title,...link,stage:'waiting',progress:0,revision:0,done:false,
+    const link={engine,gpt:engine==='chatgpt'?{engine:p.gpt.engine}:{},root:first,pass:++number,previous,usePrevious:p.usePrevious!==false,seed,model,batch,nextPass:chain[i+1]||null};
+    const status={id,created,project,webOnly:!!base.webOnly,parent:base.parent||null,parentKind:base.parentKind,parentTitle:base.parentTitle,parentPass:base.parentPass,title:base.title,...link,stage:'waiting',progress:0,revision:0,done:false,
       note:i||isNew?'Ожидает предыдущий проход':'Готовлю новый ответ',url:A.origin+'/#'+id};
     fs.mkdirSync(dir,{mode:0o700});
     save(join(dir,'options.json'),{...link,project,projectTitle:projectName,created,assistant:model,links:[],files:[]});
@@ -60,7 +60,7 @@ function queuePasses(base,p,count,isNew=false){
     save(join(safeDir(A.requests,base.id),'status.json'),base);
     Object.assign(A.jobs.get(base.id),{batch,next:chain[0]});
   }
-  for(const t of scheduled)A.jobs.set(t.id,{files:[],cancelled:false,batch,next:t.nextPass});
+  for(const t of scheduled)A.jobs.set(t.id,{gpt:t.gpt,files:[],cancelled:false,batch,next:t.nextPass});
   return scheduled;
 }
 function stopChain(start){

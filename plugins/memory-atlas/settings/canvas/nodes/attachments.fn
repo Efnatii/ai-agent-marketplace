@@ -4,7 +4,7 @@ function decodeText(data){
   if(data.subarray(0,262144).includes(0))return '';
   try{return new A.TextDecoder('utf8',{fatal:true}).decode(data);}catch{return '';}
 }
-async function inspectFile(ref,dir,n,report){
+async function inspectFile(ref,dir,n,report,visionRoute,analyze){
   const u=getUpload(ref.file);
   const rec={name:u.name,size:u.offset,sha256:u.sha256,role:ref.role,tools:[],text:'',notes:[]};
   const ext=extname(u.name).slice(1).toLowerCase();
@@ -27,7 +27,13 @@ async function inspectFile(ref,dir,n,report){
           '-l','rus+eng','--psm','11','--dpi','300'],temp,{timeout:150000,log:'ocr.log'});
         rec.ocr=utf(join(temp,'ocr.txt')).trim();rec.tools.push('Tesseract');
       }catch{rec.notes.push('Не удалось распознать надписи.');}
-      if(A.prefs.vision&&exists(join(A.models,'mmproj-F16.gguf'))){
+      if(visionRoute==='chatgpt'){
+        try{
+          rec.vision=await analyze(src,u);
+          if(rec.vision)rec.tools.push('ChatGPT Vision');
+          else rec.notes.push('Разбор в GPT отменён. Оставлены местные результаты.');
+        }catch(e){rec.notes.push(e.public||'Не удалось получить описание GPT. Сохранены текст и отпечаток.');}
+      }else if(visionRoute!=='off'&&A.prefs.vision&&exists(join(A.models,'mmproj-F16.gguf'))){
         try{
           report('Разбираю композицию · '+u.name);
           const vision=await run(join(A.bin,'llama','llama-mtmd-cli.exe'),[

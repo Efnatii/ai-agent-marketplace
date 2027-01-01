@@ -34,16 +34,7 @@ window.AtlasReaders=function({api,active,spread,title,eyebrow,paper,node,btn,act
       const b=btn('',action,'folioAction');
       b.append(node('span',text),icon(ico));return b;
     };
-    const get=async(token=x.token,key='structure',limit=12582912)=>{
-      let offset=0,result='';
-      do{
-        const data=await api('versions',{token,key,offset});
-        if(!live())return '';
-        result+=data.text;offset=data.next;
-        if(offset!=null&&offset>limit)throw Error('Разворот слишком велик. Доступно чтение по частям.');
-      }while(offset!=null);
-      return result.replace(/\r\n?/g,'\n');
-    };
+    const get=(token=x.token,key='structure',limit)=>versionText(token,key,live,limit);
     const fullscreen=()=>{
       const open=paper.classList.toggle('folioFull');
       expand.replaceChildren(icon(open?'shrink':'enlarge'));
@@ -59,7 +50,7 @@ window.AtlasReaders=function({api,active,spread,title,eyebrow,paper,node,btn,act
         page:x.ext==='pptx'?state.page:undefined,quote:state.quote||details.querySelector('.folioQuote')?.textContent});
       foot.prepend(tool(proof?'left':'leafPDF',proof?'Объекты и структура':'Печатные страницы',look));
     }
-    if(x.prior||x.next)foot.append(tool('split','Сравнить редакции',()=>compare(x,again)));
+    if(x.prior||x.next)foot.append(tool('split','Сравнить редакции',()=>compare(x,again,undefined,undefined,{page:state.page,visual:proof?true:undefined})));
     foot.append(tool('history','История версий',()=>history({token:x.token},again)),tool('info','Сведения о версии',()=>meta(x,again)));
     if(x.current)foot.append(tool('link','Связать с новой заметкой',()=>link(x)));
     activity.append(small(stamp(x.received)),foot);
@@ -713,5 +704,145 @@ window.AtlasReaders=function({api,active,spread,title,eyebrow,paper,node,btn,act
     draw(state.page||1);
     foot.prepend(tool('copy','Копировать текст объекта',()=>copy(slides[state.page-1].objects[state.layer]?.text||'')));
   }
-  return {can,read,jump,byToken};
+  function compareImages(left,right){
+    if(!left||!right||left.token===right.token||left.ext!==right.ext)return false;
+    if(left.ext==='svg')return [left,right].every(x=>x.keys?.includes('structure'));
+    return [left,right].every(x=>x.pages>0&&x.images?.length)&&left.images.some(n=>right.images.includes(n));
+  }
+  // Геометрия относится к самому вектору. Единицы viewBox не подменяем миллиметрами.
+  function vectorChanges(a,b){
+    const names={r:'Радиус круга',rx:'Радиус по X',ry:'Радиус по Y',cx:'Центр по X',cy:'Центр по Y',
+      fill:'Заливка',stroke:'Обводка','stroke-width':'Толщина обводки',width:'Ширина',height:'Высота',opacity:'Непрозрачность'};
+    const left=[...a.querySelectorAll('*')],right=[...b.querySelectorAll('*')];
+    if(left.length!==right.length||left.some((n,i)=>n.localName!==right[i].localName||n.id!==right[i].id))return '';
+    const diff=[];
+    for(let i=0;i<left.length;i++){
+      const x=left[i],y=right[i];
+      for(const [key,label] of Object.entries(names)){
+        const v=x.getAttribute(key),w=y.getAttribute(key);
+        if(v&&w&&v!==w&&v.length<=32&&w.length<=32&&!(key==='r'&&x.localName!=='circle'))diff.push(label+'   '+v+' → '+w);
+      }
+      if(diff.length>=2)break;
+    }
+    return diff.slice(0,2).join('   ·   ');
+  }
+  async function imagePair({pair,main,side,ticket,rows,versions,state,open,select,asText}){
+    const vector=versions[0].ext==='svg',live=()=>ticket===active();
+    paper.classList.remove('editionDiff');paper.classList.add('visualDiff');
+    const viewport=el('proofLens'),layers=el('proofLayers'),handle=node('span'),line=el('proofBlade',handle);
+    handle.append(icon('spanBoth'));
+    const value=node('input',null,'proofRange');value.type='range';value.min='0';value.max='100';value.step='1';
+    value.setAttribute('aria-label','Граница сравнения');value.value=String(state.boundary??50);
+    const detail=node('p','','proofNote'),group=el('proofMarks'),toggles=el('proofTabs');
+    const pending=small('Сопоставляю…','proofWaiting');pending.role='status';
+    viewport.append(layers,pending,line,value);
+    main.append(viewport,toggles);
+    const file=name(versions[1]);
+    side.append(eyebrow(versions[1].scope+'   /   '+(vector?'SVG':'Печатный вид')),title(file,57),detail,group);
+    const use=(p,move=false)=>{
+      if(move&&!matchMedia('(prefers-reduced-motion: reduce)').matches)viewport.classList.add('proofMove');
+      else viewport.classList.remove('proofMove');
+      state.boundary=p;value.value=String(p);viewport.style.setProperty('--boundary',p+'%');
+      line.classList.toggle('edge',p===0||p===100);
+      value.setAttribute('aria-valuetext','Исходная редакция '+p+' %, вторая '+(100-p)+' %');
+      for(const b of toggles.querySelectorAll('button'))b.setAttribute('aria-pressed',String(Number(b.dataset.boundary)===p));
+    };
+    for(const [at,label] of [[100,'До'],[50,'Вместе'],[0,'После']]){
+      const b=btn(label,()=>use(at,true),'proofPreset');b.dataset.boundary=at;toggles.append(b);
+    }
+    value.oninput=()=>use(value.valueAsNumber);value.ondblclick=()=>use(50,true);use(Number(value.value));
+    const pages=vector?[1]:versions[0].images.filter(p=>versions[1].images.includes(p));
+    if(!pages.includes(state.page))state.page=pages[0];
+    const tray=el('proofPairTools'),tools=row(act('code','Сравнить по тексту',asText,'primary'));
+    for(const [i,x] of versions.entries()){
+      const other=versions[1-i],menu=node('select');
+      menu.setAttribute('aria-label',i?'Вторая редакция':'Исходная редакция');
+      const shortDate=new Intl.DateTimeFormat('ru-RU',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:'UTC'});
+      for(const r of rows){
+        const tag=mark(r),time=stamp(r.received);
+        const text=short(tag,11)+'  ·  '+shortDate.format(new Date(r.received)).replace(',','');
+        const option=new Option(text,r.token);option.title=tag+' · '+time;
+        option.disabled=r.token===other.token;menu.add(option);
+      }
+      menu.value=x.token;menu.title=mark(x)+' · '+stamp(x.received);
+      menu.setAttribute('aria-description',menu.title);
+      menu.onchange=()=>safe(()=>select(i,menu.value));
+      const dot=small(i?'02':'01');
+      const go=act('out','Открыть '+(i?'вторую':'исходную')+' редакцию',()=>open(x,state.page));
+      group.append(el('proofVersion',dot,menu,go));
+    }
+    const dims=el('proofSize'),marks=el('proofStamp');
+    const utc=small('UTC','proofUTC');utc.title='Даты редакций указаны по всемирному времени';group.append(utc);
+    let order=0;
+    const jump=step=>{const n=pages[pages.indexOf(state.page)+step];if(n)return render(n);};
+    const prev=act('left','Предыдущая пара страниц',()=>jump(-1)),next=act('forward','Следующая пара страниц',()=>jump(1));
+    const page=node('select',null,'proofPage');page.setAttribute('aria-label','Номер страницы в обеих редакциях');
+    if(!vector&&pages.length>1){
+      for(const n of pages)page.add(new Option('Стр. '+n,String(n)));
+      page.onchange=()=>safe(()=>render(Number(page.value)));
+      marks.append(prev,page,next);
+    }
+    if(vector){
+      for(const [shade,name] of [['clear','Прозрачность'],['light','Белый фон'],['dark','Тёмный фон']]){
+        const b=btn('',()=>color(shade),'proofTone');
+        b.dataset.bg=shade;b.dataset.hint=name;b.setAttribute('aria-label',name);marks.append(b);
+      }
+      function color(shade){
+        viewport.dataset.bg=state.shade=shade;
+        for(const b of marks.children)b.setAttribute('aria-pressed',String(b.dataset.bg===shade));
+      }
+      color(state.shade||'clear');
+    }
+    tray.append(marks,tools);side.append(dims,tray);
+    async function picture(x,n,current){
+      const img=node('img');img.draggable=false;img.alt=mark(x)+' · '+name(x)+(vector?'':' · '+n);
+      let clean=null,omitted=0,scale='';
+      if(vector){
+        const raw=await versionText(x.token,'structure',current,3000000);
+        if(!current())return;
+        ({clean,omitted}=svgSubset(raw));scale=clean.getAttribute('viewBox')||'';
+        img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(clean));
+      }else{
+        const p=await api('versions',{token:x.token,page:n});
+        if(!current())return;
+        if(!p.image)throw Error('Для этой страницы доступен только текст.');
+        img.src=p.image;
+      }
+      await img.decode();if(!current())return;
+      if(!vector)scale=img.naturalWidth+' × '+img.naturalHeight;
+      return {img,clean,scale,omitted};
+    }
+    async function render(n){
+      const tick=++order,current=()=>live()&&tick===order;
+      state.page=n;page.value=String(n);prev.disabled=n===pages[0];next.disabled=n===pages.at(-1);
+      pending.hidden=false;pending.textContent='Сопоставляю…';layers.replaceChildren();detail.textContent=dims.textContent='';
+      line.hidden=value.hidden=toggles.hidden=true;
+      try{
+        if(!n)throw Error('Нет страницы, подготовленной для обеих редакций.');
+        const [old,now]=await Promise.all(versions.map(x=>picture(x,n,current)));
+        if(!current())return;
+        // Два слоя не просвечивают друг через друга даже у прозрачного SVG.
+        layers.append(old.img,now.img);pending.hidden=true;line.hidden=value.hidden=toggles.hidden=false;
+        detail.textContent=vector?vectorChanges(old.clean,now.clean):
+          'Страница '+n+' · '+(versions[1].renderer==='LibreOffice'?'LibreOffice':'PDF');
+        const source=vector?'viewBox ':'';
+        dims.textContent=(old.scale===now.scale?(old.scale?source+old.scale:''):source+old.scale+'  /  '+now.scale+' · вписано по центру');
+        if(old.omitted||now.omitted)dims.append(small('Упрощённый SVG · пропусков '+old.omitted+' / '+now.omitted));
+        turn(layers);
+      }catch(e){if(current())pending.textContent=e.message||'Сравните доступный текст.';}
+    }
+    await render(state.page);
+  }
+  async function versionText(token,key,live,limit=12582912){
+    let offset=0,result='';
+    do{
+      const data=await api('versions',{token,key,offset});
+      if(!live())return '';
+      result+=data.text;
+      if(data.next!=null&&(data.next<=offset||data.next>limit)||result.length>limit)throw Error('Разворот слишком велик. Доступно чтение по частям.');
+      offset=data.next;
+    }while(offset!=null);
+    return result.replace(/\r\n?/g,'\n');
+  }
+  return {can,read,jump,byToken,compareImages,imagePair};
 };

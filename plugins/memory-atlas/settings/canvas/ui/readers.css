@@ -519,3 +519,78 @@
 #atlas .sv .surface .passBook .passFields .glyph:focus-visible{outline-offset:-1px}
 #atlas .sv .mmPassOptions input:nth-of-type(1){flex:1 1 auto}
 #atlas .sv .mmPassOptions input:nth-of-type(2){width:100%}
+/* Визуальная сверка. Два независимых изображения с общей границей. */
+#atlas .sv .visualDiff .bookPair{width:min(1112px,100%);grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(38px,6.5cqw,110px)}
+#atlas .sv .visualDiff .proofLens{--boundary:50%;--handle:36px;isolation:isolate;width:100%;height:clamp(250px,min(47cqw,60dvh),610px);position:relative;display:grid;place-items:center;overflow:hidden;border-radius:13px;background:var(--soft)}
+#atlas .sky .visualDiff .proofLens{box-shadow:0 20px 70px #02061940;background:#101728}
+#atlas .desk .visualDiff .proofLens{box-shadow:0 14px 36px #1c396518,0 2px 4px #0d2c4914;background:#fff;border:7px solid #fff}
+#atlas .print .visualDiff .proofLens{border-radius:2px;box-shadow:0 10px 33px #2f28120e}
+#atlas .sv .visualDiff .proofLens[data-bg=clear]{background:conic-gradient(from 90deg,#8999ab0d 25%,transparent 25% 50%,#8999ab0d 50% 75%,transparent 75%) 0 0/20px 20px,var(--soft)}
+#atlas .sv .visualDiff .proofLens[data-bg=light]{background:#fff}
+#atlas .sv .visualDiff .proofLens[data-bg=dark]{background:#161f31}
+#atlas .sv .visualDiff .proofLayers,#atlas .sv .visualDiff .proofLayers img{display:block;position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;object-fit:contain;user-select:none}
+#atlas .sv .visualDiff .proofLayers img:first-child{clip-path:inset(0 calc(100% - var(--boundary)) 0 0)}
+#atlas .sv .visualDiff .proofLayers img:nth-child(2){clip-path:inset(0 0 0 var(--boundary))}
+#atlas .sv .visualDiff .proofBlade{width:2px;position:absolute;left:var(--boundary);top:0;bottom:0;transform:translateX(-50%);background:var(--action);box-shadow:0 0 2px #141c3475;pointer-events:none;display:grid;align-items:center}
+#atlas .sv .visualDiff .proofBlade>span{width:var(--handle);height:var(--handle);border-radius:100%;display:grid;place-items:center;margin-left:calc(1px - var(--handle)/2);background:var(--action);color:var(--contrast);box-shadow:0 1px 4px #18234b23,0 4px 15px #18234b29;transition:scale .18s,opacity .18s}
+#atlas .sv .visualDiff .proofBlade.edge:not(:has(+input:focus-visible))>span{opacity:0}
+#atlas .sv .visualDiff .proofMarks{position:relative}
+#atlas .sv .visualDiff .proofVersion select{padding-right:1px}
+#atlas .sv .visualDiff .proofMarks .proofUTC{position:absolute;right:0;bottom:-1.5em;font:11px/1.5 var(--mono);color:var(--muted)}
+#atlas .sv .visualDiff .proofSize{padding-right:34px}
+@container(max-width:400px){
+ #atlas .sv .paper.visualDiff .sheetHead #sheetTitle{font-size:0}
+ #atlas .sv .paper.visualDiff .sheetHead #sheetTitle:before{content:'Версии';font-size:12px}
+ #atlas .sv .paper.visualDiff .proofVersion select{font-size:13px}
+}
+#atlas .sv .visualDiff .proofVersion:focus-within{border-color:var(--spot)}
+#atlas .sv .visualDiff .proofVersion select:focus{outline:0}
+#atlas .sv .visualDiff .proofVersion:has(select:focus-visible){box-shadow:0 1px var(--spot)}
+#atlas .sv .visualDiff .proofPairTools select.proofPage:focus-visible{outline:1px solid var(--spot);outline-offset:1px}
+#atlas .sv .visualDiff .proofBlade svg{width:18px;height:18px}
+#atlas .sv .visualDiff .proofBlade:has(+input:active)>span{scale:1.09}
+#atlas .sv .visualDiff .proofLens:has(input:focus-visible){outline:2px solid var(--spot);outline-offset:4px}
+#atlas .sv .visualDiff .proofLens .proofRange{position:absolute;inset:0;width:100%;height:100%;outline:0;margin:0;border:0;padding:0;appearance:none;opacity:0;touch-action:pan-y;cursor:ew-resize}
+#atlas .sv .visualDiff input.proofRange::-webkit-slider-runnable-track{height:100%}
+#atlas .sv .visualDiff input.proofRange::-webkit-slider-thumb{appearance:none;height:100%;width:1px}
+#atlas .sv .visualDiff input.proofRange::-moz-range-thumb{height:100%;width:1px}
+#atlas .sv .visualDiff .proofMove .proofLayers img{transition:clip-path .37s cubic-bezier(.23,.77,.2,1)}
+#atlas .sv .visualDiff .proofMove .proofBlade{transition:left .37s cubic-bezier(.23,.77,.2,1)}
+#atlas .sv .visualDiff .proofTabs{display:flex;align-items:center;justify-content:center;gap:2px;margin-top:13px}
+#atlas .sv .visualDiff .proofTabs button{color:var(--muted);background:transparent;border:0;border-radius:0;display:inline-block;padding:9px 13px;font-size:13px;position:relative}
+#atlas .sv .visualDiff .proofTabs button:is(:hover,[aria-pressed=true]){color:var(--ink)}
+#atlas .sv .visualDiff .proofTabs button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 13px 1px;height:2px;background:var(--spot)}
+#atlas .sv .visualDiff .proofNote{color:var(--body);font-size:clamp(15px,1.45cqw,21px);line-height:1.45;white-space:pre-wrap;margin:16px 0 26px}
+#atlas .sv .visualDiff .proofNote:empty{display:none}
+#atlas .sv .visualDiff .proofVersion{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;border-bottom:1px solid var(--faint);padding:8px 0}
+#atlas .sv .visualDiff .proofVersion>small{color:var(--spot);font:12px var(--mono);letter-spacing:.03em}
+#atlas .sv .visualDiff select{min-width:0;max-width:100%;font:inherit;color:var(--ink);text-overflow:ellipsis}
+#atlas .sv .visualDiff .proofVersion select,#atlas .sv .visualDiff select.proofPage{border:0;border-radius:0;background-color:transparent;box-shadow:none;padding:0 22px 0 0;font-size:clamp(14px,1.2cqw,17px);height:40px;line-height:40px;cursor:pointer}
+#atlas .sv .visualDiff .proofVersion select:focus,#atlas .sv .visualDiff select.proofPage:focus{color:var(--spot)}
+#atlas .sv .visualDiff .proofSize{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;margin-top:19px;white-space:normal;overflow-wrap:anywhere}
+#atlas .sv .visualDiff .proofSize>small{display:block;margin-top:4px}
+#atlas .sv .visualDiff :is(.proofPairTools,.proofStamp){display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#atlas .sv .visualDiff .proofPairTools{margin-top:28px;justify-content:space-between}
+#atlas .sv .visualDiff .proofPairTools>.row{margin:0}
+#atlas .sv .visualDiff :is(.proofStamp,.proofVersion) button.glyph{display:grid;place-items:center;background:none;color:var(--muted);border:0;width:34px;height:34px;min-width:0;min-height:0;padding:0}
+#atlas .sv .visualDiff :is(.proofStamp,.proofVersion) button.glyph:hover{background:var(--soft);color:var(--spot)}
+#atlas .sv .visualDiff :is(.proofStamp,.proofVersion) svg{width:17px;height:17px}
+#atlas .sv .visualDiff .proofStamp button.proofTone{display:grid;width:34px;height:36px;place-items:center;background:transparent;border:0;padding:0}
+#atlas .sv .visualDiff .proofTone:before{content:'';width:20px;height:20px;display:block;border-radius:100%;outline:1px solid #8592b650}
+#atlas .sv .visualDiff .proofTone[data-bg=clear]:before{background:repeating-conic-gradient(#98a4ba90 0 25%,#ccd2df3a 0 50%) 0 0/10px 10px}
+#atlas .sv .visualDiff .proofTone[data-bg=light]:before{background:#fff}
+#atlas .sv .visualDiff .proofTone[data-bg=dark]:before{background:#161f31}
+#atlas .sv .visualDiff .proofTone[aria-pressed=true]:before{outline:1.5px solid var(--spot);outline-offset:3px}
+#atlas .sv .visualDiff select.proofPage{width:auto;min-width:80px;padding-right:20px;text-align:center;font-size:14px}
+#atlas .sv .visualDiff .proofWaiting{max-width:76%;text-align:center}
+@container(max-width:820px){
+ #atlas .sv .paper.visualDiff .bookPair{display:grid;grid-template-columns:minmax(0,1fr);max-width:518px;gap:22px}
+ #atlas .sv .paper.visualDiff .bookSide{width:100%;margin:0}
+ #atlas .sv .paper.visualDiff .proofLens{height:clamp(199px,min(72cqw,40dvh),395px)}
+ #atlas .sv .paper.visualDiff .proofNote{margin:10px 0}
+ #atlas .sv .paper.visualDiff .proofVersion{gap:8px;padding:4px 0}
+ #atlas .sv .paper.visualDiff .proofPairTools{margin:13px 0}
+ #atlas .sv .paper.visualDiff .proofStamp{gap:1px}
+ #atlas .sv .paper.visualDiff .proofSize{margin-top:13px}
+ #atlas .sv .paper.visualDiff .proofTabs{margin-top:6px}
+}

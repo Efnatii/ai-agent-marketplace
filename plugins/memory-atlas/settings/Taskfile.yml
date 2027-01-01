@@ -50,7 +50,7 @@ tasks:
         WITH roots(root) AS (SELECT '{{.CONFIG | replace "'" "''"}}/canvas'),
         source(rel,name) AS (SELECT substr(name,length(root)+2),name FROM roots,fsdir(root) WHERE (mode&61440)=32768)
         INSERT INTO copies SELECT 'client/canvas/'||rel,readfile(name) FROM source
-        WHERE rel IN ('client.ps1','defaults.json','nodes.json','openapi.json','package-lock.json','package.json','provider.mjs','settings.js')
+        WHERE rel IN ('client.ps1','defaults.json','nodes.json','openapi.json','package-lock.json','package.json','provider.mjs','settings.js','adapters.cjs','vectors.py')
         OR rel GLOB 'nodes/*.fn' OR rel GLOB 'ui/*.css' OR rel GLOB 'ui/*.js' OR rel='ui/index.html';
         CREATE TEMP TABLE check_copy(ok INTEGER NOT NULL CHECK(ok=1));
         INSERT INTO check_copy SELECT NOT EXISTS(SELECT 1 FROM copies WHERE readfile(dst) IS NOT NULL);
@@ -75,6 +75,7 @@ tasks:
           test -s client.ps1 && test -s settings.js && test -s ui/index.html && test -s openapi.json
           && test -s nodes/projects.fn && test -s node_modules/node-red/red.js
           && test -s nodes/attest.fn && test -s nodes/passes.fn && test -s nodes/repeat.fn
+          && test -s adapters.cjs && test -s vectors.py
           && test -s ui/writing.css && test -s ui/controls.js && test -s ui/readers.js
           && test -s ui/writer.js && test -s ui/paper.css
     cmds:

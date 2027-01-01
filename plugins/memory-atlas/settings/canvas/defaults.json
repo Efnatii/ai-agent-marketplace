@@ -4,10 +4,20 @@
   "semantic": true,
   "assistant": true,
   "vision": true,
-  "web": ["bing","duckduckgo","google-search","yandex-search","wikipedia","brave"],
+  "web": [
+    "chatgpt",
+    "bing",
+    "duckduckgo",
+    "google-search",
+    "yandex-search",
+    "wikipedia",
+    "brave",
+    "news"
+  ],
   "defaultProvider": "bing",
   "visibility": "direct",
   "webPluginVersion": "1.13.0",
   "autoCleanHours": 24,
-  "parallel": 2
+  "parallel": 2,
+  "parallelModels": 1
 }

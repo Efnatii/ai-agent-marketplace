@@ -29,10 +29,16 @@ function projects(p){
 }
 function activities(project){
   const items=[];
-  for(const entry of fs.readdirSync(A.requests,{withFileTypes:true})){
-    if(!entry.isDirectory()||!good(entry.name)||!exists(join(A.requests,entry.name,'status.json')))continue;
-    const job=getJob(entry.name);
-    if((job.project||fallback.id)===project)items.push({...job,type:'query'});
+  // У этого каталога ровно один писатель. После холодного открытия все статусы обновляются в save.
+  if(!A.index.loaded){
+    for(const entry of fs.readdirSync(A.requests,{withFileTypes:true})){
+      if(!entry.isDirectory()||!good(entry.name)||!exists(join(A.requests,entry.name,'status.json')))continue;
+      getJob(entry.name);
+    }
+    A.index.loaded=true;
+  }
+  for(const row of A.index.rows.values()){
+    if((row.project||fallback.id)===project)items.push({...getJob(row.id),type:'query'});
   }
   for(const entry of fs.readdirSync(changesDir,{withFileTypes:true})){
     if(!entry.isFile()||!/^[a-f0-9]{32}\.json$/.test(entry.name))continue;
@@ -283,6 +289,14 @@ async function postCopy(label,value,isFile=false){
     save(join(work,'receipt.json'),{label,received:now(),state:'queued'});
   }finally{if(exists(dest))fs.unlinkSync(dest);}
 }
+function branchOrigin(project,p){
+  if(!p.parent)return {parent:null};
+  const item=good(p.parent)&&activities(project.id).find(t=>t.id===p.parent);
+  expect(item,'Выберите родителя в этом проекте.');
+  const kind=item.type==='change'?'change':item.root||p.parentKind==='answer'?'answer':'query';
+  if(kind==='answer')expect(!!item.revision,'У ответа пока нет материалов для продолжения.',409);
+  return {parent:item.id,parentKind:kind,parentTitle:item.title,parentPass:kind==='answer'?item.pass||1:null};
+}
 async function change(p){
   const project=getProject(p.project),op=p.op;
   expect(['add','edit','delete'].includes(op),'Не удалось определить действие.');
@@ -294,8 +308,7 @@ async function change(p){
   expect(op==='delete'||markdown,'Добавьте текст или вложение.');
   const title=cap(tidy(p.title||old?.title||markdown.split(/\r?\n/)[0].replace(/^#*\s*/,'')),160);
   expect(title,'Укажите название знания.');
-  const parent=p.parent||null;
-  if(parent)expect(good(parent)&&activities(project.id).some(t=>t.id===parent),'Выберите родителя в этом проекте.');
+  const origin=branchOrigin(project,p);
   const prior=op==='edit'?manifest().find(r=>r.current&&r.token===old.token):null;
   const retained=Array.isArray(prior?.refs)&&p.replaceLinks!==true?prior.refs:[];
   const links=[...new Set([...retained,...(Array.isArray(p.links)?p.links:[])])];
@@ -309,8 +322,11 @@ async function change(p){
   const fresh=uploads.map(f=>({sha:f.sha256,name:f.name}));
   const kept=prior&&exists(join(changesDir,prior.id+'.json'))?read(join(changesDir,prior.id+'.json')).files||[]:[];
   const files=[...new Map([...kept,...fresh].filter(f=>assets.includes(f.sha)).map(f=>[f.sha,f])).values()];
-  const event={id,project:project.id,op,base:old?.token||null,scope,object,title,created:now(),parent,tags,links,assets,files,
+  const event={id,project:project.id,op,base:old?.token||null,scope,object,title,created:now(),...origin,tags,links,assets,files,
     editable:old?old.editable:p.editable===true,url:A.origin+'/#edit-'+id};
+  if(p.confirm&&op==='edit'&&typeof p.proposedBy?.model==='string'&&/^[a-zA-Z0-9_.:-]{1,90}$/.test(p.proposedBy.model)){
+    event.gpt={edits:{model:p.proposedBy.model,effort:typeof p.proposedBy.effort==='string'?cap(tidy(p.proposedBy.effort),20):undefined}};
+  }
   if(!p.confirm)return {...event,markdown,preview:true,protected:!!old&&!old.editable,previous:old?.managed?branchText(old):null,attachments:uploads.map(f=>f.name)};
   expect(p.confirm===true,'Подтвердите изменение.');
   if(op==='delete')expect(p.confirmToken===old.token,'Для снятия с публикации подтвердите точную версию.');
@@ -368,13 +384,16 @@ function getBoard(p){
     const x=query?t:submitted.get(t.id)||issue(t.id,events);
     const marker=x.op==='submit'?(x.tags||[]).filter(s=>!isID(s)).at(-1):'';
     const title=marker?t.title+' · '+marker:t.title;
-    if(!t.root)nodes.set(id,{id,passCount,lastAnswer:series.at(-1)?.id,activity:t.id,role:t.type,op:t.op,title,created:t.created,stage:x.stage,parent:t.parent,done:x.done,
+    if(!t.root)nodes.set(id,{id,passCount,revision:t.revision,parentKind:t.parentKind,lastAnswer:series.at(-1)?.id,activity:t.id,role:t.type,op:t.op,title,created:t.created,stage:x.stage,parent:t.parent,done:x.done,
       token:x.stage==='accepted'&&x.publication?.current&&t.op!=='delete'?x.publication.token:null,
       excerpt:query?x.lead||'':x.publication?.title||'',when:x.publication?.received||t.created});
-    if(!t.root&&t.parent)add('a'+t.parent+(requests.get(t.parent)?.root||requests.has(t.parent)&&groups.get(t.parent)?.length>1?'-answer':''),id,'продолжение');
+    if(!t.root&&t.parent){
+      const fromAnswer=t.parentKind?t.parentKind==='answer':requests.get(t.parent)?.root||requests.has(t.parent)&&groups.get(t.parent)?.length>1;
+      add('a'+t.parent+(fromAnswer?'-answer':''),id,'продолжение');
+    }
     if(query){
       const file=join(A.requests,t.id,'graph.json');
-      const lineage={root,pass:t.pass||1,seed:t.seed??41,passCount,stage:t.stage,done:t.done,previous:t.previous,usePrevious:t.usePrevious,generated:t.generated};
+      const lineage={root,revision:t.revision,engine:t.engine,gpt:t.gpt,pass:t.pass||1,seed:t.seed??41,passCount,stage:t.stage,done:t.done,previous:t.previous,usePrevious:t.usePrevious,generated:t.generated};
       if(t.usePrevious&&t.previous)add('a'+t.previous+'-answer',id+'-answer','уточнение');
       if(!exists(file)){
         if(passCount>1){
@@ -383,13 +402,14 @@ function getBoard(p){
         }
         continue;
       }
-      const raw=read(file),packet=join(A.requests,t.id,'result.json');
+      const raw=(!t.webOnly&&legacyWeb(join(A.requests,t.id))?.graph)||readGraph(file),packet=join(A.requests,t.id,'result.json');
       const g=raw.schema===2?raw:answerGraph(raw,exists(packet)?read(packet):{}),aliases=new Map([['query',anchor]]);
       const cardNodes=new Map(g.nodes.map(s=>[s.id,s])),samples=new Map();
       for(const edge of g.edges)if(!samples.has(edge.from)&&cardNodes.get(edge.from)?.role==='part'&&cardNodes.get(edge.to)?.role==='hit'){
         samples.set(edge.from,cardNodes.get(edge.to));
       }
-      for(const s of g.nodes){
+      for(const original of g.nodes){
+        const s={...original};
         if(samples.has(s.id)){
           const src=samples.get(s.id);
           const material=byVersion.get(src.version);

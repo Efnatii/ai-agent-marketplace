@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Атлас · локальные проекты и запросы",
-    "version": "0.6.1"
+    "version": "0.6.2"
   },
   "paths": {
     "/api/info": {
@@ -206,6 +206,7 @@
                     "type": "string",
                     "description": "Только для явного продолжения запроса или правки этого же проекта."
                   },
+                  "parentKind": {"type":"string","enum":["query","answer","change"],"description":"Выбранный узел в том же проекте. Для продолжения первого ответа задайте answer вместе с parent. Без параметра первый вопрос трактуется как query."},
                   "markdown": {
                     "type": "string",
                     "description": "Свободный Markdown. [строка](exact:match), [выражение](rx:match), [область](atlas:scope), [дата или момент ISO с зоной](atlas:date), [раньше](atlas:from), [имя](atlas:file/ID), [текст](web:selection). В интернет только с разрешения."
@@ -748,6 +749,7 @@
                 "properties": {
                   "project": {"type":"string","description":"Проект, в истории которого будет сохранена передача."},
                   "parent": {"type":"string","description":"Продолжение выбранной ветки этого проекта."},
+                  "parentKind": {"type":"string","enum":["query","answer","change"],"description":"Выбранный узел в том же проекте. Для продолжения первого ответа задайте answer вместе с parent. Без параметра первый вопрос трактуется как query."},
                   "title": {"type":"string","description":"Заголовок в истории. Для закрытых пакетов он не сохраняется."},
                   "confirm": {
                     "type": "boolean",
@@ -897,6 +899,7 @@
                     "type": "string",
                     "description": "Только для явного продолжения запроса или правки этого же проекта."
                   },
+                  "parentKind": {"type":"string","enum":["query","answer","change"],"description":"Выбранный узел в том же проекте. Для продолжения первого ответа задайте answer вместе с parent. Без параметра первый вопрос трактуется как query."},
                   "op": {
                     "type": "string",
                     "description": "Пропустите, чтобы определить действие по фразе. При подтверждении возьмите из ответа.",
