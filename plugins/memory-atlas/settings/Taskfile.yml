@@ -80,6 +80,8 @@ tasks:
           && test -s ui/writer.js && test -s ui/paper.css
           && test -s nodes/device.fn && test -s nodes/journal.fn
           && test -s ui/journal.js && test -s ui/journal-worker.js && test -s ui/journal.css
+          && test -s ui/board.js && test -s ui/placement.js && test -s ui/motion.js
+          && test -s ui/overview.css && test -s ui/overview.js && test -s ui/activity.js && test -s ui/activity.css
     cmds:
       - >-
         node.exe --permission --allow-fs-read=* -e "const fs=require('node:fs');

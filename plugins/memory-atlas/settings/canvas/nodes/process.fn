@@ -40,6 +40,10 @@ async function execute(id){
     state.webIssue=web.find(g=>g.error)?.error||null;
     save(join(dir,'result.json'),result);
     state.revision++;
+    const n=Number(state.found||0),webTotal=Number(state.links||0);
+    timeline.push({stage:'preview',ms:Math.round(A.now()-started),at:now(),
+      note:(state.revision===1?'Первые результаты':'Обновление '+state.revision)+' · материалов '+n+' · ссылок '+webTotal});
+    save(join(dir,'progress.json'),timeline);
     save(join(dir,'status.json'),state);
   }
   try{
@@ -132,6 +136,7 @@ async function execute(id){
         if(opts.retrieval==='chatgpt')await assistSearch(dir,job,set,notes);
         else await meaning(id,dir,job,set);
         answer=collect(dir,scope,false);
+        if(job.noMoreGPT)set('skipped','Без передачи фрагментов в GPT',64);
       }catch(e){
         if(job.cancelled)throw e;
         save(join(dir,'semantic-error.json'),{message:e.message,cli:e.cliError||'',code:e.code||e.cliCode});
@@ -144,7 +149,8 @@ async function execute(id){
       try{
         if(opts.engine==='chatgpt'){
           ai=await gptDraft(dir,dir,packet,'',job,set);
-          if(!ai)notes.push('Передача в ChatGPT отменена. Сохранены выдержки.');
+          if(!ai&&!job.noMoreGPT)notes.push('Передача в ChatGPT отменена. Сохранены выдержки.');
+          if(job.noMoreGPT)notes.push('Обработка продолжена без GPT. Сохранены выдержки.');
         }else{
           prepareFacts(dir,packet);
           await localDraft(dir,opts,job,set);

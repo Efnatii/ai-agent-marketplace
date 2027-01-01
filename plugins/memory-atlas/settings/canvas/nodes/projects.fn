@@ -503,7 +503,8 @@ function getBoard(p){
     const published=byVersion.get(n.version||n.token);
     if(!published)continue;
     n.ext=n.ext||published.ext;
-    if((n.role==='edition'||n.kind==='evidence')&&published.images?.includes(1))n.cover=published.token;
+    // В клиент попадает только идентификатор опубликованной страницы. Файлы и пути остаются в библиотеке.
+    if(published.images?.includes(1)&&['edition','hit','related','knowledge','change','attachment'].includes(n.role))n.cover=published.token;
   }
   return {project,total:history.length,offset:start,next:start+subset.length<history.length?start+subset.length:null,nodes:[...nodes.values()],edges:[...edges.values()]};
 }

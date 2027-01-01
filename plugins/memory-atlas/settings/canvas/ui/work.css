@@ -82,10 +82,14 @@
 #atlas .sv .inspector h3{font-size:clamp(23px,2.4cqw,34px);font-weight:520;line-height:1.16;letter-spacing:-.035em;margin:15px 0;text-wrap:balance}
 #atlas .print .inspector h3{font-family:var(--serif);font-weight:400}
 #atlas .sv .inspector p{white-space:pre-line;font-size:15px;line-height:1.58;color:var(--body)}
-#atlas .sv .inspector .row{margin-top:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-#atlas .sv .inspector .row button{width:36px;height:36px;color:var(--body);border-radius:50%;background:var(--soft)}
-#atlas .sv .inspector .row button:hover{color:var(--spot);transform:translateY(-2px)}
-#atlas .sv .inspector .row button:first-child{background:var(--action);color:var(--contrast)}
+#atlas .sv .inspector>.row{margin-top:20px;display:flex;align-items:center;gap:clamp(5px,.8cqw,10px);flex-wrap:wrap}
+#atlas .sv .inspector>.row>button{min-height:36px;min-width:0;max-width:100%;padding:7px 12px;color:var(--body);border-radius:12px;background:var(--soft);overflow-wrap:break-word}
+#atlas .sv .inspector>.row>button.glyph{display:inline-grid;place-items:center;width:36px;height:36px;flex:0 0 36px;padding:0;border-radius:50%}
+#atlas .sv .inspector>.row>button.glyph svg{width:18px;height:18px}
+#atlas .sv .inspector>.row>button:hover{color:var(--spot);transform:translateY(-2px)}
+#atlas .sv .inspector>.row>button:first-child:not(:has(~ .packetInspect)),#atlas .sv .inspector>.row>.packetInspect.glyph{background:var(--action);color:var(--contrast)}
+#atlas .sv .atlasMap .inspector>.row>button.packetInspect.glyph:hover{transform:translateY(-2px) scale(1.06)}
+#atlas .sv .inspector>.row:has(.packetInspect){row-gap:6px}
 #atlas .sv .sheetBody .row button.glyph{padding:0;border-radius:11px;width:39px;height:39px;flex:none}
 #atlas .sv .sheetBody .doc button.cite{color:var(--spot);font-weight:600;display:inline}
 #atlas .sv .sheetBody .compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
@@ -340,7 +344,15 @@
  #atlas .sv .surface .head{gap:4px}
 }
 @media (max-height:560px){
- #atlas .sv .atlasMap .inspector{max-height:calc(100% - 190px);top:43%}
+ @container atlas (min-width:741px){
+  #atlas .sv .atlasMap .inspector{max-height:calc(100% - 190px);top:43%}
+ }
+ @container atlas (max-width:740px){
+  #atlas .sv .surface .atlasMap .inspector{top:auto;bottom:clamp(83px,20dvh,112px);max-height:min(211px,calc(100dvh - 169px))}
+  #atlas .sv .surface .atlasMap .inspector .row{margin-top:9px}
+  #atlas .sv .surface .atlasMap .inspector h3{margin-block:6px;line-height:1.12}
+  #atlas .sv .surface .atlasMap .inspector small{font-size:12px;line-height:1.3}
+ }
  #atlas .sv .atlasMap .mapbar{bottom:120px}
  #atlas .sv .surface .compose{--gap:12px;--height:84px}
 }
@@ -627,6 +639,13 @@
  #atlas .sv .atlasMap .inspector .peerLinks{display:none}
  #atlas .sv .atlasMap .inspector h3{-webkit-line-clamp:2}
  #atlas .sv .atlasMap .inspector{max-height:clamp(205px,33dvh,310px)}
+}
+@container atlas (max-width:370px){
+ #atlas .sv .atlasMap .inspector:has(>.row>button.glyph:nth-child(7)){padding-inline:12px}
+ #atlas .sv .atlasMap .inspector>.row:has(>button.glyph:nth-child(7)){gap:4px}
+ #atlas .sv .atlasMap .inspector>.row:has(>button.glyph:nth-child(7))>button.glyph{
+  --tool-size:clamp(32px,calc((100% - 25px)/7),36px);flex:0 0 var(--tool-size);width:var(--tool-size);
+  height:auto;min-height:32px;aspect-ratio:1;align-self:center}
 }
 @media (max-height:645px){
  #atlas .sv .atlasMap .inspector .peerLinks:not(.passLinks) button+button{display:none}

@@ -80,3 +80,19 @@ test('Фильтрация до разбиения на страницы, пол
   assert.deepEqual(ids(load({...p,q:'241'})),['k240']);
   assert.deepEqual(ids(run([])()),[]);
 });
+
+test('Завершённые этапы не создают ложных активных заявок и запросов подтверждения',()=>{
+  const ended={...a,steps:[...a.steps.slice(0,-1),{stage:'consent',at:iso(2)},a.steps.at(-1)]};
+  const active={...a,key:'q3',stage:'search',done:false,steps:a.steps.slice(0,-1)};
+  const waiting={...c,key:'s',stage:'waiting',steps:[{stage:'sent',at:iso(2)}]};
+  const current={...a,key:'p',stage:'consent',done:false,steps:[{stage:'consent',at:iso(2)}]};
+  const load=run([ended,active,waiting,current]),select=status=>ids(load({events:true,status}));
+  assert.deepEqual(select('working'),['q3:1']);
+  assert.deepEqual(select('review'),['p:0']);
+  assert.deepEqual(select('waiting'),['s:0']);
+  assert.deepEqual(select('done'),['q1:3']);
+  assert.equal(select('past').length,4);
+  assert.equal(load({events:true,q:'Постановка'}).count,2);
+  assert.equal(load({events:true}).count,8);
+  assert.equal(load({events:false}).count,4);
+});

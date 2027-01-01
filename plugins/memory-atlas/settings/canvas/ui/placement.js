@@ -783,7 +783,7 @@ window.AtlasPlacement=(()=>{
       const insert=edition.extras.get(id),primary=b.atlas.roots.has(id)||b.atlas.boundary.has(id);
       const region=insert?.section&&b.atlas.zone.get(id),p=node.position();
       raw.push([p,p.x,p.y]);
-      const repeat=region&&region.heads[0]?.id!==id;
+      const repeat=region&&b.headingFor(region)?.id!==id;
       const compact=z<.275&&(!!insert&&!insert.section||
         b.active!==id&&(repeat||many&&!insert&&!primary&&!names.has(id)));
       const ratio=compact||insert&&!insert.section?z:Math.max(z,.305);

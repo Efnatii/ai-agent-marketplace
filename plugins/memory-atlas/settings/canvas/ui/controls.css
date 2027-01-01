@@ -317,3 +317,47 @@
  #atlas .sv .paper.mmWeb .webMode button{font-size:12px}
  #atlas .sv .paper.mmWeb .webWays{column-gap:15px}
 }
+
+/* Общий для Google и Яндекса статус доступен и без поискового запроса. */
+#atlas .sv .head .bridgeLaunch{position:relative;width:32px;height:32px;flex:none;color:var(--muted);border-radius:50%;margin-inline:-4px -6px}
+#atlas .sv .head .bridgeLaunch:hover{color:var(--spot);background:var(--soft)}
+#atlas .sv .bridgeLaunch svg{width:20px;height:20px}
+#atlas .sv .head :is(.bridgeLaunch,[data-key=bridgeHelp])[data-state]::after{content:"";position:absolute;right:4px;top:4px;width:6px;height:6px;border-radius:50%;background:var(--muted);box-shadow:0 0 0 2px var(--bg)}
+#atlas .sv .head :is(.bridgeLaunch,[data-key=bridgeHelp])[data-state=ready]::after{background:var(--change)}
+#atlas .sv .head .hostInfo [data-key=bridgeHelp]{position:relative}
+#atlas .sv .head .hostInfo [data-key=bridgeHelp]::after{top:calc(50% - 3px);right:14px}
+#atlas .sv .mm .webTools{display:flex;align-items:center;gap:10px;border-top:1px solid var(--faint)}
+#atlas .sv .paper.mmWeb .webTools .mmMap{min-width:0;margin:0;flex:1;border:0}
+#atlas .sv .paper.mmWeb .webTools .webHelp{width:34px;height:34px;flex:none;color:var(--spot)}
+#atlas .sv .mmBridge .bridgeGuide{border-block:1px solid var(--faint);font-size:14px}
+#atlas .sv .mmBridge .bridgeFold{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:13px 1px;font-weight:550;color:var(--body)}
+#atlas .sv .mmBridge .bridgeFold::-webkit-details-marker{display:none}
+#atlas .sv .mmBridge .bridgeFold .mmIcon:last-child{margin-left:auto;transition:rotate .23s var(--ease)}
+#atlas .sv .mmBridge .bridgeGuide[open] .mmIcon:last-child{rotate:180deg}
+#atlas .sv .mmBridge .bridgeFold:hover,#atlas .sv .mmBridge .bridgeFold>.mmIcon{color:var(--spot)}
+#atlas .sv .mmBridge .connectState{align-items:center;padding:0;gap:12px;border:0}
+#atlas .sv .mmBridge .connectState>.mmIcon{margin-top:0;width:38px;height:38px;flex:none;border-radius:12px;background:var(--soft)}
+#atlas .sv .mmBridge .connectState>.mmIcon svg{width:23px;height:23px}
+#atlas .sv .mmBridge .mmWords{min-width:0}
+#atlas .sv .mmBridge .bridgeRetry{margin-left:auto;flex:none}
+#atlas .sv .mmBridge .bridgeSteps{gap:17px;padding:6px 0 18px}
+#atlas .sv .mmBridge .bridgeStep{display:flex;gap:12px;align-items:flex-start;color:var(--body)}
+#atlas .sv .mmBridge .bridgeStep>span{font-size:12px;display:grid;place-items:center;color:var(--spot);background:var(--soft);width:21px;height:21px;border-radius:50%;flex:none}
+#atlas .sv .mmBridge .bridgeWords{display:grid;gap:10px;min-width:0;flex:1;grid-template-columns:minmax(0,1fr)}
+#atlas .sv .paper.mmBridge .sheetBody .bridgeBrowser{width:max-content;max-width:100%;font:inherit;background:transparent;border:0;padding:2px 4px 2px 0;color:var(--spot);cursor:pointer;border-radius:4px}
+#atlas .sv .mmBridge .bridgeBrowser option{background:var(--pop);color:var(--ink)}
+#atlas .sv .mmBridge .bridgeNotice{font-size:14px;line-height:1.45;color:var(--body)}
+#atlas .sv .surface .paper .sheetBody .mmBridge .bridgeLocation .bridgePath{font-family:var(--mono);font-size:13px;text-overflow:ellipsis;min-width:0}
+#atlas .sv .mmBridge .bridgeLocation .mmSoft{flex:none}
+#atlas .sv .mmBridge .mmEnd .mmAccept{margin-left:auto}
+#atlas .sv .mmBridge.checking .bridgeRetry svg{animation:atlasBridgeCheck .9s linear infinite}
+@keyframes atlasBridgeCheck{to{rotate:360deg}}
+@media(prefers-reduced-motion:reduce){#atlas .sv .mmBridge.checking .bridgeRetry svg{animation:none}}
+@container atlas (min-width:911px){#atlas .sv .surface .head [data-key=bridgeHelp]{display:none}}
+@container atlas (max-width:910px){#atlas .sv .surface .head .bridgeLaunch{display:none}}
+@container atlas (max-width:410px){
+ #atlas .sv .mmBridge .bridgeStep{gap:7px;font-size:13px}
+ #atlas .sv .mmBridge .connectState>.mmIcon{display:none}
+ #atlas .sv .mmBridge .bridgeFold{font-size:13px}
+}
+#atlas .sv .mmBridge .bridgeFolder{min-width:0;flex:1;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;cursor:text;line-height:1.45;padding:8px 0;font:13px/1.45 var(--mono);color:var(--ink)}

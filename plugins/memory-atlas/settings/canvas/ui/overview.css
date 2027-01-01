@@ -1,0 +1,112 @@
+/* Обзор принадлежит сохранённому ответу. Переход в граф проекта не меняет этот снимок. */
+#atlas .sv .surface .results.isOverview{inset:max(78px,10.8dvh) 0 max(105px,14dvh);display:block;max-width:none}
+#atlas .sv .surface .results.isOverview>:is(.graph,.result,.bridges){display:none}
+#atlas .sv .memoryOverview{position:absolute;inset:0;isolation:isolate;color:var(--ink);overflow:hidden}
+#atlas .sv .ovSpace{position:absolute;inset:0;overflow:hidden;cursor:grab;touch-action:none;user-select:none}
+#atlas .sv .ovSpace.isMoving{cursor:grabbing}
+#atlas .sv .ovLines{position:absolute;inset:0;width:100%;height:100%}
+#atlas .sv .ovNode{position:absolute;top:0;left:0;transition:none;line-height:1.15;text-align:center;user-select:none;isolation:isolate}
+#atlas .sv .ovCard{position:relative;display:grid;justify-items:center;gap:5px;align-content:center;min-width:92px;max-width:176px;padding:7px 11px;transition:translate .31s var(--ease),scale .31s var(--ease),box-shadow .34s,rotate .38s var(--ease)}
+#atlas .sv .ovNumber{font-variant-numeric:lining-nums;letter-spacing:-.05em;line-height:1.05;font-weight:560;font-size:clamp(25px,2.42cqw,38px)}
+#atlas .sv .ovName{font-size:clamp(14px,1.17cqw,20px);line-height:1.18;text-wrap:balance;font-weight:500}
+#atlas .sv .ovCentre .ovNumber{font-weight:520;font-size:clamp(40px,4.3cqw,72px);letter-spacing:-.07em}
+#atlas .sv .ovCentre .ovName{font-size:clamp(13px,1.14cqw,18px)}
+#atlas .sv .ovNode.lit{z-index:2}
+#atlas .sv .ovNode.lit .ovCard{scale:1.07;translate:0 -2px}
+#atlas .sv .ovSeal{display:none}
+#atlas .sky .ovCard{text-shadow:0 1px 5px #080d1a,0 0 12px #060a17}
+#atlas .sky .ovCard::before{position:absolute;inset:-25% -20%;z-index:-1;content:"";background:radial-gradient(ellipse,#0d1426 3%,#0d1426bf 38%,#0d142600 72%);pointer-events:none}
+#atlas .sky .ovNumber{color:var(--color);text-shadow:0 0 26px color-mix(in srgb,var(--color) 50%,transparent),0 1px 12px #090e17}
+#atlas .sky .ovName{color:#e1e9ff}
+#atlas .sky .ovCentre .ovCard{padding:15px 28px}
+#atlas .sky .ovCentre .ovNumber{color:#f3f8ff}
+#atlas .sky .ovCentre .ovName{color:#b5c8ed;letter-spacing:.02em}
+#atlas .sky .ovNode.lit .ovNumber{color:white;text-shadow:0 0 27px var(--color),0 0 12px var(--color)}
+#atlas .print .ovCard{background:var(--bg);justify-items:start;gap:2px;border-top:1px solid var(--spot);border-radius:0;text-align:left;padding:10px 3px;min-width:116px}
+#atlas .print .ovCard::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--spot);position:absolute;top:-4px;left:-1px}
+#atlas .print .ovNumber{color:var(--spot);font:italic clamp(26px,2.6cqw,40px)/1 var(--serif)}
+#atlas .print .ovName{font:normal clamp(18px,1.49cqw,23px)/1.12 var(--serif);letter-spacing:-.036em}
+#atlas .print .ovCentre .ovNumber{font-size:clamp(45px,5cqw,84px);color:var(--ink);font-style:normal}
+#atlas .print .ovCentre .ovName{color:var(--spot);font-style:italic;font-size:clamp(18px,1.55cqw,25px)}
+#atlas .print .ovNode.lit .ovName{color:var(--spot)}
+#atlas .desk .ovCard{rotate:var(--lean);background:white;border-radius:5px 5px 9px 5px;box-shadow:0 4px 9px -5px #162b4c37,0 18px 36px -16px #27396147;grid-template-columns:1fr auto;justify-items:start;gap:6px;text-align:left;align-items:center;padding:14px 17px;min-width:130px}
+#atlas .desk .ovCard::before,#atlas .desk .ovCard::after{content:"";inset:1px 0 0;position:absolute;z-index:-2;background:white;border-radius:inherit;box-shadow:0 1px 2px #18365524;rotate:3deg;transform-origin:0 50%}
+#atlas .desk .ovCard::after{z-index:-1;inset:0;rotate:0deg;background:linear-gradient(130deg,color-mix(in srgb,var(--color) 11%,white),white 88%);border-top:3px solid var(--color)}
+#atlas .desk .ovSeal{display:flex;color:#42608b;grid-area:1/2}
+#atlas .desk .ovSeal svg{width:22px;height:22px}
+#atlas .desk .ovName{grid-column:1/-1;line-height:1.15;font-size:15px;color:#2b3548}
+#atlas .desk .ovCentre .ovCard::after{background:#fff7cc;border:0}
+#atlas .desk .ovCentre .ovCard{min-width:150px;border-radius:1px 2px 11px 1px}
+#atlas .desk .ovCentre .ovSeal{color:#9b7321}
+#atlas .desk .ovNode.lit .ovCard{rotate:0deg;box-shadow:0 15px 24px -11px #2a41694a,0 26px 39px -20px #27396150}
+#atlas .sv .memoryOverview.dense .ovCard{padding:6px 9px;min-width:82px;max-width:124px}
+#atlas .sv .memoryOverview.dense .ovName{font-size:13px}
+#atlas .sv.print .memoryOverview.dense .ovName{font-size:16px}
+#atlas .sv .memoryOverview.dense .ovNumber{font-size:24px}
+#atlas .sv .memoryOverview.dense .ovCentre .ovNumber{font-size:34px}
+#atlas .sv .memoryOverview.dense .ovCentre .ovName{font-size:13px}
+#atlas .sv .ovTools{position:absolute;bottom:2px;left:max(3.95%,18px);display:flex;align-items:center;gap:5px;color:var(--muted)}
+#atlas .sv .ovTime{display:flex;align-items:center;gap:12px;font-size:12px;padding-right:11px;border-right:1px solid var(--faint);line-height:1.5;margin-right:4px}
+#atlas .sv .ovArea{font-weight:600;color:var(--ink);max-width:24cqw;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#atlas .sv .memoryOverview .glyph{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;color:var(--muted);border-radius:50%}
+#atlas .sv .memoryOverview .glyph svg{width:18px;height:18px}
+#atlas .sv .memoryOverview .glyph:hover,#atlas .sv .memoryOverview .glyph[aria-pressed=true]{background:var(--soft);color:var(--spot)}
+#atlas .sv .ovNote:not(:empty){position:absolute;left:50%;top:1%;transform:translateX(-50%);font-size:12px;line-height:1.22;color:var(--body)}
+#atlas .sv .ovEmpty{position:absolute;inset:15%;text-align:center;display:grid;place-content:center;pointer-events:none;color:var(--body);font-size:19px}
+#atlas .sv .ovPeek{position:absolute;z-index:4;display:flex;align-items:flex-start;gap:10px;max-width:min(310px,79cqw);text-align:left;font-size:13px;line-height:1.43;padding:12px 15px;border-radius:var(--run-r);background:var(--pop);box-shadow:0 8px 42px -12px var(--shade),0 0 0 1px var(--faint);pointer-events:none}
+#atlas .sv .ovPeek svg{margin-top:1px;color:var(--spot)}
+#atlas .sv .ovPeek span{overflow-wrap:anywhere}
+#atlas .sv .ovPeek small{display:block;margin-top:5px;color:var(--body);font-size:12px}
+#atlas .sv .ovPeek strong{font-weight:560}
+#atlas .sv .ovPanel{position:absolute;inset:2% 0 3% auto;display:flex;flex-direction:column;gap:16px;padding:2% max(3.9cqw,23px) 1% 28px;width:clamp(369px,34cqw,599px);border-left:1px solid var(--faint);overflow:hidden;background:var(--bg)}
+#atlas .sky .ovPanel{background:linear-gradient(110deg,#0e1422f8,#0c101bf5);backdrop-filter:blur(16px);border:0;box-shadow:-30px 0 60px -54px #02050b}
+#atlas .desk .ovPanel{top:2%;bottom:3%;right:3%;border-radius:18px;background:white;box-shadow:0 18px 48px -18px var(--shade);padding:28px 25px;border:0}
+#atlas .sv .ovPanelTitle{display:flex;align-items:center;gap:8px}
+#atlas .sv .ovPanelTitle h2{font-weight:540;letter-spacing:-.041em;line-height:1.1;font-size:clamp(22px,2.2cqw,39px);overflow-wrap:anywhere}
+#atlas .print .ovPanelTitle h2{font:italic 32px/1.13 var(--serif);color:var(--spot)}
+#atlas .sv .ovPanelTitle>span{font-size:14px;color:var(--muted);align-self:center;margin-right:auto}
+#atlas .sky .ovPanelTitle>span{color:var(--color)}
+#atlas .sv .ovFilter{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--faint);color:var(--muted);height:42px;flex-shrink:0}
+#atlas .sv .ovFilter:focus-within{border-color:color-mix(in srgb,var(--spot) 65%,transparent)}
+#atlas .sv .ovFilter input{background:transparent;outline:none;box-shadow:none;border:0;flex:auto;padding:0;min-width:0;font:inherit;color:var(--ink)}
+#atlas .sv .ovFilter input::placeholder{color:var(--muted)}
+#atlas .sv .ovItems{min-height:0;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;margin:0 -7px;padding:0 7px}
+#atlas .sv .ovItem{display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--faint);padding:13px 0}
+#atlas .sv .ovRead{display:flex;gap:12px;align-items:flex-start;justify-content:flex-start;min-width:0;flex:1;text-align:left;line-height:1.3}
+#atlas .sv .ovItemText{display:grid;min-width:0;gap:5px}
+#atlas .sv .ovGlyph{flex:none;display:grid;place-items:center;color:var(--spot);height:21px;width:22px}
+#atlas .sky .ovGlyph{color:var(--color)}
+#atlas .sv .ovRead strong{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:3;font-size:15px;font-weight:550;overflow-wrap:anywhere}
+#atlas .print .ovRead strong{font:19px/1.21 var(--serif)}
+#atlas .sv .ovRead:hover{color:var(--spot)}
+#atlas .sv .ovItemText>span{font-size:13px;color:var(--muted);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.43;overflow-wrap:anywhere}
+#atlas .sv .ovMore{margin:10px auto;display:flex;color:var(--spot);padding:7px 11px}
+#atlas .sv .ovNoMatch{color:var(--muted);padding:10px 0;font-size:14px}
+@container atlas (max-width:839px){
+ #atlas .sv .memoryOverview.withList>:is(.ovSpace,.ovTools){visibility:hidden}
+ #atlas .sv .ovPanel{inset:1% max(4cqw,13px) 3%;width:auto;border:none;padding:16px 19px;background:var(--pop);border-radius:var(--run-r);gap:10px}
+ #atlas .sv .ovPanelTitle{gap:4px}
+ #atlas .sv .ovPanelTitle h2{font-size:21px}
+}
+@container atlas (max-width:590px){
+ #atlas .sv .surface .results.isOverview{inset:104px 0 107px}
+ #atlas .sv .ovArea{display:none}
+ #atlas .sv .ovTools{gap:2px;left:50%;transform:translateX(-50%);white-space:nowrap}
+ #atlas .sv .ovTime{font-size:11px}
+ #atlas .sv .ovItem{gap:2px}
+ #atlas .sv .ovRead{gap:7px}
+}
+@media(max-height:630px){
+ #atlas .sv .surface .results.isOverview{bottom:86px}
+}
+@media(prefers-reduced-motion:reduce){
+ #atlas .sv .ovCard{transition:none}
+}
+#atlas .sv .inspector .overviewLinks{overflow:auto;max-height:min(37dvh,345px);scrollbar-width:thin;margin:5px 0 6px;overscroll-behavior:contain}
+#atlas .sv .inspector .overviewLinks button.overviewJump{width:100%;height:auto;min-height:35px;justify-content:flex-start;align-items:center;gap:12px;text-align:left;background:none;box-shadow:none;padding:7px 2px;border-radius:0;border-bottom:1px solid var(--faint);color:var(--body);font-size:14px;line-height:1.35}
+#atlas .sv .inspector .overviewJump span{min-width:0;overflow-wrap:anywhere;flex:1;font-weight:500}
+#atlas .sv .inspector .overviewJump b{color:var(--spot);font-weight:550}
+#atlas .sv .inspector .overviewJump svg{color:var(--spot);width:16px;height:16px}
+#atlas .sv .inspector .overviewJump svg:last-child{color:var(--muted);opacity:.68;transition:transform .25s}
+#atlas .sv .inspector .overviewLinks button.overviewJump:hover,#atlas .sv .inspector .overviewJump:hover svg:last-child{color:var(--spot);opacity:1}
+#atlas .sv .inspector .overviewJump:hover svg:last-child{transform:translateX(3px)}

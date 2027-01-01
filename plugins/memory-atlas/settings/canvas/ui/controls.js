@@ -1,6 +1,6 @@
 'use strict';
 // Подключаемые элементы рабочего места. Внешние запросы возможны только через подтверждение основного поля.
-window.AtlasTools=function({show,returnSheet,body,close,api,insert,escapeLabel,icon,notice,providers,scope,settings,flags,saveSettings,review,readSample}){
+window.AtlasTools=function({show,returnSheet,body,close,api,insert,escapeLabel,icon,notice,providers,scope,settings,flags,bridgeState,record,saveSettings,review,readSample}){
   const node=(name,cls,value)=>{
     const el=document.createElement(name);if(cls)el.className=cls;
     if(value!=null)el.textContent=String(value);return el;
@@ -262,50 +262,134 @@ window.AtlasTools=function({show,returnSheet,body,close,api,insert,escapeLabel,i
     const ready=()=>ok.disabled=!key.value.trim()||service==='yandex'&&!folder.value.trim();
     key.addEventListener('input',ready);folder.addEventListener('input',ready);ready();toFocus(key);enter(key,ok);enter(folder,ok);
   }
+  // Проверка состояния сама по себе не запускает браузер и не отправляет запрос.
+  let bridgeTicket=0;
+  async function bridgeStatus(action='status',plugin,manual=false){
+    const key=++bridgeTicket;
+    const {bridge}=await api('websetup',{action,plugin,manual});
+    if(key===bridgeTicket){
+      const services=flags().search;
+      if(services&&bridge.plugins)services.plugins=bridge.plugins;
+      bridgeState(bridge);
+    }
+    return bridge;
+  }
   function webBridge(plugin,back){
-    const box=begin('Мост браузера','mmBridge',back);
-    const title=text('Проверяю подключение…','bridgeLabel'),intro=text('','mmHelp');
-    const copyPath=(label,path)=>{
-      const f=field(label,path,'text','bridgePath');f.readOnly=true;f.onclick=()=>f.select();
+    record('bridge');
+    const box=begin('Браузерный мост','mmBridge',back);
+    const title=text('Проверяю подключение…','bridgeLabel'),intro=text('','mmHelp'),badge=mark('browser');
+    title.setAttribute('role','status');
+    const refresh=button('Обновить статус',()=>read('status'),'mmSoft bridgeRetry','refresh');
+    const summary=make('connectState',badge,make('mmWords',title,intro),refresh);
+    const help=node('details','bridgeGuide'),fold=node('summary','bridgeFold');
+    fold.append(mark('file'),text('Расширение и подключение'),mark('chevron'));
+    const stack=make('bridgeSteps'),note=text('','bridgeNotice');
+    note.setAttribute('role','status');
+    help.append(fold,stack);
+    const check=button('Подключить',()=>read('connect'),'connectBridge','link',true);
+    const more=button(back?'К поиску':'Закрыть',()=>returnSheet(),'mmAccept',back?'forward':'check');
+    const bottom=make('mmEnd',check,more);
+    const browser=node('select','bridgeBrowser');
+    browser.setAttribute('aria-label','Браузер для установки расширения');
+    for(const [k,label] of [['edge','Microsoft Edge'],['chrome','Google Chrome'],['browser','Яндекс Браузер']])browser.add(new Option(label,k));
+    browser.value=navigator.userAgent.includes('Edg/')?'edge':navigator.userAgent.includes('YaBrowser/')?'browser':'chrome';
+    const address=field('Адрес расширений','','text','bridgePath');
+    browser.onchange=()=>{address.value=browser.value+'://extensions/';};
+    browser.onchange();
+    const location=(label,x)=>{
+      const f=typeof x==='string'?node('code','bridgeFolder',x):x;
+      const select=()=>{
+        if(f===address){f.select();return;}
+        const selection=getSelection();selection.removeAllRanges();selection.selectAllChildren(f);
+      };
+      f.tabIndex=0;f.readOnly=true;f.onclick=select;
       const b=button('Скопировать '+label.toLowerCase(),async()=>{
-        try{await navigator.clipboard.writeText(path);notice('Скопировано');}catch{f.focus();f.select();}
+        try{await navigator.clipboard.writeText(f===address?f.value:x);notice('Скопировано');}
+        catch{f.focus();select();notice('Путь выделен. Нажмите Ctrl+C.');}
       },'mmSoft','copy');
       return make('bridgeLocation',f,b);
     };
-    const stack=make('bridgeSteps'),check=button('Подключить',()=>read('connect'),'connectBridge','repeat',true);
-    const more=button('К поиску',()=>returnSheet(),'mmAccept','forward');
-    box.append(make('connectState',mark('world'),make('mmWords',title,intro)),stack,make('mmEnd',check,more));
-    async function read(action){
-      title.textContent=action==='prepare'?'Подготавливаю расширение…':action==='connect'?'Подключаю браузер…':'Проверяю подключение…';
-      check.disabled=more.disabled=true;
+    const step=(i,txt,...parts)=>make('bridgeStep',text(i),make('bridgeWords',text(txt),...parts));
+    const guide=b=>{
+      const prepped=!!(b.prepared&&b.folder);
+      const needsUpdate=prepped&&String(b.bundled||'').localeCompare(b.installed||'','en',{numeric:true})>0;
+      const install=button(prepped?'Обновить файлы расширения':'Подготовить расширение',()=>read('prepare'),'prepareBridge','file',true);
+      stack.replaceChildren();
+      if(b.state==='missing'||plugin&&b.plugins?.[plugin]===false){
+        const target=plugin==='google-search'?'«Google Поиск»':plugin==='yandex-search'?'«Яндекс Поиск»':'«Google Поиск» или «Яндекс Поиск»';
+        stack.append(text('В Codex откройте каталог efnatii-search-preview и установите '+target+(b.required?' версии '+b.required:'')+'. Вернитесь сюда и обновите статус.','mmHelp'));
+        if(b.state==='missing')return;
+      }
+      if(!prepped||needsUpdate){
+        stack.append(text(prepped?'На диске версия '+b.installed+'. Доступна '+b.bundled+'.':'Подготовьте папку на этом устройстве. Браузер попросит вас выбрать её вручную.','mmHelp'),install);
+      }
+      stack.append(step('1','Откройте страницу расширений в нужном профиле.',browser,location('Адрес расширений',address)));
+      stack.append(step('2','Включите режим разработчика и выберите «Загрузить распакованное расширение».',
+        prepped?location('Путь к расширению',b.folder):text('Путь появится после подготовки.','mmHelp'),
+        text('Если «Поисковый мост Codex» уже установлен, нажмите «Обновить» или «Перезагрузить» на его карточке.','mmHelp')));
+      stack.append(step('3','В меню расширения включите «Принимать запросы Codex» в одном профиле. Когда вы вернётесь сюда, статус обновится автоматически.'));
+      pulse(stack);
+    };
+    let busy=false,first=true,lastStatus='',recheck=0;
+    async function read(action,automatic=false){
+      if(busy||!box.isConnected)return;
+      busy=true;
+      if(!automatic)note.hidden=true;check.disabled=refresh.disabled=true;
+      const old=stack.querySelector('.prepareBridge');if(old)old.disabled=true;
+      box.classList.add('checking');
+      if(!automatic)title.textContent=action==='prepare'?'Готовлю расширение…':action==='connect'?'Подключаю браузер…':'Проверяю подключение…';
       try{
-        const {bridge:b}=await api('websetup',{action,plugin});if(!box.isConnected)return;
-        const ok=b.state==='ready',several=b.state==='multiple_extensions';
-        title.textContent=ok?'Подключено · '+b.version:several?'Подключено несколько профилей':b.state==='missing'?'Нужен поисковый плагин':
-          b.state==='outdated'?'Обновите расширение':b.state==='bridge_unavailable'?'Служба остановлена':'Расширение не отвечает';
-        box.classList.toggle('ready',ok);stack.replaceChildren();
-        intro.textContent=ok?'Один профиль для Google и Яндекса. Запросы идут без открытия вкладки.':several?
-          'Оставьте «Принимать запросы Codex» только в одном профиле.':'Google и Яндекс используют общее расширение.';
-        check.replaceChildren(mark('repeat'),text(ok?'Проверить':'Подключить'));
-        if(b.state==='missing'){
-          stack.append(text('Установите Google Поиск или Яндекс Поиск из efnatii-search-preview и повторите проверку.','mmHelp'));return;
+        const b=await bridgeStatus(action,plugin,!first&&!automatic);if(!box.isConnected)return;
+        const identity=JSON.stringify(b);
+        if(automatic&&lastStatus===identity)return;
+        lastStatus=identity;note.hidden=true;
+        const ok=b.state==='ready',several=b.state==='multiple_extensions',missing=b.state==='missing';
+        const unavailable=plugin&&b.plugins?.[plugin]===false;
+        title.textContent=unavailable||missing?'Нужен поисковый плагин':ok?'Профиль подключён':several?'Активны несколько профилей':
+          b.state==='outdated'?'Обновите расширение':b.state==='bridge_unavailable'?'Мост остановлен':'Нет связи с расширением';
+        const available=b.plugins?['google-search','yandex-search'].filter(k=>b.plugins[k]).map(k=>k==='google-search'?'Google':'Яндекс').join(' и '):'Google и Яндекс';
+        intro.textContent=ok?available+' · версия '+b.version:several?
+          'Оставьте приём запросов включённым в одном профиле.':missing?'Выберите поисковую систему в Codex.':
+          b.state==='outdated'?'Перезагрузите «Поисковый мост Codex» в браузере.':'Один мост для Google и Яндекса';
+        box.classList.toggle('ready',ok&&!unavailable);box.dataset.state=b.state;
+        check.hidden=missing||ok;
+        const caption=b.state==='bridge_unavailable'?'Запустить мост':'Подключить';
+        check.setAttribute('aria-label',caption);check.lastElementChild.textContent=caption;
+        if(ok&&!unavailable){
+          note.textContent=back?'Вернитесь к поиску. Ввод и поисковая система сохранены.':'В поле запроса нажмите «+» → «Интернет». Выберите поисковую систему, затем «Браузер» или «С вкладкой».';
+          note.hidden=false;
         }
-        if(ok)return;
-        if(!b.prepared||b.bundled.localeCompare(b.installed,'en',{numeric:true})>0){
-          stack.append(button(b.prepared?'Обновить расширение':'Подготовить расширение',()=>read('prepare'),'prepareBridge','file',true));
-          stack.append(text('Плагин подготовит папку для установки на этом устройстве.','mmHelp'));
-        }else if(!several){
-          const target=navigator.userAgent.includes('Edg/')?'edge://extensions/':navigator.userAgent.includes('YaBrowser/')?'browser://extensions/':'chrome://extensions/';
-          stack.append(text('1. Откройте в адресной строке'),copyPath('Адрес расширений',target),
-            text('2. Если моста нет, включите режим разработчика и загрузите папку распакованного расширения.'),copyPath('Папка расширения',b.folder),
-            text('3. В «Поисковом мосте Codex» включите «Принимать запросы Codex» и нажмите «Подключить».'));
-        }
-      }catch(e){title.textContent='Нет связи';intro.textContent=e.message;}
-      finally{check.disabled=more.disabled=false;}
+        guide(b);
+        if(first||!ok||unavailable)help.open=!ok||!!unavailable;
+        first=false;
+      }catch(e){
+        if(!box.isConnected)return;
+        lastStatus='';title.textContent='Не удалось проверить мост';intro.textContent=e.message;
+        box.classList.remove('ready');check.hidden=false;
+        if(!stack.childElementCount)guide({});
+        help.open=true;
+      }finally{
+        box.classList.remove('checking');busy=false;check.disabled=refresh.disabled=false;if(old)old.disabled=false;
+      }
     }
-    read('connect');
+    box.append(summary,note,help,bottom);
+    // Возврат из страницы расширений только читает статус. Установку и запуск инициирует человек.
+    const onReturn=()=>{
+      clearTimeout(recheck);
+      if(!document.hidden)recheck=setTimeout(()=>read('status',true),375);
+    };
+    window.addEventListener('focus',onReturn);
+    document.addEventListener('visibilitychange',onReturn);
+    const removed=new MutationObserver(()=>{
+      if(box.isConnected)return;
+      window.removeEventListener('focus',onReturn);document.removeEventListener('visibilitychange',onReturn);
+      clearTimeout(recheck);removed.disconnect();
+    });
+    removed.observe(body,{childList:true});
+    read('status');
   }
   function web(value,state={}){
+    record('web');
     const prefs=flags(),services=prefs.search||{},book=services.book||{};
     const box=begin('Поиск в интернете','mmWeb'),available=Object.keys(book);
     if(!available.length){box.append(text('В настройках клиента нет доступных источников.','mmHelp'));return;}
@@ -325,7 +409,9 @@ window.AtlasTools=function({show,returnSheet,body,close,api,insert,escapeLabel,i
     modes.setAttribute('role','group');modes.setAttribute('aria-label','Режим веб-поиска');
     listed.setAttribute('role','group');listed.setAttribute('aria-label','Поисковая система');
     ways.setAttribute('role','group');ways.setAttribute('aria-label','Способ подключения');
-    box.append(make('mmExactShare',mark('world'),query),modes,listed,ways,webModel,connection,map);
+    const bridgeHelp=button('Браузерный мост и инструкция',()=>webBridge(undefined,again),'mmSoft webHelp','browser');
+    const webTools=make('webTools',map,bridgeHelp);
+    box.append(make('mmExactShare',mark('world'),query),modes,listed,ways,webModel,connection,webTools);
     const apply=commit(box,'Добавить в Markdown',()=>{
       const q=query.value.trim();
       if(!q||q.length>(book[source].limit||1800))throw Error('Сократите текст для этого источника.');
@@ -343,23 +429,26 @@ window.AtlasTools=function({show,returnSheet,body,close,api,insert,escapeLabel,i
       const t=book[source],strict=t.kind==='strict',limit=t.limit||1800;
       const need=t.service&&!services.keys[t.service],missing=t.plugin&&!services.plugins[t.plugin];
       const mode=t.kind==='browser'?'bridge':t.service?'api':null;
-      const isGPT=source==='chatgpt',ready=bridge?.state==='ready';
+      const isGPT=source==='chatgpt',ready=!missing&&bridge?.state==='ready';
       const n=query.value.trim().length;
       const msg=missing?'Плагин не установлен':need?'Подключите '+webApps[t.service][0]+' API':strict?'Только с согласованными исключениями':
         t.service?'Расход квоты '+webApps[t.service][0]:isGPT?(account?.ok?'Расход лимита Codex':account?.note||'Проверяю вход…'):
-        t.kind==='browser'?(t.tab?'Откроется вкладка в подключённом браузере':ready?'Без открытия вкладки':'Мост запустится при поиске'):
+        t.kind==='browser'?(t.tab?'Откроется вкладка в подключённом браузере':ready?'Без открытия вкладки':'Сначала проверьте мост'):
         t.plugin?'Без аккаунта · сайт может запросить проверку':t.kind==='api'?'API без ключа':t.kind==='feed'?'Публичная лента':'Без аккаунта';
       note.textContent=n>limit?n+' / '+limit+' знаков':msg;
-      apply.disabled=!n||n>limit||!!missing||!!need||isGPT&&!account?.ok;
+      const bridgeRequired=mode==='bridge'&&!ready;
+      bridgeHelp.hidden=mode==='bridge'||!available.some(k=>book[k].kind==='browser');
+      apply.disabled=!n||n>limit||!!missing||!!need||isGPT&&!account?.ok||bridgeRequired;
+      if(bridgeRequired&&!missing)note.textContent=bridge?'Подключите браузер или выберите другой способ':'Проверяю браузер…';
       if(connection.dataset.source!==source){
         connection.dataset.source=source;connection.replaceChildren();
         connection.hidden=!mode;
         if(mode){
-          const act=button(mode==='bridge'?'Подключить браузер':'Настроить API',()=>mode==='bridge'?webBridge(t.plugin,again):webAccount(t.service,again),'connectSearch','tune');
+          const act=button(mode==='bridge'?'Подключить браузер':'Настроить API',()=>mode==='bridge'?webBridge(t.plugin,again):webAccount(t.service,again),'connectSearch',mode==='bridge'?'browser':'tune');
           act.append(connectionNote,mark('forward'));connection.append(act);
         }
       }
-      connectionNote.textContent=mode==='bridge'?ready?'Мост подключён · '+bridge.version:bridge?'Подключить браузерный мост':'Проверяю мост…':
+      connectionNote.textContent=mode==='bridge'?ready?'Мост подключён · '+bridge.version:missing?'Установить плагин · Инструкция':bridge?'Подключить мост · Инструкция':'Проверяю мост…':
         t.service?(need?'Указать ключ · ':'Ключ задан · ')+webApps[t.service][0]:'';
       connection.classList.toggle('ready',mode==='bridge'?ready:!need);
     }
@@ -389,12 +478,13 @@ window.AtlasTools=function({show,returnSheet,body,close,api,insert,escapeLabel,i
     }
     safe(async()=>{const r=await api('webmap',{limit:1});counter.textContent=String(r.total);})();
     if(available.includes('chatgpt'))safe(async()=>{account=await api('account');if(box.isConnected)status();})();
-    if(available.some(k=>book[k].kind==='browser'))api('websetup').then(v=>{bridge=v.bridge;if(box.isConnected)status();}).catch(()=>{bridge={};if(box.isConnected)status();});
+    if(available.some(k=>book[k].kind==='browser'))bridgeStatus().then(v=>{bridge=v;if(box.isConnected)status();}).catch(()=>{bridge={};if(box.isConnected)status();});
     query.addEventListener('input',status);enter(query,apply,true);choose(source);toFocus(query);
     if(state.setup==='bridge')webBridge(book[source].plugin,again);
     if(state.setup==='api'&&book[source].service)webAccount(book[source].service,again);
   }
   async function ledger(back=null){
+    record('webmap');
     const box=begin('Карта веб-поиска','mmLedger',back);
     const find=field('Адрес или фрагмент', '', 'search');
     const add=button('Исключить адрес',async()=>{
@@ -797,5 +887,5 @@ window.AtlasTools=function({show,returnSheet,body,close,api,insert,escapeLabel,i
     fieldUrl.addEventListener('input',update);enter(fieldUrl,ok);
     update();toFocus(fieldUrl);
   }
-  return {modelField,modelLine,modelName,ensureGPT,taskNames,engineOptions,inlineNumbers,storage,link,dates,exact,web,ledger,tags,access,engine,area,consent,chips,toggle,commit,begin,button,make,text,field,mark,pulse,enter};
+  return {modelField,modelLine,modelName,ensureGPT,taskNames,engineOptions,inlineNumbers,storage,link,dates,exact,web,webBridge,bridgeStatus,ledger,tags,access,engine,area,consent,chips,toggle,commit,begin,button,make,text,field,mark,pulse,enter};
 };

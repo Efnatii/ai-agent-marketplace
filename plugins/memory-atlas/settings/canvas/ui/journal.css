@@ -105,7 +105,7 @@
 #atlas .sv .eventLog .logItem .col-project,#atlas .sv .eventLog .logDay{font-size:.94em;color:var(--body)}
 #atlas .sv .eventLog .logItem .col-ms{text-align:right}
 #atlas .sv .eventLog [data-status=done]{--term:var(--change)}
-#atlas .sv .eventLog [data-status=stopped]{--term:var(--muted)}
+#atlas .sv .eventLog :is([data-status=stopped],[data-status=past]){--term:var(--muted)}
 #atlas .sv .eventLog :is([data-status=review],[data-status=waiting]){--term:var(--amber)}
 #atlas .sv .eventLog [data-status=error]{--term:#ad3636}
 #atlas .sky .eventLog [data-status=error]{--term:#ffaba1}

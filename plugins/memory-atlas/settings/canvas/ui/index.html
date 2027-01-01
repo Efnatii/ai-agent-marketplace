@@ -12,6 +12,8 @@
 <link rel="stylesheet" href="/assets/paper.css">
 <link rel="stylesheet" href="/assets/activity.css">
 <link rel="stylesheet" href="/assets/journal.css">
+<link rel="stylesheet" href="/assets/overview.css">
+<script defer src="/assets/overview.js"></script>
 <script defer src="/assets/journal.js"></script>
 <script defer src="/assets/activity.js"></script>
 <script defer src="/assets/writer.js"></script>
@@ -41,6 +43,7 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="12" height="10" rx="1.9"/><path d="M9 17v1.5c0 1 .8 1.5 1.8 1.5h8.4c1 0 1.8-.6 1.8-1.6v-7c0-1-.8-1.7-1.8-1.7H18M5.5 11 8 8.5 10 10.5l1-1 1.5 1.5"/></svg><span>Рабочий стол</span>
           </button>
         </div>
+        <button class="bridgeLaunch" data-key="bridge" aria-label="Браузерный мост" data-hint="Браузерный мост" hidden><i data-icon="browser"></i></button>
         <button class="memory" data-key="memory" aria-label="Memory и устройство" aria-expanded="false">
           <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><ellipse cx="16" cy="16" rx="6.9" ry="14.4" transform="rotate(32 16 16)"/><ellipse cx="16" cy="16" rx="6.9" ry="14.4" transform="rotate(92 16 16)"/><ellipse cx="16" cy="16" rx="6.9" ry="14.4" transform="rotate(152 16 16)"/></svg>
           <span>Memory</span><i data-icon="out"></i>
@@ -49,6 +52,7 @@
           <button data-key="library"><i data-icon="layers"></i>Разделы памяти<i data-icon="forward"></i></button>
           <button data-key="deliveries"><i data-icon="tray"></i>Передачи<i data-icon="forward"></i></button>
           <button data-key="versions"><i data-icon="history"></i>История версий<i data-icon="forward"></i></button>
+          <button data-key="bridgeHelp" hidden><i data-icon="browser"></i>Браузерный мост</button>
           <button data-key="device"><i data-icon="tune"></i>Контекст устройства<i data-icon="forward"></i></button>
           <button data-key="storage"><i data-icon="out"></i>Хранилище<i data-icon="forward"></i></button>
         </div>

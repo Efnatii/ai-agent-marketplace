@@ -66,7 +66,8 @@ async function nextAnswer(dir,opts,job,set,state){
   let ai=null;
   const key=join(dir,'result.json');
   if(opts.assistant&&packet.summary.matched&&packet.summary.mode!=='каталог'){
-    set('summary',proof?'Модель сверяет предыдущий ответ с источниками':'Модель готовит независимый ответ',42);
+    if(job.noMoreGPT&&opts.engine==='chatgpt')set('skipped','Без GPT · сверяю строки предыдущего ответа',42);
+    else set('summary',proof?'Модель сверяет предыдущий ответ с источниками':'Модель готовит независимый ответ',42);
     try{
       if(opts.engine==='chatgpt'){
         ai=await gptDraft(root,dir,packet,proof,job,set);

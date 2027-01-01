@@ -1,16 +1,17 @@
 'use strict';
 function AtlasJournal({body,node,btn,act,spanIcon,api,copy,notice,statuses,providerNames,state,openEvent,live}){
   const dict={
-    kinds:{query:'Запрос',web:'Веб-поиск',change:'Правка',transfer:'Передача',version:'Редакция',project:'Проект',system:'Действие'},
+    kinds:{query:'Запрос',web:'Веб-поиск',change:'Правка',transfer:'Передача',version:'Редакция',project:'Проект',system:'Система',view:'Интерфейс',read:'Чтение'},
     ops:{submit:'Передача',add:'Добавление',edit:'Изменение',delete:'Удаление'},
     engines:{extract:'Выдержки',local:'Локальная модель',chatgpt:'ChatGPT'},providers:providerNames,
     stages:{...statuses,created:'Создано',indexed:'В индексе',sent:'Передано',sealed:'Зашифровано',waiting:'В очереди',
-      search:'Поиск',web:'Интернет',read:'Чтение',prepare:'Подготовка',consent:'Подтверждение',verify:'Проверка',
+      search:'Поиск',web:'Интернет',read:'Чтение',prepare:'Подготовка',consent:'Ожидание решения',verify:'Проверка',
+      preview:'Первые данные',skipped:'Без GPT',gpt_wait:'Очередь GPT',web_wait:'Очередь поиска',
       parts:'Разбиение',gpt:'ChatGPT',semantic:'Подбор по смыслу',semantic_wait:'Ожидание поиска',summary:'Сводка',
       summary_wait:'Ожидание модели',interrupted:'Прервано',invalid:'Ошибка формата',protected:'Защищено',conflict:'Конфликт'}
   };
   const sorts={at:'Время',title:'Событие',kind:'Тип',project:'Проект',stage:'Статус',ms:'Длительность'};
-  const defaults={q:'',events:false,regex:false,sensitive:false,kind:'',project:'',status:'',from:'',to:'',sort:'at',asc:false};
+  const defaults={q:'',events:true,regex:false,sensitive:false,kind:'',project:'',status:'',from:'',to:'',sort:'at',asc:false};
   const f=state.filters??={...defaults};
   const stamp=(s,withDate=true,ms=false)=>{
     if(!s)return '—';
@@ -61,8 +62,8 @@ function AtlasJournal({body,node,btn,act,spanIcon,api,copy,notice,statuses,provi
     return el;
   };
   const projects=select('project','Все проекты',{'@':'Вне проектов'});
-  const types=select('kind','Все типы',{query:'Запросы',web:'Веб-поиск',change:'Правки',transfer:'Передачи',version:'Редакции',project:'Проекты',system:'Действия'});
-  const statusesBox=select('status','Все статусы',{error:'Ошибки',review:'Требуют внимания',working:'В работе',waiting:'В очереди',done:'Завершены',stopped:'Остановлены'});
+  const types=select('kind','Все типы',{query:'Запросы',web:'Веб-поиск',change:'Правки',transfer:'Передачи',version:'Редакции',project:'Проекты',read:'Чтение',view:'Интерфейс',system:'Система'});
+  const statusesBox=select('status','Все статусы',{error:'Ошибки',review:'Требуют внимания',working:'В работе',waiting:'В очереди',done:'Завершены',stopped:'Остановлены',past:'Прошедшие этапы'});
   const sort=select('sort','Сортировка',sorts);
   const flip=act('down','Поменять направление сортировки',()=>{f.asc=!f.asc;update();},'logFlip');
   const order=block('logOrder');order.append(sort,flip);
@@ -102,6 +103,8 @@ function AtlasJournal({body,node,btn,act,spanIcon,api,copy,notice,statuses,provi
     density.dataset.hint=f.events?'Свернуть этапы по операциям':'Показать этапы отдельными строками';
     density.setAttribute('aria-label',density.dataset.hint);
     shell.classList.toggle('byPhase',f.events);
+    if(!f.events&&f.status==='past')f.status='';
+    statusesBox.querySelector('[value=past]').hidden=!f.events;
     sorts.ms=f.events?'От старта':'Длительность';
     sort.querySelector('[value=ms]').textContent=sorts.ms;
     header.querySelector('[data-order=ms]').firstChild.nodeValue=sorts.ms;
@@ -139,7 +142,7 @@ function AtlasJournal({body,node,btn,act,spanIcon,api,copy,notice,statuses,provi
     el.append(value.slice(0,a),node('mark',value.slice(a,b)),value.slice(b));
   };
   const symbol=x=>x.stage==='sealed'?'lock':x.issue||x.group==='error'?'alert':
-    ({web:'world',transfer:'tray',project:'file',version:'layers',query:x.pass>1?'answer':'search',change:'pencil',system:'tune'})[x.kind]||'journal';
+    ({web:'world',transfer:'tray',project:'file',version:'layers',query:x.pass>1?'answer':'search',change:'pencil',system:'tune',view:'fit',read:'document'})[x.kind]||'journal';
   function tile(x){
     const b=btn('',()=>pick(x,true),'logItem');
     b.dataset.keyId=x.key;b.dataset.status=x.group;
@@ -155,12 +158,14 @@ function AtlasJournal({body,node,btn,act,spanIcon,api,copy,notice,statuses,provi
     mark(title,x.title,x.hit);
     const hiddenHit=x.hit?.text&&![x.title,x.area,x.state].includes(x.hit.text);
     if(hiddenHit)mark(sub,x.hit.text,x.hit);
-    else if(x.index!=null&&x.note&&x.note!==x.state)sub.textContent=x.note;
+    else if(x.index!=null&&x.note&&x.note!==x.state)sub.textContent=(x.pass>1?'№ '+x.pass+' · ':'')+x.note;
+    else if(!x.steps?.length&&x.note)sub.textContent=x.note;
     else sub.textContent=[x.operation,...(x.models?.length?x.models:x.providerNames.length?x.providerNames:[x.engineLabel])].filter(Boolean).join(' · ');
     text.append(title,sub);
     const topic=block('col-title','span');topic.append(spanIcon(symbol(x)),text);
     const project=block('col-project','span'),status=block('col-stage','span');
     mark(project,x.area,x.hit);mark(status,x.state,x.hit);
+    if(x.past)status.title='Прошедший этап. Сейчас — '+(dict.stages[x.summaryStage]||x.summaryStage);
     const spent=block('col-ms','span',duration(x.ms));
     b.append(when,topic,project,status,spent);
     b.setAttribute('aria-label',[stamp(x.at),x.title,x.operation,x.area,x.state].join(' · '));
@@ -178,6 +183,9 @@ function AtlasJournal({body,node,btn,act,spanIcon,api,copy,notice,statuses,provi
       const selected=el.dataset.keyId===x.key;
       el.setAttribute('aria-pressed',String(selected));el.tabIndex=selected?0:-1;
     }
+    if(!user&&!changed&&detail.dataset.snapshot===version&&detail.dataset.stage===x.stage&&detail.dataset.hit===JSON.stringify(x.hit||null))return;
+    const before=changed?0:detail.scrollTop;
+    detail.dataset.snapshot=version;detail.dataset.stage=x.stage;detail.dataset.hit=JSON.stringify(x.hit||null);
     detail.dataset.status=x.group;
     const top=block('logMeta'),headline=block('logHeadline','h2'),status=block('logStatus','span',x.state);
     const back=act('left','К списку событий',()=>hideDetail(),'logReturn');
@@ -195,13 +203,16 @@ function AtlasJournal({body,node,btn,act,spanIcon,api,copy,notice,statuses,provi
     if(actions.childElementCount)detail.append(actions);
     const meta=block('logFacts','dl');
     const add=(k,v)=>{if(v==null||v==='')return;const dd=node('dd');mark(dd,String(v),x.hit);meta.append(node('dt',k),dd);};
+    if(x.past)add('Сейчас',dict.stages[x.summaryStage]||x.summaryStage);
+    if(x.batchSize>1)add('Проход',x.batchPosition+' / '+x.batchSize);
     if(x.pass)add('Ответ',x.pass+(x.usePrevious?' · с учётом предыдущего':''));
+    if(x.firstMs!=null)add('Первые данные',duration(x.firstMs));
     add('Метод',x.engineLabel);add('Модель',x.models?.join(', '));
     if(x.pass&&x.seed!=null)add('Сид',x.seed);
     if(Number.isFinite(x.ms))add(x.index==null?'Длительность':'От старта',duration(x.ms));
     if(x.queueMs>0)add('Ожидание',duration(x.queueMs));
     if(x.found!=null)add('Документов',x.found);
-    for(const [i,p] of (x.providers||[]).entries())add(x.providerNames[i]+(p.ai?' · ИИ':''),p.error?'Ошибка':p.found+' найдено'+(p.excluded?' · исключено '+p.excluded:''));
+    for(const [i,p] of (x.providers||[]).entries())add(x.providerNames[i]+(p.ai?' · ИИ':''),p.error?p.issue||'Ошибка':p.found+' найдено'+(p.excluded?' · исключено '+p.excluded:''));
     if(x.token)add('Версия',x.token);
     if(meta.childElementCount)detail.append(meta);
     if(x.note&&!x.steps?.some(s=>s.note===x.note)){
@@ -222,7 +233,7 @@ function AtlasJournal({body,node,btn,act,spanIcon,api,copy,notice,statuses,provi
       const match=block('logNote','p');mark(match,x.hit.text,x.hit);detail.append(match);
     }
     if(x.at&&x.derived||x.steps?.some(s=>s.at&&s.derived))detail.append(block('logApprox','small','≈ Время восстановлено по журналу выполнения.'));
-    detail.scrollTop=0;
+    detail.scrollTop=before;
     if(user){
       frame.classList.add('chosen');
       if(getComputedStyle(back).display!=='none')back.focus({preventScroll:true});
@@ -236,20 +247,23 @@ function AtlasJournal({body,node,btn,act,spanIcon,api,copy,notice,statuses,provi
   }
   function draw(d){
     state.offset=d.offset;page=d.page;
+    const focused=list.contains(document.activeElement)?document.activeElement.closest('.logItem')?.dataset.keyId:null;
     reveal.disconnect();
     list.replaceChildren(...page.map(tile));
+    if(focused)Array.from(list.children).find(el=>el.dataset.keyId===focused)?.focus({preventScroll:true});
     for(const item of list.querySelectorAll('mark'))reveal.observe(item.parentElement);
     frame.classList.toggle('empty',!page.length);
     if(!page.length)state.scroll=0;
-    count.textContent=fmt(d.count)+' из '+fmt(d.total);
+    count.textContent=fmt(d.count)+(d.count===d.total?'':' из '+fmt(d.total));
     count.title=count.textContent+(f.events?' · все этапы':' · по операциям');
+    count.setAttribute('aria-label',count.title);shell.dataset.total=d.total;shell.dataset.matched=d.count;
     range.textContent=page.length?(d.offset+1)+'–'+(d.offset+page.length):'0';
     prev.disabled=d.offset<=0;next.disabled=d.offset+page.length>=d.count;
     if(!page.length){
       const empty=block('logEmpty');
       empty.append(spanIcon(d.total?'search':'journal'),node('strong',d.total?'Совпадений нет':'Событий пока нет'));
       if(d.total)empty.append(btn('Сбросить фильтры',()=>reset.click(),'logOpen'));
-      list.append(empty);detail.replaceChildren();frame.classList.remove('chosen');
+      list.append(empty);detail.replaceChildren();delete detail.dataset.snapshot;frame.classList.remove('chosen');
     }else{
       const selected=page.find(x=>x.key===state.selected)||page[0];
       pick(selected);list.scrollTop=state.scroll||0;
@@ -338,12 +352,17 @@ function AtlasJournal({body,node,btn,act,spanIcon,api,copy,notice,statuses,provi
         const peek=await api('journal',{peek:true},ctrl.signal);
         if(!active())return;
         if(peek.version!==version){
+          // Не сдвигаем список под курсором, когда человек читает старую страницу или работает с её деталями.
+          const canRefresh=!state.offset&&!state.scroll&&!detail.scrollTop&&!frame.classList.contains('chosen')&&
+            !list.contains(document.activeElement)&&!detail.contains(document.activeElement)&&!pending&&!waiting&&
+            !list.matches(':hover')&&!detail.matches(':hover')&&error.hidden;
+          if(canRefresh){await read();return;}
           reload.classList.add('hasUpdates');reload.dataset.hint='Есть новые события · обновить';
-          reload.setAttribute('aria-label',reload.dataset.hint);return;
+          reload.setAttribute('aria-label',reload.dataset.hint);
         }
       }catch{if(active())reload.dataset.hint='Не удалось проверить обновления';}
       remind();
-    },4500);
+    },2400);
   }
   async function read(manual=false){
     if(reload.disabled)return;
@@ -369,6 +388,7 @@ function AtlasJournal({body,node,btn,act,spanIcon,api,copy,notice,statuses,provi
       if(!warning.hidden)warning.prepend('Неполные данные · ');
       reload.classList.remove('hasUpdates');reload.dataset.hint='Обновить журнал';reload.setAttribute('aria-label',reload.dataset.hint);
       if(manual){state.offset=state.scroll=0;state.selected='';frame.classList.remove('chosen');}
+      else if(!frame.classList.contains('chosen')&&!state.offset&&!state.scroll)state.selected='';
       update(false);
     }catch(e){if(active()){hardError=true;fail('Не удалось обновить журнал. '+e.message);}}
     finally{if(active()){reload.disabled=false;remind();}}

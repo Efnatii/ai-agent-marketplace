@@ -6,7 +6,7 @@ try{
   let out;
   if(verb==='info'){
     const url=String(A.prefs.memoryUrl||'');
-    out={version:'0.6.7',...published(),mode:A.prefs.mode,web:A.prefs.web,projects:projects({}),
+    out={version:'0.6.8',...published(),mode:A.prefs.mode,web:A.prefs.web,projects:projects({}),
       vision:!!A.prefs.vision,semantic:!!A.prefs.semantic,assistant:!!A.prefs.assistant,retention:A.prefs.autoCleanHours,
       defaultProvider:A.prefs.defaultProvider,parallel:A.prefs.parallel,
       strictProvider:searchReady('brave'),search:searchServices(),
@@ -38,17 +38,24 @@ try{
   }else if(verb==='packet'){
     expect(msg.req.headers['x-atlas-output']!=='agent','Подтверждение доступно в браузере этого устройства.',403);
     const job=A.jobs.get(p.id),offer=job?.offer;
-    expect(offer&&getJob(p.id).stage==='consent'&&!job.cancelled,'Этот проход уже не ожидает подтверждения.',409);
+    const state=job&&getJob(p.id);
+    expect(offer&&state.stage==='consent'&&!job.cancelled,'Этот проход уже не ожидает подтверждения.',409);
     if(p.action==='choose'){
       expect(p.digest===offer.digest&&p.choice?.model,'Проверьте набор фрагментов и выбранную модель ещё раз.',409);
       const choice=await A.runner.resolveModel(p.choice,offer.task);
       expect(job.offer===offer&&!job.cancelled&&p.digest===offer.digest&&p.choice.model===choice.model&&p.choice.effort===choice.effort,'Проход или доступные модели изменились.',409);
       offer.choose(choice);
       out={choice:offer.choice,digest:offer.digest};
-    }else if(p.action==='accept'||p.action==='decline'){
+    }else if(['accept','decline','declineSeries'].includes(p.action)){
       expect(p.digest===offer.digest,'Набор фрагментов изменился. Проверьте его ещё раз.',409);
+      if(p.action==='declineSeries'){
+        // Решение касается только этой цепочки. Параллельные вопросы и настройки устройства независимы.
+        expect(job.batch&&state.batchSize>1,'Проверьте состав серии ещё раз.',409);
+        for(const next of A.jobs.values())if(next.batch===job.batch)next.noMoreGPT=true;
+      }
       offer.finish(p.action==='accept');out={accepted:p.action==='accept'};
-    }else out={id:p.id,task:offer.task,choice:offer.choice,purpose:offer.purpose,image:offer.image,prompt:offer.prompt,digest:offer.digest,count:offer.count,omitted:offer.omitted};
+    }else out={id:p.id,task:offer.task,choice:offer.choice,purpose:offer.purpose,image:offer.image,prompt:offer.prompt,digest:offer.digest,
+      count:offer.count,omitted:offer.omitted,pass:state.pass,batchPosition:state.batchPosition,batchSize:state.batchSize,expires:offer.expires};
   }else if(verb==='projects'){
     out=projects(p);
   }else if(verb==='webmap'){

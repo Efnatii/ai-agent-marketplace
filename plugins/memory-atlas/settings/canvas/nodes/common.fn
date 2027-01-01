@@ -18,7 +18,7 @@ function save(f,data){
   const t=f+'.'+uid()+'.tmp';
   fs.writeFileSync(t,typeof data==='string'?data:JSON.stringify(data),{flag:'wx',mode:0o600});
   fs.renameSync(t,f);
-  if(basename(f)==='status.json'||basename(f)==='projects.json'||path.dirname(f)===join(A.userDir,'changes'))A.journal.revision++;
+  if(['status.json','receipt.json','projects.json','progress.json'].includes(basename(f))||path.dirname(f)===join(A.userDir,'changes'))A.journal.revision++;
   if(basename(f)==='status.json'&&good(data?.id)&&path.dirname(f)===join(A.requests,data.id))
     A.index.rows.set(data.id,{...data});
   if(basename(f)==='graph.json')forgetGraph(f);

@@ -199,7 +199,38 @@
 }
 /* Меняется плотность текста и вид бумаги. Все ребра остаются в проекции. */
 #atlas .sky .surface .atlasMap .captions .caption{isolation:isolate}
-#atlas .sky .surface .atlasMap .captions .caption:not(.quiet):before{content:"";position:absolute;z-index:-1;inset:0 -3px;border-radius:7px;background:#10162ad4;box-shadow:0 0 5px 2px #10162aab}
+#atlas .sky .surface .atlasMap .captions .caption:not(.detail){color:#d6e0fa;font-size:12.5px;font-weight:450;letter-spacing:-.012em;max-width:min(181px,39cqw);text-shadow:0 0 3px #090d1c,0 1px 6px #090d1c}
+#atlas .sky .surface .atlasMap .captions .caption:not(.detail) .skyTitle{display:inline;background:#101628ad;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 2px}
+#atlas .sky .surface .atlasMap .captions .caption.hub:not(.detail){font-weight:550;color:#f0f4ff}
+#atlas .sky .surface .atlasMap .captions .caption[data-role=answer]:not(.detail){color:#c2dcff}
+#atlas .sky .surface .atlasMap .captions .caption[data-tone=change]:not(.detail){color:#abeee5}
+#atlas .sky .surface .atlasMap .captions .caption[data-tone=warn]:not(.detail){color:#ffcb95}
+#atlas .sky .surface .atlasMap .captions .caption.detail{display:flex;align-items:center;gap:11px;width:max-content;max-width:min(260px,64cqw);min-width:130px;padding:10px 12px;border-radius:13px;background:linear-gradient(128deg,#202b46fa,#141c30fa);box-shadow:0 0 0 1px #adcaff26,0 5px 21px #070c213d;text-align:left;font-size:13px;color:#edf3ff;text-wrap:pretty}
+#atlas .sky .surface .atlasMap .captions .caption.detail.quiet{opacity:.61}
+#atlas .sky .surface .atlasMap .captions .caption.detail:is(:hover,.peek,:focus-visible){opacity:1;box-shadow:0 0 0 1px #bcd9ff75,0 8px 26px #080b20b3}
+#atlas .sky .captions .caption.detail .skyBody{display:flex;flex-direction:column;align-items:stretch;min-width:0;max-width:200px;gap:3px}
+#atlas .sky .captions .caption.detail .skyType{color:var(--family,#9fb9e8);font-weight:450;font-size:11px;line-height:1.25;letter-spacing:.012em}
+#atlas .sky .captions .caption.detail :is(.skyTitle,small){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:0}
+#atlas .sky .captions .caption.detail .skyTitle{font-weight:550}
+#atlas .sky .captions .caption.detail small{font-size:12px;color:#bcc8de;-webkit-line-clamp:3}
+#atlas .sky .captions .caption.detail .skySample{flex:none;width:32px;height:37px;display:grid;place-items:center;border-radius:7px;color:var(--family,#bed7ff);background:linear-gradient(126deg,#94baff1c,#91bcff0d);overflow:hidden}
+#atlas .sky .captions .caption.detail[data-tone=change] :is(.skyType,.skySample){color:var(--change)}
+#atlas .sky .captions .caption.detail .skySample[data-token]{width:54px;height:68px;border-radius:4px}
+#atlas .sky .captions .caption.detail .skySample.withPaper{background:#fff}
+#atlas .sky .captions .caption.detail .skySample.withPaper svg{display:none}
+#atlas .sky .captions .caption.detail .skySample img{height:100%;width:100%;object-fit:contain;min-width:0;min-height:0}
+#atlas .sv .captions .edition .editionGlyph{display:inline-flex;flex:none;color:var(--pin);vertical-align:middle}
+#atlas .sv .captions .edition .editionGlyph svg{width:15px;height:15px}
+#atlas .sv .captions .edition :is(.editionNo,.answerNo) .editionGlyph{margin-right:6px}
+#atlas .sv .captions .edition .paperCount{margin-left:auto}
+#atlas .sv .captions .edition.tiny .editionGlyph{display:none}
+#atlas .desk .captions .edition.hub .editionNo{position:absolute;top:9px;right:7px;opacity:.84}
+#atlas .desk .captions .edition.hub.compact .editionNo{display:none}
+#atlas .desk .captions .edition.hub:not(.compact) .editionName{padding-right:13px}
+#atlas .sv .captions .edition .editionGlyph:only-child{line-height:1}
+@media(prefers-reduced-motion:no-preference){
+ #atlas .sv.sky .captions .caption.detail .skyBody,#atlas .sv .captions .caption .skySample img{animation:folioFadeIn .29s ease-out}
+}
 #atlas .sv .atlasMap .captions .caption.originPoint{color:var(--change);opacity:1}
 #atlas .sv .atlasMap .captions .edition.originPoint .editionPin{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--change)}
 #atlas .sv .surface .atlasMap .mapbar [data-key=organize][aria-pressed=true]{color:var(--spot);background:var(--soft)}
@@ -269,4 +300,63 @@
  font:400 min(49px,calc(14px * var(--ratio)))/1.1 var(--serif)}
 @container atlas (max-width:640px){
  #atlas .sv.sky.libraryBoard .atlasMap .captions[data-level="0"] .caption[data-role=section]{font-size:11.5px;max-width:89px}
+}
+
+/* Решение о передаче в GPT — пауза в конкретной серии. */
+#atlas .sv .runCopy{display:flex;flex-direction:column;min-width:0;gap:2px;align-items:stretch;line-height:1.3}
+#atlas .sv .runReason{display:block;max-width:245px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--body);font-size:12px;text-align:left}
+#atlas .sv .surface .compose .runDock.awaitsReview{width:max-content;max-width:calc(100% - 12px);min-width:min(356px,95%);right:6px}
+#atlas .sv .surface .compose:has(.originLine:not([hidden])) .runDock.awaitsReview{bottom:calc(100% + 49px)}
+#atlas .sv .runDock.awaitsReview .runBar{height:auto;min-height:56px;padding:6px 8px;gap:4px;border-radius:var(--run-r);box-shadow:var(--run-lift),inset 0 0 0 1px color-mix(in srgb,var(--spot) 42%,transparent)}
+#atlas .sv .surface .runDock.awaitsReview button.runCurrent{gap:16px;min-height:39px;min-width:0;text-align:left;padding-inline:0 4px}
+#atlas .sv .surface .runDock .runPause{width:18px;height:18px;stroke-width:3px}
+#atlas .sv .surface .runDock .reviewLabel{display:inline-flex;gap:6px;align-items:center;justify-content:center;flex:none;min-height:33px;min-width:33px;background:var(--action);color:var(--contrast);border-radius:calc(var(--run-r)*.65);font-size:12px;font-weight:600;padding:6px 12px;transition:filter .2s,transform .25s var(--ease)}
+#atlas .sv .surface .runDock .reviewLabel svg{width:16px;height:16px}
+#atlas .sv .surface .runCurrent:hover .reviewLabel{filter:brightness(1.05);transform:translateY(-1px)}
+#atlas .sv .runRow[data-stage=consent] :is(.runLine,.runTime){display:none}
+#atlas .sv .surface .packetIntro{display:grid;grid-template-columns:auto 1fr;align-items:start;line-height:1.45}
+#atlas .sv .surface .packetExpiry{color:var(--muted);font-size:12px;line-height:1.45}
+#atlas .sv .surface .packetButtons :is(.packetGo,.packetNo){line-height:1.33;max-width:100%;height:auto;white-space:normal;word-break:normal;overflow-wrap:normal;text-align:center}
+@container atlas (max-width:520px){
+ #atlas .sv .surface .runDock .reviewLabel>span{display:none}
+ #atlas .sv .surface .runDock .reviewLabel{padding:6px}
+ #atlas .sv .surface .runDock.awaitsReview button.runCurrent{gap:6px}
+ #atlas .sv .surface .runDock.awaitsReview .runBar{gap:1px;padding-inline:4px}
+ #atlas .sv .surface .runDock.awaitsReview button.runList{gap:2px;padding-inline:3px}
+ #atlas .sv .surface .packetButtons :is(.packetGo,.packetNo){flex:1 1 205px}
+}
+/* У сноски и закладки есть свой крупный план. Подписи не выходят за рамку листа. */
+#atlas .sv .atlasMap .captions .edition .editionName{min-width:0;max-width:100%}
+#atlas .sv .atlasMap .captions .edition.interleaf.isFile:not([data-detail="3"]) .editionName strong{
+ display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:min(18px,calc(11.4px * var(--unit)))}
+#atlas .sv .atlasMap .captions .edition.interleaf[data-detail="3"]{padding:6px 10px;gap:10px}
+#atlas .sv .atlasMap .captions .edition.interleaf[data-detail="3"] .editionName{gap:3px}
+#atlas .sv .atlasMap .captions .edition.leaf[data-detail="3"]:not([data-role="answer"]) .editionExtract{
+ display:-webkit-box;overflow:hidden;text-overflow:ellipsis;max-width:100%;color:var(--body);-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;font:12px/1.28 "Segoe UI",sans-serif}
+#atlas .sv.print .atlasMap .captions .edition.leaf[data-detail="3"]:not([data-role="answer"]) .editionExtract{font:14px/1.18 var(--serif)}
+#atlas .sv .atlasMap .captions .edition.interleaf[data-detail="3"] .editionName:has(.editionExtract) small{display:none}
+#atlas .sv .atlasMap .captions .edition.interleaf[data-detail="3"] .editionName strong{font-weight:540;-webkit-line-clamp:1}
+#atlas .sv .atlasMap .captions .edition.interleaf[data-detail="3"] .mini{width:42px;height:54px}
+#atlas .sv .atlasMap .captions .edition.interleaf[data-detail="3"] .mini .plateKind{display:none}
+#atlas .sv.desk .atlasMap .captions .edition.leaf[data-detail="3"]:not(.interleaf,[data-role=answer]) .editionName:has(.editionExtract){height:auto;gap:4px;padding:1px 5px}
+#atlas .sv.desk .atlasMap .captions .edition.leaf[data-detail="3"]:not(.interleaf,[data-role=answer]):has(.editionExtract) .mini{height:calc(100% - 63px)}
+#atlas .sv .atlasMap .captions .edition.leaf[data-role=answer] .answerNo{justify-content:flex-start;gap:0;flex-wrap:nowrap;flex:none}
+#atlas .sv .atlasMap .captions .edition.leaf[data-role=answer] .answerNo>span{white-space:nowrap}
+#atlas .sv.print .atlasMap .captions .edition.leaf[data-role=answer] .editionName strong{font:italic 400 min(30px,calc(21px * var(--unit)))/1.09 var(--serif);letter-spacing:-.025em;color:var(--pin)}
+#atlas .sv.print .atlasMap .captions .edition[data-detail="3"][data-role=answer] .editionName strong{font-size:19px;-webkit-line-clamp:4}
+#atlas .sv.print .atlasMap .captions .edition.leaf.compact:not(.interleaf):not([data-role=answer]) .editionName strong{font:400 min(21px,calc(14px * var(--unit)))/1.12 var(--serif);overflow-wrap:normal}
+#atlas .sv.print .atlasMap .captions .edition.interleaf:not(.token):not([data-detail="3"]) .editionName strong{font-family:var(--serif);font-weight:400}
+#atlas .sv.desk .atlasMap .captions .edition.leaf[data-role=answer]:not(.pointOnly){
+ --fold:#fff7d2;background:var(--fold);border-radius:2px 3px 9px 3px;
+ box-shadow:0 1px 2px #75542b14,1px 7px 14px -4px #63471536}
+#atlas .sv.desk .atlasMap .captions .edition.leaf[data-role=answer] .deckSheet{background:#f9efbd;box-shadow:0 .6px 2px #62462424;rotate:-1.8deg;translate:1px 2px;border-radius:inherit}
+#atlas .sv.desk .atlasMap .captions .edition.leaf[data-role=answer] .deckSheet.reverse{background:linear-gradient(121deg,#fff9dc,#fff6ca);rotate:0deg;translate:0 0}
+#atlas .sv.desk .atlasMap .captions .edition.leaf[data-role=answer]:is(:hover,.peek) .deckSheet:not(.reverse){rotate:-5deg;translate:-2px 4px}
+#atlas .sv.desk .atlasMap .captions .edition.leaf[data-role=answer] :is(.answerNo,.editionGlyph){color:#866221}
+#atlas .sv.desk .atlasMap .captions .edition.leaf[data-role=answer] .editionName strong{color:#3c3324;font-weight:480}
+#atlas .sv.desk .atlasMap .captions .edition.hub:not(.pointOnly){box-shadow:1px 2px #fbfdff,1px 3px #bccae863,0 6px 18px -9px #36578261}
+@container (max-width:580px){
+ #atlas .sv .atlasMap .captions .edition[data-role=answer] .answerNo .paperCount{display:none}
+ #atlas .sv.print .atlasMap .captions .edition.leaf[data-role=answer] .editionName strong{font-size:18px}
+ #atlas .sv .atlasMap .captions .edition.interleaf[data-detail="3"] .editionName:has(.editionExtract) .editionExtract{-webkit-line-clamp:1}
 }

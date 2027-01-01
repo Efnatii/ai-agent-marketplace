@@ -12,10 +12,11 @@ const day=s=>{
 let rows=[],expanded=null,projects={},dict={},selection=[],signature='';
 const status=k=>dict.stages[k]||k||'Событие';
 function level(x){
-  if(['error','interrupted','invalid','size'].includes(x.stage))return 'error';
+  if(x.past)return 'past';
+  if(['error','interrupted','invalid','size','failed'].includes(x.stage))return 'error';
   if(x.issue||['conflict','review','protected','exists','duplicate','consent'].includes(x.stage))return 'review';
   if(x.stage==='stopped')return 'stopped';
-  if(x.stage==='waiting')return 'waiting';
+  if(x.stage==='waiting'||x.summaryStage==='waiting'&&['sent','sealed'].includes(x.stage))return 'waiting';
   if(x.done===false)return 'working';
   return 'done';
 }
@@ -26,8 +27,9 @@ function hydrate(x){
   const state=x.issue&&x.stage==='ready'?'С замечаниями':status(x.stage);
   const engine=dict.engines[x.engine]||'';
   const providers=(x.providers||[]).map(p=>dict.providers[p.name]||p.name);
-  const extra=[x.note,x.token,x.id,x.root,x.parent,x.project,operation,state,area,dict.kinds[x.kind],x.stage,
-    x.at,format(x.at),x.pass?'Ответ '+x.pass:'',engine,...providers,...x.models||[],
+  const extra=[x.note,x.transfer,x.token,x.id,x.root,x.parent,x.previous,x.batch,x.project,operation,state,area,dict.kinds[x.kind],x.stage,
+    x.at,format(x.at),x.pass?'Ответ '+x.pass:'',x.batchSize?'Проход '+x.batchPosition+' из '+x.batchSize:'',engine,...providers,...x.models||[],
+    ...(x.providers||[]).flatMap(p=>[p.issue,p.name,p.kind]),
     ...(x.index==null?x.steps||[]:[]).flatMap(v=>[v.note,status(v.stage),v.stage,format(v.at)])].filter(Boolean);
   return {x,area,group,operation,state,engine,providers,extra,day:day(x.at)};
 }
@@ -36,8 +38,8 @@ function expand({x}){
   return x.steps.map((v,index)=>{
     const last=index===x.steps.length-1;
     const item={...x,index,key:x.key+':'+index,at:v.at||null,derived:v.derived,stage:v.stage,note:v.note,
-      ms:v.ms??(last&&v.at?x.ms:undefined),issue:last&&x.issue,done:last?x.done:false,
-      summaryStage:x.stage,versioned:last&&x.versioned};
+      ms:v.ms??(last&&v.at?x.ms:undefined),issue:last&&x.issue,done:last?x.done:true,past:!last,
+      transfer:v.transfer,summaryStage:x.stage,versioned:last&&x.versioned};
     return hydrate(item);
   });
 }

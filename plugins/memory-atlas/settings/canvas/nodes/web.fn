@@ -92,8 +92,10 @@ function searchServices(){
 async function searchBridge(action,plugin){
   const base=join(A.env.CODEX_HOME||join(A.os.homedir(),'.codex'),'search-bridge','extension');
   const file=join(base,'codex-search-install.json');
+  const plugins=Object.fromEntries(['google-search','yandex-search'].map(name=>[name,!!searchPlugin(name)]));
+  const packageInfo={plugins,required:A.prefs.webPluginVersion};
   const folder=searchPlugin(plugin)||searchPlugin('google-search')||searchPlugin('yandex-search');
-  if(!folder)return {state:'missing'};
+  if(!folder)return {state:'missing',...packageInfo};
   const bundled=String(read(join(folder,'extension','manifest.json')).version);
   const status=async start=>{
     const response=await run(A.node,[join(A.root,'provider.mjs'),folder,start?'--connect':'--status'],folder,{timeout:12500});
@@ -102,7 +104,7 @@ async function searchBridge(action,plugin){
     const installed=prepared?String(read(file).version):'';
     const ready=h.status==='ready'&&h.count===1&&!!h.version&&h.reader===h.version&&
       h.version.localeCompare(bundled,'en',{numeric:true})>=0;
-    return {state:ready?'ready':h.status==='ready'?'outdated':h.status,prepared,installed,bundled,
+    return {...packageInfo,state:ready?'ready':h.status==='ready'?'outdated':h.status,prepared,installed,bundled,
       version:h.version,count:h.count,folder:prepared?base:''};
   };
   if(action==='status')return status(false);
@@ -350,6 +352,8 @@ async function lookup(links,dir,job,progress){
       if(!e.public)save(join(dir,'web-error.json'),{provider,code:cap(String(e.code||e.cause?.code||e.name),48)});
     }
     groups.push(item);
+    const tag=A.webRoutes[provider]?.name||provider;
+    progress(tag+(item.error?' · ошибка':(' · найдено '+item.rows.length+' · исключено '+item.excluded)));
   }
   save(join(dir,'web.json'),groups);
   return groups;

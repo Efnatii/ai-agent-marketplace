@@ -6,6 +6,13 @@ window.AtlasActivity=function({view,compose,node,btn,act,spanIcon,api,project,fo
   const activeName=node('span',null,'runStage'),counter=node('span',null,'runCount');
   const clock=node('time',null,'runTime'),meter=node('span',null,'runMeter');
   const current=btn('',()=>pick(primary),'runCurrent');
+  const copy=node('span',null,'runCopy'),reason=node('span',null,'runReason');
+  const reviewLabel=node('span',null,'reviewLabel'),paused=spanIcon('pause');
+  reviewLabel.append(spanIcon('inspect'),node('span','Проверить'));
+  paused.classList.add('runPause');
+  const sequence=s=>s.batchSize>1?s.batchPosition+' / '+s.batchSize:s.pass>1?'№ '+s.pass:'';
+  const requestId=s=>s.batch||s.root||s.id;
+  const purpose=s=>s.note?.replace(/^(Проверить|Жду подтверждения)\s*·\s*/u,'').replace(/^Проверьте фрагменты перед отправкой в GPT$/u,'Сводка по источникам')||'ChatGPT';
   const stop=act('stop','Остановить запрос',()=>cancel(primary),'stopRun');
   const head=node('div',null,'runHead'),headline=node('span'),all=node('div',null,'runRows');
   const dismiss=act('close','Скрыть список поиска',()=>reveal(false),'foldRun');
@@ -14,7 +21,8 @@ window.AtlasActivity=function({view,compose,node,btn,act,spanIcon,api,project,fo
   menu.setAttribute('aria-label','Поиски проекта');menu.id='runMenu';
   toggle.setAttribute('aria-controls',menu.id);toggle.setAttribute('aria-label','Все поиски проекта');
   toggle.dataset.hint='Ход запросов';toggle.setAttribute('aria-expanded','false');
-  toggle.append(meter,counter);current.append(activeName,clock);bar.append(toggle,current,stop);
+  copy.append(activeName,reason);
+  toggle.append(meter,paused,counter);current.append(copy,clock,reviewLabel);bar.append(toggle,current,stop);
   head.append(headline,dismiss);menu.append(head,all);dock.append(bar,menu,screen);
   dock.hidden=menu.hidden=true;
   compose.append(dock);
@@ -30,7 +38,7 @@ window.AtlasActivity=function({view,compose,node,btn,act,spanIcon,api,project,fo
   const count=n=>n+' '+(n%100>10&&n%100<15?'запросов':n%10===1?'запрос':n%10>=2&&n%10<=4?'запроса':'запросов');
   function note(s,short=false){
     if(s.cancel)return 'Останавливаю…';
-    if(s.stage==='consent')return s.note?.startsWith('Проверить · ')?s.note:'Проверить перед отправкой в GPT';
+    if(s.stage==='consent')return ['Нужно подтверждение',sequence(s),purpose(s)].filter(Boolean).join(' · ');
     if(s.done){
       if(s.stage==='failed')return 'Вернуть текст';
       if(s.stage==='stopped')return 'Остановлено';
@@ -40,11 +48,11 @@ window.AtlasActivity=function({view,compose,node,btn,act,spanIcon,api,project,fo
       return s.note==='Готово с замечаниями'?'Нужна проверка':'Открыть ответ';
     }
     const position=s.position?' · № '+s.position:'';
-    if(s.stage==='waiting')return (s.previous&&!s.position?'Жду предыдущий ответ':'В очереди')+position;
+    if(s.stage==='waiting')return (sequence(s)?sequence(s)+' · ':'')+(s.previous&&!s.position?'Жду предыдущий ответ':'В очереди')+position;
     const queue={semantic_wait:'Поиск по смыслу',summary_wait:'Сводка',gpt_wait:'GPT',web_wait:'Интернет'};
     if(queue[s.stage])return queue[s.stage]+' · в очереди'+position;
     if(s.position)return 'В очереди'+position;
-    const pass=s.pass>1?'Ответ '+s.pass+' · ':'';
+    const pass=sequence(s)?'Проход '+sequence(s)+' · ':'';
     return pass+(short?({search:'Поиск по тексту',semantic:'Поиск по смыслу',parts:'Разбор вопроса',summary:'Подготовка сводки',prepare:'Подготовка',gpt:'Сводка GPT'})[s.stage]||s.note:s.note);
   }
   function tick(){
@@ -101,26 +109,38 @@ window.AtlasActivity=function({view,compose,node,btn,act,spanIcon,api,project,fo
   function paint(){
     const list=[...book(owner).values()],work=list.filter(s=>!s.done),ready=list.filter(s=>s.done);
     const watching=focus();
-    primary=work.find(s=>s.stage==='consent')||work.find(s=>s.id===watching)||work.at(-1)||
+    const choose=(a,b)=>Number(b.id===watching)-Number(a.id===watching);
+    const waiting=work.filter(s=>s.stage==='consent').sort(choose);
+    const processing=work.filter(s=>s.stage!=='waiting'||!s.previous).sort(choose);
+    primary=waiting[0]||processing[0]||work[0]||
       ready.find(s=>s.stage==='failed')||ready.filter(s=>!s.ack&&Date.now()-s.end<15000).at(-1)||(!menu.hidden&&ready.at(-1));
     clearInterval(elapsed);elapsed=0;
     if(!primary){dock.hidden=true;return;}
     const s=primary;
     dock.hidden=false;
-    const multiple=work.length>1;
+    const amount=new Set(work.map(requestId)).size,multiple=amount>1,pausedForReview=s.stage==='consent';
     const title=s.title||'Поиск',brief=note(s,multiple||view.clientWidth<520);
-    const summary=multiple?count(work.length)+' · '+brief:brief;
-    set(counter,work.length);counter.hidden=true;
+    const summary=multiple?count(amount)+' · '+brief:brief;
+    set(counter,amount);counter.hidden=!multiple;
     toggle.setAttribute('aria-label','Все поиски проекта'+(multiple?' · '+summary:''));
-    set(activeName,summary);set(screen,summary);set(headline,work.length?'В работе · '+work.length:'Поиски завершены');
+    set(activeName,pausedForReview?['Пауза',sequence(s),'ChatGPT'].filter(Boolean).join(' · '):brief);
+    set(screen,summary);set(headline,work.length?'В работе · '+amount:'Поиски завершены');
+    set(reason,pausedForReview?purpose(s)+(multiple?' · '+title:''):'');
+    if(pausedForReview&&bar.dataset.stage!=='consent'){
+      AtlasPrint.animate(bar,[{opacity:.65,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:285});
+    }
+    dock.classList.toggle('awaitsReview',pausedForReview);
     bar.dataset.stage=s.stage;bar.classList.toggle('finished',!!s.done);
-    current.setAttribute('aria-label',summary+' · '+title);current.dataset.hint=(s.stage==='consent'?'Просмотреть перед отправкой':'Открыть')+' · '+title;
+    reason.hidden=reviewLabel.hidden=!pausedForReview;
+    clock.hidden=meter.hidden=pausedForReview;paused.toggleAttribute('hidden',!pausedForReview);
+    current.setAttribute('aria-label',(pausedForReview?'Проверить перед отправкой в ChatGPT · ':'')+summary+' · '+title);
+    current.dataset.hint=(pausedForReview?'Проверить или продолжить без GPT':'Открыть')+' · '+title;
     current.disabled=!!s.local&&!s.done;
     meter.style.setProperty('--done',(s.progress||1)+'%');
     meter.setAttribute('role','progressbar');meter.setAttribute('aria-valuenow',String(s.progress||0));
     meter.setAttribute('aria-label',s.note||summary);
     stop.hidden=s.done||!!s.local;stop.disabled=!!s.cancel;
-    stop.dataset.hint='Остановить · '+title;stop.setAttribute('aria-label',stop.dataset.hint);
+    stop.dataset.hint=(s.batchSize>1?'Остановить серию':'Остановить')+' · '+title;stop.setAttribute('aria-label',stop.dataset.hint);
     if(!menu.hidden){
       const keys=new Set(list.map(t=>t.id));
       for(const [id,x] of rows)if(!keys.has(id)){x.el.remove();rows.delete(id);}

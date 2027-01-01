@@ -22,6 +22,7 @@ function questionDir(id){
 }
 function answerSummary(s){
   return {id:s.id,root:s.root||s.id,pass:s.pass||1,seed:s.seed??41,stage:s.stage,created:s.created,previous:s.previous||null,
+    batch:s.batch,batchPosition:s.batchPosition,batchSize:s.batchSize,
     usePrevious:!!s.usePrevious,engine:s.engine,gpt:s.gpt,model:!!s.model,generated:!!s.generated,done:!!s.done,nextPass:s.nextPass||null,project:s.project||'personal',
     url:A.origin+'/#'+s.id};
 }
@@ -48,6 +49,7 @@ function queuePasses(base,p,count,isNew=false){
     else while(seeds.has(seed))seed=generate();
     seeds.add(seed);
     const link={engine,gpt:engine==='chatgpt'?{engine:p.gpt.engine}:{},root:first,pass:++number,previous,usePrevious:p.usePrevious!==false,seed,model,batch,nextPass:chain[i+1]||null};
+    link.batchPosition=i+1+(isNew?1:0);link.batchSize=count+(isNew?1:0);
     const status={id,created,project,webOnly:!!base.webOnly,parent:base.parent||null,parentKind:base.parentKind,parentTitle:base.parentTitle,parentPass:base.parentPass,title:base.title,...link,stage:'waiting',progress:0,revision:0,done:false,
       note:i||isNew?'Ожидает предыдущий проход':'Готовлю новый ответ',url:A.origin+'/#'+id};
     fs.mkdirSync(dir,{mode:0o700});
@@ -56,7 +58,7 @@ function queuePasses(base,p,count,isNew=false){
     scheduled.push(status);previous=id;
   }
   if(isNew&&count){
-    base.nextPass=chain[0];base.batch=batch;
+    base.nextPass=chain[0];base.batch=batch;base.batchSize=count+1;base.batchPosition=1;
     save(join(safeDir(A.requests,base.id),'status.json'),base);
     Object.assign(A.jobs.get(base.id),{batch,next:chain[0]});
   }
