@@ -150,7 +150,7 @@ class AtlasBoard{
     this.labels.clear();this.edition.reset();this.captions.replaceChildren();this.labelsDirty=true;
   }
   arrange(model){
-    this.atlas=AtlasPlacement.library(model);
+    this.atlas=AtlasPlacement.library(model,this.styleName!=='sky');
     this.view.classList.toggle('libraryBoard',!!this.atlas);
     if(this.styleName!=='sky')return this.edition.arrange(model);
     const cy=this.cy,old=this.saved.positions||{},positions=new Map(),placed=[];
@@ -1158,6 +1158,7 @@ class AtlasEdition{
     this.items=new Map();this.overview=new Set();this.near=new Map();this.details=null;
     this.links=[];this.lastZoom=0;this.model=null;this.byId=new Map();
     this.notes=new Map();this.owner=new Map();
+    this.projection=null;this.positions=null;this.paths=[];
   }
   arrange(model){
     const b=this.board,cy=b.cy,print=b.styleName==='print',small=cy.width()<640;
@@ -1212,7 +1213,7 @@ class AtlasEdition{
     for(const [id,el] of this.items)if(!this.byId.has(id)){el.remove();this.items.delete(id);}
     this.links=model.edges.filter(x=>this.byId.has(x.from)&&this.byId.has(x.to));
     this.details=null;
-    return AtlasPlacement.paper(this,model,entries,stored);
+    return AtlasPlacement.paper(this,model,stored);
   }
   bounds(n){
     const hub=!!n.activity,print=this.print,s=this.small,answer=n.role==='answer';
@@ -1234,11 +1235,27 @@ class AtlasEdition{
     }
     if(!Number.isFinite(x1))return;
     const top=H<560?78:Math.max(108,H*.142),bottom=Math.min(H-(W<741?197:Math.max(167,H*.198)),b.view.querySelector('.compose').getBoundingClientRect().top-25);
-    const z=clamp(Math.min((W-(W<640?20:W*.11))/(x2-x1),Math.max(104,bottom-top)/(y2-y1)),cy.minZoom(),1.08);
-    b.move(z,{x:W*.5-(x1+x2)*.5*z,y:(top+bottom)*.5-(y1+y2)*.5*z},animate?524:0);
+    const available=Math.max(104,bottom-top),wide=W-(W<640?26:W*.11);
+    let z=clamp(Math.min(wide/(x2-x1),available/(y2-y1)),cy.minZoom(),1.08);
+    let cx=(x1+x2)*.5*z,cy0=(y1+y2)*.5*z;
+    // В обзоре подписи сохраняют размер в пикселях. Проверяем получившуюся
+    // проекцию, а не только крайние координаты невидимых центров.
+    for(let i=0;i<4;i++){
+      const frame=AtlasPlacement.paperOverview(this,z);if(!frame)break;
+      let l=Infinity,t=Infinity,r=-Infinity,d=-Infinity;
+      for(const [id,p] of frame.points){
+        const [w,h]=frame.dimensions.get(id).size;
+        l=Math.min(l,p.x-w/2);t=Math.min(t,p.y-h/2);r=Math.max(r,p.x+w/2);d=Math.max(d,p.y+h/2);
+      }
+      cx=(l+r)*.5;cy0=(t+d)*.5;
+      const k=Math.min((W-20)/(r-l),available/(d-t));
+      if(k>=.999||i===3||z<=cy.minZoom())break;
+      z=Math.max(cy.minZoom(),z*k*.966);
+    }
+    b.move(z,{x:W*.5-cx,y:(top+bottom)*.5-cy0},animate?524:0);
   }
   locate(id){this.picked=id;this.details=null;}
-  build(n){
+  build(n,point=false){
     const b=this.board,x=b.at(n.data()),id=x.id,hub=!!x.activity,k=this.order.get(id);
     const make=(tag,cls,value)=>{const a=document.createElement(tag);a.className=cls;if(value!=null)a.textContent=value;return a;};
     const el=make('button','edition'+(hub?' hub':' leaf'));
@@ -1251,6 +1268,12 @@ class AtlasEdition{
     const tag=String(k).padStart(2,'0');
     el.dataset.index=hub?(x.role==='change'?'Δ ':'№ ')+tag:x.role==='answer'?'↳ '+tag+(x.passCount>1?'·'+x.pass:''):x.ext?String(x.ext).toUpperCase().slice(0,5):'§ '+tag;
     el.dataset.hint=full;
+    el.addEventListener('pointermove',ev=>{if(!b.branch&&!b.nextZoom&&!ev.buttons&&ev.pointerType!=='touch'&&b.hover!==id){b.hover=id;b.highlight();}});
+    el.addEventListener('pointerleave',()=>{if(b.hover===id){b.hover=null;b.highlight();}});
+    b.wireDrag(el,n);
+    this.items.set(id,el);b.captions.append(el);
+    // В общем виде значок остаётся настоящей кнопкой с полным названием и тем же жестом.
+    if(point){el.minimal=true;return el;}
     const label=make('span','editionName'),heading=make('strong','',title);
     if(hub&&(x.warn||x.pending||x.op==='delete')){
       const notice=make('span','editionMark');notice.innerHTML=icon(x.pending?'clock':x.stage==='protected'?'lock':x.op==='delete'?'tray':'alert');
@@ -1296,8 +1319,10 @@ class AtlasEdition{
       const related=(this.near.get(id)||[]).map(e=>this.byId.get(e.id)).filter(i=>!i.activity&&i.role!=='answer');
       if(related.length){
         const line=make('span','editionFoot');
-        for(const [j,g] of related.slice(0,4).entries()){
-          const ref=make('span','',this.print?'['+(j+1)+']':AtlasPrint.cut(g.sample?.name||AtlasPrint.title(g.title),21));
+        for(const g of related.slice(0,4)){
+          const note=this.extras.get(g.id)?.number??this.order.get(g.id);
+          const ref=make('span','',this.print?'['+note+']':AtlasPrint.cut(g.sample?.name||AtlasPrint.title(g.title),21));
+          ref.dataset.ref=g.id;
           ref.title=g.title;line.append(ref);
         }
         label.append(line);
@@ -1305,10 +1330,7 @@ class AtlasEdition{
     }
     el.append(label,make('span','editionPin'));
     const [width,height]=this.bounds(x);el.style.width=width+'px';el.style.height=height+'px';
-    el.addEventListener('pointermove',ev=>{if(!b.branch&&!b.nextZoom&&!ev.buttons&&ev.pointerType!=='touch'&&b.hover!==id){b.hover=id;b.highlight();}});
-    el.addEventListener('pointerleave',()=>{if(b.hover===id){b.hover=null;b.highlight();}});
-    b.wireDrag(el,n);
-    this.items.set(id,el);b.captions.append(el);return el;
+    return el;
   }
   project(){
     const b=this.board,cy=b.cy,z=cy.zoom(),pan=cy.pan(),W=cy.width(),H=cy.height();
@@ -1330,19 +1352,20 @@ class AtlasEdition{
       const item={cx:x,cy:y,w:w*scale,h:h*scale,tilt:0,edge,tone,insert:!!insert,anchor:insert?.source,
         x:x+(right?1:-1)*w*scale/2,y};
       item.point=!!extent?.compact;
-      if(item.point){item.w=7;item.h=7;item.x=x;item.y=y;}
+      if(item.point){item.w=extent.dot;item.h=extent.dot;item.x=x;item.y=y;}
       positions.set(id,item);
       if(x+item.w*.65<0||y+item.h*.68<0||x-item.w*.65>W||y-item.h*.68>H)continue;
-      if(insert&&!insert.section&&z<.185&&(!b.atlas||this.byId.size>800)){item.dot=true;continue;}
+      if(insert&&!insert.section&&z<.185&&(!b.atlas||this.byId.size>2300)){item.dot=true;continue;}
       const a=b.at(s);
       let el=this.items.get(id);
-      const version=[a.title,a.tone,a.stage,a.line,a.through,a.name,a.excerpt,a.count,a.cover,a.sample?.name,a.sample?.cover,a.git,a.outline,a.current,a.ext,a.relation,this.order.get(id),a.passCount].join('|');
+      const refs=a.role==='answer'?(this.near.get(id)||[]).slice(0,9).map(e=>[e.id,this.extras.get(e.id)?.number,this.byId.get(e.id)?.title].join(':')).join('/'):'';
+      const version=[a.title,a.tone,a.stage,a.line,a.through,a.name,a.excerpt,a.count,a.cover,a.sample?.name,a.sample?.cover,a.git,a.outline,a.current,a.ext,a.relation,this.order.get(id),a.passCount,refs].join('|');
       const first=!el;
-      if(el&&el.signature!==version){el.remove();this.items.delete(id);el=null;}
-      if(!el){el=this.build(n);el.signature=version;}
+      if(el&&(el.signature!==version||el.minimal&&!item.point)){el.remove();this.items.delete(id);el=null;}
+      if(!el){el=this.build(n,item.point);el.signature=version;}
       el.hidden=false;shown.add(id);
       el.classList.toggle('interleaf',!!insert);
-      el.classList.toggle('regionHeading',!!insert?.section);
+      el.classList.toggle('regionHeading',!!insert?.section&&!item.point);
       if(b.atlas){
         const index=b.atlas.repeated.get(id);
         el.dataset.glance=(a.role==='answer'?(a.catalogue?'Обзор':'Ответ'):AtlasPrint.cut(a.title||a.name||'',29))+(index?' · '+index:'');
@@ -1357,7 +1380,7 @@ class AtlasEdition{
       el.classList.toggle('overviewSize',smallest);
       el.classList.toggle('originPoint',id===b.linked);
       const set=(key,v)=>{if(el.style[key]!==v)el.style[key]=v;};
-      set('width',(item.point?8/scale:w)+'px');set('height',(item.point?8/scale:h)+'px');set('left',x+'px');set('top',y+'px');set('scale',String(scale));
+      set('width',(item.point?item.w/scale:w)+'px');set('height',(item.point?item.h/scale:h)+'px');set('left',x+'px');set('top',y+'px');set('scale',String(scale));
       el.style.setProperty('--unit',String(clamp(1/scale,.79,2.4)));
       el.style.setProperty('--ratio',String(clamp(1/scale,1,5)));
       el.classList.toggle('quiet',n.hasClass('quiet'));el.classList.toggle('peek',n.hasClass('current'));
@@ -1373,17 +1396,106 @@ class AtlasEdition{
         [{opacity:.25,translate:'-50% -46%',rotate:'2deg'},{opacity:1,translate:'-50% -50%'}],{duration:280,fill:'backwards'});
     }
     for(const [id,a] of this.items)if(!shown.has(id))a.hidden=true;
-    this.visible=this.links;
+    this.connect(shown);
     b.labelsDirty=false;
   }
-  port(u,v){
-    if(u.dot||u.point)return {...u,x:u.cx,y:u.cy};
+  port(u,v,force){
+    if(u.dot||u.point)return u;
     const dx=v.cx-u.cx,dy=v.cy-u.cy;
-    const horizontal=Math.abs(dx)>Math.max(26,(u.w+v.w)*.37)||Math.abs(dx)*u.h*.92>=Math.abs(dy)*u.w;
-    const edge=horizontal?dx>0?'right':'left':dy>0?'bottom':'top';
+    const gx=Math.abs(dx)-(u.w+v.w)/2,gy=Math.abs(dy)-(u.h+v.h)/2;
+    const horizontal=gx>0&&gy<=0||!(gx<=0&&gy>0)&&Math.abs(dx)*u.h>=Math.abs(dy)*u.w;
+    const edge=force||(horizontal?dx>0?'right':'left':dy>0?'bottom':'top');
     if(edge===u.edge)return u;
-    const a=horizontal?(dx>0?1:-1)*u.w/2:0,c=horizontal?0:(dy>0?1:-1)*u.h/2;
-    return {...u,edge,x:u.cx+a*Math.cos(u.tilt)-c*Math.sin(u.tilt),y:u.cy+a*Math.sin(u.tilt)+c*Math.cos(u.tilt)};
+    const a=edge==='right'?u.w/2:edge==='left'?-u.w/2:0,c=edge==='bottom'?u.h/2:edge==='top'?-u.h/2:0;
+    return {edge,tone:u.tone,x:u.cx+a*Math.cos(u.tilt)-c*Math.sin(u.tilt),y:u.cy+a*Math.sin(u.tilt)+c*Math.cos(u.tilt)};
+  }
+  // Координаты линий нужны один раз на изменение геометрии. Анимация
+  // и подсветка используют тот же путь и фактические точки входа.
+  connect(shown){
+    const b=this.board,positions=this.positions,paths=this.paths=[];
+    const curve=AtlasPlacement.curves(b.atlas,id=>{
+      const p=positions.get(id);return p&&{x:p.cx,y:p.cy};
+    });
+    const check=this.links.length<=165&&positions.size<=78;
+    const cards=check?[...positions.values()].filter(q=>!q.point&&!q.dot):[];
+    for(const p of cards){p.cos=Math.cos(p.tilt);p.sin=Math.sin(p.tilt);}
+    const masks={left:1,right:2,top:4,bottom:8};
+    const mark=(p,side)=>{if(!p.point&&!p.dot)p.ports=(p.ports||0)|masks[side];};
+    const obstructed=({v,u,a,c},start,end)=>{
+      const steps=Math.max(26,Math.min(72,Math.ceil((Math.abs(u.x-v.x)+Math.abs(u.y-v.y))/7)));
+      let score=0;
+      for(let k=1;k<steps;k++){
+        const t=k/steps,s=1-t,m=s*s*s,n=3*s*s*t,h=3*s*t*t,j=t*t*t;
+        const x=m*v.x+n*a.x+h*c.x+j*u.x,y=m*v.y+n*a.y+h*c.y+j*u.y;
+        for(const p of cards){
+          const dx=x-p.cx,dy=y-p.cy,pad=p===start||p===end?-.8:3;
+          if(Math.abs(dx*p.cos+dy*p.sin)<p.w*.5+pad&&Math.abs(dy*p.cos-dx*p.sin)<p.h*.5+pad){score++;break;}
+        }
+      }
+      return score;
+    };
+    for(const e of this.links){
+      const start=positions.get(e.from),end=positions.get(e.to);
+      if(!start||!end)continue;
+      const primary=this.owner.get(e.to)===e.from||this.owner.get(e.from)===e.to;
+      const weak=['ссылается','сходство','предложение'].includes(e.kind);
+      const change=/опубликовано|редакци|предыдущая/.test(e.kind);
+      const connect=(from,to,lift=0)=>{
+        const v=this.port(start,end,from),u=this.port(end,start,to);
+        const dx=u.x-v.x,dy=u.y-v.y,length=Math.hypot(dx,dy);
+        const bend=lift||clamp(length*.42,Math.min(9,length*.37),135);
+        const ctrl=(p,q,side,port)=>{
+          if(!port&&(p.dot||p.point))return {x:p.x+(q.x-p.x)*.32,y:p.y+(q.y-p.y)*.32};
+          const edge=port||p.edge;
+          const arc=this.print||lift?0:(side%2?1:-1)*Math.min(24,length*.115);
+          return {x:p.x+(edge==='right'?bend:edge==='left'?-bend:arc),
+            y:p.y+(edge==='bottom'?bend:edge==='top'?-bend:arc)};
+        };
+        const route=!from&&curve?.(e.kind,e.from,e.to,v,u);
+        const a=route?.[0]||ctrl(v,u,paths.length,from),c=route?.[1]||ctrl(u,v,paths.length+1,to);
+        return {v,u,a,c,length};
+      };
+      let path=connect();
+      if(check&&cards.length){
+        const hits=obstructed(path,start,end);
+        if(hits){
+          let cost=hits*500+path.length;
+          const dx=end.cx>start.cx,dy=end.cy>start.cy;
+          const x=dx?'right':'left',xx=dx?'left':'right',y=dy?'bottom':'top',yy=dy?'top':'bottom';
+          const variants=[[x,xx],[y,yy],[x,yy],[y,xx]];
+          for(const side of ['top','bottom','left','right']){
+            const span=Math.min(310,Math.max(38,path.length*.73));
+            variants.push([side,side,span*.59],[side,side,span],[side,side,span*1.55]);
+          }
+          for(const [a,c,d] of variants){
+            const candidate=connect(a,c,d);
+            const penalty=obstructed(candidate,start,end)*500+candidate.length+(d||0)*.85;
+            if(penalty<cost){cost=penalty;path=candidate;}
+          }
+        }
+      }
+      mark(start,path.v.edge);mark(end,path.u.edge);
+      paths.push({e,primary,weak,change,...path});
+    }
+    // Со стороны, с которой нет рёбер, не показываем ложный контакт.
+    for(const id of shown){
+      const p=positions.get(id),el=this.items.get(id);
+      if(p.point||p.dot||el.ports===(p.ports||0))continue;
+      el.ports=p.ports||0;
+      const pins=el.pins??=[...el.querySelectorAll('.editionPin')];
+      let n=0;
+      el.classList.toggle('pinLeft',!!(el.ports&1));el.classList.toggle('pinRight',!!(el.ports&2));
+      for(const [side,flag] of Object.entries(masks)){
+        if(!(flag&el.ports))continue;
+        if(!pins[n]){
+          const dot=document.createElement('span');dot.className='editionPin';el.append(dot);pins.push(dot);
+        }
+        const pin=pins[n++];pin.hidden=false;pin.dataset.port=side;
+        pin.style.left=side==='left'?'0':side==='right'?'100%':'50%';
+        pin.style.top=side==='top'?'0':side==='bottom'?'100%':'50%';
+      }
+      while(n<pins.length)pins[n++].hidden=true;
+    }
   }
   paint(t){
     const b=this.board;if(!b.colors)return;
@@ -1393,31 +1505,13 @@ class AtlasEdition{
     const ctx=b.pulse.getContext('2d'),W=b.el.clientWidth,H=b.el.clientHeight;
     ctx.clearRect(0,0,W,H);ctx.save();ctx.lineCap='round';
     const target=b.hover||b.active;let i=0,sparks=0;
-    const curve=AtlasPlacement.curves(b.atlas,id=>{
-      const p=this.positions.get(id);
-      return p&&{x:p.cx,y:p.cy};
-    });
     this.painted=0;
-    for(const e of this.visible){
-      const start=this.positions.get(e.from),end=this.positions.get(e.to);
-      if(!start||!end)continue;
+    const z=b.cy.zoom(),dense=z<(b.atlas?.groups.length ? .7 : .42)&&this.links.length>96;
+    const far=dense&&this.links.length>950&&z<.22;
+    for(const {e,primary,weak,change,v,u,a,c,length} of this.paths){
       const focus=target===e.from||target===e.to;
-      const primary=this.owner.get(e.to)===e.from||this.owner.get(e.from)===e.to;
-      const straight=primary&&!b.atlas;
-      const v=straight?start:this.port(start,end),u=straight?end:this.port(end,start);
-      const weak=['ссылается','сходство','предложение'].includes(e.kind);
-      const change=/опубликовано|редакци|предыдущая/.test(e.kind);
-      const dx=u.x-v.x,dy=u.y-v.y;
-      const length=Math.hypot(dx,dy),same=v.edge===u.edge;
-      const span=same?Math.min(v.w,u.w)*.21:Math.max(24,length*.43);
-      const bend=clamp(length*(same?.23:.44),10,Math.min(same?64:134,Math.max(14,span)));
-      const ctrl=(p,q,side)=>({x:p.x+(p.edge==='right'?bend:p.edge==='left'?-bend:0),
-        y:p.y+(p.edge==='bottom'?bend:p.edge==='top'?-bend:this.print?0:(side%2?1:-1)*Math.min(43,length*.15)+(q.y-p.y)*.09)});
-      const route=curve?.(e.kind,e.from,e.to,v,u);
-      const a=route?.[0]||ctrl(v,u,i),c=route?.[1]||ctrl(u,v,i+1);
-      const dense=b.cy.zoom()<(b.atlas?.groups.length ? .7 : .42)&&this.links.length>96;
-      ctx.globalAlpha=focus?.97:target?.13:weak?dense?.089:.31:change?.71:primary?.89:
-        b.atlas&&e.kind==='раздел'?.55:dense?(b.atlas?.20:.32):.53;
+      ctx.globalAlpha=focus?.97:target?.13:weak?far?.049:dense?.089:.31:change?.71:primary?.89:
+        b.atlas&&e.kind==='раздел'?.55:far?.135:dense?(b.atlas?.20:.32):.53;
       ctx.strokeStyle=change?b.colors.change:v.tone;ctx.lineWidth=focus?1.75:change||primary?1.21:1;
       ctx.setLineDash(weak&&length>33?[2.9,4.3]:[]);
       ctx.beginPath();ctx.moveTo(v.x,v.y);ctx.bezierCurveTo(a.x,a.y,c.x,c.y,u.x,u.y);ctx.stroke();

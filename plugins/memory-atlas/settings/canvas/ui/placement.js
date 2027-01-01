@@ -82,9 +82,9 @@ window.AtlasPlacement=(()=>{
     return model.nodes.length>=12||model.nodes.filter(n=>n.activity).length>=3||
       model.nodes.length>=14&&model.edges.some(e=>e.kind==='материал');
   }
-  function library(model){
+  function library(model,paper=false){
     const headings=model.nodes.filter(n=>n.role==='section'&&!n.basis);
-    if(!dense(model))return null;
+    if(!paper&&!dense(model))return null;
     const byId=new Map(model.nodes.map(n=>[n.id,n])),keys=new Map(),groups=[],zone=new Map(),sections=new Set();
     const boundary=new Set(),roots=new Set(),links=new Map(),repeated=new Map(),sources=new Set();
     const palette=['#8dbdff','#79e1d1','#c2a0ff','#ffb890','#86dbfa','#e9a7d7','#acdda4','#f1cd8d'];
@@ -110,7 +110,7 @@ window.AtlasPlacement=(()=>{
         bridge(from,to);bridge(to,from);
       }
     }
-    if(headings.length&&zone.size-sections.size<12&&model.nodes.length<35)return null;
+    if(!paper&&headings.length&&zone.size-sections.size<12&&model.nodes.length<35)return null;
     for(const n of model.nodes){
       if(n.catalogue&&n.role==='answer'||boundary.has(n.id)){
         boundary.add(n.id);roots.add('a'+(n.root||n.request||''));
@@ -418,6 +418,14 @@ window.AtlasPlacement=(()=>{
     const uy=sheet?(print?89:101):small?100:85;
     const aspect=clip((small?1/ratio:ratio)*uy/ux,.37,2.45);
     const {areas,cell}=pack(atlas,model,aspect,sheet),extra=sheet?edition.extras=new Map():null;
+    // Две ветви с общим источником занимают свободную диагональ.
+    // Сторону чтения определяет вид, расстояние — объём обеих ветвей.
+    if(sheet&&!small&&!atlas.groups.length&&areas.length===2&&areas[0].adj.has(areas[1])){
+      const [a,b]=areas,d=Math.hypot(b.x-a.x,b.y-a.y);
+      const angle=clip(Math.atan(ux/(uy*ratio))*.76,.36,.83);
+      b.x=a.x+Math.cos(angle)*d*(print?1:-1);
+      b.y=a.y+Math.sin(angle)*d;
+    }
     const size=n=>sheet?leafSize(edition,n):skySize(n,small,!!atlas.groups.length);
     let serial=0;
     const put=(n,x,y,kind='',source='')=>{
@@ -488,7 +496,8 @@ window.AtlasPlacement=(()=>{
           }
         }else if(slots.length>450)k=slots.length-1;
         const p=slots[k];slots[k]=slots.at(-1);slots.pop();
-        put(n,x+p.u,y+p.v,'note',own);
+        const primary=sheet&&edition.owner.get(n.id)===own;
+        put(n,x+p.u,y+p.v,primary?'':'note',own);
       }
     }
     if(locked.size===placed.size)return placed;
@@ -507,7 +516,9 @@ window.AtlasPlacement=(()=>{
       }
     }
     if(!atlas.groups.length){
-      return settle(placed,model.nodes,locked,size,sheet?32:43,model.edges);
+      settle(placed,model.nodes,locked,size,sheet?32:43,model.edges);
+      if(sheet&&placed.size<=65&&model.edges.length<=160)refineSheet(placed,model,locked,edition,ratio);
+      return placed;
     }
     // Центры разделов остаются раздельными. Подтягиваем общие материалы к границе соседних областей.
     const hold=new Set([...locked,...atlas.sections,...atlas.boundary,...atlas.roots]);
@@ -518,6 +529,74 @@ window.AtlasPlacement=(()=>{
     ownRegion(atlas.groups,placed,locked,size,model.nodes.filter(n=>!atlas.zone.has(n.id)));
     shorten(areas,placed,model.edges,locked);
     return placed;
+  }
+  // Для малых карт важна вся цепочка от вопроса до источника.
+  // Примеряем свободные места вокруг настоящих соседей. Длинный путь
+  // через чужую карточку хуже, чем небольшой изгиб в свободном месте.
+  function refineSheet(points,model,locked,edition,ratio){
+    const rows=model.nodes.map(n=>{
+      const p=points.get(n.id),e=edition.extras.get(n.id);
+      const [w,h]=e?[e.w,e.h]:edition.bounds(n);
+      return {n,p,base:{...p},w:w/2,h:h/2,links:[]};
+    });
+    const byId=new Map(rows.map(r=>[r.n.id,r])),links=[];
+    for(const e of model.edges){
+      const a=byId.get(e.from),b=byId.get(e.to);
+      if(!a||!b||a===b)continue;
+      const strength=e.kind==='ответ'?2.1:e.kind==='ссылается'?.59:1;
+      const edge={a,b,strength};
+      links.push(edge);a.links.push(edge);b.links.push(edge);
+    }
+    const cross=(a,b,q)=>{
+      const dx=b.x-a.x,dy=b.y-a.y,x=q.p.x-a.x,y=q.p.y-a.y;
+      if(Math.abs(2*x-dx)>Math.abs(dx)+2*q.w+16||Math.abs(2*y-dy)>Math.abs(dy)+2*q.h+16)return false;
+      return Math.abs(x*dy-y*dx)<(q.w+7)*Math.abs(dy)+(q.h+7)*Math.abs(dx);
+    };
+    const aspect=edition.small?1/ratio:ratio,turn=edition.print?1:-1;
+    const targets=rows.filter(q=>q.links.length&&!locked.has(q.n.id)).sort((a,b)=>a.links.length-b.links.length);
+    const rounds=rows.length>32?2:4;
+    for(let k=0;k<rounds;k++)for(const u of targets){
+      let best=Infinity,px=u.p.x,py=u.p.y;
+      const other=u.links.map(e=>e.a===u?e.b:e.a);
+      const test=(x,y)=>{
+        let x1=x-u.w,y1=y-u.h,x2=x+u.w,y2=y+u.h,score=0;
+        for(const t of rows){
+          if(t===u)continue;
+          const dx=Math.abs(t.p.x-x)-t.w-u.w,dy=Math.abs(t.p.y-y)-t.h-u.h;
+          if(dx<23&&dy<18)return;
+          if(dx<43&&dy<36)score+=1.4*Math.min(43-dx,36-dy);
+          x1=Math.min(x1,t.p.x-t.w);x2=Math.max(x2,t.p.x+t.w);
+          y1=Math.min(y1,t.p.y-t.h);y2=Math.max(y2,t.p.y+t.h);
+        }
+        u.p.x=x;u.p.y=y;
+        const width=x2-x1,height=y2-y1;
+        score+=.71*Math.max(width/aspect,height)+.14*Math.abs(width/aspect-height);
+        score+=.057*Math.hypot(x-u.base.x,y-u.base.y);
+        for(const e of u.links){
+          const {a,b,strength}=e;
+          const dx=b.p.x-a.p.x,dy=b.p.y-a.p.y,gx=Math.abs(dx)-a.w-b.w,gy=Math.abs(dy)-a.h-b.h;
+          const gap=Math.max(gx,gy);
+          score+=strength*(.32*Math.hypot(dx,dy)+.38*gap+1.35*Math.max(0,(strength>1?75:48)-gap));
+          if(strength>1&&!edition.small)score+=turn*dx<a.w+b.w?112:Math.abs(dy)*.21;
+          for(const v of rows)if(v!==a&&v!==b&&cross(a.p,b.p,v))score+=260*strength;
+        }
+        if(score>=best)return;
+        for(const {a,b,strength} of links)if(a!==u&&b!==u&&cross(a.p,b.p,u))score+=260*strength;
+        if(score<best){best=score;px=x;py=y;}
+      };
+      test(px,py);
+      const count=rows.length>32?13:24;
+      for(const target of other.slice(0,5)){
+        for(let j=0;j<count;j++){
+          const angle=(j+.31*k+.16)*2*Math.PI/count,c=Math.cos(angle),s=Math.sin(angle);
+          const gap=(hub(u.n)&&hub(target.n)?76:49)+(j%3)*11;
+          const r=1/Math.max(Math.abs(c)/(u.w+target.w+gap),Math.abs(s)/(u.h+target.h+gap));
+          test(target.p.x+r*c,target.p.y+r*s);
+        }
+      }
+      u.p.x=px;u.p.y=py;
+    }
+    return points;
   }
   function leafSize(edition,n){
     const e=edition.extras.get(n.id),[w,h]=e?[e.w,e.h]:edition.bounds(n);
@@ -555,98 +634,20 @@ window.AtlasPlacement=(()=>{
       support?[83,64]:n.role==='part'?[135,90]:small?[92,90]:[138,83];
     return settle(points,model.nodes,locked,size,42,model.edges);
   }
-  function paper(edition,model,entries,stored){
-    const {print,small,near,byId,order,overview}=edition;
-    if(edition.board.atlas){
-      const {cy}=edition.board;
-      const ratio=small?clip((cy.height()-250)/cy.width(),1.1,2.6):clip(cy.width()/Math.max(250,cy.height()-248),1.3,3);
-      return regionPositions(model,edition.board.atlas,id=>stored(byId.get(id)),small,ratio,edition);
+  function paper(edition,model,stored){
+    const {small,byId,board}=edition,{cy}=board;
+    const ratio=small?clip((cy.height()-250)/cy.width(),1.1,2.6):clip(cy.width()/Math.max(250,cy.height()-248),1.3,3);
+    const points=regionPositions(model,board.atlas,id=>stored(byId.get(id)),small,ratio,edition);
+    // Номер сноски зависит от первого появления источника, а не от его места
+    // после расстановки. Два ответа могут указывать на одну и ту же сноску.
+    let serial=0;
+    for(const id of byId.keys()){
+      const note=edition.extras.get(id);
+      if(note)note.number=++serial;
     }
-    const points=new Map(),locked=new Set(),placed=new Map(),anchors=[],side=small||print?1:-1;
-    const qToA=new Map(),adjacent=new Map(),bands=new Map();
-    const remember=(id,key,depth=0)=>{
-      if(placed.has(id)||!byId.has(id))return;
-      placed.set(id,{key,depth});anchors.push(id);
-    };
-    for(const n of entries)remember(n.id,n.id);
-    for(const [id,key] of edition.owner){
-      if(!qToA.has(key))qToA.set(key,[]);
-      qToA.get(key).push(id);remember(id,key);
-    }
-    for(let i=0;i<anchors.length;i++){
-      const id=anchors[i],from=placed.get(id);
-      for(const peer of near.get(id)||[]){
-        if(placed.has(peer.id))continue;
-        remember(peer.id,from.key,from.depth+1);
-        if(!adjacent.has(from.key))adjacent.set(from.key,[]);
-        adjacent.get(from.key).push(peer.id);
-      }
-    }
-    const shelf=entries.map(n=>n.id);
-    for(const n of model.nodes)if(!placed.has(n.id)){
-      remember(n.id,n.id);shelf.push(n.id);
-    }
-    const step=edition.step=small?166:print?162:188,slip=small?85:print?74:88;
-    const dx=small?216:print?405:374,outer=small?249:print?333:300;
-    const noteWidth=small?150:print?194:169,slot=noteWidth+(small?35:print?51:45);
-    const extraMap=edition.extras=new Map();
-    for(const key of shelf){
-      const group=adjacent.get(key)||[],primary=qToA.get(key)||[];
-      // Последовательные уровни идут от ответа к его источникам, затем к ссылкам из источников.
-      const buckets=new Map();
-      for(const id of group){
-        const layer=placed.get(id).depth;
-        if(!buckets.has(layer))buckets.set(layer,[]);
-        buckets.get(layer).push(id);
-      }
-      const compact=small||buckets.size>4||group.length>58||shelf.length>6;
-      const columns=compact?[group]:[...buckets.values()];
-      const layout=[],maxRows=Math.max(4,Math.ceil(Math.sqrt(group.length*(small?4:2.7))));
-      let cols=0,rows=0;
-      for(const list of columns){
-        if(!list.length)continue;
-        const k=Math.ceil(list.length/maxRows),len=Math.ceil(list.length/k);
-        for(let j=0;j<list.length;j+=len){
-          const part=list.slice(j,j+len);
-          for(const [r,id] of part.entries())layout.push({id,c:cols,r,len:part.length});
-          rows=Math.max(rows,part.length);cols++;
-        }
-      }
-      const span=Math.max(step*Math.max(1,primary.length),slip*rows+(group.length?16:0));
-      bands.set(key,{layout,primary,span,width:Math.max(dx,dx+outer+slot*(cols-1))});
-    }
-    const height=Array.from(bands.values()).reduce((a,x)=>a+x.span+29,0);
-    const width=Array.from(bands.values()).reduce((a,x)=>Math.max(a,x.width),0);
-    const shelves=small?1:Math.max(1,Math.round(Math.sqrt(2.13*height/(width+355))));
-    const stride=width+(small?235:print?379:337),capacity=height/shelves;
-    const put=(id,x,y)=>{
-      const original=stored(byId.get(id));if(original)locked.add(id);
-      points.set(id,original||{x:x*side,y});
-    };
-    const jitter=(i,d)=>print?0:d*Math.sin(i*2.38+.6);
-    let col=0,y=0,num=0,serial=0;
-    for(const [i,key] of shelf.entries()){
-      const {layout,primary,span}=bands.get(key);
-      if(y&&y+span*.49>capacity&&col+1<shelves){col++;y=0;}
-      const base=col*stride,cy=y+span/2;
-      put(key,base+jitter(i,21),cy+jitter(i,8));
-      for(const [j,id] of primary.entries()){
-        put(id,base+dx+jitter(i+j+1,24),cy+step*(j-(primary.length-1)*.5)+jitter(i+j+.6,10));
-      }
-      for(const [k,{id,c,r,len}] of layout.entries()){
-        const x=base+dx+outer+slot*c+jitter(k,10);
-        const y=cy+(r-(len-1)*.5)*slip+jitter(k,5);
-        put(id,x,y);
-        extraMap.set(id,{number:++serial,source:key,depth:placed.get(id).depth,w:noteWidth,h:print?53:58});
-      }
-      y+=span+29;num++;
-    }
-    // Не трогаем уже расставленные пользователем карточки при фоновом приходе новых данных.
-    return settle(points,model.nodes,locked,n=>{
-      const e=extraMap.get(n.id),[w,h]=e?[e.w,e.h]:edition.bounds(n);
-      return [w+23,h+(print?14:22)];
-    },33);
+    return points;
   }
+
   // Вес вычисляется один раз при захвате. Цепь не усиливает сама себя при обходе цикла.
   function dependencies(model,atlas,id,points){
     const nodes=new Map(model.nodes.map(n=>[n.id,n])),edges=new Map(),parents=new Map();
@@ -714,30 +715,94 @@ window.AtlasPlacement=(()=>{
     // Фиксируем только захваченный элемент. Ближайшие соседи освобождают место.
     return settle(points,all,fixed,size,final?32:4,[],base);
   }
+  // Уточняем расположение на экране после масштабирования. Сначала оставляем
+  // неподвижные и свободные карточки, для тесных мест ищем ближайший зазор.
+  // Изменение масштаба не перезаписывает сохранённые координаты узлов.
+  function clearPaper(points,dimensions,fixed){
+    const bins=new Map(),span=28,badges=[],dots=[];
+    const visit=(q,put=false)=>{
+      const left=Math.floor((q.p.x-q.w)/span),right=Math.floor((q.p.x+q.w)/span);
+      const top=Math.floor((q.p.y-q.h)/span),bottom=Math.floor((q.p.y+q.h)/span);
+      for(let x=left;x<=right;x++)for(let y=top;y<=bottom;y++){
+        const key=x*1000003+y,cell=bins.get(key);
+        if(put){if(cell)cell.push(q);else bins.set(key,[q]);continue;}
+        if(!cell)continue;
+        for(const u of cell){
+          if(Math.abs(u.p.x-q.p.x)<u.w+q.w&&Math.abs(u.p.y-q.p.y)<u.h+q.h)return false;
+        }
+      }
+      return true;
+    };
+    for(const [id,p] of points){
+      const d=dimensions.get(id),r={p,w:d.size[0]*.5,h:d.size[1]*.5};
+      if(fixed.has(id))visit(r,true);
+      else if(d.compact)dots.push(r);
+      else badges.push(r);
+    }
+    for(const group of [badges,dots]){
+      const pending=[];
+      for(const item of group){
+        if(visit(item))visit(item,true);
+        else pending.push(item);
+      }
+      for(const item of pending){
+        const {x,y}=item.p;
+        const tiny=item.w<9;
+        const sx=tiny?item.w*1.18:clip(item.w*.58,3,16);
+        const sy=tiny?item.h*1.18:clip(item.h*.58,3,12);
+        for(let i=1;i<=3200;i++){
+          const a=2.39996323*i,d=Math.sqrt(i)*(i<=360?1:1+(i-360)*.0009);
+          item.p.x=x+sx*d*Math.cos(a);item.p.y=y+sy*d*Math.sin(a);
+          if(visit(item))break;
+        }
+        visit(item,true);
+      }
+    }
+  }
   function paperOverview(edition,z){
-    const b=edition.board;
-    if(!b.atlas||z>=.35)return null;
+    const b=edition.board,large=edition.byId.size>160;
+    if(!b.atlas||z>=(large?.63:.35))return null;
     const points=new Map(),dimensions=new Map(),fixed=new Set(),list=[];
-    const many=b.atlas.cards.length>28&&z<.2;
+    const limit=clip(Math.floor(b.cy.width()*b.cy.height()/56000),4,24);
+    const many=b.atlas.cards.length>limit&&z<.245;
+    const crowded=(many||large||b.cy.width()<680)&&z<.245;
+    // Когда нет библиотечных разделов, ориентиром служат сами запросы.
+    const names=new Set();
+    if(many&&!b.atlas.groups.length){
+      const choices=b.atlas.cards.slice().sort((a,c)=>c.answers.length-a.answers.length||c.more.length-a.more.length);
+      for(const g of choices.slice(0,limit))names.add(g.n.id);
+    }
+    const held=b.branch?.moved?b.branch.id:b.lastMoved;
+    const dot=crowded?(b.cy.width()<680?5.2:6.2):8;
+    const saved=edition.projection;
+    const reuse=saved&&saved.model===edition.byId&&saved.z===z&&saved.id===held&&saved.active===b.active&&saved.width===b.cy.width()&&saved.height===b.cy.height();
+    if(reuse&&saved.raw.every(([p,x,y])=>p.x===x&&p.y===y))return saved;
+    const raw=[];
     for(const [id,n] of edition.byId){
       const node=b.cy.getElementById(id);if(!node.length)continue;
       const insert=edition.extras.get(id),primary=b.atlas.roots.has(id)||b.atlas.boundary.has(id);
-      const small=!!insert&&!insert.section||many&&!insert&&!primary&&b.active!==id;
       const region=insert?.section&&b.atlas.zone.get(id),p=node.position();
-      const compact=small&&z<.275;
-      const ratio=compact?z:small?z:Math.max(z,.305);
+      raw.push([p,p.x,p.y]);
+      const repeat=region&&region.heads[0]?.id!==id;
+      const compact=z<.275&&(!!insert&&!insert.section||
+        b.active!==id&&(repeat||many&&!insert&&!primary&&!names.has(id)));
+      const ratio=compact||insert&&!insert.section?z:Math.max(z,.305);
       let [w,h]=insert?[insert.w,insert.h]:edition.bounds(n);
-      if(region){
+      if(primary&&!compact&&!insert&&z<.38)w=Math.max(w,255);
+      if(region&&!compact&&z<.57){
         const chars=Math.max(...region.name.split(/\s+/).map(x=>x.length));
         w=Math.max(w,Math.min(392,42+chars*23));h=Math.max(h,region.name.length>13?103:81);
       }
-      if((b.branch?.moved?b.branch.id:b.lastMoved)===id)fixed.add(id);
+      if(held===id)fixed.add(id);
       points.set(id,{x:p.x*z,y:p.y*z});
-      dimensions.set(id,{compact,ratio,w,h,size:compact?[9,9]:[w*ratio+6,h*ratio+(edition.print?5:9)]});
-      list.push(n);
+      const pad=edition.print?0:.05*w*ratio;
+      const size=compact?[dot+.52,dot+.52]:[w*ratio+5,h*ratio+4+pad];
+      dimensions.set(id,{compact,ratio,w,h,size,dot});
+      if(!compact||id===held||!crowded)list.push(n);
     }
-    settle(points,list,fixed,n=>dimensions.get(n.id).size,15);
-    return {points,dimensions};
+    settle(points,list,fixed,n=>dimensions.get(n.id).size,large&&z>=.275?5:15);
+    clearPaper(points,dimensions,fixed);
+    return edition.projection={points,dimensions,raw,model:edition.byId,z,id:held,active:b.active,width:b.cy.width(),height:b.cy.height()};
   }
   // Одинаковые направления стягиваем в пучки. В Cytoscape остаётся отдельное ребро
   // с собственными концами и собственной подсветкой для каждого источника.

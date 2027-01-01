@@ -241,6 +241,11 @@
   content:"";display:block;position:absolute;left:50%;top:50%;translate:-50% -50%;
   width:58%;height:58%;border-radius:22%;background:var(--pin);opacity:.86}
 #atlas .sv.libraryBoard .atlasMap .captions .edition.pointOnly:hover:before{width:95%;height:95%;opacity:1}
+#atlas .sv.libraryBoard .atlasMap .captions .edition.pointOnly[data-role=section]:before{width:93%;height:93%;rotate:45deg;opacity:1}
+#atlas .sv.print .atlasMap .captions .edition.hub.pinLeft:not(.overviewSize){padding-left:17px}
+#atlas .sv.print .atlasMap .captions .edition.leaf.pinRight:not(.interleaf):not(.overviewSize){padding-right:15px}
+#atlas .sv .atlasMap .captions .editionPin{pointer-events:none}
+#atlas .sv .atlasMap .captions .editionPin[hidden]{display:none}
 /* Одна подпись на группу в обзоре. У каждого документа остаётся своя кнопка. */
 #atlas .sv.sky.libraryBoard .atlasMap .captions .caption[data-role=section]{color:var(--family);font-weight:550;max-width:145px;font-size:13px}
 #atlas .sv.sky.libraryBoard .atlasMap .captions[data-level="0"] .caption.hub{max-width:145px;font-size:12.8px}
