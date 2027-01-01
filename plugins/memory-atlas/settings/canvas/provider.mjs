@@ -12,7 +12,7 @@ if(file==='--status'||file==='--connect'){
   process.stdout.write(JSON.stringify({status:h.status,count:Number(h.connected_profiles)||0,version:h.extension_version||'',reader:h.profile_reader_version||''}));
   process.exitCode=0;
 }else{
-const client=new Client({name:'memory-atlas',version:'0.6.3'},{capabilities:{}});
+const client=new Client({name:'memory-atlas',version:'0.6.4'},{capabilities:{}});
 try{
   const args=JSON.parse(readFileSync(file,'utf8'));
   const transport=new StdioClientTransport({command:process.execPath,args:['./server.mjs'],cwd,stderr:'ignore'});

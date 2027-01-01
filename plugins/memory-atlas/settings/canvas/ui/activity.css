@@ -230,3 +230,38 @@
  #atlas .sv .surface .atlasMap .mapbar{gap:1px}
  #atlas .sv .surface .atlasMap .mapbar button{padding:0 3px;min-width:27px}
 }
+#atlas .sv .atlasMap .captions :is(.caption,.edition){touch-action:none;user-select:none}
+#atlas .sv.movingBranch .atlasMap .captions :is(.caption,.edition),#atlas .sv.movingBranch .atlasMap .viewport{cursor:grabbing!important;transition:none}
+#atlas .sv.libraryBoard .atlasMap .captions .edition.pointOnly{
+  padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;min-height:0;min-width:0}
+#atlas .sv.libraryBoard .atlasMap .captions .edition.pointOnly>*,
+#atlas .sv.libraryBoard .atlasMap .captions .edition.pointOnly:after{display:none!important}
+#atlas .sv.libraryBoard .atlasMap .captions .edition.pointOnly:before,
+#atlas .sv.libraryBoard .atlasMap .captions .edition.interleaf.token.pointOnly:before{
+  content:"";display:block;position:absolute;left:50%;top:50%;translate:-50% -50%;
+  width:58%;height:58%;border-radius:22%;background:var(--pin);opacity:.86}
+#atlas .sv.libraryBoard .atlasMap .captions .edition.pointOnly:hover:before{width:95%;height:95%;opacity:1}
+/* Одна подпись на группу в обзоре. У каждого документа остаётся своя кнопка. */
+#atlas .sv.sky.libraryBoard .atlasMap .captions .caption[data-role=section]{color:var(--family);font-weight:550;max-width:145px;font-size:13px}
+#atlas .sv.sky.libraryBoard .atlasMap .captions[data-level="0"] .caption.hub{max-width:145px;font-size:12.8px}
+#atlas .sv.sky.libraryBoard .atlasMap .captions[data-level="0"] .caption[data-role=section]{font-size:12px;max-width:121px}
+#atlas .sv.libraryBoard .atlasMap .captions .edition.interleaf.token.regionHeading{
+ padding:4px 9px;gap:0;justify-content:center;border:0;border-radius:8px}
+#atlas .sv.libraryBoard .atlasMap .captions .edition.interleaf.token.regionHeading:before{
+ content:attr(data-region);font:520 min(46px,calc(12px * var(--ratio)))/1.08 "Segoe UI",sans-serif;
+ white-space:normal;overflow:hidden;text-align:center;width:100%;text-wrap:balance;max-height:2.18em;letter-spacing:-.014em}
+#atlas .sv.print.libraryBoard .atlasMap .captions .edition.interleaf.token.regionHeading{
+ border-block:1px solid var(--faint);border-radius:0}
+#atlas .sv.print.libraryBoard .atlasMap .captions .edition.interleaf.token.regionHeading:before{
+ font:500 min(46px,calc(13px * var(--ratio)))/1.03 var(--serif)}
+#atlas .sv.desk.libraryBoard .atlasMap .captions .edition.interleaf.token.regionHeading{
+ border-radius:18px;box-shadow:0 3px 15px #1a3d8315;background:#fefeff}
+#atlas .sv.libraryBoard .atlasMap .captions .edition.overviewSize:not(.interleaf):after{
+ content:attr(data-glance);font:530 min(45px,calc(12px * var(--ratio)))/1.12 "Segoe UI",sans-serif;
+ white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+ text-align:center;word-break:normal;overflow-wrap:normal;max-height:2.24em;text-wrap:balance}
+#atlas .sv.print.libraryBoard .atlasMap .captions .edition.overviewSize:not(.interleaf):after{
+ font:400 min(49px,calc(14px * var(--ratio)))/1.1 var(--serif)}
+@container atlas (max-width:640px){
+ #atlas .sv.sky.libraryBoard .atlasMap .captions[data-level="0"] .caption[data-role=section]{font-size:11.5px;max-width:89px}
+}
