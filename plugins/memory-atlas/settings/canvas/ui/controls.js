@@ -358,14 +358,19 @@ window.AtlasTools=function({show,returnSheet,body,close,api,insert,escapeLabel,i
         if(ok&&!unavailable){
           note.textContent=back?'Вернитесь к поиску. Ввод и поисковая система сохранены.':'В поле запроса нажмите «+» → «Интернет». Выберите поисковую систему, затем «Браузер» или «С вкладкой».';
           note.hidden=false;
+        }else if(action==='prepare'&&b.prepared){
+          note.textContent='Файлы готовы. Загрузите папку в браузере и включите приём запросов Codex.';
+          note.hidden=false;
         }
         guide(b);
         if(first||!ok||unavailable)help.open=!ok||!!unavailable;
         first=false;
       }catch(e){
         if(!box.isConnected)return;
-        lastStatus='';title.textContent='Не удалось проверить мост';intro.textContent=e.message;
-        box.classList.remove('ready');check.hidden=false;
+        lastStatus='';box.dataset.state='error';note.hidden=true;
+        title.textContent=action==='prepare'?'Не удалось подготовить расширение':action==='connect'?'Не удалось подключить браузер':'Не удалось проверить мост';
+        intro.textContent=e.message;
+        box.classList.remove('ready');check.hidden=action==='prepare';
         if(!stack.childElementCount)guide({});
         help.open=true;
       }finally{

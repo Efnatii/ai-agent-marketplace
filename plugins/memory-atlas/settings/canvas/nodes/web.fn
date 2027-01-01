@@ -100,22 +100,39 @@ async function searchBridge(action,plugin){
   const status=async start=>{
     const response=await run(A.node,[join(A.root,'provider.mjs'),folder,start?'--connect':'--status'],folder,{timeout:12500});
     const h=JSON.parse(response.stdout);
-    const prepared=exists(file)&&exists(join(base,'manifest.json'));
-    const installed=prepared?String(read(file).version):'';
+    let installed='';
+    if(exists(file)&&exists(join(base,'manifest.json'))){
+      try{
+        const version=read(file).version;
+        if(/^\d+\.\d+\.\d+(?:\.\d+)?$/.test(version)&&read(join(base,'manifest.json')).version===version)installed=version;
+      }catch{/* Повреждённая копия не мешает проверке работающего профиля. */}
+    }
+    const prepared=!!installed;
     const ready=h.status==='ready'&&h.count===1&&!!h.version&&h.reader===h.version&&
       h.version.localeCompare(bundled,'en',{numeric:true})>=0;
     return {...packageInfo,state:ready?'ready':h.status==='ready'?'outdated':h.status,prepared,installed,bundled,
       version:h.version,count:h.count,folder:prepared?base:''};
   };
   if(action==='status')return status(false);
-  if(A.webSetup.pending)return A.webSetup.pending;
-  if(action==='prepare'){
+  // У двух действий разные результаты. Объединяем только повторы, остальные выполняем по очереди.
+  if(A.webSetup[action])return A.webSetup[action];
+  const prepare=async()=>{
+    const target=path.dirname(base);
+    expect(path.isAbsolute(target)&&!target.includes('*'),'Проверьте путь профиля Codex.');
+    const dir=fs.lstatSync(target,{throwIfNoEntry:false});
+    expect(!dir||dir.isDirectory(),'Путь search-bridge занят файлом или ссылкой. Проверьте папку профиля Codex.',409);
     const before=await status(false);
-    if(before.prepared&&before.installed===bundled)return before;
-    expect(!A.webSetup.pending,'Подключение уже выполняется.',409);
-    A.webSetup.pending=run(A.node,[join(folder,'setup.mjs'),'--install'],folder,{timeout:24000}).then(()=>status(false));
-  }else A.webSetup.pending=status(true);
-  try{return await A.webSetup.pending;}finally{delete A.webSetup.pending;}
+    if(before.prepared&&before.installed.localeCompare(bundled,'en',{numeric:true})>=0)return before;
+    expect(!exists(base)||before.prepared,'В search-bridge\\extension есть другие или неполные файлы. Сохраните папку отдельно и повторите подготовку.',409);
+    // К моменту запуска папки может ещё не быть. Только setup.mjs получает запись в неё и её содержимое.
+    const args=['--allow-fs-write='+target,'--allow-fs-write='+join(target,'*'),join(folder,'setup.mjs'),'--install'];
+    await run(A.node,args,folder,{timeout:24000});
+    return status(false);
+  };
+  const previous=A.webSetup[action==='prepare'?'connect':'prepare'];
+  const work=Promise.resolve(previous).catch(()=>{}).then(action==='prepare'?prepare:()=>status(true));
+  A.webSetup[action]=work;
+  try{return await work;}finally{delete A.webSetup[action];}
 }
 async function configureSearch(p){
   const action=String(p.action||'status');
@@ -133,7 +150,19 @@ async function configureSearch(p){
   }
   expect(Object.values(searchServices().book).some(t=>t.kind==='browser')||action==='status','Мост отключён настройками клиента.',403);
   try{return {bridge:await searchBridge(action,p.plugin)};}
-  catch{fail(action==='prepare'?'Не удалось подготовить расширение. Проверьте папку search-bridge и версию плагина.':'Не удалось проверить мост. Проверьте установку поискового плагина.',503);}
+  catch(e){
+    if(e.public)throw e;
+    if(action==='prepare'){
+      const detail=String(e.cliError||'');
+      if(/EEXIST.*\.install-lock/iu.test(detail))fail('Установка уже занята. Дождитесь её окончания и обновите статус.',409);
+      if(/Папка расширения неполна|изменённый файл|другая папка|Неизвестная установка|ссылка в папке/iu.test(detail))
+        fail('В search-bridge\\extension есть другие или неполные файлы. Сохраните папку отдельно и повторите подготовку.',409);
+      if(/изменён файл|нет файла|состав двух сборок|переустановите плагин/iu.test(detail))
+        fail('Проверьте установку поискового плагина в Codex. Его файлы отличаются от комплекта.',409);
+      fail('Проверьте доступ к записи в папку search-bridge профиля Codex и повторите подготовку.',503);
+    }
+    fail('Не удалось проверить мост. Проверьте установку поискового плагина.',503);
+  }
 }
 async function providerRows(target,q,source,dir,job,progress,group){
   const route=A.webRoutes[target];
