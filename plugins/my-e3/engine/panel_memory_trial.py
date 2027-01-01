@@ -103,7 +103,8 @@ def _replay(base, model, observed, changed, downstream, controls):
 
 def assess(original,item,raw,definitions):
     from .panel_rules import join
-    base,model=(join(x) for x in (original,item))
+    from .panel_regime import project
+    base,model=(project(x,join(x)) for x in (original,item))
     changed=set(definitions)
     graph=nx.DiGraph()
     graph.add_nodes_from(base['logic'])

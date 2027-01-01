@@ -4,7 +4,7 @@ function lineageLinks(r){
  let bar=btn('Расчёт · '+(c.count-(c.calculation_gaps||c.gaps).length)+' / '+c.count,'chainDetail',r.signal);
  if(c.basis?.length)bar+=' '+pill('↺ '+c.basis.length,'alert');
  for(const i of c.probes)bar+=btn('Отклик '+(i+1),'atProbe',i);
- if(r.reasons.includes('logical_only')&&hasSection('inline_terms'))bar+=btn('Условие в цепях','embeddedSignal',r.signal);
+ if((r.passive_review||r.reasons.includes('logical_only'))&&hasSection('inline_terms'))bar+=btn('Условие в цепях','embeddedSignal',r.signal);
  return split('Участки цепи',bar)
 }
 function lineageView(controls,all){

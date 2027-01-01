@@ -26,6 +26,12 @@ async function dataStage(...keys){
  }
 }
 function verdict(){
+ if(M.operating){
+   const key=M.operating.criterion;
+   return btn(key+' · Номинал','jump','rated|ratedSelection','pill info',M.scope_source.criterion.text)+
+    btn(!M.current?'Архив':M.cold_read===false?'Проверить чтение':M.summary.passed?'Есть ограничения':'Открытые вопросы',
+       'tab','findings','pill alert')
+ }
  const status=M.draft?'Черновик':M.cold_read===false?'Проверить чтение':!M.current?'Архив':M.summary.release?.decision==='failed'||!M.summary.passed?'Есть расхождения':M.summary.release?.decision==='open'?'Есть ограничения':'Проверки модели';
  return btn(status,'tab','findings','pill '+(status==='Есть расхождения'?'bad':'alert'))
 }
@@ -163,13 +169,16 @@ async function workspace(){
  }
  Object.assign(problemLabels,{initial_assumption:'Уточнить начальные условия',ambiguous_expectation:'Не выделены оба обязательных уровня',
    timer_mode:'Уточнить паспортное исполнение реле времени'});
- tab=tabs[0][0];
+ tab=M.operating&&existsTab('rated')?'rated':tabs[0][0];
  const r=M.view_rules||{};
  if(r.signal&&Object.hasOwn(M.branch_keys||{},r.signal))chosen=r.signal;
  if(r.control)sel.control=r.control;
  if(r.power_start)sel.power=r.power_start;
  if(exists('sample_intervals')&&M.view_sizes.sample_intervals)sel.schedule='diagram';
  opts={center:chosen,duty:r.duty||r.first?.[0]||dutyList()[0]?.id,start:0,startK:0};
+}
+function indexParts(){
+ syms={...M.stencils,...dict(G)};contacts=dict(D.wire_contacts);bodies=dict(D.bodies);coil=dict(D.coils);sign=dict(D.input_map,'signal');circuit=dict(D.circuits,'signal');events=dict([...(D.bench||[]),...(D.scenarios||[])]);mem=dict(D.cell_plan,'signal');
 }
 async function materials(view){
  const load=[...legacySections(view)];
@@ -179,7 +188,7 @@ async function materials(view){
  await Promise.all([dataStage(...load),
    ...(!readiness&&view==='parts'?[asset('glyphs').then(v=>{G=v;readiness=true})]:[]),
    ...(view==='parts'&&!A.length?[asset('parts').then(v=>A=v)]:[])]);
- syms={...M.stencils,...dict(G)};contacts=dict(D.wire_contacts);bodies=dict(D.bodies);coil=dict(D.coils);sign=dict(D.input_map,'signal');circuit=dict(D.circuits,'signal');events=dict([...(D.bench||[]),...(D.scenarios||[])]);mem=dict(D.cell_plan,'signal');
+ indexParts();
  if(reduced&&D.frames?.length){
    for(const k of Object.keys(D.logic||{})){
      if(!fn[k])fn[k]={...D.logic[k],module:rowsByKey[k]?.module};
@@ -378,7 +387,9 @@ async function render(){
        if(cycle!==mark)return;
        G=v;syms={...M.stencils,...dict(G)};readiness=true;
      }
-   if(cycle!==mark)return;await f()
+   if(cycle!==mark)return;
+   if(tab==='rated')indexParts();
+   await f()
    }else{
      $('status').textContent='Открываю подробные расчёты…';await materials(tab);
      if(cycle!==mark)return;

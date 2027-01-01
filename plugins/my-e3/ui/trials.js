@@ -1,7 +1,7 @@
 /* Alternative assemblies. Data only comes from the signed build. */
 const trialReason={duplicate:'Совпадение',unrelated:'Не влияет',stalled:'Повтор отказа',budget:'Вне бюджета',
   unknown_target:'Нет исходного отказа',infeasible:'Недостижимо',formal_conflict:'Отказ в логике'};
-const trialBlock={diagnostic_memory:'Проверка памяти без допуска к переносу',criteria:'Не выполнены условия',lost:'Потеря подтверждения',new_failure:'Новый отказ',
+const trialBlock={supply_review:'Требуется проверить питание',interface_review:'Требуется подтвердить исполнение выхода',diagnostic_memory:'Проверка памяти без допуска к переносу',criteria:'Не выполнены условия',lost:'Потеря подтверждения',new_failure:'Новый отказ',
   target:'Нет подтверждения исправления',coverage:'Изменился охват испытаний',unobserved:'Нет повторного наблюдения'};
 const trialKinds={local:'Проверки функций',qualified:'Функции в модели',chain:'Проверенные участки до выхода',links:'Стыки',both:'Оба уровня',requirements:'Основания',checks:'Записи проверок'};
 function installTrials(){

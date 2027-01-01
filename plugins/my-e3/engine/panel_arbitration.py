@@ -54,7 +54,7 @@ def validate(q,model):
     ensure(q.get('tie','reject')in ('reject','listed'),'Укажите reject либо явный порядок listed')
 
 
-def monitor(q,case):
+def monitor(q,case,*,device_clock=False):
     lanes=q['channels']
     tags=[r['command']for r in lanes]
     terms=[{k:F.parse(r[k])for k in CONDITIONS if k in r} for r in lanes]
@@ -158,7 +158,8 @@ def monitor(q,case):
             error('missing',owner)
         else:pending.append(tags[owner])
     observed=bool(evidence['claim'] or evidence['denied'] or evidence['stop'])
-    passed=False if faults else None if pending or not observed or case.get('uncertain') or not case.get('equivalents',True) else True
+    same=case.get('clock_replay',{}).get('matched') if device_clock else case.get('equivalents',True)
+    passed=False if faults or (device_clock and same is False) else None if pending or not observed or case.get('uncertain') or not same else True
     return dict(case=case['id'],passed=passed,events=events,counts=dict(evidence),faults=faults,blocked=blocked,
                 requests=obligations,awaiting_feedback=tags[owner]if owner is not None else None,
                 unissued=pending,shadow_claims=shadow,physical_approval=False)

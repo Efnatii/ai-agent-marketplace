@@ -2,7 +2,7 @@
 from .common import ensure
 
 OBSERVATIONS={
-    'terminal_voltage','supply_quality','synchronism_feed','bus_voltage','low_voltage','undervoltage_coil',
+    'selected','section_live','terminal_voltage','supply_quality','synchronism_feed','bus_voltage','low_voltage','undervoltage_coil',
     'closed','open','fast_closed','fast_open','full_gap','fast_gap','tripped',
     'main_open','reserve_open','position_I','position_Z','position_II','work_separated','cold_separated',
 }
@@ -21,7 +21,8 @@ def validate(q,k):
     if 'observe' not in q:return
     role=q['observe']
     ensure(role in OBSERVATIONS and q.get('sensing'),'Назовите объект и роль наблюдения '+k)
-    kind='feedback' if role in ('open','closed','fast_closed','fast_open','full_gap','fast_gap','tripped',
+    if role=='selected':ensure(q.get('group'),'Укажите положение механизма '+k)
+    kind='feedback' if role in ('selected','open','closed','fast_closed','fast_open','full_gap','fast_gap','tripped',
                               'main_open','reserve_open','position_I','position_Z','position_II',
                               'work_separated','cold_separated') else 'monitor'
     ensure(q['kind']==kind,'Вид входа не соответствует роли '+k)
@@ -57,6 +58,10 @@ def catalog(m,net):
             suffix='_FAST' if role.startswith('fast_') else {'main_open':'_MAIN','reserve_open':'_RESERVE'}.get(role,'_CB')
             device=key+suffix
             ensure(device in net['default'] and type(net['default'][device])is bool,'Нет механизма обратной связи '+name)
+        elif role=='selected':
+            options=m.get('mechanisms',{}).get(key,{}).get('channels',[])
+            device=next((x['gate'] for x in options if x['role']==q['group']),None)
+            ensure(device in net['default'],'Положение механизма не найдено · '+name)
         elif role.startswith('position_'):
             device=key+'_SELECT'
             ensure(d['class'] in ('ups_in','ups_out') and device in net['default'],'Нет механизма перевода '+name)
@@ -66,6 +71,9 @@ def catalog(m,net):
             ensure(d['class'] in kinds and group and all(g in net['default'] for g in group),
                    'Нет подтверждения разрыва по группе питания '+name)
             device=key+'_PATH'
+        elif role=='section_live':
+            ensure(d['class']=='entry','Контроль секции требует вводного аппарата')
+            device=z
         elif role!='terminal_voltage':
             ensure(d['class']=='entry','Измерение должно относиться к вводу '+name)
             def valid(s):
@@ -98,6 +106,8 @@ def readings(picks,state,status,broken=(),tripped=()):
         if role=='full_gap':
             values[k]=not state[d['device']] and d['duty'] not in broken
         elif role in ('fast_gap','main_open','reserve_open'):values[k]=not state[d['device']]
+        elif role=='selected':values[k]=bool(state[d['device']])
+        elif role=='section_live':values[k]=bool(status['rails'][d['device']])
         elif role=='tripped':values[k]=d['duty'] in tripped
         elif role.startswith('position_'):values[k]=state[d['device']]==role[9:]
         elif role in ('work_separated','cold_separated'):values[k]=not any(state[g] for g in d['members'])

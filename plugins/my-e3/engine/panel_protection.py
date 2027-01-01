@@ -132,6 +132,13 @@ def profiles(m,net):
         yield 'return',ordinary,roots(returns)
         bypass={k+'_SELECT':'II' for k,x in m['duties'].items()if x['class']in ('ups_in','ups_out')}
         yield 'bypass',{**ordinary,**bypass},roots(ports)
+        # The supplying incomer and the service path are independent.
+        # Record the actual path through the tie in combination as well.
+        if tie and bypass:
+            for active in sorted(entries):
+                cmd={**ordinary,**bypass,tie+'_CB':True,tie+'_FAST':True,
+                     **{k+'_CB':k==active for k in entries}}
+                yield 'bypass_from_'+active,cmd,roots([p for p in ports if p['service']==active])
     for x in net['actions']:
         if x['kind']=='conversion' and x['output']:
             yield 'secondary_'+x['start'],ordinary,[x['output'][0]]
@@ -183,7 +190,7 @@ def adjacent(m,net):
     return rows
 
 
-def channels(m,net,tests,budget):
+def channels(m,net,tests,budget,*,rated_only=False):
     chans={}
     for d in net['devices']:
         if d['kind']!='current_sensor':continue
@@ -219,7 +226,7 @@ def channels(m,net,tests,budget):
                        total_max_va=round(line_va+x['METER_VA'],9),physical_approval=False)
             if not within:
                 row.update(passed=False,reason='Ниже заданной нижней границы нагрузки')
-            if 'STRESS_VA' in lim:
+            if not rated_only and 'STRESS_VA' in lim:
                 row.update(stress_va=lim['STRESS_VA'],stress_margin_va=round(x['RATED_VA']-lim['STRESS_VA'],9))
             row['reason']='Расчёт при указанных условиях. '+row['reason']+'. Монтаж не измерен.'
     return list(chans.values())

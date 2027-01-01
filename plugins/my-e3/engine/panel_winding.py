@@ -92,6 +92,7 @@ def analyse(data):
     for row in data.get('memory_episodes',()):
         episodes[row['signal']].append(row)
     bodies={b['id']:b for b in data.get('bodies',())}
+    holding={q['id']:q for q in data.get('wire_contacts',()) if q.get('self_hold')}
     result=[]
     for plan in plans.values():
         signal=plan['signal']
@@ -122,6 +123,15 @@ def analyse(data):
                 used={g['group'] for g in data.get('group_usage',()) if g['owner']==part['id']}
                 trial['unassigned_no']=sum(bool(g[2]) and k not in used for k,g in enumerate(groups,1)) if groups else None
                 trial['terms_recorded']=all('end_ms' in ep for ep in episodes[signal])
+                pin=holding.get(plan.get('holding_contact'))
+                if pin:
+                    local=bool(pin.get('owner')==part['id'] and pin.get('group_no') in used
+                               and pin['kind']=='no' and len(pin.get('pins',()))==2)
+                    trial.update(assigned=local,feedback_part=pin['owner'],group=pin['group_no'],
+                                 pins=pin['pins'],coil=coil['start'],contact=pin['id'],
+                                 scope=('Через собственную группу. Проверены появление и сброс в модели. '
+                                        'Отпускание при коротком провале требуется измерить.' if local else
+                                        'Обратная связь от параллельной катушки.'))
             counts=Counter()
             sample=None
             for case,wave,end in probes:

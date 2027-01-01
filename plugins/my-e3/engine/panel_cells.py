@@ -57,6 +57,15 @@ def actuate(p,state,t,powered,demand,cancel,trigger,offset=0):
             state['cut']=t+p['ms']+offset
     return 'run'in state,state.get('cut')
 
+def timing_bounds(spec,timing,lag,buffer=None):
+    """Use one tolerance model for selection, alternate parts and validation."""
+    margin=round((spec.get('capacity',timing)*spec['tolerance'])+spec.get('open_ms',0)
+                 +timing*spec.get('range',0.),6)
+    lower=round(timing-margin-lag-(buffer['make_ms'] if buffer else 0),6)
+    upper=round(timing+margin+lag+(buffer['open_ms'] if buffer else 0),6)
+    return margin,lower,upper
+
+
 def catalog(m,pack):
     from .panel_timerports import profile
     from .panel_timerbuffer import select,attach
@@ -90,10 +99,8 @@ def catalog(m,pack):
                     (style=='AC/DC' and c in ('ton','hold') or style in ('E','ANALOG') and c=='hold'))
                 ensure(a['ms']>0 and a['min_ms']>=0 and a['tolerance']>=0,'Параметры реле времени '+q['id'])
                 step=Decimal(str(timing))%Decimal(str(a['ms']))==0 and timing>=a['ms']and timing<=a.get('capacity',1e12)
-                tol=round((a.get('capacity',timing)*a['tolerance'])+a.get('open_ms',0)+timing*a.get('range',0.),6)
                 stage=select(q,pack['supply_map'],c)
-                least=round(timing-tol-lag-(stage['make_ms'] if stage else 0),6)
-                upper=round(timing+tol+lag+(stage['open_ms'] if stage else 0),6)
+                tol,least,upper=timing_bounds(a,timing,lag,stage)
                 allowed=m['settings'].get('timers',{}).get(k)
                 cond=dict(voltage=env,mode=fn,precision=step,duration=least>release,
                           permitted=not allowed or q['id'] in allowed)
@@ -128,6 +135,13 @@ def catalog(m,pack):
              'Взвод по отпусканию, по фронту с отдельным сбросом'if timing else'Взвод по отпусканию, подхват до отмены'),
             limit='Функциональный контактный узел. Исполнение развязки, возврат питания, длительность импульсов на входах и монтаж проверить на аппаратах.',
             backed=bool(feed and feed['found'] and (not timing or picked)),physical_approval=False)
+        if cell.get('holding_contact'):
+            pin=cell['holding_contact']
+            ensure(c=='latch' and not timing and plan['output']==plan['start'],
+                   'Самоподхват допустим только на собственной цепи катушки')
+            plan.update(holding_contact=pin,implementation='Самоподхват через общий разрыв и собственный контакт',
+                        ports=[path[0],dict(role='coil',inputs=[cell['set_input'],cell['returned']],to=track),
+                               dict(role='feedback',inputs=[track],to=pin)])
         plans.append(plan)
         # Falsification tests independent of the surrounding scenario generator.
         ok=0;count=0;errors=[]

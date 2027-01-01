@@ -19,25 +19,26 @@ _cold_report=ContextVar('cold_report',default=None)
 
 
 def incoming(name,rev=None,verify_build=None):
-    from .panel import read,state,engine_hash
+    from .panel import state,engine_hash
     if verify_build is not None:
         ensure(rev is None,'Для воспроизведения задайте только verify_build, без revision')
         ver=engine_hash()
         with st.opened(name,True) as db:
             saved=st.build(db,build_id=verify_build,metadata_only=True)
+            from .panel_regime import check_request
+            check_request(st.revision(db)['intent'],saved['editor']['intent'],'verify')
             ensure(ver==saved['engine'],'Изменилось ядро. Пересоберите проект перед холодным воспроизведением')
             ticket=dict(operation='verify',verify_build=verify_build,identity=saved['identity'],
                         revision=saved['revision'],engine=ver,version=VERSION,plugin_version=PLUGIN_VERSION)
             token=st.start(db,saved['revision'],dict(ticket,phase='queued'))
         return dict(ticket,name=name,token=token,started=now(),fingerprint=saved['editor']['fingerprint'])
-    row,t,it,dif,_=state(name,rev)
+    row,t,it,dif,_=state(name,rev,current_reason='Компиляция возможна для актуальной редакции')
     ensure(it['kind']=='assembly','Завершите сборку модулей. Для черновика используйте panel_compose без draft.')
     ensure(not dif,'Требуется перепроверить зависимости '+str(dif[:2]))
-    ensure(t==read(name)[1],'Компиляция возможна для актуальной редакции')
     ver=engine_hash()
     with st.opened(name,True) as db:
-        ensure(st.revision(db)['fingerprint']==t['fingerprint'],'При запуске изменена редакция')
-        token=st.start(db,t['revision'],dict(phase='queued',revision=t['revision'],version=VERSION,plugin_version=PLUGIN_VERSION,engine=ver))
+        token=st.start(db,t['revision'],dict(phase='queued',revision=t['revision'],version=VERSION,plugin_version=PLUGIN_VERSION,engine=ver),
+                       expected_head=t['fingerprint'])
     return dict(name=name,token=token,revision=t['revision'],started=now(),fingerprint=t['fingerprint'])
 
 
@@ -70,16 +71,13 @@ def replay_job(ticket,job):
 
 
 def execute(ticket):
-    from .panel import engine_hash,read,compile_project
+    from .panel import engine_hash,compile_project
     name=ticket['name']
     try:
         with st.opened(name) as db:job=st.status(db,ticket['token'])
         ensure(job['progress']['engine']==engine_hash(),'До запуска изменился решатель')
         if job['progress'].get('operation')=='verify':return replay_job(ticket,job)
-        _,t=read(name)
-        ensure(job['revision']==t['revision'] and ticket['fingerprint']==t['fingerprint'],
-               'Редакция изменилась до передачи задания')
-        return compile_project(name,t['revision'],_token=ticket['token'])
+        return compile_project(name,job['revision'],_token=ticket['token'],_ticket_stamp=ticket['fingerprint'])
     except BaseException as exc:
         with st.opened(name,True) as db:
             last=st.status(db,ticket['token'])
@@ -99,7 +97,11 @@ def core_key(intent,ver):
     # P0 and formal modules are part of the proof. A change to a later
     # diagnostic contract does not invalidate the physics or the input traces.
     from .panel_rules import policy
-    return digest([ver,'panel.core.3',intent['registry'],intent['modules'],policy(intent['settings']),intent.get('regions',{}),intent.get('study')])
+    # The automatic choice also depends on the independent observation set.
+    # A cached winning circuit cannot be carried across a changed obligation.
+    if intent.get('settings',{}).get('synthesis') or intent.get('space_studies') or intent.get('regime_log'):
+        return digest([ver,'panel.search.1',intent])
+    return digest([ver,'panel.core.4',intent.get('observer_log',[]),intent['registry'],intent['modules'],policy(intent['settings']),intent.get('regions',{}),intent.get('study')])
 
 
 class Run:
@@ -114,6 +116,8 @@ class Run:
         self.changes=defaultdict(list)
         self.start=perf_counter()
         self.timings={}
+        self.restored=set()
+        self.restored_from=None
         self.phase=None
         self.db=None
         self.executor=None
@@ -126,7 +130,7 @@ class Run:
     def progress(self,stage,*,publishing=None,candidate=None,notify=True):
         if self.branch:stage=self.branch+'.'+stage
         if self.phase:
-            self.timings[self.phase]=round(perf_counter()-self.mark,3)
+            self.timings[self.phase]=round(self.timings.get(self.phase,0)+perf_counter()-self.mark,3)
         self.phase=stage
         self.mark=perf_counter()
         if self.token and notify:
@@ -138,10 +142,38 @@ class Run:
             else:
                 with st.opened(self.name,True) as db:st.update(db,self.token,p)
     def stats(self):
-        return dict(avoided=dict(self.hits),computed=dict(self.misses),
+        return dict(avoided=dict(self.hits),computed=dict(self.misses),restored_from=self.restored_from,
                     changed={k:list(v)for k,v in self.changes.items()},
                     timings_s=dict(self.timings),parallel=self.parallel,series=self.series,
                     elapsed_s=round(perf_counter()-self.start,3))
+
+    def previous_electrical(self,it,stamp):
+        # Keep the input, approvals, solver, catalogues, protections and
+        # experiment roster strictly identical. Only postprocessing may differ.
+        if self.branch or it.get('study') or not it.get('space_studies'):return
+        from .panel import PROFILE
+        with st.opened(self.name)as db:
+            prev=db.execute('SELECT id FROM build WHERE rev=? ORDER BY id DESC LIMIT 1',(self.rev,)).fetchone()
+            if not prev or st.cold_status(db,prev['id'],self.rev) is not True:return
+            meta=st.build(db,build_id=prev['id'],metadata_only=True)
+            if (meta['engine']==self.ver or 'installation' not in meta['deps'] or
+                meta['deps'].get('calculation_stamp',[None])[0]!=digest([PROFILE,'calculation_stamp',stamp]) or
+                digest(meta['editor']['intent'])!=stamp['intent']):return
+            b=st.build(db,build_id=prev['id'],selective=True)
+        self.progress('electrical_readback')
+        saved={}
+        for k,(finger,_) in b['deps'].items():
+            if k=='installation':continue
+            value=b['results'][k]
+            ensure(digest([PROFILE,k,value])==finger,'Изменено основание повторного расчёта '+k)
+            saved[k]=value
+        ensure(saved['calculation_stamp']==stamp,'Изменены зависимости электрического расчёта')
+        summary=dict(b['summary'])
+        summary.pop('installation',None)
+        self.restored=set(saved)
+        self.restored_from=b['build']
+        self.hits['electrical_stages']=len(saved)
+        return summary,b['proof'],saved
 
     def previous(self,it):
         from .panel_campaign import original
@@ -243,8 +275,8 @@ def behaviour_contacts(pack):
 
 def experiment_signature(m,b,ctrl,pack):
     """The cache key includes all behaviour and the differential oracle."""
-    k=['supply_map','circuits','coils','cell_plan']
-    return digest([m['order'],m['logic'],m['inputs'],m['duties'],m['external'],m['measures'],m['resources'],
+    k=['supply_map','circuits','coils','cell_plan','instruments','protocol_outputs']
+    return digest([m['order'],m['logic'],m['inputs'],m['duties'],m['external'],m['measures'],m['resources'],m.get('mechanisms'),
                    b,ctrl['contacts'],ctrl['actions'],ctrl['receivers'],[pack.get(a) for a in k],behaviour_contacts(pack)])
 
 
@@ -341,9 +373,10 @@ def worker_batch(work):
         from .panel_sequence import simulate
         def compute(x):return simulate(model,ctrl,x)
     else:
-        from .panel_plant import experiment,snapshots
-        if 'snapshot' not in memo:memo['snapshot']=snapshots(ctrl['_network'],plant)
-        def compute(x):return experiment(model,ctrl['_network'],ctrl,plant,memo['snapshot'],*x)
+        from .profiles import plant as selected_plant
+        rig=selected_plant(model,required=True)
+        if 'snapshot' not in memo:memo['snapshot']=rig.snapshots(ctrl['_network'],plant)
+        def compute(x):return rig.experiment(model,ctrl['_network'],ctrl,plant,memo['snapshot'],*x)
     return [capture(ctrl,lambda:compute(x))for x in rows]
 
 

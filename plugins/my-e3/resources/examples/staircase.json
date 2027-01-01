@@ -1,0 +1,253 @@
+{
+  "title": "Лестничное освещение",
+  "requirements": [
+    {
+      "id": "TASK",
+      "text": "При разных положениях двух переключателей включить свет через 6 мс. При совпадении положений разомкнуть цепь за 4 мс. Проверить потерю питания."
+    }
+  ],
+  "compose": {
+    "modules": [
+      {
+        "id": "POWER",
+        "title": "Питание и исполнительные устройства",
+        "applies": [
+          "TASK"
+        ],
+        "duties": [
+          {
+            "id": "CONTROL_FEED",
+            "title": "Секция SEC_CTL",
+            "class": "entry",
+            "zone": "SEC_CTL",
+            "domain": "DC24",
+            "phase": "DC",
+            "poles": 2,
+            "amps": 16,
+            "curve": "DC",
+            "refs": [
+              "TASK"
+            ]
+          },
+          {
+            "id": "LAMP",
+            "title": "Светильник",
+            "class": "controlled",
+            "operation": "switch",
+            "zone": "SEC_CTL",
+            "domain": "DC24",
+            "phase": "DC",
+            "poles": 2,
+            "amps": 8,
+            "category_load": "DC1",
+            "refs": [
+              "TASK"
+            ]
+          }
+        ],
+        "resources": [
+          {
+            "id": "CONFIG",
+            "article": "EDU-CONFIG",
+            "title": "Учебный аппарат CONFIG",
+            "category": "mechanism",
+            "refs": [
+              "TASK"
+            ],
+            "source": "Учебное условие TASK. Проектная пригодность не подтверждена.",
+            "require": {
+              "operation": "switch",
+              "domain": "DC24",
+              "control": "DC24",
+              "category_load": "DC1",
+              "mechanical": false,
+              "symbol": "g755_contactor_no"
+            },
+            "limits": {
+              "poles": 2,
+              "positions": 1,
+              "rated_amps": 12,
+              "coil_ma": 55,
+              "make_ms": 6,
+              "open_ms": 4,
+              "gap_ms": 0,
+              "width": 36,
+              "loss_w": 2.4
+            }
+          }
+        ]
+      },
+      {
+        "id": "CONTROL",
+        "title": "Управление и обратная связь",
+        "applies": [
+          "TASK"
+        ],
+        "logic": {
+          "UNLIKE": {
+            "title": "Разные положения",
+            "expr": "(LOW & ~HIGH) | (HIGH & ~LOW)",
+            "refs": [
+              "TASK"
+            ],
+            "domain": "DC24",
+            "supply": "AUX_DC",
+            "role": "permit"
+          },
+          "LIGHT": {
+            "title": "Включить свет",
+            "expr": "UNLIKE",
+            "refs": [
+              "TASK"
+            ],
+            "domain": "DC24",
+            "supply": "AUX_DC",
+            "role": "command",
+            "target": "LAMP",
+            "strategy": "run"
+          }
+        },
+        "inputs": {
+          "AUX_DC": {
+            "title": "Питание управления",
+            "kind": "supply",
+            "domain": "DC24",
+            "source": "SEC_CTL",
+            "refs": [
+              "TASK"
+            ]
+          },
+          "LOW": {
+            "title": "Снизу",
+            "kind": "button",
+            "default": false,
+            "domain": "DRY",
+            "refs": [
+              "TASK"
+            ]
+          },
+          "HIGH": {
+            "title": "Сверху",
+            "kind": "button",
+            "default": false,
+            "domain": "DRY",
+            "refs": [
+              "TASK"
+            ]
+          },
+          "LIT": {
+            "title": "LAMP · terminal_voltage",
+            "kind": "monitor",
+            "sensing": "LAMP",
+            "observe": "terminal_voltage",
+            "domain": "DRY",
+            "refs": [
+              "TASK"
+            ]
+          }
+        },
+        "properties": [],
+        "scenarios": [
+          {
+            "id": "STAIRS",
+            "title": "Положения и потеря питания",
+            "refs": [
+              "TASK"
+            ],
+            "steps": [
+              {
+                "t": 0,
+                "set": {}
+              },
+              {
+                "t": 10,
+                "set": {
+                  "LOW": true
+                }
+              },
+              {
+                "t": 30,
+                "set": {
+                  "HIGH": true
+                }
+              },
+              {
+                "t": 50,
+                "set": {
+                  "LOW": false
+                }
+              },
+              {
+                "t": 90,
+                "set": {
+                  "HIGH": false
+                }
+              }
+            ],
+            "field": [
+              {
+                "t": 0,
+                "live": [
+                  "CONTROL_FEED"
+                ]
+              },
+              {
+                "t": 70,
+                "live": []
+              },
+              {
+                "t": 80,
+                "live": [
+                  "CONTROL_FEED"
+                ]
+              }
+            ],
+            "expect": [
+              {
+                "t": 0,
+                "expr": "~LIT & ~LIGHT"
+              },
+              {
+                "t": 10,
+                "expr": "LIGHT & ~LIT"
+              },
+              {
+                "t": 16,
+                "expr": "LIT",
+                "until": 29
+              },
+              {
+                "t": 34,
+                "expr": "~LIT",
+                "until": 49
+              },
+              {
+                "t": 56,
+                "expr": "LIT",
+                "until": 69
+              },
+              {
+                "t": 70,
+                "expr": "~LIT & ~LIGHT"
+              },
+              {
+                "t": 86,
+                "expr": "LIT"
+              },
+              {
+                "t": 94,
+                "expr": "~LIT"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "settings": {
+      "synthesis": {
+        "goal": "width",
+        "budget": 256
+      }
+    }
+  }
+}

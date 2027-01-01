@@ -15,13 +15,27 @@ def counts(b):
         if not f or any(key not in q.get('chain',{}) for q in f):return None
         return sum(q['chain'][key]is True for q in f)
     c=summary.get('conduction',{})
-    return dict(functions=len(f),complete=tally('complete'),calculated=tally('calculated'),
+    scoped={}
+    if summary.get('operating_scope') and summary.get('service_effects'):
+        scoped['nominal_observations']=summary['service_effects']
+    return dict(**scoped,functions=len(f),complete=tally('complete'),calculated=tally('calculated'),
         approved=tally('approved'),reviewable=tally('ready_for_review'),
         unassigned=summary.get('contact_limits',{}).get('pins_unassigned'),
         scenarios=scenarios,invalid_scenarios=recorded,passed_scenarios=scenarios-recorded if agree else None,
         first_invalid=failures[:12],counters_match=agree,
         conduction=dict(checked=c.get('checked'),agree=c.get('agree'),violations=c.get('violations')),
         active_failures=sum(t.get('passed')is False and not t.get('retired')for t in data.get('contract_results',[])))
+
+
+def missed_samples(data):
+    """References into the actual branch, never reinterpret an older trace."""
+    motion=data.get('service_motion',{})
+    for key in ('cases','paths'):
+        for i,q in enumerate(motion.get(key,())):
+            for j,x in enumerate(q.get('missed',())):
+                yield dict(x,address=f'service_motion.{key}[{i}].missed[{j}]',
+                    period=q['id'] if key=='cases' else 'link.'+str(i),
+                    role=('powered' if q.get('field') else 'input') if key=='cases' else 'chain')
 
 
 def issue(b,metrics=None):
@@ -40,6 +54,15 @@ def issue(b,metrics=None):
                     key=q.get('id') or q.get('signal') or q.get('output') or q.get('duty') or q.get('pole')
                     return group+('.'+str(key)if key is not None else '')
         if s.get('screening',{}).get('blocked'):return 'screening.'+s['screening']['blocked'][0]
+        if s.get('passed') is False and data.get('operating_scope'):
+            # Check the primary record, not just a count in the summary.
+            sample=next(missed_samples(data),None)
+            if sample:return sample['address']
+            for i,q in enumerate(data.get('service_implications',{}).get('rows',())):
+                for side in ('reference','actual'):
+                    if q.get(side,{}).get('status') in ('mismatch','unresolved'):
+                        return f'service_implications.rows[{i}].{side}'
+            if data.get('service_energy',{}).get('windows'):return 'service_energy.windows[0]'
         if s.get('passed') is False:return 'summary.release'
         for v in data.get('functions',[]):
             if not v.get('chain',{}).get('ready_for_review'):
@@ -49,7 +72,15 @@ def issue(b,metrics=None):
     verdict=release.get('decision','failed' if not s.get('passed') else 'model_only')
     if not c['counters_match']:verdict='invalid_counts'
     elif c['invalid_scenarios'] or s.get('passed') is False:verdict='failed'
-    return dict(headline='Выпуск запрещён · '+addr,decision=verdict,address=addr,
+    sample=next(missed_samples(data),None) if addr.startswith('service_motion.') else None
+    info={'missed_sample':sample} if sample else {}
+    caption=addr
+    if sample and sample.get('expr') and sample.get('t') is not None:
+        when=str(sample['t'])
+        later=sample.get('next_true')
+        observed='совпало в '+str(later)+' мс' if later is not None else 'совпадения в этом интервале нет'
+        caption=f"{sample['period']} · в {when} мс не выполнено {sample['expr']} · {observed} · {addr}"
+    return dict(**info,headline='Выпуск запрещён · '+caption,decision=verdict,address=addr,
                 model_passed=bool(s.get('passed')and c['counters_match']and not c['invalid_scenarios']),
                 manufacturing=False,physical_approval=False)
 

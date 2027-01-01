@@ -75,9 +75,15 @@ def engine_command():
 
 def run_pending():
     """Claim a queued, immutable revision before running outside the MCP reader."""
-    from engine import build, storage as st, VERSION
     request=loads(sys.stdin.buffer.read(4097).decode('utf8'))
     ensure(type(request) is dict and set(request)=={'name','token','fingerprint'},'Нужна квитанция запуска')
+    from engine.job_watch import watch
+    with watch(request['token']):
+        run_claimed(request)
+
+
+def run_claimed(request):
+    from engine import build, storage as st, VERSION
     name,token=request['name'],request['token']
     with st.opened(name,True) as db:
         state=st.status(db,token)

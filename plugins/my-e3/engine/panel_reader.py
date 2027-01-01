@@ -3,7 +3,7 @@ from .common import ensure
 from . import storage as st
 
 
-def select(args):
+def select(args,*,single_build=False):
     from .panel import compiled
     bid=args.get('build_id')
     from .panel_campaign import project
@@ -12,6 +12,14 @@ def select(args):
         with st.opened(args['name'])as db:r=st.status(db,args['token'])
         ensure(r['state']=='complete' and r['build'],'Результат ещё не зафиксирован. Запросите status')
         bid=r['build']
+    if single_build:
+        # As for panel_checkpoint, check the project, revision chain,
+        # proof binding and every stage in this exact build. A scan of all
+        # unrelated historical SQLite pages belongs to full verification.
+        with st.opened(args['name']) as db:
+            b=st.build(db,build_id=bid,selective=True)
+        st.release_read(args['name'])
+        return project(b,args.get('variant'))
     return project(compiled(args['name'],build_id=bid),args.get('variant'))
 
 

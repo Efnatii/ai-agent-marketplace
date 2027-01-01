@@ -102,9 +102,17 @@ class Loop:
         self.m=m
         self.net=ctrl.get('_network') or power(m)
         self.state=self.net['default'].copy()
+        self.fuse_cut=ctrl.get('_fuse_cut')
+        if self.fuse_cut:
+            ensure(any(a['kind']=='fuse' and a['id']==self.fuse_cut[0] for a in self.net['arcs']),
+                   'Нет такой вставки в рассчитанной цепи')
         self.schedule={e['t']:e for e in case['field']}
         self.records=[]
         self.plan=drives(m)
+        from .panel_release_motion import Opener
+        self.opener=Opener(self.plan,ctrl.get('_release_response'))
+        self.inspect_port=ctrl.get('_inspect_port')
+        self.inspect_positions=ctrl.get('_inspect_positions')
         self.pending={}
         self.locked=set()
         self.picks={k:v for k,v in catalog(m,self.net).items() if not v['inferred']}
@@ -152,9 +160,18 @@ class Loop:
 
     def measure(self,t):
         from .panel_flow import propagate
+        overrides=self.overrides
+        if self.fuse_cut:
+            key,start,end=self.fuse_cut
+            if t>=start and (end is None or t<end):
+                overrides={**overrides,key:False}
         status,_=propagate(self.net,self.state,self.live,self.env.get('mode','line'),self.env.get('store',False),
-                           self.overrides,observe=self.actual)
+                           overrides,observe=self.actual)
+        if self.inspect_port:
+            self.inspect_port(t,self.env.get('mode','line'),status['external_in'],status['external_out'])
         levels={**status['observed'],**readings(self.picks,self.state,status,self.faults,self.tripped)}
+        if self.inspect_positions:
+            self.inspect_positions(t,self.state,levels)
         parallel=bool(status['multiple'])
         if getattr(self,'parallel',False)!=parallel:
             self.note(t,'','parallel',active=parallel,rails=sorted(status['multiple']))
@@ -175,22 +192,24 @@ class Loop:
             links=info['commands'];timing=info['timings']
             name=d+'_CB'
             close=signals[links['close']]
-            stop=(signals[links['open']] or d in self.trips or
-                  ('undervoltage_hold'in links and not signals[links['undervoltage_hold']]))
+            lost='undervoltage_hold'in links and not signals[links['undervoltage_hold']]
+            opening=None
+            if self.state[name] and d not in self.jams:
+                if lost and 'voltage' not in self.opener.starts.get(d,{}) and d not in self.opener.assumptions:
+                    self.note(t,d,'release_loss',signal=links['undervoltage_hold'])
+                opening=self.opener.sample(d,t,signals[links['open']],signals[info['release_feed']],lost)
+            else:self.opener.clear(d)
+            stop=bool(opening or signals[links['open']] or d in self.trips or lost)
             if not close and d not in self.tripped:self.locked.discard(d)
             if stop and close and d not in self.locked:
                 self.locked.add(d)
                 self.note(t,d,'suppressed',signal=links['close'])
-            req=False if stop or d in self.tripped else True if close and d not in self.locked else None
+            req=False if opening else True if close and not stop and d not in self.locked and d not in self.tripped else None
             prev=self.pending.get(d)
             if prev and prev['close'] and not stop and info['kind']=='pulse' and signals[info['feed']]:
                 if t-prev['start']>timing['min_ms']:req=True
-            if (prev and not prev['close'] and prev.get('open_command') and info['kind']=='pulse'
-                    and info.get('open_min_ms') is not None):
-                # A release path through undervoltage is not a continuous motor command.
-                if not signals[info['release_feed']]:prev['open_command']=False
-                elif t-prev['start']>info['open_min_ms']:req=False
-                elif not signals[links['open']]:prev['open_command']=False
+            if prev and not prev['close'] and opening and prev!=opening:
+                self.cancel(t,d,'path_changed')
             if req==self.state[name]:req=None
             if d in self.pending and req!=self.pending[d]['close']:
                 self.cancel(t,d,'priority' if stop else 'withdrawn')
@@ -198,9 +217,8 @@ class Loop:
             if d not in self.pending:
                 # The spring can move before the guaranteed command duration.
                 # Pulse qualification is independently assessed on the output trace.
-                duration=timing['make_ms'] if req else timing['open_ms']
-                self.pending[d]=dict(start=t,due=t+duration,close=req,
-                    open_command=bool(not req and signals[links['open']]))
+                self.pending[d]=(dict(start=t,due=t+timing['make_ms'],close=True,open_command=False,
+                                      mechanism='motor',reference_only=False) if req else opening)
                 self.note(t,d,'request',**self.pending[d])
             step=self.pending[d]
             if step['due']>t:continue
@@ -213,7 +231,9 @@ class Loop:
             self.pending.pop(d)
             self.state[name]=req
             if req:self.locked.add(d)
-            self.note(t,d,'motion',close=req,duration=t-step['start'],welded=d in self.faults)
+            self.opener.clear(d)
+            self.note(t,d,'motion',close=req,duration=t-step['start'],welded=d in self.faults,
+                      mechanism=step['mechanism'],reference_only=step['reference_only'])
             changed=True
         return changed
 

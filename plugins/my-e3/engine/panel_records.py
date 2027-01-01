@@ -103,7 +103,7 @@ def origins(m,data):
              defaulted=sorted(inputs.keys()-supplied-automatic),overrides=sorted(automatic&supplied),combined=[],
              imposed=sorted(supplied & observed),observed=sorted(checks),checked_logic=sorted(checks & m['logic'].keys()),
              commanded=sorted({p['signal'] for p in run.get('events',[])}),
-             faults=faults,refs=case['refs'],criteria=len(case['expect']),
+             faults=faults,refs=case['refs'],criteria=len(case['expect'])+len(case.get('_observation',{}).get('chain',[])),
              results=len(run.get('checks',[])),initial_defects=[q for q in run.get('errors',[]) if q.get('t')==0][:3],
              fingerprint=digest(case),execution_verified=False))
     for run in data.get('bench',[]):

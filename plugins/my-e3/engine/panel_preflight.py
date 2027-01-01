@@ -56,8 +56,12 @@ def inspect(name,revision=None,scope='expectations'):
     from .panel import state
     from .panel_rules import join
     _,tag,it,dif,_=state(name,revision)
+    if revision is not None:
+        from .panel_regime import check_scope
+        check_scope(name,it,'panel_preflight')
     ensure(it['kind'] in ('draft','assembly'),'Нужны формальные модули')
-    m=join(it,draft=True)
+    from .panel_regime import project
+    m=project(it,join(it,draft=True))
     if m['unresolved']:
         return dict(**tag,blocked=True,unresolved=m['unresolved'],drift=dif)
     from .panel import engine_hash
@@ -69,6 +73,9 @@ def inspect(name,revision=None,scope='expectations'):
     out.update(scope=scope,complete=False,reviewed=['expectations','pulse_limits','dc_bank'],
                missing=['hardware','initial','dynamics','balance','external_evidence','faults','replay'],
                manufacturing=False)
+    if m.get('operating_scope'):
+        out.update(operating_scope=m['operating_scope'],excluded=['faults','special'])
+        out['missing'].remove('faults')
     if scope!='expectations' and not out['blocked']:
         from .panel_solve import solve_single
         out['branch']='base'
@@ -87,4 +94,6 @@ def inspect(name,revision=None,scope='expectations'):
         else:checks['missing'].insert(0,'initial')
         if not checks['hardware']:checks['missing'].insert(0,'hardware')
         out.update(**checks,blocked=not checks['eligible'])
+        if m.get('operating_scope'):
+            out['missing']=[k for k in out['missing'] if k not in ('faults','special')]
     return out

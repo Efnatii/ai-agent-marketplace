@@ -25,10 +25,13 @@ class Compiled:
         pack=compiled
         self.conditions={};self.seen=Counter();self.memo={}
         self.lines=pack['supply_map']
+        self.instruments=pack.get('instruments',{})
+        self.protocols=pack.get('protocol_outputs',{})
         self.legs={}
         self.contact_ids={}
         self.positions={}
         self.drivers={}
+        self.reported_inputs={}
         # Only level-driven physical circuits can reuse a prior result. A
         # source is a dependency even when there is no matching logical input
         # in the consumer (e.g. a coil powered by an intermediate converter).
@@ -36,6 +39,7 @@ class Compiled:
         for u,v in m.get('arcs',[]):self.depends[v].add(u)
         self.cells={v['signal']:v for v in pack.get('cell_plan',[])}
         self.rows={q['signal']:q for q in pack['circuits']}
+        self.predicates={n for n,c in self.rows.items() if c.get('predicate')}
         self.coils={r['id']:r for r in pack['coils']}
         self.parts=contacts={q['id']:q for q in pack['wire_contacts']}
         for n,q in self.rows.items():
@@ -59,16 +63,42 @@ class Compiled:
                 self.contact_ids[n,kind]=tuple(ids)
                 self.conditions[n,kind]=(q['source'],end,rail,tuple(sorted(names)))
                 self.depends[n].update(names)
-    def observe_failure(self, positions, drivers=None):
-        """An experiment can hold a mechanism in a state. Topology is immutable."""
+        # A re-used common condition must wake every branch on the sources
+        # of its driver, including a loss of power in an upstream feedback.
+        if self.predicates:
+            for n in m.get('order',[]):
+                for i in sorted(self.depends[n]&self.predicates):
+                    self.depends[n].update(self.depends[i])
+    def closure(self,slot):
+        keys=set()
+        todo=[slot]
+        while todo:
+            current=todo.pop()
+            if current in keys:continue
+            keys.add(current)
+            todo.extend((n,'SET') for n in self.conditions[current][3] if n in self.predicates)
+        return sorted(keys)
+    def projection(self,slot,c):
+        if not self.predicates:return c
+        changed={n:self.conduct(n,'SET',c) for n in self.conditions[slot][3] if n in self.predicates}
+        if not changed:return c
+        # A trace stores only deltas. Preserve its default for signals that
+        # have not yet changed while replacing only compiled intermediates.
+        observed=c.copy()
+        observed.update(changed)
+        return observed
+    def observe_failure(self, positions, drivers=None,reported=None):
+        """A contact jam is local. A failed sensor also affects virtual readouts."""
         self.positions=positions
         self.drivers=drivers or {}
+        self.reported_inputs=reported or {}
         self.memo.clear()
     def conduct(self,k,which,c):
         if k not in self.rows:return None
         slot=k,which
         if slot not in self.legs:return False
         names=self.conditions[slot][3]
+        c=self.projection(slot,c)
         vec=bytes(c[i]for i in names);ref=k,which,vec
         self.seen[k]+=1
         if ref not in self.memo:
@@ -94,8 +124,19 @@ def conductor_check(m,pack,watch,compiled):
     def mismatch(kind,**detail):
         faults[kind]+=1
         if len(errors)<50:errors.append(dict(kind=kind,**detail))
+    sealed={k:q['holding_contact'] for k,q in ends.items() if q.get('self_hold')}
     time_outputs={k:v for k,v in compiled.cells.items()
-                  if v.get('output')=='MEM.'+k and v['pair']==power.get(v['supply']) and v['start']==ends[k]['request']}
+                  if v.get('output')==(ends[k]['request'] if k in sealed else 'MEM.'+k)
+                  and v['pair']==power.get(v['supply']) and v['start']==ends[k]['request']}
+    for signal,pin in sealed.items():
+        cell=time_outputs.get(signal,{})
+        pole=compiled.parts.get(pin,{})
+        driver=coils.get(pole.get('owner'),{})
+        if not (cell.get('kind')=='latch' and cell.get('holding_contact')==pin and
+                pole.get('mechanical')=='no' and pole.get('drive')==signal and
+                driver.get('driver')==signal and driver.get('supply')==ends[signal]['supply']
+                and pin in ends[signal]['points'] and driver.get('start')==ends[signal]['request']):
+            mismatch('self_hold',id=signal,pin=pin)
     relay_cells={k:c for k,c in coils.items() if c['kind']=='output'and c['timed']}
     unresolved=sorted(k for k,c in relay_cells.items() if c['driver'] not in time_outputs)
     timed=Counter()
@@ -115,14 +156,17 @@ def conductor_check(m,pack,watch,compiled):
             ok=p['supply']==src[0] and p['return_path']==src[1]and p['signal']==c['driver']and (p['gate']=='nc')==c['invert']
         elif c['kind']=='output':
             q=ends[c['driver']]
-            ok=q['source']==src[0] and c['start']==('MEM.'+q['signal'] if c['timed']else q['request'])
+            ok=q['source']==src[0] and c['start']==('MEM.'+q['signal'] if c['timed'] and q['signal'] not in sealed else q['request'])
         else:ok=c['start']==src[0]and c['supply']==c['driver']
         if not ok or c['back']!=src[1]or c['start']==c['back']:
             mismatch('return',id=c['id'],error='Цепь питания или возврат')
         returns+=1
     for ix,key in enumerate(watch.reports,1):
         signal=dict(zip(watch.keys,key))
-        on={k:(bool(signal[q['driver']])!=q['invert']and bool(signal[q['supply']]))for k,q in coils.items()}
+        sensed=signal
+        if compiled.predicates:
+            sensed={**signal,**{n:compiled.conduct(n,'SET',signal) for n in compiled.predicates}}
+        on={k:(bool(sensed[q['driver']])!=q['invert']and bool(signal[q['supply']]))for k,q in coils.items()}
         parent={}
         def get(a):
             p=a
@@ -136,12 +180,14 @@ def conductor_check(m,pack,watch,compiled):
             if on.get(who,bool(signal[x])!=reverse)==no:
                 add(a,b);paths+=1
         for p in pickup.values():
+            if p.get('tap'):continue  # already present as a real pole in contacts
             lever=bool(signal[p['signal']])!=p.get('released_input',False)
             if lever==(p.get('mechanical',p['gate'])=='no'):add(p['supply'],p['after'])
         # Connect the observed memory output through its own declared contacts.
         # This checks all routes and backfeeds *given* its observed state. Time
         # correctness is measured separately using independent event histories.
         for n,cell in time_outputs.items():
+            if n in sealed:continue
             if signal[n] and signal[cell['supply']]:
                 if cell.get('buffer'):
                     bridge=cell['buffer']
@@ -188,6 +234,17 @@ def conductor_check(m,pack,watch,compiled):
         ports={}
         for n,cell in time_outputs.items():
             levels=terminals[n]
+            if n in sealed:
+                # Trace the actual path with the holding pole open and
+                # closed. Neither observation reads the formal reset rule.
+                # This keeps the independent chronology check meaningful.
+                open_state=signal.copy()
+                open_state[n]=False
+                start=compiled.conduct(n,'SET',open_state)
+                open_state[n]=True
+                hold=compiled.conduct(n,'SET',open_state)
+                if start and not hold:mismatch('inverted_hold',id=n,frame=ix)
+                levels={'SET':start,'RESET':not hold and bool(signal[cell['supply']])}
             edge=levels.get('TRIGGER',levels['SET']) if cell.get('edge') else False
             ports[n]=(bool(signal[cell['supply']]),levels['SET'],levels.get('RESET',False),edge,
                       bool(signal[n]),energized[n])
@@ -197,7 +254,7 @@ def conductor_check(m,pack,watch,compiled):
     return dict(**detail,global_contacts=dict(samples=len(watch.reports),tests=comparisons,joins=paths,coil_returns=returns,actuation=sum(raw.values()),
        mixed=dict(mix),errors=errors,error_counts=dict(faults),passed=bool(comparisons and not errors and not mix and not unpowered and not unresolved),distinct_states=len(evaluated),
        paths_consistent=not errors and not mix,unpowered=sorted(unpowered),
-       memory_coils=len(relay_cells),conditional_coils=len(timed),conditional_tests=sum(timed.values()),
+       memory_coils=len(relay_cells),wired_holds=len(sealed),conditional_coils=len(timed),conditional_tests=sum(timed.values()),
        unresolved=unresolved,observed_coils=len(raw),total_coils=len(coils),
        scope='Цепи катушек и встречные подпитки. У выходов памяти наблюдаемое состояние задано. Время их действия оценивается отдельно. Дуга, утечки и пробой изоляции не моделируются.'),
        conduct_counts=[dict(signal=k,reached=None if k in unpowered else gates[k],steps=compiled.seen[k],

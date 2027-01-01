@@ -1,0 +1,301 @@
+{
+  "title": "Насосная станция",
+  "requirements": [
+    {
+      "id": "TASK",
+      "text": "Чередовать рабочие насосы между заявками. При отказе основного перевести заявку после его отключения. При двух отказах остановить."
+    }
+  ],
+  "compose": {
+    "modules": [
+      {
+        "id": "POWER",
+        "title": "Питание и исполнительные устройства",
+        "applies": [
+          "TASK"
+        ],
+        "duties": [
+          {
+            "id": "CONTROL_FEED",
+            "title": "Секция SEC_CTL",
+            "class": "entry",
+            "zone": "SEC_CTL",
+            "domain": "DC24",
+            "phase": "DC",
+            "poles": 2,
+            "amps": 16,
+            "curve": "DC",
+            "refs": [
+              "TASK"
+            ]
+          },
+          {
+            "id": "LINE",
+            "title": "Секция SEC_LINE",
+            "class": "entry",
+            "zone": "SEC_LINE",
+            "domain": "AC415",
+            "phase": "3L",
+            "poles": 4,
+            "amps": 32,
+            "curve": "C",
+            "refs": [
+              "TASK"
+            ]
+          },
+          {
+            "id": "PUMP_1",
+            "title": "Насос 1",
+            "class": "controlled",
+            "operation": "switch",
+            "zone": "SEC_LINE",
+            "domain": "AC415",
+            "phase": "3L",
+            "poles": 3,
+            "amps": 8,
+            "category_load": "AC3",
+            "refs": [
+              "TASK"
+            ]
+          },
+          {
+            "id": "PUMP_2",
+            "title": "Насос 2",
+            "class": "controlled",
+            "operation": "switch",
+            "zone": "SEC_LINE",
+            "domain": "AC415",
+            "phase": "3L",
+            "poles": 3,
+            "amps": 8,
+            "category_load": "AC3",
+            "refs": [
+              "TASK"
+            ]
+          }
+        ],
+        "resources": [
+          {
+            "id": "CONFIG",
+            "article": "EDU-CONFIG",
+            "title": "Учебный аппарат CONFIG",
+            "category": "mechanism",
+            "refs": [
+              "TASK"
+            ],
+            "source": "Учебное условие TASK. Проектная пригодность не подтверждена.",
+            "require": {
+              "operation": "switch",
+              "domain": "AC415",
+              "control": "DC24",
+              "category_load": "AC3",
+              "mechanical": false,
+              "symbol": "g755_contactor_no"
+            },
+            "limits": {
+              "poles": 3,
+              "positions": 1,
+              "rated_amps": 12,
+              "coil_ma": 55,
+              "make_ms": 6,
+              "open_ms": 4,
+              "gap_ms": 0,
+              "width": 36,
+              "loss_w": 2.4
+            }
+          }
+        ]
+      },
+      {
+        "id": "CONTROL",
+        "title": "Управление и обратная связь",
+        "applies": [
+          "TASK"
+        ],
+        "logic": {
+          "NEXT_2": {
+            "title": "Очередь 2",
+            "expr": "~CALL & FB_1",
+            "refs": [
+              "TASK"
+            ],
+            "domain": "DC24",
+            "supply": "AUX_DC",
+            "role": "state",
+            "behavior": "latch",
+            "reset": "~CALL & FB_2"
+          },
+          "RUN_1": {
+            "title": "Насос 1",
+            "expr": "CALL & OK_1 & (~NEXT_2 | ~OK_2) & ~FB_2",
+            "refs": [
+              "TASK"
+            ],
+            "domain": "DC24",
+            "supply": "AUX_DC",
+            "role": "command",
+            "target": "PUMP_1",
+            "strategy": "run"
+          },
+          "RUN_2": {
+            "title": "Насос 2",
+            "expr": "CALL & OK_2 & (NEXT_2 | ~OK_1) & ~FB_1",
+            "refs": [
+              "TASK"
+            ],
+            "domain": "DC24",
+            "supply": "AUX_DC",
+            "role": "command",
+            "target": "PUMP_2",
+            "strategy": "run"
+          }
+        },
+        "inputs": {
+          "AUX_DC": {
+            "title": "Питание управления",
+            "kind": "supply",
+            "domain": "DC24",
+            "source": "SEC_CTL",
+            "refs": [
+              "TASK"
+            ]
+          },
+          "CALL": {
+            "title": "Запрос",
+            "kind": "button",
+            "default": false,
+            "domain": "DRY",
+            "refs": [
+              "TASK"
+            ]
+          },
+          "OK_1": {
+            "title": "Исправен 1",
+            "kind": "button",
+            "default": false,
+            "domain": "DRY",
+            "refs": [
+              "TASK"
+            ]
+          },
+          "OK_2": {
+            "title": "Исправен 2",
+            "kind": "button",
+            "default": false,
+            "domain": "DRY",
+            "refs": [
+              "TASK"
+            ]
+          },
+          "FB_1": {
+            "title": "PUMP_1 · run",
+            "kind": "feedback",
+            "sensing": "PUMP_1",
+            "observe": "selected",
+            "group": "run",
+            "domain": "DRY",
+            "refs": [
+              "TASK"
+            ]
+          },
+          "FB_2": {
+            "title": "PUMP_2 · run",
+            "kind": "feedback",
+            "sensing": "PUMP_2",
+            "observe": "selected",
+            "group": "run",
+            "domain": "DRY",
+            "refs": [
+              "TASK"
+            ]
+          }
+        },
+        "properties": [],
+        "scenarios": [
+          {
+            "id": "SWAP",
+            "title": "Чередование и резерв",
+            "refs": [
+              "TASK"
+            ],
+            "steps": [
+              {
+                "t": 0,
+                "set": {
+                  "CALL": true,
+                  "OK_1": true,
+                  "OK_2": true
+                }
+              },
+              {
+                "t": 12,
+                "set": {
+                  "CALL": false
+                }
+              },
+              {
+                "t": 22,
+                "set": {
+                  "CALL": true
+                }
+              },
+              {
+                "t": 40,
+                "set": {
+                  "OK_2": false
+                }
+              },
+              {
+                "t": 60,
+                "set": {
+                  "OK_1": false
+                }
+              }
+            ],
+            "field": [
+              {
+                "t": 0,
+                "live": [
+                  "CONTROL_FEED",
+                  "LINE"
+                ]
+              }
+            ],
+            "expect": [
+              {
+                "t": 6,
+                "expr": "FB_1 & ~FB_2"
+              },
+              {
+                "t": 16,
+                "expr": "NEXT_2 & ~FB_1"
+              },
+              {
+                "t": 28,
+                "expr": "FB_2 & ~FB_1"
+              },
+              {
+                "t": 44,
+                "expr": "~FB_1 & ~FB_2"
+              },
+              {
+                "t": 50,
+                "expr": "FB_1 & ~FB_2"
+              },
+              {
+                "t": 64,
+                "expr": "~FB_1 & ~FB_2"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "settings": {
+      "synthesis": {
+        "goal": "width",
+        "budget": 256
+      }
+    }
+  }
+}

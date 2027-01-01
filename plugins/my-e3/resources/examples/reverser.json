@@ -1,0 +1,381 @@
+{
+  "title": "Реверсивный пускатель",
+  "requirements": [
+    {
+      "id": "TASK",
+      "text": "Вперёд и назад взаимоисключающие. Разомкнуть за 4 мс, выдержать 5 мс, включить за 6 мс. Проверить приваривание и конфликт кнопок."
+    }
+  ],
+  "compose": {
+    "modules": [
+      {
+        "id": "POWER",
+        "title": "Питание и исполнительные устройства",
+        "applies": [
+          "TASK"
+        ],
+        "duties": [
+          {
+            "id": "CONTROL_FEED",
+            "title": "Секция SEC_CTL",
+            "class": "entry",
+            "zone": "SEC_CTL",
+            "domain": "DC24",
+            "phase": "DC",
+            "poles": 2,
+            "amps": 16,
+            "curve": "DC",
+            "refs": [
+              "TASK"
+            ]
+          },
+          {
+            "id": "LINE",
+            "title": "Секция SEC_LINE",
+            "class": "entry",
+            "zone": "SEC_LINE",
+            "domain": "AC415",
+            "phase": "3L",
+            "poles": 4,
+            "amps": 32,
+            "curve": "C",
+            "refs": [
+              "TASK"
+            ]
+          },
+          {
+            "id": "MOTOR",
+            "title": "Двигатель",
+            "class": "controlled",
+            "operation": "reverse",
+            "zone": "SEC_LINE",
+            "domain": "AC415",
+            "phase": "3L",
+            "poles": 3,
+            "amps": 8,
+            "category_load": "AC3",
+            "refs": [
+              "TASK"
+            ],
+            "min_gap_ms": 5,
+            "max_make_ms": 8
+          }
+        ],
+        "resources": [
+          {
+            "id": "CONFIG",
+            "article": "EDU-CONFIG",
+            "title": "Учебный аппарат CONFIG",
+            "category": "mechanism",
+            "refs": [
+              "TASK"
+            ],
+            "source": "Учебное условие TASK. Проектная пригодность не подтверждена.",
+            "require": {
+              "operation": "reverse",
+              "domain": "AC415",
+              "control": "DC24",
+              "category_load": "AC3",
+              "mechanical": true,
+              "symbol": "g755_contactor_no"
+            },
+            "limits": {
+              "poles": 3,
+              "positions": 2,
+              "rated_amps": 12,
+              "coil_ma": 55,
+              "make_ms": 6,
+              "open_ms": 4,
+              "gap_ms": 5,
+              "width": 36,
+              "loss_w": 2.4
+            }
+          },
+          {
+            "id": "UNSAFE",
+            "article": "EDU-UNSAFE",
+            "title": "Учебный аппарат UNSAFE",
+            "category": "mechanism",
+            "refs": [
+              "TASK"
+            ],
+            "source": "Учебное условие TASK. Проектная пригодность не подтверждена.",
+            "require": {
+              "operation": "reverse",
+              "domain": "AC415",
+              "control": "DC24",
+              "category_load": "AC3",
+              "mechanical": false,
+              "symbol": "g755_contactor_no"
+            },
+            "limits": {
+              "poles": 3,
+              "positions": 2,
+              "rated_amps": 12,
+              "coil_ma": 55,
+              "make_ms": 6,
+              "open_ms": 4,
+              "gap_ms": 5,
+              "width": 22,
+              "loss_w": 2.4
+            }
+          },
+          {
+            "id": "SLOW",
+            "article": "EDU-SLOW",
+            "title": "Учебный аппарат SLOW",
+            "category": "mechanism",
+            "refs": [
+              "TASK"
+            ],
+            "source": "Учебное условие TASK. Проектная пригодность не подтверждена.",
+            "require": {
+              "operation": "reverse",
+              "domain": "AC415",
+              "control": "DC24",
+              "category_load": "AC3",
+              "mechanical": true,
+              "symbol": "g755_contactor_no"
+            },
+            "limits": {
+              "poles": 3,
+              "positions": 2,
+              "rated_amps": 12,
+              "coil_ma": 55,
+              "make_ms": 20,
+              "open_ms": 4,
+              "gap_ms": 5,
+              "width": 36,
+              "loss_w": 2.4
+            }
+          }
+        ]
+      },
+      {
+        "id": "CONTROL",
+        "title": "Управление и обратная связь",
+        "applies": [
+          "TASK"
+        ],
+        "logic": {
+          "GO_F": {
+            "title": "Вперёд",
+            "expr": "F & ~R",
+            "refs": [
+              "TASK"
+            ],
+            "domain": "DC24",
+            "supply": "AUX_DC",
+            "role": "command",
+            "target": "MOTOR",
+            "strategy": "forward"
+          },
+          "GO_R": {
+            "title": "Назад",
+            "expr": "R & ~F",
+            "refs": [
+              "TASK"
+            ],
+            "domain": "DC24",
+            "supply": "AUX_DC",
+            "role": "command",
+            "target": "MOTOR",
+            "strategy": "reverse"
+          }
+        },
+        "inputs": {
+          "AUX_DC": {
+            "title": "Питание управления",
+            "kind": "supply",
+            "domain": "DC24",
+            "source": "SEC_CTL",
+            "refs": [
+              "TASK"
+            ]
+          },
+          "F": {
+            "title": "Вперёд",
+            "kind": "button",
+            "default": false,
+            "domain": "DRY",
+            "refs": [
+              "TASK"
+            ]
+          },
+          "R": {
+            "title": "Назад",
+            "kind": "button",
+            "default": false,
+            "domain": "DRY",
+            "refs": [
+              "TASK"
+            ]
+          },
+          "ON_F": {
+            "title": "MOTOR · forward",
+            "kind": "feedback",
+            "sensing": "MOTOR",
+            "observe": "selected",
+            "group": "forward",
+            "domain": "DRY",
+            "refs": [
+              "TASK"
+            ]
+          },
+          "ON_R": {
+            "title": "MOTOR · reverse",
+            "kind": "feedback",
+            "sensing": "MOTOR",
+            "observe": "selected",
+            "group": "reverse",
+            "domain": "DRY",
+            "refs": [
+              "TASK"
+            ]
+          },
+          "POWERED": {
+            "title": "MOTOR · terminal_voltage",
+            "kind": "monitor",
+            "sensing": "MOTOR",
+            "observe": "terminal_voltage",
+            "domain": "DRY",
+            "refs": [
+              "TASK"
+            ]
+          }
+        },
+        "properties": [
+          {
+            "id": "EXCLUDE",
+            "title": "Запрет совместного пуска",
+            "refs": [
+              "TASK"
+            ],
+            "given": "GO_F",
+            "must": "~GO_R"
+          }
+        ],
+        "scenarios": [
+          {
+            "id": "REV",
+            "title": "Реверс с паузой",
+            "refs": [
+              "TASK"
+            ],
+            "steps": [
+              {
+                "t": 0,
+                "set": {
+                  "F": true
+                }
+              },
+              {
+                "t": 10,
+                "set": {
+                  "F": false,
+                  "R": true
+                }
+              },
+              {
+                "t": 30,
+                "set": {
+                  "F": true
+                }
+              }
+            ],
+            "field": [
+              {
+                "t": 0,
+                "live": [
+                  "CONTROL_FEED",
+                  "LINE"
+                ]
+              }
+            ],
+            "expect": [
+              {
+                "t": 6,
+                "expr": "ON_F & ~ON_R & POWERED"
+              },
+              {
+                "t": 14,
+                "expr": "~ON_F & ~ON_R & ~POWERED",
+                "until": 24
+              },
+              {
+                "t": 25,
+                "expr": "~ON_F & ON_R & POWERED"
+              },
+              {
+                "t": 30,
+                "expr": "~GO_R & ~GO_F"
+              },
+              {
+                "t": 34,
+                "expr": "~POWERED"
+              }
+            ]
+          },
+          {
+            "id": "WELD",
+            "title": "Залипание прямого хода",
+            "refs": [
+              "TASK"
+            ],
+            "steps": [
+              {
+                "t": 0,
+                "set": {
+                  "F": true
+                }
+              },
+              {
+                "t": 10,
+                "set": {
+                  "F": false,
+                  "R": true
+                }
+              }
+            ],
+            "field": [
+              {
+                "t": 0,
+                "live": [
+                  "CONTROL_FEED",
+                  "LINE"
+                ]
+              },
+              {
+                "t": 8,
+                "live": [
+                  "CONTROL_FEED",
+                  "LINE"
+                ],
+                "stuck_on": [
+                  "GO_F"
+                ]
+              }
+            ],
+            "expect": [
+              {
+                "t": 6,
+                "expr": "ON_F"
+              },
+              {
+                "t": 10,
+                "expr": "~ON_R & ON_F",
+                "until": 36
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "settings": {
+      "synthesis": {
+        "goal": "width",
+        "budget": 256
+      }
+    }
+  }
+}

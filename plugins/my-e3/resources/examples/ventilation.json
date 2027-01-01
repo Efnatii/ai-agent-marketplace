@@ -1,0 +1,275 @@
+{
+  "title": "Вентиляция",
+  "requirements": [
+    {
+      "id": "TASK",
+      "text": "Пуск при температуре выше 30 °C. При снижении до 27 °C отключить. Блокировка приоритета имеет преимущество. Проверить потерю питания привода."
+    }
+  ],
+  "compose": {
+    "modules": [
+      {
+        "id": "POWER",
+        "title": "Питание и исполнительные устройства",
+        "applies": [
+          "TASK"
+        ],
+        "duties": [
+          {
+            "id": "CONTROL_FEED",
+            "title": "Секция SEC_CTL",
+            "class": "entry",
+            "zone": "SEC_CTL",
+            "domain": "DC24",
+            "phase": "DC",
+            "poles": 2,
+            "amps": 16,
+            "curve": "DC",
+            "refs": [
+              "TASK"
+            ]
+          },
+          {
+            "id": "LINE",
+            "title": "Секция SEC_LINE",
+            "class": "entry",
+            "zone": "SEC_LINE",
+            "domain": "AC415",
+            "phase": "3L",
+            "poles": 4,
+            "amps": 32,
+            "curve": "C",
+            "refs": [
+              "TASK"
+            ]
+          },
+          {
+            "id": "FAN",
+            "title": "Привод вентилятора",
+            "class": "controlled",
+            "operation": "switch",
+            "zone": "SEC_LINE",
+            "domain": "AC415",
+            "phase": "3L",
+            "poles": 3,
+            "amps": 8,
+            "category_load": "AC3",
+            "refs": [
+              "TASK"
+            ]
+          }
+        ],
+        "resources": [
+          {
+            "id": "CONFIG",
+            "article": "EDU-CONFIG",
+            "title": "Учебный аппарат CONFIG",
+            "category": "mechanism",
+            "refs": [
+              "TASK"
+            ],
+            "source": "Учебное условие TASK. Проектная пригодность не подтверждена.",
+            "require": {
+              "operation": "switch",
+              "domain": "AC415",
+              "control": "DC24",
+              "category_load": "AC3",
+              "mechanical": false,
+              "symbol": "g755_contactor_no"
+            },
+            "limits": {
+              "poles": 3,
+              "positions": 1,
+              "rated_amps": 12,
+              "coil_ma": 55,
+              "make_ms": 6,
+              "open_ms": 4,
+              "gap_ms": 0,
+              "width": 36,
+              "loss_w": 2.4
+            }
+          }
+        ]
+      },
+      {
+        "id": "CONTROL",
+        "title": "Управление и обратная связь",
+        "applies": [
+          "TASK"
+        ],
+        "logic": {
+          "RUN": {
+            "title": "Пуск",
+            "expr": "HOT & ~BLOCK",
+            "refs": [
+              "TASK"
+            ],
+            "domain": "DC24",
+            "supply": "AUX_DC",
+            "role": "command",
+            "target": "FAN",
+            "strategy": "run"
+          }
+        },
+        "inputs": {
+          "AUX_DC": {
+            "title": "Питание управления",
+            "kind": "supply",
+            "domain": "DC24",
+            "source": "SEC_CTL",
+            "refs": [
+              "TASK"
+            ]
+          },
+          "HOT": {
+            "title": "Температура",
+            "kind": "analog",
+            "unit": "°C",
+            "direction": "above",
+            "threshold": 30,
+            "hysteresis": 3,
+            "on_invalid": false,
+            "refs": [
+              "TASK"
+            ]
+          },
+          "BLOCK": {
+            "title": "Запрет",
+            "kind": "button",
+            "default": false,
+            "domain": "DRY",
+            "refs": [
+              "TASK"
+            ]
+          },
+          "P_FAN": {
+            "title": "FAN · terminal_voltage",
+            "kind": "monitor",
+            "sensing": "FAN",
+            "observe": "terminal_voltage",
+            "domain": "DRY",
+            "refs": [
+              "TASK"
+            ]
+          }
+        },
+        "properties": [],
+        "scenarios": [
+          {
+            "id": "BAND",
+            "title": "Порог и гистерезис",
+            "refs": [
+              "TASK"
+            ],
+            "steps": [
+              {
+                "t": 0,
+                "set": {
+                  "HOT": {
+                    "unit": "°C",
+                    "value": 29
+                  }
+                }
+              },
+              {
+                "t": 10,
+                "set": {
+                  "HOT": {
+                    "unit": "°C",
+                    "value": 31
+                  }
+                }
+              },
+              {
+                "t": 20,
+                "set": {
+                  "HOT": {
+                    "unit": "°C",
+                    "value": 28
+                  }
+                }
+              },
+              {
+                "t": 30,
+                "set": {
+                  "HOT": {
+                    "unit": "°C",
+                    "value": 26
+                  }
+                }
+              },
+              {
+                "t": 40,
+                "set": {
+                  "HOT": {
+                    "unit": "°C",
+                    "value": 34
+                  },
+                  "BLOCK": true
+                }
+              },
+              {
+                "t": 50,
+                "set": {
+                  "BLOCK": false
+                }
+              }
+            ],
+            "field": [
+              {
+                "t": 0,
+                "live": [
+                  "CONTROL_FEED",
+                  "LINE"
+                ]
+              },
+              {
+                "t": 60,
+                "live": [
+                  "CONTROL_FEED"
+                ]
+              }
+            ],
+            "expect": [
+              {
+                "t": 0,
+                "expr": "~RUN"
+              },
+              {
+                "t": 10,
+                "expr": "RUN & ~P_FAN"
+              },
+              {
+                "t": 16,
+                "expr": "P_FAN",
+                "until": 29
+              },
+              {
+                "t": 34,
+                "expr": "~P_FAN"
+              },
+              {
+                "t": 41,
+                "expr": "~RUN"
+              },
+              {
+                "t": 56,
+                "expr": "P_FAN"
+              },
+              {
+                "t": 60,
+                "expr": "RUN & ~P_FAN"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "settings": {
+      "synthesis": {
+        "goal": "width",
+        "budget": 256
+      }
+    }
+  }
+}

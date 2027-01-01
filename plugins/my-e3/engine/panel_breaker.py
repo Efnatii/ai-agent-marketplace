@@ -39,6 +39,14 @@ def signature(card):
     return card['require']['kind']+' '+', '.join(k+'='+str(v) for k,v in sorted(card['limits'].items()))
 
 
+def timing_label(settings):
+    """Print only values used by the curve. The duty may carry a historic label."""
+    if 'tr_s' not in settings:return None
+    def f(n):
+        return format(settings[n],'.12g').replace('.',',')
+    return (f"tr {f('tr_s')} с · Isd {f('isd_a')} А · tsd {f('tsd_s')} с · Ii {f('ii_a')} А")
+
+
 def match(d,card,residual):
     for v,kind in [(card,'breaker_setting'),(residual,'residual_switch')]:
         if kind=='residual_switch' and v is None:continue

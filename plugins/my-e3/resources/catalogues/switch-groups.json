@@ -1,0 +1,290 @@
+{
+  "version": 1,
+  "scope": "Кандидаты для аппаратов с зеркальными контактами. Ток AC-1 используется только при отборе. Применимость к фактической нагрузке проверяется отдельно.",
+  "cards": [
+    {
+      "manufacturer": "Eaton",
+      "article": "106371",
+      "model": "DILM17-22(RDC24)",
+      "interlock": {
+        "article": "281197",
+        "model": "DILM32-XMV",
+        "distance_mm": 0,
+        "mounts": ["horizontal", "vertical"],
+        "url": "https://ecat.eaton.com/flip-cat/MOTCONT1_EN/blaetterkatalog/pdf/complete.pdf#page=74"
+      },
+      "coil": 24,
+      "begin_w": 12,
+      "hold_w": 0.9,
+      "make_ms": 47,
+      "open_ms": 30,
+      "arc_ms": 10,
+      "rated_ac1_a": 40,
+      "rating_v": [
+        380,
+        400,
+        415
+      ],
+      "mm": [
+        45,
+        85,
+        138
+      ],
+      "kg": 0.603,
+      "nominal_poles": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "3",
+          "4"
+        ],
+        [
+          "5",
+          "6"
+        ]
+      ],
+      "no": [
+        [
+          "13",
+          "14"
+        ],
+        [
+          "43",
+          "44"
+        ]
+      ],
+      "mirror": [
+        [
+          "21",
+          "22"
+        ],
+        [
+          "31",
+          "32"
+        ]
+      ],
+      "urls": [
+        "https://www.eaton.com/gb/en-gb/skuPage.106371.html",
+        "https://www.eaton.com/content/dam/eaton/products/industrialcontrols-drives-automation-sensors/marketing-assets/eaton-switching-and-protecting-motors-product-range-catalog-ca034001en-en-us.pdf#page=39",
+        "https://ecat.eaton.com/flip-cat/MOTCONT1_EN/blaetterkatalog/pdf/complete.pdf#page=39"
+      ],
+      "sheet": "Eaton CA034001EN, PDF 39. DILM17-22(RDC24), 106371",
+      "digest": "d604c4789678a690d5c7bfb3a79a6ea4298bb6593a39cd25d2d222669ba14cb5"
+    },
+    {
+      "manufacturer": "Eaton",
+      "article": "277050+276425",
+      "model": "DILM17-01(RDC24) + DILA-XHI13",
+      "interlock": {
+        "article": "281197",
+        "model": "DILM32-XMV",
+        "distance_mm": 0,
+        "mounts": [
+          "horizontal",
+          "vertical"
+        ],
+        "url": "https://ecat.eaton.com/flip-cat/MOTCONT1_EN/blaetterkatalog/pdf/complete.pdf#page=74"
+      },
+      "coil": 24,
+      "begin_w": 12,
+      "hold_w": 0.9,
+      "make_ms": 47,
+      "open_ms": 30,
+      "arc_ms": 10,
+      "rated_ac1_a": 40,
+      "rating_v": [
+        380,
+        400,
+        415
+      ],
+      "mm": [
+        45,
+        85,
+        142
+      ],
+      "kg": 0.582,
+      "nominal_poles": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "3",
+          "4"
+        ],
+        [
+          "5",
+          "6"
+        ]
+      ],
+      "no": [
+        [
+          "53",
+          "54"
+        ]
+      ],
+      "mirror": [
+        [
+          "21",
+          "22"
+        ],
+        [
+          "61",
+          "62"
+        ],
+        [
+          "71",
+          "72"
+        ],
+        [
+          "81",
+          "82"
+        ]
+      ],
+      "urls": [
+        "https://www.eaton.com/gb/en-gb/skuPage.277050.html",
+        "https://www.eaton.com/gb/en-gb/skuPage.276425.html",
+        "https://www.eaton.com/content/dam/eaton/products/industrialcontrols-drives-automation-sensors/marketing-assets/eaton-switching-and-protecting-motors-product-range-catalog-ca034001en-en-us.pdf#page=52"
+      ],
+      "sheet": "Eaton CA034001EN, PDF 32–33, 52, 74, 128. Check the assembled device and auxiliary circuits.",
+      "digest": "d604c4789678a690d5c7bfb3a79a6ea4298bb6593a39cd25d2d222669ba14cb5",
+      "components": [
+        {
+          "article": "277050",
+          "nc": [
+            [
+              "21",
+              "22"
+            ]
+          ]
+        },
+        {
+          "article": "276425",
+          "nc": [
+            [
+              "61",
+              "62"
+            ],
+            [
+              "71",
+              "72"
+            ],
+            [
+              "81",
+              "82"
+            ]
+          ],
+          "no": [
+            [
+              "53",
+              "54"
+            ]
+          ]
+        }
+      ],
+      "mm_basis": "Envelope only. Depth uses the sum of body and front block, excluding bend space.",
+      "time_basis": "Recommended at nominal coil voltage. Limits with add-on and interlock pending."
+    },
+    {
+      "manufacturer": "Schneider Electric",
+      "article": "LC1D18BD",
+      "model": "LC1D18BD",
+      "coil": 24,
+      "begin_w": 5.4,
+      "hold_w": 5.4,
+      "make_ms": 72.45,
+      "open_ms": 24,
+      "arc_ms": null,
+      "rated_ac1_a": 32,
+      "rating_v": [
+        440
+      ],
+      "mm": [
+        45,
+        77,
+        95
+      ],
+      "kg": null,
+      "nominal_poles": [
+        [
+          "1/L1",
+          "2/T1"
+        ],
+        [
+          "3/L2",
+          "4/T2"
+        ],
+        [
+          "5/L3",
+          "6/T3"
+        ]
+      ],
+      "no": [
+        [
+          "13",
+          "14"
+        ]
+      ],
+      "mirror": [
+        [
+          "21",
+          "22"
+        ]
+      ],
+      "urls": [
+        "https://download.se.com/files?p_Doc_Ref=LC1D18BD_DATASHEET_WW_en-WW&p_File_Name=LC1D18BD_DATASHEET_WW_en-WW.pdf&p_enDocType=Product+Data+Sheet#page=2",
+        "https://www.se.com/ie/en/faqs/FA142116/"
+      ],
+      "sheet": "LC1D18BD. 63 мс ±15 %, 20 мс ±20 %. Встроенные группы"
+    },
+    {
+      "manufacturer": "Schneider Electric",
+      "article": "LP1K1201BD3",
+      "model": "LP1K1201BD3",
+      "coil": 24,
+      "begin_w": 3,
+      "hold_w": 3,
+      "make_ms": 40,
+      "open_ms": 10,
+      "arc_ms": null,
+      "rated_ac1_a": 20,
+      "rating_v": [
+        690
+      ],
+      "mm": [
+        45,
+        58,
+        57
+      ],
+      "kg": 0.225,
+      "nominal_poles": [
+        [
+          "1/L1",
+          "2/T1"
+        ],
+        [
+          "3/L2",
+          "4/T2"
+        ],
+        [
+          "5/L3",
+          "6/T3"
+        ]
+      ],
+      "no": [],
+      "mirror": [
+        [
+          "21",
+          "22"
+        ]
+      ],
+      "urls": [
+        "https://download.se.com/files?p_Doc_Ref=LP1K1201BD3_DATASHEET_WW_en-WW&p_File_Name=LP1K1201BD3_DATASHEET_WW_en-WW.pdf&p_enDocType=Product+Data+Sheet#page=2",
+        "https://www.se.com/ie/en/faqs/FA142116/"
+      ],
+      "sheet": "LP1K1201BD3. Встроенные группы"
+    }
+  ]
+}

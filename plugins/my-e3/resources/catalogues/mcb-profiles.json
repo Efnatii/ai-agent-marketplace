@@ -1,0 +1,255 @@
+{
+  "version": 1,
+  "families": [
+    {
+      "name": "ABB S200P",
+      "frequency_hz": 50,
+      "marks": [
+        "IEC/EN 60898-1"
+      ],
+      "sources": [
+        {
+          "url": "https://library.e.abb.com/public/ad041251a2184e269ae2a8f0fd429f30/A_ELSB_Cat_2020_01_MCBs_LR.pdf",
+          "pages": [
+            65,
+            67,
+            68
+          ],
+          "sha256": "de82b8aab6983d80fb8545adb521f739b55285da55013f7039051652fb8441f7"
+        },
+        {
+          "url": "https://library.e.abb.com/public/c874b174d67c4892b7d28f5b94aa48b9/B_ELSB_Cat_2022_01_MCBs.pdf",
+          "pages": [
+            4
+          ],
+          "sha256": "9ab35814537eae173449c389c208a4628351fd3dd876fb094d063945014c858e"
+        }
+      ],
+      "bands": {
+        "60898-1": {
+          "B": [
+            3,
+            5
+          ],
+          "C": [
+            5,
+            10
+          ]
+        }
+      },
+      "limit_ms": 100,
+      "reference_c": 30,
+      "products": [
+        [
+          "2CDS282001R0065",
+          2,
+          "B",
+          6
+        ],
+        [
+          "2CDS282001R0024",
+          2,
+          "C",
+          2
+        ],
+        [
+          "2CDS282001R0064",
+          2,
+          "C",
+          6
+        ],
+        [
+          "2CDS282001R0104",
+          2,
+          "C",
+          10
+        ],
+        [
+          "2CDS282001R0164",
+          2,
+          "C",
+          16
+        ],
+        [
+          "2CDS282001R0204",
+          2,
+          "C",
+          20
+        ],
+        [
+          "2CDS283001R0024",
+          3,
+          "C",
+          2
+        ]
+      ],
+      "platform": "S200"
+    },
+    {
+      "name": "Schneider Electric Acti9 iC60H",
+      "frequency_hz": 50,
+      "marks": [
+        "IEC/EN 60898-1",
+        "IEC/EN 60947-2"
+      ],
+      "sources": [
+        {
+          "url": "https://download.se.com/files?p_Doc_Ref=Acti9_Catalogue_2017&p_File_Ext=.pdf",
+          "pages": [
+            5,
+            10,
+            11
+          ],
+          "sha256": "5f1748cd9544cb264d4ae543837ca5a231b6542f0cd29931929a768e1f7bd7c0"
+        }
+      ],
+      "bands": {
+        "60898-1": {
+          "B": [
+            3,
+            5
+          ],
+          "C": [
+            5,
+            10
+          ],
+          "D": [
+            10,
+            14
+          ]
+        },
+        "60947-2": {
+          "B": [
+            3.2,
+            4.8
+          ],
+          "C": [
+            6.4,
+            9.6
+          ],
+          "D": [
+            9.6,
+            14.4
+          ]
+        }
+      },
+      "products": [
+        [
+          "A9F83201",
+          2,
+          "B",
+          1
+        ],
+        [
+          "A9F83202",
+          2,
+          "B",
+          2
+        ],
+        [
+          "A9F83204",
+          2,
+          "B",
+          4
+        ],
+        [
+          "A9F83213",
+          2,
+          "B",
+          13
+        ],
+        [
+          "A9F84206",
+          2,
+          "C",
+          6
+        ],
+        [
+          "A9F84240",
+          2,
+          "C",
+          40
+        ],
+        [
+          "A9F85263",
+          2,
+          "D",
+          63
+        ],
+        [
+          "A9F84263",
+          2,
+          "C",
+          63
+        ],
+        [
+          "A9F83263",
+          2,
+          "B",
+          63
+        ],
+        [
+          "A9F83240",
+          2,
+          "B",
+          40
+        ],
+        [
+          "A9F85240",
+          2,
+          "D",
+          40
+        ]
+      ],
+      "platform": "Acti9",
+      "ratings": [
+        220,
+        240
+      ]
+    },
+    {
+      "name": "Schneider Electric Acti9 iC60L",
+      "platform": "Acti9",
+      "ratings": [
+        220,
+        240
+      ],
+      "frequency_hz": 50,
+      "marks": [
+        "IEC/EN 60947-2"
+      ],
+      "sources": [
+        {
+          "url": "https://download.se.com/files?p_Doc_Ref=Acti9_Catalogue_2017&p_File_Ext=.pdf",
+          "pages": [
+            5,
+            12
+          ],
+          "sha256": "5f1748cd9544cb264d4ae543837ca5a231b6542f0cd29931929a768e1f7bd7c0"
+        }
+      ],
+      "bands": {
+        "60947-2": {
+          "Z": [
+            2.4,
+            3.6
+          ]
+        }
+      },
+      "products": [
+        [
+          "A9F92240",
+          2,
+          "Z",
+          40
+        ],
+        [
+          "A9F92263",
+          2,
+          "Z",
+          63
+        ]
+      ]
+    }
+  ]
+}

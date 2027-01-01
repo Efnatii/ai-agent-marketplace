@@ -36,6 +36,7 @@ def plan(model,results):
     for index,row in enumerate(results['joins']):
         if row['status'] not in ('candidate','history') or not row['local_influence']:continue
         if row.get('coherent',{}).get('result')=='unsat':continue
+        if row.get('induction_barrier'):continue
         waiting[row['source']].append((index,row['sink']))
     formulas={}
     for items in waiting.values():
@@ -133,6 +134,16 @@ def run_probes(model,results):
     incoming,_=_sources(model)
     links=results['joins']
     context=results['interface_summary']
+    from .panel_exclusion import analyse
+    audit=results['exclusion_check']=analyse(model,results)
+    blocked={(q['source'],q['sink']):q for q in audit['blocked']}
+    for row in links:
+        key=row['source'],row['sink']
+        if key in blocked:row['induction_barrier']=blocked[key]
+    context['invariants']=dict(examined=audit['pair_count'],verified=sum(bool(q['valid'])for q in audit['certificates']),
+        dynamic=sum(q['inductive']and q['valid']for q in audit['certificates']),
+        failed=len(audit['failed']),observations=audit['observations'],blocked=len(blocked),
+        avoided=sum(q['initial']=='candidate'for q in audit['blocked']),approval=False)
     cap=model['settings'].get('interventions',min(32,model['settings']['budget']))
     pool=plan(model,results) if cap else {}
     # Optimize what the next experiment could add, do not spend the budget by
@@ -171,9 +182,27 @@ def run_probes(model,results):
             link['prior_status']=link['status']
             link['status']='temporal' if link['requires_history'] else 'controlled'
             link['demonstrated']=True
-    context.update(interventions=len(tests),controlled=sum('intervention'in row for row in links),
+    from .panel_histories import compare as compare_histories
+    history_pairs=compare_histories(model,results)
+    from .panel_reach import reach
+    reach_budget=model['settings'].get('synthesis',{}).get('reach_budget',0)
+    reach(model,results,config,reach_budget)
+    remaining=max(0,reach_budget-len(results.get('stimulus_tests',())))
+    if remaining>=2:
+        from .panel_pairsearch import probe
+        probe(model,results,config,remaining//2)
+    remaining=max(0,remaining-2*len(results.get('paired_stimuli',())))
+    if remaining:
+        from .panel_omission import evaluate
+        experiment=evaluate(model,results,config,remaining)
+        results['missed_requests']=experiment['trials']
+        context['missed_requests']={k:v for k,v in experiment.items()if k!='trials'}
+        context['missed_requests']['attempts']=len(experiment['trials'])
+    context.update(history_pairs=history_pairs,interventions=len(tests),controlled=sum('intervention'in row for row in links),
         demonstrated=sum(row['demonstrated']for row in links),
-        intervention_mismatches=sum(not q['comparable']for q in tests),intervention_budget=cap,
+        intervention_mismatches=sum(not q['comparable']for q in tests)+context.get('activation',{}).get('mismatches',0)
+                                +len(audit['failed'])+context.get('missed_requests',{}).get('mismatches',0)
+                                +context.get('conditioned',{}).get('mismatches',0),intervention_budget=cap,
         classes=dict(sorted(Counter(x['status']for x in links).items())),
         critical=dict(sorted(Counter(x['status']for x in links if x['critical']).items())))
     results['interventions']=tests

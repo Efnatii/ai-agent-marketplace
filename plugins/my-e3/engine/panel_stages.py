@@ -12,17 +12,36 @@ def uses(rule):
     return out
 
 
-def insert(module, target, known, mod, stages):
+def insert(module, target, known, mod, stages, original=None, prior=None):
     pending=uses(mod) & set(stages)
     required=set()
+    attrs={k:target[k]for k in ('domain','supply','critical')if k in target}
+    by_label={}
     for label, spec in stages.items():
         sig(label)
         ensure(label not in known,'Имя промежуточного условия уже используется '+label)
-        fields(spec,('title','expr'),('behavior','delay_ms','reset'))
+        fields(spec,('title','expr'),('behavior','delay_ms','reset','timing_like'))
         behavior=spec.get('behavior','comb')
         ensure(behavior in ('comb','ton','tof','qualify','hold'),'Задайте условие, удержание или проверку длительности')
+        inherited=by_label[label]=dict(attrs)
+        if 'timing_like' in spec:
+            # At a passive merge, a second timer may reuse the declared
+            # domain of one *existing* branch. No source, contact, timer
+            # mode or interlock of the original circuit is writable here.
+            key=spec['timing_like']
+            ensure(isinstance(key,str) and original and prior and key in prior
+                   and key in module.get('logic',{}) and key in uses(original)
+                   and key in uses(mod) and original.get('domain')=='DRY'
+                   and not original.get('supply') and behavior in ('ton','tof'),
+                   'Требуется исходная ветвь времени этого пассивного узла')
+            peer=prior[key]
+            ensure(peer.get('behavior')==behavior and peer.get('supply') and peer['domain']!='DRY'
+                   and set(peer['refs']).issubset(original['refs']),
+                   'Недопустимый источник или назначение выдержки')
+            inherited.update(domain=peer['domain'],supply=peer['supply'],
+                critical=bool(peer.get('critical') or target.get('critical')))
         if behavior!='comb':
-            ensure(target.get('supply') and target['domain']!='DRY','Для выдержки нужен определённый источник питания')
+            ensure(inherited.get('supply') and inherited['domain']!='DRY','Для выдержки нужен определённый источник питания')
         if behavior in ('qualify','hold'):
             ensure(spec.get('reset'),'Для удержания требуется явная отмена')
         else:
@@ -34,8 +53,8 @@ def insert(module, target, known, mod, stages):
         pending.update((uses(stages[label]) & set(stages))-required)
     ensure(required==set(stages),'Неиспользуемые промежуточные условия '+', '.join(sorted(set(stages)-required)))
     for label,spec in stages.items():
-        attrs={k:target[k]for k in ('domain','supply','critical')if k in target}
-        module['logic'][label]=dict({'behavior':'comb'},**spec,**attrs,role='permit',refs=list(target['refs']))
+        rule={k:v for k,v in spec.items() if k!='timing_like'}
+        module['logic'][label]=dict({'behavior':'comb'},**rule,**by_label[label],role='permit',refs=list(target['refs']))
         known.add(label)
 
 
@@ -93,7 +112,8 @@ def assess(item,base,spec,change):
     from .panel_sequence import Runtime,val
     from .panel_events import prepare
     from .panel_rules import join
-    model=join(item)
+    from .panel_regime import project
+    model=project(item,join(item))
     affected={n.split('.',1)[1] for n in change['changed']+change['dependent'] if n.startswith('logic.')}
     touched=set(spec['logic'])
     aux={s for rule in spec['logic'].values() for s in rule.get('stages',{})}

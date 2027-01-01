@@ -1,0 +1,40 @@
+.spDrawing {--sp-nom:var(--accent);--sp-dc:var(--safe)}
+.spDrawing rect {vector-effect:non-scaling-stroke;stroke-width:.85px;shape-rendering:geometricPrecision}
+.spDrawing [data-a] {cursor:pointer}
+.spDrawing rect[data-a]:hover,.spDrawing g[data-a]:focus-visible text {stroke:var(--hot);stroke-width:1.6px;fill-opacity:.66}
+.spDrawing .spName {fill:var(--ink);font-weight:600}
+.spDrawing .spSize {font-family:var(--mono);fill:var(--muted)}
+.spDrawing .spFaceBox {stroke:var(--ink);fill:var(--surface);fill-opacity:.70}
+.spDrawing .spRail,.spDrawing .spFixed {stroke:var(--snap);fill:var(--edge);fill-opacity:.42}
+.spDrawing .spGround {stroke:var(--snap);stroke-width:.62px;fill:var(--edge);fill-opacity:.18;stroke-opacity:.64}
+.spDrawing .spTooWide {stroke:var(--danger);stroke-width:1.4px;fill:var(--fail)}
+.spDrawing .spNewSeat {stroke:var(--safe);stroke-width:1.2px;fill:var(--pass)}
+.spDrawing .spExistingSeat {stroke:var(--muted);fill:var(--surface)}
+.spDrawing .spKeep {stroke:var(--safe);stroke-dasharray:6 3;fill:none}
+.spDrawing .spTag {fill:var(--ink);font-family:var(--mono);font-weight:600;text-anchor:middle;pointer-events:none}
+.spDrawing .spTag.spShort {fill:var(--danger)}
+.spDrawing .spProbe {stroke:var(--hot);stroke-dasharray:4 2;fill:var(--warn);fill-opacity:.55;stroke-width:1.6px}
+.spDrawing .spRail {stroke-dasharray:5 1;stroke-width:.55px}
+.spDrawing .spDuct {stroke:var(--muted);fill:var(--edge);fill-opacity:.82}
+.spDrawing .spDuct.spAdded {stroke-dasharray:5 2;stroke:var(--hot);fill:var(--warn)}
+.spDrawing .spDuct.used {stroke:var(--safe);fill:var(--pass)}
+.spDrawing .spDuct.mixed,.spDrawing .spMove {fill:var(--warn);stroke:var(--hot)}
+.spDrawing .spDuct.over {fill:var(--fail);stroke:var(--danger);stroke-width:1.4px}
+.spDrawing .spDuct.empty {fill:var(--edge);stroke:var(--snap)}
+.spDrawing .spDuct.trace {fill:var(--soft);stroke:var(--accent);stroke-width:2.5px}
+.spDrawing .spCandidateBox {stroke:var(--hot);fill:var(--warn);stroke-width:1.4px}
+.spDrawing .spApproach {stroke:var(--hot);stroke-width:2px;vector-effect:non-scaling-stroke;fill:none}
+.spDrawing .spLead {fill:var(--warn);stroke:var(--hot);stroke-width:2px;vector-effect:non-scaling-stroke}
+.spDrawing .spDuct.dim {fill:var(--edge);stroke:var(--muted);opacity:.35}
+.spDrawing .spFill {fill:var(--ink);font-family:var(--mono);font-weight:600;pointer-events:none}
+.spDrawing .spBody {stroke:var(--muted);fill:var(--head);stroke-width:.72px}
+.spDrawing .spBody.ac {stroke:var(--sp-nom);fill:var(--soft)}
+.spDrawing .spBody.dc {stroke:var(--sp-dc);fill:var(--pass)}
+.spDrawing .spGhost,.spDrawing .spFade {stroke:var(--muted);opacity:.25;stroke-width:.6px;fill:var(--edge);pointer-events:none}
+.spDrawing .spHit {stroke:var(--accent);stroke-width:2.1px;fill:var(--soft)}
+.spMissing {white-space:normal;font-size:12px}
+#legend .spUsedKey,#legend .spDcKey {background:var(--safe)}
+#legend .spMixKey,#legend .spAddKey {background:var(--hot)}
+#legend .spOldKey {background:var(--muted)}
+#legend .spOverKey {background:var(--danger)}
+#legend .spTraceKey,#legend .spAcKey {background:var(--accent)}

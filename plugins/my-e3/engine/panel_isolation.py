@@ -232,8 +232,9 @@ def count_sections(q,data):
 
 
 def analyse(m,b):
-    sections=dict(feeder_cuts=output_cuts(m,b),pe_routes=protective(m,b),isolated_outputs=separate(m,b),
-                  inlet_paths=incoming(m,b))
+    sections=dict(pe_routes=protective(m,b))
+    if not m.get('operating_scope'):
+        sections.update(feeder_cuts=output_cuts(m,b),isolated_outputs=separate(m,b),inlet_paths=incoming(m,b))
     count={key:dict(views=len(rows),services=len(set(x['service']for x in rows)),
                      failed=sum(x['passed']is False for x in rows),unknown=sum(x['passed']is None for x in rows))
            for key,rows in sections.items()}

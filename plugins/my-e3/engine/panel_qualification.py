@@ -37,7 +37,8 @@ def measurement(name,parent,impact,signal,build_id,result,owner,evidence,checksu
                  evidence=evidence,note=note,time=now())
     receipt['id']=digest(receipt)
     log.append(receipt)
-    return write(name,parent,item,note,witness=receipt['id'],approved=False)
+    from .panel_authority import OWNER
+    return write(name,parent,item,note,authority=OWNER,witness=receipt['id'],approved=False)
 
 
 def proof_status(b, *, reread=False):

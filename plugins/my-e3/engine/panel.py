@@ -6,12 +6,14 @@ from copy import deepcopy
 from . import storage as st, VERSION
 from .common import digest,ensure,fields,integer,string,canonical,loads,ROOT,pathof,stem,home,now
 PROFILE='mixed-panel/1'
-def read(name,revision=None):
+def read(name,revision=None,*,current_reason=None):
     with st.opened(name) as db:
         st.integrity(db)
         row=st.revision(db,revision)
+        if current_reason:
+            ensure(row['id']==st.latest(db),current_reason)
         tag=st.meta(db)
-    return row,{k:v for k,v in dict(name=tag['title'],revision=row['id'],fingerprint=row['fingerprint'],uid=tag['uid']).items()}
+    return row,dict(name=tag['title'],revision=row['id'],fingerprint=row['fingerprint'],uid=tag['uid'])
 def handles(name):
     if not pathof(name).exists():return False
     with st.opened(name) as db:
@@ -96,17 +98,19 @@ def drift(it):
         except (OSError,ValueError,RuntimeError) as e:
             obs.append(dict(project=t['name'],status='unavailable',reason=str(e)[:150]))
     return obs
-def state(name,rev=None):
-    row,t=read(name,rev)
+def state(name,rev=None,*,current_reason=None):
+    # Compare against the head inside this exact transaction. A second full
+    # read does not protect a subsequent commit. Every writer still checks
+    # the current revision again at the actual transaction boundary.
+    row,t=read(name,rev,current_reason=current_reason)
     it=row['intent']
     ensure(it.get('profile')==PROFILE,'Проект не относится к профилю panel')
     dif=drift(it)
     return row,t,it,dif,digest([t,dif])
 def propose(name,parent,note,impact,logic=None,settings=None,parents=None,sensors=None,design=None,preview=False,target=None):
     from .panel_rules import validate,policy
-    _,_,it,dif,expected=state(name,parent)
-    check=read(name)[1]
-    ensure(parent==check['revision'] and impact==expected,'Перечитайте актуальное влияние')
+    _,_,it,dif,expected=state(name,parent,current_reason='Перечитайте актуальное влияние')
+    ensure(impact==expected,'Перечитайте актуальное влияние')
     string(note,1400)
     if it.get('embedded'):
         from .panel_project import record_impact,revise_logic,write
@@ -203,19 +207,46 @@ def inspect(name,rev=None,section='overview',offset=0,limit=20):
     elif section=='requirements':
         q=it if it['kind']=='registry'else it.get('registry')
         if not q:q=read(it['register']['name'],it['register']['revision'])[0]['intent']
-        records=q['records']+q['criteria']
+        from .panel_regime import extra
+        records=q['records']+q['criteria']+extra(it)
         d.update(total=len(records),items=records[offset:offset+min(200,limit)])
     elif section=='logic':
         a=it.get('modules',[it.get('module',{})]);d.update(total=len(a),items=a[offset:offset+limit])
     else:raise ValueError('Раздел доступен у компактного проекта')
     return d
-def engine_hash():
+# Only these files implement post-synthesis placement and channel studies.
+# Unknown additions always invalidate the electrical calculation.
+LAYOUT_SOURCES=frozenset(('panel_space.py','panel_grid.py','panel_rows.py','panel_trunks.py',
+    'panel_swing.py','panel_route.py','panel_locality.py','panel_wireway.py',
+    'panel_spines.py','panel_segregation.py','panel_passage.py','panel_joint_routes.py',
+    'panel_access.py','panel_seats.py','panel_harness.py','panel_space_review.py',
+    'envelopes.json','wireways.json'))
+
+
+def refresh_catalogues():
+    """A long-lived preview must not supply last session's data to a fresh solve."""
+    from . import (panel_grading,panel_ingress,panel_group_contacts,panel_supervised,
+                   panel_mcb,panel_technology,panel_wireway)
+    for func in (panel_grading.profiles,panel_ingress.choices,panel_group_contacts.choices,
+                 panel_supervised.devices,panel_mcb.catalogue,panel_technology.devices,panel_wireway.catalogue):
+        func.cache_clear()
+
+
+def engine_hash(*,geometry=True):
     from .build import engine_info
     # Rendering a signed build is read-only. A palette or toolbar change
     # cannot alter the calculation and should not invalidate its witnesses.
     code=sorted(p for p in (ROOT/'engine').glob('panel*.py') if p.name!='panel_view.py')
-    code.extend([ROOT/'engine'/'atlas.py',ROOT/'resources'/'index.json'])
-    return digest([engine_info(),[(p.name,sha256(p.read_bytes().replace(b'\r\n',b'\n')).hexdigest())for p in code]])
+    code.extend(sorted((ROOT/'engine'/'profiles').rglob('*.py')))
+    code.append(ROOT/'engine'/'atlas.py')
+    # The public atlas has a fixed three-file contract. The independent
+    # solver catalogues affect computation, the example projects do not.
+    catalogues=ROOT/'resources'/'catalogues'
+    code.append(ROOT/'resources'/'index.json')
+    code.extend(sorted(catalogues.rglob('*.json')))
+    if not geometry:
+        code=[p for p in code if p.parent not in (ROOT/'engine',catalogues) or p.name not in LAYOUT_SOURCES]
+    return digest([engine_info(),[(p.relative_to(ROOT).as_posix(),sha256(p.read_bytes().replace(b'\r\n',b'\n')).hexdigest())for p in code]])
 def compiled(name,revision=None,build_id=None):
     with st.opened(name) as db:
         st.integrity(db)
@@ -234,13 +265,15 @@ def confirm_cold_read(snapshot,summary,proof,stages):
         expected=snapshot['deps'][key][0]
         ensure(digest([PROFILE,key,source])==expected and digest([PROFILE,key,stored[key]])==expected,
                'Изменён результат этапа после открытия '+key)
-def compile_project(name,revision=None,_token=None):
+def compile_project(name,revision=None,_token=None,*,_ticket_stamp=None):
     from .panel_solve import solve
     from .panel_jobs import Run
-    r,t,it,dif,impact=state(name,revision)
+    refresh_catalogues()
+    r,t,it,dif,impact=state(name,revision,current_reason='Компиляция возможна для актуальной редакции')
+    if _token is not None:
+        ensure(_ticket_stamp and t['fingerprint']==_ticket_stamp,'Редакция изменилась до передачи задания')
     ensure(it['kind']=='assembly','Соберите проект из модулей. Один модуль допустим.')
     ensure(not dif,'Требуется перепроверить зависимости '+str(dif[:2]))
-    ensure(t==read(name)[1],'Компиляция возможна для актуальной редакции')
     ver=engine_hash()
     run=Run(name,ver,r['id'],_token)
     prior_build=run.previous(it)
@@ -288,7 +321,7 @@ def compile_project(name,revision=None,_token=None):
         for item in stages:
             key,stage=item[:2]
             reused=st.save_memo(db,item)
-            deps[stage]=[key,bool(prior_build and reused and stage not in ('contract_results',))]
+            deps[stage]=[key,bool(reused and (stage in run.restored or prior_build and stage not in ('contract_results',)))]
         num=st.store_build(db,t['revision'],ver,summary,proof,deps)
         # Expose an address for recovery in the same transaction. An attempt
         # never claims success before comparison with the reopened result.
@@ -301,9 +334,12 @@ def compile_project(name,revision=None,_token=None):
 def verify(name,build_id=None,*,expected=None):
     from .panel_solve import solve
     from .panel_jobs import mark
+    refresh_catalogues()
     b=compiled(name,build_id=build_id)
     if expected is not None:ensure(b['identity']==expected,'Изменилась проверяемая сборка')
     rev,t,it,dif,_=state(name,b['revision'])
+    from .panel_regime import check_scope
+    check_scope(name,it,'verify')
     ver=engine_hash()
     summary,proof,res=solve(it)
     mark(None,'compare')
@@ -345,6 +381,16 @@ def panel_read(name,section,build_id=None,offset=0,limit=100,field=None,paged=Fa
     if type(x)==list:return dict(out,total=len(x),items=x[offset:offset+min(limit,1000)])
     return dict(out,data=x)
 def route(key,args):
+    if key=='panel_space':
+        from .panel_space import attach as space
+        return space(**args)
+    if key=='panel_nominal':
+        from .panel_reader import select
+        from .panel_nominal import inspect as observations
+        return observations(select(args,single_build=True),args)
+    if key=='panel_authority':
+        from .panel_authority import describe
+        return describe(**args)
     if key=='panel_checkpoint':
         from .panel_checkpoint import inspect as checkpoint
         return checkpoint(**args)
@@ -395,6 +441,8 @@ def route(key,args):
         from .panel_rules import join
         from .panel_reader import select
         b=select(args)
+        from .panel_regime import check_scope
+        check_scope(args['name'],b['editor']['intent'],key)
         ensure(b['engine']==engine_hash(),'Для эксперимента требуется актуальная версия решателя')
         result=shifted(join(b['editor']['intent']),b['results'],
             **{k:v for k,v in args.items() if k not in ('name','build_id','variant')})
@@ -403,6 +451,8 @@ def route(key,args):
         from .panel_solve import test
         from .panel_reader import select
         b=select(args)
+        from .panel_regime import check_scope
+        check_scope(args['name'],b['editor']['intent'],key)
         ensure(b['engine']==engine_hash(),'Обновлён решатель. Требуется повторная компиляция.')
         return test(dict(b,project=args['name']),args['scenario'])
     if key=='inspect':return inspect(**args)

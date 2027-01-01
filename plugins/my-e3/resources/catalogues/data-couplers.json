@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "choices": [
+    {
+      "model": "M-7066P",
+      "vendor": "ICP DAS",
+      "medium": "Modbus RTU",
+      "style": "photomos",
+      "volts": [
+        10,
+        30
+      ],
+      "dc_v": 80,
+      "dc_ma": 1000,
+      "minimum_ma": null,
+      "typical_w": 0.5,
+      "dimensions_mm": [
+        72,
+        123,
+        35
+      ],
+      "pins": {
+        "plus": 9,
+        "minus": 10,
+        "data_p": 7,
+        "data_n": 8
+      },
+      "ports": [
+        [
+          12,
+          11
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          18,
+          17
+        ],
+        [
+          20,
+          19
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "output": "COM-NO",
+      "leakage_ua": 1,
+      "operate_max_ms": 5,
+      "release_max_ms": 0.2,
+      "source": "https://www.icpdas.com/web/product/download/io_and_unit/rs-485/document/data_sheet/I-7066%28D%29_M-7066P%28D%29_en.pdf",
+      "manual_sha256": "e6aff4e88cb8c0c20bfeb25f4fa6e137b0f19d12c22648320d6c5458f38cec07",
+      "pages": [
+        1,
+        2
+      ],
+      "watchdog": "https://www.icpdas.com/web/product/download/io_and_unit/rs-485/document/manual/7000/I-7000_M-7000_Comprehensive-Manual_en.pdf#page=70",
+      "remarks": "Проверить выход при импульсе катушки, утечку, падение напряжения, изоляцию каналов и параметры сторожевого таймера."
+    },
+    {
+      "model": "МУ110-224.8К",
+      "vendor": "ОВЕН",
+      "medium": "Modbus RTU",
+      "style": "npn",
+      "volts": [
+        18,
+        30
+      ],
+      "dc_v": 60,
+      "min_v": 10,
+      "dc_ma": 400,
+      "max_loss_v": 1.5,
+      "minimum_ma": null,
+      "max_va": 6,
+      "pins": {
+        "plus": 2,
+        "minus": 1,
+        "data_p": 14,
+        "data_n": 13
+      },
+      "ports": [
+        [
+          6,
+          5
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          18,
+          17
+        ],
+        [
+          20,
+          19
+        ],
+        [
+          22,
+          21
+        ],
+        [
+          24,
+          23
+        ]
+      ],
+      "output": "C-E",
+      "diode": [
+        100,
+        1
+      ],
+      "source": "https://docs.owen.ru/product/moduli_diskretnogo_vivoda_s_interfejsom_rs_485/468",
+      "remarks": "DC-13 только с внешним диодом. Проверить время отпускания, общий потенциал и защиту выходов."
+    },
+    {
+      "model": "МУ110-224.8Р",
+      "vendor": "ОВЕН",
+      "medium": "Modbus RTU",
+      "style": "relay",
+      "volts": [
+        18,
+        30
+      ],
+      "dc_v": 30,
+      "dc_ma": 6000,
+      "minimum_ma": 100,
+      "max_va": 6,
+      "pins": {
+        "plus": 2,
+        "minus": 1,
+        "data_p": 14,
+        "data_n": 13
+      },
+      "ports": [
+        [
+          4,
+          3
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          23,
+          24
+        ]
+      ],
+      "output": "COM-NO",
+      "source": "https://docs.owen.ru/product/moduli_diskretnogo_vivoda_s_interfejsom_rs_485/468",
+      "remarks": "Верхняя граница для резистивной нагрузки. Проверить минимальный ток и индуктивную нагрузку."
+    }
+  ]
+}

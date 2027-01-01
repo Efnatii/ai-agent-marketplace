@@ -210,7 +210,11 @@ def source_status(it):
     locked = reg.get('source_receipt')
     if not locked:
         return dict(status='declared', matched=0, criteria_matched=0)
-    return dict(status='compared_at_import', matched=locked['book']['matched'],
+    extra={}
+    if it.get('regime_log'):
+        current=it['regime_log'][-1]
+        extra=dict(operating_criterion=current['criterion']['id'],operating_matched=current['receipt']['matched'])
+    return dict(status='compared_at_import', matched=locked['book']['matched'],**extra,
                 criteria_matched=locked['criteria']['matched'], receipt=digest(locked),
                 fields=locked['book']['fields'], outside=locked['book']['outside'])
 
@@ -230,7 +234,10 @@ def recheck(name, revision=None, layout=None):
     ensure(not saved or result == saved, 'Источник и сохранённая проверка расходятся')
     from .panel_scope import references
     attached=references(reg)
-    return dict(**tag, compared=True, pinned=bool(saved), receipt=digest(result), details=result,
+    from .panel_regime import source_record
+    rec=source_record(it)
+    if rec:ensure(rec==it['regime_log'][-1]['receipt'],'Изменилось решение об области проверки')
+    return dict(**tag,operating_source=rec, compared=True, pinned=bool(saved), receipt=digest(result), details=result,
                 reference_checks=attached,attachments_match=all(x['verified'] for x in attached) if attached else None,
                 transfer_verified=False)
 

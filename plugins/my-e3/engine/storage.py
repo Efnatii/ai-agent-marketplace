@@ -6,7 +6,6 @@ A hash detects inconsistent local edits. It is not an electronic signature.
 from __future__ import annotations
 from contextlib import contextmanager
 from contextvars import ContextVar
-from copy import deepcopy
 from collections.abc import Mapping
 import base64
 import sqlite3
@@ -61,6 +60,9 @@ def _open(file,write):
     db = sqlite3.connect(file.as_uri()+('?mode=rw' if write else '?mode=ro'),
                          uri=True, timeout=60 if write else 30, isolation_level=None)
     db.row_factory = sqlite3.Row
+    # Bound one record, not the sum of the cached history. A 64 MiB result,
+    # even incompressible, fits with base64 overhead and the SQLite header.
+    db.setlimit(sqlite3.SQLITE_LIMIT_LENGTH,128*1024*1024)
     db.execute('PRAGMA trusted_schema=OFF')
     db.execute('PRAGMA foreign_keys=ON')
     if not write:
@@ -115,6 +117,7 @@ def release_read(name):
         s['db'].rollback()
         s['released']=True
         s['rows'].clear()
+        s.pop('checked_parents',None)
 
 
 @contextmanager
@@ -161,35 +164,51 @@ def latest(db):
 
 
 def revision(db,rev=None):
+    """Verify ancestors in one pinned transaction, keeping only their IDs.
+
+    Only verified prefixes are reusable. Reading a different branch starts at
+    its nearest checked common ancestor. A new request or write starts cold.
+    """
     uid=meta(db)['uid']
-    if rev is None:
-        rev=latest(db)
+    if rev is None:rev=latest(db)
     integer(rev)
-    scoped=_snapshot.get()
-    cache=scoped['rows'] if scoped and scoped['db'] is db else None
-    if cache is not None and rev in cache:return deepcopy(cache[rev])
-    row=None
+    anchor=_snapshot.get()
+    held=bool(anchor and anchor['db'] is db and not anchor.get('released') and db.in_transaction)
+    cache=anchor['rows'] if held else {}
+    checked=anchor.setdefault('checked_parents',{}) if held else {}
+    if rev in cache:
+        original=cache[rev]
+        return dict(original,intent=loads(original['intent']))
+    path=[]
     cursor=rev
-    chain=[]
     while cursor is not None:
-        r=db.execute('SELECT * FROM revision WHERE id=?',(cursor,)).fetchone()
-        ensure(r is not None,'Редакция не найдена')
-        ensure(r['parent'] is None or 0<r['parent']<cursor,'Цикл истории проекта')
-        ensure((r['id']==1)==(r['parent'] is None),'Нарушена цепочка редакций')
-        chain.append(r)
-        cursor=r['parent']
-    prev=None
-    for q in reversed(chain):
-        check=digest([uid,q['id'],q['parent'],prev,q['intent'],q['note'],q['at']])
-        ensure(q['fingerprint']==check,'Внешнее изменение редакции '+str(q['id']))
-        prev=check
-        row=dict(q)
-    row['intent']=loads(row['intent'])
-    if cache is not None:cache[rev]=deepcopy(row)
-    return row
+        if cursor!=rev and cursor in checked:break
+        item=db.execute('SELECT parent FROM revision WHERE id=?',(cursor,)).fetchone()
+        ensure(item is not None,'Редакция не найдена')
+        parent=item[0]
+        ensure(parent is None or 0<parent<cursor,'Цикл истории проекта')
+        ensure((cursor==1)==(parent is None),'Нарушена цепочка редакций')
+        path.append((cursor,parent))
+        cursor=parent
+    previous=checked.get(cursor)
+    for step,parent in reversed(path):
+        q=db.execute('SELECT * FROM revision WHERE id=?',(step,)).fetchone()
+        ensure(q is not None and q['parent']==parent,'Изменилась цепочка редакций')
+        fingerprint=digest([uid,step,parent,previous,q['intent'],q['note'],q['at']])
+        ensure(q['fingerprint']==fingerprint,'Внешнее изменение редакции '+str(step))
+        previous=fingerprint
+        if held:checked[step]=fingerprint
+    row=dict(q)
+    # Retain only verified immutable SQLite values. Each caller receives a
+    # private decoded object, even if an earlier caller edited its result.
+    decoded=loads(row['intent'])
+    if held:
+        if len(cache)>=2:del cache[next(iter(cache))]
+        cache[rev]=row
+    return dict(row,intent=decoded)
 
 
-def append(db,parent,intent,note,*,branch=False):
+def append(db,parent,intent,note,*,branch=False,authority=None):
     """Optimistic concurrency. An old parent must be chosen explicitly as a branch."""
     uid=meta(db)['uid']
     last=latest(db)
@@ -197,6 +216,9 @@ def append(db,parent,intent,note,*,branch=False):
     if parent is not None:
         prior=revision(db,parent)
         prev=prior['fingerprint']
+        if prior['intent'].get('profile')=='mixed-panel/1':
+            from .panel_authority import guard
+            guard(prior['intent'],intent,authority=authority)
         ensure(intent!=prior['intent'],'Входы не изменились. Используйте имеющуюся редакцию.')
     else:
         ensure(last is None,'У проекта уже есть основание')
@@ -372,8 +394,10 @@ def cold_status(db,build,revision):
     return None
 
 
-def start(db,rev,progress):
-    revision(db,rev)
+def start(db,rev,progress,*,expected_head=None):
+    checked=revision(db,rev)
+    if expected_head is not None:
+        ensure(latest(db)==rev and checked['fingerprint']==expected_head,'При запуске изменена редакция')
     token=uuid.uuid4().hex
     db.execute('INSERT INTO attempt VALUES(?,?,?,NULL,?,?,NULL)',
                (token,rev,now(),'running',canonical(progress)))
@@ -381,6 +405,8 @@ def start(db,rev,progress):
 
 
 def update(db,token,progress,state='running',result=None):
+    from .job_watch import stamp
+    progress=stamp(token,progress,state)
     at=None if state=='running' else now()
     cur=db.execute("UPDATE attempt SET progress=?,state=?,finished=?,build=? WHERE token=? AND state='running'",
                    (canonical(progress),state,at,result,token))

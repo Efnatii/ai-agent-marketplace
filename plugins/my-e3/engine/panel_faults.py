@@ -20,7 +20,8 @@ def accounting(model, pack):
     shared = defaultdict(set)
     tags = defaultdict(set)
     input_specs={r['signal']:r for r in pack.get('input_mechanisms',[])}
-    for pin in pack['wire_contacts']:
+    arms=pack['wire_contacts']+pack.get('motor_contacts',[])
+    for pin in arms:
         key = (pin['owner'], pin['group_no'])
         groups[key].append(pin)
         shared[pin['owner']].add(pin['output'])
@@ -44,18 +45,26 @@ def accounting(model, pack):
                    contacts=[p['id'] for p in legs], targets=sorted(targets),
                    source=legs[0]['supply'], pins=[p['pins'] for p in legs],
                    assigned=all(len(p['pins']) == 2 for p in legs))
+        if 'terminal'in legs[0]:
+            row.update(actuator=legs[0]['host'],terminals=[q['terminal']for q in legs])
         uses.append(row)
         if obj['driver'] in model['inputs'] and not obj.get('candidate'):
             demanded[obj['driver']].append(dict(assignment='direct', **row))
+    taken=set(groups)
     for pick in pack['repeaters']:
         if pick['signal'] in model['inputs']:
             coils=sorted(c['id']for c in pack['coils']if c['start']==pick['after'])
             outputs=sorted(set().union(*(shared[k] for k in coils)))
+            if pick.get('tap'):
+                from .panel_contact_tap import register_shared
+                register_shared(pick,pack,uses,demanded,shared,outputs,coils)
+                continue
             pins=pick.get('pins',[])
             row=dict(owner=pick['id'],group=pick.get('group_no',1),kind=pick['gate'],
-                     mechanical=pick.get('mechanical',pick['gate']),drive=pick['signal'],source=pick['origin'],contacts=[pick['id']+'.IN'],
+                     mechanical=pick.get('mechanical',pick['gate']),drive=pick['signal'],source=pick['origin'],contacts=[pick.get('contact_id',pick['id']+'.IN')],
                      pins=[pins],targets=outputs,assigned=len(pins)==2,feeds=coils)
-            ensure((row['owner'],row['group'])not in groups,'Повторно занята группа питания повторителя')
+            ensure((row['owner'],row['group'])not in taken,'Повторно занята группа питания повторителя')
+            taken.add((row['owner'],row['group']))
             uses.append(row)
             demanded[pick['signal']].append(dict(assignment='pickup', **row,
                  driven=pick['assigned'],confirmed=pick['confirmed']))
@@ -71,6 +80,11 @@ def accounting(model, pack):
         inp = model['inputs'][name]
         used = Counter(u['kind'] for u in uses_of_source)
         spec=input_specs.get(name,{})
+        group=pack.get('distribution',{}).get(name)
+        if group:
+            assigned=list(group['groups'].values())
+            spec=dict(available={'no':len(assigned)},factory_capacity=dict(Counter(q['kind'] for q in assigned)),
+                sense='released' if assigned[0]['kind']=='nc' else 'actuated',card=group['resource'],verified=False)
         capacity = spec.get('available',inp.get('contact_capacity'))
         fits = None
         if capacity is not None:
@@ -104,7 +118,7 @@ def accounting(model, pack):
             refs.update(model['logic'][n]['refs'])
         common.append(dict(part=owner, signal=b['driver'], supply=b['supply'], outputs=critical,
                            refs=sorted(refs), status='common_source'))
-    totals = dict(arms=len(pack['wire_contacts']), groups=len(uses),logic_groups=len(groups),
+    totals = dict(arms=len(arms), groups=len(uses),logic_groups=len(groups),
                   pickup_groups=len(uses)-len(groups),unverified=[x['signal']for x in needs if not x['verified']],
                   pins_unassigned=sum(not q['assigned'] for q in uses),
                   shared_critical=len(common), inputs=len(needs),
@@ -118,8 +132,8 @@ def accounting(model, pack):
 def _group(pack, scope, part):
     # A physical input may move direct contacts and switch a repeater.
     # Its frozen pickup still depends on the actual coil supply.
-    inputs=[dict(id=q['id']+'.IN',owner=q['id'],group_no=q.get('group_no',1),drive=q['signal'],
-                 after=q['after'],released_input=q.get('released_input',False)) for q in pack.get('repeaters',())]
+    inputs=[dict(id=q.get('contact_id',q['id']+'.IN'),owner=q['id'],group_no=q.get('group_no',1),drive=q['signal'],
+                 after=q['after'],released_input=q.get('released_input',False)) for q in pack.get('repeaters',()) if not q.get('tap')]
     points = list(pack['wire_contacts']) + inputs
     if scope == 'device':
         pins = [q for q in points if q['owner'] == part]
@@ -145,6 +159,8 @@ class Failure:
         self.fault = fault
         self.owner = self.pins[0]['owner'] if scope!='input'else part
         followers={p['after'] for p in self.pins if 'after'in p}
+        ids={p['id'] for p in self.pins}
+        followers.update(q['after'] for q in pack.get('repeaters',()) if q.get('tap') in ids)
         driven={c['id']for c in pack['coils']if c['start']in followers}
         self.indirect=sorted(p['id']for p in pack['wire_contacts']if p['owner']in driven)
         ensure(fault in ('hold','active','inactive'), 'Неизвестный вид неисправности')
@@ -168,8 +184,15 @@ class Failure:
             # At an input, “active” is the observation. On a device it is the actuator.
             self.active = (self.fault=='active') != (self.scope=='input' and pin.get('released_input',False))
         observed=self.active!=pin.get('released_input',False)
-        backend.observe_failure({p['id']:self.active for p in self.pins if 'after'not in p},
-                                {contact:observed for contact in self.indirect})
+        if self.scope=='input':
+            # Each pole uses its own polarity. A stuck device, by contrast,
+            # must leave other mechanisms and the sensor's raw level intact.
+            positions={p['id']:observed!=p.get('released_input',False)
+                       for p in self.pins if 'after'not in p}
+            backend.observe_failure(positions,{p:observed for p in self.indirect},{self.owner:observed})
+        else:
+            backend.observe_failure({p['id']:self.active for p in self.pins if 'after'not in p},
+                                    {p:observed for p in self.indirect})
 
 
 def _compare(reference, experiment, signals, point):
@@ -194,7 +217,8 @@ def reference_checks(baseline, stimulus, broken):
     # A fault can introduce an event not present in the original sequence.
     # A closed interval must also hold at that new instant. A point check
     # never applies earlier or later than its explicit time.
-    base={(z['t'],z['expr']):z['passed'] for z in baseline['checks']}
+    base={(z['t'],z['expr']):z['passed'] for z in baseline['checks'] if 'event_index' not in z}
+    by_event={(z['event_index'],z['expr']):z['passed'] for z in baseline['checks'] if 'event_index'in z}
     spans=defaultdict(list)
     for item in stimulus['expect']:
         if 'until'in item:spans[item['expr']].append((item['t'],item['until']))
@@ -202,7 +226,9 @@ def reference_checks(baseline, stimulus, broken):
     i=0
     for q in sorted(broken,key=lambda z:z['t']):
         t,expr=q['t'],q['expr']
-        if (t,expr) in base:
+        if 'event_index' in q:
+            q.update(baseline_passed=by_event.get((q['event_index'],expr)),comparison='event')
+        elif (t,expr) in base:
             q.update(baseline_passed=base[t,expr],comparison='point')
         elif any(a<=t<=b for a,b in spans[expr]):
             while i<len(baseline['trace']) and baseline['trace'][i]['t']<=t:
@@ -218,6 +244,10 @@ def run(model, pack, case, at, part, scope, fault='hold', signals=None, baseline
     stimulus = model['scenarios'][case]
     ensure(signals is None or set(signals)<=set(model['logic']),'Выберите существующие функции')
     watched = sorted(set(signals or model['logic']))
+    if pack.get('motor_contacts'):
+        from .panel_motor_io import experiment
+        terminals=experiment(pack,case,at,part,scope,fault)
+        if terminals is not None:return terminals
     failure = Failure(pack,at,part,scope,fault)
     ctrl = {k:pack[k] for k in ('receivers','contacts','actions')}
     ctrl['_compiled'] = Compiled(model,pack)
@@ -244,6 +274,8 @@ def probe(name,case,at_ms,part,scope,build_id=None,fault='hold',signals=None,off
     from .panel_rules import join
     from .panel_reader import select
     b=select(dict(name=name,build_id=build_id,variant=variant))
+    from .panel_regime import check_scope
+    check_scope(name,b['editor']['intent'],'panel_fault')
     model = join(b['editor']['intent'])
     pack = b['results']
     same = b['engine']==engine_hash()
@@ -271,6 +303,7 @@ def opportunities(pack):
         if c and c['supply']!=row['signal']:grouped[c['supply']].append(row)
     choices={}
     released={m['owner']:m.get('sense')=='released' for m in pack.get('input_mechanisms',())}
+    released.update({r['id']:r['released_input'] for r in pack.get('repeaters',()) if r.get('observer')})
     def position(row,state):
         raw=bool(state.get(row['signal'],0))
         c=coils.get(row['part'])
@@ -336,6 +369,8 @@ def exposed(model,pack):
         status='failed_condition' if lost else 'changed' if diag['changed'] else 'no_difference_observed'
         verdicts.append(dict(part=part, signal=row['signal'], outputs=row['outputs'], case=scenario,selection=selection,
             at_ms=t, affected=diag['changed'], first=diag['first'], failed=diag['failed'][:3],
+            **({'point':diag['point'],'observed':diag['signals'],'command_score':None}
+               if diag.get('point')=='actuator_terminals' else {}),
             lost=lost, status=status,failed_count=diag['failures'],all_losses=
                 [v for v in diag['failed'] if v.get('baseline_passed') is True],
             baseline=diag['baseline'],unchanged_sample_only=not diag['changed'] and not lost,

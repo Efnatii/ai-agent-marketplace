@@ -73,7 +73,8 @@ def observations(it, data, old, *, archived=False):
     reviews=defaultdict(list)
     review_targets=defaultdict(set)
     full=set()
-    for change in it.get('reviews',[]):
+    from .panel_basis import live_reviews
+    for change in live_reviews(it):
         previous=change.get('changed',[])+change.get('dependent',[])
         names=set(change.get('affected_logic',[k[6:]for k in previous if k.startswith('logic.')]))
         for r in change.get('requirements',[]):

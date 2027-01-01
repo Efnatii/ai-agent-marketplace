@@ -4,7 +4,33 @@ from .common import fields,string,number,ensure,integer
 FINDER='https://cdn.findernet.com/app/uploads/S55EN.pdf'
 EDITION='Finder 55 · IX-2026 · с. 4, 7, 14, 16'
 MIRROR={'no':'nc','nc':'no','co':'co'}
-DEFAULT_FAMILIES=('finder55',)
+DEFAULT_FAMILIES=('finder55','finder39','finder48')
+
+
+def contact_catalog(families):
+    """Selectable product data. A catalogue never asserts installation or approval."""
+    import json
+    from pathlib import Path
+    if 'finder55' in families:
+        yield from finder55()
+    if not set(families)-{'finder55'}:
+        return
+    path=Path(__file__).resolve().parents[1]/'resources'/'catalogues'/'contact-families.json'
+    lib=json.loads(path.read_text(encoding='utf-8'))
+    ensure(lib['format']=='relay-admission/1','Редакция библиотеки реле')
+    seen=set()
+    for c in lib['cards']:
+        ident=c['code']
+        if c['family'] not in families:continue
+        ensure(c['family'] in DEFAULT_FAMILIES and ident not in seen and c['article'] not in seen,'Дубль карточки '+ident)
+        seen.update((ident,c['article']))
+        pins=c['coil']+[p for group in c['groups'] for p in group if p]
+        ensure(len(set(pins))==len(pins) and all(len(g)==3 and g[0] and any(g[1:]) for g in c['groups']),
+               'Повтор или пропуск вывода '+ident)
+        ensure(c['minimum']<=c['voltage']<=c['maximum'] and c['voltage']>0 and
+               all(0<c[k] for k in ('ma','mm','make','release','winding_va')),'Параметры реле '+ident)
+        yield dict(c,verified=False,basis=c['source_version']+' · '+c['url'],assumed_nominal=True,device_mm=c['mm'])
+
 
 
 def finder55():
@@ -23,8 +49,7 @@ def finder55():
 
 
 def enrich(stock,options):
-    if 'finder55' not in options.get('relay_series',[]):return
-    for extra in finder55():
+    for extra in contact_catalog(options.get('relay_series',[])):
         existing=next((k for k,c in stock.items() if c['article']==extra['article']),None)
         if existing:
             # One SKU, one policy key. Never replace user limits or narrower bounds.
@@ -124,7 +149,7 @@ def primary_faces(model,mechanisms,wires,pickups):
         reverse=form['sense']=='released'
         primary[v['owner']]=reverse
         v['sense']=form['sense']
-        v['factory_capacity']=form['counts']
+        v['factory_capacity']=v['available'] if v.get('extension') else form['counts']
         for slot in v['slots']:
             p=slot.get('pins')
             slot['factory_kind']=MIRROR[slot['kind']] if reverse else slot['kind']

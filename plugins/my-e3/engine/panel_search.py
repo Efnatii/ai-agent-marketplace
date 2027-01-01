@@ -30,6 +30,8 @@ def configure(it,settings):
                     ensure(type(replacement) is dict and 'policy' in replacement,
                            'Задайте явно политику контактных групп '+name+' · действует '+prior['policy'])
         candidate=policy({**base,**settings,'focus':[]})
+        from .panel_authority import pin_policy
+        pin_policy(base,candidate)
         it['settings']=candidate
         if 'focus' in settings:
             it.pop('regions',None)

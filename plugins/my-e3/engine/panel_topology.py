@@ -139,7 +139,8 @@ def build(model,data,summary):
                                   if q['kind']=='contrast'and not q['retired']]
     data['link_followup']=[dict(index=i,source=x['source'],sink=x['sink'],task=x['task'],
                     critical=x['critical'],internal=x['internal'],companions=x.get('isolation',{}).get('must_change',[]),
-                    target=x.get('isolation',{}).get('target'),coherent=x.get('coherent',{}).get('result'))
+                    target=None if x.get('induction_barrier') else x.get('isolation',{}).get('target'),
+                    invariant=x.get('induction_barrier'),coherent=x.get('coherent',{}).get('result'))
                      for i,x in enumerate(joins)if not x['demonstrated']]
     sizes={}
     for k in ('in','out','all'):

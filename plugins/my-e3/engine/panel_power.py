@@ -99,7 +99,7 @@ def power(model,capacity_choice=None,banks=None):
                     params=dict(poles=d['poles'],amps=device['limits']['rated_amps'],rcd=d['rcd'],
                                 candidate=device['article'],resource=device['id'],reference=device['source']))
     def auto(d,origin,dest=None):
-        from .panel_breaker import selected
+        from .panel_breaker import selected,timing_label
         n=d['poles']
         ensure(n<=len(origin),'Слишком много полюсов '+d['id'])
         if d['class']in ('tie','entry'):ensure(n==len(origin) and n in (2,4),'Не прерывается один из полюсов')
@@ -119,6 +119,11 @@ def power(model,capacity_choice=None,banks=None):
                       setting=d['breaker_setup'],confirmed=False)
             pk['unknown']=[x for x in pk['unknown']if x!=offer['article']]
             pr.update(settings=offer['limits'],resource=offer['id'],reference=offer['source'])
+            # Source prose belongs to the former setting. Current labels must
+            # originate in the actual release linked to this circuit.
+            pr.pop('delay',None)
+            display=timing_label(offer['limits'])
+            if display is not None:pr['delay']=display
         separate=bool(d.get('residual_resource'))
         if separate:
             ensure(dest is None and n==len(origin),'Нельзя обойти УДТ прямым присоединением')
@@ -151,12 +156,15 @@ def power(model,capacity_choice=None,banks=None):
     if banks is None:banks=plans(model)
     entry=groups['entry'];ties=groups['tie']
     sections={d['zone']:domain(d)for d in entry}
-    ensure(1<=len(sections)==len(entry)<=2 and sections.keys()<={'A','B'},'Укажите один ввод на каждую используемую секцию A или B')
-    ensure(not ties or len(ties)==1 and len(entry)==2 and all(x==AC for x in sections.values()),
+    from .panel_rules import section,ahead
+    ensure(1<=len(sections)==len(entry) and all(section(z) for z in sections),
+           'Укажите один ввод на каждую используемую секцию')
+    ensure(not ties or len(ties)==1 and set(sections)=={'A','B'} and all(x==AC for x in sections.values()),
            'Секционная связь требует двух четырёхполюсных вводов')
     for d in sorted(entry,key=lambda d:d['zone']):
         q=d['zone']
-        ensure((d['domain'],d['phase']) in (('AC415','3L'),('AC240','L')),'Источник должен быть 415 В 3L + N или 240 В L + N')
+        ensure((d['domain'],d['phase']) in (('AC415','3L'),('AC240','L'),('DC24','DC')),
+               'Поддержаны ввод 415 В 3L + N, 240 В L + N и двухполюсный ввод 24 В DC')
         conductors=sections[q]
         x=poles('GRID.'+q,conductors);endpoint(d,'GRID.'+q,x,'entry')
         if d.get('current_ratio') or d.get('separate'):
@@ -196,14 +204,32 @@ def power(model,capacity_choice=None,banks=None):
             plan=next(x for x in banks if x['id']==code)
             emit(model,d,plan,path,equipment,action,endpoint)
             continue
-        if q in ('A','B') and kind!='pe':
+        if kind=='controlled':
+            from .panel_mechanisms import emit
+            emit(d,model['mechanisms'][code],path,action,endpoint,pe)
+            continue
+        if section(q) and kind!='pe':
             ensure(q in sections and set(domain(d))<=set(sections[q]),'Ответвление вне секции или неверная фаза '+code)
-            ensure(d['domain']==('AC415' if d['phase']=='3L' else 'AC240'),'Напряжение ответвления '+code)
+            ensure(d['domain']==('DC24' if d['phase']=='DC' else 'AC415' if d['phase']=='3L' else 'AC240'),
+                   'Напряжение ответвления '+code)
+            if d['phase']=='DC':
+                ensure(d.get('curve')=='DC' and d.get('poles')==2,'Проверьте отключение обоих рабочих проводников DC · '+code)
         if kind=='pe':
             pe(d,tag);endpoint(d,'CASE.'+code,['CASE.'+code],'protective');continue
         if kind in ('release','premeasure'):
-            ensure(q in ('MEASURE_A','MEASURE_B','IT'),'Условия питания контроля')
-            inp=poles(('GRID.'+q[-1])if q in ('MEASURE_A','MEASURE_B')else bar('RELAY'),domain(d))
+            if ahead(q):
+                zone=q[8:]
+                ensure(zone in sections and set(domain(d))<=set(sections[zone]),'Нет проводников собственного ввода '+code)
+                if d.get('service'):
+                    parent=duties.get(d['service'],{})
+                    ensure(parent.get('class')=='entry' and parent['zone']==zone,'Контроль питается от чужого ввода '+code)
+                ensure((kind=='release' and len(domain(d))==2 and domain(d)[-1]=='N' and d['domain']=='AC240')
+                       or (kind=='premeasure' and domain(d)==AC and d['domain']=='AC415'),
+                       'Неверный род тока для контроля до аппарата '+code)
+                inp=poles('GRID.'+zone,domain(d))
+            else:
+                ensure(q=='IT','Условия питания контроля')
+                inp=poles(bar('RELAY'),domain(d))
             if kind=='release':
                 out=(path(d,'FU','fuse',tag,inp[:1],control=code+'_OK',pos=True)+tuple(inp[1:]))if q!='IT'else inp
             else:
@@ -212,7 +238,7 @@ def power(model,capacity_choice=None,banks=None):
             endpoint(d,'MON.'+code,out,'control')
             if kind=='release':action(d,'mechanical',code+'.UV',d.get('service',''),'Освобождение при потере разрешения')
             continue
-        ensure(q not in ('MEASURE_A','MEASURE_B'),'Силовой отбор перед вводным аппаратом')
+        ensure(not ahead(q),'Силовой отбор перед вводным аппаратом')
         src=poles(bar(q),domain(d))
         if kind in ('bus_meter','residual')and d.get('poles')==3 and not d.get('voltage_ref'):src=src[:3]
         if kind=='ups_in':
@@ -291,12 +317,14 @@ def power(model,capacity_choice=None,banks=None):
         elif kind=='emergency':
             xx=auto(d,src)
             sec=conv(d,'PS','acdc',d['title'],xx,'ENERGY.'+q,DC)
+            owners[code+'.PS']['out_domain']='DC24'
             if d.get('source_option'):
                 card=model['resources'][d['source_option']]
                 owners[code+'.PS'].update(candidate=card['article'],resource=card['id'],
                         output_a=card['limits']['ampacity'],watts=card['limits']['watts'],confirmed=False)
-            path(d,'OR','diode','Развязка',sec[:1],('BUFFER.+',),params={'directed':True})
-            path(d,'RETURN','return','Общий полюс накопителя',sec[1:],('BUFFER.0',))
+            downstream=dict(d,domain='DC24')
+            path(downstream,'OR','diode','Развязка',sec[:1],('BUFFER.+',),params={'directed':True})
+            path(downstream,'RETURN','return','Общий полюс накопителя',sec[1:],('BUFFER.0',))
         elif kind in ('converter','transform','charger'):
             output=d['output']
             ensure(output in ZONES,'Неизвестный класс питания')
@@ -320,10 +348,24 @@ def power(model,capacity_choice=None,banks=None):
     if groups['emergency']:
         d=sorted(groups['emergency'],key=lambda x:x['zone'])[0]
         ensure(len(groups['emergency'])==2 and {x['zone']for x in groups['emergency']}=={'A','B'},'Обе секции должны питать резерв')
+        # The source rating belongs to the upstream rectifier only.
+        d=dict(d,domain='DC24',rating='')
         cfg=capacity_choice.get('capacity') if capacity_choice else d.get('capacity')
         cc=equipment(d,'STORE','storage','Резерв энергии',capacity=cfg,selection=capacity_choice)
         action(d,'source',cc,'BUFFER','Питание при отказе обоих каналов',output=list(poles('BUFFER',DC)))
         y=conv(d,'REG','regulated','Регулятор накопителя',poles('BUFFER',DC),'REGULATED',DC)
+        output=owners[d['id']+'.REG']
+        output['out_domain']='DC24'
+        target=(capacity_choice or {}).get('output')
+        matches=[q for q in model.get('resources',{}).values() if q.get('category')=='reserve_regulator'
+                 and (not target or q.get('article')==target)]
+        if target:ensure(len(matches)==1,'Проверьте карточку регулятора накопителя')
+        if len(matches)==1:
+            reg=matches[0]
+            limits=reg['limits']
+            output.update(candidate=reg.get('article'),resource=reg['id'],confirmed=False,
+                          output_a=limits['ampacity'],watts=limits.get('watts'),
+                          rating=f"{limits['nominal']:g} В DC, {limits['ampacity']:g} А")
         path(d,'FINAL','fuse','Защита оперативной цепи',y[:1],poles(bar('EPO'),DC)[:1],control='BUFFER_FUSE',pos=True)
         path(d,'ZERO','return','Обратный полюс',y[1:],poles(bar('EPO'),DC)[1:])
     for d in duties.values():
@@ -356,7 +398,8 @@ def check_buses(model,b):
         entries=sorted((q for q in model['duties'].values()if q['class']=='entry'),key=lambda x:x['zone'])
         rows=[]
         # The absence of a section link is an electrical requirement, including N.
-        for bits in product((False,True),repeat=len(entries)):
+        from .panel_mechanisms import source_states
+        for bits in ([(True,)*len(entries)] if model.get('operating_scope') else source_states(len(entries))):
             state={x['id']+'_CB':bit for bit,x in zip(bits,entries)}
             g=live_network(b,state)
             for item,closed in zip(entries,bits):
@@ -378,6 +421,19 @@ def check_buses(model,b):
     baseline=live_network(b)
     cross=[(a,b1)for a in AC for b1 in AC if a!=b1 and linked(baseline,bar('A')+'.'+a,bar('A')+'.'+b1)]
     ensure(not cross,'Замыкание разных фаз')
+    if model.get('operating_scope'):
+        # No forced poles. Both feeders run, and the tie stays open.
+        def conducting(row):
+            return sum(1<<i for i,a in enumerate(row)
+                       if a['gate'] is None or b['default'][a['gate']]==a['when'])
+        left,right=conducting(cb),conducting(km)
+        actual=pair(baseline)
+        pe_ok=all(linked(baseline,'PE','GRID.'+q+'.PE') and not any(
+            linked(baseline,'PE',bar(q)+'.'+v) for v in AC) for q in ('A','B'))
+        crossed=any(linked(baseline,bar('A')+'.'+a,bar('B')+'.'+b1)for a in AC for b1 in AC)
+        return [dict(breaker=left,contactor=right,closed=actual,expected=0,neutral=bool(actual&8),
+                     PE=pe_ok,parallel_risk=bool(actual&7),mismatch=left not in (0,15) or right not in (0,15),
+                     passed=not crossed and pe_ok and not(left & right) and left in (0,15) and right in (0,15))]
     for left,right in product(range(16),repeat=2):
         overrides={a['id']:bool(m&(1<<i))for row,m in ((cb,left),(km,right))for i,a in enumerate(row)}
         graph=live_network(b,forced=overrides)

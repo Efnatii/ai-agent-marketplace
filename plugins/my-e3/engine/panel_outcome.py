@@ -243,6 +243,16 @@ def issues(model,data,proof):
           supply.get('gains',0))
     conflict=[q['signal']for q in data.get('switches',[])if q.get('policy_conflict')]
     alert('objectives','Общий аппарат получил разные локальные приоритеты. Сохранена общая цель','pending','switches',len(conflict),signals=conflict)
+    for row in data.get('service_pairs',{}).get('rows',()):
+        if not row['isolated']:
+            alert('service_pairs.'+row['id'],'Сухой выход · '+row['id'],'constraint','service_pairs',
+                  refs=row['refs'],example=row['issues'])
+    for row in data.get('service_conditions',{}).get('rows',()):
+        if row['status'] in ('mismatch','unresolved'):
+            witness=next((p for p in row['events'] if not p['met']),{})
+            alert('service_conditions.'+row['id'],'Штатное условие · '+row['title'],
+                  'counterexample' if witness else 'missing','service_conditions',
+                  refs=row['refs'],example=witness or row['missing'])
     for key,title in (('properties','Условие'),('scenarios','Сценарий')):
         for row in data.get(key,[]):
             unknown=not row.get('observed',True) or row.get('feasible')in ('unknown','unsat')

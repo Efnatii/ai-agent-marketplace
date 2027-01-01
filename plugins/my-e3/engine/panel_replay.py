@@ -33,8 +33,9 @@ def observed(m,pack,watch):
     load_cases=[];failstates=0;good=0;sim_cases=[];missing=set();currents={}
     # Protected DC branches fed by the same buffer contribute at the SAME
     # instant. Adding peaks from different states would count incompatible loads.
-    fed={'EPO'}|{k for k,v in m.get('duties',{}).items() if v.get('zone')=='EPO' and v.get('domain')=='DC24'}
-    reserve_rails=sorted(k for k,v in voltages.items() if v.get('source') in fed and v.get('domain')=='DC24')
+    from .profiles import observation_inputs,outages
+    probe=observation_inputs(m,voltages)
+    reserve_rails=probe['rails'] if probe else []
     reserve_peak=0.
     open_tests=Counter()
     for seq,(key,(name,t))in enumerate(watch.reports.items(),1):
@@ -56,7 +57,7 @@ def observed(m,pack,watch):
             return [(p['left'],p['right'])for p in edges if on.get(p['owner'],bool(inputs[p['drive']])!=p.get('released_input',False))==(p.get('mechanical',p['kind'])=='no')]
         combined=round(sum(amps[k] for k in reserve_rails),5)
         reserve_peak=max(reserve_peak,combined)
-        currents[key]=(seq,combined,bool(inputs.get('VEP')))
+        currents[key]=(seq,combined,bool(probe and inputs.get(probe['bus'])))
         breaks=[]
         for case in pack['circuits']:
             k=case['signal'];q=raw[k];source=case['supply']
@@ -65,28 +66,44 @@ def observed(m,pack,watch):
                 if not endpoint:continue
                 if action!='SET'and not supplied:continue
                 want=F.ref(formulas[k],inputs)if action=='SET'else F.ref(parse(q['reset'if action=='RESET'else'expr']),inputs)
+                if case.get('predicate'):want=bool(want and supplied)
                 steps=trees[case['group']]if case['group']else paths[(k,action)]
                 got=supplied and (case['source']==endpoint or traverses(paths_of(steps),case['source'],endpoint))
-                checked[k]+=1
-                if case.get('supply_unassigned'):open_tests[k]+=1
-                if got!=want:
-                    key2=(k,action)
-                    if key2 not in fault:
-                        why=sorted(set(p['drive']+'@'+owners[p['owner']]['supply']for p in steps if p['owner']in owners and
-                            on[p['owner']]!=(bool(inputs[p['drive']])!=owners[p['owner']]['invert'])))
-                        fault[key2]=dict(signal=k,branch=action,scenario=name,t=t,state=seq,given=int(want),actual=int(got),drivers=why,hits=0)
-                    fault[key2]['hits']+=1
-                    breaks.append(k)
-                else:good+=1
+                comparisons=[]
+                if case.get('self_hold') and action=='SET':
+                    # Both counterfactual prior positions, independent of the
+                    # recorded armature position, must implement the specified
+                    # set/reset rule. A permanent short must fail the OFF test.
+                    cc=case['holding_contact']
+                    pin=actual[cc]
+                    route=paths_of(x for x in steps if x['id']!=cc)
+                    closed=route+[(pin['left'],pin['right'])]
+                    can_hold=supplied and not F.ref(parse(q['reset']),inputs)
+                    comparisons.extend([('PICKUP',want,supplied and traverses(route,case['source'],endpoint)),
+                                        ('RETAIN',can_hold,supplied and traverses(closed,case['source'],endpoint))])
+                    want=bool(want or can_hold and inputs[k])
+                comparisons.append((action,want,got))
+                for label,expected,actual_level in comparisons:
+                    checked[k]+=1
+                    if case.get('supply_unassigned'):open_tests[k]+=1
+                    if actual_level!=expected:
+                        key2=(k,label)
+                        if key2 not in fault:
+                            why=sorted(set(p['drive']+'@'+owners[p['owner']]['supply']for p in steps if p['owner']in owners and
+                                on[p['owner']]!=(bool(inputs[p['drive']])!=owners[p['owner']]['invert'])))
+                            fault[key2]=dict(signal=k,branch=label,scenario=name,t=t,state=seq,given=int(expected),actual=int(actual_level),drivers=why,hits=0)
+                        fault[key2]['hits']+=1
+                        breaks.append(k)
+                    else:good+=1
         if breaks:failstates+=1
-        if name.startswith(('CUT_','INIT_','RUN_','DARK_')) and {'PRE_A','PRE_B','EPO_ARM'}<=inputs.keys():
+        if (probe and name.startswith(probe['cases'])
+            and {*probe['grid'],probe['enable']}<=inputs.keys()):
             load_cases.append(dict(scenario=name,t=t,seq=seq,active=len([x for x in on if on[x]]),
-                ma={k:round(v,5)for k,v in sorted(amps.items())},grid_a=bool(inputs['PRE_A']),grid_b=bool(inputs['PRE_B']),allow=bool(inputs['EPO_ARM'])))
+                ma={k:round(v,5)for k,v in sorted(amps.items())},grid_a=bool(inputs[probe['grid'][0]]),
+                grid_b=bool(inputs[probe['grid'][1]]),allow=bool(inputs[probe['enable']])))
         sim_cases.append(dict(seq=seq,scenario=name,t=t,flags=key.hex(),faults=sorted(set(breaks))))
-    from .panel_electric import values
-    outage={c.id+'_'+p.id:c.TEST for c in values(m,'rig') if c.TEST.startswith('blackout')
-            for p in values(m,'apparatus')}
-    blackout=[dict(name=label,lost=outage[label]=='blackout_cap',
+    outage=outages(m)
+    blackout=[dict(name=label,lost=outage[label],
         events=[dict(t=t,seq=currents[key][0],ma=currents[key][1],present=currents[key][2])
         for t,key in entries]) for label,entries in sorted(watch.histories.items())]
     return dict(blackout_current=blackout,reserve_rails=reserve_rails,reserve_peak=reserve_peak,

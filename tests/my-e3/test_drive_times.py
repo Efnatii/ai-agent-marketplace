@@ -10,6 +10,7 @@ from engine import panel_statecost as history
 from engine import panel_lifecycle as life
 from engine import panel_request_path as paths
 from engine.panel_loop import Loop
+from engine.panel_release_motion import Opener
 from engine.common import digest
 
 
@@ -76,6 +77,7 @@ class Motion(unittest.TestCase):
         loop.state=dict(D_CB=False)
         loop.plan=dict(D=dict(commands=dict(close='X',open='Y'),kind='pulse',
             feed='V',release_feed='V',open_min_ms=12,timings=q['limits']))
+        loop.opener=Opener(loop.plan)
         close=dict(X=1,Y=0,V=1)
         opened=dict(X=0,Y=1,V=1)
         self.assertFalse(loop.update(1,close))

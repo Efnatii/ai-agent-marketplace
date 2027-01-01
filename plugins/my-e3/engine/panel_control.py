@@ -31,9 +31,35 @@ def query(p,env,limit=2500):
     ans=s.check()
     if ans==z3.unknown:return 'unknown',{}
     if ans==z3.unsat:return 'unsat',{}
-    # Canonical witnesses on free variables. Missing inputs are treated as false.
+    # A fixed random seed does not fix a SAT model when several assignments
+    # work. Choose the lexicographically first projection, false before true.
+    # Restrict output to named symbols used in this query. Hidden inputs stay
+    # existential and must not be forced to zero when checking the projection.
+    seen=set()
+    todo=[p] if z3.is_expr(p) else []
+    while todo:
+        node=todo.pop()
+        if node.get_id() in seen:continue
+        seen.add(node.get_id())
+        todo.extend(node.children())
+    witness={}
     m=s.model()
-    return 'sat',{k:z3.is_true(m[v])for k,v in sorted(env.items())if m[v]is not None}
+    for k,v in sorted(env.items()):
+        if not z3.is_const(v) or v.get_id() not in seen:continue
+        if v.decl().kind()!=z3.Z3_OP_UNINTERPRETED:continue
+        low=z3.Not(v)
+        high=z3.is_true(m.eval(v,model_completion=True))
+        if high:
+            # A false entry in the current model is already a witness. Only
+            # true entries require a new feasibility query with this prefix.
+            possible=s.check(low)
+            if possible==z3.unknown:return 'unknown',{}
+            if possible==z3.sat:
+                m=s.model()
+                high=False
+        s.add(v if high else low)
+        witness[k]=high
+    return 'sat',witness
 def optimize(n,cond,opt):
     raw=body(n,cond)
     direct=F.normalize(raw)

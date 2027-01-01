@@ -1,5 +1,6 @@
 /* Only presentation state lives here. The immutable build supplies all values. */
 const draftIcon={
+ placement:'M3 3h18v18H3zM6 7h12M6 12h12M6 17h12M7 5v4m5-4v4m3 1v4m-5 1v4m6-4v4',
  prevEvent:'M6 5v14m12-13-9 6 9 6z',
  nextEvent:'M18 5v14M6 6l9 6-9 6z',
  terminal:'M4 5h16v14H4zM4 12h16M12 5v14M7 8h2m6 0h2M7 16h2m6 0h2',

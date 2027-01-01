@@ -1,0 +1,360 @@
+{
+  "title": "Две ступени обогрева",
+  "requirements": [
+    {
+      "id": "TASK",
+      "text": "При температуре ниже 5 °C включить первую ступень, ниже 0 °C добавить вторую. Гистерезис 2 °C. При перегреве отключить обе ступени. В наличии по одному аппарату двух типоразмеров."
+    }
+  ],
+  "compose": {
+    "modules": [
+      {
+        "id": "POWER",
+        "title": "Питание и исполнительные устройства",
+        "applies": [
+          "TASK"
+        ],
+        "duties": [
+          {
+            "id": "CONTROL_FEED",
+            "title": "Секция SEC_CTL",
+            "class": "entry",
+            "zone": "SEC_CTL",
+            "domain": "DC24",
+            "phase": "DC",
+            "poles": 2,
+            "amps": 16,
+            "curve": "DC",
+            "refs": [
+              "TASK"
+            ]
+          },
+          {
+            "id": "HEAT_FEED",
+            "title": "Секция SEC_HEAT",
+            "class": "entry",
+            "zone": "SEC_HEAT",
+            "domain": "AC240",
+            "phase": "L",
+            "poles": 2,
+            "amps": 32,
+            "curve": "C",
+            "refs": [
+              "TASK"
+            ]
+          },
+          {
+            "id": "HEAT_A",
+            "title": "Ступень 1",
+            "class": "controlled",
+            "operation": "switch",
+            "zone": "SEC_HEAT",
+            "domain": "AC240",
+            "phase": "L",
+            "poles": 2,
+            "amps": 8,
+            "category_load": "AC1",
+            "refs": [
+              "TASK"
+            ]
+          },
+          {
+            "id": "HEAT_B",
+            "title": "Ступень 2",
+            "class": "controlled",
+            "operation": "switch",
+            "zone": "SEC_HEAT",
+            "domain": "AC240",
+            "phase": "L",
+            "poles": 2,
+            "amps": 11,
+            "category_load": "AC1",
+            "refs": [
+              "TASK"
+            ]
+          }
+        ],
+        "resources": [
+          {
+            "id": "COMPACT",
+            "article": "EDU-COMPACT",
+            "title": "Учебный аппарат COMPACT",
+            "category": "mechanism",
+            "refs": [
+              "TASK"
+            ],
+            "source": "Учебное условие TASK. Проектная пригодность не подтверждена.",
+            "require": {
+              "operation": "switch",
+              "domain": "AC240",
+              "control": "DC24",
+              "category_load": "AC1",
+              "mechanical": false,
+              "symbol": "g755_contactor_no"
+            },
+            "limits": {
+              "poles": 2,
+              "positions": 1,
+              "rated_amps": 12,
+              "coil_ma": 55,
+              "make_ms": 6,
+              "open_ms": 4,
+              "gap_ms": 0,
+              "width": 12,
+              "loss_w": 2.4,
+              "stock": 1
+            }
+          },
+          {
+            "id": "LIGHT",
+            "article": "EDU-LIGHT",
+            "title": "Учебный аппарат LIGHT",
+            "category": "mechanism",
+            "refs": [
+              "TASK"
+            ],
+            "source": "Учебное условие TASK. Проектная пригодность не подтверждена.",
+            "require": {
+              "operation": "switch",
+              "domain": "AC240",
+              "control": "DC24",
+              "category_load": "AC1",
+              "mechanical": false,
+              "symbol": "g755_contactor_no"
+            },
+            "limits": {
+              "poles": 2,
+              "positions": 1,
+              "rated_amps": 9,
+              "coil_ma": 55,
+              "make_ms": 6,
+              "open_ms": 4,
+              "gap_ms": 0,
+              "width": 24,
+              "loss_w": 2.4,
+              "stock": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "CONTROL",
+        "title": "Управление и обратная связь",
+        "applies": [
+          "TASK"
+        ],
+        "logic": {
+          "MODE_1": {
+            "title": "Ступень 1",
+            "expr": "COOL & ~HIGH",
+            "refs": [
+              "TASK"
+            ],
+            "domain": "DC24",
+            "supply": "AUX_DC",
+            "role": "command",
+            "target": "HEAT_A",
+            "strategy": "run"
+          },
+          "MODE_2": {
+            "title": "Ступень 2",
+            "expr": "COLD & ~HIGH",
+            "refs": [
+              "TASK"
+            ],
+            "domain": "DC24",
+            "supply": "AUX_DC",
+            "role": "command",
+            "target": "HEAT_B",
+            "strategy": "run"
+          }
+        },
+        "inputs": {
+          "AUX_DC": {
+            "title": "Питание управления",
+            "kind": "supply",
+            "domain": "DC24",
+            "source": "SEC_CTL",
+            "refs": [
+              "TASK"
+            ]
+          },
+          "COOL": {
+            "title": "Порог 1",
+            "kind": "analog",
+            "unit": "°C",
+            "direction": "below",
+            "threshold": 5,
+            "hysteresis": 2,
+            "on_invalid": false,
+            "refs": [
+              "TASK"
+            ]
+          },
+          "COLD": {
+            "title": "Порог 2",
+            "kind": "analog",
+            "unit": "°C",
+            "direction": "below",
+            "threshold": 0,
+            "hysteresis": 2,
+            "on_invalid": false,
+            "refs": [
+              "TASK"
+            ]
+          },
+          "HIGH": {
+            "title": "Аварийный термостат",
+            "kind": "button",
+            "default": false,
+            "domain": "DRY",
+            "refs": [
+              "TASK"
+            ]
+          },
+          "PA": {
+            "title": "HEAT_A · terminal_voltage",
+            "kind": "monitor",
+            "sensing": "HEAT_A",
+            "observe": "terminal_voltage",
+            "domain": "DRY",
+            "refs": [
+              "TASK"
+            ]
+          },
+          "PB": {
+            "title": "HEAT_B · terminal_voltage",
+            "kind": "monitor",
+            "sensing": "HEAT_B",
+            "observe": "terminal_voltage",
+            "domain": "DRY",
+            "refs": [
+              "TASK"
+            ]
+          }
+        },
+        "properties": [],
+        "scenarios": [
+          {
+            "id": "FROST",
+            "title": "Две ступени и перегрев",
+            "refs": [
+              "TASK"
+            ],
+            "steps": [
+              {
+                "t": 0,
+                "set": {
+                  "COOL": {
+                    "unit": "°C",
+                    "value": 8
+                  },
+                  "COLD": {
+                    "unit": "°C",
+                    "value": 8
+                  }
+                }
+              },
+              {
+                "t": 10,
+                "set": {
+                  "COOL": {
+                    "unit": "°C",
+                    "value": 4
+                  },
+                  "COLD": {
+                    "unit": "°C",
+                    "value": 4
+                  }
+                }
+              },
+              {
+                "t": 20,
+                "set": {
+                  "COOL": {
+                    "unit": "°C",
+                    "value": -3
+                  },
+                  "COLD": {
+                    "unit": "°C",
+                    "value": -3
+                  }
+                }
+              },
+              {
+                "t": 30,
+                "set": {
+                  "COOL": {
+                    "unit": "°C",
+                    "value": 1
+                  },
+                  "COLD": {
+                    "unit": "°C",
+                    "value": 1
+                  }
+                }
+              },
+              {
+                "t": 40,
+                "set": {
+                  "COOL": {
+                    "unit": "°C",
+                    "value": 4
+                  },
+                  "COLD": {
+                    "unit": "°C",
+                    "value": 4
+                  }
+                }
+              },
+              {
+                "t": 50,
+                "set": {
+                  "HIGH": true
+                }
+              }
+            ],
+            "field": [
+              {
+                "t": 0,
+                "live": [
+                  "CONTROL_FEED",
+                  "HEAT_FEED"
+                ]
+              }
+            ],
+            "expect": [
+              {
+                "t": 0,
+                "expr": "~PA & ~PB"
+              },
+              {
+                "t": 16,
+                "expr": "PA & ~PB"
+              },
+              {
+                "t": 26,
+                "expr": "PA & PB",
+                "until": 39
+              },
+              {
+                "t": 44,
+                "expr": "PA & ~PB"
+              },
+              {
+                "t": 54,
+                "expr": "~PA & ~PB"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "settings": {
+      "synthesis": {
+        "goal": "width",
+        "budget": 256
+      }
+    }
+  }
+}

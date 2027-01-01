@@ -127,25 +127,42 @@ def exclusive(m):
             tried=[dict(order=list(t[1]),size=t[0])for t in candidates],table=[dict(inputs=dict(zip(keys,bb)),output=v[0])for bb,v in sorted(table.items())]))
     return out
 
-def lower(m,b,ctrl,run=None):
+def lower(m,b,ctrl,run=None,*,inline=(),reuse=None,factors=None,technology=None,prior=None):
     from .panel_jobs import stage as step
+    from .panel_channels import outputs
     feed=feeds(m,b);batch=[]
+    protocols=outputs(m,feed)
     points=[];rows=[];valid=[];choices=[];count=Counter();share='share'in m['settings']['passes']
     groups=exclusive(m)if share else []
     shared={n:family for family in groups for n in family['names']}
+    extensions={}
     for group in groups:
+        aux=None;visits=Counter()
+        if 'side_indication' in (technology or ()):
+            from .panel_indication import propose,exercise
+            aux=propose(m,b,group)
+        if not aux and m.get('operating_scope',{}).get('profile')=='nominal':
+            from .panel_startup import choose as startup
+            startup(m,group,prior or ctrl)
         pos,neg=feed[group['source']]['pair']
         def expand(path,root):
             if isinstance(path,str):raise ValueError('Ожидался переключатель')
             name=path[0];unit='SW.'+group['id']+'.'+str(len(points)+1)
+            visits[name]+=1
+            split=aux and aux['signal']==name and visits[name]==2
             for i,branch in enumerate(path[1:]):
                 k=unit+'.'+str(i)
                 dest='A.'+branch if isinstance(branch,str)else 'J.'+k
-                points.append(dict(id=k,output=group['id'],branch='TREE',drive=name,kind='no'if i else 'nc',left=root,right=dest,pair=unit,supply=group['source']))
+                points.append(dict(id=k,output=group['id'],branch='TREE',drive=name,kind='no'if i else 'nc',left=root,right=dest,supply=group['source']))
+                if split:aux['points'].append(k)
+                else:points[-1]['pair']=unit
                 if not isinstance(branch,str):expand(branch,dest)
         start=len(points)
         expand(group['tree'],pos)
         group['contacts']=[a['id']for a in points[start:]]
+        if aux:
+            aux['trials']=exercise(aux,group,points[start:],pos,rated=bool(m.get('operating_scope')))
+            extensions[aux['signal']]=aux
         for tt in group['table']:
             enabled=closed(points[start:],tt['inputs'])
             got=[n for n in group['names']if traverses(enabled,pos,'A.'+n)]
@@ -155,14 +172,45 @@ def lower(m,b,ctrl,run=None):
             rows.append(dict(signal=n,supply=group['source'],source=pos,back=neg,request='A.'+n,reset=None,role=m['logic'][n]['role'],kind='indicator',group=group['id'],
                  points=group['contacts'],behavior='comb',closed_supply=True,proof=group['passed'],refs=m['logic'][n]['refs']))
     passive={n for n,x in m['logic'].items()if not x.get('supply') and x.get('behavior','comb')=='comb'}
+    injected=frozenset(inline)
+    ensure(not injected & set(shared),'Общий переключатель сохраняет собственную группу')
+    passive.update(injected)
     # A passive predicate consumed by a branch stays inside that branch; no spare dry output is invented.
     sinks={n for n,x in m['logic'].items() if x.get('target')or x['role']in('indicator','dry')}
     used={u for u,v in m['arcs']}
-    @lru_cache(None)
-    def replace(node):
-        if isinstance(node,str):return replace(body(node,m['logic'][node]))if node in passive else node
-        return (node[0],*(replace(x)for x in node[1:]))
+    from .panel_ir import expander_for
+    factors=factors or {}
+    ensure(set(factors)<=passive-injected,'Вынести можно только ранее встроенное условие')
+    from .panel_technology import instruments,simplify_rail,feedback_origins
+    rail_proofs=[]
+    ready_proofs=[]
+    early='ready_gate' in m['settings'].get('synthesis',{}).get('technology',())
+    methods=technology or ()
+    # This implementation replaces an abstract memory and therefore must
+    # participate in the baseline, the optimization and the full replay.
+    seal_enabled='self_hold' in m['settings'].get('synthesis',{}).get('technology',())
+    diverse=[]
+    if 'dual_reset' in methods:
+        from .panel_dual_reset import targets,synthesize,branches
+        diverse=targets(m,prior or ctrl)
+        ensure(diverse,'Нет воспроизведённого отказа второго звена сброса')
+    devices=instruments(m,feed) if 'instrument' in methods else {}
+    origins=feedback_origins(m,feed,factors) if 'feedback_rail' in methods else {}
+    ensure(not set(devices)&(set(factors)|injected),'Повторная реализация функции прибора')
+    expand=expander_for(m,passive-devices.keys(),factors)
     def select(n,branch,tree):
+        if reuse is None:
+            return solve_gate(n,branch,tree)
+        key=(n,branch,tree,'partition' in methods)
+        if key in reuse:
+            term,prior=reuse[key]
+            choices.extend(prior)
+            return term
+        idx=len(choices)
+        term=solve_gate(n,branch,tree)
+        reuse[key]=(term,tuple(choices[idx:]))
+        return term
+    def solve_gate(n,branch,tree):
         from .panel_search import for_functions
         settings,_=for_functions(m,n)
         direct=F.normalize(tree);opts=[('Прямой',direct)]
@@ -170,6 +218,18 @@ def lower(m,b,ctrl,run=None):
         if 'absorb'in settings['passes']:
             try:opts.append(('Поглощение',F.simplify(F.expand(direct))))
             except OverflowError:pass
+        order=settings['objectives']
+        faster='delay'in order and ('count'not in order or order.index('delay')<order.index('count'))
+        extra={}
+        if 'partition' in methods and 'factor'in settings['passes']:
+            from .panel_partition import partition
+            for label,rep in tuple(opts):
+                if len(opts)>=settings['budget']:break
+                term,proof=partition(rep,budget=min(128,settings['budget']),fast=faster)
+                if proof['removed'] and term not in (p[1] for p in opts):
+                    key='Общие участки · '+label
+                    extra[key]=proof
+                    opts.append((key,term))
         names=sorted(F.names(tree));env={k:z3.Bool(k)for k in names}
         quality=[]
         def cost(t):
@@ -181,33 +241,31 @@ def lower(m,b,ctrl,run=None):
             state,example=query(formal.expr(t,env)!=formal.expr(tree,env),env)
             sz,w=cost(t)
             q=dict(function=n,branch=branch,method=label,contacts=sz,depth=w,eligible=state=='unsat',reason=state,selected=False,digest=digest(t))
+            if label in extra:q['partition']=extra[label]
             choices.append(q)
             if q['eligible']:
-                order=settings['objectives']
-                faster='delay'in order and ('count'not in order or order.index('delay')<order.index('count'))
                 cost_key=(w,sz) if faster else (sz,w)
                 quality.append(((*cost_key,digest([settings['seed'],digest(t)])),t,q))
         ensure(quality,'Нет эквивалентного варианта '+n)
         _,selected,win=min(quality,key=lambda z:z[0]);win['selected']=True
         return selected
     def prove_network(n,a,z,items,tree):
-        # Symbolic undirected reachability. Proves the conductor sequence as emitted, including reverse paths.
-        vertices=sorted({a,z}|{x[k]for x in items for k in ('left','right')})
-        edges=[(u,v,s['drive'],s['kind'])for s in items for u,v in [(s['left'],s['right']),(s['right'],s['left'])]]
+        # A walk can have reverse steps. Eliminate each internal node once,
+        # preserving parallel legs and common poles, then prove the result
+        # against the formal objective. The time simulator still traverses
+        # the physical edges independently.
+        from .panel_equivalence import path as path_condition
         env={k:z3.Bool(k)for k in sorted(F.names(tree)|{s['drive']for s in items})}
-        reached={u:z3.BoolVal(u==a) for u in vertices}
-        for rep in range(len(vertices)-1):
-            step=defaultdict(list)
-            for u,v,drive,kind in edges:
-                step[v].append(z3.And(reached[u],env[drive]if kind=='no'else z3.Not(env[drive])))
-            reached={u:z3.simplify(z3.Or(reached[u],*step[u])) for u in vertices}
-        status,ex=query(reached[z]!=formal.expr(tree,env),env)
+        actual=path_condition((a,z,'DRY',()),[(s['left'],s['right'],s['drive'],None,False,s['kind']=='no')
+                                                for s in items],env.__getitem__)
+        status,ex=query(actual!=formal.expr(tree,env),env)
         return dict(name=n,inputs=len(env),points=len(items),solver=status,counterexample=ex,passed=status=='unsat')
     for n in m['order']:
-        if n in shared:continue
+        if n in shared or n in injected or n in protocols:continue
         q=m['logic'][n]
-        if n in passive and n not in sinks and n in used:continue
-        line=source_for(q,feed)
+        if n not in factors and n in passive and n not in sinks and n in used:continue
+        line=origins[n]['power'] if n in origins else factors[n] if n in factors else source_for(q,feed)
+        replace=expand(n,line)
         missing=not line and q.get('domain','DRY')!='DRY' and q['role'] not in ('dry','contact')
         powered=bool(line)
         if powered:
@@ -216,38 +274,60 @@ def lower(m,b,ctrl,run=None):
         else:
             positive,negative=('OPEN.' if missing else 'DRY.')+n+'.in',None
         raw=body(n,{k:v for k,v in q.items()if k!='supply'})
+        if early:
+            from .panel_prearmed import prepare
+            raw=prepare(m,n,feed,ready_proofs)
         final=replace(raw)
+        if 'rail_gate' in methods:
+            final=simplify_rail(n,q,line,final,feed,rail_proofs)
+        seal=bool(seal_enabled and q.get('behavior')=='latch' and line and q.get('reset')
+                  and not q.get('release_ms') and feed.get(line,{}).get('found'))
+        if seal:
+            # One normally-open contact of this very output parallels only
+            # the request. The reset cut remains in series with BOTH paths.
+            request=replace(body(n,{k:v for k,v in q.items()if k not in ('supply','reset')}))
+            enabled=('!',replace(parse(q['reset'])))
+            final=('&',enabled,('|',request,n))
         legs=[('SET',final,'A.'+n)]
         raw_edge=replace(parse(q['expr'])) if q.get('behavior','comb')in ('hold','edge') else None
         separate_edge=raw_edge is not None and raw_edge!=final
         if separate_edge:legs.append(('TRIGGER',raw_edge,'EDGE.'+n))
-        if 'reset'in q:legs.append(('RESET',replace(parse(q['reset'])),'RESET.'+n))
+        if 'reset'in q and not seal:legs.append(('RESET',replace(parse(q['reset'])),'RESET.'+n))
         ok=True;start=len(points)
         for branch,tree,z in legs:
             if tree==line and branch=='SET':
                 continue
-            t=select(n,branch,tree)
+            if seal:
+                t=('&',select(n,'PERMIT',enabled),('|',select(n,'PICKUP',request),('no',n)))
+            else:t=select(n,branch,tree)
+            if diverse and branch=='RESET':t=synthesize(n,t,diverse)
             batch.append(dict(signal=n,supply=line or 'DRY',branch=branch,origin=positive,end=z,
                       parts=list(t[1:]) if t[0]=='&'else[t],expected=tree))
         kind='condition' if missing else 'dry'if not powered else q['strategy']if q.get('strategy')else q['role']
-        rows.append(dict(signal=n,supply=line or 'DRY',source=positive,back=negative,request=positive if final==line else'A.'+n,reset='RESET.'+n if 'reset'in q else None,
+        rows.append(dict(signal=n,supply=line or 'DRY',source=positive,back=negative,request=positive if final==line else'A.'+n,reset='RESET.'+n if 'reset'in q and not seal else None,
             trigger=('EDGE.'+n if separate_edge else (positive if final==line else 'A.'+n) if raw_edge is not None else None),
             role=q['role'],kind=kind,group=None,points=[x['id']for x in points[start:]],behavior=q.get('behavior','comb'),
             supply_unassigned=missing,closed_supply=not missing and (not powered or feed[line]['found']),
             proof=ok,refs=q['refs']))
+        if seal:rows[-1]['self_hold']=True
+        if n in factors:
+            rows[-1].update(predicate=True,branch_domain=feed[line]['domain'],consumer_supply=factors[n])
     # Reuse a complete series prefix only on the same positive rail.
     # A branch can only fork outwards. No merging of two outputs, no reuse of safety/actuator groups.
     bundles=defaultdict(list);folded=[]
     module_lookup={s:code for code,d in m['modules'].items()for s in d['functions']}
+    sealed={r['signal'] for r in rows if r.get('self_hold')}
     for record in batch:
         q=m['logic'][record['signal']]
         rail=record['supply']
-        allowed=rail!='DRY' and 'prefix'in m['settings']['passes'] and not (q.get('critical') or q.get('target')or
+        allowed=record['signal'] not in sealed and rail!='DRY' and 'prefix'in m['settings']['passes'] and not (q.get('critical') or q.get('target')or
                  q.get('group') or any(record['signal'] in x for x in m['settings'].get('separate',[])) or q.get('role')in ('command','trip','interlock','dry'))
         key=(rail,record['branch'],module_lookup.get(record['signal'],record['signal']) if allowed else record['signal'])
         if allowed:key=key+(q['role'],)
         bundles[key].append(record)
     byname={t['signal']:t for t in rows}
+    from .panel_edge_projection import pressed_taps
+    pressed=pressed_taps(m,batch)
     def make(items,origin,prev,rail,branch):
         left=list(items)
         # Split recursively by useful common series terms. Every load keeps a private suffix.
@@ -279,11 +359,42 @@ def lower(m,b,ctrl,run=None):
             v['branch']=branch
             valid.append(v);points.extend(own)
             row=byname[n];row['proof']=row['proof']and v['passed']
-            row['points']+=[s['id'] for s in path]
+            row['points']+=[s['id'] for s in path if s['id'] not in row['points']]
             row.setdefault('branches',{})[branch]=[s['id']for s in path]
     for key,vs in bundles.items():
         ensure(len({q['origin']for q in vs})==1,'Расхождение начальных точек контуров')
-        make(vs,vs[0]['origin'],[],key[0],key[1])
+        name=vs[0]['signal']
+        if name in pressed and key[1] in ('SET','TRIGGER'):
+            ensure(len(vs)==1,'Вход одной команды нельзя разделить с другим выходом')
+            if key[1]=='TRIGGER':continue
+            arm=vs[0];rail=key[0];contact=('no',pressed[name])
+            edge=next(z for z in batch if z['signal']==name and z['branch']=='TRIGGER')
+            make([edge],edge['origin'],[],rail,'TRIGGER')
+            port=points[-1]
+            ensure((port['output'],port['drive'],port['right'])==(name,pressed[name],edge['end']),
+                   'Привязка контакта к приёму нажатия')
+            port['tap_for']=['TRIGGER','SET']
+            arm['parts'].remove(contact)
+            make(vs,edge['end'],[port],rail,'SET')
+            byname[name]['edge_tap']=dict(contact=port['id'],source=pressed[name],net=edge['end'],
+                                          saved=1,separate_release=True)
+        else:
+            make(vs,vs[0]['origin'],[],key[0],key[1])
     ensure(len({p['id']for p in points})==len(points),'Повтор контактов в общем контуре')
-    return dict(supply_map=feed,wire_contacts=points,circuits=rows,wire_proof=valid,shared_lamps=groups,wire_choices=choices,prefixes=folded,
-                embedded=[dict(signal=n,parents=sorted({v for u,v in m['arcs']if u==n}))for n in sorted(passive-set(x['signal'] for x in rows))])
+    ensure(not (injected & {p['drive'] for p in points}),'Остались контакты исключённого повторителя')
+    for n,line in factors.items():
+        incoming=[x for x in points if x['drive']==n]
+        ensure(incoming and all(x['supply']==line for x in incoming),'Несовместимые домены общего условия '+n)
+    if 'side_indication' in methods:ensure(extensions,'Нет подходящих комплектов индикации')
+    if diverse:branches(m,diverse,points)
+    for name in sorted(sealed):
+        own=[p for p in points if p['output']==p['drive']==name]
+        ensure(len(own)==1 and own[0]['kind']=='no','Нет единственного контакта самоподхвата '+name)
+        own[0]['self_hold']=True
+        byname[name]['holding_contact']=own[0]['id']
+    return dict(**({'prepared_conditions':ready_proofs}if ready_proofs else {}),
+                **({'diverse_release':diverse} if diverse else {}),
+                **({'side_indication':extensions} if extensions else {}),
+                **({'request_distribution':True} if 'distribution' in methods else {}),
+                supply_map=feed,protocol_outputs=protocols,instruments=devices,predicate_sources=origins,rail_proofs=rail_proofs,wire_contacts=points,circuits=rows,wire_proof=valid,shared_lamps=groups,wire_choices=choices,prefixes=folded,
+                embedded=[dict(signal=n,parents=sorted({v for u,v in m['arcs']if u==n}))for n in sorted(passive-devices.keys()-set(x['signal'] for x in rows))])

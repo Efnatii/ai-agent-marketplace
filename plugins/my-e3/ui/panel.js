@@ -40,6 +40,7 @@ function setbar(s){
  b.dataset.source=tab;b.scrollLeft=left;toolbarPosition()
 }
 function clearCriterion(){
+ $s('#work tr[data-a=capacity][aria-current]').forEach(row=>row.removeAttribute('aria-current'));
  const d=$('detail');
  if(d.dataset.stock){
    $s('#work tr[data-a=stock][aria-current]').forEach(n=>n.removeAttribute('aria-current'));
@@ -881,10 +882,15 @@ function profile(t,k){
    return side(k,result)
  }
  if(t==='contact'){
+  if(tab==='rated'){
+   const p=contacts[k];
+   return side(p.id,format({'Корпус':p.owner,'Группа':p.group_no,'Выводы':p.pins?.join('–')||'Уточнить','Физический тип':(p.mechanical||p.kind)==='nc'?'Размыкающий':'Замыкающий','От':p.left,'До':p.right})+
+     (bodies[p.owner]?chip(p.owner,'body',p.owner):'')+chip(p.drive,'function')+raw(p))
+  }
   let x=contacts[k],b=bodies[x.owner],f=D.frames.find(y=>y.seq==opts.seq)||D.frames[0],actual=drawContact(x,codeState(f));
   return side(x.id,contactSample(x,actual)+cadObservation.coilDetail(x.owner,f)+(x.released_input?note(x.projected?'Архив. Показано исходное положение по карточке. Проверка механики требует новой сборки.':'Сигнал равен 1 при отпущенном механизме.'):'')+format({'Условие в формуле':x.kind==='nc'?'Отрицание':'Прямое','Корпус':b?.id||x.owner,'Группа':x.group_no,'Выводы':x.pins?.join('–')||'Уточнить','Физический тип':(x.mechanical||x.kind)==='nc'?'Размыкающий':'Замыкающий','От':x.left,'До':x.right,'Кадр':f.seq,'Состояние':actual.closed?'Замкнут':'Разомкнут'})+chip('Корпус','body',x.owner)+chip(x.drive,'function')+raw(x))
  }
- if(t==='body'){let x=bodies[k];return side(k,schemaInk.swatch(coil[x.id]?'coil':schemaInk.signal(x.source))+heading(x.source)+cadObservation.coilDetail(x.id,D.frames?.find(f=>f.seq===opts.seq)||D.frames?.[0])+format({'Исполнение':x.article,'Питание':x.supply,'Цепь':x.domain,'Занято':pctx(x.assigned,x.capacity),'Включение, мс':x.make,'Возврат, мс':x.release,'Ток, мА':x.ma})+chip(x.driver,'function')+split('Плечи',x.pins.map(p=>contacts[p]?chip(p,'contact'):mono(p)).join(''))+note(x.basis)+raw(x))}
+ if(t==='body'){let x=bodies[k];return side(k,schemaInk.swatch(coil[x.id]?'coil':schemaInk.signal(x.source))+heading(x.source)+cadObservation.coilDetail(x.id,tab==='rated'?null:D.frames?.find(f=>f.seq===opts.seq)||D.frames?.[0])+format({'Исполнение':x.article,'Питание':x.supply,'Цепь':x.domain,'Занято':pctx(x.assigned,x.capacity),'Включение, мс':x.make,'Возврат, мс':x.release,'Ток, мА':x.ma})+chip(x.driver,'function')+split('Плечи',x.pins.map(p=>contacts[p]?chip(p,'contact'):mono(p)).join(''))+note(x.basis)+raw(x))}
  if(t==='source'){
   const x=src[k],p=M.proof[k]||{};if(!x)return side(k,note('Сведения в составе источника'));
   const linkList=Object.entries(p.links||{}).flatMap(([kind,ids])=>ids.map(id=>names[id]?chip(id,'function'):DUTY[id]?chip(id,'duty'):events[id]?chip(id,'plot'):kind==='obligations'?chip(id,'obligation'):extra.some(q=>q.id===id)?chip(id,'resource'):D.external.some(q=>q.id===id)?chip(id,'external'):mono(id)+' '));
@@ -947,6 +953,7 @@ function profile(t,k){
 }
 function jump(t,k){if(k)sel[t]=k;if(t!==tab)hide();tab=t;query='';pg=0;render();$('work').scrollTop=0;let el=document.querySelector('#nav .on');el?.scrollIntoView({block:'nearest',inline:'nearest'})}
 function fire(t,k,preferred){
+ if(t.startsWith('sp:'))return spaceBoard.act(t.slice(3),k);
  if(t==='permitRow')return permitView.select(+k);
  if(t==='permitPath')return permitView.follow(k);
  if(t.startsWith('cmp:'))return comparisonBoard.action(t.slice(4),k);
@@ -995,6 +1002,14 @@ function fire(t,k,preferred){
  if(t==='modeFamily'){opts.family=k;return jump('current','warnings')}
  if(t==='witness'){let [id,v]=k.split('|'),r=fn[id]?.witness?.[v];if(r){delete opts.occurrence;opts.seq=r.frame;render()}return}
  if(t==='gotoPath'){let [id,v]=k.split('|');opts.signal=id;hide();return jump('control',v)}
+ if(t==='ratedLine'){opts.ratedLine=k;hide();return jump('rated','ratedGrid')}
+ if(t==='ctSeries'){opts.ctMode='amps';opts.ctEntry=k;hide();return jump('rated','ratedCT')}
+ if(t==='originPickup'){
+   const [period,coil,at]=JSON.parse(k);
+   opts.feedCase=period;opts.feedPick=coil+'@'+at;opts.feedFilter='trace';hide();return jump('rated','ratedEnergy')
+ }
+ if(t==='pickupView'){opts.feedPick=k;opts.feedFilter='trace';hide();return jump('rated','ratedEnergy')}
+ if(t==='ratedSupply'){opts.ratedSupply=k;hide();return jump('rated','ratedCurrentSteps')}
  if(t==='gotoTree'){opts.tree=k;return jump('decision','logic')}
  if(t==='focus'){let [id,v]=k.split('|');opts.seq=+id;opts.signal=v;return jump('control','SET')}
  if(t==='plot'||t==='states'){
@@ -1165,7 +1180,7 @@ async function init(){
      if(!first)hide();
      if(['criteria','basis','tests'].includes(mode)&&zone)opts.criterionLink={mode,key:zone};
      if(mode==='matrix'){
-      const allowed=['all',...Object.keys(statusKey),'concurrent','audit_only'];
+      const allowed=['all',...Object.keys(statusKey),'concurrent','audit_only','in_review'];
       opts.grade=allowed.includes(zone)?zone:'all';
       if(encoded&&location.hash.split('/')[3]){
        let id='';try{id=decodeURIComponent(location.hash.split('/')[3])}catch{}

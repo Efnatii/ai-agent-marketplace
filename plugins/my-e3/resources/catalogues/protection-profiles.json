@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "series": [
+    {
+      "maker": "КЭАЗ",
+      "name": "OptiMat T250H ETE",
+      "kind": "ETE",
+      "poles": 4,
+      "articles": {
+        "356362": {
+          "rated_a": 100,
+          "ir_a": [
+            40,
+            45,
+            50,
+            56,
+            63,
+            70,
+            75,
+            80,
+            90,
+            100
+          ],
+          "ii_disputed": true
+        },
+        "356363": {
+          "rated_a": 250,
+          "ir_a": [
+            100,
+            112,
+            125,
+            140,
+            150,
+            160,
+            180,
+            200,
+            225,
+            250
+          ],
+          "ii_disputed": false
+        }
+      },
+      "short_multipliers": [
+        2,
+        2.5,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12
+      ],
+      "instant_multipliers": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "threshold_tolerance_pct": 10,
+      "short_ms": {
+        "100": [
+          70,
+          130
+        ],
+        "200": [
+          170,
+          230
+        ],
+        "300": [
+          255,
+          345
+        ],
+        "400": [
+          340,
+          460
+        ]
+      },
+      "instant_limit_ms": 50,
+      "long_s": [
+        15,
+        30,
+        60,
+        120,
+        240
+      ],
+      "long_tolerance_pct": 10,
+      "long_multiple": 1.5,
+      "conventional": {
+        "no_trip": 1.05,
+        "trip": 1.3,
+        "span_s": 7200
+      },
+      "thermal_memory_s": {
+        "long": 600,
+        "short": 300
+      },
+      "zones": {
+        "available": false,
+        "compatible": [
+          "T400",
+          "T630"
+        ],
+        "module": "MZSI"
+      },
+      "sources": [
+        {
+          "url": "https://files.keaz.ru/f/52693/re-vikluchateley-optimat-t-rascepiteli-etn-eta-ete.pdf#page=27",
+          "sha256": "9abea523de24393e26c17f56ba7a396c045318d706ef71d7f69bd32848a34fc1",
+          "pages": [
+            27
+          ]
+        },
+        {
+          "url": "https://files.keaz.ru/f/59131/katalog-optimat-t.pdf?1754632185=#page=15",
+          "sha256": "f1e71b286765d2bf34012a373214ab12858675ce13e088b0a3a259807656461f",
+          "pages": [
+            15,
+            27,
+            81
+          ]
+        }
+      ]
+    }
+  ]
+}

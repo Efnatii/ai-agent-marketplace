@@ -60,7 +60,7 @@ def inspect(data,rows):
             remote=[]
             causes=[]
             if c['supply']=='DRY':causes.append('external_load')
-            elif c.get('behavior','comb') not in ('comb','threshold') or pin!='request':
+            elif (c.get('behavior','comb') not in ('comb','threshold') and not c.get('self_hold')) or pin!='request':
                 # The input of a time or memory unit is not its switched output.
                 causes.append('command_port')
             else:
@@ -108,7 +108,7 @@ def inspect(data,rows):
         if r['mode']=='direct' and kind=='series' and not unknown and values:
             from .panel_contact_ledger import load_check
             r['load']=load_check(values,r.get('domain'),r.get('rating'))
-        if r.get('load') and r['mode']=='stage' and (kind!='series' or unknown or consumers!=set(r['feeds'])):
+        if r.get('load') and r['mode'] in ('stage','shared') and (kind!='series' or unknown or consumers!=set(r['feeds'])):
             # Do not qualify the entire pole by the first matched coil.
             r['load']['missing'].append('network')
             if r['load']['within'] is not False:r['load']['within']=None

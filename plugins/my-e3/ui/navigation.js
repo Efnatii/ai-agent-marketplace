@@ -1,9 +1,9 @@
 /* The same route identifies a work tab, a direct destination and a deep link.
    A group owns no data. Changing it must not replace the project or the trial. */
 const panelGroups=[
- ['Устройство','control power flow progress logic parts:bodies parts:terminals inputs'],
+ ['Устройство','control power flow progress logic parts:bodies parts:terminals inputs placement'],
  ['Библиотека','parts:stock parts:symbols parts:resources'],
- ['Симуляция','state trace schedule clock memory joins ownership'],
+ ['Симуляция','rated state trace schedule clock memory joins ownership'],
  ['Электрика','current availability inrush operation protect physical pickup battery parts:power'],
  ['Оптимизация','study branch decision balance'],
  ['Проект','catalogue:matrix catalogue:basis catalogue:tests sources findings journal alarms']
@@ -16,7 +16,7 @@ const workTitles={
 };
 const latestView=new Map(),latestGroup=new Map();
 const routeOwner=(id,m)=>{
- if(id==='catalogue')return id+':'+({criteria:'matrix',scope:'basis',routes:'basis',comparisons:'basis',sourcePorts:'basis',roles:'matrix',experiments:'tests',other:'tests'}[m]||m||'matrix');
+ if(id==='catalogue')return id+':'+({criteria:'matrix',scope:'basis',origins:'basis',routes:'basis',comparisons:'basis',sourcePorts:'basis',roles:'matrix',experiments:'tests',other:'tests'}[m]||m||'matrix');
  return id==='parts'?id+':'+({matched:'bodies',range:'terminals',stockroom:'resources',loads:'power'}[m]||m||'bodies'):id
 };
 function groupRows(){
@@ -29,6 +29,8 @@ function workModes(id){
  const has=k=>Object.hasOwn(D,k)?Array.isArray(D[k])?D[k].length>0:!!D[k]:!!M.view_sizes?.[k];
  if(reduced&&(['logic','decision','sources','alarms'].includes(id)||id==='trace'&&!has('scenarios')&&!has('bench')))return [];
  switch(id){
+ case 'placement':return spaceBoard.views();
+ case 'rated':return serviceBoard.views();
  case 'control':{
   const q=circuit?.[opts.signal]||D.circuits?.find(x=>x.signal===(opts.signal||chosen))||D.circuits?.[0];
   const defaults=M.branch_keys?.[opts.signal||chosen]||Object.values(M.branch_keys||{})[0]||['SET'];
@@ -52,12 +54,13 @@ function workModes(id){
    ...(has('port_banks')?[['channels','Пары']]:[]),...(has('port_answers')?[['returns','Ответы']]:[]),['through','Транзит'],['tap','С отбором'],['in','Входы'],['out','Выходы'],['outside','Смежные'],['unknown','Без подтверждения'],['flags','Вопросы'],...(has('withdrawal')?[['withdrawal','Без чтения']]:[])]:
   [['all','Все'],['unknown','Не подтверждены'],['in','Входы'],['out','Выходы'],['rest','Другие']];
  case 'sources':return [['registry',M.source.edition||'Реестр'],['risks','Критерии · '+M.criteria.length],['tasks','Группы'],['evidence','Проверки'],['parents','Наследование']];
- case 'alarms':return [['issues','Ограничения'],...(has('trip_voltage')?[['outages','Останов и U']]:[]),['danger','Отказы разрыва'],['audit','Открытые условия']];
+ case 'alarms':if(M.operating)return [['issues','Ограничения']];return [['issues','Ограничения'],...(has('trip_voltage')?[['outages','Останов и U']]:[]),['danger','Отказы разрыва'],['audit','Открытые условия']];
  case 'balance':return [['phase','По полюсам'],['paths','Пути питания'],['loads','Нагрузки'],['options','Перебор']];
  case 'catalogue':{
   const applied=D.contract_results||M.contracts||[],refs=new Set(M.criteria.map(c=>c.id));
   const n=refs.size?applied.filter(x=>!refs.has(x.ref)).length:0;
   return [...(refs.size&&hasSection('contract_results')?[['matrix','Результаты']]:[]),['criteria','Исходный текст · '+M.criteria.length],['basis',M.source.edition||'Основания'],['scope','Сверка'],
+    ...(hasSection('basis_queue')&&M.summary?.basis_queue?.records?[['origins','Пересмотр · '+M.summary.basis_queue.records]]:[]),
     ...(M.screening?[['routes','Вся книга'],['roles','Роли требований']]:[]),
     ...(hasSection('scope_tests')?[['comparisons','Сопоставления']]:[]),
     ...(hasSection('source_interfaces')?[['sourcePorts','Стыки по пунктам']]:[]),
@@ -83,8 +86,11 @@ function workModes(id){
   ...(has('effect_paths')?[['effects','От входа до действия']]:[]),
   ...(has('transfer_paths')?[['transfer','Перенос и возврат']]:[]),...(has('contrast_runs')?[['contrast','Две истории']]:[]),
   ...(has('module_loops')?[['feedback','Взаимные зависимости']]:[]),...(has('link_followup')?[['followup','Что проверять']]:[]),
-  ['gaps','Без отдельной пары'],['paired','Проверенные пары'],['coupled','Меняются вместе'],['candidate','Для проверки'],['history','С памятью']];
- case 'ownership':return [['common','Общие аппараты'],...(M.delivery?.before?[['groupDelta','Изменения групп']]:[]),['loss','Потеря функций'],['inputs','Контакты входов'],
+  ['gaps','Без отдельной пары'],['paired','Проверенные пары'],['coupled','Меняются вместе'],['candidate','Для проверки'],['history','Нужна история'],
+  ...(has('stimulus_tests')?[['stimulated','Изменён вход']]:[]),
+  ...(M.summary?.interfaces_tested?.conditioned?.attempts?[['conditioned','Общее условие']]:[]),
+  ...(M.summary?.interfaces_tested?.history_pairs?[['history_pair','Пары историй']]:[])];
+ case 'ownership':return [['common','Общие аппараты'],...(M.delivery?.before?[['groupDelta','Изменения групп']]:[]),...(M.operating?[]:[['loss','Потеря функций']]),...(hasSection('input_demand')?[['inputs','Контакты входов']]:[]),
   ...(has('failed_pairs')?[['held','До и после']]:[]),...(has('fault_conditions')?[['losses','Потерянные условия']]:[]),
   ...(hasSection('fault_gaps')?[['deferred','Охват']]:[]),...(has('open_contacts')?[['unassigned','Группы без выводов']]:[]),
   ...(has('common_failures')?[['paired','Отказ двух ветвей']]:[]),...(hasSection('contact_ledger')?[['feed','Нагрузка групп'],['unbound','Без выводов']]:[]),
@@ -95,7 +101,7 @@ function workModes(id){
   ['limits','Токи КЗ','pair_limits'],['ct','Цепи ТТ','ct_circuits'],['inlets','Вводы и связь','inlet_paths'],
   ['coordination','Характеристики защит','protection_evidence'],['thermal','Тепловой предел','thermal_paths'],['meters','Петли ТТ','loop_evidence'],['bonds','Измерения PE','bond_evidence'],['voltages','Длительность и U','voltage_duties'],['cuts','Отключение','feeder_cuts'],['pe','Непрерывность PE','pe_routes'],['secondary','Разделение','isolated_outputs']].filter(x=>has(x[2]));
  case 'pickup':return [['wiring','Место измерения','instrument_channels'],['values','Пороги','measurement_quality'],['motion','Исполнение','plant_events']].filter(x=>has(x[2]));
- case 'availability':return [['levels','Наличие'],...(has('reserve_sources')?[['survival','Питание при отказе']]:[]),['pairs','Общие отказы'],['lost','По аппаратам'],...(has('feed_review')?[['feeds','Выбор питания']]:[])];
+ case 'availability':if(M.operating)return [['levels','Питание']];return [['levels','Наличие'],...(has('reserve_sources')?[['survival','Питание при отказе']]:[]),['pairs','Общие отказы'],['lost','По аппаратам'],...(has('feed_review')?[['feeds','Выбор питания']]:[])];
  case 'inrush':return [['summary','По питанию'],...(has('simultaneous')?[['peaks','Одновременный максимум']]:[]),['members','Потребители'],['cases','По сценариям']];
  case 'study':{
     if(!hasSection('study'))return [['comparison','Сравнение']];

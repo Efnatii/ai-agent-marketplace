@@ -163,6 +163,7 @@ def contact_projection(modules,results):
 def context(name,b):
     from .panel import engine_hash,state
     from .panel_trace import proof_for,assessment_index
+    from .panel_regime import extra
     from .panel_qualification import proof_status
     from .panel_review import display as review_packet
     it=b['editor']['intent']
@@ -193,7 +194,8 @@ def context(name,b):
         cold_read=cold,current=cold is not False and not drift and b.get('engine')==engine_hash() and state(name)[1]==ref and b.get('build')==active['build'],
         drift=drift,fingerprint=ref['fingerprint'],summary=b['summary'],
         proof=proof,assessment=assessment_index(proof,b['results'].get('contract_results',[])),
-        records=registry['records'],criteria=registry['criteria'],screening=it.get('screening'),
+        records=registry['records'],criteria=registry['criteria']+extra(it),screening=it.get('screening'),
+        operating=b['results'].get('operating_scope'),scope_source=(it.get('regime_log')or [None])[-1],
         source=registry['source'],source_receipt=registry.get('source_receipt'),
         modules=it.get('modules',[]),parents=it.get('parents',[]),
         settings=it.get('settings',{}),frozen=it.get('frozen'),embedded=it.get('embedded',False),
@@ -220,8 +222,8 @@ def _study_views(study):
 def template(model,parts,glyphs,hosted=False):
     ui=ROOT/'ui'
     tpl=(ui/'panel.html').read_text('utf8')
-    code='\n'.join((ui/f).read_text('utf8')for f in ('cad-ink.js','cad-products.js','cad-picker.js','cad-library.js','panel.js','evidence.js','requirement-map.js','diagnostics.js','criterion-trace.js','supplies.js','protection.js','trials.js','decision-evidence.js','contact-ledger.js','grid-review.js','port-map.js','checkpoint.js','review-window.js','functional-routes.js','chronology.js','timerange.js','operators.js','statecost.js','acload.js','lineage.js','memory.js','drafting.js','junctions.js','role-signs.js','logic-field.js','bus-field.js','drafting-circuit.js','power-graph.js','pole-view.js','cad-observation.js','cad-tools.js','cad-marks.js','cad-controls.js','cad-resources.js','cad-readings.js','cad-permits.js','cad-sheets.js','interval-plot.js','compare-data.js','compare.js','origin.js','navigation.js','workspace.js'))
-    style='\n'.join((ui/f).read_text('utf8')for f in ('panel.css','workspace.css','diagnostics.css','drafting.css','navigation.css','origin.css','cad-details.css','compare.css','cad-picker.css','cad-surface.css'))
+    code='\n'.join((ui/f).read_text('utf8')for f in ('cad-ink.js','cad-products.js','cad-picker.js','cad-library.js','panel.js','operating.js','placement.js','evidence.js','requirement-map.js','diagnostics.js','criterion-trace.js','supplies.js','protection.js','trials.js','decision-evidence.js','contact-ledger.js','grid-review.js','port-map.js','checkpoint.js','review-window.js','functional-routes.js','chronology.js','timerange.js','operators.js','statecost.js','acload.js','lineage.js','memory.js','drafting.js','junctions.js','role-signs.js','logic-field.js','bus-field.js','drafting-circuit.js','power-graph.js','pole-view.js','cad-observation.js','cad-tools.js','cad-marks.js','cad-controls.js','cad-resources.js','cad-readings.js','cad-permits.js','cad-sheets.js','interval-plot.js','compare-data.js','compare.js','origin.js','navigation.js','workspace.js'))
+    style='\n'.join((ui/f).read_text('utf8')for f in ('panel.css','workspace.css','diagnostics.css','drafting.css','navigation.css','origin.css','cad-details.css','compare.css','cad-picker.css','cad-surface.css','operating.css','placement.css'))
     csp="'sha256-"+b64(sha256(code.encode('utf8')).digest())+"'"
     tpl=tpl.replace("script-src 'unsafe-inline'","script-src "+csp)
     if hosted:tpl=tpl.replace("connect-src 'none'","connect-src 'self'")

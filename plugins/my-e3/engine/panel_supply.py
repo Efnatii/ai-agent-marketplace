@@ -82,6 +82,17 @@ def evaluate(m,b,feeds):
     if not points:
         return dict(source_states=[],source_losses=[],source_pairs=[],source_routes=[],
                     source_analysis=dict(monitored=0,unknown=pending,devices=0,common=0))
+    if m.get('operating_scope'):
+        profile,conditions=next(profiles(m))
+        base,graph=propagate(b,**conditions,observe=points)
+        pins=routes(b,graph,conditions,base,points)
+        state=dict(id=profile,grid=list(conditions['grids']),mode='line',stored=False,
+                   commands={},state=base['observed'],unresolved=pending,tested=0)
+        return dict(source_states=[state],source_losses=[],source_pairs=[],
+                    source_routes=[dict(profile=profile,pins=pins)],
+                    source_analysis=dict(monitored=len(points),unknown=pending,profiles=1,devices=0,
+                        trials=0,recorded_changes=0,common=0,gains=0,nominal_only=True,
+                        scope='Питание в штатном положении аппаратов'))
     groups=defaultdict(dict)
     # A ring current sensor is not a disconnect in its primary circuit.
     # Continuity of copper, PE and N is outside this single-device experiment.

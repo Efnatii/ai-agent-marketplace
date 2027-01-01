@@ -80,6 +80,7 @@ def function_evidence(model,data,proof):
     time_cells={r['signal']:r for r in data.get('cell_plan',[]) if r.get('ms')}
     circuits={r['signal']:r for r in data.get('circuits',[])}
     installed={r['id']:r for r in data.get('wire_contacts',[])}
+    sent={r['signal']:r for r in data.get('protocol_checks',())}
     predecessors=defaultdict(list)
     successors=defaultdict(list)
     for a,b in model['arcs']:
@@ -157,9 +158,22 @@ def function_evidence(model,data,proof):
         if actuator and not observed[n]:reasons.append('delivery')
         external=sorted(set().union(*(boundary[k]for k in roots[n]|{n})))
         if external:reasons.append('external')
-        link_ids=branch.get('points',[]) if branch else []
-        if not branch:reasons.append('logical_only')
-        elif not branch.get('proof') or not branch.get('closed_supply'):reasons.append('physical_path')
+        passive=data.get('passive_map',{}).get(n)
+        if passive is not None:
+            compiled=passive if passive['complete'] else None
+        else:
+            compiled=data.get('compiled_predicates',{}).get(n)
+        link_ids=branch.get('points',[]) if branch else (compiled or {}).get('contacts',[])
+        instrument=data.get('instruments',{}).get(n)
+        payload=data.get('protocol_outputs',{}).get(n)
+        if payload:
+            if not (sent.get(n,{}).get('passed') and payload['formula_verified']):reasons.append('data_check')
+            if not payload['transmission_verified']:reasons.append('register_missing')
+        elif instrument:
+            if not instrument['condition_proven']:reasons.append('local')
+            if not instrument['physical_confirmed']:reasons.append('instrument_setting')
+        elif not branch and not compiled:reasons.append('logical_only')
+        elif branch and (not branch.get('proof') or not branch.get('closed_supply')):reasons.append('physical_path')
         owners=sorted({installed[i]['owner']for i in link_ids if i in installed})
         if any(i not in installed or not installed[i].get('pins')for i in link_ids):reasons.append('terminals_unknown')
         open_in=[u for u in roots[n] if u in used_inputs and not used_inputs[u]['verified']]
@@ -168,7 +182,7 @@ def function_evidence(model,data,proof):
         if q.get('evidence'):reasons.append('evidence')
         if n in time_cells and not (time_cells[n].get('device')or{}).get('confirmed'):
             reasons.append('timer_mode')
-        limits={'input_capacity','external','evidence','terminals_unknown','timer_mode'}
+        limits={'input_capacity','external','evidence','terminals_unknown','timer_mode','register_missing','instrument_setting'}
         model_ok=not set(reasons)-limits
         state='failed' if failures[n] or not local else 'observed' if model_ok else 'partial' if direct[n] else 'unobserved'
         address=model['owners']['logic.'+n][0]
@@ -179,6 +193,8 @@ def function_evidence(model,data,proof):
              local=local,truth_rows=sum(x['rows']for x in truth),symbolic=[x['branch']for x in truth if x.get('method')=='symbolic_conduction'],state_proof=seq.get(n,{}).get('passed'),
              memory=memory.get(n,{}).get('has_pair'),requires_history=n in history,
              demanded=sorted(expected.get(n,{})),implicit_initial=initial,hardware=owners,path=bool(branch and branch['proof']),
+             representation='protocol' if payload else 'instrument' if instrument else 'branch' if branch else 'embedded' if compiled else 'expression',
+             compiled_into=(compiled or {}).get('targets',[]),passive_review=passive is not None,
              command_seen=sorted(observed[n]),switched=sorted(changed[n]),properties=sorted(checked_properties[n]),
              mentions=mentions[n],checks=direct[n],conflicts=failures[n],joins=deps,demonstrated=seen,
              uncertain_inputs=sorted(open_in),open_ports=external,findings=concerns[n],reasons=reasons,state=state,

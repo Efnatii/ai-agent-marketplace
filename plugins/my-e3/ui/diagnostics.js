@@ -181,8 +181,9 @@ function firstCheck(rows){
  const label=failed?mismatchCaption(t):t.title;
   return div('<div class="reason">'+esc(label)+'</div>'+(moments?div(moments,'measureTimes'):''),failed?'observed failReason':'observed')
 }
-const statusKey={wrong:['×','Расхождение'],open:['?','Не хватает данных'],right:['✓','Совпало'],absent:['–','Нет проверки'],review:['↺','Пересмотр'],past:['·','История']};
+const statusKey={operating:['◎','Граница расчёта'],wrong:['×','Расхождение'],open:['?','Не хватает данных'],right:['✓','Совпало'],absent:['–','Нет проверки'],review:['↺','Пересмотр'],past:['·','История']};
 function statusNote(k){
+ if(M.operating?.criterion===k)return chip('Граница расчёта','jump','rated|ratedSelection');
  const r=M.assessment?.[k];if(!r)return '';
  const tone=r.status==='wrong'?'bad':r.status==='right'?'good':'alert';
  const more=[r.in_review&&r.status!=='review'?'На пересмотре':'',r.matched?.length?'Совпало '+r.matched.length:'',r.failed?.length?'Расхождений '+r.failed.length:'',r.open?.length?'Нет данных '+r.open.length:'',r.audit_only?'Только общая проверка':''].filter(Boolean);
@@ -197,16 +198,16 @@ function matrixBoard(applied){
  const rows=M.criteria.map(q=>{
   const list=groups.get(q.id)||[],failed=list.filter(v=>v.passed===false),pending=list.filter(v=>v.passed==null);
   const info=M.assessment?.[q.id]||{};
-  const kind=info.status||(M.proof?.[q.id]?.active===false?'past':failed.length?'wrong':pending.length?'open':list.length?'right':'absent');
+  const kind=M.operating?.criterion===q.id?'operating':info.status||(M.proof?.[q.id]?.active===false?'past':failed.length?'wrong':pending.length?'open':list.length?'right':'absent');
   const title=q.text.replace(/\\/g,'').split('\n')[0].replace(/^\s*\d+[.)]\s*/,'').trim();
   const names=uniq(list.map(t=>t.title).filter(Boolean));
-  const label=q.title||(title.length>120&&names.length&&names.join(' · ').length<title.length
+  const label=kind==='operating'?'Только номинальный режим. Оборудование исправно.':q.title||(title.length>120&&names.length&&names.join(' · ').length<title.length
     ?(names.length>1?'Проверки · ':'Проверка · ')+names.join(' · '):title);
   return {q,kind,list,title,label,failed,pending,info}
  });
  const count=k=>rows.filter(r=>r.kind===k).length;
  const pick=opts.grade||'all',choose=(k,n)=>btn(n,'focusGrade',k,(pick===k?'on ':'')+k);
- const supplementary=[['in_review','↺ В очереди'],['concurrent','* Замечания диагностики'],['audit_only','○ Только общая проверка']];
+ const supplementary=[...(M.operating?[]:[['in_review','↺ В очереди']]),['concurrent','* Замечания диагностики'],['audit_only','○ Только общая проверка']];
  const controls=choose('all','Все · '+rows.length)+Object.entries(statusKey).filter(([k])=>count(k)).map(([k,v])=>choose(k,v.join(' ')+' · '+count(k))).join('')+
    supplementary.map(([key,label])=>{const n=rows.filter(o=>o.kind!=='past'&&o.info[key]).length;return n?choose(key,label+' · '+n):''}).join('');
  const active=rows.filter(r=>(pick==='all'||r.kind===pick||r.kind!=='past'&&supplementary.some(([k])=>pick===k&&r.info[k]))&&(!query||match(r.q)||match(r.list)));
@@ -230,7 +231,7 @@ function matrixBoard(applied){
  const keyed=keys.filter(t=>t.experiment);
  const experiments=keys.length&&keyed.length===keys.length?'  ·  Опытов '+uniq(keyed.map(t=>t.experiment)).length:'';
  const total=active.length===rows.length?'Проверок по критериям ':'Проверок по выборке ';
- const footText=total+keys.length+'  ·  Совпали '+keys.filter(x=>x.passed===true).length+'  ·  Расхождения '+keys.filter(x=>x.passed===false).length+'  ·  Не хватает данных '+keys.filter(x=>x.passed==null).length;
+ const footText=active.length===1&&active[0].kind==='operating'?chip('Состав расчёта','jump','rated|ratedSelection'):total+keys.length+'  ·  Совпали '+keys.filter(x=>x.passed===true).length+'  ·  Расхождения '+keys.filter(x=>x.passed===false).length+'  ·  Не хватает данных '+keys.filter(x=>x.passed==null).length;
  sheet(div(controls,'gradeBar')+(active.length?div(columns,'resultGrid'):note('Нет подходящих пунктов'))+
-   div(sub(footText+experiments),'checkTotal'),'Знак у ID показывает итог по критерию. В числовых графах указано количество проверок.')
+   div(active.length===1&&active[0].kind==='operating'?footText:sub(footText+experiments),'checkTotal'),'Знак у ID показывает итог по критерию. В числовых графах указано количество проверок.')
 }

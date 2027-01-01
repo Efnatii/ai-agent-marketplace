@@ -1,0 +1,1141 @@
+{
+  "version": 1,
+  "maintained_trials": [
+    {
+      "family": "3SU1",
+      "prior": "3SU1000-0AB10-0AA0",
+      "article": "3SU1000-0AA10-0AA0",
+      "type": "push_release",
+      "service": "ordinary",
+      "color": "black",
+      "cutout_mm": 22,
+      "source": "https://support.industry.siemens.com/teddatasheet/?caller=SIOS&format=pdf&language=en&mlfbs=3SU1000-0AA10-0AA0",
+      "scope": "Только гипотеза действия кнопки. Отдельно проверить комплектацию, среду и порядок ручного возврата."
+    }
+  ],
+  "pilot_lights": [
+    {
+      "vendor": "Eaton",
+      "article": "216563",
+      "type": "M22-LED230-W",
+      "color": "white",
+      "mains": [
+        "AC"
+      ],
+      "ac_hz": [
+        50,
+        60
+      ],
+      "rated_v": [
+        85,
+        264
+      ],
+      "ma": [
+        5,
+        15
+      ],
+      "manual": "https://doc.r-s-group.com/216563-MOE.pdf#page=1",
+      "sha256": "5f9c4fd8591ac7cf75f1b494a68e072375d3cb58a2f7adb8a8ee27ca14485a73",
+      "scope": "Световой элемент. Линза, держатель, цвет, монтаж и исполнение проверяются отдельно."
+    },
+    {
+      "vendor": "Eaton",
+      "article": "216564",
+      "type": "M22-LED230-R",
+      "color": "red",
+      "mains": [
+        "AC"
+      ],
+      "ac_hz": [
+        50,
+        60
+      ],
+      "rated_v": [
+        85,
+        264
+      ],
+      "ma": [
+        5,
+        15
+      ],
+      "manual": "https://doc.r-s-group.com/216564-MOE.pdf#page=1",
+      "sha256": "a6999da30e410d3d3ead06ec433f6fe869a54c54fcde20ea00969481ac0d2bb4",
+      "scope": "Световой элемент. Линза, держатель, цвет, монтаж и исполнение проверяются отдельно."
+    },
+    {
+      "vendor": "Eaton",
+      "article": "216565",
+      "type": "M22-LED230-G",
+      "color": "green",
+      "mains": [
+        "AC"
+      ],
+      "ac_hz": [
+        50,
+        60
+      ],
+      "rated_v": [
+        85,
+        264
+      ],
+      "ma": [
+        5,
+        15
+      ],
+      "manual": "https://doc.r-s-group.com/216565-MOE.pdf#page=1",
+      "sha256": "21f3952f032d3c00e5259d97b51d50a1f09532561b7db1c757a71b564afbaaf4",
+      "scope": "Световой элемент. Линза, держатель, цвет, монтаж и исполнение проверяются отдельно."
+    },
+    {
+      "vendor": "Eaton",
+      "article": "216557",
+      "type": "M22-LED-W",
+      "color": "white",
+      "mains": [
+        "AC",
+        "DC"
+      ],
+      "ac_hz": [
+        50,
+        60
+      ],
+      "rated_v": [
+        12,
+        30
+      ],
+      "ma": [
+        8,
+        15
+      ],
+      "manual": "https://doc.r-s-group.com/216557-MOE.pdf#page=1",
+      "sha256": "9fc3cb1a4a51ab9abcc035caffad2c4c2df99437e5eadeef683a2e34a577ee00",
+      "scope": "Световой элемент. Линза, держатель, цвет, монтаж и исполнение проверяются отдельно."
+    },
+    {
+      "vendor": "Eaton",
+      "article": "216558",
+      "type": "M22-LED-R",
+      "color": "red",
+      "mains": [
+        "AC",
+        "DC"
+      ],
+      "ac_hz": [
+        50,
+        60
+      ],
+      "rated_v": [
+        12,
+        30
+      ],
+      "ma": [
+        8,
+        15
+      ],
+      "manual": "https://doc.r-s-group.com/216558-MOE.pdf#page=1",
+      "sha256": "e23b73eec107f5eb09d6c6bc3b6d57141cc6bccfe08e4e3e7bc8b0909574e528",
+      "scope": "Световой элемент. Линза, держатель, цвет, монтаж и исполнение проверяются отдельно."
+    },
+    {
+      "vendor": "Eaton",
+      "article": "216559",
+      "type": "M22-LED-G",
+      "color": "green",
+      "mains": [
+        "AC",
+        "DC"
+      ],
+      "ac_hz": [
+        50,
+        60
+      ],
+      "rated_v": [
+        12,
+        30
+      ],
+      "ma": [
+        8,
+        15
+      ],
+      "manual": "https://doc.r-s-group.com/216559-MOE.pdf#page=1",
+      "sha256": "4988f1cd8e32b9e942b05d4ac3d35574e1f997810caec0ae78479b5cb1ce2234",
+      "scope": "Световой элемент. Линза, держатель, цвет, монтаж и исполнение проверяются отдельно."
+    }
+  ],
+  "actuator_loads": [
+    {
+      "article": "357177",
+      "use": "isolated_shared_common",
+      "ac": true,
+      "supply": [
+        195.5,
+        253
+      ],
+      "operating_limit_ma": 500,
+      "rated_w": 20,
+      "power_pins": [
+        "P1",
+        "P2"
+      ],
+      "pins": {
+        "common": "S1",
+        "close": "S2",
+        "open": "S4"
+      },
+      "manual": "https://files.keaz.ru/f/52753/re-privod-motorniy-esmo-optimat-t.pdf#page=2",
+      "sha256": "3b8e0765cbc2d73afdcdceb877e4be01acb7dca29db1b39e41887b9f7470d073",
+      "basis": "КЭАЗ · ГЖИК.303447.022РЭ · таблица 1 и рисунок 2. Ток в работе и мощность указаны раздельно. Пусковой ток не задан."
+    },
+    {
+      "article": "H5CC-A",
+      "use": "timer",
+      "ac": true,
+      "supply": [
+        100,
+        240
+      ],
+      "approx_va": 6.5,
+      "reference": {
+        "voltage": 264,
+        "peak_a": 6.5,
+        "time_ms": 0.74
+      },
+      "manual": "https://assets.omron.eu/downloads/latest/datasheet/en/l220_h5cc_digital_timer_datasheet_en.pdf#page=5",
+      "sha256": "f61bbb2ade6bd3ea000f2a562bb800dee7327d61144c72c7b143a0edb2819063",
+      "basis": "OMRON · H5CC · с. 5. ВА для модели 100–240 В. Бросок тока при 264 В служит для сравнения."
+    },
+    {
+      "article": "1SFL527102R1311",
+      "use": "switch_response",
+      "ac": true,
+      "supply": [
+        100,
+        250
+      ],
+      "reference": {
+        "voltage": 250,
+        "hold_va": 7,
+        "pull_va": 220,
+        "frequency": 50
+      },
+      "manual": "https://empower.abb.com/ecatalog/ec/EN_NA/p/1SFL527102R1311",
+      "basis": "ABB · AF205-40-11-13 · Coil Consumption, 50 Гц. Значения при верхнем номинальном напряжении."
+    },
+    {
+      "article": "LC1DT60ABD",
+      "use": "switch_response",
+      "ac": false,
+      "supply": [
+        24,
+        24
+      ],
+      "hold_w": 7.4,
+      "pull_w": 19,
+      "temperature_c": 20,
+      "manual": "https://media.distributordatasolutions.com/schneider_synd/2023q2/documents/e00a949756e2cd31259e157e277b081dae72749a.pdf#page=2",
+      "sha256": "8fce4a7a163444cd893417db30f49244ad192b63f28c1b4ad723e3d8fc8d4ff2",
+      "basis": "Schneider Electric · LC1DT60ABD · с. 2. Удержание и втягивание при 20 °C. Длительность пика не задана."
+    }
+  ],
+  "synchronism": [
+    {
+      "family": "DEIF",
+      "type": "CSQ-3",
+      "article": "2918030010-02",
+      "roles": [
+        "phase_display"
+      ],
+      "vmin": 380,
+      "vmax": 415,
+      "measure": [
+        "L1",
+        "L2"
+      ],
+      "bus": [
+        "1",
+        "2"
+      ],
+      "incoming": [
+        "5",
+        "6"
+      ],
+      "pins": [
+        "3",
+        "4"
+      ],
+      "rest": "open",
+      "power": "incoming",
+      "power_va": 2,
+      "bus_impedance_ohm_per_v": 2000,
+      "angle_deg": [
+        5,
+        20
+      ],
+      "angle_tolerance_deg": 2,
+      "angle_step_deg": 1,
+      "delta_pct": [
+        1,
+        10
+      ],
+      "tr_mode": "continuous",
+      "options": "Исполнение для морских установок. Диапазон 380–415 В. TR непрерывный. Режим пустой шины выключен.",
+      "rating": {
+        "ac15_a": 3,
+        "ac_v": 250,
+        "dc13_a": 3,
+        "dc_v": 24,
+        "min_ma": null
+      },
+      "source": "https://deif-cdn-umbraco.azureedge.net/media/y1wp02ll/csq-3-data-sheet-4921240263-uk.pdf?rnd=133860858666000000&v=9",
+      "sha256": "aa71d6cd5481e6fe7afc6e1b77589d817053a2d97ce4160bd7bcbac84d1ba58f",
+      "pages": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "family": "DEIF",
+      "type": "HAS-111DG",
+      "article": "2913020060-01",
+      "roles": [
+        "phase_permit",
+        "sync_command"
+      ],
+      "vmin": 415,
+      "vmax": 415,
+      "measure": [
+        "L1",
+        "L2"
+      ],
+      "bus": [
+        "24",
+        "26"
+      ],
+      "incoming": [
+        "29",
+        "31"
+      ],
+      "pins": [
+        "10",
+        "9"
+      ],
+      "nc": "8",
+      "health": [
+        "17",
+        "18"
+      ],
+      "rest": "open",
+      "power": "dc",
+      "power_w": 2.5,
+      "power_v": 24,
+      "power_pins": [
+        "1",
+        "3"
+      ],
+      "power_range_v": [
+        18,
+        31.2
+      ],
+      "bus_impedance_ohm_per_v": 2000,
+      "incoming_impedance_ohm_per_v": 2000,
+      "angle_deg": [
+        5,
+        25
+      ],
+      "angle_tolerance_deg": 3,
+      "slip_window_hz": [
+        0.1,
+        0.5
+      ],
+      "slip_max_hz": 1,
+      "delta_pct": [
+        2,
+        12
+      ],
+      "input_floor_pu": 0.6,
+      "tr_mode": "continuous",
+      "options": "Заказ 415 В, питание 24 В. Опция D. Без опций B1, B2, B3 и C. Контроль df/dt включён.",
+      "rating": {
+        "ac15_a": 3,
+        "ac_v": 250,
+        "dc13_a": 3,
+        "dc_v": 24,
+        "min_ma": null
+      },
+      "source": "https://deif-cdn-umbraco.azureedge.net/media/j2iln3xr/has-111dg-data-sheet-4921240144-uk.pdf?rnd=134079389997470000&v=9",
+      "sha256": "dc1a79a38b2169e62a188f4467366b6a8f86fca8a6464cdf6933a484ddc899a8",
+      "pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    }
+  ],
+  "communication_power": [
+    {
+      "class": "breaker",
+      "articles": ["356362", "356363"],
+      "protocol": "modbus_rtu",
+      "domain": "DC24",
+      "label": "OptiMat T · ETE",
+      "power_w": 3,
+      "power_basis": {
+        "manual": "https://files.keaz.ru/f/59131/katalog-optimat-t.pdf?1754632185=#page=21",
+        "sha256": "f1e71b286765d2bf34012a373214ab12858675ce13e088b0a3a259807656461f",
+        "table": "КЭАЗ. OptiMat T. С. 21, Modbus RTU, вспомогательное питание 24 В DC. С. 81, серия T250H ETE, четыре полюса."
+      },
+      "manual": "https://files.keaz.ru/f/52693/re-vikluchateley-optimat-t-rascepiteli-etn-eta-ete.pdf#page=11",
+      "sha256": "9abea523de24393e26c17f56ba7a396c045318d706ef71d7f69bd32848a34fc1",
+      "table": "ГЖИК.641200.325 РЭ § 3.3.7, с. 10–11. Вспомогательное питание для обмена. Выводы зависят от исполнения."
+    }
+  ],
+  "minimum_voltage": [
+    {
+      "class": "undervoltage_hold",
+      "article": "357121",
+      "label": "OptiMat T250 · UVR-L",
+      "family": [
+        "356362",
+        "356363"
+      ],
+      "min_v": 220,
+      "max_v": 254,
+      "ac": true,
+      "max_va_exclusive": 5,
+      "release_pu": [
+        0.35,
+        0.7
+      ],
+      "reset_above_pu": 0.85,
+      "opening_ms": null,
+      "pins": [
+        "D1",
+        "D2"
+      ],
+      "mount": "left_lower",
+      "companions": {
+        "left_upper": [
+          "357153"
+        ],
+        "right_lower": [
+          "357149"
+        ]
+      },
+      "table": "КЭАЗ OptiMat T · с. 24–26, 81 и 96. Указана потребляемая мощность. Время срабатывания UVR-L не задано.",
+      "manual": "https://files.keaz.ru/f/59131/katalog-optimat-t.pdf?1754632185=#page=25",
+      "sha256": "f1e71b286765d2bf34012a373214ab12858675ce13e088b0a3a259807656461f"
+    }
+  ],
+  "motor_interfaces": [
+    {
+      "class": "motor_drive",
+      "articles": ["357177"],
+      "command": "pulse",
+      "coupling": "isolated_shared_common",
+      "rated_v": 230,
+      "min_v": 195.5,
+      "max_v": 253,
+      "pins": {
+        "power": ["P1", "P2"],
+        "common": "S1",
+        "close": "S2",
+        "open": "S4",
+        "auto": ["F91", "F94"]
+      },
+      "strict_min_ms": 150,
+      "control_current_ma": null,
+      "control_voltage_v": null,
+      "manual": "https://files.keaz.ru/f/52753/re-privod-motorniy-esmo-optimat-t.pdf#page=4",
+      "sha256": "3b8e0765cbc2d73afdcdceb877e4be01acb7dca29db1b39e41887b9f7470d073",
+      "basis": "ГЖИК.303447.022РЭ, раздел 4.4.1 и рисунок 2"
+    }
+  ],
+  "timed_isolators": [
+    {
+      "controller": "H5CC-AS",
+      "controller_doc": "https://assets.omron.eu/downloads/latest/datasheet/en/l220_h5cc_digital_timer_datasheet_en.pdf?v=1",
+      "pages": [5, 7, 9, 20],
+      "controller_digest": "f61bbb2ade6bd3ea000f2a562bb800dee7327d61144c72c7b143a0edb2819063",
+      "mode": "A-1",
+      "operation": "sustained",
+      "start": ["6", "8"],
+      "mains": ["1", "2"],
+      "emitter": "3",
+      "collector": "4",
+      "clamp": "5",
+      "min_v": 85,
+      "max_v": 264,
+      "step_ms": 1,
+      "minimum_signal_ms": 1,
+      "accuracy": 0.00005,
+      "base_error_ms": 3,
+      "sink_ma": 100,
+      "maximum_dc": 30,
+      "leakage_ma": 0.1,
+      "drop_v": 1.5,
+      "ready_ms": 250,
+      "off_ms": 500,
+      "interface": "39.71.0.024.5060",
+      "interface_doc": "https://cdn.findernet.com/app/uploads/S39EN.pdf",
+      "interface_pages": [10, 22],
+      "interface_digest": "0895854df29766f54977e581b46561f25216a72d2018ca9a7c7eba4e3050bacc",
+      "coil": ["A1", "A2"],
+      "pole": ["11", "12", "14"],
+      "nominal_v": 24,
+      "low_v": 19.2,
+      "high_v": 26.4,
+      "must_release_v": 2.4,
+      "nominal_ma": 11,
+      "pickup_ms": 5,
+      "release_ms": 6,
+      "minimum_ac_ma": 2,
+      "minimum_mv": 5000,
+      "minimum_mw": 50,
+      "ac15_va": 300,
+      "mount_mm": 6.2
+    }
+  ],
+  "timing_outputs": [
+    {
+      "vendor": "Finder",
+      "articles": ["84.02.0.024.0000", "84.02.0.230.0000"],
+      "function": "AC",
+      "mode": "ton",
+      "feed": ["A1", "A2"],
+      "start": "B3",
+      "pole": ["15", "16", "18"],
+      "other": ["B4", "25", "26", "28"],
+      "independent_timing": true,
+      "min_ma": 5,
+      "min_mv": 5000,
+      "min_mw": 300,
+      "ac15_va_at_230": 1000,
+      "manual": "https://cdn.findernet.com/app/uploads/S84EN.pdf#page=3",
+      "diagram": "https://cdn.findernet.com/app/uploads/S84EN.pdf#page=6",
+      "sha256": "a610b63ed4abdd73b93b54787cdb163da867feb843bb2e9e3010d26ff59c8840"
+    }
+  ],
+  "selectors": [
+    {
+      "article": "XB5AD25",
+      "vendor": "Schneider Electric",
+      "family": "Harmony XB5",
+      "motion": "maintained",
+      "positions": 2,
+      "angle_deg": 90,
+      "mounting_mm": 22,
+      "head": "ZB5AD2",
+      "contact_body": "ZB5AZ105",
+      "catalogue": "https://iportal.se.com/Contents/docs/HARMONY%20XB4_XB5_XB7%2022%20MM%20PUSH%20BUTTONS_CATALOG.PDF#page=113",
+      "manual_sha256": "a0709dc888b148e40ec9d9d2f719769130fb29e47220b60bd2f296aca3375956",
+      "markings": "https://www.se.com/ca/en/faqs/FA121755/",
+      "datasheet": "https://iportal.se.com/Contents/docs/SQD-XB5AD25.PDF",
+      "datasheet_sha256": "0734877e506cea7db8821eb914e8905926226359fce1a704a50e6cf103337b59",
+      "rating": {"ac15_a": 3, "ac_v": 240, "dc13_a": 0.27, "dc_v": 250},
+      "groups": {
+        "normal": {"kind": "nc", "block": "ZBE102", "pins": ["1","2"]},
+        "turned": {"kind": "no", "block": "ZBE101", "pins": ["3","4"]}
+      }
+    }
+  ],
+  "insulation": [
+    {
+      "vendor": "Bender",
+      "manual": "https://www.bender.de/fileadmin/content/Products/m/e/iso685-D_D00022_M_XXEN.pdf",
+      "pages": [
+        18, 19, 21, 35, 36, 61, 62, 65
+      ],
+      "sha256": "66acd3f0fac9e4e4ff4a336818892363c6640993b61ae09c0717c29014fa19fa",
+      "model": "iso685-D",
+      "article": "B91067010",
+      "ac_v": [
+        0,
+        690
+      ],
+      "supply": "aux",
+      "aux_ac_v": [
+        24,
+        240
+      ],
+      "aux_dc_v": [
+        24,
+        240
+      ],
+      "va50_typ": 21,
+      "w_typ": 12,
+      "instrument_supply": ["A1/+", "A2/-"],
+      "supply_tolerance_pct": [-30, 15],
+      "single_phase": ["L1/+", "L3/-"],
+      "earth": ["E", "KE"],
+      "minimum_contact": {"volts": 10, "ma": 1},
+      "contacts": 2,
+      "ohms": [
+        1000,
+        10000000
+      ],
+      "alarm": "Ran1",
+      "percent": 15,
+      "floor_ohm": 1000,
+      "band_pct": 25,
+      "band_min_ohm": 1000,
+      "signal_v": [
+        10,
+        50
+      ],
+      "response": {
+        "kind": "typ",
+        "seconds": 4,
+        "set_ohm": 10000,
+        "fraction": 0.5,
+        "ce_uf": 1
+      },
+      "uncertainty": "profile_floor",
+      "groups": [
+        {
+          "pole": [
+            "11",
+            "12",
+            "14"
+          ],
+          "role": "low",
+          "mode": "NO",
+          "causes": [
+            "alarm1"
+          ]
+        },
+        {
+          "pole": [
+            "21",
+            "22",
+            "24"
+          ],
+          "role": "healthy",
+          "mode": "NC",
+          "causes": [
+            "device_fault",
+            "connection_fault",
+            "inactive"
+          ]
+        }
+      ],
+      "source": "Bender · D00022"
+    },
+    {
+      "vendor": "Bender",
+      "manual": "https://www.bender.de/fileadmin/content/Products/m/e/iso415R-x_D00401_M_XXEN.pdf",
+      "pages": [
+        28,
+        29
+      ],
+      "sha256": "92b8d18362f4cd5830b3f10d789109f30550bb6e60a1594dafc64fe9797d9e59",
+      "contacts": 1,
+      "ohms": [
+        5000,
+        700000
+      ],
+      "alarm": "Ran2",
+      "percent": 15,
+      "floor_ohm": 2000,
+      "band_pct": 25,
+      "band_min_ohm": 1000,
+      "signal_v": [
+        16
+      ],
+      "response": {
+        "kind": "max",
+        "seconds": 6,
+        "set_ohm": null,
+        "fraction": 0.5,
+        "ce_uf": 1
+      },
+      "serial": "Modbus RTU",
+      "uncertainty": "floor_or_sum",
+      "source": "Bender · D00401 · 07.2022",
+      "model": "iso415R-24",
+      "article": "B71602000",
+      "ac_v": [
+        0,
+        415
+      ],
+      "supply": "isolated_dc",
+      "aux_dc_v": [
+        24,
+        24
+      ],
+      "w_max": 2,
+      "peak_lt_a": 10,
+      "peak_lt_ms": 5
+    },
+    {
+      "vendor": "Bender",
+      "manual": "https://www.bender.de/fileadmin/content/Products/m/e/iso415R-x_D00401_M_XXEN.pdf",
+      "pages": [
+        28,
+        29
+      ],
+      "sha256": "92b8d18362f4cd5830b3f10d789109f30550bb6e60a1594dafc64fe9797d9e59",
+      "contacts": 1,
+      "ohms": [
+        5000,
+        700000
+      ],
+      "alarm": "Ran2",
+      "percent": 15,
+      "floor_ohm": 2000,
+      "band_pct": 25,
+      "band_min_ohm": 1000,
+      "signal_v": [
+        16
+      ],
+      "response": {
+        "kind": "max",
+        "seconds": 6,
+        "set_ohm": null,
+        "fraction": 0.5,
+        "ce_uf": 1
+      },
+      "serial": "Modbus RTU",
+      "uncertainty": "floor_or_sum",
+      "source": "Bender · D00401 · 07.2022",
+      "model": "iso415R-2",
+      "article": "B71603000",
+      "ac_v": [
+        100,
+        240
+      ],
+      "supply": "line",
+      "va50_max": 3.5,
+      "w_max": 2,
+      "peak_lt_a": 1.8,
+      "peak_lt_ms": 2
+    }
+  ],
+  "status_outputs": [
+    {
+      "function": "automatic_mode",
+      "resource_key": "drive_resource",
+      "category": "motor_drive",
+      "manufacturer": "КЭАЗ",
+      "article": "357177",
+      "model": "ЭСМО T250",
+      "kind": "no",
+      "pins": ["F91", "F94"],
+      "meaning": "Режим АВТО. Факт включения или движения не подтверждает.",
+      "source": "https://files.keaz.ru/f/52753/re-privod-motorniy-esmo-optimat-t.pdf#page=4",
+      "document": "ГЖИК.303447.022РЭ",
+      "manual_sha256": "3b8e0765cbc2d73afdcdceb877e4be01acb7dca29db1b39e41887b9f7470d073",
+      "rating": null
+    }
+  ],
+  "storage": [
+    {
+      "manufacturer": "FEAS",
+      "article": "622430",
+      "model": "SSE2430",
+      "type": "supercapacitor",
+      "terminals": {
+        "common": "7",
+        "supply_ok": "1",
+        "charging": "2",
+        "buffer": "3",
+        "charge_or_thermal_warning": "4",
+        "output_on": "5",
+        "temperature_ok": "6"
+      },
+      "supply_offset_v": 2.0,
+      "min_v": 23.5,
+      "max_v": 31.0,
+      "buffer_min_v": 21.5,
+      "buffer_max_v": 29.0,
+      "threshold": 0.95,
+      "warning_charge": 0.33,
+      "warning_c": 45,
+      "max_c": 55,
+      "derate_c": [45, 50],
+      "charging_closed": true,
+      "common_return": true,
+      "charge_current_a": 2.4,
+      "terminal_max_v": 30,
+      "terminal_max_ma": 500,
+      "mass_kg": 3.6,
+      "width": 110,
+      "height": 132,
+      "depth": 138,
+      "gap_mm": 15,
+      "verified_for_installation": false,
+      "links": [
+        {
+          "source": "https://www.feas.de/media/pdf/a5/80/fc/0803336001699267888.pdf#page=3",
+          "sha256": "537c4297e158ce321966b6275f104bb92e0c528910fc6f7626111be04e3d679b"
+        },
+        {
+          "source": "https://www.feas.de/media/pdf/9c/04/fa/0680610001740999635.pdf",
+          "sha256": "b81108723812c1bebbc48bef8b79cfe10d94e1f4ef20752ad237b77c15ab1469"
+        }
+      ]
+    }
+  ],
+  "sensed_property": {
+    "1SVR730885R3300": "voltage_window",
+    "MH 9143.39/400 UH AC 230 V": "frequency_window",
+    "RM17TG20": "phase_sequence"
+  },
+  "annunciators": [
+    {
+      "series": "EES USM",
+      "function": "status_display",
+      "operators": [
+        "AND",
+        "OR",
+        "NOT"
+      ],
+      "source": "https://ees-online.de/fileadmin/downloads/public/MSM-BSMUSM-DB-UK-011_web.pdf",
+      "pages": [
+        2,
+        4,
+        11,
+        13,
+        22,
+        23,
+        24,
+        29
+      ],
+      "modes": [
+        "status"
+      ],
+      "reference_per": 8,
+      "installation_depth_mm": 120,
+      "horizontal_gap_mm": 15,
+      "delay_min_ms": 5,
+      "signal": {
+        "AC220IT": {
+          "rated_v": 220,
+          "receive_v": [
+            140,
+            260
+          ],
+          "off_v": 100,
+          "ma_nominal": 1.2
+        }
+      },
+      "supply": {
+        "AC220IT": {
+          "range_v": [
+            85,
+            264
+          ]
+        }
+      },
+      "faces": [
+        {
+          "signals": 8,
+          "watts_under": 8,
+          "front_width_mm": 96,
+          "front_height_mm": 96,
+          "cut_width_mm": 92,
+          "cut_height_mm": 92,
+          "depth_mm": 100
+        },
+        {
+          "signals": 16,
+          "watts_under": 9,
+          "front_width_mm": 96,
+          "front_height_mm": 96,
+          "cut_width_mm": 92,
+          "cut_height_mm": 92,
+          "depth_mm": 100
+        },
+        {
+          "signals": 24,
+          "watts_under": 10,
+          "front_width_mm": 192,
+          "front_height_mm": 96,
+          "cut_width_mm": 186,
+          "cut_height_mm": 92,
+          "depth_mm": 100
+        },
+        {
+          "signals": 32,
+          "watts_under": 10,
+          "front_width_mm": 192,
+          "front_height_mm": 96,
+          "cut_width_mm": 186,
+          "cut_height_mm": 92,
+          "depth_mm": 100
+        },
+        {
+          "signals": 40,
+          "watts_under": 11,
+          "front_width_mm": 287,
+          "front_height_mm": 96,
+          "cut_width_mm": 282,
+          "cut_height_mm": 92,
+          "depth_mm": 100
+        },
+        {
+          "signals": 48,
+          "watts_under": 12,
+          "front_width_mm": 287,
+          "front_height_mm": 96,
+          "cut_width_mm": 282,
+          "cut_height_mm": 92,
+          "depth_mm": 100
+        }
+      ],
+      "pending": [
+        "pin_map",
+        "minimum_switching_load",
+        "it_insulation",
+        "simultaneous_indication_loss",
+        "restart_after_power_loss",
+        "window_assignment",
+        "door_cutout",
+        "approval"
+      ]
+    }
+  ],
+  "platforms": [
+    {
+      "part": "3UG5616-2CR20",
+      "name": "SIRIUS 3UG5616",
+      "category": "line_monitor",
+      "function": "three_phase_quality",
+      "mechanism": "all",
+      "requires": [
+        "phase_sequence",
+        "voltage_window",
+        "frequency_window"
+      ],
+      "power": "measurement_only",
+      "grid": "3L",
+      "ports": [
+        "L1",
+        "L2",
+        "L3",
+        "N"
+      ],
+      "outputs": [
+        {
+          "common": "11",
+          "nc": "12",
+          "no": "14"
+        },
+        {
+          "common": "21",
+          "nc": "22",
+          "no": "24"
+        }
+      ],
+      "config": {
+        "mode": "L1/L2/L3/N",
+        "monitor_sequence": true,
+        "fail_phase": true,
+        "reset": "auto",
+        "delay_coupling": [
+          [
+            "U_max",
+            "f_max"
+          ],
+          [
+            "U_min",
+            "f_min"
+          ]
+        ],
+        "star_range_v": [
+          120,
+          400
+        ],
+        "frequency_hz": [
+          15,
+          70
+        ]
+      },
+      "review": [
+        "sensing thresholds and common delays",
+        "neutral path",
+        "polarity of both outputs",
+        "insulation between circuits",
+        "coil load and supply loss",
+        "independence of channels"
+      ],
+      "source": "https://support.industry.siemens.com/cs/attachments/109814940/manual_SIRIUS_monitoring_relay_3UG5_en-US.pdf#page=121",
+      "pages": "§ 4.7, 121–134"
+    }
+  ],
+  "terminals": [
+    {
+      "article": "XB5AS8444",
+      "kind": "button",
+      "counts": {
+        "nc": 2
+      },
+      "housing": "ZB5AZ104",
+      "blocks": [
+        {
+          "section": "G1",
+          "common": "11",
+          "nc": "12"
+        },
+        {
+          "section": "G2",
+          "common": "11",
+          "nc": "12"
+        }
+      ],
+      "latched": true,
+      "action": "turn_to_release",
+      "plain_address": false,
+      "source": "https://media.distrelec.com/Web/Downloads/_t/ds/Schneider-XB5AS8444_eng_tds.pdf#page=1",
+      "sha256": "f6aa128d0445987206b12303dc2bc09978e275ffe1adecf075c9f1d4d360d5fe",
+      "secondary": "https://www.se.com/sg/en/product/ZB5AZ104/single-contact-block-with-body-fixing-collar-harmony-xb5-plastic-screw-clamp-terminal-2nc/",
+      "label": "Schneider Electric XB5AS8444 · 01.04.2021 · c. 1 · 2 НЗ · 11–12",
+      "notes": "G1 и G2 обозначают раздельные блоки. Расположение блоков и маркировку проверить на изделии."
+    }
+  ],
+  "auxiliaries": [
+    {
+      "article": "1SFL527102R1311",
+      "series": "AF205-40-11-13",
+      "scope": "fast",
+      "groups": [
+        {
+          "role": "fast_closed",
+          "kind": "no",
+          "common": "13X",
+          "pin": "14X"
+        },
+        {
+          "role": "fast_open",
+          "kind": "nc",
+          "common": "21X",
+          "pin": "22X"
+        }
+      ],
+      "addons": [
+        {
+          "article": "1SFN010820R1011",
+          "series": "CAL19-11",
+          "no": 1,
+          "nc": 1,
+          "max": 1,
+          "slots": [
+            {
+              "no": [
+                "43X",
+                "44X"
+              ],
+              "nc": [
+                "31X",
+                "32X"
+              ],
+              "side": "R"
+            }
+          ]
+        },
+        {
+          "article": "1SFN010820R3311",
+          "series": "CAL19-11B",
+          "no": 1,
+          "nc": 1,
+          "max": 2,
+          "slots": [
+            {
+              "no": [
+                "53X",
+                "54X"
+              ],
+              "nc": [
+                "61X",
+                "62X"
+              ],
+              "side": "L"
+            },
+            {
+              "no": [
+                "83X",
+                "84X"
+              ],
+              "nc": [
+                "71X",
+                "72X"
+              ],
+              "side": "R",
+              "requires": "1SFN010820R1011"
+            }
+          ]
+        }
+      ],
+      "source": "https://library.e.abb.com/public/a09a4425c2d44c2cafb8e0d590097754/9AKK107991A6064_Rev_A_Klemmenbel_Abmessung_%20AF_Schuetze_4pol.pdf#page=16",
+      "sha256": "5e12380667b488df114be0a76050d91cc9f986fb13be36d9bcfb5477dbc5a754",
+      "supplement": "https://library.e.abb.com/public/b8ae300a6b74475cbcf32a4a596b2407/4PoleCatTechPagesRef.pdf#page=9",
+      "supplement_sha256": "33196f2e7db8f7bccc15b2322863925537e5d4247358526828933870ed7cab77",
+      "notes": "При независимой установке без механической блокировки. Боковое место, изоляция и нагрузка групп требуют проверки.",
+      "legend": {
+        "source": "https://library.e.abb.com/public/c3830ac75a0c4f3192290eec8c18b151/1SFC100008M0201.pdf#page=2",
+        "sha256": "78d5a65b64af4cb0d0d0df67db2aad3ea6e4da1f1f22dc57b4873bb2796553bc"
+      },
+      "mirror": {
+        "source": "https://cataloghi.it.abb.com/view/921735686",
+        "document": "2CMT2025-006914",
+        "issued": "2025-11-21",
+        "supports": "fast_gap",
+        "kind": "nc",
+        "relation": "closed_implies_main_poles_open",
+        "reverse": false
+      }
+    }
+  ],
+  "indicators": [
+    {
+      "family": "S202P",
+      "prefix": "2CDS282001R",
+      "article": "2CDS200936R0001",
+      "type": "S2C-H11L",
+      "driver": "2CDS200912R0001",
+      "alarm": "2CDS200922R0001",
+      "right_limit": 3,
+      "side": "left",
+      "poles": {
+        "no": [
+          "13",
+          "14"
+        ],
+        "nc": [
+          "21",
+          "22"
+        ]
+      },
+      "width_mm": 8.8,
+      "width_source": "https://proax.ca/en/product/2570020/abb2cds200936r0001",
+      "source": "https://library.e.abb.com/public/0bd6bb48f7d043738b9fe1d9ba28f333/GHS2007017P0025_S2C-H11L_300dpi.pdf",
+      "digest": "fd264cebd190ecbf3b4fd8ed8eff448da4d64f9f13872085a48a1b2d8e8f33cf",
+      "right": "https://library.e.abb.com/public/86f4746e53f64d799937bc0119222780/S2C%20H6R%20GHS2007072P0007.pdf",
+      "right_digest": "77380ca9d86ebe53fae5906f67860b179444c527ad745da8b0c5cf35e47103df",
+      "volt_limits": {
+        "ac14": {
+          "230": 2,
+          "400": 1
+        },
+        "dc13": {
+          "24": 4,
+          "60": 2
+        }
+      },
+      "pending": [
+        "left_clearance",
+        "simultaneous_mounting",
+        "assembly_order",
+        "load_qualification",
+        "common_mode",
+        "transfer_gap",
+        "contact_travel",
+        "lamp_fault"
+      ]
+    }
+  ]
+}

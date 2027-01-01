@@ -6,7 +6,25 @@ CATEGORIES={'button','switch','feedback','contact_set','monitor','selector','phy
 ORDER=('co','nc','no')
 
 
+def shared_release(article):
+    # Schneider Electric, LVCATM9OEM_EN, page 63, wiring diagram DB406929.
+    if str(article or '').strip().upper()=='A9A26946':
+        return dict(article='A9A26946',pins=['11','C2'],independent=False,
+                    cutoff=dict(coil=['C2','C1'],common=['C2','11'],indication=['12','14'],
+                        interrupt_on='open',figure='DB406929',
+                        source='https://www.se.com/fr/fr/faqs/FA20994/'),
+                    ac_pulse=dict(range_v=[100,415],min_ms=8,inrush_ma=[400,1500],frequency_hz=[50,60],
+                       basis='Schneider Electric · Acti 9 · Auxiliary trip units · iMX + OF · A9A26946',
+                       url='https://tem.com.lb/admin/products/uploads/1620125606-A9%20Catalogue_compressed.pdf#page=498'),
+                    reason='Общий вывод 11 и C2 расцепителя. Исключить из независимых контактов.',
+                    page=63,figure='DB406929',
+                    url='https://download.se.com/doc/M9F22101_Cat_EN/LVCATM9OEM_EN%20%28web%29.pdf#page=63')
+
+
 def slots_from(card):
+    restriction=shared_release(card.get('article'))
+    if restriction and card.get('contact_sets'):
+        raise ValueError(restriction['article']+' · '+restriction['reason'])
     rows=[]
     seen=set()
     for i,z in enumerate(card.get('contact_sets',[]),1):
@@ -46,6 +64,8 @@ def auxiliaries(model,owners):
         card=model['resources'].get(q.get('contact_resource'),{})
         r=card.get('require',{})
         if 'mount' not in r:continue
+        if ban:=shared_release(card.get('article')):
+            raise ValueError(ban['article']+' · '+ban['reason'])
         fields(r,('mount','model','kind','duty','groups'))
         ensure(card['category']=='feedback' and q['kind']=='feedback' and card.get('article') and card.get('url')
                and q.get('observe')==r['kind'] and r['kind'] in ('closed','open','tripped')
@@ -110,7 +130,9 @@ def description(m,signal,q,items):
         verified=False
         inferred=True
     elif not cap:return
-    form=q.get('contact_form',{})
+    from .panel_integral import legends
+    form,catalogue=legends(m,q)
+    if catalogue:verified=False
     if form.get('blocks'):
         from .panel_contact_facts import slots
         rows=slots(form)
@@ -121,7 +143,7 @@ def description(m,signal,q,items):
                 actuator=actuator,inferred=inferred,available=cap,verified=verified,
                 refs=sorted(set(q['refs']+((source or {}).get('refs',[])))),
                 article=(source or {}).get('article') or form.get('article'),source=(source or {}).get('source',q.get('source')),
-                slots=rows)
+                slots=rows,**({'catalogue':catalogue} if catalogue else {}))
 
 
 def allocate(m,spec,items,origin):

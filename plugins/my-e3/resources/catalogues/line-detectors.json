@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "receivers": [
+    {
+      "vendor": "Pepperl+Fuchs",
+      "model": "KFD2-SR2-Ex1.W.LB",
+      "article": "203351",
+      "input": "contact",
+      "nc": true,
+      "source": "https://files.pepperl-fuchs.com/webcat/navi/productInfo/pds/203351_eng.pdf?v=20220525162239",
+      "manual_sha256": "09ad8f042022bafab127446bdb48ab8dfeacbe8239070009cb514b2c0860d1d5",
+      "pages": [
+        1,
+        2,
+        5
+      ],
+      "scope": "https://files.pepperl-fuchs.com/webcat/navi/productInfo/doct/tdoct6656b_eng.pdf?v=20240228150023",
+      "connector": {
+        "input": [
+          1,
+          3
+        ],
+        "power": [
+          14,
+          15
+        ],
+        "output": [
+          7,
+          8,
+          9
+        ],
+        "diagnostic": [
+          10,
+          11,
+          12
+        ]
+      },
+      "range_v": [
+        19,
+        30
+      ],
+      "max_input_ma": 45,
+      "open_typ_v": 8,
+      "short_typ_ma": 8,
+      "low_ma": 1.2,
+      "high_ma": 2.1,
+      "line_break_le_ma": 0.1,
+      "line_short_gt_ma": 6,
+      "pulse_min_ms": 20,
+      "delay_typ_ms": 20,
+      "series_ohm": [
+        400,
+        2000
+      ],
+      "parallel_ohm": 10000,
+      "output_resistive_dc": {
+        "v": 40,
+        "a": 2
+      },
+      "minimum_ma_at_24v": 2,
+      "configuration": {
+        "S1": "I",
+        "S2": "II",
+        "S3": "I"
+      },
+      "diagnostic_safety": false
+    }
+  ]
+}

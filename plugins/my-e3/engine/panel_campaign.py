@@ -19,7 +19,7 @@ from .panel_search import configure
 from .panel_compare import diff, operation, confirmations
 
 BASE='BASE'
-KNOBS={'seed','budget','objectives','passes','focus','catalog','roles','separate','timers','controls','relay_series'}
+KNOBS={'seed','budget','synthesis','objectives','passes','focus','catalog','roles','separate','timers','controls','relay_series'}
 BATCH=128
 
 
@@ -27,11 +27,67 @@ def original(it):
     return {k:v for k,v in it.items() if k!='study'}
 
 
-def prepare(old,spec):
-    fields(spec,('id','title'),('settings','logic','sensors','recompute'))
+def prepared_ports(spec):
+    return bool(spec.get('isolated_outputs') or spec.get('settings',{}).get('synthesis',{}).get('isolated_outputs'))
+
+
+def prepare(old,spec,source=None,proof=None):
+    fields(spec,('id','title'),('settings','logic','sensors','recompute','retention','dedicated_release','isolated_outputs','permit_pairs','add_passes','hold_permits'))
     rid(spec['id'])
     ensure(spec['id']!=BASE,'BASE зарезервирован за исходным решением')
     string(spec['title'],140)
+    if 'hold_permits' in spec:
+        ensure(set(spec)<={'id','title','dedicated_release','isolated_outputs','permit_pairs','add_passes','hold_permits'},
+               'Проверка приоритета использует исходные условия без правки логики и наблюдений')
+        rest={k:v for k,v in spec.items() if k!='hold_permits'}
+        base=prepare(old,rest,source) if set(rest)-{'id','title'} else original(old)
+        from .panel_holdoff import proposal
+        return proposal(base,spec['hold_permits'],proof)
+    if 'add_passes' in spec:
+        # Extend the search inside a standard hardware experiment. Keep
+        # settings and the normal release/port experiment on their own gates.
+        ensure(set(spec)<=set(('id','title','dedicated_release','isolated_outputs','permit_pairs','add_passes')),
+               'Проход поиска нельзя совмещать с заменой логики, норм или параметров')
+        passes=spec['add_passes']
+        from .panel_technology import validate as check_passes
+        item=deepcopy(original(old))
+        rules=deepcopy(item['settings'].get('synthesis',{}))
+        before=rules.get('technology',[])
+        ensure(type(passes) is list and passes,'Задайте новые способы реализации')
+        rules['technology']=before+passes
+        check_passes(rules['technology'])
+        configure(item,dict(synthesis=rules))
+        rest={k:v for k,v in spec.items()if k!='add_passes'}
+        if set(rest)-{'id','title'}:return prepare(item,rest,source)
+        from .panel_rules import join
+        join(item)
+        return item
+    if 'permit_pairs' in spec:
+        ensure(spec['permit_pairs'] is True and spec.get('isolated_outputs') is True,
+               'Два условия опыта · отделение выходов и проверка разрешений')
+        trial=prepare(old,{k:v for k,v in spec.items() if k!='permit_pairs'},source)
+        synth=trial['settings']['synthesis']
+        ensure(trial.get('regime_log') and synth.get('service_load'),
+               'Сначала укажите штатную нагрузку и её разрешения')
+        synth['permit_pairs']=True
+        from .panel_rules import join
+        join(trial)
+        return trial
+    if 'isolated_outputs' in spec:
+        ensure(not set(spec)-{'id','title','dedicated_release','isolated_outputs'} and spec['isolated_outputs'] is True,
+               'Проверку сухих выходов нельзя смешивать с правкой функции')
+        base=prepare(old,{k:v for k,v in spec.items() if k!='isolated_outputs'},source) if 'dedicated_release' in spec else deepcopy(original(old))
+        base['settings'].setdefault('synthesis',{})['isolated_outputs']=True
+        return base
+    if 'dedicated_release' in spec:
+        ensure(set(spec)=={'id','title','dedicated_release'} and spec['dedicated_release'] is True,
+               'Разделение цепей контроля проверяется отдельным опытом')
+        from .panel_release_feed import proposal
+        return proposal(original(old))
+    if 'retention' in spec:
+        ensure(set(spec)=={'id','title','retention'},'Питание памяти проверяется отдельным опытом')
+        from .panel_retention import proposal
+        return proposal(original(old),source,spec['retention'])
     settings=spec.get('settings',{})
     fields(settings,(),KNOBS)
     logic=spec.get('logic',{})
@@ -42,21 +98,7 @@ def prepare(old,spec):
     ensure(settings or logic or sensors or 'recompute' in spec,'Не заданы отличия варианта '+spec['id'])
     item=deepcopy(original(old))
     if settings:configure(item,settings)
-    # A narrower list of admissible equipment is OK. A study may not silently
-    # discard existing prohibitions, even if a new search objective is cheaper.
-    a,b=old['settings'],item['settings']
-    def restriction(before,after):
-        ensure(not before or (after and set(after)<=set(before)),
-               'Вариант расширяет перечень разрешённых исполнений')
-    restriction(a.get('catalog',[]),b.get('catalog',[]))
-    for role,allowed in a.get('roles',{}).items():
-        restriction(allowed,b.get('roles',{}).get(role,[]))
-    for name,allowed in a.get('timers',{}).items():
-        restriction(allowed,b.get('timers',{}).get(name,[]))
-    from .panel_operators import preserve
-    preserve(a.get('controls',{}),b.get('controls',{}))
-    for pair in a.get('separate',[]):
-        ensure(any(set(pair)<=set(x)for x in b.get('separate',[])),'Нельзя отменять обязательное разделение')
+    # configure() enforces the common bounds, including on previews.
     if 'recompute' in spec:
         from .panel_memory_trial import substitute
         substitute(item,spec['recompute'])
@@ -95,8 +137,15 @@ def explore(name,parent,note,impact,options=None,grid=None,target=None,max_trial
     ids=set()
     seen={stamp(it):BASE}
     listing=[]
+    source=None
+    if any(isinstance(s,dict) and 'retention'in s for s in specs):
+        from .panel import compiled,engine_hash
+        snapshot=compiled(name,revision=parent)
+        ensure(snapshot['engine']==engine_hash() and snapshot['revision']==parent,
+               'Для гипотезы питания нужна текущая сборка')
+        source=snapshot['results']
     for spec in specs:
-        trial=prepare(it,spec)
+        trial=prepare(it,spec,source)
         k=spec['id']
         ensure(k not in ids,'Повтор ID варианта '+k)
         ids.add(k)
@@ -124,7 +173,11 @@ def adopt(name,parent,note,impact,build_id,variant,identity,diagnostic=False):
     ensure(diagnostic or chosen['trial']['eligible'],
            'Ветка потеряла подтверждение либо не выполнила условия. Для отдельной доработки укажите diagnostic=true.')
     policy=next(r for r in old['study']['options'] if r['id']==variant)
+    ensure('hold_permits' not in policy,'Дополнительную блокировку сравнивают в опытной ветви')
     ensure('recompute' not in policy,'Опыт без удержания доступен только для сравнения')
+    ensure('dedicated_release' not in policy,'Опыт разделения защит не переписывает условия исходной модели')
+    ensure(not prepared_ports(policy),'Отделение выходов сравнивают без автоматического переноса в проект')
+    ensure('retention' not in policy,'Опыт с питанием памяти доступен для сравнения. Переход на другую шину требует решения владельца.')
     it=prepare(old,policy)
     ensure(stamp(it)==chosen['trial']['stamp'],'Изменился состав условий варианта')
     change=record_impact(old,it,parent,note)
@@ -275,7 +328,7 @@ def compile_study(it,run,previous):
     prior_inventory=inventory(raw)
     formal_basis=digest([reference['identity'],base_item['registry'],raw.get('scenarios',[])])
     target=request['target']
-    hint=next((p for p in raw['retry_options']if p['target']==target),None)
+    hint=next((p for p in raw.get('retry_options',()) if p['target']==target),None)
     index=dict(target=target,base=metrics(reference),choices=[],guidance=hint)
     full=dict(raw)
     # Store each stage only once across all profiles, including the baseline.
@@ -292,11 +345,13 @@ def compile_study(it,run,previous):
     count=0
     for number,spec in enumerate(request['options'],1):
         if run:run.branch=spec['id']
-        item=prepare(base_item,spec)
+        strengthened=[]
+        item=prepare(base_item,spec,raw,strengthened)
         key=stamp(item)
         change=affected(base_item,item)
         row=dict(id=spec['id'],title=spec['title'],stamp=key,n=number,controls={k:v for k,v in spec.items() if k not in ('id','title')},
                  dependencies=len(change['dependent']),fields=change['changed'],eligible=False)
+        if strengthened:row['hold_permits']=strengthened
         index['choices'].append(row)
         if key in seen:
             row.update(state='duplicate',same_as=seen[key]);continue
@@ -350,6 +405,25 @@ def compile_study(it,run,previous):
         other=profile(item,computed,key)
         delta=diff(reference,other)
         row.update(state='computed',metrics=metrics(other),**merits(delta,computed[0],request))
+        if strengthened:
+            row['eligible']=False
+            row['blocked_by'].append('command_review')
+        if prepared_ports(spec):
+            row['service_pairs']=computed[0].get('service_pairs')
+            row['eligible']=False
+            row['blocked_by'].append('interface_review')
+        if 'dedicated_release'in spec:
+            row['dedicated_release']=computed[0].get('release_feeds',computed[0].get('service_release'))
+            row['eligible']=False
+            row['blocked_by'].append('supply_review')
+        if 'retention'in spec:
+            from .panel_retention import physical_check
+            from .panel_rules import join
+            plan=next(c for c in raw['retention_study'] if c['hypothesis']==spec['retention'])
+            row['retention_test']=physical_check(join(item),computed[2],plan,item['contracts'])
+            row['eligible']=False
+            row['blocked_by'].append('supply_review')
+            if not row['retention_test']['valid']:row['blocked_by'].append('retention')
         row['mechanism']=scope_change(prior_inventory,inventory(computed[2]),hint,change['changed'])
         if target:
             fail=operation(other)[1].get(target)

@@ -84,7 +84,8 @@ def initial(m,ctrl,net,pack,pickups):
     """Compute t=0 using the exact event / plant runtimes, not ideal truth tables."""
     from itertools import product
     from .panel_sequence import simulate
-    from .panel_plant import build_plant,snapshots,experiment,values
+    from .profiles import plant as selected_plant
+    from .panel_electric import values
     from .common import ensure
     rows=[]
     for case in m['scenarios'].values():
@@ -93,12 +94,13 @@ def initial(m,ctrl,net,pack,pickups):
     if cases:
         cfgs=values(m,'apparatus')
         ensure(cfgs,'Нет временных параметров')
-        sim=build_plant(m,net,ctrl)
+        rig=selected_plant(m,required=True)
+        sim=rig.build_plant(m,net,ctrl)
         sim['actual_feeds']={k:s['pair']for k,s in pack.get('supply_map',{}).items()if s['found'] and k in sim['inputs']}
         sim['instruments']=pickups or {}
-        snapshot=snapshots(net,sim)
+        snapshot=rig.snapshots(net,sim)
         for case,cfg in product(cases,cfgs):
-            rows.append(experiment(m,net,ctrl,sim,snapshot,case,cfg,initial=True))
+            rows.append(rig.experiment(m,net,ctrl,sim,snapshot,case,cfg,initial=True))
     bad=[x for x in rows if not x['passed']]
     return dict(observed=len(rows),scenarios=len(m['scenarios']),rig=len(rows)-len(m['scenarios']),
         distinct=len({r['state']for r in rows}),t=0,passed=not bad if rows else None,
@@ -114,16 +116,44 @@ def screening(m,ctrl,b,pack,pickups,summary,scope):
     unmet=[]
     details={}
     if not summary['passed']:unmet.append('compiler_checks')
+    constraints={}
+    if summary.get('invalid'):constraints['logic']=summary['invalid']
+    if summary.get('ac',{}).get('passed') is False:constraints['ac']=summary['ac']
+    if summary.get('cells',{}).get('passed') is False:constraints['memory']=summary['cells']
+    if summary.get('cells',{}).get('restricted_missing'):
+        constraints['timer_restriction']=summary['cells']['restricted_missing']
+    for k,item in summary.get('flow',{}).items():
+        if item['ok']<item['total']:constraints['feed.'+k]=item['total']-item['ok']
     if pack:
         details=dict(allocation=pack['allocation'],uncovered=pack['hardware_status']['overdrawn'],
                      controls=pack['control_summary']['missing'],paths=summary['physical'])
         if details['uncovered']:unmet.append('contact_capacity')
         if details['controls']:unmet.append('control_match')
         if details['allocation']['unmatched']:unmet.append('assignment')
+        contact=pack.get('contact_window',{})
+        if contact.get('rejected'):
+            unmet.append('contact_rating')
+            bad=[row for row in pack.get('contact_margins',[]) if row['assessment']=='rejected']
+            by_type={}
+            for row in bad:
+                key=(row['article'],row['domain'],row['minimum_ma'],tuple(row['reasons']))
+                if key not in by_type:
+                    by_type[key]=dict(first=row['owner'],group=row['group'],nominal_ma=row['current_ma'],
+                                      minimum_ma=row['minimum_ma'],article=row['article'],domain=row['domain'],
+                                      reasons=row['reasons'],count=0)
+                by_type[key]['count']+=1
+            constraints['contacts']=dict(total=contact['rejected'],open=contact.get('open'),families=len(by_type),
+                                        examples=list(by_type.values())[:10])
+        for kind in ('rail_choices','separation','shared_lamps','wire_proof'):
+            failed=sum(q.get('passed') is not True for q in pack.get(kind,[]))
+            if failed:constraints[kind]=failed
     if ctrl:ctrl['_network']=b
     first=initial(m,ctrl,b,pack,pickups) if ctrl and scope in ('initial','all') else None
     if first and first['failed']:unmet.append('initial')
+    joint=bool(m.get('settings',{}).get('synthesis',{}).get('joint'))
     return dict(hardware=details,initial=first,stopped=unmet,eligible=not unmet,
+                base_conflicts=constraints,assignment_search_pending=joint and bool(constraints.get('contacts')),
+                assessment_scope='base_before_search',
                 verification_open=bool(not details or details['allocation'].get('unconfirmed') or
                      pack.get('hardware_status',{}).get('unverified')),
                 reviewed=['distribution','assignment','symbolic'] if pack else ['distribution','symbolic'],

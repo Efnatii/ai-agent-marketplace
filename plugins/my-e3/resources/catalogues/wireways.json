@@ -1,0 +1,41 @@
+{
+  "edition": 1,
+  "family": "Phoenix Contact CD",
+  "unit": "mm",
+  "method": "Используемая площадь по паспорту. Отдельный справочный пример при заполнении 60% не переносится на другой провод.",
+  "items": [
+    {
+      "width": 25,
+      "depth": 40,
+      "article": "3240188",
+      "area": 705,
+      "url": "https://www.phoenixcontact.com/en-us/products/wiring-duct-cd-25x40-3240188",
+      "length": 2000,
+      "reference_od": 3.4,
+      "reference_fill": 0.6,
+      "reference_count": 22
+    },
+    {
+      "width": 25,
+      "depth": 60,
+      "article": "3240191",
+      "area": 1139,
+      "url": "https://www.phoenixcontact.com/en-us/products/wiring-duct-cd-25x60-3240191?type=pdf#page=2",
+      "length": 2000,
+      "reference_od": 3.4,
+      "reference_fill": 0.6,
+      "reference_count": 34
+    },
+    {
+      "width": 25,
+      "depth": 80,
+      "article": "3240197",
+      "area": 1535,
+      "url": "https://www.phoenixcontact.com/en-in/products/wiring-duct-cd-25x80-3240197",
+      "length": 2000,
+      "reference_od": 3.4,
+      "reference_fill": 0.6,
+      "reference_count": 55
+    }
+  ]
+}

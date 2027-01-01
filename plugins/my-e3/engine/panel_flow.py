@@ -6,14 +6,16 @@ import networkx as nx
 from .common import ensure
 from .panel_power import live_network,linked,bar,domain,poles,AC,LP,DC
 
-def propagate(b,cmd=None,grids=('A','B'),mode='line',store=False,forced=None,*,disabled=(),observe=None):
+def propagate(b,cmd=None,grids=None,mode='line',store=False,forced=None,*,disabled=(),observe=None,excitations=None):
     """Outputs do not energize their converter inputs. DC OR is direction-sensitive."""
     g=live_network(b,cmd,forced)
     marks=defaultdict(set);active=set()
     def excite(pin,code):
+        if excitations is not None:excitations.add(pin)
         if pin not in g:g.add_node(pin)
         for k in {pin}|nx.descendants(g,pin):marks[k].add(code)
     inputs={p['zone']:tuple(x.rsplit('.',1)[1]for x in p['conductors'])for p in b['ports']if p['kind']=='entry'}
+    if grids is None:grids=tuple(sorted(inputs))
     for z in grids:
         for pin in inputs.get(z,()):excite('GRID.'+z+'.'+pin,z+':'+pin)
     def live(v):
@@ -59,7 +61,11 @@ def audit(model,b):
     def targets(name):return {d['zone']:d['id']for d in bykind[name]}
     entry=targets('entry');tie=single('tie') if bykind['tie'] else None
     paths=[];cuts=[];feeders=[];sources=[];missing=[]
-    p0,g=propagate(b)
+    rated=bool(model.get('operating_scope'))
+    if rated:
+        from .panel_routes import ActiveRoutes
+        p0,g,cert=ActiveRoutes.for_network(b)
+    else:p0,g=propagate(b)
     ports={x['id']:x for x in b['ports']}
     def get_path(graph,origin,dest):
         if not linked(graph,origin,dest):return []
@@ -72,7 +78,20 @@ def audit(model,b):
             paths.append(dict(id=k,origin='PE',goal=j['conductors'][0],role=j['kind'],sequence=ps,passed=bool(ps)))
             continue
         if j['kind'] in ('entry','external_return','dc_bank'):continue
+        if j['kind']=='controlled':
+            from .panel_mechanisms import trace_paths
+            traces=trace_paths(b,owner,model['mechanisms'][owner['id']],j,get_path)
+            paths.extend(traces)
+            missing.extend(v['id']+' '+v['goal'] for v in traces if not v['passed'])
+            continue
         pinset=j['conductors']
+        if j['kind']=='spare' and rated:
+            for goal in pinset:
+                dark=goal not in cert.parent
+                paths.append(dict(id=k,origin='',goal=goal,role=j['kind'],sequence=[],
+                                  expected='isolated',powered=not dark,passed=dark))
+                if not dark:missing.append(k+' '+goal)
+            continue
         if j['kind']=='spare':g1=live_network(b,{owner['id']+'_CB':True})
         else:g1=g
         # The alternative case is only a trace; the spare remains disconnected by default.
@@ -90,14 +109,14 @@ def audit(model,b):
     for q in duty:
         code=q['id']
         if q['class']not in ('feeder','spare','bus_meter','residual','test_light','meter','watch'):continue
-        active=live_network(b,{code+'_CB':True})
-        trip=live_network(b,{code+'_CB':False})
+        active=g if rated else live_network(b,{code+'_CB':True})
+        if not rated:trip=live_network(b,{code+'_CB':False})
         if q['class']=='test_light':
             x=next(v for v in b['actions']if v['service']==code and v['kind']=='conversion')
             dst=x['input']
-            sec,normal=propagate(b,{code+'_CB':False})
+            if not rated:sec,normal=propagate(b,{code+'_CB':False})
             galvanic=not any(linked(active,s,t)for s in dst for t in x['output'])
-            isol=galvanic and not sec['rails']['REPAIR']and p0['rails']['REPAIR']
+            isol=galvanic and (rated or not sec['rails']['REPAIR']) and p0['rails']['REPAIR']
         else:
             dst=ports[code]['conductors'];isol=True
         wanted=domain(q)[:len(dst)];origin=poles(bar(q['zone']),wanted)
@@ -105,14 +124,42 @@ def audit(model,b):
         not_short=not any(linked(active,s,t)for s in origin for t in dst if s!=origin[dst.index(t)])
         # A three-pole measuring breaker interrupts all three live conductors; the voltage reference remains.
         n=q.get('poles',len(dst))
-        opens=all(linked(trip,s,t)==(j>=n) for j,(s,t)in enumerate(zip(origin,dst)))
+        opens=None if rated else all(linked(trip,s,t)==(j>=n) for j,(s,t)in enumerate(zip(origin,dst)))
         if n<len(dst):ensure(wanted[n:]==('N',),'Непроверенный рабочий проводник')
         feeds_zero=not p0['ports'].get(code,False) if q['class']=='spare'else True
         exclusive=not any(linked(active,pin,'PE')for pin in dst)
         row=dict(service=code,phase=q['phase'],source=q['zone'],output=dst,tag=q.get('tag',code),rcd=q.get('rcd','—'),
             closes=paths_ok,breaks=opens,galvanic=isol,no_short=not_short,separate_PE=exclusive,default=feeds_zero)
-        row['passed']=all((paths_ok,opens,isol,not_short,exclusive,feeds_zero))
+        if rated:
+            off=q['class']=='spare'
+            if off:
+                state_ok=p0['dead'].get(code,False) and all(v not in cert.parent for v in dst)
+            else:
+                witness=cert.through(code+'.CB',dst[:n])
+                row['mandatory']=witness
+                state_ok=paths_ok and witness['passed'] and all(v in cert.parent for v in dst)
+            row.update(basis='active_paths',expected='isolated' if off else 'live',passed=all(
+                (state_ok,isol,not_short,exclusive,feeds_zero)))
+        else:
+            row['passed']=all((paths_ok,opens,isol,not_short,exclusive,feeds_zero))
         feeders.append(row)
+    if model.get('operating_scope'):
+        # Use the emitted normal command state. Neither alternate sources
+        # nor loss of supply nor component failures are generated here.
+        live={z:p0['rails'][z] for z in entry}
+        sources.append(dict(type='independent',expected={z:True for z in entry},actual=live,
+                            passed=all(live.values()) and not p0['multiple']))
+        if bykind['ups_in'] and bykind['ups_out']:
+            left=b['default'][single('ups_in')+'_SELECT']
+            right=b['default'][single('ups_out')+'_SELECT']
+            expected=left==right=='I'
+            back=any(linked(g,'EXT.RETURN.'+x,'EXT.FEED.'+k)for x in LP for k in LP)
+            sources.append(dict(type='selector',left=left,right=right,source='line',grid=True,
+                permit=expected,upstream=p0['external_in'],voltage=p0['rails']['U'],
+                controlled=p0['rails']['U'],backfeed=back,
+                passed=expected and p0['external_in'] and p0['external_out'] and p0['rails']['U'] and not back))
+        return dict(paths=paths,feeders=feeders,cuts=[],sources=sources,paths_open=missing,
+                    summary=CounterSimple([],sources,feeders,paths))
     if tie:
         for a,z,grid in product((True,False),(True,False),('normal','backup','off')):
             cond={entry['A']+'_CB':a,entry['B']+'_CB':z,tie+'_CB':grid!='off',tie+'_FAST':grid=='backup'}
@@ -122,7 +169,8 @@ def audit(model,b):
             sources.append(dict(type='dual',inputA=a,inputB=z,mode=grid,sectionA=f['rails']['A'],sectionB=f['rails']['B'],
               parallel=parallel,detected=bool(f['multiple']),passed=ok and parallel==bool(f['multiple'])))
     else:
-        for active in product((False,True),repeat=len(entry)):
+        from .panel_mechanisms import source_states
+        for active in source_states(len(entry)):
             present=dict(zip(sorted(entry),active))
             allowed=tuple(z for z in present if present[z])
             f,g=propagate(b,grids=allowed)

@@ -115,7 +115,7 @@ def _sample(cell,limit,include_lag):
     return round(ms,6)
 
 
-def _test_pair(m,data,ctrl,case,sender,receiver,width,delay,starts):
+def _test_pair(m,data,ctrl,case,sender,receiver,width,delay,starts,monitors=(),observations=None):
     # A temporary runtime takes only calculated equipment corners. It cannot
     # override a path, a coil assignment, an input or an expected outcome.
     runner={k:ctrl[k] for k in ('receivers','contacts','actions')}
@@ -123,6 +123,9 @@ def _test_pair(m,data,ctrl,case,sender,receiver,width,delay,starts):
     runner['_compiled']=Compiled(m,data)
     runner['_hardware_time']={sender:width,receiver:delay}
     test=simulate(m,runner,m['scenarios'][case['id']])
+    if observations is not None:
+        from .panel_order_windows import evaluate_case
+        observations.extend(evaluate_case(q,test) for q in monitors if test['id'] in q['cases'])
     observed=_edges(test,{sender,receiver})
     missed=[v for v in test['checks'] if not v['passed']]
     # A transition elsewhere in the run cannot stand in for the requested
@@ -133,9 +136,13 @@ def _test_pair(m,data,ctrl,case,sender,receiver,width,delay,starts):
               received=t in offered and any(abs(s-t-delay)<1e-6 and (offered[t] is None or s<offered[t])
                                             for s in answers)) for t in starts]
     response=bool(aligned) and all(q['received'] for q in aligned)
+    from .panel_capture import capture
+    holds=capture(data,runner['_compiled'],test,receiver)
     return dict(case=case['id'],producer_ms=width,receiver_ms=delay,
+                **({'capture':holds} if holds else {}),
                 reserve_ms=round(width-delay,6),producer_edges=observed[sender],receiver_edges=observed[receiver],
                 responded=response,baseline=case['passed'],failed=len(missed),alignment=aligned,
+                replay=test.get('clock_replay'),
                 first=next(iter(missed),None),missed=missed,
                 transitions=[dict(t=p['t'],delta={k:v for k,v in p['delta'].items() if k in test['checked']})
                              for p in test['trace'] if not p['delta'].keys().isdisjoint(test['checked'])],
@@ -143,7 +150,7 @@ def _test_pair(m,data,ctrl,case,sender,receiver,width,delay,starts):
                 accepted=bool(width>delay and response and not missed and test['passed']))
 
 
-def tandem(model,data,ctrl):
+def tandem(model,data,ctrl,contracts=()):
     """A direct hold→TON cascade is sensitive to the difference, not the sum."""
     if not data.get('cell_plan') or not data.get('scenarios'):
         return []
@@ -164,6 +171,8 @@ def tandem(model,data,ctrl):
             starts=[t for t,e in wave[a] if e is not None and e-t==src['ms'] and any(s==t+dst['ms']for s,z in wave[b])]
             if starts:candidates.append((case,starts))
         item['cases']=[case['id']for case,_ in candidates]
+        owners=[q for q in contracts if q['kind']=='ownership' and
+                any(r['command']in (a,b) for r in q['channels'])]
         for mode in (False,True):
             low=_sample(src,-1,mode)
             high=_sample(dst,1,mode)
@@ -173,9 +182,19 @@ def tandem(model,data,ctrl):
             row=dict(basis='separate_edges' if mode else 'device_only',valid_input=valid_input,
                      producer_ms=low,receiver_ms=high,reserve_ms=round(low-high,6))
             if candidates and 'timing' in model['settings']['passes']:
-                trials=[_test_pair(model,data,ctrl,case,a,b,low,high,starts)for case,starts in candidates]
+                clocked=[]
+                trials=[_test_pair(model,data,ctrl,case,a,b,low,high,starts,owners,clocked)
+                        for case,starts in candidates]
+                if owners:
+                    from .panel_order_windows import conclude
+                    row['ownership']=conclude(owners,clocked,model,data,ctrl,{a:low,b:high})
+                from .panel_cells import pulse_spec
+                from .panel_clock_replay import evaluate
+                pulse=pulse_spec(model,model['logic'][a])
+                threshold=pulse['values']['LIMIT'] if pulse else None
                 for test in trials:
                     test.update(valid_input=valid_input,accepted=bool(valid_input and test['accepted']))
+                    test['event']=evaluate(test,dst['device']['minimum'],threshold)
                 worst=max(trials,key=lambda q:(not q['responded'],q['failed'],len(q['alignment'])))
                 row.update(worst)
                 row['samples']=trials

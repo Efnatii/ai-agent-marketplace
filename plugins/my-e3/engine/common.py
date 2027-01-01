@@ -129,7 +129,9 @@ def pathof(name):
     ensure(p.resolve().parent==folder and not p.is_symlink() and not p.is_junction(),'Недопустимый путь проекта')
     if p.exists():
         stat=p.stat()
-        ensure(p.is_file() and stat.st_nlink==1 and stat.st_size<2**31,'Неподдерживаемый файл проекта')
+        # SQLite grows when a build commits. Bound records in storage._open,
+        # never lock the owner out of the file that just crossed 2 GiB.
+        ensure(p.is_file() and stat.st_nlink==1,'Неподдерживаемый файл проекта')
     return p
 
 

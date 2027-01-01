@@ -49,16 +49,19 @@ def segments(items,offset,limit):
 
 
 def status(name,token=None):
-    try:
+    from .job_watch import observed
+    def read():
         with st.opened(name) as db:
-            state=st.status(db,token)
+            return st.status(db,token)
+    try:
+        state=observed(read)
     except sqlite3.OperationalError as error:
         if (getattr(error,'sqlite_errorcode',0)&255) not in (sqlite3.SQLITE_BUSY,sqlite3.SQLITE_LOCKED):
             raise
         return dict(token=token,state='busy',retryable=True,retry_after_ms=1500,
                     message='Файл занят. Состояние запуска неизвестно. Повторите status с тем же номером.')
     p=state.pop('progress')
-    state.update({k:v for k,v in p.items() if k not in ('summary','deps','proof')})
+    state.update({k:v for k,v in p.items() if k not in ('summary','deps','proof','worker_session')})
     state['choices']=[dict(id=q['id'],state=q['state'])for q in p.get('summary',{}).get('candidates',[])]
     if isinstance(p.get('outcome'),dict) and p['outcome'].get('headline'):
         state.update({k:p['outcome'][k] for k in ('headline','address','decision','manufacturing',

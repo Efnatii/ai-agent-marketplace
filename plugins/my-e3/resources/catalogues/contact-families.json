@@ -1,0 +1,103 @@
+{
+  "format": "relay-admission/1",
+  "cards": [
+    {
+      "family": "finder39",
+      "code": "F39_71_AC",
+      "article": "39.71.8.230.5060",
+      "source_version": "Finder 39 · III-2026 · с. 10, 22, 28, 30",
+      "groups": [
+        [
+          "11",
+          "12",
+          "14"
+        ]
+      ],
+      "mm": 6.2,
+      "socket": "93.67.8.230",
+      "ma": 4.3,
+      "make": 5,
+      "release": 6,
+      "minimum": 184,
+      "maximum": 264,
+      "winding_va": 1,
+      "contact_min_mw": 50,
+      "contact_min_v": 5,
+      "contact_min_ma": 2,
+      "rating_230vac_ac15_va": 300,
+      "supply_link": "BB",
+      "relay": "34.51.7.060.5010",
+      "nominal_voltage_range": [
+        230,
+        240
+      ],
+      "coil": [
+        "A1",
+        "A2"
+      ],
+      "voltage": 230,
+      "ac": true,
+      "frequency_hz": [
+        50,
+        60
+      ],
+      "current_at_v": 230,
+      "current_at_hz": 50,
+      "rated_contact_v": 250,
+      "url": "https://cdn.findernet.com/app/uploads/S39EN.pdf",
+      "source_digest": "0895854df29766f54977e581b46561f25216a72d2018ca9a7c7eba4e3050bacc",
+      "limits_scope": "Ток при номинальном напряжении и 50 Гц. Времена типовые. Проверить токи, нагрев и категорию нагрузки. Подбор для опыта."
+    },
+    {
+      "family": "finder48",
+      "code": "F48_52_AC",
+      "article": "48.52.8.230.0060",
+      "source_version": "Finder 48 · VII-2026 · с. 5, 8, 10, 11",
+      "groups": [
+        [
+          "11",
+          "12",
+          "14"
+        ],
+        [
+          "21",
+          "22",
+          "24"
+        ]
+      ],
+      "mm": 15.8,
+      "socket": "95.05",
+      "ma": 7,
+      "make": 7,
+      "release": 14,
+      "minimum": 184,
+      "maximum": 253,
+      "winding_va": 1.2,
+      "contact_min_mw": 300,
+      "contact_min_v": 5,
+      "contact_min_ma": 5,
+      "rating_230vac_ac15_va": 750,
+      "relay": "40.52",
+      "nominal_voltage_range": [
+        230,
+        230
+      ],
+      "coil": [
+        "A1",
+        "A2"
+      ],
+      "voltage": 230,
+      "ac": true,
+      "frequency_hz": [
+        50,
+        60
+      ],
+      "current_at_v": 230,
+      "current_at_hz": 50,
+      "rated_contact_v": 250,
+      "url": "https://cdn.findernet.com/app/uploads/S48EN.pdf",
+      "source_digest": "6a6aa90c5881d990ad4b20f76a53ecb8bbcb441ada60e89e8173df215f5c865d",
+      "limits_scope": "Ток при номинальном напряжении и 50 Гц. Времена типовые. Проверить токи, нагрев и категорию нагрузки. Подбор для опыта."
+    }
+  ]
+}

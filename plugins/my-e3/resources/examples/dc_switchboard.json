@@ -1,0 +1,251 @@
+{
+  "title": "Щит постоянного тока",
+  "requirements": [
+    {
+      "id": "TASK",
+      "text": "Два полюса оперативного питания 24 В. При снятии разрешения разомкнуть за 4 мс. При отключении вводного аппарата выход теряет питание."
+    }
+  ],
+  "compose": {
+    "modules": [
+      {
+        "id": "POWER",
+        "title": "Питание и исполнительные устройства",
+        "applies": [
+          "TASK"
+        ],
+        "duties": [
+          {
+            "id": "CONTROL_FEED",
+            "title": "Секция SEC_CTL",
+            "class": "entry",
+            "zone": "SEC_CTL",
+            "domain": "DC24",
+            "phase": "DC",
+            "poles": 2,
+            "amps": 16,
+            "curve": "DC",
+            "refs": [
+              "TASK"
+            ]
+          },
+          {
+            "id": "AUX_LOAD",
+            "title": "Оперативная нагрузка",
+            "class": "controlled",
+            "operation": "switch",
+            "zone": "SEC_CTL",
+            "domain": "DC24",
+            "phase": "DC",
+            "poles": 2,
+            "amps": 8,
+            "category_load": "DC1",
+            "refs": [
+              "TASK"
+            ]
+          },
+          {
+            "id": "SAFE",
+            "title": "Защищённая ветвь",
+            "class": "feeder",
+            "domain": "DC24",
+            "zone": "SEC_CTL",
+            "poles": 2,
+            "amps": 6,
+            "phase": "DC",
+            "curve": "DC",
+            "refs": [
+              "TASK"
+            ]
+          }
+        ],
+        "resources": [
+          {
+            "id": "CONFIG",
+            "article": "EDU-CONFIG",
+            "title": "Учебный аппарат CONFIG",
+            "category": "mechanism",
+            "refs": [
+              "TASK"
+            ],
+            "source": "Учебное условие TASK. Проектная пригодность не подтверждена.",
+            "require": {
+              "operation": "switch",
+              "domain": "DC24",
+              "control": "DC24",
+              "category_load": "DC1",
+              "mechanical": false,
+              "symbol": "g755_contactor_no"
+            },
+            "limits": {
+              "poles": 2,
+              "positions": 1,
+              "rated_amps": 12,
+              "coil_ma": 55,
+              "make_ms": 6,
+              "open_ms": 4,
+              "gap_ms": 0,
+              "width": 36,
+              "loss_w": 2.4
+            }
+          }
+        ]
+      },
+      {
+        "id": "CONTROL",
+        "title": "Управление и обратная связь",
+        "applies": [
+          "TASK"
+        ],
+        "logic": {
+          "ARMED": {
+            "title": "Разрешение",
+            "expr": "ENABLE & ~TRIP",
+            "refs": [
+              "TASK"
+            ],
+            "domain": "DC24",
+            "supply": "AUX_DC",
+            "role": "permit"
+          },
+          "RUN": {
+            "title": "Привод",
+            "expr": "ARMED",
+            "refs": [
+              "TASK"
+            ],
+            "domain": "DC24",
+            "supply": "AUX_DC",
+            "role": "command",
+            "target": "AUX_LOAD",
+            "strategy": "run"
+          }
+        },
+        "inputs": {
+          "AUX_DC": {
+            "title": "Питание управления",
+            "kind": "supply",
+            "domain": "DC24",
+            "source": "SEC_CTL",
+            "refs": [
+              "TASK"
+            ]
+          },
+          "ENABLE": {
+            "title": "Допуск",
+            "kind": "button",
+            "default": false,
+            "domain": "DRY",
+            "refs": [
+              "TASK"
+            ]
+          },
+          "TRIP": {
+            "title": "Отключить",
+            "kind": "button",
+            "default": false,
+            "domain": "DRY",
+            "refs": [
+              "TASK"
+            ]
+          },
+          "ON": {
+            "title": "AUX_LOAD · terminal_voltage",
+            "kind": "monitor",
+            "sensing": "AUX_LOAD",
+            "observe": "terminal_voltage",
+            "domain": "DRY",
+            "refs": [
+              "TASK"
+            ]
+          },
+          "BACK": {
+            "title": "SAFE · terminal_voltage",
+            "kind": "monitor",
+            "sensing": "SAFE",
+            "observe": "terminal_voltage",
+            "domain": "DRY",
+            "refs": [
+              "TASK"
+            ]
+          }
+        },
+        "properties": [],
+        "scenarios": [
+          {
+            "id": "DC_LOSS",
+            "title": "Запрет и потеря обоих полюсов",
+            "refs": [
+              "TASK"
+            ],
+            "steps": [
+              {
+                "t": 0,
+                "set": {
+                  "ENABLE": true
+                }
+              },
+              {
+                "t": 12,
+                "set": {
+                  "TRIP": true
+                }
+              },
+              {
+                "t": 22,
+                "set": {
+                  "TRIP": false
+                }
+              }
+            ],
+            "field": [
+              {
+                "t": 0,
+                "live": [
+                  "CONTROL_FEED"
+                ]
+              },
+              {
+                "t": 36,
+                "live": [
+                  "CONTROL_FEED"
+                ],
+                "trip": [
+                  "CONTROL_FEED"
+                ]
+              }
+            ],
+            "expect": [
+              {
+                "t": 0,
+                "expr": "~ON & BACK"
+              },
+              {
+                "t": 6,
+                "expr": "ON & BACK"
+              },
+              {
+                "t": 16,
+                "expr": "~ON & BACK"
+              },
+              {
+                "t": 28,
+                "expr": "ON & BACK"
+              },
+              {
+                "t": 36,
+                "expr": "~BACK & ~ON & ~RUN"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "settings": {
+      "synthesis": {
+        "goal": "width",
+        "budget": 256
+      }
+    }
+  }
+}

@@ -22,6 +22,7 @@ READ={**RUN,'token':STR}
 CIRCUIT={**READ,'variant':STR}
 PAGE={'offset':INDEX,'limit':INT}
 EXTRA={**BASE,'parent':INT,'note':STR}
+from .panel_examples import CASES as PANEL_EXAMPLES
 EXAMPLES=('system','two','module','consumer','library','margin','selector','apparatus','devices')
 def enum(*v):
     return dict(type='string',enum=list(v))
@@ -47,7 +48,7 @@ add('cursor','Сравнить номер редакции и ключи эта�
 add('activity','Время операций текущего сеанса и причины отказов. Данные проектов и ответы не сохраняются.',
     {**PAGE,'scope':enum('all','errors')})
 add('example','Пример входных данных. case=panel возвращает P0, модули, проверки и варианты одного щита.',
-    {'case':enum(*EXAMPLES,'panel')})
+    {'case':enum(*EXAMPLES,'panel',*PANEL_EXAMPLES)})
 add('catalog','Модели питания, входов, нагрузок, датчиков, функций времени и карточки реле. С проектом доступны его назначения.',
     {**BASE,'revision':INT})
 add('reference','УГО, оборудование и конфигурации. Фильтр category по классу или семейству. key раскрывает карточку или геометрию. Локальные позиции доступны при local=true.',
@@ -70,7 +71,7 @@ add('compile','Рассчитать проект и сохранить восп�
 add('start','Начать расчёт и получить token для status. Для фонового воспроизведения щита '
     'задайте verify_build вместо revision. Оно не создаёт новую сборку.',
     {**BASE,'revision':INT,'verify_build':INT},['name'],True)
-add('status','Показать состояние запуска и уже испытанные варианты. При busy повторите status с тем же token.',{**BASE,'token':STR},['name'])
+add('status','Показать состояние запуска. При busy повторите status с тем же token. interrupted означает обрыв без итоговой записи. Проверьте сохранённую сборку.',{**BASE,'token':STR},['name'])
 add('optimize','Создать дочернюю редакцию с другим поиском и собрать. Для локального прохода задайте settings.focus.',
     {**EXTRA,'settings':MAP,'impact':STR,'target':STR,'preview':BOOL},['name','parent','note','settings'],True)
 add('network','Показать схему. Для панели output возвращает цепь и доказательства одной функции.',{**CIRCUIT,'output':STR},['name'])
@@ -127,6 +128,8 @@ VIEW_RULES['description']='Щит. Порядок видов main, part, all, н
 add('view','Открыть приватную локальную страницу без записи HTML. Вернуть ссылку, session и идентичность сборки.',
     {**CIRCUIT,'revision':INT,'references':enum('common','local','off'),'idle_minutes':INT,'view_rules':VIEW_RULES},['name'],True)
 add('close_view','Закрыть сеанс локального просмотра по его квитанции.',dict(session=STR),['session'],True)
+add('snapshot','Отдельный снимок проекта в Snapshots. Сохраняет историю и расчёты, пропускает только промежуточный кэш. Внешние файлы остаются по своим адресам.',
+    dict(name=STR,revision=INT,build_id=INT),['name','revision','build_id'],True)
 add('report','Сохранить автономный HTML. revision открывает также исходные данные до расчёта. '
     'Вместо revision можно указать build_id или token, для выбранной ветви передайте variant. references=local включает частную библиотеку только по запросу.',
     {**CIRCUIT,'revision':INT,'references':enum('common','local','off'),'view_rules':VIEW_RULES},['name'],True)
@@ -137,6 +140,8 @@ PIN=obj({'name':NAME,'revision':INT,'fingerprint':STR},('name','revision','finge
 add('panel_reconcile','Сопоставить строки независимой таблицы токов TSV и модели по режиму, семейству, сети, '
     'профилю и току одного устройства. Обязательны SHA-256 и явное сопоставление колонок в A.',
     {**RUN,'file':STR,'sha256':STR,'mapping':MAP,'limit':INT,'base_build':INT},('name','file','sha256','mapping'))
+add('panel_authority','Проверить изменение оснований, формул, обязательных испытаний и поиска по редакциям. Подтверждение владельца здесь недоступно.',
+    {**BASE,'revision':INT,'base_revision':INT},('name',))
 add('panel_scope','Проверить все строки книги, включая не попавшие в выборку. plan проводит отбор без записи, '
     'verify повторно читает исходники. ref включает дочерние пункты ведущего основания.',
     {**BASE,'revision':INT,'scope':enum('all','selected','outside','transfer','check','omit','screen','mapped','unread'),
@@ -158,8 +163,18 @@ add('panel_changes','Показать суммарные отличия от р�
 add('panel_register','Зарегистрировать неизменяемые основания P0. Для .xlsx обязательна сверка листа в sources по layout (header, columns, titles).',
     dict(**BASE,source=MAP,records=LIST,criteria=dict(type='array',items=MAP,minItems=0),layout=MAP),('name','source','records','criteria'),True)
 PANEL_EDIT=dict(**EXTRA,impact=STR)
+add('panel_space','Добавить геометрию опыта из источника с SHA-256 по mount_span. Только поверхности, исходные габариты, короба и допущения. Расстановку определяет компилятор.',
+    dict(**PANEL_EDIT,study=MAP),(*PANEL_EDIT,'study'),True)
 add('panel_explore','Спланировать серию в одной редакции, затем вызвать start. В options задайте id, title и logic, sensors или settings. '
-    'logic.<функция>.stages задаёт дополнительные внутренние условия этой ветви. recompute.<состояние> с expr и refs отдельно проверяет вариант без удержания. grid перебирает параметры поиска. target берётся из progress.retries. preview исключает запись.',
+    'logic.<функция>.stages задаёт дополнительные внутренние условия этой ветви. recompute.<состояние> с expr и refs отдельно проверяет вариант без удержания. '
+    'dedicated_release=true сравнивает раздельные защиты измерителя и расцепителя. Сохранены исходные стимулы. '
+    'isolated_outputs=true сравнивает исполнение явно заданных сухих контактов. Можно сочетать с dedicated_release. '
+    'permit_pairs=true в таком опыте дополнительно проверяет разрешения service_load без назначенной среды. '
+    'Только проба местной стороны. Согласованные интерфейсы, протоколы и численные уставки остаются отдельно. '
+    'Для опыта питания памяти передайте только id, title, retention с отпечатком hypothesis из panel_read retention_study. '
+    'hold_permits принимает ID правил запрета допуска по команде отключения того же аппарата. Только для проверки. '
+    'add_passes добавляет к подбору способы из synthesis.technology с сохранением действующих. '
+    'grid перебирает параметры поиска. target берётся из progress.retries. preview исключает запись.',
     dict(**PANEL_EDIT,options=LIST,grid=MAP,max_trials=INT,target=STR,preview=BOOL),tuple(PANEL_EDIT),True)
 add('panel_adopt','Перенести условия выбранной ветви в следующую редакцию для проверки. identity берётся из progress выбранного варианта. '
     'Ветка с отказом требует явного diagnostic=true. Схема и подтверждения не переносятся.',
@@ -181,8 +196,23 @@ add('panel_module','Сохранить функциональные услови
     dict(**BASE,register=PIN,module=MAP),('name','register','module'),True)
 add('panel_assemble','Зафиксировать версии функциональных модулей и их общее основание. Выходная сеть здесь не передаётся.',
     dict(**BASE,parents=dict(type='array',items=PIN,minItems=1,maxItems=128),settings=MAP),('name','parents','settings'),True)
-add('panel_propose','Редакция формул, порогов sensors, условий исполнения design или настроек поиска. target задаёт проверяемый отказ. admit ограничивает приём, сохраняя исходные условия и фронт. preview=true проверяет влияние без записи. Сети и результаты не принимаются.',
+add('panel_propose','Редакция формул, порогов или функций датчика sensors (device_function, synchronism с function и двумя entries, selector с position normal/turned и other (второй сигнал или null для единственной группы) либо instrument с quantity=insulation, monitored, health и точными refs), условий исполнения design или настроек поиска. target задаёт проверяемый отказ. admit ограничивает приём, сохраняя исходные условия и фронт. preview=true проверяет влияние без записи. Сети и результаты не принимаются.',
     dict(**EXTRA,logic=MAP,sensors=MAP,settings=MAP,design=MAP,preview=BOOL,target=STR,parents=dict(type='array',items=PIN,minItems=1,maxItems=128),impact=STR),('name','parent','note','impact'),True)
+from .panel_nominal import AREAS as OPERATING_AREAS
+add('panel_nominal','Прочитать расчёт нормальной работы. Сначала overview с составом и ID периодов. '
+    'functions и dependencies принимают signal и period. Для токов и пиков используйте supply. '
+    'ratings сопоставляет одновременную нагрузку с номиналом выхода преобразователя. Доступен фильтр supply. '
+    'actuators разделяет команду расцепителя и положение автомата. indication сравнивает показания при подаче питания. '
+    'domain показывает условия передачи, register связывает источник с расчётом, review показывает ожидающие сверки основания. '
+    'transformers показывает нагрузку вторичных цепей ТТ и расчётные токи по фазам. '
+    'readings связывает отсчёты приборов с питанием и уровнями. alarms показывает сигналы до и после этих входов. '
+    'ports отделяет внешние направления, штатные уровни и непроверенные адреса. Фильтры signal и period. '
+    'implications сопоставляет условия со временем коммутации, overlaps показывает интервалы расхождений. '
+    'samples возвращает пропущенные отметки с адресом и следующим совпадением до смены входа. '
+    'Для samples и overlaps можно указать signal и period. opposed показывает одновременно требуемые уровни 0 и 1. '
+    'coil_supply и coil_mismatch сравнивают питание катушек с замкнутыми путями в моменты событий. '
+    'release_windows сравнивает команду питания расцепителя и выход отключения привода.',
+    dict(**CIRCUIT,section=enum(*OPERATING_AREAS),signal=STR,period=STR,supply=STR,**PAGE),('name',))
 add('panel_read','Результат сохранённой сборки с подписью и проверкой целостности по стадии.',
     dict(**RUN,variant=STR,section=STR,field=STR,paged=BOOL,**PAGE),('name','section'))
 add('panel_function','Показать одну функцию от формулы до физических групп, оснований и различающих ожиданий.',
@@ -391,6 +421,9 @@ def _call(tool,args):
         from .access import status
         return status(**args)
     if key=='example':
+        if args.get('case') in PANEL_EXAMPLES:
+            from .panel_examples import read
+            return read(args['case'])
         if args.get('case')=='panel':
             from .demo_panel import panel as panel_example
             return panel_example()
@@ -409,6 +442,9 @@ def _call(tool,args):
     from . import access,build,projects,legacy,panel
     if key in ('view','report') and 'view_rules' in args:
         ensure(panel.handles(args['name']),'Правила вида применяются к многомодульному щиту')
+    if key=='snapshot':
+        from .portable import export
+        return export(**args)
     if key=='view':
         from .viewer import view
         return view(**args)

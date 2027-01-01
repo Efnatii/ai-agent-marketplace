@@ -41,18 +41,39 @@ class Runtime:
         prev=self.context
         self.inputs.update(update);self.wakes=set()
         c=self.inputs.copy()
+        # The physical conductor solver follows the actual mechanical poles.
+        # An inline expression or a protocol view has no separate poles. Its
+        # input is the reported indication, not the healthy source behind it.
+        report=self.compiled.reported_inputs if hook is not None and self.compiled is not None else {}
+        observed={**c,**report} if report else c
         dirty={n for n,v in c.items()if prev.get(n,False)!=v} if incremental else None
         for k in self.m['order']:
             q=self.m['logic'][k];a=self.rows[k] if self.physical else None;s=q.get('behavior','comb')
             if incremental and s in ('comb','threshold') and k in self.compiled.rows and self.compiled.depends[k].isdisjoint(dirty):
                 c[k]=prev[k]
                 continue
-            if self.compiled is not None and k in self.compiled.rows:
-                seton=self.compiled.conduct(k,'SET',c)
-                clear=self.compiled.conduct(k,'RESET',c)if 'reset'in q else False
+            if self.compiled is not None and k in self.compiled.protocols:
+                from .panel_channels import evaluate
+                seton=evaluate(self.compiled.protocols[k]['program'],observed)
+                clear=False
+            elif self.compiled is not None and k in self.compiled.instruments:
+                device=self.compiled.instruments[k]
+                ensure(device['method']=='all' and device['inputs'],'Неизвестный прибор')
+                seton=all(observed[x] for x in device['inputs'])
+                clear=False
+            elif self.compiled is not None and k in self.compiled.rows and k not in self.compiled.predicates:
+                if self.compiled.rows[k].get('self_hold'):
+                    # The prior armature position is the only stored bit.
+                    # An interrupted coil cannot restart from hidden state.
+                    c[k]=bool(prev.get(k,False))
+                    seton=self.compiled.conduct(k,'SET',c)
+                    clear=False
+                else:
+                    seton=self.compiled.conduct(k,'SET',c)
+                    clear=self.compiled.conduct(k,'RESET',c)if 'reset'in q else False
             elif self.physical:
-                seton=traverses(closed(self.paths[k,'SET'],c),a['first'],a['left'])
-                clear=bool('reset'in q and traverses(closed(self.paths[k,'RESET'],c),a['first'],'RESET.'+k))
+                seton=traverses(closed(self.paths[k,'SET'],observed),a['first'],a['left'])
+                clear=bool('reset'in q and traverses(closed(self.paths[k,'RESET'],observed),a['first'],'RESET.'+k))
             else:
                 seton=F.ref(self.rules[k],c)
                 clear='reset'in q and val(q['reset'],c)
@@ -63,7 +84,9 @@ class Runtime:
             # demand cancelled by a lack of power, not just a successful edge.
             if self.timer_reads is not None and s not in ('comb','threshold') and on:
                 self.timer_reads.add(k)
-            if self.compiled is not None and k in self.compiled.cells:
+            if self.compiled is not None and self.compiled.rows.get(k,{}).get('self_hold'):
+                on=bool(powered and seton)
+            elif self.compiled is not None and k in self.compiled.cells:
                 from .panel_cells import actuate
                 cell=self.compiled.cells[k]
                 if k in self.c.get('_hardware_time',{}):
@@ -77,6 +100,11 @@ class Runtime:
                     # interpreter and every other timer keep their own supply.
                     powered=False
                 on,next_time=actuate(cell,kept,t,powered,seton,clear,raw,offset)
+                # Private counterfactual on a timer's *output*. Its clock,
+                # inputs, other actuators and independent oracle run as usual.
+                damage=self.c.get('_timer_output_fault')
+                if damage and k==damage[0] and t>=damage[1]:
+                    on=powered and damage[2]
                 if next_time is not None and next_time>t:self.wakes.add(next_time)
             elif s not in ('comb','threshold'):
                 mem=self.hist.setdefault(k,dict(last=True,on=False,since=None,until=None))
@@ -109,6 +137,7 @@ class Runtime:
                 if mem['until']!=None and mem['until']>t:self.wakes.add(mem['until'])
                 on=mem['on']
             c[k]=bool(on)
+            if report:observed[k]=c[k]
             if incremental and c[k]!=prev[k]:dirty.add(k)
         # The reference interpreter above intentionally executes every rule.
         changed={k:int(c[k])for k in sorted(dirty)} if incremental else {k:int(v) for k,v in c.items() if v!=prev.get(k,False)}
@@ -131,6 +160,12 @@ def simulate(m,ctrl,case,extra=(),*,initial=False):
         if 'until'in check:
             intervals.append(check);wanted[check['t']];wanted[check['until']]
         else:wanted[check['t']].append(check['expr'])
+    observation=case.get('_observation')
+    clock_rule=case.get('_clock_rule')
+    if clock_rule and clock_rule.get('previous'):wanted[clock_rule['previous']['t']]
+    if observation:
+        for t in (observation['from_ms'],observation['until_ms'],case['_historical']['t']):
+            wanted[t]
     ensure(wanted,'Для испытания требуется независимый критерий')
     from .panel_loop import Loop
     loop=Loop(m,ctrl,case) if 'field'in case else None
@@ -142,6 +177,11 @@ def simulate(m,ctrl,case,extra=(),*,initial=False):
         probes.add(moment)
     recorded=[];mistakes=[];checks=[];seen=set();effects=[];tested=set(extra)
     ia=Runtime(m,ctrl);ib=Runtime(m,ctrl,False)
+    replay=None
+    if ctrl.get('_hardware_time') and not initial:
+        from .panel_clock_replay import ClockReplay
+        replay=ClockReplay(m,ctrl['_hardware_time'])
+    poles=ctrl.get('_pole_trial')
     env=simpy.Environment()
     def run():
         while probes:
@@ -153,15 +193,20 @@ def simulate(m,ctrl,case,extra=(),*,initial=False):
             # An external stop at the mechanical deadline wins. All simultaneous
             # motions then commit together. Only a changed indication causes a second sample.
             for sweep in range(2 if loop else 1):
+                if poles is not None:poles.advance(t)
                 da=ia.sample(t,phase);db=ib.sample(t,phase)
+                if poles is not None:
+                    poles.update(t,ia.context,da,ia.wakes)
+                    delivered=poles.plant(t,ia.context)
+                if replay is not None:replay.observe(t,phase,ia.context)
                 if da!=db:
                     for k in sorted(da.keys()|db.keys()):
                         if ia.context[k]!=ib.context[k]:
-                            if not mistakes and not ctrl.get('_experiment'):
+                            if not mistakes and not ctrl.get('_experiment') and poles is None:
                                 from .panel_diagnosis import witness
                                 mistakes.append(witness(m,ia,ib,case['id'],t,k))
                             else:mistakes.append(dict(t=t,signal=k,contacts=ia.context[k],intent=ib.context[k]))
-                if not loop or not loop.update(t,ia.context):break
+                if not loop or not loop.update(t,delivered if poles is not None else ia.context):break
                 ensure(sweep==0,'Нулевая длительность второго движения')
                 phase=loop.measure(t)
             if loop:
@@ -188,8 +233,23 @@ def simulate(m,ctrl,case,extra=(),*,initial=False):
             seen.update(k for k in da if k in m['logic'])
     if initial:return env.run(until=env.process(run()))
     env.process(run());env.run()
-    bad=[x for x in checks if not x['passed']]
-    return dict(id=case['id'],title=case['title'],refs=case['refs'],duration=finish,trace=recorded,
+    additional={}
+    if replay is not None:additional['clock_replay']=replay.result()
+    pulse_violations=[]
+    if clock_rule:
+        from .panel_clock_acceptance import observation as timed_result
+        commands=timed_result(clock_rule,recorded)
+        additional['clock_observation']=commands
+        if not commands['passed']:pulse_violations.append(dict(t=clock_rule['by'],signal='clock_window',commands=commands))
+    if observation:
+        from .panel_observer import apply
+        report,observations,names=apply(case,loop.records,recorded,samples(m))
+        checks.extend(observations)
+        checks.sort(key=lambda i:i['t'])
+        tested.update(names)
+        additional['event_observation']=report
+    bad=[x for x in checks if not x['passed']]+pulse_violations
+    return dict(id=case['id'],title=case['title'],refs=case['refs'],duration=finish,trace=recorded,**additional,
          **(dict(plant_events=loop.records,pending={**loop.pending,**loop.motion.outstanding()})if loop else {}),
          analog=analog,uncertain=uncertain,observed=not uncertain or bool(bad or mistakes),
          checked=sorted(tested),switched=sorted(seen),events=effects,checks=checks,errors=bad+mistakes[:5],
@@ -212,5 +272,6 @@ def run_all(m,ctrl,run=None):
         for f,t in active.items():
             timing.append(dict(scenario=r['id'],signal=f,begin=t,end=None,ms=r['duration']-t,held=True))
     return dict(scenarios=records,states=states,times=timing,
+                event_observations=[r['event_observation'] for r in records if r.get('event_observation')],
                 plant_events=[dict(case=q['id'],**row)for q in records for row in q.get('plant_events',())],
                 measurements=[dict(case=q['id'],**m) for q in records for m in q['analog']])

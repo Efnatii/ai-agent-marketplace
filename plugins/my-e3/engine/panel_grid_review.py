@@ -59,7 +59,8 @@ def upstream(model,n):
         if key in seen:continue
         seen.add(key)
         rule=model['logic'].get(key,{})
-        for part in ('expr','trigger','reset','enable'):
+        if rule.get('supply'):todo.append(rule['supply'])
+        for part in ('expr','required','admit','trigger','reset','enable'):
             if isinstance(rule.get(part),str):todo.extend(names(parse(rule[part])))
     return seen
 

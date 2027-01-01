@@ -5,12 +5,22 @@ import networkx as nx
 from .common import ensure,fields,integer,number,string,symbol,rid,canonical,digest
 from . import formula as F
 VOLTAGES={'AC415':415,'AC240':240,'AC220IT':220,'AC12':12,'DC24':24,'DRY':0}
-DUTIES={'entry','tie','feeder','spare','meter','residual','ups_in','ups_out','aux','isolated','cold','indicator','emergency','converter','test_light','watch','transform','alarm','release','pe','bus_meter','operator','thermal','premeasure','charger','dc_bank'}
-ZONES={'A','B','U','IT','AUX','CONTROL','EPO','REPAIR','MEASURE_A','MEASURE_B','EXT','EARTH','RETURN','RELAY','COMM','IND','DRIVES','WATCH'}
+DUTIES={'controlled','entry','tie','feeder','spare','meter','residual','ups_in','ups_out','aux','isolated','cold','indicator','emergency','converter','test_light','watch','transform','alarm','release','pe','bus_meter','operator','thermal','premeasure','charger','dc_bank'}
+ZONES={'A','B','U','IT','AUX','CONTROL','EPO','REPAIR','EXT','EARTH','RETURN','RELAY','COMM','IND','DRIVES','WATCH'}
 ROLES={'contact','indicator','permit','command','trip','monitor','alarm','state','transfer','interlock','dry','data','limit'}
 STYLES={'comb','ton','tof','latch','edge','hold','qualify','threshold','watchdog'}
 KINDS={'physical','monitor','command','button','selector','state','feedback','external','supply','pulse','analog','derived','telemetry'}
 PASSES=['direct','factor','absorb','share','isolate','reserve','select','faults','timing','prefix','eco']
+def section(zone):
+    # A and B remain valid names for the archived two-section profile.
+    return (isinstance(zone,str) and
+            ((len(zone)==1 and 'A'<=zone<='Z' and zone!='U') or
+             (zone.startswith('SEC_') and len(zone)>4 and bool(symbol(zone)))))
+
+def ahead(zone):
+    return isinstance(zone,str) and zone.startswith('MEASURE_') and section(zone[8:])
+
+
 def sig(x):return symbol(x)
 def tokens(q,n=500):
     ensure(type(q)==list and len(q)<=n and len(q)==len(set(q)),'Некорректный перечень')
@@ -19,9 +29,12 @@ def policy(settings):
     base=dict(seed=0,passes=PASSES,budget=24,objectives=['verified','isolation','count','delay'],
               margin=0,limits={},catalog=[],assumptions=[],roles={},separate=[],focus=[],
               costs={},currency='',price_basis='',rail_ma={},timers={},controls={},relay_series=[])
-    fields(settings,(),tuple(base)+('interventions','workers','balance_budget','fault_budget'))
+    fields(settings,(),tuple(base)+('interventions','workers','balance_budget','fault_budget','synthesis'))
     opt={**base,**settings}
     integer(opt['seed'],0);integer(opt['budget'],1,1000);number(opt['margin'],0,50)
+    if 'synthesis' in opt:
+        from .panel_synthesis import validate
+        validate(opt['synthesis'])
     if 'interventions'in opt:integer(opt['interventions'],0,1000)
     if 'workers'in opt:integer(opt['workers'],1,16)
     if 'balance_budget'in opt:integer(opt['balance_budget'],1,100000)
@@ -59,13 +72,25 @@ def validate(m,reg):
     def origin(x):
         refs(x['refs'])
         ensure(set(x['refs'])<=set(m['applies']),'Запись вне границ модуля')
-    for section in ('inputs','logic'):
-        data=m.get(section,{})
+    for family in ('inputs','logic'):
+        data=m.get(family,{})
         ensure(type(data)==dict and len(data)<=1200,'Количество сигналов')
         for s,q in data.items():
             sig(s)
-            if section=='inputs':
-                fields(q,('title','kind','refs'),('source','unit','domain','default','state','sensing','observe','group','threshold','tolerance','contact_capacity','contact_resource','contact_policy','contact_form','direction','inclusive','on_invalid','hysteresis','lower','upper','calibration','indicator_phase','meter_phase','feedback_supply'))
+            if family=='inputs':
+                fields(q,('title','kind','refs'),('source','unit','domain','default','state','sensing','observe','group','threshold','tolerance','contact_capacity','contact_resource','contact_policy','contact_form','direction','inclusive','on_invalid','hysteresis','lower','upper','calibration','indicator_phase','meter_phase','feedback_supply','device_function','instrument','selector','synchronism'))
+                if 'synchronism' in q:
+                    from .panel_synchronism import validate as validate_phase
+                    validate_phase(q,s)
+                if 'selector' in q:
+                    from .panel_selectors import validate as validate_selector
+                    validate_selector(q,s)
+                if 'instrument' in q:
+                    from .panel_insulation import validate as validate_instrument
+                    validate_instrument(q,s)
+                if 'device_function' in q:
+                    from .panel_device_io import validate_signal
+                    validate_signal(q,s)
                 if 'feedback_supply' in q:
                     sig(q['feedback_supply'])
                     ensure(q['kind']=='feedback' and q.get('contact_resource') and
@@ -133,13 +158,25 @@ def validate(m,reg):
     for d in m.get('duties',[]):
         fields(d,('id','title','class','domain','zone','phase','refs'),
             ('tag','poles','amps','trip','neutral','curve','rcd','rating','protection','reference','max_a','cos','factor','kw','va','speed','capacity','sizing','mode','load','demand','separate','fast','automatic','output','open','family','alarm','current_ratio','delay','earth','safety','cutoff','pickup','dropout','range','frequency','available','group','state','supply_v','conditional','role','auxiliary','service','demand_kind','kva','limits','selectivity','neutral_pct','voltage_ref','reserve','loss_w','efficiency','phases','reserve_ms','continuity','drive_resource','allowed_phases','thd_i','breaker_model','breaker_setup',
-             'breaker_resource','residual_resource','release_resource','regulator_resource','pair_resource','source_option'))
+             'breaker_resource','residual_resource','release_resource','regulator_resource','pair_resource','source_option',
+             'sources','allowed_models','operation','category_load','max_make_ms','min_gap_ms'))
         sig(d['id']);origin(d);string(d['title'],200)
         if 'breaker_model'in d or 'breaker_setup'in d:
             for key in ('breaker_model','breaker_setup'):
                 ensure(key in d,'Укажите исполнение и конфигурацию защитного аппарата')
                 string(d[key],220)
-        ensure(d['class']in DUTIES and d['domain']in VOLTAGES and d['zone']in ZONES,'Служба или напряжение '+d['id'])
+        ensure(d['class']in DUTIES and d['domain']in VOLTAGES and (d['zone']in ZONES or section(d['zone']) or (ahead(d['zone']) and d['class']in ('release','premeasure'))),'Служба или напряжение '+d['id'])
+        if d['class']=='controlled':
+            from .panel_mechanisms import validate_duty as validate_actuator
+            validate_actuator(d)
+        else:
+            ensure(not set(d)&{'sources','allowed_models','operation','category_load','max_make_ms','min_gap_ms'},
+                   'Параметры управляемой нагрузки заданы вне её области')
+        if d['class']=='entry':
+            ensure(section(d['zone']),'Имя независимой секции или SEC_ и имя')
+            if d['domain']=='DC24':
+                ensure(d['phase']=='DC' and d['poles']==2 and d.get('curve')=='DC' and
+                       not (d.get('current_ratio') or d.get('separate')),'Для ввода DC нужны два рабочих полюса и характеристика DC')
         ensure(d['phase'] in ('L1','L2','L3','3L','L','DC','PE','ALL','AUTO','X'),'Фаза '+d['id'])
         ensure(('continuity' in d)==(d['class']=='dc_bank'),'Для резервированной шины требуется continuity')
         if 'continuity'in d:
@@ -148,7 +185,7 @@ def validate(m,reg):
         from .panel_acload import definition
         definition(d)
         for k,v in d.items():
-            if k in ('refs','title','continuity','allowed_phases'):continue
+            if k in ('refs','title','continuity','allowed_phases','sources','allowed_models'):continue
             if type(v)in (float,int):number(v,0,10**9)
             elif type(v)==bool:continue
             else:string(v,400)
@@ -232,6 +269,10 @@ def validate(m,reg):
         for k in ('article','url'):
             if k in x:string(x[k],520)
         if 'verified'in x:ensure(type(x['verified'])is bool,'Статус доказательства')
+        if x['category']=='mechanism':
+            from .panel_mechanisms import validate_card
+            validate_card(x)
+            continue
         if x['category'] in ('breaker_setting','residual_switch'):
             from .panel_breaker import validate
             validate(x)
@@ -336,6 +377,14 @@ def join(it, *, draft=False):
                 sink[n]=q
                 owners.setdefault(kind+'.'+n,[]).append(code)
     ensure(not set(d['logic']).intersection(d['inputs']),'Функция не может быть своим входом')
+    if not draft and 'share_ready' in it['settings'].get('synthesis',{}).get('technology',()):
+        from .panel_prearmed import grouped as group_guards
+        d['pooled_guards']=group_guards(d,modules,owners,it['settings'])
+    if not draft and it['settings'].get('synthesis',{}).get('isolated_outputs') is True:
+        from .panel_dry_ports import isolate
+        prof=it['settings']['synthesis']
+        permits=prof['service_load']['permits'] if prof.get('permit_pairs') else ()
+        d['dry_port_plan']=isolate(d,modules,owners,permits=permits)
     names=set(d['inputs'])|set(d['logic']);g=nx.DiGraph();unresolved={}
     def declared(kind,label,used,allowed):
         unknown=sorted(used-allowed)
@@ -345,6 +394,9 @@ def join(it, *, draft=False):
     g.add_nodes_from(sorted(names))
     from .panel_protection import coverage
     coverage(d,declared)
+    if any('instrument' in q for q in d['inputs'].values()):
+        from .panel_insulation import bind as bind_instruments
+        bind_instruments(d,declared)
     from .panel_output import configured
     configured(d)
     for k,x in d['duties'].items():
@@ -403,6 +455,9 @@ def join(it, *, draft=False):
                        'Запрещено управлять входом, транзитом или чужой цепью '+label+' → '+target)
         declared('logic',label,uses,names)
         for k in sorted(uses):g.add_edge(k,label)
+    if not draft and any(q['class']=='controlled' for q in d['duties'].values()):
+        from .panel_mechanisms import bind
+        d['mechanisms']=bind(d,policy(it['settings']))
     for k in ('properties','scenarios','external'):
         for label,q in d[k].items():
             used=set()
@@ -438,12 +493,28 @@ def join(it, *, draft=False):
     ensure(nx.is_directed_acyclic_graph(g),'Неявная обратная связь. Состояние задаётся только формальным правилом удержания и отмены')
     order=[s for s in nx.lexicographical_topological_sort(g)if s in d['logic']]
     settings=policy(it['settings'])
+    if any('synchronism' in q for q in d['inputs'].values()):
+        from .panel_synchronism import sources as measurements
+        for key,input_record in d['inputs'].items():
+            if 'synchronism' in input_record:measurements(d,key,draft=draft)
+    if any('selector' in q for q in d['inputs'].values()):
+        from .panel_selectors import bind as selector_roles
+        selector_roles(d,settings,draft=draft)
+    if any('device_function' in q for q in d['inputs'].values()):
+        from .panel_device_io import bind_roles
+        bind_roles(d, settings, draft=draft)
     regions=it.get('regions',{})
     ensure(set(regions)<=set(d['logic']),'Неизвестная область оптимизации')
     for values in regions.values():
         fields(values,(),('passes','objectives','budget','seed'))
         policy({**settings,**values})
     if not draft:
+        if ratings:=settings.get('synthesis',{}).get('service_ratings'):
+            from .panel_service_budgets import validate as validate_ratings
+            validate_ratings(ratings,d)
+        if any(settings.get('synthesis',{}).get(k) for k in ('service_links','service_load','service_messages','service_readings','service_ratings')):
+            ensure(it.get('regime_log') and it['regime_log'][-1].get('profile')=='nominal',
+                   'Для связанного пуска и действия оператора выберите штатный режим')
         from .panel_acload import validate as check_ac
         check_ac(d)
         from .panel_motion import plan as check_responses
@@ -459,4 +530,10 @@ def join(it, *, draft=False):
         referenced=set(settings['focus']) | {n for a in settings['separate'] for n in a}
         ensure(referenced<=set(d['logic']),'Фокус и разделение применимы только к формальным функциям')
         ensure(set(settings['roles']) <= ROLES,'Неизвестная роль оборудования')
+    if it.get('observer_log'):
+        from .panel_observer import bind
+        bind(d,it)
+    if it.get('clock_log'):
+        from .panel_clock_acceptance import bind as clocks
+        clocks(d,it)
     return dict(**d,order=order,arcs=[list(x)for x in sorted(g.edges)],owners=owners,modules=modules,settings=settings,regions=regions,sources={x['id']:x for x in reg['records']+reg['criteria']},unresolved=unresolved)

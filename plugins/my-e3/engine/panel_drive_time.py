@@ -44,7 +44,7 @@ def events(model,data):
         emitted=_edges(case,links)
         moves=defaultdict(list)
         for x in case.get('plant_events',()):
-            if x['event']=='motion':
+            if x['event']=='motion' and x.get('mechanism','motor')=='motor':
                 moves[x['duty'],x['close'],x['t']-x['duration']].append(x)
         for n in sorted(emitted):
             device,role=links[n]

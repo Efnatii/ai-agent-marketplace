@@ -47,10 +47,19 @@ def partitions(uses, groups):
     for group in groups:
         active=sorted(set(group).intersection(names))
         graph.add_edges_from((a,b)for i,a in enumerate(active)for b in active[i+1:])
+    # The independent NC leg cannot share its armature with the first.
+    # Preserve the separation constraints of its destination as well.
+    aliases={}
+    for leg in uses:
+        if leg.get('independent_of'):
+            alias=aliases[leg['pack']]='@clear.'+leg['pack']
+            peers=list(graph.neighbors(leg['load']))
+            graph.add_edge(alias,leg['load'])
+            graph.add_edges_from((alias,p) for p in peers)
     colors=nx.coloring.greedy_color(graph,strategy='saturation_largest_first') if graph.edges else dict.fromkeys(names,0)
     zones=defaultdict(list)
     for leg in uses:
-        zones[colors[leg['load']]].append(leg)
+        zones[colors[aliases.get(leg.get('pack'),leg['load'])]].append(leg)
     return list(zones.values())
 
 
@@ -71,7 +80,7 @@ def minimum(have,want):
 
 def reasons(card,v,roles,s,lag):
     errors=[]
-    if card['voltage']!=(240 if v==220 else v):
+    if (v not in (220,240) if card.get('ac') else card['voltage']!=(240 if v==220 else v)):
         errors.append('voltage')
     delta=s.get('margin',0)/100
     if not (card.get('minimum',0)<=v*(1-delta) and card.get('maximum',10**7)>=v*(1+delta)):
@@ -128,7 +137,9 @@ def mixed(codes,stock,want,policy,order):
         for presolve in (True,False):
             r=milp(cost,integrality=np.ones(size),bounds=Bounds(np.zeros(size),bounds),constraints=constraints,
                    options={'mip_rel_gap':0.,'presolve':presolve})
-            if r.status==2:return None
+            if r.status==2:
+                if presolve:continue
+                return None
             if r.success and np.isfinite(r.x).all():
                 a=np.rint(r.x).astype(int)
                 if (np.all(a>=0) and np.all(a<=bounds)
@@ -179,13 +190,23 @@ def mixed(codes,stock,want,policy,order):
         result=solve(cost,limits)
         ensure(result is not None,'Несовместимые проходы оптимизации')
         goal=int(round(float(cost@result)))
-        constraints.append(LinearConstraint(cost,goal,goal))
+        # High common multipliers on fixed earlier objectives can trigger
+        # spurious infeasibility in presolve. Keep the exact integer lattice.
+        from math import gcd
+        common=gcd(*(int(z) for z in cost)) or 1
+        constraints.append(LinearConstraint(cost/common,goal//common,goal//common))
         phases.append([k,goal/units/(1000 if k=='power' else 1)])
     return tuple(c for c,r in zip(codes,result)for _ in range(int(r))),phases
 
 
 def planner(stock,policy,limit=None):
     order=list(dict.fromkeys([*policy['objectives'],'count','power','width']))
+    # The planning context fixes cards, prices, rail limits, fallback timing
+    # and the seed. Different assignments with the very same admissible set
+    # and demand share the integer programme. Re-evaluate denial by role.
+    @lru_cache(maxsize=4096)
+    def solve_mix(codes,want,sequence):
+        return mixed(codes,stock,want,policy,list(sequence))
     @lru_cache(None)
     def plans(volts,no,nc,co,roles=(),urgent=False):
         want=cover(no,nc,co)
@@ -214,7 +235,7 @@ def planner(stock,policy,limit=None):
             if policy.get('rail_ma') and order[0]!='power':
                 objectives.append(['power','count'])
             for sequence in objectives:
-                names,steps=mixed(tuple(eligible),stock,want,policy,sequence)
+                names,steps=solve_mix(tuple(eligible),want,tuple(sequence))
                 if names and len(set(names))>1 and not any(o['assortment']==list(names)for o in options):
                     option(names,steps)
         options.sort(key=lambda o:(o['rank'],digest([policy['seed'],o['assortment']])))

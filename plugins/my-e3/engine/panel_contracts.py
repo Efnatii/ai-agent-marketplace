@@ -108,7 +108,7 @@ def validate(q, records, current, model=None):
         from .panel_casefile import validate as check_trace
         return check_trace(q,records,current,model)
     if kind in ('transfer_order','transfer_sync','transfer_backup','parallel_time','tie_settings'):
-        from .panel_transfer_chain import validate as validate_transfer
+        from .profiles.transfer.transfer_chain import validate as validate_transfer
         return validate_transfer(q,model)
     if kind=='contrast':
         from .panel_differential import validate as validate_contrast
@@ -346,7 +346,7 @@ def measure(q,model,data):
     if kind in resilience.SHAPES:return resilience.measure(q,model,data)
     if kind in field_evidence.SHAPES:return field_evidence.measure(q,model,data)
     if kind in ('transfer_order','transfer_sync','transfer_backup','parallel_time','tie_settings'):
-        from .panel_transfer_chain import measure as transfer
+        from .profiles.transfer.transfer_chain import measure as transfer
         return transfer(q,model,data)
     if kind=='ownership':
         from .panel_arbitration import evaluate as ownership
@@ -541,6 +541,8 @@ def evaluate_all(it,model,data):
         # Several clauses can require the same observation. Run it once and
         # leave separate, individually revocable references to the result.
         experiment=digest({k:v for k,v in q.items()if k not in ('id','ref','quote','title','basis','use')})
+        if model.get('operating_scope'):
+            experiment=digest([experiment,'nominal',model['operating_scope']['selection']])
         reused=False
         target=amend.get(q['ref'],{})
         stale=q.get('basis')!=next(iter(target.get('amendments',[])[-1:]),None) or not target.get('active',True)

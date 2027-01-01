@@ -100,4 +100,5 @@ def review(name,parent,impact,card,field,outcome,owner,locator,evidence,checksum
     ensure(not any(all(e.get(k)==rec[k] for k in ('card','basis','field','sha256','locator','outcome')) for e in log),
            'Такая запись уже есть')
     log.append(rec)
-    return write(name,parent,item,note,rating_review=rec['id'],approved=False)
+    from .panel_authority import OWNER
+    return write(name,parent,item,note,authority=OWNER,rating_review=rec['id'],approved=False)

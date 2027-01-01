@@ -46,11 +46,25 @@ def plan(m):
         ensure(key not in result,'Повтор отклика механизма '+name+' · '+role)
         result[key]=dict(card=card['id'],source=card['source'],verified=bool(card.get('verified')),
                          commands=choices,times=times,keys=tuple(name+'_'+k for k in SIGNALS[role][1]))
+    for name,bank in sorted(m.get('mechanisms',{}).items()):
+        times=bank['values']
+        for route in bank['channels']:
+            role=route['role']
+            result[name,role]=dict(card=bank['card'],source=bank['source'],verified=False,
+                                   commands={role:route['command']},times=times,keys=(route['gate'],),
+                                   exclusion=tuple((s['gate'],s['command']) for s in bank['channels'] if s!=route))
     return result
 
 
 def validate_field(m,case,declared):
     items=plan(m)
+    targets={next(iter(q['commands'].values())) for (_,role),q in items.items() if role not in ('transfer','shunt')}
+    if 'mechanisms' not in m:
+        # Draft validation sees formal roles before device selection.
+        # Full validation below the joint assignment uses actual channels.
+        targets.update(n for n,cmd in m['logic'].items()
+                       if m['duties'].get(cmd.get('target'),{}).get('class')=='controlled'
+                       and cmd.get('strategy'))
     for row in case['field']:
         for k in ('close_manual','open_manual'):
             for n in row.get(k,()):
@@ -59,7 +73,6 @@ def validate_field(m,case,declared):
                'Противоречивое действие оператора')
         for k in ('stuck_on','stuck_off'):
             names=set(row.get(k,()))
-            targets={next(iter(q['commands'].values())) for (_,role),q in items.items() if role not in ('transfer','shunt')}
             declared('actuator',case['id']+'.'+k,names,targets)
         ensure(not(set(row.get('stuck_on',()))&set(row.get('stuck_off',()))),
                'Несовместимые отказы одного механизма')
@@ -71,6 +84,8 @@ class Motion:
         self.pending={}
         self.manual=set()
         self.stuck={}
+        self.gaps={}
+        self.denied={}
         self.loop=loop
         for (name,role),info in self.plan.items():
             for gate in info['keys']:
@@ -118,6 +133,21 @@ class Motion:
                 if signal in self.stuck:
                     # A welded contact cannot close a previously open path.
                     demand=(now or demand) if self.stuck[signal] else False
+            if 'exclusion' in info:
+                # Read actual positions, including a welded path. A simultaneous
+                # pair of requests must never make both mechanisms at once.
+                rivals=info['exclusion']
+                why=None
+                if demand and not now:
+                    if any(state[gate] for gate,other in rivals):why='mechanical'
+                    elif any(signals[other] for gate,other in rivals):why='conflict'
+                    elif t<self.gaps.get(name,0):why='dead_time'
+                if why and self.denied.get(key)!=why:
+                    loop.note(t,name,'interlock',role=role,reason=why)
+                if why:
+                    self.denied[key]=why
+                    demand=False
+                else:self.denied.pop(key,None)
             pending=self.pending.get(key)
             if pending and demand!=pending['to']:
                 self.pending.pop(key)
@@ -133,12 +163,14 @@ class Motion:
                 self.pending.pop(key)
                 changes.append((name,role,gates,demand,pending['start']))
         for name,role,gates,demand,start in changes:
+            if not demand and 'exclusion' in self.plan[name,role]:
+                self.gaps[name]=t+self.plan[name,role]['times']['gap_ms']
             for gate in gates:state[gate]=demand
             loop.note(t,name,'switch',role=role,position=demand,duration=t-start)
         return bool(changes)
 
     def wakes(self):
-        return {q['due'] for q in self.pending.values()}
+        return {q['due'] for q in self.pending.values()} | set(self.gaps.values())
 
     def outstanding(self):
         return {n+'.'+r:v for (n,r),v in self.pending.items()}

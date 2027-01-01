@@ -95,16 +95,19 @@ def consumers(m,d):
         sources[key].append(r)
     views=[]
     refs={r['signal']:r for r in d.get('receivers',())}
-    for key in sorted(set(refs)|set(sources)):
+    ports={x['command']:x for x in d.get('actuator_ports',())}
+    for key in sorted(set(refs)|set(sources)|set(ports)):
         receiver=refs.get(key,{})
         q=m.get('logic',{}).get(key,{})
         rows=sources[key]
         wiring=[c for c in rows if c['kind']!='load']
         out=[c for c in rows if c['kind']=='load']
         standalone=bool(q.get('target') or q.get('role')=='indicator' or q.get('load_ma') is not None)
-        value='contact' if q.get('domain')=='DRY' else 'unmapped' if standalone and not out else (
+        value='contact' if q.get('domain')=='DRY' or key in ports else 'unmapped' if standalone and not out else (
           'unknown' if any(r['ma'] is None for r in out) else 'load' if out else 'coil' if wiring else 'predicate')
+        if any(item['kind']=='drive' for item in wiring):value='drive'
         views.append(dict(signal=key,receiver=bool(receiver),target=q.get('target'),role=q.get('role') or 'interface',
+                    **({'terminal':ports[key]} if key in ports else {}),
                     supply=receiver.get('supply'),status=value,load_ma=total(out,'ma'),coil_ma=total(wiring,'ma'),
                     ids=[r['id'] for r in rows],missing=[r['id'] for r in rows if r.get('ma') is None],
                     rails=sorted({r['supply'] for r in rows}),references=receiver.get('refs',[])))
@@ -116,6 +119,9 @@ def load_rows(m,d):
     taps={c['id']:c for c in d.get('power_components',())}
     devices={c['id']:c for c in d.get('bodies',())}
     specs={c['signal']:c for c in d.get('input_demand',())}
+    source_groups={(s['signal'],q['owner'],q['group']) for s in specs.values() for q in s.get('uses',())}
+    mechanical_pickups={c['id']:c for c in d.get('repeaters',()) if c.get('observer')}
+    catalogues={c['owner']:c['catalogue'] for c in d.get('input_mechanisms',()) if c.get('catalogue')}
     coils=defaultdict(list)
     for c in d.get('coils',()):coils[c['start']].append(c)
     channels={c['signal']:c for c in d.get('circuits',())}
@@ -126,12 +132,18 @@ def load_rows(m,d):
         inp=m.get('inputs',{}).get(name,{})
         device=devices.get(owner,{})
         spec=specs.get(name,{})
+        primary=(name,owner,bank['group']) in source_groups if spec.get('uses') else bool(inp and not device.get('candidate'))
         code=device.get('candidate') or device.get('mechanism') or spec.get('mechanism')
         card=stock.get(code,{})
         form=form_for(m,name) if inp and not device.get('candidate') else {}
         mechanical=MIRROR[bank['kind']] if form.get('sense')=='released' else bank['kind']
+        if owner in mechanical_pickups:
+            pick=mechanical_pickups[owner]
+            mechanical=pick['mechanical']
+            form=dict(sense='released' if pick['released_input'] else 'actuated',source=device.get('basis'))
         feeds=bank.get('feeds',[])
         join='pickup' if 'feeds' in bank else 'direct'
+        if bank.get('shared_pickup'):join='shared'
         # Also recognize a single contact feeding an explicitly synthesized fan-out stage.
         if join=='direct' and len(bank['contacts'])==len(bank['targets'])==1:
             edge=legs.get(bank['contacts'][0],{})
@@ -148,15 +160,18 @@ def load_rows(m,d):
         check=load_check(loads,domain,rating) if join!='direct' else None
         if check:
             if not rail.get('found'):check['missing'].append('supply')
-            if any(r.get('supply')!=bank['source'] for r in loads):check['issues'].append('supply')
+            if any(not r.get('supply') for r in loads):check['missing'].append('consumer_supply')
+            if any(r.get('supply') and r['supply']!=bank['source'] for r in loads):
+                check['issues'].append('supply')
             if check['issues']:check['within']=False
             elif check['missing']:check['within']=None
         result.append(dict(signal=name,owner=owner,group=bank['group'],mode=join,logic=bank['kind'],
+            **({'catalogue':catalogues[owner]} if owner in catalogues else {}),
             mechanical=mechanical,sense=form.get('sense'),card=code,article=device.get('article') or form.get('article'),
             contacts=bank['contacts'],pins=bank['pins'],numbered=bank['assigned'],ports=spec.get('ports',[]),
             targets=bank['targets'],source=bank['source'],domain=domain,feeds=feeds,load=check,rating=rating,
             printed=form.get('source') or device.get('basis') or inp.get('source'),refs=device.get('refs') or inp.get('refs',[]),
-            primary=bool(inp and not device.get('candidate')),capacity_ok=spec.get('fits') if inp else None))
+            primary=primary,capacity_ok=spec.get('fits') if primary else None))
     return result
 
 
@@ -217,8 +232,11 @@ def measure(q,d):
         grp=[r for r in grp if r['load']]
         values=[r['load']['within'] for r in grp]
     else:
-        values=[r['numbered'] for r in grp]
+        # A proposed ordinal on duplicate factory labels is not a verified installation address.
+        values=[None if r['numbered'] and r.get('catalogue',{}).get('site_checked') is False
+                else r['numbered'] for r in grp]
     ok=False if False in values else None if not values or None in values else True
     return ok,dict(groups=len(grp),missing=[r['owner'] for r,k in zip(grp,values)if k is not True],
-        assignments=[dict(owner=r['owner'],group=r['group'],pins=r['pins'],role=r['mechanical'],load=r['load'])for r in grp],
+        assignments=[dict(owner=r['owner'],group=r['group'],pins=r['pins'],role=r['mechanical'],load=r['load'],
+            **({'catalogue':r['catalogue']} if r.get('catalogue') else {}))for r in grp],
         physical_approval=False)

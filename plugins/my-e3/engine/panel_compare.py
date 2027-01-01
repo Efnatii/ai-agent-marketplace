@@ -39,6 +39,15 @@ def operation(b):
     for t in data.get('timing_couplings',[]):
         k='diagnosis.delay.'+t['source']+'.'+t['sink']
         if t.get('verified') and k not in failed and k not in pending:oks.add(k)
+    # Only the isolated local circuit can recover here. Receiver approval is independent.
+    for row in data.get('service_pairs',{}).get('rows',()):
+        k='diagnosis.service_pairs.'+row['id']
+        if k in failed or k in pending:continue
+        if (row.get('isolated') is True and row.get('contacts') and not row.get('issues')
+            and row.get('supply')=='DRY' and row.get('source') and row.get('end') and
+            row['source']!=row['end']):
+            oks.add(k)
+        else:pending.add(k)
     return oks,failed,pending
 
 
@@ -109,6 +118,8 @@ def changed_criteria(left,right):
     def identifiers(it):
         items={'contract_results.'+c['id']:digest(c)for c in it.get('contracts',[])}
         for m in it['modules']:
+            for port in m.get('external',()):
+                items['diagnosis.service_pairs.'+port['id']]=digest(port)
             for group in ('properties','scenarios'):
                 for q in m.get(group,[]):
                     items[group+'.'+q['id']]=digest(q)

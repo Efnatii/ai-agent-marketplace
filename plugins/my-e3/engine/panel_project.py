@@ -14,19 +14,19 @@ from . import formula as F
 
 
 def base(name, parent, note, impact, *, allow_missing=False):
-    from .panel import read, state
-    _, tag, old, drift, expected = state(name, parent)
-    ensure(tag == read(name)[1] and expected == impact,
-           'Перечитайте актуальное влияние. Файл, редакция или зависимости изменились.')
+    from .panel import state
+    message='Перечитайте актуальное влияние. Файл, редакция или зависимости изменились.'
+    _, tag, old, drift, expected = state(name, parent, current_reason=message)
+    ensure(expected == impact, message)
     ensure(not drift or allow_missing, 'Изменились внешние источники. Проверьте закреплённые версии.')
     string(note, 1400)
     return old, tag, drift
 
 
-def write(name, parent, item, note, *, save_study=False, **report):
+def write(name, parent, item, note, *, save_study=False, authority=None, **report):
     if not save_study:item.pop('study',None)
     with st.opened(name, True) as db:
-        head = st.append(db, parent, item, note)
+        head = st.append(db, parent, item, note, authority=authority)
     with st.opened(name) as db:
         check = st.revision(db, head['revision'])
     ensure(head['fingerprint'] == check['fingerprint'] and check['intent'] == item,
@@ -40,7 +40,8 @@ def registry(item):
 
 def rows(item):
     r = registry(item)
-    return {x['id']: x for x in r['records'] + r['criteria']}
+    from .panel_regime import extra
+    return {x['id']: x for x in r['records'] + r['criteria'] + extra(item)}
 
 
 def effective(item):
@@ -180,6 +181,8 @@ def formal_index(it,shared=None):
                     linked['resources.'+q['contact_resource']].add(target)
                 if kind=='inputs':
                     if q.get('feedback_supply'):signals.add(q['feedback_supply'])
+                    if 'synchronism' in q:
+                        for entry in q['synchronism']['entries']:linked['duties.'+entry].add(target)
                     for origin in ('sensing','source'):
                         if q.get(origin):linked['duties.'+q[origin]].add(target)
                 if kind=='external':
@@ -224,6 +227,22 @@ def formal_index(it,shared=None):
                 for n in signals:
                     linked['inputs.' + n].add(target)
                     linked['logic.' + n].add(target)
+    # A constrained switch is solved jointly across every service drawing on
+    # a compatible range. A shared inventory change can reroute a different load.
+    duties={d['id']:d for m in it.get('modules',[]) for d in m.get('duties',[])}
+    for mod in it.get('modules',[]):
+        for r in mod.get('resources',[]):
+            if r.get('category')!='mechanism':continue
+            for key,d in duties.items():
+                if d.get('class')!='controlled':continue
+                if d.get('allowed_models') and r['id'] not in d['allowed_models']:continue
+                if r['require']['operation']==d['operation'] and r['require']['domain']==d['domain']:
+                    linked['resources.'+r['id']].add('duties.'+key)
+    for d in duties.values():
+        if d.get('class')!='controlled':continue
+        for upstream in duties.values():
+            if upstream['class']=='entry' and upstream['zone'] in d.get('sources',[d['zone']]):
+                linked['duties.'+upstream['id']].add('duties.'+d['id'])
     # A change of equipment also affects the functions that rely on it.
     # Distinguish it from an edit to a source signal or a Boolean formula.
     for section,group in [('controls','inputs'),('timers','logic')]:
@@ -342,6 +361,7 @@ def revise_logic(old, item, logic, sensors=None):
     current = {k: v for m in item['modules'] for k, v in m.get('logic', {}).items()}
     known=set(current)|{x for m in item['modules'] for x in m.get('inputs',{})}
     owners={k:m for m in item['modules'] for k in m.get('logic',{})}
+    prior={k:q for m in old['modules'] for k,q in m.get('logic',{}).items()}
     for key, mod in logic.items():
         fields(mod, ('expr','refs'), ('reset','delay_ms','release_ms','stages','admit'))
         ensure(key in current, 'Функция не найдена '+key)
@@ -355,11 +375,27 @@ def revise_logic(old, item, logic, sensors=None):
         ensure(type(stages)is dict and len(stages)<=16,'Нужны именованные промежуточные условия, до 16 за правку')
         if stages:
             from .panel_stages import insert
-            insert(owners[key],target,known,mod,stages)
+            insert(owners[key],target,known,mod,stages,prior.get(key),prior)
         # Intent, required, timing bounds and independent checks are never writable here.
         target.update({k:v for k,v in mod.items() if k!='stages'})
     if sensors:
         for key,cfg in sensors.items():
+            if 'synchronism' in cfg:
+                from .panel_synchronism import declare
+                declare(item,key,cfg)
+                continue
+            if 'selector' in cfg:
+                from .panel_selectors import declare
+                declare(item,key,cfg)
+                continue
+            if 'instrument' in cfg:
+                from .panel_insulation import declare
+                declare(item,key,cfg)
+                continue
+            if 'device_function' in cfg:
+                from .panel_device_io import declare
+                declare(item,key,cfg)
+                continue
             if 'input_buffer' in cfg:
                 from .panel_stages import insert_buffer
                 insert_buffer(item,key,cfg)
@@ -399,4 +435,5 @@ def owner_review(name, parent, impact, record, action, note, owner, evidence):
         ensure(record in queue and action=='confirm', 'Нет такого запроса подтверждения')
         item['reviews'] = [d for d in queue.values() if d['id'] != record]
         item.setdefault('review_log', []).append(dict(queue[record], state='confirmed', review=entry))
-    return write(name, parent, item, note, reviewed=record, action=action)
+    from .panel_authority import OWNER
+    return write(name, parent, item, note, reviewed=record, action=action, authority=OWNER)
