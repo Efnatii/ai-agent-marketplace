@@ -1,0 +1,17 @@
+{
+  "recoveries": 2,
+  "parallel_probes": 4,
+  "new_workers": 1,
+  "unconfirmed": {
+    "state": "interrupted",
+    "dispatched": true,
+    "replayed": false
+  },
+  "writes": 1,
+  "adjacent_values": [
+    18,
+    19
+  ],
+  "workspace_count": 2,
+  "home_isolated": true
+}

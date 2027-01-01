@@ -78,7 +78,7 @@ test('fast path skips byte scans only while the physical bound suffices',t=>{
     const current=rows();
     compare(current,Array.from({length:2048},(_,i)=>26+i));
     const objects=sql(db=>db.prepare("SELECT name FROM sqlite_schema WHERE name NOT LIKE 'sqlite_%' ORDER BY name").all());
-    assert.deepEqual(objects.map(x=>x.name),['source_branch','source_expiry','source_scope','source_versions']);
+    assert.deepEqual(objects.map(x=>x.name),['source_alias_scope','source_alias_target','source_branch','source_expiry','source_heat','source_keys','source_losses','source_names','source_scope','source_versions']);
   } finally {StatementSync.prototype.get=get;}
 });
 

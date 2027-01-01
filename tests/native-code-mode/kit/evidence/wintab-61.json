@@ -1,0 +1,56 @@
+{
+  "host": "WinTab 0.46.0 Edge review",
+  "kind": "recorded-mcp-frames",
+  "widget": "d2db1a376e176ebeb76cc3877555fe7b094d9bdc91f1ad0541c6d352a9673983",
+  "offline_html": "d77d588501ad15d2f1139a431250d49118a00645f850ec7c8f37da3591f6cb30",
+  "frames": {
+    "before32": {
+      "file": "wintab-before32.png",
+      "frame": "739ebfe8184c4d25bb3fdfc462159720",
+      "event": "exec-746df453-3ccc-4cea-9c9a-f4f941d561fa",
+      "parent": "98895549-8f69-4c00-aa17-057ccd3c80c1",
+      "title": "Проверить запись 32",
+      "sha256": "8643f3686eaf2b511748db2ff63a2f8c83947ba5d4eee52a6077d52509ae446d"
+    },
+    "history30": {
+      "file": "wintab-history30.png",
+      "frame": "d44439d9c79149ae83bd3cea9b7ecd2c",
+      "event": "exec-673f9d48-df4e-49b9-8a7d-6e09e8ebf551",
+      "parent": "6e52e5f6-763c-4bb7-9962-d0d2a11771a8",
+      "title": "Проверить запись 30",
+      "sha256": "e149258adbe89c52d84d0196df35d652ef128711b6aab88254cf58d9784eda89"
+    },
+    "fail61": {
+      "file": "wintab-fail61.png",
+      "frame": "2e3caff729df44c49133c870f23c12dc",
+      "event": "exec-a8f27522-7a1e-4b0d-aacd-c7fe9572d63e",
+      "parent": "4adb17a4-d440-4c12-a98c-1e0354077f7e",
+      "title": "Проверить неизвестное обозначение",
+      "sha256": "7c3581265ae462bda35831a574bd53a7b2780da7dba0d4e868419e2ad803e77d"
+    },
+    "single61": {
+      "file": "wintab-single61.png",
+      "frame": "12c9577f044540579f4279a5c7cfc656",
+      "event": "exec-892918a8-d2fd-489e-be9a-fcb7e8c54d23",
+      "parent": "72696450-5946-43f3-8cf6-f90ef18969b8",
+      "title": "Сверить точную сумму",
+      "sha256": "0e8b23a66fd6e05944feceb065f9fbc1145901b1e5ea58920ad4d18e9e3a8b17"
+    },
+    "pair61": {
+      "file": "wintab-pair61.png",
+      "frame": "42844a840b2c430896b12435600497f9",
+      "event": "exec-03b40ed3-dd7b-4837-8650-afa5e7318297",
+      "parent": "e4ddac9a-1569-4f70-8090-8b082409d061",
+      "title": "Сверить остатки по складам",
+      "sha256": "1b533cfa9f44da8b74161bb8654cd1498f4ff340866a30b64f70c3f46bebec37"
+    },
+    "pairFailed61": {
+      "file": "wintab-pairFailed61.png",
+      "frame": "5cef1740263744eda2b3a63fe7b152e1",
+      "event": "exec-26d829b6-8035-4137-b614-c7730112262b",
+      "parent": "e4ddac9a-1569-4f70-8090-8b082409d061",
+      "title": "Отклонить пустую строку",
+      "sha256": "c4d9591e1a9b2bb3102cfd2351f271a24e3ffd69ce0dcdd6cb01a922cd1c377a"
+    }
+  }
+}

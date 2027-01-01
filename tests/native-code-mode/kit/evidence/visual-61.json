@@ -1,0 +1,121 @@
+{
+  "resource": "d2db1a376e176ebeb76cc3877555fe7b094d9bdc91f1ad0541c6d352a9673983",
+  "review": "d77d588501ad15d2f1139a431250d49118a00645f850ec7c8f37da3591f6cb30",
+  "scenes": {
+    "single": {
+      "event": "exec-892918a8-d2fd-489e-be9a-fcb7e8c54d23",
+      "cell": "72696450-5946-43f3-8cf6-f90ef18969b8",
+      "service_ms": 274.33,
+      "height_messages": [
+        [
+          599,
+          210
+        ]
+      ],
+      "tab_count": 1,
+      "frame_count": 1,
+      "images": 0
+    },
+    "empty": {
+      "event": "exec-c0a8e961-40ca-4984-9e35-39060e7e9b7a",
+      "cell": "5516b98b-bf9d-4522-b90c-9f18ce9bc977",
+      "service_ms": 10.43,
+      "height_messages": [
+        [
+          408,
+          191
+        ]
+      ],
+      "tab_count": 2,
+      "frame_count": 1,
+      "images": 0
+    },
+    "good": {
+      "event": "exec-03b40ed3-dd7b-4837-8650-afa5e7318297",
+      "cell": "e4ddac9a-1569-4f70-8090-8b082409d061",
+      "service_ms": 935.79,
+      "height_messages": [
+        [
+          393,
+          340
+        ]
+      ],
+      "tab_count": 5,
+      "frame_count": 1,
+      "images": 0,
+      "selected": "Отклонить пустую строку"
+    },
+    "show": {
+      "event": "exec-fa471b82-07a4-48ca-8123-0ffd608ef651",
+      "cell": "4adb17a4-d440-4c12-a98c-1e0354077f7e",
+      "service_ms": 2.18,
+      "height_messages": [
+        [
+          398,
+          274
+        ]
+      ],
+      "tab_count": 3,
+      "frame_count": 1,
+      "images": 0
+    },
+    "media": {
+      "event": "exec-4f2ff480-8ecf-4f53-806a-ca692fed1fc8",
+      "cell": "2f6dfe56-b3f1-4124-8179-973fa765bd8a",
+      "service_ms": 161.83,
+      "height_messages": [
+        [
+          398,
+          247
+        ]
+      ],
+      "tab_count": 6,
+      "frame_count": 1,
+      "images": 1
+    },
+    "tail": {
+      "event": "exec-8f6a86e4-1683-426a-9914-f20a3908f76b",
+      "cell": "c2286912-d250-462d-bd82-5f8cd91de93c",
+      "service_ms": 5.74,
+      "height_messages": [
+        [
+          406,
+          179
+        ]
+      ],
+      "tab_count": 7,
+      "frame_count": 1,
+      "images": 0
+    },
+    "kept-31": {
+      "event": "exec-746df453-3ccc-4cea-9c9a-f4f941d561fa",
+      "cell": "98895549-8f69-4c00-aa17-057ccd3c80c1",
+      "service_ms": 13.05,
+      "height_messages": [
+        [
+          394,
+          191
+        ]
+      ],
+      "tab_count": 5,
+      "frame_count": 1,
+      "images": 0,
+      "selected": "Проверить запись 28"
+    },
+    "restore": {
+      "event": "exec-0b0da437-1403-411b-816c-a164f9698b5f",
+      "cell": "9fd0c8a5-27d9-46a6-91cc-6d6e22dde644",
+      "service_ms": 1.51,
+      "height_messages": [
+        [
+          384,
+          100
+        ]
+      ],
+      "tab_count": 5,
+      "frame_count": 1,
+      "images": 0
+    }
+  },
+  "errors": []
+}

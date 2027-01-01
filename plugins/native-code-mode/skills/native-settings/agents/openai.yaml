@@ -1,6 +1,6 @@
 interface:
   display_name: "Открыть настройки"
-  short_description: "Показать настройки и предпросмотр Native"
+  short_description: "Открыть настройки Native и сверить правила AGENTS.md"
   default_prompt: "Открой $native-settings и покажи настройки Native."
 
 policy:

@@ -814,9 +814,40 @@ def storage_report(profile):
     return dict(readOnly=True,volumeFreeBytes=free,stores=stores,
                 reusableBytes=sum(x.get('reusableBytes',0) for x in stores.values()))
 
+def rules_advice(profile, node=None, *, preview=False):
+    """Offer the packaged instructions without modifying or returning user files."""
+    script=PLUGIN/'native-releases'/prepare.RELEASE/'native-agent-rules.mjs'
+    template=PLUGIN/'skills/native-execution/references/agents-fragment.md'
+    messages={
+        'add':'Добавьте правила Native в AGENTS.md, чтобы агент находил готовые инструменты и выбирал среду под задачу.',
+        'update':'Обновите прежние правила Native в AGENTS.md для повторных запусков через Edit и проверки результатов Code Mode.',
+        'current':'Глобальный блок Native в AGENTS.md совпадает с рекомендацией.',
+        'override':'Проверьте AGENTS.override.md перед обновлением правил.',
+        'review':'Перед изменением AGENTS.md сверьте свои инструкции с рекомендацией.',
+        'unavailable':'Автоматическая сверка недоступна. Правила можно проверить в настройках Native.',
+        'external':'Для отдельного клиента используйте его собственные инструкции.',
+    }
+    state='unavailable'
+    revision=None
+    try:
+        # Never select an executable from a profile supplied for inspection.
+        executable=prepare.select('Node.js',node or prepare.which_file('node.exe'))
+        info=json.loads(prepare.run([executable,script,'--inspect-native-rules',profile],timeout=4))
+        if info.get('state') in messages:
+            state=info['state']
+            revision=info.get('revision')
+    except (AttributeError,TypeError,RuntimeError,ValueError,OSError,subprocess.SubprocessError):
+        pass
+    result=dict(state=state,revision=revision,changed=False,message=messages[state])
+    if state not in ('current','external'):
+        result['preview']='$native-settings Покажи изменения для AGENTS.md'
+    if preview:
+        result['recommendation']=template.read_text('utf-8-sig').strip()
+    return result
+
 def main():
     parser=argparse.ArgumentParser(description='Native · установка в Codex, отдельный MCP, проверка и возврат')
-    parser.add_argument('action',nargs='?',choices=['install','verify','rollback','agent','doctor','storage','repair-cache'],default='install')
+    parser.add_argument('action',nargs='?',choices=['install','verify','rollback','agent','doctor','storage','repair-cache','rules'],default='install')
     parser.add_argument('--version',help='Версия установленного кэша для repair-cache')
     parser.add_argument('--profile',type=Path)
     parser.add_argument('--workspace',type=Path)
@@ -826,11 +857,16 @@ def main():
     profile=(args.profile or Path(os.environ.get('CODEX_HOME') or Path.home()/'.codex')).resolve()
     if profile==Path(profile.anchor):raise ValueError('Укажите каталог профиля')
     if args.version and args.action!='repair-cache':parser.error('--version применяется только с repair-cache')
-    if args.action=='repair-cache':result=repair_cache(profile,args.version)
+    if args.action=='rules':
+        validate(ROOT,load(ROOT/'inventory.json'))
+        result=rules_advice(profile,args.node,preview=True)
+    elif args.action=='repair-cache':result=repair_cache(profile,args.version)
     elif args.action=='doctor':result=doctor(args,profile)
     elif args.action=='storage':result=storage_report(profile)
     elif args.action=='agent':result=agent(args,profile)
-    elif args.action=='install':result=install(args,profile)
+    elif args.action=='install':
+        result=install(args,profile)
+        result['agent_rules']=rules_advice(profile,args.node)
     elif args.action=='rollback':result=rollback(profile)
     else:result=verify_requested(profile)
     print(json.dumps(result,ensure_ascii=False,indent=2))

@@ -14,15 +14,11 @@ def payload(root=ROOT):
     rel=install.REL
     catalog=install.load(root/'inventory.json')
     install.validate(root,catalog)
-    from check_159 import verify, TRACKED, RECEIPTS
-    from snapshot158 import previous
-    verify(root)  # Validates history once, including the previous manifest.
-    # Only files already shipped and individually pinned additions. Never scan work or profile.
-    paths={n for n in previous(root) if not n.startswith('plugins/') and n!='SHA256SUMS.txt'}
-    paths.update(catalog)
-    paths.update(TRACKED)
-    paths.update('evidence/'+n for n in RECEIPTS)
-    paths.add('evidence/release-159.json')
+    from check_161 import verify, manifest
+    verify(root)
+    expected=manifest(root)
+    paths=set(expected)
+    require(set(catalog)<=paths,'Не все файлы Native входят в архив')
     require('docs/acceptance.md' in paths,'Нет таблицы приёмки')
     files={}
     for name in sorted(paths):
@@ -33,7 +29,10 @@ def payload(root=ROOT):
         require(blob and len(blob)<12_000_000,'Размер файла вне ожидаемых границ '+name)
         require(not any(a.lower() in {'work','node_modules','__pycache__','.git','profile','auth.json','sessions','secrets','cookies','config.toml','.env'}for a in PurePosixPath(name).parts),name)
         require(blob[:4]!=bytes.fromhex('504b0304'),'Вложенный архив '+name)
-        if path.suffix not in {'.exe','.dll','.pyd'}:
+        require(digest(blob)==expected[name],'Файл изменился со времени формирования описи '+name)
+        if path.suffix=='.png':
+            require(blob.startswith(b'\x89PNG\r\n\x1a\n') and name.startswith('evidence/'),name)
+        elif path.suffix not in {'.exe','.dll','.pyd'}:
             txt=blob.decode('utf-8-sig')
             require(not re.search(r'(?im)(?:[A-Z]:[\\/]+Users[\\/]+Efnatii|(?:sk-or-v1-|sk-proj-)[a-zA-Z0-9_\-]{16,}|-----BEGIN [A-Z ]*PRIVATE KEY|^Authorization:\s*Bearer\s+[A-Za-z0-9]{15,})',txt),name)
             if path.suffix=='.py':compile(txt,name,'exec')
@@ -54,7 +53,7 @@ def archive(files):
     out=io.BytesIO()
     with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9,allowZip64=False)as arc:
         for name,data in sorted(files.items()):
-            info=zipfile.ZipInfo(name,date_time=(2026,12,28,0,0,0))
+            info=zipfile.ZipInfo(name,date_time=(2027,1,1,0,0,0))
             info.create_system=3
             info.external_attr=(stat.S_IFREG|0o644)<<16
             arc.writestr(info,data,compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
@@ -105,7 +104,16 @@ def publish(tag):
     return report
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('action',choices=['build','publish'])
+    parser.add_argument('action',choices=['build','publish','zip'])
     parser.add_argument('tag')
     args=parser.parse_args()
+    if args.action=='zip':
+        path=Path(args.tag).resolve()
+        require(path.suffix.lower()=='.zip' and not path.is_relative_to(ROOT/'plugins'),'Укажите имя архива вне плагина')
+        raw,entries=archive(payload())
+        put(path,raw)
+        require(install.digest(path)==digest(raw),'После записи контрольная сумма архива изменилась')
+        put(path.with_suffix('.zip.sha256'),(digest(raw)+'  '+path.name+'\n').encode())
+        print(json.dumps(dict(version=install.load(install.PLUGIN/'plugin.json')['version'],sha256=digest(raw),files=len(entries),bytes=len(raw),crc=True)))
+        sys.exit(0)
     print(json.dumps(emit(args.tag)[0] if args.action=='build' else publish(args.tag),ensure_ascii=False))

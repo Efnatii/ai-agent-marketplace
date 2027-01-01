@@ -1,0 +1,203 @@
+{
+  "version": "1.0.60",
+  "ordinary": [
+    {
+      "id": 1,
+      "choices": [
+        "snapshot.load",
+        "snapshot.load",
+        "snapshot.load"
+      ],
+      "good": false
+    },
+    {
+      "id": 2,
+      "choices": [
+        "-",
+        "-"
+      ],
+      "good": false
+    },
+    {
+      "id": 3,
+      "choices": [
+        "profile",
+        "profile",
+        "profile"
+      ],
+      "good": false
+    },
+    {
+      "id": 4,
+      "choices": [
+        "-",
+        "-"
+      ],
+      "good": false
+    },
+    {
+      "id": 5,
+      "choices": [
+        "snapshot.load",
+        "snapshot.load",
+        "snapshot.load"
+      ],
+      "good": false
+    },
+    {
+      "id": 6,
+      "choices": [
+        "-",
+        "-"
+      ],
+      "good": false
+    },
+    {
+      "id": 7,
+      "choices": [
+        "recipe.impact",
+        "recipe.impact",
+        "recipe.impact"
+      ],
+      "good": false
+    },
+    {
+      "id": 8,
+      "choices": [
+        "-",
+        "-"
+      ],
+      "good": false
+    },
+    {
+      "id": 9,
+      "choices": [
+        "recipe.test",
+        "recipe.test",
+        "recipe.test"
+      ],
+      "good": false
+    },
+    {
+      "id": 10,
+      "choices": [
+        "-",
+        "-"
+      ],
+      "good": false
+    },
+    {
+      "id": 11,
+      "choices": [
+        "networkx",
+        "networkx",
+        "networkx"
+      ],
+      "good": true
+    },
+    {
+      "id": 12,
+      "choices": [
+        "networkx",
+        "networkx"
+      ],
+      "good": true
+    },
+    {
+      "id": 13,
+      "choices": [
+        "table.diff",
+        "table.diff"
+      ],
+      "good": true
+    },
+    {
+      "id": 14,
+      "choices": [
+        "table.diff",
+        "table.diff"
+      ],
+      "good": true
+    },
+    {
+      "id": 15,
+      "choices": [
+        "document.read",
+        "document.read"
+      ],
+      "good": true
+    },
+    {
+      "id": 16,
+      "choices": [
+        "document.read",
+        "document.read"
+      ],
+      "good": true
+    },
+    {
+      "id": 17,
+      "choices": [
+        "table.check",
+        "table.check"
+      ],
+      "good": true
+    },
+    {
+      "id": 18,
+      "choices": [
+        "table.check",
+        "table.check"
+      ],
+      "good": true
+    },
+    {
+      "id": 19,
+      "choices": [
+        "edit",
+        "edit"
+      ],
+      "good": true
+    },
+    {
+      "id": 20,
+      "choices": [
+        "-",
+        "-"
+      ],
+      "good": false
+    },
+    {
+      "id": 21,
+      "choices": [
+        "bun",
+        "bun"
+      ],
+      "good": true
+    },
+    {
+      "id": 22,
+      "choices": [
+        "typescript",
+        "typescript"
+      ],
+      "good": true
+    },
+    {
+      "id": 23,
+      "choices": [
+        "PSScriptAnalyzer",
+        "PSScriptAnalyzer"
+      ],
+      "good": true
+    },
+    {
+      "id": 24,
+      "choices": [
+        "PSScriptAnalyzer",
+        "PSScriptAnalyzer"
+      ],
+      "good": true
+    }
+  ]
+}

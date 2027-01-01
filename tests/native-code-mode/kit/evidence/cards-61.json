@@ -1,0 +1,32 @@
+{
+  "events": 46,
+  "host_replies": 40,
+  "stable_session_ids": 1,
+  "old_events": 32,
+  "deferred_restored": 4,
+  "other_session_refused": true,
+  "own_error_reopened": true,
+  "duplicate_reopen": false,
+  "foreign_refused": true,
+  "media": true,
+  "silent": true,
+  "wait": true,
+  "tail": true,
+  "resource_sha256": "d2db1a376e176ebeb76cc3877555fe7b094d9bdc91f1ad0541c6d352a9673983",
+  "service_ms": {
+    "single": 274.33,
+    "empty": 10.43,
+    "failed": 26.72,
+    "other": 180.0,
+    "show": 2.18,
+    "twice": 0.75,
+    "bad": 194.86,
+    "good": 935.79,
+    "media": 161.83,
+    "start": 24.63,
+    "done": 313.94,
+    "tail": 5.74,
+    "missing": 9.34,
+    "restore": 1.51
+  }
+}

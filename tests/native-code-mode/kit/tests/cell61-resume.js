@@ -1,0 +1,11 @@
+const restored=await f.handoff('stock-demo',kit61.version).load();
+assure(restored?.next==='rerun','handoff not available');
+const stale=await f.handoff('stock-demo','other-version').load();
+assure(!stale,'environment changed');
+const rerun=await f.edit(restored.ref,'rerun',{title:'Применить сохранённую формулу к новой позиции',args:['7']});
+assure(asText(rerun).trim()==='21'&&f.ref(rerun)===restored.ref,'revision');
+const baseline=load('resumeBaseline');
+assure(restored.ref===baseline.ref&&baseline.result===asText(rerun).trim(),'different calculation');
+const prior=await f.native({...load('pin61'),title:'Загрузить результат Node в следующей ячейке',language:'python',code:'print(native_values["row61"]["amount"])'});
+assure(asText(prior).trim()==='51','handoff between languages');
+text(['ACCEPT61',asText(rerun).trim(),asText(prior).trim()]);

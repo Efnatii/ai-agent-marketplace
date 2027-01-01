@@ -1,0 +1,149 @@
+{
+  "mode": "synthetic",
+  "provider": "loopback",
+  "live_model": false,
+  "enabled": true,
+  "script": "35eaacf9b004e5d8228905b44fe8f41cf6627ee4b20c0015c4309f25f495b421",
+  "phases": [
+    {
+      "id": "load",
+      "calls": 2,
+      "ms": 531,
+      "terminal_calls": 0
+    },
+    {
+      "id": "exchange",
+      "calls": 5,
+      "ms": 1672,
+      "terminal_calls": 0
+    },
+    {
+      "id": "batch",
+      "calls": 11,
+      "ms": 1438,
+      "terminal_calls": 0
+    },
+    {
+      "id": "data",
+      "calls": 7,
+      "ms": 1187,
+      "terminal_calls": 0
+    },
+    {
+      "id": "checkpoint",
+      "calls": 3,
+      "ms": 1015,
+      "terminal_calls": 0
+    },
+    {
+      "id": "control",
+      "calls": 2,
+      "ms": 438,
+      "terminal_calls": 0
+    },
+    {
+      "id": "resume",
+      "calls": 4,
+      "ms": 704,
+      "terminal_calls": 0
+    },
+    {
+      "id": "files",
+      "calls": 4,
+      "ms": 453,
+      "terminal_calls": 0
+    },
+    {
+      "id": "failure",
+      "calls": 2,
+      "ms": 219,
+      "terminal_calls": 0
+    }
+  ],
+  "rules_sha256": "560be252fd3028c963445c7a06b26e2af870207dd3e85395fca6f3e6e7426e1f",
+  "tools": [
+    "exec_job",
+    "exec_output",
+    "exec_session_reset",
+    "exec_wait",
+    "js",
+    "js_add_node_module_dir",
+    "js_read_report",
+    "js_reset",
+    "native_code_mode_cell",
+    "native_code_mode_history",
+    "native_code_mode_view",
+    "native_settings",
+    "native_settings_save",
+    "native_view_archive",
+    "native_view_wave",
+    "turn_ended"
+  ],
+  "input_changes": {
+    "same_source": true,
+    "values": [
+      4,
+      4.5
+    ],
+    "checks": [
+      "ok",
+      "application"
+    ],
+    "background_check": false,
+    "exit_code": 0,
+    "group_completed": 2,
+    "group_invalid": 1
+  },
+  "compaction": {
+    "rpc": "thread/compact/start",
+    "items": [
+      "contextCompaction"
+    ],
+    "provider": "loopback"
+  },
+  "continuation": {
+    "control": {
+      "value": 21,
+      "reruns": 1,
+      "history_lookups": 1,
+      "matched_checkpoint_reads": 0,
+      "other_version_refused": false,
+      "extra_checks": 0
+    },
+    "resume": {
+      "value": 21,
+      "reruns": 1,
+      "history_lookups": 0,
+      "matched_checkpoint_reads": 1,
+      "other_version_refused": true,
+      "extra_checks": 2
+    }
+  },
+  "failure": {
+    "executions": 1,
+    "same_cell_views": 1,
+    "error_preserved": true,
+    "visible_resource": true
+  },
+  "status": "verified",
+  "asserted_operations": {
+    "cross_language": "Щит 51",
+    "stale_version_refused": true,
+    "rejected_invalid_batch": 30,
+    "other_row_completed": true,
+    "tail_bytes": 3,
+    "full_pages": 3,
+    "full_bytes": 83003,
+    "file_results": [
+      51,
+      51,
+      51,
+      12
+    ],
+    "initial": 12,
+    "edited": 18,
+    "continued": 21
+  },
+  "version": "1.0.61",
+  "model_network_requests": 0
+}

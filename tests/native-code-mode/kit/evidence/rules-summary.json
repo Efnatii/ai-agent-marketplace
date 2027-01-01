@@ -1,0 +1,73 @@
+{
+  "version": "1.0.60",
+  "inventory": "69d3117c4d7b4fc65c48c830db5317ed442beaa44f81d5a43cca96c1318d2baa",
+  "tests": [
+    {
+      "suite": "agent-rules.mjs",
+      "exit": 0,
+      "state": "completed",
+      "tests": 23,
+      "skills": 0
+    },
+    {
+      "suite": "skills_154.py",
+      "exit": 0,
+      "state": "completed",
+      "tests": 0,
+      "skills": 22
+    },
+    {
+      "suite": "guidance-151.mjs",
+      "exit": 0,
+      "state": "completed",
+      "tests": 3,
+      "skills": 0
+    },
+    {
+      "suite": "widget-receipt.mjs",
+      "exit": 0,
+      "state": "completed",
+      "tests": 16,
+      "skills": 0
+    },
+    {
+      "suite": "contract.mjs",
+      "exit": 0,
+      "state": "completed",
+      "tests": 10,
+      "skills": 0
+    },
+    {
+      "suite": "installer_scope_154.py",
+      "exit": 0,
+      "state": "completed",
+      "tests": 7,
+      "skills": 0
+    }
+  ],
+  "total": 59,
+  "skills": 22,
+  "ui": {
+    "cases": 14,
+    "widths": [
+      344,
+      736
+    ],
+    "engine": "native-de4b2325c792d6b0",
+    "rawHtml": "d2db1a376e176ebeb76cc3877555fe7b094d9bdc91f1ad0541c6d352a9673983",
+    "panelHtml": "8504d7168d010b427cb91cb9e58babf69cc5d42148e0e3dc17cb72b54f2f0e26"
+  },
+  "instructions": {
+    "editorActions": 9,
+    "operations": 47,
+    "scope": "global",
+    "revision": 1,
+    "receivedByFixture": true,
+    "autonomousModel": false
+  },
+  "upgrade": {
+    "previous": "1.0.59",
+    "registered": 1,
+    "rollback": true
+  }
+}

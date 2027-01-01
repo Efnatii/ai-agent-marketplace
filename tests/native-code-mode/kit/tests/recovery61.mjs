@@ -1,0 +1,114 @@
+// Deterministic stdio supervision and memory boundaries. live61.py uses real children.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {EventEmitter} from 'node:events';
+import {PassThrough,Writable} from 'node:stream';
+import {mkdtemp,writeFile,readFile,unlink,rmdir,readdir} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+const root=join(import.meta.dirname,'../plugins/native-code-mode/native-releases');
+const [folder]=await readdir(root);
+const load=n=>import(pathToFileURL(join(root,folder,n+'.mjs')));
+const {transport}=await load('native-transport');
+const {makeJSONReader}=await load('native-json-session');
+const {superviseNodeRepl}=await load('native-node-supervisor');
+const tick=()=>new Promise(r=>setImmediate(r));
+const rpc=(id,method,params={})=>({jsonrpc:'2.0',id,method,params});
+const open=(id,leaseId)=>rpc(id,'codex/connection/open',{leaseId});
+const code=(id,leaseId)=>rpc(id,'tools/call',{name:'js',arguments:{code:'1+2'},_meta:{'codex/connectionLease':leaseId}});
+const fixture=(ack=()=>({}),options={})=>{
+    const workers=[],outputs=[];
+    const guard=transport({timeout:2000,emit:s=>outputs.push(s),...options,start(){
+        const w=new EventEmitter();
+        w.pid=workers.push(w);w.out=[];w.stdout=new PassThrough();
+        w.close=()=>{if(w.exitCode!=null)return;w.exitCode=0;w.stdout.end();w.emit('close')};
+        w.kill=w.close;
+        w.stdin=new Writable({write(chunk,encoding,done){
+            const message=JSON.parse(chunk);
+            w.out.push(message);
+            if(message.method==='initialize'||message.method==='server/discover')w.reply(message.id,{capabilities:{},resultType:'complete'});
+            if(message.method==='codex/connection/open')w.reply(message.id,ack(message.params.leaseId,w.pid));
+            done();
+        },final(done){w.close();done()}});
+        w.reply=(id,result)=>w.stdout.write(JSON.stringify({jsonrpc:'2.0',id,result})+'\n');
+        return w;
+    }});
+    return {workers,outputs,guard,send:async m=>{await guard.forward(m);await tick()}};
+};
+test('Replay only acknowledged handshakes. A refusal is never a lease',async t=>{
+    const {workers:w,outputs,guard,send}=fixture(k=>k==='denied'?{isError:true}:{ok:true},{maxLanes:1});
+    t.after(()=>guard.end());
+    await send(rpc(1,'server/discover'));
+    await send(open(2,'denied'));
+    await send(open(3,'live'));
+    await send(code(4,'live'));
+    w[0].reply(4,{content:[]});
+    w[0].close();
+    await send(code(5,'live'));
+    assert.deepEqual(w[1].out.map(m=>[m.method,m.params.leaseId]),[['server/discover',undefined],['codex/connection/open','live'],['tools/call',undefined]]);
+    // The new warning must not change numeric data returned by the program.
+    w[1].stdout.write('{"jsonrpc":"2.0","id":5,"result":{"content":[],"structuredContent":{"big":987654321012345679}}}\n');
+    await tick();
+    assert.match(outputs.at(-1),/987654321012345679/);
+    assert.equal(JSON.parse(outputs.at(-1)).result.structuredContent.transport_recovery.replayed,false);
+    await send(rpc(6,'codex/connection/close',{leaseId:'live'}));
+    w[1].close();
+    await send(rpc(7,'tools/list'));
+    assert.deepEqual(w[2].out.map(m=>m.method),['server/discover','tools/list']);
+});
+test('Failed handshake never sends the pending operation. Updated worker recovers',async t=>{
+    const {workers:w,outputs,guard,send}=fixture((k,n)=>({accepted:n!==2}));
+    t.after(()=>guard.end());
+    await send(rpc(1,'initialize'));
+    await send(open(2,'live'));
+    w[0].close();
+    await send(code(3,'live'));
+    const lost=JSON.parse(outputs.at(-1));
+    assert.equal(lost.id,3);assert.equal(lost.result.structuredContent.dispatched,false);
+    assert.equal(w[1].out.some(m=>m.method==='tools/call'),false);
+    await send(code(4,'live'));
+    assert.deepEqual(w[2].out.filter(m=>m.method==='tools/call').map(m=>m.id),[4]);
+});
+test('Malformed reply drains pending ids once. Cancellation stays cancelled',async t=>{
+    const {workers:w,outputs,guard,send}=fixture();
+    t.after(()=>guard.end());
+    await send(rpc(1,'initialize'));
+    await send(code('a'));await send(code('b'));await send(code('c'));
+    await send(rpc(undefined,'notifications/cancelled',{requestId:'c'}));
+    w[0].stdout.write('{broken\n');
+    await tick();
+    const done=outputs.slice(1).map(s=>JSON.parse(s));
+    assert.deepEqual(done.map(m=>m.id),['a','b']);
+    assert(done.every(m=>m.result.isError&&m.result.structuredContent.dispatched&&!m.result.structuredContent.replayed));
+});
+test('Diagnostic text in a user error cannot report a false kernel reset',()=>{
+    const manager=superviseNodeRepl('unused',{},{},{handshake:{}}),err=text=>({isError:true,content:[{type:'text',text}]});
+    const falseAlarm=err('js execution failed: Error: app out of memory');
+    manager.observe(falseAlarm);
+    assert(!falseAlarm._meta);assert.equal(manager.observe({}),undefined);
+    const crash=err('kernel exited: FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory');
+    manager.observe(crash);
+    assert.equal(crash._meta['native-execution/memory'].replayed,false);
+    assert.equal(manager.observe({},{kernelStarted:true}).reason,'memory');
+    assert.equal(manager.observe({},{}),undefined);
+});
+test('Bound JSON shape and content, permit escaped structural punctuation and reentrant selectors',async t=>{
+    const d=await mkdtemp(join(tmpdir(),'reader61-')),file=join(d,'v.json'),json=makeJSONReader();
+    t.after(async()=>{await unlink(file);await rmdir(d)});
+    const literal='[,"\\]'.repeat(510000);
+    await writeFile(file,JSON.stringify({s:literal}));
+    assert.equal(await json(file,async data=>(await json(file)).s===data.s),true);
+    assert.equal(json.stats().hits,1);
+    await writeFile(file,'['+'{},'.repeat(500000)+'null]');
+    await assert.rejects(json(file),RangeError);
+    assert.equal(json.stats().entries,0);
+    await writeFile(file,'['.repeat(513)+'1'+']'.repeat(513));
+    await assert.rejects(json(file),RangeError);
+    await assert.rejects(json.range(file,0,1048577),RangeError);
+    const raw=await readFile(file);
+    const pages=await Promise.all([0,32,64].map(o=>json.range(file,o,32)));
+    assert.deepEqual(Buffer.concat(pages.map(p=>p.data)),raw.subarray(0,96));
+    json.clear();
+    assert.equal(json.stats().sourceBytes,0);
+});

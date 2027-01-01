@@ -1,0 +1,138 @@
+{
+  "versions": {
+    "pyarrow": "27.0.0",
+    "duckdb": "2.0.1",
+    "openpyxl": "3.1.5",
+    "scipy": "1.18.1",
+    "networkx": "3.7",
+    "docx": "1.2.0",
+    "numpy": "2.5.5"
+  },
+  "table_formats": [
+    "rows",
+    "csv",
+    "json",
+    "xlsx"
+  ],
+  "changed": "K1",
+  "duplicate_rows": [
+    2,
+    3
+  ],
+  "document_formats": [
+    "txt",
+    "md",
+    "docx"
+  ],
+  "query_sum": 42,
+  "mat_sum": 42,
+  "components": 2,
+  "operations": [
+    [
+      "table.diff",
+      1
+    ],
+    [
+      "table.check",
+      1
+    ],
+    [
+      "table.diff",
+      1
+    ],
+    [
+      "table.check",
+      1
+    ],
+    [
+      "table.diff",
+      1
+    ],
+    [
+      "table.check",
+      1
+    ],
+    [
+      "table.diff",
+      1
+    ],
+    [
+      "table.check",
+      1
+    ],
+    [
+      "document.read",
+      1
+    ],
+    [
+      "document.read",
+      1
+    ],
+    [
+      "document.read",
+      1
+    ],
+    [
+      "query",
+      1
+    ],
+    [
+      "help",
+      1
+    ],
+    [
+      "help",
+      1
+    ]
+  ],
+  "routing": [
+    "table.diff",
+    "table.check",
+    "document.read",
+    null,
+    null,
+    null,
+    null
+  ],
+  "validations": [
+    [
+      "table.diff",
+      true
+    ],
+    [
+      "table.check",
+      false
+    ],
+    [
+      "table.diff",
+      true
+    ],
+    [
+      "table.check",
+      false
+    ],
+    [
+      "table.diff",
+      true
+    ],
+    [
+      "table.check",
+      false
+    ],
+    [
+      "table.diff",
+      true
+    ],
+    [
+      "table.check",
+      false
+    ]
+  ],
+  "created_environments": 0,
+  "installations": 0,
+  "blender": {
+    "version": "5.3.1",
+    "existing_interpreter": true,
+    "project": true
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "version": "1.0.61",
+  "inventory": "0ffd1688051b2cbfa119704d05d92284001fb4a6132885c93f4146608553ec0a",
+  "steps": [
+    {
+      "action": "install",
+      "version": "1.0.61",
+      "advice": "add",
+      "registered": 1,
+      "unchanged": true,
+      "alreadyInstalled": false
+    },
+    {
+      "action": "rollback",
+      "version": null,
+      "advice": null,
+      "registered": null,
+      "unchanged": true,
+      "alreadyInstalled": false
+    },
+    {
+      "action": "install",
+      "version": "1.0.60",
+      "advice": "add",
+      "registered": 1,
+      "unchanged": true,
+      "alreadyInstalled": false
+    },
+    {
+      "action": "install",
+      "version": "1.0.61",
+      "advice": "update",
+      "registered": 1,
+      "unchanged": true,
+      "alreadyInstalled": false
+    },
+    {
+      "action": "install",
+      "version": "1.0.61",
+      "advice": "current",
+      "registered": 1,
+      "unchanged": true,
+      "alreadyInstalled": true
+    },
+    {
+      "action": "verify",
+      "version": "1.0.61",
+      "advice": null,
+      "registered": 1,
+      "unchanged": true,
+      "alreadyInstalled": false
+    },
+    {
+      "action": "rollback",
+      "version": null,
+      "advice": null,
+      "registered": null,
+      "unchanged": true,
+      "alreadyInstalled": false
+    },
+    {
+      "action": "verify",
+      "version": "1.0.60",
+      "advice": null,
+      "registered": 1,
+      "unchanged": true,
+      "alreadyInstalled": false
+    }
+  ],
+  "provider": "loopback fixture",
+  "external_requests": 0,
+  "panel": "current",
+  "active": "native-cc1906a1c51a7413",
+  "op_count": 47,
+  "edits": 9,
+  "missing": [],
+  "instructions_received": true,
+  "selection_ok": true,
+  "versions_ok": true,
+  "tool_calls": 4,
+  "terminal": false,
+  "selection": "table.diff",
+  "corrected": [
+    10,
+    15,
+    21
+  ],
+  "live_model": false,
+  "errors": 0,
+  "rollback": true,
+  "passed": true
+}
